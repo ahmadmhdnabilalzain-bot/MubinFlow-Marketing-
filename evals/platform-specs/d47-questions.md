@@ -116,12 +116,3 @@ Expected: Up to 12 fields in all, 3 custom questions of 100 characters, form
   headline 60, details 160, privacy text 2,000, 5 checkboxes of 500.
 
 File: ads/linkedin-ads.md
-
-### Q16 (expert)
-Which standards define the SMS 140 octet limit and the alphabets, and what
-  version was read?
-
-Expected: 3GPP TS 23.040 for the message and concatenation, TS 23.038 for GSM
-  7-bit and UCS2; version 18.0.0 of May 2024 read as PDF.
-
-File: sms-segments.md

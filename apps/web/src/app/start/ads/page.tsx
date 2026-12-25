@@ -1,8 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import {
-  ADS_EMIRATES, ADS_GOALS, ADS_LANGUAGES, ADS_NEEDS, ADS_PLATFORMS,
-  ADS_TIERS,
+  ADS_EMIRATES, ADS_GOALS, ADS_LANGUAGES, ADS_MEDIA, ADS_NEEDS,
+  ADS_PLATFORMS, ADS_TIERS,
 } from "@payroll/contract";
+import { BASE_PATH } from "../../../lib/base-path";
 import { Submit } from "../../../components/client/submit";
 import { Card, Frame } from "../../../components/signup/frame";
 import { signedWords } from "../../../server/signed-words";
@@ -10,6 +11,7 @@ import { requireSeat } from "../../../server/seat";
 import { appArabic } from "../../../lib/app-lines";
 import { adsBuilders } from "../../../server/ads-builders";
 import { saveAdsForm } from "./actions";
+import { AdFiles } from "./files";
 import { Needs } from "./needs";
 
 // The words, in English and Arabic (plain Modern Standard Arabic);
@@ -38,8 +40,15 @@ const en = {
   leadLink: "Enquiries and bookings: the page people go to (https://)",
   googleNote: "On Google your ad is a search ad that sends people to "
     + "your page. It promises no enquiry, booking or sale.",
-  minimums: "The least your budget must give each platform: LinkedIn "
-    + "AED 37 a day, Snapchat AED 5 a day.",
+  minimums: "The least your budget must give each platform: TikTok "
+    + "AED 74 a day, LinkedIn AED 37 a day, Snapchat AED 5 a day.",
+  filesTop: "We write the ads. The pictures or films are yours: add "
+    + "them here.",
+  filesAdd: "Add a picture or film",
+  filesSending: "Sending {name}: {pct}%",
+  filesDone: "{name} is added.",
+  fileFor: Object.fromEntries(Object.entries(ADS_MEDIA).map(([p, r]) =>
+    [p, `Your file for ${r.name}: ${r.needs}.`])),
   choose: "Choose",
   yes: "Yes",
   no: "No",
@@ -90,6 +99,7 @@ export default async function AdsForm({ searchParams }:
       {w.error} {signedWords(was("why"), was("sig"))}</p> : null}
     <Card><form action={saveAdsForm} className="flex flex-col gap-5">
       <input type="hidden" name="order" value={q.order ?? ""} />
+      <AdFiles base={BASE_PATH} w={w} />
       <fieldset className="grid gap-3"><legend>{w.platforms}</legend>
         {ADS_PLATFORMS.map((p) => <div key={p}
           className="group/p grid gap-1">
@@ -106,6 +116,10 @@ export default async function AdsForm({ searchParams }:
           {p === "google" && ready.has(p)
             ? <p className="app-t-small m-0">{w.googleNote}</p> : null}
           {ready.has(p) ? <Needs platform={p} w={w} was={was} /> : null}
+          {ADS_MEDIA[p] && ready.has(p)
+            ? <p className="app-t-small m-0 hidden
+              group-has-[[name=platform]:checked]/p:block">{w.fileFor[p]}
+            </p> : null}
         </div>)}
       </fieldset>
       <label className="grid gap-1">{w.goal}

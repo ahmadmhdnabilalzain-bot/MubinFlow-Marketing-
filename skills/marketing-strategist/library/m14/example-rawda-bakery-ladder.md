@@ -17,10 +17,8 @@ campaign.
 
 ## Plan
 
-One channel the owner can run: the map listing with reviews and a
-WhatsApp order message, plus a referral offer on the next order. No
-creator campaign: one post cannot be read and the budget is the
-whole month. Review monthly; move up when capacity is full for 8
+One channel the owner can run: the map listing with reviews and a WhatsApp
+order message. Review monthly; move up when capacity is full for 8
 weeks and a waiting list forms.
 
 ## Choosing, written down

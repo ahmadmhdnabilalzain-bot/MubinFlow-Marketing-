@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"8d9965e6a8",
+   "hash":"69d483a3e9",
    "tags":[
-   "read","video","consent","planning","scripts","captions","editing",
-   "client"
+   "read","video","consent","planning","scripts","captions","client",
+   "editing"
   ],"sections":[
    [14,1,"Video production"],
    [27,2,"What the agent makes and what a person does"],
-   [41,2,"Operating principles"],
-   [72,2,"Definition of done"],
-   [80,2,"Acting alone"],
-   [95,2,"Router"]
+   [43,2,"Operating principles"],
+   [74,2,"Definition of done"],
+   [82,2,"Acting alone"],
+   [97,2,"Router"]
   ]},
   {"file":
    "accessibility.md",
@@ -83,7 +83,7 @@
   ]},
   {"file":
    "capture-fundamentals.md",
-   "hash":"ae184b0066",
+   "hash":"b22b0d02d6",
    "tags":[
    "focus","light","judgment","frame","aperture",
    "camera-movement-and-lens","phone","shutter"
@@ -92,28 +92,28 @@
    [15,2,"The exposure triangle and what each corner costs"],
    [49,2,"Sensor formats and crop factor"],
    [68,2,"Focus: modes, pulling and transitions"],
-   [96,2,"Dynamic range, highlight retention and noise"],
-   [119,2,"Codec, bit depth and chroma subsampling at capture"],
-   [151,2,"What to check first when footage looks wrong at capture"],
-   [162,2,"Worked mini-example (Rimal Roastery, packing-room shoot)"],
-   [174,2,"Choosing"]
+   [97,2,"Dynamic range, highlight retention and noise"],
+   [120,2,"Codec, bit depth and chroma subsampling at capture"],
+   [152,2,"What to check first when footage looks wrong at capture"],
+   [163,2,"Worked mini-example (Rimal Roastery, packing-room shoot)"],
+   [175,2,"Choosing"]
   ]},
   {"file":
    "capture-sound-and-voice.md",
-   "hash":"d1a7e41bdb",
+   "hash":"82b3871771",
    "tags":[
    "room","voice","microphone","records","words","levels","mouth","sound"
   ],"sections":[
    [1,1,"Capturing sound and directing a voice"],
-   [17,2,"What the agent can and cannot judge"],
-   [25,2,"Microphone types and what each is for"],
-   [52,2,"Placement, distance and angle"],
-   [66,2,"The five common faults and fixes"],
-   [92,2,"Recording checks before the first take"],
-   [104,2,"Directing a human voice or presenter"],
-   [144,2,"Worked mini-example (Tharwa Advisory, a 30 s voice-over)"],
-   [157,2,"Numbers for placing a microphone (computed 2026-12-14)"],
-   [178,2,"Choosing"]
+   [18,2,"What the agent can and cannot judge"],
+   [26,2,"Microphone types and what each is for"],
+   [53,2,"Placement, distance and angle"],
+   [67,2,"The five common faults and fixes"],
+   [93,2,"Recording checks before the first take"],
+   [105,2,"Directing a human voice or presenter"],
+   [145,2,"Worked mini-example (Tharwa Advisory, a 30 s voice-over)"],
+   [158,2,"Numbers for placing a microphone (computed 2026-12-14)"],
+   [179,2,"Choosing"]
   ]},
   {"file":
    "continuity.md",
@@ -184,7 +184,7 @@
   ]},
   {"file":
    "format-methods-campaigns.md",
-   "hash":"f4702765c3",
+   "hash":"6b0719f251",
    "tags":[
    "agent","products","person","steps","list","client","colour","still"
   ],"sections":[
@@ -200,9 +200,9 @@
   ]},
   {"file":
    "format-methods-stories.md",
-   "hash":"9797f6b0d2",
+   "hash":"436f68dae2",
    "tags":[
-   "agent","person","steps","customer","list","client","stories",
+   "agent","person","customer","steps","client","list","stories",
    "transcript"
   ],"sections":[
    [1,1,"Format methods: stories, people and events"],
@@ -210,10 +210,8 @@
    [44,2,"Founder or company story"],
    [65,2,"Customer testimonial: consent and honesty first"],
    [99,2,"Tutorial or training"],
-   [117,2,"Interview or podcast"],
-   [138,2,"Event coverage"],
-   [161,2,"Corporate communication"],
-   [180,2,"Choosing"]
+   [117,2,"Corporate communication"],
+   [136,2,"Choosing"]
   ]},
   {"file":
    "formats-and-trends.md",
@@ -265,22 +263,22 @@
   ]},
   {"file":
    "light.md",
-   "hash":"3e4d3f56de",
+   "hash":"b36875bc1c",
    "tags":[
-   "light","face","white","lamp","window","side","judgment","colour"
+   "light","face","white","lamp","window","side","judgment","phone"
   ],"sections":[
    [1,1,"Cinematography: light"],
-   [16,2,"The four properties of light, in plain terms"],
-   [44,2,"Three-point light and the small-business version"],
-   [72,2,"Exposure for the skin tones of the region"],
-   [104,2,"Mixed light"],
-   [120,2,"Reflective products and glass"],
-   [144,2,"Night, interiors and the UAE's light"],
-   [179,2,"What to ask a client to do with a phone and a window"],
-   [198,2,"Failure modes and what to check first"],
-   [211,2,"More tools a senior reaches for"],
-   [233,2,"Worked mini-example (Sahaab Skin Clinic, a 25 second cl…"],
-   [245,2,"Choosing"]
+   [17,2,"The four properties of light, in plain terms"],
+   [45,2,"Three-point light and the small-business version"],
+   [73,2,"Exposure for the skin tones of the region"],
+   [106,2,"Mixed light"],
+   [122,2,"Reflective products and glass"],
+   [146,2,"Night, interiors and the UAE's light"],
+   [181,2,"What to ask a client to do with a phone and a window"],
+   [200,2,"Failure modes and what to check first"],
+   [213,2,"More tools a senior reaches for"],
+   [235,2,"Worked mini-example (Sahaab Skin Clinic, a 25 second cl…"],
+   [247,2,"Choosing"]
   ]},
   {"file":
    "music-and-sound.md",
@@ -301,10 +299,10 @@
   ]},
   {"file":
    "performance-creative.md",
-   "hash":"19384adb23",
+   "hash":"87cd1ee7dd",
    "tags":[
-   "concepts","shooting","creative","judgment","testing","batch","hook",
-   "read"
+   "concepts","hook","judgment","creative","read","shooting","testing",
+   "first"
   ],"sections":[
    [1,1,"Performance creative: the production side"],
    [13,2,"What the platform asks for"],
@@ -313,12 +311,14 @@
    [74,2,"Sizing a batch"],
    [102,2,"The modular shoot"],
    [128,2,"Generated variants"],
-   [141,2,"Creative analytics: reading by concept"],
-   [171,2,"Fatigue is per concept"],
-   [191,2,"From readings to the next batch"],
-   [204,2,"Failure modes"],
-   [216,2,"Effort"],
-   [221,2,"Choosing"]
+   [141,2,"Arabic-first variants"],
+   [179,2,"One master, three lengths"],
+   [189,2,"Creative analytics: reading by concept"],
+   [219,2,"Fatigue is per concept"],
+   [239,2,"From readings to the next batch"],
+   [252,2,"Failure modes"],
+   [264,2,"Effort"],
+   [269,2,"Choosing"]
   ]},
   {"file":
    "permits-and-consent.md",
@@ -333,6 +333,22 @@
    [40,2,"Property, brands and works"],
    [47,2,"Failure modes"],
    [55,2,"Choosing"]
+  ]},
+  {"file":
+   "phone-shooting.md",
+   "hash":"24d8052e51",
+   "tags":[
+   "judgment","phone","edit","films","focus","person","subject","camera"
+  ],"sections":[
+   [1,1,"Shooting on a phone"],
+   [7,2,"Brief to the person filming"],
+   [32,2,"Framing"],
+   [43,2,"Light"],
+   [52,2,"Sound"],
+   [64,2,"Stability"],
+   [71,2,"Judging footage the agent receives"],
+   [80,2,"Failure modes"],
+   [88,2,"Choosing"]
   ]},
   {"file":
    "photography.md",
@@ -373,7 +389,7 @@
   ]},
   {"file":
    "preproduction.md",
-   "hash":"2597f88ae3",
+   "hash":"ac7e97833b",
    "tags":[
    "script","location","call","shot","done","list","line","needs"
   ],"sections":[

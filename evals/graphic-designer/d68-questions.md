@@ -2,26 +2,6 @@
 
 Answers and files follow each question. Limits read 2026-12-14.
 
-### Q1
-At what email size does Gmail clip a message, and what margin does the
-pack keep?
-
-Expected answer: Over 102 KB [S18705]; the pack warns at 80 KB
-[judgment]. File: `library/f1/rimal-share-sticker-email.md`
-
-### Q2
-A static WhatsApp sticker is 120 KB. What happens and what do you do?
-
-Expected answer: The limit is 100 KB static, 500 KB animated, 512 x 512
-px; it is rejected, so compress the WebP [S18703]. File:
-`library/f1/rimal-share-sticker-email.md`
-
-### Q3
-What are the tray icon limits for a sticker pack?
-
-Expected answer: Static, 96 x 96 px, 50 KB at most [S18703]. File:
-`library/f1/rimal-share-sticker-email.md`
-
 ### Q4 (expert)
 Where must the Android adaptive icon foreground sit, and why?
 

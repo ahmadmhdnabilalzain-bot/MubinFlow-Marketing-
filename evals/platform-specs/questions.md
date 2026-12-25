@@ -178,20 +178,6 @@ overlap?
 - answer: Posts older than 6 months are archived unless a date range is set.
 - file: skills/platform-specs/organic/google-business-profile.md
 
-### Q40. At what HTML size does Gmail clip an email, and does image weight
-count?
-- answer: About 102 KB on desktop; image file weight does not count.
-- file: skills/platform-specs/email.md
-
-### Q41. What is the Gmail cap on combined style block characters?
-- answer: 16,384 characters.
-- file: skills/platform-specs/email.md
-
-### Q42. Does Gmail support prefers-color-scheme?
-- answer: No; Gmail removes it, and the mobile apps invert colours
-  automatically.
-- file: skills/platform-specs/email.md
-
 ### Q43. What is the master export for vertical video across platforms?
 - answer: 1080 x 1920, 9:16, H.264 MP4, AAC stereo 48 kHz.
 - file: skills/platform-specs/quick-reference.md
@@ -223,11 +209,6 @@ count?
   and 600 KB for the HTML5 ZIP.
 - file: skills/platform-specs/ads/display-banners.md
 
-### Q49. At what daily volume to Gmail do the bulk-sender rules start?
-- answer: More than 5,000 messages a day; spam rate under 0.30% and
-  one-click unsubscribe on marketing mail.
-- file: skills/platform-specs/email.md
-
 ### Q50. How many API-published Instagram posts are allowed in 24 hours?
 - answer: 100 in a moving 24 hours, a carousel counting as one post; the
   page's carousel section says 50.
@@ -236,16 +217,3 @@ count?
 ### Q51. What is the Facebook Page API scheduling window?
 - answer: Between 10 minutes and 30 days from the request.
 - file: skills/platform-specs/api-limits.md
-
-### Q52
-How many characters in a joined Arabic SMS part, and which document says so?
-
-Expected: 67 UCS2 characters per part; 3GPP TS 23.040.
-File: sms-segments.md
-
-### Q53
-Why does a euro sign cost two characters in a 7-bit SMS?
-
-Expected: It sits in the extension table; each use reduces the count by one
-  (TS 23.038).
-File: sms-segments.md

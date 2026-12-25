@@ -25,10 +25,9 @@ staging. How to design the test that settles it is in
 3. **Contribution return**: incremental revenue times the margin that
    survives variable costs, over the spend. The money question.
 
-Lines with high platform return and low incremental return: brand-name
-search, retargeting, email to existing buyers. Lines with low last-click
-return and real effect: video, outdoor, radio, creators, and anything
-that works through memory or store visits.
+Lines with high platform return and low incremental return: brand-name search,
+retargeting. Lines with low last-click return and real effect: video, and
+anything that works through memory or store visits.
 
 ## The break-even rule
 
@@ -66,14 +65,14 @@ labelled assumptions until measured.
 
 ## Reading a platform table
 
-Given a half-year table of spend and platform return for a retailer
-(Zaytoun Living, invented): brand search 0.5m at 18; non-brand search
-1.0m at 5; paid social 1.5m at 4; online video 1.0m at 1.6; outdoor
-and radio 0.7m, no return available; programmatic display 0.3m at 0.9.
-Total 5.0m. Margin 38 per cent, r* = 2.63.
+Given a half-year table of spend and platform return for a retailer (Zaytoun
+Living, invented): brand search 0.5m at 18; non-brand search 1.0m at 5; paid
+social 1.5m at 4; online video 1.0m at 1.6; store screens 0.7m, no return
+available; programmatic display 0.3m at 0.9. Total 5.0m. Margin 38 per cent, r*
+= 2.63.
 
-1. **Never cut by platform return.** Ranking lines by it cuts video and
-   outdoor (they look worst) and protects brand search (it looks best).
+1. **Never cut by platform return.** Ranking lines by it cuts video (it looks
+   worst) and protects brand search (it looks best).
 2. **Brand-name search at 18** is mostly demand that existed. Its
    incremental return is unknown and probably far lower. Test by area:
    switch the brand bidding off in matched areas and read total
@@ -85,10 +84,10 @@ Total 5.0m. Margin 38 per cent, r* = 2.63.
    margin for 0.3m of spend, a loss of 0.20m. Cut now, after a check of
    viewability and invalid-traffic reports, because even the best case
    loses.
-4. **Online video at 1.6, outdoor and radio** carry effects last click
+4. **Online video at 1.6 and lines with no return** carry effects last click
    cannot see. They are tested, not cut on the table: by geo, or by
-   store-traffic counters where stores have them (a counter reads
-   footfall that sales lag).
+   store-traffic counters where stores have them (a counter reads footfall that
+   sales lag).
 5. **Non-brand search at 5 and paid social at 4** read above r* on the
    platform; their incremental return is unknown. Protect them while
    the test runs; they are the first tests.
@@ -120,9 +119,9 @@ with a 95 per cent range of minus 8 to plus 2.
   duplicated reach; spend with no owner or no tracking.
 - **Protect**: lines whose cut would starve a test, and lines in a peak
   window until the test reads.
-- **Test**: every line above r* on the platform and every line the
-  platform cannot see. Brand search by holdout; paid social, video and
-  outdoor by matched-area test ([geo test power](geo-test-power.md)).
+- **Test**: every line above r* on the platform and every line the platform
+  cannot see. Brand search by holdout; paid social and video by matched-area
+  test ([geo test power](geo-test-power.md)).
 - **Stage**: cut the certain lines first; start the tests in the first
   month; read at the test's end; decide next year's mix then. A full
   immediate percentage cut is a bet that average r is below r*.

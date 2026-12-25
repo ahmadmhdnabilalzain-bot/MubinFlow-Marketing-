@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import type { IntakeAgentsConfig } from "@payroll/marketing-runner";
 import {
-  conversationPass, filedText, INTERVIEW_MODEL, interviewFingerprint,
+  conversationPass, filedText, INTERVIEW_MODELS, interviewFingerprint,
   PRIVATE_DIR, readFiled, ROUND_DIR, ROUND_SIZE, SERVICES,
 } from "../../../../tools/lib/practice-gate.mjs";
 import { addSpend, modelAsk, newSpend, type Spend } from "./ask";
@@ -21,10 +21,12 @@ import { judge } from "./judge";
 import { insiderSession, outsiders } from "./sessions";
 import { todaysInterview } from "./today";
 import { writeUp } from "./write-up";
+import { SONNET, OPUS }
+  from "../../../../tools/lib/claude-pair.mjs";
 
 const ROOT = fileURLToPath(new URL("../../../..", import.meta.url));
-const PLAYER_MODEL = "claude-sonnet-5-6";
-const JUDGE_MODEL = "claude-opus-5-6";
+const PLAYER_MODEL = SONNET;
+const JUDGE_MODEL = OPUS;
 
 const { values: a } = parseArgs({ options: {
   label: { type: "string" }, n: { type: "string", default: "8" },
@@ -40,7 +42,6 @@ mkdirSync(CLIENTS, { recursive: true });
 
 const ask = modelAsk(outsiders());
 const cfg: IntakeAgentsConfig = { root: ROOT, session: insiderSession(),
-  model: INTERVIEW_MODEL,
   limits: { maxTurns: 14, maxSeconds: 420, maxCostMicros: 5_000_000 } };
 const save = (file: string, v: unknown) =>
   writeFileSync(file, filedText(v));
@@ -128,7 +129,7 @@ for (const c of results.flatMap((r) => r.spend.interview)) {
   total.costMicros += c.costMicros;
 }
 const round = { label: a.label, at: new Date().toISOString(),
-  model: INTERVIEW_MODEL, watched: a.watch,
+  models: INTERVIEW_MODELS, watched: a.watch,
   fingerprint, seconds: Math.round((Date.now() - t0) / 1000), total,
   results };
 save(path.join(DIR, "round.json"), round);

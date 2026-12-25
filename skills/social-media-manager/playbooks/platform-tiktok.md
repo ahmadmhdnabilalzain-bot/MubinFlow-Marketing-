@@ -91,16 +91,16 @@ prohibited paid categories (see below).
   Not one version posted once.
 - An agency that wants to automate posting: TikTok's own scheduler or
   an audited partner. Not a home-built uploader. [S81]
-- A clinic or advisory firm: organic educational posts only. Not
-  branded content or paid creators. [S86]
+- A clinic or advisory firm: organic educational posts only. Not branded
+  content. [S86]
 
 ## Prohibited paid categories
 
 TikTok's branded content policy lists prohibited industries that
 include some pharma, healthcare and cosmetic clinic content,
 professional services such as legal and accounting, weight loss and
-sensitive religious content. [S86] A clinic or an advisory firm does
-not run branded content or paid creators on TikTok until the policy
+sensitive religious content. [S86] A clinic or an advisory firm does not run
+branded content on TikTok until the policy
 page is re-read for that category; organic educational posts follow
 the community guidelines and client approval.
 

@@ -4,6 +4,9 @@ import type { Instrumentation } from "next";
 
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  const { renamedSettingNotes } =
+    await import("../../../tools/lib/renamed-settings.mjs");
+  for (const note of renamedSettingNotes(process.env)) console.warn(note);
   const { stopIfPayRefused } = await import("./server/pay-start");
   stopIfPayRefused(process.env);
   const { stopIfNoTalkStore } = await import("./server/talk-store-start");

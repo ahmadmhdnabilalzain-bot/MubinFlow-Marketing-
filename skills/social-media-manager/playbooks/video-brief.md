@@ -83,7 +83,7 @@ location, client approver for claims.
 ## Decision points
 
 - Who is on screen: a generated person, or the client's own staff in clips they
-  film. We sell no creator work or shoots (4so).
+  film. We sell no shoots (4so).
 - A trend format: only when the message survives the format; if the
   brand has to bend, skip it.
 - Medical content: the client's doctor approves the script before the

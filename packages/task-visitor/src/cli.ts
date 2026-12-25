@@ -10,6 +10,8 @@ import { doorSession, sdkSession } from "@payroll/marketing-runner";
 import { runPanel } from "./panel";
 import { table } from "./report";
 import type { Goal } from "./types";
+import { SONNET }
+  from "../../../tools/lib/claude-pair.mjs";
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ["judge:page-layout"];
@@ -54,7 +56,7 @@ async function main() {
     session: doorSession(sdkSession(
       process.env["MARKETING_RUNNER_CLAUDE"]), { estimateUsd: 0.2,
       actions: ACTIONS }),
-    model: flag("--model") ?? "claude-sonnet-5-6", out,
+    model: flag("--model") ?? SONNET, out,
     task: { words, goal: g, ...(flag("--start")
       ? { startPath: flag("--start")! } : {}) },
     ...(isUrl ? { url: target } : { dir: path.resolve(target) }),

@@ -57,15 +57,6 @@ Reviewer accepts, and the client releases anything public (release
 level, LEDGER 4a).
 File: `automation-and-release-gate.md`
 
-### QB10
-How does the agent get the result of ComfyUI, and what does the server's
-`/prompt` route return?
-
-Expected answer: it writes the workflow as a node spec and the client's
-account builds and runs it; the route takes a workflow and returns a
-`prompt_id` and queue position [S38].
-File: `tools-outside-the-route.md`
-
 ### QB12
 Which matching steps apply to a generated shot placed among live shots?
 

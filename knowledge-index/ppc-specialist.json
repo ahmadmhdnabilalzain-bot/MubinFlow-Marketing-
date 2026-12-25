@@ -1851,7 +1851,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"74afead0ee",
+   "hash":"46d89638ab",
    "tags":[
    "read","settings","sources","file","google","invented","planners",
    "assets"
@@ -1933,16 +1933,16 @@
   ]},
   {"file":
    "other-channel-test-brief.md",
-   "hash":"afa81f688a",
+   "hash":"ecafdc9d36",
    "tags":[
    "channel","budget","stop","check","reddit","result","rule","test"
   ],"sections":[
-   [1,1,"Playbook: pick and brief a test on a second-wave channel"],
-   [14,2,"Inputs"],
-   [21,2,"Steps"],
-   [42,2,"Quality gate"],
-   [50,2,"Hand-in"],
-   [55,2,"Choosing"]
+   [1,1,"Playbook: pick and brief a test on another channel"],
+   [13,2,"Inputs"],
+   [20,2,"Steps"],
+   [41,2,"Quality gate"],
+   [49,2,"Hand-in"],
+   [54,2,"Choosing"]
   ]},
   {"file":
    "rsa-assets-and-ad-strength.md",
@@ -2005,10 +2005,10 @@
   ]},
   {"file":
    "x-reddit.md",
-   "hash":"010a1e9f36",
+   "hash":"7ec37517d0",
    "tags":[
-   "reddit","targeting","budget","meta","reach","unverified",
-   "conversions","engagement"
+   "reddit","targeting","budget","reach","unverified","conversions",
+   "engagement","events"
   ],"sections":[
    [1,1,"X and Reddit ads: what each is for and how to set it up"],
    [15,2,"X"],
@@ -2204,9 +2204,9 @@
   ]},
   {"file":
    "demand-gen-youtube.md",
-   "hash":"ba8a0c8d97",
+   "hash":"0e5fbe7f55",
    "tags":[
-   "video","demand","target","campaigns","conversions","budget","reach",
+   "demand","target","video","campaigns","conversions","budget","reach",
    "times"
   ],"sections":[
    [1,1,"Playbook: build Demand Gen and YouTube"],
@@ -2214,11 +2214,11 @@
    [10,2,"Inputs"],
    [14,2,"Steps"],
    [42,2,"Decision points"],
-   [79,2,"Quality gate"],
-   [84,2,"Output"],
-   [88,2,"Failure modes"],
-   [94,2,"Spend guardrail"],
-   [98,2,"Effort"]
+   [76,2,"Quality gate"],
+   [81,2,"Output"],
+   [85,2,"Failure modes"],
+   [91,2,"Spend guardrail"],
+   [95,2,"Effort"]
   ]},
   {"file":
    "disapproval.md",
@@ -2460,7 +2460,7 @@
   ]},
   {"file":
    "meta-creative-formats.md",
-   "hash":"aa553018fa",
+   "hash":"2cd658022d",
    "tags":[
    "formats","test","concepts","product","offer","real","compliance",
    "judgment"
@@ -2649,7 +2649,7 @@
   ]},
   {"file":
    "spam-leads-fake-forms.md",
-   "hash":"d7690874dd",
+   "hash":"0ae1743cc2",
    "tags":[
    "leads","junk","forms","numbers","books","platform","segment","fake"
   ],"sections":[
@@ -2658,14 +2658,14 @@
    [14,2,"Inputs"],
    [21,2,"What counts as junk"],
    [33,2,"Steps"],
-   [88,2,"Decision points"],
-   [97,2,"Consent and data"],
-   [106,2,"Quality gate"],
-   [111,2,"Output"],
-   [115,2,"Failure modes"],
-   [124,2,"Worked example: Sahaab Skin Clinic"],
-   [135,2,"Spend guardrail"],
-   [140,2,"Effort"]
+   [87,2,"Decision points"],
+   [96,2,"Consent and data"],
+   [105,2,"Quality gate"],
+   [110,2,"Output"],
+   [114,2,"Failure modes"],
+   [123,2,"Worked example: Sahaab Skin Clinic"],
+   [134,2,"Spend guardrail"],
+   [139,2,"Effort"]
   ]},
   {"file":
    "testing.md",

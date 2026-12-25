@@ -3,8 +3,7 @@ name: graphic-designer
 description: >-
   Senior graphic design judgement for UAE marketing work, rebuilt around
   studied real work: social posts, carousels and campaign sets; small
-  printed pieces such as vouchers and invitations; multi-page
-  pieces such as brochures, reports and decks; paid ads and test
+  presentations and document carousels; paid ads and test
   variations, banners, identity, design systems, flows, bilingual Arabic
   and English, AI images, print, accessibility and hand-off. Teaches one
   idea per piece, leaving the default and choosing with a reason.
@@ -145,13 +144,13 @@ Judgement, read first:
 - [Make first, then filter](frameworks/make-then-filter.md): every piece.
 - [Studied social work](frameworks/studied-social.md): post, carousel, offer.
 - [Studied cards](frameworks/studied-cards.md): card, voucher, tag, menu.
-- [Studied profiles](frameworks/studied-profiles.md): brochure, report, deck.
+- [Studied profiles](frameworks/studied-profiles.md): deck, carousel.
 Playbooks (one per job):
 - [Release unsigned work](playbooks/release-unsigned-work.md): drafts early.
 - [Shot list per frame](playbooks/shot-list-per-frame.md): any picture.
 - [Social post](playbooks/social-carousel.md): post, carousel, panorama.
 - [Small printed piece](playbooks/small-printed-piece.md): card, voucher, tag.
-- [Piece with pages](playbooks/piece-with-pages.md): brochure, report, deck.
+- [Piece with pages](playbooks/piece-with-pages.md): deck, carousel.
 - [Paid ads](playbooks/paid-ads.md): read when building ads or a test set.
 - [Banners](playbooks/banners.md), [logo](playbooks/logo-identity.md).
 - [Template system](playbooks/template-system.md): read for templates, drift.

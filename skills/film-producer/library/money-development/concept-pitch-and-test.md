@@ -17,8 +17,8 @@ make it and measure.
 
 1. **The problem and the one message.** The client's goal in a line.
 2. **The idea.** One sentence, then one picture of the film.
-3. **Why it fits.** The viewer, the platform, the moment (see
-   `uae-shoot-windows.md` and `../../uae.md` for season and calendar).
+3. **Why it fits.** The viewer, the platform, the moment (see `../../uae.md`
+   for season and calendar).
 4. **What it takes.** Route, length, versions and time.
 5. **Risk and proof.** What could fail and the cheapest test.
 

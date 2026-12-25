@@ -156,10 +156,3 @@ Which matching can exact match get?
 Expected: Only queries with direct commercial intent.
 
 File: ads/ai-search-ads.md
-
-### Q73 (expert)
-IAB DOOH poster spec.
-
-Expected: 1080 x 1920 or 1920 x 1080, JPG BMP GIF, static, 72 DPI, 500 KB.
-
-File: ads/dooh.md

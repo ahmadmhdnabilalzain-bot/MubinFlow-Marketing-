@@ -22,7 +22,7 @@ const slug = String(CLIENT).toLowerCase().replace(/[^a-z0-9]+/g, "-")
 const dir = path.join(root, "internal", `INT-intake-${slug}`);
 writeCap(dir, 0.5);
 const w = await jobWorld();
-setChatPeople(runnerChatPeople("claude-sonnet-5-6"));
+setChatPeople(runnerChatPeople());
 const r = await w.w.flow.choose(CLIENT, "lean",
   { start: "2027-02-01", days: 30 }, SERVICE);
 if (!r.ok) throw new Error(r.code);

@@ -151,7 +151,7 @@
   ]},
   {"file":
    "comparative-and-endorsements.md",
-   "hash":"f4336b840a",
+   "hash":"b3a4fc6784",
    "tags":[
    "judgment","claim","reviews","client","advertising","date","label",
    "naming"
@@ -205,7 +205,7 @@
   ]},
   {"file":
    "content-types-and-disclosure.md",
-   "hash":"4eac0f3863",
+   "hash":"e30f64eafb",
    "tags":[
    "label","post","brand","product","sponsored","files","creator","first"
   ],"sections":[
@@ -214,29 +214,29 @@
    [57,2,"2. Four questions that sort a piece"],
    [75,2,"3. What each kind must carry"],
    [97,2,"4. Disclosure on each platform"],
-   [151,2,"5. Common cases"],
-   [172,2,"6. Failure modes"],
-   [186,2,"7. Worked example (fictional)"],
-   [203,2,"Choosing"]
+   [150,2,"5. Common cases"],
+   [171,2,"6. Failure modes"],
+   [185,2,"7. Worked example (fictional)"],
+   [202,2,"Choosing"]
   ]},
   {"file":
    "cookies-and-tracking.md",
-   "hash":"0d0020a782",
+   "hash":"7eb0fc6154",
    "tags":[
-   "consent","data","judgment","banner","client","tags","page","rule"
+   "consent","data","judgment","banner","client","tags","page","mode"
   ],"sections":[
    [1,1,"Cookies, pixels and tracking consent"],
    [9,2,"1. What the UAE law actually says"],
    [73,2,"2. Which standard to build to"],
    [105,2,"3. Pixels, conversion APIs and server-side tagging"],
-   [139,2,"4. Consent Mode v2"],
-   [181,2,"Choosing: basic or advanced consent mode, and the banner"],
-   [196,2,"5. Banner design: decision rules"],
-   [224,2,"6. Retention"],
-   [240,2,"7. Children"],
-   [253,2,"8. Audit order when tracking is \"broken\" or \"risky\""],
-   [267,2,"9. Worked mini-examples (fictional clients)"],
-   [288,2,"10. Hold the item and ask the client in writing"]
+   [137,2,"4. Consent Mode v2"],
+   [179,2,"Choosing: basic or advanced consent mode, and the banner"],
+   [194,2,"5. Banner design: decision rules"],
+   [222,2,"6. Retention"],
+   [238,2,"7. Children"],
+   [251,2,"8. Audit order when tracking is \"broken\" or \"risky\""],
+   [265,2,"9. Worked mini-examples (fictional clients)"],
+   [286,2,"10. Hold the item and ask the client in writing"]
   ]},
   {"file":
    "copyright-performers-and-recordings.md",
@@ -520,7 +520,7 @@
   ]},
   {"file":
    "licence-record.md",
-   "hash":"3b22477dbc",
+   "hash":"3a4c683b3c",
    "tags":[
    "licence","asset","paid","record","date","client","term","logos"
   ],"sections":[
@@ -529,12 +529,12 @@
    [30,2,"2. The fields"],
    [78,2,"3. Reading a licence: rules"],
    [95,2,"4. By asset type: what usually goes wrong"],
-   [135,2,"5. AI-generated assets: the tool's terms are the licence"],
-   [161,2,"6. Expiry and the live-content rule"],
-   [175,2,"7. The record as a template"],
-   [198,2,"8. Failure modes"],
-   [212,2,"9. Worked example (fictional)"],
-   [227,2,"Choosing the record depth"]
+   [134,2,"5. AI-generated assets: the tool's terms are the licence"],
+   [160,2,"6. Expiry and the live-content rule"],
+   [174,2,"7. The record as a template"],
+   [197,2,"8. Failure modes"],
+   [211,2,"9. Worked example (fictional)"],
+   [226,2,"Choosing the record depth"]
   ]},
   {"file":
    "map-of-regulators.md",
@@ -775,7 +775,7 @@
   ]},
   {"file":
    "preflight-check.md",
-   "hash":"1e7cc360f3",
+   "hash":"ca50aece42",
    "tags":[
    "gate","done","client","item","permits","record","file","read"
   ],"sections":[

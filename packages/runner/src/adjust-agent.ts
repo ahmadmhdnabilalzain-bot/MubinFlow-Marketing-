@@ -2,6 +2,7 @@
 // the client's change request in the chat, says it back, and records it
 // only when the client confirms. Its words are its own; the host's
 // gates are in `marketingAdjustChat`.
+import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type {
   MarketingAdjustAgent, MarketingAdjustAgentInput,
@@ -73,7 +74,7 @@ export function runnerAdjustAgent(cfg: IntakeAgentsConfig,
       ...(i.notice ? { refusedBecause: i.notice } : {}) }, null, 1)),
     "Take your next turn."].join("\n\n");
     const r = await marketingRunnerOne(cfg, stats, "account-manager",
-      RULES, REPLY, Turn, first);
+      `${RULES}\n${fiveServicesRule(cfg.root)}`, REPLY, Turn, first);
     if (!r.value) throw new Error(r.error ?? "no turn");
     return r.value;
   };

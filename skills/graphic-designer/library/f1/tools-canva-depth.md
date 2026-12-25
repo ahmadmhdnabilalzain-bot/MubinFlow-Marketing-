@@ -61,7 +61,7 @@ Nothing goes live or public without a release
 - Colour: exports are RGB; a PDF for print may offer CMYK on certain
   plans [unverified]; confirm with the printer and a proof.
 - Layout: no true baseline grid or paragraph styles; long documents
-  fight it (`long-documents.md`).
+  fight it.
 - Type: advanced OpenType features and Arabic shaping edge cases;
   test every Arabic line.
 - Vector control: limited node editing; use Inkscape for shapes

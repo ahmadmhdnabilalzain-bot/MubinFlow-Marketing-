@@ -1,4 +1,4 @@
-# Podcast and audio clips
+# Audio and talk clips
 
 Verified: 2026-12-13
 
@@ -10,9 +10,8 @@ and audio. Sound rights are in
 ## When to use, and when not
 
 Use when the client has a talk worth cutting: a founder interview, a
-panel, a Space, a LIVE, a webinar, a video podcast. Do not make a
-podcast for a client with nothing to say twice a month; the clip pool
-dries and the show dies at episode six. A talk with a regulated
+panel, a Space, a LIVE, a webinar. We make no
+podcast or radio show. A talk with a regulated
 speaker (a doctor, a lawyer, a financial adviser) needs the
 [pre-flight check](../../../compliance/preflight-check.md) on the clip,
 because a clip strips the caveat that sat around the sentence.
@@ -113,4 +112,4 @@ sheet is the proof of what was said.
 - A regulated speaker: the pre-flight check on each clip. Not the
   whole talk once.
 - A panel: one clip per speaker with consent. Not the loudest only.
-- A client with little to say: no podcast; use short talks.
+- A client with little to say: use short talks.

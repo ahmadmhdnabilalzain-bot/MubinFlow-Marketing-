@@ -188,7 +188,7 @@ rule above applies.
    seconds; sample not shown, so use as direction [S111]. A
    proverb as an opener must pass the Arabic gate (4me); Arabic
    lines in this file go through it.
-5. **Arabic hook patterns for the first seconds** [judgment]. Write each
+4. **Arabic hook patterns for the first seconds** [judgment]. Write each
    hook for the Arabic ear first; never translate the English line.
    - *A fact in a pair*: two verbs of equal weight and one fact,
      "نحمّص ونوصّل" (we roast and we deliver).
@@ -203,7 +203,7 @@ rule above applies.
    Say the line aloud: it must end inside the hook window, and the
    muted read must still work on screen. Pairing and rhythm are in
    [Arabic craft](arabic-craft.md).
-6. In Ramadan evening viewing and buying rise; the Social Media
+5. In Ramadan evening viewing and buying rise; the Social Media
    Manager chooses the time ([seasonal copy](../playbooks/seasonal-copy.md)).
 
 ## Who does the in-person part

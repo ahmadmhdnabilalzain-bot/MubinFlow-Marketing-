@@ -33,7 +33,8 @@ const fields = (goal: Goal, platforms: Platform[]) => ({
   monthlyAdBudgetAed: 6000, tier: null, accounts: {
     "snapchat-profile": "0f8fad5b-d9cb-469f-a165-70867728950e",
     "linkedin-page": "107655573", "linkedin-admin": "yes",
-    "reddit-pixel": "yes", "reddit-profile": "yes" },
+    "reddit-pixel": "yes", "reddit-profile": "yes", "meta-page": "yes",
+    "tiktok-identity": "yes", "x-payment": "yes" },
   ...(goal === "enquiries" || goal === "bookings"
     ? { destination: FORM_DESTINATION } : {}) });
 

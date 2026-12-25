@@ -20,8 +20,7 @@ formats and limits from `platform-specs`.
 
 1. List the pieces and the reading mode of each (scan, study,
    reference, glance). Done when each piece has one mode.
-2. Choose the format file and read it: [long
-   documents](long-documents.md),
+2. Choose the format file and read it:
    [slides](slide-design.md),
    [share images](share-image-matrix.md),
    [stickers](stickers.md). Done when the limits are

@@ -3,27 +3,6 @@
 Answer from the pack alone. Technical questions only. Levels: expert,
 selection (given a brief, which approach, why not the others).
 
-### D7-Q61 (expert)
-May a hybrid shoot sheet carry a contingency line?
-
-Expected: No: an overrun is a new order; only a shoot budget kept apart may.
-
-File: frameworks/hybrid-shoot-and-quotes.md
-
-### D7-Q62 (expert)
-Quote over 14 days old at issue?
-
-Expected: Re-ask; the line is [unverified] until reconfirmed.
-
-File: frameworks/hybrid-shoot-and-quotes.md
-
-### D7-Q63 (selection)
-One blended line for shoot and plates?
-
-Expected: No; it hides which part is multiplied.
-
-File: frameworks/hybrid-shoot-and-quotes.md
-
 ### D7-Q64 (expert)
 How many stills for a carousel?
 
@@ -197,24 +176,3 @@ Steady mix across months: this playbook?
 Expected: No; one sheet times the months is enough.
 
 File: playbooks/cost-a-multi-month-package.md
-
-### D7-Q88 (expert)
-Where may contingency sit?
-
-Expected: Only in a shoot budget kept apart from the sheet.
-
-File: playbooks/cost-a-hybrid-shoot.md
-
-### D7-Q89 (expert)
-How is the 20% applied?
-
-Expected: To the shooter's own price (4gc).
-
-File: playbooks/cost-a-hybrid-shoot.md
-
-### D7-Q90 (selection)
-A shoot-only brief: this playbook?
-
-Expected: No; the field-work playbook.
-
-File: playbooks/cost-a-hybrid-shoot.md

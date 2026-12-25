@@ -261,19 +261,6 @@ those opened again for this pack are listed.
 - supports: contract proofing is tied to ISO 12647; colour-accurate
   proofs and matching conditions are prerequisites
 
-## S78
-- title: Sign legibility, letter height and viewing distance
-- publisher: results from a search (MUTCD criterion, FHWA study)
-- url: https://www.fhwa.dot.gov/publications/research/safety/15027/004.cfm
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: nothing confirmed: on 2026-12-24 robots.txt could not be read, so
-  nothing was read. Lines cite it as [unverified] for: about 30 ft of reading
-  distance per inch of letter height; up to 40 ft per inch for good vision;
-  the page itself was seen in a search summary, not opened; the maker's table
-  wins
-
 ## S79
 - title: Halal National Mark, MoIAT
 - publisher: Ministry of Industry and Advanced Technology (UAE)
@@ -400,61 +387,6 @@ those opened again for this pack are listed.
   maximum ink runs from 330 per cent (ISO Coated v2) to 220 per cent
   (newspaper profile)
 
-## S5206
-- title: ID card size, layout and artwork: CR80 templates
-- publisher: InstantCard
-- url: https://instantcard.net/card-layout-and-artwork/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: slot is 14.7 x 3.2 mm, 5 mm from the edge, keep-out 24.9 x
-  13.3 mm; bleed 1/16 in; keep 2 mm clear round an exposed chip; punch
-  only cards made for it when contactless
-
-## S5207
-- title: CR80 ID card size and specs
-- publisher: IDCoast
-- url: https://idcoast.com/guides/cr80-id-card-size-and-specs
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: ISO/IEC 7810 ID-1 nominal 85.60 x 53.98 mm; 30 mil (about
-  0.762 mm) PVC; slot 9/16 x 1/8 in, 3/16 in below the top edge; safe
-  area 0.1 in; a clear holder needs no slot
-
-## S5208
-- title: ID card size: 3.375 x 2.125 in
-- publisher: NameBadge
-- url: https://www.namebadge.com/learn/id-cards-printing/id-card-size-dimensions
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: CR80 is usually 30 mil (0.76 mm) thick and fits standard holders,
-  lanyards, slot punches and readers; page opened 2026-12-24 and its terms
-  found
-
-## S5209
-- title: UAE bans single-use plastic cups, straws, bags and food containers
-- publisher: Plastics News
-- url: https://www.plasticsnews.com/public-policy/sp-uae-single-use-plastic-ban-2026/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: from 1 January 2024 single-use bags of any material, paper
-  included, under 50 microns are banned; paper, wood, recycled plastics are
-  exempt as materials; exemptions include garbage, medicine and fresh-food
-  bags; page opened 2026-12-24 and its terms found
-
-## S5210
-- title: Abu Dhabi Emirate Single Use Plastic Policy
-- publisher: Environment Agency Abu Dhabi
-- url: https://www.ead.gov.ae/-/media/Project/EAD/EAD/Documents/KnowledgeHub/LawsandPolicies/en/SINGLEUSEPLASTICPOLICY313.pdf
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: the emirate has its own single-use plastic policy; read the current
-  text before any bag spec; page opened 2026-12-24 and its terms found
-
 ## S5211
 - title: Print FAQ: bleed, line weights, foil, letterpress, die cuts
 - publisher: Print Peppermint
@@ -501,40 +433,6 @@ those opened again for this pack are listed.
   fibre with controlled wood for the balance (a printer's summary, not
   the standard)
 
-## S5215
-- title: How small can embroidery text be?
-- publisher: Digitizing Craft
-- url: https://www.digitizingcraft.com/blogs/digitizing-tips/how-small-can-embroidery-text-be
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: capitals 6 mm or more on polos, twill, denim, caps; 4 to 5
-  mm only with 60 wt thread, small needle, stable fabric, block
-  letters; lowercase x-height 4 mm; under 4 mm is texture; stitch
-  formats such as DST do not rescale, resize 10 to 20 per cent at most
-
-## S5216
-- title: Left chest logo size and placement
-- publisher: Sassy Digitizing
-- url: https://sassydigitizing.com/blog/embroidery/left-chest-digitizing
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: standard left-chest logo is 3.5 to 4 inches wide on polos; page
-  opened 2026-12-24 and its terms found
-
-## S5217
-- title: Health and safety rules and regulations handbook, June 2024
-- publisher: Dubai World Trade Centre, hosted copy
-- url: https://www.arabplast.info/DWTC_Health_and_Safety_Rules_and_Regulations_June_2024.pdf
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: stands in the concourses: maximum height 4 m and subject
-  to health and safety approval; banner and display material strictly
-  inside the stand area; work above 2 m needs safe access (excerpt, a
-  hosted copy; the venue's current manual governs)
-
 ## S5218
 - title: Offset vs digital printing: how to pick the right one
 - publisher: MPress
@@ -579,27 +477,6 @@ those opened again for this pack are listed.
 - supports: Arafah Day, Eid Al Adha (three days) and Hijri New Year
   are listed by Hijri date; Islamic holidays are determined by moon
   sighting
-
-## S5222
-- title: General food labelling requirements, Code of Practice 05 of 2019
-- publisher: Abu Dhabi Agriculture and Food Safety Authority
-- url: https://www.adafsa.gov.ae/CMS/Guidelines/Code%20of%20Practice%20No.%20(05)%20of%202019%20General%20Food%20Labelling%20Requirements.pdf
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: a food code of practice exists; validity dates are not written on
-  the Arabic sticker but on the original label (; the client reads the full
-  text); page opened 2026-12-24 and its terms found
-
-## S5223
-- title: United Arab Emirates: labeling and marking requirements
-- publisher: Export.gov (archived)
-- url: https://legacy.export.gov/article?id=United-Arab-Emirates-labeling-marking-requirements
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: labels in Arabic only or Arabic and English; Arabic
-  stickers are accepted (archived page, excerpt)
 
 ## S5224
 - title: Book spine width calculator
@@ -654,37 +531,6 @@ those opened again for this pack are listed.
 - retrieved: 2026-12-13
 - tier: S
 - supports: 4 mils is exactly 0.004 in and 101.6 microns (mil x 25.4)
-
-## S5229
-- title: Imprint everything: a guide to printing methods
-- publisher: Promotion Select
-- url: https://www.promotionselect.com/blog/imprint-everything-a-guide-to-printing-methods
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: pad printing suits oddly shaped or rounded hard items such as
-  tumblers, glasses, pens; page opened 2026-12-24 and its terms found
-
-## S5230
-- title: The ultimate guide to roller banner dimensions and artwork setup
-- publisher: The Print Warehouse
-- url: https://theprintwarehouse.uk/blog/roller-banner-dimensions
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: an 800 x 2000 mm banner is set up at 806 x 2006 mm, 3 mm extra all
-  round; page opened 2026-12-24 and its terms found
-
-## S5231
-- title: Full-colour printed lanyards
-- publisher: Pinpops
-- url: https://www.pinpops.eu/en/sublimation-printed-lanyard/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: sublimation allows unlimited colours and gradients, the
-  dye infused into the fabric; stock widths 10, 15, 20 and 25 mm; the
-  maker publishes artwork instructions per width
 
 ## S7900
 - title: Guide for Calorie Declaration in Food Establishments (v30, 22 Nov 2020)
@@ -1078,16 +924,6 @@ those opened again for this pack are listed.
 - retrieved: 2026-12-14
 - tier: P
 - supports: 25 MB limit for personal Gmail accounts
-
-## S17207
-- title: International Article Number (EAN)
-- publisher: Wikipedia
-- url: https://en.wikipedia.org/wiki/International_Article_Number
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: GTIN-13 check digit is modulo 10 with alternating weights
-  3 and 1; last data digit has weight 3; quiet zone is required
 
 ## S34400
 - title: vCard Elements registry (properties, parameters, values)

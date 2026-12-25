@@ -3,12 +3,6 @@
 Answer from the pack alone. Each names the file that holds it. Labels: basic,
 expert, selection (choose an approach, say why not the others).
 
-### M22: basic
-Which months have the most rain days?
-
-Answer: December to March (3.8, 5.5, 4.7, 5.8 days); hold a cover set and a
-weather call. File: `uae-shoot-windows.md`.
-
 ### M25: basic
 What does every sentence of a treatment have to be?
 
@@ -54,15 +48,6 @@ What is the series bible's buffer rule?
 
 Answer: Never release the last finished episode; keep at least two ahead,
 because the buffer is the series' float. File: `series-bible.md`.
-
-### M36: selection
-Brief: a 30 s film needing a terrace in August, small crew, tight budget. Which
-approach and why not the others?
-
-Answer: Dawn window shoot (sunrise 05:53) with interiors after 08:00 fits the
-heat and crew; midday shoot does not fit 42 C and talent in layers; a generated
-terrace fits only if the real place is not the point. File:
-`uae-shoot-windows.md`.
 
 ### M40: selection
 A closed-set series with recurring cast and one house. Which shoot structure?

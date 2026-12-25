@@ -1,7 +1,7 @@
 # Platform policy rows: the reviewer's pre-flight for Meta, TikTok and Google
 
 Read before paid work goes to a platform: an advert, a boosted post, a
-shopping feed, a creator brief. The platform's own review is the last
+shopping feed. The platform's own review is the last
 word and the policy text is the platform's to change; this file is the
 reviewer's pre-flight: which areas to read, in what order, what to write,
 and what a pass can and cannot mean. The policy content per platform, with

@@ -27,24 +27,6 @@ Expected answer: Credit the artist in the video description; tracks marked
 attribution not required need no credit. [S3]
 File: `music-and-sound.md`
 
-### Q4
-RIGHTS: A customer posts a good clip of a Rimal Roastery order. May the agency
-reuse it on the brand account?
-
-Expected answer: Only with written permission covering the intended uses,
-saved with the post link and date; others in frame need consent, and the
-trending sound must be cleared for a business account. [judgment][S1]
-File: `ugc-and-rights.md`
-
-### Q5
-RIGHTS: Who owns the copyright in a video a creator makes for the client when
-there is no written agreement, and what does the brief fix?
-
-Expected answer: Judgment: the maker usually keeps it; the brief and contract
-must state usage rights: channels, paid use, duration, territory, exclusivity
-and raw files. [judgment]
-File: `ugc-and-rights.md`
-
 ### Q6
 DISCLOSURE: When does YouTube require creators to disclose AI use, and give
 one example that needs no disclosure.
@@ -126,15 +108,6 @@ Expected answer: No more than three flashes in any one-second period, unless
 below the general and red flash thresholds. [S6]
 File: `accessibility.md`
 
-### Q18
-Where does the pack send an agent for who needs a UAE Advertiser Permit,
-and what must be on file before a creator posts?
-
-Expected answer: The compliance pack's advertiser and creator permits
-file; the permit number, or the reason none is needed, is on file and
-shown on the account before posting.
-File: `ugc-and-rights.md`
-
 ### Q19
 Where does the pack send an agent for permit, filming and drone rules, and may
 the agent quote a fee from memory?
@@ -181,3 +154,11 @@ Name the licence of FFmpeg and the caution for shipping it.
 Expected answer: LGPL 2.1 or later; optional parts under GPL make the whole
 build GPL if used. [S18]
 File: `programmatic-video.md`
+
+### Q26
+The client sends their own clip for an ad. When does the agent refuse it?
+
+Expected answer: Out of focus at the key moment, faces in shadow, speech
+unintelligible, wrong orientation, under about 1080p, or a person shown
+without a consent form on file. [judgment]
+File: `phone-shooting.md`

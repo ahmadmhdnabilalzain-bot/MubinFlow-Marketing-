@@ -1,9 +1,9 @@
-# Playbook: link building and digital PR
+# Playbook: link building
 
 Trigger: strategy calls for authority growth and the technical and
 content layers are healthy. Inputs: `seo-audit` link profile,
-`budget-allocation` (effort and any sponsorship spend), `copy-deliverable`
-(assets), the `marketing-strategy`, assets and spokespeople the client has.
+`budget-allocation` (effort), `copy-deliverable`
+(assets), the `marketing-strategy`, assets the client has.
 Output: a link plan within the `seo-change-set`/report cadence, outreach list.
 
 Verified: 2026-12-14. Filter every idea through
@@ -18,8 +18,8 @@ Its spam policy also lists excessive link exchanges, automated link creation, a
 link required by contract terms with no right to qualify it, advertorials and
 guest posts with optimised anchors, low-quality directory links, and widely
 distributed widget or footer links [S17040]. Allowed work: creating assets worth
-citing, public relations, partnerships, sponsorships with qualified links, local
-community links, suppliers and association listings, recovering unlinked
+citing, partnerships, local community links, suppliers and association
+listings, recovering unlinked
 mentions, fixing broken links to the client.
 
 ## Steps
@@ -31,15 +31,14 @@ mentions, fixing broken links to the client.
    can deliver: original data (survey, anonymised aggregates), a tool or
    calculator, an expert guide, a local guide, a study with a named
    expert. Done when each asset has an owner and a date.
-3. List targets by type: trade and business media, industry
-   associations, free zone and chamber newsletters, universities,
-   suppliers, local community sites. Score by the five questions in the
+3. List targets by type: industry associations, free zones and chambers,
+   universities, suppliers, local community sites. Score by the five questions
+   in the
    [quality framework](../frameworks/link-quality-spam.md).
-4. Pitch with a reason for that editor's readers; a named spokesperson;
-   data in the pitch. Done when each pitch is individually written.
-5. The client sends each pitch and follow-up; you draft. Follow up once
-   after about a week; then stop. Never send a
-   mass template with exact-match anchor requests.
+4. Draft a short note for each target with a reason for its readers. We do
+   no PR or press work.
+5. The client sends each note; you draft. Never send a mass template with
+   exact-match anchor requests.
 6. Track in a sheet: target, date, response, link, anchor, follow or
    `nofollow`, page linked. Done when every win has a live URL checked.
 7. Reclaim: unlinked mentions and broken backlinks (301 the dead page to
@@ -64,11 +63,10 @@ about attributes; an editor decides.
 
 ## Choosing the tactic
 
-- Brief: has data or an expert. Digital PR with a data asset; best
-  durable return. Does not fit: no spokesperson.
-- Brief: local business. Chamber, association, supplier, sponsor and
-  local news links first. Why not national outreach: low relevance.
-- Brief: brand with press mentions but no links. Reclaim unlinked
+- Brief: has data or an expert. A data asset on the
+  client's own page; best durable return.
+- Brief: local business. Chamber, association, supplier and local links first.
+- Brief: brand with mentions but no links. Reclaim unlinked
   mentions; cheapest links there are.
 - Brief: new site, no assets. Fix content and profiles; link
   building waits. Why not paid links: spam policy [S17040].
@@ -77,15 +75,13 @@ about attributes; an editor decides.
 
 ## UAE angle
 
-Relationships matter; PR in English and Arabic reaches different
-publications. Public sector, free zones and chambers sit in the
-business ecosystem; sponsor or speak at events where the client's
-expertise is real. Do not buy "UAE news site" placements sold in
+Public sector, free zones and chambers sit in the business
+ecosystem. Do not buy "UAE news site" placements sold in
 packages; they are paid links regardless of the wrapper. [S17040]
 
 ## Decision points
 
-- If the client has no story, spokesperson or data: do not run outreach;
+- If the client has no data or asset:
   spend the time on content and local profile work.
 - A vendor offers a guaranteed number of links: decline.
 - A guest post: acceptable only as genuine editorial content for that

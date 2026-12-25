@@ -3,30 +3,6 @@
 Tags: [core], [expert] (a third of the set), [selection]. Technical
 questions only. A grader scores each answer against the file named.
 
-### Q19 [core]: what must an email's creative start with?
-Expected answer: The subject and preview text, written first; the body has one
-job and one button.
-File: email-web-app-direction.md
-
-### Q20 [core]: how is an Arabic email set up?
-Expected answer: dir=rtl on the container, layout mirrored, tested with real
-Arabic names; logos and numerals not mirrored.
-File: email-web-app-direction.md
-
-### Q21 [core]: where do you check email CSS support?
-Expected answer: The Can I email feature list, per feature, before design.
-File: email-web-app-direction.md
-
-### Q22 [core]: what is the glance test for outdoor?
-Expected answer: If it does not read in about three seconds at board distance,
-cut it; one image, one line, one logo, both languages at full size.
-File: ooh-cinema-direction.md
-
-### Q23 [core]: how does cinema direction differ from roadside?
-Expected answer: Sound-first, captive audience, 30 s main cut and 10 s tag,
-mixed for the room; a social cut projected fails.
-File: ooh-cinema-direction.md
-
 ### Q24 [core]: what are the six tests of a green claim?
 Expected answer: Truthful; clear; no omission; fair comparison; full life
 cycle; substantiated.

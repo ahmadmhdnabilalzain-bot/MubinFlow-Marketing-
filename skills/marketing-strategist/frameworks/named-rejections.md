@@ -1,8 +1,8 @@
 # Named rejections: what the agency will not do
 
-Read before approving any tactic, a creator brief, a growth idea, or a
-client request that sounds like a shortcut. Each item is refused
-whoever asks. Say no on paper, name the rule, offer the lawful route.
+Read before approving any tactic, a growth idea, or a client request that sounds
+like a shortcut. Each item is refused whoever asks. Say no on paper, name the
+rule, offer the lawful route.
 
 ## The list
 

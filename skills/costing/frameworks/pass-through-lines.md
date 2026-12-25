@@ -9,8 +9,8 @@ Use for what is listed beside the sheet total, at what it costs the
 agency, never marked up (owner, LEDGER 4ml).
 
 ## The three
-- Permits and licences from authorities (a filming permit, a media
-  permit) and other government fees: the issuer's published figure.
+- Permits and licences from authorities (a media permit) and other government
+  fees: the issuer's published figure.
 - Third-party licences: music, stock, fonts, creator rights: the
   rights holder's own quote.
 - Printing: the higher end of three dated UAE sources.
@@ -37,20 +37,15 @@ lapse date. Fewer than three readable: no line, and the quotation waits.
   the Account Manager to obtain it.
 - Never fold a licence into a service line to avoid a second line.
 
-## Worked
-A client asks for a licensed song in a film: Account Manager gets the
-licence quote (invented figure, USD 490); the sheet lists it at that
-figure apart. The film and voice lines are unchanged.
-A filming permit (invented figure): the authority's page, read today,
-lists USD 270; the line is USD 270 apart, issuer and date named.
-Printing 50 flyers (invented): three dated quotes, USD 245, 300 and
-272; the line is USD 300 apart, the higher end, nothing added.
+## Worked A client asks for a licensed song in a film: Account Manager gets the
+licence quote (invented figure, USD 490); the sheet lists it at that figure
+apart. The film and voice lines are unchanged. A media permit (invented figure):
+the authority's page, read today, lists USD 270; the line is USD 270 apart,
+issuer and date named. Printing 50 flyers (invented): three dated quotes, USD
+245, 300 and 272; the line is USD 300 apart, the higher end, nothing added.
 
-## Wrong lines to correct
-- "Talent at cost", "crew at cost", "voice-over at cost": rewrite as a
-  field-work line with its three sources (worked: a 2-day crew quote
-  of USD 10,300 plus sources of 11,200 and 9,900 gives 11,200, the
-  higher end, not 10,300).
+## Wrong lines to correct - "Talent at cost", "crew at cost": remove the line;
+we sell no shoots.
 - A permit or music licence the client asked for stays at the
   issuer's figure; a fine is never a line. Printing is not "at the
   printer's quote": it takes three dated sources.
@@ -64,10 +59,9 @@ date read before acting.
 
 ## Choosing
 - Apart, never cost times a number: permits (issuer's figure), third-party
-  licences (rights holder's quote), printing (three dated sources).
-  On the sheet at the fixed price: the agency's own API work. On the field-work
-  card: shoots and real-world services (+ 20% on a shoot and on outside
-  talent, 4hp).
+  licences (rights holder's quote), printing (three dated sources). On the sheet
+  at the fixed price: the agency's own API work. We sell no shoots and arrange
+  no real-world service.
 - A licence the client asked for: an apart line with the issuer's
   quote and its dates. A track the agency's own music tool makes: no
   licence line (the card prices the generation); none goes to a client.

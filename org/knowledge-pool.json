@@ -661,84 +661,84 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2653,
-   "bytes": 14895905
+   "files": 2651,
+   "bytes": 14878890
   },
   "logo-and-identity/studies": {
-   "files": 2157,
-   "bytes": 10855957
+   "files": 2147,
+   "bytes": 10789052
   },
   "social-content/studies": {
-   "files": 2388,
-   "bytes": 12337535
+   "files": 2386,
+   "bytes": 12320283
   },
   "social-campaigns/studies": {
-   "files": 2489,
-   "bytes": 12870436
+   "files": 2487,
+   "bytes": 12853575
   },
   "website/craft": {
-   "files": 1618,
-   "bytes": 10463566
+   "files": 1617,
+   "bytes": 10447956
   },
   "logo-and-identity/craft": {
-   "files": 851,
-   "bytes": 5710876
+   "files": 849,
+   "bytes": 5691305
   },
   "social-content/craft": {
-   "files": 1516,
-   "bytes": 9905203
+   "files": 1515,
+   "bytes": 9885296
   },
   "seo-geo/craft": {
-   "files": 890,
-   "bytes": 6130898
+   "files": 888,
+   "bytes": 6105538
   },
   "social-campaigns/craft": {
-   "files": 1518,
-   "bytes": 10006142
+   "files": 1517,
+   "bytes": 9990217
   },
   "ugc-photo-video/craft": {
    "files": 1428,
-   "bytes": 9633318
+   "bytes": 9621981
   },
   "website/order-steps": {
    "files": 56,
-   "bytes": 402434
+   "bytes": 402030
   },
   "logo-and-identity/order-steps": {
-   "files": 34,
-   "bytes": 232045
+   "files": 33,
+   "bytes": 224923
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 362208
+   "bytes": 361958
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 146820
+   "bytes": 146293
   },
   "social-campaigns/order-steps": {
    "files": 42,
-   "bytes": 287835
+   "bytes": 287470
   },
   "ugc-photo-video/order-steps": {
    "files": 34,
-   "bytes": 244131
+   "bytes": 230406
   },
   "website/rules": {
    "files": 32,
    "bytes": 276449
   },
   "ugc-photo-video/studies": {
-   "files": 856,
-   "bytes": 4988948
+   "files": 854,
+   "bytes": 4974577
   },
   "seo-geo/studies": {
-   "files": 730,
-   "bytes": 4164219
+   "files": 728,
+   "bytes": 4147324
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 257796
+   "bytes": 257669
   },
   "seo-geo/rules": {
    "files": 27,
@@ -750,27 +750,27 @@
   },
   "website/review-bar": {
    "files": 278,
-   "bytes": 1492177
+   "bytes": 1490734
   },
   "logo-and-identity/review-bar": {
    "files": 245,
-   "bytes": 1385244
+   "bytes": 1383801
   },
   "social-content/review-bar": {
    "files": 272,
-   "bytes": 1481643
+   "bytes": 1480043
   },
   "seo-geo/review-bar": {
    "files": 252,
-   "bytes": 1432026
+   "bytes": 1430583
   },
   "social-campaigns/review-bar": {
    "files": 281,
-   "bytes": 1518089
+   "bytes": 1516646
   },
   "ugc-photo-video/review-bar": {
    "files": 263,
-   "bytes": 1461663
+   "bytes": 1460220
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -786,7 +786,7 @@
   },
   "logo-and-identity/taste": {
    "files": 141,
-   "bytes": 402822
+   "bytes": 402740
   },
   "social-content/taste": {
    "files": 77,
@@ -809,9 +809,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "cdba10115f19fe80",
+   "7d0ecffe19709790",
    "rules",
-   323877
+   323874
   ],
   "docs": {
    "benchmarks": {
@@ -10913,7 +10913,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "3c77c9fb698e89b2",
+     "1784b26c5fd3d758",
      "order-steps",
      32894
     ]
@@ -12081,16 +12081,16 @@
      "asset-verdicts.md": [
       "Checklist: asset verdicts for a regulated launch",
       "Use before a launch with claims. One verdict pe...",
-      "0977f6ec45c1c07b",
+      "d9d80358d9ff13a9",
       "review-bar",
-      3046
+      2873
      ],
      "brief-coverage.md": [
       "Checklist: brief to deliverable",
       "Run before you sign a set of deliverables for a...",
-      "73e998793f0de93a",
+      "76f554001ba31eeb",
       "review-bar",
-      1038
+      996
      ],
      "brief-standard.md": [
       "Checklist: the standard an internal brief must...",
@@ -12102,9 +12102,9 @@
      "client-facing-pages.md": [
       "Checklist: client-facing pages",
       "Run on every page the client will read: strateg...",
-      "1bbe7d9df51233d3",
+      "f10d467583733c40",
       "review-bar",
-      1037
+      911
      ],
      "client-report-review.md": [
       "Checklist: client report review",
@@ -12137,9 +12137,9 @@
      "onboarding-review.md": [
       "Checklist: onboarding review",
       "For `client-brief`, `access-checklist` and `onb...",
-      "e322ffeedefd6c38",
+      "52f9491aeb9113eb",
       "review-bar",
-      3039
+      3013
      ],
      "recommendation-checks.md": [
       "Checklist: agency-recommendation before it goes...",
@@ -12167,9 +12167,9 @@
      "agency-recommendation-rimal.md": [
       "What the agency recommends (`agency-recommendat...",
       "outside, with every part of the agency, and rea...",
-      "062da8009d68c9de",
+      "6620cade8dc7597a",
       "studies",
-      7769
+      7734
      ],
      "client-update-sahaab.md": [
       "Weekly client update and meeting notes (`client...",
@@ -12209,18 +12209,18 @@
      "work-request-rimal.md": [
       "Client request turned into an internal brief (`...",
       "Sender: Layla, founder. Date: 2026-10-21. Chann...",
-      "095eeb80b70e9a89",
+      "50c5a8785e6a582c",
       "order-steps",
-      2884
+      2871
      ]
     },
     "frameworks": {
      "account-financials.md": [
       "Framework: account financials",
       "Verified: 2026-12-10.",
-      "32d9cdf228bcdd56",
+      "9e3644db5fc5b910",
       "craft",
-      5534
+      5520
      ],
      "account-health-metrics.md": [
       "Framework: account health, churn signals and gr...",
@@ -12239,9 +12239,9 @@
      "bad-news-recovery.md": [
       "Framework: bad news and service recovery",
       "Missed target, agency error, platform failure,...",
-      "255ab4d222aa7d71",
+      "8fda58517481cb4f",
       "craft",
-      6240
+      6228
      ],
      "bilingual-memo.md": [
       "Framework: bilingual decision memo (Arabic and...",
@@ -12260,9 +12260,9 @@
      "commercial-basics.md": [
       "Framework: commercial basics for the Account Ma...",
       "Verified: 2026-12-06 (UAE invoicing and cheque...",
-      "552b4266b250eede",
+      "dfcadd4215ae5e6e",
       "craft",
-      6165
+      6135
      ],
      "communication-cadence.md": [
       "Framework: communication cadence and channel rules",
@@ -12338,9 +12338,9 @@
     "g8-index.md": [
      "Gulf client craft, growth and money talk (unit G8)",
      "Verified: 2026-12-13",
-     "8eb7083e9a41dd44",
+     "c7aba483a4fccf33",
      "craft",
-     2836
+     2734
     ],
     "library": {
      "g8": {
@@ -12524,9 +12524,9 @@
       "client-crisis-desk.md": [
        "The client-side crisis desk and the approvals c...",
        "Use when a public problem on a client's account...",
-       "7ba708e858c2cad2",
+       "09f7d5558dae2514",
        "studies",
-       3979
+       3966
       ],
       "client-workspace.md": [
        "A shared client workspace: set-up, access and h...",
@@ -12576,9 +12576,9 @@
      "escalation-talks.md": [
       "Playbook: escalate and hold difficult conversat...",
       "We hold no meetings, calls or visits with clien...",
-      "7107388ca0b1d1df",
+      "676b5381e33683c8",
       "craft",
-      11394
+      11189
      ],
      "feedback-rounds.md": [
       "Playbook: handle feedback and revision rounds",
@@ -12625,9 +12625,9 @@
      "production-handover.md": [
       "Playbook: production hand-over and asset delivery",
       "Verified: 2026-12-10.",
-      "e89e88f9f81556ed",
+      "ef8ba10e744e6346",
       "craft",
-      3832
+      3815
      ],
      "recommend-after-assessment.md": [
       "Playbook: the agency recommends, after assessin...",
@@ -12639,9 +12639,9 @@
      "regulated-launch.md": [
       "Playbook: a regulated launch with a fixed date",
       "Verified: 2026-12-11. Rules of the regulator an...",
-      "3b4ab9919bac344d",
+      "01fb2cd46a9a97f5",
       "craft",
-      7793
+      7651
      ],
      "request-to-brief.md": [
       "Playbook: turn a client request into an interna...",
@@ -12756,9 +12756,9 @@
     "SKILL.md": [
      "AI search visibility",
      "Scope: how AI assistants and agents find, read...",
-     "82bb0e78c628cc30",
+     "ddf69259b4ece270",
      "order-steps",
-     5234
+     5222
     ],
     "access-decision.md": [
      "The access decision",
@@ -12833,9 +12833,9 @@
     "measurement.md": [
      "Measuring AI visibility",
      "Verified: 2026-12-14. No tool shows the full pi...",
-     "1d0bfc7eb0dfc339",
+     "81df52df2fd02e7a",
      "craft",
-     7762
+     7656
     ],
     "paid-in-answers.md": [
      "Paid placements in AI answers",
@@ -12855,9 +12855,9 @@
      "first-90-days.md": [
       "Playbook: the first 90 days",
       "Verified: 2026-12-14. Trigger: the audit is sig...",
-      "a48f014531be0e12",
+      "76d7cf78025aebcc",
       "craft",
-      5284
+      5293
      ],
      "snippet-format-test.md": [
       "Featured-snippet format test (AEO)",
@@ -12905,9 +12905,9 @@
     "third-party-citations.md": [
      "Earning third-party citations",
      "Verified: 2026-12-14. AI answers draw on source...",
-     "8b5ca2426f2cf01c",
+     "e742c74d6b629113",
      "craft",
-     6998
+     7032
     ]
    },
    "arabic-editor": {
@@ -13537,9 +13537,9 @@
     "sources.md": [
      "Sources",
      "Every volatile fact in this pack cites one of t...",
-     "8eb5083dcef083de",
+     "82f6bfceae31cd7b",
      "studies",
-     48031
+     47935
     ],
     "templates": {
      "arabic-brand-sheet.md": [
@@ -14263,9 +14263,9 @@
     "SKILL.md": [
      "Business kit",
      "As `logo-designer` you design a company's profi...",
-     "7947f009b94f845b",
+     "040789a265c62fcd",
      "order-steps",
-     14820
+     14612
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -14332,13 +14332,6 @@
       "1c9c7913808c352e",
       "studies",
       4802
-     ],
-     "wahat-fleet-and-facade-sizing.md": [
-      "Example: sizing a fleet and a facade, Wahat Ice...",
-      "Fictional client. 18 vans on two models (A: 12,...",
-      "7f4a7341c4ec5b41",
-      "studies",
-      2492
      ],
      "warda-small-budget-triage.md": [
       "Example: small-budget triage, Warda Bakes",
@@ -14475,13 +14468,6 @@
       "craft",
       2843
      ],
-     "sign-arithmetic.md": [
-      "Framework: sign arithmetic",
-      "Verified: 2026-12-13",
-      "ad885c13ee38cb0e",
-      "craft",
-      4426
-     ],
      "studied-cards.md": [
       "Framework: reading the studied cards",
       "Verified: 2026-12-14",
@@ -14530,58 +14516,9 @@
       "index.md": [
        "Index: unit F2, print production and the missin...",
        "Verified: 2026-12-13",
-       "7d87586cb091a05c",
+       "c073e832e5209ff5",
        "studies",
-       2417
-      ],
-      "make-certificates-and-vouchers.md": [
-       "Playbook: make certificates, vouchers, tickets...",
-       "A client wants a certificate of attendance or a...",
-       "128281cfb0c159b3",
-       "studies",
-       5881
-      ],
-      "make-diaries.md": [
-       "Playbook: make notebooks, diaries and calendars",
-       "A client wants a branded notebook, a dated diar...",
-       "9e8e76f2b3927cc1",
-       "studies",
-       5741
-      ],
-      "make-exhibition-graphics.md": [
-       "Playbook: make exhibition graphics, roll-ups an...",
-       "Verified: 2026-12-14 (roller banner maker page...",
-       "7c41c1b6f46838a7",
-       "studies",
-       5795
-      ],
-      "make-id-and-passes.md": [
-       "Playbook: make ID cards, lanyards and access pa...",
-       "A client wants staff ID cards, visitor or event...",
-       "8c21558664849d1d",
-       "studies",
-       5646
-      ],
-      "make-labels-and-bags.md": [
-       "Playbook: make labels, stickers and shopping bags",
-       "Verified: 2026-12-14 (GTIN check rule read today).",
-       "20715339d9d8fe62",
-       "studies",
-       5662
-      ],
-      "make-promo-products.md": [
-       "Playbook: make promotional products and gifts",
-       "A client wants branded objects: pens, bottles,...",
-       "a0aadef193c11816",
-       "studies",
-       4775
-      ],
-      "make-uniform-marks.md": [
-       "Playbook: make uniform and workwear marks",
-       "Verified: 2026-12-14 (embroidery size pages re-...",
-       "64edb739a02dfae1",
-       "studies",
-       5359
+       2067
       ],
       "najma-print-spec.md": [
        "Example: print spec for an invented shop openin...",
@@ -14607,9 +14544,9 @@
       "print-processes.md": [
        "Framework: print processes and the choice betwe...",
        "Verified: 2026-12-13",
-       "f24e184b303a2741",
+       "66d44e6da995d220",
        "studies",
-       5666
+       4886
       ],
       "specify-the-print-job.md": [
        "Playbook: specify the print job",
@@ -14621,16 +14558,16 @@
       "sustainable-print.md": [
        "Framework: sustainable print, FSC and recycled...",
        "Verified: 2026-12-13",
-       "ce7eacda922fd17f",
+       "bfe7a21bb60e1ef6",
        "studies",
-       4940
+       4477
       ],
       "uae-print-vendors.md": [
        "Framework: the UAE print vendor map and how to...",
        "Verified: 2026-12-13",
-       "005e4b99c583257a",
+       "badcd9386b291e26",
        "studies",
-       5949
+       5225
       ]
      },
      "j3": {
@@ -14730,9 +14667,9 @@
       "choosing-process-and-finish-by-item.md": [
        "Choosing the print process and finish, item by...",
        "Verified: 2026-12-14 (the pack's own print proc...",
-       "b48cdefa651d5c78",
+       "ebde9d851ee6c157",
        "studies",
-       4349
+       4129
       ],
       "digital-business-card.md": [
        "Digital business card: page, QR, vCard and NFC tag",
@@ -14940,13 +14877,6 @@
       "order-steps",
       7315
      ],
-     "plan-large-format-and-fleet.md": [
-      "Playbook: plan large-format and fleet artwork",
-      "Verified: 2026-12-14 (Wikipedia pages on ISO 21...",
-      "b53a52de9039942f",
-      "order-steps",
-      6495
-     ],
      "plan-the-book-print.md": [
       "Playbook: plan the printed book",
       "Verified: 2026-12-14 (two printers' binding pag...",
@@ -15000,9 +14930,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "783d374471253849",
+     "6502342f62b53d32",
      "studies",
-     57808
+     51428
     ],
     "templates": {
      "business-kit.md": [
@@ -15310,9 +15240,9 @@
      "setup-domain-email.md": [
       "Set-up: domain, DNS, email authentication, CMS...",
       "Verified: 2026-12-13; SPF, DMARC and WordPress...",
-      "96d0eaae61e2485f",
+      "b33a67bcf93f79f0",
       "craft",
-      12878
+      12858
      ],
      "setup-ga4-bigquery.md": [
       "Set-up: GA4 to BigQuery at onboarding (daily or...",
@@ -15870,9 +15800,9 @@
       "chroma-and-illuminants.md": [
        "Chroma subsampling and illuminants: the maths a...",
        "Verified: 2026-12-14",
-       "434a5c8888937fb6",
+       "2f2a099df696e2b8",
        "studies",
-       4561
+       4448
       ],
       "colour-scripts.md": [
        "Colour scripts: planning and proving a colour a...",
@@ -16096,9 +16026,9 @@
       "resolve-studio-colour-tools.md": [
        "Resolve Studio colour tools and the open routes...",
        "Verified: 2026-12-14",
-       "65e5373965edeec6",
+       "6f2230ddbaf8d6bd",
        "studies",
-       5579
+       5542
       ]
      }
     },
@@ -17020,9 +16950,9 @@
     "comparative-and-endorsements.md": [
      "Comparative advertising, testimonials, reviews...",
      "Verified: 2026-12-06",
-     "e2818e23ced580be",
+     "df0aa3e2a31f216b",
      "craft",
-     10537
+     10533
     ],
     "consumer-protection.md": [
      "Consumer protection: claims, prices, offers, gu...",
@@ -17041,16 +16971,16 @@
     "content-types-and-disclosure.md": [
      "Sponsored, opinion, demonstration, factual: tel...",
      "Verified: 2026-12-06",
-     "53ea4adcd754549f",
+     "814cd4184f0fef72",
      "craft",
-     11342
+     11217
     ],
     "cookies-and-tracking.md": [
      "Cookies, pixels and tracking consent",
      "Verified: 2026-12-14",
-     "3b4a9f97aa9953ec",
+     "aad31ade620af445",
      "craft",
-     15122
+     14977
     ],
     "copyright-performers-and-recordings.md": [
      "Copyright: performers, recordings and what a li...",
@@ -17167,9 +17097,9 @@
     "licence-record.md": [
      "The licence record: what to log for every asset",
      "Verified: 2026-12-14",
-     "d607ba3beab92c31",
+     "46be664472e93b3e",
      "craft",
-     11641
+     11584
     ],
     "map-of-regulators.md": [
      "Map of regulators: who regulates a marketer, an...",
@@ -17265,9 +17195,9 @@
     "preflight-check.md": [
      "Pre-flight check",
      "Run this on every item before it is published,...",
-     "bab5b0f8997e7205",
+     "48cc7acc37171da2",
      "craft",
-     6344
+     6329
     ],
     "private-data-in-media.md": [
      "Private information in footage and screen recor...",
@@ -18051,9 +17981,9 @@
      "noura-micro-business.md": [
       "Copy deliverable (`copy-deliverable`)",
       "director signs off after review",
-      "17969020d3d48ada",
+      "aaffa0f085992961",
       "studies",
-      6180
+      5578
      ],
      "optician-implied-defects.md": [
       "Worked example: Read what the line implies (inv...",
@@ -18065,9 +17995,9 @@
      "raha-reopening-platform.md": [
       "Copy deliverable (`copy-deliverable`)",
       "sell; this shows the method only.",
-      "8f093caa5dd88125",
+      "01bf186a1b6d07f2",
       "studies",
-      8092
+      8086
      ],
      "rasid-instalment-strings.md": [
       "Copy deliverable (`copy-deliverable`)",
@@ -18130,9 +18060,9 @@
      "awareness-stages.md": [
       "Awareness stages",
       "Use to decide what the first lines of any piece...",
-      "f63581389cf0103b",
+      "b5ecd9724ecdbad5",
       "craft",
-      6215
+      6135
      ],
      "british-house-style.md": [
       "British house style",
@@ -18235,9 +18165,9 @@
      "readability-scanning-microcopy.md": [
       "Readability, scanning and microcopy",
       "Verified: 2026-12-06",
-      "9e3e51b548ff0fbf",
+      "c3890ab06aa8179c",
       "craft",
-      4550
+      4515
      ],
      "regulated-wording-by-regulator.md": [
       "Regulated wording, by regulator",
@@ -18277,9 +18207,9 @@
      "sector-real-estate.md": [
       "Copy for real estate",
       "Verified: 2026-12-10",
-      "3520114e2051f99f",
+      "bba8074696aad611",
       "craft",
-      7460
+      7375
      ],
      "site-text-we-write.md": [
       "Framework: we write and rework all site text",
@@ -18312,21 +18242,21 @@
      "testing-copy.md": [
       "Testing copy",
       "Use when proposing variants, reading test resul...",
-      "d3cbc6f29d8c33f1",
+      "849f7abf9f8148d8",
       "craft",
-      8287
+      8180
      ],
      "ux-writing-and-content-design.md": [
       "UX writing and content design with designers",
       "Verified: 2026-12-10",
-      "cb88f7f4e8473964",
+      "2a580e1f96434182",
       "craft",
-      9027
+      8932
      ],
      "verbal-hooks-retention.md": [
       "Hooks: words for the first seconds and the firs...",
       "Verified: 2026-12-11",
-      "ca8965cd1a014ce5",
+      "4659932a07dc4b8f",
       "craft",
       13698
      ],
@@ -18376,9 +18306,9 @@
     "l8-index.md": [
      "Owned-channel, language and practice copy (unit...",
      "Verified: 2026-12-14",
-     "a1b770595c618b42",
+     "3f1156ac83d9e94a",
      "craft",
-     2194
+     2074
     ],
     "library": {
      "ambition": {
@@ -18686,9 +18616,9 @@
      "brand-platform-and-launch-film.md": [
       "Playbook: brand platform, launch film and long...",
       "Verified: 2026-12-11",
-      "83210e0c0633c01d",
+      "3d0ce1803b0b71e7",
       "craft",
-      7422
+      7393
      ],
      "brand-voice-and-messaging.md": [
       "Playbook: brand voice guide and messaging frame...",
@@ -18728,9 +18658,9 @@
      "landing-page-copy.md": [
       "Playbook: landing page and website copy",
       "A paid landing page or a site build needs page...",
-      "bcae67426cc2b0d0",
+      "3d75f2e87d7ffd3c",
       "craft",
-      10340
+      10254
      ],
      "mentoring-and-editing-writers.md": [
       "Playbook: editing and developing other writers",
@@ -18742,9 +18672,9 @@
      "micro-budget-business.md": [
       "Playbook: a whole small business on a micro budget",
       "Verified: 2026-12-14",
-      "b2f506407e0737bd",
+      "572cb32a7056d209",
       "craft",
-      8086
+      7581
      ],
      "paid-ad-copy.md": [
       "Playbook: paid ad copy with a variant matrix",
@@ -18853,9 +18783,9 @@
      "cost-sheet-checks.md": [
       "Checklist: cost sheet",
       "Each item passes or fails on evidence in the sh...",
-      "3a3030d8d04133b5",
+      "e40a6373092de292",
       "review-bar",
-      4815
+      4333
      ]
     },
     "examples": {
@@ -18997,16 +18927,16 @@
      "method-and-formula.md": [
       "Method and formula",
       "Use for every sheet. Pricing is parked (LEDGER...",
-      "4caea7ba96c2eacb",
+      "f0d9bc29ea6fbc4b",
       "craft",
-      4996
+      4869
      ],
      "pass-through-lines.md": [
       "Lines kept apart",
       "Ad spend is not here: it is the client's own mo...",
-      "1a42cd1363bc0981",
+      "2140e90898e28d95",
       "craft",
-      3713
+      3480
      ],
      "price-ladder-and-cuts.md": [
       "Tier ladders and requests to cut the price",
@@ -19053,9 +18983,9 @@
      "retries-and-rejects.md": [
       "Generation pass rate and revisions",
       "Use to set the allowance on every generation li...",
-      "79ed26393632cafa",
+      "11584c5903505456",
       "craft",
-      3926
+      3881
      ],
      "reverse-costing-and-vat.md": [
       "Reverse costing (a budget is a ceiling; no VAT)",
@@ -19067,16 +18997,16 @@
      "service-costs-2.md": [
       "Service costs, part 2",
       "Sections 4 to 6b of [service costs](service-cos...",
-      "d1d766604d2d1d2b",
+      "dabfe00861f47c37",
       "craft",
-      6555
+      5772
      ],
      "service-costs.md": [
       "Service costs, full scope, dearest model",
       "Use when a service other than the two social pa...",
-      "32b8cec75eedb659",
+      "1b4c24af8d851d05",
       "craft",
-      13675
+      13630
      ],
      "service-route-lines.md": [
       "Service route lines",
@@ -19095,9 +19025,9 @@
      "shared-and-fixed-costs.md": [
       "Shared and fixed costs",
       "Use for costs that are not made by one client's...",
-      "536eb6ddd45d1a80",
+      "405bcf7872c51179",
       "craft",
-      3521
+      3350
      ],
      "terms-and-over-budget-offers.md": [
       "Terms and over-budget offers (LEDGER 4qr)",
@@ -19123,9 +19053,9 @@
      "uae-benchmarks.md": [
       "UAE market benchmarks (parked)",
       "Pricing is parked (LEDGER 4qq, 4qy): no agency...",
-      "cd949d6b7a77fe48",
+      "2da4a0a80551ddb2",
       "craft",
-      1029
+      943
      ],
      "variance-split.md": [
       "Variance split",
@@ -19175,9 +19105,9 @@
       "licence-chain-costing.md": [
        "Licence chains: third-party rights behind one d...",
        "Verified: 2026-12-13",
-       "cd56476ba85ed793",
+       "d75e67b951250fb7",
        "studies",
-       1665
+       1659
       ],
       "music-licence-costing.md": [
        "Music licence costing",
@@ -19189,7 +19119,7 @@
       "print-runs-and-wastage.md": [
        "Print runs, proofs and wastage",
        "Verified: 2026-12-13",
-       "92272091b0603e09",
+       "577a85311bf29152",
        "studies",
        2518
       ],
@@ -19219,9 +19149,9 @@
       "analogy-and-parametric.md": [
        "Parametric and analogy estimating from past pac...",
        "Verified: 2026-12-14",
-       "cf86e042c0b7a6b8",
+       "4d928726013ee48f",
        "studies",
-       2223
+       2197
       ],
       "audit-trail-and-sign-off.md": [
        "Audit trail and evidence for each rate",
@@ -19282,9 +19212,9 @@
       "forecast-and-anomalies.md": [
        "Cost forecasting, run rate and anomaly detection",
        "Verified: 2026-12-14",
-       "ba3c13b7506734e1",
+       "2cf9544677214ccc",
        "studies",
-       2880
+       2881
       ],
       "fx-and-foreign-vendor-vat.md": [
        "Currency exposure and VAT on foreign vendor cha...",
@@ -19390,16 +19320,16 @@
      "cost-the-post-mix.md": [
       "Playbook: cost the post mix",
       "A client's plan holds more than one post type,...",
-      "03936f9b9b457b6d",
+      "932a827eecd21e71",
       "craft",
-      2218
+      2179
      ],
      "estimate-a-package.md": [
       "Playbook: estimate a package",
       "A package is offered to a client, or the Managi...",
-      "38bf15defb985eab",
+      "d6b5a87beefef4bf",
       "craft",
-      4928
+      4897
      ],
      "estimate-from-an-inquiry.md": [
       "Playbook: estimate from an inquiry",
@@ -19448,9 +19378,9 @@
      "review-cost-sheet.md": [
       "Template: cost sheet",
       "Not a catalogued artifact: an internal sheet th...",
-      "a738ac65210cf08d",
+      "46431152a4b96fad",
       "craft",
-      1810
+      1768
      ]
     },
     "tools.md": [
@@ -20894,9 +20824,9 @@
     "payments.md": [
      "Payments for UAE merchants",
      "Verified: 2026-12-14. Fees and availability are...",
-     "40a0c18bcff43e81",
+     "ed1f45799f65ba8b",
      "craft",
-     6326
+     6219
     ],
     "pricing-promotions.md": [
      "Pricing and promotions",
@@ -21029,9 +20959,9 @@
     "models-and-limits.md": [
      "Models and limits",
      "Verified: 2026-12-10",
-     "02d7718b358ad43a",
+     "f6898f73c31c4bcc",
      "craft",
-     4733
+     4649
     ],
     "music-api.md": [
      "Music: the API",
@@ -22065,9 +21995,9 @@
     "SKILL.md": [
      "Film Editor",
      "flicker: [final film audit](checklists/final-fi...",
-     "0c611fff6f52251b",
+     "2739dc9b29d084e6",
      "order-steps",
-     14128
+     14111
     ],
     "checklists": {
      "caption-check.md": [
@@ -22930,9 +22860,9 @@
      "camera-and-lens-language.md": [
       "Camera and lens language",
       "We never shoot or reshoot: where this page says...",
-      "04388182c8c97140",
+      "77b8fd82f2bffcd5",
       "craft",
-      12394
+      12327
      ],
      "durations-and-versions.md": [
       "Durations and versions",
@@ -22944,9 +22874,9 @@
      "format-and-look.md": [
       "Format and look",
       "Read to set the sensor and delivery shape, aspe...",
-      "d90ed0ce671c4226",
+      "b5a0ef095efb6a37",
       "craft",
-      10739
+      10715
      ],
      "frame-rate-arithmetic.md": [
       "Frame rate and timebase arithmetic",
@@ -22958,9 +22888,9 @@
      "light-design.md": [
       "Light design",
       "We never shoot or reshoot: where this page says...",
-      "0a96dc496d84cf96",
+      "ce0d837f55041f53",
       "craft",
-      9666
+      9562
      ],
      "short-film-concepts.md": [
       "Short-film concepts that work in 15 to 60 seconds",
@@ -23033,9 +22963,9 @@
       "concept-pitch-and-test.md": [
        "Testing the concept before spend",
        "Verified: 2026-12-14. T05. Methods are common p...",
-       "a6547a4ce33a3de0",
+       "119b44611d4a873f",
        "studies",
-       3303
+       3276
       ],
       "index.md": [
        "Concept, schedule and development: index",
@@ -23193,9 +23123,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-14",
-     "f7f70ea784ffc681",
+     "92e42f79bdca000f",
      "craft",
-     6520
+     6451
     ],
     "uae.md": [
      "UAE angle",
@@ -24288,9 +24218,9 @@
     "SKILL.md": [
      "Graphic Designer",
      "You design every visual asset the agency ships...",
-     "d5c85d5c8c5769d3",
+     "aa5570210d05605c",
      "craft",
-     15022
+     14937
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -24383,9 +24313,9 @@
     "f1-index.md": [
      "F1 index: image craft, layout craft and tools w...",
      "This unit fills the thin and missing craft topi...",
-     "15a04aec96715b2c",
+     "869820ca4e18a7ec",
      "craft",
-     1866
+     1816
     ],
     "frameworks": {
      "accessibility.md": [
@@ -24517,9 +24447,9 @@
      "licensing.md": [
       "Licensing: stock, fonts, icons, AI output",
       "Verified: 2026-12-06",
-      "0b6c8b3152733798",
+      "f795b34631e6a34e",
       "craft",
-      4610
+      4609
      ],
      "make-then-filter.md": [
       "Make first, then filter",
@@ -24573,9 +24503,9 @@
      "print.md": [
       "Print basics",
       "Map: set-up below; inks and PDF flavours in [print",
-      "1ceb18edb558f6d9",
+      "7baca0aa1585e7ee",
       "craft",
-      15026
+      11985
      ],
      "product-interface.md": [
       "Product interface in design: screens, labels, f...",
@@ -24655,11 +24585,11 @@
       8204
      ],
      "studied-profiles.md": [
-      "Studied profiles, brochures and reports: judgin...",
+      "Studied pieces with pages: judging a deck or a...",
       "Verified: 2026-12-14",
-      "f071119201c02e24",
+      "5e804fc3a40eff1f",
       "craft",
-      9240
+      9067
      ],
      "studied-social.md": [
       "Studied social and campaign work: what to open,...",
@@ -24827,23 +24757,16 @@
       "index.md": [
        "Unit F1 library: image craft, layout craft, too...",
        "We never shoot or reshoot: where this page says...",
-       "f1c357aa44d0e453",
+       "b41d537e54c3c8bf",
        "studies",
-       2887
+       2781
       ],
       "layout-craft.md": [
        "Playbook: layout craft, from grid to hand-in",
        "Verified: 2026-12-14 (limits read in the format...",
-       "3d1677dbede55ff4",
+       "875f75529c233f50",
        "studies",
-       4093
-      ],
-      "long-documents.md": [
-       "Long documents: books, reports, brochures and i...",
-       "Verified: 2026-12-13",
-       "319ce8ec1439602d",
-       "studies",
-       4314
+       4053
       ],
       "marjan-pattern-and-mockup.md": [
        "Worked example: pattern, mockup and illustratio...",
@@ -24904,9 +24827,9 @@
       "tools-canva-depth.md": [
        "Canva depth: brand kits, templates, resizing an...",
        "Verified: 2026-12-13",
-       "97138103b759049a",
+       "a2ac07cf29f8f3da",
        "studies",
-       3478
+       3456
       ],
       "tools-figma-depth.md": [
        "Figma depth: variables, auto layout, components...",
@@ -24925,23 +24848,23 @@
       "tools-inkscape.md": [
        "Inkscape: vector work without Adobe Illustrator",
        "Verified: 2026-12-13",
-       "2b4369da9b2661dd",
+       "304138aaecd73f12",
        "studies",
-       4423
+       4399
       ],
       "tools-krita-gimp.md": [
        "Krita and GIMP: image editing and painting with...",
        "Verified: 2026-12-13",
-       "74cf1539badf162c",
+       "2f14629808ff3204",
        "studies",
-       4170
+       4148
       ],
       "tools-scribus.md": [
        "Scribus: page layout and press PDFs without InD...",
        "Verified: 2026-12-13",
-       "9899a850f7711227",
+       "73c2c892130c7c44",
        "studies",
-       4071
+       4049
       ]
      },
      "j10": {
@@ -25013,9 +24936,9 @@
       "brief-to-handin.md": [
        "Playbook: from an open brief to a hand-in with...",
        "Verified: 2026-12-14 (composes this unit's files).",
-       "7b40e7b3c1d6394d",
+       "620b6379f98a453b",
        "studies",
-       3271
+       3195
       ],
       "choosing-format-medium-finish.md": [
        "Choosing the format, medium and finish for a piece",
@@ -25041,16 +24964,9 @@
       "index.md": [
        "Composition, choosing, stores, fonts, tools and...",
        "Verified: 2026-12-14",
-       "39be132f7c2be154",
+       "efb8aa9edd6f02b0",
        "studies",
-       1440
-      ],
-      "uae-print-and-sign-market.md": [
-       "The UAE print and sign market, from the designe...",
-       "Verified: 2026-12-14 (Dubai Municipality news p...",
-       "771ec67e9c183941",
-       "studies",
-       4395
+       1331
       ],
       "variable-fonts.md": [
        "Variable fonts: using and designing them",
@@ -25156,9 +25072,9 @@
      "piece-with-pages.md": [
       "Playbook: a piece with pages",
       "Verified: 2026-12-14",
-      "530523d96889803e",
+      "0fdc2997fb9a5873",
       "craft",
-      5934
+      5865
      ],
      "plan-a-media-piece.md": [
       "Playbook: review a media plan for a still piece",
@@ -25255,9 +25171,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "ad1e0a57fd0f3d06",
+     "d6b903b9dc15e246",
      "studies",
-     63686
+     62517
     ],
     "templates": {
      "assessment-design.md": [
@@ -26647,9 +26563,9 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "73644668726d83dd",
+     "aaf6dc62203ffaa0",
      "order-steps",
-     12370
+     12307
     ],
     "checklists": {
      "msa-review.md": [
@@ -27035,9 +26951,9 @@
       "strategy-test.md": [
        "Testing the agency's own strategy, and build, p...",
        "Verified: 2026-12-14",
-       "aee7a95c8fb90365",
+       "8286d38b3d6af21a",
        "studies",
-       4213
+       4139
       ]
      },
      "m4": {
@@ -27156,13 +27072,6 @@
       "craft",
       6018
      ],
-     "partnerships-and-representation.md": [
-      "Playbook: build partnerships and represent the...",
-      "Verified: 2026-12-06",
-      "05ff12b59c401105",
-      "craft",
-      3293
-     ],
      "portfolio-management.md": [
       "Playbook: manage the portfolio",
       "Verified: 2026-12-14 against [S15500] (blameles...",
@@ -27216,9 +27125,9 @@
     "sources.md": [
      "Sources",
      "media are consolidated; incentive pricing not new",
-     "5ac73813fd145367",
+     "944716a5b31dd5d3",
      "studies",
-     46777
+     45762
     ],
     "templates": {
      "review-decision-record.md": [
@@ -27442,9 +27351,9 @@
      "cohort-ltv-funnel.md": [
       "Framework: cohorts, lifetime value, funnels and...",
       "Retention and repeat behaviour, value of acquir...",
-      "8936d265ee513b74",
+      "20cdd0e15f431c48",
       "craft",
-      8805
+      8706
      ],
      "consent-and-privacy.md": [
       "Framework: consent and browser privacy effects...",
@@ -28144,9 +28053,9 @@
      "launch-uncertain-date-marjan-dunes.md": [
       "Launch plan with gates: Sidra Padel Club (ficti...",
       "8 courts, open 14 hours a day; blended price AE...",
-      "815227ed9bc9602e",
+      "c25869d1eedd8a21",
       "studies",
-      5271
+      5232
      ],
      "odds-and-reach-badiya-tours.md": [
       "Example: odds from the mix and a costed reach t...",
@@ -28158,9 +28067,9 @@
      "pillars-tharwa-advisory.md": [
       "Content pillars (`content-pillars`)",
       "B2B accounting and tax advisory. Follows the",
-      "36414970df189458",
+      "b2fe9ec8d9c13979",
       "studies",
-      6851
+      6284
      ],
      "plan-for-a-non-marketer-noor-bakery.md": [
       "Example: a plan for a non-marketer (Noor Bakery...",
@@ -28186,9 +28095,9 @@
      "strategy-rimal-roastery.md": [
       "Marketing strategy (`marketing-strategy`)",
       "E-commerce. Follows the [template](../templates...",
-      "5926724020f70d76",
+      "c9b115165595b65d",
       "studies",
-      12641
+      12430
      ],
      "strategy-sahaab-clinic.md": [
       "Marketing strategy (`marketing-strategy`)",
@@ -28237,9 +28146,9 @@
      "b2b-differences.md": [
       "B2B differences",
       "Verified: 2026-12-06.",
-      "a6d229997ff7af38",
+      "be99f6931a322ace",
       "craft",
-      3357
+      3255
      ],
      "behavioural-science.md": [
       "Consumer psychology and behavioural science",
@@ -28258,9 +28167,9 @@
      "concept-generation-and-validation.md": [
       "Concept generation and validation",
       "Read when a client wants a new product, service...",
-      "876e80b0d878ceca",
+      "25229c54d852b6dc",
       "craft",
-      4604
+      4593
      ],
      "content-inventory-and-authorship.md": [
       "Content inventory, client-written content and b...",
@@ -28286,16 +28195,16 @@
      "crisis-and-complaint-response.md": [
       "Crisis and complaint response: the first 72 hou...",
       "Verified: 2026-12-11. Facts on health data and...",
-      "1b6254b3a5f279e3",
+      "97fbb6b8058ff297",
       "craft",
-      9419
+      9393
      ],
      "decide-under-uncertainty.md": [
       "Decide under uncertainty: expected value, break...",
       "Verified: 2026-12-14 (method file; the Choosing...",
-      "1f11b89661208849",
+      "04148ca8b8f787a9",
       "craft",
-      9541
+      9544
      ],
      "derive-the-plan.md": [
       "Derive the plan from the business",
@@ -28321,16 +28230,16 @@
      "funnel-conversion-diagnosis.md": [
       "Funnel and conversion diagnosis",
       "Verified: 2026-12-14 (GA4 funnel exploration he...",
-      "f4c680f13f32bc9a",
+      "c0482ccacf9e2cf4",
       "craft",
-      6567
+      6470
      ],
      "geo-test-power.md": [
       "Geo tests: matched areas, power and reading a r...",
       "Verified: 2026-12-11. Design facts from the Mer...",
-      "c517452ba19f790b",
+      "63b7068ae35b2947",
       "craft",
-      5349
+      5333
      ],
      "growth-models.md": [
       "Growth models: funnel, flywheel, loops",
@@ -28342,16 +28251,16 @@
      "gulf-audience-research.md": [
       "Gulf audience research: sources, survey, weight...",
       "Verified: 2026-12-10. Prices and panel details...",
-      "760b8314dfc73242",
+      "46f1d8628c4a3fcd",
       "craft",
-      8175
+      8188
      ],
      "incrementality-and-budget-cuts.md": [
       "Break-even return, incremental return and budge...",
       "Verified: 2026-12-14 for the platform lift line...",
-      "afcd9fe8052fbb1b",
+      "31d3bb70f252d8a0",
       "craft",
-      13396
+      13324
      ],
      "jobs-to-be-done.md": [
       "Jobs to be done",
@@ -28384,9 +28293,9 @@
      "micro-business-plan.md": [
       "Micro-business plan: capacity first, a one-page...",
       "Verified: 2026-12-11. Licensing and food rules:...",
-      "58a4cadd7789cc7f",
+      "91f93314d3e928da",
       "craft",
-      4681
+      4646
      ],
      "motivation-and-message.md": [
       "Emotional and rational motivation, and what it...",
@@ -28397,10 +28306,10 @@
      ],
      "named-rejections.md": [
       "Named rejections: what the agency will not do",
-      "Read before approving any tactic, a creator bri...",
-      "174bd904d6fe13d9",
+      "Read before approving any tactic, a growth idea...",
+      "d4c237efccf8cd54",
       "craft",
-      2851
+      2834
      ],
      "offer-pricing.md": [
       "Offer and pricing as a marketing lever",
@@ -28426,23 +28335,23 @@
      "organic-and-paid.md": [
       "Organic and paid distribution",
       "Verified: 2026-12-06. Search Console help read...",
-      "b6641eebea09c4d9",
+      "288c7e310e515427",
       "craft",
-      6033
+      6019
      ],
      "placements-beyond-feeds.md": [
       "Where content is seen beyond social feeds",
       "Verified: 2026-12-06.",
-      "9f6b96e9d3870eff",
+      "2463f53b9b41175e",
       "craft",
-      5138
+      3100
      ],
      "playbook-shapes.md": [
       "Playbook shapes",
       "Six shapes with default budget splits, KPIs and...",
-      "52b86c5fd655fe39",
+      "42641702daba0b6b",
       "craft",
-      3551
+      3362
      ],
      "read-the-evidence-and-keep-promises.md": [
       "Read thin evidence; keep a deliverable true to...",
@@ -28496,23 +28405,23 @@
      "strategy-kernel.md": [
       "Strategy kernel: diagnosis, guiding policy, coh...",
       "Verified: 2026-12-14. The Rumelt essay [S28] co...",
-      "48520bca64884802",
+      "526fca881db6fb4f",
       "craft",
-      5588
+      5561
      ],
      "test-and-learn.md": [
       "Test-and-learn agenda, assumptions and risk log",
       "Verified: 2026-12-14 (Kohavi's controlled-exper...",
-      "e0b1dc604f1c05a6",
+      "377214a436397e52",
       "craft",
-      6099
+      6083
      ],
      "thought-leadership-and-partners.md": [
-      "Thought leadership and partner programmes",
+      "Thought leadership",
       "Verified: 2026-12-10. For B2B and high-trust se...",
-      "9f6956128e5d2f49",
+      "3e55a6e1cbab9f5f",
       "craft",
-      4344
+      2546
      ]
     },
     "library": {
@@ -28571,9 +28480,9 @@
       "brand-architecture.md": [
        "Brand architecture, extensions, sub-brands and...",
        "Use when a client owns more than one offer, is...",
-       "fc3ccd9c76e888bc",
+       "fc09efb7d927e8c0",
        "studies",
-       3511
+       3456
       ],
       "brand-audit-dar-al-ward.md": [
        "Worked case: brand audit for an invented florist",
@@ -28606,9 +28515,9 @@
       "brand-valuation.md": [
        "Brand valuation: what a client can and cannot say",
        "Use when an owner asks \"what is my brand worth...",
-       "c2df28eea5e69e51",
+       "8bcee827bf08161e",
        "studies",
-       2617
+       2608
       ],
       "budgeting-method.md": [
        "Marketing budgeting: top-down, bottom-up and ze...",
@@ -28620,9 +28529,9 @@
       "category-design.md": [
        "Category design and blue-ocean moves",
        "Use when the market is crowded and a client can...",
-       "66d9e5142bc183db",
+       "15896be6b8ba8a33",
        "studies",
-       2347
+       2338
       ],
       "claims-and-cause.md": [
        "Sustainability claims and cause marketing",
@@ -28746,11 +28655,11 @@
        4734
       ],
       "index.md": [
-       "B2B, retail, PR, loyalty and public campaigns:...",
+       "B2B, retail and public campaigns: index (unit L3)",
        "Read this file to find the right method. Each e...",
-       "c39c3a291a1510e5",
+       "00ac8fe8e7087ce7",
        "studies",
-       1017
+       1004
       ],
       "multi-location.md": [
        "Multi-location, franchise and local-market plan...",
@@ -28762,9 +28671,9 @@
       "operating-model.md": [
        "Marketing operating model: team, agency roster,...",
        "Use when a client asks \"what should we do in-h...",
-       "3e9167755bbefafc",
+       "9fda0182fa9b99ac",
        "studies",
-       3041
+       3032
       ],
       "public-awareness-campaign.md": [
        "Playbook: a behaviour-change or awareness campaign",
@@ -28799,9 +28708,9 @@
       "choosing-channel-mix.md": [
        "Choosing the channel mix: fit, misfit and the w...",
        "Verified: 2026-12-14. Read when a brief asks \"...",
-       "0ec1ad356f78017e",
+       "e158df2048e23486",
        "studies",
-       3710
+       3018
       ],
       "choosing-levers.md": [
        "Choosing between brand, activation and offer le...",
@@ -28827,9 +28736,9 @@
       "example-rawda-bakery-ladder.md": [
        "Example: Rawda Bakery, which rung (fictional)",
        "Verified: 2026-12-14. Rawda Bakery is a fiction...",
-       "a223bc8f8b57a53b",
+       "8ff60a997dbc543d",
        "studies",
-       1325
+       1204
       ],
       "free-strategy-tools.md": [
        "Free tools for strategy work: what each shows a...",
@@ -28848,9 +28757,9 @@
       "index.md": [
        "M14 index: ladder, mix, levers, AI use and free...",
        "Verified: 2026-12-14.",
-       "45944d2957a48d4e",
+       "f281a44c063fa29c",
        "studies",
-       1878
+       1874
       ],
       "playbook-channel-mix-decision.md": [
        "Playbook: a channel mix decision, brief to hand-in",
@@ -28865,9 +28774,9 @@
      "annual-plan-360.md": [
       "Playbook: the annual plan and the 360 launch",
       "Produces the year's calendar and, for each laun...",
-      "2d78c3bc443ba97a",
+      "be316cbbf156a6a9",
       "order-steps",
-      6104
+      5685
      ],
      "audience-segmentation.md": [
       "Playbook: audience and segmentation",
@@ -29027,9 +28936,9 @@
     "sources.md": [
      "Sources",
      "table of data shown and ads kept, by type of ad",
-     "a01356aa0e8461cb",
+     "501fe7abbe260ade",
      "studies",
-     44558
+     44277
     ],
     "submitting.md": [
      "Submitting, hand-offs and escalations",
@@ -29092,9 +29001,9 @@
     "uae.md": [
      "UAE: how the market changes strategy",
      "Verified: 2026-12-06. Figures move; cite the ta...",
-     "39d176724438ece6",
+     "16760592502d768d",
      "craft",
-     7561
+     7566
     ]
    },
    "measurement": {
@@ -29932,9 +29841,9 @@
     "code-or-generation.md": [
      "Code or generation: how a shot is made",
      "Verified: 2026-12-14",
-     "43604f0d58e9d2f3",
+     "bf1c119fef8b47bb",
      "craft",
-     8633
+     8590
     ],
     "compositing-basics.md": [
      "Compositing basics: alpha, mattes, blends, masks",
@@ -30861,11 +30770,11 @@
       3276
      ],
      "cost-per-piece-and-messages.md": [
-      "Cost per approved piece, and WhatsApp message cost",
-      "what output costs or what its own WhatsApp send...",
-      "3f503fa14d83a246",
+      "Cost per approved piece",
+      "(see [cost control](cost-control.md)).",
+      "6afee8a7c6546a3c",
       "craft",
-      1355
+      1253
      ],
      "incident-response.md": [
       "Incident response",
@@ -31857,9 +31766,9 @@
      "tiktok-snap-ads.md": [
       "TikTok and Snapchat ads",
       "Verified: 2026-12-14",
-      "7405a4bfd62eaf4c",
+      "3053997a2137778d",
       "craft",
-      4975
+      4837
      ],
      "youtube-ctv.md": [
       "YouTube and connected TV",
@@ -31985,9 +31894,9 @@
      "youtube.md": [
       "YouTube: video, Shorts, thumbnails, channel art",
       "Verified: 2026-12-14",
-      "a7977d2684d05b79",
+      "644b6a80115d30d4",
       "craft",
-      7840
+      7785
      ]
     },
     "quick-reference.md": [
@@ -32665,9 +32574,9 @@
       "index.md": [
        "Google settings and other-channel references: i...",
        "Read this file to find the right reference. Old...",
-       "1ef92a32d3ed94f1",
+       "d78663a4e77fa25a",
        "studies",
-       2141
+       2118
       ],
       "linkedin-reference.md": [
        "LinkedIn Campaign Manager: formats, forms, bidd...",
@@ -32705,11 +32614,11 @@
        3927
       ],
       "other-channel-test-brief.md": [
-       "Playbook: pick and brief a test on a second-wav...",
+       "Playbook: pick and brief a test on another channel",
        "Trigger: a client or the plan names TikTok, Sna...",
-       "e8649509554c1bf5",
+       "7af789587d90aed8",
        "studies",
-       2733
+       2705
       ],
       "rsa-assets-and-ad-strength.md": [
        "Responsive search ads: assets, pinning and ad s...",
@@ -32742,9 +32651,9 @@
       "x-reddit.md": [
        "X and Reddit ads: what each is for and how to s...",
        "Use when a brief names X (formerly Twitter) or...",
-       "b2551c7a67b4840a",
+       "935fc8aec2c483f4",
        "studies",
-       3433
+       3437
       ]
      },
      "m17": {
@@ -32845,9 +32754,9 @@
      "demand-gen-youtube.md": [
       "Playbook: build Demand Gen and YouTube",
       "Verified: 2026-12-10",
-      "8e9d805d19297c17",
+      "646f1dbbbace8f0d",
       "craft",
-      4234
+      4045
      ],
      "disapproval.md": [
       "Playbook: handle a disapproved ad or a suspende...",
@@ -32936,9 +32845,9 @@
      "meta-creative-formats.md": [
       "Playbook: choose Meta ad formats, concepts and...",
       "Verified: 2026-12-10",
-      "80bc07d7da2a1e17",
+      "9ae6a5671073b50a",
       "craft",
-      9169
+      9166
      ],
      "meta.md": [
       "Playbook: build Meta (Facebook and Instagram)",
@@ -32999,9 +32908,9 @@
      "spam-leads-fake-forms.md": [
       "Playbook: spam leads and fake forms",
       "Verified: 2026-12-10",
-      "770e641cb0d64a5b",
+      "eb62719bec3054c2",
       "craft",
-      6388
+      6356
      ],
      "testing.md": [
       "Playbook: test creative and audiences inside a...",
@@ -33117,9 +33026,9 @@
      "brief-coverage.md": [
       "Checklist: brief coverage",
       "Run when a brief or tender is signed, and befor...",
-      "7a69f0a9443f95ff",
+      "397497fc761a366c",
       "review-bar",
-      1272
+      1114
      ],
      "cross-document-gate.md": [
       "Checklist: cross-document gate",
@@ -33145,9 +33054,9 @@
      "pre-delivery-gate.md": [
       "Checklist: pre-delivery gate",
       "Run per deliverable after the signer signs and...",
-      "b8c4766aa30bf274",
+      "76f07319f3b727b6",
       "review-bar",
-      2646
+      2416
      ],
      "review-recommendation.md": [
       "Checklist: the project manager's consult on age...",
@@ -33593,9 +33502,9 @@
      "multi-market-adaptation.md": [
       "Bilingual plans: Arabic and English for the UAE",
       "asks for a campaign outside the UAE. **Output:*...",
-      "8c9282fe0ce2b190",
+      "d5ce4a15d4a26762",
       "craft",
-      7550
+      7066
      ],
      "pre-delivery-gate.md": [
       "Pre-delivery quality gate",
@@ -34275,9 +34184,9 @@
       "platform-policy-rows.md": [
        "Platform policy rows: the reviewer's pre-flight...",
        "Read before paid work goes to a platform: an ad...",
-       "13e3d8836ccd54cd",
+       "48dc8850cb037961",
        "review-bar",
-       7802
+       7785
       ],
       "provenance-check.md": [
        "Provenance checks: C2PA manifests, watermarks a...",
@@ -34354,10 +34263,10 @@
      ],
      "check-contact-points.md": [
       "Playbook: check that phone numbers, URLs and QR...",
-      "Any piece, film end card, design export or crea...",
-      "7b7c8494af21c634",
+      "Any piece, film end card, design export or post...",
+      "5a719b7cc90796c1",
       "review-bar",
-      6195
+      6106
      ],
      "critique-rendered-work.md": [
       "Playbook: critique rendered work",
@@ -34390,9 +34299,9 @@
      "label-the-piece.md": [
       "Label the piece",
       "Read for any piece that a generator, an AI edit...",
-      "5c104236b07e022d",
+      "c32ac9bd62c0fdfc",
       "review-bar",
-      7686
+      7601
      ],
      "review-a-page-film.md": [
       "Playbook: judge a film of a page",
@@ -34469,9 +34378,9 @@
      "disclosure-record.md": [
       "Template: disclosure record",
       "Artifact `disclosure-record`. Producer: `qualit...",
-      "acdede0823889863",
+      "cc7d376787f9f6cd",
       "review-bar",
-      2909
+      2894
      ],
      "review-attempt.md": [
       "Template: review of an attempt",
@@ -34684,9 +34593,9 @@
     "SKILL.md": [
      "SEO Specialist",
      "You report to the performance-lead. You grow qu...",
-     "52738f716b2f1031",
+     "98ffe767a8c23973",
      "order-steps",
-     14889
+     14793
     ],
     "checklists": {
      "change-set-review.md": [
@@ -34829,9 +34738,9 @@
      "geo-aeo-strategy.md": [
       "Framework: GEO strategy and method",
       "Verified: 2026-12-16.",
-      "c8571cda3c2e23cb",
+      "ae136a539ea526c9",
       "craft",
-      13975
+      13968
      ],
      "google-updates-december-2026.md": [
       "Framework: Google updates, December 2026 note",
@@ -35074,9 +34983,9 @@
       "brand-mentions.md": [
        "Brand mentions and unlinked mentions",
        "Use when a client is named in press, forums, di...",
-       "1173d74dae85d64d",
+       "b64c2846f932c2d9",
        "studies",
-       4136
+       3925
       ],
       "category-page-craft.md": [
        "Category and listing page craft",
@@ -35342,19 +35251,12 @@
       "craft",
       8512
      ],
-     "digital-pr-data-studies.md": [
-      "Playbook: digital PR and original data studies",
-      "Trigger: the technical and content layers are h...",
-      "5388e66978a385df",
-      "craft",
-      9501
-     ],
      "first-90-days.md": [
       "Playbook: first 90 days on a new client",
       "Trigger: signed client, access granted. Inputs:...",
-      "746b7445a2234e3e",
+      "038d847bbe58ba61",
       "craft",
-      9122
+      9108
      ],
      "governance-and-training.md": [
       "Playbook: SEO governance, living playbooks and...",
@@ -35392,11 +35294,11 @@
       6954
      ],
      "link-building.md": [
-      "Playbook: link building and digital PR",
+      "Playbook: link building",
       "Trigger: strategy calls for authority growth an...",
-      "2758061e208f1a64",
+      "9f1be13e4a808210",
       "craft",
-      5285
+      4768
      ],
      "local-seo-multi-location.md": [
       "Playbook: local SEO at scale (multi-location)",
@@ -35739,24 +35641,24 @@
     "SKILL.md": [
      "Social Media Manager",
      "You decide what a client's social channels show...",
-     "cecaef152b40ff50",
+     "9409a407de22ddc0",
      "order-steps",
-     15146
+     15078
     ],
     "checklists": {
      "calendar-review.md": [
       "Checklist: calendar review",
       "Run before sending a `content-calendar` for sig...",
-      "74cb820b997a6373",
+      "aa347228e4acd0e7",
       "review-bar",
-      3190
+      3133
      ],
      "pre-publish.md": [
       "Checklist: pre-publish",
       "Run before every post. Each item passes or fail...",
-      "5057382d99cd212d",
+      "0608b234b628cec2",
       "review-bar",
-      2857
+      2790
      ],
      "report-review.md": [
       "Checklist: report review",
@@ -35775,9 +35677,9 @@
      "video-brief-review.md": [
       "Checklist: video brief review",
       "Run before sending a `video-brief` to the Creat...",
-      "ed15f3315b36ed0f",
+      "14502f904c820bc2",
       "review-bar",
-      1891
+      1858
      ]
     },
     "examples": {
@@ -35798,9 +35700,9 @@
      "crisis-holding-pair-zaitoon.md": [
       "Example: a holding pair and a press reply for Z...",
       "Invented delivery kitchen, invented night. Rele...",
-      "94e3b7da3018e7f6",
+      "754da8a7e3dbaa25",
       "studies",
-      3273
+      3214
      ],
      "crisis-tharwa.md": [
       "Worked finding: a wrong tax deadline on LinkedIn",
@@ -35812,9 +35714,9 @@
      "launch-sequence-ward-ember.md": [
       "Example: a launch sequence for Ward and Ember",
       "Invented client, a candle house opening its fir...",
-      "c96d3bf9d1228204",
+      "32a54856bc741d50",
       "studies",
-      3291
+      2691
      ],
      "publishing-log-daleel.md": [
       "Publishing log (`publishing-log`)",
@@ -35847,9 +35749,9 @@
      "video-brief-sahaab.md": [
       "Video brief (`video-brief`)",
       "Model for \"fill it, do not describe it\": see...",
-      "0a112b6005638f37",
+      "af4247f6fb029fa4",
       "studies",
-      4753
+      4701
      ]
     },
     "frameworks": {
@@ -35891,9 +35793,9 @@
      "award-craft.md": [
       "Award and effectiveness craft, and the case note",
       "Verified: 2026-12-11",
-      "4a14e551ed38c456",
+      "3d8810e12572b822",
       "craft",
-      3982
+      3973
      ],
      "best-time-to-post.md": [
       "Best time to post: from the account's own data",
@@ -35912,9 +35814,9 @@
      "brand-safety.md": [
       "Brand safety, disclosure and AI labels",
       "Verified: 2026-12-06",
-      "8a98dc2dcc83edac",
+      "6fc7fa0d5748cb06",
       "craft",
-      7134
+      7108
      ],
      "campaign-idea.md": [
       "The idea per campaign",
@@ -35933,9 +35835,9 @@
      "crisis-severity.md": [
       "Crisis severity ladder",
       "Use the moment an incident is reported: a spike...",
-      "b6810997d2bf54ef",
+      "0a6527e4d92ef6ce",
       "craft",
-      6463
+      6337
      ],
      "dm-platform-limits.md": [
       "Framework: direct-message platform limits",
@@ -35982,23 +35884,23 @@
      "launch-sequence.md": [
       "Launch sequence and war room",
       "Verified: 2026-12-11",
-      "42456531ddec39bd",
+      "86a7f4d9009d2f3e",
       "craft",
-      7204
+      6558
      ],
      "localisation.md": [
       "Localisation: Arabic and English variants, not...",
       "Use when one idea runs in Arabic and English, o...",
-      "16a055d04579eeb6",
+      "974dcf480af4bbf1",
       "craft",
-      4348
+      4337
      ],
      "proof-and-holdout.md": [
       "Proof: baseline, holdout, geo split, codes and...",
       "Verified: 2026-12-11",
-      "23f5da8bc8061f09",
+      "a88ad92b11b08c5a",
       "craft",
-      4936
+      4923
      ],
      "ranking-signals.md": [
       "Ranking signals: what platforms say, and what i...",
@@ -36017,9 +35919,9 @@
      "rejected-tactics.md": [
       "Rejected growth tactics: what we never do and w...",
       "Use when a client, a freelancer, a vendor or an...",
-      "d8908237f0a777f4",
+      "a1322a1ca61d0cd1",
       "craft",
-      3636
+      3494
      ],
      "repurposing.md": [
       "One post, every platform: fit by size, not by n...",
@@ -36130,18 +36032,18 @@
        4438
       ],
       "audio-clips.md": [
-       "Podcast and audio clips",
+       "Audio and talk clips",
        "Verified: 2026-12-13",
-       "b9feee3f23b9a2f4",
+       "ae43b14595dfbb88",
        "studies",
-       5117
+       4995
       ],
       "build-platform-presence.md": [
        "Playbook: build a platform presence (brief to h...",
        "Verified: 2026-12-13",
-       "6e24e286d690bb5b",
+       "37728f562bb9512b",
        "studies",
-       4408
+       4306
       ],
       "caption-rules.md": [
        "Caption rules: length, the cut, line breaks, la...",
@@ -36153,9 +36055,9 @@
       "craft-a-short-post.md": [
        "Playbook: craft a short post (brief to hand-in)",
        "Verified: 2026-12-13",
-       "c06d5c8e8cb1c0c6",
+       "3592379fac09cc7d",
        "studies",
-       3246
+       3213
       ],
       "craft-fanar-optics.md": [
        "Worked example: crafting a short post for Fanar...",
@@ -36174,9 +36076,9 @@
       "index.md": [
        "F3 index: platform depth and content craft",
        "Verified: 2026-12-13",
-       "1728c8a3ff9bd079",
+       "ac9617fcdfd0226c",
        "studies",
-       2131
+       2111
       ],
       "meta-business-suite-map.md": [
        "Meta Business Suite: assets, roles and partner...",
@@ -36209,9 +36111,9 @@
       "presence-zahra-kitchen.md": [
        "Worked example: a platform presence for Zahra K...",
        "Fictional client. Follows the",
-       "b988eeadfaf4d93c",
+       "ccde5889b23286de",
        "studies",
-       4100
+       4089
       ],
       "story-arcs.md": [
        "Story arcs for short video and serial posts",
@@ -36223,25 +36125,25 @@
      },
      "j2": {
       "budget-split.md": [
-       "Budget split across organic, paid and creators",
+       "Budget split across organic and paid",
        "Verified: 2026-12-14",
-       "1650830c7a4996f5",
+       "63b0181d0439dea9",
        "studies",
-       3528
+       3025
       ],
       "distinctive-assets.md": [
        "Distinctive assets for feed work",
        "Verified: 2026-12-14",
-       "68c5a661240a4b20",
+       "92b6d3d1c4f536d1",
        "studies",
-       2716
+       2703
       ],
       "index.md": [
-       "J2 index: strategy layer and creator money",
+       "J2 index: strategy layer",
        "Verified: 2026-12-14",
-       "1fac7dc8994c17b9",
+       "73e953c4219326f2",
        "studies",
-       1250
+       1201
       ],
       "kpi-tree.md": [
        "KPI tree: from the business outcome down to a p...",
@@ -36260,9 +36162,9 @@
       "plan-the-strategy-layer.md": [
        "Playbook: plan the strategy layer for a year",
        "Verified: 2026-12-14",
-       "6b52c70e99cd3a96",
+       "a13ee8c2aeb9cb19",
        "studies",
-       2486
+       2435
       ],
       "voice-chart.md": [
        "Voice chart per platform",
@@ -36274,32 +36176,32 @@
       "yearly-arc.md": [
        "Yearly arc: burst, always-on and the UAE calendar",
        "Verified: 2026-12-14",
-       "06ed05b48f0e662f",
+       "130c01b3f89a8844",
        "studies",
-       3437
+       3417
       ],
       "yearly-plan-qamar-gifts.md": [
        "Worked example: yearly strategy layer for Qamar...",
        "Fictional client. Follows the [strategy-layer",
-       "1209675c5ae0d0a5",
+       "7102a81b8141769b",
        "studies",
-       2060
+       2039
       ]
      },
      "m6": {
       "account-recovery.md": [
        "Account access, two-step sign-in and recovery",
        "Verified: 2026-12-14",
-       "03691e1478aad630",
+       "d1a16a3fe028d5c4",
        "studies",
-       4436
+       4223
       ],
       "accounts-handover-dar-clinic.md": [
        "Example: hand-over for Dar Wellness",
        "Fictional client. A clinic group takes its soci...",
-       "8d72e5e4f678e0d8",
+       "fb7cf6c4eb6e3e4c",
        "studies",
-       1201
+       1101
       ],
       "audience-model.md": [
        "Audience model per platform",
@@ -36311,16 +36213,16 @@
       "capacity-model.md": [
        "Social team capacity and client enablement",
        "Verified: 2026-12-14",
-       "2eafbc90a80c23ec",
+       "24419d09602e4858",
        "studies",
-       2821
+       2785
       ],
       "choose-route-and-format.md": [
-       "Choosing: organic, paid or creator; live, short...",
+       "Choosing: organic or paid; live, short, carouse...",
        "Verified: 2026-12-14",
-       "9d9d106f1df90a29",
+       "9159f79a06940c6b",
        "studies",
-       2471
+       2300
       ],
       "inbox-suites-and-care-handoff.md": [
        "Inbox suites and customer-care hand-off",
@@ -36332,9 +36234,9 @@
       "index.md": [
        "M6 index: tool depth, operations, audience and...",
        "Verified: 2026-12-14",
-       "44ebd70775c1ff6b",
+       "eab9864f90f70dd6",
        "studies",
-       1446
+       1437
       ],
       "insights-catalogue.md": [
        "Native insights: what each panel measures",
@@ -36353,16 +36255,16 @@
       "sector-approvals.md": [
        "Content approvals in regulated sectors",
        "Verified: 2026-12-14",
-       "0328959215546017",
+       "7ff68847b7cc6181",
        "rules",
-       2976
+       2849
       ],
       "secure-and-hand-over-accounts.md": [
        "Playbook: secure accounts at onboarding and han...",
        "Verified: 2026-12-14",
-       "7a52ecf08de6e39d",
+       "84b6fc660545c24e",
        "studies",
-       2176
+       1969
       ]
      }
     },
@@ -36377,16 +36279,16 @@
      "assess-new-client.md": [
       "Playbook: assess a new client's social presence...",
       "The `client-brief` is signed off and the host s...",
-      "e78118c2969351af",
+      "c557126e0783cb25",
       "craft",
-      12752
+      12741
      ],
      "boost-handoff.md": [
       "Playbook: choose what to boost and hand it to t...",
       "Weekly report review, or a campaign that needs...",
-      "639bdd68b1d0ba38",
+      "9095ca8d4bfa349b",
       "order-steps",
-      4917
+      4788
      ],
      "briefing-conduct.md": [
       "Briefing: how you behave in the meeting",
@@ -36433,30 +36335,30 @@
      "content-package-handoff.md": [
       "Playbook: content and scheduling hand-off (file...",
       "A client on the social media **content creation...",
-      "e99fd6e00be79cbe",
+      "fd850d645396cdaf",
       "order-steps",
-      4461
+      4388
      ],
      "content-system-and-batching.md": [
       "Playbook: a content system that runs without bu...",
       "A client's output is uneven, the team misses sl...",
-      "c955885bae76a51c",
+      "1993e066253a86a9",
       "craft",
-      4502
+      4356
      ],
      "crisis.md": [
       "Playbook: negative feedback and social crisis",
       "A complaint is spreading, a post contains an er...",
-      "11f2e1f3e58a1437",
+      "949d0e7ee22abbc4",
       "craft",
-      7873
+      7851
      ],
      "direct-the-video.md": [
       "Playbook: script, storyboard and edit a video,...",
       "Our films are generated; a client may film its...",
-      "71bf1fa737f6d42a",
+      "cd75d109909193fb",
       "craft",
-      5614
+      6136
      ],
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
@@ -36495,10 +36397,10 @@
      ],
      "paid-social-creative.md": [
       "Playbook: organic-style creative built for paid...",
-      "Organic posts, creator videos or UGC are to be...",
-      "2629f9543c5709e0",
+      "The client's own posts are to be boosted or use...",
+      "72c68207960b2096",
       "craft",
-      4711
+      3865
      ],
      "platform-facebook.md": [
       "Playbook: Facebook Pages",
@@ -36545,7 +36447,7 @@
      "platform-strategy.md": [
       "Playbook: platform strategy for a client",
       "A new client, a new quarter, or a client asking...",
-      "67ae9288788788ae",
+      "a3498c2d4eff9b02",
       "craft",
       5469
      ],
@@ -36559,9 +36461,9 @@
      "platform-tiktok.md": [
       "Playbook: TikTok",
       "Verified: 2026-12-10",
-      "195358402c96ace0",
+      "6bb47eef646abb60",
       "craft",
-      7838
+      7804
      ],
      "platform-x.md": [
       "Playbook: X",
@@ -36573,9 +36475,9 @@
      "platform-youtube.md": [
       "Playbook: YouTube and Shorts",
       "Verified: 2026-12-06",
-      "feaa2ea06391ddee",
+      "a500bfe8271193c4",
       "craft",
-      8801
+      8781
      ],
      "produce-video-and-graphic.md": [
       "Playbook: produce a short video and a simple gr...",
@@ -36587,16 +36489,16 @@
      "profile-and-search.md": [
       "Playbook: optimise profiles and social search",
       "Onboarding, a rebrand, a service change, or fla...",
-      "93facf088eb19277",
+      "c5ca59bf4d17f1db",
       "craft",
-      4378
+      4299
      ],
      "repurposing-flywheel.md": [
       "Playbook: the pillar asset and its 15 to 20 mic...",
       "A long asset exists or is planned: a founder or...",
-      "aad3154e9f27cb48",
+      "de559952f356edd3",
       "craft",
-      4662
+      4641
      ],
      "schedule-and-publish.md": [
       "Playbook: schedule and publish",
@@ -36615,9 +36517,9 @@
      "signoff-workflow.md": [
       "Playbook: sign-off, client approval and release...",
       "Any post, video, reply rule or boost brief. Run...",
-      "1cd378b50c1c55e8",
+      "b5c6054daf54263b",
       "order-steps",
-      5864
+      5700
      ],
      "social-commerce-and-dm-funnels.md": [
       "Playbook: shoppable social and DM funnels to le...",
@@ -36629,9 +36531,9 @@
      "social-study.md": [
       "Playbook: the social study, the client and five...",
       "A social package client is about to have a plan...",
-      "0117be2046e01139",
+      "451689bb469e486b",
       "craft",
-      8107
+      7978
      ],
      "stories.md": [
       "Playbook: Instagram Stories",
@@ -36643,16 +36545,16 @@
      "trend-monitoring.md": [
       "Playbook: monitor trends and conversations",
       "Weekly, and whenever a major event happens. Out...",
-      "0a493361837b1f6e",
+      "596b3bf69c0104f5",
       "craft",
       3697
      ],
      "video-brief.md": [
       "Playbook: brief a short-form video or reel",
       "A calendar slot needs a reel, TikTok or Short....",
-      "940b9289c22fe2a7",
+      "dd01d06fa1e26674",
       "order-steps",
-      6479
+      6463
      ],
      "weekly-report.md": [
       "Playbook: write the weekly performance report a...",
@@ -36665,9 +36567,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tiers: P primar...",
-     "b699759d61505c42",
+     "90cc7aa4923433b6",
      "studies",
-     90406
+     89917
     ],
     "templates": {
      "assessment-social.md": [
@@ -36701,9 +36603,9 @@
      "video-brief.md": [
       "Template: video-brief",
       "Produced by you; the Creative Director signs it...",
-      "688fdbf6a2afc6ca",
+      "20779e8cea9c7119",
       "craft",
-      4852
+      4828
      ]
     },
     "tools.md": [
@@ -36716,9 +36618,9 @@
     "uae.md": [
      "The UAE: what changes in this craft",
      "Verified: 2026-12-06",
-     "c52834c45fad9bc1",
+     "91e5273b428639f6",
      "craft",
-     15910
+     15830
     ]
    },
    "sound-design": {
@@ -37755,9 +37657,9 @@
       "gulf-wandersons.md": [
        "Wandersons: the card is a travel document",
        "studio's own project page.",
-       "5396c0a9aabb6f96",
+       "6eb132ea20a1586b",
        "taste",
-       2376
+       2294
       ],
       "gulf-wasl.md": [
        "Wasl: Arabic over English, line by line",
@@ -40363,9 +40265,9 @@
     "working-week.md": [
      "Working week",
      "Verified: 2026-12-06",
-     "3cfed043e2a414ec",
+     "f0b201cfa2f6aa91",
      "craft",
-     3063
+     3068
     ]
    },
    "video-editing": {
@@ -40407,9 +40309,9 @@
     "broll-and-archive.md": [
      "B-roll and archive footage",
      "Frames of a video: no Claude agent reads them (...",
-     "16af597e418fe660",
+     "9938881e9aec8569",
      "craft",
-     5052
+     5031
     ],
     "choosing-takes.md": [
      "Choosing takes",
@@ -40593,9 +40495,9 @@
     "media-management.md": [
      "Media management",
      "Verified: 2026-12-14 (Frame.io, Apple pages re-...",
-     "626ee61845bb1c6b",
+     "64d38ea607753b34",
      "craft",
-     8462
+     8438
     ],
     "mixing-and-loudness.md": [
      "Mixing",
@@ -40777,9 +40679,9 @@
     "SKILL.md": [
      "Video production",
      "Used by the social media manager, creative dire...",
-     "03477f72deac43a2",
+     "d10ffe4165c92257",
      "order-steps",
-     7950
+     8166
     ],
     "accessibility.md": [
      "Accessibility",
@@ -40812,16 +40714,16 @@
     "capture-fundamentals.md": [
      "Capture fundamentals: exposure, sensor, focus,...",
      "Read when briefing a person who films, choosing...",
-     "efd068a551c46076",
+     "0b4b9a9215655a4e",
      "craft",
-     9762
+     9805
     ],
     "capture-sound-and-voice.md": [
      "Capturing sound and directing a voice",
      "Read when briefing a person who records speech...",
-     "d50f923d8466a61d",
+     "5358f684847f837d",
      "craft",
-     9503
+     9563
     ],
     "continuity.md": [
      "Continuity: the sheet and the method",
@@ -40854,16 +40756,16 @@
     "format-methods-campaigns.md": [
      "Format methods: products, campaigns, property a...",
      "Read when the brief names a product advertiseme...",
-     "9335b92b146894f0",
+     "b9b84196a69aaf72",
      "craft",
-     10355
+     10324
     ],
     "format-methods-stories.md": [
      "Format methods: stories, people and events",
      "Read when the brief names a brand film, a found...",
-     "a658abb11628b77d",
+     "17910c5348a753cb",
      "studies",
-     9973
+     7530
     ],
     "formats-and-trends.md": [
      "Formats and trends",
@@ -40889,9 +40791,9 @@
     "light.md": [
      "Cinematography: light",
      "We never shoot or reshoot: where this page says...",
-     "b31b115c098f5d3e",
+     "14f9afcb7169785a",
      "craft",
-     13117
+     13243
     ],
     "music-and-sound.md": [
      "Music and sound",
@@ -40903,9 +40805,9 @@
     "performance-creative.md": [
      "Performance creative: the production side",
      "Verified: 2026-12-10",
-     "1b928171288a87e5",
+     "5f4041a0bef15de4",
      "craft",
-     10758
+     13232
     ],
     "permits-and-consent.md": [
      "Consent and rights in a client's pictures",
@@ -40913,6 +40815,13 @@
      "f40a456ef504c21d",
      "craft",
      2257
+    ],
+    "phone-shooting.md": [
+     "Shooting on a phone",
+     "Read when briefing a person who films on a phon...",
+     "86be16058c6dfa07",
+     "craft",
+     4216
     ],
     "photography.md": [
      "Photography direction by subject",
@@ -40931,9 +40840,9 @@
     "preproduction.md": [
      "Pre-production",
      "Read when turning an idea into a script, storyb...",
-     "adf8330793ffeda1",
+     "8223cd5448dda790",
      "craft",
-     4313
+     4293
     ],
     "production-design.md": [
      "Production design, lighting looks and reflections",
@@ -41841,9 +41750,9 @@
       "art-ordering.md": [
        "Art ordering: how the page gets real art",
        "Verified: 2026-12-15",
-       "bae7f104c507e40c",
+       "de1a186aaf67c279",
        "studies",
-       9635
+       9632
       ],
       "cap-a11y.md": [
        "Accessible, light foundations under rich visuals",
@@ -43404,7 +43313,7 @@
      "landing-page-build.md": [
       "Playbook: landing page build",
       "Verified: 2026-12-06",
-      "8150ae52b5751b28",
+      "82db735884d2c814",
       "craft",
       6046
      ],

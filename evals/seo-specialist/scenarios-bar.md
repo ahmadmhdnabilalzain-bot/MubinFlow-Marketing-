@@ -41,12 +41,6 @@ Client: Tharwa Advisory. The guide "corporate tax registration
 deadlines" has lost 38 per cent of clicks over two quarters. A junior
 proposes changing the date to today's and adding 800 words. Decide.
 
-## Scenario 28: a link package and a data idea (digital PR)
-
-Client: Tharwa Advisory. Hessa asks for 20 authority links this quarter.
-Arjun has anonymised data from 320 owner questionnaires. Design the
-plan and say what you will not do.
-
 ## Scenario 29: who are our real rivals? (competitive gap)
 
 Client: Daleel Home Care. Khalid names three competitors. The results

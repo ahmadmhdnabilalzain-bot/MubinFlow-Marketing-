@@ -125,8 +125,7 @@ figure from method 2 or 3 "provisional".
   fits ranking the leaks ("of those who started, how many
   finished"); open fits sizing a step. State which, with the date
   range and step order, and never quote one rate against the other
-  [S36620]. The numbered check is in the cro-specialist playbook
-  `playbooks/funnel-analysis.md` (plain text).
+  [S36620]. 
 - **Window.** Use one conversion window for every step (same session,
   or 7 days). A longer window raises every rate; never compare funnels
   with different windows.

@@ -34,6 +34,8 @@ An agent cannot hold a camera or sign a consent form.
 - We sell no shoot: footage comes from the client or is generated. Where
   the client shoots, the person on their side must: film, collect consent
   forms and give consent for AI likeness.
+- Judge every clip the client sends by the last section of the
+  [checklist](quality-checklist.md).
   The client releases (release level, LEDGER 4a).
 - Every plan the agent writes names who does each step, in the form
   `Agent` or `Person: <role>`.
@@ -44,8 +46,8 @@ An agent cannot hold a camera or sign a consent form.
    a written hook line is not ready to shoot (structure.md).
 2. Write the script to the word budget of the length, then cut ten
    per cent; speaking speed sets the length, not the other way round.
-3. Plan sound before picture: bad audio loses viewers faster than
-   soft focus (phone-shooting.md).
+3. Plan sound before picture: bad audio loses viewers faster than soft focus
+   (phone-shooting.md).
 4. Burn in or attach captions for every video, in the language
    spoken, and check Arabic shaping with the automated
    Arabic checks (captions.md).
@@ -98,6 +100,8 @@ public, paid or sent to people waits for the client's release.
   planning pacing or reading a retention curve.
 - [Pre-production](preproduction.md): read when turning an idea into a
   script, storyboard, shot list or call sheet.
+- [Shooting on a phone](phone-shooting.md): read when briefing a person
+  who films on a phone, or judging footage.
 - [Photography by subject](photography.md): read when directing photos
   of products, food, interiors, people or services.
 - [Talking head and founder video](talking-head.md): read when the

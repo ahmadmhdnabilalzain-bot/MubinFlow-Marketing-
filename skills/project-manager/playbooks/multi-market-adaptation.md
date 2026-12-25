@@ -84,13 +84,6 @@ Arabic (for the Arabic editor): "نرجو تأكيد ميزانية الإعلا
 قبل ضريبة القيمة المضافة، مع ذكر الرسالة أو المستند الذي تعتمدون عليه.
 وصلتنا قيمتان مختلفتان ولن نبني الخطة على أي منهما قبل تأكيدكم."
 
-Creator fee. English: "Please send each creator's fee in writing, with
-what it covers (posts, usage rights, period). A fee agreed by phone is
-not a booking until we have it on paper."
-Arabic (for the Arabic editor): "نرجو إرسال أجر كل مؤثر كتابةً، مع بيان
-ما يشمله (عدد المنشورات وحقوق الاستخدام والمدة). الاتفاق الهاتفي على
-الأجر لا يُعد حجزاً قبل وصوله مكتوباً."
-
 Approver. English: "Who can approve while [name] is away from [date] to
 [date]? Please name one person in writing, with their email, by [date]."
 Arabic (for the Arabic editor): "من يملك صلاحية الاعتماد أثناء غياب

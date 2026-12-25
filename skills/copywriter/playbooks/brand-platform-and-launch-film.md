@@ -6,7 +6,7 @@ Verified: 2026-12-11
 
 A launch or a rebrand that needs one idea to carry years of work: a
 campaign platform, the boards that state it, a film, the opening of a
-brochure or long page. Inputs: `creative-brief`, `creative-direction`,
+long page. Inputs: `creative-brief`, `creative-direction`,
 the facts with dates, and the client's approval papers when the
 sector is regulated. The platform is the Creative Director's to accept; you
 propose it with two rejected routes.
@@ -91,7 +91,7 @@ an order that needs a platform or film, and as advice otherwise.
 7. **Check the read speed.** Count the voice-over; at 2.5 words a
    second the words must fit with the silences marked. Done when
    spare seconds are 2 or more in :60 and 1 or more in :30.
-8. **Open the brochure on the customer's decision**, not the maker:
+8. **Open the long page on the customer's decision**, not the maker:
    the question the reader brings (why here, why now, what do I hold
    and when), then the one fact that answers it, then the detail.
    About 160 words. Done when the first sentence has a number or a
@@ -116,7 +116,7 @@ an order that needs a platform or film, and as advice otherwise.
   consent and the client's release; a family friend's promise is not
   consent. Offer the consent route and a line of your own as the
   fall-back ([copy refusals](../frameworks/copy-rejections.md)).
-- **A platform that sounds like every brochure.** "Where luxury meets
+- **A platform that sounds like every advert.** "Where luxury meets
   the sea" passes no ownable test. Go back to step 1.
 - **A film that needs three images.** It is a montage; cut to one
   or make it a series.
@@ -126,7 +126,7 @@ an order that needs a platform or film, and as advice otherwise.
 ## Quality gate
 
 One platform, seven words or fewer a board, Arabic first-hand with
-its address stated, film timings that sum, read speed checked, brochure
+its address stated, film timings that sum, read speed checked, page
 opening on the decision, every number logged and dated, approval
 number asked for, no sold-out or ready claim the facts do not hold.
 
@@ -134,7 +134,7 @@ number asked for, no sold-out or ready claim the facts do not hold.
 
 `copy-deliverable`: platform in both languages with the rationale, two
 rejected routes, three boards with slots, the film table at 60 and 30,
-the brochure opening, the claims log, the open items.
+the page opening, the claims log, the open items.
 
 ## Failure modes
 
@@ -142,14 +142,14 @@ the brochure opening, the claims log, the open items.
 - An Arabic line that is the English mirrored.
 - Boards that need a caption.
 - A film with a plot instead of one turn.
-- A brochure that opens on the architect's biography.
+- A page that opens on the architect's biography.
 - A date written as a promise.
 
 ## When results are bad
  Check the platform first: read the platform's recall figure for the line after
 one sighting; a rising figure is a pass [judgment]. Then check the board count
 against the glance test. If enquiries are weak while recall is good, the
-brochure's opening is the weak step.
+page's opening is the weak step.
 
 ## Effort
 

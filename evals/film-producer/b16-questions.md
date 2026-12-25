@@ -19,12 +19,3 @@ a 720-frame clip?
 
 Answer: 120 / (24000/1001) = 5.005x. 720 frames last 30.03 s; 719 last
 29.99 s; state the side. File: `frameworks/frame-rate-arithmetic.md`.
-
-### B16-Q12: AI disclosure
-A generated presenter looks like a real person; the grade and subtitles
-were added in post. What does the row record?
-
-Answer: "photoreal synthetic face" and the label setting from
-`platform-specs`; the likeness rule in `compliance` first; the grade
-and text are edits only, not synthetic. File:
-`playbooks/storage-and-disclosure.md`.

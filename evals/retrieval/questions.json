@@ -53,7 +53,7 @@
       "Shopfront in Abu Dhabi: which page do I read first before",
       "drawing the logo?"
     ],
-    "expect": ["80728556e209"]
+    "expect": ["10c30ce68ba0"]
   },
   {
     "id": "lg-07", "type": "paraphrase", "step": "make",
@@ -62,7 +62,7 @@
       "Sign above a shop in the capital has its own wording limits,",
       "where do they come from?"
     ],
-    "expect": ["80728556e209"]
+    "expect": ["10c30ce68ba0"]
   },
   {
     "id": "lg-08", "type": "paraphrase", "step": "make",
@@ -100,7 +100,7 @@
       "What must be answered before the business cards are drafted",
       "in a logo package?"
     ],
-    "expect": ["87b7255413fb"]
+    "expect": ["a8bc0d8fe459"]
   },
   {
     "id": "lg-12", "type": "paraphrase", "step": "make",
@@ -156,7 +156,7 @@
       "What must we never state about the client on the business",
       "kit?"
     ],
-    "expect": ["041bbb0fa4a5"]
+    "expect": ["f1293b1d59e1"]
   },
   {
     "id": "lg-18", "type": "paraphrase", "step": "make",
@@ -164,7 +164,7 @@
     "q": [
       "Can the profile say the company is approved by an authority?"
     ],
-    "expect": ["041bbb0fa4a5"]
+    "expect": ["f1293b1d59e1"]
   },
   {
     "id": "lg-19", "type": "paraphrase", "step": "make",
@@ -173,7 +173,7 @@
       "The client has no certificate, yet the brochure copy",
       "mentions permitted food; what do we write?"
     ],
-    "expect": ["dc2e355a537a"]
+    "expect": ["c32dd7aeeb38"]
   },
   {
     "id": "lg-20", "type": "paraphrase", "step": "make",
@@ -192,7 +192,7 @@
       "Before the approver signs, which single question do we put",
       "to them through the account manager?"
     ],
-    "expect": ["4b30059b11df"]
+    "expect": ["502083134bb6"]
   },
   {
     "id": "lg-22", "type": "exact", "step": "make",
@@ -229,7 +229,7 @@
     "q": [
       "Clear polymer card with a window edge for a consultancy"
     ],
-    "expect": ["1a30c2b917db"]
+    "expect": ["a29b8aa9ca34"]
   },
   {
     "id": "lg-26", "type": "exact", "step": "make",
@@ -238,7 +238,7 @@
     "q": [
       "Lookbook for a fashion retailer: grid and captions"
     ],
-    "expect": ["bad064097967"]
+    "expect": ["8817b71505d4"]
   },
   {
     "id": "lg-27", "type": "none", "step": "make",
@@ -248,7 +248,7 @@
       "A leaflet folded in three that walks an importer's customer",
       "from order to doorstep"
     ],
-    "expect": ["adc586be6d42"]
+    "expect": ["b4a99666c4ee"]
   },
   {
     "id": "lg-28", "type": "none", "step": "make",
@@ -258,7 +258,7 @@
       "On a card printed in two languages, who decides which one",
       "goes on the face?"
     ],
-    "expect": ["4861f0d7fa50"]
+    "expect": ["94a7b3fbaa52"]
   },
   {
     "id": "sc-01", "type": "exact", "step": "make",
@@ -483,7 +483,7 @@
       "A column in the export keeps rising and never drops; what is",
       "it really?"
     ],
-    "expect": ["9d65cb003864"]
+    "expect": ["97eda15de66e"]
   },
   {
     "id": "sc-25", "type": "paraphrase", "step": "make",
@@ -584,7 +584,7 @@
       "Why is a promotional message on the chat app charged so much",
       "more than an order update?"
     ],
-    "expect": ["cdfb0d1b1b51"]
+    "expect": ["5d01a85049ec"]
   },
   {
     "id": "cm-08", "type": "paraphrase", "step": "make",
@@ -593,7 +593,7 @@
       "A template mixes an order update with a promotion; which",
       "price band will it be billed in?"
     ],
-    "expect": ["cdfb0d1b1b51"]
+    "expect": ["5d01a85049ec"]
   },
   {
     "id": "cm-09", "type": "exact", "step": "make",
@@ -631,7 +631,7 @@
       "Raising a WhatsApp messaging tier from 250 to 100,000 unique",
       "people"
     ],
-    "expect": ["add6a782a18b"]
+    "expect": ["f77bcacb753f"]
   },
   {
     "id": "cm-13", "type": "paraphrase", "step": "make",
@@ -677,7 +677,7 @@
       "A mailing to a short list that only needs the first name and",
       "one product: how much personalisation is worth it?"
     ],
-    "expect": ["ee2e2dda7f08"]
+    "expect": ["f33d11eeed3a"]
   },
   {
     "id": "cm-18", "type": "none", "step": "make",
@@ -724,7 +724,7 @@
       "Our welcome series, cart reminders and texts all hit one",
       "person in a day and the cap clashes with a flow"
     ],
-    "expect": ["6593ceb6a9d8"]
+    "expect": ["89ee30d3c30a"]
   },
   {
     "id": "cm-23", "type": "exact", "step": "make",
@@ -800,7 +800,7 @@
       "The engagement log goes to the account manager on Friday;",
       "what do I tick first?"
     ],
-    "expect": ["299ebf34ab7f"]
+    "expect": ["27bbdfce4b4b"]
   },
   {
     "id": "sg-01", "type": "exact", "step": "make",
@@ -1119,7 +1119,7 @@
       "Track and attach: feature lost at occlusion or blur, split",
       "the shot and bridge by hand keys"
     ],
-    "expect": ["0915744d3dbe"]
+    "expect": ["146487185273"]
   },
   {
     "id": "ug-07", "type": "exact", "step": "make",
@@ -1165,7 +1165,7 @@
       "In which order do we work on a shot: stabilise, clean plate,",
       "then enlarge?"
     ],
-    "expect": ["5aa244b0c4e0"]
+    "expect": ["c9f4a32b585a"]
   },
   {
     "id": "ug-12", "type": "none", "step": "make",
@@ -1174,7 +1174,7 @@
       "A swoosh sound on each transition makes the film feel cheap;",
       "what is the limit?"
     ],
-    "expect": ["250e6e04783a"]
+    "expect": ["08d695307f82"]
   },
   {
     "id": "ug-13", "type": "paraphrase", "step": "plan",
@@ -1183,7 +1183,7 @@
       "The client changed the film after sign-off; is that an edit",
       "in place or a new version of the grade?"
     ],
-    "expect": ["16cf89a0b7de"]
+    "expect": ["c26d01a2e738"]
   },
   {
     "id": "ug-14", "type": "exact", "step": "make",
@@ -1202,7 +1202,7 @@
       "Pre-hand-off check of the mix: loudness and true peak",
       "measured on the export"
     ],
-    "expect": ["2ae65f4e784e"]
+    "expect": ["ff39e63ff748"]
   },
   {
     "id": "ug-16", "type": "none", "step": "make",
@@ -1212,7 +1212,7 @@
       "We asked the bench to scale the clip up and add in-between",
       "frames and it refused"
     ],
-    "expect": ["6dd5a2f5597d"]
+    "expect": ["91edc9b4dbff"]
   },
   {
     "id": "ug-17", "type": "exact", "step": "make",
@@ -1251,7 +1251,7 @@
       "Crop arithmetic for phone footage: total scale up to 1.5",
       "under a third crop"
     ],
-    "expect": ["5b6bfd24ba8d"]
+    "expect": ["f7f789b54068"]
   },
   {
     "id": "ug-21", "type": "exact", "step": "make",
@@ -1309,7 +1309,7 @@
       "Should a simple tint and contrast move for one film be saved",
       "as a lookup table?"
     ],
-    "expect": ["8efdaf588603"]
+    "expect": ["545ace56556e"]
   },
   {
     "id": "ug-27", "type": "none", "step": "make",
@@ -1318,7 +1318,7 @@
       "A vendor returns a finished shot; what do we check before we",
       "look at it?"
     ],
-    "expect": ["0d32d4ac05b7"]
+    "expect": ["1a7073410bd2"]
   },
   {
     "id": "ug-28", "type": "exact", "step": "make",
@@ -1327,7 +1327,7 @@
       "A leaked or uploaded voice recording put on a free site to",
       "test"
     ],
-    "expect": ["8259dcc88074"]
+    "expect": ["25b693767b89"]
   },
   {
     "id": "wb-01", "type": "exact", "step": "make",
@@ -1662,7 +1662,7 @@
       "Which sectors do the printed card patterns cover and what do",
       "I read before producing?"
     ],
-    "expect": ["d1e18ce8a3b6"]
+    "expect": ["9bb4ad456763"]
   },
   {
     "id": "nl-08", "type": "paraphrase", "step": "make",
@@ -1672,7 +1672,7 @@
       "Which codes cover clinics, schools and hotels in the",
       "brochure patterns?"
     ],
-    "expect": ["0f8002f207f1"]
+    "expect": ["1a9e0196c755"]
   },
   {
     "id": "nl-09", "type": "paraphrase", "step": "make",
@@ -1833,7 +1833,7 @@
       "The client asks us to film the video ourselves; what can the",
       "agent actually do and not do?"
     ],
-    "expect": ["94c14fa6d33a"]
+    "expect": ["b0b372b241c7"]
   },
   {
     "id": "ns-02", "type": "paraphrase", "step": "make",
@@ -1907,7 +1907,7 @@
       "How many accounts and posts can I read from named profiles",
       "in one task?"
     ],
-    "expect": ["30f6ef382fa9"]
+    "expect": ["e20b0bc7b1b6"]
   },
   {
     "id": "ns-10", "type": "none", "step": "make",
@@ -1971,7 +1971,7 @@
       "A search term spikes but the named accounts rarely post it;",
       "is that fading?"
     ],
-    "expect": ["836538d0e19e"]
+    "expect": ["c2364d32377b"]
   },
   {
     "id": "ns-17", "type": "paraphrase", "step": "make",
@@ -2036,7 +2036,7 @@
       "We look for a gap nobody covers: how do I set a trend",
       "instead of following one?"
     ],
-    "expect": ["d2c74df69fb4"]
+    "expect": ["2faebff49f4f"]
   },
   {
     "id": "ns-24", "type": "paraphrase", "step": "make",
@@ -2046,7 +2046,7 @@
       "What parameters limit a recent keyword search window on the",
       "microblog platform?"
     ],
-    "expect": ["8400efcabc01"]
+    "expect": ["ea2c75e0e9b3"]
   },
   {
     "id": "ng-01", "type": "paraphrase", "step": "make",
@@ -2493,7 +2493,7 @@
       "The flash looks like a sticker; how do I make it light the",
       "scene?"
     ],
-    "expect": ["f0caed15acf6"]
+    "expect": ["ecfca5830864"]
   },
   {
     "id": "nu-03", "type": "none", "step": "make",
@@ -2511,7 +2511,7 @@
       "Can I brief a composer for a tune that feels like a famous",
       "jingle?"
     ],
-    "expect": ["d750b4480a14"]
+    "expect": ["87fe5dafcac6"]
   },
   {
     "id": "nu-05", "type": "paraphrase", "step": "make",
@@ -2577,7 +2577,7 @@
       "Where do I find which tracks the platform cleared for",
       "brands?"
     ],
-    "expect": ["f82fff4eb764"]
+    "expect": ["82a3512a31bb"]
   },
   {
     "id": "nu-12", "type": "none", "step": "make",
@@ -2585,7 +2585,7 @@
     "q": [
       "How do I test that the mix still works on a phone speaker?"
     ],
-    "expect": ["34ea39e2edb8"]
+    "expect": ["f632f2ce5df3"]
   },
   {
     "id": "nu-13", "type": "none", "step": "make",
@@ -2594,7 +2594,7 @@
       "Which shoot details do I need before matching a rendered",
       "object to the plate?"
     ],
-    "expect": ["554c9c701e7d"]
+    "expect": ["2270154c6ad0"]
   },
   {
     "id": "nu-14", "type": "none", "step": "plan",
@@ -2623,7 +2623,7 @@
       "What video encoding settings does the biggest video site",
       "recommend for uploads?"
     ],
-    "expect": ["833c8684636c"]
+    "expect": ["455cff101caa"]
   },
   {
     "id": "nu-17", "type": "none", "step": "make",
@@ -2668,7 +2668,7 @@
     "q": [
       "Over a quarter of my cuts miss the beat; what now?"
     ],
-    "expect": ["b7654920df33"]
+    "expect": ["0d1839751c6a"]
   },
   {
     "id": "nu-22", "type": "paraphrase", "step": "make",
@@ -2678,7 +2678,7 @@
       "Footage comes from a cinema camera shooting flat; which",
       "transform do I use?"
     ],
-    "expect": ["a5270802af74"]
+    "expect": ["14c37bce5702"]
   },
   {
     "id": "nu-23", "type": "none", "step": "make",
@@ -2688,7 +2688,7 @@
       "Which shot do I choose as the reference when balancing the",
       "colour of a scene?"
     ],
-    "expect": ["e41bd4a5ad9f"]
+    "expect": ["20dd27a9a2a1"]
   },
   {
     "id": "nu-24", "type": "none", "step": "make",
@@ -2724,7 +2724,7 @@
       "The greeting shows \"Hi ,\" with nothing after it; what went",
       "wrong?"
     ],
-    "expect": ["bbd26ebe9586"]
+    "expect": ["a3f49949f228"]
   },
   {
     "id": "nc-03", "type": "none", "step": "make",
@@ -2744,7 +2744,7 @@
       "Can someone who never subscribed still get a basket",
       "reminder?"
     ],
-    "expect": ["17fb5e4a11be"]
+    "expect": ["81408c5518ca"]
   },
   {
     "id": "nc-05", "type": "none", "step": "make",
@@ -2754,7 +2754,7 @@
       "After which date does the chat platform stop marketing sends",
       "on its original interface?"
     ],
-    "expect": ["5398ef91a2ae"]
+    "expect": ["6abafc56a8f9"]
   },
   {
     "id": "nc-06", "type": "none", "step": "make",
@@ -2764,7 +2764,7 @@
       "The client wants us to plan a bulk promotional chat",
       "campaign; do we quote it?"
     ],
-    "expect": ["a82909343e16", "9c1e82244b71"]
+    "expect": ["35cde626b456", "9c1e82244b71"]
   },
   {
     "id": "nc-07", "type": "none", "step": "make",
@@ -2792,7 +2792,7 @@
     "q": [
       "Does the agent log into the email platform itself?"
     ],
-    "expect": ["5cbfccf95d94"]
+    "expect": ["8d200b0cd2be"]
   },
   {
     "id": "nc-10", "type": "none", "step": "make",
@@ -2810,7 +2810,7 @@
       "The new sender has no suppression list yet; can we send on",
       "the planned date?"
     ],
-    "expect": ["3ffb9e2ca1e1"]
+    "expect": ["144ddca06fa3"]
   },
   {
     "id": "nc-12", "type": "paraphrase", "step": "make",
@@ -2891,7 +2891,7 @@
       "A justified Arabic paragraph has gaps running down the",
       "lines; how do I fix it?"
     ],
-    "expect": ["01c0480cd8f6"]
+    "expect": ["d4a229e6053f"]
   },
   {
     "id": "nl-32", "type": "none", "step": "make",
@@ -2900,7 +2900,7 @@
     "q": [
       "The budget is small; what gets cut and what stays?"
     ],
-    "expect": ["c8fa53c2445e"]
+    "expect": ["030f75bb7eca"]
   },
   {
     "id": "nl-33", "type": "paraphrase", "step": "make",
@@ -2927,7 +2927,7 @@
     "q": [
       "What are the five steps of making a mark from the start?"
     ],
-    "expect": ["5a3311ae1a90"]
+    "expect": ["220d43a73f69"]
   },
   {
     "id": "nl-36", "type": "paraphrase", "step": "make",
@@ -2937,7 +2937,7 @@
       "Is it better to show one figure or a bar chart on a business",
       "card?"
     ],
-    "expect": ["b68cfb95e11b"]
+    "expect": ["715f858835ea"]
   },
   {
     "id": "nl-37", "type": "paraphrase", "step": "make",

@@ -59,7 +59,7 @@ that value; an all-equal series flags nothing.
 
 - Fewer than 7 points: not enough for the median and MAD; use the
   fixed thresholds.
-- A planned heavy day (a film shoot day) flagged: mark planned
+- A planned heavy day (a film render day) flagged: mark planned
   one-offs in the log first.
 - Alerting without an owner: each alert names who reads it.
 

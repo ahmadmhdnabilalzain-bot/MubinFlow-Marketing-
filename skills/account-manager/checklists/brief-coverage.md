@@ -4,11 +4,10 @@ Run before you sign a set of deliverables for a client who briefed
 several services. A set that is good on what it holds can still be
 missing what the client asked for.
 
-- [ ] Write one line per service, event or deliverable in the brief,
-      with the client's number (40 creators, 38 stores, three launch
-      days, 800 reviews).
-- [ ] Each line points to a plan or deliverable in the set. A post or
-      a single creator brief does not stand for a programme.
+- [ ] Write one line per service, event or deliverable in the brief, with the
+  client's number (30 pictures, 16 films, 38 stores, 800 reviews).
+- [ ] Each line points to a plan or deliverable in the set. A single post does
+  not stand for a programme.
 - [ ] Anything outside the five services: say so in one line and offer nothing.
 - [ ] Local search and maps: every store, review plan with a count,
       reply rules.

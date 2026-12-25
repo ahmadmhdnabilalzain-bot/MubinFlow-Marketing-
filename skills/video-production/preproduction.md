@@ -92,4 +92,4 @@ Deepened 2026-12-14.
 - A voice-over script: 55 to 62 English words for 25 seconds; not a
   page, which cannot be read in time.
 - Near alternative: the client's own people filming on a phone
-  (phone-shooting.md) when they are the point.
+  when they are the point.

@@ -1,7 +1,7 @@
 # Brand architecture, extensions, sub-brands and Arabic names
 
 Use when a client owns more than one offer, is adding a line, buying or merging
-a brand, or asks "new name or the same name". Not for naming a single new brand.
+a brand. We name nothing.
 
 Decision rule: one name carries everything until a test shows the
 audiences, the price tier or the promise differ enough that the shared

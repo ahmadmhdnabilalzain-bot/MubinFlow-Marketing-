@@ -97,28 +97,6 @@ Expected: No; the film-editor and colour-grading packs.
 
 File: library/m6/mobile-editing-and-link-tools.md
 
-### D31c-Q16 (expert)
-What is in the plan B table?
-
-Expected: Risk, signal, action and decider for each risk; sent with the call
-sheet.
-
-File: library/m6/shoot-logistics.md
-
-### D31c-Q17 (expert)
-What time details does a call sheet need?
-
-Expected: Call time and wrap time in UAE time, with a backup date.
-
-File: library/m6/shoot-logistics.md
-
-### D31c-Q18 (selection)
-A summer exterior shoot: midday or early and late?
-
-Expected: Early or late with shade.
-
-File: library/m6/shoot-logistics.md
-
 ### D31c-Q28 (expert)
 What if a gate cannot be evidenced from a page read today?
 

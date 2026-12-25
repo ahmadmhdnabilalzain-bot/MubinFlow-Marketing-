@@ -67,9 +67,8 @@ Worked: a 20-second film at 1080p = 20 x 0.20 / 0.9 = USD 4.44 on Happy Wan.
   picture on the worked sheets; use the mix.
 
 ## When the standard move is wrong
-- A package that is mostly human work (live shoot, studio): the sheet
-  still prices the API cost; the shoot is a third-party line at cost
-  and the Managing Director is told the package is not API-led.
+- A package that would need a shoot or studio: we sell none; tell the Managing
+  Director.
 - A page you cannot read, for a line above 10% of the total: a row
   with an earlier reading keeps it, dated and tagged `[unverified]`,
   and the Managing Director is told before the sheet goes out; a row
@@ -92,10 +91,9 @@ wrong model's rate; a resolution tier below delivery size;
 a shared line charged in full to one client.
 
 ## Choosing
-- Fits: a package of the agency's own API work. Does not fit: a
-  shoot or a licence (the apart lines); a campaign (paid ads
-  management, its own sheet); a bundle (one sheet per service,
-  summed).
+- Fits: a package of the agency's own API work. Does not fit: a licence (an
+  apart line); a campaign (paid ads management, its own sheet); a bundle (one
+  sheet per service, summed).
 - Round once per sheet and sum sheets for months. Near alternative, a
   blended per-post price: quick; wrong for a mixed plan.
 - A line with no rate: rate empty, tagged, the sheet incomplete. An

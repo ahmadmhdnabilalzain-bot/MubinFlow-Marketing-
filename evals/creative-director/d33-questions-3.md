@@ -189,13 +189,6 @@ What does a rights clearance start from?
 The use: stock, fonts, music, AI output, person or third-party mark. `rights-
 clearance.md`.
 
-### Q112 (expert)
-
-Which statute covers moral rights and written transfers?
-
-Federal Decree-Law No. 38 of 2021 on Copyright. `rights-clearance.md`,
-`freelancers-studios-talent.md` [S35].
-
 ### Q113 (selection)
 
 A trending sound in a paid ad. Clear?

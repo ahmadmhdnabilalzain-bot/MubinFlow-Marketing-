@@ -7458,8 +7458,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 2,
-        "frameworks": 22,
-        "playbooks": 21,
+        "frameworks": 21,
+        "playbooks": 20,
         "named": {
           "count": 2,
           "files": [
@@ -8180,7 +8180,7 @@
       "rules": {
         "checklists": 6,
         "frameworks": 26,
-        "playbooks": 17,
+        "playbooks": 16,
         "named": {
           "count": 1,
           "files": [
@@ -8338,7 +8338,7 @@
       "rules": {
         "checklists": 3,
         "frameworks": 34,
-        "playbooks": 34,
+        "playbooks": 33,
         "named": {
           "count": 0,
           "files": []

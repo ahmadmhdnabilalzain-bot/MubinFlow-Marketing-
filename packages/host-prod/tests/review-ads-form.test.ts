@@ -7,7 +7,8 @@ import { freshDb, host } from "./kit";
 
 const fields = (o: object = {}) => ({ platforms: [{ platform: "meta",
   adAccount: null }], goal: "sales", emirates: ["dubai"],
-languages: ["english"], monthlyAdBudgetAed: 5000, tier: null, ...o });
+languages: ["english"], monthlyAdBudgetAed: 5000, tier: null,
+  accounts: { "meta-page": "yes" }, ...o });
 
 async function store() {
   const h = await host(await freshDb());

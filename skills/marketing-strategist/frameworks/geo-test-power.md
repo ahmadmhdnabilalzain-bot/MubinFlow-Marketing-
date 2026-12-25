@@ -5,11 +5,10 @@ Google's geo-experiment paper [S73] [S74] [S75] [S76] [S77].
 
 ## When to use
 
-A budget decision hangs on whether a line adds sales, and no random
-person-level holdout is possible (stores, outdoor, radio, search,
-national video). Use with
-[incrementality and budget cuts](incrementality-and-budget-cuts.md);
-the formulas in the measurement pack's test-statistics file back it.
+A budget decision hangs on whether a line adds sales, and no random person-level
+holdout is possible (stores, search, national video). Use with [incrementality
+and budget cuts](incrementality-and-budget-cuts.md); the formulas in the
+measurement pack's test-statistics file back it.
 
 ## The design in five steps
 

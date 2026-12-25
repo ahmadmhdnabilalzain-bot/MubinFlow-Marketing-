@@ -26,17 +26,15 @@ client's licences (see the pack's design deliverable template).
    when the blurred thumbnail shows groups and one figure.
 4. Set type; if variable, name the instances ([variable fonts](
    variable-fonts.md)). Done when the Arabic range is tested.
-5. If it goes to a press: the spec, three quotes the client
-   collects and the permit pack ([UAE print and
-   sign](uae-print-and-sign-market.md)). Done when lead time is counted back
-   from the date.
-7. If the client lacks Adobe: pick the tool by file chain ([tools](
+5. If it goes to a press: the spec and three quotes the client
+   collects. Done when lead time is counted back from the date.
+6. If the client lacks Adobe: pick the tool by file chain ([tools](
    adobe-affinity-and-image-tools.md)). Done when the Arabic test
    paragraph is shown.
-8. If an identity or kit leaves with the work: write the rules
+7. If an identity or kit leaves with the work: write the rules
    ([guidelines](brand-guidelines-authoring.md)) and test with a
    blind model reader. Done when no question is left open.
-9. Write the design note: choices and reasons, files, licences.
+8. Write the design note: choices and reasons, files, licences.
 
 ## Decision points
 

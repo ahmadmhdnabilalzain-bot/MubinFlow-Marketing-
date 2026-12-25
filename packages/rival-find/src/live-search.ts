@@ -4,6 +4,8 @@
 // confirm it.
 import type { SearchHit, SearchProvider } from "./types";
 import { gatedFetch } from "../../../tools/lib/usage.mjs";
+import { SONNET }
+  from "../../../tools/lib/claude-pair.mjs";
 
 export const OFF = "live adapter is off: no key is stored";
 export const API_URL = "https://api.anthropic.com/v1/messages";
@@ -44,7 +46,7 @@ export function liveSearch(key: string | undefined,
     const r = await (o.post ?? fetchPost)({ url: API_URL, headers: {
       "x-api-key": key, "anthropic-version": API_VERSION,
       "content-type": "application/json" },
-    body: JSON.stringify({ model: o.model ?? "claude-sonnet-5-6",
+    body: JSON.stringify({ model: o.model ?? SONNET,
       max_tokens: 1000, tools: [{ type: "web_search_20260318",
         name: "web_search", max_uses: 1 }],
       messages: [{ role: "user", content: `Search the web for: ${query}`

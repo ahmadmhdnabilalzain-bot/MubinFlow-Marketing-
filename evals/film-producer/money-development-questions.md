@@ -22,18 +22,3 @@ Why record hands-on days and elapsed days separately for post?
 Answer: Renders, transfers and client review take elapsed time with no person
 working; a plan using only hands-on days is too short. File:
 `schedule-and-float.md`.
-
-### M20: basic
-In which months does Dubai have a mean daily maximum under 35 C?
-
-Answer: November to April by the table's figures (April 34.0), November 31.0,
-December 26.0, January 24.0, February 25.0, March 30.0; the rule of thumb for
-outdoor work uses November to March. File: `uae-shoot-windows.md`.
-
-### M21: expert
-Sunrise and golden hour on 15 August in Dubai, and what does it mean for a
-terrace scene?
-
-Answer: Sunrise 05:53, golden hour ends 06:24, evening golden starts 18:23 and
-sunset 18:55; day maximum 42.1 C, so shoot the terrace from about 05:50 to 07:30
-and move interiors after 08:00. File: `uae-shoot-windows.md`.

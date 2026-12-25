@@ -3,7 +3,7 @@
 ## Trigger
 
 A complaint is spreading, a post contains an error or offends, an
-account is impersonated, a creator partner is in trouble, or the press
+account is impersonated, a partner is in trouble, or the press
 asks. Use the [severity ladder](../frameworks/crisis-severity.md) to
 rate it first.
 
@@ -65,7 +65,7 @@ business's first duty is their privacy, above winning the argument.
   asked to speak to the person privately, is checking, and will update
   by a stated time.
 - Facts stay inside: the file note goes to the client's counsel and
-  medical director, not to the public, the press or the creators.
+  medical director, not to the public or the press.
 
 ## The bot stop
 

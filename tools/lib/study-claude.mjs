@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { withUsage } from './usage.mjs';
+import { modelOfAgent }
+  from './seat-model.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['strategy'];
@@ -14,7 +16,7 @@ export const SERVICE = 'social-content';
 
 /** One Claude call on still pictures and text: { text, costUsd }. */
 export function askClaude({ task, stills = [], system = '', root,
-  model = 'claude-sonnet-5-6' }) {
+  model = modelOfAgent('marketing-analyst') }) {
   const files = stills.map((f) => ({ name: path.basename(f),
     bytes: new Uint8Array(fs.readFileSync(f)) }));
   return withUsage({ actions: ACTIONS,

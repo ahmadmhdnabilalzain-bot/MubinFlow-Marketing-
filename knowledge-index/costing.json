@@ -114,12 +114,12 @@
  {"dir":"checklists","files":[
   {"file":
    "cost-sheet-checks.md",
-   "hash":"5a1fe2b4a6",
+   "hash":"9b4d2ad9a9",
    "tags":[
-   "lines","price","every","date","cost","sheet","client","read"
+   "lines","price","every","cost","date","sheet","read","client"
   ],"sections":[
    [1,1,"Checklist: cost sheet"],
-   [70,2,"If the load doubles"]
+   [63,2,"If the load doubles"]
   ]}
  ]},
  {"dir":"examples","files":[
@@ -408,9 +408,9 @@
   ]},
   {"file":
    "method-and-formula.md",
-   "hash":"8678068fb4",
+   "hash":"19934008e9",
    "tags":[
-   "line","sheet","cost","price","rate","film","package","counts"
+   "line","sheet","cost","price","rate","film","counts","never"
   ],"sections":[
    [1,1,"Method and formula"],
    [9,2,"The six steps"],
@@ -419,23 +419,23 @@
    [46,2,"Formula"],
    [59,2,"What the formula never does"],
    [69,2,"When the standard move is wrong"],
-   [81,2,"Other ways in"],
-   [88,2,"Check first when a sheet looks wrong"],
-   [94,2,"Choosing"]
+   [80,2,"Other ways in"],
+   [87,2,"Check first when a sheet looks wrong"],
+   [93,2,"Choosing"]
   ]},
   {"file":
    "pass-through-lines.md",
-   "hash":"e4c53e7c9b",
+   "hash":"e114a01ffb",
    "tags":[
-   "lines","quote","costs","licence","three","apart","figure","permits"
+   "lines","quote","licence","apart","costs","figure","three","client"
   ],"sections":[
    [1,1,"Lines kept apart"],
    [11,2,"The three"],
    [25,2,"Rules"],
-   [40,2,"Worked"],
-   [49,2,"Wrong lines to correct"],
-   [58,2,"When the standard move is wrong"],
-   [65,2,"Choosing"]
+   [40,2,"Worked A client asks for a licensed song in a film: Acc…"],
+   [47,2,"Wrong lines to correct - \"Talent at cost\", \"crew at cos…"],
+   [53,2,"When the standard move is wrong"],
+   [60,2,"Choosing"]
   ]},
   {"file":
    "price-ladder-and-cuts.md",
@@ -531,7 +531,7 @@
   ]},
   {"file":
    "retries-and-rejects.md",
-   "hash":"2ee8b8cbea",
+   "hash":"c36a5f5413",
    "tags":[
    "generation","line","plan","rate","counts","allowance","price",
    "rounds"
@@ -540,11 +540,11 @@
    [7,2,"What counts as a generation"],
    [12,2,"Rule"],
    [24,2,"Included rounds: on the agency, never a line (LEDGER 4g…"],
-   [33,2,"No round beyond these"],
-   [38,2,"When the standard move is wrong"],
-   [44,2,"Failure modes"],
-   [51,2,"Reading a measured rate"],
-   [73,2,"Choosing"]
+   [32,2,"No round beyond these"],
+   [37,2,"When the standard move is wrong"],
+   [43,2,"Failure modes"],
+   [50,2,"Reading a measured rate"],
+   [72,2,"Choosing"]
   ]},
   {"file":
    "reverse-costing-and-vat.md",
@@ -561,19 +561,19 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"a8af0b130a",
+   "hash":"76a5889375",
    "tags":[
-   "fable","month","one-off","pages","arabic","runs","task","costs"
+   "fable","month","one-off","arabic","pages","runs","task","rework"
   ],"sections":[
    [1,1,"Service costs, part 2"],
    [6,2,"4. Paid ads management, about 20 live ads a month"],
    [54,2,"5. Community management, comments and DMs daily"],
    [90,2,"6a. Website, per site, full scope (LEDGER 4ho)"],
-   [146,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"]
+   [146,3,"Hosting"]
   ]},
   {"file":
    "service-costs.md",
-   "hash":"84915681d9",
+   "hash":"aa26293c82",
    "tags":[
    "fable","month","logo","runs","card","one-off","count","estimate"
   ],"sections":[
@@ -619,18 +619,18 @@
   ]},
   {"file":
    "shared-and-fixed-costs.md",
-   "hash":"2d59aceb2f",
+   "hash":"043fe5708e",
    "tags":[
-   "monthly","client","lines","plan","costs","share","active","count"
+   "monthly","client","lines","plan","share","costs","active","count"
   ],"sections":[
    [1,1,"Shared and fixed costs"],
    [6,2,"The rule"],
    [12,2,"Lines"],
-   [22,2,"Steps"],
-   [28,2,"Monthly lines over a project term"],
-   [56,2,"When the standard move is wrong"],
-   [62,2,"Failure modes"],
-   [67,2,"Choosing"]
+   [20,2,"Steps"],
+   [26,2,"Monthly lines over a project term"],
+   [53,2,"When the standard move is wrong"],
+   [59,2,"Failure modes"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "terms-and-over-budget-offers.md",
@@ -683,9 +683,9 @@
   ]},
   {"file":
    "uae-benchmarks.md",
-   "hash":"043a22bec6",
+   "hash":"2a44a7a361",
    "tags":[
-   "price","benchmarks","cost","page","parked","pricing","range",
+   "benchmarks","cost","page","parked","price","pricing","range",
    "supplier's"
   ],"sections":[
    [1,1,"UAE market benchmarks (parked)"],
@@ -763,7 +763,7 @@
   ]},
   {"file":
    "licence-chain-costing.md",
-   "hash":"9276d6ce8d",
+   "hash":"56099b7900",
    "tags":[
    "rules","licence","chains","licensee","term","client","cost",
    "deliverable"
@@ -790,7 +790,7 @@
   ]},
   {"file":
    "print-runs-and-wastage.md",
-   "hash":"81cd7963ab",
+   "hash":"739bc1c1f2",
    "tags":[
    "quote","rules","proofs","dates","print","printer","cost","fixed"
   ],"sections":[
@@ -849,9 +849,9 @@
   ]},
   {"file":
    "analogy-and-parametric.md",
-   "hash":"b40afb3453",
+   "hash":"cc1a6053e3",
    "tags":[
-   "counting","posts","rows","sheet","cost","closed","rate","shoot"
+   "counting","posts","rows","sheet","cost","closed","rate","unit"
   ],"sections":[
    [1,1,"Parametric and analogy estimating from past packages"],
    [9,2,"The store"],
@@ -971,7 +971,7 @@
   ]},
   {"file":
    "forecast-and-anomalies.md",
-   "hash":"eb7d78086a",
+   "hash":"56158aa2af",
    "tags":[
    "cost","median","flag","series","sheet","above","plan","point"
   ],"sections":[
@@ -1176,9 +1176,9 @@
   ]},
   {"file":
    "cost-the-post-mix.md",
-   "hash":"d9e6e1baf9",
+   "hash":"c7e981d8a1",
    "tags":[
-   "cost","post","film","lines","plan","count","done","month"
+   "cost","post","film","plan","count","lines","done","month"
   ],"sections":[
    [1,1,"Playbook: cost the post mix"],
    [3,2,"Trigger"],
@@ -1194,7 +1194,7 @@
   ]},
   {"file":
    "estimate-a-package.md",
-   "hash":"c97a77d6ef",
+   "hash":"d46a7dcbe3",
    "tags":[
    "costs","price","done","client","counts","frameworks","line","package"
   ],"sections":[
@@ -1202,13 +1202,13 @@
    [3,2,"Trigger"],
    [7,2,"Inputs"],
    [12,2,"Steps"],
-   [45,2,"Several services at once"],
-   [62,2,"Decision points"],
-   [74,2,"Quality gate"],
-   [77,2,"Output"],
-   [80,2,"Failure modes"],
-   [84,2,"Effort"],
-   [87,2,"Choosing"]
+   [44,2,"Several services at once"],
+   [61,2,"Decision points"],
+   [73,2,"Quality gate"],
+   [76,2,"Output"],
+   [79,2,"Failure modes"],
+   [83,2,"Effort"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "estimate-from-an-inquiry.md",
@@ -1298,7 +1298,7 @@
  {"dir":"templates","files":[
   {"file":
    "review-cost-sheet.md",
-   "hash":"eb1b4ac7d4",
+   "hash":"1f2bd2c9f4",
    "tags":[
    "line","cost","date","film","rate","sheet","totals","client"
   ],"sections":[
@@ -1310,9 +1310,9 @@
    [22,2,"Lines"],
    [33,2,"Totals"],
    [37,2,"How the cost moves"],
-   [40,2,"Apart, not multiplied"],
-   [45,2,"Unverified and assumptions"],
-   [49,2,"Re-estimate when"]
+   [40,2,"Apart, not multiplied Ad spend; permits; third-party li…"],
+   [44,2,"Unverified and assumptions"],
+   [48,2,"Re-estimate when"]
   ]}
  ]}
 ]}

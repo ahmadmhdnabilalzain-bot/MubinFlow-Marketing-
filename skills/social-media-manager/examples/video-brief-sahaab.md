@@ -106,8 +106,7 @@ The case is in the `creative-brief`; this document adds its own part.
   director approval of content that names the facility, and bans
   absolute wording such as "best". [S120]
 - Talent: Dr Reem signed the release; no patient on screen, so no
-  consent form is needed; no minors; creator permit Not applicable:
-  not a paid creator.
+  consent form is needed; no minors; 
 - Disclosure: Not applicable: not paid, no AI imagery.
 - Sensitive content checked: dress and background reviewed; no before
   and after image.

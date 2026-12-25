@@ -687,7 +687,7 @@
   ]},
   {"file":
    "cohort-ltv-funnel.md",
-   "hash":"49b7483e9c",
+   "hash":"0ccc26fe44",
    "tags":[
    "cohorts","repeat","customers","fits","funnels","step","month","order"
   ],"sections":[
@@ -704,9 +704,9 @@
    [92,3,"Cohort definitions: pick the trait that explains the di…"],
    [105,3,"LTV: three methods, in order of trust"],
    [120,3,"Funnels: the choices that change the number"],
-   [142,3,"Moving a segment to ads"],
-   [149,2,"Traps"],
-   [158,2,"Choosing"]
+   [141,3,"Moving a segment to ads"],
+   [148,2,"Traps"],
+   [157,2,"Choosing"]
   ]},
   {"file":
    "consent-and-privacy.md",

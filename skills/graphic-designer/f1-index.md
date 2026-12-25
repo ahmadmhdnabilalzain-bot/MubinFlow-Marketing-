@@ -24,7 +24,6 @@ Craft files, by topic:
   [mockups](library/f1/mockups.md).
 - Layout: [grids](library/f1/grids.md),
   [density](library/f1/density-and-rhythm.md),
-  [long documents](library/f1/long-documents.md),
   [slides](library/f1/slide-design.md),
   [share images](library/f1/share-image-matrix.md),
   [stickers](library/f1/stickers.md).

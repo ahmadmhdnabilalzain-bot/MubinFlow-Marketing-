@@ -6,11 +6,13 @@
 // form asks today (a Meta goal with no destination) is not carried: the
 // client is asked to fill it.
 import {
-  adsBudgetRefusal, adsGoalRefusal, adsNeedsRefusal, adsOffRefusal,
+  adsBudgetRefusal, adsGoalRefusal, adsMediaRefusal, adsNeedsRefusal,
+  adsOffRefusal,
   type MarketingAdsForm,
 } from "@payroll/contract";
 import type { ProdHost } from "./build";
 import { adsDoorsOf } from "./ads-doors";
+import { clientAssets } from "./ads-assets";
 import { adsFormStore } from "./ads-form";
 
 export const ADS_SERVICE = "paid-social";
@@ -49,7 +51,8 @@ export function adsFormGate(h: ProdHost) {
       return adsGoalRefusal(f.goal, on)
         ?? adsNeedsRefusal(on, f.accounts)
         ?? adsBudgetRefusal(f.adBudget.monthlyAed, on)
-        ?? adsOffRefusal(on, await adsBuildable(h));
+        ?? adsOffRefusal(on, await adsBuildable(h))
+        ?? adsMediaRefusal(on, await clientAssets(h).files(client));
     },
     opened: async (client: string, o: Opened): Promise<void> => {
       if (o.service !== ADS_SERVICE || await forms.read(o.id)) return;

@@ -3,7 +3,7 @@
 Verified: 2026-12-13; SPF, DMARC and WordPress rows re-read against
 the standards on 2026-12-14 [S12150 to S12152, S40303 to S40305]. Read when a
 client's domain, site login or email must be set up or repaired
-before ads or newsletters go out. The hosting build is in the
+before ads or form mail go out. The hosting build is in the
 web-developer pack (`host-and-domain-setup`);
 list health and sending rules are in the CRM pack. This file is the
 ownership, DNS and authentication side. The script
@@ -62,7 +62,7 @@ Envelope domain test, for each sender:
 4. If it is `client.ae` or a subdomain, that sender goes in that
    domain's SPF record. If it is the vendor's domain, add nothing for
    it, and confirm `dkim=pass` with the client's domain in `d=`.
-Worked case: Zaitoon Bakery's newsletter tool shows `Return-Path:
+Worked case: Zaitoon Bakery's form tool shows `Return-Path:
 <bounce@mg.zaitoon.example>` after the vendor's custom return-path
 CNAME is set: `mg.zaitoon.example` carries the vendor include, not
 the root. Its invoice system shows `Return-Path:
@@ -165,7 +165,7 @@ Depart: a client with a shared sending system you do not control
 stays at `p=none` and logs why; do not jump to reject and lose a
 legitimate sender.
 Trap: reject on day one. Invoices, the booking system and the
-newsletter tool all send as the domain; any one not signed vanishes.
+form tool all send as the domain; any one not signed vanishes.
 
 ## 6. What Gmail and Yahoo require of bulk senders
 
@@ -214,7 +214,7 @@ Never ask for or share the owner login.
 ## 9. Choosing, in one place
 
 DMARC policy by brief [judgment]:
-- Small shop, one mailbox host and one newsletter tool: `p=none` with
+- Small shop, one mailbox host and one form tool: `p=none` with
   reports, then `quarantine; t=y` once reports are clean for a
   month. Not `reject`: a missed sender costs invoices.
 - Clinic or bank-adjacent brand that is spoofed: go to `reject`

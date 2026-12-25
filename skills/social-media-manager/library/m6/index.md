@@ -23,7 +23,7 @@ Meta and TikTok help pages could not be read here and are marked.
 - [Capacity model](capacity-model.md): read to size work and train a
   client team.
 - [Choose route and format](choose-route-and-format.md): read to pick
-  organic, paid or creator, and the format.
+  organic or paid, and the format.
 
 ## Playbooks and examples
 
