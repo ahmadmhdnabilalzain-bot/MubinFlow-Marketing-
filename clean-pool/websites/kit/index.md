@@ -3,17 +3,15 @@
 - `code-bench.md`: every need, its one tool and the page that teaches it
 - `libraries.md`: the one list of outside libraries, versions and weights
 - `code-refused.md`: what was tried and not taken, and why
-- `code-3d-base.md`: the stage every three.js recipe imports
+- `code-3d-base.md`: the stage, the loop and the still every scene uses
+- `code-moment-glass.md`: a product in glass, lit like evening
+- `code-moment-name.md`: Arabic words in depth on real stone
+- `code-moment-chair.md`: a piece you turn by hand
+- `code-lighten.md`: shrinking light, stone and models to fit the budget
 - `code-physics.md`: falling and thrown things
 - `code-glow.md`: glow on lit edges
-- `code-glass.md`: real glass
-- `code-splats.md`: captured places
+- `code-pointer.md`: scenes that answer the pointer
 - `code-map.md`: a map with no outside tiles
-- `code-arabic-words.md`: Arabic words with depth
-- `code-particle-words.md`: a word made of particles
-- `code-grounds.md`: a moving ground in brand colours
-- `code-loops.md`: water light
-- `code-turn.md`: turning by hand, pointer and appear
 - `code-scroll-film.md`: a film the scroll plays
 - `code-sound.md`: sound on a page
 - `code-chart.md`: a small chart

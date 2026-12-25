@@ -11,7 +11,7 @@ import { UnrealBloomPass }
   from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { stage } from './stage.js';
-const { THREE, r, scene, camera, fit } = stage('#07090d');
+const { THREE, r, scene, camera, fit, run } = stage('#07090d');
 fit(8, 0);
 const metal = new THREE.Mesh(new THREE.TorusKnotGeometry(1.1, .32, 220, 32),
   new THREE.MeshPhysicalMaterial({ color: '#c9a46a', metalness: 1,
@@ -26,7 +26,7 @@ composer.addPass(new UnrealBloomPass(
 composer.addPass(new OutputPass());
 composer.setPixelRatio(r.getPixelRatio());
 composer.setSize(innerWidth, innerHeight);
-r.setAnimationLoop((ms) => {
+run((ms) => {
   metal.rotation.set(ms / 5000, ms / 3000, 0);
   lamp.rotation.y = Math.sin(ms / 4000) * .5; composer.render();
 });

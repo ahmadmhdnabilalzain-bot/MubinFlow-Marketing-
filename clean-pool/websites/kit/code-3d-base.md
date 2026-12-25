@@ -11,7 +11,7 @@ block on these pages is one file, named after the fence. From that folder:
 where `ROOT` is the repository. Serve the folder over HTTP with the right
 types (`.js` and `.mjs` as `text/javascript`); a file opened from disk does
 not load. A tall phone steps the camera back; if a wide object still crops
-at 390, step back further, as `code-arabic-words.md` does.
+at 390, step back further, as `code-moment-name.md` does.
 
 Two scenes on one page: give each its own canvas with a set height and pass
 it, `stage(ground, canvas)`. We ran each recipe alone, full screen.
@@ -47,17 +47,41 @@ export function stage(ground = '#14201c',
     };
     addEventListener('resize', resize); resize();
   };
-  return { THREE, r, scene, camera, fit, canvas };
+  // draws only while the canvas is on screen and the tab is shown; the
+  // still picture under it stands until the first frame is drawn
+  const run = (draw) => {
+    let seen = true;
+    const loop = (ms) => { draw(ms); canvas.classList.add('ready'); };
+    const set = () => r.setAnimationLoop(
+      seen && !document.hidden ? loop : null);
+    new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting; set();
+    }).observe(canvas);
+    document.addEventListener('visibilitychange', set);
+    canvas.addEventListener('webglcontextlost',
+      () => canvas.classList.remove('ready'));
+    set();
+  };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return { THREE, r, scene, camera, key, fit, run, calm, canvas };
 }
 ```
 
 ```html page.html
 <!doctype html><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0;background:#111}canvas{display:block;width:100vw;height:100vh}</style>
-<canvas></canvas><script type="module" src="NAME.out.js"></script>
+<style>body{margin:0;background:#111}
+.stage{position:relative;height:100svh}
+.stage>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+canvas{opacity:0}canvas.ready{opacity:1}</style>
+<div class="stage"><img src="still.jpg" alt=""><canvas></canvas></div><script type="module" src="NAME.out.js"></script>
 ```
 
-Not in the block: the still picture for reduced motion or no WebGL, and
-stopping the loop when the canvas is off screen. Both are owed on a real page
-(`../build/reduced-motion.md`).
+**The loop.** Draw through `run(draw)`, never `setAnimationLoop`: it stops
+while the canvas is off screen or the tab hidden, and the still picture
+stands under the canvas until the first frame (and stays if the script or
+WebGL fails). We counted zero draw calls scrolled away, and drawing again on
+return, and saw the still alone with the script blocked. The rules behind it
+are `../3d/loading.md`, `../3d/phones.md` and `../3d/budget.md`; with `calm` (reduced motion)
+move nothing by itself. Make the still by screenshotting your finished
+canvas once at 1440 and once at 390 wide.

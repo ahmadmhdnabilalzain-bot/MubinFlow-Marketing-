@@ -27,18 +27,13 @@ export async function kitBlocks() {
   return blocks;
 }
 
-// shader-library takes three browser-safe modules of site-shaders, not
-// its index, which carries the headless render
+// one copy of three.js: the addons and the stage must share it
 const resolve = {
-  name: "kit-resolve",
+  name: "one-three",
   setup(build) {
-    // one copy of three.js: two copies break Spark's shaders
     build.onResolve({ filter: /^three($|\/)/ }, (a) => (a.pluginData
       ? undefined : build.resolve(a.path, { kind: a.kind, pluginData: 1,
         resolveDir: PACKAGE })));
-    build.onResolve({ filter: /^@payroll\/marketing-site-shaders$/ }, () => ({
-      path: path.join(ROOT, "packages/shader-library/live/shim.ts"),
-    }));
   },
 };
 

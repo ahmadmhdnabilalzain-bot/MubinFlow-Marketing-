@@ -11,9 +11,12 @@
 | Our `shader-library` wave-tank, depth-lagoon | toy-like; dull and empty |
 | Our `shader-extra` gem smoke, colour panels | banded and blocky |
 | Our `shader-library` satin-silk | reads as candle flames |
+| Captured places (Spark, 40,000 made splats) | no real capture to show |
+| Particle words (`particle-form`) | speckled lettering, not top craft |
+| Coded grounds and water light as the picture | a picture is never drawn by code |
 
-So cloth, soft bodies and a water surface you can touch are not in the kit
-yet. Water light on a flat ground is: `code-loops.md`.
+So cloth, soft bodies, water, captured places and particles are not in the
+kit yet. A coded shader may light or carry a real thing; none is shown.
 
 ## Libraries refused
 

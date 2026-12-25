@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { after, test } from "node:test";
-import { buildKit, bundleBytes, KIT, poolImports, ROOT }
+import { buildKit, bundleBytes, KIT, kitBlocks, poolImports, ROOT }
   from "./lib/kit-pages.mjs";
 
 const PACKAGE = path.join(ROOT, "packages/site-kit");
@@ -57,4 +57,12 @@ test("every import on any pool page is ours, the browser's or listed",
 test("every script on a kit page runs or builds for a browser", async () => {
   const built = await buildKit(OUT);
   assert.ok(built.length >= 10, `only ${built.length} scripts`);
+});
+
+// a loop started by hand keeps drawing off screen and in a hidden tab
+test("only the stage starts a three.js loop", async () => {
+  for (const [file, { body }] of await kitBlocks()) {
+    if (file === "stage.js") continue;
+    assert.ok(!body.includes("setAnimationLoop"), `${file}: use run()`);
+  }
 });

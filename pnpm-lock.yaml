@@ -2566,9 +2566,6 @@ importers:
       '@dimforge/rapier3d-compat':
         specifier: 0.21.0
         version: 0.21.0
-      '@sparkjsdev/spark':
-        specifier: 2.4.0
-        version: 2.4.0(three@0.187.0)
       maplibre-gl:
         specifier: 6.23.1
         version: 6.23.1(@types/react@19.3.3)(immer@11.2.14)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
@@ -4621,11 +4618,6 @@ packages:
   '@sindresorhus/is@7.2.0':
     resolution: {integrity: sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw==}
     engines: {node: '>=18'}
-
-  '@sparkjsdev/spark@2.4.0':
-    resolution: {integrity: sha512-aUjgBfhwDRcF3nUwiAD6Nh7IwvxEmW9liz2qrAXIm2BlPYBmn81QbXIpGFLBSr/o0TKGvEXbNIsKujgPGV/7QQ==}
-    peerDependencies:
-      three: '>=0.180.0'
 
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
@@ -8354,10 +8346,6 @@ snapshots:
   '@schummar/icu-type-parser@1.21.5': {}
 
   '@sindresorhus/is@7.2.0': {}
-
-  '@sparkjsdev/spark@2.4.0(three@0.187.0)':
-    dependencies:
-      three: 0.187.0
 
   '@speed-highlight/core@1.2.24': {}
 

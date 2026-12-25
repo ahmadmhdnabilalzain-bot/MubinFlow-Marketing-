@@ -7,7 +7,7 @@ and only where the physics is the point. A tap throws the balls up.
 ```js physics.js
 import RAPIER from '@dimforge/rapier3d-compat';
 import { stage } from './stage.js';
-const { THREE, r, scene, camera, fit, canvas } = stage('#1a2420');
+const { THREE, r, scene, camera, fit, run, canvas } = stage('#1a2420');
 fit(14, 1);
 await RAPIER.init();
 const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
@@ -35,7 +35,7 @@ canvas.addEventListener('pointerdown', () => bodies.forEach(({ body }) => {
   body.applyImpulse({ x: -t.x * .8, y: 5, z: -t.z * .8 }, true);
 }));
 let then = 0, owed = 0;
-r.setAnimationLoop((ms) => {
+run((ms) => {
   // fixed steps by the clock: a slow phone falls at the same speed
   owed += Math.min((ms - then) / 1000, .1); then = ms;
   while (owed > 1 / 60) { world.step(); owed -= 1 / 60; }
