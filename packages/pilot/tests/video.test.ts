@@ -18,6 +18,8 @@ import { openPilot } from "../src/host";
 import { buildPage } from "../src/page";
 import { seedClient } from "../src/seed";
 import { CLIENT, ROOT, decisionsOf, tempRun } from "./kit";
+import { withUsed } from
+  "../../marketing/tests/marketing/services/used-kit";
 
 type Reply = { text: string };
 const parse = (r: Reply) => JSON.parse(r.text.slice(r.text.indexOf("{"),
@@ -27,7 +29,7 @@ const parse = (r: Reply) => JSON.parse(r.text.slice(r.text.indexOf("{"),
  * asks; every other agent makes the call its step asks for. */
 function video(t: MarketingTask): ModelSession {
   return { run: async (r) => {
-    for (const c of scriptOf(t).calls) {
+    for (const c of withUsed(t, scriptOf(t))!.calls) {
       let input: any = c.input;
       if (c.tool === "artifact_submit" && t.artifact === "video-deliverable"
         && t.key) {

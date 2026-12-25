@@ -8,6 +8,8 @@ import type { Decisions } from "../src/decisions";
 import { drive } from "../src/driver";
 import { openPilot } from "../src/host";
 import { CLIENT, ROOT, answerAll, decisionsOf, scripted, tempRun } from "./kit";
+import { withUsed } from
+  "../../marketing/tests/marketing/services/used-kit";
 
 /** The scripted model; the calendar's maker first reads the sizing,
  * and every answer it gets is kept. */
@@ -16,7 +18,7 @@ function reading(said: string[]): (t: MarketingTask) => ModelSession {
   return (t) => t.artifact !== "content-calendar" || t.step !== "start"
     ? inner(t) : { run: async (r) => {
       said.push((await r.dispatch("intake_read", { part: "sizing" })).text);
-      for (const c of scriptOf(t).calls) {
+      for (const c of withUsed(t, scriptOf(t))!.calls) {
         said.push((await r.dispatch(c.tool, c.input)).text);
       }
       return { reason: "finished", turns: 2, costMicros: 1000,

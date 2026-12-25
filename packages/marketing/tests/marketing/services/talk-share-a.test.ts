@@ -429,3 +429,41 @@ describe("two tasks of one agent on one document", () => {
     expect((await talkOf(r, "copywriter")).state).toBe("confirmed");
   });
 });
+
+describe("a doubt beside a sister task of the same agent", () => {
+  const wrong = (words: string) => [row(1, words, { wrong: true })];
+  const plain = [row(1, "I take its promise for the post.")];
+  const sisters = async () => {
+    const r = await held();
+    return { r, a: await reading(r, "copywriter"),
+      b: await reading(r, "copywriter") };
+  };
+
+  it("two doubts side by side: one goes up, the other is told what to do",
+    async () => {
+      const { a, b } = await sisters();
+      const got = await Promise.all([finish(a, wrong("The budget is off.")),
+        finish(b, wrong("The audience is off."))]);
+      const said = got.map((x) => x.message).sort();
+      expect(said[0]).toContain("hand in again");
+      expect(said[1]).toContain("went to the maker");
+    });
+
+  it("a doubt beside a plain hand-in: the filed work is not refused",
+    async () => {
+      const { r, a, b } = await sisters();
+      const got = await Promise.all([finish(a, wrong("The budget is off.")),
+        finish(b, plain)]);
+      expect(got[1]!.message ?? "").toBe("");
+      // the doubt still waits for its maker and its confirmation
+      expect((await talkOf(r, "copywriter")).state).toBe("open");
+    });
+
+  it("a doubt after the sister confirmed is never dropped", async () => {
+    const { a, b } = await sisters();
+    expect((await finish(a, plain)).ok).toBe(true);
+    const got = await finish(b, wrong("The budget is off."));
+    expect(got.ok).toBe(false);
+    expect(got.message).toContain("`consult`");
+  });
+});
