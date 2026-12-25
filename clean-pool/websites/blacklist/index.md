@@ -1,6 +1,6 @@
 # Banned: the index, and how a line is read
 
-Count: B1 to B60, C1 to C137.
+Count: B1 to B67, C1 to C137.
 
 ## First of all: no picture is drawn by code
 

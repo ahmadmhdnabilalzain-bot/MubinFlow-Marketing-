@@ -15,7 +15,7 @@ it. So it's like a rule. Things to avoid, blacklist."
 Two halves: the list is COMPLETE for what the eye sees, and work that does
 one of them CANNOT go on.
 
-## 1. The list: `clean-pool/websites/cheap-look.md`, at most 260 lines
+## 1. The list: `clean-pool/websites/blacklist/`, at most 260 lines
 
 `blacklist.md` (B1 to B55) covers all subjects; its Look part has thirteen
 lines, too few. Write the whole visual list as C1, C2 ... under these heads,

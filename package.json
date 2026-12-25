@@ -73,6 +73,7 @@
     "shape": "node tools/clean-pool-shape.mjs check",
     "guides": "node tools/check-guide-coverage.mjs",
     "clean:entry": "node tools/clean-pool-entry.mjs check --draft",
+    "check:pool": "npm run shape && npm run clean:entry",
     "weak": "node tools/weak-tests.mjs",
     "check:n1": "npm run gen:text:chk && npm run check:n && npm run defined",
     "check:n2": "npm run check:n1 && npm run arabic && npm run weak",

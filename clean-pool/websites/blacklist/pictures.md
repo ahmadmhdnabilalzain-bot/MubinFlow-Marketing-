@@ -21,7 +21,9 @@ C49. **Never** plastic skin, wrong hands or melted letters; **instead** remake
 C50. **Never** stretched, squashed, upscaled or badly cut pictures; **instead**
   true ratio and enough pixels [code]
 C51. **Never** pictures of different grades side by side (free: moving pictures,
-  not two photo grades); **instead** one light, one grade, one lens [eye]
+  not two photo grades), or a phone snapshot shipped as it came (tilted,
+  flash-lit, street and sky left in); **instead** one light, one grade, one lens
+  [eye]
 C52. **Never** food, rooms or goods that look rendered (free: the render is
   finished to film level); **instead** texture, wear and real light [eye]
 C53. **Never** the skyline as a stand-in for "UAE", or a foreign city reflected

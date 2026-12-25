@@ -13,7 +13,7 @@ ship by accident.
   --alert:var(--brand-alert,#0ff);
   --body:clamp(1rem,.95rem + .25vw,1.125rem)}
 body{margin:0;background:var(--ground);color:var(--ink);
-  font:400 var(--body)/1.5 Inter,sans-serif}
+  font:400 var(--body)/1.5 var(--face),sans-serif}
 h1{font-size:var(--h);line-height:1;letter-spacing:-.02em;
   text-wrap:balance}h2{font-size:var(--sub);line-height:1.15}
 p{max-width:66ch}a{color:var(--accent)}
@@ -26,8 +26,8 @@ p{max-width:66ch}a{color:var(--accent)}
 | `--brand-deep` | a second tone of their place or product |
 | `--brand-alert` | a red that reads on their ground, for errors only |
 
-Self-host the brand's fonts (else Inter and IBM Plex Sans Arabic,
-`font-display:swap`); add the `width=device-width` viewport tag.
-Headline face: the brand's own; else one OFL display face we hold,
-Fraunces (warm serif, `packages/social-templates/fonts/`), and Arabic
-headlines in Plex Arabic 600. Never leave a headline to the system.
+`--face` is the client's own font; with none, the pair picked for this
+client, English and Arabic together, with the reason on file. No pair is a
+default, Inter and IBM Plex Sans Arabic included; none picked stops the
+build. Self-host it (`font-display:swap`) and add the `width=device-width`
+viewport tag. A headline never falls to a system face.

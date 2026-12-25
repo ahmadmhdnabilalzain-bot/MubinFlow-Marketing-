@@ -1,5 +1,5 @@
 // For each measured line: a small page that breaks it and one that does
-// not (the proof of clean-pool/websites/cheap-look.md). `w` is the width.
+// not (the proof of clean-pool/websites/blacklist/). `w` is the width.
 import { MORE } from './fixtures-more.mjs';
 import { page } from './fixtures-page.mjs';
 

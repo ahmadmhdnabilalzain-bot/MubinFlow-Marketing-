@@ -1,5 +1,5 @@
 // The facts of a rendered page, read once inside the browser
-// (clean-pool/websites/cheap-look.md). Pure reading: the checks judge.
+// (clean-pool/websites/blacklist/). Pure reading: the checks judge.
 
 /** Installed before the page's own scripts: what only they can show. */
 export function initProbe() {

@@ -18,7 +18,7 @@ rules in many files; an agent cannot hold them, and they clash.
 
 ## What to write
 
-1. `clean-pool/websites/blacklist.md`, at most 120 lines. Every real NO of
+1. `clean-pool/websites/blacklist/`, at most 120 lines. Every real NO of
    the owner that concerns a website: look, motion, pictures and films in
    it, words, sound, tools, process, money. Numbered (B1, B2 ...), grouped,
    one or two lines each: **Never** what, in words that cannot be misread;
@@ -26,7 +26,8 @@ rules in many files; an agent cannot hold them, and they clash.
    kind become ONE clear line. The long shared ban lists (rules 4sd, 4se,
    4sh) are boiled down to the ones that make a site look cheap or
    machine-made: the most important first in each group.
-2. `clean-pool/websites/rules.md`, at most 80 lines: the top rules, what a
+2. `clean-pool/websites/standard/rules.md`, at most 80 lines: the top rules,
+   what a
    site of ours must do, numbered (R1 ...), same form. Among them: the
    client picks one depth (live 3D, film, 3D made in advance) and we
    advise one with the reason; strategy and scenario before any picture;
