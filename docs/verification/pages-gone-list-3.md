@@ -2,8 +2,10 @@
 
 A removed seat is not named: "removed seat" and the page's number.
 
-## client-onboarding: 3
+## client-onboarding: 4
 
+- rules gone by the owner's order: nothing about a client is assumed; open
+  fields and stock moved to a new page (2242fa3f61): frameworks/assumed-path
 - not one of the five services: advice-only guides about work we do not sell
   (3d69fc6b12): library/l4/discovery-workshop,
   library/l4/workshop-clinic-tala, library/l4/workshop-method
