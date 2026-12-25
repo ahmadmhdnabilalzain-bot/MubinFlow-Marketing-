@@ -72,9 +72,7 @@ export async function reviewPages(pages, had, io) {
   const next = [...pages];
   io.save?.(record, next);
   for (const [i, row] of rows.entries()) {
-    if (row.score >= SCORE_FLOOR || record.sentBack.includes(row.name)) {
-      continue;
-    }
+    if (row.score >= SCORE_FLOOR) continue;
     record.open[row.name] = askedOf(row, io.baseline);
     const got = await sendBack(next[i], row.reasons, io.rewrite);
     next[i] = got.page;

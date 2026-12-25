@@ -36,7 +36,7 @@ const USAGE = 'usage: node tools/visual-flow.mjs cards-preview '
 
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 export const readerModel = () => json(new URL('org/runtime.json', ROOT))
-  .models['generation-specialist'];
+  .models['quality-reviewer'];
 
 /** The shown cards of the filed record, their slots filled; with the
  * job's usage `lines`, each with its plan call (or why it has none). */

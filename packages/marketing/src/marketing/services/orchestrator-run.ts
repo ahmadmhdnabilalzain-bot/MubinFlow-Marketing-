@@ -19,9 +19,8 @@ import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
 import {
-  marketingTalksOwed, marketingTalkTask, marketingTellUnclosed,
-  marketingUnclosedRuns, MARKETING_TALK_UNCLOSED,
-  MARKETING_TALK_UNCLOSED_TURNS,
+  marketingTalksOwed, marketingTalkTask, marketingTalkTurns,
+  marketingTellUnclosed, marketingUnclosedMark,
 } from "./talks-unclosed";
 
 type Ports = MarketingOrchestratorPorts;
@@ -94,8 +93,7 @@ async function waitsForColleague(p: Ports, client: string, id: string) {
 /** The talk is still this seat's to move: queued again, or, its turns
  * used up, held and told. */
 async function askAgain(p: Ports, task: MarketingTask) {
-  const used = await marketingUnclosedRuns(p.store, task);
-  if (used < MARKETING_TALK_UNCLOSED_TURNS) {
+  if (!(await marketingTalkTurns(p.store, task)).spent) {
     await marketingSetTask(p.store, task.client, task.id, "queued");
     return;
   }
@@ -139,17 +137,21 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
     await marketingSetTask(p.store, client, task.id, "queued");
     return "not-started";
   }
+  const waits = await waitsForColleague(p, client, task.id);
+  const owed = waits ? []
+    : (await marketingTalksOwed(p.store, task)).map((c) => c.id);
+  const again = owed.length > 0 && marketingTalkTask(task);
   if (!r.ok) {
-    await failedRun(p, task, r.message);
-    await marketingSetTask(p.store, client, task.id, "failed");
+    await failedRun(p, task, owed.length > 0
+      ? marketingUnclosedMark(owed, r.message) : r.message);
+    if (again) await askAgain(p, task);
+    else await marketingSetTask(p.store, client, task.id, "failed");
     await tellOnce(p, client, task.id, "failed");
     return "failed";
   }
-  const waits = await waitsForColleague(p, client, task.id);
-  const owes = !waits && r.run.state === "done" && marketingTalkTask(task)
-    && (await marketingTalksOwed(p.store, task)).length > 0;
-  const kept = await p.store.create(client, "agent-run", owes
-    ? { ...r.run, errorData: MARKETING_TALK_UNCLOSED } : r.run);
+  const kept = await p.store.create(client, "agent-run", owed.length > 0
+    ? { ...r.run, errorData: marketingUnclosedMark(owed, r.run.errorData) }
+    : r.run);
   if (!kept.ok) await tellOnce(p, client, r.run.id, "run-not-kept");
   if (r.run.actualCost > 0) {
     // the cost of a run is a cost entry linked to its task, agent and
@@ -161,7 +163,7 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
     if (!c.ok) await tellOnce(p, client, r.run.id, "cost-not-kept");
   }
   const state = r.run.state === "done" ? "done" : "failed";
-  if (owes) await askAgain(p, task);
+  if (again) await askAgain(p, task);
   else if (!waits) await marketingSetTask(p.store, client, task.id, state);
   if (state === "failed") await tellOnce(p, client, task.id, "failed");
   return state;
