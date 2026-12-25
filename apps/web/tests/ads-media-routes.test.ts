@@ -68,7 +68,7 @@ const form = () => {
   for (const [k, v] of [["platform", "meta"], ["platform", "tiktok"],
     ["meta-page", "yes"], ["tiktok-identity", "yes"],
     ["goal", "awareness"], ["emirate", "dubai"], ["language", "english"],
-    ["budget", "12000"], ["tier", ""]] as const) f.append(k, v);
+    ["budget", "12000"], ["tier", "start"]] as const) f.append(k, v);
   return marketingAdsFormFields(f);
 };
 const order = { id: "o-media", service: "paid-social" };
@@ -91,6 +91,11 @@ describe("the ad's own file, end to end", () => {
     const film = await upload("b.mp4",
       made("b.mp4", "1080x1920", "-pix_fmt", "yuv420p"), ["tiktok"]);
     expect(film).toMatchObject({ ok: true, unfit: [] });
+    const open = form() as Record<string, unknown>;
+    await adsFormStore(h.db, h.time.iso).save(CLIENT, order.id,
+      { ...open, tier: null });
+    expect(await ready()).toContain("Choose your package");
+    await adsFormStore(h.db, h.time.iso).save(CLIENT, order.id, open);
     expect(await ready()).toBeUndefined();
     const kept = await h.ports.store.get(CLIENT, "intake", CLIENT);
     expect(kept.record.files.filter((f: any) => f.purpose === "ad-media"))

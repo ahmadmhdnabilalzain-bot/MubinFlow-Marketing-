@@ -22,7 +22,7 @@ const ticked = () => {
   for (const [k, v] of Object.entries({ platform: "meta",
     "meta-page": "yes",
     goal: "awareness", emirate: "dubai", language: "english",
-    budget: "5000", tier: "" })) f.append(k, v);
+    budget: "5000", tier: "start" })) f.append(k, v);
   return f;
 };
 

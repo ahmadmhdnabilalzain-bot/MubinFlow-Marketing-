@@ -3,7 +3,7 @@
 // times the client saves the form before payment. The record holds the
 // client's own ad budget apart from our fee, and no price (4ro).
 import {
-  adsIdentityOf, adsYoutubeId, MarketingAdsForm, parseMarketingAdsForm,
+  adsIdentityOf, MarketingAdsForm, parseMarketingAdsForm,
   type MarketingAdsForm as AdsForm,
 } from "@payroll/contract";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
@@ -21,19 +21,6 @@ export type AdsFormStore = {
   /** The orders that have a record. */
   orders(): Promise<string[]>;
 };
-
-type Accounts = Readonly<Record<string, string | undefined>>;
-
-/** The client's word that their film file and their video are the same
- * film was for the link they gave with it: a new link voids it, and
- * they are asked again. */
-export function stillSame(had: Accounts | undefined,
-  next: Accounts): Accounts {
-  const was = had?.["youtube-film"], now = next["youtube-film"];
-  if (!was || adsYoutubeId(was) === adsYoutubeId(now ?? "")) return next;
-  const { "youtube-film-same": _, ...rest } = next;
-  return rest;
-}
 
 /** The store over the host's database and clock. */
 export function adsFormStore(db: SqlRunner, now: () => string):
@@ -57,8 +44,6 @@ AdsFormStore {
         || who.data !== client) return { ok: false, code: "invalid",
         why: "order: not a usable id" };
       const i = p.input;
-      const accounts = i.accounts && stillSame(
-        (await read(order))?.accounts, i.accounts);
       const record = MarketingAdsForm.parse({
         order, client, savedAt: now(), platforms: i.platforms,
         toldArabicLawAt: now(),
@@ -67,7 +52,7 @@ AdsFormStore {
           paidTo: "platforms" },
         package: { tier: i.tier, price: null },
         ...(i.destination ? { destination: i.destination } : {}),
-        ...(accounts ? { accounts } : {}) });
+        ...(i.accounts ? { accounts: i.accounts } : {}) });
       const body = JSON.stringify(record);
       // an order belongs to the client that opened it: the first save
       // claims it in one insert, so two clients cannot both open it
