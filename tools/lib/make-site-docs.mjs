@@ -24,6 +24,7 @@ import { answerReturns, closeReturns, returnedPoints }
   from './site-return-talk.mjs';
 import { siteTalkProblems } from './site-talk.mjs';
 import { missingLegal } from './site-legal.mjs';
+import { remade, rewritten, ruledOn } from './site-ruled.mjs';
 import { livePageGate } from './site-arabic-gate.mjs';
 import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
 import { holdReason, reviewRuns, submitBuilt } from './site-doc-file.mjs';
@@ -55,7 +56,7 @@ function waits(order, fileName, deps, artifact, why) {
 
 /** The document, built and submitted when the store has none, or built
  * again as the next version when its review returned it. */
-async function ensureBuilt(w, order, artifact, base, deps) {
+async function ensureBuilt(w, order, artifact, base, deps, words) {
   const talking = artifact === 'website-copy'
     ? copyReviewProblems(deps.file) : [];
   if (talking.length > 0) return { bad: talking };
@@ -65,13 +66,16 @@ async function ensureBuilt(w, order, artifact, base, deps) {
   const back = e?.status === 'changes-requested' ? e : null;
   // built from a brief the client has since replaced: built afresh
   const old = !back && builtFromOlder(had, versionsOf(order));
-  if (had && !back && !old) return { doc: had };
+  if (had && !back && !old && !words) return { doc: had };
   let facts = factsOf(order);
   const bad = factsProblems(facts);
   if (bad.length > 0) return { bad };
   const asks = back ? asksOf(back) : [];
   if (asks.length) facts = { ...facts, clientAsks: asks };
   const ctx = seatContext(order, base, deps);
+  if (words) {
+    return ruledBuild(w, order, artifact, { base, ctx, facts, had, words });
+  }
   // a returned copy is revised point by point, never written afresh
   let built = back && artifact === 'website-copy'
     ? await returnedCopy(order, facts, had.record, ctx)
@@ -91,6 +95,28 @@ async function ensureBuilt(w, order, artifact, base, deps) {
   if (back) await answerReturns(ctx, facts, { artifact, points,
     version: built.document.envelope.version, done: built.done });
   return { doc: await docOf(w, artifact) };
+}
+
+/** The next version under a ruling; nothing is filed where the writer
+ * changed nothing. */
+async function ruledBuild(w, order, artifact, { base, ctx, facts, had,
+  words }) {
+  const fresh = await BUILDERS[artifact](order, facts, ctx);
+  const body = await rewritten({ ctx, facts, order, record: had.record,
+    words });
+  if (JSON.stringify(body) === JSON.stringify(had.record.body)) {
+    return { bad: [`make-ruled: ${artifact}: the writer changed nothing`] };
+  }
+  const { version } = had.record.envelope;
+  const document = { ...fresh.document, body,
+    envelope: { ...fresh.document.envelope, version: version + 1 } };
+  const left = guardFaults(order, artifact, document,
+    facts.pages.filter((p) => missingLegal(facts, p)));
+  if (left.length > 0) return { bad: left };
+  const { faults } = await submitBuilt(w, artifact, document, base,
+    undefined, version, ctx);
+  return faults.length > 0 ? { bad: faults.map((f) => `make-check: ${f}`) }
+    : { doc: await docOf(w, artifact) };
 }
 
 /** A sign-off writes the signer's open items over the maker's: the
@@ -113,13 +139,17 @@ async function keepOpen(w, artifact, before, signed) {
 /** The reviewers' own acts on the answers; the document is filed only
  * when every talk about it is confirmed. */
 async function confirmed(order, artifact, doc, base, deps) {
+  // a ruled talk this very version answers closes after it
+  const answering = ruledOn(order, artifact).map((t) => `talk ${t.id}:`);
   try {
     await closeReturns(seatContext(order, base, deps), factsOf(order),
       artifact, doc.record.envelope);
   } catch (e) {
     return [`make-run-failed: ${artifact}: ${e.message}`];
   }
-  return siteTalkProblems(order, artifact).map((p) => `make-talk: ${p}`);
+  return siteTalkProblems(order, artifact)
+    .filter((p) => !answering.some((a) => p.startsWith(a)))
+    .map((p) => `make-talk: ${p}`);
 }
 
 /** Corrected before the client's approval: the waiting version is kept
@@ -141,11 +171,44 @@ const makerRun = (artifact) => ({ role: PRODUCER[artifact], kind: 'make',
   version: 1, costUsd: 0, run: { startedAt: new Date().toISOString(),
     endedAt: new Date().toISOString() } });
 
+/** A ruled document the order counts as signed, or holds for the client's
+ * approval, is taken off it as a reopened one is: what is made on the
+ * ruling is signed, and shown to the client, as a new version. */
+async function unsigned(w, fileName, order, artifact, deps, loop) {
+  if (!order.signed?.includes(artifact)
+    && !order.awaiting?.some((a) => a.artifact === artifact)) return;
+  const made = order.records?.findLast((r) => r.artifact === artifact
+    && r.kind === 'make')?.files?.[0];
+  await loop.supersede(w, fileName, order, artifact,
+    made ? path.resolve(made) : '');
+  order.remakes.at(-1).why = 'a ruling: it cannot stay as it is';
+  deps.write(fileName, order);
+  console.log(`REMAKE ${artifact}: a ruling takes its signature back`);
+}
+
 /** `loop`: { makeDoc, file } of visual-flow-make, passed to keep one
  * copy of the signer's loop and of the filing gates. */
 export async function makeSiteDoc(w, fileName, order, life, base, deps,
   loop) {
-  const artifact = life.artifact;
+  const { artifact } = life;
+  const make = (words) => makeOne(w, fileName, order, life, base, deps,
+    loop, words);
+  const due = ruledOn(order, artifact);
+  if (due.length === 0 || !await docOf(w, artifact)) return make();
+  await unsigned(w, fileName, order, artifact, deps, loop);
+  const { made, left } = await remade({ ctx: seatContext(order, base, deps),
+    due, read: async () => (await docOf(w, artifact)).record, make });
+  const [held] = left;
+  const [open] = siteTalkProblems(order, artifact);
+  if (!held) return open ? refuse([`make-talk: ${open}`]) : made;
+  const why = `make-ruled: ${artifact} is held: ${held.to} has not met `
+    + `the ruling on talk ${held.id}`;
+  waits(order, fileName, deps, artifact, why);
+  return refuse([why]);
+}
+
+async function makeOne(w, fileName, order, life, base, deps, loop, words) {
+  const { artifact } = life;
   // a wait of an earlier run is not this run's
   if (order.waits) delete order.waits[artifact];
   const wait = order.awaiting?.find((a) => a.artifact === artifact);
@@ -156,7 +219,7 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
   recordMet(order, artifact, life.needs, uae(Date.now()));
   let got;
   try {
-    got = await ensureBuilt(w, order, artifact, base, deps);
+    got = await ensureBuilt(w, order, artifact, base, deps, words);
   } catch (e) {
     // a died or held seat: the answers kept so far are not paid again
     return refuse([`make-run-failed: ${artifact}: ${e.message}`]);
