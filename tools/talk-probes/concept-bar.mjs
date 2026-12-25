@@ -30,8 +30,9 @@ function ranking(task) {
       s.ours ? 'the five look alike' : 'sharper'])) });
 }
 
-export async function run({ lifts, stands = true, over = () => null }) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-bar-'));
+export async function run({ lifts, stands = true, over = () => null,
+  held = { talks: [] },
+  root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-bar-')) }) {
   const ask = async ({ system, task, model }) => {
     let text = had('I have it.');
     if (task.startsWith('Confirm or not.')) {
@@ -73,11 +74,10 @@ export async function run({ lifts, stands = true, over = () => null }) {
   try {
     return await runWire({ ask: counted(ask), jobsRoot: root,
       ensure: async () => {} }, ctx,
-    { directorLed: false, barRetries: 0 }, { talks: [] });
+    { directorLed: false, barRetries: 0 }, held);
   } finally {
     if (was === undefined) delete process.env.MF_JUDGING_HOLD_FILE;
     else process.env.MF_JUDGING_HOLD_FILE = was;
-    fs.rmSync(root, { recursive: true, force: true });
   }
 }
 

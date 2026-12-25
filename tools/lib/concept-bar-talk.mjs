@@ -10,6 +10,7 @@ import { cleared } from './talk-maker.mjs';
 import { agentSeat, upSeats, wasRuled } from './talk-seats.mjs';
 import { dataOf, verdictOf } from './talk-say.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
@@ -47,6 +48,13 @@ function reworked(text, count) {
     return got.length === count && got.every((c) => c?.headline) ? got : null;
   } catch { return null; }
 }
+
+/** The bar's talk of `job` still on file, finished or held. */
+export const earlierBar = (job, file, call) => unfinished({
+  talks: file.talks, save: file.save, order: job, matter: 'concept-bar',
+  of: (t) => t.id.startsWith(`${job}/concept-bar:`),
+  ...upSeats(async (who, task) => (await sayOf(call)(who, task)).text,
+    RULE) });
 
 /** The concept numbers still narrowed after the talk on them. */
 export async function answerBar({ job, directorLed }, dirs, narrow, v,

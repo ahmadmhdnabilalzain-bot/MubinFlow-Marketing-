@@ -8,6 +8,7 @@ import { TALK_FORM } from './gen-loop-talk.mjs';
 import { agentSeat, upSeats, wasRuled } from './talk-seats.mjs';
 import { cleared } from './talk-maker.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { settle } from './talks.mjs';
 
@@ -83,6 +84,12 @@ export async function takeEdit(job, before, after, file, tools) {
     ...upSeats(tools.say, RULE) }));
   return talk.acted || talk.stands !== false ? dirs : before ?? dirs;
 }
+
+/** The edit's talk of `job` still on file, finished or held. */
+export const earlierEdit = (job, file, say) => unfinished({
+  talks: file.talks, save: file.save, order: job, matter: 'concept-edit',
+  of: (t) => t.id.startsWith(`${job}/concept-edit:`),
+  ...upSeats(say, RULE) });
 
 /** A seat's own call through `call(agent, system, task)`. */
 export const sayBy = (call) => async (agent, task) =>

@@ -4,6 +4,7 @@
 // maker answers in words. After three rounds the manager above both
 // rules whether the thing is used.
 import { LoopRefusal } from './gen-loop-config.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { ruledStop } from './judge-talk.mjs';
 import { spoken } from './seat-words.mjs';
@@ -59,6 +60,19 @@ function ruledRemake(ctx, make, seats, reviewer) {
     heard(ctx, make, ok ? [] : [{ what: t.turns.at(-1).text }]);
     return ok ? { event: MADE_ON_RULING } : { nothing: true };
   }, { counted: true });
+}
+
+/** The ruled make talk still on file: only the confirmation that is missing
+ * is asked, before anything is made again; else TalkHeld. */
+export function earlierMade(ctx, seats) {
+  const id = madeTalkId(ctx.job);
+  const { reviewer } = seatsOf(ctx);
+  return unfinished({ talks: ctx.record.talks, save: seats.save,
+    order: ctx.ports.folder?.job ?? ctx.job.id, matter: id,
+    of: (t) => t.id === id && t.ruler !== undefined,
+    have: (who, t) => spoken((words) => seats.say(who,
+      who === reviewer ? 'have' : 'ack', words),
+    `--- the ruling ---\n${t.answer}`) });
 }
 
 /** `seats`: { say(seat, step, task, files), mend(plan, faults) }.

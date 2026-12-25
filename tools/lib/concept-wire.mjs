@@ -16,8 +16,8 @@ import { claudeAsk } from './claude-ask.mjs';
 import { readOrRepair } from './concept-repair.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { withUsage } from './usage.mjs';
-import { EDITOR, sayBy, takeEdit } from './concept-edit-talk.mjs';
-import { answerBar } from './concept-bar-talk.mjs';
+import { EDITOR, earlierEdit, sayBy, takeEdit } from './concept-edit-talk.mjs';
+import { answerBar, earlierBar } from './concept-bar-talk.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['page-layout', 'headline-hook'];
@@ -198,10 +198,30 @@ export const editTools = (deps, ctx, redo, spent) => ({ redo,
     return r;
   }) });
 
+/** One metered call of the bar talk's seats. */
+const barCall = (deps, ctx, spent) => async (role, model, system, task) => {
+  const r = await withUsage({ actions: ACTIONS, job: ctx.job, role,
+    step: 'concept-talk', service: 'website', root: deps.jobsRoot },
+  () => (deps.ask ?? claudeAsk)({ model, system, task, step: 'review',
+    channel: 'concept-bar' }));
+  spent(r.costUsd ?? 0);
+  return r;
+};
+
+/** A concept talk on file that still holds the job is finished before
+ * anything is made: only what is missing is asked, else TalkHeld. */
+async function finishEarlier(deps, ctx, file) {
+  const redo = async () => { throw new Error('nothing is edited here'); };
+  await earlierEdit(ctx.job, file,
+    editTools(deps, ctx, redo, () => {}).say);
+  await earlierBar(ctx.job, file, barCall(deps, ctx, () => {}));
+}
+
 /** The whole of the wire: `{ ok, directions, narrow, rounds, costUsd }`
  * or `{ ok: false, faults }`. Round 1 is the first five; a lost bar
  * test sends the five back to the create pass once more (barRetries). */
 export async function runWire(deps, ctx, cfg, file) {
+  await finishEarlier(deps, ctx, file);
   const rounds = [];
   let cost = 0; let reasons = null; let dirs = []; let v = null;
   for (let n = 0; n <= cfg.barRetries; n++) {
@@ -232,14 +252,7 @@ export async function runWire(deps, ctx, cfg, file) {
   const last = rounds.at(-1);
   // what the judge narrowed is answered by its maker before it holds
   const judged = await answerBar(ctx, dirs, narrowOf(v), v, file,
-    async (role, model, system, task) => {
-      const r = await withUsage({ actions: ACTIONS, job: ctx.job, role,
-        step: 'concept-talk', service: 'website', root: deps.jobsRoot },
-      () => (deps.ask ?? claudeAsk)({ model, system, task, step: 'review',
-        channel: 'concept-bar' }));
-      cost += r.costUsd ?? 0;
-      return r;
-    });
+    barCall(deps, ctx, (c) => { cost += c; }));
   last.narrow = [...new Set([...dirs.map((d, i) => d.narrow === true
     ? i + 1 : 0).filter(Boolean), ...judged])].sort();
   return { ok: true, directions: dirs, narrow: last.narrow, rounds,
