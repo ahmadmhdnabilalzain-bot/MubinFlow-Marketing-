@@ -13,6 +13,7 @@ import { actionMap, guidesOfSafe, ROOT } from "./actions.mjs";
 import { promisify } from "node:util";
 import { checkGuide, gateGuide, renderGuide, SHAPE } from "./web-guide.mjs";
 import { received } from "./talk-seat.mjs";
+import { onRoster } from "./talks.mjs";
 
 export const CHEAP = "claude-sonnet-5-6";
 export const WRITER = "claude-sonnet-5-6";
@@ -239,14 +240,11 @@ function byAction(gaps) {
   return [...by.values()];
 }
 
-const AGENTS = new Set(JSON.parse(fs.readFileSync(new URL(
-  "../../org/org.json", import.meta.url), "utf8")).agents.map((a) => a.id));
-
 // the maker takes what the research seat found, or asks it, before its
 // own call goes out; returns the block, with any answer to the question
 async function handedOver(done, { talks, save, say, maker: named }) {
   // a seat name that is no agent's is the generation seat's work
-  const maker = AGENTS.has(named) ? named : "generation-specialist";
+  const maker = onRoster(named) ? named : "generation-specialist";
   let block = done.map(blockOf).join("\n\n");
   const researcher = maker === "generation-specialist" ? "quality-reviewer"
     : "generation-specialist";

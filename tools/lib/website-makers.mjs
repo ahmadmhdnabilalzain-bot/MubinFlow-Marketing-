@@ -210,7 +210,7 @@ function pictureMaker(step, deps) {
       design: c.id, model: r.record.draftModel, loop: r.record, round: 1,
       ...(chosen.richMedia ? { richMedia: chosen.richMedia } : {}),
       files: [png, ...tiles].map((f) => path.relative(process.cwd(), f)),
-      findings: 0, points: [], returns: 0,
+      findings: 0, points: [], talks: [], returns: 0,
       decidedBy: null, done: true, started: uae(started),
       finished: uae(Date.now()), costUsd: cost,
       orderFileVersion: ctx.order.orderVersion ?? 1 }], cost };

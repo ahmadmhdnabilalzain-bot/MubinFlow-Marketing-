@@ -9,6 +9,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { OPUS } from './claude-pair.mjs';
+import { answered, finishTalks, judged, openOf, raise }
+  from './approval-talks.mjs';
 
 export const ROADS = ['another-road', 'smaller-scope', 'ask-client'];
 
@@ -132,6 +134,33 @@ export const answerDue = (order, artifact) => (order.approvals ?? [])
   .find((a) => a.kind === 'second-read' && a.artifact === artifact
     && a.answer && !a.used);
 
+/** The talks of an order's second reads, as approval-talks runs them.
+ * `ask` is a real seat call; only a ruling or a closing needs it. */
+const runOf = (order, artifact, ask) => {
+  const run = { talks: (order.talks ??= []), artifact, ask, records: [],
+    open: (id) => run.talks.find((t) => t.id === id) };
+  return run;
+};
+
+/** Opens the talk: the seat waits to see its road taken. */
+export const openRead = (order, artifact, seat, maker, line) =>
+  raise(runOf(order, artifact), 'second-read', seat, maker, line);
+
+/** The seat's next reading of what the maker made of it: true when
+ * there was a talk to hear. */
+export async function readHeard(order, artifact, seat, v, ask) {
+  const run = runOf(order, artifact, ask);
+  const t = openOf(run, 'second-read', seat);
+  if (!t) return false;
+  await answered(run, t, 'The version now on file is my answer.');
+  await judged(run, openOf(run, 'second-read', seat), v);
+  return true;
+}
+
+/** Nothing more will be made: each open talk goes to its end. */
+export const closeReads = (order, artifact, ask) =>
+  finishTalks(runOf(order, artifact, ask));
+
 /** After the last return in the make loop: the step the maker takes
  * next, or `why`, when the order stops here. `c`: { artifact, life, doc,
  * base, deps, reasons }. */
@@ -149,10 +178,18 @@ export async function secondRead(c) {
   const got = await freshRead({ artifact, seat, order: base.order,
     brief: base.shared, body: doc.record.body, reasons, root: deps.root,
     job: base.job, ask: deps.secondRead });
+  const talkAsk = deps.talkAsk
+    && ((i) => deps.talkAsk(i, JSON.stringify(doc.record.body)));
   if (got.second) {
+    if (talkAsk) {
+      await closeReads(base.order, artifact, talkAsk);
+      deps.write(deps.file, base.order);
+    }
     return { why: `make-second-stop: ${seat} returned ${artifact} again `
       + 'after its second read; nothing is sent' };
   }
+  await openRead(base.order, artifact, seat, life.prod,
+    roadLine(seat, got.choice));
   deps.write(deps.file, base.order);
   return got.choice.road === 'ask-client'
     ? { why: asksClient(got.choice) }

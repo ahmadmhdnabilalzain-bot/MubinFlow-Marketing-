@@ -223,6 +223,7 @@
     "tools/lib/social-people.mjs",
     "tools/lib/social-piece-faults.mjs",
     "tools/lib/social-positioning.mjs",
+    "tools/lib/talk-channels.mjs",
     "tools/lib/ui-bans-rules-a.mjs",
     "tools/lib/ui-bans-rules-b.mjs",
     "tools/lib/ui-bans-rules-d.mjs",

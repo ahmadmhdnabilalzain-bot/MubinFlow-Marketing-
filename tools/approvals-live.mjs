@@ -38,6 +38,9 @@ function askFor(mode, returned) {
   return async (i) => {
     if (i.kind === 'consult') return { stance: 'return',
       reasons: ['the layout hides the offer'] };
+    if (i.kind === 'confirm') {
+      return { settled: true, words: 'I take the decision.' };
+    }
     if (mode === 'consult-disagree' && i.seat === matrix.matters.creative
       .seat && i.consults.length === 0) return { verdict: 'consult',
       reasons: [], consult: { seat: 'graphic-designer',

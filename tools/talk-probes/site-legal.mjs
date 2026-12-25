@@ -1,0 +1,43 @@
+// Runs the real legalChanges for the site-legal channel: the Arabic
+// editor's proposed edit, read by the writer of the copy.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { legalChanges } from '../lib/site-legal-offer.mjs';
+import { siteTalkProblems } from '../lib/site-talk.mjs';
+
+const GONE = 'يحفظه Flow - Clinics و Flow - Brokers.';
+const facts = { legal: { terms: { ar: GONE } }, live: ['Flow - Brokers'],
+  products: [], offerWords: 'Brokerage work.' };
+const CUT = 'يحفظه و Flow - Brokers.';
+
+const seat = (read) => async ({ step, task }) => {
+  if (step === 'talk-legal-read') return JSON.stringify(read(JSON
+    .parse(task)));
+  if (step.startsWith('talk-have') || step === 'talk-rule') {
+    return JSON.stringify({ words: 'The shorter sentence goes on.' });
+  }
+  if (step.startsWith('legal-language')) return '{"changes":[]}';
+  return JSON.stringify({ to: CUT });
+};
+const verdict = (settled) => (items) => ({ verdicts: items.map(({ id }) =>
+  ({ id, settled, words: settled ? 'It does what I asked.'
+    : 'The sentence does not read well yet.' })) });
+
+async function run(read) {
+  const ctx = { order: {}, seat: seat(read),
+    cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'talk-legal-')) };
+  return { ctx, done: legalChanges(ctx, facts) };
+}
+
+export default async function probe() {
+  const lost = await run(() => { throw new Error('the writer run failed'); });
+  await assert.rejects(lost.done, /run failed/);
+  const good = await run(verdict(true));
+  assert.equal((await good.done)[0].to, CUT);
+  const never = await run(verdict(false));
+  await never.done;
+  return { block: siteTalkProblems(lost.ctx.order, 'website-copy'),
+    confirmed: good.ctx.order.talks[0], third: never.ctx.order.talks[0] };
+}

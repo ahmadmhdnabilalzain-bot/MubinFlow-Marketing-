@@ -146,11 +146,18 @@ describe("round 2, 5 and 7: a runner that throws", () => {
       expect(runs.ok && runs.records.every((x) =>
         x.record.state === "failed" && /threw/.test(
           x.record.errorData ?? ""))).toBe(true);
+      // the next walk makes the short hand-over tasks of the receivers
+      // left with none: each is bounded in the same way, then no more
       for (let i = 0; i < 3; i += 1) expect((await go(o)).ok).toBe(true);
+      const all = await r.ports.store.list(CLIENT, "task");
+      const m = all.ok ? all.records.length : -1;
+      expect(all.ok && all.records.every((x) =>
+        x.record.blockedReason === "failed-run")).toBe(true);
+      expect((await go(o)).ok).toBe(true);
       const after = await r.ports.store.list(CLIENT, "agent-run");
-      expect(after.ok && after.records.length).toBe(2 * n);
+      expect(after.ok && after.records.length).toBe(2 * m);
       const box = await r.ports.notify.list(CLIENT, { kind: "operator" });
-      expect(box.ok && box.items.length).toBe(2 * n);
+      expect(box.ok && box.items.length).toBe(2 * m);
     });
   it("takes the number of retries from an option", async () => {
     const r = await m2aRig();

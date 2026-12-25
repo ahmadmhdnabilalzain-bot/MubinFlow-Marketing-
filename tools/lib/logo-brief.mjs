@@ -19,7 +19,7 @@ const taskOf = (facts, notes) => 'Write the logo brief of this business '
  * { ok: false, message }. `write(call)` and `seat(q, doc)` are the
  * metered model calls; `generate` is the loop. */
 export async function writeBrief({ id, facts, write, seat, generate,
-  agents }) {
+  agents, talks, save }) {
   const made = await generate({ actions: ['client-brief'], id, kind: 'text',
     service: 'logo-and-identity', task: taskOf(facts) }, write);
   const no = (message) => ({ ok: false, code: 'failed', message });
@@ -27,7 +27,7 @@ export async function writeBrief({ id, facts, write, seat, generate,
   const text = String(made.content).trim();
   if (!text) return no('logo brief: nothing was written');
   const r = await approve({ artifact: 'client-brief', agents,
-    matrix: loadApprovals(ROOT), stopOnReturn: true,
+    matrix: loadApprovals(ROOT), stopOnReturn: true, talks, save,
     ask: (q) => seat(q, text) });
   return r.status === 'signed-off'
     ? { ok: true, brief: text, reviewer: r.by }

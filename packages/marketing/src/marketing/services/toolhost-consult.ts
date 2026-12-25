@@ -21,6 +21,7 @@ import {
   marketingConsultTodo, marketingTaskId,
 } from "./orchestrator-todo";
 import { marketingTalkFollow } from "./talks";
+import { marketingMeetingSettle } from "./talks-c";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -76,7 +77,7 @@ async function open(tx: Tx, env: MarketingToolEnv, i: MarketingConsultInput,
   now: string): Step {
   const { run } = env;
   const mine = await tx.list(run.client, "consult",
-    (c) => c.askerTask === run.task.id && (c.channel ?? "consult")
+    (c) => c.askerTask === run.task.id && c.channel
       === "consult");
   const t = await tx.get(run.client, "task", run.task.id);
   if (!mine.ok || !t.ok) return marketingRefuse("store-failed", "no task");
@@ -169,21 +170,34 @@ async function move(tx: Tx, env: MarketingToolEnv, id: string, now: string,
   const c = await tx.get(run.client, "consult", id);
   if (!c.ok) return marketingRefuse("no-such-document", "no such talk");
   const r = c.record;
-  const here = r.asker === run.agent ? r.askerTask === run.task.id
+  // a receiver confirms a hand-over from whichever task of its own
+  const handed = r.channel === "hand-over" && r.asker === run.agent;
+  const here = r.asker === run.agent ? handed || r.askerTask === run.task.id
     : (r.to === run.agent || r.ruler === run.agent)
       && r.consultTask === run.task.id;
   if (!here) {
     return marketingRefuse("not-your-task", "not a talk of yours on this "
       + "task");
   }
+  // tasks running side by side may each be handed the same version
+  if (handed && r.state === "confirmed") {
+    return marketingOk({ talk: r.id, state: r.state, asker: r.asker });
+  }
   const m = rule(r);
   if (!m.ok) return marketingRefuse("already-decided", `${m.why} (already)`);
-  const next = { ...m.talk, ...more(m.talk) };
+  // asked back: the receiver's task it asked from waits for the answer
+  const next = { ...m.talk, ...more(m.talk), ...(handed
+    && m.talk.state === "open" ? { askerTask: run.task.id } : {}) };
   const bad = await marketingTalkFollow(tx, next, c.version, { now,
     period: run.task.period,
-    ...(run.task.artifact === "consult"
-      || run.task.artifact === "escalation" ? { moved: run.task.id } : {}) });
-  return bad ?? marketingOk({ talk: r.id, state: next.state,
+    ...(run.task.artifact === "escalation" || run.task.artifact === "consult"
+      // the short task of several hand-overs ends by its own word
+      && (r.channel !== "hand-over" || run.task.key === r.id)
+      ? { moved: run.task.id } : {}) });
+  const settled = bad === null && next.channel === "meeting-decisions"
+    && next.state === "confirmed"
+    ? await marketingMeetingSettle(tx, next, now) : null;
+  return bad ?? settled ?? marketingOk({ talk: r.id, state: next.state,
     asker: r.asker });
 }
 

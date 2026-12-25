@@ -15,6 +15,7 @@ import type { MarketingWalkEnv } from "./orchestrator-walk";
 import { MARKETING_PARALLEL_DEFAULT, marketingParallelOf }
   from "./orchestrator-batch";
 import { closeTask, makeTasks, roundIn, roundTask } from "./meeting-state";
+import { marketingMeetingTalksTakeUp } from "./talks-c";
 
 type Turn = "went" | "none" | "bound";
 
@@ -89,6 +90,8 @@ export async function marketingMeetingTurn(e: MarketingWalkEnv,
     m.period === period && m.state === "open");
   if (!now.ok || !ms.ok) return "none";
   for (const m of ms.records) await open(e, m.record, now.instant);
+  if (await marketingMeetingTalksTakeUp(e.ports.store, client,
+    now.instant) > 0) return "went";
   const todo = await waiting(e, client, period, w);
   const most = marketingParallelOf(e.options.parallel
     ?? MARKETING_PARALLEL_DEFAULT);

@@ -1,0 +1,70 @@
+// The site-legal channel (org/talk-channels.json): the Arabic editor
+// proposes an edit of a filed legal sentence and the writer of the copy
+// that carries it reads each one: settled, or what is still wrong.
+import { createHash } from 'node:crypto';
+import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
+import { settle } from './talks.mjs';
+
+const OPENER = 'copywriter';
+const ANSWERER = 'arabic-editor';
+const hash = (s) => createHash('sha256').update(s).digest('hex')
+  .slice(0, 16);
+
+const ASK = 'You asked the Arabic editor for edits to a UAE business\'s '
+  + 'filed Arabic legal text; they will be proposed to the client. For '
+  + 'each, compare the filed sentence with the proposed one and say '
+  + 'whether it does what was asked and means what it should.';
+const AGAIN = 'The writer is not content with your edit of a filed Arabic '
+  + 'legal sentence. Change only what the rule allows: ';
+const ALLOWED = {
+  language: 'verb and pronoun endings, to address the plural.',
+  'not-live': 'take out the words for what is not offered; add none but '
+    + '"and" or "or".',
+};
+
+/** The corrected sentence, held to the same check as the first one. */
+async function redone(ctx, f, c, { words, turn }, check) {
+  const system = `${AGAIN}${ALLOWED[c.why]} Answer one JSON object {"to"}.`;
+  const said = await sayAs(ctx, f, { role: ANSWERER, step: 'talk-legal',
+    system, task: `Filed: ${c.from}\nProposed: ${c.to}\nStill: ${words}\n`
+      + `Turn ${turn}` },
+  ['to']);
+  const to = said.to.trim();
+  if (!check(c, to)) {
+    throw new Error(`legal edit: "${to}" breaks the rule of the proposal`);
+  }
+  return to;
+}
+
+/** Each Arabic change as the writer confirmed it. `check(change, to)`
+ * is the rule the sentence is held to. */
+export async function confirmEdits(ctx, f, changes, check) {
+  const talks = talksOf(ctx);
+  const rows = changes.map((c) => ({ c, id: c.language === 'ar'
+    ? `website-copy:legal:${c.page}:${hash(`${c.from}|${c.to}`)}` : null }));
+  const ids = new Set(rows.map((r) => r.id).filter(Boolean));
+  // every talk is opened first, so one call reads them all
+  for (const { c, id } of rows) {
+    if (!id) continue;
+    await settle(talks, { id, channel: 'site-legal', opener: OPENER,
+      answerer: ANSWERER, about: `Proposed edit of the ${c.page} legal `
+        + `text. Filed: ${c.from}`, answer: c.to,
+      read: async () => null, save: ctx.save });
+  }
+  const ask = readerOf(ctx, f, { system: ASK, step: 'talk-legal-read' },
+    () => talks.filter((t) => ids.has(t.id) && t.state === 'answered'));
+  const out = [];
+  for (const { c, id } of rows) {
+    if (!id) {
+      out.push(c);
+      continue;
+    }
+    const t = await settle(talks, { id, read: ask, save: ctx.save,
+      again: (words, now) => redone(ctx, f, { ...c, to: lastAnswer(now) },
+        { words, turn: now.turns.length }, check), ...managerOf(ctx, f) });
+    out.push({ ...c, to: lastAnswer(t) });
+  }
+  return out;
+}
+
+const lastAnswer = (t) => t.turns.findLast((x) => x.kind === 'answer').text;

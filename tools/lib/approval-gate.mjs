@@ -9,6 +9,8 @@ import { approve } from './approval-run.mjs';
 import { PERSON_WORDS, chainOf, loadApprovals, matterOf, seatFor }
   from './approvals.mjs';
 import { markOf } from './make-util.mjs';
+import { talkProblems } from './talks.mjs';
+import { heldTalks } from './approval-talks.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 
@@ -48,14 +50,19 @@ export function trailProblems(order, rec, matrix = loadApprovals(ROOT)) {
   if (!chainOf(matrix, seatFor(matrix, rec.artifact)).includes(rec.role)) {
     return [];
   }
+  // a talk not confirmed holds the sign-off, whatever else is filed
+  const open = talkProblems(heldTalks(order.talks, rec.artifact));
   const held = standing(order, rec.artifact, rec.role);
   const now = documentMark(order, rec.artifact);
-  if (held.some((a) => !a.docMark || !now || a.docMark === now)) return [];
+  if (held.some((a) => !a.docMark || !now || a.docMark === now)) {
+    return open;
+  }
   const any = (order.approvals ?? []).some((a) => a.kind === 'approval'
     && a.artifact === rec.artifact && a.seat === rec.role);
   const why = held.length > 0 ? 'is for another version of the document'
     : any ? 'was filed before the document was sent back' : '';
-  return [`${rec.artifact}: ${why ? `the approval by ${rec.role} ${why}`
+  return [...open,
+    `${rec.artifact}: ${why ? `the approval by ${rec.role} ${why}`
     : `no approval by ${rec.role} is filed on the order`} `
     + '(org/approvals.json, LEDGER 4rd); a sign-off is made by the seat, '
     + 'not written by hand'];
@@ -70,7 +77,9 @@ export const trailOf = (artifact, seat, at, docMark) => ({ kind: 'approval',
  * files every decision on `order.approvals`. { status, by, records }. */
 export async function decideOnOrder(order, subject, opts) {
   const matrix = opts.matrix ?? loadApprovals(opts.root ?? ROOT);
+  order.talks ??= [];
   const r = await approve({ artifact: subject, matrix, ask: opts.ask,
+    talks: order.talks, save: opts.save,
     rework: opts.rework, now: opts.now, stopOnReturn: opts.stopOnReturn,
     prior: opts.prior,
     agents: opts.agents ?? agentsOf(opts.root ?? ROOT) });

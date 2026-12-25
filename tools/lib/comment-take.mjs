@@ -7,6 +7,7 @@
 import { fileLessons, openLessons } from './app-lessons.mjs';
 import { keepReading, liveWishes, readBook } from './client-wishes.mjs';
 import { readComment } from './comment-reading.mjs';
+import { talkProblems } from './talks.mjs';
 
 export const COMMENTS = 'client-comments';
 export const MOST_TRIES = 3;
@@ -27,7 +28,9 @@ export const unreadComments = async (records, client) =>
   (await records.list(COMMENTS, `${client}/`)).map((x) => x.value)
     .filter((c) => c.status === 'unread' && c.tries < MOST_TRIES);
 
-async function failed(records, row, e) {
+async function failed(records, was, e) {
+  // the talk and the reading of this run are on the filed row
+  const row = await records.get(COMMENTS, keyOf(was.client, was.id)) ?? was;
   const tries = row.tries + 1;
   await records.put(COMMENTS, keyOf(row.client, row.id), { ...row, tries,
     error: String(e.message ?? e).slice(0, 300) });
@@ -48,19 +51,27 @@ export async function takeComment({ records, profile = records, ask, model,
   const book = await readBook(profile, row.client);
   const lessons = (await openLessons(records, row.service))
     .map((r) => r.lesson);
+  const key = keyOf(row.client, row.id);
+  const held = { ...row, talks: row.talks ?? [] };
+  const save = () => records.put(COMMENTS, key, held);
+  const keep = { talks: held.talks, save, id: `${key}/reading`,
+    reading: held.held, hold: (r) => { held.held = r; return save(); } };
   let reading;
   try {
     reading = await readComment({ ask, model, comment: row.words, piece,
-      told, wishes: liveWishes(book), lessons, service: row.service });
-  } catch (e) { await failed(records, row, e); return null; }
+      told, wishes: liveWishes(book), lessons, service: row.service, keep });
+    const open = talkProblems(held.talks);
+    if (open.length) throw new Error(open.join('; '));
+  } catch (e) { await failed(records, held, e); return null; }
   const meta = { words: row.words, at: row.at, piece: row.piece,
     order: row.order, service: row.service, business: told?.business };
   const kept = await keepReading(profile, row.client, reading, meta);
   const filed = await fileLessons(records, reading.lessons, {
     client: row.client, comment: row.words, at: row.at,
     service: row.service, terms: [...terms, row.client] });
-  await records.put(COMMENTS, keyOf(row.client, row.id), { ...row,
-    status: 'read', reading, lessons: filed });
+  const { held: _, ...done } = held;
+  await records.put(COMMENTS, key, { ...done, status: 'read', reading,
+    lessons: filed });
   return { reading, kept, lessons: filed };
 }
 

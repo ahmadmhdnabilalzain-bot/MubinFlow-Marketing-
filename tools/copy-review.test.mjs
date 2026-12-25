@@ -34,7 +34,7 @@ test('a page under 90 goes to its writer once, with the reasons',
       + 'SCORE: 71/100\n1. no proof', rewrite: async (name, why) => {
       sent.push([name, why]);
       return page(name, 'new');
-    } };
+    }, confirm: async () => '## B\n1: mended' };
     const first = await reviewPages([page('A', 'a'), page('B', 'b')], {}, io);
     assert.deepEqual(sent.map((s) => s[0]), ['B']);
     assert.match(sent[0][1], /no proof/);
@@ -58,6 +58,10 @@ test('a refused rewrite is recorded and the other pages still go',
     const saved = [];
     const got = await reviewPages([page('A', 'a'), page('B', 'b')], {}, {
       ask: async () => '## A\nSCORE: 50/100\n1. x\n## B\nSCORE: 60/100\n1. y',
+      confirm: async (pages) => pages.map((p) => `## ${p.name}\n1: ${
+        p.name === 'A' ? 'not, the page is unchanged' : 'mended'}`).join('\n'),
+      rule: async () => 'The page stands until its facts are filed.',
+      have: async () => 'I have the ruling.',
       rewrite: async (name) => {
         if (name === 'A') throw new Error('still wrong after 2 repairs');
         return page(name, 'new');
@@ -66,6 +70,7 @@ test('a refused rewrite is recorded and the other pages still go',
     assert.equal(got.pages[1].en.english, 'new');
     assert.match(got.record.refused.A, /still wrong/);
     assert.deepEqual(saved[0].scores, { A: 50, B: 60 }, 'saved first');
+    assert.equal(got.record.talks[0].state, 'confirmed');
   });
 
 test('any other failure of the writer stops the run', async () => {
