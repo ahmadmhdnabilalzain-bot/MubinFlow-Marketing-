@@ -90,6 +90,7 @@ export async function placeShot(o, { prompt, uploads = [] }) {
   const key = `place ${task}`;
   let cost = 0;
   let t;
+  const takes = [];
   for (const [turn, more] of [['place', ''], ['place-again', EMPTY_WORDS]]) {
     t = await turnTake({ turn, files, judge: async (bytes) => {
       const seen = await ageOf(o, bytes);
@@ -100,12 +101,21 @@ export async function placeShot(o, { prompt, uploads = [] }) {
     }, make: () => takeOf(own, { task: `${task}${more}`, uploads,
       people: false, role: '' }) });
     cost += t.paid;
+    takes.push(t);
     if (t.verdict.passed) {
       await talk.heard({ key, verdict: t.verdict, bytes: t.bytes });
     }
     if (t.verdict.believed) break;
   }
-  const ruled = t.verdict.believed ? undefined : await talk.spent({ key });
+  let ruled;
+  if (!t.verdict.believed) {
+    await talk.spent({ key });
+    ruled = talk.ruledOn(key);
+    // only a no of taste is lifted; what code refuses never reaches this
+    const stood = ruled?.stands && takes.findLast((x) => x.verdict.passed
+      && x.verdict.taste);
+    if (stood) return { ...stood, costUsd: cost };
+  }
   // a person where none may be is a hard refusal: the take is out, and
   // the two takes stay on file so that no run buys them again
   if (t.verdict.underage) {
@@ -114,7 +124,7 @@ export async function placeShot(o, { prompt, uploads = [] }) {
   // people in it were judged for age only, never for looking made
   if (!t.verdict.believed) {
     throw new Error(ruled
-      ? `the judge did not confirm the scene; ruled: ${ruled}`
+      ? `the judge did not confirm the scene; ruled: ${ruled.words}`
       : 'the scene asked with nobody in it still shows people');
   }
   return { ...t, costUsd: cost };

@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import { clearCarried } from './lib/app-look/carried.mjs';
 import { lookSeats, pointsOf } from './lib/app-look/review.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
-import { had } from './lib/had-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 import { falDoor } from './lib/people-door.mjs';
 import { peopleTalks, storeOf } from './lib/people-talk.mjs';
 import { openGate } from './lib/pre-make.mjs';
@@ -100,7 +100,7 @@ const PNG = Buffer.from('89504e470d0a1a0a', 'hex');
 
 /** The place way, the age reading taking `people[n]` for take n. */
 async function place(people, judge,
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'place-'))) {
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'place-')), stands = false) {
   const asked = [];
   let take = 0;
   const model = fakeModel({});
@@ -118,7 +118,9 @@ async function place(people, judge,
         return model({ ...c, segments: [...String(c.carried).matchAll(
           /## segment (\S+)/g)].map((m) => ({ id: m[1] })) });
       }
-      if (c.task.startsWith(TALK_FORM.rule)) return { text: 'No person.' };
+      if (c.task.startsWith(TALK_FORM.rule)) {
+        return { text: ruled('No person.', stands) };
+      }
       if (c.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
       return { text: c.task.includes('"settled"') ? judge(c)
         : 'I took them out.' };
@@ -126,10 +128,10 @@ async function place(people, judge,
     run: async () => (take += 1, { ok: true, cost: 1,
       files: [Buffer.concat([PNG, Buffer.from([take])])] }) });
   let error = null;
-  await door.edit({ prompt: 'a shop shelf', ratio: '4:5', people: false,
-    refs: [] }).catch((e) => { error = e; });
+  const shot = await door.edit({ prompt: 'a shop shelf', ratio: '4:5',
+    people: false, refs: [] }).catch((e) => { error = e; });
   const talks = storeOf(dir).talks;
-  return { talks, asked, error, dir, bought: take };
+  return { talks, asked, error, dir, shot, bought: take };
 }
 
 const shownTo = (got) => got.asked.filter((c) => c.step === 'talk'
@@ -243,7 +245,7 @@ test('heard gives the manager\'s ruling back to whoever makes the take',
   async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'heard-'));
     const talk = peopleTalks({ job: 'J-h', dir, ask: async (c) => ({ text:
-      c.task.startsWith(TALK_FORM.rule) ? 'Show hands only.'
+      c.task.startsWith(TALK_FORM.rule) ? ruled('Show hands only.', false)
         : c.task.startsWith(TALK_FORM.have) ? had('I have it.') : 'No.' }) });
     const got = [];
     for (let n = 1; n <= 3; n += 1) {
@@ -279,4 +281,33 @@ test('a judge with no words for a refusal is asked twice, then it stops',
     await assert.rejects(talk.heard({ key: 'k', bytes: 'b',
       verdict: { believed: false } }), /gave no words/);
     assert.equal(asked, 2);
+  });
+
+const taste = (words) => JSON.stringify({ settled: false, words,
+  taste: true });
+
+test('a no of taste on both takes: the manager may let one stand',
+  async () => {
+    const got = await place([false, false], () => taste('Flat light.'),
+      undefined, true);
+    assert.equal(got.error, null, got.error?.message);
+    assert.equal(got.shot.bytes.at(-1), 2, 'the later take serves');
+    assert.equal(got.talks[0].work.refusal, 'taste');
+    assert.equal(got.talks[0].state, 'confirmed');
+    assert.equal(got.bought, 2);
+  });
+
+test('a no that is not of taste is never lifted by a ruling', async () => {
+  const got = await place([false, false], () => no('A hand at the edge.'),
+    undefined, true);
+  assert.match(got.error?.message ?? '', /judge did not confirm/);
+  assert.equal(got.talks[0].work.refusal, 'hard');
+});
+
+test('a take refused for taste serves when the other shows a person',
+  async () => {
+    const got = await place([false, true], () => taste('Flat light.'),
+      undefined, true);
+    assert.equal(got.error, null, got.error?.message);
+    assert.equal(got.shot.bytes.at(-1), 1);
   });

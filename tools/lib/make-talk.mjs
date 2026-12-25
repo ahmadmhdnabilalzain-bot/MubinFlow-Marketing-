@@ -74,20 +74,24 @@ const askOpener = (c) => async (t) => {
   return j;
 };
 
-/** The document is signed: every talk about it is ended by its opener. */
+/** The document is signed: every talk about it is ended by its opener.
+ * Gives the first talk ruled against the document, if there is one. */
 export async function signed(c) {
   const { talks } = c.file;
   const open = talks.filter((t) => t.id.startsWith(`${c.artifact}/sign-off/`)
     && t.state !== 'confirmed');
+  let bad;
   for (const t of open) {
     const signer = t.asker;
     const own = async () => ({ settled: true,
       words: 'signed off the mended document' });
-    await settle(talks, { ...spec({ ...c, signer }, t.id),
+    const ended = await settle(talks, { ...spec({ ...c, signer }, t.id),
       about: t.question, again: async () => (signer === c.signer ? MENDED
         : 'the seat above signed it as it stands'),
       read: signer === c.signer ? own : () => askOpener(c)(t) });
+    if (rejected(ended)) bad ??= ended;
   }
+  return bad ?? talks.find(rejected);
 }
 
 /** A ruling that says the document is not used. */
@@ -134,8 +138,7 @@ export function makeTalks(w, artifact, maker, base, deps,
     returnedBy: heard,
     signedBy: (seat) => { signer = seat; },
     end: (doc) => safely(async () => {
-      await signed(ctx(signer, doc));
-      const bad = file.talks.find(rejected);
+      const bad = await signed(ctx(signer, doc));
       return bad ? heldByRuling(artifact, bad) : null;
     }),
   };
