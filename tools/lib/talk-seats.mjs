@@ -69,19 +69,22 @@ const ruledWords = (t) => `--- the matter ---\n${t.question}\n\n--- what `
   + `was said ---\n${t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)
     .join('\n')}`;
 
-/** `ask(agent, task)` -> the words of that agent's seat. `form` is added
- * to the manager's instruction where a channel needs a set answer. */
+/** `ask(agent, task, channel)` -> the words of that agent's seat. `form`
+ * is added to the manager's instruction where a channel needs a set answer. */
 export const upSeats = (ask, form = '') => ({
-  rule: (t) => ask(t.ruler, `${TALK_FORM.rule}${form}\n\n${ruledWords(t)}`),
+  rule: (t) => ask(t.ruler, `${TALK_FORM.rule}${form}\n\n${ruledWords(t)}`,
+    t.channel),
   have: (who, t) => ask(who, `${TALK_FORM.have}\n\n--- the ruling ---\n${
-    t.answer}`),
+    t.answer}`, t.channel),
 });
 
-/** The same, over a door `({ model, system, task }) -> { text }`. */
-export const doorSeats = (door, form = '') => upSeats(async (agent, task) => {
-  const s = await agentSeat(agent);
-  return (await door({ agent, model: s.model, system: s.system, task })).text;
-}, form);
+/** The same, over a door `({ channel, model, system, task }) -> { text }`. */
+export const doorSeats = (door, form = '') => upSeats(
+  async (agent, task, channel) => {
+    const s = await agentSeat(agent);
+    return (await door({ channel, agent, model: s.model, system: s.system,
+      task })).text;
+  }, form);
 
 /** One run for the talks that ask at the same moment: `ask(item)` answers
  * with what `run(items)` returns. */
@@ -102,19 +105,23 @@ export function batched(run) {
 
 /** The opener's points, mended by the answerer until the opener is content
  * or a ruling ends it. `look()` -> what still stands (the opener's own
- * reading); `remake(list)` is the answerer's work. */
+ * reading); `remake(list)` is the answerer's work. The points stand now:
+ * an earlier confirmed talk on them was about earlier work, unless a
+ * ruling ended it. */
 export async function mendTalk(talks, { id, channel, opener, answerer,
   points, look, remake, up, save }) {
-  const had = talkConfirmed(talks, id);
-  if (had) return had;
+  const same = talksUnder(talks, id);
+  const last = same.at(-1);
+  const ended = last?.state === 'confirmed';
+  if (ended && wasRuled(last)) return last;
+  const at = ended ? `${id}#${same.length + 1}` : last?.id ?? id;
   let left = points;
   const mend = async () => {
     await remake(left);
     return 'made again by its maker';
   };
-  const open = talks.find((t) => t.id === id);
-  if (!open) await mend();
-  return settle(talks, { id, channel, opener, answerer,
+  if (!talks.some((t) => t.id === at)) await mend();
+  return settle(talks, { id: at, channel, opener, answerer,
     about: points.join('; '), answer: 'made again by its maker',
     read: async () => {
       left = await look();

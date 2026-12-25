@@ -1,5 +1,6 @@
 // Runs the real trial check for the interaction-trial channel; the film
 // of the page is a stand-in, the director's words are a seat's.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,6 +22,7 @@ async function run(score, builds, ruling = upWords) {
     ask: async (q) => ({ costUsd: 0, text: q.files ? JSON.stringify({ score,
       adjustments: score >= 90 ? [] : [{ what: 'flat', where: 'press',
         rule: 'idea' }] }) : ruling(q.task) }) };
+  deps.ask = counted(deps.ask);
   const check = trialOf({ jobNumber: 'INT-p', order: {} }, deps, PLAN);
   let faults;
   for (let n = 0; n < builds; n += 1) {

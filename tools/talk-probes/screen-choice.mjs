@@ -1,11 +1,12 @@
 // Runs the real choice of views for the screen-choice channel.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { chooseViews, choiceProblems } from '../lib/screen-choice.mjs';
 
 const product = { name: 'Projects', does: 'runs building work',
   screens: [{ id: 'home', bytes: Buffer.from('home') }] };
 
-const seats = (verdict) => async (q) => {
+const answers = (verdict) => async (q) => {
   if (q.seat === 'choose') return { text: '{"views":["home"],"why":"w"}' };
   if (q.seat === 'read') return { text: '{"says":"runs building work"}' };
   if (q.seat === 'check') return { text: '{"verdict":"right","why":"yes"}' };
@@ -13,6 +14,8 @@ const seats = (verdict) => async (q) => {
   if (q.system.includes('Say in one line')) return { text: 'I have it.' };
   return { text: verdict() };
 };
+
+const seats = (verdict) => counted(answers(verdict));
 
 const answer = (settled) => () => JSON.stringify({ settled,
   words: settled ? 'I take these views.' : 'It does not show a job.' });

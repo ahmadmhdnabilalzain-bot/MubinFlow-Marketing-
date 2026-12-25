@@ -1,4 +1,5 @@
 // Runs the real rule round (mendRound) for the rule-read channel.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
@@ -19,7 +20,8 @@ const ask = async (r) => {
   return opus({ findings: r.task.split('--- your')[0].includes(BAD)
     ? [fault] : [], notes: [], setAside: null });
 };
-const run = (write, o = {}) => mendRound({ sections: SECTIONS, ask, write,
+const run = (write, o = {}) => mendRound({ sections: SECTIONS,
+  ask: counted(ask), write: counted(write),
   role: 'copywriter', drafts: [{ id: 'c1', text: `Ours, ${BAD}.` }], ...o });
 const got = async (p) => (await p).get('c1').record;
 

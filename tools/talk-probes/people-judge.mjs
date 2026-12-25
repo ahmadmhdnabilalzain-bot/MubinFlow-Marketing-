@@ -1,5 +1,6 @@
 // Runs the real film road of the people judge (people-judge): the viewer
 // and the judge seat are stand-ins, each new take is a new file.
+import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,13 +13,14 @@ import { looksRealDoor, shotsLookMade }
 async function run(real, takes) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-people-'));
   let take = 0;
-  const ask = async (c) => {
+  const ask = counted(async (c) => {
     if (c.task.startsWith(TALK_FORM.rule)) return { text: 'Use no person.' };
     if (c.task.startsWith(TALK_FORM.have)) return { text: 'I have it.' };
     return { text: JSON.stringify({ believed: real(take),
       change: 'the skin is waxy' }) };
-  };
-  const watch = async () => ({ youngest: 40, seen: ['a baker at work'] });
+  });
+  const watch = counted(async () => ({ youngest: 40,
+    seen: ['a baker at work'] }));
   const d = { looksReal: looksRealDoor({ watch, ask, model: 'stand-in' }),
     talk: peopleTalks({ job: 'J-1', dir, ask }) };
   const file = path.join(dir, 's1.mp4');

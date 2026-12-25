@@ -134,7 +134,9 @@ export function chatAsk(ask, o = {}) {
     const gate = o.gate ?? ownerTerms;
     const base = `${carried(pool.segments)}\n\n${a.task}`;
     const cost = { usd: 0 };
-    let r = await ask({ work: "draft", ...a, model: cfg.models.draft,
+    // a request that names its channel is not also named as own work
+    const own = (work) => (a.channel ? {} : { work });
+    let r = await ask({ ...own("draft"), ...a, model: cfg.models.draft,
       task: base });
     let paid = r.costUsd ?? 0;
     let adj = gate(r.text).map((f) => ({ what: f, where: "answer",
@@ -144,7 +146,7 @@ export function chatAsk(ask, o = {}) {
         cost)).adjustments;
     }
     if (adj.length > 0) {
-      r = await ask({ work: "adjust",
+      r = await ask({ ...own("adjust"),
         ...a, model: cfg.models.draft, task: `${base}\n\n`
         + `--- your answer ---\n${r.text}\n\n--- adjustments ---\n`
         + `${JSON.stringify(adj)}\nAnswer again, in the same form.` });

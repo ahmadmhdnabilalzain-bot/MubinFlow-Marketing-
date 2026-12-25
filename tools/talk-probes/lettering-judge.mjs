@@ -1,4 +1,5 @@
 // Runs the real lettering pick for the lettering-judge channel.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import '../lib/logo-tsx.mjs';
 import { options } from '../lib/lettering-draw.mjs';
@@ -12,10 +13,11 @@ async function run(judge) {
   const talks = [];
   let got;
   try {
-    got = await letterName({ name: 'Zaytoon', face: 'inter', talks, judge,
-      up: upSeats(async (who, c) => upWords(c.task)),
-      ask: async () => JSON.stringify({ choice: pick.id,
-        why: 'the cut leans like a leaf' }) });
+    got = await letterName({ name: 'Zaytoon', face: 'inter', talks,
+      judge: counted(judge),
+      up: upSeats(counted(async (who, c) => upWords(c.task))),
+      ask: counted(async () => JSON.stringify({ choice: pick.id,
+        why: 'the cut leans like a leaf' })) });
   } catch (e) { got = { ok: false, faults: [e.message] }; }
   return { got, talks };
 }

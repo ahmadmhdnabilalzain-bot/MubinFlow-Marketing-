@@ -1,4 +1,5 @@
 // Runs the real interaction step for the interaction-score channel.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { entries } from '../lib/interaction-index.mjs';
@@ -11,6 +12,7 @@ async function run(review, rule) {
   const t = ends();
   const { ctx, dir } = scratch(t);
   const d = deps(entries(), { review, ...(rule ? { rule } : {}) });
+  d.ask = counted(d.ask);
   const got = await interactionStep(ctx, d);
   const doc = JSON.parse(fs.readFileSync(
     `${dir}/docs/interaction-plan.json`, 'utf8'));
