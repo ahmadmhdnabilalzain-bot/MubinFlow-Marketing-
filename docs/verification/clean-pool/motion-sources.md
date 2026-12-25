@@ -35,6 +35,14 @@
   have none, so it was not run.
 - No player is installed, so no page names one.
 
+## Fresh reader (given only `motion/`, a perfume-oil house, invented)
+It built a three-state moment in 11 minutes from `product-states.md` and
+`choose.md`; screens in `motion-reader/`, re-shot after its last frames
+arrived: no page errors, no sideways scroll at 1440 and 390. It had the
+pages as they stood before the two-names rule, and its half-way frames
+slice the incoming name. Its main finding, no code and no layout figures
+on `product-states.md`, is mended; the mended page is not reader-tried.
+
 ## The page moment (`motion-moment/`)
 - Jars: rendered here with `product.py` and `studio.py` from the blender
   branch at d91e0fc9c (Blender 5.3.1, sum checked), three honey colours,

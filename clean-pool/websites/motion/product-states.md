@@ -37,17 +37,67 @@ clip((H-Y)/(H*0.12)\,0\,1)'" -c:v libwebp -q:v 84 out.webp
    and takes its place; the next peeps in at the edge.
 5. Name buttons at the top jump to a state, so nobody must scroll.
 
+## The core, taken from the page that ran
+```html
+<main class=track><div class=stage>
+ <section class="pane first on" style="--ground:#c9861c;--ink:#2a1503">
+  <h1 class=name>One</h1><p class=say>Line</p><button class=buy>Ask</button>
+ </section>
+ <section class=pane style="--ground:#4a1d10;--ink:#f6dfb0">...</section>
+ <section class=pane style="--ground:#d8d9a8;--ink:#1f2f1c">...</section>
+ <canvas></canvas>
+</div></main>
+```
+```css
+.track{height:320vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;
+  isolation:isolate}
+.pane{position:absolute;inset:0;color:var(--ink)}
+.pane::before{content:'';position:absolute;inset:0;z-index:0;
+  background:var(--ground);clip-path:var(--cut,none)}
+.name{z-index:1} canvas{z-index:2} .say,.buy{z-index:3}
+.pane:not(.first){--cut:inset(0 0 0 100%)}
+.pane:not(.on)>.buy{visibility:hidden}
+```
+(Give the first screen `first`; absolute positions are yours.)
+```js
+const track=document.querySelector('.track');
+const panes=[...document.querySelectorAll('.pane')];
+const clamp=v=>Math.min(1,Math.max(0,v)),ease=t=>t*t*(3-2*t);
+function words(p,u){const on=u>-.5&&u<=.5; // see the rule below
+  for(const el of p.querySelectorAll('.name,.say'))
+    el.style.opacity=Math.max(0,1-Math.abs(u)/.45);
+  p.classList.toggle('on',on);p.inert=!on;}
+function draw(){
+  const span=track.offsetHeight-innerHeight;
+  const at=clamp((scrollY-track.offsetTop)/span)*2;
+  const i=Math.min(1,Math.floor(at)),t=ease(clamp((at-i-.18)/.64));
+  panes.forEach((p,k)=>{const shown=k<=i?1:k===i+1?t:0,x=112-shown*124;
+    p.style.setProperty('--cut',shown===1?'none'
+      :`polygon(${x+12}% 0,112% 0,112% 100%,${x}% 100%)`);
+    words(p,i+t-k);});}        // draw the canvas object here too
+addEventListener('scroll',draw,{passive:true});
+addEventListener('resize',draw);draw();
+```
+
+## Where things sit (1440 x 900, then phone)
+Sizes are of the frame, clear margin and all, as a share of the screen.
+- front object: centre 50% across, 60% down, 84% high; phone 52%, 60%;
+- waiting: centre 93% across (phone 104%), 58% of the front's size, a
+  tenth of its height lower;
+- leaving: to 30% off the left, 42% down, 45% of the screen high;
+- lines bottom left, button bottom right, 48 and 56 px in; on a phone
+  both full width, the button 24 px from the foot.
+Keep the waiting and leaving object off the button: look at mid-change.
+No shop yet: the button adds to a list or starts an enquiry, and says so.
+
 ## Two names, and the button (any two, any trade)
 - Never two names, or halves of two, on screen at once: the old name is
   gone (opacity 0, moved up) by 45 per cent of the move; the next starts
   after 55. Small lines fade the same way.
 - A button never changes in halves: swap the whole button at the half.
 - A header that changes colour is one band and changes whole.
-```js
-// u: how far past screen k we are; 0 at rest on it, -1 one screen before
-el.style.opacity=Math.max(0,1-Math.abs(u)/.45);
-button.style.visibility=u>-.5&&u<=.5?'visible':'hidden';
-```
+- `u` in `words()` is how far past that screen we are: 0 at rest on it.
 
 ## Press
 The filled button drains to an outline in 0.25 s and says what happened;

@@ -20,6 +20,8 @@ whole page, not pasted from it, unless a line says "word for word".
   scroll places, 1440 and 390, looked at: no two names together, buttons
   whole. Press gave "Basket 1". 390, processor slowed four times: median
   and 95th frame 17 ms, 15 of 540 over 34 ms. Stills in `motion-moment/`.
+  Its core blocks (html, css, js) were run word for word at 1440 from the
+  page file, with stand-in words: six scroll places looked at, no errors.
 - springs: word for word, the card was 3 px past its place at 250 ms, then
   at rest; at rest from the start under reduced motion. Press not re-run.
 - scroll-driven: word for word, scale .96 and opacity .6 entering, 1 and 1
