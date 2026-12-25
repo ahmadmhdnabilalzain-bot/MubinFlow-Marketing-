@@ -39,11 +39,12 @@ including Enterprise Music Lite, excludes film, TV, radio, studio games.
 File: frameworks/music-and-licensing.md
 
 ### Q5 (expert)
-A brand wants a generated bed for a radio spot on the Business plan.
-What do you answer and offer?
+A client's paid social ad is under a minute. They want a generated bed
+because the plan's media rights allow online use. Answer and offer?
 
-Expected: decline; the plan's media rights exclude radio. Offer a library
-track with an all-media tier in writing, or a commission.
+Expected: decline; no generated music in a client piece today, as Free to
+Pro are for individuals and a small firm needs Scale, not held, even though
+online use is permitted. Offer a licensed library track (heading: Choosing).
 
 File: frameworks/music-and-licensing.md
 
