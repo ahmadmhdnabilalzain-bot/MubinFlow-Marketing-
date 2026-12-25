@@ -138,8 +138,10 @@
       "all/logo-brief", "all/ads-order"
      ],
      "readFrom": ["site-text", "social"],
-     "inHand": "The language or languages named", "answer": "fact",
-     "ownYes": true,
+     "inHand": [
+      "The language or languages named, and which is the main", "one"
+     ],
+     "answer": "fact", "ownYes": true,
      "touches": [
       "nameSpelling", "aboutAr", "servicesAr", "addressAr", "authorityAr"
      ]
@@ -186,6 +188,19 @@
   {
    "id": "technical-launch",
    "questions": [
+    {
+     "id": "accessGiver", "field": "accessGiver", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Who will give us access to your accounts and files, and",
+      "who is the backup?"
+     ],
+     "what": [
+      "Who gives us access to accounts and files, and their", "backup"
+     ],
+     "usedBy": ["all/access-checklist", "all/onboarding-pack"], "readFrom": [],
+     "inHand": "A name and a backup", "answer": "fact", "ownYes": true
+    },
     {
      "id": "approver", "field": "approver", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",

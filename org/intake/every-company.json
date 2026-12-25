@@ -218,8 +218,8 @@
      "en": ["How will you judge that it worked?"],
      "what": "How the client will judge the result",
      "usedBy": ["all/measurement-plan", "all/client-report"], "readFrom": [],
-     "inHand": "What they will look at to say it worked", "answer": "fact",
-     "ownYes": false
+     "inHand": ["What they will look at, and today's figure for it"],
+     "answer": "fact", "ownYes": false
     },
     {
      "id": "notReady", "field": "notReady", "required": true,
@@ -316,6 +316,17 @@
      "usedBy": ["all/client-brief", "all/website-build", "all/search-set"],
      "readFrom": ["site-text", "google-listing", "social"],
      "inHand": "The days and hours", "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "zone", "field": "zone", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Is the business on the mainland or in a free zone, and", "which one?"
+     ],
+     "what": "Mainland or free zone, and which one",
+     "usedBy": ["all/client-brief", "all/access-checklist"],
+     "readFrom": ["site-text"], "inHand": "The kind, and the zone's name",
+     "answer": "fact", "ownYes": false
     },
     {
      "id": "licence", "field": "licence", "required": false,

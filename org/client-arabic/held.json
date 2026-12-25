@@ -2018,6 +2018,10 @@
     "us as a partner after payment: do they agree?"
    ],
    "q.firstPiece": "When must the first piece go out?",
+   "q.music": [
+    "What music may your films carry: none, no lyrics, calm, ",
+    "or your own idea?"
+   ],
    "q.assets": [
     "Which of these do you have, and which should we create: ",
     "a logo, brand colours, photos, videos, written captions? ",
@@ -2118,6 +2122,8 @@
     "Who owns your ad accounts and payment card, and will ",
     "they add us as a partner after payment?"
    ],
+   "q.capacity": "How many more customers a month can you serve?",
+   "q.tier": "Which of our ad packages do you take?",
    "q.assets": [
     "Which of these do you have, and which should we create: ",
     "a logo, brand colours, product photos or videos, ad ",
@@ -2799,6 +2805,14 @@
     "enquiries, bookings, sales, awareness or trust?"
    ],
    "q.measure": "How will you judge that it worked?",
+   "q.zone": [
+    "Is the business on the mainland or in a free zone, and ",
+    "which one?"
+   ],
+   "q.accessGiver": [
+    "Who will give us access to your accounts and files, and ",
+    "who is the backup?"
+   ],
    "q.logoFiles": [
     "Please send the best copy of your logo, or tell me there ",
     "is none."

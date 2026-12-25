@@ -92,12 +92,14 @@ describe.each([...MARKETING_INTAKE_SERVICES])("the set of %s", (service) => {
 it("the website asks the owner's questions in the owner's order", () => {
   const q = marketingIntakeSet("website").stages.map((s) =>
     s.questions.map((x) => x.id));
-  expect(q[0]!.slice(0, 10)).toEqual(["contact", "site", "offer", "action", "whyUs",
+  expect(q[0]!.slice(0, 10)).toEqual(["contact", "site", "offer", "action",
+    "whyUs",
     "buyer", "today", "annoys", "proof", "notReady"]);
   expect(q[1]!.slice(0, 3)).toEqual(["references", "feel", "assets"]);
   expect(q[2]).toContain("pages");
   expect(q[2]).toContain("tools");
-  expect(q[3]!.slice(0, 5)).toEqual(["domain", "traffic", "maintainer", "launch",
+  expect(q[3]!.slice(0, 5)).toEqual(["domain", "traffic", "maintainer",
+    "launch",
     "enquiries"]);
   expect(q[4]![0]).toBe("licence");
   const feel = marketingIntakeSet("website").stages[1]!.questions

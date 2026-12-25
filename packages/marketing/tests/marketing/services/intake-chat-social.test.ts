@@ -23,7 +23,8 @@ const REF = `${CLIENT}/organic-social`;
 const OPEN = { client: CLIENT, order: "o-1",
   service: "organic-social" as const };
 type Turn = MarketingIntakeAgentTurn & { social?: MarketingSocialTurn };
-const FLOOR = allOf("organic-social", [{ field: "contact", value: "Mariam, 0501234567" },
+const FLOOR = allOf("organic-social", [
+  { field: "contact", value: "Mariam, 0501234567" },
   { field: "offer", value: "Custom cakes for families in Dubai" },
   { field: "goal", value: "More cake orders from Instagram" },
   { field: "audience", value: "Families and offices in Dubai" },

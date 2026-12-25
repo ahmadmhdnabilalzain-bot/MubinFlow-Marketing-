@@ -331,6 +331,21 @@
      ],
      "readFrom": ["social"], "inHand": "The posts or that there were none",
      "answer": "fact", "ownYes": false
+    },
+    {
+     "id": "music", "field": "music", "required": false,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "What music may your films carry: none, no lyrics, calm,",
+      "or your own idea?"
+     ],
+     "what": ["Music in films: none, no lyrics, calm, or their own idea"],
+     "usedBy": [
+      "organic-social/video-deliverable", "organic-social/content-calendar"
+     ],
+     "readFrom": [], "inHand": "One of these, in their words",
+     "answer": "fact", "ownYes": true,
+     "notNeeded": "films carry no sound we choose"
     }
    ]
   },

@@ -96,6 +96,15 @@
      "usedBy": ["paid/ads-order", "paid/marketing-strategy"],
      "readFrom": ["rival-ads", "web-search"], "inHand": "Ads, cost and result",
      "answer": "fact", "ownYes": true, "notNeeded": "no ads were run before"
+    },
+    {
+     "id": "capacity", "field": "capacity", "required": true,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": ["How many more customers a month can you serve?"],
+     "what": "How many more customers the business can serve",
+     "usedBy": ["paid/budget-allocation", "paid/marketing-strategy"],
+     "readFrom": [], "inHand": "A number or a plain limit", "answer": "fact",
+     "ownYes": false
     }
    ]
   },
@@ -164,8 +173,8 @@
      ],
      "usedBy": ["paid/ads-order"], "readFrom": [],
      "inHand": [
-      "Monthly figure, daily top, and agreement the platform",
-      "takes it from their card"
+      "Monthly figure with or without VAT, daily top, agreement",
+      "the platform takes it from their card"
      ],
      "answer": "fact", "ownYes": true, "touches": ["adApprover"]
     },
@@ -220,8 +229,11 @@
      ],
      "what": ["Who answers enquiries, how fast, hours and languages"],
      "usedBy": ["paid/ads-order", "paid/community-report"], "readFrom": [],
-     "inHand": "A person, a time, hours and languages", "answer": "fact",
-     "ownYes": true
+     "inHand": [
+      "A person, a time, hours, languages, and how an enquiry",
+      "becomes a sale"
+     ],
+     "answer": "fact", "ownYes": true
     },
     {
      "id": "media", "field": "media", "required": true,
@@ -243,6 +255,14 @@
      "what": "Which emirates the ads cover", "usedBy": ["paid/ads-order"],
      "readFrom": ["google-listing"], "inHand": "The emirates named",
      "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "tier", "field": "tier", "required": false,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": ["Which of our ad packages do you take?"],
+     "what": "Which ad package they take", "usedBy": ["paid/ads-order"],
+     "readFrom": [], "inHand": "The package named", "answer": "fact",
+     "ownYes": true, "notNeeded": "no ad package is on sale"
     }
    ]
   },
