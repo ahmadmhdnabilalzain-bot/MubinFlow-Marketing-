@@ -112,22 +112,22 @@ export function applications(c: Ctx): string {
     corner(`${S}:2cqw;bottom:2cqw;font-size:.85cqw;line-height:1.6`,
       "<b>Name Surname</b><br>Title<br>+971 4 000 0000"));
   const centred = "display:grid;place-items:center";
-  const av = box(66, 18, 12, 12, `background:${prim};border-radius:50%;` +
+  const av = box(5, 39, 12, 12, `background:${prim};border-radius:50%;` +
     centred, lk(c, mark, "reversed", 6.4));
-  const icon = box(81, 18, 12, 12, `background:${prim};border-radius:22%;` +
+  const icon = box(20, 39, 12, 12, `background:${prim};border-radius:22%;` +
     `${centred};${lift}`, lk(c, mark, "reversed", 7));
-  const sheet = box(5, 38, 27, 21, `background:#fff;${lift};` +
+  const sheet = box(66, 18, 27, 37, `background:#fff;${lift};` +
     "border-radius:.3cqw", corner(`${S}:1.8cqw;top:1.8cqw`,
     lk(c, main, "colour", 2.2)) + corner(`${S}:1.8cqw;` +
-    `inset-inline-end:1.8cqw;top:7cqw;height:.1cqw;background:${prim}`, ""));
+    `inset-inline-end:1.8cqw;top:8cqw;height:.1cqw;background:${prim}`, ""));
   const cap = (x: number, y: number, t: string) => `<p class="body" ` +
     `style="${S}:${x}cqw;top:${y}cqw;font-size:.9cqw;opacity:.6">` +
     `${t}</p>`;
   return page(c, 11, "In use", "", `<div ${at(5, 8.5)}><p class="kick">10 In ` +
     `use</p><h2 style="margin-top:1cqw">The system at work</h2></div>` +
     `${card}${back}${av}${icon}${sheet}` +
-    cap(5, 35, "Business card, front and back") + cap(66, 31, "Avatar and app" +
-      " icon") + cap(5, 61, "Letterhead"));
+    cap(5, 35, "Business card, front and back") + cap(5, 52, "Avatar and app" +
+      " icon") + cap(66, 56, "Letterhead"));
 }
 
 export function misuse(c: Ctx): string {
