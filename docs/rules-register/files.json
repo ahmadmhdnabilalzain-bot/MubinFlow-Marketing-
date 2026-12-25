@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ by him, run twice. Old runs and walk-throughs are ",
-    "never proof."
+    "(4zr). ⏎ FIRST: Q 2fvRRW9QgeY1ubgwwe 178d8dc5, received() ",
+    "must THROW on a held"
    ],
    "check": "review",
    "reasonKey": "guidance",

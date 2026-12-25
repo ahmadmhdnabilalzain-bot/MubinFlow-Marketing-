@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T14:35Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T15:03Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -15,35 +15,35 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   ffed04b1ad (Q 365a572860 in), web ec0d5040 joining. THE MEASURE: tools
-   judge 2eyGofKkN6RMWLfFJC, `w-review-loops-tools` 32bccfa7: one test over
-   every ruled talk and the guard. ONE RULE: stands:false hands its words to
-   the maker, one rework, asker checks, else HELD. Q 2fvRRW9QgeY1ubgwwe owns
-   talk-ruling, talks, talk-seat (1a1560eb being read; received() next). I
-   2dcDznHVwUcBBfXqFQ judge-talk, talk-seats, talk-shelf. T
-   2gMXHuAxpNHLcRSbgh talk-say, site-used, interactions, media. L
-   2cfnmfnfSwqDsyZ7KA f126dd05 (edb8c475 last). G 2epCbE78tq3qrkVhCi (patch
-   only). N 2dfyTdusDqehizQ4Sg, E 2fsMdCezphqDxnGJ29, K 2e6PQSRBPrWR6T2pZc
-   (with H 2061e1c2; six points), D 2ecpFHfEvD3gRVAPpR (one door), web
-   2cfYPrHtCimGnQSWG1 (make, made, page review), C 2fg5y8GQYiGh914xG7 (16
-   reds), p2 2fb6Lf7Am818gLYsdC. JUDGES: 2dSUc8e1RYYRPeEGx3, app
-   2ejzLyJih7An4ezfrB, F 2g7pXfwnPEeM5j28bC, B 2eLuH5fiSqFcGyTiLC, J
-   2h9orvwKfzN3Su1HbN (cbb3f817 with F), P 2gFGW8LK3XUjhKjAKr.
+   37c52195 (C, web ec0d5040 in). THE MEASURE: tools judge
+   2eyGofKkN6RMWLfFJC, `w-review-loops-tools` 4c1523b4 (35 rows red on an
+   old core; many mended, not joined). ONE RULE: stands:false hands its words
+   to the maker, one rework, asker checks, else HELD, account manager told.
+   FIRST: Q 2fvRRW9QgeY1ubgwwe 178d8dc5, received() must THROW on a held
+   talk; then I 2dcDznHVwUcBBfXqFQ 2077530f, L 2cfnmfnfSwqDsyZ7KA
+   0da5b995 (d9913bea last of all), G 2epCbE78tq3qrkVhCi (patch only), web
+   2cfYPrHtCimGnQSWG1 592a5f3f (NO, three points), E 2fsMdCezphqDxnGJ29,
+   J 2h9orvwKfzN3Su1HbN 38cefeae + j3. T 2gMXHuAxpNHLcRSbgh db4307ab, N
+   2dfyTdusDqehizQ4Sg 607ee1da, K 2e6PQSRBPrWR6T2pZc 1eb9245e (H
+   7d783695), D 2ecpFHfEvD3gRVAPpR, p2 2fb6Lf7Am818gLYsdC 89e315f6. JUDGES:
+   2dSUc8e1RYYRPeEGx3 (Q, web, N), app 2ejzLyJih7An4ezfrB (K, D), F
+   2g7pXfwnPEeM5j28bC (K, T, J), B 2eLuH5fiSqFcGyTiLC (G, I, L), J (E, L2),
+   P 2gFGW8LK3XUjhKjAKr (C 2fg5y8GQYiGh914xG7, p2).
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` b0b4cf66 (all five picks in). NO ORDER IS WALKED.
-   OPEN: Arabic 2ehDAU9eN2GumQaRnf; seven web reds, CI
-   2fJsWnxv1b2qqWE2mW; judge 2gWqNddtE8CPqP3A4U.
+   `w-services-only-five` 2b07b922. OPEN, with judge 2gWqNddtE8CPqP3A4U:
+   Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9; CI 2fJsWnxv1b2qqWE2mW (split, web
+   tests, brochure upload; run 51802030086). NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm): after four is on `main`. Kept by his word: the screenshots
    of his products (docs/briefs/site-v3-client/screens) and the study of
    the 53 websites (org/sector-bar.json, skills/taste/library/sector-bars,
    the volume mf-site-study). THEN (5dn): one small test at a time, directed
    by him, run twice. Old runs and walk-throughs are never proof.
-JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 2d3812f8 (run 51799195921);
-its gone-page lists lose the eight names. Then FROZEN (P counts, R reads);
-names out of this file; briefs deleted; proof. TELL HIM: call costs; Arabic
-held; comments have no reply door; old faults. HE DECIDES: ad pictures;
-HubSpot, Zoho; online payment on shops; "we check our delivery".
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 00bef582, all three; its lists
+of gone pages lose the eight names, then the whole check on GitHub. FROZEN
+(P counts, R reads); names out of here; briefs deleted; PR 69; proof.
+TELL HIM: call costs; comments have no reply door; old faults. HE DECIDES:
+ad pictures; HubSpot, Zoho; online payment on shops; "we check our delivery".
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
