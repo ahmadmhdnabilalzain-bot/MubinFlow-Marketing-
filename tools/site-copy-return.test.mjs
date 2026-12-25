@@ -11,7 +11,8 @@ import { returnedCopy } from './lib/site-copy-return.mjs';
 import { CODE_MADE, ROUTE_RULES } from './lib/site-copy-points.mjs';
 import { copyFaults } from './lib/site-copy-gates.mjs';
 import { headlineFaults } from './lib/site-headline.mjs';
-import { FACTS, ORDER, ctxOf, valid } from './lib/site-testkit.mjs';
+import { ARABIC_SETTLED, FACTS, ORDER, ctxOf, valid }
+  from './lib/site-testkit.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ret-'));
 const POINT = { id: 'p1', by: 'gulf-reader', kind: 'blocking',
@@ -39,7 +40,8 @@ function seats(route = ['/contact']) {
   },
   'gloss-v2': (task) => ({ glosses: JSON.parse(task.slice(
     task.lastIndexOf('[{'))).map(({ key }) =>
-    ({ key, gloss: 'Welcome. Cakes.' })) }) };
+    ({ key, gloss: 'Welcome. Cakes.' })) }),
+  'arabic-talk-confirm': () => JSON.parse(ARABIC_SETTLED) };
   return { seen, cacheDir: tmp(), seat: async ({ step, task }) => {
     seen.calls.push(step);
     seen.tasks[step] = task;
@@ -55,7 +57,7 @@ test('only the page a point names is written and gated', async () => {
   const s = seats();
   const v2 = (await returnedCopy(ORDER, FACTS, returned(v1), s)).document;
   assert.deepEqual(s.seen.calls, ['edits-v2', 'route-v2',
-    'revise-contact-v2', 'gloss-v2']);
+    'revise-contact-v2', 'gloss-v2', 'arabic-talk-confirm']);
   assert.match(s.seen.tasks['revise-contact-v2'], /say "welcome"/);
   assert.equal(s.seen.gated.length, 1);
   assert.match(s.seen.gated[0], /^contact\.arabic-/);
@@ -157,7 +159,7 @@ test('a run that dies halfway pays only for what is left', async () => {
   again.cacheDir = s.cacheDir;
   const v2 = (await returnedCopy(ORDER, FACTS, returned(v1), again))
     .document;
-  assert.deepEqual(again.seen.calls, ['gloss-v2']);
+  assert.deepEqual(again.seen.calls, ['gloss-v2', 'arabic-talk-confirm']);
   assert.deepEqual(again.seen.gated, []);
   const whole = (await returnedCopy(ORDER, FACTS, returned(v1), seats()))
     .document;
