@@ -2,7 +2,7 @@
 // `kinds` on every register row. Several allowed; all six when it binds
 // every service. Pure: a path or a row's tags in, a list of kinds out.
 export const SERVICES = ['website', 'logo-and-identity', 'social-content',
-  'seo-geo', 'social-campaigns', 'ugc-photo-video'];
+  'seo-geo', 'social-campaigns', 'pictures-and-video'];
 
 const ROLE = {
   'web-developer': ['website'], 'web-library': ['website'],
@@ -16,15 +16,15 @@ const ROLE = {
   'ppc-specialist': ['social-campaigns'],
   'performance-lead': ['social-campaigns'],
   zernio: ['social-campaigns'],
-  'film-editor': ['ugc-photo-video'], 'film-producer': ['ugc-photo-video'],
-  'motion-design': ['ugc-photo-video'], 'sound-design':
-    ['ugc-photo-video'], blender: ['ugc-photo-video'],
-  compositing: ['ugc-photo-video'], 'colour-grading': ['ugc-photo-video'],
-  'video-editing': ['ugc-photo-video'], 'video-production':
-    ['ugc-photo-video'],
-  elevenlabs: ['ugc-photo-video'], 'generation-specialist':
-    ['social-content', 'ugc-photo-video'],
-  'media-generation': ['social-content', 'ugc-photo-video'],
+  'film-editor': ['pictures-and-video'], 'film-producer': ['pictures-and-video'],
+  'motion-design': ['pictures-and-video'], 'sound-design':
+    ['pictures-and-video'], blender: ['pictures-and-video'],
+  compositing: ['pictures-and-video'], 'colour-grading': ['pictures-and-video'],
+  'video-editing': ['pictures-and-video'], 'video-production':
+    ['pictures-and-video'],
+  elevenlabs: ['pictures-and-video'], 'generation-specialist':
+    ['social-content', 'pictures-and-video'],
+  'media-generation': ['social-content', 'pictures-and-video'],
   copywriter: ['website', 'social-content', 'seo-geo'],
 };
 
@@ -45,7 +45,7 @@ export function kindsOfTags(tags) {
   for (const t of tags) {
     if (t === 'page') add('website');
     if (t === 'picture' || t === '3D') {
-      add('social-content', 'social-campaigns', 'ugc-photo-video');
+      add('social-content', 'social-campaigns', 'pictures-and-video');
     }
     if (t === 'logo' || t === 'card') add('logo-and-identity');
     if (t === 'seo') add('seo-geo');

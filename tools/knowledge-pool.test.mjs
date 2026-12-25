@@ -70,7 +70,7 @@ test("every service has the six segments, each with an entry", () => {
       assert.ok(map.services[s].segments[g].when, `${s}/${g}`);
     }
   }
-  assert.ok(map.services["ugc-photo-video"].held);
+  assert.ok(map.services["pictures-and-video"].held);
 });
 
 test("planted: a knowledge file outside the map fails the check", () => {

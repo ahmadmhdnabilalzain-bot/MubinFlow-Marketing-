@@ -46,13 +46,15 @@
   "4d": "lead",
   "4e": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4f": "lead",
   "4h": "lead",
   "4i": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4j": [
    "social-content"
@@ -60,7 +62,8 @@
   "4k": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4l": "lead",
   "4m": "lead",
@@ -87,7 +90,8 @@
   "4ae": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4af": "lead",
   "4ag": "lead",
@@ -99,27 +103,32 @@
   "4an": "lead",
   "4ao": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4ap": "lead",
   "4aq": "lead",
   "4ar": "lead",
   "4as": [
-   "social-content"
+   "social-content",
+   "pictures-and-video"
   ],
   "4at": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4au": [
-   "social-content"
+   "social-content",
+   "pictures-and-video"
   ],
   "4aw": "all",
   "4ax": [
    "logo-and-identity",
    "social-content",
    "seo-geo",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4ay": "lead",
   "4az": [
@@ -170,10 +179,12 @@
   "4cq": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4cr": [
-   "social-content"
+   "social-content",
+   "pictures-and-video"
   ],
   "4cs": "lead",
   "4ct": "lead",
@@ -186,23 +197,27 @@
   "4da": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4db": [
    "website",
    "logo-and-identity",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4dc": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4dd": "lead",
   "4de": "lead",
   "4df": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4dg": "lead",
   "4dh": "lead",
@@ -210,7 +225,8 @@
   "4dk": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4dl": "lead",
   "4dm": "lead",
@@ -261,7 +277,8 @@
   "4ex": "lead",
   "4ey": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4ez": "lead",
   "4fa": "lead",
@@ -316,7 +333,8 @@
   "4gu": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4gv": [
    "website"
@@ -325,10 +343,12 @@
    "website",
    "logo-and-identity",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4gx": [
-   "social-content"
+   "social-content",
+   "pictures-and-video"
   ],
   "4gy": "lead",
   "4gz": "lead",
@@ -347,7 +367,8 @@
   "4hj": "lead",
   "4hl": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4hm": "lead",
   "4hn": [
@@ -613,7 +634,8 @@
    "website",
    "logo-and-identity",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4nt": "all",
   "4nu": "all",
@@ -642,12 +664,14 @@
   "4or": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4os": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4ot": "lead",
   "4ou": "lead",
@@ -657,26 +681,31 @@
   "4oy": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4oz": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4pa": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4pb": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4pc": [
    "website",
    "logo-and-identity",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4pd": "lead",
   "4pe": "lead",
@@ -687,7 +716,8 @@
   "4pj": "all",
   "4pk": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4pl": "lead",
   "4pm": "lead",
@@ -775,7 +805,8 @@
   ],
   "4ry": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4rz": "all",
   "4sa": "lead",
@@ -785,7 +816,8 @@
    "website",
    "logo-and-identity",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4sf": "all",
   "4sg": "lead",
@@ -916,7 +948,8 @@
   "4vz": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4wa": "all",
   "4wb": [
@@ -929,20 +962,24 @@
   "4wf": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4wg": "lead",
   "4wh": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4wi": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4wj": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4wk": "all",
   "4wl": [
@@ -990,7 +1027,8 @@
   "4xm": [
    "website",
    "logo-and-identity",
-   "seo-geo"
+   "seo-geo",
+   "pictures-and-video"
   ],
   "4xn": [
    "website"
@@ -1056,7 +1094,8 @@
   "4yz": "lead",
   "4zb": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4zd": "all",
   "4ze": "all",
@@ -1066,23 +1105,27 @@
   "4zi": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4zj": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4zk": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4zl": "all",
   "4zm": [
    "logo-and-identity",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "4zn": "lead",
   "4zo": "all",
@@ -1106,7 +1149,8 @@
    "website",
    "logo-and-identity",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "5ae": "lead",
   "5af": [
@@ -1122,7 +1166,8 @@
    "website",
    "logo-and-identity",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "5aj": "lead",
   "5ak": "lead",
@@ -1134,40 +1179,48 @@
    "website",
    "logo-and-identity",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "5aq": "lead",
   "5ar": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "5as": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "5at": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "5au": "lead",
   "5av": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "5aw": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "5ax": [
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "5ay": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "5az": "lead",
   "5ba": [
@@ -1256,12 +1309,14 @@
   "5cm": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "5ck": [
    "website",
    "social-content",
-   "social-campaigns"
+   "social-campaigns",
+   "pictures-and-video"
   ],
   "5cb": [
    "website"
@@ -2660,7 +2715,8 @@
    {
     "services": [
      "social-content",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "A monthly plan is one order per month; decide later, once each",
@@ -2674,7 +2730,8 @@
      "logo-and-identity",
      "social-content",
      "seo-geo",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "The order carries the sector as a required field."
@@ -2692,7 +2749,8 @@
      "logo-and-identity",
      "social-content",
      "seo-geo",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "Each such step (operator, owner, lead, managing director) goes to an",
@@ -2706,7 +2764,8 @@
      "logo-and-identity",
      "social-content",
      "seo-geo",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "Each service's real cost per order (every paid API call) is",
@@ -2720,7 +2779,8 @@
      "logo-and-identity",
      "social-content",
      "seo-geo",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "Every seat (intake, strategy, writing, pictures, design, build,",
@@ -2733,7 +2793,8 @@
      "logo-and-identity",
      "social-content",
      "seo-geo",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "with the same signed brief and amendments."
@@ -2771,7 +2832,8 @@
      "logo-and-identity",
      "social-content",
      "seo-geo",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "The creative director's review (Opus seat) holds every piece to that."
@@ -2850,7 +2912,8 @@
     "services": [
      "logo-and-identity",
      "seo-geo",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "Every agent shares the same knowledge, access and brief; only the",
@@ -2861,7 +2924,8 @@
     "services": [
      "logo-and-identity",
      "seo-geo",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "Every call on an order (council, maker, reviewer, bench, judge, flow",
@@ -2872,7 +2936,8 @@
     "services": [
      "logo-and-identity",
      "seo-geo",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "signed brief with deliverables, onboarding website study, business",
@@ -2921,6 +2986,7 @@
      "logo-and-identity",
      "seo-geo",
      "social-campaigns",
+     "pictures-and-video",
      "social-content"
     ],
     "text": [
@@ -2935,6 +3001,7 @@
      "logo-and-identity",
      "seo-geo",
      "social-campaigns",
+     "pictures-and-video",
      "social-content"
     ],
     "text": [
@@ -2960,7 +3027,8 @@
   "4vz": [
    {
     "services": [
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "The 4K export built overnight (cap-bake-exports) stays in code,",
@@ -3100,7 +3168,8 @@
    {
     "services": [
      "social-content",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "A reader in the buyer's place checks it shows the difference, before a",
@@ -3181,7 +3250,8 @@
     "services": [
      "website",
      "social-content",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "Instagram limits: 23 to 60 frames, 9:16 advised, up to 1920 wide, 25",
@@ -3192,7 +3262,8 @@
     "services": [
      "website",
      "social-content",
-     "social-campaigns"
+     "social-campaigns",
+     "pictures-and-video"
     ],
     "text": [
      "Fix a low frame rate with true in-between frames, never repeats, or",
