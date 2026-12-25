@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T07:14Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T07:30Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -14,29 +14,29 @@ proof, merge, the same proof on `main`; then four. No service is run.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 7eaf52c2: it starts the REAL model (27 calls, USD 31.94 known, told him).
 1. THE 23 AGENTS (5de, 5dh). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23`
-   790ba6dc (three reviews in), whole run going. Main 918e661a94 was green
-   in every test on GitHub: a red of ours without a missing program is
-   ours. Jobs with no agent, 670 files not read by line: org-23.md.
+   7456ecc3: tests in quarters: 1-3 done, 4 and packages run. Main 918e661a94
+   was green in every test on GitHub: a red of ours without a missing program
+   is ours. Jobs with no agent, 670 files not read by line: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   2b603736. RULE: code writes no words for an agent; missing = refused.
-   After a ruling a NO closes nothing. FIRST C 2fg5y8GQYiGh914xG7: `have`
-   = {confirmed, words} and "event" openings in the engine; then D
-   09cd1e9b (accepted), F 9b958616, N abebbf3b, J b5e81c26, K f50b0bef,
-   E. Whole typecheck and `npm run build` must pass; then FROZEN.
+   2b603736. RULE: code writes no words for an agent; missing = refused. After
+   a ruling a NO closes nothing. To join on its next push: C bde9130f (engine:
+   only a yes with words confirms), D 0ac80106, E cfd17cb3, K f50b0bef
+   accepted; F 9b958616, N 311c2bf8, J b5e81c26 have points. Whole typecheck
+   and `npm run build` must pass; then FROZEN.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` cc619a1f joins: landed 2811d401 (L, 108 of 109),
-   reds 9930d72e, ads a90c68ea, gone-packs bbb68285, B `w-services-cro`
-   (Conversion Specialist = page check of a built website ONLY), packages
-   8f81a4d4 (owns the ONE word test and list, tools/five-services.test.mjs:
-   5610 lines at 07:07Z; T clears org, docs, tools and renames the subject
-   ugc-photo-video; G packages and apps; share 3 skills, evals). No exam
+   `w-services-only-five` 92d13f07 joins: landed cadfd4ce (L, exams), reds
+   9930d72e, ads a90c68ea, gone-packs 2c21e52a, B `w-services-cro` (Conversion
+   Specialist = page check of a built website ONLY), packages 8f81a4d4 (owns
+   the ONE word test and list, tools/five-services.test.mjs: 5610 lines at
+   07:07Z, 2100 at 07:14Z; T 91673998 org, docs, tools, the subject is now
+   pictures-and-video; G packages and apps; share 3 skills, evals). No exam
    floor goes down. 2gWqNddtE8CPqP3A4U reads every kept line.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
-JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops`: trial of 790ba6dc and
-2b603736, then the frozen loops, then services; the eight names out of
-this file; done briefs deleted; PR 69 green; proof. TELL HIM: call costs;
-Arabic held; do we make ad pictures (HIS DECISION); main's older faults:
-picture-machine image, social calendar, no start of the website's qa.
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 19988f8d: trial, names 0, then the
+frozen loops, then services; the eight names out of this file; done briefs
+deleted; PR 69 green; proof. TELL HIM: call costs; Arabic held; do we make ad
+pictures (HIS DECISION); main's older faults: picture-machine image, social
+calendar, no start of the website's qa.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
