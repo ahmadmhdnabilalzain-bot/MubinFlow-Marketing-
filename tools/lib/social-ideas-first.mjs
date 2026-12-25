@@ -14,7 +14,7 @@ import { missingPositioning, positioningFaults }
 import { refusedFaults } from './social-refused.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { settle, unsettled } from './talks.mjs';
-import { bossTalk } from './talk-seat.mjs';
+import { askerCheck, bossTalk } from './talk-seat.mjs';
 
 const OFFER = 'Do not write any piece yet. Offer at least four truly '
   + 'different ideas for it: different in what is seen and how it is told, '
@@ -137,7 +137,7 @@ async function closed(talks, id, save) {
 // the buyer's seat (the creative director) and the writer talk until the
 // buyer takes one; after three rounds the manager above both rules
 async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
-  let { ideas: offered, a = null, left } = work;
+  let { ideas: offered, a = null, left, no } = work;
   const renew = async (ruled) => {
     let next = await more(`\n${ruled}The buyer took none of these (${a?.why
       ?? 'no reason given'}): ${offered.map((x) => x.line).join(' | ')}. `
@@ -147,17 +147,23 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     if (ruled) next = next.filter((x) => !refused.has(x.line));
     if (next.length) offered = next;
   };
-  // new ideas carry a ruling out only when the buyer takes one of them
-  const ruledOn = async (order) => {
+  // new ideas carry a ruling out only when the buyer, who asked, takes one
+  // of them and says so; a no is final: nothing more is bought
+  const ruledOn = async (order, t) => {
+    if (no) return;
     const was = offered;
     let taken = false;
     try {
       await renew(`The ruling, obey it: ${order}\n`);
       if (offered === was) return;
       const said = await pick(offered);
-      taken = pickOf(said, offered.length) > 0;
-      if (taken) [a, left] = [said, undefined];
-      else left = `the buyer took none of the new ideas: ${said.why}`;
+      const n = pickOf(said, offered.length);
+      taken = n > 0 && await askerCheck(t, (task) => say('creative-director',
+        'confirm', task), { idea: offered[n - 1] });
+      no = !taken;
+      left = taken ? undefined : n > 0 ? t.turns.at(-1).text
+        : `the buyer took none of the new ideas: ${said.why}`;
+      if (taken) a = said;
     } finally {
       if (!taken) offered = was;
     }
@@ -167,7 +173,7 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     opener: 'creative-director', answerer: 'copywriter',
     event: 'answerer', about: 'Ideas were handed to the buyer.',
     answer: JSON.stringify(work.first), save,
-    work: () => ({ ...work, ideas: offered, a, ...(left ? { left } : {}) }),
+    work: () => ({ ...work, ideas: offered, a, ...(left ? { left, no } : {}) }),
     read: async () => {
       a = await pick(offered);
       const n = pickOf(a, offered.length);
