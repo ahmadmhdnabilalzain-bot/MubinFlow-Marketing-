@@ -56,7 +56,8 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
   const signs = to === OPENER;
   const judged = signs ? async () => verdictOf(await say(SIGNER, `${CONCEPT}\n${
     verdict.words}`)) : async () => verdict;
-  await settle(talks, { id: open?.id ?? `${kind}/${to}/${entry.record}`,
+  await settle(talks, {
+    id: open?.id ?? `${kind}/${to}/${entry.record}`,
     channel: CHANNEL, opener: signs ? SIGNER : OPENER, answerer: to,
     event: 'opener',
     // a talk taken up keeps its question; only a new matter states one
