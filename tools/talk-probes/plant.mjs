@@ -41,7 +41,8 @@ function turned(out, files) {
     seen.files.add(f.file);
     seen.at.add(f.at);
   });
-  return inShape(out, { ...said, [flag]: unhad() > 0, words: MARK });
+  return inShape(out, { ...said, [flag]: mode().startsWith('unhad'),
+    words: MARK });
 }
 
 /** `mine` as the reply `out` was shaped. */
@@ -89,6 +90,14 @@ function counted() {
   process.exit(0);
 }
 
+/** A yes or no to "have you this ruling", however the seat shapes it and
+ * whichever code asked. */
+function asksHave(v, given, asked) {
+  const said = json(textOf(v)) ?? (typeof v === 'object' ? v : null);
+  return typeof said?.confirmed === 'boolean'
+    && (asked || /confirmed|"have"/.test(given));
+}
+
 /** `fn` under the plant; itself where nothing is planted. Under `same`
  * each seat gives its own last work from before the ruling again, never a
  * ruling and never another seat's words. */
@@ -103,9 +112,10 @@ export function plant(fn) {
     const asked = having();
     const { exact, loose } = keys(a);
     const out = (v) => {
-      const have = asked
-        && typeof json(textOf(v))?.confirmed === 'boolean';
+      const have = unhad() ? asksHave(v, given, asked)
+        : asked && typeof json(textOf(v))?.confirmed === 'boolean';
       if (have && unhad()) return refusing(v, loose);
+      // unhad0: the same standing ruling, confirmed by both
       const made = turned(v, files);
       if (made !== v || have) return made;
       if (!after) {
