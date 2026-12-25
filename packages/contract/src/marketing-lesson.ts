@@ -5,6 +5,7 @@
 // agent only as marked data.
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
+import { marketingWhole } from "./marketing-fields";
 import { MarketingId } from "./marketing-id";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
 import { MarketingClientId } from "./marketing-product-ids";
@@ -16,9 +17,8 @@ export const MARKETING_LESSON_TRIGGERS = ["return", "client-amend",
  * more that only a lesson may name. */
 export const MARKETING_LESSON_GROUNDS = ["fact", "rule", "figure",
   "harm", "delivery", "brief", "taste"] as const;
-/** The longest rule, and the longest quotation a rule may hold: a
- * quotation of 25 characters or more is refused. */
-export const MARKETING_LESSON_RULE_CHARS = 300;
+/** The longest quotation a rule may hold: a quotation of 25 characters
+ * or more is refused. */
 export const MARKETING_LESSON_QUOTE_CHARS = 24;
 /** Days an approved lesson may go unshown before it is due a review. */
 export const MARKETING_LESSON_REVIEW_DAYS = 180;
@@ -49,8 +49,7 @@ export function marketingLongestQuote(s: string): number {
 
 /** An instruction: "Do ..." or "Do not ...", at most 300 characters,
  * and no long quotation of anyone's words. */
-export const MarketingLessonRule = text(1,
-  MARKETING_LESSON_RULE_CHARS).regex(/^Do(?: not)? \S/,
+export const MarketingLessonRule = marketingWhole().regex(/^Do(?: not)? \S/,
   "a rule starts \"Do ...\" or \"Do not ...\"").refine((r) =>
   marketingLongestQuote(r) <= MARKETING_LESSON_QUOTE_CHARS,
 { message: "a rule quotes 25 characters or more: client words are "

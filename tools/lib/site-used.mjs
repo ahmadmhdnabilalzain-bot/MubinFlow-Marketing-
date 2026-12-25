@@ -10,7 +10,7 @@ import { writeAtomic } from './atomic-write.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
 import { against, AGREED, UNREAD } from './talk-ruling.mjs';
-import { LATER, settle, TALK_CHARS } from './talks.mjs';
+import { LATER, settle } from './talks.mjs';
 
 // the host's refusal names them; the real-host test ties the two
 // (tools/site-used-wrong.test.mjs)
@@ -18,12 +18,7 @@ const ASK = /own sentence for (.+?): what you took/;
 const ASKINGS = 3;
 const CLIENT_GIVEN = new Set(['client-brief']);
 
-export const shown = (body) => {
-  const text = JSON.stringify(body);
-  return text.length <= TALK_CHARS ? text
-    : `${text.slice(0, TALK_CHARS)}\n[cut here: ${text.length} `
-      + `characters, the first ${TALK_CHARS} shown]`;
-};
+export const shown = (body) => JSON.stringify(body);
 
 async function sourceOf(w, at) {
   const [artifact, version] = at.split('@');

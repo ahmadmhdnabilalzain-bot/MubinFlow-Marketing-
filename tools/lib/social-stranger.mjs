@@ -12,7 +12,7 @@ import { loopConfig, loopModels } from './gen-loop-config.mjs';
 const TASK = 'You are scrolling your feed between two meetings. You have '
   + 'never heard of this company. You see only the first picture of a '
   + 'post, for one second, with no caption. Answer one JSON object: '
-  + '{"sees": "what you see, in one sentence", "about": "what you think '
+  + '{"sees": "what you see, in full", "about": "what you think '
   + 'it is about and who it is for", "puzzling": ["each thing in the '
   + 'picture whose presence you cannot explain, or that seems to stand '
   + 'for something you have to work out"], "stops": true or false, '

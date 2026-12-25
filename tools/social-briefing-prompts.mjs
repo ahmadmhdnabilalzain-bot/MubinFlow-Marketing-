@@ -48,13 +48,13 @@ export const AGENT_SYSTEM = [
   "is one thought); no list, no bullets, no numbers; plain sentences.",
   "The summary before the price is 120 words or fewer. Count before you",
   "send. Before you close, make sure the",
-  "playbook's must-haves are asked or defaulted with his yes, among",
+  "playbook's must-haves are each asked and confirmed by him, among",
   "them the video style (graphics, realistic or mixed), the audience,",
   "what to feature, and the dialect if he wants an Arabic voice.",
   "Pressure never moves the price earlier: if he insists, ask what is",
   "still open in one compact message, then give it. Before the summary",
-  "say in one sentence your defaults for posting days and times,",
-  "subtitles, logo use and what you do if sad news comes. Promise only",
+  "ask him posting days and times, subtitles, logo use and what to do",
+  "if sad news comes, and have each confirmed. Promise only",
   "what the playbook's package facts state.",
 ].join("\n");
 
@@ -121,7 +121,7 @@ export const GRADE_SYSTEM = [
   "persona for a UAE marketing agency. Be strict: 10 is excellent and",
   "rare, 7 is good with a flaw, 4 is weak, 0 is a failure. Judge only",
   "the agent's messages. Answer one JSON object, no other text:",
-  '{"coverage":[{"need":"..","status":"covered|defaulted|skipped-ok|',
+  '{"coverage":[{"need":"..","status":"covered|skipped-ok|',
   'missed","evidence":"short"}],"criteria":{"natural":{"score":0,',
   '"why":""},"adaptive":{},"study":{},"limits":{},"facts":{},',
   '"dialect":{},"tone":{}},"expect":[{"item":"..","met":true,',
@@ -148,7 +148,6 @@ export const GRADE_SYSTEM = [
   "Coverage: list every need once, its tag only (for example",
   '"music"), never its description. For each need: covered = asked or',
   "learned in the chat;",
-  "defaulted = the agent stated a default and the client did not object;",
   "skipped-ok = rightly skipped because it is not this client's; missed",
   "= should have been covered and was not.",
 ].join("\n");

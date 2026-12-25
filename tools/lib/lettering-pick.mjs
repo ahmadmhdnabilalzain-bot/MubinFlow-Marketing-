@@ -17,7 +17,7 @@ const taskOf = (name, about, offered, notes, symbol) => `The name `
     + 'two are judged as one drawing: pick the change that belongs with '
     + 'it.\n' : '')
   + 'Code can make exactly one of these changes. Pick the one that belongs '
-  + 'to this name and business, and say why in one sentence.\n'
+  + 'to this name and business, and say why in full.\n'
   + `${offered.map((o) => `${o.id}: ${o.what}`).join('\n')}\n`
   + 'Reply with JSON only: {"choice":"<id>","why":"..."}'
   + (notes.length ? `\nRefused so far:\n${notes.join('\n')}` : '');

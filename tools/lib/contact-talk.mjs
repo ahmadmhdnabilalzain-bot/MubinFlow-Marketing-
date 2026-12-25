@@ -86,7 +86,7 @@ export async function closeFindings({ file, say }, stamp, pages) {
       read: async (t) => verdictOf(await say(SPECIALIST, 'contact-confirm',
         'You named these faults. Read the mended pages and say whether '
         + `each is put right. ${DATA} Answer one JSON object only: `
-        + '{"settled":true|false,"words":"one line: what you accept, or '
+        + '{"settled":true|false,"words":"in full: what you accept, or '
         + `what is still open"}.\n\n${turnsOf(t)}\n\n${
           JSON.stringify(pages)}`)),
       // a ruling against stops the work: the fault stays open

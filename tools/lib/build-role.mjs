@@ -121,7 +121,7 @@ function neverSection(id, never, org, packs) {
   if (none.length > 0) {
     lines.push('', '### The product never does these', '',
       ...wrap('Whoever asks, do not prepare them and do not ask for a'
-        + ' release. Decline in one sentence with the reason and offer'
+        + ' release. Decline with the reason in full and offer'
         + ' the nearest workable alternative in the same reply;'
         + ' `escalate` to your manager with reason `outside-policy`'
         + ' only if the requester insists; the manager passes it to'
@@ -267,9 +267,10 @@ const OWNER_RULES = [
     + ' agency rule forbids: one reason, the nearest alternative. [4gi, 4qp,'
     + ' 4qz]',
   'The trade licence is for the invoice only, never a reason to decline (4gh);'
-    + ' the company stamp needs it (4hw). Intake is a conversation: the agent'
-    + ' decides what to ask, in set stages, no scripted list (4lq, 4rq, 4pj).',
-  'Comment and DM replies belong to the ads management service, never the'
+    + ' the company stamp needs it (4hw). Intake is a conversation: every'
+    + ' line of the service\'s list is a must, closed whole before payment;'
+    + ' how and in what order a line is asked is the agent\'s (5dv, 5dq).',
+  'Comment and DM replies belong to the Paid ads management service, not the'
     + ' content service; complaints, refunds, health, legal, unconfirmed'
     + ' offers and anger go to the client and account manager. [4uo, 4hq]',
   'Decide copy and design by best practice and log why; ask no owner. [4hw,'
@@ -282,7 +283,7 @@ const OWNER_RULES = [
     + ' plans (4nr). A website pick locks nothing:'
     + ' re-pick that day (4yc).',
   'Social: content (12 or 24 a month, each with a story,'
-    + ' via connected accounts) and ads management (no organic '
+    + ' via connected accounts) and Paid ads management (no organic '
     + 'posts). [4uk, 4ul, 4un, 4uo]',
 
   'No TikTok data purchase, Meta set-up step or reminder about either;'

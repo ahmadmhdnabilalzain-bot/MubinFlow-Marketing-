@@ -17,8 +17,8 @@ const REVIEW = 'Reply with JSON only: {"verdict":"approve"|"return"|'
   + 'is never empty: say why in your own words, on an approve too.';
 const CONSULT = 'Reply with JSON only: {"stance":"approve"|"return",'
   + '"reasons":["..."]}. "reasons" is never empty: your own words.';
-const SAY = 'Reply with JSON only: {"words":"<one or two plain '
-  + 'sentences>"}.';
+const SAY = 'Reply with JSON only: {"words":"<in full: what, where, what it '
+  + 'must become>"}.';
 const CONFIRM = 'Reply with JSON only: {"settled":true|false,"words":'
   + '"<what you now do, or what is still open>"}.';
 

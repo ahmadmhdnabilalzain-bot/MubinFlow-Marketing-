@@ -52,7 +52,7 @@
       "placements": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema18"}
+        "items": {"$ref": "#/$defs/__schema19"}
       },
       "releasePlanned": {"$ref": "#/$defs/__schema2"},
       "verdict": {"type": "string", "enum": ["clear", "hold", "stop"]},
@@ -62,7 +62,7 @@
           "hops": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema19"}
+            "items": {"$ref": "#/$defs/__schema20"}
           }
         },
         "required": ["hops"],
@@ -74,9 +74,9 @@
           "assets": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema20"}
+            "items": {"$ref": "#/$defs/__schema21"}
           },
-          "pieceClass": {"$ref": "#/$defs/__schema21"}
+          "pieceClass": {"$ref": "#/$defs/__schema22"}
         },
         "required": ["assets", "pieceClass"],
         "additionalProperties": false
@@ -87,7 +87,7 @@
           "cases": {
             "minItems": 5,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema22"}
+            "items": {"$ref": "#/$defs/__schema23"}
           }
         },
         "required": ["cases"],
@@ -99,7 +99,7 @@
           "rows": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema23"}
+            "items": {"$ref": "#/$defs/__schema24"}
           }
         },
         "required": ["rows"],
@@ -119,7 +119,7 @@
               "ratios": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema24"}
+                "items": {"$ref": "#/$defs/__schema25"}
               }
             },
             "required": ["wording", "ratios"],
@@ -146,7 +146,7 @@
           "crop": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema25"}
+            "items": {"$ref": "#/$defs/__schema26"}
           },
           "reEncode": {
             "type": "object",
@@ -179,7 +179,7 @@
           "pages": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema26"}
+            "items": {"$ref": "#/$defs/__schema27"}
           },
           "versionHistory": {
             "type": "string",
@@ -274,7 +274,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 100000,
-                  "aim": 500
+                  "description": "in full: what, where, what it must become"
                 },
                 "points": {
                   "type": "array",
@@ -463,7 +463,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 100000,
-                  "aim": 160
+                  "description": "in full: what, where, what it must become"
                 },
                 "kind": {"$ref": "#/$defs/__schema7"},
                 "ground": {"$ref": "#/$defs/__schema9"},
@@ -507,14 +507,13 @@
             "items": {"$ref": "#/$defs/__schema14"}
           },
           "provisional": {
-            "minItems": 1,
-            "type": "array",
-            "items": {"$ref": "#/$defs/__schema15"}
+            "description": "our open values; client facts are asked",
+            "$ref": "#/$defs/__schema15"
           },
           "conditions": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema16"}
+            "items": {"$ref": "#/$defs/__schema17"}
           },
           "changed": {"type": "array", "items": {"$ref": "#/$defs/__schema11"}}
         },
@@ -653,13 +652,13 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
-        "aim": 300
+        "description": "in full: what, where, what it must become"
       },
       "__schema6": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
-        "aim": 160
+        "description": "in full: what, where, what it must become"
       },
       "__schema7": {"type": "string", "enum": ["blocking", "note"]},
       "__schema8": {"$ref": "#/$defs/__schema9"},
@@ -710,6 +709,11 @@
         "additionalProperties": false
       },
       "__schema15": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema16"}
+      },
+      "__schema16": {
         "type": "object",
         "properties": {
           "field": {
@@ -722,19 +726,20 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 100000,
-            "aim": 300
-          }
+            "description": "in full: what, where, what it must become"
+          },
+          "owner": {"$ref": "#/$defs/__schema3"}
         },
-        "required": ["field", "basis"],
+        "required": ["field", "basis", "owner"],
         "additionalProperties": false
       },
-      "__schema16": {
+      "__schema17": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
         "aim": 300
       },
-      "__schema18": {
+      "__schema19": {
         "type": "object",
         "properties": {
           "platformAndPlacement": {
@@ -751,7 +756,7 @@
         "required": ["platformAndPlacement", "mode"],
         "additionalProperties": false
       },
-      "__schema19": {
+      "__schema20": {
         "type": "object",
         "properties": {
           "hop": {
@@ -799,7 +804,7 @@
         ],
         "additionalProperties": false
       },
-      "__schema20": {
+      "__schema21": {
         "type": "object",
         "properties": {
           "asset": {
@@ -808,7 +813,7 @@
             "maxLength": 100000,
             "aim": 120
           },
-          "class": {"$ref": "#/$defs/__schema21"},
+          "class": {"$ref": "#/$defs/__schema22"},
           "evidence": {
             "type": "string",
             "minLength": 1,
@@ -819,11 +824,11 @@
         "required": ["asset", "class", "evidence"],
         "additionalProperties": false
       },
-      "__schema21": {
+      "__schema22": {
         "type": "string",
         "enum": ["generated", "edited", "minor", "none"]
       },
-      "__schema22": {
+      "__schema23": {
         "type": "object",
         "properties": {
           "case": {
@@ -847,7 +852,7 @@
         "required": ["case", "answer", "record"],
         "additionalProperties": false
       },
-      "__schema23": {
+      "__schema24": {
         "type": "object",
         "properties": {
           "platformAndPlacement": {
@@ -880,7 +885,7 @@
         ],
         "additionalProperties": false
       },
-      "__schema24": {
+      "__schema25": {
         "type": "object",
         "properties": {
           "ratio": {
@@ -917,7 +922,7 @@
         "required": ["ratio", "position", "size", "duration", "contrast"],
         "additionalProperties": false
       },
-      "__schema25": {
+      "__schema26": {
         "type": "object",
         "properties": {
           "ratio": {
@@ -931,7 +936,7 @@
         "required": ["ratio", "result"],
         "additionalProperties": false
       },
-      "__schema26": {
+      "__schema27": {
         "type": "object",
         "properties": {
           "page": {

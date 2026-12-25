@@ -20,7 +20,8 @@ const assumed = (v: unknown) => ({ assumed: v,
   source: "skills/media-planner/benchmarks.md", date: "2027-01-20" });
 const unknown = { notKnown: "the client's last year of sales",
   askedOf: "the owner" };
-const prov = [{ field: "budget", basis: "assumed until the owner confirms" }];
+const prov = [{ field: "budget", basis: "assumed until the owner confirms",
+  owner: "performance-lead" }];
 
 const budget = loadFixture("budget-allocation");
 const strategy = loadFixture("marketing-strategy");

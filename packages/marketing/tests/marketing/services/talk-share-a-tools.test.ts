@@ -95,7 +95,7 @@ const HAND_IN: Record<string, () => Promise<[Ans, M2aRig]>> = {
       meeting: h.id, text: "Gold and dates." }), h.r];
   },
   meeting_close: async () => {
-    const h = await meeting("creative-director", "meeting-close", 6);
+    const h = await meeting("creative-director", "meeting-close", 7);
     return [await h.call("meeting_close", { client: CLIENT, used,
       meeting: h.id, decisions: ["Go with it"], actions: [] }), h.r];
   },

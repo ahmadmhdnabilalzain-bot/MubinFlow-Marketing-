@@ -1,27 +1,26 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
-  MarketingOwner, MarketingRef, marketingProse, marketingSection,
+  MarketingOwner, MarketingRef, marketingSection, marketingWhole,
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingAgentId } from "./marketing-org";
 import {
-  MarketingMeetingKind, MARKETING_MEETING_IDEA_CHARS,
-  MARKETING_MEETING_TEXT_CHARS,
+  MarketingMeetingKind,
 } from "./marketing-meeting";
 import { boundedText } from "./marketing-bounds";
 
 const Said = z.strictObject({
-  round: z.union([z.literal(1), z.literal(2)]),
+  round: z.number().int().min(1),
   by: MarketingAgentId,
-  text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)),
+  text: marketingWhole(),
+  ideas: z.array(marketingWhole()),
 });
 
 const Action = z.strictObject({
   owner: MarketingOwner,
-  what: text(1, 300),
+  what: marketingWhole(),
   due: IsoDate,
   ref: MarketingRef.optional(),
   /** The id of the task the host made for the action. */
@@ -30,7 +29,7 @@ const Action = z.strictObject({
 
 const Dissent = z.strictObject({
   attendee: MarketingAgentId,
-  why: text(1, 300),
+  why: marketingWhole(),
 });
 
 /** The body of the notes of an internal meeting, one key per section. */
@@ -39,12 +38,12 @@ export const MarketingMeetingNotesBody = z.strictObject({
     id: boundedText(1, 40, "id"),
     kind: MarketingMeetingKind,
     chair: MarketingAgentId,
-    attendees: z.array(MarketingAgentId).min(2),
-    agenda: marketingProse(600),
-    rounds: z.union([z.literal(1), z.literal(2)]),
+    attendees: z.array(MarketingAgentId).min(1),
+    agenda: marketingWhole(),
+    rounds: z.number().int().min(1),
   }),
   contributions: marketingTable(Said),
-  decisions: z.array(text(1, 300)),
+  decisions: z.array(marketingWhole()),
   actions: marketingTable(Action),
   dissent: marketingTable(Dissent),
 }).superRefine((b, ctx) => {

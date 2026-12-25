@@ -110,7 +110,7 @@ test("checkChat reports ok only with no fault", () => {
 test("the score weighs coverage, criteria and expectations", () => {
   const s = { needs: ["music", "voice"], expect: ["a", "b"] };
   const g = { coverage: [{ need: "music", status: "covered" }, { need:
-    "voice", status: "defaulted" }], criteria: { natural: { score: 10 },
+    "voice", status: "skipped-ok" }], criteria: { natural: { score: 10 },
     tone: { score: 10 } }, expect: [{ met: true }, { met: true }] };
   assert.equal(scoreOf(s, g).score, 100);
   g.coverage[1].status = "missed";

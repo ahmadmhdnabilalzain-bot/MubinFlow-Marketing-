@@ -14,13 +14,13 @@ import { marketingSetTask } from "./orchestrator-tasks";
 import type { MarketingWalkEnv } from "./orchestrator-walk";
 import { MARKETING_PARALLEL_DEFAULT, marketingParallelOf }
   from "./orchestrator-batch";
-import { closeTask, makeTasks, roundIn, roundTask } from "./meeting-state";
+import { closeTask, makeTasks, roundIn } from "./meeting-state";
 import { marketingTalksTakeUp } from "./talks-take-up";
 
 type Turn = "went" | "none" | "bound";
 
-/** Opens what a meeting is waiting to open: round 2 when round 1 is
- * in, the chair's close when the last round is in. Idempotent. */
+/** Opens what a meeting is waiting to open: the chair's close when the
+ * open round is in (the chair opens any next one). Idempotent. */
 async function open(e: MarketingWalkEnv, m: MarketingMeeting,
   now: string): Promise<void> {
   const retries = e.options.retries ?? 1;
@@ -28,13 +28,9 @@ async function open(e: MarketingWalkEnv, m: MarketingMeeting,
     const fresh = await tx.get(m.client, "meeting", m.id);
     if (!fresh.ok || fresh.record.state !== "open") return { ok: true };
     const r = fresh.record;
-    const made = async (round: 1 | 2) => roundIn(tx, r, round, retries);
-    const tasks: MarketingTask[] = [];
-    if (r.rounds === 2 && await made(1)) {
-      tasks.push(...r.attendees.map((a) => roundTask(r, 2, a, now)));
+    if (await roundIn(tx, r, r.rounds, retries)) {
+      await makeTasks(tx, [closeTask(r, now)]);
     }
-    if (await made(r.rounds)) tasks.push(closeTask(r, now));
-    await makeTasks(tx, tasks);
     return { ok: true };
   });
 }

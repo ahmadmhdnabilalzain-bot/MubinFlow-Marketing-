@@ -1,6 +1,7 @@
-// `meeting_close`: the chair closes the meeting once the last round is
-// in. Each attendee then confirms the decisions; only then does the
-// record close, with its notes and the actions (talks-c.ts).
+// `meeting_close`: once the open round is in, the chair closes the
+// meeting or opens another round. Each attendee then confirms the
+// decisions; only then does the record close, with its notes and the
+// actions (talks-c.ts).
 import type {
   MarketingMeeting, MarketingMeetingCloseInput,
 } from "@payroll/contract";
@@ -8,7 +9,8 @@ import { MarketingAgentId } from "@payroll/contract";
 import {
   marketingGulfDate, marketingRefuse,
 } from "../ports";
-import { roundIn } from "./meeting-state";
+import { makeTasks, roundIn, roundTask } from "./meeting-state";
+import type { MarketingStoreOps } from "./meeting-types";
 import { marketingMeetingClosedOutput, marketingMeetingPropose }
   from "./talks-c";
 import { refusal } from "./toolhost-refusal";
@@ -18,8 +20,11 @@ import { marketingFiling,
 
 /** Words of a refusal for what the close says, or null if it is well
  * made: an owner is an agent, a date is not past. */
-function badClose(m: MarketingMeeting, i: MarketingMeetingCloseInput,
-  today: string): string | null {
+function badClose(i: MarketingMeetingCloseInput, today: string):
+  string | null {
+  if (i.again !== undefined && i.decisions.length + i.actions.length > 0) {
+    return "give `again` or the decisions and actions, not both";
+  }
   for (const a of i.actions) {
     if (!MarketingAgentId.safeParse(a.owner).success) {
       return "an action's owner is an agent; a matter for a person is "
@@ -32,7 +37,19 @@ function badClose(m: MarketingMeeting, i: MarketingMeetingCloseInput,
 
 const marketingClosedOk = () => ({ ok: true as const });
 
-/** `meeting_close`: only the chair, only once the last round is in. */
+/** Opens the next round: the chair's words say what is still open. */
+async function nextRound(tx: MarketingStoreOps, m: MarketingMeeting,
+  version: number, open: string, now: string) {
+  const next = { ...m, rounds: m.rounds + 1,
+    again: [...m.again ?? [], open] };
+  const w = await tx.replace(m.client, "meeting", next, version);
+  if (!w.ok) return marketingRefuse("store-failed", w.message);
+  const bad = await makeTasks(tx, next.attendees.map((a) =>
+    roundTask(next, next.rounds, a, now)));
+  return bad === null ? null : marketingRefuse("store-failed", bad);
+}
+
+/** `meeting_close`: only the chair, only once the open round is in. */
 export async function marketingToolMeetingClose(env: MarketingToolEnv,
   i: MarketingMeetingCloseInput): Promise<MarketingToolAnswer> {
   const { run, ports } = env;
@@ -53,10 +70,14 @@ export async function marketingToolMeetingClose(env: MarketingToolEnv,
         + "or waits for its attendees to confirm");
     }
     if (!await roundIn(tx, m, m.rounds)) {
-      return marketingRefuse("not-ready", "the last round is not in");
+      return marketingRefuse("not-ready", "the open round is not in");
     }
-    const bad = badClose(m, i, marketingGulfDate(now.instant));
+    const bad = badClose(i, marketingGulfDate(now.instant));
     if (bad !== null) return marketingRefuse("bad-input", bad);
+    if (i.again !== undefined) {
+      return await nextRound(tx, m, got.version, i.again, now.instant)
+        ?? marketingClosedOk();
+    }
     return await marketingMeetingPropose(tx, m, got.version,
       { at: now.instant, decisions: i.decisions, actions: i.actions })
       ?? marketingClosedOk();
