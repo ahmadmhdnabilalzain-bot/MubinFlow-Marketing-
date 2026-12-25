@@ -1,5 +1,7 @@
 {
  "reasons": {
+  "part":
+   "a part of a website",
   "guard":
    "a test that proves a removed thing is refused or absent",
   "clientown":
@@ -44,23 +46,27 @@
    "a web page: the one a card code opens, or a source page"
  },
  "files": {
-  "apps/web/src/app/client/logo/[order]/parts.tsx": [
-   ["clientown",
-    "const RETIRED = /^(profile|forms)\\/|(^|\\",
-    "/)signage\\//;"]
-  ],
   "apps/web/src/lib/new-work.ts": [
-   ["clientown",
-    "+ \"|menu|flyer|brochure|leaflet|poster|b",
-    "anner|ad|advert|campaign\""],
-   ["clientown",
-    "+ \"|signage|packaging|business card)s?\\\\",
-    "b(?! colou?r)\", \"i\");"]
+   ["refused",
+    "const EN_UNSOLD = en(\"app|menu|flyer|bro",
+    "chure|leaflet|poster|banner\""],
+   ["refused",
+    "+ \"|signage|sign ?board|packaging\");"]
   ],
-  "apps/web/tests/logo-removed.test.tsx": [
-   ["guard",
-    "const gone = [\"logo/signage/sidra-fascia",
-    ".pdf\", \"profile/profile-en.pdf\","]
+  "apps/web/tests/new-work.test.ts": [
+   ["refused",
+    "it.each([\"a flyer please\", \"Can you also",
+    " design a menu?\","],
+   ["refused",
+    "\"Please make us a brochure too\", \"We als",
+    "o need an app\","],
+   ["refused",
+    "\"Shop sign, boxes and the delivery van\",",
+    " \"We hand out flyers\","]
+  ],
+  "apps/web/tests/open-question-answer.test.ts": [
+   ["refused",
+    "expect(await answer(\"a flyer please\"))"]
   ],
   "evals/account-manager/rubric.md": [
    ["refused",
@@ -486,11 +492,11 @@
     "orm.md)"]
   ],
   "packages/ui-library/docs/components/newsletter-form.md": [
-   ["clientown",
+   ["part",
     "- `covers/newsletter-form-1440.webp`"],
-   ["clientown",
+   ["part",
     "- `covers/newsletter-form-390.webp`"],
-   ["clientown",
+   ["part",
     "- `loops/newsletter-form.mp4`"],
    ["technical",
     "packages/ui-library/docs/components/news",
