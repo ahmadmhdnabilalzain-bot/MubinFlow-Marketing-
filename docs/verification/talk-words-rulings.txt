@@ -25,3 +25,21 @@ ok 22 - still wrong after the ruled choice: no views go on
 ok 23 - a run that dies after the second choice does not pay it again
 # pass 23
 # fail 0
+
+Pair judge: the judge's own sentence opens its talk.
+ok 1 - the designer answers in the reason it gave
+ok 2 - a new version nobody spoke for is an event
+ok 3 - the plan writer's own line is its turn
+ok 4 - a judging talk opens on the judge's finding, not a label
+ok 5 - a pair verdict with no sentence is asked of the judge
+ok 6 - every way one agent reaches another is on the list
+ok 7 - a new channel that is not on the list is found
+ok 8 - each form of reaching an agent is found where planted
+ok 9 - a row with no confirmation is refused
+ok 10 - a row with no rounds says why
+ok 11 - only two rows differ from three rounds, each by name
+ok 12 - every channel on the list has its confirmation built
+ok 13 - each built tools channel, run for real, blocks, confirms and goes up
+ok 14 - a probe that shows nothing is refused
+# pass 14
+# fail 0
