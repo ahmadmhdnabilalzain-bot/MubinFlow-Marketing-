@@ -8,7 +8,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { estimateSet, writeSet } from './lib/prompt-set.mjs';
 import { seatAsk, SYSTEM, writeForMaker } from './lib/prompt-write.mjs';
-import { recordFaults } from './lib/prompt-record.mjs';
+import { recordFaults, requiredGuides } from './lib/prompt-record.mjs';
 import { guideLines, isMakerWrite, writerSystem }
   from './lib/maker-write.mjs';
 import { gatedCommand, withUsage } from './lib/usage.mjs';
@@ -71,11 +71,12 @@ test('one write and one reading make a set, a record each', async () => {
     assert.deepEqual(recordFaults(record, prompt, MAKER), []);
     assert.deepEqual(record.followed, [guideLines(MAKER)[0]]);
     assert.equal(record.reviewCallId, 'call-2');
-    assert.ok(record.rulesHeld.files > 30, 'rules, refusals and guides');
-    assert.ok(record.rulesHeld.lines > 1000);
+    assert.ok(record.rulesHeld.files > requiredGuides(MAKER).length + 1,
+      'rules, refusals and guides');
+    assert.ok(record.rulesHeld.lines > 100);
   }
   for (const part of [REFUSALS, 'docs/standards/ui-bans.md',
-    'skills/media-generation/still-requests.md']) {
+    ...requiredGuides(MAKER)]) {
     assert.ok(seen[1].system.includes(`### ${part}`), part);
   }
 });

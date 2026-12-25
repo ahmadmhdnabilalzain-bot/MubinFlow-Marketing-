@@ -1,9 +1,11 @@
 // The sections the rule reader is sent (LEDGER 5br, 5dt): the owner's
-// rules of each service, one line each, numbered, so a finding can name
-// its rule's line. A section that is not sent whole is refused.
+// rules of each service and the ban lists the door binds to it, whole
+// and numbered, so a finding can name its rule's line. No page of the
+// old pool. A section that is not sent whole is refused.
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ruleSection } from "./ledger-scope.mjs";
+import { ruleSection, sha16 } from "./ledger-scope.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "..", "..");
@@ -14,14 +16,33 @@ export class SectionRefusal extends Error {
   constructor(m) { super(`rule reader refused: ${m}`); }
 }
 
-/** [{ id: "<service>/rules", sha, files: [{ path, sha, lines, text }] }]
- * for the services. */
+const json = (root, f) => JSON.parse(
+  fs.readFileSync(path.join(root, f), "utf8"));
+const lines = (text) => text.split("\n").length;
+
+/** The files of the door's modules for a service, outside the pool. */
+function banFiles(root, service) {
+  const table = json(root, "org/door-services.json");
+  const ids = table.services[table.aliases[service] ?? service] ?? [];
+  const mods = json(root, "org/model-door.json").modules;
+  return mods.filter((m) => ids.includes(m.id)).flatMap((m) => m.files)
+    .filter((f) => !f.startsWith("skills/")).map((f) => {
+      const text = fs.readFileSync(path.join(root, f), "utf8");
+      return { path: f, sha: sha16(text), text, lines: lines(text) };
+    });
+}
+
+/** [{ id: "<service>/rules", sha, listed, files: [{ path, sha, lines,
+ * text }] }]: each service's owner rules and its ban lists. */
 export function sectionsOf(services, o = {}) {
+  const root = o.root ?? ROOT;
   return [].concat(services).map((s) => {
-    const r = ruleSection(o.root ?? ROOT, s);
+    const r = ruleSection(root, s);
     if (!r) throw new SectionRefusal(`no owner rules for ${s}`);
-    return { id: r.id, sha: r.sha, listed: [r.path], files: [{ path: r.path,
-      sha: r.sha, text: r.text, lines: r.text.split("\n").length }] };
+    const files = [{ path: r.path, sha: r.sha, text: r.text,
+      lines: lines(r.text) }, ...banFiles(root, s)];
+    return { id: r.id, files, listed: files.map((f) => f.path),
+      sha: sha16(files.map((f) => f.sha).join("")) };
   });
 }
 
