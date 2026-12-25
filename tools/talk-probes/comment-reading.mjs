@@ -6,6 +6,7 @@ import { readComment } from '../lib/comment-reading.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { SAME, step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const READING = JSON.stringify({ changes_piece: true,
   about_piece: ['make the photo bigger'] });
@@ -31,7 +32,7 @@ export default async function probe() {
       if (q.role === 'copywriter') throw new Error('the maker run failed');
       return { text: READING };
     }) }), /maker run failed/);
-  const kept = { talks: [], id: 'c/a1/reading' };
+  const kept = { talks: onDisk([]), id: 'c/a1/reading' };
   return { block: talkProblems(keep.talks),
     confirmed: (await run(() => verdict(true)))[0],
     third: (await step(() => run(() => verdict(false), kept), undefined,

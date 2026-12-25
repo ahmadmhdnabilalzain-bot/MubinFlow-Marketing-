@@ -7,6 +7,7 @@ import { matrix } from './approval-kit.mjs';
 import fs from 'node:fs';
 import { reading, SAME, step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
+import { onDisk } from './shelf.mjs';
 
 const root = new URL('../..', import.meta.url).pathname;
 const agents = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'))
@@ -45,7 +46,7 @@ export default async function probe() {
   const look = reading(answer);
   const call = (a) => (/"(verdict|stance)"/.test(a.task)
     ? look : answer)(a);
-  const talks = [];
+  const talks = onDisk([]);
   await step(() => approve({ artifact: 'copy-deliverable', matrix, agents,
     talks,
     ask: seatAsk({ root, docOf: () => 'The hero line.', call,

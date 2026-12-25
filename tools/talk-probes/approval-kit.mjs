@@ -6,6 +6,7 @@ import { reading } from './plant.mjs';
 import fs from 'node:fs';
 import { loadApprovals } from '../lib/approvals.mjs';
 import { approve } from '../lib/approval-run.mjs';
+import { onDisk } from './shelf.mjs';
 
 const root = new URL('../..', import.meta.url).pathname;
 export const matrix = loadApprovals(root);
@@ -35,6 +36,7 @@ const reads = (ask) => {
 };
 
 export const run = (o) => approve({ artifact: 'copy-deliverable', matrix,
-  agents, talks: [], order: 'J1', ...o, ask: reads(counted(o.ask)),
+  agents, order: 'J1', ...o, talks: onDisk(o.talks ?? []),
+  ask: reads(counted(o.ask)),
   rework: counted(o.rework ?? (async () => {})),
   ...(o.secondRead ? { secondRead: counted(o.secondRead) } : {}) });

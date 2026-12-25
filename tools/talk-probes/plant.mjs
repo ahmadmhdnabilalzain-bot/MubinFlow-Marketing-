@@ -7,26 +7,26 @@
 // and unhad2: the ruling lets the work stand, and the first or the second
 // side asked to say it has the ruling never does.
 import { writeSync } from 'node:fs';
+import { released } from './shelf.mjs';
 
 import { TALK } from './talk-asks.mjs';
 
 export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
 export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
-  remade: 0, made: [], twice: 0,
+  remade: 0, made: [], released: 0,
   refused: 0, step: undefined, files: new Set(),
   at: new Set() };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
 const mode = () => process.env.TALK_PLANT;
-// `stop1`, `stop2`: as unhad, but the run stops as that side is asked, and
-// on the second run its yes comes
-const unhad = () => Number(/^(?:unhad|stop)(\d)$/.exec(mode())?.[1] ?? 0);
+// `stop1`, `stop2`: as unhad, but the run stops as that side is asked;
+// `late1`, `late2`: it refuses, and the held talk is then released. In both
+// the yes comes on the second run.
+const unhad = () => Number(/^(?:unhad|stop|late)(\d)$/.exec(mode())?.[1]
+  ?? 0);
 const stops = () => mode()?.startsWith('stop');
-/** A request without its times and temp folders, to know it again. */
-const sameAs = (given) => given.replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, '')
-  .replace(/\/tmp\/[\w./-]+/g, '');
-const paid = new Set();
+const comes = () => rerun && /^(stop|late)/.test(mode());
 let agreed = 0;
 let rerun = false;
 const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
@@ -122,9 +122,8 @@ const worded = async (fn, read) => {
 /** A seat that only looks at what is there: on the second run its call is
  * no new make. Every other call that is no talk counts as one. */
 export const reading = (fn) => (...a) => {
-  const [n, m, t] = [seen.remade, seen.made.length, seen.twice];
+  const [n, m] = [seen.remade, seen.made.length];
   const got = fn(...a);
-  seen.twice = t;
   seen.remade = n;
   seen.made.length = m;
   return got;
@@ -144,6 +143,7 @@ export async function step(fn, read = () => '', again) {
   seen.step = failed ? String(failed.message || failed)
     : String(await read(got) ?? '');
   if (again) {
+    if (mode()?.startsWith('late')) seen.released += await released();
     rerun = true;
     seen.again = await worded(again === SAME ? fn : again, read);
     rerun = false;
@@ -166,18 +166,14 @@ export function plant(fn) {
     const asked = having();
     const { exact, loose } = keys(a);
     // on the second run only a talk may be asked: nothing is made
-    if (!asked && !TALK.test(given)) {
-      if (!rerun) paid.add(sameAs(given));
-      else {
-        seen.remade += 1;
-        seen.twice += paid.has(sameAs(given)) ? 1 : 0;
-        seen.made.push(given.slice(0, 160));
-      }
+    if (rerun && !asked && !TALK.test(given)) {
+      seen.remade += 1;
+      seen.made.push(given.slice(0, 160));
     }
     const out = (v) => {
       const have = unhad() ? asksHave(v, given, asked)
         : asked && typeof json(textOf(v))?.confirmed === 'boolean';
-      if (have && unhad() && seen.ruled > 0 && !(rerun && stops())) {
+      if (have && unhad() && seen.ruled > 0 && !comes()) {
         return refusing(v);
       }
       // unhad0: the same standing ruling, confirmed by both

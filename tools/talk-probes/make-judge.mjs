@@ -25,7 +25,7 @@ async function run(confirm, proceed, folder) {
       adjust: () => JSON.stringify({ outcomes: [{ index: 0,
         status: 'applied', reason: 'straightened' }], text: 'draft v2' }),
       rule: () => ruled('as ruled', proceed) })),
-    folder,
+    folder: folder && { dir: folder },
     render: async () => ({ content: 'made', model: 'm',
       files: [{ name: 'x.png', bytes: Buffer.from('x') }] }) });
   return { made: await made };

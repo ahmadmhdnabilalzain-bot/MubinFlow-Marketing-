@@ -12,7 +12,8 @@ import { config, fakeModel, fakeRender, job }
 import { SAME, step } from './plant.mjs';
 
 const run = (over, folder) => generate(job(), { config: config(false),
-  folder, model: counted(fakeModel(over)), render: fakeRender() });
+  folder: folder && { dir: folder }, model: counted(fakeModel(over)),
+  render: fakeRender() });
 const verdict = (settled) => () => JSON.stringify({ settled,
   words: settled ? 'Taken: I accept it.' : 'Line 1 is still long.' });
 

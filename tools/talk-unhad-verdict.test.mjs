@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { stopFault, unhadFault } from './lib/talk-unhad-verdict.mjs';
+import { yesFault, unhadFault } from './lib/talk-unhad-verdict.mjs';
 
 const went = { refused: 0, step: '' };
 const held = { refused: 2, step: 'talk x is answered, not confirmed',
@@ -46,12 +46,15 @@ test('a row that keeps nothing is not asked to run again', () => {
   assert.equal(unhadFault(went, one, { once: true }), '');
 });
 
-test('a stopped run is taken up and paid for once', () => {
-  const run = { refused: 1, step: 'stopped', again: '', twice: 0 };
-  assert.equal(stopFault(run), '');
-  assert.match(stopFault({ ...run, refused: 0 }), /never asked/);
-  assert.match(stopFault({ ...run, step: '' }), /never came/);
-  assert.match(stopFault({ ...run, again: 'held' }), /still held/);
-  assert.match(stopFault({ ...run, twice: 2 }), /made twice/);
-  assert.match(stopFault({ ...run, again: undefined }), /cannot run/);
+test('the late yes goes on and makes nothing', () => {
+  const run = { refused: 1, step: 'held', again: '', remade: 0 };
+  const at = (over, mode = 'stop1') => yesFault({ ...run, ...over }, mode);
+  assert.equal(at({}), '');
+  assert.match(at({ refused: 0 }), /never asked/);
+  assert.match(at({ step: '' }), /never came/);
+  assert.match(at({ again: 'held' }), /still held/);
+  assert.match(at({ remade: 2 }), /made on the late yes/);
+  assert.match(at({ again: undefined }), /cannot run/);
+  assert.match(at({}, 'late1'), /to release/);
+  assert.equal(at({ released: 1 }, 'late1'), '');
 });

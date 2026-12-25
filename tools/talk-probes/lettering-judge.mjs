@@ -9,6 +9,7 @@ import { letterName } from '../lib/lettering-pick.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { upWords } from './version-kit.mjs';
 import { SAME, step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 async function run(judge, talks = []) {
   const pick = options('inter', 'Zaytoon')[0];
@@ -34,7 +35,7 @@ export default async function probe() {
   assert.equal(lost.got.ok, false);
   const good = await run(async () => ({ ok: true, reasons: ['clear'] }));
   assert.equal(good.got.ok, true, good.got.faults?.join());
-  const kept = [];
+  const kept = onDisk([]);
   const never = await step(() => run(no, kept),
     (n) => (n.got.ok ? '' : n.got.faults?.join('; ') || n.got.message), SAME);
   assert.equal(never.got.ok, false);

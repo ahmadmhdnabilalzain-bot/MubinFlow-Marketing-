@@ -27,14 +27,17 @@ function rerunFault(one) {
   return one.remade ? `made again when run again: ${one.remade} calls` : '';
 }
 
-/** The fault of a row whose run stopped as a side was asked, then ran
- * again with the yes to be had; '' where it went on and paid nothing
- * twice. */
-export function stopFault(run) {
+/** The fault of a row whose missing yes then comes: the run had stopped
+ * as it was asked (`stop`), or the held talk was released (`late`). ''
+ * where the same command goes on and makes nothing. */
+export function yesFault(run, mode) {
   if (run.looped) return `never ends: stopped at ${run.calls} calls`;
   if (!run.refused) return `the side was never asked: ${run.error ?? ''}`;
   if (run.step === '') return 'went on though the yes never came';
   if (run.again === undefined) return 'the probe cannot run it again';
+  if (mode.startsWith('late') && !run.released) {
+    return 'no held talk on file to release';
+  }
   if (run.again !== '') return `still held: ${run.again.slice(0, 100)}`;
-  return run.twice ? `made twice: ${run.twice} calls` : '';
+  return run.remade ? `made on the late yes: ${run.remade} calls` : '';
 }

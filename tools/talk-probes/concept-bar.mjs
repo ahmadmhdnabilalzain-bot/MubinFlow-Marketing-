@@ -12,6 +12,7 @@ import { EDIT_SYSTEM } from '../lib/edit-pass.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had } from '../lib/had-testkit.mjs';
 import { SAME, step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const five = [1, 2, 3, 4, 5].map((n) => ({
   headline: `Bread number ${n} of the morning`, lead: 'Fresh each day',
@@ -84,7 +85,7 @@ export async function run({ lifts, stands = true, over = () => null,
 
 export default async function probe() {
   const good = await run({ lifts: true });
-  const kept = { lifts: false, held: { talks: [] },
+  const kept = { lifts: false, held: { talks: onDisk([]) },
     root: fs.mkdtempSync(path.join(os.tmpdir(), 'talk-bar-')) };
   const never = await step(() => run(kept),
     (n) => (n.ok ? '' : 'the wire is refused'), SAME);

@@ -6,6 +6,7 @@ import { usedRows } from '../lib/site-used.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { SAME, step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const AT = 'assessment-website@1';
 const DOUBT = JSON.stringify({ [AT]: { words: 'It names no menu.',
@@ -26,7 +27,7 @@ export default async function probe() {
     return s.step === 'used-rule' ? ruled('Name the menu.')
       : had('I have the ruling.');
   });
-  const ctx = { order: { talks: [] }, save: () => {}, seat,
+  const ctx = { order: { talks: onDisk([]) }, save: () => {}, seat,
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-used-')) };
   const ask = `add to \`used\` your own sentence for ${AT}: `
     + 'what you took from it';
