@@ -8,6 +8,9 @@ export type RunEvent =
     limits: RunLimits }
   | { kind: "message"; at: string; role: "assistant" | "system";
     text: string }
+  /** The money spent so far, written while the run goes on. */
+  | { kind: "turn"; at: string; turns: number; usage: RunUsage;
+    costMicros: number }
   | { kind: "tool"; at: string; id: number; name: string; input: unknown;
     answer: string; accepted: boolean; refusal?: string; ms: number;
     images: string[]; packFile?: string }
