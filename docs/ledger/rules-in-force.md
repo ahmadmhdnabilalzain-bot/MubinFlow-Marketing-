@@ -2835,12 +2835,16 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   deleted; a test over the whole list fails when one has none. The three tasks
   before it are merged once their proof has passed on that version, and the same
   proof is run again on main.
-- 5dm: the fifth task starts when the fourth is merged and proved on main. Two
-  things are never deleted by it: the screenshots of the owner's own products
-  (Insurance Brokers, Projects, Marketing) and the study of the 53 websites, its
-  list, guides and recordings. What the program, its agents and its tests use
-  stays because it is used, not because it is old.
+- 5dm: the fifth task's start is set by 5do. Two things are never deleted by it:
+  the screenshots of the owner's own products (Insurance Brokers, Projects,
+  Marketing) and the study of the 53 websites, its list, guides and recordings.
+  What the program, its agents and its tests use stays because it is used, not
+  because it is old.
 - 5dn: no old run, its output or its walk-through is proof or an example of what
   is right. After the fifth task the owner directs one small test at a time: its
   whole workflow is shown, only what failed is mended, the log is cleared and
   the same test is run again; then the next one.
+- 5do: the clean-up of 5dm runs beside the first three tasks, on branches of its
+  own, on files those tasks do not change; it joins after they are on main. What
+  the three tasks change is cleaned when they are joined. A test holds the two
+  kept things before anything is deleted.

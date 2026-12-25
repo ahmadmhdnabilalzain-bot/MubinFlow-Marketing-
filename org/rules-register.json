@@ -31396,6 +31396,28 @@
    "kinds": "all"
   },
   {
+   "id": "L-5do",
+   "source": {
+    "ledger": "5do",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"can the clean up run in parallel since you are already ",
+    "facing it so that on spot you delete stuff?\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The test that holds the kept things, then the deletions ",
+    "beside. Joined after the three tasks are on main."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

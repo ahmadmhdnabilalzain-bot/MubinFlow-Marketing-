@@ -34,11 +34,11 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
    Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9; CI 2fJsWnxv1b2qqWE2mW (split, web
    tests, brochure upload; run 51802030086). NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
-5. CLEAN-UP (5dm): after four is on `main`. Kept by his word: the screenshots
-   of his products (docs/briefs/site-v3-client/screens) and the study of
-   the 53 websites (org/sector-bar.json, skills/taste/library/sector-bars,
-   the volume mf-site-study). THEN (5dn): one small test at a time, directed
-   by him, run twice. Old runs and walk-throughs are never proof.
+5. CLEAN-UP (5dm, 5do: now, BESIDE the three, joined after them): brief
+   w-clean-up; 2cre8xjFoLm3HSrX9E `w-clean-lab`, 2hLXYKhrvyYV7NYHEW
+   `w-clean-docs`. Kept by his word: his products' screenshots and the study
+   of the 53 websites. ASK HIM: his website order's files. THEN (5dn) one
+   small test at a time, directed by him, run twice; no old run is proof.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 00bef582, all three; its lists
 of gone pages lose the eight names, then the whole check on GitHub. FROZEN
 (P counts, R reads); names out of here; briefs deleted; PR 69; proof.
@@ -63,7 +63,7 @@ All below is saved and idle. Next was the Insurance Brokers page (5da).
 - DOOR 2gGuUdgGoSbJAAd6Tj, BLOCK 2fXQKsK8mej718dWpP, EXAM
   2h8mbnDrnYyNx9sKv6: paused; live runs only on the lead's word.
 - Rules 5cu to 5cy stand in LEDGER.md; briefs w-site-one-picture-maker,
-  w-open-talk, w-clear-out, w-ban-attack; font 2fcmHqKT2ComYMwMTz.
+  w-open-talk, w-clean-up, w-ban-attack; font 2fcmHqKT2ComYMwMTz.
 - ASKED HIM 23:41Z, no answer yet: Nano Banana 3 test pictures under 5
   dollars to prove the guide (5cm against 5cs). Never assume yes.
 Then the look of the apps, then the website (5cl). NO PICTURE, FILM OR 3D

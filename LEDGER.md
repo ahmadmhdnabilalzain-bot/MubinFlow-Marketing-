@@ -5665,7 +5665,7 @@ The owner's words are in
   studies and unused tools out of the code: "Yea task 5 will be clean up.
   Just dont delete apps screenshots you did already for my products and the
   53 website study as well. Anything else is fine to be removed".
-  Rule: the fifth task starts when the fourth is merged and proved on main.
+  Rule: the fifth task's start is set by 5do.
   Two things are never deleted by it: the screenshots of the owner's own
   products (Insurance Brokers, Projects, Marketing) and the study of the 53
   websites, its list, guides and recordings. What the program, its agents
@@ -5682,3 +5682,10 @@ The owner's words are in
   what is right. After the fifth task the owner directs one small test at a
   time: its whole workflow is shown, only what failed is mended, the log is
   cleared and the same test is run again; then the next one.
+- **5do** (2026-12-25) Owner, while the first three tasks were being joined:
+  "can the clean up run in parallel since you are already facing it so that
+  on spot you delete stuff?"
+  Rule: the clean-up of 5dm runs beside the first three tasks, on branches of
+  its own, on files those tasks do not change; it joins after they are on
+  main. What the three tasks change is cleaned when they are joined. A test
+  holds the two kept things before anything is deleted.

@@ -1813,6 +1813,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5do",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-up.md"
+  ],
+  "why": "running beside the three tasks; its test comes with it"
+ },
+ {
   "id": "5dn",
   "class": "rule",
   "grade": "partial",
@@ -1898,7 +1907,7 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/w-clear-out.md"
+   "docs/briefs/w-clean-up.md"
   ],
   "why": "the list of what was left behind and its check are being made"
  },

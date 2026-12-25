@@ -1629,6 +1629,20 @@
   "added": "2026-12-25"
  },
  {
+  "id": "5do",
+  "grade": "partial",
+  "unit": "w-clean-up",
+  "plan": [
+   "The test that holds the kept things, then the deletions beside.",
+   "Joined after the three tasks are on main."
+  ],
+  "files": [
+   "docs/briefs/w-clean-up.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5dn",
   "grade": "partial",
   "unit": "w-directed-tests",
@@ -1752,13 +1766,13 @@
  {
   "id": "5cx",
   "grade": "partial",
-  "unit": "w-clear-out",
+  "unit": "w-clean-up",
   "plan": [
    "List what was replaced and still stands, delete it area by area, and",
    "a check that refuses a replacement whose old part is still there."
   ],
   "files": [
-   "docs/briefs/w-clear-out.md"
+   "docs/briefs/w-clean-up.md"
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
