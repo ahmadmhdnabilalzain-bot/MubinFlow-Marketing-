@@ -43,6 +43,8 @@ export type MarketingStep = {
    * and shown as provisional, never released as final. */
   provisional?: string[];
   person?: "client";
+  /** The job of the order a brief step is for: one brief an order. */
+  job?: string;
   screen?: MarketingScreenId;
   standing?: string;
 };

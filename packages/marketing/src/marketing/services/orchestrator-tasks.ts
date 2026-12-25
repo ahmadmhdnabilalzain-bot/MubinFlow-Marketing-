@@ -99,6 +99,12 @@ function sectorOf(s: MarketingStep, v: MarketingView): string | null {
   return typeof sector === "string" ? sector : null;
 }
 
+/** The words of an order's brief task: the signed chat comes first. */
+const signedLine = (s: MarketingStep) => s.job === undefined
+  || (s.kind !== "start" && s.kind !== "submit") ? ""
+  : ` Read intake_read part "signed" first: the order's signed chat `
+    + "answers and start form. It is the client's own word.";
+
 /** Makes the step's task if it is not there, in one transaction, and
  * says whether to run it. A task that ran and left its step open is
  * stopped, once. */
@@ -129,7 +135,8 @@ export async function marketingEnsureTask(store: MarketingStore,
     const sector = sectorOf(s, v);
     const built = builtFrom(s, v);
     const todo = figures ?? marketingTodoOf(s, openItems(s, v),
-      returned(s, v), marketingBriefLine(s, v) + (lessons?.() ?? ""));
+      returned(s, v), signedLine(s) + marketingBriefLine(s, v)
+      + (lessons?.() ?? ""));
     const of = marketingOneJob(v.docs.filter((d) => built.some((b) =>
       b.artifact === d.envelope.artifact
       && b.version === d.envelope.version)));
@@ -137,6 +144,7 @@ export async function marketingEnsureTask(store: MarketingStore,
       artifact: s.artifact,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
+      ...(s.job === undefined ? {} : { jobNumber: s.job }),
       ...(sector === null ? {} : { sector }),
       todo, builtFrom: built, period: s.period ?? v.period,
       state: "queued", createdAt: now };

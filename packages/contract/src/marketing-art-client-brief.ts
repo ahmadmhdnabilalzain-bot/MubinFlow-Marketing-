@@ -248,6 +248,11 @@ export const MarketingClientBriefBody = z.strictObject({
   /** Who buys and why the client is stronger (LEDGER 4zd, 4ze); the
    * brief is refused at submit while it has a fault. */
   positioning: MarketingPositioning.optional(),
+  /** The order's own signed answers, by field, word for word: put by
+   * the code at submit, never written by an agent. */
+  // bound: id: a line's field and its saved answer, as signed
+  orderAnswers: z.record(z.string().max(40), z.string().max(600))
+    .optional(),
   competitors: marketingTable(Competitor),
   offerAndSalesProcess: OfferAndSalesProcess,
   brandAndAssets: BrandAndAssets,
