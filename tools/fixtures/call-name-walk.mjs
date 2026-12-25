@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { claudeAsk } from '../lib/claude-ask.mjs';
 import { useSpawn } from '../lib/claude-spawn.mjs';
-import { fake } from '../lib/open-talk-testkit.mjs';
+import { fakeCommand } from '../lib/open-talk-testkit.mjs';
 import { generateWith } from '../lib/gen-loop-ports.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { strangerReader } from '../lib/social-stranger.mjs';
@@ -43,7 +43,7 @@ const say = (c) => {
 };
 
 const seen = [];
-useSpawn(fake(say, seen, 'copywriter'));
+useSpawn(fakeCommand(say, seen, 'copywriter'));
 const ask = (q) => claudeAsk(q);
 
 await generateWith({ id: `${JOB}:line`, kind: 'text', service: 'social',

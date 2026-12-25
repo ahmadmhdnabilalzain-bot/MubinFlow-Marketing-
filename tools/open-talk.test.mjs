@@ -6,8 +6,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { askedIn, jobTalkProblems, MANY_TALKS, orderTalkProblems }
-  from './lib/open-talk.mjs';
+import { askedIn, MANY_TALKS } from './lib/open-talk.mjs';
+import { folderTalkProblems, orderTalkProblems }
+  from './lib/talk-gate.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 
 const ask = (to, question = 'What should I know?') =>
@@ -45,7 +46,7 @@ test('the colleague is asked as itself, the seat confirms, cost is whole',
       ['copywriter', 'web-copy'], ['web-developer', 'web-copy-talk'],
       ['copywriter', 'web-copy']]);
     assert.equal(w.talks()[0].state, 'confirmed');
-    assert.deepEqual(jobTalkProblems(w.dir), []);
+    assert.deepEqual(folderTalkProblems(w.dir), []);
   });
 
 test('it may ask again, ask others, and the one asked may ask too',
@@ -68,7 +69,7 @@ test('it may ask again, ask others, and the one asked may ask too',
     assert.equal(r.text, 'Built for Ajman.');
     assert.deepEqual(w.talks().map((t) => [t.to, t.state]),
       [['web-developer', 'confirmed'], ['gulf-reader', 'confirmed']]);
-    assert.deepEqual(jobTalkProblems(w.dir), []);
+    assert.deepEqual(folderTalkProblems(w.dir), []);
   });
 
 test('no code confirms: work with no SETTLED line leaves the talk open',
@@ -79,7 +80,7 @@ test('no code confirms: work with no SETTLED line leaves the talk open',
       return asked(c) ? 'Built for Ajman.' : ask('web-developer');
     }), /did not say SETTLED/);
     assert.equal(w.talks()[0].state, 'answered');
-    assert.match(jobTalkProblems(w.dir)[0], /not confirmed/);
+    assert.match(folderTalkProblems(w.dir)[0], /not confirmed/);
   });
 
 test('a lost run is taken up before the seat does anything else',
@@ -141,7 +142,7 @@ test('random rings of questions always end with every talk confirmed',
         return ask(next);
       };
       await w.run(say);
-      assert.deepEqual(jobTalkProblems(w.dir), [], `seed ${seed}`);
+      assert.deepEqual(folderTalkProblems(w.dir), [], `seed ${seed}`);
       const at = path.join(w.dir, 'talks');
       const files = fs.existsSync(at) ? fs.readdirSync(at) : [];
       talks += files.length;
@@ -179,8 +180,9 @@ test('an open talk holds the order delivery', async () => {
   fs.mkdirSync(path.join(w.dir, 'order-file'), { recursive: true });
   fs.writeFileSync(path.join(w.dir, 'order-file', 'order-id.json'),
     '{"orderId":"o-talk"}');
-  assert.match(orderTalkProblems(w.root, 'o-talk')[0], /not confirmed/);
-  assert.deepEqual(orderTalkProblems(w.root, 'o-other'), []);
+  const order = { orderId: 'o-talk' };
+  assert.match(orderTalkProblems(order, w.root)[0], /not confirmed/);
+  assert.deepEqual(orderTalkProblems({ orderId: 'o-other' }, w.root), []);
 });
 
 test('many talks in one call are shown with their cost, none is cut',

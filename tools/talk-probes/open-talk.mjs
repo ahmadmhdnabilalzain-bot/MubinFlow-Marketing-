@@ -1,7 +1,7 @@
 // Runs the real seat door (claudeAsk) for the open-talk channel.
 import assert from 'node:assert/strict';
 import { openTalkWorld } from '../lib/open-talk-testkit.mjs';
-import { jobTalkProblems } from '../lib/open-talk.mjs';
+import { folderTalkProblems } from '../lib/talk-gate.mjs';
 
 const ASK = JSON.stringify({ ask: { to: 'web-developer',
   question: 'How long may the hero line be on a phone?' } });
@@ -26,7 +26,7 @@ export default async function probe() {
     return seats(true)(c);
   };
   await assert.rejects(good.run(lost), /lost run/);
-  const block = jobTalkProblems(good.dir);
+  const block = folderTalkProblems(good.dir);
   await good.run(seats(true));
   const never = openTalkWorld();
   await never.run(seats(false));
