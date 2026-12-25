@@ -1,7 +1,8 @@
 // A contact the client did not call public never goes out (LEDGER
 // 5dq): the public ones are what they answered on the `public...`
-// lines; any other phone or e-mail in an output is refused, naming its
-// kind and never its value.
+// lines; any other phone, e-mail or postal address in an output is
+// refused, naming its kind and never its value. With no confirmed
+// chat nothing is known to be public, so the door is shut.
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+/g;
 const PHONE = /(\+|\b00)?\d[\d ().-]{6,}\d/g;
@@ -21,32 +22,54 @@ function phone(run: string): string | null {
   return /^971\d{7,9}$/.test(n) ? n : null;
 }
 
-/** Every phone and e-mail of a text, one spelling each. */
-export function marketingContactsIn(text: string):
-{ kind: "phone number" | "e-mail address"; way: string }[] {
+// A UAE postal address has no one shape: these are its numbered
+// parts, in English and Arabic.
+// a naming word, then perhaps "no.", then the number
+const numbered = (words: string, tail = "") => new RegExp(`(?:${words})`
+  + `\\s*(?:no\\.?|number|رقم|#)?\\s*(\\d+)${tail}`, "gi");
+const NOT_RATIO = "(?![\\d/%])";
+const PLACES: [string, RegExp][] = [
+  ["box", new RegExp("(?:\\bp\\.?\\s?o\\.?\\s?box|ص\\.?\\s?ب\\.?"
+    + "|صندوق (?:ال)?بريد)\\D{0,4}(\\d+)", "gi")],
+  ["villa", numbered("\\bvilla|فيلا")],
+  ["flat", numbered("\\b(?:flat|apartment|apt\\.?)|شقة")],
+  // "Office 365" is a product
+  ["office", numbered("\\b(?:office|suite)|مكتب", `(?<!365)${NOT_RATIO}`)],
+  ["shop", numbered("\\b(?:shop|unit|warehouse)|محل|مستودع|وحدة",
+    NOT_RATIO)],
+  ["street", numbered("\\bstreet|\\bst\\.|شارع")],
+  ["street", /\b(\d+)\s?(?:st|nd|rd|th)\s+street\b/gi],
+];
+
+type Contact = { way: string;
+  kind: "phone number" | "e-mail address" | "postal address" };
+
+/** Every phone, e-mail and numbered address part, one spelling each. */
+export function marketingContactsIn(text: string): Contact[] {
   const t = latin(text.replace(DRAWN, " "));
   const mails = (t.match(EMAIL) ?? []).filter((e) => !FILE.test(e));
   const phones = (t.replace(EMAIL, " ").match(PHONE) ?? []).map(phone)
     .filter((n): n is string => n !== null);
+  const places = PLACES.flatMap(([part, re]) =>
+    [...t.matchAll(re)].map((m) => `${part} ${m[1]}`));
   return [...mails.map((e) => ({ kind: "e-mail address" as const,
     way: e.toLowerCase() })),
-  ...phones.map((way) => ({ kind: "phone number" as const, way }))];
+  ...phones.map((way) => ({ kind: "phone number" as const, way })),
+  ...places.map((way) => ({ kind: "postal address" as const, way }))];
 }
 
 /** The answers the client called public, of the chats they confirmed;
- * null when they confirmed none, so there is nothing to check by. */
+ * none when they confirmed none. */
 export function marketingPublicAnswers(chats: { status: string;
-  floor: Record<string, { value: string }> }[]): string[] | null {
-  const done = chats.filter((c) => c.status !== "open");
-  return done.length === 0 ? null : done.flatMap((c) =>
+  floor: Record<string, { value: string }> }[]): string[] {
+  return chats.filter((c) => c.status !== "open").flatMap((c) =>
     Object.entries(c.floor).filter(([f]) => f.startsWith("public"))
       .map(([, v]) => v.value));
 }
 
 /** Why these words may not go out; null when they may. */
 export function marketingContactRefusal(texts: string[],
-  allowed: string[] | null): string | null {
-  if (allowed === null) return null;
+  allowed: string[]): string | null {
   const ok = new Set(marketingContactsIn(allowed.join("\n"))
     .map((c) => c.way));
   const bad = texts.flatMap(marketingContactsIn)

@@ -12,9 +12,9 @@ const TEXT = /\.(html?|txt|md|json|js|css|svg|vcf|xml|csv)$/i;
 // keys of a record that hold no words shown to anyone
 const NOT_WORDS = /^(id|at|ref|sha\w*|\w*Id|\w*At|\w*Sha256)$/;
 
-/** What the client called public; null when no chat was confirmed. */
+/** What the client called public. */
 export async function publicOf(store: ProdHost["ports"]["store"],
-  client: string): Promise<string[] | null> {
+  client: string): Promise<string[]> {
   const got = await store.list(client, "intake-chat");
   if (!got.ok) throw new Error(`public answers not read: ${got.message}`);
   return marketingPublicAnswers(got.records.map((r) => r.record));
@@ -35,8 +35,7 @@ export function folderWords(dir: string): string[] {
 }
 
 /** Throws when the words may not go out. */
-export function publicDoor(words: string[], allowed: string[] | null):
-void {
+export function publicDoor(words: string[], allowed: string[]): void {
   const why = marketingContactRefusal(words, allowed);
   if (why) throw new Error(why);
 }

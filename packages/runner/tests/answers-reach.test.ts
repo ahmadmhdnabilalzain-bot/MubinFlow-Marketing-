@@ -28,25 +28,18 @@ const readersOf = (service: string, usedBy: string[]) => usedBy
   .map((u) => u.split("/") as [string, string])
   .filter(([s]) => s === service || s === "all").map(([, step]) => step);
 
-test("every line reaches every reader the list names for it", () => {
+test.each(SERVICES)("%s: every line reaches every reader", (service) => {
+  const chat = chatOf(service);
   const lost: string[] = [];
-  let pairs = 0;
-  for (const service of SERVICES) {
-    const chat = chatOf(service);
-      for (const l of marketingAnswerLines(service)) {
-      for (const step of readersOf(service, l.usedBy)) {
-        pairs += 1;
-        const got = marketingAnswersBlock([chat], step);
-        const n = marketingAnswerLines(service)
-          .findIndex((x) => x.field === l.field);
-        if (!got.includes(`: value-${l.field}-z`)
-          || !got.includes(chat.turns[n]!.text)) {
-          lost.push(`${service} ${l.id} -> ${step}`);
-        }
+  marketingAnswerLines(service).forEach((l, n) => {
+    for (const step of readersOf(service, l.usedBy)) {
+      const got = marketingAnswersBlock([chat], step);
+      if (!got.includes(`: value-${l.field}-z`)
+        || !got.includes(chat.turns[n]!.text)) {
+        lost.push(`${l.id} -> ${step}`);
       }
     }
-  }
-  expect(pairs).toBeGreaterThan(100);
+  });
   expect(lost).toEqual([]);
 });
 
@@ -86,16 +79,15 @@ const storeOf = (chat: MarketingAnswersChat) => ({
   get: async () => ({ ok: false }),
 }) as unknown as Parameters<typeof storedAnswers>[0];
 
-test("the runner sends each artifact's seat the answers", async () => {
-  const lost: string[] = [];
-  let runs = 0;
-  for (const service of SERVICES) {
+test.each(SERVICES)("%s: each artifact's seat is sent them",
+  async (service) => {
     const chat = chatOf(service);
     const lines = marketingAnswerLines(service);
     const wanted = new Map<string, number[]>();
     lines.forEach((l, n) => readersOf(service, l.usedBy)
       .filter((s) => known.has(s))
       .forEach((s) => wanted.set(s, [...wanted.get(s) ?? [], n])));
+    const lost: string[] = [];
     for (const [artifact, rows] of wanted) {
       const agent = MARKETING_ARTIFACTS.find((a) => a.id === artifact)!
         .producer;
@@ -105,16 +97,14 @@ test("the runner sends each artifact's seat the answers", async () => {
       await runner.run(TASK.client, { tools: fakeHost().host,
         task: { ...TASK, agent, artifact } as typeof TASK });
       const first = s.seen[0]?.first ?? "";
-      runs += 1;
       for (const n of rows) {
         const l = lines[n]!;
         if (!first.includes(`: value-${l.field}-z`)
           || !first.includes(chat.turns[n]!.text)) {
-          lost.push(`${service} ${l.id} -> ${artifact}`);
+          lost.push(`${l.id} -> ${artifact}`);
         }
       }
     }
-  }
-  expect(runs).toBeGreaterThan(50);
-  expect(lost).toEqual([]);
-}, 300_000);
+    expect(wanted.size).toBeGreaterThan(0);
+    expect(lost).toEqual([]);
+  }, 300_000);

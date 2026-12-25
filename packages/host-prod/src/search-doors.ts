@@ -162,7 +162,7 @@ export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
   /** The client's profile (4zq) as the block a writer's task carries. */
   profile?: ProfileOf;
   /** What the client called public: the pack's files pass it (5dq). */
-  publicOf?: (client: string) => Promise<string[] | null> };
+  publicOf?: (client: string) => Promise<string[]> };
 
 export type ProfileOf = (client: string) => Promise<string>;
 
@@ -217,7 +217,7 @@ export function searchDoors(o: DoorOpts): SearchPorts {
     store: async (order: SearchOrder, files) => {
       const d = path.join(o.out, "pack", order.client, order.id);
       publicDoor(Object.values(files), await o.publicOf?.(order.client)
-        ?? null);
+        ?? []);
       mkdirSync(d, { recursive: true });
       for (const [n, t] of Object.entries(files)) {
         writeFileSync(path.join(d, path.basename(n)), t);

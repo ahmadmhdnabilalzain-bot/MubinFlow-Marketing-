@@ -60,7 +60,7 @@ export async function sheetOfIntake(h: ProdHost, client: string,
   if (!made.ok) return made;
   publicDoor(wordsOf(made.sheet), c.ok ? marketingPublicAnswers(
     [{ status: "handed-over", floor: Object.fromEntries(Object.entries(
-      said.floor).map(([k, value]) => [k, { value }])) }]) : null);
+      said.floor).map(([k, value]) => [k, { value }])) }]) : []);
   const rivals = await Promise.all((st.uploads ?? [])
     .filter((u) => u.field === "rivalLogos").map(async (u) => {
       const got = await h.ports.files.read(client, u.ref);

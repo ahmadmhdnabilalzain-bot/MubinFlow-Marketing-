@@ -10,7 +10,7 @@ import { folderWords, publicDoor } from "./public-door";
 /** Publishes `<order dir>/build` under the job's number. False when the
  * host has no builds folder or the order has no build. */
 export function publishSite(builds: string | undefined, job: string,
-  orderDir: string, allowed: string[] | null): boolean {
+  orderDir: string, allowed: string[]): boolean {
   const from = path.join(orderDir, "build");
   if (!fs.existsSync(from)) return false;
   if (!builds) {
