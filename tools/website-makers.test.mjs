@@ -399,13 +399,14 @@ test('the picture and build makers put the guideline text in the task',
     const ask = async (r) => receipt(r) ?? (tasks.push(r.task),
       { text: PAGE, costUsd: 0.1 });
     await makersFor({ live: true, ask, clip: async () => [],
-      qa: async () => [] })[
+      qa: async () => [], jobsRoot: dir })[
       'website-build']({ order, file: f, jobNumber: 'j', guidelines });
     assert.match(tasks[0], /\[DATA guideline g\.md\]/);
     const ask2 = async (r) => { tasks.push(r.task);
       throw new Error('stop'); };
     await assert.rejects(() => makersFor({ live: true, ask: ask2,
-      wordmark: wm })['website-concept-pictures']({ order, file: f,
+      wordmark: wm,
+      jobsRoot: dir })['website-concept-pictures']({ order, file: f,
       jobNumber: 'j', guidelines }), /stop/);
     assert.match(tasks.at(-1), /\[DATA guideline g\.md\]/);
   });

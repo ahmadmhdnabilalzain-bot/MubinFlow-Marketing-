@@ -16,6 +16,7 @@ import { PART_BYTES, journalFiles, loadJournal, partPath } from "./parts";
 import {
   LEASES, PLAIN, capKind, play, type Op, type ReplayCaps,
 } from "./store-ops";
+import { readOldTalk } from "./old-talks";
 
 /** What the file Store needs. */
 export type FileStoreDeps = {
@@ -60,7 +61,8 @@ MarketingAnswer<{ store: FileStore }, "damaged">> {
     if (!r.ok) return marketingRefuse("damaged", r.message);
     for (const l of r.lines) {
       for (const o of l.body.ops as Op[]) {
-        const a = await play(mem, deps.caps, pinned, key, o);
+        const a = await play(mem, deps.caps, pinned, key,
+          readOldTalk(o));
         if (!a.ok) return marketingRefuse("damaged", `${l.path} line `
           + `${l.line}: does not play again (${a.code})`);
       }

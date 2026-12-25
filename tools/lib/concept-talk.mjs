@@ -1,6 +1,7 @@
 // The concept-judge talks (org/talk-channels.json): what the distinctness
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
+import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { doorSeats, laterAnswer, settleSoFar, spokeOf, talkFor, versionTag,
@@ -51,7 +52,11 @@ export async function hearConcept(c, j, base, deps) {
   const review = c.reviews.at(-1)?.abs;
   const talks = c.talks.talks.filter((t) =>
     t.id.startsWith(`${base.job}/concept-`));
-  if (review) {
+  // a run writes only in its own job folder: a review carried on from a
+  // copy's record stays as its own run left it
+  const elsewhere = review && c.dir
+    && path.relative(c.dir, path.resolve(review)).startsWith('..');
+  if (review && !elsewhere) {
     stampTalk(review,
       talks.find((t) => t.state !== 'confirmed') ?? talks.at(-1));
   }
