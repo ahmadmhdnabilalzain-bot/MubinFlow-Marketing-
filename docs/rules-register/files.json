@@ -43100,6 +43100,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/social-carousel-whole.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// The one rule for a whole carousel: a cover and at least ",
+    "one slide, as"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-carousel-whole.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/social-direction.ts",
    "rules": 3,
    "kinds": "all",
