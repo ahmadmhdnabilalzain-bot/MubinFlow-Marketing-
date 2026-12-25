@@ -98,7 +98,7 @@ async function afterHold(run, seat, opts) {
   const why = run.records.flatMap((x) => (x.kind === 'return'
     ? x.reasons : []));
   const { choice, second } = await freshRead({ artifact: run.artifact,
-    seat, order: opts.order, body: opts.body, brief: opts.brief,
+    seat, body: opts.body, brief: opts.brief,
     reasons: why, root: opts.root, job: opts.job, ask: opts.secondRead });
   const end = (status, more) => ({ status, by: seat,
     records: run.records, ...more });
