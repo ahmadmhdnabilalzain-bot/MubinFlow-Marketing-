@@ -203,13 +203,22 @@ async function gated(env: MarketingToolEnv, tool: MarketingToolName,
   if (held !== null) return no(held);
   const confirm = mine ? await confirmUsed(env, used) : undefined;
   if (confirm === null) return no("the hand-over was not kept");
+  let ran = false;
   let refused = false;
   const done = await TOOLS[tool]({ ...env, ...(confirm && {
     confirm: async (tx) => {
+      ran = true;
       const bad = await confirm(tx);
       refused = bad !== null;
       return bad;
     } }) }, data as never);
+  // the work is on file and its confirmation is not: a fault in the
+  // tool, which files outside `marketingFiling`
+  if (confirm && !ran && done.ok) {
+    return { refused: marketingToolNo("internal", `${tool} filed its work `
+      + "and the confirmation was not written: it files outside "
+      + "marketingFiling", "unavailable") };
+  }
   // a doubt landed since the check: it says why, and holds the task
   return refused
     ? no(await notReceived(env, used) ?? "the hand-over was not kept")

@@ -272,16 +272,15 @@ async function confirmOne(tx: MarketingStoreOps, task: MarketingTask,
 /** Each row is the receiver's confirmation of its document, in its own
  * words. What is returned writes them all inside the transaction that
  * files the work: both are on file or neither is, whatever dies, and no
- * other process raises a doubt in between. Null when the task is not
- * stored. */
+ * other process raises a doubt in between. Undefined when there is
+ * nothing to confirm, null when the task cannot be read. */
 export async function marketingHandOverConfirm(ops: MarketingStore,
   run: MarketingTask, rows: Rows, now: string):
-  Promise<NonNullable<MarketingToolEnv["confirm"]> | null> {
+  Promise<MarketingToolEnv["confirm"] | null> {
   const got = await stored(ops, run);
-  if (typeof got === "string") {
-    return got === "none" ? async () => null : null;
-  }
+  if (typeof got === "string") return got === "none" ? undefined : null;
   const used = await usedBy(ops, got.record);
+  if (used.length === 0) return undefined;
   return async (tx) => {
     for (const { ref, doc } of used) {
       const bad = await confirmOne(tx, got.record,
