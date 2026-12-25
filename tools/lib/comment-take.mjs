@@ -68,7 +68,7 @@ async function giveUp(records, row, ask) {
   const keep = () => records.put(COMMENTS, key, held);
   const rulings = await ruleOpenTalks(ask, held.talks, keep).catch((x) => {
     held.unruled = true;
-    held.error = `${held.error}; no ruling: ${x.message}`.slice(0, 300);
+    held.error = `${held.error}; no ruling: ${x.message}`;
     return [];
   });
   await keep();
