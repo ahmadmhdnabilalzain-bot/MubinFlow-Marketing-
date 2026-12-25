@@ -771,8 +771,8 @@
         "The brief is confirmed, then the client pays in",
         "full, before any concept"
       ],
-      "inCode": false,
-      "status": "partial",
+      "inCode": true,
+      "status": "proven",
       "actors": [
         "client"
       ],
@@ -813,7 +813,7 @@
             "off or no price the order waits at payment; only",
             "the signed Stripe event pays"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": "tools/lib/pay-first.mjs",
@@ -828,27 +828,8 @@
               "test": "packages/signup/tests/pay-first.test.ts",
               "says": "refuses while the brief is not confirmed",
               "label": "packages/signup/src/pay-ask.ts marketingPayAsk",
-              "problems": [
-                [
-                  "packages/signup/src/pay-ask.ts marketingPayAsk:",
-                  "test file",
-                  "packages/signup/tests/pay-first.test.ts does not",
-                  "assert \"refuses while the brief is not",
-                  "confirmed\""
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "payment is asked only after the intake is",
-            "complete and the brief confirmed; with payments",
-            "off or no price the order waits at payment; only",
-            "the signed Stripe event pays:",
-            "packages/signup/src/pay-ask.ts marketingPayAsk:",
-            "test file",
-            "packages/signup/tests/pay-first.test.ts does not",
-            "assert \"refuses while the brief is not",
-            "confirmed\""
           ]
         },
         {
@@ -3873,7 +3854,7 @@
             "model": "claude-sonnet-5-6"
           }
         ],
-        "state": "partial",
+        "state": "proven",
         "proof": [
           {
             "id": "pay-first",
@@ -3907,7 +3888,7 @@
               "off or no price the order waits at payment; only",
               "the signed Stripe event pays"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": "tools/lib/pay-first.mjs askProblems",
@@ -3917,27 +3898,8 @@
               {
                 "label": "packages/signup/src/pay-ask.ts marketingPayAsk",
                 "test": "packages/signup/tests/pay-first.test.ts",
-                "problems": [
-                  [
-                    "packages/signup/src/pay-ask.ts marketingPayAsk:",
-                    "test file",
-                    "packages/signup/tests/pay-first.test.ts does not",
-                    "assert \"refuses while the brief is not",
-                    "confirmed\""
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "payment is asked only after the intake is",
-              "complete and the brief confirmed; with payments",
-              "off or no price the order waits at payment; only",
-              "the signed Stripe event pays:",
-              "packages/signup/src/pay-ask.ts marketingPayAsk:",
-              "test file",
-              "packages/signup/tests/pay-first.test.ts does not",
-              "assert \"refuses while the brief is not",
-              "confirmed\""
             ]
           },
           {
@@ -8565,22 +8527,6 @@
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
-      ]
-    },
-    {
-      "step": "payment",
-      "requirement": "pay-ask",
-      "ledger": "4re, 4qq, 4qx",
-      "gap": [
-        "payment is asked only after the intake is",
-        "complete and the brief confirmed; with payments",
-        "off or no price the order waits at payment; only",
-        "the signed Stripe event pays:",
-        "packages/signup/src/pay-ask.ts marketingPayAsk:",
-        "test file",
-        "packages/signup/tests/pay-first.test.ts does not",
-        "assert \"refuses while the brief is not",
-        "confirmed\""
       ]
     },
     {

@@ -1,18 +1,28 @@
 import { listHash } from './intake-gate.mjs';
+import { intakeSet } from './intake-set.mjs';
 
-/** The answers of a website order, one for each required question. */
-export function websiteAnswers(at = '2026-12-16T09:00:00.000Z') {
-  const f = (value) => ({ value, at });
-  return { contact: f('Mariam, 0501234567'), site: f('none'),
-    offer: f('Custom cakes for families in Dubai'),
-    action: f('Order a cake on WhatsApp'),
-    whyUs: f('Fresh, made to order, delivered the same day'),
-    feel: f('warm, trustworthy and approachable'),
-    pages: f('One landing page'), tools: f('WhatsApp'),
-    language: f('English and Arabic'), domain: f('Not yet'),
-    launch: f('1 February'), enquiries: f('WhatsApp, Mariam'),
-    licence: f('Trade licence shown as given') };
+// The made-up client's words, where a test or the code reads them.
+const SAID = { contact: 'Mariam, 0501234567', site: 'none',
+  offer: 'Custom cakes for families in Dubai',
+  action: 'Order a cake on WhatsApp',
+  whyUs: 'Fresh, made to order, delivered the same day',
+  feel: 'warm, trustworthy and approachable', pages: 'One landing page',
+  tools: 'WhatsApp', language: 'English and Arabic', domain: 'Not yet',
+  launch: '1 February', enquiries: 'WhatsApp, Mariam',
+  licence: 'Trade licence shown as given', exports: 'none' };
+
+/** The answers of an order: one for every line of its service, built
+ * from the list itself, so a new line is answered the day it lands. */
+export function standInAnswers(service, at = '2026-12-16T09:00:00.000Z') {
+  const lines = intakeSet(service).stages.flatMap((st) => st.questions)
+    .filter((q) => q.field)
+    .flatMap((q) => [q.field, ...(q.alsoFills ?? [])]);
+  return Object.fromEntries(lines.map((f) => [f,
+    { value: SAID[f] ?? `The client's answer on ${f}`, at }]));
 }
+
+/** The answers of a website order. */
+export const websiteAnswers = (at) => standInAnswers('website', at);
 
 /** The list the client confirmed, with its hash. */
 export function confirmedList(at = '2026-12-16T09:00:00.000Z') {
