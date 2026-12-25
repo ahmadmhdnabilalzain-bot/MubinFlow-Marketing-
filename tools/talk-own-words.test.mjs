@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { clearCarried } from './lib/app-look/carried.mjs';
-import { pointsOf } from './lib/app-look/review.mjs';
+import { lookSeats, pointsOf } from './lib/app-look/review.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { falDoor } from './lib/people-door.mjs';
 import { storeOf } from './lib/people-talk.mjs';
@@ -32,6 +32,7 @@ function seats(said, asked = []) {
     return list.length > 1 ? list.shift() : list[0];
   });
 }
+const spoke = (talk) => talk.turns.slice(1).filter((x) => x.kind !== 'event');
 const mend = (talks, up, remade = []) => mendTalk(talks, { id: 'J/screens',
   channel: 'app-look', opener: DIR, answerer: MAKE, up, save: () => {},
   points: ['The title is cut.'], remake: async (l) => remade.push(l),
@@ -41,7 +42,9 @@ test('the maker and the director are filed in their own words',
   async () => {
     const talk = await mend([], seats({ [MAKE]: ['I widened the title.'],
       [DIR]: [yes('The title reads whole now.')] }));
-    assert.deepEqual(talk.turns.slice(1).map((x) => [x.by, x.text]), [
+    assert.deepEqual(talk.turns.slice(1).filter((x) => x.kind === 'event')
+      .map((x) => x.text), ['The work was made again.']);
+    assert.deepEqual(spoke(talk).map((x) => [x.by, x.text]), [
       [MAKE, 'I widened the title.'],
       [DIR, 'The title reads whole now.']]);
     assert.equal(talk.state, 'confirmed');
@@ -69,7 +72,7 @@ test('silence is asked twice, then the run stops and nothing closes',
 test('one silence, then words: the words are filed', async () => {
   const talk = await mend([], seats({ [MAKE]: ['', 'I widened it.'],
     [DIR]: [yes('It reads.')] }));
-  assert.equal(talk.turns[1].text, 'I widened it.');
+  assert.equal(spoke(talk)[0].text, 'I widened it.');
 });
 
 test('a mended point closes with the director\'s own words', async () => {
@@ -94,8 +97,8 @@ test('a held fault already mended closes only on the director\'s yes',
 const PNG = Buffer.from('89504e470d0a1a0a', 'hex');
 
 /** The place way, the age reading taking `people[n]` for take n. */
-async function place(people, judge) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'place-'));
+async function place(people, judge,
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'place-'))) {
   const asked = [];
   let take = 0;
   const model = fakeModel({});
@@ -123,7 +126,7 @@ async function place(people, judge) {
   await door.edit({ prompt: 'a shop shelf', ratio: '4:5', people: false,
     refs: [] }).catch((e) => { error = e; });
   const talks = storeOf(dir).talks;
-  return { talks, asked, error };
+  return { talks, asked, error, dir, bought: take };
 }
 
 test('the place shot opens with an event and the judge speaks',
@@ -141,14 +144,23 @@ test('the place shot opens with an event and the judge speaks',
       'the judge was not shown the picture');
   });
 
-test('a place shot with people twice goes to the manager', async () => {
-  const got = await place([true, true], () => no('People again.'));
-  assert.match(got.error.message, /still shows people/);
-  assert.match(got.error.message, /ruled: No person\./);
-  const [talk] = got.talks;
-  assert.ok(talk.turns.some((x) => x.kind === 'ruling'));
-  assert.equal(talk.state, 'confirmed');
-});
+// a person where none may be is a hard rule: the take is out, unargued
+test('a place shot with people twice stops, with no talk and no ruling',
+  async () => {
+    const got = await place([true, true], () => no('People again.'));
+    assert.equal(got.error.message,
+      'the scene asked with nobody in it still shows people');
+    assert.deepEqual(got.talks, []);
+    assert.equal(got.bought, 2);
+  });
+
+test('two takes in all for one view: a new run never buys again',
+  async () => {
+    const first = await place([true, true], () => no('People.'));
+    const again = await place([true, true], () => no('People.'), first.dir);
+    assert.equal(again.bought, 0, 'a take already bought was bought again');
+    assert.match(again.error.message, /still shows people/);
+  });
 
 test('a silent judge stops the place shot after two asks', async () => {
   const got = await place([true, false], () => '');
@@ -188,3 +200,24 @@ test('a judge\'s no stops a take the age reading passed', async () => {
   assert.ok(got.talks[0].turns.some((x) => x.kind === 'ruling'));
   assert.equal(got.talks[0].state, 'confirmed');
 });
+
+test('the director confirms a picture only with it in front of them',
+  async () => {
+    const shown = [];
+    const ctx = { order: { job: 'INT-look' }, spent: { usd: 0, calls: 0 },
+      loop: { models: { review: 'claude-opus-5-6' } },
+      cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'look-')),
+      log: () => {}, ask: async (c) => {
+        shown.push(c.files?.length ?? 0);
+        return { text: yes('It reads.'), costUsd: 0, model: c.model };
+      } };
+    const matter = { asker: DIR, channel: 'app-look', turns: [],
+      question: 'The title is cut.' };
+    await assert.rejects(lookSeats(ctx).reread(matter), /no picture/);
+    await assert.rejects(lookSeats(ctx, async () => []).reread(matter),
+      /no picture/);
+    assert.deepEqual(shown, []);
+    const up = lookSeats(ctx, async () => [{ name: 's.jpg', bytes: PNG }]);
+    assert.equal((await up.reread(matter)).settled, true);
+    assert.deepEqual(shown, [1]);
+  });

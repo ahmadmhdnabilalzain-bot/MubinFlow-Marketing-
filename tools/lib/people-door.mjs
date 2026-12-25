@@ -95,19 +95,16 @@ export async function placeShot(o, { prompt, uploads = [] }) {
         underage: !seen.ok, ...seen };
     }, make: () => takeOf(own, { task: `${task}${more}`, uploads,
       people: false, role: '' }) });
-    await peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask }).heard({
-      key: `place ${task}`, verdict: t.verdict,
-      bytes: t.bytes ?? turn });
     cost += t.paid;
     if (t.verdict.believed) break;
   }
+  // a person where none may be is a hard refusal: the take is out, and
+  // the two takes stay on file so that no run buys them again
   if (t.verdict.underage) {
-    files.drop?.();
     throw new AgeRefused('the picture may show someone under age');
   }
   // people in it were judged for age only, never for looking made
   if (!t.verdict.believed) {
-    files.drop?.();
     throw new Error('the scene asked with nobody in it still shows people');
   }
   return { ...t, costUsd: cost };
