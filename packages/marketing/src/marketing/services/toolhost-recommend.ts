@@ -120,7 +120,7 @@ async function shaped(env: MarketingToolEnv, tx: MarketingStoreOps,
     if ((fils(t.contentForPeriod) < fils(c) || fils(boost) < fils(o))
       && !t.unspent) {
       return `the ${t.tier} tier is under the sums the client entered: `
-        + "say in one line what is left unspent";
+        + "say what is left unspent";
     }
   }
   return null;

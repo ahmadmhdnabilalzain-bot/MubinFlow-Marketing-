@@ -555,7 +555,7 @@ export const MARKETING_TOOLS = {
       + "the PPC specialist may." },
   lesson_propose: { input: MarketingLessonProposeInput,
     description: "Propose a lesson: one \"Do ...\" or \"Do not ...\" "
-      + "rule, at most 300 characters, for named roles and artifacts, "
+      + "rule, whole, for named roles and artifacts, "
       + "from a return, amend, failed check or retro. A decider "
       + "approves it. Never put a client's words in a rule." },
   lesson_decide: { input: MarketingLessonDecideInput,

@@ -23,7 +23,6 @@ import { judgeOf } from "./council-distinct";
 import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
-import { marketingToldCut } from "./told-cut";
 import { actionTask, makeTasks, meetingNotes } from "./meeting-state";
 import { meetingActionId } from "./meeting-text";
 import { marketingTalkFollow } from "./talks";
@@ -39,9 +38,9 @@ export const marketingActionTalk = (meeting: string, n: number) =>
  * record dissent. */
 function proposedText(m: MarketingMeeting,
   p: MarketingMeetingProposed): string {
-  return marketingToldCut(`The chair closed the ${m.kind} meeting on `
+  return `The chair closed the ${m.kind} meeting on `
     + `"${m.agenda}" with ${p.decisions.length} decision(s), for each `
-    + "attendee to confirm or dissent.", 400);
+    + "attendee to confirm or dissent.";
 }
 
 /** The chair's close as a proposal, and one talk for each attendee. */
@@ -92,8 +91,8 @@ async function actionTalks(tx: Tx, m: MarketingMeeting,
     const id = marketingActionTalk(m.id, n);
     const t = marketingTalkOpen({ id, client: m.client,
       channel: "meeting-action", opener: m.chair, to: a.owner as string,
-      event: "answerer", question: marketingToldCut("The meeting set an "
-        + `action: ${a.what} (due ${a.due}).`, 400), askerTask: id,
+      event: "answerer", question: "The meeting set an "
+        + `action: ${a.what} (due ${a.due}).`, askerTask: id,
       consultTask: ids[n]! }, at);
     const c = await tx.create(m.client, "consult", t);
     if (!c.ok && c.code !== "exists") return c.message;

@@ -136,7 +136,7 @@ const SYSTEM = "You are the senior seat that approves a change set for a "
   + "found, is safe to make, and nothing the client needs is missing for "
   + "its level. Reply with one JSON object only, no other text: "
   + '{"verdict":"approved"|"returned","notes":["..."]}. At most five '
-  + "notes, each under 200 characters; a returned set says why. With "
+  + "notes, each whole; a returned set says why. With "
   + "`said`, this is your talk about a set you returned: approved "
   + "confirms your points are settled, and says so in a note in your own "
   + "words; returned says what is still open. "

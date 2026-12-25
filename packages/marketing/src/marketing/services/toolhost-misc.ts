@@ -19,7 +19,6 @@ import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 import { marketingTalkCancelled } from "./talks";
-import { marketingToldCut } from "./told-cut";
 
 const STATE = { started: "running", blocked: "waiting-for-person",
   done: "done" } as const;
@@ -86,7 +85,7 @@ async function cancelTask(env: MarketingToolEnv, tx: Tx,
       + "cancelled" : null;
   if (why !== null) return marketingRefuse("already-decided", why);
   const { blockedReason: _r, blockedAt: _a, ...rest } = s;
-  const note = marketingToldCut(i.note ?? "", 200);
+  const note = i.note ?? "";
   const w = await tx.replace(run.client, "task",
     { ...rest, state: "cancelled", blockedNote: note }, t.version);
   if (!w.ok) return marketingRefuse("store-failed", w.message);

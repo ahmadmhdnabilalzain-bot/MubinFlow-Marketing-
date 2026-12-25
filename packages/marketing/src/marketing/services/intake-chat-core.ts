@@ -221,8 +221,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       return "again"; }
     const v = await review(r.cur, at, t.words);
     if ("silent" in v) {
-      r.notice = "the reviewer's points are still open: give `words`, one "
-        + "sentence on what you changed for them";
+      r.notice = "the reviewer's points are still open: give `words`: all "
+        + "you changed for them";
       return "again";
     }
     if ("error" in v) { r.notice = `the reviewer failed: ${v.error}`;

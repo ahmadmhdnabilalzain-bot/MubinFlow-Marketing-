@@ -17,7 +17,7 @@ const ALLOWED = JSON.parse(fs.readFileSync(
 // a text shortened: the marked cut, or a slice at a length for words
 const CUT = new RegExp(['marketingToldCut\\(',
   '\\.(slice|substring)\\(0, ?([6-9]\\d|[1-9][\\d_]{2,}|n|max|most|room)\\)',
-  '\\b(clip|cut|whole)\\(\\w'].join('|'));
+  '\\b(clip|cut)\\(\\w'].join('|'));
 const SHORT = new RegExp(['one (short )?(line|sentence)', 'few (short )?'
   + '(lines|sentences|words)', 'short (reason|sentence|line|paragraph)',
   'keep it short', '\\bbriefly\\b', 'at most \\w+ short',
@@ -54,7 +54,7 @@ function joined(n) {
 
 const sources = PACKAGES.flatMap((p) =>
   [...files(path.join(ROOT, 'packages', p, 'src'))])
-  .map((f) => ({ file: path.relative(ROOT, f),
+  .map((f) => ({ file: path.relative(path.join(ROOT, 'packages'), f),
     text: fs.readFileSync(f, 'utf8') }));
 
 const cuts = () => sources.flatMap(({ file, text }) => text.split('\n')
@@ -82,3 +82,12 @@ test('no row of the allowed list is dead', () => {
   assert.deepEqual([...dead(cuts(), ALLOWED.cuts),
     ...dead(asks(), ALLOWED.asks)], []);
 });
+
+// a shape that refuses a long answer limits it as surely as a cut does
+const TIGHT = new RegExp('\\b(words|why|note|problem|fix|fault|because|'
+  + 'known|heldBecause|reason|summary|clientNote|held|clearedBecause):'
+  + ' z\\.string\\(\\).*\\.max\\([\\d_]+\\)');
+
+test('no shape refuses a long answer a seat gives', () =>
+  assert.deepEqual(sources.flatMap(({ file, text }) => text.split('\n')
+    .filter((l) => TIGHT.test(l)).map((l) => `${file}: ${l.trim()}`)), []));

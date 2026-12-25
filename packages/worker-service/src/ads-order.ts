@@ -10,7 +10,6 @@ import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
   requiredScriptReasons,
 } from "@payroll/engine/marketing";
-import { marketingToldCut } from "@payroll/marketing/marketing";
 import { queueClientMessage } from "./client-messages";
 import { fileHandOver, openClientRecord } from "./client-memory";
 import {
@@ -181,9 +180,9 @@ async function launch(r: AdsRun): Promise<AdsGo> {
     .filter((c) => c.status === "approved").map((c) => ({
       id: `${r.order}/${c.creative.id}`, date: gulfDate(r.at),
       channel: c.creative.platform, format: "ad",
-      idea: marketingToldCut(wordsKept(c.creative.text), 120),
-      hook: marketingToldCut(wordsKept(c.creative.text)
-        .split(/(?<=[.!?\u061F])\s/)[0]!, 120) })));
+      idea: wordsKept(c.creative.text),
+      hook: wordsKept(c.creative.text)
+        .split(/(?<=[.!?\u061F])\s/)[0]! })));
   if (!there) await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
   r.s.step = "running";
   return "next";

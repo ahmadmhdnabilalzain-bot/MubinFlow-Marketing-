@@ -179,7 +179,7 @@ export function floorCheckBatchPrompt(b: { items: { id: string;
     + "guideline@site). Say whether that site's section backs the "
     + `sentence. Give one verdict for each of ${b.items.length} items: `
     + `JSON only: ${FLOOR_VERDICT_SHAPE}. `
-    + "Every verdict carries `why`, one short sentence in your words. "
+    + "Every verdict carries `why`, your reason in your words, in full. "
     + "Refuse (ok false) a vague or unchecked sentence, one the "
     + "site does not back, or one below what the study shows.";
 }

@@ -19,7 +19,6 @@ import { marketingActAsk, marketingActHeld } from "./talks-acted";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
-import { marketingToldCut } from "./told-cut";
 import { marketingTalkOldPast } from "./talks-before";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];

@@ -26,8 +26,8 @@ export type Risk = typeof RISKS[number];
 export const Finding = z.strictObject({
   line: z.number().int().min(1),
   span: z.string().min(1).max(500),
-  problem: z.string().min(1).max(1000),
-  fix: z.string().max(1000),
+  problem: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
+  fix: z.string().max(MARKETING_RUNAWAY_CHARS),
   risk: z.enum([...RISKS, "none"]).default("none"),
 });
 export type Finding = z.infer<typeof Finding>;
@@ -52,7 +52,7 @@ export const Drift = z.strictObject({
   drift: z.boolean(),
   points: z.array(z.strictObject({
     english: z.string().min(1).max(500),
-    problem: z.string().min(1).max(1000),
+    problem: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
   })).max(40),
 });
 

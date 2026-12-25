@@ -26,7 +26,6 @@ import {
 } from "./floor-match";
 import { marketingEnsureReferences } from "./references";
 import { marketingStandardsFor } from "./standards";
-import { marketingToldCut } from "./told-cut";
 import {
   MARKETING_JUDGE_WORDS, marketingFloorTalk, marketingFloorTalkId,
   marketingJudgeWords, type MarketingJudgeTalkDeps,
@@ -141,7 +140,7 @@ const POINTS = "Type: families, scale, rhythm. Colour: the palette and "
   + "null where there is none. ";
 
 const ABSENT = "Where you give null for a point, add to that candidate's "
-  + 'object "absent": {"<point>": "a short reason that what the point '
+  + 'object "absent": {"<point>": "why, in full: what the point '
   + 'scores is not in the piece, e.g. no words in the picture"}; a null '
   + "with no reason is refused. Layout and colour are never null, and "
   + `a candidate has at most ${MARKETING_FLOOR_ABSENT_MAX} nulls. `;
@@ -187,7 +186,7 @@ function marketingFloorGuidelineAsk(order: Entry[],
   return [`Then, for candidate ${at} only, say whether each guideline is `
     + "met, judging only what you see and the measures given. Add to the "
     + 'same JSON object a key "guidelines": {"<id>": {"met": true or '
-    + 'false, "note": "one short reason"}, ...} for every id:',
+    + 'false, "note": "why, in full"}, ...} for every id:',
   ...guidelines.map((g) => `- ${g.id}: ${g.sentence}`)];
 }
 
@@ -261,7 +260,7 @@ export function marketingFloorAbsent(j: Judged[string] | undefined,
   for (const c of nulls) {
     const why = given[c];
     if (typeof why === "string" && why.trim() !== "") {
-      out[c] = marketingToldCut(why.trim(), 200);
+      out[c] = why.trim();
     } else bad.push(`null for ${c} with no reason that it is absent `
       + `(add "absent": {"${c}": "<reason>"})`);
   }
@@ -383,7 +382,7 @@ export function marketingFloorMarks(answer: string,
       throw new Error(`floor judge: no met or not met for guideline ${g.id}`);
     }
     const note = typeof x.note === "string"
-      ? marketingToldCut(x.note.trim(), 300) : "";
+      ? x.note.trim() : "";
     return { id: g.id, met: x.met, ...(note === "" ? {} : { note }) };
   });
 }

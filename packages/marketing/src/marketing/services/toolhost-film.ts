@@ -11,7 +11,6 @@ import {
 } from "@payroll/contract";
 import type { MarketingFilmPort } from "../ports";
 import type { MarketingToolEnv } from "./toolhost-types";
-import { marketingToldCut } from "./told-cut";
 
 const PURPOSE = "evidence";
 // eslint-disable-next-line no-control-regex
@@ -128,7 +127,7 @@ function verdict(films: MarketingSiteCheckFilm[],
       films.length < asked ? `${films.length} of ${asked} films made`
         : ""].filter(Boolean).join("; ");
   return { id: MARKETING_FILM_CHECK_ID, status: ok ? "PASS" : "FAIL",
-    evidence: marketingToldCut(evidence, 600), never: [] };
+    evidence: evidence, never: [] };
 }
 
 /** Films the page and the references. `allowed` is false when the task

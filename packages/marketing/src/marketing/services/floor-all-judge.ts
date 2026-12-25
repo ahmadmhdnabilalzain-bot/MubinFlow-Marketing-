@@ -249,6 +249,6 @@ async function finish(d: MarketingVisualJudgeDeps,
     liveAbsent: r.live.absent,
     liveGaps: r.live.gaps, liveExcused: r.live.excused,
     ...(i.cd ? { cd: i.cd } : {}),
-    notes: r.live.notes.slice(0, 12).map((n) => n.slice(0, 300)),
+    notes: r.live.notes.slice(0, 12),
     outcome: pass ? "pass" : "fail", at, ...(talk ? { talk } : {}) });
 }

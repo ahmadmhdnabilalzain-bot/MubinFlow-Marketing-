@@ -6,18 +6,17 @@ import {
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports/store";
-import { marketingToldCut } from "./told-cut";
 
 /** `subject` names the matter; `figures` states what happened. True
  * when the alarm stands. */
 export async function marketingTalkHeldAlarm(store: MarketingStore,
   client: string, subject: string, figures: string, at: string):
   Promise<boolean> {
-  const name = marketingToldCut(subject, 80);
+  const name = subject;
   const alarm = MarketingAlarm.parse({ client,
     kind: "talk-held", subject: name, raisedAt: at,
     answerBy: marketingAnswerBy(at),
-    figures: marketingToldCut(figures, 400),
+    figures: figures,
     clientWords: marketingAlarmWords("talk-held", name),
     owner: "account-manager" });
   const w = await store.create(client, "alarm", alarm);
