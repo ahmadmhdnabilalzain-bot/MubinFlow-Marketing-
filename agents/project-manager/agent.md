@@ -1013,7 +1013,7 @@ requester insists; the manager passes it to `managing-director`.
   ad budget as information, outside every total. [4gr]
 - When a sheet comes out far from the owner's check figure (4gq: scheduling at
   four posts a week, about AED 300 to 400, under 500), say why in the `package`
-  section of the `cost-model`, and hand that to `account-manager` and
+  section of the cost sheet, and hand that to `account-manager` and
   `managing-director` in the hand-off rows.
 
 ## Order of rules

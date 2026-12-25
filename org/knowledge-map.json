@@ -5473,13 +5473,6 @@
    "byName": true
   },
   {
-   "match": "skills/account-manager/templates/account-plan.md",
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
    "match": [
     "skills/account-manager/templates/agency-recommenda",
     "tion.md"
@@ -6967,13 +6960,6 @@
    "byName": true
   },
   {
-   "match": "skills/costing/templates/cost-model.md",
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/costing/templates/review-cost-sheet.md",
    "services": [
     "website"
@@ -8394,41 +8380,6 @@
    "byName": true
   },
   {
-   "match": "skills/higgsfield/catalogue-video.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/higgsfield/marketing-and-ads-studio.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/higgsfield/other-video-models.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/higgsfield/prompting-video.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/higgsfield/recipes-video.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
    "match": [
     "skills/managing-director/frameworks/client-ai-poli",
     "cy-template.md"
@@ -8447,18 +8398,6 @@
     "website"
    ],
    "byName": true
-  },
-  {
-   "match": "skills/managing-director/templates/proposal.md",
-   "services": [
-    "website"
-   ],
-   "byName": true,
-   "in": {
-    "website": {
-     "segment": "order-steps"
-    }
-   }
   },
   {
    "match": [
@@ -8805,13 +8744,6 @@
     "skills/operations-manager/playbooks/website-launch",
     "-signoff.md"
    ],
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/operations-manager/templates/ops-review.md",
    "services": [
     "website"
    ],
@@ -9860,20 +9792,6 @@
   },
   {
    "match": "skills/project-manager/templates/project-plan.md",
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/project-manager/templates/service-plan.md",
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/project-manager/templates/service-update.md",
    "services": [
     "website"
    ],
@@ -11610,29 +11528,6 @@
    }
   },
   {
-   "match": "skills/studio-catalogue/geo.md",
-   "services": [
-    "website",
-    "social-content",
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "website": {
-     "segment": "studies",
-     "inline": false
-    },
-    "social-content": {
-     "segment": "studies",
-     "inline": false
-    },
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
    "match": "skills/social-design/SKILL.md",
    "services": [
     "social-content"
@@ -11660,22 +11555,6 @@
    "services": [
     "social-content"
    ]
-  },
-  {
-   "match": "skills/managing-director/examples/draft-tharwa.md",
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "in": {
-    "website": {
-     "segment": "order-steps"
-    }
-   }
   },
   {
    "match": [

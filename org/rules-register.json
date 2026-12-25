@@ -31274,12 +31274,10 @@
     "logo",
     "card"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Only the five services left in the code, and the test for ",
-    "it."
+   "check": "code",
+   "evidence": [
+    "tools/five-services.test.mjs",
+    "tools/no-email-marketing.test.mjs"
    ],
    "kinds": "logo-and-identity"
   },
