@@ -179,3 +179,43 @@ describe("the reader's receipt of a ruling on an ad", () => {
       });
   }
 });
+
+describe("no turn of the ad talk is written by code", () => {
+  it("files the reader's words; the labelled point is an event", async () => {
+    const d = door([BAD, GOOD], reader().read);
+    await d.preview.show(C, ORDER, PLAN);
+    const [t] = await d.talks();
+    expect(turns(t!, "ask").map((x) => x.text)).toEqual(["not passed"]);
+    expect(turns(t!, "event").map((x) => x.text))
+      .toContain("claims: not passed");
+  });
+  it("files a rewrite as an event, never as the writer's speech",
+    async () => {
+      const d = door([BAD, GOOD], reader().read);
+      await d.preview.show(C, ORDER, PLAN);
+      const [t] = await d.talks();
+      expect(turns(t!, "answer")).toEqual([]);
+      expect(turns(t!, "event").map((x) => x.text))
+        .toContain(`the ad was rewritten: ${GOOD}`);
+    });
+  it("asks the writer for its own word on a ruling; a no holds",
+    async () => {
+      let no = true;
+      const base = reader("clear").read;
+      const read: PanelRead = async (q) => {
+        const r = await base(q);
+        return q.question.includes("work by it") && no
+          ? { ...r, verdict: "stop", why: "I will not." } : r;
+      };
+      const d = door(["Stuff in Dubai."], read);
+      await expect(d.preview.show(C, ORDER, PLAN)).rejects
+        .toThrow(/not confirmed/);
+      const said = async () => (await d.talks())[0]!.turns!
+        .filter((x) => x.by === "copywriter" && x.kind !== "event")
+        .map((x) => `${x.kind}: ${x.text}`);
+      expect(await said()).toEqual(["again: I will not."]);
+      no = false;
+      await d.preview.show(C, ORDER, PLAN);
+      expect(await said()).toEqual(["again: I will not.", "confirm: plain"]);
+    });
+});

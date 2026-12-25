@@ -19,15 +19,17 @@ export const PANEL_READER_AGENT: Record<ReaderId, string> = {
 };
 const READING: ReaderId[] = ["editor", "gulf", "back-translation"];
 
-/** What one reader still finds open, or null; undefined when the
- * reading failed and so says nothing. */
+/** What one reader still finds open, in its own words, or null; with it
+ * what the code made of the reading, filed as an event. Undefined when
+ * the reading failed and so says nothing. */
 function openOf(id: ReaderId, r: ReadingRecord | undefined,
-  drift: boolean): string | null | undefined {
+  drift: boolean): { open: string | null; found?: string } | undefined {
   if (r === undefined || !r.ok) return undefined;
   const bad = r.verdict !== "passed" || (id === "back-translation" && drift);
-  if (!bad) return null;
-  return r.findings.map((f) => `line ${f.line}: ${f.problem}`).join("; ")
-    || (drift ? "the meaning drifted" : `verdict ${r.verdict}`);
+  if (!bad) return { open: null };
+  return { open: r.words ?? "",
+    found: r.findings.map((f) => `line ${f.line}: ${f.problem}`).join("; ")
+      || (drift ? "the meaning drifted" : `verdict ${r.verdict}`) };
 }
 
 export class PanelTalks {
@@ -72,11 +74,11 @@ export class PanelTalks {
         continue;
       }
       const rec = final.find((x) => x.reader === r);
-      const open = openOf(r, rec, drift);
-      if (open === undefined) continue;
+      const found = openOf(r, rec, drift);
+      if (found === undefined) continue;
       const t = marketingTalkVerdict(was, { id, client: "mubinflow-arabic",
         channel: "reader-panel", opener: PANEL_READER_AGENT[r],
-        answerer: WRITER, open, words: rec?.words, at: o.at });
+        answerer: WRITER, ...found, words: rec?.words, at: o.at });
       if (t) await this.shelf.put(t);
     }
   }
