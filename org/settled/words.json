@@ -984,18 +984,6 @@
           "becomes": "state the client asked, or MSA"
         },
         {
-          "file": "skills/copywriter/examples/raha-reopening-platform.md",
-          "line": 23,
-          "says": "example writes Gulf warm unasked",
-          "becomes": "state client asked, or MSA"
-        },
-        {
-          "file": "skills/copywriter/examples/raha-reopening-platform.md",
-          "line": 84,
-          "says": "film voice in Gulf",
-          "becomes": "state client asked, or MSA"
-        },
-        {
           "file": [
             "skills/arabic-editor/frameworks/",
             "arabic-keywords-hashtags-handles.md"
