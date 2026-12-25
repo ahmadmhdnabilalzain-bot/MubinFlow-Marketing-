@@ -610,12 +610,6 @@
 "becomes": "45 to 75"
 },
 {
-"file": "skills/business-kit/library/j3/make-the-document.md",
-"line": 79,
-"says": "45 to 90",
-"becomes": "45 to 75"
-},
-{
 "file": "skills/design-foundations/type/measure-leading-tracking.md",
 "line": 13,
 "says": "60 to 75",
@@ -974,12 +968,6 @@
 "line": 59,
 "says": "Worked sign: 133 mm letters at 4 mm per metre.",
 "becomes": "Same as the answer for signs."
-},
-{
-"file": "skills/business-kit/library/j3/sector-retail.md",
-"line": 25,
-"says": "Window headline at least 100 mm from 3 m.",
-"becomes": "No change; a headline may exceed the floor."
 },
 {
 "file": "skills/graphic-designer/scripts/sign-size-check.mjs",
@@ -1678,18 +1666,6 @@
 "line": 55,
 "says": "Stitchable up to 64 pages.",
 "becomes": "Keep; a limit of the machine, not the default."
-},
-{
-"file": "skills/business-kit/playbooks/plan-the-book-print.md",
-"line": 136,
-"says": "Stitching works best at 64 pages or fewer.",
-"becomes": "Keep as the source; 48 is our default."
-},
-{
-"file": "skills/business-kit/playbooks/plan-the-book-print.md",
-"line": 138,
-"says": "A second printer: 8 to 60 pages, 100 at most.",
-"becomes": "Keep as the source; the printer sheet decides."
 },
 {
 "file": "skills/business-kit/library/f2/make-diaries.md",

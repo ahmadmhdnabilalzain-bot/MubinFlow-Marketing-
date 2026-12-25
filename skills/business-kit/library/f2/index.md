@@ -34,8 +34,6 @@ and why (4gx). Nothing here is a default; the brief decides.
 
 ## Example, script, evals
 
-- [Najma Opticals spec](najma-print-spec.md): one job through
-  the playbook, checks run.
 - `scripts/print-checks.mjs` (tests beside it): `fit`, `spine`, `tac`,
   `grain`, `stitch`.
 - Questions with keys: `evals/business-kit/f2-questions.md`.

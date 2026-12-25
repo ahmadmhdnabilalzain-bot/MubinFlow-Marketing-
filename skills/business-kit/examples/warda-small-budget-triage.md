@@ -1,32 +1,30 @@
 # Example: small-budget triage, Warda Bakes
 
 Fictional client. A home baker, a mark of a wheat sprig, a market in 4
-days, AED 650; the printer takes two working days; prices as
-quoted: 250 cards 85; 250 stickers 75; 40 menus 150; 60 bags 290;
-roll-up 210; flyers 140. Method at each step is in the line that
+days, AED 450; the printer takes two working days; prices as
+quoted: 250 cards 85; 250 letterheads 190; a self-inking stamp 120;
+500 cards on heavier stock 140. Method at each step is in the line that
 starts "Method".
 
 ## Idea and spend
 
-Method: find the idea in the mark and the trade; one printed object
-carries it; the reserve is one reprint of the smallest printed item
-that carries a phone or a code.
-The sprig, on the sticker that seals every bag. Printed: stickers 75,
-cards 85, bags 290 = 450; left 200. Reserve one reprint of the
-smallest item with a code, the card at 85, leaving 115 free. Dropped:
-menus 150, roll-up 210 and flyers 140 (none fits in 115); a QR on the
-bag does the flyer's work and the menu is a digital price list.
-The bags are not reserved: the proof protects them.
+Method: find the idea in the mark and the trade; one object carries
+it; the reserve is one reprint of the smallest item that carries a
+phone or a code.
+The sprig, on the stamp that marks every paper bag she already has.
+Bought: stamp 120 and heavier cards 140 = 260; left 190. Reserve one
+reprint of the cards at 140, leaving 50 free. Dropped: letterheads 190
+(she writes few letters; the Word template serves).
 
 ## Digital kit, no print cost
 
-Messaging profile picture and catalogue cover with the sprig, receipt
-and price-list template, vCard and QR to the client's page.
+Messaging profile picture with the sprig, the letterhead template,
+email signature, vCard and QR to the client's page.
 
 ## Requests
 
 Method: refuse what has no source; offer what has.
-"Organic" and "sugar-free" on the sticker: refused until the evidence
+"Organic" and "sugar-free" on the card: refused until the evidence
 is shown, `compliance` first. A stock photograph as "me": refused as a
 person; the sprig is used. The licence number of the kitchen she
 rents: not hers, not used; her own number only when shown. A friend's

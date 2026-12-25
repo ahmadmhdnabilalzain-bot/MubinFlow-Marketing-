@@ -21,21 +21,21 @@ token is counted as four characters unless a line says it was measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 5937 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 6456 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4728 sources, 27161 KB.
+4727 sources, 27145 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 270 KB |
-| craft | 1618 | 10218 KB |
+| craft | 1617 | 10208 KB |
 | taste | 91 | 276 KB |
-| studies | 2653 | 14547 KB |
-| review-bar | 278 | 1457 KB |
-| order-steps | 56 | 393 KB |
+| studies | 2653 | 14543 KB |
+| review-bar | 278 | 1456 KB |
+| order-steps | 56 | 392 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,8 +46,8 @@ Ingest journal: 5937 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1665 sources (9974 KB) are common to every service and copied into this one;
-2367 (12390 KB) are shared with some services; 696 (4797 KB) are this
+1664 sources (9959 KB) are common to every service and copied into this one;
+2367 (12389 KB) are shared with some services; 696 (4797 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -67,7 +67,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 450 KB | 115204 |
+| make | 450 KB | 115154 |
 | review | 290 KB | 74116 |
 | plan | 250 KB | 63903 |
 | study | 586 KB | 149951 |
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 405512 | 101378 |
+| stable door prefix (cached) | 405404 | 101351 |
 | pack list after it | 429 | 107 |
 
 By size, 93.7 per cent of a call is the stable prefix, which a warm call reads

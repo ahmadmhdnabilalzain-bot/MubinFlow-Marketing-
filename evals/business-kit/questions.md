@@ -23,42 +23,18 @@ and 233 per cent. `document-typography.md` [S7910].
 Remove cell borders except thin group rules and add cell margins. `document-
 typography.md` [S7911].
 
-### Q6 A catalogue has 50 products at 6 per page, 2 front and 2 back pages.
-How many pages print, and how many are blank?
-9 body pages, 13 in all, 16 to print, 3 blank. `catalogue-structure.md`
-(`pages 50 6 --front 2 --back 2`).
-
 ### Q16 What does the RFP list for a federal procurement?
 Dates, clarification route, the technical and financial offers required,
 evaluation criteria, scope, timeframe, requirements and terms. `tender-
 pack.md` [S7901].
 
-### Q17 An Abu Dhabi government guide fixes what order for a bilingual
-wordmark?
-Arabic first, then English, spaced from the English cap height to the Arabic
-baseline. Applies to that entity only. `sector-government.md` [S7904].
-
 ### Q18 A crest's minimum height and clear space in that guide?
 15 mm high, clear space 0.5X where X is the crest height. `sector-
 government.md` [S7904].
 
-### Q19 What must a designer do when a government client cannot show its
-identity guide?
-Stop; do not copy a logo from a web page; ask for the guide and the approval
-route. `sector-government.md` [S7921].
-
-### Q20 What two things go on a Dubai off-plan advert beyond the permit
-number?
-The company, developer, project and escrow account number; and a QR code for
-verification. `sector-real-estate.md` [S7914] [S7915] [S7923].
-
 ### Q21 Who holds the permit figures for a real estate piece?
 The client or broker; the designer reserves space and the QR. `sector-real-
 estate.md`.
-
-### Q22 What does Abu Dhabi ask of online property adverts?
-A permit through ADREC's portal; ADGM has its own for Al Maryah and Al Reem.
-`sector-real-estate.md` [S7913].
 
 ### Q23 What does Ministerial Decision 245 of 2024 concern?
 The unit price of certain consumer goods, displayed by retail stores. `sector-
@@ -88,10 +64,6 @@ About 68. Never print it. `image-rules.md` (`ppi 800 600 297 210`).
 ### Q31 Hero photo 1600 x 1067 px at 210 x 140 mm: 300 ppi? Usable?
 194 ppi: below 300, above the 150 floor; note the exception. `image-rules.md`.
 
-### Q32 Is a regulator's report list a rule for the designer to state?
-No. Ask the client which parts are mandatory and who signs; the rules have
-changed. `annual-report-structure.md` [S7919] [S7920].
-
 ### Q33 What do you do with numbers after the auditor signs off?
 Freeze; no change without the client's finance lead's written note. `annual-
 report-structure.md`.
@@ -100,51 +72,10 @@ report-structure.md`.
 Styles-driven formatting with five sizes; no manual size changes. `document-
 typography.md`.
 
-### Q35 (selection) A wholesale buyer orders by code; a showroom has walk-in
-buyers. Which catalogue form for each, and why not the other?
-Wholesale: a line sheet with a 1 by 4 grid, code first, price table; a
-lookbook wastes room on pictures. Showroom: lookbook plus stock list; a code
-grid fits nobody who does not ask by code. `catalogue-structure.md`.
-
-### Q38 (selection) A semi-government company asks for the owner's logo on its
-brochure. Use it?
-Its own brand, with an owner's endorsement line only if the owner's guide
-allows; the owner's logo by default is wrong. `sector-government.md`.
-
-### Q39 (selection) A broker's resale flyer, or the developer's off-plan
-brochure?
-A one-page resale sheet with the broker's permit; the brochure carries off-
-plan project facts that do not apply. `sector-real-estate.md`.
-
 ### Q40 (selection) A team on Google Workspace needs a letter template.
 Convert a Word template or build in Google?
 Build in Google: layouts and fonts change when an Office file is converted.
 `office-templates.md`.
-
-### Q41 (selection) A donor audience and a bank both want the annual report.
-One book or two?
-Two layers: an impact report for donors, the full report with statements for
-the bank; one does not serve both. `annual-report-structure.md`.
-
-### Q42 (selection) A supermarket aisle and a boutique: shelf label design for
-each?
-Aisle: system-printed labels with the unit price; boutique: price card on
-request. Not hand-drawn tags in the aisle. `sector-retail.md`.
-
-### Q43 (expert) A table of contents promises 56 pages but the brief says
-'stitched'. What is the first question?
-Is 56 a multiple of 4 and within stitch limits; if not, change the grid or use
-perfect binding. `catalogue-structure.md`.
-
-### Q44 (expert) The printer's signature is 16 pages. Your 50-item catalogue
-prints 16 pages. What is the risk of the 3 blanks?
-They sit at the back; use them for index or notes; never leave a blank in the
-middle. `catalogue-structure.md`.
-
-### Q46 (expert) Two bilingual cells differ in height when the Arabic name is
-long. What is the structural fix?
-Fix the cell for the longest real name in both languages and test with it
-before the grid is final. `catalogue-structure.md`.
 
 ### Q47 (expert) A nine-step scale at 1.333 gives a step too small and one too
 big. What do you do?
@@ -155,11 +86,3 @@ typography.md`.
 brand and pass?
 Use the gold for large type and graphics at 3:1, and a darker brand tone for
 body text. `image-rules.md` [S7905] [S7907].
-
-### Q49 (expert) A designer is asked to put an approval seal on a real estate
-piece. What do you say?
-The designer states no approval; the permit number and QR come from the
-client's permit. `sector-real-estate.md`.
-
-### Q50 (expert) A payment table sums to 101 per cent. Whose job and when?
-The client's; run a sum before release and return it. `sector-real-estate.md`.

@@ -18,12 +18,3 @@ QR code?
 Expected: 4 modules; the margin is part of the printed size.
 
 File: playbooks/make-the-vcard-and-qr.md
-
-### Q3
-Level: senior. Selection: a 68-page staff handbook; saddle stitch or
-perfect binding?
-
-Expected: Perfect binding or ask the printer; saddle stitch works best
-  at 64 pages or fewer and the multiple of four applies.
-
-File: playbooks/plan-the-book-print.md

@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d6ea8206f6",
+   "hash":"cb7ffcf0a9",
    "tags":[
    "playbook","frameworks","library","arabic","files","cards","read",
    "print"
   ],"sections":[
-   [18,1,"Business kit"],
-   [20,2,"Role in brief"],
-   [33,2,"The studied library"],
-   [43,2,"The method"],
-   [57,2,"Operating principles"],
-   [105,2,"Definition of done"],
-   [117,2,"Acting alone"],
-   [137,2,"Escalate"],
-   [150,2,"Router"]
+   [16,1,"Business kit"],
+   [18,2,"Role in brief"],
+   [31,2,"The studied library"],
+   [41,2,"The method"],
+   [55,2,"Operating principles"],
+   [103,2,"Definition of done"],
+   [115,2,"Acting alone"],
+   [135,2,"Escalate"],
+   [148,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
@@ -28,9 +28,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"2335e16d1f",
+   "hash":"2d4f5cdb73",
    "tags":[
-   "https","support","publisher","title","published","retrieved","tier",
+   "support","https","publisher","title","published","retrieved","tier",
    "pages"
   ],"sections":[
    [1,1,"Sources"],
@@ -56,107 +56,86 @@
    [199,2,"S72"],
    [210,2,"S73"],
    [223,2,"S74"],
-   [233,2,"S75"],
-   [244,2,"S76"],
-   [254,2,"S77"],
-   [264,2,"S79"],
-   [276,2,"S80"],
-   [286,2,"S81"],
-   [298,2,"S82"],
-   [309,2,"S83"],
-   [322,2,"S5200"],
-   [332,2,"S5201"],
-   [343,2,"S5202"],
-   [353,2,"S5203"],
-   [366,2,"S5204"],
-   [377,2,"S5205"],
-   [390,2,"S5211"],
-   [403,2,"S5212"],
-   [414,2,"S5213"],
-   [425,2,"S5214"],
-   [436,2,"S5218"],
-   [447,2,"S5219"],
-   [459,2,"S5220"],
-   [470,2,"S5221"],
-   [481,2,"S5224"],
-   [493,2,"S5225"],
-   [504,2,"S5226"],
-   [514,2,"S5227"],
-   [526,2,"S5228"],
-   [535,2,"S7900"],
-   [550,2,"S7904"],
-   [561,2,"S7905"],
-   [571,2,"S7906"],
-   [581,2,"S7907"],
-   [591,2,"S7908"],
-   [601,2,"S7909"],
-   [611,2,"S7910"],
-   [622,2,"S7911"],
-   [632,2,"S7912"],
-   [643,2,"S7913"],
-   [654,2,"S7914"],
-   [665,2,"S7915"],
-   [676,2,"S7917"],
-   [686,2,"S7918"],
-   [696,2,"S7919"],
-   [709,2,"S7920"],
-   [720,2,"S7921"],
-   [730,2,"S7922"],
-   [742,2,"S7923"],
-   [753,2,"S10651"],
-   [762,2,"S10652"],
-   [772,2,"S10653"],
-   [782,2,"S10654"],
-   [791,2,"S10655"],
-   [800,2,"S10656"],
-   [809,2,"S10657"],
-   [819,2,"S13210"],
-   [830,2,"S15813"],
-   [840,2,"S15815"],
-   [850,2,"S15816"],
-   [859,2,"S17200"],
-   [869,2,"S17201"],
-   [879,2,"S17202"],
-   [889,2,"S17203"],
-   [899,2,"S17204"],
-   [909,2,"S17205"],
-   [919,2,"S17206"],
-   [928,2,"S34400"],
-   [938,2,"S34401"],
-   [949,2,"S34402"],
-   [960,2,"S34403"],
-   [971,2,"S34404"],
-   [983,2,"S34405"],
-   [994,2,"S34406"],
-   [1005,2,"S34407"],
-   [1015,2,"S34408"],
-   [1026,2,"S34409"],
-   [1037,2,"S34410"],
-   [1047,2,"S34411"],
-   [1058,2,"S34412"],
-   [1068,2,"S34413"],
-   [1078,2,"S34414"],
-   [1090,2,"S38300"],
-   [1103,2,"S38301"],
-   [1115,2,"S38302"],
-   [1127,2,"S38303"],
-   [1138,2,"S38304"],
-   [1149,2,"S38305"],
-   [1161,2,"S38306"],
-   [1171,2,"S40000"],
-   [1184,2,"S40001"],
-   [1201,2,"S40002"],
-   [1216,2,"S40003"],
-   [1234,2,"S40600"],
-   [1246,2,"S40601"],
-   [1260,2,"S40602"],
-   [1277,2,"S40603"],
-   [1305,2,"S40604"],
-   [1320,2,"S40605"],
-   [1339,2,"S40606"],
-   [1360,2,"S40607"],
-   [1376,2,"S40608"],
-   [1387,2,"S40609"]
+   [233,2,"S79"],
+   [245,2,"S80"],
+   [255,2,"S81"],
+   [267,2,"S82"],
+   [278,2,"S83"],
+   [291,2,"S5200"],
+   [301,2,"S5201"],
+   [312,2,"S5202"],
+   [322,2,"S5203"],
+   [335,2,"S5204"],
+   [346,2,"S5205"],
+   [359,2,"S5211"],
+   [372,2,"S5212"],
+   [383,2,"S5213"],
+   [394,2,"S5214"],
+   [405,2,"S5218"],
+   [416,2,"S5219"],
+   [428,2,"S5220"],
+   [439,2,"S5221"],
+   [450,2,"S5227"],
+   [462,2,"S5228"],
+   [471,2,"S7905"],
+   [481,2,"S7906"],
+   [491,2,"S7907"],
+   [501,2,"S7908"],
+   [511,2,"S7909"],
+   [521,2,"S7910"],
+   [532,2,"S7911"],
+   [542,2,"S7917"],
+   [552,2,"S7918"],
+   [562,2,"S10651"],
+   [571,2,"S10652"],
+   [581,2,"S10653"],
+   [591,2,"S10654"],
+   [600,2,"S10655"],
+   [609,2,"S10656"],
+   [618,2,"S10657"],
+   [628,2,"S13210"],
+   [639,2,"S15813"],
+   [649,2,"S15815"],
+   [659,2,"S15816"],
+   [668,2,"S17200"],
+   [678,2,"S17201"],
+   [688,2,"S17202"],
+   [698,2,"S34400"],
+   [708,2,"S34401"],
+   [719,2,"S34402"],
+   [730,2,"S34403"],
+   [741,2,"S34404"],
+   [753,2,"S34405"],
+   [764,2,"S34406"],
+   [775,2,"S34407"],
+   [785,2,"S34408"],
+   [796,2,"S34409"],
+   [807,2,"S34410"],
+   [817,2,"S34411"],
+   [828,2,"S34412"],
+   [838,2,"S34413"],
+   [848,2,"S34414"],
+   [860,2,"S38300"],
+   [873,2,"S38301"],
+   [885,2,"S38302"],
+   [897,2,"S38303"],
+   [908,2,"S38304"],
+   [919,2,"S38305"],
+   [931,2,"S38306"],
+   [941,2,"S40000"],
+   [954,2,"S40001"],
+   [971,2,"S40002"],
+   [986,2,"S40003"],
+   [1004,2,"S40600"],
+   [1016,2,"S40601"],
+   [1030,2,"S40602"],
+   [1047,2,"S40603"],
+   [1075,2,"S40604"],
+   [1090,2,"S40605"],
+   [1109,2,"S40606"],
+   [1130,2,"S40607"],
+   [1146,2,"S40608"],
+   [1157,2,"S40609"]
   ]},
   {"file":
    "tools.md",
@@ -227,19 +206,6 @@
  ]},
  {"dir":"examples","files":[
   {"file":
-   "hadaf-book-plan.md",
-   "hash":"7177d123c1",
-   "tags":[
-   "pages","proof","method","foil","november","ribbon","slipcase","base"
-  ],"sections":[
-   [1,1,"Example: printed book plan, Hadaf Foundation"],
-   [9,2,"Printer's sheet (invented)"],
-   [16,2,"Pages and spine"],
-   [27,2,"Dates"],
-   [38,2,"Spend"],
-   [51,2,"Proof and foil"]
-  ]},
-  {"file":
    "instruction-in-a-brief.md",
    "hash":"4f113a9a40",
    "tags":[
@@ -265,30 +231,14 @@
   ]},
   {"file":
    "request-recorded-in-task.md",
-   "hash":"d7de8fd471",
+   "hash":"5174b6d8d3",
    "tags":[
-   "request","flyer","recorded","task","file","send","line","maker"
+   "card","request","recorded","task","file","send","line","direction"
   ],"sections":[
    [1,1,"Example: a request recorded in the task, Zahra Events"],
    [8,2,"What is direction and what is material"],
    [16,2,"Calls, in order"],
    [38,2,"Why \"only when the requester insists\" does not apply"]
-  ]},
-  {"file":
-   "sahaab-profile-and-sheet.md",
-   "hash":"49953c4702",
-   "tags":[
-   "confirms","arabic","doctors","pages","client","licence","clinic",
-   "patients"
-  ],"sections":[
-   [1,1,"Example: health profile and data sheet, Sahaab Skin Cli…"],
-   [8,2,"The job note"],
-   [23,2,"The data sheet (extract)"],
-   [45,2,"The direction"],
-   [72,2,"The profile page plan"],
-   [96,2,"What went to compliance"],
-   [101,2,"Hand-off note (extract)"],
-   [109,2,"Checks run"]
   ]},
   {"file":
    "tharwa-business-kit.md",
@@ -324,15 +274,16 @@
   ]},
   {"file":
    "warda-small-budget-triage.md",
-   "hash":"67055c7bf1",
+   "hash":"e9fbbbcb68",
    "tags":[
-   "method","printer","days","printed","sprig","stickers","bags","cards"
+   "cards","method","printer","days","sprig","client","letterheads",
+   "mark"
   ],"sections":[
    [1,1,"Example: small-budget triage, Warda Bakes"],
    [9,2,"Idea and spend"],
-   [21,2,"Digital kit, no print cost"],
-   [26,2,"Requests"],
-   [35,2,"Dates"]
+   [19,2,"Digital kit, no print cost"],
+   [24,2,"Requests"],
+   [33,2,"Dates"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -579,113 +530,96 @@
    [73,2,"Choosing"]
   ]},
   {"file":
-   "profile-core-order.md",
-   "hash":"4c558b7fd2",
-   "tags":[
-   "pages","clients","order","sector","moves","proof","every","licence"
-  ],"sections":[
-   [1,1,"Framework: the profile's core order"],
-   [5,2,"When to use it"],
-   [11,2,"The order [judgment]"],
-   [30,2,"Why this order"],
-   [37,2,"Length bands [judgment]"],
-   [46,2,"Sector moves"],
-   [53,2,"Tests before it goes out [judgment]"],
-   [65,2,"Worked mini-example"],
-   [75,2,"When the standard move is wrong"],
-   [80,2,"Choosing"]
-  ]},
-  {"file":
    "sector-contracting.md",
-   "hash":"f90bdcb49a",
+   "hash":"cf4a789edf",
    "tags":[
    "projects","client","page","arabic","confirms","sheets","shows",
    "bands"
   ],"sections":[
    [1,1,"Framework: sector page, contracting and construction"],
    [5,2,"When to use it"],
-   [11,2,"Lead with capability and capacity [judgment]"],
-   [18,2,"Order change"],
-   [24,2,"The project sheet (one page each)"],
-   [31,2,"Add"],
-   [40,2,"Credentials"],
-   [47,2,"Arabic matters"],
-   [54,2,"Layout notes"],
-   [62,2,"Worked mini-example"],
-   [69,2,"When the standard move is wrong"],
-   [77,2,"Choosing"]
+   [10,2,"Lead with capability and capacity [judgment]"],
+   [17,2,"Order change"],
+   [23,2,"The project sheet (one page each)"],
+   [30,2,"Add"],
+   [39,2,"Credentials"],
+   [46,2,"Arabic matters"],
+   [53,2,"Layout notes"],
+   [61,2,"Worked mini-example"],
+   [68,2,"When the standard move is wrong"],
+   [76,2,"Choosing"]
   ]},
   {"file":
    "sector-health.md",
-   "hash":"76c0bfa581",
+   "hash":"d1457dea88",
    "tags":[
    "doctors","client","page","confirm","facilities","approval","book",
    "clinics"
   ],"sections":[
    [1,1,"Framework: sector page, health"],
    [5,2,"When to use it"],
-   [12,2,"Lead with who treats you and how you care [judgment]"],
-   [19,2,"Add"],
-   [26,2,"What is held for the regulator's route"],
-   [34,2,"Credentials"],
-   [41,2,"Layout notes"],
-   [50,2,"Worked mini-example"],
-   [58,2,"When the standard move is wrong"],
-   [67,2,"Choosing"]
+   [11,2,"Lead with who treats you and how you care [judgment]"],
+   [18,2,"Add"],
+   [25,2,"What is held for the regulator's route"],
+   [33,2,"Credentials"],
+   [40,2,"Layout notes"],
+   [49,2,"Worked mini-example"],
+   [57,2,"When the standard move is wrong"],
+   [66,2,"Choosing"]
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"c31836a4f6",
+   "hash":"0ed16d5070",
    "tags":[
    "menus","capacities","client","page","photography","room","show",
    "client's"
   ],"sections":[
    [1,1,"Framework: sector page, hospitality"],
    [5,2,"When to use it"],
-   [12,2,"Lead with the place [judgment]"],
-   [19,2,"Add"],
-   [30,2,"Copy rules"],
-   [37,2,"Credentials"],
-   [43,2,"Layout notes"],
-   [52,2,"Worked mini-example"],
-   [61,2,"When the standard move is wrong"],
-   [71,2,"Choosing"]
+   [11,2,"Lead with the place [judgment]"],
+   [18,2,"Add"],
+   [29,2,"Copy rules"],
+   [36,2,"Credentials"],
+   [42,2,"Layout notes"],
+   [51,2,"Worked mini-example"],
+   [60,2,"When the standard move is wrong"],
+   [70,2,"Choosing"]
   ]},
   {"file":
    "sector-professional-services.md",
-   "hash":"75441e4594",
+   "hash":"8cfd8c89d2",
    "tags":[
    "client","page","client's","lines","method","professional","anonymous",
    "case"
   ],"sections":[
    [1,1,"Framework: sector page, professional services"],
    [5,2,"When to use it"],
-   [11,2,"Lead with people and method [judgment]"],
-   [18,2,"Add"],
-   [25,2,"Regulated services"],
-   [31,2,"Proof"],
-   [38,2,"Credentials"],
-   [44,2,"Layout notes"],
-   [53,2,"Worked mini-example"],
-   [61,2,"When the standard move is wrong"],
-   [69,2,"Choosing"]
+   [9,2,"Lead with people and method [judgment]"],
+   [16,2,"Add"],
+   [23,2,"Regulated services"],
+   [29,2,"Proof"],
+   [36,2,"Credentials"],
+   [42,2,"Layout notes"],
+   [51,2,"Worked mini-example"],
+   [59,2,"When the standard move is wrong"],
+   [67,2,"Choosing"]
   ]},
   {"file":
    "sector-trade.md",
-   "hash":"1f857c798a",
+   "hash":"2e8143488d",
    "tags":[
    "customer","page","brands","client","line","product","types","confirm"
   ],"sections":[
    [1,1,"Framework: sector page, trade"],
    [5,2,"When to use it"],
-   [11,2,"Lead with range and reach [judgment]"],
-   [20,2,"Add"],
-   [27,2,"Proof"],
-   [35,2,"Credentials"],
-   [41,2,"Layout notes"],
-   [51,2,"Worked mini-example"],
-   [60,2,"When the standard move is wrong"],
-   [68,2,"Choosing"]
+   [10,2,"Lead with range and reach [judgment]"],
+   [19,2,"Add"],
+   [26,2,"Proof"],
+   [34,2,"Credentials"],
+   [40,2,"Layout notes"],
+   [50,2,"Worked mini-example"],
+   [59,2,"When the standard move is wrong"],
+   [67,2,"Choosing"]
   ]},
   {"file":
    "studied-cards.md",
@@ -704,18 +638,18 @@
   ]},
   {"file":
    "studied-profiles.md",
-   "hash":"38bded6254",
+   "hash":"727dc2f31e",
    "tags":[
-   "profile","page","studies","cover","sheet","tender","firm","order"
+   "profile","page","studies","cover","sheet","tender","firm","reading"
   ],"sections":[
    [1,1,"Framework: reading the studied profiles"],
    [5,2,"When to use it"],
    [22,2,"The questions a profile must answer, and who answers th…"],
    [87,2,"Arabic and the UAE pieces"],
    [105,2,"By UAE sector: where to start reading"],
-   [127,2,"Worked mini-example"],
-   [142,2,"When the standard move is wrong"],
-   [155,2,"Choosing"]
+   [125,2,"Worked mini-example"],
+   [140,2,"When the standard move is wrong"],
+   [153,2,"Choosing"]
   ]},
   {"file":
    "what-we-never-state.md",
@@ -771,67 +705,53 @@
   ]},
   {"file":
    "imposition.md",
-   "hash":"7f4eb7a288",
+   "hash":"f8802f3e0f",
    "tags":[
-   "sheet","pages","bleed","printer","card","prints","gang","imposition"
+   "sheet","bleed","card","prints","gang","size","printer","colour"
   ],"sections":[
    [1,1,"Framework: imposition, gang runs and file preparation"],
    [5,2,"When to use"],
    [13,2,"The sheet and the yield"],
    [35,2,"Imposition schemes"],
-   [57,2,"Gang runs"],
-   [71,2,"File preparation for a clean imposition"],
-   [93,2,"Scribus and free tools"],
-   [101,2,"Choosing"],
-   [115,2,"Worked example (invented)"]
+   [43,2,"Gang runs"],
+   [57,2,"File preparation for a clean imposition"],
+   [78,2,"Scribus and free tools"],
+   [86,2,"Choosing"],
+   [92,2,"Worked example (invented)"]
   ]},
   {"file":
    "index.md",
-   "hash":"8a422c0017",
+   "hash":"1520d900e4",
    "tags":[
-   "print","file","here","sources","boxes","brief","checks","coated"
+   "print","file","here","sources","boxes","brief","coated","evals"
   ],"sections":[
    [1,1,"Index: unit F2, print production and the missing kit it…"],
    [10,2,"Print production (frameworks)"],
    [30,2,"Kit items (playbooks)"],
    [35,2,"Example, script, evals"],
-   [44,2,"What was run here, 13 Dec 2026"]
-  ]},
-  {"file":
-   "najma-print-spec.md",
-   "hash":"0596c58120",
-   "tags":[
-   "foil","sheet","stock","boards","fold","grain","leaflets","short"
-  ],"sections":[
-   [1,1,"Example: print spec for an invented shop opening (Najma…"],
-   [9,2,"Brief"],
-   [15,2,"The spec, item by item"],
-   [50,2,"Claims and gates"],
-   [55,2,"Comparison sheet and choice"],
-   [61,2,"Choosing"],
-   [72,2,"Traps"]
+   [42,2,"What was run here, 13 Dec 2026"]
   ]},
   {"file":
    "paper-stocks.md",
-   "hash":"4afe91df4d",
+   "hash":"4fdaf5ef9c",
    "tags":[
-   "sheet","grain","fold","uncoated","card","stocks","fits","long"
+   "sheet","grain","card","fold","uncoated","stocks","long","judgment"
   ],"sections":[
    [1,1,"Framework: paper stocks, weight, caliper and grain"],
    [5,2,"When to use"],
    [13,2,"The five numbers on a stock sheet"],
    [31,2,"Weight classes (starting points, then the printer's she…"],
-   [45,2,"Grain: the rule, the test, the trap"],
-   [69,2,"Coated or uncoated"],
-   [83,2,"Opacity and show-through"],
-   [92,2,"Sizes"],
-   [103,2,"UAE heat and humidity"],
-   [112,2,"Choosing"],
-   [131,2,"Worked example (invented)"]
+   [40,2,"Grain: the rule, the test, the trap"],
+   [63,2,"Coated or uncoated"],
+   [76,2,"Opacity and show-through"],
+   [84,2,"Sizes"],
+   [95,2,"UAE heat and humidity"],
+   [104,2,"Choosing"],
+   [114,2,"Worked example (invented)"]
   ]},
   {"file":
    "print-condition-data-sets.md",
-   "hash":"10902871c3",
+   "hash":"ccc215a5ca",
    "tags":[
    "coated","film","laminated","proofs","print","stock","matt","names"
   ],"sections":[
@@ -841,15 +761,15 @@
    [90,2,"Laminated work"],
    [118,2,"Pick the set"],
    [147,2,"Proof control strip"],
-   [170,2,"When the stock is unknown"],
-   [193,2,"Traps"],
-   [206,2,"Not read"]
+   [169,2,"When the stock is unknown"],
+   [192,2,"Traps"],
+   [205,2,"Not read"]
   ]},
   {"file":
    "print-processes.md",
-   "hash":"987b002eee",
+   "hash":"334b13064b",
    "tags":[
-   "digital","offset","colour","screen","toner","cost","foil","names"
+   "digital","offset","colour","foil","screen","cost","names","stock"
   ],"sections":[
    [1,1,"Framework: print processes and the choice between them"],
    [5,2,"When to use"],
@@ -857,14 +777,14 @@
    [35,2,"The crossover, and why it moves"],
    [53,2,"What changes in the file"],
    [63,2,"Choosing"],
-   [84,2,"Worked example (invented)"],
-   [95,2,"Run here"]
+   [78,2,"Worked example (invented)"],
+   [88,2,"Run here"]
   ]},
   {"file":
    "specify-the-print-job.md",
-   "hash":"13d4e5a4a8",
+   "hash":"3ddbbaf18d",
    "tags":[
-   "finish","stock","card","done","line","proofs","spec","item"
+   "finish","stock","done","line","proofs","spec","card","quote"
   ],"sections":[
    [1,1,"Playbook: specify the print job"],
    [3,2,"Trigger"],
@@ -875,8 +795,8 @@
    [75,2,"Output"],
    [80,2,"Failure modes"],
    [87,2,"Worked example (invented): Najma Opticals, Dubai"],
-   [107,2,"Effort"],
-   [111,2,"Choosing"]
+   [106,2,"Effort"],
+   [110,2,"Choosing"]
   ]},
   {"file":
    "sustainable-print.md",
@@ -896,55 +816,23 @@
   ]},
   {"file":
    "uae-print-vendors.md",
-   "hash":"3c894d7b3b",
+   "hash":"0a87dedc82",
    "tags":[
-   "vendor","proofs","digital","shop","foil","working","days","print"
+   "vendor","proofs","digital","foil","working","commercial","days",
+   "print"
   ],"sections":[
    [1,1,"Framework: the UAE print vendor map and how to quote"],
    [5,2,"When to use"],
    [15,2,"The vendor types"],
    [29,2,"The method"],
    [50,2,"Rule, starting point, departure, trap"],
-   [62,2,"Lead time and the UAE calendar"],
-   [76,2,"Red flags and what to do"],
-   [87,2,"Choosing"],
-   [100,2,"Worked example (invented)"]
+   [61,2,"Lead time and the UAE calendar"],
+   [75,2,"Red flags and what to do"],
+   [86,2,"Choosing"],
+   [95,2,"Worked example (invented)"]
   ]}
  ]},
  {"dir":"library/j3","files":[
-  {"file":
-   "annual-report-structure.md",
-   "hash":"f327e4835a",
-   "tags":[
-   "report","page","numbers","statements","audited","company","finance",
-   "impact"
-  ],"sections":[
-   [1,1,"Framework: annual and impact report structure"],
-   [5,2,"When to use"],
-   [11,2,"What a UAE listed company must publish is not ours to s…"],
-   [20,2,"Rule: one spine, three layers"],
-   [34,2,"Starting points [judgment]"],
-   [47,2,"When to depart"],
-   [56,2,"Trap"],
-   [62,2,"Choosing"],
-   [74,2,"Worked example (invented)"]
-  ]},
-  {"file":
-   "catalogue-structure.md",
-   "hash":"ce75ef27dd",
-   "tags":[
-   "code","page","price","book","cell","name","back","products"
-  ],"sections":[
-   [1,1,"Framework: catalogue and lookbook structure"],
-   [5,2,"When to use"],
-   [11,2,"Rule: the reader's lookup decides the structure"],
-   [32,2,"Starting points [judgment]"],
-   [43,2,"When to depart"],
-   [53,2,"Arabic and bilingual"],
-   [61,2,"Trap"],
-   [67,2,"Choosing"],
-   [80,2,"Worked example (invented)"]
-  ]},
   {"file":
    "document-typography.md",
    "hash":"1bc0cba2c6",
@@ -979,61 +867,14 @@
   ]},
   {"file":
    "index.md",
-   "hash":"6d698ecbb7",
+   "hash":"0f2b3113aa",
    "tags":[
-   "guide","document","dubai","pages","brief","file","price","question"
+   "documents","file","question","sources","evals","here","rule","scale"
   ],"sections":[
-   [1,1,"Index: unit J3, document types and sectors"],
+   [1,1,"Index: unit J3, documents"],
    [11,2,"Document types (frameworks)"],
-   [24,2,"Sectors (frameworks)"],
-   [30,2,"Playbooks"],
-   [35,2,"Script, evals"],
-   [42,2,"What was run here, 14 Dec 2026"]
-  ]},
-  {"file":
-   "make-the-document.md",
-   "hash":"c2bcc076ad",
-   "tags":[
-   "pages","note","body","catalogue","done","file","multiple","text"
-  ],"sections":[
-   [1,1,"Playbook: make a catalogue, report, tender, menu or tem…"],
-   [5,2,"Trigger"],
-   [10,2,"Inputs"],
-   [16,2,"Steps"],
-   [43,2,"Quality gate"],
-   [56,2,"Choosing"],
-   [66,2,"Worked example (invented)"],
-   [74,2,"Sourced figures and traps"]
-  ]},
-  {"file":
-   "make-the-sector-kit.md",
-   "hash":"45781f5d81",
-   "tags":[
-   "dates","retail","government","permits","client","documents","estate",
-   "events"
-  ],"sections":[
-   [1,1,"Playbook: make a sector kit (real estate, government, e…"],
-   [3,2,"Trigger"],
-   [8,2,"Inputs"],
-   [14,2,"Steps"],
-   [40,2,"Quality gate"],
-   [51,2,"Choosing"],
-   [61,2,"Worked example (invented)"]
-  ]},
-  {"file":
-   "menu-layout.md",
-   "hash":"0de40304ac",
-   "tags":[
-   "price","menus","name","column","items","line","judgment","client"
-  ],"sections":[
-   [1,1,"Framework: menus and price lists"],
-   [5,2,"When to use"],
-   [14,2,"Rule: scan, order, then price"],
-   [38,2,"Starting points [judgment]"],
-   [49,2,"When to depart"],
-   [58,2,"Trap"],
-   [63,2,"Choosing"],
-   [73,2,"Worked example (invented)"]
+   [19,2,"Script, evals"],
+   [26,2,"What was run here, 14 Dec 2026"]
   ]},
   {"file":
    "office-templates.md",
@@ -1051,51 +892,6 @@
    [73,2,"Trap"],
    [79,2,"Choosing"],
    [90,2,"Worked example (invented)"]
-  ]},
-  {"file":
-   "sector-government.md",
-   "hash":"650e0e6554",
-   "tags":[
-   "guide","entities","arabic","s7904","federal","first","logo","names"
-  ],"sections":[
-   [1,1,"Framework: government and semi-government documents"],
-   [5,2,"When to use"],
-   [11,2,"Rule: the entity's guide, then ours"],
-   [33,2,"Starting points [judgment]"],
-   [43,2,"When to depart"],
-   [49,2,"Trap"],
-   [54,2,"Choosing"],
-   [62,2,"Worked example (invented)"]
-  ]},
-  {"file":
-   "sector-real-estate.md",
-   "hash":"a21f5bdfd5",
-   "tags":[
-   "permit","sheet","facts","number","client","date","plan","adverts"
-  ],"sections":[
-   [1,1,"Framework: sector page, real estate and developers"],
-   [5,2,"When to use"],
-   [11,2,"Rule: the permit and the project facts come first"],
-   [36,2,"Starting points [judgment]"],
-   [42,2,"When to depart"],
-   [47,2,"Trap"],
-   [53,2,"Choosing"],
-   [61,2,"Worked example (invented)"]
-  ]},
-  {"file":
-   "sector-retail.md",
-   "hash":"1a244917ec",
-   "tags":[
-   "price","shelf","cards","date","unit","promotion","client","label"
-  ],"sections":[
-   [1,1,"Framework: retail and e-commerce print"],
-   [5,2,"When to use"],
-   [11,2,"Rule: price first, and a price a shopper can compare"],
-   [35,2,"Starting points [judgment]"],
-   [44,2,"When to depart"],
-   [49,2,"Trap"],
-   [54,2,"Choosing"],
-   [63,2,"Worked example (invented)"]
   ]}
  ]},
  {"dir":"library/m7","files":[
@@ -1118,7 +914,7 @@
   ]},
   {"file":
    "choosing-process-and-finish-by-item.md",
-   "hash":"92437f0e0c",
+   "hash":"47295a052b",
    "tags":[
    "finish","misfit","card","item","uncoated","offset","process",
    "digital"
@@ -1497,22 +1293,22 @@
   ]},
   {"file":
    "make-the-deck.md",
-   "hash":"52f7c2533e",
+   "hash":"565fdf7a94",
    "tags":[
-   "deck","client","slide","arabic","done","slides","language","layouts"
+   "slide","deck","client","done","arabic","slides","language","layouts"
   ],"sections":[
    [1,1,"Playbook: make the presentation and pitch deck"],
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [15,2,"What the client must give"],
    [24,2,"Steps"],
-   [58,2,"Decision points"],
-   [67,2,"Quality gate"],
-   [72,2,"Output"],
-   [76,2,"Failure modes"],
-   [82,2,"Effort"],
-   [87,2,"Choosing"],
-   [98,2,"Sourced figures and traps"]
+   [61,2,"Decision points"],
+   [70,2,"Quality gate"],
+   [75,2,"Output"],
+   [79,2,"Failure modes"],
+   [85,2,"Effort"],
+   [90,2,"Choosing"],
+   [101,2,"Sourced figures and traps"]
   ]},
   {"file":
    "make-the-email-signature.md",
@@ -1611,24 +1407,6 @@
    [140,2,"Choosing"]
   ]},
   {"file":
-   "plan-the-book-print.md",
-   "hash":"150580c227",
-   "tags":[
-   "pages","date","printers","printer's","spine","proof","budget","book"
-  ],"sections":[
-   [1,1,"Playbook: plan the printed book"],
-   [5,2,"Trigger"],
-   [12,2,"Inputs"],
-   [19,2,"Steps"],
-   [94,2,"Decision points"],
-   [102,2,"Quality gate"],
-   [108,2,"Output"],
-   [112,2,"Failure modes"],
-   [118,2,"Effort"],
-   [125,2,"Choosing"],
-   [134,2,"Sourced figures and traps"]
-  ]},
-  {"file":
    "release-before-signature.md",
    "hash":"035cca24bd",
    "tags":[
@@ -1716,24 +1494,6 @@
    [96,2,"Failure modes"],
    [101,2,"Effort"],
    [108,2,"Choosing"]
-  ]},
-  {"file":
-   "write-the-company-profile.md",
-   "hash":"53bbea76f9",
-   "tags":[
-   "pages","sheet","spread","done","arabic","direction","every","client"
-  ],"sections":[
-   [1,1,"Playbook: plan, pace and lay out the company profile"],
-   [5,2,"Trigger"],
-   [14,2,"Inputs"],
-   [21,2,"Steps"],
-   [80,2,"Decision points"],
-   [99,2,"Quality gate"],
-   [107,2,"Output"],
-   [113,2,"Failure modes"],
-   [122,2,"Effort"],
-   [127,2,"Choosing"],
-   [136,2,"Sourced figures and traps"]
   ]}
  ]},
  {"dir":"templates","files":[

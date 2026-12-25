@@ -175,8 +175,6 @@ templates, check them, and hand them to the Creative Director.
 - [Editable sources](playbooks/deliver-editable-sources.md): packing files.
 - [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.
 - [After sign-off](playbooks/take-changes-after-signoff.md): late changes.
-- [Plan the book](playbooks/plan-the-book-print.md): a sewn book.
-  Example: [Hadaf Foundation](examples/hadaf-book-plan.md).
 - [Printed error](playbooks/handle-a-printed-error.md): a recall; "QR dead",
   "wrong number printed", "what will it cost to fix", "costed options".
   Example: [Lamsa Vet](examples/lamsa-printed-error.md).
