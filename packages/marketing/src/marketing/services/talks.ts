@@ -102,7 +102,8 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
   if (!all.ok) return UNREAD;
   // an old question holds until it is asked anew; then that talk does
   const old = new Set((await marketingTalkOldOwed(ops,
-    all.records.map((r) => r.record))).map((c) => c.id));
+    all.records.map((r) => r.record), { job,
+      order: job === undefined ? order : undefined })).map((c) => c.id));
   const l = { records: all.records.filter(({ record: c }) =>
     (marketingTalkBefore(c) ? old.has(c.id)
       : c.state !== "confirmed" && !c.noHold) && holds(c, job, order)) };

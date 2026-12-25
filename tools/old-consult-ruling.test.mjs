@@ -84,3 +84,32 @@ for (const state of ['open', 'answered']) {
       assert.equal(got.ok && got.record.state, state);
     });
 }
+
+const J2 = 'C-0001-J002';
+for (const state of ['open', 'answered']) {
+  test(`an earlier delivered order does not free a new one (${state})`,
+    async () => {
+      const { store, delivered } = await world(state);
+      await delivered();
+      assert.ok((await store.create(C, 'job', { client: C, number: J2,
+        n: 2, kind: 'website', title: 'Next', order: 'o-next',
+        openedBy: { kind: 'agent', id: 'account-manager' },
+        openedAt: '2026-12-22T09:00:00.000Z' })).ok);
+      assert.match(await hold.marketingTalkHold(store, C, J2) ?? '',
+        new RegExp(ID));
+      assert.match(await hold.marketingTalkHold(store, C, undefined,
+        'o-next') ?? '', new RegExp(ID));
+      assert.equal(await hold.marketingTalkHold(store, C, JOB), null);
+      assert.equal(await marketingTalksTakeUp(store, C, NOW), 1);
+    });
+}
+
+test('an asker task that cannot be read is not delivered', async () => {
+  const { store, delivered } = await world('open');
+  await delivered();
+  const blind = { ...store, get: async (c, col, id) => col === 'task'
+    ? { ok: false, code: 'not-found', message: 'gone' }
+    : store.get(c, col, id) };
+  assert.match(await hold.marketingTalkHold(blind, C, JOB) ?? '',
+    new RegExp(ID));
+});

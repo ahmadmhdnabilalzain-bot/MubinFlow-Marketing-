@@ -11,14 +11,20 @@ import { marketingKeyedId } from "./common";
 export const marketingTalkAnewId = (client: string, old: string) =>
   marketingKeyedId("consult-anew", client, old);
 
+/** The job or order a hold is asked about; neither: every job. */
+type About = { job?: string | undefined; order?: string | null | undefined };
+
 /** Whether the job an old question belongs to is delivered or closed:
- * its asker's job, else every job open when it was asked. What cannot be
- * read is not delivered. */
-async function delivered(ops: MarketingStoreOps, c: MarketingTalk) {
+ * its asker's job, else every job asked about. Another order's delivery
+ * frees nothing. What cannot be read is not delivered. */
+async function delivered(ops: MarketingStoreOps, c: MarketingTalk,
+  about: About) {
   const task = await ops.get(c.client, "task", c.askerTask);
-  const own = task.ok ? task.record.jobNumber : undefined;
-  const jobs = await ops.list(c.client, "job", (j) => own === undefined
-    ? Date.parse(j.openedAt) <= Date.parse(c.askedAt) : j.number === own);
+  if (!task.ok) return false;
+  const own = task.record.jobNumber ?? about.job;
+  const jobs = await ops.list(c.client, "job", (j) => own !== undefined
+    ? j.number === own
+    : about.order === undefined || j.order === about.order);
   if (!jobs.ok || jobs.records.length === 0) return false;
   for (const { record: j } of jobs.records) {
     const e = await ops.list(c.client, "job-history", (x) =>
@@ -32,13 +38,13 @@ async function delivered(ops: MarketingStoreOps, c: MarketingTalk) {
 /** Of these talks, the old ones that still owe a confirmation and have
  * not been asked anew. */
 export async function marketingTalkOldOwed(ops: MarketingStoreOps,
-  all: MarketingTalk[]): Promise<MarketingTalk[]> {
+  all: MarketingTalk[], about: About = {}): Promise<MarketingTalk[]> {
   const ids = new Set(all.map((c) => c.id));
   const owed: MarketingTalk[] = [];
   for (const c of all) {
     if (marketingTalkBefore(c)
       && !ids.has(marketingTalkAnewId(c.client, c.id))
-      && !await delivered(ops, c)) owed.push(c);
+      && !await delivered(ops, c, about)) owed.push(c);
   }
   return owed;
 }
