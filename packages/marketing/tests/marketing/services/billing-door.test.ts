@@ -15,7 +15,8 @@ const approve = async (r: any) => r.billing.approvePlan({
 const topUp = async (r: any) => r.billing.topUp({ session: r.owner,
   client: r.client, id: uid(2), period: PERIOD,
   cardRef: await r.card(),
-  pieces: [{ id: uid(3), item: "extra-card-name" }], reason: "More posts, please." });
+  pieces: [{ id: uid(3), item: "extra-card-name" }],
+  reason: "More posts, please." });
 const give = (r: any, service: string, without: string[] = []) =>
   giveList(r.host.ports.store, r.client, "order-1", service, without);
 const shut = { ok: false, code: "list-not-complete" };
