@@ -63,6 +63,10 @@ export type AdsState = { step: AdsStep; since: string;
   retired?: AdsRetired[];
   launched: Partial<Record<AdsPlatform, { at: string }>>;
   seenActs: string[]; failures: Record<string, number>;
+  /** The click caps asked for, by platform: what was asked about, how
+   * often without an answer, and the answer. */
+  bids?: Record<string, { key: string; mark: string; tries: number;
+    said?: { aed: number; why: string } }>;
   held: Record<string, string[]>;
   /** When each step was passed; only steps passed while watched. */
   done?: Partial<Record<AdsStep, string>>;
