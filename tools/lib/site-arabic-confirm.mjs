@@ -13,7 +13,7 @@ import { LEGAL } from './site-facts.mjs';
 import { gateGroups, splitPage } from './site-gate-lines.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
 import { settle, talkProblems } from './talks.mjs';
-import { talkSystem } from './talk-seat.mjs';
+import { talkSystem } from './talk-system.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const WRITER = 'copywriter';

@@ -674,7 +674,7 @@
    "gate": "tools",
    "built": true,
    "opener": "creative-director",
-   "answerer": "logo-designer, business-kit-designer or web-developer",
+   "answerer": "logo-designer or web-developer",
    "confirm": "the judge sees the mended piece: settled or open",
    "sites": [
     "tools/lib/logo-pair.mjs",
@@ -872,6 +872,20 @@
    "sites": [
     "packages/marketing/src/marketing/services/support-answer.ts",
     "packages/marketing/src/marketing/services/talks-s.ts"
+   ]
+  },
+  {
+   "id": "studies-choice",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "web-developer",
+   "answerer": "creative-director",
+   "confirm": "the developer says it can build from what was given",
+   "sites": [
+    "tools/lib/studies-choice.mjs",
+    "tools/lib/website-build-maker.mjs",
+    "tools/lib/opening-receipt.mjs"
    ]
   },
   {
@@ -1138,7 +1152,6 @@
     "tools/lib/meaning-pick.mjs",
     "tools/lib/motion-gemini.mjs",
     "tools/lib/sector-notes.mjs",
-    "tools/lib/studies-choice.mjs",
     "tools/motion-notes.mjs",
     "tools/social-study-read.mjs",
     "tools/template-art.mjs",
@@ -1167,7 +1180,8 @@
     "tools/talk-probes/picture-judge.mjs",
     "tools/talk-probes/read-back.mjs",
     "tools/talk-probes/concept-edit.mjs",
-    "tools/talk-probes/people-judge.mjs"
+    "tools/talk-probes/people-judge.mjs",
+    "tools/talk-probes/studies-choice.mjs"
    ]
   },
   {
