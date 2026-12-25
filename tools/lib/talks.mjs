@@ -46,13 +46,16 @@ export const LATER = null;
 /** Room for one turn of a talk, in characters. */
 export const TALK_CHARS = 6000;
 
-/** Why talks still hold the work; [] when every one is confirmed. */
 const waits = (t) => t.state === 'confirmed' && t.stands === false
   && !t.acted;
+/** Still this matter's talk: not confirmed, or ruled and not acted on.
+ * Nothing new opens on the matter while it is. */
+export const unsettled = (t) => t.state !== 'confirmed' || waits(t);
 
+/** Why talks still hold the work; [] when every one is confirmed. */
 export const talkProblems = (talks) => (!Array.isArray(talks)
   ? ['no talks on the record: nothing was confirmed']
-  : talks.filter((t) => t.state !== 'confirmed' || waits(t))
+  : talks.filter(unsettled)
     .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${waits(t)
       ? 'ruled and not acted on' : `${t.state}, not confirmed`}`));
 
@@ -129,7 +132,7 @@ const firstAnswer = (t) => t.turns.find((x) => x.kind === 'answer')?.text;
 /** True where a confirmed talk was about something else: what is new
  * has not been confirmed and gets a talk of its own. A caller that only
  * takes a talk up again states neither. */
-const moved = (t, spec) => t.state === 'confirmed'
+const moved = (t, spec) => !unsettled(t)
   && ((spec.about !== undefined && t.question !== words(spec.about, 'about'))
     || (spec.answer !== undefined
       && firstAnswer(t) !== words(spec.answer, 'answer'))

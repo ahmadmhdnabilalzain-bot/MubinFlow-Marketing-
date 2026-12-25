@@ -9,7 +9,7 @@ import { dirOf } from './make-util.mjs';
 import { orderContext } from './order-context.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { bossTalk, fileTalks, nextTalkId, verdictOf } from './talk-seat.mjs';
-import { settle } from './talks.mjs';
+import { settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 const BUILDER = 'web-developer';
@@ -63,7 +63,7 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
     'website-build-talks.json'));
   let talk = talks.findLast((t) => t.id.startsWith(`${prefix}#`));
   try {
-    if (talk?.state !== 'confirmed') {
+    if (!talk || unsettled(talk)) {
       talk = await settle(talks, { id: nextTalkId(talks, prefix),
         channel: 'studies-choice', opener: BUILDER, answerer: DIRECTOR,
         about: 'The builder was handed the study material.',

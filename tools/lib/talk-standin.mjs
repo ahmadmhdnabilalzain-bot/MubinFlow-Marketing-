@@ -1,7 +1,12 @@
-// A stand-in seat: asked to confirm it says yes in the set form, asked
-// anything else it says its one line.
+// A stand-in seat: it answers each call of a talk in the form asked, with
+// its one line.
 import { TALK_FORM } from './gen-loop-talk.mjs';
+import { had } from './had-testkit.mjs';
+import { FORM } from './talk-say.mjs';
 
-export const standinSeat = (line) => async (_, task) => (task
-  .startsWith(TALK_FORM.confirm)
-  ? JSON.stringify({ settled: true, words: line }) : line);
+export const standinSeat = (line) => async (_, task) => {
+  if (task.startsWith(FORM.confirm)) {
+    return JSON.stringify({ settled: true, words: line });
+  }
+  return task.startsWith(TALK_FORM.have) ? had(line) : line;
+};
