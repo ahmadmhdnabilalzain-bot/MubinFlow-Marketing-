@@ -35,7 +35,10 @@ function rubric() {
 
 /** Ours ranks above every reference and every point is answered yes. */
 const answer = (order: () => string) => async (q: { step: string;
-  task?: string; files: { name: string; bytes: Buffer }[] }) => {
+  model?: string; task?: string;
+  files: { name: string; bytes: Buffer }[] }) => {
+  // the real call needs a model, so the stand-in does too
+  if (!q.model) throw new Error(`${q.step}: asked without a model`);
   const base = { model: "claude-opus-5-6", costUsd: 0 };
   if (q.step === "review") {
     const bar = barFor(JSON.parse(fs.readFileSync(order(), "utf8"))) as {

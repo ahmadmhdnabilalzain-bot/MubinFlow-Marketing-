@@ -124,3 +124,15 @@ test('a missing summary is asked again, never written by code', async () => {
     ['contact-check', 'contact-check']);
   assert.equal(read(file).contactChecks, undefined);
 });
+
+test('each question names its seat\'s model: the real call needs one',
+  async () => {
+    const file = order({ 'en/index.html': SITE['en/index.html'] });
+    const deps = seat([]);
+    await run(file, deps);
+    const { models } = JSON.parse(fs.readFileSync(new URL(
+      '../org/runtime.json', import.meta.url), 'utf8'));
+    assert.deepEqual(deps.calls.map((q) => [q.step, q.model]),
+      [['contact-check', models['cro-specialist']],
+        ['contact-sign', models['creative-director']]]);
+  });
