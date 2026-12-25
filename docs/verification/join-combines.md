@@ -106,3 +106,28 @@ Settled by hand, both meanings kept:
 - world.ts: the logo zip's restored name. guide-seats test: no model
   setting. Review test: a document still made.
 - talk-channels.json: the click-cap ask listed, no talk.
+
+## Tests changed on the join
+
+- hand-over-draft: draft-row floor 26 to 18. Nine rows left and one
+  arrived; each with its cause is written above the test.
+- mail-reader-door: the stand-in reader gives the `words` of its own
+  that the watcher now requires.
+- talk-act-null: a row for contact-talk, stopped by letGo (only a
+  ruling that stands lets a fault go).
+- floors-doc: a removed seat reads "removed seat", not a code.
+- read-back-service: the page call gives `keep`, which the core now
+  requires (read-back-order.ts passes it in the product).
+- intake-stages: the agent is shown the service by its listed name,
+  "Social media content creation".
+- hw1 and door-list (chat part): the `part` helper put back after the
+  old road was deleted; one field typed as present.
+- chat part: a value import of the runner entry from six packages broke
+  the web build; they import "@payroll/marketing-runner/quiet" now.
+- core: org/talk-content.json is in the knowledge map as gate data;
+  contact-talk keeps its act-null row beside core's list.
+- core made usage.mjs pull the whole tool tree into the web build: its
+  lazy load of claude-ask is not bundled; talk-content imports its JSON.
+- chat part: for merge 2 the chat is 041378c2a5. The commits after it
+  (no-limits, old ways) are taken out again; merge 3 must revert that
+  one commit to bring them back.

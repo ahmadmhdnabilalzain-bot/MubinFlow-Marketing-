@@ -41,12 +41,6 @@
      "2"
     ],
     [
-     "packages/marketing/src/marketing/services/billing-order.ts",
-     [87],
-     "writes roundsSold 1",
-     "the shared constant, 2"
-    ],
-    [
      "skills/managing-director/frameworks/procurement-and-spec-work.md",
      [78],
      "one round included; more by new order",

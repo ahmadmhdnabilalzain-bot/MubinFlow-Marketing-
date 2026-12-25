@@ -24,6 +24,9 @@ d("the cheap read of pages", () => {
         description: "Plain", language: "en", forms: 1, status: 200,
         wall: false });
       expect(a.read.headings[0]).toEqual({ level: 1, text: "Cheap" });
+      // the page's words, so that the study can read them
+      expect(a.read.text).toContain("Cheap");
+      expect(a.read.text.length).toBeLessThanOrEqual(8000);
       const place = (t: string) => a.read.links.find((l: any) =>
         l.text === t)?.place;
       expect(place("Home")).toBe("header");

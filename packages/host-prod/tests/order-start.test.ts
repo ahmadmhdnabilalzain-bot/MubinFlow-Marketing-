@@ -3,6 +3,7 @@
 // order runner, with no tick and no person between. End to end over the
 // built host: a paid event in, a started order out. A forged event, a
 // repeat and an order with no service start nothing.
+import { giveList } from "../../signup/tests/list-kit";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -95,6 +96,7 @@ describe("4rp: a verified payment starts the order at once", () => {
           date: "2026-12-20" }, clientApproval: { name: "Noor",
           role: "client-owner", date: "2026-12-20", proof: "chat" } },
       body: f["body"] } as never);
+    await giveList(w.store, CLIENT, c.order.id, "website");
     const asked = await w.s.flow.pay(CLIENT, c.order.id,
       { success: "/ok", cancel: "/no" });
     expect(asked.ok).toBe(true);

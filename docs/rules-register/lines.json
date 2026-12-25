@@ -26207,9 +26207,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:269",
+   "id": "docs/standards/skill-matrix-business-kit.md:268",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 269,
+   "line": 268,
    "words": [
     "note states what the file is; the X-3 claim is made only ",
     "if marked."
@@ -26221,9 +26221,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:373",
+   "id": "docs/standards/skill-matrix-business-kit.md:372",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 373,
+   "line": 372,
    "words": [
     "skills/business-kit/frameworks/what-we-never-state.md"
    ],
@@ -26234,9 +26234,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:400",
+   "id": "docs/standards/skill-matrix-business-kit.md:399",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 400,
+   "line": 399,
    "words": [
     "- Mastery: fills a justified Arabic column at chosen ",
     "joins, never by"
@@ -31704,12 +31704,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3375",
+   "id": "org/knowledge-map.json:3199",
    "file": "org/knowledge-map.json",
-   "line": 3375,
+   "line": 3199,
    "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
+    "\"why\": \"what each talk channel must hand over: data a gate ",
+    "reads\""
    ],
    "kinds": "all",
    "check": "code",
@@ -31752,6 +31752,21 @@
    "id": "org/knowledge-map.json:3387",
    "file": "org/knowledge-map.json",
    "line": 3387,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3391",
+   "file": "org/knowledge-map.json",
+   "line": 3391,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -35813,9 +35828,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1185",
+   "id": "org/master-plan-map.json:1184",
    "file": "org/master-plan-map.json",
-   "line": 1185,
+   "line": 1184,
    "words": [
     "\"org/release-policy/never.json\", ",
     "\"packages/connect-tiktok\","
@@ -35827,9 +35842,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1288",
+   "id": "org/master-plan-map.json:1287",
    "file": "org/master-plan-map.json",
-   "line": 1288,
+   "line": 1287,
    "words": [
     "\"No routine approvals; customers \\\"do not need to ",
     "approve\","
@@ -35841,9 +35856,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1310",
+   "id": "org/master-plan-map.json:1309",
    "file": "org/master-plan-map.json",
-   "line": 1310,
+   "line": 1309,
    "words": [
     "\"itself\\\". Never-list: complaint and regulated replies ask ",
     "the\","
@@ -35855,9 +35870,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1338",
+   "id": "org/master-plan-map.json:1337",
    "file": "org/master-plan-map.json",
-   "line": 1338,
+   "line": 1337,
    "words": [
     "\"\\\"do not make the business dependent on one model ",
     "provider\\\".\""
@@ -35869,9 +35884,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1374",
+   "id": "org/master-plan-map.json:1373",
    "file": "org/master-plan-map.json",
-   "line": 1374,
+   "line": 1373,
    "words": [
     "\"Refund rules must be set by the owner before any agent ",
     "can\","
@@ -35883,9 +35898,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1382",
+   "id": "org/master-plan-map.json:1381",
    "file": "org/master-plan-map.json",
-   "line": 1382,
+   "line": 1381,
    "words": [
     "\"\\\"Do not create a human approval dependency\\\"; no ",
     "founder\","
@@ -36356,7 +36371,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/proposal.test.ts",
-    "packages/engine/tests/marketing/service-rules.test.ts"
+    "packages/engine/tests/marketing/unset-price.test.ts"
    ]
   },
   {
@@ -36370,7 +36385,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/proposal.test.ts",
-    "packages/engine/tests/marketing/service-rules.test.ts"
+    "packages/engine/tests/marketing/unset-price.test.ts"
    ]
   },
   {
@@ -36748,9 +36763,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:423",
+   "id": "org/talk-channels.json:424",
    "file": "org/talk-channels.json",
-   "line": 423,
+   "line": 424,
    "words": [
     "\"answerer\": \"the specialist, or who must mend the page\","
    ],
@@ -36765,9 +36780,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1024",
+   "id": "org/talk-channels.json:1031",
    "file": "org/talk-channels.json",
-   "line": 1024,
+   "line": 1031,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36783,9 +36798,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1130",
+   "id": "org/talk-channels.json:1137",
    "file": "org/talk-channels.json",
-   "line": 1130,
+   "line": 1137,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36801,9 +36816,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1140",
+   "id": "org/talk-channels.json:1147",
    "file": "org/talk-channels.json",
-   "line": 1140,
+   "line": 1147,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36816,6 +36831,59 @@
      "packages/marketing/tests/marketing/services/talk-channel",
      "s.test.ts"
     ]
+   ]
+  },
+  {
+   "id": "org/talk-content.json:3",
+   "file": "org/talk-content.json",
+   "line": 3,
+   "words": [
+    "\"refusal\": \"Sent back. {kind} must say: {holds}.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-short-asks.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:16",
+   "file": "org/talk-content.json",
+   "line": 16,
+   "words": [
+    "\"never\": {\"disagree\": \"question\"}"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-short-asks.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:33",
+   "file": "org/talk-content.json",
+   "line": 33,
+   "words": [
+    "\"holds\": \"what must not change, and the limits that hold\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-short-asks.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:103",
+   "file": "org/talk-content.json",
+   "line": 103,
+   "words": [
+    "\"holds\": \"what it must become, so it can be seen or ",
+    "checked\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-short-asks.test.mjs"
    ]
   },
   {

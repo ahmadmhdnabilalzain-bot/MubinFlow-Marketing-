@@ -4,6 +4,8 @@
 export { placesSource, toPlace, PLACES_MASK } from "./places";
 export type { GooglePlace, PlacesOptions } from "./places";
 export { PLACES_TERMS, keepable, TERMS_NOTE } from "./places-terms";
+export { placeListing, LISTING_MASK, LISTING_MICROS,
+  LISTING_REVIEW_MASK, LISTING_REVIEW_MICROS } from "./listing";
 export { youtubeFigures } from "./youtube";
 export { pageSpeed, LAB_AUDITS, FIELD_NAMES } from "./pagespeed";
 export type { PageSpeedReport, View } from "./pagespeed";

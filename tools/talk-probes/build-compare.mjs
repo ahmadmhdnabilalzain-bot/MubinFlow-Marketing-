@@ -1,6 +1,7 @@
 // Runs the real build-match step for the build-compare channel: the seat
 // compares the builder's page, a repair answers, the next look confirms.
 import 'tsx';
+import assert from 'node:assert/strict';
 import { counted } from './calls.mjs';
 import '../lib/open-hold-for-tests.mjs';
 import fs from 'node:fs';
@@ -75,6 +76,11 @@ export default async function probe() {
   await step(good, 'match');
   const never = world();
   await step(never, 'differs');
+  // the next step refuses, buys no build and files no second row
+  const none = () => assert.fail('no build is left to buy');
+  assert.equal((await step(never, 'differs', none)).ok, false);
+  assert.deepEqual(read(never.file).approvals.filter((r) => r.kind === 'held')
+    .map((r) => r.to), ['account-manager']);
   return { block: buildMatchProblems(read(held.file), 1, held.file),
     confirmed: read(good.file).talks[0], third: read(never.file).talks[0] };
 }

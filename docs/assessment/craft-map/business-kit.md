@@ -38,8 +38,6 @@ searches, not from every line.
 - Email signature: held (playbooks/make-the-email-signature.md,
   library/m7/email-signature-clients.md); client support tables and the
   right-to-left wrapper in library/m7/email-client-support-tables.md
-- vCard and QR codes: held (playbooks/make-the-vcard-and-qr.md); property
-  and parameter choice in library/m7/vcard-property-registry.md
 - Company stamp and seal artwork: held (playbooks/make-the-stamp-artwork.md)
 
 ### Documents

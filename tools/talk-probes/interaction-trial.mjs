@@ -25,13 +25,25 @@ async function run(score, builds, ruling = upWords) {
         rule: 'idea' }] }) : ruling(q.task) }) };
   deps.ask = counted(deps.ask);
   const check = trialOf({ jobNumber: 'INT-p', order: {} }, deps, PLAN);
-  let faults;
+  // as the build loop does: the web developer makes each page, told the
+  // last faults, and the trial reads it
+  let pages = 0;
+  const make = counted(async () => `<p>page ${pages += 1}</p>`);
+  const file = path.join(dir, 'build', 'index.html');
+  fs.mkdirSync(path.dirname(file));
+  const filed = () => read(path.join(dir, 'interaction-trial', 'talks.json'));
+  let faults = [];
+  let third;
   for (let n = 0; n < builds; n += 1) {
-    faults = await check(path.join(dir, 'build', 'index.html'));
+    fs.writeFileSync(file, await make({ agent: 'web-developer',
+      task: `Make the page. ${faults.join('; ')}` }));
+    faults = await check(file);
+    // the talk as the third build's ruling left it
+    if (n === 2) third = filed()[0];
   }
-  const talks = read(path.join(dir, 'interaction-trial', 'talks.json'));
+  const talks = filed();
   t.done();
-  return { faults, talks };
+  return { faults, talks, third };
 }
 
 export default async function probe() {
@@ -40,8 +52,9 @@ export default async function probe() {
   assert.match(open.faults.join(), /not confirmed/);
   const good = await run(95, 1);
   assert.deepEqual(good.faults, []);
-  const never = await run(60, 3);
+  // three pages bring the ruling; the fourth is a later build's
+  const never = await run(60, 4);
   assert.match(never.faults.join(), /ruling stops/);
   return { block: talkProblems(open.talks), confirmed: good.talks[0],
-    third: never.talks[0] };
+    third: never.third };
 }

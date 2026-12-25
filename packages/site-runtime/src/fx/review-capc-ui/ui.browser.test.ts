@@ -37,7 +37,13 @@ describe("nav-fx gooey", () => {
       document.getElementById("g"),${ev},{id:"goo-t"})`);
     await p.evaluate(() => { document.getElementById("w")!.style.width =
       "300px"; });
-    await wait(p, 300);
+    // until the resize has been seen and the highlight moved
+    await p.waitForFunction(() => {
+      const it = document.querySelectorAll("#g a")[1] as HTMLElement;
+      const b = document.querySelector(".nf-goo-blob") as HTMLElement;
+      return b.style.transform.replace(/\s/g, "")
+        === `translate(${it.offsetLeft}px,${it.offsetTop}px)`;
+    });
     const r = await p.evaluate(() => {
       const it = document.querySelectorAll("#g a")[1] as HTMLElement;
       const b = document.querySelector(".nf-goo-blob") as HTMLElement;

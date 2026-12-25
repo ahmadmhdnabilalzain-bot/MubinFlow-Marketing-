@@ -16,7 +16,9 @@ import { pathToFileURL } from 'node:url';
 import { fileWording } from './client-wording.mjs';
 import { liveGate } from './lib/arabic-headlines.mjs';
 import { writeAtomic } from './lib/atomic-write.mjs';
+import { fileHeld } from './lib/held-file.mjs';
 import { seatRepaired } from './lib/site-seat.mjs';
+import { onNewWork } from './lib/talk-ruling.mjs';
 import { managerOf, readerOf, talksOf } from './lib/site-talk.mjs';
 import { settle, talkProblems } from './lib/talks.mjs';
 import { jobNumberOf } from './lib/website-order-port.mjs';
@@ -96,9 +98,20 @@ async function confirmed(file, ask, ctx) {
   }, null, 2)}\n`);
   const facts = ask.facts ?? {};
   const talks = talksOf(ctx);
+  const base = `website-copy:field:${ask.name}`;
+  const stuck = (t) => {
+    const [why] = talkProblems([t]);
+    if (!why) return;
+    fileHeld(file, { order: ctx.jobNumber ?? null, matter: base,
+      seat: 'copywriter', why: `${base} is held: ${why}` });
+    throw new Error(`nothing is filed: ${why}`);
+  };
+  // the same ask on a talk ruled and not acted on buys nothing
+  const over = talks.findLast((t) => t.question === ask.why
+    && (t.id === base || t.id.startsWith(`${base}#`)));
+  if (over?.stands === false && !over.acted) stuck(over);
   const first = await spoken(ctx, ask, `field-${ask.name}`, taskOf(ask));
   // a later repair of one passage has its own talk, `<id>#2` onwards
-  const base = `website-copy:field:${ask.name}`;
   const mine = talks.filter((t) => t.id === base
     || t.id.startsWith(`${base}#`));
   const last = mine.at(-1);
@@ -109,19 +122,21 @@ async function confirmed(file, ask, ctx) {
   const read = readerOf(ctx, facts, { system: CHECK, step: 'talk-field' },
     () => talks.filter((t) => t.state === 'answered'
       && (t.id === base || t.id.startsWith(`${base}#`))));
+  const rewrite = async (open, now) => {
+    const next = await spoken(ctx, ask, `talk-field-${ask.name}`,
+      `${taskOf(ask)}\nStill open: ${open}\nTurn ${now.turns.length}`);
+    passage = said(next);
+    return next.words;
+  };
   const talk = await settle(talks, { id, channel: 'site-return', opener: ask.by,
     answerer: 'copywriter', about: ask.why, answer: first.words,
     read: (t, answer) => read(t, `${answer}\n\n${passage}`),
-    again: async (words, now) => {
-      const next = await spoken(ctx, ask, `talk-field-${ask.name}`,
-        `${taskOf(ask)}\nStill open: ${words}\nTurn ${now.turns.length}`);
-      passage = said(next);
-      return next.words;
-    },
+    again: rewrite,
+    // on a ruling only a changed passage is new work, not new words
+    act: onNewWork(() => passage, rewrite),
     work: () => ({ first: said(first), passage }),
     ...managerOf(ctx, facts), save });
-  const [held] = talkProblems([talk]);
-  if (held) throw new Error(`nothing is filed: ${held}`);
+  stuck(talk);
   return parted(passage);
 }
 

@@ -9,6 +9,7 @@ import { writerGate } from './lib/arabic-talk.mjs';
 import { confirmBrief } from './lib/brief-arabic-talk.mjs';
 import { confirmArabic } from './lib/site-arabic-confirm.mjs';
 import { confirmEdits } from './lib/site-legal-talk.mjs';
+import { reopen } from './lib/talk-ruling.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ar-bind-'));
 const no = (id) => JSON.stringify({ settled: false, words: 'Not meant.',
@@ -81,24 +82,37 @@ const change = { page: 'terms', language: 'ar', why: 'language',
 
 /** The writer is never content; the manager rules `o.stands`. */
 const legalRun = (o, ctx = { order: {}, cacheDir: tmp() }) => {
+  // the editor writes anew only once ruled: the same words are no act
+  let decided = false;
   ctx.seat = async ({ step, task }) => {
     o.steps?.push(step);
     if (step === 'talk-legal-read') {
       return JSON.stringify({ verdicts: JSON.parse(task).map(({ id }) =>
         ({ id, settled: false, words: 'Not yet.' })) });
     }
-    if (step === 'talk-rule') return ruled(o.stands);
+    if (step === 'talk-rule') {
+      decided = true;
+      return ruled(o.stands);
+    }
     if (step.startsWith('talk-have')) return had(o.confirmed);
-    return JSON.stringify({ to: o.to ?? change.to });
+    if (step === 'talk-legal-check') {
+      return JSON.stringify({ settled: true, words: 'Taken.' });
+    }
+    return JSON.stringify({ to: (decided && o.to) || change.to });
   };
   return confirmEdits(ctx, {}, [change], (c, to) => to.startsWith('يحفظ'));
 };
 
-test('legal: an unconfirmed ruling proposes nothing, and a later run '
-  + 'takes the same talk up', async () => {
+test('legal: a refused ruling proposes nothing and holds the talk until '
+  + 'it is reopened', async () => {
   const ctx = { order: {}, cacheDir: tmp() };
   await assert.rejects(legalRun({ stands: true, confirmed: false }, ctx),
     /not confirmed/);
+  const steps = [];
+  await assert.rejects(legalRun({ stands: true, confirmed: true, steps },
+    ctx), /not confirmed/);
+  assert.ok(!steps.some((s) => s.startsWith('talk-')), 'a held talk asks');
+  ctx.order.talks[0] = reopen(ctx.order.talks[0], 'Ask them again.');
   const out = await legalRun({ stands: true, confirmed: true }, ctx);
   assert.equal(out[0].to, change.to);
   assert.equal(ctx.order.talks.length, 1);
@@ -111,6 +125,8 @@ test('legal: a ruling that does not stand is done, and the rule of the '
   const out = await legalRun({ stands: false, confirmed: true, to, steps });
   assert.equal(out[0].to, to);
   assert.ok(steps.lastIndexOf('talk-legal') > steps.indexOf('talk-rule'));
+  // the writer who asked takes the ruled sentence before the talk closes
+  assert.ok(steps.includes('talk-legal-check'));
   await assert.rejects(legalRun({ stands: false, confirmed: true,
     to: 'غير ذلك' }), /breaks the rule/);
 });

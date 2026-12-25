@@ -5,7 +5,8 @@ import { ruled } from './lib/had-testkit.mjs';
 
 const up = { rule: async () => ruled('It stays as it is.'),
   have: async () => ({ confirmed: true, words: 'I have it.' }),
-  reread: async () => ({ settled: true, words: 'Mended: I accept it.' }) };
+  reread: async () => ({ settled: true, words: 'Mended: I accept it.' }),
+  holds: async () => '1. The text is still cut off.' };
 
 /** One run of the channel over faults that stand until `mends` mends. */
 async function run(talks, mends) {

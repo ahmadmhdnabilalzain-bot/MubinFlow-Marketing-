@@ -338,7 +338,11 @@ export function buildMaker(deps = {}) {
     return inBuild(final, ctx, async (out, keep) => {
     const file = path.join(out, 'index.html');
     const files = takeAssets(out, [...has.files ?? [], ...opening.files]);
-    const full = task + fileNotes(files) + has.note;
+    // a trial ruling still to be met is in the first page's ask
+    const owed = opening.trial?.told?.(file) ?? {};
+    if (owed.stop) return { ok: false, code: 'render-refused',
+      message: `website-build: ${owed.stop}` };
+    const full = task + fileNotes(files) + has.note + (owed.note ?? '');
     let said = await gen(full);
     if (said.held) return held(said, file);
     let cost = said.costUsd;

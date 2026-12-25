@@ -16,7 +16,8 @@ export function socialTick(records: ServiceRecords,
   const env = { records, settings: SERVICE_DEFAULTS, owner: "test",
     ports: { socialOrders: ports }, host: { run: {}, ports: {
       notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }),
+      store: { list: async () => ({ ok: true, records: [] }),
+        get: async () => ({ ok: false }),
         acquireRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } };
   return (at: string) => socialOrderJobs(env as never, row, client, at,

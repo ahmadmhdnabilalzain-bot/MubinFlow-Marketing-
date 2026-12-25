@@ -10,6 +10,7 @@ import type { ModelSession, SessionRequest }
   from "@payroll/marketing-runner";
 import { COMPOSITION } from "../../media-studio/tests/kit";
 import { scripted } from "../../pilot/tests/kit";
+import { TALK_REPLY } from "../tests/talk-reply";
 
 const field = (m: string, name: string) =>
   new RegExp(`^${name}: (.*)$`, "m").exec(m)?.[1];
@@ -108,8 +109,7 @@ export function scriptedSession(seen: MarketingTask[] = [],
 async function confirms(r: SessionRequest, task: MarketingTask,
   said: { tool: string; text: string }[]) {
   const a = await r.dispatch("talk_close", { client: task.client,
-    talk: task.key, settled: true,
-    words: "Read; the plan stays as it is." });
+    talk: task.key, ...TALK_REPLY });
   said.push({ tool: "talk_close", text: a.text.slice(0, 400) });
   return { reason: "finished" as const, turns: 1, costMicros: 1, usage: {
     inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };

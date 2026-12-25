@@ -18,6 +18,8 @@ import { claimGeneration } from './generation-lift.mjs';
 import { jsonOf, parseReview } from './gen-loop-record.mjs';
 import { judgeTalk, ruledStop, upSeats }
   from './judge-talk.mjs';
+import { heldPlan, ruledRework, ruledRun }
+  from './interaction-ruling.mjs';
 import { talkProblems, unsettled } from './talks.mjs';
 import { intakeOf, orderContext } from './order-context.mjs';
 import { dirOf } from './make-util.mjs';
@@ -190,13 +192,17 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
     // the talk holds the reviewer's own reply, never a line of ours
     return { settled: score >= P.PASS, words: review.reply };
   };
-  const remake = async () => {
+  const remake = async (ruling) => {
     const { adjustments } = record.reviews.at(-1);
-    now = await gated(ask, `adjust-${record.reviews.length}`, {
+    // each ruled try asks anew: it never replays the one before
+    const turn = ruling ? `-ruled-${record.ruled = (record.ruled ?? 0) + 1}`
+      : '';
+    now = await gated(ask, `adjust-${record.reviews.length}${turn}`, {
       role: 'creative-director', model: ctx.models.draft, actions: [
         'opening-interaction', 'live-3d-scene'], task: `${P.ADJUST_TASK}\n\n${
         data('the plan', JSON.stringify(now))}\n\n${data('the adjustments',
-        JSON.stringify(adjustments))}\n\n${planTask(c)}` }, faults);
+        JSON.stringify(adjustments))}\n\n${planTask(c)}${ruling
+        ? `\n\n${data('the manager ruled', ruling)}` : ''}` }, faults);
     // the line is for the talk, not part of the plan
     const { answer, ...revised } = now;
     now = revised;
@@ -204,20 +210,24 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
     return String(answer ?? '').trim();
   };
   let talk = done;
+  // the ruling goes to the director, who makes the plan once more
+  const up = { ...talkSeats(ask),
+    act: ruledRework(() => record.plan, remake, look, keep) };
   if (!talk) {
-    talk = await judgeTalk(record.talks, { base, channel:
+    talk = await ruledRun(() => judgeTalk(record.talks, { base, channel:
       'interaction-score', opener: 'quality-reviewer',
     answerer: 'creative-director',
     // the plan handed over is a fact of code, nobody's speech
     about: `The plan is handed over, to be held to ${P.PASS}.`,
-    event: 'opener', look, remake, up: talkSeats(ask),
-    save: keep });
+    event: 'opener', look, remake, save: keep, up }),
+    record.talks, base, { ...up, handedOver: true, save: keep,
+      channel: 'interaction-score', opener: 'quality-reviewer',
+      answerer: 'creative-director' });
   }
   if (ruledStop(talk)) {
-    throw new Error(`the plan stays under ${P.PASS} and the ruling stops it:`
-      + ' it goes to our own team, never to the client');
+    if (!talk.acted) throw heldPlan(ctx, talk);
   }
-  return now;
+  return record.plan;
 }
 
 /** The lift of the owner's hold for this very step, or true when none. */

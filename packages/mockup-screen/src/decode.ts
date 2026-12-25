@@ -72,7 +72,10 @@ export async function screenDecode(file: string, dir: string, o: {
     file, "-t", String((o.seconds ?? cap) + (o.seconds ? 0 : 1)), "-an",
     "-vf", `fps=${o.fps},scale='if(gt(iw,ih),min(${e},iw),-2)':`
     + `'if(gt(iw,ih),-2,min(${e},ih))'`, "-q:v", "3",
-    path.join(dir, "s%05d.jpg")]);
+    path.join(dir, "s%05d.jpg")]).catch((err: Error) => {
+    // a trim past the end: ffmpeg 6 writes nothing, ffmpeg 8 fails
+    if (!err.message.includes("received no packets")) throw err;
+  });
   const files = readdirSync(dir).filter((f) => f.endsWith(".jpg")).sort()
     .map((f) => path.join(dir, f));
   if (files.length === 0) fail("no picture is left after the trim");

@@ -11,6 +11,7 @@ import { claudeAsk } from './claude-ask.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { sharedStable, sharedTask } from './site-shared.mjs';
+import { keepable } from './talks.mjs';
 import { withStable } from './stable-mark.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -72,7 +73,9 @@ export async function seatJson(ctx, spec, used = []) {
   const text = await (ctx.seat ?? ((s) => live(ctx, s, held)))(sent);
   const out = jsonOf(text, `the answer of ${spec.step}`);
   fs.mkdirSync(ctx.cacheDir, { recursive: true });
-  writeAtomic(file, `${JSON.stringify(out, null, 2)}\n`);
+  if (keepable(`${spec.system}\n${spec.task}`, out)) {
+    writeAtomic(file, `${JSON.stringify(out, null, 2)}\n`);
+  }
   return out;
 }
 

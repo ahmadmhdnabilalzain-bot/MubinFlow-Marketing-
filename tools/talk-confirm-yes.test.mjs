@@ -25,7 +25,7 @@ test('a no twice keeps the talk open and holds the work', async () => {
   const t = await run(talks, [no], seen);
   assert.notEqual(t.state, 'confirmed');
   assert.equal(seen.length, 2);
-  assert.match(seen[1].t.answer, /ruling is final/);
+  assert.match(seen[1].t.answer, /The manager answers: Widen the box\./);
   assert.equal(talkProblems(talks).length, 1);
   assert.ok(!t.turns.some((x) => x.kind === 'confirm'));
 });

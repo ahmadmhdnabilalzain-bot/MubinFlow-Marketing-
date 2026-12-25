@@ -48,6 +48,16 @@ describe("the web-b descriptors", () => {
       expect(typeof d.budget.gzipBytes).toBe("number");
     }
   });
+  it("the adapter of a page runtime block is really exported", async () => {
+    for (const d of WEB_B_BLOCKS) {
+      if (d.package !== "tools/web-runtime") continue;
+      const file = path.resolve(import.meta.dirname, REGISTRY, "..",
+        adapters[d.id]![0]);
+      // by path: the typecheck of this package does not reach into tools/
+      const ns = await import(file) as Record<string, unknown>;
+      expect(typeof ns[d.mount], d.id).toBe("function");
+    }
+  });
   it("the package lists the same blocks as WEB_BLOCKS", () => {
     expect(rt.WEB_BLOCKS).toBe(rt.WEB_B_BLOCKS);
   });

@@ -6,7 +6,9 @@ measured.
 
 ## What was upgraded (from git)
 
-98 commits touched the pool's map, scope, cards or door in the last day:
+80 commits touched the pool's map, scope, cards or door in the last day:
+- Floors reports write a removed seat as a code; mend four reds [skip ci]
+- Business kit matrix: K07 is the QR code alone; regenerate [skip ci]
 - Join: regenerated [skip ci]
 - Regenerate after the four approved package picks [skip ci]
 - Regenerate after joining logo [skip ci]
@@ -19,8 +21,6 @@ measured.
 - Lower the door ceilings and move one listed line [skip ci]
 - Big join: ingest the video playbook under pictures-and-video [skip ci]
 - Lead's rulings: repeats, wrong keys, dropped subjects, floors report
-- Retire the card-page piece kind from the judges (4wy) [skip ci]
-- Ingest the joined page through the pool tool [skip ci]
 
 Ingest journal: 1239 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
@@ -47,7 +47,7 @@ Ingest journal: 1239 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1646 sources (9845 KB) are common to every service and copied into this one;
+1646 sources (9846 KB) are common to every service and copied into this one;
 777 (4955 KB) are shared with some services; 200 (1308 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)

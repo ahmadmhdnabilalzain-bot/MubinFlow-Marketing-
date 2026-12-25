@@ -607,17 +607,17 @@
   ]},
   {"file":
    "needs-method.md",
-   "hash":"hddd200e886",
+   "hash":"ha1f9fec032",
    "tags":[
-   "needs","work","never","file","show","openly","real","answers"
+   "needs","work","never","file","show","client","openly","real"
   ],"sections":[
    [1,1,"What this order needs: the method"],
    [8,2,"1. Work backwards to the needs"],
    [35,2,"2. Look before you ask"],
    [41,2,"3. Ask the fewest, most telling questions"],
    [52,2,"4. React"],
-   [77,2,"5. Real material"],
-   [98,2,"6. When you may stop"]
+   [78,2,"5. Real material"],
+   [99,2,"6. When you may stop"]
   ]},
   {"file":
    "plain-word-intake.md",
@@ -867,19 +867,19 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"hf1627af7c2",
+   "hash":"hcf1522bc55",
    "tags":[
-   "client","site","never","brief","questions","logo","list","read"
+   "client","site","never","brief","questions","list","logo","read"
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
    [14,2,"First question: what the business does"],
    [25,2,"What the code holds, and nothing else"],
-   [43,2,"How long a turn is"],
-   [50,2,"Open items"],
-   [58,2,"First, the site"],
-   [65,2,"Coverage you must reach"],
-   [102,2,"Uploads"],
-   [110,2,"Site types"]
+   [42,2,"How long a turn is"],
+   [49,2,"Open items"],
+   [55,2,"First, the site"],
+   [62,2,"Coverage you must reach"],
+   [99,2,"Uploads"],
+   [107,2,"Site types"]
   ]},
   {"file":
    "new-site.md",
@@ -909,14 +909,15 @@
   ]},
   {"file":
    "staged-questions.md",
-   "hash":"hee9c69ce01",
+   "hash":"hab3b1995c9",
    "tags":[
-   "client","questions","record","line","list","never","service","words"
+   "lines","client","list","record","never","open","questions","closes"
   ],"sections":[
    [1,1,"Staged questions: the owner's set for each service"],
-   [10,2,"How you ask"],
-   [28,2,"Guardrails"],
-   [51,2,"Local details"]
+   [11,2,"How a line closes"],
+   [24,2,"How you ask"],
+   [42,2,"Guardrails"],
+   [65,2,"Local details"]
   ]},
   {"file":
    "upgrade.md",
@@ -1298,7 +1299,7 @@
   ]},
   {"file":
    "lead-a-non-marketer.md",
-   "hash":"h5899043276",
+   "hash":"h8d55990acc",
    "tags":[
    "client","done","intake","plan","words","answer","piece","source"
   ],"sections":[
@@ -1306,12 +1307,12 @@
    [3,2,"Trigger"],
    [7,2,"Inputs"],
    [11,2,"Steps"],
-   [32,2,"Decision points"],
-   [39,2,"Quality gate"],
-   [43,2,"Output"],
-   [47,2,"Failure modes"],
-   [50,2,"Effort"],
-   [53,2,"Choosing"]
+   [34,2,"Decision points"],
+   [41,2,"Quality gate"],
+   [45,2,"Output"],
+   [49,2,"Failure modes"],
+   [52,2,"Effort"],
+   [55,2,"Choosing"]
   ]},
   {"file":
    "platform-setup-and-audit.md",

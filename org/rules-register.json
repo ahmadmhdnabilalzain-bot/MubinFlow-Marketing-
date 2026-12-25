@@ -15286,7 +15286,9 @@
    "evidence": [
     "packages/engine/tests/marketing/attempts.test.ts",
     "packages/engine/tests/marketing/funding.test.ts",
-    "packages/engine/tests/marketing/generation-rule.test.ts"
+    "packages/engine/tests/marketing/generation-rule.test.ts",
+    "tools/people-two-takes.test.mjs",
+    "tools/social-genfilm-refused.test.mjs"
    ],
    "kinds": "all"
   },
@@ -17604,8 +17606,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/services/billing-order.test.ts",
-    "packages/engine/tests/marketing/service-rules.test.ts"
+    "packages/signup/tests/pay-first.test.ts"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
   },
@@ -17645,8 +17646,7 @@
    "check": "code",
    "evidence": [
     "packages/site-deploy/tests/golive.test.ts",
-    "packages/site-deploy/tests/dns.test.ts",
-    "packages/engine/tests/marketing/service-rules.test.ts"
+    "packages/site-deploy/tests/dns.test.ts"
    ],
    "kinds": "all"
   },
@@ -17685,9 +17685,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/services/billing-order.test.ts",
     "packages/marketing/tests/marketing/services/pay-and-revisions.test.ts",
-    "packages/marketing/tests/marketing/services/paid-request.test.ts",
     "packages/signup/tests/terms-plain.test.ts"
    ],
    "kinds": "all"
@@ -18732,9 +18730,9 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/signup/tests/pay-first.test.ts",
     "packages/spec-cost/tests/spec-cost.test.ts",
-    "packages/engine/tests/marketing/cost-parts.test.ts",
-    "packages/marketing/tests/marketing/services/billing-order.test.ts"
+    "packages/engine/tests/marketing/cost-parts.test.ts"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
   },
@@ -21796,11 +21794,10 @@
    "evidence": [
     "tools/price-truth.test.mjs",
     "packages/engine/tests/marketing/proposal.test.ts",
-    "packages/engine/tests/marketing/service-rules.test.ts",
     "packages/engine/tests/marketing/expectation.test.ts",
     "packages/marketing/tests/marketing/services/as1-host.test.ts",
     "packages/marketing/tests/marketing/services/billing.test.ts",
-    "packages/marketing/tests/marketing/services/billing-order.test.ts",
+    "packages/signup/tests/pay-first.test.ts",
     "packages/marketing/tests/marketing/services/plan-sizing.test.ts",
     "packages/host-prod/tests/operator.test.ts",
     "packages/spec-cost/tests/spec-cost.test.ts"
@@ -22380,12 +22377,10 @@
     "packages/contract/tests/marketing-product-billing.test.ts",
     "packages/contract/tests/marketing-product-round5.test.ts",
     "packages/engine/tests/marketing/proposal.test.ts",
-    "packages/marketing/tests/marketing/services/paid-request.test.ts",
     "packages/marketing/tests/marketing/services/billing-more.test.ts",
     "packages/signup/tests/terms-plain.test.ts",
     "apps/web/tests/terms-plain.test.ts",
-    "apps/web/tests/support-page.test.tsx",
-    "packages/host-prod/tests/hw1.test.ts"
+    "apps/web/tests/support-page.test.tsx"
    ],
    "kinds": "all"
   },
@@ -24394,6 +24389,17 @@
    ],
    "check": "code",
    "evidence": [
+    "tools/approval-unclear.test.mjs",
+    "tools/approval-ruled.test.mjs",
+    "tools/held-row.test.mjs",
+    "tools/talk-mend-ruled.test.mjs",
+    "tools/people-ruled-take.test.mjs",
+    "tools/film-ruled-held.test.mjs",
+    "tools/build-words.test.mjs",
+    "tools/talk-mend-no.test.mjs",
+    "tools/talk-app-held.test.mjs",
+    "tools/talk-second-ask.test.mjs",
+    "tools/judge-own-age.test.mjs",
     "packages/engine/tests/marketing/lifecycle.test.ts",
     "tools/website-flow.test.mjs",
     "tools/visual-flow-make.test.mjs"

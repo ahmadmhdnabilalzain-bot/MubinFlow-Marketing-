@@ -185,7 +185,11 @@ async function remindOne(c: Ctx, p: PieceState, since: string,
 }
 
 async function deliverAll(c: Ctx): Promise<JobResult> {
-  const other = c.rec.mix && deliveredFault(c.rec.pieces, c.rec.mix);
+  // only a mix that was sold holds the order: without one, rec.mix is
+  // the even share the month is made by
+  const sold = (await c.p.facts(c.client, c.order)).perPeriod;
+  const other = sold && c.rec.mix
+    && deliveredFault(c.rec.pieces, c.rec.mix);
   if (other) return { ok: false, code: "failed",
     message: `the order is held for our team: ${other}` };
   const r = await c.p.deliver(c.client, c.order,

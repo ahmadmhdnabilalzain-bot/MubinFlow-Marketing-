@@ -3,7 +3,7 @@
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
-import { scriptHolds, settleScript } from '../lib/social-film-script.mjs';
+import { scriptHolds, settleScript } from '../lib/social-film-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
@@ -36,6 +36,10 @@ const run = ({ content, lost }) => {
     }
     if (c.task.includes('did not agree')) {
       return { text: ruled('Keep the last line as it is.') };
+    }
+    if (c.task.includes('Confirm or not')) {
+      return { text: JSON.stringify({ settled: content,
+        words: 'My reading of this script stands as given.' }) };
     }
     if (!c.task.startsWith('You are the buyer')) {
       return { text: 'Keep the last line as it is.' };

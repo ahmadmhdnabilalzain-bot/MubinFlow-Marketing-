@@ -31,7 +31,6 @@ export const USES_THE_PAIR = {
     + 'no agent file',
   'packages/runner/src/sorter.ts': reader,
   'packages/intake-reader/src/sdk-see.ts': reader,
-  'packages/host-prod/src/model-ask.ts': 'readers whose role is no agent',
   'packages/host-prod/src/config.ts': 'the host gate\'s model: no agent',
   'packages/host-prod/src/queue.ts': table,
   'packages/queue/src/sim/day.ts': table,

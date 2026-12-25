@@ -174,6 +174,8 @@ const shape = {
   at: Timestamp,
   /** The judge's talk with the maker (channel `floor-judge`). */
   talk: MarketingConsult.optional(),
+  /** The order the piece was judged for: a release reads it here. */
+  orderFile: text(1, 500).optional(),
   /** A site page judged beside the sector's own references, those
    * bar-compare shows (LEDGER 5af), not the whole list: at least three;
    * one with no picture is named in `notSeen` and does not decide. */
