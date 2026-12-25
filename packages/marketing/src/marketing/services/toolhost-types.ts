@@ -59,6 +59,8 @@ export type MarketingToolRun = {
 
 /** What the host is given besides ports. */
 export type MarketingToolOptions = {
+  /** The start-form answers of an order, as the client gave them. */
+  orderForms?: (client: string, order: string) => Promise<unknown>;
   /** The gates the host's own code applies to a step's document after
    * the run (am-40): `artifact_check` runs them on a draft, so the
    * maker sees every fault before it submits. None: no step gates. */

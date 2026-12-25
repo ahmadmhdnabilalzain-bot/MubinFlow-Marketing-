@@ -1,5 +1,6 @@
 // One walk over a client: the lease, then read, plan and take a step
 // until nothing is left for an agent.
+import { marketingBriefSteps } from "./orchestrator-brief-jobs";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingAnswer } from "../ports";
 import { marketingKeyedId } from "./common";
@@ -92,6 +93,7 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       }
       s.steps.push(...await marketingConsultSteps(ports.store, client,
         period));
+      s.steps = await marketingBriefSteps(ports.store, v.view, s.steps);
       const only = options.only;
       const inside = (x: { artifact: string }) =>
         only === undefined || only.includes(x.artifact);

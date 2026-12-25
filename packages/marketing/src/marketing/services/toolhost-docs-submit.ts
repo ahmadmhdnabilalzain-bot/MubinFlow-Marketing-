@@ -1,6 +1,9 @@
 // `artifact_submit`: a new version by its producer, as a draft or into
 // review, through the status machine and the checks that guard it.
 import {
+  marketingOrderAnswers, marketingSignedFor,
+} from "./intake-signed";
+import {
   MARKETING_OLD_COPY, marketingIsOldCopy,
   MarketingArtifactSubmitInput, type MarketingArtifactCheckInput,
   type MarketingEnvelope,
@@ -81,6 +84,21 @@ function identityOf(env: MarketingToolEnv) {
     ? { key: step.key } : {}) };
 }
 
+/** A brief's body with the order's own answers put beside it by the
+ * code, and the job it is for; whatever an agent wrote there goes. */
+async function ofOrder(env: MarketingToolEnv, tx: MarketingStoreOps,
+  body: Record<string, unknown>) {
+  const { jobNumber, artifact } = env.run.task;
+  if (artifact !== "client-brief") return { body };
+  const { orderAnswers: _agents, ...own } = body;
+  if (jobNumber === undefined) return { body: own };
+  const s = await marketingSignedFor({ store: tx, files: env.ports.files },
+    env.run.client, jobNumber);
+  const answers = s ? marketingOrderAnswers(s) : undefined;
+  return { jobNumber, body: { ...own,
+    ...(answers === undefined ? {} : { orderAnswers: answers }) } };
+}
+
 /** What a step's own gates say of a body (the host's code, given to
  * the tool host as `opts.stepGates`); [] when none are given. */
 async function stepFaults(env: MarketingToolEnv, artifact: string,
@@ -129,8 +147,9 @@ export async function marketingSubmitFaults(env: MarketingToolEnv,
       message: view.message }] };
   }
   const major = marketingMajorOf(view.view, i.document.envelope.artifact);
-  const doc = { client: env.run.client, body: i.document.body,
-    ...identityOf(env), ...(major === undefined ? {} : { major }),
+  const doc = { client: env.run.client,
+    ...await ofOrder(env, tx, i.document.body), ...identityOf(env),
+    ...(major === undefined ? {} : { major }),
     envelope: { ...i.document.envelope, status: "draft" as const } };
   const next = await marketingRevision(env, tx, i);
   if ("ok" in next) return { faults: [...faults, marketingFaultOf(next)] };
