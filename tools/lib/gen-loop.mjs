@@ -155,7 +155,7 @@ async function adjustStep(ctx, draft, review) {
   }
   const a = await applied(ctx, draft.text, review.adjustments);
   ctx.record.adjustments = a.rows;
-  const text = await reviewTalk(ctx, review, a.text, { ask, applied });
+  const text = await reviewTalk(ctx, review, a.text, { ask, applied, handed });
   mark(ctx.record, "adjust", "done");
   return text;
 }

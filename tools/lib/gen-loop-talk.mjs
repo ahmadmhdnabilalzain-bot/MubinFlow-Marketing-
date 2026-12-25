@@ -29,7 +29,7 @@ function verdict(text) {
 /** The talk about one review's points. `tools.ask` and `tools.applied`
  * are the loop's own; returns the text the talk ended on. */
 export async function reviewTalk(ctx, review, first, tools) {
-  const { ask, applied } = tools;
+  const { ask, applied, handed } = tools;
   let text = first;
   const points = JSON.stringify(review.adjustments);
   const shown = () => `--- your points ---\n${points}\n\n--- outcomes ---\n${
@@ -41,7 +41,9 @@ export async function reviewTalk(ctx, review, first, tools) {
     text = a.text;
     return `${a.rows[0].outcome}: ${a.rows[0].reason || what}`;
   };
-  const say = (step, model, task) => ask(ctx, step, model, task);
+  // the reviewer confirms with the craft pages it reviewed with (4zi)
+  const say = (step, model, task) => ask(ctx, step, model,
+    handed(ctx, 'judge', task));
   await settle(ctx.record.talks ??= [], {
     id: `${ctx.job.id}/review`, channel: 'loop-review', about: points,
     opener: 'reviewer', answerer: ctx.job.madeBy ?? 'maker',
