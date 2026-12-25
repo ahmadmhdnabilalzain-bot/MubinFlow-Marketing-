@@ -5,7 +5,7 @@ import { heldError } from '../held-row.mjs';
 import { heldFor, releasesOf, tellHeld } from '../people-takes.mjs';
 import { agentSeat, NoWords, readingOf, upSeats } from '../talk-seats.mjs';
 import { FORM } from '../talk-say.mjs';
-import { dirOf, sha } from './order.mjs';
+import { sha } from './order.mjs';
 import { askJson, askSeat, DIRECTOR } from './seat.mjs';
 import { OWNER_BAR } from './brief.mjs';
 
@@ -20,7 +20,7 @@ const SYSTEM = 'You are the creative director. You look at the pictures '
 /** `ask()`, or the order held: one row tells the Account Manager, and
  * nothing more is bought on the matter until a person releases it. */
 async function orHeld(ctx, t, seat, ask) {
-  const dir = dirOf(ctx.file);
+  const dir = ctx.jobsRoot;
   const matter = `app-look/${t.id ?? sha(t.question).slice(0, 8)}`;
   const had = heldFor(dir, matter);
   if (had && !releasesOf(dir, matter).length) throw heldError(had);
