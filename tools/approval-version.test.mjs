@@ -33,7 +33,7 @@ test('an approval of one version does not sign the next', async () => {
   const doc = path.join(dir, 'doc.json');
   fs.writeFileSync(doc, '{"v":1}');
   let order = { signed: [], records: [{ artifact: ART, kind: 'make',
-    files: [doc] }] };
+    role: 'brand-strategist', files: [doc] }] };
   const log = console.log;
   console.log = () => {};
   try {

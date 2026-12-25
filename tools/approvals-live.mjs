@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { approveCommand } from './lib/approve-command.mjs';
 import { loadApprovals, seatFor } from './lib/approvals.mjs';
+import { makerOf } from './lib/approval-talks.mjs';
 import { loadLifecycle } from './lib/split.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
@@ -26,7 +27,7 @@ const deps = { read: () => structuredClone(order),
 
 const PLAN = [
   ['creative', 'website-design', 'consult-disagree'],
-  ['copy', 'copy-deliverable', 'return-once'],
+  ['copy', 'website-copy', 'return-once'],
   ['arabic', 'arabic-brand-sheet'], ['brand', 'brand-guidelines'],
   ['strategy', 'marketing-strategy'], ['client-comms', 'client-brief'],
   ['build-qa', 'qa-report'], ['performance', 'seo-audit'],
@@ -56,6 +57,9 @@ function askFor(mode, returned) {
 }
 
 const say = (s) => console.log(s);
+// each piece is on the order under the seat that made it
+order.records = PLAN.filter(([, id]) => makerOf(id)).map(([, id]) =>
+  ({ artifact: id, kind: 'make', role: makerOf(id) }));
 for (const [matter, subject, mode] of PLAN) {
   const needs = needsOf(subject).needs;
   order.signed = [...new Set([...order.signed, ...needs])];
