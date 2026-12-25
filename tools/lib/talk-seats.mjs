@@ -156,6 +156,18 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
       : 'The work was made again.',
     words: made.words ?? await up.mended?.(answerer, t, left) };
   };
+  // ruled against: the maker is given the ruling, and only a version not
+  // filed before meets it
+  const onRuling = async (order, t) => {
+    const made = await remake([...left.length ? left : points,
+      `The ruling, which you follow: ${order}`]) ?? {};
+    if (!made.version) {
+      return { event: 'The work was made again.', words: made.words };
+    }
+    const event = filedAs(made.version, made.file);
+    return t.turns.some((x) => x.text === event) ? { nothing: true }
+      : { event, words: made.words };
+  };
   // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,
     about: points.join('; '), handedOver: true,
@@ -165,7 +177,7 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
         : { settled: false, words: left.join('; ') };
     },
     // a fault ruled not to stand is mended once more before going on
-    again: mend, ...up, act: mend, save, spent });
+    again: mend, ...up, act: onRuling, save, spent });
 }
 
 /** The answerer's tries are spent, `fact` (code's own, an event): an open
