@@ -5,6 +5,9 @@
     "a word hit is a note to the rule reader, never a drop; only exact",
     "facts and actions refuse. docs/verification/meaning-check.md lists",
     "the checks still to move.",
+    "To move by merge 3: intake-chat-guard.ts (browser unit) and",
+    "intake-lines.ts (intake list unit): a refusal in the chat goes by",
+    "meaning, by the agent, words only as a hint.",
     "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning."
   ],
   "files": [
@@ -41,8 +44,10 @@
     "packages/marketing/src/marketing/services/council-repair.ts",
     "packages/marketing/src/marketing/services/intake-chat-apply.ts",
     "packages/marketing/src/marketing/services/intake-chat-facts.ts",
+    "packages/marketing/src/marketing/services/intake-chat-guard.ts",
     "packages/marketing/src/marketing/services/intake-chat-positioning.ts",
     "packages/marketing/src/marketing/services/intake-chat-social.ts",
+    "packages/marketing/src/marketing/services/intake-lines.ts",
     "packages/marketing/src/marketing/services/lesson-match.ts",
     "packages/marketing/src/marketing/services/pack-gate-words.ts",
     "packages/marketing/src/marketing/services/result-lessons-guards.ts",
