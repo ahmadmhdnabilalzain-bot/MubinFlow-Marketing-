@@ -56,11 +56,24 @@ async function review(o, c, ctx, cost) {
   return { text: a.text, model: a.model ?? c.model };
 }
 
+/** A step of the review talk (confirm, rule, have): one plain call. */
+async function talk(o, c, ctx, cost) {
+  const ask = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
+  const a = await withUsage({ ...ctx, step: `${ctx.step}-${c.step}` }, () =>
+    ask({ model: c.model, system: c.system, task: c.task,
+      step: c.step, carried: c.carried }));
+  cost.usd += a.costUsd ?? 0;
+  return { text: a.text, model: a.model ?? c.model };
+}
+
 /** The model port of the loop over a session. `st` keeps what the two
  * runs made. */
 function port(inner, r, o, ctx, st) {
   return async (c) => {
     if (c.step === "review") return review(o, c, ctx, st.cost);
+    if (c.step !== "draft" && c.step !== "adjust") {
+      return talk(o, c, ctx, st.cost);
+    }
     const adj = c.step === "adjust";
     const t = await withUsage({ ...ctx, step: `${ctx.step}-${c.step}` },
       () => recorded(inner, r, adj ? c.task + NOTE : c.task, c.model,

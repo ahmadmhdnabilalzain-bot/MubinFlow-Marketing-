@@ -1597,7 +1597,7 @@
    "One talk record, its gate and the list of channels."
   ],
   "files": [
-   "org/agent-talks.json"
+   "org/talk-channels.json"
   ],
   "due": "2026-12-27",
   "added": "2026-12-25"

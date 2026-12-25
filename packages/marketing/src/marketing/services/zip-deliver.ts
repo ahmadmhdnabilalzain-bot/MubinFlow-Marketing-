@@ -89,7 +89,7 @@ async function mayDeliver(env: MarketingJobEnv, i: MarketingZipInput):
     return marketingRefuse("has-host", "the client named a host: the "
       + "site is connected there, not sent as a zip");
   }
-  const talks = await marketingTalkHold(env.store, i.client);
+  const talks = await marketingTalkHold(env.store, i.client, i.job);
   if (talks !== null) return marketingRefuse("not-ready", talks);
   const p = await marketingLaunchProblems(env.store, i.client, i.job,
     { zip: true, stands: await env.stands?.(i.client, i.job) });

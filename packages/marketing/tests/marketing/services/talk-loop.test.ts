@@ -4,46 +4,8 @@ import { describe, expect, it } from "vitest";
 import { marketingConsultSteps, marketingTalkHold }
   from "../../../src/marketing";
 import { CLIENT, handOversOf, m2aRig, runFor } from "./m2a-kit";
-
-type Rig = Awaited<ReturnType<typeof m2aRig>>;
-type Ans = { ok: boolean; message: string; output?: any };
-const call = async (h: { call(n: string, i: unknown): Promise<unknown> },
-  tool: string, more: object = {}) =>
-  (await h.call(tool, { client: CLIENT, ...more })) as Ans;
-const Q = "Which tone suits a Ramadan offer?";
-
-const talkOf = async (r: Rig, id: string) => {
-  const t = await r.ports.store.get(CLIENT, "consult", id);
-  if (!t.ok) throw new Error(t.message);
-  return t.record;
-};
-/** The host of the task where `agent` makes its next move of a talk. */
-async function moveOf(r: Rig, id: string, agent: string) {
-  const c = await talkOf(r, id);
-  const at = agent === c.asker ? c.askerTask : c.consultTask;
-  const t = await r.ports.store.get(CLIENT, "task", at);
-  if (!t.ok) throw new Error(`no task for ${agent}: ${t.message}`);
-  expect(t.record.agent).toBe(agent);
-  return { task: t.record, host: r.tools.forRun({ client: CLIENT,
-    agent: agent as never, task: t.record, step: { kind: "start",
-      artifact: t.record.artifact, version: 1, by: agent } as never }) };
-}
-const answer = async (r: Rig, id: string, by: string, text: string) =>
-  call((await moveOf(r, id, by)).host, "consult_answer",
-    { consult: id, answer: text });
-const close = async (r: Rig, id: string, by: string, settled: boolean,
-  words = "I go on warm.") => call((await moveOf(r, id, by)).host,
-  "talk_close", { talk: id, settled, words });
-const done = (h: Awaited<ReturnType<typeof runFor>>) =>
-  call(h.host, "task_update", { task: h.task.id, status: "done" });
-
-async function asked(r: Rig) {
-  const h = await runFor(r, "copywriter", "start", "copy-deliverable");
-  const a = await call(h.host, "consult",
-    { to: "marketing-strategist", question: Q });
-  expect(a.ok, a.message).toBe(true);
-  return { h, id: a.output.consult as string };
-}
+import { answer, asked, call, close, done, moveOf, Q, talkOf }
+  from "./talk-kit";
 
 describe("consult: no end without the asker's confirmation", () => {
   it("refuses the asker's finish after the answer, then frees it",
@@ -159,7 +121,7 @@ async function walk(confirms: boolean) {
   let asked = false;
   const results: unknown[] = [];
   const r = await m2aRig({ script: (t) => {
-    // the hand-overs a task names are confirmed first (channel of A)
+    // the hand-overs a task names are confirmed first
     const handed = handOversOf(t);
     if (handed.length > 0 && !t.todo.startsWith("You asked")) {
       return { calls: handed } as never;

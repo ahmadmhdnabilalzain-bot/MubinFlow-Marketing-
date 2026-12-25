@@ -1,0 +1,22 @@
+// What a channel's probe must show, having run the channel's real
+// function. A probe answers { block, confirmed, third }:
+//   block      what the real gate says while the talk is not confirmed
+//   confirmed  the talk the function left when the opener was content
+//   third      the talk it left when the opener never was
+const turns = (t, kind) => (t?.turns ?? []).filter((x) => x.kind === kind);
+
+export function probeFaults(id, got) {
+  const out = [];
+  const no = (ok, why) => { if (!ok) out.push(`${id}: ${why}`); };
+  const { block, confirmed: c, third: t } = got ?? {};
+  no((block ?? []).join(' ').includes('not confirmed'),
+    'an unconfirmed talk does not block');
+  no(c?.state === 'confirmed', 'the talk is not confirmed');
+  no(turns(c, 'confirm').some((x) => x.by === c.asker),
+    'the opener did not confirm it');
+  no(turns(t, 'again').length === 3 && turns(t, 'ruling').length === 1,
+    'no third round that goes up to a ruling');
+  no(t?.state === 'confirmed' && new Set(turns(t, 'confirm')
+    .map((x) => x.by)).size === 2, 'the ruling is not confirmed by both');
+  return out;
+}
