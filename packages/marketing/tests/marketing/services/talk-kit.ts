@@ -41,3 +41,12 @@ export async function asked(r: Rig) {
   expect(a.ok, a.message).toBe(true);
   return { h, id: a.output.consult as string };
 }
+
+/** An order on file, so a record may name its job number. */
+export async function order(r: Rig, number: string) {
+  const made = await r.ports.store.create(CLIENT, "job", { client: CLIENT,
+    number, n: Number(number.slice(-3)), kind: "website", title: "Order",
+    openedBy: { kind: "system", id: "test" },
+    openedAt: "2026-12-01T00:00:00Z" });
+  expect(made.ok, made.ok ? "" : made.message).toBe(true);
+}

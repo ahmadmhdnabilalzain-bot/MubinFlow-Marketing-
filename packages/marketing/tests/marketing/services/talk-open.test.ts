@@ -6,7 +6,7 @@ import { MARKETING_AGENTS, MARKETING_TALK_TURN_CHARS }
 import { describe, expect, it } from "vitest";
 import { marketingTalkHold } from "../../../src/marketing";
 import { CLIENT, m2aRig, runFor, storeDoc } from "./m2a-kit";
-import { answer, asked, call, close, done, moveOf, Q, talkOf, type Rig }
+import { answer, asked, call, close, done, moveOf, order, Q, talkOf, type Rig }
   from "./talk-kit";
 
 const PM = "project-manager";
@@ -161,6 +161,7 @@ describe("the one asked may ask before it answers", () => {
   it("keeps the order and the matter of the talk it serves", async () => {
     const r = await m2aRig();
     const h = await open(r);
+    await order(r, "C-0001-J002");
     const host = r.tools.forRun({ client: CLIENT, agent: "copywriter" as never,
       task: { ...h.task, jobNumber: "C-0001-J002" }, step: h.step });
     const a = await call(host, "consult", { to: PM, question: Q });
@@ -170,6 +171,12 @@ describe("the one asked may ask before it answers", () => {
     const inner = await talkOf(r, s.output.consult);
     expect(inner.jobNumber).toBe("C-0001-J002");
     expect(inner.matter).toBe(h.task.id);
+    // every task of the talk names the order: a strict folder asks it
+    expect(c.task.jobNumber).toBe("C-0001-J002");
+    await answer(r, inner.id, "creative-director", "Yes.");
+    await close(r, inner.id, PM, false, "Which day?");
+    const again = await moveOf(r, inner.id, "creative-director");
+    expect(again.task.jobNumber).toBe("C-0001-J002");
   });
 });
 

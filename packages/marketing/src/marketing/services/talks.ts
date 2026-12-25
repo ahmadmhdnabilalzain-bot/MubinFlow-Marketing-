@@ -117,6 +117,7 @@ async function moveTask(tx: Tx, t: MarketingTalk, who: Agent,
     artifact: "consult", version, key: t.id, todo,
     step: marketingIntakeTalk(t) ? MARKETING_TALK_TURN_STEP : "start",
     builtFrom: built, period: at.period, state: "queued",
+    ...(t.jobNumber === undefined ? {} : { jobNumber: t.jobNumber }),
     createdAt: at.now };
   const w = await tx.create(t.client, "task", task);
   return w.ok || w.code === "exists" ? id : null;
