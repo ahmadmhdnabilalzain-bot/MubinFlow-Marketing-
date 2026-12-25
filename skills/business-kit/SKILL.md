@@ -165,12 +165,10 @@ templates, check them, and hand them to the Creative Director.
   English name", "ALTID", "LANGUAGE".
 - [vCard registry](library/m7/vcard-property-registry.md): which property
   or parameter; `N` has seven components; second language, address.
-- [Stationery](playbooks/make-the-stationery.md): letterhead, envelope,
-  slip. [Email signature](playbooks/make-the-email-signature.md).
+- [Letterhead](playbooks/make-the-letterhead.md): sizes, Word, print PDF.
+  [Email signature](playbooks/make-the-email-signature.md).
   [Stamp artwork](playbooks/make-the-stamp-artwork.md).
-- [Deck](playbooks/make-the-deck.md): pitch;
-  [Social and WhatsApp](playbooks/make-social-and-whatsapp-kit.md): kit.
-
+- [Deck](playbooks/make-the-deck.md): pitch.
 - [Editable sources](playbooks/deliver-editable-sources.md): packing files.
 - [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.
 - [After sign-off](playbooks/take-changes-after-signoff.md): late changes.
@@ -221,7 +219,7 @@ Shared: [uae-market](../uae-market/SKILL.md) (landscape, culture),
 [media-generation](../media-generation/SKILL.md) (pictures, only where
 the client has none), [design-foundations](../design-foundations/SKILL.md).
 - [Documents](library/j3/index.md): type, pictures, Office templates.
-- [M7](library/m7/index.md): kit mapping, invoice, preflight, tools.
+- [M7](library/m7/index.md): kit mapping, preflight, tools.
 - [Email clients](library/m7/email-client-support-tables.md): dark mode,
   right-to-left; [all clients](library/m7/email-client-feature-data.md),
   [flex, grid](library/m7/email-client-feature-data-css.md).

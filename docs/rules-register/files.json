@@ -1064,12 +1064,12 @@
   },
   {
    "id": "evals/business-kit/d39-questions.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "Expected: The printer's stated figure; 3 mm only when ",
-    "silent. ⏎ Expected: The address block must line up with ",
-    "the window when folded."
+    "silent. ⏎ Expected: Use the nearest group and write the ",
+    "gap; do not invent a pattern."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1080,7 +1080,7 @@
   },
   {
    "id": "evals/business-kit/f2-questions.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
     "Keep it 3 mm inside the trim or bleed it 3 mm past; never ",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "evals/business-kit/rubric-stretch.md",
-   "rules": 23,
+   "rules": 19,
    "kinds": "logo-and-identity",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -17181,20 +17181,6 @@
    "check": "code",
    "evidence": [
     "packages/brand-kit/tests/guide.test.ts"
-   ]
-  },
-  {
-   "id": "packages/brand-kit/src/cover-photo.ts",
-   "rules": 2,
-   "kinds": "logo-and-identity",
-   "words": [
-    "// client's or a made one; the kit never reads a file, the ",
-    "caller hands ⏎ // safe box, and the ground under it holds ",
-    "at least 3:1 against the"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/brand-kit/tests/cover-photo.test.ts"
    ]
   },
   {
@@ -47591,12 +47577,11 @@
   },
   {
    "id": "skills/business-kit/frameworks/bilingual-options.md",
-   "rules": 6,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
-    "- Never use option 3 for contracting profiles over 12 ",
-    "pages. ⏎ the end. Numbers and logos do not mirror; of ",
-    "charts, only a time axis"
+    "the end. Numbers and logos do not mirror; of charts, only ",
+    "a time axis ⏎ re-cropped, never flipped."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47693,7 +47678,7 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "client bought a profile and kit and must be able to change ",
+    "client bought the logo service and must be able to change ",
     "a name, a ⏎ any paid tool are not used; do not call them."
    ],
    "check": "review",
@@ -48084,7 +48069,7 @@
     "skills/business-kit/library/m7/choosing-process-and-fini",
     "sh-by-item.md"
    ],
-   "rules": 6,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
     "2. Colour: one exact brand colour that must hold across ",
@@ -48233,8 +48218,8 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "kit of cards, stationery, documents and signs must be ",
-    "built from it. ⏎ addition. Never edit the guideline."
+    "kit of cards, stamp, signature, letterhead and ",
+    "presentation must be ⏎ addition. Never edit the guideline."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48248,8 +48233,8 @@
    "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
-    "invoice template, signature, pack insert) must be built, ",
-    "checked and ⏎ derived values; never edit it."
+    "stamp, signature, presentation) must be built, checked and ",
+    "⏎ derived values; never edit it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48359,9 +48344,9 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "must be able to change a name, a phone number or a page. A ",
-    "PDF alone is ⏎ form; never their password. Drive converts ",
-    "uploads; Docs export to"
+    "must be able to change a name, a phone number or a slide. ",
+    "A PDF alone is ⏎ form; never their password. Drive ",
+    "converts uploads; Docs export to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48419,22 +48404,6 @@
    ]
   },
   {
-   "id": "skills/business-kit/playbooks/make-social-and-whatsapp-kit.md",
-   "rules": 6,
-   "kinds": "logo-and-identity",
-   "words": [
-    "[platform specs](../../platform-specs/SKILL.md); do not ",
-    "restate them. ⏎ 2. Design one piece and reframe it per ",
-    "platform; never a new idea per"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/business-kit/playbooks/make-the-business-card.md",
    "rules": 11,
    "kinds": "logo-and-identity",
@@ -48482,12 +48451,12 @@
    ]
   },
   {
-   "id": "skills/business-kit/playbooks/make-the-stamp-artwork.md",
+   "id": "skills/business-kit/playbooks/make-the-letterhead.md",
    "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
-    "## What the client must give ⏎ Arabic is final. Never ",
-    "trace a photo of a stamp. Done when the SVG"
+    "## What the client must give ⏎ the licence number or TRN ",
+    "only if they are to be shown;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48497,12 +48466,12 @@
    ]
   },
   {
-   "id": "skills/business-kit/playbooks/make-the-stationery.md",
-   "rules": 9,
+   "id": "skills/business-kit/playbooks/make-the-stamp-artwork.md",
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
-    "## What the client must give ⏎ the licence number or TRN ",
-    "only if they are to be shown;"
+    "## What the client must give ⏎ Arabic is final. Never ",
+    "trace a photo of a stamp. Done when the SVG"
    ],
    "check": "review",
    "reasonKey": "guidance",

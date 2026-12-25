@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { scale, contrast, cpl, ppi, pages, dv, run } from './doc-checks.mjs';
+import { scale, contrast, cpl, ppi, run } from './doc-checks.mjs';
 
 test('scale: 10 pt at 1.25 gives 12.5 and 15.6', () => {
   const s = scale(10, 1.25, 2, 1);
@@ -44,26 +44,6 @@ test('ppi: a web image stretched to A4 fails', () => {
   const r = ppi(800, 600, 297, 210);
   assert.equal(r.usable150, false);
   assert.throws(() => ppi(10, 10, 0, 5));
-});
-
-test('pages: 50 items at 6 per page, cover and back, rounds to 12', () => {
-  const r = pages(50, 6, 2, 2);
-  assert.deepEqual(r, { body: 9, raw: 13, total: 16, blanks: 3 });
-});
-
-test('pages: no items still gives a 4-page minimum', () => {
-  assert.equal(pages(0, 6).total, 4);
-  assert.throws(() => pages(5, 0));
-});
-
-test('dv: 600 kcal is 30 per cent of 2000', () => {
-  assert.equal(dv(600).percent, 30);
-});
-
-test('dv: zero reference refused, run() routes commands', () => {
-  assert.throws(() => dv(100, 0));
-  assert.equal(run(['dv', '500']).percent, 25);
-  assert.throws(() => run(['nope']));
 });
 
 test('cpl: over 75 characters a print line is too long', () => {

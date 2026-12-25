@@ -1,7 +1,7 @@
 # Playbook: hand off to print
 
 Verified: 2026-12-14 (Wikipedia pages on ISO 216, cards, bleed and
-envelopes read today; not the ISO text).
+bleed read today; not the ISO text).
 
 ## Trigger
 
@@ -57,7 +57,7 @@ If a proof is unsigned or a slot says `to confirm`, stop and read
 6. Preflight with the print code: ink limit, resolution, fonts, bleed.
    Done when the report is saved with the files.
 7. Proof before the run: a digital proof at minimum, a press proof for a
-   large run, matching colour across card, letterhead and envelope on one
+   large run, matching colour across card and letterhead on one
    recipe. Done when the client signs the proof.
 8. Write the cover note: item, size, stock, finish, quantity from the
    client's quote, proof status, spot or special layers, the printer's step
@@ -129,10 +129,6 @@ A couple of hours per item once the sheet is in hand.
   usual standard, 2 to 5 mm by printer, 6.35 mm extra on large-format
   posters, and about 6 mm for die-cut shapes because the sheet moves
   in the cut [S15815]. Use the printer's own number.
-- A and C series sizes share the 1 to root 2 ratio: an A4 sheet folded
-  once is A5 and fits a C5 envelope; unfolded it fits C4 [S15813].
-  DL is the long envelope that takes an A4 folded in three [S15816]
-  [judgment: the folding].
 - Trap: a file built to the trim only; the printer adds nothing for
   you and a white edge shows after cutting [S15815].
 - Trap: a different bleed from the printer's: rebuild, do not crop

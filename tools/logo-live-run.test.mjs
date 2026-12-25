@@ -31,7 +31,7 @@ const REQUIRED = ['logo/favicon.svg', 'logo/app-icon.svg',
   'logo/icons/favicon.ico', 'logo/app/ios/AppIcon-1024.png',
   'signature/email-signature-1.html', 'vcard/1.vcf',
   'print/card-1-back-ar.pdf', 'stamp/stamp-round-blue.svg',
-  'social/avatar.svg', 'social/cover.svg'];
+  'social/avatar.svg', 'social/avatar-round.svg'];
 
 test('a logo order runs with no human of ours and delivers a whole kit',
   { timeout: 600_000 }, async () => {

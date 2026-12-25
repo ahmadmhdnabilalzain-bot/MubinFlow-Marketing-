@@ -58,7 +58,19 @@ test('planted: a removed document, pack or name returns', () => {
     'packaging design', 'menu design', 'a trade show', 'newsletter']) {
     assert.equal(fileHits('a.md', text).length, 1, text);
   }
-  assert.equal(BANNED.length, 15);
+  for (const text of ['compliment slips', 'a social kit', 'cover banner',
+    'social and WhatsApp kit', 'header banners']) {
+    assert.equal(fileHits('a.md', text).length, 1, text);
+  }
+  for (const text of ['an envelope', 'the invoice slots', 'saddle stitch',
+    'the spine', 'the profile and kit', 'bilingualProfile', 'a wall sign',
+    'pack packaging', 'a numbered booklet']) {
+    assert.notDeepEqual(fileHits('skills/business-kit/a.md', text), [], text);
+  }
+  assert.deepEqual(fileHits('apps/pay.ts', 'the invoice, the envelope'), []);
+  assert.deepEqual(fileHits('skills/business-kit/a.md',
+    'the profile picture, a colour profile, sign off, email signature'), []);
+  assert.equal(BANNED.length, 17);
 });
 
 test('ad measurement and the agency-only job are not hits', () => {

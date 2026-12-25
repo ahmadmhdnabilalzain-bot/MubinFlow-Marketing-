@@ -230,16 +230,6 @@ those opened again for this pack are listed.
   licensed on top of a halal certificate; seen in a search summary, the page
   did not open here; the client's documents are what we read
 
-## S80
-- title: WhatsApp Business Messaging Policy
-- publisher: WhatsApp
-- url: https://business.whatsapp.com/policy
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: a business profile keeps accurate, current contact
-  details; contact only people who opted in
-
 ## S81
 - title: Material Design: Bidirectionality
 - publisher: Google Material Design

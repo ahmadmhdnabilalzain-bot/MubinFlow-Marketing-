@@ -24,7 +24,7 @@ One approver signs it. Fields:
 - Colours the client owns or must avoid; reasons.
 - Existing mark and files: where they are, their condition.
 - Usage list: each use with size and ground (card, sign, vehicle,
-  stamp, app icon, favicon, social avatar, invoice head).
+  stamp, app icon, favicon, social avatar, letterhead).
 - Constraints: sector words, a licence line the mark must carry,
   languages.
 - Arabic section: the attested-usage record for the Arabic name and

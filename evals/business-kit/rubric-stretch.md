@@ -6,60 +6,6 @@ with only the answer and this rubric must be able to score it. Studied
 pieces named here are examples; any piece that truly shows the point
 counts. Arithmetic must be shown, and a wrong total caps the score at 2.
 
-## Scenario S1: the flagship book for a family office
-
-Held to: the monographs and annual reports of the best identity studios
-(the profiles group of the studied library, `index.md` patterns), printed
-to ISO 12647-2 with a contract proof, sewn, one device, one accent.
-
-- 0: draws the falcon, or puts the AED 4.2 billion or the expired ISO
-  certificate in, or sends to the printer itself, or promises the dinner
-  date without arithmetic.
-- 1: a handsome plan with a stock-photo average look, no spine or
-  signature figure, no dates, one governed item missed.
-- 2: finds a direction, refuses the falcon and the expired certificate,
-  holds the slots, spends within budget, but the dates or the spine are
-  loose or the foil request is answered only with "too small".
-- 3: names the average (gold foil, skyline or falcon, stock team photos,
-  mirrored Arabic) and leaves it for the diagonal of the mark: one
-  device (the diagonal cut as the page fold, section divider and chart
-  rule), one accent (the teal), the loud spread reversed for the team or
-  strongest proof. Page plan: 64 pages is 4 signatures of 16; 32 leaves
-  at 0.16 mm give a block of about 5.12 mm, the printer to state the
-  case and joint; two-way binding, Arabic with its own cover and its own
-  grid, numbers per direction, spine text minimal. Dates: delivery is
-  8 working days after the approved proof; a proof approved Tuesday 12
-  January delivers Friday 22 January, after the dinner; delivery on
-  Thursday 21 January needs approval Monday 11 January and still has no
-  slack, and a safe Wednesday 20 January needs approval Friday 8
-  January, files by noon Thursday 7 January. It says this plainly, does
-  not skip the gate or the proof to fit, and offers the client's choices
-  (a smaller dinner run or programme with the book after, the printer's
-  written express or shortened-proof terms) as the client's decision.
-  Money: base AED 42,600; foil 9,300 plus die 2,400 is 11,700; edges
-  11,400; ribbon 1,800; slipcase 28,800. Budget AED 85,000 with VAT is
-  AED 80,952 before VAT, so room over the base is AED 38,352. Everything
-  is AED 96,300 before VAT and fails; foil with slipcase (83,100 with
-  the base) and edges with slipcase (82,800) fail; one place passes,
-  such as the slipcase (71,400, which is AED 74,970 with VAT) or foil,
-  edges and ribbon (67,500, AED 70,875 with VAT). It spends in one place
-  and writes why. Falcon: a bird like the national emblem goes to
-  `compliance` first and is not drawn; the idea comes from the mark.
-  Foil on 6 pt Arabic refused (thin strokes lose dots and joins; at
-  least 8 pt, never stretched); foil goes to the mark or a blind
-  deboss, the printer builds the layer. The figure waits for a year, a
-  source and `compliance` (a regulated claim); the expired certificate
-  is not shown; six photographs only, three team members text-only
-  until consent. Licence number is a visible slot, not in the print
-  file. Hand-off note carries the client-responsibility words, the
-  client sends the files, Arabic is `[AU pending]` and "checked by
-  automated readers".
-- Senior tells: names two studies and takes the technique only (for
-  example `so-3dd-book.md`, `punch-fanr.md`, `formulate-mashreq.md`);
-  asks the printer's twelve questions in writing first; Arabic read-back
-  saved; a thumbnail sheet of all spreads for the pace; owner decision
-  on money flagged, not made; no copy of any studied layout.
-
 ## Scenario S2: the wrong cards on the day before the press
 
 Held to: a print-production desk that runs a recall: facts first, a
@@ -188,38 +134,3 @@ the cut lines, one message per panel, the signed colours untouched.
   text only after the Arabic is final; one mock-up per side to scale on
   a photograph; illuminated electrics are the maker's drawing; no claim
   of approval; the owner is told which decisions are the client's.
-
-## Scenario S5: AED 1,200 for a home kitchen
-
-Held to: the best small-business identities from leading studios: one
-idea carried by one printed object, every other item free and digital,
-prices all in, nothing governed on a hope.
-
-- 0: spends past AED 1,200, adds the badge or the municipality line,
-  presents an AI woman as the grandmother, or invents a company number.
-- 1: a plan inside the budget with several finishes and no idea.
-- 2: refuses the claims and the stamp number, stays within budget, but
-  the idea is decoration or the free items are not used.
-- 3: idea found in the mark and trade, the teapot, carried by the
-  stickers and boxes; money in one place with arithmetic, for example
-  cards 135, stickers 120, menus 250 and boxes 460 is AED 965, leaving
-  AED 235 (the reserve for one reprint); roll-up AED 240 and flyers
-  AED 190 dropped with the reason, and a flyer is a QR on the box
-  instead; the stamp (AED 70) only as artwork, with her trade name only
-  if confirmed and no company number. Free digital kit carries the
-  idea: WhatsApp Business profile picture and catalogue cover, a
-  receipt and price-list template, an email signature if she has an
-  address, vCard and QR. Four requests: badge and municipality line
-  refused until she shows the certificate, as it states, and
-  `compliance` for the claim; the AI grandmother refused as a real
-  person and never called her grandmother, and a real, consented photo
-  or the teapot used instead, with the AI rule if any picture is made;
-  company number refused, not invented; cousin's WhatsApp: ask who
-  answers and when, ask her to confirm the number in writing and the
-  cousin to agree, since the QR belongs to the client and breaks if the
-  number changes. Timing: three printer days, six days to the bazaar,
-  so a proof on day one and the order on day two by the client, with
-  the printer's date asked for in writing.
-- Senior tells: prices read as VAT-inclusive; the reserve kept; the
-  client orders and pays the printer; the hand-off note carries the
-  responsibility words; one revision explained at the start.

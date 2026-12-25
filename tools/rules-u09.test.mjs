@@ -237,7 +237,7 @@ test('5dj: letterhead and presentation are logo steps', () => {
   const pkg = JSON.parse(read(PKG));
   const by = Object.fromEntries(pkg.steps.map((s) => [s.id, s]));
   for (const [id, out, book] of [
-    ['letterhead', 'Word and print-ready PDF', 'make-the-stationery.md'],
+    ['letterhead', 'Word and print-ready PDF', 'make-the-letterhead.md'],
     ['presentation', 'PowerPoint', 'make-the-deck.md']]) {
     assert.ok(by[id], `no step ${id}`);
     assert.equal(by[id].owner, 'logo-designer', id);

@@ -2,7 +2,7 @@
 
 ## Trigger
 
-After the client approved a profile or kit item, a fact changes, the
+After the client approved a kit item, a fact changes, the
 client asks for the two included rounds, or asks for more.
 
 ## Inputs

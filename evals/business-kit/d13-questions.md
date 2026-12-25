@@ -53,21 +53,21 @@ Level: senior. Selection: a firm that only emails. Print background or DOCX?
 
 Expected: DOCX alone.
 
-File: playbooks/make-the-stationery.md
+File: playbooks/make-the-letterhead.md
 
 ### Q14
 Level: expert. What edge must desktop printers keep clear?
 
 Expected: 5 mm unprinted.
 
-File: playbooks/make-the-stationery.md
+File: playbooks/make-the-letterhead.md
 
 ### Q15
 Level: basic. How much of a letterhead page stays clear?
 
 Expected: At least 60 per cent.
 
-File: playbooks/make-the-stationery.md
+File: playbooks/make-the-letterhead.md
 
 ### Q19
 Level: senior. Selection: a bilingual room. One deck or two?
@@ -132,13 +132,6 @@ Level: basic. What must the cover note say?
 Expected: Artwork only, no legal effect.
 
 File: playbooks/make-the-stamp-artwork.md
-
-### Q34
-Level: senior. Selection: a stitched booklet over 16 pages. Which sum matters?
-
-Expected: Creep; a perfect-bound book needs spine width instead.
-
-File: frameworks/print-arithmetic.md
 
 ### Q35
 Level: expert. Why show creep in all three units?

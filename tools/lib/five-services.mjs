@@ -53,6 +53,7 @@ export function offeredProblems({ chats, prices, packages, intakes }) {
 }
 
 const words = (...alternatives) => new RegExp(alternatives.join('|'), 'i');
+const LOGO_PACKS = /^skills\/(business-kit|logo-designer)\//;
 /** A removed document by its id, quoted or in code ticks where the id is
  * also a plain English word. */
 export const BANNED = [
@@ -98,6 +99,15 @@ export const BANNED = [
     '\\bpress ads\\b', '\\broll-ups?\\b', '\\bbooklets?\\b',
     '\\bannual reports?\\b', 'packaging design', 'menu design',
     '\\btrade (show|stand)s?\\b', '\\bnewsletters?\\b') },
+  { name: 'items off the logo list', re: words('compliment[ -]?slips?',
+    'social([ -]and[ -]whatsapp)?[ -]kit', '(cover|header)[ -]banners?') },
+  // words the billing code and the other services use rightly
+  { name: 'items off the logo list, in its packs', only: LOGO_PACKS,
+    re: words('\\benvelopes?\\b', '\\binvoices?\\b', 'saddle', '\\bspine\\b',
+      '\\bstitched booklet', 'packaging', 'bilingualProfile',
+      'profile (page|booklet|text)\\b', 'profile (and|or) (a )?(kit|report)',
+      '\\bprofile or report',
+      '\\b(wall|shop) signs?\\b') },
 ];
 
 /** Records of what was done, never edited to fit a later rule, and
@@ -129,7 +139,7 @@ const scanned = (f) => !GUARDS.has(f)
 
 /** What one file holds of the removed services: [{ file, name, hit }]. */
 export function fileHits(file, text) {
-  return BANNED.flatMap((b) => {
+  return BANNED.filter((b) => !b.only || b.only.test(file)).flatMap((b) => {
     const hit = b.re.exec(file) ?? b.re.exec(text);
     return hit ? [{ file, name: b.name, hit: hit[0] }] : [];
   });
@@ -141,7 +151,8 @@ const trackedFiles = (root) => execFileSync('git', ['ls-files', '-z'],
 /** The lines, trimmed, of one file that name a removed thing; the file's
  * own path counts as a line when it does. */
 export function hitLines(file, text) {
-  const named = (t) => BANNED.some((b) => b.re.test(t));
+  const named = (t) => BANNED.some((b) =>
+    (!b.only || b.only.test(file)) && b.re.test(t));
   return [file, ...text.split('\n').map((l) => l.trim())].filter(named);
 }
 

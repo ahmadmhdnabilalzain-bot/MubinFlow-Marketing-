@@ -47,7 +47,7 @@ the sector fit is our judgment.
 - Says: modern, small and sure. Not for: a card carrying six lines.
 - Arabic: Arabic name under the English, at least the same optical size
   (set in more points), right to left.
-- Print: square is a special size; confirm cutter and envelope fit.
+- Print: square is a special size; confirm cutter and card-holder fit.
 - Seen: V1 modern square layouts (retail); V3 square format.
 
 ## Health

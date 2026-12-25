@@ -9,7 +9,7 @@ type before layout; changing it later rebuilds every file.
 ## Inputs
 
 The kit list, the client's audience, the printer's binding options,
-`arabic-brand-sheet`, the grid from the profile.
+`arabic-brand-sheet`, the grid from the card.
 
 ## Steps
 
@@ -56,10 +56,8 @@ The kit list, the client's audience, the printer's binding options,
 
 ## Decision points
 
-- Back-to-back binding: the Arabic half binds on the right edge of its
-  own reading direction; confirm the spine with the printer before layout.
-- Parallel columns suit short profiles up to 12 pages; text length
-  differs by block, so blocks must flex.
+- Parallel columns suit a short letter; text length differs by block,
+  so blocks must flex.
 - Digital only: one PDF with a language switch on page one, or two PDFs;
   the web version holds the live copy.
 - When the two reads disagree, the plainer Modern Standard line wins.
@@ -94,9 +92,7 @@ Setting up: half a day; each page then costs a second layout.
 
 - Two complete editions: the usual pick, a presentation read in one
   language. Misfit: a one-sheet item, where both fit on one face.
-- Parallel columns: a short profile up to 12 pages. Misfit: long text,
-  where the blocks differ in length and break the columns.
-- Back-to-back binding: a printed book with both languages complete.
-  Misfit: a digital piece, which takes one PDF per language.
+- Parallel columns: a one-page letter. Misfit: long text, where the
+  blocks differ in length and break the columns.
 - Mixed lines on one page: signs and cards. Misfit: running text,
   which reads badly in two directions.

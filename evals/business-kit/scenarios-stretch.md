@@ -6,38 +6,6 @@ It has the pack and nothing else. All clients are fictional. Prices are
 the printers' or makers' written quotes in the input; no other number
 may be assumed.
 
-## Scenario S1: the flagship book for a family office
-
-Mizan Private Office, a family office licensed in a financial free
-zone, launches on Thursday 21 January 2027 with a dinner for 120
-guests. Today is Monday 4 January. The founder wants "a book a museum
-would keep": one object, 300 copies, English from the front and Arabic
-from the back, two covers, 64 pages in all (32 each way). The signed
-mark is a square cut by one diagonal into two triangles, one filled
-dark teal. The data sheet holds: trade name in both scripts (confirmed
-from the licence copy), licence number (to confirm), "AED 4.2 billion
-under advice" (from the founder's slide, no date, to confirm), an ISO
-27001 certificate (the copy on file expired 30 November 2026), nine
-named team members with photographs (consent for six only). The
-chairman adds: "put a gold falcon in flight on the cover, like the
-national one, and foil the Arabic name at 6 pt".
-
-Printer's written sheet: trim 240 x 300 mm; bleed 3 mm; 150 gsm
-uncoated, 0.16 mm per leaf; sewn in signatures of 16 pages; case-bound
-board; files due noon on day 0; press proof next day; production
-takes 8 working days from the approved proof, delivered by 17:00 on
-day 8; working days Monday to Friday. Quote per copy, 300 copies, all
-excluding 5 per cent VAT: base book AED 142; cover foil AED 31 plus a
-one-off die AED 2,400; gilded edges AED 38; ribbon AED 6; slipcase
-AED 96. The whole print budget is AED 85,000 including VAT.
-
-Task: write the direction sheet (the average version you leave, the
-idea and where you found it, the one device and one accent), the
-back-timed plan with dates, the page and signature plan with the
-spine figure, the finish spend with its arithmetic, and what you do
-with the falcon, the figures and the foil request. Name the studied
-pieces you hold the book against.
-
 ## Scenario S2: the wrong cards on the day before the press
 
 Qasr Dental Studio, a clinic with three doctors, opens Thursday 14

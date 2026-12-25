@@ -1,7 +1,7 @@
 // Two more files for the delivery zip, made as code from the identity's
 // own filled shapes (no render, no picture): the mark as an EPS in
-// colour, and the social profile images as SVG, a square avatar and a
-// wide cover, the mark centred on the brand paper.
+// colour, and the profile picture as SVG, square and round, the mark
+// centred on the brand paper.
 const fill = (id, hex) => (hex[id] ?? '#000000');
 const pal = (identity) => Object.fromEntries(
   identity.palette.map((p) => [p.id, p.hex]));
@@ -40,24 +40,24 @@ export function markEps(identity, side = 400) {
   return Buffer.from(lines.join('\n') + '\n', 'latin1');
 }
 
-function svgDoc(w, h, bg, shapes, grid, size, hex) {
-  const k = size / grid, x = (w - size) / 2, y = (h - size) / 2;
+function svgDoc(side, bg, shapes, grid, size, hex) {
+  const k = size / grid, at = (side - size) / 2, r = side / 2;
   const body = shapes.map((s) => `<path d="${s.d}" fill="${fill(s.fill, hex)}"`
     + '/>').join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `
-    + `viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${bg}"/>`
-    + `<g transform="translate(${x} ${y}) scale(${k})">${body}</g></svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${side}" `
+    + `height="${side}" viewBox="0 0 ${side} ${side}">${bg.round
+      ? `<circle cx="${r}" cy="${r}" r="${r}" fill="${bg.ink}"/>`
+      : `<rect width="${side}" height="${side}" fill="${bg.ink}"/>`}`
+    + `<g transform="translate(${at} ${at}) scale(${k})">${body}</g></svg>\n`;
 }
 
-/** The avatar (1024 x 1024, mark at 60%, safe inside a round crop) and
- * the cover (1500 x 500, mark at 56% of the height). */
+/** The profile picture (1024 x 1024, mark at 60%), square and round. */
 export function socialFiles(identity) {
   const hex = pal(identity), g = identity.mark.grid;
-  const paper = hex.paper ?? '#ffffff', sh = identity.mark.shapes;
-  return [{ path: 'social/avatar.svg', bytes: Buffer.from(
-    svgDoc(1024, 1024, paper, sh, g, 614, hex)) },
-  { path: 'social/cover.svg', bytes: Buffer.from(
-    svgDoc(1500, 500, paper, sh, g, 280, hex)) }];
+  const ink = hex.paper ?? '#ffffff', sh = identity.mark.shapes;
+  return [['avatar.svg', false], ['avatar-round.svg', true]].map(
+    ([name, round]) => ({ path: `social/${name}`, bytes: Buffer.from(
+      svgDoc(1024, { ink, round }, sh, g, 614, hex)) }));
 }
 
 export const extraFiles = (identity) => [

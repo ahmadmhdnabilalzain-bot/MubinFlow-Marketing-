@@ -15,7 +15,7 @@ spends no money (owner decisions).
 ## The vendor types
 
 1. Commercial offset press. Sheet-fed and web presses, plate-making,
-   folding, stitching, binding in one site; many sit in industrial
+   folding and finishing in one site; many sit in industrial
    areas such as Al Quoz and Al Qusais in Dubai and the industrial
    areas of Sharjah, and describe offset and digital together [S5218]
    [judgment on locations: public business pages, not verified].

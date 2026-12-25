@@ -85,7 +85,7 @@ The presentation pages and `logo-routes`, released to the client.
 
 - Leading with options: the client chooses by taste alone.
 - Scenes before the plain mark: a good photograph sells a weak
-  drawing, and the weakness returns on the invoice head.
+  drawing, and the weakness returns on the letterhead.
 - Showing on white only: dark use fails later.
 - A rationale longer than the idea.
 - Hiding the weaker route's faults to steer the choice.

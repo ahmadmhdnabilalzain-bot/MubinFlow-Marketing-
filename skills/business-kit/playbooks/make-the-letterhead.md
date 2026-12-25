@@ -1,19 +1,18 @@
-# Playbook: make the stationery
+# Playbook: make the letterhead
 
-Verified: 2026-12-14 (Wikipedia pages on ISO 216, cards, bleed and
-envelopes read today; not the ISO text).
+Verified: 2026-12-14 (Wikipedia pages on ISO 216 and bleed read
+today; not the ISO text).
 
-Letterhead, envelopes and compliment slips, from one colour recipe.
+The letterhead, from the colour recipe shared with the card.
 
 ## Trigger
 
-The kit list has a letterhead, one or more envelope sizes or a
-compliment slip.
+The kit list has a letterhead.
 
 ## Inputs
 
-Signed data sheet, identity files, the printer's sheet, the envelope
-maker's dieline and window position, the client's word processor.
+Signed data sheet, identity files, the printer's sheet, the client's
+word processor.
 
 ## What the client must give
 
@@ -44,21 +43,12 @@ It is delivered as a Word file and a print-ready PDF in each language.
    body style without manual fixes. See
    [editable sources](deliver-editable-sources.md).
 5. Print background PDF in CMYK for print shops, from one colour recipe
-   shared with the card and envelope; a second printer changes the colour
+   shared with the card; a second printer changes the colour
    [judgment]. Stock 100 to 120 gsm uncoated; check laser-printer fit and
    text at least 10 mm from the edge for an office printer (5 mm is for
    a press run). Done when the
    printer confirms the stock and finish in writing.
-6. Envelopes: DL 110 x 220 mm, C5 162 x 229 mm, C4 229 x 324 mm are the
-   usual sizes [judgment]. A window decides where the address falls: ask
-   the printer for the window position and the maker's dieline. Never draw
-   a dieline. Done when the dieline file is in the job record.
-7. Print an inside tint for privacy only if the client asks and the
-   printer confirms. Done when the choice is recorded.
-8. Compliment slip: one third of A4, 210 x 99 mm, or DL sized; the same
-   mark and details line, no signature block. Done when it sits correctly
-   in a DL envelope.
-9. Proof: set a real letter in each chosen language, render it at
+6. Proof: set a real letter in each chosen language, render it at
    actual size (the client prints one on its own printer), and check
    the first page and the continuation page.
    Done when model readers, shown the render at actual size with the
@@ -74,22 +64,20 @@ It is delivered as a Word file and a print-ready PDF in each language.
 - Business cards and the company stamp inside the logo package: they
   follow the logo's confirmation and the questions in
   [the card playbook](make-the-business-card.md) and
-  [stamp artwork](make-the-stamp-artwork.md); stationery is separate.
+  [stamp artwork](make-the-stamp-artwork.md); the letterhead is separate.
 - Client wants the stamp area: leave a blank box; artwork comes from the
   stamp playbook if they choose it.
-- Window envelope for invoices: coordinate with the invoice template so
-  the address block lines up with the window.
 
 ## Quality gate
 
 Details match the sheet; 60 per cent clear; styles hold in the DOCX;
 Arabic version has direction set at paragraph and run level; printer
-confirms stock, sizes and window.
+confirms stock and size.
 
 ## Output
 
 `design-deliverable` lines: letterhead PDF background, DOCX template,
-envelope and slip print PDFs with the maker's dielines, source files.
+source files.
 
 ## Failure modes
 
@@ -100,7 +88,7 @@ envelope and slip print PDFs with the maker's dielines, source files.
 
 ## Effort
 
-One day for the set; one more for each extra envelope.
+Half a day for each language.
 
 ## Choosing
 
@@ -109,21 +97,12 @@ One day for the set; one more for each extra envelope.
   needs the DOCX alone.
 - Pre-printed letterhead on 100 to 120 gsm: a printed letter. Misfit:
   an office laser printer with a tight edge; keep 10 mm clear.
-- Window envelope: invoice mailings. Misfit: personal letters, which
-  take a plain envelope and a printed address.
-- Inside tint: a privacy ask from the client. Misfit: a default; it
-  adds cost.
 
 ## Sourced figures and traps
 
-- Letterhead A4 (210 by 297 mm), compliments slip one third of A4,
-  envelope DL or C5 [S15813][S15816]. The A series halves each time:
-  A5 is half of A4 [S15813].
-- A4 folded into three goes in a DL envelope; folded once into A5 it
-  goes in a C5 [S15813] [judgment: DL fit].
+- Letterhead A4 (210 by 297 mm) [S15813][S15816]. The A series halves
+  each time: A5 is half of A4 [S15813].
 - Bleed 3 mm unless the printer states another [S15815].
 - Trap: a letterhead with a footer inside 10 mm of the edge; desktop
   printers cannot print there when the client prints the letter in
   house; keep text within the safe area.
-- Trap: an envelope window that does not line up with the address
-  block when folded; fold a dummy.

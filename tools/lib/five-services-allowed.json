@@ -17,7 +17,15 @@
   "cite":
    "a source's title, publisher or address, as published",
   "printer":
-   "where the client's cards and letterheads are printed"
+   "where the client's cards and letterheads are printed",
+  "ours":
+   "our own invoice, which starts a licence",
+  "proof":
+   "the client's dated papers as proof of first use",
+  "figure":
+   "a book spine or a figure of speech, not a binding",
+  "web":
+   "a web page: the one a card code opens, or a source page"
  },
  "files": {
   "skills/ai-search/ai-agent-readiness.md": [
@@ -75,6 +83,14 @@
     "client's own steps (printing, stamp, sig",
     "nage approval, sending)."]
   ],
+  "skills/business-kit/frameworks/card-library-studios-and-services.md": [
+   ["web",
+    "- Layout: print card plus a QR to a live",
+    " profile page."],
+   ["web",
+    "- Says: up to date. Not for: a client wi",
+    "th no profile page."]
+  ],
   "skills/business-kit/frameworks/what-we-never-state.md": [
    ["place",
     "- Signage wording and trade name on stre",
@@ -88,6 +104,11 @@
     "- [UAE print vendors](uae-print-vendors.",
     "md): vendor types,"]
   ],
+  "skills/business-kit/library/f2/print-condition-data-sets.md": [
+   ["web",
+    "pack's colour framework cites the profil",
+    "e page [S5205])."]
+  ],
   "skills/business-kit/library/f2/specify-the-print-job.md": [
    ["printer",
     "8. Quote with [vendor map](uae-print-ven",
@@ -99,19 +120,14 @@
     "-vendors.md"],
    ["printer",
     "# Framework: the UAE print vendor map an",
-    "d how to quote"]
+    "d how to quote"],
+   ["ours",
+    "(the client's accountant reads the invoi",
+    "ce; the agency states no tax"]
   ],
   "skills/business-kit/library/m7/choosing-process-and-finish-by-item.md": [
    ["printer",
     "vendors](../f2/uae-print-vendors.md))."]
-  ],
-  "skills/business-kit/library/m7/word-direction-elements.md": [
-   ["Word setting for Arabic bound pages",
-    "[S34414]. Needed for a bound Arabic book",
-    "let printed from Word: the"],
-   ["Word setting for Arabic bound pages",
-    "- A booklet with the gutter on the left ",
-    "in an Arabic book: the spine"]
   ],
   "skills/business-kit/playbooks/build-the-data-sheet.md": [
    ["source",
@@ -123,20 +139,26 @@
     "reception desk, a buyer at a trade stand",
     ": each reads differently."]
   ],
+  "skills/business-kit/playbooks/make-the-stamp-artwork.md": [
+   ["ours",
+    "The licence is taken for the invoice onl",
+    "y (4gh); the company stamp is"]
+  ],
   "skills/business-kit/playbooks/open-the-kit-job.md": [
    ["place",
     "signage approval, sending to their custo",
-    "mers, registering anything."]
+    "mers, registering anything."],
+   ["ours",
+    "they want. The licence is taken for the ",
+    "invoice (4gh); the stamp is"]
   ],
   "skills/business-kit/playbooks/run-the-confirm-gate.md": [
    ["place",
     "fit; printed bank details; any stamp or ",
-    "seal; signage wording; free-zone"]
-  ],
-  "skills/business-kit/scripts/print-checks.test.mjs": [
-   ["data",
-    "test('spine: odd pages refused, thin boo",
-    "klet stitchable', () => {"]
+    "seal; signage wording; free-zone"],
+   ["ours",
+    "- Stamp: the licence is taken for the in",
+    "voice only (4gh); the stamp is"]
   ],
   "skills/business-kit/sources.md": [
    ["cite",
@@ -144,14 +166,31 @@
     "tes (access record)"],
    ["cite",
     "- url: https://elements.envato.com/graph",
-    "ic-templates/brochure"]
+    "ic-templates/brochure"],
+   ["cite",
+    "- title: Soft-touch, foil, spot UV, embo",
+    "ss: packaging finish guide"],
+   ["cite",
+    "- url: https://logic-pac.com/guides/pack",
+    "aging-finish-guide"],
+   ["cite",
+    "for envelopes, A4 folds to A5 fits C5"],
+   ["cite",
+    "- title: Envelope"],
+   ["cite",
+    "- url: https://en.wikipedia.org/wiki/Env",
+    "elope"],
+   ["cite",
+    "- supports: DL from DIN Lang, 1920s orig",
+    "in; envelope size families"],
+   ["cite",
+    "Packaging/WordprocessingDocument.cs, Spr",
+    "eadsheetDocument.cs and"]
   ],
   "skills/business-kit/uae.md": [
    ["place",
     "free-zone authority. Documents, signage ",
     "and online presence differ by"],
-   ["place",
-    "## Documents and signage"],
    ["place",
     "- Shop and street signage may need an au",
     "thority's approval of trade name"]
@@ -543,12 +582,42 @@
   "skills/logo-designer/examples/tamar-logo-brief.md": [
    ["place",
     "- Signage: smallest 30 cm wide, largest ",
-    "4 m wide."]
+    "4 m wide."],
+   ["place",
+    "packaging; avoid fine detail inside the ",
+    "stamp."],
+   ["place",
+    "- Line مخبز: two dated public sources, a",
+    " shop sign in Sharjah"],
+   ["place",
+    "- Shop sign, bag stamp, favicon: one row",
+    " each, with the sheet or"]
+  ],
+  "skills/logo-designer/examples/tamar-logo-routes.md": [
+   ["place",
+    "found in a second on the shelf. Mock-ups",
+    ": shop sign, paper bag."],
+   ["place",
+    "shelf. Mock-ups: bread stamp, app icon, ",
+    "shop sign. Weakest point:"],
+   ["place",
+    "Mock-ups: bag, shop sign. Weakest point:",
+    " the gap closes at 16"]
   ],
   "skills/logo-designer/frameworks/brand-architecture.md": [
    ["place",
     "group's own channels: the wall, the site",
     ", the annual report, the"]
+  ],
+  "skills/logo-designer/frameworks/check-plan.md": [
+   ["place",
+    "Najma Tea (fictional): a logo order, use",
+    "s: shop sign, card,"]
+  ],
+  "skills/logo-designer/frameworks/judging-a-mark.md": [
+   ["place",
+    "a shop sign, an app icon and appointment",
+    " cards. Direction A: a"]
   ],
   "skills/logo-designer/frameworks/marks-for-making.md": [
    ["place",
@@ -584,25 +653,49 @@
     "Example: Majlis, Mejlis and Majles on di",
     "fferent flyers; the count"]
   ],
+  "skills/logo-designer/frameworks/trade-mark-hand-over.md": [
+   ["proof",
+    "before and since when. 2. Ask for dated ",
+    "proof (invoices, shop"],
+   ["proof",
+    "18(2) is the client's agent's question, ",
+    "with the 2019 invoices kept."]
+  ],
   "skills/logo-designer/frameworks/what-the-library-teaches.md": [
    ["place",
     "screen; `m7.md` as built signage. Why: t",
-    "he hardest placement is"]
+    "he hardest placement is"],
+   ["figure",
+    "`harpercollins.md` is tuned for a book s",
+    "pine; `polene.md` for an"]
   ],
   "skills/logo-designer/library/j6/brand-elements.md": [
    ["place",
     "- Icon set: fits apps, menus, signage; d",
-    "oes not fit a brand with no"]
+    "oes not fit a brand with no"],
+   ["place",
+    "- Pattern from the mark: fits packaging,",
+    " walls, tissue, uniforms,"]
   ],
   "skills/logo-designer/library/j6/build-a-responsive-family.md": [
    ["place",
     "- Seven forms plus motion: fits a large ",
     "brand with signage and"]
   ],
+  "skills/logo-designer/library/j6/case-studies.md": [
+   ["place",
+    "Rimal Dates, a date seller in Fujairah. ",
+    "Brief: shop sign and a tin."]
+  ],
   "skills/logo-designer/library/j6/fees.md": [
    ["place",
     "printing, signage, pictures bought elsew",
     "here, a third round."]
+  ],
+  "skills/logo-designer/library/j6/mascots.md": [
+   ["place",
+    "a wordmark and wants warmth in social an",
+    "d packaging; cheaper, and"]
   ],
   "skills/logo-designer/library/j6/refresh-or-replace.md": [
    ["place",
@@ -613,7 +706,10 @@
     "ms, fleet, filings and"],
    ["place",
     "old mark lives before the scope line, wi",
-    "th no price, for the swap (signage,"]
+    "th no price, for the swap (signage,"],
+   ["proof",
+    "the invoices. Another: a refresh with no",
+    " roll-out list: list every place the"]
   ],
   "skills/logo-designer/library/j6/responsive-families.md": [
    ["place",
@@ -632,6 +728,19 @@
    ["place",
     "sell no shoot until talent signs up."]
   ],
+  "skills/logo-designer/playbooks/hand-over.md": [
+   ["ours",
+    "taken for the invoice (4gh); the company",
+    " stamp is the one thing"]
+  ],
+  "skills/logo-designer/playbooks/logo-method.md": [
+   ["figure",
+    "([open the job](open-the-job.md)). This ",
+    "playbook is the spine of the"],
+   ["figure",
+    "The spine has one decision at the top: h",
+    "ow much of the method a job"]
+  ],
   "skills/logo-designer/playbooks/short-guidelines.md": [
    ["place",
     "px, icon px) as drawn diagrams with valu",
@@ -644,6 +753,11 @@
    ["place",
     "- Tail and livery: flat colour, distance",
     " blur"]
+  ],
+  "skills/logo-designer/playbooks/write-the-concepts.md": [
+   ["figure",
+    "mark must live (`harpercollins.md`: a bo",
+    "ok spine). Done when"]
   ],
   "skills/logo-designer/scripts/mark-checks.mjs": [
    ["place",
@@ -694,7 +808,10 @@
   "skills/logo-designer/templates/logo-brief.md": [
    ["place",
     "- One row per use (signage, vehicle, car",
-    "d, app-icon, favicon, stamp,"]
+    "d, app-icon, favicon, stamp,"],
+   ["place",
+    "social, print, packaging, uniform), smal",
+    "lest and largest size"]
   ],
   "skills/logo-designer/uae.md": [
    ["place",

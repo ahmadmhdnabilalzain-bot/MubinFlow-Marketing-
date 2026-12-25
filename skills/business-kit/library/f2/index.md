@@ -34,8 +34,8 @@ and why (4gx). Nothing here is a default; the brief decides.
 
 ## Example, script, evals
 
-- `scripts/print-checks.mjs` (tests beside it): `fit`, `spine`, `tac`,
-  `grain`, `stitch`.
+- `scripts/print-checks.mjs` (tests beside it): `fit`, `tac`,
+  `grain`.
 - Questions with keys: `evals/business-kit/f2-questions.md`.
 - Sources: the S52 entries in [sources](../../sources.md).
 

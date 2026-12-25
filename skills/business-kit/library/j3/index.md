@@ -19,7 +19,7 @@ claims compliance, certification or that an authority accepts a piece.
 ## Script, evals
 
 - `scripts/doc-checks.mjs` (tests beside it): `scale`, `contrast`,
-  `cpl`, `ppi`, `pages`, `dv`.
+  `cpl`, `ppi`.
 - Questions with keys: `evals/business-kit/questions.md`.
 - Sources: the S79 numbers in [sources](../../sources.md).
 

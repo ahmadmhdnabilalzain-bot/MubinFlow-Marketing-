@@ -6,7 +6,6 @@
 import { JPG_WIDTHS } from "./jpg";
 import { type LockupName, VARIANTS } from "./types";
 import { AVATARS } from "./social";
-import { COVERS } from "./covers";
 import { IOS_SIZES } from "./app-icons";
 import { WEBP_WIDTHS } from "./webp";
 
@@ -52,15 +51,10 @@ export const MATRIX: Row[] = [
     "app/ios/icon-composer/background.svg",
     "app/ios/icon-composer/foreground.svg") },
   { id: "social", use: "profile pictures",
-    spec: "mark inside a circle, light and dark; sizes from platform-specs",
+    spec: "square and round, light and dark; sizes from platform-specs",
     status: "made", paths: (slug) => AVATARS.flatMap((a) =>
-      ["light", "dark"].map((s) =>
-        `social/${slug}-${a.platform}-${a.px}-${s}.png`)) },
-  { id: "social-covers", use: "cover and header banners",
-    spec: "horizontal lockup inside the crop-safe box, light and dark",
-    status: "made", paths: (slug) => COVERS.flatMap((c) =>
-      ["light", "dark"].map((s) =>
-        `social/${slug}-${c.platform}-${c.w}x${c.h}-${s}.png`)) },
+      ["light", "dark"].flatMap((s) => ["", "-round"].map((r) =>
+        `social/${slug}-${a.platform}-${a.px}-${s}${r}.png`))) },
   { id: "mockups", use: "scenes: card, bag, shirt, box",
     spec: "not drawn by the package: asked of the picture seat",
     status: "none", paths: () => [] },
@@ -104,7 +98,7 @@ export const HAND_OVER = `# Hand-over note: logo files
 - PDF/X-3 and PDF/X-4 files are marked by Ghostscript with a named CMYK
   profile; no validator or printer has accepted them. Ask the printer.
 - JPG has no transparency: it is always on the ground colour.
-- Avatars keep the mark inside a circle, because profile pictures are
+- Profile pictures keep the mark inside a circle, because profile pictures are
   cropped to one.
 - Pantone and RAL are references only; confirm them against the
   printer's or sign maker's book.

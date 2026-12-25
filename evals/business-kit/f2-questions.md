@@ -4,11 +4,6 @@ Technical questions only (4gs). Keys give the file and source. Level tags:
 (expert) is interviewer depth; (selection) asks which approach and why
 not the others.
 
-### F1 How many microns is a 4 mil caliper, and why does the unit matter?
-101.6 microns (mil x 25.4). Calipers are quoted in mils, points or
-microns, per leaf or per page; a wrong unit gives a wrong spine.
-`library/f2/paper-stocks.md` [S5228].
-
 ### F2 A fold meets a sheet's grain. Which way should the fold run?
 Parallel to the grain. A fold across it resists, folds harder and may
 crack. `library/f2/paper-stocks.md` [S5200][S5201].
@@ -87,11 +82,6 @@ Type and thin Arabic strokes in K 100 only, because four-colour type
 misregisters and blurs. 400 per cent will set off.
 `library/f2/colour-and-proofs.md`.
 
-### E9 (expert) Same weight, different thickness: give the example.
-At 80 lb cover, gloss coated is 0.0075 in (190 microns) and uncoated
-0.0115 in (292 microns): about 1.5 times thicker. Spine and creep use
-caliper, not gsm. `library/f2/paper-stocks.md` [S5227].
-
 ### E10 (expert) Why is a colour-critical job risky on a ganged sheet?
 One plate set prints all jobs; heavy ink from a neighbour pulls the
 colour of the next job in its ink zone, and there is no press check or
@@ -126,3 +116,26 @@ build (dull); not a soft proof or digital proof alone; not digital
 FSC stock from a certified printer with the certificate in the bid,
 aqueous coat, no film lamination. Not a bare "eco" line; not
 soft-touch film. `library/f2/sustainable-print.md`.
+
+### E15 (expert) 1,000 cards, 90 x 50 mm, on SRA3 with 3 mm bleed and a
+5 mm margin. How many per sheet, and how many sheets with 30 spoils?
+21 per sheet, so 48 sheets plus 30, 78 sheets; run `print-checks.mjs
+fit` and quote the printer's own gripper margin. Not a guess from the
+area of the sheet. `library/f2/imposition.md`.
+
+### E16 (expert) A CMYK build of 80 70 70 90 goes to a printer whose
+limit is 300 per cent. What now?
+The total is 310, 10 over: lower the build before the file leaves
+(`print-checks.mjs tac`), and proof the new colour. Not send it and
+leave the printer to convert. `library/f2/colour-and-proofs.md`.
+
+### S7 (selection) A folded card opens along its short side. Which
+grain?
+The grain runs along the fold: check with `print-checks.mjs grain` and
+ask the printer which way the sheet's grain runs. Not rotate the card
+on the sheet without checking again. `library/f2/paper-stocks.md`.
+
+### S8 (selection) A stamp in dark green must match the card. Which
+proof?
+A physical stamp impression beside a physical swatch: stamp ink spreads
+and darkens. Not an on-screen preview. `library/f2/colour-and-proofs.md`.

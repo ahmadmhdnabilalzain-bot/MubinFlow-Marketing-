@@ -1,4 +1,4 @@
-// The EPS and the social images are made as code: parsed, not drawn.
+// The EPS and the profile pictures are made as code: parsed, not drawn.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { markEps, socialFiles, extraFiles } from './lib/logo-extras.mjs';
@@ -18,10 +18,10 @@ test('eps: header, box, every path closed and filled, ends clean', () => {
   assert.match(t, /0\.0784 0\.3529 0\.2353 setrgbcolor/);
   assert.ok(!/showpage/.test(t) && t.endsWith('%%EOF\n'));
 });
-test('social: avatar square, cover wide, well formed, in the box', () => {
+test('profile picture: square and round, well formed, in the box', () => {
   const [a, c] = socialFiles(id);
   assert.equal(a.path, 'social/avatar.svg');
-  assert.equal(c.path, 'social/cover.svg');
+  assert.equal(c.path, 'social/avatar-round.svg');
   for (const f of [a, c]) {
     const t = f.bytes.toString();
     assert.ok(t.startsWith('<svg ') && t.trimEnd().endsWith('</svg>'));
@@ -32,9 +32,11 @@ test('social: avatar square, cover wide, well formed, in the box', () => {
     assert.ok(f.bytes.length > 200 && f.bytes.length < 5000);
   }
   assert.match(a.bytes.toString(), /width="1024" height="1024"/);
-  assert.match(c.bytes.toString(), /width="1500" height="500"/);
+  assert.match(c.bytes.toString(), /width="1024" height="1024"/);
+  assert.match(c.bytes.toString(), /<circle cx="512" cy="512" r="512"/);
+  assert.ok(!c.bytes.toString().includes('<rect'));
 });
 test('the file list', () => {
   assert.deepEqual(extraFiles(id).map((f) => f.path), ['logo/mark-colour.eps',
-    'social/avatar.svg', 'social/cover.svg']);
+    'social/avatar.svg', 'social/avatar-round.svg']);
 });

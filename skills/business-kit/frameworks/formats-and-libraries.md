@@ -5,8 +5,8 @@ Verified: 2026-12-11
 ## When to use it
 
 When deciding which files a client gets and which tool makes them. The
-client bought a profile and kit and must be able to change a name, a
-phone number or a page.
+client bought the logo service and must be able to change a name, a
+phone number or a slide.
 
 ## Formats
 
@@ -20,7 +20,7 @@ phone number or a page.
 - SVG: vector for marks, signs and QR; browsers, Figma and Illustrator.
 - PNG, JPG, WebP: raster; PNG is written today; others by the logo
   writers' encoders.
-- DOCX: Word documents (letterhead, invoice, quotation, profile text);
+- DOCX: Word documents (the letterhead);
   Word, Google Docs, LibreOffice; written with `docx` [S7].
 - PPTX: slides; PowerPoint, Keynote, Google Slides; written with
   PptxGenJS [S8].

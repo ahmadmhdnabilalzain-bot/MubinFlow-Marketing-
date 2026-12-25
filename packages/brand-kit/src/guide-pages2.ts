@@ -116,10 +116,7 @@ export function applications(c: Ctx): string {
     centred, lk(c, mark, "reversed", 6.4));
   const icon = box(81, 18, 12, 12, `background:${prim};border-radius:22%;` +
     `${centred};${lift}`, lk(c, mark, "reversed", 7));
-  const banner = box(5, 38, 58, 17, `background:${prim};overflow:hidden;` +
-    "border-radius:.5cqw", dev("orbit", 58, 17) + corner(`${S}:3cqw;top:50%;` +
-    "transform:translateY(-50%)", lk(c, main, "reversed", 4)));
-  const sheet = box(66, 34, 27, 21, `background:#fff;${lift};` +
+  const sheet = box(5, 38, 27, 21, `background:#fff;${lift};` +
     "border-radius:.3cqw", corner(`${S}:1.8cqw;top:1.8cqw`,
     lk(c, main, "colour", 2.2)) + corner(`${S}:1.8cqw;` +
     `inset-inline-end:1.8cqw;top:7cqw;height:.1cqw;background:${prim}`, ""));
@@ -128,9 +125,9 @@ export function applications(c: Ctx): string {
     `${t}</p>`;
   return page(c, 11, "In use", "", `<div ${at(5, 8.5)}><p class="kick">10 In ` +
     `use</p><h2 style="margin-top:1cqw">The system at work</h2></div>` +
-    `${card}${back}${av}${icon}${banner}${sheet}` +
+    `${card}${back}${av}${icon}${sheet}` +
     cap(5, 35, "Business card, front and back") + cap(66, 31, "Avatar and app" +
-      " icon") + cap(5, 56, "Cover banner") + cap(66, 56, "Letterhead"));
+      " icon") + cap(5, 61, "Letterhead"));
 }
 
 export function misuse(c: Ctx): string {

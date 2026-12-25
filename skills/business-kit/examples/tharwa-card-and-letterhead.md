@@ -8,7 +8,7 @@ get a card.
 ## The job note
 
 - Items: business card (two people), A4 letterhead with DOCX template,
-  DL envelope, compliment slip, email signature with vCard and QR.
+  email signature with vCard and QR.
 - Editions: card has English front and Arabic back; letterhead has two
   versions, English and Arabic, from one grid.
 - Licence kind: free-zone authority, as the client states.
@@ -75,11 +75,6 @@ get a card.
   colour recipe as the card.
 - Details line: licence line slot blank, noted "to confirm"; the final
   PDF is searched for the word "confirm" before the file leaves.
-
-## The compliment slip and envelope
-
-DL 110 x 220 mm window envelope: the window position and dieline come
-from the maker's sheet. The slip is 210 x 99 mm, no signature block.
 
 ## The email signature
 

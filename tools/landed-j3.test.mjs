@@ -53,14 +53,11 @@ test('runs are stated and the index says what was run', () => {
 
 test('the script has two tests per command and runs', () => {
   const t = read(`${PACK}/scripts/doc-checks.test.mjs`);
-  for (const cmd of ['scale', 'contrast', 'cpl', 'ppi', 'pages', 'dv']) {
+  for (const cmd of ['scale', 'contrast', 'cpl', 'ppi']) {
     const n = (t.match(new RegExp(`test\\('${cmd}:`, 'g')) || []).length;
     assert.ok(n >= 2, `${cmd} has ${n} tests`);
   }
   assert.equal(run(['contrast', '#000000', '#ffffff']).ratio, 21);
-  assert.equal(run(['pages', '50', '6', '--front', '2', '--back', '2'])
-    .total, 16);
-  assert.equal(run(['dv', '600']).percent, 30);
 });
 
 test('questions: numbered, with expert ones', () => {
