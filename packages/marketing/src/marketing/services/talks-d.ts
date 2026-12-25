@@ -72,7 +72,8 @@ async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
   const rules = !(t.state === "open" && t.ruler === undefined);
   if (rules && typeof said.stands !== "boolean") return "vague";
   const m = rules
-    ? marketingTalkRule(t, who, marketingSaid(said.words, who), now, said.stands)
+    ? marketingTalkRule(t, who, marketingSaid(said.words, who), now,
+      said.stands)
     : marketingTalkAnswer(t, who, marketingSaid(said.words, who), now);
   return !m.ok || said.fact === undefined ? m : { ok: true,
     talk: marketingTalkEvent(m.talk, who, marketingSaid(said.fact, who), now) };
@@ -91,7 +92,9 @@ async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
     }
     const c = await seats.confirm(t, who);
     if (c === null) return null;
-    if (c.settled) return marketingTalkConfirm(t, who, marketingSaid(c.words, who), now);
+    if (c.settled) {
+      return marketingTalkConfirm(t, who, marketingSaid(c.words, who), now);
+    }
     // after a ruling a "no" is kept, and the manager owes a new ruling
     return (t.ruler === undefined ? marketingTalkAgain
       : marketingTalkRefused)(t, who, marketingSaid(c.words, who), now);

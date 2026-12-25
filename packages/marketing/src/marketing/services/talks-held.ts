@@ -4,7 +4,7 @@
 import { MarketingAlarm } from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
-  marketingTalkRetries, marketingTalkDue, marketingTalkRetry,
+  marketingTalkRetries, marketingTalkDue, marketingTalkFiled, marketingTalkRetry,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type {
@@ -25,9 +25,11 @@ export function marketingTalkHeldSubject(t: MarketingTalk): string {
 }
 
 /** The alarm of a ruling its maker has not acted on: one a task placed. */
-export const marketingTalkActSubject = (t: MarketingTalk) =>
-  fits(`act ${t.consultTask}`, 80,
-    marketingKeyedId("act", t.consultTask));
+export const marketingTalkActSubject = (t: MarketingTalk) => {
+  // the task it waits on: the asker's read once a version is filed
+  const task = marketingTalkFiled(t) ? t.askerTask : t.consultTask;
+  return fits(`act ${task}`, 80, marketingKeyedId("act", task));
+};
 
 type Shelf = MarketingAlarm["shelf"];
 

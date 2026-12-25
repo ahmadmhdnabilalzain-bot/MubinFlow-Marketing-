@@ -8,7 +8,7 @@ import type {
 } from "@payroll/contract";
 import {
   marketingSaid,
-  marketingTalkActed, marketingTalkAgain,
+  marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
   marketingTalkWaits,
@@ -173,15 +173,6 @@ const must = (m: MarketingTalkMove) => {
 const ruled = (t: MarketingTalk) =>
   t.turns.some((x) => x.kind === "ruling");
 
-const plain = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
-
-/** A new ruling that carries the director's words and is not the old one
- * said again: a refusal or "no change" is neither. */
-const carries = (next: string, over: string, old: string) =>
-  plain(next).includes(plain(over))
-  && plain(next).length > plain(over).length
-  && !plain(next).includes(plain(old));
-
 /** One move of the talk by whoever it waits for; null when lost. */
 async function councilMove(t: MarketingTalk, who: string,
   chair: string, say: MarketingCouncilSay):
@@ -202,16 +193,6 @@ async function councilMove(t: MarketingTalk, who: string,
           stands: o["stands"] };
       }).then((r) => r === null ? null
         : must(marketingTalkRule(t, by, r.words, AT, r.stands)));
-  }
-  if (marketingTalkDue(t)) {
-    const over = t.turns.filter((x) => x.kind === "ruling").at(-1)!.text;
-    return say(chair, SYSTEM, "The ruling says your ruling does not "
-      + "stand. Give the ruling that replaces yours, quoting these words "
-      + `whole in it: "${over}". {"ruling": words}.${body}`,
-      (o) => words(o, "ruling")).then((next) => next === null
-        || !carries(next, over,
-          t.turns.find((x) => x.kind === "answer")!.text) ? null
-        : must(marketingTalkActed(t, { words: next }, AT)));
   }
   if (t.state === "open") {
     return say(chair, SYSTEM, "A seat objects to the ruling. "
@@ -246,7 +227,7 @@ export async function marketingCouncilTalk(job: string, seat: string,
     question: "The chair ruled on this seat's points.",
     answered: ruling }, AT);
   let lost = 0;
-  while (t.state !== "confirmed" || marketingTalkDue(t)) {
+  while (t.state !== "confirmed") {
     const who = marketingTalkWaits(t)[0] ?? t.to;
     const next = await councilMove(t, who, chair, say);
     // nothing usable is asked once more, then the talk is held
@@ -259,6 +240,7 @@ export async function marketingCouncilTalk(job: string, seat: string,
     // a no to the final ruling leaves the talk open, to be shown
     if (ruled(t) && t.turns.at(-1)!.kind === "again") break;
   }
+  // the picks are not remade here: a ruling that does not stand holds
   return { seat, state: marketingTalkDue(t) ? "open" : t.state,
     turns: t.turns.map((x) => ({ by: x.by, kind: x.kind,
       text: x.text })) };
