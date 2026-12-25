@@ -60,6 +60,7 @@ describe("a business name longer than the ad shows", () => {
       monthlyAdBudgetAed: 9000, tier: null, accounts: {
         "snapchat-profile": "0f8fad5b-d9cb-469f-a165-70867728950e",
         "youtube-film": "https://youtu.be/dQw4w9WgXcQ",
+        "youtube-own": "yes",
         "youtube-site": "https://bakery.example" } });
     await giveAdFiles(h, CLIENT);
     expect(await adsFormGate(h).readyToPay(CLIENT,
