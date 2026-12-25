@@ -2,6 +2,7 @@
 // given and what they give back, and what the service is built from.
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
+import type { MarketingIntakeRuler } from "./talks-n";
 import type {
   MarketingIntakeChatState, MarketingIntakeService, MarketingNeed,
   MarketingSiteFinding, MarketingUploadLook,
@@ -72,6 +73,8 @@ export type MarketingIntakeReviewerInput = {
   needs?: MarketingNeed[];
   materials?: MarketingIntakeChatState["materials"];
   positioning?: MarketingIntakeChatState["positioning"];
+  /** The points this reviewer raised before: settled or open now? */
+  open?: string[];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
 export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];
@@ -86,6 +89,9 @@ export type ChatPorts = Pick<MarketingPorts, "store" | "files"
   | "clock" | "site" | "publicFigures">;
 export type MarketingIntakeChatDeps = { ports: ChatPorts;
   agent: MarketingIntakeAgent; reviewer: MarketingIntakeReviewer;
+  /** Rules a brief talk that goes up, and each side says it has the
+   * ruling; without it the talk stays open and holds. */
+  ruler?: MarketingIntakeRuler;
   /** Reads an uploaded file to text (the intake reader). */
   reader?: MarketingIntakeReader; survey?: SurveyOptions;
   /** Looks at a picture the client hands over (runnerIntakeLooker). */

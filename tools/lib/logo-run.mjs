@@ -253,12 +253,14 @@ async function gates(st, readBack) {
 }
 
 async function approveKit(st, seatAsk) {
+  const talks = st.get('talks.json', []);
   const r = await approve({ artifact: 'business-kit',
     matrix: loadApprovals(ROOT), agents: AGENTS,
     // the seat sees the sheet and the applications, as pictures
     ask: async (q) => seatAsk({ ...q, rubric: cardRubric(),
       files: await logoLook(path.join(st.dir, 'kit')) }, st),
-    rework: async () => {}, });
+    rework: async () => {}, talks,
+    save: () => st.put('talks.json', talks) });
   st.put('approval.json', r);
   return r.status === 'signed-off' ? { ok: true } : { ok: false,
     code: 'failed', message: `held at ${r.by}` };

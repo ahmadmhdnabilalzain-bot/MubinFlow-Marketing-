@@ -26,7 +26,7 @@ const hostLog = async (file, order, actor, what, id, text) => {
 
 /** The live model call: one metered Sonnet call under the job number. */
 export function liveAsk(job, service) {
-  return async ({ seat, system, task }) => {
+  return async ({ seat, system, task, model }) => {
     const { withUsage } = await import('./usage.mjs');
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { chatAsk } = await import('./gen-loop-chat.mjs');
@@ -38,13 +38,15 @@ export function liveAsk(job, service) {
       a.step ?? 'ask'}`, role: seat, service }, () => claudeAsk(a)),
     { services: [].concat(service ?? []),
       usage: { job, role: seat, service } });
-    return talk({ model: 'claude-sonnet-5-6', system, task });
+    // a manager who rules on a talk is asked at its own model
+    return talk({ model: model ?? 'claude-sonnet-5-6', system, task });
   };
 }
 
 /** Arabic for a list of English texts, through `ask`. */
 export const translatorOf = (ask) => async (texts) => {
-  const r = await ask({ seat: 'account-manager', system: 'Translate each '
+  const r = await ask({ work: 'client-brief', seat: 'account-manager',
+    system: 'Translate each '
     + 'English text into Modern Standard Arabic for a UAE business owner. '
     + 'Answer with a JSON array of strings, same order, nothing else.',
   task: JSON.stringify(texts) });
@@ -165,7 +167,9 @@ async function answerCmd(file, order, opts, deps) {
 async function readBackCmd(file, order, opts, deps) {
   const bad = needJob(opts, deps);
   if (bad.length > 0) return refuse(bad);
-  const r = await readBack(order, withAsk(opts, deps));
+  // the talk is on the order file as it goes: a failed run takes it up
+  const r = await readBack(order, { ...withAsk(opts, deps),
+    hold: (readBackTalk) => deps.write(file, { ...order, readBackTalk }) });
   if (r.problems) return refuse(r.problems);
   await (deps.log ?? hostLog)(file, r.order, { kind: 'agent',
     id: r.readBack.seat }, 'read-back', `read-back-${r.readBack.status}`,
@@ -190,7 +194,8 @@ async function briefArabicCmd(file, order, opts, deps) {
   const names = JSON.parse(readFileSync(new URL(
     '../../org/product-names.json', import.meta.url), 'utf8'));
   const r = await briefArabic(order, linesOfBody(doc.body),
-    wait.version ?? 1, { ...withAsk(opts, deps), names });
+    wait.version ?? 1, { ...withAsk(opts, deps), names,
+      keep: (o) => deps.write(file, o) });
   if (r.problems) return refuse(r.problems);
   await (deps.log ?? hostLog)(file, r.order, { kind: 'agent',
     id: r.briefArabic.seat }, 'brief-arabic', 'brief-arabic-drafted',

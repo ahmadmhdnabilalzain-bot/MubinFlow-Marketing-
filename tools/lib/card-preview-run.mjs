@@ -28,7 +28,8 @@ async function readPicture(card, k, d, small) {
   // the real files beside the picture (4yh)
   const files = [small, ...named(k.sent)];
   for (let n = 0; n < 2; n += 1) {
-    const r = await d.ask({ model: d.model, system: SYSTEM,
+    const r = await d.ask({ channel: 'picture-judge',
+      model: d.model, system: SYSTEM,
       task: readerTask(k.facts, k.ids), files, step: 'review',
       card: card.id });
     k.cost += r.costUsd ?? 0;

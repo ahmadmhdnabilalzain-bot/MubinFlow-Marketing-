@@ -133,7 +133,8 @@ export async function main(argv) {
     : Number(a.seed)), now: () => new Date().toISOString(),
   judge: checkedSeat(async ({ task }) => {
     const r = await withUsage({ job: JOB, step: 'interface-beat',
-      role: ROLE }, () => claudeAsk({ model: seat, system, task }));
+      role: ROLE }, () => claudeAsk({ channel: 'pair-judge',
+        model: seat, system, task }));
     return { text: r.text, costUsd: r.costUsd, model: r.model };
   }, seat) };
   const claims = new Map(['c'].flatMap((k) => JSON.parse(fs.readFileSync(

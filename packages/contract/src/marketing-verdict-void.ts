@@ -10,8 +10,12 @@ export const MARKETING_VERDICT_VOID_BEFORE: string = voidCut.before;
 const BEFORE_MS = Date.parse(voidCut.before);
 
 /** Whether a verdict counts: it carries a date on or after the cut. */
-export const marketingVerdictCounts = (v: { at?: unknown } | null |
-  undefined): boolean => {
+export const marketingVerdictCounts = (v: { at?: unknown;
+  outcome?: unknown; talk?: { state?: string } | undefined }
+  | null | undefined): boolean => {
+  // a pass whose judge's talk with the maker is open does not count
+  if (v?.talk !== undefined && v.talk.state !== "confirmed"
+    && (v.outcome === "pass" || v.outcome === "win")) return false;
   const t = typeof v?.at === "string" ? Date.parse(v.at) : NaN;
   return Number.isFinite(t) && t >= BEFORE_MS;
 };

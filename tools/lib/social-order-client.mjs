@@ -14,6 +14,7 @@ import { lostCaptions, namesOf } from './social-languages.mjs';
 import { usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
 import { directStep, reworded } from './social-direct.mjs';
+import { talkProblems } from './talks.mjs';
 import { lockStep } from './social-lock.mjs';
 import { sameScript, scriptOf } from './social-order-script.mjs';
 import {
@@ -28,7 +29,7 @@ export function clientSeams(k) {
     jobsRoot, catalogue, directAsk, lockSeat, agents, jobOf, door, dir,
     written, mem, briefOf, brandFor, langsOf, gated, lay, tagged, whoOf,
     doorOf, pictured, redesign, keep, asPiece, buyerLook, designed, vetted,
-    madeFilm, rewritten, reviewed,
+    madeFilm, rewritten, reviewed, talksOf,
   } = k;
   return {
     async repair(c, o, p, reasons) {
@@ -137,8 +138,8 @@ export function clientSeams(k) {
       const lost = pieces.flatMap((p) => lostCaptions(p.caption,
         second ? [main, second] : [main]).map((l) =>
         `${p.id} has no ${namesOf([l])} caption`));
-      const open = folderTalkProblems(jobDir(jobsRoot, jobOf(o)),
-        dir(c, o));
+      const open = [...new Set([...talkProblems(talksOf(c, o).talks),
+        ...folderTalkProblems(jobDir(jobsRoot, jobOf(o)), dir(c, o))])];
       if (lost.length || open.length) {
         return { ok: false, message: [...lost, ...open].join('; ') };
       }

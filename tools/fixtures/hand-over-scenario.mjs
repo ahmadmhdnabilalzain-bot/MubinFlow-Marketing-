@@ -21,6 +21,7 @@ const made = { artifact: 'website-copy', role: 'copywriter', round: 1,
   files: ['copy.json'] };
 fs.writeFileSync(file, JSON.stringify({ services: ['social-content'],
   records: [{ ...made, kind: 'make' },
+  { artifact: 'website-design', role: 'graphic-designer', kind: 'make' },
   directorSignOff({}, { ...made, role: 'creative-director' },
     { version: 1, model: 'stand-in' })] }));
 const order = () => JSON.parse(fs.readFileSync(file, 'utf8'));

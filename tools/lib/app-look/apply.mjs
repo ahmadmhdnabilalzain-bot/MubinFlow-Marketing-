@@ -102,6 +102,7 @@ export function restore(file, root = ROOT) {
   }
   order.signed = order.signed.filter((s) => s !== 'app-apply');
   order.records.push({ artifact: 'app-restore', role: 'code', done: true,
+    talks: [],
     orderFileVersion: order.orderVersion, finished: new Date().toISOString() });
   save(file, order);
 }

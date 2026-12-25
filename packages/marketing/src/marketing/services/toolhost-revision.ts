@@ -36,11 +36,11 @@ export async function marketingRevision(env: MarketingToolEnv,
   const stray = marketingStrayAnswers(before.envelope, told);
   if (stray.length > 0) {
     return bad(`the answers name ${stray.join(", ")}, which is not an `
-      + "open blocking point");
+      + "open point");
   }
   const left = marketingUnanswered(before.envelope, told);
   if (left.length > 0) {
-    return bad("answer every open blocking point in `answers` (the point "
+    return bad("answer every open point and note in `answers` (the point "
       + `and what was done, or why not): ${left.join(", ")}`);
   }
   const changed = marketingChangedSections(before.body, i.document.body);

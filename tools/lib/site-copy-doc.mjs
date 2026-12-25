@@ -1,6 +1,7 @@
 // website-copy (W-SITE-DOCS): every confirmed page, English first, then
 // Arabic through the Arabic gate. Pages are written side by side from
-// one fact sheet, so they agree; each answer is checked and kept.
+// one fact sheet, so they agree; each answer is checked and kept. The
+// writer confirms the Arabic before anything is delivered.
 import { pageFacts } from './site-product-page.mjs';
 import { conceptOf } from './website-makers.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
@@ -19,6 +20,7 @@ import { headlineAr } from './site-sheet-doc.mjs';
 import { glossesOf } from './site-copy-gloss.mjs';
 import { withFixed } from './site-copy-fixed.mjs';
 import { lineParts } from './site-copy-parts.mjs';
+import { confirmArabic } from './site-arabic-confirm.mjs';
 import { actionsOn } from './site-cta.mjs';
 import {
   HOME_STEP, ROLE, RULES, arabicFaults, arabicFirstTask,
@@ -193,14 +195,15 @@ export async function websiteCopy(order, given, seats) {
   const { screen, turns, form, home, faqs } = await lineParts(ctx, f,
     concept, h1);
   const changes = await legalChanges(ctx, f);
+  const written = await confirmArabic(ctx, f, { pages: pages.map((p) =>
+    (faqs.has(p.path) ? { ...p, faq: faqs.get(p.path) } : p)),
+  ...(home ? { home } : {}),
+  ...(turns ? { turns } : {}),
+  ...(screen ? { firstScreen: screen } : {}),
+  ...(form ? { contactForm: form } : {}) });
   const brief = { ...briefOf(f),
     ...copyRecord(order, f, rivalsOf(order), ctx.gateRecords) };
-  const body = { brief, pages: pages.map((p) => (faqs.has(p.path)
-    ? { ...p, faq: faqs.get(p.path) } : p)),
-    ...(home ? { home } : {}),
-    ...(turns ? { turns } : {}),
-    ...(screen ? { firstScreen: screen } : {}),
-    ...(form ? { contactForm: form } : {}),
+  const body = { brief, ...written,
     ...(changes.length ? { legalChanges: changes } : {}),
   claimsList: claimsOf(f, claim), selfCheck: { preHandoffChecklistResult:
     'Code checked every page: facts, live products, prices, names, AI '

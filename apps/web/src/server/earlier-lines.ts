@@ -16,7 +16,8 @@ export async function findLines(asked: string, lines: string[],
     const out = await withUsage({ step: "chat-presence",
       role: "client-onboarding", service: "website",
       job: `INT-recall-${client}`, preBrief: true },
-    () => claudeAsk({ model: READER_MODEL, system, task: prompt }));
+    () => claudeAsk({ work: 'client-brief',
+      model: READER_MODEL, system, task: prompt }));
     return (out as { text: string }).text;
   };
   const docs = hits.map((text) => ({ text, path: "earlier talk",

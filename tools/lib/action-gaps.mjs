@@ -92,7 +92,8 @@ async function research(gap, o) {
     if (pages.length) break;
   }
   if (!pages.length) return { note: "web unreachable" };
-  const said = await o.ask({ model: WRITER, system: "You take craft notes "
+  const said = await o.ask({ channel: 'guide-research',
+    model: WRITER, system: "You take craft notes "
     + "for a marketing agency in the UAE.", task: distil(gap.is, pages) });
   const got = checkGuide(said, pages.map((p) => p.url));
   if (got.guide && !(await gateGuide(got.guide, o.ask, CHEAP))) {
@@ -103,7 +104,8 @@ async function research(gap, o) {
 
 async function answers(near, task, gap, o) {
   if (!near.length) return false;
-  const said = await o.ask({ model: CHEAP, system: "Answer YES or NO.",
+  const said = await o.ask({ channel: 'guide-research',
+    model: CHEAP, system: "Answer YES or NO.",
     task: `## The task\n${task.slice(0, 2000)}\n\n## The guides\n${near.map(
       (g) => g.body.slice(0, 6000)).join("\n\n")}\n\nTHE TASK NOW: do these `
     + `guides say how to do this work: ${gap.is}? Reply with one word only, `

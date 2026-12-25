@@ -263,6 +263,17 @@ export type MarketingCouncilSeat = z.infer<typeof MarketingCouncilSeat>;
 
 const Ms = z.number().int().min(0);
 
+/** A seat's talk with the chair about the ruling: the seat confirms it
+ * or says what is wrong; after three such turns a ruling ends it. */
+export const MarketingCouncilTalk = z.strictObject({
+  seat: Slug,
+  state: z.enum(["open", "answered", "confirmed"]),
+  turns: z.array(z.strictObject({ by: Slug,
+    kind: z.enum(["ask", "answer", "again", "confirm", "ruling"]),
+    text: Para })),
+});
+export type MarketingCouncilTalk = z.infer<typeof MarketingCouncilTalk>;
+
 /** The whole council, accepted or refused. */
 export const MarketingCouncilRun = z.strictObject({
   job: boundedData(40, "id"),
@@ -277,6 +288,8 @@ export const MarketingCouncilRun = z.strictObject({
   reviews: z.array(MarketingCouncilReview),
   picks: z.array(MarketingCouncilPick),
   bench: MarketingCouncilBench.optional(),
+  /** Each seat's talk on the ruling; an accepted run has all ended. */
+  talks: z.array(MarketingCouncilTalk).optional(),
   /** The owner judged the order (4xe): no judge of distinctness, no
    * bench; the record says so. */
   ownerJudged: z.boolean().optional(),
@@ -310,6 +323,11 @@ export type MarketingCouncilRun = z.infer<typeof MarketingCouncilRun>;
 /** Why a record may not be accepted; [] when it may. */
 function acceptedProblems(r: MarketingCouncilRun): string[] {
   const out: string[] = [];
+  for (const t of r.talks ?? []) {
+    if (t.state !== "confirmed") {
+      out.push(`${t.seat} has not confirmed the ruling`);
+    }
+  }
   if (r.elapsedMs > r.limitMs) {
     out.push(`the council took ${r.elapsedMs} ms, past the limit of `
       + `${r.limitMs} ms: refused`);

@@ -30,7 +30,7 @@ export const MARKERS = [
   /\bmakeTasks\(|forRun\(/,
 ];
 const SKIP = new RegExp('\\.(test|spec)\\.|/(tests?|__tests__|fixtures)/'
-  + '|\\.d\\.[mc]?ts$|scenario|-cases\\.mjs$|testkit|-fake|stand-?in');
+  + '|\\.d\\.[mc]?ts$');
 const CODE = /\.(mjs|cjs|js|ts|tsx|mts)$/;
 const BUILT = new Set(['node_modules', '.next', 'dist', 'out', 'coverage',
   '.turbo']);
@@ -69,6 +69,9 @@ function rowFaults(list, row, root) {
     if (words(row[k]) === '') out.push(`${row.id}: no ${k}`);
   }
   if (!words(list.gates?.[row.gate])) out.push(`${row.id}: no gate`);
+  // fewer than three rounds only where the client waits, and said why
+  if (row.rounds !== undefined && (![1, 2, 3].includes(row.rounds)
+    || words(row.roundsWhy) === '')) out.push(`${row.id}: bad rounds`);
   if (!['app', 'tools'].includes(row.road)) out.push(`${row.id}: no road`);
   for (const f of row.sites ?? []) {
     if (!fs.existsSync(path.join(root, f))) {

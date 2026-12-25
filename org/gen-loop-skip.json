@@ -333,6 +333,7 @@
     "tools/floor-gate.mjs",
     "tools/floor-social.mjs",
     "tools/interface-beat.mjs",
+    "tools/lib/judge-talk.mjs",
     "tools/logo-beat.mjs",
     "tools/media-review.mjs",
     "tools/mockup-beat.mjs",
@@ -515,7 +516,8 @@
   {
    "why": "a live scenario script (fakes only)",
    "files": [
-    "tools/fixtures/gen-loop-more-scenario.mjs"
+    "tools/fixtures/gen-loop-more-scenario.mjs",
+    "tools/fixtures/call-name-walk.mjs"
    ]
   },
   {

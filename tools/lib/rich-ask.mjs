@@ -23,7 +23,8 @@ export const richTask = (concept, chosen, kinds = KINDS) => (
 /** { richMedia } or { refusal }. `ask` is the metered seat; `chosen`
  * is the client's choice on the order, when made. */
 export async function askRich(concept, ask, chosen, kinds = KINDS) {
-  const said = await ask({ step: 'draft', model: 'claude-sonnet-5-6',
+  const said = await ask({ work: 'website-motion-choice',
+    step: 'draft', model: 'claude-sonnet-5-6',
     system: SYSTEM, task: richTask(concept, chosen, kinds) });
   const json = /\{[\s\S]*\}/.exec(said.text ?? '')?.[0];
   let richMedia = null;

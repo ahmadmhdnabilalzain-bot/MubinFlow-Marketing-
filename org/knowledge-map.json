@@ -3274,11 +3274,11 @@
   },
   {
    "match": "org/talk-work.json",
-   "why": "which row hands each step's result on: data a gate reads"
+   "why": "the row each agent step's result goes on by: the door reads it"
   },
   {
    "match": "org/talk-unnamed.json",
-   "why": "callers not yet naming a channel: data a gate reads"
+   "why": "callers yet to name their talk channel: a test reads it"
   },
   {
    "match": "org/deliverable-rubrics.json",

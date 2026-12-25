@@ -26,7 +26,7 @@ export function fileStep(file, step, m, more = {}) {
   const now = uae(Date.now());
   const record = { artifact: step, role: m.role, kind: 'make',
     model: m.model ?? 'code', round: 1, files: m.files, findings: 0,
-    points: [], returns: 0, decidedBy: null, done: true,
+    points: [], talks: [], returns: 0, decidedBy: null, done: true,
     started: m.started ?? now, finished: now, costUsd: m.costUsd ?? 0,
     ...(m.design ? { design: m.design } : {}),
     orderFileVersion: order.orderVersion ?? 1 };

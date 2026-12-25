@@ -125,7 +125,8 @@ async function call(card, b, d, prompting, task, files) {
   const r = await d.ask({ model: writerModel(), system: SYSTEM, task, files,
     guides: GUIDES,
     step: prompting === 'review' ? 'review' : 'preview-prompt', prompting,
-    card: card.id, brief: b });
+    card: card.id, brief: b, ...(prompting === 'review'
+      ? { channel: 'rule-read' } : { work: 'card-preview' }) });
   d.cost(r.costUsd ?? 0);
   d.keep?.({ call: prompting, callId: r.callId, text: r.text });
   return { ...r, got: json(r.text) };
