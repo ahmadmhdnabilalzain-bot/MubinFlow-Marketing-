@@ -3,8 +3,8 @@
 // score of the adjusted card confirms. One adjust run and one score serve
 // every card still open in a round.
 import { jsonOf } from './gen-loop-record.mjs';
-import { batched, doorSeats, wasRuled } from './talk-seats.mjs';
-import { settle } from './talks.mjs';
+import { batched, doorSeats, settleSoFar, TalkWaits, wasRuled }
+  from './talk-seats.mjs';
 import { withUsage } from './usage.mjs';
 
 const RANKER = 'graphic-designer';
@@ -37,12 +37,14 @@ function table(state, { adjust, score }) {
   });
 }
 
+const scoreless = (state, id) => ![...state.got.kept
+  .map((x) => x.card.id), ...state.got.below.map((x) => x.id)].includes(id);
+
 /** Why a card does not pass as it stands; an unscored card does not. */
 function faultsOf(state, id) {
   if (state.gone.has(id)) return ['refused by the gates'];
-  if (state.got.kept.some((x) => x.card.id === id)) return [];
-  return state.got.below.find((x) => x.id === id)?.faults
-    ?? ['the ranker did not score it'];
+  if (scoreless(state, id)) return ['the ranker did not score it'];
+  return state.got.below.find((x) => x.id === id)?.faults ?? [];
 }
 
 /** One card's talk, run to its confirmation. */
@@ -51,13 +53,18 @@ function talkOn({ state, mend, d, talks }, id, note) {
   const answer = () => (state.gone.has(id) ? 'The adjustment was refused '
     + 'by the gates.' : `Adjusted: ${card().headline ?? id}`);
   const role = d.writerOf(card()).role;
-  return settle(talks, { id: `${d.job}/card-${id}`, channel: 'cards-review',
+  return settleSoFar(talks, { id: `${d.job}/card-${id}`,
+    channel: 'cards-review',
     opener: RANKER, answerer: role, about: note, answer: answer(),
     read: async () => {
       if (state.gone.has(id)) {
         return jsonOf((await door(d)({ agent: RANKER, model: d.models.cd,
           system: 'You ranked concept cards. Answer JSON only.',
           task: GONE(note) })).text, 'the ranker\'s word');
+      }
+      // no score is no reading: the talk waits, open, and holds the step
+      if (scoreless(state, id)) {
+        throw new TalkWaits('the ranker did not score it');
       }
       const faults = faultsOf(state, id);
       return { settled: !faults.length,

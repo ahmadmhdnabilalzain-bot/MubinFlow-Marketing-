@@ -129,6 +129,13 @@
     "tools/lib/visual-flow-make.mjs", "tools/lib/make-read.mjs",
     "tools/lib/make-talk.mjs"
    ]},
+  {"id": "concept-edit", "road": "tools", "gate": "tools", "built": true,
+   "opener": "the creative director", "answerer": "the editor's seat",
+   "confirm": "the director takes the edit, or says what must go back",
+   "sites": [
+    "tools/lib/concept-wire.mjs", "tools/lib/concept-edit-talk.mjs",
+    "tools/lib/concept-wire-run.mjs"
+   ]},
   {"id": "second-read", "road": "tools", "gate": "tools", "built": false,
    "opener": "the final seat on a fresh read", "answerer": "the maker",
    "confirm": "the seat confirms the road taken",
