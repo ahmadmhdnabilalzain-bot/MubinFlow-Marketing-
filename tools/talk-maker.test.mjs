@@ -6,10 +6,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { handedOver } from './lib/gap-handover.mjs';
+import { runHandOvers } from './lib/hand-over.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 import { openingReceipt } from './lib/opening-receipt.mjs';
 import { openingTalk } from './lib/opening-talk.mjs';
 import { studyReport } from './lib/study-talk.mjs';
+import { directorSignOff } from './lib/visual-flow-make.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 
 const RULING = 'Move the named thing.';
@@ -97,3 +99,31 @@ test('open talk: the same answer holds; a new one ends it', async () => {
   await assert.rejects(run(false), HELD);
   assert.equal((await run(true)).text, 'Built.');
 });
+
+/** An order with one signed document to hand over. */
+function signed() {
+  const root = dir();
+  fs.writeFileSync(path.join(root, 'copy.md'), 'The hero line.');
+  const file = path.join(root, 'order.json');
+  const made = { artifact: 'website-copy', role: 'copywriter', round: 1,
+    files: ['copy.md'] };
+  fs.writeFileSync(file, JSON.stringify({ records: [
+    { ...made, kind: 'make' },
+    { artifact: 'website-design', role: 'graphic-designer', kind: 'make' },
+    directorSignOff({}, { ...made, role: 'creative-director' },
+      { version: 1, model: 'stand-in' })] }));
+  return file;
+}
+
+test('hand-over: the same answer holds the order; a new one ends it',
+  async () => {
+    const unread = { 'website-copy': { usable: false, words: 'Which?' } };
+    const go = async (changes) => {
+      const seat = seats(changes);
+      const ask = async ({ task }) => ({ text: task.includes('"usable"')
+        ? JSON.stringify(unread) : seat(task) });
+      return runHandOvers(signed(), {}, { ask });
+    };
+    assert.match((await go(false)).join(' '), /has not confirmed/);
+    assert.deepEqual(await go(true), []);
+  });

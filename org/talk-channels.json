@@ -1328,6 +1328,7 @@
     "work itself"
    ],
    "files": [
+    "tools/lib/talk-maker.mjs",
     "packages/host-prod/src/ads-doors.ts",
     "packages/host-prod/src/ads-edit.ts",
     "packages/host-prod/src/website-makers.ts",
