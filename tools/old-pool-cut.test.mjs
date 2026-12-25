@@ -6,6 +6,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { assemble } from './lib/model-door.mjs';
+import { SERVICES } from './lib/rules-kinds.mjs';
 import { talkSystem } from './lib/talk-system.mjs';
 import { buildSystem } from './media-review.mjs';
 import { agentIds, poolGrams, poolHits, roadsIn, seatOf }
@@ -52,6 +54,19 @@ test('no seat prompt names a path of the old pool', async () => {
     }
   }
   assert.deepEqual(bad, []);
+});
+
+test('what the door adds names no path of the old pool', () => {
+  const bad = new Set();
+  for (const id of agentIds(ROOT)) {
+    for (const service of SERVICES) {
+      const { prefix, tail } = assemble(id, undefined, { service });
+      const text = `${prefix}\n${tail ?? ''}`;
+      const at = /(skills|knowledge-index)\/[\w./-]+/.exec(text);
+      if (at) bad.add(`${service}: ${at[0]}`);
+    }
+  }
+  assert.deepEqual([...bad], []);
 });
 
 test('no seat holds a tool that opens the old pool', async () => {
