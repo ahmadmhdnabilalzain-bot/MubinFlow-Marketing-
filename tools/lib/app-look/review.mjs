@@ -1,7 +1,8 @@
 // The creative director's review of made work (the regular review, not
 // the bar judge). Only the parts it faults go back to their maker; the
 // words of a fault are kept under private/, never in the pushed order.
-import { askJson, DIRECTOR } from './seat.mjs';
+import { upSeats, agentSeat } from '../talk-seats.mjs';
+import { askJson, askSeat, DIRECTOR } from './seat.mjs';
 import { OWNER_BAR } from './brief.mjs';
 
 export const ROUNDS = 2;
@@ -11,6 +12,14 @@ const SYSTEM = 'You are the creative director. You look at the pictures '
   + 'large technology company would before release. You judge what is '
   + 'visible. You make no claim of compliance or certification. Answer '
   + 'with one JSON object only.';
+
+/** The seat above director and maker, and each side's word that it has
+ * the ruling, on this order's own door and meter. */
+export const lookSeats = (ctx) => upSeats(async (role, task) => {
+  const { system } = await agentSeat(role);
+  return askSeat(ctx, { step: `app-talk-${role}`, role, system, task,
+    judging: true });
+});
 
 /** { id: [fault] } for the parts named; an empty list passes. */
 export async function directorReview(ctx, { step, what, ids, files, ask,

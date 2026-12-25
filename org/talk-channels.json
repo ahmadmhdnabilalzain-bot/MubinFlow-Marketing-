@@ -338,7 +338,7 @@
    "id": "concept-judge",
    "road": "tools",
    "gate": "tools",
-   "built": false,
+   "built": true,
    "opener": "the creative director",
    "answerer": "the concept makers",
    "confirm": "the director confirms the five after the mend",
@@ -347,7 +347,8 @@
     "tools/lib/concept-distinct-judge.mjs",
     "tools/lib/concept-distinct-paid.mjs",
     "tools/lib/concept-wire.mjs",
-    "tools/lib/concept-wire-ctx.mjs"
+    "tools/lib/concept-wire-ctx.mjs",
+    "tools/lib/concept-talk.mjs"
    ]
   },
   {
@@ -372,7 +373,7 @@
    "id": "picture-judge",
    "road": "tools",
    "gate": "tools",
-   "built": false,
+   "built": true,
    "opener": "the creative director",
    "answerer": "the generation seat",
    "confirm": "the director confirms the remade version",
@@ -385,7 +386,8 @@
     "tools/lib/cd-judge.mjs",
     "tools/lib/card-preview-command.mjs",
     "tools/lib/social-genfilm-draw.mjs",
-    "tools/lib/picture-remake.mjs"
+    "tools/lib/picture-remake.mjs",
+    "tools/lib/picture-talk.mjs"
    ]
   },
   {
@@ -410,7 +412,7 @@
    "id": "app-look",
    "road": "tools",
    "gate": "tools",
-   "built": false,
+   "built": true,
    "opener": "the creative director",
    "answerer": "the design seat",
    "confirm": "the director reads the remade direction: settled or not",
