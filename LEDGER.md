@@ -5630,6 +5630,9 @@ The owner's words are in
   social media content; search; paid ads management. Every other service,
   open or closed, leaves the code whole: its code, knowledge, questions,
   documents, settings, tests, screens and every mention.
+  Owner, same day, on the lead's advice to keep the Conversion Specialist
+  for checking that every website page leads visitors to contact or buy:
+  "Fine keep him".
 - **5dj** (2026-12-25) Owner: "Social media packages will become 12 and 24
   a month".
   Rule: package 1 is 12 pieces a month and package 2 is 24. The lead's mix

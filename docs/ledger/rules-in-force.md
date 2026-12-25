@@ -2883,7 +2883,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   cards, email signatures, stamp, letterhead, presentation); social media
   content; search; paid ads management. Every other service, open or closed,
   leaves the code whole: its code, knowledge, questions, documents, settings,
-  tests, screens and every mention.
+  tests, screens and every mention. Owner, same day, on the lead's advice to
+  keep the Conversion Specialist for checking that every website page leads
+  visitors to contact or buy: "Fine keep him".
 - 5dj: package 1 is 12 pieces a month and package 2 is 24. The lead's mix until
   the owner says otherwise: an equal share of statics, carousels, motion and
   cinematic reels (3 of each, 6 of each); in package 2 the client splits the 12

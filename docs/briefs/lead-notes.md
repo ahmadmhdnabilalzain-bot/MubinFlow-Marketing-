@@ -897,5 +897,5 @@ five services, 4 an owner for every task (LEDGER 5di to 5dl). One to three:
 proof on the finished version, merge, the same proof on main. Then four,
 the same way. "you wont proceed with anything after that and wait for my
 5th task when i wake up." Paused units stay paused. No service is run.
-Default told to the owner: the Conversion Specialist stays, checking that
-website pages lead to contact; changed only by their answer.
+The Conversion Specialist stays ("Fine keep him"), checking that every
+website page leads visitors to contact or buy.
