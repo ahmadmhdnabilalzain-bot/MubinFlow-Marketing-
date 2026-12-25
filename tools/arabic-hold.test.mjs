@@ -59,3 +59,13 @@ test('works on a group that has its own file', () => {
   assert.deepEqual(get(d, 'groups/h.json'), { en: {}, ar: {} });
   assert.deepEqual(get(d, 'held.json').lines.h, { x: ['X'] });
 });
+
+// records wrap long ids and texts into pieces: the same line, joined
+test('reads a record line split into pieces as the line it is', () => {
+  const split = [{ id: ['client.g.', 'kept'], ar: ['ك'],
+    en: ['Ke', 'pt'] }, line('changed', 'ج', 'New words'),
+  line('added', 'ض', 'Added')];
+  const d = store([['client_g.json', split],
+    ['client_g.tools.json', split]]);
+  assert.deepEqual(holdUnjudged('g', d), []);
+});

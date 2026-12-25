@@ -26,53 +26,6 @@
    ],
    "t083": [
     "bilingual: Bilingual headers and covers"
-   ],
-   "t005": [
-    "The mark, the colour, the type and the rules for using them."
-   ],
-   "t061": [
-    "Trade mark registrability is for the client to ",
-    "check with a professional."
-   ],
-   "t065": [
-    "Body text sets at a comfortable measure and ",
-    "leaves room around it. Contrast stays above the ",
-    "AA line."
-   ],
-   "t071": [
-    "Let the palette show up as accents, never as a filter"
-   ],
-   "t072": [
-    "The mark on its 100-unit grid. The dashed frame ",
-    "is its clear space."
-   ],
-   "t073": [
-    "The bar shows the proportion each colour carries ",
-    "on a page. CMYK values are a starting point for a ",
-    "printer's proof, not exact."
-   ],
-   "t075": [
-    "Full lockup on screen, true size at 1280 px"
-   ],
-   "t077": [
-    "Use the horizontal lockup unless the space is ",
-    "square, or the line must read right to left."
-   ],
-   "t078": [
-    "AA needs 4.5:1 for text and 3:1 for large text and graphics."
-   ],
-   "t079": [
-    "mark: Avatars, app icons, favicons"
-   ],
-   "r-grid": [
-    "The mark is built on a {a}-unit grid, so it can ",
-    "be redrawn at any size without losing its ",
-    "proportions. Everything in these pages follows ",
-    "from it."
-   ],
-   "r-keep": [
-    "Keep {a}x clear on every side. x is {b}% of the ",
-    "mark's height ({c} units on this artboard)."
    ]
   },
   "service-chats": {
@@ -233,24 +186,6 @@
    ],
    "fileFor.reddit": [
     "Your file for Reddit: a picture (JPEG or PNG)."
-   ],
-   "lead": [
-    "Tell us where to advertise and what you want. You ",
-    "pay the ad platforms yourself; our fee is a ",
-    "separate amount."
-   ],
-   "budget": [
-    "Monthly ad budget in AED (paid by you to the platforms)"
-   ],
-   "budgetNote": [
-    "This is your own money, spent on the ad ",
-    "platforms. We never take it."
-   ],
-   "leadLink": [
-    "Enquiries and bookings: the page people go to (https://)"
-   ],
-   "languages.modern-standard-arabic": [
-    "Modern Standard Arabic"
    ]
   },
   "app-logo": {
@@ -686,16 +621,6 @@
     "Tick where you want to post and give each handle. ",
     "On Instagram and Facebook, each post ",
     "is also shared as a story."
-   ],
-   "we-have-your-choices-the-next": [
-    "We have your choices. The next step is a short ",
-    "chat about your photos, music and voice."
-   ],
-   "your-page-study-starts-once-payment": [
-    "Your page study starts once payment is received."
-   ],
-   "this-could-not-be-saved-please": [
-    "This could not be saved. Please try again."
    ]
   },
   "app-pages": {
@@ -1146,41 +1071,9 @@
     "Tell us what to change. Each post has one free round of ",
     "changes."
    ],
-   "lines.intake": [
-    "Tell us about your business and what you want to post. ",
-    "Your brief is read back to you before anything is made."
-   ],
    "lines.payment": [
     "Your brief is confirmed. Pay for your content package ",
     "to start."
-   ],
-   "lines.making": [
-    "Payment received. We are writing and designing your ",
-    "first {count} posts now, in English and Arabic."
-   ],
-   "lines.preview": [
-    "Your post for {day} on {platform} is ready. Sign in to ",
-    "approve it or tell us what to change. Posts with no ",
-    "answer in {hours} hours are approved for you."
-   ],
-   "lines.reminder": [
-    "A reminder: your post for {day} on {platform} is ",
-    "waiting for you. With no answer it is approved for you ",
-    "in {left} hours."
-   ],
-   "lines.silence": [
-    "You did not answer in {hours} hours, so your post for ",
-    "{day} on {platform} was approved as agreed."
-   ],
-   "lines.revising": [
-    "Thank you. We are changing your post for {day} on ",
-    "{platform} as you asked. This is one of your two ",
-    "revision rounds for it."
-   ],
-   "lines.revised": [
-    "Your changed post for {day} on {platform} is ready. ",
-    "Sign in to approve it. With no answer it is approved ",
-    "for you in {hours} hours."
    ],
    "lines.revision-used": [
     "This post has had its free round of changes. We would be ",
@@ -1192,61 +1085,12 @@
     "pictures, a schedule and a short guide on using them. ",
     "We schedule each one on the accounts you connect."
    ],
-   "lines.hold": [
-    "We are polishing your post for {day} on {platform} ",
-    "before you see it. It will reach you shortly."
-   ],
-   "lines.busy-revising": [
-    "We are already changing your post for {day} on ",
-    "{platform}. Your second message came after the change ",
-    "began. When the new version reaches you, you can ",
-    "approve it or tell us what else to change."
-   ],
-   "lines.busy-approved": [
-    "Your post for {day} on {platform} is already approved. ",
-    "Nothing more is needed from you on it."
-   ],
-   "guide.folders": [
-    "One folder for each post, named by its day and network. ",
-    "Each holds the caption in English (caption-en.txt) and ",
-    "in Arabic (caption-ar.txt), and the pictures."
-   ],
-   "guide.schedule": [
-    "schedule.csv: every post with its day, network, folder ",
-    "and both captions, to load into any scheduling tool you ",
-    "use."
-   ],
    "guide.steps_title": [
     "To post one yourself elsewhere"
-   ],
-   "guide.step1": [
-    "1. Open the post's folder and copy the caption in the ",
-    "language you want to post."
-   ],
-   "guide.step2": [
-    "2. Upload the pictures from the same folder in the ",
-    "order of their names."
-   ],
-   "guide.step3": [
-    "3. Post it on its day, or schedule it in your tool for ",
-    "that day."
    ],
    "guide.own": [
     "Once you approve a post, we schedule it on the accounts ",
     "you connect. Every post is yours to use as you wish."
-   ],
-   "guide.changes": [
-    "Want another post? Ask for it in your messages: we will ",
-    "make it for you."
-   ],
-   "guide.standin": [
-    "Files whose name ends in -standin hold a labelled ",
-    "stand-in, not a finished picture; ask us to make it ",
-    "again."
-   ],
-   "ui.standIn": [
-    "This picture is a placeholder; the final one is made ",
-    "for you."
    ]
   },
   "ads-order": {
@@ -1883,293 +1727,6 @@
     "Make the markup read the same price the shopper ",
     "sees."
    ],
-   "fix.home-unreachable": [
-    "Restore the home page; nothing else can be ",
-    "judged until it loads."
-   ],
-   "fix.page-error": [
-    "Restore each page, or redirect it to the page ",
-    "that replaced it."
-   ],
-   "fix.broken-link": [
-    "Fix or remove each link, or redirect the old ",
-    "address."
-   ],
-   "fix.redirect-chain": [
-    "Link straight to the final address; make old ",
-    "addresses redirect once."
-   ],
-   "fix.redirect-loop": [
-    "Break the loop: each old address must end at ",
-    "one live page."
-   ],
-   "fix.soft-404": [
-    "Return a real 404 or 410, or restore or ",
-    "redirect the page."
-   ],
-   "fix.soft-404-probe": [
-    "Make unknown addresses return 404; the server ",
-    "hides every error."
-   ],
-   "fix.orphan-page": [
-    "Link to each from a page that fits, or drop ",
-    "it from the sitemap."
-   ],
-   "fix.no-https-redirect": [
-    "Redirect every http address to its https twin ",
-    "with a 301."
-   ],
-   "fix.robots-blocks-all": [
-    "Remove the blanket Disallow unless the site ",
-    "is meant to be hidden."
-   ],
-   "fix.robots-unreachable": [
-    "Make /robots.txt answer 200 or 404; a server ",
-    "error bars crawlers."
-   ],
-   "fix.sitemap-problems": [
-    "Fix the entries named so the sitemap follows ",
-    "the protocol."
-   ],
-   "fix.sitemap-bad-urls": [
-    "List only live, final, indexable addresses in ",
-    "the sitemap."
-   ],
-   "fix.title-missing": [
-    "Give every page a unique title that names ",
-    "what it is."
-   ],
-   "fix.desc-missing": [
-    "Write a description of about 70 to 160 ",
-    "characters for each page."
-   ],
-   "fix.desc-length": [
-    "Keep descriptions between about 70 and 160 ",
-    "characters."
-   ],
-   "fix.h1-multiple": [
-    "Keep one h1 per page; use h2 and below for ",
-    "the rest."
-   ],
-   "fix.canonical-offsite": [
-    "Point the canonical at this site unless the ",
-    "page is a copy."
-   ],
-   "fix.canonical-elsewhere": [
-    "Check that each of these pages is meant to ",
-    "defer to its canonical."
-   ],
-   "fix.no-structured-data": [
-    "Add JSON-LD (Organization or LocalBusiness) ",
-    "to the home page."
-   ],
-   "fix.hreflang-missing": [
-    "Add hreflang links between each English page ",
-    "and its Arabic twin."
-   ],
-   "fix.hreflang-faults": [
-    "Each version must list itself and all others, ",
-    "with full addresses."
-   ],
-   "fix.hreflang-no-return": [
-    "Make each language version link back to the ",
-    "page that links to it."
-   ],
-   "fix.hreflang-language-code": [
-    "Use a two-letter language, then an optional ",
-    "region: en, ar-AE."
-   ],
-   "fix.hreflang-no-x-default": [
-    "Add an x-default alternate naming the page ",
-    "for everyone else."
-   ],
-   "fix.viewport-missing": [
-    "Add <meta name=\"viewport\" ",
-    "content=\"width=device-width, ",
-    "initial-scale=1\">."
-   ],
-   "fix.image-alt-missing": [
-    "Describe each meaningful image; use alt=\"\" ",
-    "for pure decoration."
-   ],
-   "fix.image-no-size": [
-    "Set width and height so the page does not ",
-    "jump as images load."
-   ],
-   "fix.no-contact-route": [
-    "Put a phone number, WhatsApp link, email or ",
-    "form on the home page."
-   ],
-   "fix.lcp-slow": [
-    "Find what is largest above the fold and make ",
-    "it load first."
-   ],
-   "fix.cls-high": [
-    "Reserve space for images, fonts and banners ",
-    "before they load."
-   ],
-   "fix.inp-slow": [
-    "Break up long scripts; defer what is not ",
-    "needed at first paint."
-   ],
-   "fix.page-heavy": [
-    "Cut what is loaded: images, scripts, fonts ",
-    "and video."
-   ],
-   "fix.fps-low": [
-    "Look for heavy effects and large paints ",
-    "(software rendering here)."
-   ],
-   "fix.phone-overflow": [
-    "Find the element wider than the screen and ",
-    "constrain it."
-   ],
-   "fix.arabic-missing": [
-    "Plan Arabic pages for the main journeys; have ",
-    "a person write them."
-   ],
-   "fix.arabic-unlinked": [
-    "Add a visible language switch on every page ",
-    "to its twin."
-   ],
-   "fix.arabic-mirror": [
-    "Check the layout in right-to-left; fix ",
-    "elements that stay left."
-   ],
-   "fix.arabic-digits": [
-    "Choose one digit style for the Arabic pages ",
-    "and apply it throughout."
-   ],
-   "fix.arabic-unread": [
-    "Run the Arabic check and the reader panel ",
-    "over these pages."
-   ],
-   "title.ai-robots-unreachable": [
-    "robots.txt cannot be read, so smart-search crawlers ",
-    "stay out"
-   ],
-   "fix.ai-robots-unreachable": [
-    "Make /robots.txt answer 200 or 404 so answer ",
-    "engines may read the site."
-   ],
-   "fix.ai-crawler-blocked": [
-    "Let the crawlers that fetch pages for answers ",
-    "read the public pages."
-   ],
-   "fix.ai-crawler-partly": [
-    "Open the pages that should be quoted to the ",
-    "crawlers that fetch for answers."
-   ],
-   "fix.ai-h1": [
-    "Give each page one h1 that says what the page ",
-    "is about."
-   ],
-   "fix.ai-thin-html": [
-    "Put the main text in the HTML itself, not ",
-    "only in scripts."
-   ],
-   "fix.ai-no-list": [
-    "Set facts in a list or a table so they are ",
-    "easy to lift."
-   ],
-   "fix.ai-no-jsonld": [
-    "Add JSON-LD that names the business, its ",
-    "address and its services."
-   ],
-   "fix.ai-no-date": [
-    "Show and mark up the date a page was last ",
-    "changed."
-   ],
-   "set.lead": [
-    "Each change below is written for your site, ",
-    "ranked by impact, with where it was seen."
-   ],
-   "guide.intro": [
-    "We guide you; we do not host your site or ",
-    "sell domains. Give each change to whoever ",
-    "manages your site, in this order."
-   ],
-   "msg.brief": [
-    "Tell us about your site and what you want ",
-    "from search."
-   ],
-   "msg.preview": [
-    "Your change set is ready to read. Sign in to see it, then ",
-    "approve it or send your comments. You have two revision rounds. ",
-    "If we hear nothing in {hours} hours, we approve it."
-   ],
-   "msg.reminder": [
-    "A reminder: your change set is waiting for you. Sign in to ",
-    "approve it or send your comments. After {hours} hours of ",
-    "silence we approve it."
-   ],
-   "msg.silence": [
-    "We heard nothing in {hours} hours, so your change set is ",
-    "approved and your pack is being prepared."
-   ],
-   "msg.revising": [
-    "We are changing your change set as you asked. You will see it ",
-    "again to approve."
-   ],
-   "msg.revision-used": [
-    "Your two revision rounds are used. We would be glad to make you a ",
-    "new change set instead."
-   ],
-   "msg.delivery": [
-    "Your pack is ready: the change set, the guide and the set-up ",
-    "steps for your domain and host, in English and Arabic."
-   ],
-   "form.lead": [
-    "Tell us your site, your sector, where you serve and what you ",
-    "want. We check your site and write the fixes for your ",
-    "approval."
-   ],
-   "form.doneBody": [
-    "We have your choices. The site check starts once payment is ",
-    "received."
-   ],
-   "pages.lead": [
-    "New pages your site needs for the sector, areas and goals you ",
-    "gave us."
-   ],
-   "pages.area.fix": [
-    "Write one page for customers in {area}. Say what you offer, ",
-    "the districts you reach, your address or service area and your ",
-    "opening hours, in English and Arabic."
-   ],
-   "pages.goal.calls.fix": [
-    "Put your phone number, a call button and your opening hours at ",
-    "the top, with the three questions callers ask first."
-   ],
-   "pages.goal.enquiries.fix": [
-    "Add a short enquiry form that says when you reply, and answer ",
-    "the questions people ask before they write."
-   ],
-   "pages.goal.bookings.fix": [
-    "Show your services, their prices and the free times, with one ",
-    "clear button to book."
-   ],
-   "pages.goal.orders.fix": [
-    "Show what can be ordered, its price, your delivery areas and ",
-    "times, with one clear button to order."
-   ],
-   "pages.goal.footfall.fix": [
-    "Show your address, a map, your opening hours, where to park ",
-    "and the nearest landmark."
-   ],
-   "pages.goal.ai-answers.fix": [
-    "Answer the ten questions customers ask most. Start each answer ",
-    "with a plain sentence that a smart assistant can quote, and name ",
-    "your business in it."
-   ],
-   "report.gsc.read": [
-    "Google Search Console, {from} to {to}: {clicks} clicks, ",
-    "{impressions} impressions, average position {position}."
-   ],
-   "report.gsc.empty": [
-    "Google Search Console, {from} to {to}: your site has not shown ",
-    "in any search yet."
-   ],
    "report.gsc.none": [
     "Google Search Console is not connected, so there are no ",
     "clicks, impressions or positions to show."
@@ -2177,14 +1734,6 @@
    "report.gsc.failed": [
     "Google Search Console is connected but could not be read this ",
     "month, so no figures are shown."
-   ],
-   "report.ai.line": [
-    "We put {asked} of your agreed questions to a smart assistant; it ",
-    "named your business in {named}."
-   ],
-   "report.ai.failed": [
-    "The smart assistant check could not be made this month, so no result ",
-    "is shown."
    ]
   },
   "site-frame": {
@@ -2779,6 +2328,11 @@
   "platforms": {
    "reddit": [
     "Reddit"
+   ]
+  },
+  "social-report-roi": {
+   "enquiriesNone": [
+    "Enquiries: not measurable yet."
    ]
   }
  }

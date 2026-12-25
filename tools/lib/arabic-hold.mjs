@@ -23,7 +23,7 @@ function judged(dir, g) {
     }
     const r = read(f);
     return new Set((r.body ?? r).lines.map((l) =>
-      key(l.id, l.ar, l.en)));
+      key(join(l.id), join(l.ar), join(l.en))));
   });
 }
 

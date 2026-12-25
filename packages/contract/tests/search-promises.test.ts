@@ -3,7 +3,7 @@
 // and no promise of appearing in a search engine's summary.
 import { describe, expect, it } from "vitest";
 import { MARKETING_CLIENT_ARABIC_GATED, marketingClientArabicLines,
-  marketingClientLine, marketingClientLineHeld,
+  marketingClientLine, marketingClientLineHeld, marketingClientShownLines,
 } from "../src/marketing-client-arabic";
 import { MARKETING_SERVICES } from "../src/marketing-product";
 
@@ -45,5 +45,17 @@ describe("the search order's words", () => {
     expect(l.ar).not.toContain("الظهور");
     expect(JSON.stringify(MARKETING_SERVICES))
       .not.toContain("Appearing in the summary");
+  });
+});
+
+describe("what a page lists of a group (4wa)", () => {
+  it("holds the store's lines and the held ones, English in both", () => {
+    const all = marketingClientShownLines("search");
+    const fix = all.find((l) => l.id === "client.search.pages.area.fix")!;
+    expect(fix.ar).toBe(fix.en);
+    expect(fix.en).not.toBe("");
+    expect(all.length).toBeGreaterThan(
+      marketingClientArabicLines("search").length);
+    expect(new Set(all.map((l) => l.id)).size).toBe(all.length);
   });
 });
