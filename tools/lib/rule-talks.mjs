@@ -1,11 +1,14 @@
 // The talk of a rule read (org/talk-channels.json: rule-read): the
 // quality reviewer who reads opens it with the faults, the writer of the
 // draft answers with the corrected draft, and only the reviewer's own
-// next reading confirms it. A third unsettled reading goes to the manager
-// above both, whose ruling each side confirms in its own words.
+// next reading confirms it, in its own call. A third unsettled reading
+// goes to the manager above both, whose ruling each side confirms in its
+// own words.
 import { jsonOf } from './gen-loop-record.mjs';
 import { RULE_ASK, HAVE_ASK, LATER, settle, talkProblems, unsettled }
   from './talks.mjs';
+import { onNewWork } from './talk-ruling.mjs';
+import { FORM, verdictOf } from './talk-say.mjs';
 
 export const READER = 'quality-reviewer';
 
@@ -25,7 +28,7 @@ const idOf = (s) => `rule-read:${s.draft.id}`;
 
 const step = (o, s, over, id = idOf(s)) => settle(s.talks, {
   id, channel: 'rule-read', opener: READER,
-  answerer: s.draft.by, about: s.about, save: o.save,
+  answerer: s.draft.by, about: s.about, save: o.save, handedOver: true,
   read: async () => LATER, again: async () => LATER,
   rule: async (t) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${t.ruler} of a UAE marketing agency. ${
@@ -52,11 +55,39 @@ export async function raiseRead(o, s) {
   await step(o, s, {}, ended ? `${idOf(s)}#${s.talks.length + 1}` : idOf(s));
 }
 
-/** The writer's corrected draft is its answer. */
-export async function answerRead(o, s) {
+const due = (t) => t?.state === 'confirmed' && unsettled(t);
+
+/** A ruling against the draft waits for a new one. */
+export const owed = (s) => due(s.talks.at(-1));
+
+/** The writer mends by `write(ruling)`. Whether it filed a new draft is
+ * code's fact, an event; the reader then reads what stands. */
+export async function answerRead(o, s, write) {
+  if (owed(s)) {
+    return step(o, s, { act: onNewWork(() => s.draft.text, write) });
+  }
+  const before = s.draft.text;
+  await write?.();
   if (s.talks.at(-1)?.state !== 'open') return;
-  await step(o, s, { again: async () => 'I have sent the draft as I now '
-    + 'hold it; read it again.' });
+  // what code knows of the draft, where no seat said anything of it
+  const fact = () => {
+    if (!write) return 'The draft as it stands went back to the reader.';
+    return s.draft.text === before ? 'No new draft was filed.'
+      : 'A corrected draft was filed.';
+  };
+  // a talk kept from before drafts were handed over takes words only
+  await step(o, s, { again: async (_, t) => (t.handed ? { event: fact() }
+    : word(o, s.draft.by, `${fact()} Answer the reader.\n\n${said(t)}`)) });
+}
+
+/** The reader is asked, in its own call, whether the draft now stands. */
+async function confirmRead(o, s) {
+  const a = await o.ask({ channel: 'rule-read', files: [],
+    system: `Talk. You are the ${READER} of a UAE marketing agency. ${
+      FORM.confirm}`,
+    task: `Your reading of the draft now found no fault.\n\n${
+      said(s.talks.at(-1))}\n\n--- the draft ---\n${s.draft.text}` });
+  return verdictOf(a.text);
 }
 
 /** The reader's own reading of it, after the answer. */
@@ -66,12 +97,11 @@ export async function hearRead(o, s, clear) {
   await step(o, s, { read: async () => {
     if (read) return LATER;
     read = true;
-    if (s.last.setAside) {
-      return { settled: true, words: s.last.setAside.reason
-        ?? 'I set it aside.' };
+    if (s.last.setAside?.reason) {
+      return { settled: true, words: s.last.setAside.reason };
     }
-    return clear ? { settled: true, words: 'I read it again: no fault '
-      + 'stands.' } : { settled: false, words: faultsOf(s.last) };
+    return clear || s.last.setAside ? confirmRead(o, s)
+      : { settled: false, words: faultsOf(s.last) };
   } });
 }
 

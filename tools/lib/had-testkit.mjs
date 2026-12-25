@@ -15,6 +15,9 @@ export const toTalk = (prompt, words, stands = true) => {
  * ruling here does not let the draft stand. */
 export const ruleSeat = (q, words) => {
   const asked = `${q.system}${q.task}`;
+  if (/"settled"/.test(q.system)) {
+    return JSON.stringify({ settled: true, words });
+  }
   return /"stands"|"confirmed"/.test(asked) ? toTalk(asked, words, false)
     : JSON.stringify({ words });
 };
