@@ -216,7 +216,7 @@ function council(c: MarketingClaudeMemberConfig, todo: string,
 export function marketingClaudeCouncilMember(
   c: MarketingClaudeMemberConfig): MarketingCouncilMember {
   return {
-    id: c.id, vendor: "anthropic", model: c.model, readsPacks: true,
+    id: c.id, vendor: "anthropic", model: c.model,
     /** Each ask is its own session: a fresh member is the same seat. */
     renew: () => marketingClaudeCouncilMember(c),
     /** An ask is held to the ceiling measured for its phase. */

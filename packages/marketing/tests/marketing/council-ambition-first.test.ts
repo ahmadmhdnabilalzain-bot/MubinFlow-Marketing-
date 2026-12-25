@@ -16,14 +16,14 @@ describe("the council leads with the ambition", () => {
   it("opens the packet with the order context, before the core", () => {
     const p = packet(withContext, kept);
     expect(p.indexOf("THE CLIENT IN THEIR OWN WORDS"))
-      .toBeLessThan(p.indexOf("website knowledge core"));
+      .toBeLessThan(p.indexOf("the owner's rules, id"));
     expect(p).toContain("a massive multi-sector technology company");
   });
   it("calls the core a set of checks, not the brief", () => {
     expect(packet(withContext, kept)).toMatch(/checks your idea meets/);
   });
   it("makes a statement a supporting fact, not the idea", () => {
-    const p = draftPrompt(withContext, kept, [], false, ["S1"], []);
+    const p = draftPrompt(withContext, kept, [], ["S1"], []);
     expect(p).toMatch(/supporting fact/);
     expect(p).toMatch(/lead with the[\s\S]*client's Ambition/);
   });

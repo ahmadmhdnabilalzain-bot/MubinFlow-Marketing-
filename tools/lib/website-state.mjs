@@ -18,7 +18,7 @@ import { readText } from './read-text.mjs';
 // Every step of the order, the client's moves among them, in the order
 // the flow takes them. `ahead` is what follows the step in this list,
 // so a wait can say which automatic steps run after the client's move.
-export const SEQUENCE = ['floor-guidelines', 'brief-confirm', 'payment',
+export const SEQUENCE = ['brief-confirm', 'payment',
   'council-record', 'website-concept', 'concept-preview',
   'website-concept-pictures', 'pick', 'website-visuals', 'website-design',
   'website-motion-choice', 'website-motion', 'website-build',
@@ -29,7 +29,7 @@ const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
 /** Where an order stands: the flow's next step, with the client's
  * moves (pick, motion choice, payment, approval) named as steps. */
-export function stateOf(order, floorReady = true) {
+export function stateOf(order) {
   const doc = (f) => { const t = readText(f); return t && JSON.parse(t); };
   // staging and live are coded steps of the order (W-GO-LIVE); a new
   // build of a live site goes the same way
@@ -40,7 +40,7 @@ export function stateOf(order, floorReady = true) {
   if (order.live === true || (order.delivered && !order.ownSite)) {
     return { step: 'done', done: true };
   }
-  const flow = nextStep(order, floorReady, doc).step;
+  const flow = nextStep(order, doc).step;
   const signed = list(order.signed);
   let step = flow;
   // LEDGER 4re: pay first, then concepts; payment is asked only once

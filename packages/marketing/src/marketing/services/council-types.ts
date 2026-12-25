@@ -25,10 +25,8 @@ export type MarketingCouncilAsk = {
 /** A member's answer: its words and what the call cost, in USD. */
 export type MarketingCouncilAnswer = {
   text: string; costUsd: number;
-  /** The pack files the member read to answer, as `<pack>/<file>`. */
-  filesRead?: string[];
-  /** Told by the council when the answer passed its shape and reading
-   * checks: a store of answers files it only then (LEDGER 4mq). */
+  /** Told by the council when the answer passed its shape: a store of
+   * answers files it only then (LEDGER 4mq). */
   confirm?: (text?: string) => void;
 };
 
@@ -38,9 +36,6 @@ export interface MarketingCouncilMember {
   readonly id: string;
   readonly vendor: string;
   readonly model: string;
-  /** True for a member that reaches the agency's packs by itself: the
-   * council then requires it to have read the website guide. */
-  readonly readsPacks?: boolean;
   ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer>;
   /** A fresh member of the same seat, made once when this one is
    * dropped, before the council is refused for too few (LEDGER 4xx). */

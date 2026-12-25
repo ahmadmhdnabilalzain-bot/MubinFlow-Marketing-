@@ -73,7 +73,7 @@ function packetChars(input: MarketingCouncilInput): number {
   if (brandProblem(input) !== undefined) return JSON.stringify(input).length;
   const j = input.logoJob;
   const kept = { logo: j?.file ?? "logo", colours: j?.colours ?? ["000000"] };
-  return packet(input, kept as never, false).length;
+  return packet(input, kept as never).length;
 }
 
 /** The worst case of a run of `members` on `input`, in USD. */

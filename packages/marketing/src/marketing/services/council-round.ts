@@ -46,7 +46,7 @@ export type CouncilRun = {
   repairs: MarketingCouncilRepair[];
   /** The core hash each member has said back, and the pack files each
    * has read. */
-  acked: Map<string, string>; read: Map<string, Set<string>>;
+  acked: Map<string, string>;
   phaseMs: Record<MarketingCouncilPhase, number>;
 };
 
@@ -56,7 +56,7 @@ export function startRun(members: MarketingCouncilMember[],
   const now = o.now ?? Date.now;
   const limitMs = Math.min(o.limitMs ?? MARKETING_COUNCIL_LIMIT_MS,
     MARKETING_COUNCIL_LIMIT_MS);
-  return { members, now, acked: new Map(), read: new Map(),
+  return { members, now, acked: new Map(),
     rng: o.rng ?? Math.random, limitMs,
     start: now(), ctl: new AbortController(), arabic: false,
     repair: o.repair !== false, slips: 0, seatSlips: new Map(),
@@ -132,9 +132,6 @@ async function answered<T>(r: CouncilRun, member: MarketingCouncilMember,
       retry: () => retryAllowed(r, member.id) }),
     late(r.ctl.signal)]);
     spend(r, member.id, a);
-    const files = r.read.get(member.id) ?? new Set<string>();
-    (a.filesRead ?? []).forEach((f) => files.add(f));
-    r.read.set(member.id, files);
     return a;
   };
   const a = await ask(text).catch((e: unknown) => {

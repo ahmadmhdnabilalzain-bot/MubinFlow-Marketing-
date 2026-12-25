@@ -14,14 +14,13 @@ import {
 } from "../../src/marketing/services/council-prompts";
 import { withRepair } from "../../src/marketing/services/council-repair";
 import {
-  core, draftOf, input, member, resetJudge, three,
+  draftOf, input, member, resetJudge, three,
 } from "./council-kit";
 
 const seeded = () => { let n = 0; return () => ((n += 1) * 0.37) % 1; };
 const go = (i: MarketingCouncilInput, m: ReturnType<typeof three>) =>
   marketingRunCouncil(i, m, { rng: seeded() });
 const REPAIRED = "REPAIR (the council's own note to you";
-const whole = core.files.map((f) => f.replace(/^skills\//, ""));
 
 type M = ReturnType<typeof member>;
 type Asked = { phase: string; prompt: string };
@@ -83,29 +82,6 @@ describe("a repair turn for a shape or reading slip", () => {
     expect(r.drafts.some((d) => d.drafter === "alpha")).toBe(true);
     expect(r.seats[0]!.failures).toEqual([]);
     expect(MarketingCouncilRun.safeParse(r).success).toBe(true);
-  });
-  it("fixes a pack file that was not read", async () => {
-    resetJudge();
-    const m = three();
-    const base = member("alpha", { vendor: "anthropic", reads: true,
-      files: whole });
-    let first = true;
-    m[0] = { ...base, async ask(a) {
-      const got = await base.ask(a);
-      if (a.phase === "brainstorm" && first) {
-        first = false;
-        return { ...got, filesRead: whole.slice(0, -1) };
-      }
-      return got;
-    } };
-    const r = await go(input, m);
-    expect(r.status).toBe("accepted");
-    expect(r.repairs).toHaveLength(1);
-    expect(r.repairs![0]).toMatchObject({ seat: "alpha",
-      phase: "brainstorm", fixed: true });
-    expect(r.repairs![0]!.problem).toContain(whole.at(-1));
-    const note = base.calls.find((c) => c.prompt.includes(REPAIRED))!;
-    expect(note.prompt).toContain("Read those files whole");
   });
   it("gives a content-rule failure no repair", async () => {
     resetJudge();
@@ -173,8 +149,8 @@ describe("where the question starts in every prompt", () => {
     drafter: "alpha" } }];
   const prompts = {
     brainstorm: brainstormPrompt(input, kept),
-    round2: draftPrompt(input, kept, [], false, ["S1", "S2"], []),
-    refill: draftPrompt(input, kept, [], false, ["S1"], [], "avoid x"),
+    round2: draftPrompt(input, kept, [], ["S1", "S2"], []),
+    refill: draftPrompt(input, kept, [], ["S1"], [], "avoid x"),
     review: reviewPrompt(input, kept, shown, 1),
     refillReview: refillReviewPrompt(input, kept, shown),
   };

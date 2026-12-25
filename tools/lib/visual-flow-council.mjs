@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  floorProblem, liveProblems, orderHash, seededRng, worstLines, writeStamp,
+  liveProblems, orderHash, seededRng, worstLines, writeStamp,
 } from './council-gate.mjs';
 import { resumable } from './council-resume.mjs';
 import { amendedSuite, comingNamed } from './visual-flow-amend.mjs';
@@ -76,11 +76,6 @@ export function oldCopyLines(src) {
   const flat = (lit.length > 20 ? lit.join(' ') : src).replace(/\s+/g, ' ');
   return flat.split(/(?<=[.!?])\s+/).filter((x) => x.split(' ').length >= 4);
 }
-
-/** Where the floor guidelines are read from: the repository, or
- * (a trial or a test) --floor-root or MF_FLOOR_ROOT. */
-const floorRootOf = (opts) => opts?.['floor-root']
-  ?? process.env.MF_FLOOR_ROOT ?? root;
 
 /** The names of the coming-soon products a brief's service lines give:
  * "Legal (coming soon)" or "Coming soon: Legal, F&B". A counted line
@@ -166,26 +161,11 @@ export async function councilInput(order, opts) {
       signed.websiteStudy) } : {}),
     statements: own5, ...scope,
     ...(suiteRecordOf(order) ? { suiteRecord: suiteRecordOf(order) } : {}),
-    core: marketingReadCouncilCore(root, { sector: sector.slice(0, 2000),
-      stage: 'concept' }),
-    floor: marketingReadCouncilFloor(floorRootOf(opts), sector),
+    core: marketingReadCouncilCore(root),
+    floor: marketingReadCouncilFloor(sector),
     brandSource: order.brand,
     ...(order.logoJob ? { logoJob: order.logoJob } : {}),
     benchReference: fs.readFileSync(path.join(root, BENCH), 'utf8') };
-}
-
-/** Whether the floor guidelines of the order's sector are written
- * (LEDGER 4mj): the step before the council. `rootDir` is the repo. */
-export async function floorReady(order, rootDir = floorRootOf()) {
-  const { marketingReadCouncilFloor } = await import(
-    '../../packages/runner/src/council-core.ts');
-  const file = path.resolve(order.intake?.file ?? '.');
-  const own = order.intake?.kind === 'stand-in';
-  const sector = !fs.existsSync(file) ? '' : own
-    ? fs.readFileSync(file, 'utf8')
-    : Object.values(json(file).brief ?? {}).join(' ');
-  return floorProblem({ floor: marketingReadCouncilFloor(rootDir,
-    sector) }) === null;
 }
 
 /** For a stand-in brief (a text file): its paragraphs are statements. */
@@ -296,8 +276,6 @@ export async function councilCommand(file, opts, deps) {
   if (rehearsal && !opts['run-dir']) {
     return fail(['a rehearsal files its stamp in --run-dir: give one']);
   }
-  const noFloor = floorProblem(input);
-  if (rehearsal && noFloor) console.log(`REFUSED (live run) ${noFloor}`);
   if (opts.preflight !== undefined) {
     return preflight(input, members, opts, council, fail);
   }

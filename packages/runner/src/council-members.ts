@@ -36,7 +36,6 @@ function filed(m: MarketingCouncilMember, dir: string | undefined):
   const log = (v: unknown) => fs.appendFileSync(path.join(dir,
     "members.jsonl"), `${JSON.stringify(v)}\n`);
   return { id: m.id, vendor: m.vendor, model: m.model,
-    ...(m.readsPacks === undefined ? {} : { readsPacks: m.readsPacks }),
     ...(m.worstAskUsd === undefined ? {}
       : { worstAskUsd: (p: MarketingCouncilPhase, n: number) =>
           m.worstAskUsd!(p, n) }),
