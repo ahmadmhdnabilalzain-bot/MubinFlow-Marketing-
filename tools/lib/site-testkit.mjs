@@ -1,5 +1,6 @@
 // What the website documents' tests share (W-SITE-DOCS): a fictional
 // order's facts and a free seat that answers in the page shape.
+import { keeping } from './arabic-full-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -31,8 +32,9 @@ export const formSaid = (task) => JSON.stringify({ lines: JSON
     ? 'أوافق على المعالجة خارج الإمارات' : 'أرسلوا طلبكم' })) });
 
 /** The writer's stand-in answer on what the Arabic gate did. */
-export const writerSaid = (step) => (step.includes('-read-')
-  ? ARABIC_SETTLED : JSON.stringify({ confirmed: true, words: 'I have it.' }));
+export const writerSaid = (step, task) => keeping(task, step.includes(
+  '-read-') ? ARABIC_SETTLED
+  : JSON.stringify({ confirmed: true, words: 'I have it.' }));
 
 /** A seat that reads talks and finds each settled. */
 export const settledSaid = (task) => JSON.stringify({ verdicts: JSON
@@ -50,7 +52,7 @@ export function ctxOf(cacheDir, die = null) {
     if (step === die) throw new Error(`died at ${step}`);
     calls.push(step);
     if (step === 'arabic-talk-confirm') return ARABIC_SETTLED;
-    if (step.startsWith('arabic-talk-wrote-')) return writerSaid(step);
+    if (step.startsWith('arabic-talk-wrote-')) return writerSaid(step, task);
     if (step === 'headline-ar') return JSON.stringify({ arabic: AR });
     if (/^contact-form(-first)?-ar$/.test(step)) return formSaid(task);
     if (step.startsWith('legal-language-')) return '{"changes":[]}';

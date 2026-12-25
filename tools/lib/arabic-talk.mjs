@@ -5,48 +5,35 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
+import { CHANGED, message, ruled, had, MEND, REREAD }
+  from './arabic-talk-says.mjs';
+import { verdictFaults } from './arabic-verdict.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { fileHeld, fileHeldIn } from './held-file.mjs';
-import { RULE_ASK, settle, talkProblems } from './talks.mjs';
+import { settle, talkProblems } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC_SEAT = 'arabic-editor';
 
-const CHANGED = 'You wrote these Arabic lines. The Arabic gate changed '
-  + 'some (`now`) or refused them (`held`). Say whether you accept what '
-  + 'it did. Where you do not, name the lines and why. Answer one JSON '
-  + 'object {"settled":true|false,"words":"one line","open":[{"id","why"}]}.';
-const MEND = 'The writer of these Arabic lines does not accept what was '
-  + 'done to the ones named. Answer each with the line that stands: '
-  + 'Modern Standard Arabic, names in Latin letters. Answer one JSON '
-  + 'object {"lines":[{"id","ar"}]}, one for each.';
-
 const shaOf = (v) => createHash('sha256').update(JSON.stringify(v))
   .digest('hex').slice(0, 16);
 
-const parsed = (text) => {
-  try { return JSON.parse(/\{[\s\S]*\}/.exec(String(text))?.[0] ?? 'null'); }
-  catch { return null; }
-};
-
 /** The talk of one piece of Arabic, for `settle`. `say(role, move, task)`
- * is the seat's own call; `mend(ruling)` changes the open lines. */
+ * is the seat's own call; `mend(ruling)` changes the open lines; `known()`
+ * gives the brief and the client's words for the manager who rules. */
 export function arabicSpec({ id, writer, about, shown, save, read, mend,
-  say, open, work }) {
+  say, open, work, known }) {
   return { id, channel: 'arabic-pass', opener: writer,
     answerer: ARABIC_SEAT, event: 'opener', about, handed: shown, save, read,
     again: (_w, t) => mend('', t),
-    rule: async (t) => {
-      return await say(t.ruler, 'rule', `${JSON.stringify(
-        { turns: t.turns, open: open() })}\n${RULE_ASK}`);
-    },
+    rule: async (t) => ruled(say, t, { known: await known?.() ?? '', shown,
+      open: open() }),
     // the mend's answer is data, never filed as anyone's words
     act: onNewWork(work, async (order, t) => {
       await mend(`The ruling, which you follow: ${order}`, t);
     }),
-    have: (who, t) => say(who, 'have', `--- the ruling ---\n${t.answer}`) };
+    have: (who, t) => had(say, who, t, who === ARABIC_SEAT) };
 }
 
 const byId = (lines) => new Map(list(lines).map((l) => [l.id, l.ar]));
@@ -68,8 +55,9 @@ async function readBy(run, t) {
   const lines = shownOf(sent, kept.r);
   const open = new Set(kept.open.map((o) => o.id));
   const due = lines.filter((l) => !open.size || open.has(l.id));
-  const got = parsed(await say(writer, 'read', `${kept.open.length
-    ? CONFIRM : CHANGED}\n\n${JSON.stringify(due)}`, t));
+  const got = await message((task) => say(writer, 'read', task, t), 'verdict',
+    `${kept.open.length ? REREAD : CHANGED}\n\n${JSON.stringify(due)}`,
+    { from: 'reader', to: 'maker' });
   const bad = verdictFaults(got ?? {}, due.map((l) => l.id));
   if (bad.length) throw new Error(`the writer's answer is not usable: ${
     bad.map((b) => b.fault).join('; ')}`);
@@ -84,8 +72,10 @@ async function mendBy(run, ruling, t) {
   const task = sent.filter((l) => kept.open.some((o) => o.id === l.id))
     .map((l) => ({ id: l.id, en: l.en, ar: now.get(l.id) ?? l.ar,
       why: `${kept.open.find((o) => o.id === l.id).why} ${ruling}`.trim() }));
-  const got = byId(parsed(await say(ARABIC_SEAT, 'mend',
-    `${MEND}\n\n${JSON.stringify(task)}`, t))?.lines);
+  const sentBack = await message((asked) => say(ARABIC_SEAT, 'mend', asked, t),
+    'work', `${MEND}\n\n${JSON.stringify(task)}`,
+    { from: 'maker', to: 'reader' });
+  const got = byId(sentBack.lines);
   const lost = task.filter((l) => !String(got.get(l.id) ?? '').trim());
   if (lost.length) throw new Error(`the Arabic seat answered no line for ${
     lost.map((l) => l.id).join(', ')}`);
@@ -93,7 +83,7 @@ async function mendBy(run, ruling, t) {
     ?? l.ar }));
   kept.r = await gate(next, ...rest);
   kept.r.lines ??= next;
-  return JSON.stringify([...got]);
+  return `${sentBack.words}\nlines: ${JSON.stringify([...got])}`;
 }
 
 async function talked(run, file) {
@@ -105,7 +95,7 @@ async function talked(run, file) {
   const shown = JSON.stringify(shownOf(sent, kept.first));
   const spec = arabicSpec({ id: `arabic-pass:gate:${path.basename(file,
     '.json')}`, writer, save, say, shown, open: () => kept.open,
-  work: () => kept.r.lines,
+  work: () => kept.r.lines, known: run.known,
   about: kept.first.approved ? 'the Arabic gate changed lines you wrote'
     : 'the Arabic gate refused lines you wrote',
   read: (t) => readBy(run, t), mend: (ruling, t) => mendBy(run, ruling, t) });
@@ -133,7 +123,8 @@ const teller = ({ dir, order, job = null }) => (matter, why) => {
 
 /** `gate(lines, ...rest)` with the writer's own word on whatever it
  * changed or refused. `opts(...rest)` -> { writer, dir, say?, changes?,
- * order?, job? }, `order` the order's file:
+ * order?, job?, about? }, `order` the order's file, `about()` the brief
+ * and the client's own words:
  * `changes: false` where the writer reads every line later anyway. A gate
  * carries its live seats as `gate.say`. */
 export const writerGate = (gate, opts) => async (sent, ...rest) => {
@@ -153,7 +144,7 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
   if (!say) throw new Error('the Arabic gate changed or refused words and '
     + 'no writer seat is there to confirm it: nothing goes on');
   const out = await talked({ gate, rest, sent, writer, say, kept,
-    tell: teller(where) }, file);
+    tell: teller(where), known: where.about }, file);
   // a refusal the writer accepted stays on record, and is not replayed:
   // a later run asks the gate again
   if (!out.approved) fs.renameSync(file, file.replace(/json$/, 'refused.json'));

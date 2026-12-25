@@ -2,6 +2,7 @@
 // 4xl, 4xm), on a fixture order in a temp folder: recorded stand-in
 // makers, no model call, no picture call, no spend. The path map is
 // in docs/verification/w-build-rehearsal.txt.
+import { keeping } from './lib/arabic-full-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -226,8 +227,9 @@ test('4mn: a held review, or any model that is not Claude, refuses',
       const log = [];
       const gate = gateOf([], r);
       // a refusal reaches the writer, who says in its words it stands
-      gate.say = () => async () => JSON.stringify({ settled: true,
-        words: 'I accept that my headline does not stand.', open: [] });
+      gate.say = () => async (_r, _m, task) => keeping(task, JSON.stringify({
+        settled: true, words: 'I accept that my headline does not stand.',
+        open: [] }));
       const out = await visuals(f, { 'website-visuals': stub(log, 'v'),
         [ARABIC_GATE]: gate });
       assert.equal(out.ok, false);

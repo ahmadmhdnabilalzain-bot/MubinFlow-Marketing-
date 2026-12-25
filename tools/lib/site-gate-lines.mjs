@@ -6,8 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writerGate } from './arabic-talk.mjs';
+import { clientSide } from './arabic-talk-says.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { TALK_FORM } from './gen-loop-talk.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
 import { gatedAgain } from './site-gate-again.mjs';
 import { engineFaults } from './site-engine-check.mjs';
@@ -54,12 +54,11 @@ function firstAnswer(ctx, step, sent) {
 
 /** The seats of an arabic-pass talk, as the website documents call. */
 const siteSay = (ctx) => async (role, move, task, t) => {
-  const plain = move === 'rule' || move === 'have';
   const a = await seatRepaired(ctx, { role, task, facts: null,
     step: `arabic-talk-wrote-${move}-${role}-${t?.turns.length ?? 0}`,
-    system: plain ? `${TALK_FORM[move]} Answer one JSON object {"words"}.`
-      : 'Answer with the JSON object asked for, nothing else.' }, () => []);
-  return plain ? a.words : JSON.stringify(a);
+    system: 'Answer with the JSON object asked for, nothing else.' },
+  () => []);
+  return JSON.stringify(a);
 };
 
 /** One gate call for `lines`; a quoted term replaced is left out. */
@@ -76,6 +75,7 @@ async function ask(ctx, lines, step) {
   const gate = !ctx.cacheDir ? twice : writerGate(twice, () => ({
     dir: ctx.cacheDir, changes: Boolean(ctx.confirmChanges),
     order: ctx.file, job: ctx.jobNumber,
+    about: () => clientSide(ctx.order),
     say: siteSay(ctx) }));
   const r = await gate(sent, step, { known });
   if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${

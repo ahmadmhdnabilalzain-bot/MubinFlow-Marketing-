@@ -1,7 +1,6 @@
 // The live seats of an arabic-pass talk: each its own Claude seat with
 // its own pack, metered under the job like the gate's seats.
 import fs from 'node:fs';
-import { TALK_FORM } from './gen-loop-talk.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 
@@ -14,6 +13,5 @@ export const liveSay = (o) => async (role, move, task) => {
     : g.marketingRuntimeSeats(runtime).editor;
   const seat = g.marketingClaudeSeat(role, { repo: root, role, ...o,
     step: `${o.step}-${move}` }, model);
-  return seat.ask(move === 'rule' || move === 'have'
-    ? `${TALK_FORM[move]}\n\n${task}` : task);
+  return seat.ask(task);
 };

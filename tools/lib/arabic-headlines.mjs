@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { liveSay } from './arabic-say.mjs';
 import { writerGate } from './arabic-talk.mjs';
+import { clientSide } from './arabic-talk-says.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { seatsOf } from './concept-cards.mjs';
 import { BUILT_ON_PICK } from './order-wiring.mjs';
@@ -92,6 +93,7 @@ export async function approveHeadlines(file, concept, gate, ctx = {}) {
     ?? 'creative-director';
   const r = await writerGate(gate, () => ({ writer, order: file,
     job: ctx.jobNumber,
+    about: () => clientSide(JSON.parse(fs.readFileSync(file, 'utf8'))),
     dir: path.join(path.dirname(file), 'docs', 'arabic-talk') }))(lines,
     concept, ctx);
   const kept = r.approved !== true ? undefined : rewritten(lines, r.lines);

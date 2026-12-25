@@ -1,0 +1,168 @@
+
+=== creative-director read: 1713 characters asked
+
+=== creative-director read: 1762 characters asked (sent back)
+
+=== arabic-editor mend: 920 characters asked
+
+=== arabic-editor mend: 1609 characters asked (sent back)
+
+=== creative-director read: 1712 characters asked
+
+=== arabic-editor mend: 919 characters asked
+
+=== creative-director read: 1712 characters asked
+
+=== managing-director rule: 4855 characters asked
+Rule on this talk.
+
+--- the brief and the client's words ---
+BRIEF:
+{"brief":{"business":"a bakery"},"deliverables":[]}
+
+THE CLIENT SAID:
+CLIENT: keep it warm, never salesy.
+
+--- the work ---
+[{"id":"card-1.headline","en":"Ask us","wrote":"اسألنا","now":"اسألنا."}]
+
+--- the talk and the open lines ---
+{"turns":[{"by":"arabic-editor","kind":"event","text":"the Arabic gate changed lines you wrote","at":"2026-12-25T18:1
+
+=== managing-director rule: 4903 characters asked (sent back)
+Rule on this talk.
+
+--- the brief and the client's words ---
+BRIEF:
+{"brief":{"business":"a bakery"},"deliverables":[]}
+
+THE CLIENT SAID:
+CLIENT: keep it warm, never salesy.
+
+--- the work ---
+[{"id":"card-1.headline","en":"Ask us","wrote":"اسألنا","now":"اسألنا."}]
+
+--- the talk and the open lines ---
+{"turns":[{"by":"arabic-editor","kind":"event","text":"the Arabic gate changed lines you wrote","at":"2026-12-25T18:1
+
+=== creative-director have: 1820 characters asked
+
+=== creative-director have: 1871 characters asked (sent back)
+
+=== arabic-editor have: 1820 characters asked
+
+=== arabic-editor have: 1871 characters asked (sent back)
+
+=== arabic-editor mend: 1432 characters asked
+
+APPROVED
+talk file: docs/arabic-talk/talk-arabic-gate-d47c944c7d3e7bff.json
+
+TALK arabic-pass:gate:talk-arabic-gate-d47c944c7d3e7bff state=confirmed rounds=undefined
+-- arabic-editor event
+the Arabic gate changed lines you wrote
+-- arabic-editor event
+[{"id":"card-1.headline","en":"Ask us","wrote":"اسألنا","now":"اسألنا."}]
+-- creative-director again
+piece: the line reads as translated (piece)
+why: the line reads as translated (why)
+facts: the line reads as translated (facts)
+keep: the line reads as translated (keep)
+done: the line reads as translated (done)
+changes:
+1.
+where: the line reads as translated (where)
+wrong: the line reads as translated (wrong)
+becomes: the line reads as translated (becomes)
+how: the line reads as translated (how)
+stays: the line reads as translated (stays)
+-- arabic-editor answer
+piece: the line reads as translated (piece)
+why: the line reads as translated (why)
+facts: the line reads as translated (facts)
+keep: the line reads as translated (keep)
+done: the line reads as translated (done)
+made: the line reads as translated (made)
+choices: the line reads as translated (choices)
+checked: the line reads as translated (checked)
+doubts: the line reads as translated (doubts)
+undone: the line reads as translated (undone)
+lines: [["card-1.headline","أهلا2"]]
+-- creative-director again
+piece: the line reads as translated (piece)
+why: the line reads as translated (why)
+facts: the line reads as translated (facts)
+keep: the line reads as translated (keep)
+done: the line reads as translated (done)
+changes:
+1.
+where: the line reads as translated (where)
+wrong: the line reads as translated (wrong)
+becomes: the line reads as translated (becomes)
+how: the line reads as translated (how)
+stays: the line reads as translated (stays)
+-- arabic-editor answer
+piece: the line reads as translated (piece)
+why: the line reads as translated (why)
+facts: the line reads as translated (facts)
+keep: the line reads as translated (keep)
+done: the line reads as translated (done)
+made: the line reads as translated (made)
+choices: the line reads as translated (choices)
+checked: the line reads as translated (checked)
+doubts: the line reads as translated (doubts)
+undone: the line reads as translated (undone)
+lines: [["card-1.headline","أهلا2"]]
+-- creative-director again
+piece: the line reads as translated (piece)
+why: the line reads as translated (why)
+facts: the line reads as translated (facts)
+keep: the line reads as translated (keep)
+done: the line reads as translated (done)
+changes:
+1.
+where: the line reads as translated (where)
+wrong: the line reads as translated (wrong)
+becomes: the line reads as translated (becomes)
+how: the line reads as translated (how)
+stays: the line reads as translated (stays)
+-- managing-director ruling
+piece: the line reads as translated (piece)
+why: the line reads as translated (why)
+facts: the line reads as translated (facts)
+keep: the line reads as translated (keep)
+done: the line reads as translated (done)
+sides: the line reads as translated (sides)
+changes: None: every point is met.
+decision: the line reads as translated (decision)
+reason: the line reads as translated (reason)
+each: the line reads as translated (each)
+falls: the line reads as translated (falls)
+-- creative-director confirm
+piece: the line reads as translated (piece)
+why: the line reads as translated (why)
+facts: the line reads as translated (facts)
+keep: the line reads as translated (keep)
+done: the line reads as translated (done)
+answers:
+1.
+question: the line reads as translated (question)
+answer: the line reads as translated (answer)
+reason: the line reads as translated (reason)
+effect: the line reads as translated (effect)
+-- arabic-editor confirm
+piece: the line reads as translated (piece)
+why: the line reads as translated (why)
+facts: the line reads as translated (facts)
+keep: the line reads as translated (keep)
+done: the line reads as translated (done)
+answers:
+1.
+question: the line reads as translated (question)
+answer: the line reads as translated (answer)
+reason: the line reads as translated (reason)
+effect: the line reads as translated (effect)
+-- arabic-editor event
+A try at the ruled work begins.
+-- arabic-editor event
+New work came on the ruling.

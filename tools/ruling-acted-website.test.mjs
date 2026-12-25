@@ -1,5 +1,6 @@
 // A ruling on the legal-text talk and on the Arabic gate talk is acted
 // on: where it does not stand, the maker does what it says first.
+import { keeping } from './lib/arabic-full-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -47,7 +48,7 @@ test('a legal ruling that does not stand is carried out', async () => {
 /** The gate changes the line and the writer never accepts it. */
 async function gate(stands) {
   const orders = [];
-  const say = async (_role, move, task) => {
+  const answer = async (_role, move, task) => {
     if (move === 'rule') return ruled(ORDER, stands);
     if (move === 'have') return had('My line on it.');
     if (move === 'mend') {
@@ -57,6 +58,7 @@ async function gate(stands) {
     }
     return '{"settled":false,"words":"No.","open":[{"id":"a","why":"x"}]}';
   };
+  const say = async (...a) => keeping(a[2], await answer(...a));
   const check = async (lines) => ({ approved: true,
     lines: lines.map((l) => ({ ...l, ar: `${l.ar} جديد` })) });
   const run = writerGate(check, () => ({ say, dir: tmp() }));

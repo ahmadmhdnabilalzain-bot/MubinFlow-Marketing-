@@ -1,5 +1,6 @@
 // Every road where the Arabic gate changes or refuses words another
 // wrote: with the writer's confirmation withheld, the work stops.
+import { keeping } from './lib/arabic-full-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -60,8 +61,8 @@ test('social: a refused caption is answered before it is held',
       heldBecause: 'it reads as translated' });
     gate.say = () => async (role, move, task) => {
       asked.push([role, move, task]);
-      return JSON.stringify({ settled: true, words: 'I accept it.',
-        open: [] });
+      return keeping(task, JSON.stringify({ settled: true,
+        words: 'I accept it.', open: [] }));
     };
     const s = social(gate);
     await assert.rejects(s.keep('c', 'o', 'p1', post('post')),
@@ -77,7 +78,7 @@ test('social: the writer is answered until the line stands', async () => {
   let gates = 0;
   const gate = async (lines) => ({ approved: true,
     lines: (gates += 1) === 1 ? lines.map(changes) : lines });
-  gate.say = () => async (role, move, task) => {
+  const answer = async (role, move) => {
     roles.push(`${role}:${move}`);
     if (move === 'mend') {
       return JSON.stringify({ lines: [{ id: 'caption.ar', ar: AR }] });
@@ -86,6 +87,8 @@ test('social: the writer is answered until the line stands', async () => {
       words: 'Keep my line.', open: [{ id: 'caption.ar', why: 'mine' }] }
       : { settled: true, words: 'It stands.', open: [] });
   };
+  gate.say = () => async (role, move, task) => keeping(task,
+    await answer(role, move));
   const s = social(gate);
   await s.keep('c', 'o', 'p1', post('post'));
   assert.deepEqual(roles, ['copywriter:read', 'arabic-editor:mend',
@@ -151,8 +154,8 @@ test('a refusal the writer accepted is not replayed to a later run',
     let asked = 0;
     const gate = async (lines) => ({ lines,
       approved: (asked += 1) > 1, heldBecause: 'not yet' });
-    gate.say = () => async () => JSON.stringify({ settled: true,
-      words: 'I accept it.', open: [] });
+    gate.say = () => async (_r, _m, task) => keeping(task, JSON.stringify({
+      settled: true, words: 'I accept it.', open: [] }));
     const s = social(gate);
     await assert.rejects(s.keep('c', 'o', 'p1', post('post')), /is held/);
     await s.keep('c', 'o', 'p1', post('post'));
@@ -179,9 +182,9 @@ test('a gate talk that stops tells the account manager, once', async () => {
 test('a writer who does not agree tells the account manager, on the order',
   async () => {
     const file = fileOf(tmp(), {});
-    const say = async (role, move) => (move === 'read' ? JSON.stringify({
-      settled: false, words: 'No.', open: [{ id: 'ar', why: 'no' }] })
-      : 'nothing readable');
+    const say = async (role, move, task) => (move === 'read'
+      ? keeping(task, JSON.stringify({ settled: false, words: 'No.',
+        open: [{ id: 'ar', why: 'no' }] })) : 'nothing readable');
     await assert.rejects(approveHeadlines(file, { id: 'card-1',
       headline: `Ask us / ${AR}` }, gateOf(say)), /arabic-pass/);
     rowSays(heldOf(JSON.parse(fs.readFileSync(file)).approvals ?? []));

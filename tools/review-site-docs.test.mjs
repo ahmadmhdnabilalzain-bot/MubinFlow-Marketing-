@@ -37,7 +37,7 @@ const seat = ({ step, task }) => {
   const home = task.startsWith('Page "Home"');
   if (step === 'contact-form-ar') return formSaid(task);
   if (step === 'arabic-talk-confirm') return ARABIC_SETTLED;
-  if (step.startsWith('arabic-talk-wrote-')) return writerSaid(step);
+  if (step.startsWith('arabic-talk-wrote-')) return writerSaid(step, task);
   if (step === 'gloss') return JSON.stringify({ glosses: JSON.parse(task
     .slice(task.lastIndexOf('[{'))).map(({ key }) =>
     ({ key, gloss: 'Gloss' })) });

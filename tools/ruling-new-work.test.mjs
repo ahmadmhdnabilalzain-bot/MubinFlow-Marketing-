@@ -1,6 +1,7 @@
 // A ruling counts as acted on only when new work came (LEDGER 5df): a
 // maker who refuses or returns the same work holds the order, and no
 // record says "applied". Seats are stand-ins; nothing is paid.
+import { keeping } from './lib/arabic-full-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -58,13 +59,13 @@ test('arabic gate: a writer whose rewrite changes nothing holds',
     const sent = [{ id: 'a', en: 'Send', ar: 'أرسل' }];
     const gate = async () => ({ approved: false, heldBecause: 'stiff',
       lines: [{ id: 'a', ar: 'أرسل' }] });
-    const say = async (role, move) => ({
+    const say = async (role, move, task) => keeping(task, ({
       read: JSON.stringify({ settled: false, words: 'Not mine.',
         open: [{ id: 'a', why: 'say it warmly' }] }),
       mend: JSON.stringify({ lines: [{ id: 'a', ar: 'أرسل' }] }),
       rule: ruled('Say it warmly.', false),
       have: had('I have it.'),
-    })[move];
+    })[move]);
     const run = writerGate(gate, () => ({ dir: dir(), say }));
     await assert.rejects(run(sent), HOLDS);
   });

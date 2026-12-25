@@ -1,5 +1,6 @@
 // Closed loops in the Arabic talks (LEDGER 5df, 5dg): an unconfirmed
 // talk stops the work, and a ruling never lifts what the gate refused.
+import { keeping } from './lib/arabic-full-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -21,9 +22,9 @@ const had = (confirmed) => JSON.stringify({ confirmed,
 
 /** A writer never content; `o.stands` and `o.confirmed` as given. */
 const gateRun = (o) => {
-  const say = async (role, move) => ({ read: no('h1'),
+  const say = async (role, move, task) => keeping(task, ({ read: no('h1'),
     mend: JSON.stringify({ lines: [{ id: 'h1', ar: 'نص' }] }),
-    rule: ruled(o.stands), have: had(o.confirmed) })[move];
+    rule: ruled(o.stands), have: had(o.confirmed) })[move]);
   const gate = async (lines) => ({ approved: o.approved,
     heldBecause: o.approved ? undefined : 'licence line',
     lines: lines.map((l) => ({ ...l, ar: `${l.ar} .` })) });

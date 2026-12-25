@@ -19,7 +19,9 @@ export function keepingDoors(k) {
   } = k;
   // the writer of the piece confirms what the gate changes or refuses
   const arabic = arabicPass(writerGate(arabicGate
-    ?? liveArabicGate({ jobsRoot, jobOf }), (c) => ({ dir: c.dir })));
+    ?? liveArabicGate({ jobsRoot, jobOf }), (c) => ({ dir: c.dir,
+      about: async () => `BRIEF:\n${JSON.stringify(await briefOf(c.c, c.o))}`
+  })));
   // whatever rewrote it, no piece is kept with a claim nothing proves or a
   // thing the client refused (4zd)
   const held = async (c, o, id, w) => {

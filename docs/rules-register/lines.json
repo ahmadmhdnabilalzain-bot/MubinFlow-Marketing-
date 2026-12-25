@@ -44320,6 +44320,46 @@
    ]
   },
   {
+   "id": "org/talk-content.json:3",
+   "file": "org/talk-content.json",
+   "line": 3,
+   "words": [
+    "\"refusal\": \"Sent back. {kind} must say: {holds}.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-content.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:47",
+   "file": "org/talk-content.json",
+   "line": 47,
+   "words": [
+    "\"holds\": \"what must not change, and the limits that hold\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-content.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:117",
+   "file": "org/talk-content.json",
+   "line": 117,
+   "words": [
+    "\"holds\": \"what it must become, so it can be seen or ",
+    "checked\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-content.test.mjs"
+   ]
+  },
+  {
    "id": "org/template-verdicts.json:305",
    "file": "org/template-verdicts.json",
    "line": 305,

@@ -11,7 +11,7 @@ import { writerSaid } from './lib/site-testkit.mjs';
 const made = async (over = {}, rewrite = (l) => l) => {
   const calls = [];
   const ctx = { cacheDir: `/tmp/sheet-points-${process.pid}-${
-    Math.random()}`, seat: async ({ step }) => writerSaid(step),
+    Math.random()}`, seat: async ({ step, task }) => writerSaid(step, task),
   pageGate: async (lines, step) => {
     calls.push({ step, lines });
     return { approved: true, lines: lines.map(rewrite) };
