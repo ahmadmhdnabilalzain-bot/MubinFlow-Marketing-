@@ -143,6 +143,9 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/cards-command.mjs',
     why: 'the card path\'s idea step reads the concept sheet only, by '
       + 'design: no order context, packs or lessons (4yg)' },
+  { file: 'tools/lib/concept-talk.mjs',
+    why: 'a seat hears the faults and turns of one talk on a document '
+      + 'already made; it writes nothing for the order' },
   { file: 'tools/lib/concept-distinct-paid.mjs',
     why: 'the blind pairwise judge sees two concepts\' fields and no '
       + 'order context, by design (4rf)' },
