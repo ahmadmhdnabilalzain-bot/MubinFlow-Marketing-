@@ -1802,6 +1802,115 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5dx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the lead's own plan; holds until the owner asks"
+ },
+ {
+  "id": "5dw",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/pay-first.test.mjs"
+  ],
+  "why": "website held; an old study road still makes work unpaid"
+ },
+ {
+  "id": "5dv",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-client-references.md"
+  ],
+  "why": "asked today, but as a must, and no maker is shown it"
+ },
+ {
+  "id": "5du",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-role-duties.md"
+  ],
+  "why": "compared on paper first; nothing of it is in the code"
+ },
+ {
+  "id": "5dt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-old-pool-cut.md"
+  ],
+  "why": "the cut and its test are being built"
+ },
+ {
+  "id": "5ds",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the list stands; its points are not confirmed yet"
+ },
+ {
+  "id": "5dr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-old-ways.md"
+  ],
+  "why": "the rows and their test are being built"
+ },
+ {
+  "id": "5dq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-intake-study.md",
+   "docs/briefs/attachments/intake-checklist.md"
+  ],
+  "why": "the list stands; the code is being built"
+ },
+ {
+  "id": "5dp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-full-talks.md"
+  ],
+  "why": "being built in three units; a test over every site comes"
+ },
+ {
+  "id": "5do",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-up.md"
+  ],
+  "why": "running beside the three tasks; its test comes with it"
+ },
+ {
+  "id": "5dn",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "LEDGER.md"
+  ],
+  "why": "the tests the owner directs start after the fifth task"
+ },
+ {
+  "id": "5dm",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "LEDGER.md"
+  ],
+  "why": "the fifth task; it starts after the fourth is on main"
+ },
+ {
   "id": "5dl",
   "class": "rule",
   "grade": "partial",
@@ -1869,7 +1978,7 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/w-clear-out.md"
+   "docs/briefs/w-clean-up.md"
   ],
   "why": "the list of what was left behind and its check are being made"
  },
