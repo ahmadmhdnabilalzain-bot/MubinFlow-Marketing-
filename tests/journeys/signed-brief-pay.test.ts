@@ -2,6 +2,9 @@
 // read, the yes. Then payment is ASKED, with no form filled beside it,
 // and the brief of THIS order is made and confirmed. Every service, and
 // two orders of one client at once. Nothing is planted by the test.
+import { marketingChatKey } from "../../packages/contract/src";
+import { marketingBriefHash } from
+  "../../packages/marketing/src/marketing";
 import { handInAdFiles } from "./ad-files";
 import { describe, expect, it } from "vitest";
 import { openAsApp, signUp, world } from "./world";
@@ -58,6 +61,12 @@ describe("the brief the agents write is found, and payment is asked", () => {
     const first = await walkBrief(w, client);
     expect(first.problems).toEqual([]);
     expect(await approveWaiting(w, client)).toBe(1);
+    // the one yes is on record, for this order and the brief as it is
+    const talk = await w.h.ports.store.get(client, "intake-chat",
+      marketingChatKey(client, service));
+    if (!talk.ok) throw new Error("no chat");
+    expect(talk.record.briefYes).toMatchObject({ order,
+      hash: marketingBriefHash(talk.record) });
     // the work after payment waits for this order's own brief
     expect(await storeBriefConfirmed(w.h.ports.store)(client,
       { id: order })).toBe(true);

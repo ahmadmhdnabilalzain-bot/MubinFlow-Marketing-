@@ -17,6 +17,8 @@ import {
 
 export type ChatPorts = Pick<MarketingPorts, "store" | "files" | "clock"
   | "site" | "publicFigures">;
+/** Who said yes, and the hash of the brief their page showed. */
+type Yes = { by?: string; seen?: string };
 /** Each act names the client and, for a service's own chat, the
  * service (LEDGER 5di, 4rk): the website's chat when it is absent. */
 type Of = { client: string; service?: string };
@@ -25,8 +27,8 @@ export type ChatAct =
   | ({ kind: "reply"; text: string } & Of)
   | ({ kind: "upload"; text: string;
     files: { name: string; bytes: Uint8Array }[] } & Of)
-  | ({ kind: "confirm"; text: string } & Of)
-  | ({ kind: "approve" } & Of)
+  | ({ kind: "confirm"; text: string } & Yes & Of)
+  | ({ kind: "approve" } & Yes & Of)
   | ({ kind: "resume" } & Of)
   | ({ kind: "reopen"; text: string } & Of)
   | ({ kind: "hand-over" } & Of);
@@ -82,8 +84,8 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
       service: (a.service ?? "website") as MarketingIntakeService });
     case "reply": return chat.reply(ref, a.text);
     case "upload": return chat.upload(ref, a.files, a.text);
-    case "confirm": return chat.confirm(ref, a.text);
-    case "approve": return chat.approve(ref);
+    case "confirm": return chat.confirm(ref, a.text, false, a);
+    case "approve": return chat.approve(ref, a);
     case "resume": return chat.resume(ref);
     case "reopen": return chat.reopen(ref, a.text);
     default: return chat.handOver(ref);
@@ -99,7 +101,12 @@ export async function chatAct(ports: ChatPorts, who: ChatPeople,
   }
   const r = await run(marketingIntakeChat({ ports, ...who }), a);
   if (!r.ok) return { ok: false, code: r.code, message: r.message };
-  if (a.kind !== "hand-over") return { ok: true };
+  if (a.kind === "confirm" || a.kind === "approve") {
+    // the one yes files the brief and hands over at once
+    const chat = marketingIntakeChat({ ports, ...who });
+    const h = await chat.handOver(marketingChatRef(a.client, a.service));
+    if (!h.ok) return { ok: false, code: h.code, message: h.message };
+  } else if (a.kind !== "hand-over") return { ok: true };
   const svc = a.service ?? "website";
   const s = await startOf(ports, a.client, svc);
   // the search order is filed by a file Node loads itself: it reaches
