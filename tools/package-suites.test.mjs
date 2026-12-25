@@ -63,3 +63,8 @@ test('no model is reachable from the job', () => {
   assert.match(job, /ANTHROPIC_BASE_URL: http:\/\/127\.0\.0\.1:9\n/);
   assert.match(job, /NO_PROXY: 127\.0\.0\.1\n/);
 });
+
+test('the browser stands where the suites look for it', () => {
+  assert.ok(job.includes(
+    '"$MARKETING_SITE_CHROMIUM" /opt/pw-browsers/chromium'));
+});

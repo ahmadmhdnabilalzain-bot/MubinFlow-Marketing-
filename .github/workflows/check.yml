@@ -165,6 +165,10 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/checks-setup
       - run: pnpm --filter @payroll/marketing-studio assets
+      # some suites launch the browser from this fixed path
+      - run: |
+          sudo mkdir -p /opt/pw-browsers
+          sudo ln -sfn "$MARKETING_SITE_CHROMIUM" /opt/pw-browsers/chromium
       - run: >-
           node tools/tmp.mjs node tools/package-suites.mjs
           ${{ matrix.shard }}/8
