@@ -54,8 +54,8 @@ test('4vc: the exam maker, reviewer and judge name one service', () => {
   assert.match(j.slice(0, 400), /: ctx\.service/);
 });
 
-test('4vc: the floor seats of the runner name the service', () => {
-  const src = read('packages/runner/src/floor-seats.ts');
+test('4vc: the metered seats of the runner name the service', () => {
+  const src = read('packages/runner/src/metered-seat.ts');
   assert.match(src, /role: c\.role,\s+service: c\.service/);
 });
 

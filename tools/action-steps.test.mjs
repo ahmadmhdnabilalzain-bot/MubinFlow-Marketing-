@@ -29,7 +29,7 @@ const TEMPLATED = /^x([-_]x)*([-_](en|ar|tx|repair(-x)?|review))?$/;
 // not the step of a model call
 const NOT = new Set(['spec', 'pick-lock', 'done', 'ready-to-judge',
   'answers-x-vx', // a document's own guides (action-steps docsOf)
-  'intake', 'logo-job', 'floor-guidelines',
+  'intake', 'logo-job',
   'council-record', 'website-concept', 'documents-ready', 'generate',
   'documents-approved', 'documents-changed', 'site-icons', 'none', 'x',
   'optimise-pictures', 'draft', 'review', 'adjust', 'make', 'guide-audit',

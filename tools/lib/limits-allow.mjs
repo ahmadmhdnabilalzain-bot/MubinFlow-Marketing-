@@ -43,7 +43,6 @@ export const ALLOW = [
   ]),
   ...stays('layout: wraps or cuts for the screen, nothing is lost', [
     ['site-harden.mjs', '78'], ['web-enums.mjs', 'next.length > 78'],
-    ['floor-mend.mjs', 'lines[at].length > 80'],
     ['web-enums.mjs', 'w.length > 78'], ['workflow-gaps.mjs', 'wrapText'],
     ['pool-report.mjs', '78'], ['rules-sweep.mjs', 'const wrap'],
     ['logo-pair.mjs', 'w.slice(0, n)'], ['logo-pair.mjs', 'at(\'ours\')'],

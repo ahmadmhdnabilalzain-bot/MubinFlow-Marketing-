@@ -30,7 +30,6 @@ import { wordmarkFile, wordmarkPng } from './preview-image.mjs';
 import { withUsage } from './usage.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
 import { dirOf, uae } from './make-util.mjs';
-import { floorMaker } from './floor-preflight.mjs';
 import { paidOnce, refsKey } from './website-paid.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { buildMaker } from './website-build-maker.mjs';
@@ -262,10 +261,6 @@ export function makersFor(deps = {}) {
     jobsRoot: deps.jobsRoot, loop: deps.loop };
   const cards = cardDeps(deps);
   if (cards) out[CARDS] = cards;
-  out['floor-guidelines'] = floorMaker({ live: deps.live,
-    extra: deps.floorArgs ?? [],
-    ...(deps.floorRun ? { run: deps.floorRun }
-      : {}) });
   for (const [s, why] of Object.entries(GAPS)) {
     // a joined maker for the step replaces its gap (WL-7)
     const joined = s === 'website-motion' ? motion : deps[s];

@@ -193,12 +193,6 @@
    ]
   },
   {
-   "why": "floor seats; their record: gen-loop-floor.mjs",
-   "files": [
-    "packages/runner/src/floor-seats.ts"
-   ]
-  },
-  {
    "why": "typed fal operations: the loop's render port (a test guards)",
    "files": [
     "packages/media-gen/src/dialogue-shot.ts"

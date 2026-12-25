@@ -9,10 +9,10 @@ import { buildTaskMessage } from "./prompt";
 
 /** The standards of the task's piece, ready to add to its message;
  * empty for a piece the judge does not score. */
-export function standardsPreload(root: string, t: MarketingTask): string {
+export function standardsPreload(t: MarketingTask): string {
   const kind = marketingVisualKindOf(t.artifact);
   return kind === null ? ""
-    : `\n\n${marketingStandardsFor(kind, root, false, t.sector)}\n`;
+    : `\n\n${marketingStandardsFor(kind)}\n`;
 }
 
 /** The shape of the body of the task's document (`org/shapes/`, built
@@ -28,5 +28,5 @@ export function shapePreload(root: string, t: MarketingTask): string {
  * standards where the piece is judged. */
 export function buildFirstMessage(root: string, t: MarketingTask): string {
   return buildTaskMessage(t, shapePreload(root, t)
-    + standardsPreload(root, t));
+    + standardsPreload(t));
 }

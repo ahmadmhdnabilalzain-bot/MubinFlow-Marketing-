@@ -119,7 +119,7 @@ test("12: a judge is told a page of its hand-over is missing", (t) => {
 });
 
 test("3, 6: each seat declares only its own, chats what they do", () => {
-  for (const f of ["packages/runner/src/floor-seats.ts",
+  for (const f of ["packages/runner/src/metered-seat.ts",
     "tools/lib/make-preview.mjs"]) {
     for (const [list] of read(f).matchAll(/\[[^\][]*"?'?judge:[^\]]*\]/g)) {
       assert.doesNotMatch(list, /['"](web-copy|page-layout)['"]/, f);
@@ -184,7 +184,7 @@ test("A, B: a document review and a council review judge", () => {
     "packages/runner/src/runner.ts"]) {
     assert.doesNotMatch(read(f), /kind === .sign-off./, f);
   }
-  const seats = read("packages/runner/src/floor-seats.ts");
+  const seats = read("packages/runner/src/metered-seat.ts");
   assert.match(seats, /actionsOf\(a\.phase\)/);
   assert.doesNotMatch(seats, /role === "web-developer"/);
 });

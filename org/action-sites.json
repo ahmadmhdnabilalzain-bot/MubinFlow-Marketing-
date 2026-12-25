@@ -102,8 +102,7 @@
    "article-answer"
   ],
    "packages/pilot/src/host.ts": ["judge:film-shot"],
-  "packages/task-visitor/src/cli.ts": ["judge:page-layout"],
-  "packages/runner/src/floor-seats.ts": ["web-copy", "judge:web-copy"]
+  "packages/task-visitor/src/cli.ts": ["judge:page-layout"]
  },
  "byArtifact": {
   "document steps: the artifact names the actions": [

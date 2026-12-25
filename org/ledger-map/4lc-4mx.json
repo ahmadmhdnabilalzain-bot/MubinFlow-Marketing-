@@ -284,13 +284,10 @@
  },
  {
   "id": "4mi",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "tools/floor-added.test.mjs",
-   "test: 4mi studies, guidelines and the gate use all ten points"
-  ],
-  "fix": "None needed"
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "superseded by 5dt: studies and guidelines were pool text"
  },
  {
   "id": "4mm",
@@ -335,8 +332,6 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/marketing/tests/marketing/floor-guide-pre.test.ts",
-   "packages/marketing/tests/marketing/floor-guide-keep.test.ts",
    "packages/runner/tests/council-seat-session.test.ts"
   ],
   "fix": "None needed"
@@ -433,8 +428,7 @@
   "grade": "enforced",
   "evidence": [
    "tools/claude-uncapped.test.mjs",
-   "packages/runner/tests/claude-uncapped.test.ts",
-   "packages/marketing/tests/marketing/floor-guide-ceiling.test.ts"
+   "packages/runner/tests/claude-uncapped.test.ts"
   ]
  },
  {

@@ -1,6 +1,5 @@
 // LEDGER 4ny: what a judge or maker must reach before it acts. Each
-// rule fails when it is broken: a missing pack, stale guidelines, no
-// evidence, a held picture the clone lacks, a picture whose hash
+// rule fails when it is broken: no evidence, a held picture the clone lacks, a picture whose hash
 // differs, an empty references folder. Never a skip.
 import './lib/open-hold-for-tests.mjs';
 import { test } from 'node:test';
@@ -23,13 +22,12 @@ const put = (root, rel, body) => {
   fs.writeFileSync(path.join(root, rel), body);
 };
 
-/** A checkout with a pack, evidence and a one-picture list, and a
+/** A checkout with evidence and a one-picture list, and a
  * clone holding the picture. */
 function rig(body = 'picture') {
   const t = fs.mkdtempSync(path.join(os.tmpdir(), 'ensure-'));
   const root = path.join(t, 'main'), ref = path.join(t, 'refs');
   fs.mkdirSync(path.join(ref, '.git'), { recursive: true });
-  put(root, 'skills/p/SKILL.md', '# pack\n');
   put(root, 'org/visual-evidence.json', '{"entries":[]}');
   put(root, 'lab/x/a.sha256', `${sum(body)}  shots/a.png\n`);
   put(ref, 'lab/x/shots/a.png', body);
@@ -42,17 +40,11 @@ const refuses = (needs, o, re) => assert.rejects(
 test('4ny: a complete set passes and fetches a held picture by hash',
   async () => {
     const { root, env } = rig();
-    const got = await ensureReferences({ pack: ['p'], evidence: true,
+    const got = await ensureReferences({ evidence: true,
       pictures: [PIC] }, { root, env });
     assert.deepEqual(got, [PIC]);
     assert.equal(fs.readFileSync(path.join(root, PIC), 'utf8'), 'picture');
   });
-
-test('4ny: a missing pack is refused by name', async () => {
-  const { root, env } = rig();
-  await refuses({ pack: ['p', 'nope'] }, { root, env },
-    /references missing: pack nope: skills\/nope\/SKILL.md/);
-});
 
 test('4ny: missing evidence is refused', async () => {
   const { root, env } = rig();
@@ -102,30 +94,10 @@ test('4ny: a picture on no list and not on disk is refused', async () => {
 
 test('4ny: every gap is named in one refusal', async () => {
   const { root, env } = rig();
-  await refuses({ pack: ['nope'], evidence: false, files: ['gone.md'],
-    pictures: ['lab/y/b.png'] }, { root, env }, (e) => /pack nope/
-    .test(e.message) && /file gone.md/.test(e.message)
+  await refuses({ evidence: false, files: ['gone.md'],
+    pictures: ['lab/y/b.png'] }, { root, env }, (e) => /file gone.md/
+    .test(e.message)
     && /lab\/y\/b.png/.test(e.message));
-});
-
-test('4ny: guidelines present and current pass; stale are refused',
-  async () => {
-    const { root, env } = rig();
-    const floor = 'skills/web-developer/library/floor';
-    fs.cpSync(path.join(REAL, floor), path.join(root, floor),
-      { recursive: true });
-    put(root, 'org/floor-guidelines.json', fs.readFileSync(
-      path.join(REAL, 'org/floor-guidelines.json')));
-    await ensureReferences({ guidelines: true }, { root, env });
-    fs.appendFileSync(path.join(root, floor, 'consumer.md'), '\nmore\n');
-    await refuses({ guidelines: true }, { root, env },
-      /guidelines: .*stale/);
-  });
-
-test('4ny: no guidelines written is refused', async () => {
-  const { root, env } = rig();
-  await refuses({ guidelines: true }, { root, env },
-    /references missing: guidelines:/);
 });
 
 test('4ny: evidencePictures lists the pictures of the given ids', () => {

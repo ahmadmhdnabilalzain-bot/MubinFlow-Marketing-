@@ -381,19 +381,6 @@
   "every:d9c036e6be",
   "loop-only:4c5462a3e8"
  ],
- "packages/marketing/tests/marketing/floor-guide-pre.test.ts": [
-  "loop-only:eb6f83ce91",
-  "loop-only:98648cf0fe"
- ],
- "packages/marketing/tests/marketing/floor-guide-read.test.ts": [
-  "loop-only:0bc62a7e0b"
- ],
- "packages/marketing/tests/marketing/floor-guide-use.test.ts": [
-  "every:c24afc3476"
- ],
- "packages/marketing/tests/marketing/floor-guide.test.ts": [
-  "loop-only:b1e07d6a7e"
- ],
  "packages/marketing/tests/marketing/floor-judge.test.ts": [
   "every:51d89cc521"
  ],

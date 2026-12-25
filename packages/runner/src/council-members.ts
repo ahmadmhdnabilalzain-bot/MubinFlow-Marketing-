@@ -13,7 +13,7 @@ import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
 import { marketingTestClock } from "@payroll/marketing/marketing";
 import { marketingCheckCouncilSeats } from "./council-seats";
 import { marketingClaudeCouncilMember } from "./council-member";
-import { marketingMeteredSeat } from "./floor-seats";
+import { marketingMeteredSeat } from "./metered-seat";
 
 /** `service`: the council's service (LEDGER 4tz); none by default: a
  * sitting with no service is refused at the door. */

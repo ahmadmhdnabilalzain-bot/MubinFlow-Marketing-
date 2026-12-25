@@ -185,27 +185,6 @@
    ]
   },
   {
-   "id": "floor-guide",
-   "road": "app",
-   "about": "client",
-   "gate": "floor-write",
-   "built": true,
-   "opener": "the checking seat that refuses",
-   "answerer": "the writing seat, web-developer",
-   "confirm": "the checker passes the revision; ruled after three",
-   "sites": [
-    "packages/marketing/src/marketing/services/floor-guide.ts",
-    "packages/runner/src/floor-seats.ts",
-    "packages/marketing/src/marketing/services/floor-guide-parts.ts",
-    "packages/marketing/src/marketing/services/floor-guide-rehearse.ts",
-    "packages/marketing/src/marketing/services/floor-guide-pre.ts",
-    "packages/marketing/src/marketing/services/floor-guide-talks.ts"
-   ],
-   "probe": [
-    "packages/marketing/tests/marketing/services/talk-probes-d.test.ts"
-   ]
-  },
-  {
    "id": "team-queue",
    "road": "app",
    "about": "client",

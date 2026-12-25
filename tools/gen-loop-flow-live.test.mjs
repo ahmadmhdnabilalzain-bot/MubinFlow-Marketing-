@@ -52,5 +52,4 @@ test("more sites open: Opus reviews, the model is final", () => {
   const o = more.split("PART B")[1];
   assert.match(o, /TALK open: draft@claude-sonnet-5-6 review@claude-opus/);
   assert.match(o, /3D open: .*final model, record final/);
-  assert.match(o, /FLOOR record: final/);
 });

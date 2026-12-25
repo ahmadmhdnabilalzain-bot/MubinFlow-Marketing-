@@ -14,7 +14,7 @@ const code = (t) => t.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*|import)/
 const SEAMS = new Set(["tools/lib/claude-ask.mjs", "tools/lib/usage.mjs",
   "packages/runner/src/door-session.ts", "tools/lib/gen-loop-ports.mjs",
   "tools/lib/gen-loop-scan.mjs", "tools/lib/gen-loop-session.mjs",
-  "tools/lib/social-loop.mjs", "tools/lib/gen-loop-floor.mjs"]);
+  "tools/lib/social-loop.mjs"]);
 // measurements, proofs and library builders: they make nothing for an order
 const OFF = new RegExp("(/fixtures/|/scripts/|-live[.]mjs|/live/|"
   + "-beat[.]mjs|testkit|-cases[.]mjs|-scenario|door-ab|pool-exam|live-run|"

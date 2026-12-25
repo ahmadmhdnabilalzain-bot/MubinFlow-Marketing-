@@ -1756,11 +1756,6 @@
    ["sense",
     "/** One day as the roll-up reads it. */"]
   ],
-  "packages/marketing/tests/marketing/floor-guide.test.ts": [
-   ["sense",
-    "expect(s.sites.map((x) => x.id)).toConta",
-    "in(\"useformat.ai/podcasts\");"]
-  ],
   "packages/marketing/tests/marketing/services/billing.test.ts": [
    ["guard",
     "[{ id: uid(3), item: \"email-marketing\" }",

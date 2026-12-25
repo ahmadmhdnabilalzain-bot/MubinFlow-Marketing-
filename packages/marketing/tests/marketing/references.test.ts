@@ -3,7 +3,7 @@
 // it is broken; every package entry point of org/reference-consumers
 // refuses on an empty repository root.
 import {
-  cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
+  existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
   writeFileSync,
 } from "node:fs";
 import { createHash } from "node:crypto";
@@ -35,7 +35,6 @@ function rig(body = "picture") {
   const root = path.join(t, "main");
   const ref = path.join(t, "refs");
   mkdirSync(path.join(ref, ".git"), { recursive: true });
-  put(root, "skills/p/SKILL.md", "# pack\n");
   put(root, "org/visual-evidence.json", '{"entries":[]}');
   put(root, "lab/x/a.sha256", `${sum(body)}  shots/a.png\n`);
   put(ref, PIC, body);
@@ -48,15 +47,10 @@ afterEach(() => {
 describe("marketingEnsureReferences", () => {
   it("passes a full set and fetches a held picture by hash", () => {
     const { root, env } = rig();
-    const got = marketingEnsureReferences({ pack: ["p"], evidence: true,
+    const got = marketingEnsureReferences({ evidence: true,
       pictures: [PIC] }, { root, env });
     expect(got).toEqual([PIC]);
     expect(readFileSync(path.join(root, PIC), "utf8")).toBe("picture");
-  });
-  it("names a missing pack", () => {
-    const { root, env } = rig();
-    expect(() => marketingEnsureReferences({ pack: ["nope"] },
-      { root, env })).toThrow(/references missing: pack nope/);
   });
   it("refuses a held picture the clone lacks, and writes nothing", () => {
     const { root, env, ref } = rig();
@@ -90,21 +84,6 @@ describe("marketingEnsureReferences", () => {
     const { root, env } = rig();
     expect(() => marketingEnsureReferences({ pictures: ["lab/y/b.png"] },
       { root, env })).toThrow(/in no hash list/);
-  });
-  it("passes current guidelines and refuses stale or absent ones", () => {
-    const { root, env } = rig();
-    expect(() => marketingEnsureReferences({ guidelines: true },
-      { root, env })).toThrow(/references missing: guidelines/);
-    const floor = "skills/web-developer/library/floor";
-    cpSync(path.join(REAL, floor), path.join(root, floor),
-      { recursive: true });
-    put(root, "org/floor-guidelines.json", readFileSync(
-      path.join(REAL, "org/floor-guidelines.json")));
-    marketingEnsureReferences({ guidelines: true }, { root, env });
-    writeFileSync(path.join(root, floor, "consumer.md"),
-      `${readFileSync(path.join(root, floor, "consumer.md"), "utf8")}\nx\n`);
-    expect(() => marketingEnsureReferences({ guidelines: true },
-      { root, env })).toThrow(/stale/);
   });
 });
 

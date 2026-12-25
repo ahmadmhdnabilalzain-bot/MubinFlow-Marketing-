@@ -6,14 +6,12 @@
 //   step:<id>      MARKETING_STEP_AGENTS[id], used by marketingStepAgent
 //   guide-drafter  MARKETING_GUIDE_ROLES.drafter, from the catalogue
 //   guide-checker  MARKETING_GUIDE_ROLES.checker, from the catalogue
-//   floor-seat     the creative director's seat in floor-run.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 
 const TABLE = 'packages/marketing/src/marketing/services/step-agents.ts';
 const GUIDE = 'packages/domain-connect/src/guide-build.ts';
 const ADJUST = 'packages/marketing/src/marketing/services/job-adjust.ts';
-const FLOOR = 'tools/lib/floor-run.mjs';
 
 const text = (root, f) => {
   const p = path.join(root, f);
@@ -84,9 +82,6 @@ const guideRole = (root, which, arts) => {
   return role ? { role } : { problem: `website-build has no ${which}` };
 };
 
-const floorRole = (root) => {
-  const m = /rt\.models\?\.\['([\w-]+)'\]/.exec(text(root, FLOOR));
-  return m ? { role: m[1] } : { problem: `${FLOOR} names no seat role` };
 };
 
 /** Roles and problems for a node's code references. */
@@ -98,8 +93,7 @@ export function codeAgents(root, refs, arts) {
     const r = ref.startsWith('step:') ? stepRole(root, ref.slice(5), ctx)
       : ref === 'guide-drafter' ? guideRole(root, 'drafter', arts)
         : ref === 'guide-checker' ? guideRole(root, 'checker', arts)
-          : ref === 'floor-seat' ? floorRole(root)
-            : { problem: `unknown agent reference ${ref}` };
+          : { problem: `unknown agent reference ${ref}` };
     if (r.role) roles.push(r.role);
     else problems.push(r.problem);
   }

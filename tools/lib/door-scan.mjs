@@ -31,7 +31,7 @@ export const NOT_CALLS = {
 
 /** Door callers that send no task text to retrieve from (and why). */
 export const NO_QUERY = {
-  "packages/runner/src/floor-seats.ts": "a council question holds 2,000 "
+  "packages/runner/src/metered-seat.ts": "a council question holds 2,000 "
     + "characters, so no passages ride in it; its rules ride in the system",
 };
 

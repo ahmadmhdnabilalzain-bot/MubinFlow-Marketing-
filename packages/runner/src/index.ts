@@ -29,9 +29,6 @@ export {
   marketingCouncilMembers, type MarketingCouncilSeatsConfig,
 } from "./council-members";
 export {
-  marketingFloorSeats, type MarketingFloorSeatsConfig,
-} from "./floor-seats";
-export {
   chatSession, loopSession, type ChatSessionOptions, type LoopSessionOptions,
 } from "./loop-session";
 export { runnerAdjustAgent } from "./adjust-agent";

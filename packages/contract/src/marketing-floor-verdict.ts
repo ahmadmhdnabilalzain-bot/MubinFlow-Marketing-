@@ -156,8 +156,8 @@ export function marketingFloorCompare(ours: MarketingFloorScores,
     skipped: MARKETING_FLOOR_CRITERIA.filter((c) => !used.includes(c)) };
 }
 
-/** What the verdict says to do (a guideline not met counts like a fall
- * short, LEDGER 4mj): pass, send the work back to its maker
+/** What the verdict says to do (a concept point not met counts like a
+ * fall short, LEDGER 4qh): pass, send the work back to its maker
  * (a picture to the generation step, a page to the make step), or hold
  * it for the operator once the returns are used. A re-skin of a floor
  * site (LEDGER 4mt) sends it back whatever the scores say. */
@@ -207,15 +207,9 @@ const shape = {
       ...MARKETING_FLOOR_SUMMARIES]),
     ours: z.number(), floor: z.number() })),
   skipped: z.array(z.enum(MARKETING_FLOOR_CRITERIA)),
-  /** The sector's guidelines, each met or not met (LEDGER 4mj). Empty
-   * only where none are written yet. Any not met sends the work back
-   * like a low score: the outcome follows from the falls and these. */
-  guidelines: z.array(z.strictObject({ id: boundedText(1, 40, "id"),
-    met: z.boolean(),
-    note: text(1, 300).optional() })),
   /** Where ours is the picture of a concept (LEDGER 4qh): the judge's
    * mark on whether it shows the concept's layout, section order,
-   * palette and hero. One not met sends ours back like a guideline. */
+   * palette and hero. One not met sends ours back like a fall. */
   matches: z.array(z.strictObject({
     point: z.enum(["layout", "order", "palette", "hero"]),
     // bound: id: one entry for each of the four points
@@ -266,12 +260,11 @@ export function marketingFloorFigureProblems(v: Shape): string[] {
   if (!same(c.falls, v.falls)) out.push("falls are not what falls short");
   if (!same(c.skipped, v.skipped)) out.push("skipped is not what was "
     + "not judged");
-  const unmet = v.guidelines.filter((g) => !g.met).length
-    + (v.matches ?? []).filter((x) => !x.met).length;
+  const unmet = (v.matches ?? []).filter((x) => !x.met).length;
   if (v.outcome !== marketingFloorOutcome(c.falls, v.round, unmet,
     v.reskin.length)) {
-    out.push("the outcome does not follow from the falls, the guidelines "
-      + "not met, the re-skins and the round");
+    out.push("the outcome does not follow from the falls, the concept "
+      + "points not met, the re-skins and the round");
   }
   if (judged(v.ours).length > 0 && [v.oursOriginality,
     ...v.floor.map((f) => f.originality)].some((o) => o === null)) {
@@ -282,9 +275,6 @@ export function marketingFloorFigureProblems(v: Shape): string[] {
       + "back");
   }
   out.push(...marketingFloorAbsentProblems(v.ours, v.absent ?? {}));
-  if (new Set(v.guidelines.map((g) => g.id)).size !== v.guidelines.length) {
-    out.push("a guideline is listed twice");
-  }
   const want = ["ours", ...v.floor.map((f) => f.url)].sort();
   if (!same([...v.shown].sort(), want) || new Set(v.shown).size !== 4) {
     out.push("shown is ours and the three floor sites, each once");

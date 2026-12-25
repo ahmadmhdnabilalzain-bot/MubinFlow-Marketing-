@@ -129,7 +129,7 @@ test("a review step retrieves from review-bar, a make step does not", () => {
 
 test("every review step passes stepKind 'review' (source wiring)", () => {
   for (const f of ["tools/lib/claude-ask.mjs", "tools/claude-seat.mjs",
-    "tools/lib/gen-loop-chat.mjs", "packages/runner/src/floor-seats.ts"]) {
+    "tools/lib/gen-loop-chat.mjs", "packages/runner/src/metered-seat.ts"]) {
     const t = fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
     assert.match(t, /stepKind/, f);
     assert.match(t, /review/, f);

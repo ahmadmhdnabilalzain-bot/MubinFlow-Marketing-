@@ -33,9 +33,10 @@ test('each order sector finds its row, a new one the nearest, recorded',
     'healthcare-biotech-wellness');
     assert.equal(rowFor({ sector: 'pet-care',
       sectorWords: 'wellness for animals' }).how, 'nearest');
-    const floor = JSON.parse(fs.readFileSync('org/floor-guidelines.json'));
-    for (const s of floor.sectors) {
-      assert.ok(rowFor({ sector: s.sector }), `${s.sector} has a row`);
+    const study = JSON.parse(fs.readFileSync(
+      'org/rule-data/study-sectors.json'));
+    for (const sector of study.sectors) {
+      assert.ok(rowFor({ sector }), `${sector} has a row`);
     }
   });
 

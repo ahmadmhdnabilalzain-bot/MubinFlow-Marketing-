@@ -272,7 +272,7 @@ export async function main() {
   });
   const a = parseArgs(process.argv.slice(2));
   const bar = checkPremium(a.kit, a.refs);
-  await ensureReferences({ pack: [a.role],
+  await ensureReferences({
     ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
   const { text: system, sent } = buildSystem(a.role, {
     frameworks: a.frameworks, kit: a.kit, business: a.business });
