@@ -12,6 +12,7 @@ const chats: Record<string, unknown[]> = {
   "adjust-chat": [{ record: { client: "c1", turns: [
     { from: "client", text: "later: no red",
       at: "2026-12-02T00:00:00Z" }] } }],
+  job: [{ record: { number: "J1", order: "O-7" } }],
   document: [1, 2].map((version) => ({ record: { jobNumber: "J1",
     envelope: { artifact: "client-brief", status: "signed-off", version,
       clientApproval: {} }, body: { goal: `goal v${version}` } } })),
@@ -30,6 +31,9 @@ describe("what the ruler reads of the client", () => {
   });
   it("is the newest brief the client signed, whole", async () => {
     expect(await marketingSignedBrief(store, "c1", "J1"))
+      .toContain("goal v2");
+    // an order's brief is filed under its job's number
+    expect(await marketingSignedBrief(store, "c1", "O-7"))
       .toContain("goal v2");
     await expect(marketingSignedBrief(store, "c1", "J9")).rejects
       .toThrow(/no signed brief/);

@@ -14,6 +14,7 @@ import { pgRecords } from "../src/kv";
 import { hostServices } from "../src";
 import { CLIENT, freshDb, host } from "./kit";
 import { signBrief } from "./social-world";
+import { chatted } from "./signed-store";
 
 const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
@@ -246,6 +247,8 @@ describe("WLA-01: the creative maker of a paid order", () => {
       const c = await w.choose("2026-12-21");
       await w.forms.save(CLIENT, c.order.id, FORM);
       await signBrief(w.h, c.job!);
+      // the manager who rules is shown what the client wrote
+      chatted(w.h.ports.store, "no promises");
       const ads = await adsDoorsOf(w.h, { ask: async () => ANSWER,
         read: async (a) => JSON.stringify(/promise results/.test(a.task)
           ? { verdict: "stop", why: "a claim" }

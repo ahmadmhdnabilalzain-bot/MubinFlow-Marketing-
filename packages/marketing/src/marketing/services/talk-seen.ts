@@ -28,9 +28,13 @@ export async function marketingClientWords(store: Store,
     .map((t) => t.text).join("\n");
 }
 
-/** The newest version of the job's brief the client signed, whole. */
+/** The newest version of the job's brief the client signed, whole. `of`
+ * is the job's number, or the order the job was opened for. */
 export async function marketingSignedBrief(store: Store, client: string,
-  job: string): Promise<string> {
+  of: string): Promise<string> {
+  const jobs = await store.list(client, "job", (j) => j.order === of);
+  if (!jobs.ok) throw new Error(`the signed brief: ${jobs.message}`);
+  const job = jobs.records[0]?.record.number ?? of;
   const got = await store.list(client, "document", (d) =>
     d.jobNumber === job && d.envelope.artifact === "client-brief");
   if (!got.ok) throw new Error(`the signed brief: ${got.message}`);
@@ -38,13 +42,15 @@ export async function marketingSignedBrief(store: Store, client: string,
     r.envelope.status === "signed-off"
     && r.envelope.clientApproval !== undefined)
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
-  if (!signed) throw new Error(`job ${job} has no signed brief on record`);
+  if (!signed) throw new Error(`${of} has no signed brief on record`);
   return JSON.stringify(signed.body);
 }
 
-/** The ruler's view of a job whose work is `work` (with its versions). */
+/** The ruler's view of a job whose work is `work` (with its versions).
+ * `held` is the confirmed brief where the order itself keeps it. */
 export async function marketingJobSeen(store: Store, client: string,
-  job: string, work: string) {
-  return { brief: await marketingSignedBrief(store, client, job),
+  job: string, work: string, held?: object) {
+  return { brief: held ? JSON.stringify(held)
+    : await marketingSignedBrief(store, client, job),
     client: await marketingClientWords(store, client), work };
 }

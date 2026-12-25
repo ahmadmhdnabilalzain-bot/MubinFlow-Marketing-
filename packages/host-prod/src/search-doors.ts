@@ -6,6 +6,7 @@
 // through the knowledge door, each by the seat the machine names. Nothing
 // here is scripted: a seat's answer that is not what was asked for is
 // refused and the step is tried again by the next tick.
+import { marketingJobSeen } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -158,6 +159,8 @@ export function verdictOf(text: string): { verdict: "approved" | "returned";
 }
 
 export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
+  /** Where the client's signed brief and own words are read. */
+  store: Parameters<typeof marketingJobSeen>[0];
   gapMs?: number;
   /** A site on this machine may be read: tests and proofs only; the
    * production wiring never sets it. */
@@ -218,9 +221,11 @@ export function searchDoors(o: DoorOpts): SearchPorts {
     answer: async (set, open) => replyOf(await o.ask({
       role: "seo-specialist", system: MAKER,
       task: JSON.stringify({ ...shown(set), open }) })),
-    rule: marketingRuling(async (set, talk) => rulingOf(await o.ask(
+    seen: (order, work) =>
+      marketingJobSeen(o.store, order.client, order.id, work, order.brief),
+    rule: marketingRuling(async (set, talk, seen) => rulingOf(await o.ask(
       { role: talk.ruler!,
-      system: RULING, task: JSON.stringify({ ...shown(set),
+      system: RULING, task: JSON.stringify({ ...shown(set), seen,
         turns: turnsOf(talk) }) }))),
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE_FORM, task: talk.answer! })),

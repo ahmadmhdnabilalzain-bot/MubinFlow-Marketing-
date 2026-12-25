@@ -3,6 +3,7 @@
 // only on the client's own confirmation. With no page to be had (the
 // review is held, or a model is not there) the team is told and the
 // client is sent nothing they could mistake for made work.
+import { marketingClientWords } from "@payroll/marketing/marketing";
 import { createHash } from "node:crypto";
 import { marketingChatKey, marketingClientLine }
   from "@payroll/contract";
@@ -24,6 +25,8 @@ export type ReadBackAsk = { client: string; order: string;
   /** The talk of checker and writer so far, the page it is about, and
    * the door that keeps both after every move. */
   talks: MarketingTalk[]; draft?: PageDraft;
+  /** The client's own words, whole, for a manager who rules. */
+  said: () => Promise<string>;
   keep: (draft: PageDraft) => Promise<void> };
 /** The page in both languages; null when nothing could be asked,
  * { refused } when what was asked gave no page that stands. */
@@ -111,6 +114,7 @@ async function makePage(h: ProdHost, make: ReadBack, client: string,
   try {
     page = await ask(h, make, { client, order, corrections,
       facts: now.facts, talks, ...(draft ? { draft } : {}),
+      said: () => marketingClientWords(h.ports.store, client),
       keep: async (d) => { draft = d; await put(now.print); } }, now.site);
   } catch (e) {
     await held((e as Error).message, now.print);

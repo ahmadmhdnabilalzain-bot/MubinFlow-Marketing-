@@ -106,9 +106,10 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
     },
     again: async (open) => (await took(o, () => door(p.answer,
       "answer the notes").call(p, set(), open))).words,
-    rule: marketingRuling(async (t) => {
+    seen: () => p.seen(o, JSON.stringify(set())),
+    rule: marketingRuling(async (t, seen) => {
       const got = await took(o, () => door(p.rule, "rule")
-        .call(p, set(), t));
+        .call(p, set(), t, seen!));
       return { stands: got.stands, words: got.words };
     }),
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),

@@ -11,6 +11,7 @@ import { newSearchOrder, tickSearchOrder, type SearchOrder }
 import { describe, expect, it } from "vitest";
 import { checkedPage } from "../src/read-back-talk";
 import { searchDoors, type Ask } from "../src/search-doors";
+import { signed } from "./signed-store";
 
 const AT = () => "2026-12-25T08:00:00.000Z";
 const NO = '{"confirmed":false,"words":"I cannot work by this."}';
@@ -50,6 +51,7 @@ const page = (ask: Ask, talks: MarketingTalk[]) => {
   // as the host does: the page is kept, and a later run is given it
   return () => checkedPage({ client: "c1", order: "O-1",
     facts: {} as never, corrections: [], talks, draft,
+    said: async () => "please",
     keep: async (p?: unknown) => void (draft = p ?? draft) } as never,
   { write: ask, check: ask }, AT);
 };
@@ -85,7 +87,7 @@ describe("a no to a ruling is filed, and the manager answers it", () => {
   it("search change set: held after its rounds, then no call", async () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), "tp-h-"));
     const { ask, calls } = never();
-    const ports = searchDoors({ ask, out });
+    const ports = searchDoors({ ask, store: signed, out });
     const o: SearchOrder = newSearchOrder("S-1", "c1",
       "https://client.example/", false, undefined, ["en", "ar"]);
     o.done = ["brief", "readback", "payment", "audit-technical",

@@ -3,6 +3,7 @@
 // checks it. A refusal opens a talk that the account manager alone
 // closes: its next OK on the rewritten page is the confirmation, with no
 // message after it. Three refusals go to the manager above both.
+import { marketingSeenText } from "@payroll/engine/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   HAVE_FORM, receiptOf, runTalk, unconfirmed, type PageDraft,
@@ -74,8 +75,12 @@ export async function checkedPage(o: ReadBackAsk, ask: { write: Ask;
       const said = await check();
       return { settled: said === "OK", words: said };
     },
-    rule: marketingRuling(async (t) => ruling(await ask.check({ role: t.ruler!,
-      system: RULE, task: JSON.stringify(t.turns) }))),
+    seen: async () => ({ client: await o.said(),
+      brief: `draft, not signed yet: ${task}`,
+      work: `${page!.en}\n\n${page!.ar}` }),
+    rule: marketingRuling(async (t, seen) => ruling(await ask.check({
+      role: t.ruler!, system: RULE, task: `${marketingSeenText(seen)}\n`
+        + `The talk:\n${JSON.stringify(t.turns)}` }))),
     have: async (who, t) => receiptOf(
       await (who === CHECKER ? ask.check : ask.write)({
         role: who, system: HAVE_FORM, task: t.answer! })),
