@@ -15,10 +15,24 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const COVERED = [...SUITES, "@payroll/marketing-studio"];
 /** Seconds taken as the time of a package not measured yet. */
 export const UNMEASURED = 60;
-/** Too long to share a shard: each takes one of its own, the last. */
-export const ALONE = ["@payroll/marketing-web"];
-/** Minutes a package's tests may take: sharing a shard, or alone. */
-export const MINUTES = { shared: 12, alone: 20 };
+/** Too long for one shard: their test files are cut into this many
+ * parts (vitest's own `--shard`), so every file still runs once. */
+export const PARTS = { "@payroll/marketing-web": 5,
+  "@payroll/marketing-host-prod": 3,
+  "@payroll/marketing-worker-service": 2 };
+/** Minutes one unit (a package, or a part of one) may take. */
+export const MINUTES = 15;
+
+/** The units of `names`: a name, or "name i/n" for each of its parts. */
+export const units = (names) => names.flatMap((x) => (PARTS[x]
+  ? Array.from({ length: PARTS[x] }, (_, i) => `${x} ${i + 1}/${PARTS[x]}`)
+  : [x]));
+/** A unit as pnpm's arguments. */
+export function argsOf(unit) {
+  const [name, part] = unit.split(" ");
+  return [`--filter=${name}`, "test",
+    ...(part ? [`--shard=${part}`] : [])];
+}
 
 const json = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 
@@ -43,19 +57,15 @@ export function uncovered(root = ROOT) {
   }).sort();
 }
 
-/** Measured seconds by package, once a run has given them; until then
- * none, and the shards are even by number of packages. */
-export function measured(root = ROOT) {
-  const f = path.join(root, "tools/package-suites-seconds.json");
-  return fs.existsSync(f) ? json(f).seconds : {};
-}
+/** Seconds each package's tests took in CI (runs 1037 and 1038). */
+export const measured = (root = ROOT) =>
+  json(path.join(root, "tools/package-suites-seconds.json")).seconds;
 
-/** One package's own test script: passed, failed or timed out. */
+/** One unit's tests: passed, failed or timed out. */
 function runOne(name) {
   const t = Date.now();
-  const r = spawnSync("pnpm", [`--filter=${name}`, "test"],
-    { stdio: "inherit", timeout: 60_000
-      * MINUTES[ALONE.includes(name) ? "alone" : "shared"] });
+  const r = spawnSync("pnpm", argsOf(name),
+    { stdio: "inherit", timeout: 60_000 * MINUTES });
   const result = r.error?.code === "ETIMEDOUT" ? "TIMED OUT"
     : r.status === 0 ? "passed" : "FAILED";
   return { name, result, seconds: Math.round((Date.now() - t) / 1000) };
@@ -80,22 +90,21 @@ function runAll(names) {
   return bad.length ? 1 : 0;
 }
 
-/** `n` shards: the last ones hold one ALONE package each; in the rest,
- * longest first, each into the lightest so far. */
-export function shardsOf(all, seconds, count) {
-  const alone = all.filter((x) => ALONE.includes(x));
-  const names = all.filter((x) => !ALONE.includes(x));
-  const n = count - alone.length;
+/** `n` shards of units: longest first, each into the lightest so far.
+ * A part takes its share of its package's seconds. */
+export function shardsOf(names, seconds, n) {
   const out = Array.from({ length: n }, () => ({ total: 0, names: [] }));
-  const took = (x) => seconds[x] ?? UNMEASURED;
-  for (const x of [...names].sort((a, b) => took(b) - took(a)
+  const took = (unit) => {
+    const [name] = unit.split(" ");
+    return (seconds[name] ?? UNMEASURED) / (PARTS[name] ?? 1);
+  };
+  for (const x of units(names).sort((a, b) => took(b) - took(a)
     || a.localeCompare(b))) {
     const s = out.reduce((a, b) => (b.total < a.total ? b : a));
     s.names.push(x);
     s.total += took(x);
   }
-  return [...out,
-    ...alone.map((x) => ({ total: took(x), names: [x] }))];
+  return out;
 }
 
 if (process.argv[1]
@@ -105,7 +114,8 @@ if (process.argv[1]
     throw new Error(`no shard ${process.argv[2]}`);
   }
   const { names, total } = shardsOf(uncovered(), measured(), n)[i - 1];
-  console.log(`shard ${i}/${n}: ${names.length} packages, about ${total} s`);
+  console.log(`shard ${i}/${n}: ${names.length} units, about ${
+    Math.round(total)} s`);
   if (process.argv.includes("--list")) console.log(names.join("\n"));
   else process.exit(runAll(names));
 }

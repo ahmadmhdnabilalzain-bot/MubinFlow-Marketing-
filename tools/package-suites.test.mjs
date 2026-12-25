@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ALONE, COVERED, MINUTES, measured, shardsOf, uncovered }
+import { argsOf, COVERED, MINUTES, PARTS, measured, shardsOf, units,
+  uncovered }
   from './package-suites.mjs';
 
 const yml = fs.readFileSync('.github/workflows/check.yml', 'utf8');
@@ -23,11 +24,26 @@ const withTests = () => JSON.parse(execFileSync('pnpm',
   .filter((p) => JSON.parse(fs.readFileSync(`${p.path}/package.json`,
     'utf8')).scripts?.test).map((p) => p.name).sort();
 
-test('every package with a test script is run exactly once', () => {
+test('every package with a test script is run, each part once', () => {
   const shards = shardsOf(uncovered(), measured(), COUNT);
-  const run = [...shards.flatMap((s) => s.names), ...COVERED].sort();
-  assert.deepEqual(run, withTests());
-  assert.equal(new Set(run).size, run.length);
+  const run = shards.flatMap((s) => s.names);
+  assert.deepEqual([...run].sort(), units(uncovered()).sort());
+  const names = new Set(run.map((u) => u.split(' ')[0]));
+  assert.deepEqual([...names, ...COVERED].sort(), withTests());
+});
+
+test('a split package: every part i/n once, passed on to vitest', () => {
+  for (const [name, n] of Object.entries(PARTS)) {
+    const parts = units([name]);
+    assert.equal(new Set(parts).size, n);
+    assert.deepEqual(parts.map((u) => argsOf(u)[2]),
+      parts.map((_, i) => `--shard=${i + 1}/${n}`));
+    const dir = name === '@payroll/marketing-web' ? 'apps/web'
+      : `packages/${name.replace('@payroll/marketing-', '')}`;
+    const script = JSON.parse(fs.readFileSync(`${dir}/package.json`,
+      'utf8')).scripts.test;
+    assert.equal(script, 'vitest run --passWithNoTests');
+  }
 });
 
 test('planted: a package never measured still lands in a shard', () => {
@@ -37,22 +53,13 @@ test('planted: a package never measured still lands in a shard', () => {
   assert.equal(hit.length, 1);
 });
 
-test('the job runs every shard it declares, under its time limit', () => {
+test('the job runs every shard it declares; the measured tests of a '
+  + 'shard take at most half its limit', () => {
   assert.ok(job.includes(`\${{ matrix.shard }}/${COUNT}`));
-  assert.ok(LIMIT <= 25);
-});
-
-test('measured: the tests of a shard take at most half its limit; not '
-  + 'measured: the shards are even by number', () => {
-  const seconds = measured();
-  const shards = shardsOf(uncovered(), seconds, COUNT);
-  const shared = shards.filter((s) => !ALONE.includes(s.names[0]));
-  if (Object.keys(seconds).length === 0) {
-    const sizes = shared.map((s) => s.names.length);
-    assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1, `${sizes}`);
-    return;
+  assert.ok(LIMIT <= 25 && MINUTES < LIMIT);
+  for (const s of shardsOf(uncovered(), measured(), COUNT)) {
+    assert.ok(s.total <= LIMIT * 30, `${s.total} s`);
   }
-  for (const s of shared) assert.ok(s.total <= LIMIT * 30, `${s.total} s`);
 });
 
 test('the jobs named as covering still run what they cover', () => {
@@ -70,15 +77,6 @@ test('the browser stands where the suites look for it', () => {
     '"$MARKETING_SITE_CHROMIUM" /opt/pw-browsers/chromium'));
   assert.match(job, /CHROMIUM_PATH=\$MARKETING_SITE_CHROMIUM/);
   assert.match(job, /test -x "\$MARKETING_SITE_CHROMIUM"/);
-});
-
-test('a long package has a shard to itself, inside the job limit', () => {
-  const shards = shardsOf(uncovered(), measured(), COUNT);
-  for (const name of ALONE) {
-    const own = shards.find((s) => s.names.includes(name));
-    assert.deepEqual(own.names, [name]);
-  }
-  assert.ok(MINUTES.alone < LIMIT && MINUTES.shared < MINUTES.alone);
 });
 
 test('the job installs the Python a package test runs', () => {
