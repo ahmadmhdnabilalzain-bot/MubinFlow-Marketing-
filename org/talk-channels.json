@@ -1085,6 +1085,7 @@
    "sites": [
     "packages/worker-service/src/support-draft.ts",
     "packages/marketing/src/marketing/services/support-answer.ts",
+    "packages/marketing/src/marketing/services/support-asked.ts",
     "packages/marketing/src/marketing/services/talks-s.ts"
    ]
   },
