@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ first six (at most 10 dollars), then stops for ",
-    "the lead."
+    "(4zr). ⏎ build` must pass; then FROZEN. Tools reviewer ",
+    "reads the unread callers."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44872,11 +44872,9 @@
    "words": [
     "* the maker. It returns only when the set is approved. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/search-talk-words.test.ts"
    ]
   },
   {

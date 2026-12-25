@@ -22,6 +22,7 @@ skills:
   - "../../skills/platform-specs"
   - "../../skills/taste"
   - "../../skills/uae-market"
+  - "../../skills/website-guide"
   - "../../skills/external/status-report"
 tools:
   - type: agent_toolset_20260401
@@ -80,10 +81,8 @@ tools:
       project-manager,operations-manager,creative-director,copywriter,
       graphic-designer,arabic-editor,gulf-reader,social-media-manager,
       performance-lead,seo-specialist,ppc-specialist,cro-specialist,
-      crm-email-specialist,costing-analyst,web-developer,marketing-analyst,
-      generation-specialist,film-producer,film-editor,colourist,sound-designer,
-      compositor,logo-designer,business-kit-designer,quality-reviewer,
-      trend-analyst,community-manager]},period:{type: string,pattern:
+      web-developer,marketing-analyst,generation-specialist,film-producer,
+      film-editor,logo-designer,quality-reviewer]},period:{type: string,pattern:
       "^\\d{4}-\\d{2}-\\d{2}-[1-9]\\d{0,2}d$"}},required:[kind],
       additionalProperties: false},cursor:{type: integer,minimum: 1,maximum:
       10000}},required:[client,artifact],additionalProperties: false}
@@ -196,21 +195,20 @@ tools:
       show-service-update,send-decline-to-client,
       send-onboarding-message-outside-flow,send-project-plan-to-client,
       request-host-access,read-analyse-and-draft,hand-off-and-log,
-      sign-off-or-return,re-export-signed-off-kit-item,
-      onboarding-internal-setup,send-onboarding-message-in-signed-flow,
-      send-contract-for-e-signature,share-folder-with-client,pause-own-replies,
-      send-reply-in-listed-classes,send-reply-outside-listed-classes,
-      moderate-comment-in-listed-classes,write-copy-inside-released-calendar,
+      sign-off-or-return,onboarding-internal-setup,
+      send-onboarding-message-in-signed-flow,send-contract-for-e-signature,
+      share-folder-with-client,write-copy-inside-released-calendar,
       write-copy-inside-released-paid-plan,
       create-creative-inside-released-calendar,publish-copy-or-creative,
-      run-creative-in-paid,send-creative-to-people,
-      build-flows-and-segments-in-draft,pause-own-sends,
-      process-unsubscribes-and-suppression,
-      upload-audience-or-outcomes-to-ad-platform,stop-own-running-test,
+      run-creative-in-paid,send-creative-to-people,stop-own-running-test,
       run-tests-in-test-programme,launch-test-outside-programme,
       send-survey-or-message,change-claim-price-or-legal-wording,
-      spend-extra-for-tests,restart-stopped-test,re-export-signed-off-asset,
-      re-export-signed-off-logo,hand-over-logo-files,approve-major-strategy,
+      spend-extra-for-tests,restart-stopped-test,
+      build-flows-and-segments-in-draft,pause-own-sends,
+      process-unsubscribes-and-suppression,
+      upload-audience-or-outcomes-to-ad-platform,re-export-signed-off-asset,
+      re-export-signed-off-logo,hand-over-logo-files,
+      re-export-signed-off-kit-item,approve-major-strategy,
       send-escalation-reply,send-proposal-price-or-contract-term,
       send-monthly-scorecard-to-owner,spend-above-client-budget,
       issue-partner-or-press-statement,run-research-pulls,
@@ -230,7 +228,9 @@ tools:
       pause-own-social-schedule-and-replies,publish-post-in-released-calendar,
       publish-post-made-after-calendar-release,publish-post-outside-calendar,
       send-boost-brief,send-creator-brief,restart-social-after-stop,
-      take-down-own-post,build-and-test-on-staging,stop-own-broken-page-or-form,
+      take-down-own-post,pause-own-replies,send-reply-in-listed-classes,
+      send-reply-outside-listed-classes,moderate-comment-in-listed-classes,
+      build-and-test-on-staging,stop-own-broken-page-or-form,
       publish-page-or-site-change,change-tracking-tags-and-pixels,
       change-consent-forms-redirects-schema,make-tier-2-site-change,
       restart-stopped-page-or-form,roll-back-to-last-release,
@@ -592,7 +592,7 @@ tools:
     name: reply_send
     description: "Reply in a conversation under the client's signed community \
       rules: alone inside a listed class, by a person's release outside it. \
-      Only the community manager may."
+      Only the social media manager may."
     input_schema: {type: object,properties:{client: *s53,rules: *s8,
       conversation: *s32,words: *s39,replyClass: *s35,standingRelease: *s42},
       required:[client,rules,conversation,words,replyClass],
@@ -600,7 +600,7 @@ tools:
   - type: custom
     name: comment_moderate
     description: Hide or delete a comment under the client's signed community
-      rules; a person releases what the rules do not list. Only the community
+      rules; a person releases what the rules do not list. Only the social media
       manager may.
     input_schema: {type: object,properties:{client: *s53,rules: *s8,
       conversation: *s32,message: *s32,how: *s34,replyClass: *s35,
@@ -739,7 +739,7 @@ Read `skills/managing-director/SKILL.md` to its last line, match the task's
 words to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `compliance`,
 `document-shapes`, `ecommerce`, `industry-playbooks`, `judge-standards`,
-`measurement`, `platform-specs`, `taste`, `uae-market`.
+`measurement`, `platform-specs`, `taste`, `uae-market`, `website-guide`.
 
 Then open the playbook for this task type (the Router line that names it) before
 any framework or checklist; frameworks support a playbook, they do not replace
@@ -854,7 +854,7 @@ For every task:
   - released: no, this kind of document is never released
 - `proposal`: Costed proposal with pricing and scope of work
   - stage onboarding; cadence once
-  - reviewed by: `costing-analyst`, `quality-reviewer`
+  - reviewed by: `project-manager`, `quality-reviewer`
   - signed off by: none
   - client approval: always
   - needs first: `cost-model` (signed-off)
@@ -884,7 +884,8 @@ For every task:
 - You review: `client-report`.
 - You sign off: `security-questionnaire-answers`, `win-plan`,
   `agency-recommendation`, `cost-model`, `budget-allocation`, `request-routing`,
-  `effectiveness-case`, `account-plan`, `ops-review`, `usage-report`, `sop`.
+  `website-concept`, `effectiveness-case`, `account-plan`, `ops-review`,
+  `usage-report`, `sop`.
 - You approve: `marketing-strategy`.
 
 ### Stages you work in
@@ -951,9 +952,10 @@ Where you sign, you are the signer, under none.
 - `security-questionnaire-answers` (you sign): maker `operations-manager`
 - `win-plan` (you sign): maker `marketing-strategist`
 - `agency-recommendation` (you sign): maker `account-manager`
-- `cost-model` (you sign): maker `costing-analyst`
+- `cost-model` (you sign): maker `project-manager`
 - `budget-allocation` (you sign): maker `performance-lead`
 - `request-routing` (you sign): maker `account-manager`
+- `website-concept` (you sign): maker `creative-director`
 - `client-report` (you review): maker `marketing-analyst`; signer
   `account-manager`; signer's manager `managing-director`
 - `effectiveness-case` (you sign): maker `marketing-analyst`
