@@ -24,7 +24,8 @@ const VERDICT = 'You did not build this site. Judge whether the change '
   + 'only: {"pass": true or false, "words": "what you saw; if it fails, '
   + 'what is still to change"}.';
 const RULE = 'A matter went unsettled three times between the two named. '
-  + 'Rule it: what stands. Answer JSON only: {"words": "..."}.';
+  + 'Rule it. Answer JSON only: {"words": "...", "stands": true or '
+  + 'false}: false says the change does not stand and is made again.';
 const HAVE = `Your manager has ruled. ${HAVE_ASK}`;
 
 /** One seat's JSON answer, metered under the job; null if unreadable. */
@@ -80,11 +81,12 @@ async function rule(c) {
     const now = (await talkOf(c)).t;
     const ask = () => seat(c, who, step, system,
       { between: [t.asker, t.to], talk: turns(now) });
-    const said = kind === 'ruled' ? words(await ask())
+    const ruled = kind === 'ruled' ? await ask() : null;
+    const said = kind === 'ruled' ? words(ruled)
       : yes(await ask()) ?? yes(await ask());
     if (!said) return false;
     const r = await s.marketingBuildTalk(c.w.store,
-      { ...at, now: c.w.env.now() }, kind, said, who);
+      { ...at, now: c.w.env.now() }, kind, said, who, ruled?.stands);
     if (!r.ok) return false;
     console.log(`${kind === 'ruled' ? 'RULED' : 'CONFIRMED'} by ${who}: `
       + said);

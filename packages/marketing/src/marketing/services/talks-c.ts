@@ -7,7 +7,8 @@ import type {
   MarketingTask,
 } from "@payroll/contract";
 import {
-  marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkActed, marketingTalkAgain,
+  marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
   marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
@@ -178,9 +179,20 @@ async function councilMove(t: MarketingTalk, who: string,
     const by = t.ruler;
     return say(chair, `${SYSTEM} You rule as the ${by}.`,
       "Rule on the ruling the two cannot agree. Answer "
-      + `{"ruling": words}.${body}`, (o) => words(o, "ruling"))
-      .then((reply) => reply === null ? null
-        : must(marketingTalkRule(t, by, reply, AT)));
+      + '{"ruling": words, "stands": true or false}: false says the '
+      + `ruling of the chair does not stand.${body}`, (o) => {
+        if (typeof o["stands"] !== "boolean") {
+          throw new Error("no stands true or false");
+        }
+        return { words: words(o, "ruling"), stands: o["stands"] };
+      }).then((r) => r === null ? null
+        : must(marketingTalkRule(t, by, r.words, AT, r.stands)));
+  }
+  if (marketingTalkDue(t)) {
+    return say(chair, SYSTEM, "The ruling says your work does not stand. "
+      + `Say what you change in it. {"did": words}.${body}`,
+      (o) => words(o, "did")).then((did) => did === null ? null
+        : must(marketingTalkActed(t, { words: did }, AT)));
   }
   if (t.state === "open") {
     return say(chair, SYSTEM, "A seat objects to the ruling. "
@@ -214,8 +226,8 @@ export async function marketingCouncilTalk(job: string, seat: string,
     channel: "council", opener: seat, to: chair, event: "opener",
     question: "The chair ruled on this seat's points.",
     answered: ruling }, AT);
-  while (t.state !== "confirmed") {
-    const who = marketingTalkWaits(t)[0] as string;
+  while (t.state !== "confirmed" || marketingTalkDue(t)) {
+    const who = marketingTalkWaits(t)[0] ?? t.to;
     const next = await councilMove(t, who, chair, say);
     if (next === null) break;
     t = next;

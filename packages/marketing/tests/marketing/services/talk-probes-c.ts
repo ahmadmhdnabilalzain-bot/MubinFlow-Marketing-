@@ -96,7 +96,8 @@ export const says = (answers: (boolean | Error)[]) => {
       return { costUsd: 0, text: '{"answer": "Not taken: weaker."}' };
     }
     if (a.prompt.startsWith("Rule on")) {
-      return { costUsd: 0, text: '{"ruling": "The five stand."}' };
+      return { costUsd: 0, text: '{"ruling": "The five stand.",'
+      + ' "stands": true}' };
     }
     return chair(a);
   };

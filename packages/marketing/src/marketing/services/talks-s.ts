@@ -3,7 +3,8 @@
 // is the engine's (talks.ts); here the talk is written with the store.
 import { marketingDayPeriodKey } from "@payroll/contract";
 import {
-  marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkActed, marketingTalkAgain,
+  marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRule, type MarketingTalk,
   type MarketingTalkStart,
 } from "@payroll/engine/marketing";
@@ -51,14 +52,21 @@ export type MarketingBuildMove =
   "asked" | "made" | "passed" | "ruled" | "confirmed";
 
 const next = (t: MarketingTalk, i: MarketingBuildCheck,
-  move: MarketingBuildMove, words: string, by: string) => {
+  move: MarketingBuildMove, words: string, by: string,
+  stands?: boolean) => {
+  // a change handed in after "does not stand" is the maker's act
+  if (move === "made" && marketingTalkDue(t)) {
+    return marketingTalkActed(t, { words }, i.now);
+  }
   if (move === "made") {
     return marketingTalkAnswer(t, i.maker, words, i.now);
   }
   if (move === "asked") {
     return marketingTalkAgain(t, i.reviewer, words, i.now);
   }
-  if (move === "ruled") return marketingTalkRule(t, by, words, i.now);
+  if (move === "ruled") {
+    return marketingTalkRule(t, by, words, i.now, stands);
+  }
   return marketingTalkConfirm(t, move === "passed" ? i.reviewer : by,
     words, i.now);
 };
@@ -81,7 +89,11 @@ const inJob = (tx: Tx, job: string): Tx => ({ ...tx,
  * up gets its tasks: the ruler's, then each side's. */
 export async function marketingBuildTalk(store: MarketingStore,
   i: MarketingBuildCheck, move: MarketingBuildMove, said: string,
-  by = i.reviewer) {
+  by = i.reviewer, stands?: boolean) {
+  if (move === "ruled" && typeof stands !== "boolean") {
+    return marketingRefuse("invalid-input",
+      "a ruling says whether the work stands: true or false");
+  }
   const id = marketingBuildTalkId(i.client, i.job, i.round);
   const words = marketingToldCut(said, move === "asked" ? 400 : 600);
   const period = await marketingTalkPeriod(store, i.client, i.now);
@@ -95,15 +107,18 @@ export async function marketingBuildTalk(store: MarketingStore,
         to: i.maker, question: words, jobNumber: i.job }, i.now));
       return made.ok ? marketingOk({}) : made;
     }
-    const m = next(got.record, i, move, words, by);
+    const m = next(got.record, i, move, words, by, stands);
     if (!m.ok) return marketingOk({});
     if (m.talk.ruler === undefined) {
       const w = await tx.replace(i.client, "consult", m.talk, got.version);
       return w.ok ? marketingOk({}) : marketingRefuse("store-failed",
         w.message);
     }
-    const bad = await marketingTalkFollow(inJob(tx, i.job), m.talk, got.version,
-      { now: i.now, period });
+    // the seat that moved has nothing left on its own task
+    const moved = move === "confirmed" && by === got.record.asker
+      ? got.record.askerTask : got.record.consultTask;
+    const bad = await marketingTalkFollow(inJob(tx, i.job), m.talk,
+      got.version, { now: i.now, period, moved });
     return bad ?? marketingOk({});
   });
 }
