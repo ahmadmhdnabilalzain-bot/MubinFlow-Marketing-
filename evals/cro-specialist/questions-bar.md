@@ -6,8 +6,8 @@ frameworks/accessibility-for-conversion.md.
 
 ### Q6: what target size does the pack use on a phone, and for the main action?
 44 by 44 px for anything tapped, 48 for the main action; only a link inside
-a running sentence is exempt. File: frameworks/accessibility-for-
-conversion.md.
+a running sentence is exempt. File:
+frameworks/accessibility-for-conversion.md.
 
 ### Q7: what can a machine accessibility score not tell you?
 Whether the page is accessible; it finds only part of the problems.
