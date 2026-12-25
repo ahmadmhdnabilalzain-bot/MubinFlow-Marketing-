@@ -13,7 +13,7 @@ import { disconnectPlatform } from "../../actions";
 import { Button } from "../../../../components/ui/button";
 import { appLine } from "../../../../lib/app-lines";
 import { pageTitle } from "../../../../lib/page-title";
-import { ADS_PLATFORMS } from "@payroll/contract";
+import { ADS_PLATFORMS, ADS_REPLY_DOORS } from "@payroll/contract";
 import { loadServer } from "../../../../server/load";
 
 const ADS_DOOR = "../../../../packages/host-prod/src/ads-accounts.ts";
@@ -37,9 +37,10 @@ async function adsButton(platform: string, order: string | undefined,
   } catch { return null; }
 }
 
-/** The page of one ticked ads platform: the rights asked (ads, comments
- * and messages), then one button to the platform's own sign-in. No
- * password is asked here. A platform not ticked has no button. */
+/** The page of one ticked ads platform: the rights asked (ads, and
+ * comments and messages where we can answer there), then one button to
+ * the platform's own sign-in. No password is asked here. A platform not
+ * ticked has no button. */
 async function adsPage(id: string, order: string | undefined) {
   const seat = await requireClientPerson();
   // Google Ads signs in here, not at the other service, when it is on
@@ -49,6 +50,7 @@ async function adsPage(id: string, order: string | undefined) {
   const t = await getTranslations("me.connect");
   const url = await adsButton(id, order, seat.client);
   if (!url) return notFound();
+  const door = ADS_REPLY_DOORS[id as keyof typeof ADS_REPLY_DOORS];
   return <div className="rise mx-auto max-w-md">
     <h1 className="text-3xl font-semibold tracking-tight">
       {t("title", { p: id })}</h1>
@@ -56,8 +58,9 @@ async function adsPage(id: string, order: string | undefined) {
       {t("adsConsent", { p: id })}</p>
     <p className="mt-2 text-sm">{t("adsWhat")}</p>
     <ul className="mt-1 list-disc ps-5 text-sm text-ink-2">
-      <li>{t("adsRightAds")}</li><li>{t("adsRightReads")}</li>
-      <li>{t("adsRightMessages")}</li></ul>
+      <li>{t("adsRightAds")}</li>
+      {door.comment && <li>{t("adsRightReads")}</li>}
+      {door.message && <li>{t("adsRightMessages")}</li>}</ul>
     <p className="mt-2 text-sm">{t("adsEnd")}</p></Card>
     <a href={url} data-testid="agree-ads" className={
       "mt-4 flex min-h-12 items-center justify-center rounded-xl "

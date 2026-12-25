@@ -103,6 +103,9 @@ export const SOURCES: Record<string, Source> = {
   "pin-specs": row("Review Pin specs",
     "https://help.pinterest.com/en/article/review-pin-specs",
     "platform", "2026-12-10"),
+  "reddit-ad-types": row("Ad types and creative specs, Reddit for "
+    + "Business", "https://www.business.reddit.com/advertise/ad-types",
+    "platform", "2026-12-25"),
   "ebu-r128": row("EBU R 128 loudness recommendation (not a platform)",
     "https://tech.ebu.ch/docs/r/r128.pdf", "third-party"),
 };

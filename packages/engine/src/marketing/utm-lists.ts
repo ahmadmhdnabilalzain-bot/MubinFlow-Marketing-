@@ -39,6 +39,7 @@ export const MARKETING_UTM_ROUTES: Record<string, {
   yt: { source: "youtube", paid: "paid-video", organic: "social" },
   snap: { source: "snapchat", paid: "paid-social", organic: "social" },
   x: { source: "x", paid: "paid-social", organic: "social" },
+  rd: { source: "reddit", paid: "paid-social", organic: "social" },
   goog: { source: "google", paid: "cpc", organic: null },
   wa: { source: "whatsapp", paid: "whatsapp", organic: "whatsapp" },
   email: { source: null, paid: "email", organic: "email" },

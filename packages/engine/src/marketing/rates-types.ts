@@ -30,7 +30,7 @@ export const MARKETING_RATE_BASES = [
 /** The platforms a rate may be for. */
 export const MARKETING_RATE_PLATFORMS = [
   "meta", "google-search", "google-display", "youtube", "tiktok",
-  "snapchat", "linkedin", "x", "creators",
+  "snapchat", "linkedin", "x", "reddit", "creators",
 ] as const;
 /** What the rate is paid per. */
 export const MARKETING_RATE_METRICS = ["cpm", "cpc", "cpl", "cpv"] as const;

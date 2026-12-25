@@ -10,6 +10,19 @@ import { MARKETING_URL_CHARS } from "./marketing-bounds";
 /** The platforms a client may tick (Google includes YouTube). */
 export const ADS_PLATFORMS = ["meta", "tiktok", "google", "snapchat",
   "linkedin", "x", "reddit"] as const;
+/** Which reply doors each platform really has: a platform with no door
+ * is promised none, on the client's page or by the agent. Meta's
+ * messages close after 24 hours. */
+export const ADS_REPLY_DOORS: Record<(typeof ADS_PLATFORMS)[number],
+  { comment: boolean; message: boolean; windowHours?: number }> = {
+  meta: { comment: true, message: true, windowHours: 24 },
+  tiktok: { comment: true, message: false },
+  google: { comment: true, message: false },
+  linkedin: { comment: true, message: false },
+  x: { comment: true, message: false },
+  snapchat: { comment: false, message: false },
+  reddit: { comment: false, message: false },
+};
 export const ADS_GOALS = ["enquiries", "sales", "visits", "followers",
   "bookings", "installs", "awareness"] as const;
 /** The seven emirates of the UAE, and nothing outside them. */

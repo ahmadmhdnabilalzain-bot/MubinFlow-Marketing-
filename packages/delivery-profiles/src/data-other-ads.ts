@@ -1,4 +1,4 @@
-// TikTok, Google, LinkedIn, Snapchat and X ads.
+// TikTok, Google, LinkedIn, Snapchat, X and Reddit ads.
 import { F, paid, ratio } from "./build";
 import { LOUD, LOUD_FACT, NO_AUDIO, NO_BITRATE } from "./common";
 import { np, own, pub } from "./facts";
@@ -82,4 +82,17 @@ export const GOOGLE_ADS: DeliveryProfile[] = [
     notes: ["Pixels, codec and sound follow the YouTube profiles; "
       + "the ad formats page lists lengths only."],
     facts: { lengthSeconds: pub("g-yt-ads"), formats: np("not named") } }),
+];
+
+/** Pictures only: a Reddit film needs a thumbnail, which we do not
+ * hold. */
+export const REDDIT_ADS: DeliveryProfile[] = [
+  paid({ id: "reddit-ads.image", platform: "reddit-ads",
+    placement: "image-ad", use: "ad", kind: "image",
+    formats: ["jpg", "png"], pixels: { deliver: { w: 1200, h: 628 } },
+    fileBytes: { max: 20_000_000 },
+    notes: ["1:1 or 16:9, from 1200 x 628 up. The page says 20 MB and "
+      + "does not say which megabyte: the smaller is held."],
+    facts: { ...F("reddit-ad-types", "formats", "fileBytes"),
+      "pixels.deliver": pub("reddit-ad-types") } }),
 ];

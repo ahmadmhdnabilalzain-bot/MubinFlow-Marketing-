@@ -6,7 +6,7 @@
 // sees the preview. A paid order never receives canned text: with no
 // door, no signed brief, or no usable answer the maker throws, and the
 // machine holds the order under that reason and tries again.
-import { CAP, ONE_EACH } from "./ads-zernio-words";
+import { ALWAYS_CAPPED, CAP, ONE_EACH } from "./ads-zernio-words";
 import {
   marketingAdLanguages, marketingPositioningBlock, type MarketingAdsForm,
   type MarketingLang,
@@ -60,11 +60,12 @@ const SYSTEM = "You write one paid social ad for each platform, for a "
   + "asked, under the same rules.";
 
 /** With two languages: TikTok and Snapchat run one ad each, the rest
- * one text of both. Snapchat's line is short in any language. */
+ * one text of both. A short line is judged in one language too. */
 function tooLong(platform: string, en: string, ar: string) {
-  if (!(en && ar) && platform !== "snapchat") return false;
+  if (!(en && ar) && !ALWAYS_CAPPED.includes(platform)) return false;
   const cap = CAP[platform] ?? Infinity;
-  const texts = ONE_EACH.includes(platform) ? [en, ar] : [`${en}\n${ar}`];
+  const texts = ONE_EACH.includes(platform) || !(en && ar) ? [en, ar]
+    : [`${en}\n${ar}`];
   return texts.some((t) => [...t].length > cap);
 }
 
@@ -93,7 +94,8 @@ export function creativesFrom(text: string, plan: AdsPlan,
     descriptions: list(a!.descriptions) } : undefined;
     const bad = adWordsWhy({ en, ar, ...(search ? { search } : {}) },
       never, chosen) ?? (tooLong(p.platform, en, ar)
-      ? "too long for this platform" : null);
+      ? `too long for ${en && ar ? "the two languages of " : ""}this `
+        + "platform" : null);
     if (bad) return { ok: false, why: `the creative maker's `
       + `${p.platform} ad did not pass: ${bad}` };
     out.push({ id: `cr-${p.platform}`, platform: p.platform,

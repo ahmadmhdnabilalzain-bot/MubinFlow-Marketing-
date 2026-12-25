@@ -34,9 +34,9 @@ comments and messages answered fast, sensitive ones handed to the
 client; a report setting his figures from before we started beside
 the figures now (4gl).
 
-**Where we stand.** Our code posts to and reads from all seven
-platforms, but only Meta has an ad writer (starts paused, never
-raises a limit); the others need campaign writers. No real account is
+**Where we stand.** All seven platforms have a campaign writer (starts
+paused, never raises a limit). Snapchat and LinkedIn still need the
+client's profile and page ids joined to theirs. No real account is
 connected: the holds stay (4ic, 4uo), and I made no account or app.
 Going live needs platform approvals: days to weeks.
 
