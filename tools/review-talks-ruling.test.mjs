@@ -93,7 +93,7 @@ test('a no on the changed take holds the ruling for good', async (t) => {
     if (task.includes('"stands"')) return ruled('Show the shop.', false);
     if (!task.includes('"settled"')) return had('I have it.');
     looks += 1;
-    return JSON.stringify({ settled: looks > 1, words: 'Looked.' });
+    return JSON.stringify({ settled: false, words: 'Looked.' });
   };
   const run = () => mediaTalk({ a, returned: true, say,
     text: 'Judged.\nVerdict: returned' });
@@ -101,12 +101,12 @@ test('a no on the changed take holds the ruling for good', async (t) => {
   for (let i = 0; i < 6 && !got?.line.includes(' stopped'); i += 1) {
     got = await run();
   }
-  for (const take of ['take two', 'take three']) {
+  for (const take of ['take two', 'take two', 'take three', 'take four']) {
     fs.writeFileSync(media, take);
     got = await run();
   }
   assert.ok(!got.talk.acted);
-  assert.equal(looks, 1, 'nothing more is bought after a no');
+  assert.equal(looks, 2, 'two new takes are read in all, then held');
   assert.match(reviewTalkFault(got.line), /stops the work/);
 });
 

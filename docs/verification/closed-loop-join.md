@@ -35,3 +35,16 @@ As Q reported them; the join ran only the files it names elsewhere.
   visual-flow-records.mjs, where the make split put it.
 - talk-act-null: rows for judge-talk, made-talk, make-talk and site-used
   dropped; no `act: null` is left in them.
+
+## The interaction trial and the media review count their tries (A)
+
+Neither counted a try after a ruling, so a faulted piece was never held;
+the trial also read one refused page twice in a run. Code first; then:
+
+- interaction-trial, "a new page the director still faults": no look after
+  one no; now one more new page is read, then held (LEDGER 5dp: two makes
+  in all), and a refused page is never read again.
+- interaction-trial, "says no on a later page": the held row after one
+  no; now after two.
+- review-talks-ruling, "a no on the changed take": one read; now two, then
+  held, never acted.
