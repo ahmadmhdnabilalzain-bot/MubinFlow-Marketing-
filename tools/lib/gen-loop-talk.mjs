@@ -17,7 +17,8 @@ export const TALK_FORM = {
 };
 TALK_FORM.ack = TALK_FORM.have;
 
-function verdict(text) {
+/** A seat's own yes or no, or nothing. */
+export function verdict(text) {
   const j = jsonOf(text, 'the confirmation');
   if (typeof j.settled !== 'boolean' || typeof j.words !== 'string'
     || !j.words.trim()) {

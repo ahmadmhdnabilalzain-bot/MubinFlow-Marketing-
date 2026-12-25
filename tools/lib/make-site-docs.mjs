@@ -15,6 +15,7 @@ import { websiteBrief } from './site-brief-doc.mjs';
 import { measurementPlan } from './site-plan-doc.mjs';
 import { arabicSheet } from './site-sheet-doc.mjs';
 import { websiteCopy } from './site-copy-doc.mjs';
+import { copyReviewProblems } from './copy-review-talk.mjs';
 import { returnedCopy } from './site-copy-return.mjs';
 import { guardFaults } from './site-guard.mjs';
 import { clientWords } from './site-client-words.mjs';
@@ -51,6 +52,9 @@ function waits(order, fileName, deps, artifact, why) {
 /** The document, built and submitted when the store has none, or built
  * again as the next version when its review returned it. */
 async function ensureBuilt(w, order, artifact, base, deps) {
+  const talking = artifact === 'website-copy'
+    ? copyReviewProblems(deps.file) : [];
+  if (talking.length > 0) return { bad: talking };
   const had = await docOf(w, artifact);
   // returned by a review, by the client or by us: code builds it again
   const e = had?.record.envelope;

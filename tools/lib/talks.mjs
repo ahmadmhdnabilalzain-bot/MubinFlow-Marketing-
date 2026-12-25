@@ -9,6 +9,8 @@
 //   again(words, talk)  the answerer answers what is still open
 //   rule(talk)          the manager above both, after three rounds
 //   have(who, talk)     each side, shown the ruling, confirms having it
+// An answer that is a later act (the next build) is left out: the talk
+// opens unanswered, and `again` gives null until the act is done.
 import { tsImport } from 'tsx/esm/api';
 
 let loaded;
@@ -34,7 +36,8 @@ async function opened(r, talks, spec, at) {
   talks.push(r.marketingTalkOpen({ id: spec.id, client: spec.client ?? 'us',
     channel: spec.channel, opener: spec.opener, to: spec.answerer,
     question: words(spec.about, 'about'),
-    answered: words(spec.answer, 'answer') }, at()));
+    ...(spec.answer === undefined ? {}
+      : { answered: words(spec.answer, 'answer') }) }, at()));
   return talks.length - 1;
 }
 
@@ -51,9 +54,9 @@ async function move(r, t, spec, at) {
       who), at());
   }
   if (t.state === 'open') {
-    const open = t.turns.at(-1).text;
-    return r.marketingTalkAnswer(t, t.to, words(await spec.again(open, t),
-      t.to), at());
+    const said = await spec.again(t.turns.at(-1).text, t);
+    return said === null ? null
+      : r.marketingTalkAnswer(t, t.to, words(said, t.to), at());
   }
   const v = await spec.read(t, t.answer);
   if (typeof v?.settled !== 'boolean') {
@@ -70,8 +73,10 @@ export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
   const r = await rules();
   const i = await opened(r, talks, spec, at);
+  spec.save?.();
   while (talks[i].state !== 'confirmed') {
     const m = await move(r, talks[i], spec, at);
+    if (m === null) break;
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
     talks[i] = m.talk;
     spec.save?.();

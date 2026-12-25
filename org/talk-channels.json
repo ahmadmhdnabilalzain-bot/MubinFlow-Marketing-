@@ -128,18 +128,18 @@
    "sites": [
     "tools/lib/second-read.mjs"
    ]},
-  {"id": "page-review", "road": "tools", "gate": "tools", "built": false,
+  {"id": "page-review", "road": "tools", "gate": "tools", "built": true,
    "opener": "the page reviewer", "answerer": "the maker of the site",
    "confirm": "the reviewer re-reads each faulted page",
    "sites": [
-    "tools/lib/page-review.mjs"
+    "tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs"
    ]},
-  {"id": "copy-review", "road": "tools", "gate": "tools", "built": false,
+  {"id": "copy-review", "road": "tools", "gate": "tools", "built": true,
    "opener": "the creative director", "answerer": "the copywriter",
    "confirm": "the director re-reads each page sent back",
    "sites": [
     "tools/lib/copy-review.mjs", "tools/lib/copy-review-command.mjs",
-    "tools/lib/ask-again.mjs"
+    "tools/lib/ask-again.mjs", "tools/lib/copy-review-talk.mjs"
    ]},
   {"id": "site-return", "road": "tools", "gate": "tools", "built": false,
    "opener": "the reviewer of returned copy", "answerer": "the writer",
