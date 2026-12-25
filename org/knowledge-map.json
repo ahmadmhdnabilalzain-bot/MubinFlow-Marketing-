@@ -3277,10 +3277,6 @@
    "why": "the row each agent step's result goes on by: the door reads it"
   },
   {
-   "match": "org/talk-unnamed.json",
-   "why": "callers yet to name their talk channel: a test reads it"
-  },
-  {
    "match": "org/deliverable-rubrics.json",
    "why": "source of the reviewers' rubric page, which the pool carries"
   },
