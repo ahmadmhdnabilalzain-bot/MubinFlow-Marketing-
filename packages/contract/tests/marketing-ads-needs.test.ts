@@ -39,7 +39,7 @@ describe("what a platform needs before a client pays", () => {
       ["linkedin-page", "my page"], ["linkedin-admin", "no"],
       ["reddit-pixel", "no"], ["reddit-profile", "maybe"],
     ["meta-page", "no"], ["tiktok-identity", "no"],
-    ["x-payment", "no"]] as const) {
+      ["x-payment", "no"]] as const) {
       const p = ADS_NEEDS.find((n) => n.field === field)!.platform;
       expect(why(form([p], { accounts: { ...OK, [field]: bad } })), field)
         .toContain("accounts");

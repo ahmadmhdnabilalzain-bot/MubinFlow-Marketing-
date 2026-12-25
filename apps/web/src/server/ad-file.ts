@@ -1,0 +1,34 @@
+// A file the client added for their paid ads: refused when no ad takes
+// its type, else recorded in their intake and judged for each platform
+// they ticked.
+import { ADS_MEDIA_TYPES, adsFileUnfit, type AdsFile }
+  from "@payroll/contract";
+import { marketingIntakeAdMedia } from "@payroll/marketing/marketing";
+import type { HostKit } from "./kit";
+import { loadServer } from "./load";
+
+type Kept = { ok: true; unfit: string[] } | { ok: false; why: string };
+
+const SHAPE = "../../../../packages/host-prod/src/ads-shape.ts";
+
+const NOT_TAKEN = "An ad takes a JPEG or PNG picture, or an MP4 or MOV "
+  + "film. Choose another file.";
+
+export async function keepAdFile(k: HostKit, client: string, ref: string,
+  platforms: readonly string[]): Promise<Kept> {
+  const type = ref.split(".").pop()!.toLowerCase();
+  const { adsFileOf } = await loadServer(SHAPE) as {
+    adsFileOf(files: HostKit["ports"]["files"], client: string,
+      ref: string): Promise<AdsFile | undefined> };
+  const file = ADS_MEDIA_TYPES.includes(type)
+    ? await adsFileOf(k.ports.files, client, ref) : undefined;
+  if (!file) {
+    await k.ports.files.remove(client, ref);
+    return { ok: false, why: NOT_TAKEN };
+  }
+  const kept = await marketingIntakeAdMedia(k.ports, client, ref);
+  if (!kept.ok) return { ok: false, why: "The file could not be recorded. "
+    + "Add it again." };
+  return { ok: true, unfit: platforms.map((p) => adsFileUnfit(p, file))
+    .filter((x): x is string => !!x) };
+}

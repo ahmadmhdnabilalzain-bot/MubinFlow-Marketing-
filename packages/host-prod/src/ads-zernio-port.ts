@@ -36,9 +36,6 @@ export type ZernioPortDeps = { key: string; http: Http;
   /** Now, in milliseconds. */
   ms?(): number;
   form(order: string): Promise<MarketingAdsForm | undefined>;
-  /** The measured shape of a stored file. */
-  shape?(client: string, file: string):
-  Promise<{ width: number; height: number; bytes: number } | undefined>;
   /** The publisher the order holds for a platform, if any: Snapchat's
    * Public Profile id, or the LinkedIn Company Page's id. */
   identity?(client: string, order: string, platform: AdsPlatform):

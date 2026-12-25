@@ -1,25 +1,32 @@
-// The shape of a client's stored file, measured before an ad is made of
-// it (Snapchat takes only a tall one). Undefined when it cannot be read.
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+// The client's own files for their ads, measured. A file's name is made
+// from its contents, so one measure of a name holds for good.
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import type { AdsFile } from "@payroll/contract";
 import { measureFile } from "@payroll/marketing-delivery-profiles";
 import type { ProdHost } from "./build";
 
-export type Shape = { width: number; height: number; bytes: number };
+type Files = Pick<ProdHost["ports"]["files"], "readToFile">;
+const known = new Map<string, AdsFile>();
 
-export const fileShape = (h: ProdHost) => async (client: string,
-  ref: string): Promise<Shape | undefined> => {
-  const got = await h.ports.files.read(client, ref);
-  if (!got.ok) return undefined;
-  const dir = await mkdtemp(path.join(tmpdir(), "ad-shape-"));
+/** A stored file's type, size and shape; undefined when unreadable. */
+export async function adsFileOf(files: Files, client: string,
+  ref: string): Promise<AdsFile | undefined> {
+  const had = known.get(ref);
+  if (had) return had;
+  const type = path.extname(ref).slice(1).toLowerCase();
+  const dir = await mkdtemp(path.join(tmpdir(), "ad-file-"));
   try {
-    const file = path.join(dir, `file${path.extname(ref)}`);
-    await writeFile(file, got.bytes);
+    const file = path.join(dir, `file.${type}`);
+    if (!(await files.readToFile(client, ref, file)).ok) return undefined;
     const m = await measureFile(file);
-    return m.width && m.height ? { width: m.width, height: m.height,
-      bytes: m.bytes } : undefined;
+    if (!m.width || !m.height) return undefined;
+    const got = { type, width: m.width, height: m.height, bytes: m.bytes,
+      ...(m.durationS ? { seconds: m.durationS } : {}) };
+    known.set(ref, got);
+    return got;
   } catch { return undefined; } finally {
     await rm(dir, { recursive: true, force: true });
   }
-};
+}

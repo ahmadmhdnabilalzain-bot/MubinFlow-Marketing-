@@ -3,7 +3,7 @@
 // and show only when it is ticked, and nothing asks for a pixel or app.
 import { prerender } from "react-dom/static";
 import { describe, expect, it, vi } from "vitest";
-import { ADS_MINIMUMS, ADS_NEEDS } from "@payroll/contract";
+import { ADS_MEDIA, ADS_MINIMUMS, ADS_NEEDS } from "@payroll/contract";
 
 const now = vi.hoisted(() => ({ lang: "en", ready: [] as string[] }));
 vi.mock("next-intl/server", () => ({
@@ -50,9 +50,19 @@ describe("the ads form page", () => {
     const html = await page(["google"]);
     expect(html).toContain("search ad that sends people to your page");
   });
-  it("says what Snapchat's own picture must be", async () => {
-    expect(await page(["snapchat"])).toContain("upright (9:16)");
-    expect(await page(["meta"])).not.toContain("upright (9:16)");
+  it("says the pictures and films are the client's, and takes them",
+    async () => {
+      const html = await page(["meta", "snapchat"]);
+      expect(html).toContain("The pictures or films are yours");
+      expect(html.indexOf('data-testid="ad-files"'))
+        .toBeLessThan(html.indexOf('name="platform"'));
+      expect(html).toContain('accept="image/jpeg,image/png,video/mp4');
+    });
+  it("says what each platform's file must be, beside it", async () => {
+    const html = await page(["snapchat", "tiktok"]);
+    expect(html).toContain(ADS_MEDIA["snapchat"]!.needs);
+    expect(html).toContain(ADS_MEDIA["tiktok"]!.needs);
+    expect(html).not.toContain(ADS_MEDIA["linkedin"]!.needs);
   });
   it("names every daily minimum of the table", async () => {
     const html = await page(["snapchat", "linkedin", "tiktok"]);

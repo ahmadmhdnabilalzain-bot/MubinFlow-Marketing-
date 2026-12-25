@@ -86,10 +86,6 @@
    "needs.reddit-profile.help": [
     "In Reddit Ads Manager, add a profile."
    ],
-   "snapFile": [
-    "If you give us your own picture or film for Snapchat, it must ",
-    "be upright (9:16); a picture at most 5 MB."
-   ],
    "needs.meta-page.ask": [
     "Do you have a Facebook Page for your business that you manage?"
    ],
@@ -111,6 +107,38 @@
    ],
    "needs.x-payment.help": [
     "In X Ads, add a payment method."
+   ],
+   "filesTop": [
+    "We write the ads. The pictures or films are yours: add them ",
+    "here."
+   ],
+   "filesAdd": [
+    "Add a picture or film"
+   ],
+   "filesSending": [
+    "Sending {name}: {pct}%"
+   ],
+   "filesDone": [
+    "{name} is added."
+   ],
+   "fileFor.meta": [
+    "Your file for Meta: a picture (JPEG or PNG, at most 30 MB) or ",
+    "a film."
+   ],
+   "fileFor.tiktok": [
+    "Your file for TikTok: an upright 9:16 film of 5 to 60 ",
+    "seconds, 720p or better, at most 500 MB."
+   ],
+   "fileFor.snapchat": [
+    "Your file for Snapchat: an upright 9:16 picture (at most 5 ",
+    "MB) or film (at most 1 GB)."
+   ],
+   "fileFor.linkedin": [
+    "Your file for LinkedIn: a picture (JPEG or PNG, at most 5 MB) ",
+    "or an MP4 film of 3 seconds to 30 minutes, at most 500 MB."
+   ],
+   "fileFor.reddit": [
+    "Your file for Reddit: a picture (JPEG or PNG)."
    ]
   },
   "app-logo": {
@@ -2070,7 +2098,7 @@
    ],
    "media": [
     "{name}: We need your own picture or film for this ad and do ",
-    "not have a usable one. Please send it in the app."
+    "not have a usable one. Please add it on your ads form."
    ],
    "site": [
     "{name}: We need your website address before we can make your ",
