@@ -139,12 +139,13 @@ describe("the seat whose matter it is confirms the decision", () => {
 
 describe("the team talk holds the seats' own words and no others", () => {
   const RAISER = "operations-manager";
+  const OPENING = "launch-stuck: failed";
   const turns = async (store: DecideDeps["store"]) => {
     const got = await store.list("cafe", "consult", () => true);
     if (!got.ok) throw new Error(got.message);
     const t = got.records[0]!.record;
     return { state: t.state,
-      all: t.turns!.map((x) => [x.by, x.kind, x.text]).slice(1) };
+      all: t.turns!.map((x) => [x.by, x.kind, x.text]) };
   };
   it("files the seat's words as its answer, and what was done as an event",
     async () => {
@@ -153,6 +154,8 @@ describe("the team talk holds the seats' own words and no others", () => {
       "launch-stuck", RAISER);
       await decideMatters(r.d);
       expect((await turns(r.store)).all).toEqual([
+        ["account-manager", "event",
+          OPENING],
         ["account-manager", "answer", "the record shows it"],
         ["account-manager", "event", "the launch is tried again"],
         [RAISER, "confirm", "good"]]);
@@ -176,6 +179,8 @@ describe("the team talk holds the seats' own words and no others", () => {
         } }, store: { get: async () => ({ ok: false }) } } } as never };
       await decideMatters(d);
       expect(await turns(r.store)).toEqual({ state: "open", all: [
+        ["managing-director", "event",
+          OPENING],
         ["managing-director", "event", "neither seat settled it"]] });
       expect((await r.item()).takenBy).toBeNull();
       expect(told).toHaveLength(1);

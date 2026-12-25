@@ -116,6 +116,8 @@ export async function main() {
     ports: { logoOrders: logoOrderPorts(st.events, m, iso) },
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
+        // no agent talks on this run, so nothing holds its delivery
+        list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } };

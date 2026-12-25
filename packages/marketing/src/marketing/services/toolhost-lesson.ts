@@ -119,15 +119,16 @@ async function toldProposers(env: MarketingToolEnv, l: MarketingLesson,
   i: MarketingLessonDecideInput, status: string, now: string):
   Promise<MarketingToolAnswer | null> {
   const { run, ports } = env;
-  const rule = i.rule === undefined ? "" : ` The rule now: ${i.rule}`;
   for (const who of new Set([l.proposedBy, ...(l.askedBy ?? [])])) {
     if (who === run.agent) continue;
     const r = await marketingTalkTell(ports.store, {
       id: marketingKeyedId("talk-lesson", run.client, l.id, status, who),
       client: run.client, channel: "lesson", opener: who, to: run.agent,
       jobNumber: run.task.jobNumber,
-      question: `I proposed lesson ${l.id}: ${l.rule}`,
-      answered: `It is ${status}: ${i.reason}.${rule}` },
+      // the decision is an event; the answer is the decider's own reason
+      question: `Lesson ${l.id}, proposed by ${who}, is ${status}: ${
+        i.rule ?? l.rule}`,
+      event: "answerer", answered: i.reason },
     { now, period: run.task.period });
     if (!r.ok) return marketingToolNo("store-failed", r.message);
   }
