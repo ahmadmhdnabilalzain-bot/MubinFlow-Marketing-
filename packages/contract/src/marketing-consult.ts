@@ -119,6 +119,10 @@ export const MarketingConsult = z.strictObject({
   state: z.enum(["open", "answered", "confirmed"]),
   channel: z.enum(MARKETING_TALK_CHANNELS),
   turns: z.array(Turn),
+  /** A task of the talk was cancelled: who, when, and how many turns had
+   * been said. The seat's own reason, if it gave one, is the next turn. */
+  cancelled: z.strictObject({ by: MarketingAgentId, at: Timestamp,
+    after: z.number().int().min(1) }).optional(),
   /** The job of the task that opened it; a talk with neither this nor
    * `order` holds every order of the client. */
   jobNumber: text(1, 70).optional(),
@@ -140,7 +144,7 @@ export const MarketingConsult = z.strictObject({
   const done = c.state !== "open";
   const has = c.answer !== undefined && c.answeredAt !== undefined;
   // a talk reopened by the opener keeps the answer it did not take
-  if (done && !has) {
+  if (done && !has && c.cancelled === undefined) {
     ctx.addIssue({ code: "custom", path: ["answer"],
       message: "an answered talk holds its answer and its time" });
   }
