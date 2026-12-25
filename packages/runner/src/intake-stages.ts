@@ -31,7 +31,9 @@ export function stagedReplyProps(
       + "web address, or exactly the word none.", items: {
       type: "object", required: ["field", "value"], properties: {
         field: { enum: [...marketingIntakeKnown(service)] },
-        value: str } } },
+        value: str, from: { type: "array", items: { type: "integer" },
+          description: "`n` of each client message with this answer" }
+      } } },
     benchmarks: { type: "array", description: "All the references the "
       + "client has named so far, with what it likes about each "
       + "(replaces the last list). A web address only if the client "
@@ -39,11 +41,9 @@ export function stagedReplyProps(
       + "`platform` and stays a handle: never make a handle into a web "
       + "address and never write an address the client did not type.",
     items: { type: "object", required: ["like"], properties: { url: str,
-      handle: str, platform: { enum: [...MARKETING_HANDLE_PLATFORMS] },
+      name: str, handle: str,
+      platform: { enum: [...MARKETING_HANDLE_PLATFORMS] },
       like: str } } },
-    directionPick: { enum: set.guardrails.directions.map((d) => d.id),
-      description: "The style direction the client picked when it "
-      + "named no reference sites." },
     assets: { type: "object", required: ["copy", "photos", "logo"],
       description: "true = the client does NOT have it.", properties: {
         copy: { type: "boolean" }, photos: { type: "boolean" },
@@ -60,8 +60,6 @@ export function stagedSetData(st: MarketingIntakeChatState) {
   const done = (q: { field?: string | undefined; records?: string |
     undefined }) => q.field !== undefined ? st.floor[q.field] !== undefined
 
-    : q.records === "benchmarks" ? st.benchmarks.length > 0
-      || st.directionPicked !== undefined
       : q.records === "assets" ? st.assetsMissing !== undefined
         : st.deliverables !== undefined;
   return { service: set.name.en, stages: set.stages.map((s) => ({
@@ -76,8 +74,6 @@ export function stagedSetData(st: MarketingIntakeChatState) {
       ask: marketingIntakeText(q.en), askInArabic: marketingIntakeText(q.ar),
       ...(q.choices ? { choices: q.choices.map((c) => c.en) } : {}),
       answered: done(q) })) })),
-  directions: set.guardrails.directions.map((d) => ({ id: d.id,
-    en: marketingIntakeText(d.en), ar: marketingIntakeText(d.ar) })),
   deliverablesConfirmed: marketingChatListConfirmed(st) };
 }
 
@@ -138,13 +134,17 @@ export function stagedChatRules(
       + "in writing before you pay anything. There is no price on the order "
       + "to point at, and no figure is ever given or confirmed as our "
       + "price, whoever says it first." : "",
-    "Guardrails. References go in `benchmarks`: a web address the "
-    + "client typed, or an account handle with its platform, each with "
-    + "what the client likes; show a handle to the client as a handle "
-    + "and never turn it into a web address. If the client names none "
-    + "or says it does not know what it wants, show the three "
-    + "`directions` (name and one line each) and have it pick one: "
-    + "record `directionPick`. "
+    "Ask in every chat for examples they like, in this service's "
+    + "own words; it is never a must, and \"none\" or \"you decide\" "
+    + "closes it. A name is enough: record it in `benchmarks`, or find "
+    + "its page, show the address and record it once they say yes; an "
+    + "account handle stays a handle. Record the answer itself in the "
+    + "`references` field. "
+    + "After every client message read it against every open line, not "
+    + "only the one you asked: record each answer it holds, with the "
+    + "message's `n` in `from`, and never ask it again. A partial "
+    + "answer keeps the line open: say what you have and ask for "
+    + "exactly what is missing, as often as needed. "
     + "Record in `assets` which of copy (the written text), photos and "
     + "logo the client lacks (true = lacks): ask about all three and "
     + "never assume one; the build then writes placeholder copy and "
@@ -165,9 +165,7 @@ export function stagedChatRules(
     + "in one short line (for example \"I have your number as ...: "
     + "right?\") and record the field again, with the client's "
     + "correction if it gave one. A line marked `requiredFor` for the "
-    + "client's sector cannot be left out. The client may "
-    + "have no reference sites: offering the three `directions` is a "
-    + "normal first answer, never a gap.",
+    + "client's sector cannot be left out. ",
     "A line with `minWords` is a story: a short answer is not "
     + "it, so ask deeper, one question after another, until a "
     + "stranger could write that page from it. With nothing to read "
@@ -187,7 +185,7 @@ export function stagedChatRules(
     + "the order waits. We build sites in English "
     + "or Arabic: if the client names another language, say so plainly "
     + "before payment, never drop it or add one, and record its answer "
-    + "as said. A choice between directions "
+    + "as said. A choice between options "
     + "or routes is worded in everyday words, never as a number to reply "
     + "with alone.",
     "When the case is not plain: an agency, or a person who is not the "

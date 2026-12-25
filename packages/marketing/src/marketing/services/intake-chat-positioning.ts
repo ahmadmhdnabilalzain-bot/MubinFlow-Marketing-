@@ -66,24 +66,6 @@ export const marketingResearchShown = (st: State) =>
 
 const ASKED = new Set<string>(MARKETING_POSITIONING_FIELDS);
 
-/** The questions this turn answered vaguely and not yet followed up. */
-export function marketingVagueNew(st: State,
-  floor: { field: string; value: string }[] = []): string[] {
-  const done = new Set(st.followedUp ?? []);
-  return [...new Set(floor.filter((f) => ASKED.has(f.field)
-    && !done.has(f.field) && marketingAnswerVague(f.value))
-    .map((f) => f.field))];
-}
-
-/** What the agent is told to do about a vague answer, once. */
-export const marketingVagueNotice = (fields: string[]): string =>
-  `the answer to ${fields.join(", ")} is too general to write from. Ask `
-  + "ONE friendly follow-up in `say`, with two or three suggested answers "
-  + "for this trade taken from `research`, and say the client may simply "
-  + "pick one or say it in their own words. Never refuse, never insist. "
-  + "If they cannot say, you propose it from the research and they "
-  + "confirm it with the brief.";
-
 // names the question a line came from: matches "client:buyer", rejects
 // "client: we are new"
 const ASK_SOURCE = /^client:\s*(\w+)\s*$/;

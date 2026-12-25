@@ -69,7 +69,7 @@ async function logoForm(w: World, client: string, order: string) {
     brief: [{ heading: "The business", text: "A home bakery in Dubai." }],
     deliverables: LIST, benchmarks: [], sector: FOOD,
     assets: { copy: false, photos: false, logo: false },
-    directionPick: "refined-wordmark", needs: NEEDS, ready: true }];
+    needs: NEEDS, ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     agent: async () => turns[Math.min(n++, turns.length - 1)] as never,

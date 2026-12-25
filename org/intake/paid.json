@@ -126,10 +126,9 @@
      "id": "references",
      "source": "ppc-specialist/playbooks/craft-comparison.md",
      "en": [
-      "Share two or three ads or campaigns you love, even",
-      "outside your industry, and tell me in a few words what",
-      "you like about each.",
-      "No sites in mind? Say: show me three directions."
+      "Are there ads or brands you like? A name is enough; say",
+      "what you like in each, or say none. Only if you like: it",
+      "is never a must."
      ]
     },
     {
@@ -555,20 +554,6 @@
   {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
-  "directions": [
-   {
-    "id": "search-led",
-    "en": ["Search-led: catch people already looking, then", "widen."]
-   },
-   {
-    "id": "social-led",
-    "en": ["Social-led: create demand with strong visuals and", "video."]
-   },
-   {
-    "id": "balanced-mix",
-    "en": ["Balanced mix: search and social share the budget."]
-   }
-  ],
   "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

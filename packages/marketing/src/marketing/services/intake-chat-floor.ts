@@ -2,6 +2,9 @@
 // each against its line of the list, closed only with what counts as in
 // hand, and what a changed line touches opened again.
 import {
+  MARKETING_POSITIONING_FIELDS, marketingAnswerVague,
+} from "@payroll/contract";
+import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
 } from "@payroll/contract";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
@@ -23,9 +26,19 @@ export const tooLong = (what: string, max: number) =>
 export const marketingIntakeSpoke = (st: MarketingIntakeChatState) =>
   st.turns.some((t) => t.from === "client");
 
-const closeRefusal = (st: MarketingIntakeChatState, field: string,
-  v: string) => marketingLineRefusal(
-  marketingIntakeLine(st.service, field)!, v);
+const ASKED = new Set<string>(MARKETING_POSITIONING_FIELDS);
+
+/** A story is counted in the client's own words (5dv); a thin answer
+ * stays open, however often it comes. */
+function closeRefusal(st: MarketingIntakeChatState, field: string,
+  v: string, own: string) {
+  const q = marketingIntakeLine(st.service, field)!;
+  if (ASKED.has(field) && marketingAnswerVague(v)) {
+    return `"${field}" is too general: say what you have and ask for `
+      + "exactly what is missing, with two answers from research";
+  }
+  return marketingLineRefusal(q, q.minWords ? own : v);
+}
 
 /** The answers of one turn, checked against their lines. */
 export function marketingFloorOf(st: MarketingIntakeChatState,
@@ -33,20 +46,33 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   const floor = { ...st.floor };
   const problems: string[] = [];
   let site: string | null = null;
-  const said = String(st.turns.map((x) => x.from).lastIndexOf("client"));
+  // the whole of the client's last word: a long message and a file
+  // are kept as several turns
+  const after = st.turns.map((x) => x.from !== "client").lastIndexOf(true);
+  const latest = st.turns.map((_, n) => n).slice(after + 1);
   const siteKept = MARKETING_INTAKE_FIELDS[st.service].site;
   for (const f of t.floor ?? []) {
     const known = marketingIntakeKnown(st.service).includes(f.field);
     const v = marketingWords(f.value);
+    const from = f.from?.length ? f.from : latest;
+    const said = from.join(",");
+    const own = from.map((n) => st.turns[n]).filter((x) => x?.from
+      === "client").map((x) => x!.text).join(" ");
     if (!marketingIntakeSpoke(st)) {
       problems.push("nothing is recorded before the client speaks");
+    } else if (f.from && from.some((n) =>
+      st.turns[n]?.from !== "client")) {
+      problems.push(`"${f.field}": ${said} is not a message of the client`);
     } else if (!known) problems.push(`"${f.field}" is not a field of the `
       + "questions; write it in the brief");
+    // already in hand under its own message: said again, not asked again
+    else if (st.floor[f.field]?.value === v
+      && st.floor[f.field]?.said !== undefined) continue;
     else if (v === "") problems.push(`"${f.field}" has no value`);
     else if (v.length > VALUE_HELD) problems.push(tooLong(f.field,
       VALUE_HELD));
-    else if (closeRefusal(st, f.field, v)) {
-      problems.push(closeRefusal(st, f.field, v)!);
+    else if (closeRefusal(st, f.field, v, own)) {
+      problems.push(closeRefusal(st, f.field, v, own)!);
     } else if (f.field === "site" && siteKept) {
       const a = v.toLowerCase() === "none" ? "none"
         : marketingChatAddress(v);

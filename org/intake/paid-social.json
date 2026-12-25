@@ -81,9 +81,9 @@
      "id": "references",
      "source": "ppc-specialist/playbooks/meta-creative-formats.md",
      "en": [
-      "Share two or three social ads you love, even outside",
-      "your industry, and tell me in a few words what you like", "about each.",
-      "No sites in mind? Say: show me three directions."
+      "Are there ads or brands you like? A name is enough; say",
+      "what you like in each, or say none. Only if you like: it",
+      "is never a must."
      ]
     },
     {
@@ -181,22 +181,6 @@
   {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
-  "directions": [
-   {
-    "id": "offer-led-creative",
-    "en": ["Offer-led creative: the price or deal first, a", "clear button."]
-   },
-   {
-    "id": "story-led-video",
-    "en": ["Story-led video: short, human stories before the", "offer."]
-   },
-   {
-    "id": "clean-product-first",
-    "en": [
-     "Clean product first: the product, plain", "background, few words."
-    ]
-   }
-  ],
   "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

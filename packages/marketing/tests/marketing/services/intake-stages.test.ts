@@ -1,7 +1,7 @@
 // The staged questions and their guardrails (LEDGER 4pj): the code
 // refuses an order while a required answer is empty, the sector is
 // unset, the assets are not recorded, no reference sites or style
-// direction is given, or the deliverable list is not confirmed by the
+// example line is open, or the deliverable list is not confirmed by the
 // client on the list as it now stands. Same pattern for every service.
 import { describe, expect, it } from "vitest";
 import {
@@ -90,33 +90,6 @@ describe("the sector (LEDGER 4ph, 4pi)", () => {
     const { st } = await whole("website");
     expect(st.sector).toBe("food-drink");
     expect(st.floor["sector"]).toBeUndefined();
-  });
-});
-
-describe("no reference sites: three style directions", () => {
-  const set = marketingIntakeSet("website");
-  const ids = set.guardrails.directions.map((d) => d.id);
-  it("blocks while there are neither sites nor a picked direction",
-    async () => {
-      const { st } = await whole("website");
-      expect(st.benchmarks).toHaveLength(1);
-      const none = { ...st, benchmarks: [] };
-      expect(marketingChatProblems(none, true).join()).toMatch(
-        /no reference sites: propose the three style directions/);
-      const picked = { ...none, directionPicked: ids[0]! };
-      expect(marketingChatProblems(picked, true)).toEqual([]);
-    });
-  it("offers the three directions to the agent and takes only one of "
-    + "them", async () => {
-    const rig = await chatRig([ask("Hi"), turn("website", {
-      benchmarks: [], directionPick: "made-up-style", ready: false }),
-    turn("website", { benchmarks: [], directionPick: ids[1]! })]);
-    await rig.chat.start(OPEN("website"));
-    const r = await rig.chat.reply(CLIENT, "I don't know what I want");
-    expect(rig.seen[2]!.notice).toMatch(/directionPick is one of/);
-    expect(r.ok && r.state.directionPicked).toBe(ids[1]);
-    expect(r.ok && r.state.ready).toBe(true);
-    expect(ids).toHaveLength(3);
   });
 });
 

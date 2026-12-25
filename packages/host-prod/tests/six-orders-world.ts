@@ -43,7 +43,7 @@ const logoIntake = async (w: Paying) => {
     client: CLIENT, service: "logo-identity", order: w.order,
     status: "handed-over", sector: "food-drink", scenario: null,
     turns: [], brief: {}, briefVersion: 1, uploads: [], study: null,
-    ready: true, startedAt: at(), directionPicked: "refined-wordmark",
+    ready: true, startedAt: at(),
     floor: { names: { value: "Demo Bakery", at: at() },
       feel: { value: "warm", at: at() },
       usages: { value: "Shop sign, boxes", at: at() } } } as never);

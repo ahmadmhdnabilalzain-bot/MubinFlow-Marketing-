@@ -37,6 +37,7 @@ export function marketingLineRefusal(q: MarketingIntakeQuestion,
   value: string): string | undefined {
   const v = bare(value);
   if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
+  if (q.free === true) return undefined;
   if (LATER.test(v)) {
     return `"${q.field}" stays open: the client will say later, and the `
       + "order waits for it; say what to come back with";
@@ -124,8 +125,6 @@ string[] {
   const d = st.deliverables;
   return [...new Set([...marketingLinesMissing(st),
     ...Object.keys(st.prefilled ?? {}), ...unsaid(st),
-    ...(st.benchmarks.length === 0 && st.directionPicked === undefined
-      ? ["references"] : []),
     ...(st.assetsMissing === undefined ? ["assets"] : []),
     ...(d?.confirmedAt === undefined || d.confirmedSha256 !== d.sha256
       ? ["deliverables"] : [])])];

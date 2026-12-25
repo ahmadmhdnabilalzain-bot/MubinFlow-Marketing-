@@ -68,7 +68,7 @@ export function reviewInput(st: MarketingIntakeChatState):
 MarketingIntakeReviewerInput {
   return { service: st.service,
     scenario: marketingChatScenario(st) ?? "new",
-    benchmarks: st.benchmarks, directionPicked: st.directionPicked,
+    benchmarks: st.benchmarks,
     assetsMissing: st.assetsMissing,
     deliverables: st.deliverables?.list ?? [],
     ...(st.needs ? { needs: st.needs } : {}),

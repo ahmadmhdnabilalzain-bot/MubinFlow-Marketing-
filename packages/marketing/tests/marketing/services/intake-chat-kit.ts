@@ -82,11 +82,15 @@ export async function chatRig(steps: Script[],
   /** The client always names its favourite page, so the references the
    * scripts record are ones the client typed (LEDGER 4pj). */
   const chat = { ...base,
-    reply: (c: string, w: string) => base.reply(c, `${w} ${LIKES}`) };
+    reply: (c: string, w: string) => base.reply(c, `${w} ${LIKES} ${STORY}`) };
   return { r, chat, seen: s.seen, reviews: rv.seen };
 }
 
 export const LIKES = "I like example.com/cakes.";
+/** The client's own story, long enough to be one (LEDGER 5dv). */
+export const STORY = "I began baking for my own family, then neighbours "
+  + "asked for cakes, so I left my job. A customer messages, we agree the "
+  + "design and date, take a deposit, bake, decorate and deliver by van.";
 
 /** The answers of a client with no site: the three first, then the
  * rest of the website set's required questions (LEDGER 4pj). */

@@ -133,10 +133,9 @@
       "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
      ],
      "en": [
-      "Share two or three social accounts you love, even",
-      "outside your industry, and tell me in a few words what",
-      "you like about each.",
-      "No sites in mind? Say: show me three directions."
+      "Are there social accounts you like? A name is enough;",
+      "say what you like in each, or say none. Only if you",
+      "like: it is never a must."
      ]
     },
     {
@@ -484,22 +483,6 @@
   {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
-  "directions": [
-   {
-    "id": "polished-premium-feed",
-    "en": [
-     "Polished premium feed: a calm grid, strong", "photography, few words."
-    ]
-   },
-   {
-    "id": "playful-short-video",
-    "en": ["Playful short-video first: reels, trends and fast", "cuts."]
-   },
-   {
-    "id": "warm-community",
-    "en": ["Warm community: people, behind the scenes and", "replies."]
-   }
-  ],
   "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

@@ -112,7 +112,7 @@ describe("the reviewer over the runner", () => {
       }, seen) });
     const v = await rv({ service: "website", scenario: "new", floor: {},
       brief: { A: "b" }, study: null, uploads: [], benchmarks: [],
-      directionPicked: undefined, assetsMissing: undefined,
+      assetsMissing: undefined,
       deliverables: [] });
     expect(v).toEqual({ enough: false, gaps: ["no photos held"] });
     expect(seen[0]!.first).toMatch(/"brief"/);

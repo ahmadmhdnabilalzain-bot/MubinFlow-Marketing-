@@ -10,7 +10,7 @@ import { t9Rig } from "./t9-kit";
 import {
   BRAND_NONE, BRIEF, CLIENT, GUARD, LIKES, NEW_FLOOR, READBACK, scripted,
   scriptedWith, verdicts, YES,
-} from "./intake-chat-kit";
+  STORY } from "./intake-chat-kit";
 
 const OK: MarketingWatchVerdict = { ok: true, lost: false, reason: "",
   words: "I have read it and this is my finding." };
@@ -138,7 +138,7 @@ describe("the watch on a live conversation", () => {
         return OK;
       }, notify: async () => {} } });
     await chat.start({ client: CLIENT, order: "o1", service: "website" });
-    await chat.reply(CLIENT, `Here is everything. ${LIKES}`);
+    await chat.reply(CLIENT, `Here is everything. ${LIKES} ${STORY}`);
     expect((await state(chat)).ready).toBe(true);
     expect(order).toEqual(["watch asked", "review done"]);
   });
