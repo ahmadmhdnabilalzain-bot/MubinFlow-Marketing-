@@ -101,6 +101,11 @@ export const BANNED = [
     '\\btrade (show|stand)s?\\b', '\\bnewsletters?\\b') },
   { name: 'items off the logo list', re: words('compliment[ -]?slips?',
     'social([ -]and[ -]whatsapp)?[ -]kit', '(cover|header)[ -]banners?') },
+  { name: 'a count of services other than five', re: words(
+    '\\b(two|three|four|six|seven|eight|nine|ten|eleven|twelve|[2-46-9]|' +
+      '[1-9]\\d)[ -]((client|agency|marketing|core|sold|main)[ -])?services\\b',
+    '\\bsix[ -]service\\b', '\\bsixth[ -]service\\b',
+    '(ست|ستة|سبع|سبعة|أربع|أربعة) خدمات', 'خدمة سادسة') },
   // words the billing code and the other services use rightly
   { name: 'items off the logo list, in its packs', only: LOGO_PACKS,
     re: words('\\benvelopes?\\b', '\\binvoices?\\b', 'saddle', '\\bspine\\b',

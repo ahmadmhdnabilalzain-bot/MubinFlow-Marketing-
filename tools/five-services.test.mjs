@@ -77,9 +77,18 @@ test('planted: a removed document, pack or name returns', () => {
   }
   assert.deepEqual(fileHits('skills/logo-designer/a.md',
     'the spread of round one; heads spread black'), []);
-  assert.equal(BANNED.length, 17);
+  assert.equal(BANNED.length, 18);
   assert.ok(!Object.keys(treeLines(ROOT)).some((f) =>
     f.startsWith('spend/')), 'a record of money paid is history');
+});
+
+test('planted: services counted as other than five', () => {
+  for (const text of ['six services', 'a six-service firm', 'sixth service',
+    'seven services', '6 client services', 'ستة خدمات', 'خدمة سادسة']) {
+    assert.equal(fileHits('a.md', text).length, 1, text);
+  }
+  assert.deepEqual(fileHits('a.md', 'the five services, one service, '
+    + '2 service hours, 3 service pages, shared craft'), []);
 });
 
 test('ad measurement and the agency-only job are not hits', () => {
