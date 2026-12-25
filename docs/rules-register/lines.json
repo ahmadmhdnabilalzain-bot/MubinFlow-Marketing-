@@ -31100,9 +31100,9 @@
    ]
   },
   {
-   "id": "org/actions.json:718",
+   "id": "org/actions.json:731",
    "file": "org/actions.json",
-   "line": 718,
+   "line": 731,
    "words": [
     "\"why\": \"a report must say what happened and what next\","
    ],
@@ -31115,9 +31115,9 @@
    ]
   },
   {
-   "id": "org/actions.json:742",
+   "id": "org/actions.json:755",
    "file": "org/actions.json",
-   "line": 742,
+   "line": 755,
    "words": [
     "\"The ownable-idea test (all five must pass)\"]"
    ],
@@ -31130,9 +31130,9 @@
    ]
   },
   {
-   "id": "org/actions.json:868",
+   "id": "org/actions.json:881",
    "file": "org/actions.json",
-   "line": 868,
+   "line": 881,
    "words": [
     "\"What a senior owns, decides and refuses\","
    ],
