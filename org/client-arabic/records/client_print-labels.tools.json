@@ -8,6 +8,11 @@
  ],
  "lines": [
   {
+   "id": "client.print-labels.profile",
+   "ar": "ملف الشركة",
+   "en": "Company profile"
+  },
+  {
    "id": "client.print-labels.about",
    "ar": "من نحن",
    "en": "About us"

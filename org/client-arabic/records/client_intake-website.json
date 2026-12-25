@@ -140,6 +140,18 @@
    ]
   },
   {
+   "id": "client.intake-website.q.tools",
+   "ar": [
+    "بأي أدوات يجب أن يرتبط الموقع: WhatsApp، الحجز، ",
+    "إدارة العملاء، الدفع، البريد؟ اكتب لا شيء إن لم يكن ",
+    "هناك."
+   ],
+   "en": [
+    "Which tools must the site connect to: WhatsApp, ",
+    "booking, CRM, payment, email? Say none if none."
+   ]
+  },
+  {
    "id": "client.intake-website.q.language",
    "ar": [
     "هل يكون الموقع بالإنجليزية أم بالعربية أم بهما؟ ",
@@ -203,6 +215,17 @@
     "ومنشورًا؟"
    ],
    "en": "By what date do you need the site live?"
+  },
+  {
+   "id": "client.intake-website.q.enquiries",
+   "ar": [
+    "إلى أين يجب أن تصل استفسارات النماذج (أي بريد أو ",
+    "رقم WhatsApp أو نظام)، ومن يردّ عليها؟"
+   ],
+   "en": [
+    "Where must form enquiries arrive (which email, ",
+    "WhatsApp number or system), and who answers them?"
+   ]
   },
   {
    "id": "client.intake-website.stage.local-details",
