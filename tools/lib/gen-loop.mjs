@@ -228,9 +228,10 @@ export async function generate(job, ports) {
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
     draftModel: models.draft,
     reviewModel: models.review, steps: [], calls: [], adjustments: [],
-    talks: [],
     status: "open" };
   const part = ports.part ?? partOf(job, ports.folder);
+  // the record starts from the talks the job's folder keeps
+  record.talks = part?.had?.record.talks ?? [];
   // only a test's config may run a talk that a stop would lose
   if (!part && !cfg.unfiled) {
     throw new LoopRefusal(`job ${job.id}: no job folder to file its talk `
