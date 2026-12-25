@@ -113,3 +113,6 @@ Settled by hand, both meanings kept:
   arrived; each with its cause is written above the test.
 - mail-reader-door: the stand-in reader gives the `words` of its own
   that the watcher now requires.
+- talk-act-null: a row for contact-talk, stopped by letGo (only a
+  ruling that stands lets a fault go).
+- floors-doc: a removed seat reads "removed seat", not a code.

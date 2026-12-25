@@ -30,6 +30,9 @@ const SETS = {
     /talk\.stands \? narrow : \[\]/],
   'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
   'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
+  // a fault goes only on a ruling that stands: against it, it stays open
+  'lib/contact-talk.mjs': ['lib/contact-talk.mjs',
+    /!unsettled\(t\) && t\.stands === true/],
   'lib/judge-talk.mjs': ['lib/judge-talk.mjs', /ruledStop\(had\)/],
   'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(t\)\) return/],
   // the ruling stops the work: the source is held for every user of it
