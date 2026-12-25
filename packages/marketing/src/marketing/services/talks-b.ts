@@ -12,6 +12,7 @@ import {
 } from "@payroll/contract";
 import {
   marketingSignerOnly, marketingTalkAgain, marketingTalkAnswer,
+  marketingTalkRaise,
   marketingTalkConfirm, marketingTalkOpen, marketingTalkWaits,
   type MarketingMove, type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
@@ -109,7 +110,7 @@ async function judged(c: Ctx, move: Judging): Promise<Fail> {
     "give in `closes` your own `words` on " + silent.join(", "));
 }
 
-/** A talk for each point this verdict raised. */
+/** A talk for each point; from a third return on, the manager rules. */
 async function raised(c: Ctx, after: MarketingEnvelope,
   channel: "review-point" | "return"): Promise<Fail> {
   const had = new Set((c.d.envelope.ledger ?? []).map((p) => p.id));
@@ -118,6 +119,9 @@ async function raised(c: Ctx, after: MarketingEnvelope,
     const w = await c.tx.create(c.env.run.client, "consult",
       fresh(c, p, channel, c.d.envelope.author));
     if (!w.ok) return failed(w.message);
+    const up = channel === "return" && marketingSignerOnly(after)
+      ? await step(c, p, marketingTalkRaise) : null;
+    if (up) return up;
   }
   return null;
 }
