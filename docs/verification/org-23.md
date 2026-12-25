@@ -121,7 +121,8 @@ stamped. The lead made this a later unit.
 
 - Signed posts on a website order's file: no step files `copy-deliverable`
   there, so what needs it cannot be made or approved from that file.
-- Approving `publishing-log`: no matter in the approvals matrix holds it,
-  so no seat can be asked (`org/approvals.json`).
+- Approving `publishing-log`: no seat has this job. The matrix lists it
+  under `noApproval` (`org/approvals.json`), so this is by design; the
+  command's refusal says only that it is no matrix artefact.
 - Approving `video-brief`: the command asks for signed posts, though the
   lifecycle needs only their draft.
