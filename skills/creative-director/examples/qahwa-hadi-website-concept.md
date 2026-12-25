@@ -145,3 +145,4 @@ One set was turned down; the new five differ from it.
 | `graphic-designer` | Build the grid, labels and icons | 2027-01-15 |
 | `generation-specialist` | Review the five concept prompts | 2027-01-12 |
 | `web-developer` | Plan the build from the page map | 2027-01-19 |
+| `cro-specialist` | Review the page map for the order path | 2027-01-12 |

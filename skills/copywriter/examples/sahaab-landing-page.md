@@ -247,5 +247,6 @@ Every Arabic hook below goes through the Arabic gate (4me).
 |---|---|---|
 | `web-developer` | Set lang, direction and hreflang per page | - |
 | `seo-specialist` | Check title, description and headings | - |
+| `cro-specialist` | Audit the pages before approval | - |
 | `graphic-designer` | Mirror the Arabic order; button text | - |
 | `creative-director` | Sign off or return | - |
