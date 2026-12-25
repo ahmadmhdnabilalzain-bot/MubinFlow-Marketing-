@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 23,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ (111 hits, must reach 0 or a reason each), J ",
-    "62fa932c (a ruling is"
+    "(4zr). ⏎ ruling never lifts a fault held by code; two paid ",
+    "takes; a silent seat"
    ],
    "check": "review",
    "reasonKey": "guidance",
