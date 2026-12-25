@@ -3,6 +3,9 @@
 import { describe, expect, it } from "vitest";
 import { marketingTalkHold } from "../../../src/marketing";
 import { marketingConsultSteps } from "../../../src/marketing";
+import { marketingOk } from "../../../src/marketing/ports";
+import { marketingActFiled } from
+  "../../../src/marketing/services/talks-acted";
 import { marketingTalksOwed } from
   "../../../src/marketing/services/talks-unclosed";
 import { CLIENT, m2aRig, PERIOD, runFor, submission,
@@ -142,5 +145,19 @@ describe("a ruling in the app says whether the work stands", () => {
     expect(next).not.toBe(first);
     const task = await r.ports.store.get(CLIENT, "task", next);
     expect(task.ok && task.record.state).toBe("queued");
+  });
+  it("is met only by a newer version of that document", async () => {
+    const { r, id } = await refused();
+    const next = async (artifact: string, version: number) => {
+      const ok = await r.ports.store.transaction(CLIENT, async (tx) =>
+        marketingOk({ done: await marketingActFiled(tx, CLIENT,
+          { artifact, version, author: TO } as never, undefined,
+          "2026-12-06T10:00:00.000Z") }));
+      expect(ok.ok).toBe(true);
+      return (await talkOf(r, id)).acted;
+    };
+    expect(await next("marketing-strategy", 2)).toBeUndefined();
+    expect(await next("research-dossier", 1)).toBeUndefined();
+    expect(await next("research-dossier", 2)).toBeDefined();
   });
 });
