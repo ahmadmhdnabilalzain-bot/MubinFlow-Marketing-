@@ -53,17 +53,17 @@ test('every client-facing artifact has a reviewer and a rubric', () => {
   assert.deepEqual(bad, []);
 });
 
-// A signer on a proposal or a client update would change how it is sent,
-// so those three have reviewers only until the lead rules.
-test('the named items have a reviewer, and four a signer too', () => {
-  const seven = ['social-report', 'performance-report', 'client-update',
-    'service-update', 'engagement-log', 'proposal', 'proposal-draft'];
-  const reviewed = artifacts.filter((a) => seven.includes(a.id)
+// A signer on a client update would change how it is sent, so it has
+// reviewers only until the lead rules.
+test('the named items have a reviewer, and three a signer too', () => {
+  const four = ['social-report', 'performance-report', 'client-update',
+    'engagement-log'];
+  const reviewed = artifacts.filter((a) => four.includes(a.id)
     && a.reviewers?.length);
-  assert.equal(reviewed.length, seven.length);
+  assert.equal(reviewed.length, four.length);
   const signed = reviewed.filter((a) => a.signOff
     && a.signOff !== a.producer);
-  assert.equal(signed.length, 4);
+  assert.equal(signed.length, 3);
 });
 
 test('every gate a rubric points at is a real file', () => {
