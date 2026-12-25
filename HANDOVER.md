@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T11:32Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T11:46Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -26,13 +26,13 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
    writes no words for an agent; no ruling lifts a fault held by code; a
    silent seat is asked three times, then held.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` d8efd334. Judge 2gWqNddtE8CPqP3A4U. NEW, FIRST:
-   an agent's client brief has no job number, so payment never opens for a
-   real client, and the order's own chat answers reach nobody (main too):
-   2eNx4QGQ93nUWzaSMz, `w-services-intake`, its brief. To join on a yes:
-   exams L 020bf679 (judge yes, D samples), card-page, logo T, Arabic
-   2ehDAU9eN2GumQaRnf, website 2dcDznHVwUcBBfXqFQ, ads 2eRR9MBAvVreW15gMw,
-   mix 2hLXYKhrvyYV7NYHEW. GitHub, all packages: 2fJsWnxv1b2qqWE2mW.
+   `w-services-only-five`. Judge 2gWqNddtE8CPqP3A4U. OWNER AWAKE 11:39Z:
+   "Who told you to work on knowledge? I gave you 4 tasks only". PAUSED till
+   his answer (remove the dropped services' pages, or keep all): exams L
+   020bf679; and `w-services-intake` 2eNx4QGQ93nUWzaSMz (payment never opens
+   as the brief has no job number; main too). GOING: card-page afdc447e
+   (yes), logo T, Arabic 2ehDAU9eN2GumQaRnf, website 2dcDznHVwUcBBfXqFQ, ads
+   2eRR9MBAvVreW15gMw, mix 2hLXYKhrvyYV7NYHEW, GitHub 2fJsWnxv1b2qqWE2mW.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` b7aa5d4a: 23 + loops, names 0;
 clashes ruled. Then FROZEN (P counts, R reads); the eight names out of this
