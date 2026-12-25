@@ -60,8 +60,9 @@
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
       "When someone lands on your site, what is the single most",
-      "important action you want them to take (book a call,",
-      "buy, request a quote, WhatsApp you)?"
+      "important action you want them to take (book a call, order,",
+      "request a quote, WhatsApp you)? Orders on a shop we build are",
+      "paid on delivery."
      ]
     },
     {

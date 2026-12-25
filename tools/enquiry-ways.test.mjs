@@ -69,3 +69,12 @@ test('the client is told where enquiries go with no address', () => {
   assert.match(said(questions.find((q) => q.id === 'enquiries')),
     /With no e-mail address they go to your account's e-mail/);
 });
+
+test('before payment, a shop\'s orders are said to be paid on delivery',
+  () => {
+    assert.match(said(questions.find((q) => q.id === 'action')),
+      /Orders on a shop we build are paid on delivery/);
+    const sample = fs.readFileSync(
+      'packages/page-templates/src/copy-shop.ts', 'utf8');
+    assert.doesNotMatch(sample, /Apple Pay|wallet|محفظة|بطاقات/);
+  });

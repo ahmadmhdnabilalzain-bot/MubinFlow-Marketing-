@@ -34,12 +34,12 @@ describe("a Dubai clinic start-up", () => {
         + "tech, warm minimalist. Which one, and how should the clinic "
         + "feel?",
       floor: FLOOR([["feel", "warm, trustworthy and approachable"]]) }),
-      () => ({ say: "Warm minimalist it is. Pages, tools, language, "
+      () => ({ say: "Warm minimalist it is. Pages, language, "
         + "domain, launch date and where enquiries go?",
       directionPick: "warm-minimalist" }),
       () => ({ say: "Last: does the footer show your DHA licence number?",
         floor: FLOOR([["pages", "Home, treatments, team, contact"],
-          ["tools", "WhatsApp booking"], ["language", "English and Arabic"],
+          ["language", "English and Arabic"],
           ["domain", "Not yet"], ["launch", "1 March"],
           ["enquiries", "WhatsApp, answered by the front desk"]]) }),
       () => ({ say: `Here is what we deliver: ${READBACK} Press Approve `

@@ -672,11 +672,11 @@
   },
   "social-campaigns/studies": {
    "files": 2466,
-   "bytes": 12746424
+   "bytes": 12746417
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10328821
+   "bytes": 10326233
   },
   "logo-and-identity/craft": {
    "files": 844,
@@ -700,7 +700,7 @@
   },
   "website/order-steps": {
    "files": 54,
-   "bytes": 393247
+   "bytes": 393242
   },
   "logo-and-identity/order-steps": {
    "files": 29,
@@ -16060,9 +16060,9 @@
     "SKILL.md": [
      "Community replies",
      "You answer the client's audience for the ads ma...",
-     "b8549fdbddc02a71",
+     "955e0e6a7a5b8cc8",
      "studies",
-     14750
+     14743
     ],
     "checklists": {
      "community-rules-review.md": [
@@ -40714,9 +40714,9 @@
     "SKILL.md": [
      "Web Developer",
      "You design and build client websites, landing p...",
-     "692187104466e5bb",
+     "7c5608eada7eaade",
      "order-steps",
-     15318
+     15313
     ],
     "checklists": {
      "anti-patterns-2.md": [
@@ -41153,9 +41153,9 @@
      "security-basics.md": [
       "Security basics",
       "Use when launching a site, handling form data,...",
-      "4f8d3e3a9c1db6c0",
+      "2ae4ce8ba36a4b51",
       "craft",
-      8434
+      8447
      ],
      "server-side-and-dedup.md": [
       "Server-side tagging and de-duplication",
@@ -42880,11 +42880,11 @@
       5737
      ],
      "forms-crm-whatsapp.md": [
-      "Playbook: forms to CRM and WhatsApp",
+      "Playbook: forms and WhatsApp",
       "Verified: 2026-12-14",
-      "396534552a13a653",
+      "168d1c1de96b2422",
       "craft",
-      7414
+      4887
      ],
      "handover-notes.md": [
       "Playbook: hand-over notes",
@@ -42910,9 +42910,9 @@
      "integrations-more.md": [
       "Playbook: gateways, pay later, WhatsApp, bookin...",
       "Verified: 2026-12-14 (Telr, Tabby, Tamara and W...",
-      "449ba3f36f581a41",
+      "c1bbd68fcbda895d",
       "craft",
-      10406
+      10317
      ],
      "integrations.md": [
       "Playbook: integrations clients ask for (Shopify...",
@@ -42931,9 +42931,9 @@
      "landing-page-build.md": [
       "Playbook: landing page build",
       "Verified: 2026-12-06",
-      "0943e0b7346f8dde",
+      "a7d7c9c0c8b5f1c0",
       "craft",
-      6041
+      6034
      ],
      "measure-in-sandbox.md": [
       "Playbook: measure speed and contrast",
@@ -42987,9 +42987,9 @@
      "scope-and-estimate.md": [
       "Playbook: scope, estimate and prioritise a web...",
       "Decision rule: estimate in hours as a range, sh...",
-      "0988728b18be5223",
+      "110e7f709891462b",
       "craft",
-      10068
+      10060
      ],
      "shopify-store-setup.md": [
       "Playbook: set up and customise a Shopify store",
@@ -43029,9 +43029,9 @@
      "tracking-implementation.md": [
       "Playbook: tracking implementation",
       "Verified: 2026-12-14 (Google limits re-read; S1...",
-      "6d7dfa3b54bd917f",
+      "3a47fd1b5e8c9a48",
       "craft",
-      7955
+      7985
      ],
      "user-research-and-usability.md": [
       "Playbook: user research and usability testing",

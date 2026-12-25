@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2831e2fe2c",
+   "hash":"78ae7dbc63",
    "tags":[
    "frameworks","playbooks","read","pages","sites","checklists","library",
    "build"
@@ -2234,9 +2234,9 @@
   ]},
   {"file":
    "security-basics.md",
-   "hash":"ebee9f6f46",
+   "hash":"3fcc8d7902",
    "tags":[
-   "scripts","site","form","headers","judgment","code","data","every"
+   "scripts","form","site","headers","judgment","code","data","every"
   ],"sections":[
    [1,1,"Security basics"],
    [15,2,"Headers to send"],
@@ -5897,17 +5897,16 @@
   ]},
   {"file":
    "forms-crm-whatsapp.md",
-   "hash":"ca3975b4e8",
+   "hash":"1587588295",
    "tags":[
-   "forms","leads","whatsapp","fields","events","done","server","checked"
+   "forms","whatsapp","enquiries","client","done","fields","message",
+   "button"
   ],"sections":[
-   [1,1,"Playbook: forms to CRM and WhatsApp"],
+   [1,1,"Playbook: forms and WhatsApp"],
    [13,2,"Steps"],
-   [57,2,"WhatsApp button"],
-   [78,2,"CRM routes"],
-   [103,2,"Server handler outline"],
-   [119,2,"Choosing"],
-   [139,2,"Failure modes"]
+   [55,2,"WhatsApp button"],
+   [77,2,"Choosing"],
+   [88,2,"Failure modes"]
   ]},
   {"file":
    "handover-notes.md",
@@ -5953,23 +5952,23 @@
   ]},
   {"file":
    "integrations-more.md",
-   "hash":"a005f5454e",
+   "hash":"379298e401",
    "tags":[
    "client","test","pages","account","client's","chat","consented","live"
   ],"sections":[
-   [1,1,"Playbook: gateways, pay later, WhatsApp, booking, CRM, …"],
+   [1,1,"Playbook: gateways, pay later, WhatsApp, booking, pixel…"],
    [13,2,"Payment gateway: the client's own UAE provider"],
    [53,2,"Pay later: Tabby and Tamara"],
    [83,2,"WhatsApp"],
    [102,2,"Booking"],
    [110,2,"CRM"],
-   [117,2,"Analytics and pixels"],
-   [127,2,"Maps, chat, reviews, search"],
-   [135,2,"More integrations, one rule set each"],
-   [170,2,"Content systems"],
-   [179,2,"Choosing"],
-   [196,2,"Order of work [judgment]"],
-   [201,2,"Failure modes"]
+   [116,2,"Analytics and pixels"],
+   [126,2,"Maps, chat, reviews, search"],
+   [134,2,"More integrations, one rule set each"],
+   [169,2,"Content systems"],
+   [178,2,"Choosing"],
+   [195,2,"Order of work [judgment]"],
+   [200,2,"Failure modes"]
   ]},
   {"file":
    "integrations.md",
@@ -6002,7 +6001,7 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"6abbd63efd",
+   "hash":"7d109ad4b4",
    "tags":[
    "page","form","build","design","done","frameworks","spec","client"
   ],"sections":[
@@ -6117,7 +6116,7 @@
   ]},
   {"file":
    "scope-and-estimate.md",
-   "hash":"b499fc072b",
+   "hash":"f0108fa376",
    "tags":[
    "hours","page","work","client","price","content","order","base"
   ],"sections":[
@@ -6220,9 +6219,9 @@
   ]},
   {"file":
    "tracking-implementation.md",
-   "hash":"9a1a9963d4",
+   "hash":"115eb7e92b",
    "tags":[
-   "events","page","names","consent","click","test","done","parameters"
+   "events","page","names","consent","click","test","tags","done"
   ],"sections":[
    [1,1,"Playbook: tracking implementation"],
    [14,2,"Steps"],

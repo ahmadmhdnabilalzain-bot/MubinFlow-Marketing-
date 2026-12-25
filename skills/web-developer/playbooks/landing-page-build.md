@@ -39,7 +39,7 @@ when they exist, `cro-audit`, test plan (variants to hook),
    see [media and fonts](../frameworks/media-and-fonts.md). Done when
    the LCP element is identified and preloaded or discoverable.
 7. **Build the form** and thank-you state:
-   [forms to CRM and WhatsApp](forms-crm-whatsapp.md).
+   [forms and WhatsApp](forms-crm-whatsapp.md).
 8. **Add Arabic** when specified: [bilingual RTL](bilingual-rtl-pages.md).
 9. **Add the consent gate and tracking**:
    [tracking](tracking-implementation.md).

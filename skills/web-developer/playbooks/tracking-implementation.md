@@ -56,9 +56,9 @@ dataLayer.push({ event: "generate_lead", form_id: "consult",
    when the server also sends the event. [S18] Standard events:
    `Lead`, `Purchase`, `InitiateCheckout`, `Contact`, `Schedule`.
    [S18] Done when each platform's own helper shows the event.
-8. **Enhanced conversions and click IDs.** See
-   [forms to CRM](forms-crm-whatsapp.md) for capture of `gclid`,
-   `fbclid` and UTMs into hidden fields. For enhanced conversions,
+8. **Enhanced conversions and click IDs.** Our forms carry no
+   `gclid`, `fbclid` or UTM field ([forms](forms-crm-whatsapp.md)); a
+   lead is matched only through the page's tags. For enhanced conversions,
    hash with SHA-256 after trimming and lower-casing; phone in E.164.
    [S17]
 9. **Server-side events.** Only where the plan asks or ad blockers
@@ -119,10 +119,10 @@ came with link decoration such as a click ID. [S73] So:
 
 1. On the first page view, read `utm_*`, `gclid` and `fbclid` and store
    them in first-party storage.
-2. Write them into hidden form fields at submit time.
+2. Hand them to the page's tags with the form event.
 3. Keep redirects from stripping parameters; the Google `gad_*`
    parameters must also survive redirects. [S69]
-4. Send them to the CRM on submission so the sale can be matched.
+4. The enquiry e-mail carries none of them; say so in the hand-over.
 
 ## Failure modes
 

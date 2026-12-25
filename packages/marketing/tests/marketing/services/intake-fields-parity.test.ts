@@ -93,7 +93,7 @@ it("the website asks the owner's questions in the owner's order", () => {
     "buyer", "today", "annoys", "proof", "notReady"]);
   expect(q[1]).toEqual(["references", "feel", "assets"]);
   expect(q[2]).toContain("pages");
-  expect(q[2]).toContain("tools");
+  expect(q[2]).not.toContain("tools");
   expect(q[3]).toEqual(["domain", "traffic", "maintainer", "launch",
     "enquiries"]);
   expect(q[4]).toEqual(["licence"]);

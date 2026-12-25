@@ -1,6 +1,6 @@
 // Forms on a built page (review round 2): every form is bound to the
 // site's own form endpoint, the handler of packages/site-forms that
-// hands an enquiry to the client's CRM or inbox. A form with no usable
+// e-mails each enquiry to the client's inbox. A form with no usable
 // action gets `/api/forms/<id>` (a path on the site, so the page's
 // form-action 'self' holds) and data-handler="site-forms". The page
 // then has no unbound form; the QA gate is told the handler.

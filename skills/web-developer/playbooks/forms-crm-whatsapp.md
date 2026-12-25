@@ -1,21 +1,24 @@
-# Playbook: forms to CRM and WhatsApp
+# Playbook: forms and WhatsApp
 
 Verified: 2026-12-14
 
 **Trigger**: a page has a form or a WhatsApp button, or leads arrive
 without source data.
 **Inputs**: page brief (fields, thank-you state),
-`measurement-plan` (UTM rules, events), CRM name and access from the
-client, the client's WhatsApp number.
-**Output**: working form and button, test log, field map, spam
+`measurement-plan` (UTM rules, events), where the client wants
+enquiries (intake), the client's WhatsApp number if they named one.
+**Output**: working form and button, test log, field list, spam
 controls. Goes into the `website-build` and `qa-report`.
 
 ## Steps
 
-1. **Fix the field list.** Ask for the least data that lets the client
-   qualify and call back: name, mobile, one qualifier (service,
-   emirate, company size). Each extra field costs completions.
-   [judgment] Done when every field has a reason in the field map.
+We connect no CRM and no other system. Each enquiry is e-mailed to
+the address the client named at intake, else to their account's
+e-mail. Say nothing to a client that promises more.
+
+1. **Fix the field list.** The form sends name, e-mail, phone,
+   message and the consent tick; nothing else reaches the client, so
+   ask for nothing else. Done when every field shown is one of these.
 2. **Use the right controls.** `type="tel"` for the phone, valid
    `autocomplete` tokens, visible labels; `inputmode` only hints the
    keyboard. [S52][S53][S54]
@@ -23,19 +26,16 @@ controls. Goes into the `website-build` and `qa-report`.
    `+971 5x xxx xxxx` and `00971...`; strip spaces and dashes; store
    E.164 (`+9715xxxxxxxx`). See [UAE specifics](../uae.md). Done
    when all three typed forms give one stored value.
-4. **Add hidden fields**: `utm_source`, `utm_medium`, `utm_campaign`,
-   `utm_content`, `utm_term`, `gclid`, `fbclid`, `landing_url`,
-   `language`, `page_variant`, `consent_marketing`, `event_id`. Fill
-   them from first-party storage written on the first page view; see
-   [tracking](tracking-implementation.md). Done when a test
-   submission from a tagged URL shows every value in the CRM record.
-5. **Send to the CRM** from the server, not the browser, so keys stay
-   private. See "CRM routes". Done when a test lead appears in the CRM
-   with the owner assigned and a source value.
-6. **Notify by WhatsApp or email** to the person who answers leads.
-   Never put the full submission in an unprotected group chat.
-   Keep medical details out. [judgment] Done when the notification
-   arrives within one minute.
+4. **Add no hidden fields.** Source data is not carried with an
+   enquiry; count sources with the page's own events, see
+   [tracking](tracking-implementation.md). Done when the form holds no
+   hidden tracking field.
+5. **Post to the site's own form address.** Delivery binds it to our
+   form receiver; no key sits in the page. Done when a test enquiry
+   arrives at the named address.
+6. **Say who answers.** The mail goes to one address; name the person
+   who reads it in the hand-over note. Never put the full submission
+   in a group chat. Keep medical details out. [judgment]
 7. **Spam controls** per [form spam](../frameworks/form-spam-controls.md).
    Done when a scripted junk POST is rejected.
 8. **Thank-you state.** Show a clear confirmation, the expected response
@@ -46,11 +46,9 @@ controls. Goes into the `website-build` and `qa-report`.
    submit button put a one-line privacy notice with a link, worded by
    the compliance pack. Done when success and failure show in the
    accessibility tree (no screen reader is run).
-9. **Failure path.** If the CRM call fails, store the submission in a
-   queue and retry; alert the client's named address after three failures (our
-   own site:
-   the operations-manager).
-   Done when a forced CRM failure still stores the lead.
+9. **Failure path.** The receiver says "sent" only once the enquiry
+   is stored, and retries the mail itself. Done when a refused post
+   shows the failure message and keeps what was typed.
 10. **Test** with mobile, desktop, Arabic and English, consent
     denied, and a deliberate duplicate. Record in the QA report.
 
@@ -70,83 +68,32 @@ controls. Goes into the `website-build` and `qa-report`.
 - Track the click as an event, not a lead; a lead exists when the first
   message arrives. WhatsApp itself cannot be traced to a click ID by
   the website. [judgment]
-- Prefer a form when the client needs qualification or a CRM record;
-  prefer WhatsApp for emergency or service trades, where people expect
+- Prefer a form when the client needs a written enquiry; prefer
+  WhatsApp for emergency or service trades, where people expect
   chat (Daleel Home Care).
-- We wire no WhatsApp Business API or CRM-to-WhatsApp messaging.
-
-## CRM routes
-
-- HubSpot: forms submission API or embed; hidden fields and
-  submission metadata can be set by script. [S34]
-- Zoho CRM: Insert Records API for Leads; up to 100 per call;
-  `Last_Name` is required. [S35]
-- Bitrix24: inbound webhook, server side; it runs with the creator's
-  permissions. [S97]
-- Other or none: email plus a spreadsheet queue, as a last resort.
-
-- HubSpot's embedded form exposes global form events; `setFieldValue`
-  fills a hidden field and `setExtraSubmissionMetadata` adds metadata.
-  [S34] The submit endpoint and UTM handling pages could not be
-  opened; check the live docs before building. [unverified]
-- Zoho Insert Records: `POST /crm/{version}/Leads`; duplicate checks
-  are available; the `trigger` key controls workflows (do not trigger
-  email automations the client has not agreed).
-  [S35]
-- A Bitrix24 webhook URL contains a secret: keep it on the server,
-  prefer POST. [S97]
-- Without a CRM (Sahaab Skin Clinic today): send to a shared mailbox
-  and a Google Sheet through the server, tell the account-manager that
-  the missing CRM is a risk, and keep the field map ready for the
-  future import.
-
-## Server handler outline
-
-```js
-// Node 22 / Express-style handler outline; not run against a server.
-async function onSubmit(req, res) {
-  const f = clean(req.body);              // trim, length limits
-  if (f.website) return res.sendStatus(204); // honeypot filled
-  if (!(await verifyToken(f.token))) return res.sendStatus(400);
-  f.phone = toE164(f.phone, "AE");
-  await Promise.all([crm.createLead(f), notifyTeam(f)]);
-  res.json({ ok: true, event_id: f.event_id });
-}
-```
-
-Syntax checked with Node; the helper functions are yours to write.
+- We wire no WhatsApp Business API.
+- A number the client named at intake is the button on every page.
 
 ## Choosing
 
-- **Form to CRM from the server**: the client qualifies and calls back,
-  or needs a record and source data. Does not fit an emergency trade
-  where people expect to chat; WhatsApp first there.
-- **WhatsApp click-to-chat only**: emergency or service trades, or a
-  client with no CRM. Wrong when you must prove which ad produced the
-  lead: the site cannot trace a chat to a click ID.
-- **Embedded vendor form (HubSpot)**: the CRM team owns the form. Its
-  updated-editor forms emit `hs-form-event:on-submission:success` and
-  `:failed` on `window`, so fire the conversion from the success event,
-  once. Define the `on-ready` listener before the embed code runs, or
-  the event can be missed. [S12322] Legacy forms use another set of
-  events: check which editor the form came from.
-- **Own form plus server handler**: full control of fields, spam and
-  Arabic; costs a handler to maintain. Near alternative, the embed:
-  faster to ship, harder to style and to keep light.
-- Decide by who answers the lead and in which app, then by who must
-  own the form after hand-off. [judgment]
+- **Form**: the client wants a written enquiry with a way to answer.
+- **WhatsApp click-to-chat**: emergency or service trades. Wrong when
+  you must prove which ad produced the lead: the site cannot trace a
+  chat to a click ID.
+- **The client's own CRM**: they enter enquiries from the e-mail
+  themselves; we connect none and embed no CRM form. A vendor form
+  already on their old site is theirs and fires its own events
+  (HubSpot's, for one [S12322]); our form replaces none of its links.
 
 ## Failure modes
 
-- UTMs lost between landing and submission because a redirect or
-  cache stripped them: test from an ad-style URL.
-- Duplicate leads from double taps: disable the button after submit and
-  deduplicate on phone number within an hour.
-- Arabic names broken by a Latin-only regex or a database collation
-  that is not UTF-8 (`utf8mb4`).
+- A promise of a CRM hand-over in a form, chat or note: remove it.
+- Duplicate enquiries from double taps: disable the button after
+  submit.
+- Arabic names broken by a Latin-only pattern on the name field.
 - Consent box pre-ticked: not valid consent; leave it empty.
-- Lead notification goes to one person on leave: set a second
-  recipient.
+- The one address is read by a person on leave: the client names a
+  shared mailbox.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

@@ -5,7 +5,7 @@ description: >-
   sites that stand beside studied award-level work (style from materials, a
   never-ship list, hero reviewed cold, every width of the list). Build
   reference:
-  platforms, tracking, consent, forms to CRM and WhatsApp, QA, Core Web Vitals,
+  platforms, tracking, consent, forms and WhatsApp, QA, Core Web Vitals,
   bilingual right-to-left pages, locale routing, hosting, motion, 3D. Load it
   for a client's site, landing page, store, handoff, tags, forms, speed,
   access.
@@ -142,7 +142,7 @@ Playbooks:
 - [Present decisions](playbooks/present-design-decisions.md): read for a
   client; [scope and estimate](playbooks/scope-and-estimate.md): hours.
 - [Tracking](playbooks/tracking-implementation.md): read for tags, events.
-- [Forms, CRM, WhatsApp](playbooks/forms-crm-whatsapp.md): read for forms.
+- [Forms and WhatsApp](playbooks/forms-crm-whatsapp.md): read for forms.
 - [Pre-launch QA](playbooks/pre-launch-qa.md): before live; run order, 2.2.2.
 - [Automated UX checks](playbooks/automated-ux-checks.md): read for scans.
 - [WordPress](playbooks/wordpress-build-maintain.md),
@@ -167,7 +167,7 @@ Playbooks:
 - [Host and domain set-up](playbooks/host-and-domain-setup.md): go live.
 - [Integrations](playbooks/integrations.md): Shopify first; rules for all.
 - [Integrations, part two](playbooks/integrations-more.md): client payment
-  providers, pay later, CRM.
+  providers, pay later, booking.
 - [No dead ends](playbooks/no-dead-ends.md): a paid step fails or stalls.
 Frameworks:
 - [Build choice](frameworks/build-choice.md): read to choose the platform.

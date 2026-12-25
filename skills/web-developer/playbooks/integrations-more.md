@@ -1,11 +1,11 @@
-# Playbook: gateways, pay later, WhatsApp, booking, CRM, pixels, CMS
+# Playbook: gateways, pay later, WhatsApp, booking, pixels, CMS
 
 Verified: 2026-12-14 (Telr, Tabby, Tamara and WhatsApp Cloud API pages
 read again; S18912 to S18916).
 
 Part two of [integrations](integrations.md); its rules apply to every
 line here. Map: gateways and pay later from their headings; WhatsApp,
-booking, CRM, lists and pixels from theirs; maps, search and others
+booking, lists and pixels from theirs; maps, search and others
 from "Maps, chat, reviews, search" and "More integrations".
 Each entry: what the visitor gets, what the client gives
 through the secure form, what only the client does, how to test.
@@ -109,10 +109,9 @@ private event type. [judgment]
 
 ## CRM
 
-HubSpot or Zoho receive each lead server side, by upsert on email,
-with hidden source fields (see [forms, CRM, WhatsApp](forms-crm-whatsapp.md)).
-Client gives a private-app token with write scope on contacts only
-(deals if used). A forced CRM failure must keep the submission.
+We connect none. Enquiries arrive by e-mail (see [forms and
+WhatsApp](forms-crm-whatsapp.md)); the client enters them in their own
+system. A client who asks for a connection is told it is not sold.
 
 ## Analytics and pixels
 

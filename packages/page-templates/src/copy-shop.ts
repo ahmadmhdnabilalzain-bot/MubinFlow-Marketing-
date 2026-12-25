@@ -14,8 +14,8 @@ export const SHOP_EN: MarketingCopy = {
       + "by evening." },
     { title: "Gift wrapped", text: "Hand-tied boxes with a card in "
       + "Arabic or English." },
-    { title: "Pay your way", text: "Cards, Apple Pay or cash on "
-      + "delivery." },
+    { title: "Pay your way", text: "Pay when your order "
+      + "arrives." },
     { title: "Easy returns", text: "Seven days, unopened, no "
       + "questions." }],
   stats: [{ value: "36",
@@ -44,7 +44,7 @@ export const SHOP_EN: MarketingCopy = {
       points: ["Oud, bakhoor, burner", "Brass tray", "Free delivery"] }],
   steps: [
     { title: "Choose a blend", text: "Browse by mood or occasion." },
-    { title: "Pay securely", text: "Card, wallet or on delivery." },
+    { title: "Pay securely", text: "Pay on delivery." },
     { title: "Receive by evening", text: "Tracked to your door." }],
   rows: [{ name: "Oud chips", value: "412", delta: "+14%" },
     { name: "Bakhoor", value: "368", delta: "+9%" },
@@ -72,8 +72,7 @@ export const SHOP_AR: MarketingCopy = {
       + "ويصلك مساءً." },
     { title: "تغليف هدايا", text: "علب مربوطة يدوياً مع بطاقة "
       + "بالعربية أو الإنجليزية." },
-    { title: "ادفع كما تشاء", text: "بطاقات أو Apple Pay أو "
-      + "الدفع عند الاستلام." },
+    { title: "ادفع كما تشاء", text: "الدفع عند الاستلام." },
     { title: "إرجاع سهل", text: "سبعة أيام للمنتج غير المفتوح "
       + "دون أسئلة." }],
   stats: [{ value: "٣٦",
@@ -102,7 +101,7 @@ export const SHOP_AR: MarketingCopy = {
       points: ["عود وبخور ومبخرة", "صينية نحاسية", "توصيل مجاني"] }],
   steps: [
     { title: "اختر مزيجاً", text: "تصفح حسب المزاج أو المناسبة." },
-    { title: "ادفع بأمان", text: "بطاقة أو محفظة أو عند الاستلام." },
+    { title: "ادفع بأمان", text: "الدفع عند الاستلام." },
     { title: "استلم مساءً", text: "تتبع حتى بابك." }],
   rows: [{ name: "رقائق عود", value: "٤١٢", delta: "+١٤٪" },
     { name: "بخور", value: "٣٦٨", delta: "+٩٪" },

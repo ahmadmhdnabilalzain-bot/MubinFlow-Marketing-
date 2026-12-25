@@ -95,8 +95,8 @@ platforms are outside your control. [S126]
 3. Store as little personal data as the job needs. A lead form needs
    name, phone, one qualifier; do not log full submissions into
    a web server log or an unprotected spreadsheet. [judgment]
-4. Send submissions to the CRM over HTTPS; never email personal or
-   medical details in plain text. Sahaab-type clinic forms ask for
+4. Send submissions over HTTPS to the form receiver. It mails them,
+   so ask for no medical or sensitive detail. Sahaab-type clinic forms ask for
    concerns, so keep free text out of email notifications.
    [judgment]
 5. Never put a secret in front-end code, a theme file in a public

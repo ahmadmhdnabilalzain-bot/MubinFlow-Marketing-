@@ -14,11 +14,6 @@
    "In one plain sentence, what do you sell and who is your ",
    "ideal buyer?"
   ],
-  "q.action": [
-   "When someone lands on your site, what is the single most ",
-   "important action you want them to take (book a call, buy, ",
-   "request a quote, WhatsApp you)?"
-  ],
   "q.whyUs": [
    "Why do your best customers choose you over your top two ",
    "competitors?"
@@ -110,11 +105,6 @@
   "q.offer": [
    "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
    "لديك؟"
-  ],
-  "q.action": [
-   "عندما يصل أحدهم إلى موقعك، ما الإجراء الأهم الذي تريده أن ",
-   "يتخذه (حجز مكالمة، الشراء، طلب عرض سعر، مراسلتك على ",
-   "WhatsApp)؟"
   ],
   "q.whyUs": [
    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟"

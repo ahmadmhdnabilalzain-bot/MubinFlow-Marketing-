@@ -3,7 +3,7 @@ import { statefulButton } from './button';
 import { field, toggle, tabs } from './inputs';
 import { choices, submit } from './submit';
 
-// Set to the real endpoint when the form is wired to a CRM or mailbox.
+// Set to the real endpoint when the form is wired to the form receiver.
 const SUBMIT_URL = '';
 
 export function brief(form: HTMLFormElement): void {

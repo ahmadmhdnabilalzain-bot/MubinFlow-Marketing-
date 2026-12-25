@@ -76,7 +76,7 @@ All are starting ranges to adjust with the team's own history.
 - Second language, Arabic RTL, with its own QA: add 40 to 60%.
 - Content template plus 10 CMS items: 12 to 24.
 - Design-system starter (tokens, 12 components): 24 to 40.
-- Form to CRM and WhatsApp with spam controls: 6 to 12.
+- Form and WhatsApp button with spam controls: 6 to 12.
 - Tracking plan with consent and server events: 12 to 30.
 - Online shop setup (catalogue under 50 items, payments, shipping):
   60 to 120; each integration 8 to 20.
@@ -150,7 +150,7 @@ client pays, and no price is stated.
 ## The usual bottlenecks
 
 - Client content and approvals (the first cause of delay).
-- Exports and platform connects for tags and CRM (no domain or
+- Exports and platform connects for tags (no domain or
   hosting sign-in, 4rz).
 - Regulator approvals for healthcare and finance claims.
 - Arabic copy and review.
