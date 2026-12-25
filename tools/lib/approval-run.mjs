@@ -164,8 +164,8 @@ export async function approve(opts) {
     now: opts.now ?? (() => new Date().toISOString()),
     maker: opts.maker ?? makerOf(artifact), talks: opts.talks ?? [],
     save: opts.save, order: opts.order,
-    // the order the talks' held rows are kept on, where the caller has it
-    rows: opts.heldOn ?? {},
+    // where the talks' held rows are kept, where the caller has a place
+    rows: opts.heldAt ?? { on: {} },
     open: (id) => run.talks.find((t) => t.id === id) };
   try {
     return await finished(run, opts, await climb(run, opts));

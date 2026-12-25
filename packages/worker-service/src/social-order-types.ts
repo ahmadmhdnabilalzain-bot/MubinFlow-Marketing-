@@ -7,6 +7,8 @@ import type { Words } from "./social-order-lines";
 import type { Best, Mix } from "./social-calendar";
 import type { Making } from "./social-window";
 
+import type { HeldRow } from "./types";
+
 export type { Words };
 
 /** The video of a reel or a story (R3): where the film and its
@@ -85,6 +87,8 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   check?: "todo" | "passed" | "returned" | "script"
     | "unprepared";
   reasons?: string[]; checkedAt?: string;
+  /** The alarms of the talk that holds it, until answered. */
+  talkHeld?: { alarm: string; matter: string }[];
   /** What we answered to the client's comments on this piece (4zh). */
   answers?: Words[];
   /** A video only (4xa): where its script stands. The video is made
@@ -190,7 +194,7 @@ export type ClientAct = { id: string; piece: string; at: string } & (
 export type SeniorAnswer = { ok: true; piece?: SocialPiece }
   | { ok: false; reasons: string[];
     /** Held on a talk: nothing is to be made again. */
-    held?: boolean };
+    held?: boolean; rows?: HeldRow[] };
 
 /** A file the client attached to the order: what was kept of it. */
 export type SocialAttached = { id: string; kind: "glb" | "lottie" | "rive"
@@ -252,6 +256,9 @@ export interface SocialOrderPorts {
   /** The senior seat's decision on a piece before the client sees it. */
   senior(client: string, order: string, p: SocialPiece):
   Promise<SeniorAnswer>;
+  /** The words that answered a held row's alarm, taken to its talk. */
+  release?(client: string, order: string,
+    said: { matter: string; words: string; by: string }): Promise<void>;
   /** Makes the piece again with the seat's reasons. */
   repair(client: string, order: string, p: SocialPiece,
     reasons: string[]): Promise<SocialPiece>;
