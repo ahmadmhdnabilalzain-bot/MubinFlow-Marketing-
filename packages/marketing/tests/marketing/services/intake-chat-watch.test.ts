@@ -36,7 +36,7 @@ async function rig(...seq: (MarketingWatchVerdict | Error)[]) {
       return v;
     }, notify: async (x) => { told.push(x); } } });
   await chat.start({ client: CLIENT, order: "o1", service: "website" });
-  return { chat, s, read, told, again };
+  return { chat, s, read, told, again, ports: r.ports };
 }
 
 const state = async (c: Awaited<ReturnType<typeof rig>>["chat"]) => {
@@ -74,6 +74,17 @@ describe("the watch on a live conversation", () => {
     expect(g.told).toHaveLength(1);
     expect(g.told[0]).toMatchObject({ client: CLIENT, order: "o1",
       reason: BAD.reason });
+  });
+
+  it("keeps a long reason whole, and its talk told as cut", async () => {
+    const reason = "it asks again ".repeat(100).trim();
+    const g = await rig(OK, { ...BAD, reason });
+    await g.chat.reply(CLIENT, "We fit kitchens.");
+    expect((await state(g.chat)).safeRoad?.reason).toBe(reason);
+    const l = await g.ports.store.list(CLIENT, "consult");
+    if (!l.ok) throw new Error(l.message);
+    expect(l.records[0]!.record.question).toMatch(/ \[cut\]$/);
+    expect(l.records[0]!.record.question).toHaveLength(400);
   });
 
   it("takes the safe road at once when the client is lost", async () => {
