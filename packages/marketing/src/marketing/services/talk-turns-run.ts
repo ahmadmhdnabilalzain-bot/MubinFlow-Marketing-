@@ -2,12 +2,15 @@
 // period's plan and waits where there is none; an unpaid client has none
 // for a later day, and its intake talk must not wait with it.
 import type { MarketingWalk } from "./orchestrator";
-import { marketingExecuteStep } from "./orchestrator-run";
+import {
+  marketingExecuteStep, marketingStepPaid,
+} from "./orchestrator-run";
 import { marketingSetTask } from "./orchestrator-tasks";
 import {
   marketingCollect, type MarketingWalkEnv,
 } from "./orchestrator-walk";
 import { marketingFreeTalkTurn } from "./talk-before-payment";
+import { marketingTalkDueAt, marketingTalkTask } from "./talks-unclosed";
 
 /** Runs each turn that is due: queued, held for payment, or failed with
  * a try left. A run that ended with its task still open (the process
@@ -42,4 +45,31 @@ export async function marketingTalkTurns(e: MarketingWalkEnv,
         ...(t.key === undefined ? {} : { key: t.key }) } }, w);
   }
   return w;
+}
+
+/** Gives each task blocked on a silent talk its one turn once its time
+ * has come. Run by the pass that visits every client, on its clock. */
+export async function marketingTalkWake(e: MarketingWalkEnv,
+  client: string): Promise<void> {
+  const now = await e.ports.clock.now();
+  if (!now.ok) return;
+  const store = e.ports.store;
+  const l = await store.list(client, "task", (t) => marketingTalkTask(t)
+    && t.state === "blocked" && t.blockedReason === "no-progress");
+  if (!l.ok) return;
+  const w: MarketingWalk = { skipped: false, ran: [], stopped: [],
+    waiting: [], boundReached: false };
+  for (const { record: t } of l.records) {
+    const due = await marketingTalkDueAt(store, t,
+      t.blockedAt ?? t.createdAt);
+    if (due === undefined || Date.parse(now.instant) < Date.parse(due)) {
+      continue;
+    }
+    if (!await marketingStepPaid(e.ports, e.deps, t, t.period, w,
+      now.instant)) continue;
+    await marketingExecuteStep(e.ports, e.deps, { task: t, paid: false,
+      step: { kind: "start", artifact: t.artifact as never,
+        version: t.version, period: t.period, by: t.agent,
+        ...(t.key === undefined ? {} : { key: t.key }) } }, w);
+  }
 }

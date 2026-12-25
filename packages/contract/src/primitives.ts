@@ -17,6 +17,10 @@ export const SAFE_TEXT = new RegExp("^[^\\u0000-\\u001f\\u007f-\\u009f" +
   "\\u202a-\\u202e\\u2066-\\u2069]*$");
 /** No writer is refused for length (LEDGER 4za): this only stops a
  * runaway text. */
+/** The silence that counts as dead: a model call is taken up again after
+ * it, and a talk nobody moved first comes back after it. */
+export const MARKETING_QUIET_SECONDS = 600;
+
 export const MARKETING_RUNAWAY_CHARS = 100_000;
 /** Trimmed single-line text. `aim` is the length a writer aims for,
  * told in the field's metadata and never refused. A real maximum

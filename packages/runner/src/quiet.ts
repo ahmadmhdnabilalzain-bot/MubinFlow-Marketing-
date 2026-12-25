@@ -2,10 +2,11 @@
 // figures in RunLimits are what it is expected to take, and passing one
 // is noted on its record. Only a model call with no sign of life is
 // given up on, so that a dead call cannot hold its work for ever.
+import { MARKETING_QUIET_SECONDS } from "@payroll/contract";
 import type { RunLimits, SessionRequest, ToolReply } from "./types";
 
 /** The least silence that counts as a dead call. */
-export const QUIET_SECONDS = 600;
+export const QUIET_SECONDS = MARKETING_QUIET_SECONDS;
 
 export type QuietWatch = {
   /** The call said something: the silence starts again. */
