@@ -160,6 +160,18 @@ The change log records time, negatives added and the reason.
 - Raising a cap to "see" and forgetting to lower it.
 - Alerts that go to an inbox nobody reads at weekends.
 
+## Reporting over-delivery
+
+1. Write planned and delivered side by side for the same dates in the
+   UAE time zone, and the ratio.
+2. Show the spend against the envelope. Google allows a day up to twice
+   the daily budget but caps the month at 30.4 times it [S1]; Meta may
+   run a day up to 75 per cent over [S2]. Inside the cap is not a fault.
+3. Test the extra for value: frequency, the share outside the audience
+   and cost per qualified result on the extra days [judgment].
+4. Name the cause and one action with an owner and a date; never
+   headline it as "ahead of plan".
+
 ## When the standard move is wrong
 
 Do not order a stop during the learning period of a new automated

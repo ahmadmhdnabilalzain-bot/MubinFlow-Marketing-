@@ -118,7 +118,8 @@ Task words, then file (client words first; open every file named):
   [review: paid](checklists/review-paid.md); no ERROR may remain.
 - "how long before we judge it", "banner went live", "consent mode", "ahead of
   plan", "block or note", "cheaper per lead": weekly review steps 3a and 3b;
-  [over-delivery](frameworks/guaranteed-buy-pacing.md); sign-off step 3a;
+  [over-delivery](frameworks/risk-controls.md#reporting-over-delivery);
+  sign-off step 3a;
   allocation step 2a (contribution per dirham).
 - "refund", "cancelled booking", "restate", "retract", "adjust a conversion",
   "Data Manager upload":
@@ -199,9 +200,7 @@ Task words, then file (client words first; open every file named):
 - [Forecasting](frameworks/forecasting-ranges.md): low, base and high cases;
   [seasonality and auctions](frameworks/seasonality-auction.md): costs swing
 - [Rejected practices](frameworks/rejected-practices.md): pods, bought signals,
-  fake urgency or fake proof in a plan, brief or report;
-  [guaranteed-buy pacing](frameworks/guaranteed-buy-pacing.md): a direct or
-  fixed-rate flight under- or over-delivers
+  fake urgency or fake proof in a plan, brief or report
 - [Geo test power](frameworks/geo-test-power.md): size a geo test when weeks are
   correlated; [lifetime value and payback](frameworks/ltv-and-payback.md): a
   target on repeat value or cash payback

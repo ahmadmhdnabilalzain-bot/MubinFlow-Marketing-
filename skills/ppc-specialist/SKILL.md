@@ -195,11 +195,10 @@ Frameworks:
 - [Seasonal shape](frameworks/seasonal-shape.md): peaks, sales, hourly watch
 - [Test sample sums](frameworks/test-sample-arithmetic.md): read to size a test
 - [Meta settings](frameworks/meta-settings-that-conflict.md): check a build
-- [Pause and start](frameworks/pause-and-start.md): stops, start dates;
-  [order terms and IOs](frameworks/insertion-order.md): check an IO
+- [Pause and start](frameworks/pause-and-start.md): stops, start dates
 - [Discrepancies](frameworks/discrepancies.md): two counters disagree
-- [Pacing](frameworks/delivery-pacing.md), [maths](frameworks/media-maths.md),
-  [make-goods](frameworks/make-goods.md): read for a buy that misses; rates
+- [Pacing](frameworks/delivery-pacing.md), [maths](frameworks/media-maths.md):
+  read for a flight that misses; rates
 - [Fraud ladder](frameworks/fraud-response-ladder.md): fraud;
   [ad-ops glossary](frameworks/ad-ops-glossary.md): decode terms
 - [WhatsApp costs](frameworks/whatsapp-message-costs.md): read to price chats
@@ -220,7 +219,7 @@ Templates, examples, checklists, context:
 - [Report template](templates/paid-report.md): read for a report;
   [assessment template](templates/assessment-paid.md): for an assessment
 - [Rep questions](checklists/rep-meeting-brief.md): written only, no calls;
-  [IO sheet](checklists/io-and-traffic-sheet.md): before signing an IO
+  [traffic sheet](checklists/traffic-sheet.md): before the first live unit
 - Examples: [Sahaab plan](examples/sahaab-plan.md),
   [Daleel build](examples/daleel-build.md), [Rimal](examples/rimal-report.md),
   [Tharwa](examples/tharwa-linkedin.md),
