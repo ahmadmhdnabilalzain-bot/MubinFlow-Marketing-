@@ -168,10 +168,6 @@ export async function main(argv) {
     ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
       : {}) });
   const order = orderFileOf(a);
-  return underOrder(order, () => judged(a, ev, order));
-}
-
-async function judged(a, ev, order) {
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
@@ -199,7 +195,8 @@ async function judged(a, ev, order) {
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };
   }, seat);
-  const { fit, cd } = await rubricStep(a, seat, judge);
+  const { fit, cd } = await underOrder(order,
+    () => rubricStep(a, seat, judge));
   if (misfits(fit).length > 0) {
     fs.writeFileSync(a.out, JSON.stringify({ job: a.job,
       subject: a.subject, judge: seat, outcome: 'fail', reason: 'a '
@@ -215,7 +212,8 @@ async function judged(a, ev, order) {
       film: a.film },
     aspects: c.marketingAspectsOf(a.kind).filter((x) =>
       c.MARKETING_LIVE_ASPECTS.includes(x)) });
-  const v = await judgeRuns({ m, c, n: Number(a.runs ?? 1), out: a.out,
+  const v = await underOrder(order, () => judgeRuns({ m, c, n:
+    Number(a.runs ?? 1), out: a.out,
     deps: { judge, now: () => new Date().toISOString(),
       talks: talkShelf(path.dirname(path.resolve(a.out))),
       seats: judgeSeats({ job: a.job }) },
@@ -226,7 +224,7 @@ async function judged(a, ev, order) {
       evidence, live, unreachable: refusedIds,
       arabic: a.arabic === 'yes',
       ...(a.words ? { words: a.words } : {}),
-      ...(cd ? { cd } : {}) } });
+      ...(cd ? { cd } : {}) } }));
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);
   if (order) v.orderFile = order;
