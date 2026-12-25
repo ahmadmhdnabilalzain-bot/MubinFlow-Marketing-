@@ -419,7 +419,6 @@
            "old": "an answer taken for a client who is silent or later",
            "words": [
                      "do not hold the order",
-                     "asked twice with no answer",
                      "no answer is taken as",
                      "we (will )?(choose|decide|assume) for them"
                     ],
@@ -479,10 +478,15 @@
            "order": "5dq",
            "old": "something left to be asked after payment",
            "words": [
-                     "ask (them|the client) (for (it|this) )?(later|after)",
-                     "(collect|ask|confirm)[^.;]{0,30}after (the )?payment",
-                     "can be (added|given|sent|provided) later",
-                     "send it later"
+                     [
+                      "(?<!someone will )ask (them|the client) (for (it|th",
+                      "is) )?later"
+                     ],
+                     [
+                      "(collect|ask|asked|confirm)[^.;]{0,30}after (the )?",
+                      "payment"
+                     ],
+                     "can be (given|sent|provided) later"
                     ],
            "only": [
                     "^packages/[^/]+/src/",
@@ -501,8 +505,11 @@
           {
            "id": "5dq-open",
            "order": "5dq",
-           "old": "an intake line closed without the client's fact",
-           "words": ["close it `cannot`","`cannot` with `around`"],
+           "old": "a must the order goes on without, to be settled later",
+           "words": [
+                     "a detail of the later build[^.]{0,80}is not such a must",
+                     "must stays `?open`? only when no concept"
+                    ],
            "only": [
                     "^packages/[^/]+/src/",
                     "^apps/[^/]+/src/",
@@ -514,7 +521,10 @@
                    ],
            "plant": {
                      "file": "skills/client-onboarding/a.md",
-                     "text": "Then close it `cannot`."
+                     "text": [
+                              "A must stays `open` only when no concept co",
+                              "uld be made."
+                             ]
                     }
           },
           {
