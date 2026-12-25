@@ -6,7 +6,7 @@ the managing-director; then the client reads it, chooses a package
 and pays on the order page (the one acceptance). Built from the signed
 `client-brief`, `research-dossier`, `cost-model`, strategy, calendar
 and the signed assessments chosen for this client, all listed in
-`Built from`. A social-media client is offered two packages (16 and 30
+`Built from`. A social-media client is offered two packages (12 and 24
 pieces, each at the price tool's figure or `price not set yet`, no VAT
 charged), taken from the one
 planned calendar. Read

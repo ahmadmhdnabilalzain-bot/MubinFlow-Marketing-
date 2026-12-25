@@ -1,10 +1,6 @@
 {
  "en": {
   "name.website": "Website",
-  "name.logo": [
-   "Logo and identity (business cards, email signatures, ",
-   "stamps)"
-  ],
   "name.social-content": "Social media content creation",
   "name.seo-geo": "SEO, GEO and related services",
   "name.ugc": "UGC",
@@ -13,10 +9,6 @@
  },
  "ar": {
   "name.website": "الموقع الإلكتروني",
-  "name.logo": [
-   "الشعار والهوية البصرية (بطاقات الأعمال وتوقيعات البريد ",
-   "والأختام)"
-  ],
   "name.social-content": "إنشاء محتوى وسائل التواصل الاجتماعي",
   "name.seo-geo": [
    "تحسين محركات البحث (SEO) و(GEO) والخدمات ذات الصلة"

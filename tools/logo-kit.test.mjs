@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cafeSheet } from './lib/logo-fixture.mjs';
@@ -5,6 +6,7 @@ import { drawnSample } from './lib/lettering-sample.mjs';
 import { makeKit, KitRefused, identityOf } from './lib/logo-kit.mjs';
 import { drawRoute, OFFERED } from './lib/logo-routes.mjs';
 import { buildLogoZip } from './lib/logo-zip.mjs';
+import { guidePage } from './lib/logo-guide.mjs';
 
 const mark = OFFERED[0];
 const route = () => drawnSample({ mark: mark.id, font: 'inter', layout: 'side',
@@ -36,7 +38,7 @@ test('the kit makes cards, signatures and stamps in both languages',
     assert.ok(kit.checks.every((c) => c.ok));
   });
 
-test('the logo order kit is the full kit: signage and the file matrix',
+test('the logo order kit is the full kit: the file matrix',
   { timeout: 240_000 }, async () => {
     const BKK = await import(new URL(
       '../packages/brand-kit/src/index.ts', import.meta.url).href);
@@ -45,7 +47,6 @@ test('the logo order kit is the full kit: signage and the file matrix',
     const have = new Set(kit.files.map((f) => f.path));
     const id = BKK.parseIdentity(identityOf(r, sheet));
     const lks = BKK.lockupNames(id);
-    assert.ok([...have].some((p) => p.startsWith('logo/signage/')));
     for (const row of BKK.MATRIX) {
       for (const p of row.paths(id.slug, lks)) {
         // print PDFs wait for Ghostscript and a profile (listed pending)
@@ -127,3 +128,62 @@ test('the kit sets Arabic in IBM Plex Sans Arabic', async () => {
   assert.equal(f.family, 'IBM Plex Sans Arabic');
   assert.ok(F.shape(f.id, 'سدرة').cmds.length > 0);
 });
+
+// LEDGER 5dj: the logo kit holds the letterhead and the presentation in
+// the client's languages, no company profile, and its guide says so
+test('the kit holds letterhead and presentation, no profile',
+  { timeout: 240_000 }, async () => {
+    const kit = await makeKit(withSvg(), cafeSheet());
+    const paths = kit.files.map((f) => f.path);
+    assert.deepEqual(paths.filter((p) => p.startsWith('profile/')), []);
+    for (const l of ['en', 'ar']) {
+      for (const p of [`letterhead/letterhead-${l}.docx`,
+        `print/letterhead-${l}.pdf`, `deck/deck-${l}.pptx`]) {
+        assert.ok(paths.includes(p), p);
+      }
+    }
+    const zip = buildLogoZip('Zaytoon Cafe', kit.files, ['en', 'ar']);
+    assert.ok(zip.listing.some((f) => f.path === 'deck/deck-en.pptx'));
+    for (const l of ['en', 'ar']) {
+      const page = guidePage(l, 'Zaytoon Cafe');
+      assert.match(page, /letterhead\//, l);
+      assert.match(page, /deck\//, l);
+    }
+  });
+
+// LEDGER 5dj: the logo service delivers these and nothing else. Three
+// lists must be one: the package's steps, what the delivery holds and
+// what the client is shown on the logo screen.
+const KINDS = {
+  logo: /^(logo|social)\//,
+  'business-cards': /^(card|vcard|nfc|qr)\/|^print\/card-/,
+  'email-signatures': /^signature\//,
+  stamp: /^stamp\//,
+  letterhead: /^letterhead\/|^print\/letterhead-/,
+  presentation: /^deck\//,
+  guide: /^(guide\/|README\.txt$)/,
+};
+const BANNED = /signage|vehicle|brochure|invoice|quotation|profile\/|^forms\//i;
+const json = (p) => JSON.parse(fs.readFileSync(
+  new URL(`../${p}`, import.meta.url), 'utf8'));
+const STEPS = json('org/logo-package.json').steps.map((s) => s.id).sort();
+
+test('the client is shown one line for each step of the package', () => {
+  const lines = Object.keys(json('org/client-arabic/held.json')
+    .lines['app-logo']).filter((k) => k.startsWith('part.'));
+  assert.deepEqual(lines.map((k) => k.slice(5)).sort(), STEPS);
+  assert.deepEqual(Object.keys(KINDS).sort(), STEPS);
+});
+
+test('the delivery holds the seven kinds and no other',
+  { timeout: 240_000 }, async () => {
+    const kit = await makeKit(withSvg(), cafeSheet());
+    const zip = buildLogoZip('Zaytoon Cafe', kit.files, ['en', 'ar']);
+    // the signed data sheet is the record the items were built from
+    const paths = zip.listing.map((f) => f.path)
+      .filter((p) => p !== 'data-sheet.json');
+    const kindOf = (p) => Object.keys(KINDS).filter((k) => KINDS[k].test(p));
+    assert.deepEqual(paths.filter((p) => kindOf(p).length !== 1), []);
+    assert.deepEqual(paths.filter((p) => BANNED.test(p)), []);
+    assert.deepEqual([...new Set(paths.flatMap(kindOf))].sort(), STEPS);
+  });

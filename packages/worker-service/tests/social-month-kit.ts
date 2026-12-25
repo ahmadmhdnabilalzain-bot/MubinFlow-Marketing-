@@ -16,10 +16,10 @@ import type {
 export const T0 = Date.parse("2026-12-21T08:00:00Z");
 export const HOUR = 3_600_000;
 export const PLATFORMS = ["instagram", "tiktok", "linkedin"];
-export const MIX1: Mix = { static: 4, carousel: 4, motion: 4,
-  cinematic: 4 };
-export const MIX2: Mix = { static: 6, carousel: 8, motion: 8,
-  cinematic: 8 };
+export const MIX1: Mix = { static: 3, carousel: 3, motion: 3,
+  cinematic: 3 };
+export const MIX2: Mix = { static: 6, carousel: 6, motion: 6,
+  cinematic: 6 };
 
 const FORM_KIND = (f: string) => f === "static" ? "post"
   : f === "carousel" ? "carousel" : "reel";

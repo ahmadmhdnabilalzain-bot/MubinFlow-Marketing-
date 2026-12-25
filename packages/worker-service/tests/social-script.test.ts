@@ -9,7 +9,7 @@ import {
 } from "../src/social-script";
 import { MIX1, MIX2, monthRig, planPieces, T0 } from "./social-month-kit";
 
-const VIDEOS = ["p9", "p10", "p11", "p12", "p13", "p14", "p15", "p16"];
+const VIDEOS = ["p7", "p8", "p9", "p10", "p11", "p12"];
 const rig = (o: Partial<Parameters<typeof monthRig>[0]> = {}) =>
   monthRig({ mix: MIX1, firstDay: "2026-12-28", plan: true, ...o });
 
@@ -21,7 +21,7 @@ describe("the plan at payment", () => {
     const st = (await r.state())!;
     expect(r.calls.plan).toBe(1);
     expect(r.calls.make).toBe(0);
-    expect(st.pieces).toHaveLength(16);
+    expect(st.pieces).toHaveLength(12);
     const flat = st.pieces.filter((p) => !VIDEOS.includes(p.id));
     expect(flat.every((p) => p.check === "passed" && !p.scripting))
       .toBe(true);
@@ -39,7 +39,7 @@ describe("the plan at payment", () => {
     const r = rig();
     await r.tick();
     const m = (await r.msgs()).find((x) => x.key.endsWith("scripts/open"))!;
-    expect(m.en).toMatch(/8 video scripts wait for you/);
+    expect(m.en).toMatch(/6 video scripts wait for you/);
     expect(m.en).toMatch(/Wednesday 23 Dec at 12:00/);
     expect(m.en).toMatch(/No video is made before its script is approved/);
     expect(m.en).not.toMatch(/72/);
@@ -84,7 +84,7 @@ describe("silence approves at 2 working days", () => {
     expect(st.pieces.find((p) => p.id === "p9")!.scripting!.by)
       .toBe("client");
     const m = (await r.msgs()).find((x) => x.key.endsWith("scripts/closed"))!;
-    expect(m.en).toMatch(/7 scripts with no answer were approved as written/);
+    expect(m.en).toMatch(/5 scripts with no answer were approved as written/);
   });
   it("the window skips the weekend: paid Thursday closes Tuesday",
     () => {
@@ -246,7 +246,7 @@ describe("the 18-hour alert still holds for statics and carousels",
       r.hours(2); await r.tick();
       const q = await r.rec.get<{ reasons: string[] }>("senior-queue",
         "demo-bakery/o1/month/late");
-      expect(q!.reasons[0]).toMatch(/1 of 8 pieces are not made/);
+      expect(q!.reasons[0]).toMatch(/1 of 6 pieces are not made/);
     });
     it("videos waiting on scripts raise no alert", async () => {
       const r = rig();

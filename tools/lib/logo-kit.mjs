@@ -110,8 +110,7 @@ export async function makeKit(route, sheet, pictures = {}) {
   if (!identity) throw new KitRefused([`the mark ${route.mark} is too `
     + 'fine to pass the legibility gate at any size']);
   const kit = await KIT.buildBusinessKit({ identity, sheet, langs,
-    ...(pictures.hero ? { photo: pictures.hero } : {}),
-    ...(pictures.detail ? { detail: pictures.detail } : {}) });
+    ...(pictures.hero ? { photo: pictures.hero } : {}) });
   const stamps = sheet.wordingCleared ? stampFiles(sheet) : [];
   // the logo itself: English, Arabic, bilingual, stacked and mark-only,
   // in colour, one colour, reversed and black, as svg, pdf and png

@@ -129,10 +129,10 @@ a person would, by what is in them. Say where the study could not see
 
 Know these cold; never contradict them.
 
-- Two packages, counted per month. Package 1: 16 pieces (4 static
-  posts, 4 carousels, 4 motion reels, 4 cinematic reels). Package 2:
-  30 pieces (6 static posts, 8 carousels, 16 videos); he picks the
-  videos, 8 motion and 8 cinematic unless he says otherwise.
+- Two packages, counted per month. Package 1: 12 pieces (3 static
+  posts, 3 carousels, 3 motion reels, 3 cinematic reels). Package 2:
+  24 pieces (6 static posts, 6 carousels, 12 videos); he picks the
+  videos, 6 motion and 6 cinematic unless he says otherwise.
 - Every piece, post or reel, is also shared as a story (4ul).
 - Scheduling and posting are included: we publish through his
   connected accounts, which he links with one button on a platform's own

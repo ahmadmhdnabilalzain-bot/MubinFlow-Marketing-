@@ -802,11 +802,6 @@
       "You can change your pick for {minutes} minutes. After ",
       "that it is locked and we start on your kit."
     ],
-    "msg.delivery": [
-      "Your logo kit is ready to download. It holds your logo, ",
-      "business cards, email signature, stamp artwork and guides for ",
-      "your domain registrar and host."
-    ],
     "msg.working": [
       "We are now working on {what}. Expect it by {by}."
     ],
@@ -852,9 +847,6 @@
     ],
     "auto.fix": [
       "the correction to your details"
-    ],
-    "auto.kit": [
-      "your logo, business cards, signature and stamp"
     ],
     "auto.kit-gates": [
       "the checks on your kit"

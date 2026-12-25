@@ -380,7 +380,7 @@ test('4gl: the content hand-off is a fallback zip (packs, 4ul)', () => {
   assert.match(play, /Zip it as one file and attach it to the client's/);
   // the shared rule was trimmed to fit: same two services, shorter words
   assert.match(rd('agents/social-media-manager/agent.md').replace(/\s+/g,
-    ' '), new RegExp('Social: content \\(16 or 30 a month, each with a '
+    ' '), new RegExp('Social: content \\(12 or 24 a month, each with a '
     + 'story, via connected accounts\\) and ads management \\(no organic '
     + 'posts\\)'));
   const route = json('org/services.json').routes.find(

@@ -209,7 +209,7 @@
   },
   {
    "id": "stationery",
-   "capability": "Letterhead, invoice and forms",
+   "capability": "Letterhead",
    "rivals": [
     "looka.com",
     "brandmark.io",
@@ -219,14 +219,13 @@
     "skills/business-kit"
    ],
    "code": [
-    "packages/business-kit/src/forms.ts",
     "packages/business-kit/src/docx-out.ts"
    ],
    "gap": null
   },
   {
    "id": "company-profile",
-   "capability": "Company profile or presentation",
+   "capability": "Presentation",
    "rivals": [
     "brandmark.io",
     "vowels.ae",
@@ -236,7 +235,6 @@
     "skills/business-kit"
    ],
    "code": [
-    "packages/business-kit/src/profile-pdf.ts",
     "packages/business-kit/src/pptx-out.ts"
    ],
    "gap": null

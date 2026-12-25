@@ -419,8 +419,8 @@ the README settles it.
 
 ## owner-1
 
-- **How many pieces are in each social package?** Package 1: 16 a month.
-  Package 2: 30 (6 static, 8 carousel, 16 video; 8 motion and 8 cinematic
+- **How many pieces are in each social package?** Package 1: 12 a month.
+  Package 2: 24 (6 static, 6 carousel, 12 video; 6 motion and 6 cinematic
   unless the client picks). (Client orders. The owner's test orders (4yu, 4yy)
   have their own.)
 - **Which models may make pictures?** Nano Banana 3, Flux 3.1 and Muse Image
@@ -709,9 +709,9 @@ the README settles it.
   hours to the sign-up email; no calls; a social piece approves by silence
   after 48 hours. (Steps before and after payment. Client silent about a
   month: the case closes (4rg, job.ts).)
-- **What do the two social packages hold?** Per month: 16 pieces (4 static,
-  4 carousel, 4 motion, 4 cinematic), or 30 (6 static, 8 carousel, 16 videos,
-  default 8 and 8). No price figure is stated for either (5ca).
+- **What do the two social packages hold?** Per month: 12 pieces (3 static,
+  3 carousel, 3 motion, 3 cinematic), or 24 (6 static, 6 carousel, 12 videos,
+  default 6 and 6). No price figure is stated for either (5ca).
 - **May an agent state a price?** No. No page or agent states a price
   figure, the two social packages included: the price is shown before paying
   (5ca).

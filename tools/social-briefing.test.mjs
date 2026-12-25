@@ -80,9 +80,10 @@ test("AI wording, compliance claims and foreign laws are caught", () => {
 });
 
 test("a wrong weekly count for the package is caught", () => {
-  assert.equal(factFaults(["That is 16 pieces a month."], 1).length, 0);
-  assert.equal(factFaults(["That is thirty pieces a month."], 1).length, 1);
-  assert.equal(factFaults(["That is 30 pieces per month."], 2).length, 0);
+  assert.equal(factFaults(["That is 12 pieces a month."], 1).length, 0);
+  const more = ["That is twenty-four pieces a month."];
+  assert.equal(factFaults(more, 1).length, 1);
+  assert.equal(factFaults(["That is 24 pieces per month."], 2).length, 0);
 });
 
 test("the brief keeps the dialect the client named", () => {
@@ -204,7 +205,7 @@ test("the playbooks keep the house words and the package facts", () => {
   assert.ok(!/\b(color|center|optimi[sz]e|organi[sz]e|behavior)\b/i
     .test(text), "American spelling");
   assert.ok(!/\b[58],000\b/.test(text), "states a package figure");
-  for (const w of ["16 pieces", "30 pieces",
+  for (const w of ["12 pieces", "24 pieces",
     "48 hours", "one free round", "password", "dialect", "must-haves"]) {
     assert.ok(text.includes(w), `playbooks lack "${w}"`);
   }

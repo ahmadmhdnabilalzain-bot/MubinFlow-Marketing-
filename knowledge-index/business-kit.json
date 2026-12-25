@@ -1893,21 +1893,22 @@
   ]},
   {"file":
    "make-the-deck.md",
-   "hash":"79e7621393",
+   "hash":"52f7c2533e",
    "tags":[
-   "deck","slide","slides","client","done","arabic","layouts","files"
+   "deck","client","slide","arabic","done","slides","language","layouts"
   ],"sections":[
    [1,1,"Playbook: make the presentation and pitch deck"],
    [5,2,"Trigger"],
    [10,2,"Inputs"],
-   [15,2,"Steps"],
-   [49,2,"Decision points"],
-   [58,2,"Quality gate"],
-   [63,2,"Output"],
-   [67,2,"Failure modes"],
-   [73,2,"Effort"],
-   [78,2,"Choosing"],
-   [89,2,"Sourced figures and traps"]
+   [15,2,"What the client must give"],
+   [24,2,"Steps"],
+   [58,2,"Decision points"],
+   [67,2,"Quality gate"],
+   [72,2,"Output"],
+   [76,2,"Failure modes"],
+   [82,2,"Effort"],
+   [87,2,"Choosing"],
+   [98,2,"Sourced figures and traps"]
   ]},
   {"file":
    "make-the-email-signature.md",
@@ -1948,22 +1949,23 @@
   ]},
   {"file":
    "make-the-stationery.md",
-   "hash":"805f9ae9a2",
+   "hash":"12e57174e6",
    "tags":[
-   "envelope","client","letterhead","print","printer","done","window",
-   "letter"
+   "client","envelope","letterhead","print","printer","done","window",
+   "address"
   ],"sections":[
    [1,1,"Playbook: make the stationery"],
    [8,2,"Trigger"],
    [13,2,"Inputs"],
-   [18,2,"Steps"],
-   [58,2,"Decision points"],
-   [72,2,"Quality gate"],
-   [78,2,"Output"],
-   [83,2,"Failure modes"],
-   [90,2,"Effort"],
-   [94,2,"Choosing"],
-   [106,2,"Sourced figures and traps"]
+   [18,2,"What the client must give"],
+   [29,2,"Steps"],
+   [69,2,"Decision points"],
+   [83,2,"Quality gate"],
+   [89,2,"Output"],
+   [94,2,"Failure modes"],
+   [101,2,"Effort"],
+   [105,2,"Choosing"],
+   [117,2,"Sourced figures and traps"]
   ]},
   {"file":
    "make-the-vcard-and-qr.md",

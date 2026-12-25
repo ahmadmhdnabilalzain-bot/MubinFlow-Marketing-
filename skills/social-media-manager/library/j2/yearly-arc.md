@@ -13,7 +13,7 @@ from the pack's UAE calendar files on the day; they move each year.
 
 ## Always-on and burst [judgment]
 
-- **Always-on**: a steady base (the content package, 16 or 30 pieces a
+- **Always-on**: a steady base (the content package, 12 or 24 pieces a
   month; with ads management, replies and a retargeting floor). It keeps
   memory and search alive.
 - **Burst**: a dated push (launch, Ramadan, Eid, National Day, an event) with
@@ -42,7 +42,7 @@ bursts rather than switching off [S7801].
 
 A Ras Al Khaimah beach café. Sales rise in the cooler months and at Eid.
 Bursts: a late-autumn reopening, Ramadan evenings, Eid weekend, National Day.
-Base all year: the 16-piece package, four a week. Summer: a loyalty
+Base all year: the 12-piece package, three a week. Summer: a loyalty
 drive and review replies, no paid reach.
 
 ## Choosing

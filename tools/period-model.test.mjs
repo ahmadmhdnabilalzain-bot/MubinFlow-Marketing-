@@ -197,7 +197,7 @@ export const PACKS = [
   'skills/costing/examples/package-four-times-a-week.md',
   'skills/costing/examples/package-daily.md',
   'skills/costing/examples/tamar-cost-model.md',
-  'skills/costing/examples/scheduling-four-times-a-week.md',
+  'skills/costing/examples/scheduling-three-times-a-week.md',
   'skills/costing/examples/price-study-gulf-clinic.md',
   'skills/costing/examples/three-months-gym.md',
   'skills/costing/playbooks/cost-a-multi-month-package.md',

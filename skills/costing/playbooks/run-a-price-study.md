@@ -18,7 +18,7 @@ ladder rules in [discounts and ladders](../frameworks/discount-ladder.md).
 ## Steps
 
 1. **State the question in one sentence**: "Is the reference level for the
-   period inside the fair-price range for the 16-piece
+   period inside the fair-price range for the 12-piece
    package, and which variant would sit inside it?" Done when it names
    the package, the unit and the decision it feeds.
 2. **Choose the method** with "Choosing" in price research and write why

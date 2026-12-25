@@ -30,15 +30,15 @@ export type Work = { sets: { set: number; concepts: Concept[] }[];
   kitBin?: Record<string, string> };
 /** The real kit maker, joined only when visual making is open (4tr):
  * the picked concept's identity and the builder that makes the full
- * kit from it (the brand kit's `buildKitFull`: files, mock-ups,
- * signage and the rest). Without it the stand-in stays. */
+ * kit from it (the brand kit's `buildKitFull`: the logo files).
+ * Without it the stand-in stays. */
 export type RealKit = {
   identityOf(c: string, o: string, pick: string): Promise<unknown>;
   build(identity: unknown): Promise<{ files: { path: string;
     bytes: Uint8Array }[] }>;
 };
 /** The folders the real kit must hold before its gates pass. */
-export const REAL_KIT_FOLDERS = ["logo/signage/"];
+export const REAL_KIT_FOLDERS = ["logo/print/"];
 
 export type Delivery = { name: string; sha256: string; bytes: number;
   base64: string; paths: string[] };

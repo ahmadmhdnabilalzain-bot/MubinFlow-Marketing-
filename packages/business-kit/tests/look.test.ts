@@ -1,11 +1,10 @@
-// The look of the profile and the deck: the brand device and the
+// The look of the deck and the print pieces: the brand device and the
 // reversed lockup are pictures inside the file, the deck has five
 // layouts, and a supplied photograph is carried, not dropped.
 import { describe, expect, it } from "vitest";
 import { viewOf } from "../src/gate";
 import { readZip } from "../src/zip";
 import { deckPptx } from "../src/pptx-out";
-import { pageHtml } from "../src/takumi-profile";
 import { deviceItems, devicePng } from "../src/look";
 import { lockupItems } from "../src/page";
 import * as print from "../src/print";
@@ -67,21 +66,7 @@ describe("deck look", () => {
   });
 });
 
-describe("profile look", () => {
-  it("carries no device pattern (a banned ornament, 4sh), in both "
-    + "directions", () => {
-    for (const v of [en, ar]) {
-      const html = pageHtml(identity, v, stats());
-      expect(html).not.toMatch(/background-image/);
-      expect(html).toContain(`dir="${v.dir}"`);
-    }
-  });
-  it("sets a supplied photograph edge to edge at the top", () => {
-    const hero = "data:image/jpeg;base64," + JPEG.toString("base64");
-    expect(pageHtml(identity, en, stats(), { hero })).toContain(
-      `<img src="${hero}"`);
-    expect(pageHtml(identity, en, stats())).not.toContain("<img");
-  });
+describe("brand device", () => {
   it("draws the device in tone, not at full strength", () => {
     const a = devicePng(identity, "orbit", 200, 100, "#0B4F6C", 0.1);
     const b = devicePng(identity, "orbit", 200, 100, "#0B4F6C", 0.5);
