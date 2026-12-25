@@ -1,4 +1,4 @@
-// The sound seat picks a film's bed from the licensed library's tracks,
+// The film-editor seat picks a film's bed from the licensed library's tracks,
 // or none, through the loop (action music-sound).
 import { withUsage } from './usage.mjs';
 
@@ -7,7 +7,7 @@ export async function pickBed({ o, film, rows }) {
   const { generateWith } = await import('./gen-loop-ports.mjs');
   const { claudeAsk } = await import('./claude-ask.mjs');
   const ask = o.ask ?? ((c) => withUsage({ job: o.job,
-    step: `social-film-${c.step}`, role: 'media-generation',
+    step: `social-film-${c.step}`, role: 'generation-specialist',
     service: 'social-content', root: o.jobsRoot }, () => claudeAsk(c)));
   const script = film.shots.map((s) => ({ scene: s.scene, line: s.line }));
   const lines = rows.map((r) => JSON.stringify({ id: r.id,

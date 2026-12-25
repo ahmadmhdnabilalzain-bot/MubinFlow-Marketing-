@@ -3,7 +3,7 @@
 An example for the fixture client Hayyak Fitness. Fictional.
 
 - Piece: five replies on a thread about a billing fault, version 1
-- Author: `community-manager`
+- Author: `social-media-manager`
 - Reviewer: `gulf-reader`
 - Sheet: `arabic-brand-sheet` v1, signed off (social: Gulf,
   asked for by the client)

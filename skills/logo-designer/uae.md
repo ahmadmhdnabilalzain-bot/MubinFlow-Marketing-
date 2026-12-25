@@ -1,4 +1,4 @@
-# The UAE angle for the logo designer
+# The UAE angle for the Brand Identity Designer
 
 Verified: 2026-12-14
 

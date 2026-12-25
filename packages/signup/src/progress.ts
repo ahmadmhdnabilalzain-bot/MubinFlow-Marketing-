@@ -1,5 +1,5 @@
 // How far the study of a new client has got, in the client's own
-// terms: the brief, the nine assessments and the recommendation. A
+// terms: the brief, the seven assessments and the recommendation. A
 // stage is done once its document is signed off (or released); begun
 // once a version exists; otherwise it waits. Nothing of a document's
 // content is read, only its name and status.

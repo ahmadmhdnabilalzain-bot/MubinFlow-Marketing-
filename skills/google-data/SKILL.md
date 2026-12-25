@@ -16,7 +16,7 @@ description: >-
 
 ## What this pack is for
 
-Used by the marketing analyst, the SEO specialist, the trend analyst
+Used by the marketing analyst, the SEO specialist, the social media manager
 and client onboarding. Three services, one rule: every call has a
 price, a quota and terms, so decide the question first, then the
 cheapest call that answers it.

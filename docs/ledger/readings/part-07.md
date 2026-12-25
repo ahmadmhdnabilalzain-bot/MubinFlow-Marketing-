@@ -210,7 +210,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   copywriting and hook psychology, analytics and reporting, and
   community, crisis and local rules. Two sample questions per part.
 - **Meaning**: the social-media-manager sits the exam, with the
-  copywriter and community-manager packs it hands work to. The
+  copywriter and social-media-manager packs it hands work to. The
   owner's sample questions and the full exam are held out: kept in
   the lead's private notes, never pushed, never copied into a pack.
   Packs are taught the topics, not the answers. The exam is answered

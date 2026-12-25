@@ -71,8 +71,8 @@ credits-and-costs.md, bulk-and-pagination.md) and
    - the 5 best pieces (link, what they do, why they work);
    - what the app must be able to make to match this account: a list
      of capabilities, each mapped to our agent and tool (for example
-     generation-specialist on Higgsfield Seedance 2.5, colourist,
-     sound-designer on ElevenLabs, arabic-editor), with a verdict per
+     generation-specialist on Higgsfield Seedance 2.5, film-editor
+     on ElevenLabs, arabic-editor), with a verdict per
      capability: Can today, Close, Gap, and what closes a gap;
    - people: where a piece shows a person, judge it as made with an
      AI character (owner, 4cq: clients accept AI characters). Say

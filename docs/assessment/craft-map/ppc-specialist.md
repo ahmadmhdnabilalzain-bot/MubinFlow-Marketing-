@@ -132,7 +132,7 @@ missing is stated.
 - Direct publisher buys and sponsorships: **held**.
   `ppc-specialist/playbooks/direct-publisher-buys.md`
 - Audio, podcast and radio digital: **held**. `uae-media-buying/audio-radio.md`
-- Pinterest, X and Reddit ads: **held**.
-  `ppc-specialist/library/l2/pinterest-x-reddit.md`
+- X and Reddit ads: **held**.
+  `ppc-specialist/library/l2/x-reddit.md`
 
 Continues in ppc-specialist-2.md.

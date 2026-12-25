@@ -4,7 +4,7 @@ Verified: 2026-12-13
 
 **Trigger**: a brief needs code beyond a theme or builder: a custom front end, a
 function, a database, sign-in, a webhook, an email template or an AI feature.
-**Inputs**: the signed brief or `landing-page-spec`, the client's access list,
+**Inputs**: the signed brief or page brief, the client's access list,
 `measurement-plan`, design and copy in both languages, the budget and who
 maintains the site after hand-over. **Output**: an engineering note (format
 below) beside the `landing-page-build` or the site's hand-over notes

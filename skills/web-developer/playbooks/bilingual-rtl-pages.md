@@ -16,7 +16,7 @@ Verified: 2026-12-16
 store has "a partial Arabic version" (Rimal Roastery).
 **Inputs**: approved Arabic copy from the copywriter (never machine
 translate and publish), brand fonts from the graphic-designer,
-`landing-page-spec`.
+page brief.
 **Output**: Arabic and English versions with matching tracking, in the
 `landing-page-build` and checked in the `qa-report`.
 

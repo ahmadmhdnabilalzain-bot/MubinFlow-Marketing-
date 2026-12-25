@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"486aaee9c1",
+   "hash":"021b8adb60",
    "tags":[
    "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
@@ -74,7 +74,7 @@
   ]},
   {"file":
    "defaults.md",
-   "hash":"2fea36ec5f",
+   "hash":"84c1dc72cc",
    "tags":[
    "library","defaults","reason","clients","logo","name","lines","social"
   ],"sections":[
@@ -86,7 +86,7 @@
    [67,3,"Logo"],
    [98,3,"Website"],
    [130,3,"Social post"],
-   [160,3,"Brochure, profile and report"],
+   [160,3,"Presentation slides"],
    [187,3,"Film"],
    [207,3,"Copy"],
    [226,2,"The moves log"],
@@ -166,7 +166,7 @@
   ]},
   {"file":
    "routine.md",
-   "hash":"fa5b8e4300",
+   "hash":"fca0767446",
    "tags":[
    "done","route","steps","benchmark","three","tells","idea","never"
   ],"sections":[
@@ -656,9 +656,9 @@
   ]},
   {"file":
    "gulf-wandersons.md",
-   "hash":"7642bc4f03",
+   "hash":"cab3b959e0",
    "tags":[
-   "card","loyalty","stamp","brand","business","design","drinks","form"
+   "card","stamp","brand","business","form","idea","loyalty","page"
   ],"sections":[
    [1,1,"Wandersons: the card is a travel document"],
    [15,2,"What you see"],
@@ -667,7 +667,7 @@
    [39,2,"Why it sells"],
    [44,2,"What a weak version does instead"],
    [48,2,"Lessons for our agent"],
-   [57,2,"Suits and does not suit"]
+   [56,2,"Suits and does not suit"]
   ]},
   {"file":
    "gulf-wasl.md",
@@ -2369,7 +2369,7 @@
   ]},
   {"file":
    "gaming-sports-entertainment.md",
-   "hash":"44da4a696e",
+   "hash":"07d91f153f",
    "tags":[
    "lando","norris","star","atlas","messenger","tracing","siena","screen"
   ],"sections":[

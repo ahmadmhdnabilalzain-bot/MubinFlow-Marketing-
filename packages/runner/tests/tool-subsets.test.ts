@@ -162,7 +162,7 @@ describe("a step that is not a lifecycle step", () => {
     const odd = names("copywriter", "copy-deliverable", "generate");
     expect(odd).toEqual(names("copywriter", "copy-deliverable", "start"));
     expect(odd.length).toBeLessThan(15);
-    expect(stepKindOf({ step: "generate", artifact: "proposal" }))
+    expect(stepKindOf({ step: "generate", artifact: "client-brief" }))
       .toBe("start");
     expect(stepKindOf({ step: "start", artifact: "consult" as never }))
       .toBe("consult");
@@ -278,7 +278,7 @@ describe("a compact schema", () => {
       .find((x) => x.name === "artifact_submit")!;
     const was = JSON.stringify(c.inputSchema).length;
     const now = JSON.stringify(compactSchema(c.inputSchema)).length;
-    expect(was).toBeGreaterThan(18_000);
+    expect(was).toBeGreaterThan(17_000);
     expect(now).toBeLessThan(was * 0.5);
   });
   it("leaves a schema with no repeat as it was", () => {

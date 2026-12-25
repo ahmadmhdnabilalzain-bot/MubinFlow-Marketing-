@@ -2,7 +2,6 @@
 // and accept the terms, choose a tier, pay on the hosted page. The
 // client is made in the Store; its owner's session is the host's.
 import {
-  MARKETING_SIGNUP_COMING,
   marketingOrderPlanKey, marketingPeriodKey, marketingPeriodOrderId,
 } from "@payroll/contract";
 import {
@@ -224,10 +223,6 @@ export function createFlow(d: FlowDeps) {
       service?: string, changes?: string):
     Promise<R<{ order: Order; job?: string;
       watchedBy: MarketingStepAgent }>> {
-      if ((MARKETING_SIGNUP_COMING as readonly string[])
-        .includes(service ?? "")) {
-        return refuse("service-coming", "That service is coming soon.");
-      }
       // a social service is a month in full whatever days came with it
       // (LEDGER 4uo): the gate decides, not the page that sent the form
       const period = periodOfChoice(isMonthly(service)

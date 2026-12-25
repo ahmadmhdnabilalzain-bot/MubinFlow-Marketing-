@@ -57,7 +57,7 @@ Imagery (see `frameworks/photo.md`)
   fits the audience, and no AI-made person without clearance
   (`compliance` `ai-generated-content.md`).
 
-Formats (see `frameworks/packaging-and-finishing.md`, `frameworks/print.md`)
+Formats (see `frameworks/print-finishing.md`, `frameworks/print.md`)
 - Print: heavy stock, spot varnish, blind emboss, foil for the mark
   only. Foil and emboss need artwork prepared separately and an
   approved sample [S74].

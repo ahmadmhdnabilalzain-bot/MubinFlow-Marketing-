@@ -55,7 +55,7 @@ Hard cuts carry most of a trailer. Add only these:
   same way.
 - Dip to black, 6 to 12 frames: before the title and the date.
 - Designed flash: a white or warm frame of 1 to 2 frames on a hit,
-  made by the `compositor`; never a default dissolve or a crossfade of
+  made in the composite pass; never a default dissolve or a crossfade of
   two moving shots.
 - Match cut on shape or motion: a wheel to a sun; use rarely.
 
@@ -82,7 +82,7 @@ Layers, each with frames: tone under the mark; bed (engine, wind, room);
 riser into each act; reverse swells before the silence; whooshes on
 whips; impacts and sub drops on the drop and on hit points; stingers on
 cards; a designed silence; the button. Cut picture to the music grid, but
-let the music be cut to whole bars by the `sound-designer`, never
+let the music be cut to whole bars in the sound pass, never
 stretched. Ask for stems: music, effects and ambience separate, so a
 textless version and a short version can be made. [judgment]
 

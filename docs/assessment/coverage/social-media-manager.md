@@ -60,7 +60,7 @@ Q). "Before" was read from the pack, not from file names.
     - After: Matches. `playbooks/creator-and-ugc-programme.md`. SB12.
 14. Community management and social listening
     - Before: Partial (`community-management.md`).
-    - After: Matches (route to community-manager and social-listening).
+    - After: Matches (route to community and social-listening).
       `playbooks/listening-to-ideas.md`. SB13.
 15. Paid social creative alignment
     - Before: Partial (`boost-handoff.md`).

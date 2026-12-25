@@ -75,16 +75,6 @@ export const HostConfigSchema = z.strictObject({
   secrets: z.record(Name, EnvName).default({}),
   connectors: z.strictObject(Object.fromEntries(CONNECTORS.map((c) =>
     [c, Platform.optional()]))).default({}),
-  email: Switch.extend({ region: z.enum(["us", "eu"]).default("us"),
-    keySecret: Name.optional(),
-    /** Who the mail is from, until each client has a domain of its own.
-     * The unsubscribe address comes from `app.origin`. */
-    sending: z.strictObject({ domain: z.string(), fromAddress: z.string(),
-      fromName: z.string().optional() }).optional(),
-  }).default({ on: false, region: "us" }),
-  whatsapp: Switch.extend({ tokenSecret: Name.optional(),
-    appSecret: Name.optional(), verifyToken: Name.optional() })
-    .default({ on: false }),
   vendors: z.strictObject({
     /** The agents' model: the metered interface when its key opens. */
     model: Vendor.extend({ tier: z.enum(["start", "build", "scale"])
@@ -241,9 +231,6 @@ export function usedSecrets(c: HostConfig): string[] {
     if (p?.on) out.push(p.app?.idSecret, p.app?.secretSecret,
       p.adsApp?.idSecret, p.adsApp?.secretSecret);
   }
-  if (c.email.on) out.push(c.email.keySecret);
-  if (c.whatsapp.on) out.push(c.whatsapp.tokenSecret,
-    c.whatsapp.appSecret);
   for (const x of [v.model, v.publicProvider, v.google,
     ...Object.values(v.media)]) if (x?.on) out.push(x.keySecret);
   if (v.stripe.on) out.push(v.stripe.keySecret, v.stripe.webhookSecret);

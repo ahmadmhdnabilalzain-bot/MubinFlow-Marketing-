@@ -63,8 +63,6 @@ Help Center is the limit a person meets [S16602][S16604].
 - YouTube Short 3 minutes; bumper 5 to 6 seconds [S45][S19].
 - WhatsApp image 5 MB, video 16 MB, document 100 MB [S47].
 - Google Business Profile photo 5 MB, video 30 s and 75 MB [S3].
-- Email (advice only, not sold): HTML under 102 KB (aim under 85 KB)
-  [S49][S50].
 
 ## Display banners that cover most buys
 - 300x250, 728x90, 160x600, 300x600, 320x50, 970x250 [S20].
@@ -83,7 +81,7 @@ Help Center is the limit a person meets [S16602][S16604].
 Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S12] [S35]
 [S36] [S37] [S45] [S11] [S14] [S5] [S16] [S23] [S34] [S2] [S33] [S1] [S38]
-[S126] [S13] [S26] [S22] [S20] [S19] [S47] [S3] [S49] [S50].
+[S126] [S13] [S26] [S22] [S20] [S19] [S47] [S3] [S50].
 Not readable today (bot check, script-only page or empty): [S32] [S46]. Lines
 resting only on them keep the earlier dated reading and are [unverified] until
 the page is read.

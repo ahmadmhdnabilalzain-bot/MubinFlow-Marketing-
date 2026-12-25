@@ -384,8 +384,8 @@ Line 1: id, old grade > new grade, call, unit. Then the later entry and a note.
     each row to an eval.
 4cc | partial > partial | lead | U10
   later: none found
-  note: 28 bars for 31 agents: film-producer, logo-designer and
-    business-kit-designer have none. Add a test that every org agent has
+  note: bars are missing for film-producer and logo-designer;
+    have none. Add a test that every org agent has
     docs/assessment/bars/<id>.md.
 4e | partial > partial | lead | U10
   later: none found
@@ -401,7 +401,7 @@ Line 1: id, old grade > new grade, call, unit. Then the later entry and a note.
   later: none found
   note: Gate "built" rows on a dated run file in Backed by
 4hg | partial > partial | lead | U10
-  later: 4hh: Opus for four of 31 agents
+  later: 4hh: Opus for four agents
   note: Opus set check.
 4dr | partial > partial | lead | U34
   later: none found

@@ -11,15 +11,9 @@ reading distance.
 
 ## The job, brief to hand-in
 
-- [Environmental and print work](print-and-site-to-handoff.md):
-  read first; steps, quality gate and design note.
 
 ## Topics
 
-- [wayfinding](wayfinding.md): read for journeys, sign families,
-  symbols, bilingual signs, letter height.
-- [stand-design](stand-design.md): read for exhibition stands, sight
-  lines, venue rules, graphics hand-off.
 - [print-vendor-and-proofs](print-vendor-and-proofs.md): read for
   vendor briefs, proof types, reading a proof, Delta E.
 - [wide-gamut](wide-gamut.md): read for Display-P3, oklch, HDR,
@@ -33,7 +27,5 @@ reading distance.
 
 ## Worked examples (fictional)
 
-- [waha-clinic-wayfinding](waha-clinic-wayfinding.md): clinic wayfinding
-  with a sign schedule and a Ramadan layer.
 - [marsa-pack-proof-and-lettering](marsa-pack-proof-and-lettering.md):
   label lettering, wide-gamut green and a signed proof.

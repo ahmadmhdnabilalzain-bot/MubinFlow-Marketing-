@@ -3,11 +3,11 @@
 Same caveats as part 1.
 
 =====================================================================
-3. COMMUNITY-MANAGER
+3. Community
 =====================================================================
 Job: answers the client's audience (comments, DMs, reviews) in Arabic, English
 and mixed writing; makes community-rules and engagement-log; reports to the
-Account Manager (agents/community-manager/agent.md).
+Account Manager (agents/social-media-manager/agent.md).
 
 Knowledge now
 - Own pack: 39 files, about 22,700 words, only about 23 source URLs (the
@@ -38,7 +38,7 @@ Capabilities
 - Facebook Pages tools were not read for this pack (tools.md says so).
 
 Senior benchmark (sources)
-Specs read: Tactical, Community Manager, global tourism brand
+Specs read: Tactical, Social Media Manager, global tourism brand
 (linkedin.com/jobs/view/4499253488);
 Kayali, Community Management Executive
 (linkedin.com/jobs/view/4499238140,

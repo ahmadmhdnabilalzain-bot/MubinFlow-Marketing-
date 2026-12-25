@@ -3,26 +3,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { checkStore } from '../skills/copywriter/scripts/store-copy-check.mjs';
 
 const REPO = path.resolve(import.meta.dirname, '..');
 const PACK = path.join(REPO, 'skills/copywriter');
 const read = (p) => fs.readFileSync(path.join(PACK, p), 'utf8');
 const D = 'library/l8/';
 const TOPICS = [
-  'site-copy', 'email-craft', 'push-and-chatbot-copy', 'app-store-copy',
-  'case-study-and-white-paper', 'brochure-deck-packaging', 'job-ads',
+  'site-copy', 'case-study-and-white-paper', 'deck-and-proposal', 'job-ads',
   'story-craft', 'rhetoric-and-rhythm', 'humour',
-  'arabic-saj-and-wordplay', 'billboard-and-speech',
-  'plain-language-access', 'defend-and-concede', 'writer-designer-pair',
+  'arabic-saj-and-wordplay', 'plain-language-access',
+  'defend-and-concede', 'writer-designer-pair',
   'copy-operations-and-mentoring', 'ghostwriting', 'award-jury-copy',
 ];
-const EXAMPLES = ['l8-store-listing-rasid', 'l8-case-study-najm',
-  'l8-board-and-lockup-sahaab'];
+const EXAMPLES = ['l8-case-study-najm'];
 const ALL = [...TOPICS, ...EXAMPLES].map((n) => `${D}${n}.md`);
-const PLAYBOOKS = ['site-copy', 'push-and-chatbot-copy', 'app-store-copy',
-  'case-study-and-white-paper', 'brochure-deck-packaging', 'job-ads',
-  'billboard-and-speech', 'defend-and-concede', 'writer-designer-pair',
+const PLAYBOOKS = ['site-copy', 'case-study-and-white-paper',
+  'deck-and-proposal', 'job-ads',
+  'defend-and-concede', 'writer-designer-pair',
   'copy-operations-and-mentoring', 'ghostwriting'];
 
 test('1 every topic has a file at the bar: trap, Choosing, why not', () => {
@@ -37,27 +34,16 @@ test('1 every topic has a file at the bar: trap, Choosing, why not', () => {
   }
 });
 
-test('1 sources S9700 to S9706 are listed with a read date and cited', () => {
+test('1 the unit\'s remaining sources are listed, dated and cited', () => {
   const src = read('sources.md');
   const body = TOPICS.map((n) => read(`${D}${n}.md`)).join('\n');
+  // 9700 and 9701 went with the app-store page (5di)
   for (let id = 9700; id <= 9706; id++) {
+    if (id < 9702) continue;
     assert.ok(src.includes(`## S${id}\n`), `S${id} missing`);
     assert.ok(body.includes(`[S${id}]`), `S${id} is never cited`);
   }
   assert.ok(!src.includes('## S9707\n'), 'unexpected source id');
-});
-
-test('2 what was run is said, and the claims match the script', () => {
-  const ex = read(`${D}l8-store-listing-rasid.md`);
-  assert.ok(ex.includes('keyword repeats the app name: "rasid"'));
-  const bad = checkStore('apple', { keywords:
-    'instalments,bills,split,budget,rasid,pay' }, 'Rasid Wallet');
-  assert.deepEqual(bad.findings, ['keyword repeats the app name: "rasid"']);
-  const good = checkStore('play', {
-    name: 'Rasid: Bills and Instalments',
-    short: 'Split any bill into 2 to 4 payments. ' +
-      'See every cost before you confirm.' });
-  assert.equal(good.ok, true);
 });
 
 test('3 a playbook per area with steps and gate; fixtures', () => {
@@ -71,13 +57,6 @@ test('3 a playbook per area with steps and gate; fixtures', () => {
     assert.ok(/Rasid|Najm|Sahaab/.test(t), `${n} has no fixture`);
     assert.ok(/invented/i.test(t), `${n} not marked invented`);
   }
-});
-
-test('4 the script has two cases, one an edge', () => {
-  const t = read('scripts/store-copy-check.test.mjs');
-  assert.ok((t.match(/^test\(/gm) ?? []).length >= 2);
-  assert.ok(/edge/i.test(t), 'no edge case');
-  assert.equal(checkStore('play', { short: 'x'.repeat(81) }).ok, false);
 });
 
 test('5 at least 30 questions, a third expert, eight selection', () => {
@@ -117,5 +96,5 @@ test('7 the craft maps mark the topics held with their file', () => {
   const maps = ['copywriter.md', 'copywriter-2.md'].map((f) => fs.readFileSync(
     path.join(REPO, 'docs/assessment/craft-map', f), 'utf8')).join('\n');
   const held = (maps.match(/copywriter\/library\/l8\//g) ?? []).length;
-  assert.ok(held >= 18, `only ${held} map lines point at library/l8`);
+  assert.ok(held >= 12, `only ${held} map lines point at library/l8`);
 });

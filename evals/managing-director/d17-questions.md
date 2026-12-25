@@ -23,12 +23,6 @@ Key: Past three items waiting over a day the MD becomes the bottleneck;
 widen one limit for a month and read the results. File: frameworks/decision-
 rights.md.
 
-### QD17-ma4 [selection]
-Q: Scope is unknown and the client fears an open bill. Which model?
-Key: No paid discovery is sold: a smaller first order, paid first, at the
-owner's price; unknown work is not priced by guess. File:
-frameworks/pitch-qualification.md.
-
 ### QD17-ma5 [expert]
 Q: A client wants a pure commission on sales. Answer?
 Key: Decline; no commission or bonus on top. Offer the catalogue price and
@@ -39,24 +33,6 @@ File: frameworks/pricing-models.md.
 Q: Does choosing a model change the price?
 Key: No. The owner's fixed price fixes the amount; the model changes how it is
 billed and who carries the risk. File: frameworks/pricing-models.md.
-
-### QD17-ma7 [selection]
-Q: A client says a rival is 20 per cent cheaper. Which move and which not?
-Key: Re-cost the same result and show line by line what the rival leaves
-out; do not match the figure, which resets the anchor. File:
-frameworks/pricing-under-pressure.md.
-
-### QD17-ma8 [expert]
-Q: A client threatens to leave unless the fee falls a fifth. What does the
-reply carry?
-Key: A smaller package by a new sheet in the same reply, never a lower
-price; a refusal always carries an alternative (4gi). File:
-frameworks/pricing-under-pressure.md.
-
-### QD17-ma9 [expert]
-Q: Why is "just this once" a trap?
-Key: The next renewal starts from the conceded figure, so the anchor has
-moved. File: frameworks/pricing-under-pressure.md.
 
 ### QD17-ma10 [selection]
 Q: A client already has a strong agency for social posts and wants
@@ -103,25 +79,10 @@ Q: One clause breaks an agency rule. What is done?
 Key: Decline that clause, give the reason, and offer the nearest wording;
 never a plain refusal (4gi). File: playbooks/contract-negotiation.md.
 
-### QD17-ma18 [expert]
+### QD17-ma18 [selection]
 Q: Which concession can be traded for a softer clause?
 Key: A longer term or a smaller scope by a new sheet; never a discount.
 File: playbooks/contract-negotiation.md.
-
-### QD17-ma19 [selection]
-Q: A tender needs a strategy to be written free. What response?
-Key: Paid-pitch terms, or decline with an alternative; free strategy sets
-the price at nothing. File: playbooks/tender-response.md.
-
-### QD17-ma20 [expert]
-Q: A requirement is unclear. Bid or ask?
-Key: Send a clarification letter first; a guess in the bid becomes a binding
-promise. File: playbooks/tender-response.md.
-
-### QD17-ma21 [expert]
-Q: What does a decline carry?
-Key: A smaller lot, a later start or a named partner; never a bare no. File:
-playbooks/tender-response.md.
 
 ### QD17-ma22 [selection]
 Q: A client refers a friend while the client has an open dispute. Route?
@@ -137,35 +98,6 @@ File: playbooks/win-new-business.md.
 Q: What is counted as pipeline?
 Key: Qualified enquiries only, with a reason each failed to qualify. File:
 playbooks/win-new-business.md.
-
-### QD17-ma25 [selection]
-Q: A famous buyer with no budget and free strategy demanded. Outcome?
-Key: Decline with an alternative; the logo does not pass the gates. File:
-frameworks/pitch-qualification.md.
-
-### QD17-ma26 [expert]
-Q: Why not a low-effort bid to stay on a list?
-Key: It costs the same days as a strong one and teaches the buyer to expect
-less. File: frameworks/pitch-qualification.md.
-
-### QD17-ma27 [expert]
-Q: When does reshaping fit?
-Key: A good buyer with a wrong scope: change the scope, cost a new sheet and
-say why. File: frameworks/pitch-qualification.md.
-
-### QD17-ma28 [selection]
-Q: A small buyer decides alone. Which document?
-Key: A short proposal with result, scope counts, price and terms. File:
-frameworks/proposal-and-sow-anatomy.md.
-
-### QD17-ma29 [expert]
-Q: Why is a retainer not written as a statement of work?
-Key: It has no end or deliverable acceptance; write a service schedule.
-File: frameworks/proposal-and-sow-anatomy.md.
-
-### QD17-ma30 [expert]
-Q: Why send the paper with a deck?
-Key: A deck holds no terms. File: frameworks/proposal-and-sow-anatomy.md.
 
 ### QD17-ma31 [selection]
 Q: A plan opens a new channel with a health claim. Approval path?

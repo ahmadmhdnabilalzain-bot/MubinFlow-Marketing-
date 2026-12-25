@@ -23,7 +23,7 @@ async function make(p, tail, io) {
   const body = io.nb3Body({ prompt, refs: [],
     ratio: '4:3', tier: '1K', thinking: 'minimal' });
   const r = await io.withUsage({ job: 'INT-template-art',
-    step: 'template-art', role: 'media-generation' }, () => geminiFetch(
+    step: 'template-art', role: 'generation-specialist' }, () => geminiFetch(
     RELAY, { method: 'POST', headers: { 'content-type':
       'application/json' }, body: JSON.stringify(body) }));
   if (!r.ok) throw new Error(`art ${p.id}: ${r.status} `

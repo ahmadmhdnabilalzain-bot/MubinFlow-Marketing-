@@ -88,7 +88,7 @@ Files: `skills/compliance/promotions-and-competitions.md` (say that
 no charity exemption was found for prize draws in any source read,
 and that fundraising may need a separate permit, marked
 `[unverified]`; see `evals/creative-director/rubric-iq-story.md`
-sources S19 to S21), `skills/sound-designer/frameworks/
+sources S19 to S21), `skills/sound-design/frameworks/
 gulf-voice-shortlist.md` (the worked example still lists Khalifa,
 whom the same file now sets aside: replace him with a voice the file
 clears, or say why none), `skills/creative-director/sources.md` and

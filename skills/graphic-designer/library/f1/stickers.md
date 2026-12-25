@@ -13,7 +13,7 @@ When you need X, read from the line of Y:
 Use when a brand makes stickers for WhatsApp or other messengers,
 custom emoji for a community, GIF reactions or branded reaction
 assets. Social posts are in `playbooks/social-carousel.md`; community
-use is the community manager's; consent and brand tone are in
+use is the social media manager's; consent and brand tone are in
 `../../../compliance/SKILL.md`.
 
 ## Specification
@@ -76,7 +76,7 @@ the day and add it to `../../../platform-specs/SKILL.md` (not verified here).
 - Branded Instagram or TikTok stickers (their effects and
   sticker tools): follow the platform's own spec and review.
 - Printed stickers (physical): a different job: die lines, bleed 3 mm,
-  vinyl; see `packaging-and-finishing.md`.
+  vinyl; see `print-finishing.md`.
 
 ## Checks
 

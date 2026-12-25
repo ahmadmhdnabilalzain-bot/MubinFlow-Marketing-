@@ -144,7 +144,10 @@ const MUST = new RegExp('^## What the client must give[^\\n]*\\n'
 const KEYWORDS = { 'confirmed logo': /confirmed logo/i,
   'five details': /five details|per card person/i,
   'QR link': /qr link|its link/i,
-  'trade licence copy': /trade licence/i, shape: /shape/i };
+  'trade licence copy': /trade licence/i, shape: /shape/i,
+  'company details': /legal name/i, 'languages wanted': /languages/i,
+  'what the business does': /services/i,
+  'signature details': /name, title/i, 'mail apps': /mail apps/i };
 
 /** What is wrong with a package file, against the playbooks and sources.
  * `files` reads a path; `price` is the package price in AED. */
@@ -163,7 +166,7 @@ export function packageFaults(pkg, files, cost, price) {
         e.push(`${s.id}: playbook lacks ${g}`);
       }
     }
-    const src = files('skills/business-kit-designer/sources.md');
+    const src = files('skills/business-kit/sources.md');
     for (const id of s.sources ?? []) {
       if (!src.includes(`## ${id}\n`)) e.push(`${s.id}: no source ${id}`);
     }
@@ -184,7 +187,7 @@ const files = (p) => read(p);
 // The costing file shows cost only, in USD (pricing is parked, 4qq);
 // the price is the owner's row in org/prices.json, in AED.
 const USD = Number(/3 Logo package \| - \(-\) \| - \(-\) \| ([\d.]+)/
-  .exec(read('skills/costing-analyst/frameworks/service-costs.md'))[1]);
+  .exec(read('skills/costing/frameworks/service-costs.md'))[1]);
 const COST = Math.round(USD * 3.6725);
 const PRICES = JSON.parse(read('org/prices.json'));
 const PRICE = (PRICES.items ?? PRICES.prices ?? PRICES)
@@ -223,20 +226,50 @@ test('4ht/4hu/4hw: the checker fails each broken package', () => {
 });
 
 test('4hw: no must-give section, no deliverable (stamp playbook)', () => {
-  const book = (p) => p === 'skills/business-kit-designer/playbooks/'
+  const book = (p) => p === 'skills/business-kit/playbooks/'
     + 'make-the-stamp-artwork.md' ? '## Steps\nnone\n' : read(p);
   const e = packageFaults(JSON.parse(read(PKG)), book, COST, PRICE);
   assert.ok(e.includes('stamp: no must-give'), e.join());
+});
+
+// LEDGER 5dj: letterhead and presentation are steps of the logo service
+test('5dj: letterhead and presentation are logo steps', () => {
+  const pkg = JSON.parse(read(PKG));
+  const by = Object.fromEntries(pkg.steps.map((s) => [s.id, s]));
+  for (const [id, out, book] of [
+    ['letterhead', 'Word and print-ready PDF', 'make-the-stationery.md'],
+    ['presentation', 'PowerPoint', 'make-the-deck.md']]) {
+    assert.ok(by[id], `no step ${id}`);
+    assert.equal(by[id].owner, 'logo-designer', id);
+    assert.equal(by[id].after, 'logo', id);
+    assert.equal(by[id].deliverable, out, id);
+    assert.equal(by[id].playbook, book, id);
+    assert.ok(by[id].clientMustGive.length >= 3, id);
+  }
+});
+
+test('5dj: the service name lists letterhead and presentation', () => {
+  const s = JSON.parse(read('org/service-chats.json')).services
+    .find((x) => x.id === 'logo');
+  for (const w of [/letterhead/, /presentation/]) {
+    assert.match(s.name.en, w);
+  }
+  assert.doesNotMatch(s.name.en, /profile/i);
+  const held = JSON.parse(read('org/client-arabic/held.json')).lines;
+  const flatOf = (v) => [v].flat().join('');
+  assert.equal(flatOf(held['service-chats']['name.logo']), s.name.en);
+  assert.match(flatOf(held.logo['msg.delivery']),
+    /letterhead.*presentation/);
 });
 
 test('4ht/4hu: the logo hand-over passes the job on after confirmation',
   () => {
     const t = flat(read('skills/logo-designer/playbooks/hand-over.md'));
     assert.match(t, /once the client confirms the logo/);
-    assert.match(t, /business kit designer/);
+    assert.match(t, /business kit/);
     assert.match(t, /three business card drafts/);
     assert.match(t, /printing and making the physical stamp are not/);
-    const stamp = flat(read('skills/business-kit-designer/playbooks/'
+    const stamp = flat(read('skills/business-kit/playbooks/'
       + 'make-the-stamp-artwork.md'));
     assert.match(stamp, /no licence, no stamp/);
     assert.match(stamp, /two versions, a blue and a black/);

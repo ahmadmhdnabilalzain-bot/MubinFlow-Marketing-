@@ -5,8 +5,7 @@ Verified: 2026-12-10
 Use when a publisher, portal or network sells media directly and
 sends an insertion order (IO). It is the binding spend agreement: no
 creative goes out and no money is committed until it is checked and
-signed by people with authority on both sides. Workflow:
-[direct publisher buys](../playbooks/direct-publisher-buys.md).
+signed by people with authority on both sides. 
 
 ## Fields every IO must carry
 

@@ -72,7 +72,7 @@ pack; UAE facts to the [uae-market](../uae-market/SKILL.md) pack.
 - [Entity and brand signals](entity-and-brand-signals.md): read when
   fixing brand facts across the web or building knowledge-base entries.
 - [Third-party citations](third-party-citations.md): read when
-  planning digital PR, reviews or directory work aimed at AI answers.
+  planning reviews or directory work aimed at AI answers.
 - [Shopping and local](shopping-and-local.md): read when a client sells
   products or serves a local area.
 - [Agent readiness](ai-agent-readiness.md): read when a client wants AI

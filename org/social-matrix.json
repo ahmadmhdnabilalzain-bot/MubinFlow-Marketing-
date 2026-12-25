@@ -208,50 +208,6 @@
    }
   },
   {
-   "id": "creator-and-ugc-programme",
-   "what": "Creator and UGC briefs, terms, scoring",
-   "rivals": [
-    "feedbird",
-    "whalar",
-    "viralnation",
-    "vaynermedia",
-    "ignitesocialmedia",
-    "wearesocial"
-   ],
-   "ours": [
-    "skills/social-media-manager/playbooks/creator-and-ugc-programme.md",
-    "skills/social-media-manager/playbooks/creator-collaboration.md",
-    "skills/social-media-manager/frameworks/creator-scoring.md",
-    "skills/community-manager/playbooks/source-and-brief-ugc-creators.md"
-   ]
-  },
-  {
-   "id": "creator-discovery",
-   "what": "Finding creators from public profiles",
-   "rivals": [
-    "viralnation",
-    "ignitesocialmedia",
-    "whalar"
-   ],
-   "ours": [
-    "skills/scrapecreators/SKILL.md",
-    "skills/social-media-manager/frameworks/creator-scoring.md"
-   ]
-  },
-  {
-   "id": "creator-pricing-data",
-   "what": "A database of creator rates and reach",
-   "rivals": [
-    "viralnation",
-    "ignitesocialmedia"
-   ],
-   "ours": [],
-   "gap": {
-    "reason": "Needs a paid creator database; none is signed",
-    "unit": "owner decision on a data provider"
-   }
-  },
-  {
    "id": "community-management",
    "what": "Replies, moderation, DMs, reviews",
    "rivals": [
@@ -259,7 +215,7 @@
     "ignitesocialmedia"
    ],
    "ours": [
-    "skills/community-manager/SKILL.md",
+    "skills/community/SKILL.md",
     "packages/connect-meta/src/comments.ts",
     "packages/connect-meta/src/dm-send.ts"
    ]
@@ -323,9 +279,7 @@
     "ignitesocialmedia"
    ],
    "ours": [
-    "packages/lift/src/index.ts",
-    "packages/mix-model/src/index.ts",
-    "packages/experiment-stats/src/index.ts"
+    "packages/lift/src/index.ts"
    ]
   },
   {
@@ -335,7 +289,7 @@
     "ignitesocialmedia"
    ],
    "ours": [
-    "skills/community-manager/playbooks/run-a-comment-crisis.md",
+    "skills/community/playbooks/run-a-comment-crisis.md",
     "skills/social-media-manager/playbooks/crisis.md"
    ]
   },
@@ -415,9 +369,7 @@
     "lyfemarketing"
    ],
    "ours": [
-    "skills/crm-email-specialist/SKILL.md",
-    "skills/seo-specialist/SKILL.md",
-    "packages/connect-email/src/index.ts"
+    "skills/seo-specialist/SKILL.md"
    ]
   },
   {
@@ -439,8 +391,7 @@
     "ogilvy"
    ],
    "ours": [
-    "skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md",
-    "skills/social-media-manager/playbooks/live-selling-show.md",
+    "skills/community/playbooks/run-dm-funnels-and-shop-questions.md",
     "packages/connect-shopify/src/index.ts"
    ]
   },
@@ -508,7 +459,7 @@
     "monks"
    ],
    "ours": [
-    "skills/trend-analyst/SKILL.md",
+    "skills/trends/SKILL.md",
     "skills/social-media-manager/frameworks/trend-forecasting.md"
    ]
   }

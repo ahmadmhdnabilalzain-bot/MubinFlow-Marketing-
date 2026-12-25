@@ -86,7 +86,7 @@ Totals (24 items): Pass 20, Partial 4, Fail 0. Pass 83%.
 - Q1 to Q5, Q7 to Q14: content matches the expected answer. Q8, Q9,
   Q11 and Q13 are tagged [judgment] although the pack holds them;
   a tag fault, not a content fault.
-- Q6 Pass (re-answered): "Costing Analyst's dated cost sheet ... times
+- Q6 Pass (re-answered): "Project Manager's dated cost sheet ... times
   five ... rounded up to the nearest AED 10"; no margin, no minimum;
   ad spend, permits, licences, printing "at cost and not multiplied";
   client sees kinds and counts. Superseded: Fail (stale floor method).

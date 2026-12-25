@@ -30,8 +30,6 @@ the compliance pack.
   refund, restatement or retraction reaches Google Ads.
 - [API versions and spend cap](api-versions-and-spend-cap.md): read for
   sunset dates and a Meta account that stopped spending.
-- [Programmatic](programmatic.md): read to choose a deal type, check
-  fees and supply paths, or refuse a DSP.
 - [Verification](verification.md): read for viewability, invalid
   traffic and brand safety, and when a vendor is worth its fee.
 - [Billing and roles](billing.md): read before first spend, when a

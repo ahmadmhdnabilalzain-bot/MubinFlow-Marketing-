@@ -9,12 +9,10 @@ import { Timestamp } from "./primitives";
 import { boundedData } from "./marketing-product-ids";
 
 /** Every service that has an order conversation: the one a client may
- * order, those listed as coming at sign-up, and the social and paid
- * services of org/services.json. */
+ * order, and the social and paid services of org/services.json. */
 export const MARKETING_INTAKE_SERVICES = ["website", "organic-social",
   "paid", "paid-social", "paid-search", "search-keywords",
-  "search-optimisation", "email-and-messaging", "conversion",
-  "logo-identity"] as const;
+  "search-optimisation", "logo-identity"] as const;
 export const MarketingIntakeService = z.enum(MARKETING_INTAKE_SERVICES);
 export type MarketingIntakeService = z.infer<typeof MarketingIntakeService>;
 
@@ -46,18 +44,6 @@ export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
   site: boolean; brandSource: boolean;
   required: readonly string[]; optional: readonly string[];
 }> = {
-  "conversion": {
-    site: false, brandSource: false,
-    required: ["contact", "offer", "goal", "whyUs",
-              "feel", "pages", "numbers", "language", "tools",
-              "editor", "launch"],
-    optional: [...MARKETING_CHAT_ASKED, "traffic", "licence"] },
-  "email-and-messaging": {
-    site: false, brandSource: false,
-    required: ["contact", "offer", "goal", "whyUs",
-              "feel", "channels", "list", "flows", "language",
-              "platform", "domain", "launch"],
-    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "logo-identity": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",

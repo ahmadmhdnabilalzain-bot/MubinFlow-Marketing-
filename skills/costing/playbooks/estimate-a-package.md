@@ -1,0 +1,98 @@
+# Playbook: estimate a package
+
+## Trigger
+A package is offered to a client, or the Managing Director asks what
+a package costs to make.
+
+## Inputs
+The package as offered (deliverables, counts, languages, sizes,
+durations, periods); the client's plan of post types if one exists; the
+[rate card](../frameworks/rate-card.md); the run log if any.
+
+## Steps
+0. Check the plan has post types, counts, languages, durations and
+   periods. If not, return it to its producer (the Account Manager or
+   Strategist who wrote it) with the missing fields named; do not
+   fill gaps with a typical client. Done when the plan is whole or
+   returned in writing.
+1. Write the mix at the top of the sheet: post types and counts, the
+   languages, platforms, film seconds, periods, report. Done when one
+   block holds every figure that changes the price.
+2. Map each post type to its calls
+   ([map](../frameworks/deliverable-to-service-map.md)). Done when
+   every type has agents, still counts, film seconds, voice and music.
+3. Count Claude tokens per run ([counts](../frameworks/token-budgets.md)).
+   Done when each agent run has its counted steps.
+4. Set the allowance ([pass rate](../frameworks/retries-and-rejects.md)).
+   Done when each text run has a counted step list and each generation
+   a quantity at 1 / 0.9.
+5. Price each line from the card with its date. Done when no line
+   lacks provider, model, unit, price, currency, date, source.
+6. Add the monthly lines and the shared share
+   ([shared](../frameworks/shared-and-fixed-costs.md)); read its
+   section "Monthly lines over a project term" first when the project
+   is shorter than a period or crosses periods. Done when the share
+   names its basis and each line its kind and period count.
+7. Total and convert ([formula](../frameworks/method-and-formula.md)),
+   then, for one of the two social packages only, show its told price
+   ([price rule](../frameworks/price-rule.md)); work no margin. Done
+   when the sheet shows USD, AED and the price or "price held".
+8. List the apart lines at cost. Done when each is quoted or "none".
+9. Run the [checks](../checklists/cost-sheet-checks.md), then hand the
+   sheet to the Managing Director and Operations Manager.
+
+## Several services at once
+No bundle is sold: five services only, each its own order (4rw, 4vi);
+scheduling is inside the content package (4ul).
+- Cost each service on its own sheet at its own formula
+  ([service lines](../frameworks/service-route-lines.md)); only the
+  social packages have a told price, every other one is held (4ro).
+  No discount (LEDGER 4cl, 4ml).
+- **Campaigns are ads management** (LEDGER 4un, 4uo): one service with
+  the daily replies; its price is held until cost is measured (4ro),
+  never worked from its cost lines (profile audit, build, launch,
+  optimise, report).
+- Ad spend is the client's own money on its own ad account and never
+  appears on the agency's invoice. Other pass-throughs stay at cost,
+  outside the sum ([apart](../frameworks/pass-through-lines.md)).
+- A client who wants less is sold fewer services, never a lower
+  price. Done when each service has its own sheet and cost.
+
+## Decision points
+- The plan was chosen by the agent, not the client: cost that plan;
+  a clear client request wins and is what is costed (LEDGER 4fy).
+  Record "chosen by the agent, client agreed or not yet asked", and
+  list what a clear request removed. A correction is a new sheet.
+- Mix not given: use the assumed mix in the examples, say so at the
+  top, and show the all-pictures and all-films prices.
+- An unverified rate above 10% of the total: tell the Operations
+  Manager, who tells the Managing Director before the sheet goes anywhere.
+- The client asks for a lower price: change the package (fewer films,
+  shorter, fewer languages); never the price.
+
+## Quality gate
+Checklist passes; the sheet reproduces its own total from its lines.
+
+## Output
+A cost sheet from the [template](../templates/review-cost-sheet.md).
+
+## Failure modes
+Average post used for a mixed plan; wrong model rate; seconds
+delivered used for seconds generated; stale rate; licence missing.
+
+## Effort
+About forty minutes for a new package, ten for a mix change.
+
+## Choosing
+- This playbook: a monthly social package with a plan of post types.
+  Does not fit: a single service (website, logo, kit), which runs
+  [estimate from an inquiry](estimate-from-an-inquiry.md); a package
+  over several periods with changing mix, which runs
+  [multi-period](cost-a-multi-month-package.md).
+- A client who states a ceiling: [fit to a budget](
+  fit-a-package-to-a-budget.md), not a discount here.
+- Near alternative, a rate per post: quick to quote, wrong because a
+  film costs several times a picture; not chosen
+  ([mix](cost-the-post-mix.md)).
+- Costing the plan the agent chose against the plan the client asked
+  for: the client's clear request wins (LEDGER 4fy).

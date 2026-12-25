@@ -151,7 +151,7 @@ test("a call with no service is refused; so is an unknown one", () => {
 });
 
 test("same service, same prefix, whatever the role", () => {
-  const roles = ["logo-designer", "creative-director", "colourist",
+  const roles = ["logo-designer", "creative-director", "film-editor",
     "copywriter", "quality-reviewer"];
   const ks = roles.map((r) => assemble(r, REPO,
     { service: "logo-and-identity" }));

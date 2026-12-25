@@ -3,8 +3,10 @@
 import type { MarketingAdsForm } from "@payroll/contract";
 import type { AdsCreative } from "@payroll/marketing-worker-service";
 
-export const CAP = { meta: 2000, tiktok: 100, x: 255, pinterest: 500 } as
-  Record<string, number>;
+/** Snapchat's (its headline) and Reddit's (its title) are on their own
+ * pages (read 2026-12-25); LinkedIn's page names none. */
+export const CAP = { meta: 2000, tiktok: 100, x: 255, snapchat: 34,
+  reddit: 300 } as Record<string, number>;
 
 /** The words sent: every language the client chose, never fewer (5bf);
  * words too long for the platform hold the order instead. */
@@ -16,8 +18,11 @@ export function bodyOf(c: AdsCreative, form: MarketingAdsForm): string {
   return en ? c.text.en : c.text.ar;
 }
 
-/** TikTok with both languages runs one ad for each (5bf): the English
- * first, then the Arabic in the same ad group. */
+/** Platforms whose line is too short for two languages: with both, one
+ * ad runs for each (5bf). */
+export const ONE_EACH: readonly string[] = ["tiktok", "snapchat"];
+
+/** The English first, then the Arabic in the same ad group. */
 export const apart = (c: AdsCreative, form: MarketingAdsForm) =>
-  c.platform === "tiktok" && form.languages.includes("english")
+  ONE_EACH.includes(c.platform) && form.languages.includes("english")
   && form.languages.some((l) => l !== "english");

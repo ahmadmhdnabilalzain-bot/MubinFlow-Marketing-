@@ -29,7 +29,8 @@ export function orderFileOf(dir, brief, sheet) {
   fs.mkdirSync(at, { recursive: true });
   const put = (f, text) => fs.writeFileSync(path.join(at, f), text);
   put('intake.json', JSON.stringify({ brief, deliverables: { list: ['logo',
-    'business cards', 'email signatures', 'stamps'] } }));
+    'business cards', 'email signatures', 'letterhead', 'presentation',
+    'stamps'] } }));
   put('business-read.md', `${sheet.tradeName.en}: ${sheet.about.en}\n`);
   put('order.json', JSON.stringify({
     intake: { file: path.join(at, 'intake.json') },

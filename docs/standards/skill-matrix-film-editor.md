@@ -392,8 +392,7 @@ the audit that runs without a person, and render capacity.
   packages/delivery-profiles/src/dooh-check.ts,
   packages/delivery-profiles/src/dooh-legibility.ts,
   packages/delivery-profiles/tests/dooh.test.ts
-- Taught in: `deliver-the-film.md`; the out-of-home pack's film delivery
-  files, linked from the router.
+- Taught in: `deliver-the-film.md`.
 - Gap: the broadcast row is EBU R 128, not a UAE broadcaster's own
   page (none found); no cinema profile; no film of this kind made.
 
@@ -519,7 +518,7 @@ creator style, the picture side of a dub and AI-assisted post.
   packages/edit/src/narration-join-check.ts,
   packages/edit/tests/narration-join.test.ts
 - Taught in: `picture-side-of-a-dub.md`; the voice side stays with
-  the `sound-designer`.
+  the sound design pack.
 - Gap: the sync window is not measured against real dubbed shots.
 
 ### F23. AI-assisted post and close-out

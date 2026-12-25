@@ -50,8 +50,7 @@ What the sources also say, to plan around:
   on the TAMM platform; only venue owners and event organisers holding
   a relevant trade licence may register [S6501].
 - A Ras Al Khaimah road permit is renewed yearly or the board is
-  removed after expiry (details in the compliance pack,
-  [outdoor and site permits](../../../compliance/outdoor-and-site-permits.md)).
+  removed after expiry.
 
 Items with no published time (Dubai outdoor advertising permission
 under the 2020 decree, Dubai event permits, Sharjah and the other

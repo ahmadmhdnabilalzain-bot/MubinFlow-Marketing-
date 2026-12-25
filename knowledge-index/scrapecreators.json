@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"817e7feaab",
+   "hash":"54f9de1352",
    "tags":[
    "reads","public","credits","call","data","endpoint","paid","posts"
   ],"sections":[
@@ -17,7 +17,7 @@
   ]},
   {"file":
    "ad-libraries.md",
-   "hash":"6167f5a4e5",
+   "hash":"5f56741fca",
    "tags":[
    "libraries","advertisers","searched","commercial","country","dates",
    "region","company"
@@ -31,7 +31,7 @@
   ]},
   {"file":
    "adapter.md",
-   "hash":"25fd6df634",
+   "hash":"7b42426fb6",
    "tags":[
    "posts","instagram","read","credit","facebook","pages","count","lives"
   ],"sections":[
@@ -204,9 +204,9 @@
   ]},
   {"file":
    "recipes-community.md",
-   "hash":"064f51662a",
+   "hash":"00c1fe28da",
    "tags":[
-   "comments","posts","reads","reply","recipe","arabic","question","page"
+   "comments","posts","reads","reply","arabic","question","recipe","page"
   ],"sections":[
    [1,1,"Community recipes"],
    [10,2,"What comments are available"],
@@ -214,14 +214,13 @@
    [34,2,"Recipe 2: what the audience asks (rival or category)"],
    [52,2,"Recipe 3: sentiment, honestly"],
    [63,2,"Recipe 4: crisis watch"],
-   [73,2,"Recipe 5: creator comment health"],
-   [82,2,"Handling people's data"],
-   [92,2,"Traps"],
-   [104,2,"Choosing"]
+   [73,2,"Handling people's data"],
+   [83,2,"Traps"],
+   [95,2,"Choosing"]
   ]},
   {"file":
    "recipes-competitors.md",
-   "hash":"c5539b3ee4",
+   "hash":"a308669c33",
    "tags":[
    "posts","recipe","plays","rival","followers","last","credits","median"
   ],"sections":[
@@ -238,7 +237,7 @@
   ]},
   {"file":
    "recipes-trends.md",
-   "hash":"07308acfbe",
+   "hash":"a31717dd1c",
    "tags":[
    "trend","search","post","read","recipe","count","sound","videos"
   ],"sections":[
@@ -365,9 +364,9 @@
   ]},
   {"file":
    "x-twitter.md",
-   "hash":"5bedb641a5",
+   "hash":"f511a435e2",
    "tags":[
-   "posting","read","count","search","tweets","text","threads","verified"
+   "posting","read","count","search","social","tweets","text","threads"
   ],"sections":[
    [1,1,"X, Threads, Bluesky and Truth Social"],
    [7,2,"X"],

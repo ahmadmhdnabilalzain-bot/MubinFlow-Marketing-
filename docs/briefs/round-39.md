@@ -44,13 +44,12 @@ agent, and the app itself, the same honest measure.
   later; the test must pass on whatever files exist).
 - **MX2.** creative-director, copywriter, graphic-designer,
   arabic-editor, gulf-reader.
-- **MX3.** social-media-manager, community-manager, trend-analyst,
+- **MX3.** social-media-manager,
   performance-lead, ppc-specialist.
-- **MX4.** seo-specialist, cro-specialist, crm-email-specialist,
-  marketing-analyst, costing-analyst.
-- **MX5.** generation-specialist, film-editor, colourist,
-  sound-designer, compositor.
-- **MX6.** business-kit-designer and quality-reviewer, then
+- **MX4.** seo-specialist, cro-specialist,
+  marketing-analyst, project-manager.
+- **MX5.** generation-specialist, film-editor.
+- **MX6.** logo-designer and quality-reviewer, then
   `docs/standards/skill-matrix-app.md` for the product itself: what a
   client and the operator meet (sign-up, set-up, questions, plan and
   pay, work and review, figures, orders and invoices, operator

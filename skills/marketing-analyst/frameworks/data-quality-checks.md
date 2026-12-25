@@ -58,11 +58,9 @@ Each test: what to check, pass rule, what a fail means.
     opt-out is on the suppression list across tools. Pass: zero
     suppressed contacts in any send file; each row has a source and
     date of consent (compliance pack, electronic-marketing.md).
-18. **Staleness and source.** Share of rows with no engagement or order
-    in 180 days; rows with no lead source. Pass: unknown source under
-    5% `[judgment]`; stale share reported with the sunset action
-    ([list health](list-health-and-deliverability.md)). Name a date
-    for the sunset action, not "soon".
+18. **Staleness and source.** Share of rows with no engagement or order in 180
+    days; rows with no lead source. Pass: unknown source under 5% `[judgment]`;
+    stale share reported.
 
 ### Cleaning and fill tests (run when a table feeds a model or alert)
 19. **Gap type.** Each missing field marked random or patterned, with

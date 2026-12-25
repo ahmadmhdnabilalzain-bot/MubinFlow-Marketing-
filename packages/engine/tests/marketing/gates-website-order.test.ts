@@ -26,7 +26,7 @@ const askPaid = (id: MarketingArtifactId, h: MarketingHave[],
 const missing = (r: ReturnType<typeof ask>) => r.missing.map((m) =>
   m.artifact);
 // LEDGER 4lu: a website job records its brand source before concepts.
-const OWN = marketingClientFacts([], undefined, { brand: "existing",
+const OWN = marketingClientFacts([], { brand: "existing",
   brandConfirmed: true });
 
 describe("website-concept needs the intake and a council record", () => {
@@ -44,7 +44,7 @@ describe("website-concept needs the intake and a council record", () => {
     expect(missing(r)).toEqual(["client-brief"]);
   });
   it("needs the website study when the job is an upgrade", () => {
-    const up = marketingClientFacts([], undefined, { scenario: "upgrade",
+    const up = marketingClientFacts([], { scenario: "upgrade",
       brand: "existing", brandConfirmed: true });
     const r = askPaid("website-concept", base, up);
     expect(r.ok).toBe(false);
@@ -69,14 +69,14 @@ describe("website-concept needs the intake and a council record", () => {
     expect(askPaid("council-record", signed("client-brief")).ok)
       .toBe(true);
     expect(ask("council-record", []).ok).toBe(false);
-    const up = marketingClientFacts([], undefined, { scenario: "upgrade" });
+    const up = marketingClientFacts([], { scenario: "upgrade" });
     expect(ask("council-record", signed("client-brief"), up).ok)
       .toBe(false);
   });
 });
 
 describe("motion follows the client's choice", () => {
-  const moving = marketingClientFacts([], undefined, { motion: "made-3d" });
+  const moving = marketingClientFacts([], { motion: "made-3d" });
   const have = signed("website-design", "website-motion-choice");
   it("is not made for a static site, by rule", () => {
     const r = ask("website-motion", have, marketingClientFacts([],
@@ -89,7 +89,7 @@ describe("motion follows the client's choice", () => {
   });
   it("is made for 3D and for animated", () => {
     expect(ask("website-motion", have, moving).ok).toBe(true);
-    const anim = marketingClientFacts([], undefined, { motion: "film" });
+    const anim = marketingClientFacts([], { motion: "film" });
     expect(ask("website-motion", have, anim).ok).toBe(true);
   });
   it("waits for the client's own approval of the choice", () => {
@@ -118,7 +118,7 @@ describe("payment gates the build", () => {
     expect(ask("website-build", core, [], PAID).ok).toBe(true);
   });
   it("needs the motion too when the client chose 3D or animated", () => {
-    const moving = marketingClientFacts([], undefined, { motion: "made-3d" });
+    const moving = marketingClientFacts([], { motion: "made-3d" });
     const r = ask("website-build", core, moving, PAID);
     expect(missing(r)).toEqual(["website-motion"]);
     expect(ask("website-build", [...core, ...signed("website-motion")],

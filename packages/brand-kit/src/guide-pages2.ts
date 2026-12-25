@@ -70,9 +70,9 @@ export function imagery(c: Ctx): string {
 }
 
 const DEV_NAME = { tile: "Repeat", crop: "Crop", orbit: "Orbit" } as const;
-const DEV_USE = { tile: "Wrapping, tissue, backgrounds",
-  crop: "Covers and large-format; the mark bleeds off the edge",
-  orbit: "Banners and decks: the mark turns round a point" } as const;
+const DEV_USE = { tile: "Backgrounds and panels",
+  crop: "Covers; the mark bleeds off the edge",
+  orbit: "Decks and social: the mark turns round a point" } as const;
 
 export function device(c: Ctx): string {
   const g = groundOf(c, "colour"), w = 29.07, h = 30;

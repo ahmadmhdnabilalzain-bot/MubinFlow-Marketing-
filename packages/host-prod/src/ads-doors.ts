@@ -123,21 +123,21 @@ const uuid = (...w: string[]) => { const x = hex(...w);
   return `${x.slice(0, 8)}-${x.slice(8, 12)}-4${x.slice(13, 16)}-8`
     + `${x.slice(17, 20)}-${x.slice(20, 32)}`; };
 
-const OBJECTIVE = { enquiries: "leads", sales: "sales", visits: "traffic",
-  followers: "engagement", bookings: "leads", installs: "app-installs",
+/** The goals Meta is asked for; the form refuses the others on it. */
+const OBJECTIVE = { enquiries: "leads", visits: "traffic",
+  followers: "engagement", bookings: "leads",
   awareness: "awareness" } as const;
 /** The goal of the ad set that Meta takes for each objective above: an
  * ad made from a Page post is set for reach, for engagement or for
- * link clicks, never for conversions that no pixel is there to count. */
+ * link clicks. */
 const GOAL = { enquiries: "LEAD_GENERATION", bookings: "LEAD_GENERATION",
-  sales: "OFFSITE_CONVERSIONS", visits: "LINK_CLICKS",
-  followers: "POST_ENGAGEMENT", installs: "APP_INSTALLS",
+  visits: "LINK_CLICKS", followers: "POST_ENGAGEMENT",
   awareness: "REACH" } as const;
 const LANG = { english: "en", "modern-standard-arabic": "ar",
   "emirati-arabic": "ar" } as const;
 
-/** The form's destination as Meta's own plan names it (pixel, instant
- * form, store page). An instant form's ads are made from words and a
+/** The form's destination as Meta's own plan names it (instant
+ * form). An instant form's ads are made from words and a
  * stored picture, not from a post: each creative needs the picture's
  * hash kept in `ads-images`; one without is a named hold. */
 export function destinationOf(f: MarketingAdsForm, creatives: {
@@ -150,10 +150,6 @@ export function destinationOf(f: MarketingAdsForm, creatives: {
   // goal's ads are made from the client's own posts
   if (!d || ADS_GOAL_DESTINATION[f.goal as keyof typeof
     ADS_GOAL_DESTINATION] !== d.kind) return { ok: true };
-  if (d.kind === "pixel") return { ok: true, destination: {
-    kind: "website-sales", pixelId: d.pixelId, event: d.event } };
-  if (d.kind === "app") return { ok: true, destination: { kind: "app",
-    appId: d.appId, store: d.store, storeUrl: d.storeUrl } };
   const none = creatives.find((c) => !images[c.id]);
   if (none) return { ok: false, why: `the ad ${none.id} has no stored `
     + "picture for the instant form to be made from" };
@@ -197,9 +193,12 @@ export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
     // must carry the same key.
     const day = s?.plan?.startDate ?? (await storedStart(h, client, order));
     if (!day) return { ok: false, why: "the order has no stored start" };
-    return { ok: true, objective: OBJECTIVE[f.goal],
+    const goal = f.goal as keyof typeof OBJECTIVE;
+    if (!OBJECTIVE[goal]) return { ok: false,
+      why: `no Meta ad is made for the goal "${f.goal}"` };
+    return { ok: true, objective: OBJECTIVE[goal],
       start: `${day}T04:00:00.000Z`, posts, placements: ["feed"],
-      optimizationGoal: GOAL[f.goal], billingEvent: "IMPRESSIONS",
+      optimizationGoal: GOAL[goal], billingEvent: "IMPRESSIONS",
       ...(where.destination ? { destination: where.destination } : {}),
       audience: { id: uuid("audience", client, order), client,
         platform: "meta-ads", name: "UAE audience", source: "targeting",

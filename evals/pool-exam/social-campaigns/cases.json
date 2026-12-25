@@ -18,7 +18,7 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "and even Flux 3.1 for images"
+     "quote": "Flux 3.1 or Muse Image 2"
     }
    ],
    "applies": ["budget", "Nano Banana 3"],
@@ -194,7 +194,7 @@
   },
   {
    "id": "cam-08",
-   "role": "community-manager",
+   "role": "social-media-manager",
    "step": "review",
    "task": [
     "A customer comments under a paid Instagram ad of Lamsa Skincare",
@@ -208,7 +208,7 @@
      "quote": "replies to comments and DMs belong to the ads management"
     },
     {
-     "file": "skills/community-manager/checklists/reply-before-sending.md",
+     "file": "skills/community/checklists/reply-before-sending.md",
      "quote": "A log row exists with class, time and handler before sending."
     }
    ],

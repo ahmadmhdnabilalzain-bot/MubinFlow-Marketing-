@@ -6,7 +6,7 @@ PASS cam-04 ppc-specialist 90/100 (not applied: warning)
 PASS cam-05 performance-lead 100/100
 PASS cam-06 ppc-specialist 90/100 (not applied: 15 minutes)
 PASS cam-07 ppc-specialist 100/100
-PASS cam-08 community-manager 100/100
+PASS cam-08 social-media-manager 100/100
 PASS cam-09 performance-lead 100/100
 PASS cam-10 copywriter 90/100 (not applied: Ambition)
 SERVICE FAIL social-campaigns 10 cases, mean 97, failed cam-01

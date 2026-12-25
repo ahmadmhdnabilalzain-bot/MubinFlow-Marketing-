@@ -1,4 +1,4 @@
-// What a company profile says, as data: sections and blocks built
+// What the presentation says, as data: sections and blocks built
 // from the gated view. PDF, DOCX and deck all read this, so a fact
 // changes in one place and every item agrees. The order of sections
 // follows the sector (profile-structure.md); nothing is invented.
@@ -63,9 +63,9 @@ export function sections(v: View): Section[] {
     .filter((s): s is Section => s !== null);
 }
 
-/** Every string a profile prints, for the Arabic list and the checks. */
+/** Every string the sections print, for the Arabic list and the checks. */
 export function allText(v: View): string[] {
-  const out = [v.name, label("profile", v.lang)];
+  const out = [v.name];
   if (v.tradeName) out.push(v.tradeName);
   for (const s of sections(v)) {
     out.push(s.title);

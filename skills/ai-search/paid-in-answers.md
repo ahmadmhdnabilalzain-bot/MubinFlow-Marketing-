@@ -93,19 +93,6 @@ healthy, because they are what Google will serve if inventory opens.
 Re-check the Google help page each quarter [S49][judgment]. Never
 promise a client a position in AI Mode.
 
-## Bing and Copilot
-
-Microsoft Advertising announced on 19 November 2026 that ads can show
-next to AI Overviews on Bing through existing Performance Max and AI
-Max campaigns, with no separate set-up, and quoted "all markets except
-China" [S17055]. I read the quote on a trade site; Microsoft's own post
-and its market-availability help page did not open, so treat the market
-scope as relayed, not confirmed, and the Copilot placement as
-unconfirmed for the UAE [S17055]. Bing is a small share of UAE search
-page views (see [media and platforms](../uae-market/media-platforms.md)),
-so it is a footnote: plan no budget on it until Microsoft's own page
-confirms it [judgment].
-
 ## Decision rules [judgment]
 
 1. Spend on paid answers only after the organic basics pass the

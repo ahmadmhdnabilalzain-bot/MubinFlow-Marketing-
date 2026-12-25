@@ -137,7 +137,7 @@ Each: can the agency use it, and is it taught to vendor depth.
 - AnswerThePublic, AlsoAsked, forum and review mining. Use: free tiers; paid
   tiers need the owner. Depth: no. Question-mining tools are not taught
 - Meta Ad Library and TikTok Creative Center. Use: free. Depth: partly.
-  `trend-analyst/playbooks/read-ad-library.md`, `scrapecreators/ad-libraries.md`
+  `trends/playbooks/read-ad-library.md`, `scrapecreators/ad-libraries.md`
 - Platform ad-copy limits (platform-specs). Use: in the repository. Depth: yes.
   `platform-specs/ads/`
 - A/B test calculators. Use: open-source (own scripts). Depth: yes.

@@ -16,7 +16,7 @@ import {
 export const ZERNIO_PLATFORM: Record<AdsPlatform, string> = {
   meta: "facebook", tiktok: "tiktok", google: "google",
   snapchat: "snapchat", linkedin: "linkedin", x: "twitter",
-  pinterest: "pinterest" };
+  reddit: "reddit" };
 
 /** What the door needs of the connector. */
 export interface ZernioRun {

@@ -19,24 +19,20 @@ and any spend or new paid tool it would need.
 
 ## Steps
 
-1. **Pick the file.** Facebook Groups and Events:
-   [groups file](facebook-groups-and-events.md).
-   LinkedIn: [LinkedIn depth](platform-linkedin-depth.md).
-   X: [X depth](platform-x-depth.md). Snapchat Lens:
-   [Lenses](snap-lenses.md). TikTok:
-   [Shop and LIVE](tiktok-shop-and-live.md). Meta access:
-   [Business Suite map](meta-business-suite-map.md).
-   Done when the file is named in the brief.
+1. **Pick the file.** LinkedIn:
+   [LinkedIn depth](platform-linkedin-depth.md). X:
+   [X depth](platform-x-depth.md). Meta access:
+   [Business Suite map](meta-business-suite-map.md). Done when the file is named
+   in the brief.
 2. **Write the case for the platform.** The goal in one line, the
    audience and where the client's own data shows them, the capacity
    in hours, the nearest alternative and why it is not chosen (the
    "Choosing" part of the file). Done when the nearest alternative
    has a reason.
-3. **Check what costs money or contacts people.** A Lens build, Shop
-   fees, a creator, a paid boost: write each as a decision with a
-   recommendation: ad spend goes to the client, a new paid tool or
-   service to the owner, creator work is held (4so). Nothing is bought
-   or sent before then.
+3. **Check what costs money or contacts people.** A Lens build, Shop fees, a
+   paid boost: write each as a decision with a recommendation: ad spend goes to
+   the client, a new paid tool or service to the owner. Nothing is bought or
+   sent before then.
 4. **Check the live facts on the day.** Limits and eligibility change:
    open the help page or the account and record what was seen, dated,
    in the brief (the Seller Center region, the follower threshold, the
@@ -78,9 +74,7 @@ worked run is in the
   mode available [S15008].
 - Instagram trial reels: 200 followers on a professional account
   [S144].
-- Partnership ads: per-post creator permission and an approved-creator
-  list [S15011]; paid partnership label with brand approval of the
-  first tag [S15005].
+- Paid partnership label: the brand approves the first tag [S15005].
 - Scheduling: up to 25 posts a day, 30 days ahead on a public account
   [S145].
 Treat each as a dated line in the brief, never as a standing fact.
@@ -95,7 +89,7 @@ with no exit line becomes a standing cost.
 ## Traps
 
 - Opening a platform file without a case for it.
-- A fee, a creator or a Lens booked before client approval.
+- A fee or a Lens booked before client approval.
 - Access set up after the first post.
 - A pilot with no log.
 - Facts copied from an older brief without a date.

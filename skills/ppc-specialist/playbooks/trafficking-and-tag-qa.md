@@ -23,8 +23,7 @@ Signed IO, approved creative, click-through URLs, tracking plan,
    package, placement, creative. A package is placements that share
    schedule and price; a roadblock holds one brand on a page.
    A child cannot start before its parent starts.
-3. Decide tag ownership and write it down (see
-   [direct buys](direct-publisher-buys.md)).
+3. Decide tag ownership and write it down.
 4. Check the creative files: size, weight, formats, a visible border or
    background so the ad does not blend into the page, required URL or
    legal text, a version in each language the client chose (5bf), no

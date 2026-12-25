@@ -192,11 +192,6 @@ const CRAFTS = [
 const otherCraft = (file, actions) => CRAFTS.some(([page, needs]) =>
   page.test(file) && !actions.some((a) => needs.test(a)));
 
-/** Pages about what we do not sell (4uf, 4vi): in the pool, sent to no
- * call. */
-export const NOT_SOLD = ["skills/platform-specs/email.md",
-  "skills/platform-specs/sms-segments.md",
-  "skills/platform-specs/ads/dooh.md"];
 /** A list of links teaches a maker or a judge nothing; with `opened`
  * (the call's actions and the packs of the guides they opened) another
  * craft's page is out. The seat's own pack (skills/<seat>/) is not
@@ -204,7 +199,6 @@ export const NOT_SOLD = ["skills/platform-specs/email.md",
  * out. `mine`
  * is the seat's craft packs (craftPacks), or the seat's name. */
 export function wanted(file, kind, opened, mine) {
-  if (NOT_SOLD.includes(file)) return false;
   if (kind !== "study" && /(^|\/)sources\.md$/.test(file)) return false;
   if (!opened) return true;
   const pack = packOf(file);

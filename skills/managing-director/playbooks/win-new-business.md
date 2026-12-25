@@ -6,35 +6,27 @@ time and templates) and [S15502] (risk against appetite).
 We hold no call or meeting with a client (4wd): where this page says
 meet, call or live, send it in writing.
 
-Trigger: an enquiry, referral, tender notice or invitation to pitch.
+Trigger: an enquiry or a referral.
 
-Inputs: the enquiry, any brief, catalogue and price list, capacity view,
-[pitch qualification](../frameworks/pitch-qualification.md).
+Inputs: the enquiry, any brief, the catalogue, the price list and the
+capacity view.
+
 
 ## Steps
 
 1. **Log and respond.** Reply within four business hours with two
    questions about goal and budget. Done when the opportunity has a
    record with source, contact, date and stage.
-2. **Qualify.** Run the eight gates. Done when each has pass, doubt or
-   fail with a line of evidence. Decline or reshape on the rules in the
-   framework.
-2b. **Test the whole pitch list under capacity.** With several live
-   pitches, use the chances as given (a changed chance gets a dated
-   reason, both values shown). Value = fee x chance; check linked
-   pitches; plan for all wins and give a start order that fits
-   capacity; name the hiring trigger as a signal (a signed contract,
-   hours committed) and its decision date. Method and worked table:
-   [pitch qualification](../frameworks/pitch-qualification.md). Done
-   when the plan for all wins fits capacity or names the hire.
+2. **Qualify.** Check fit, capacity and that the client can pay the full
+   price first. Decline or reshape with a line of evidence.
 3. **Written intake.** Ask: the goal in numbers, what has
    been tried, who decides and by when, the budget range, what failure
-   would look like, who else is pitching. Done when you can fill the
-   situation part of the [proposal](../templates/proposal.md).
-4. **Diagnostic or proposal.** If the baseline is unknown or access is
-   needed to price, ask for them in intake first. Then price and write
-   the proposal within five business days of intake. Done when the
-   [proposal checks](../checklists/proposal-checks.md) pass.
+   would look like. Done when you can fill the
+   goal and the starting figure.
+4. **Intake, then offer.** If the baseline is unknown or access is
+   needed to price, ask for them in intake first. Then price and send
+   the offer within five business days of intake. Done when the scope is
+   counted and the price is the owner's.
 5. **Send in writing** through the client's app and email; no live
    presentation. Done when objections are logged.
 6. **Handle objections.** Price: restate value and scope, offer the
@@ -45,15 +37,11 @@ Inputs: the enquiry, any brief, catalogue and price list, capacity view,
    date; after two unanswered follow-ups mark it cold and stop. Done
    when a signed contract and the first invoice exist.
 8. **Hand over.** Brief the Account Manager and Operations Manager the
-   same day with the proposal, message notes, promises made and risks.
+   same day with the offer, message notes, promises made and risks.
    Done when the onboarding artifacts have an owner.
 
 ## Decision points
 
-- A tender: bid if the owner's fixed price can win, the scoring rewards
-  quality, and registration is in place (see [UAE angle](../uae.md)).
-  Method, contact rules and the clarification letter:
-  [tender response](tender-response.md).
 - Government-linked clients: expect longer cycles; the full price is
   still paid before work (4qs), never re-priced for financing.
 - Referral partners: reply to the partner within a day and tell them
@@ -61,47 +49,33 @@ Inputs: the enquiry, any brief, catalogue and price list, capacity view,
 
 ## Numbers to track
 
-Enquiry to qualified; qualified to proposal; proposal to signed; days
-from enquiry to signature; pitch hours per win; win rate by source.
+Enquiry to qualified; qualified to offer; offer to signed; days
+from enquiry to signature; win rate by source.
 Benchmarks are in [agency economics](../frameworks/agency-economics.md);
-use your own history after 20 proposals.
+use your own history after 20 offers.
 
 ## Quality gate
 
-No proposal without complete intake, a named decision maker and a dated
+No offer without complete intake, a named decision maker and a dated
 next step. No work before signature and full payment (4qs).
 
 ## Output
 
-Signed `proposal` or a dated decline note; a pipeline record updated.
+A signed order or a dated decline note; a pipeline record updated.
 
 ## Failure modes
 
-- Proposal as a first conversation: sent cold, it loses to the cheaper.
+- An offer as a first conversation: sent cold, it loses to the cheaper.
 - Over-promising to win: the account manager inherits it; check the
   promises list at handover.
 - Chasing weekly with no news: each follow-up adds a fact or a date.
 
 ## Effort
 
-Four to eight senior hours per proposal.
+Four to eight senior hours per offer.
 
 ## Choosing
 
-Pick the route by where the buyer is [judgment].
-
-- **A buyer who found you**: Qualify, then a scoped proposal. Why not the
-  others: A cold template loses the reason they came.
-- **A referral from a client you hold**: Warm introduction with the referrer's
-  leave. Why not the others: Sending first to a name asked for nothing.
-- **A published tender**: The tender playbook. Why not the others: A pitch
-  deck ignores their scoring.
-- **A buyer you want but who has not asked**: A short note of one useful
-  finding, once the owner agrees. Why not the others: Mass outreach
-  contacts people without cause.
-
-- Referral fits an account in good standing. It does not fit one with
-  an open dispute.
 - Contacting real people from outside is a brand decision; read the
   rule before any outreach.
 - Trap: counting enquiries as pipeline. Count qualified ones, with a

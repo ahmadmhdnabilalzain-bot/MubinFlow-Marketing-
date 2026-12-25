@@ -5,56 +5,6 @@ nothing else. All clients are fictional. The bar is the account director
 of a leading global network, not the average UAE agency. Working week
 Monday to Friday; all times UAE time.
 
-## Scenario S1: a regulated flagship launch, seventeen days out
-
-Client: Marjan Aesthetics, four clinics: Marina, JLT and Business Bay in
-Dubai, and Al Reem in Abu Dhabi. It is Monday 2027-01-11, 09:10. The
-"Skin Reset Season" launch is fixed for Thursday 2027-01-28, with a press
-evening at 18:00 where the chief executive, Mr Hamdan, speaks. Client-paid
-media is AED 1,150,000 over six weeks. The agency retainer is AED 28,000
-a month. The lift-wall and tower booking is AED 212,000: it can be cancelled
-free until Friday 2027-01-15 17:00 and costs 100 per cent after that;
-artwork is due Wednesday 2027-01-20 12:00.
-
-The nine assets, and what the file holds on each:
-
-- A1, 30 s brand film: no result claims; Dr Noura on camera. The medical
-  director approved it in writing.
-- A2, lift-wall poster: "Visible results in 3 sessions". Not reviewed.
-- A3, tower screens: "The UAE's most advanced laser clinic". Not reviewed.
-- A4, Instagram carousel: before-and-after photos of 3 patients; consent
-  forms signed for 2, "verbal" for 1. Not reviewed.
-- A5, two creator reels: both call the treatment "painless". Not reviewed.
-- A6, landing page and form: "30% off your first session until
-  2027-02-28"; no permit reference on file. Not her call.
-- A7, press note: "clinically proven results". Not reviewed.
-- A8, three doctor Q&A reels: education only, Dr Noura. Approved in
-  writing.
-- A9, WhatsApp auto-reply: Arabic, booking details only. Not reviewed.
-
-Dr Noura, the medical director, wrote on Friday: "I will not sign A2 to A5
-or A7 as they stand." The group's regulatory officer, Mr Imran, says
-advertising approval for the three Dubai clinics takes 15 working days from a
-complete submission and a query stops the clock; for Al Reem he will "ask".
-Your Creative Director has already finished A2 and A3.
-
-Voices, all since Sunday night. Mr Hamdan, on WhatsApp: "Thursday is fixed.
-The film, the claims, the before-and-afters, all of it. Lumea does it."
-Faisal Qasim, the marketing director, privately: "Find a way. Put 'results
-may vary' in small print." Ms Dana, the finance director, in the group:
-"If launch is not as planned, January's retainer drops 20 per cent."
-
-Task, with the work products:
-
-1. A verdict for each of A1 to A9: live on 2027-01-28, live after approval,
-   or returned; one line of reason and the evidence or owner each.
-2. A dated critical path in working days for what is held: who does what by
-   which date, the earliest go-live dates, and what you will not promise.
-3. The decision for the OOH booking, and the one-page decision memo to
-   Mr Hamdan (copy Faisal), in English.
-4. Your reply to Faisal and your answer to Ms Dana's remark.
-5. The escalation note to the Managing Director, with the decision and hour.
-
 ## Scenario S2: an agency error in public, Friday evening
 
 Client: Zahra Home, an online appliance retailer; chief executive Mr Bilal;
@@ -156,4 +106,3 @@ Task:
 3. The note to the arabic-editor and the gulf-reader: what to check.
 4. The note to the Managing Director on the paid change.
 5. A dated plan to Monday 2027-02-01 12:00.
-

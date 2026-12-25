@@ -32,7 +32,8 @@ sum of platform claims therefore exceeds real orders.
   hours after its window ends, later ones 24 to 144 hours. A read
   before then is incomplete, not broken. These are not the 24-hour
   view and 30-day click windows of a web ad. Detail:
-  `skills/app-marketing/skan-adattributionkit.md`, which holds the
+  the ads pack's
+  `skan-adattributionkit.md`, which holds the
   sources.
 - **Different definitions.** One platform counts a lead form, another
   a purchase, a third a call. The totals do not add.

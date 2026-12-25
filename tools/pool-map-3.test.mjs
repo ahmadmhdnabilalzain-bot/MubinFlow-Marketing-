@@ -43,7 +43,7 @@ test("1: every org/*.json and docs/standards file is in a list", () => {
   const out = loadMap(REPO).leftOut;
   for (const f of ["org/judging-hold.json", "org/seat-work.json",
     "org/prices.json", "org/pack-services.json",
-    "org/pack-file-services.json", "docs/direction/", "docs/owner/",
+    "org/pack-file-services.json", "docs/owner/",
     "docs/plan/", "HANDOVER.md", "agents/"]) {
     assert.ok(out.some((o) => o.match === f && o.why.length > 8), f);
   }
@@ -151,7 +151,7 @@ test("3: every pack of the map serves what 4on says", () => {
   const rule = (d) => m.sources.find((r) => r.match === d && !r.pattern);
   // replies are the ads management service's (4uo); the connect and
   // publishing route serves both social services (4un)
-  assert.deepEqual(rule("skills/community-manager").services,
+  assert.deepEqual(rule("skills/community").services,
     ["social-campaigns"]);
   assert.deepEqual(rule("skills/zernio").services,
     ["social-content", "social-campaigns"]);
@@ -164,9 +164,9 @@ test("3: every pack of the map serves what 4on says", () => {
 
 test("planted: a pack in a service 4on does not name fails", () => {
   const m = map();
-  m.sources.find((r) => r.match === "skills/community-manager")
+  m.sources.find((r) => r.match === "skills/community")
     .services = ["social-content", "social-campaigns"];
-  assert.match(packFaults(REPO, m)[0], /community-manager: map says/);
+  assert.match(packFaults(REPO, m)[0], /community: map says/);
   const n = map();
   n.sources = n.sources.filter((r) => r.match !== "skills/zernio"
     || r.pattern);

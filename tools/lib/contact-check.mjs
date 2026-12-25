@@ -1,0 +1,127 @@
+// The Conversion Specialist's one job in bar-compare: every page of the
+// built site, in every language, leads a visitor to contact or buy.
+// Code finds the dead ends, the specialist reads the rest, the creative
+// director signs. It runs on our own site too, once for each build.
+import path from 'node:path';
+import { register } from 'tsx/esm/api';
+import { buildOf, buildRecordOf } from './build-folder.mjs';
+import { builtPages, deadEnds } from './contact-ways.mjs';
+import { readOrderFile as readOrder, writeOrderFile as writeOrder }
+  from './hand-edit.mjs';
+import { uae } from './make-util.mjs';
+import { withUsage } from './usage.mjs';
+
+register();
+const c = await import('../../packages/contract/src/index.ts');
+
+const list = (v) => (Array.isArray(v) ? v : []);
+const SPECIALIST = 'cro-specialist';
+const SIGNER = 'creative-director';
+
+/** True while the newest build has no passing contact check. */
+export function contactDue(order) {
+  const build = buildRecordOf(order);
+  return Boolean(build) && !list(order.contactChecks).some((r) =>
+    r.record === build.stamp && r.outcome === 'pass');
+}
+
+const metered = ({ file, jobNumber, deps }, role) => (q) => withUsage({
+  job: jobNumber, step: 'contact-check', role, service: 'website',
+  root: deps.jobsRoot, spend: readOrder(file).spend }, () => deps.ask(q));
+
+const jsonIn = (text) => JSON.parse(String(text)
+  .slice(String(text).indexOf('{'), String(text).lastIndexOf('}') + 1));
+
+function askTask(pages, again) {
+  return 'You check one thing only: does every page below lead a visitor to '
+    + 'contact the business or to buy? "ways" are the links, forms and '
+    + 'buttons the page really holds. Name a fault only for a page whose '
+    + 'way is missing, hidden in its words or unclear. Owner web-developer '
+    + 'for structure, links, buttons and forms; copywriter for the words of '
+    + 'the call. Answer JSON only: {"summary":"...","findings":[{"page":'
+    + '"...","problem":"...","evidence":"...","recommendation":"...",'
+    + `"owner":"web-developer|copywriter"}]}${again
+      ? `\n\nThe director did not sign your last audit: ${again}` : ''}`
+    + `\n\n${JSON.stringify(pages)}`;
+}
+
+/** Code's dead ends and the specialist's findings, as the audit's body. */
+function bodyOf(said, pages, order, stamp) {
+  const dead = deadEnds(pages);
+  const known = new Set(pages.map((p) => p.page));
+  const own = list(said.findings).filter((f) => known.has(f.page)
+    && !dead.some((d) => d.page === f.page));
+  const findings = [...dead, ...own].map((f, i) => ({ id: `F${i + 1}`,
+    page: f.page, problem: f.problem, evidence: f.evidence,
+    recommendation: f.recommendation, owner: f.owner }));
+  return c.MarketingCroAuditBody.parse({
+    scope: { business: String(order.client ?? 'the client').slice(0, 300),
+      build: String(stamp), pages: pages.map((p) => p.page) },
+    verdict: { result: findings.length ? 'fail' : 'pass',
+      summary: String(said.summary || 'Every page read.').slice(0, 800) },
+    findings });
+}
+
+/** The audit the director signs, asked for once again if refused. */
+async function signed(ctx, pages, stamp) {
+  const order = readOrder(ctx.file);
+  let again;
+  for (let n = 0; n < 2; n += 1) {
+    const read = await metered(ctx, SPECIALIST)({ step: 'contact-check',
+      task: askTask(pages, again), files: [] });
+    const audit = bodyOf(jsonIn(read.text), pages, order, stamp);
+    const answer = jsonIn((await metered(ctx, SIGNER)({ step: 'contact-sign',
+      task: 'Sign this audit of whether every page leads to contact or buy, '
+        + 'or say why not. Answer JSON only: {"sign":true|false,"why":"..."}'
+        + `\n\n${JSON.stringify({ audit, pages })}`, files: [] })).text);
+    if (answer.sign === true) return { audit };
+    again = String(answer.why ?? 'no reason given').slice(0, 600);
+  }
+  return { refused: again };
+}
+
+export const lineOf = (f) => `${f.page}: ${f.problem}. ${f.recommendation}`;
+
+/** One talk for each who must answer, in the talk channel's shape
+ * (channel `contact-check`): the lead joins these to the shared talks. */
+export function contactTalks(entry) {
+  return ['web-developer', 'copywriter'].flatMap((who) => {
+    const mine = list(entry.audit.findings).filter((f) => f.owner === who);
+    if (mine.length === 0) return [];
+    const words = mine.map(lineOf).join(' | ');
+    return [{ channel: 'contact-check', opener: SPECIALIST, answerer: who,
+      about: `[build ${entry.record}] ${words}`, settled: false, words }];
+  });
+}
+
+async function checked(ctx, stamp) {
+  const order = readOrder(ctx.file);
+  const dir = path.resolve(path.dirname(ctx.file),
+    buildOf(order, ctx.file).dir);
+  const made = await signed(ctx, builtPages(dir), stamp);
+  if (made.refused) return { refused: made.refused };
+  const entry = { record: stamp, outcome: made.audit.verdict.result,
+    at: uae(Date.now()), signedBy: SIGNER, audit: made.audit };
+  writeOrder(ctx.file, { ...readOrder(ctx.file), contactChecks: [
+    ...list(readOrder(ctx.file).contactChecks), entry] });
+  return { entry };
+}
+
+/** { ok: true } when the build passed or none is due; { ok: false,
+ * findings } with what goes back; else why it could not be read. */
+export async function contactStep(ctx) {
+  const order = readOrder(ctx.file);
+  if (!contactDue(order)) return { ok: true };
+  const stamp = buildRecordOf(order).stamp;
+  let entry = list(order.contactChecks).findLast((r) => r.record === stamp);
+  if (!entry) {
+    const made = await checked(ctx, stamp);
+    if (made.refused) {
+      return { ok: false, code: 'failed', told: true, message: 'the creative '
+        + `director did not sign the contact check: ${made.refused}` };
+    }
+    entry = made.entry;
+  }
+  if (entry.outcome === 'pass') return { ok: true };
+  return { ok: false, findings: entry.audit.findings };
+}

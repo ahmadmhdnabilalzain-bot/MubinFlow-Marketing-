@@ -64,9 +64,7 @@ set found that past advice did not always point the right way
 [S122][S123]. So the list generates options; only a test picks.
 
 **Count rule.** Write **seven** to think with, one per distinct form,
-then cut. Test **three**, one variable each. Brief a creator **five**,
-one per type, marked by who would own it
-([creator scripts](../playbooks/creator-scripts.md)). The editor
+then cut. Test **three**, one variable each. The editor
 shoots or cuts the chosen hook **two or three ways** when the take is
 cheap. "Three hooks" in another file means the test set.
 
@@ -182,18 +180,15 @@ rule above applies.
    foreign in the first second, so write the hook in Arabic first.
 2. Address gender is decided before the first word
    ([address and gender](arabic-address-gender.md)).
-3. Voice: on-camera creator hooks need the creator's own words; give
-   the beat and the must-say, not a script they will not say
-   ([creator scripts](../playbooks/creator-scripts.md)).
-4. A greeting is a legitimate opening only when the speaker's own
-   audience expects it (a creator's usual "السلام عليكم", a majlis-style
+3. A greeting is a legitimate opening only when the speaker's own
+   audience expects it (a founder's usual "السلام عليكم", a majlis-style
    address). Then the greeting is the hook, and it carries a "you" or
    the face in the first frame. TikTok reports higher recall for
    creators who greet and higher intent for "you" in the first five
    seconds; sample not shown, so use as direction [S111]. A
    proverb as an opener must pass the Arabic gate (4me); Arabic
    lines in this file go through it.
-5. **Arabic hook patterns for the first seconds** [judgment]. Write each
+4. **Arabic hook patterns for the first seconds** [judgment]. Write each
    hook for the Arabic ear first; never translate the English line.
    - *A fact in a pair*: two verbs of equal weight and one fact,
      "نحمّص ونوصّل" (we roast and we deliver).
@@ -208,7 +203,7 @@ rule above applies.
    Say the line aloud: it must end inside the hook window, and the
    muted read must still work on screen. Pairing and rhythm are in
    [Arabic craft](arabic-craft.md).
-6. In Ramadan evening viewing and buying rise; the Social Media
+5. In Ramadan evening viewing and buying rise; the Social Media
    Manager chooses the time ([seasonal copy](../playbooks/seasonal-copy.md)).
 
 ## Who does the in-person part
@@ -267,7 +262,7 @@ the points that change a hook.
   set of the count rule above, not another count.
 - A recognisable moment beats a clever line: name the problem in the
   viewer's own words [R][Z]. Never open on the logo [X]; a greeting opens
-  only as point 4 above allows.
+  only as point 3 above allows.
 - Seeds for UAE trades are in the [hook bank](hook-starter-bank.md).
 - Sources: `[G]` owner-supplied guide, 2026-12-21; `[Z]`
   https://zeely.ai/blog/how-to-write-ad-scripts-that-convert/; `[R]`

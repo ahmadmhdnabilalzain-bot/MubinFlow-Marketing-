@@ -22,7 +22,7 @@ describe("media_make: the web developer", () => {
   it("is refused in any other document's task", async () => {
     const r = await mkRig();
     for (const art of ["generation-plan", "video-deliverable",
-      "design-deliverable", "qa-report", "landing-page-spec"]) {
+      "design-deliverable", "qa-report"]) {
       const h = await r.run(WEB, art);
       expect(said(askMake(await h.call("media_make",
         make("still-one", "key-web-2")))), art).toMatch(/^not-your-task/);
@@ -63,8 +63,7 @@ describe("media_render: the web developer", () => {
   });
   it("is refused in any other document's task", async () => {
     const r = await t9Rig();
-    for (const art of ["qa-report", "landing-page-spec",
-      "generation-plan"]) {
+    for (const art of ["qa-report", "generation-plan"]) {
       const { host } = await r.run(WEB, art);
       expect(said(ask(await host.call("media_render", shot()))), art)
         .toMatch(/^not-your-task/);

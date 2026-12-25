@@ -8,7 +8,7 @@ limit: 150 minutes. Open no pull request. Do the work yourself.
 ## Goal
 
 The owner's test is the work, not the knowledge
-(`docs/direction/2026-12-06-owner-direction-21.md`). Make one
+(`docs/history/chat-owner-2026-12-06-21.md`). Make one
 finished advert, start to end, the way the product's agents would:
 every decision taken from the knowledge packs, every document a
 senior team would write, a rendered video, its measurements and its

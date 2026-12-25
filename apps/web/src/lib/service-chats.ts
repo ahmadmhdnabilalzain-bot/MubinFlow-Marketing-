@@ -6,8 +6,7 @@ import map from "../../../../org/service-chats.json";
 
 /** `launch`: one of the five that launch together (4rw), each with its
  * own chat, `route`. `open`: a client can order it now (sign-up).
- * `intake`: the intake question set its chat uses. UGC, photography and
- * videography come later: no chat, no route. */
+ * `intake`: the intake question set its chat uses. */
 export type ServiceChat = { id: string; name: { en: string; ar: string };
   route: string | null; launch: boolean; open: boolean;
   intake: string | null };

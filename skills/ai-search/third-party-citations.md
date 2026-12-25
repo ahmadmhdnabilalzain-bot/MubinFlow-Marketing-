@@ -1,7 +1,8 @@
 # Earning third-party citations
 
 Verified: 2026-12-14. AI answers draw on sources beyond the client's
-site. Digital PR aims at the sources they already use.
+site. Work on citations aims at the sources they already use; we do no PR or
+press work.
 
 ## Evidence base
 

@@ -65,14 +65,6 @@ Expected answer: 16:9 widescreen is the default [S5122]; body 24 pt and up,
 nothing under 18 pt in a room deck [judgment]. File:
 `library/f1/slide-design.md`
 
-### Q29 (basic)
-State the pack's email layout starting values: width, button height and the
-right-to-left attributes.
-
-Expected answer: Single column 600 to 640 px; buttons bulletproof, at least 44
-px high, 16 px text; `dir="rtl"` and `lang="ar"` with right-aligned text and
-mirrored column order. File: `library/f1/email-design.md`
-
 ### Q30 (expert)
 A static sticker is 120,000 bytes at 512 x 512. What does the script
 return, and what do you cut first for an animated one?
@@ -91,16 +83,6 @@ Expected answer: Correct white balance, spot repair, light curves dodge and
 burn, one grade. A smooth plastic face breaks trust in a clinic and implies a
 changed result; no outcome claims. File: `library/f1/retouching.md`,
 `library/f1/sahaab-retouch-and-icons.md`
-
-### Q32 (selection)
-A 24 page bilingual brochure must be printed with a free budget. Pick the tool
-and say why not Canva or Inkscape alone.
-
-Expected answer: Scribus for layout (masters, styles, bleed, PDF/X), Inkscape
-for icons, GIMP for photographs; Canva lacks baseline grids and press PDF
-control; Inkscape is not a multi-page tool. Test Arabic shaping first; fall back
-to a paid tool (needs the owner). File: `library/f1/tools-scribus.md`,
-`library/f1/long-documents.md`
 
 ### Q33 (selection)
 A seasonal coffee blend launches; choose the share image and say why not a
@@ -150,4 +132,3 @@ each and say why not the same file for both.
 Expected answer: Board deck: dense, read as a document at 12 to 14 pt, answer
 first; stage deck: large type, few words, the speaker carries the detail. One
 file fails both. File: `library/f1/slide-design.md`
-

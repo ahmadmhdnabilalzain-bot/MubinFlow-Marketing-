@@ -1,9 +1,5 @@
 # Financial services and fintech
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-06. No fixture client sits here. This is the most
 regulated sector in the pack: read the flags before the channels.
 
@@ -42,9 +38,8 @@ regulated sector in the pack: read the flags before the channels.
   broker; the rule was not opened [unverified]. Other comparison sites
   were not reachable and are not named. Fees are usually per lead or
   per sale [judgment].
-- App stores and in-app messages: ID capture and first funding happen
-  in the app, so app-store listing and onboarding copy are marketing
-  [judgment].
+- App stores and in-app messages: ID capture and first funding happen in the
+  app, so onboarding sits outside our work [judgment].
 - Wallets and payment methods (Apple Pay, local card schemes, instant
   account-to-account payments): offer them in the first funding step;
   none was priced from a page opened today [unverified].
@@ -53,9 +48,7 @@ regulated sector in the pack: read the flags before the channels.
 
 ## Channels that carry the load, and the ones that waste money
 
-- Carry: Google Search on product terms; comparison and affiliate
-  partners; app-store optimisation; email and in-app messages to
-  customers; LinkedIn for business products; referral programmes.
+- Carry: Google Search on product terms; LinkedIn for business products.
 - AI Max text customisation and final URL expansion stay off for
   regulated lines unless the disclaimers are confirmed; see
   ppc-specialist frameworks/automation-controls.md.
@@ -120,22 +113,21 @@ regulated sector in the pack: read the flags before the channels.
 Same card and rates as above; CPC is assumed to rise with scale, so the
 cost per activated card rises past the AED 450 ceiling when spend grows.
 
-- Small, AED 30,000: search and email on one product. At AED 6 a
-  click: 5,000 clicks, 400 starts, 126 approved, about 69 activated;
-  AED 433 each, inside the ceiling.
+- Small, AED 30,000: search on one product. At AED 6 a click: 5,000 clicks, 400
+  starts, 126 approved, about 69 activated; AED 433 each, inside the ceiling.
 - Medium, AED 70,000: search, comparison partners, app campaigns,
   retargeting of approved audiences. At AED 7 a click: 10,000 clicks,
   252 approved, about 139 activated; AED 505 each, over the ceiling,
   so the plan needs approval-rate gains or partner leads priced per sale.
-- Larger, AED 150,000 and above: multi-product funnels, partner
-  integrations, brand and trust campaigns, CRM orchestration. At AED 8
-  a click: 18,750 clicks, about 260 activated; AED 577 each, so this
-  band is justified only by lifetime value above AED 2,300.
+- Larger, AED 150,000 and above: multi-product funnels, partner integrations,
+  brand and trust campaigns. At AED 8 a click: 18,750 clicks, about 260
+  activated; AED 577 each, so this band is justified only by lifetime value
+  above AED 2,300.
 
 ## Seasonality
 
-- Salary-cycle peaks around month end: shift bids and email to the 25th
-  to 5th and cut mid-month [judgment].
+- Salary-cycle peaks around month end: shift bids to the 25th to 5th and cut
+  mid-month [judgment].
 - Remittance peaks before Eid; Ramadan 2027 is forecast from about 8
   February and Eid Al Fitr for 9 or 10 March [S6], dates held in the
   [uae-market](../uae-market/SKILL.md) pack, file `calendar-moving.md`:
@@ -190,8 +182,7 @@ cost per activated card rises past the AED 450 ceiling when spend grows.
    steps.
 2. Weeks 3 to 8: test one product on search and one on partners;
    measure funded accounts.
-3. Weeks 9 to 12: build lifecycle messages to raise activation; report
-   cost per funded account.
+3. Weeks 9 to 12: report cost per funded account.
 
 ## How it goes wrong
 

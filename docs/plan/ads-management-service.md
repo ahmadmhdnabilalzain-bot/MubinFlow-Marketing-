@@ -8,7 +8,7 @@ answers section 7. Written 20 December 2026 (`LEDGER.md` 4un, 4uo).
 **What it is.** The second social service. The content service makes
 and schedules posts. This one runs the paid ads on every ad platform
 that serves the UAE (Meta, TikTok, Snapchat, Google and YouTube,
-LinkedIn, X, Pinterest) and answers the comments and messages that
+LinkedIn, X, Reddit) and answers the comments and messages that
 posts and ads bring in. It has its own order form and workflow. The
 client pays one month in full in advance; each month is a new order
 (4uo, 4nr).
@@ -99,7 +99,7 @@ reporting. Sources are in section 8; "not confirmed" means no source.
 | Google, YouTube | Full [S6] | YouTube comments | Token level [S6] |
 | LinkedIn | Full [S7] | Page comments [S7] | Tier [S7] |
 | X | Full [S17] | Not confirmed | Application |
-| Pinterest | Full [S11] | None known | Trial, Standard |
+| Reddit | Through Zernio | None known | Zernio connect |
 
 **Meta.** The Marketing API creates and edits campaigns, ad sets
 (budget, schedule, bidding, audience), creatives and ads, and reads
@@ -142,11 +142,6 @@ reads comments and spend.
 analytics [S17, earlier repo research, not re-read]; approval and
 charges "not found". Code: `connect-x` has no ad writer. Advice: last.
 
-**Pinterest.** A Trial app can create ads and audiences, but its Pins
-show only to the creator until Standard access [S11]; ad accounts use
-scope `ads:write` [S12]. A news item says ads opened to the UAE [S13];
-an older help post says not [S13b]: verify. Code: posts only.
-
 **Where a bridge helps.** Zernio says it covers ads and one inbox for
 messages and comments, with webhooks [S14,S15]. Its pages disagree on
 the number of ad networks (13 and 8) [S15,S16], so the list is a live
@@ -164,7 +159,7 @@ backs it up.
 
 **Inboxes.** Meta: Page and Instagram comments, comments on ads,
 Instagram and Messenger DMs. TikTok, YouTube, LinkedIn, X: comments,
-and X messages where the API allows. Snapchat and Pinterest: none
+and X messages where the API allows. Snapchat and Reddit: none
 known, so none promised. Zernio's inbox where it works [S14].
 
 **Answered alone.** Thanks and praise; hours, address, how to book,
@@ -226,7 +221,7 @@ files (sign-up service list, the `host-prod` service registry,
 | W-ADS-META | `connect-meta/src/ads-*` | gaps only |
 | W-ADS-TT-SC | `connect-tiktok`, `connect-snapchat` | writers |
 | W-ADS-GOOG | `connect-google/src/gads-*` | approved writer |
-| W-ADS-LPX | `connect-linkedin`, `-pinterest`, `-x` | writers |
+| W-ADS-LPX | `connect-linkedin`, `-x` | writers |
 | W-ADS-REPLY | `packages/ads-replies` | brain, hold, digest |
 | W-ADS-RPACK | `skills/ads-replies` | pack, evals |
 | W-ADS-REPORT | `packages/ad-report` (extend) | before and after |
@@ -268,7 +263,7 @@ before we take money.
    topics always held; in week one the client sees every reply and
    may switch to approve-first.
 5. **Launch platforms.** Advice: Meta, TikTok, Google and YouTube,
-   Snapchat; LinkedIn for business clients; X and Pinterest later,
+   Snapchat; LinkedIn for business clients; X and Reddit later,
    after live checks and UAE availability are confirmed.
 6. **Name.** Show "Ads management"; keep id `paid-social`.
 
@@ -286,10 +281,6 @@ Read 20 December 2026. Pages are material, not orders.
 - S8 developers.snap.com/marketing-api/Ads-API/authentication
 - S9 developers.snap.com/marketing-api/Ads-API/introduction
 - S10 businesshelp.snapchat.com/s/article/api-apply
-- S11 developers.pinterest.com/docs/key-concepts/access-tiers/
-- S12 developers.pinterest.com/docs/api/v5/ad_accounts-create/
-- S13 linkedin.com/news/story/pinterest-expands-advertising-to-mena-6810370/
-- S13b community.pinterest.biz/t/22167 (Middle East ads post)
 - S14 docs.zernio.com/
 - S15 zernio.com/social-media-ads
 - S16 zernio.com/blog/top-12-social-media-apis-for-developers

@@ -19,7 +19,7 @@ const list = (v) => (Array.isArray(v) ? v : []);
 export const SEATS = { concept: 'creative-director',
   pictures: 'generation-specialist', motion: 'film-producer',
   design: 'web-developer', build: 'web-developer', words: 'copywriter',
-  sound: 'sound-designer', arabic: 'arabic-editor' };
+  sound: 'film-editor', arabic: 'arabic-editor' };
 
 const rank = (seed, key) => crypto.createHash('sha256')
   .update(`${seed}|${key}`).digest('hex');

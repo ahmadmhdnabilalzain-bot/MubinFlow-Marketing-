@@ -183,7 +183,7 @@ Files this unit owns (and no other unit touches):
   `packages/marketing/tests/marketing/services/mt1-meeting.test.ts`,
   `packages/marketing/tests/marketing/services/p19-consult.test.ts`,
   `packages/marketing/tests/marketing/services/rounds-meter.test.ts`,
-  `skills/business-kit-designer/library`,
+  `skills/business-kit/library`,
   `packages/package-plan/tests/live.test.ts`
 The check for each id is in the companion file, under U06.
 

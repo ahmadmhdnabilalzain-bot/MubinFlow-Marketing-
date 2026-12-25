@@ -2,7 +2,7 @@ ROLE: WORKER
 
 HELD (LEDGER 4vt): do not start until the lead lifts this line.
 
-# W-INVOICE-DESIGN: the business-kit designer makes our invoice
+# W-INVOICE-DESIGN: the brand identity designer makes our invoice
 
 Read `docs/briefs/attachments/lean-rules.md` first and follow it.
 
@@ -21,7 +21,7 @@ order (see docs/verification/w-launch-logo.txt NOTES).
    `packages/business-kit` builders (the forms, with the invoice
    among them) instead of a stand-in, behind the pre-make gate
    (org/pre-make.json, making now open: 4vp). The maker is the
-   business-kit-designer role, given its service door
+   logo-designer role, given its service door
    (logo-and-identity pool) through the existing model door; no
    Anthropic API key or batch route (4us). Tests: the step runs the
    builders, refuses with a named reason when the gate refuses, and

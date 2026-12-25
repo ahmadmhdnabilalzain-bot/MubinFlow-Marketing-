@@ -9,7 +9,7 @@ const LETTERS = /[\u0600-\u06FF]/;
 const ROOT = new URL("../../../../../", import.meta.url);
 const SERVICES = ["website", "organic-social", "paid", "paid-social",
   "paid-search", "search-keywords", "search-optimisation",
-  "email-and-messaging", "conversion", "logo-identity"];
+  "logo-identity"];
 
 const load = async (gated: string[]) => {
   vi.resetModules();

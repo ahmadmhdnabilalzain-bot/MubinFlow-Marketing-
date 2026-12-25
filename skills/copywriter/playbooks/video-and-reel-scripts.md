@@ -18,8 +18,7 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
    length named, aim at 45. A
    film of 60 seconds or more is either teaching or a brand story
    (three acts with a want): write whichever the Creative Director's
-   brief asks, and for teaching use the
-   [long-form playbook](long-form-and-podcast-scripts.md). Done when
+   brief asks,. Done when
    seconds per beat are budgeted.
 2. **Write the hook as picture plus words.** The forms, the count rule
    and the window are in [hooks](../frameworks/verbal-hooks-retention.md)

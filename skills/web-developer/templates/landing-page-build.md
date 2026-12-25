@@ -15,8 +15,8 @@ than leave a field empty. Event rows answer the rows of the
 - Author: `web-developer`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: `landing-page-spec` v<n>, `copy-deliverable` v<n>,
-  `design-deliverable` v<n>, `measurement-plan` v<n>
+- Built from: `copy-deliverable` v<n>, `design-deliverable` v<n>,
+  `measurement-plan` v<n>
 - Reviews: `cro-specialist`: agree | change | object, <YYYY-MM-DD>
 - Sign-off: `operations-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
@@ -81,10 +81,6 @@ than leave a field empty. Event rows answer the rows of the
 - Container ID.
 - Published version name.
 
-## Experiment hooks
-- Selectors, flags and exposure events built for an `experiment-plan`,
-  or "Not applicable:" and why.
-
 ## Search basics
 - Title: the text.
 - Description: the text.
@@ -138,7 +134,7 @@ than leave a field empty. Event rows answer the rows of the
 |----|-------------------|----|
 | `ppc-specialist` | point ads at the URL once released | YYYY-MM-DD |
 | `seo-specialist` | check the search basics | YYYY-MM-DD |
-| `cro-specialist` | start the planned test with the hooks | YYYY-MM-DD |
+| `cro-specialist` | audit the page before approval | YYYY-MM-DD |
 | `marketing-analyst` | confirm each event reaches its system | YYYY-MM-DD |
 | `performance-lead` | read the build before the campaign | YYYY-MM-DD |
 ```

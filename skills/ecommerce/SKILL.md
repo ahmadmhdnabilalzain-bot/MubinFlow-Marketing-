@@ -14,14 +14,12 @@ description: >-
 
 # E-commerce (shared pack)
 
-Scope: the practice of selling physical goods online in the UAE,
-for the strategist, CRO, PPC, SEO, CRM, web developer
-and analyst agents. Email and WhatsApp
-flows and campaigns are not sold: the CRM role pack and the retention
-lines here are advice only. Metric definitions live in
-[measurement](../measurement/SKILL.md); marketplace and platform ad
-policies live in [compliance](../compliance/SKILL.md); culture and the
-calendar live in [uae-market](../uae-market/SKILL.md).
+Scope: the practice of selling physical goods online in the UAE, for the
+strategist, CRO, PPC, SEO, web developer and analyst agents. Email and WhatsApp
+flows and campaigns are not sold. Metric definitions live in
+[measurement](../measurement/SKILL.md); marketplace and platform ad policies
+live in [compliance](../compliance/SKILL.md); culture and the calendar live in
+[uae-market](../uae-market/SKILL.md).
 
 ## How to use this pack
 
@@ -69,25 +67,8 @@ terms and returns decisions are never automatic.
   recovering checkout.
 - [Delivery and returns](delivery-returns.md): read when setting
   shipping promises, carriers or a returns policy.
-- [Retention](retention.md): read when planning repeat purchase,
-  subscription or loyalty.
-- [Referral and affiliate](referral-and-affiliate.md): read when a
-  store wants buyers or partners to bring new buyers for a reward.
 - [Unit economics](unit-economics.md): read when judging store
   profit, ad efficiency or the cost of cash on delivery.
-- [Marketplace advertising](marketplace-advertising.md): read when
-  planning ads inside a marketplace.
-- [Amazon Ads](amazon-ads.md): read when planning Sponsored Brands,
-  display ads, DVA+ (formerly Amazon DSP) or Amazon Attribution.
-- [noon ads](noon-ads.md): read when planning, bidding or reading
-  results for noon Product, Brand or Display Ads.
-- [Quick commerce and retailer media](quick-commerce-retail-media.md):
-  read when asked about talabat, talabat mart, Careem, Carrefour or
-  Lulu advertising, or how to buy a network with no public console.
-  Retail-media buying is in [uae-media-buying](../uae-media-buying/SKILL.md).
-- [Measuring marketplace and retail media](retail-media-measurement.md):
-  read when comparing platform, marketplace and blended return, setting
-  up an incrementality check, or judging off-site retail media.
 - [Seasonal playbooks](seasonal-playbooks.md): read when planning
   Ramadan, Eid, November sales, shopping festivals or gifting.
 - [Reviews and user content](reviews-ugc.md): read when collecting,

@@ -63,7 +63,7 @@ test('a logo routes page says how its symbol is made', () => {
 const REELS = {
   'skills/quality-reviewer/examples/nakhla-reel-beats-field.md':
     /a (\d+)-second reel/,
-  'skills/trend-analyst/examples/budget-trend-bahar.md':
+  'skills/trends/examples/budget-trend-bahar.md':
     /a weekly (\d+)-second reel/,
   'skills/social-media-manager/examples/video-brief-sahaab.md':
     /- Length: (\d+) seconds/,
@@ -92,7 +92,7 @@ test('the retimed film chains are reel length', () => {
     'quality-reviewer/examples/daleel-film-audit': /Length (\d+) s,/,
     'quality-reviewer/examples/disclosure-record-film': /(\d+)-second/,
     'quality-reviewer/examples/disclosure-record-voice': /(\d+)-second reel/,
-    'sound-designer/examples/sound-pass-rimal-film': /(\d+)-second roast/,
+    'sound-design/examples/sound-pass-rimal-film': /(\d+)-second roast/,
     'film-editor/examples/sahaab-video-deliverable': /(\d+)-second reel/,
   };
   for (const [file, how] of Object.entries(films)) {

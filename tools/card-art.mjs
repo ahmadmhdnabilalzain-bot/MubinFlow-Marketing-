@@ -48,7 +48,7 @@ async function make(i, withUsage, nb3Body, nb3Images) {
   const body = nb3Body({ prompt: SUBJECTS[i] + TAIL, refs: [],
     ratio: '2:3', tier: '1K', thinking: 'minimal' });
   const r = await withUsage({ job: 'INT-card-art', step: 'card-art',
-    role: 'media-generation' }, () => geminiFetch(RELAY, { method: 'POST',
+    role: 'generation-specialist' }, () => geminiFetch(RELAY, { method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body) }));
   if (!r.ok) throw new Error(`card ${i + 1}: ${r.status} `

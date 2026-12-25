@@ -22,8 +22,7 @@
   "ranking-report": "report",
   "paid-report": "report",
   "performance-report": "report",
-  "client-report": "report",
-  "lifecycle-report": "report"
+  "client-report": "report"
  },
  "aspects": {
   "page": ["copy", "imagery", "type", "colour", "layout", "motion",

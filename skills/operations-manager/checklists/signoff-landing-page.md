@@ -1,6 +1,6 @@
 # Checklist: sign off a landing-page-build
 
-Check against `landing-page-spec`, approved copy and the
+Check against page brief, approved copy and the
 `measurement-plan`. Evidence is a link, screenshot or log.
 
 1. [ ] Copy, claims and offers match the approved text; no

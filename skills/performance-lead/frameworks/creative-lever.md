@@ -157,9 +157,8 @@ customer and takes 55 per cent of budget; the other two are cut.
 - Search with few keywords per group: at least two RSAs with distinct
   angles, 8 to 10 headlines each; do not pad to 15 for the rating.
   Does not fit: pinning every slot, which turns the RSA into a static ad.
-- Social prospecting: three angles in two formats before adding cells;
-  each chosen language written separately. Creator content is not sold
-  until talent signs up.
+- Social prospecting: three angles in two formats before adding cells; each
+  chosen language written separately.
 - Regulated client: pin the required line, write the rest with the named
   signer, and keep the unused assets out of sharing.
 - Fatigue signs and a thin library: refresh the bottom quartile first;

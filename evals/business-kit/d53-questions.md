@@ -1,0 +1,20 @@
+# Questions (D53, read-today sources): business kit
+
+Answer from the pack alone. Files are under skills/business-kit/.
+
+### Q1
+Level: expert. A vCard line holds Arabic text. By what unit is it
+folded, and at what width?
+
+Expected: Octets, not characters; 75 octets, CRLF plus one space;
+  a multi-octet character stays whole. Arabic folds earlier.
+
+File: playbooks/make-the-vcard-and-qr.md
+
+### Q2
+Level: senior. How much white space does Denso Wave require round a
+QR code?
+
+Expected: 4 modules; the margin is part of the printed size.
+
+File: playbooks/make-the-vcard-and-qr.md

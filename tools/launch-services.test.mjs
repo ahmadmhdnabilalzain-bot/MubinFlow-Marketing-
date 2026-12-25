@@ -18,7 +18,7 @@ export const LAUNCH = [
   { name: 'logo, cards, signatures, stamps', ids: ['logo-identity'] },
   { name: 'social media content creation', ids: ['organic-social'] },
   { name: 'SEO, GEO and related', ids: ['search-optimisation'] },
-  { name: 'social scheduling and campaigns',
+  { name: 'paid ads management',
     ids: ['paid-social', 'social-scheduling', 'scheduling',
       'campaign-management'] },
 ];

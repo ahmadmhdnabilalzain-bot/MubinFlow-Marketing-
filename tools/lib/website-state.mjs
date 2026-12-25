@@ -9,6 +9,7 @@ import { buildRecordOf } from './build-folder.mjs';
 import { matchDue } from './build-match.mjs';
 import { barDue } from './sector-bar-compare.mjs';
 import { pageReviewDue } from './page-review.mjs';
+import { contactDue } from './contact-check.mjs';
 import { launchDue, launchRound, LIVE } from './site-launch-due.mjs';
 import { cardSequence, onCardPath } from './card-path.mjs';
 import { askProblems, CONCEPT_STEPS, paymentOwed } from './pay-first.mjs';
@@ -68,7 +69,8 @@ export function stateOf(order, floorReady = true) {
     // only our own site has a launch; a client's ends at the hand-over
     step = order.approved ? (order.hosting && order.ownSite ? 'launch'
       : 'hosting') : matchDue(order) ? 'build-match'
-      : barDue(order) || pageReviewDue(order) ? 'bar-compare' : 'approve';
+      : contactDue(order) || barDue(order) || pageReviewDue(order)
+        ? 'bar-compare' : 'approve';
   }
   // 4xa: a film's script waits for the client; what they then say runs
   // the maker again, each time as a new round

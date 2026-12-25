@@ -83,7 +83,7 @@ test("the reviewer's critique is not gated as copy", () => {
     .flatMap((m) => JSON.parse(`{${m}}`).checkRoles);
   assert.ok(gated.includes("creative-director"), "the gate exists");
   assert.ok(!gated.includes(REVIEWER), `${REVIEWER} is gated as copy`);
-  assert.equal(seatModel(REVIEWER, REPO).includes("sonnet"), true);
+  assert.equal(seatModel(REVIEWER, REPO).includes("opus"), true); // 5dh
 });
 
 test("a breach is sent back once; a second stands; faults come first",

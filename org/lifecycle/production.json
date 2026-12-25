@@ -239,8 +239,6 @@
             "paid-search",
             "search-optimisation",
             "search-keywords",
-            "email-and-messaging",
-            "conversion",
             "website"
           ]
         },
@@ -256,8 +254,6 @@
             "paid-search",
             "search-optimisation",
             "search-keywords",
-            "email-and-messaging",
-            "conversion",
             "website"
           ]
         },
@@ -392,8 +388,6 @@
       "releasedBy": "client",
       "feeds": [
         "content-calendar",
-        "landing-page-spec",
-        "lifecycle-map",
         "video-brief",
         "paid-media-plan"
       ]

@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"eb826f9f03",
+   "hash":"0850106067",
    "tags":[
    "read","fonts","phone","arabic","type","page","interface","forms"
   ],"sections":[
    [16,1,"Design foundations"],
    [18,2,"What this pack is for"],
-   [28,2,"Operating principles"],
-   [59,2,"Checker"],
-   [67,2,"Router"],
-   [146,2,"Choosing, by kind of brief"],
-   [164,2,"Extends, by reference"]
+   [29,2,"Operating principles"],
+   [60,2,"Checker"],
+   [68,2,"Router"],
+   [147,2,"Choosing, by kind of brief"],
+   [165,2,"Extends, by reference"]
   ]},
   {"file":
    "sources.md",

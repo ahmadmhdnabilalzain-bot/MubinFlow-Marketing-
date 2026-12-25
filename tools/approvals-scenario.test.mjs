@@ -8,7 +8,7 @@ test('4rd: the scenario run files a return, a consult and an escalation',
       [new URL('./approvals-scenario.mjs', import.meta.url).pathname],
       { encoding: 'utf8' });
     assert.match(out, /ready together -> client-brief, brand-guidelines/);
-    assert.match(out, /creative-director \| return/);
+    assert.match(out, /managing-director \| return/);
     assert.match(out, /consult \| copywriter \| return/);
     assert.match(out, /escalation \| creative-director/);
     assert.match(out, /approval \| managing-director/);

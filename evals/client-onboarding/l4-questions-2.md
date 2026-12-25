@@ -52,14 +52,6 @@ Expected: Stop the clock for the wait and report the wait separately.
 
 File: library/l4/time-to-value.md Measure
 
-### Q28 (expert)
-Two deciders disagree after a workshop vote. What is recorded?
-
-Expected: Both positions; take it to the named final approver and write the
-  answer; do not average.
-
-File: library/l4/discovery-workshop.md Decision points
-
 ### Q29 (expert)
 Why must an NDA be signed together with data terms, not alone?
 
@@ -90,24 +82,6 @@ Expected: Names are added to lists after signing; the file needs the date of the
   last screen.
 
 File: library/l4/client-due-diligence.md Choosing
-
-### Q33 (selection)
-A single owner of a small cafe wants a Meta page set up, with a clear goal and
-no other decider. Workshop or interview?
-
-Expected: Interview. One decider and a clear goal; a workshop adds cost without
-  information.
-
-File: library/l4/workshop-method.md Choosing
-
-### Q34 (selection)
-A clinic's owner, manager and lead doctor gave three goals. How is discovery
-run, and who settles the clash?
-
-Expected: Written questions to each; the clash goes to the named final
-  approver. We hold no workshop; one is advice for the client's own session.
-
-File: library/l4/workshop-method.md Choosing
 
 ### Q35 (selection)
 A client has working tracking and a clear offer, with budget above the learning
@@ -194,4 +168,3 @@ Expected: A flag under risk flags; ask once more, then treat a second
   silence as a risk flag for the account manager.
 
 File: library/l4/pulse-check.md Reading
-

@@ -74,7 +74,7 @@ const CASES: { kind: string; artifact: string; agent: string;
   { kind: "page", artifact: "website-copy", agent: "copywriter",
     bad: (b) => { b.pages[0].path = "/#page=2"; },
     says: /fragment changes content/ },
-  { kind: "sound mix", artifact: "sound-pass", agent: "sound-designer",
+  { kind: "sound mix", artifact: "sound-pass", agent: "film-editor",
     bad: (b) => { b.mix.truePeakDbtp = -0.2; },
     says: /true peak to -1 dBTP/ },
 ];

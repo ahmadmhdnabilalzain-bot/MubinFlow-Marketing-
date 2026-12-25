@@ -1,19 +1,3 @@
-# Scenarios (prompt method): generation-specialist
-
-Each scenario gives the full input. The agent under test has only the
-pack (`frameworks/prompt-method.md`, `prompt-method-2.md`,
-`prompt-reverse.md` and the recipes). All clients are fictional. Numbered
-PM1 to PM12. They test that the agent builds a prompt through the six
-layers (intent, beats, shot spec, grammar, dialect, check), derives it
-from the brief instead of reusing a recipe's wording, and handles a kind
-of piece no sample shows. Scenarios marked (new) are media or industries
-no sample covers.
-
-For each scenario the answer gives: the one-line intent; the beats as
-cause and effect; the shot spec for the named shot or still, in fields;
-the grammar choices; the dialect fields for the model named or chosen;
-the check, and the layer to fix for the named fault.
-
 ## Scenario PM2: bank app savings goal (new)
 
 Client: Marjan Bank. A 10 s motion piece for a savings-goal feature of its
@@ -27,20 +11,6 @@ Client: Oud Atelier. A 20 s film for a new fragrance; an Arabic voice-over
 line is read by a human voice actor; the bottle is a real product with
 three photographs. Give the intent, beats, the spec for the bottle shot,
 how the Arabic line and the bottle label are handled, and the dialect.
-
-## Scenario PM4: outdoor billboard still (new)
-
-Client: Wahat Motors. A 48-sheet roadside billboard picture, seen for
-two seconds from a moving car, a real car supplied as references. Say how
-the intent, frame space and distance change the spec of a still, what
-size and contrast you set, and who sets the headline.
-
-## Scenario PM5: sound-only spot (new)
-
-Client: Sabil Water Company. A 20 s radio spot, no picture, in English
-and Gulf Arabic. Give the intent, the beats as entrances in time, the
-spec fields for sound, the grammar rules that apply, and how you check it
-without a picture.
 
 ## Scenario PM6: a model you have not seen (new)
 

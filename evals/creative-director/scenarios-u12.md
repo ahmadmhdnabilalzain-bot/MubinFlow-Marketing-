@@ -55,5 +55,5 @@ Handle the notes and check the audience, and say how sure we are."
 
 ### U12-8: a hairline in points
 "The Arabic wordmark has a 0.4 pt hairline. It goes on a phone app
-screen at 2x and 3x, a 70 mm chest embroidery on a polo and a 6 m by
-3 m billboard built at 30 dpi. Thinnest line for each?"
+screen at 2x and 3x, a 70 mm chest embroidery on a polo and a 2,560 px website
+banner. Thinnest line for each?"

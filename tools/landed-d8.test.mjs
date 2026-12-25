@@ -40,10 +40,3 @@ test('evals hold selection and expert questions', () => {
     assert.ok(/\(selection\)/.test(t) && /\(expert\)/.test(t), f);
   }
 });
-
-test('the UAE attempt is recorded and gives no figure', () => {
-  const t = rd(
-    'skills/film-producer/library/m10/uae-rates-and-drones-today.md');
-  assert.ok(t.includes('Second attempt'));
-  assert.ok(!/AED\s*\d/.test(t));
-});

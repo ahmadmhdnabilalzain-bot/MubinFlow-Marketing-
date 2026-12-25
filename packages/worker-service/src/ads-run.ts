@@ -1,7 +1,7 @@
 // The ads order's daily run (LEDGER 4un, 4rw): once the campaigns are
 // started it reads what each one spent, warns the client at 80 per cent
 // of the approved total and pauses at it. The run does the pausing
-// itself: a platform that cannot hold a total (Pinterest) is paused a
+// itself: a platform that cannot hold a total (Google) is paused a
 // day early, when the next day's limit could pass the total. The only
 // change it ever makes is a pause: it raises no limit, and it never
 // touches a campaign the machine did not start.
@@ -28,7 +28,7 @@ export const RUN = "ads-run";
  * watches its spend against the approved total itself. A campaign its
  * writer made with a daily budget only (`dailyOnly`) is stopped early
  * too: a day may spend above it (Meta up to 25%). */
-export const NO_TOTAL: readonly AdsPlatform[] = ["pinterest", "google"];
+export const NO_TOTAL: readonly AdsPlatform[] = ["google"];
 /** The spend is read at most this often within one Gulf day. */
 export const READ_EVERY_HOURS = 6;
 

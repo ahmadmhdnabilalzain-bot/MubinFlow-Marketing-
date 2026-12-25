@@ -1,7 +1,7 @@
 # Google App campaigns
 
 Use when a client has a mobile app and wants installs or in-app
-actions through Google. App store search ads are in the app-marketing
+actions through Google. App store search ads are in the app ads
 pack (Apple Ads, Meta app promotion); this file is Google's app
 campaign settings.
 
@@ -67,7 +67,7 @@ Learning: avoid edits for the first week [judgment]; see
   new launch.
 - Apple search ads or Meta app ads: fit an iPhone-heavy
   audience where Google's iOS signal is thin [judgment]; read the
-  app-marketing pack.
+  ads pack's app ads files.
 
 UAE note: Android and iPhone split, store country and Arabic store
 listing matter; check the audience composition on the day, as the

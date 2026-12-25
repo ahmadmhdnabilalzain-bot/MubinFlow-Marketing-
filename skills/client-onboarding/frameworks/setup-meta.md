@@ -170,11 +170,10 @@ Costs and message categories: ppc-specialist `whatsapp-message-costs`.
 
 ## 9. Choosing, in one place
 
-Existing portfolio with a clean user list: audit and add. Portfolio on
-a staff member's profile: add the owner as admin, then move assets.
-No portfolio: owner creates it, two admins, two-factor, then assets.
-A client who wants only WhatsApp messages: not a service we sell;
-advise only.
+Existing portfolio with a clean user list: audit and add. Portfolio on a staff
+member's profile: add the owner as admin, then move assets. No portfolio: owner
+creates it, two admins, two-factor, then assets. A client who wants only
+WhatsApp messages: we do not sell it; say so.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

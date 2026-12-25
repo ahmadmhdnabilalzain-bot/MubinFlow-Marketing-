@@ -177,15 +177,15 @@ describe("the Meta build's inputs", () => {
 });
 
 describe("the return from the ads connect marks the account", () => {
-  const FORM = { ...FIELDS, platforms: [{ platform: "pinterest",
+  const FORM = { ...FIELDS, platforms: [{ platform: "reddit",
     adAccount: null }] } as never;
-  // v2 names each ads connection by its own platform (`pinterestads`,
+  // v2 names each ads connection by its own platform (`redditads`,
   // `tiktokads`...), so the account is an ads account from the start; a
-  // plain-named one (`pinterest`, a posting account) is one only once
+  // plain-named one (`reddit`, a posting account) is one only once
   // the return marks it
-  const rows = [{ accountId: "tt1", platform: "pinterest", username: "bake",
+  const rows = [{ accountId: "tt1", platform: "reddit", username: "bake",
     profileId: "prof-1", ads: false },
-  { accountId: "pa1", platform: "pinterestads", username: "bake",
+  { accountId: "pa1", platform: "redditads", username: "bake",
     profileId: "prof-1", ads: false }];
   const port = () => {
     const marks = new Map<string, string[]>();
@@ -201,7 +201,7 @@ describe("the return from the ads connect marks the account", () => {
     async () => {
       const a = port();
       // the posting account is no ads account; the ads connection is
-      const only = [{ platform: "pinterest", accountId: "pa1",
+      const only = [{ platform: "reddit", accountId: "pa1",
         username: "bake", owned: true }];
       expect(await a.linked(CLIENT, ORDER)).toEqual(only);
       expect(await a.returned(CLIENT, { profileId: "prof-1",

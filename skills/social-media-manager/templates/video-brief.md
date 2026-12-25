@@ -110,7 +110,7 @@ One row per shot.
   approver and the limits on it (what may not be said).
 - Sector rule: the regulator's rule that applies, with its source tag,
   or "Not applicable:" and why.
-- Talent: names, release status, minors, creator permit if paid.
+- Talent: names, release status, minors.
 - Disclosure: paid-partnership label, generated content label.
 - Sensitive content checked: religion, nationality, dress, alcohol,
   pork, gambling, medical outcomes.

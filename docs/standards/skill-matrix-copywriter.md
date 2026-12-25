@@ -234,10 +234,9 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 - Measured by: preflight claims tests and the email size check.
 - Pass line: zero held claims left; each subject matches its body; zero
   marketing content in a service mail.
-- Taught in: playbooks/email-and-whatsapp.md
+- Taught in: no pack file
 - State: partly built
-- Backed by: skills/copywriter/playbooks/email-and-whatsapp.md,
-  packages/engine/src/marketing/preflight-claims.ts,
+- Backed by: packages/engine/src/marketing/preflight-claims.ts,
   packages/delivery-profiles/src/email-check.ts
 - Gap: the playbook and the rimal Ramadan email example write campaigns, a
   service we do not sell; no service-mail set has been written.

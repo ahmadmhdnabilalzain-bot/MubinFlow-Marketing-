@@ -10,8 +10,7 @@ import { CLIENT, ROOT, operatorCosts, scripted } from
 
 const ONLY = ["client-brief", "research-dossier", "assessment-social",
   "assessment-copy", "assessment-design", "assessment-arabic",
-  "assessment-search", "assessment-paid", "assessment-conversion",
-  "assessment-lifecycle", "assessment-website", "marketing-strategy",
+  "assessment-search", "assessment-paid", "assessment-website", "marketing-strategy",
   "content-pillars", "arabic-brand-sheet", "brand-guidelines", "win-plan",
   "agency-recommendation"];
 const OWNER = { userId: "u-owner-9", name: "Noor Owner",
@@ -28,8 +27,7 @@ export function decisions(): Decisions {
       website: "https://demo-bakery.example/",
       notes: "A made-up bakery. Nothing else is entered." },
     choices: { contentChoice: { mode: "experts" },
-      profile: { cameBy: "self-serve",
-        names: { en: "Kestrel Bakery", ar: "مخبز الباشق" },
+      profile: { names: { en: "Kestrel Bakery", ar: "مخبز الباشق" },
         sector: "Bakery",
         regulated: { verdict: "not-regulated", value: false,
           source: "licence-activity", tableVersion: 1, sectors: [],

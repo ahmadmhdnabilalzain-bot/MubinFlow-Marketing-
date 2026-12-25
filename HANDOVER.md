@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T00:52Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T03:12Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -9,20 +9,22 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 
 ## THE ORDER IN FORCE NOW (5db to 5df, 25 Dec 00:36Z)
 
-He wants one thing at a time, confirmed facts only, and "done" only after
-the lead's own proof on `main`. Only these five sessions run:
-
-- THE 23 AGENTS (5de), brief docs/briefs/w-org-23.md, four parts. Part 1
-  2fb6Lf7Am818gLYsdC `claude/w-org-23`; parts 2 to 4 `-packs-a`,
-  `-packs-b`, `-docs` (2fvRRW9QgeY1ubgwwe, 2gFGW8LK3XUjhKjAKr,
-  2dSUc8e1RYYRPeEGx3) run from df38b07453 since 00:56Z.
-- THE CLOSED LOOP (5df), brief docs/briefs/w-closed-loop.md:
-  2eP3Geud4dx9TuyazX `claude/w-closed-loop`.
-- THEN: the lead reviews and joins both, an independent review each, clears
-  LEDGER.md and this file of the eight names, deletes the two briefs,
-  makes PR 69 green and merges it (his word: "merge it"), runs the proof
-  on `main`, sends him the new chart, and tells him.
-- NOTHING ELSE RUNS and nothing else joins until he says so.
+One thing at a time, confirmed facts only, "done" only after the lead's own
+proof; he asked for more sub-sessions for speed (01:40Z).
+- THE 23 AGENTS (5de). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23` joins
+  39f3a6b9 + docs, records, reviews, packfix 2a63d234; 18 red; 5dh.
+  Reviews: code 2ehDAU9eN2GumQaRnf, proof test 2fJsWnxv1b2qqWE2mW (owns
+  gone-names), guides 2gWqNddtE8CPqP3A4U.
+- THE CLOSED LOOP (5df). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
+  2e184c9d holds c-l, 71 red (list asked, J I P mend); rest next. Branches
+  w-talks-a to -n, -p, -q, -s, -t ("Closed loop · X"); K, L: open talk,
+  any agent any matter; reader R proves the list. Old way deleted and shut
+  at run time; regenerate agents/ at the join (talk_close). His order
+  02:22Z: finish, PROVE it to him, then merge, then his next step. Proof:
+  each kind broken on purpose, hard cases, old way refused. NO SERVICE run.
+- THEN: the lead reviews and joins both, clears this file of the eight
+  names, deletes the briefs, makes PR 69 green, proves it to him on that
+  version, merges ("merge it"), checks `main`, sends him the new chart.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
@@ -40,8 +42,6 @@ All below is saved and idle. Next was the Insurance Brokers page (5da).
   2hKLrfyvKazbrxJKRR (ten mends).
 - RAISE, the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh: 810bf2798, frame
   and client-photos pages accepted; its after-test on my word only.
-- Materials 2fX2m6hhRoXxjGSoP8 looks for real restaurant and Arabic-first
-  sites to study; the lead chooses.
 - DOOR 2gGuUdgGoSbJAAd6Tj: built; live proof on two invented businesses
   waits for the one hash and my word.
 - BLOCK 2fXQKsK8mej718dWpP f71d2578f; EXAM 2h8mbnDrnYyNx9sKv6 runs its
@@ -224,7 +224,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5dg. A push of notes alone: [skip ci].
+- next ledger number: 5dm. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 

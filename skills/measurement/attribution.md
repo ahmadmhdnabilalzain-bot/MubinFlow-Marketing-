@@ -133,7 +133,7 @@ change). Use the business record as the anchor for totals.
 Orders in Shopify: 1,310. Meta claims 640 purchases (windows assumed
 for the example: 7-day click, 1-day view); Google Ads claims 520
 (30-day click, data-driven attribution); TikTok claims 95; email
-(Klaviyo) claims 310; GA4 credits 1,090 purchases across
+(the client's mail tool) claims 310; GA4 credits 1,090 purchases across
 channels.
 - Sum of platform claims = 640 + 520 + 95 + 310 = 1,565 against 1,310
   real orders: over-claim of 255, or 19.5 percent.
@@ -177,7 +177,7 @@ budget because its platform claims a high ROAS either; run a holdout
 - Meta incremental attribution and the calibration multiplier are in
   ppc-specialist frameworks/meta-automation-controls.md.
 - iOS installs use AdAttributionKit and SKAdNetwork postbacks: see
-  app-marketing skan-adattributionkit.md.
+  the ads pack's app ads files.
 - Data-driven models need volume and cannot be inspected [S70].
 - Modelled conversions are estimates [S78].
 - Last-touch and ads-platform reports reward the channel that closes,

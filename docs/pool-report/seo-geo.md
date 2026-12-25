@@ -5,37 +5,36 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-162 commits touched the pool's map, scope, cards or door in the last day:
-- Map the talk rules; the scene chat's quiet view; regenerate
-- A hero photo figure is an aim
-- Join six branches; handover, lead notes and chat record of 15:30Z
-- A client talk carries a small core; order service ids are filed
-- A rubric of its own kind for every deliverable
-- Regenerate after hunt-visuals, practice-clients and own-site-go
-- No business fact on the set-up screen; short films and scopes say what they
-  are
-- Copy: a run's pages share one retrieval, cached in the system text
-- Regenerate after hunt-content, red-tools-2, rule-order and real-material
-- Words rule hunt: invented fees and exam prices out; price check reads prices
-- maker-refusals in every service's rules; the lead pushes only after the
-  quick checks
-- Keep the talk cards free of a script after the merge; regenerate
+20 commits touched the pool's map, scope, cards or door in the last day:
+- Protocol and hand-off standard tell the confirmed way; map rows [skip ci]
+- Shared talk rules, tools store, loop-review pattern, hold fixes [skip ci]
+- Owner's orders 5db to 5df: 23 agents, every talk confirmed [skip ci]
+- Rule of a guide for every page removed, the owner's word [skip ci]
+- Owner's rulings 5cz and 5da saved as they stand [skip ci]
+- Owner's rulings 5cv to 5cy: one picture maker, open talk, clear-out, ban
+  audit
+- 5cu: the agent picks the client's font; brief for the code [skip ci]
+- 5ct: the clean pool is one folder a subject [skip ci]
+- 5cr, 5cs: technical standard, hosting guide, nothing enters untried
+- 5cp widened, 5cq: the pool raised, security and words; site check mend
+- 5cp: three working guides ordered; busy font server asked again
+- 5co: cheap looks forbidden in fact; the pool's use proved [skip ci]
 
-Ingest journal: 370 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
-2026-12-24.
+Ingest journal: 401 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+2026-12-24, 2026-12-25.
 
 ## What it includes
 
-2106 sources, 12712 KB.
+1957 sources, 11882 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 28 | 208 KB |
-| craft | 945 | 6417 KB |
+| rules | 27 | 201 KB |
+| craft | 888 | 5962 KB |
 | taste | 41 | 131 KB |
-| studies | 814 | 4386 KB |
-| review-bar | 257 | 1423 KB |
-| order-steps | 21 | 146 KB |
+| studies | 728 | 4049 KB |
+| review-bar | 252 | 1397 KB |
+| order-steps | 21 | 143 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,18 +45,18 @@ Ingest journal: 370 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10660 KB) are common to every service and copied into this one;
-215 (1358 KB) are shared with some services; 95 (708 KB) are this service's
+1662 sources (9942 KB) are common to every service and copied into this one;
+202 (1263 KB) are shared with some services; 93 (691 KB) are this service's
 own.
-- skills/measurement/sources.md (124 KB)
+- skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (101 KB)
-- skills/copywriter/sources.md (74 KB)
-- skills/marketing-analyst/sources.md (67 KB)
+- skills/compliance/sources.md (97 KB)
+- skills/quality-reviewer/sources.md (66 KB)
+- skills/marketing-analyst/sources.md (63 KB)
 
 ## How an agent uses it
 
-The door: every call of the service carries 31 rule and order-step files
+The door: every call of the service carries 30 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 187 cards of 123 owner rules (17663 characters) bind this service;
@@ -67,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 305 KB | 77971 |
-| review | 220 KB | 56321 |
-| plan | 183 KB | 46938 |
-| study | 289 KB | 73888 |
-| all | 181 KB | 46252 |
+| make | 290 KB | 74149 |
+| review | 212 KB | 54326 |
+| plan | 176 KB | 45110 |
+| study | 269 KB | 68904 |
+| all | 174 KB | 44431 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -95,17 +94,17 @@ Left out of the pool on purpose:
 - sample data, art or asset records for pages and templates (7)
 - generated from the packs: the packs are in the pool (1)
 - the lead's hand-over file, not guidance for making (1)
-- the owner's plans: read by the lead, quoted in the ledger (3)
+- the owner's plans: read by the lead, quoted in the ledger (2)
 - the ledger's side files: the ledger itself is carried (2)
 
 ## Context size
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 283380 | 70845 |
-| pack list after it | 462 | 116 |
+| stable door prefix (cached) | 276052 | 69013 |
+| pack list after it | 429 | 107 |
 
-By size, 91.2 per cent of a call is the stable prefix, which a warm call reads
+By size, 91.0 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

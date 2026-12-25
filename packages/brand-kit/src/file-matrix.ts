@@ -9,7 +9,6 @@ import { AVATARS } from "./social";
 import { COVERS } from "./covers";
 import { IOS_SIZES } from "./app-icons";
 import { WEBP_WIDTHS } from "./webp";
-import { signagePaths } from "./signage";
 
 export type Row = {
   id: string; use: string; spec: string; status: "made" | "gs" | "none";
@@ -75,10 +74,6 @@ export const MATRIX: Row[] = [
       "per version, trim at clear space; NOT PDF/X (no output intent)",
     status: "made", paths: (slug, lks) => lks.map((l) =>
       `print/${slug}-${l}-vector.pdf`) },
-  { id: "signage", use: "fascia, a-frame, door vinyl, van side",
-    spec: "scaled vector flats (SVG and CMYK PDF), real size in the " +
-      "file and the note, clear space kept; NOT PDF/X", status: "made",
-    paths: (slug) => signagePaths(slug) },
   { id: "ai-native", use: "editing in Illustrator",
     spec: "not written: SVG and PDF masters open in Illustrator",
     status: "none", paths: fixed() },

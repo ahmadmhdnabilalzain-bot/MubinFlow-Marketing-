@@ -165,7 +165,7 @@ it; if the answer is not known, work both cases and state both.
 
 See [the worked pairs](examples/ramadan-eid-pairs-habbat.md).
 
-## 4. Influencers, permits and disclosure
+## 4. Permits and disclosure
 
 - The advertiser permit, who needs it, its terms and the exemptions are
   in the [compliance pack](../compliance/SKILL.md) (its advertiser and
@@ -189,11 +189,10 @@ See [the worked pairs](examples/ramadan-eid-pairs-habbat.md).
   contracting influencers and permits for promotional activity in 2024.
   [S124] Confirm the current position before an Abu Dhabi campaign.
 
-Rules for the agent: no paid creator work without a permit number on
-file or written confirmation of an exemption; label every paid post
+Rules for the agent: we sell no creator work; label every paid post
 twice (platform label and a clear word in the caption) [judgment: the
 agency's rule, see the compliance pack];
-never let a creator post through the client's account.
+never let an outsider post through the client's account.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

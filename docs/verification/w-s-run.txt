@@ -31,7 +31,7 @@ lab/w-s-support/signed-in-ar-phone.png
 lab/w-s-support/signed-in-ar-desktop.png
 
 == filed records (read back from the host) ==
-sp-kestrel-bakery-0001 | filed under kestrel-bakery | signedIn=true | payment | en | owner@kestrel.example | order=kestrel-bakery-2026-12-20-45d | seat=costing-analyst | escalatesTo=operations-manager | open
+sp-kestrel-bakery-0001 | filed under kestrel-bakery | signedIn=true | payment | en | owner@kestrel.example | order=kestrel-bakery-2026-12-20-45d | seat=project-manager | escalatesTo=operations-manager | open
    message: The invoice shows the wrong business name
    outbox: msg-sp-kestrel-bakery-0001 queued -> We have your message and will reply by e-mail.
 sp-operator-own-0001 | filed under operator-own | signedIn=false | complaint | en | visitor@shop.example | order=- | seat=quality-reviewer | escalatesTo=operations-manager | open

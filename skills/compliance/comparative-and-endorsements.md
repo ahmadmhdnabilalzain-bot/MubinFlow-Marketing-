@@ -168,7 +168,7 @@ the UAE, way better than [rival]. Use code LAYLA for 20% off."
 5. Check the creator's advertiser permit number; do not brief
    without it. [judgment]
 
-Result: a creator brief with approved claims, label wording and
+Result: the post carries approved claims, label wording and
 permit proof attached.
 
 ## 8. Hold the item and ask the client in writing when

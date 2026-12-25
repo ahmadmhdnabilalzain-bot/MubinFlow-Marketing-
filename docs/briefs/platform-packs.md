@@ -27,7 +27,7 @@ The packs, each with its platform, holders and the code to read:
   Read: `packages/media-gen` (higgsfield files).
 - `elevenlabs`: ElevenLabs voice v4 and Turbo, music, sound
   effects, voice isolation; Arabic and Gulf delivery. Holders:
-  sound-designer, generation-specialist, copywriter. Read:
+  film-editor, generation-specialist, copywriter. Read:
   `packages/media-gen` (eleven files).
 - `gemini`: the Gemini API, Omni video generation and the Gemini 4
   models that watch and hear film. Holders: generation-specialist,
@@ -35,11 +35,11 @@ The packs, each with its platform, holders and the code to read:
   `packages/media-gen` (google files).
 - `google-data`: Places API (New), YouTube Data API v3, PageSpeed
   Insights. Holders: marketing-analyst, seo-specialist,
-  trend-analyst, client-onboarding. Read: `packages/connect-google`.
+  social-media-manager, client-onboarding. Read: `packages/connect-google`.
 - `scrapecreators`: ScrapeCreators through Firecrawl (public posts,
   reels, comments on Instagram, TikTok, Facebook, X, YouTube,
   LinkedIn) and the ad-library providers beside it. Holders:
-  marketing-analyst, trend-analyst, community-manager. Read:
+  marketing-analyst, social-media-manager. Read:
   `packages/public-provider` (Apify today, being replaced).
 
 ## Mastery means every aspect (owner)

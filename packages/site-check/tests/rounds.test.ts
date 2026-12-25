@@ -15,7 +15,7 @@ const round = (n: number, verdict: "fix" | "accept") => ({
   referenceFilms: [`films/r${n}-reference.webm`],
   critique: "The hero scroll stutters at the fold.",
   critiqueBy: "quality-reviewer",
-  fixes: "Moved the hero animation to the compositor.",
+  fixes: "Moved the hero animation to the compositor thread.",
   date: "2026-12-04",
 });
 const premium = (rounds: unknown[]) => withPath(

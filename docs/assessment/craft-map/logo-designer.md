@@ -1,4 +1,4 @@
-# Craft map: Logo Designer
+# Craft map: Brand Identity Designer
 
 Unit M3, brief u-craft-map (4gt, 4gw). Built from the profession, then compared
 with the pack. Pack: skills/logo-designer, plus the shared packs its

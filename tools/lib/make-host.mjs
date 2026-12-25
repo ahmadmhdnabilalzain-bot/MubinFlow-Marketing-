@@ -332,7 +332,7 @@ async function seedAccount(m, store, order, at) {
   await put('profile', { ...profile, names: order.names,
     sector: String(order.sector ?? 'website client'),
     regulated: { ...profile.regulated, verdict: 'not-regulated',
-      value: false }, cameBy: studied ? 'self-serve' : 'proposal',
+      value: false },
     languages: orderLanguages(order), links: [] });
   await put('switch', { ...f('switch'), pauses: [] });
   await put('settings', f('client-settings'));

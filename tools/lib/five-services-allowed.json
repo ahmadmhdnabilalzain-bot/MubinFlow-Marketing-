@@ -1,0 +1,1597 @@
+{
+ "reasons": {
+  "study":
+   "studies of others' published books, read for craft, not a service",
+  "site":
+   "a brochure site is a kind of website we build",
+  "place":
+   "the client's own sign or vehicle as a place the design must work",
+  "source":
+   "the client's own papers or signs, read as a source of facts",
+  "law":
+   "a law, platform or approval rule that names it among media",
+  "data":
+   "a data value or test input, teaching nothing",
+  "proc":
+   "agency business, costing or planning fact, not a piece we sell",
+  "cite":
+   "a source's title, publisher or address, as published",
+  "printer":
+   "where the client's cards and letterheads are printed"
+ },
+ "files": {
+  "skills/ai-search/ai-agent-readiness.md": [
+   ["site",
+    "- Brochure or lead-gen site: fix the che",
+    "cklist; skip protocols."]
+  ],
+  "skills/arabic-editor/library/g4/terms-health.md": [
+   ["medicine leaflet as a health term",
+    "- `النشرة الداخلية للمنتج`: the leaflet,",
+    " paper or electronic, for the"]
+  ],
+  "skills/arabic-editor/library/m1/back-translation.md": [
+   ["kinds of surface where type or strings appear",
+    "- Product page, brochure body: bilingual",
+    " review. Why not"]
+  ],
+  "skills/arabic-editor/library/m1/play-strings-and-print-proof.md": [
+   ["kinds of surface where type or strings appear",
+    "Fits: apps, sites, brochures, feeds. Doe",
+    "s not fit: display lettering."]
+  ],
+  "skills/arabic-editor/library/m1/ui-strings-and-print-proof.md": [
+   ["kinds of surface where type or strings appear",
+    "Fits: apps, sites, brochures. Does not f",
+    "it: a poster with display"]
+  ],
+  "skills/arabic-editor/playbooks/build-arabic-brand-sheet.md": [
+   ["the client's own sign as a spelling source",
+    "- Two spellings on the signage: ask; rec",
+    "ord both as a conflict."]
+  ],
+  "skills/arabic-editor/sources.md": [
+   ["cite",
+    "patient leaflet, excipients, supplements",
+    " and cosmetics in scope"]
+  ],
+  "skills/blender/library/vehicles-action/playbook-car-film.md": [
+   ["place",
+    "- Reflections clean; no maker's badge, g",
+    "rille or livery copied."]
+  ],
+  "skills/blender/library/vehicles-action/vehicle-modelling-rigs.md": [
+   ["place",
+    "silhouette or livery; the brief and the ",
+    "licence rules forbid it."]
+  ],
+  "skills/blender/three-d-arabic-text.md": [
+   ["place",
+    "signage; deeper looks like a block. [jud",
+    "gment]"]
+  ],
+  "skills/business-kit/checklists/pre-handoff.md": [
+   ["place",
+    "client's own steps (printing, stamp, sig",
+    "nage approval, sending)."]
+  ],
+  "skills/business-kit/frameworks/what-we-never-state.md": [
+   ["place",
+    "- Signage wording and trade name on stre",
+    "et or building: the client, with"],
+   ["place",
+    "- Ask the named confirmer: licence, tax,",
+    " bank, stamp, signage wording."]
+  ],
+  "skills/business-kit/library/f2/index.md": [
+   ["printer",
+    "- [UAE print vendors](uae-print-vendors.",
+    "md): vendor types,"]
+  ],
+  "skills/business-kit/library/f2/specify-the-print-job.md": [
+   ["printer",
+    "8. Quote with [vendor map](uae-print-ven",
+    "dors.md): one"]
+  ],
+  "skills/business-kit/library/f2/uae-print-vendors.md": [
+   ["printer",
+    "skills/business-kit/library/f2/uae-print",
+    "-vendors.md"],
+   ["printer",
+    "# Framework: the UAE print vendor map an",
+    "d how to quote"]
+  ],
+  "skills/business-kit/library/m7/choosing-process-and-finish-by-item.md": [
+   ["printer",
+    "vendors](../f2/uae-print-vendors.md))."]
+  ],
+  "skills/business-kit/library/m7/word-direction-elements.md": [
+   ["Word setting for Arabic bound pages",
+    "[S34414]. Needed for a bound Arabic book",
+    "let printed from Word: the"],
+   ["Word setting for Arabic bound pages",
+    "- A booklet with the gutter on the left ",
+    "in an Arabic book: the spine"]
+  ],
+  "skills/business-kit/playbooks/build-the-data-sheet.md": [
+   ["source",
+    "The job note, the client's documents (li",
+    "cence, registration, brochure,"]
+  ],
+  "skills/business-kit/playbooks/find-the-direction.md": [
+   ["who reads a card, and where",
+    "reception desk, a buyer at a trade stand",
+    ": each reads differently."]
+  ],
+  "skills/business-kit/playbooks/open-the-kit-job.md": [
+   ["place",
+    "signage approval, sending to their custo",
+    "mers, registering anything."]
+  ],
+  "skills/business-kit/playbooks/run-the-confirm-gate.md": [
+   ["place",
+    "fit; printed bank details; any stamp or ",
+    "seal; signage wording; free-zone"]
+  ],
+  "skills/business-kit/scripts/print-checks.test.mjs": [
+   ["data",
+    "test('spine: odd pages refused, thin boo",
+    "klet stitchable', () => {"]
+  ],
+  "skills/business-kit/sources.md": [
+   ["cite",
+    "- title: Envato Elements brochure templa",
+    "tes (access record)"],
+   ["cite",
+    "- url: https://elements.envato.com/graph",
+    "ic-templates/brochure"]
+  ],
+  "skills/business-kit/uae.md": [
+   ["place",
+    "free-zone authority. Documents, signage ",
+    "and online presence differ by"],
+   ["place",
+    "## Documents and signage"],
+   ["place",
+    "- Shop and street signage may need an au",
+    "thority's approval of trade name"]
+  ],
+  "skills/client-onboarding/frameworks/setup-meta.md": [
+   ["site",
+    "a brochure site, since the maintenance c",
+    "osts more than it returns."]
+  ],
+  "skills/client-onboarding/library/discovery/new-site.md": [
+   ["source",
+    "- Words and pictures held: a brochure, a",
+    " menu, price lists, photos,"]
+  ],
+  "skills/client-onboarding/library/l4/brand-audit.md": [
+   ["source",
+    "7. Consistency across site, social, prin",
+    "t, signage."]
+  ],
+  "skills/client-onboarding/playbooks/project-setup.md": [
+   ["source",
+    "9. Run the content inventory with the cl",
+    "ient: decks, brochures, event"]
+  ],
+  "skills/client-onboarding/playbooks/write-client-brief.md": [
+   ["source",
+    "company profile, with each fact's source",
+    " page and the date read"],
+   ["source",
+    "trade licence, the company profile, broc",
+    "hures, price lists. Take"]
+  ],
+  "skills/colour-grading/library/h3/delivery-limits.md": [
+   ["place",
+    "screen (a channel, a mall wall, a roadsi",
+    "de LED, a brochure). The"]
+  ],
+  "skills/compliance/content-types-and-disclosure.md": [
+   ["law",
+    "- **Podcasts and audio**: spoken at the ",
+    "start and again before the"]
+  ],
+  "skills/compliance/education-advertising.md": [
+   ["law",
+    "- Scope is wide: newspapers, brochures, ",
+    "text transmissions, the"]
+  ],
+  "skills/compliance/financial-promotion-regimes.md": [
+   ["law",
+    "comments, podcasts, live streams, sponso",
+    "red editorial, airdrops and"],
+   ["law",
+    "public on social media, blogs, podcasts ",
+    "or seminars to register"]
+  ],
+  "skills/compliance/food-supplements-cosmetics.md": [
+   ["law",
+    "brochures, press, campaigns, social medi",
+    "a, TV, outdoor and indoor"],
+   ["law",
+    "disease; medical claims are banned on la",
+    "bels, brochures, leaflets"],
+   ["law",
+    "symptoms) must not appear on labels, lea",
+    "flets or adverts [S48]."]
+  ],
+  "skills/compliance/national-symbols-and-sacred-text.md": [
+   ["law",
+    "items (cups, sleeves, bags, wrappers, fl",
+    "yers). No UAE rule on this"]
+  ],
+  "skills/compliance/online-content-cybercrime.md": [
+   ["law",
+    "crowds: signage at entry plus a photogra",
+    "pher's note, and keep close-ups"]
+  ],
+  "skills/compliance/platform-ad-policies-meta-formats.md": [
+   ["law",
+    "- **Creator or customer to camera, comme",
+    "nt reply, podcast clip.**"]
+  ],
+  "skills/copywriter/SKILL.md": [
+   ["brochure as a tone to avoid or a source, not a piece",
+    "- \"The numbers do not match across docum",
+    "ents\", \"the brochure says\", \"numbers in"]
+  ],
+  "skills/copywriter/frameworks/sector-fmcg.md": [
+   ["the client's own pack insert and claims",
+    "others sit on the back or in a leaflet. ",
+    "A pack with five claims"]
+  ],
+  "skills/copywriter/frameworks/writing-for-screen.md": [
+   ["brochure as a tone to avoid or a source, not a piece",
+    "## 2. Spoken language does not read like",
+    " a brochure"],
+   ["brochure as a tone to avoid or a source, not a piece",
+    "\"Our solutions ensure optimal cooling pe",
+    "rformance\" is brochure."],
+   ["brochure as a tone to avoid or a source, not a piece",
+    "- **Strip brochure words**: solutions, l",
+    "everage, seamless, bespoke,"],
+   ["brochure as a tone to avoid or a source, not a piece",
+    "- Brochure: \"Daleel Home Care provides p",
+    "rofessional air-conditioning"]
+  ],
+  "skills/copywriter/library/l8/case-study-and-white-paper.md": [
+   ["brochure as a tone to avoid or a source, not a piece",
+    "page one is a brochure."]
+  ],
+  "skills/copywriter/library/l8/ghostwriting.md": [
+   ["brochure as a tone to avoid or a source, not a piece",
+    "brochure."]
+  ],
+  "skills/copywriter/playbooks/brand-platform-and-launch-film.md": [
+   ["brochure as a tone to avoid or a source, not a piece",
+    "Strategy and brochure work are not servi",
+    "ces on their own; use this inside"]
+  ],
+  "skills/copywriter/playbooks/landing-page-copy.md": [
+   ["source",
+    "clinic's opening hours differ between it",
+    "s brochure and its booking"]
+  ],
+  "skills/copywriter/playbooks/mentoring-and-editing-writers.md": [
+   ["brochure as a tone to avoid or a source, not a piece",
+    "Faults worth logging: claim without proo",
+    "f; brochure words; passive"]
+  ],
+  "skills/copywriter/playbooks/micro-budget-business.md": [
+   ["source",
+    "only with real-world proof such as signa",
+    "ge [S141]; a link of any"]
+  ],
+  "skills/copywriter/sources.md": [
+   ["cite",
+    "holds no URLs or HTML; the name is enter",
+    "ed as on real-world signage"]
+  ],
+  "skills/costing/library/g5/licence-chain-costing.md": [
+   ["proc",
+    "5. **Roll-up rule.** Cost the chain as t",
+    "he sum of its lines at"]
+  ],
+  "skills/creative-director/frameworks/story-structures.md": [
+   ["an invented example of judging copy or pictures",
+    "leaflet; a feeling first, then a fact, r",
+    "eads as a promise."]
+  ],
+  "skills/creative-director/library/ambition/before-after-ideas.md": [
+   ["a brand's own vans in an idea example",
+    "the brand: a bold livery, a tracked rout",
+    "e, and a driver who signs"]
+  ],
+  "skills/creative-director/library/j9/representation.md": [
+   ["an invented example of judging copy or pictures",
+    "Brief: Hayat Clinics (invented) leaflet.",
+    " Audit: 9 people: 6 patients"]
+  ],
+  "skills/creative-director/playbooks/brand-guidelines.md": [
+   ["place",
+    "**Five applications and what changes:** ",
+    "signage (relief version),"]
+  ],
+  "skills/cro-specialist/frameworks/accessibility-for-conversion.md": [
+   ["claim words barred on any surface",
+    "\"accessible\", \"compliant\" or \"meets the ",
+    "law\" in a brochure, proposal"]
+  ],
+  "skills/design-foundations/experience/architecture-and-flows.md": [
+   ["site",
+    "contact. It is a directory, not a brochu",
+    "re."]
+  ],
+  "skills/design-foundations/fonts/catalogue-arabic-sans.md": [
+   ["what a typeface or line weight suits or may be",
+    "Fits: headlines, tech, signage; geometri",
+    "c Kufi construction. Fails: long"]
+  ],
+  "skills/design-foundations/fonts/catalogue-latin-sans.md": [
+   ["what a typeface or line weight suits or may be",
+    "Fits: sport, automotive, signage; slight",
+    "ly condensed. Fails: soft or luxury"]
+  ],
+  "skills/design-foundations/fonts/catalogue-latin-serif-display.md": [
+   ["what a typeface or line weight suits or may be",
+    "Fits: signage and event titles; capitals",
+    " only. Fails: body; one weight. Pair:"]
+  ],
+  "skills/design-foundations/fonts/licences-in-practice.md": [
+   ["what a typeface or line weight suits or may be",
+    "signage, t-shirts and similar work with ",
+    "no extra permission; the"],
+   ["what a typeface or line weight suits or may be",
+    "- Merchandise and signage: allowed [S2]."]
+  ],
+  "skills/design-foundations/interface/icons-shadows-radii-borders.md": [
+   ["what a typeface or line weight suits or may be",
+    "Print, signage and pictogram sets keep t",
+    "heir own heavier line."]
+  ],
+  "skills/document-shapes/logo-brief.json": [
+   ["data",
+    "\"signage\","]
+  ],
+  "skills/external/sound-effects/SKILL.md": [
+   ["a music site's licence wording",
+    "1. **Use case.** Ask where the video wil",
+    "l be published, unless it is already cle",
+    "ar (for example \"my YouTube video\"): You",
+    "Tube, Instagram, TikTok, other social, o",
+    "nline ads, a podcast, client work, TV or",
+    " radio broadcast, a video game, CDs or D",
+    "VDs, or a template or tool for other peo",
+    "ple. Pass it as `--use-case \"...\"` so it",
+    " lands in `SOUND.md`."],
+   ["a music site's licence wording",
+    "| Mixkit sound effects | https://mixkit.",
+    "co/license/#sfxFree | web, social, podca",
+    "sts, games, films, CDs/DVDs, TV/radio | ",
+    "redistributing the file on its own or in",
+    "side a tool or template; registering it ",
+    "with a rights service |"],
+   ["a music site's licence wording",
+    "| Mixkit music | https://mixkit.co/licen",
+    "se/#musicFree | YouTube, social, online ",
+    "ads, podcasts, education | CDs/DVDs, TV/",
+    "radio, video games, remixing, registerin",
+    "g it with Content ID |"]
+  ],
+  "skills/ffmpeg/audio-codecs-layouts-rates.md": [
+   ["audio codec choice for a client's own recording",
+    "Use it in WebM and for podcasts to the w",
+    "eb; MP4 players vary in"],
+   ["audio codec choice for a client's own recording",
+    "- Depart when: a platform states another",
+    " codec or rate; a podcast"],
+   ["audio codec choice for a client's own recording",
+    "- A podcast for the web: mono AAC 96k or",
+    " Opus 64k [judgment]; not stereo at"]
+  ],
+  "skills/gemini/long-media.md": [
+   ["kinds of recording the model can listen to",
+    "in `watch-and-hear.md`; this file is for",
+    " rushes, events, podcasts,"],
+   ["kinds of recording the model can listen to",
+    "- Speech-only job (meeting, podcast, cal",
+    "l): send audio, not video. The"]
+  ],
+  "skills/generation-specialist/frameworks/arabic-in-images.md": [
+   ["place",
+    "film prompt, not even for signage, a boo",
+    "k spine or a menu board"],
+   ["place",
+    "- A scene needs signage in the picture: ",
+    "leave the sign blank and set the"]
+  ],
+  "skills/generation-specialist/frameworks/recipes-cars-fashion.md": [
+   ["place",
+    "- A car with a specific badge, wheel or ",
+    "livery: composite the real"]
+  ],
+  "skills/generation-specialist/playbooks/aerial-drone-and-time-lapse.md": [
+   ["place",
+    "client's pictures so signage and balconi",
+    "es are true; Arabic signage"]
+  ],
+  "skills/generation-specialist/playbooks/product-and-place-fidelity.md": [
+   ["place",
+    "- A model returns the right place with w",
+    "rong signage: composite the real"]
+  ],
+  "skills/graphic-designer/examples/arabic-price-poster.md": [
+   ["the client's sign or surface the design must work on",
+    "2. Which set and why: the shop's signage",
+    " and Arabic ads use"]
+  ],
+  "skills/graphic-designer/frameworks/arabic-lettering-systems.md": [
+   ["the client's sign or surface the design must work on",
+    "asset and will be seen large (signage, p",
+    "ackaging) [judgment]."],
+   ["the client's sign or surface the design must work on",
+    "- A wordmark proved only in one size; te",
+    "st at 16 px and on signage."]
+  ],
+  "skills/graphic-designer/frameworks/brand-presence.md": [
+   ["the client's sign or surface the design must work on",
+    "goal, for banners and for signage."],
+   ["the client's sign or surface the design must work on",
+    "- Events, exhibition and signage: Presen",
+    "t or Dominant, sized to the"]
+  ],
+  "skills/graphic-designer/frameworks/covers-thumbnails.md": [
+   ["thumbnail of the client's own clip",
+    "podcast or article card. Frame one of an",
+    " ad is the first-frame rule in"],
+   ["thumbnail of the client's own clip",
+    "- Article or podcast card: the title big",
+    " enough at the thumbnail size."]
+  ],
+  "skills/graphic-designer/frameworks/make-then-filter.md": [
+   ["the client's sign or surface the design must work on",
+    "\"One side for attitude, one side for fac",
+    "ts\", \"The annual report as a"]
+  ],
+  "skills/graphic-designer/frameworks/sector-hospitality.md": [
+   ["the client's sign or surface the design must work on",
+    "Lesson for the designer: the menu, the s",
+    "ignage and the photographs"]
+  ],
+  "skills/graphic-designer/frameworks/studied-profiles.md": [
+   ["study",
+    "The studies are of other studios' brochu",
+    "res, reports and profiles,"],
+   ["study",
+    "\"Annual Report\" with a dusk exterior is ",
+    "the cover of nobody. The"],
+   ["study",
+    "booklets, one template and one variable ",
+    "(`punch-city-makers.md`,"]
+  ],
+  "skills/graphic-designer/library/f1/iconography.md": [
+   ["the client's sign or surface the design must work on",
+    "- Pictograms for print and signage: bold",
+    ", filled, a clear space of one"]
+  ],
+  "skills/graphic-designer/library/f1/mockups.md": [
+   ["the client's sign or surface the design must work on",
+    "- Signage and vehicle wraps: perspective",
+    " on a photo of the real"]
+  ],
+  "skills/graphic-designer/playbooks/bilingual.md": [
+   ["the client's sign or surface the design must work on",
+    "(c) side by side (rare: print flyers, si",
+    "gnage). Done when the mode is"]
+  ],
+  "skills/graphic-designer/playbooks/logo-identity.md": [
+   ["the client's sign or surface the design must work on",
+    "letterhead, signage, video end card, app",
+    " icon). Done when the list"],
+   ["the client's sign or surface the design must work on",
+    "check at 16 px (favicon) and 1 m (signag",
+    "e)."]
+  ],
+  "skills/graphic-designer/sources.md": [
+   ["cite",
+    "- title: Flyer printing artwork requirem",
+    "ents"],
+   ["cite",
+    "- url: https://www.printonline.ae/flyer-",
+    "offer.html"],
+   ["cite",
+    "- title: Studied library: company profil",
+    "es, brochures and reports"]
+  ],
+  "skills/gulf-reader/frameworks/names-and-transliteration.md": [
+   ["place",
+    "signage; flag a Gulf place written in a ",
+    "neighbour's dialect form."],
+   ["place",
+    "- A place name: the client's signage, th",
+    "en the authority's map form;"]
+  ],
+  "skills/gulf-reader/frameworks/register-by-audience-and-channel.md": [
+   ["place",
+    "If it sounds like a friend in a place th",
+    "at needs a brochure, it is the"]
+  ],
+  "skills/gulf-reader/library/g4/values-and-imagery.md": [
+   ["place",
+    "government visitor leaflet says acts tha",
+    "t offend public decency are"],
+   ["place",
+    "prohibited [S6613]; the leaflet is dated",
+    " 2017, so the legal rule is"]
+  ],
+  "skills/gulf-reader/sources.md": [
+   ["cite",
+    "- title: Guide for visitors, public cond",
+    "uct leaflet"],
+   ["cite",
+    "places and while driving prohibited (old",
+    "er leaflet, check the live page);"]
+  ],
+  "skills/industry-playbooks/real-estate.md": [
+   ["a rule that claims follow certified facts",
+    "claims should quote certified progress, ",
+    "not brochure dates [S31]."]
+  ],
+  "skills/logo-designer/examples/tamar-logo-brief.md": [
+   ["place",
+    "- Signage: smallest 30 cm wide, largest ",
+    "4 m wide."]
+  ],
+  "skills/logo-designer/frameworks/brand-architecture.md": [
+   ["place",
+    "group's own channels: the wall, the site",
+    ", the annual report, the"]
+  ],
+  "skills/logo-designer/frameworks/marks-for-making.md": [
+   ["place",
+    "from foil to billboard. Near alternative",
+    ", scale one master: why not,"]
+  ],
+  "skills/logo-designer/frameworks/marks-that-scale.md": [
+   ["place",
+    "- Signage and billboard: full lockup, fl",
+    "at, no gradients."],
+   ["place",
+    "## Livery, tail and wall"],
+   ["place",
+    "1. Flat colour. A livery is paint: no gr",
+    "adient, no glow, no shadow;"],
+   ["place",
+    "4. Reversed: white or light on the dark ",
+    "livery; check that thin parts"],
+   ["place",
+    "- Vector only above A3: fits signage and",
+    " livery; a bitmap is for the"]
+  ],
+  "skills/logo-designer/frameworks/rights-and-fonts.md": [
+   ["place",
+    "- Logos, signage and any graphic made wi",
+    "th an OFL face need no extra"]
+  ],
+  "skills/logo-designer/frameworks/stakeholders-and-sponsors.md": [
+   ["place",
+    "1. List every spelling on the client's o",
+    "wn documents: flyers, signs,"],
+   ["place",
+    "Example: Majlis, Mejlis and Majles on di",
+    "fferent flyers; the count"]
+  ],
+  "skills/logo-designer/frameworks/what-the-library-teaches.md": [
+   ["place",
+    "screen; `m7.md` as built signage. Why: t",
+    "he hardest placement is"]
+  ],
+  "skills/logo-designer/library/j6/brand-elements.md": [
+   ["place",
+    "- Icon set: fits apps, menus, signage; d",
+    "oes not fit a brand with no"]
+  ],
+  "skills/logo-designer/library/j6/build-a-responsive-family.md": [
+   ["place",
+    "- Seven forms plus motion: fits a large ",
+    "brand with signage and"]
+  ],
+  "skills/logo-designer/library/j6/fees.md": [
+   ["place",
+    "printing, signage, pictures bought elsew",
+    "here, a third round."]
+  ],
+  "skills/logo-designer/library/j6/refresh-or-replace.md": [
+   ["place",
+    "- Equity: what has the client paid for (",
+    "signage, vehicles, licences,"],
+   ["place",
+    "- Cost of change: signage, print, unifor",
+    "ms, fleet, filings and"],
+   ["place",
+    "old mark lives before the scope line, wi",
+    "th no price, for the swap (signage,"]
+  ],
+  "skills/logo-designer/library/j6/responsive-families.md": [
+   ["place",
+    "with signage and motion; why not five: e",
+    "ach extra form is upkeep."]
+  ],
+  "skills/logo-designer/library/j7/playbook-set-type-and-colour.md": [
+   ["place",
+    "the real surface (see signage and livery",
+    ")."]
+  ],
+  "skills/logo-designer/library/m15/imagery-direction.md": [
+   ["place",
+    "brochure, a shop wall. The mark is rarel",
+    "y seen alone; the pictures"],
+   ["place",
+    "sell no shoot until talent signs up."]
+  ],
+  "skills/logo-designer/playbooks/short-guidelines.md": [
+   ["place",
+    "px, icon px) as drawn diagrams with valu",
+    "es; add the signage rule:"],
+   ["place",
+    "- A use the client named is missing (emb",
+    "roidery, vehicle wrap): add"]
+  ],
+  "skills/logo-designer/playbooks/size-test-sheet.md": [
+   ["place",
+    "- Tail and livery: flat colour, distance",
+    " blur"]
+  ],
+  "skills/logo-designer/scripts/mark-checks.mjs": [
+   ["place",
+    "//   letter <metres> [--use shop|site|ve",
+    "hicle|billboard] [--arabic]"],
+   ["place",
+    "// vehicle, 3 mm per metre for a billboa",
+    "rd; Arabic a fifth larger."],
+   ["place",
+    "billboard: 3 };"]
+  ],
+  "skills/logo-designer/scripts/mark-checks.test.mjs": [
+   ["place",
+    "test('letter: 25 mm per 3 m near, 3 mm p",
+    "er metre on a billboard', () => {"],
+   ["place",
+    "assert.equal(letter(30, { use: 'billboar",
+    "d' }).heightMm, 90);"],
+   ["place",
+    "assert.equal(run(['letter', '30', '--use",
+    "', 'billboard', '--arabic'])"]
+  ],
+  "skills/logo-designer/sources.md": [
+   ["cite",
+    "- title: Commercial Signage Regulations,",
+    " version 5.0"],
+   ["cite",
+    "- url: https://www.dmt.gov.ae/-/media/Pr",
+    "oject/DMT/DMT/E-Library/10-22/Commercial",
+    "-Signage-Regulations---Version-5.pdf"],
+   ["cite",
+    "- title: Voice and Tone, Mailchimp Conte",
+    "nt Style Guide"],
+   ["cite",
+    "- publisher: Mailchimp"],
+   ["cite",
+    "- url: https://styleguide.mailchimp.com/",
+    "voice-and-tone/"],
+   ["cite",
+    "- title: Writing for Translation, Mailch",
+    "imp Content Style Guide"],
+   ["cite",
+    "- publisher: Mailchimp"],
+   ["cite",
+    "- url: https://styleguide.mailchimp.com/",
+    "writing-for-translation/"]
+  ],
+  "skills/logo-designer/templates/logo-brief.md": [
+   ["place",
+    "- One row per use (signage, vehicle, car",
+    "d, app-icon, favicon, stamp,"]
+  ],
+  "skills/logo-designer/uae.md": [
+   ["place",
+    "UAE commonly sees Western digits on comm",
+    "ercial signage and"],
+   ["place",
+    "- Signage is judged by distance: the mar",
+    "k must read in three seconds"],
+   ["place",
+    "from 10 m [judgment]. Vehicle livery and",
+    " glass vinyl are common"],
+   ["place",
+    "- Abu Dhabi's commercial signage regulat",
+    "ions (version 5.0) allow six"],
+   ["place",
+    "- Shopfront in Abu Dhabi: read the signa",
+    "ge page first; draw the logo"],
+   ["place",
+    "- Vehicle livery: flat colour, read at 5",
+    "0 m for a driver at 60 km/h"],
+   ["place",
+    "(see the signage file); not a gradient."]
+  ],
+  "skills/managing-director/frameworks/procurement-and-spec-work.md": [
+   ["proc",
+    "4. Company profile, capability statement",
+    " and three references, each"]
+  ],
+  "skills/managing-director/playbooks/portfolio-management.md": [
+   ["proc",
+    "62% of the agency's total; trade shows 1",
+    ".2m; retail 1.5m. Ceiling 40%,"]
+  ],
+  "skills/marketing-strategist/frameworks/content-inventory-and-authorship.md":
+  [
+   ["source",
+    "1. Collect: decks, brochures, event phot",
+    "os and video, recorded talks,"]
+  ],
+  "skills/marketing-strategist/frameworks/placements-beyond-feeds.md": [
+   ["proc",
+    "- **Digital signage and in-store screens",
+    "**: a passer-by looks for"]
+  ],
+  "skills/marketing-strategist/frameworks/thought-leadership-and-partners.md":
+  [
+   ["proc",
+    "- Content that is a product brochure. De",
+    "tect: no point of view."]
+  ],
+  "skills/marketing-strategist/library/l3/store-plan.md": [
+   ["proc",
+    "page per site, a roll-up sheet, and a mo",
+    "nthly read. Time: half a day"],
+   ["proc",
+    "sum the budgets in the roll-up and compa",
+    "re with the plan"]
+  ],
+  "skills/measurement/attribution.md": [
+   ["how the client is found, for tracking",
+    "it on calls. It captures word of mouth, ",
+    "podcasts and posters that no pixel"]
+  ],
+  "skills/measurement/utm-convention.md": [
+   ["how the client is found, for tracking",
+    "QR code on a vehicle wrap (use a redirec",
+    "t URL that you control so the"]
+  ],
+  "skills/media-generation/shot-library-products.md": [
+   ["place",
+    "the background. Goes wrong: invented sig",
+    "nage, melting edges."]
+  ],
+  "skills/performance-lead/library/g1/conversion-setup-by-platform.md": [
+   ["site",
+    "- Browser tag only. Fits a brochure site",
+    " with one form, a budget under"]
+  ],
+  "skills/platform-specs/sources.md": [
+   ["cite",
+    "- title: Podcast and audio minimum requi",
+    "rements"],
+   ["cite",
+    "- url: https://ads.spotify.com/guide-to-",
+    "creating-audio-ads/podcast-ads-minimum-r",
+    "equirements/"]
+  ],
+  "skills/project-manager/frameworks/budget-and-commercials.md": [
+   ["proc",
+    "ledger row: \"garbled Arabic signage: com",
+    "posite the signage in post\","]
+  ],
+  "skills/project-manager/library/g10/resource-levelling.md": [
+   ["proc",
+    "| Sahaab brochure | 3 days | week 1 | 0 ",
+    "|"]
+  ],
+  "skills/project-manager/library/worked-examples/alain-launch-independence.md":
+  [
+   ["proc",
+    "- Permit path: shop signage and street b",
+    "anner permit. Chance of"]
+  ],
+  "skills/project-manager/library/worked-examples/fujairah-change-batch.md":
+  [
+   ["proc",
+    "4. Fix the wrong phone number on the lea",
+    "flet. No approval needed: the"]
+  ],
+  "skills/project-manager/playbooks/project-plan.md": [
+   ["proc",
+    "Worked mini-table (invented: a leaflet a",
+    "nd a sign-up page; the client's"],
+   ["proc",
+    "| 2 | Leaflet design | designer | 4 | 40",
+    "% | 10 | start |"]
+  ],
+  "skills/quality-reviewer/library/measured-qc/design-print-qa.md": [
+   ["print resolution check on a supplied file",
+    "- Image resolution: 300 ppi at the final",
+    " size for a card or a brochure;"],
+   ["print resolution check on a supplied file",
+    "the supplier's template. A brochure for ",
+    "an offset press: the full list and"]
+  ],
+  "skills/quality-reviewer/library/measured-qc/web-qa-run.md": [
+   ["site",
+    "- A one-page brochure site: steps 1 to 3",
+    ", 6, 8; the matrix as Chromium"]
+  ],
+  "skills/quality-reviewer/library/measured-qc/web-qa.md": [
+   ["site",
+    "Choosing: a brochure site: Chromium and ",
+    "WebKit, phone and laptop. A shop"]
+  ],
+  "skills/quality-reviewer/sources.md": [
+   ["cite",
+    "100 PPI; trade show graphics 1.5 to 3 m ",
+    "100 to 150; retail posters 1"]
+  ],
+  "skills/seo-specialist/library/l6/discover-and-news.md": [
+   ["site",
+    "regularly with strong images; does not f",
+    "it a brochure site with five"]
+  ],
+  "skills/seo-specialist/library/l6/edge-seo.md": [
+   ["site",
+    "- Long HTML caching: fits static brochur",
+    "e sites; does not fit stock"]
+  ],
+  "skills/seo-specialist/library/l6/local-pack-and-citations.md": [
+   ["site",
+    "4. Proof pack for suspensions: licence, ",
+    "signage, utility bill."]
+  ],
+  "skills/seo-specialist/playbooks/crawl-audit-settings.md": [
+   ["site",
+    "- Brief: 200-page brochure site. Free ro",
+    "ute or the free limit; text"]
+  ],
+  "skills/seo-specialist/playbooks/local-seo-multi-location.md": [
+   ["site",
+    "has signage; use posts on the main one."]
+  ],
+  "skills/seo-specialist/playbooks/local-seo.md": [
+   ["site",
+    "virtual offices are not eligible; a co-w",
+    "orking office needs signage,"],
+   ["site",
+    "6. Suspension plan. Keep evidence (licen",
+    "ce, signage photos, utility"]
+  ],
+  "skills/seo-specialist/playbooks/log-file-analysis.md": [
+   ["site",
+    "Do not run it for a small brochure site:",
+    " the Crawl Stats report is aimed"]
+  ],
+  "skills/seo-specialist/playbooks/read-site-audit.md": [
+   ["site",
+    "- Brief: small brochure site, 30 pages o",
+    "r fewer. Read all findings,"]
+  ],
+  "skills/seo-specialist/playbooks/search-console-settings.md": [
+   ["site",
+    "- Brief: small brochure site. Performanc",
+    "e, Page indexing and URL"]
+  ],
+  "skills/seo-specialist/sources.md": [
+   ["cite",
+    "signage; service-area businesses hide ad",
+    "dress; separate profiles need"]
+  ],
+  "skills/social-media-manager/library/f3/audio-clips.md": [
+   ["place",
+    "podcast or radio show. A talk with a reg",
+    "ulated"]
+  ],
+  "skills/social-media-manager/playbooks/platform-gbp.md": [
+   ["place",
+    "- Name: the real-world name as on signag",
+    "e, site and stationery. No"],
+   ["place",
+    "co-working office needs signage, custome",
+    "rs and staff in opening hours."],
+   ["place",
+    "address and signage photo before opening",
+    " a profile. [S12011]"],
+   ["place",
+    "- Shopfront with signage: a normal profi",
+    "le with the real address. Not a"]
+  ],
+  "skills/social-media-manager/scripts/capacity.test.mjs": [
+   ["place",
+    "assert.throws(() => capacity({ counts: {",
+    " podcast: 1 } }));"]
+  ],
+  "skills/social-media-manager/sources.md": [
+   ["cite",
+    "podcast playlists"],
+   ["cite",
+    "- title: Podcast clip generators (vendor",
+    " pages)"],
+   ["cite",
+    "- url: https://www.choppity.com/tools/po",
+    "dcast-clip-generator/"]
+  ],
+  "skills/sound-design/frameworks/daw-and-tool-map.md": [
+   ["sound craft, podcast as one of the client's media",
+    "- Adobe Audition: quick voice edits, rep",
+    "air, podcast work. The agent"]
+  ],
+  "skills/sound-design/library/hearing-accessibility/audio-description.md": [
+   ["sound craft, podcast as one of the client's media",
+    "- Do nothing fits: a sound-only piece (a",
+    " podcast) where there is no"]
+  ],
+  "skills/sound-design/library/sound-craft/atmos-binaural-and-downmix.md": [
+   ["sound craft, podcast as one of the client's media",
+    "- Binaural fits a headphone-first produc",
+    "t (a podcast, an app, a game"]
+  ],
+  "skills/sound-design/sources.md": [
+   ["cite",
+    "- title: Dolby Atmos for podcast and aud",
+    "iobooks: example delivery specification"],
+   ["cite",
+    "- url: https://professionalsupport.dolby",
+    ".com/s/article/Example-Dolby-Atmos-Podca",
+    "st-Delivery-Specification"]
+  ],
+  "skills/taste/defaults.md": [
+   ["brochure voice as the tone to avoid",
+    "brochure voice translated from the Engli",
+    "sh, opening \"في عالم\" or"]
+  ],
+  "skills/taste/great-hook-script-story.md": [
+   ["brochure voice as the tone to avoid",
+    "fastest charging stations). A brochure v",
+    "oice, a claim, no picture."]
+  ],
+  "skills/taste/great-words.md": [
+   ["brochure voice as the tone to avoid",
+    "all your tastes). Formal, vague, a calqu",
+    "e of a brochure line."]
+  ],
+  "skills/taste/library/cards/varnom-ross.md": [
+   ["study",
+    "Leaflets crop the square and circle huge",
+    "; two reusable cups carry one shape"]
+  ],
+  "skills/taste/library/logos/index.md": [
+   ["study",
+    "logos of 2018, Cooper Union (signage, no",
+    "t a logo), Studio"]
+  ],
+  "skills/taste/library/logos/m7.md": [
+   ["study",
+    "- Check a monogram as built signage earl",
+    "y."]
+  ],
+  "skills/taste/library/logos/mastercard.md": [
+   ["study",
+    "used tone on tone, and web and brochure ",
+    "layouts where the two"],
+   ["study",
+    "- One shape language runs through the wh",
+    "ole system; the brochure"]
+  ],
+  "skills/taste/library/logos/mit-media-lab.md": [
+   ["study",
+    "- Draw arrows and numerals in the logo's",
+    " stroke for signage."]
+  ],
+  "skills/taste/library/logos/mobil.md": [
+   ["study",
+    "signage is the main medium."]
+  ],
+  "skills/taste/library/logos/pbs.md": [
+   ["study",
+    "- A guidelines booklet open on a page of",
+    " coloured versions;"]
+  ],
+  "skills/taste/library/logos/showtime.md": [
+   ["study",
+    "- Economy: one drawing serves broadcast,",
+    " print, signage, mobile."]
+  ],
+  "skills/taste/library/logos/slack.md": [
+   ["study",
+    "messages; a laptop on red and a booklet ",
+    "on blue, both using the"]
+  ],
+  "skills/taste/library/logos/smithsonian.md": [
+   ["study",
+    "- On signage, let content lead and keep ",
+    "the brand in a fixed"]
+  ],
+  "skills/taste/library/logos/teamtailor.md": [
+   ["study",
+    "seen and remembered at a trade stand."]
+  ],
+  "skills/taste/library/profiles/blacksun-carlsberg-malaysia.md": [
+   ["study",
+    "# Carlsberg Malaysia integrated annual r",
+    "eport (Black Sun)"],
+   ["study",
+    "- Kind: integrated annual report, print.",
+    " Studio: Black Sun"]
+  ],
+  "skills/taste/library/profiles/blacksun-rightmove.md": [
+   ["study",
+    "# Rightmove annual report (Black Sun)"],
+   ["study",
+    "- Kind: annual report, print and tablet.",
+    " Studio: Black Sun"],
+   ["study",
+    "people reading a property brochure at ho",
+    "me."],
+   ["study",
+    "brochures full of house photographs."]
+  ],
+  "skills/taste/library/profiles/formulate-hermes-retreats.md": [
+   ["study",
+    "# Hermes Retreats travel brochures and b",
+    "ox (Formulate)"],
+   ["study",
+    "`hermes-retreats-luxury-travel-brochure`"],
+   ["study",
+    "- Kind: luxury travel brochure set with ",
+    "presentation box, print."],
+   ["study",
+    "- Inside, brochures in cloth-textured co",
+    "vers: olive green,"],
+   ["study",
+    "- Brochure pages are landscape with full",
+    "-bleed safari and"],
+   ["study",
+    "4. Prices live on loose cards, so the br",
+    "ochure never dates and"],
+   ["study",
+    "- Memory: a box stays on a desk when a b",
+    "rochure is filed."],
+   ["study",
+    "A glossy A4 brochure with a collage cove",
+    "r, rates printed on the"]
+  ],
+  "skills/taste/library/profiles/formulate-mashreq.md": [
+   ["study",
+    "# Mashreq integrated annual report 2023 ",
+    "(Formulate)"],
+   ["study",
+    "- Kind: integrated annual report, print ",
+    "and PDF. Studio:"]
+  ],
+  "skills/taste/library/profiles/index.md": [
+   ["study",
+    "# Studied library: company profiles, bro",
+    "chures and reports"],
+   ["study",
+    "| [formulate-hermes](formulate-hermes-re",
+    "treats.md) | brochure | travel |"],
+   ["study",
+    "| [so-trafalgar-one](so-trafalgar-one.md",
+    ") | brochure | property |"],
+   ["study",
+    "| [park-st-george](park-st-george.md) | ",
+    "brochure | property |"],
+   ["study",
+    "- Dribbble tag pages (company-profile, b",
+    "rochure, annual-report):"],
+   ["study",
+    "Before a profile, brochure or report: pi",
+    "ck the nearest two"]
+  ],
+  "skills/taste/library/profiles/lomax-edtrust-folder.md": [
+   ["study",
+    "booklets show their titles at once."],
+   ["study",
+    "- Insert booklets: duotone covers in tea",
+    "l and orange with a"],
+   ["study",
+    "- Clarity: each topic has its own bookle",
+    "t and its own colour."]
+  ],
+  "skills/taste/library/profiles/lomax-teach-plus.md": [
+   ["study",
+    "# Teach Plus annual report 2021 (Lomax C",
+    "reative)"],
+   ["study",
+    "- Kind: donor-facing annual report, prin",
+    "t and digital. Studio:"]
+  ],
+  "skills/taste/library/profiles/luminous-pphe.md": [
+   ["study",
+    "# PPHE Hotel Group annual report (Lumino",
+    "us)"],
+   ["study",
+    "- Kind: annual report, online edition fi",
+    "rst, with print."]
+  ],
+  "skills/taste/library/profiles/park-st-george.md": [
+   ["study",
+    "# St George property brochure (Park Grap",
+    "hius, printer)"],
+   ["study",
+    "`st-george-plc-luxury-property-brochures",
+    "`"],
+   ["study",
+    "- Kind: 32-page property brochure, print",
+    ". Printer's case"],
+   ["study",
+    "- Does not suit: a digital-only brochure",
+    "; the uncoated tint plans are a print"]
+  ],
+  "skills/taste/library/profiles/pentagram-public-speaking.md": [
+   ["study",
+    "# \"Public Speaking\", Public Theater annu",
+    "al report (Pentagram)"],
+   ["study",
+    "- Kind: annual report for the 2013-2014 ",
+    "season, oversized print."],
+   ["study",
+    "The annual report as a programme: the se",
+    "ason is the show and"]
+  ],
+  "skills/taste/library/profiles/punch-dar-al-takaful.md": [
+   ["study",
+    "# Dar Al Takaful annual report 2020 (Pun",
+    "ch)"],
+   ["study",
+    "- Link: https://brandsthatpunch.com/case",
+    "-study/dat-brochure"],
+   ["study",
+    "- Kind: bilingual annual report, print. ",
+    "Studio: Punch, Dubai."]
+  ],
+  "skills/taste/library/profiles/punch-fanr.md": [
+   ["study",
+    "# FANR annual report 2018 (Punch)"],
+   ["study",
+    "- Kind: bilingual annual report, print. ",
+    "Studio: Punch, Dubai."]
+  ],
+  "skills/taste/library/profiles/punch-special-olympics.md": [
+   ["study",
+    "# Special Olympics UAE annual report 201",
+    "8-2019 (Punch)"],
+   ["study",
+    "- Kind: post-event annual report, hardba",
+    "ck book. Studio: Punch."],
+   ["study",
+    "- Does not suit: a plain annual report; ",
+    "the pattern needs an emblem with burst"]
+  ],
+  "skills/taste/library/profiles/ry-gsk.md": [
+   ["study",
+    "- Kind: 3D image system used on the annu",
+    "al report cover and in"]
+  ],
+  "skills/taste/library/profiles/ry-pernod-ricard.md": [
+   ["study",
+    "# Pernod Ricard integrated annual report",
+    " (Radley Yeldar)"],
+   ["study",
+    "- Kind: integrated annual report, print,",
+    " with a family of"],
+   ["study",
+    "- Memory: \"the annual report that looks ",
+    "like a label\"."]
+  ],
+  "skills/taste/library/profiles/ry-rs-group.md": [
+   ["study",
+    "- Kind: annual report, ESG report and cl",
+    "imate plan as one"]
+  ],
+  "skills/taste/library/profiles/ry-zurich.md": [
+   ["study",
+    "# Zurich annual report, \"What do you see",
+    "?\" (Radley Yeldar)"],
+   ["study",
+    "- Kind: annual report, print and online.",
+    " Studio: Radley Yeldar."]
+  ],
+  "skills/taste/library/profiles/so-3dd-book.md": [
+   ["study",
+    "premium company profile. Studio: SO Crea",
+    "tive."],
+   ["study",
+    "A stapled company profile with a timelin",
+    "e, a mission page, a"],
+   ["study",
+    "- For a company profile, show the work l",
+    "arge and the words"]
+  ],
+  "skills/taste/library/profiles/so-bombardier-above.md": [
+   ["study",
+    "- Small hand-bound booklets of working s",
+    "ketches are tipped in."],
+   ["study",
+    "A glossy brochure of specifications with",
+    " a jet on a blue sky,"]
+  ],
+  "skills/taste/library/profiles/so-trafalgar-one.md": [
+   ["study",
+    "# Trafalgar One penthouse brochure (SO C",
+    "reative)"],
+   ["study",
+    "https://www.socreative.co.uk/portfolio/l",
+    "uxury-property-brochure-design-agency/"],
+   ["study",
+    "- Kind: hardback property brochure for a",
+    " single penthouse,"],
+   ["study",
+    "A glossy brochure with a computer-genera",
+    "ted living room on the"]
+  ],
+  "skills/taste/library/sector-bars/real-estate-architecture-hospitality.md":
+  [
+   ["study",
+    "Price or \"from\", status, area, plans, br",
+    "ochure and a short form are real text"]
+  ],
+  "skills/taste/library/social/apple-iphone.md": [
+   ["study",
+    "A shop window, not a brochure: the range",
+    " is the navigation and"]
+  ],
+  "skills/taste/library/websites/bbf.md": [
+   ["study",
+    "project: one sentence of what it is, fou",
+    "r facts, designer, brochure,"],
+   ["study",
+    "price, energy rating), the design studio",
+    " by name, \"get a brochure\"."]
+  ],
+  "skills/taste/library/websites/colors-la-garriga.md": [
+   ["study",
+    "A flyer wall, an autoplay video of a cro",
+    "wd, a ticket widget and social icons"]
+  ],
+  "skills/taste/library/websites/explore-primland.md": [
+   ["study",
+    "over the plan, and a brochure download."]
+  ],
+  "skills/taste/library/websites/floema.md": [
+   ["study",
+    "and signage in recycled materials"],
+   ["study",
+    "4. Cream band (A 68 to 74): the signage ",
+    "claim, \"Floema est. 2007\", a"]
+  ],
+  "skills/taste/library/websites/gulf-aldar.md": [
+   ["study",
+    "It sells less than it could. A buyer mee",
+    "ts annual reports before homes, and"]
+  ],
+  "skills/taste/library/websites/gulf-dmcc.md": [
+   ["study",
+    "A stock skyline, \"your gateway to succes",
+    "s\", and a brochure download."]
+  ],
+  "skills/taste/library/websites/gulf-emirates-nbd.md": [
+   ["study",
+    "then deals by category, a podcast, caree",
+    "rs, news, useful links, a"]
+  ],
+  "skills/taste/library/websites/hanwha-ocean.md": [
+   ["study",
+    "(news, brochure, social); careers; direc",
+    "tions, business site, reporting;"],
+   ["study",
+    "brochure pages (outside the 3D story); a",
+    " contact or enquiry form (none was"]
+  ],
+  "skills/taste/library/websites/nether.md": [
+   ["study",
+    "- Test whether the whole company profile",
+    " can fit on one card."],
+   ["study",
+    "company profile on one card"]
+  ],
+  "skills/taste/library/websites/slx-management.md": [
+   ["study",
+    "Talk to me: the hero is a question box, ",
+    "not a brochure."]
+  ],
+  "skills/taste/library/websites/terminal-industries.md": [
+   ["study",
+    "| Resources | whole | news, press, podca",
+    "sts, videos, cases, webinars |"]
+  ],
+  "skills/taste/library/websites/varazdin-novogradnja.md": [
+   ["study",
+    "A rendered sunset image with a lens flar",
+    "e, a PDF brochure download, a table of"]
+  ],
+  "skills/taste/library/websites/wix-studio-agency.md": [
+   ["study",
+    "brochure download one tap away throughou",
+    "t."]
+  ],
+  "skills/taste/slop-arabic.md": [
+   ["brochure voice as the tone to avoid",
+    "- Tell: brochure phrases (\"تجربة استثنائ",
+    "ية\", \"حلول متكاملة\","]
+  ],
+  "skills/trends/frameworks/ramadan-time.md": [
+   ["proc",
+    "- A brochure alert sent after the press ",
+    "hour: send it at once, with"]
+  ],
+  "skills/uae-market/calendar-fixed.md": [
+   ["market dates and where a sign or symbol shows",
+    "Trade shows: Gulfood 2027, 15 to 18 Mar ",
+    "[S18]. Arabian Travel Market 2027, 3"],
+   ["market dates and where a sign or symbol shows",
+    "- Trade show: the organiser's page; GITE",
+    "X 2027 is announced, re-check it."]
+  ],
+  "skills/uae-market/dirham-sign.md": [
+   ["market dates and where a sign or symbol shows",
+    "it stands alone (logo-like, signage, UI ",
+    "button, promotional"]
+  ],
+  "skills/uae-market/geography.md": [
+   ["place",
+    "client's own signage before use."],
+   ["place",
+    "Names from general knowledge; check them",
+    " against the client's signage"],
+   ["place",
+    "- Rule: use the spelling the client uses",
+    " on signage and on its map"],
+   ["place",
+    "the district as the client's signage wri",
+    "tes it, in Arabic and English."]
+  ],
+  "skills/uae-market/planner-2027.md": [
+   ["market dates and where a sign or symbol shows",
+    "terms, trade shows) and hang the moving ",
+    "items on estimate slots."]
+  ],
+  "skills/video-production/SKILL.md": [
+   ["social clips cut from the client's own recording",
+    "video, webinar or podcast into shorts."]
+  ],
+  "skills/video-production/repurposing.md": [
+   ["social clips cut from the client's own recording",
+    "Read when cutting a webinar, interview, ",
+    "podcast, event or founder"]
+  ],
+  "skills/video-production/sources.md": [
+   ["cite",
+    "- title: How to make your podcast sound ",
+    "professional"],
+   ["cite",
+    "- url: https://rode.com/en-us/about/news",
+    "-info/how-to-make-your-podcast-sound-pro",
+    "fessional"]
+  ],
+  "skills/web-developer/frameworks/delivery-pipeline-policy.md": [
+   ["site",
+    "brochure); there the hand-over notes lis",
+    "t the host login owner only."]
+  ],
+  "skills/web-developer/frameworks/headless-and-spa.md": [
+   ["site",
+    "- A full headless rebuild for a brochure",
+    " site: a theme or a static"]
+  ],
+  "skills/web-developer/frameworks/staging-and-rollback.md": [
+   ["site",
+    "brochure site or a WordPress build with ",
+    "one editor; a preview per"]
+  ],
+  "skills/web-developer/library/bar/atlas-lapa.md": [
+   ["site",
+    "creature icons, podcast, FAQ."]
+  ],
+  "skills/web-developer/library/craft/cap-imagery.md": [
+   ["site",
+    "- Exclusions in the same sentence: no te",
+    "xt, no logos, no signage, no"]
+  ],
+  "skills/web-developer/library/craft/study-set-art.md": [
+   ["site",
+    "### Format (https://useformat.ai/podcast",
+    "s)"],
+   ["site",
+    "- What it does: A waitlist page for a po",
+    "dcast product. Colour-graded"]
+  ],
+  "skills/web-developer/library/f4/pwa-and-offline.md": [
+   ["site",
+    "offline. Misfit: a brochure site visited",
+    " once; a service worker adds"]
+  ],
+  "skills/web-developer/library/f4/react-and-nextjs.md": [
+   ["site",
+    "reviewing a Next.js build for speed, cac",
+    "hing or security. Not for: brochure"],
+   ["site",
+    "caching and previews. Misfit: a ten-page",
+    " brochure (the framework's"]
+  ],
+  "skills/web-developer/library/f4/serverless-and-databases.md": [
+   ["site",
+    "- No database: fits a brochure site. Do ",
+    "not add one for a contact form."]
+  ],
+  "skills/web-developer/library/f4/testing-and-ci.md": [
+   ["site",
+    "brochure site are maintenance without pr",
+    "otection. [judgment]"],
+   ["site",
+    "- No automated tests: fits a static broc",
+    "hure edited by the client in a"]
+  ],
+  "skills/web-developer/library/f4/typescript-for-sites.md": [
+   ["site",
+    "personal data. Misfit: a static brochure",
+    " site whose only script"]
+  ],
+  "skills/web-developer/library/floor/consultancy.md": [
+   ["site",
+    "annual report, a trio of cards (embodied",
+    " intelligence, applied"]
+  ],
+  "skills/web-developer/library/floor/travel-tourism.md": [
+   ["site",
+    "- First screen and order: A slim terraco",
+    "tta strip (phone, subscribe, brochures,"]
+  ],
+  "skills/web-developer/library/j10/csp-and-hardening.md": [
+   ["site",
+    "- No CSP: a brochure page on a builder t",
+    "hat cannot set headers; state"]
+  ],
+  "skills/web-developer/library/j10/edge-caching.md": [
+   ["site",
+    "- Edge cache for public HTML: a mostly s",
+    "tatic brochure site with"]
+  ],
+  "skills/web-developer/library/j10/screen-reader-tests.md": [
+   ["site",
+    "Misfit: a small UAE brochure with a Midd",
+    "le East audience, where the"]
+  ],
+  "skills/web-developer/library/j10/secrets-and-config.md": [
+   ["site",
+    "needs. Misfit: a brochure site; the runn",
+    "ing cost and set-up exceed"]
+  ],
+  "skills/web-developer/library/j10/souq-launch-hardening.md": [
+   ["site",
+    "- **Does not fit**: a brochure site on a",
+    " builder that cannot set"]
+  ],
+  "skills/web-developer/library/j10/web-quality-to-handoff.md": [
+   ["site",
+    "Do not run it for a one-page brochure on",
+    " a builder that cannot set"],
+   ["site",
+    "short run (inventory, secrets, tree and ",
+    "keyboard) for a brochure site on a"]
+  ],
+  "skills/web-developer/library/m13/web-audio.md": [
+   ["site",
+    "video with sound. Not for: music players",
+    " or podcasts (use a plain"]
+  ],
+  "skills/web-developer/library/rich/playbook-3d-configurator.md": [
+   ["site",
+    "a live 3D model and see a price. Not for",
+    " a brochure site with a model"],
+   ["site",
+    "This playbook fits a configurator; it do",
+    "es not fit a brochure site with a model"]
+  ],
+  "skills/web-developer/library/rich/playbook-3d-menu.md": [
+   ["site",
+    "This playbook fits a 3D menu; it does no",
+    "t fit a brochure site with a model as"]
+  ],
+  "skills/web-developer/library/rich/playbook-scroll-story.md": [
+   ["site",
+    "This playbook fits a scroll story; it do",
+    "es not fit a brochure site with a model"]
+  ],
+  "skills/web-developer/library/w2/playbook-case-study.md": [
+   ["site",
+    "hero. For a client who needs a multi-pag",
+    "e brochure with a clean"],
+   ["site",
+    "three-page brochure; no framework needed",
+    "."],
+   ["site",
+    "fit a single story page or a three-page ",
+    "brochure; use the story playbook or"]
+  ],
+  "skills/web-developer/playbooks/hero-first.md": [
+   ["site",
+    "(`cat-labs.md`), a question box in place",
+    " of a brochure"]
+  ],
+  "skills/web-developer/playbooks/host-and-domain-setup.md": [
+   ["site",
+    "any shop or booking site; a brochure sit",
+    "e can accept a slow switch."]
+  ],
+  "skills/web-developer/playbooks/monitor-and-maintain.md": [
+   ["site",
+    "form); every five minutes fits a brochur",
+    "e site. Misfit: alerting a"]
+  ],
+  "skills/web-developer/playbooks/no-code-and-cms-builds.md": [
+   ["site",
+    "1. **Read the plan, not the brochure.** ",
+    "Record the plan, page and CMS"]
+  ],
+  "skills/web-developer/playbooks/wordpress-build-maintain.md": [
+   ["site",
+    "brochure site edited by staff; a classic",
+    " parent with a child theme"]
+  ],
+  "skills/web-developer/sources.md": [
+   ["cite",
+    "- title: Format podcasts page, studied f",
+    "or technique"],
+   ["cite",
+    "- url: https://useformat.ai/podcasts"]
+  ],
+  "skills/web-developer/templates/blender-products-starter/blender/textures.py":
+  [
+   ["site",
+    "(\"Print and signage\", \"Mon\", \"- AED 1,15",
+    "0\", False),"]
+  ],
+  "skills/web-library/open-3d-transitions.md": [
+   ["site",
+    "- Sector: editorial, brochure"],
+   ["site",
+    "- Use for: magazines, catalogues, annual",
+    " reports"]
+  ],
+  "skills/web-library/open-motion-platform.md": [
+   ["site",
+    "- Use for: brochure sites, shops, multi-",
+    "page launches"]
+  ],
+  "skills/zernio/account-model.md": [
+   ["a post status roll-up in the posting API",
+    "status is the roll-up of one status per ",
+    "target [S9]."]
+  ],
+  "skills/zernio/advanced-methods.md": [
+   ["a post status roll-up in the posting API",
+    "## 7. Per-target status, never the roll-",
+    "up"],
+   ["a post status roll-up in the posting API",
+    "the roll-up waits for the slowest target",
+    " and TikTok can hold it 48"]
+  ],
+  "skills/zernio/webhooks.md": [
+   ["a post status roll-up in the posting API",
+    "`post.cancelled` for the roll-up [S9]."],
+   ["a post status roll-up in the posting API",
+    "the fastest signal; the roll-up waits fo",
+    "r every target [S9]."],
+   ["a post status roll-up in the posting API",
+    "asynchronously; a TikTok entry can hold ",
+    "the roll-up up to 48 hours"],
+   ["a post status roll-up in the posting API",
+    "roll-up events [S14604]."],
+   ["a post status roll-up in the posting API",
+    "events plus the daily reconciliation; th",
+    "e roll-up is for the"]
+  ]
+ }
+}

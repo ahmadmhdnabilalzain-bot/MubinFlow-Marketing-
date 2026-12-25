@@ -10,8 +10,6 @@ const gone = [
   ['ai-search/measurement.md', '900 adults'],
   ['ai-search/playbooks/audit.md', 'from a US IP'],
   ['uae-market/media-platforms.md', 'US$240m'],
-  ['out-of-home/type-and-contrast.md', '300 candelas'],
-  ['out-of-home/loops-and-motion.md', 'A UK code'],
   ['copywriter/frameworks/persuasion-and-manipulation.md', '1,818'],
   ['copywriter/playbooks/creator-scripts.md', '(US, sample'],
 ];
@@ -22,8 +20,4 @@ test('foreign figures removed by the M16 sweep stay out', () => {
   for (const [f, s] of gone) {
     assert.ok(!flat(read(f)).includes(flat(s)), `${f} still has: ${s}`);
   }
-});
-
-test('edge: out-of-home sources no longer list the UK code', () => {
-  assert.ok(!read('out-of-home/sources.md').includes('Outsmart'));
 });

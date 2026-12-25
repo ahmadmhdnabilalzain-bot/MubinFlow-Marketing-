@@ -9,7 +9,7 @@ service plan is approved, full payment is received and the
 
 ## Inputs
 
-`client-brief`, the approved `service-plan` (rounds sold), the
+`client-brief`, the approved order terms (rounds sold), the
 client's own files (an old mark, a
 card, a sign photograph), the terms the client accepted.
 

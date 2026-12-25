@@ -797,26 +797,6 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: maximize KPI while spending full budget; two-week flight;
   prioritise deals over open auction; viewability bidding caution
 
-## S9015
-- title: Programmatic Guaranteed deals
-- publisher: Display & Video 360 Help
-- url: https://support.google.com/displayvideo/answer/7067656
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: tagless direct buys; publisher controls pacing; consolidated
-  invoicing
-
-## S9016
-- title: Fees and billable cost (Fee page)
-- publisher: Display & Video 360 Help
-- url: https://support.google.com/displayvideo/answer/15582747
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: DV360 fees by inventory type: upper (exchange) and lower
-  (non-exchange) rates; opened again 2026-12-24
-
 ## S9017
 - title: Advantage+ Shopping Campaigns
 - publisher: Meta for Developers

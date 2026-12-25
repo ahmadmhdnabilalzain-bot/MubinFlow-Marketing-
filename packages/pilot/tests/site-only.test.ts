@@ -6,7 +6,7 @@ import { CLIENT, ROOT, decisionsOf, scripted, tempRun } from "./kit";
 
 /* A self-serve client with a website and nothing else, walked with no
  * model: the brief is signed awaiting the client, the dossier is made
- * with what only the client knows as "not known", the nine assessments
+ * with what only the client knows as "not known", the seven assessments
  * run, and the recommendation is signed with its tiers and its stated
  * assumption. Nothing is escalated. */
 const walkOf = (kind: string, artifact: string, version = 1) => ({
@@ -23,12 +23,10 @@ describe("a website-only client, walked with no model", () => {
       const d = decisionsOf({ only: ["client-brief", "access-checklist",
         "research-dossier", "assessment-social", "assessment-copy",
         "assessment-design", "assessment-arabic", "assessment-search",
-        "assessment-paid", "assessment-conversion", "assessment-lifecycle",
-        "assessment-website", "marketing-strategy", "content-pillars",
+        "assessment-paid", "assessment-website", "marketing-strategy", "content-pillars",
         "arabic-brand-sheet", "brand-guidelines", "content-calendar",
         "win-plan", "agency-recommendation"],
-        choices: { profile: { cameBy: "self-serve",
-          names: { en: "Wadi Dental", ar: "أسنان الوادي" },
+        choices: { profile: { names: { en: "Wadi Dental", ar: "أسنان الوادي" },
           sector: "Dental clinic",
           regulated: { verdict: "not-regulated", value: false,
             source: "licence-activity", tableVersion: 1, sectors: [],
@@ -54,11 +52,11 @@ describe("a website-only client, walked with no model", () => {
       expect(dossier).toContain("The owner sends the price list");
       expect(dossier).toContain("The owner names the signer");
       // no source is connected, and the win plan is signed all the same,
-      // after all four of its reviewers
+      // after all three of its reviewers
       expect(of("win-plan")?.envelope.status).toBe("signed-off");
       expect(of("win-plan")?.envelope.reviews.map((r) => r.by).sort())
         .toEqual(["creative-director", "performance-lead",
-          "social-media-manager", "trend-analyst"]);
+          "social-media-manager"]);
       // only the assessments of the services in scope ran: social and
       // paid, and the copy, design and Arabic that serve them
       expect(all.filter((x) => x.envelope.artifact

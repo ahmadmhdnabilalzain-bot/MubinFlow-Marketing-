@@ -1,0 +1,114 @@
+# Playbook: triage a small-budget kit
+
+## Trigger
+
+A very small business wants a full kit on a tiny budget and a short
+clock. The job is to find the one thing worth printing, make the rest
+digital with no print cost, and refuse what the data cannot support.
+
+## Inputs
+
+The signed mark, the printer's price list as quoted,
+the total budget, the date it is needed, the printer's turnaround, what
+the data sheet holds (licence, certificate, company number).
+
+## Steps
+
+1. Read prices exactly as the printer states them; add nothing. Done
+   when each price is as quoted.
+2. Find the idea in the mark and the trade (a teapot, a leaf, a hand),
+   not in decoration. One printed object carries it; every other item
+   is digital, with no print cost. Done when the idea is one sentence.
+3. Choose the object by contact: what lands in the customer's hand every
+   time (a card, a letter, a stamped paper). Price it first.
+4. Spend the money in one place. Add the chosen printed items; compare with
+   the budget; keep a reserve for one reprint of the smallest printed item
+   that carries a phone or a code (a card), not of the largest. A larger
+   item is protected by the proof, not by cash. Show: items, total, left,
+   reserve, digital. Drop what does not fit, with the reason in a line:
+   letterheads for an office that writes no letters are a Word file.
+5. Finishes (soft-touch, spot UV) are the first cut; they add price and
+   no idea. Done when each finish is dropped or paid for by the idea.
+6. Digital kit, no print cost, that carries the idea: messaging-app profile
+   picture, the letterhead template, an email signature if she has an
+   address, a vCard and a QR.
+7. Stamp: artwork only, from the trade licence copy (4hw): no licence,
+   no stamp. Never invent a number.
+8. Back-time from the event. Turnaround days plus proof day plus the
+   client's own approval day; the order is placed by the client, who
+   pays the printer. Ask the printer's date in writing. Done when the
+   date plan has a proof day and an order day.
+9. Four requests are common. Answer each: a badge or authority line is
+   refused until a certificate is shown and read as it states, with
+   `compliance`; an AI face is never called a real relative and never
+   passed as her, a real consented photo or the mark is used, the AI
+   rule applies to any picture made; a company number is never
+   invented; a relative's phone as the business number needs the owner
+   of the number to agree in writing and a plan for who answers when,
+   because the QR breaks if the number changes.
+10. Explain the two rounds at the start. A third round is refused plainly. Done
+    when the plan says so.
+
+## Decision points
+
+- The budget moves the number of items and the finish. It never moves
+  the two rounds, the quality gate, the claim rules or the
+  payment in advance (4qs).
+- Pricing is parked (4qq). A smaller budget never lowers the price of
+  a kept item. Hours are a delivery plan only, never a price.
+
+- Client insists on everything: show the arithmetic of each and let
+  them choose; do not decide for them.
+- Budget cannot hold the object: pick the cheapest item that carries the
+  idea.
+
+## What a smaller budget changes, and what it does not
+
+| Changes | Does not change |
+| --- | --- |
+| number of items | the two rounds |
+| the finish (first cut) | the quality gate and the checks |
+| size and stock where the idea holds | the claim rules |
+| delivery plan and reserve | payment in advance |
+| items moved to digital | the price of each kept item |
+
+Worked (fictional): a tea seller's kit was planned for six items; the
+budget is now half. Kept: the card and the box sticker
+(the idea sits there). Cut: the
+printed letterheads and the second card design, moved to digital or
+later. Finish removed: no foil, no spot gloss. The two rounds
+stays, with its rule (clear, workable feedback), and a third round is refused
+plainly. Promise now: two items, two revision rounds, the
+same checks, payment in advance.
+
+## Quality gate
+
+Within budget with prices read as quoted; reserve kept; idea in one object;
+no claim, number or face without a source; hand-off note carries the
+client-responsibility words.
+
+## Output
+
+Kit plan, spend table, free digital items and four answers, in
+`design-deliverable`.
+
+## Failure modes
+
+- Spending the reserve on a finish; a typo then has no cure.
+- Adding charges to a quoted price and overshooting.
+
+## Effort
+
+Half a day.
+
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
+
+## Choosing
+
+- Cut items and finish first: a halved budget. Misfit: cutting the
+  proof, the revision or the claim rules, which never move.
+- Keep the item that carries the idea: the card or box sticker. Misfit:
+  keeping the cheapest item that carries nothing.
+- Show the arithmetic of each and let the client choose: a client who
+  insists on everything. Misfit: deciding for them.

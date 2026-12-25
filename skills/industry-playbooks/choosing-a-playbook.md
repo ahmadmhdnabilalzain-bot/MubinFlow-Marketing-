@@ -90,11 +90,10 @@ Dental (fictional). A patient is worth AED
 2,800 over twelve months at 55 per cent contribution, so AED 1,540; 75 per
 cent of booked consultations attend; spend 15 per cent.
 
-1. Clinic cap per booked consultation: 1,540 x 0.75 x 15% = AED 173. The
-   global dentist CPL, USD 72.97 [S1], is about AED 268 at AED 3.6725 to
-   the dollar ([uae-market](../uae-market/SKILL.md), `money.md`): paid
-   search alone is over the cap; lean on Maps,
-   reviews and referral.
+1. Clinic cap per booked consultation: 1,540 x 0.75 x 15% = AED 173. The global
+   dentist CPL, USD 72.97 [S1], is about AED 268 at AED 3.6725 to the dollar
+   ([uae-market](../uae-market/SKILL.md), `money.md`): paid search alone is over
+   the cap; lean on Maps and reviews.
 2. Shop economics. Average order AED 180; after goods, card fee, delivery and
    packaging, 50 per cent contribution is AED 90. With 30 per cent reordering
    within 90 days, add 0.30 x 90 = AED 27: AED 117. Spend 60 per cent at most:

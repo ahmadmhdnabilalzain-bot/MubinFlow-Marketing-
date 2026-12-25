@@ -27,7 +27,7 @@ Report the split: how many (a), how many (b), by folder.
 ## Scope
 
 In: `docs/standards/*.md`, packs under `skills/` EXCEPT higgsfield,
-media-generation, costing-analyst, motion-design, quality-reviewer,
+media-generation, project-manager, motion-design, quality-reviewer,
 film-producer, film-editor, operations-manager, graphic-designer,
 taste (FIX-GEN-PRICE owns those); `org/pool-scope-allow.json`;
 `tools/lib/pool-audit-scope.mjs` and its test. Out: the map,

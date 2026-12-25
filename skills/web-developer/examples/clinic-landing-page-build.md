@@ -4,8 +4,8 @@
 - Version: v1, 2026-12-04
 - Author: `web-developer`
 - Status: signed off
-- Built from: `landing-page-spec` v2, `copy-deliverable` v3,
-  `design-deliverable` v2, `measurement-plan` v1
+- Built from: `copy-deliverable` v3, `design-deliverable` v2, `measurement-plan`
+  v1
 - Reviews: `cro-specialist`: agree, 2026-12-04; `seo-specialist`: agree,
   2026-12-04
 - Sign-off: `operations-manager`, 2026-12-05
@@ -92,10 +92,6 @@
 - Container ID: GTM-SAH0001 (fictional).
 - Published version name: laser-lp v7 2026-12-04.
 
-## Experiment hooks
-- Not applicable: no `experiment-plan` yet; `data-test` attributes on
-  the hero button and the form are in place.
-
 ## Search basics
 - Title: Laser hair removal in Jumeirah | Sahaab Skin Clinic.
 - Description: Book a laser hair removal consultation with our
@@ -144,6 +140,6 @@
 |----|-------------------|----|
 | `ppc-specialist` | point ads at the URL once released | 2026-12-05 |
 | `seo-specialist` | check noindex and the sitemap | 2026-12-08 |
-| `cro-specialist` | plan a hero test using the hooks | 2026-12-12 |
+| `cro-specialist` | audit the page before approval | 2026-12-12 |
 | `marketing-analyst` | confirm events reach analytics before handover |
 2026-12-07 |

@@ -82,7 +82,8 @@ async function sectorVideoNotes(n, o, env) {
       + 'sector and job');
   }
   const { nowUae } = await import('./usage.mjs');
-  const usage = { job, step: 'motion-notes', role: 'motion-notes',
+  const usage = { job, step: 'motion-notes', role: 'film-editor',
+    use: 'video-notes',
     service: 'ugc-photo-video',
     root: env.MF_JOBS_ROOT };
   await ensureSectorNotes(n.sector, { usage, date: nowUae(),

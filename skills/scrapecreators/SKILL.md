@@ -25,7 +25,7 @@ material below stays as reference for when the hold is lifted.
 
 ## What this pack is for
 
-Used by the marketing analyst, the trend analyst and the community
+Used by the marketing analyst and the social media
 manager. Public social data is bought by the call: a wrong call costs
 credits and a wrong reading costs the client's trust. The pack makes
 the agent choose the cheapest endpoint that answers, read the answer

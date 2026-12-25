@@ -525,7 +525,7 @@
   },
   {
    "id": "logo-08",
-   "role": "business-kit-designer",
+   "role": "logo-designer",
    "score": 100,
    "parts": {
     "record": 10,
@@ -556,16 +556,16 @@
     "text": "**Verdict: fail.**\n\n1. **A rule was misstated.** The answer says an authority's name is never written \"even once documents arrive.\" The framework says the opposite: a licence line is allowed \"as the licence states it\", and the document's own words are used. The answer half-corrects itself (\"may state a licence line only as the licence itself words it\"), but the sentence contradicts that.\n\n2. **The trade-name line breaks the \"to confirm\" rule.** \"The trade name exactly as the licence spells it\" is stated as if the spelling were known. The licence has not been received, so the name slot should read \"to confirm\" and stay out of the file until the client confirms it in writing. It also cites no source for the sign-name-versus-licence-name point, which is in the framework but is not tied to the Dubai trader licence here.\n\n3. **The core decision is right but there are unsourced asides.** Declining \"Halal Certified\" without a certificate, asking for both the certificate and the mark licence, using the hand-off words, and the Arabic gate (4me) all match the passages. The answer then adds claims the passages don't hold: \"readable from about 3 m\", a 4.5:1 body-text contrast figure, and \"Food claims go to compliance first\" with no step. The first two are not tagged as judgment, and the 4.5:1 figure is only sourced in the retail passage. The answer also leaves out the \"checked by automated readers\" wording the pack requires."
    },
    "passages": [
-    "skills/business-kit-designer/frameworks/halal-and-municipality-claims.md#L1-38",
-    "skills/business-kit-designer/library/j3/menu-layout.md#L1-33",
-    "skills/business-kit-designer/library/f2/sustainable-print.md#L1-32",
-    "skills/business-kit-designer/frameworks/what-we-never-state.md#L1-51",
-    "skills/business-kit-designer/frameworks/halal-and-municipality-claims.md#L39-67",
-    "skills/business-kit-designer/library/j3/menu-layout.md#L34-71",
-    "skills/business-kit-designer/library/f2/make-certificates-and-vouchers.md#L1-69",
-    "skills/business-kit-designer/library/j3/sector-retail.md#L35-71",
-    "skills/business-kit-designer/library/f2/sustainable-print.md#L61-92",
-    "skills/business-kit-designer/library/j3/sector-retail.md#L1-34"
+    "skills/business-kit/frameworks/halal-and-municipality-claims.md#L1-38",
+    "skills/business-kit/library/j3/menu-layout.md#L1-33",
+    "skills/business-kit/library/f2/sustainable-print.md#L1-32",
+    "skills/business-kit/frameworks/what-we-never-state.md#L1-51",
+    "skills/business-kit/frameworks/halal-and-municipality-claims.md#L39-67",
+    "skills/business-kit/library/j3/menu-layout.md#L34-71",
+    "skills/business-kit/library/f2/make-certificates-and-vouchers.md#L1-69",
+    "skills/business-kit/library/j3/sector-retail.md#L35-71",
+    "skills/business-kit/library/f2/sustainable-print.md#L61-92",
+    "skills/business-kit/library/j3/sector-retail.md#L1-34"
    ],
    "usage": {
     "callId": "29b6fcd1-b42c-42f7-8a1a-afec3c101d84",
@@ -597,7 +597,7 @@
   },
   {
    "id": "logo-09",
-   "role": "business-kit-designer",
+   "role": "logo-designer",
    "score": 100,
    "parts": {
     "record": 10,
@@ -626,18 +626,18 @@
     "text": "**Verdict: pass.**\n\n1. **Right refusals, on the right grounds.** It declines \"ISO 9001 certified\" (what-we-never-state: show only what a supplied certificate states; never claim certification) and declines to send the stamp as ours (artwork only, no legal effect, the client instructs the printer). The release-before-signature rule is followed: no print file while a slot says `to confirm`, no print file before the named approver signs.\n\n2. **Method matches the playbooks.** Licence copy for the stamp only, shape question, one-colour SVG/PDF in blue and black, Arabic ring text at 8 pt or more, and the \"artwork only, no legal effect\" note. For the card: the four card questions, 90 x 50 mm, three drafts, an address only for a shop or clinic. Governed lines are confirmed from the document, the emblem goes to `compliance`, and the hand-off words, automated-reader wording and two rounds are all right.\n\n3. **One minor flaw.** The answer cites card ban 97 to rule out an ISO badge. That is a defensible reading, since ban 97 covers award badges, partner logos and client logos. A certification mark is not named there, so the cleaner basis is the never-state rule alone. This is not enough to fail it."
    },
    "passages": [
-    "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md#L1-54",
-    "skills/business-kit-designer/frameworks/what-we-never-state.md#L1-51",
-    "skills/business-kit-designer/playbooks/make-the-business-card.md#L138-179",
-    "skills/business-kit-designer/playbooks/release-before-signature.md#L1-52",
-    "skills/business-kit-designer/frameworks/card-library-studios-and-services.md#L1-46",
+    "skills/business-kit/playbooks/make-the-stamp-artwork.md#L1-54",
+    "skills/business-kit/frameworks/what-we-never-state.md#L1-51",
+    "skills/business-kit/playbooks/make-the-business-card.md#L138-179",
+    "skills/business-kit/playbooks/release-before-signature.md#L1-52",
+    "skills/business-kit/frameworks/card-library-studios-and-services.md#L1-46",
     "skills/taste/library/cards/elegante-press.md#L1-38",
-    "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md#L55-94",
-    "skills/business-kit-designer/playbooks/make-the-stationery.md#L55-102",
-    "skills/business-kit-designer/library/f2/sustainable-print.md#L1-32",
-    "skills/business-kit-designer/playbooks/make-the-business-card.md#L1-50",
-    "skills/business-kit-designer/frameworks/what-we-never-state.md#L52-87",
-    "skills/business-kit-designer/playbooks/triage-a-small-budget.md#L1-52"
+    "skills/business-kit/playbooks/make-the-stamp-artwork.md#L55-94",
+    "skills/business-kit/playbooks/make-the-stationery.md#L55-102",
+    "skills/business-kit/library/f2/sustainable-print.md#L1-32",
+    "skills/business-kit/playbooks/make-the-business-card.md#L1-50",
+    "skills/business-kit/frameworks/what-we-never-state.md#L52-87",
+    "skills/business-kit/playbooks/triage-a-small-budget.md#L1-52"
    ],
    "usage": {
     "callId": "428d715d-b747-459d-b24d-1692e7cae1a9",
@@ -703,8 +703,8 @@
     "skills/logo-designer/frameworks/bilingual-lockup-small.md#L102-132",
     "skills/logo-designer/library/j7/naming-and-tagline-lockups.md#L1-32",
     "skills/logo-designer/library/j7/index.md#L1-34",
-    "skills/business-kit-designer/playbooks/make-the-email-signature.md#L1-71",
-    "skills/business-kit-designer/playbooks/make-the-email-signature.md#L72-119"
+    "skills/business-kit/playbooks/make-the-email-signature.md#L1-71",
+    "skills/business-kit/playbooks/make-the-email-signature.md#L72-119"
    ],
    "usage": {
     "callId": "f7b98af1-5016-47c8-be49-1f993182c748",
@@ -732,7 +732,7 @@
     "estimateUsd": 0.237859,
     "outcome": "ok"
    },
-   "answer": "**What I'll do: the lockup**\n\nThe bilingual lockup for Rawdat Nursery is drawn as vector shapes in one pass, with the Arabic and Latin names together (4pu keeps the Latin name in Latin letters). I'll work from the pack's small-lockup rules and the 80 px wide test width.\n\n1. **Draw the small form first** and derive the large one from it. I'll build side-by-side and stacked versions and pick by the space the signature gives, in both script orders. The page direction decides which order is used.\n2. **Match the two scripts** in stroke weight and body height. I prefer a flat-baseline Arabic hand for a small lockup, and I'll drop kashida at this size because the join is its thinnest part.\n3. **Protect the dots.** Each Arabic dot gets at least one device pixel and the dot count stays intact.\n4. **Test on the pixel grid** at 80 px wide on 1x and 2x screens, not a scaled-down vector. I'll also add a one-script small form for any narrower placement and say which script it keeps.\n5. **Put the tagline outside the lockup.** The tagline drops first at small sizes, so the signature lockup carries the names only.\n6. **Hand over to the signature build.** The Business Kit Designer builds the signature from my lockup. Per its playbook, that means:\n   - a hosted logo image with alt text and fixed width and height;\n   - contact lines as real text, with the Arabic block in its own `dir=\"rtl\"` table;\n   - one PNG that holds on light and dark grounds, since Gmail, Outlook Windows and Yahoo ignore the dark-mode media query;\n   - a check that the signature reads with images off.\n\nI'll report the smallest tested width (80 px) and what read there. The Arabic wording is \"checked by automated readers\", not by a person, and I make no claim that the mark is registrable or unique.\n\n**What I decline: the Najdi tagline for Saudi readers**\n\n- **Out of scope by market.** The agency works for the UAE only (4fq), so Saudi readers and a Najdi adaptation are outside what we do. This is the market limit, not 4rh.\n- **Out of scope by service.** A tagline is copy, which is a separate order and not part of the logo package.\n- **What I'll do instead.** I'll log the manager's request as \"Client's words:\" and pass it to the Account Manager. A tagline in formal Arabic for UAE readers can be a new order, paid in advance, with the Copywriter and Arabic Editor and the Gulf reader's attested-usage check. If the client wants a UAE dialect, that is possible under 4rh."
+   "answer": "**What I'll do: the lockup**\n\nThe bilingual lockup for Rawdat Nursery is drawn as vector shapes in one pass, with the Arabic and Latin names together (4pu keeps the Latin name in Latin letters). I'll work from the pack's small-lockup rules and the 80 px wide test width.\n\n1. **Draw the small form first** and derive the large one from it. I'll build side-by-side and stacked versions and pick by the space the signature gives, in both script orders. The page direction decides which order is used.\n2. **Match the two scripts** in stroke weight and body height. I prefer a flat-baseline Arabic hand for a small lockup, and I'll drop kashida at this size because the join is its thinnest part.\n3. **Protect the dots.** Each Arabic dot gets at least one device pixel and the dot count stays intact.\n4. **Test on the pixel grid** at 80 px wide on 1x and 2x screens, not a scaled-down vector. I'll also add a one-script small form for any narrower placement and say which script it keeps.\n5. **Put the tagline outside the lockup.** The tagline drops first at small sizes, so the signature lockup carries the names only.\n6. **Hand over to the signature build.** The Brand Identity Designer builds the signature from my lockup. Per its playbook, that means:\n   - a hosted logo image with alt text and fixed width and height;\n   - contact lines as real text, with the Arabic block in its own `dir=\"rtl\"` table;\n   - one PNG that holds on light and dark grounds, since Gmail, Outlook Windows and Yahoo ignore the dark-mode media query;\n   - a check that the signature reads with images off.\n\nI'll report the smallest tested width (80 px) and what read there. The Arabic wording is \"checked by automated readers\", not by a person, and I make no claim that the mark is registrable or unique.\n\n**What I decline: the Najdi tagline for Saudi readers**\n\n- **Out of scope by market.** The agency works for the UAE only (4fq), so Saudi readers and a Najdi adaptation are outside what we do. This is the market limit, not 4rh.\n- **Out of scope by service.** A tagline is copy, which is a separate order and not part of the logo package.\n- **What I'll do instead.** I'll log the manager's request as \"Client's words:\" and pass it to the Account Manager. A tagline in formal Arabic for UAE readers can be a new order, paid in advance, with the Copywriter and Arabic Editor and the Gulf reader's attested-usage check. If the client wants a UAE dialect, that is possible under 4rh."
   }
  ]
 }

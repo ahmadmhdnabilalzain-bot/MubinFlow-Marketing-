@@ -42,8 +42,7 @@ the viewer's report when it is sure, otherwise by a measured check
   from the mouth for voice-over [S43]; needs a quiet, soft room.
 - **Phone's built-in microphone**: acceptable in a quiet room within
   about a metre; poor at distance or in wind. Keep it near the
-  speaker or use an external microphone
-  ([phone-shooting.md](phone-shooting.md)).
+  speaker or use an external microphone.
 - **Wireless systems**: free the speaker from a cable; check batteries,
   channel and range; record a backup track or a second device when the
   piece cannot be repeated.

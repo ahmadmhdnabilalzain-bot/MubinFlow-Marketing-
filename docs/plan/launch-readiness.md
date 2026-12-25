@@ -20,7 +20,7 @@ path. Today it fails 11 of 18 checks (see "What the test says").
   no chat entry, no order flow
 - **SEO, GEO and related**: missing path | Intake set, audit and AI-visibility
   code exist; "coming" at sign-up
-- **Social scheduling and campaigns**: missing | No service id, no intake set,
+- **Paid ads management**: missing | No service id, no intake set,
   no chat; parts exist as libraries
 
 Nothing launches together today: sign-up offers one service
@@ -196,7 +196,10 @@ guide (S).
 Gaps: G-E1 availability and chat entry (S, U1); G-E2 order flow (L);
 G-E3 handover pack (M).
 
-## 5. Social media scheduling and campaign management
+## 5. Paid ads management
+
+Audited before the owner narrowed this service to paid ads; the
+scheduling notes below now belong to social content.
 
 - **Sign-up**: missing | No service id in `org/services.json` or the contract
 - **Own chat and intake**: missing | No `org/intake` set, no id in

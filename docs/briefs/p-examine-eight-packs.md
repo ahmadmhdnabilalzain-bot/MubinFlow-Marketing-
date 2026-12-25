@@ -8,9 +8,9 @@ and branch (`claude/exam-<pack id>`). Time limit 120 minutes.
 report). Report to the lead (the session named in your kickoff
 message).
 
-Packs: `generation-specialist`, `film-editor`, `colourist`,
-`sound-designer`, `compositor`, `quality-reviewer`,
-`trend-analyst`, `community-manager`.
+Packs: `generation-specialist`, `film-editor`,
+`quality-reviewer`,
+`social-media-manager`.
 
 Read first: `docs/standards/knowledge-pack.md` and
 `docs/standards/quality-bar.md`; `docs/briefs/`

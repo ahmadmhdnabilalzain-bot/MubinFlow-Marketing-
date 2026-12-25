@@ -370,98 +370,98 @@ One line a fault: file, line after mending, said, now, why.
 - skills/blender/vse-versus-resolve-premiere.md line 62: said: "separate pass,
   or the lead decides to buy Studio."; now: "separate pass; Studio is not
   bought (above)."; why: contradicts the ruling at the top of this file (4bv).
-- skills/business-kit-designer/SKILL.md line 5: said: "built on a studied
+- skills/business-kit/SKILL.md line 5: said: "built on a studied
   library of 29 profiles and reports and 46 business cards."; now: "built on a
   studied library of 29 profiles and reports and 57 business cards."; why: the
   card library holds 46 studies and 11 Dubai-made ones.
-- skills/business-kit-designer/SKILL.md line 37: said: "and
+- skills/business-kit/SKILL.md line 37: said: "and
   `skills/taste/library/cards/` (46 cards)."; now: "and
   `skills/taste/library/cards/` (57 cards)."; why: the card library holds 46
   studies and 11 Dubai-made ones.
-- skills/business-kit-designer/SKILL.md line 68: said: "(see
+- skills/business-kit/SKILL.md line 68: said: "(see
   `skills/taste/defaults.md`; until then the "weak version" in each study and
   `topshelf-reports.md`)."; now: "(see `skills/taste/defaults.md`, the "weak
   version" in each study and `topshelf-reports.md`)."; why: defaults.md now
   exists.
-- skills/business-kit-designer/SKILL.md line 111: said: "the Arabic read-back
+- skills/business-kit/SKILL.md line 111: said: "the Arabic read-back
   report saved and the wording passed by the automated readers;"; now: "the
   Arabic read-back report saved and the wording passed by the Arabic gate
   (4me);"; why: the gate, not a reader panel, passes Arabic wording (4me,
   4mn).
-- skills/business-kit-designer/frameworks/arabic-setting-and-kashida.md line
+- skills/business-kit/frameworks/arabic-setting-and-kashida.md line
   170: said: "not prove the wording is good; that is the automated readers'
   panel."; now: "not prove the wording is good; that is the Arabic gate
   (4me)."; why: a reader panel alone passes nothing (4me, 4mn).
-- skills/business-kit-designer/frameworks/brochure-library.md line 80: said:
+- skills/business-kit/frameworks/brochure-library.md line 80: said:
   "read-back, shaping, a panel of model readers: no person reads)."; now:
   "read-back and shaping; no person reads)."; why: a reader panel alone passes
   nothing (4me, 4mn).
-- skills/business-kit-designer/frameworks/brochure-library.md line 37: said:
+- skills/business-kit/frameworks/brochure-library.md line 37: said:
   "- BF: bi-fold, A4 flat opening to A3, closed A5."; now: "- BF: bi-fold, one
   fold: A3 flat closing to A4, or A4 to A5."; why: an A4 flat sheet cannot
   open to A3.
-- skills/business-kit-designer/frameworks/brochure-library.md line 95: said:
+- skills/business-kit/frameworks/brochure-library.md line 95: said:
   "from the printed template. Numbers, charts and logos do not mirror."; now:
   "from the printed template. Numbers and logos do not mirror; a chart's time
   axis does (data-charts.md)."; why: data-charts.md: a time axis runs right to
   left in Arabic.
-- skills/business-kit-designer/frameworks/bilingual-options.md line 43: said:
+- skills/business-kit/frameworks/bilingual-options.md line 43: said:
   "the end. Numbers, logos and charts do not mirror."; now: "the end. Numbers
   and logos do not mirror; of charts, only a time axis does
   (data-charts.md)."; why: data-charts.md: a time axis runs right to left in
   Arabic.
-- skills/business-kit-designer/frameworks/brochure-library-services.md line
+- skills/business-kit/frameworks/brochure-library-services.md line
   101: said: "- Arabic: A1; charts keep their axes, labels and legends
   re-set."; now: "- Arabic: A1; labels and legends re-set; a time axis runs
   right to left (data-charts.md), other axes stay."; why: data-charts.md: a
   time axis runs right to left in Arabic.
-- skills/business-kit-designer/frameworks/data-charts.md line 16: said:
+- skills/business-kit/frameworks/data-charts.md line 16: said:
   "labels, not a pie. More than five: sorted bars [judgment]."; now: "labels,
   not a pie. Five or more: sorted bars [judgment]."; why: five parts had no
   rule.
-- skills/business-kit-designer/frameworks/data-charts.md line 53: said:
+- skills/business-kit/frameworks/data-charts.md line 53: said:
   "Misfit: more than five parts, which take sorted bars."; now: "Misfit: five
   parts or more, which take sorted bars."; why: five parts had no rule.
-- skills/business-kit-designer/frameworks/data-charts.md line 54: said: "-
+- skills/business-kit/frameworks/data-charts.md line 54: said: "-
   Sorted bars from zero: more than five categories."; now: "- Sorted bars from
   zero: five categories or more."; why: five parts had no rule.
-- skills/business-kit-designer/frameworks/formats-and-libraries.md line 41:
+- skills/business-kit/frameworks/formats-and-libraries.md line 41:
   said: "MIT [S9]; fontkit 3.0.0 on the registry, MIT [S10] (the repository
   pins its own version); a QR encoder such as `qrcode` 1.5.4, MIT [S11], which
   ..."; now: "MIT [S9]; fontkit 3.0.0 on the registry, MIT [S10] (the
   repository pins its own version). QR codes: the business kit uses
   `qrcode-generator`, MIT, ..."; why: the writer already uses
   qrcode-generator.
-- skills/business-kit-designer/frameworks/studied-cards.md line 11: said:
+- skills/business-kit/frameworks/studied-cards.md line 11: said:
   "`skills/taste/library/cards/`; its `index.md` lists all 46 and the ten
   patterns."; now: "`skills/taste/library/cards/`; its `index.md` lists all 57
   (46 and 11 Dubai-made) and the ten patterns."; why: the library grew.
-- skills/business-kit-designer/frameworks/studied-cards.md line 18: said:
+- skills/business-kit/frameworks/studied-cards.md line 18: said:
   "Second, the library holds no card by a UAE studio (its index says so), so
   the Arabic rules below come from three pieces and from the studied UAE ...";
   now: "Second, the UAE cards are the Dubai-made set, all by one studio, and
   only two set Arabic (`gulf-wasl.md`, `gulf-national-pavilion-uae.md`); read
   ..."; why: the library now holds Dubai-made cards.
-- skills/business-kit-designer/frameworks/studied-cards.md line 159: said: "-
+- skills/business-kit/frameworks/studied-cards.md line 159: said: "-
   No UAE card in the library: take the Arabic rules from the three pieces and
   the UAE profiles, and mark them as read from there."; now: "- Arabic on a
   UAE card: start from `gulf-wasl.md` and `gulf-national-pavilion-uae.md`,
   then the three pieces and the UAE profiles; say which you read."; why: the
   library now holds Dubai-made cards.
-- skills/business-kit-designer/frameworks/sector-trade.md line 57: said: "page
+- skills/business-kit/frameworks/sector-trade.md line 57: said: "page
   9 shows the licence line as `to confirm`."; now: "page 9 leaves the licence
   line blank, `to confirm` on the sheet."; why: nothing marked to confirm goes
   in a file.
-- skills/business-kit-designer/library/f2/imposition.md line 119: said: "on a
+- skills/business-kit/library/f2/imposition.md line 119: said: "on a
   450 x 640 sheet, 3 x 3 with a small margin; the"; now: "on a 450 x 640
   sheet, turned, 2 x 4 = 8-up (print-checks fit); the"; why: 3 x 3 A5 with
   bleed does not fit that sheet.
-- skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md line
+- skills/business-kit/examples/wahat-fleet-and-facade-sizing.md line
   47: said: "lands Thursday 19 August (Friday 20 August on a Monday to Friday
   count)."; now: "lands Thursday 19 August (Monday 23 August on a Monday to
   Friday count)."; why: 15 working days after 2 August, Monday to Friday, end
   on 23 August.
-- skills/business-kit-designer/examples/sahaab-profile-and-sheet.md line 89:
+- skills/business-kit/examples/sahaab-profile-and-sheet.md line 89:
   said: "12 to 14. The Arabic edition runs the same pages from the right.";
   now: "The Arabic edition, a separate file, runs the same plan from the
   right. Pages 12 to 14 are not set out in this extract."; why: two editions,
@@ -477,7 +477,7 @@ One line a fault: file, line after mending, said, now, why.
 
 - skills/blender/library/characters/character-looks-toon-npr.md
 - skills/blender/website-product-hero-scene.md
-- skills/business-kit-designer/frameworks/card-library.md
+- skills/business-kit/frameworks/card-library.md
 - skills/blender/playbook-3d-routes.md line 124: said: "Quote from the proof
   run before promising a price"; now: "time the job; price is the catalogue's";
   why: 4qq: agents set no price.
@@ -486,66 +486,66 @@ One line a fault: file, line after mending, said, now, why.
 
 Line numbers are those of the text as read.
 
-- skills/business-kit-designer/checklists/pre-handoff.md L3: was "A pass names
+- skills/business-kit/checklists/pre-handoff.md L3: was "A pass names
   the file or the person who checked it."; now "A pass names the file or the
   check that ran.". Why: never say a person checked; no person is waited for.
-- skills/business-kit-designer/examples/hadaf-book-plan.md L21: was "Ask the
+- skills/business-kit/examples/hadaf-book-plan.md L21: was "Ask the
   printer for an 8-page signature,"; now "Have the client ask the printer for
   an 8-page signature,". Why: nobody of ours contacts a vendor.
-- skills/business-kit-designer/examples/request-recorded-in-task.md L30: was "a
+- skills/business-kit/examples/request-recorded-in-task.md L30: was "a
   send outside the client's own users is a release a person makes."; now "a
   send outside the client's own users needs the client's own release.". Why: no
   person on our side is ever waited for.
-- skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md L32:
+- skills/business-kit/examples/wahat-fleet-and-facade-sizing.md L32:
   was "ask the landlord if the band can grow."; now "have the client ask the
   landlord if the band can grow.". Why: nobody of ours contacts real people.
-- skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md L46:
+- skills/business-kit/examples/wahat-fleet-and-facade-sizing.md L46:
   was "Installer says "15 days"; asked in writing:"; now "Installer says "15
   days"; the client asks in writing:". Why: nobody of ours contacts a vendor.
-- skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md L51:
+- skills/business-kit/examples/wahat-fleet-and-facade-sizing.md L51:
   was "it lands Friday 1 October. We ask, and never promise the date."; now "it
   lands Friday 1 October. The client asks; we never promise the date.". Why:
   nobody of ours contacts a vendor.
-- skills/business-kit-designer/examples/warda-small-budget-triage.md L18: was
+- skills/business-kit/examples/warda-small-budget-triage.md L18: was
   "the menu is a free digital price list."; now "the menu is a digital price
   list.". Why: no page or agent states "free" for our service.
-- skills/business-kit-designer/examples/warda-small-budget-triage.md L21: was
+- skills/business-kit/examples/warda-small-budget-triage.md L21: was
   "## Free digital kit"; now "## Digital kit, no print cost". Why: no page or
   agent states "free" for our service.
-- skills/business-kit-designer/examples/warda-small-budget-triage.md L40: was
+- skills/business-kit/examples/warda-small-budget-triage.md L40: was
   "so no spare day: ask the printer in writing for the date,"; now "so no spare
   day: the client asks the printer in writing for the date,". Why: nobody of
   ours contacts a vendor.
-- skills/business-kit-designer/frameworks/arabic-setting-and-kashida.md L198:
+- skills/business-kit/frameworks/arabic-setting-and-kashida.md L198:
   was "- Ragged right, no justification:"; now "- Ragged left, aligned right,
   no justification:". Why: contradicts another line on the page.
-- skills/business-kit-designer/frameworks/bilingual-options.md L21: was "check
+- skills/business-kit/frameworks/bilingual-options.md L21: was "check
   the spine with the printer."; now "state the spine side in the print spec.".
   Why: nobody of ours contacts a vendor.
-- skills/business-kit-designer/frameworks/card-library-uae-sectors.md L167: was
+- skills/business-kit/frameworks/card-library-uae-sectors.md L167: was
   "Not for: a client with no Arabic reader to check the other face."; now "Not
   for: a client who did not choose Arabic.". Why: Who does the work (Arabic
   checked by tools and agents) / never refuse, never drop a language.
-- skills/business-kit-designer/frameworks/formats-and-libraries.md L61: was
+- skills/business-kit/frameworks/formats-and-libraries.md L61: was
   "our own IDML templates; an IDML of this job needs an outside designer with
   InDesign, a..."; now "our own IDML templates; we do not supply an IDML of
   this job, and the PDF, SVG and EPS...". Why: Who does the work (no owner or
   designer waited for, we hire no staff).
-- skills/business-kit-designer/frameworks/print-arithmetic.md L99: was "and ask
+- skills/business-kit/frameworks/print-arithmetic.md L99: was "and ask
   the account manager to confirm with the printer before the margin is fixed
   [jud..."; now "and ask the client to confirm it with their printer before the
   margin is fixed [judgment].". Why: Who does the work (no account person
   waited for, nobody of ours calls a vendor).
-- skills/business-kit-designer/frameworks/sector-hospitality.md L63: was "Ask
+- skills/business-kit/frameworks/sector-hospitality.md L63: was "Ask
   the client for better pictures, or make generated ones with a disclosure
   record, be..."; now "Ask the client for better pictures of the real place, or
   lead with something else; a ge...". Why: Pictures (a real product is shown by
   its own photograph).
-- skills/business-kit-designer/library/f2/colour-and-proofs.md L120: was
+- skills/business-kit/library/f2/colour-and-proofs.md L120: was
   "Starting point: name one master (a Pantone number), buy a physical swatch,";
   now "Starting point: name one master (a Pantone number), have the client buy
   a physical swatch,". Why: Money spent goes to the owner / page contradiction.
-- skills/business-kit-designer/library/f2/finishes-reference.md L60: was "its
+- skills/business-kit/library/f2/finishes-reference.md L60: was "its
   own layer [S5211]. Keep text 1 mm from cut and fold lines [S5212]."; now "its
   own layer [S5211]. The die maker's floor is text 1 mm from cut and fold lines
   [S521...". Why: contradicts another page.

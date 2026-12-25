@@ -4,8 +4,7 @@
 - Version: v1, 2026-12-05
 - Author: `web-developer`
 - Status: signed off
-- Built from: `landing-page-build` v1, `landing-page-spec` v1,
-  `measurement-plan` v2
+- Built from: `landing-page-build` v1, `measurement-plan` v2
 - Reviews: `seo-specialist`: agree, 2026-12-05; `cro-specialist`: change,
   2026-12-05
 - Sign-off: `operations-manager`, 2026-12-06

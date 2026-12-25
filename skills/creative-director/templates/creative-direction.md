@@ -63,7 +63,7 @@ Imagery rules: each rule with its reason.
 Colour use: the palette in HEX.
 Typography: families and use.
 Motion: the movement and timing.
-Music or sonic device: the track source or none.
+Music: the track source or none.
 
 ## Fixed and flexible
 What may never change, and what each team may adapt.

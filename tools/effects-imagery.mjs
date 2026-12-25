@@ -91,7 +91,7 @@ async function picture(label, prompt, ratio, d) {
   const body = d.nb3Body({ prompt, refs: [], ratio, tier: '1K',
     thinking: 'minimal' });
   const r = await d.withUsage({ job: 'INT-effects-imagery',
-    step: 'imagery', role: 'media-generation' }, () => geminiFetch(RELAY,
+    step: 'imagery', role: 'generation-specialist' }, () => geminiFetch(RELAY,
     { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body) }));
   if (!r.ok) throw new Error(`${label}: ${r.status} `

@@ -53,14 +53,6 @@ channel is loaded.
 
 ## Counting the short sizes
 
-- **SMS**: Arabic text is sent as UCS-2 (16-bit units) [S38]. The units
-  per message and per part are in
-  [SMS segments](../../platform-specs/sms-segments.md); read them
-  there, not here. Count
-  every character: letters, spaces, digits, punctuation and any
-  [LRM]; an emoji counts as two. A statement SMS is kept to one
-  message (the single-message limit in the segments file), so the facts
-  are not split across parts.
 - **Push**: the house limit is 40 characters for the line that shows
   on a lock screen, then the facts again in the app screen. The count
   is made the same way; the number is the editor's rule of thumb, not a

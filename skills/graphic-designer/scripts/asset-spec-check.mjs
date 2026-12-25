@@ -4,7 +4,7 @@
 // Usage: node asset-spec-check.mjs <kind> <w> <h> <bytes> [--animated]
 // Kinds: og, linkedin, sticker, tray, ios-icon, adaptive, email.
 // Exit 0 passes, 1 fails, 2 bad input. Limits: frameworks/
-// share-image-matrix.md, stickers.md, iconography.md, email-design.md.
+// share-image-matrix.md, stickers.md, iconography.md.
 import { pathToFileURL } from "node:url";
 
 const KB = 1024;

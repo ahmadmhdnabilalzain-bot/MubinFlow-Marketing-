@@ -53,7 +53,7 @@
       "Shopfront in Abu Dhabi: which page do I read first before",
       "drawing the logo?"
     ],
-    "expect": ["80728556e209"]
+    "expect": ["10c30ce68ba0"]
   },
   {
     "id": "lg-07", "type": "paraphrase", "step": "make",
@@ -62,7 +62,7 @@
       "Sign above a shop in the capital has its own wording limits,",
       "where do they come from?"
     ],
-    "expect": ["80728556e209"]
+    "expect": ["10c30ce68ba0"]
   },
   {
     "id": "lg-08", "type": "paraphrase", "step": "make",
@@ -1833,7 +1833,7 @@
       "The client asks us to film the video ourselves; what can the",
       "agent actually do and not do?"
     ],
-    "expect": ["94c14fa6d33a"]
+    "expect": ["b0b372b241c7"]
   },
   {
     "id": "ns-02", "type": "paraphrase", "step": "make",
@@ -2927,7 +2927,7 @@
     "q": [
       "What are the five steps of making a mark from the start?"
     ],
-    "expect": ["5a3311ae1a90"]
+    "expect": ["220d43a73f69"]
   },
   {
     "id": "nl-36", "type": "paraphrase", "step": "make",

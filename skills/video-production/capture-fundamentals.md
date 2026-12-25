@@ -187,4 +187,4 @@ camera-movement-and-lenses.md and light-numbers.md.
 - Footage that looks wrong: run the "check first" list in the order
   given; not a fix in the edit.
 - Near alternative: shoot at 4K standard profile for a social cut
-  and grade lightly, when no colourist is involved.
+  and grade lightly, when no grading artist is involved.

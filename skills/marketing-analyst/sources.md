@@ -640,15 +640,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: ShopifyQL through the Admin API
 
-## S131
-- title: Rate limits and error handling
-- publisher: Klaviyo
-- url: https://developers.klaviyo.com/en/docs/rate_limits_and_error_handling
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Klaviyo rate tiers
-
 ## S132
 - title: Mail Privacy Protection and privacy
 - publisher: Apple
@@ -732,16 +723,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: Brand Lift minimum budgets over 10 days by country group
   and questions measured; UAE in the lowest group
 
-## S214
-- title: Judging
-- publisher: Effie Worldwide
-- url: https://effie.org/judging/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: three judging rounds; four-pillar framework; scores
-  weighted in favour of results; percentages not stated on the page
-
 ## S98
 - title: Controlled experiments on the web: survey and practical guide
 - publisher: Kohavi, Longbotham, Sommerfield and Henne (Data Mining and
@@ -751,26 +732,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - retrieved: 2026-12-06
 - tier: P
 - supports: 16 sigma squared over delta squared sample-size rule
-
-## S215
-- title: Email sender guidelines
-- publisher: Gmail Help (Google)
-- url: https://support.google.com/a/answer/81126
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: keep Postmaster spam rate below 0.10 per cent, never reach
-  0.30 per cent; one-click unsubscribe for senders over 5,000 a day
-
-## S216
-- title: Sender best practices
-- publisher: Yahoo Sender Hub
-- url: https://senders.yahooinc.com/best-practices/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: spam rate below 0.3 per cent; honour unsubscribes within
-  2 days; complaint feedback loop needs DKIM-signed mail
 
 ## S217
 - title: BigQuery Export schema (Google Analytics 4)
@@ -874,26 +835,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: channels.list, playlistItems.list and videos.list cost 1 unit a
   call; default 10,000 units a day; search.list has its own bucket of
   100 a day
-
-## S227
-- title: An introduction to Meridian
-- publisher: Google for Developers
-- url: https://developers.google.com/meridian/docs/basics/meridian-introduction
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: Meridian as an open-source mix model built for causal
-  inference, with priors, control variables and geo-level modelling
-
-## S228
-- title: Configure the model (Meridian)
-- publisher: Google for Developers
-- url: https://developers.google.com/meridian/docs/user-guide/configure-model
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: default specification (geometric adstock, maximum lag 8,
-  ROI priors per channel) and setting priors per parameter
 
 ## S229
 - title: Event deduplication (Meta business help)
@@ -1148,16 +1089,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: X
 - supports: origin of the BH step-up procedure  (listed, not read this session
   `[unverified]`)
-
-## S6224
-- title: Trustworthy Online Controlled Experiments
-- publisher: Kohavi, Tang and Xu, Cambridge University Press 2020
-- url: https://experimentguide.com/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: X
-- supports: holdouts, lift, variance reduction, sample ratio checks  (listed,
-  not read this session `[unverified]`)
 
 ## S9600
 - title: Control costs in BigQuery
@@ -1489,25 +1420,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: processing 24 to 48 hours, realtime minutes, standard intraday 2
   to 6 hours, daily 12 hours or more
-## S14103
-- title: Email sender guidelines (Gmail)
-- publisher: Google Workspace Admin Help
-- url: https://support.google.com/a/answer/81126
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: SPF or DKIM for all senders, SPF DKIM DMARC above 5,000 a day,
-  spam rate below 0.3 per cent in Postmaster Tools, one-click unsubscribe
-  headers, PTR, TLS, DKIM 1024 bits
-## S14104
-- title: Set up Postmaster Tools
-- publisher: Gmail Help
-- url: https://support.google.com/mail/answer/9981691
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: add the DKIM or SPF domain, verify by TXT or CNAME record, up to
-  10 minutes, dashboards show only for verified domains, add users
 ## S14105
 - title: Data API limits and quotas (Google Analytics)
 - publisher: Google for Developers
@@ -1692,25 +1604,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: a theme emerges when related findings recur across sources; coding
   observations; risks of superficial analysis and ignoring conflicting data;
   set goals for the analysis
-## S14124
-- title: Configure the model (Meridian)
-- publisher: Google for Developers
-- url: https://developers.google.com/meridian/docs/user-guide/configure-model
-- published: 2026-10-28
-- retrieved: 2026-12-14
-- tier: P
-- supports: ModelSpec defaults: max_lag 8, geometric adstock, log_normal media
-  effects, ROI prior LogNormal(0.2, 0.9), roi calibration, holdout ratio,
-  knots, AKS
-## S14125
-- title: Set the max_lag parameter (Meridian)
-- publisher: Google for Developers
-- url: https://developers.google.com/meridian/docs/advanced-modeling/set-max-lag-parameter
-- published: 2026-10-28
-- retrieved: 2026-12-14
-- tier: P
-- supports: geometric 2 to 10 periods, binomial 4 to 20, mixed 4 to 20,
-  smaller max_lag improves convergence and lowers variance
 ## S14126
 - title: Best practices to avoid sending PII (Analytics Help)
 - publisher: Google Analytics Help

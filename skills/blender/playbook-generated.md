@@ -55,7 +55,7 @@ with the prompt, model, date and licence record.
 7. **Pace**: generated clips are short (5 to 10 s); cut at
    2 to 4 seconds a shot; the motion's best second is usually the
    middle; trim the first and last half second. [judgment]
-8. **Sound**: composed or licensed sound by the sound designer; no generated
+8. **Sound**: composed or licensed sound from the sound pass; no generated
    music in a client piece;
    music licence recorded.
 9. **Disclosure**: label as the platform and the law require

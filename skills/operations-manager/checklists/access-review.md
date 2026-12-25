@@ -25,4 +25,4 @@ each item: a screenshot or export, dated.
       tested this quarter.
 - [ ] New external users or sharing links in the last month were
       approved.
-- [ ] Findings are in the `ops-review` with owner and date.
+- [ ] Findings are in the monthly operations figures with owner and date.

@@ -1211,22 +1211,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-06
 - tier: P
 - supports: mobile parity
-## S143
-- title: Optimize sunset
-- publisher: Google Optimize Help
-- url: https://support.google.com/optimize/answer/12979939
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: sunset date, partners
-## S144
-- title: GrowthBook JavaScript SDK
-- publisher: GrowthBook
-- url: https://docs.growthbook.io/lib/js
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: S
-- supports: flicker note
 ## S145
 - title: Core Web Vitals report
 - publisher: Search Console Help
@@ -10000,3 +9984,241 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-21
 - tier: X
 - supports: reported: layers on depth planes, set consistency
+
+## S15101
+- title: Email sender guidelines
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bulk sender rules above 5,000 a day; spam rate under 0.30
+  per cent; DMARC alignment; PTR; TLS; one-click unsubscribe headers
+
+## S31200
+- title: RFC 9989 Domain-based Message Authentication, Reporting, and
+  Conformance (DMARC)
+- publisher: IETF (RFC Editor)
+- url: https://www.rfc-editor.org/rfc/rfc9989.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: DMARC tags and defaults, t tag replacing pct (Appendix A.6),
+  np and psd, alignment, DNS tree walk with eight-query limit, 550 5.7.1
+
+## S31201
+- title: RFC 9990 and RFC 9991 (DMARC aggregate and failure reports)
+- publisher: IETF (RFC Editor)
+- url: https://www.rfc-editor.org/rfc/rfc9990.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: both obsolete RFC 7489 (headers read; report formats not read
+  in full); rfc9991.txt is the failure-report companion
+
+## S31202
+- title: Email sender guidelines
+- publisher: Google Gmail Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: all-sender and 5,000-a-day requirements, one-click, spam rate
+  0.10 and 0.30, DKIM 1024 bits, 5.7.26, 4.7.28, 421 4.7.0, 550 5.7.1
+
+## S31203
+- title: Email sender guidelines FAQ
+- publisher: Google Gmail Help
+- url: https://support.google.com/a/answer/14229414
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: permanent bulk status, enforcement from November 2025, error
+  codes 4.7.23 to 4.7.32 and 5.7.25 to 5.7.30, 48-hour unsubscribe, one
+  aligned identifier is enough
+
+## S31204
+- title: Sender requirements and recommendations
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Yahoo bulk rules, DMARC p=none minimum, two-day unsubscribe,
+  0.3 per cent complaints, DKIM 1024 bits
+
+## S31205
+- title: Yahoo Sender Hub FAQs
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/faqs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no published bulk volume threshold; CFL enrolment
+
+## S31206
+- title: SMTP error codes
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/smtp-error-codes/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 421 and 451 temporary, 553 and 554 permanent, do not retry 5xx
+
+## S31207
+- title: Strengthening email ecosystem: Outlook's new requirements for
+  high-volume senders
+- publisher: Microsoft Defender for Office 365 blog
+- url: https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730
+- published: 2025-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: over 5,000 a day; SPF, DKIM, DMARC p=none; 5 May 2025 Junk;
+  550 5.7.515; rejection start date not announced in the post. The
+  Microsoft Learn page could not be read today.
+
+## S31208
+- title: Brand Indicators for Message Identification (BIMI), draft 15
+- publisher: IETF Datatracker
+- url: https://datatracker.ietf.org/doc/draft-brand-indicators-for-message-identification/
+- published: 2026-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: record tags l, a, lps, avp; DMARC enforcement, pct and sp
+  rules; empty-tag declination; still a draft
+
+## S31209
+- title: Creating BIMI SVG Logo Files
+- publisher: BIMI Group
+- url: https://bimigroup.org/creating-bimi-svg-logo-files/
+- published: 2020-08-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: SVG P/S (tiny-ps, version 1.2), square, solid, 32 kilobytes
+
+## S31210
+- title: Add your logo to email messages with BIMI
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/10911320
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VMC or CMC, PEM file, p quarantine or reject, pct 100, 96 pixel
+  minimum, 32 KB, trade mark 6 to 12 months
+
+## S31211
+- title: Add a BIMI TXT record to your domain
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/10911321
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gmail shows BIMI only via PEM; host default._bimi; TTL 3600;
+  up to 48 hours
+
+## S37500
+- title: Email sender guidelines: SMTP error reference (Gmail)
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/3726730
+- published: 2026-12-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gmail 4xx and 5xx codes: 4.7.23, 4.7.24, 4.7.26 to 4.7.30, 4.7.32,
+  4.7.40, 5.7.24 to 5.7.30, 5.7.32, 5.7.40 with their texts; no 4.7.31
+
+## S37501
+- title: Email sender guidelines (Gmail)
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Spam rate under 0.10 and never 0.30; one-click unsubscribe
+  headers; 4.7.28 quota handling, 10 minutes; 550 5.7.1 and IPv6 PTR errors
+
+## S37502
+- title: SMTP Error Codes
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/smtp-error-codes/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Yahoo 421, 451, 553, 554 classes, PH and TS texts, policy
+  rejections including header too big, never retry 5xx
+
+## S37503
+- title: Sender Requirements and Recommendations
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Spam rate under 0.3 per cent counted on inbox mail; one-click
+  unsubscribe; unsubscribe within 2 days
+
+## S37506
+- title: RFC 9990 DMARC Aggregate Reporting
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc9990.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: Report schema elements, alignment r and s, SPF scope mfrom only,
+  reason types, section 4 verifying external destinations
+
+## S37507
+- title: RFC 9989 DMARC
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc9989.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: Obsoletes RFC 7489; tags, t=y testing, no pct
+
+## S37508
+- title: BIMI Internet-Draft, version 15
+- publisher: IETF Datatracker
+- url: https://datatracker.ietf.org/doc/draft-brand-indicators-for-message-identification/
+- published: 2026-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: BIMI tags v, l, a, lps, avp; declination; DMARC enforcement and
+  pct=100 conditions
+
+## S37509
+- title: Set up BIMI (Gmail)
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/10911320
+- published: 2026-12-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gmail BIMI needs VMC or CMC PEM; p quarantine or reject, pct=100;
+  SVG Tiny PS, 96 pixels, 32 KB
+
+## S47001
+- title: Email sender guidelines
+- publisher: Google Gmail Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Gmail bulk-sender authentication, one-click unsubscribe, spam-rate
+  ceilings
+
+## S47002
+- title: Sender best practices
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Yahoo bulk-sender requirements
+
+## S47003
+- title: RFC 7489: DMARC
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc7489
+- published: 2015-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: DMARC policies; RFC marked obsolete by later RFCs

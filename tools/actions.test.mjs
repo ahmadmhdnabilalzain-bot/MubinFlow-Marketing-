@@ -153,7 +153,7 @@ test("a page the index lists and the disk lacks does not stop the door",
   (t) => {
     const root = hidden(t, VOICE);
     const got = retrieve({ services: ["social-content"], kind: "make",
-      role: "sound-designer", query: "voice take narration speech", root });
+      role: "film-editor", query: "voice take narration speech", root });
     assert.ok(got.length > 0);
   });
 

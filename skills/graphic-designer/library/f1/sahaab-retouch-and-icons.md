@@ -44,7 +44,7 @@ photographs also count as claims about the doctors.
   inside the centre 264 px (66 dp at 4x) [S18704]; the script printed
   that figure.
 - Favicon: an SVG of the mark alone plus a 32 px PNG; at 16 px the
-  mark loses its fine leaf lines, so the logo designer supplies a
+  mark loses its fine leaf lines, so the Brand Identity Designer supplies a
   simplified version.
 - Not the full logo lock-up: it becomes a smear at 16 px and its
   Arabic line cannot be read.

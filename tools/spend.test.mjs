@@ -16,7 +16,7 @@ let root, dir, spend;
 const spec = { provider: "anthropic", model: "claude-opus-5-6",
   estimateUsd: 0.4 };
 const call = (fn) => withUsage({ job: "INT-test", step: "s1",
-  role: "arabic-seat", root }, () => gatedCommand(spec, fn));
+  role: "arabic-editor", root }, () => gatedCommand(spec, fn));
 
 beforeEach(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), "spend-"));

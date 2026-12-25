@@ -4,8 +4,8 @@ Verified: 2026-12-11
 
 ## When to use
 
-Use when an idea is meant to be strong enough to enter in a social,
-creator or effectiveness category, and when the client wants a case
+Use when an idea is meant to be strong enough to enter in a social or
+effectiveness category, and when the client wants a case
 note a sceptic would believe. Most work is not entered; the craft is
 the same for work that is not.
 
@@ -35,7 +35,7 @@ An idea that fails test 5 is not entered, however well it is made.
   one.
 - Filming in homes or of people without written consent.
 - A giveaway without its permit; a charity appeal without its
-  authority ([permits checklist](../checklists/creator-and-shoot-permits.md)).
+  authority.
 - Undisclosed paid, creator or AI content.
 - A result with no baseline, or one that only coincides.
 

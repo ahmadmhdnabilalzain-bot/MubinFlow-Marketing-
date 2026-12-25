@@ -262,22 +262,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Apple Mail Privacy Protection loads remote content
-## S35
-- title: Apple Mail Privacy Protection FAQs
-- publisher: Mailchimp Help
-- url: https://mailchimp.com/help/apple-privacy-faq
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: X
-- supports: effect of Apple protection on email open rate
-## S36
-- title: Email sender guidelines
-- publisher: Google Workspace Admin Help
-- url: https://support.google.com/a/answer/81126
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Gmail spam-rate thresholds and bulk sender rules
 ## S37
 - title: Pricing on the WhatsApp Business Platform
 - publisher: Meta for Developers
@@ -1300,13 +1284,14 @@
 - supports: parallel trends assumption for a difference of differences
 
 ## S312
-- title: Reconciling and Clarifying CLV Formulas
+- title: Fader and Hardie note 024, lifetime value formulas reconciled
 - publisher: Peter S. Fader and Bruce G. S. Hardie
 - url: https://www.brucehardie.com/notes/024/reconciling_clv_formulas.pdf
 - published: 2012-03
 - retrieved: 2026-12-13
 - tier: P
-- supports: three discounted CLV formulas by timing of first payment; geometric
+- supports: three discounted lifetime value formulas by timing of first payment;
+  geometric
   series
 
 ## S313
@@ -2567,16 +2552,6 @@
 - supports: seventeen standard events and their codes, page view in
   base code
 
-## S16520
-- title: Status messages webhook reference
-- publisher: Meta for Developers, WhatsApp Business Platform
-- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/status
-- published: 2026-11-18
-- retrieved: 2026-12-14
-- tier: P
-- supports: sent, delivered, read, failed and played statuses, read
-  implies delivered, pricing type values and 1 October 2026 change
-
 ## S16521
 - title: About reach metrics
 - publisher: Meta Business Help Centre
@@ -2828,16 +2803,6 @@
 - supports: definition of tracking under App Tracking Transparency and what
   is not tracking
 
-## S19503
-- title: Email sender guidelines (re-read)
-- publisher: Google Workspace Admin Help
-- url: https://support.google.com/a/answer/81126
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: keep spam rate below 0.10 percent, never reach 0.30 percent or
-  higher
-
 ## S19504
 - title: Pricing on the WhatsApp Business Platform (re-read)
 - publisher: Meta for Developers
@@ -2868,17 +2833,6 @@
 - supports: Core Web Vitals targets: LCP 2.5 seconds, INP 200 milliseconds,
   CLS 0.1
 
-## S19507
-- title: Sender Requirements and Recommendations
-- publisher: Yahoo Sender Hub
-- url: https://senders.yahooinc.com/best-practices/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Yahoo: spam rate below 0.3 percent for all senders; bulk senders
-  need SPF, DKIM, DMARC, one-click unsubscribe, unsubscribes
-  honoured within 2 days
-
 ## S19508
 - title: Campaign (Google Ads API reference)
 - publisher: Google Ads API
@@ -2897,17 +2851,6 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: name field is a string with no length limit stated
-
-## S19510
-- title: Understanding UTM tracking in Klaviyo
-- publisher: Klaviyo Help Center
-- url: https://help.klaviyo.com/hc/en-us/articles/115005247808
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Klaviyo UTM settings: source and medium required, five custom
-  parameters, Message type default medium since 2 June 2025, one
-  list value per recipient
 
 ## S19511
 - title: Similarweb Data Methodology

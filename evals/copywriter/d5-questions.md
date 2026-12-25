@@ -95,33 +95,6 @@ Expected: Pin the legal line to a guaranteed position; leave message
 
 File: playbooks/paid-ad-copy.md Choosing
 
-### Q11 (selection)
-For the Arabic version of a WhatsApp template: translate the English or
-write its own, and why not the other?
-
-Expected: Write its own template; Meta does not translate strings or
-  examples, each language is a separate template, and a gloss reads
-  as foreign.
-
-File: playbooks/email-and-whatsapp.md WhatsApp template mechanics
-
-### Q12 (expert)
-A utility template carries a 10 per cent offer line. Consequence?
-
-Expected: Mixed content is marketing; it can be re-categorised and
-  billed as marketing; keep utility templates to the transaction.
-
-File: playbooks/email-and-whatsapp.md Traps
-
-### Q13 (expert, selection)
-A customer asked for a delivery time yesterday; today the shop wants to
-send a new range. Free-form reply or template, and why?
-
-Expected: A marketing template with consent; the service window may be
-  closed and a free-form message does not fit a broadcast.
-
-File: playbooks/email-and-whatsapp.md Choosing
-
 ### Q14
 Which five Feed interactions does Instagram say it looks at most
 closely?

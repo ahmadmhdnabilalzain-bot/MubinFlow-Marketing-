@@ -36,9 +36,8 @@ plan that rewrites the brand is a second brand.
 6. **Rollout.** Rule: pilot in two sites of different tier for six
    weeks, compare with two matched sites, then roll out
    ([geo test power](../../frameworks/geo-test-power.md)).
-7. **Consistency checks.** Monthly: hours match on every listing,
-   Arabic and English names match, offers match the licence dates
-   ([trade marketing](trade-marketing.md)), reviews answered within
+7. **Consistency checks.** Monthly: hours match on every listing, Arabic and
+   English names match, offers match the licence dates, reviews answered within
    two working days. [judgment]
 
 ## Measures

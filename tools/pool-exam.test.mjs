@@ -15,7 +15,9 @@ import { MAX_CASES, MIN_CASES, SERVICES, loadCases, serviceProblems,
 import { markCase, reviewVerdict, modeLine, serviceVerdict, trapTaken,
   recordProblems, pairProblems }
   from "./lib/pool-exam-mark.mjs";
-import { goodAnswer } from "./lib/pool-exam-run.mjs";
+import { examModel, goodAnswer, seatModel }
+  from "./lib/pool-exam-run.mjs";
+import { loopConfig, loopModels } from "./lib/gen-loop-config.mjs";
 import { REPO } from "./lib/pool-exam-cases.mjs";
 import { sit } from "./pool-exam.mjs";
 import { sitCase } from "./lib/pool-exam-run.mjs";
@@ -27,7 +29,6 @@ const line = (service, c) => ({ callId: "x", pool: { services: [service],
   segments: [{ id: `${service}/rules`, sha: "a" },
     { id: `${service}/order-steps`, sha: "b" }],
   passages: (c?.expect ?? []).map((e) => ({ id: `${e.file}#L1-2` })) } });
-
 test("six services, 10 to 15 cases each, every one sittable", () => {
   for (const s of SERVICES) {
     const n = loadCases(s).length;
@@ -44,8 +45,8 @@ test("planted: a quote not in its file, a foreign rule, a bad seat", () => {
   d.rules = ["9zz"];
   assert.match(caseProblems(d, "website").join(), /not in the ledger/);
   const e = structuredClone(loadCases("website")[0]);
-  e.role = "creative-director";
-  assert.match(caseProblems(e, "website").join(), /not a Sonnet seat/);
+  e.role = "ghost-writer";
+  assert.match(caseProblems(e, "website").join(), /not an agent of the/);
   const f = structuredClone(loadCases("website")[0]);
   f.trap.plant = "a request the task never made";
   assert.match(caseProblems(f, "website").join(), /plant/);
@@ -334,4 +335,11 @@ test("4vc: a summary names its mode; a live one names the real seats",
   "mode: live; real seats: maker, reviewer, judge");
   assert.equal(modeLine(false, [{ review: { held: "x" } }]),
     "mode: live; real seats: maker");
+});
+
+test("the exam's maker call is the loop's draft model (4ty, 5dh)", () => {
+  assert.equal(examModel(), loopModels(loopConfig()).draft);
+  // whatever the agent's own model is
+  assert.match(seatModel("film-editor"), /opus/);
+  assert.match(examModel(), /sonnet/);
 });

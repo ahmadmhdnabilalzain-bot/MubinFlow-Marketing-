@@ -7,7 +7,7 @@ quality gate, 110; failure modes, 117; worked example, 126.
 
 **Trigger**: a new site, a redesign, a new section, or a conversion
 problem that a layout fix will not solve.
-**Inputs**: the brief or `landing-page-spec`, the latest
+**Inputs**: the brief or page brief, the latest
 `assessment-website`, keyword and topic map from the seo-specialist,
 analytics, the audience notes.
 **Output**: sitemap, key flows, wireframes and a prototype brief,

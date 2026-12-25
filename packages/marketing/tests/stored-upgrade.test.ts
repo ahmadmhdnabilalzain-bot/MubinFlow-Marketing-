@@ -40,15 +40,6 @@ describe("a stored record of the old shape", () => {
     expect(MarketingJobRequestRouting.parse(got).was).toMatchObject(
       { state: "paid", order: "ord_9", paidAt: AT });
   });
-  it("gives a service plan and update two rounds", () => {
-    const doc = (artifact: string, body: object) =>
-      marketingUpgradeStored("document", { envelope: { artifact },
-        body }) as { body: unknown };
-    expect(doc("service-plan", { scope: { roundsSold: 1 } }).body)
-      .toEqual({ scope: { roundsSold: 2 } });
-    expect(doc("service-update", { rounds: { used: 1, left: 0 } }).body)
-      .toEqual({ rounds: { used: 1, left: 1 } });
-  });
   it("leaves today's records and other collections alone", () => {
     const now = { ...routing, state: "recorded" };
     expect(marketingUpgradeStored("job-request-routing", now)).toBe(now);

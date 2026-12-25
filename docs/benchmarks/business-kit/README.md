@@ -1,7 +1,7 @@
 # Business kit study (round 29, unit CK1)
 
-Read 2026-12-11. Study only: no code or pack changed. Brief:
-`docs/briefs/round-29.md`. Owner direction: `LEDGER.md` 4dv.
+Read 2026-12-11. Study only: no code or pack changed. Owner direction:
+`LEDGER.md` 4dv.
 
 Files:
 
@@ -15,7 +15,7 @@ Files:
 
 ## What the build must include (top ten)
 
-1. A new agent pack `business-kit-designer` with a profile playbook,
+1. A new agent pack `business-kit` with a profile playbook,
    sector pages (trade, contracting, professional services,
    hospitality, health) and one playbook per kit item.
 2. A client data sheet (names in both languages, licence line, TRN,
@@ -44,7 +44,7 @@ Files:
 
 ## Since the study
 
-`skills/business-kit-designer` and `packages/business-kit` now hold the
+`skills/business-kit` and `packages/business-kit` now hold the
 pack, data sheet, templates, editable files, vCard, signature and QR.
 Where this folder differs, they and `org/settled` win.
 

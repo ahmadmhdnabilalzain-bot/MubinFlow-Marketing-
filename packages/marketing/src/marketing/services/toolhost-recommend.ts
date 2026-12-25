@@ -13,8 +13,8 @@ import {
 import type { MarketingStoreOps } from "../ports";
 import { marketingSizingFor } from "./plan-sizing";
 import {
-  marketingCostModelPriceCheck, marketingNamesCheck, marketingPriceCheck,
-  type PricedTier, type SoldItem,
+  marketingNamesCheck, marketingPriceCheck,
+  type PricedTier,
 } from "./toolhost-prices";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
@@ -239,7 +239,7 @@ function proposalsOf(artifact: string, body: any): string[] {
  * them. */
 const CLIENT_SEES = ["agency-recommendation", "client-update",
   "status-report", "performance-report", "client-report", "social-report",
-  "paid-report", "ranking-report", "lifecycle-report", "roadmap-90d"];
+  "paid-report", "ranking-report", "roadmap-90d"];
 
 /** The refusal for an assessment or a recommendation that shows the
  * client a rival, or an offer the client did not enter. */
@@ -322,11 +322,6 @@ export async function marketingRecommendCheck(env: MarketingToolEnv,
   if (named) return marketingToolNo("not-ready", named);
   const offered = await offersHeld(env, tx, artifact, i.document.body);
   if (offered) return marketingToolNo("not-ready", offered);
-  if (artifact === "cost-model") {
-    const items = (i.document.body as { items?: SoldItem[] }).items ?? [];
-    const priced = marketingCostModelPriceCheck(items);
-    return priced === null ? null : marketingToolNo("not-ready", priced);
-  }
   if (!CLIENT_SEES.includes(artifact)
     && !artifact.startsWith("assessment-")) return null;
   const body = i.document.body as Body;

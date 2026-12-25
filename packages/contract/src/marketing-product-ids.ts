@@ -8,9 +8,9 @@ import type { MarketingBound } from "./marketing-bounds";
 import { MarketingId } from "./marketing-id";
 import { boundedText } from "./marketing-bounds";
 
-/** The twelve kinds of content a client may tick. */
+/** The eleven kinds of content a client may tick. */
 export const MarketingContentKind = z.enum([
-  "short-video", "carousel", "image", "customer-content", "text",
+  "short-video", "carousel", "image", "text",
   "long-video", "infographic", "interactive", "testimonial", "article",
   "story", "shoppable",
 ]);
@@ -35,7 +35,7 @@ export const MarketingPlatformId = z.enum([
   "instagram", "facebook", "tiktok", "x", "youtube", "linkedin",
   "snapchat", "google-business-profile", "threads", "pinterest",
   "meta-ads", "tiktok-ads",
-  "google-ads", "linkedin-ads", "snapchat-ads", "x-ads", "pinterest-ads",
+  "google-ads", "linkedin-ads", "snapchat-ads", "x-ads",
   "google-analytics", "search-console", "tag-manager",
 ]);
 export type MarketingPlatformId = z.infer<typeof MarketingPlatformId>;
@@ -146,7 +146,7 @@ export function marketingSameMoney(a: string, b: string): boolean {
 /** The advertising platforms: where campaigns and spend live. */
 export const MarketingAdPlatformId = z.enum([
   "meta-ads", "tiktok-ads", "google-ads", "linkedin-ads", "snapchat-ads",
-  "x-ads", "pinterest-ads",
+  "x-ads",
 ]);
 export type MarketingAdPlatformId = z.infer<typeof MarketingAdPlatformId>;
 

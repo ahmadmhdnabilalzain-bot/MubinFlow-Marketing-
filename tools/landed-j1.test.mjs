@@ -13,10 +13,9 @@ const PACK = 'skills/creative-director';
 const LIB = `${PACK}/library/j1`;
 const read = (p) => fs.readFileSync(p, 'utf8');
 const FRAMEWORKS = ['photo-direction', 'cgi-vfx-direction',
-  'motion-direction', 'sonic-direction', 'set-and-suite-practice',
-  'packaging-direction', 'retail-environment-direction'];
+  'motion-direction', 'sonic-direction', 'set-and-suite-practice'];
 const PLAYBOOKS = ['insight-mining', 'positioning-and-platform',
-  'effectiveness-case', 'brief-a-craft-direction'];
+  'brief-a-craft-direction'];
 const ALL = [...FRAMEWORKS, ...PLAYBOOKS, 'index'];
 
 test('every topic has a file in the unit library', () => {
@@ -51,6 +50,8 @@ test('sources S7700 to S7719 are listed and cited', () => {
   const text = ALL.map((n) => read(`${LIB}/${n}.md`)).join('\n')
     + read('evals/creative-director/j1-questions.md');
   for (let i = 7700; i <= 7719; i++) {
+    // these sources left with their files (5di)
+    if ([7714, 7718, 7719].includes(i)) continue;
     assert.match(src, new RegExp(`^## S${i}$`, 'm'), `S${i} listed`);
     assert.match(text, new RegExp(`S${i}\\b`), `S${i} cited`);
   }
@@ -108,7 +109,6 @@ test('the craft map marks the unit topics held', () => {
     && x !== 'brief-a-craft-direction')) {
     assert.ok(map.includes(`library/j1/${n}.md`), `map names ${n}`);
   }
-  assert.match(map, /Packaging direction: held/);
   assert.match(map, /Motion and animation direction: held/);
 });
 

@@ -109,10 +109,11 @@ export const ADS_AREAS: readonly ZernioArea[] =
 /** Zernio's connect name for each platform of the ads form: the ads
  * connections of `POST /v2/connections` (docs.zernio.com/v2, read
  * 2026-12-21): `metaads`, `tiktokads`, `googleads`, `snapchatads`,
- * `linkedinads`, `xads`, `pinterestads`. */
+ * `linkedinads`, `xads`; `redditads` from
+ * docs.zernio.com/platforms/reddit-ads, read 2026-12-25. */
 const ADS_CONNECT: Record<string, string> = { meta: "metaads",
   tiktok: "tiktokads", google: "googleads", snapchat: "snapchatads",
-  linkedin: "linkedinads", x: "xads", pinterest: "pinterestads" };
+  linkedin: "linkedinads", x: "xads", reddit: "redditads" };
 const ADS_BACK: Record<string, string> = Object.fromEntries(
   Object.entries(ADS_CONNECT).map(([a, z]) => [z, a]));
 

@@ -32,12 +32,10 @@ whether it earns a place; the specialist pack holds the method.
   decided by contribution after the platform fee and ad cost; see
   [ecommerce](../../ecommerce/SKILL.md) and the media buying pack for
   retail media.
-- **App marketing**: only where the app is the product's centre
-  (delivery, mobility, fintech). Load
-  [app-marketing](../../app-marketing/SKILL.md): store listing first,
-  paid installs after retention is known.
-- **Outdoor and radio**: see
-  [offline and earned media](offline-and-earned-media.md).
+- **App ads**: only where the app is the product's centre
+  (delivery, mobility, fintech). Use
+  the ads pack's app ads files; paid installs after
+  retention is known.
 
 ## Evidence read today
 
@@ -73,7 +71,7 @@ whether it earns a place; the specialist pack holds the method.
 
 ## Verdict rules
 
-- No asset, so not applicable: no app means app marketing is "never";
+- No asset, so not applicable: no app means app ads is "never";
   no product to list means a marketplace is "not applicable". Never
   "not now" for a channel the client cannot use.
 - "Not yet": give the re-read date and the measure that would change

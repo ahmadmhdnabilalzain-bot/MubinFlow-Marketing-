@@ -136,8 +136,7 @@ Playbooks, one per job:
   interface, ours too; [a film of a page](playbooks/review-a-page-film.md);
   [website order](../industry-playbooks/website-order.md).
   [Blind comparison](playbooks/run-a-blind-comparison.md): leaders.
-- [Cinema](playbooks/review-cinema-frames.md): a big screen;
-  [look-alikes](playbooks/search-for-look-alikes.md): a near mark.
+- [look-alikes](playbooks/search-for-look-alikes.md): a near mark.
 - [Under a deadline](playbooks/review-under-deadline.md): big lots, and
   after a re-render ("one fix and a re-render", "only the end card
   changed", "last-minute change"): re-measure the whole file.
@@ -189,19 +188,18 @@ Templates (one per kind of review) and examples:
   [design](templates/review-design-deliverable.md),
   [film](templates/review-finished-film.md),
   [disclosure](templates/disclosure-record.md).
-- Examples: [Rimal logo](examples/rimal-logo-critique.md) (two of five routes,
-  a move, a reroute), [Rimal plan](examples/rimal-plan-review.md)
-  (returned), [Jazeel plan](examples/jazeel-plan-review.md) (likeness
-  stop, hand, claim with no row),
-  [Daleel picture](examples/daleel-picture-attempt.md) (refused),
-  [Rimal shot](examples/rimal-shot-attempt.md) (accepted with a range),
-  [Sahaab design](examples/sahaab-design-review.md) (regulated),
-  [Daleel film](examples/daleel-film-audit.md) (bilingual),
-  [Wahat film](examples/wahat-cinema-review.md) (frames, consent),
-  [Zahra batch](examples/zahra-batch-under-deadline.md) (480 stills),
-  [Hayat routes](examples/hayat-routes-review.md) (Arabic, look-alike),
-  [Nakhla reel](examples/nakhla-reel-beats-field.md) (beside six),
-  [Qamar site](examples/qamar-site-verdict.md) (lab, Arabic, blind).
+- Examples:
+  [Rimal logo](examples/rimal-logo-critique.md),
+  [Rimal plan](examples/rimal-plan-review.md),
+  [Jazeel plan](examples/jazeel-plan-review.md),
+  [Daleel picture](examples/daleel-picture-attempt.md),
+  [Rimal shot](examples/rimal-shot-attempt.md),
+  [Sahaab design](examples/sahaab-design-review.md),
+  [Daleel film](examples/daleel-film-audit.md),
+  [Zahra batch](examples/zahra-batch-under-deadline.md),
+  [Hayat routes](examples/hayat-routes-review.md),
+  [Nakhla reel](examples/nakhla-reel-beats-field.md),
+  [Qamar site](examples/qamar-site-verdict.md).
 - Disclosure records: [picture](examples/disclosure-record-picture.md),
   [film](examples/disclosure-record-film.md) (a rule that moved),
   [voice](examples/disclosure-record-voice.md).
@@ -212,10 +210,8 @@ Checklists:
   [design](checklists/design-review.md), [film](checklists/film-audit.md);
   [pre-handoff](checklists/pre-handoff.md) before sending.
 - [Set consistency](checklists/set-consistency.md) (plans sent together).
-  [Creator piece](checklists/creator-piece.md): "creator price",
-  "payout" (creator margin tiers).
-  [Regulator rows](checklists/regulator-rows.md): approval, licence and
-  permit numbers.
+  [Regulator rows](checklists/regulator-rows.md): approval, licence and permit
+  numbers.
 - [Read-back](checklists/final-listen.md): route a paid or broadcast
   spot to the automated read-back.
 - [Website sheet](checklists/website-sheet.md): score a site; below the

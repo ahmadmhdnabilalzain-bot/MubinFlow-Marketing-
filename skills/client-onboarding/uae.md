@@ -141,8 +141,7 @@ A café or any food and drink business asks its own permit question,
 separate from a retail trade: the food and drink advertising rule
 differs by emirate. Record "ask" and the
 emirate; the rules sit in the compliance pack's food files
-(food-supplements-cosmetics, and outdoor-and-site-permits for
-outdoor food and drink). Intake does not interpret them.
+(food-supplements-cosmetics). Intake does not interpret them.
 
 ## Calendar and hours
 

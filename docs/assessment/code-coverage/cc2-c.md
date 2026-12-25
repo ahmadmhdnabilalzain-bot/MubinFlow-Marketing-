@@ -57,7 +57,7 @@ Notes (number = row):
 19. pack says never; correct
 
 Overlaps: competitor and trend reads: social-media-manager,
-marketing-analyst, trend-analyst (CC3, CC4). Build once, here.
+marketing-analyst, trends (CC3, CC4). Build once, here.
 
 ## 9. social-listening
 
@@ -98,7 +98,7 @@ Notes (number = row):
 14. pack template only
 
 Overlaps: sentiment and share of voice: marketing-analyst,
-trend-analyst, community-manager (CC3, CC4). Build once, here.
+trends, community (CC3, CC4). Build once, here.
 
 ## 10. taste
 
@@ -145,7 +145,7 @@ Judgment work is not counted. A row is a thing a machine must do.
 
 | 13 | Pack | In code |
 | 14 | social-media-manager | 12 |
-| 15 | community-manager | 6 |
+| 15 | community | 6 |
 | 16 | platform-specs | 5 |
 | 17 | copywriter | 6 |
 | 18 | arabic-editor | 10 |
@@ -192,28 +192,28 @@ packs sharing it (build once).
    (200 posts, kappa, confusion table, pass line), share of voice, with the
    base on every figure. Package: new `listening` plus engine rules. Size:
    large. Fails first: any sentiment figure in the social report; today none
-   can be proved. Shared by: social-listening, community-manager,
+   can be proved. Shared by: social-listening, community,
    marketing-analyst.
 
 3. Crisis and spike detection on comments and mentions, with the thresholds
    from the pack, raising an alarm and the safe stop of replies. Package:
    engine alarms, reusing the once-per-cause pattern in `watch`. Size: medium.
    Fails first: a comment crisis, where nothing trips the stop rule. Shared by:
-   social-media-manager, community-manager, social-listening.
+   social-media-manager, community, social-listening.
 
 4. Public data breadth: comments, hashtags, sounds, search, X, YouTube,
    LinkedIn, and the ad libraries (the Meta one is official). Package:
    `public-provider` and contract platform list. Size: large; paid calls need
    the owner's budget. Fails first: trend and rival watch on X, YouTube and
    ads, which rest on text only. Shared by: scrapecreators,
-   social-media-manager, trend-analyst.
+   social-media-manager, trends.
 
 5. Written-Arabic term and numeral check on copy: carry the speech checks
    (`arabic-terms`, `arabic-compare`) to text, plus numerals against the brand
    sheet and mixed-direction hazard scan. Package: `engine`. Size: small to
    medium. Fails first: Arabic adverts and replies, where only a person catches
    a changed price or name. Shared by: arabic-editor, copywriter,
-   community-manager.
+   community.
 
 6. Taste lint and score record: tell detector for English and Arabic slop and
    Gulf clichés, a score-sheet shape with pass mark and no-zero rule, scorer
@@ -224,7 +224,7 @@ packs sharing it (build once).
 7. Community metrics from the connector: first response, share inside window,
    median and 90th percentile, feeding `engagement-log`. Package: `marketing`
    and `engine`. Size: small to medium. Fails first: the weekly community
-   report. Shared by: community-manager.
+   report. Shared by: community.
 
 8. Publish connectors for Pinterest, Threads and WhatsApp Channels (platform
    id, capability records, publish). Package: new `connect-*` and `contract`.
@@ -234,7 +234,7 @@ packs sharing it (build once).
 9. Instagram and Facebook direct messages (24-hour window, private reply).
    Package: `connect-meta`. Size: medium. Fails first: the inbox and DM funnel
    playbooks; TikTok comments stay out because the API offers none. Shared by:
-   community-manager, social-media-manager.
+   community, social-media-manager.
 
 10. Pre-publish gate: AI label set, alt text present, calendar slots within the
    sizing (test the refusal), and a 30-minute check mark. Package: `marketing`
@@ -260,7 +260,7 @@ packs sharing it (build once).
 14. Creator store and scoring; lead record from messages and comments for the
    CRM. Package: `marketing`. Size: medium each. Fails first: a creator brief
    and a message-to-lead hand-off; both are also contact steps that stay a
-   person's. Shared by: social-media-manager, community-manager.
+   person's. Shared by: social-media-manager, community.
 
 15. Confirm that Meta, TikTok and X posts are held until `dueAt`; add a test.
    Package: `marketing` worker. Size: small. Fails first: a scheduled calendar,

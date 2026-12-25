@@ -77,7 +77,7 @@ Paths below are relative to `skills/managing-director/` unless shown.
 23. Delegation, decision rights, owner relationship - before Partial;
     after Matches. frameworks/decision-rights.md (new section),
     SKILL.md "Acting alone". The release policy in `org/` is
-    unchanged; the price is the Costing Analyst's sheet times five
+    unchanged; the price is the Project Manager's sheet times five
     (the standing band is withdrawn, LEDGER 4ch). Evals: S20, Q6.
 24. Running an agency of AI agents - Exceeds; Exceeds. frameworks/
     ai-operated-agency.md.
@@ -98,4 +98,4 @@ After: Exceeds 2, Matches 18, Partial 0, Missing 0, Route 3
   (S66). UAE fees and times for permits and visas not read; marked
   [unverified] in the checklist.
 - The standing price band is withdrawn (LEDGER 4ch); the price rule
-  is the Costing Analyst's sheet times five.
+  is the Project Manager's sheet times five.

@@ -41,7 +41,7 @@ reading a proof from "Reading a proof"; the choice from "Choosing".
   brand colour. [judgment]
 - Hard proof (digital contract proof): printed on a calibrated proofer
   to the press standard, often with a control strip. Fit: sheet
-  and packaging jobs with brand colour. Misfit: a flyer. [judgment]
+  and packaging jobs with brand colour. Misfit: an office letterhead. [judgment]
 - Wet proof or press proof: the real press, paper and ink. Fit: the
   highest stakes (a luxury pack). Misfit: cost for ordinary jobs.
 - Press check: the client attends the press and approves sheets; we
@@ -77,7 +77,7 @@ reading a proof from "Reading a proof"; the choice from "Choosing".
 ## Choosing
 
 - Soft proof plus a hard proof of the brand-critical page: a catalogue
-  or a pack. Misfit: a one-day event flyer.
+  or a pack. Misfit: a short test run of cards.
 - Press check: a long run of premium packaging. Misfit: under a few
   hundred copies; the saving is smaller than the trip [judgment].
 - Digital print, sample on stock: short runs and large format. Misfit:

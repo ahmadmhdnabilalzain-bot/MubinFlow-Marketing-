@@ -3,7 +3,7 @@
 Verified: 2026-12-14 (video spec page re-read)
 
 For Google Ads text and image limits see [Google ads](google-ads.md).
-For Amazon streaming TV see [Amazon ads](amazon-ads.md).
+
 
 ## Re-read 2026-12-14 [S14474]
 The Google Ads pages for YouTube video specs (13547298, 17091270) and
@@ -53,21 +53,6 @@ at least 2 channels, VAST 2.0 or 3.0, no VPAID or wrapper tags [S91].
 - Shoppable connected TV and the immersive Masthead were announced in
   2025; check availability in the UAE before quoting [S809]
   [unverified].
-
-## Connected TV (programmatic, Display and Video 360) [S110]
-
-- Tag VAST 2.0 recommended; VAST 3.0 and 4.0 supported; no VPAID,
-  MRAID or tag wrapping on most devices. Non-skippable.
-- MP4 only (FLV and WebM not supported); SSL compliant.
-- At least one MP4 at 15 Mbps or more. Mezzanine file 15,000 to
-  30,000 kbps; 1080p high quality 2,500 to 3,500 kbps; 720p 1,500 to
-  2,500; standard 700 to 1,500; low 500 to 700.
-- Audio 192 kbps, 48 kHz. Frame rate 23.98 or 29.97 (25 fps in PAL
-  countries); duplicate frames not allowed.
-- Some publishers approve each creative before bidding (Netflix,
-  Disney, Freewheel deals). Budget extra days [S110].
-- YouTube inventory has separate CTV specs inside Display and Video
-  360 line items [S110].
 
 ## Safe zones
 

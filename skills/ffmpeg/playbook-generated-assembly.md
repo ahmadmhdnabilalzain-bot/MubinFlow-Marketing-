@@ -14,8 +14,8 @@ or the generation specialist assembles them.
 ## Inputs
 
 The clips with their request logs (prompt, seed or version where
-known); the cut list; the voice-over and music from the sound
-designer; the target size and rate.
+known); the cut list; the voice-over and music from the film
+editor; the target size and rate.
 
 ## Steps
 
@@ -67,11 +67,11 @@ ffprobe -v error -select_streams v:0 -count_frames -show_entries \
 
 The count is 192: 4 s at 24 fps, twice.
 
-5. Lay the sound: voice, music and effects from the sound designer
+5. Lay the sound: voice, music and effects from the film editor
    as a mixed track; FFmpeg joins and measures (audio-mixing-and-
    ducking.md, audio-loudness.md). Done when loudness is measured on
    the file.
-6. Finish: the colour pass belongs to the colourist; apply the LUT
+6. Finish: the colour pass belongs to the film editor; apply the LUT
    they supply (colour-conversion-and-tonemap.md); burn captions per
    ratio (arabic-captions-libass.md).
 7. Master: ProRes 422 HQ from the joined, graded film
@@ -123,7 +123,7 @@ Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`.
   (joining-concat.md measured it).
 - A clip with a stall or flicker: regenerate it; not a fix in post,
   unless a freeze is short and hidden by a cut.
-- Colour differences between clips: ask the colourist for a match;
+- Colour differences between clips: ask the film editor for a match;
   not a LUT for the whole film.
 - The finished film for delivery: ProRes 422 HQ master, then the
   delivery encodes; not an H.264 final used as the master.

@@ -63,7 +63,7 @@ curl and pdftotext when the page renderer returns nothing.
 - Meta Advantage+ creative: [S116]. DOOH: IAB primer [S117], then the
   owner's own sheet.
 - Email: Gmail sender rules [S62];
-  Gmail CSS [S48]; clipping [S49][S50]; Outlook [S51];
+  Gmail CSS [S48]; clipping [S50]; Outlook [S51];
   Apple dark mode [S52].
 
 ## Signs a figure is stale
@@ -107,7 +107,7 @@ against the page text by script, with every mismatch read by hand: [S7] [S38]
 [S37] [S33] [S36] [S47] [S58] [S59] [S60] [S61] [S3] [S4] [S9] [S14] [S10]
 [S15] [S6] [S1] [S16] [S17] [S18] [S19] [S20] [S5] [S26] [S27] [S56] [S57]
 [S55] [S89] [S95] [S96] [S99] [S100] [S101] [S103] [S104] [S106] [S107] [S110]
-[S111] [S112] [S92] [S113] [S114] [S115] [S116] [S117] [S62] [S48] [S49] [S50]
+[S111] [S112] [S92] [S113] [S114] [S115] [S116] [S117] [S62] [S48] [S50]
 [S51] [S52].
 Not readable today (bot check, script-only page or empty): [S28] [S29] [S31]
 [S32] [S46]. Lines resting only on them keep the earlier dated reading and are

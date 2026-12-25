@@ -27,7 +27,7 @@ client's authorised user releases.
    January the next year; an event on 14 February is inside it.
 4. R4 Edits. The row permits cutting, looping or shortening the track.
    If it does not, the film uses the track whole or the licence is
-   asked for in writing. The `sound-designer` cuts to whole bars.
+   asked for in writing. The sound pass cuts to whole bars.
 5. R5 Paid and organic. A licence for organic use may not cover paid
    boosts; check both.
 6. R6 Footage. Generated assets: the maker's terms for commercial use,

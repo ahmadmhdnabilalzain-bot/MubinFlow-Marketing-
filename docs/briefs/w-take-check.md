@@ -32,27 +32,27 @@ Done when:
    (clean tone, clipped tone, long silence, wrong length) and a fake
    speech-to-text: each fault found, the clean take passes, retry
    and failure label work. No paid call in tests.
-4. `skills/sound-designer/frameworks/generated-audio-faults.md` gains
+4. `skills/sound-design/frameworks/generated-audio-faults.md` gains
    the measures, thresholds and the retry rule.
 
 ## Scope
 
 In: the files named above and `packages/media-gen/src/index.ts`
 exports. Out: `packages/studio`, `packages/edit`,
-`packages/media-studio`, `skills/sound-designer/SKILL.md`,
+`packages/media-studio`, `skills/sound-design/SKILL.md`,
 `effects-vocabulary.md` (another worker owns it), every other file.
 
 ## Checks to run
 
 `pnpm --filter` the media-gen package `test` and `typecheck`,
-`node tools/validate-pack.mjs skills/sound-designer`,
+`node tools/validate-pack.mjs skills/sound-design`,
 `node tools/check-lines.mjs`, `npm run check`.
 
 ## Decisions made (all units)
 
 - Ideas come from open repositories named below. Read the README
   for the idea; copy no code, wording or sound files. Name each once
-  as an idea source in `skills/sound-designer/sources.md`.
+  as an idea source in `skills/sound-design/sources.md`.
 - Extend what exists; do not duplicate. Map the named files first
   and say in the report what you reused.
 - One correct path: no silent fallback; refuse with a reason.
@@ -61,7 +61,7 @@ exports. Out: `packages/studio`, `packages/edit`,
 - Lines at most 80 characters, files under about 300 lines,
   functions under about 30. Packs follow
   `docs/standards/knowledge-pack.md`; evals go in new files only.
-- `skills/sound-designer/SKILL.md` belongs to another worker: do not
+- `skills/sound-design/SKILL.md` belongs to another worker: do not
   edit it; put the routing line you want in your report and the
   lead adds it.
 - `pnpm install --frozen-lockfile`, never `npm install`.

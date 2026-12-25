@@ -16,7 +16,7 @@ as not closable with the reason, and every check passes.
 ## Files in scope
 
 - `skills/*/SKILL.md` (trims only, item 1).
-- `skills/business-kit-designer/**` and its `evals/` folder (item 3).
+- `skills/business-kit/**` and its `evals/` folder (item 3).
 - The pack file holding the media-wedge claim (item 2), found by
   `grep -rn -i "wedge" skills | grep -i unverified`.
 - The operations packs: `skills/operations-manager/**`,
@@ -37,7 +37,7 @@ Out of scope: `org/`, `protocol/`, every other pack, product code.
    state the current version with the date read, put the verbatim
    line in the pack's `sources.md`, and drop the unverified mark; if
    the issuer's page cannot be read, leave the mark and report why.
-3. **Business kit.** The business-kit designer's pack lacks five
+3. **Business kit.** The brand identity designer's pack lacks five
    email-client feature rows and the Gmail send-as API names. Find
    the pack's email-client support table; add the rows the pack's
    own source data (the support-data site it already cites) gives

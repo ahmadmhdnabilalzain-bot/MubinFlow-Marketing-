@@ -1,6 +1,7 @@
 # Template: logo-routes
 
-Artifact id `logo-routes`. Producer: Logo Designer. Sign-off: `creative-
+Artifact id `logo-routes`. Producer: Brand Identity Designer. Sign-off:
+`creative-
 director`. Five routes built and shown, each on the test sheet, for
 the client to choose from.
 
@@ -46,11 +47,11 @@ the client to choose from.
 |------|-------|-----|
 - One row per open item; Owner is an agent id or a named person with
   a role; Due is YYYY-MM-DD
+- Your own cards and stamp, once the client confirms, are a row here
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
 | `creative-director` | What they do next | YYYY-MM-DD |
 | `graphic-designer` | What they do next | YYYY-MM-DD |
-| `business-kit-designer` | What they do next | YYYY-MM-DD |
 ```

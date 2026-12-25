@@ -7,7 +7,7 @@ Verified: 2026-12-13
 Use it when a mark or an Arabic wordmark with a fine stroke goes to a
 screen, an app icon, a banner or a cap, and someone asks "how thin
 can the line be". For the full size ladder and the logo checks, read
-[logo and identity](logo-identity.md); the logo designer's
+[logo and identity](logo-identity.md); the Brand Identity Designer's
 `logo-routes` artifact carries the maker-by-maker sums.
 
 ## Map

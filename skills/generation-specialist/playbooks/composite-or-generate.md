@@ -13,7 +13,7 @@ generated picture or shot.
 details, the list of what the shot needs to show of it. The rule that a
 changed shape, label or colour fails the attempt however good the rest is:
 [product fidelity](../../media-generation/SKILL.md). The work of laying the
-product in belongs to the Compositor (`composite-pass`) and the Graphic
+product in belongs to the Film Editor (`composite-pass`) and the Graphic
 Designer's renderer; you plan it and generate the plate.
 
 ## Steps
@@ -35,7 +35,7 @@ Designer's renderer; you plan it and generate the plate.
    product will be placed, a flat surface at the right height, light from
    the left, soft shadows" and keep the camera locked so the composite does
    not need tracking [judgment]. Done when the plate's light direction and
-   horizon are written into the plan for the compositor.
+   horizon are written into the plan for the film editor.
 4. Match what a composite needs: one light direction, a surface to cast a
    shadow on, a believable reflection (glass, stone, water), and grain that
    matches (the plate is generated at the same size as the final) [judgment].
@@ -52,7 +52,7 @@ Designer's renderer; you plan it and generate the plate.
 Pick by the rung the shot needs, not by habit or by price:
 - Rung 1 (plate and composite): the label must read, the colour or
   print must be exact, or a screen or Arabic print is in frame. Costs
-  the compositor's pass in the schedule.
+  the film editor's pass in the schedule.
 - Rung 2 (image to video from the photograph): a short slow move, the
   label area still. Does not fit a close-up on the label.
 - Rung 3 (reference generation): the product moves or is held and the
@@ -76,7 +76,7 @@ client, named when no rung passes; we shoot nothing.
   (`motion-design`) [judgment].
 - A pack with Arabic print: composite
   ([rule](../frameworks/arabic-in-images.md)).
-- Lead time: a composite needs the compositor's pass; the plan must give it
+- Lead time: a composite needs the film editor's pass; the plan must give it
   time. If the piece needs compositing the production plan says so
   (`piece-needs-compositing`).
 
@@ -104,4 +104,4 @@ standard.
 
 ## Effort
 
-Twenty minutes to plan; the compositor's time is the cost.
+Twenty minutes to plan; the film editor's time is the cost.

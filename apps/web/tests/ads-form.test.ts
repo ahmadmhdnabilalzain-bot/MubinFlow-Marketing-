@@ -31,8 +31,7 @@ function form(o: Record<string, string | string[]> = {}) {
     goal: "bookings", emirate: ["dubai", "abu-dhabi"],
     language: ["modern-standard-arabic", "english"], budget: "6,000",
     tier: "", "lead-page": "100200300", "lead-form": "400500600",
-    "lead-link": "https://bakery.example/enquire",
-    "pixel-id": "700800900", "pixel-event": "PURCHASE", ...o };
+    "lead-link": "https://bakery.example/enquire", ...o };
   for (const [k, v] of Object.entries(d)) {
     for (const x of Array.isArray(v) ? v : [v]) f.append(k, x);
   }
@@ -81,9 +80,9 @@ describe("the server action", () => {
   });
   it("keeps one record when the form is saved again", async () => {
     const s = await world();
-    await run(form()); await run(form({ goal: "sales" }));
+    await run(form()); await run(form({ goal: "awareness" }));
     expect(await s.orders()).toEqual(["ord-1"]);
-    expect((await s.read("ord-1"))!.goal).toBe("sales");
+    expect((await s.read("ord-1"))!.goal).toBe("awareness");
   });
   it("sends a bad form back with the problem and keeps nothing", async () => {
     const s = await world();
@@ -99,7 +98,8 @@ describe("the server action", () => {
     await run(form());
     await openOrder(state.prod as never, "other-florist", "ord-2");
     state.seat = { client: "other-florist" };
-    expect(await run(form({ goal: "sales" }))).toContain("not-yours");
+    expect(await run(form({ goal: "awareness" })))
+      .toContain("not-yours");
     expect((await s.read("ord-1"))!.goal).toBe("bookings");
   });
 });

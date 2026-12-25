@@ -456,7 +456,6 @@
   {
    "why": "transport of a connector",
    "files": [
-    "packages/connect-email/src/http.ts",
     "packages/connect-x/src/http.ts"
    ]
   },

@@ -89,7 +89,7 @@
      "two rounds are included"
     ],
     [
-     "skills/costing-analyst/SKILL.md",
+     "skills/costing/SKILL.md",
      [41],
      "an extra revision round is a new order, paid first",
      "no third round"
@@ -274,31 +274,31 @@
    "id": "S05",
    "question": "What do the two social packages hold?",
    "answer": [
-    "Per month: 16 pieces (4 static, 4 carousel, 4 motion, 4",
-    "cinematic), or 30 (6 static, 8 carousel, 16 videos, default 8",
-    "and 8). No price figure is stated for either (5ca)."
+    "Per month: 12 pieces (3 static, 3 carousel, 3 motion, 3",
+    "cinematic), or 24 (6 static, 6 carousel, 12 videos, default 6",
+    "and 6). No price figure is stated for either (5ca)."
    ],
    "condition": "Social content and scheduling only.",
-   "authority": "LEDGER.md 4wn; org/packages.json",
-   "date": "2026-12-21",
+   "authority": "LEDGER.md 5dj; org/packages.json",
+   "date": "2026-12-25",
    "places": [
     [
      "skills/social-media-manager/playbooks/monthly-calendar.md",
      [6, 79, 83, 88, 89],
      "4 or 7 pieces a week; period of four weeks",
-     "16 or 30 a month"
+     "12 or 24 a month"
     ],
     [
      "skills/client-onboarding/frameworks/scope-and-rounds.md",
      [19],
      "4 or 7 pieces a week",
-     "16 or 30 a month"
+     "12 or 24 a month"
     ],
     [
      "skills/zernio/pricing-and-cost.md",
      [4],
      "4 or 7 a week",
-     "16 and 30 a month"
+     "12 and 24 a month"
     ]
    ]
   },
@@ -631,7 +631,7 @@
    "date": "2026-12-14",
    "places": [
     [
-     "skills/community-manager/frameworks/response-windows.md",
+     "skills/community/frameworks/response-windows.md",
      [23, 25, 27],
      "complaint 60 minutes or 4 hours; price question 2 hours",
      "first reply 15 minutes; longer times are for the fix"
@@ -771,13 +771,13 @@
    "date": "2026-12-20",
    "places": [
     [
-     "skills/crm-email-specialist/SKILL.md",
+     "skills/crm-email/SKILL.md",
      [4, 126],
      "describes sending campaigns and WhatsApp flows, with no limit",
      "say not offered"
     ],
     [
-     "skills/crm-email-specialist/playbooks/email-campaign.md",
+     "skills/crm-email/playbooks/email-campaign.md",
      [3],
      "not offered for now (4hq)",
      "cite 4uf: none for anyone"

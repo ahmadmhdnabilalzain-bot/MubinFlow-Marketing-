@@ -5,7 +5,7 @@ Verified: 2026-12-16
 **Trigger**: a build is on staging, our own site changed or its weekly
 routine, or a client reports "something is wrong on mobile" (an
 answer in the chat: no watch on their site after delivery, 4rz).
-**Inputs**: `landing-page-build` or the live URL list, `landing-page-spec`
+**Inputs**: `landing-page-build` or the live URL list, page brief
 (the main action), `measurement-plan` (events to expect), and the
 latest `qa-report` to compare against.
 **Output**: a dated check report in the format below. It is a section
