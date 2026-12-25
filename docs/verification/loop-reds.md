@@ -19,34 +19,31 @@ mend of consults kept before talks had turns.
 
 ## Still red
 
-| file | test | main | cause |
-| --- | --- | --- | --- |
-| arabic-bypass | 4me: no client-facing Arabic in co | green | fault: a scan or list is behind the new code |
-| audit-social-rehearsal | a rehearsal does not write to the  | green | fault: a bare loop run has no job folder for its talk |
-| build-rehearsal | 4mn: a held review, or any model t | green | fault: 'the Arabic gate changed or refused word |
-| build-rehearsal | 4wa: the working lines carry Arabi | red | machine: red on main here too, cause not found |
-| clean-pool-sheets | PostgreSQL: kept apart from client | not there | machine: PostgreSQL refuses to run as root |
-| flow-agent-code | the real chart: every node has age | green | fault: a scan or list is behind the new code |
-| model-door | the scan finds no call site that b | green | fault: a scan or list is behind the new code |
-| order-context | 4px: every file that asks Claude i | green | fault: a scan or list is behind the new code |
-| plan-trace | retrieved: the writer keeps the se | green | fault: a bare loop run has no job folder for its talk |
-| pool-exam | six services, 10 to 15 cases each, | green | fault: website + actual - expected + [ |
-| prompt-cache | the scan: a path that files empty  | green | fault: a scan or list is behind the new code |
-| read-back-default | read-back: an order on a signed in | green | fault: The input did not match the regular expr |
-| read-back-default | a planted bypass is caught: no fla | green | fault: The input did not match the regular expr |
-| retrieval-rerank | the step is searched once; its rec | green | fault: Expected values to be strictly deep-equa |
-| retrieval | 4vc: the maker's sections go on it | green | fault: Expected values to be strictly deep-equa |
-| retrieval | a record with no sections is not h | green | fault: Expected values to be strictly deep-equa |
-| rules-4up | 4uq: every new w- brief mentions l | green | fault: Expected values to be strictly deep-equa |
-| screen-choice | no record, or no stranger who got  | not there | fault: The input did not match the regular expr |
-| social-guides | planted: the loop writer sends the | green | fault: 'The "string" argument must be of type s |
-| social-languages | the prompts of an English order ne | green | fault: a bare loop run has no job folder for its talk |
-| social-layout | planted: the held review stops the | green | fault: a bare loop run has no job folder for its talk |
-| social-layout | the owner's lift for social-design | green | fault: a bare loop run has no job folder for its talk |
-| social-order-rehearsal | the order runs from intake to deli | green | fault: Social order 1, rehearsal on stand-ins ( |
-| w-door-batch | the strategy statements script met | green | fault: a scan or list is behind the new code |
-| weak-tests | the repository has no new one and  | green | fault: a scan or list is behind the new code |
-| website-flow | a step with an open blocking point | green | fault: Expected values to be strictly deep-equa |
-| website-flow | a note never blocks; a closed poin | green | fault: Expected values to be strictly deep-equa |
-| website-flow | a record without the order file ve | green | fault: Expected values to be strictly deep-equa |
-| website-flow | the flow tool refuses a step out o | green | fault: Expected values to be strictly deep-equa |
+By cause, then whether it is red on main; the count is of tests.
+
+### fault: a bare loop run has no job folder for its talk (main: green)
+
+audit-social-rehearsal 1, plan-trace 1, social-languages 1, social-layout 2.
+
+### fault: a scan or list is behind the new code (main: green)
+
+arabic-bypass 1, flow-agent-code 1, model-door 1, order-context 1,
+prompt-cache 1, w-door-batch 1, weak-tests 1.
+
+### fault: behaviour; the test says why (main: green)
+
+build-rehearsal 1, pool-exam 1, read-back-default 2, retrieval-rerank 1,
+retrieval 2, rules-4up 1, social-guides 1, social-order-rehearsal 1,
+website-flow 4.
+
+### fault: behaviour; the test says why (main: not there)
+
+screen-choice 1.
+
+### machine: PostgreSQL refuses to run as root (main: not there)
+
+clean-pool-sheets 1.
+
+### machine: red on main here too, cause not found (main: red)
+
+build-rehearsal 1.
