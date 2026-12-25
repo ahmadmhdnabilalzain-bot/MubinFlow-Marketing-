@@ -1,0 +1,5 @@
+[
+  { "id": "make-judge", "file": "tools/lib/gen-loop-make.mjs",
+    "line": "if (why) throw Object.assign(why,",
+    "reason": "Both paid makes are spent: ruling-made-thing.test.mjs." }
+]

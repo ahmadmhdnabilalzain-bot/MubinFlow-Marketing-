@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { ruledSites } from './lib/talk-ruled-sites.mjs';
+import { waitFaults } from './lib/talk-waits.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const RUN = path.join(ROOT, 'tools/talk-probes/plant-run.mjs');
@@ -63,6 +64,12 @@ test('no talk is acted without its maker being handed the ruling',
 test('every ruled channel shows its maker the ruling', async () => {
   assert.deepEqual((await changed).filter((r) => r.ruled && !r.reached
     && !r.talk?.acted).map(where), []);
+});
+
+test('no ruling asks a change that nothing starts', async () => {
+  const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  assert.deepEqual(waitFaults(await changed, JSON.parse(read(
+    'tools/talk-waits.json')), read), []);
 });
 
 test('a maker that changes nothing leaves the talk not acted', async () => {
