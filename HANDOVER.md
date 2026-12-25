@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T03:44Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T04:13Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -12,17 +12,18 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 Four tasks for the night, then STOP and wait for his fifth. One to three:
 proof, merge, the same proof on `main`; then four. No service is run.
 1. THE 23 AGENTS (5de, 5dh). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23`
-   0f1d2399: 23 agents, one model each; its suites run. Finder: 73 places
-   with review 2 2fJsWnxv1b2qqWE2mW; package reds 2ehDAU9eN2GumQaRnf.
+   12d893f0 (never join an older head): finder 0, whole suite running;
+   owes the first chat's two agents each on its own model, and a wider
+   model test. Review 2 c10e7e3b; package reds 2ehDAU9eN2GumQaRnf.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   c917221b joins l e h c f g a m. J saves talks mid-loop, P counts extra
-   calls, F closes the Arabic roads, C a cancelled task's talk. Then an
-   independent review, and R reads the joined tree again.
-3. FIVE SERVICES (5di to 5dk), from w-org-23: packages 12 and 24 with
-   letterhead, presentation 2hLXYKhrvyYV7NYHEW; ads 2eRR9MBAvVreW15gMw;
-   removal: documents 2gAiQEg8oUhH1EZipz, code 2dcDznHVwUcBBfXqFQ, packs
-   2cfYPrHtCimGnQSWG1. The Conversion Specialist checks every page leads
-   to contact or buy.
+   joins the newest head of every `claude/w-talks-*` and pushes; D changes
+   the floor guide's talk (web developer writes, creative director checks,
+   managing director rules). Then a review worker, then R reads all.
+3. FIVE SERVICES (5di to 5dk): packages 2hLXYKhrvyYV7NYHEW, ads
+   2eRR9MBAvVreW15gMw; removal: documents 2gAiQEg8oUhH1EZipz (also the
+   id ugc-photo-video), code 2dcDznHVwUcBBfXqFQ, packs 2cfYPrHtCimGnQSWG1
+   with claude/w-services-gone-crm 2f4ffb96, briefs 2dSUc8e1RYYRPeEGx3.
+   Then a review worker.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 JOIN: w-org-23, closed loop, services; gen:agents; the eight names out of
 this file; briefs of done units deleted; PR 69 green; proof; merge.
@@ -125,8 +126,7 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
 
 ## Code
 
-- PR 69: the reds of 80272883d (cards and replacements of 5cu) are mended
-  in the push that carries 5cv to 5cy. Merge when green (4bb).
+- PR 69 merges only when green and the proof of 1 to 3 has passed.
 - WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
   the trial join carries them in order; w-strategy-first 085cc15ab7 (holds
   picture-direction), w-code-backgrounds 663b4eb520, w-live-chat e8bdda9a5,
