@@ -5,6 +5,7 @@ import {
   type MarketingJobEnv,
 } from "../../src/marketing";
 import { input, three } from "./council-kit";
+import { fileCited } from "./services/inputs-kit";
 
 const OP = "operator-own", C = "rimal-cafe";
 const by = { kind: "agent", id: "creative-director" } as const;
@@ -32,6 +33,9 @@ async function world(state: "paid" | "awaiting-payment" = "paid") {
   const j = await marketingOpenJob(env, { client: C, kind: "website",
     title: "Site", order: ORDER, by });
   const job = j.ok ? j.job.number : "";
+  // the council reads the brief it was called on, as a real job has it
+  await fileCited(store, C, { jobNumber: job, envelope: {
+    builtFrom: [{ artifact: "client-brief", version: 1 }] } });
   return { env, store, job };
 }
 const docs = async (w: Awaited<ReturnType<typeof world>>) => {

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { marketingChanges } from "../../../src/marketing";
 import { fx, uid } from "../kit";
 import { document, peopleRig, setSwitch, storePost } from "./people-kit";
+import { createCited } from "./inputs-kit";
 
 const rigged = async () => {
   const r = await peopleRig();
@@ -76,7 +77,7 @@ describe("saying no to a document", () => {
   it("sends it back through the status machine", async () => {
     const r = await rigged();
     const d = document("budget-allocation", r.client);
-    await r.host.ports.store.create(r.client, "document", d as any);
+    await createCited(r.host.ports.store, r.client, d as never);
     expect(await ask(r, r.owner, "budget-allocation"))
       .toMatchObject({ ok: true });
     const l: any = await r.host.ports.store.list(r.client, "document",
@@ -95,7 +96,7 @@ describe("saying no to a document", () => {
   it("is refused to a member and for a document not held", async () => {
     const r = await rigged();
     const d = document("budget-allocation", r.client);
-    await r.host.ports.store.create(r.client, "document", d as any);
+    await createCited(r.host.ports.store, r.client, d as never);
     expect(await ask(r, r.member, "budget-allocation")).toMatchObject({
       ok: false, code: "wrong-role" });
     expect(await ask(r, r.owner, "content-calendar")).toMatchObject({

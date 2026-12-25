@@ -9,6 +9,7 @@ import {
   type MarketingJobEnv, type MarketingStore,
 } from "../../../src/marketing";
 import { fx, uid } from "../kit";
+import { fileCited } from "../services/inputs-kit";
 
 const OP = "operator-own", C = "rimal-cafe", D = "sample-cafe";
 const by = { kind: "agent", id: "project-manager" } as const;
@@ -138,6 +139,7 @@ export function jobsContract(make: () => Promise<MarketingStore>) {
         await ok(marketingCloseStep(w.env, k, rev, "approved"));
         const doc = fx("stored-document", C);
         doc.envelope = { ...doc.envelope, client: C };
+        await fileCited(store, C, { ...doc, jobNumber: n } as never);
         await ok(marketingSaveVersion(w.env, by,
           { ...doc, jobNumber: n }));
         const kinds = (await store.list(C, "job-history") as any).records
