@@ -112,7 +112,7 @@ export function marketingLineSkipped(st: Pick<MarketingIntakeChatState,
   const at = st.floor[rule.line];
   if (at?.said === undefined) return false;
   if ("address" in rule) {
-    return ownSite(at.value);
+    return ownSite(at.value) === rule.address;
   }
   // "no Arabic" names what they do not take
   const v = bare(at.value).replace(/\b(no|not|without) \S+/g, "");

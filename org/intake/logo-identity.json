@@ -7,6 +7,7 @@
  ],
  "service": "logo-identity", "name": {"en": "Logo and identity"},
  "needs": {"site": false, "brandSource": false}, "with": ["every"],
+
  "stages": [
   {
    "id": "business-goal", "title": {"en": "Business and goal"},
@@ -118,9 +119,8 @@
     {
      "id": "assets",
      "en": [
-      "Which of these do you have, and which are missing: an",
-      "old mark, brand colours, a tagline, photos of your sign",
-      "or cards? Name each."
+      "Do you have pictures of your sign or cards as they are",
+      "today? Send them, or say none."
      ]
     },
     {

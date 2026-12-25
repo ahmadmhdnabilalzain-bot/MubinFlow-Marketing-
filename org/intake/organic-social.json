@@ -81,10 +81,7 @@
       "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
-    {
-     "id": "annoys",
-     "en": ["What annoys them about doing it that way?"]
-    },
+    {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
      "id": "proof",
      "en": [
@@ -123,8 +120,8 @@
     {
      "id": "assets",
      "en": [
-      "Which of these do you have, and which are missing: a",
-      "logo, brand colours, photos, videos, written captions?", "Name each."
+      "Do you have captions or post text already written? Send",
+      "it, or say none."
      ]
     }
    ]
@@ -373,10 +370,7 @@
      "inHand": "A person, a time and agreement to the 48 hours",
      "answer": "fact", "ownYes": true
     },
-    {
-     "id": "launch",
-     "en": ["By what date should the first posts go live?"]
-    },
+    {"id": "launch", "en": ["By what date should the first posts go live?"]},
     {
      "id": "firstPiece", "field": "firstPiece", "required": true,
      "en": ["When must the first piece go out?"],

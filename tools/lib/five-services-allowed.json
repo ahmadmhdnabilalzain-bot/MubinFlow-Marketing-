@@ -142,6 +142,32 @@
     "\"photo ?shoot\", \"photograph(y|er)\", \"videograph\", \"\\\\bugc\\\\b",
     "\","]
   ],
+  "packages/marketing/tests/marketing/services/intake-replay-ads.ts": [
+   ["clientown",
+    "[\"video made by an influencer\", \"A7 A5\"],"],
+   ["clientown",
+    "[\"wants influencer hiring\", \"P7\"],"],
+   ["clientown",
+    "[\"influencer video reused as ad\", \"A7 A5\"],"]
+  ],
+  "packages/marketing/tests/marketing/services/intake-replay-logo.ts": [
+   ["clientown",
+    "[\"company profile presentation in two languages\", \"L6 A9\"],"],
+   ["clientown",
+    "[\"security firm vehicle livery\", \"L7 A12\"],"],
+   ["clientown",
+    "[\"podcast cover from the mark\", \"L1 A7\"],"]
+  ],
+  "packages/marketing/tests/marketing/services/intake-replay-social.ts": [
+   ["clientown",
+    "[\"cosmetics shop with influencer gifts\", \"S9 S6\"],"]
+  ],
+  "packages/marketing/tests/marketing/services/intake-replay.test.ts": [
+   ["guard",
+    "W7: [/careers|vacanc|brochure|download/],"],
+   ["guard",
+    "S9: [/giveaway|competition|influencer|paid partnership/],"]
+  ],
   "tools/visual-evidence.test.mjs": [
    ["guard",
     "const looks = (a, id = 'digital-card-page') => a.matrices.brandM.r",

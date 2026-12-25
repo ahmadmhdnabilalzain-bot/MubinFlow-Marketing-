@@ -7,6 +7,7 @@
  ],
  "service": "website", "name": {"en": "Website"},
  "needs": {"site": true, "brandSource": true}, "with": ["every"],
+
  "stages": [
   {
    "id": "business-goal", "title": {"en": "Business and conversion goal"},
@@ -75,8 +76,8 @@
     {
      "id": "proof",
      "en": [
-      "What can you show for it? A review, a photo, a number or",
-      "a finished job is enough."
+      "What can you show for it besides what customers said? A",
+      "photo, a number or a finished job is enough."
      ]
     },
     {
@@ -107,6 +108,14 @@
      "what": "Their social pages", "usedBy": ["all/client-brief"],
      "readFrom": [], "inHand": "The links, or none", "answer": "fact",
      "ownYes": true
+    },
+    {
+     "id": "serviceStories",
+     "en": [
+      "Now each service or product on its own: what it is, who",
+      "it is for, what is included and how long it takes. Take",
+      "them one by one."
+     ]
     }
    ]
   },
@@ -132,10 +141,7 @@
     },
     {
      "id": "assets",
-     "en": [
-      "Which of these do you have, and which are missing: a",
-      "logo, brand colours, page text, product or team photos?", "Name each."
-     ]
+     "en": ["Do you have page text already written? Send it, or say", "none."]
     },
     {
      "id": "motion", "field": "motion", "required": true,
@@ -147,6 +153,15 @@
      "readFrom": [], "inHand": "Their choice: live-3d, film or made-3d",
      "oneOf": ["live-3d", "film", "made-3d"], "answer": "taste",
      "ownYes": true
+    },
+    {
+     "id": "pictures",
+     "en": [
+      "Which photos and films do you have? Do you own them, and",
+      "did the people in them agree to their use? Send real",
+      "pictures of your product or place; behind a sign-in,",
+      "screenshots with no private data."
+     ]
     }
    ]
   },
@@ -249,11 +264,8 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "serviceDetail", "field": "serviceDetail", "required": true,
-     "en": [
-      "For each service: what is included, who is it for, and",
-      "what is its price, or that no price is shown?"
-     ],
+     "id": "serviceDetail", "field": "serviceDetail", "required": false,
+     "en": ["For each service: what is included and who is it for?"],
      "what": [
       "Each service with what it includes, for whom, and price",
       "or none shown"
@@ -261,18 +273,8 @@
      "usedBy": ["website/copy-deliverable", "website/website-build"],
      "readFrom": ["site-text"],
      "inHand": ["Per service: contents, buyer, price or none shown"],
-     "answer": "fact", "ownYes": true
-    },
-    {
-     "id": "realPictures", "field": "realPictures", "required": true,
-     "en": [
-      "Please send real pictures of your product or place.",
-      "Behind a sign-in, send screenshots with no private data."
-     ],
-     "what": "Real pictures of the app, place or product",
-     "usedBy": ["website/website-build", "website/design-deliverable"],
-     "readFrom": ["site-text"], "inHand": "The pictures, private data removed",
-     "answer": "fact", "ownYes": true
+     "answer": "fact", "ownYes": true,
+     "skipIf": {"line": "site", "address": false}
     },
     {
      "id": "shop", "field": "shop", "required": true,
@@ -366,7 +368,7 @@
      "inHand": [
       "Domain (or wanted names and buyer), registrar, sign-in,", "e-mail"
      ],
-     "answer": "fact", "ownYes": true
+     "answer": "fact", "ownYes": true, "touches": ["mailbox", "publicEmail"]
     },
     {
      "id": "traffic", "field": "traffic", "required": true,

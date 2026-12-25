@@ -20,7 +20,7 @@
      ],
      "readFrom": ["site-look", "site-text"],
      "inHand": ["The files, or a clear statement that there are none"],
-     "answer": "fact", "ownYes": true
+     "answer": "fact", "ownYes": true, "touches": ["brandColours", "stampYes"]
     },
     {
      "id": "brandColours", "field": "brandColours", "required": true,
@@ -102,8 +102,8 @@
     {
      "id": "assets", "records": "assets", "required": true,
      "en": [
-      "Which of these do you have, and which are missing: a",
-      "logo, brand colours, page text, product or team photos?", "Name each."
+      "Do you have page text or post text already written? Send",
+      "it, or say none."
      ],
      "what": "Which of copy, photos and logo are missing",
      "usedBy": ["all/production-plan", "all/generation-plan"],
@@ -309,8 +309,8 @@
     {
      "id": "dateAgreed", "field": "dateAgreed", "required": true,
      "en": [
-      "What start date do you expect? If we cannot meet your",
-      "date, do we agree a new date, or is the order not taken?"
+      "If we cannot meet the date you need, do we agree a new",
+      "one, or is the order not taken?"
      ],
      "what": "Start date and what happens if missed",
      "usedBy": ["all/project-plan"], "readFrom": [],

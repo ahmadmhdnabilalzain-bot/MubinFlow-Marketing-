@@ -55,33 +55,36 @@
      "answer": "fact", "ownYes": false
     },
     {
-     "id": "whyUs", "en": [
+     "id": "whyUs",
+     "en": [
       "Why do your best customers choose you over your top two",
       "competitors? Name them if you can."
      ]
     },
     {
-     "id": "buyer", "en": [
+     "id": "buyer",
+     "en": [
       "Who buys from you, exactly: what kind of person or company,",
       "and who decides? A few words or a voice note is enough."
      ]
     },
     {
-     "id": "today", "en": [
+     "id": "today",
+     "en": [
       "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
+    {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
-     "id": "annoys", "en": ["What annoys them about doing it that way?"]
-    },
-    {
-     "id": "proof", "en": [
+     "id": "proof",
+     "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
      ]
     },
     {
-     "id": "notReady", "en": [
+     "id": "notReady",
+     "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
      ]
@@ -128,10 +131,7 @@
     },
     {
      "id": "assets",
-     "en": [
-      "Which of these do you have, and which are missing: a",
-      "logo, brand colours, product photos or videos, ad copy?", "Name each."
-     ]
+     "en": ["Do you have ad copy already written? Send it, or say", "none."]
     }
    ]
   },
@@ -182,7 +182,8 @@
      "inHand": "The people and the excluded", "answer": "fact", "ownYes": true
     },
     {
-     "id": "language", "en": [
+     "id": "language",
+     "en": [
       "Which language should the work be in: English, Arabic or",
       "both? Arabic is written in Modern Standard Arabic."
      ]
@@ -376,10 +377,7 @@
      "inHand": "Owner named and agreement to connect", "answer": "consent",
      "ownYes": true
     },
-    {
-     "id": "launch",
-     "en": ["By what date should the first ads run?"]
-    },
+    {"id": "launch", "en": ["By what date should the first ads run?"]},
     {
      "id": "adAccounts", "field": "adAccounts", "required": true,
      "en": [

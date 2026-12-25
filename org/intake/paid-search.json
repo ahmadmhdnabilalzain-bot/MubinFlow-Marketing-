@@ -12,19 +12,22 @@
    "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact", "en": [
+     "id": "contact",
+     "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
      ]
     },
     {
-     "id": "offer", "en": [
+     "id": "offer",
+     "en": [
       "In one plain sentence, what do you sell and who is your",
       "ideal buyer?"
      ]
     },
     {
-     "id": "goal", "en": [
+     "id": "goal",
+     "en": [
       "What should a click on your ad become: a call, a form, a",
       "WhatsApp message or a sale, and what is one worth in", "AED?"
      ]
@@ -49,10 +52,7 @@
       "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
-    {
-     "id": "annoys",
-     "en": ["What annoys them about doing it that way?"]
-    },
+    {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
      "id": "proof",
      "en": [
@@ -88,10 +88,8 @@
      ]
     },
     {
-     "id": "assets", "en": [
-      "Which of these do you have, and which are missing: ad",
-      "copy, a logo, a landing page? Name each."
-     ]
+     "id": "assets",
+     "en": ["Do you have ad copy already written? Send it, or say", "none."]
     }
    ]
   },
@@ -119,11 +117,10 @@
      "readFrom": [], "inHand": "Named types, or that we advise",
      "answer": "taste", "ownYes": false
     },
+    {"id": "budget", "en": ["What is your monthly ad budget in AED?"]},
     {
-     "id": "budget", "en": ["What is your monthly ad budget in AED?"]
-    },
-    {
-     "id": "language", "en": [
+     "id": "language",
+     "en": [
       "Which language or languages should the ads be in: English,",
       "Arabic or both? Arabic is formal Arabic unless you want a",
       "dialect, and say which. UAE consumer law (Federal Law 15 of",
@@ -160,9 +157,7 @@
       "form tracking, and who owns them?"
      ]
     },
-    {
-     "id": "launch", "en": ["By what date should the first ads run?"]
-    }
+    {"id": "launch", "en": ["By what date should the first ads run?"]}
    ]
   },
   {"id": "local-details", "title": {"en": "Local details"}, "questions": []}

@@ -247,7 +247,11 @@
      ],
      "what": "A rename or move and its date", "usedBy": ["all/project-plan"],
      "readFrom": [], "inHand": "The names and date, or none", "answer": "fact",
-     "ownYes": true
+     "ownYes": true,
+     "touches": [
+      "domain", "logoFiles", "nameSpelling", "names", "publicEmail",
+      "stampYes", "tradeName"
+     ]
     },
     {
      "id": "storyStart", "field": "storyStart", "required": true,
