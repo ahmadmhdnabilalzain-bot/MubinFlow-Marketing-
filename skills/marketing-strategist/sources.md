@@ -343,16 +343,6 @@
 - supports: hero, hub and help defined as a programming model from Google and
   YouTube; a few tentpole moments, a regular series, always-on answers
 
-## S51
-- title: Custom product pages
-- publisher: Apple Developer
-- url: https://developer.apple.com/app-store/custom-product-pages/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: up to 70 additional product page versions, each with a unique URL,
-  usable in ads
-
 ## S52
 - title: Product page optimization
 - publisher: Apple Developer

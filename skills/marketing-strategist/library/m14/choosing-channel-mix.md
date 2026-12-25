@@ -8,12 +8,12 @@ many channels a budget can carry.
 
 ## Rule
 
-Choose channels by the job each does for this brief (reach people
-who do not know the brand, capture people already searching, close
-people who know it, keep customers), then by whether the budget can
-fund the channel above its learning floor. A channel below its
-floor is not "small", it is unreadable. Use `../../scripts/mix-floor.mjs`
-to check floors. Write the why-not for each channel left out.
+Choose channels by the job each does for this brief (reach people who do not
+know the brand, capture people already searching, close people who know it),
+then by whether the budget can fund the channel above its learning floor. A
+channel below its floor is not "small", it is unreadable. Use
+`../../scripts/mix-floor.mjs` to check floors. Write the why-not for each
+channel left out.
 
 ## Fit and misfit
 
@@ -26,23 +26,11 @@ to check floors. Write the why-not for each channel left out.
 - Paid social: fits reach, offers and retargeting; misfit a buyer who
   searches first and needs proof. Floor: budget to pass the platform's
   learning needs (check the performance-lead scripts).
-- Email, SMS, WhatsApp (client's own task): fit an owned list; misfit no list
-  or no consent (see the consent notes in the CRM pack). Floor: a list large
-  enough to test.
-- Outdoor, radio, cinema: fit a broad local reach with a date;
-  misfit a niche audience and a tight tracking need. Floor: the
-  minimum a seller will schedule.
-- Video and connected TV: fit memory and reach; misfit a launch
-  needing sales this week. Floor: enough reach per audience per
-  week; below it, no effect.
+- Video: fits memory and reach; misfit a launch needing sales this week.
+  Floor: enough reach per audience per week; below it, no effect.
 - Marketplaces and retail media: fit product sellers where shoppers
   start on the platform; misfit service businesses. Floor: stock and
   price competitiveness.
-- Events and sponsorship: fit trust and B2B relationships; misfit
-  quick acquisition. Floor: a follow-up plan.
-- PR and partners: fit a story with news value; misfit a request
-  for guaranteed coverage. Floor: a real story.
-- Apps: fit repeat use; misfit a one-time purchase.
 
 ## How many channels a budget carries
 
@@ -62,17 +50,15 @@ write the end date and what stops.
 
 ## Choosing, written down
 
-- Clinic, AED 15,000 a month. Fits: search and local listings, plus
-  a small paid social retargeting test. Does not fit: outdoor (below
-  floor, wide reach). Near alternative: creators: trust helps, claims
-  control is weak.
-- New dessert brand, AED 60,000 launch. Fits: creators, paid social,
-  a marketplace listing. Does not fit: search only (no demand yet).
-  Near alternative: outdoor: reaches the wrong people for the spend.
-- Property developer, AED 400,000 a quarter. Fits: search, paid
-  social leads, outdoor near the site, events. Does not fit: a
-  marketplace. Near alternative: connected TV: reach without a sale
-  path.
+- Clinic, AED 15,000 a month. Fits: search and local listings, plus a small paid
+  social retargeting test. Does not fit: broad video (below floor). Near
+  alternative: more search terms: capped by demand.
+- New dessert brand, AED 60,000 launch. Fits: paid social, short video, a
+  marketplace listing. Does not fit: search only (no demand yet). Near
+  alternative: broad video: reaches the wrong people for the spend.
+- Property developer, AED 400,000 a quarter. Fits: search, paid social leads.
+  Does not fit: a marketplace. Near alternative: broad video: reach without a
+  sale path.
 
 [mp]: ../../frameworks/media-planning.md
 [nr]: ../../frameworks/named-rejections.md

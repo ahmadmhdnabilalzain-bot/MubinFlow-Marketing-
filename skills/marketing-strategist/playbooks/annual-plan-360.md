@@ -62,26 +62,22 @@ launch day (L).
 
 1. **Name the one thing the launch must do** (a number: units, leads,
    store visits) and the single message that carries it.
-2. **Allocate a job per medium.** Reach and fame: outdoor, video, PR
-   (client's own), creators (unsold until talent signs up). Consideration:
-   search, social, retail. Action: search, Business Profile, WhatsApp,
-   marketplace and store. Owned: site, email and WhatsApp to consented lists
-   (client's own task). Label organic against paid ([organic and
+2. **Allocate a job per medium.** Reach: video and paid social. Consideration:
+   search and social. Action: search, Business Profile and ads that open the
+   client's WhatsApp. Owned: the site. Label organic against paid ([organic and
    paid](../frameworks/organic-and-paid.md)).
-3. **Work back from L with each medium's lead time.** Longest first:
-   regulator or permit approvals, advertiser permits for creators (S57),
-   film and print production,
-   PR embargoes, retail listing dates. Done when no date depends on an
+3. **Work back from L with each medium's lead time.** Longest first: regulator
+   or permit approvals, film production. Done when no date depends on an
    unanswered approval.
 4. **Sequence the medium order** (see
-   [sequencing](../frameworks/sequencing-and-refresh.md)): seed with
-   owned and creators or PR, then launch reach, then retarget, then
-   capture search at peak with budget and landing pages ready. Never
-   switch on reach before the landing page, tracking and stock exist.
-5. **Make the measurement fit the mix.** Unique codes and phone numbers
-   for outdoor and radio, holdout areas where the geography allows,
-   search lift as a read, conversion lift where audience size allows
-   (S12). Say in advance what result counts as a pass.
+   [sequencing](../frameworks/sequencing-and-refresh.md)): seed with organic
+   posts, then launch reach, then retarget, then capture search at peak with
+   budget and landing pages ready. Never switch on reach before the landing
+   page, tracking and stock exist.
+5. **Make the measurement fit the mix.** Unique codes and phone numbers, holdout
+   areas where the geography allows, search lift as a read, conversion lift
+   where audience size allows (S12). Say in advance what result counts as a
+   pass.
 6. **Write the approvals strip**: item, approver (client, compliance
    owner, authority), lead time, date needed, date due. The client
    submits; the agent prepares.

@@ -26,8 +26,8 @@ does not claim a valuation meets it. Ask which edition was used.
 Brand equity can be read from the customer side (what buyers
 know and feel) or the financial side (what the brand adds to earnings)
 [S6417].
-1. Customer side: awareness, entry-point links, price premium, loyalty,
-   from [brand tracking](brand-tracking.md).
+1. Customer side: awareness, entry-point links, price premium, from [brand
+   tracking](brand-tracking.md).
 2. Financial side: the earnings that would vanish without the name.
 
 ## A relief-from-royalty sketch

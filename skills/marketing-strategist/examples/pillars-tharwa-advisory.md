@@ -34,7 +34,6 @@ client names stay confidential, so cases are anonymised.
 | --- | --- | --- |
 | LinkedIn, Hessa | Reach, trust | English |
 | LinkedIn, company | Proof | English |
-| Client email, 1,900 | Nurture | English, Arabic |
 | Search | Capture | English |
 
 ## Pillars
@@ -45,7 +44,7 @@ client names stay confidential, so cases are anonymised.
 |A Rule changes|Finance managers|new deadline|conversion|replies|12 a month|
 |B Month-end close|Founders|switching provider|consideration|calls|3 a month|
 |C Founder money|Founders|first free-zone year|reach|downloads|30 a month|
-|D How we work|Owners|who will I deal with|retention|CRM source|40 percent|
+|D How we work|Owners|who will I deal with|retention|source|40 percent|
 
 ### Pillar A, "What changed and what you must do"
 - Purpose: win the moment a rule or deadline makes owners search.
@@ -53,8 +52,7 @@ client names stay confidential, so cases are anonymised.
   example facts, dated at publication: corporate tax is 0% up to AED
   375,000 of taxable income and 9% above [S18]; the mandatory VAT
   registration threshold is AED 375,000 [S19].
-- Formats: LinkedIn posts, two-minute explainers, the client's own
-  monthly email.
+- Formats: LinkedIn posts, two-minute explainers.
 - Ten topics: new filing deadlines; who must register for corporate tax;
   who must register for VAT; what the AED 375,000 thresholds mean; filing
   steps; records to keep; free-zone company treatment; late-registration
@@ -103,21 +101,14 @@ client names stay confidential, so cases are anonymised.
 |Idea|Organising idea|Entry point|Start|End|Channels|KPI, baseline|
 | --- | --- | --- | --- | --- | --- | --- |
 |Tax-ready|Checklist|deadline|2027-01-11|2027-02-12|LinkedIn|20 calls, 8|
-|Partners|Partner pack|introduction|2027-04-01|2027-06-30|meetings|5 intros, 0|
-|Wake-up|Client's mail|rule change|2026-12-14|2027-01-15|CRM|40 replies, 0|
 
-  Organising ideas: a checklist plus a 20-minute call for firms with AED 3
-  million or more turnover; a partner pack for banks and lawyers; a sequence the
-  client writes and sends from its CRM. Baselines: 8 qualified leads a month, 0
-  introductions and 0 replies tracked so far. The wake-up needs consent
-  confirmed first (see [compliance](../../compliance/SKILL.md)).
+  Organising idea: a checklist for firms with AED 3 million or more
+  turnover. Baseline: 8 qualified leads a month.
 - Score table:
 
 | Idea | Reach | Fit | Proof | Effort | Sign-off risk |
 | --- | --- | --- | --- | --- | --- |
 | Tax-ready | 4 | 5 | 4 | 3 | 2 |
-| Partners | 3 | 4 | 4 | 3 | 1 |
-| Wake-up | 3 | 4 | 3 | 2 | 3 |
 
 ## Test slate
 | Hypothesis | Metric | Stop rule |
