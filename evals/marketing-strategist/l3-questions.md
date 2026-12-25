@@ -5,9 +5,10 @@ Sources are dated 2026-12-14. Expert items are marked (expert).
 Selection items are marked (selection).
 
 ### Q20 (expert)
-What goes on a store-level plan page?
+Who signs off a plan in a regulated sector, and what does the agency never
+claim?
 
-Expected: Site and tier, catchment, baseline, one goal, three actions,
-  central support, licensed offers, measure.
+Expected: The client's compliance officer signs; the agency never claims a plan
+is compliant or approved.
 
-File: library/l3/store-plan.md The page
+File: library/l3/regulated-sector-routine.md The routine
