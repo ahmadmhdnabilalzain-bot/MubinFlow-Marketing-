@@ -57,10 +57,9 @@ the marking does not meet your own duty; compliance pack decides.
 File: `terms-and-rights.md`
 
 ### Q8 (expert)
-Music for a radio spot on a standard plan: allowed?
-
-Expected answer: no; radio, film, TV and games are excluded on
-standard plans; Enterprise music terms are needed.
+Generated music for a paid online ad: which plan and check?
+Expected answer: Scale or above, within Exhibit A; check the rights row
+before making it, since remaking is a paid cost.
 File: `terms-and-rights.md`
 
 ### Q9 (expert)

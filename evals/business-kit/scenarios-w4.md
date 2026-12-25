@@ -24,7 +24,7 @@ the data set it is built on, and the data set the press matches.
 
 ## Scenario W4-4: the proof strip
 
-A client's 300-page annual report needs a colour-binding proof. Name
+A client's cards and letterhead need a colour-binding proof. Name
 the control strip that goes on it and its current version, and say
 when it must be printed.
 

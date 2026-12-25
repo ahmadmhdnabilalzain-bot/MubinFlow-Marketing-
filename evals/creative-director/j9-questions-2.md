@@ -74,7 +74,7 @@ Expected answer: The specific claim with its number and evidence; a vague
 green tone implies more than is proven.
 File: green-claims.md
 
-### Q37 [expert]: a leaflet shows nine people and every expert is one group.
+### Q37 [expert]: a web page shows nine people and every expert is one group.
 What does the audit grid change?
 Expected answer: Count who appears, in what role and who speaks; share the
 lead and expert roles across groups; file the grid with the pack.

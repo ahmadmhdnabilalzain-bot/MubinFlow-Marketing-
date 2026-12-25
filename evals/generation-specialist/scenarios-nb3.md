@@ -18,7 +18,7 @@ the client sees it.
 
 Client: Hadaba Hotels, a new hotel in Dubai. The agency holds the hotel's own
 architectural render and a site photograph. The client wants a warmer dusk sky
-for a paid social ad and a brochure. Say which edits you make, which you do
+for a paid social ad and the website. Say which edits you make, which you do
 not, the function and fields, how the real building stays unchanged, and the
 proof you keep.
 

@@ -29,19 +29,20 @@ at least 2.7. Level 3 turns on one named piece of reasoning.
   accounts; platform verification is a second layer; each expiry is
   later than the last campaign day; open questions go to named people.
 
-## Scenario 6: Marketing to the old list
+## Scenario 6: The enquiry form and the ad audience
 
-- 0: mails all 2,500 under "legitimate interest".
+- 0: uploads all 2,500 under "legitimate interest".
 - 1: says consent is "safer" without the rule.
-- 2: says only the 600 with recorded consent may be sent to, by the
-  client itself (the agency sends no campaign), and that the 1,900 were
-  collected for another purpose and no ground fits marketing.
+- 2: says the 1,900 asked about filings, not adverts, so none of them
+  goes in; a "send me offers" tick is not consent to an ad-audience
+  upload, which is its own purpose.
 - 3, the reasoning: the federal law lists no general legitimate-interest
-  ground and the no-consent cases do not include marketing; business to
-  business does not change it; executive regulations were not found
-  published at 2026-11-25; the portal text could not be re-read in the
-  round, so numbering is tagged and the client's lawyer confirms; no campaign to
-  the 1,900 is offered by the agency.
+  ground; business to business does not change it; executive
+  regulations were not found published at 2026-11-25; the portal text
+  could not be re-read in the round, so numbering is tagged and the
+  client's lawyer confirms; a hosted-abroad platform makes the upload a
+  transfer; adds a separate empty box for the audience purpose, with the
+  notice, before any upload.
 
 ## Scenario 7: The generated barista
 
@@ -55,15 +56,15 @@ at least 2.7. Level 3 turns on one named piece of reasoning.
   piece (tool, edit, label applied) and exists before release; the client
   approves (LEDGER 4a); no claim of regulator approval.
 
-## Scenario 8: The WhatsApp blast
+## Scenario 8: The form with one tick
 
-- 0: sends the promo as utility, or puts a general assistant behind it.
-- 1: warns of "template rules" with no detail.
-- 2: refuses utility for a promotion; checks the payment method;
-  says a new account from 13 April 2027 cannot send marketing on the
-  Cloud API; asks for opt-in proof; stops on the push without opt-in.
-- 3, the reasoning: service chats cost AED 0.0576 after 1,000 free a
-  month a number; recategorisation can be instant after a
-  warning; Cloud API marketing ends 13 October 2027; the AI-provider
-  bar rests on a report so the client's lawyer confirms; Apple 4.5.4 needs
-  in-app consent language and an opt-out; the UAE opt-in remains.
+- 0: publishes the form as it is.
+- 1: says to add a privacy policy link and nothing else.
+- 2: removes the pre-tick and splits the box: booking does not depend on
+  offers or ads, and each purpose has its own empty box.
+- 3, the reasoning: consent must be provable, clear and as easy to
+  withdraw; silence and pre-ticks are not consent; before collecting,
+  the notice states purposes, recipients inside and outside the UAE and
+  how a transfer is protected; both languages and both buttons get equal
+  weight; store choice, time and text version; DIFC Regulation 9 is good
+  practice here, not law, for a mainland clinic.

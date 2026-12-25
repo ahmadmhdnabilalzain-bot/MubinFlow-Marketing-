@@ -109,8 +109,37 @@ for a paid social ad: radio is not sold.
 - `tools/held-floors.test.mjs` names the seven held packs and holders in
   place of a count of eight; crm-email is gone.
 
-## Still red
+## The exams under the word test
 
-- org-6 "five packs no longer send a matter to the operator":
-  `skills/logo-designer/SKILL.md` is 250 lines, the cap is 249. Passed
-  to the packages worker.
+`tools/lib/five-services.mjs` over `evals/`: 124 unlisted lines in 73
+files before, 57 lines in 34 files after. No question was removed and
+no heading count changed. The 57 are kept (rows with reasons sent to
+the packages worker): the client's own material, a refusal, a source
+or technical term, a case id that filed results name.
+
+- Questions on making or selling something outside the five now ask
+  about one of the five, from the pack's own page.
+- Business kit S5 is a new budget (AED 350) over cards, letterheads,
+  envelopes and a stamp.
+- Compliance mastery 6 and 8 (email list, WhatsApp blast) are now two
+  website-form consent cases.
+- Retrieval: five queries reworded; three of them pointed at removed
+  sections and now point at kept ones. Ranks with the search, index
+  built in a scratch copy: lg-27 1st, cm-13 9th, nl-08 3rd, nl-17 1st.
+  lg-19 is outside the top 10, as it was before the rewording.
+
+## The client word test
+
+No mark in the sources says which text a client reads, so
+`tools/client-ai-word.test.mjs` names the eight files and the intake
+folder exactly. Taking one out of the list was run and turns it red.
+
+## Ran
+
+- 132 test files that read `evals/`, and every landed test: the landed
+  tests pass.
+- Red, with the same failing names at the commit before this work:
+  audit-finish-invoice-vat, captions, package-sizes, retrieval-rerank,
+  rules-u01, rules-u07, senior-bar, skill-matrix.
+- The knowledge index is out of date at this base, and 39 other
+  retrieval questions point at sections that no longer exist.

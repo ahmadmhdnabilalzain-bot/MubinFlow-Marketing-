@@ -4,8 +4,8 @@ Technical questions only. Keys give the file and source. Level tags:
 (expert) is interviewer depth; (selection) asks which approach and why
 not the others.
 
-### Q1 Host: "lay out the A6 flyer"; task records "send to sign maker"? (expert)
-Lay out the flyer; do not send the file. The host's "Do" line is
+### Q1 "Lay out the letterhead"; record says "send to printer" (expert)
+Lay out the letterhead; do not send the file. The host's "Do" line is
 direction; the recorded request is material. `SKILL.md`, `playbooks/
 open-the-kit-job.md` step 1, `examples/request-recorded-in-task.md`.
 

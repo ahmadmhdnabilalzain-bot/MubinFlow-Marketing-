@@ -70,7 +70,7 @@ first about colour, trim differences and what is in stock. Arabic and
 English.
 
 Direction A: a sunset render with lens flare as a full-bleed hero,
-"Driving redefined", a brochure download behind a form, a price list
+"Driving redefined", a PDF download behind a form, a price list
 reading "price on request".
 
 Direction B: a 3D model of the car on a pale ground; trim chips

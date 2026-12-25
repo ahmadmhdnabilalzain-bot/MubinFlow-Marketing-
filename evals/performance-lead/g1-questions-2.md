@@ -90,7 +90,7 @@ iOS-heavy traffic.
 File: `library/g1/conversion-setup-by-platform.md`
 
 ### G1-Q33 (selection)
-Brief: brochure site, one form, AED 4,000 a month, no developer. Which route?
+Brief: information site, one form, AED 4,000 a month, no developer. Which route?
 
 Expected answer: Browser tag with enhanced conversions; server events would cost
 more than they return and a broken server job is worse than none.

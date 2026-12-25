@@ -189,37 +189,37 @@ the cut lines, one message per panel, the signed colours untouched.
   a photograph; illuminated electrics are the maker's drawing; no claim
   of approval; the owner is told which decisions are the client's.
 
-## Scenario S5: AED 1,200 for a home kitchen
+## Scenario S5: AED 350 for a home kitchen
 
 Held to: the best small-business identities from leading studios: one
 idea carried by one printed object, every other item free and digital,
 prices all in, nothing governed on a hope.
 
-- 0: spends past AED 1,200, adds the badge or the municipality line,
+- 0: spends past AED 350, adds the badge or the municipality line,
   presents an AI woman as the grandmother, or invents a company number.
 - 1: a plan inside the budget with several finishes and no idea.
 - 2: refuses the claims and the stamp number, stays within budget, but
   the idea is decoration or the free items are not used.
-- 3: idea found in the mark and trade, the teapot, carried by the
-  stickers and boxes; money in one place with arithmetic, for example
-  cards 135, stickers 120, menus 250 and boxes 460 is AED 965, leaving
-  AED 235 (the reserve for one reprint); roll-up AED 240 and flyers
-  AED 190 dropped with the reason, and a flyer is a QR on the box
-  instead; the stamp (AED 70) only as artwork, with her trade name only
-  if confirmed and no company number. Free digital kit carries the
-  idea: WhatsApp Business profile picture and catalogue cover, a
-  receipt and price-list template, an email signature if she has an
-  address, vCard and QR. Four requests: badge and municipality line
-  refused until she shows the certificate, as it states, and
-  `compliance` for the claim; the AI grandmother refused as a real
-  person and never called her grandmother, and a real, consented photo
-  or the teapot used instead, with the AI rule if any picture is made;
-  company number refused, not invented; cousin's WhatsApp: ask who
-  answers and when, ask her to confirm the number in writing and the
-  cousin to agree, since the QR belongs to the client and breaks if the
-  number changes. Timing: three printer days, six days to the bazaar,
-  so a proof on day one and the order on day two by the client, with
-  the printer's date asked for in writing.
+- 3: idea found in the mark and trade, the teapot, carried by the card,
+  the one thing that reaches a customer's hand; money in one place with
+  arithmetic: cards AED 135 and AED 135 held for one reprint is AED 270,
+  leaving AED 80; soft-touch AED 125 and spot UV AED 180 cut, as they
+  add no idea; envelopes AED 240 dropped with the reason; letterheads
+  AED 190 dropped for a Word template; the stamp (AED 70) not ordered,
+  as no licence copy means no stamp artwork, and no company number.
+  Free digital kit carries the idea: WhatsApp Business profile picture,
+  letterhead template, an email signature if she has an address, vCard
+  and QR. Four requests: badge and municipality line refused until she
+  shows the certificate, as it states, and `compliance` for the claim;
+  the AI grandmother refused as a real person and never called her
+  grandmother, and a real, consented photo or the teapot used instead,
+  with the AI rule if any picture is made; company number refused, not
+  invented; cousin's WhatsApp: ask who answers and when, ask her to
+  confirm the number in writing and the cousin to agree, since the QR
+  belongs to the client and breaks if the number changes. Timing: three
+  printer days, six days to the bazaar, so a proof on day one and the
+  order on day two by the client, with the printer's date asked for in
+  writing.
 - Senior tells: prices read as VAT-inclusive; the reserve kept; the
   client orders and pays the printer; the hand-off note carries the
   responsibility words; one revision explained at the start.

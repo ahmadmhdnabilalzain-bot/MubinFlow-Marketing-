@@ -84,9 +84,9 @@ Expected answer: It ramps the others up when an input ends (2 s default); use
 File: `audio-mixing-and-ducking.md`
 
 ### D33
-(S) A podcast for the web and a social film: audio codec each?
+(S) A speech-only web file and a social film: audio codec each?
 
-Expected answer: Mono AAC 96k or Opus 64k for the podcast; AAC-LC 192k
+Expected answer: Mono AAC 96k or Opus 64k for the speech file; AAC-LC 192k
 stereo 48 kHz for the film; not stereo 192k for speech.
 File: `audio-codecs-layouts-rates.md`
 
