@@ -18,6 +18,24 @@ const givenBy = (st: State): string[] => [
     from === "sign-up").map(([k]) => JSON.stringify(st.floor[k] ?? "")),
 ];
 
+/** How often a pending call says it is still at work: well inside the
+ * silence after which the desk takes a turn for hung (5bz). */
+const BEAT_MS = 30_000;
+
+/** The same browser, giving signs of life while a call is pending: a
+ * long read is not silence, and each source keeps its own timeout. */
+function alive(d: MarketingIntakeChatDeps,
+  b: MarketingBrowser): MarketingBrowser {
+  const beating = async <T>(call: Promise<T>): Promise<T> => {
+    const t = setInterval(() => d.step?.("reading-site"), BEAT_MS);
+    try { return await call; } finally { clearInterval(t); }
+  };
+  return { open: (a, part) => beating(b.open(a, part)),
+    look: (a, view) => beating(b.look(a, view)),
+    search: (words) => beating(b.search(words)),
+    find: (query, reviews) => beating(b.find(query, reviews)) };
+}
+
 export function marketingChatBrowser(d: MarketingIntakeChatDeps,
   st: State): MarketingBrowser {
   const given = givenBy(st);
@@ -26,12 +44,12 @@ export function marketingChatBrowser(d: MarketingIntakeChatDeps,
   const site = st.floor["site"]?.value;
   const own = st.study?.address ?? (site === "none" ? undefined
     : site ?? given.flatMap(marketingAddressesIn)[0]);
-  return marketingBrowser({ ports: d.ports, client: st.client,
+  return alive(d, marketingBrowser({ ports: d.ports, client: st.client,
     order: st.order, given, ...(own ? { own } : {}),
     ...(d.pictures ? { pictures: d.pictures } : {}),
     ...(d.listing ? { listing: d.listing } : {}),
     ...(d.search ? { search: d.search } : {}),
-    told: () => d.step?.("reading-site") });
+    told: () => d.step?.("reading-site") }));
 }
 
 /** Why the turn goes back, or null: an address in the reply that is

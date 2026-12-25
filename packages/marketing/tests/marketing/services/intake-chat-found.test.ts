@@ -1,6 +1,6 @@
 // What the agent read fills lines of the list, shown to the client and
 // closed only on their yes (LEDGER 5dq).
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { marketingChatBrowser, marketingTurnFault }
   from "../../../src/marketing/services/intake-chat-web";
 import { marketingFloorOf }
@@ -103,6 +103,33 @@ describe("what a reply says was seen", () => {
     expect(await fault({ say: AR, mentioned: [SITE] })).toBeNull();
     await marketingChatBrowser(d, state()).open(SITE);
     expect(await fault(t)).toBeNull();
+  });
+});
+
+describe("a long read", () => {
+  it("gives signs of life until it ends", async () => {
+    vi.useFakeTimers();
+    try {
+      const r = await t9Rig({});
+      let done!: () => void;
+      const held = new Promise<void>((ok) => { done = ok; });
+      const site = siteOf();
+      const step = vi.fn();
+      const d = { step, ports: { ...r.ports, site: { read: async (
+        c: string, q: { addresses: readonly string[] }) => {
+        await held;
+        return site.read(c, q);
+      } } } } as never;
+      const open = marketingChatBrowser(d, state()).open(SITE);
+      // well past the desk's three minutes of silence
+      await vi.advanceTimersByTimeAsync(240_000);
+      expect(step.mock.calls.length).toBeGreaterThanOrEqual(8);
+      done();
+      await open;
+      const after = step.mock.calls.length;
+      await vi.advanceTimersByTimeAsync(120_000);
+      expect(step.mock.calls.length).toBe(after);
+    } finally { vi.useRealTimers(); }
   });
 });
 
