@@ -31,7 +31,8 @@ const CITED: Ref = ["client-brief", 2];
 const brief = (version: number) => ({ client: C, body: cited.body,
   envelope: { ...cited.envelope, client: C, version, builtFrom: [] } }) as
   never;
-const MISSING = /builds on client-brief v2, which is not on file/;
+const MISSING = new RegExp("builds on client-brief v2, which is not on "
+  + "file.*Never leave a source out to get the write through");
 
 describe.each(STORES)("builtFrom in the %s store", (_name, make) => {
   it("is refused when what it cites is not on file", async () => {

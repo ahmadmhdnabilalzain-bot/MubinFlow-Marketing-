@@ -19,6 +19,11 @@ export function marketingBuiltFromNew(collection: string, record: unknown,
     .filter((r) => !had.some((h) => same(h, r)));
 }
 
+/** What whoever was refused does next: the refusal is where it is told. */
+const THEN = ": find the filed document with artifact_read and cite that "
+  + "version; if none is filed, say it is missing and escalate. Never leave "
+  + "a source out to get the write through";
+
 /** Why the write is refused, or null. A document that names no job is
  * the client's own and stands for every order. */
 export function marketingBuiltFromRule(refs: readonly Ref[],
@@ -30,5 +35,5 @@ export function marketingBuiltFromRule(refs: readonly Ref[],
       || d.jobNumber === job)));
   return missing.length === 0 ? null : `the document builds on ${missing
     .map((r) => `${r.artifact} v${r.version}`).join(", ")}, which is not `
-    + "on file for this client and order";
+    + `on file for this client and order${THEN}`;
 }

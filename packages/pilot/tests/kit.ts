@@ -92,9 +92,11 @@ export function operatorCosts() {
   return t as never;
 }
 
-/** As an agent reading a refusal would: a citation that is not on file
- * gives way to the version its task names, if any, and the document is
- * sent again. */
+/** For the made-up samples only, which list documents this walk never
+ * files; the door tells a real agent never to leave a source out
+ * (marketing/tests/marketing/built-from-told.test.ts). Here a refused
+ * citation gives way to the version the task names, if any, and the
+ * sample is sent again. */
 async function dispatched(t: MarketingTask,
   r: Parameters<ModelSession["run"]>[0],
   tool: Parameters<typeof r.dispatch>[0], input: unknown) {
