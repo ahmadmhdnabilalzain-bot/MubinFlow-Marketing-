@@ -85,10 +85,11 @@ Case study with a number: the buyer is choosing a vendor. A white paper suits a
 buyer deciding whether to act at all. File: library/l8/case-study-and-white-
 paper.md.
 
-### QL39 [selection]: a founder will present to investors tomorrow. Deck or
-brochure copy? Why not?
-Deck: spoken, few words and one number a slide. Not a brochure, which is read
-alone and holds full sentences. File: library/l8/brochure-deck-packaging.md.
+### QL39 [selection]: a founder will present to investors tomorrow and send
+the file afterwards. One deck or two? Why?
+Two texts: the presented one holds few words and a number a slide; the sent
+one holds full sentences, since it is read alone. File:
+library/l8/deck-and-proposal.md.
 
 ### QL40 [selection]: a regulated health app wants a funny store listing.
 Approach?

@@ -8,7 +8,7 @@ The files of unit L8. The index with "which file for which brief" is
 - [Push, in-app and chatbot copy](push-and-chatbot-copy.md)
 - [App store copy](app-store-copy.md)
 - [Case studies and white papers](case-study-and-white-paper.md)
-- [Brochures, decks, proposals, packaging](brochure-deck-packaging.md)
+- [Decks and proposals](deck-and-proposal.md)
 - [Job ads and employer brand](job-ads.md)
 - [Story craft](story-craft.md)
 - [Rhetoric and rhythm](rhetoric-and-rhythm.md)

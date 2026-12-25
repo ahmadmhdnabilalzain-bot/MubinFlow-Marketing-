@@ -44,13 +44,13 @@ library/l8/push-and-chatbot-copy.md.
 Written consent for the name, logo, quote and every figure, with each figure
 sourced. File: library/l8/case-study-and-white-paper.md.
 
-### QL10 [core]: what is the headline test for a deck or brochure?
+### QL10 [core]: what is the headline test for a deck?
 Read only the headlines; a stranger can say what is offered and why. File:
-library/l8/brochure-deck-packaging.md.
+library/l8/deck-and-proposal.md.
 
-### QL11 [core]: what goes on the front of a pack?
-Brand, product name, variant, one benefit, size; the rest goes to the back.
-File: library/l8/brochure-deck-packaging.md.
+### QL11 [core]: what must a proposal price state?
+The basis, what is excluded, VAT as the client's accountant treats it and
+how long it is valid. File: library/l8/deck-and-proposal.md.
 
 ### QL12 [core]: what four beats does a story need?
 Want, obstacle, choice, change. File: library/l8/story-craft.md.

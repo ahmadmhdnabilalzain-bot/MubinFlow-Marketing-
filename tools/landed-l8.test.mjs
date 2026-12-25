@@ -11,7 +11,7 @@ const read = (p) => fs.readFileSync(path.join(PACK, p), 'utf8');
 const D = 'library/l8/';
 const TOPICS = [
   'site-copy', 'push-and-chatbot-copy', 'app-store-copy',
-  'case-study-and-white-paper', 'brochure-deck-packaging', 'job-ads',
+  'case-study-and-white-paper', 'deck-and-proposal', 'job-ads',
   'story-craft', 'rhetoric-and-rhythm', 'humour',
   'arabic-saj-and-wordplay', 'billboard-and-speech',
   'plain-language-access', 'defend-and-concede', 'writer-designer-pair',
@@ -21,7 +21,7 @@ const EXAMPLES = ['l8-store-listing-rasid', 'l8-case-study-najm',
   'l8-board-and-lockup-sahaab'];
 const ALL = [...TOPICS, ...EXAMPLES].map((n) => `${D}${n}.md`);
 const PLAYBOOKS = ['site-copy', 'push-and-chatbot-copy', 'app-store-copy',
-  'case-study-and-white-paper', 'brochure-deck-packaging', 'job-ads',
+  'case-study-and-white-paper', 'deck-and-proposal', 'job-ads',
   'billboard-and-speech', 'defend-and-concede', 'writer-designer-pair',
   'copy-operations-and-mentoring', 'ghostwriting'];
 
