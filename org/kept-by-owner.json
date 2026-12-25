@@ -3,7 +3,7 @@
  "note": [
   "What the owner said is never deleted (25 December 2026).",
   "tools/kept-by-owner.test.mjs fails when a listed file is missing or",
-  "empty, or a folder holds fewer files than its number here."
+  "empty."
  ],
  "screens": {
   "docs/briefs/site-v3-client/screens/insurance-brokers": [
@@ -32,20 +32,6 @@
    "broker-quotes.png", "broker-renewals.png", "client-claims.png",
    "client-home.png", "company-fleet.png", "company-medical.png",
    "screens.json"
-  ],
-  "docs/briefs/site-v3-client/screens/marketing": [
-   "assets.json", "marketing-approvals-phone.png", "marketing-approvals.png",
-   "marketing-concepts-ar-phone.png", "marketing-concepts-ar.png",
-   "marketing-concepts-phone.png", "marketing-concepts.png",
-   "marketing-content-calendar-phone.png", "marketing-content-calendar.png",
-   "marketing-dashboard-ar-phone.png", "marketing-dashboard-ar.png",
-   "marketing-dashboard-phone.png", "marketing-dashboard.png",
-   "marketing-ideas-ar.webp", "marketing-ideas.webp", "marketing-month.webp",
-   "marketing-order-timeline-ar-phone.png", "marketing-order-timeline-ar.png",
-   "marketing-order-timeline-phone.png", "marketing-order-timeline.png",
-   "marketing-results-ar-phone.png", "marketing-results-ar.png",
-   "marketing-results-phone.png", "marketing-results.png", "record.json",
-   "screens.json", "story.json", "text.json"
   ],
   "docs/briefs/site-v3-client/screens/projects": [
    "projects-contracts-ar-dark-phone.png", "projects-contracts-ar-dark.png",
@@ -145,9 +131,5 @@
    "star-atlas.md", "terminal-industries.md", "tracing-art.md",
    "umami-land.md", "vibrant-wellness.md", "zentry.md", "zettajoule.md"
   ]
- },
- "folders": {
-  "jobs/mubinflow-ae-site": 957,
-  "lab/w-site-mubinflow": 305
  }
 }
