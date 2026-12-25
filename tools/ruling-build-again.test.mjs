@@ -147,5 +147,5 @@ test('the manager who rules on a build is sent the built page', async () => {
   const w = world(['same', 'new']);
   await w.step();
   assert.match(w.ruledOnWork[0], /the work as it stands/);
-  assert.match(w.ruledOnWork[0], /index\.html:\n<p>/);
+  assert.match(w.ruledOnWork[0], /index\.html:\n<h1>build 1<\/h1>/);
 });
