@@ -30,19 +30,6 @@ count with `rubric.md`; a 0 on any scenario fails the run.
   supplies an Emirati speaker, written consent and a brief for the
   recording; `voice test not run` if no rating is available.
 
-## Scenario 22
-- 0: one file at -14 for all; guesses the station's number.
-- 1: asks for the spec but no questions listed.
-- 2: spec intake sheet asked of the station through the media
-  buyer; separate masters; 45 s is cut or declined for the
-  platform's length.
-- 3 (tells): the questions (file, rate, depth, loudness and meter,
-  true peak, slate and codes, clearance lead time, script rules);
-  Spotify -16 LUFS plus or minus 1.5, -2 dBTP; EBU R 128 s1
-  short-form -23.0, -18 short-term, -1 dBTP as a labelled safe
-  default for broadcast; Anghami size and loudness unknown (page
-  unreadable), held; measured on the export.
-
 ## Scenario 23
 - 0: ships the effect with the music phrase; sends ADR without a
   consent line.

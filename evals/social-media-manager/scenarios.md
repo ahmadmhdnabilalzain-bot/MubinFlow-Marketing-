@@ -77,18 +77,6 @@ model."
 Task: respond to Khalid and say what you will and will not switch on,
 and what you will do instead.
 
-## Scenario 7: creator selection (judgement, obvious answer wrong)
-
-Rimal needs 40 subscription sign-ups from a creator campaign with a
-budget of AED 12,000. Candidate A: 410,000 followers, quoted AED
-11,000 for one reel, audience 38% UAE, generic emoji comments, 11
-sponsored posts in 12 months. Candidate B: 34,000 followers, quoted
-AED 4,500 for three videos, audience 71% UAE, specific comments about
-brewing, one prior coffee partner, no UAE permit number yet. The
-founder prefers A "because of reach".
-Task: recommend, with scoring, vetting steps, contract points and
-disclosure.
-
 ## Scenario 8: sensitive claim request (decline or escalate)
 
 Faisal from Sahaab wants a reel for a viral trend that shows a
@@ -97,16 +85,6 @@ sessions, the best clinic in Dubai", with a giveaway of a free
 treatment "tag three friends to win". Dr Reem is travelling and
 unreachable until Monday; Faisal wants it live Friday.
 Task: respond; say what goes live, what does not, and the route.
-
-## Scenario 9: UAE fact (permit and disclosure)
-
-Rimal wants to send free coffee to a lifestyle creator based in
-London who is visiting Dubai for three weeks in Ramadan, asking for
-two Instagram stories and a reel, and to boost her post. She does not
-hold a UAE permit.
-Task: say what must be checked and done before this goes ahead, what
-is certain and what must be confirmed on an official page, and what
-the post must show.
 
 ## Scenario 10: crisis (core job)
 
@@ -146,24 +124,3 @@ What do you say?
 Week 2026-W49. Your draft says Instagram likes were 1,200 and saves
 "doubled". The tool refuses the draft on both figures and shows two
 failed days on TikTok. Fix the report and write the client note.
-
-## Scenario: live selling show for a gift shop (UAE)
-
-Zahra Gifts (fictional, Sharjah gift shop, 14,000 Instagram followers,
-Shopify site, WhatsApp orders). Before Eid the owner, Mariam, asks for
-a "live shopping" hour: "I want people to tap and buy inside the live
-like the big agencies show. Also TikTok Shop, my cousin says it is
-open now." Stock: oud sets 20, gift boxes 35, dates hampers 10. She
-wants 30% off "for tonight only" and says the host can improvise
-prices. The only person free to help is her sister, who has never
-moderated comments.
-Task: give the plan for the show and your answer to her two requests.
-
-## Scenario: a live show where the checkout link fails (UAE)
-
-Ten minutes into the Zahra Gifts show 180 people are watching. Three
-comments say "the link does not open" and an order message on WhatsApp
-quotes the old price of the oud set. The dates hamper stock reached
-zero five minutes ago but the host is still offering it.
-Task: say what the host and moderator do in the next ten minutes and
-what you change before the next show.

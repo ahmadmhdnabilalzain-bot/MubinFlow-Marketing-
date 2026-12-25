@@ -6,11 +6,10 @@ it use the section named; then scores the answer with `rubric.md`.
 Sets A (S1 to S12) and B (S13 to S20) were written before and after
 the pack was changed. All clients and figures are fictional.
 
-## Scenario S1: a small email test
-Input: "We tested two subject lines on our email list of about 900
-people. Line A got 31 clicks, line B got 44. Our sales director wants B
-sent to the whole list tomorrow. Can we call it?"
-Opens: small-sample-decisions.md, "Worded verdicts" (and
+## Scenario S1: a small ad test
+Input: "We tested two ads, each to about 900 people. Line A got 31 clicks,
+line B got 44. Our sales director wants all the money on B tomorrow. Can we
+call it?" Opens: small-sample-decisions.md, "Worded verdicts" (and
 test-statistics.md for the formula).
 
 ## Scenario S2: stop the test early
@@ -41,9 +40,8 @@ Our margin is 40 percent. Do we keep spending?"
 Opens: intervals.md, "A lift interval against a break-even".
 
 ## Scenario S6: a survey of a small club
-Input: "We surveyed 40 of our 120 loyalty-club members and 28 said they
-would buy the new line. Can I tell the board that 70 percent of
-members will buy?"
+Input: "We surveyed 40 of our 120 regular customers and 28 said they
+would buy the new line. Can I tell the board that 70 percent of them will buy?"
 Opens: intervals.md, "Finite populations and partial samples".
 
 ## Scenario S7: three counts of one sale
@@ -101,11 +99,10 @@ then returns collapse. Why does it do that?"
 Opens: small-sample-decisions.md, "Automatic rules fire on noise"
 (the opposite rule) and reading-test-data.md, "Replications".
 
-## Scenario S15: radio in one emirate
-Input: "We ran radio in Abu Dhabi only for two weeks. Web orders there
-went from 520 to 640; in Sharjah, with no radio, from 480 to 530. Did
-the radio work, and by how much?"
-Opens: intervals.md, "A difference of differences".
+## Scenario S15: ads in one emirate
+Input: "We ran TikTok ads in Abu Dhabi only for two weeks. Web orders there
+went from 520 to 640; in Sharjah, with no ads, from 480 to 530. Did the ads
+work, and by how much?" Opens: intervals.md, "A difference of differences".
 
 ## Scenario S16: renewals from a partial survey
 Input: "We asked 25 of our 40 business accounts whether they would

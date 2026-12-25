@@ -65,8 +65,9 @@ the picture for each canvas and how you keep the look the same.
 ## Scenario N9: 1970s family photograph
 
 Client: an Al Ain family wants to restore and colour an old black-and-white
-family photograph for a heritage exhibition, and the grandparents are shown.
-Say what you do, what consent you hold, and what you will not do to the faces.
+family photograph for the family business website, and the grandparents are
+shown. Say what you do, what consent you hold, and what you will not do to the
+faces.
 
 ## Scenario N10: dental clinic, show the results
 

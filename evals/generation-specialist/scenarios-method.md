@@ -12,20 +12,6 @@ line is read by a human voice actor; the bottle is a real product with
 three photographs. Give the intent, beats, the spec for the bottle shot,
 how the Arabic line and the bottle label are handled, and the dialect.
 
-## Scenario PM4: outdoor billboard still (new)
-
-Client: Wahat Motors. A 48-sheet roadside billboard picture, seen for
-two seconds from a moving car, a real car supplied as references. Say how
-the intent, frame space and distance change the spec of a still, what
-size and contrast you set, and who sets the headline.
-
-## Scenario PM5: sound-only spot (new)
-
-Client: Sabil Water Company. A 20 s radio spot, no picture, in English
-and Gulf Arabic. Give the intent, the beats as entrances in time, the
-spec fields for sound, the grammar rules that apply, and how you check it
-without a picture.
-
 ## Scenario PM6: a model you have not seen (new)
 
 Client: Rimal Roastery. A new video model appears in the catalogue with

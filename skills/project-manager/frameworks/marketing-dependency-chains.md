@@ -64,7 +64,7 @@ first optimisation window.
 ## 4. Site and landing-page chain
 
 `cro-audit` (only when the page replaces or changes an existing page)
--> page brief (cro-specialist; also needs the
+-> page brief (ppc-specialist; also needs the
 `optimisation-plan`) -> copy and design for the page ->
 `landing-page-build` (web-developer; also needs `measurement-plan`) ->
 `qa-report`

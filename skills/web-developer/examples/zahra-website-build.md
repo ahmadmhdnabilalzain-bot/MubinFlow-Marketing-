@@ -76,6 +76,6 @@
 | To | What they do next | By |
 |----|-------------------|----|
 | `seo-specialist` | check the search basics on staging | 2026-12-17 |
-| `cro-specialist` | read the page set before the next test | 2026-12-18 |
+| `cro-specialist` | audit the page set before approval | 2026-12-18 |
 | `marketing-analyst` | confirm each event reaches its system | 2026-12-17 |
 | `performance-lead` | read the build before the campaign | 2026-12-19 |

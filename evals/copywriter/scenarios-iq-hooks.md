@@ -50,16 +50,6 @@ launch of a made-to-order Eid box. Hand over: the script, how you
 write it so it sounds like her, a way to shoot it that suits a
 nervous speaker, and what you ask her before you write a word.
 
-## Scenario WQ1-6: a creator brief (Rimal Roastery)
-
-Input. The roastery pays a Dubai coffee creator, 140,000 followers,
-for one Reel and two stories. The creator's last reels are dry,
-self-mocking and in Gulf Arabic. The client wants the brief to
-include a script with "our five tasting notes" and the line "the best
-coffee in the UAE". Hand over: the brief to the creator (what is
-fixed, what is free), the paid-partnership wording and where it sits,
-and the changes you make to the client's lines.
-
 ## Scenario WQ1-7: a Reel to rescue (Daleel Home Care)
 
 Input. A 25-second Reel for an AC cleaning service: 7 seconds of logo

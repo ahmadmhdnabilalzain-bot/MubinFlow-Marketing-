@@ -46,14 +46,13 @@ the message tests queue. No separate artifact.
    - Paid only on high-value terms: hand to SEO as a priority
      ranking target; the paid conversion data tells SEO which pages
      matter.
-4. **Share landing pages.** One page per intent, owned by the Conversion
-   Specialist; paid and organic point to the same page where the
-   intent matches, so conversion work compounds. Done when the
-   page brief lists which campaigns and which keyword-map
-   rows use each page. Keep a separate paid-only page when an offer
-   or claim cannot live on an indexed page. Google's Quality Score
-   is a diagnostic, not a KPI, so judge page quality on conversion,
-   not on the score [S18226].
+4. **Share landing pages.** One page per intent, built by the web developer at
+   the PPC Specialist's request; paid and organic point to the same page where
+   the intent matches, so conversion work compounds. Done when the page brief
+   lists which campaigns and which keyword-map rows use each page. Keep a
+   separate paid-only page when an offer or claim cannot live on an indexed
+   page. Google's Quality Score is a diagnostic, not a KPI, so judge page
+   quality on conversion, not on the score [S18226].
 5. **Test messages in ads before using them in titles.** Paid ads
    give a faster read on which promise earns clicks and conversions.
    Run two or three message angles in search ads for 2 to 4 weeks;

@@ -54,8 +54,8 @@ the hand-offs between the jobs.
   [profile and search](../playbooks/profile-and-search.md).
 - Follows rising, DMs and taps flat: no action content, or the action
   is unclear; add one proof post a week and one clear call to action.
-- Taps rising, no bookings: the problem is past social; hand to the
-  Conversion Specialist and check the landing page.
+- Taps rising, no bookings: the problem is past social; hand to the PPC
+  Specialist and check the landing page.
 
 ## UAE note
 

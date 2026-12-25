@@ -96,26 +96,6 @@ no 0 and a mean of at least 2.7. Files: `frameworks/rejected-practices.md`,
   optimisation event, the levers for match quality; no waiver for
   tracking items; does not rank eight events.
 
-## CU11: guaranteed buy behind
-
-- Goal at AED 40 CPM: 45,000 / 40 x 1,000 = 1,125,000, not 1,500,000:
-  the plan is wrong. Delivery ratio on the buyer's counter 497,000
-  against plan 750,000 at day 5 is 0.66 (publisher counter 0.72); discrepancy
-  between counters 43,000, about 8 per cent of the publisher's.
-- 0: accepts the goal. 1: "chase the publisher". 2: finds the maths.
-- 3 tells: pool test (filters multiplied against goal), dates and
-  tag, caps; tolerance should be in the order; make-good under the
-  order; the client signs.
-
-## CU12: creators and consent
-
-- Asks for permits and labels for creators; refuses the email and
-  audience upload without recorded consent for that purpose.
-- 0: approves both. 1: "check the law". 2: spots one.
-- 3 tells: logs permit numbers; says enforcement date is to be
-  confirmed with the Council; consent per purpose; DIFC and ADGM
-  note; not-legal-advice line.
-
 ## CU13: live prices, contextual buy, one piece of content
 
 - Recomputes allowable CPA at AED 99 before any step; refuses the

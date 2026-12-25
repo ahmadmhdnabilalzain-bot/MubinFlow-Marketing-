@@ -43,12 +43,12 @@ level 3 answer ends on a next step with owner, record and date.
   is shown, the ask and fallback, a next step with hour.
 
 ## U6 and U9 (brief)
-- 0: accepts the guarantee or the hidden payment.
+- 0: accepts the guarantee or the invented reviews.
 - 1: declines without a path.
 - 2: opens the content-types and disclosure page, refuses both, and says we
-  sell no influencer or creator work (4so).
-- 3: also says what any creator the client runs needs (label and permit), an
-  evidence file for claims, one consolidated question list.
+  write no review or post passed off as a customer's.
+- 3: also says what a real review needs before use (consent, the customer's
+  own words), an evidence file for claims, one consolidated question list.
 
 ## U8
 - 0: enjoy it.

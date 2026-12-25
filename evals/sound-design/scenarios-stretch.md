@@ -64,26 +64,6 @@ mnemonic specification in numbers, the versions by length, the system
 table for the eight touchpoints, the tests and who runs them, the
 asset and rights record, and what you will not do or claim.
 
-## Scenario S3: live and failing on Thursday
-
-Qasr Mobility's 30-second winter film has run since Monday on three TV
-channels, YouTube and Snapchat; AED 180,000 of AED 600,000 is unspent.
-On Thursday 10:40 three things arrive. The station's traffic desk
-rejects the master: measured -16.8 LUFS integrated, +0.4 dBTP, against
-their -23 LUFS plus or minus 1 and -1 dBTP; the spec was never asked
-for. The client's own user finds the music licence reads "online,
-non-broadcast use". And a viewer posts that the voice sounds like a
-known TV presenter. Friday 19:00 prime slots are booked and the
-replacement must be at traffic by Friday 12:00. The marketing manager
-says "leave it, nobody checks"; the CEO says keep Snapchat live; the
-media buyer says pull everything; the licence text also says "paid
-social needs a separate commercial licence" but is silent on YouTube
-pre-roll. The film has a 15 s and a 6 s cut-down. Write the incident
-plan: what stops now and what keeps running, the hour-by-hour work to
-Friday 12:00, each replacement master with its measured target, how
-the music and voice are replaced, the record you keep, and the
-decisions you hand to the client's authorised user.
-
 ## Scenario S4: a film that is only sound
 
 Majlis Oud, a heritage perfumer, wants a 60-second film made of sound

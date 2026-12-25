@@ -7423,7 +7423,7 @@
       "id": "arabic-editor",
       "path": "skills/arabic-editor",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 9,
         "frameworks": 23,
@@ -7473,7 +7473,7 @@
       "id": "client-onboarding",
       "path": "skills/client-onboarding",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 4,
         "frameworks": 27,
@@ -7543,7 +7543,7 @@
       "id": "copywriter",
       "path": "skills/copywriter",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 6,
         "frameworks": 38,
@@ -7580,7 +7580,7 @@
       "id": "creative-director",
       "path": "skills/creative-director",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 8,
         "frameworks": 48,
@@ -8015,7 +8015,7 @@
       "id": "film-editor",
       "path": "skills/film-editor",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 5,
         "frameworks": 25,
@@ -8095,7 +8095,7 @@
       "id": "graphic-designer",
       "path": "skills/graphic-designer",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 2,
         "frameworks": 47,
@@ -8193,7 +8193,7 @@
       "id": "marketing-strategist",
       "path": "skills/marketing-strategist",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 5,
         "frameworks": 43,
@@ -8488,7 +8488,7 @@
       "id": "web-developer",
       "path": "skills/web-developer",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 11,
         "frameworks": 54,

@@ -48,17 +48,15 @@ not the company's message. [judgment]
   better against the page [S10].
 - Reading width 60 to 75 characters; paragraphs of 3 lines on phone.
 - One testimonial block with a name and a face beats five without.
-- Sample size is the cro-specialist's call; a page with a few dozen
-  visits a month cannot be A/B tested; use a bigger change and compare
-  periods. [judgment]
+- We sell no site A/B test: make the bigger change and compare periods.
+  [judgment]
 
 ## Objections and risk
 
-- List the visitor's top three doubts (ask the client and the
-  cro-specialist; mine enquiries and reviews). Answer each beside the
-  action with a true term: price, cancellation, reply time, who does
-  the work. Done when no doubt is answered only in the footer.
-  [judgment]
+- List the visitor's top three doubts (ask the client; mine enquiries and
+  reviews). Answer each beside the action with a true term: price,
+  cancellation, reply time, who does the work. Done when no doubt is answered
+  only in the footer. [judgment]
 - Decision moment: the point where the visitor commits is where the
   proof and the risk line sit, beside the action, not a screen away.
   [judgment]
@@ -230,8 +228,7 @@ The client decides; write the choice and the hours in the build.
   through the linked platform where granted.
 - Heatmaps and recordings are exported from the client's tool
   ([iterate from data](../playbooks/iterate-from-data.md)).
-- It writes the layout change as a spec and hands the hypothesis to
-  the cro-specialist.
+- It writes the layout change as a spec.
 
 ## Failure modes
 
@@ -246,5 +243,4 @@ Quote page, 46% of leads become jobs, target AED 45 per job. Before:
 hero image, a 9-field form, a "Submit" button. After: headline "AC
 repair in Abu Dhabi, booked for today", 5 fields, "Get my quote"
 button, tap-to-call bar, 4.6 rating from 540 reviews under the button.
-Hand the single-change hypothesis (fields 9 to 5) to the
-cro-specialist.
+Ship the one change (fields 9 to 5) and compare periods.

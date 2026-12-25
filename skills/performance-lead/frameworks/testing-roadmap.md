@@ -7,8 +7,11 @@ page on 2026-12-14 [S18215], and the learning guides on [S18201] and
 
 Use this each month to choose which tests run. Test design and
 statistics are in the [measurement pack](../../measurement/SKILL.md)
-and the Conversion Specialist's craft; this file is about choosing and
+and the PPC Specialist's testing playbook; this file is about choosing and
 sequencing.
+
+We run no split test on a website. The PPC Specialist may compare two ads,
+each leading to its own page: that is an ad test, sold under paid ads.
 
 ## Score each candidate test
 

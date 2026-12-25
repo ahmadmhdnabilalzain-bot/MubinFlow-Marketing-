@@ -14,16 +14,6 @@ Senior tells: Six bumper lines read in one script per language is 2 steps, not
 12; spare units after the crop test; plan figure and ceiling written; third
 hook refused.
 
-## Scenario P2 QC time and a bounced file
-
-Criteria: Computes QC hours (about 6) and converts to working hours; adds a
-fix loop; classifies the change as sound only; says which approvals stand and
-which new file needs releasing; asks for the broadcaster turnaround.
-
-Senior tells: New version and checksum; approvers informed; slack against air
-date compared with one more turnaround; other files from the same mix chain
-checked.
-
 ## Scenario P3 review gates
 
 Criteria: Computes rounds the date allows (about 2) against 18 asked; puts the

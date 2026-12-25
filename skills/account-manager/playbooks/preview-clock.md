@@ -101,6 +101,6 @@ it stands.
 
 ## Linked facts
 - Meta insights breakdowns and async report jobs (quota): the
-  platform-specs pack, `../platform-specs/SKILL.md`, insights.
+  platform-specs pack, `../../platform-specs/SKILL.md`, insights.
 - Purchase de-duplication and transaction IDs: the measurement pack,
-  `../measurement/SKILL.md`, de-duplication.
+  `../../measurement/SKILL.md`, de-duplication.

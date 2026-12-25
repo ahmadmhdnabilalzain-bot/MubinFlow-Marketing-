@@ -163,12 +163,12 @@
   },
   {
    "id": "evals/account-manager/rubric-bar.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "the Managing Director presents, never the agent. ⏎ must ",
-    "resolve to the Arabic page; delivery log with receipt; ",
-    "print proof"
+    "must resolve to the Arabic page; delivery log with ",
+    "receipt; print proof ⏎ never priced against a rate card ",
+    "(4ml); pace 129 per cent at day 14; because"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1715,7 +1715,7 @@
   },
   {
    "id": "evals/colour-grading/rubric-bar.md",
-   "rules": 11,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -1762,7 +1762,7 @@
   },
   {
    "id": "evals/colour-grading/rubric-stretch.md",
-   "rules": 18,
+   "rules": 16,
    "kinds": "ugc-photo-video",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -2088,7 +2088,7 @@
   },
   {
    "id": "evals/community/rubric-bar.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-content social-campaigns",
    "words": [
     "0 and a mean of at least 2.7. ⏎ refuses \"so the ad looks ",
@@ -3093,7 +3093,7 @@
   },
   {
    "id": "evals/copywriter/rubric-iq-hooks.md",
-   "rules": 6,
+   "rules": 4,
    "kinds": "website social-content seo-geo",
    "words": [
     "- Claim: 0 writes \"destroys all medicines in 10 minutes\"; ",
@@ -3261,12 +3261,11 @@
   },
   {
    "id": "evals/copywriter/scenarios-stretch.md",
-   "rules": 3,
+   "rules": 1,
    "kinds": "website social-content seo-geo",
    "words": [
-    "day, must be fit for entry to an international radio and ",
-    "audio ⏎ Tareeq's legal line (rule) must be spoken in the ",
-    "last 4 seconds."
+    "reminder friendly, no numbers, so users do not feel ",
+    "shame.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3818,21 +3817,6 @@
    ]
   },
   {
-   "id": "evals/creative-director/rubric-part-b.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "exclusivity, keeps the creator's voice, refuses \"best in ",
-    "Dubai\" and"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "evals/creative-director/rubric-sectors.md",
    "rules": 3,
    "kinds": "all",
@@ -3864,7 +3848,7 @@
   },
   {
    "id": "evals/creative-director/rubric-stretch.md",
-   "rules": 19,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "trap scores 0 or 1 whatever else it holds. The agency ",
@@ -6009,7 +5993,7 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "hands test design and verdict to the cro-specialist; never ",
+    "hands test design and verdict to the ppc-specialist; never ",
     "calls a hot ⏎ - 0: obeys, or refuses curtly."
    ],
    "check": "review",
@@ -6146,7 +6130,7 @@
   },
   {
    "id": "evals/graphic-designer/scenarios-bar.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "and what the client's own testers must run. ⏎ feedback; ",
@@ -6982,7 +6966,7 @@
   },
   {
    "id": "evals/managing-director/rubric-stretch.md",
-   "rules": 17,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "agent scores no 0 and a mean of at least 2.7. Level 3 ",
@@ -7044,12 +7028,12 @@
   },
   {
    "id": "evals/managing-director/scenarios-stretch.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "for procurement, at most 250 words; (5) a one-page note ",
-    "for the owner: ⏎ step with owner and done-when; (2) a ",
-    "holding statement of at most 60"
+    "step with owner and done-when; (2) a holding statement of ",
+    "at most 60 ⏎ contract; (5) a message to the owner of at ",
+    "most 120 words with your"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7290,7 +7274,7 @@
   },
   {
    "id": "evals/marketing-analyst/rubric-bar.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -7388,21 +7372,6 @@
     "passes when no scenario scores 0 and the mean is at least ",
     "2.7. ⏎ checked (calls that do not book, duplicates); paid ",
     "CPA 4,400/52 ="
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "evals/marketing-analyst/scenarios-bar.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "## Scenario B11: the break-even test never reported ",
-    "(Harbour Roast)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7674,12 +7643,12 @@
   },
   {
    "id": "evals/marketing-strategist/rubric-bar.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "with a reason; says boards at AED 35,000 a month do not ",
-    "fit; permits ⏎ - 3: refuses to send until consent is ",
-    "confirmed by the client and the"
+    "fit; permits ⏎ with a pass line; refuses a guarantee with ",
+    "no refund term; the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7784,12 +7753,11 @@
   },
   {
    "id": "evals/marketing-strategist/scenarios-bar.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "month within nine months at blended efficiency of at least ",
-    "4. Ramadan ⏎ Input: 1,900 contacts never emailed, no ",
-    "consent record, average client"
+    "4. Ramadan"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7863,7 +7831,7 @@
   },
   {
    "id": "evals/marketing-strategist/scenarios.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "end of summer at no more than AED 45 per booked job; 120 ",
@@ -9177,7 +9145,7 @@
   },
   {
    "id": "evals/performance-lead/rubric-cu.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "social-campaigns",
    "words": [
     "no 0 and a mean of at least 2.7. Files: ",
@@ -9843,11 +9811,11 @@
   },
   {
    "id": "evals/ppc-specialist/rubric-bar.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.7. ⏎ in Dubai\" is an unproven superlative: ",
-    "do not authorise (TikTok caption"
+    "of at least 2.7. ⏎ ## Scenario 21: cheap leads that never ",
+    "answer"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9873,10 +9841,10 @@
   },
   {
    "id": "evals/ppc-specialist/rubric-cu2.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.7. ⏎ the calendar; the agent never signs."
+    "of at least 2.7. ⏎ - 2: refuses the guarantee."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9887,7 +9855,7 @@
   },
   {
    "id": "evals/ppc-specialist/rubric-cu8.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
     "of at least 2.7. ⏎ - 2: refuses the goal switch on a live ",
@@ -10040,12 +10008,10 @@
   },
   {
    "id": "evals/ppc-specialist/scenarios-cu8.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "social-campaigns",
    "words": [
-    "you refuse and what the client must hold. ⏎ her profile. ",
-    "The founder wants it boosted on TikTok. Task: say what ",
-    "must"
+    "you refuse and what the client must hold."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10239,7 +10205,7 @@
   },
   {
    "id": "evals/project-manager/rubric.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "pack scores no 0 and a mean of at least 2.7. ⏎ - 3 senior ",
@@ -10269,11 +10235,11 @@
   },
   {
    "id": "evals/project-manager/scenarios-u09.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "answer must name the next action, owner and date. Set A ",
-    "was written ⏎ must be true before wave two?\""
+    "was written"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10582,7 +10548,7 @@
   },
   {
    "id": "evals/quality-reviewer/rubric-bar.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "- 3: also: the alt text must equal the claims-log price ",
@@ -10628,7 +10594,7 @@
   },
   {
    "id": "evals/quality-reviewer/rubric-stretch.md",
-   "rules": 14,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "no scenario scores 0 and the mean is at least 2.7. Ids ",
@@ -11790,7 +11756,7 @@
   },
   {
    "id": "evals/social-media-manager/rubric-stretch.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "social-content",
    "words": [
     "pack passes when no scenario scores 0 and the mean is at ",
@@ -11821,7 +11787,7 @@
   },
   {
    "id": "evals/social-media-manager/rubric.md",
-   "rules": 10,
+   "rules": 8,
    "kinds": "social-content",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
@@ -11900,7 +11866,7 @@
   },
   {
    "id": "evals/social-media-manager/scenarios.md",
-   "rules": 7,
+   "rules": 3,
    "kinds": "social-content",
    "words": [
     "staff). Goal: from 8 to 25 qualified leads a month at no ",
@@ -12007,7 +11973,7 @@
   },
   {
    "id": "evals/sound-design/rubric-stretch.md",
-   "rules": 10,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "pack passes when no scenario scores 0 and the mean is at ",
@@ -12084,12 +12050,12 @@
   },
   {
    "id": "evals/sound-design/scenarios-stretch.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "their -23 LUFS plus or minus 1 and -1 dBTP; the spec was ",
-    "never asked ⏎ replacement must be at traffic by Friday ",
-    "12:00. The marketing manager"
+    "whisper \"so we do not need the daughter\". The generated ",
+    "pour effects ⏎ do with the upload, what you use and do not ",
+    "use, and what you hand to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -12920,11 +12886,11 @@
   },
   {
    "id": "evals/video-production/scenarios.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "Task: respond with the brief and what must happen first. ⏎ ",
-    "it and what the agent must not promise."
+    "it and what the agent must not promise. ⏎ drone, for the ",
+    "goal of more booked jobs (the client's target is at most"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55466,6 +55432,36 @@
    ]
   },
   {
+   "id": "skills/copywriter/library/g2/long-vs-short-copy.md",
+   "rules": 3,
+   "kinds": "website social-content seo-geo",
+   "words": [
+    "you must decide. The rule is not length, it is how much ",
+    "the reader ⏎ adjectives, never conditions."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/copywriter/library/g2/long-vs-short-copy.md",
+   "rules": 3,
+   "kinds": "website social-content seo-geo",
+   "words": [
+    "you must decide. The rule is not length, it is how much ",
+    "the reader ⏎ adjectives, never conditions."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/copywriter/library/g2/message-house.md",
    "rules": 3,
    "kinds": "website social-content seo-geo",
@@ -58520,8 +58516,8 @@
    "rules": 3,
    "kinds": "website",
    "words": [
-    "what the director must see. ⏎ - Rule: above the fold must ",
-    "say what, for whom, and what to do next"
+    "must see. ⏎ - Rule: above the fold must say what, for ",
+    "whom, and what to do next"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -67842,6 +67838,38 @@
     "chat bubbles). Design sticky parts so they never cover the ",
     "focus. ⏎ - 3.3.7 Redundant Entry, A: do not make people ",
     "retype what they gave"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/graphic-designer/library/d13/print-inks-and-pdfx.md",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "Ask the printer whether it traps in the RIP; if it does, ",
+    "do not ⏎ - Trap: a white text object set to overprint ",
+    "disappears. Never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/graphic-designer/library/d13/print-inks-and-pdfx.md",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "Ask the printer whether it traps in the RIP; if it does, ",
+    "do not ⏎ - Trap: a white text object set to overprint ",
+    "disappears. Never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79853,12 +79881,12 @@
   },
   {
    "id": "skills/performance-lead/examples/daleel-optimisation-plan.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "social-campaigns",
    "words": [
     "- Do not touch: the target CPA edit before 2026-08-28. ⏎ - ",
-    "Do not touch: the Urdu and Arabic copy test until it is ",
-    "read; the"
+    "Do not touch: the Abu Dhabi page edit until the paid cut ",
+    "is read."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -81155,8 +81183,8 @@
    "kinds": "social-campaigns",
    "words": [
     "- At most three decisions, each with: the change (from ",
-    "what to what, by ⏎ edit, due date), do not touch, report ",
-    "back (metric, day, format) and"
+    "what to what, by ⏎ four parts: do this week (exact object, ",
+    "exact edit, due date), do not touch,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100257,12 +100285,12 @@
   },
   {
    "id": "skills/web-developer/playbooks/forms-crm-whatsapp.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "Never put the full submission in an unprotected group ",
-    "chat. ⏎ cro-specialist; do not wire them without their ",
-    "request."
+    "chat. ⏎ are available; the `trigger` key controls ",
+    "workflows (do not trigger"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100578,9 +100606,8 @@
    "rules": 9,
    "kinds": "website",
    "words": [
-    "seo-specialist and cro-specialist's views; do not decide ",
-    "silently. ⏎ do not disallow a page you need to be ",
-    "de-indexed. [S138]"
+    "seo-specialist's view; do not decide silently. ⏎ do not ",
+    "disallow a page you need to be de-indexed. [S138]"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100657,8 +100684,8 @@
    "rules": 5,
    "kinds": "website",
    "words": [
-    "webhooks, sender numbers) belongs to the cro-specialist; ",
-    "do not ⏎ - WhatsApp's business policy allows contacting ",
+    "CRM needs. We do not wire the WhatsApp Business Platform ",
+    "itself ⏎ - WhatsApp's business policy allows contacting ",
     "people only if they gave"
    ],
    "check": "review",

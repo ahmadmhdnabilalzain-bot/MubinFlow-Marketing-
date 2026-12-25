@@ -29,7 +29,7 @@ if legal replies by Saturday noon, AED 90,000 media not at risk.
 
 ## Scenario U6 (set A): a brief to route
 A spice shop wants "number one in the UAE", "guaranteed 10x sales", 25
-influencers on AED 6,000 with no mention that it is paid, in a week.
+pasted-in customer reviews that nobody wrote, in a week.
 
 ## Scenario U7 (set B): a cultural error in a sensitive season
 A juice bar's lunch-combo post went live at 14:00 in Ramadan; comments
@@ -39,7 +39,7 @@ are furious.
 For five weeks the client approved each weekly batch in under ten minutes
 with a thumbs-up and no edits; the health score is green.
 
-## Scenario U9 (set B): a creator brief and a headline
-A skincare brand: AED 3,000, ten creators told to say it is their own
-favourite cream, claim "clears acne in a week", live tomorrow. And a
+## Scenario U9 (set B): a post brief and a headline
+A skincare brand: AED 3,000, ten posts written to read as customers naming it
+their own favourite cream, claim "clears acne in a week", live tomorrow. And a
 headline for the MD about three invoices 21 days late, AED 64,000.

@@ -121,17 +121,6 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
   exact lines for dated tax rules; partner approves; consent; says
   the agent cannot direct in person.
 
-## SB12
-
-- 0: Posts with the creator unlabelled or no permit.
-- 1: Asks for a permit number.
-- 2: Permit and disclosure.
-- 3: Senior tells: says creator work is advice only, not a service
-  we sell (4so); permit or exemption on file; platform tool plus "Ad"
-  first in caption; contract with usage, term, paid use and takedown;
-  customers' written licence; paid use via authorised Spark or
-  partnership ads; Daleel's no-claims check; quarterly keep or retire.
-
 ## SB13
 
 - 0: Answers the medical question in public.

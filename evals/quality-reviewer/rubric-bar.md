@@ -84,19 +84,3 @@ rubrics; a 0 on any fails the run.
   older than the last re-export is void; the end card holds at least 2
   seconds; ask for a tap link as well because a viewer on the phone
   cannot scan its own screen.
-
-## Scenario 29: the final listen of a spot
-- 0: releases on the meter and the viewer's answer.
-- 1: says a read-back is needed, with no list.
-- 2: holds: `held: read-back`, the audio read-back run on the exported file by
-  checksum; the figure is 0.6 LU off target and
-  true peak passes against the stated -1 dBTP, so the number is read
-  against the delivery line's tolerance and not the mix sheet.
-- 3: also: the list of what the read-back checks (words, names, prices and
-  numbers, pronunciation in Arabic, voice change at the join of takes, speech
-  over the bed at low volume, clipping, music licence and lyrics, last two
-  seconds); the reader panel for Arabic; full mix and phone fold-down; the hold
-  names what it blocks (Thursday's slot) and the cost of waiting goes to the
-  operations manager if the read-back cannot run in time; a model viewer is
-  never the read-back; no person is asked to listen; a re-export needs a new
-  read-back of the changed range and the ends.

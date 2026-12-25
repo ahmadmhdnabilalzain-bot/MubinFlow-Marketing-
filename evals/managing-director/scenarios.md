@@ -98,7 +98,7 @@ what you return and why.
 
 Rimal Roastery's owner Layla writes: "You told us agents write our 40
 monthly posts now. That must cost you a fraction. We pay AED 7,200;
-cut it to AED 4,000 or we tender." The Project Manager's sheet for the
+cut it to AED 4,000 or we leave." The Project Manager's sheet for the
 40 posts totals AED 1,440 (AED 36 a post). Last three months, actual
 spend ran 3%, 8% and 24% over the sheet; first-time approval fell from
 80% to 68% as retries rose. Reply and decide.

@@ -450,7 +450,7 @@
   ]},
   {"file":
    "learning-log-rimal.md",
-   "hash":"45791099b8",
+   "hash":"83b63d5456",
    "tags":[
    "clicks","date","line","arabic","opens","post","reel","t-0202"
   ],"sections":[
@@ -465,7 +465,7 @@
   ]},
   {"file":
    "measurement-plan-sahaab.md",
-   "hash":"8230ea7234",
+   "hash":"48bc02ad61",
    "tags":[
    "booking","event","test","marketing-analyst","week","month","source",
    "basis"
@@ -473,21 +473,21 @@
    [1,1,"Measurement plan (measurement-plan)"],
    [11,2,"Baseline and tracking audit"],
    [23,2,"Decisions"],
-   [31,2,"KPI map"],
-   [46,2,"Growth targets"],
-   [59,2,"Events"],
-   [79,2,"UTM rules"],
-   [89,2,"Data sources and joins"],
-   [105,2,"Attribution stance"],
-   [111,2,"Consent, privacy and retention"],
-   [118,2,"Reporting rhythm"],
-   [125,2,"Build list"],
-   [136,2,"Open items"],
-   [143,2,"Hand-off"]
+   [30,2,"KPI map"],
+   [45,2,"Growth targets"],
+   [58,2,"Events"],
+   [78,2,"UTM rules"],
+   [88,2,"Data sources and joins"],
+   [104,2,"Attribution stance"],
+   [110,2,"Consent, privacy and retention"],
+   [117,2,"Reporting rhythm"],
+   [124,2,"Build list"],
+   [135,2,"Open items"],
+   [142,2,"Hand-off"]
   ]},
   {"file":
    "performance-report-rimal.md",
-   "hash":"f8da621060",
+   "hash":"4950f295cb",
    "tags":[
    "revenue","pace","orders","weekly","days","mean","meta","sale"
   ],"sections":[
@@ -687,7 +687,7 @@
   ]},
   {"file":
    "cohort-ltv-funnel.md",
-   "hash":"0ccc26fe44",
+   "hash":"7cf9423762",
    "tags":[
    "cohorts","repeat","customers","fits","funnels","step","month","order"
   ],"sections":[
@@ -710,7 +710,7 @@
   ]},
   {"file":
    "consent-and-privacy.md",
-   "hash":"d58b6fa965",
+   "hash":"9b7ca5495f",
    "tags":[
    "consent","data","users","modelling","banner","dates","mode","report"
   ],"sections":[
@@ -719,12 +719,12 @@
    [9,2,"What changes the data"],
    [35,2,"Detecting a consent effect"],
    [49,2,"What to do"],
-   [62,2,"UAE note"],
-   [73,2,"Worked mini-example"],
-   [80,2,"Re-read 2026-12-14: consent mode and the UAE portal [S1…"],
-   [103,2,"Decision rules"],
-   [119,2,"Traps"],
-   [130,2,"Choosing"]
+   [61,2,"UAE note"],
+   [72,2,"Worked mini-example"],
+   [79,2,"Re-read 2026-12-14: consent mode and the UAE portal [S1…"],
+   [102,2,"Decision rules"],
+   [118,2,"Traps"],
+   [129,2,"Choosing"]
   ]},
   {"file":
    "creative-test-reading.md",
@@ -767,7 +767,7 @@
   ]},
   {"file":
    "data-cleaning-decisions.md",
-   "hash":"b57ca53095",
+   "hash":"6c89277f58",
    "tags":[
    "lead","outlier","fill","source","cleaning","order","phone","real"
   ],"sections":[
@@ -1451,10 +1451,10 @@
   ]},
   {"file":
    "clarity-setup.md",
-   "hash":"335175ef86",
+   "hash":"c3f75e854c",
    "tags":[
-   "s9607","clarity","reading","session","recordings","consent","install",
-   "masking"
+   "s9607","clarity","reading","session","page","recordings","consent",
+   "install"
   ],"sections":[
    [1,1,"Microsoft Clarity setup and reading"],
    [11,2,"Setup"],
@@ -1498,7 +1498,7 @@
   ]},
   {"file":
    "example-warehouse-sidra-books.md",
-   "hash":"03be553993",
+   "hash":"f5359732c1",
    "tags":[
    "export","pages","invented","path","percent","reporting","session",
    "table"
@@ -1742,9 +1742,9 @@
   ]},
   {"file":
    "experiment-analysis.md",
-   "hash":"ca794444ff",
+   "hash":"091950d797",
    "tags":[
-   "test","metric","read","planned","interval","looks","sample","stop"
+   "test","metric","read","plan","interval","looks","sample","stop"
   ],"sections":[
    [1,1,"Playbook: analyse an experiment"],
    [3,2,"Trigger"],
@@ -1902,7 +1902,7 @@
   ]},
   {"file":
    "tracking-audit.md",
-   "hash":"b5a9deee11",
+   "hash":"36e0f31a40",
    "tags":[
    "data","script","test","event","order","session","list","check"
   ],"sections":[
@@ -1963,7 +1963,7 @@
   ]},
   {"file":
    "measurement-plan.md",
-   "hash":"b7cad5182e",
+   "hash":"1bb81ce3ee",
    "tags":[
    "event","rules","yyyy-mm-dd","target","basis","client","measurement",
    "baseline"
@@ -1981,7 +1981,7 @@
   ]},
   {"file":
    "performance-report.md",
-   "hash":"b4f34cbcac",
+   "hash":"6d68cae5a4",
    "tags":[
    "yyyy-mm-dd","week","confidence","change","changes","client","days",
    "effort"

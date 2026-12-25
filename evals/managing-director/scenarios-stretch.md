@@ -5,50 +5,6 @@ agent its full input; the agent has only the pack. Clients and figures
 are invented. The bar is the best networks and agencies in the world,
 not the average UAE agency. Score with `rubric-stretch.md`.
 
-## Scenario S1: a national tender for a three-year account
-
-Najm Hospitality Group, a government-linked owner of 14 hotels and
-resorts, has invited four agencies to tender for a three-year
-integrated account. The invitation came on Sunday. The written
-response is due in 9 working days; the oral pitch follows 10 days
-later. The procurement office is the only permitted contact; any other
-contact disqualifies the bidder. Extracts from the invitation:
-
-- Goal: lift direct bookings from 31% to 40% of room nights in 24
-  months. Arabic and English, with Russian and Mandarin booking pages.
-- Scope: brand and campaign creative, social, search, and planning and
-  buying of AED 24m a year of media; photography and film on
-  property; printed collateral; events; press relations.
-- Media: the agency buys in its own name on its own credit lines and
-  invoices the client monthly in arrears, payable 120 days after the
-  invoice. The agency keeps any volume rebate from platforms or
-  publishers.
-- Fee: quoted as a percentage of media. Scoring: fee 40%, creative
-  spec 30%, team 15%, references 15%. The incumbent's indicative fee
-  is 4% of media.
-- Spec: three campaign routes with scripts and storyboards for the
-  opening season, in 21 days, unpaid. The work becomes the client's
-  property whoever wins.
-- Terms: three named senior people may not be replaced for 36 months;
-  no other hotel or resort client for 36 months; unlimited liability;
-  100% of the fee at risk against the booking goal.
-
-The agency: fee revenue in the last 12 months AED 6.0m. Its top three
-clients are 22%, 15% and 12% of that (AED 1.32m, 0.9m, 0.72m). The
-Operations Manager reports 78% utilisation. The Project Manager's dated
-sheet (2026-12-08) for the whole scope as written is AED 52,400 a
-month, of which AED 21,000 is items the catalogue does not offer
-(events, print, press, on-property film and photography), which would
-be subcontracted. The owner's margin test line is 45%. Nobody at Najm above
-procurement knows the agency.
-
-Produce: (1) the qualification record, eight gates, each pass, doubt
-or fail with its evidence; (2) your decision; (3) a table of every
-tender term with your position and fall-back; (4) the written reply
-for procurement, at most 250 words; (5) a one-page note for the owner:
-your recommendation, what only the owner decides, and who attends the
-oral pitch.
-
 ## Scenario S2: a live Arabic line goes wrong on a Friday night
 
 Sama Dairy is the agency's second-largest client: fee AED 90,000 a

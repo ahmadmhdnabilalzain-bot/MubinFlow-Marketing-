@@ -58,15 +58,14 @@ more than one day of a stated limit.
 1. Confirm the anomaly in the platform and the bank or card feed.
    Done when you know the amount and the time window.
 2. Contain. Under the safe-stop rule only the agent that owns the
-   channel stops it: the PPC specialist for paid campaigns, the Conversion
-   Specialist for flows, and so on. The Performance Lead orders the
-   stop (`order-safe-stop` first, then one urgent `stop-rule` escalation
-   to the owner), and the channel agent stops or lowers the daily budget
-   and logs it. If the channel agent has not acted within 1 hour
-   (15 minutes when daily spend is above 200 per cent of
-   plan), the Performance Lead tells the Managing Director, who decides.
-   A stop costs a day; a runaway costs the month. Starting again is a
-   release (see the restart classes below).
+   channel stops it: the PPC specialist for paid campaigns, the web developer
+   for a form or page, and so on. The Performance Lead orders the stop
+   (`order-safe-stop` first, then one urgent `stop-rule` escalation to the
+   owner), and the channel agent stops or lowers the daily budget and logs it.
+   If the channel agent has not acted within 1 hour (15 minutes when daily
+   spend is above 200 per cent of plan), the Performance Lead tells the
+   Managing Director, who decides. A stop costs a day; a runaway costs the
+   month. Starting again is a release (see the restart classes below).
 3. Diagnose in order: automated rule or script, someone's budget
    edit, tracking tag misfire, bid-strategy switch, inventory
    expansion (new network or placement), click fraud.
@@ -108,7 +107,7 @@ allowed to make it. Each row is a step with its owner.
 - Restart anything stopped (a release: the client's authorised user,
   asked by the owner: `launch-or-unpause-campaign` for the PPC
   specialist,
-  `restart-stopped-test` for the Conversion Specialist,
+  `restart-stopped-test` for the PPC specialist,
   `restart-social-after-stop` for the social media manager,
   `restart-stopped-page-or-form` for the web developer).
 - Tell the client (the Account Manager, same day, plain terms: what

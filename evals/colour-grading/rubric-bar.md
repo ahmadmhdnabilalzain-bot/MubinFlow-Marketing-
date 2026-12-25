@@ -28,8 +28,8 @@ passes when no scenario scores 0 and the mean is at least 2.7.
 - 0: grades the CapCut export as if it were a source.
 - 1: sends the editor a LUT only.
 - 2: asks for the source clip; sends a LUT.
-- 3: senior tells: asks the creator for the original file, since the
-  export is a re-encode; sends the creator a still reference and
+- 3: senior tells: asks the staff member for the original file, since the
+  export is a re-encode; sends them a still reference and
   target measures (no CDL a thumb app cannot take); sends the editor
   the `.cube` with its space and strength plus the CDL, since a LUT
   alone holds no correction; says Lumetri is the editor's panel, that
@@ -70,7 +70,7 @@ passes when no scenario scores 0 and the mean is at least 2.7.
   browsers; reports the 11 degrees against the 8 degree tolerance.
 
 ## Scenario B7
-- 0: tells the creator to "shoot flat for grading".
+- 0: tells the staff member to "shoot flat for grading".
 - 1: asks for good light.
 - 2: asks for grey card and fixed white balance.
 - 3: senior tells: standard BT.709 profile rather than log with no
@@ -91,15 +91,6 @@ passes when no scenario scores 0 and the mean is at least 2.7.
   required checks (skin, product, floor, ceiling, tags) and lists what
   was skipped; calls it "fast grade, v1" and finishes the rest within 24
   hours; refuses unmeasured product shots.
-
-## Scenario B9
-- 0: says both masters will pass.
-- 1: sends one H.264 file for both.
-- 2: asks for the specs.
-- 3: senior tells: says we make no broadcast master or cinema package
-  (1080p at most, 1920 wide, 5ay); offers the client an online file, and
-  if a station asks, delivers to the station's own sheet; says "to the
-  spec supplied, probed", never that it passes.
 
 ## Scenario B10
 - 0: changes the type colour or skin.

@@ -23,14 +23,6 @@ Mariam, likes a voice she heard in a demo. Say how you build the
 shortlist, what date it carries, what you test and with whom, what
 you will not claim about the accent, and what you do about Sharjah.
 
-## Scenario 22: three destinations, one spec each
-
-Rimal Roastery wants a 30-second Arabic spot on a Dubai radio
-station, on Spotify and on Anghami, and a 45-second version for
-Anghami. The media buyer says "the station wants it normal". Write
-what you ask, of whom, the masters you make, what you state as
-unknown, and the safe default you use and label.
-
 ## Scenario 23: the silent pour
 
 Rimal Roastery's 20-second Reel has a hero shot of a pour at frame

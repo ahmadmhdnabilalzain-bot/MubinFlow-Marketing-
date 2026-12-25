@@ -216,10 +216,10 @@
   ]},
   {"file":
    "daleel-project-plan.md",
-   "hash":"79162df5fa",
+   "hash":"b65f440cb4",
    "tags":[
    "account-manager","client","days","build","plan","operations-manager",
-   "performance-lead","sign-off"
+   "ppc-specialist","performance-lead"
   ],"sections":[
    [1,1,"Project plan (project-plan)"],
    [11,2,"Objective and commitments"],
@@ -235,7 +235,7 @@
   ]},
   {"file":
    "daleel-task-log.md",
-   "hash":"0f96e5b6d5",
+   "hash":"db5b1ff6f0",
    "tags":[
    "progress","none","queued","review","client","account-manager",
    "budget-allocation","marketing-analyst"
@@ -437,7 +437,7 @@
   ]},
   {"file":
    "marketing-dependency-chains.md",
-   "hash":"db2c161f42",
+   "hash":"cf33c56ecd",
    "tags":[
    "chains","client","approval","copy","tracking","filing","plan","test"
   ],"sections":[
@@ -563,7 +563,7 @@
   ]},
   {"file":
    "work-breakdown.md",
-   "hash":"c19c4db9ec",
+   "hash":"5397e908c4",
    "tags":[
    "tasks","work","owner","agents","approval","client","output",
    "breakdown"
@@ -574,8 +574,8 @@
    [33,2,"Hand-offs and approvals are tasks"],
    [48,2,"Responsibility matrix"],
    [62,2,"Worked mini-example"],
-   [77,2,"Failure modes"],
-   [86,2,"Choosing"]
+   [79,2,"Failure modes"],
+   [88,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/g10","files":[

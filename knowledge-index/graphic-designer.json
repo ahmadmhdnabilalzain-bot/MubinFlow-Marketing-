@@ -403,17 +403,17 @@
   ]},
   {"file":
    "najma-website-design.md",
-   "hash":"f60d13ebdb",
+   "hash":"d8549e4b79",
    "tags":[
-   "agree","pages","words","creative-director","cro-specialist","home",
-   "layers","lead"
+   "pages","words","agree","creative-director","layers","lead",
+   "quality-reviewer","signed"
   ],"sections":[
    [1,1,"Website design (website-design)"],
-   [13,2,"Pages"],
-   [19,2,"Checks"],
-   [27,2,"Approval"],
-   [32,2,"Open items"],
-   [37,2,"Hand-off"]
+   [12,2,"Pages"],
+   [18,2,"Checks"],
+   [24,2,"Approval"],
+   [29,2,"Open items"],
+   [34,2,"Hand-off"]
   ]},
   {"file":
    "rimal-carousel.md",
@@ -650,22 +650,22 @@
   ]},
   {"file":
    "cro-aware-layout.md",
-   "hash":"9acca50ca8",
+   "hash":"f0b5943847",
    "tags":[
-   "page","action","test","layout","field","first","form","pack"
+   "page","action","test","layout","field","first","form","recordings"
   ],"sections":[
    [1,1,"CRO-aware layout and data-driven iteration"],
    [5,2,"When to use"],
-   [14,2,"Principles of the layout"],
-   [40,2,"Reading evidence before redrawing"],
-   [61,2,"One variable per test"],
-   [73,2,"Common layout fixes by symptom [judgment]"],
-   [84,2,"Tools and how the agent gets the same result"],
-   [94,2,"Worked example (Sahaab Skin Clinic booking page)"],
-   [105,2,"Failure modes"],
-   [115,2,"If results are bad, check first"],
-   [121,2,"Choosing"],
-   [134,2,"Traps"]
+   [15,2,"Principles of the layout"],
+   [41,2,"Reading evidence before redrawing"],
+   [62,2,"One variable per test"],
+   [74,2,"Common layout fixes by symptom [judgment]"],
+   [85,2,"Tools and how the agent gets the same result"],
+   [95,2,"Worked example (Sahaab Skin Clinic booking page)"],
+   [106,2,"Failure modes"],
+   [116,2,"If results are bad, check first"],
+   [122,2,"Choosing"],
+   [135,2,"Traps"]
   ]},
   {"file":
    "cutouts-and-masters.md",
@@ -1343,7 +1343,7 @@
   ]},
   {"file":
    "print-inks-and-pdfx.md",
-   "hash":"63b5cfff4a",
+   "hash":"4b28b70a45",
    "tags":[
    "black","print","overprint","trap","printer","flavour","gain","colour"
   ],"sections":[
@@ -2137,7 +2137,7 @@
   ]},
   {"file":
    "export-handoff.md",
-   "hash":"1853e16074",
+   "hash":"0a073d91db",
    "tags":[
    "file","export","manifest","framework","size","source","check",
    "director"
@@ -2467,7 +2467,7 @@
   ]},
   {"file":
    "usability-check.md",
-   "hash":"78f6efa188",
+   "hash":"a3f4ac8ba5",
    "tags":[
    "task","visitor","review","heuristic","test","screen","blind","step"
   ],"sections":[
@@ -2502,7 +2502,7 @@
   ]},
   {"file":
    "web-visuals.md",
-   "hash":"64b5501248",
+   "hash":"7a872afe89",
    "tags":[
    "hero","page","image","mobile","text","visuals","arabic","button"
   ],"sections":[
@@ -2531,7 +2531,7 @@
   ]},
   {"file":
    "design-deliverable.md",
-   "hash":"54f70b8b4c",
+   "hash":"d2a7943001",
    "tags":[
    "line","applicable","asset","yyyy-mm-dd","client","name","design",
    "files"
@@ -2540,9 +2540,9 @@
   ]},
   {"file":
    "website-design.md",
-   "hash":"8844eafcf0",
+   "hash":"128357032b",
    "tags":[
-   "page","yyyy-mm-dd","approved","check","client","creative-director",
+   "page","approved","yyyy-mm-dd","checks","client","creative-director",
    "pictures","signed"
   ],"sections":[
    [1,1,"Template: website-design"]

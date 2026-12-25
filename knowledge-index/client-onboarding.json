@@ -252,7 +252,7 @@
   ]},
   {"file":
    "daleel-access-checklist.md",
-   "hash":"d30da5bff1",
+   "hash":"27250e623d",
    "tags":[
    "owner","khalid","agency","status","platform","record","account",
    "asset"
@@ -1445,9 +1445,9 @@
  {"dir":"templates","files":[
   {"file":
    "access-checklist.md",
-   "hash":"c8ccd9cc76",
+   "hash":"819a1e3d9c",
    "tags":[
-   "yyyy-mm-dd","access","client","asset","owner","platform","date",
+   "yyyy-mm-dd","client","access","asset","owner","date","platform",
    "connect"
   ],"sections":[
   ]},
