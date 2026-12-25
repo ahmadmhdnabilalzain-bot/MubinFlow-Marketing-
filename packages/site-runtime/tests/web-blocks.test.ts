@@ -1,6 +1,9 @@
 import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as rt from "../src/index";
+// blocks the whole-site build hosts itself name "tools/web-runtime"
+import * as siteFilm from "../../../tools/lib/web-runtime/media/site-film";
+import { ADAPTERS } from "../../../tools/lib/web-runtime/registry.mjs";
 import {
   checkDescriptor, checkSchema, defaultsOf, validateValue,
   type JsonSchema,
@@ -32,12 +35,23 @@ describe("the web-b descriptors", () => {
     }
   });
   it("every mount is an exported function and budgets are numbers", () => {
-    const all = Object.values(rt).filter((v) => v && typeof v === "object");
+    // where each block's mount is exported, by the package it names
+    const hosts: Record<string, unknown[]> = {
+      "@payroll/marketing-site-runtime": Object.values(rt)
+        .filter((v) => v && typeof v === "object"),
+      "tools/web-runtime": [siteFilm],
+    };
     for (const d of WEB_B_BLOCKS) {
-      const ok = all.some((ns) =>
+      const ok = (hosts[d.package] ?? []).some((ns) =>
         typeof (ns as Record<string, unknown>)[d.mount] === "function");
       expect(ok, d.id).toBe(true);
       expect(typeof d.budget.gzipBytes).toBe("number");
+    }
+  });
+  it("a block the tool runtime hosts is the one it mounts", () => {
+    for (const d of WEB_B_BLOCKS) {
+      if (d.package !== "tools/web-runtime") continue;
+      expect((ADAPTERS as Record<string, string[]>)[d.id]?.[1]).toBe(d.mount);
     }
   });
   it("the package lists the same blocks as WEB_BLOCKS", () => {
