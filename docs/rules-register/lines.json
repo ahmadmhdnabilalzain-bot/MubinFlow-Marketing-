@@ -36884,10 +36884,9 @@
    ]
   },
   {
-<<<<<<< HEAD
-   "id": "org/talk-channels.json:423",
+   "id": "org/talk-channels.json:424",
    "file": "org/talk-channels.json",
-   "line": 423,
+   "line": 424,
    "words": [
     "\"answerer\": \"the specialist, or who must mend the page\","
    ],
@@ -36902,14 +36901,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1026",
+   "id": "org/talk-channels.json:1031",
    "file": "org/talk-channels.json",
-   "line": 1026,
-=======
-   "id": "org/talk-channels.json:1014",
-   "file": "org/talk-channels.json",
-   "line": 1014,
->>>>>>> origin/claude/w-closed-loop
+   "line": 1031,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36925,15 +36919,9 @@
    ]
   },
   {
-<<<<<<< HEAD
-   "id": "org/talk-channels.json:1132",
+   "id": "org/talk-channels.json:1137",
    "file": "org/talk-channels.json",
-   "line": 1132,
-=======
-   "id": "org/talk-channels.json:1120",
-   "file": "org/talk-channels.json",
-   "line": 1120,
->>>>>>> origin/claude/w-closed-loop
+   "line": 1137,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36949,9 +36937,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1142",
+   "id": "org/talk-channels.json:1147",
    "file": "org/talk-channels.json",
-   "line": 1142,
+   "line": 1147,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36964,6 +36952,59 @@
      "packages/marketing/tests/marketing/services/talk-channel",
      "s.test.ts"
     ]
+   ]
+  },
+  {
+   "id": "org/talk-content.json:3",
+   "file": "org/talk-content.json",
+   "line": 3,
+   "words": [
+    "\"refusal\": \"Sent back. {kind} must say: {holds}.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-short-asks.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:16",
+   "file": "org/talk-content.json",
+   "line": 16,
+   "words": [
+    "\"never\": {\"disagree\": \"question\"}"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-short-asks.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:33",
+   "file": "org/talk-content.json",
+   "line": 33,
+   "words": [
+    "\"holds\": \"what must not change, and the limits that hold\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-short-asks.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:103",
+   "file": "org/talk-content.json",
+   "line": 103,
+   "words": [
+    "\"holds\": \"what it must become, so it can be seen or ",
+    "checked\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-short-asks.test.mjs"
    ]
   },
   {
