@@ -204,8 +204,8 @@ export async function approve(opts) {
     ?? matrix.decisions?.[artifact];
   const run = { artifact, matrix, ask, matter,
     agents: new Set(agents),
-    rework: rework ?? (async () => {}), work: opts.work ?? (() => null),
-    records: [], consults: [],
+    rework: rework ?? (async () => {}), records: [], consults: [],
+    work: opts.work,
     stopOnReturn: opts.stopOnReturn === true,
     prior: opts.prior ?? (() => 0),
     now: opts.now ?? (() => new Date().toISOString()),
