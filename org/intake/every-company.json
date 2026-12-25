@@ -269,6 +269,86 @@
      "what": "A rename or move and its date", "usedBy": ["all/project-plan"],
      "readFrom": [], "inHand": "The names and date, or none", "answer": "fact",
      "ownYes": true
+    },
+    {
+     "id": "storyStart", "field": "storyStart", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "How did the idea come to you, and why did you open this",
+      "business? Tell it as you would to a friend: what you",
+      "saw, what you did first, what you care about."
+     ],
+     "what": "How and why the business began",
+     "usedBy": [
+      "all/client-brief", "all/copy-deliverable", "all/website-build"
+     ],
+     "readFrom": [], "inHand": "The story: what led to it and why",
+     "answer": "fact", "ownYes": true,
+     "skipIf": {"line": "site", "address": true},
+     "notNeeded": "their site shows it", "minWords": 25
+    },
+    {
+     "id": "steps", "field": "steps", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Walk me through what you do, step by step, from a",
+      "customer's first call or visit to the finished job: who",
+      "does what, how long each step takes, what the customer", "must do."
+     ],
+     "what": "The work, step by step",
+     "usedBy": [
+      "all/client-brief", "all/copy-deliverable", "all/website-build"
+     ],
+     "readFrom": [], "inHand": "Every step, first contact to finished job",
+     "answer": "fact", "ownYes": true,
+     "skipIf": {"line": "site", "address": true},
+     "notNeeded": "their site shows it", "minWords": 25
+    },
+    {
+     "id": "serviceStories", "field": "serviceStories", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Now each service or product on its own: what it is, who",
+      "it is for, what is included, how long it takes, and from",
+      "what price (or say to show none). Take them one by one."
+     ],
+     "what": "Each service told in full",
+     "usedBy": [
+      "all/client-brief", "all/copy-deliverable", "all/website-build",
+      "all/search-set", "all/content-calendar", "all/ads-order"
+     ],
+     "readFrom": [],
+     "inHand": ["For each: what, for whom, how long, price or none"],
+     "answer": "fact", "ownYes": true,
+     "skipIf": {"line": "site", "address": true},
+     "notNeeded": "their site shows it", "minWords": 25
+    },
+    {
+     "id": "onlyPlanned", "field": "onlyPlanned", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What is true today and what is only planned: services,",
+      "staff, places, numbers, reviews? We never show as fact",
+      "anything you do not have yet."
+     ],
+     "what": "What is real today, what is only planned",
+     "usedBy": [
+      "all/client-brief", "all/copy-deliverable", "all/website-build"
+     ],
+     "readFrom": [], "inHand": "What is planned only, or nothing",
+     "answer": "fact", "ownYes": true,
+     "skipIf": {"line": "site", "address": true},
+     "notNeeded": "their site shows it"
+    },
+    {
+     "id": "yearAhead", "field": "yearAhead", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["Where do you want the business to be a year from now?"],
+     "what": "The year ahead",
+     "usedBy": ["all/marketing-strategy", "all/roadmap-90d"], "readFrom": [],
+     "inHand": "Their aim for the year", "answer": "fact", "ownYes": true,
+     "skipIf": {"line": "site", "address": true},
+     "notNeeded": "their site shows it", "minWords": 8
     }
    ]
   },

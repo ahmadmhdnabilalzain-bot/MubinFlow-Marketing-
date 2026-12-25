@@ -15,7 +15,7 @@ import {
   marketingSignIntake,
 } from "../../../src/marketing";
 import {
-  BRAND_NONE, BRIEF, CLIENT, GUARD, LIST, READBACK, chatRig,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, LIST, READBACK, chatRig, inFull,
 } from "./intake-chat-kit";
 
 const OPEN = (service: MarketingIntakeService) => ({ client: CLIENT,
@@ -27,7 +27,8 @@ function answers(service: MarketingIntakeService) {
   const c = MARKETING_INTAKE_FIELDS[service];
   return [...c.required, ...c.optional].map((field) => ({ field,
     value: field === "site" && c.site ? "none"
-      : field === "notReady" ? "nothing" : `answer for ${field}` }));
+      : field === "notReady" ? "nothing"
+        : inFull(service, field, `answer for ${field}`) }));
 }
 const turn = (s: MarketingIntakeService, over: object = {}) => () => ({
   say: `Shall I send this? ${READBACK}`, floor: answers(s), brief: BRIEF,

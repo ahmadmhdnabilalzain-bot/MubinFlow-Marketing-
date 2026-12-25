@@ -10,6 +10,8 @@ import {
   type MarketingIntakeReviewer, type MarketingIntakeReviewerInput,
   type MarketingIntakeVerdict,
 } from "../../../src/marketing";
+import { marketingIntakeLine }
+  from "../../../src/marketing/services/intake-lines";
 import { t9Rig } from "./t9-kit";
 import { NEEDS, withPositioning } from "./intake-positioning-fixture";
 export { NEEDS };
@@ -102,6 +104,14 @@ const SPOKEN = [{ field: "contact", value: "Mariam, 0501234567" },
   { field: "enquiries", value: "WhatsApp, answered by Mariam" },
   { field: "licence", value: "Trade licence number shown as given" }];
 /** Every line of a service's list: those spoken, then the rest. */
+/** A story line wants the whole story (LEDGER 5dq). */
+export function inFull(service: MarketingIntakeService, field: string,
+  said = `${field} as the client said it`) {
+  const words = marketingIntakeLine(service, field)?.minWords ?? 0;
+  const times = 1 + Math.floor(words / said.split(" ").length);
+  return Array.from({ length: times }, () => said).join(", ");
+}
+
 export function allOf(service: MarketingIntakeService,
   spoken: { field: string; value: string }[]) {
   const said = new Set(spoken.map((f) => f.field));
@@ -110,7 +120,7 @@ export function allOf(service: MarketingIntakeService,
     .filter((f) => !said.has(f)).map((field) => ({ field,
       value: field === "notReady" ? "nothing"
         : field === "testimonials" ? "none"
-        : `${field} as the client said it` }))];
+        : inFull(service, field) }))];
 }
 /** Every line of the website list is in hand (LEDGER 5dq). */
 export const NEW_FLOOR = allOf("website", SPOKEN);
