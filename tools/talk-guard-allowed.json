@@ -63,7 +63,7 @@
   {
     "file": "packages/worker-service/src/ads-talk.ts",
     "line":
-      "const state = kept ?? { creatives: await make(), talks: [] };",
+      "?? { creatives: await make(), talks: [], shown: [] };",
     "reason":
       "A new record only; kept talks are taken up (ads-talk.test)." },
   {
