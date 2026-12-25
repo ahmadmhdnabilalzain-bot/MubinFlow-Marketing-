@@ -103,7 +103,7 @@ test('the script and its test exist and judge a limit', () => {
 test('at least 30 questions: a third expert, 6 selection, all keyed', () => {
   const dir = 'evals/compositing';
   const files = fs.readdirSync(dir).filter((f) =>
-    /^h5-questions(-\d)?\.md$/.test(f));
+    /^(h5-questions-\d|questions)\.md$/.test(f));
   assert.ok(files.length >= 1);
   const qs = files.flatMap((f) => {
     const t = read(path.join(dir, f));

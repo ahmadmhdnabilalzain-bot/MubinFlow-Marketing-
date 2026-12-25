@@ -198,7 +198,8 @@ function sharedPacks(id, data, root) {
     ...Object.keys(SEAT_REFERENCES)
       .filter((p) => SEAT_REFERENCES[p].includes(id))])];
   // An agent that holds the motion-design pack also gets the studio.
-  if (id === 'motion-design' || shared.includes('motion-design')) {
+  if ((id === 'motion-design' || shared.includes('motion-design'))
+    && !shared.includes(CATALOGUE)) {
     shared.push(CATALOGUE);
   }
   shared.sort();

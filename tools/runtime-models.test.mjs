@@ -7,8 +7,8 @@ const OPUS = 'claude-opus-5-6';
 // (client onboarding; 5bn moved the account manager to Sonnet).
 // and 4na (the creative director, on Opus for good).
 const OPUS_SET = ['client-onboarding',
-  'creative-director', 'generation-specialist', 'graphic-designer',
-  'managing-director', 'film-editor'];
+  'creative-director', 'film-editor', 'generation-specialist',
+  'graphic-designer', 'managing-director'];
 
 const models = JSON.parse(
   fs.readFileSync('org/runtime.json', 'utf8')).models;

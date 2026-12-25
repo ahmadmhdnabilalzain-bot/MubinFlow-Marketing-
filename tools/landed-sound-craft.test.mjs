@@ -67,7 +67,8 @@ test('4: the script and its test exist and agree', () => {
 test('5: 30+ keyed questions, a third expert, 6+ selection', () => {
   const dir = path.join(ROOT, 'evals/sound-design');
   const files = fs.readdirSync(dir).filter((f) =>
-    f.startsWith('sound-craft-questions'));
+    f === 'questions.md'
+      || f.startsWith('sound-craft-questions'));
   let n = 0; let expert = 0; let sel = 0;
   for (const f of files) {
     const t = fs.readFileSync(path.join(dir, f), 'utf8');

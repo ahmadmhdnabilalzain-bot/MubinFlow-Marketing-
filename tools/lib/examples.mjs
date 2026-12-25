@@ -1,5 +1,6 @@
 // Check `examples`: a finished example keeps its template's contract
 // (hand-offs standard, section 3).
+import fs from 'node:fs';
 import path from 'node:path';
 import {
   problem, unfenced, fencedBlocks, headings,
@@ -8,6 +9,7 @@ import { loadArtifacts, handedOver } from './frame.mjs';
 import {
   STATUS_WORDS, loadCatalogue, reviewsProblems, builtFromProblems,
 } from './frame-lines.mjs';
+import { heldBy } from './held-packs.mjs';
 
 const KEYS = ['Client', 'Version', 'Author', 'Status', 'Sign-off'];
 
@@ -123,10 +125,33 @@ function oneExample(ctx, { f, art, named }) {
   ];
 }
 
+// The finished examples a shared pack this agent holds keeps for it.
+function heldExamples(root, id) {
+  let packs = {};
+  try {
+    packs = JSON.parse(fs.readFileSync(path.join(root, 'org',
+      'packs.json'), 'utf8')).packs;
+  } catch {
+    return [];
+  }
+  // each as its name and title line, which name the artifact
+  return heldBy(packs, id).flatMap((p) => {
+    const dir = path.join(root, 'skills', p, 'examples');
+    if (!fs.existsSync(dir)) return [];
+    return fs.readdirSync(dir).map((f) => ({ file: f, title: fs
+      .readFileSync(path.join(dir, f), 'utf8').split('\n')
+      .find((l) => l.startsWith('# ')) ?? '' }));
+  });
+}
+
 function missingExamples(ctx, found) {
   if (ctx.cfg.kind !== 'role') return [];
   const have = new Set(found.artifacts.map((x) => x.art.id));
-  return found.own.filter((a) => !have.has(a.id)).map((a) => problem(
+  const held = heldExamples(ctx.root, ctx.id);
+  const missing = found.own.filter((a) => !have.has(a.id)
+    && !held.some((e) => e.title.includes(`\`${a.id}\``)
+      || `-${e.file.slice(0, -3)}-`.includes(`-${a.id}-`)));
+  return missing.map((a) => problem(
     'examples', ctx.show('examples'), null,
     `no finished example for artifact ${a.id}`));
 }
