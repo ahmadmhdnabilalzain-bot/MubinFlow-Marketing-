@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T20:30Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T20:43Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch). The owner must
@@ -17,13 +17,13 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 MERGE 2. Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop` de20ea3b; app K
    2e6PQSRBPrWR6T2pZc `w-talks-k` 03ab0a09; D 2ecpFHfEvD3gRVAPpR settles
    the 7 files both changed on `w-talks-d`; M 2f4mwkwaPS2J9Z1aG4
-   `w-join-23-loops` fa4ad706 joins all, then a whole GitHub check, R
+   `w-join-23-loops` f662a14e joins all, then a whole GitHub check, R
    2dFZnQpwKynzTo4UMo reads, proof, merge. THE MEASURE: tools judge
-   2eyGofKkN6RMWLfFJC `w-review-loops-tools` fddb18e7,
-   tools/talk-unhad.test.mjs: 50 of 56 kinds hold. TO COME: L
-   2cfnmfnfSwqDsyZ7KA l6 e80513c8 (five of the six) and concept-edit; G
+   2eyGofKkN6RMWLfFJC `w-review-loops-tools` d8887e9b,
+   tools/talk-unhad.test.mjs: 55 of 56 kinds hold. TO COME: L
+   2cfnmfnfSwqDsyZ7KA l7 ec0ef223 and concept-edit; G
    2epCbE78tq3qrkVhCi 4dd357e1 (patch), concept-judge, rich, buyer,
-   strategy; web 2cfYPrHtCimGnQSWG1 (7 reds, media review); J
+   strategy; web 2cfYPrHtCimGnQSWG1 dab74b5e (green); J
    2h9orvwKfzN3Su1HbN 5959beb6, ff0a4510; H 2eNy3j6D6s93EfmEuV (alarm of
    missing client words); E 2fsMdCezphqDxnGJ29 bbd548de; Q
    2fvRRW9QgeY1ubgwwe 0cbf17c7; C 2fg5y8GQYiGh914xG7 (floor-all, reopen); N
@@ -31,12 +31,12 @@ MERGE 2. Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop` de20ea3b; app K
    cannot start (no free machine): their mends went to web, L, C.
    JUDGES: app 2ejzLyJih7An4ezfrB, F 2g7pXfwnPEeM5j28bC, B
    2eLuH5fiSqFcGyTiLC, 2dSUc8e1RYYRPeEGx3, P 2gFGW8LK3XUjhKjAKr.
-MERGE 3. List 2ezDMnL8xJ6wTHvFRw 5484ce4e; browser 2cubj9sbXTYXePY6LW
+MERGE 3. List 2ezDMnL8xJ6wTHvFRw 4def9116; browser 2cubj9sbXTYXePY6LW
    778bc4b5; reader 2ea827aggcuDG88VCF; chat join 2ehDAU9eN2GumQaRnf
-   9d5bb7de; payment door 2eRR9MBAvVreW15gMw d6da6bbf; examples
-   2gAiQEg8oUhH1EZipz a39a5686; no limits 2fnRiF7RtmfAjEJtiw e174a72d; Q
+   9d5bb7de; payment door 2eRR9MBAvVreW15gMw 68bf540d; examples
+   2gAiQEg8oUhH1EZipz 1b5ab225; no limits 2fnRiF7RtmfAjEJtiw 02b48a0a; Q
    `w-full-talks-c` d0483284; H 2fe7b6f7; L `w-talk-door` 2582e2b5; C
-   `w-built-from` bd3ab292; pool cut 2gWqNddtE8CPqP3A4U b3180484; p2
+   `w-built-from` bd3ab292; pool cut 2gWqNddtE8CPqP3A4U f4af9f59; p2
    2fb6Lf7Am818gLYsdC bc5cf22d; old ways 2g3XogYceJ7Gevey7p; map
    2ghZ3bdpHXz6ykAPau. NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.

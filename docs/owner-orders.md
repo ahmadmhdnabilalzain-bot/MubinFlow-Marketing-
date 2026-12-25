@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T20:30Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T20:43Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -23,7 +23,7 @@ is added here the moment it comes.
 - **1.5** The Conversion Specialist stays
   `yyy-` On main; main's own check still runs
 - **1.6** Proof before the merge and again on main
-  `o---` Before: all 31 parts green. On main: my part passed
+  `o---` Before: 31 of 31 green. On main: my part passed, 27 of 31 so far
 - **1.7** Your paper on the 23 positions: checked before any use
   `----` Nothing of it is in the code; 7 gaps found, 2 already ordered
 
@@ -32,7 +32,7 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` 9 parts joined; checked again on the joined version
 - **2.2** No talk ends without a final confirmation
-  `----` 56 kinds tested: 50 stop rightly; 5 mended, 1 in work
+  `----` 56 kinds tested: 55 stop rightly, 1 being mended
 - **2.3** The manager's approval after checking the work is the confirmation
   `o---` Built, joining
 - **2.4** Talks are open, like in a real company
@@ -40,7 +40,7 @@ is added here the moment it comes.
 - **2.5** The old way is removed or replaced fully
   `----` Tested, then all read at the end; new old ways found go
 - **2.6** Proof before the merge and again on main
-  `----` Merge 2, frozen: only repairs go in now
+  `----` Merge 2 joined once and the app starts; last pieces going in
 
 ## 3 Why an order stops, and how it never does
 
@@ -51,7 +51,7 @@ is added here the moment it comes.
 - **3.3** The manager has the whole brief and chat history
   `o---` Brief and client words now at one point for all; joining
 - **3.4** Managers run on the higher model
-  `o---` Opus for decisions is written for all three, in review
+  `o---` Opus for decisions written for all three; comes with merge 2
 - **3.5** The chat cannot end with something still missing
   `----` Being built
 - **3.6** Nothing assumed, nothing left to sort out later
@@ -73,7 +73,7 @@ is added here the moment it comes.
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk
-  `o---` Turn and clock limits out; longest messages being tested
+  `o---` Counts that end a talk are out; the rest opened one by one
 
 ## 4 What a conversation between agents holds
 
@@ -93,7 +93,7 @@ is added here the moment it comes.
 ## 5 Task 3: the five services
 
 - **5.1** Exactly five services, nothing else in the code
-  `oo--` App installs and customer lists found in ads; being taken out
+  `oo--` App installs and customer lists out of the ads; joining, by report
 - **5.2** Letterhead and presentation are in service 2
   `oo--` Reviewed, joining now
 - **5.3** Social media packages of 12 and 24 a month
@@ -136,11 +136,11 @@ is added here the moment it comes.
 - **6.12** It confirms the list is complete, 100%
   `----` Being built
 - **6.13** Only then can payment be asked
-  `o---` Written; an old way to charge a card is being deleted
+  `o---` Link and payment read the list; study fee is out, by report
 - **6.14** The same for every service, the logo included
   `----` Being built
 - **6.15** No website yet: a longer brief, the client tells us all
-  `o---` Story lines written; 150 played clients show gaps, in work
+  `o---` Nothing left unasked for clients with nothing, by report
 - **6.16** Logical order: logo first, then website, then search
   `----` Built, tried with a client who has only a licence; merge 3
 - **6.17** It always asks for examples the client likes, in every service
@@ -150,7 +150,7 @@ is added here the moment it comes.
 - **6.19** Examples are studied and upgraded, never copied
   `o---` They reach most makers and judges; one test for all to come
 - **6.20** Every point of the list is a must, the agent never picks
-  `----` The code asks for all lines; I check it on the joined version
+  `----` Fault found: the order gate skipped the common lines; mending
 - **6.21** An answer given early counts and is not asked again
   `o---` Built and tested on all checklists, by report
 - **6.22** A partial answer: it goes deeper until it is whole
@@ -174,9 +174,9 @@ is added here the moment it comes.
 ## 8 Task 5: the clean-up
 
 - **8.1** Runs beside the three tasks
-  `oo--` Old trials: 1,623 MB down to 701 MB, by report
+  `oo--` Old trials: 1,623 MB down to 701 MB; documents 153 to 75 MB
 - **8.2** Kept: Insurance Brokers and Projects screenshots
-  `o---` 28 Marketing screens gone; a few more found in documents
+  `o---` Marketing screens gone, every picture left was opened; by report
 - **8.3** Kept: the study of the 53 websites
   `o---` Files stay; do agents use it? Your answer is open
 - **8.4** Old walk-throughs and trial orders go, with their logs
@@ -192,7 +192,9 @@ is added here the moment it comes.
 - **8.9** Proof that nothing you asked to remove remains
   `----` Test is being written
 - **8.10** No agent linked to the old knowledge pool, at all
-  `----` Its search tools are gone; task guides still to be cut
+  `----` Agents get no old page now, by report; two kinds not tested yet
+- **8.11** The tool guides stay; lines not from the makers are checked
+  `o---` All 85 traced; mended when they move to the new pool
 
 ## 9 How every order is applied
 
