@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T01:16Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T01:50Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -9,18 +9,18 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 
 ## THE ORDER IN FORCE NOW (5db to 5df, 25 Dec 00:36Z)
 
-He wants one thing at a time, confirmed facts only, and "done" only after
-the lead's own proof on `main`. Only these five sessions run:
-
-- THE 23 AGENTS (5de), brief w-org-23. Part 1 (data, code)
-  2fb6Lf7Am818gLYsdC `claude/w-org-23` d2e5212ae, runs. Guides a-d
-  `-packs-a` 07174c2b and e-z `-packs-b` 19004d21: done, checked by me.
-  Same sessions now: `-records` (lab, jobs, spend) 2fvRRW9QgeY1ubgwwe;
-  `-docs-b` 2gFGW8LK3XUjhKjAKr; `-docs` and the two red tests
-  2dSUc8e1RYYRPeEGx3. Then part 1 merges all and runs the whole check.
-- THE CLOSED LOOP (5df), brief w-closed-loop: 2eP3Geud4dx9TuyazX
-  `claude/w-closed-loop` 1714da206: 37 channels listed; two built. Five
-  points of mine open. Then two more workers for 25 tools channels.
+One thing at a time, confirmed facts only, "done" only after the lead's own
+proof on `main`; he asked for more sub-sessions for speed (01:40Z).
+- THE 23 AGENTS (5de), w-org-23. Part 1 2fb6Lf7Am818gLYsdC
+  `claude/w-org-23` merges `-docs-b` 21f9913d (packs inside) and `-records`
+  cd91f91b, then whole check. Part 4 2dSUc8e1RYYRPeEGx3 `-docs`: rest of
+  docs/, red tests mended. Reviews: code 2ehDAU9eN2GumQaRnf, tools and
+  proof test 2fJsWnxv1b2qqWE2mW, guides 2gWqNddtE8CPqP3A4U.
+- THE CLOSED LOOP (5df). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
+  1714da206; its save of the tools module was refused by a permission
+  check; he said yes at 01:50Z, passed on. Not round it. 25 tools channels wait
+  for it. App channels, w-talk-channels: A 2cfYPrHtCimGnQSWG1, B
+  2eLuH5fiSqFcGyTiLC, C 2fg5y8GQYiGh914xG7, D 2ecpFHfEvD3gRVAPpR.
 - THEN: the lead reviews and joins both, an independent review each, clears
   LEDGER.md and this file of the eight names, deletes the two briefs,
   makes PR 69 green and merges it (his word: "merge it"), runs the proof
