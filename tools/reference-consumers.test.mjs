@@ -60,10 +60,9 @@ test('planted fault: the call moved after the paid act fails', () => {
 
 test('planted fault: a need the call drops fails', () => {
   const c = one('tools/floor-all.mjs', 'main');
-  const src = read(c.path).replace('guidelines: true, evidence: true,',
-    'evidence: true,');
+  const src = read(c.path).replace('evidence: true,', '');
   assert.match(consumerProblems(c, src).join(),
-    /lists need guidelines, call has none/);
+    /lists need evidence, call has none/);
 });
 
 test('planted fault: a new paid tool not in the list fails the scan', () => {

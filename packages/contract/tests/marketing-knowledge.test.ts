@@ -7,14 +7,12 @@ import {
   MARKETING_KNOWLEDGE_ROLES, marketingBriefFacts, marketingKnowledgeOf,
 } from "../src";
 
-const GUIDE = [{ id: "g-one", sentence: "Lead with one idea." }];
-
 describe("the knowledge of a kind of piece", () => {
   it("is the same for the judge, the maker and the reviewer", () => {
     for (const kind of MARKETING_FLOOR_PIECE_KINDS) {
       const [maker, reviewer, judge] = MARKETING_KNOWLEDGE_ROLES.map(
-        (role) => marketingKnowledgeOf(kind, role, { guidelines: GUIDE,
-          agent: "graphic-designer" }));
+        (role) => marketingKnowledgeOf(kind, role,
+          { agent: "graphic-designer" }));
       for (const other of [reviewer, judge]) {
         expect(other!.packs, `${kind} packs`).toEqual(maker!.packs);
         expect(other!.standards, `${kind} standards`)

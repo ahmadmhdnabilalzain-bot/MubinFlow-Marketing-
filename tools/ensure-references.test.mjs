@@ -1,6 +1,6 @@
-// LEDGER 4ny: what a judge or maker must reach before it acts. Each
-// rule fails when it is broken: no evidence, a held picture the clone lacks, a picture whose hash
-// differs, an empty references folder. Never a skip.
+// LEDGER 4ny: what a judge or maker must reach before it acts. Each rule
+// fails when it is broken: no evidence, a held picture the clone lacks, a
+// picture whose hash differs, an empty references folder. Never a skip.
 import './lib/open-hold-for-tests.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -82,7 +82,6 @@ const guideRole = (root, which, arts) => {
   return role ? { role } : { problem: `website-build has no ${which}` };
 };
 
-};
 
 /** Roles and problems for a node's code references. */
 export function codeAgents(root, refs, arts) {

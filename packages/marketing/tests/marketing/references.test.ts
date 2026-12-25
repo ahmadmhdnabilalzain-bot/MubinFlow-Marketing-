@@ -11,9 +11,9 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
-  marketingEffectPairJudge, marketingEnsureReferences,
+  marketingEnsureReferences,
   marketingFileFloorVerdict, marketingFileVisualVerdict,
-  marketingFinalApproval, marketingFloorJudge, marketingVisualJudge,
+  marketingFinalApproval, marketingVisualJudge,
 } from "../../src/marketing/services";
 import { marketingLiveJudge } from
   "../../src/marketing/services/floor-live-judge";
@@ -94,15 +94,12 @@ describe("every package entry point refuses on an empty root", () => {
     else process.env.MARKETING_REPO_ROOT = saved;
   });
   const calls: [string, (...a: never[]) => unknown][] = [
-    ["marketingFloorJudge", marketingFloorJudge],
     ["marketingVisualJudge", marketingVisualJudge],
     ["marketingLiveJudge", marketingLiveJudge],
-    ["marketingEffectPairJudge", marketingEffectPairJudge],
     ["marketingFileFloorVerdict", marketingFileFloorVerdict],
     ["marketingFileVisualVerdict", marketingFileVisualVerdict],
     ["marketingFinalApproval", (e: never) => marketingFinalApproval(
       e, { kind: "client" } as never, {} as never)],
-    ["marketingToolJudge", marketingToolJudge],
   ];
   it.each(calls)("%s", async (_n, fn) => {
     const empty = mkdtempSync(path.join(tmpdir(), "empty-root-"));

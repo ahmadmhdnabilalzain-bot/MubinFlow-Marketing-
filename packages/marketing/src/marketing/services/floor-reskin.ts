@@ -85,7 +85,7 @@ export function marketingFloorLayoutVerdict(i: { job: string;
   return MarketingFloorVerdict.parse({ jobNumber: i.job, kind: i.kind,
     subject: i.subject, round: i.round,
     sector: marketingFloorSectorOf(i.sector) ?? "all",
-    judge: "layout-fingerprint", costUsd: 0, guidelines: [], reskin,
+    judge: "layout-fingerprint", costUsd: 0, reskin,
     shown: ["ours", ...floor.map((f) => f.url)], ours: none,
     oursOriginality: null, floor, ...c,
     notes: ["sent back by the layout fingerprint before any paid "
