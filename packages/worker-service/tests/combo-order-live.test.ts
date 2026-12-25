@@ -44,18 +44,24 @@ const journeys = async () => ({
 type World = any;
 
 const LIST = ["logo", "business cards", "email signature", "stamp"];
+// the Arabic lines the files print, as this client typed them
+const OWN_ARABIC = { aboutAr: "مخبز منزلي للكعك المخصص",
+  servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي" };
 const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: "Custom cakes for families in Dubai" },
   { field: "goal", value: "Win trust and look premium" },
   { field: "whyUs", value: "Baked the same morning" },
   { field: "feel", value: "warm, friendly, a little playful" },
-  { field: "names", value: "Demo Bakery" },
+  { field: "names", value: "Demo Bakery / مخبز ديمو" },
   { field: "usages", value: "Shop sign, boxes, Instagram" },
   { field: "language", value: "English and Arabic" },
   { field: "approver", value: "Noor approves within a day" },
   { field: "files", value: "SVG and PNG" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "licence", value: "Trade licence 1234567, Dubai" },
+  { field: "services", value: "Custom cakes, Cupcakes" },
+  ...Object.entries(OWN_ARABIC)
+    .map(([field, value]) => ({ field, value })),
   ...Object.entries(POSITION_ANSWERS)
     .map(([field, value]) => ({ field, value }))];
 const FOOD = { id: "food-drink", words: "A home bakery with custom cakes" };
@@ -76,7 +82,8 @@ async function logoForm(w: World, client: string, order: string) {
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const ref = `${client}/logo-identity`;
   await chat.start({ client, order, service: "logo-identity" });
-  for (const x of ["We bake custom cakes.", "Warm, friendly, playful.",
+  for (const x of [["We bake custom cakes.",
+    ...Object.values(OWN_ARABIC)].join("\n"), "Warm, friendly, playful.",
     "Shop sign, boxes and Instagram."]) await chat.reply(ref, x);
   await chat.confirm(ref, "Confirmed");
   const hand = await chat.handOver(ref);
