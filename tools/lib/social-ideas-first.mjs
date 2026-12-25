@@ -6,13 +6,14 @@
 import { withActions } from './actions.mjs';
 import { parseDoc } from './social-layout.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
+import { createHash } from 'node:crypto';
 import { IDEA } from './social-idea.mjs';
 import { whoIs } from './social-buyer.mjs';
 import { missingPositioning, positioningFaults }
   from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
 import { settle } from './talks.mjs';
-import { bossTalk, nextTalkId } from './talk-seat.mjs';
+import { bossTalk } from './talk-seat.mjs';
 
 const OFFER = 'Do not write any piece yet. Offer at least four truly '
   + 'different ideas for it: different in what is seen and how it is told, '
@@ -113,15 +114,35 @@ const toldOf = ({ request, passed, taken, opening, p, direction }) => [
     + `main contrast, ${JSON.stringify([p.difference].flat()[0].say)}.`]
   .filter(Boolean).join('\n');
 
+const keyOf = (task) => createHash('sha256').update(task).digest('hex')
+  .slice(0, 16);
+const PREFIX = 'stranger-buyer/ideas';
+
+/** The talk of this choice not yet used, or the id of a new one. */
+function ideaTalkOf(talks, task) {
+  const mine = talks.filter((t) => t.id.startsWith(`${PREFIX}#`));
+  const had = mine.find((t) => t.work?.key === keyOf(task) && !t.work.used);
+  return had ? { id: had.id, work: had.work }
+    : { id: `${PREFIX}#${mine.length + 1}` };
+}
+
+/** The choice is used: the same words asked later are a new choice. */
+async function closed(talks, id, save) {
+  const i = talks.findIndex((t) => t.id === id);
+  talks[i] = { ...talks[i], work: { ...talks[i].work, used: true } };
+  await save?.();
+}
+
 // the buyer's seat (the creative director) and the writer talk until the
 // buyer takes one; after three rounds the manager above both rules
-async function ideaTalk({ talks, save, say, ideas, pick, more }) {
-  let got = ideas, a = null;
+async function ideaTalk({ talks, save, say, id, work, pick, more }) {
+  let { ideas: got, a = null } = work;
   const talk = await settle(talks, {
-    id: nextTalkId(talks, 'stranger-buyer/ideas'), channel: 'stranger-buyer',
+    id, channel: 'stranger-buyer',
     opener: 'creative-director', answerer: 'copywriter',
     about: 'Which of these ideas would stop the buyer?',
-    answer: listed(got), save,
+    answer: listed(work.first), save,
+    work: () => ({ ...work, ideas: got, a }),
     read: async () => {
       a = await pick(got);
       const n = pickOf(a, got.length);
@@ -160,7 +181,10 @@ export const ideaChooser = (ask, { config } = {}) => async (
     passed: passed ? [passed] : [] };
   const more = (none) => gathered((why) => door('social-ideas',
     'copywriter', () => call(`${task}${why}`)), set, p, none);
-  const first = await more('');
+  // the talk of this very choice still on file is taken up: its ideas
+  // and the buyer's word are not asked for again
+  const { id, work } = ideaTalkOf(talks, task);
+  const first = work?.ideas ?? await more('');
   if (!first.length) return '';
   // choosing is its own action, under the reading's step
   const pick = (ideas) => choice(() => door('social-buyer',
@@ -172,7 +196,9 @@ export const ideaChooser = (ask, { config } = {}) => async (
     async () => (await ask({ task: words, system: '', files: [],
       model: loopModels(config ?? loopConfig()).draft, step: 'review' }))
       .text);
-  const got = await ideaTalk({ talks, save, say, ideas: first, pick, more });
+  const got = await ideaTalk({ talks, save, say, id, pick, more,
+    work: work ?? { key: keyOf(task), first, ideas: first } });
+  await closed(talks, id, save);
   // after a ruling with no pick the first goes on, marked by the reading
   // of the piece written from it
   const n = pickOf(got.a, got.ideas.length);

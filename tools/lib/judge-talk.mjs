@@ -5,9 +5,9 @@
 // three rounds the manager above both rules, by its own seat and pack,
 // whether the work goes on, and both sides confirm having the ruling.
 import fs from 'node:fs';
-import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
 import { settle } from './talks.mjs';
+
+export { talksAt } from './talks.mjs';
 
 export const RULE_FORM = 'Rule on this talk: the two seats did not agree '
   + 'after three rounds. Answer one JSON object: {"proceed":true|false,'
@@ -106,14 +106,4 @@ export async function judgeTalk(talks, { base, look, remake, up, ...spec }) {
     if (!(e instanceof Waits)) throw e;
   }
   return talks.find((t) => t.id === id);
-}
-
-/** The talks filed at `file` (a list), and how they are saved. */
-export function talksAt(file) {
-  const talks = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
-  return { talks, save: () => {
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    writeAtomic(file, `${JSON.stringify(talks, null, 1)}\n`);
-  } };
 }

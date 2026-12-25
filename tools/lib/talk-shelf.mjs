@@ -4,17 +4,14 @@
 // have the ruling.
 import fs from 'node:fs';
 import path from 'node:path';
+import { keepJson, readKept } from './talks.mjs';
 
 export function talkShelf(dir) {
   const file = (id) => path.join(dir,
     `talk-${id.replace(/[^a-z0-9.-]+/gi, '_')}.json`);
   return {
-    get: (id) => fs.existsSync(file(id))
-      ? JSON.parse(fs.readFileSync(file(id), 'utf8')) : undefined,
-    put: (t) => {
-      fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(file(t.id), `${JSON.stringify(t, null, 1)}\n`);
-    },
+    get: (id) => readKept(file(id), undefined),
+    put: (t) => keepJson(file(t.id), t),
   };
 }
 
