@@ -25,13 +25,15 @@ const triggered = ids.filter((id) => MARKETING_TRIGGERED.includes(
   rowOf(id)!.cadence as never));
 const selfStarting = ids.filter((id) => MARKETING_SELF_STARTING.includes(
   rowOf(id)!.cadence as never));
-/** A triggered document in scope whose needs are all self-starting. */
+/** A triggered document in scope, of one service, that needs others. */
 const target = triggered.find((id) => inProduct(id)
   && FULL.includes(marketingServiceOf(id) as never)
-  && marketingServiceOf(id) !== "always" && rowOf(id)!.needs.length > 0)!;
+  && marketingServiceOf(id) !== "always"
+  && rowOf(id)!.needs.length > 0)!;
 const everything = (): MarketingHaveDoc[] => ids.filter((id) =>
   selfStarting.includes(id)
-    || rowOf(target)!.needs.some((n) => n.artifact === id)).flatMap((id) => [PERIOD, "2026-11-01-31d"].map(
+    || rowOf(target)!.needs.some((n) => n.artifact === id))
+  .flatMap((id) => [PERIOD, "2026-11-01-31d"].map(
   (period) => docOf(id, { status: "released", version: 9,
     clientApproved: true, period, key: "2026-W51" })));
 const trig = (key: string, over: object = {}) => ({ artifact: target, key,
