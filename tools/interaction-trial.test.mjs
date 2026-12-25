@@ -85,7 +85,7 @@ test('planted: a ruling waits for a new page, told in its own words',
     assert.match((await check()).join(), /until a new page.*the ruling/);
     assert.match((await check()).join(), /the ruling/);
     assert.ok(!talksOf(dir)[0].acted, 'the same page is not acted');
-    fs.appendFileSync(file, '<!-- made again -->');
+    fs.appendFileSync(file, '<p>made again</p>');
     score = 95;
     assert.deepEqual(await check(), []);
     assert.ok(talksOf(dir)[0].acted);
@@ -104,13 +104,52 @@ test('planted: a new page the director still faults is not acted',
     };
     const trial = trialOf({ jobNumber: 'INT-t', order: {} }, deps, PLAN);
     for (let n = 0; n < 3; n += 1) await trial(file);
-    fs.appendFileSync(file, '<!-- made again -->');
+    fs.appendFileSync(file, '<p>made again</p>');
     assert.match((await trial(file)).join(), /ruling stops/);
     assert.ok(!talksOf(dir)[0].acted, 'the director did not accept it');
     const bought = looks;
-    fs.appendFileSync(file, '<!-- and again -->');
+    fs.appendFileSync(file, '<p>and again</p>');
     assert.match((await trial(file)).join(), /ruling stops/);
     assert.equal(looks, bought, 'nothing more is bought after a no');
+  });
+
+test('planted: a page that differs only in comments is no new page',
+  async (t) => {
+    const { dir, file } = built(t);
+    const deps = seats(false, []);
+    const { ask } = deps;
+    let looks = 0;
+    deps.ask = async (c) => {
+      if (!c.files) return ask(c);
+      looks += 1;
+      return { costUsd: 0, text: JSON.stringify(low) };
+    };
+    const trial = trialOf({ jobNumber: 'INT-t', order: {} }, deps, PLAN);
+    for (let n = 0; n < 3; n += 1) await trial(file);
+    const bought = looks;
+    fs.appendFileSync(file, '<!-- made again -->\n/* and\n again */\n'
+      + '  // once more\n\n');
+    assert.match((await trial(file)).join(), /until a new page/);
+    assert.equal(looks, bought, 'no look is bought for a comment');
+    assert.ok(!talksOf(dir)[0].acted);
+  });
+
+test('planted: the director says no on a later page: one held row',
+  async (t) => {
+    const { dir, file } = built(t);
+    const order = {};
+    const deps = seats(false, []);
+    const { ask } = deps;
+    deps.ask = async (c) => (c.files
+      ? { costUsd: 0, text: JSON.stringify(low) } : ask(c));
+    const trial = trialOf({ jobNumber: 'INT-t', order }, deps, PLAN);
+    for (let n = 0; n < 3; n += 1) await trial(file);
+    fs.appendFileSync(file, '<p>made again</p>');
+    await trial(file);
+    await trial(file);
+    assert.ok(!talksOf(dir)[0].acted);
+    assert.deepEqual(order.approvals.map((a) => [a.kind, a.to]),
+      [['held', 'account-manager']]);
   });
 
 test('planted: no further page due: the held row is filed, not acted',

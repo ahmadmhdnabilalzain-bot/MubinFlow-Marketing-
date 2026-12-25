@@ -77,10 +77,11 @@ test('a judged piece acts on the ruling on record before a new talk',
       up, ...over });
     await judged();
     const [t] = talks;
-    delete t.acted;
+    delete t.stopped;
     await judged({ reopen: true });
     assert.equal(talks.length, 1);
-    assert.ok(talks[0].acted);
+    assert.ok(talks[0].stopped);
+    assert.equal(talks[0].acted, undefined);
   });
 
 test('a call that only opens a talk never marks its ruling as acted',

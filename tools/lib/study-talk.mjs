@@ -8,10 +8,12 @@ import { onNewWork } from './talk-ruling.mjs';
 import { settle } from './talks.mjs';
 import { askerCheck, bossTalk, fileTalks, nextTalkId, verdictOf }
   from './talk-seat.mjs';
+import { holds } from './talk-say.mjs';
 
 const VERDICT = 'Last, on a line of its own, say whether the reel sheets '
   + 'are enough to report from, or what the video reader must look at '
-  + 'again and why: SHEETS: {"settled":true|false,"words":"one line"}';
+  + 'again and why: SHEETS: {"settled":true|false,"words":"…"} '
+  + holds('approval', 'change');
 
 /** The report call and the verdict that closes it. */
 async function write(claude, task, stills) {

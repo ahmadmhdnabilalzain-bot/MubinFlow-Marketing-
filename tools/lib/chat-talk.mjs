@@ -66,7 +66,7 @@ export async function replyTalk(o) {
       if (text !== was && !await askerCheck(t, (task) => o.say(reviewer,
         cfg.models.review, TALK_FORM.confirm, task),
       { ruling: order, reply: text }, save)) text = was;
-    }),
+    }, { free: true }),
     have: (who, t) => say(who, TALK_FORM.have,
       `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`),
     save,
