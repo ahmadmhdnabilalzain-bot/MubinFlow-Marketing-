@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { judgementProblems, reviewFile } from '../media-review.mjs';
 import { mediaTalk, returnedBy } from '../lib/media-talk.mjs';
+import { modelOfAgent } from '../lib/agent-model.mjs';
 import { ends, temp, upWords } from './version-kit.mjs';
 
 async function run(verdicts) {
@@ -17,7 +18,7 @@ async function run(verdicts) {
     const { talk, line } = await mediaTalk({ a, text,
       returned: returnedBy(text), say: async (who, c) => upWords(c.task) });
     const file = reviewFile({ text, inputTokens: 1, outputTokens: 1,
-      thoughtTokens: 0 }, 'claude-opus-5-6', '0.0000') + line;
+      thoughtTokens: 0 }, modelOfAgent('creative-director'), '0.0000') + line;
     got = { talk, gate: judgementProblems({ artifact: 'pictures',
       judgement: true, reviewFile: 'r' }, () => file) };
   }

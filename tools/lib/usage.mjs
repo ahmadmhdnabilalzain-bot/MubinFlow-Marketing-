@@ -54,6 +54,7 @@ import {
 import { answerFaults } from './door-lines.mjs';
 import { PROMPT_MAX, READER_SYSTEMS, readerList }
   from './reader-prompts.mjs';
+import { modelOfAgent } from './agent-model.mjs';
 import {
   capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
   readAnswer, readRequest, usd,
@@ -448,7 +449,7 @@ async function withGapsFilled(k, c) {
 
 /** A side of the guide talk, asked under its own role. */
 const talkSeat = (role, step, task) => withUsage({ role,
-  step: `guide-talk-${step}` }, () => seatAsk({ model: "claude-sonnet-5-6",
+  step: `guide-talk-${step}` }, () => seatAsk({ model: modelOfAgent(role),
   system: "", task }));
 
 /** The research and check seats: metered like any call. */

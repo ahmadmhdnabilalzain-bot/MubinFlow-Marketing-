@@ -2,11 +2,13 @@
 import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
+import { modelOfAgent } from '../lib/agent-model.mjs';
 
 const BAD = 'marked live';
 const SECTIONS = [{ id: 's/rules', sha: 'x', listed: ['a.md'],
   files: [{ path: 'a.md', sha: 'y', lines: 1, text: 'Rule A.' }] }];
-const opus = (j) => ({ text: JSON.stringify(j), model: 'claude-opus-5-6' });
+const opus = (j) => ({ text: JSON.stringify(j),
+  model: modelOfAgent('quality-reviewer') });
 const fault = { file: 'a.md', line: 1, words: BAD, why: 'a mark',
   fix: 'drop it' };
 

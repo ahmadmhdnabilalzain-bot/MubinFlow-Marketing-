@@ -40,7 +40,7 @@ const lines = (f) => fs.readFileSync(path.join(out, f), 'utf8').split('\n')
 const turns = (t) => t?.turns ?? [];
 const short = (m) => (m ?? '').replace('claude-', '')
   .replace(/-(\d)-(\d)$/, ' $1.$2');
-const CODES = { compositor: 'cmp', copywriter: 'cw' };
+const CODES = { copywriter: 'cw' };
 const code = (by) => CODES[by] ?? by.split('-').map((w) => w[0]).join('');
 const tier = (by) => (MODELS[by]?.includes('opus') ? 'O'
   : MODELS[by] ? 'S' : 'x');

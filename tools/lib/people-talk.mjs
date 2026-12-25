@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
+import { modelOfAgent } from './agent-model.mjs';
 import { doorSeats, laterAnswer, settleSoFar, talkFor, talksAt, talksUnder,
   versionTag } from './talk-seats.mjs';
 import { settle, talkProblems } from './talks.mjs';
@@ -57,7 +58,7 @@ export function peopleTalks({ job, dir, ask }) {
       const note = `The refused take is left out: ${by} serves in its place.`;
       await settle(store.talks, { ...spec(id, had.question),
         read: async (t) => jsonOf((await door({ model:
-          'claude-sonnet-5-6', task: `You refused a take: ${t.question}\n${
+          modelOfAgent(JUDGE), task: `You refused a take: ${t.question}\n${
             note}\nAnswer one JSON object: {"settled":true|false,"words":`
           + '"one line"}.' })).text, 'the judge\'s word'),
         again: async () => note });

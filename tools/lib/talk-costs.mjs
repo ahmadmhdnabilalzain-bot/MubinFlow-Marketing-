@@ -4,7 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const MODELS = ['claude-opus-5-6', 'claude-sonnet-5-6'];
+const RUNTIME = new URL('../../org/runtime.json', import.meta.url);
+/** The models the agents run on: the ones whose calls are priced. */
+const MODELS = [...new Set(Object.values(
+  JSON.parse(fs.readFileSync(RUNTIME, 'utf8')).models))];
 
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);

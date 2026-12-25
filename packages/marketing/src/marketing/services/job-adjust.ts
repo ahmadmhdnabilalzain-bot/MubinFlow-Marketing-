@@ -115,7 +115,8 @@ async function makeStarted(env: MarketingJobEnv, k: K,
   const had = await env.store.get(k.client, "step-record",
     marketingStepRecordKey({ jobNumber: k.job, ...mk }));
   if (had.ok) return marketingOk();
-  const r = await marketingStartJobStep(env, mk, by, "claude-sonnet-5-6", 1);
+  const r = await marketingStartJobStep(env, mk, by,
+    marketingModelOf(MARKETING_BUILD_MAKER), 1);
   return r.ok ? marketingOk() : r;
 }
 

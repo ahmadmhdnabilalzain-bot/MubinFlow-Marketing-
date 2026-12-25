@@ -8,6 +8,7 @@ import { buildMatchStep } from '../lib/build-match-step.mjs';
 import { fileSha } from '../lib/build-folder.mjs';
 import { buildMatchProblems } from '../lib/build-match.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
+import { modelOfAgent } from '../lib/agent-model.mjs';
 
 const put = (file, text) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -27,7 +28,8 @@ function world() {
   return { dir, file };
 }
 
-const seat = (verdict) => async (q) => ({ model: 'claude-opus-5-6',
+const seat = (verdict) => async (q) => ({
+  model: modelOfAgent('creative-director'),
   costUsd: 0, text: q.step === 'talk' ? 'Understood: the page stays held.'
     : JSON.stringify({ verdict, note: 'the headline differs' }) });
 

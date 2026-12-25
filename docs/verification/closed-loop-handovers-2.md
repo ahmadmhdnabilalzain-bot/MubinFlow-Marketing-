@@ -5,36 +5,35 @@ The key is at the top of `closed-loop-handovers.md`.
 ```text
 generation-plan <- generation-specialist
   hand-over: film-editor~ (rough-cut), graphic-designer~ (design-deliverable)
-  NO ROW: compositor, sound-designer, colourist, web-developer
+  NO ROW: film-editor, web-developer
 rough-cut <- film-editor
-  hand-over: colourist (grade-pass), sound-designer (sound-pass),
-    compositor (composite-pass)
+  hand-over: film-editor (grade-pass, sound-pass, composite-pass)
   NO ROW: quality-reviewer
-grade-pass <- colourist
+grade-pass <- film-editor
   hand-over: film-editor (video-deliverable)
   NO ROW: quality-reviewer
-sound-pass <- sound-designer
+sound-pass <- film-editor
   hand-over: film-editor (video-deliverable)
   NO ROW: quality-reviewer
-composite-pass <- compositor
+composite-pass <- film-editor
   hand-over: film-editor~ (video-deliverable)
   NO ROW: quality-reviewer
 video-deliverable <- film-editor
   review-point/return: social-media-manager
-  NO ROW: ppc-specialist, crm-email-specialist, web-developer
+  NO ROW: ppc-specialist, cro-specialist, web-developer
 content-calendar <- social-media-manager
   hand-over: account-manager* (agency-recommendation)
   NO ROW: copywriter, graphic-designer, project-manager
-trend-watch <- trend-analyst
+trend-watch <- social-media-manager
   NO ROW: social-media-manager, creative-director, copywriter
 video-brief <- social-media-manager
   hand-over: film-producer~ (production-plan)
   NO ROW: graphic-designer, copywriter, film-editor
-community-rules <- community-manager
+community-rules <- social-media-manager
   review-point/return: account-manager
 publishing-log <- social-media-manager
   NO ROW: marketing-analyst
-engagement-log <- community-manager
+engagement-log <- social-media-manager
   hand-over: social-media-manager~ (social-report)
   review-point/return: account-manager
   NO ROW: marketing-analyst
@@ -52,8 +51,8 @@ campaign-build <- ppc-specialist
 cro-audit <- cro-specialist
   NO ROW: web-developer, graphic-designer, copywriter
 experiment-plan <- cro-specialist
-  NO ROW: web-developer, ppc-specialist, crm-email-specialist,
-    marketing-analyst, copywriter, graphic-designer
+  NO ROW: web-developer, ppc-specialist, cro-specialist, marketing-analyst,
+    copywriter, graphic-designer
 landing-page-spec <- cro-specialist
   hand-over: web-developer (landing-page-build +1)
   NO ROW: copywriter, graphic-designer, operations-manager
@@ -114,12 +113,12 @@ website-build <- web-developer
 website-launch <- project-manager
   NO ROW: account-manager, web-developer, seo-specialist, marketing-analyst,
     performance-lead
-lifecycle-map <- crm-email-specialist
+lifecycle-map <- cro-specialist
   NO ROW: copywriter, graphic-designer, marketing-analyst
 optimisation-plan <- performance-lead
   hand-over: cro-specialist (experiment-plan +1)
-  NO ROW: seo-specialist, ppc-specialist, crm-email-specialist,
-    account-manager, project-manager, web-developer
+  NO ROW: seo-specialist, ppc-specialist, cro-specialist, account-manager,
+    project-manager, web-developer
 learning-log <- marketing-analyst
   NO ROW: marketing-strategist, creative-director, copywriter,
     graphic-designer, social-media-manager, ppc-specialist, account-manager
@@ -141,7 +140,7 @@ paid-report <- ppc-specialist
   hand-over: marketing-analyst~ (learning-log +2),
     performance-lead~ (optimisation-plan)
   NO ROW: account-manager
-lifecycle-report <- crm-email-specialist
+lifecycle-report <- cro-specialist
   hand-over: marketing-analyst~ (learning-log +2),
     performance-lead~ (optimisation-plan)
 client-report <- marketing-analyst
@@ -157,11 +156,11 @@ escalation <- account-manager
 ops-review <- operations-manager [not in the app]
   NO ROW: managing-director, project-manager
 usage-report <- operations-manager
-  hand-over: project-manager (website-launch +1),
-    seo-specialist* (seo-change-set), ppc-specialist* (campaign-build),
-    web-developer* (landing-page-build), business-kit-designer* (business-kit)
+  hand-over: project-manager (website-launch +1), seo-specialist*
+    (seo-change-set), ppc-specialist* (campaign-build), web-developer*
+    (landing-page-build), logo-designer* (business-kit)
   review-point/return: managing-director
-  NO ROW: costing-analyst, account-manager
+  NO ROW: project-manager, account-manager
 sop <- operations-manager
   NO ROW: all
 agency-scorecard <- managing-director [not in the app]
@@ -170,7 +169,7 @@ agency-scorecard <- managing-director [not in the app]
 service-plan <- project-manager
   hand-over: account-manager~ (request-routing)
   review-point/return: operations-manager
-  NO ROW: costing-analyst, logo-designer
+  NO ROW: project-manager, logo-designer
 service-update <- project-manager
   review-point/return: account-manager
 logo-brief <- logo-designer
@@ -178,11 +177,10 @@ logo-brief <- logo-designer
   review-point/return: arabic-editor
   NO ROW: graphic-designer
 logo-routes <- logo-designer
-  hand-over: creative-director~ (brand-guidelines +1),
-    graphic-designer~ (design-deliverable),
-    business-kit-designer (business-kit),
+  hand-over: creative-director~ (brand-guidelines +1), graphic-designer~
+    (design-deliverable), logo-designer (business-kit),
     generation-specialist*~ (website-concept-pictures)
-business-kit <- business-kit-designer
+business-kit <- logo-designer
   NO ROW: account-manager, graphic-designer
 meeting-notes <- project-manager
   NO ROW: all

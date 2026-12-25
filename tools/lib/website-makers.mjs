@@ -40,6 +40,7 @@ import { loadPicker } from './pick-catalogues.mjs';
 import { JUDGE } from './judge-seat.mjs';
 import { askRich } from './rich-ask.mjs';
 import { fileTalks } from './talk-seat.mjs';
+import { modelOfAgent } from './agent-model.mjs';
 import { motionMaker } from './website-motion-maker.mjs';
 
 export { canRender } from './website-motion-maker.mjs';
@@ -199,7 +200,7 @@ function pictureMaker(step, deps) {
       say: (role, how, task) => withUsage({ job: ctx.jobNumber, role,
         step: `${step}-talk-${how}`, service: 'website',
         root: deps.jobsRoot, spend: ctx.order.spend }, async () => (await ask(
-        { step: 'review', model: 'claude-sonnet-5-6', system: '', task,
+        { step: 'review', model: modelOfAgent(role), system: '', task,
           files: [] })).text) }) : {};
     if (chosen.refusal) return { ok: false, code: 'failed',
       message: chosen.refusal };

@@ -84,8 +84,8 @@ test('the sheet seat on the real door is not refused', async () => {
   try {
     const r = await withUsage({ job: 'INT-sheet', root: temp(),
       step: 'fact-sheet', role: 'account-manager',
-      service: 'social-content' }, () => sheetAsk({ system: 's',
-      task: 't' }));
+      service: 'social-content' }, () => sheetAsk({ role: 'account-manager',
+      system: 's', task: 't' }));
     assert.equal(r.text, 'ok');
   } finally { useSpawn(null); }
 });

@@ -7,7 +7,8 @@ import path from 'node:path';
 
 // The scan is by structure: a file that imports a door to a model, takes
 // one by injection, or makes a task for an agent is a site.
-const DOORS = '(?:claude-[\\w-]+|model-ask|model-door|study-claude|judge-seat'
+// claude-pair holds only the two model names: it is no door.
+const DOORS = '(?:claude-(?!pair\\b)[\\w-]+|model-ask|model-door|study-claude|judge-seat'
   + '|film-bar-door|gemini-door|gemini-role|motion-gemini|gen-loop'
   + '|gen-loop-ports|gen-loop-session|gen-loop-chat)';
 export const MARKERS = [
