@@ -31,7 +31,7 @@ import { startSearchFromChat }
   from "../../apps/web/src/server/search-start";
 import { stripePay } from "../../packages/pay-stripe/src";
 import { LANGS, signedPaid, Trail, type Lang } from "./kit";
-import { payAndStart, signUp, world } from "./world";
+import { fillSearchForm, payAndStart, signUp, world } from "./world";
 import { sendMail } from "./mail";
 
 const approvals = JSON.parse(readFileSync(new URL(
@@ -123,6 +123,7 @@ describe.each(LANGS)("seo-geo journey (%s)", (lang: Lang) => {
       maxPages: 4, gapMs: 0, allowLocal: true }) };
     w.h.useStartOrder(orderStarter(w.h, await machinesOf(w.h, wiring,
       "journey")));
+    await fillSearchForm(w, client, order.id, site.url);
     const unit = await payAndStart(w, t, up as Required<typeof up>);
     if (unit.includes("no order machine")) {
       t.stop("making", "SEO-07", `the paid unit ended with no machine: ${

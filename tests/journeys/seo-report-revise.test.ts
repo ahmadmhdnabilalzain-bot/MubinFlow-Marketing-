@@ -33,7 +33,7 @@ import { startSearchFromChat }
 import { Trail } from "./kit";
 import { signedPaid } from "./kit";
 import {
-  confirmBrief, payAndStart, SECRET, signUp, world, type World,
+  confirmBrief, fillSearchForm, payAndStart, SECRET, signUp, world, type World,
 } from "./world";
 
 const RULES = { seat: "performance-lead", escalateTo: "creative-director" };
@@ -157,6 +157,7 @@ describe("seo-geo: report, revision, next month", () => {
     const { up, records } = await fileOrder(w, t, site.url, 1);
     const { client } = up;
     const id = up.order.id;
+    await fillSearchForm(w, client, id, site.url);
     await payAndStart(w, t, up);
     const get = () => records.get<SearchOrder>("search-order",
       `${client}/${id}`);

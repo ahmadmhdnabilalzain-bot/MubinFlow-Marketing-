@@ -9,6 +9,8 @@ import type { Lang } from "./kit";
 import type { World } from "./world";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
+import { allOf }
+  from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
@@ -58,7 +60,7 @@ export async function briefChat(w: World, client: string, order: string,
     from: "client-upload" })) };
   const turns = [{ say: "What do you do, and who is it for?" },
     { say: "Pages, the goal and the language?", sector: SECTOR,
-      floor: floor(lang), brief: BRIEF },
+      floor: allOf("website", floor(lang)), brief: BRIEF },
     { say: `We deliver: ${LIST.join(", ")}. Shall I send?`, ready: true,
       brief: BRIEF, brandSource: brand, ...GUARD, sector: SECTOR }];
   let n = 0;

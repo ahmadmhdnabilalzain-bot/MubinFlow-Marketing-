@@ -20,7 +20,7 @@ import { chatAct, noChatReviewer }
 import { startSearchFromChat }
   from "../../apps/web/src/server/search-start";
 import { Trail } from "./kit";
-import { payAndStart, signUp, world } from "./world";
+import { fillSearchForm, payAndStart, signUp, world } from "./world";
 
 const live = process.env["MF_LIVE_SEARCH"] === "1";
 const say = (s: string) => console.log(`[live] ${s}`);
@@ -61,6 +61,7 @@ describe.skipIf(!live)("search order, live (skipped unless "
       rules: searchRules(), maxPages: 6, gapMs: 1000 }) };
     w.h.useStartOrder(orderStarter(w.h, await machinesOf(w.h, wiring,
       "live")));
+    await fillSearchForm(w, up.client, up.order!.id, site);
     const unit = await payAndStart(w, t, up as Required<typeof up>);
     say(`signed payment verified; start unit: ${unit.slice(0, 200)}`);
     const rec = await records.get<{ done: string[]; paid: boolean;

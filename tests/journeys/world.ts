@@ -16,9 +16,12 @@ import {
   ENV, FULL, freshDb, hand, host,
 } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
+import { giveList } from "../../packages/signup/tests/list-kit";
+import { marketingChatKey } from "../../packages/contract/src";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
+import { writeSearchForm } from "../../packages/host-prod/src/search-form";
 import { keepLogoZip } from "../../packages/host-prod/src/logo-zip";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
@@ -180,6 +183,36 @@ export async function confirmBrief(w: World, client: string, job: string) {
     body: f["body"] } as never);
 }
 
+/** The search client's own form: the till asks for it (5dp). */
+export async function fillSearchForm(w: World, client: string,
+  order: string, site: string) {
+  const r = await writeSearchForm(pgRecords(w.db, w.h.time.iso), client,
+    order, { site, sector: "food", areas: ["dubai"], goals: ["calls"],
+      languages: ["en", "ar"] });
+  if (!r.ok) throw new Error(`search form refused: ${JSON.stringify(r)}`);
+}
+
+/** Whether the order's chat has had the client's yes. */
+async function listInHand(w: World, client: string, id: string) {
+  const o = (await w.s.book.order(client, id))!;
+  const got = await w.h.ports.store.get(client, "intake-chat",
+    marketingChatKey(client, o.service as "website"));
+  return got.ok && got.record.order === id && !!got.record.confirmedAt;
+}
+
+/** The stand-in client's answers to every line its order asks for, where
+ * the journey has held no chat of its own for it (LEDGER 5dp). */
+export async function answerList(w: World, client: string, id: string) {
+  const o = (await w.s.book.order(client, id))!;
+  const store = w.h.ports.store;
+  for (const service of o.service ? [o.service] : o.orderedServices ?? []) {
+    const had = await store.get(client, "intake-chat",
+      marketingChatKey(client, service as "website"));
+    if (had.ok && had.record.order === id) continue;
+    await giveList(store, client, id, service);
+  }
+}
+
 /** The walk every service shares after sign-up: the brief read back and
  * confirmed, payment only by a SIGNED event (a forged one is refused),
  * the unit the verified event puts, and what the production door did
@@ -188,12 +221,17 @@ export async function payAndStart(w: World, t: {
   did(step: string): void }, up: { client: string; order: { id: string };
   job: string; atTill?: () => Promise<void> }, secret = SECRET) {
   const { client, order, job } = up;
-  const early = await w.s.flow.pay(client, order.id,
-    { success: "/ok", cancel: "/no" });
-  if (early.ok) throw new Error("payment was asked before the brief");
+  // while the service's list is not all in hand, no payment is taken
+  // (5dp); a journey that has held its chat has nothing left to refuse
+  if (!await listInHand(w, client, order.id)) {
+    const early = await w.s.flow.pay(client, order.id,
+      { success: "/ok", cancel: "/no" });
+    if (early.ok) throw new Error("payment was asked before the list");
+  }
   await confirmBrief(w, client, job);
   t.did("readback-confirm");
   await up.atTill?.();
+  await answerList(w, client, order.id);
   const asked = await w.s.flow.pay(client, order.id,
     { success: "/ok", cancel: "/no" });
   if (!asked.ok) throw new Error(asked.message);
