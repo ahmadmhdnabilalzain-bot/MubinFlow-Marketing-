@@ -32681,7 +32681,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-a.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** One talk for each order that uses the version, so one ",

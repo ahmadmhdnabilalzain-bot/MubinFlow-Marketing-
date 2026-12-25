@@ -121,11 +121,12 @@ function handedOver(folder, rec, say) {
 
 /** The stop the real run meets today: the writer's own loop, on the
  * committed config, with a fake seat (no model call). */
-async function realWriter(records, say) {
+async function realWriter(records, say, dir) {
   const facts = await records.get('social-facts', `${C}/${O}`);
   const ask = async (c) => ({ text: '[]', model: c.model });
   try {
-    await loopWriter(ask)(facts.brief, ['2026-12-28'], 'instagram', '',
+    const write = loopWriter(ask, { folder: { dir } });
+    await write(facts.brief, ['2026-12-28'], 'instagram', '',
       [], ['a post (kind post)']);
     say('real writer: the review is not held');
   } catch (e) {
@@ -146,7 +147,7 @@ export async function rehearse(say) {
   const rec = await drive(run, say);
   await report(run, rec, fakes, say);
   handedOver(folder, rec, say);
-  await realWriter(run.records, say);
+  await realWriter(run.records, say, folder);
   const good = Boolean(rec.delivered) && rec.pieces.length === OWN.count
     && rec.pieces.every((p) => p.status === 'approved');
   say(good ? 'RESULT: every piece approved and handed over.'

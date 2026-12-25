@@ -124,7 +124,7 @@ test('the Arabic rule is in the role notes and the playbook', () => {
 const point = (o) => ({ id: 'P1', kind: 'blocking', status: 'open',
   raisedBy: 'arabic-editor', round: 1, ...o });
 const rec = (points, v = 3) => ({ artifact: 'website-copy',
-  role: 'copywriter', orderFileVersion: v, points });
+  role: 'copywriter', orderFileVersion: v, points, talks: [] });
 
 test('the record defines the point and the loop', () => {
   for (const f of ['id', 'text', 'rule', 'kind', 'section', 'raisedBy',
@@ -204,7 +204,7 @@ test('the creative director signs every picture step, the client none', () => {
 });
 
 const DONE = { role: 'creative-director', kind: 'sign-off',
-  orderFileVersion: 2, points: [] };
+  orderFileVersion: 2, points: [], talks: [] };
 const concepts = (n) => Array.from({ length: n }, (_x, i) => ({
   id: `c${i}`, centralIdea: `idea ${i}`, headline: `headline ${i}`,
   layout: [`a${i}`, `b${i}`, `c${i}`], palette: [`AA00${i}0`, `BB00${i}0`] }));
