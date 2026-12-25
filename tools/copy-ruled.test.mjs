@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { reviewPages } from './lib/copy-review.mjs';
+import { had, ruled as ruling } from './lib/had-testkit.mjs';
 
 const page = (name, english) => ({ name, en: { english, heading: 'H' } });
 
@@ -23,9 +24,9 @@ function world(faults) {
       .join('\n'),
     rule: async () => {
       ruled.push(1);
-      return 'Keep it plain.';
+      return ruling('Keep it plain.');
     },
-    have: async () => 'I have the ruling.' };
+    have: async () => had('I have the ruling.') };
   return { io, sent, ruled };
 }
 

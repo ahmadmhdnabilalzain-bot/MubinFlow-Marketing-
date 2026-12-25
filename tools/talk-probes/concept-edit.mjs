@@ -9,6 +9,7 @@ import path from 'node:path';
 import { runWire } from '../lib/concept-wire.mjs';
 import { EDIT_SYSTEM } from '../lib/edit-pass.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const five = (lead) => [1, 2, 3, 4, 5].map((n) => ({
   headline: `Bread number ${n} of the morning`, lead,
@@ -21,7 +22,7 @@ async function run(takes) {
   let readings = 0;
   let edits = 0;
   const ask = async ({ system, task, model }) => {
-    let text = 'I have it.';
+    let text = had('I have it.');
     if (system === EDIT_SYSTEM) {
       edits += 1;
       text = JSON.stringify({ concepts: five(`Fresh each day, ${edits}`)
@@ -31,7 +32,7 @@ async function run(takes) {
       text = JSON.stringify({ settled: takes(readings),
         words: takes(readings) ? 'taken' : 'give my lead back' });
     } else if (task.startsWith('Rule on this talk')) {
-      text = 'REJECT: the director\'s five stand.';
+      text = ruled('the director\'s five stand.', false);
     } else if (task.includes('THE COUNCIL')) {
       text = JSON.stringify({ concepts: five('Baked before the city') });
     }
@@ -43,7 +44,7 @@ async function run(takes) {
     facts: {} };
   try {
     return await runWire({ ask: counted(ask), jobsRoot: root }, ctx,
-      { directorLed: false, barRetries: 0 });
+      { directorLed: false, barRetries: 0 }, { talks: [] });
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 }
 

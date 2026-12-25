@@ -89,20 +89,23 @@ export async function shootJudged(ports) {
   const run = async (turn, make, judge = ports.judge) => {
     const t = await turnTake({ turn, make, judge, files: ports.files,
       keep: ports.keep });
-    await ports.heard?.({ verdict: t.verdict, bytes: t.bytes ?? turn });
+    // a ruling that the take does not stand orders the next one
+    const order = await ports.heard?.({ verdict: t.verdict,
+      bytes: t.bytes ?? turn });
     cost += t.paid;
-    return t;
+    return { ...t, order };
   };
   const done = (t, faceless) => ({ ...t, costUsd: cost, faceless });
   let t = await run('first', ports.first);
   for (let n = 1; n <= CHANGES && !t.verdict.believed; n += 1) {
     const was = t;
     t = await run(`change-${n}`, () => ports.change(was,
-      was.verdict.change));
+      was.order ?? was.verdict.change));
   }
   if (!t.verdict.believed) {
     const was = t;
-    t = await run('fresh', () => ports.fresh(was));
+    t = await run('fresh', () => (was.order
+      ? ports.change(was, was.order) : ports.fresh(was)));
   }
   if (t.verdict.believed) return done(t, false);
   const f = await run('faceless', ports.faceless,

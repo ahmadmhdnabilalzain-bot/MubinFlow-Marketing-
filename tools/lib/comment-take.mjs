@@ -7,7 +7,8 @@
 import { fileLessons, openLessons } from './app-lessons.mjs';
 import { keepReading, liveWishes, readBook } from './client-wishes.mjs';
 import { readComment } from './comment-reading.mjs';
-import { talkProblems } from './talks.mjs';
+import { ruleAndHave, seatSay } from './talk-say.mjs';
+import { settle, talkProblems, talkRules } from './talks.mjs';
 
 export const COMMENTS = 'client-comments';
 export const MOST_TRIES = 3;
@@ -28,16 +29,43 @@ export const unreadComments = async (records, client) =>
   (await records.list(COMMENTS, `${client}/`)).map((x) => x.value)
     .filter((c) => c.status === 'unread' && c.tries < MOST_TRIES);
 
-async function failed(records, was, e) {
+/** The tries are spent: a talk still open goes to the seat above both,
+ * which rules, and each side says it has the ruling (5df). */
+async function ruleOpenTalks(ask, talks, save) {
+  const rules = await talkRules();
+  const say = seatSay((q) => ask({ channel: 'comment-reading', ...q }),
+    'comment-reading');
+  const ruled = [];
+  for (const [i, t] of talks.entries()) {
+    if (t.state === 'confirmed') continue;
+    if (t.ruler === undefined) talks[i] = rules.marketingTalkRaise(t).talk;
+    await save();
+    const done = await settle(talks, { id: t.id, channel: t.channel,
+      opener: t.asker, answerer: t.to, save, ...ruleAndHave(say) });
+    ruled.push(...done.turns.filter((x) => x.kind === 'ruling')
+      .map((x) => x.text));
+  }
+  return ruled;
+}
+
+async function failed(records, was, e, ask) {
   // the talk and the reading of this run are on the filed row
   const row = await records.get(COMMENTS, keyOf(was.client, was.id)) ?? was;
   const tries = row.tries + 1;
   await records.put(COMMENTS, keyOf(row.client, row.id), { ...row, tries,
     error: String(e.message ?? e).slice(0, 300) });
   if (tries >= MOST_TRIES) {
+    const held = await records.get(COMMENTS, keyOf(row.client, row.id));
+    held.talks ??= [];
+    const keep = () => records.put(COMMENTS, keyOf(row.client, row.id), held);
+    // a ruling that cannot be had leaves the talk open for the senior
+    const rulings = await ruleOpenTalks(ask, held.talks, keep)
+      .catch((x) => { held.error += `; no ruling: ${x.message}`; return []; });
+    await keep();
     await records.put('senior-queue', `${row.client}/${row.id}/unread`, {
       client: row.client, kind: 'comment-unread', seat: 'account-manager',
-      status: 'open', reasons: ['a client comment could not be read'],
+      status: 'open', reasons: ['a client comment could not be read',
+        ...rulings],
       at: row.at });
   }
 }
@@ -62,7 +90,7 @@ export async function takeComment({ records, profile = records, ask, model,
       told, wishes: liveWishes(book), lessons, service: row.service, keep });
     const open = talkProblems(held.talks);
     if (open.length) throw new Error(open.join('; '));
-  } catch (e) { await failed(records, held, e); return null; }
+  } catch (e) { await failed(records, held, e, ask); return null; }
   const meta = { words: row.words, at: row.at, piece: row.piece,
     order: row.order, service: row.service, business: told?.business };
   const kept = await keepReading(profile, row.client, reading, meta);

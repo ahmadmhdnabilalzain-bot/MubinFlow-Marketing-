@@ -1,0 +1,16 @@
+Run: scripted seats (no model, no paid call), the real tools.
+What a ruling that does not stand changes (people, screen choice).
+ok 1 - does not stand: the next take carries the ruling
+ok 2 - a refusal after the ruled take is a talk of its own
+ok 3 - stands: the shot goes on as before
+ok 4 - a remade picture is an event; the judge speaks its verdict
+ok 5 - a yes with no words is asked of the judge, never written for it
+ok 6 - the look itself carries the judge's words
+ok 7 - the checker opens, the director answers, the checker confirms
+ok 8 - a right first reading opens no checker talk
+ok 9 - after three the manager rules to go on
+ok 10 - a ruling that the views do not stand is acted on, then judged
+ok 11 - still wrong after the ruled choice: no views go on
+ok 12 - a run that dies after the second choice does not pay it again
+# pass 12
+# fail 0

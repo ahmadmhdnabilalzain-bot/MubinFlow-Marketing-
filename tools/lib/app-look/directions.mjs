@@ -142,6 +142,7 @@ function mendOne(ctx, store, briefs, work, { id, points, spent }, look) {
   look: async () => (await look()).faults[id],
   remake: async (list) => {
     work[id] = await made(ctx, d, othersOf(briefs, id), list, work[id].html);
+    return { version: sha(work[id].html), file: `direction-${id}` };
   }, spent, up: lookSeats(ctx), save: store.save });
 }
 

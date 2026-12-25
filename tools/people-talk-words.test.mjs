@@ -40,7 +40,7 @@ test('a remade picture is an event; the judge speaks its verdict',
 
 test('a yes with no words is asked of the judge, never written for it',
   async () => {
-    const w = world('I accept the new take.');
+    const w = world('{"settled":true,"words":"I accept the new take."}');
     await heard(w, 'a', { believed: false, words: 'The eyes are dead.' });
     await heard(w, 'a', { believed: false, words: 'The eyes are dead.' });
     assert.equal(read(w.dir)[0].state, 'open', 'no new take, no move');

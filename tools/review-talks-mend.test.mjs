@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import { mendTalk } from './lib/talk-seats.mjs';
 
 const up = { rule: async () => 'It stays as it is.',
-  have: async () => 'I have it.' };
+  have: async () => ({ confirmed: true, words: 'I have it.' }),
+  reread: async () => ({ settled: true, words: 'Mended: I accept it.' }) };
 
 /** One run of the channel over faults that stand until `mends` mends. */
 async function run(talks, mends) {

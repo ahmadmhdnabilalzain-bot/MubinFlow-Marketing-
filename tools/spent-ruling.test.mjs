@@ -10,6 +10,7 @@ import 'tsx';
 import { upSeats } from './lib/judge-talk.mjs';
 import { options } from './lib/lettering-draw.mjs';
 import { letterName } from './lib/lettering-pick.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 import { peopleTalks } from './lib/people-talk.mjs';
 
 const put = (file, text) => {
@@ -25,12 +26,12 @@ const whole = (t, proceed) => {
   assert.equal(kinds.filter((k) => k === 'ruling').length, 1);
   assert.equal(kinds.filter((k) => k === 'confirm').length, 2);
   assert.match(t.turns.find((x) => x.kind === 'ruling').text,
-    proceed ? /^proceed:/ : /^stop:/);
+    /My ruling/);
+  assert.equal(t.stands, proceed);
 };
 const says = (proceed) => (q) => ({ model: 'm', costUsd: 0,
-  text: q.task.includes('"proceed"')
-    ? JSON.stringify({ proceed, words: 'My ruling.' })
-    : q.task.includes('the ruling') ? 'I have it.'
+  text: q.task.includes('"stands"') ? ruled('My ruling.', proceed)
+    : q.task.includes('the ruling') ? had('I have it.')
       : '{"verdict":"differs","note":"the headline differs"}' });
 
 const manager = (proceed) => upSeats(async (_, c) =>
@@ -62,8 +63,8 @@ test('lettering: tries spent, the manager decides the drawing', async () => {
 test('casting view: takes spent, the manager rules', async () => {
   const dir = tmp();
   const talk = peopleTalks({ job: 'J1', dir, ask: async (q) => ({
-    text: /Rule|rule/.test(q.task) && !q.task.includes('--- the ruling')
-      ? 'Stop this view.' : 'I have it.' }) });
+    text: q.task.includes('"stands"') ? ruled('Stop this view.', false)
+      : had('I have it.') }) });
   await talk.heard({ key: 'view a front', bytes: '1',
     verdict: { believed: false, change: 'hands' } });
   await talk.spent({ key: 'view a front' });

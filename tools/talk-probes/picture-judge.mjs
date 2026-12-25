@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const STEP = 'website-visuals';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -44,14 +45,14 @@ async function run(passes) {
   let pictures = 1;
   const ask = async ({ task, model }) => {
     const units = { tokensIn: 0, tokensOut: 0 };
-    let text = 'I have it.';
+    let text = had('I have it.');
     if (task.startsWith('Judge the ')) {
       readings += 1;
       const version = /^Version: (\w+)$/m.exec(task)[1];
       text = `VERDICT: ${passes(readings) ? 'approved' : 'changes-asked'}`
         + `\nVersion: ${version}\n- the light is flat`;
     } else if (task.startsWith('Rule on this talk')) {
-      text = 'REJECT: the step is made without it.';
+      text = ruled('the step is made without it.', false);
     }
     return { text, model, costUsd: 0, units };
   };

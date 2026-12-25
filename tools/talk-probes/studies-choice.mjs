@@ -7,13 +7,14 @@ import path from 'node:path';
 import { openingReceipt } from '../lib/opening-receipt.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp } from './version-kit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 async function run(t, verdicts) {
   const dir = temp(t, 'opening-');
   let readings = 0;
   const ask = async ({ task }) => {
     let text = task.includes('did not agree')
-      ? 'Build the first moment first.' : 'I have the ruling.';
+      ? ruled('Build the first moment first.') : had('I have the ruling.');
     if (task.includes('You are about to build')) {
       const settled = verdicts(readings += 1);
       if (settled === null) throw new Error('the seat is away');
