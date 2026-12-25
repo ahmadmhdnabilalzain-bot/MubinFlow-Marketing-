@@ -1041,7 +1041,7 @@ export const MARKETING_ARTIFACTS = [
       "seo-specialist",
       "performance-lead",
     ],
-    reviewers: ["seo-specialist", "cro-specialist"],
+    reviewers: ["seo-specialist"],
     signOff: "operations-manager",
     approval: null,
   },

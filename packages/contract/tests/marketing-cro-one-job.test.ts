@@ -39,7 +39,6 @@ const ONE_JOB = [
   "MARKETING_ARTIFACTS.landing-page-build.consumers",
   "MARKETING_ARTIFACTS.landing-page-build.reviewers",
   "MARKETING_ARTIFACTS.qa-report.consumers",
-  "MARKETING_ARTIFACTS.qa-report.reviewers",
   "MARKETING_ARTIFACTS.website-brief.consumers",
   "MARKETING_ARTIFACTS.website-build.consumers",
   "MARKETING_ARTIFACTS.website-build.reviewers",

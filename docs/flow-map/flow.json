@@ -3023,10 +3023,6 @@
       ],
       "agents": [
         {
-          "role": "cro-specialist",
-          "model": "claude-sonnet-5-6"
-        },
-        {
           "role": "operations-manager",
           "model": "claude-sonnet-5-6"
         },
@@ -3052,8 +3048,7 @@
           "producer": "web-developer",
           "signOff": "operations-manager",
           "reviewers": [
-            "seo-specialist",
-            "cro-specialist"
+            "seo-specialist"
           ],
           "needs": [
             "landing-page-build (draft)",
@@ -3106,7 +3101,6 @@
         "site-bar"
       ],
       "roles": [
-        "cro-specialist",
         "operations-manager",
         "project-manager",
         "seo-specialist",
@@ -5113,10 +5107,6 @@
         ],
         "agents": [
           {
-            "role": "cro-specialist",
-            "model": "claude-sonnet-5-6"
-          },
-          {
             "role": "operations-manager",
             "model": "claude-sonnet-5-6"
           },
@@ -5438,10 +5428,6 @@
           "website-launch"
         ],
         "agents": [
-          {
-            "role": "cro-specialist",
-            "model": "claude-sonnet-5-6"
-          },
           {
             "role": "operations-manager",
             "model": "claude-sonnet-5-6"
@@ -7067,14 +7053,12 @@
       "packs": [
         "cro-specialist",
         "compliance",
-        "design-foundations",
         "document-shapes",
         "ecommerce",
         "industry-playbooks",
         "judge-standards",
         "measurement",
         "platform-specs",
-        "studio-catalogue",
         "taste",
         "uae-market",
         "website-guide",
@@ -8472,7 +8456,7 @@
       "id": "web-developer",
       "path": "skills/web-developer",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 11,
         "frameworks": 54,

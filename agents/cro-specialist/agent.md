@@ -827,7 +827,7 @@ For every task:
 - You consume: `client-brief`, `project-plan`, `landing-page-build`,
   `qa-report`, `website-brief`, `website-copy`, `website-build`, `sop`,
   `meeting-notes`.
-- You review: `landing-page-build`, `qa-report`, `website-build`.
+- You review: `landing-page-build`, `website-build`.
 - You sign off: none.
 - You approve: none.
 
@@ -855,8 +855,6 @@ None.
 
 - `landing-page-build` (you review): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`
-- `qa-report` (you review): maker `web-developer`; signer `operations-manager`;
-  signer's manager `managing-director`
 - `website-build` (you review): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`
 

@@ -863,7 +863,7 @@ For every task:
   - released: yes, by the client's own release
 - `qa-report`: Pre-launch QA: tracking, links, speed, access
   - stage execution; cadence per-campaign
-  - reviewed by: `seo-specialist`, `cro-specialist`
+  - reviewed by: `seo-specialist`
   - signed off by: `operations-manager`
   - client approval: none
   - needs first: `landing-page-build` (draft); `measurement-plan` (signed-off)
