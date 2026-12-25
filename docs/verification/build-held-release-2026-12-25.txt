@@ -7,7 +7,7 @@ ok 3 - a changed build is judged anew
 ok 4 - released and still no yes: held, one row
 ok 5 - a confirmed ruling against the build keeps its row
 ok 6 - a run that died as it was asked goes on, on the yes
-# pass 6
+ok 7 - an order with no website build is not due
+# pass 7
 # fail 0
-Taking out either of the two step lines turns one test red.
-Build match, talks, rulings, unfinished, scans: 125 pass, 0 fail.
+Build match, talks, rulings, unfinished, scans: 126 pass, 0 fail.

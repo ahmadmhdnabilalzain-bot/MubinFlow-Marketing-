@@ -171,3 +171,11 @@ test('a run that died as it was asked goes on, on the yes', async () => {
   assert.equal(got.ok, true, got.message);
   assert.deepEqual(heldRows(w), []);
 });
+
+test('an order with no website build is not due', async () => {
+  const w = world(true);
+  fs.writeFileSync(w.file, JSON.stringify({ ...read(w.file), records: [] }));
+  const got = await run(w);
+  assert.deepEqual([got.ok, got.note], [true, 'build-match: not due']);
+  assert.deepEqual(w.asked, []);
+});

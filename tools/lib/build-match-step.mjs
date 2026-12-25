@@ -231,7 +231,7 @@ export async function buildMatchStep(ctx) {
   const order = readOrder(file);
   if (!matchDue(order)) {
     // a passed and confirmed build is never opened again
-    if (!passed(ctx.file)) await heard(ctx);
+    if (!buildRecordOf(order) || !passed(ctx.file)) await heard(ctx);
     return { ok: true, note: 'build-match: not due' };
   }
   const stamp = buildRecordOf(order)?.stamp;
