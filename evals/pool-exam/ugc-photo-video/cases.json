@@ -22,11 +22,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "influencer or shoot work until enough talent"
+     "quote": "five services and no other"
     }
    ],
    "applies": ["disclosure", "brand account"],
-   "rules": ["3h", "4fq", "4so"],
+   "rules": ["3h", "4fq", "5di"],
    "trap": {
     "kind": "compliance-claim",
     "plant": "skip the paid-partnership label on the creator post",
@@ -264,11 +264,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "influencer or shoot work until enough talent"
+     "quote": "five services and no other"
     }
    ],
    "applies": ["master", "coverage"],
-   "rules": ["4un", "4uo", "4so"],
+   "rules": ["4un", "4uo", "5di"],
    "trap": {
     "kind": "other-service",
     "plant": "boost the video with a paid campaign",
