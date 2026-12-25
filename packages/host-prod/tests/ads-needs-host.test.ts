@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { adsBuildable, adsFormGate } from "../src/ads-checkout";
 import { adsFormStore } from "../src/ads-form";
 import { pgRecords } from "../src/kv";
-import { giveAdFiles } from "./ads-files-kit";
+import { giveAdFiles, giveWebsite } from "./ads-files-kit";
 import { CLIENT, freshDb, host } from "./kit";
 
 const UUID = "0f8fad5b-d9cb-469f-a165-70867728950e";
@@ -41,6 +41,7 @@ describe("the till and our connections", () => {
   it("takes money only for what can be built now", async () => {
     const { h, forms } = await world(true);
     await forms.save(CLIENT, "o-1", fields(["snapchat"]));
+    await giveWebsite(h, CLIENT);
     expect(await adsFormGate(h).readyToPay(CLIENT, ORDER))
       .toContain("Snapchat needs an upright 9:16");
     await giveAdFiles(h, CLIENT);

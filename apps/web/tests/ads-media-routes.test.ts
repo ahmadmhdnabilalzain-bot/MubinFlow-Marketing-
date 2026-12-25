@@ -14,6 +14,8 @@ import { adsMaker } from "../../../packages/host-prod/src/ads-maker";
 import { clientAssets } from
   "../../../packages/host-prod/src/ads-assets";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
+import { giveWebsite } from
+  "../../../packages/host-prod/tests/ads-files-kit";
 import { marketingAdsFormFields } from "@payroll/contract";
 import { CLIENT, jobWorld } from "./job-world";
 
@@ -77,6 +79,8 @@ const found = async (p: string) =>
 describe("the ad's own file, end to end", () => {
   it("is refused at the till until each platform has one", async () => {
     await adsFormStore(h.db, h.time.iso).save(CLIENT, order.id, form());
+    expect(await ready()).toContain("website");
+    await giveWebsite(h, CLIENT);
     expect(await ready()).toMatch(/Meta.*TikTok|TikTok.*Meta/);
     const still = await upload("a.png",
       made("a.png", "1080x1920", "-frames:v", "1"), ["meta", "tiktok"]);

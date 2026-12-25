@@ -7,7 +7,7 @@
 // client is asked to fill it.
 import {
   adsBudgetRefusal, adsGoalRefusal, adsMediaRefusal, adsNeedsRefusal,
-  adsOffRefusal,
+  adsOffRefusal, adsSiteRefusal,
   type MarketingAdsForm,
 } from "@payroll/contract";
 import type { ProdHost } from "./build";
@@ -52,6 +52,8 @@ export function adsFormGate(h: ProdHost) {
         ?? adsNeedsRefusal(on, f.accounts)
         ?? adsBudgetRefusal(f.adBudget.monthlyAed, on)
         ?? adsOffRefusal(on, await adsBuildable(h))
+        ?? adsSiteRefusal(on, f.goal,
+          (await clientAssets(h).business(client)).site)
         ?? adsMediaRefusal(on, await clientAssets(h).files(client));
     },
     opened: async (client: string, o: Opened): Promise<void> => {
