@@ -83,6 +83,13 @@ const JOINED = new RegExp("(?:\\s*[,،+&]|\\s+and\\b|\\s+و)\\s*(?:and\\s+|و)?"
 // a stamp before other items: "Company stamp, ...", "ختم الشركة و..."
 const LEADS = new RegExp(`^\\s*${STAMP}\\s*`
   + "(?:[,،+&]\\s*(?:and\\s+|و)?|and\\s+|و)", "i");
+// "cards with stamp space": the cards stay, the words on the stamp leave
+const A = "(?:(?:a|the)\\s+)?", CO = "(?:company\\s+)?";
+const ROOM = new RegExp(`\\s+with\\s+${A}(?:(?:space|room|area|box)\\s+for`
+  + `\\s+${A}${CO}stamp|${CO}stamp(?:\\s+(?:space|area|box))?)\\b`, "gi");
+// "Logo, stamp, and letterhead" leaves no comma before the last "and"
+const paired = (l: string, was: string) => (l === was ? l
+  : l.replace(/^([^,،]*),(\s+(?:and|&)\s[^,،]*)$/, "$1$2"));
 // words that only describe the stamp go with it
 const DESCRIBES =
   /^(?:(?:round|rectangular|blue|black|in|with)\b|دائري|مستطيل)/i;
@@ -95,7 +102,8 @@ const unled = (l: string) => {
 /** The agent's lines without the stamp, for an order whose stamp waits:
  * nothing beside the waiting line may promise it. */
 export const marketingLogoUnstamped = (list: readonly string[]):
-string[] => list.map((l) => unled(l).replace(JOINED, ""))
+string[] => list.map((l) => paired(
+  unled(l.replace(ROOM, "")).replace(JOINED, ""), l))
   .filter((l) => l !== "" && !NAMED.test(l));
 
 export const marketingLogoStampWaits = (list: readonly string[]):

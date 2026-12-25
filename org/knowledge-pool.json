@@ -663,8 +663,8 @@
    "bytes": 14797184
   },
   "logo-and-identity/studies": {
-   "files": 2120,
-   "bytes": 10660995
+   "files": 2119,
+   "bytes": 10647612
   },
   "social-content/studies": {
    "files": 2371,
@@ -680,7 +680,7 @@
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5626007
+   "bytes": 5618758
   },
   "social-content/craft": {
    "files": 1499,
@@ -704,7 +704,7 @@
   },
   "logo-and-identity/order-steps": {
    "files": 29,
-   "bytes": 203729
+   "bytes": 203460
   },
   "social-content/order-steps": {
    "files": 46,
@@ -14233,9 +14233,9 @@
     "SKILL.md": [
      "Business kit",
      "As `logo-designer` you design each printed or d...",
-     "a6411289cfff19bc",
+     "434694dcabc7acf8",
      "order-steps",
-     13910
+     13641
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -14285,16 +14285,16 @@
      "tharwa-card-and-letterhead.md": [
       "Example: bilingual card and letterhead, Tharwa...",
       "Fictional client from `docs/standards/fixture-c...",
-      "639e9e036b52175e",
+      "742a46882e262847",
       "studies",
-      4595
+      4360
      ],
      "warda-small-budget-triage.md": [
       "Example: small-budget triage, Warda Bakes",
       "Fictional client. A home baker, a mark of a whe...",
-      "bdc44244f1ce6919",
+      "65c774956ab1d63f",
       "studies",
-      1622
+      1612
      ]
     },
     "frameworks": {
@@ -14371,9 +14371,9 @@
      "print-arithmetic.md": [
       "Framework: print arithmetic",
       "Verified: 2026-12-13",
-      "010ac2515738524f",
+      "08a43d0ff6a7b458",
       "craft",
-      3384
+      3210
      ],
      "printed-arabic-bars-check.md": [
       "Framework: reading kashida reports and printed...",
@@ -14420,9 +14420,9 @@
      "studied-cards.md": [
       "Framework: reading the studied cards",
       "Verified: 2026-12-14",
-      "6a3b1c5b189db730",
+      "e63fb6122c9495bc",
       "craft",
-      7765
+      7752
      ],
      "what-we-never-state.md": [
       "Framework: what we never state",
@@ -14616,9 +14616,9 @@
       "index.md": [
        "Kit mapping, documents, signatures, preflight a...",
        "Verified: 2026-12-14",
-       "60cb1df4911beb28",
+       "b3b8f8631d7a6006",
        "studies",
-       2823
+       2680
       ],
       "office-cloud-fonts.md": [
        "Office cloud fonts: policy, minimum builds, and...",
@@ -14633,13 +14633,6 @@
        "4a507a9a29d5ea0c",
        "studies",
        4264
-      ],
-      "vcard-property-registry.md": [
-       "vCard registry: which property, parameter and v...",
-       "Verified: 2026-12-14 (IANA registry, last updat...",
-       "ec961611e73927b4",
-       "studies",
-       9764
       ],
       "word-direction-elements.md": [
        "Word direction elements in the file format",
@@ -14696,9 +14689,9 @@
      "make-the-business-card.md": [
       "Playbook: make the business card",
       "Verified: 2026-12-14 (Wikipedia pages on ISO 21...",
-      "70c4656c9bff236e",
+      "363ea946cf32ff6e",
       "craft",
-      10352
+      10691
      ],
      "make-the-deck.md": [
       "Playbook: make the presentation and pitch deck",
@@ -14721,19 +14714,19 @@
       "craft",
       4207
      ],
+     "make-the-qr-code.md": [
+      "Playbook: make the QR code for print",
+      "Verified: 2026-12-14 (the Denso Wave QR pages r...",
+      "6d73e33686ec336a",
+      "craft",
+      3206
+     ],
      "make-the-stamp-artwork.md": [
       "Playbook: make the stamp artwork",
       "The client asks for company stamp or seal artwo...",
       "786090aba1d77414",
       "craft",
       3872
-     ],
-     "make-the-vcard-and-qr.md": [
-      "Playbook: make the QR code and the vCard it may...",
-      "Verified: 2026-12-14 (RFC 6350 and the Denso Wa...",
-      "cf71f46b2b69556c",
-      "craft",
-      10607
      ],
      "open-the-kit-job.md": [
       "Playbook: open the kit job",
@@ -14781,9 +14774,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "22e85c48e4839397",
+     "367dd844ab4dd0fe",
      "studies",
-     41839
+     38681
     ],
     "templates": {
      "business-kit.md": [
@@ -14803,9 +14796,9 @@
      "review-kit-item-proof.md": [
       "Review: kit item proof",
       "One page per item, before it goes to the Creati...",
-      "f5f20311b57c3fe3",
+      "277ac851117c8120",
       "studies",
-      1885
+      1812
      ]
     },
     "tools.md": [

@@ -94,7 +94,7 @@ not restate them.
    language and let the sheet drive the set, so a new person is a
    new row. Done when the master changes once and every card
    follows.
-9. QR, if chosen: follow [QR and vCard](make-the-vcard-and-qr.md); at most 14 mm
+9. QR, if chosen: follow [QR code](make-the-qr-code.md); at most 14 mm
    on a card (card-bans 92), quiet zone four modules [judgment]. It sits on a
    facts face, never across the feeling. Done when the code decodes to the
    payload from the rendered file.
@@ -107,6 +107,14 @@ not restate them.
 12. Proof each person's card: every contact line matches the sheet
     character for character. Done when a second pass by the
     automated check, not yours, ticks each line.
+
+## Three name forms
+
+One person has three name forms, kept in one table on the data sheet,
+each with a status. Passport form: as printed, client-confirmed, for
+contracts and forms. Card form: as confirmed for the card and the
+email signature. Arabic form: as confirmed in Arabic, for the Arabic
+face. Never merge the three or fix one from another.
 
 ## First-read panel (blind model readers) [judgment]
 

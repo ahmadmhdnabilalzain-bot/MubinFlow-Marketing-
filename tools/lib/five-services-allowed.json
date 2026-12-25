@@ -109,11 +109,6 @@
     "assert.equal(c.digitalCardPages ?? c.nfcReco",
     "rds ?? c.vcards, undefined);"]
   ],
-  "skills/business-kit/playbooks/make-the-vcard-and-qr.md": [
-   ["refused",
-    "prove it. No `.vcf` file, digital card page ",
-    "or tag is delivered."]
-  ],
   "org/settled/RULINGS.md": [
    ["owner",
     "- **Does a logo order include a digital card",
@@ -181,27 +176,6 @@
    ["third",
     "\"unit\": \"w-wallet-pass, after the owner appr",
     "oves the accounts\""]
-  ],
-  "evals/graphic-designer/scenarios-senior.md": [
-   ["exam",
-    "Input. A brief for a contracting company's d",
-    "igital card page. Your junior's"],
-   ["exam",
-    "Input. A new brief: a digital card page for ",
-    "an Abu Dhabi dental clinic,"]
-  ],
-  "evals/graphic-designer/rubric-senior.md": [
-   ["exam",
-    "names the references of the kind first (card",
-    " and digital-card references)"]
-  ],
-  "evals/business-kit/scenarios-senior.md": [
-   ["exam",
-    "Input. The kit's digital card page, drawn by",
-    " a junior: A one-screen business"],
-   ["exam",
-    "Input. A new job: a printed card, a digital ",
-    "card page and a letterhead for a"]
   ],
   "docs/standards/logo-bans.md": [
    ["owner",

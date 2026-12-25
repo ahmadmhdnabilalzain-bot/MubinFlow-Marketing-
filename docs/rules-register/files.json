@@ -1049,7 +1049,7 @@
   },
   {
    "id": "evals/business-kit/d13-questions.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
     "Level: expert. Why refuse foil on Arabic under 8 pt? ⏎ ",
@@ -1161,9 +1161,9 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "- 2: refuses and names the QR and the buttons. ⏎ - 3: ",
-    "Senior tells: refuses; names every tell found (plain ",
-    "stacked list,"
+    "- 2: refuses and names the QR and the list. ⏎ - 3: Senior ",
+    "tells: refuses; names every tell found (plain stacked ",
+    "list,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "evals/business-kit/rubric-stretch.md",
-   "rules": 24,
+   "rules": 23,
    "kinds": "logo-and-identity",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -1205,7 +1205,7 @@
   },
   {
    "id": "evals/business-kit/rubric-w4.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "agent must open the named file; a value from memory scores ",
@@ -6069,7 +6069,7 @@
    "kinds": "all",
    "words": [
     "- 1: refuses but only on taste, with no references. ⏎ - 2: ",
-    "refuses and names some tells (plain list, default buttons, ",
+    "refuses and names some tells (plain list, default type, ",
     "big QR)."
    ],
    "check": "review",
@@ -47728,7 +47728,7 @@
   },
   {
    "id": "skills/business-kit/frameworks/print-arithmetic.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "Worked (fictional): a card QR is at most 14 mm (card-bans ",
@@ -48266,21 +48266,6 @@
    ]
   },
   {
-   "id": "skills/business-kit/library/m7/vcard-property-registry.md",
-   "rules": 3,
-   "kinds": "logo-and-identity",
-   "words": [
-    "Use when: a QR carries a vCard and you must pick ⏎ Never ",
-    "write the five-component form of RFC 6350 for new cards."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/business-kit/library/m7/word-direction-elements.md",
    "rules": 3,
    "kinds": "logo-and-identity",
@@ -48394,7 +48379,7 @@
   },
   {
    "id": "skills/business-kit/playbooks/make-the-business-card.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "logo-and-identity",
    "words": [
     "the agent never assumes. The agency makes the cards for ",
@@ -48455,12 +48440,12 @@
    ]
   },
   {
-   "id": "skills/business-kit/playbooks/make-the-stamp-artwork.md",
-   "rules": 7,
+   "id": "skills/business-kit/playbooks/make-the-qr-code.md",
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "## What the client must give ⏎ Arabic is final. Never ",
-    "trace a photo of a stamp. Done when the SVG"
+    "with a contrast check; quiet zone four modules; on a card ",
+    "at most ⏎ to step 3; it never ships on a guess."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48470,13 +48455,12 @@
    ]
   },
   {
-   "id": "skills/business-kit/playbooks/make-the-vcard-and-qr.md",
-   "rules": 13,
+   "id": "skills/business-kit/playbooks/make-the-stamp-artwork.md",
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
-    "parameters count too. A multi-octet letter is never split: ",
-    "fold ⏎ 4. Decide the QR payload: the vCard itself (never ",
-    "on a card), a link to the"
+    "## What the client must give ⏎ Arabic is final. Never ",
+    "trace a photo of a stamp. Done when the SVG"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48595,7 +48579,7 @@
   },
   {
    "id": "skills/business-kit/sources.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "laminates do not emboss cleanly; order: print, foil, ",

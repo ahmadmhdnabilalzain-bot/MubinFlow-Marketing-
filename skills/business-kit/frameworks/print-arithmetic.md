@@ -12,8 +12,8 @@ overrides any figure here.
 ## QR version from payload and modules
 
 1. Count the payload in bytes, not characters. In UTF-8 an Arabic
-   letter is two bytes; a Western digit or a space is one. A vCard
-   carries labels and line ends too: count the file you will encode.
+   letter is two bytes; a Western digit or a space is one. Count the
+   address you will encode.
 2. A symbol of version v is 17 + 4v modules on a side: version 1 is
    21 x 21 and each version adds 4 per side, to 177 at version 40
    [S83]. Done when the width in modules is written.
@@ -39,11 +39,9 @@ Worked (fictional): a card QR is at most 14 mm (card-bans 92). At the
 version 4 (33 modules, 14 / 33 = 0.42 mm). Version 5 (37 modules) is
 0.38 mm: under the floor. Version 4 holds 62 bytes at level M, 78 at
 L and 46 at Q (byte mode, from the standard's table [S83]
-[unverified]). A vCard of about 340 bytes is version 14, 73 modules,
-14 / 73 = 0.19 mm: it never fits a card. A short link of 40 bytes is
-version 3, 29 modules, 0.48 mm: it fits. Name, mobile and email only,
-about 120 bytes, is version 7, 45 modules, 0.31 mm: it does not. So a
-card QR carries a short link, never a vCard.
+[unverified]). A short link of 40 bytes is version 3, 29 modules,
+0.48 mm: it fits. A payload of 120 bytes is version 7, 45 modules,
+0.31 mm: it does not. So a card QR carries a short web address.
 If the box is counted with its quiet zone inside the 14 mm (four
 modules each side), the modules available are 35 less 8, so version 2
 (25 modules, 33 with the zone, 0.42 mm): 26 bytes at level M. Keep
@@ -67,7 +65,7 @@ the box at 14 mm or less either way.
   stock at 0.3 mm modules; test on a proof.
 ## Choosing
 
-- QR payload sum: a vCard or long link. Misfit: a short redirect,
+- QR payload sum: a long link. Misfit: a short redirect,
   where the version is low and the sum is trivial.
 - Ramadan capacity: any print date in that month. Misfit: a stock
   item that is already printed.

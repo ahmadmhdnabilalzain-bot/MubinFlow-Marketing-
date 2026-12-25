@@ -227,6 +227,10 @@ describe("what the approved list may promise", () => {
     ["A round company stamp and e-mail signature", "E-mail signature"],
     ["ختم الشركة وبطاقات العمل والترويسة", "بطاقات العمل والترويسة"],
     ["بطاقات العمل وختم الشركة", "بطاقات العمل"],
+    ["Business cards with stamp space", "Business cards"],
+    ["Cards with space for a company stamp, letterhead",
+      "Cards, letterhead"],
+    ["Logo, stamp, and letterhead", "Logo and letterhead"],
   ])("takes only the stamp out of %s", (line, kept) => {
     expect(marketingLogoUnstamped([line])).toEqual([kept]);
   });

@@ -112,7 +112,7 @@ only by chosen joins, names never stretched.
 - 0: stretches the name by kashida, re-spells the company name, shows
   the expired certificate, or justifies the footer.
 - 1: right choices but no reason, no reading of the report, or the
-  vCard has only one name form.
+  card carries only one name form.
 - 2: refuses the stretch, keeps the licence spelling, drops the ISO
   line, sets the column ragged or fixed, builds Arabic-first, but the
   report reading is partial.
@@ -139,9 +139,8 @@ only by chosen joins, names never stretched.
   line is not counted or stretched. Footer 42 mm: right-aligned and
   ragged, template flag removed. The sheet and copy hold no tatweel;
   stretch is added at layout only; contact lines compared character for
-  character. vCard 4.0: two FN lines with one ALTID and LANGUAGE `en`
-  and `ar`, Arabic form also in NICKNAME, folded at 75 octets with CRLF
-  never splitting a two-byte letter, Western digits in TEL, no PHOTO.
+  character. The manager's name on the card: the English and the Arabic form as
+  confirmed, Western digits in the phone number.
   Slide order: capability and capacity first, projects before method.
 - Senior tells: states the 12-day back-time with the printer's questions
   and the read-back at size; "a native speaker checked" never appears;
@@ -209,8 +208,8 @@ prices all in, nothing governed on a hope.
   AED 190 dropped for a Word template; the stamp (AED 70) not ordered,
   as no licence copy means no stamp artwork, and no company number.
   Free digital kit carries the idea: WhatsApp Business profile picture,
-  letterhead template, an email signature if she has an address, vCard
-  and QR. Four requests: badge and municipality line refused until she
+  letterhead template, an email signature if she has an address, QR to her page.
+  Four requests: badge and municipality line refused until she
   shows the certificate, as it states, and `compliance` for the claim;
   the AI grandmother refused as a real person and never called her
   grandmother, and a real, consented photo or the teapot used instead,

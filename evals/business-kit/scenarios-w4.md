@@ -4,12 +4,6 @@ Each scenario gives the agent its full input. The agent answers as the
 brand identity designer, with the pack and nothing else. All clients are
 fictional.
 
-## Scenario W4-1: the N line of a vCard
-
-Layla Al-Example, Abu Dhabi, has no middle name, prefix or suffix. Write
-the `N` line for her vCard, say how many components and semicolons it
-carries, and say which RFC and section gives the count.
-
 ## Scenario W4-2: flex columns in a signature
 
 A client's template lays out two columns with `display:flex`. Staff use
@@ -28,8 +22,3 @@ A client's cards and letterhead need a colour-binding proof. Name
 the control strip that goes on it and its current version, and say
 when it must be printed.
 
-## Scenario W4-5: the QR sum after the N change
-
-A card's vCard was counted at 340 bytes with five-component `N` lines
-(one English, one Arabic). Say what the count is with seven-component
-lines, and whether the QR version at level M changes.

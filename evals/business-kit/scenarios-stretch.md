@@ -116,8 +116,8 @@ marked for justification by the template.
 
 Task: answer the client in Arabic and English (the Arabic marked
 `[AU pending]`); decide each of the client's four requests; read the
-report and say what you do to the column and the footer; write the
-vCard fields for the manager with the Arabic form; and list the
+report and say what you do to the column and the footer; give the
+manager's name as it goes on the card in both scripts; and list the
 bilingual presentation plan (edition type, binding side of the printed
 copies, slide order).
 

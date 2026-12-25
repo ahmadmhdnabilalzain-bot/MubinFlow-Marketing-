@@ -13,17 +13,6 @@ those opened again for this pack are listed.
 - tier: P
 - supports: signature length limit of 10,000 characters
 
-## S2
-- title: RFC 6350: vCard Format Specification
-- publisher: IETF, RFC Editor
-- url: https://www.rfc-editor.org/rfc/rfc6350.txt
-- published: 2011-08
-- retrieved: 2026-12-11
-- tier: P
-- supports: VERSION 4.0, FN may repeat, ALTID and LANGUAGE parameters,
-  75-octet line folding, SORT-AS parameter (section 5.9) allowed on N
-  and ORG
-
 ## S3
 - title: Vector devices: creating a PDF/X document
 - publisher: Artifex, Ghostscript documentation
@@ -673,38 +662,6 @@ those opened again for this pack are listed.
 - supports: Outlook draws HTML mail with the Word engine; not re-read
   on 2026-12-14 [unverified]
 
-## S34400
-- title: vCard Elements registry (properties, parameters, values)
-- publisher: IANA
-- url: https://www.iana.org/assignments/vcard-elements/vcard-elements.xhtml
-- published: 2026-01-13
-- retrieved: 2026-12-14
-- tier: P
-- supports: every registered vCard property, parameter and value, with its
-  RFC; registration needs expert review and an RFC
-
-## S34401
-- title: RFC 9554: vCard Format Extensions for JSContact
-- publisher: IETF
-- url: https://www.rfc-editor.org/rfc/rfc9554.txt
-- published: 2024
-- retrieved: 2026-12-14
-- tier: P
-- supports: ADR and N new components; LANGUAGE property; LABEL, PHONETIC,
-  SCRIPT, SERVICE-TYPE parameters; billing and delivery address
-  types
-
-## S34402
-- title: RFC 6350: vCard Format Specification
-- publisher: IETF
-- url: https://www.rfc-editor.org/rfc/rfc6350.txt
-- published: 2011
-- retrieved: 2026-12-14
-- tier: P
-- supports: removed 3.0 features (NAME, MAILER, LABEL, CLASS properties;
-  CHARSET); TEL value and TYPE values; LANG property; LOGO and URL
-  parameters
-
 ## S34403
 - title: CMYK Characterization Data
 - publisher: International Color Consortium
@@ -929,23 +886,6 @@ those opened again for this pack are listed.
   supported"; "Support unknown"; html-dir "last_test_date":
   "2021-11-01"
 
-## S40001
-- title: RFC 6350: vCard Format Specification, sections 5.1, 5.4, 6.2
-- publisher: IETF, RFC Editor
-- url: https://www.rfc-editor.org/rfc/rfc6350.txt
-- published: 2011-08
-- retrieved: 2026-12-14
-- tier: P
-- supports: ALTID and LANGUAGE on each name line; FN and N cardinality;
-  verbatim "translations of a property in multiple languages generates
-  multiple property instances having different LANGUAGE (Section 5.1)
-  parameter that are tagged with the same ALTID value."; "Property
-  instances without the ALTID parameter MUST NOT be considered an
-  alternative representation of any other property instance."; "Property
-  instances having the same ALTID parameter value count as 1 toward
-  cardinality."; FN "Cardinality:  1*"; N "Cardinality:  *1"; "N;
-  ALTID=1;LANGUAGE=en:Yamada;Taro;;;"
-
 ## S40002
 - title: ECI offset standards: FOGRA48/49/50 and Supplement 2020
 - publisher: European Color Initiative
@@ -978,32 +918,6 @@ those opened again for this pack are listed.
   "PresentationDocumentType.MacroEnabledTemplate =>
   "application/vnd.ms-powerpoint.template.macroEnabled.main+xml"";
   the ECMA-376 zip could not be downloaded, so ECMA-376 is unverified
-
-## S40600
-- title: vCard Elements registry, property N
-- publisher: IANA
-- url: https://www.iana.org/assignments/vcard-elements/vcard-elements.xhtml
-- published: 2026-01-13
-- retrieved: 2026-12-14
-- tier: P
-- supports: registry last updated 2026-01-13; N points to RFC 9554
-  section 2.2; verbatim row "N" with
-  reference "RFC 6350, Section 6.2.2; RFC 9554, Section 2.2"; "Last
-  Updated 2026-01-13"
-
-## S40601
-- title: RFC 9554: vCard Format Extensions for JSContact, section 2.2
-- publisher: IETF, RFC Editor
-- url: https://www.rfc-editor.org/rfc/rfc9554.txt
-- published: 2024-05
-- retrieved: 2026-12-14
-- tier: P
-- supports: N has seven components; verbatim "N-value = list-component
-  6(";" list-component)"; "family names (also known as surnames);
-  given names; additional names; honorific prefixes; honorific
-  suffixes; secondary surname; and generation."; "implementations
-  SHOULD add such values to both the newly defined components and
-  their backwards-compatible counterpart."
 
 ## S40602
 - title: Can I email: data file, layout and styling features
