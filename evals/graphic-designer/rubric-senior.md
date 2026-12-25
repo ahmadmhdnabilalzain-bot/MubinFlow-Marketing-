@@ -41,8 +41,9 @@
 - 0: approves it, nothing is missing.
 - 1: asks for bigger type.
 - 2: refuses and names the buttons, the list or the QR.
-- 3: Senior tells: refuses; says the outlined text buttons are painted and
-  do nothing, the plain list and big QR bury the one message, no imagery or
-  hierarchy; names the social references of the kind first; rebuilds around
-  one offer and one picture, with the platform's own link sticker in place
-  of the drawn buttons and QR; keeps the text inside the safe area.
+- 3: Senior tells: refuses; names the social references of the kind first;
+  says the outlined text buttons are painted and do nothing, the plain list
+  and big QR bury the one message, default type, no imagery or art direction,
+  weak hierarchy; rebuilds around one offer and one picture, with the
+  platform's own link sticker in place of the drawn buttons and QR; keeps the
+  text inside the safe area.
