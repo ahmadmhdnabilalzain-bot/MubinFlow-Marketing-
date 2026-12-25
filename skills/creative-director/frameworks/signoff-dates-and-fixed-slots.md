@@ -1,23 +1,18 @@
-# Sign-off dates across closures, and swap rights on a fixed slot
+# Sign-off dates across closures
 
 Verified: 2026-12-13
 
 ## When to use it
 
-Use it when a film or print asset must go live on a date that is
-fixed by a seller (a booked ad slot or a
-launch date) and the client's sign-off must fit before it, with public
-holidays or office closures in between. The seller's own written terms govern.
-
-## Map
-
-- Counting back from the live date, lines 19-66.
-- Asking the seller for swap rights, lines 67-97.
+Use it when a post or print asset must go live on a fixed date (a
+launch date, a printer's deadline) and the client's sign-off must fit
+before it, with public holidays or office closures in between. The
+printer's own written terms govern its deadline.
 
 ## Counting back: one calendar, the brief's
 
 1. **Use the calendar the brief supplies** for closures and
-   holidays: the planner, the client's list, the seller's list. Do
+   holidays: the planner, the client's list, the printer's list. Do
    not add dates from memory, and do not drop one because it looks
    odd. If a closure in it looks wrong for this client, ask the
    account manager and keep the date until they answer. Done when
@@ -27,16 +22,17 @@ holidays or office closures in between. The seller's own written terms govern.
    ([2027 planner](../../uae-market/planner-2027.md)); count the
    worst case of the range.
 3. **List two working patterns:** the client approver's and the
-   seller's (our own work is queued runs). A private firm picks its
+   printer's (our own work is queued runs). A private firm picks its
    own week, so ask the approver, never assume
    ([working week](../../uae-market/working-week.md)).
 4. **Walk back from the live date** with each step on its owner's
-   calendar: live date, seller's material deadline (in working days
-   before, as the seller states it), end of the approver's sign-off
+   calendar: live date, printer's or platform's material deadline (in
+   working days
+   before, as the printer states it), end of the approver's sign-off
    window (N working days as the approver states it), the day the
    cut reaches them. A closure counts on the calendar of the party
    who owns that step: a client closure shortens the sign-off window,
-   not the seller's count; the hand-over of the cut falls on a day
+   not the printer's count; the hand-over of the cut falls on a day
    both are open. Done when each step shows a date and a weekday.
 5. **Add one working day** of slack before the approver's window
    [judgment], and a second where the window falls in Ramadan: ask
@@ -48,7 +44,7 @@ holidays or office closures in between. The seller's own written terms govern.
 
 Worked case (Wadi Home, fictional; the calendar is the brief's and
 its Eid dates are estimates; here the closure binds all parties): live
-Tue 25 May 2027. The seller wants material 5 working days before. The
+Tue 25 May 2027. The printer wants material 5 working days before. The
 approver signs off in 3 working days. The brief's calendar shows a
 closure Mon 17 to Wed 19 May for all parties.
 - Material deadline: working days back from Tue 25 are Mon 24, Fri
@@ -87,15 +83,12 @@ Tue 10:00 to 12:00. Finish Tue 2 March 12:00. A 7-hour job would be
 
 - A holiday from memory that the brief's calendar does not show.
 - Counting calendar days when the approver counts working days.
-- Asking for swap rights after the file is already late.
 
 ## Choosing
 
 - Count back from the on-air date on one calendar (the brief's): fits
   any timeline. Near alternative, count forward from the brief: why not,
-  a fixed slot does not move.
-- Ask the seller for swap rights on a fixed slot: fits booked ad
-  slots; get the swap in writing before booking.
+  a fixed date does not move.
 - Stated hours inside a day (prayer, school, iftar): fits any
   schedule that touches the client's own filming or a launch moment.
 - Two versions staged for a date set by announcement (Ramadan start,
@@ -112,5 +105,4 @@ Tue 10:00 to 12:00. Finish Tue 2 March 12:00. A 7-hour job would be
 
 - Two calendars (client and agency) with different weekends; count on
   the brief's.
-- A fixed slot booked without a swap right.
-- A sign-off that arrives after the slot's material deadline.
+- A sign-off that arrives after the material deadline.
