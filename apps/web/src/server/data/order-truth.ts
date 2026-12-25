@@ -46,8 +46,9 @@ export async function payNeed(seat: Seat, client: string,
   const r = await w.flow.payState(client, order);
   if (r.ok) return undefined;
   if (!owesAnswers(r.code)) return { code: r.code, href: null };
-  const service = (await w.book.order(client, order))?.service
-    ?? "website";
+  // no service named: the client chat, which asks which one (4tz)
+  const o = await w.book.order(client, order);
+  const service = o?.service ?? o?.orderedServices?.[0] ?? "";
   const brief = service === "website" && r.code === "list-not-complete"
     ? await briefOf(seat, client) : null;
   return { code: r.code,

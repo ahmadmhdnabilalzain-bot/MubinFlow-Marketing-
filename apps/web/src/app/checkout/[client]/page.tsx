@@ -150,7 +150,7 @@ export default async function Checkout({ params, searchParams }: {
           missing={paying.ok ? undefined
             : (paying as { message?: string }).message}
           mend={paying.ok ? null : payMend(paying.code, order.service
-            ?? order.orderedServices?.[0] ?? "website", order.id)} />}
+            ?? order.orderedServices?.[0] ?? "", order.id)} />}
       {!gate.ok ? <p className="mt-2 text-xs text-ink-3"
         data-testid="gate">{t("held")}</p> : null}
     </Card> : null}
