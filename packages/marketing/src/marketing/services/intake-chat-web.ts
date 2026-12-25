@@ -7,6 +7,7 @@ import { marketingBrowser, type MarketingBrowser }
 import {
   marketingAddressesIn, marketingUndeclared, marketingUnseen,
 } from "./intake-chat-guard";
+import { marketingShown } from "./intake-chat-examples";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
 
@@ -45,7 +46,8 @@ export function marketingChatBrowser(d: MarketingIntakeChatDeps,
   const own = st.study?.address ?? (site === "none" ? undefined
     : site ?? given.flatMap(marketingAddressesIn)[0]);
   return alive(d, marketingBrowser({ ports: d.ports, client: st.client,
-    order: st.order, given, ...(own ? { own } : {}),
+    order: st.order, given, shown: marketingShown(st),
+    ...(own ? { own } : {}),
     ...(d.pictures ? { pictures: d.pictures } : {}),
     ...(d.listing ? { listing: d.listing } : {}),
     ...(d.search ? { search: d.search } : {}),

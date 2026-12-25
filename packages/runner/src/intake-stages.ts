@@ -34,13 +34,13 @@ export function stagedReplyProps(
         value: str } } },
     benchmarks: { type: "array", description: "All the references the "
       + "client has named so far, with what it likes about each "
-      + "(replaces the last list). A web address only if the client "
-      + "typed it; an account handle goes in `handle` with its "
-      + "`platform` and stays a handle: never make a handle into a web "
-      + "address and never write an address the client did not type.",
+      + "(replaces the last list). Only a page the client typed, or one "
+      + "they named, were shown and answered. An account handle goes in "
+      + "`handle` with its `platform` and is never made into a web "
+      + "address.",
     items: { type: "object", required: ["like"], properties: { url: str,
       handle: str, platform: { enum: [...MARKETING_HANDLE_PLATFORMS] },
-      like: str } } },
+      like: str, named: str, dislikes: str, saw: str } } },
     directionPick: { enum: set.guardrails.directions.map((d) => d.id),
       description: "The style direction the client picked when it "
       + "named no reference sites." },

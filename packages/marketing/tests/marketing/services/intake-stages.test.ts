@@ -272,9 +272,12 @@ describe("the client's references (decision 4)", () => {
       { handle: "@pulse.studio", platform: "instagram", like: "real" }] },
     say);
     expect(st.benchmarks).toEqual([
-      { url: "https://example.com/a", like: "big photos" },
-      { url: "https://example.org/b", like: "clear prices" },
-      { handle: "@pulse.studio", platform: "instagram", like: "real" }]);
+      { url: "https://example.com/a", like: "big photos",
+        refused: expect.any(String) },
+      { url: "https://example.org/b", like: "clear prices",
+        refused: expect.any(String) },
+      expect.objectContaining({ handle: "@pulse.studio",
+        platform: "instagram", like: "real" })]);
   });
   it("never take a web address the client did not type: a handle "
     + "stays a handle", async () => {

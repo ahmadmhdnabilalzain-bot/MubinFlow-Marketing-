@@ -3,6 +3,8 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
+import { marketingExampleFault, marketingExamplesFilled }
+  from "./intake-chat-examples";
 import { marketingOrderNote } from "./service-order";
 import {
   marketingIntakeAsked, marketingIntakeJudged,
@@ -183,12 +185,16 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const a = marketingChatApply(r.cur, t, at);
     if (!a.ok) { r.notice = a.problems.join("; ");
       return "again"; }
+    // after the address itself is allowed: was it opened, and told?
+    const unopened = await marketingExampleFault(d, r.cur, t);
+    if (unopened) { r.notice = unopened; return "again"; }
     const so = r.sa ? marketingSocialCheck(r.sa, t, a.wantsReview) : null;
     if (so && !so.ok) { r.notice = so.notice; return "again"; }
     const vague = marketingVagueNew(r.cur, t.floor);
     r.cur = a.state; r.notice = undefined;
     if (so?.ok) r.sa = so.answers;
     if (a.site) r.cur = await surveyed(r.cur, a.site, at);
+    if (t.benchmarks) r.cur = await marketingExamplesFilled(d, r.cur);
     if (d.research && marketingNeedsResearch(r.cur)) {
       d.step?.("researching");
       r.cur = await marketingResearched(d.research, r.cur, at);

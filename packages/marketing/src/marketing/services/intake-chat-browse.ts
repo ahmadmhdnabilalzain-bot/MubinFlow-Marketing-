@@ -67,6 +67,8 @@ export type MarketingBrowserConfig = {
   /** The client's own website, when known. */
   own?: string;
   /** Turns stored picture refs into files the model can be shown. */
+  /** Addresses shown to the client that they have answered. */
+  shown?: readonly string[];
   pictures?: (client: string, refs: readonly string[]) =>
     Promise<MarketingPicture[]>;
   listing?: MarketingListingFinder;
@@ -88,7 +90,9 @@ async function barred(c: MarketingBrowserConfig, address: string) {
   const a = marketingSiteAddressCheck(address);
   if (!a.ok) return a.why;
   if (marketingPersonPage(address)) return PERSONAL;
-  if (!await marketingStanding(c, c.given ?? [], address)) return UNGIVEN;
+  if (!await marketingStanding(c, c.given ?? [], address, c.shown)) {
+    return UNGIVEN;
+  }
   return await marketingRefusedBefore(c, address) ?? null;
 }
 
@@ -200,7 +204,8 @@ async function look(c: MarketingBrowserConfig, address: string,
     return refused(c, "web_capture", address,
       `the page answered ${page.status}: not seen`);
   }
-  await marketingBrowseRecord(c, "web_capture", address);
+  await marketingBrowseRecord(c, "web_capture", address, {
+    pictures: r.looked.pictures.map((p) => p.ref) });
   const images = c.pictures
     ? await c.pictures(c.client, r.looked.pictures.map((p) => p.ref))
     : [];

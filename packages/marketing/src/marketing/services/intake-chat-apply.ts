@@ -60,7 +60,9 @@ export type MarketingIntakeAgentTurn = {
   /** The reference sites the client named so far, with what they like
    * about each (the whole list; it replaces the last). */
   benchmarks?: { url?: string | undefined; handle?: string | undefined;
-    platform?: string | undefined; like: string }[] | undefined;
+    platform?: string | undefined; like: string;
+    named?: string | undefined; dislikes?: string | undefined;
+    saw?: string | undefined }[] | undefined;
   /** The style direction the client picked when it named no sites. */
   directionPick?: string | undefined;
   /** Which of copy, photos and logo the client does not have. */

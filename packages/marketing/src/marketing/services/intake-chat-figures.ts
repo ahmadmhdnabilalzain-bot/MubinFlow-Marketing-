@@ -29,7 +29,7 @@ export type MarketingCalls =
 export type MarketingTool = "web_read" | "web_capture" | "public_figures"
   | "places" | "search";
 type Extra = { micros?: number; refused?: string; answer?: string;
-  seen?: string[] };
+  seen?: string[]; pictures?: string[] };
 
 /** Posts asked of a profile, and how far back they are asked for. */
 const POSTS = 12;

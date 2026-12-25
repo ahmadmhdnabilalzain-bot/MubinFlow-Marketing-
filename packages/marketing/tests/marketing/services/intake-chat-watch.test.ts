@@ -9,7 +9,7 @@ import {
 import { t9Rig } from "./t9-kit";
 import {
   BRAND_NONE, BRIEF, CLIENT, GUARD, LIKES, NEW_FLOOR, READBACK, scripted,
-  scriptedWith, verdicts, YES,
+  scriptedWith, verdicts, YES, opening,
 } from "./intake-chat-kit";
 
 const OK: MarketingWatchVerdict = { ok: true, lost: false, reason: "",
@@ -29,7 +29,8 @@ async function rig(...seq: (MarketingWatchVerdict | Error)[]) {
   const read: string[] = [];
   const again: boolean[] = [];
   const told: MarketingWatchNotice[] = [];
-  const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+  const chat = marketingIntakeChat({ ports: r.ports,
+    agent: opening(s.agent),
     reviewer: verdicts(YES).reviewer,
     watch: { read: async (i) => {
       read.push(i.reply);
@@ -138,7 +139,8 @@ describe("the watch on a live conversation", () => {
       () => ({ say: `Done? ${READBACK}`, ready: true, floor: NEW_FLOOR,
         brief: BRIEF, brandSource: BRAND_NONE, ...GUARD }));
     const order: string[] = [];
-    const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+    const chat = marketingIntakeChat({ ports: r.ports,
+    agent: opening(s.agent),
       reviewer: async () => {
         await new Promise((done) => setTimeout(done, 20));
         order.push("review done");

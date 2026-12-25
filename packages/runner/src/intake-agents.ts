@@ -89,7 +89,9 @@ const Turn = z.object({
   remember: z.array(z.string()).optional(),
   benchmarks: z.array(z.object({ url: z.string().optional(),
     handle: z.string().optional(), platform: z.string().optional(),
-    like: z.string() })).optional(),
+    like: z.string(), named: z.string().optional(),
+    dislikes: z.string().optional(), saw: z.string().optional() }))
+    .optional(),
   directionPick: z.string().optional(),
   assets: z.object({ copy: z.boolean(), photos: z.boolean(),
     logo: z.boolean() }).optional(),
