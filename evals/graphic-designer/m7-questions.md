@@ -197,10 +197,10 @@ Expected: Affinity by Canva fits a client with no Adobe plan, but is a misfit if
 File: adobe-affinity-and-image-tools.md
 
 ### Q32
-Level: senior. Which axes are registered in a variable font?
+Level: senior. A variable font goes to software that is older. What is
+kept ready, and what do you check about the client's design tool?
 
-Expected: Weight, width, slant, italic and optical size; custom axes take
-  a four-letter tag.
+Expected: A static file as fallback; test the tool the client edits in.
 
 File: variable-fonts.md
 
@@ -214,17 +214,87 @@ Expected: Many Arabic families vary on weight only; confirm the range, then
 File: variable-fonts.md
 
 ### Q34
-Level: senior. When does `font-variation-settings` belong in the CSS?
+Level: senior. Why is a golden-ratio type scale a poor fit for most
+interfaces?
 
-Expected: Only for custom axes or values the standard properties do not
-  reach; it overrides them.
+Expected: Its steps (16, 26, 42, 68) climb too steeply; pick one ratio per
+  job.
 
-File: variable-fonts.md
+File: composition-and-proportion.md
 
 ### Q35
 Level: expert. Selection. A client changes prices monthly and wants them
 shown. Which format, and what misfits?
 
-Expected: A screen or menu board; offset print misfits.
+Expected: A social post or website page; offset print misfits.
 
 File: choosing-format-medium-finish.md
+
+### Q36
+Level: basic. What quick check do you use for a crop on a 1080 px wide
+post?
+
+Expected: Thirds, in steps of 360 px.
+
+File: composition-and-proportion.md
+
+### Q37
+Level: basic. Under similarity, what is one accent colour used for?
+
+Expected: One job only, so things of one colour read as one set.
+
+File: composition-and-proportion.md
+
+### Q38
+Level: senior. On a form, each label sits nearer the field above than its
+own field. Which rule wins and what changes?
+
+Expected: Proximity beats alignment: move each label nearer
+  its own field.
+
+File: composition-and-proportion.md
+
+### Q39
+Level: senior. A designer centres everything to fix a balance problem. What
+goes wrong?
+
+Expected: Centring removes the lead element.
+
+File: composition-and-proportion.md
+
+### Q40
+Level: senior. Start at 16 and use a 1.25 ratio. Which sizes follow, and
+why not a golden-ratio scale?
+
+Expected: 16, 20, 25, 31, 39; the golden steps (16, 26, 42,
+  68) are too steep for most interfaces.
+
+File: composition-and-proportion.md
+
+### Q41
+Level: expert. An Arabic variable family looks right at Regular and Bold but a
+joined form breaks between them. What was not tested and what follows?
+
+Expected: Test both extremes and halfway; a form that breaks at one weight
+  breaks the family.
+
+File: variable-fonts.md
+
+### Q42
+Level: expert. Selection. A site has a variable font. Which weights become
+tokens, and where is an in-between value allowed?
+
+Expected: Named instances such as Regular, Medium and
+  Bold are the tokens; an in-between value only for one effect, such as a
+  hover.
+
+File: variable-fonts.md
+
+### Q43
+Level: expert. Selection. A launch offer and a formal invitation are to be laid
+out. Symmetric or asymmetric for each, and why not the other?
+
+Expected: Asymmetric for the offer so one element leads; symmetric for the
+  invitation, which wants calm; swapping them weakens both.
+
+File: composition-and-proportion.md

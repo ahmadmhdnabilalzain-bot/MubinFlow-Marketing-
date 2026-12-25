@@ -52,10 +52,10 @@ Say what you do to each face and the dress, in numbers, in order; what
 you refuse and why; what you write to whom; and what you record in
 `perShot` so the decision survives a later complaint.
 
-## Scenario S3: the oud bottle, award-level
+## Scenario S3: the oud bottle, top grade
 
 Client: Qamar Atelier (fictional), a niche fragrance house. A 45-second
-cinematic social film at 1080p, and a craft-awards entry. The bottle is
+cinematic social film at 1080p, also for the client's website. The bottle is
 amber glass with a gold cap; the brand sheet gives the cap as hue 46
 degrees, saturation 62 per cent, and the amber glass as hue
 31. The director wants a "film-stock" look: halation on highlights,
@@ -65,7 +65,7 @@ Shots: 5 filmed by the client (close, 10-bit) and 3 generated macro shots of
 oud smoke. In the graded frame of shot 2 the cap reads hue 52, saturation
 79; glass reads hue 38; a lit candle flare clips 1.8 per cent. The
 platforms' upload encodes are not in hand. The film will be re-encoded to
-4:2:0 for the awards upload portal and for social.
+4:2:0 for the website and for social.
 
 Say how you build the look, what you protect and measure on the bottle and
 how, what grain and halation survive the re-encode and at what strength,

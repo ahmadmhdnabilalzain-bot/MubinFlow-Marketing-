@@ -1505,21 +1505,21 @@
   ]},
   {"file":
    "deliver-the-film.md",
-   "hash":"h0f09b3d0d5",
+   "hash":"hde97effd58",
    "tags":[
-   "checks","file","film","change","destinations","director","pass",
-   "deliver"
+   "checks","file","destinations","film","change","director","pass",
+   "client's"
   ],"sections":[
    [1,1,"Playbook: deliver the film"],
    [5,2,"Trigger"],
    [16,2,"Inputs"],
    [21,2,"Steps"],
-   [52,2,"Decision points"],
-   [67,2,"Quality gate"],
-   [72,2,"Output"],
-   [76,2,"Failure modes"],
-   [82,2,"Effort"],
-   [86,2,"Choosing"]
+   [54,2,"Decision points"],
+   [69,2,"Quality gate"],
+   [74,2,"Output"],
+   [78,2,"Failure modes"],
+   [84,2,"Effort"],
+   [88,2,"Choosing"]
   ]},
   {"file":
    "drive-the-edit-suite.md",

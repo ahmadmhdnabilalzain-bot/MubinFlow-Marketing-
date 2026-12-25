@@ -162,3 +162,12 @@ Expected answer: Out of focus at the key moment, faces in shadow, speech
 unintelligible, wrong orientation, under about 1080p, or a person shown
 without a consent form on file. [judgment]
 File: `phone-shooting.md`
+
+### Q20
+Which fields go on a signed consent form for a person filmed, and who signs
+for someone under 18?
+
+Expected answer: Name, contact, shoot date, uses allowed (channels, paid use,
+length, territory), signature and right to withdraw; a parent or guardian
+signs for anyone under 18. [judgment]
+File: `permits-and-consent.md`

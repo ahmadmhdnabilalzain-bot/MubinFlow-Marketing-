@@ -447,7 +447,7 @@ Built: 2 rows. Partly built: 13. Not built: 8. Rows: 23.
 - Pass line: every page passes or fails on a named test; the pilot size and
   stop line are stated.
 - Taught in: `frameworks/programmatic-seo-guardrails.md`,
-  `playbooks/store-seo.md`, `marketplace-and-feed-seo.md`,
+  `playbooks/store-seo.md`, `product-feed-seo.md`,
   `frameworks/duplicates-facets.md`.
 - State: not built
 - Backed by: skills/seo-specialist/frameworks/programmatic-seo-guardrails.md

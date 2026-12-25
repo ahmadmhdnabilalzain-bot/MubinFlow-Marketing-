@@ -225,7 +225,7 @@ S10 and S11 were corrected. S13 to S19 are new.
 - Pass line: every line fits its shot; the panel finds 0 lines that
   drift over 3 frames. Reference: a published dubbing studio method.
 - State: partly built
-- Taught in: playbooks/dub-an-arabic-film.md, playbooks/foley-and-adr-request.md
+- Taught in: playbooks/dub-an-arabic-film.md, playbooks/foley-request.md
 - Backed by: skills/sound-design/playbooks/dub-an-arabic-film.md,
   skills/film-editor/frameworks/picture-side-of-a-dub.md,
   packages/media-gen/src/eleven-dub.ts

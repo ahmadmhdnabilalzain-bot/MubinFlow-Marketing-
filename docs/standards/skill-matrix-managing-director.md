@@ -90,9 +90,11 @@ Built: 1 row. Partly built: 8. Not built: 1. Rows: 10.
 - Measured by: evals rubric; the proposal checklist.
 - Pass line: rubric level 3 on both; the reply names what would change
   the answer and names a service we sell; no free strategy sent.
-- Taught in: examples/decline-note-sahaab.md
+- Taught in: playbooks/answer-an-enquiry.md, 
+  examples/decline-note-sahaab.md
 - State: partly built
 - Backed by: 
+  skills/managing-director/playbooks/answer-an-enquiry.md,
   skills/managing-director/examples/decline-note-sahaab.md,
   evals/managing-director/rubric.md
 - Gap: no scored run; no trial against a real enquiry set.
@@ -164,8 +166,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
 - Pass line: the reader accepts tone and terms with no change; dates
   and working days match the calendar test.
 - Taught in: frameworks/arabic-and-uae-leadership.md,
-  playbooks/rooms-and-representation.md, playbooks/coaching-and-storytelling.md,
-  playbooks/new-services.md
+  playbooks/rooms-and-representation.md, playbooks/coaching-and-storytelling.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/gulf-calendar-work.ts,
   packages/engine/tests/marketing/gulf-calendar-work.test.ts,

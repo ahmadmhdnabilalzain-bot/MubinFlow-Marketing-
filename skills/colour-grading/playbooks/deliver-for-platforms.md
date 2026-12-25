@@ -81,9 +81,6 @@ change one thing at a time in the order: tag, range, bitrate, grade.
 
 - One film to web and phones: one graded master, several exports. Not
   one grade per platform: they drift apart in the archive.
-- A TV spot with a channel sheet: the sheet's limits and R 103, then
-  the file. Not the social ceiling: it is stricter on peaks and looser
-  on range.
 - A client who sees "a different colour" on one phone: diagnose by the
   order above on that phone's player. Not a regrade.
 - A deliberately dark or flat film: test the stored copy at the

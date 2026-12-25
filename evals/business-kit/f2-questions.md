@@ -149,3 +149,85 @@ on the sheet without checking again. `library/f2/paper-stocks.md`.
 proof?
 A physical stamp impression beside a physical swatch: stamp ink spreads
 and darkens. Not an on-screen preview. `library/f2/colour-and-proofs.md`.
+
+### F19 What does a caliper of 4 mils on a card stock sheet come to in
+microns?
+101.6 microns (1 mil is 25.4 microns). `library/f2/paper-stocks.md` [S5228].
+
+### F20 A sheet's weight is given in gsm. What does that figure measure, and
+what does it not?
+Mass per square metre, not thickness. `library/f2/paper-stocks.md`.
+
+### F21 How is a cut line drawn in the artwork?
+A spot swatch named CUT, magenta preview, 0.25 pt stroke, overprint, on its
+own layer. `library/f2/finishes-reference.md` [S5211].
+
+### F22 Which paper condition is FOGRA52, and what does a sheet without
+brighteners print?
+Uncoated with optical brighteners; without them the white differs and the
+colour is yellower. `library/f2/paper-stocks.md` [S5204].
+
+### F23 What is work and turn, and what must the item fit?
+One plate prints one side, the sheet is flipped left to right and printed
+again with the same plate; the item must fit half the sheet.
+`library/f2/imposition.md`.
+
+### F24 What two page boxes must a PDF for imposition carry, and how is it
+checked?
+TrimBox and BleedBox, BleedBox larger than TrimBox; check with `pdfinfo -box`.
+`library/f2/imposition.md`.
+
+### F25 A letterhead file and a card file go to the printer. How is each file
+laid out?
+One item per page at trim plus bleed, same page size throughout; singles for
+imposition. `library/f2/imposition.md`.
+
+### F26 What happens to a PMS colour converted to CMYK?
+It may leave its gamut and go dull, so the brand guide lists the CMYK build,
+the spot and the screen value separately.
+`library/f2/colour-and-proofs.md`.
+
+### F27 Which finish on a matt card shows a gloss logo, and how is it drawn?
+Spot UV over matt lamination, with shapes overlapping the print, on its own
+named spot channel. `library/f2/finishes-reference.md`.
+
+### F28 How far from cut and fold lines does a die maker want text kept?
+At least 1 mm, and our card and fold margins still apply.
+`library/f2/finishes-reference.md` [S5212].
+
+### E19 (expert) Two card stocks weigh the same, yet one feels much thicker.
+Why, and which figure goes into a spine or creep sum?
+Uncoated at one weight is about 1.5 times thicker than gloss coated
+(292 against 190 microns at 80 lb cover); use caliper, not weight.
+`library/f2/paper-stocks.md` [S5227].
+
+### E20 (expert) A card has a dark solid matt face and lives in a pocket.
+What goes wrong and what do you change?
+It scuffs to grey at the edge; use soft-touch or a varnish, or edge-paint.
+`library/f2/finishes-reference.md`.
+
+### E21 (expert) The back of a double-sided letterhead shows through in a
+window light. What was missed and what is the starting sheet?
+Opacity: test a printed sample held against light; start at 100 gsm uncoated.
+`library/f2/paper-stocks.md`.
+
+### E22 (expert) A thin card laminated on one side curls in a humid room.
+What do you ask the printer for?
+Stock kept sealed until the press, lamination on both sides or a balanced
+finish, and flat delivery in sealed packs. `library/f2/paper-stocks.md`.
+
+### S9 (selection) 60 letterheads with a two-colour logo are needed
+next week. Which process, and why not offset?
+Digital toner: a short run has no plate set-up to repay; offset costs plates
+and a day or more. `library/f2/print-processes.md` [S5218][S5219].
+
+### S10 (selection) 2,000 name cards of one design, a flat brand green, on
+dark stock. Process and why not the others?
+Screen: thick opaque ink on dark stock. Not digital: a toner press only
+simulates a spot colour. Ask the printer for quotes if offset is offered.
+`library/f2/print-processes.md`.
+
+### S11 (selection) A card the owner wants to write on, with a warm feel.
+Which stock, and why not soft-touch?
+300 gsm uncoated: writable and warm; a film repels a pen.
+`library/f2/paper-stocks.md`.

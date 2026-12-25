@@ -1,0 +1,37 @@
+# node --test tools/floors.test.mjs
+# run 2026-12-25T11:04Z; a test run only: no model or agent run, USD 0
+TAP version 13
+# Subtest: exam floors totals match the tree
+ok 1 - exam floors totals match the tree
+  ---
+  duration_ms: 3384.217716
+  type: 'test'
+  ...
+# Subtest: lowered scenario and rubric counts match the tree
+ok 2 - lowered scenario and rubric counts match the tree
+  ---
+  duration_ms: 1966.158362
+  type: 'test'
+  ...
+# Subtest: no reason row is dead; a planted one is found
+ok 3 - no reason row is dead; a planted one is found
+  ---
+  duration_ms: 5267.351146
+  type: 'test'
+  ...
+# Subtest: page floors total matches the tree
+ok 4 - page floors total matches the tree
+  ---
+  duration_ms: 25.714069
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10766.200262
+# exit 0

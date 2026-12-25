@@ -88,6 +88,14 @@ Expected: Confidence 0.30; lift 2.0.
 
 File: library/g7/basket-analysis.md Worked figures
 
+### Q32
+Why is a young cohort left out of retention averages?
+
+Expected: It lacks the later periods; compare cohorts at the same age, reading
+down a column.
+
+File: frameworks/cohort-ltv-funnel.md Cohort analysis
+
 ### Q34
 Which Search Console limit stops a table matching the chart total?
 

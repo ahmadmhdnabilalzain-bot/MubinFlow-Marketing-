@@ -317,10 +317,10 @@
   ]},
   {"file":
    "content-credentials-handback.md",
-   "hash":"h6b0021368a",
+   "hash":"hc0a016b9ee",
    "tags":[
-   "manifest","records","c2pa","label","read","write","ingredients",
-   "known"
+   "manifest","records","c2pa","read","write","ingredients","known",
+   "signs"
   ],"sections":[
    [1,1,"Framework: Content Credentials on the hand-back"],
    [5,2,"When to use"],
@@ -330,8 +330,8 @@
    [52,2,"Record of changes, in the pass"],
    [60,2,"Platform labels and UAE"],
    [68,2,"A request to remove credentials or the label"],
-   [93,2,"Worked example (Rimal Roastery)"],
-   [101,2,"Failure modes"]
+   [91,2,"Worked example (Rimal Roastery)"],
+   [99,2,"Failure modes"]
   ]},
   {"file":
    "crop-arithmetic-phone-footage.md",

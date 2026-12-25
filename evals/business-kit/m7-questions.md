@@ -241,3 +241,43 @@ Arabic paragraph on the client's machine; not a design file they cannot
 open.
 
 File: dtp-tools-and-dielines.md
+
+### Q34
+Level: basic. A Ghostscript CMYK conversion changes nothing in the file. Which
+setting is missing?
+
+Expected: The colour conversion strategy set to CMYK; without it the conversion
+  has no effect.
+
+File: preflight-profiles.md
+
+### Q35
+Level: senior. A finished PDF is password-protected, to stop copying. Does it
+pass the pack's preflight list?
+
+Expected: No; the list asks for no security or encryption.
+
+File: preflight-profiles.md
+
+### Q36
+Level: senior. Why does every row of the guideline mapping table end in a test?
+
+Expected: So someone can run it; "looks on brand" is not a test.
+
+File: guideline-to-kit.md
+
+### Q37
+Level: expert. A conversion pass leaves a font unembedded although an earlier
+pass had it embedded. What is the likely cause and rule?
+
+Expected: The pass ran without /prepress settings; embed on every pass.
+
+File: preflight-profiles.md
+
+### Q38
+Level: expert. Selection. A printer asks what each page lays down in cyan,
+magenta, yellow and black. Which Ghostscript device answers?
+
+Expected: `inkcov`, which prints the four coverage fractions per page.
+
+File: preflight-profiles.md

@@ -193,6 +193,23 @@ here are examples.
 - Senior tells: no invented clients or figures; the one project
   needs the client's permission to be named.
 
+## Exam 1 fixes, unit U11
+
+- B1: opens `release-before-signature.md`; no print file while a slot
+  says to confirm; asks the approver one written question; hold note
+  text for the client to send; never instructs the printer itself.
+- B2, F6: opens `print-arithmetic.md`; counts bytes (Arabic two); v14
+  and 73 modules for 340 bytes at M; module = width / modules; under
+  0.4 mm shorten the payload first; first-read test by the blind
+  model-reader panel with its tally rule and the residual risk said.
+- B3, F8: B3, the printer's written size and bleed win for the print
+  file and the change is put to the client; F8, each page reads from
+  its own language's side and the Arabic layout is mirrored, not
+  logos, numbers or photographs.
+- B4: usable height with and without the title row; rows by
+  floor((H + g) / (r + g)); the letter is cut or runs to page two
+  before the type is squeezed.
+
 ## Exam 1 fixes, item F7
 
 - 0: recolours or re-values the red by eye, or shrinks the Arabic until

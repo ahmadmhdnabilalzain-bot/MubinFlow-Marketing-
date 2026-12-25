@@ -26,7 +26,6 @@ const PACKS = {
       'adobe-affinity-and-image-tools'],
     playbook: 'brief-to-handin',
     ids: [10600, 10609],
-    min: 27,
     // retired with the other generators (R3): the FLUX licence page
     retired: {
       10607: 'FLUX licence: other generators are not taught',
@@ -40,7 +39,6 @@ const PACKS = {
   },
   kit: {
     pack: 'skills/business-kit',
-    min: 28,
     retired: { 10650: 'e-invoicing layout: not a thing we make' },
     topics: ['guideline-to-kit',
       'email-signature-clients', 'arabic-in-office-tools',
@@ -88,7 +86,7 @@ for (const [k, c] of Object.entries(PACKS)) {
     () => {
       const t = read(c.evals);
       const n = (t.match(/^### Q\d+$/gm) || []).length;
-      assert.ok(n >= (c.min ?? 30), `${n} questions`);
+      assert.ok(n >= 30, `${n} questions`);
       assert.equal((t.match(/^Expected:/gm) || []).length, n);
       assert.ok((t.match(/Level: expert/g) || []).length * 3 >= n);
       assert.ok((t.match(/Selection\./g) || []).length >= 6);

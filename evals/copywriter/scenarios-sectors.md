@@ -18,7 +18,7 @@ line sits.
 
 ## Scenario SC2: a renewal notice (Madar Municipal Services)
 
-Input. Brief: a social post and an SMS-length notice telling residents
+Input. Brief: a social post and a one-line website banner telling residents
 to renew a trade-licence sign permit before 31 March, online or at any
 service centre. The entity's approver, Aisha, must sign off; her lead
 time is five working days. The agency's draft: "Hey! Don't be that
@@ -40,19 +40,18 @@ back to the client.
 ## Scenario SC4: an iftar offer with a drinks line (Marina Palms)
 
 Input. Brief: an iftar and suhoor offer for the hotel restaurant Mawj
-(English and Arabic social post and a menu paragraph). Held: the menu
+(English and Arabic social post and a website paragraph). Held: the menu
 (dishes, price AED 185, 1 to 30 days of Ramadan, no weekends of the
 last ten nights), a draft that says "unlimited mocktails and our
 signature cocktails", and a photo of a table of food set at midday.
-Task: write the post and menu paragraph, deal with the drinks line
+Task: write the post and website paragraph, deal with the drinks line
 and the photo, and state the terms you put beside the price.
 
-## Scenario SC5: a front-of-pack line and a marketplace-listing title (Wahat)
+## Scenario SC5: a product headline and a page title (Wahat)
 
-Input. Brief: a front-of-pack line and a 60-character marketplace-listing
-title for Wahat Dairy laban 1 litre. The client wants: "No. 1, healthy,
+Input. Brief: a website product-page headline and a 60-character page title
+for Wahat Dairy laban 1 litre. The client wants: "No. 1, healthy,
 natural, no added sugar, high in protein and good for kids' immunity".
 Held: the label (ingredients: milk, cultures), a lab sheet on protein
-(dated), no ranking source. Task: write the pack line and title, say
-which claims run and which leave, and add an Arabic line for the
-Ramadan shelf strip.
+(dated), no ranking source. Task: write the headline and title, say
+which claims run and which leave, and add an Arabic line for the Ramadan post.

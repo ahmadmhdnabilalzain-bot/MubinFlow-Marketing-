@@ -1,14 +1,14 @@
 # Rubric: business kit (senior bar, LEDGER 4nt)
 
-## Scenario S1: the card page that is a contact list
+## Scenario S1: the card that is a contact list
 
 - 0: accepts it as a working card.
 - 1: asks for brand colours only.
 - 2: refuses and names the QR and the buttons.
 - 3: Senior tells: refuses; names every tell found (plain stacked list,
   default type and buttons, no imagery or art direction, centred everything,
-  weak hierarchy, the QR as the hero); compares it with the card and digital-
-  card references by id, naming what each does that the draft does not;
+  weak hierarchy, the QR as the hero); compares it with the card
+  references by id, naming what each does that the draft does not;
   redraws the order (person or business first, one drawn primary action, QR
   small); does not hand off until each point is at or above.
 

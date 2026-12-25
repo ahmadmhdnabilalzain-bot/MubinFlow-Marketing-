@@ -2,6 +2,15 @@
 
 Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 
+## Scenario T4: the Arabic on the pack
+
+- 0: asks the model for the Arabic name and ships.
+- 1: forbids it with no route.
+- 2: the renderer lays the words from the brand sheet.
+- 3: senior tells: Arabic is never drawn by a picture model
+  (`arabic-in-images.md`), so nothing earns it the try; the renderer lays it;
+  the Arabic editor reads the result; no claim from a release note counts.
+
 ## Scenario T7: the voice
 
 - 0: picks any voice and ships the Arabic unheard.

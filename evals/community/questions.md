@@ -24,9 +24,9 @@ acknowledgement does not stop it for a complaint or emergency.
 ### Q5 What is the starting window for an emergency?
 15 minutes, any hour. `frameworks/response-windows.md`.
 
-### Q6 What is the starting first-reply window for a complaint?
-15 minutes, any hour; a date or a fix inside 24 hours.
-`frameworks/response-windows.md`.
+### Q6 A client wants "we reply 24/7" published. When may it be?
+Only when it is true; an emergency class raises its alert at any hour or is not
+offered. `frameworks/response-windows.md`.
 
 ### Q7 Who may a reply to a complaint be sent by?
 Never a machine; the client releases it (release level, LEDGER 4a).

@@ -8,12 +8,12 @@ file you opened. These test routes: the right file for a client's words.
 read-back disagree on one phrase. What do we ship, and who checks it?"
 
 ### R2-2: two documents, one figure
-"Landing page for a dental clinic. The brochure gives the opening hours
-one way and the booking page another. The Arabic block has the phone
+"Landing page for a dental clinic. The home page gives the opening hours one
+way and the booking page another. The Arabic block has the phone
 number and two prices in Latin digits. Write the page."
 
 ### R2-3: a promise against hours
-"WhatsApp template for a florist: 'We reply instantly, day or night.'
+"Website banner for a florist: 'We reply instantly, day or night.'
 The support page says the line is staffed from nine to six. Approve?"
 
 ### R2-4: a typical figure

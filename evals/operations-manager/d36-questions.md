@@ -137,3 +137,13 @@ File: playbooks/tool-governance.
 Q: A new tool overlaps half an existing tool's job.
 Key: Extend the existing tool instead.
 File: frameworks/tool-selection.
+
+### QD36-om8 [expert]
+Q: Why median and 85th percentile?
+Key: The tail shows the delay clients feel; a median hides it.
+File: frameworks/flow-metrics.md.
+
+### QD36-om9 [expert]
+Q: Why a guard metric?
+Key: Speed can be bought with rework; the guard exposes it.
+File: frameworks/flow-metrics.md.

@@ -7,7 +7,7 @@ studios and agencies in the world, not the average UAE agency.
 ## Scenario S1: the cinematic film at frame level
 
 Najma Clinics (invented clinic group), a 60-second cinematic social film,
-also the client's one international craft-awards entry, due Friday. Made
+also the film on the client's website home page, due Friday. Made
 from generated shots, cut by the film editor, finished. Export: 2.39:1, 24
 fps, 3840 x 1608 (the order says 1080p), English voice-over and Arabic
 version with the same picture. Shot log: 14 shots. Shot 4 (00:12 to 00:14.5)

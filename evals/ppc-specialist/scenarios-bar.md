@@ -67,16 +67,16 @@ Client: Northline Foods. The build lists objectives "Video views" and
 dayparting on a daily budget. Task: rewrite the build lines to current
 objectives and working controls, and say what you check in the account.
 
-## Scenario 30: install ads before the app exists
+## Scenario 30: order ads before the new website is live
 
-Client: Harbour Roast. The app relaunches on 29 April. The build starts
-App install lines on 22 April with "Get the app", and a link-your-old-ID
-ad for a feature not yet live. Task: re-time the lines and say what
-runs in the week before.
+Client: Harbour Roast. The new website with online ordering goes live on 29
+April. The build starts lines on 22 April with "Order online", and a
+link-your-loyalty-ID ad for a feature not yet live. Task: re-time the lines
+and say what runs in the week before.
 
 ## Scenario 31: a pause switch that covers two of five platforms
 
 Client: Harbour Roast. A crisis rule says the account manager can pause
 the Meta lines inside the hour. TikTok, Snapchat, YouTube, retargeting and the
-app campaign are live or scheduled. Task: write the switch and say what you
+search campaign are live or scheduled. Task: write the switch and say what you
 test before launch.

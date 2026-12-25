@@ -85,9 +85,7 @@ never asks a desk person to.
    the law's rule, listed for the Social Media Manager and Compliance;
    (c) the provenance record of the edits, which is the pass's record
    of changes. Only (a) can be reduced, by Compliance's say.
-4. A cinema trailer's label rules are not the same as an online
-   cut's: the later online cut carries the platform's label rule.
-5. Write the record of changes anyway: each element with its
+4. Write the record of changes anyway: each element with its
    ingredient id ([licensed-element log](licensed-element-log.md)).
 
 ## Worked example (Rimal Roastery)
