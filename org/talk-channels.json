@@ -315,8 +315,8 @@
    "id": "arabic-pass",
    "road": "tools",
    "gate": "tools",
-   "built": false,
-   "opener": "the English writer",
+   "built": true,
+   "opener": "the writer of the piece",
    "answerer": "the Arabic seat",
    "confirm": "the writer confirms the Arabic says what was meant",
    "sites": [
@@ -330,6 +330,8 @@
     "tools/lib/site-home.mjs",
     "tools/lib/site-faq.mjs",
     "tools/lib/brief-arabic.mjs",
+    "tools/lib/site-arabic-confirm.mjs",
+    "tools/lib/brief-arabic-talk.mjs",
     "tools/lib/site-gate-lines.mjs"
    ]
   },
