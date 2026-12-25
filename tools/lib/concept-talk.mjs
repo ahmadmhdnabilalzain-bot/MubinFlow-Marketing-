@@ -2,6 +2,8 @@
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
 import { ruledText } from './talk-state.mjs';
+import { unfinished } from './talk-unfinished.mjs';
+import { readOrderFile } from './hand-edit.mjs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { stampTalk } from './media-talk.mjs';
@@ -14,6 +16,12 @@ const MAKER = 'creative-director';
 const RULING = ' stands true: the document stands; stands false: it '
   + 'is not filed).';
 const UNLIKE = /the judge rates the difference/;
+
+/** The judgement's gate faults without the distinctness judge's own,
+ * for the version a ruling let stand on them. */
+export const liftRuled = (c, faults) => (
+  c.lifted === c.doc.record.envelope.version
+    ? faults.filter((f) => !UNLIKE.test(f)) : faults);
 
 /** Each matter: who raised it, its faults in a judgement, and whether
  * that judgement read the matter at all. */
@@ -38,6 +46,37 @@ const door = (base, deps) => ({ agent, ...q }) => withUsage({
   actions: ['judge:page-layout'], job: base.job, step: 'concept-talk',
   role: agent, service: 'website', root: deps.jobsRoot },
 () => (deps.ask ?? claudeAsk)({ ...q, step: 'review' }));
+
+/** Only the confirmation a ruled talk still misses is asked, before
+ * anything is made or reviewed again and after the talk's own round. The
+ * refusal where it stays missing; the helper files and removes its row. */
+export async function heldBefore(c, base, deps) {
+  const { rule, have } = doorSeats(door(base, deps), RULING);
+  try {
+    for (const name of Object.keys(MATTERS)) {
+      await unfinished({ talks: c.talks.talks, save: c.talks.save,
+        order: c.order.jobNumber ?? base.job,
+        matter: `${base.job}/concept-${name}`, file: c.orderFile,
+        channel: 'concept-judge', rule, have });
+    }
+  } catch (e) {
+    if (!e.held) throw e;
+    return `make-talk-held: ${e.message}`;
+  } finally {
+    sameRows(c, `${base.job}/concept-`);
+  }
+  return undefined;
+}
+
+/** The order in memory takes these matters' held rows as the file now has
+ * them, so that writing it later brings back none that was taken away. */
+function sameRows(c, prefix) {
+  const mine = (r) => r.kind === 'held' && r.matter?.startsWith(prefix);
+  const rows = [
+    ...(c.order.approvals ?? []).filter((r) => !mine(r)),
+    ...(readOrderFile(c.orderFile).approvals ?? []).filter(mine)];
+  if (rows.length || c.order.approvals) c.order.approvals = rows;
+}
 
 /** Ruled against: the maker makes the document again under the ruling; the
  * same document again is no act. */
