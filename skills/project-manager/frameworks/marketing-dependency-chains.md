@@ -66,7 +66,7 @@ first optimisation window.
 `cro-audit` (only when the page replaces or changes an existing page)
 -> page brief (ppc-specialist; also needs the
 `optimisation-plan`) -> copy and design for the page ->
-`landing-page-build` (web-developer; also needs `measurement-plan`) ->
+`website-build` (web-developer; also needs `measurement-plan`) ->
 `qa-report`
 (web-developer, signed by operations-manager) -> tracking test ->
 client approval -> publish.

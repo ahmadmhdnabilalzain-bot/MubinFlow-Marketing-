@@ -50,7 +50,7 @@ targets are [judgment]; set them from the report's own baseline):
   cent); share of critical-path float at or above 15 per cent; estimate
   accuracy (hours planned against logged, ratio within 0.9 to 1.15);
   email reminders sent every 24 hours; client dates met.
-- Web developer: first-pass yield on `landing-page-build` and `qa-report`
+- Web developer: first-pass yield on `website-build` and `qa-report`
   against the gates; page speed within budget; rollback tested before
   each release; defects found after release (target zero for tracking
   and consent). The web gates stay untested in the product until the

@@ -74,7 +74,8 @@ describe("the form's Meta destination", () => {
     expect(await forms.save(CLIENT, ORDER, { ...FORM, goal: "sales" }))
       .toMatchObject({ ok: false });
     const nometa = { ...bare, platforms: [{ platform: "tiktok",
-      adAccount: null }], accounts: { "tiktok-identity": "yes" } };
+      adAccount: null }], accounts: { "tiktok-identity": "yes" },
+      monthlyAdBudgetAed: 6000 };
     expect(await forms.save(CLIENT, "o2", { ...nometa,
       goal: "awareness" })).toMatchObject({
       ok: true });

@@ -18,7 +18,7 @@ these sites on film.
 
 ## Grade: weekend or agency-scale
 
-Every build states its grade in the `landing-page-build` record:
+Every build states its grade in the `website-build` record:
 `grade: { level, premium, authored3d: [{ ref, what }] }`.
 
 - **weekend** is the default. It is what one agent can ship with

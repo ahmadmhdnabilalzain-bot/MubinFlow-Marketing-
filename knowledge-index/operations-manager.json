@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4c59852871",
+   "hash":"c64fa3b821",
    "tags":[
    "read","playbooks","client","tool","frameworks","operations","dates",
    "load"
@@ -248,11 +248,11 @@
   ]},
   {"file":
    "signoff-landing-page.md",
-   "hash":"edf31eb548",
+   "hash":"47b78ffe0e",
    "tags":[
    "link","match","test","approved","arabic","claims","copy","correct"
   ],"sections":[
-   [1,1,"Checklist: sign off a landing-page-build"]
+   [1,1,"Checklist: sign off a website build"]
   ]},
   {"file":
    "signoff-project-plan.md",
@@ -1194,7 +1194,7 @@
   ]},
   {"file":
    "sign-off-gates.md",
-   "hash":"a9c26e82ed",
+   "hash":"50672b0f40",
    "tags":[
    "checklist","checks","sign-off","signs","gates","operations","dates",
    "manager"
@@ -1202,7 +1202,7 @@
    [1,1,"Sign-off gates"],
    [14,2,"Who signs what (per org/artifacts.json)"],
    [27,2,"project-plan"],
-   [43,2,"landing-page-build"],
+   [43,2,"website-build"],
    [56,2,"qa-report"],
    [65,2,"monthly operations figures and sop (before the Managing…"],
    [75,2,"Decision points"],
@@ -1228,7 +1228,7 @@
   ]},
   {"file":
    "team-leadership.md",
-   "hash":"4b33a4e849",
+   "hash":"9fe86bbf05",
    "tags":[
    "plan","covers","cent","report","date","manager","managing","monthly"
   ],"sections":[

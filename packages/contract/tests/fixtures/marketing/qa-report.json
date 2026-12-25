@@ -9,7 +9,7 @@
     "status": "signed-off",
     "builtFrom": [
       {
-        "artifact": "landing-page-build",
+        "artifact": "website-build",
         "version": 1
       },
       {
@@ -25,11 +25,6 @@
       {
         "by": "seo-specialist",
         "verdict": "agree",
-        "date": "2026-12-05"
-      },
-      {
-        "by": "cro-specialist",
-        "verdict": "change",
         "date": "2026-12-05"
       }
     ],

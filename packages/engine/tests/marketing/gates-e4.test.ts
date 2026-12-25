@@ -49,8 +49,7 @@ describe("scope in the gates", () => {
   it("a need on a document out of scope is no gate", () => {
     const apart = (x: Id, n: MarketingNeed) => {
       const s = marketingServiceOf(n.artifact);
-      return s !== marketingServiceOf(x) && s !== "always"
-        && s !== "agency-only";
+      return s !== marketingServiceOf(x) && s !== "always";
     };
     const gated = ids.find((x) => marketingCatalogueEntry(x)?.inProduct
       && row(x).needs.some((n) => apart(x, n)))!;

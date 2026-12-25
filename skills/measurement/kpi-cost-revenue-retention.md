@@ -13,9 +13,9 @@ Companions: [reach and engagement](kpi-reach-engagement.md),
 - Lines 20-65: CPM, CPC, CPL, CPA.
 - Lines 66-95: revenue, AOV, ROAS.
 - Lines 96-127: churn and repeat rate.
-- Lines 128-151: email and messaging metrics.
-- Lines 152-159: what to do when figures differ.
-- Lines 160-170: what usually goes wrong.
+- Lines 128-149: messaging metrics.
+- Lines 150-157: what to do when figures differ.
+- Lines 158-169: what usually goes wrong.
 
 ## Cost metrics
 

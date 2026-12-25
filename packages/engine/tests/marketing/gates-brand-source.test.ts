@@ -7,8 +7,8 @@ import { marketingClientFacts } from "../../src/marketing/conditions";
 
 // LEDGER 4lu: an existing brand is kept; no brand means the logo job
 // comes first. The concept, its pictures and the visuals wait for it.
-const SCOPE = MarketingServiceId.options.filter((x) => x !== "agency-only"
-  && x !== "logo-identity");
+const SCOPE = MarketingServiceId.options.filter((x) =>
+  x !== "logo-identity");
 const have = (...ids: MarketingArtifactId[]): MarketingHave[] =>
   ids.map((artifact) => ({ artifact, version: 1,
     status: "signed-off" as const, clientApproved: true,
@@ -18,7 +18,7 @@ const ask = (id: MarketingArtifactId, h: MarketingHave[], c: string[]) =>
   marketingCanStart(id, h, { scope: SCOPE, period: "2026-12-01-31d",
     conditions: c, order: "acme-job-1",
     orders: [{ id: "acme-job-1", paid: true }] });
-const facts = (job: Parameters<typeof marketingClientFacts>[2]) =>
+const facts = (job: Parameters<typeof marketingClientFacts>[1]) =>
   marketingClientFacts([], job);
 const missing = (r: ReturnType<typeof ask>) => r.missing.map((m) =>
   m.artifact);

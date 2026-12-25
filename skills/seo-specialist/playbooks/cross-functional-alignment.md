@@ -3,7 +3,7 @@
 Trigger: a new site, redesign, new template, new feature, content
 programme or sprint; any change that touches pages Google reads. Inputs:
 `client-brief`, `marketing-strategy`, `keyword-map`,
-`landing-page-build`, `copy-deliverable`, `qa-report`, the developer's
+`website-build`, `copy-deliverable`, `qa-report`, the developer's
 backlog.
 Output: an SEO requirements section in the brief, annotated wireframes,
 tickets in a `seo-change-set`, an editorial checklist, review verdicts.

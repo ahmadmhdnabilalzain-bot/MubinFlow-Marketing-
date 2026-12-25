@@ -2,14 +2,6 @@
 
 Part 6 of 7.
 
-## Lifecycle
-
-#### `client-brief`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: intake.
-Needs: none.
-
 #### `access-checklist`
 Service: always. Cadence: once.
 Client approval: none. Release: yes, by agent (account-manager).
@@ -282,6 +274,12 @@ Screen: shown to the client.
 Needs: status-report, performance-report.
 
 #### `escalation`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
+#### `sop`
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.

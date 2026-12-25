@@ -5,7 +5,6 @@ import type { Evidence, Finding, Level, Owner } from "./types";
 type Meta = [Level, Owner, string, string];
 const SEO: Owner = "seo-specialist";
 const WEB: Owner = "web-developer";
-const COPY: Owner = "copywriter";
 const ARB: Owner = "arabic-editor";
 
 export const RULES: Record<string, Meta> = {
@@ -104,7 +103,7 @@ export const RULES: Record<string, Meta> = {
     "Fix or remove each image address."],
   "no-contact-route": ["medium", WEB, "No way to get in touch on home",
     "Put a phone number, WhatsApp link, email or form on the home page."],
-  "cro-cta-missing": ["medium", COPY, "No call to action found",
+  "cro-cta-missing": ["medium", WEB, "No call to action found",
     "Add one clear action (book, call, order, WhatsApp) near the top."],
   "cro-cta-below-fold": ["medium", WEB,
     "The first call to action comes late in the page",

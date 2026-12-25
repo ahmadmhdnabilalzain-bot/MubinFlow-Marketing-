@@ -528,13 +528,6 @@
      "where": "skills/client-onboarding/frameworks/scope-and-rounds.md:23",
      "says": "all in one, and plus full rework",
      "becomes": "after decision"
-    },
-    {
-     "where": [
-      "skills/account-manager/playbooks/standalone-service-orders.md:11"
-     ],
-     "says": "both offered",
-     "becomes": "after decision"
     }
    ]
   },

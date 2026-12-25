@@ -47,6 +47,7 @@ test('the logo order kit is the full kit: the file matrix',
     const have = new Set(kit.files.map((f) => f.path));
     const id = BKK.parseIdentity(identityOf(r, sheet));
     const lks = BKK.lockupNames(id);
+    assert.ok(BKK.MATRIX.length > 0);
     for (const row of BKK.MATRIX) {
       for (const p of row.paths(id.slug, lks)) {
         // print PDFs wait for Ghostscript and a profile (listed pending)

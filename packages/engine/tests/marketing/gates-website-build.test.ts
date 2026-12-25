@@ -6,7 +6,7 @@ import { marketingLifecycleRow } from "../../src/marketing/common";
 
 // LEDGER 4jq: the build starts only on the website brief the client
 // approved. Named by id, so no other row can stand in for it.
-const SCOPE = MarketingServiceId.options.filter((x) => x !== "agency-only");
+const SCOPE = MarketingServiceId.options;
 const needs = marketingLifecycleRow("website-build")!.needs;
 const have = (over: Partial<MarketingHave> = {}): MarketingHave[] =>
   needs.map((n) => ({ artifact: n.artifact, version: 9,

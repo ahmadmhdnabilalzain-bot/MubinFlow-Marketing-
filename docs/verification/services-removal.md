@@ -529,3 +529,8 @@ kept under a label is not removed. 136 files by folder.
   `website-build`, under the same limits and picture rules.
 - A website build unlocks the picture plan of the piece `website` only.
 - Nothing starts a `generation-plan` for a website order, on main or now.
+
+## Manual check before launch
+
+- A database row written before 25 Dec with a removed value is returned as
+  it is and cannot be written again. Check the staging database.

@@ -32,11 +32,33 @@ function routing(r: unknown): unknown {
     state: "recorded", was };
 }
 
-/** How a client came is no longer kept: only proposals differed. */
+/** Keys a stored record may still hold although its type dropped them
+ * (LEDGER 5di). Each is dropped on a read only at the one value that
+ * changes nothing; any other value is refused by name. A new write with
+ * the key is refused by the type itself. */
+const RETIRED: Record<string, Record<string, unknown>> = {
+  profile: { cameBy: "self-serve" },
+};
+
+const held = (r: unknown) => (r !== null && typeof r === "object"
+  ? r as Record<string, unknown> : {});
+
+/** Why a stored record cannot be read, or null. */
+export function marketingStoredRefusal(collection: string,
+  record: unknown): string | null {
+  const r = held(record);
+  for (const [key, ok] of Object.entries(RETIRED[collection] ?? {})) {
+    if (Object.hasOwn(r, key) && r[key] !== ok) {
+      return `the stored ${collection} holds the retired key "${key}" as `
+        + `${JSON.stringify(r[key])}, which is not read`;
+    }
+  }
+  return null;
+}
+
 function profile(r: unknown): unknown {
-  const p = z.looseObject({ cameBy: z.string() }).safeParse(r);
-  if (!p.success) return r;
-  const { cameBy: _, ...rest } = p.data;
+  if (held(r)["cameBy"] !== "self-serve") return r;
+  const { cameBy: _, ...rest } = held(r);
   return rest;
 }
 

@@ -5,8 +5,12 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-54 commits touched the pool's map, scope, cards or door in the last day:
+58 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate on the joined head, pool map and index included [skip ci]
+- Settle the joined head after the share merges [skip ci]
+- Mend the lines the review returned and drop two profile studies [skip ci]
 - Drop the old subject aliases and recast one eval case [skip ci]
+- Mend the 4so, 4tw and 4vi rules to the five services (5di) [skip ci]
 - Rename the subject id in the newest ingest records [skip ci]
 - Cut unsold services from the protocol and standards [skip ci]
 - Prune ingest and baseline records of files that are gone [skip ci]
@@ -14,23 +18,18 @@ token is counted as four characters unless a line says it was measured.
 - Regenerate after the joins; keep register kinds under 80 [skip ci]
 - Call the held subject pictures-and-video [skip ci]
 - Retire 4so's talent exception under 5di [skip ci]
-- Clear removed-service words from packs and exams; allow exact lines [skip
-  ci]
-- Ledger: retire the entries 5di replaced whole [skip ci]
-- Merge w-org-23; give each tools test file a time limit [skip ci]
-- Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 395 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 668 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-1932 sources, 11739 KB.
+1932 sources, 11737 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 27 | 201 KB |
-| craft | 885 | 5922 KB |
+| rules | 27 | 200 KB |
+| craft | 885 | 5921 KB |
 | taste | 41 | 131 KB |
 | studies | 710 | 3963 KB |
 | review-bar | 251 | 1392 KB |
@@ -45,7 +44,7 @@ Ingest journal: 395 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1645 sources (9857 KB) are common to every service and copied into this one;
+1645 sources (9854 KB) are common to every service and copied into this one;
 194 (1216 KB) are shared with some services; 93 (680 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
@@ -59,18 +58,18 @@ own.
 The door: every call of the service carries 30 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 187 cards of 123 owner rules (17583 characters) bind this service;
+Rule cards: 187 cards of 123 owner rules (17669 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 289 KB | 73978 |
-| review | 212 KB | 54241 |
-| plan | 176 KB | 44965 |
-| study | 267 KB | 68225 |
-| all | 173 KB | 44386 |
+| make | 288 KB | 73811 |
+| review | 211 KB | 54074 |
+| plan | 175 KB | 44798 |
+| study | 266 KB | 68058 |
+| all | 173 KB | 44220 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 274363 | 68591 |
+| stable door prefix (cached) | 273773 | 68443 |
 | pack list after it | 429 | 107 |
 
 By size, 90.9 per cent of a call is the stable prefix, which a warm call reads

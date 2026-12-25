@@ -102,25 +102,24 @@ tools:
       sound-pass,composite-pass,video-deliverable,content-calendar,trend-watch,
       video-brief,community-rules,publishing-log,engagement-log,seo-audit,
       keyword-map,seo-change-set,paid-media-plan,campaign-build,cro-audit,
-      landing-page-build,qa-report,website-brief,website-concept,concept-cards,
-      card-preview,concept-preview,website-copy,website-concept-pictures,
-      website-visuals,website-design,council-record,website-motion-choice,
-      website-motion,website-build,website-launch,optimisation-plan,
-      learning-log,performance-dashboard,performance-report,social-report,
-      ranking-report,paid-report,client-report,client-update,escalation,
-      usage-report,sop,logo-brief,logo-routes,business-kit,meeting-notes]},
-      version: &s4 {type: integer,minimum: 1,maximum: 9007199254740991},part:
-      {type: object,properties:{kind:{type: string,enum:[sections,reviews,
-      ledger,answers,openItems,handOff,effort,capacity,hot-list]},names:
-      {minItems: 1,type: array,items: &s5 {type: string,pattern:
-      "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type: string,enum:
-      [managing-director,account-manager,client-onboarding,marketing-strategist,
-      project-manager,operations-manager,creative-director,copywriter,
-      graphic-designer,arabic-editor,gulf-reader,social-media-manager,
-      performance-lead,seo-specialist,ppc-specialist,cro-specialist,
-      web-developer,marketing-analyst,generation-specialist,film-producer,
-      film-editor,logo-designer,quality-reviewer]},period:{type: string,pattern:
-      "^\\d{4}-\\d{2}-\\d{2}-[1-9]\\d{0,2}d$"}},required:[kind],
+      qa-report,website-brief,website-concept,concept-cards,card-preview,
+      concept-preview,website-copy,website-concept-pictures,website-visuals,
+      website-design,council-record,website-motion-choice,website-motion,
+      website-build,website-launch,optimisation-plan,learning-log,
+      performance-dashboard,performance-report,social-report,ranking-report,
+      paid-report,client-report,client-update,escalation,usage-report,sop,
+      logo-brief,logo-routes,business-kit,meeting-notes]},version: &s4 {type:
+      integer,minimum: 1,maximum: 9007199254740991},part:{type: object,
+      properties:{kind:{type: string,enum:[sections,reviews,ledger,answers,
+      openItems,handOff,effort,capacity,hot-list]},names:{minItems: 1,type:
+      array,items: &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},
+      by: &s6 {type: string,enum:[managing-director,account-manager,
+      client-onboarding,marketing-strategist,project-manager,operations-manager,
+      creative-director,copywriter,graphic-designer,arabic-editor,gulf-reader,
+      social-media-manager,performance-lead,seo-specialist,ppc-specialist,
+      cro-specialist,web-developer,marketing-analyst,generation-specialist,
+      film-producer,film-editor,logo-designer,quality-reviewer]},period:{type:
+      string,pattern: "^\\d{4}-\\d{2}-\\d{2}-[1-9]\\d{0,2}d$"}},required:[kind],
       additionalProperties: false},cursor:{type: integer,minimum: 1,maximum:
       10000}},required:[client,artifact],additionalProperties: false}
   - type: custom
@@ -307,15 +306,16 @@ tools:
       required:[type,spec],additionalProperties: false},{type: object,
       properties:{type:{type: string,const: boost},post: *s30,platform:
       &s39 {type: string,enum:[meta-ads,tiktok-ads,google-ads,linkedin-ads,
-      snapchat-ads,x-ads]},amount: *s34,days: *s4},required:[type,post,platform,
-      amount,days],additionalProperties: false},{type: object,properties:{type:
-      {type: string,const: activate},campaign: *s30,total: *s34},required:[type,
-      campaign,total],additionalProperties: false},{type: object,properties:
-      {type:{type: string,const: account-limit},platform: *s39,limit: *s34},
-      required:[type,platform,limit],additionalProperties: false}]},post: *s30,
-      standingRelease: &s40 {type: string,maxLength: 80,pattern:
-      &s41 "^[a-z0-9]+(-[a-z0-9]+)*$"},amount: *s34,audience: *s13,scheduledFor:
-      *s35},required:[client,action,summary],additionalProperties: false}
+      snapchat-ads,x-ads,reddit-ads]},amount: *s34,days: *s4},required:[type,
+      post,platform,amount,days],additionalProperties: false},{type: object,
+      properties:{type:{type: string,const: activate},campaign: *s30,total:
+      *s34},required:[type,campaign,total],additionalProperties: false},{type:
+      object,properties:{type:{type: string,const: account-limit},platform:
+      *s39,limit: *s34},required:[type,platform,limit],additionalProperties:
+      false}]},post: *s30,standingRelease: &s40 {type: string,maxLength: 80,
+      pattern: &s41 "^[a-z0-9]+(-[a-z0-9]+)*$"},amount: *s34,audience: *s13,
+      scheduledFor: *s35},required:[client,action,summary],additionalProperties:
+      false}
   - type: custom
     name: task_update
     description: Say a task has started, is blocked or is done. The project
@@ -433,13 +433,13 @@ tools:
     input_schema: {type: object,properties:{client: *s50,platform: &s54 {type:
       string,enum:[instagram,facebook,tiktok,x,youtube,linkedin,snapchat,*s52,
       threads,pinterest,meta-ads,tiktok-ads,google-ads,linkedin-ads,
-      snapchat-ads,x-ads,google-analytics,search-console,tag-manager]},tier:
-      {type: string,enum:[lean,standard,ambitious]},postsPerWeek:{minItems: 1,
-      maxItems: 7,type: array,items:{type: object,properties:{kind:{type:
-      string,enum:[reel,video,short,image,carousel,story,other]},perWeek:
-      &s55 {type: number,minimum: 0}},required:[kind,perWeek],
-      additionalProperties: false}},boostingAed:{type: number,minimum: 0,
-      maximum: 10000000},leaders:{type: array,items: *s26},startsOn: *s7},
+      snapchat-ads,x-ads,reddit-ads,google-analytics,search-console,
+      tag-manager]},tier:{type: string,enum:[lean,standard,ambitious]},
+      postsPerWeek:{minItems: 1,maxItems: 7,type: array,items:{type: object,
+      properties:{kind:{type: string,enum:[reel,video,short,image,carousel,
+      story,other]},perWeek: &s55 {type: number,minimum: 0}},required:[kind,
+      perWeek],additionalProperties: false}},boostingAed:{type: number,minimum:
+      0,maximum: 10000000},leaders:{type: array,items: *s26},startsOn: *s7},
       required:[client,platform,tier,postsPerWeek,boostingAed],
       additionalProperties: false}
   - type: custom

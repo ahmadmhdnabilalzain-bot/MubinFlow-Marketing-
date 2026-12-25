@@ -35,7 +35,7 @@ export const MarketingPlatformId = z.enum([
   "instagram", "facebook", "tiktok", "x", "youtube", "linkedin",
   "snapchat", "google-business-profile", "threads", "pinterest",
   "meta-ads", "tiktok-ads",
-  "google-ads", "linkedin-ads", "snapchat-ads", "x-ads",
+  "google-ads", "linkedin-ads", "snapchat-ads", "x-ads", "reddit-ads",
   "google-analytics", "search-console", "tag-manager",
 ]);
 export type MarketingPlatformId = z.infer<typeof MarketingPlatformId>;
@@ -146,7 +146,7 @@ export function marketingSameMoney(a: string, b: string): boolean {
 /** The advertising platforms: where campaigns and spend live. */
 export const MarketingAdPlatformId = z.enum([
   "meta-ads", "tiktok-ads", "google-ads", "linkedin-ads", "snapchat-ads",
-  "x-ads",
+  "x-ads", "reddit-ads",
 ]);
 export type MarketingAdPlatformId = z.infer<typeof MarketingAdPlatformId>;
 

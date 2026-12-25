@@ -28,7 +28,7 @@
 | D1 | Tracking | `measurement-plan` | 2027-01-21 | queued |
 | D2 | Budget | `budget-allocation` | 2027-01-18 | queued |
 | D3 | Paid plan | `paid-media-plan` | 2027-01-21 | queued |
-| D4 | Quote form | `landing-page-build` | 2027-01-27 | queued |
+| D4 | Quote form | `website-build` | 2027-01-27 | queued |
 
 | ID | Owner | Signer |
 |----|-------|--------|
@@ -68,7 +68,7 @@ days and links, weekends removed; the project buffer is the row T23.
 | T13 | Client approval of ads | client | 4 | client approval |
 | T14 | page brief | ppc-specialist | 3 | build |
 | T15 | Form and page microcopy | copywriter | 2 | copy |
-| T16 | landing-page-build | web-developer | 5 | build |
+| T16 | website-build | web-developer | 5 | build |
 | T17 | qa-report | web-developer | 2 | build |
 | T18 | Form tracking test | marketing-analyst | 1 | build |
 | T19 | Client approval of page | client | 4 | client approval |

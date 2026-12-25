@@ -5,11 +5,6 @@ import {
   MarketingCroAudit,
 } from "./marketing-art-cro-audit";
 import {
-  MARKETING_LANDING_PAGE_BUILD_HEADER,
-  MARKETING_LANDING_PAGE_BUILD_SECTIONS,
-  MarketingLandingPageBuild,
-} from "./marketing-art-landing-page-build";
-import {
   MARKETING_QA_REPORT_HEADER,
   MARKETING_QA_REPORT_SECTIONS,
   MarketingQaReport,
@@ -51,11 +46,6 @@ export const MARKETING_STAGE_CONVERT = {
     schema: MarketingCroAudit,
     sections: MARKETING_CRO_AUDIT_SECTIONS,
     header: MARKETING_CRO_AUDIT_HEADER,
-  },
-  "landing-page-build": {
-    schema: MarketingLandingPageBuild,
-    sections: MARKETING_LANDING_PAGE_BUILD_SECTIONS,
-    header: MARKETING_LANDING_PAGE_BUILD_HEADER,
   },
   "qa-report": {
     schema: MarketingQaReport,

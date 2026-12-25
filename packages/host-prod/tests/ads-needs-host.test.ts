@@ -74,13 +74,3 @@ describe("the till and our connections", () => {
       .toContain("Public Profile ID");
   });
 });
-
-const record = { goal: "awareness", emirates: ["dubai"],
-  languages: ["english"], platforms: [],
-  adBudget: { monthlyAed: 3000, paidTo: "platforms" } } as never;
-const snap = async (shape: object | undefined, kind = "image") => partsOf({
-  business: async () => ({ name: "Demo Bakery" }),
-  address: async () => "https://files.example/a",
-  shape: async () => shape } as unknown as ZernioPortDeps, CLIENT, "o-1",
-record, { id: "c", platform: "snapchat", text: { en: "Fresh", ar: "" },
-  media: { kind, file: "f" } } as never);

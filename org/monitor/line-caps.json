@@ -7,7 +7,7 @@
   "client-onboarding": 1081,
   "copywriter": 1104,
   "creative-director": 1244,
-  "cro-specialist": 1024,
+  "cro-specialist": 1021,
   "film-editor": 1111,
   "film-producer": 1044,
   "generation-specialist": 1104,
@@ -17,13 +17,13 @@
   "managing-director": 1082,
   "marketing-analyst": 1116,
   "marketing-strategist": 1153,
-  "operations-manager": 1099,
+  "operations-manager": 1098,
   "performance-lead": 1089,
-  "ppc-specialist": 1131,
+  "ppc-specialist": 1130,
   "project-manager": 1111,
-  "quality-reviewer": 1103,
-  "seo-specialist": 1100,
+  "quality-reviewer": 1101,
+  "seo-specialist": 1098,
   "social-media-manager": 1216,
-  "web-developer": 1187
+  "web-developer": 1170
  }
 }

@@ -109,3 +109,10 @@ MARKETING_CHAT=on in its place.
 MARKETING_SOCIAL_MODEL is set but no longer read: the social content order is 
 OFF. Set MARKETING_SOCIAL=on in its place.
 ```
+
+## Not done: line-audit rows (lean rule 9)
+
+670 of the 1150 files under `skills/`, `evals/` and `docs/standards/`
+that this part's commits touched have no current row in
+`docs/verification/line-audit/`. They were not read whole, so no row was
+stamped. The lead made this a later unit.

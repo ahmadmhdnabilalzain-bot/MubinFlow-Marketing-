@@ -25034,14 +25034,14 @@
     "them at the same time\""
    ],
    "applies": [
-    "picture"
+    "process"
    ],
    "check": "code",
    "evidence": [
     "tools/rules-debt2-gaps.test.mjs",
     "tools/rival-gaps.test.mjs"
    ],
-   "kinds": "social-content social-campaigns pictures-and-video"
+   "kinds": "all"
   },
   {
    "id": "L-4sp",
@@ -25470,9 +25470,6 @@
    ],
    "applies": [
     "picture",
-    "logo",
-    "card",
-    "seo",
     "flow"
    ],
    "check": "code",
@@ -25482,7 +25479,7 @@
     "tools/knowledge-pool.test.mjs",
     "tools/knowledge-pool.test.mjs"
    ],
-   "kinds": "all-but:website"
+   "kinds": "social-content social-campaigns pictures-and-video"
   },
   {
    "id": "L-4tx",
@@ -26324,7 +26321,6 @@
     "arabic",
     "picture",
     "logo",
-    "seo",
     "flow"
    ],
    "check": "code",
@@ -26332,7 +26328,7 @@
     "tools/launch-services.test.mjs",
     "tools/arabic-check.test.mjs"
    ],
-   "kinds": "all-but:website"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "L-4vj",

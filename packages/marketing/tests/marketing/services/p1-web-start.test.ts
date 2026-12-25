@@ -9,7 +9,7 @@ import { MarketingServiceId } from "@payroll/contract";
 import { said } from "./m2a-kit";
 import { ask, make, mkRig, SITE } from "./mk-kit";
 
-const scope = MarketingServiceId.options.filter((id) => id !== "agency-only");
+const scope = MarketingServiceId.options;
 const doc = (artifact: string, status: string) => ({ artifact, status,
   version: 1, period: "2026-12-01-31d", clientApproved: true });
 

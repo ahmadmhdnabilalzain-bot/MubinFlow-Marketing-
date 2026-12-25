@@ -2002,7 +2002,7 @@
   ]},
   {"file":
    "audit.md",
-   "hash":"a1e6374cad",
+   "hash":"e78351d263",
    "tags":[
    "fits","campaign","account","audit","search","spend","tracking",
    "history"
@@ -2159,7 +2159,7 @@
   ]},
   {"file":
    "google-search.md",
-   "hash":"f07e16e125",
+   "hash":"21839eefa5",
    "tags":[
    "search","campaign","frameworks","bidding","budget","call","hours",
    "matches"
@@ -2336,7 +2336,7 @@
   ]},
   {"file":
    "meta.md",
-   "hash":"70a26df815",
+   "hash":"8663f04ca2",
    "tags":[
    "budget","events","campaigns","frameworks","settings","placements",
    "plan","rules"

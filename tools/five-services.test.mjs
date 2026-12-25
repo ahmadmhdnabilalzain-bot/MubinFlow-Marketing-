@@ -142,4 +142,6 @@ test('a key ending in * stands for the one file it starts', () => {
   const two = { ...found, 'org/notes/abczzz.json': ['a flyer'] };
   assert.match(listProblems(two, list('org/notes/abc*')).join(),
     /org\/notes\/abc\*: stands for 2 files/);
+  assert.match(listProblems(found, list('org/notes/zzz*')).join(),
+    /org\/notes\/zzz\*: stands for 0 files/);
 });

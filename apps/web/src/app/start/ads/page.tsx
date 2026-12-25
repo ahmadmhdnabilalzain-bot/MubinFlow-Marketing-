@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import {
-  ADS_EMIRATES, ADS_GOALS, ADS_LANGUAGES, ADS_MEDIA, ADS_NEEDS,
+  ADS_ACCOUNT_MINIMUM_NOTE, ADS_EMIRATES, ADS_GOALS, ADS_LANGUAGES,
+  ADS_MEDIA, ADS_NEEDS,
   ADS_PLATFORMS, ADS_TIERS,
 } from "@payroll/contract";
 import { BASE_PATH } from "../../../lib/base-path";
@@ -41,7 +42,9 @@ const en = {
   googleNote: "On Google your ad is a search ad that sends people to "
     + "your page. It promises no enquiry, booking or sale.",
   minimums: "The least your budget must give each platform: TikTok "
-    + "AED 74 a day, LinkedIn AED 37 a day, Snapchat AED 5 a day.",
+    + "AED 184 a day, LinkedIn AED 37 a day, Snapchat AED 5 a day, "
+    + "Facebook and Instagram AED 2 a day.",
+  accountMinimum: ADS_ACCOUNT_MINIMUM_NOTE,
   filesTop: "We write the ads. The pictures or films are yours: add "
     + "them here.",
   filesAdd: "Add a picture or film",
@@ -143,6 +146,7 @@ export default async function AdsForm({ searchParams }:
           defaultValue={was("budget")} className={input} /></label>
       <p className="app-t-small m-0">{w.budgetNote}</p>
       <p className="app-t-small m-0">{w.minimums}</p>
+      <p className="app-t-small m-0">{w.accountMinimum}</p>
       <fieldset className="grid gap-2"><legend>{w.where}</legend>
         {([["lead-page", w.leadPage], ["lead-form", w.leadForm],
           ["lead-link", w.leadLink]] as const).map(

@@ -161,7 +161,8 @@ function fileScore(f, q, own, kind, wt, root) {
 
 // the film editor owns the sound pack too: its pages get the own-pack
 // weight only for a task that speaks of sound, or they crowd out picture
-const SOUND = /sound|audio|voice|music|loud|sonic|duck|mix/;
+const SOUND = new RegExp("sound|audio|voice|music|loud|sonic|duck|mix|"
+  + "whoosh|riser|foley|sfx");
 const ownWeight = (f, own, terms) => (!own.has(packOf(f.path))
   || (packOf(f.path) === "sound-design" && !terms.some((w) => SOUND.test(w)))
   ? 0 : 14);

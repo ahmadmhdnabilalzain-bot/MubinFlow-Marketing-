@@ -6,7 +6,7 @@ A client arrives with an existing Google, Meta or other ad account.
 
 ## Inputs
 
-`access-checklist`, `research-dossier`, `landing-page-build` for the
+`access-checklist`, `research-dossier`, `website-build` for the
 pages in use, and exports (not a login): campaign, ad group, keyword,
 search terms, placements, audience, change history, billing summary;
 access through the client's access checklist as read-only if needed.

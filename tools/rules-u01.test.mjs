@@ -455,9 +455,7 @@ test('4je: a role pack names only tools its agent may call', () => {
 });
 
 // 4gj, 4gk: each service is sold on its own, intake is a conversation
-// (4lq), property is served again with its permits (4hb). A route
-// for UGC and one for SEO alone cannot be added in owned files
-// (ROUTE_IDS and SERVICE_IDS are in tools/lib).
+// (4lq), property is served again with its permits (4hb).
 const OWNER_LINES = [/Intake is a conversation/,
   /\[4gi, 4qp, 4qz\]/, /\(4gh\)/, /\[4gk, 4hb\]/, /\[4uk, 4ul, 4un,\s4uo\]/,
   /Clinics, finance, food and education give one sector document/];

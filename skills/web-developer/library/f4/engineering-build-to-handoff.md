@@ -7,7 +7,7 @@ function, a database, sign-in, a webhook, an email template or an AI feature.
 **Inputs**: the signed brief or page brief, the client's access list,
 `measurement-plan`, design and copy in both languages, the budget and who
 maintains the site after hand-over. **Output**: an engineering note (format
-below) beside the `landing-page-build` or the site's hand-over notes
+below) beside the `website-build` or the site's hand-over notes
 ([hand-over](../../playbooks/handover-notes.md)), plus a `qa-report`
 ([QA](../../playbooks/pre-launch-qa.md)).
 

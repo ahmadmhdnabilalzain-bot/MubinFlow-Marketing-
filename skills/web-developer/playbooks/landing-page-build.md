@@ -8,8 +8,8 @@ form text, both languages), `design-deliverable` (layout, images,
 fonts), `brand-guidelines`, `measurement-plan`, `access-checklist`;
 when they exist, `cro-audit`, test plan (variants to hook),
 `seo-change-set` and the latest `optimisation-plan`.
-**Output**: `landing-page-build`
-([template](../templates/landing-page-build.md)) plus a
+**Output**: `website-build`
+([template](../templates/website-build.md)) plus a
 `qa-report` ([playbook](pre-launch-qa.md)).
 
 ## Steps

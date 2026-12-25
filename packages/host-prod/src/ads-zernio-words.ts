@@ -26,3 +26,8 @@ export const ONE_EACH: readonly string[] = ["tiktok", "snapchat"];
 export const apart = (c: AdsCreative, form: MarketingAdsForm) =>
   ONE_EACH.includes(c.platform) && form.languages.includes("english")
   && form.languages.some((l) => l !== "english");
+
+/** A platform whose own line is this short: its length is checked even
+ * when one language is sent. */
+export const ALWAYS_CAPPED: readonly string[] = ["x", "tiktok",
+  "snapchat", "reddit"];

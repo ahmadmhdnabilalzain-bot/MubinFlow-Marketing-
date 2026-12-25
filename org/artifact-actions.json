@@ -379,13 +379,6 @@
     "skills/cro-specialist/templates/cro-audit.md"
    ]
   },
-  "landing-page-build": {
-   "actions": [],
-   "guides": [
-    "skills/web-developer/playbooks/landing-page-build.md",
-    "skills/web-developer/templates/landing-page-build.md"
-   ]
-  },
   "qa-report": {
    "actions": ["report"],
    "guides": [
@@ -480,7 +473,8 @@
    "actions": ["page-layout"],
    "guides": [
     "skills/web-developer/templates/website-build.md",
-    "skills/web-developer/playbooks/wordpress-build-maintain.md"
+    "skills/web-developer/playbooks/wordpress-build-maintain.md",
+    "skills/web-developer/playbooks/landing-page-build.md"
    ]
   },
   "website-launch": {
