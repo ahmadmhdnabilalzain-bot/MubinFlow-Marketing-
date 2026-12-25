@@ -38,11 +38,9 @@ function seats(maker = {}) {
         : { confirmed: true, words: 'I have it.' };
     }
     if (i.question === ORDER && maker.act) return maker.act(i);
-    return i.question === ORDER ? { done: true, words: 'Cut.' }
-      : { words: 'Mended.' };
+    return { words: i.question === ORDER ? 'Cut.' : 'Mended.' };
   };
-  return { ask, asked, orders: () => asked.filter((i) => i.question
-    === ORDER).length };
+  return { ask, asked };
 }
 
 test('the seat that signs is not the maker', () => {
@@ -59,19 +57,50 @@ test('4rd: a maker that refuses the ruling: held, never signed off',
     assert.equal(r.records.at(-1).to, 'account-manager');
   });
 
-test('4rd: a maker that answers a ruling with a refusal in words, or '
-  + 'says it is not done: held, on every run', async () => {
-  for (const reply of [{ words: 'I will not change it.' },
-    { done: false, words: 'I will not change it.' }]) {
-    const talks = [];
-    const s = seats({ act: async () => reply });
-    const first = await approve({ ...base, talks, ask: s.ask });
-    const next = await approve({ ...base, talks, ask: s.ask });
-    assert.deepEqual([first.status, next.status], ['held', 'held']);
-    const asked = s.asked.find((i) => i.ruling);
-    assert.match(taskOf(asked, 'd'), /"done":true\|false/);
+/** The maker's work and its rework: `change` says whether the ruling
+ * brings new work, `sent` keeps what the rework was handed. */
+function shop(change) {
+  const sent = [];
+  let page = 1;
+  return { sent, orders: () => sent.filter((r) => r[0] === ORDER).length,
+    work: () => page, rework: async (_a, reasons) => {
+      sent.push(reasons);
+      if (change) page += 1;
+    } };
+}
+const ruledTalk = (talks) => talks.find((t) => t.stands === false);
+
+test('4rd: the ruling\'s words go to the rework; a refusal and no new '
+  + 'work hold it on every run, two tries in all', async () => {
+  const talks = [];
+  const s = seats({ act: async () => ({ words: 'I will not change it.' }) });
+  const m = shop(false);
+  const got = [];
+  for (let n = 0; n < 3; n += 1) {
+    got.push((await approve({ ...base, talks, ask: s.ask, work: m.work,
+      rework: m.rework })).status);
   }
+  assert.deepEqual(got, ['held', 'held', 'held']);
+  assert.equal(m.orders(), 2);
+  assert.equal(ruledTalk(talks).acted, undefined);
 });
+
+test('4rd: new work on the ruling acts it', async () => {
+  const talks = [];
+  const m = shop(true);
+  await approve({ ...base, talks, ask: seats().ask, work: m.work,
+    rework: m.rework });
+  assert.ok(ruledTalk(talks).acted);
+  assert.equal(m.orders(), 1);
+});
+
+test('4rd: with no work to read, a ruling is never taken as acted',
+  async () => {
+    const talks = [];
+    const r = await approve({ ...base, talks, ask: seats().ask });
+    assert.equal(r.status, 'held');
+    assert.equal(ruledTalk(talks).acted, undefined);
+  });
 
 test('4rd: a ruling made after the seat last read the work is never '
   + 'signed off in that run', async () => {
@@ -84,23 +113,17 @@ test('4rd: a ruling made after the seat last read the work is never '
   assert.equal(r.status, ruled > read ? 'held' : 'signed-off');
 });
 
-test('4rd: a maker that does nothing on the ruling: held, never signed off',
-  async () => {
-    const s = seats({ act: async () => ({ words: ' ' }) });
-    const r = await approve({ ...base, talks: [], ask: s.ask });
-    assert.equal(r.status, 'held');
-  });
-
-test('4rd: a crash after the ruling: the rerun takes it up with the maker '
-  + 'and does not sign off', async () => {
+test('4rd: a crash in the ruled rework stops the run, and the '
+  + 'rerun takes the ruling up before anything is signed', async () => {
   const talks = [];
-  const s = seats({ act: async () => { throw new Error('crashed'); } });
-  await assert.rejects(approve({ ...base, talks, ask: s.ask }), /crashed/);
-  const next = seats();
-  const sent = [];
+  const s = seats();
+  await assert.rejects(approve({ ...base, talks, ask: s.ask,
+    work: () => 1, rework: async (_a, reasons) => {
+      if (reasons[0] === ORDER) throw new Error('crashed');
+    } }), /crashed/);
+  const m = shop(true);
   const r = await approve({ ...base, talks, stopOnReturn: true,
-    rework: async (_a, reasons) => sent.push(reasons), ask: next.ask });
+    work: m.work, rework: m.rework, ask: seats().ask });
   assert.equal(r.status, 'returned');
-  assert.equal(next.orders(), 1, 'the maker was not asked to act');
-  assert.deepEqual(sent, [[ORDER]]);
+  assert.deepEqual(m.sent, [[ORDER]]);
 });

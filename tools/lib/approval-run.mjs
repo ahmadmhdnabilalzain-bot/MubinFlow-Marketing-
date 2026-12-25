@@ -11,7 +11,7 @@ import { PERSON_WORDS, nextSeat, seatFor } from './approvals.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
 import { answered, answerOpen, finishTalks, handUp, heldTalks, judged, makerOf,
-  actOn, openOf, orderOf, raise, said, waiting } from './approval-talks.mjs';
+  actOn, openOf, raise, said, waiting } from './approval-talks.mjs';
 import { askConsult, askReview, STANCES, Unclear } from './approval-asks.mjs';
 
 function assertAgent(seat, agents) {
@@ -131,9 +131,8 @@ async function atSeat(run, seat) {
     await sentBack(run, seat, base.reasons);
     if (run.stopOnReturn) return { returned: seat };
     // where the manager ruled, the ruling is what the maker works to
-    const ruled = waiting(run).map(orderOf);
-    await run.rework(run.artifact, ruled.length ? ruled : r.reasons ?? [],
-      seat);
+    if (waiting(run).length) await actOnAll(run);
+    else await run.rework(run.artifact, r.reasons ?? [], seat);
     await remade(run, seat);
     run.consults = [];
     if (returns >= ROUNDS) {
@@ -205,7 +204,8 @@ export async function approve(opts) {
     ?? matrix.decisions?.[artifact];
   const run = { artifact, matrix, ask, matter,
     agents: new Set(agents),
-    rework: rework ?? (async () => {}), records: [], consults: [],
+    rework: rework ?? (async () => {}), work: opts.work ?? (() => null),
+    records: [], consults: [],
     stopOnReturn: opts.stopOnReturn === true,
     prior: opts.prior ?? (() => 0),
     now: opts.now ?? (() => new Date().toISOString()),
@@ -224,14 +224,15 @@ export async function approve(opts) {
   }
 }
 
+async function actOnAll(run) {
+  for (const t of waiting(run)) await actOn(run, t);
+}
+
 /** A ruling an earlier run left unacted is taken up first: the maker
  * acts on it, and where the run stops at a return it stops here. */
 async function ruledBefore(run) {
   const due = waiting(run);
-  for (const t of due) {
-    await run.rework(run.artifact, [orderOf(t)], t.asker);
-    await actOn(run, t);
-  }
+  await actOnAll(run);
   return due.length && run.stopOnReturn && !waiting(run).length
     ? { status: 'returned', by: due[0].asker, records: run.records }
     : undefined;

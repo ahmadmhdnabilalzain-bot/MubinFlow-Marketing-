@@ -19,8 +19,6 @@ const CONSULT = 'Reply with JSON only: {"stance":"approve"|"return",'
   + '"reasons":["..."]}. "reasons" is never empty: your own words.';
 const SAY = 'Reply with JSON only: {"words":"<one or two plain '
   + 'sentences>"}.';
-const DONE = 'Reply with JSON only: {"done":true|false,"words":"<what you '
-  + 'did, or why you do not>"}.';
 const CONFIRM = 'Reply with JSON only: {"settled":true|false,"words":'
   + '"<what you now do, or what is still open>"}.';
 
@@ -29,7 +27,7 @@ const TALK = {
   consult: (i) => [`${i.asker} asks you as ${i.seat}: ${i.question}`,
     CONSULT],
   answer: (i) => (i.ruling ? [`You are ${i.seat}. The ruling on ${
-    i.artifact}: ${i.question} Do it, or say that you will not.`, DONE]
+    i.artifact}: ${i.question} Say what you did on it.`, SAY]
     : [`${i.asker} is still not content and asks you as ${
       i.seat}: ${i.question}. Answer what is open.`, SAY]),
   confirm: (i) => [`You are ${i.seat}. You asked: ${i.question} The answer: `

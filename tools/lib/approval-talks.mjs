@@ -5,6 +5,7 @@
 // back to the answerer, and after three rounds to the manager above both.
 import fs from 'node:fs';
 import { LATER, settle, unsettled } from './talks.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 let producers;
@@ -133,17 +134,15 @@ export async function answerOpen(run, t) {
   await answered(run, t, await answerTo(run, t, t.turns.at(-1).text));
 }
 
-/** The maker does what a ruling says and says by flag that it did: code
- * reads no refusal out of words. Without a yes the ruling stays due. */
-export const actOn = (run, t) => step(run, t, { act: async (order) => {
-  const got = await spoken(async () => {
+/** A ruling's words go to the rework, and only work that was not there
+ * before acts on it; the maker is handed them too, for its own line. */
+export const actOn = (run, t) => step(run, t, { act: onNewWork(run.work,
+  async (order) => {
+    await run.rework(run.artifact, [order], t.asker);
     const r = await run.ask({ kind: 'answer', ruling: true, seat: t.to,
       asker: t.asker, artifact: run.artifact, question: order });
-    const words = String(r?.words ?? '').trim();
-    return typeof r?.done === 'boolean' && words && { done: r.done, words };
-  });
-  return got?.done ? got.words : LATER;
-} });
+    return String(r?.words ?? '').trim();
+  }) });
 
 /** A doubt or a split view handed up: the opener asks the seat above. */
 export async function handUp(run, seat, up, why) {

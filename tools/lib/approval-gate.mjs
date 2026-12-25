@@ -81,7 +81,9 @@ export async function decideOnOrder(order, subject, opts) {
   order.talks ??= [];
   const r = await approve({ artifact: subject, matrix, ask: opts.ask,
     talks: order.talks, save: opts.save,
-    rework: opts.rework, now: opts.now, stopOnReturn: opts.stopOnReturn,
+    rework: opts.rework, now: opts.now,
+    work: opts.work
+      ?? (() => documentMark(order, subject)), stopOnReturn: opts.stopOnReturn,
     prior: opts.prior, order: order.jobNumber ?? order.orderId,
     agents: opts.agents ?? agentsOf(opts.root ?? ROOT) });
   // the version decided on, taken by the caller before the run
