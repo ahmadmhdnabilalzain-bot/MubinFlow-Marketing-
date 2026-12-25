@@ -132,9 +132,8 @@ describe("a picture is not shown for the wrong record", () => {
 });
 
 describe("nothing is invented", () => {
-  it("refuses without the server address", () => {
-    const { ip: _ip, ...rest } = base;
-    const r = marketingHostingPack(rest, "en");
+  it("refuses a server address that is not one", () => {
+    const r = marketingHostingPack({ ...base, ip: "my server" }, "en");
     expect(r.ok).toBe(false);
   });
   it("refuses Cloudflare Pages for a domain held elsewhere", () => {

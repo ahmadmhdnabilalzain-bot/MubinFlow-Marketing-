@@ -14,7 +14,7 @@ import { MARKETING_ARABIC_RECORDS } from "./guide-records";
 import { expandSteps, type PictureLoader } from "./guide-render";
 import type { Guide, GuideRecord, Lang } from "./guide-types";
 import {
-  BEFORE, CHECK, HELP, MAIL, MAIL_REPLY, PADLOCK_CPANEL, PADLOCK_OTHER,
+  BEFORE, BLANK, CHECK, GET_SPACE, HELP, MAIL, MAIL_REPLY, PADLOCK_CPANEL, PADLOCK_OTHER,
   PADLOCK_PAGES, UNDO,
 } from "./hosting-common";
 import {
@@ -54,13 +54,14 @@ export function marketingPackProblem(i: PackInput): string | undefined {
     return marketingPackCompany(i.company) === "cloudflare" ? undefined
       : "Cloudflare Pages needs the domain's name servers at Cloudflare";
   }
-  return IPV4.test(i.ip ?? "") ? undefined
-    : "the server address from the client's hosting account is needed";
+  // unknown address: the pages leave a blank; a wrong one is refused
+  return i.ip === undefined || IPV4.test(i.ip) ? undefined
+    : "that is not a server address";
 }
 
 export function marketingPackRecords(i: PackInput): GuideRecord[] {
-  return i.ip ? [{ type: "A", name: "@", value: i.ip, ttl: 14400 },
-    { type: "CNAME", name: "www", value: i.domain, ttl: 14400 }] : [];
+  return [{ type: "A", name: "@", value: i.ip ?? BLANK, ttl: 14400 },
+    { type: "CNAME", name: "www", value: i.domain, ttl: 14400 }];
 }
 
 /** The provider guide used for the pointing steps, when we hold one. */
@@ -104,13 +105,14 @@ export function marketingPackSections(i: PackInput): PackSection[] {
   const padlock = i.files === "cloudflare-pages" ? PADLOCK_PAGES
     : i.files === "cpanel" ? PADLOCK_CPANEL : PADLOCK_OTHER;
   const { check, change } = pointing(i);
-  return [BEFORE, ...check, FILES[i.files], ...change, padlock, CHECK, UNDO,
+  const first = i.newSpace ? [GET_SPACE] : [];
+  return [...first, BEFORE, ...check, FILES[i.files], ...change, padlock, CHECK, UNDO,
     HELP];
 }
 
 /** The new Arabic lines of the pack, each with its English. */
 export function marketingPackArabicLines(): MarketingArabicLine[] {
-  const all: PackSection[] = [BEFORE, MAIL, MAIL_REPLY,
+  const all: PackSection[] = [GET_SPACE, BEFORE, MAIL, MAIL_REPLY,
     ...Object.values(FILES), DOMAIN_PAGES, OPEN_PAGES, EXISTING_PAGES,
     ...Object.values(OWN).flatMap((o) => [o.open, o.add]),
     ...Object.values(ASKED).flatMap((o) => [o.ask, o.change]),

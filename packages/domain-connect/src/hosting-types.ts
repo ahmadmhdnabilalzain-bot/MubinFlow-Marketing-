@@ -38,6 +38,8 @@ export type PackInput = {
   ip?: string;
   /** The name of the zip we hand over. */
   zip: string;
+  /** No web space yet: the pages start with getting it. */
+  newSpace?: true;
   nameServers?: readonly string[];
 };
 

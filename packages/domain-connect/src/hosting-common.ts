@@ -15,16 +15,43 @@ export const step = (id: string, en: string, ar: string): PackStep =>
 export const note = (id: string, en: string, ar: string): PackStep =>
   ({ id, text: { en, ar }, note: true });
 
+/** Where the client writes a server address we do not know. */
+export const BLANK = "________";
+
+export const GET_SPACE: PackSection = {
+  id: "get-space", sources: [],
+  title: { en: "Get your web space", ar: "احصل على مساحة استضافة" },
+  steps: [
+    step("choose", "Choose a web hosting company that you trust.",
+      "اختر شركة استضافة مواقع تثق بها."),
+    step("upload", "Check that its plan lets you upload your own files.",
+      "تأكد أن خطتها تسمح برفع ملفاتك الخاصة."),
+    step("padlock", "Check that it includes a free padlock certificate.",
+      "تأكد أنها تشمل شهادة أمان مجانية."),
+    step("own", "Buy it in your own name, with your own email.",
+      "اشترِها باسمك وببريدك الإلكتروني."),
+    step("address", "Find the server address in your new account.",
+      "اعثر على عنوان الخادم في حسابك الجديد."),
+    note("where", "Look for \"IP address\" there, or in its welcome email.",
+      "ابحث عن «IP address» هناك أو في رسالة الترحيب."),
+    step("write", "Write it here: ________", "اكتبه هنا: ________"),
+  ],
+};
+
 export const BEFORE: PackSection = {
   id: "before", sources: [],
+  warn: { en: "If an MX line names {domain}, change nothing. Ask us first.",
+    ar: "إن ذكر سطر MX النطاق {domain} فلا تغيّر شيئًا. اسألنا أولًا." },
   title: { en: "Before you start", ar: "قبل أن تبدأ" },
   steps: [
     step("zip", "Save the file {zip} on your computer.",
       "احفظ الملف {zip} على جهازك."),
-    step("login", "Find your login for {company}.",
-      "جهّز بيانات دخولك إلى {company}."),
+    step("login", "Find your login for {company}, where your domain is.",
+      "جهّز دخولك إلى {company} حيث يوجد نطاقك."),
     step("space", "Find your login for your web space, where files go.",
       "جهّز بيانات دخولك إلى مساحة الاستضافة حيث تُرفع الملفات."),
+    note("server", "A server address is the number of your site's computer.",
+      "عنوان الخادم هو رقم الحاسوب الذي يحمل موقعك."),
     step("never", "Keep your passwords to yourself. We never ask for them.",
       "لا تعطِ كلمات مرورك لأحد. نحن لا نطلبها أبدًا."),
     step("time", "Choose a quiet time, outside your busy hours.",
@@ -44,8 +71,8 @@ const MAIL_STEPS: PackStep[] = [
     "هل قيمته {domain} أو اسم ينتهي بـ {domain}؟"),
   step("stop", "If yes, stop here and change nothing.",
     "إن كان كذلك، توقف هنا ولا تغيّر شيئًا."),
-  step("send", "Then send us your photo in the chat.",
-    "ثم أرسل لنا الصورة في المحادثة."),
+  step("send", "Then send us your photo in the chat on your order page.",
+    "ثم أرسل لنا الصورة في محادثة صفحة طلبك."),
   note("why", "Your email would move away with the website.",
     "وإلا انتقل بريدك مع الموقع."),
   step("keep", "If no, leave every MX line as it is.",
@@ -148,8 +175,8 @@ export const UNDO: PackSection = {
       "أعد أسطر السجلات القديمة مستعينًا بالصورة."),
     step("files", "Put your old site files back from your saved copy.",
       "أعد ملفات موقعك القديم من نسختك المحفوظة."),
-    step("tell", "Tell us what you changed, in our chat.",
-      "أخبرنا بما غيّرته في محادثتنا."),
+    step("tell", "Tell us what you changed, in the chat on your order page.",
+      "أخبرنا بما غيّرته في محادثة صفحة طلبك."),
   ],
 };
 

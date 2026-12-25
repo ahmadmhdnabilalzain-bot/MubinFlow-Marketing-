@@ -16,7 +16,8 @@ import { marketingLogIn, type MarketingJobEnv } from "./job";
 import { marketingLaunchProblems } from "./job-launch-gate";
 import { marketingZipOrigin } from "./zip-origin";
 import {
-  marketingHostingMissing, marketingSiteZip, type MarketingPack,
+  marketingHostingMissing, marketingSafetyMissing, marketingSiteZip,
+  type MarketingPack,
 } from "./zip-pack";
 import {
   marketingAssetLines, type AssetRightsContext,
@@ -104,6 +105,11 @@ export async function marketingDeliverZip(env: MarketingJobEnv,
   if (lacks.length) {
     return marketingRefuse("hosting-guide-missing", "nothing is sent "
       + `without the hosting PDF: ${lacks.join(", ")}`);
+  }
+  const bare = marketingSafetyMissing(i.files, i.pack.host);
+  if (bare) {
+    return marketingRefuse("safety-file-missing", "nothing is sent: the "
+      + `site lacks its host's safety file, ${bare}`);
   }
   const slow = await i.pageRate(i.files);
   if (slow.length) return marketingRefuse("page-rate", slow.join("; "));

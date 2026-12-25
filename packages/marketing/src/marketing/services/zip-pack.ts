@@ -20,6 +20,14 @@ export function marketingHostingMissing(paths: readonly string[],
     .filter((p) => !paths.includes(p));
 }
 
+/** The settings file the client's host reads, when the site lacks it:
+ * such a site goes out unprotected, so it is not sent. */
+export function marketingSafetyMissing(paths: readonly { path: string }[],
+  host: MarketingHostKind): string | undefined {
+  const need = host === "cloudflare-pages" ? "_headers" : ".htaccess";
+  return paths.some((f) => f.path === need) ? undefined : need;
+}
+
 /** website.zip: Cloudflare Pages reads `_headers`, the others read
  * `.htaccess`; the file the host would not read is left out. */
 export function marketingSiteZip(files: readonly ZipEntry[],

@@ -66,5 +66,8 @@ export {
 } from "./hosting";
 export type { PackOptions, PackResult } from "./hosting";
 export type { DomainCompany, FilesHost, PackInput } from "./hosting-types";
+export { marketingDeliveryInput, marketingDeliveryPack }
+  from "./hosting-delivery";
+export type { DeliveryAnswer, PrintPdf } from "./hosting-delivery";
 // the delivery stop lives with the delivery (5cr)
 export { marketingHostingMissing } from "@payroll/marketing/marketing";

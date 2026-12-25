@@ -1,6 +1,7 @@
 // The pages of the pack, A4, for print: a cover band, an "at a glance"
 // table, numbered parts with tick boxes, warnings and copy-and-send
 // messages. Everything the client typed is escaped.
+import { BLANK } from "./hosting-common";
 import { HOLDING_LINES } from "./guide-arabic";
 import type { PictureLoader, RenderedStep } from "./guide-render";
 import type { Lang } from "./guide-types";
@@ -21,7 +22,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
 /** Fills placeholders and keeps left-to-right values readable inside
  * Arabic. */
 function fill(t: string, i: PackInput, lang: Lang): string {
-  const v: Record<string, string> = { domain: i.domain, ip: i.ip ?? "",
+  const v: Record<string, string> = { domain: i.domain, ip: i.ip ?? BLANK,
     company: i.company, zip: i.zip };
   const raw = t.replace(/\{(domain|ip|company|zip)\}/g,
     (_, k: string) => `\u0001${v[k]}\u0002`);
@@ -97,8 +98,8 @@ function glance(a: RenderArgs): string {
   const { input: given, lang } = a;
   // Pages adds its own records: no server address, no lines to add
   const { ip, ...rest } = given;
-  const i: PackInput = given.files === "cloudflare-pages" || !ip ? rest
-    : { ...rest, ip };
+  const i: PackInput = given.files === "cloudflare-pages" ? rest
+    : { ...rest, ip: ip ?? BLANK };
   const row = (k: string, v: string) =>
     `<tr><th>${esc(k)}</th><td><bdi>${esc(v)}</bdi></td></tr>`;
   const rows = [row(L.site[lang], i.domain),
