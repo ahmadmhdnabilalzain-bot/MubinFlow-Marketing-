@@ -52,5 +52,7 @@ test('a hand-over verdict already paid for is not asked again',
     await runHandOvers(file, {}, { ask });
     const again = asked.slice(before).filter((t) =>
       t.includes('These documents are handed to you'));
-    assert.ok(again.every((t) => !t.includes(`## ${list[2].artifact} v`)));
+    assert.ok(asked.length > before, 'the resumed run asked nothing');
+    assert.deepEqual(again.filter((t) =>
+      t.includes(`## ${list[2].artifact} v`)), []);
   });
