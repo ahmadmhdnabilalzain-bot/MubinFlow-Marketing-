@@ -50,7 +50,7 @@
     "reason": "a new council record: the command refuses where one is filed" },
   {
     "file": "tools/lib/open-talk.mjs",
-    "line": "await settle(list, { ...spec(t, talk), save });",
+    "line": "await settle(list, { ...spec(t, talk, list), save });",
     "reason": "settle() carries the ruling out itself, by act or again." },
   {
     "file": "tools/lib/open-talk.mjs",
