@@ -17,64 +17,84 @@ export const marketingIntakeLine = (service: MarketingIntakeService,
     .find((q) => q.field === field);
 
 const bare = (s: string) => s.normalize("NFC").toLowerCase()
-  .replace(/[\s.!,\u061b\u060c]+$/g, "").trim();
+  .replace(/[\s.!,?\u061b\u060c]+$/g, "").trim();
 const NO = ["no", "nope", "no thanks", "\u0644\u0627"];
-const LATER = new RegExp("^(later|not (yet|sure)( yet)?|tbd|to be "
-  + "(decided|confirmed)|(i )?(do not|don't) know( yet)?|(i will|i'll) "
-  + "(send|tell)( it| you)? later|\u0644\u0627\u062d\u0642\u0627|"
-  + "\u0644\u0627 \u0623\u0639\u0631\u0641)$");
-const DECIDE = /^(you decide|up to you|your choice|as you (like|wish))$/;
+const YES = new RegExp("^(yes|no|sure|ok|okay|yeah|yep)([ ,]+(we|they|i|it|"
+  + "do|does|is|are|have|has|sure|of course|please|thanks?))*$");
+/** Words that put the answer off or say they have none to give yet. */
+const LATER = new RegExp("^((later|maybe|perhaps|tbd|not yet|not sure|"
+  + "not now|don't know|do not know|i don't know|i do not know|i'm not "
+  + "sure|to be (decided|confirmed))\\b.*|(i|we)('ll| will) (send|tell|"
+  + "share|give|check|let)\\b.*|\u0644\u0627\u062d\u0642\u0627.*|"
+  + "\u0644\u0627 \u0623\u0639\u0631\u0641.*)$");
+const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
+  + "(choice|call)|whatever you (think|like|want|prefer)|as you (like|"
+  + "wish))\\b");
+const REFUSE = /^((i|we) )?(refuse|won't|will not)\b/;
 
 /** Why this answer does not close the line; nothing when it does. */
 export function marketingLineRefusal(q: MarketingIntakeQuestion,
   value: string): string | undefined {
   const v = bare(value);
+  if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
   if (LATER.test(v)) {
     return `"${q.field}" stays open: the client will say later, and the `
-      + "order waits for it";
+      + "order waits for it; say what to come back with";
   }
-  if (DECIDE.test(v) && q.answer !== "taste") {
-    return `"${q.field}": "you decide" settles taste only; ask for it`;
+  if (DECIDE.test(v)) {
+    return q.answer === "taste" ? `"${q.field}": make the choice, tell the `
+      + "client, and record the choice they confirm"
+      : `"${q.field}": "you decide" never settles this; ask for it`;
   }
-  const yes = MARKETING_YES_WORDS.map(bare).includes(v);
-  if (q.answer === "consent") {
-    return NO.includes(v) ? `"${q.field}": the client has not agreed: it `
-      + "stays open" : undefined;
+  if (REFUSE.test(v) || (q.answer === "consent" && NO.includes(v)
+    && q.mayRefuse !== true)) {
+    return `"${q.field}": the client has not agreed: it stays open; say `
+      + "why it is needed";
   }
+  const yes = MARKETING_YES_WORDS.map(bare).includes(v) || YES.test(v);
   if (q.answer === "fact" && (yes || NO.includes(v))) {
     return `"${q.field}" needs ${q.inHand}; a yes or no alone is not it`;
   }
   return undefined;
 }
 
-/** Whether the line may be left out, and why not when it may not. */
-export function marketingLineLeftOutRefusal(q: MarketingIntakeQuestion,
-  sector: string | undefined): string | undefined {
-  if (q.notNeeded === undefined) {
-    return `"${q.field}" is always needed: it cannot be left out`;
+const has = (v: string, word: string) => (word.length < 3
+  ? new RegExp(`\\b${word.trim()}\\b`).test(v) : v.includes(word));
+
+/** Whether the line's own condition leaves it out: the sector needs no
+ * permit, or a line the client has answered says it does not apply. */
+export function marketingLineSkipped(st: Pick<MarketingIntakeChatState,
+  "service" | "sector" | "floor">, q: MarketingIntakeQuestion): boolean {
+  const rule = q.skipIf;
+  if (rule === undefined) return false;
+  if ("sector" in rule) {
+    return st.sector !== undefined && !q.requiredFor?.includes(st.sector);
   }
-  if (sector !== undefined && q.requiredFor?.includes(sector)) {
-    return `"${q.field}" is needed in this sector`;
-  }
-  return undefined;
+  const at = st.floor[rule.line];
+  if (at?.said === undefined) return false;
+  // "no Arabic" names what they do not take
+  const v = bare(at.value).replace(/\b(no|not|without) \S+/g, "");
+  if (rule.is !== undefined) return v.startsWith(rule.is);
+  return rule.lacks?.every((w) => !has(v, w)) === true;
 }
 
 /** Every line this order needs, by field. */
 function needed(st: Pick<MarketingIntakeChatState, "service" |
-  "sector">): string[] {
+  "sector" | "floor">): string[] {
   const set = marketingIntakeSet(st.service);
   const all = set.stages.flatMap((s) => s.questions)
     .filter((q) => q.field !== undefined).map((q) => q.field!);
   return [...new Set([...all, ...MARKETING_CHAT_ASKED,
-    ...marketingIntakeFieldsFor(set, st.sector)])];
+    ...marketingIntakeFieldsFor(set, st.sector)])].filter((f) => {
+    const q = marketingIntakeLine(st.service, f);
+    return q === undefined || !marketingLineSkipped(st, q);
+  });
 }
 
-/** The lines with no answer and no allowed reason to have none. */
+/** The lines with no answer and no rule that leaves them out. */
 export function marketingLinesMissing(st: MarketingIntakeChatState):
 string[] {
-  const out = new Set(st.notNeeded ?? []);
-  return needed(st).filter((f) => st.floor[f] === undefined
-    && !out.has(f));
+  return needed(st).filter((f) => st.floor[f] === undefined);
 }
 
 /** Answers that need the client's own yes and hold no message of

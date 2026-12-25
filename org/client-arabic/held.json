@@ -825,30 +825,48 @@
     "mark, and what did they find? We give no legal advice."
    ],
    "q.cards": [
-    "Who gets cards? Give each person's name, title, phone ",
-    "and email in each language, how many people, and what ",
-    "goes on the back."
+    "Who gets cards (name, title, phone, e-mail in each ",
+    "language), how many people, what goes on the back, card ",
+    "size, finish, quantity, printer's specs and QR target?"
    ],
    "q.emailSignature": [
-    "Who needs an email signature, which mail program do they ",
-    "use, and which links go in it?"
+    "E-mail signature: who needs it, which mail program and ",
+    "devices, which links, any disclaimer text, photo or ",
+    "banner, and who installs it?"
    ],
    "q.stamp": [
-    "What must your stamp carry: legal name, licence number, ",
-    "authority, emirate, and any shape rule?"
+    "Your stamp: legal name in Arabic exactly as on the ",
+    "licence (a copy seen), number, authority, emirate, its ",
+    "size, shape, ink colour, and TRN or not?"
    ],
    "q.letterhead": [
-    "What goes on your letterhead: legal line, address, ",
-    "phones, website and licence line?"
+    "Letterhead: paper size (A4), a Word file or print, the ",
+    "legal line, address, phones, website, licence line, TRN, ",
+    "PO box and bank details or not?"
    ],
    "q.presentation": [
-    "If you want a presentation: what is it for, who sees it, ",
-    "which slides and facts, and which program do you use?"
+    "Presentation: what it is for, who sees it, number of ",
+    "slides, 16:9 or other, an existing deck, figures and ",
+    "their source, live talk or sent, and language?"
    ],
    "q.assets": [
     "Which of these do you have, and which should we create: ",
     "an old mark, brand colours, a tagline, photos of your ",
     "sign or cards? Name each."
+   ],
+   "q.pieces": [
+    "Which pieces are in the order: cards, e-mail signature, ",
+    "stamp, letterhead, presentation? Name them, or say none ",
+    "of them."
+   ],
+   "q.existing": [
+    "What is already made or painted that stays: signboard, ",
+    "vehicle, uniform colours? Send sizes and photos if you ",
+    "want a mock-up."
+   ],
+   "q.leadScript": [
+    "In a two-language mark, which script leads: Arabic or ",
+    "English?"
    ]
   },
   "logo": {
@@ -1320,16 +1338,22 @@
     "Behind a sign-in, send screenshots with no private data."
    ],
    "q.shop": [
-    "What will you sell online: the products, prices, ",
-    "pictures, stock, delivery and returns?"
+    "Will the site sell anything? If so: the products and how ",
+    "many, prices, pictures, stock, delivery and fee, ",
+    "returns, the payment provider, cash on delivery, VAT and ",
+    "order notices."
    ],
    "q.domain": [
-    "Which domain name will the site use, where is it ",
-    "registered, who can sign in, and is your email on it?"
+    "Which domain name will the site use? If none, the name ",
+    "you want plus two spares, who will buy it, in whose name ",
+    "and who pays. Where is it registered, who signs in, and ",
+    "is e-mail on it?"
    ],
    "q.hosting": [
-    "Where is your current site hosted, and who can sign in? ",
-    "We do not host it ourselves."
+    "Which hosting or platform will run the site, and who ",
+    "signs in? An existing Wix, WordPress or Shopify site: ",
+    "stay or move? If none, what will you buy and who does ",
+    "it?"
    ],
    "q.oldAddresses": [
     "Which old page addresses must keep working, and which ",
@@ -1340,13 +1364,43 @@
     "who will write it?"
    ],
    "q.motion": [
-    "What movement, 3D or film do you want on the site? You ",
-    "may leave that to us."
+    "How should the site move: live 3D, a film, 3D made in ",
+    "advance, or our recommendation and why? Choose before ",
+    "payment."
    ],
    "q.assets": [
     "Which of these do you have, and which should we create: ",
     "a logo, brand colours, page text, product or team ",
     "photos? Name each."
+   ],
+   "q.pages": [
+    "Do you need one landing page or several? Name each page, ",
+    "how many pages and how many products the site holds, and ",
+    "the action of each."
+   ],
+   "q.booking": [
+    "Does the site take bookings? If so: the system, each ",
+    "service and its length, staff, hours, deposit and ",
+    "cancellation rule."
+   ],
+   "q.forms": [
+    "Which forms do you want: which fields each form asks the ",
+    "visitor, where the entries are stored, who sees them, ",
+    "and is a customer sign-in needed?"
+   ],
+   "q.analytics": [
+    "Which analytics, advertising pixel or cookie choice do ",
+    "you want, and in whose account?"
+   ],
+   "q.extras": [
+    "Are there careers or vacancies, team names with roles ",
+    "and photos, or a menu or brochure to download? Send them ",
+    "or say none."
+   ],
+   "q.mapPin": [
+    "What is the Google Maps location pin of each branch, and ",
+    "who will point the domain (without breaking your e-mail ",
+    "records)?"
    ]
   },
   "fx-marquee": {
@@ -1981,7 +2035,9 @@
     "Say nothing if all is ready."
    ],
    "q.package": [
-    "Which package: 12 or 24 pieces a month?"
+    "Which package: 12 or 24 pieces a month? It is a mix of ",
+    "static, carousel, motion and cinematic films; which ",
+    "pieces go on each platform?"
    ],
    "q.videoSplit": [
     "How should the films be divided between moving graphics ",
@@ -2003,10 +2059,6 @@
    "q.showProducts": [
     "Which products or services should we show, with which ",
     "facts and prices?"
-   ],
-   "q.faces": [
-    "Will real staff appear? If so, who, and did each agree? ",
-    "Or none."
    ],
    "q.voice": [
     "Should films have a voice: which language, a man or a ",
@@ -2038,6 +2090,45 @@
     "Which of these do you have, and which should we create: ",
     "a logo, brand colours, photos, videos, written captions? ",
     "Name each."
+   ],
+   "q.cadence": [
+    "Which posting days and times do you want for the package ",
+    "pieces?"
+   ],
+   "q.publisher": [
+    "Who will publish and post: us or you, on which days, and ",
+    "what if a platform connection is refused?"
+   ],
+   "q.community": [
+    "Comments and messages: who answers on your side and in ",
+    "which hours? Replies to ad messages belong to paid ads, ",
+    "not this service; is that clear?"
+   ],
+   "q.footage": [
+    "How will you send us your films and photos (reach us), ",
+    "who sends them and by when? If none, we make what the ",
+    "package holds."
+   ],
+   "q.occasions": [
+    "Ramadan, both Eids, National Day and any other occasion: ",
+    "mark or skip each?"
+   ],
+   "q.otherPoster": [
+    "Is another agency or a staff member still posting? When ",
+    "do they stop posting?"
+   ],
+   "q.signInCode": [
+    "Which phone or e-mail receives the sign-in code ",
+    "(two-factor), who holds it, and is it a business ",
+    "account?"
+   ],
+   "q.promotions": [
+    "Giveaways, competitions, influencers or paid ",
+    "partnerships: which do you want, or none?"
+   ],
+   "q.complaints": [
+    "A complaint or bad comment: who do we tell, and how ",
+    "fast?"
    ]
   },
   "intake-paid": {
@@ -2086,11 +2177,6 @@
    "q.offer": [
     "What is the offer, its dates and conditions, and is ",
     "stock or are places limited?"
-   ],
-   "q.permits": [
-    "Does what you advertise need a permit, such as health, ",
-    "property, food, finance or schools? Give the number and ",
-    "who holds it."
    ],
    "q.media": [
     "Which pictures, films and words do you have for the ads, ",
@@ -2148,6 +2234,46 @@
     "Which of these do you have, and which should we create: ",
     "a logo, brand colours, product photos or videos, ad ",
     "copy? Name each."
+   ],
+   "q.runDates": [
+    "How long should the ads run: the start and end date?"
+   ],
+   "q.identity": [
+    "Which identity do ads come from: your Facebook page and ",
+    "Instagram, TikTok, Snapchat, LinkedIn page, X, Reddit, ",
+    "YouTube, and who owns the Meta business account?"
+   ],
+   "q.verification": [
+    "Is your business verified on each ad platform ",
+    "(advertiser verification), and with which document?"
+   ],
+   "q.leadForm": [
+    "If you use a lead form: which questions does it ask, and ",
+    "what is your privacy page link?"
+   ],
+   "q.whatsappCheck": [
+    "Which WhatsApp number takes enquiries: business or ",
+    "personal, and can you confirm it by a test message?"
+   ],
+   "q.maxCost": [
+    "What is the highest cost per enquiry or sale you will ",
+    "accept?"
+   ],
+   "q.keywords": [
+    "For search ads: which keywords or words to buy, which ",
+    "words to block (negative), and what radius?"
+   ],
+   "q.catalogue": [
+    "Is there a product catalogue or product feed we should ",
+    "use? Where is it?"
+   ],
+   "q.siteEditor": [
+    "Who can edit the site or landing page if it breaks or ",
+    "needs our tag?"
+   ],
+   "q.pauseRule": [
+    "Who may pause the ads, and should we stop the ads when ",
+    "stock runs out or results are poor?"
    ]
   },
   "intake-paid-social": {
@@ -2263,16 +2389,19 @@
     "site yet."
    ],
    "q.developer": [
-    "Who changes your website, which system is it built on, ",
-    "and is a redesign or move planned?"
+    "Who changes and puts our changes on your site (developer ",
+    "and contact), how fast in days, which system, does it ",
+    "allow edits, and is a redesign planned? Or say you have ",
+    "no website."
    ],
    "q.locations": [
     "For each branch or area: its name, address, phone and ",
     "opening hours."
    ],
    "q.listing": [
-    "Do you have a Google Business Profile? Who holds it, and ",
-    "has it had trouble?"
+    "Your Google Business Profile: who holds it, its ",
+    "category, shopfront or service area, photos, who replies ",
+    "to reviews, duplicates, and has it had trouble?"
    ],
    "q.tools": [
     "For Search Console, Analytics and Bing: which exist, who ",
@@ -2295,8 +2424,9 @@
     "and what counts as success?"
    ],
    "q.experts": [
-    "Who are your experts, and which awards, papers or press ",
-    "mention you?"
+    "Who is the named author or expert on articles, do they ",
+    "agree, who checks facts, and which awards, papers or ",
+    "press mention you?"
    ],
    "q.approvals": [
     "Who approves changes and new pages?"
@@ -2305,6 +2435,22 @@
     "Which of these do you have, and which should we create: ",
     "page copy, case studies, reviews, photos, a logo? Name ",
     "each."
+   ],
+   "q.noSite": [
+    "If you have no website: do we build a website first, or ",
+    "listing only?"
+   ],
+   "q.directories": [
+    "May we list your business in directories and ask other ",
+    "sites in your name, and from which e-mail?"
+   ],
+   "q.volume": [
+    "How many months of search work, and how many pages and ",
+    "articles a month, have you agreed?"
+   ],
+   "q.oldNames": [
+    "Old business names or old addresses people still search ",
+    "for? Or none."
    ]
   },
   "app-client-job": {
@@ -2918,10 +3064,9 @@
     "and start. Please say you have read this and agree."
    ],
    "q.licence": [
-    "Does the footer need to show a UAE trade licence number, ",
-    "a TRN, or a sector permit number (for example a RERA ",
-    "permit for property, a DHA licence for a clinic)? We ",
-    "only display what you give us."
+    "Your trade licence: which authority and emirate issued ",
+    "it, its number, its expiry date and the activities it ",
+    "covers? Which number may a footer show?"
    ],
    "q.deliverables": [
     "Here is the exact list of what we will deliver. Please ",
@@ -2936,6 +3081,77 @@
     "Which of these do you have, and which should we create: ",
     "a logo, brand colours, page text, product or team ",
     "photos? Name each."
+   ],
+   "q.billTo": [
+    "Who do we bill: the name on the invoice, the billing ",
+    "address and e-mail, who pays, and your TRN if you want ",
+    "it printed?"
+   ],
+   "q.permits": [
+    "If your subject needs a permit (health, property, food, ",
+    "finance, schools): which permit, its number, who holds ",
+    "it and when does it expire?"
+   ],
+   "q.ownerGoAhead": [
+    "Are you the owner? If you are an agency or acting on ",
+    "behalf of the owner: who is the owner, their written ",
+    "go-ahead, who owns the accounts and files, and who do we ",
+    "answer to?"
+   ],
+   "q.rebrand": [
+    "Are you renaming, rebranding or moving? If so, the old ",
+    "name, the new name and the date it goes live; if not, ",
+    "say none."
+   ],
+   "q.closed": [
+    "When are you closed: public holidays, off season or ",
+    "closure periods? Or say never."
+   ],
+   "q.people": [
+    "Which people appear in what we make or use, has each ",
+    "agreed, and for a child, their guardian? Are men, women ",
+    "and faces allowed?"
+   ],
+   "q.aiMedia": [
+    "May we use pictures, film or voice made with AI: all, ",
+    "only some (which), or none?"
+   ],
+   "q.rights": [
+    "For fonts, music, pictures or an old logo you hand us: ",
+    "who made each, and do you own it or hold a licence to ",
+    "use it?"
+   ],
+   "q.reports": [
+    "Who receives our reports, and how do we reach your ",
+    "approver: which channel, what hours, which language do ",
+    "we talk in?"
+   ],
+   "q.arabicCheck": [
+    "Who writes the Arabic and who on your side checks it ",
+    "before it goes out?"
+   ],
+   "q.priceVat": [
+    "Prices we may show: with or without VAT, in AED, and ",
+    "valid until when? Or say no prices are shown."
+   ],
+   "q.brands": [
+    "Which brands or branches are in this order: is there ",
+    "more than one brand? Name each and what differs, or say ",
+    "one only."
+   ],
+   "q.dateAgreed": [
+    "What start date do you expect? If we cannot meet your ",
+    "date, do we agree a new date, or is the order not taken?"
+   ],
+   "q.term": [
+    "For a monthly service: how many months, when does it ",
+    "start, how does it renew and what notice stops it? Say ",
+    "one-off if it is not monthly."
+   ],
+   "q.calendar": [
+    "The calendar for the whole term: offers, events and ",
+    "occasions to keep or skip in each following month? With ",
+    "no news later we use what is in hand."
    ]
   }
  }

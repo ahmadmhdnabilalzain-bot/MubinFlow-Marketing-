@@ -32,10 +32,6 @@
   "q.feel.c1": "bold, high-energy and modern",
   "q.feel.c2": "warm, trustworthy and approachable",
   "stage.scope": "Scope and practical logistics",
-  "q.pages": [
-   "Do you need a single high-converting landing page, or ",
-   "several pages (services, about, case studies)?"
-  ],
   "q.tools": [
    "Which tools must the site connect to: WhatsApp, booking, ",
    "CRM, payment, email? Say none if none."
@@ -62,12 +58,6 @@
    "number or system), and who answers them?"
   ],
   "stage.local-details": "Local details",
-  "q.licence": [
-   "Does the footer need to show a UAE trade licence number, a ",
-   "TRN, or a sector permit number (for example a RERA permit ",
-   "for property, a DHA licence for a clinic)? We only display ",
-   "what you give us."
-  ],
   "dir.dark-editorial-luxury": [
    "Dark editorial luxury: deep tones, large type, slow ",
    "reveals."
@@ -124,10 +114,6 @@
   "q.feel.c1": "جريئة ونشيطة وعصرية",
   "q.feel.c2": "دافئة وموثوقة وقريبة من الناس",
   "stage.scope": "النطاق والجوانب العملية",
-  "q.pages": [
-   "هل تحتاج إلى صفحة هبوط واحدة عالية التحويل، أم عدة صفحات ",
-   "(الخدمات، من نحن، دراسات الحالة)؟"
-  ],
   "q.tools": [
    "بأي أدوات يجب أن يرتبط الموقع: WhatsApp، الحجز، إدارة ",
    "العملاء، الدفع، البريد؟ اكتب لا شيء إن لم يكن هناك."
@@ -156,12 +142,6 @@
    "WhatsApp أو نظام)، ومن يردّ عليها؟"
   ],
   "stage.local-details": "التفاصيل المحلية",
-  "q.licence": [
-   "هل يحتاج التذييل إلى عرض رقم الرخصة التجارية في الإمارات ",
-   "أو الرقم الضريبي (TRN) أو رقم تصريح قطاعي (مثل تصريح RERA ",
-   "للعقار أو رخصة هيئة الصحة بدبي للعيادة)؟ نعرض فقط ما ",
-   "تزوّدنا به."
-  ],
   "dir.dark-editorial-luxury": [
    "فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة وانتقالات ",
    "هادئة."

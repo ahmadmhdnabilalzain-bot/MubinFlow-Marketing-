@@ -121,15 +121,14 @@ describe("no reference sites: three style directions", () => {
 describe("the logo intake's old-mark question (4wy: no naming)", () => {
   const qs = () => marketingIntakeSet("logo-identity").stages
     .flatMap((st) => st.questions);
-  it("is asked, is optional, and is held in English until its "
-    + "Arabic is written (4wa); no name is offered", () => {
+  it("is asked, is closed by an answer such as none, and is held "
+    + "in English until its Arabic is written (4wa); no name is "
+    + "offered", () => {
     expect(qs().some((x) => x.field === "naming")).toBe(false);
     for (const f of ["oldmark"]) {
       const q = qs().find((x) => x.field === f);
-      expect(q?.required, f).toBe(false);
-      expect(MARKETING_INTAKE_FIELDS["logo-identity"].optional).toContain(f);
-      expect(MARKETING_INTAKE_FIELDS["logo-identity"].required)
-        .not.toContain(f);
+      expect(q?.required, f).toBe(true);
+      expect(MARKETING_INTAKE_FIELDS["logo-identity"].required).toContain(f);
       expect(q!.ar).toEqual(q!.en);
     }
   });
@@ -145,11 +144,11 @@ describe("the logo intake's rival logos question", () => {
     .flatMap((st) => st.questions);
   const png = { name: "cup.png", bytes: new Uint8Array([137, 80, 78, 71]) };
 
-  it("is asked and is optional", () => {
+  it("is asked, and closed by an answer such as none", () => {
     const q = qs().find((x) => x.field === "rivalLogos");
-    expect(q?.required).toBe(false);
+    expect(q?.required).toBe(true);
     expect(q?.en.join(" ")).toMatch(/rivals we must not look like/);
-    expect(MARKETING_INTAKE_FIELDS["logo-identity"].optional)
+    expect(MARKETING_INTAKE_FIELDS["logo-identity"].required)
       .toContain("rivalLogos");
   });
 

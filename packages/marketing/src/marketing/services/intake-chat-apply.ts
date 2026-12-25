@@ -46,9 +46,7 @@ export type MarketingIntakeAgentTurn = {
   words?: string | undefined;
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
-  floor?: { field: string; value: string;
-    /** The line's own reason lets it be left out; `value` says it. */
-    notNeeded?: boolean | undefined }[] | undefined;
+  floor?: { field: string; value: string }[] | undefined;
   /** What the client just said of their business, or what they will not
    * have, that no field holds: kept in their profile (4zq). */
   remember?: string[] | undefined;
@@ -221,8 +219,6 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     sec.sector ?? st.sector);
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
     prefilled: left,
-    ...(f.notNeeded.length > 0 || st.notNeeded
-      ? { notNeeded: f.notNeeded } : {}),
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
       sectorWords: sec.sectorWords ?? "",

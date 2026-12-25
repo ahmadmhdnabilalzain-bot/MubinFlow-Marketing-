@@ -86,7 +86,7 @@
      ]
     },
     {
-     "id": "history", "field": "history", "required": false,
+     "id": "history", "field": "history", "required": true,
      "source": "performance-lead/playbooks/budget-allocation.md",
      "en": [
       "Which ads have you run before, what did they cost and",
@@ -95,7 +95,7 @@
      "what": "What they ran before, what it cost and brought",
      "usedBy": ["paid/ads-order", "paid/marketing-strategy"],
      "readFrom": ["rival-ads", "web-search"], "inHand": "Ads, cost and result",
-     "answer": "fact", "ownYes": true, "notNeeded": "no ads were run before"
+     "answer": "fact", "ownYes": true
     },
     {
      "id": "capacity", "field": "capacity", "required": true,
@@ -257,12 +257,119 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "tier", "field": "tier", "required": false,
+     "id": "tier", "field": "tier", "required": true,
      "source": "performance-lead/playbooks/budget-allocation.md",
      "en": ["Which of our ad packages do you take?"],
      "what": "Which ad package they take", "usedBy": ["paid/ads-order"],
      "readFrom": [], "inHand": "The package named", "answer": "fact",
-     "ownYes": true, "notNeeded": "no ad package is on sale"
+     "ownYes": true
+    },
+    {
+     "id": "runDates", "field": "runDates", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["How long should the ads run: the start and end date?"],
+     "what": "Start and end of the run", "usedBy": ["paid/ads-order"],
+     "readFrom": [], "inHand": "Both dates, or ongoing", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "identity", "field": "identity", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which identity do ads come from: your Facebook page and",
+      "Instagram, TikTok, Snapchat, LinkedIn page, X, Reddit,",
+      "YouTube, and who owns the Meta business account?"
+     ],
+     "what": "Identity per platform and Meta owner",
+     "usedBy": ["paid/ads-order"], "readFrom": [],
+     "inHand": "A name per chosen platform", "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "verification", "field": "verification", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Is your business verified on each ad platform",
+      "(advertiser verification), and with which document?"
+     ],
+     "what": "Platform verification", "usedBy": ["paid/ads-order"],
+     "readFrom": [], "inHand": "Done with the document, or not yet",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "leadForm", "field": "leadForm", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "If you use a lead form: which questions does it ask, and",
+      "what is your privacy page link?"
+     ],
+     "what": "Lead form questions and privacy link",
+     "usedBy": ["paid/ads-order"], "readFrom": [],
+     "inHand": "Questions and link, or no form", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "whatsappCheck", "field": "whatsappCheck", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which WhatsApp number takes enquiries: business or",
+      "personal, and can you confirm it by a test message?"
+     ],
+     "what": "Enquiry WhatsApp confirmed", "usedBy": ["paid/ads-order"],
+     "readFrom": [], "inHand": "Number, type and test, or none",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "maxCost", "field": "maxCost", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What is the highest cost per enquiry or sale you will", "accept?"
+     ],
+     "what": "Highest cost per result", "usedBy": ["paid/ads-order"],
+     "readFrom": [], "inHand": "An amount in AED", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "keywords", "field": "keywords", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "For search ads: which keywords or words to buy, which",
+      "words to block (negative), and what radius?"
+     ],
+     "what": "Words to buy, block and radius", "usedBy": ["paid/ads-order"],
+     "readFrom": [], "inHand": "The lists, or no search ads", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "catalogue", "field": "catalogue", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Is there a product catalogue or product feed we should",
+      "use? Where is it?"
+     ],
+     "what": "Product feed", "usedBy": ["paid/ads-order"], "readFrom": [],
+     "inHand": "Where it is, or none", "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "siteEditor", "field": "siteEditor", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Who can edit the site or landing page if it breaks or",
+      "needs our tag?"
+     ],
+     "what": "Who edits the landing page", "usedBy": ["paid/ads-order"],
+     "readFrom": [], "inHand": "A person and contact", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "pauseRule", "field": "pauseRule", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Who may pause the ads, and should we stop the ads when",
+      "stock runs out or results are poor?"
+     ],
+     "what": "Who may pause and when", "usedBy": ["paid/ads-order"],
+     "readFrom": [], "inHand": "A name and the rule", "answer": "fact",
+     "ownYes": true
     }
    ]
   },
@@ -346,7 +453,10 @@
      "usedBy": ["paid/ads-order", "paid/access-checklist"],
      "readFrom": ["social"],
      "inHand": "The page address and that they manage it", "answer": "fact",
-     "ownYes": true, "notNeeded": "Facebook and Instagram are not chosen"
+     "ownYes": true, "notNeeded": "Facebook and Instagram are not chosen",
+     "skipIf": {
+      "line": "channels", "lacks": ["facebook", "instagram", "meta"]
+     }
     },
     {
      "id": "tiktokIdentity", "field": "tiktokIdentity", "required": false,
@@ -358,7 +468,8 @@
      "what": ["The TikTok account added in Ads Manager as an identity"],
      "usedBy": ["paid/ads-order", "paid/access-checklist"],
      "readFrom": ["social"], "inHand": "The handle and that it is added",
-     "answer": "fact", "ownYes": true, "notNeeded": "TikTok is not chosen"
+     "answer": "fact", "ownYes": true, "notNeeded": "TikTok is not chosen",
+     "skipIf": {"line": "channels", "lacks": ["tiktok"]}
     },
     {
      "id": "snapchatProfile", "field": "snapchatProfile", "required": false,
@@ -369,7 +480,8 @@
      ],
      "what": "The Snapchat Public Profile ID", "usedBy": ["paid/ads-order"],
      "readFrom": [], "inHand": "The ID as shown", "answer": "fact",
-     "ownYes": true, "notNeeded": "Snapchat is not chosen"
+     "ownYes": true, "notNeeded": "Snapchat is not chosen",
+     "skipIf": {"line": "channels", "lacks": ["snap"]}
     },
     {
      "id": "linkedinPage", "field": "linkedinPage", "required": false,
@@ -381,7 +493,8 @@
      "what": ["The LinkedIn Company Page ID and that they administer it"],
      "usedBy": ["paid/ads-order", "paid/access-checklist"],
      "readFrom": ["social", "site-text"], "inHand": "The ID, and their role",
-     "answer": "fact", "ownYes": true, "notNeeded": "LinkedIn is not chosen"
+     "answer": "fact", "ownYes": true, "notNeeded": "LinkedIn is not chosen",
+     "skipIf": {"line": "channels", "lacks": ["linkedin"]}
     },
     {
      "id": "youtubeFilm", "field": "youtubeFilm", "required": false,
@@ -398,7 +511,8 @@
      "inHand": [
       "The film link, ownership of everything in it, and the", "site link"
      ],
-     "answer": "fact", "ownYes": true, "notNeeded": "YouTube is not chosen"
+     "answer": "fact", "ownYes": true, "notNeeded": "YouTube is not chosen",
+     "skipIf": {"line": "channels", "lacks": ["youtube"]}
     },
     {
      "id": "xPayment", "field": "xPayment", "required": false,
@@ -409,7 +523,8 @@
      "what": "A payment method on the X Ads account",
      "usedBy": ["paid/ads-order"], "readFrom": [],
      "inHand": "That it is added", "answer": "fact", "ownYes": true,
-     "notNeeded": "X is not chosen"
+     "notNeeded": "X is not chosen",
+     "skipIf": {"line": "channels", "lacks": ["x", " x", "twitter"]}
     },
     {
      "id": "redditSetup", "field": "redditSetup", "required": false,
@@ -421,43 +536,12 @@
      "what": ["The Reddit ad account's pixel and posting profile"],
      "usedBy": ["paid/ads-order"], "readFrom": [],
      "inHand": "The pixel and the profile named", "answer": "fact",
-     "ownYes": true, "notNeeded": "Reddit is not chosen"
+     "ownYes": true, "notNeeded": "Reddit is not chosen",
+     "skipIf": {"line": "channels", "lacks": ["reddit"]}
     }
    ]
   },
-  {
-   "id": "local-details", "title": {"en": "Local details"},
-   "questions": [
-    {
-     "id": "licence",
-     "source": [
-      "ppc-specialist/playbooks/", "google-policy-and-verification-uae.md"
-     ],
-     "en": [
-      "Does your sector need a licence, permit or approval",
-      "number shown on your ads (for example a trade licence or",
-      "a sector permit)? We only show what you give us and",
-      "never claim compliance."
-     ]
-    },
-    {
-     "id": "permits", "field": "permits", "required": false,
-     "source": "performance-lead/playbooks/budget-allocation.md",
-     "en": [
-      "Does what you advertise need a permit, such as health,",
-      "property, food, finance or schools? Give the number and",
-      "who holds it."
-     ],
-     "what": [
-      "Permits needed before it may be advertised, and who", "holds each"
-     ],
-     "usedBy": ["paid/ads-order", "paid/review-decision"],
-     "readFrom": ["site-text", "web-search"],
-     "inHand": "The number and the holder", "answer": "fact", "ownYes": true,
-     "notNeeded": "the subject needs no permit to be advertised"
-    }
-   ]
-  }
+  {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
   "directions": [
