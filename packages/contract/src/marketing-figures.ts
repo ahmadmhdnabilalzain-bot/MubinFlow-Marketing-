@@ -209,7 +209,7 @@ export const MarketingAlarm = z.strictObject({
   clientWords: marketingProse(400),
   /** A held talk kept outside the talk records: who takes up its answer
    * at its own next pass. */
-  shelf: z.enum(["ads", "search", "run"]).optional(),
+  shelf: z.enum(["ads", "search", "run", "client-words"]).optional(),
   owner: MarketingAgentId,
   task: MarketingId.optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
