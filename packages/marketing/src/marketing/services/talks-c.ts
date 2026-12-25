@@ -266,14 +266,15 @@ function rulingFor(seat: string, w: Ruled): string {
 /** Each sitting seat but the chair confirms the ruling with the chair. */
 export async function marketingCouncilConfirm(r: CouncilRun, job: string,
   w: Ruled, judge?: string): Promise<MarketingCouncilTalk[]> {
-  const chair = judgeOf(r.members, judge)!.id;
+  const sitting = r.members.filter((m) =>
+    r.seats.get(m.id)?.failures.length === 0);
+  const chair = judgeOf(sitting, judge)!.id;
   const say: MarketingCouncilSay = async (id, system, prompt, read) => {
     const got = await each(r, "review", system, () => prompt,
       (_m, a) => read(jsonAnswer(a.text)), id);
     return got.length === 0 ? null : got[0]!.value;
   };
-  const sat = r.members.filter((m) => m.id !== chair
-    && r.seats.get(m.id)?.failures.length === 0);
+  const sat = sitting.filter((m) => m.id !== chair);
   return Promise.all(sat.map((m) => marketingCouncilTalk(job, m.id, chair,
     rulingFor(m.id, w), say)));
 }
