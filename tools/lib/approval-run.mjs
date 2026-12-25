@@ -10,7 +10,7 @@ import { PERSON_WORDS, nextSeat, seatFor } from './approvals.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
 import { answered, answerOpen, finishTalks, handUp, heldTalks, judged, makerOf,
-  openOf, raise } from './approval-talks.mjs';
+  openOf, raise, said } from './approval-talks.mjs';
 
 const VERDICTS = ['approve', 'return', 'doubt', 'consult'];
 const STANCES = ['approve', 'return'];
@@ -38,6 +38,23 @@ async function askConsult(run, seat, want) {
   return a;
 }
 
+/** A review or a consult counts only with the seat's own words: asked
+ * once more, then the run stops. A talk's other moves are settle's. */
+const worded = (ask) => async (i) => {
+  if (i.kind !== 'review' && i.kind !== 'consult') return ask(i);
+  for (let n = 0; n < 2; n += 1) {
+    const a = await ask(i);
+    // an answer that is no verdict is refused as such, further on
+    const known = i.kind === 'consult' ? STANCES.includes(a.stance)
+      : VERDICTS.includes(a.verdict);
+    const own = a.verdict === 'consult' ? [a.consult?.question] : a.reasons;
+    if (!known || said(own)) {
+      return a;
+    }
+  }
+  throw new Error(`approval: ${i.seat} gave no words of its own`);
+};
+
 /** The asker's next reading says what it made of the answer: it asks the
  * same colleague again, or has what it needs. */
 async function heard(run, seat, r) {
@@ -45,7 +62,7 @@ async function heard(run, seat, r) {
   if (!t) return;
   const again = r.verdict === 'consult' && r.consult?.seat === t.to;
   await judged(run, t, { settled: !again, words: again ? r.consult.question
-    : (r.reasons ?? []).join('; ') || r.verdict });
+    : said(r.reasons) });
 }
 
 async function consult(run, seat, want) {
@@ -57,7 +74,7 @@ async function consult(run, seat, want) {
   const talk = openOf(run, 'approval-consult', seat)
     ?? await raise(run, 'approval-consult', seat, want.seat, want.question);
   const a = await askConsult(run, seat, want);
-  await answered(run, talk, (a.reasons ?? []).join('; ') || a.stance);
+  await answered(run, talk, said(a.reasons));
   const rec = file(run, { kind: 'consult', seat: want.seat, asker: seat,
     question: want.question, verdict: a.stance, reasons: a.reasons ?? [],
     costUsd: a.costUsd ?? 0 });
@@ -100,7 +117,7 @@ async function passed(run, seat, words) {
 
 /** The seat sends it back: the same talk asks again, or one opens. */
 async function sentBack(run, seat, reasons) {
-  const words = reasons.join('; ') || 'sent back';
+  const words = said(reasons);
   const t = openOf(run, 'approval-return', seat);
   if (!t) return raise(run, 'approval-return', seat, run.maker, words);
   await judged(run, t, { settled: false, words });
@@ -128,12 +145,12 @@ async function atSeat(run, seat) {
       const why = bad.length > 0
         ? `disagreement with ${bad.map((c) => c.seat).join(', ')}` : 'doubt';
       await handUp(run, seat, nextSeat(run.matrix, seat),
-        `${why}. ${base.reasons.join('; ')}`);
+        said(base.reasons));
       return { up: escalate(run, seat, why) };
     }
     if (r.verdict === 'approve') {
       file(run, { kind: 'approval', verdict: 'approve', ...base });
-      await passed(run, seat, base.reasons.join('; ') || 'approved');
+      await passed(run, seat, said(base.reasons));
       return { signed: seat };
     }
     file(run, { kind: 'return', verdict: 'return', ...base });
@@ -176,9 +193,9 @@ async function afterHold(run, seat, opts) {
   run.consults = [];
   const r = await review(run, seat);
   const ok = r.verdict === 'approve';
-  if (ok) await passed(run, seat, (r.reasons ?? []).join('; ') || 'approved');
+  if (ok) await passed(run, seat, said(r.reasons));
   else await judged(run, openOf(run, 'second-read', seat), { settled: false,
-    words: (r.reasons ?? []).join('; ') || r.verdict });
+    words: said(r.reasons) });
   file(run, { kind: ok ? 'approval' : 'return', seat,
     verdict: ok ? 'approve' : 'return', reasons: r.reasons ?? [],
     costUsd: r.costUsd ?? 0, consults: [] });
@@ -195,7 +212,7 @@ async function takenUp(run) {
     if (!colleague) { await answerOpen(run, t); continue; }
     const a = await askConsult(run, t.asker,
       { seat: t.to, question: t.turns.at(-1).text });
-    await answered(run, t, (a.reasons ?? []).join('; ') || a.stance);
+    await answered(run, t, said(a.reasons));
   }
 }
 
@@ -210,7 +227,8 @@ export async function approve(opts) {
   const matter = Object.keys(matrix.matters).find(
     (k) => matrix.matters[k].artifacts.includes(artifact))
     ?? matrix.decisions?.[artifact];
-  const run = { artifact, matrix, ask, agents: new Set(agents), matter,
+  const run = { artifact, matrix, ask: worded(ask), matter,
+    agents: new Set(agents),
     rework: rework ?? (async () => {}), records: [], consults: [],
     stopOnReturn: opts.stopOnReturn === true,
     prior: opts.prior ?? (() => 0),
@@ -223,11 +241,13 @@ export async function approve(opts) {
   for (let hops = 0; seat !== null && hops < 8; hops++) {
     assertAgent(seat, run.agents);
     const r = await atSeat(run, seat);
-    // a decision of the seat above answers what was handed up to it
+    // a decision of the seat above answers what was handed up to it, in
+    // the words of its own review; an escalation's are the code's
+    const own = run.records.findLast((x) => x.seat === seat
+      && x.kind !== 'escalation' && x.kind !== 'consult');
     for (const t of heldTalks(run.talks, artifact).filter((x) => x.to === seat
       && x.id.includes(':up:'))) {
-      await answered(run, t, run.records.at(-1).reasons.join('; ')
-        || run.records.at(-1).verdict);
+      if (own) await answered(run, t, said(own.reasons));
     }
     if (r.returned) return { status: 'returned', by: r.returned,
       records: run.records };

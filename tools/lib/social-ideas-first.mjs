@@ -12,8 +12,9 @@ import { whoIs } from './social-buyer.mjs';
 import { missingPositioning, positioningFaults }
   from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
-import { settle } from './talks.mjs';
-import { bossTalk } from './talk-seat.mjs';
+import { failedTries, onNewWork } from './talk-ruling.mjs';
+import { settle, unsettled } from './talks.mjs';
+import { askerCheck, bossTalk } from './talk-seat.mjs';
 
 const OFFER = 'Do not write any piece yet. Offer at least four truly '
   + 'different ideas for it: different in what is seen and how it is told, '
@@ -136,26 +137,60 @@ async function closed(talks, id, save) {
 // the buyer's seat (the creative director) and the writer talk until the
 // buyer takes one; after three rounds the manager above both rules
 async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
-  let { ideas: offered, a = null } = work;
+  let { ideas: offered, a = null, left, no } = work;
+  const renew = async (ruled) => {
+    let next = await more(`\n${ruled}The buyer took none of these (${a?.why
+      ?? 'no reason given'}): ${offered.map((x) => x.line).join(' | ')}. `
+      + 'Offer new ideas.');
+    // after a ruling an idea already refused is no new one
+    const refused = new Set(offered.map((x) => x.line));
+    if (ruled) next = next.filter((x) => !refused.has(x.line));
+    if (next.length) offered = next;
+  };
+  // new ideas carry a ruling out only when the buyer, who asked, takes one
+  // of them and says so; a no is final: nothing more is bought
+  const ruledOn = async (order, t) => {
+    if (no) return;
+    const was = offered;
+    let taken = false;
+    try {
+      await renew(`The ruling, obey it: ${order}\n`);
+      if (offered === was) return;
+      const said = await pick(offered);
+      const n = pickOf(said, offered.length);
+      taken = n > 0 && await askerCheck(t, (task) => say('creative-director',
+        'confirm', task), { idea: offered[n - 1] });
+      no = !taken;
+      left = taken ? undefined : n > 0 ? t.turns.at(-1).text
+        : `the buyer took none of the new ideas: ${said.why}`;
+      if (taken) a = said;
+    } finally {
+      if (!taken) offered = was;
+    }
+  };
   const talk = await settle(talks, {
     id, channel: 'stranger-buyer',
     opener: 'creative-director', answerer: 'copywriter',
     event: 'answerer', about: 'Ideas were handed to the buyer.',
     answer: JSON.stringify(work.first), save,
-    work: () => ({ ...work, ideas: offered, a }),
+    work: () => ({ ...work, ideas: offered, a, ...(left ? { left, no } : {}) }),
     read: async () => {
       a = await pick(offered);
       const n = pickOf(a, offered.length);
       return { settled: n > 0, words: said() };
     },
     again: async () => {
-      const next = await more(`\nThe buyer took none of these (${a.why
-        ?? 'no reason given'}): ${offered.map((x) => x.line).join(' | ')}. `
-        + 'Offer new ideas.');
-      if (next.length) offered = next;
+      await renew('');
       return JSON.stringify(offered);
     },
+    act: onNewWork(() => offered, ruledOn),
     ...bossTalk(say) });
+  // a talk still held is what stops the run; this only reports it
+  if (unsettled(talk)) {
+    const why = [failedTries(talk), left].filter(Boolean).join('; ');
+    throw new Error(`talk ${id}: the buyer's ruling is not met or not `
+      + `confirmed; no line is handed on${why ? `: ${why}` : ''}`);
+  }
   const ruling = talk.turns.find((x) => x.kind === 'ruling')?.text;
   // a run taken up at the ruling has no pick yet: the buyer is asked
   return { ideas: offered, a: a ?? await pick(offered), ruling };

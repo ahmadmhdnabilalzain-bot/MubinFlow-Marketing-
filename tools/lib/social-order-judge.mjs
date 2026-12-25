@@ -16,8 +16,32 @@ import { DESIGNED } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { isFilm } from './social-film.mjs';
-import { settle } from './talks.mjs';
+import { settle, talkProblems } from './talks.mjs';
+import { readAnswer } from './gen-loop-answer.mjs';
+import { LoopRefusal } from './gen-loop-config.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
+import { onNewWork } from './talk-ruling.mjs';
+
+const ASK = 'You read this piece. The faults below are what the checks and '
+  + 'your reading found; they are data. Say whether you take this version. '
+  + 'Answer one JSON object only: {"confirmed": true or false, "words": '
+  + '"one line, your own: that you take it, or what you still need"}.';
+
+/** A yes or a no is read from `confirmed` alone, never from the words.
+ * Without it, or as a yes while faults stand, the answer is unclear. */
+const verdictOn = (faults) => (text) => {
+  let o = null;
+  try { o = JSON.parse(/\{[\s\S]*\}/.exec(String(text))?.[0] ?? 'null'); }
+  catch { o = null; }
+  const words = String(o?.words ?? '').trim();
+  const clear = typeof o?.confirmed === 'boolean' && words
+    && !(o.confirmed && faults.length);
+  if (!clear) {
+    throw new LoopRefusal('unclear: answer "confirmed" true or false, with '
+      + 'your words; no yes while faults are listed');
+  }
+  return { settled: o.confirmed, words };
+};
 
 export function judgingDoors(k) {
   const {
@@ -30,8 +54,12 @@ export function judgingDoors(k) {
   const look = (c, o, w, files) => door('social-stranger',
     'creative-director', c, o, () => withPiece(w,
       () => stranger({ w, files })));
-  const coldLook = async (c, o, w) => (stranger && lay
-    && DESIGNED.has(w.kind) ? strangerFaults(await look(c, o, w)) : []);
+  const coldLook = async (c, o, w, heard) => {
+    if (!(stranger && lay && DESIGNED.has(w.kind))) return [];
+    const reply = await look(c, o, w);
+    heard?.push(reply);
+    return strangerFaults(reply);
+  };
   // every script is read, a reel's and a story's too, and a reading
   // once given is not paid for again
   const reading = async (c, o, w, b) => {
@@ -90,13 +118,15 @@ export function judgingDoors(k) {
       if (stranger || buyer) why.push(...ideaFaults(cur.campaign,
         b.positioning, set), ...tourFaults(cur));
       let cold = [], read = null;
+      const heard = [];
       if (!why.length) {
         read = await buyerLook(c, o, cur, b);
-        cold = [...await coldLook(c, o, cur), ...buyerFaults(read)];
+        heard.push(read);
+        cold = [...await coldLook(c, o, cur, heard), ...buyerFaults(read)];
         if (cold.length && buyerNo(read)) noes++;
       }
       tried.push({ w: cur, why, cold });
-      return { why, cold, read, set };
+      return { why, cold, read, set, heard };
     };
     // a repair mends the piece, it does not swap the chosen idea, unless
     // the idea itself missed or the buyer said no twice
@@ -132,11 +162,15 @@ export function judgingDoors(k) {
     if (j.cold.length) {
       await readerTalk({ c, o, id, shown: () => cur,
         view: () => j,
-        redo: async () => {
+        redo: async (said, ruled) => {
           // an unreadable buyer is no reason to write again
-          if (!(j.read?.unread !== undefined && j.cold.length === 1)) {
-            await mend(j, tries++);
+          // a ruling, or a refusal with no fault named, goes to the writer
+          const was = JSON.stringify(cur);
+          if (said || !(j.read?.unread !== undefined && j.cold.length === 1)) {
+            await mend(said ? { ...j, cold: [...j.cold, said] } : j, tries++);
           }
+          // nothing new on a ruling: held, and no reader is paid
+          if (ruled && JSON.stringify(cur) === was) return;
           j = await judge();
         } });
     }
@@ -146,22 +180,37 @@ export function judgingDoors(k) {
     filed(c, o, { piece: id, left: best.left });
     return best;
   };
-  const readerTalk = ({ c, o, id, shown, view, redo }) => {
+  const readerTalk = async ({ c, o, id, shown, view, redo }) => {
     const { talks, save } = talksOf(c, o);
     const words = () => JSON.stringify(shown().design?.copy
       ?? shown().caption);
-    return settle(talks, { id: nextTalkId(talks, `stranger-buyer/${id}`),
+    const done = await settle(talks, {
+      id: nextTalkId(talks, `stranger-buyer/${id}`),
       channel: 'stranger-buyer', opener: 'creative-director',
       answerer: 'copywriter', event: 'answerer',
       about: `Piece ${id} was handed to the reader.`, answer: words(), save,
       read: async () => {
-        const all = [...view().why, ...view().cold];
-        // taken: the reader's own reply on this version, as it came
-        return { settled: !all.length, words: all.join('; ')
-          || JSON.stringify({ buyer: view().read ?? null, faults: all }) };
+        const { why, cold, heard } = view();
+        const faults = [...why, ...cold];
+        const facts = JSON.stringify({ version: words(), faults, heard });
+        const say = (task) => talkSay(c, o)('creative-director', 'read',
+          task, 'stranger-buyer');
+        return readAnswer(say, `${ASK}\n\n${facts}`, verdictOn(faults));
       },
-      again: async () => { await redo(); return words(); },
+      again: async (said) => {
+        const faulted = view().why.length || view().cold.length;
+        await redo(faulted ? undefined : said);
+        return words();
+      },
+      act: onNewWork(words, async (order) => {
+        await redo(order, true);
+        return words();
+      }),
       ...bossTalk(talkSay(c, o)) });
+    // a piece the talk still holds goes no further
+    if (done.stands === false && !done.acted) {
+      throw new Error(talkProblems([done]).join('; '));
+    }
   };
   // the designer and the readers of a post read one rule prefix (4vc)
   const designed = (c, o, w0, ...rest) => inRuleStep(

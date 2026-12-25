@@ -1,0 +1,71 @@
+// A ruling on the legal-text talk and on the Arabic gate talk is acted
+// on: where it does not stand, the maker does what it says first.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { writerGate } from './lib/arabic-talk.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
+import { legalChanges } from './lib/site-legal-offer.mjs';
+
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-'));
+const ORDER = 'Cut the second name only.';
+const GONE = 'يحفظه Flow - Clinics و Flow - Brokers.';
+const CUT = 'يحفظه و Flow - Brokers.';
+const facts = { legal: { terms: { ar: GONE } }, live: ['Flow - Brokers'],
+  products: [], offerWords: 'Brokerage work.' };
+
+/** The writer is never content, so the manager rules. */
+async function legal(stands) {
+  const acted = [];
+  const seat = async ({ step, task, system }) => {
+    if (step === 'talk-rule') return ruled(ORDER, stands);
+    if (step.startsWith('talk-have')) return had('My line on it.');
+    if (step === 'talk-legal-read') {
+      return JSON.stringify({ verdicts: JSON.parse(task).map(({ id }) =>
+        ({ id, settled: false, words: 'Not yet.' })) });
+    }
+    if (step.startsWith('legal-language')) return '{"changes":[]}';
+    if (task.includes(ORDER) && /filed Arabic/.test(system ?? '')) {
+      acted.push(task);
+    }
+    return JSON.stringify({ to: CUT });
+  };
+  const ctx = { order: {}, seat, cacheDir: tmp() };
+  await legalChanges(ctx, facts);
+  return { acted, talk: ctx.order.talks[0] };
+}
+
+test('a legal ruling that does not stand is carried out', async () => {
+  const stopped = await legal(false);
+  assert.equal(stopped.talk.stands, false);
+  assert.equal(stopped.acted.length, 1);
+  assert.equal((await legal(true)).acted.length, 0);
+});
+
+/** The gate changes the line and the writer never accepts it. */
+async function gate(stands) {
+  const orders = [];
+  const say = async (_role, move, task) => {
+    if (move === 'rule') return ruled(ORDER, stands);
+    if (move === 'have') return had('My line on it.');
+    if (move === 'mend') {
+      if (task.includes(ORDER)) orders.push(task);
+      const ar = task.includes(ORDER) ? 'سطر أوضح' : 'سطر';
+      return JSON.stringify({ lines: [{ id: 'a', ar }] });
+    }
+    return '{"settled":false,"words":"No.","open":[{"id":"a","why":"x"}]}';
+  };
+  const check = async (lines) => ({ approved: true,
+    lines: lines.map((l) => ({ ...l, ar: `${l.ar} جديد` })) });
+  const run = writerGate(check, () => ({ say, dir: tmp() }));
+  await run([{ id: 'a', en: 'A line', ar: 'سطر' }]);
+  return orders;
+}
+
+test('an Arabic gate ruling that does not stand is carried out',
+  async () => {
+    assert.equal((await gate(false)).length, 1);
+    assert.equal((await gate(true)).length, 0);
+  });

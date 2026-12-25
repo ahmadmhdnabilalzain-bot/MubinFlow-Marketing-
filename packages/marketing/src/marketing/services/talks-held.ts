@@ -4,7 +4,8 @@
 import { MarketingAlarm } from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
-  marketingTalkRetries, marketingTalkRetry, type MarketingTalk,
+  marketingTalkRetries, marketingTalkDue, marketingTalkRetry,
+  type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type {
   MarketingStore, MarketingStoreOps,
@@ -17,6 +18,10 @@ export function marketingTalkHeldSubject(t: MarketingTalk): string {
   const again = n ? ` #${n + 1}` : "";
   return marketingToldCut(`talk ${t.id}`, 80 - again.length) + again;
 }
+
+/** The alarm of a ruling its maker has not acted on: one a task placed. */
+export const marketingTalkActSubject = (t: MarketingTalk) =>
+  marketingToldCut(`act ${t.consultTask}`, 80);
 
 type Shelf = MarketingAlarm["shelf"];
 
@@ -71,10 +76,15 @@ export async function marketingTalkHeldRelease(store: MarketingStoreOps,
   const l = await store.list(client, "consult",
     (t) => marketingTalkHeldSubject(t) === alarm.subject);
   if (!l.ok) return false;
+  // the answer door places that task again: nothing to release here
+  const owed = await store.list(client, "consult", (t) =>
+    marketingTalkDue(t) && marketingTalkActSubject(t) === alarm.subject);
+  if (!owed.ok) return false;
   for (const { record, version } of l.records) {
     const w = await store.replace(client, "consult",
       marketingTalkRetry(record, at, { by, words }), version);
     if (!w.ok) return false;
   }
-  return l.records.length > 0 || alarm.shelf !== undefined;
+  return l.records.length + owed.records.length > 0
+    || alarm.shelf !== undefined;
 }

@@ -74,5 +74,5 @@ test('a picture call that may have been sent is still counted',
     };
     assert.equal((await step(file, 'card-preview', deps)).ok, false);
     await step(file, 'card-preview', deps);
-    assert.equal(n, 5 * 3, 'three tries a card, then held');
+    assert.equal(n, 5 * 2, 'two paid tries a card in all (4k), then held');
   });

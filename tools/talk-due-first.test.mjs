@@ -13,7 +13,7 @@ import { settle } from './lib/talks.mjs';
 
 const open = '{"settled":false,"words":"Still long."}';
 const acts = (t) => t.turns.filter((x) => x.kind === 'event'
-  && /ruling was applied|Cut/.test(x.text)).length;
+  && /New work came|Cut/.test(x.text)).length;
 
 test('chat: a crash in the act, then other words: one talk, acted once',
   async () => {
@@ -77,4 +77,25 @@ test('a judged piece acts on the ruling on record before a new talk',
     await judged({ reopen: true });
     assert.equal(talks.length, 1);
     assert.ok(talks[0].acted);
+  });
+
+test('a call that only opens a talk never marks its ruling as acted',
+  async () => {
+    const talks = [];
+    await assert.rejects(settle(talks, spec({ act: lose })), /lost/);
+    await settle(talks, { id: 'k1', channel: 'x', read: async () => null,
+      opener: 'creative-director', answerer: 'copywriter' });
+    assert.equal(talks[0].acted, undefined, 'no maker was there to act');
+    await settle(talks, spec({ act: async () => 'Cut.' }));
+    assert.ok(talks[0].acted);
+  });
+
+test('a call that only opens a talk leaves a ruling still to be asked',
+  async () => {
+    const talks = [];
+    await assert.rejects(settle(talks, spec({ rule: lose })), /lost/);
+    assert.ok(talks[0].ruler);
+    await settle(talks, { id: 'k1', channel: 'x', read: async () => null,
+      opener: 'creative-director', answerer: 'copywriter' });
+    assert.equal(talks[0].turns.filter((x) => x.kind === 'ruling').length, 0);
   });

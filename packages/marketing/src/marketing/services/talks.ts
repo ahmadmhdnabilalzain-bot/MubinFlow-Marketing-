@@ -6,7 +6,8 @@ import { marketingIntakeTalk, MARKETING_TALK_TURN_STEP }
   from "./talk-before-payment";
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkBefore, marketingTalkCancel, marketingTalkRuled,
+  marketingTalkBefore, marketingTalkCancel, marketingTalkDue,
+  marketingTalkRuled,
   marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -14,6 +15,7 @@ import {
   marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
 }
   from "../ports";
+import { marketingActAsk, marketingActHeld } from "./talks-acted";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
@@ -106,13 +108,16 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
   const past = await marketingTalkOldPast(ops,
     all.records.map((r) => r.record), job);
   const l = { records: all.records.filter(({ record: c }) => !past.has(c.id)
-    && (marketingTalkBefore(c) || (c.state !== "confirmed" && !c.noHold))
+    && (marketingTalkBefore(c) || c.state !== "confirmed"
+      || marketingTalkDue(c))
     && holds(c, job, order)) };
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
     + l.records.map((r) => `${r.record.id} (${r.record.asker} with `
       + `${r.record.to}, job ${r.record.jobNumber ?? "not told"}, waits for `
-      + `${marketingTalkWaits(r.record).join(", ") || (r.record.was
+      + `${marketingTalkWaits(r.record).join(", ")
+        || (marketingTalkDue(r.record)
+          ? `${r.record.to} to act on the ruling` : r.record.was
         ? `nobody: ${Object.values(r.record.was)} left the roster`
         : `${r.record.asker} to ask it anew`)})`).join("; ");
 }
@@ -236,6 +241,9 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
     if (opener) t.askerTask = id;
     else t.consultTask = id;
   }
+  if (marketingTalkDue(t) && !await marketingActAsk(tx, t, at, built)) {
+    return marketingRefuse("store-failed", "no task to act on the ruling");
+  }
   if (out(t) && !await hold(tx, t, at.now)) {
     return marketingRefuse("store-failed", "the task was not held");
   }
@@ -252,6 +260,15 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
  * for the other side, with nothing left to do, is closed. */
 export async function marketingTalkCancelled(tx: Tx, task: MarketingTask,
   by: Agent, note: string, now: string) {
+  // the maker's task to act: its end holds the order, and is told at once
+  const owed = await tx.list(task.client, "consult", (c) =>
+    marketingTalkDue(c) && c.consultTask === task.id);
+  if (!owed.ok) return marketingRefuse("store-failed", owed.message);
+  for (const { record } of owed.records) {
+    if (!await marketingActHeld(tx, record, now)) {
+      return marketingRefuse("store-failed", "nobody was told");
+    }
+  }
   const l = await tx.list(task.client, "consult", (c) =>
     c.state !== "confirmed"
     && (c.askerTask === task.id || c.consultTask === task.id));

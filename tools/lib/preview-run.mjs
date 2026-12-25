@@ -233,7 +233,7 @@ async function make(c, i, d, k) {
   fs.writeFileSync(png, img.png);
   recordMade(png, { model: img.plan?.endpoint ?? 'picture seat',
     costUsd: img.costUsd });
-  return { png };
+  return { png, prompt: w.prompt };
 }
 
 /** Under judgeBy owner the round ends at the picture: no judge seat, no
@@ -250,13 +250,24 @@ async function oneRound(c, i, d, k) {
   if (ownerJudges(i.order)) return { kind: JUDGED_BY_OWNER };
   const j = await judge(c, i, d, k, m.png);
   spend(i, k, j.cost);
+  // the talk's turn is the judge's own reply: code never speaks for it
+  if (!j.said.trim()) {
+    throw new Error(`preview ${c.id}: the judge gave no words of its own`);
+  }
   fs.writeFileSync(path.join(k.dir, 'verdict.json'), `${JSON.stringify(
     k.verdicts, null, 2)}\n`);
   const passed = j.verdict.outcome === 'pass';
-  await k.talk.heard({ bytes: fs.readFileSync(m.png), round: k.round,
-    passed, plain: passed ? [] : plainOf(j.verdict) });
+  const ruling = await k.talk.heard({ bytes: fs.readFileSync(m.png),
+    round: k.round,
+    passed, plain: passed ? [] : plainOf(j.verdict), prompt: m.prompt,
+    judged: j.said });
   if (passed) return { kind: 'pass' };
   keepBest(k, m.png, j.verdict);
+  // a ruled concept buys no further picture
+  if (ruling) {
+    return { kind: 'ruled', plain: [...plainOf(j.verdict),
+      `ruled: ${ruling}`] };
+  }
   return { kind: 'floor', plain: plainOf(j.verdict),
     fix: fixOf(j.verdict) };
 }
@@ -282,8 +293,9 @@ async function rounds(c, i, d, k) {
     if (r.kind !== 'floor') break;
     k.fix = r.fix;
   }
-  await k.talk.giveUp();
-  return rowOf(c, i, k, { reasons: k.reasons });
+  const ruled = await k.talk.giveUp();
+  return rowOf(c, i, k, { reasons: [...k.reasons ?? [],
+    ...ruled ? [`ruled: ${ruled}`] : []] });
 }
 
 /** One concept's preview. `i`: the run's facts, `d`: its seams.

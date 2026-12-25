@@ -2,9 +2,11 @@
 // (the one rule, engine talks.ts). The account manager opened it, with
 // the alarm's own figures; the operations manager answers in its own
 // words through `alarm_answer`; only the account manager ends it. It
-// holds delivery only where the late thing is a piece being delivered.
+// holds the delivery and closing of the order its subject belongs to (every
+// order where it names none) until the account manager confirms. It stops
+// no post, no ad and no work on the late thing.
 import {
-  marketingAlarmKey, type MarketingAlarm,
+  marketingAlarmKey, type MarketingAlarm, type MarketingPost,
 } from "@payroll/contract";
 import {
   marketingTalkAnswer, marketingTalkOpen, type MarketingTalk,
@@ -18,8 +20,22 @@ import { marketingToldCut } from "./told-cut";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
-/** The alarms about pieces the client is to be delivered. */
-const DELIVERED: readonly string[] = ["rounds-near", "rounds-limit"];
+/** The job the chosen posts belong to, read from the documents each was
+ * built from; none where those name no job, or more than one. */
+export async function marketingPostsJob(store: MarketingStore,
+  client: string, mine: (p: MarketingPost) => boolean):
+  Promise<string | undefined> {
+  const posts = await store.list(client, "post", mine);
+  if (!posts.ok) return undefined;
+  const refs = new Set(posts.records.flatMap((p) => p.record.builtFrom
+    .map((r) => `${r.artifact}@${r.version}`)));
+  const docs = await store.list(client, "document", (d) =>
+    refs.has(`${d.envelope.artifact}@${d.envelope.version}`));
+  if (!docs.ok) return undefined;
+  const jobs = new Set(docs.records.flatMap((d) =>
+    d.record.jobNumber ?? []));
+  return jobs.size === 1 ? [...jobs][0] : undefined;
+}
 
 export const marketingAlarmTalkId = (client: string,
   a: Pick<MarketingAlarm, "kind" | "subject">) =>
@@ -34,7 +50,7 @@ async function open(tx: Tx, a: MarketingAlarm, at: string) {
     to: "operations-manager",
     question: marketingToldCut(
       `${marketingAlarmKey(a)}: ${a.figures}`, 400),
-    ...(DELIVERED.includes(a.kind) ? {} : { noHold: true }) }, at);
+    jobNumber: a.jobNumber }, at);
   const w = await tx.create(a.client, "consult", t);
   return w.ok ? null : marketingRefuse("store-failed", w.message);
 }
@@ -67,12 +83,14 @@ export const marketingTalkStuckId = (client: string, stuck: string) =>
   marketingKeyedId("talk", client, "stuck", stuck);
 
 /** A talk that holds an order by damage goes up to the operations
- * manager on the same road, once, with its task. It holds nothing. Where
- * that manager's word `releases`, it is the one who confirms: the facts
- * are the code's event, and its confirmation is its own. */
+ * manager on the same road, once, with its task. It holds the order of
+ * the talk it tells of. Where that manager's word `releases`, it is the
+ * one who confirms: the facts are the code's event, and its confirmation
+ * is its own. */
 export async function marketingTalkStuck(store: MarketingStore,
   client: string, stuck: string, says: string,
-  at: { now: string; period: string | undefined },
+  at: { now: string; period: string | undefined;
+    jobNumber?: string | undefined },
   releases = false): Promise<boolean> {
   const id = marketingTalkStuckId(client, stuck);
   const period = at.period;
@@ -84,7 +102,8 @@ export async function marketingTalkStuck(store: MarketingStore,
       ...(releases ? { opener: "operations-manager",
         to: "account-manager", event: "opener" as const }
         : { opener: "account-manager", to: "operations-manager" }),
-      question: marketingToldCut(says, 400), noHold: true }, at.now);
+      question: marketingToldCut(says, 400), jobNumber: at.jobNumber },
+    at.now);
     const w = await tx.create(client, "consult", t);
     const got = await tx.get(client, "consult", id);
     if (!w.ok || !got.ok) {

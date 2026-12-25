@@ -182,7 +182,7 @@ export async function directStep({ w, review, brief, brand, door, c, o, id,
           desktop, brief.business)}${asked}${faults.length ? `\n\nYour last`
           + ` answer was refused: ${faults.join('; ')}` : ''}` },
       (a) => door('social-direct', 'creative-director', c, o, () => own(a)),
-      config ? { config } : {});
+      config && { config });
       if (r.held) throw new Error('review held (4ts): the direction waits');
       const a = json(r.content);
       faults = a ? directionFaults(a, w, desktop)
@@ -193,7 +193,8 @@ export async function directStep({ w, review, brief, brand, door, c, o, id,
       faults.join('; ')}`);
   };
   let got = await scenes('');
-  const talk = await received(talks, { prefix: `direction/scenes/${id}`,
+  const talk = await received(talks, {
+    prefix: `direction/scenes/${id}`,
     channel: 'direction', maker: 'generation-specialist',
     director: 'creative-director', material: () => JSON.stringify(got), save,
     redo: async (q) => { got = await scenes(`\n\nThe maker asks: ${q}`); },

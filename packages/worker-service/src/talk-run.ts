@@ -89,7 +89,8 @@ async function move(t: MarketingTalk, seats: TalkSeats, at: () => string,
   file: File): Promise<MarketingTalkMove> {
   if (t.state === "open") {
     // the last thing a seat said, never a note of the record's
-    const open = t.turns!.filter((x) => x.kind !== "event").at(-1)!.text;
+    const open = t.turns!.filter((x) => x.kind !== "event").at(-1)?.text
+      ?? t.question;
     const a = await askedOf(t, t.to, () => seats.again(open, t), (s) => s,
       at, file);
     return marketingTalkAnswer(a.talk, t.to, cut(a.got, 600), at());

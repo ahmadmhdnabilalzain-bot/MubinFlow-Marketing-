@@ -81,7 +81,7 @@ test('R8: the writer answers the opening and the director confirms before '
   const tasks = [];
   const ask = stepAsk(async (r) => {
     tasks.push(r.task);
-    const text = r.task.startsWith('The writer says')
+    const text = r.task.includes('The writer says')
       ? '{"settled":true,"words":"yes"}' : 'I light the pressed frame.';
     return { text, costUsd: 0, model: 'claude-sonnet-5-6' };
   });

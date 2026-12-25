@@ -397,7 +397,7 @@ export const MARKETING_TOOLS = {
       + "task waits. Never in place of a review, sign-off or release." },
   consult_answer: { input: MarketingConsultAnswerInput,
     description: "Answer a colleague's consult; only the colleague "
-      + "asked may. You may consult others first." },
+      + "asked may. A ruling adds stands: true or false." },
   talk_close: { input: MarketingTalkCloseInput,
     description: "End your talk: settled, or ask again." },
   talk_read: { input: MarketingTalkReadInput,

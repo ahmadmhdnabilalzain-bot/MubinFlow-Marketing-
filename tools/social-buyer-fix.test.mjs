@@ -1,6 +1,7 @@
 // LEDGER 4zd: a comment is sorted before anything changes, the client's
 // own goods are never refused, a buyer's no is bounded and stops nothing,
 // what was paid for is not paid again, and a broken brief is kept.
+import { SEAT_YES } from './lib/seat-yes.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -43,7 +44,7 @@ function rig({ answer = YES, sort, write, pictures } = {}) {
       goals: 'orders', tone: 'warm', offer: 'cakes made to order',
       positioning: P }),
     agents: { write: write ?? (async () => [structuredClone(POST)]),
-      seat: async () => ({ ok: true }),
+      seat: async () => SEAT_YES,
       repair: async (_b, p) => (calls.mend++, { ...p, caption: { en:
         `Baked the same morning. Order ${'today'.repeat(calls.mend)}.` } }),
       revise: async (_b, p, req) => (calls.revise++, structuredClone({ ...p,

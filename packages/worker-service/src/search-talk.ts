@@ -23,8 +23,9 @@ const start = (o: SearchOrder, r: Rules, question: string) => ({
 export function holdOldReturn(o: SearchOrder, r: Rules, at: string): void {
   const old = o as SearchOrder & { returns?: number };
   if (!old.returns || o.talks || o.done.includes("handover")) return;
-  o.talks = [marketingTalkOpen({ ...start(o, r, "Returned before."),
-    id: `${o.id}/change-set/1` }, at)];
+  o.talks = [marketingTalkOpen({ ...start(o, r, "The change set was "
+    + "returned before talks were kept."), id: `${o.id}/change-set/1`,
+    event: "answerer" }, at)];
   o.done = o.done.filter((x) => x !== "approval");
 }
 

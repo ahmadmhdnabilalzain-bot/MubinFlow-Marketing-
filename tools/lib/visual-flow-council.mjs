@@ -202,7 +202,8 @@ function recordOf(run, order) {
   return { artifact: 'council-record', role: 'creative-director',
     kind: 'make', model: run.seats.map((s) => s.model).join(', ').slice(0, 200),
     round: 1, started: uae(end - run.elapsedMs), finished: uae(end),
-    files: [], findings: 0, points: [], talks: [], returns: 0, decidedBy: null,
+    files: [], findings: 0, points: [],
+    talks: [], returns: 0, decidedBy: null,
     done: true, costUsd: run.costUsd,
     orderFileVersion: order.orderVersion ?? 1 };
 }
@@ -224,6 +225,16 @@ async function seatsFor(job, opts) {
   const { marketingCouncilMembers } = await import(
     '../../packages/runner/src/council-members.ts');
   return marketingCouncilMembers(job, { root, dir: opts['run-dir'] });
+}
+
+/** The managing director's seat, from the same place as the members. */
+async function directorFor(job, opts) {
+  if (opts.members) {
+    return (await import(path.resolve(opts.members))).councilDirector?.(job);
+  }
+  const { marketingCouncilDirector } = await import(
+    '../../packages/runner/src/council-members.ts');
+  return marketingCouncilDirector(job, { root, dir: opts['run-dir'] });
 }
 
 /** The 4mq gate (council-gate.mjs) with its facts gathered: the
@@ -309,9 +320,11 @@ export async function councilCommand(file, opts, deps) {
   const resume = !rehearsal && opts['run-dir'] && !opts['no-resume']
     ? resumable(members, opts['run-dir']) : null;
   if (resume) members = resume.members;
+  const director = rehearsal || injected ? deps.director
+    : await directorFor(input.job, opts);
   const run = await (deps.runCouncil ?? council.marketingRunCouncil)(input,
     members, { rng: seededRng(orderHash(input)),
-      repair: opts['no-repair'] === undefined,
+      repair: opts['no-repair'] === undefined, director,
       ownerJudged: ownerJudges(order) });
   if (resume) {
     console.log(`resumed ${resume.stats.hits} answers, asked ${

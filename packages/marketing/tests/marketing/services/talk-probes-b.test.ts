@@ -16,13 +16,14 @@ const say = async (r: Rig, t: Talk, who: string, tool: string,
   ok(await (await moveOf(r, t.id, who)).call(tool, input));
 const close = (r: Rig, t: Talk, who: string, settled: boolean) =>
   say(r, t, who, "talk_close", { talk: t.id, settled, words: "Said." });
-const answer = (r: Rig, t: Talk, who: string) =>
-  say(r, t, who, "consult_answer", { consult: t.id, answer: "Said." });
+const answer = (r: Rig, t: Talk, who: string, flag = false) =>
+  say(r, t, who, "consult_answer", { consult: t.id, answer: "Said.",
+    ...(flag ? { stands: true } : {}) });
 const ruled = async (r: Rig, t: Talk, channel: string,
   sides: string[]) => {
   const ruler = (await talks(r, channel))
     .find((x) => x.id === t.id)!.ruler!;
-  await answer(r, t, ruler);
+  await answer(r, t, ruler, true);
   for (const who of sides) await close(r, t, who, true);
   return (await talks(r, channel)).find((x) => x.id === t.id);
 };

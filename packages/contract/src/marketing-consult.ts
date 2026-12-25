@@ -47,6 +47,9 @@ export const MarketingConsultAnswerInput = z.strictObject({
   consult: text(1, 120),
   answer: said,
   choice: z.number().int().min(0).optional(),
+  /** On a manager's ruling, and only there: false, the work does not
+   * stand and its maker acts on the ruling first. */
+  stands: z.boolean().optional(),
 });
 export type MarketingConsultAnswerInput =
   z.infer<typeof MarketingConsultAnswerInput>;
@@ -127,8 +130,6 @@ export const MarketingConsult = z.strictObject({
   jobNumber: text(1, 70).optional(),
   /** The order an intake chat is for, told before that has a job. */
   order: boundedText(1, 100, "id").optional(),
-  /** The matter is no part of anything delivered: it holds no order. */
-  noHold: z.literal(true).optional(),
   /** The manager the talk went up to; its ruling cannot be refused. */
   ruler: MarketingAgentId.optional(),
   /** The ruling's outcome: false, the maker acts on it first. */

@@ -55,8 +55,9 @@ export async function raiseRead(o, s) {
 /** The writer's corrected draft is its answer. */
 export async function answerRead(o, s) {
   if (s.talks.at(-1)?.state !== 'open') return;
-  await step(o, s, { again: async () => 'I have sent the draft as I now '
-    + 'hold it; read it again.' });
+  await step(o, s, { again: async () => word(o, s.draft.by, 'You have '
+    + `corrected the draft for these faults. Say what you changed.\n\n${
+      s.about}`) });
 }
 
 /** The reader's own reading of it, after the answer. */
@@ -66,12 +67,13 @@ export async function hearRead(o, s, clear) {
   await step(o, s, { read: async () => {
     if (read) return LATER;
     read = true;
-    if (s.last.setAside) {
-      return { settled: true, words: s.last.setAside.reason
-        ?? 'I set it aside.' };
+    if (s.last.setAside?.reason) {
+      return { settled: true, words: s.last.setAside.reason };
     }
-    return clear ? { settled: true, words: 'I read it again: no fault '
-      + 'stands.' } : { settled: false, words: faultsOf(s.last) };
+    if (!clear) return { settled: false, words: faultsOf(s.last) };
+    return { settled: true, words: await word(o, READER, 'You read the '
+      + 'corrected draft again and found no fault. Say so in your own '
+      + `words.\n\n${s.about}`) };
   } });
 }
 

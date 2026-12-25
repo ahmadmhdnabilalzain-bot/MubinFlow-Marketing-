@@ -61,5 +61,25 @@ describe("the search talk holds only a seat's own words", () => {
     holdOldReturn(o as never, RULES as never, "2026-12-25T00:00:00Z");
     expect(o.talks![0]).toMatchObject({ state: "open" });
     expect(o.talks![0]!.answer).toBeUndefined();
+    // a fact of the code, not a sentence in the senior seat's name
+    expect(o.talks![0]!.turns!.map((t) => t.kind)).toEqual(["event"]);
+  });
+  it("has the maker act on a ruling that does not stand", async () => {
+    const o = order();
+    const asked: string[] = [];
+    let n = 0;
+    const p = { approve: async (_s: unknown, seat: string) => ({ seat,
+      verdict: "returned", at: "", notes: [`mend ${(n += 1)}`] }),
+    answer: async (_s: unknown, open: string) => {
+      asked.push(open);
+      return { words: `Did: ${open}`, drop: [] };
+    },
+    rule: async () => ({ words: "Name the price.", drop: [],
+      stands: false }),
+    have: async () => ({ confirmed: true, words: "I have it." }) };
+    await run(o, p);
+    expect(asked.at(-1)).toBe("Name the price.");
+    expect(o.talks![0]!.turns!.at(-1)).toMatchObject({ kind: "answer",
+      text: "Did: Name the price." });
   });
 });

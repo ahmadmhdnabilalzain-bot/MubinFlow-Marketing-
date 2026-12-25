@@ -8,15 +8,15 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { queuedFinishJobs } from "./finish-jobs";
+import { queuedRunner } from "./queue-runner";
 import {
   marketingFinishAct, marketingFlagger, marketingScriptedClassifier,
   type FinishPayload,
-  marketingToolHost, marketingMeter, marketingRefuse,
-  marketingOk,
+  marketingToolHost, marketingMeter,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
 import {
-  enqueue, getUnit, unitByKey, limitRowsFor, setLimits, QUEUE_DEFAULTS,
+  enqueue, limitRowsFor, setLimits, QUEUE_DEFAULTS,
   PRIORITY, type Handler, type QueueSettings, type Unit,
 } from "@payroll/marketing-queue";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
@@ -203,7 +203,9 @@ export function buildQueue(d: QueueDeps) {
   return { settings, kinds, bounds, handlers, enqueue: push, tools,
     runner: queuedRunner(d.db, push, d.now, { tools: RUN,
       waitMs: d.config.queue.runWaitMs,
-      background: d.config.queue.background }),
+      background: d.config.queue.background,
+      kept: async (c, run) =>
+        (await d.ports.store.get(c, "agent-run", run)).ok }),
     /** The vendor limits and budgets the queue binds the kinds by. */
     init: async () => {
       if (model.on) {
@@ -213,84 +215,4 @@ export function buildQueue(d: QueueDeps) {
       d.parts.on("queue", `${kinds.length} kinds; ${settings.leaseMs} ms `
         + "leases");
     } };
-}
-
-/** The runner port of the host: a run is a unit of the kind
- * `agent-run`; this waits for it and hands back the run it made. */
-export function queuedRunner(db: SqlRunner,
-  push: (w: NewWork) => Promise<{ unit: Unit }>, now: () => number,
-  o: { pollMs?: number; waitMs?: number; tools?: symbol;
-    background?: boolean } = {}): MarketingRunner {
-  return { run: async (client, { task, tools }) => {
-    const run = o.tools ? (tools as unknown as Record<symbol, unknown>)
-      ?.[o.tools] : undefined;
-    const unit = await place(push, client, task, run);
-    const until = now() + (o.waitMs ?? 30 * MIN);
-    for (;;) {
-      const u = await getUnit(db, unit.id);
-      const ended = endOf(u);
-      if (ended) return ended;
-      // the run goes on in the queue; a later pass takes it up
-      if (o.background) return marketingRefuse("pending", "the run is "
-        + "in the queue");
-      if (now() > until) return u && (u.startedMs === null
-        || (u.state === "held" && waits(u.heldReason)))
-        ? marketingRefuse("not-started", "the run is still waiting in "
-          + "the queue")
-        : marketingRefuse("unavailable", "the run started and did not "
-          + "finish in time");
-      await new Promise((r) => setTimeout(r, o.pollMs ?? 250));
-    }
-  },
-  /** What became of the run placed for a task; the unit that `place`
-   * would take, found without placing one. */
-  collect: async (client, task) => {
-    let u: Unit | null = null;
-    for (let i = 0; i < 5; i++) {
-      const found = await unitByKey(db, client, i === 0 ? `run:${task.id}`
-        : `run:${task.id}:r${i}`);
-      if (!found) break;
-      u = found;
-      if (u.state !== "failed" && u.state !== "held") break;
-    }
-    if (u === null) return undefined;
-    return endOf(u) ?? marketingRefuse("pending", "the run is in the queue");
-  } };
-}
-
-/** A unit held for the day's budget or for payment is not failed: it
- * waits, and goes by itself. */
-const waits = (reason: string | null): boolean =>
-  /^(budget|payment):/.test(reason ?? "");
-
-type Ended = ReturnType<MarketingRunner["run"]> extends Promise<infer A>
-  ? A : never;
-
-/** A unit's end as the runner answers it, or nothing while it goes on. */
-function endOf(u: Unit | null): Ended | undefined {
-  if (u?.state === "done") {
-    const run = (u.result as { run?: unknown } | null)?.run;
-    return run ? marketingOk({ run: run as never })
-      : marketingRefuse("unavailable", "the run left no record");
-  }
-  const budgetHeld = u?.state === "held" && waits(u.heldReason);
-  if (u?.state === "failed" || (u?.state === "held" && !budgetHeld)) {
-    return marketingRefuse("unavailable", `the run did not finish: `
-      + `${u.state === "held" ? u.heldReason : u.lastCause}`);
-  }
-  return undefined;
-}
-
-/** The unit of a task: a failed or held one is not reused, a new one
- * takes its place under the next key, so a retry can happen. */
-async function place(push: (w: NewWork) => Promise<{ unit: Unit }>,
-  client: string, task: { id: string }, run?: unknown): Promise<Unit> {
-  let unit!: Unit;
-  for (let i = 0; i < 5; i++) {
-    unit = (await push({ client, kind: "agent-run",
-      payload: { task, ...(run ? { run } : {}) },
-      key: i === 0 ? `run:${task.id}` : `run:${task.id}:r${i}` })).unit;
-    if (unit.state !== "failed" && unit.state !== "held") break;
-  }
-  return unit;
 }
