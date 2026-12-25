@@ -153,14 +153,6 @@ export function createFlow(d: FlowDeps) {
       if (r.ok) verified.set(proof, r.email);
       return r;
     },
-    /** Spends a proof once for the address it proved, for a sign-up
-     * that makes no client (talent, LEDGER 4wc): true the first time
-     * the proof is claimed for that address, never again. */
-    claim(proof: string, email: string): boolean {
-      if (!proof || verified.get(proof) !== email) return false;
-      verified.delete(proof);
-      return true;
-    },
     /** Whether the proof was read back for this address (not spent). */
     proved: (proof: string, email: string) =>
       Boolean(proof) && verified.get(proof) === email,

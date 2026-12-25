@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e368547846",
+   "hash":"321080263b",
    "tags":[
    "read","frameworks","playbooks","posts","client","briefs","calendars",
    "report"
@@ -330,9 +330,9 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"0491c80b44",
+   "hash":"a37309b301",
    "tags":[
-   "compliance","pack","read","check","content","dates","posting",
+   "compliance","pack","posting","read","check","content","dates",
    "working"
   ],"sections":[
    [1,1,"The UAE: what changes in this craft"],
@@ -1952,7 +1952,7 @@
   ]},
   {"file":
    "crisis.md",
-   "hash":"2b2c18e7ce",
+   "hash":"568c4e7f53",
    "tags":[
    "replies","client","account","level","post","stop","time","person"
   ],"sections":[
@@ -1968,9 +1968,9 @@
    [135,2,"Old content in the glare"],
    [142,2,"Everyday negative feedback"],
    [153,2,"Decision points"],
-   [162,2,"Quality gate"],
-   [167,2,"Failure modes"],
-   [173,2,"Effort"]
+   [163,2,"Quality gate"],
+   [168,2,"Failure modes"],
+   [174,2,"Effort"]
   ]},
   {"file":
    "direct-the-video.md",
@@ -2117,7 +2117,7 @@
   ]},
   {"file":
    "platform-gbp.md",
-   "hash":"125b275fd6",
+   "hash":"1e349b8d1a",
    "tags":[
    "posts","profile","reviews","offers","address","business","photos",
    "name"
@@ -2207,7 +2207,7 @@
   ]},
   {"file":
    "platform-snapchat.md",
-   "hash":"48611efb3c",
+   "hash":"3ec56f53e9",
    "tags":[
    "profile","spotlight","seconds","snap","public","tiktok","business",
    "posting"
@@ -2533,7 +2533,7 @@
   ]},
   {"file":
    "video-brief.md",
-   "hash":"88e9a74808",
+   "hash":"13a8108fdc",
    "tags":[
    "brief","platform","reel","sound","claims","craft","done","length"
   ],"sections":[
@@ -2607,7 +2607,7 @@
   ]},
   {"file":
    "video-brief.md",
-   "hash":"82d30033e5",
+   "hash":"ff0afef478",
    "tags":[
    "seconds","brief","lines","captions","cut-downs","language","shot",
    "client"

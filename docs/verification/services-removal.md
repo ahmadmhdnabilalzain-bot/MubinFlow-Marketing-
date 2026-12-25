@@ -521,3 +521,11 @@ kept under a label is not removed. 136 files by folder.
   playbooks/on-camera-direction.md, playbooks/platform-whatsapp.md,
   playbooks/production-vendors-and-budget.md, scripts/creator-roi.mjs,
   scripts/creator-roi.test.mjs
+
+## The website build takes over (lead, 25 December)
+
+- Nothing started `qa-report` on main either; it now starts from the build.
+- `media_make`, `media_render` and the site checks at submit are on
+  `website-build`, under the same limits and picture rules.
+- A website build unlocks the picture plan of the piece `website` only.
+- Nothing starts a `generation-plan` for a website order, on main or now.

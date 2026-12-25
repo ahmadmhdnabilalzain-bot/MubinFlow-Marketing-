@@ -1,4 +1,4 @@
-// The ads order's accounts door (CAM-17, LEDGER 4gm, 4rw): the client's
+// The ads order's accounts door (CAM-17, LEDGER 4gm, 5di): the client's
 // own linked ad accounts, and one connect page for each platform they
 // ticked. The page asks for the rights to ads, comments and messages
 // only; no password is ever asked (the client signs in on the platform's

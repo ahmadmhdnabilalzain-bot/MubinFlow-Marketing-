@@ -10,13 +10,13 @@ import { said } from "./m2a-kit";
 import { ask, scene, t9Rig, type T9Options } from "./t9-kit";
 
 const WEB = "web-developer";
-const LPB = "landing-page-build";
 const model = (extra: Record<string, unknown> = {}) => scene({
-  route: "shot", source: "{}", mode: "model", times: undefined, ...extra });
+  piece: "website", route: "shot", source: "{}", mode: "model",
+  times: undefined, ...extra });
 
 async function web(o: T9Options = {}) {
   const r = await t9Rig(o);
-  const { host } = await r.run(WEB, LPB);
+  const { host } = await r.run(WEB, "website-build", null);
   return { r, host };
 }
 
@@ -80,7 +80,8 @@ describe("media_render: model mode", () => {
   it("is allowed the film maker too, on the shot route", async () => {
     const r = await t9Rig();
     const { host } = await r.run("film-editor", "video-deliverable");
-    expect(ask(await host.call("media_render", model())).ok).toBe(true);
+    expect(ask(await host.call("media_render",
+      model({ piece: "k1" }))).ok).toBe(true);
   });
 });
 

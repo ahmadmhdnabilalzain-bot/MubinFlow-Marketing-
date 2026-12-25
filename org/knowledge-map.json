@@ -3387,39 +3387,39 @@
   },
   {
    "match": "org/pack-services.json",
-   "why": "service and pack scope: the map is built from it (4on, 4rw)"
+   "why": "service and pack scope: the map is built from it (4on, 5di)"
   },
   {
    "match": "org/pack-file-services.json",
-   "why": "service and pack scope: the map is built from it (4on, 4rw)"
+   "why": "service and pack scope: the map is built from it (4on, 5di)"
   },
   {
    "match": "org/services.json",
-   "why": "service and pack scope: the map is built from it (4on, 4rw)"
+   "why": "service and pack scope: the map is built from it (4on, 5di)"
   },
   {
    "match": "org/service-chats.json",
-   "why": "service and pack scope: the map is built from it (4on, 4rw)"
+   "why": "service and pack scope: the map is built from it (4on, 5di)"
   },
   {
    "match": "org/packs.json",
-   "why": "service and pack scope: the map is built from it (4on, 4rw)"
+   "why": "service and pack scope: the map is built from it (4on, 5di)"
   },
   {
    "match": "org/org.json",
-   "why": "service and pack scope: the map is built from it (4on, 4rw)"
+   "why": "service and pack scope: the map is built from it (4on, 5di)"
   },
   {
    "match": "org/product.json",
-   "why": "service and pack scope: the map is built from it (4on, 4rw)"
+   "why": "service and pack scope: the map is built from it (4on, 5di)"
   },
   {
    "match": "org/intake-fields.json",
-   "why": "service and pack scope: the map is built from it (4on, 4rw)"
+   "why": "service and pack scope: the map is built from it (4on, 5di)"
   },
   {
    "match": "org/artifacts.json",
-   "why": "service and pack scope: the map is built from it (4on, 4rw)"
+   "why": "service and pack scope: the map is built from it (4on, 5di)"
   },
   {
    "match": "org/model-door.json",

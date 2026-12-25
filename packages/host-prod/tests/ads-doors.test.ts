@@ -1,4 +1,4 @@
-// The ads management order on the production host (LEDGER 4un, 4rw,
+// The ads management order on the production host (LEDGER 4un, 5di,
 // 4ry, 4uo): its machine and watch are joined once; the accounts,
 // preview, run and reply doors are attached; no platform is reached
 // without a writer; an order with no form record is a named hold; no

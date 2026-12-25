@@ -187,7 +187,7 @@ ads management order (`packages/worker-service/src/ads-*.ts`).
 | C11 | Preflight before launch | BUILT | none |
 | C12 | Social commerce, shop feed | BUILT | none |
 | C13 | Live shopping event | MISSING | none, scope |
-| C14 | Creators and influencer programmes | BARRED | none (4so, 4rw) |
+| C14 | Creators and influencer programmes | BARRED | none (4so, 5di) |
 | C15 | Talent representation | BARRED | none (4so) |
 | C16 | Earned media and PR | MISSING | none, OWNER |
 | C17 | Follower growth add-on | MISSING | none, OWNER |
@@ -211,7 +211,7 @@ ads management order (`packages/worker-service/src/ads-*.ts`).
 - C13: the shop feed is built; hosting a live shopping stream is not, and
   no rule says whether it is ours. Scope question for the lead.
 - C14: LEDGER 4so: the only exceptions are "UGC, influencer and photo or
-  video shoots until enough talent is registered (4rw)". Rows
+  video shoots until enough talent is registered (5di)". Rows
   `cap-creators-influencers` are exceptions.
 - C15: matrix row `talent-representation`: "Represents people; outside what
   we sell"; falls under the same 4so influencer exception.

@@ -196,8 +196,6 @@
     "grade": "enforced",
     "evidence": [
       "packages/engine/tests/marketing/spend-monthly-u09.test.ts",
-      "packages/contract/tests/service-plan-monthly-u09.test.ts",
-      "packages/contract/src/marketing-art-service-plan.ts",
       "packages/engine/src/marketing/spend-watch.ts",
       "org/release-policy/never.json"
     ]

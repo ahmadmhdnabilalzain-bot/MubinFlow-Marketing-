@@ -1,4 +1,4 @@
-// The knowledge map, part two (W-POOL-3, LEDGER 4rw, 4gl, 4tz): web-only
+// The knowledge map, part two (W-POOL-3, LEDGER 5di, 4gl, 4tz): web-only
 // items cut from other services' copies, order steps, and the owner's
 // ledger first in every prefix.
 import test from "node:test";
@@ -126,7 +126,7 @@ test("planted: a copy that still carries a website item is a fault", () => {
   assert.match(copyFaults(root, plan.entries).join("\n"), /t.md/);
 });
 
-// ---- 6. order steps follow 4rw and 4gl ----
+// ---- 6. order steps follow 5di and 4gl ----
 
 const inlineSteps = (s) => open(s, "order-steps").files
   .filter((f) => f.inline).map((f) => f.path);
