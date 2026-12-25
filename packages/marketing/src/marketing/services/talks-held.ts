@@ -18,19 +18,25 @@ export function marketingTalkHeldSubject(t: MarketingTalk): string {
   return marketingToldCut(`talk ${t.id}`, 80 - again.length) + again;
 }
 
-/** `figures` states what happened. True when the alarm stands. */
+/** A held matter's alarm. True when it stands. */
+export async function marketingHeldAlarm(store: MarketingStore,
+  client: string, subject: string, what: string, figures: string,
+  at: string): Promise<boolean> {
+  const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
+    raisedAt: at, answerBy: marketingAnswerBy(at),
+    figures: marketingToldCut(figures, 400),
+    clientWords: marketingAlarmWords("talk-held", what),
+    owner: "account-manager" });
+  const w = await store.create(client, "alarm", alarm);
+  return w.ok || w.code === "exists";
+}
+
+/** `figures` states what happened to `t`. */
 export async function marketingTalkHeldAlarm(store: MarketingStore,
   client: string, t: MarketingTalk, figures: string, at: string):
   Promise<boolean> {
   const name = marketingTalkHeldSubject(t);
-  const alarm = MarketingAlarm.parse({ client,
-    kind: "talk-held", subject: name, raisedAt: at,
-    answerBy: marketingAnswerBy(at),
-    figures: marketingToldCut(figures, 400),
-    clientWords: marketingAlarmWords("talk-held", name),
-    owner: "account-manager" });
-  const w = await store.create(client, "alarm", alarm);
-  return w.ok || w.code === "exists";
+  return marketingHeldAlarm(store, client, name, name, figures, at);
 }
 
 /** Every talk of `talks` that waits for a person, told once each. */
