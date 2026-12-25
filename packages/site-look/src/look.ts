@@ -15,10 +15,10 @@ import { makeGuard } from "./guard";
 import {
   Failed, Refused, VIEWS, load, open, type SiteLookOptions,
 } from "./session";
-import { createRead } from "./read";
+import { createRead, robotsRefusal } from "./read";
 import { watch } from "./net";
 import { startDoor, type Door } from "./proxy";
-import { signInWall, WALL_WORDS } from "./wall";
+import { botCheck, signInWall, WALL_WORDS } from "./wall";
 import { takeShots, widthShots } from "./shots";
 
 /** A file of the site (sitemap or robots), read by the page itself,
@@ -69,11 +69,16 @@ async function run(o: SiteLookOptions, client: string,
     const status = await load(page, url, net, secs * 1000);
     const end = new URL(page.url());
     if (!allowed.includes(end.hostname.toLowerCase())) {
-      throw new Refused("the page left the client's own site");
+      throw new Refused("the page left the client's own site for "
+        + end.href.slice(0, 400));
     }
     const wall = await signInWall(page, status, url);
     if (wall !== null) throw new Refused(`behind a sign-in (${wall}): `
       + WALL_WORDS);
+    // an error page is looked at for the audit; its status is in the
+    // facts, and the chat's browser does not count it as seen
+    const why = await botCheck(page);
+    if (why !== null) throw new Refused(why);
     const shots = await takeShots(page, o.files, client,
       VIEWS[view].viewport.height);
     if ("failed" in shots) throw new Failed(shots.failed);
@@ -101,6 +106,9 @@ export function createSiteLook(o: SiteLookOptions): MarketingSite {
       : marketingSiteAddressCheck(r.address);
     if (!a.ok) return marketingRefuse("site-refused", a.why);
     const seconds = o.seconds ?? MARKETING_SITE_LIMITS.seconds;
+    const closed = await robotsRefusal(o, a.url, r.allowed)
+      .catch(() => null);
+    if (closed !== null) return marketingRefuse("site-refused", closed);
     let timer: ReturnType<typeof setTimeout> | undefined;
     const live: Live = {};
     const late = new Promise<never>((_, no) => {

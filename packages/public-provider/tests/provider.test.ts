@@ -22,7 +22,7 @@ describe("off unless a key is stored", () => {
     for (const p of ["tiktok", "facebook", "instagram"] as const) {
       expect(await on.provider.can("c", p)).toBe(true);
     }
-    expect(await on.provider.can("c", "youtube")).toBe(false);
+    expect(await on.provider.can("c", "pinterest")).toBe(false);
     expect(await (await rig({ token: false })).provider.can("c", "tiktok"))
       .toBe(false);
   });
@@ -388,7 +388,7 @@ describe("bounds", () => {
 describe("other refusals", () => {
   it("not-offered for a platform it does not serve", async () => {
     const r = await rig();
-    expect(await r.provider.account("c", { platform: "youtube",
+    expect(await r.provider.account("c", { platform: "pinterest",
       handle: "x" })).toMatchObject({ ok: false, code: "not-offered" });
   });
   it("invalid-input for an odd handle or date, nothing sent", async () => {
@@ -465,10 +465,12 @@ describe("Apify is gone (LEDGER 4bu)", () => {
     });
   it("lists no Apify path in the endpoint table", () => {
     const paths = Object.values(ENDPOINTS).flatMap((t) =>
-      [...t.account, t.posts].map((e) => e.path));
+      [...t.account, ...(t.posts ? [t.posts] : [])]
+      .map((e) => e.path));
     expect(paths.length).toBeGreaterThan(3);
     for (const p of paths) {
-      expect(p).toMatch(/^\/v\d\/(tiktok|instagram|facebook)\//);
+      expect(p).toMatch(new RegExp("^/v\\d/(tiktok|instagram|facebook|"
+        + "linkedin|youtube|twitter|snapchat)/"));
     }
   });
 });

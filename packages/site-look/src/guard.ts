@@ -24,7 +24,9 @@ export function makeGuard(hosts: readonly string[], o: GuardOptions):
         host: new URL(address).hostname } : marketingSiteAddressCheck(address);
       if (!a.ok) return a.why;
       if (isPage && !hosts.includes(a.host)) {
-        return "the page left the client's own site";
+        // where it was going is named, so that it can be followed
+        return "the page left the client's own site for "
+          + address.slice(0, 400);
       }
       return null;
     },

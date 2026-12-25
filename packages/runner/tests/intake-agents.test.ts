@@ -136,3 +136,46 @@ describe("the reviewer over the runner", () => {
     expect(stats.costMicros).toBe(590_000);
   });
 });
+
+describe("the intake agent's own browser (LEDGER 5dq)", () => {
+  const browse = { open: async (a: string) => ({ text: `page ${a}`,
+    images: [] }), look: async (a: string, view: string) => ({
+    text: `look ${a} ${view}`, images: [{ path: "/p.png",
+      mediaType: "image/png" }] }),
+    search: async () => ({ text: "", images: [] }),
+    find: async () => ({ text: "", images: [] }) };
+
+  it("opens, looks and searches the web when it is given one",
+    async () => {
+      const seen: SessionRequest[] = [];
+      const agent = runnerIntakeAgent({ root: ROOT, limits: LIMITS,
+        session: session(async (r) => {
+          const a = await r.dispatch("web_open",
+            { address: "https://x.example/" });
+          expect(a.text).toMatch(/DATA from web_open/);
+          expect(a.text).toContain("page https://x.example/");
+          const b = await r.dispatch("web_look",
+            { address: "https://x.example/", view: "mobile" });
+          expect(b.images).toHaveLength(1);
+          await r.dispatch("reply", { say: "ok" });
+        }, seen) });
+      await agent({ ...input, browse });
+      expect(seen[0]!.tools.map((t) => t.name))
+        .toEqual(expect.arrayContaining(["web_open", "web_look"]));
+      // search is the host's, so that its words are checked and paid
+      expect(seen[0]!.native).toEqual([]);
+      expect(seen[0]!.system).toMatch(/your own browser/);
+    });
+
+  it("has none of it without a browser", async () => {
+    const seen: SessionRequest[] = [];
+    const agent = runnerIntakeAgent({ root: ROOT, limits: LIMITS,
+      session: session(async (r) => {
+        await r.dispatch("reply", { say: "ok" });
+      }, seen) });
+    await agent(input);
+    expect(seen[0]!.native).toEqual([]);
+    expect(seen[0]!.tools.map((t) => t.name)).not.toContain("web_open");
+    expect(seen[0]!.system).not.toMatch(/your own browser/);
+  });
+});
