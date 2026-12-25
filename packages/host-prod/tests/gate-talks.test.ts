@@ -2,10 +2,11 @@
 // above both rules, both confirm, and the talk is in the store, so a
 // stopped run is taken up where it stood.
 import { describe, expect, it } from "vitest";
-import { marketingFixture, marketingGateActions }
+import { marketingFixture, marketingGateActions, marketingTalkHold }
   from "@payroll/marketing/marketing";
 import { hostGate } from "../src/gate";
-import { freshDb, host, CLIENT, START } from "./kit";
+import { gateTalksStep } from "../src/gate-talks-step";
+import { freshDb, hand, host, CLIENT, START } from "./kit";
 
 const ID = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
 const AID = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";
@@ -39,8 +40,8 @@ function session(said: string[], stop?: { at: string }) {
   } };
 }
 
-async function world() {
-  const h = await host(await freshDb(), { session: session([]) });
+async function world(s: unknown = session([]), now = hand()) {
+  const h = await host(await freshDb(), { session: s as never, now });
   const post = { id: ID, client: CLIENT, platform: "x", kind: "text",
     builtFrom: [{ artifact: "client-brief", version: 1 }], media: [],
     words: LINE, dueAt: START, state: "ready", platformFields: {} };
@@ -53,9 +54,10 @@ async function world() {
 
 function run(h: Awaited<ReturnType<typeof world>>, s: unknown) {
   const g = hostGate({ session: s as never, model: "m",
-    store: h.ports.store });
+    store: h.ports.store, now: () => new Date(h.time.ms()) });
   return marketingGateActions(h.ports.store, CLIENT, [AID], { ...g,
-    ports: { ...g.ports, rewrite: async () => [`${LINE} دائماً`] } }, START);
+    ports: { ...g.ports, rewrite: async () => ({ lines: [`${LINE} دائماً`],
+      words: "I made the greeting warmer." }) } }, START);
 }
 
 async function talks(h: Awaited<ReturnType<typeof world>>) {
@@ -94,4 +96,20 @@ describe("the host's gate when the panel never agrees", () => {
     expect(said.filter((x) => x === "creative-director")).toHaveLength(3);
     await h.close();
   });
+  it("is finished by the runner though the piece is never gated again",
+    async () => {
+      const said: string[] = [];
+      const s = session(said, { at: "creative-director" });
+      const clock = hand();
+      const h = await world(s, clock);
+      await run(h, s).catch(() => undefined);
+      const hold = () => marketingTalkHold(h.ports.store, CLIENT);
+      expect(await hold()).toContain("not delivered");
+      clock.add(31 * 60_000);
+      await gateTalksStep(h).run();
+      expect((await talks(h)).every((t) => t.state === "confirmed"))
+        .toBe(true);
+      expect(await hold()).toBeNull();
+      await h.close();
+    });
 });

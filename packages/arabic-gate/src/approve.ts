@@ -10,7 +10,7 @@ import {
 } from "./engine-checks";
 import type { MarketingKeptBrand } from "./brand-kept";
 import {
-  parseReview, parseRewrite, reviewTask, rewriteTask,
+  parseReview, parseRewrite, reviewTask, rewriteTask, writerWords,
   type RefFinding, type ReviewAnswer,
 } from "./protocol";
 import {
@@ -213,7 +213,7 @@ export async function marketingArabicApproved(
     rounds.push(r.round);
     for (const v of r.round.reviews) {
       await talks.verdict(v.role, v.verdict === "pass" ? null
-        : v.faults.map((f) => `[${f.line}] ${f.fault}`).join("; "), n > 0);
+        : v.faults.map((f) => `[${f.line}] ${f.fault}`).join("; "));
     }
     if (r.unreadable) { held = r.unreadable; break; }
     if (r.faults.length === 0) break;
@@ -238,6 +238,12 @@ export async function marketingArabicApproved(
       held = `the writer left no Arabic in ${gone.map((l) => l.id).join(", ")}`;
       break;
     }
+    const words = writerWords(reply);
+    if (words === null && await talks.held() !== null) {
+      held = "the writer did not say what it changed";
+      break;
+    }
+    if (words !== null) await talks.answer(words);
     r.round.rewrittenBy = { seat: d.writer.seat,
       model: d.writer.model };
     const asked = r.round.reviews.flatMap((v) => v.faults);
@@ -246,7 +252,10 @@ export async function marketingArabicApproved(
     earlier.push(...r.faults.map((f) => `[${f.line}] ${f.fault}`));
     lines = next;
   }
-  if (held !== undefined || await talks.wentUp()) await talks.finish(d);
+  // an open talk nobody answered goes up: no word is made for anyone
+  if (held !== undefined || await talks.held() !== null) {
+    await talks.finish(d);
+  }
   const open = await talks.held();
   if (held === undefined && open !== null) held = open;
   const approved = held === undefined;

@@ -189,7 +189,8 @@ export const panelRun = (editorFails: number,
       : w === "editor" && n <= editorFails ? NO : pass;
   return readPanel(PIECE, { session: recorded(s), model: "m-test",
     now: () => new Date(AT),
-    rewrite: async () => [...PIECE.lines], ...more });
+    rewrite: async () => ({ lines: [...PIECE.lines],
+      words: "I changed it." }), ...more });
 };
 const editorTalk = (ts: MarketingTalk[] | undefined) =>
   ts?.find((t) => t.asker === "arabic-editor");
