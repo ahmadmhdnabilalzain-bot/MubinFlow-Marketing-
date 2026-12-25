@@ -59,7 +59,8 @@ export const MarketingArabicRecord = z.strictObject({
   // the first reading, three rewrites, and the one a ruling sends back
   rounds: z.array(Round).min(1).max(5),
   /** The readers' talks with the writer (channel `arabic-approve`). */
-  talks: z.array(MarketingConsult).max(2).optional(),
+  // per reader the last ruled talk and the one after it
+  talks: z.array(MarketingConsult).max(4).optional(),
 });
 export type MarketingArabicRecord = z.infer<typeof MarketingArabicRecord>;
 export type MarketingArabicReview = z.infer<typeof Review>;
@@ -106,9 +107,13 @@ export const marketingArabicRecordJson = (
 
 /** The manager ruled, both sides confirmed, that the text stands
  * against this reader. The checkers' findings are still judged. */
-const ruledStands = (r: MarketingArabicRecord, role: string) =>
-  (r.talks ?? []).some((t) => t.id === `${r.subject.slice(0, 100)}:${role}`
-    && t.state === "confirmed" && t.ruler !== undefined && t.stands === true);
+const ruledStands = (r: MarketingArabicRecord, role: string) => {
+  const base = `${r.subject.slice(0, 100)}:${role}`;
+  const t = (r.talks ?? []).filter((x) => x.id === base
+    || x.id.startsWith(`${base}:`)).at(-1);
+  return t?.state === "confirmed" && t.ruler !== undefined
+    && t.stands === true;
+};
 
 /** Why a record does not pass for this text; [] when it passes. */
 export function marketingArabicRecordProblems(

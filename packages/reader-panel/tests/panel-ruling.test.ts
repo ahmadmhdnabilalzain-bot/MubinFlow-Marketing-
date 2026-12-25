@@ -67,4 +67,15 @@ describe("a ruling on a piece a reader will not pass", () => {
       expect(t.turns!.at(-1)).toMatchObject({ kind: "answer",
         by: "copywriter", text: "I said it in plain words." });
     });
+  it("keeps the ruled talk when the reader refuses again", async () => {
+    const talks = marketingTalkMemory();
+    await run({ ruler: ruler(false), talks });
+    const first = (await run({ talks, ruler: ruler(false),
+      rewritten: "I said it in plain words." })).talks
+      .filter((t) => t.id.includes(":editor"));
+    expect(first).toHaveLength(2);
+    expect(first[0]!.turns!.map((x) => x.kind)).toContain("ruling");
+    expect(first[0]!.turns!.map((x) => x.text))
+      .toContain("I said it in plain words.");
+  });
 });
