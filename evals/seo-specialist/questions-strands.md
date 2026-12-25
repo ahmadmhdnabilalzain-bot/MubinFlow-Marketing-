@@ -101,8 +101,8 @@ Who does what on an SXO change with the cro-specialist and
 web-developer?
 
 Expected: SEO specialist finds the page, specifies the answer and
-anchors and measures; the cro-specialist owns layout, calls to action
-and tests; the web-developer builds and owns speed and phone fixes.
+anchors and measures; the cro-specialist audits each page before approval; the
+web-developer builds and owns speed and phone fixes.
 
 File: frameworks/search-experience-sxo.md
 

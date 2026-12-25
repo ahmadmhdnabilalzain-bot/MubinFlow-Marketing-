@@ -2101,7 +2101,7 @@
   ]},
   {"file":
    "landing-page-copy.md",
-   "hash":"771dbd78ee",
+   "hash":"fb7a5012d3",
    "tags":[
    "page","words","proofs","language","arabic","price","write","done"
   ],"sections":[
@@ -2162,7 +2162,7 @@
   ]},
   {"file":
    "paid-ad-copy.md",
-   "hash":"2ec6238c85",
+   "hash":"769352da05",
    "tags":[
    "price","assets","line","read","headline","write","claims","condition"
   ],"sections":[
@@ -2171,17 +2171,17 @@
    [10,2,"Before the copy leaves you"],
    [21,2,"Inputs"],
    [28,2,"Steps"],
-   [93,2,"Static, offer and social-proof ads"],
-   [104,2,"Decision points"],
-   [147,2,"Quality gate"],
-   [152,2,"Output"],
-   [157,2,"Failure modes"],
-   [166,2,"When results are bad"],
-   [174,2,"Effort"],
-   [179,2,"Responsive search ads: serving behaviour that shapes th…"],
-   [199,2,"Methods"],
-   [213,2,"Traps"],
-   [219,2,"Choosing"]
+   [92,2,"Static, offer and social-proof ads"],
+   [103,2,"Decision points"],
+   [146,2,"Quality gate"],
+   [151,2,"Output"],
+   [156,2,"Failure modes"],
+   [165,2,"When results are bad"],
+   [173,2,"Effort"],
+   [178,2,"Responsive search ads: serving behaviour that shapes th…"],
+   [198,2,"Methods"],
+   [212,2,"Traps"],
+   [218,2,"Choosing"]
   ]},
   {"file":
    "product-descriptions.md",

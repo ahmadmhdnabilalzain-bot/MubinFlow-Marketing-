@@ -116,8 +116,8 @@ dependencies. One row each, each with a date.
 budget and KPI sections for the optimisation plan.
 `marketing-analyst`: KPI tree to events, `measurement-plan` v2.
 `project-manager`: roadmap and plan. `social-media-manager`: calendar.
-`seo-specialist`, `ppc-specialist` and `cro-specialist`: channel
-sections for their own plans.
+`seo-specialist` and `ppc-specialist`: channel sections for their own
+plans. `cro-specialist`: the pages to audit.
 `social-media-manager`: voice and boundaries for replies.
 `arabic-editor`: writes the Arabic brand sheet from the signed strategy.
 ```

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ddc9be99bf",
+   "hash":"2f926641de",
    "tags":[
    "frameworks","playbooks","read","pages","sites","checklists","library",
    "build"
@@ -13,8 +13,8 @@
    [54,2,"Operating principles"],
    [82,2,"Definition of done"],
    [91,2,"Escalate"],
-   [103,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
-   [118,2,"Router"]
+   [102,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
+   [117,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
@@ -1441,7 +1441,7 @@
   ]},
   {"file":
    "clinic-landing-page-build.md",
-   "hash":"110e5425ca",
+   "hash":"5129efd797",
    "tags":[
    "page","laser","analytics","clinic","event","once","checks","client"
   ],"sections":[
@@ -1530,9 +1530,9 @@
   ]},
   {"file":
    "zahra-website-build.md",
-   "hash":"39e7408c31",
+   "hash":"78136292bd",
    "tags":[
-   "pages","lang","round","build","checks","pass","tests","agree"
+   "pages","lang","round","build","checks","pass","agree","answer"
   ],"sections":[
    [1,1,"Built website, one record for each build round (website…"],
    [14,2,"Round"],
@@ -1839,7 +1839,7 @@
   ]},
   {"file":
    "cro-page-design.md",
-   "hash":"ea25396cab",
+   "hash":"57a56050d9",
    "tags":[
    "page","fails","judgment","client","holds","action","forms","lines"
   ],"sections":[
@@ -1847,15 +1847,15 @@
    [13,2,"What a senior does first"],
    [19,2,"Order of design decisions"],
    [42,2,"Numbers and rules of thumb"],
-   [55,2,"Objections and risk"],
-   [75,2,"Section modules"],
-   [140,2,"When the standard move is wrong"],
-   [151,2,"Diagnose a page that is not converting"],
-   [159,2,"Health claims on clinic pages"],
-   [201,2,"The 20-hour trade-off table"],
-   [227,2,"How this agent gets the result"],
-   [236,2,"Failure modes"],
-   [243,2,"Worked example: Daleel Home Care"]
+   [54,2,"Objections and risk"],
+   [73,2,"Section modules"],
+   [138,2,"When the standard move is wrong"],
+   [149,2,"Diagnose a page that is not converting"],
+   [157,2,"Health claims on clinic pages"],
+   [199,2,"The 20-hour trade-off table"],
+   [225,2,"How this agent gets the result"],
+   [233,2,"Failure modes"],
+   [240,2,"Worked example: Daleel Home Care"]
   ]},
   {"file":
    "delivery-pipeline-policy.md",
@@ -6027,24 +6027,24 @@
   ]},
   {"file":
    "iterate-from-data.md",
-   "hash":"a96355c7fc",
+   "hash":"eaf7888c2c",
    "tags":[
    "data","read","recordings","tests","page","tools","drop","field"
   ],"sections":[
    [1,1,"Playbook: improve a site from analytics, heatmaps and t…"],
-   [18,2,"Steps"],
-   [47,2,"Numbers a senior holds"],
-   [60,2,"Privacy rules for behaviour tools"],
-   [74,2,"How this agent gets the result"],
-   [85,2,"Failure modes"],
-   [93,2,"Worked example: Sahaab Skin Clinic"],
-   [102,2,"Choosing"]
+   [17,2,"Steps"],
+   [46,2,"Numbers a senior holds"],
+   [59,2,"Privacy rules for behaviour tools"],
+   [73,2,"How this agent gets the result"],
+   [84,2,"Failure modes"],
+   [92,2,"Worked example: Sahaab Skin Clinic"],
+   [101,2,"Choosing"]
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"5eb7b71593",
+   "hash":"a183915271",
    "tags":[
-   "page","form","build","design","done","frameworks","client","spec"
+   "page","form","build","design","done","frameworks","spec","client"
   ],"sections":[
    [1,1,"Playbook: landing page build"],
    [15,2,"Steps"],
@@ -6245,7 +6245,7 @@
   ]},
   {"file":
    "technical-seo-changes.md",
-   "hash":"4d94401e49",
+   "hash":"74c607e1a7",
    "tags":[
    "pages","canonicals","crawl","robots","redirects","change","staging",
    "links"
@@ -6391,9 +6391,9 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"5fabd50001",
+   "hash":"322cb21fa4",
    "tags":[
-   "yyyy-mm-dd","name","client","event","page","known","build","field"
+   "yyyy-mm-dd","name","client","page","event","known","build","field"
   ],"sections":[
    [1,1,"Template: landing-page-build"],
    [142,2,"Choosing"]
@@ -6410,7 +6410,7 @@
   ]},
   {"file":
    "website-build.md",
-   "hash":"8f3adf7bfb",
+   "hash":"4848ca0374",
    "tags":[
    "round","yyyy-mm-dd","build","applicable","signed","version","event",
    "name"

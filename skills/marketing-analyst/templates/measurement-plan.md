@@ -97,7 +97,7 @@ event names, UTM values and tolerances live in the shared
 | `web-developer` | <build and test the events> | <YYYY-MM-DD> |
 | `ppc-specialist` | <use the UTM rules and conversions> | <YYYY-MM-DD> |
 | `seo-specialist` | <use the UTM rules and events> | <YYYY-MM-DD> |
-| `cro-specialist` | <events, UTM rules, test metrics> | <YYYY-MM-DD> |
+| `cro-specialist` | <nothing: it audits website pages only> | <YYYY-MM-DD> |
 | `marketing-strategist` | <check the KPI map> | <YYYY-MM-DD> |
 | `performance-lead` | <use targets and rhythm> | <YYYY-MM-DD> |
 | `social-media-manager` | <use the UTM rules and events> | <YYYY-MM-DD> |

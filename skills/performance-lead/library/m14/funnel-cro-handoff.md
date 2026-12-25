@@ -1,18 +1,17 @@
-# Funnel and CRO partnership: from paid result to page test
+# Funnel hand-off: from paid result to page test
 
 Verified: 2026-12-14 (method file: ICE and PIE have no vendor page; the
 PIE page returned not found [S20909] [unverified], so both stay [judgment]).
 Read when paid
 results are flat and the page,
-not the ad, may be the cause, or before asking the Conversion Specialist
-for a test. The funnel diagnosis sits in the marketing-strategist
-pack (`funnel-conversion-diagnosis`) and test methods in the
-cro-specialist pack (`prioritisation-models`),
-both named in plain text.
+not the ad, may be the cause, or before asking the PPC Specialist for a test.
+The funnel diagnosis sits in the marketing-strategist pack
+(`funnel-conversion-diagnosis`) and test methods in the ppc-specialist pack
+(`testing`), both named in plain text.
 
 ## When to hand off
 
-Hand off to the Conversion Specialist when: the click-to-landing rate is
+Hand off to the PPC Specialist when: the click-to-landing rate is
 healthy but landing-to-result is low; cost per result is stable
 while quality or volume falls; a page change is the cheapest lever;
 or the same landing page serves two channels with different results.

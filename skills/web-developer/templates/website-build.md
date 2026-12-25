@@ -67,7 +67,7 @@ answer the rows of the `measurement-plan`.
 | `seo-specialist` | check the search basics on staging | YYYY-MM-DD |
 | `ppc-specialist` | hold campaigns until the round is signed | YYYY-MM-DD |
 | `project-manager` | plan the launch from the signed round | YYYY-MM-DD |
-| `cro-specialist` | read the page set before the next test | YYYY-MM-DD |
+| `cro-specialist` | audit the page set before approval | YYYY-MM-DD |
 | `marketing-analyst` | confirm each event reaches its system | YYYY-MM-DD |
 | `performance-lead` | read the build before the campaign | YYYY-MM-DD |
 ```

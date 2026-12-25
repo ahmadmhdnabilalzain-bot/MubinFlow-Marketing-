@@ -11,7 +11,7 @@ change, a site rebuild, a consent banner change, or quarterly.
 ## Inputs
 `measurement-plan` (what should exist), `qa-report` and
 `campaign-build`, `landing-page-build`, client mailing (what the web
-developer, PPC and Conversion Specialists shipped),
+developer and PPC Specialist shipped),
 read access to analytics, tag
 manager and ad platforms, the live site, test devices.
 

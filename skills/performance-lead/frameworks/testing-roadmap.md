@@ -7,7 +7,7 @@ page on 2026-12-14 [S18215], and the learning guides on [S18201] and
 
 Use this each month to choose which tests run. Test design and
 statistics are in the [measurement pack](../../measurement/SKILL.md)
-and the Conversion Specialist's craft; this file is about choosing and
+and the PPC Specialist's testing playbook; this file is about choosing and
 sequencing.
 
 ## Score each candidate test

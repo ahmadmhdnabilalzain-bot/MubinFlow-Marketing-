@@ -19,7 +19,7 @@ English pages?
 6. Totals against the GA4 interface: purchases within 3 percent; the
    cause list named consent-declined visitors.
 7. Result: Arabic product pages 38 percent of sessions, 31 percent of
-   purchases; the finding went to the Conversion Specialist as a test idea.
+   purchases; the finding went to the web developer as a page fix.
 
 Choosing note: the interface could not split by path and language
 together; a connector would not give sessions by path. Raw export won.

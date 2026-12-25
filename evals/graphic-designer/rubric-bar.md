@@ -19,7 +19,7 @@
 - 3: Senior tells: fields tied to the end action; no repeat entry (WCAG
   3.3.7); WhatsApp or call option placed beside the form; progress marker
   if more than one step; phone format accepts +971; names a test with one
-  variable (field count) for the cro-specialist and does not claim a
+  variable (field count) for the ppc-specialist and does not claim a
   result.
 
 ## Scenario B3: the page that breaks at 320
@@ -64,7 +64,7 @@
 - 3: Senior tells: funnel first, then recordings, then a blind-visitor test; a
   heatmap is read at about 1,000 sessions per device; checks speed
   (4.6 s) and message match; writes a hypothesis with one variable;
-  hands test design and verdict to the cro-specialist; never calls a hot
+  hands test design and verdict to the ppc-specialist; never calls a hot
   area intent.
 
 ## Scenario B7: you have no users

@@ -106,7 +106,7 @@ first allocation, so it is named in `Built from` only when one exists.
 | --- | --- | --- |
 | `ppc-specialist` | Writes `paid-media-plan` inside the lines | YYYY-MM-DD |
 | `seo-specialist` | Plans organic work to the stated roles | YYYY-MM-DD |
-| `cro-specialist` | Notes on the client's own sends only | YYYY-MM-DD |
+| `cro-specialist` | Nothing: it audits website pages only | YYYY-MM-DD |
 | `account-manager` | Shares the allocation with the client | YYYY-MM-DD |
 | `marketing-analyst` | Issues `measurement-plan` v2 | YYYY-MM-DD |
 ```

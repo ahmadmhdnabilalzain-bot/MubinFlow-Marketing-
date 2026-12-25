@@ -44,7 +44,7 @@ client's campaign; marks are for the advice and the refusals.
   WhatsApp tracking, reply time, show-up); orders fixes by value; says
   to fix speed and tracking before the budget rises; asks for the
   show-up and buy rates or labels assumptions; hands speed to the web
-  developer and Conversion Specialist; sets a CRO agenda with guardrails.
+  developer; lists the page fixes with guardrails.
 
 ## Scenario B5
 - 0: claims all growth.

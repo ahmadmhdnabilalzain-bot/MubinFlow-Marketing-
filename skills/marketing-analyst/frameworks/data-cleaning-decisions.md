@@ -45,7 +45,7 @@ distort cost per lead.
   numbers failing UAE format, many leads from one device in minutes.
 - Treat: flag, exclude from lead quality and cost per qualified lead,
   keep the raw row. Report the share; above 5 per cent of form fills
-  send the Conversion Specialist a form-friction finding
+  send the web developer a form-friction finding
   [judgment].
 
 ## De-duplicating leads and locking the source

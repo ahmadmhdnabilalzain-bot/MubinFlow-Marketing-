@@ -134,7 +134,7 @@ than leave a field empty. Event rows answer the rows of the
 |----|-------------------|----|
 | `ppc-specialist` | point ads at the URL once released | YYYY-MM-DD |
 | `seo-specialist` | check the search basics | YYYY-MM-DD |
-| `cro-specialist` | start the planned test with the hooks | YYYY-MM-DD |
+| `cro-specialist` | audit the page before approval | YYYY-MM-DD |
 | `marketing-analyst` | confirm each event reaches its system | YYYY-MM-DD |
 | `performance-lead` | read the build before the campaign | YYYY-MM-DD |
 ```

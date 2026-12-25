@@ -134,7 +134,7 @@ One set was turned down; the new five differ from it.
 |---|---|---|
 | Client approval of the idea and page map | Hadi, owner | 2027-01-08 |
 | Confirm the batch dates may be public | Hadi, owner | 2027-01-08 |
-| Risk: heavy pictures slow old phones | `cro-specialist` | 2027-01-22 |
+| Risk: heavy pictures slow old phones | `web-developer` | 2027-01-22 |
 | Risk: too few photographs | `generation-specialist` | 2027-01-12 |
 
 ## Hand-off
