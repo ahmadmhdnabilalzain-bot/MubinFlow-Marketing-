@@ -13,6 +13,7 @@ import { builder, page, read, run, seat, world }
   from './lib/build-match-testkit.mjs';
 import { interactionStep, PLAN_DOC }
   from './lib/website-interaction.mjs';
+import { had,ruled as stands } from './lib/had-testkit.mjs';
 
 const list = entries();
 const POINT = { what: 'x', where: 'press', rule: 'way back' };
@@ -110,7 +111,8 @@ test('R9: what the manager rules changes what the maker is given',
   async () => {
     const say = async (_role, step) => (step === 'read'
       ? '{"settled":false,"words":"What pace?"}'
-      : step === 'rule' ? 'Read it slowly, one idea a breath.' : 'Noted.');
+      : step === 'rule' ? stands('Read it slowly, one idea a breath.')
+        : had('Noted.'));
     const got = await fill({ say, ask: async () => 'YES',
       readPage: async () => null }).done;
     assert.match(got.block, /manager ruled[\s\S]*one idea a breath/);

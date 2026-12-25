@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import 'tsx';
 import { chooseViews, choiceProblems } from './lib/screen-choice.mjs';
+import { had,ruled } from './lib/had-testkit.mjs';
 
 const product = { name: 'Projects', does: 'runs building work',
   screens: [{ id: 'home', bytes: Buffer.from('home') }] };
@@ -28,10 +29,12 @@ function seats(from, proceed = true) {
       return { text: JSON.stringify({ why: `Reason ${round}.`,
         verdict: round >= from ? 'right' : 'vague' }) };
     }
-    if (q.task.includes('proceed')) {
-      return { text: JSON.stringify({ proceed, words: 'My ruling.' }) };
+    if (q.task.includes('"stands"')) {
+      return { text: ruled('My ruling.', proceed) };
     }
-    if (q.task.includes('"ruling"')) return { text: 'I have the ruling.' };
+    if (q.task.includes('you have this ruling')) {
+      return { text: had('I have the ruling.') };
+    }
     return { text: '{"settled":true,"words":"I take these views."}' };
   };
   return { seen, ask };

@@ -16,6 +16,7 @@ import { cutInto, fetchSheets, kindOf, referenceSheets, sameCounts }
   from './lib/sector-bar-sheets.mjs';
 import { barFor } from './lib/sector-bar.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
+import { had,ruled } from './lib/had-testkit.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const put = (file, text) => {
@@ -60,7 +61,10 @@ function world(over = {}) {
 const judge = (beaten, no = [], asked = [], duels = []) => async (q) => {
   asked.push(q);
   const base = { model: 'claude-opus-5-6', costUsd: 0 };
-  if (q.step === 'talk') return { ...base, text: 'Our own team takes it.' };
+  if (q.step === 'talk') {
+    return { ...base, text: /you have this ruling/.test(q.task)
+      ? had('I have it.') : ruled('Our own team takes it.', false) };
+  }
   if (q.step === 'review') {
     const points = barFor({ sector: 'software' }).points;
     return { ...base, text: '', barAnswers: Object.fromEntries(points
