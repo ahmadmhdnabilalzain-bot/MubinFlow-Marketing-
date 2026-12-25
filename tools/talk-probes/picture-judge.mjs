@@ -26,7 +26,8 @@ function setUp() {
     fs.writeFileSync(f, `picture ${n}`); return f; };
   const made = { artifact: STEP, role: 'generation-specialist',
     kind: 'make', round: 1, files: [png(1)], findings: 0, points: [],
-    returns: 0, decidedBy: null, done: true, orderFileVersion: 1 };
+    returns: 0, decidedBy: null, done: true, talks: [],
+    orderFileVersion: 1 };
   const file = path.join(dir, 'order.json');
   fs.mkdirSync(path.join(dir, 'docs'));
   fs.writeFileSync(file, JSON.stringify({ client: 'c', orderVersion: 1,

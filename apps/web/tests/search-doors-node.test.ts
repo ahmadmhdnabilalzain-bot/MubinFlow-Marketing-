@@ -15,8 +15,7 @@ const approvals = JSON.parse(readFileSync(new URL(
   "../../../org/approvals.json", import.meta.url), "utf8"));
 const matter = approvals.matters.performance;
 const rules = { seat: matter.seat as string, escalateTo:
-  approvals.escalation[matter.seat] as string,
-maxReturns: approvals.maxReturns as number };
+  approvals.escalation[matter.seat] as string };
 const ev = [{ url: "https://client.example/" }];
 const ports: SearchPorts = {
   audit: async (s) => (s === "audit-onpage" ? [{ id: "title-missing",

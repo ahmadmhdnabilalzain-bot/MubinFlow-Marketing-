@@ -74,7 +74,7 @@ export class PanelTalks {
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
       await this.shelf.put(await marketingTalkUp(marketingTalkForced(t),
-        seats, now));
+        seats, now, (x) => this.shelf.put(x)));
     }
   }
 }

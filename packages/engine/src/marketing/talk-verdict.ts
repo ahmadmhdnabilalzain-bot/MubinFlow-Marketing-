@@ -89,18 +89,22 @@ export const marketingTalkForced = (t: MarketingTalk): MarketingTalk =>
   t.state === "confirmed" || t.ruler !== undefined ? t
     : { ...t, ruler: marketingTalkRuler(t.asker, t.to) };
 
-/** The ruling, then each side's own word that it has it. */
+/** The ruling, then each side's own word that it has it. `keep` files
+ * each turn as it is made, so a stopped run goes on from it. */
 export async function marketingTalkUp(was: MarketingTalk,
-  seats: MarketingTalkSeats, now: () => string): Promise<MarketingTalk> {
+  seats: MarketingTalkSeats, now: () => string,
+  keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
   let t = was;
   if (t.ruler === undefined || t.state === "confirmed") return t;
   if (!t.turns?.some((x) => x.kind === "ruling")) {
     t = took(marketingTalkRule(t, t.ruler, clip(await seats.rule(t)),
       now()));
+    await keep(t);
   }
   for (const who of marketingTalkWaits(t)) {
     t = took(marketingTalkConfirm(t, who,
       clip(await seats.have(who, t)), now()));
+    await keep(t);
   }
   return t;
 }
@@ -113,7 +117,7 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   if (t === undefined) return undefined;
   if (seats !== undefined) {
     await shelf.put(t);
-    t = await marketingTalkUp(t, seats, () => v.at);
+    t = await marketingTalkUp(t, seats, () => v.at, shelf.put);
   }
   await shelf.put(t);
   return t;
