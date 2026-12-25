@@ -6,14 +6,14 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useState, type FormEvent, type ReactNode }
   from "react";
-import { wordsLength, wordsMax, type WordsKind }
+import { CLIENT_WORDS_MAX, wordsLength }
   from "@payroll/marketing-client-api/limits";
 
 type Over = { box: HTMLTextAreaElement; length: number };
 
 /** Shown only once there are too many words, so a page rendered on the
  * server needs no translations for it. */
-function OverNote({ box, length, max }: Over & { max: number }) {
+function OverNote({ box, length }: Over) {
   const t = useTranslations("refusal");
   const said = t("too-long");
   useEffect(() => {
@@ -21,22 +21,20 @@ function OverNote({ box, length, max }: Over & { max: number }) {
     return () => box.setCustomValidity("");
   }, [box, said]);
   return <p role="alert" className="app-t-small text-app-bad">
-    {said} <span className="ltr-island">{length}/{max}</span>
+    {said} <span className="ltr-island">{length}/{CLIENT_WORDS_MAX}</span>
   </p>;
 }
 
-export function WordGuard({ kind, children }:
-  { kind: WordsKind; children: ReactNode }) {
+export function WordGuard({ children }: { children: ReactNode }) {
   const [over, setOver] = useState<Over | null>(null);
-  const max = wordsMax(kind);
   const check = (e: FormEvent<HTMLDivElement>) => {
     const box = e.target as HTMLTextAreaElement;
     if (box.tagName !== "TEXTAREA") return;
     const length = wordsLength(box.value);
-    setOver(length > max ? { box, length } : null);
+    setOver(length > CLIENT_WORDS_MAX ? { box, length } : null);
   };
   return <div onInput={check} className="grid gap-1">
     {children}
-    {over ? <OverNote {...over} max={max} /> : null}
+    {over ? <OverNote {...over} /> : null}
   </div>;
 }

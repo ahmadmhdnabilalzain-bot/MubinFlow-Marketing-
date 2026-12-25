@@ -187,7 +187,7 @@ export async function actOn(seat: Seat, client: string, order: string,
     return no("too-long", "the script is too long: shorten it and send it "
       + "again");
   }
-  if (a.kind !== "script-edit" && "text" in a && tooLong(a.text, "other")) {
+  if (a.kind !== "script-edit" && "text" in a && tooLong(a.text)) {
     return no("too-long", "the words are too long: shorten them and send "
       + "them again");
   }

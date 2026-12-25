@@ -72,7 +72,7 @@ export async function logoDo(seat: Seat, client: string, order: string,
   if (!s.ok) return "owner-only";
   const text = "text" in a ? a.text ?? "" : "";
   if ("text" in a && !text.trim()) return "say-what";
-  if (tooLong(text, "chat")) return "too-long";
+  if (tooLong(text)) return "too-long";
   if (marketingCardRefusal(text)) return "card";
   const r = await (await node()).act((await kit()).ports, client, order, a);
   return r.ok ? "ok" : r.code;

@@ -40,7 +40,7 @@ const flat = (t: string) => t.replace(/\s+/gu, " ").trim();
  * outside (or nobody can judge), "" when all of it is. */
 async function read(job: string, words: string): Promise<string> {
   // a card number and an overlong text never reach a model
-  if (!words || tooLong(words, "chat") || marketingCardRefusal(words)) {
+  if (!words || tooLong(words) || marketingCardRefusal(words)) {
     return words;
   }
   const judge = await judgeOf();

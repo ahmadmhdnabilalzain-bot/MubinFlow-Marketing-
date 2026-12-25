@@ -223,7 +223,7 @@ export async function saveHosting(k: HostKit, seat: Seat, client: string,
 /** Files a change request for the reading agent, which is paid for:
  * never an empty one, nor one too long to be taken (4za). */
 async function keepWords(client: string, job: string, words: string) {
-  if (!words || tooLong(words, "chat")) return;
+  if (!words || tooLong(words)) return;
   const notes = await loadServer<typeof import("./social-view-node")>(
     "social-view-node.ts");
   await notes.noteComment(client, { id: `site-${job}-${Date.now()}`,
