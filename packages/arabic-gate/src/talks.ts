@@ -5,6 +5,7 @@
 // sides confirm. A held text stays held: a ruling never approves it.
 import {
   marketingTalkForced, marketingTalkHeld, marketingTalkMemory,
+  marketingTalkMended,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
@@ -33,19 +34,20 @@ export class ArabicTalks {
     return marketingTalkHeld(await this.all());
   }
 
-  /** One reader's verdict on the text it was shown; `rewritten` says
-   * the writer changed it since the reader's last one. */
-  async verdict(role: ArabicRole, open: string | null,
-    rewritten: boolean) {
+  /** The writer's rewrite, with its own words on it, answers every
+   * talk that waits for it; kept at once, so a stopped run has it. */
+  async answered(words: string) {
+    for (const t of await this.all()) {
+      await this.shelf.put(marketingTalkMended(t, words, this.now()));
+    }
+  }
+
+  /** One reader's verdict on the text it was shown, in its words. */
+  async verdict(role: ArabicRole, open: string | null, said: string) {
     const id = this.id(role);
-    const was = await this.shelf.get(id);
-    const t = marketingTalkVerdict(was, {
+    const t = marketingTalkVerdict(await this.shelf.get(id), {
       id, client: "mubinflow-arabic", channel: "arabic-approve",
-      opener: READER, answerer: WRITER, open, at: this.now(),
-      // a talk a stopped run left open: the text now read is the answer
-      ...(rewritten ? { mended: "I rewrote the text" }
-        : was?.state === "open" ? { mended: "the text as it stands" }
-          : {}) });
+      opener: READER, answerer: WRITER, open, said, at: this.now() });
     if (t) await this.shelf.put(t);
   }
 

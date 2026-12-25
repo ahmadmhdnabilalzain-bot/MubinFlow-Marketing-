@@ -10,7 +10,7 @@ import {
 } from "./engine-checks";
 import type { MarketingKeptBrand } from "./brand-kept";
 import {
-  parseReview, parseRewrite, reviewTask, rewriteTask,
+  parseReview, parseRewrite, parseSaid, reviewTask, rewriteTask,
   type RefFinding, type ReviewAnswer,
 } from "./protocol";
 import {
@@ -79,9 +79,10 @@ async function review(role: "editor" | "second", s: MarketingSeat,
 ): Promise<MarketingArabicReview | null> {
   const task = reviewTask(role, lines, found, earlier);
   // Only a clear of a finding, with a reason, counts.
-  const sane = (r: ReviewAnswer | null) => r && { ...r, clears:
+  // and a review with no words of its own is no review
+  const sane = (r: ReviewAnswer | null) => r?.say ? { ...r, clears:
     r.clears.filter((c) => c.because.length >= 3
-      && found.some((f) => f.ref === c.ref)) };
+      && found.some((f) => f.ref === c.ref)) } : null;
   let a = sane(parseReview(await ask(s, task)))
     ?? sane(parseReview(await ask(s, task)));
   if (!a) return null;
@@ -92,7 +93,7 @@ async function review(role: "editor" | "second", s: MarketingSeat,
       + " in full: each finding needs a CLEAR with a reason, or a FAULT.")));
     if (again) a = { verdict: again.verdict,
       faults: [...a.faults, ...again.faults],
-      clears: [...a.clears, ...again.clears] };
+      clears: [...a.clears, ...again.clears], say: again.say! };
   }
   const cleared = new Set(a.clears.map((c) => c.ref));
   const open: Fault[] = found.filter((f) => !cleared.has(f.ref)
@@ -102,7 +103,7 @@ async function review(role: "editor" | "second", s: MarketingSeat,
   const faults = [...a.faults, ...open];
   return { role, seat: s.seat, model: s.model,
     verdict: a.verdict === "pass" && faults.length === 0 ? "pass"
-      : "faults", faults, clears: a.clears, at: now() };
+      : "faults", say: a.say!, faults, clears: a.clears, at: now() };
 }
 
 const hasArabic = (l: MarketingArabicLine) =>
@@ -213,7 +214,8 @@ export async function marketingArabicApproved(
     rounds.push(r.round);
     for (const v of r.round.reviews) {
       await talks.verdict(v.role, v.verdict === "pass" ? null
-        : v.faults.map((f) => `[${f.line}] ${f.fault}`).join("; "), n > 0);
+        : v.faults.map((f) => `[${f.line}] ${f.fault}`).join("; "),
+        v.say ?? "");
     }
     if (r.unreadable) { held = r.unreadable; break; }
     if (r.faults.length === 0) break;
@@ -223,21 +225,29 @@ export async function marketingArabicApproved(
     }
     let reply: string;
     try {
-      reply = await ask(d.writer, rewriteTask(lines, r.faults));
+      const task = rewriteTask(lines, r.faults);
+      reply = await ask(d.writer, task);
+      // no words of its own: refused and asked once more
+      if (parseSaid(reply) === null) {
+        reply = await ask(d.writer, `${task}\n\nYour answer had no SAY `
+          + "line. Answer again in full.");
+      }
     } catch (e) {
       if (!(e instanceof SeatDown)) throw e;
       held = e.message;
       break;
     }
-    const said = parseRewrite(reply, lines,
-      new Set(r.faults.map((f) => f.line)));
-    const next = said?.map(led);
+    const next = parseRewrite(reply, lines,
+      new Set(r.faults.map((f) => f.line)))?.map(led);
     if (!next) { held = "the writer answered in no readable form"; break; }
+    const words = parseSaid(reply);
+    if (words === null) { held = "the writer gave no words on it"; break; }
     const gone = lines.filter((l, i) => hasArabic(l) && !hasArabic(next[i]!));
     if (gone.length > 0) {
       held = `the writer left no Arabic in ${gone.map((l) => l.id).join(", ")}`;
       break;
     }
+    await talks.answered(words);
     r.round.rewrittenBy = { seat: d.writer.seat,
       model: d.writer.model };
     const asked = r.round.reviews.flatMap((v) => v.faults);
