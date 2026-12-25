@@ -46,21 +46,22 @@ const freePort = () => new Promise((ok, no) => {
   });
 });
 
-/** The text of ours: files fetched from, or tools called on, the real
- * server. */
-async function oursText(spec, base) {
+const library = () => import('../packages/library-mcp/src/index.ts');
+
+/** Ours: { text } the judge reads, files fetched from or tools called on
+ * the real server, and { version }, the fingerprint of the piece we made:
+ * what it publishes, never a live reply to a call. */
+export async function oursOf(spec, base, lib = library) {
   if (spec.http) {
-    const { marketingGet } = await import(
-      '../packages/library-mcp/src/index.ts');
+    const { marketingGet } = await lib();
     const out = [];
     for (const p of spec.http) {
       const r = await marketingGet(base + p);
       out.push(`=== GET ${p} (${r.status}) ===\n${r.text}`);
     }
-    return clip(out.join('\n\n'));
+    return { text: clip(out.join('\n\n')), version: versionOf(...out) };
   }
-  const { marketingConnect } = await import(
-    '../packages/library-mcp/src/index.ts');
+  const { marketingConnect } = await lib();
   const c = await marketingConnect(`${base}/mcp`);
   const out = [`=== initialize ===\n${JSON.stringify({
     server: c.getServerVersion(), capabilities: c.getServerCapabilities(),
@@ -69,13 +70,14 @@ async function oursText(spec, base) {
     out.push(`=== tools/list ===\n${JSON.stringify((await c.listTools())
       .tools, null, 1)}`);
   }
+  const version = versionOf(...out);
   for (const call of spec.mcp.calls ?? []) {
     const r = await c.callTool(call);
     out.push(`=== tool ${call.name} ${JSON.stringify(call.arguments)} `
       + `===\n${clip(r.content[0].text, 5000)}`);
   }
   await c.close();
-  return clip(out.join('\n\n'));
+  return { text: clip(out.join('\n\n')), version };
 }
 
 /** The judge's answer, asked again once when it is not valid JSON. */
@@ -118,12 +120,12 @@ export async function fileBeat(file, v, say) {
 
 async function judgePair(d, p, claims, base) {
   const rival = rivalText(root, p.rival, claims);
-  const ours = await oursText(p.ours, base);
+  const { text: ours, version } = await oursOf(p.ours, base);
   const [first, second] = orders(d.shuffle);
   const rounds = [await round(d, p, rival, ours, 1, first),
     await round(d, p, rival, ours, 2, second)];
   const v = { pair: p.id, rows: p.rows, date: d.now(), rounds,
-    version: versionOf(ours),
+    version,
     outcome: overall(rounds), model: rounds[0].model,
     costUsd: rounds.reduce((s, r) => s + r.costUsd, 0) };
   await fileBeat(J(verdictPath(p.id)), v,

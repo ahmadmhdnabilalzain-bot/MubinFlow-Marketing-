@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pairTalk } from './lib/pair-talk.mjs';
-import { fileBeat } from './interface-beat.mjs';
+import { fileBeat, oursOf } from './interface-beat.mjs';
 
 const ORDER = 'Set the headline in the heavier face.';
 
@@ -76,4 +76,21 @@ test('filing a new verdict keeps what was ruled on', async (t) => {
   await fileBeat(s.file, { pair: 'p', date: 'd', outcome: 'ours',
     version: 'x', rounds: [] }, s.say);
   assert.deepEqual(JSON.parse(fs.readFileSync(s.file)).ruledOn.a, 1);
+});
+
+test('a live reply alone never makes the interface a new piece', async () => {
+  const of = async (reply, tool) => {
+    const lib = async () => ({ marketingConnect: async () => ({
+      getServerVersion: () => 1, getServerCapabilities: () => 2,
+      getInstructions: () => 'use it', close: async () => {},
+      listTools: async () => ({ tools: [tool] }),
+      callTool: async () => ({ content: [{ text: reply }] }) }) });
+    return oursOf({ mcp: { list: true, calls: [{ name: 'status' }] } },
+      'http://x', lib);
+  };
+  const first = await of('at 10:00', 'browse');
+  const later = await of('at 10:05', 'browse');
+  assert.notEqual(first.text, later.text);
+  assert.equal(first.version, later.version);
+  assert.notEqual(first.version, (await of('at 10:00', 'search')).version);
 });
