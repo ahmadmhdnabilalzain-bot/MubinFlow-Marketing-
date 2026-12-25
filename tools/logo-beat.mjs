@@ -11,7 +11,7 @@ process.env.MF_USAGE_SERVICE ??= 'logo-and-identity';
 import 'tsx';
 import { meteredSay } from './lib/judge-talk.mjs';
 import { ruledStop } from './lib/judge-talk.mjs';
-import { pairTalk } from './lib/pair-talk.mjs';
+import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -97,14 +97,10 @@ async function judgeOne(env, row, logo, a) {
   const v = await env.logoPairJudge(d, { logo, row: row.slug,
     round: a.round, rival: { id: 'horizonx', url: row.url },
     ours: f.ours, theirs: f.theirs });
-  const talk = await pairTalk(fileVerdict(VERDICTS, v), v, {
+  const talk = stopIfRuled(await pairTalk(fileVerdict(VERDICTS, v), v, {
     maker: 'logo-designer',
     say: meteredSay({ job: JOB, step: 'logo-beat',
-      service: 'logo-and-identity' }) });
-  if (ruledStop(talk)) {
-    console.log('STOPPED by the manager\'s ruling: nothing more goes on');
-    process.exitCode = 1;
-  }
+      service: 'logo-and-identity' }) }));
   console.log(`${row.slug} <- ${logo} r${a.round}: ${v.outcome}; ours `
     + `${v.oursOverall} originality ${v.oursOriginality} vs `
     + `${v.rivalOriginality}; falls ${v.falls.map((x) => `${x.criterion} `

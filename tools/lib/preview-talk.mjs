@@ -45,15 +45,17 @@ export function previewTalk({ dir, job, concept, ask }) {
         again: laterAnswer(version) });
     },
     /** No more pictures will be made: the writer says so, the judge is
-     * not content, and after three rounds the manager above both rules. */
+     * not content, and after three rounds the manager above both rules.
+     * Resolves with the manager's words where it was ruled. */
     async giveUp() {
       const had = talksUnder(store.talks, root).at(-1);
       if (!had || had.state === 'confirmed') return;
       const refused = had.turns.findLast((x) => ['ask', 'again']
         .includes(x.kind)).text;
-      await settle(store.talks, { ...spec(had.id, had.question),
+      const t = await settle(store.talks, { ...spec(had.id, had.question),
         again: () => lastWords(refused),
         read: async () => ({ settled: false, words: refused }) });
+      return t.turns.findLast((x) => x.kind === 'ruling')?.text;
     },
   };
 }
