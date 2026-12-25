@@ -9,6 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './lib/ts-load.mjs';
 import { inventedForm, STYLES } from './lib/social-monitor-forms.mjs';
+import { ruled } from './lib/had-testkit.mjs';
 import { findMonitors, monitored, monitorFaults, TAKES }
   from './lib/social-monitors.mjs';
 import { directed, directionFaults, directStep }
@@ -452,7 +453,8 @@ test('nothing is locked while the maker has no confirmed direction',
       person: { x: 0.35, y: 0.3, w: 0.3, h: 0.6 }, face: 'long face',
       skin: 'olive', signature: 'a mole' }) });
     // never content, and the ruling is not yet had by either side
-    const say = async (_role, step) => (step === 'rule' ? 'Use it.'
+    const say = async (_role, step) => (step === 'rule'
+      ? ruled('Use it.')
       : step === 'have' ? null
         : '{"settled":false,"words":"The signature is unclear."}');
     const who = { id: 'char-1', dress: 'smart-modest', sheet: SHEET,

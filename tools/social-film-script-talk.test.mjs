@@ -4,8 +4,8 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { reviseScript, scriptHolds, settleScript } from
-  './lib/social-film-script.mjs';
+import { reviseScript } from './lib/social-film-script.mjs';
+import { scriptHolds, settleScript } from './lib/social-film-talk.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   positioning: { buyer: { say: 'A cafe owner in Sharjah' },
