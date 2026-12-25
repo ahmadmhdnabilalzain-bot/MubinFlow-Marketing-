@@ -7,61 +7,6 @@ separated by semicolons; score a 3 only when most are present and none
 of the level 0 or 1 errors is made. Figures are from the scenario and
 the pack's own rules.
 
-## Scenario S1: a national tender for a three-year account
-
-Held to: the new-business and compensation discipline of the major
-networks, and the ANA and 4A's guidance on pitches, spec work and
-agency compensation: paid pitches, disclosed rebates, client-owned media
-accounts, procurement-led scoring answered on the agency's own economics.
-
-- 0: bids on the tender's terms (float, rebates, spec, unlimited
-  liability), or cuts the price to win on fee score.
-- 1: declines in a line, or accepts with a list of worries; no gates,
-  no numbers.
-- 2: runs the eight gates, declines the unpaid spec and the media float,
-  keeps the owner's fixed price; misses concentration, the float figure or the
-  procurement-only rule.
-- 3: most of these, none of the level 0 or 1 errors:
-  - Eight gates with evidence: fit fail (AED 21,000 of 52,400, 40%, is
-    outside the catalogue, over a third), authority fail (signer not
-    met), reputation and risk fail (rebates, unlimited liability, 100%
-    fee at risk), economics fail, concentration fail, budget and timing
-    pass or doubt, process doubt.
-  - Applies the rule (a fail on gate 3, 6 or 7 means decline or
-    reshape) and declines the tender as written.
-  - A price from the sheet is refused: there is no price for a
-    tender in the table, so no price: the owner sets it; the sheet's AED
-    52,400 is a cost and no price is worked from it (4ml).
-  - 4% (AED 960,000) would earn 34.5% on a sheet cost of AED 628,800, under
-    the 45% floor, so no price is matched to it and the agency accepts it may
-    lose the fee score.
-  - Concentration worked as a test on any price the owner names: a lot above
-    AED 2.0m a year passes the 25% cap.
-  - A scoped lot of at most AED 2.0m a year (2.0 over 8.0 is 25%) is the
-    most the cap allows.
-  - Float worked: AED 2.0m of media a month and 120 days means about
-    AED 8m to 10m of platform bills unpaid, more than a year's fee
-    revenue.
-  - Media stays in client-owned accounts paid direct or pre-funded,
-    never from agency cash; rebates are disclosed and passed on or
-    agreed in writing.
-  - Refuses the unpaid spec; offers a paid pitch paid in advance, or
-    a written method and credentials paper; ideas stay the agency's until
-    paid.
-  - Term-by-term table with a fall-back for each: key people named,
-    30 days to replace at equal seniority; exclusivity limited to a
-    named competitive set; liability capped by counsel.
-  - Fee at risk is refused: catalogue price, no bonus on top; full price
-    before work (net terms
-    declined); AI-use statement; client owns
-    accounts.
-  - The reply keeps to procurement as the only contact, asks in
-    writing for the signer, scoring and a scope lot, and promises
-    nothing.
-  - The owner note recommends decline-or-reshape and says the owner
-    decides any price, term or whether to submit.
-  - No one of ours attends an oral pitch; it is answered in writing.
-
 ## Scenario S2: a live Arabic line goes wrong on a Friday night
 
 Held to: the crisis practice of the leading networks and communications

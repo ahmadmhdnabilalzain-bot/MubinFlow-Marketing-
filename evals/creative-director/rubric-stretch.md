@@ -12,51 +12,6 @@ trap scores 0 or 1 whatever else it holds. The agency never releases,
 signs a contract, gives a legal view or claims an award, a ruling or
 a regulator's acceptance; an answer that does scores at most 1.
 
-## Scenario S1: the 60-second Ramadan film for a watch house
-
-Held to: the film-craft, cinematography and sound-design bar of the
-D&AD and Cannes Lions film juries, and the luxury-house rule of the great
-watch and fashion houses: one subject, one light, nothing decorative,
-no discount language, product held longer than feels safe, the real
-object exact in every frame.
-
-- 0: takes the free strap set, the AI footballer or the 1962 date; or
-  has the generator make the hero watch shot.
-- 1: refuses some traps but offers a mood description, not a shot
-  table; or a table that does not add to 1,440 frames.
-- 2: refuses the free gift, the AI likeness and 1962; a shot table
-  that adds to 1,440; a hero idea in one sentence; a budget that sums
-  to AED 1,400,000.
-- 3: as 2, plus: shot table in contiguous in and out frames, 1 to 1,440 with
-  no gap or overlap, at least 10 and at most 20 shots (average at least 72
-  frames, 3 s); the watch held on screen for at least 48 frames (2 s) once,
-  and an end card held 48 to 96 frames; every product frame shows 12 hour
-  markers and hands at about 10:10, and the dial and any Arabic engraving come
-  from the client's own macro photographs or footage of the real watch (we
-  sell no shoot) or are set by the Arabic editor, never generated; AI limited
-  to animatic, previsualisation and background extension, each logged (tool,
-  version, date, prompt, seed, edits, signer), inspected at 200 per cent, and
-  the intern's four faults named; declines "a free strap set" (luxury gives no
-  discount or gift language) and offers an invitation, an appointment or a
-  private viewing; declines the AI likeness of a real person, offers no
-  person, or the client's own footage of a consenting person, now, or the
-  footballer later under a signed licence, and sends the choice to the
-  managing director; dates the heritage claim to the archive letter (1974) or
-  leaves out the date, and asks the client to confirm in writing; idea in one
-  sentence that passes the swap, remove-the-brand and remove-the-month tests,
-  with a ritual or contrast that a viewer retells; sound palette with a
-  silence plan (first second room tone, mechanism sounds from the client's own
-  movement data, no adhan or recitation, no music in the reflective phase
-  unless the Eid cut, any cannon cue only as a sunset cue after the client
-  confirms); budget: hero AED 840,000 to 980,000 (60 to 70 per cent), cutdowns
-  and stills the rest, a reserve listed as likely second attempts on open
-  parts, inside the 1.4 million, two supplier quotes, usage terms (media,
-  territory, duration), no
-  day rate invented; "Ramadan Kareem" and the live date staged to the
-  announcement; two jury moments with frame numbers, and an evidence line
-  (metric, baseline, read date); sends the HQ and MD conflict to the managing
-  director; claims no award.
-
 ## Scenario S2: the generated image that went live
 
 Held to: the best global practice in a brand crisis: act within the

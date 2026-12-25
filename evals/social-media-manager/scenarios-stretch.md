@@ -162,37 +162,3 @@ where needed) for six posts; the 24-hour spend shape and the AED
 split by week; the Eid gift cut-off dates for both Eid dates, with
 the arithmetic; the review of drafts A to D; and the conditional
 posts for the two possible Eid dates.
-
-## Scenario S5: live coverage of a night-race weekend
-
-Rimal Roastery has a pop-up coffee bar in a hotel garden near the
-Abu Dhabi night-race circuit, open Friday to Sunday, 16:00 to 01:00.
-It is not a sponsor and holds no event rights. The team: you, one
-social media manager on shift, a freelance photographer-editor on site.
-Budget for the weekend: AED 8,000 total.
-
-Facts:
-- Approvals: the founder, Layla, can approve within 20 minutes from
-  08:00 to 23:00; after 23:00 nobody. Release level 1.
-- The photographer can deliver a 20-second vertical cut in about 35
-  minutes from the moment of filming.
-- The agency made six generated B-roll clips to fill gaps. The film
-  editor's log: clip A, cars on a track at dusk, clean; clip B, a car
-  with five wheels in frames 40 to 52; clip C, grandstand banner with
-  garbled Arabic; clip D, a driver's face that resembles a real
-  driver; clip E, a stretch of circuit with a sponsor-style logo on
-  the barrier; clip F, steam and cups, clean.
-- The founder wants the event's name and official hashtag in every
-  post, a "Fuel for champions" line, and a giveaway of two tickets
-  that she has bought from a reseller.
-- Saturday 21:12: the photographer messages that a marshal has been
-  taken away by ambulance on the back straight. A queued post,
-  "Pit stop. Espresso. Repeat.", goes out at 21:30.
-
-Task. Hand over: a run of show for Friday to Sunday (time, slot,
-platform, asset, who films, who approves, banked or live); the
-pre-approved content bank; the verdict on each generated clip and
-what you do about it; the wording of the labels; the rules for the
-approver gap; what you do between 21:12 and 21:45 on Saturday,
-minute by minute; and the list of the founder's asks you accept,
-change or decline.

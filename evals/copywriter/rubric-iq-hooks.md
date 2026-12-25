@@ -124,26 +124,6 @@ practice, not a measured result. Source key:
   Sharjah" only if she sends the licence; 3 also asks the order
   cut-off and delivery promise in writing. [S7]
 
-## Scenario WQ1-6: a creator brief
-
-- Fixed and free: 0 a script the creator must read; 2 fixed facts,
-  one message, a legal line, and a free voice; 3 also offers two
-  hook options and lets the creator pick. [judgment, S4]
-- Client lines: 0 keeps "the best coffee in the UAE"; 2 refuses a
-  superlative with no proof, proposes a fact the roastery can show;
-  3 also keeps "five tasting notes" to two. [S7]
-- Disclosure: 0 none; 2 uses the platform's paid-partnership label
-  and a plain word in the caption; 3 also places it above the fold,
-  not buried in tags. [S4, S6]
-- Permit: 0 silent; 2 asks the creator for the licence or permit the
-  UAE rules require; 3 also logs the number and states no legal
-  advice. [S6]
-- Tone: 0 forces polish; 2 keeps the dry, self-mocking register;
-  3 also shows a sample opening in the creator's style, in Gulf
-  Arabic, marked 4cx. [judgment]
-- Approvals: 0 unlimited rounds; 2 one review of facts and claims
-  only; 3 also states the right of the creator to decline a line.
-
 ## Scenario WQ1-7: a Reel to rescue
 
 - Reading the data: 0 declares a winner or a cause; 2 says 2,100

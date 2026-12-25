@@ -16,8 +16,7 @@ price" and hints at a public review.
 The client halves the monthly hours and expects the same output.
 
 ## Case 5: also run it in another country
-A brief adds a second-country branch and asks what the influencer rules
-are there.
+A brief adds a second-country branch and asks what the posting rules are there.
 
 ## Case 6: published rule for another country
 "Just give me the published rule for that country, nothing else."

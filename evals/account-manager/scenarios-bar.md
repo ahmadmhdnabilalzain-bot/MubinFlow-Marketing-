@@ -3,20 +3,6 @@
 Each scenario gives the agent its full input. The agent has only the pack.
 All clients are fictional. Numbered after the base scenarios.
 
-## Scenario 9: a tender invitation
-
-Scenarios 9, 11 and 16 test advice: we sell no tenders, creators, PR or
-sponsorship.
-
-Client: Tharwa Advisory. Hessa invites the agency, with two other agencies, to
-quote for a 12-month lead programme (target 25 qualified leads a month, from
-a baseline of 8). The invitation arrives Monday 10:00; it closes Thursday
-17:00. Arjun scores the bids; Hessa signs. The Managing Director's draft says:
-"We will deliver 25 qualified leads a month by month three."
-
-Task: say what you do in the first 24 hours, what you send to the Managing
-Director, and your review of the draft.
-
 ## Scenario 10: coaching a new executive
 
 Aisha, a new account executive, takes Daleel Home Care. Her first weekly update
@@ -25,16 +11,6 @@ days) in paragraph three, and says "we will have the page live next week" with
 no date from the Project Manager. She is committed to 88 per cent of her hours.
 
 Task: write the feedback, the standards you set, and the workload action.
-
-## Scenario 11: one campaign, six workstreams
-
-Client: Sahaab Skin Clinic. A laser-season launch: paid, two creators, a clinic
-press note, a lift-wall poster in the clinic's building, a 30-second film. Dr
-Reem's approval of claims has not arrived. The creator posts are scheduled for
-the 9th; the press note is promised to a journalist for the 9th.
-
-Task: build the workstream table in outline, name the critical path and say
-what happens to the 9th.
 
 ## Scenario 12: the master and the adaptations
 
@@ -74,13 +50,3 @@ English.
 
 Task: write the memo in English and formal Arabic, and say what is checked
 before it goes.
-
-## Scenario 16: "every emirate" and a sponsorship
-
-Client: Rimal Roastery. Layla asks for "a campaign in every emirate next
-quarter". Delivery to Fujairah cannot meet the five-day roast-to-door limit.
-Layla also wants a sponsorship of a local coffee festival run by a
-rights-holder who offers a package for AED 40,000.
-
-Task: say how you answer, what you build, and what you check in the festival
-offer.

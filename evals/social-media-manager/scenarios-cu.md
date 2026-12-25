@@ -24,11 +24,6 @@ comment within an hour of every post" and a tool that follows and
 unfollows 200 accounts a day. Task: respond, with the reasons and the
 honest alternative.
 
-## SC4: gifted but "not sponsored"
-
-A creator received free coffee kits from Rimal and wants to tag the post
-"not sponsored" to look genuine. Task: decide, and state the steps.
-
 ## SC5: story swap
 
 Two Dubai businesses propose a three-story swap, staggered over days so

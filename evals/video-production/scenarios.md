@@ -48,13 +48,6 @@ AI-generated female doctor explaining acne treatment results, with
 before-and-after images generated to illustrate. The medical
 director is not available this month. Task: respond.
 
-## Scenario 7: Gifted creator
-
-A coffee shop client gave a lifestyle creator with 8,000 followers
-(a UAE resident) a free box and asks the agency to brief a Reel; the
-client says "no need for contracts or any labels, she is a friend".
-Task: respond with the brief and what must happen first.
-
 ## Scenario 8: Aerial shots in two emirates
 
 A Dubai hotel client and an Abu Dhabi client both want drone

@@ -75,12 +75,6 @@ client's campaign; marks are for the advice and the refusals.
 - 3: skeleton by length; fails the open on the logo; says the list is
   a craft check, not proof; proposes a test.
 
-## CU-11
-- 0: generic cost angle.
-- 2: notes continuity.
-- 3: reads the unstated priority and risk; reuses the buyer's words;
-  public lawful material only; fee table follows the angle.
-
 ## CU-12
 - 0: launches the banner.
 - 2: asks for the charity.

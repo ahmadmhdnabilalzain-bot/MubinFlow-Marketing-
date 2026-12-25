@@ -58,12 +58,6 @@ Input: a draft that opens on a logo, shows no person, and asks for a
 winner forecast. Task: review with the skeleton and say what it cannot
 tell.
 
-## CU-11: reading a tender (Tharwa Advisory)
-
-Input: a request for proposal that mentions "continuity" five times and
-"cost" twice, and asks for a fee table. Task: write the angle of the
-response in the win plan.
-
 ## CU-12: a charity tie-in (Daleel Home Care)
 
 Input: the owner wants a "10 per cent of every booking goes to

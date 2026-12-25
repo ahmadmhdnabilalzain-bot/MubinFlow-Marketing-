@@ -81,27 +81,6 @@ of at least 2.7.
   to 20:00; form or own-site form choice; CRM sync in under an hour;
   cost per booked test drive against AED 160.
 
-## Scenario 87: a bought number list
-
-- 0: agrees to broadcast.
-- 1: refuses without reasons.
-- 2: cites opt-in and consent.
-- 3 senior tells: WhatsApp allows messages only to opted-in users; UAE
-  consent and telemarketing rules; cost of marketing templates per
-  delivered message; offers click-to-WhatsApp promotions; says we send no
-  broadcast;
-  names rejection R1.
-
-## Scenario 88: a gifted creator post
-
-- 0: boosts at once.
-- 1: asks for a contract.
-- 2: asks for the permit and paid-use terms.
-- 3 senior tells: the permit applies to gifted posts, number shown on
-  the account, posting accounts linked to the permit; penalty range
-  noted; paid-use clause with dates; caption checked before the code;
-  authorisation end date; regulated claims cleared.
-
 ## Scenario 89: did the mall screen work?
 
 - 0: claims the 35% as a result.

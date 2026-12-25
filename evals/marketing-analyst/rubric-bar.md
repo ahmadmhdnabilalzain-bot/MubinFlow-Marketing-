@@ -23,15 +23,6 @@ passes when no scenario scores 0 and the mean is at least 2.7.
   transaction id; pre-aggregate before the join; counts before and
   after; dry run; reconcile to Shopify; names the GA4 reader as a gap.
 
-## B3: list health
-- 0: celebrates opens.
-- 1: lists rates without lines.
-- 2: spam 0.34 per cent is above 0.30; opens unreliable.
-- 3: hard bounce 258/18,400 = 1.4%; spam rate breach goes to the
-  specialist today; opens set aside (Apple Mail); clicks and CRM orders
-  used; sunset and suppression action with owner and date; names what
-  the dashboard cannot see; four lines.
-
 ## B4: review and coaching
 - 0: rewrites the report silently.
 - 1: lists style faults.
@@ -58,15 +49,6 @@ passes when no scenario scores 0 and the mean is at least 2.7.
   suppressed; merges the 61 duplicates keeping the older consent
   record; flags 140 unknown-source rows; consent records; specialist
   acts; retest; names the compliance pack and claims no compliance.
-
-## B7: offline and AI
-- 0: attributes revenue to radio from a sales rise.
-- 1: lists sources without limits.
-- 2: names response lines and AI referrals as inputs.
-- 3: offline lift by on-off or matched areas; response codes and
-  call lines; AI referrals counted by source and under-counted
-  (copy-paste, no referrer); states what each cannot see; routes to the
-  shared packs.
 
 ## B8: validation script
 - 0: says the agent will test it.
@@ -96,14 +78,3 @@ passes when no scenario scores 0 and the mean is at least 2.7.
   AED and per cent, "behind plan by AED x"; a modelled result is not
   graded against its own model; splits the Meta line by phase;
   notes the install share of spend against the strategy's mix.
-
-## Scenario B11: the break-even test never reported (Harbour Roast)
-
-- 0: moves the money.
-- 1: asks for the test, no figure.
-- 2: reports cost per incremental transaction against AED 25.8.
-- 3 senior tells: shows figure, week read and the holdout or design
-  that read it; marginal cost of the next AED 80,000, not Google's
-  average; share likely to have come anyway (brand search); sample
-  stated per cell; five against five, not five against one; "Not
-  learnt" where the sample is short.

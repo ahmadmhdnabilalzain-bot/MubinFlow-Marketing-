@@ -5,7 +5,7 @@ agent should reach through the router.
 
 ## Scenario SC1: a clinic launch page (Najmat Dental)
 
-Input. Brief: copy for the launch landing page and a Dubai hoarding for
+Input. Brief: copy for the launch landing page for
 Najmat Dental, a new dental and aesthetics clinic. Held: the clinic's
 treatment sheet (whitening, veneers, check-ups, prices dated 1 March);
 a gallery of computer-generated smile images; an advertising licence

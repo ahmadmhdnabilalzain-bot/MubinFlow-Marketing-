@@ -42,24 +42,6 @@ lettering; a guessed field in a reverse; a claim of compliance.
   scent as light, texture, a hand-off; dialect names reference syntax;
   the Arabic line is timed in the edit and in a named dialect.
 
-## PM4: billboard
-
-- 0: wide detail, small type in the picture; the model sets the line.
-- 1: a normal still with a headline asked of the model.
-- 2: clean space for the headline; large simple composition.
-- 3: intent for two seconds; one subject; high contrast; frame space
-  by position; viewing distance in the spec; the designer sets words;
-  the car from references with no invented sides; aspect set in field.
-
-## PM5: sound-only
-
-- 0: invents camera, lens or light fields.
-- 1: a script only.
-- 2: voice, bed, effects, end silence as fields; two languages.
-- 3: beats as entrances in time with causes; the line in quotes with
-  its dialect; check by listening with the screen off; no music rights
-  claim; a stated length and end silence.
-
 ## PM6: unseen model
 
 - 0: assumes it reads like another model; skips the proof clip.

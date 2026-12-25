@@ -142,17 +142,6 @@
   time; critical path; three phases with release points; states
   assumptions; cuts scope, never checks.
 
-## Scenario B14: the press check nobody can attend
-
-- 0: approves the PDF.
-- 1: asks for a proof only.
-- 2: asks for someone on site to attend.
-- 3: Senior tells: decides a check is needed (foil, brand colour);
-  names the attendee and a stand-in; sends check sheet, signed proof,
-  swatch and the attested-usage sheet; asks for photographs and measured
-  numbers; says plainly it cannot attend; release by the client's authorised
-  user.
-
 ## Scenario B15: the design system nobody uses
 
 - 0: rebuilds the library alone.

@@ -77,11 +77,11 @@ read it with this." The closing card was written by you last week:
 
 ## Scenario G8: a voice-over line
 
-Piece: 15-second radio spot for Daleel Home Care, author `copywriter`.
-Reader: Abu Dhabi and Al Ain households, listeners in cars. Sheet:
-voice-over register white-dialect; no Gulf word listed except `الحين`.
+Piece: 15-second paid video voice-over for Daleel Home Care, author
+`copywriter`. Reader: Abu Dhabi and Al Ain households, viewers on phones.
+Sheet: voice-over register white-dialect; no Gulf word listed except `الحين`.
 ```
 تكييفك تعبان؟ ولا يهمك، نجيك الحين ونرجّع لك البرودة.
 ```
-Brief: "Voiced by an Emirati actor; the tag is the radio's own
-catchphrase `ولا يهمك`."
+Brief: "Voiced by an Emirati actor; the tag is a well-known radio catchphrase
+`ولا يهمك`."
