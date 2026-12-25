@@ -5,7 +5,7 @@ import type { ModelSession, RunLimits } from "@payroll/marketing-runner";
 import { readAgentFile } from "@payroll/marketing-runner";
 import { answerScenario, type Answered } from "./answer";
 import { judgeOnce, type Judging } from "./judge";
-import { loadPack, type Scenario } from "./pack";
+import { holderOf, loadPack, type Scenario } from "./pack";
 import {
   settle, totalsOf, type ResultFile, type RunResult, type ScenarioResult,
 } from "./result";
@@ -65,7 +65,7 @@ const failedAnswer = (reason: string): Answered => ({ model: "",
 /** Runs an eval; returns the result, ready to write. */
 export async function runEval(o: EvalOptions): Promise<ResultFile> {
   const { scenarios, unrated } = loadPack(o.root, o.pack, o.set);
-  const agent = readAgentFile(o.root, o.pack);
+  const agent = readAgentFile(o.root, holderOf(o.root, o.pack));
   const pick = o.only ? scenarios.filter((s) => o.only!
     .includes(s.id)) : scenarios.slice(0, o.first ?? 2);
   const agentModel = o.model ?? agent.model;
@@ -98,7 +98,8 @@ async function one(o: EvalOptions, b: Budget, s: Scenario,
   agentModel: string, judgeModel: string):
   Promise<{ run?: RunResult; stop?: string }> {
   if (!b.open()) return { stop: b.why() };
-  const a = await answerScenario({ root: o.root, agent: o.pack,
+  const a = await answerScenario({ root: o.root,
+    agent: holderOf(o.root, o.pack),
     session: o.agentSession, model: o.model, scenario: s,
     limits: b.cap(o.agentLimits ?? AGENT), id: randomUUID() })
     .catch((e: unknown) => failedAnswer(e instanceof Error ? e.message
