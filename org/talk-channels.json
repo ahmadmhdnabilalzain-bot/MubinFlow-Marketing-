@@ -10,6 +10,10 @@
   ],
   "tools": "step record not done and order not delivered while a talk is open",
   "floor-write": "the guidelines are not written while a talk is open",
+  "plan-shown": [
+   "no ad plan or money ask reaches the client while its talk is not",
+   "confirmed"
+  ],
   "ad-shown": ["no ad is shown to the client while its talk is not confirmed"],
   "app-reply": [
    "a refused reply is never sent; order delivery and close refused while",
@@ -1021,6 +1025,21 @@
     "packages/worker-service/src/ads-talk.ts",
     "packages/worker-service/src/ads-preflight.ts",
     "packages/host-prod/src/ads-maker.ts"
+   ]
+  },
+  {
+   "id": "click-cap",
+   "road": "app",
+   "about": "client",
+   "gate": "plan-shown",
+   "built": true,
+   "opener": "performance-lead, who receives the ad plan",
+   "answerer": "ppc-specialist, who sets the click cap with its reason",
+   "confirm": "the lead: confirms the cap and its reason, in its words",
+   "probe": "packages/worker-service/tests/ads-cap-talk.test.ts",
+   "sites": [
+    "packages/worker-service/src/ads-cap-talk.ts",
+    "packages/host-prod/src/ads-bidder.ts"
    ]
   },
   {

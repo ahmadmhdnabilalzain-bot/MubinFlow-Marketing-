@@ -15,6 +15,7 @@
 // door raises a limit; no door asks for a password. Prices are held, so
 // no door shows or stores our fee. All doors are plain async functions:
 // tests and recorded runs stand in for each one.
+import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { MarketingAdsForm } from "@payroll/contract";
 import type { AdScript } from "@payroll/engine/marketing";
 import type { AdsForecast } from "./ads-forecast";
@@ -226,8 +227,24 @@ export interface AdsPorts {
   run: AdsRunPort; replies: AdsRepliesPort;
   maySpend(client: string, order: string, step: string): Promise<AdsMoney>;
   /** The ads specialist's click cap for one line of a plan. */
-  bid?(client: string, order: string, line: AdsPlatformPlan):
+  bid?(client: string, order: string, line: AdsPlatformPlan,
+    note?: string):
   Promise<AdsBid>;
+  /** The one door over held talks: raises the order's alarm, and hands
+   * the talk back opened anew once that alarm is answered. */
+  capDoor?: {
+    held(client: string, talk: MarketingTalk, figures: string,
+      at: string): Promise<boolean>;
+    released(client: string, talk: MarketingTalk): Promise<MarketingTalk>;
+  };
+  /** A seat's answer on a click cap: the lead's, the specialist's or
+   * the manager's. `yes` is absent where it said neither. */
+  capSeat?(client: string, order: string, ask: CapAsk):
+    Promise<{ yes?: boolean; words: string }>;
   /** Optional: a queue door, for units that enqueue work. */
   enqueue?(u: NewUnit): Promise<void>;
 }
+
+/** One asking about a click cap; `flag` is the word the answer takes. */
+export type CapAsk = { role: string; question: string; material: string;
+  flag: "confirmed" | "stands" };
