@@ -100,6 +100,9 @@ export function Change({ order, w }: Base) {
     </form></div></Card>;
 }
 
+/** Folders of things the service made once and no longer does. */
+const RETIRED = /^(profile|forms)\/|(^|\/)signage\//;
+
 export function Files({ v, w, zip }: Base & { v: LogoScreen;
   zip: string }) {
   return <Card data-testid="files">
@@ -107,7 +110,8 @@ export function Files({ v, w, zip }: Base & { v: LogoScreen;
     <CardHeader level={2} title={w.text("files")} />
     {v.done ? <p className="app-t-body mb-2">{w("done")}</p> : null}
     <ul className="m-0 grid list-none gap-1 p-0">{v.files.map((f) =>
-      <li key={f} className="app-t-small" lang="en" dir="ltr">{f}</li>)}</ul>
+      <li key={f} className="app-t-small" lang="en" dir="ltr">{f}
+        {RETIRED.test(f) ? <> ({w("retired")})</> : null}</li>)}</ul>
     {v.zip ? <a href={zip} data-testid="logo-zip" className={
       "app-t-label mt-2 inline-flex min-h-11 items-center underline"}>
       {w("download")}</a> : null}

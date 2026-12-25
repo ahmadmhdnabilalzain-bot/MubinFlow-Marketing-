@@ -63,9 +63,9 @@ export function sections(v: View): Section[] {
     .filter((s): s is Section => s !== null);
 }
 
-/** Every string a profile prints, for the Arabic list and the checks. */
+/** Every string the sections print, for the Arabic list and the checks. */
 export function allText(v: View): string[] {
-  const out = [v.name, label("profile", v.lang)];
+  const out = [v.name];
   if (v.tradeName) out.push(v.tradeName);
   for (const s of sections(v)) {
     out.push(s.title);

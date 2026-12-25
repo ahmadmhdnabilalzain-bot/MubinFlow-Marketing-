@@ -40,6 +40,9 @@
    ]
   },
   "app-logo": {
+   "retired": [
+    "no longer made"
+   ],
    "gets": [
     "You get"
    ],
@@ -482,6 +485,14 @@
    ]
   },
   "intake-logo-identity": {
+   "q.usages": [
+    "Where will the logo appear: cards, stamp, letterhead, ",
+    "presentation, app icon, social avatar?"
+   ],
+   "q.files": [
+    "Which file types do you need at the end (print, screen, ",
+    "stamp)?"
+   ],
    "q.legalName": [
     "What is the exact name on your trade licence, in the ",
     "languages you chose? Skip it if it is the same."
