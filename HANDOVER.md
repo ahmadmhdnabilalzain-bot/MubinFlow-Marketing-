@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T14:05Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T14:35Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -15,34 +15,35 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   7e0a3eb7. Whole GitHub check of it: run 51794659531 (tools and journeys
-   red so far; C 2fg5y8GQYiGh914xG7 has tools, J 2h9orvwKfzN3Su1HbN
-   journeys, p2 2fb6Lf7Am818gLYsdC packages). JOINS NOW: Q's 27037349 (yes),
-   p2 19f83b9f, D f62d2215, G's patch (w-talks-g 247b98b7, patch only). ON A
-   JUDGE'S YES: Q 2fvRRW9QgeY1ubgwwe (held reason names the outage; buyer
-   reads the new script), G's second patch (seven cases, judge B
-   2eLuH5fiSqFcGyTiLC), E f73255b8 (three cases open, judge J), N 05ed2959
-   and web 2cfYPrHtCimGnQSWG1 (take Q's helper), D 163c403a (ads and search
-   talks have no way out yet) and its bridge, H 2eNy3j6D6s93EfmEuV, K, J
-   efe65d42 (judge F). JUDGES: second 2dSUc8e1RYYRPeEGx3, app
-   2ejzLyJih7An4ezfrB; tools 2eyGofKkN6RMWLfFJC: its test decides the freeze.
+   ffed04b1ad (Q 365a572860 in), web ec0d5040 joining. THE MEASURE: tools
+   judge 2eyGofKkN6RMWLfFJC, `w-review-loops-tools` 32bccfa7: one test over
+   every ruled talk and the guard. ONE RULE: stands:false hands its words to
+   the maker, one rework, asker checks, else HELD. Q 2fvRRW9QgeY1ubgwwe owns
+   talk-ruling, talks, talk-seat (1a1560eb being read; received() next). I
+   2dcDznHVwUcBBfXqFQ judge-talk, talk-seats, talk-shelf. T
+   2gMXHuAxpNHLcRSbgh talk-say, site-used, interactions, media. L
+   2cfnmfnfSwqDsyZ7KA f126dd05 (edb8c475 last). G 2epCbE78tq3qrkVhCi (patch
+   only). N 2dfyTdusDqehizQ4Sg, E 2fsMdCezphqDxnGJ29, K 2e6PQSRBPrWR6T2pZc
+   (with H 2061e1c2; six points), D 2ecpFHfEvD3gRVAPpR (one door), web
+   2cfYPrHtCimGnQSWG1 (make, made, page review), C 2fg5y8GQYiGh914xG7 (16
+   reds), p2 2fb6Lf7Am818gLYsdC. JUDGES: 2dSUc8e1RYYRPeEGx3, app
+   2ejzLyJih7An4ezfrB, F 2g7pXfwnPEeM5j28bC, B 2eLuH5fiSqFcGyTiLC, J
+   2h9orvwKfzN3Su1HbN (cbb3f817 with F), P 2gFGW8LK3XUjhKjAKr.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` 7a937179; all five picks judged yes, last ones
-   joining (65e61589). NO ORDER IS WALKED (owner, 12:15Z). OPEN: Arabic
-   2ehDAU9eN2GumQaRnf (32 app lines), judge 2gWqNddtE8CPqP3A4U; CI
-   2fJsWnxv1b2qqWE2mW: main's own 15 red package tests known (run
-   51792353465).
+   `w-services-only-five` b0b4cf66 (all five picks in). NO ORDER IS WALKED.
+   OPEN: Arabic 2ehDAU9eN2GumQaRnf; seven web reds, CI
+   2fJsWnxv1b2qqWE2mW; judge 2gWqNddtE8CPqP3A4U.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm): after four is on `main`. Kept by his word: the screenshots
    of his products (docs/briefs/site-v3-client/screens) and the study of
    the 53 websites (org/sector-bar.json, skills/taste/library/sector-bars,
    the volume mf-site-study). THEN (5dn): one small test at a time, directed
    by him, run twice. Old runs and walk-throughs are never proof.
-JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` f24b0697: 23 + loops, names 0;
-clashes ruled. Then FROZEN (P counts, R reads); the eight names out of this
-file; done briefs deleted; PR 69 green; proof. TELL HIM: call costs; Arabic
-held; no reply door for comments; old faults. HE DECIDES: ad pictures; HubSpot
-and Zoho; online payment on shops; the terms' "we check our delivery".
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 2d3812f8 (run 51799195921);
+its gone-page lists lose the eight names. Then FROZEN (P counts, R reads);
+names out of this file; briefs deleted; proof. TELL HIM: call costs; Arabic
+held; comments have no reply door; old faults. HE DECIDES: ad pictures;
+HubSpot, Zoho; online payment on shops; "we check our delivery".
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
@@ -118,9 +119,8 @@ TO ASK HIM with the prices: a post after its free round; working days.
    - 2ciitCvbN4zt2nGcSD `w-page-code`, reviewed (f5ce49da27).
    - 2fugHNxiJibBiim1Rf `w-live-chat` e8bdda9a5: chat never silent or
      lost, five planted faults stopped; rests.
-3. LOOK OF THE APPS, NOT STARTED. ASKED HIM 18:20Z: all three apps or
-   Marketing only (advice: all three; the other two need his permission
-   to change their repositories). His lists: docs/standards/app-look*.md.
+3. LOOK OF THE APPS, NOT STARTED. ASKED HIM 18:20Z: all three apps
+   (advice) or Marketing only. His lists: docs/standards/app-look*.md.
 4. WEBSITE, PAUSED. Order runs free from pick to approval with stand-ins;
    55 to 60 dollars left (18 more if two pages are rewritten).
    Walk-in 2fSHW2wf5vguEizvWB 8d735b57d: 8 of 9 mends open, state.md.
