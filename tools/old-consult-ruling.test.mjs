@@ -36,7 +36,10 @@ const old = (state) => ({ id: ID, client: C, asker: 'operations-manager',
 
 /** `named`: the job the asker's task names; `lost`: it has no task. */
 async function world(state, { named, lost, seat } = {}) {
-  const store = marketingMemoryStore();
+  // the old record is played back as a journal plays it: it was accepted
+  // before the talk rule, and no Store writes a new one
+  let replay = true;
+  const store = marketingMemoryStore({ replaying: () => replay });
   const put = async (c, r) => {
     const w = await store.create(C, c, r);
     assert.ok(w.ok, `${c}: ${w.message}`);
@@ -46,6 +49,7 @@ async function world(state, { named, lost, seat } = {}) {
     openedAt: `2026-12-${17 + n * 4}T09:00:00.000Z` });
   await put('consult', marketingUpgradeStored('consult',
     seat ? { ...old(state), asker: seat } : old(state)));
+  replay = false;
   await job(J1, 1, 'o-first');
   await put('task', { id: lost ? T_ANS : T_ASK, client: C,
     agent: lost ? 'account-manager' : 'operations-manager',
