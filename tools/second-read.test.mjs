@@ -76,12 +76,20 @@ async function lastReturn(name, choose, more, seen = () => {}, talkAsk) {
 // the seat above signed: the account manager, who returned it, confirms
 const taken = () => says('{"settled":true,"words":"my points are met"}');
 
+/** The seat's closing reading, as the wired talk seat gives it: asked
+ * over the document, never an empty page. */
+const reading = async (i, text) => {
+  assert.ok(text.length > 2, 'the signer is shown the document');
+  return { verdict: 'approve', reasons: ['my points are met'] };
+};
+
 const ROAD = { road: 'another-road', words: 'Lead with the opening hours.' };
 const reads = (o) => o.approvals.filter((a) => a.kind === 'second-read');
 
 test('another road: remade once and signed by the final seat', async () => {
   const b = await lastReturn('road', ROAD,
-    ({ make, pass }) => [make(5), pass(5), taken()]);
+    ({ make, pass }) => [make(5), pass(5), taken()],
+    undefined, reading);
   assert.equal(b.code, 0, b.out);
   assert.equal(b.asked.length, 1);
   assert.equal(b.asked[0].seat, 'managing-director');
@@ -92,6 +100,7 @@ test('another road: remade once and signed by the final seat', async () => {
   // the signer's own reading of the remake ends the talk
   assert.deepEqual(b.order.talks.map((t) => [t.channel, t.state]),
     [['second-read', 'confirmed']]);
+  assert.equal(b.order.talks[0].turns.at(-1).text, 'my points are met');
 });
 
 test('a second stop files nothing and says so for the owner', async () => {
@@ -157,7 +166,7 @@ test('a maker that would repeat itself follows the road', async () => {
     followed ? 'pass' : 'return', v, followed ? ['s3-1', 's4-1'] : [])
     .run(r));
   const b = await lastReturn('follow', ROAD,
-    () => [maker(5), signer(5), taken()], (o) => { order = o; });
+    () => [maker(5), signer(5), taken()], (o) => { order = o; }, reading);
   assert.equal(b.code, 0, b.out);
   assert.equal(followed, true);
 });

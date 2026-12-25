@@ -20,11 +20,22 @@ export function makerOf(artifact) {
 export const heldTalks = (talks, artifact) => (talks ?? []).filter((t) =>
   t.state !== 'confirmed' && t.id.split(':')[1] === artifact);
 
-const said = (reasons, or) => (reasons ?? []).join('; ').trim() || or;
+const said = (reasons) => (reasons ?? []).join('; ').trim();
+
+/** No words are silence: the seat is asked three times in all, then the
+ * talk is held. Code never gives a seat a view. */
+async function spoken(ask) {
+  for (let n = 0; n < 3; n += 1) {
+    const got = await ask();
+    if (got) return got;
+  }
+  return LATER;
+}
 const log = (t) => (t.turns ?? []).map((x) => ({ seat: x.by, kind: x.kind,
   reasons: [x.text] }));
 
 const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
+  handedOver: t.handedOver,
   opener: t.asker, answerer: t.to, about: t.question, save: run.save,
   read: async () => LATER, again: async () => LATER,
   rule: (now) => run.ask({ kind: 'rule', seat: now.ruler,
@@ -44,12 +55,12 @@ export const openOf = (run, channel, seat) => heldTalks(run.talks,
 
 /** Opens a talk `seat` waits on, or nothing when there is no other
  * agent to talk to. */
-export async function raise(run, channel, seat, answerer, about) {
+export async function raise(run, channel, seat, answerer, about, more) {
   if (!answerer || answerer === seat) return undefined;
   const n = run.talks.filter((t) => t.channel === channel
     && t.id.split(':')[1] === run.artifact).length + 1;
   return step(run, { id: `${channel}:${run.artifact}:${n}`, channel,
-    asker: seat, to: answerer, question: about });
+    asker: seat, to: answerer, question: about, ...more });
 }
 
 /** The answerer's own words on what is open, when the talk waits for
@@ -70,8 +81,8 @@ export async function judged(run, t, v) {
   } });
 }
 
-const verdict = (r) => ({ settled: r.verdict === 'approve',
-  words: said(r.reasons, r.verdict) });
+const verdict = (r) => said(r.reasons)
+  && { settled: r.verdict === 'approve', words: said(r.reasons) };
 
 /** The colleague's latest words, shown beside what else was filed. */
 const heardFrom = (t, records) => (t.channel === 'approval-consult'
@@ -81,27 +92,33 @@ const heardFrom = (t, records) => (t.channel === 'approval-consult'
 /** The opener reads the work once more, with the answer before it. */
 async function readingOf(run, t) {
   if (t.id.startsWith('approval-consult:') && t.id.includes(':up:')) {
-    return run.ask({ kind: 'confirm', seat: t.asker,
-      artifact: run.artifact, question: t.question, decision: t.answer });
+    return spoken(async () => {
+      const c = await run.ask({ kind: 'confirm', seat: t.asker,
+        artifact: run.artifact, question: t.question, decision: t.answer });
+      return c?.words?.trim() && c;
+    });
   }
-  return verdict(await run.ask({ kind: 'review', seat: t.asker,
-    artifact: run.artifact, positions: heardFrom(t, run.records),
-    consults: [], closing: true }));
+  return spoken(async () => verdict(await run.ask({ kind: 'review',
+    seat: t.asker, artifact: run.artifact,
+    positions: heardFrom(t, run.records), consults: [], closing: true })));
 }
 
 /** The opener's own reading of an open talk, asked of its seat. */
 export const readOpen = async (run, t) => judged(run, t,
   await readingOf(run, t));
 
+/** A colleague's words, asked for as long as it is silent. */
+const consulted = (run, t, open) => spoken(async () => said((await run.ask(
+  { kind: 'consult', seat: t.to, asker: t.asker, artifact: run.artifact,
+    question: open, positions: run.records })).reasons));
+
 const answerTo = async (run, t, open) => (t.channel === 'approval-consult'
-  && !t.id.includes(':up:') ? said((await run.ask({ kind: 'consult',
-    seat: t.to, asker: t.asker, artifact: run.artifact, question: open,
-    positions: run.records })).reasons, 'no change of view')
+  && !t.id.includes(':up:') ? consulted(run, t, open)
   : (await run.ask({ kind: 'answer', seat: t.to, asker: t.asker,
     artifact: run.artifact, question: open })).words);
 
-/** An open talk is answered by its answerer's own call; where that gives
- * no words the talk is refused, and nothing is written for it. */
+/** An open talk is answered by its answerer's own call; a silent one
+ * holds or refuses it, and nothing is written for it. */
 export async function answerOpen(run, t) {
   if (t?.state !== 'open') return;
   await answered(run, t, await answerTo(run, t, t.turns.at(-1).text));

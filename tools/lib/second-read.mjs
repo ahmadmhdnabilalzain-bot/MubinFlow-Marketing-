@@ -144,7 +144,8 @@ const runOf = (order, artifact, ask) => {
 
 /** Opens the talk: the seat waits to see its road taken. */
 export const openRead = (order, artifact, seat, maker, line) =>
-  raise(runOf(order, artifact), 'second-read', seat, maker, line);
+  raise(runOf(order, artifact), 'second-read', seat, maker, line,
+    { handedOver: true });
 
 /** The seat's next reading of what the maker made of it: `v` where the
  * seat already gave it in its own words, else the seat is asked. True
@@ -153,7 +154,9 @@ export async function readHeard(order, artifact, seat, v, ask) {
   const run = runOf(order, artifact, ask);
   const t = openOf(run, 'second-read', seat);
   if (!t || (!v && !ask)) return false;
-  await answered(run, t, 'The version now on file is my answer.');
+  // the hand-over is the maker's move; it said nothing, so it is an event
+  await answered(run, t,
+    { event: `A new version of ${artifact} was handed in.` });
   const open = openOf(run, 'second-read', seat);
   await (v ? judged(run, open, v) : readOpen(run, open));
   return true;

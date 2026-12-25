@@ -92,3 +92,21 @@ ok 11 - 4mw: ours must beat the best floor site by the margin on aesthetics, usa
 ok 12 - 4mw: the margin lives in one file and makers are told to exceed the floor
 # pass 12
 # fail 0
+
+Second read, colleague silence, records' talks: real flow (makeDispatch,
+real product store, scripted sessions; no model, no paid call).
+ok 1 - the signer is asked, and its words are the confirmation
+ok 2 - with no seat to ask, the talk stays open for its closing
+ok 3 - a new version handed in is an event, never the maker's word
+ok 4 - a silent colleague is asked three times, then the talk is held
+ok 5 - a verdict with no reasons is silence, not the opener's words
+ok 6 - a sign-off record names the talks kept on the document
+ok 7 - another road: remade once and signed by the final seat
+ok 8 - a second stop files nothing and says so for the owner
+ok 9 - a second stop goes its rounds to a ruling both confirm
+ok 10 - only the client knows: a plain question, in both languages
+ok 11 - an answer that names no road is refused, never guessed
+ok 12 - a maker that would repeat itself follows the road
+ok 13 - the client's answer is taken once, into the amendments
+# pass 13
+# fail 0
