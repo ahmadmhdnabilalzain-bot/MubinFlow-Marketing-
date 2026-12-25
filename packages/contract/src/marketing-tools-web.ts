@@ -86,7 +86,8 @@ export const MarketingWebUse = z.strictObject({
   // bound: id
   task: z.string().min(1).max(120),
   n: z.number().int().min(1),
-  tool: z.enum(["web_read", "web_capture"]),
+  /** `public_figures`: a wired source asked for a profile (5dq). */
+  tool: z.enum(["web_read", "web_capture", "public_figures"]),
   // bound: url: the longest address the tool opens
   address: z.string().min(1).max(MARKETING_WEB_LIMITS.maxAddressChars),
   at: Timestamp,

@@ -46,6 +46,11 @@ export type {
   MarketingIntakeChatDeps, MarketingIntakeLooker, MarketingIntakeReviewer,
   MarketingIntakeReviewerInput, MarketingIntakeVerdict,
 } from "./intake-chat-types";
+export {
+  marketingBrowser, marketingBrowseCount, MARKETING_BROWSE_BOUND,
+  type MarketingBrowser, type MarketingBrowseAnswer,
+  type MarketingBrowserConfig, type MarketingPicture,
+} from "./intake-chat-browse";
 
 export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   const { load, save, keep, advance, socialOf, surveyed, open } =

@@ -188,6 +188,9 @@ export type MarketingSiteSurveyInput =
 export const MarketingPageRead = MarketingSiteReading
   .omit({ client: true, readAt: true }).extend({
     wall: z.boolean(),
+    /** The page's words, cut at 8000; absent: not taken. */
+    // bound: security: the list comes from a page outside
+    text: marketingData(8000, 0).optional(),
     // bound: security: the list comes from a page outside
     dates: z.array(marketingData(30)).max(30),
     posts: z.array(z.strictObject({ address, date: marketingData(30, 0) }))

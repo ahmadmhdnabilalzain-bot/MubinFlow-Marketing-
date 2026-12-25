@@ -1,0 +1,15 @@
+Intake chat browser: run of 25 December 2026 (LEDGER 5dq, 4kg).
+Real: marketingBrowser over createSiteLook (Chromium) and chatPictures.
+Stand-in: a made-up bakery page served from the container; no model, no
+outside site, nothing paid. /company redirects to /authwall.
+
+open /          title "Dune Bakery", language en, 15 words, text read,
+                2 links (header, footer)
+open /company   refused: behind a sign-in: not seen. Do not look for a
+                way round it; ask the client, or for a screenshot.
+open 127.0.0.1  refused: a private or local address
+look desktop    1 picture        look mobile   3 pictures
+counted         reads 2, looks 2, figures 0
+
+Not proven: a real model using the tools, a real social platform, and a
+provider's figures.

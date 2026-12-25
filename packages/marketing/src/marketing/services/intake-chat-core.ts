@@ -37,6 +37,8 @@ import { marketingTestimonialsSaid } from "./testimonial-form";
 import { marketingWordTurns } from "./chat-words";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingStudyOf } from "./intake-chat-study";
+import { marketingBrowser, type MarketingBrowser }
+  from "./intake-chat-browse";
 import {
   asError, inputOf, reviewInput, sourcesOf, stamp, termsOf, theirsOf,
 } from "./intake-chat-turn";
@@ -149,6 +151,16 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   const socialOf = async (st: State) =>
     st.service === "organic-social" && d.social
       ? (await d.social.read(st.client, st.order)) ?? {} : undefined;
+
+  /** The agent's browser for this order; the client is told when it
+   * reads. */
+  function browserOf(st: State): MarketingBrowser {
+    const b = marketingBrowser({ ports: d.ports, client: st.client,
+      order: st.order, ...(d.pictures ? { pictures: d.pictures } : {}) });
+    const told = () => d.step?.("reading-site");
+    return { open: (a) => { told(); return b.open(a); },
+      look: (a, v) => { told(); return b.look(a, v); } };
+  }
 
   /** The survey of the client's site, and what it tells us. */
   async function surveyed(st: State, site: string, at: string) {
@@ -320,9 +332,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     for (let n = 0; n < (d.tries ?? 4); n++) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
-      const input: MarketingIntakeAgentInput = inputOf(
+      const input: MarketingIntakeAgentInput = { ...inputOf(
         await marketingWithoutRemoved(d.profile, r.cur), r.notice, r.sa,
-        known);
+        known), browse: browserOf(r.cur) };
       d.step?.("studying");
       const t = await d.agent(input).catch(asError);
       if (t instanceof Error) {

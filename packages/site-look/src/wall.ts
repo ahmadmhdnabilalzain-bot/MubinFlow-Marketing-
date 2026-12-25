@@ -4,7 +4,7 @@
 import type { Page } from "playwright-core";
 import { readSignIn } from "./measure";
 
-const LOGIN = new RegExp("(^|/)(log-?in|sign-?in|signin|sso|auth|"
+const LOGIN = new RegExp("(^|/)(log-?in|sign-?in|signin|sso|auth|authwall|"
   + "accounts/login|account/login|session/new|wp-login\\.php)(/|$|\\.)", "i");
 
 /** What to tell the agent when a page is behind a sign-in. */

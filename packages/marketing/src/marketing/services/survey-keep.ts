@@ -1,6 +1,9 @@
 // Keeping the survey's records: a second survey of the same site
 // replaces what the first kept.
 import type {
+  MarketingPageRead, MarketingSiteReading,
+} from "@payroll/contract";
+import type {
   MarketingCollection, MarketingStore, MarketingStoreOps,
 } from "../ports";
 import { marketingOk, marketingRefuse } from "../ports";
@@ -29,4 +32,14 @@ export async function marketingKeepAll(store: MarketingStore,
     }
     return marketingOk({});
   });
+}
+
+/** A page read as the record that is kept of it. */
+export function marketingReadingOf(client: string, at: string,
+  address: string, r: MarketingPageRead): MarketingSiteReading {
+  return { client, address, readAt: at, status: r.status, title: r.title,
+    description: r.description, language: r.language,
+    headings: r.headings, words: r.words, links: r.links, forms: r.forms,
+    canonical: r.canonical, hreflang: r.hreflang,
+    ...(r.logos ? { logos: r.logos } : {}) };
 }
