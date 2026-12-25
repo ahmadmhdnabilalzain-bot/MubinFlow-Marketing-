@@ -10,7 +10,8 @@ import path from 'node:path';
 import { madeFile, preparedRefusal, readMade }
   from './social-genfilm-prepared.mjs';
 import { PRICE, PAIR_TAKE_USD } from './social-genfilm-price.mjs';
-import { AGAIN, drawCast, drawPlaces, drawProps, Held, LEAD_TAKES, VIEWS }
+import { drawCast, drawPlaces, drawProps, Held, LEAD_TAKES, PICTURE_TAKES,
+  VIEWS }
   from './social-genfilm-draw.mjs';
 import { countCall } from './social-genfilm-calls.mjs';
 import { directorFaults } from './social-genfilm-director.mjs';
@@ -164,5 +165,5 @@ export function partsCost({ cast = 2, sides = 2, props = 2 } = {}) {
   const usd = (n, takes) => Math.round((n * PRICE.picture
     + takes * 2 * PAIR_TAKE_USD) * 100) / 100;
   return { pictures, usd: usd(pictures, 1),
-    worstUsd: usd(pictures * (AGAIN + 1), TAKES * FRAMINGS.length) };
+    worstUsd: usd(pictures * PICTURE_TAKES, TAKES * FRAMINGS.length) };
 }

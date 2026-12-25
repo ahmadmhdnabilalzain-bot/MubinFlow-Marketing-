@@ -1,17 +1,18 @@
 // The pictures of a film's parts: cast sheets, places and props, each
-// judged before it is on file and made again at most twice with the fault
-// named. A lead is chosen by the judge from three. The client's own
+// judged before it is on file, two takes of one in all runs, the second with
+// the fault named. A lead is chosen by the judge from three. The client's own
 // product and any real person come from their photograph only.
 import { shapeOfFilm } from './social-genfilm-shape.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { sizeOf } from './social-genfilm-rules.mjs';
+import { heldError } from './held-row.mjs';
 
 /** A part that cannot be made: the film waits and says why. */
 export class Held extends Error {}
 
-export const AGAIN = 2;
+export const PICTURE_TAKES = 2;
 export const LEAD_TAKES = 3;
 const PLAIN = 'Photographed, not drawn. No text, no logos, no national '
   + 'dress and no flag.';
@@ -29,24 +30,50 @@ const ANGLES = ['three-quarter front', 'side', 'in use'];
 const onFile = (dir, f) => typeof f === 'string'
   && fs.existsSync(path.join(dir, f));
 
-/** One judged picture, or `{ why }` after the last refused try. */
-async function judgedPicture(k, { kind, prompt, entry, refs = [] }) {
-  let ask = prompt;
-  let why = '';
-  let had = null;
-  for (let n = 0; n <= AGAIN; n += 1) {
+/** Whether one more take of a picture may be bought: two in all runs
+ * (4k), and one for each release a person wrote for its talk. */
+function mayTake(k, row) {
+  if (row.n < PICTURE_TAKES) return true;
+  const over = Object.values(k.made.takes).filter((r) => r.talk === row.talk)
+    .reduce((sum, r) => sum + Math.max(0, r.n - PICTURE_TAKES), 0);
+  return over < (k.d.parts.talk?.gate(row.talk).releases ?? 0);
+}
+
+/** Why no take of it is left; a talk on file holds it as the one record. */
+function spentOn(k, what, row) {
+  const gate = k.d.parts.talk?.gate(row.talk);
+  const ruled = gate?.order && gate.order !== row.why
+    ? `; the manager ruled: ${gate.order}` : '';
+  const why = `${what} was refused: ${row.why ?? 'no take came back'}${ruled}`;
+  const held = k.d.parts.talk?.told({ key: row.talk, why });
+  if (held) throw heldError(held, gate.how);
+  throw new Held(gate?.how ? `${why}; ${gate.how}` : why);
+}
+
+/** One judged picture, else the film is held. Each take is counted in the
+ * film's own record before it is paid: no crash or rerun gives it back. */
+async function judgedPicture(k, what, name, { kind, prompt, entry,
+  refs = [] }) {
+  k.made.takes ??= {};
+  const row = k.made.takes[name] ??= { talk: `${kind} ${prompt}`, n: 0 };
+  let had = k.d.parts.talk?.gate(row.talk).order ?? null;
+  while (mayTake(k, row)) {
+    const why = had ?? row.why;
+    const ask = why
+      ? `${prompt} The last picture was refused: ${why}. Mend that.` : prompt;
+    row.n += 1;
+    k.keep();
     k.pay(k.d.parts.price, `${kind} picture`);
     const got = await k.d.parts.picture({ kind, prompt: ask, entry, refs,
       shape: shapeOfFilm(k.film) });
     const v = await k.d.parts.judge({ kind, bytes: got.bytes, entry });
-    const ruled = await k.d.parts.talk?.heard({ key: `${kind} ${prompt}`,
-      verdict: v, bytes: got.bytes, carried: had });
-    had = ruled ?? null;
-    if (v.believed) return { bytes: got.bytes };
-    why = ruled ?? v.change;
-    ask = `${prompt} The last picture was refused: ${why}. Mend that.`;
+    had = await k.d.parts.talk?.heard({ key: row.talk, verdict: v,
+      bytes: got.bytes, carried: had }) ?? null;
+    if (v.believed) return got.bytes;
+    row.why = had ?? v.change;
+    k.keep();
   }
-  return { why };
+  return spentOn(k, what, row);
 }
 
 const put = (k, name, bytes) => {
@@ -58,9 +85,7 @@ const put = (k, name, bytes) => {
  * or the film is held naming what was refused. */
 async function filed(k, name, what, ask) {
   if (onFile(k.dir, name)) return name;
-  const got = await judgedPicture(k, ask);
-  if (!got.bytes) throw new Held(`${what} was refused: ${got.why}`);
-  return put(k, name, got.bytes);
+  return put(k, name, await judgedPicture(k, what, name, ask));
 }
 
 /** The client's photograph that answers this part, set in the film's
@@ -98,24 +123,29 @@ const personWords = (k, c) => {
 async function faceFor(k, c, i, lead) {
   const prompt = `${PERSON}${FACE}. Expressions the part needs: ${c
     .expressions ?? 'neutral'}. ${personWords(k, c)}`;
-  const tries = [];
+  const good = [];
+  let last;
   for (let n = 0; n < (lead ? LEAD_TAKES : 1); n += 1) {
     // a candidate that passed is filed, so a hold does not buy it again
     const name = `${k.id}-cast-${i + 1}-try-${n + 1}.png`;
     if (onFile(k.dir, name)) {
-      tries.push({ bytes: fs.readFileSync(path.join(k.dir, name)) });
+      good.push(fs.readFileSync(path.join(k.dir, name)));
       continue;
     }
-    const got = await judgedPicture(k, { kind: 'cast', prompt, entry: c });
-    if (got.bytes) put(k, name, got.bytes);
-    tries.push(got);
+    try {
+      const bytes = await judgedPicture(k, `cast "${c.role}"`, name,
+        { kind: 'cast', prompt, entry: c });
+      put(k, name, bytes);
+      good.push(bytes);
+    } catch (e) {
+      if (!(e instanceof Held) && !e.held) throw e;
+      last = e;
+    }
   }
-  const good = tries.filter((t) => t.bytes);
-  if (!good.length) throw new Held(`cast "${c.role}" was refused: ${tries
-    .at(-1).why}`);
+  if (!good.length) throw last;
   const pick = good.length > 1 ? await k.d.parts.choose({ entry: c,
-    look: k.made.look, pictures: good.map((t) => t.bytes) }) : 0;
-  return (good[pick] ?? good[0]).bytes;
+    look: k.made.look, pictures: good }) : 0;
+  return good[pick] ?? good[0];
 }
 
 export async function drawCast(k) {
