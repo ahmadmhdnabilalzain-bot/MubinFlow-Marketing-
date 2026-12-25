@@ -8,8 +8,8 @@ import { counted } from './calls.mjs';
 import { BAKERY_AR } from '../fixtures/talk-probe-samples.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { makeDispatch, recordProblems }
-  from '../lib/visual-flow-make.mjs';
+import { makeDispatch } from '../lib/visual-flow-make.mjs';
+import { recordProblems } from '../lib/visual-flow-records.mjs';
 import { needsOf } from '../visual-flow.mjs';
 import {
   briefInput, inOrder, openOrder, read, readText, says, signs, submits,

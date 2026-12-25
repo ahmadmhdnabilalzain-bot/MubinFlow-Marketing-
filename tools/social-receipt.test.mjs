@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { file } from './lib/visual-flow-make.mjs';
+import { file } from './lib/visual-flow-filing.mjs';
 import { receiptFaults, receiptOf } from './lib/social-receipt.mjs';
 
 const line = (step, actions, opened, more = {}) => ({ outcome: 'ok', step,

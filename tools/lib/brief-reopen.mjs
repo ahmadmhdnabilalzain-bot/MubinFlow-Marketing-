@@ -29,7 +29,7 @@ export async function approvedBefore(w, version) {
 /** Takes off the order every product of the older brief. `order` is
  * changed in place; the caller writes it. */
 export async function reopenForNewBrief(w, file, order) {
-  const { supersede } = await import('./visual-flow-make.mjs');
+  const { supersede } = await import('./visual-flow-filing.mjs');
   for (const artifact of FROM_BRIEF) {
     const doc = order.records?.findLast((r) => r.artifact === artifact)
       ?.files?.[0];

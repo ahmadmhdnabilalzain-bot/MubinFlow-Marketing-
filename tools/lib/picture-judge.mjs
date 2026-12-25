@@ -31,7 +31,7 @@ import { byRuling, composedTalk, reviewTalk, talksOf }
 import { spokeOf, wasRuled } from './talk-seats.mjs';
 import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
-import { directorSignOff } from './visual-flow-make.mjs';
+import { directorSignOff } from './visual-flow-records.mjs';
 import { conceptOf } from './website-makers.mjs';
 
 // what these calls make or judge, for the guides (4zn)

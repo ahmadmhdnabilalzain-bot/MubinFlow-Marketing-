@@ -11,7 +11,7 @@ import { useSpawn } from '../lib/claude-spawn.mjs';
 import { handOvers, runHandOvers } from '../lib/hand-over.mjs';
 import { orderTalkProblems } from '../lib/talk-gate.mjs';
 import { jobDir, readUsage } from '../lib/usage.mjs';
-import { directorSignOff } from '../lib/visual-flow-make.mjs';
+import { directorSignOff } from '../lib/visual-flow-records.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hand-walk-'));
 process.env.MF_SPEND_ROOT = path.join(tmp, 'spend');

@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { runHandOvers } from '../lib/hand-over.mjs';
 import { orderTalkProblems } from '../lib/talk-gate.mjs';
-import { directorSignOff } from '../lib/visual-flow-make.mjs';
+import { directorSignOff } from '../lib/visual-flow-records.mjs';
 import { had } from '../lib/had-testkit.mjs';
 
 function order() {
