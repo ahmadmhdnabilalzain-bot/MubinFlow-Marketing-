@@ -267,12 +267,19 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       && r.cur.ready ? r.reading : ask(r, t, r.cur)), t.say, at);
   }
 
-  /** The honest line instead of the reply; kept and told. */
-  async function safely(r: Run, at: string, base: State | null) {
-    const why = r.notice ?? "";
-    const st = await marketingSafeRoad(d.watch!, r.cur,
-      why.replace(/^your reply was not sent: |\. Answer again\.$/g, ""), at);
-    return keep(st, base);
+  /** A lost client: the honest line, then the account manager's own
+   * answer, told at once. It sells nothing. */
+  async function safely(r: Run, at: string, base: State | null,
+    files: MarketingTurnFile[], known: string | undefined) {
+    const why = (r.notice ?? "")
+      .replace(/^your reply was not sent: |\. Answer again\.$/g, "");
+    const st = await marketingSafeRoad(d.watch!, r.cur, why, at);
+    const t = await d.agent({ ...inputOf(st, why, r.sa, known),
+      takenOver: true }).catch(asError);
+    const say = t instanceof Error || faults(r, t, files) !== "on"
+      ? "" : t.say;
+    return keep(say ? { ...st, turns: [...st.turns,
+      ...marketingWordTurns("agent" as const, say, at)] } : st, base);
   }
 
   /** No turn passed: the record is held, not ready, with the notice.
@@ -304,8 +311,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const tries = d.tries ?? 4;
     const why = new Set<string>();
     for (let n = 0; n < 2 * tries; n++) {
-      // the chat agent's tries spent: the account manager takes it
-      const takenOver = n >= tries;
+      // tries spent, or the watcher refused twice: the account manager
+      const takenOver = n >= tries || r.refused > 1;
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
       const input: MarketingIntakeAgentInput = { ...inputOf(
@@ -323,7 +330,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       // the step is told first: the client sees it while the watch reads
       if (passed === "on" && d.watch) d.step?.("checking-brief");
       const go = passed === "on" ? await watched(r, t, at) : passed;
-      if (go === "safe") return safely(r, at, base);
+      if (go === "safe") return safely(r, at, base, files, known);
       if (go === "stop") break;
       if (go === "on") return close(r, t, at, sw, base, secret);
       if (r.notice) why.add(r.notice);

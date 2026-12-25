@@ -101,7 +101,8 @@ async function keep(store: MarketingStore,
 }
 
 /** What the chat does with the watch's verdict on the reply `say`, the
- * talk kept first. A second refusal takes the safe road at once. */
+ * talk kept first. A second refusal goes up to the account manager; the
+ * safe road is only for a client who is lost. */
 export async function marketingWatched(store: MarketingStore,
   r: { cur: MarketingIntakeChatState; notice?: string | undefined;
     refused: number }, v: MarketingWatchVerdict | Error, say: string,
@@ -110,8 +111,9 @@ export async function marketingWatched(store: MarketingStore,
     r.notice = `the watcher failed: ${v.message}`;
     return "stop";
   }
-  const safe = v.lost || (!v.ok && ++r.refused > 1);
-  const why = await keep(store, r.cur, v, say, at, safe);
+  const safe = v.lost;
+  const up = v.lost || (!v.ok && ++r.refused > 1);
+  const why = await keep(store, r.cur, v, say, at, up);
   if (why !== null) {
     r.notice = `the talk with the watcher was not kept: ${why}`;
     return "stop";
