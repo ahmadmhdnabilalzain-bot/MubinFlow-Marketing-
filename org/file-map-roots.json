@@ -1,0 +1,57 @@
+{
+ "note": [
+  "The real starting points of the file map (LEDGER 5dr). A file is used",
+  "when one of these reaches it. Tests are never a starting point."
+ ],
+ "roots": [
+  {"part": "website", "files": [
+   "apps/web/src/app/start/page.tsx", "apps/web/src/app/site/**",
+   "apps/web/src/app/forms/**", "apps/web/src/app/client/preview/**",
+   "packages/host-prod/src/site-*.ts",
+   "packages/host-prod/src/commerce-*.ts"]},
+  {"part": "logo and identity", "files": [
+   "apps/web/src/app/client/logo/**", "packages/host-prod/src/logo-*.ts"]},
+  {"part": "social content", "files": [
+   "apps/web/src/app/start/social/**",
+   "apps/web/src/app/client/month/**",
+   "packages/host-prod/src/social-*.ts",
+   "packages/worker-service/src/social-*.ts"]},
+  {"part": "search", "files": [
+   "apps/web/src/app/start/seo/**", "packages/host-prod/src/seo-*.ts",
+   "packages/worker-service/src/seo-*.ts"]},
+  {"part": "paid ads", "files": [
+   "apps/web/src/app/start/ads/**", "apps/web/src/app/ads-preview/**",
+   "apps/web/src/app/client/ads-figures/**",
+   "packages/host-prod/src/ads-*.ts",
+   "packages/host-prod/src/google-ads-*.ts",
+   "packages/worker-service/src/ads-*.ts"]},
+  {"part": "sign-in", "files": [
+   "apps/web/src/app/sign-in/**", "apps/web/src/app/sign-up/**",
+   "apps/web/src/proxy.ts"]},
+  {"part": "payment", "files": [
+   "apps/web/src/app/checkout/**", "apps/web/src/app/invoices/**",
+   "apps/web/src/app/api/pay/**", "apps/web/src/app/sign-back/**",
+   "apps/web/src/app/sign/**"]},
+  {"part": "client page", "files": ["apps/web/src/app/client/**"]},
+  {"part": "team page", "files": [
+   "apps/web/src/app/owner/**", "apps/web/src/app/team/**",
+   "apps/web/src/app/decide/**", "apps/web/src/app/gallery/**"]},
+  {"part": "app", "files": [
+   "apps/web/src/app/**", "apps/web/src/instrumentation.ts",
+   "apps/web/next.config.ts", "apps/web/postcss.config.mjs",
+   "apps/web/public/*"]},
+  {"part": "worker and host", "files": [
+   "packages/host-prod/src/cli.ts", "packages/worker-service/src/cli.ts",
+   "packages/runner/src/cli.ts"]},
+  {"part": "agents", "files": ["agents/*/agent.md"]},
+  {"part": "GitHub checks", "files": [
+   ".github/**", "vitest.config.ts", "vitest.journeys.config.ts"]},
+  {"part": "team tools", "files": [
+   "CLAUDE.md", ".claude/**", "docs/owner-orders.md",
+   "docs/standards/**"]},
+  {"part": "repository", "files": [
+   "package.json", "pnpm-workspace.yaml", "pnpm-lock.yaml",
+   "tsconfig.base.json", ".gitignore", ".gitattributes", "README.md",
+   "HANDOVER.md", "LEDGER.md"]}
+ ]
+}
