@@ -4,7 +4,7 @@
 // handed those words. TALK_PLANT=same makes each stand-in then give what it
 // gave before: a maker that changes nothing.
 export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
-export const seen = { ruled: 0, reached: 0, files: new Set(),
+export const seen = { ruled: 0, reached: 0, fresh: 0, files: new Set(),
   at: new Set() };
 
 // a ruling's call site is many awaits down
@@ -35,22 +35,40 @@ function turned(out, files) {
   return 'text' in out ? { ...out, text: JSON.stringify(mine) } : mine;
 }
 
-/** `fn` under the plant; itself where nothing is planted. */
+/** Who was asked: a role named first, else what the call says of its
+ * seat; `loose` leaves out the step, which a mend may name anew. */
+const keys = ([q]) => {
+  if (typeof q === 'string') return { exact: q, loose: q };
+  const who = [q?.agent ?? q?.seat ?? q?.role, q?.model, q?.system
+    ?.slice(0, 300)];
+  return { exact: JSON.stringify([...who, q?.step, q?.channel]),
+    loose: JSON.stringify(who) };
+};
+
+/** `fn` under the plant; itself where nothing is planted. Under `same`
+ * each seat gives its own last work from before the ruling again, never a
+ * ruling and never another seat's words. */
 export function plant(fn) {
   if (!mode()) return fn;
-  let last;
+  const work = new Map();
   return (...a) => {
     const files = callers();
     const after = seen.ruled > 0;
     const given = args(a);
+    const { exact, loose } = keys(a);
     const out = (v) => {
       const have = typeof json(textOf(v))?.confirmed === 'boolean';
-      if (after && !have && given.includes(MARK)) seen.reached += 1;
-      if (after && !have && mode() === 'same' && last !== undefined) {
-        return last;
+      const made = turned(v, files);
+      if (made !== v || have) return made;
+      if (!after) {
+        work.set(exact, v).set(loose, v);
+        return v;
       }
-      if (!after && !have) last = v;
-      return turned(v, files);
+      if (given.includes(MARK)) seen.reached += 1;
+      if (mode() !== 'same') return v;
+      const had = work.has(exact) ? exact : loose;
+      if (!work.has(had)) seen.fresh += 1;
+      return work.has(had) ? work.get(had) : v;
     };
     const r = fn(...a);
     return typeof r?.then === 'function' ? r.then(out) : out(r);
