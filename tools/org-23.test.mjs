@@ -78,11 +78,10 @@ test("the finder of removed seats sees ids, titles and Arabic", () => {
 test("no file or path names a removed seat", () => {
   const found = [];
   for (const f of tracked()) {
-    if (namesGone(f)) found.push(f);
-    const text = textOf(f);
-    const read = SOFTWARE_FILES.some((s) => f.startsWith(s))
-      ? text.replace(SOFTWARE_WORD, "software") : text;
-    for (const n of goneLines(read)) found.push(`${f}:${n}`);
+    const soft = SOFTWARE_FILES.some((s) => f.startsWith(s));
+    const read = (s) => (soft ? s.replace(SOFTWARE_WORD, "software") : s);
+    if (namesGone(read(f))) found.push(f);
+    for (const n of goneLines(read(textOf(f)))) found.push(`${f}:${n}`);
   }
   assert.equal(found.length, 0, `${found.length} places, the first:\n${
     found.slice(0, 60).join("\n")}`);

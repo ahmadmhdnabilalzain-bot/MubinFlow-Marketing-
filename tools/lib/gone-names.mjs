@@ -25,7 +25,13 @@ export const CRAFT_TERMS = [
 /** Code of Blender and of web browsers: there the bare word is the
  * software's, so it is read past. */
 export const SOFTWARE_FILES = ["engines/blender-image/",
-  "packages/edit/", "packages/edit-remote/", "packages/site-runtime/"];
+  "packages/edit/", "packages/edit-remote/", "packages/site-runtime/",
+  "skills/blender/", "evals/blender/", "skills/external/blender-",
+  "skills/compositing/", "skills/film-editor/frameworks/cycles-",
+  "skills/motion-design/", "evals/motion-design/", "skills/web-developer/",
+  "evals/web-developer/", "skills/web-library/", "knowledge-index/",
+  // made from the packs above, their file names among them
+  "org/knowledge-pool.json", "org/pool-"];
 export const SOFTWARE_WORD = new RegExp(`${SOFT}s?`, "gi");
 
 // Fragments of the names, to skip lines that cannot hold one.
