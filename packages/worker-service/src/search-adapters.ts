@@ -129,7 +129,7 @@ export function searchJobPorts(o: { packs: string; rules: Rules;
   const read = siteAuditPort(o.audit);
   return { audit: read, geoRead: read.geoRead, approve: gateApprover(),
     seen: (x, work) => marketingJobSeen(o.store, x.client, x.id, work,
-      x.brief),
+      x.brief, x.brief),
     store: folderStore(o.packs), storeZip: folderZip(o.packs),
     ...(seeds.length > 0 ? { placementPages: () => readPages(seeds,
       new Date().toISOString().slice(0, 10)) } : {}),

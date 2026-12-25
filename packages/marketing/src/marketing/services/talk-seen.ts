@@ -8,9 +8,8 @@ type Said = { from: string; text: string; at: string };
 const CHATS = ["intake-chat", "adjust-chat", "concept-chat",
   "scene-chat"] as const;
 
-/** Every message the client wrote, in every chat, whole, oldest first. */
-export async function marketingClientWords(store: Store,
-  client: string): Promise<string> {
+/** Every message the client wrote, in every chat. */
+async function chatted(store: Store, client: string): Promise<string[]> {
   const said: Said[] = [];
   for (const kind of CHATS) {
     const got = await store.list(client, kind);
@@ -21,11 +20,24 @@ export async function marketingClientWords(store: Store,
       said.push(...x.turns.filter((t) => t.from === "client"));
     }
   }
-  if (!said.length) {
-    throw new Error(`no words of client ${client} are on record`);
+  return said.sort((a, b) => a.at.localeCompare(b.at)).map((t) => t.text);
+}
+
+/** The client's own words, whole: what they typed in a form, question
+ * beside answer, and every chat message, oldest first. */
+export async function marketingClientWords(store: Store, client: string,
+  form: object = {}): Promise<string> {
+  const filled = Object.entries(form).map(([q, a]) =>
+    `${q}: ${typeof a === "string" ? a : JSON.stringify(a)}`);
+  const said = await chatted(store, client);
+  if (!filled.length && !said.length) {
+    throw new Error(`client ${client} has no form answers and no chat `
+      + "message on record: the account manager must get the client's "
+      + "words before this is ruled");
   }
-  return said.sort((a, b) => a.at.localeCompare(b.at))
-    .map((t) => t.text).join("\n");
+  return [...filled.length
+    ? ["The form, as the client filled it:", ...filled] : [],
+  ...said.length ? ["The client's messages:", ...said] : []].join("\n");
 }
 
 /** The newest version of the job's brief the client signed, whole. `of`
@@ -49,8 +61,8 @@ export async function marketingSignedBrief(store: Store, client: string,
 /** The ruler's view of a job whose work is `work` (with its versions).
  * `held` is the confirmed brief where the order itself keeps it. */
 export async function marketingJobSeen(store: Store, client: string,
-  job: string, work: string, held?: object) {
+  job: string, work: string, held?: object, form?: object) {
   return { brief: held ? JSON.stringify(held)
     : await marketingSignedBrief(store, client, job),
-    client: await marketingClientWords(store, client), work };
+    client: await marketingClientWords(store, client, form), work };
 }

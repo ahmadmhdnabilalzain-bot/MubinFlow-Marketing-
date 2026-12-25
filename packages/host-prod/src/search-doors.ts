@@ -222,7 +222,8 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       role: "seo-specialist", system: MAKER,
       task: JSON.stringify({ ...shown(set), open }) })),
     seen: (order, work) =>
-      marketingJobSeen(o.store, order.client, order.id, work, order.brief),
+      marketingJobSeen(o.store, order.client, order.id, work, order.brief,
+        order.brief),
     rule: marketingRuling(async (set, talk, seen) => rulingOf(await o.ask(
       { role: talk.ruler!,
       system: RULING, task: JSON.stringify({ ...shown(set), seen,

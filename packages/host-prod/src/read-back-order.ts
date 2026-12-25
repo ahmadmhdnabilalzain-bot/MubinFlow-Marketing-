@@ -114,7 +114,8 @@ async function makePage(h: ProdHost, make: ReadBack, client: string,
   try {
     page = await ask(h, make, { client, order, corrections,
       facts: now.facts, talks, ...(draft ? { draft } : {}),
-      said: () => marketingClientWords(h.ports.store, client),
+      said: () => marketingClientWords(h.ports.store, client,
+        (now.facts as { answers?: object } | null)?.answers),
       keep: async (d) => { draft = d; await put(now.print); } }, now.site);
   } catch (e) {
     await held((e as Error).message, now.print);
