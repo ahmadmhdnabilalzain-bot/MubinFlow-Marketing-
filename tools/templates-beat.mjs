@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { meteredSay } from './lib/judge-talk.mjs';
-import { pairTalk } from './lib/pair-talk.mjs';
+import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
 import { readHeld } from './lib/references.mjs';
 import { beatParse, beatTask, beatVerdict, fileVerdict, readVerdicts }
   from './lib/templates-beat.mjs';
@@ -44,11 +44,12 @@ export async function fileBeat(file, v, say) {
   const rec = readVerdicts(fs.existsSync(file)
     ? fs.readFileSync(file, 'utf8') : '');
   fs.writeFileSync(file, `${JSON.stringify(fileVerdict(rec, v), null, 1)}\n`);
-  return pairTalk(file, v, { maker: 'web-developer', say,
+  return stopIfRuled(await pairTalk(file, v, {
+    maker: 'web-developer', say,
     channel: 'templates-beat', piece: `${v.template}--${v.rival.slug}`,
     words: v.outcome === 'win' ? 'it beats the rival'
       : [v.reasons?.ours, v.reasons?.verdict].flat().filter(Boolean)
-        .join(' ') });
+        .join(' ') }));
 }
 
 /** Our template as two stills, in the pair's settings. */
