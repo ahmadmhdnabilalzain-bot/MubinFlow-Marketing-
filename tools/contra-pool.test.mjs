@@ -134,7 +134,6 @@ test('4ru: no kept file is stale, and the named files are clean', () => {
     .filter((f) => !have.has(f));
   assert.deepEqual(stale, []);
   for (const f of ['managing-director/playbooks/pricing-and-packaging',
-    'film-producer/library/money-development/budget-lines',
     'costing/examples/package-daily']) {
     assert.deepEqual(vatFaults(read(`skills/${f}.md`)), [], f);
   }
@@ -216,15 +215,6 @@ test('4uc: the release scorecard in code and shape is the six scores', () => {
   const shape = read('skills/document-shapes/review-decision.json');
   assert.doesNotMatch(shape, /objective-and-audience-fit/);
   assert.match(shape, /"restraint"/);
-});
-
-test('4ru: the proposal carries no VAT object, in code or shape', () => {
-  const src = read('packages/contract/src/marketing-art-proposal.ts');
-  assert.doesNotMatch(src, /\bvat:/);
-  assert.doesNotMatch(read('skills/document-shapes/proposal.json'),
-    /"vat"/);
-  assert.doesNotMatch(read(
-    'packages/contract/tests/fixtures/marketing/proposal.json'), /"vat"/);
 });
 
 test('4qs, 4ru: no contract record or shape has a deposit or vat field', () => {

@@ -230,13 +230,12 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   truth; we write and send no email or WhatsApp campaign (4uf).
 - Proof task: write the order-ready and change-asked mails for the rimal
   order and run them through the claims gate.
-- Measured by: preflight claims tests and the email size check.
+- Measured by: preflight claims tests.
 - Pass line: zero held claims left; each subject matches its body; zero
   marketing content in a service mail.
 - Taught in: no pack file
 - State: partly built
-- Backed by: packages/engine/src/marketing/preflight-claims.ts,
-  packages/delivery-profiles/src/email-check.ts
+- Backed by: packages/engine/src/marketing/preflight-claims.ts
 - Gap: the playbook and the rimal Ramadan email example write campaigns, a
   service we do not sell; no service-mail set has been written.
 
