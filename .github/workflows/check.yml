@@ -83,6 +83,8 @@ jobs:
         include:
           - part: packs
             command: npm run test:packs
+          - part: gates
+            command: npm run test:gates
           - part: engines
             command: npm run test:files && npm run test:py
           - part: validate
