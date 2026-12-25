@@ -5,7 +5,7 @@
 // models, so the words say so, and a reader that is unsure, stops or
 // fails counts as no. The creative model is a recorded stand-in (4sm);
 // nothing here judges a picture (4tr) or reaches an ad account (4uo).
-import { signedAds, type AdsSigner } from "./ads-signature";
+import { signedAd, signedAds, type AdsSigner } from "./ads-signature";
 import { createHash } from "node:crypto";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { AdsCreative, AdsPlatform } from "./ads-ports";
@@ -22,7 +22,8 @@ export const ADVICE = "ads-preflight";
 export type PanelRead = (q: { role: string; question: string;
   material: string;
   /** What the reader looks at beside the words. */
-  files?: readonly { name: string; bytes: Uint8Array }[] }) =>
+  files?: readonly { name: string; bytes: Uint8Array;
+    note?: unknown }[] }) =>
   Promise<{ verdict: "clear" | "stop" | "unsure"
   | "failed"; why: string; costMicros: number }>;
 
@@ -160,7 +161,7 @@ function once(read: PanelRead): PanelRead {
 export function preflightMaker(e: Env, inner: CreativeMaker,
   reader: PanelRead, signer: AdsSigner,
   now: () => string = () => new Date().toISOString()): CreativeMaker {
-  return async (client, order, plan, change) => {
+  const make: CreativeMaker = async (client, order, plan, change) => {
     // the cost of each reading is counted where it was first made
     let cost = 0;
     const counted: PanelRead = async (q) => {
@@ -179,14 +180,19 @@ export function preflightMaker(e: Env, inner: CreativeMaker,
     // the signature comes after the reader and before the client is asked
     const signed = await signedAds({ records: e.records, client, order,
       plan, signer, now, write: inner }, made);
-    const advice = { ...await preflight(read, signed, plan.id, now(), talks,
+    const ready = signed.filter((c) => !c.waiting);
+    const advice = { ...await preflight(read, ready, plan.id, now(), talks,
       shown),
       costMicros: cost };
     await e.records.put(ADVICE, `${client}/${order}/${plan.id}`, advice);
     await queueClientMessage(e, { client, kind: "stage", at: advice.at,
       key: `ads-preview/${order}/${plan.id}/advice`, ...adviceWords(advice) });
-    return inAdviceOrder(signed, advice);
+    return [...inAdviceOrder(ready, advice),
+      ...signed.filter((c) => c.waiting)];
   };
+  make.sign = (client, order, plan, ad) => signedAd({ records: e.records,
+    client, order, plan, signer, now, write: inner }, ad);
+  return make;
 }
 
 /** The advice kept for a plan, for the app's preview page. */

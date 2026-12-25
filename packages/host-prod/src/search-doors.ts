@@ -30,7 +30,8 @@ import { proposeForOrder, type PageReader } from "./search-reach";
 /** One model call by a seat, through the knowledge door. */
 export type Ask = (a: { role: string; system: string; task: string;
   /** Pictures and films the seat looks at (tools/lib/claude-ask.mjs). */
-  files?: readonly { name: string; bytes: Uint8Array }[] }) =>
+  files?: readonly { name: string; bytes: Uint8Array;
+    note?: unknown }[] }) =>
   Promise<string>;
 
 type Level = "high" | "medium" | "low";

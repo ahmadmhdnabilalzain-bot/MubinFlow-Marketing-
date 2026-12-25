@@ -203,6 +203,7 @@ export type { AdWords, ClaimProof } from "./ads-words-gate";
 export { GATE } from "./ads-preflight";
 export {
   adSignKey, ADS_SIGNED, signAsWritten, type AdsSigner,
+  type AdsFilm, type AdsReport,
 } from "./ads-signature";
 export { fileMatter, clearMatter, TEAM_MATTERS, type Matter }
   from "./team-matter";

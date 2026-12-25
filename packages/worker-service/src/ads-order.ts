@@ -29,6 +29,7 @@ import {
 } from "./ads-switch";
 import type { JobEnv, JobRan } from "./jobs";
 import { acts, rewrite } from "./ads-order-acts";
+import { readyAds, signWaiting, waitsOn } from "./ads-order-films";
 import { build, renew } from "./ads-order-build";
 import { link, plan, StrangerAccount, type AdsGo }
   from "./ads-order-plan";
@@ -87,8 +88,9 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
   }
   await acts(r);
   await rewrite(r);
-  const open = Object.values(r.s.creatives).filter((c) =>
-    c.status !== "approved");
+  await signWaiting(r);
+  const ready = readyAds(r.s);
+  const open = ready.filter((c) => c.status !== "approved");
   for (const c of open.filter((x) => x.status === "shown")) {
     // silence counts only from the send of the message that says so
     const hours = chosenHours(r.cfg.silenceHours);
@@ -109,7 +111,8 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
         stamp(new Date(Date.parse(c.shownAt) + win(r) * HOUR))));
     }
   }
-  return open.every((c) => c.status === "approved") ? "next" : "wait";
+  return ready.length > 0 && open.every((c) => c.status === "approved")
+    ? "next" : "wait";
 }
 /** A changed ad is shown again: its own mail, whose key is returned.
  * The line that promises approval is said only where silence does. */
@@ -136,7 +139,7 @@ async function ask(r: AdsRun): Promise<AdsGo> {
   }
   await acts(r);
   // a change asked for since the ads were approved holds the start
-  return r.s.money && Object.values(r.s.creatives).every((c) =>
+  return r.s.money && readyAds(r.s).every((c) =>
     c.status === "approved") ? "next" : "wait";
 }
 
@@ -156,6 +159,14 @@ async function launch(r: AdsRun): Promise<AdsGo> {
   await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
   let all = true, there = false;
   for (const pp of p.platforms) {
+    if (waitsOn(r.s, pp.platform)) {
+      if (!r.s.late?.includes(pp.platform)) (r.s.late ??= [])
+        .push(pp.platform);
+      continue;
+    }
+    // catching up: what already runs is left as it is
+    if (r.s.late?.length && r.s.launched[pp.platform]
+      && !r.s.late.includes(pp.platform)) continue;
     const built = r.s.built[pp.platform]!;
     await switchBuilt(r.e, r.client, r.order, built);
     await want(r.e, r.client, r.order, built.campaignId,
@@ -166,8 +177,13 @@ async function launch(r: AdsRun): Promise<AdsGo> {
       r.s.launched[pp.platform] ??= { at: s.ran ?? r.at };
     }
     // paused in the account, or its days run: the switch has said so
-    if (s?.outside || (s && over(s))) { there = true; continue; }
-    if (s?.observed === "live") continue;
+    const caught = () => {
+      if (r.s.late) r.s.late = r.s.late.filter((x) => x !== pp.platform);
+    };
+    if (s?.outside || (s && over(s))) {
+      there = true; caught(); continue;
+    }
+    if (s?.observed === "live") { caught(); continue; }
     all = false;
     r.s.held[pp.platform] = [s?.refused?.why ?? "not started yet"];
     if (s?.refused?.mend === "ended" && !s.ran) {
@@ -184,7 +200,9 @@ async function launch(r: AdsRun): Promise<AdsGo> {
       idea: marketingToldCut(wordsKept(c.creative.text), 120),
       hook: marketingToldCut(wordsKept(c.creative.text)
         .split(/(?<=[.!?\u061F])\s/)[0]!, 120) })));
-  if (!there) await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
+  if (!there && !r.s.late?.length) {
+    await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
+  }
   r.s.step = "running";
   return "next";
 }
@@ -215,7 +233,10 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     return { job, slot: NO_FORM, state: "held" };
   }
   const s = await e.records.get<AdsState>(COLL, key) ?? fresh(rec.paidAt);
-  if (s.step === "running") return { job, slot: "running", state: "done" };
+  const running = s.step === "running";
+  if (running && !s.late?.length) {
+    return { job, slot: "running", state: "done" };
+  }
   await syncLaunched(e, client, order, s);
   const r: AdsRun = { e, p, client, order, at, s,
     cfg: { ...cfg, form: cfg.form } };
@@ -224,12 +245,15 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   let waiting: AdsStep | "" = "";
   try {
     for (const [name, fn] of STEPS) {
+      if (running && (name === "link" || name === "plan")) continue;
       s.step = name;
       if (await fn(r) === "wait") { waiting = name; break; }
       delete s.held[name]; delete s.failures[name];
       markDone(s, began, name, at, had);
     }
-  } catch (x) { return failed(r, x); }
+  } catch (x) { return failed(r, x, running); }
+  // the order runs on while a late ad catches up
+  if (running) s.step = "running";
   if (s.step !== began) s.since = at;
   await e.records.put(COLL, key, s);
   return { job, slot: waiting || s.step, state: waiting === "" ? "done"
@@ -237,7 +261,8 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
       : Object.keys(s.held).length > 0 ? "held" : "waiting-time" };
 }
 
-async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
+async function failed(r: AdsRun, x: unknown,
+  running: boolean): Promise<JobRan> {
   const { s } = r, n = (s.failures[s.step] ?? 0) + 1;
   // a stranger's account is told at the first refusal: waiting for the
   // third would leave the client without the one thing they can do
@@ -246,10 +271,12 @@ async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
   s.failures[s.step] = n;
   s.held[s.step] = [String((x as Error).message).slice(0, 200)];
   if (n === MAX_TRIES) await tell(r, `gave-up/${s.step}`, say.held());
+  const slot = s.step;
+  if (running) s.step = "running";
   await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
-  return { job: `ads-order:${r.order}`, slot: s.step,
+  return { job: `ads-order:${r.order}`, slot,
     state: n >= MAX_TRIES ? "gave-up" : "retrying",
-    why: s.held[s.step]![0]! };
+    why: s.held[slot]![0]! };
 }
 
 /** Takes each paid ads order of a client forward as far as it goes. */

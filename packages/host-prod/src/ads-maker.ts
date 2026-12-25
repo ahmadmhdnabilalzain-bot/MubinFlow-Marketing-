@@ -196,7 +196,8 @@ const aboutOf = (brief: MakerDeps["brief"]) =>
   };
 
 export const adSigner = (ask: Ask | null, brief: MakerDeps["brief"],
-  file: AdsSigner["file"]): AdsSigner => ({ about: aboutOf(brief), file,
+  file: AdsSigner["file"], report: AdsSigner["report"]): AdsSigner => ({
+  about: aboutOf(brief), file, report,
   // the signer's own why is kept: it goes to the team, never the client
   read: (seat) => ask ? panelReadOver(ask, seat, SIGNS, (why) => why)
     : async () => ({ verdict: "failed", why: "no signer is joined",

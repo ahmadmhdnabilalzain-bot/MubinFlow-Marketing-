@@ -43,7 +43,10 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
 export type AdsRetired = { platform: AdsPlatform; campaignId: string;
   plan: string; replacedBy: string; at: string };
 
-export type AdsState = { step: AdsStep; since: string;
+export type AdsState = {
+  /** Platforms whose ad waited when the others started: they catch up
+   * while the order runs. */
+  late?: AdsPlatform[]; step: AdsStep; since: string;
   /** The client's last act, for the scheduler's rules. */
   lastClientAt?: string; lastRoundAt?: string;
   linked: AdsLinked[]; asked: AdsPlatform[];

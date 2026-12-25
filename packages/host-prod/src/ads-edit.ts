@@ -10,6 +10,8 @@ import { adsFormStore } from "./ads-form";
 import { marketingAdLanguages } from "@payroll/contract";
 import { adSigner, panelReadOver } from "./ads-maker";
 import { clientAssets } from "./ads-assets";
+import { filmReports, type FilmWatch } from "./ads-film-report";
+import { filmWatchOf } from "./model-ask";
 import { readerOf } from "./model-ask";
 import { briefOfBook } from "./social-ports";
 import type { Ask } from "./search-doors";
@@ -23,7 +25,7 @@ export type AdsEdit = (seat: { client: string; name: string },
 
 export function editOver(h: ProdHost, rec: AdsRecords,
   given: Ask | null | undefined, signing?: Ask | null,
-  briefs = briefOfBook(h)): AdsEdit {
+  briefs = briefOfBook(h), film?: FilmWatch): AdsEdit {
   return async (seat, order, creative, words) => {
     const s = await rec.get<AdsState>(ADS_ORDER_STATE,
       `${seat.client}/${order}`);
@@ -63,7 +65,11 @@ export function editOver(h: ProdHost, rec: AdsRecords,
       + "just now; please try again" };
     const unsigned = await signAsWritten({ records: rec as never,
       client: seat.client, order,
-      signer: adSigner(sign, briefs, clientAssets(h).bytes),
+      signer: adSigner(sign, briefs, clientAssets(h).bytes, filmReports({
+        records: rec as never, bytes: clientAssets(h).bytes,
+        watch: film ?? filmWatchOf(process.env, { job: "INT-ads-films",
+          capEnv: "MARKETING_ADS_FILM_CAP_USD",
+          service: "paid-social" }) })),
       now: h.time.iso }, { ...c.creative,
       text: { en: words.en, ar: words.ar },
       ...(words.search ? { search: words.search } : {}) });

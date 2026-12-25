@@ -1,6 +1,7 @@
 // The creative director signs what they have seen: a still picture as the
 // image itself, a film as the watcher's report on that exact file, both
 // through the model door the judges use (tools/lib/claude-ask.mjs).
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -9,9 +10,15 @@ import {
   adActRefusal, adMark, signAsWritten, type AdsCreative,
 } from "@payroll/marketing-worker-service";
 import { adSigner } from "../src/ads-maker";
+import { ADS_FILM_REPORTS, filmReports } from "../src/ads-film-report";
+import { filmWatchOf, notesRootOf } from "../src/model-ask";
 
 const ROOT = path.resolve(__dirname, "../../..");
 type Block = { type: string; text?: string; source?: { data: string } };
+const HELD = "no yes is on record";
+const noteOf = (bytes: Uint8Array) => JSON.parse(fs.readFileSync(path.join(
+  ROOT, "org/motion-notes",
+  `${createHash("sha256").update(bytes).digest("hex")}.json`), "utf8"));
 const door = await import(pathToFileURL(path.join(ROOT,
   "tools/lib/claude-ask.mjs")).href) as { contentOf: (task: string,
   files: unknown[], root?: string) => Block[] };
@@ -26,16 +33,25 @@ const ad = (file: string, kind: "image" | "video"): AdsCreative => ({
   id: "cr-meta", platform: "meta", text: { en: "Fresh", ar: "" },
   media: { kind, file } });
 
-function world() {
+function world(lifted = true) {
   const kept = new Map<string, unknown>(), seen: Block[][] = [];
+  const watched: string[] = [];
   const records = { get: async (c: string, k: string) => kept.get(c + k),
     put: async (c: string, k: string, v: unknown) => {
-      kept.set(c + k, v); }, list: async () => [] };
+      kept.set(c + k, v); },
+    list: async (c: string) => [...kept].filter(([k]) => k.startsWith(c))
+      .map(([k, value]) => ({ key: k.slice(c.length), value })) };
+  const bytes = async (_c: string, ref: string) => FILES[ref]!;
+  const reports = filmReports({ records: records as never, bytes,
+    watch: { held: async () => lifted ? null : HELD,
+      watch: async (name, b) => { watched.push(name);
+        return noteOf(b); } } });
   const signer = adSigner(async (a) => {
-    seen.push(door.contentOf(a.task, a.files ?? [], ROOT));
+    // the door reads a film's note from the folder the host writes
+    const notes = await notesRootOf(a.files ?? []);
+    seen.push(door.contentOf(a.task, a.files ?? [], notes));
     return '{"verdict":"clear","why":"seen"}';
-  }, async () => ({ business: "Demo" }) as never,
-  async (_c, ref) => FILES[ref]!);
+  }, async () => ({ business: "Demo" }) as never, bytes, reports);
   const sign = (c: AdsCreative) => signAsWritten({ records:
     records as never, client: "c", order: "o", signer,
   now: () => "2026-12-25T10:00:00Z" }, c);
@@ -45,7 +61,7 @@ function world() {
     return adActRefusal(records as never, "c", "o", { creative: "cr-meta",
       kind: "approve-creative", shown: adMark(c, 0) });
   };
-  return { sign, approve, seen };
+  return { sign, approve, seen, watched, records };
 }
 
 describe("the signer sees the ad", () => {
@@ -69,19 +85,70 @@ describe("the signer sees the ad", () => {
     expect(await w.approve(ad("c/ad-media/b.png", "image")))
       .toBe("unsigned");
   });
-  it("is given the watcher's report on that very film", async () => {
-    const w = world();
-    expect(await w.sign(ad("c/ad-media/film.mp4", "video"))).toBeNull();
-    const text = w.seen[0]!.map((b) => b.text ?? "").join("\n");
-    expect(text).toContain("a video, given as notes and figures");
-  });
-  it("signs no film without a report, and no film link", async () => {
-    const w = world(), film = ad("c/ad-media/unwatched.mp4", "video");
-    await expect(w.sign(film)).rejects.toThrow(/no signature.*no note/);
-    expect(await w.approve(film)).toBe("unsigned");
-    const link = { ...ad("c/ad-media/a.png", "image"),
-      film: "https://youtube.com/watch?v=x" };
-    await expect(w.sign(link)).rejects.toThrow(/no signature/);
-    expect(w.seen).toEqual([]);
-  });
+  it("has the watcher's report on that very film, kept on the order",
+    async () => {
+      const w = world(), film = ad("c/ad-media/film.mp4", "video");
+      expect(await w.sign(film)).toBeNull();
+      const text = w.seen[0]!.map((b) => b.text ?? "").join("\n");
+      expect(text).toContain("a video, given as notes and figures");
+      await w.sign({ ...film, text: { en: "Again", ar: "" } });
+      expect(w.watched).toEqual(["film.mp4"]);
+      const hash = createHash("sha256").update(FILM).digest("hex");
+      expect(await w.records.get(ADS_FILM_REPORTS, `c/o/${hash}`))
+        .toBeDefined();
+    });
+  it("watches nothing while the hold stands, and signs nothing",
+    async () => {
+      const w = world(false), film = ad("c/ad-media/film.mp4", "video");
+      expect(await w.sign(film)).toBe(HELD);
+      expect(await w.approve(film)).toBe("unsigned");
+      expect([w.watched, w.seen]).toEqual([[], []]);
+    });
+  it("finds a link's report by video id, newest day; none waits",
+    async () => {
+      const w = world();
+      const link = { ...ad("c/ad-media/a.png", "image"),
+        film: "https://youtube.com/watch?v=abcdefghijk" };
+      expect(await w.sign(link)).toContain("has not been watched");
+      expect(w.seen).toEqual([]);
+      for (const day of ["2026-12-20", "2026-12-24"]) {
+        await w.records.put(ADS_FILM_REPORTS, `c/o/yt/abcdefghijk/${day}`,
+          noteOf(FILM));
+      }
+      expect(await w.sign(link)).toBeNull();
+      expect(w.seen[0]!.map((b) => b.text ?? "").join("\n"))
+        .toContain("given as notes and figures");
+    });
+  it("finds the report of a film we made by the hash beside its link",
+    async () => {
+      const w = world(), hash = createHash("sha256").update(FILM)
+        .digest("hex");
+      const made = { ...ad("c/ad-media/a.png", "image"),
+        film: "https://youtube.com/watch?v=abcdefghijk", filmHash: hash };
+      expect(await w.sign(made)).toContain("has not been watched");
+      await w.records.put(ADS_FILM_REPORTS, `c/o/${hash}`, noteOf(FILM));
+      expect(await w.sign(made)).toBeNull();
+    });
+  it("holds on the real record: no yes to watching films yet",
+    async () => {
+      const real = filmWatchOf({}, { service: "paid-social" });
+      expect(await real.held()).toContain("before the owner says yes");
+    });
+  it("does not count the watcher's own hold as a failed try",
+    async () => {
+      class FilmWatchHeld extends Error {}
+      let on = true;
+      const report = filmReports({ records: world().records as never,
+        bytes: async () => FILM, watch: { held: async () => null,
+          watch: async () => {
+            if (on) throw new FilmWatchHeld("one film first");
+            return noteOf(FILM);
+          } } });
+      const ask = () => report("c", "o2", { file: "c/ad-media/film.mp4" });
+      for (let i = 0; i < 4; i += 1) {
+        expect(await ask()).toEqual({ waits: "one film first" });
+      }
+      on = false;
+      expect(await ask()).toHaveProperty("note");
+    });
 });
