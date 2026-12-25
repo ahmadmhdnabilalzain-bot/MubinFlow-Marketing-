@@ -4,7 +4,6 @@
 // director signs. It runs on our own site too, once for each build.
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
-import { seatModelOf } from './approval-seats.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { builtPages, deadEnds } from './contact-ways.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
@@ -16,7 +15,6 @@ register();
 const c = await import('../../packages/contract/src/index.ts');
 
 const list = (v) => (Array.isArray(v) ? v : []);
-const ROOT = path.resolve(import.meta.dirname, '../..');
 const SPECIALIST = 'cro-specialist';
 const SIGNER = 'creative-director';
 
@@ -29,8 +27,7 @@ export function contactDue(order) {
 
 const metered = ({ file, jobNumber, deps }, role) => (q) => withUsage({
   job: jobNumber, step: 'contact-check', role, service: 'website',
-  root: deps.jobsRoot, spend: readOrder(file).spend }, () => deps.ask({
-  model: seatModelOf(ROOT, role), ...q }));
+  root: deps.jobsRoot, spend: readOrder(file).spend }, () => deps.ask(q));
 
 const jsonIn = (text) => JSON.parse(String(text)
   .slice(String(text).indexOf('{'), String(text).lastIndexOf('}') + 1));
