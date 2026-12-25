@@ -1,7 +1,8 @@
 // The Conversion Specialist's one job in bar-compare: every page of the
 // built site, in every language, leads a visitor to contact or buy.
-// Code finds the dead ends, the specialist reads the rest, the creative
-// director signs. It runs on our own site too, once for each build.
+// Code finds pages with nothing to click, the specialist decides the rest
+// by meaning, the creative director signs. It runs on our own site too,
+// once for each build.
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
@@ -34,13 +35,17 @@ const jsonIn = (text) => JSON.parse(String(text)
 
 function askTask(pages, again) {
   return 'You check one thing only: does every page below lead a visitor to '
-    + 'contact the business or to buy? "ways" are the links, forms and '
-    + 'buttons the page really holds. Name a fault only for a page whose '
-    + 'way is missing, hidden in its words or unclear. Owner web-developer '
+    + 'contact the business or to buy? "ways" and "other" are everything '
+    + 'to click that the page holds; "ways" are the likely ones, but judge '
+    + 'both by meaning. Name a fault only for a page whose way is missing, '
+    + 'hidden in its words or unclear. For each page with an empty "ways" '
+    + 'you must answer: a fault, or a "leads" entry naming the thing in '
+    + '"other" that leads to contact or buying. Owner web-developer '
     + 'for structure, links, buttons and forms; copywriter for the words of '
     + 'the call. Answer JSON only: {"summary":"...","findings":[{"page":'
     + '"...","problem":"...","evidence":"...","recommendation":"...",'
-    + `"owner":"web-developer|copywriter"}]}${again ? `\n\n${again}` : ''}`
+    + '"owner":"web-developer|copywriter"}],'
+    + `"leads":[{"page":"...","way":"..."}]}${again ? `\n\n${again}` : ''}`
     + `\n\n${JSON.stringify(pages)}`;
 }
 
@@ -61,6 +66,16 @@ function bodyOf(said, pages, order, stamp) {
     findings });
 }
 
+/** The pages with no likely way that the specialist left unanswered. */
+function unanswered(said, pages) {
+  const answered = new Set([...list(said.findings).map((f) => f.page),
+    ...list(said.leads).filter((l) => String(l.way ?? '').trim())
+      .map((l) => l.page)]);
+  const dead = new Set(deadEnds(pages).map((d) => d.page));
+  return pages.filter((p) => p.ways.length === 0 && !dead.has(p.page)
+    && !answered.has(p.page)).map((p) => p.page);
+}
+
 /** The audit the director signs, asked for once again if refused or if
  * the specialist gave no summary: code writes none for it. */
 async function signed(ctx, pages, stamp) {
@@ -74,6 +89,12 @@ async function signed(ctx, pages, stamp) {
     if (!String(said.summary ?? '').trim()) {
       why = 'the Conversion Specialist gave no summary';
       again = 'Your last answer had no summary. Answer with one.';
+      continue;
+    }
+    const open = unanswered(said, pages);
+    if (open.length) {
+      why = `the Conversion Specialist did not answer for: ${open.join(', ')}`;
+      again = `Your last answer left out ${open.join(', ')}. Answer each.`;
       continue;
     }
     const audit = bodyOf(said, pages, order, stamp);
