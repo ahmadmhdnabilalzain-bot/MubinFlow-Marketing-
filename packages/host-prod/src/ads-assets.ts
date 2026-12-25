@@ -37,6 +37,11 @@ export function clientAssets(h: ProdHost) {
         ...(site ? { site } : {}) };
     },
     /** The newest ad file the platform takes. */
+    /** The newest file added as the film behind the client's link. */
+    async film(client: string) {
+      return [...(await intake(client))?.files ?? []].reverse()
+        .find((f) => f.purpose === "ad-film")?.ref;
+    },
     async media(client: string, platform: string) {
       if (!ADS_MEDIA[platform]) return undefined;
       const f = (await files(client))

@@ -28,7 +28,10 @@ export type CreativeMaker = ((client: string, order: string,
   Promise<AdsCreative[]>) & {
   /** An ad that waited for its film's report, tried again. */
   sign?: (client: string, order: string, plan: AdsPlan,
-    ad: AdsCreative) => Promise<AdsCreative> };
+    ad: AdsCreative) => Promise<AdsCreative>;
+  /** The ad with what has come in since it was made (a film file). */
+  fresh?: (client: string, order: string, ad: AdsCreative) =>
+    Promise<AdsCreative> };
 
 type Env = Pick<JobEnv, "host" | "records">;
 type Rounds = { piece: string; kind: "minor" | "full"; note: string;

@@ -104,35 +104,39 @@ describe("the signer sees the ad", () => {
       expect(await w.approve(film)).toBe("unsigned");
       expect([w.watched, w.seen]).toEqual([[], []]);
     });
-  it("finds a link's report by video id, newest day; none waits",
+  it("watches the client's own file of a linked film, never the link",
     async () => {
       const w = world();
       const link = { ...ad("c/ad-media/a.png", "image"),
         film: "https://youtube.com/watch?v=abcdefghijk" };
-      expect(await w.sign(link)).toContain("has not been watched");
-      expect(w.seen).toEqual([]);
-      for (const day of ["2026-12-20", "2026-12-24"]) {
-        await w.records.put(ADS_FILM_REPORTS, `c/o/yt/abcdefghijk/${day}`,
-          noteOf(FILM));
-      }
-      expect(await w.sign(link)).toBeNull();
-      expect(w.seen[0]!.map((b) => b.text ?? "").join("\n"))
-        .toContain("given as notes and figures");
+      expect(await w.sign(link)).toContain("has not come");
+      expect([w.watched, w.seen]).toEqual([[], []]);
+      const filed = { ...link, filmFile: "c/ad-media/film.mp4" };
+      expect(await w.sign(filed)).toBeNull();
+      expect(w.watched).toEqual(["film.mp4"]);
+      expect(await w.approve(filed)).toBeNull();
+      expect(await w.approve({ ...filed, filmFile: "c/ad-media/b.mp4" }))
+        .toBe("unsigned");
     });
-  it("finds the report of a film we made by the hash beside its link",
+  it("asks one client film, and the next waits for the owner's word (5au)",
     async () => {
-      const w = world(), hash = createHash("sha256").update(FILM)
-        .digest("hex");
-      const made = { ...ad("c/ad-media/a.png", "image"),
-        film: "https://youtube.com/watch?v=abcdefghijk", filmHash: hash };
-      expect(await w.sign(made)).toContain("has not been watched");
-      await w.records.put(ADS_FILM_REPORTS, `c/o/${hash}`, noteOf(FILM));
-      expect(await w.sign(made)).toBeNull();
+      const kept = world().records, watched: string[] = [];
+      const report = filmReports({ records: kept as never,
+        bytes: async (_c, ref) => FILES[ref]!,
+        watch: { held: async (n) => n ? "one film first" : null,
+          watch: async (name) => { watched.push(name);
+            throw new Error("fell short"); } } });
+      const ask = (o: string, file: string) => report("c", o, { file });
+      await ask("o1", "c/ad-media/film.mp4");
+      expect(await ask("o2", "c/ad-media/unwatched.mp4"))
+        .toEqual({ waits: "one film first" });
+      await ask("o1", "c/ad-media/film.mp4");
+      expect(watched).toEqual(["film.mp4", "film.mp4"]);
     });
   it("holds on the real record: no yes to watching films yet",
     async () => {
       const real = filmWatchOf({}, { service: "paid-social" });
-      expect(await real.held()).toContain("before the owner says yes");
+      expect(await real.held(0)).toContain("before the owner says yes");
     });
   it("does not count the watcher's own hold as a failed try",
     async () => {

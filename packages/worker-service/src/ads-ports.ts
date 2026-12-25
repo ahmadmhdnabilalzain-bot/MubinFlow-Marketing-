@@ -110,8 +110,9 @@ export type AdsCreative = { id: string; platform: AdsPlatform;
   shape?: string;
   /** The link of the client's own film the ad plays. */
   film?: string;
-  /** The file hash of that film, when we made it. */
-  filmHash?: string;
+  /** The client's own file of that film (the reference names its
+   * bytes): what is watched and signed. */
+  filmFile?: string;
   /** Why the ad is not signed yet: it is not put to the client. */
   waiting?: string };
 export type AdsShown = { link: string; creatives: AdsCreative[] };

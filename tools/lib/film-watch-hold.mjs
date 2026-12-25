@@ -23,6 +23,12 @@ export function assertStudyWatch(cfg, root) {
 
 const audits = (root) => path.join(root, 'org', 'film-audits.json');
 
+const ONE_FIRST = 'one film\'s audit is shown to the owner before any '
+  + 'other is paid for, and no word of theirs on it is on record (5au)';
+
+const studied = (root) => JSON.parse(fs.readFileSync(audits(root),
+  'utf8')).audits;
+
 /** One film's audit is shown to the owner before any other is paid for
  * (LEDGER 5au). `film` is the hash of the studied film, written down
  * before it is paid: the same film may be asked again, another one only
@@ -30,16 +36,38 @@ const audits = (root) => path.join(root, 'org', 'film-audits.json');
  * owner on the first. */
 export function claimAudit(film, { cfg = loopConfig(), root = ROOT } = {}) {
   assertStudyWatch(cfg, root);
-  const held = JSON.parse(fs.readFileSync(audits(root), 'utf8')).audits;
+  const held = studied(root);
   if (held.includes(film)) return;
-  if (held.length && !liftRecorded(
-    { liftedBy: cfg.filmWatch?.firstShownBy }, root)) {
-    throw new FilmWatchHeld('one film\'s audit is shown to the owner before '
-      + 'any other is paid for, and no word of theirs on it is on record '
-      + '(5au)');
-  }
+  if (held.length && !shown(cfg, root)) throw new FilmWatchHeld(ONE_FIRST);
   fs.writeFileSync(audits(root), `${JSON.stringify({ audits:
     [...held, film] }, null, 1)}\n`);
+}
+
+const shown = (cfg, root) => liftRecorded(
+  { liftedBy: cfg.filmWatch?.firstShownBy }, root);
+
+/** Why a client's film may not be watched now, or null. `claimed`: the
+ * client films already asked for; 5au counts them beside the studied
+ * ones. This reads org/ and never writes it. */
+export function clientFilmHeld(claimed, cfg = loopConfig(), root = ROOT) {
+  const why = filmWatchHeld(cfg, root);
+  if (why) return why;
+  return studied(root).length + claimed && !shown(cfg, root)
+    ? ONE_FIRST : null;
+}
+
+/** A client's film claimed in `dir`, the order's own folder: its hash is
+ * never written in the repository. */
+export function claimClientFilm(film, dir, { cfg = loopConfig(),
+  root = ROOT } = {}) {
+  assertStudyWatch(cfg, root);
+  const file = path.join(dir, 'film-audits.json');
+  const had = fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8')).audits : [];
+  if (had.includes(film)) return;
+  const why = clientFilmHeld(had.length, cfg, root);
+  if (why) throw new FilmWatchHeld(why);
+  fs.writeFileSync(file, `${JSON.stringify({ audits: [...had, film] })}\n`);
 }
 
 const namesFlash = (id, root) => fs.readFileSync(

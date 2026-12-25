@@ -190,8 +190,9 @@ export function preflightMaker(e: Env, inner: CreativeMaker,
     return [...inAdviceOrder(ready, advice),
       ...signed.filter((c) => c.waiting)];
   };
-  make.sign = (client, order, plan, ad) => signedAd({ records: e.records,
-    client, order, plan, signer, now, write: inner }, ad);
+  make.sign = async (client, order, plan, ad) => signedAd({
+    records: e.records, client, order, plan, signer, now, write: inner },
+  inner.fresh ? await inner.fresh(client, order, ad) : ad);
   return make;
 }
 

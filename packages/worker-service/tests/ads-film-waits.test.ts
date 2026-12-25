@@ -20,9 +20,11 @@ type State = { step: string; plan: { id: string; totalAed: number };
 function world() {
   const r = rig(), lift = { on: false }, seen: string[] = [];
   const signer = { ...yesSigner,
-    report: async () => lift.on ? { text: "REPORT" } : { waits: HELD },
-    read: () => async (q: { material: string }) => {
-      seen.push(q.material); return clear(); } };
+    report: async () => lift.on
+      ? { note: "REPORT", bytes: new Uint8Array([1]) } : { waits: HELD },
+    read: () => async (q: { files?: readonly { note?: unknown }[] }) => {
+      seen.push(...(q.files ?? []).map((f) => String(f.note)));
+      return clear(); } };
   const make = preflightMaker(r.e, async (_c, _o, plan) =>
     plan.platforms.map((x) => ({ id: `cr-${x.platform}`,
       platform: x.platform, text: { en: "Fresh bread", ar: "" },
@@ -62,6 +64,7 @@ describe("a film ad with no report", () => {
       expect(w.seen.join()).not.toContain("REPORT");
       const mail = (await w.r.msgs()).map((m) => m.en).join();
       expect(mail).not.toContain("TikTok: ");
+      expect(mail).toContain("except your TikTok ad, which we are still");
       expect(await adActRefusal(w.r.records as never, C, ORDER, {
         kind: "approve-creative", creative: "cr-tiktok",
         shown: adMark(s.creatives["cr-tiktok"]!.creative as never, 0) }))
@@ -79,11 +82,17 @@ describe("a film ad with no report", () => {
       expect(s.step).toBe("running");
       expect(w.seen.join()).toContain("REPORT");
       expect(w.r.log).not.toContain("build:tiktok");
+      const then = async () => (await w.r.msgs()).map((m) => m.en).join();
+      expect(await then()).toContain("We have now checked your TikTok ad");
+      expect(await then()).not.toContain("Your TikTok ad has now started");
       await w.approve("cr-tiktok", 5);
       await w.r.tick(at(5)); await w.r.tick(at(6));
       s = await w.state();
       expect(w.r.log).toContain("start:tiktok");
       expect(w.r.log.filter((l) => l === "start:meta")).toHaveLength(1);
       expect(s.step).toBe("running");
+      expect(await then()).toContain("Your TikTok ad has now started");
+      expect((await w.r.msgs()).filter((m) =>
+        m.en.startsWith("Your campaigns have started"))).toHaveLength(1);
     });
 });

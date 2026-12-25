@@ -24,7 +24,7 @@ const store = () => {
 const signer = (verdicts: ("clear" | "stop")[], asked: string[] = []):
   AdsSigner => ({ about: async () => "BRIEF-AND-EXAMPLES",
   file: async () => new Uint8Array(),
-  report: async () => ({ text: "" }),
+  report: async () => ({ note: {}, bytes: new Uint8Array() }),
   read: (seat) => async (q) => {
     asked.push(`${seat}\n${q.question}\n${q.material}`);
     return { verdict: verdicts.shift() ?? "clear", why: "because",

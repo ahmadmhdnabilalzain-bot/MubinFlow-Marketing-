@@ -33,6 +33,8 @@ export type AdsStep = "link" | "plan" | "creatives" | "build" | "money"
   | "launch" | "running";
 export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved" | "rewriting";
+  /** It waited for its film's report: its mails are its own. */
+  late?: boolean;
   how?: "client-signed-in" | "silence"; rounds: number;
   /** The change asked for, until the new words are made. */
   note?: string;

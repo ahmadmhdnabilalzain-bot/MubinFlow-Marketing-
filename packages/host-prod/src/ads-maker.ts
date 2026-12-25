@@ -39,6 +39,8 @@ export type MakerDeps = { ask: Ask | null;
   /** The client's own picture or film for a platform, if one is kept. */
   media?(client: string, platform: string):
   Promise<AdsCreative["media"]>;
+  /** The client's own film file for their film link, newest first. */
+  film?(client: string): Promise<string | undefined>;
   brief(client: string, order: string): Promise<Brief>;
   form(order: string): Promise<MarketingAdsForm | undefined> };
 
@@ -110,7 +112,19 @@ export function creativesFrom(text: string, plan: AdsPlan,
 
 /** Makes the ads of a plan from the brief and the form. */
 export function adsMaker(d: MakerDeps): CreativeMaker {
-  return async (client, order, plan, change) => {
+  /** The one road of a film into an ad: the client's link from the form,
+   * and their own file of it once they say it is the same film. */
+  const withFilm = async (client: string, c: AdsCreative,
+    form: MarketingAdsForm | undefined): Promise<AdsCreative> => {
+    const { film: _, filmFile: __, ...bare } = c;
+    const link = c.platform === "youtube"
+      ? form?.accounts?.["youtube-film"] : undefined;
+    if (!link) return bare;
+    const file = form?.accounts?.["youtube-film-same"] === "yes"
+      ? await d.film?.(client) : undefined;
+    return { ...bare, film: link, ...(file ? { filmFile: file } : {}) };
+  };
+  const make: CreativeMaker = async (client, order, plan, change) => {
     if (!d.ask) throw new Error("no creative maker is joined: no ads are "
       + "made, and none are sent canned");
     const form = await d.form(order);
@@ -138,12 +152,12 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
     return Promise.all(made.creatives.map(async (c) => {
       const media = await d.media?.(client, c.platform);
       // the client approves the film by its link, with the words
-      const film = c.platform === "youtube"
-        ? form.accounts?.["youtube-film"] : undefined;
-      return { ...c, ...(media ? { media } : {}),
-        ...(film ? { film } : {}) };
+      return withFilm(client, { ...c, ...(media ? { media } : {}) }, form);
     }));
   };
+  make.fresh = async (client, order, ad) =>
+    withFilm(client, ad, await d.form(order));
+  return make;
 }
 
 const READER = "You are a blind reader. You are told only the question "

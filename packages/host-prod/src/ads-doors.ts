@@ -262,6 +262,7 @@ Promise<CreativeMaker> {
   const assets = clientAssets(h);
   const brief = briefOfBook(h);
   return preflightedMaker(e, adsMaker({ ask, brief, media: assets.media,
+    film: assets.film,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
   adSigner(sign, brief, assets.bytes, filmReports({ records: e.records,
     bytes: assets.bytes, watch: s.film ?? filmWatchOf(process.env, {

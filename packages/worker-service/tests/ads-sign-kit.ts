@@ -8,7 +8,7 @@ import type { CreativeMaker } from "../src/ads-preview";
 
 export const yesSigner: AdsSigner = { about: async () => "the brief",
   file: async () => new Uint8Array([1]),
-  report: async () => ({ text: "the watcher's report" }),
+  report: async () => ({ note: {}, bytes: new Uint8Array([2]) }),
   read: () => async () => ({ verdict: "clear" as const, why: "signed",
     costMicros: 0 }) };
 

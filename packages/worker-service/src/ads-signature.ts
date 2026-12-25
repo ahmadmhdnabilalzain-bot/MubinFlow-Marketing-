@@ -15,12 +15,12 @@ export const ADS_SIGNED = "ads-signed";
 export const ADS_SIGN_TALKS = "ads-sign-talk";
 const SIGNER = "creative-director", WRITER = "copywriter";
 
-/** A film an ad plays: a file of the client's, or a link; a film we
- * made also has its file's hash beside the link. */
-export type AdsFilm = { file: string } | { link: string; hash?: string };
-/** The watcher's report on a film, or why there is none yet. `note` and
- * `bytes` go to the model door; `text` is a report with no file here. */
-export type AdsReport = { waits: string } | { text: string }
+/** A film an ad plays, as the client's own file of it: a film behind a
+ * link is never watched through the link. */
+export type AdsFilm = { file: string };
+/** The watcher's report on a film, sent to the model door with the
+ * film's bytes; or why there is none yet. */
+export type AdsReport = { waits: string }
   | { note: unknown; bytes: Uint8Array };
 
 export type AdsSigner = {
@@ -43,7 +43,7 @@ export const adSignKey = (client: string, order: string,
   c: AdsCreative) => `${client}/${order}/${c.id}/${createHash("sha256")
   .update(JSON.stringify([c.text.en, c.text.ar, c.search ?? null,
     c.picture ?? null, c.media ?? null, c.film ?? null, c.script ?? null,
-    c.filmHash ?? null]))
+    c.filmFile ?? null]))
   .digest("hex").slice(0, 24)}`;
 
 const QUESTION = "You sign this ad before the client sees it. Read all of "
@@ -51,44 +51,43 @@ const QUESTION = "You sign this ad before the client sees it. Read all of "
   + "copied, ours above it. Say clear to sign; stop or unsure when not, "
   + "and in one sentence what to change.";
 
-const material = (c: AdsCreative, about: string, reports: string[]) => [
-  about, "Ad:",
+const material = (c: AdsCreative, about: string) => [about, "Ad:",
   c.platform, c.text.en, c.text.ar,
   ...Object.entries(c.search ?? {}).map(([k, v]) => `${k}: ${v.join(" | ")}`),
   c.media ? `The client's own ${c.media.kind}, shown with this` : "",
-  c.script ? `Script: ${JSON.stringify(c.script)}` : "", ...reports]
+  c.script ? `Script: ${JSON.stringify(c.script)}` : ""]
   .filter(Boolean).join("\n");
 
 export type AdsSignRun = { records: JobEnv["records"]; client: string;
   order: string; signer: AdsSigner; now: () => string };
 
-const filmsOf = (c: AdsCreative): AdsFilm[] => [
-  ...(c.film ? [{ link: c.film,
-    ...(c.filmHash ? { hash: c.filmHash } : {}) }] : []),
-  ...(c.media?.kind === "video" ? [{ file: c.media.file }] : [])];
+const NO_FILE = "the film file behind your link has not come, or is not "
+  + "confirmed as the same film: the ad is not placed until it is";
 
-type Seen = { files: { name: string; bytes: Uint8Array; note?: unknown }[];
-  reports: string[] };
+const filmsOf = (c: AdsCreative): AdsFilm[] => {
+  if (c.film && !c.filmFile) throw new AdsWaits(NO_FILE);
+  return [...(c.filmFile ? [{ file: c.filmFile }] : []),
+    ...(c.media?.kind === "video" ? [{ file: c.media.file }] : [])];
+};
+
+type Seen = { files: { name: string; bytes: Uint8Array; note?: unknown }[] };
 const nameOf = (ref: string) => ref.split("/").at(-1)!;
 
 /** What the signer looks at: the door sends a still as the picture
- * itself and a film file as the watcher's report on those bytes; a film
- * behind a link comes as its report's words. No report: the ad waits.
- * A reference names its bytes, so a swapped file is a new signature. */
+ * itself and a film file as the watcher's report on those bytes. No
+ * report: the ad waits. A reference names its bytes, so a swapped file
+ * is a new signature. */
 async function seenOf(o: AdsSignRun, c: AdsCreative): Promise<Seen> {
   if (c.picture?.kind === "video") {
     throw new AdsWaits("the ad's film is only described: there is no film "
       + "to watch");
   }
-  const seen: Seen = { files: [], reports: [] };
+  const seen: Seen = { files: [] };
   for (const film of filmsOf(c)) {
     const r = await o.signer.report(o.client, o.order, film);
     if ("waits" in r) throw new AdsWaits(r.waits);
-    if ("text" in r) seen.reports.push(r.text);
-    else if ("file" in film) {
-      seen.files.push({ name: nameOf(film.file), bytes: r.bytes,
-        note: r.note });
-    }
+    seen.files.push({ name: nameOf(film.file), bytes: r.bytes,
+      note: r.note });
   }
   const stills = new Set([c.media?.kind === "image" ? c.media.file : "",
     c.picture?.kind === "still" ? c.picture.file : ""].filter(Boolean));
@@ -142,7 +141,7 @@ export async function signAsWritten(o: AdsSignRun, c: AdsCreative):
   try {
     const seen = await seenOf(o, c);
     const r = await reading(o, SIGNER, QUESTION, material(c,
-      await o.signer.about(o.client, o.order), seen.reports), seen.files);
+      await o.signer.about(o.client, o.order)), seen.files);
     if (!r.yes) return r.words;
     await file(o, c, SIGNER, r.words);
     return null;
@@ -166,8 +165,8 @@ async function signOne(o: AdsSignRun & { plan: AdsPlan;
   let ad = made, mended: string | undefined;
   for (;;) {
     const seen = await seenOf(o, ad);
-    const r = await reading(o, SIGNER, QUESTION,
-      material(ad, about, seen.reports), seen.files);
+    const r = await reading(o, SIGNER, QUESTION, material(ad, about),
+      seen.files);
     const t = await marketingTalkJudged(shelf, { id, client: o.client,
       channel: "return", opener: SIGNER, answerer: WRITER, at: o.now(),
       open: r.yes ? null : r.words, words: r.words, mended },

@@ -26,6 +26,7 @@ export async function signWaiting(r: AdsRun) {
       delete r.s.held[id];
       Object.assign(c, { status: "shown", shownAt: r.at });
       delete c.told;
+      c.late = true;
     } catch (e) {
       r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
       r.s.held[id] = [String((e as Error).message).slice(0, 200)];

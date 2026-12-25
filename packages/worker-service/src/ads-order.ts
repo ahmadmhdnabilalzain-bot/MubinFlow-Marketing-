@@ -23,7 +23,7 @@ import { adsShownKey } from "./ads-preview";
 import * as say from "./ads-order-texts";
 import { chosenHours } from "./answer-window";
 import { clientTold } from "./client-told";
-import type { AdsPorts } from "./ads-ports";
+import type { AdsPlatform, AdsPorts } from "./ads-ports";
 import {
   countsLive, over, settle, switchBuilt, syncLaunched, want,
 } from "./ads-switch";
@@ -119,7 +119,10 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
 async function sayChanged(r: AdsRun, c: CreativeState,
   hours: number | null): Promise<string> {
   const key = `preview/${Date.parse(c.shownAt)}`;
-  const words = changedReady(r.cfg.regulated ? null : hours);
+  const said = r.cfg.regulated ? null : hours;
+  // an ad that waited was never shown: it has not "changed"
+  const words = c.late && c.rounds === 0
+    ? say.lateReady(c.creative.platform, said) : changedReady(said);
   await queueClientMessage(r.e, { client: r.client, kind: "stage",
     key: `ads/${r.order}/${key}`, at: r.at, ...words, link: r.s.link! });
   return `ads/${r.order}/${key}`;
@@ -158,6 +161,7 @@ async function launch(r: AdsRun): Promise<AdsGo> {
   // what the start rests on is stored before anything that can spend
   await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
   let all = true, there = false;
+  const behind = [...r.s.late ?? []];
   for (const pp of p.platforms) {
     if (waitsOn(r.s, pp.platform)) {
       if (!r.s.late?.includes(pp.platform)) (r.s.late ??= [])
@@ -200,11 +204,22 @@ async function launch(r: AdsRun): Promise<AdsGo> {
       idea: marketingToldCut(wordsKept(c.creative.text), 120),
       hook: marketingToldCut(wordsKept(c.creative.text)
         .split(/(?<=[.!?\u061F])\s/)[0]!, 120) })));
-  if (!there && !r.s.late?.length) {
-    await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
-  }
+  if (!there) await sayStarted(r, p, behind);
   r.s.step = "running";
   return "next";
+}
+
+/** What the client hears at the start: the ads that started, naming
+ * one still being checked; that one's own start has its own mail. */
+async function sayStarted(r: AdsRun, p: NonNullable<AdsState["plan"]>,
+  behind: readonly AdsPlatform[]) {
+  const late = r.s.late ?? [];
+  for (const x of behind.filter((b) => !late.includes(b))) {
+    await tell(r, `launched-late/${p.id}/${x}`,
+      say.launchedLate(x, p.totalAed));
+  }
+  await tell(r, `launched/${p.id}`, late.length
+    ? say.launchedRest(p.totalAed, late) : say.launched(p.totalAed));
 }
 
 /** The ad's words as memory keeps them: the English, else the Arabic

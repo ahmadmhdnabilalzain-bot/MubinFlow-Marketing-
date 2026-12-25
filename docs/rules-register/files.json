@@ -26283,6 +26283,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/ads-film-report.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// never in the repository's org/motion-notes. Nothing is ",
+    "watched while ⏎ /** The client films asked for so far: ",
+    "kept on their orders, never in"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-signer-sees.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/ads-form.ts",
    "rules": 1,
    "kinds": "all",
@@ -26777,6 +26791,19 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/sessions.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/model-ask.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a client's film: claimed on its order, never in org/"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-door.test.ts",
+    "packages/host-prod/tests/ads-signer-sees.test.ts"
    ]
   },
   {
@@ -42261,6 +42288,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/ads-film-waits.test.ts",
     "packages/worker-service/tests/ads-signature.test.ts"
    ]
   },
@@ -42480,7 +42508,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-order.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// approve wording (after a reminder), never money. Each ",
@@ -42519,8 +42547,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-preflight.test.ts",
-    "packages/worker-service/tests/ads-store-english.test.ts"
+    "packages/worker-service/tests/ads-film-waits.test.ts",
+    "packages/worker-service/tests/ads-preflight.test.ts"
    ]
   },
   {
@@ -42634,6 +42662,19 @@
    "evidence": [
     "packages/worker-service/tests/ads-decisions-kit.ts",
     "packages/worker-service/tests/ads-mend.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-signature.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* link is never watched through the link. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-sign-kit.ts",
+    "packages/worker-service/tests/ads-signature.test.ts"
    ]
   },
   {

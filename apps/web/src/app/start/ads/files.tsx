@@ -7,17 +7,19 @@ import { browserSeams, sendFilm } from "../../../lib/film-upload";
 import { fill } from "../../../lib/fill";
 
 export type FileWords = { filesTop: string; filesAdd: string;
-  filesSending: string; filesDone: string; logoAdd: string };
+  filesSending: string; filesDone: string; logoAdd: string;
+  filmAdd: string };
 
 const ACCEPT = "image/jpeg,image/png,video/mp4,video/quicktime";
 
 export function AdFiles({ base, w, logo }: { base: string; w: FileWords;
-  /** Also asks for the logo, which only YouTube uses. */
+  /** Also asks for the logo and the film file, which only YouTube
+   * uses. */
   logo: boolean }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [lines, setLines] = useState<{ ok: boolean; text: string }[]>([]);
   async function pick(input: HTMLInputElement,
-    use: "ad-media" | "ad-logo") {
+    use: "ad-media" | "ad-logo" | "ad-film") {
     const file = input.files?.[0];
     if (!file) return;
     const platforms = [...(input.form?.querySelectorAll<HTMLInputElement>(
@@ -42,6 +44,11 @@ export function AdFiles({ base, w, logo }: { base: string; w: FileWords;
       <input type="file" accept="image/jpeg,image/png"
         disabled={busy !== null} className="w-full min-w-0 max-w-full py-2"
         onChange={(e) => void pick(e.currentTarget, "ad-logo")} />
+    </label> : null}
+    {logo ? <label className="grid gap-1 app-t-small">{w.filmAdd}
+      <input type="file" accept="video/mp4,video/quicktime"
+        disabled={busy !== null} className="w-full min-w-0 max-w-full py-2"
+        onChange={(e) => void pick(e.currentTarget, "ad-film")} />
     </label> : null}
     {busy ? <p role="status" className="app-t-small m-0">{busy}</p> : null}
     {lines.map((l, i) => <p key={i} dir="auto"

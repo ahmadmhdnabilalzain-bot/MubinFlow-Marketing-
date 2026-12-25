@@ -137,9 +137,11 @@ Promise<string | undefined> {
  * picture-judge.mjs): the owner's hold first, then one metered watch.
  * The note is written to a folder that is removed: the caller keeps it. */
 export function filmWatchOf(env: Env, o: AskOpts) {
+  type Hold = { assertStudyWatch: () => void;
+    clientFilmHeld: (claimed: number) => string | null };
+  const hold = () => load<Hold>("tools/lib/film-watch-hold.mjs");
   return {
-    held: async () => (await load<{ filmWatchHeld: () => string | null }>(
-      "tools/lib/film-watch-hold.mjs")).filmWatchHeld(),
+    held: async (claimed: number) => (await hold()).clientFilmHeld(claimed),
     watch: async (name: string, bytes: Uint8Array) => {
       const m = await metered(env, o);
       if (!m) throw new Error("no film watcher is joined");
@@ -150,7 +152,10 @@ export function filmWatchOf(env: Env, o: AskOpts) {
       try {
         const file = path.join(dir, path.basename(name));
         fs.writeFileSync(file, bytes);
-        return (await g.describeFilm(file, { root: dir, usage: { job: m.job,
+        const { assertStudyWatch } = await hold();
+        // a client's film: claimed on its order, never in org/
+        return (await g.describeFilm(file, { root: dir,
+          claim: () => assertStudyWatch(), usage: { job: m.job,
           step: "motion-notes", role: g.MOTION_ROLE, use: g.MOTION_USE,
           service: o.service, root: m.root } })).note;
       } finally { fs.rmSync(dir, { recursive: true, force: true }); }

@@ -124,6 +124,21 @@ describe("the ad's own file, end to end", () => {
       expect(await found("meta")).toBe("video");
     }, 100_000);
 
+  it("takes the film behind a link on its own road, a film alone",
+    async () => {
+      const still = await upload("c.png",
+        made("c.png", "512x512", "-frames:v", "1"), ["youtube"], "ad-film");
+      expect(still).toMatchObject({ ok: false });
+      expect(still.why).toContain("MP4");
+      const film = await upload("yt.mp4", made("yt.mp4", "1280x720",
+        "-pix_fmt", "yuv420p"), ["meta", "youtube"], "ad-film");
+      expect(film).toMatchObject({ ok: true, unfit: [] });
+      expect(await clientAssets(h).film(CLIENT)).toBe(film.ref);
+      // it is not one of the pictures and films the platforms run
+      expect((await clientAssets(h).files(CLIENT)).map((f) => f.ref))
+        .not.toContain(film.ref);
+    }, 100_000);
+
   it("refuses a type no ad takes", async () => {
     const r = await upload("a.gif",
       made("a.gif", "108x192", "-frames:v", "1"), ["meta"]);

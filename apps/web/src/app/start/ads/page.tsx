@@ -49,6 +49,7 @@ const en = {
     + "them here.",
   filesAdd: "Add a picture or film",
   logoAdd: "Add your logo, for YouTube",
+  filmAdd: "Add the film file your YouTube link plays",
   filesSending: "Sending {name}: {pct}%",
   filesDone: "{name} is added.",
   fileFor: Object.fromEntries(Object.entries(ADS_MEDIA).map(([p, r]) =>
