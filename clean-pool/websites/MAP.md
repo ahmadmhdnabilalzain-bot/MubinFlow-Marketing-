@@ -27,6 +27,8 @@ names has no page yet.
   `blender/`
 - Nano Banana 3: prompts, edits, people:
   `pictures/`
+- what each kind of page owes its visitor, by page type:
+  `pages/` about contact index landing product
 - copywriting, English and Arabic:
   `words/`
 - tools, libraries, ready materials:
