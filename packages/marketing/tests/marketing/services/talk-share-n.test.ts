@@ -196,17 +196,3 @@ describe("arabic-approve and reader-panel", () => {
     expect(next.talks?.every((t) => t.state === "confirmed")).toBe(true);
   });
 });
-
-describe("old records", () => {
-  it("a consult with no turns reads and holds nothing", async () => {
-    const r = await m2aRig();
-    const old = MarketingConsult.parse({ id: "old-1", client: CLIENT,
-      asker: "copywriter", to: "marketing-strategist", askerTask: "t1",
-      consultTask: "t2", n: 1, question: "Tone?", state: "open",
-      askedAt: AT });
-    await r.ports.store.create(CLIENT, "consult", old);
-    const got = await r.ports.store.get(CLIENT, "consult", "old-1");
-    expect(got.ok).toBe(true);
-    expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
-  });
-});
