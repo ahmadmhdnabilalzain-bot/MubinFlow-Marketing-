@@ -126,8 +126,9 @@ export function trialOf(ctx, deps, plan) {
         answer: 'the built page', look: look1, up: talkSeats(ctx, deps),
         save });
     } catch (e) {
-      return [e.message.startsWith('interaction:') ? e.message
-        : `interaction: ${e.message}`];
+      // only what cannot be read is a page fault; a failed run is not
+      if (!e.message.startsWith('interaction:')) throw e;
+      return [e.message];
     }
     if (ruledStop(talk)) return [TEAM];
     return talk.state === 'confirmed' ? []
