@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7e3c2e0b04",
+   "hash":"7ba6d4ce43",
    "tags":[
-   "read","playbooks","plan","frameworks","client","tasks","manager",
+   "read","playbooks","frameworks","plan","client","tasks","manager",
    "dates"
   ],"sections":[
    [16,1,"Project Manager"],
@@ -309,39 +309,6 @@
    [8,2,"1. The chain, version 1"],
    [46,2,"2. Change request CR-02 (Tuesday 26 January)"],
    [86,2,"3. What the Project Manager checks at the gate (excerpt)"]
-  ]},
-  {"file":
-   "tamar-service-plan.md",
-   "hash":"6a4312bfff",
-   "tags":[
-   "client","paid","file","plan","mark","owner","price","print"
-  ],"sections":[
-   [1,1,"Service plan (service-plan)"],
-   [13,2,"Scope"],
-   [25,2,"Milestones"],
-   [31,2,"Approvals"],
-   [39,2,"Price"],
-   [44,2,"Paid by the client"],
-   [51,2,"Open items"],
-   [57,2,"Hand-off"]
-  ]},
-  {"file":
-   "tamar-service-update.md",
-   "hash":"127758db7a",
-   "tags":[
-   "routes","client","five","account-manager","items","logo","next",
-   "open"
-  ],"sections":[
-   [1,1,"Service update (service-update)"],
-   [14,2,"Headline"],
-   [18,2,"Done"],
-   [23,2,"Next"],
-   [27,2,"Needed from you"],
-   [31,2,"Approvals waiting"],
-   [35,2,"Rounds"],
-   [39,2,"New orders"],
-   [43,2,"Open items"],
-   [49,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -1433,23 +1400,6 @@
    "yyyy-mm-dd","dates","agent","client","task","days","plan","working"
   ],"sections":[
    [1,1,"Template: project-plan"]
-  ]},
-  {"file":
-   "service-plan.md",
-   "hash":"ed5bc51cf1",
-   "tags":[
-   "client","yyyy-mm-dd","date","items","next","paid","price","counts"
-  ],"sections":[
-   [1,1,"Template: service-plan"]
-  ]},
-  {"file":
-   "service-update.md",
-   "hash":"92f4213b25",
-   "tags":[
-   "yyyy-mm-dd","client","item","date","next","open","service-update",
-   "account-manager"
-  ],"sections":[
-   [1,1,"Template: service-update"]
   ]},
   {"file":
    "status-report.md",

@@ -2086,22 +2086,8 @@
  ]},
  {"dir":"library/m17","files":[
   {"file":
-   "agency-scorecard.md",
-   "hash":"40905b8b82",
-   "tags":[
-   "frameworks","result","client's","score","test","tracking","against",
-   "cost"
-  ],"sections":[
-   [1,1,"Method: scoring paid media, agency against in-house"],
-   [9,2,"What a top practitioner knows"],
-   [19,2,"The six lines"],
-   [42,2,"Agency versus in-house"],
-   [52,2,"Traps"],
-   [64,2,"Choosing"]
-  ]},
-  {"file":
    "example-noor-scorecard.md",
-   "hash":"c2edbbb497",
+   "hash":"12ee655efa",
    "tags":[
    "test","agency","ceiling","days","lead","scorecard","against",
    "evidence"
@@ -2126,7 +2112,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"272b632156",
+   "hash":"532b896042",
    "tags":[
    "read","account","agency","paid","rescue","scorecard","sources","tool"
   ],"sections":[
@@ -2134,6 +2120,20 @@
    [7,2,"Methods"],
    [18,2,"Worked examples (invented)"],
    [25,2,"Script"]
+  ]},
+  {"file":
+   "media-runner-scorecard.md",
+   "hash":"40905b8b82",
+   "tags":[
+   "frameworks","result","client's","score","test","tracking","against",
+   "cost"
+  ],"sections":[
+   [1,1,"Method: scoring paid media, agency against in-house"],
+   [9,2,"What a top practitioner knows"],
+   [19,2,"The six lines"],
+   [42,2,"Agency versus in-house"],
+   [52,2,"Traps"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "options-rejected-record.md",

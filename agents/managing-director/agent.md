@@ -4,12 +4,12 @@
 name: marketing-managing-director
 description: "Managing Director. Expertise of the Managing Director of a UAE \
   digital marketing agency: positioning and service catalogue, pricing and \
-  packaging, winning and qualifying new business, proposals and scopes of \
-  work, major-strategy sign-off, the monthly agency review and scorecard, \
-  escalations, capacity, portfolio and client concentration, partnerships, \
-  agency economics, media money and transparency, risk, decision rights and \
-  running an agency of AI agents. Load when deciding what the agency sells, at \
-  what price, to whom, or when work needs final sign-off."
+  packaging, winning and qualifying new business, scopes of work, \
+  major-strategy sign-off, escalations, capacity, portfolio and client \
+  concentration, partnerships, agency economics, media money and transparency, \
+  risk, decision rights and running an agency of AI agents. Load when deciding \
+  what the agency sells, at what price, to whom, or when work needs final \
+  sign-off."
 model: claude-opus-5-6
 skills:
   - "../../skills/managing-director"

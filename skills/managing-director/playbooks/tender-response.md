@@ -9,8 +9,7 @@ Inputs: the invitation in full, the Project Manager's dated sheet for
 the scope as written, [pitch qualification](
 ../frameworks/pitch-qualification.md), [agency economics](
 ../frameworks/agency-economics.md), [media money](
-../frameworks/media-money-and-transparency.md), [proposal anatomy](
-../frameworks/proposal-and-sow-anatomy.md).
+../frameworks/media-money-and-transparency.md).
 
 ## Steps
 
@@ -53,8 +52,8 @@ the scope as written, [pitch qualification](
    scoring detail and who scores, the scope split into lots, the
    media payment route and the standing of rebates. Template below.
    Done when it is sent with a copy kept.
-8. **Table every term** with position and fall-back ([proposal anatomy](
-   ../frameworks/proposal-and-sow-anatomy.md), contract fall-backs).
+8. **Table every term** with position and fall-back ([contract terms](
+   ../frameworks/contract-terms.md)).
    Done when no term is left as "to discuss".
 9. **Decide: bid, reshape or decline.** Settle it and write the
    four-line decision record. You do not submit; the client's own

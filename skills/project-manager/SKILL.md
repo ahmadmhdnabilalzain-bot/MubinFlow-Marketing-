@@ -208,8 +208,6 @@ Route by the client's words first:
 - [status-report](templates/status-report.md): read when writing the
   report and alerts.
 - [task-log](templates/task-log.md): read when recording a task move.
-- [service-plan](templates/service-plan.md) and
-  [service-update](templates/service-update.md): read for a service sold alone.
 - [run-sheet and venue file](frameworks/run-sheet-and-venue-file.md): read
   when planning load-in, an event day or a venue's rules.
 - [meeting-notes](templates/meeting-notes.md): the record the host writes
@@ -218,8 +216,6 @@ Route by the client's words first:
 - [Daleel plan](examples/daleel-project-plan.md): a chain across Ramadan.
 - [Rimal status report](examples/rimal-status-report.md): amber and red.
 - [Daleel task log](examples/daleel-task-log.md): a week of rows.
-- [Tamar plan](examples/tamar-service-plan.md): a logo plan.
-- [Tamar update](examples/tamar-service-update.md): its update.
 - [Rimal ideas session](examples/meeting-notes-rimal.md): two rounds.
 - [Maisan incident](examples/maisan-incident.md): a wrong threshold live.
 - [Bahar recovery](examples/bahar-recovery.md): a red week nine.

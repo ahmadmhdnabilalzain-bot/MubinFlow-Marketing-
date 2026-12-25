@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"617b37fd5a",
+   "hash":"1729bd170a",
    "tags":[
    "read","client","playbooks","frameworks","checklist","work","review",
    "briefs"
@@ -304,25 +304,6 @@
   ]}
  ]},
  {"dir":"examples","files":[
-  {"file":
-   "account-plan-daleel.md",
-   "hash":"459970befc",
-   "tags":[
-   "booked","target","months","track","contracts","offer","pages",
-   "contact"
-  ],"sections":[
-   [1,1,"Account health and growth plan (account-plan)"],
-   [11,2,"Account summary"],
-   [21,2,"Goals and results"],
-   [31,2,"Health"],
-   [40,2,"Stakeholders"],
-   [46,2,"Commercial position"],
-   [53,2,"Growth"],
-   [78,2,"Quarterly review"],
-   [93,2,"Next quarter"],
-   [102,2,"Open items"],
-   [112,2,"Hand-off"]
-  ]},
   {"file":
    "agency-recommendation-rimal.md",
    "hash":"9515c5cbee",
@@ -1145,17 +1126,18 @@
   ]},
   {"file":
    "qbr.md",
-   "hash":"66f3fea956",
+   "hash":"5eeaf93e6a",
    "tags":[
-   "decision","deck","goals","plan","results","clients","next","numbers"
+   "decision","deck","goals","results","clients","next","numbers",
+   "quarterly"
   ],"sections":[
    [1,1,"Quarterly business review"],
    [15,2,"Trigger"],
    [20,2,"Steps"],
-   [34,2,"Order of the review"],
-   [43,2,"Deck outline"],
-   [49,2,"Quality gate"],
-   [55,2,"Choosing"]
+   [33,2,"Order of the review"],
+   [42,2,"Deck outline"],
+   [48,2,"Quality gate"],
+   [54,2,"Choosing"]
   ]},
   {"file":
    "remote-meetings.md",
@@ -1186,16 +1168,16 @@
   ]},
   {"file":
    "upsell-method.md",
-   "hash":"024cefbbcd",
+   "hash":"7557e699e2",
    "tags":[
-   "clients","service","results","first","package","same","account",
-   "expansion"
+   "clients","service","results","first","package","same","expansion",
+   "names"
   ],"sections":[
    [1,1,"Upsell, cross-sell and expansion"],
-   [12,2,"Method"],
-   [32,2,"Types"],
-   [40,2,"Rules"],
-   [47,2,"Choosing"]
+   [11,2,"Method"],
+   [31,2,"Types"],
+   [39,2,"Rules"],
+   [46,2,"Choosing"]
   ]},
   {"file":
    "vague-ask-hypothesis.md",
@@ -1337,20 +1319,20 @@
  {"dir":"playbooks","files":[
   {"file":
    "account-health.md",
-   "hash":"e777611536",
+   "hash":"a9773075b4",
    "tags":[
-   "renewal","results","account","done","review","days","goal","health"
+   "renewal","results","account","days","goal","review","done","health"
   ],"sections":[
    [1,1,"Playbook: manage account health, retention and growth"],
    [6,2,"Trigger"],
    [13,2,"Inputs"],
    [23,2,"Steps"],
-   [64,2,"Decision points"],
-   [82,2,"Quality gate"],
-   [88,2,"Output"],
-   [93,2,"Failure modes"],
-   [107,2,"Effort"],
-   [111,2,"Choosing"]
+   [58,2,"Decision points"],
+   [76,2,"Quality gate"],
+   [82,2,"Output"],
+   [87,2,"Failure modes"],
+   [101,2,"Effort"],
+   [105,2,"Choosing"]
   ]},
   {"file":
    "deliverable-signoff.md",
@@ -1718,15 +1700,6 @@
   ]}
  ]},
  {"dir":"templates","files":[
-  {"file":
-   "account-plan.md",
-   "hash":"f011ef541f",
-   "tags":[
-   "yyyy-mm-dd","date","account","health","client","goals","growth",
-   "months"
-  ],"sections":[
-   [1,1,"Template: account-plan"]
-  ]},
   {"file":
    "agency-recommendation.md",
    "hash":"0d096f64b5",

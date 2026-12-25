@@ -2,9 +2,8 @@
 
 Advice only: we hold no meetings or calls; clients get written updates.
 
-Use before a pitch meeting, a proposal walkthrough, a quarterly review
-or a public talk. Do not use it for written proposals; see [anatomy](
-proposal-and-sow-anatomy.md).
+Use before a pitch meeting, an offer walkthrough, a quarterly review
+or a public talk.
 
 ## Before
 

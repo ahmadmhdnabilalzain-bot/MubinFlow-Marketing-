@@ -732,16 +732,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: Brand Lift minimum budgets over 10 days by country group
   and questions measured; UAE in the lowest group
 
-## S214
-- title: Judging
-- publisher: Effie Worldwide
-- url: https://effie.org/judging/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: three judging rounds; four-pillar framework; scores
-  weighted in favour of results; percentages not stated on the page
-
 ## S98
 - title: Controlled experiments on the web: survey and practical guide
 - publisher: Kohavi, Longbotham, Sommerfield and Henne (Data Mining and
@@ -874,26 +864,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: channels.list, playlistItems.list and videos.list cost 1 unit a
   call; default 10,000 units a day; search.list has its own bucket of
   100 a day
-
-## S227
-- title: An introduction to Meridian
-- publisher: Google for Developers
-- url: https://developers.google.com/meridian/docs/basics/meridian-introduction
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: Meridian as an open-source mix model built for causal
-  inference, with priors, control variables and geo-level modelling
-
-## S228
-- title: Configure the model (Meridian)
-- publisher: Google for Developers
-- url: https://developers.google.com/meridian/docs/user-guide/configure-model
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: default specification (geometric adstock, maximum lag 8,
-  ROI priors per channel) and setting priors per parameter
 
 ## S229
 - title: Event deduplication (Meta business help)
@@ -1692,25 +1662,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: a theme emerges when related findings recur across sources; coding
   observations; risks of superficial analysis and ignoring conflicting data;
   set goals for the analysis
-## S14124
-- title: Configure the model (Meridian)
-- publisher: Google for Developers
-- url: https://developers.google.com/meridian/docs/user-guide/configure-model
-- published: 2026-10-28
-- retrieved: 2026-12-14
-- tier: P
-- supports: ModelSpec defaults: max_lag 8, geometric adstock, log_normal media
-  effects, ROI prior LogNormal(0.2, 0.9), roi calibration, holdout ratio,
-  knots, AKS
-## S14125
-- title: Set the max_lag parameter (Meridian)
-- publisher: Google for Developers
-- url: https://developers.google.com/meridian/docs/advanced-modeling/set-max-lag-parameter
-- published: 2026-10-28
-- retrieved: 2026-12-14
-- tier: P
-- supports: geometric 2 to 10 periods, binomial 4 to 20, mixed 4 to 20,
-  smaller max_lag improves convergence and lowers variance
 ## S14126
 - title: Best practices to avoid sending PII (Analytics Help)
 - publisher: Google Analytics Help

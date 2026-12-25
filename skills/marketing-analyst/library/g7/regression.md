@@ -2,7 +2,6 @@
 
 Use when the question is "how much does X move Y, holding Z fixed":
 price against units, spend against leads, tenure against retention.
-Full media models are in [mix model spec](../../frameworks/mix-model-spec.md).
 
 Decision rule: fit the simplest model that answers the question, read the
 interval before the coefficient, and check residuals before you act; a

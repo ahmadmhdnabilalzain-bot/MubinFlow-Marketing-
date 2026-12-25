@@ -39,8 +39,7 @@ calendar ([portfolio management](../../playbooks/portfolio-management.md)).
    renewals, price-rise letters
    ([value pricing](../../frameworks/value-pricing-and-rises.md)),
    holidays and peak seasons in the UAE.
-9. Rhythm: weekly 30-minute leadership review; monthly scorecard
-   ([monthly review](../../playbooks/monthly-agency-review.md));
+9. Rhythm: weekly 30-minute leadership review;
    quarterly: grade OKRs, reset next quarter, review the gates,
    prune [S9412]; annual: this plan.
 10. Approval: public brand changes and new paid spend outside the

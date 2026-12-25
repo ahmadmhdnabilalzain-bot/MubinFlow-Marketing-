@@ -199,7 +199,6 @@ Frameworks:
 Templates:
 - [client-update](templates/client-update.md): read for weekly updates,
   a headline or a first line.
-- [account-plan](templates/account-plan.md): read for health and growth plans.
 - [escalation](templates/escalation.md): read for escalation notes.
 - [work-request](templates/work-request.md): read to brief a client request.
 - [request-routing](templates/request-routing.md): read to route a request.
@@ -207,7 +206,6 @@ Templates:
 
 Examples:
 - [Clinic weekly update](examples/client-update-sahaab.md): a `client-update`.
-- [Home care account plan](examples/account-plan-daleel.md): an `account-plan`.
 - [Coffee roaster escalation](examples/escalation-rimal.md): an `escalation`.
 - [Advisory new order](examples/request-routing-tharwa.md): a `request-routing`.
 - [Field work and a reshoot](examples/field-work-and-reshoot-mina-grill.md):

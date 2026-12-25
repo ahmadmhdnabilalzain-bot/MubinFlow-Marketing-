@@ -39,7 +39,6 @@ under Open items with owner and due date, and the work is returned.
 - [ ] Any role above 85% or below 60% utilisation has a decision.
 - [ ] `resource-confirmation` rows for new clients are present.
 
-
 ## Contract draft (for a SOW, terms or an exit clause)
 
 - [ ] Payment in advance is final: no cancellation, a fixed term, no
@@ -57,4 +56,4 @@ under Open items with owner and due date, and the work is returned.
       unverified point is tagged `[unverified]`. Where a law gives the
       client a right, the law prevails `[judgment]`; no claim of
       compliance is made.
-Method and wording: [proposal checks](proposal-checks.md), SOW review.
+

@@ -102,7 +102,7 @@ would have stopped it [S82].
   working days [judgment]. A fix of our own miss is never charged.
 - On payment: project manager updates the plan; operations updates
   the capacity table and the resource confirmation (see
-  [confirm resources](confirm-resources.md)); the change is added to the
+  the resource check); the change is added to the
   change log.
 - A new order that the client will not place: the work stays out; the
   account manager owns the talk (see the account-manager pack).

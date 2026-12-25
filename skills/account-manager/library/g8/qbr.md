@@ -28,8 +28,7 @@ before any renewal.
    list, not the title.
 4. Have the specialists check their slides.
 5. Send it in the app, in the order below, with a date for replies.
-6. Within a day: recap, the decision list, owners and dates; update the
-   plan ([account plan](../../templates/account-plan.md)).
+6. Within a day: recap, the decision list, owners and dates.
 
 ## Order of the review
 

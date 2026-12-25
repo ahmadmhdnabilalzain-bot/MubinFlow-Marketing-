@@ -431,16 +431,6 @@
 - tier: P
 - supports: INP at or under 200 ms is good; over 500 ms is poor
 
-## S60
-- title: Effectiveness
-- publisher: Institute of Practitioners in Advertising (IPA)
-- url: https://ipa.co.uk/effectiveness/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: IPA frames effectiveness as success measured by results
-  that activity achieved; Effectiveness Awards and accreditation exist
-
 ## S61
 - title: Data protection laws
 - publisher: UAE Government portal (u.ae), UAE Data Office

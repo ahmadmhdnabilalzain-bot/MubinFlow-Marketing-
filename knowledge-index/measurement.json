@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"5c91ea465f",
+   "hash":"54e7bb7a0a",
    "tags":[
-   "reading","event","test","reports","tracking","intervals","rate",
+   "reading","test","event","reports","tracking","intervals","rate",
    "reached"
   ],"sections":[
    [17,1,"Measurement: one meaning for every number"],
@@ -1220,6 +1220,16 @@
    [242,2,"Other traps"],
    [262,2,"Choosing"],
    [277,2,"Decision template for a test"]
+  ]},
+  {"file":
+   "test-sums-and-claims.md",
+   "hash":"2265f70dcc",
+   "tags":[
+   "test","result","line","claim","leakage","power","rule","stop"
+  ],"sections":[
+   [1,1,"Sums before a test, and what a result may claim"],
+   [6,2,"Sums before the test"],
+   [30,2,"What a result may claim"]
   ]},
   {"file":
    "tracking-stack.md",

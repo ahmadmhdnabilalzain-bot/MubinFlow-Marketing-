@@ -79,9 +79,8 @@ adviser's confirmation.
 ## Output
 
 A decision memo (one page: the table of clauses, the trades, the
-residual risk) and the clean contract text. The `proposal` artifact
-stays the commercial source ([proposal template](
-../templates/proposal.md)).
+residual risk) and the clean contract text. The accepted written offer stays the
+commercial source.
 
 ## Failure modes
 

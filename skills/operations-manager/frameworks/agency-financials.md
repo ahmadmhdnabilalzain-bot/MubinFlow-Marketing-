@@ -284,5 +284,4 @@ cost-sheet review of A.
 
 [Cost control](../playbooks/cost-control.md) holds model and tool
 spend; [cost per piece](../playbooks/cost-per-piece-and-messages.md)
-holds unit costs; [ops review](../playbooks/ops-review.md) carries this
-page as its money section.
+holds unit costs.

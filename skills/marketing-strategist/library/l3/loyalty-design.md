@@ -3,8 +3,7 @@
 Advice only: not a service we sell.
 
 Use before a client launches or rebuilds a points card, tier club,
-paid membership or referral scheme. Not for a retention email flow
-(read [lifecycle strategy](../../frameworks/lifecycle-strategy.md)).
+paid membership or referral scheme. 
 
 Decision rule: a scheme must pay for itself from behaviour it
 changes, not from sales that would have happened; compute the cost of

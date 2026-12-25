@@ -48,8 +48,7 @@ steady state and OKRs for the change you want this quarter.
   about 0.7 means the goal was set properly; always 1.0 means it was
   too easy [S9412].
 - Never tie OKR grades to pay: people sandbag. KPIs are the run; OKRs
-  are the stretch; the review of both is the
-  [operations review](../../playbooks/ops-review.md).
+  are the stretch; review both monthly.
 
 ## Cadence
 

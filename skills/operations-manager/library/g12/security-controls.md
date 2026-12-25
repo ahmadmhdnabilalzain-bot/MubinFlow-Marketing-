@@ -111,9 +111,6 @@ Vendor-hosted systems follow the vendor's own test rules.
 
 One folder per control: policy, last check, screenshot or export, date,
 name. Questionnaire answers link to the folder, never to memory.
-See the
-[questionnaire answers template](
-../../templates/security-questionnaire-answers.md).
 
 ## Choosing
 

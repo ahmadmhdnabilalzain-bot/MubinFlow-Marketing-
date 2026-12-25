@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"550eb1dbb0",
+   "hash":"d5db113b66",
    "tags":[
    "frameworks","playbooks","read","checklists","test","lead","review",
    "spend"
@@ -333,20 +333,6 @@
    [25,2,"Experiment plan (experiment-plan)"],
    [40,2,"Landing page spec (landing-page-spec)"],
    [56,2,"Fit with performance"]
-  ]},
-  {"file":
-   "review-lifecycle.md",
-   "hash":"089d59f7e6",
-   "tags":[
-   "email","rule","list","contacts","monthly","reporting","same",
-   "consent"
-  ],"sections":[
-   [1,1,"Checklist: review lifecycle and email work"],
-   [16,2,"Lifecycle map (lifecycle-map)"],
-   [32,2,"Consent and data (must pass)"],
-   [40,2,"Campaign (email-campaign)"],
-   [54,2,"Reporting"],
-   [63,2,"Lifecycle report (lifecycle-report)"]
   ]},
   {"file":
    "review-organic.md",
@@ -689,7 +675,7 @@
   ]},
   {"file":
    "ltv-and-payback.md",
-   "hash":"0e7dec61ee",
+   "hash":"95b7b70d36",
    "tags":[
    "cohorts","months","order","contribution","client","payback","value",
    "days"
@@ -700,11 +686,11 @@
    [47,2,"Payback"],
    [63,2,"Worked examples (fixture clients)"],
    [96,2,"UAE specifics"],
-   [111,2,"Tools"],
-   [123,2,"Advanced methods [judgment unless cited]"],
-   [148,2,"Choosing"],
-   [162,2,"More traps"],
-   [170,2,"Failure modes and how to catch them"]
+   [109,2,"Tools"],
+   [121,2,"Advanced methods [judgment unless cited]"],
+   [146,2,"Choosing"],
+   [160,2,"More traps"],
+   [168,2,"Failure modes and how to catch them"]
   ]},
   {"file":
    "marginal-returns.md",
@@ -1575,18 +1561,17 @@
   ]},
   {"file":
    "plan-signoff.md",
-   "hash":"f4f17c6933",
+   "hash":"495d3725b1",
    "tags":[
-   "note","sign","block","checklist","returned","review","decision",
-   "fails"
+   "note","sign","block","returned","checklist","decision","fails","item"
   ],"sections":[
    [1,1,"Playbook: sign off a specialist's plan"],
    [15,2,"Steps"],
-   [61,2,"Decision rules"],
-   [76,2,"Choosing"],
-   [84,2,"Quality gate"],
-   [89,2,"Failure modes"],
-   [95,2,"Effort"]
+   [58,2,"Decision rules"],
+   [73,2,"Choosing"],
+   [81,2,"Quality gate"],
+   [86,2,"Failure modes"],
+   [92,2,"Effort"]
   ]},
   {"file":
    "planted-flaw-read.md",

@@ -1,8 +1,7 @@
 # Response curves and marginal returns
 
 Use to answer "where does the next dirham go" once there is a spend
-history or a mix model. Model specification is in
-[mix model spec](../../frameworks/mix-model-spec.md).
+history or a mix model. 
 
 Decision rule: move budget from the channel with the lowest marginal
 return to the one with the highest, in steps of 10 to 20 percent, and

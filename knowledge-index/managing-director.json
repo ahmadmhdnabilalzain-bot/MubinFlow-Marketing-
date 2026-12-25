@@ -2,25 +2,25 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3e3ec38f1d",
+   "hash":"2f20a26be8",
    "tags":[
-   "frameworks","playbook","agency","read","client","proposals",
-   "checklist","price"
+   "frameworks","playbook","agency","client","read","price","pricing",
+   "checklist"
   ],"sections":[
-   [14,1,"Managing Director"],
-   [16,2,"Role in brief"],
-   [24,2,"Task words, then file"],
-   [88,2,"Operating principles"],
-   [112,2,"Definition of done"],
-   [120,2,"Acting alone"],
-   [144,2,"Escalation"],
-   [155,2,"Router"],
-   [156,3,"Playbooks"],
-   [176,3,"Frameworks"],
-   [200,3,"Templates"],
-   [205,3,"Examples"],
-   [214,3,"Checklists"],
-   [226,3,"Reference"]
+   [13,1,"Managing Director"],
+   [15,2,"Role in brief"],
+   [22,2,"Task words, then file"],
+   [86,2,"Operating principles"],
+   [108,2,"Definition of done"],
+   [113,2,"Acting alone"],
+   [136,2,"Escalation"],
+   [147,2,"Router"],
+   [148,3,"Playbooks"],
+   [167,3,"Frameworks"],
+   [190,3,"Templates"],
+   [192,3,"Examples"],
+   [198,3,"Checklists"],
+   [207,3,"Reference"]
   ]},
   {"file":
    "g12-index.md",
@@ -203,18 +203,18 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"5ea3b483c8",
+   "hash":"411c3f1dae",
    "tags":[
-   "access","dates","pitfalls","proposal","settings","tools","used",
-   "account"
+   "access","pitfalls","tools","used","account","dates","finance",
+   "invoicing"
   ],"sections":[
    [1,1,"Tools the Managing Director operates"],
    [8,2,"Finance and invoicing"],
    [27,2,"Time tracking"],
    [37,2,"CRM pipeline"],
    [46,2,"Proposal software"],
-   [56,2,"Dashboards"],
-   [64,2,"Access rules"]
+   [53,2,"Dashboards"],
+   [61,2,"Access rules"]
   ]},
   {"file":
    "uae.md",
@@ -234,17 +234,6 @@
   ]}
  ]},
  {"dir":"checklists","files":[
-  {"file":
-   "monthly-review-checks.md",
-   "hash":"954b4892d3",
-   "tags":[
-   "shown","monthly","account","action","every","issued","last","listed"
-  ],"sections":[
-   [1,1,"Monthly review checks"],
-   [5,2,"Data"],
-   [11,2,"Reading"],
-   [21,2,"Action"]
-  ]},
   {"file":
    "msa-review.md",
    "hash":"03b54254c2",
@@ -272,44 +261,16 @@
    [29,2,"Field-work lines (the rules set)"]
   ]},
   {"file":
-   "proposal-checks.md",
-   "hash":"aa1ff6c59e",
-   "tags":[
-   "client","checks","fixed","price","terms","claim","compliance","date"
-  ],"sections":[
-   [1,1,"Proposal checks"],
-   [6,2,"Qualification"],
-   [13,2,"Economics"],
-   [24,2,"Scope"],
-   [36,2,"Money and terms"],
-   [47,2,"SOW review (a draft contract or a clause to fix)"],
-   [65,2,"Claims and AI"],
-   [74,2,"Send"]
-  ]},
-  {"file":
-   "proposal-pre-release.md",
-   "hash":"2b05395733",
-   "tags":[
-   "check","line","date","done","proposal","price","client","figure"
-  ],"sections":[
-   [1,1,"Proposal pre-release check"],
-   [16,2,"Check 1: kind, count and length on every line"],
-   [34,2,"Check 2: a quote with no dated source is held"],
-   [50,2,"Check 3: sanity figure for a shoot"],
-   [69,2,"Check 4: a dropped element is offered as a choice"],
-   [87,2,"Fail handling"]
-  ]},
-  {"file":
    "sign-off-checks.md",
-   "hash":"3113960088",
+   "hash":"290e01ddce",
    "tags":[
-   "date","checks","client","owner","release","terms","budget","channel"
+   "date","client","owner","release","terms","budget","channel","checks"
   ],"sections":[
    [1,1,"Sign-off checks"],
    [7,2,"budget-allocation (from the Performance Lead)"],
    [21,2,"sop (from the Operations Manager)"],
    [33,2,"ops-review (from the Operations Manager)"],
-   [43,2,"Contract draft (for a SOW, terms or an exit clause)"]
+   [42,2,"Contract draft (for a SOW, terms or an exit clause)"]
   ]},
   {"file":
    "signoff-recommendation.md",
@@ -367,22 +328,6 @@
    [20,2,"Reply to Faisal (sent within two working days)"]
   ]},
   {"file":
-   "draft-tharwa.md",
-   "hash":"730844b1c9",
-   "tags":[
-   "month","client","leads","linkedin","cost","measure","page","call"
-  ],"sections":[
-   [1,1,"Proposal draft (proposal-draft)"],
-   [12,2,"Situation"],
-   [24,2,"Approach"],
-   [35,2,"Scope of work"],
-   [49,2,"Assumptions"],
-   [56,2,"Exclusions"],
-   [61,2,"Timeline"],
-   [69,2,"Open items"],
-   [75,2,"Hand-off"]
-  ]},
-  {"file":
    "field-work-signoff-case.md",
    "hash":"d1bcf63561",
    "tags":[
@@ -418,45 +363,6 @@
    [42,2,"Position chosen"],
    [50,2,"Catalogue"],
    [63,2,"What the record says"]
-  ]},
-  {"file":
-   "proposal-tharwa-advisory.md",
-   "hash":"b832f34c9c",
-   "tags":[
-   "month","client","leads","linkedin","work","emailed","report","cost"
-  ],"sections":[
-   [1,1,"Proposal (proposal)"],
-   [15,2,"Situation"],
-   [35,2,"Approach"],
-   [47,2,"Scope of work"],
-   [64,2,"Assumptions"],
-   [71,2,"Exclusions"],
-   [76,2,"Timeline"],
-   [84,2,"Fees and billing"],
-   [94,2,"Change control"],
-   [99,2,"Governance and smart-tool use"],
-   [111,2,"Terms"],
-   [124,2,"Open items"],
-   [131,2,"Hand-off"]
-  ]},
-  {"file":
-   "scorecard-example.md",
-   "hash":"2e56398016",
-   "tags":[
-   "client","managing-director","daleel","days","delivery","margin",
-   "months","sahaab"
-  ],"sections":[
-   [1,1,"Agency scorecard (agency-scorecard)"],
-   [11,2,"Cut-off and sources"],
-   [16,2,"Headline"],
-   [29,2,"Money"],
-   [47,2,"Accounts"],
-   [60,2,"Delivery"],
-   [71,2,"People and capacity"],
-   [76,2,"Pipeline"],
-   [84,2,"Incidents"],
-   [89,2,"Open items"],
-   [99,2,"Hand-off"]
   ]},
   {"file":
    "tender-response-bahar.md",
@@ -511,7 +417,7 @@
   ]},
   {"file":
    "ai-operated-agency.md",
-   "hash":"0067228c87",
+   "hash":"cd7b0b088e",
    "tags":[
    "clients","levels","data","release","approval","accountability",
    "agents","check"
@@ -521,10 +427,10 @@
    [22,2,"When the client wants a person to read every item"],
    [34,2,"Release levels"],
    [58,2,"What to tell the client"],
-   [67,2,"Labelling AI content"],
-   [78,2,"Personal data"],
-   [89,2,"Accountability for errors"],
-   [98,2,"Failure modes"]
+   [65,2,"Labelling AI content"],
+   [76,2,"Personal data"],
+   [87,2,"Accountability for errors"],
+   [96,2,"Failure modes"]
   ]},
   {"file":
    "anti-bribery-and-intermediaries.md",
@@ -622,16 +528,16 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"bec50c5dfc",
+   "hash":"bea57cbea4",
    "tags":[
    "work","orders","terms","client","contract","s5801","article","never"
   ],"sections":[
    [1,1,"Contract terms: MSA structure, new orders, termination"],
    [17,2,"What the 2026 civil law changes for drafting"],
    [57,2,"Structure"],
-   [93,2,"Choosing a contract structure for a brief"],
-   [121,2,"New orders"],
-   [153,2,"Termination and handover"]
+   [92,2,"Choosing a contract structure for a brief"],
+   [120,2,"New orders"],
+   [152,2,"Termination and handover"]
   ]},
   {"file":
    "data-and-confidentiality.md",
@@ -792,23 +698,23 @@
   ]},
   {"file":
    "presenting-and-pitching.md",
-   "hash":"029ab8f962",
+   "hash":"9bac38a006",
    "tags":[
    "price","room","signer","first","meetings","minute","questions",
    "minutes"
   ],"sections":[
    [1,1,"Presenting and pitching in person"],
-   [9,2,"Before"],
-   [19,2,"Structure (20 minutes plus discussion)"],
-   [27,2,"Reading the room: signer or gatekeeper"],
-   [38,2,"Price script"],
-   [45,2,"Objections tied to the pack's numbers"],
-   [58,2,"In the room"],
-   [73,2,"After"],
-   [78,2,"Public speaking and representation"],
-   [84,2,"Failure modes"],
-   [91,2,"Choosing"],
-   [108,2,"Traps"]
+   [8,2,"Before"],
+   [18,2,"Structure (20 minutes plus discussion)"],
+   [26,2,"Reading the room: signer or gatekeeper"],
+   [37,2,"Price script"],
+   [44,2,"Objections tied to the pack's numbers"],
+   [57,2,"In the room"],
+   [72,2,"After"],
+   [77,2,"Public speaking and representation"],
+   [83,2,"Failure modes"],
+   [90,2,"Choosing"],
+   [107,2,"Traps"]
   ]},
   {"file":
    "pricing-models.md",
@@ -854,28 +760,6 @@
    [71,2,"Buyer terms against the agency's"],
    [90,2,"Spec-work policy"],
    [112,2,"Choosing the response to a request for free work"]
-  ]},
-  {"file":
-   "proposal-and-sow-anatomy.md",
-   "hash":"8c04ea7821",
-   "tags":[
-   "work","terms","client","paid","agency","month","position","price"
-  ],"sections":[
-   [1,1,"Proposal and scope-of-work anatomy"],
-   [12,2,"Purpose"],
-   [18,2,"The ten parts, in order"],
-   [45,2,"Rules that decide margin"],
-   [59,2,"Ownership and termination"],
-   [73,3,"Reading every exit clause"],
-   [109,2,"Payment terms"],
-   [116,2,"Contract term fall-backs"],
-   [142,3,"Fee at risk, worked"],
-   [151,3,"Key-person rule"],
-   [159,3,"Exclusivity rule"],
-   [168,3,"Liability cap rule"],
-   [176,2,"Worked mini-example"],
-   [184,2,"Failure modes"],
-   [198,2,"Choosing"]
   ]},
   {"file":
    "quality-governance.md",
@@ -1106,17 +990,17 @@
   ]},
   {"file":
    "annual-plan.md",
-   "hash":"dad0bd9db8",
+   "hash":"be95a4cf7b",
    "tags":[
    "plan","quarterly","gates","page","scenario","cash","client","cost"
   ],"sections":[
    [1,1,"Annual and quarterly agency plan"],
    [10,2,"Trigger"],
    [17,2,"Steps"],
-   [50,2,"Template (the plan on four pages)"],
-   [56,2,"Quality gate"],
-   [65,2,"Traps"],
-   [73,2,"Choosing"]
+   [49,2,"Template (the plan on four pages)"],
+   [55,2,"Quality gate"],
+   [64,2,"Traps"],
+   [72,2,"Choosing"]
   ]},
   {"file":
    "culture.md",
@@ -1185,17 +1069,17 @@
   ]},
   {"file":
    "scenarios.md",
-   "hash":"4cb1beb3ef",
+   "hash":"c8061994dc",
    "tags":[
-   "cases","model","months","agency","cash","cost","trigger","client"
+   "cases","model","months","cash","agency","cost","trigger","client"
   ],"sections":[
    [1,1,"Scenario planning and stress tests for the agency"],
    [12,2,"Rule"],
    [20,2,"The standard cases"],
    [36,2,"Method (a half day)"],
-   [57,2,"Reading results"],
-   [68,2,"Traps"],
-   [77,2,"Choosing"]
+   [56,2,"Reading results"],
+   [67,2,"Traps"],
+   [76,2,"Choosing"]
   ]},
   {"file":
    "strategy-test.md",
@@ -1301,19 +1185,19 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-package-pricing.md",
-   "hash":"b395ca5c42",
+   "hash":"f5a91e675e",
    "tags":[
-   "price","sheet","package","cost","done","pricing","check","fixed"
+   "price","sheet","package","cost","done","pricing","fixed","check"
   ],"sections":[
    [1,1,"Playbook: price an output package or hybrid fee"],
    [14,2,"Steps"],
-   [71,2,"Decision points"],
-   [81,2,"Quality gate"],
-   [87,2,"Output"],
-   [91,2,"Failure modes"],
-   [97,2,"Effort"],
-   [102,2,"Choosing"],
-   [119,2,"Traps"]
+   [70,2,"Decision points"],
+   [80,2,"Quality gate"],
+   [86,2,"Output"],
+   [90,2,"Failure modes"],
+   [96,2,"Effort"],
+   [101,2,"Choosing"],
+   [118,2,"Traps"]
   ]},
   {"file":
    "client-report-review.md",
@@ -1346,7 +1230,7 @@
   ]},
   {"file":
    "contract-negotiation.md",
-   "hash":"34408f41ea",
+   "hash":"6013ba1dc6",
    "tags":[
    "clause","paper","done","terms","agency","client","frameworks",
    "signed"
@@ -1356,9 +1240,9 @@
    [56,2,"Decision points"],
    [71,2,"Quality gate"],
    [79,2,"Output"],
-   [86,2,"Failure modes"],
-   [99,2,"Effort"],
-   [105,2,"Choosing"]
+   [84,2,"Failure modes"],
+   [97,2,"Effort"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "escalation-handling.md",
@@ -1419,24 +1303,6 @@
    [93,2,"Effort"],
    [97,2,"Choosing"],
    [112,2,"Traps"]
-  ]},
-  {"file":
-   "monthly-agency-review.md",
-   "hash":"efa15b1683",
-   "tags":[
-   "account","monthly","done","read","decisions","first","metric",
-   "review"
-  ],"sections":[
-   [1,1,"Playbook: run the monthly agency review"],
-   [10,2,"Steps"],
-   [37,2,"Decision points"],
-   [48,2,"What to check first when results are bad"],
-   [56,2,"Quality gate"],
-   [60,2,"Output"],
-   [64,2,"Failure modes"],
-   [73,2,"Effort"],
-   [77,2,"Choosing"],
-   [91,2,"Traps"]
   ]},
   {"file":
    "new-services.md",
@@ -1608,26 +1474,26 @@
   ]},
   {"file":
    "tender-response.md",
-   "hash":"63d34c9ddb",
+   "hash":"51d80353bb",
    "tags":[
-   "price","scoring","work","done","paid","terms","media","owner's"
+   "price","scoring","terms","work","done","paid","media","owner's"
   ],"sections":[
    [1,1,"Playbook: respond to a tender"],
-   [15,2,"Steps"],
-   [67,2,"Clarification letter, in six lines"],
-   [78,2,"Paid-pitch terms"],
-   [90,2,"Numbers"],
-   [98,2,"Quality gate"],
-   [104,2,"Output"],
-   [109,2,"Failure modes"],
-   [117,2,"Effort"],
-   [121,2,"Choosing"]
+   [14,2,"Steps"],
+   [66,2,"Clarification letter, in six lines"],
+   [77,2,"Paid-pitch terms"],
+   [89,2,"Numbers"],
+   [97,2,"Quality gate"],
+   [103,2,"Output"],
+   [108,2,"Failure modes"],
+   [116,2,"Effort"],
+   [120,2,"Choosing"]
   ]},
   {"file":
    "win-new-business.md",
-   "hash":"aba9103dce",
+   "hash":"78c1bc827c",
    "tags":[
-   "proposal","pitch","done","price","first","date","decision","enquiry"
+   "offer","pitch","done","price","first","date","decision","enquiry"
   ],"sections":[
    [1,1,"Playbook: win new business"],
    [14,2,"Steps"],
@@ -1642,30 +1508,13 @@
  ]},
  {"dir":"templates","files":[
   {"file":
-   "agency-scorecard.md",
-   "hash":"0221fe4f3c",
+   "review-decision-record.md",
+   "hash":"ccb054fbc6",
    "tags":[
-   "monthly","accounts","date","client","rows","agent","days","delivery"
+   "decision","rules","settled","told","again","agency","decide",
+   "decided"
   ],"sections":[
-   [1,1,"Template: agency-scorecard"]
-  ]},
-  {"file":
-   "proposal-draft.md",
-   "hash":"52892c47ab",
-   "tags":[
-   "client","scope","date","proposal","deliverable","draft","items",
-   "work"
-  ],"sections":[
-   [1,1,"Template: proposal draft"]
-  ]},
-  {"file":
-   "proposal.md",
-   "hash":"de20498844",
-   "tags":[
-   "client","date","yyyy-mm-dd","never","work","proposal","client's",
-   "days"
-  ],"sections":[
-   [1,1,"Template: proposal"]
+   [1,1,"Template: decision record"]
   ]}
  ]}
 ]}

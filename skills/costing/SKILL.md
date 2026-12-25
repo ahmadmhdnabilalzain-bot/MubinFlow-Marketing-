@@ -204,12 +204,9 @@ Frameworks:
   a client asks why a figure is above the cost.
 Template, checklist, examples:
 - [Cost sheet template](templates/review-cost-sheet.md): read to write
-  the result; [cost model](templates/cost-model.md): the signed
-  document the proposal takes its price from.
+  the result.
 - [Sheet checks](checklists/cost-sheet-checks.md): read before handing
   over a sheet.
-- [Cost model example](examples/tamar-cost-model.md): read for the
-  signed document of a 12-post package.
 - [Twice a week](examples/package-twice-a-week.md): the 9-post sheet;
   [four times a week](examples/package-four-times-a-week.md): the 17;
   [daily](examples/package-daily.md): the 30-post sheet.

@@ -27,15 +27,15 @@ Ingest journal: 673 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-3586 sources, 19062 KB.
+3561 sources, 18942 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 229 KB |
-| craft | 893 | 5930 KB |
+| craft | 885 | 5876 KB |
 | taste | 141 | 393 KB |
-| studies | 2239 | 10905 KB |
-| review-bar | 250 | 1376 KB |
+| studies | 2225 | 10849 KB |
+| review-bar | 247 | 1368 KB |
 | order-steps | 34 | 227 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -47,14 +47,14 @@ Ingest journal: 673 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1790 sources (10631 KB) are common to every service and copied into this one;
-1476 (6937 KB) are shared with some services; 320 (1517 KB) are this service's
+1766 sources (10515 KB) are common to every service and copied into this one;
+1475 (6932 KB) are shared with some services; 320 (1517 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
-- skills/marketing-analyst/sources.md (67 KB)
+- skills/quality-reviewer/sources.md (67 KB)
 
 ## How an agent uses it
 
@@ -68,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 330 KB | 84494 |
-| review | 252 KB | 64482 |
+| make | 329 KB | 84217 |
+| review | 252 KB | 64396 |
 | plan | 206 KB | 52818 |
-| study | 493 KB | 126260 |
+| study | 491 KB | 125772 |
 | all | 202 KB | 51710 |
 
 - make opens: rules, craft, taste

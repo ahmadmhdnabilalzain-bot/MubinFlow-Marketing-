@@ -19,10 +19,7 @@ sending; we send nothing.
    ([review paid](../checklists/review-paid.md)). Organic: `seo-audit`,
    `keyword-map`, `seo-change-set`, `ranking-report`
    ([review organic](../checklists/review-organic.md)). Conversion:
-   `cro-audit`, `experiment-plan`, `landing-page-spec`
-   ([review conversion](../checklists/review-conversion.md)).
-   Lifecycle: `lifecycle-map`, `email-campaign`, `lifecycle-report`
-   ([review lifecycle](../checklists/review-lifecycle.md)).
+   `cro-audit` ([review conversion](../checklists/review-conversion.md)).
 2. **Check fit with the allocation** first: budget inside the line,
    target matching the guardrail, role matching the strategy. A plan
    that fails here returns without a craft review.

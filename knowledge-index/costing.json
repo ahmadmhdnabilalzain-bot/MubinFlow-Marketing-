@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"b0ae06d590",
+   "hash":"e8c0cb691c",
    "tags":[
    "costing","frameworks","read","price","sheet","package","client",
    "line"
@@ -221,22 +221,6 @@
    [28,2,"Where the cost comes from"],
    [34,2,"Apart, at cost, not multiplied"],
    [37,2,"Unverified and assumptions"]
-  ]},
-  {"file":
-   "tamar-cost-model.md",
-   "hash":"1df2d9cc52",
-   "tags":[
-   "rate","card","cost","fictional","period","read","social-package-1",
-   "dated"
-  ],"sections":[
-   [1,1,"Cost model (cost-model)"],
-   [14,2,"The package"],
-   [20,2,"Cost lines"],
-   [31,2,"Priced items"],
-   [36,2,"Total and price"],
-   [40,2,"Listed apart"],
-   [44,2,"Open items"],
-   [51,2,"Hand-off"]
   ]},
   {"file":
    "three-months-gym.md",
@@ -1183,17 +1167,16 @@
   ]},
   {"file":
    "model-craft-and-documents.md",
-   "hash":"523909c99d",
+   "hash":"0542627654",
    "tags":[
-   "cost","sheet","lines","price","models","scripted","spreadsheet",
-   "test"
+   "sheet","lines","cost","price","scripted","spreadsheet","test","cell"
   ],"sections":[
    [1,1,"Spreadsheet models, scripted models and documents"],
    [8,2,"Spreadsheet craft"],
    [26,2,"Scripted model"],
    [36,2,"Documents"],
-   [49,2,"Traps"],
-   [55,2,"Choosing"]
+   [47,2,"Traps"],
+   [53,2,"Choosing"]
   ]},
   {"file":
    "month-forecast-and-margin-report.md",
@@ -1434,15 +1417,6 @@
   ]}
  ]},
  {"dir":"templates","files":[
-  {"file":
-   "cost-model.md",
-   "hash":"260390e112",
-   "tags":[
-   "costs","item","line","price","yyyy-mm-dd","counts","client",
-   "cost-model"
-  ],"sections":[
-   [1,1,"Template: cost-model"]
-  ]},
   {"file":
    "review-cost-sheet.md",
    "hash":"9e7c2dd4fa",

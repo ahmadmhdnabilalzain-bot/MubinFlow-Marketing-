@@ -158,7 +158,8 @@ partial period). Estimates carry a range. Modelled values are labelled.
   judges a campaign, or separating leading from lagging.
 - [Unit economics](unit-economics.md): read when setting a target CPA or ROAS,
   checking viability, or working CAC, LTV and payback.
-- [Enquiry source](lead-source-in-crm.md): read for CRM source fields.
+- [Enquiry source](lead-source-in-crm.md): read for CRM fields; [test sums and
+  claims](test-sums-and-claims.md): before an ad test.
 - [UTM convention](utm-convention.md), [case](utm-case-normalisation.md): read
   when tagging any link or when traffic is direct or split.
 - [Naming conventions](naming-conventions.md): read when naming a campaign, ad

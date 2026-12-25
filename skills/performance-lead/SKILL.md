@@ -226,9 +226,8 @@ Templates, examples, checklists:
 - Review checklists: [paid](checklists/review-paid.md) (`paid-media-plan`,
   `campaign-build`, `paid-report`); [organic](checklists/review-organic.md)
   (`seo-audit`, `keyword-map`, `seo-change-set`, `ranking-report`);
-  [conversion](checklists/review-conversion.md) (`cro-audit`, `experiment-plan`,
-  `landing-page-spec`); [lifecycle](checklists/review-lifecycle.md)
-  (`lifecycle-map`, `email-campaign`, `lifecycle-report`)
+  [conversion](checklists/review-conversion.md)
+  (`cro-audit`)
 - [Sign assessments](checklists/sign-assessments.md): the four outside
   assessments (search, paid, conversion, lifecycle)
 - [Challenge a platform structure](checklists/challenge-platform-structure.md):

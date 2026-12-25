@@ -105,7 +105,7 @@ The client's switch sets the level (1 by default, 2 when off).
   frameworks/one-forecast-and-reserve.md): "find savings", "cut 20%".
 - [Geo tests](frameworks/geo-test-power.md): "run the test again",
   "was that lift real", "test in two emirates"; "the survey says":
-  [sums before the test](playbooks/effectiveness-case.md).
+  [sums before the test](../measurement/test-sums-and-claims.md).
 - [Family](playbooks/family-statements.md): "several products", "coming soon".
 - [Split](playbooks/journey-channel-plan.md): "the 60:40"; [odds](
   playbooks/audience-segmentation.md): "why did they lapse"; [reach](
@@ -149,7 +149,6 @@ Playbooks, one per job:
 - [Hand-off](playbooks/team-briefing.md): read to write hand-offs.
 - [Annual plan and 360](playbooks/annual-plan-360.md): read for the year.
 - [Market read](playbooks/market-read-traffic.md): read for rivals' size.
-- [Effectiveness case](playbooks/effectiveness-case.md): read to prove it.
 - [Coaching note](playbooks/coaching-note.md): read to equip coaching.
 - [Product concept](playbooks/product-concept.md): read to test a product.
 - [Naming](playbooks/naming.md): advice only; naming is not sold.
@@ -184,7 +183,6 @@ Frameworks, domain knowledge:
 - [Gulf research](frameworks/gulf-audience-research.md): read to buy it.
 - [Offline](frameworks/offline-and-earned-media.md): read for boards, radio, PR.
 - [Events](frameworks/events-and-sponsorship.md): read to judge a sponsorship.
-- [Lifecycle](frameworks/lifecycle-strategy.md): read for repeat and CRM.
 - [Funnel leaks](frameworks/funnel-conversion-diagnosis.md): read for leaks.
 - [B2B authority](frameworks/thought-leadership-and-partners.md): read.
 - [Media buying brief](frameworks/media-buying-brief.md): read to brief.
@@ -218,7 +216,6 @@ Examples, finished work for fixture clients:
 - [Tharwa pillars](examples/pillars-tharwa-advisory.md): B2B pillars.
 - [Rimal win plan](examples/win-plan-rimal-roastery.md): how we win.
 - [Rimal creators](examples/creator-programme-rimal-roastery.md): creators.
-- [Rimal case](examples/effectiveness-case-rimal-roastery.md): a worked case.
 - [Daleel research](examples/audience-survey-daleel-home-care.md): research.
 - [Daleel offline](examples/offline-plan-daleel-home-care.md): boards.
 - [Sidra Padel](examples/launch-uncertain-date-marjan-dunes.md): gated.

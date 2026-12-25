@@ -65,8 +65,7 @@ does. Starting point, in this order:
    of attorney naming the act) [S5801].
 2. Order of precedence: SOW over MSA only where the SOW says so in
    terms; otherwise MSA wins. Silence breeds disputes.
-3. Services and deliverables as counted nouns ([proposal anatomy](
-   proposal-and-sow-anatomy.md)). Uncounted work is unlimited.
+3. Services and deliverables as counted nouns. Uncounted work is unlimited.
 4. Fees, payment in advance, no tax line (4ru), currency AED.
 5. Client duties: access, approvals within stated days, one named
    approver; free rounds (1 social, 2 website or logo) on clear,

@@ -31,15 +31,9 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
 3. **Decide the play.** Green: grow. Amber: fix the weakest dimension within 30
    days. Red: save plan, Managing Director informed within one working day. Done
    when the play and an owner are in the plan.
-4. **Write or refresh the `account-plan`**
-   ([template](../templates/account-plan.md)): goals, health, risks, stakeholder
-   changes, growth options, next actions. Done when the Managing Director has
-   signed it off (they own its sign-off).
-   Fill its **Quarterly review** section from the last signed `roadmap-90d`:
-   one row for every objective (objective, measure, target, result, source,
-   what changes next quarter), none left out. The shape refuses a plan whose
-   rows are fewer than the roadmap's objectives. Done when the rows match the
-   roadmap's objective count and each result names its source.
+4. **Record the account's state**: goals, health, risks, stakeholder
+   changes, growth options and next actions, for every objective of the
+   last signed `roadmap-90d`, none left out, each result with its source.
 5. **Send the quarterly review** (QBR) in writing to the economic buyer and
    the day-to-day contact, signed by the Managing Director; the Performance
    Lead checks the results. Three parts: (1) results
