@@ -19,7 +19,6 @@ const got = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n')
 
 test('the case ran', () => { assert.equal(r.status, 0, r.stderr); });
 test('the plan has a script for every video and no video is made', () => {
-  // package 1 of org/packages.json: 12 pieces, 3 motion + 3 cinematic
   assert.equal(got.plan.pieces, 12);
   assert.equal(got.plan.videos, 6);
   assert.equal(got.plan.videosMade, 0);

@@ -6,8 +6,7 @@
 // can never differ. Pure: nothing here runs a model or writes a file.
 import { CARD_ART, CARD_GATES } from './gate-rules-card.mjs';
 import { CONCEPT_GATES } from './gate-rules-concept.mjs';
-import { briefFaults, gradeFaults, producedFaults }
-  from './make-facts.mjs';
+import { briefFaults, producedFaults } from './make-facts.mjs';
 
 /** The gates of a made document of any other artifact (make's own
  * check before the sign-off, LEDGER 4pt). ctx: { m, order, body,
@@ -27,9 +26,6 @@ export const DOCUMENT_GATES = [
     checks: 'In a client brief, a counted line in the service lines or '
       + 'the hero stock names each product it counts.',
     run: (c) => briefFaults(c.artifact, c.body) },
-  { id: 'build-grade', ledger: '4ji', by: 'code',
-    checks: 'A website build records its Grade and its Review loop.',
-    run: (c) => gradeFaults(c.artifact, c.body) },
 ];
 
 /** Each gated step's gates. `*`: every other made document. */

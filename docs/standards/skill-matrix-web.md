@@ -525,7 +525,6 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   frameworks/style-materials.md, playbooks/hero-first.md,
   playbooks/eight-widths.md
 - Backed by: skills/web-developer/playbooks/brief-to-build.md,
-  skills/web-developer/examples/zahra-website-build.md,
   packages/proof-clinic/PROOF.md, packages/proof-cafe/PROOF.md,
   packages/proof-law/PROOF.md
 - Gap: Three proof sites (clinic, cafe, law) were built from briefs by workers

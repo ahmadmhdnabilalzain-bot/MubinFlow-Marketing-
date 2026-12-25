@@ -11,7 +11,6 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 // Every page that shows or fills a whole website (LEDGER 5bb).
 export const isSite = (text) =>
   /^# .*\(`(website-concept|website-build|landing-page-build)`\)$/m.test(text)
-  || /^# Website motion \(`website-motion`\)$/m.test(text)
   || /^Artifact id `(website-build|landing-page-build)`/m.test(text)
   || /^# Template: website-concept$/m.test(text);
 const DEPTH = new RegExp('^[- ]*Depth[^:\\n]{0,30}:[^\\n]*'
@@ -28,7 +27,11 @@ const pages = ['examples', 'templates'].flatMap((kind) => fs.readdirSync(
 
 test('every website example and template names its depth', () => {
   const sites = pages.filter((f) => isSite(read(f)));
-  assert.ok(sites.length >= 6, sites.join(' '));
+  assert.deepEqual([...sites].sort(), [
+    'skills/creative-director/examples/qahwa-hadi-website-concept.md',
+    'skills/creative-director/templates/website-concept.md',
+    'skills/web-developer/examples/zahra-website-build.md',
+    'skills/web-developer/templates/website-build.md']);
   assert.deepEqual(sites.filter((f) => !namesDepth(read(f))), []);
 });
 

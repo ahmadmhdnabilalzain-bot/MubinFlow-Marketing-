@@ -9,7 +9,6 @@ export const WHY = {
     + 'regenerate: the fee model enum still lists retainer',
 };
 export const ALLOW = {
-  'skills/document-shapes/proposal.json': ['contract', ['retainer']],
   'skills/community/library/j5/code-and-report-comments.md':
     ['report', ['month-to-month']],
   'skills/copywriter/examples/bayan-website-copy.md':

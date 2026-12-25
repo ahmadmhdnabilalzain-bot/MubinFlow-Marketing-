@@ -83,6 +83,10 @@ export async function marketingPackGateCheck(env: MarketingToolEnv,
   const { artifact } = i.document.envelope;
   const { faults } = await marketingRunPackGates(artifact, i.document.body);
   if (artifact === "website-build") {
+    const body = i.document.body as Body;
+    if (!body["grade"] || !body["reviewLoop"]) {
+      faults.push("## Grade and ## Review loop are both needed (4ji)");
+    }
     faults.push(...await builtFaults(env));
   }
   if (faults.length === 0) return null;
