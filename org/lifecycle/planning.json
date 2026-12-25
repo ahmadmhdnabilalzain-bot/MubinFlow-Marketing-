@@ -2,7 +2,6 @@
   "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
   "stage": "planning",
   "order": [
-    "service-plan",
     "project-plan",
     "task-log",
     "status-report",
@@ -10,13 +9,6 @@
     "request-routing"
   ],
   "artifacts": {
-    "service-plan": {
-      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
-      "cadence": "once",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
-    },
     "project-plan": {
       "needs": [
         { "artifact": "roadmap-90d", "status": "signed-off" },
@@ -27,7 +19,6 @@
         },
         { "artifact": "client-brief", "status": "signed-off" },
         { "artifact": "onboarding-pack", "status": "signed-off" },
-        { "artifact": "resource-confirmation", "status": "draft" },
         { "artifact": "content-pillars", "status": "signed-off" }
       ],
       "cadence": "once",
@@ -52,7 +43,6 @@
     "work-request": {
       "needs": [
         { "artifact": "client-brief", "status": "signed-off" },
-        { "artifact": "proposal-draft", "status": "draft" },
         { "artifact": "marketing-strategy", "status": "signed-off" }
       ],
       "cadence": "on-event",
@@ -61,19 +51,10 @@
     },
     "request-routing": {
       "needs": [
-        { "artifact": "proposal-draft", "status": "draft" },
         { "artifact": "roadmap-90d", "status": "signed-off" },
         { "artifact": "work-request", "status": "draft" }
       ],
-      "needsWhen": [
-        {
-          "artifact": "service-plan",
-          "status": "signed-off",
-          "when": "the client bought one service alone",
-          "whenId": "service-sold-alone",
-          "holdsWhen": ["standalone"]
-        }
-      ],
+      "needsWhen": [],
       "cadence": "on-event",
       "clientApproval": "always",
       "release": true,

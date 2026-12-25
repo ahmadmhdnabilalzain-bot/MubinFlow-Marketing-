@@ -8,27 +8,6 @@
   "business-read-review": "client-brief"
  },
  "artifacts": {
-  "proposal-draft": {
-   "actions": [],
-   "guides": [
-    "skills/managing-director/templates/proposal-draft.md",
-    "skills/managing-director/frameworks/proposal-and-sow-anatomy.md"
-   ]
-  },
-  "proposal": {
-   "actions": [],
-   "guides": [
-    "skills/managing-director/frameworks/proposal-and-sow-anatomy.md",
-    "skills/managing-director/checklists/proposal-checks.md"
-   ]
-  },
-  "security-questionnaire-answers": {
-   "actions": [],
-   "guides": [
-    "skills/operations-manager/templates/security-questionnaire-answers.md",
-    "skills/operations-manager/frameworks/questionnaire-answers-structure.md"
-   ]
-  },
   "client-brief": {
    "actions": ["client-question"],
    "guides": [
@@ -52,13 +31,6 @@
     "skills/client-onboarding/frameworks/enterprise-onboarding.md",
     "skills/client-onboarding/checklists/pre-handoff.md",
     "skills/client-onboarding/checklists/onboarding-metrics.md"
-   ]
-  },
-  "resource-confirmation": {
-   "actions": [],
-   "guides": [
-    "skills/operations-manager/templates/resource-confirmation.md",
-    "skills/operations-manager/frameworks/resource-models.md"
    ]
   },
   "arabic-brand-sheet": {
@@ -110,21 +82,6 @@
     "skills/ppc-specialist/playbooks/paid-media-plan.md"
    ]
   },
-  "assessment-conversion": {
-   "actions": [],
-   "guides": [
-    "skills/cro-specialist/templates/assessment-conversion.md",
-    "skills/cro-specialist/playbooks/store-conversion.md"
-   ]
-  },
-  "assessment-lifecycle": {
-   "actions": [],
-   "guides": [
-    "skills/crm-email/templates/assessment-lifecycle.md",
-    "skills/crm-email/playbooks/lifecycle-report.md",
-    "skills/crm-email/checklists/signoff-review.md"
-   ]
-  },
   "assessment-website": {
    "actions": [],
    "guides": [
@@ -144,14 +101,6 @@
    "guides": [
     "skills/account-manager/templates/agency-recommendation.md",
     "skills/account-manager/checklists/recommendation-checks.md"
-   ]
-  },
-  "cost-model": {
-   "actions": [],
-   "guides": [
-    "skills/costing/templates/cost-model.md",
-    "skills/costing/playbooks/cost-the-post-mix.md",
-    "skills/costing/library/g5/music-licence-costing.md"
    ]
   },
   "research-dossier": {
@@ -434,21 +383,6 @@
     "skills/cro-specialist/templates/cro-audit.md"
    ]
   },
-  "experiment-plan": {
-   "actions": [],
-   "guides": [
-    "skills/cro-specialist/playbooks/experiment-plan.md",
-    "skills/cro-specialist/frameworks/bilingual-experiment-design.md",
-    "skills/cro-specialist/frameworks/marketplace-and-interference-tests.md"
-   ]
-  },
-  "landing-page-spec": {
-   "actions": [],
-   "guides": [
-    "skills/cro-specialist/playbooks/landing-page-spec.md",
-    "skills/cro-specialist/templates/landing-page-spec.md"
-   ]
-  },
   "landing-page-build": {
    "actions": [],
    "guides": [
@@ -560,16 +494,6 @@
     "skills/project-manager/playbooks/launch-runbook.md"
    ]
   },
-  "lifecycle-map": {
-   "actions": [],
-   "guides": [
-    "skills/crm-email/playbooks/lifecycle-map.md",
-    "skills/crm-email/templates/lifecycle-map.md",
-    "skills/crm-email/checklists/flow-go-live.md",
-    "skills/crm-email/checklists/pre-send.md",
-    "skills/crm-email/library/e3/chatbot-voice-callback.md"
-   ]
-  },
   "optimisation-plan": {
    "actions": [],
    "guides": ["skills/performance-lead/templates/optimisation-plan.md"]
@@ -623,28 +547,12 @@
     "skills/measurement/google-ads-upload-errors.md"
    ]
   },
-  "lifecycle-report": {
-   "actions": ["report"],
-   "guides": [
-    "skills/crm-email/playbooks/lifecycle-report.md",
-    "skills/crm-email/templates/lifecycle-report.md",
-    "skills/crm-email/checklists/governance-review.md",
-    "skills/crm-email/checklists/incident-containment.md"
-   ]
-  },
   "client-report": {
    "actions": ["report"],
    "guides": [
     "skills/marketing-analyst/playbooks/monthly-client-report.md",
     "skills/marketing-analyst/templates/client-report.md",
     "skills/measurement/SKILL.md"
-   ]
-  },
-  "effectiveness-case": {
-   "actions": [],
-   "guides": [
-    "skills/marketing-analyst/playbooks/effectiveness-case.md",
-    "skills/marketing-analyst/templates/effectiveness-case.md"
    ]
   },
   "client-update": {
@@ -654,25 +562,11 @@
     "skills/account-manager/frameworks/client-context.md"
    ]
   },
-  "account-plan": {
-   "actions": [],
-   "guides": [
-    "skills/account-manager/playbooks/inherited-account-and-billing.md",
-    "skills/account-manager/playbooks/account-health.md"
-   ]
-  },
   "escalation": {
    "actions": [],
    "guides": [
     "skills/account-manager/playbooks/escalation-talks.md",
     "skills/account-manager/templates/escalation.md"
-   ]
-  },
-  "ops-review": {
-   "actions": [],
-   "guides": [
-    "skills/operations-manager/playbooks/ops-review.md",
-    "skills/operations-manager/templates/ops-review.md"
    ]
   },
   "usage-report": {
@@ -687,27 +581,6 @@
    "guides": [
     "skills/operations-manager/playbooks/sop-writing.md",
     "skills/operations-manager/templates/sop.md"
-   ]
-  },
-  "agency-scorecard": {
-   "actions": [],
-   "guides": [
-    "skills/managing-director/templates/agency-scorecard.md",
-    "skills/managing-director/playbooks/monthly-agency-review.md"
-   ]
-  },
-  "service-plan": {
-   "actions": [],
-   "guides": [
-    "skills/project-manager/templates/service-update.md",
-    "skills/project-manager/templates/service-plan.md"
-   ]
-  },
-  "service-update": {
-   "actions": [],
-   "guides": [
-    "skills/project-manager/templates/service-update.md",
-    "skills/project-manager/templates/service-plan.md"
    ]
   },
   "logo-brief": {

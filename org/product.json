@@ -108,10 +108,6 @@
           "when": "in-scope"
         },
         {
-          "artifact": "lifecycle-map",
-          "when": "in-scope"
-        },
-        {
           "artifact": "paid-media-plan",
           "when": "in-scope"
         }
@@ -250,12 +246,7 @@
       "refund": "none",
       "gesture": "Pay the full price after intake, before any concept.",
       "note": "No cancellation and no refund of work in progress (LEDGER 4ea).",
-      "documents": [
-        {
-          "artifact": "service-plan",
-          "when": "in-scope"
-        }
-      ]
+      "documents": []
     },
     "concepts": {
       "person": "client",
@@ -286,9 +277,7 @@
     "status": {
       "person": "client",
       "gesture": "Read the written update on a paid order.",
-      "shows": [
-        "service-update"
-      ]
+      "shows": []
     }
   }
 }

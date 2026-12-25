@@ -1,25 +1,10 @@
 import type { MarketingEntry } from "./marketing-entry";
 import type { MarketingArtifactId } from "./marketing-org";
 import {
-  MARKETING_EFFECTIVENESS_CASE_HEADER,
-  MARKETING_EFFECTIVENESS_CASE_SECTIONS,
-  MarketingEffectivenessCase,
-} from "./marketing-art-effectiveness-case";
-import {
   MARKETING_CLIENT_REPORT_HEADER,
   MARKETING_CLIENT_REPORT_SECTIONS,
   MarketingClientReport,
 } from "./marketing-art-client-report";
-import {
-  MARKETING_ACCOUNT_PLAN_HEADER,
-  MARKETING_ACCOUNT_PLAN_SECTIONS,
-  MarketingAccountPlan,
-} from "./marketing-art-account-plan";
-import {
-  MARKETING_AGENCY_SCORECARD_HEADER,
-  MARKETING_AGENCY_SCORECARD_SECTIONS,
-  MarketingAgencyScorecard,
-} from "./marketing-art-agency-scorecard";
 import {
   MARKETING_CLIENT_UPDATE_HEADER,
   MARKETING_CLIENT_UPDATE_SECTIONS,
@@ -30,11 +15,6 @@ import {
   MARKETING_ESCALATION_SECTIONS,
   MarketingEscalation,
 } from "./marketing-art-escalation";
-import {
-  MARKETING_OPS_REVIEW_HEADER,
-  MARKETING_OPS_REVIEW_SECTIONS,
-  MarketingOpsReview,
-} from "./marketing-art-ops-review";
 import {
   MARKETING_SOP_HEADER,
   MARKETING_SOP_SECTIONS,
@@ -76,11 +56,6 @@ import {
   MarketingPaidReport,
 } from "./marketing-art-paid-report";
 import {
-  MARKETING_LIFECYCLE_REPORT_HEADER,
-  MARKETING_LIFECYCLE_REPORT_SECTIONS,
-  MarketingLifecycleReport,
-} from "./marketing-art-lifecycle-report";
-import {
   MARKETING_LEARNING_LOG_HEADER,
   MARKETING_LEARNING_LOG_SECTIONS,
   MarketingLearningLog,
@@ -90,11 +65,6 @@ import {
   MarketingMeetingNotes,
 } from "./marketing-art-meeting-notes";
 
-import {
-  MARKETING_SERVICE_UPDATE_HEADER,
-  MARKETING_SERVICE_UPDATE_SECTIONS,
-  MarketingServiceUpdate,
-} from "./marketing-art-service-update";
 // Artifact ids that belong in this map:
 // optimisation-plan, performance-dashboard, performance-report,
 // social-report, ranking-report, paid-report, lifecycle-report,
@@ -103,30 +73,15 @@ import {
 // learning-log, meeting-notes.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_RESULTS = {
-  "service-update": {
-    schema: MarketingServiceUpdate,
-    sections: MARKETING_SERVICE_UPDATE_SECTIONS,
-    header: MARKETING_SERVICE_UPDATE_HEADER,
-  },
   "client-report": {
     schema: MarketingClientReport,
     sections: MARKETING_CLIENT_REPORT_SECTIONS,
     header: MARKETING_CLIENT_REPORT_HEADER,
   },
-  "effectiveness-case": {
-    schema: MarketingEffectivenessCase,
-    sections: MARKETING_EFFECTIVENESS_CASE_SECTIONS,
-    header: MARKETING_EFFECTIVENESS_CASE_HEADER,
-  },
   "client-update": {
     schema: MarketingClientUpdate,
     sections: MARKETING_CLIENT_UPDATE_SECTIONS,
     header: MARKETING_CLIENT_UPDATE_HEADER,
-  },
-  "account-plan": {
-    schema: MarketingAccountPlan,
-    sections: MARKETING_ACCOUNT_PLAN_SECTIONS,
-    header: MARKETING_ACCOUNT_PLAN_HEADER,
   },
   "escalation": {
     schema: MarketingEscalation,
@@ -138,11 +93,6 @@ export const MARKETING_STAGE_RESULTS = {
     sections: MARKETING_MEETING_NOTES_SECTIONS,
     header: MARKETING_MEETING_NOTES_HEADER,
   },
-  "ops-review": {
-    schema: MarketingOpsReview,
-    sections: MARKETING_OPS_REVIEW_SECTIONS,
-    header: MARKETING_OPS_REVIEW_HEADER,
-  },
   "sop": {
     schema: MarketingSop,
     sections: MARKETING_SOP_SECTIONS,
@@ -152,11 +102,6 @@ export const MARKETING_STAGE_RESULTS = {
     schema: MarketingUsageReport,
     sections: MARKETING_USAGE_REPORT_SECTIONS,
     header: MARKETING_USAGE_REPORT_HEADER,
-  },
-  "agency-scorecard": {
-    schema: MarketingAgencyScorecard,
-    sections: MARKETING_AGENCY_SCORECARD_SECTIONS,
-    header: MARKETING_AGENCY_SCORECARD_HEADER,
   },
   "optimisation-plan": {
     schema: MarketingOptimisationPlan,
@@ -187,11 +132,6 @@ export const MARKETING_STAGE_RESULTS = {
     schema: MarketingPaidReport,
     sections: MARKETING_PAID_REPORT_SECTIONS,
     header: MARKETING_PAID_REPORT_HEADER,
-  },
-  "lifecycle-report": {
-    schema: MarketingLifecycleReport,
-    sections: MARKETING_LIFECYCLE_REPORT_SECTIONS,
-    header: MARKETING_LIFECYCLE_REPORT_HEADER,
   },
   "learning-log": {
     schema: MarketingLearningLog,

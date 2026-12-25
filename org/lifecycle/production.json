@@ -392,8 +392,6 @@
       "releasedBy": "client",
       "feeds": [
         "content-calendar",
-        "landing-page-spec",
-        "lifecycle-map",
         "video-brief",
         "paid-media-plan"
       ]
