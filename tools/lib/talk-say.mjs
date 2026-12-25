@@ -63,8 +63,7 @@ export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
       `${DATA} ${FORM.confirm}`, shown(t, spec.shown?.() ?? answer)))),
     rule: rule
       ?? ((t) => say(t.ruler, `${DATA} ${FORM.rule}`, shown(t, t.answer))),
-    have: (who, t) => say(who, `${DATA} ${FORM.have}`,
-      dataOf({ ruling: t.answer })) });
+    have: ruleAndHave(say).have });
 }
 
 /** What one piece of work's talk keeps in a file, written after every
