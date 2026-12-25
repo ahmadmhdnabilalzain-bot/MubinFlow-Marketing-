@@ -10,6 +10,7 @@ import { askedIn, MANY_TALKS } from './lib/open-talk.mjs';
 import { folderTalkProblems, orderTalkProblems }
   from './lib/talk-gate.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
+import { had } from './lib/had-testkit.mjs';
 
 const ask = (to, question = 'What should I know?') =>
   JSON.stringify({ ask: { to, question } });
@@ -131,7 +132,7 @@ test('random rings of questions always end with every talk confirmed',
       const w = openTalkWorld();
       let left = 6;
       const say = (c) => {
-        if (c.task.includes('was ruled on')) return 'I have it.';
+        if (c.task.includes('was ruled on')) return had('I have it.');
         if (asked(c)) return random() < 0.7 || left-- <= 0
           ? 'SETTLED: taken.\nDone.'
           : ask(/with ([a-z-]+) \(answered\)/.exec(c.task)[1]);

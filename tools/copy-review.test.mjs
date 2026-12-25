@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { editedPage, editFiled } from './lib/copy-edits.mjs';
 import { reviewPages, reviewBlocked, scoresIn } from './lib/copy-review.mjs';
+import { had } from './lib/had-testkit.mjs';
 
 const page = (name, english) => ({ name, en: { english, heading: 'H' } });
 const edit = { page: 'B', from: 'and reels', to: '', why: 'not built' };
@@ -51,6 +52,14 @@ test('a page under 90 goes to its writer; again when it falls again,\n'
   assert.equal(last.state, 'confirmed');
   assert.equal(last.turns.filter((x) => x.kind === 'confirm').length, 2);
   assert.match(sent.at(-1)[1], /The ruling, which you follow/);
+  // the ruled page is held by its ruling: no fourth talk, no new pay
+  const paid = sent.length;
+  for (let i = 0; i < 2; i += 1) {
+    got = await reviewPages(got.pages, got.record, io);
+  }
+  assert.equal(got.record.talks.length, 3);
+  assert.equal(sent.length, paid);
+  assert.equal(ruled.length, 1);
   // another page's first fall is not already spent
   const other = await reviewPages([page('C', 'c')], got.record,
     { ...io, ask: async () => '## C\nSCORE: 71/100\n1. no proof',
@@ -77,7 +86,7 @@ test('a refused rewrite is recorded and the other pages still go',
       confirm: async (pages) => pages.map((p) => `## ${p.name}\n1: ${
         p.name === 'A' ? 'not, the page is unchanged' : 'mended'}`).join('\n'),
       rule: async () => 'The page stands until its facts are filed.',
-      have: async () => 'I have the ruling.',
+      have: async () => had('I have the ruling.'),
       rewrite: async (name) => {
         if (name === 'A') throw new Error('still wrong after 2 repairs');
         return page(name, 'new');

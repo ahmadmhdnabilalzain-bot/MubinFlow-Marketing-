@@ -7,6 +7,7 @@ import { finish, runCards } from '../lib/cards-run.mjs';
 import { MODELS, ownOrder } from '../lib/cards-test-kit.mjs';
 import { rankSystem } from '../lib/concept-select.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 /** The ranker never passes the card with this headline once reviewing. */
 function marking(order, low) {
@@ -14,7 +15,7 @@ function marking(order, low) {
   let reviewing = false;
   return async (q) => {
     if (q.task.startsWith(TALK_FORM.rule)) return { text: 'REJECT: drop.' };
-    if (q.task.startsWith(TALK_FORM.have)) return { text: 'I have it.' };
+    if (q.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
     reviewing ||= /notes: stand-in score/.test(q.task);
     const r = await real(q);
     if (!low || !reviewing || q.system !== rankSystem) return r;

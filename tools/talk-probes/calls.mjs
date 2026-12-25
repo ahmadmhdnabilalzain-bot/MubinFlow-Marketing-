@@ -8,7 +8,7 @@ import fs from 'node:fs';
  * word for word from the code (a knowledge pack may use the same words
  * apart). Every other call is the step's own, made today too. */
 const TALK = new RegExp(['settled\\\\*":true\\|false', 'Rule on this talk',
-  'Say in one line that you have this ruling', 'Confirm or not\\. You raised',
+  'Say whether you have this ruling', 'Confirm or not\\. You raised',
   'did not agree after three rounds', 'manager above you has ruled',
   'Your manager has ruled', 'matter went unsettled three times',
   'Two seats of a UAE marketing agency did', 'refused a change set three',

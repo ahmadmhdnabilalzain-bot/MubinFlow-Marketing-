@@ -8,20 +8,28 @@ const said = (v) => (v.outcome === 'win' ? 'it beats the rival'
   : `it falls short: ${(v.falls ?? []).map((f) => f.criterion).join(', ')
     || v.outcome}`);
 
-/** Runs the talk on the verdict `v` just filed in `file`. */
-export async function pairTalk(file, v, { maker, say }) {
+/** Runs the talk on the verdict `v` just filed in `file`. A beat that
+ * words its verdict differently says what `passed`, what was found
+ * (`words`), and names its own channel, piece and judge. */
+export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
+  opener = 'creative-director', piece, passed = v.outcome === 'win',
+  words = said(v), handed = `round ${v.round}` }) {
   const rec = readKept(file, {});
   rec.talks ??= [];
-  const base = `${file.split('/').pop().replace(/\.json$/, '')}/pair`;
+  const base = `${piece
+    ?? file.split('/').pop().replace(/\.json$/, '')}/pair`;
   const save = () => keepJson(file, rec);
   const had = latestTalk(rec.talks, base);
-  // a ruling ended this piece's talk: later rounds only file verdicts
-  if (had?.ruler && had.state === 'confirmed') return had;
-  const talk = await judgeTalk(rec.talks, { base, channel: 'pair-judge',
-    opener: 'creative-director', answerer: maker,
-    about: 'our piece judged beside the rival\'s', answer: `round ${v.round}`,
-    look: async () => ({ settled: v.outcome === 'win', words: said(v) }),
-    up: upSeats(say), save });
+  // a ruling covers the points it was given: a win or the same points
+  // filed again need no talk, new points are a new one
+  const ruled = had?.ruler && had.state === 'confirmed';
+  if (ruled && (passed || had.turns.some((x) => x.text === words))) {
+    return had;
+  }
+  const talk = await judgeTalk(rec.talks, { base, channel, opener,
+    answerer: maker, about: 'our piece judged beside the rival\'s', handed,
+    look: async () => ({ settled: passed, words }),
+    up: upSeats(say), save, reopen: ruled });
   save();
   return talk;
 }
