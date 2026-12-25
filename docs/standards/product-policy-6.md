@@ -2,11 +2,6 @@
 
 Part 6 of 7.
 
-#### `channel-runs-paid`
-Row: client-report needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
 #### `logo-not-sold-alone`
 Row: arabic-brand-sheet needs marketing-strategy (signed-off).
 When: the client did not buy a logo alone.
@@ -285,3 +280,9 @@ Client approval: none. Release: yes, by show.
 Screen: shown to the client.
 Needs: performance-report, arabic-brand-sheet (piece-carries-arabic),
 paid-report (channel-runs-paid).
+
+#### `client-update`
+Service: always. Cadence: weekly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: status-report, performance-report.

@@ -20,9 +20,7 @@ the claims and licence logs, and the creative director's note.
    social figures. Cinema is mastered by a house to a DCP. Our films
    top out at 1920 wide (5ay): we make no 2048-wide or 4K cinema
    package, so hold a cinema line that asks more. The index of the
-   standard is [S51]; sizes
-   and the room-level loudness are in
-   [the cinema file](../../platform-specs/ads/broadcast-cinema-and-anghami.md).
+   standard is [S51].
    Cinema loudness is read in the room's own measure (an Leq(m)
    figure), not in -23 LUFS and -1 dBTP, which are broadcast
    figures [S4]. Done when each figure is `given` or `held: line

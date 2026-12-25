@@ -2999,7 +2999,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-3.md",
+   "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-campaign`",
    "services": [
     "seo-geo",
@@ -8930,20 +8930,6 @@
    "byName": true
   },
   {
-   "match": "skills/platform-specs/ads/microsoft-apple-ads.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/platform-specs/ads/noon-talabat-careem.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/platform-specs/ads/tiktok-snap-ads.md",
    "services": [
     "social-content",
@@ -11586,10 +11572,7 @@
    }
   },
   {
-   "match": [
-    "skills/managing-director/templates/proposal-draft.",
-    "md"
-   ],
+   "match": "md",
    "services": [
     "website"
    ],

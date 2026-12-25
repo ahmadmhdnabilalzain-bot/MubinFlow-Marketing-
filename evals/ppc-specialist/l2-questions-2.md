@@ -108,15 +108,6 @@ Expected: A call asset with call reporting on and a 60-second duration, and an
 
 File: library/l2/local-call-lead-assets.md Choosing
 
-### Q34 (selection)
-A start-up with AED 5,000 a month asks for Microsoft Advertising import. Do
-it?
-
-Expected: No. One search engine learned well beats two learned badly; skip it
-  until Google is healthy.
-
-File: library/l2/microsoft-ads-import.md When it earns a place
-
 ### Q35 (selection)
 A fixed-fee service wants prices in the ad. Which asset, and which type does
 not fit?
@@ -161,3 +152,12 @@ Expected: Run the test brief: one channel with a cost target from Google, a cap
   TikTok mismatches the audience.
 
 File: library/l2/other-channel-test-brief.md Choosing
+
+### Q45 (selection)
+A small shop with a new Snapchat pixel and no sales events yet asks for a
+sales campaign. Which objective first?
+
+Expected: Traffic with landing page views, to build the pixel; a purchase
+  goal with no events fails, and sales with pixel purchase waits for enough.
+
+File: library/l2/snapchat-ads-reference.md Choosing

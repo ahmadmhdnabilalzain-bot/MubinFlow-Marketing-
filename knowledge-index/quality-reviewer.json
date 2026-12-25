@@ -1790,7 +1790,7 @@
   ]},
   {"file":
    "review-cinema-frames.md",
-   "hash":"8cee41b954",
+   "hash":"62ffca9d15",
    "tags":[
    "film","cinema","frame","line","read","shot","note","hand"
   ],"sections":[
@@ -1798,13 +1798,13 @@
    [3,2,"Trigger"],
    [11,2,"Inputs"],
    [17,2,"Steps"],
-   [57,2,"Hands and small anatomy"],
-   [75,2,"Choosing"],
-   [88,2,"Decision points"],
-   [98,2,"Quality gate"],
-   [102,2,"Output"],
-   [106,2,"Failure modes"],
-   [112,2,"Effort"]
+   [55,2,"Hands and small anatomy"],
+   [73,2,"Choosing"],
+   [86,2,"Decision points"],
+   [96,2,"Quality gate"],
+   [100,2,"Output"],
+   [104,2,"Failure modes"],
+   [110,2,"Effort"]
   ]},
   {"file":
    "review-design-deliverable.md",

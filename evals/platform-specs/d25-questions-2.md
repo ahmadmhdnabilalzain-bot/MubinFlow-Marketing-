@@ -135,27 +135,6 @@ Expected: 30 seconds or shorter and slower than 5 FPS.
 
 File: ads/display-banners.md
 
-### Q55 (expert)
-Apple Ads image ratio.
-
-Expected: 3:2, 1920 x 1280 to 3840 x 2560.
-
-File: ads/microsoft-apple-ads.md
-
-### Q56 (selection)
-B2B desktop audience: Microsoft?
-
-Expected: Add by importing Google search; not a separate creative build.
-
-File: ads/microsoft-apple-ads.md
-
-### Q57 (expert)
-Why Apple video has no sound.
-
-Expected: Audio does not play.
-
-File: ads/microsoft-apple-ads.md
-
 ### Q61 (expert)
 Google AI ads availability.
 
@@ -177,51 +156,6 @@ Which matching can exact match get?
 Expected: Only queries with direct commercial intent.
 
 File: ads/ai-search-ads.md
-
-### Q67 (expert)
-EBU R 128 target and tolerance.
-
-Expected: -23.0 LUFS; plus or minus 1.0 LU only where not practical
-(live); 0.2 LU for QC meter error.
-
-File: ads/broadcast-cinema-and-anghami.md
-
-### Q68 (selection)
-Cinema in malls: format?
-
-Expected: DCP through a mastering house the client books, with the sales
-  house meter named.
-
-File: ads/broadcast-cinema-and-anghami.md
-
-### Q69 (expert)
-UAE cinema rate card rule.
-
-Expected: One DCP per location, 1998 x 1080, Dolby Stereo at 82 dB.
-
-File: ads/broadcast-cinema-and-anghami.md
-
-### Q70 (expert)
-noon brand ads name rule.
-
-Expected: Brand name and headline in English and Arabic; English used if no
-  Arabic.
-
-File: ads/noon-talabat-careem.md
-
-### Q71 (selection)
-Quick commerce reach: next step?
-
-Expected: Get the specification sheet first.
-
-File: ads/noon-talabat-careem.md
-
-### Q72 (expert)
-Careem splash screen.
-
-Expected: 100 percent share of voice for 3 seconds at launch.
-
-File: ads/noon-talabat-careem.md
 
 ### Q73 (expert)
 IAB DOOH poster spec.

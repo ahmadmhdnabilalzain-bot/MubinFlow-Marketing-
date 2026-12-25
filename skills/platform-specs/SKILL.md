@@ -132,10 +132,6 @@ Paid formats
   building paid creative on either platform.
 - [Display banners](ads/display-banners.md): read when building
   standard banner sizes or HTML5 ads.
-- [noon, talabat and Careem](ads/noon-talabat-careem.md): read when
-  building marketplace or delivery-app brand ads in the UAE.
-- [Microsoft and Apple ads](ads/microsoft-apple-ads.md): read when
-  building Microsoft search or audience ads, or App Store ads.
 - [YouTube](ads/youtube-ctv.md): read when exporting video for YouTube
   formats, on phones and TV screens.
 - [AI answer-surface ads](ads/ai-search-ads.md): read when planning
@@ -143,8 +139,6 @@ Paid formats
 - [Meta Advantage+ creative](ads/meta-advantage-creative.md): read
   when a client asks what Meta may change in a finished ad, or how to
   switch a creative enhancement on or off by API.
-- [TV, cinema and Anghami masters](ads/broadcast-cinema-and-anghami.md):
-  read when mastering a spot for a Gulf channel, cinema or Anghami.
 
 Delivery ceilings
 - [Delivery ceilings](delivery-ceilings.md): read first when choosing

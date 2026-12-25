@@ -83584,7 +83584,7 @@
     "skills/performance-lead/library/l1/short-video-and-b2b-p",
     "latforms.md"
    ],
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
     "at most 20 per cent, not more than once in 7 days (our ",
@@ -84358,22 +84358,6 @@
    ]
   },
   {
-   "id": "skills/platform-specs/ads/broadcast-cinema-and-anghami.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "key per screen [unverified]. An agency never claims a DCP ",
-    "is ⏎ - Radio and Anghami: written specification first; do ",
-    "not reuse the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/platform-specs/ads/ceilings-ads.md",
    "rules": 2,
    "kinds": "all",
@@ -84509,38 +84493,6 @@
     "never 1440 or 4K. A still image may be 1440 x 2560. Same ",
     "ratio, so ⏎ - Facebook in-stream: 16:9 or 1:1, at least ",
     "1080 x 1080; 5 seconds to"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/platform-specs/ads/microsoft-apple-ads.md",
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "- 3 to 15 headlines and 2 to 4 descriptions per ad; each ",
-    "must hold at ⏎ - Image extensions take up to 4 images; ",
-    "each must be a different"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/platform-specs/ads/noon-talabat-careem.md",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "- Square and rectangle logos only; rectangle at most 1:2. ",
-    "⏎ must work without sound, no subtitles. Text and audio in ",
-    "English."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85671,7 +85623,7 @@
   },
   {
    "id": "skills/ppc-specialist/frameworks/trademark-policy.md",
-   "rules": 10,
+   "rules": 7,
    "kinds": "social-campaigns",
    "words": [
     "- Clarity: the ad and the page must be clear on whether ",
@@ -85693,22 +85645,6 @@
     "change only on 1 January, 1 April, 1 July and 1 October, ",
     "with at least ⏎ business to the user. A message from the ",
     "user is never charged [S16900]."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ppc-specialist/library/app-ads/apple-ads.md",
-   "rules": 4,
-   "kinds": "social-campaigns",
-   "words": [
-    "figures; do not quote them as benchmarks for a client. ",
-    "[S41108] ⏎ 3. **Competitor**: only if the client agrees; ",
-    "guideline 2.3.7 bars"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86217,21 +86153,6 @@
     "conversions, or purchases that never reach Meta. The ",
     "pack's ⏎ fourth argument of `fbq('track', ...)`) must ",
     "equal the server's"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ppc-specialist/library/l2/microsoft-ads-import.md",
-   "rules": 4,
-   "kinds": "social-campaigns",
-   "words": [
-    "extra work, or when a Google Ads build must be copied to a ",
-    "second ⏎ a mirror you never touch [judgment]."
    ],
    "check": "review",
    "reasonKey": "guidance",

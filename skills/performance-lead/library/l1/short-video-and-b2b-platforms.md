@@ -60,21 +60,6 @@ strategy [judgment]; combine with Search for the same buyers.
 Trap: comparing LinkedIn cost per lead with Meta's; the lead's job
 title is the value (see [lead quality][lq] in the pack).
 
-## Microsoft Advertising and Apple Ads
-
-Neither platform's help pages loaded as readable text in this
-session (not read). Method [judgment]:
-- Microsoft: treat as a Search extension for desktop, work-hour and
-  older audiences; import the Google Search campaigns, then re-check
-  match types, negatives, location and conversion goals one by one,
-  because import copies settings, not outcomes. Needs the client's own
-  account, opened by them.
-- Apple search ads: for app installs only; keyword intent, brand
-  versus generic split, and a brand-protect campaign. Judge by cost
-  per install and by the post-install event, not taps.
-Get volumes and UAE availability from the platform's own tool on the
-day; do not quote them.
-
 ## Choosing
 
 - Cafe chain, young audience, reach plus offers. Fits: TikTok Maximum Results
@@ -83,12 +68,9 @@ day; do not quote them.
 - B2B software, buyers with job titles. Fits: LinkedIn cost cap on lead forms.
   Does not fit: TikTok conversion campaigns. Near alternative: Google Search:
   capture intent first; LinkedIn after.
-- Fintech app install. Fits: Apple Ads for iOS plus Google App. Does not fit:
+- Fintech app install. Fits: Google app campaigns. Does not fit:
   Display reach. Near alternative: Meta app ads: add once install cost is
   known.
-- Professional services, desktop buyers. Fits: Microsoft import of the Google
-  Search set. Does not fit: Standalone new build. Near alternative: Skip: if
-  the Google budget is under AED 100 a day.
 - Premium retail, new brand, AED 80 a day. Fits: One channel only. Does not
   fit: Three channels at AED 27 each. Near alternative: Split: each learner
   starves.

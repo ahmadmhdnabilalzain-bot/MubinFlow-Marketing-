@@ -1120,17 +1120,16 @@
   ]},
   {"file":
    "short-video-and-b2b-platforms.md",
-   "hash":"9a7cc2c11c",
+   "hash":"59c8fa6e7e",
    "tags":[
-   "cost","budget","results","linkedin","lead","tiktok","google",
-   "learning"
+   "cost","budget","results","linkedin","lead","tiktok","learning",
+   "target"
   ],"sections":[
    [1,1,"TikTok, Snapchat, LinkedIn, Microsoft and Apple: levers…"],
    [13,2,"TikTok [S9011]"],
    [35,2,"Snapchat"],
    [45,2,"LinkedIn [S9012][S9013]"],
-   [63,2,"Microsoft Advertising and Apple Ads"],
-   [78,2,"Choosing"]
+   [63,2,"Choosing"]
   ]},
   {"file":
    "verification.md",

@@ -662,43 +662,43 @@
  "segments": {
   "website/studies": {
    "files": 2735,
-   "bytes": 15223753
+   "bytes": 15223682
   },
   "logo-and-identity/studies": {
    "files": 2219,
-   "bytes": 11085784
+   "bytes": 11085791
   },
   "social-content/studies": {
    "files": 2485,
-   "bytes": 12740635
+   "bytes": 12735811
   },
   "social-campaigns/studies": {
-   "files": 2602,
-   "bytes": 13365886
+   "files": 2600,
+   "bytes": 13348025
   },
   "website/craft": {
    "files": 1661,
-   "bytes": 10817919
+   "bytes": 10817717
   },
   "logo-and-identity/craft": {
    "files": 883,
-   "bytes": 5988794
+   "bytes": 5988667
   },
   "social-content/craft": {
    "files": 1569,
-   "bytes": 10330961
+   "bytes": 10330359
   },
   "seo-geo/craft": {
    "files": 922,
-   "bytes": 6409544
+   "bytes": 6408742
   },
   "social-campaigns/craft": {
-   "files": 1567,
-   "bytes": 10400054
+   "files": 1564,
+   "bytes": 10381227
   },
   "ugc-photo-video/craft": {
    "files": 1477,
-   "bytes": 10040621
+   "bytes": 10040019
   },
   "website/order-steps": {
    "files": 58,
@@ -726,59 +726,59 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 276688
+   "bytes": 276449
   },
   "ugc-photo-video/studies": {
    "files": 938,
-   "bytes": 5321026
+   "bytes": 5316202
   },
   "seo-geo/studies": {
-   "files": 791,
-   "bytes": 4396532
+   "files": 789,
+   "bytes": 4384440
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 258035
+   "bytes": 257796
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 205804
+   "bytes": 205565
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 218296
+   "bytes": 218057
   },
   "website/review-bar": {
    "files": 280,
-   "bytes": 1507495
+   "bytes": 1507371
   },
   "logo-and-identity/review-bar": {
    "files": 247,
-   "bytes": 1399792
+   "bytes": 1399668
   },
   "social-content/review-bar": {
    "files": 275,
-   "bytes": 1500780
+   "bytes": 1500656
   },
   "seo-geo/review-bar": {
    "files": 254,
-   "bytes": 1446574
+   "bytes": 1446450
   },
   "social-campaigns/review-bar": {
    "files": 283,
-   "bytes": 1533467
+   "bytes": 1533343
   },
   "ugc-photo-video/review-bar": {
    "files": 265,
-   "bytes": 1476981
+   "bytes": 1476857
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 234674
+   "bytes": 234435
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 198559
+   "bytes": 198320
   },
   "website/taste": {
    "files": 91,
@@ -11695,52 +11695,52 @@
     ],
     "product-policy-2.md": [
      "The product policy map, part 2",
-     "Overtime or extra capacity",
-     "f75d6c0331b5cdc5",
+     "Reorder a queue, hold at a WIP cap, move a due...",
+     "58e8db439f5353a6",
      "rules",
-     5390
+     5128
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Pause own campaign when a stop rule trips",
-     "ddc6850e7ce70ac6",
+     "Auto-optimise bids and budgets in limits",
+     "4ac534cd25591002",
      "rules",
-     5626
+     5843
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Sign off own work",
-     "e2a0d4aa9187b656",
+     "Launch or edit campaigns, spend or publish (str...",
+     "c3ed7de147ad8de7",
      "rules",
-     8235
+     8211
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Row: website-build needs website-motion (signed...",
-     "24fc47ddb409805e",
+     "Row: community-rules needs arabic-brand-sheet (...",
+     "dc97712b0e4c1a52",
      "rules",
-     9846
+     9812
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: client-report needs paid-report (signed-off).",
-     "8636fa8f0c198942",
+     "Row: arabic-brand-sheet needs marketing-strateg...",
+     "4a047d73138fcda7",
      "rules",
-     8427
+     8440
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
-     "Service: always. Cadence: weekly.",
-     "6612e5c5c4a4a0f4",
+     "Service: always. Cadence: on-event.",
+     "a4036bb601f4597d",
      "rules",
-     7661
+     7488
     ],
     "product-policy.md": [
      "The product policy map",
      "Generated from `org/` by `tools/gen-product-pol...",
-     "6bcc6c3e98e496c0",
+     "cf7ca4549638e9bc",
      "rules",
-     9385
+     9409
     ],
     "quality-bar.md": [
      "Standard: the quality bar",
@@ -12980,9 +12980,9 @@
     "paid-in-answers.md": [
      "Paid placements in AI answers",
      "Verified: 2026-12-14. Ads inside AI answers are...",
-     "b28f039a810e4e37",
+     "0957053ef8d85eb9",
      "craft",
-     11436
+     10761
     ],
     "playbooks": {
      "audit.md": [
@@ -17377,9 +17377,9 @@
     "change-watch.md": [
      "Change watch: dated rule changes and how the pa...",
      "Verified: 2026-12-14. Next full review: 2027-03...",
-     "b0ca6e759e8aff93",
+     "d5650f5b391626cb",
      "craft",
-     7323
+     7196
     ],
     "child-product-claims.md": [
      "Claims on products for babies and children",
@@ -23760,10 +23760,10 @@
       ],
       "dcp-delivery.md": [
        "DCP delivery for cinema",
-       "Verified: 2026-12-14. Topic T60. The ad-slot sp...",
-       "63117a7db0834be3",
+       "Verified: 2026-12-14. Topic T60. This file covers",
+       "31c6ca14fe9e6ada",
        "studies",
-       3961
+       3883
       ],
       "event-and-documentary-plan.md": [
        "Event, documentary and live: the multi-camera plan",
@@ -32483,9 +32483,9 @@
       "short-video-and-b2b-platforms.md": [
        "TikTok, Snapchat, LinkedIn, Microsoft and Apple...",
        "Verified: 2026-12-14. Read when a brief asks fo...",
-       "fe796e95ee62150b",
+       "5ea266a8f5842440",
        "studies",
-       4948
+       4010
       ],
       "verification.md": [
        "Verification: brand safety, viewability, invali...",
@@ -32838,9 +32838,9 @@
     "SKILL.md": [
      "Platform specs",
      "One place for sizes and limits, so no role pack...",
-     "5d162fd81b3676d2",
+     "299a17e085f89ac9",
      "craft",
-     8765
+     8365
     ],
     "ads": {
      "ai-search-ads.md": [
@@ -32849,13 +32849,6 @@
       "2d57f1840764778d",
       "craft",
       5782
-     ],
-     "broadcast-cinema-and-anghami.md": [
-      "Masters for UAE TV, cinema and Gulf audio",
-      "Verified: 2026-12-14",
-      "e08525d0110645c7",
-      "craft",
-      6267
      ],
      "ceilings-ads.md": [
       "Paid delivery ceilings",
@@ -32933,20 +32926,6 @@
       "5762f42eb2a6674b",
       "craft",
       5666
-     ],
-     "microsoft-apple-ads.md": [
-      "Microsoft Advertising and Apple Ads",
-      "Verified: 2026-12-14",
-      "00fc32e691632d0c",
-      "craft",
-      5520
-     ],
-     "noon-talabat-careem.md": [
-      "noon Ads, talabat and Careem Ads",
-      "Verified: 2026-12-14",
-      "eedc51e3f498a935",
-      "craft",
-      5555
      ],
      "tiktok-snap-ads.md": [
       "TikTok and Snapchat ads",
@@ -33108,18 +33087,18 @@
     "sources.md": [
      "Sources",
      "Limited Access, Advanced Access is now Full Acc...",
-     "2ec935b401692d7a",
+     "329c562ec2545653",
      "studies",
-     94388
+     89635
     ]
    },
    "ppc-specialist": {
     "SKILL.md": [
      "PPC Specialist",
      "You build and run paid campaigns on Google, Met...",
-     "b244487dc171fcde",
+     "79e30f49084b8828",
      "craft",
-     14821
+     14810
     ],
     "checklists": {
      "brief-edge-checks.md": [
@@ -33507,9 +33486,9 @@
      "trademark-policy.md": [
       "Trademarks in Search: keywords, ad text, resellers",
       "Verified: 2026-12-13",
-      "9016039a4ceaf1b6",
+      "6c68a93d2b36ae37",
       "craft",
-      5379
+      4507
      ],
      "whatsapp-message-costs.md": [
       "WhatsApp message costs and windows",
@@ -33521,13 +33500,6 @@
     },
     "library": {
      "app-ads": {
-      "apple-ads.md": [
-       "Apple Ads (App Store advertising)",
-       "Verified: 2026-12-14.",
-       "3a4349a444fe7c38",
-       "studies",
-       6146
-      ],
       "attribution-partners.md": [
        "Attribution partners, fraud and data checks",
        "Verified: 2026-12-14.",
@@ -33545,9 +33517,9 @@
       "index.md": [
        "Paid ads for a mobile app",
        "Use when a paid ads order promotes a client's a...",
-       "e2b616a2c1e3562b",
+       "6a90e97098369d82",
        "studies",
-       1457
+       1401
       ],
       "meta-app-promotion.md": [
        "Meta app promotion",
@@ -33773,9 +33745,9 @@
       "index.md": [
        "Google settings and other-channel references: i...",
        "Read this file to find the right reference. Old...",
-       "e004addf5a04abab",
+       "1ef92a32d3ed94f1",
        "studies",
-       2241
+       2141
       ],
       "linkedin-reference.md": [
        "LinkedIn Campaign Manager: formats, forms, bidd...",
@@ -33804,13 +33776,6 @@
        "e79a51a81a862208",
        "studies",
        4551
-      ],
-      "microsoft-ads-import.md": [
-       "Microsoft Advertising: import from Google Ads,...",
-       "Use when a client wants Bing, Edge and partner...",
-       "3d857656d6513c1b",
-       "studies",
-       3917
       ],
       "offline-conversion-import.md": [
        "Offline conversion import: files, fields and er...",
@@ -34178,9 +34143,9 @@
     "sources.md": [
      "Sources",
      "no ranking of eight website events, no value se...",
-     "c2e97aefeee36278",
+     "aa75d2c986e10c59",
      "studies",
-     129208
+     127328
     ],
     "templates": {
      "assessment-paid.md": [
@@ -34561,9 +34526,9 @@
       "project-closure.md": [
        "Project closure, final account and hand-over",
        "Verified: 2026-12-13",
-       "0d301068f6bd8a2d",
+       "f88d9c864a1b126a",
        "studies",
-       4430
+       4437
       ],
       "quality-plan.md": [
        "Quality plan, audits and defect trends",
@@ -35596,9 +35561,9 @@
      "review-cinema-frames.md": [
       "Playbook: review a film for the big screen, fra...",
       "A finished film will be shown on cinema screens...",
-      "20c21dfdd9ff1d33",
+      "79aba4a8cbebc6f8",
       "review-bar",
-      5782
+      5658
      ],
      "review-design-deliverable.md": [
       "Playbook: review a design deliverable",
@@ -38300,9 +38265,9 @@
      "trailer-and-theatrical-sound.md": [
       "Trailer and theatrical sound",
       "Verified: 2026-12-11",
-      "b7af8d78302a0a71",
+      "9b1f15042e6be71d",
       "craft",
-      10896
+      10821
      ],
      "voice-led-timing.md": [
       "Voice-led timing",

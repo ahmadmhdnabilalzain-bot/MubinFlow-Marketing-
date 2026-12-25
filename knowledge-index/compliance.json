@@ -113,14 +113,14 @@
   ]},
   {"file":
    "change-watch.md",
-   "hash":"081a20ddb1",
+   "hash":"9cbc8cf725",
    "tags":[
    "date","next","files","pages","rule","open","read","text"
   ],"sections":[
    [1,1,"Change watch: dated rule changes and how the pack stays…"],
    [11,2,"1. Rule changes found by the mastery build"],
-   [85,2,"2. How the pack stays current"],
-   [120,2,"Choosing"]
+   [83,2,"2. How the pack stays current"],
+   [118,2,"Choosing"]
   ]},
   {"file":
    "child-product-claims.md",

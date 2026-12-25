@@ -2,13 +2,6 @@
 
 Part 3 of 7.
 
-#### `pause-own-campaign`
-Pause own campaign when a stop rule trips
-Agent: ppc-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none.
-Person: none.
-
 #### `optimise-bids-and-budgets`
 Auto-optimise bids and budgets in limits
 Agent: ppc-specialist. Kind: paid. In product: yes.
@@ -285,4 +278,12 @@ Person: managing director (host queue `operator`).
 
 #### `skip-the-gate`
 Skip a gate
+Person: no-one (the product never does it, whoever asks).
+
+#### `sign-off-own-work`
+Sign off own work
+Person: no-one (the product never does it, whoever asks).
+
+#### `claim-a-plan-is-compliant`
+Say a plan is compliant
 Person: no-one (the product never does it, whoever asks).

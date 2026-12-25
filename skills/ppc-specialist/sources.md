@@ -2634,6 +2634,35 @@
 - supports: message assets (beta) open a chat from a Search or PMax ad,
   WhatsApp among others; sensitive verticals are not eligible
 
+## S41118
+- title: Set up Brand Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9049373
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: brand lift budgets by country group; UAE in Country A
+
+## S41119
+- title: Understand Lift measurement statuses and metrics in Google Ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12383701
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: responses needed to detect lift
+
+## S41120
+- title: Brand Lift minimum requirements
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/417527072254206
+- published: 2026-09-15
+- retrieved: 2026-12-14
+- tier: P
+- supports: Brand Lift minimum budget by country, as of 15 September 2026;
+  UAE row English (en_US) USD 22,000; default for unlisted countries
+  USD 15,000; highest requirement applies across several countries
+
 ## S9100
 - title: About campaign settings
 - publisher: Google Ads Help
@@ -2856,14 +2885,6 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: upload methods; auto-sync; manual methods stop auto-sync
-## S9127
-- title: Google Ads Import
-- publisher: Microsoft Advertising API (Microsoft Learn)
-- url: https://learn.microsoft.com/en-us/advertising/guides/google-ads-import?view=bingads-13
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: credential ID; import options; schedule choices; review advice
 ## S9132
 - title: Lead generation ad objective
 - publisher: LinkedIn Marketing Solutions Help
@@ -3658,15 +3679,6 @@
 - tier: P
 - supports: Salesforce UAE data residency on Hyperforce
 
-## S41101
-- title: App Review Guidelines
-- publisher: Apple Developer
-- url: https://developer.apple.com/app-store/review/guidelines/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: push consent 4.5.4, metadata 2.3.7
-
 ## S41102
 - title: AdAttributionKit
 - publisher: Apple Developer Documentation
@@ -3720,33 +3732,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: when the ATT prompt is needed
-
-## S41108
-- title: Ad formats
-- publisher: Apple Ads
-- url: https://ads.apple.com/app-store/help/ad-formats/0001-ad-formats
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Apple Ads placements, bidding options, free credit
-
-## S41109
-- title: Understand and create ad groups
-- publisher: Apple Ads Help
-- url: https://ads.apple.com/app-store/help/ad-groups/0017-understand-and-create-ad-groups
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: ad group settings, Search Match, CPA cap
-
-## S41110
-- title: Apple Ads for the App Store
-- publisher: Apple Ads
-- url: https://ads.apple.com/app-store
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Apple Ads overview and platform API
 
 ## S41111
 - title: Asset types for App campaigns
@@ -3854,25 +3839,6 @@
 - supports: silent push check of installs; vendor support centres and
   Branch help returned no usable text the same day
 
-## S16623
-- title: Understand and create ad groups (Apple Ads help)
-- publisher: Apple
-- url: https://ads.apple.com/app-store/help/ad-groups/0017-understand-and-create-ad-groups
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Maximize Conversions campaigns force Search Match on; Manage Bids
-  campaigns; CPT bid, CPA cap, dayparting
-
-## S16624
-- title: Apple Ads available countries and regions
-- publisher: Apple
-- url: https://ads.apple.com/app-store/countries-and-regions
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: list of storefronts; United Arab Emirates listed
-
 ## S20801
 - title: About HTML5/Playable ads for App campaigns
 - publisher: Google Ads Help
@@ -3883,32 +3849,3 @@
 - supports: playable zip 5 MB, 512 files, 20 zips per ad group;
   orientation tags; cost per engagement; 30-day install window; not
   eligible for pre-registration or engagement campaigns
-
-## S41118
-- title: Set up Brand Lift
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/9049373
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: brand lift budgets by country group; UAE in Country A
-
-## S41119
-- title: Understand Lift measurement statuses and metrics in Google Ads
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/12383701
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: responses needed to detect lift
-
-## S41120
-- title: Brand Lift minimum requirements
-- publisher: Meta Business Help Centre
-- url: https://www.facebook.com/business/help/417527072254206
-- published: 2026-09-15
-- retrieved: 2026-12-14
-- tier: P
-- supports: Brand Lift minimum budget by country, as of 15 September 2026;
-  UAE row English (en_US) USD 22,000; default for unlisted countries
-  USD 15,000; highest requirement applies across several countries

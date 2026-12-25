@@ -801,15 +801,6 @@
 - tier: P
 - supports: audio file, RMS and peak, companion image
 
-## S93
-- title: Sponsored Brands video creative
-- publisher: Amazon Ads
-- url: https://advertising.amazon.com/resources/ad-specs/sponsored-brands-video
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: SB video specs; UAE locale listed
-
 ## S95
 - title: Mobile banner ad specs
 - publisher: Amazon Ads
@@ -827,24 +818,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: logo, headline, banner, carousel, video rules
-
-## S97
-- title: How to create a Brand Ads campaign
-- publisher: noon Ads Support
-- url: https://adsupport.noon.com/en/articles/10696604-how-to-create-a-brand-ads-campaign
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: brand ad formats, product counts
-
-## S98
-- title: How to create Brand Carousel ads
-- publisher: noon Ads Support
-- url: https://adsupport.noon.com/en/articles/14333605-how-to-create-brand-carousel-ads
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: carousel 3 to 20 SKUs, placement
 
 ## S99
 - title: How to create a Product Ads campaign
@@ -873,15 +846,6 @@
 - tier: P
 - supports: RSA counts, path limit
 
-## S102
-- title: ImageAdExtension data object
-- publisher: Microsoft Learn
-- url: https://learn.microsoft.com/en-us/advertising/campaign-management-service/imageadextension
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: image ratios, alt text
-
 ## S103
 - title: Audience ads
 - publisher: Microsoft Learn
@@ -899,15 +863,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: Apple image and video asset specs
-
-## S105
-- title: Ad placement options
-- publisher: Apple Ads Help
-- url: https://ads.apple.com/app-store/help/ad-placements/0081-ad-placement-options
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: four placements, country count
 
 ## S106
 - title: Create ad variations
@@ -1044,51 +999,6 @@
 - tier: P
 - supports: none read; handle character rules stay unverified
 
-## S121
-- title: 2023 MVM On Screen Advertising Rate Card UAE
-- publisher: Motivate Val Morgan (UAE cinema sales house)
-- url: https://motivatevalmorgan.com/wp-content/uploads/2023/08/2023-MVM-On-Screen-Advertising-Rate-Card-UAE.pdf
-- published: 2023
-- retrieved: 2026-12-10
-- tier: S
-- supports: UAE cinema material: one DCP per location, 1998 x 1080, 82 dB
-
-## S122
-- title: AdMatx audio guide, Anghami row (host unreachable from here)
-- publisher: AdMatx support
-- url: https://support.admatx.com/198814-Audio-Guide
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: X
-- supports: third-party note that Anghami is 20 seconds or under, no companion
-
-## S123
-- title: EBU R 128 loudness normalisation and permitted maximum level
-- publisher: EBU
-- url: https://tech.ebu.ch/docs/r/r128.pdf
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: -23 LUFS, -1 dBTP; short-form advert rule
-
-## S124
-- title: ITU-R BS.1770 loudness and true-peak meters
-- publisher: ITU
-- url: https://www.itu.int/rec/R-REC-BS.1770
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: meter basis for LUFS and dBTP
-
-## S125
-- title: DCM Cinema Production Requirements 2026 (UK)
-- publisher: DCM
-- url: https://www.dcm.co.uk/uploads/files/Production/DCM-Cinema-Production-Requirements-2026.pdf
-- published: 2026
-- retrieved: 2026-12-10
-- tier: S
-- supports: Leq(m) 82 dB check to ISO 21727 (UK, not UAE)
-
 ## S126
 - title: Use hashtags on Instagram
 - publisher: Instagram Help Center
@@ -1152,15 +1062,6 @@
 - tier: P
 - supports: Smart Bidding Exploration, partner reporting, creator hub, AI Max
   updates
-
-## S818
-- title: News
-- publisher: Apple Ads
-- url: https://ads.apple.com/news
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Apple Search Ads is now Apple Ads
 
 ## S821
 - title: Performance Max campaigns specs and format requirements
@@ -1389,18 +1290,6 @@
 - supports: 150 KB image limit; HTML5 ZIP 600 KB and 40 files; HTML5
   access gate; regional size table
 
-## S14476
-- title: Microsoft responsive search ads; Apple Ads creative assets and
-  placements
-- publisher: Microsoft Learn; Apple Ads
-- url: https://ads.apple.com/app-store/h/help/design-your-own-ads-with-creative-assets
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Apple 3:2 1920 x 1280 to 3840 x 2560; 91 and 90 countries;
-  Microsoft 3 to 15 headlines and 2 to 4 descriptions (learn.microsoft.com
-  responsivesearchad page)
-
 ## S14478
 - title: About ads in AI-powered experiences in Google Search
 - publisher: Google Ads Help
@@ -1411,27 +1300,6 @@
 - supports: ads in AI Overviews and AI Mode in English in the United States
   and select English-speaking markets; eligible campaign types; matching;
   AI explainers; OpenAI help pages returned no text the same day
-
-## S14480
-- title: noon Brand Ads setup
-- publisher: noon Ads Support
-- url: https://adsupport.noon.com/en/articles/10696604-how-to-create-a-brand-ads-campaign
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: brand name and headline in English and Arabic; fallback to
-  English when there is no Arabic name
-
-## S14481
-- title: UAE cinema rate card; EBU R 128; UK cinema production requirements
-- publisher: Motivate Val Morgan; European Broadcasting Union; DCM
-- url: https://tech.ebu.ch/docs/r/r128.pdf
-- published: 2026
-- retrieved: 2026-12-14
-- tier: P
-- supports: -23.0 LUFS target, 1.0 LU where not practical (live), 0.2 LU
-  measurement allowance; UAE rate card 1998 x 1080, Dolby Stereo 82 dB,
-  one DCP per location (2023 card); UK sheet Leq(m) 82 dB per ISO 21727
 
 ## S14483
 - title: Advantage+ creative, get started (Marketing API)
@@ -1677,24 +1545,6 @@
 - tier: P
 - supports: single and multi-image formats, Learn more CTA only, one URL, UTM
   allowed
-## S16613
-- title: ResponsiveSearchAd data object (Campaign Management API)
-- publisher: Microsoft Learn
-- url: https://learn.microsoft.com/en-us/advertising/campaign-management-service/responsivesearchad?view=bingads-13
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: headline 30, description 90, Path1 and Path2 15 characters, domain
-  plus paths 67
-## S16614
-- title: Apple Ads available countries and regions
-- publisher: Apple
-- url: https://ads.apple.com/app-store/countries-and-regions
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: list of App Store countries and regions; United Arab Emirates
-  listed
 ## S16615
 - title: Lead Gen Form: specifications
 - publisher: LinkedIn Help

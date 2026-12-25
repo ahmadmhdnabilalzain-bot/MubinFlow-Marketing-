@@ -638,24 +638,24 @@
   ]},
   {"file":
    "trailer-and-theatrical-sound.md",
-   "hash":"bb3382ef9d",
+   "hash":"eb600f0ad0",
    "tags":[
-   "sound","frames","cinema","trailer","room","master","voice","frame"
+   "sound","frames","trailer","cinema","room","master","voice","frame"
   ],"sections":[
    [1,1,"Trailer and theatrical sound"],
    [16,2,"The room, not the meter"],
    [34,2,"The loudness ceiling for a trailer"],
-   [57,2,"Acts and what each carries"],
-   [85,2,"The hit and dropout palette"],
-   [111,2,"An original low brass or tone"],
-   [130,2,"Voice: the late narrator and the cast voice"],
-   [144,2,"Clips that carry their own sound"],
-   [156,2,"Lines out of sync"],
-   [164,2,"Languages and subtitles"],
-   [170,2,"Stems and formats for cinema"],
-   [192,2,"The online master is another fit"],
-   [203,2,"Choosing"],
-   [215,2,"Failure modes"]
+   [56,2,"Acts and what each carries"],
+   [84,2,"The hit and dropout palette"],
+   [110,2,"An original low brass or tone"],
+   [129,2,"Voice: the late narrator and the cast voice"],
+   [143,2,"Clips that carry their own sound"],
+   [155,2,"Lines out of sync"],
+   [163,2,"Languages and subtitles"],
+   [169,2,"Stems and formats for cinema"],
+   [191,2,"The online master is another fit"],
+   [202,2,"Choosing"],
+   [214,2,"Failure modes"]
   ]},
   {"file":
    "voice-led-timing.md",

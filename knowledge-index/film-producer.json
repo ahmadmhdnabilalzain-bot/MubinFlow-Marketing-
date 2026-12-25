@@ -445,21 +445,21 @@
   ]},
   {"file":
    "dcp-delivery.md",
-   "hash":"2fdfbd0689",
+   "hash":"29f905dceb",
    "tags":[
    "cinema","frame","audio","mbit","s10901","container","dcp-o-matic",
    "delivery"
   ],"sections":[
    [1,1,"DCP delivery for cinema"],
-   [13,2,"What a DCP is, and the tool"],
-   [20,2,"Settings that matter [S10901][S10902][S10906]"],
-   [40,2,"The 25 to 24 slowdown"],
-   [47,2,"A test frame (run 14 Dec 2026)"],
-   [53,2,"Verify before shipping"],
-   [61,2,"Delivery media"],
-   [70,2,"Ask the cinema seller (in writing)"],
-   [77,2,"Trap"],
-   [82,2,"Choosing"]
+   [12,2,"What a DCP is, and the tool"],
+   [19,2,"Settings that matter [S10901][S10902][S10906]"],
+   [39,2,"The 25 to 24 slowdown"],
+   [46,2,"A test frame (run 14 Dec 2026)"],
+   [52,2,"Verify before shipping"],
+   [60,2,"Delivery media"],
+   [69,2,"Ask the cinema seller (in writing)"],
+   [76,2,"Trap"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "event-and-documentary-plan.md",

@@ -67,8 +67,6 @@ Platforms and standards
   2026-12-10 [S131]. Files: ai-generated-content. Next: 2027-01-10.
 - OpenAI ad policy v1.8, 9 Dec 2026 [S127]. Files: ads-in-ai-answers.
   Next: 2027-01-10.
-- Microsoft ads in Bing AI Overviews, all markets except China, Nov
-  2026 [S128]. Files: ads-in-ai-answers. Next: 2027-01-10.
 - C2PA specification 2.5, October 2026 [S133]. Files:
   ai-generated-content. Next: 2027-03-10.
 - WhatsApp Business: 1 Jul 2026 Meta Business Agent charges; 1 Oct

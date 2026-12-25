@@ -4,7 +4,6 @@ Use when a paid ads order promotes a client's app. We buy and measure the
 ads; store listings, keywords, push messages and paywalls are not work we
 do.
 
-- [Apple Ads](apple-ads.md): App Store paid placements.
 - [Google app campaigns](google-app-campaigns.md): installs, engagement
   and pre-registration.
 - [Meta app promotion](meta-app-promotion.md): Facebook and Instagram.

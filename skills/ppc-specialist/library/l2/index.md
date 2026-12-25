@@ -23,8 +23,6 @@ Read this file to find the right reference. Older files stay in
   edits, Keyword Planner, Reach Planner and hand forecasts.
 - [Offline conversion import](offline-conversion-import.md): read for
   file fields, windows and errors.
-- [Microsoft Advertising import](microsoft-ads-import.md): read to
-  copy Google campaigns to Bing.
 
 ## Other channels
 

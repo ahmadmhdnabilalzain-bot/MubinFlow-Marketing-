@@ -2,12 +2,6 @@
 
 Part 7 of 7.
 
-#### `client-update`
-Service: always. Cadence: weekly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: status-report, performance-report.
-
 #### `escalation`
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.
