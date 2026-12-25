@@ -9,7 +9,7 @@
 // price (4ro).
 import path from "node:path";
 import {
-  fileRecords, firstDayFault, floorOf, splitFault, VIDEOS,
+  fileRecords, firstDayFault, floorOf, splitFault, VIDEOS, withSplit,
   type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import packages from "../../../org/packages.json";
@@ -58,7 +58,7 @@ const PKG = (n: 1 | 2) => packages.packages.find(
 export function mixForForm(f: Pick<SocialForm, "package"
   | "videoSplit">): Month {
   const m = { ...PKG(f.package).perPeriod };
-  return f.package === 2 && f.videoSplit ? { ...m, ...f.videoSplit } : m;
+  return f.package === 2 ? withSplit(m, f.videoSplit) as Month : m;
 }
 
 /** The form of an order, or undefined while the front has not filed

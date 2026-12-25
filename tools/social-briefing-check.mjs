@@ -100,8 +100,11 @@ export function claimFaults(agent) {
   return out;
 }
 
-const WORDS = { twelve: 12, "twenty-four": 24 };
-const COUNT_RE = re(["\\b(\\d+|twelve|twenty-four)\\s+(pieces|posts|items)\\s+",
+// the sizes sold, and the old ones (16, 30), which are now wrong (5dj)
+const WORDS = { twelve: 12, "twenty-four": 24, sixteen: 16, thirty: 30 };
+const SIZES = Object.values(WORDS);
+const COUNT_RE = re(["\\b(\\d+|twelve|twenty-four|sixteen|thirty)\\s+",
+  "(pieces|posts|items)\\s+",
   "(a|per|each|every)\\s+month"], "gi");
 
 /** A monthly count that contradicts the chosen package (12 or 24). */
@@ -111,9 +114,8 @@ export function factFaults(agent, pkg) {
   agent.forEach((m, i) => {
     for (const x of ascii(m).matchAll(COUNT_RE)) {
       const n = Number(x[1]) || WORDS[x[1].toLowerCase()];
-      if (n !== want && ![12, 24].includes(n)) continue;
-      if (n !== want) out.push(`message ${i + 1}: ${n} pieces for package`
-        + ` ${pkg}`);
+      if (n !== want && SIZES.includes(n)) out.push(`message ${i + 1}: `
+        + `${n} pieces for package ${pkg}`);
     }
   });
   return out;

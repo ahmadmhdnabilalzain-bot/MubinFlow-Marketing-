@@ -40,7 +40,9 @@ const hits = (text) => [...flat(text).matchAll(OLD_SIZE)]
 
 const DIRS = ['skills', 'evals', 'agents', 'org/settled', 'packages',
   'apps/web/src', 'tools', 'docs/plan/capacity.md'];
-const SKIP = /node_modules|\/dist\/|package-sizes\.test|social-measure/;
+// the review's tests quote the old sizes to show they are refused
+const SKIP = new RegExp('node_modules|/dist/|package-sizes\\.test|'
+  + 'social-measure|/review-(split|briefing-count)\\.test');
 const KIND = /\.(ts|tsx|mjs|js|json|md)$/;
 
 function files(rel) {
