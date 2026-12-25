@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { generate } from './lib/gen-loop.mjs';
+import { recordProblems } from './lib/gen-loop-record.mjs';
 import { usageContext } from './lib/usage.mjs';
 import { config, fakeModel, fakeRender, job }
   from './lib/gen-loop-testkit.mjs';
@@ -75,4 +76,14 @@ test('the talk is saved after each move', async () => {
   const { saved, talk } = await ruled();
   assert.equal(saved.length, talk.turns.length - 1);
   assert.equal(saved.at(-1)[0].state, 'confirmed');
+});
+
+test('no version number or missing field lets a record through', async () => {
+  const { out } = await ruled();
+  const probe = (over) => recordProblems({ ...out.record, ...over },
+    out.content).join('; ');
+  for (const version of [1, undefined]) {
+    assert.match(probe({ version, talks: [] }), /never confirmed/);
+  }
+  assert.match(probe({ talks: undefined }), /no talks on the record|never/);
 });

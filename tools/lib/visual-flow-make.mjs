@@ -202,7 +202,8 @@ function recordsOf(order, artifact, runs, files) {
     const back = sign && r.status !== 'signed-off';
     const rec = { artifact, role: r.role, kind: sign ? 'sign-off' : 'make',
       model: r.model ?? 'unknown', round, files, findings: 0,
-      points: [], returns, decidedBy: sign ? r.role : null, done: true,
+      points: [], talks: [], returns, done: true,
+      decidedBy: sign ? r.role : null,
       started: timeOf(r.run?.startedAt),
       finished: timeOf(r.run?.endedAt),
       costUsd: r.costUsd ?? 0, orderFileVersion: order.orderVersion ?? 1,

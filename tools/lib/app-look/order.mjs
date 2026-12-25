@@ -72,7 +72,7 @@ export function guideFaults(file, order, artifact) {
 export function fileRecord(file, rec) {
   const order = load(file);
   const full = { orderFileVersion: order.orderVersion, points: [],
-    done: true, finished: new Date().toISOString(), ...rec };
+    talks: [], done: true, finished: new Date().toISOString(), ...rec };
   const bad = recordProblems(order, full);
   if (bad.length) throw new Error(`refused: ${bad.join('; ')}`);
   order.records.push(full);

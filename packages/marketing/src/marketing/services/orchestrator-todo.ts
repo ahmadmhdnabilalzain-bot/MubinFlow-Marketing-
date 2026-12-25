@@ -160,10 +160,10 @@ export function marketingResumedTodo(base: string, to: string,
 export function marketingTalkTodo(t: {
   id: string; asker: string; to: string; state: string;
   ruler?: string | undefined; options?: readonly string[] | undefined;
-  turns?: readonly { by: string; kind: string; text: string }[] | undefined;
+  turns: readonly { by: string; kind: string; text: string }[];
   question: string;
 }, who: string): string {
-  const turns = t.turns ?? [];
+  const turns = t.turns;
   if (turns.length === 1) {
     return marketingConsultTodo(t.asker, t.id, t.question, t.options);
   }

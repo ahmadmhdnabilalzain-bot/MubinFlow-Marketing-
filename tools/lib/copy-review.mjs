@@ -62,7 +62,7 @@ async function resumed(pages, had, io) {
  * goes up; `io.save(record, pages)` files both as they come. `had`: the
  * record of an earlier review. */
 export async function reviewPages(pages, had, io) {
-  if (talkProblems(had.talks).length > 0) return resumed(pages, had, io);
+  if (talkProblems(had.talks ?? []).length > 0) return resumed(pages, had, io);
   const said = await io.ask(pages);
   const rows = io.baseline ? verdictsOf(said, pages, io.baseline)
     : scoresIn(said, pages.map((p) => p.name));

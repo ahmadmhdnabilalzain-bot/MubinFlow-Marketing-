@@ -230,8 +230,8 @@ export function recordReadBack(order, got, deps = {}) {
   const held = diff.length > 0 || faults.length > 0;
   const rec = { status: held ? 'held' : 'awaiting-client', seat:
     READ_BACK_SEAT, at, factsHash: hashOf(facts), facts, diff, faults,
-    summary: got.summary, lang, ...(deps.talks ? { talks: deps.talks }
-      : {}), history: [...(order.readBack?.history ?? []),
+    summary: got.summary, lang, talks: deps.talks,
+    history: [...(order.readBack?.history ?? []),
       ...(order.readBack ? [{ at: order.readBack.at, status:
         order.readBack.status }] : [])] };
   const queue = order.clientQueue ?? [];

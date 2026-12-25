@@ -77,7 +77,7 @@ async function open(tx: Tx, env: MarketingToolEnv, i: MarketingConsultInput,
   now: string): Step {
   const { run } = env;
   const mine = await tx.list(run.client, "consult",
-    (c) => c.askerTask === run.task.id && (c.channel ?? "consult")
+    (c) => c.askerTask === run.task.id && c.channel
       === "consult");
   const t = await tx.get(run.client, "task", run.task.id);
   if (!mine.ok || !t.ok) return marketingRefuse("store-failed", "no task");
