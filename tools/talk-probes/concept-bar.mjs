@@ -31,13 +31,16 @@ function ranking(task) {
       s.ours ? 'the five look alike' : 'sharper'])) });
 }
 
-export async function run({ lifts, stands = true, held = { talks: [] },
+export async function run({ lifts, stands = true, over = () => null,
+  held = { talks: [] },
   root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-bar-')) }) {
   const ask = async ({ system, task, model }) => {
     let text = had('I have it.');
     if (task.startsWith('Confirm or not.')) {
-      text = JSON.stringify({ settled: lifts,
-        words: lifts ? 'taken' : 'they still look alike' });
+      // the judge takes the concepts narrowed on the ruling
+      const ok = lifts || task.includes(', narrowed');
+      text = JSON.stringify({ settled: ok,
+        words: ok ? 'taken' : 'they still look alike' });
     } else if (task.startsWith('Rule on this talk')) {
       text = JSON.stringify({ stands, words: 'decided by the manager' });
     } else if (system === JUDGE_SYSTEM
@@ -45,6 +48,10 @@ export async function run({ lifts, stands = true, held = { talks: [] },
       text = ranking(task);
     } else if (system === EDIT_SYSTEM) {
       text = JSON.stringify({ concepts: five });
+    } else if (task.startsWith('The manager ruled that these')) {
+      // told the ruling, the maker narrows each one: new work
+      text = JSON.stringify({ concepts: five.map((c) => ({ ...c,
+        headline: `${c.headline}, narrowed` })) });
     } else if (task.includes('blind judge holds')) {
       text = 'The writer answers: each has its own scene.';
     } else if (task.includes('THE COUNCIL')) {
@@ -52,6 +59,7 @@ export async function run({ lifts, stands = true, held = { talks: [] },
     } else if (!task.includes('--- the ruling ---')) {
       text = fresh;
     }
+    text = over({ system, task }) ?? text;
     return { text, model, costUsd: 0,
       units: { tokensIn: 0, tokensOut: 0 } };
   };

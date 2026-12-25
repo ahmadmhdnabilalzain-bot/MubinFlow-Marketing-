@@ -35,6 +35,6 @@ const reads = (ask) => {
 };
 
 export const run = (o) => approve({ artifact: 'copy-deliverable', matrix,
-  agents, talks: [], ...o, ask: reads(counted(o.ask)),
+  agents, talks: [], order: 'J1', ...o, ask: reads(counted(o.ask)),
   rework: counted(o.rework ?? (async () => {})),
   ...(o.secondRead ? { secondRead: counted(o.secondRead) } : {}) });

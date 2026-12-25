@@ -168,8 +168,10 @@ export function marketingFloorOutcome(falls: unknown[], round: number,
 }
 
 const Url = z.url();
+export const MarketingFloorJob = z.string()
+  .regex(/^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/);
 const shape = {
-  jobNumber: z.string().regex(/^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/),
+  jobNumber: MarketingFloorJob,
   kind: z.enum(["pictures", "page"]),
   /** A concept id for a picture, `v<n>` for the build's version n. */
   subject: text(1, 120),

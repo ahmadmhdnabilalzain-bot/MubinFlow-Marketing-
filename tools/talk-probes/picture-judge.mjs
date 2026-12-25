@@ -52,6 +52,8 @@ async function run(passes, t = setUp()) {
       const version = /^Version: (\w+)$/m.exec(task)[1];
       text = `VERDICT: ${passes(readings) ? 'approved' : 'changes-asked'}`
         + `\nVersion: ${version}\n- the light is flat`;
+    } else if (task.startsWith('The manager ruled that the picture')) {
+      text = 'I will compose the step from the brand.';
     } else if (task.startsWith('Rule on this talk')) {
       text = ruled('the step is made without it.', false);
     }

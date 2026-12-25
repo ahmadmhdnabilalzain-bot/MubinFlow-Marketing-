@@ -15,6 +15,7 @@ import { PASS } from './interaction-plan.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
 import { held } from './talk-ruling.mjs';
+import { askerNo } from './talk-state.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
@@ -113,7 +114,7 @@ const made = (page) => String(page)
 
 /** Only a page unlike the one ruled on meets the ruling, and only once the
  * director accepts it by `judge`; a no holds the talk. */
-const newPage = (dir, file, judge) => async (order, t) => {
+const newPage = (dir, file, judge) => Object.assign(async (order, t) => {
   const mark = path.join(dir, 'ruled-page.sha256');
   const page = fs.existsSync(file) ? fs.readFileSync(file) : '';
   const now = createHash('sha256').update(made(page)).digest('hex');
@@ -123,13 +124,20 @@ const newPage = (dir, file, judge) => async (order, t) => {
     return LATER;
   }
   if (fs.readFileSync(mark, 'utf8') === now) return LATER;
-  return await askerCheck(t, judge)
-    ? { event: 'A new page was built on the ruling.' } : { nothing: true };
-};
+  if (await askerCheck(t, judge)) {
+    return { event: 'A new page was built on the ruling.' };
+  }
+  // the refused page is marked: it is never read a second time
+  fs.writeFileSync(mark, now);
+  return { nothing: true };
+// each page the director reads is a paid make: two, then held
+}, { counted: true });
 
-/** What the next build is told while the ruling waits for its page. */
+/** What the next build is told while the ruling waits for its page: the
+ * ruling, and what the director said of a page made on it. */
 const waits = (t) => `interaction: the ruling stops the trial until a new `
-  + `page meets it: ${t.turns.findLast((x) => x.kind === 'ruling').text}`;
+  + `page meets it: ${[t.turns.findLast((x) => x.kind === 'ruling'),
+    ...t.turns.filter((x) => askerNo(t, x))].map((x) => x.text).join('\n')}`;
 
 /** No further page is due and none met the ruling: the held row, on the
  * order and its file, for the Account Manager. */
@@ -202,7 +210,7 @@ export function trialOf(ctx, deps, plan) {
       return [e.message];
     }
     if (ruledStop(talk)) {
-      const no = talk.turns.some((x) => x.refusal);
+      const no = held(talk);
       if (no) holdFor(ctx, talk);
       return (judged = [no ? TEAM : waits(talk)]);
     }

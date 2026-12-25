@@ -7,6 +7,7 @@ import { claudeAsk } from './claude-ask.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { doorSeats, filedAs, laterAnswer, settleSoFar, spokeOf, talkFor,
   wasRuled } from './talk-seats.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { withUsage } from './usage.mjs';
 
 const MAKER = 'creative-director';
@@ -38,6 +39,13 @@ const door = (base, deps) => ({ agent, ...q }) => withUsage({
   role: agent, service: 'website', root: deps.jobsRoot },
 () => (deps.ask ?? claudeAsk)({ ...q, step: 'review' }));
 
+/** Ruled against: the maker makes the document again under the ruling; the
+ * same document again is no act. */
+const ruledRework = (c, remake) => (remake
+  ? onNewWork(() => c.doc.record.body, async (order) => {
+    await remake(`The ruling to follow: ${order}`);
+  }, { free: true }) : null);
+
 async function hearOne(c, j, name, base, deps) {
   const m = MATTERS[name];
   const faults = m.faults(j);
@@ -49,7 +57,8 @@ async function hearOne(c, j, name, base, deps) {
   const file = `website-concept version ${version}`;
   const answers = (c.doc.record.envelope.answers ?? [])
     .map((a) => a.answer).filter(Boolean).join('; ');
-  const seats = { ...doorSeats(door(base, deps), RULING), act: null };
+  const seats = { ...doorSeats(door(base, deps), RULING),
+    act: ruledRework(c, deps.remake) };
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
     opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
     material: () => JSON.stringify(j),
@@ -63,8 +72,8 @@ async function hearOne(c, j, name, base, deps) {
     again: laterAnswer(version, file, answers), ...seats });
 }
 
-/** Moves the matters this judgement touches. { accept } or { reject }
- * where a ruling has ended one; else nothing. */
+/** Moves the matters this judgement touches. { accept }, { reject } or
+ * { remade } where a ruling has ended one; else nothing. */
 export async function hearConcept(c, j, base, deps) {
   const up = await hearMatters(c, j, base, deps);
   // the review on file says where the concept's talks stand
@@ -84,12 +93,15 @@ export async function hearConcept(c, j, base, deps) {
 
 async function hearMatters(c, j, base, deps) {
   for (const name of Object.keys(MATTERS)) {
+    // the version judged: a ruled remake files a later one as it goes
+    const { version } = c.doc.record.envelope;
     const t = await hearOne(c, j, name, base, deps);
     // a ruling is on the version it was made on, not on a later one
     if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
-      || !spokeOf(t, c.doc.record.envelope.version)) continue;
+      || !spokeOf(t, version)) continue;
     const ruling = ruledText(t);
-    return t.stands === false ? { reject: ruling } : { accept: true };
+    if (t.stands !== false) return { accept: true };
+    return t.acted ? { remade: true } : { reject: ruling };
   }
   return null;
 }

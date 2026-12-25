@@ -42,8 +42,9 @@ async function run(name, verdicts, alike) {
   const talks = () => JSON.parse(fs.readFileSync(path.join(w.dir, 'docs',
     'website-concept-talks.json'), 'utf8'));
   const ask = counted(seats(verdicts, alike));
+  // the fifth run is the one a ruling sends the maker back for
   const r = await make(w, {}, inOrder(maker(one), maker(one), maker(one),
-    maker(one)), ask);
+    maker(one), maker(one)), ask);
   const again = async () => ({ r: await make(w, {}, inOrder(maker(one),
     maker(one)), ask) });
   return { r, talks: talks(), order: read(w.file), again };

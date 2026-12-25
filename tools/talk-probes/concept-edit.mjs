@@ -22,6 +22,7 @@ async function run(takes, held = { talks: [] },
   root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-edit-'))) {
   let readings = 0;
   let edits = 0;
+  let isRuled = false;
   const ask = async ({ system, task, model }) => {
     let text = had('I have it.');
     if (system === EDIT_SYSTEM) {
@@ -30,9 +31,12 @@ async function run(takes, held = { talks: [] },
         .map((d) => ({ ...d, narrow: true, narrowWhy: 'a list' })) });
     } else if (task.startsWith('Confirm or not.')) {
       readings += 1;
-      text = JSON.stringify({ settled: takes(readings),
-        words: takes(readings) ? 'taken' : 'give my lead back' });
+      // once ruled, what they read is their own five, put back
+      const yes = isRuled || takes(readings);
+      text = JSON.stringify({ settled: yes,
+        words: yes ? 'taken' : 'give my lead back' });
     } else if (task.startsWith('Rule on this talk')) {
+      isRuled = true;
       text = ruled('the director\'s five stand.', false);
     } else if (task.includes('THE COUNCIL')) {
       text = JSON.stringify({ concepts: five('Baked before the city') });
