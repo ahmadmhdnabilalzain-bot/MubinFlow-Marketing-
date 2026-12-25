@@ -2080,9 +2080,10 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   client's profile with caption, hashtags, date and time. Make the month plan,
   statics and carousels within 24 hours of payment; the 48-hour review starts
   when they are shown. (Replaced in part by 4xa, 4xb, 5ba.)
-- 4wn: Package 1 is 16 pieces a month, mix unchanged; package 2 is 30: 6 static,
-  8 carousels, 16 videos. The client chooses how package 2's 16 videos split
-  between motion and cinematic reels; 8 and 8 when they do not choose. (Replaced
+- 4wn: package 1 (AED 5,000) is 16 pieces a month, mix unchanged; package 2 (AED
+  8,000) is 30 pieces a month: 6 static, 8 carousels and 16 videos, the client
+  choosing how the 16 split between motion and cinematic reels, 8 and 8 when the
+  client does not choose. Counted per month. Unit W-SOCIAL-CALENDAR. (Replaced
   in part by 5ca.)
 - 4wo: launch on the current set-up (one app server, the RunPod pod with about
   60 GB); size for one to two new clients a day; capacity is raised (more
@@ -2878,3 +2879,22 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   the creative director, the graphic designer, the generation specialist, the
   film editor, the marketing strategist and the quality reviewer. The other
   fifteen run on Sonnet 5.6, the account manager with them (5bn).
+- 5di: five services and no other: website; logo and identity (logo, business
+  cards, email signatures, stamp, letterhead, presentation); social media
+  content; search; paid ads management. Every other service, open or closed,
+  leaves the code whole: its code, knowledge, questions, documents, settings,
+  tests, screens and every mention. Owner, same day, on the lead's advice to
+  keep the Conversion Specialist for checking that every website page leads
+  visitors to contact or buy: "Fine keep him".
+- 5dj: package 1 is 12 pieces a month and package 2 is 24. The lead's mix until
+  the owner says otherwise: an equal share of statics, carousels, motion and
+  cinematic reels (3 of each, 6 of each); in package 2 the client splits the 12
+  videos, 6 and 6 when they do not choose.
+- 5dk: the service is named "Paid ads management" wherever a client or an agent
+  reads it. It covers Meta (Facebook and Instagram), TikTok, Snapchat, LinkedIn,
+  X, Reddit, and Google with YouTube, each able to build a campaign, paused. No
+  Pinterest ads.
+- 5dl: every task in the code has one named agent as its owner, or it is
+  deleted; a test over the whole list fails when one has none. The three tasks
+  before it are merged once their proof has passed on that version, and the same
+  proof is run again on main.

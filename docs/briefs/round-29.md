@@ -3,8 +3,9 @@ ROLE: WORKER
 # Brief: round 29 (study for standalone services and two new agents)
 
 Owner direction (`LEDGER.md` 4dv): the web developer masters creative
-web (WebGL, Three.js, GSAP and the like); a new logo designer and a
-new company profile and business kit agent join the team; website,
+web (WebGL, Three.js, GSAP and the like); a new logo designer joins the team
+and also
+takes company profiles and business kits; website,
 logo and company profile are each sold on their own with their own
 lead, reporting and approvals; price is API cost times five (4ch);
 for a website the agent gets host access from the client through the
