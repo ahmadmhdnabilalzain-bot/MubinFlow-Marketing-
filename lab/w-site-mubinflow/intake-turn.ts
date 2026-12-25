@@ -39,7 +39,7 @@ let step = cmd;
 const inner: ModelSession = sdkSession();
 const session: ModelSession = { run: (r) => {
   let end!: Awaited<ReturnType<ModelSession["run"]>>;
-  return withUsage({ job: "INT-mubinflow-ae-site", step, role: "intake",
+  return withUsage({ job: "INT-mubinflow-ae-site", step, role: "client-onboarding",
     dir: JOBDIR }, () => gatedCommand({ provider: "anthropic",
     model: MODEL, estimateUsd: 0.12 }, async () => {
     end = await inner.run(r);
@@ -60,7 +60,7 @@ const see = sdkSee(MODEL);
 const reader = createIntakeReader({ see: (r) => {
   let end!: Awaited<ReturnType<typeof see>>;
   return withUsage({ job: "INT-mubinflow-ae-site", step: "read-file",
-    role: "intake", dir: JOBDIR }, () => gatedCommand({
+    role: "client-onboarding", dir: JOBDIR }, () => gatedCommand({
     provider: "anthropic", model: MODEL, estimateUsd: 0.05 }, async () => {
     end = await see(r);
     return { costUsd: end.costMicros / 1e6, units: {} };

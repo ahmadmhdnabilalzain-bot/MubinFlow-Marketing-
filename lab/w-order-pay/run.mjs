@@ -116,7 +116,7 @@ try {
 const loose = path.join(jobs, 'internal', 'INT-no-order');
 fs.mkdirSync(loose, { recursive: true });
 writeCap(loose, 3);
-await withUsage({ job: 'INT-no-order', step: 'review', role: 'qa',
+await withUsage({ job: 'INT-no-order', step: 'review', role: 'quality-reviewer',
   root: jobs }, () => gatedFetch(`${G}gemini-4-carbon:generateContent`,
   { method: 'POST', body: '{}' }));
 globalThis.fetch = real;
