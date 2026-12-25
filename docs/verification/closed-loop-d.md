@@ -49,37 +49,7 @@ talk g-speed answered: web-developer ask | creative-director answer |
   web-developer confirm
 ```
 
-## team-queue
-
-Real host (PostgreSQL in process) and the real `team-decide` runner
-step. The matter's seat is the operations manager; the account manager
-decides. The delivery line is `marketingTalkHold`, the check that both
-delivery paths call; no order was built for this walk.
-
-```
-## team-queue: confirmed
-turn 1: seats asked: account-manager, operations-manager
-turn 1: delivery: not held
-turn 2: seats asked: account-manager, operations-manager
-turn 2: delivery: not held
-talk confirmed: operations-manager ask: read-back-waiting: the read-back page
-  is not made | account-manager answer: left to clear by itself: it clears
-  when made | operations-manager confirm: that settles it
-## team-queue: confirmation withheld
-turn 1: seats asked: account-manager, operations-manager
-turn 1: delivery: not delivered: 1 talk(s) not confirmed:
-  9eb055ba-a12f-4ffe-8911-35f7c7b2b3aa (operations-manager with
-  account-manager, waits for operations-manager)
-turn 2: seats asked: account-manager, operations-manager, operations-manager
-turn 2: delivery: not delivered: 1 talk(s) not confirmed:
-  9eb055ba-a12f-4ffe-8911-35f7c7b2b3aa (operations-manager with
-  account-manager, waits for operations-manager)
-talk answered: operations-manager ask: read-back-waiting: the read-back page
-  is not made | account-manager answer: left to clear by itself: it clears
-  when made
-```
-
-## Follow-up: a seat that gives nothing, own words, and the cost shown
+## team-queue, and the cost shown
 
 25 December 2026, unpaid. The real host and the real `team-decide` step;
 the seats are scripted stand-ins. The matter opens as an event, because
