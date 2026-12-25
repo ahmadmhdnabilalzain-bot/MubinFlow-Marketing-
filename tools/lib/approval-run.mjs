@@ -60,9 +60,14 @@ function escalate(run, seat, why) {
   return up;
 }
 
+const against = (run) => run.talks.filter((t) => t.stands === false
+  && t.id.split(':')[1] === run.artifact).length;
+
 /** One seat's review, to its end: 'approve', 'return' or 'doubt'. */
 async function review(run, seat) {
   for (;;) {
+    // the rulings against the work that this reading comes after
+    run.read = against(run);
     const r = await askReview(run, seat);
     await heard(run, seat, r);
     if (r.verdict !== 'consult') return r;
@@ -234,12 +239,15 @@ async function ruledBefore(run) {
 /** Nothing is signed off while a talk on it is unfinished. */
 function finished(run, opts, r) {
   const [left] = heldTalks(run.talks, run.artifact);
-  if (r.status !== 'signed-off' || !left) return r;
+  const unread = against(run) > (run.read ?? 0);
+  if (r.status !== 'signed-off' || (!left && !unread)) return r;
   const records = r.records.filter((x) => x.kind !== 'approval');
   records.push(heldRow({ order: opts.order, matter: run.artifact,
-    seat: left.to, why: `${run.artifact} is held: ${left.to} has not `
-      + `finished talk ${left.id}`, at: run.now() }));
-  return { status: 'held', by: left.to, records };
+    seat: left?.to ?? r.by, at: run.now(), why: left
+      ? `${run.artifact} is held: ${left.to} has not finished talk ${left.id}`
+      : `${run.artifact} is held: the ruling against it came after ${r.by} `
+        + 'last read it' }));
+  return { status: 'held', by: left?.to ?? r.by, records };
 }
 
 async function climb(run, opts) {

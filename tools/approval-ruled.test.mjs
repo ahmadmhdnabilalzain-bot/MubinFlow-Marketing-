@@ -8,6 +8,7 @@ import { loadApprovals, seatFor } from './lib/approvals.mjs';
 import { approve } from './lib/approval-run.mjs';
 import { agentsOf } from './lib/approval-gate.mjs';
 import { makerOf } from './lib/approval-talks.mjs';
+import { taskOf } from './lib/approval-seats.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const matrix = loadApprovals(root);
@@ -37,7 +38,8 @@ function seats(maker = {}) {
         : { confirmed: true, words: 'I have it.' };
     }
     if (i.question === ORDER && maker.act) return maker.act(i);
-    return { words: 'Mended.' };
+    return i.question === ORDER ? { done: true, words: 'Cut.' }
+      : { words: 'Mended.' };
   };
   return { ask, asked, orders: () => asked.filter((i) => i.question
     === ORDER).length };
@@ -56,6 +58,31 @@ test('4rd: a maker that refuses the ruling: held, never signed off',
     assert.equal(r.status, 'held');
     assert.equal(r.records.at(-1).to, 'account-manager');
   });
+
+test('4rd: a maker that answers a ruling with a refusal in words, or '
+  + 'says it is not done: held, on every run', async () => {
+  for (const reply of [{ words: 'I will not change it.' },
+    { done: false, words: 'I will not change it.' }]) {
+    const talks = [];
+    const s = seats({ act: async () => reply });
+    const first = await approve({ ...base, talks, ask: s.ask });
+    const next = await approve({ ...base, talks, ask: s.ask });
+    assert.deepEqual([first.status, next.status], ['held', 'held']);
+    const asked = s.asked.find((i) => i.ruling);
+    assert.match(taskOf(asked, 'd'), /"done":true\|false/);
+  }
+});
+
+test('4rd: a ruling made after the seat last read the work is never '
+  + 'signed off in that run', async () => {
+  const talks = [];
+  const s = seats();
+  const r = await approve({ ...base, talks, ask: s.ask });
+  const ruled = s.asked.findIndex((i) => i.kind === 'rule');
+  const read = s.asked.findLastIndex((i) => i.kind === 'review'
+    && !i.closing);
+  assert.equal(r.status, ruled > read ? 'held' : 'signed-off');
+});
 
 test('4rd: a maker that does nothing on the ruling: held, never signed off',
   async () => {

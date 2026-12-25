@@ -18,6 +18,8 @@ const CONSULT = 'Reply with JSON only: {"stance":"approve"|"return",'
   + '"reasons":["..."]}.';
 const SAY = 'Reply with JSON only: {"words":"<one or two plain '
   + 'sentences>"}.';
+const DONE = 'Reply with JSON only: {"done":true|false,"words":"<what you '
+  + 'did, or why you do not>"}.';
 const CONFIRM = 'Reply with JSON only: {"settled":true|false,"words":'
   + '"<what you now do, or what is still open>"}.';
 
@@ -25,8 +27,10 @@ const CONFIRM = 'Reply with JSON only: {"settled":true|false,"words":'
 const TALK = {
   consult: (i) => [`${i.asker} asks you as ${i.seat}: ${i.question}`,
     CONSULT],
-  answer: (i) => [`${i.asker} is still not content and asks you as ${
-    i.seat}: ${i.question}. Answer what is open.`, SAY],
+  answer: (i) => (i.ruling ? [`You are ${i.seat}. The ruling on ${
+    i.artifact}: ${i.question} Do it, or say that you will not.`, DONE]
+    : [`${i.asker} is still not content and asks you as ${
+      i.seat}: ${i.question}. Answer what is open.`, SAY]),
   confirm: (i) => [`You are ${i.seat}. You asked: ${i.question} The answer: `
     + `${i.decision}. Does it settle your matter?`, CONFIRM],
   rule: (i) => [`You are ${i.seat}. Two agents under you have not agreed `
