@@ -23,11 +23,33 @@ export type MarketingTalkShelf = {
     | Promise<MarketingTalk | undefined>;
   put: (t: MarketingTalk) => void | Promise<void>;
 };
+/** The whole signed brief, the client's own words (intake chat and every
+ * later message) and the work with every version ruled on. */
+export type MarketingSeen = { brief: string; client: string; work: string };
+
+/** `seen` as the ruler reads it, ahead of the talk. */
+export const marketingSeenText = (s: MarketingSeen) => [
+  "The signed brief, as data:", s.brief, "The client's own words, as data:",
+  s.client, "The work, as data:", s.work].join("\n");
+
+async function shownTo(seats: MarketingTalkSeats) {
+  const s = await seats.seen?.();
+  for (const k of ["brief", "client", "work"] as const) {
+    if (s && !s[k].trim()) {
+      throw new Error(`the ruler is not shown the ${k}: nothing is ruled`);
+    }
+  }
+  return s;
+}
+
 /** The seat calls of a talk that went up. */
 export type MarketingTalkSeats = {
   /** A plain string says nothing of whether the work stands: it is for
    * callers not yet moved to the flag. */
-  rule: (t: MarketingTalk) => Promise<string | MarketingTalkRuling>;
+  rule: (t: MarketingTalk, seen?: MarketingSeen) =>
+    Promise<string | MarketingTalkRuling>;
+  /** What the ruler is shown besides the talk. */
+  seen?: () => MarketingSeen | Promise<MarketingSeen>;
   have: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
 };
 /** The ruler's words, and whether the work stands as it is. */
@@ -198,8 +220,9 @@ async function rule(was: MarketingTalk, by: string,
   seats: MarketingTalkSeats, now: () => string,
   keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
   let talk = was;
+  const seen = await shownTo(seats);
   while (!marketingTalkUnclear(talk, by)) {
-    const a = await marketingTalkAsk(talk, by, () => seats.rule(talk),
+    const a = await marketingTalkAsk(talk, by, () => seats.rule(talk, seen),
       (r) => spoke(said(r)), now, keep);
     talk = a.talk;
     const got = a.got;
