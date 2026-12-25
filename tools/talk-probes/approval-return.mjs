@@ -10,6 +10,7 @@ export default async function probe() {
   const open = [];
   let n = 0;
   await assert.rejects(run({ talks: open, ask: async (i) => {
+    if (i.kind === 'answer') return { words: 'I shortened line 1.' };
     if (i.kind === 'review' && n++) throw new Error('the seat run failed');
     return back();
   } }), /seat run failed/);

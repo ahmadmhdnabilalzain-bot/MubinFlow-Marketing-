@@ -144,13 +144,6 @@ const ends = (tool: string, input: unknown) => ENDS.includes(tool)
   || (tool === "artifact_patch"
     && (input as { then?: string }).then === "submit");
 
-/** The client a hand-in names: a submit carries it in its envelope. */
-const clientOf = (input: unknown) => {
-  const i = input as { client?: string;
-    document?: { envelope?: { client?: string } } };
-  return i.client ?? i.document?.envelope?.client;
-};
-
 async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   Promise<MarketingToolAnswer> {
   if (typeof name !== "string" || !Object.hasOwn(MARKETING_TOOLS, name)) {
