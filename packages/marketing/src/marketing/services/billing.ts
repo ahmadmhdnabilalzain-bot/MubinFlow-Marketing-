@@ -19,10 +19,6 @@ import {
 } from "./common";
 import { marketingTake } from "./billing-charge";
 import { marketingHandleEvent } from "./billing-events";
-import {
-  marketingOrderChange, marketingOrderEstimate, marketingOrderMove,
-  marketingOrderPay, marketingOrderQuote, marketingOrderRevision,
-} from "./billing-order";
 import { marketingRenewalNotice } from "./billing-renewal";
 import {
   marketingBillingRefuse, type MarketingBillingAnswer,
@@ -44,12 +40,10 @@ type TopIn = ReturnType<typeof MarketingTopUpIn.parse>;
 export function marketingBilling(
   ports: MarketingBillingPorts, cap: MarketingBillingCapability,
   settings: () => Promise<MarketingOperatorSettings>,
-  options: { claimMinutes?: number; dryOrders?: boolean;
-    serviceTerms?: Env["serviceTerms"] } = {},
+  options: { claimMinutes?: number; dryOrders?: boolean } = {},
 ) {
   const env: Env = { ports, cap, settings,
-    claimMinutes: options.claimMinutes,
-    serviceTerms: options.serviceTerms, dryOrders: options.dryOrders };
+    claimMinutes: options.claimMinutes, dryOrders: options.dryOrders };
   const guard = <R extends { ok: boolean }>(f: (i: unknown) => Promise<R>) =>
     (i: unknown) => marketingSafely(() => f(i), marketingRefuseInternal);
   return {
@@ -61,14 +55,6 @@ export function marketingBilling(
     event: guard((i) => marketingHandleEvent(env, i)),
     /** Tells the client the next plan awaits approval. */
     renewal: guard((i) => marketingRenewalNotice(env, i)),
-    /** A service order: the estimate of an inquiry, paid in full in
-     * advance, its new orders, its two revision rounds, its moves. */
-    orderEstimate: guard((i) => marketingOrderEstimate(env, i)),
-    orderService: guard((i) => marketingOrderPay(env, i)),
-    orderQuoteChange: guard((i) => marketingOrderQuote(env, i)),
-    orderChange: guard((i) => marketingOrderChange(env, i)),
-    orderRevision: guard((i) => marketingOrderRevision(env, i)),
-    orderMove: guard((i) => marketingOrderMove(env, i)),
     /** Whether a period's plan is in force: approved and paid. */
     planInForce: guard((i) => planInForce(env, i)),
   };

@@ -648,8 +648,7 @@
    "status": "partial",
    "where": [
     "packages/signup/src/invoice.ts", "packages/pay-stripe",
-    "packages/engine/src/marketing/billing-rules.ts",
-    "packages/host-prod/src/terms.ts"
+    "packages/engine/src/marketing/billing-rules.ts"
    ],
    "gap": [
     "Terms accepted before pay, one charge a period, partial",

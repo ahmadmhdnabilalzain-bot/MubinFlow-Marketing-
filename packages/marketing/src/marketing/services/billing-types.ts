@@ -22,13 +22,7 @@ export type MarketingBillingCode =
   | "charge-pending" // the provider has not said yes: not in force
   | "amount-mismatch" // the provider's amount is not the one asked
   | "not-found"
-  | "no-paid-record" // no sealed record of what the client paid for
-  | "paid-record-changed" // the order no longer matches what was paid
   | "bad-signature" | "bad-event" | "unknown-charge"
-  | "no-estimate" | "estimate-changed" | "order-not-open"
-  | "inquiry-thin" // the inquiry cannot be counted yet: questions first
-  | "terms-not-accepted" | "terms-changed" | "no-terms"
-  | "no-change" // no new order of that id on the order
   | "no-owner" | "audit-failed" | "store-failed" | "internal-error";
 
 /** An answer of billing. */
@@ -51,9 +45,6 @@ export type MarketingBillingEnv = {
   /** True only for dry runs and test orders: they may use a held
    * price. Unset on a live host, where it is "price not set yet". */
   dryOrders?: boolean | undefined;
-  /** The service terms now in force: their version and wording hash. */
-  serviceTerms?: (() => { version: string; wordingHash: string })
-    | undefined;
 };
 
 /** What a charge is for: its plan approval, top-up, new order or

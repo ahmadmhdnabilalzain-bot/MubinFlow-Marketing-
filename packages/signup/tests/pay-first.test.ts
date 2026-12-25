@@ -46,6 +46,15 @@ describe("4re: payment is asked only on a full intake list", () => {
   });
 });
 
+describe("4gg: the revision is on the agency", () => {
+  it("an order carries no revision line", async () => {
+    const w = world();
+    const { order } = await signedUp(w);
+    expect(order.lines.length).toBeGreaterThan(1);
+    expect(JSON.stringify(order.lines)).not.toMatch(/revision/i);
+  });
+});
+
 describe("4qq 4qs 4vf: only the two social packages have a price",
 () => {
   // the figures are frozen test prices (4vf); the real table holds
