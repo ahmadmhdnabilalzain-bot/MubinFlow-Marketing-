@@ -29,7 +29,6 @@ const Review = z.strictObject({
   model: z.string().min(1).max(120),
   verdict: z.enum(["pass", "faults"]),
   faults: z.array(Fault).max(200), clears: z.array(Clear).max(500),
-  say: z.string().min(1).max(300).optional(),
   at: z.string().min(10).max(40),
 });
 const Round = z.strictObject({

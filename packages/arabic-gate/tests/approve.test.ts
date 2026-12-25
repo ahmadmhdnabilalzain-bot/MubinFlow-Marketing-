@@ -22,8 +22,6 @@ const run = (d: {
   return { p, editor, second, writer };
 };
 
-const READS = "SAY: it reads well.\n";
-const DONE = "SAY: done.\nLINE a: x";
 describe("marketingArabicApproved", () => {
   it("approves when the editor and the second reviewer both pass", async () => {
     const { p, editor, second, writer } = run({});
@@ -145,10 +143,8 @@ describe("marketingArabicApproved", () => {
     const silent = await run({ tools, editor: [PASS],
       writer: [rewrite("b", "اختر {domain} لفتح الصفحة.")] }).p;
     expect(silent.approved).toBe(false);
-    const said = await run({ tools, editor: [READS
-      + "VERDICT: pass\nCLEAR F1: "
-      + "a brand name"], second: [READS
-      + "VERDICT: pass\nCLEAR F1: a brand name"]
+    const said = await run({ tools, editor: ["VERDICT: pass\nCLEAR F1: "
+      + "a brand name"], second: ["VERDICT: pass\nCLEAR F1: a brand name"]
     }).p;
     expect(said.approved).toBe(true);
     expect(marketingArabicRecordProblems(said.record, said.lines)).toEqual([]);
@@ -209,9 +205,8 @@ describe("what the gate does with a checker's finding and a seat", () => {
   const go = (editor: string[], known?: string[]) => marketingArabicApproved(
     { subject: "t", lines: LINES, ...(known ? { known } : {}) },
     { editor: seat("e", "sonnet", editor), second: seat("s", "opus",
-      [READS
-      + "VERDICT: pass\nCLEAR F1: a brand name"]), writer: seat("w", "sonnet",
-      [DONE]), now: NOW, runTools: async () => tools });
+      ["VERDICT: pass\nCLEAR F1: a brand name"]), writer: seat("w", "sonnet",
+      ["LINE a: x"]), now: NOW, runTools: async () => tools });
 
   it("does not show a known word to the reviewers", async () => {
     const r = await go([PASS], ["جودادي"]);
@@ -220,13 +215,11 @@ describe("what the gate does with a checker's finding and a seat", () => {
     expect(r.record.known).toBe("جودادي");
   });
   it("asks a reviewer again for the findings it left unanswered", async () => {
-    const e = seat("e", "sonnet", [PASS, READS
-      + "VERDICT: pass\nCLEAR F1: brand"]);
+    const e = seat("e", "sonnet", [PASS, "VERDICT: pass\nCLEAR F1: brand"]);
     const r = await marketingArabicApproved({ subject: "t", lines: LINES },
       { editor: e, second: seat("s", "opus",
-        [READS
-      + "VERDICT: pass\nCLEAR F1: brand"]), writer: seat("w", "sonnet",
-        [DONE]), now: NOW, runTools: async () => tools });
+        ["VERDICT: pass\nCLEAR F1: brand"]), writer: seat("w", "sonnet",
+        ["LINE a: x"]), now: NOW, runTools: async () => tools });
     expect(e.asked).toHaveLength(2);
     expect(e.asked[1]).toContain("F1 unanswered");
     expect(r.approved).toBe(true);
@@ -237,7 +230,7 @@ describe("what the gate does with a checker's finding and a seat", () => {
       ask: async () => { throw new Error("HTTP 524"); } };
     const r = await marketingArabicApproved({ subject: "t", lines: LINES },
       { editor: seat("e", "sonnet", [PASS]), second: down,
-        writer: seat("w", "sonnet", [DONE]), now: NOW,
+        writer: seat("w", "sonnet", ["LINE a: x"]), now: NOW,
         runTools: async () => CLEAN });
     expect(r.approved).toBe(false);
     expect(r.record.heldBecause).toMatch(
@@ -247,15 +240,12 @@ describe("what the gate does with a checker's finding and a seat", () => {
     expect(r.record.rounds[0]!.reviews).toHaveLength(1);
   });
   it("does not count a clear with no reference or no reason", async () => {
-    const e = seat("e", "sonnet", [READS
-      + "VERDICT: pass\nCLEAR: brand\nCLEAR F1: x",
-      READS
-      + "VERDICT: pass\nCLEAR F1: a brand name"]);
+    const e = seat("e", "sonnet", ["VERDICT: pass\nCLEAR: brand\nCLEAR F1: x",
+      "VERDICT: pass\nCLEAR F1: a brand name"]);
     const r = await marketingArabicApproved({ subject: "t", lines: LINES },
       { editor: e, second: seat("s", "opus",
-        [READS
-      + "VERDICT: pass\nCLEAR F1: a brand name"]), writer: seat("w",
-        "sonnet", [DONE]), now: NOW, runTools: async () => tools });
+        ["VERDICT: pass\nCLEAR F1: a brand name"]), writer: seat("w",
+        "sonnet", ["LINE a: x"]), now: NOW, runTools: async () => tools });
     expect(e.asked).toHaveLength(2);
     expect(MarketingArabicRecord.safeParse(r.record).success).toBe(true);
     expect(r.approved).toBe(true);
