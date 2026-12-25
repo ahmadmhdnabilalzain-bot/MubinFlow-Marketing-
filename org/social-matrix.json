@@ -426,19 +426,6 @@
    }
   },
   {
-   "id": "talent-representation",
-   "what": "Representing creators as talent",
-   "rivals": [
-    "viralnation",
-    "vaynermedia"
-   ],
-   "ours": [],
-   "gap": {
-    "reason": "Represents people; outside what we sell",
-    "unit": "owner decision"
-   }
-  },
-  {
    "id": "ai-search-visibility",
    "what": "Being named in AI answers",
    "rivals": [

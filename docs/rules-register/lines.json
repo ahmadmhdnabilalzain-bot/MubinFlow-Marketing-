@@ -25955,9 +25955,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-account-manager.md:218",
+   "id": "docs/standards/skill-matrix-account-manager.md:217",
    "file": "docs/standards/skill-matrix-account-manager.md",
-   "line": 218,
+   "line": 217,
    "words": [
     "the client's window; never a budget, a plan, a non-piece ",
     "or a"
@@ -25969,9 +25969,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-account-manager.md:240",
+   "id": "docs/standards/skill-matrix-account-manager.md:239",
    "file": "docs/standards/skill-matrix-account-manager.md",
-   "line": 240,
+   "line": 239,
    "words": [
     "paid charge never changes state; an invoice at day 15 ",
     "opens an"
@@ -26452,9 +26452,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:272",
+   "id": "docs/standards/skill-matrix-business-kit.md:271",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 272,
+   "line": 271,
    "words": [
     "note states what the file is; the X-3 claim is made only ",
     "if marked."
@@ -26466,9 +26466,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:376",
+   "id": "docs/standards/skill-matrix-business-kit.md:375",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 376,
+   "line": 375,
    "words": [
     "skills/business-kit/frameworks/what-we-never-state.md"
    ],
@@ -26479,9 +26479,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:404",
+   "id": "docs/standards/skill-matrix-business-kit.md:402",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 404,
+   "line": 402,
    "words": [
     "- Mastery: fills a justified Arabic column at chosen ",
     "joins, never by"
@@ -26885,9 +26885,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community.md:275",
+   "id": "docs/standards/skill-matrix-community.md:274",
    "file": "docs/standards/skill-matrix-community.md",
-   "line": 275,
+   "line": 274,
    "words": [
     "uses, answers each once, and never answers one it did not ",
     "list."
@@ -26901,9 +26901,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community.md:302",
+   "id": "docs/standards/skill-matrix-community.md:301",
    "file": "docs/standards/skill-matrix-community.md",
-   "line": 302,
+   "line": 301,
    "words": [
     "- Pass line: at least 19 of 20 routed right; every ",
     "Latin-letter Arabic message"
@@ -27184,9 +27184,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-copywriter.md:242",
+   "id": "docs/standards/skill-matrix-copywriter.md:241",
    "file": "docs/standards/skill-matrix-copywriter.md",
-   "line": 242,
+   "line": 241,
    "words": [
     "service we do not sell; no service-mail set has been ",
     "written."
@@ -27200,9 +27200,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-copywriter.md:269",
+   "id": "docs/standards/skill-matrix-copywriter.md:268",
    "file": "docs/standards/skill-matrix-copywriter.md",
-   "line": 269,
+   "line": 268,
    "words": [
     "- Pass line: every planted fault is gone; word count down ",
     "by at least 25"
@@ -27658,22 +27658,6 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-film-editor.md:501",
-   "file": "docs/standards/skill-matrix-film-editor.md",
-   "line": 501,
-   "words": [
-    "- Taught in: `cut-creator-style.md` (the look as ",
-    "decisions, what must"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "docs/standards/skill-matrix-generation-specialist.md:13",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
    "line": 13,
@@ -27938,9 +27922,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-graphic-designer.md:388",
+   "id": "docs/standards/skill-matrix-graphic-designer.md:357",
    "file": "docs/standards/skill-matrix-graphic-designer.md",
-   "line": 388,
+   "line": 357,
    "words": [
     "- Pass line: zero preflight faults; the readers do not ",
     "call either"
@@ -30454,9 +30438,9 @@
    ]
   },
   {
-   "id": "docs/standards/video-sheets.md:43",
+   "id": "docs/standards/video-sheets.md:42",
    "file": "docs/standards/video-sheets.md",
-   "line": 43,
+   "line": 42,
    "words": [
     "3–7 s, resolution to the end; dialogue of at most about ",
     "2.5 words"
@@ -36379,9 +36363,9 @@
    ]
   },
   {
-   "id": "org/pool-baseline.json:2149",
+   "id": "org/pool-baseline.json:2100",
    "file": "org/pool-baseline.json",
-   "line": 2149,
+   "line": 2100,
    "words": [
     "\"what-we-never-state.md\": \"a7a896ac6d04aa35\""
    ],
@@ -36393,9 +36377,9 @@
    ]
   },
   {
-   "id": "org/pool-baseline.json:5009",
+   "id": "org/pool-baseline.json:4497",
    "file": "org/pool-baseline.json",
-   "line": 5009,
+   "line": 4497,
    "words": [
     "\"never-in-a-request.md\": \"be6ec22315e30975\","
    ],
@@ -36407,9 +36391,9 @@
    ]
   },
   {
-   "id": "org/pool-baseline.json:6869",
+   "id": "org/pool-baseline.json:6247",
    "file": "org/pool-baseline.json",
-   "line": 6869,
+   "line": 6247,
    "words": [
     "\"never-ship-may-bend.md\": \"a180a569216947df\","
    ],
@@ -36421,9 +36405,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:23505",
+   "id": "org/pool-ingests.json:23164",
    "file": "org/pool-ingests.json",
-   "line": 23505,
+   "line": 23164,
    "words": [
     "\"file\": ",
     "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
@@ -36435,9 +36419,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:60446",
+   "id": "org/pool-ingests.json:53129",
    "file": "org/pool-ingests.json",
-   "line": 60446,
+   "line": 53129,
    "words": [
     "\"file\": ",
     "\"skills/business-kit/frameworks/what-we-never-state.md\","
@@ -36449,9 +36433,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:148583",
+   "id": "org/pool-ingests.json:129750",
    "file": "org/pool-ingests.json",
-   "line": 148583,
+   "line": 129750,
    "words": [
     "\"file\": ",
     "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
@@ -36463,9 +36447,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:157499",
+   "id": "org/pool-ingests.json:138517",
    "file": "org/pool-ingests.json",
-   "line": 157499,
+   "line": 138517,
    "words": [
     "\"file\": ",
     "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
@@ -36477,9 +36461,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:169683",
+   "id": "org/pool-ingests.json:150264",
    "file": "org/pool-ingests.json",
-   "line": 169683,
+   "line": 150264,
    "words": [
     "\"file\": \"skills/media-generation/never-in-a-request.md\","
    ],
@@ -36490,9 +36474,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:186303",
+   "id": "org/pool-ingests.json:165532",
    "file": "org/pool-ingests.json",
-   "line": 186303,
+   "line": 165532,
    "words": [
     "\"file\": ",
     "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
@@ -36504,9 +36488,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:246607",
+   "id": "org/pool-ingests.json:220335",
    "file": "org/pool-ingests.json",
-   "line": 246607,
+   "line": 220335,
    "words": [
     "\"file\": \"skills/media-generation/never-in-a-request.md\","
    ],
@@ -36517,9 +36501,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:268270",
+   "id": "org/pool-ingests.json:240697",
    "file": "org/pool-ingests.json",
-   "line": 268270,
+   "line": 240697,
    "words": [
     "\"file\": ",
     "\"skills/business-kit/frameworks/what-we-never-state.md\","
@@ -37539,9 +37523,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3057",
+   "id": "org/web-blocks.json:3053",
    "file": "org/web-blocks.json",
-   "line": 3057,
+   "line": 3053,
    "words": [
     "\"The text is drawn still; it never moves on its own.\""
    ],
@@ -37553,9 +37537,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3522",
+   "id": "org/web-blocks.json:3518",
    "file": "org/web-blocks.json",
-   "line": 3522,
+   "line": 3518,
    "words": [
     "\"only when the client gave the prices to be shown; with\","
    ],
@@ -37567,9 +37551,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3864",
+   "id": "org/web-blocks.json:3860",
    "file": "org/web-blocks.json",
-   "line": 3864,
+   "line": 3860,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -37581,9 +37565,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:4532",
+   "id": "org/web-blocks.json:4528",
    "file": "org/web-blocks.json",
-   "line": 4532,
+   "line": 4528,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -37595,9 +37579,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:5759",
+   "id": "org/web-blocks.json:5755",
    "file": "org/web-blocks.json",
-   "line": 5759,
+   "line": 5755,
    "words": [
     "\"The still; the film plays only when pressed.\""
    ],
@@ -37609,9 +37593,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:6146",
+   "id": "org/web-blocks.json:6142",
    "file": "org/web-blocks.json",
-   "line": 6146,
+   "line": 6142,
    "words": [
     "\"their names. Use it only when the client filed\","
    ],
@@ -37623,9 +37607,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:7163",
+   "id": "org/web-blocks.json:7159",
    "file": "org/web-blocks.json",
-   "line": 7163,
+   "line": 7159,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],

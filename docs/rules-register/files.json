@@ -15748,7 +15748,7 @@
   },
   {
    "id": "org/rival-gaps/logo.json",
-   "rules": 7,
+   "rules": 6,
    "kinds": "logo-and-identity",
    "words": [
     "\"Card platforms are a separate service we do not offer ",
@@ -15838,7 +15838,7 @@
   },
   {
    "id": "org/settled/RULINGS.md",
-   "rules": 112,
+   "rules": 109,
    "kinds": "all",
    "words": [
     "- **How fast may a TikTok budget rise?** At most 20 per ",
@@ -15869,7 +15869,7 @@
   },
   {
    "id": "org/settled/design.json",
-   "rules": 60,
+   "rules": 58,
    "kinds": "all",
    "words": [
     "\"At most 14 x 14 mm, one colour, in a corner, carrying a ",
@@ -15882,11 +15882,12 @@
   },
   {
    "id": "org/settled/films.json",
-   "rules": 23,
+   "rules": 12,
    "kinds": "all",
    "words": [
-    "\"Upscale past master only if the brief asks for 4K.\" ⏎ \"4K ",
-    "only if the brief asks.\""
+    "\"By true in-between frames, never by repeated frames; ",
+    "otherwise the\", ⏎ \"never above 2.5. The maker's ceiling is ",
+    "5 and is not our target.\""
    ],
    "check": "code",
    "evidence": [
@@ -15925,11 +15926,10 @@
   },
   {
    "id": "org/settled/more-creative.json",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"Must an art council have two model vendors?\" ⏎ \"At least ",
-    "three members on at least two model vendors\""
+    "\"Must an art council have two model vendors?\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15954,26 +15954,10 @@
   },
   {
    "id": "org/settled/more-line-12.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"1–3 words at most baked into the picture.\" ⏎ \"1–3 words ",
-    "at most baked into the picture\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/settled/more-line-17.json",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "\"Level 3 and 4: one public line at most, from the Account ",
-    "Manager's\","
+    "\"1–3 words at most baked into the picture.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16012,12 +15996,11 @@
   },
   {
    "id": "org/settled/more-line-36.json",
-   "rules": 3,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "\"Target cost per qualified lead at least 3 times the ",
-    "expected cost\", ⏎ \"require stage CPA at least 3 times your ",
-    "estimated cost per\","
+    "expected cost\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16103,7 +16086,7 @@
   },
   {
    "id": "org/settled/more-rules.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "\"Must a client consumer ad carry Arabic when the brief ",
@@ -16547,7 +16530,7 @@
   },
   {
    "id": "org/settled/words.json",
-   "rules": 41,
+   "rules": 40,
    "kinds": "all",
    "words": [
     "\"word count alone refuses a headline (4zc).\" ⏎ \"count ",

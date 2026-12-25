@@ -167,51 +167,6 @@
    ]
   },
   {
-   "n": 5,
-   "question": "What is charged for a shoot, and can one be ordered?",
-   "answer": [
-    "No shoot can be ordered until enough talent is registered.",
-    "When it can: the shooter's price plus 20 per cent."
-   ],
-   "condition": "Talent sign-up is open at launch.",
-   "authority": "LEDGER 4wc, 4gc, 4hp, 4ml",
-   "date": "2026-12-21",
-   "places": [
-    {
-     "where": "org/ledger-scope.json:1133",
-     "says": "offer a shoot; charge as stated, not x5",
-     "becomes": "no offer until talent; price plus 20 per cent"
-    }
-   ]
-  },
-  {
-   "n": 6,
-   "question": "Is any client money ever returned on UGC?",
-   "answer": [
-    "The client's held payment is reversed when no creator's work",
-    "is approved; nothing delivered is refunded."
-   ],
-   "condition": "UGC only; not at launch (4wc).",
-   "authority": "LEDGER 4nq over 4gb; 4no",
-   "date": "2026-12-17",
-   "owner_to_decide": [
-    "Confirm the 3-day full refund (4gb) still stands as the one",
-    "exception. Recommend yes, as a reversal."
-   ],
-   "places": [
-    {
-     "where": "org/ledger-scope.json:1363",
-     "says": "no credits or refunds on any service",
-     "becomes": "add UGC case"
-    },
-    {
-     "where": "org/ledger-scope.json:1141",
-     "says": "no reply in 3 days: refund in full",
-     "becomes": "say reversal"
-    }
-   ]
-  },
-  {
    "n": 7,
    "question": "Does a client's silence count as approval?",
    "answer": [

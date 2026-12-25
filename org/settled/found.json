@@ -110,12 +110,6 @@
    "date": "2026-12-23",
    "places": [
     {
-     "file": "skills/cro-specialist/playbooks/user-research.md",
-     "line": 52,
-     "says": "Consent needed in regions that require it",
-     "becomes": "Say: the UAE site too."
-    },
-    {
      "file": "skills/cro-specialist/tools.md",
      "line": 33,
      "says": "Vendor behaviour \"in consent-required regions\"",
@@ -174,12 +168,6 @@
      "line": 157,
      "says": "Not offered now",
      "becomes": "Not offered."
-    },
-    {
-     "file": "skills/crm-email/playbooks/email-campaign.md",
-     "line": 3,
-     "says": "Not offered for now; kept until the owner says otherwise",
-     "becomes": "Cite 4uf: no such service."
     }
    ]
   },
@@ -201,21 +189,6 @@
    "authority": "LEDGER 4uf and 4ho (owner).",
    "date": "2026-12-20",
    "places": [
-    {
-     "file": "skills/crm-email/SKILL.md",
-     "line": 5,
-     "says": [
-      "Pack loads to build and send flows; no note that it is not",
-      "sold"
-     ],
-     "becomes": "First lines say: not sold (4uf, 4ho); reference only."
-    },
-    {
-     "file": "skills/crm-email/playbooks/sms-marketing.md",
-     "line": 32,
-     "says": "How to run promotional SMS, no note",
-     "becomes": "Add the not-sold note."
-    },
     {
      "file": "skills/marketing-strategist/examples/strategy-rimal-roastery.md",
      "line": 37,
@@ -321,55 +294,7 @@
     "judgment."
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "file": "skills/copywriter/checklists/sms-send-test.md",
-     "line": 7,
-     "says": "Checks against 07:00 to 21:00 only",
-     "becomes": "Add the 09:00 to 18:00 rule."
-    },
-    {
-     "file": "skills/compliance/sms-sender-ids-and-opt-out.md",
-     "line": 65,
-     "says": "07:00 to 21:00",
-     "becomes": "Add: agency rule 09:00 to 18:00."
-    },
-    {
-     "file": "skills/crm-email/playbooks/sms-marketing.md",
-     "line": 32,
-     "says": "09:00 to 18:00",
-     "becomes": "Holds."
-    }
-   ]
-  },
-  {
-   "id": "email-quiet-hours-ramadan",
-   "kind": "conflict",
-   "question": "How late may an email go out in Ramadan?",
-   "answer": [
-    "20:30 to 22:30, nothing after 22:30; outside Ramadan none",
-    "from 21:00 to 08:00."
-   ],
-   "condition": "Reference only: email is not sold.",
-   "authority": [
-    "skills/crm-email/frameworks/flow-timing.md",
-    "(judgment)."
-   ],
-   "date": "2026-12-23",
-   "places": [
-    {
-     "file": "skills/crm-email/examples/rimal-roastery-flows.md",
-     "line": 81,
-     "says": "Ramadan sends 21:00 to 23:00",
-     "becomes": "20:30 to 22:30."
-    },
-    {
-     "file": "skills/crm-email/frameworks/flow-timing.md",
-     "line": 27,
-     "says": "20:30 to 22:30",
-     "becomes": "Holds."
-    }
-   ]
+   "places": []
   },
   {
    "id": "hreflang-codes",

@@ -42,19 +42,9 @@
    "en": "Social media scheduling and campaign management"
   },
   {
-   "id": "client.service-chats.name.ugc",
-   "ar": "محتوى صنّاع المحتوى (UGC)",
-   "en": "UGC"
-  },
-  {
    "id": "client.service-chats.name.photography",
    "ar": "التصوير الفوتوغرافي",
    "en": "Photography"
-  },
-  {
-   "id": "client.service-chats.name.videography",
-   "ar": "التصوير بالفيديو",
-   "en": "Videography"
   }
  ],
  "date": "2026-12-21",
