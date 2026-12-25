@@ -1,0 +1,35 @@
+// Runs the real rule round (mendRound) for the rule-read channel.
+import assert from 'node:assert/strict';
+import { recordProblems } from '../lib/gen-loop-record.mjs';
+import { mendRound } from '../lib/rule-reader.mjs';
+
+const BAD = 'marked live';
+const SECTIONS = [{ id: 's/rules', sha: 'x', listed: ['a.md'],
+  files: [{ path: 'a.md', sha: 'y', lines: 1, text: 'Rule A.' }] }];
+const opus = (j) => ({ text: JSON.stringify(j), model: 'claude-opus-5-6' });
+const fault = { file: 'a.md', line: 1, words: BAD, why: 'a mark',
+  fix: 'drop it' };
+
+/** The reader finds the mark while it is there; a seat asked for a
+ * ruling or to confirm one answers in words. */
+const ask = async (r) => {
+  if (!r.system.startsWith('Rule read.')) {
+    return opus({ words: 'The mark goes; the writer drops it.' });
+  }
+  return opus({ findings: r.task.split('--- your')[0].includes(BAD)
+    ? [fault] : [], notes: [], setAside: null });
+};
+const run = (write, o = {}) => mendRound({ sections: SECTIONS, ask, write,
+  role: 'copywriter', drafts: [{ id: 'c1', text: `Ours, ${BAD}.` }], ...o });
+const got = async (p) => (await p).get('c1').record;
+
+export default async function probe() {
+  await assert.rejects(run(async () => {
+    throw new Error('the writer run failed');
+  }), /writer run failed/);
+  const good = await got(run(async (d) => d.replace(BAD, 'ready')));
+  const held = await got(run(async (d) => d, { rounds: 1 }));
+  const never = await got(run(async (d) => d));
+  return { block: recordProblems({ version: 2, rules: held }, 'x'),
+    confirmed: good.talks?.[0], third: never.talks?.[0] };
+}

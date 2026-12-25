@@ -54,6 +54,8 @@ test('the work data names real steps and rows, each closed run why',
   () => {
     const data = read('org/talk-work.json');
     const ids = read('org/talk-channels.json').channels.map((c) => c.id);
+    assert.ok(Object.keys(data.handedOn).length >= 100);
+    assert.equal(data.closed.length, 3);
     for (const [step, row] of Object.entries(data.handedOn)) {
       assert.ok(knownSteps().includes(step), `${step} is no step`);
       assert.ok(ids.includes(row), `${step}: ${row} is no row`);

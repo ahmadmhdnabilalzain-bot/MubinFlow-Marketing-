@@ -279,7 +279,8 @@ test('a locked take is the cover itself and its man the cast', async (t) => {
     person: { x: 0.35, y: 0.3, w: 0.3, h: 0.6 }, face: 'long face',
     skin: 'olive', signature: 'a mole' }) });
   const w = await lockStep({ w: { picture: 'A man aged 50 walks.',
-    design: {} }, dir: tmp, take: '0123456789ab', character: who, ask });
+    design: {} }, dir: tmp, take: '0123456789ab', character: who, ask,
+    say: async () => '{"settled":true,"words":"I work from it."}' });
   assert.deepEqual(w.design.lock, { take: '0123456789ab' });
   const filed = JSON.parse(fs.readFileSync(path.join(tmp, 'cast', 'char-1',
     'person.json')));

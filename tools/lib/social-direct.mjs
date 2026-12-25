@@ -3,10 +3,13 @@
 // photographed monitor shows and by the element that carries over the
 // frames. A generation like any other: it runs the loop (4ty).
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { sceneProblems } from './social-design-spec.mjs';
 import { MOST, monitorFaults } from './social-monitors.mjs';
 import { STYLES } from './social-monitor-forms.mjs';
+import { received } from './talk-seat.mjs';
+import { loopConfig, loopModels } from './gen-loop-config.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 export const THREADS = ['walk'];
@@ -43,10 +46,22 @@ export function mendOf(w, dir, log = console.warn) {
 }
 
 /** What the picture step needs for monitors: the screens and the seer. */
-export const monitorsOf = ({ brandFor, seeScreens, door }) =>
-  async (c, o) => ({ desktop: desktopOf(await brandFor(c, o)),
-    see: seeScreens && ((bytes, n, phone) => door('social-monitors',
-      'creative-director', c, o, () => seeScreens(bytes, n, phone))) });
+export const monitorsOf = ({ brandFor, seeScreens, door, talksOf,
+  talkSay }) => async (c, o) => ({
+  desktop: desktopOf(await brandFor(c, o)),
+  see: seeScreens && (async (bytes, n, phone) => {
+    const look = (asked) => door('social-monitors', 'creative-director', c,
+      o, () => seeScreens(bytes, n, phone, asked));
+    let got = await look();
+    const shot = createHash('sha256').update(bytes).digest('hex');
+    await received(talksOf(c, o).talks, { channel: 'direction',
+      prefix: `direction/screens/${shot.slice(0, 12)}`,
+      maker: 'generation-specialist', director: 'creative-director',
+      material: () => JSON.stringify(got), say: talkSay(c, o),
+      redo: async (q) => { got = await look(q); },
+      save: talksOf(c, o).save });
+    return got;
+  }) });
 
 const TASK = (w, review, desktop, business) => 'You direct the pictures of '
   + 'one social carousel again. The words are accepted and stay exactly as '
@@ -147,7 +162,7 @@ async function seatAsk() {
 /** The piece with its pictures directed to `review`; throws when the
  * review of the loop is held or no sound answer comes. */
 export async function directStep({ w, review, brief, brand, door, c, o, id,
-  ask, base }) {
+  ask, base, talks = [], save }) {
   if (base && !TAKE.test(base)) throw new Error('a chosen '
     + 'take is named by its id');
   if (!review?.trim()) throw new Error('a direction needs its review');
@@ -155,20 +170,33 @@ export async function directStep({ w, review, brief, brand, door, c, o, id,
   const desktop = desktopOf(brand);
   const { generateWith } = await import('./gen-loop-ports.mjs');
   const own = ask ?? await seatAsk();
-  let faults = [];
-  for (let n = 0; n < TRIES; n++) {
-    const r = await generateWith({ id: `${o}:direct:${id}`, kind: 'social',
-      service: 'social', madeBy: 'gateway', task: `${TASK(w, review, desktop,
-        brief.business)}${faults.length ? `\n\nYour last answer was refused:`
-        + ` ${faults.join('; ')}` : ''}` },
-    (a) => door('social-direct', 'creative-director', c, o, () => own(a)));
-    if (r.held) throw new Error('review held (4ts): the direction waits');
-    const a = json(r.content);
-    faults = a ? directionFaults(a, w, desktop) : ['answer one JSON object'];
-    if (!faults.length) return directed(w, a, base);
-  }
-  throw new Error(`${id}: the pictures were not directed: ${
-    faults.join('; ')}`);
+  // the director's scenes for one question of the maker's, or none
+  const scenes = async (asked) => {
+    let faults = [];
+    for (let n = 0; n < TRIES; n++) {
+      const r = await generateWith({ id: `${o}:direct:${id}`, kind: 'social',
+        service: 'social', madeBy: 'gateway', task: `${TASK(w, review,
+          desktop, brief.business)}${asked}${faults.length ? `\n\nYour last`
+          + ` answer was refused: ${faults.join('; ')}` : ''}` },
+      (a) => door('social-direct', 'creative-director', c, o, () => own(a)));
+      if (r.held) throw new Error('review held (4ts): the direction waits');
+      const a = json(r.content);
+      faults = a ? directionFaults(a, w, desktop)
+        : ['answer one JSON object'];
+      if (!faults.length) return a;
+    }
+    throw new Error(`${id}: the pictures were not directed: ${
+      faults.join('; ')}`);
+  };
+  let got = await scenes('');
+  await received(talks, { prefix: `direction/scenes/${id}`,
+    channel: 'direction', maker: 'generation-specialist',
+    director: 'creative-director', material: () => JSON.stringify(got), save,
+    redo: async (q) => { got = await scenes(`\n\nThe maker asks: ${q}`); },
+    say: (role, step, task) => door(`social-talk-${step}`, role, c, o,
+      async () => (await own({ step: 'review', system: '', files: [], task,
+        model: loopModels(loopConfig()).draft })).text) });
+  return directed(w, got, base);
 }
 
 /** `w` with words changed exactly as asked: { cover: { kicker?, body? },
