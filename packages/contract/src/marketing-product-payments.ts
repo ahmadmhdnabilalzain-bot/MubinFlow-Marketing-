@@ -20,7 +20,7 @@ export const MarketingProviderCharge = z.strictObject({
   providerRef: REF,
   client: MarketingClientId,
   amount: Money,
-  state: z.enum(["pending", "authorised", "succeeded", "failed", "released",
+  state: z.enum(["pending", "succeeded", "failed",
     "refunded"]),
   refundedAmount: Money,
   idempotencyKey: boundedText(8, 120, "id"),

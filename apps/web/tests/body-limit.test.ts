@@ -42,7 +42,7 @@ describe("the request limit", () => {
     expect(send("/support", { "transfer-encoding": "chunked" })).toBe(411);
   });
   it("is large for the pages that send files", () => {
-    for (const p of ["/client/setup", "/client/chat", "/join/creator"]) {
+    for (const p of ["/client/setup", "/client/chat"]) {
       expect(send(p, big), p).toBe(200);
       expect(send(p, { "content-length": String(101 * MB) }), p).toBe(413);
     }

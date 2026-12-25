@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   MARKETING_FIXED_PRICES, MARKETING_NOT_OFFERED, MARKETING_NO_PRICE_TEXT,
   marketingCheckFixedLine, marketingFixedPriceFils,
-  marketingMarginFlag, marketingTalentPriceFils,
+  marketingMarginFlag,
   marketingPieceApiMicros,
   marketingProposalPrice,
 } from "../../src/marketing";
@@ -83,7 +83,7 @@ describe("proposal price (4ml: never cost times a number)", () => {
 const table = JSON.parse(readFileSync(
   new URL("./frozen-prices.json", import.meta.url), "utf8")) as {
   items: { id: string; price: number }[]; notOffered: string[];
-  talentMultiplier: number; vat: string;
+  vat: string;
 };
 
 describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
@@ -117,28 +117,6 @@ describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
     expect(MARKETING_FIXED_PRICES).not.toHaveProperty("scheduling");
     expect(MARKETING_FIXED_PRICES).not.toHaveProperty("hosting");
     expect(MARKETING_FIXED_PRICES["extra-card-name"]).toBe(10);
-  });
-});
-
-describe("talent at x 1.2 (4hp, 4fz)", () => {
-  it("is the same rate at every payout, no bands", () => {
-    for (const aed of [300, 500, 2500, 5000, 10000, 20000]) {
-      expect(marketingTalentPriceFils(aed * 100)).toBe(aed * 120);
-    }
-    expect(table.talentMultiplier).toBe(1.2);
-  });
-  it("joins the quote total for every talent type", () => {
-    const talent = ["ugc creator", "photographer", "videographer"].map(
-      (label) => ({ label, payoutFils: 100_000 }));
-    const r = marketingProposalPrice({ rate, items: [], talent });
-    expect(r.ok && r.talentFils).toBe(360_000);
-    expect(r.ok && r.totalFils).toBe(360_000);
-  });
-  it("refuses a talent line with no label or a bad amount", () => {
-    expect(marketingProposalPrice({ rate, items: [], talent: [
-      { label: " ", payoutFils: 100 }] })).toMatchObject({ code: "bad-line" });
-    expect(marketingProposalPrice({ rate, items: [], talent: [
-      { label: "x", payoutFils: -1 }] })).toMatchObject({ code: "bad-line" });
   });
 });
 

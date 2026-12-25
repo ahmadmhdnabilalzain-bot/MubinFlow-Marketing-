@@ -33,9 +33,6 @@ export type PayEvent = {
 };
 
 export interface PayPort {
-  /** Present only when the provider can authorise and capture apart
-   * (LEDGER 4nq). Absent: a UGC request is refused on this provider. */
-  hold?: import("./hold").MarketingHoldPort;
   /** A hosted payment page for an amount. */
   create(i: CheckoutInput):
   Promise<R<{ session: string; url: string }, PayCode>>;

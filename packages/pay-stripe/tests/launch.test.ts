@@ -13,7 +13,6 @@ const checkout = { client: "demo-bakery", email: "a@example.test",
   period: "p1", idempotencyKey: "p1:100", amount: 100 as never,
   lines: [], successUrl: "https://example.test/ok",
   cancelUrl: "https://example.test/no" };
-const held = { ref: "pi_1", amount: 100 as never, idempotencyKey: "c1" };
 
 const launching = catalogue.services.filter((s) => s.launch).map((s) => s.id);
 
@@ -55,8 +54,6 @@ describe("launch needs a closed rival gate", () => {
       const { port } = await choose(key);
       const page = await port.create(checkout);
       expect(page.ok).toBe(false);
-      expect((await port.hold!.createHold(checkout)).ok).toBe(false);
-      expect((await port.hold!.capture(held)).ok).toBe(false);
     }
     expect(log).toHaveBeenCalledWith(expect.stringMatching(/rival gate/));
     log.mockRestore();

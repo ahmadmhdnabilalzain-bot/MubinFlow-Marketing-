@@ -5,8 +5,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { creatorPrice, shootPrice } from
-  '../skills/quality-reviewer/scripts/creator-price.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -44,7 +42,6 @@ export function priceProblems(p) {
   if (p.items.some((i) => i.id.includes('host'))) {
     out.push('hosting must not be priced: we sell none (4qt)');
   }
-  if (p.talentMultiplier !== 1.2) out.push('talent is x 1.2');
   if ('otherMultiplier' in p) out.push('no fallback multiplier (4ml)');
   return out;
 }
@@ -88,11 +85,4 @@ test('the pack no longer pins x 20 for campaigns (4gr)', () => {
   assert.match(skill, /price held until its cost is measured \(4ro\)/);
   const t = read('tools/landed-scheduling-bundles.test.mjs');
   assert.doesNotMatch(t, /campaigns are x 20, not x 5/);
-});
-
-test('a talent line is price x 1.2 for every type (4hp, 4fz)', () => {
-  for (const p of [300, 500, 2500, 5000, 10000]) {
-    assert.equal(creatorPrice(p).client, p * 1.2);
-    assert.equal(shootPrice([p]).client, p * 1.2);
-  }
 });

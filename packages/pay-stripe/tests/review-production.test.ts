@@ -22,7 +22,6 @@ describe("the production payment rule", () => {
       client: "c", period: "p", amount: 1050, currency: "AED" });
     expect(await c.port.verify(s.body, s.signature, 0))
       .toMatchObject({ ok: false, code: "not-connected" });
-    expect(c.port.hold).toBeUndefined();
   });
   it("leaves Stripe, and leaves development, as they are", () => {
     const stripe = { port: scripted.port, name: "stripe" as const };

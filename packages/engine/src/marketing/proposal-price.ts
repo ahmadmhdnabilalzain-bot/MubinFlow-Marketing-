@@ -2,8 +2,7 @@
 // an item in the fixed price table sells at its fixed AED price (4hj,
 // 4ho, 4hs, 4hz, read from org/prices.json; scheduling is inside the
 // content packages, 4ul, and the ads service is quoted, 4un, 4uo);
-// outside talent is its price times 1.2 (4hp); anything else is refused
-// with `no-price`, for the owner to set. Cost is still worked out, to
+// anything else is refused with `no-price`, for the owner to set. Cost is still worked out, to
 // show the margin and flag a cost above half the price (4hj, 4ho),
 // never to set a price. One piece is made once and resized per platform,
 // each resize at its own cost (4df). Third-party costs are separate
@@ -73,9 +72,6 @@ export type MarketingProposalPiece = {
 /** A cost that is billed at what it costs us (ad spend, licences). */
 export type MarketingPassThrough = { label: string; fils: number };
 
-/** Outside talent: what the talent is paid, passed on at x 1.2 (4hp). */
-export type MarketingTalentLine = { label: string; payoutFils: number };
-
 /** One thing sold: an item of the fixed table, `count` times. Its
  * pieces carry our API cost only, to show the margin; they never set
  * the price. */
@@ -89,7 +85,6 @@ export type MarketingProposalInput = {
   rate: MarketingRate;
   items: readonly MarketingProposalItem[];
   passThrough?: readonly MarketingPassThrough[];
-  talent?: readonly MarketingTalentLine[];
 };
 
 export type MarketingProposalLine = {
@@ -109,7 +104,6 @@ export type MarketingProposalPrice = {
   /** Fixed-table price less our cost, in fils. */
   marginFils: number;
   passThroughFils: number;
-  talentFils: number;
   totalFils: number;
   total: string;
 };
@@ -117,14 +111,6 @@ export type MarketingProposalPrice = {
 const whole = (n: number) => Number.isSafeInteger(n) && n >= 0;
 const tooLarge = (): Refused => marketingRefuse("too-large",
   "An amount is too large to be money.");
-
-/** Client price of one talent line: payout x 1.2, rounded up to a fil,
- * the same for every talent type (4hp). Null when not a valid amount. */
-export function marketingTalentPriceFils(payoutFils: number): number | null {
-  if (!whole(payoutFils) || !whole(payoutFils * 12)) return null;
-  const price = Math.ceil(payoutFils * 12 / 10);
-  return Number.isSafeInteger(price) ? price : null;
-}
 
 /** The fixed price of an item in fils. An item the agency does not
  * sell is refused `not-offered`; an item not in the table, or whose
@@ -212,17 +198,16 @@ function priceLine(it: MarketingProposalItem, rate: MarketingRate):
     flag: cost.fils * 2 > priceFils };
 }
 
-/** Price a proposal: each item at its fixed price, outside talent at
- * its price plus 20%, pass-through lines at cost. Our API cost is
+/** Price a proposal: each item at its fixed price, pass-through lines
+ * at cost. Our API cost is
  * worked out for the margin and its flag, never to set a price. */
 export function marketingProposalPrice(input: MarketingProposalInput):
   MarketingProposalPrice | Refused {
   if (marketingRateScaled(input.rate) === null) return marketingRefuse(
     "bad-rate", "The exchange rate must be a decimal above zero.");
-  if (input.items.length === 0 && !input.passThrough?.length
-    && !input.talent?.length) {
+  if (input.items.length === 0 && !input.passThrough?.length) {
     return marketingRefuse("no-lines", "A proposal needs at least one "
-      + "item, talent or pass-through line.");
+      + "item or pass-through line.");
   }
   const lines: MarketingProposalLine[] = [];
   let costFils = 0; let fixedPriceFils = 0;
@@ -238,18 +223,11 @@ export function marketingProposalPrice(input: MarketingProposalInput):
       "bad-line", "A pass-through line needs a label and whole fils.");
     passThroughFils += t.fils;
   }
-  let talentFils = 0;
-  for (const t of input.talent ?? []) {
-    const price = marketingTalentPriceFils(t.payoutFils);
-    if (price === null || t.label.trim() === "") return marketingRefuse(
-      "bad-line", "A talent line needs a label and whole fils.");
-    talentFils += price;
-  }
-  const totalFils = fixedPriceFils + passThroughFils + talentFils;
+  const totalFils = fixedPriceFils + passThroughFils;
   const total = totalFils > MARKETING_MAX_FILS ? null
     : marketingFilsToMoney(totalFils);
   if (total === null) return tooLarge();
   return { ok: true, lines, costFils, fixedPriceFils,
-    marginFils: fixedPriceFils - costFils, passThroughFils, talentFils,
+    marginFils: fixedPriceFils - costFils, passThroughFils,
     totalFils, total };
 }
