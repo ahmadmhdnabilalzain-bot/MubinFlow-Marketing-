@@ -39,6 +39,60 @@ describe("a side after the ruling", () => {
   });
 });
 
+describe("a no opens a round", () => {
+  /** A talk whose answerer refuses the first `noes` rulings; counts
+   * every seat call. */
+  const rig = (noes: number) => {
+    const calls = { rule: 0, have: 0 };
+    let t = ask();
+    const run = async () => { t = await marketingTalkUp(t, {
+      rule: async () => `Ruling ${calls.rule += 1}.`,
+      have: async (who) => {
+        calls.have += 1;
+        return who === start.to && calls.rule <= noes
+          ? { confirmed: false, words: "Still cold." }
+          : { confirmed: true, words: "Kept." };
+      } }, () => AT, (x) => { t = x; }); return t; };
+    return { calls, run };
+  };
+  it("has the manager answer the no, then asks on the new ruling",
+    async () => {
+      const { calls, run } = rig(1);
+      const t = await run();
+      expect(t.state).toBe("confirmed");
+      expect(t.turns.map((x) => x.kind).slice(1)).toEqual(["ruling",
+        "confirm", "again", "ruling", "confirm", "confirm"]);
+      expect(calls).toEqual({ rule: 2, have: 4 });
+    });
+  it("holds after three rounds, and ten runs on ask nobody", async () => {
+    const { calls, run } = rig(99);
+    expect((await run()).state).not.toBe("confirmed");
+    const spent = { ...calls };
+    expect(spent.rule).toBe(3);
+    for (let n = 0; n < 10; n += 1) await run();
+    expect(calls).toEqual(spent);
+  });
+  it("answers a no left by a stopped run before asking again", async () => {
+    let t = ask(), stop = true;
+    const seats: MarketingTalkSeats = { rule: async () => {
+      if (stop && t.turns.some((x) => x.kind === "again")) {
+        throw new Error("lost");
+      }
+      return "Keep it.";
+    }, have: async () => ({ confirmed: false, words: "No." }) };
+    await expect(marketingTalkUp(t, seats, () => AT, (x) => { t = x; }))
+      .rejects.toThrow("lost");
+    stop = false;
+    let asked = 0;
+    await marketingTalkUp(t, { rule: async () => "Say it warmer.",
+      have: async () => { asked += 1;
+        return { confirmed: true, words: "Kept." }; } }, () => AT,
+    (x) => { t = x; });
+    expect(t.state).toBe("confirmed");
+    expect(asked).toBe(2);
+  });
+});
+
 describe("a talk opened by an event", () => {
   const fact = "Attempt 1 was made.";
   it("waits for the answerer, with no agent's sentence", () => {

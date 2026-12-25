@@ -82,20 +82,33 @@ function since(t: MarketingTalk): MarketingTalkTurn[] {
 export const marketingTalkRuled = (t: MarketingTalk) =>
   since(t).some((x) => x.kind === "ruling");
 
-/** Who has confirmed since the ruling. */
-function acked(t: MarketingTalk): string[] {
+/** The turns that answer the ruling in force: those after the last. */
+function replies(t: MarketingTalk): MarketingTalkTurn[] {
   const now = since(t);
-  const at = now.findIndex((x) => x.kind === "ruling");
-  return now.slice(at + 1).filter((x) => x.kind === "confirm")
-    .map((x) => x.by);
+  return now.slice(now.map((x) => x.kind).lastIndexOf("ruling") + 1);
 }
+
+/** Who has said this of the ruling in force. */
+const said = (t: MarketingTalk, kind: MarketingTalkTurn["kind"]) =>
+  replies(t).filter((x) => x.kind === kind).map((x) => x.by);
+
+/** The sides that said no to the ruling in force: none of them is asked
+ * again until there is a new one. */
+export const marketingTalkNoes = (t: MarketingTalk) =>
+  marketingTalkRuled(t) ? said(t, "again") : [];
+
+/** A no the manager still owes an answer: each is a round, and after the
+ * last round the talk holds as it is. */
+export const marketingTalkNoDue = (t: MarketingTalk) =>
+  marketingTalkNoes(t).length > 0 && since(t)
+    .filter((x) => x.kind === "ruling").length < MARKETING_TALK_ROUNDS;
 
 /** The agents whose move the talk waits for; [] when it has ended. */
 export function marketingTalkWaits(t: MarketingTalk): Agent[] {
   if (t.state === "confirmed" || marketingTalkBefore(t)) return [];
   if (t.ruler !== undefined) {
     if (!marketingTalkRuled(t)) return [t.ruler];
-    const have = acked(t);
+    const have = said(t, "confirm");
     return [...new Set([t.asker, t.to])].filter((a) => !have.includes(a));
   }
   return t.state === "open" ? [t.to] : [t.asker];
@@ -180,7 +193,8 @@ export function marketingTalkAgain(t: MarketingTalk, by: string,
 
 export function marketingTalkRule(t: MarketingTalk, by: string,
   text: string, at: string): MarketingTalkMove {
-  if (t.ruler === undefined || marketingTalkRuled(t)) {
+  if (t.ruler === undefined
+    || (marketingTalkRuled(t) && !marketingTalkNoDue(t))) {
     return no("no ruling is due");
   }
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);

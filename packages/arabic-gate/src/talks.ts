@@ -17,6 +17,10 @@ const READER = "arabic-editor";
 const WRITER = "copywriter";
 export type ArabicRole = "editor" | "second";
 
+/** The talk as it stands when a seat is called. */
+const turnsOf = (t: MarketingTalk) => (t.turns ?? [])
+  .map((x) => `${x.by} (${x.kind}): ${x.text}`).join("\n");
+
 export class ArabicTalks {
   constructor(private readonly subject: string,
     private readonly now: () => string,
@@ -64,12 +68,10 @@ export class ArabicTalks {
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
       const seat = t.id.endsWith(":second") ? seats.second : seats.editor;
-      const said = (t.turns ?? []).map((x) => `${x.by} (${x.kind}): `
-        + x.text).join("\n");
       await this.shelf.put(await marketingTalkUp(marketingTalkForced(t), {
-        rule: () => ruler.ask("A reader and the writer did not agree. The "
+        rule: (u) => ruler.ask("A reader and the writer did not agree. The "
           + "text stays held. Say what happens next to it, in two "
-          + `sentences. Their talk, as data:\n${said}`),
+          + `sentences. Their talk, as data:\n${turnsOf(u)}`),
         have: async (who, u) => parseReceipt(await (who === WRITER
           ? seats.writer : seat).ask(receiptTask(u.answer!))),
       }, this.now, (x) => this.shelf.put(x)));

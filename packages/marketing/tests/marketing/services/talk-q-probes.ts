@@ -28,8 +28,8 @@ function adDoor(versions: string[], down = () => false) {
       text: { en: versions[Math.min(change ? ++n : n,
         versions.length - 1)]!, ar: "" } }],
     async (q) => ({ verdict: down() && n > 0 ? "failed"
-      // the reader accepts a ruling it is shown; the history says "best"
-      : q.question.includes("have the ruling") ? "clear"
+      // both accept a ruling they are shown; the history says "best"
+      : q.question.startsWith("The manager has ruled") ? "clear"
         : q.material.includes("best") ? "stop" : "clear", why: "read",
     costMicros: 0 }), () => START), () => START);
   const talk = async () => (await a.records.get<{ talks: unknown[] }>(

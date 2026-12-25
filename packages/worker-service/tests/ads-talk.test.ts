@@ -160,24 +160,32 @@ describe("the reader's receipt of a ruling on an ad", () => {
     };
     return read;
   };
-  for (const answer of ["stop", "failed"] as const) {
-    it(`closes nothing on ${answer}, and takes it up from there`,
-      async () => {
-        let on = true;
-        const d = door(["Stuff in Dubai."], receipt(answer, () => on));
-        await expect(d.preview.show(C, ORDER, PLAN)).rejects
-          .toThrow(/not confirmed/);
-        expect(turns((await d.talks())[0]!, "confirm").map((x) => x.by))
-          .toEqual(["copywriter"]);
-        const written = d.notes.length;
-        on = false;
-        await d.preview.show(C, ORDER, PLAN);
-        const [t] = await d.talks();
-        expect(t!.state).toBe("confirmed");
-        expect(d.notes).toHaveLength(written);
-        expect(turns(t!, "ruling")).toHaveLength(1);
-      });
-  }
+  it("closes nothing on silence, and takes it up from there", async () => {
+    let on = true;
+    const d = door(["Stuff in Dubai."], receipt("failed", () => on));
+    await expect(d.preview.show(C, ORDER, PLAN)).rejects
+      .toThrow(/not confirmed/);
+    expect(turns((await d.talks())[0]!, "confirm").map((x) => x.by))
+      .toEqual(["copywriter"]);
+    const written = d.notes.length;
+    on = false;
+    await d.preview.show(C, ORDER, PLAN);
+    const [t] = await d.talks();
+    expect(t!.state).toBe("confirmed");
+    expect(d.notes).toHaveLength(written);
+    expect(turns(t!, "ruling")).toHaveLength(1);
+  });
+  it("never asks the reader again on a ruling it refused", async () => {
+    let on = true;
+    const d = door(["Stuff in Dubai."], receipt("stop", () => on));
+    const run = () => d.preview.show(C, ORDER, PLAN);
+    await expect(run()).rejects.toThrow(/not confirmed/);
+    const [held] = await d.talks();
+    expect(turns(held!, "ruling")).toHaveLength(3);
+    on = false;
+    await expect(run()).rejects.toThrow(/not confirmed/);
+    expect((await d.talks())[0]).toEqual(held);
+  });
 });
 
 describe("no turn of the ad talk is written by code", () => {
@@ -198,24 +206,39 @@ describe("no turn of the ad talk is written by code", () => {
       expect(turns(t!, "event").map((x) => x.text))
         .toContain(`the ad was rewritten: ${GOOD}`);
     });
-  it("asks the writer for its own word on a ruling; a no holds",
+  /** A writer that says no to the first `noes` rulings; `asked` counts
+   * every seat call. */
+  const refusing = (noes: number) => {
+    const seen = { asked: 0, rulings: 0 };
+    const base = reader("clear").read;
+    const read: PanelRead = async (q) => {
+      seen.asked += 1;
+      const r = await base(q);
+      if (q.question.startsWith("May the ad")) seen.rulings += 1;
+      return q.question.includes("work by it") && seen.rulings <= noes
+        ? { ...r, verdict: "stop", why: "I will not." } : r;
+    };
+    return { seen, d: door(["Stuff in Dubai."], read) };
+  };
+  it("has the manager answer the writer's no, then asks again",
     async () => {
-      let no = true;
-      const base = reader("clear").read;
-      const read: PanelRead = async (q) => {
-        const r = await base(q);
-        return q.question.includes("work by it") && no
-          ? { ...r, verdict: "stop", why: "I will not." } : r;
-      };
-      const d = door(["Stuff in Dubai."], read);
-      await expect(d.preview.show(C, ORDER, PLAN)).rejects
-        .toThrow(/not confirmed/);
-      const said = async () => (await d.talks())[0]!.turns!
-        .filter((x) => x.by === "copywriter" && x.kind !== "event")
-        .map((x) => `${x.kind}: ${x.text}`);
-      expect(await said()).toEqual(["again: I will not."]);
-      no = false;
+      const { d, seen } = refusing(1);
       await d.preview.show(C, ORDER, PLAN);
-      expect(await said()).toEqual(["again: I will not.", "confirm: plain"]);
+      const [t] = await d.talks();
+      expect(seen.rulings).toBe(2);
+      expect(t!.state).toBe("confirmed");
+      expect(turns(t!, "again").filter((x) => x.by === "copywriter"))
+        .toHaveLength(1);
     });
+  it("holds after three rounds; ten runs on call no seat", async () => {
+    const { d, seen } = refusing(99);
+    const run = () => d.preview.show(C, ORDER, PLAN);
+    await expect(run()).rejects.toThrow(/not confirmed/);
+    expect(seen.rulings).toBe(3);
+    const spent = seen.asked;
+    for (let n = 0; n < 10; n += 1) {
+      await expect(run()).rejects.toThrow(/not confirmed/);
+    }
+    expect(seen.asked).toBe(spent);
+  });
 });

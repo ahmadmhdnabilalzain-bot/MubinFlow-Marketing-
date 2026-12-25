@@ -72,3 +72,26 @@ describe("the writer's answer in the gate's talks", () => {
     expect(r.record.heldBecause).toContain("did not say");
   });
 });
+
+describe("a no to the gate's ruling", () => {
+  it("is put to the manager, who rules again on it", async () => {
+    const talks = marketingTalkMemory();
+    const ruler = seat("ruler", "opus", ["It stays held.", "Cut the line."]);
+    const d = deps(Array.from({ length: 4 }, () => failing("a")),
+      { talks, ruler });
+    d.writer = seat("writer", "sonnet", [rewrite("a", FIXED)]);
+    const ask = d.writer.ask;
+    let no = true;
+    d.writer.ask = async (task) => {
+      if (no && task.startsWith("The ruling on the text")) {
+        no = false;
+        return "CONFIRMED: no\nSAID: The line still reads badly.";
+      }
+      return ask(task);
+    };
+    await run(d);
+    expect(ruler.asked).toHaveLength(2);
+    expect(ruler.asked[1]).toContain("The line still reads badly.");
+    expect((await talks.get("t:editor"))!.state).toBe("confirmed");
+  });
+});

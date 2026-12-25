@@ -7,9 +7,9 @@
 import type { MarketingTalkChannel } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkEvent,
+  marketingTalkEvent, marketingTalkNoDue, marketingTalkNoes,
   marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
-  marketingTalkRuler,
+  marketingTalkRuled, marketingTalkRuler,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
 
@@ -137,27 +137,35 @@ export const marketingTalkForced = (t: MarketingTalk): MarketingTalk =>
     : { ...t, ruler: marketingTalkRuler(t.asker, t.to) };
 
 /** The ruling, then each side's own word on it: only a yes with words
- * confirms, a no is kept, silence files nothing. `keep` files each turn
- * as it is made, so a stopped run goes on from it. */
+ * confirms, silence files nothing. A no opens a round: the manager rules
+ * again on it and both sides are asked on the new ruling; the side that
+ * said no is never asked on the old one, so after the last round the
+ * talk holds and no seat is called. `keep` files each turn as it is
+ * made, so a stopped run goes on from it. */
 export async function marketingTalkUp(was: MarketingTalk,
   seats: MarketingTalkSeats, now: () => string,
   keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
   let t = was;
-  if (t.ruler === undefined || t.state === "confirmed") return t;
-  if (!t.turns?.some((x) => x.kind === "ruling")) {
-    const by = t.ruler;
-    t = took(marketingTalkRule(t, by,
-      await words(by, t, () => seats.rule(t)), now()));
-    await keep(t);
+  const by = t.ruler;
+  if (by === undefined || t.state === "confirmed") return t;
+  for (let due = !marketingTalkRuled(t); ; due = true) {
+    if (due) {
+      t = took(marketingTalkRule(t, by,
+        await words(by, t, () => seats.rule(t)), now()));
+      await keep(t);
+    }
+    const noes = marketingTalkNoes(t);
+    for (const who of marketingTalkWaits(t)) {
+      if (noes.includes(who)) continue;
+      const got = await heard(t, who, seats);
+      if (got === null) continue;
+      const move = got.confirmed ? marketingTalkConfirm
+        : marketingTalkRefused;
+      t = took(move(t, who, got.words, now()));
+      await keep(t);
+    }
+    if (!marketingTalkNoDue(t)) return t;
   }
-  for (const who of marketingTalkWaits(t)) {
-    const got = await heard(t, who, seats);
-    if (got === null) continue;
-    const move = got.confirmed ? marketingTalkConfirm : marketingTalkRefused;
-    t = took(move(t, who, got.words, now()));
-    await keep(t);
-  }
-  return t;
 }
 
 /** One verdict, kept on the shelf, and taken up where it goes up. */
