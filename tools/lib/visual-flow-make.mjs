@@ -118,6 +118,12 @@ const stood = (artifact, at, life, runs) => ({ runs, why: at
 export const currentOf = (doc, life) => doc && doc.record.envelope.version
   > (life.after ?? 0) ? doc : undefined;
 
+const readAgain = (artifact, life, doc, base, deps) => {
+  const { back } = returnedOf(doc.record.envelope, life.signer);
+  return secondRead({ artifact, life, doc, base, deps,
+    reasons: [...back.notes, ...back.blocking] });
+};
+
 /** The maker's runs and the signer's, over the product store; the
  * store's own state decides each (a made document is not made again,
  * so a run that stopped early is carried on, and a document the signer
@@ -129,6 +135,7 @@ export async function makeDoc(w, artifact, first, base, deps) {
   let revised = false;
   let returns = 0;
   let limit = MAX_RUNS;
+  let raised = false;
   const talk = makeTalks(w, artifact, life.prod, base, deps);
   // the maker's `artifact_check` runs the gates applied below (am-40)
   w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
@@ -163,15 +170,24 @@ export async function makeDoc(w, artifact, first, base, deps) {
       }
     }
     if (!next || runs.length >= limit) {
-      if (at !== 'changes-requested' || !deps.secondRead) {
+      if (at !== 'changes-requested') {
         return stood(artifact, at, life, runs);
       }
-      const { back: why } = returnedOf(doc.record.envelope, life.signer);
-      const read = await secondRead({ artifact, life, doc, base, deps,
-        reasons: [...why.notes, ...why.blocking] });
-      if (read.why) return { runs, why: read.why };
-      // one remake and one reading by the same signer, at the same bar
-      next = read.next;
+      const read = deps.secondRead
+        ? await readAgain(artifact, life, doc, base, deps)
+        : stood(artifact, at, life, runs);
+      if (read.next) {
+        // one remake and one reading by the same signer, at the same bar
+        next = read.next;
+      } else {
+        // our own rounds are spent: the open talks are ruled, and the
+        // ruler of the signer's talk reads one more version, once
+        const up = raised ? {} : await talk.spent(life.signer, doc);
+        if (!up.ruler) return { runs, why: up.why ?? read.why };
+        raised = true;
+        life = { ...life, signer: up.ruler };
+        next = nextOf(doc, life);
+      }
       limit = runs.length + 2;
       returns = 0;
     }

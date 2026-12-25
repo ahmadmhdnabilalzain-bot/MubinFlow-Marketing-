@@ -421,7 +421,7 @@
   ["^arabic-talk-", "arabic-talk"],
   ["^legal-", "legal-pages"],
   ["(^|-)talk-[a-z]+$", "agent-talk"],
-  ["^social-script-(rule|have)$", "agent-talk"],
+  ["^social-script-(rule|have|answer|confirm)$", "agent-talk"],
   ["^concept-(create|edit)", "concept-new"],
   ["^concept-(fresh|bench)", "concept-judge"],
   ["^social-picture-", "social-picture"],

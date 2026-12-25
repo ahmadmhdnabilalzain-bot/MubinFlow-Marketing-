@@ -15,7 +15,7 @@ import { marketingEscalationTodo } from "./orchestrator-todo";
 import { refusal } from "./toolhost-refusal";
 import { marketingEffortBook } from "./effort";
 import { marketingTalksLeftBy } from "./talks-take-up";
-import {
+import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 import { marketingTalkCancelled } from "./talks";
@@ -45,7 +45,7 @@ export async function marketingToolTask(env: MarketingToolEnv,
   if (i.task !== run.task.id && !cancel) {
     return marketingToolNo("not-your-task", "not your task");
   }
-  const r = await ports.store.transaction(run.client, (tx) =>
+  const r = await marketingFiling(env, (tx) =>
     cancel ? cancelTask(env, tx, i) : setOwn(env, tx, i));
   if (r.ok && cancel) await logCancel(env, i.task);
   if (r.ok && i.status === "blocked") await tellOperator(env, run.task.id);
