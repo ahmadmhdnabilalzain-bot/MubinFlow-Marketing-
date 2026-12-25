@@ -3,6 +3,7 @@
 // Media and Viewer that count what they are given.
 import { readFileSync } from "node:fs";
 import { marketingArabic, marketingFixture } from "../../../src/marketing";
+import { fileCited } from "./inputs-kit";
 import { fx, rig, uid, type Rig } from "./kit";
 
 export const SCRIPT = "اشتر القهوة الطازجة اليوم من رمال";
@@ -43,8 +44,10 @@ export async function arabicRig(o: {
     at: "2026-12-06T09:00:00Z" }));
   if (o.sheet !== false) {
     const s = sheetBody();
-    await must(store.create(c, "document", { client: c,
-      envelope: { ...s.envelope, client: c }, body: s.body }));
+    const rec = { client: c, envelope: { ...s.envelope, client: c },
+      body: s.body };
+    await fileCited(store, c, rec);
+    await must(store.create(c, "document", rec));
   }
   if (o.review !== null) {
     await must(store.create(c, "arabic-review", { id: uid(3), client: c,

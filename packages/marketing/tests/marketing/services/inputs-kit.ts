@@ -1,29 +1,122 @@
 // A rig's task finds its inputs on file, as a real one does: the
 // documents a sample says it is built from, filed before it is used.
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
-import { submission, storeDoc, type M2aRig } from "./m2a-kit";
+import { submission, identity, ofJob, RIG, type M2aRig }
+  from "./m2a-kit";
 
 type Ref = { artifact: string; version: number };
 
-/** Files what the sample of `artifact` is built from, deepest first. */
+/** The documents a rig writes itself, each by the call that writes it. */
+type Own = Map<string, () => Promise<void>>;
+
+/** Files what the sample of `artifact` is built from. */
 export async function fileInputs(r: M2aRig, artifact: string,
-  client = r.client, seen = new Set<string>([artifact])) {
+  client = r.client) {
   if (!MARKETING_ARTIFACTS.some((a) => a.id === artifact)) return;
-  const refs = submission(artifact, 1, "draft", client, true).document
-    .envelope.builtFrom as unknown as Ref[];
-  for (const ref of refs) await fileRef(r, ref, client, seen);
+  const refs = sampleCites(artifact, 1, client);
+  const chain = new Set([`${artifact}@1`]);
+  for (const ref of refs) await fileRef(r, ref, client, chain);
 }
 
-/** Files one referred document, unless that version is on file. */
+/** Files one referred document, unless that version is on file. The
+ * samples cite each other in circles, so it is filed citing nothing where
+ * its kind allows that, and else after what it cites. */
 export async function fileRef(r: M2aRig, ref: Ref, client = r.client,
-  seen = new Set<string>()) {
+  chain = new Set<string>(), own?: Own) {
   const of = `${ref.artifact}@${ref.version}`;
-  if (seen.has(of)) return;
-  seen.add(of);
+  if (chain.has(of)) return;
+  const mine = own?.get(of);
+  if (mine) return mine();
+  if (await onFile(r, ref, client)) return;
+  if ((await write(r, ref, client, [])).ok) return;
+  const within = new Set(chain).add(of);
+  const cites = sampleCites(ref.artifact, ref.version, client).filter(
+    (c) => !within.has(`${c.artifact}@${c.version}`));
+  for (const c of cites) await fileRef(r, c, client, within, own);
+  const w = await write(r, ref, client, cites);
+  if (!w.ok) throw new Error(`${of}: ${w.message}`);
+}
+
+async function onFile(r: M2aRig, ref: Ref, client: string) {
   const l = await r.ports.store.list(client, "document", (d) =>
     d.envelope.artifact === ref.artifact
     && d.envelope.version === ref.version);
-  if (l.ok && l.records.length > 0) return;
-  await fileInputs(r, ref.artifact, client, seen);
-  await storeDoc(r, ref.artifact, ref.version, "draft", {}, client, true);
+  return l.ok && l.records.length > 0;
+}
+
+const sampleCites = (artifact: string, version: number, client: string) =>
+  submission(artifact, version, "draft", client, true).document.envelope
+    .builtFrom as unknown as Ref[];
+
+function write(r: M2aRig, ref: Ref, client: string, builtFrom: Ref[]) {
+  const s = submission(ref.artifact, ref.version, "draft", client, true);
+  return r.ports.store.create(client, "document", { client,
+    body: s.document.body, ...ofJob(), ...identity(ref.artifact),
+    envelope: { ...s.document.envelope, builtFrom } } as never);
+}
+
+type Store = M2aRig["ports"]["store"];
+type Cites = { envelope: { builtFrom?: unknown; artifact?: unknown;
+  version?: unknown } };
+
+/** Writes a rig's own records, each after what it cites: another of
+ * them first where it cites one, else a sample. `bare`: no sample where
+ * the record can do without, for an extra document changes what a flow
+ * goes on to ask for. */
+export async function fileAll<T extends Cites>(store: Store,
+  client: string, records: T[], write: (record: T) => Promise<void>,
+  bare = false) {
+  const r = { client, ports: { store } } as unknown as M2aRig;
+  const own: Own = new Map();
+  // those being written now: none of them can be cited by what it needs
+  const open = new Set<string>();
+  for (const rec of records) {
+    const of = `${rec.envelope.artifact}@${rec.envelope.version}`;
+    let done: Promise<void> | undefined;
+    const mine = (refs: Ref[]) => write({ ...rec,
+      envelope: { ...rec.envelope, builtFrom: refs } });
+    own.set(of, () => done ??= (async () => {
+      open.add(of);
+      const refs = ((rec.envelope.builtFrom ?? []) as Ref[]).filter(
+        (c) => !open.has(`${c.artifact}@${c.version}`));
+      const full = async () => {
+        const cites: Ref[] = [];
+        for (const c of refs) {
+          await fileRef(r, c, client, new Set(open), own).then(
+            () => cites.push(c), () => undefined);
+        }
+        await mine(cites);
+      };
+      if (!bare) await full();
+      else {
+        // what the rig writes itself, and what is on file already
+        const theirs: Ref[] = [];
+        for (const c of refs) {
+          if (own.has(`${c.artifact}@${c.version}`)) {
+            await fileRef(r, c, client, open, own);
+          } else if (!await onFile(r, c, client)) continue;
+          theirs.push(c);
+        }
+        await mine(theirs).catch(full);
+      }
+      open.delete(of);
+    })());
+  }
+  for (const make of own.values()) await make();
+}
+
+/** For a rig that writes one record itself: files what it cites, under
+ * the record's own job where it names one. */
+export async function fileCited(store: Store, client: string,
+  record: Cites & { jobNumber?: string }) {
+  const r = { client, ports: { store } } as unknown as M2aRig;
+  const was = RIG.job;
+  RIG.job = record.jobNumber ?? was;
+  try {
+    for (const ref of (record.envelope.builtFrom ?? []) as Ref[]) {
+      await fileRef(r, ref, client);
+    }
+  } finally {
+    RIG.job = was;
+  }
 }

@@ -1,5 +1,6 @@
 // A website job ready to deliver (LEDGER 4qt): the build, the floor,
 // the client's approval and the site bar, for the zip tests.
+import { fileCited } from "./services/inputs-kit";
 import { expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -77,6 +78,8 @@ export type W = Awaited<ReturnType<typeof world>>;
 export async function ready(w: W, between?: () => Promise<unknown>,
   assets = true) {
   const b = loadFixture("website-build");
+  await fileCited(w.store, C,
+    { ...b, jobNumber: w.job } as never);
   await w.store.create(C, "document", { client: C, jobNumber: w.job,
     envelope: { ...b["envelope"], client: C, version: V },
     body: b["body"] } as never);

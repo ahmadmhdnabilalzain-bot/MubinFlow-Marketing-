@@ -1,6 +1,7 @@
 // The documents one video slot and one picture slot need, as a client
 // that has approved its plan would hold them, and a walk that takes
 // only the steps of the slots' own documents.
+import { fileAll } from "./inputs-kit";
 import {
   MARKETING_ARTIFACTS, MARKETING_LIFECYCLE, MARKETING_PIECE_DOCUMENTS,
 } from "@payroll/contract";
@@ -63,13 +64,22 @@ function identityOf(artifact: string, key?: string) {
 /** Stores a document as the Store would hold it, with its key. */
 export async function put(r: M2aRig, artifact: string, status: string,
   more: Row = {}, key?: string, version = 1) {
+  const rec = recordOf(artifact, status, more, key, version);
+  await fileAll(r.ports.store, CLIENT, [rec], (x) => write(r, x), true);
+}
+
+function recordOf(artifact: string, status: string, more: Row = {},
+  key?: string, version = 1) {
   const s = submission(artifact, version, "draft", CLIENT, true);
-  const w = await r.ports.store.create(CLIENT, "document", { client: CLIENT,
-    body: more["body"] ?? s.document.body,
+  return { client: CLIENT, body: more["body"] ?? s.document.body,
     ...identityOf(artifact, key),
     envelope: { ...s.document.envelope, status, ...signOffOf(artifact),
-      ...more["envelope"] } });
-  if (!w.ok) throw new Error(`${artifact}: ${w.message}`);
+      ...more["envelope"] } };
+}
+
+async function write(r: M2aRig, rec: ReturnType<typeof recordOf>) {
+  const w = await r.ports.store.create(CLIENT, "document", rec);
+  if (!w.ok) throw new Error(`${rec.envelope.artifact}: ${w.message}`);
 }
 
 /** What a client that has approved its plan holds before the pieces:
@@ -85,7 +95,8 @@ export async function planned(r: M2aRig, body: Row = calendarBody(),
   const all = ["marketing-strategy", "content-pillars", "research-dossier",
     "brand-guidelines", "arabic-brand-sheet"];
   const has = (a: string) => !without.includes(a);
-  for (const a of all.filter(has)) await put(r, a, "signed-off");
+  await fileAll(r.ports.store, CLIENT, all.filter(has).map((a) =>
+    recordOf(a, "signed-off")), (rec) => write(r, rec), true);
   if (has("agency-recommendation")) {
     await put(r, "agency-recommendation", "signed-off", { envelope: {
       clientApproval: { name: "Faisal", role: "Owner", date: DATE,

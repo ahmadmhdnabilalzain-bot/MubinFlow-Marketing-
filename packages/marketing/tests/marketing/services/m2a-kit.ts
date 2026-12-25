@@ -307,7 +307,7 @@ export async function walkAll(r: M2aRig,
 /** Set by a test whose rig's work belongs to one job: the documents
  * stored and the tasks run from then on name it. */
 export const RIG: { job?: string } = {};
-const ofJob = () => RIG.job === undefined ? {} : { jobNumber: RIG.job };
+export const ofJob = () => RIG.job === undefined ? {} : { jobNumber: RIG.job };
 
 export async function runFor(r: M2aRig, agent: string, kind: string,
   artifact: string, version = 1, o: { client?: string; key?: string } = {}) {
@@ -334,7 +334,7 @@ export const said = (a: { ok: boolean; message?: string }): string =>
   a.ok ? "" : String(a.message);
 
 /** The period and key a stored document of this artifact carries. */
-function identity(artifact: string) {
+export function identity(artifact: string) {
   const c = (MARKETING_LIFECYCLE as Record<string, { cadence: string }>)
     [artifact]?.cadence;
   return { ...(c === "once" ? {} : { period: PERIOD }),

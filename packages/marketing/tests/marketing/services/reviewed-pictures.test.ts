@@ -1,5 +1,6 @@
 // A picture reviewed blind is not reviewed: for every picture document,
 // its signer's `artifact_read` brings the picture itself into the call.
+import { fileCited } from "./inputs-kit";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -40,6 +41,7 @@ async function read(artifact: string, kind = "sign-off",
   const r = await m2aRig();
   const f = loadFixture(artifact);
   const version = f.envelope.version as number;
+  await fileCited(r.ports.store, CLIENT, f);
   let made = { ok: false, message: "no shape tried" };
   for (const cadence of CADENCES) {
     made = await r.ports.store.create(CLIENT, "document", { client: CLIENT,
