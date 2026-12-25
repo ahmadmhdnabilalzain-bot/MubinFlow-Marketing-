@@ -63,8 +63,10 @@ export async function takeEdit(job, before, after, file, tools) {
     handed: 'The concepts were edited as shown.',
     read: readingOf(tools.say, before, () => dirs),
     again: async (words) => {
+      const was = tagOf(dirs);
       dirs = await tools.redo(words);
-      return { event: 'The concepts were edited again.' };
+      return { event: tagOf(dirs) === was ? 'Nothing was changed.'
+        : 'The concepts were edited again.' };
     }, ...upSeats(tools.say, RULE) }));
   const no = talk.stands === false;
   return no && before ? before : dirs;
