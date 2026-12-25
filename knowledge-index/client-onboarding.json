@@ -867,19 +867,19 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"hf1627af7c2",
+   "hash":"hcf1522bc55",
    "tags":[
-   "client","site","never","brief","questions","logo","list","read"
+   "client","site","never","brief","questions","list","logo","read"
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
    [14,2,"First question: what the business does"],
    [25,2,"What the code holds, and nothing else"],
-   [43,2,"How long a turn is"],
-   [50,2,"Open items"],
-   [58,2,"First, the site"],
-   [65,2,"Coverage you must reach"],
-   [102,2,"Uploads"],
-   [110,2,"Site types"]
+   [42,2,"How long a turn is"],
+   [49,2,"Open items"],
+   [55,2,"First, the site"],
+   [62,2,"Coverage you must reach"],
+   [99,2,"Uploads"],
+   [107,2,"Site types"]
   ]},
   {"file":
    "new-site.md",
@@ -909,14 +909,15 @@
   ]},
   {"file":
    "staged-questions.md",
-   "hash":"hee9c69ce01",
+   "hash":"hab3b1995c9",
    "tags":[
-   "client","questions","record","line","list","never","service","words"
+   "lines","client","list","record","never","open","questions","closes"
   ],"sections":[
    [1,1,"Staged questions: the owner's set for each service"],
-   [10,2,"How you ask"],
-   [28,2,"Guardrails"],
-   [51,2,"Local details"]
+   [11,2,"How a line closes"],
+   [24,2,"How you ask"],
+   [42,2,"Guardrails"],
+   [65,2,"Local details"]
   ]},
   {"file":
    "upgrade.md",

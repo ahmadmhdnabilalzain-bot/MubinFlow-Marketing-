@@ -7,6 +7,8 @@ import type {
 } from "@payroll/contract";
 import { compact, isoOf, link, num, words } from "./clean";
 import { ENDPOINTS, type Served } from "./endpoints";
+import { MORE_ADDRESS, moreFigures, moreList, morePost, moreTime,
+  type More } from "./map-more";
 
 type Item = Record<string, any>;
 export type Ctx = { platform: Served; handle: string; readAt: string };
@@ -15,13 +17,15 @@ const ADDRESS: Record<Served, (h: string) => string> = {
   tiktok: (h) => `https://www.tiktok.com/@${h}`,
   instagram: (h) => `https://www.instagram.com/${h}/`,
   facebook: (h) => `https://www.facebook.com/${h}`,
+  ...MORE_ADDRESS,
 };
+const isMore = (p: Served): p is More => p in MORE_ADDRESS;
 export const addressOf = (p: Served, h: string) => ADDRESS[p](h);
 
 /** The vendor and the endpoint, named beside the source. */
 const source = (p: Served, role: "account" | "posts") =>
   ({ kind: "provider" as const, providerData: `ScrapeCreators: ${
-    role === "posts" ? ENDPOINTS[p].posts.path
+    role === "posts" ? ENDPOINTS[p].posts!.path
       : ENDPOINTS[p].account[0]!.path}`.slice(0, 100) });
 
 const at = (o: unknown, ...path: string[]): unknown =>
@@ -33,6 +37,7 @@ const bool = (v: unknown) => typeof v === "boolean" ? v : undefined;
 type Fig = [string, unknown];
 /** The figures of one account answer, by platform. */
 function raw(p: Served, b: Item, count: unknown): Fig[] {
+  if (isMore(p)) return moreFigures(p, b);
   if (p === "tiktok") return [
     ["nameData", words(at(b, "user", "nickname"), 200)],
     ["followers", num(at(b, "stats", "followerCount"))],
@@ -84,13 +89,15 @@ MarketingPublicAccount | undefined {
 
 /** The feed's list, whatever the platform names it. */
 export function listOf(p: Served, b: Item): Item[] {
-  const l = p === "tiktok" ? b.aweme_list
+  const l = isMore(p) ? moreList(p, b)
+    : p === "tiktok" ? b.aweme_list
     : p === "instagram" ? b.items : first(b.posts, b.items);
   return Array.isArray(l) ? l : [];
 }
 
 /** The cursor to the next page, or none when the source says so. */
 export function nextOf(p: Served, b: Item): string | undefined {
+  if (p === "youtube") return b.continuationToken || undefined;
   const c = p === "tiktok" ? (b.has_more ? b.max_cursor : undefined)
     : p === "instagram" ? (b.more_available === false ? undefined
       : b.next_max_id) : b.cursor;
@@ -100,8 +107,9 @@ export function nextOf(p: Served, b: Item): string | undefined {
 
 /** When a post was made, as the feed gives it. */
 export const postTime = (p: Served, i: Item): string | undefined =>
-  isoOf(p === "tiktok" ? i?.create_time : p === "instagram"
-    ? first(i?.created_at, i?.taken_at) : i?.publishTime);
+  isoOf(isMore(p) ? moreTime(p, i) : p === "tiktok" ? i?.create_time
+    : p === "instagram" ? first(i?.created_at, i?.taken_at)
+      : i?.publishTime);
 
 function kindIg(i: Item): PostKind {
   if (i.product_type === "clips") return "reel";
@@ -125,6 +133,7 @@ function post(ctx: Ctx, f: {
 
 export function mapPost(ctx: Ctx, i: Item): MarketingPublicPost | undefined {
   if (!i || typeof i !== "object") return undefined;
+  if (isMore(ctx.platform)) return post(ctx, morePost(ctx.platform, i));
   if (ctx.platform === "tiktok") {
     const s = i.statistics ?? {};
     return post(ctx, { id: i.aweme_id, at: i.create_time,

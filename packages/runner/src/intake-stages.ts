@@ -4,7 +4,7 @@
 // already answered, and the rules of the stages and their guardrails.
 // The set itself is org/intake/<service>.json; nothing is asked here.
 import {
-  MARKETING_CHAT_ASKED, MARKETING_HANDLE_PLATFORMS,
+  MARKETING_HANDLE_PLATFORMS,
   MARKETING_INTAKE_FIELDS,
   type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -31,7 +31,9 @@ export function stagedReplyProps(
       + "web address, or exactly the word none.", items: {
       type: "object", required: ["field", "value"], properties: {
         field: { enum: [...marketingIntakeKnown(service)] },
-        value: str } } },
+        value: str, notNeeded: { type: "boolean", description: "Only on "
+          + "a line with `notNeededWhen`, when that reason holds: "
+          + "`value` says it in the client's terms." } } } },
     benchmarks: { type: "array", description: "All the references the "
       + "client has named so far, with what it likes about each "
       + "(replaces the last list). A web address only if the client "
@@ -59,6 +61,7 @@ export function stagedSetData(st: MarketingIntakeChatState) {
   const set = marketingIntakeSet(st.service);
   const done = (q: { field?: string | undefined; records?: string |
     undefined }) => q.field !== undefined ? st.floor[q.field] !== undefined
+      || st.notNeeded?.includes(q.field) === true
     : q.records === "benchmarks" ? st.benchmarks.length > 0
       || st.directionPicked !== undefined
       : q.records === "assets" ? st.assetsMissing !== undefined
@@ -66,8 +69,9 @@ export function stagedSetData(st: MarketingIntakeChatState) {
   return { service: set.name.en, stages: set.stages.map((s) => ({
     stage: s.id, title: s.title.en, questions: s.questions.map((q) => ({
       id: q.id, ...(q.field ? { field: q.field } : { records: q.records }),
-      required: q.required
-        || (MARKETING_CHAT_ASKED as readonly string[]).includes(q.field ?? ""),
+      is: q.what, inHandWhen: q.inHand, readFirstFrom: q.readFrom,
+      clientsOwnYes: q.ownYes,
+      ...(q.notNeeded ? { notNeededWhen: q.notNeeded } : {}),
       ...(q.requiredFor ? { requiredFor: q.requiredFor } : {}),
       ...(q.askLast ? { askLast: true } : {}),
       ...(q.alsoFills ? { alsoFills: q.alsoFills } : {}),
@@ -103,15 +107,26 @@ export function stagedChatRules(
     + "and the sector they match from `sectorsWeHold` (your judgement); "
     + "when none fits, a new kebab-case id. Nothing else is recorded "
     + "until it is.",
-    "Ask the questions of `questionSet` in stage order, a stage at a "
-    + "time, in your own words and the client's language (Arabic is "
-    + "Modern Standard Arabic; `askInArabic` is the wording). You may "
+    "Every line of `questionSet` must be in hand before the client "
+    + "can pay; after payment nothing new is asked. A line with "
+    + "`readFirstFrom` is looked for there first: say what you found "
+    + "and ask if it is right, and ask only what was not found, was "
+    + "unclear or differs between two places. A line is closed by what "
+    + "`inHandWhen` says, never by a bare yes or no where a fact is "
+    + "needed. A line with `notNeededWhen` may be left out only for "
+    + "that reason: record it with `notNeeded` true. \"Later\" keeps "
+    + "the line open and the order waits. When the client changes an "
+    + "answer, the lines it touches open again.",
+    "Ask the lines of `questionSet` in stage order, a stage at a "
+    + "time, one after the other, in your own words and the client's "
+    + "language (Arabic is Modern Standard Arabic; `askInArabic` is the "
+    + "wording). You may "
     + "rephrase, follow up, and skip a question the client has already "
     + "answered. Record each answer with `floor` against its question's "
     + "`field`; a question with `alsoFills` also fills those fields "
     + "(`sector` is the client's own words about its business, asked as "
     + "an open question and never offered as a list). Never leave a "
-    + "required question for the end except the one marked `askLast`.",
+    + "line for the end except the one marked `askLast`.",
     need.site ? "First settle whether the client has a website and its "
       + "address, and record `site` (a web address, or exactly the word "
       + "none when the client has no website, whatever words the client "
@@ -151,8 +166,8 @@ export function stagedChatRules(
     + "answers taken from sign-up or the client's site: say them back "
     + "in one short line (for example \"I have your number as ...: "
     + "right?\") and record the field again, with the client's "
-    + "correction if it gave one. Ask a question marked `requiredFor` "
-    + "only when the client's sector is one it names. The client may "
+    + "correction if it gave one. A line marked `requiredFor` for the "
+    + "client's sector cannot be left out. The client may "
     + "have no reference sites: offering the three `directions` is a "
     + "normal first answer, never a gap.",
     "Never take an answer for the client. A question not answered after "
@@ -170,6 +185,17 @@ export function stagedChatRules(
     + "as said. A choice between directions "
     + "or routes is worded in everyday words, never as a number to reply "
     + "with alone.",
+    "When the case is not plain: an agency, or a person who is not the "
+    + "owner, is asked whose business it is and who approves; several "
+    + "brands or branches are each named with what differs; a web "
+    + "address given as an example or a rival is a reference or a "
+    + "rival, never the client's own `site`; a page, picture or file "
+    + "that is not the client's, or is empty, private or will not open, "
+    + "is not used, and you say so and ask for the right one; a date we "
+    + "cannot meet is said at once, with the earliest we can; a thing "
+    + "outside our five services (website, logo and identity, social "
+    + "content, search, paid ads) is said plainly to be one we do not "
+    + "do.",
     "Each turn call `reply` once: `say` is what the client reads. Keep "
     + "your draft brief up to date under your own headings, and set "
     + "`ready` only when `open` is empty apart from the client's "

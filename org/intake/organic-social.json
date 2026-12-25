@@ -1,32 +1,18 @@
 {
  "note": [
-  "Staged intake questions of the organic-social order (LEDGER 4pj).",
-  "Each text is an array of lines, joined by a space (the",
-  "80-column rule). The contract mirrors the stage and field",
-  "ids (marketing-intake-stages.ts); a test fails when the two",
-  "differ. `source` is the pack file the question came from.",
-  "The Arabic is kept in the gated store:",
-  "org/client-arabic/groups/intake-organic-social.json."
+  "The lines of this service's intake list (LEDGER 5dq): what",
+  "must be in hand before payment. `with`: files whose lines it",
+  "also holds; a line here with the same id overrides theirs.",
+  "Arabic: org/client-arabic (held until written)."
  ],
- "service": "organic-social",
- "name": {
-  "en": "Social media content creation"
- },
- "needs": {
-  "site": false,
-  "brandSource": false
- },
+ "service": "organic-social", "name": {"en": "Social media content creation"},
+ "needs": {"site": false, "brandSource": false}, "with": ["every"],
  "stages": [
   {
-   "id": "business-goal",
-   "title": {
-    "en": "Business and goal"
-   },
+   "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
      "id": "contact",
-     "field": "contact",
-     "required": true,
      "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "What is your name, and what is the best number or email",
@@ -35,8 +21,6 @@
     },
     {
      "id": "offer",
-     "field": "offer",
-     "required": true,
      "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "In one plain sentence, what do you sell and who is your",
@@ -44,32 +28,37 @@
      ]
     },
     {
-     "id": "goal",
-     "field": "goal",
-     "required": true,
+     "id": "goal", "field": "goal", "required": true,
      "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "What should your social media do for the business first:",
       "enquiries, bookings, sales, awareness or trust?"
-     ]
+     ],
+     "what": "What social must bring",
+     "usedBy": [
+      "organic-social/marketing-strategy", "organic-social/content-calendar"
+     ],
+     "readFrom": [], "inHand": "The result", "answer": "fact", "ownYes": false
     },
     {
-     "id": "audience",
-     "field": "audience",
-     "required": true,
+     "id": "audience", "field": "audience", "required": true,
      "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "Who do you want to reach, in which emirates, and on",
       "which platforms do they spend time?"
-     ]
+     ],
+     "what": ["Who should see it, where they live, language per", "platform"],
+     "usedBy": [
+      "organic-social/marketing-strategy", "organic-social/content-calendar"
+     ],
+     "readFrom": ["social"],
+     "inHand": "The people, emirates and language per platform",
+     "answer": "fact", "ownYes": false
     },
     {
      "id": "whyUs",
-     "field": "whyUs",
-     "required": true,
      "source": [
-      "social-media-manager/playbooks/",
-      "competitor-and-benchmark-watch.md"
+      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
      ],
      "en": [
       "Why do your best customers choose you over your top two",
@@ -78,11 +67,8 @@
     },
     {
      "id": "buyer",
-     "field": "buyer",
-     "required": false,
      "source": [
-      "social-media-manager/playbooks/",
-      "competitor-and-benchmark-watch.md"
+      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
      ],
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
@@ -91,36 +77,24 @@
     },
     {
      "id": "today",
-     "field": "today",
-     "required": false,
      "source": [
-      "social-media-manager/playbooks/",
-      "competitor-and-benchmark-watch.md"
+      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
      ],
      "en": [
-      "Before they come to you, what do those buyers use or do",
-      "today?"
+      "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
     {
      "id": "annoys",
-     "field": "annoys",
-     "required": false,
      "source": [
-      "social-media-manager/playbooks/",
-      "competitor-and-benchmark-watch.md"
+      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
      ],
-     "en": [
-      "What annoys them about doing it that way?"
-     ]
+     "en": ["What annoys them about doing it that way?"]
     },
     {
      "id": "proof",
-     "field": "proof",
-     "required": false,
      "source": [
-      "social-media-manager/playbooks/",
-      "competitor-and-benchmark-watch.md"
+      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
      ],
      "en": [
       "What can you show for it? A review, a photo, a number or",
@@ -129,11 +103,8 @@
     },
     {
      "id": "notReady",
-     "field": "notReady",
-     "required": false,
      "source": [
-      "social-media-manager/playbooks/",
-      "competitor-and-benchmark-watch.md"
+      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
      ],
      "en": [
       "Is anything not ready yet that we must not talk about?",
@@ -143,18 +114,12 @@
    ]
   },
   {
-   "id": "taste-references",
-   "title": {
-    "en": "Taste and references"
-   },
+   "id": "taste-references", "title": {"en": "Taste and references"},
    "questions": [
     {
      "id": "references",
-     "records": "benchmarks",
-     "required": true,
      "source": [
-      "social-media-manager/playbooks/",
-      "competitor-and-benchmark-watch.md"
+      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
      ],
      "en": [
       "Share two or three social accounts you love, even",
@@ -164,72 +129,60 @@
      ]
     },
     {
-     "id": "feel",
-     "field": "feel",
-     "required": true,
-     "source": "social-media-manager/frameworks/brand-safety.md",
+     "id": "feel", "source": "social-media-manager/frameworks/brand-safety.md",
+     "en": ["If your feed were a person, how would it come across?"],
      "choices": [
-      {
-       "en": "polished and premium"
-      },
-      {
-       "en": "playful, fast and trend-aware"
-      },
-      {
-       "en": "warm, helpful and community-minded"
-      }
-     ],
-     "en": [
-      "If your feed were a person, how would it come across?"
+      {"en": "polished and premium"}, {"en": "playful, fast and trend-aware"},
+      {"en": "warm, helpful and community-minded"}
      ]
     },
     {
      "id": "assets",
-     "records": "assets",
-     "required": true,
      "source": [
-      "social-media-manager/playbooks/",
-      "content-system-and-batching.md"
+      "social-media-manager/playbooks/", "content-system-and-batching.md"
      ],
      "en": [
-      "Do you already have a logo, brand colours, photos or",
-      "videos and written captions we can use, or are we",
-      "creating them from scratch?"
+      "Which of these do you have, and which should we create:",
+      "a logo, brand colours, photos, videos, written captions?", "Name each."
      ]
     }
    ]
   },
   {
-   "id": "scope",
-   "title": {
-    "en": "Scope"
-   },
+   "id": "scope", "title": {"en": "Scope"},
    "questions": [
     {
-     "id": "channels",
-     "field": "channels",
-     "required": true,
+     "id": "channels", "field": "channels", "required": true,
      "source": "social-media-manager/playbooks/platform-strategy.md",
      "en": [
-      "Which platforms do you use or want (Instagram, TikTok,",
-      "LinkedIn, Facebook, YouTube, Snapchat), and what are",
-      "your handles?"
-     ]
+      "For each platform you want: the page's address, who is",
+      "its admin, can they sign in today and will they connect",
+      "it; or the name you want and who opens it."
+     ],
+     "what": [
+      "Each platform: page address, that it exists, admin, can",
+      "sign in, will connect; else the name wanted and who", "opens it"
+     ],
+     "usedBy": [
+      "organic-social/content-calendar", "organic-social/access-checklist"
+     ],
+     "readFrom": ["social", "site-text"],
+     "inHand": "Per platform, each answer", "answer": "fact", "ownYes": true,
+     "touches": ["access", "cadence"]
     },
     {
-     "id": "cadence",
-     "field": "cadence",
-     "required": true,
+     "id": "cadence", "field": "cadence", "required": true,
      "source": "social-media-manager/playbooks/monthly-calendar.md",
      "en": [
       "How many posts a week do you want, and in which formats:",
       "photos, carousels, reels, stories, live?"
-     ]
+     ],
+     "what": "How often to post, and in which formats",
+     "usedBy": ["organic-social/content-calendar"], "readFrom": ["social"],
+     "inHand": "The count and formats", "answer": "fact", "ownYes": true
     },
     {
      "id": "language",
-     "field": "language",
-     "required": true,
      "source": "social-media-manager/frameworks/bilingual-posting.md",
      "en": [
       "Which language should the work be in: English, Arabic or",
@@ -237,91 +190,223 @@
      ]
     },
     {
-     "id": "community",
-     "field": "community",
-     "required": true,
+     "id": "community", "field": "community", "required": true,
      "source": "social-media-manager/playbooks/community-management.md",
      "en": [
-      "Who answers comments and direct messages, and during",
-      "which hours?"
-     ]
+      "Who answers comments and direct messages, and during", "which hours?"
+     ],
+     "what": "Who answers comments and messages, and when",
+     "usedBy": [
+      "organic-social/content-calendar", "organic-social/community-report"
+     ],
+     "readFrom": ["social"], "inHand": "A person and hours", "answer": "fact",
+     "ownYes": true
     },
     {
      "id": "deliverables",
-     "records": "deliverables",
-     "required": true,
-     "askLast": true,
      "source": [
-      "social-media-manager/playbooks/",
-      "content-package-handoff.md"
+      "social-media-manager/playbooks/", "content-package-handoff.md"
      ],
      "en": [
       "Here is the exact list of what we will deliver. Please",
       "read it, then press Approve or say yes."
      ]
+    },
+    {
+     "id": "package", "field": "package", "required": true,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": ["Which package: 12 or 24 pieces a month?"],
+     "what": "Package 12 or 24",
+     "usedBy": [
+      "organic-social/content-calendar", "organic-social/project-plan"
+     ],
+     "readFrom": [], "inHand": "The package named", "answer": "fact",
+     "ownYes": true, "touches": ["videoSplit", "cadence"]
+    },
+    {
+     "id": "videoSplit", "field": "videoSplit", "required": false,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "How should the films be divided between moving graphics",
+      "and cinematic pieces?"
+     ],
+     "what": "How the films are divided",
+     "usedBy": [
+      "organic-social/content-calendar", "organic-social/production-plan"
+     ],
+     "readFrom": [], "inHand": "The count of each kind", "answer": "fact",
+     "ownYes": true, "notNeeded": "the package has no split to choose"
+    },
+    {
+     "id": "subjects", "field": "subjects", "required": true,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "Which subjects, offers, dates, events and launches",
+      "should this month cover?"
+     ],
+     "what": ["Subjects, offers, dates, events and launches of the", "month"],
+     "usedBy": [
+      "organic-social/content-calendar", "organic-social/content-pillars"
+     ],
+     "readFrom": ["social", "site-text"],
+     "inHand": "The list with dates, or that there are none", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "neverTouch", "field": "neverTouch", "required": true,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "Which subjects, words, people, music or rivals must we", "never touch?"
+     ],
+     "what": ["Subjects, words, people, music and rivals never to touch"],
+     "usedBy": [
+      "organic-social/content-calendar", "organic-social/review-decision"
+     ],
+     "readFrom": [], "inHand": "The list, or that there is nothing",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "showProducts", "field": "showProducts", "required": true,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "Which products or services should we show, with which",
+      "facts and prices?"
+     ],
+     "what": [
+      "Which products or services to show, with facts and", "prices allowed"
+     ],
+     "usedBy": [
+      "organic-social/content-calendar", "organic-social/copy-deliverable"
+     ],
+     "readFrom": ["site-text", "social"],
+     "inHand": "Each with its facts and price rule", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "faces", "field": "faces", "required": true,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "Will real staff appear? If so, who, and did each agree?", "Or none."
+     ],
+     "what": "Real staff or none, and each person's consent",
+     "usedBy": [
+      "organic-social/video-deliverable", "organic-social/production-plan"
+     ],
+     "readFrom": [], "inHand": "Names with consent, or none", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "voice", "field": "voice", "required": false,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "Should films have a voice: which language, a man or a",
+      "woman, and what tone? Or no voice."
+     ],
+     "what": "Voice in films: language, man or woman, tone",
+     "usedBy": ["organic-social/video-deliverable"], "readFrom": [],
+     "inHand": "The three, or no voice", "answer": "fact", "ownYes": true,
+     "notNeeded": "films carry no voice"
+    },
+    {
+     "id": "media", "field": "media", "required": true,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "Which pictures and films of yours do we use, and what do",
+      "we make ourselves?"
+     ],
+     "what": "Pictures and films they own and what we make",
+     "usedBy": [
+      "organic-social/content-calendar", "organic-social/design-deliverable"
+     ],
+     "readFrom": ["social"], "inHand": "Which to use and what we make",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "history", "field": "history", "required": true,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": ["What did you post before that worked or went wrong?"],
+     "what": ["What they posted before that worked or went wrong"],
+     "usedBy": [
+      "organic-social/content-calendar", "organic-social/marketing-strategy"
+     ],
+     "readFrom": ["social"], "inHand": "The posts or that there were none",
+     "answer": "fact", "ownYes": false
+    },
+    {
+     "id": "music", "field": "music", "required": false,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": [
+      "What music may your films carry: none, no lyrics, calm,",
+      "or your own idea?"
+     ],
+     "what": ["Music in films: none, no lyrics, calm, or their own idea"],
+     "usedBy": [
+      "organic-social/video-deliverable", "organic-social/content-calendar"
+     ],
+     "readFrom": [], "inHand": "One of these, in their words",
+     "answer": "fact", "ownYes": true,
+     "notNeeded": "films carry no sound we choose"
     }
    ]
   },
   {
-   "id": "technical-launch",
-   "title": {
-    "en": "Technical and launch"
-   },
+   "id": "technical-launch", "title": {"en": "Technical and launch"},
    "questions": [
     {
-     "id": "access",
-     "field": "access",
-     "required": true,
+     "id": "access", "field": "access", "required": true,
      "source": "client-onboarding/playbooks/collect-access-assets.md",
      "en": [
-      "Who holds the admin login of each account, and can they",
-      "add us as a partner?"
-     ]
+      "Who holds the admin login of each account? They will add",
+      "us as a partner after payment: do they agree?"
+     ],
+     "what": [
+      "Who holds each admin login; that they add us as partner",
+      "after payment"
+     ],
+     "usedBy": ["organic-social/access-checklist"], "readFrom": [],
+     "inHand": ["A person and their agreement to connect after payment"],
+     "answer": "consent", "ownYes": true
     },
     {
-     "id": "approvals",
-     "field": "approvals",
-     "required": true,
+     "id": "approvals", "field": "approvals", "required": true,
      "source": "social-media-manager/playbooks/signoff-workflow.md",
      "en": [
-      "Who approves posts before they go live, and how fast can",
-      "they answer?"
-     ]
+      "Who approves each piece and how fast? Silence for 48",
+      "hours approves it: do you agree?"
+     ],
+     "what": [
+      "Who approves each piece and how fast; 48 hours of",
+      "silence approves it"
+     ],
+     "usedBy": [
+      "organic-social/review-decision", "organic-social/content-calendar"
+     ],
+     "readFrom": [],
+     "inHand": "A person, a time and agreement to the 48 hours",
+     "answer": "fact", "ownYes": true
     },
     {
      "id": "launch",
-     "field": "launch",
-     "required": true,
      "source": "social-media-manager/playbooks/monthly-calendar.md",
-     "en": [
-      "By what date should the first posts go live?"
-     ]
+     "en": ["By what date should the first posts go live?"]
+    },
+    {
+     "id": "firstPiece", "field": "firstPiece", "required": true,
+     "source": "social-media-manager/playbooks/assess-new-client.md",
+     "en": ["When must the first piece go out?"],
+     "what": "When the first piece must go out",
+     "usedBy": [
+      "organic-social/project-plan", "organic-social/content-calendar"
+     ],
+     "readFrom": [], "inHand": "A date", "answer": "fact", "ownYes": true
     }
    ]
   },
   {
-   "id": "local-details",
-   "title": {
-    "en": "Local details"
-   },
+   "id": "local-details", "title": {"en": "Local details"},
    "questions": [
     {
      "id": "licence",
-     "field": "licence",
-     "required": false,
-     "requiredFor": [
-      "health",
-      "property",
-      "finance",
-      "law",
-      "education",
-      "construction",
-      "hotels-hospitality",
-      "travel-tourism",
-      "food-drink",
-      "beauty-salons",
-      "fitness-wellness"
-     ],
      "source": "social-media-manager/frameworks/brand-safety.md",
      "en": [
       "Does your sector need a licence, permit or approval",
@@ -338,32 +423,18 @@
    {
     "id": "polished-premium-feed",
     "en": [
-     "Polished premium feed: a calm grid, strong",
-     "photography, few words."
+     "Polished premium feed: a calm grid, strong", "photography, few words."
     ]
    },
    {
     "id": "playful-short-video",
-    "en": [
-     "Playful short-video first: reels, trends and fast",
-     "cuts."
-    ]
+    "en": ["Playful short-video first: reels, trends and fast", "cuts."]
    },
    {
     "id": "warm-community",
-    "en": [
-     "Warm community: people, behind the scenes and",
-     "replies."
-    ]
+    "en": ["Warm community: people, behind the scenes and", "replies."]
    }
   ],
-  "assetKinds": [
-   "copy",
-   "photos",
-   "logo"
-  ],
-  "confirmWords": [
-   "Confirmed"
-  ]
+  "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

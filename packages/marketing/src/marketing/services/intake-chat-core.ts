@@ -37,6 +37,8 @@ import { marketingTestimonialsSaid } from "./testimonial-form";
 import { marketingWordTurns } from "./chat-words";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingStudyOf } from "./intake-chat-study";
+import { marketingChatBrowser, marketingClaimFault }
+  from "./intake-chat-web";
 import {
   asError, inputOf, reviewInput, sourcesOf, stamp, termsOf, theirsOf,
 } from "./intake-chat-turn";
@@ -306,9 +308,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       const takenOver = n >= tries;
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
-      const input: MarketingIntakeAgentInput = inputOf(
+      const input: MarketingIntakeAgentInput = { ...inputOf(
         await marketingWithoutRemoved(d.profile, r.cur),
-        takenOver ? [...why].join("\n") : r.notice, r.sa, known);
+        takenOver ? [...why].join("\n") : r.notice, r.sa, known),
+        browse: marketingChatBrowser(d, r.cur) };
       d.step?.("studying");
       const t = await d.agent(takenOver ? { ...input, takenOver } : input)
         .catch(asError);
@@ -333,6 +336,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     files: MarketingTurnFile[]): Promise<Go> {
     const f = faults(r, t, files);
     if (f !== "on") return f;
+    const unseen = await marketingClaimFault(d, r.cur, t.say);
+    if (unseen) { r.notice = unseen; return "again"; }
     const k = await taken(r, t, at);
     r.reading = k === "review" && d.watch
       ? ask(r, t, { ...r.cur, ready: true }) : undefined;
