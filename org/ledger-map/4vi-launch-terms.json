@@ -1054,7 +1054,6 @@
   "evidence": [
    "tools/actions-sites.test.mjs",
    "tools/rule-binding.test.mjs",
-   "tools/social-seat-guides.test.mjs",
    "tools/action-steps.test.mjs"
   ],
   "fix": "None needed",
@@ -1090,7 +1089,6 @@
   "grade": "partial",
   "evidence": [
    "tools/actions-sites.test.mjs",
-   "tools/social-seat-guides.test.mjs",
    "tools/action-steps.test.mjs"
   ],
   "why": "a call takes its step's action"

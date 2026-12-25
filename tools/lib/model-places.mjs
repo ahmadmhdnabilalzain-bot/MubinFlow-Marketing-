@@ -51,7 +51,6 @@ export const USES_THE_PAIR = {
   'tools/lib/people-read.mjs': reader,
   'tools/lib/reader-prompts.mjs': reader,
   'tools/lib/interaction-journey-seat.mjs': exam,
-  'tools/lib/social-seat-guides-cases.mjs': exam,
   'tools/lib/preview-flowkit.mjs': exam,
   'tools/lib/rich-ask.mjs': step,
   'tools/lib/opening-look.mjs': step,

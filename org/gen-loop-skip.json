@@ -568,12 +568,6 @@
    ]
   },
   {
-   "why": "test cases: the seats, the model stubbed, nothing sent",
-   "files": [
-    "tools/lib/social-seat-guides-cases.mjs"
-   ]
-  },
-  {
    "why": "test cases: real clips, the paid calls stood in",
    "files": [
     "tools/lib/social-genfilm-assemble-cases.mjs",

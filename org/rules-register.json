@@ -28695,7 +28695,6 @@
    "evidence": [
     "tools/actions-sites.test.mjs",
     "tools/rule-binding.test.mjs",
-    "tools/social-seat-guides.test.mjs",
     "tools/action-steps.test.mjs"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
@@ -28833,7 +28832,6 @@
    ],
    "also": [
     "tools/actions-sites.test.mjs",
-    "tools/social-seat-guides.test.mjs",
     "tools/action-steps.test.mjs"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"

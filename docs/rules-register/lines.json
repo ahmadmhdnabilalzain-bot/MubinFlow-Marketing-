@@ -25074,7 +25074,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25089,7 +25088,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25104,7 +25102,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25119,7 +25116,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25134,7 +25130,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25148,7 +25143,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25163,7 +25157,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25178,7 +25171,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25192,7 +25184,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25207,7 +25198,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25222,7 +25212,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25237,7 +25226,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25252,7 +25240,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25267,7 +25254,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -25282,7 +25268,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
