@@ -1772,14 +1772,6 @@
     "[{ id: uid(3), item: \"email-marketing\" }",
     "] }))).toMatchObject("]
   ],
-  "packages/marketing/tests/marketing/services/removed-route.test.ts": [
-   ["guard",
-    "const old = { id: uid(10), client: r.cli",
-    "ent, route: \"signage\","],
-   ["guard",
-    "message: \"signage is not a service of th",
-    "e agency.\" };"]
-  ],
   "packages/marketing/tests/marketing/services/social-report.test.ts": [
    ["sense",
     "// The weekly roll-up: figures from read",
@@ -4472,6 +4464,22 @@
    ["fixture",
     "'film-model-choice': '- Muse for UGC and",
     " talking; Happy Wan for dance.',"]
+  ],
+  "tools/hand-over-draft.test.mjs": [
+   ["record", "//  account-plan<-agency-scorecard      both were the ",
+    "agency's own work"],
+   ["record", "//  project-plan<-resource-confirmation the agency's ",
+    "own work, gone"],
+   ["record", "//  request-routing<-proposal-draft     the agency's ",
+    "own work, gone"],
+   ["record", "//  work-request<-proposal-draft        the agency's ",
+    "own work, gone"],
+   ["record", "//  experiment-plan<-optimisation-plan  conversion is not ",
+    "sold"],
+   ["record", "//  ops-review<-status-report           the agency's own ",
+    "review is gone"],
+   ["record", "//  ops-review<-task-log                the agency's own ",
+    "review is gone"]
   ]
  }
 }

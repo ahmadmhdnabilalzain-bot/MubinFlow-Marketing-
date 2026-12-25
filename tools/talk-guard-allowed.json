@@ -101,5 +101,10 @@
   {
     "file": "tools/lib/wish-checks.mjs",
     "line": "again: async (words) => set(await mend(cur, [...why, words])),",
-    "reason": "It returns the writer's mended piece alone." }
+    "reason": "It returns the writer's mended piece alone." },
+  {
+    "file": "tools/lib/made-talk.mjs",
+    "line": "about: faults.map((f) => f.what).join('; '), read, again,",
+    "reason":
+      "again files the maker's own reply; its literals are the task sent" }
 ]

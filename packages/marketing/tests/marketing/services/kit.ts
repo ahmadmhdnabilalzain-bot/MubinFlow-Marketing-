@@ -7,6 +7,7 @@ import {
 } from "../../../src/marketing";
 import { fx, job, seededHost, uid } from "../kit";
 
+import { giveList } from "./list-kit";
 export { fx, job, uid };
 
 export const OWNER = { userId: "u-owner-1", name: "Sam Owner",
@@ -24,8 +25,12 @@ export function settingsWith(more: object = {}) {
 }
 
 /** A rig: host, meter, billing, sessions and a finance that counts. */
-export async function rig(more: object = {}) {
+export async function rig(more: object = {}, listed = true) {
   const { host, client } = await seededHost();
+  // a client who has all in hand: every billing road asks for it
+  for (const s of listed ? ["organic-social", "paid-social"] : []) {
+    await giveList(host.ports.store, client, "order-1", s);
+  }
   const books: unknown[] = [];
   const finance = { record: async (_c: string, e: unknown) => {
     books.push(e); return marketingOk({ kept: true, note: "kept" });

@@ -1,6 +1,7 @@
 // A client signed up and asked to pay, over a fresh host: the signed
 // call-back is in hand and `round` runs one pass of the queue's
 // workers. Shared by the machine tests and the weekly six-order run.
+import { listStandIn } from "./list-stand";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -58,9 +59,11 @@ RunnerWiring | Promise<RunnerWiring>, deps: HostDeps = {},
         role: "client-owner", date: "2026-12-20", proof: "chat" } },
     body: f["body"] } as never);
   await beforePay?.({ h, s, order: c.order.id });
+  const back = await listStandIn(h, CLIENT, c.order.id, service);
   const asked = await s.flow.pay(CLIENT, c.order.id,
     { success: "/ok", cancel: "/no" });
   expect(asked).toMatchObject({ ok: true });
+  await back();
   const o = (await s.book.order(CLIENT, c.order.id))!;
   const input = s.pending.get(o.session!)!;
   const ev = s.callPending({ id: "evt-1", kind: "paid", session: o.session!,

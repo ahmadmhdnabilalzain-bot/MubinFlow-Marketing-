@@ -35813,9 +35813,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1185",
+   "id": "org/master-plan-map.json:1184",
    "file": "org/master-plan-map.json",
-   "line": 1185,
+   "line": 1184,
    "words": [
     "\"org/release-policy/never.json\", ",
     "\"packages/connect-tiktok\","
@@ -35827,9 +35827,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1288",
+   "id": "org/master-plan-map.json:1287",
    "file": "org/master-plan-map.json",
-   "line": 1288,
+   "line": 1287,
    "words": [
     "\"No routine approvals; customers \\\"do not need to ",
     "approve\","
@@ -35841,9 +35841,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1310",
+   "id": "org/master-plan-map.json:1309",
    "file": "org/master-plan-map.json",
-   "line": 1310,
+   "line": 1309,
    "words": [
     "\"itself\\\". Never-list: complaint and regulated replies ask ",
     "the\","
@@ -35855,9 +35855,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1338",
+   "id": "org/master-plan-map.json:1337",
    "file": "org/master-plan-map.json",
-   "line": 1338,
+   "line": 1337,
    "words": [
     "\"\\\"do not make the business dependent on one model ",
     "provider\\\".\""
@@ -35869,9 +35869,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1374",
+   "id": "org/master-plan-map.json:1373",
    "file": "org/master-plan-map.json",
-   "line": 1374,
+   "line": 1373,
    "words": [
     "\"Refund rules must be set by the owner before any agent ",
     "can\","
@@ -35883,9 +35883,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1382",
+   "id": "org/master-plan-map.json:1381",
    "file": "org/master-plan-map.json",
-   "line": 1382,
+   "line": 1381,
    "words": [
     "\"\\\"Do not create a human approval dependency\\\"; no ",
     "founder\","
@@ -36356,7 +36356,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/proposal.test.ts",
-    "packages/engine/tests/marketing/service-rules.test.ts"
+    "packages/engine/tests/marketing/unset-price.test.ts"
    ]
   },
   {
@@ -36370,7 +36370,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/proposal.test.ts",
-    "packages/engine/tests/marketing/service-rules.test.ts"
+    "packages/engine/tests/marketing/unset-price.test.ts"
    ]
   },
   {

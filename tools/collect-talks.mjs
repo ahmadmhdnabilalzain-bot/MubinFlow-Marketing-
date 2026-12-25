@@ -34,9 +34,6 @@ const move = (talk, open) => note('calls.jsonl', `{ ${open}id: ${talk}.id,`
 const ENGINE = 'packages/engine/src/marketing/talks.ts';
 const YES = 'const yes = (talk: MarketingTalk): MarketingTalkMove => '
   + '({ ok: true, talk });\n';
-const OPENED = '  return i.answered === undefined ? t\n'
-  + '    : { ...add(t, t.to, "answer", i.answered, at), state: "answered",\n'
-  + '      answer: i.answered, answeredAt: at };\n';
 
 const saved = new Map();
 try {

@@ -29,18 +29,10 @@
   "q.feel.c0": "buyers ready to act",
   "q.feel.c1": "questions people ask while they compare",
   "q.feel.c2": "near-me and local searches",
-  "q.assets": [
-   "Do you already have a keyword list, service pages and a ",
-   "logo to use, or are we starting from scratch?"
-  ],
   "stage.scope": "Scope",
   "q.services": [
    "List your main products or services, and any terms or ",
    "brands we must never target."
-  ],
-  "q.areas": [
-   "Which emirates or areas matter, and do you serve one place ",
-   "or several?"
   ],
   "q.language": [
    "Which language should the work be in: English, Arabic or ",
@@ -51,10 +43,6 @@
    "read it, then press Approve or say yes."
   ],
   "stage.technical-launch": "Technical and launch",
-  "q.site": [
-   "What is your website address, and do you have Search ",
-   "Console and analytics set up?"
-  ],
   "q.tools": [
    "Which tools or reports do you already use for keywords?"
   ],
@@ -102,18 +90,10 @@
   "q.feel.c0": "مشترون مستعدون للشراء",
   "q.feel.c1": "أسئلة يطرحها الناس أثناء المقارنة",
   "q.feel.c2": "عمليات البحث القريبة والمحلية",
-  "q.assets": [
-   "هل لديك قائمة بالكلمات المفتاحية وصفحات خدمات وشعار ",
-   "للاستخدام، أم سنبدأ من الصفر؟"
-  ],
   "stage.scope": "النطاق",
   "q.services": [
    "اذكر منتجاتك أو خدماتك الرئيسية، وأي مصطلحات أو علامات ",
    "تجارية يجب ألا نستهدفها أبدًا."
-  ],
-  "q.areas": [
-   "ما الإمارات أو المناطق المهمة، وهل تخدم مكانًا واحدًا أم ",
-   "عدة أماكن؟"
   ],
   "q.language": [
    "بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ ",
@@ -124,10 +104,6 @@
    "على «موافقة» أو كتابة: نعم."
   ],
   "stage.technical-launch": "الجوانب التقنية والإطلاق",
-  "q.site": [
-   "ما عنوان موقعك، وهل لديك أداة Search Console والتحليلات ",
-   "مفعّلة؟"
-  ],
   "q.tools": [
    "ما الأدوات أو التقارير التي تستخدمها حاليًا للكلمات ",
    "المفتاحية؟"

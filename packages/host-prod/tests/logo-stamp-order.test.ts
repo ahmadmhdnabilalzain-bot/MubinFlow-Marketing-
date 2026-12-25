@@ -12,7 +12,7 @@ import { marketingChatKey } from "@payroll/contract";
 import { parseSheet } from "../../business-kit/src/types";
 import { sheetGaps } from "../../business-kit/src/gate";
 import {
-  BRIEF, CLIENT, chatRig,
+  BRIEF, CLIENT, allOf, chatRig,
 } from "../../marketing/tests/marketing/services/intake-chat-kit";
 import { logoSheet, type Asked } from "../src/logo-sheet";
 
@@ -26,7 +26,8 @@ const ANSWERS: Record<string, string> = {
   offer: "Coffee and Emirati breakfast in Al Quoz.",
   goal: "Look warm and premium.", whyUs: "Slow-roasted beans.",
   feel: "Warm, hand-made.", names: "Zaytoon Cafe / مقهى زيتون",
-  usages: "cards, stamp", language: "both English and Arabic",
+  usages: "cards, stamp",
+  pieces: "cards, stamp", language: "both English and Arabic",
   approver: "Salma only, within a day", files: "print and screen",
   launch: "1 February",
   legalName: "Zaytoon Cafe LLC / مقهى زيتون ذ.م.م",
@@ -47,9 +48,10 @@ const LIST = ["Logo in English and Arabic", "Business cards"];
 /** `typed` is what the client wrote; the agent records `more` on top. */
 async function intake(more: Record<string, string> = {},
   sector = "hospitality", typed = { ...ARABIC, ...more }) {
-  const floor = Object.entries({ ...ANSWERS, ...ARABIC, ...more })
-    .filter(([, v]) => v !== "")
-    .map(([field, value]) => ({ field, value }));
+  const floor = allOf("logo-identity", Object.entries(
+    { ...ANSWERS, ...ARABIC, ...more })
+    .map(([field, value]) => ({ field, value })))
+    .filter((f) => f.value !== "");
   const turn = { say: `Shall we? We deliver: ${LIST.join(", ")}.`, floor,
     sector: { words: "A small business in Dubai.", id: sector },
     brief: BRIEF, benchmarks: [{ url: "https://example.com/cakes",
@@ -123,10 +125,14 @@ describe("the stamp of a logo order", () => {
       }
     }, 240_000);
 
-  it.each([["unanswered", ""], ["refused", "no"]])(
-    "waits when %s, the order goes on and the kit says so",
-    async (_, stampYes) => {
-      const { state, yes } = await intake({ stampYes });
+  it("is not payable while its words are unanswered", async () => {
+    const { yes } = await intake({ stampYes: "" });
+    expect(yes.ok).toBe(false);
+  });
+
+  it("waits when refused, the order goes on and the kit says so",
+    async () => {
+      const { state, yes } = await intake({ stampYes: "no" });
       expect(yes.ok, JSON.stringify(yes)).toBe(true);
       expect(state.turns.at(-1)?.text).toContain("not in this delivery");
       const paths = await kitPaths(sheetOf(state, "hospitality"));

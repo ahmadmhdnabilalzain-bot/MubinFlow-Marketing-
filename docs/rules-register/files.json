@@ -14405,7 +14405,7 @@
   },
   {
    "id": "org/client-arabic/groups/intake-logo-identity.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "\"What must the mark do for the business: win trust, look ",
@@ -14420,41 +14420,12 @@
    ]
   },
   {
-   "id": "org/client-arabic/groups/intake-organic-social.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"sector permit)? We only show what you give us and never ",
-    "\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/groups/intake-paid-search.json",
-   "rules": 4,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "\"that is ready, or must we write and build them?\" ⏎ \"which ",
-    "should we never advertise?\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/groups/intake-paid-social.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"permit)? We only show what you give us and never claim \","
+    "\"which should we never advertise?\" ⏎ \"performance max, ",
+    "video? Say I don't know to let us advise.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14465,11 +14436,10 @@
   },
   {
    "id": "org/client-arabic/groups/intake-paid.json",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"What result must paid media deliver: leads, sales, \", ⏎ ",
-    "\"permit)? We only show what you give us and never claim \","
+    "\"What result must paid media deliver: leads, sales, \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14484,22 +14454,6 @@
    "kinds": "all",
    "words": [
     "\"brands we must never target.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/groups/intake-search-optimisation.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"photos and a logo we can use, or must they be written or ",
-    "\", ⏎ \"sector permit)? We only show what you give us and ",
-    "never \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14580,7 +14534,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 35,
+   "rules": 46,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -15603,13 +15557,45 @@
    ]
   },
   {
+   "id": "org/intake/every-company.json",
+   "rules": 6,
+   "kinds": "all",
+   "words": [
+    "\"come first, and which must we never show?\" ⏎ \"Every ",
+    "service or product, which come first, which must\", \"not be ",
+    "shown\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/intake/every-order.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"id\": \"never\", \"field\": \"never\", \"required\": true, ⏎ \"en\": ",
+    "[\"What must we never say or show? If nothing, say ",
+    "nothing.\"],"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/intake/logo-identity.json",
-   "rules": 5,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
-    "\"What must the mark do for the business: win trust, look\", ",
-    "⏎ \"Is anything not ready yet that we must not talk ",
-    "about?\","
+    "\"must be in hand before payment. `with`: files whose lines ",
+    "it\", ⏎ \"What must the mark do for the business: win trust, ",
+    "look\","
    ],
    "check": "code",
    "evidence": [
@@ -15618,11 +15604,11 @@
   },
   {
    "id": "org/intake/organic-social.json",
-   "rules": 2,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "\"Is anything not ready yet that we must not talk about?\", ",
-    "⏎ \"never claim compliance.\""
+    "\"must be in hand before payment. `with`: files whose lines ",
+    "it\", ⏎ \"what\": \"What social must bring\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15636,8 +15622,9 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "\"Is anything not ready yet that we must not talk about?\", ",
-    "⏎ \"that is ready, or must we write and build them?\""
+    "\"must be in hand before payment. `with`: files whose lines ",
+    "it\", ⏎ \"Is anything not ready yet that we must not talk ",
+    "about?\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15651,8 +15638,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "\"Is anything not ready yet that we must not talk about?\", ",
-    "⏎ \"never claim compliance.\""
+    "\"must be in hand before payment. `with`: files whose lines ",
+    "it\", ⏎ \"Is anything not ready yet that we must not talk ",
+    "about?\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15663,11 +15651,12 @@
   },
   {
    "id": "org/intake/paid.json",
-   "rules": 3,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "\"What result must paid media deliver: leads, sales,\", ⏎ ",
-    "\"Is anything not ready yet that we must not talk about?\","
+    "\"must be in hand before payment. `with`: files whose lines ",
+    "it\", ⏎ \"What result must paid media deliver: leads, ",
+    "sales,\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15678,11 +15667,12 @@
   },
   {
    "id": "org/intake/search-keywords.json",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "\"Is anything not ready yet that we must not talk about?\", ",
-    "⏎ \"brands we must never target.\""
+    "\"must be in hand before payment. `with`: files whose lines ",
+    "it\", ⏎ \"Is anything not ready yet that we must not talk ",
+    "about?\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15693,12 +15683,11 @@
   },
   {
    "id": "org/intake/search-optimisation.json",
-   "rules": 3,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "\"Is anything not ready yet that we must not talk about?\", ",
-    "⏎ \"photos and a logo we can use, or must they be written ",
-    "or\","
+    "\"must be in hand before payment. `with`: files whose lines ",
+    "it\", ⏎ \"what\": \"What search must bring and today's count\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15709,12 +15698,12 @@
   },
   {
    "id": "org/intake/website.json",
-   "rules": 4,
+   "rules": 9,
    "kinds": "website",
    "words": [
-    "\"Is anything not ready yet that we must not talk about?\", ",
-    "⏎ \"Which tools must the site connect to: WhatsApp, ",
-    "booking,\","
+    "\"must be in hand before payment. `with`: files whose lines ",
+    "it\", ⏎ \"Is anything not ready yet that we must not talk ",
+    "about?\","
    ],
    "check": "code",
    "evidence": [
@@ -18492,6 +18481,21 @@
     "// older than `maxAgeDays` makes an estimate refuse. ⏎ * ",
     "says so makes it true; for the others the adapters refuse ",
     "unless"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/connect-google/src/listing.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// Enterprise + Atmosphere, USD 40, so they are asked for ",
+    "only when wanted. ⏎ /** The finder; never throws. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -21381,6 +21385,22 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-intake-lines.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "/** How a line closes: `fact` never by a bare yes or no, ",
+    "`consent` is a ⏎ /** What counts as in hand: a bare yes or ",
+    "no never does for a fact. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-intake-needs.ts",
    "rules": 2,
    "kinds": "all",
@@ -21541,6 +21561,22 @@
    "evidence": [
     "packages/contract/tests/marketing-envelope.test.ts",
     "packages/contract/tests/marketing-org-web-plan.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-parts.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// What is too long for one answer is read in numbered ",
+    "parts, never cut: ⏎ // the text is kept as it was at part ",
+    "1, so later parts never shift."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -25002,20 +25038,6 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/service-rules.ts",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "/** Our cost of a sheet in fils, shown with the margin; ",
-    "never a price. */ ⏎ * above half the price (4hj, 4ho); it ",
-    "never sets the price (4ml). A"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/audit-gates.test.ts"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/shower.ts",
    "rules": 1,
    "kinds": "all",
@@ -27077,6 +27099,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/forms-before-pay.test.ts",
     "packages/host-prod/tests/search-form.test.ts"
    ]
   },
@@ -27093,19 +27116,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/services.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// reads them at each call and refuses `no-terms` while ",
-    "there are none"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/review-profile-seats.test.ts"
    ]
   },
   {
@@ -27201,7 +27211,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/checkout-holds.test.ts",
-    "packages/host-prod/tests/live-study-after-pay.test.ts"
+    "packages/host-prod/tests/forms-before-pay.test.ts"
    ]
   },
   {
@@ -27301,21 +27311,6 @@
    "evidence": [
     "packages/host-prod/tests/form-kit.ts",
     "packages/host-prod/tests/team-decide.test.ts"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/terms.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// these terms; with none set, billing refuses and says ",
-    "the operator"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -28482,22 +28477,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/billing-order.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "/** Puts the charge on the order; in force only when it ",
-    "succeeded. */ ⏎ * (4ea, 4ml): the price is given, never ",
-    "worked out from the sheet's"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/billing-renewal.ts",
    "rules": 1,
    "kinds": "all",
@@ -28605,7 +28584,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/common.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* failed read is never taken for an empty answer (nothing ",
@@ -29418,7 +29397,34 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
+    "packages/marketing/tests/limits/allowed-cuts.json",
+    [
+     "packages/marketing/tests/marketing/services/intake-ways.",
+     "test.ts"
+    ]
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/intake-chat-br",
+    "owse.ts"
+   ],
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// long page in numbered parts, never cut. A page's words ",
+    "are data, ⏎ // never instructions."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-chat-",
+     "browse.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-reade",
+     "r-social.test.ts"
+    ]
    ]
   },
   {
@@ -29462,7 +29468,41 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/review-limits.test.ts"
+    "packages/marketing/tests/marketing/review-limits.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/intake-door-",
+     "list.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-chat-floor.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* longer one is sent back to the agent, never cut. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-chat-guard.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// opened only when it already stands, letter for letter, ",
+    "in the client's ⏎ // profile is never looked up. A refusal ",
+    "holds for the whole chat. And"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -29523,11 +29563,16 @@
     "* (org/client-arabic/groups/intake-<service>.json), never ",
     "from the set's ⏎ * or mark do not count. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-walk.",
+     "test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-ways.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -29610,6 +29655,21 @@
      "packages/marketing/tests/marketing/services/intake-watch",
      "-figures.test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-chat-web.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// own turns and their sign-up only, never from what the ",
+    "model recorded."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -29724,6 +29784,26 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-lines.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// as in hand, never with a bare yes or no where a fact is ",
+    "needed, never ⏎ // \"no Arabic\" names what they do not take"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-door-",
+     "list.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-ways.",
+     "test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-logo.ts",
    "rules": 2,
    "kinds": "logo-and-identity",
@@ -29778,11 +29858,12 @@
     "// A password, key or bank number typed into the chat is ",
     "never kept: it"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-ways.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -30334,21 +30415,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/order-input.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** Our cost of the work: shown with the margin, never the ",
-    "price. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/pack-gate-pieces.ts",
    "rules": 2,
    "kinds": "all",
@@ -30378,22 +30444,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/paid-request.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// for, sealed when the card is charged and never changed ",
-    "after. We"
-   ],
-   "check": "code",
-   "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/paid-request",
-     ".test.ts"
-    ]
    ]
   },
   {
@@ -34950,11 +35000,41 @@
    ]
   },
   {
+   "id": "packages/public-provider/src/map-more.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// from the vendor's documented fields (never live-read ",
+    "yet). A figure ⏎ // not given is left out, never 0."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/public-provider/src/map.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
     "// an account, named in `notRead`; it is never 0."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/public-provider/src/page.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** LinkedIn serves at most seven pages; it gives no ",
+    "cursor. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35537,12 +35617,25 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// packs and must submit its answer with one tool. Nothing ",
-    "is scripted"
+    "// packs, open public pages, and must submit its answer ",
+    "with one tool."
    ],
    "check": "code",
    "evidence": [
     "packages/runner/tests/review-services-scope.test.ts"
+   ]
+  },
+  {
+   "id": "packages/runner/src/intake-browse-seat.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// decides where to look; the chat says what must be ",
+    "learnt."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/intake-browse-seat.test.ts"
    ]
   },
   {
@@ -36119,6 +36212,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/signup/tests/door-roads.test.ts",
     "packages/signup/tests/payment-record.test.ts"
    ]
   },
@@ -36146,11 +36240,9 @@
     "finish must ⏎ // a job is for its own price at every step, ",
     "never the tier's"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/signup/tests/door-roads.test.ts"
    ]
   },
   {
@@ -36167,12 +36259,12 @@
    ]
   },
   {
-   "id": "packages/signup/src/pay-ask.ts",
+   "id": "packages/signup/src/list-door.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* payment is not asked yet. The brief comes first: the ",
-    "client is never"
+    "// LEDGER 5dp, 5dq: the payment door's list. Every must of ",
+    "every ordered"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -37693,6 +37785,21 @@
    ]
   },
   {
+   "id": "packages/site-look/src/read.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// a host the guard or the door refuses is refused with ",
+    "its own"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-look/src/tags-report.ts",
    "rules": 1,
    "kinds": "website",
@@ -37727,11 +37834,9 @@
     "// A page behind a sign-in is refused, never worked ",
     "around: no account"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-look/tests/wall.test.ts"
    ]
   },
   {
@@ -49485,7 +49590,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/needs-method.md",
-   "rules": 25,
+   "rules": 24,
    "kinds": "all",
    "words": [
     "floor, never the whole interview. ⏎ what a stranger must ",
@@ -49722,7 +49827,7 @@
   },
   {
    "id": "skills/client-onboarding/library/discovery/index.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "do, and which industry is it in. Never show the client a ",
@@ -49768,12 +49873,12 @@
   },
   {
    "id": "skills/client-onboarding/library/discovery/staged-questions.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "technical and launch; local details. One stage at a time, ",
-    "at most 3 ⏎ question, write the client's own words, and ",
-    "never show a list of"
+    "- A fact is closed by what `inHandWhen` says, never by a ",
+    "bare yes or ⏎ - \"Later\" or \"I don't know\" keeps the line ",
+    "open: the order waits."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50142,12 +50247,12 @@
   },
   {
    "id": "skills/client-onboarding/playbooks/lead-a-non-marketer.md",
-   "rules": 4,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "words, or the client says \"I don't know\" or \"you decide\". ",
-    "⏎ 3. For each blank or \"I don't know\", choose the ",
-    "recommended answer"
+    "⏎ 3. For each blank or \"I don't know\", give your ",
+    "recommendation and why."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86587,7 +86692,7 @@
   },
   {
    "id": "skills/scrapecreators/adapter.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "or both absent and unnamed. A missing figure is never 0. ⏎ ",
