@@ -114,32 +114,9 @@ export const HISTORY = [
 
 /** Files that must name a removed thing to keep it out. */
 export const GUARDS = new Set(['tools/lib/five-services.mjs',
-  'tools/lib/five-services-allowed.json',
   'tools/five-services.test.mjs', 'tools/lib/no-email-marketing.mjs',
   'tools/no-email-marketing.test.mjs',
   'tools/owner-noes-product.test.mjs']);
-
-/** Exact lines that must keep such a word, each with its reason:
- * [{ why, file, lines }], long strings cut in pieces. */
-const ALLOWED_FILE = path.join(import.meta.dirname,
-  'five-services-allowed.json');
-export const ALLOWED = JSON.parse(fs.readFileSync(ALLOWED_FILE, 'utf8'));
-/** Exact paths whose own name holds such a word. */
-const allowedNames = new Set(ALLOWED.names.map((n) => n.join('')));
-const allowedLines = new Map();
-for (const row of ALLOWED.rows) {
-  const file = row.file.join('');
-  const set = allowedLines.get(file) ?? new Set();
-  for (const line of row.lines) set.add(line.join(''));
-  allowedLines.set(file, set);
-}
-
-/** A file's text without the lines allowed in that file, and no other. */
-export function unallowed(file, text) {
-  const allowed = allowedLines.get(file);
-  return allowed
-    ? text.split('\n').filter((l) => !allowed.has(l.trim())).join('\n') : text;
-}
 
 const scanned = (f) => !GUARDS.has(f)
   && !HISTORY.some(([p]) => f === p || f.startsWith(p));
@@ -162,8 +139,6 @@ export function treeHits(root = ROOT) {
     if (!fs.existsSync(at) || !fs.statSync(at).isFile()) return [];
     const buf = fs.readFileSync(at);
     // a binary file is judged by its name alone
-    const text = buf.includes(0) ? '' : buf.toString('utf8');
-    return fileHits(allowedNames.has(f) ? '' : f, unallowed(f, text))
-      .map((h) => ({ ...h, file: f }));
+    return fileHits(f, buf.includes(0) ? '' : buf.toString('utf8'));
   });
 }

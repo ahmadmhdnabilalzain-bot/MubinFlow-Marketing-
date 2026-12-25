@@ -5,8 +5,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { ALLOWED, BANNED, catalogueProblems, fileHits, offeredProblems,
-  ROOT, treeHits, unallowed } from './lib/five-services.mjs';
+import { BANNED, catalogueProblems, fileHits, offeredProblems, ROOT,
+  treeHits } from './lib/five-services.mjs';
 
 const json = (f) => JSON.parse(
   fs.readFileSync(path.join(ROOT, f), 'utf8'));
@@ -86,33 +86,4 @@ test('no tracked file names a removed service', () => {
   const files = [...new Set(hits.map((h) => h.file))];
   assert.deepEqual(files, [], `${files.length} files still name removed `
     + `services:\n${hits.map((h) => `${h.file}: ${h.hit}`).join('\n')}`);
-});
-
-/** Rows that no longer match a line of their file, or need no allowance. */
-const staleRows = (rows, read) => rows.flatMap((row) => {
-  const file = row.file.join('');
-  const lines = new Set(read(file).split('\n').map((l) => l.trim()));
-  return row.lines.map((l) => l.join('')).filter((l) => !lines.has(l)
-    || !BANNED.some((b) => b.re.test(l))).map((l) => `${file}: ${l}`);
-});
-const readRoot = (f) => (fs.existsSync(path.join(ROOT, f))
-  ? fs.readFileSync(path.join(ROOT, f), 'utf8') : '');
-
-test('every allowed line is still there and still needs it', () => {
-  assert.deepEqual(staleRows(ALLOWED.rows, readRoot), []);
-  for (const row of ALLOWED.rows) assert.ok(ALLOWED.reasons[row.why]);
-  for (const name of ALLOWED.names.map((n) => n.join(''))) {
-    assert.ok(fs.existsSync(path.join(ROOT, name)), name);
-  }
-});
-
-test('planted: a stale row, and an allowed line said elsewhere', () => {
-  const row = { why: 'no', file: ['a.md'], lines: [['we hire no ', 'ugc']] };
-  assert.deepEqual(staleRows([row], () => 'other text'),
-    ['a.md: we hire no ugc']);
-  const [first] = ALLOWED.rows;
-  const line = first.lines[0].join('');
-  assert.equal(unallowed(first.file.join(''), line), '');
-  assert.equal(unallowed('skills/other.md', line), line);
-  assert.equal(fileHits('skills/other.md', line).length > 0, true);
 });
