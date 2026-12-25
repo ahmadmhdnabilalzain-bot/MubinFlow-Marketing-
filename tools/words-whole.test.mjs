@@ -85,7 +85,8 @@ test('no row of the allowed list is dead', () => {
 
 // a shape that refuses a long answer limits it as surely as a cut does
 const TIGHT = new RegExp('\\b(words|why|note|problem|fix|fault|because|'
-  + 'known|heldBecause|reason|summary|clientNote|held|clearedBecause):'
+  + 'known|heldBecause|reason|summary|clientNote|held|clearedBecause|'
+  + 'english|span):'
   + ' z\\.string\\(\\).*\\.max\\([\\d_]+\\)');
 
 test('no shape refuses a long answer a seat gives', () =>

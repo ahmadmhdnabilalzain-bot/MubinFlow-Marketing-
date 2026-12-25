@@ -25,7 +25,7 @@ export type Risk = typeof RISKS[number];
 
 export const Finding = z.strictObject({
   line: z.number().int().min(1),
-  span: z.string().min(1).max(500),
+  span: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
   problem: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
   fix: z.string().max(MARKETING_RUNAWAY_CHARS),
   risk: z.enum([...RISKS, "none"]).default("none"),
@@ -46,12 +46,12 @@ export const BackReading = z.strictObject({
   words: Words,
   findings: z.array(Finding).max(60),
   /** The English meaning, one entry per Arabic line, in order. */
-  english: z.array(z.string().min(1).max(1000)).max(200),
+  english: z.array(z.string().min(1).max(MARKETING_RUNAWAY_CHARS)).max(200),
 });
 export const Drift = z.strictObject({
   drift: z.boolean(),
   points: z.array(z.strictObject({
-    english: z.string().min(1).max(500),
+    english: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
     problem: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
   })).max(40),
 });

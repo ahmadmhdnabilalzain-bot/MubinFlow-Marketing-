@@ -293,8 +293,8 @@ async function askAndRead(d: MarketingFloorJudgeDeps, order: Entry[],
   try { return { ...read(r.text), r }; } catch (e) {
     const again = await d.judge({ files, task: `${task}\n\nYour last `
       + "answer broke the shape asked for: "
-      + `${String((e as Error).message).slice(0, 500)}\nYOUR ANSWER:\n`
-      + `${r.text.slice(0, 20_000)}\nAnswer again with the whole `
+      + `${String((e as Error).message)}\nYOUR ANSWER:\n`
+      + `${r.text}\nAnswer again with the whole `
       + "corrected JSON object, nothing else." });
     return { ...read(again.text), r: { ...again,
       costUsd: r.costUsd + again.costUsd } };
