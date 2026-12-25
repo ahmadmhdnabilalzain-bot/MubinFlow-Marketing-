@@ -40,7 +40,7 @@
  "excused": [
   {"reason": "calculator on a specialist's own numbers; no made piece",
    "scripts": [
-    "account-manager/capacity-check",
+    "account-manager/approval-clock", "account-manager/capacity-check",
     "account-manager/invoice-aging", "account-manager/nps-score",
     "account-manager/renewal-calendar", "arabic-editor/mqm-score",
     "arabic-editor/rate-periods", "community/channel-chooser",
