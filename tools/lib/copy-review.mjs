@@ -8,6 +8,10 @@ import { baselineOf, verdictsOf } from './copy-faults.mjs';
 import { askedOf, copyTalk, sendBack } from './copy-review-talk.mjs';
 import { talkProblems } from './talks.mjs';
 
+const ruledOnPage = (record, name) => (record.talks ?? []).some((t) =>
+  t.turns.some((x) => x.kind === 'ruling')
+  && Object.hasOwn(JSON.parse(t.question), name));
+
 /** Why the review may not run under the owner's hold, or null. */
 export const reviewBlocked = (cfg, orderId, root) => (!reviewHeld(cfg)
   || stepLifted(cfg, orderId, 'website-copy', root) ? null
@@ -72,7 +76,8 @@ export async function reviewPages(pages, had, io) {
   const next = [...pages];
   io.save?.(record, next);
   for (const [i, row] of rows.entries()) {
-    if (row.score >= SCORE_FLOOR) continue;
+    // a page the manager has ruled on is held by that ruling
+    if (row.score >= SCORE_FLOOR || ruledOnPage(record, row.name)) continue;
     record.open[row.name] = askedOf(row, io.baseline);
     const got = await sendBack(next[i], row.reasons, io.rewrite);
     next[i] = got.page;
