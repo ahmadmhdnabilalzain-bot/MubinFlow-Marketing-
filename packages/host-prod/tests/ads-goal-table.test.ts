@@ -98,7 +98,7 @@ describe("goal by platform", () => {
     const r = parseMarketingAdsForm(fields("sales", ["tiktok", "meta"]));
     expect(r).toMatchObject({ ok: false, why: expect.stringContaining(
       "TikTok, Facebook and Instagram cannot run ads for Sales") });
-    expect(parseMarketingAdsForm(fields("installs", ["google"])).ok)
+    expect(parseMarketingAdsForm(fields("installs" as never, ["google"])).ok)
       .toBe(false);
   });
 

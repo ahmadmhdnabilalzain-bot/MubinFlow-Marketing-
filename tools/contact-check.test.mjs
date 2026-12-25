@@ -33,6 +33,11 @@ const json = (body) => ({ text: JSON.stringify(body), costUsd: 0,
   model: 'fake' });
 /** Seats answering by step. `sign`: the director's answers in turn;
  * `fixed`: the specialist's on a mended page; `have`: each side's. */
+/** A no that answers each point held, on its own numbered line. */
+const numbered = (task) => [...task.matchAll(/^(\d+)\. /gm)]
+  .map((m) => `${m[1]}. I read it again and it still stands.`).join('\n')
+  || 'I read the pages again.';
+
 const seat = (findings, { sign = [], fixed = [], have = [],
   stands = true, leads = [] } = {}) => {
   const calls = [];
@@ -51,7 +56,7 @@ const seat = (findings, { sign = [], fixed = [], have = [],
       if (a.step === 'contact-word') {
         return a.task.includes('"settled"')
           ? json({ settled: true, words: 'I accept it' })
-          : { text: 'I read the pages again.' };
+          : { text: numbered(a.task) };
       }
       if (a.step === 'contact-rule') {
         return json({ stands, words: 'File it as it is.' });
