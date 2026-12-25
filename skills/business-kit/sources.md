@@ -160,18 +160,6 @@ those opened again for this pack are listed.
 - tier: X
 - supports: Appointment, magnetic, loyalty, QR, NFC, digital, eco and mini
   cards.
-## S61
-- title: Why Booklet Page Counts Come in Fours and What Creep Does
-- publisher: 4OVER4.COM, printer's guide
-- url: https://v2.4over4.com/guide/booklet-page-counts-multiples-of-four-and-creep-explained
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: four pages a sheet, cover counted; creep 0.012 in at 16
-  pages, 0.028 at 32, 0.06 at 64; live content 0.25 in inside trim and
-  0.375 in at the fore edge above 32 pages; do not build creep
-  compensation into the file, the imposition software shingles pages
-
 ## S67
 - title: Envato Elements brochure templates (access record)
 - publisher: Envato

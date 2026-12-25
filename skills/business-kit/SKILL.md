@@ -32,7 +32,7 @@ to `compliance`, checks to the Quality Reviewer.
 Your eye comes from work studied as pictures, kept in the taste pack (reach it
 through [taste](../taste/SKILL.md); first [reference
 first](../taste/reference-first.md)): `skills/taste/library/profiles/` (29
-studied books and reports) and `skills/taste/library/cards/` (57 cards).
+studied books) and `skills/taste/library/cards/` (57 cards).
 Open each group's `index.md` first: it holds the ten patterns that separate the
 top from the average. In this pack a file name in code, such as `punch-fanr.md`,
 names a study in one of those two directories. Read a study before you lean on
@@ -221,6 +221,7 @@ Shared: [uae-market](../uae-market/SKILL.md) (landscape, culture),
 [media-generation](../media-generation/SKILL.md) (pictures, only where
 the client has none), [design-foundations](../design-foundations/SKILL.md).
 - [Documents](library/j3/index.md): type, pictures, Office templates.
+- [M7](library/m7/index.md): kit mapping, invoice, preflight, tools.
 - [Email clients](library/m7/email-client-support-tables.md): dark mode,
   right-to-left; [all clients](library/m7/email-client-feature-data.md),
   [flex, grid](library/m7/email-client-feature-data-css.md).
