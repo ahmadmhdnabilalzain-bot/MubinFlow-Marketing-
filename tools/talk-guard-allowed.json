@@ -73,11 +73,6 @@
     "line": "await received(talks, {",
     "reason": "settle runs `again` where the ruling does not stand." },
   {
-    "file": "tools/lib/made-talk.mjs",
-    "line": "read, again,",
-    "reason":
-      "again files the maker's own reply; its literals are the task sent" },
-  {
     "file": "packages/worker-service/src/ads-talk.ts",
     "line":
       "?? { creatives: await make(), talks: [], shown: [] };",
