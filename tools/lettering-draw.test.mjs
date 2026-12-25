@@ -57,7 +57,7 @@ test('spacing changes where letters stand, never their shapes', () => {
 });
 
 const seat = (answer) => async () => JSON.stringify(answer);
-const yes = async () => ({ ok: true, reasons: ['it reads at once'] });
+const yes = async () => ({ ok: true, reasons: ['reads at once'] });
 
 test('the seat picks, the gate and the judge pass it', async () => {
   const first = options('inter', 'Zaytoon')[0];

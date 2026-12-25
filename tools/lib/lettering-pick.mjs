@@ -67,11 +67,11 @@ async function judged(run, { judge, talks, save, up }) {
   const look = async () => {
     const verdict = await judge({ name, svg: now.made.svg,
       change: now.change, symbol });
-    const ok = verdict?.ok === true;
-    const why = (verdict?.reasons ?? []).join('; ');
-    if (!ok) notes.push(`${now.pick.id}: ${why}`);
-    // a judge that gave no reason is asked for its own word
-    return why ? { settled: ok, words: why } : up.reread(talk0());
+    const settled = verdict?.ok === true;
+    // the judge's reasons, else its whole reply: never a line of ours
+    const why = (verdict?.reasons ?? []).join('; ') || verdict?.said;
+    if (!settled) notes.push(`${now.pick.id}: ${why}`);
+    return { settled, words: why };
   };
   // a talk left answered is read on the version drawn now
   if (latestTalk(talks, base)?.state !== 'open') await next();
@@ -87,7 +87,7 @@ async function judged(run, { judge, talks, save, up }) {
 }
 
 /** { ok, lettering, change } or { ok: false, faults }. `judge` sees the
- * drawn master beside the symbol and answers { ok, reasons }; `up` is
+ * drawn master beside the symbol and answers { ok, reasons, said }; `up` is
  * the ruling's seats and `talks` where the talk is kept. */
 export async function letterName({ name, face, about, symbol, ask, judge,
   talks = [], save, up }) {

@@ -100,10 +100,8 @@ test('the pick and the judge are given the symbol', async () => {
     ask: async (task) => { seen.task = task;
       const id = /^(counter-\d+):/m.exec(task)[1];
       return JSON.stringify({ choice: id, why: 'it repeats the leaf' }); },
-    judge: async (q) => {
-      seen.judged = q;
-      return { ok: true, reasons: ['it reads at once'] };
-    } });
+    judge: async (q) => { seen.judged = q;
+      return { ok: true, said: 'approve' }; } });
   assert.match(seen.task, /beside the symbol/);
   assert.equal(seen.judged.symbol, LEAF);
 });
