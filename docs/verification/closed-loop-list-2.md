@@ -1,5 +1,28 @@
 # Closed loop: independent read, part 2
 
+- [U] packages/social-chain/tests/measure-run.mjs
+- [U] packages/ui-library/src/elements/kit-words.ts
+- [U] packages/ui-motion/src/pieces-a.ts
+- [U] packages/viewer-frames/src/questions.ts
+- [U] tools/cost-watch.mjs
+- [U] tools/create-pass.mjs
+- [U] tools/film-long-proof.mjs
+
+### no: model door, meter, queue or runner plumbing
+
+- [1] packages/host-prod/src/job-usage.ts
+- [1] packages/host-prod/src/model-ask.ts
+- [1] packages/host-prod/src/queue.ts
+- [1] packages/host-prod/src/runner-wiring.ts
+- [1] packages/intake-reader/src/sdk-see.ts
+- [1] packages/media-gen/src/google-common.ts
+- [1] packages/media-gen/src/stt-gemini.ts
+- [1] packages/runner/src/sdk-session.ts
+- [1] tools/lib/cache-check-live.mjs
+- [1] tools/lib/cache-check-static.mjs
+- [1] tools/lib/call-size.mjs
+- [1] tools/lib/claude-ask.mjs
+- [1] tools/lib/claude-spawn.mjs
 - [1] tools/lib/gemini-role.mjs
 - [1] tools/lib/governor.mjs
 - [1] tools/lib/lean-door.mjs

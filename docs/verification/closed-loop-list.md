@@ -7,6 +7,29 @@ list does not name. Numbers in [brackets] are the `noTalk` group;
 
 Files read: 328. Not yet read: 0.
 
+## Talks with no row
+
+1. `tools/lib/studies-choice.mjs`: moments to the web developer.
+2. `tools/lib/make-read.mjs`: the business read is returned.
+3. `packages/host-prod/src/read-back-wiring.ts`: page refused.
+4. `search-doors.ts`, `search-order.ts`: change set returned.
+5. `ads-maker.ts`, `ads-preflight.ts`: reader seats hold ads.
+6. `intake-watch.ts`, `intake-chat-core.ts`: reply refused.
+7. `tools/floor-all.mjs`, `tools/floor-social.mjs`: CD verdict.
+8. `tools/lib/approval-flow.mjs` `pullBack`: step pulled back.
+9. `tools/lib/concept-wire.mjs` `edit()`: editor changes concepts.
+10. `tools/lib/visual-flow-make.mjs`: signer returns a document.
+11. `toolhost-lesson.ts`: proposer never told the decision.
+12. `job-adjust.ts`: reviewer asks changes on a built site.
+13. `support-answer.ts`: matter passed to the seat above.
+
+## Third search
+
+Targeted only: signer loops, lesson tools, the app marketing
+services and `org/artifacts.json`. Misses 10 to 13 came from it. It
+is not a proof that no other talk exists: files it surfaced were
+read in part or by header, not all of them whole.
+
 ## Verdicts
 
 ### TALK, NO ROW (miss 1): research and plans handed to the builder
@@ -265,28 +288,5 @@ Files read: 328. Not yet read: 0.
 
 ### no: measure, proof, dry run, words, questions or cost report
 
-- [U] packages/social-chain/tests/measure-run.mjs
-- [U] packages/ui-library/src/elements/kit-words.ts
-- [U] packages/ui-motion/src/pieces-a.ts
-- [U] packages/viewer-frames/src/questions.ts
-- [U] tools/cost-watch.mjs
-- [U] tools/create-pass.mjs
-- [U] tools/film-long-proof.mjs
-
-### no: model door, meter, queue or runner plumbing
-
-- [1] packages/host-prod/src/job-usage.ts
-- [1] packages/host-prod/src/model-ask.ts
-- [1] packages/host-prod/src/queue.ts
-- [1] packages/host-prod/src/runner-wiring.ts
-- [1] packages/intake-reader/src/sdk-see.ts
-- [1] packages/media-gen/src/google-common.ts
-- [1] packages/media-gen/src/stt-gemini.ts
-- [1] packages/runner/src/sdk-session.ts
-- [1] tools/lib/cache-check-live.mjs
-- [1] tools/lib/cache-check-static.mjs
-- [1] tools/lib/call-size.mjs
-- [1] tools/lib/claude-ask.mjs
-- [1] tools/lib/claude-spawn.mjs
 
 Continued in `closed-loop-list-2.md`.
