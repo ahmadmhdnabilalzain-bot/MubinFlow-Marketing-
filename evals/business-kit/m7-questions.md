@@ -201,23 +201,6 @@ Expected: Sample first; fine strokes close up under foil; apply the finish to
 
 File: choosing-process-and-finish-by-item.md
 
-### Q30
-Level: senior. What did the Scribus run show about bleed?
-
-Expected: An 85 by 55 mm card with 3 mm bleed exported a PDF of 91 by 61 mm with
-  TrimBox 3 mm in; the font was embedded; Arabic was not tested.
-
-File: dtp-tools-and-dielines.md
-
-### Q31
-Level: expert. Selection. A client has no Adobe licence and wants a sixty-page
-Arabic brand guide. Tool?
-
-Expected: Not Scribus on trust; Arabic shaping depends on its engine, so run a
-  full Arabic sample first; otherwise name InDesign as needs the owner.
-
-File: dtp-tools-and-dielines.md
-
 ### Q32
 Level: expert. A client's signature pads its logo cell with `padding` on a
 `<p>` and the Outlook for Windows build shows uneven gaps. Why, and what
@@ -240,3 +223,21 @@ Expected: Resource `users.settings.sendAs`; list or get to read, patch or
   consent and access come first.
 
 File: email-client-feature-data-signature.md
+
+### Q30
+Level: senior. What did the Scribus run show about bleed?
+
+Expected: An 85 by 55 mm card with 3 mm bleed exported a PDF of 91 by 61 mm with
+  TrimBox 3 mm in; the font was embedded; Arabic was not tested.
+
+File: dtp-tools-and-dielines.md
+
+### Q31
+Level: expert. Selection. A client has no Adobe licence and wants an
+Arabic letterhead they can edit. Tool?
+
+Expected: A Word template with right-to-left styles, tested with a full
+Arabic paragraph on the client's machine; not a design file they cannot
+open.
+
+File: dtp-tools-and-dielines.md

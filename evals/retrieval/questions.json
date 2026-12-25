@@ -259,7 +259,7 @@
       "On a card printed in two languages, who decides which one",
       "goes on the face?"
     ],
-    "expect": ["94a7b3fbaa52"]
+    "expect": ["ed88b425f6ff"]
   },
   {
     "id": "sc-01", "type": "exact", "step": "make",
@@ -1047,10 +1047,10 @@
     "id": "sg-26", "type": "exact", "step": "make",
     "service": "seo-geo",
     "q": [
-      "Failure modes of aligning web search with app stores and",
-      "video: three channels, three names"
+      "Failure modes of aligning web search with video, social search and",
+      "maps: three channels, three names"
     ],
-    "expect": ["ac7f6d39eadf"]
+    "expect": ["28e007759cf7"]
   },
   {
     "id": "sg-27", "type": "none", "step": "make",

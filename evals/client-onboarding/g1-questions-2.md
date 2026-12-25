@@ -108,12 +108,13 @@ is reachable and all subdomains matter.
 File: `frameworks/setup-google.md`
 
 ### G1-Q33 (selection)
-Brief: a client sends 40,000 newsletter emails a month and invoices from the
-same domain. Root domain or subdomain for marketing mail?
+Brief: a client's root SPF record already holds nine `include:` terms,
+staff and invoice mail run on it, and one more sending platform is to be
+added. Add the include to the root, or do something else?
 
-Expected answer: A subdomain, so a complaint problem cannot touch invoice and
-staff mail; the root domain fits a small business under about 1,000 sends a
-month with one list.
+Expected answer: Do not add it to the root: the standard allows ten lookups,
+nested ones count, and at eight or more you act first. Give that sender a
+subdomain with its own SPF; never write a second record on one domain.
 File: `frameworks/setup-domain-email.md`
 
 ### G1-Q34 (selection)

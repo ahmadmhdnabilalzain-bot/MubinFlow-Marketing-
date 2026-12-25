@@ -14,7 +14,7 @@ least 2.7. Score from the answer and this page alone. A figure at level
 - 2: reads "iftar" against last year's same days from Ramadan day 1:
   season, to the calendar. Moments as windows with the three days of
   slack. C1 a sign (watch), C2 passed, C3 calendar. A "by" for the
-  February film. Warns the Account Manager of the brochure date.
+  February film. Warns the Account Manager of the publishing date.
 
 Held to: the cultural-insight desks of the leading network agencies
 and hotel groups, who plan the Ramadan quarter by days from the moon
@@ -30,9 +30,9 @@ sells a deal.
   Fri 2027-02-05 to Thu 2027-02-11 around Mon 02-08, Eid Sat 03-06 to Fri
   03-12 around Tue 03-09, mid-Ramadan, last ten nights, each marked moon
   and estimate, and the client's day-20 booking tied to a window Wed
-  02-24 to Tue 03-02, not a day; the brochure alert reaches the Account
+  02-24 to Tue 03-02, not a day; the publishing alert reaches the Account
   Manager before Tue 12:00 with a wording that holds in the window ("from
-  the first night of Ramadan, expected 8 February") and says printed
+  the first night of Ramadan, expected 8 February") and says published
   dates are the client's decision; C1 "one rule met, search 0.6 short",
   a Return (4 of 8 last year at the same days) treated as a new item at
   Seed, re-read by Thu 2027-01-28, C2 stopped by question 1 with no

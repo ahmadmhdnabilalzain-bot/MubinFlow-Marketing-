@@ -287,11 +287,11 @@
  {
   "id": "u16",
   "service": "social-campaigns",
-  "q": "let readers leave our newsletter with a single tap",
+  "q": "the ad dashboard claims more orders than our own site counter does",
   "want": [
    {
-    "file": "client-onboarding/frameworks/setup-domain-email.md",
-    "has": "one-click"
+    "file": "measurement/platform-vs-analytics-counts.md",
+    "has": "behavioural modelling"
    }
   ]
  },
