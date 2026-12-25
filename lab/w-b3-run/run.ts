@@ -86,8 +86,7 @@ const ports: SearchPorts = {
   },
   report: async () => "monthly report: held with the judging (4sm)",
 };
-const rules = { seat: "performance-lead", escalateTo: "managing-director",
-  maxReturns: 2 };
+const rules = { seat: "performance-lead", escalateTo: "managing-director" };
 
 say(`\n## 2. the order runs by itself after payment`);
 const r = await tick(order, ports, new Date().toISOString().slice(0, 10),

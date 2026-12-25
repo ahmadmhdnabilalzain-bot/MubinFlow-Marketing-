@@ -56,6 +56,9 @@ function concept(id: string, n: number, p: string, statement: string,
 function answer(id: string, a: MarketingCouncilAsk,
   input: MarketingCouncilInput) {
   const p = a.prompt;
+  if (p.startsWith("Confirm the ruling")) {
+    return out({ confirm: true, words: "Agreed: I take the five." });
+  }
   if (a.phase === "brainstorm") {
     return out({ sector: `sector ${id}`, attractive: `attractive ${id}`,
       extraValue: `value ${id}`, core: grab(p, /\bid ([0-9a-f]{16})/) });

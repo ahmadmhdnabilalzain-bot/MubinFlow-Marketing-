@@ -1,0 +1,79 @@
+// Runs the real signer loop of `make` (make-return): the account manager
+// returns the client brief and signs the mended one, or returns it three
+// times, the seat above signs and the account manager is never content.
+// The sessions are scripted and act through the real tool host and store
+// (nothing paid).
+import 'tsx';
+import { counted } from './calls.mjs';
+import { BAKERY_AR } from '../fixtures/talk-probe-samples.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { makeDispatch, recordProblems }
+  from '../lib/visual-flow-make.mjs';
+import { needsOf } from '../visual-flow.mjs';
+import {
+  briefInput, inOrder, openOrder, read, readText, says, signs, submits,
+  workdir, write, writesRead,
+} from '../lib/make-testkit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
+  '../..');
+const agents = read(path.join(root, 'org', 'org.json')).agents
+  .map((a) => a.id);
+
+const make = (file, artifact, opts, session) => makeDispatch('make', file,
+  artifact, opts, { read, write, needsOf, agents, root,
+    session: { run: counted((r) => session.run(r)) } });
+
+const fixed = (point) => ({ point, done: 'Put right.' });
+const round = (order, v) => [
+  submits(briefInput(order, 'for-review', v,
+    v > 1 ? [fixed(`s${v - 1}-1`)] : [])),
+  signs('demo-bakery', 'client-brief', 'return', v,
+    v > 1 ? [`s${v - 1}-1`] : [])];
+const open = () => says('{"settled":false,"words":"the aim is not there"}');
+
+/** An order with its read signed, then the brief made on `steps`. */
+async function run(name, steps) {
+  const w = workdir(name);
+  const before = process.env.MF_JOBS_ROOT;
+  process.env.MF_JOBS_ROOT = w.jobs;
+  const log = console.log;
+  console.log = () => {};
+  try {
+    const file = openOrder(w.dir);
+    const opts = { 'job-number': w.job, 'name-ar': BAKERY_AR };
+    await make(file, 'business-read', opts, inOrder(
+      writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\nOk.')));
+    await make(file, 'client-brief', opts, inOrder(...steps(read(file))));
+    const at = path.join(w.dir, 'docs', 'client-brief-signoff-talks.json');
+    return { order: read(file), talks: JSON.parse(fs.readFileSync(at,
+      'utf8')) };
+  } finally {
+    console.log = log;
+    process.exitCode = 0;
+    if (before === undefined) delete process.env.MF_JOBS_ROOT;
+    else process.env.MF_JOBS_ROOT = before;
+    fs.rmSync(w.dir, { recursive: true, force: true });
+  }
+}
+
+export default async function probe() {
+  const good = await run('talk-make', (o) => [...round(o, 1),
+    submits(briefInput(o, 'for-review', 2, [fixed('s1-1')])),
+    signs('demo-bakery', 'client-brief', 'pass', 2, ['s1-1']),
+    says('{"settled":true,"words":"the aim is there now"}')]);
+  // three returns move the sign-off up: the seat above passes it, and the
+  // one who returned it is still not content
+  const never = await run('talk-make-up', (o) => [...round(o, 1),
+    ...round(o, 2), ...round(o, 3),
+    submits(briefInput(o, 'for-review', 4, [fixed('s3-1')])),
+    signs('demo-bakery', 'client-brief', 'pass', 4, ['s3-1']),
+    open(), says(ruled('it stands.')), says(had('I have it.')),
+    says(had('I have it.'))]);
+  const rec = good.order.records.findLast((r) => r.talks);
+  const block = recordProblems(good.order, [{ ...rec, talks: rec.talks
+    .map((t) => ({ ...t, state: 'answered' })) }], agents);
+  return { block, confirmed: good.talks[0], third: never.talks[0] };
+}

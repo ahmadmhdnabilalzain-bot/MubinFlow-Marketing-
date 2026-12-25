@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingMemoryFiles } from "@payroll/marketing/marketing";
-import { LIMITS, sizeOf, withPictures } from "../src";
+import { LIMITS, chatPictures, sizeOf, withPictures } from "../src";
 
 const clock = { now: async () => ({ ok: true as const,
   instant: "2026-12-06T09:00:00.000Z" }),
@@ -40,6 +40,19 @@ async function rig(out: (r: (b: Uint8Array, ext?: string) => Promise<string>)
 }
 
 const keep = { scale: async () => true };
+
+describe("the chat agent's own looks", () => {
+  it("turns the stored pictures of a look into images", async () => {
+    const files = marketingMemoryFiles(clock);
+    const put = await files.put("c1", { purpose: "evidence",
+      bytes: png(10, 10), extension: "png" });
+    const folder = mkdtempSync(join(tmpdir(), "vision-test-"));
+    const got = await chatPictures(files, folder, keep)("c1",
+      [put.ok ? put.ref : ""]);
+    expect(got).toHaveLength(1);
+    expect(got[0]!.mediaType).toBe("image/png");
+  });
+});
 
 describe("each tool's pictures reach the model as images", () => {
   it("site_look and site_check: pictures", async () => {

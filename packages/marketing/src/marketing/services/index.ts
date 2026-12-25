@@ -1,7 +1,6 @@
 export * from "./common";
 export * from "./meter";
 export * from "./billing";
-export { marketingCreateOrderIn } from "./billing-order";
 export * from "./billing-renewal";
 export * from "./month";
 export * from "./settings";
@@ -20,6 +19,7 @@ export { redoCount as marketingMakeRedoCount } from "./toolhost-make-view";
 export * from "./orchestrator";
 export * from "./orchestrator-facts";
 export * from "./orchestrator-todo";
+export * from "./talk-before-payment";
 export * from "./told-cut";
 export * from "./orchestrator-reviewers";
 export * from "./orchestrator-walk";
@@ -38,6 +38,8 @@ export * from "./intake-chat-sign";
 export * from "./intake-chat-watch";
 export * from "./intake-release";
 export * from "./intake-chat-sets";
+export * from "./intake-lines";
+export * from "./list-missing";
 export * from "./intake-chat-scope";
 export * from "./intake-chat-study";
 export * from "./intake-needs";
@@ -131,6 +133,7 @@ export * from "./first-shot-report";
 export * from "./first-shot-store";
 export * from "./first-shot-deliver";
 export * from "./card-words";
+export { marketingConsultSteps } from "./orchestrator-consult";
 export * from "./pay-period";
 export * from "./policy-door";
 export * from "./period-at";
@@ -223,6 +226,9 @@ export {
   type FloorCall as MarketingFloorCall,
   type FloorPrices as MarketingFloorPrices,
 } from "./floor-guide-guard";
+export {
+  floorTalkCalls as marketingFloorTalkCalls,
+} from "./floor-guide-talk-cost";
 export {
   marketingFloorPreflight, marketingFloorReceiptProblems,
   marketingFloorWriteReceipt, type FloorPreflight as MarketingFloorPreflight,

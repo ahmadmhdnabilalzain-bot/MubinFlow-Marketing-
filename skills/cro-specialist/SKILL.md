@@ -31,6 +31,8 @@ advertising, research users or report on traffic.
 
 Decide the verdict and return each fault yourself. Never edit the site,
 change the client's claims or approve on the client's behalf.
+Record a review only for a task given; after three returns the signer
+decides alone; a consult carries no sign-off.
 
 ## Router
 

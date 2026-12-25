@@ -8,7 +8,8 @@ import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
 import { requeueUnapproved } from './site-requeue.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { answerFrom, askSenior } from './second-read.mjs';
+import { answerFrom } from './second-read.mjs';
+import { freshReadSeats } from './second-read-wiring.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { withUsage } from './usage.mjs';
 import { stateOf } from './website-state.mjs';
@@ -187,7 +188,7 @@ export function websiteOrderPort(client, files, flow, dry = false,
     judge: async (c, id, step) => (dry
       ? { ok: false, code: 'not-connected', message: 'dry: no judge' }
       : judgeStep({ file: files[id], step, flow,
-        deps: makers[JUDGE] && { secondRead: askSenior,
+        deps: makers[JUDGE] && { ...freshReadSeats(),
           root: path.resolve(import.meta.dirname, '../..'), ...makers[JUDGE],
           make: makers[step] },
         jobNumber: jobNumberOf(files[id], id) })),

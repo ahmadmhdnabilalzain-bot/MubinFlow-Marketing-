@@ -26,7 +26,11 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // so that each picture is checked to show the business (LEDGER 4og);
 // a "no" fails.
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the cap.
+import 'tsx';
 import fs from 'node:fs';
+import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { holdRuled } from './lib/floor-hold.mjs';
+import { passes, waits } from './lib/talk-state.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hashedPictures } from './check-visual-evidence.mjs';
@@ -61,7 +65,8 @@ export const FIT_KINDS = CD_KINDS.filter((k) => k !== 'effect');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
   '--runs', '--capture', '--probe', '--film', '--piece', '--brief',
-  '--lang', '--business', '--sector', '--order', '--arabic'];
+  '--lang', '--business', '--sector', '--order', '--arabic',
+  '--words'];
 const LOOSE = ['--ours', '--copy'];
 
 function checkRubricArgs(a) {
@@ -181,7 +186,8 @@ export async function main(argv) {
     const r = await withUsage({ actions: ACTIONS,
       job: a.job, step: 'floor-all',
       role: 'creative-director', service: SERVICE_OF_KIND[a.kind] },
-    () => claudeAsk({ model: seat, system, task, files }));
+    () => claudeAsk({ channel: 'floor-judge',
+      model: seat, system, task, files }));
     fs.appendFileSync(`${a.out}.answers.txt`,
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };
@@ -203,13 +209,16 @@ export async function main(argv) {
     aspects: c.marketingAspectsOf(a.kind).filter((x) =>
       c.MARKETING_LIVE_ASPECTS.includes(x)) });
   const v = await judgeRuns({ m, c, n: Number(a.runs ?? 1), out: a.out,
-    deps: { judge, now: () => new Date().toISOString() },
+    deps: { judge, now: () => new Date().toISOString(),
+      talks: talkShelf(path.dirname(path.resolve(a.out))),
+      seats: judgeSeats({ job: a.job }) },
     shuffleFor: (i) => shuffler(a.seed === undefined
       ? undefined : Number(a.seed) + i),
     input: { kind: a.kind, subject: a.subject,
       version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
       evidence, live, unreachable: refusedIds,
       arabic: a.arabic === 'yes',
+      ...(a.words ? { words: a.words } : {}),
       ...(cd ? { cd } : {}) } });
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);
@@ -225,7 +234,8 @@ export async function main(argv) {
   if (v.cd) console.log(`  creative director: ${v.cd.pass ? 'pass'
     : 'FAIL'}, total ${v.cd.math.total}`);
   for (const n of v.notes) console.log(`  note: ${n}`);
-  if (v.outcome !== 'pass') process.exitCode = 3;
+  if (v.talk && waits(v.talk)) holdRuled(a, v.talk);
+  if (!passes(v)) process.exitCode = 3;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

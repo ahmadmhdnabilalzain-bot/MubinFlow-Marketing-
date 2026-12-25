@@ -5,7 +5,7 @@ import {
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 
-describe("4rd: who may sign a document after two returns", () => {
+describe("4rd: who may sign a document after three returns", () => {
   it("lists the seats above a seat, lowest first, never a person", () => {
     expect(marketingSeatsAbove("creative-director"))
       .toEqual(["managing-director"]);
@@ -26,10 +26,10 @@ describe("4rd: who may sign a document after two returns", () => {
       (i) => i.path.join(".") === "envelope.signOff.by");
   };
 
-  it("the signer signs; the seat above only after two returns", () => {
+  it("the signer signs; the seat above only after three returns", () => {
     expect(parses("creative-director", 0)).toBe(true);
-    expect(parses("managing-director", 1)).toBe(false);
-    expect(parses("managing-director", 2)).toBe(true);
-    expect(parses("web-developer", 2)).toBe(false);
+    expect(parses("managing-director", 2)).toBe(false);
+    expect(parses("managing-director", 3)).toBe(true);
+    expect(parses("web-developer", 3)).toBe(false);
   });
 });

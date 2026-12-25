@@ -5,9 +5,10 @@
 // names for the build checks it; only then is the round done and the
 // changed build back with the client.
 import {
-  MARKETING_ARTIFACTS, MARKETING_REVISION_ROUNDS,
+  MARKETING_REVISION_ROUNDS,
   MARKETING_ROUNDS_USED_MESSAGE, marketingModelOf, marketingStepRecordKey,
   type MarketingJobBy,
+  MARKETING_ARTIFACTS,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
@@ -16,14 +17,10 @@ import {
   marketingCloseStep, marketingReopenStep, marketingStartJobStep,
   type MarketingJobEnv, type MarketingStepKey,
 } from "./job";
-import { marketingDoneAdjustment } from "./job-launch";
-
-/** The rounds of change an order includes: two, and no more (LEDGER
- * 4qr). A third is refused as a round; nothing is priced for it
- * (LEDGER 4qq). One place, so the form and the chat share it. */
-export const MARKETING_ADJUSTMENT_ROUNDS: number =
-  MARKETING_REVISION_ROUNDS;
-
+import {
+  marketingDoneAdjustment,
+} from "./job-launch";
+import { marketingBuildTalk, type MarketingBuildMove } from "./talks-s";
 
 const BUILD = MARKETING_ARTIFACTS.find((a) => a.id === "website-build");
 /** Who makes a build and who reviews it, from the roster. */
@@ -31,6 +28,13 @@ export const MARKETING_BUILD_MAKER: string = BUILD?.producer
   ?? "web-developer";
 export const MARKETING_BUILD_REVIEWER: string = BUILD?.reviewers[0]
   ?? "quality-reviewer";
+
+/** The rounds of change an order includes: two, and no more (LEDGER
+ * 4qr). A third is refused as a round; nothing is priced for it
+ * (LEDGER 4qq). One place, so the form and the chat share it. */
+export const MARKETING_ADJUSTMENT_ROUNDS: number =
+  MARKETING_REVISION_ROUNDS;
+
 
 type A<T extends object = object> = Promise<MarketingAnswer<T, string>>;
 
@@ -94,10 +98,43 @@ export async function marketingAdjustmentMade(env: MarketingJobEnv,
   if (change.trim() === "") {
     return marketingRefuse("no-change", "say what was changed");
   }
+  const started = await makeStarted(env, k, by);
+  if (!started.ok) return started;
   const made = await marketingCloseStep(env,
     key(k, "make", MARKETING_BUILD_MAKER), by, "approved");
   if (!made.ok) return made;
-  return reviewOpens(env, k);
+  const open = await reviewOpens(env, k);
+  return open.ok ? told(env, k, "made", change) : open;
+}
+
+/** The maker's step of an open round, started where the ask made none;
+ * a round never asked, or already done, takes no change. */
+async function makeStarted(env: MarketingJobEnv, k: K,
+  by: MarketingJobBy): A {
+  const rounds = await env.store.list(k.client, "job-adjustment",
+    (x) => x.jobNumber === k.job && x.round === k.round);
+  if (!rounds.ok) return marketingRefuse(unread.code, unread.message);
+  const round = rounds.records[0]?.record;
+  if (!round) return marketingRefuse("no-round", "no such round");
+  if (round.done) {
+    return marketingRefuse("round-done", "that round is already done");
+  }
+  const mk = key(k, "make", MARKETING_BUILD_MAKER);
+  const had = await env.store.get(k.client, "step-record",
+    marketingStepRecordKey({ jobNumber: k.job, ...mk }));
+  if (had.ok) return marketingOk();
+  const r = await marketingStartJobStep(env, mk, by,
+    marketingModelOf(MARKETING_BUILD_MAKER), 1);
+  return r.ok ? marketingOk() : r;
+}
+
+/** The talk of this round's check (the closed loop). */
+async function told(env: MarketingJobEnv, k: K,
+  move: MarketingBuildMove, words: string): A {
+  const r = await marketingBuildTalk(env.store, { ...k, now: env.now(),
+    maker: MARKETING_BUILD_MAKER, reviewer: MARKETING_BUILD_REVIEWER },
+  move, words);
+  return r.ok ? marketingOk() : marketingRefuse(r.code, r.message);
 }
 
 /** The reviewer's step of a round: started, or opened again after a
@@ -116,7 +153,8 @@ async function reviewOpens(env: MarketingJobEnv, k: K): A {
 
 /** The reviewer's verdict on the change. Approved: the round is done
  * with the change on record, and the build goes back to the client.
- * Otherwise the round stays open. */
+ * Otherwise the round stays open and a talk with the maker opens: the
+ * reviewer's later pass confirms it, a new ask reopens it. */
 export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
   k: K, by: MarketingJobBy, verdict: "approved" | "changes-asked",
   change: string): A<{ backToClient: boolean }> {
@@ -124,10 +162,20 @@ export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
     return marketingRefuse("not-the-reviewer",
       `only the ${MARKETING_BUILD_REVIEWER} reviews the change`);
   }
+  // the verdict is filed as the reviewer's turn: its own words, or none
+  if (change.trim() === "") {
+    return marketingRefuse("no-words",
+      "give the verdict in your own words: what you saw, what to change");
+  }
   const closed = await marketingCloseStep(env,
     key(k, "review", MARKETING_BUILD_REVIEWER), by, verdict);
   if (!closed.ok) return closed;
-  if (verdict !== "approved") return marketingOk({ backToClient: false });
+  if (verdict !== "approved") {
+    const t = await told(env, k, "asked", change);
+    return t.ok ? marketingOk({ backToClient: false }) : t;
+  }
+  const t = await told(env, k, "passed", change);
+  if (!t.ok) return t;
   const done = await marketingDoneAdjustment(env, by,
     { client: k.client, jobNumber: k.job, round: k.round }, change);
   return done.ok ? marketingOk({ backToClient: true }) : done;

@@ -16,7 +16,7 @@ export async function judgePresence(text: string, client: string) {
   const out = await withUsage({ step: "chat-presence",
     role: "client-onboarding", service: "website",
     job: `INT-presence-${client || "chat"}`, preBrief: true },
-  () => claudeAsk({ model: SONNET, system: SYSTEM,
+  () => claudeAsk({ work: 'client-brief', model: SONNET, system: SYSTEM,
     task: `<message>${text}</message>` }));
   const raw = typeof out === "string" ? out
     : (out as { text?: string }).text ?? "";

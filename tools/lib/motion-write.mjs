@@ -33,7 +33,8 @@ export const motionAsk = (ctx, deps) => {
     const call = motionSeat(ctx, deps, ACTIONS);
     const r = await generateWith({ actions: ACTIONS,
       id: `${ctx.jobNumber}:website-motion:${n}`, kind: 'website',
-      service: 'website', task: q.task }, call, { config: deps.loop });
+      service: 'website', task: q.task }, call, { config: deps.loop,
+      folder: { job: ctx.jobNumber, root: deps.jobsRoot } });
     if (r.held) throw new Error(`${HELD_NOTE}: the draft is not final`);
     return { text: r.content, costUsd: r.costUsd };
   };

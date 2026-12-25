@@ -3,6 +3,7 @@
 // judge seat weighs those words against the same bar as a picture. No
 // frame is cut for any model. A shot that looks made never reaches the
 // client; the judge sees shots before captions and screens are laid on.
+import fs from 'node:fs';
 import { meteredAsk } from './people-read.mjs';
 import { ADULTS, adultsSeen, BAR } from './people-judge.mjs';
 import { judged } from './people-shoot.mjs';
@@ -32,7 +33,8 @@ async function described(watch, file) {
 }
 
 async function verdict(ask, model, seen) {
-  const r = await ask({ step: 'judge', model, task: TASK(seen), files: [] });
+  const r = await ask({ channel: 'people-judge',
+    step: 'judge', model, task: TASK(seen), files: [] });
   let a;
   try { a = JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]); } catch {
     throw unread('the judge gave no answer to read');
@@ -48,9 +50,11 @@ export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
   const got = await judged((f) => described(watch, f), file);
   if (got.youngest === 'nobody') return { believed: true };
   const a = await judged((s) => verdict(ask, model, s), got.seen);
-  if (!adultsSeen(got)) return { believed: false, change: ADULTS };
-  return { believed: a.believed, change: a.change || (a.tells ?? [])
-    .map((t) => `${t.where}: ${t.tell}`).join('; ') };
+  // `change` steers the remake; `words` are what a talk may quote
+  const words = a.change || (a.tells ?? [])
+    .map((t) => `${t.where}: ${t.tell}`).join('; ');
+  if (!adultsSeen(got)) return { believed: false, change: ADULTS, words };
+  return { believed: a.believed, change: words, words };
 };
 
 /** The real viewer and judge seat of an order. */
@@ -75,16 +79,21 @@ export async function shotsLookMade(made, d, keep) {
   for (const [i, s] of made.entries()) {
     if (s.absorbed || d.refusals?.passed(s.file)) continue;
     const v = await d.looksReal(s.file, s.seconds);
+    const ruled = await d.talk?.heard({ key: `film ${s.id}`, verdict: v,
+      bytes: fs.readFileSync(s.file) });
     if (v.believed) { ok.push(s); continue; }
     const also = s.holdsSource && made[i - 1] ? [made[i - 1], s] : [s];
     no.push(...also.map((x) => ({ id: x.id, scene: x.scene,
       why: v.change ?? '' })));
-    why.push(`shot ${s.id} looks made: ${v.change ?? ''}`);
+    why.push(`shot ${s.id} looks made: ${v.change ?? ''}${
+      ruled ? `; ruled: ${ruled}` : ''}`);
   }
   // `keep(shot, why)` says which refused takes stay paid for
   const kept = keep ? no.map((x) => ({ ...x, keep: keep(x, x.why) })) : no;
   d.refusals?.judged({ ok, no: kept });
-  if (!why.length) return '';
+  // a shot with an open talk holds the film, whatever else passed
+  if (!why.length) return (d.talk?.problems(made.filter((s) => !s.absorbed)
+    .map((s) => `film ${s.id}`)) ?? []).join('; ');
   const text = why.join('; ');
   return keep ? { text, no } : `${text} (LEDGER 4zj), so the film is not `
     + 'shown';

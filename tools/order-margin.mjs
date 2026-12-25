@@ -4,6 +4,7 @@
 // unassigned. Dollars are turned into dirhams at the peg.
 //   node --import tsx tools/order-margin.mjs <order> --price <AED>
 //     [--client <id>] [--root <jobs-root>] [--json]
+import 'tsx';
 import { AED_PER_USD, costLines, orderUsage } from "./lib/order-usage.mjs";
 
 const arg = (a, k) => (a.includes(k) ? a[a.indexOf(k) + 1] : undefined);

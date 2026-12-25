@@ -69,6 +69,12 @@ export function standInDeps(file, o = {}) {
       calls.push('image');
       return { png: PNG, costUsd: 0 };
     },
+    // the author's own sentence on what a card record was built from
+    seat: async ({ task }) => JSON.stringify(Object.fromEntries(
+      [...task.matchAll(/^## (\S+@\d+)$/gm)]
+        .map(([, at]) => [at, { words: `I built on what ${at} states.`,
+          wrong: false }])
+        .concat([['own', { wrong: false }]]))),
     expand: async ({ card, pick }) => {
       expanded.push(pick);
       return { concept: { ...card, id: pick, status: 'approved' },

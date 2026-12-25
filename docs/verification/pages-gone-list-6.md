@@ -1,240 +1,238 @@
 # Pages gone, with why, part 6
 
-## removed-seat-2a2162: 114
+A removed seat is not named: "removed seat" and the page's number.
 
-- agent gone (removed-seat-2a2162); not one of the five services: email,
-  outdoor, app and test knowledge (3e914c647c): SKILL,
-  checklists/flow-go-live, checklists/governance-review,
-  checklists/incident-containment, checklists/pre-send,
-  checklists/signoff-review, examples/daleel-renewal-email,
-  examples/fanar-micro-budget, examples/raha-kids-launch-send,
-  examples/rimal-assessment-lifecycle, examples/rimal-lifecycle-report,
-  examples/rimal-roastery-flows, examples/sahaab-whatsapp-campaign,
-  examples/tharwa-nurture-scoring, frameworks/b2b-long-cycle-nurture,
-  frameworks/bimi-records, frameworks/chatbots-ai-replies,
-  frameworks/crm-bulk-and-flows, frameworks/crm-data-model,
-  frameworks/crm-platforms-uae, frameworks/dynamic-content,
-  frameworks/email-design, frameworks/engagement-merges-and-rule-checks,
-  frameworks/flow-timing, frameworks/frequency-sunset,
-  frameworks/header-line-limits, frameworks/health-reminders-recycled-numbers,
-  frameworks/inline-images-cid, frameworks/lifecycle-models,
-  frameworks/list-growth-optin, frameworks/message-queue-and-stale-rules,
-  frameworks/metrics-after-mpp, frameworks/platform-braze-moengage,
-  frameworks/platform-klaviyo-mailchimp, frameworks/privacy-duties,
-  frameworks/refused-practices, frameworks/sales-marketing-sla,
-  frameworks/stop-rules, frameworks/subject-lines,
-  frameworks/testing-small-lists, frameworks/volume-ramp,
-  frameworks/whatsapp-cost-model, library/e3/arabic-merge-fields,
-  library/e3/chatbot-voice-callback, library/e3/choosing-channel-and-flows,
-  library/e3/crm-calendar-uae, library/e3/index,
-  library/e3/language-preference, library/e3/uae-benchmarks,
-  library/e3/uae-content-rules-playbook, library/g6/accessible-email,
-  library/g6/build-and-test-an-email, library/g6/build-najd-dates-eid-email,
-  library/g6/bulk-sender-thresholds, library/g6/email-attribution,
-  library/g6/email-client-rendering, library/g6/esp-and-ip-choice,
-  library/g6/esp-reference, library/g6/flow-holdouts,
-  library/g6/hubspot-reference, library/g6/identity-and-cdp,
-  library/g6/inbox-placement-tests, library/g6/index, library/g6/integrations,
-  library/g6/mjml-build, library/g6/pipeline-reporting,
-  library/g6/push-and-rcs, library/g6/rtl-email-build,
-  library/g6/salesforce-reference, library/g6/send-time-method,
-  library/g6/spam-filter-model, library/g6/transactional-and-newsletter,
-  library/g6/whatsapp-template-api, library/g6/wire-a-crm-flow,
-  library/g6/wire-baraka-studio-leads, library/g6/zoho-reference,
-  playbooks/assess-from-outside, playbooks/consent-and-preferences,
-  playbooks/core-flows, playbooks/crm-setup-clean, playbooks/deliverability,
-  playbooks/dm-funnels, playbooks/lead-nurture-renewal,
-  playbooks/lead-scoring-routing, playbooks/lifecycle-map,
-  playbooks/lifecycle-report, playbooks/mentoring-governance,
-  playbooks/platform-build-handoff, playbooks/platform-migration,
-  playbooks/reporting-optimisation, playbooks/retention-loyalty,
-  playbooks/segmentation-personalisation, playbooks/send-log-reconciliation,
-  playbooks/small-business-budget, playbooks/upgrade-flow, sources,
-  templates/assessment-lifecycle, templates/lifecycle-map,
-  templates/lifecycle-report, tools, uae
-- moved or renamed: ppc-specialist/frameworks/crm-outcomes-to-ad-platforms
-  (85% alike): frameworks/conversions-to-ad-platforms
-- moved or renamed: social-media-manager/frameworks/dm-platform-limits (73%
-  alike): frameworks/dm-platform-limits
-- moved or renamed: web-developer/frameworks/dmarc-reports (82% alike):
-  frameworks/dmarc-reports
-- moved or renamed: web-developer/frameworks/dmarc-rollout-and-reports (98%
-  alike): frameworks/dmarc-rollout-and-reports
-- moved or renamed: web-developer/frameworks/email-authentication (81% alike):
-  frameworks/email-authentication
-- moved or renamed: measurement/lead-source-in-crm (69% alike):
-  frameworks/lead-source-taxonomy
-- moved or renamed: web-developer/frameworks/rejection-codes (69% alike):
-  frameworks/rejection-codes
-- agent gone (removed-seat-2a2162); email marketing: email campaigns and sends
-  (e68a012f1f): playbooks/email-campaign,
-  playbooks/incident-misend-deliverability, playbooks/launch-send,
-  playbooks/sms-marketing, playbooks/whatsapp-marketing
-- agent gone (removed-seat-2a2162); email marketing: email campaigns
-  (8198c9bcb5): templates/email-campaign
+## removed seat: 103
 
-## cro-specialist: 102
+- moved or renamed: costing/SKILL (78% alike): SKILL
+- moved or renamed: costing/checklists/cost-sheet-checks (67% alike):
+  checklists/cost-sheet-checks
+- gone with its agent (removed seat 3); not one of the five services:
+  advice-only guides about work we do not sell (3d69fc6b12):
+  examples/field-work-restaurant-jewellery
+- moved or renamed: costing/examples/fit-to-budget-bakehouse (49% alike):
+  examples/fit-to-budget-bakehouse
+- gone with its agent (removed seat 5); not one of the five services: shoot,
+  creator, print and email craft (5159e0215e): examples/hybrid-shoot-surf
+- moved or renamed: costing/examples/package-daily (61% alike):
+  examples/package-daily
+- moved or renamed: costing/examples/package-four-times-a-week (61% alike):
+  examples/package-four-times-a-week
+- moved or renamed: costing/examples/package-twice-a-week (61% alike):
+  examples/package-twice-a-week
+- moved or renamed: costing/examples/price-study-gulf-clinic (72% alike):
+  examples/price-study-gulf-clinic
+- moved or renamed: costing/examples/scheduling-three-times-a-week (72%
+  alike): examples/scheduling-four-times-a-week
+- gone with its agent (removed seat 11); not one of the five services: its
+  document is no longer made (6d43ac5320): examples/tamar-cost-model
+- moved or renamed: costing/examples/three-months-gym (61% alike):
+  examples/three-months-gym
+- moved or renamed: costing/examples/variance-part-month (100% alike):
+  examples/variance-part-month
+- moved or renamed: costing/examples/variance-split-no-coverage (89% alike):
+  examples/variance-split-no-coverage
+- moved or renamed: costing/frameworks/arabic-client-line (89% alike):
+  frameworks/arabic-client-line
+- moved or renamed: costing/frameworks/average-agent-work (66% alike):
+  frameworks/average-agent-work
+- moved or renamed: costing/frameworks/client-price-and-vat (100% alike):
+  frameworks/client-price-and-vat
+- moved or renamed: costing/frameworks/cost-to-serve (91% alike):
+  frameworks/cost-to-serve
+- moved or renamed: costing/frameworks/coverage-and-film-seconds (94% alike):
+  frameworks/coverage-and-film-seconds
+- moved or renamed: costing/frameworks/currency-and-rounding (100% alike):
+  frameworks/currency-and-rounding
+- moved or renamed: costing/frameworks/deliverable-to-service-map (78% alike):
+  frameworks/deliverable-to-service-map
+- moved or renamed: costing/frameworks/discount-ladder (95% alike):
+  frameworks/discount-ladder
+- gone with its agent (removed seat 23); not one of the five services:
+  advice-only guides about work we do not sell (3d69fc6b12):
+  frameworks/field-work-card
+- moved or renamed: costing/frameworks/gpu-render-lines (95% alike):
+  frameworks/gpu-render-lines
+- gone with its agent (removed seat 25); not one of the five services: shoot,
+  creator, print and email craft (5159e0215e):
+  frameworks/hybrid-shoot-and-quotes
+- moved or renamed: costing/frameworks/media-rates (93% alike):
+  frameworks/media-rates
+- moved or renamed: costing/frameworks/method-and-formula (80% alike):
+  frameworks/method-and-formula
+- moved or renamed: costing/frameworks/pass-through-lines (55% alike):
+  frameworks/pass-through-lines
+- moved or renamed: costing/frameworks/price-ladder-and-cuts (100% alike):
+  frameworks/price-ladder-and-cuts
+- moved or renamed: costing/frameworks/price-research (96% alike):
+  frameworks/price-research
+- moved or renamed: costing/frameworks/price-rises (95% alike):
+  frameworks/price-rises
+- moved or renamed: costing/frameworks/price-rule (81% alike):
+  frameworks/price-rule
+- moved or renamed: costing/frameworks/rate-card (90% alike):
+  frameworks/rate-card
+- moved or renamed: costing/frameworks/resolution-and-resizes (57% alike):
+  frameworks/resolution-and-resizes
+- moved or renamed: costing/frameworks/retries-and-rejects (70% alike):
+  frameworks/retries-and-rejects
+- moved or renamed: costing/frameworks/reverse-costing-and-vat (96% alike):
+  frameworks/reverse-costing-and-vat
+- moved or renamed: costing/frameworks/service-costs-2 (60% alike):
+  frameworks/service-costs-2
+- moved or renamed: costing/frameworks/service-costs (84% alike):
+  frameworks/service-costs
+- moved or renamed: costing/frameworks/service-route-lines (69% alike):
+  frameworks/service-route-lines
+- moved or renamed: costing/frameworks/service-run-counts (85% alike):
+  frameworks/service-run-counts
+- moved or renamed: costing/frameworks/shared-and-fixed-costs (85% alike):
+  frameworks/shared-and-fixed-costs
+- moved or renamed: costing/frameworks/terms-and-over-budget-offers (87%
+  alike): frameworks/terms-and-over-budget-offers
+- moved or renamed: costing/frameworks/token-budgets (91% alike):
+  frameworks/token-budgets
+- moved or renamed: costing/frameworks/two-part-costing (67% alike):
+  frameworks/two-part-costing
+- moved or renamed: costing/frameworks/uae-benchmarks (80% alike):
+  frameworks/uae-benchmarks
+- moved or renamed: costing/frameworks/variance-split (95% alike):
+  frameworks/variance-split
+- moved or renamed: costing/frameworks/vendor-benchmarking (97% alike):
+  frameworks/vendor-benchmarking
+- moved or renamed: costing/g3-index (96% alike): g3-index
+- moved or renamed: costing/library/g5/ad-spend-rules (93% alike):
+  library/g5/ad-spend-rules
+- moved or renamed: costing/library/g5/check-a-supplier-quote (100% alike):
+  library/g5/check-a-supplier-quote
+- gone with its agent (removed seat 51); not one of the five services: shoot,
+  creator, print and email craft (5159e0215e):
+  library/g5/cost-a-shoot-with-licences
+- gone with its agent (removed seat 52); not one of the five services: app
+  marketing, creator and film costings (221abffe0b):
+  library/g5/example-bakehouse-creator
+- gone with its agent (removed seat 53); not one of the five services: app
+  marketing, creator and film costings (221abffe0b):
+  library/g5/example-surf-club-film
+- moved or renamed: costing/library/g5/index (51% alike): library/g5/index
+- gone with its agent (removed seat 55); not one of the five services:
+  advice-only guides about work we do not sell (3d69fc6b12):
+  library/g5/influencer-and-creator-fees
+- moved or renamed: costing/library/g5/licence-chain-costing (92% alike):
+  library/g5/licence-chain-costing
+- moved or renamed: costing/library/g5/music-licence-costing (92% alike):
+  library/g5/music-licence-costing
+- gone with its agent (removed seat 58); not one of the five services: no
+  service of the five uses it (a0fad463c7): library/g5/ooh-press-net-from-card
+- moved or renamed: costing/library/g5/print-runs-and-wastage (95% alike):
+  library/g5/print-runs-and-wastage
+- gone with its agent (removed seat 60); not one of the five services:
+  advice-only guides about work we do not sell (3d69fc6b12):
+  library/g5/production-budget-structure
+- moved or renamed: costing/library/g5/stock-and-font-licence-costing (74%
+  alike): library/g5/stock-and-font-licence-costing
+- gone with its agent (removed seat 62); not one of the five services:
+  advice-only guides about work we do not sell (3d69fc6b12):
+  library/g5/talent-usage-and-buyouts
+- gone with its agent (removed seat 63); not one of the five services:
+  advice-only guides about work we do not sell (3d69fc6b12):
+  library/g5/uae-crew-and-permit-rates
+- moved or renamed: costing/library/m5/agency-cost-per-role (94% alike):
+  library/m5/agency-cost-per-role
+- moved or renamed: costing/library/m5/ai-model-pricing-rules (88% alike):
+  library/m5/ai-model-pricing-rules
+- moved or renamed: costing/library/m5/analogy-and-parametric (81% alike):
+  library/m5/analogy-and-parametric
+- moved or renamed: costing/library/m5/audit-trail-and-sign-off (100% alike):
+  library/m5/audit-trail-and-sign-off
+- moved or renamed: costing/library/m5/build-an-estimate-with-range (70%
+  alike): library/m5/build-an-estimate-with-range
+- moved or renamed: costing/library/m5/contingency-sizing (83% alike):
+  library/m5/contingency-sizing
+- moved or renamed: costing/library/m5/cost-simulation (80% alike):
+  library/m5/cost-simulation
+- moved or renamed: costing/library/m5/estimate-calibration (98% alike):
+  library/m5/estimate-calibration
+- moved or renamed: costing/library/m5/estimate-classes (93% alike):
+  library/m5/estimate-classes
+- moved or renamed: costing/library/m5/example-clinic-range (87% alike):
+  library/m5/example-clinic-range
+- moved or renamed: costing/library/m5/example-month-forecast (96% alike):
+  library/m5/example-month-forecast
+- moved or renamed: costing/library/m5/forecast-and-anomalies (97% alike):
+  library/m5/forecast-and-anomalies
+- moved or renamed: costing/library/m5/fx-and-foreign-vendor-vat (96% alike):
+  library/m5/fx-and-foreign-vendor-vat
+- moved or renamed: costing/library/m5/generation-pricing-per-vendor (97%
+  alike): library/m5/generation-pricing-per-vendor
+- moved or renamed: costing/library/m5/hosting-and-shared-allocation (89%
+  alike): library/m5/hosting-and-shared-allocation
+- moved or renamed: costing/library/m5/index (92% alike): library/m5/index
+- moved or renamed: costing/library/m5/learning-curves (88% alike):
+  library/m5/learning-curves
+- moved or renamed: costing/library/m5/margin-bridge-and-dashboards (52%
+  alike): library/m5/margin-bridge-and-dashboards
+- moved or renamed: costing/library/m5/model-craft-and-documents (70% alike):
+  library/m5/model-craft-and-documents
+- moved or renamed: costing/library/m5/month-forecast-and-margin-report (89%
+  alike): library/m5/month-forecast-and-margin-report
+- moved or renamed: costing/library/m5/pricing-strategy-methods (86% alike):
+  library/m5/pricing-strategy-methods
+- moved or renamed: costing/library/m5/quote-validity-and-new-orders (84%
+  alike): library/m5/quote-validity-and-new-orders
+- moved or renamed: costing/library/m5/saas-seats-and-quotas (100% alike):
+  library/m5/saas-seats-and-quotas
+- moved or renamed: costing/library/m5/savings-ranking (91% alike):
+  library/m5/savings-ranking
+- moved or renamed: costing/library/m5/standard-costing-and-mix (97% alike):
+  library/m5/standard-costing-and-mix
+- gone with its agent (removed seat 89); not one of the five services: shoot,
+  creator, print and email craft (5159e0215e): playbooks/cost-a-hybrid-shoot
+- moved or renamed: costing/playbooks/cost-a-multi-month-package (86% alike):
+  playbooks/cost-a-multi-month-package
+- gone with its agent (removed seat 91); not one of the five services:
+  advice-only guides about work we do not sell (3d69fc6b12):
+  playbooks/cost-field-work
+- moved or renamed: costing/playbooks/cost-the-post-mix (81% alike):
+  playbooks/cost-the-post-mix
+- moved or renamed: costing/playbooks/estimate-a-package (74% alike):
+  playbooks/estimate-a-package
+- moved or renamed: costing/playbooks/estimate-from-an-inquiry (59% alike):
+  playbooks/estimate-from-an-inquiry
+- moved or renamed: costing/playbooks/fit-a-package-to-a-budget (82% alike):
+  playbooks/fit-a-package-to-a-budget
+- moved or renamed: costing/playbooks/monthly-variance-check (90% alike):
+  playbooks/monthly-variance-check
+- moved or renamed: costing/playbooks/refresh-rate-card (93% alike):
+  playbooks/refresh-rate-card
+- moved or renamed: costing/playbooks/run-a-price-study (92% alike):
+  playbooks/run-a-price-study
+- moved or renamed: costing/sources (90% alike): sources
+- gone with its agent (removed seat 100); not one of the five services: its
+  document is no longer made (6d43ac5320): templates/cost-model
+- moved or renamed: costing/templates/review-cost-sheet (84% alike):
+  templates/review-cost-sheet
+- moved or renamed: costing/tools (96% alike): tools
+- moved or renamed: costing/uae (94% alike): uae
 
+## creative-director: 17
+
+- moved or renamed: creative-director/checklists/coaching-and-craft (46%
+  alike): checklists/vendor-and-craft-checks
+- moved or renamed: creative-director/frameworks/brand-architecture (40%
+  alike): frameworks/brand-architecture-naming
+- not one of the five services: vendor, creator, pitch and shoot craft
+  (175559851c): frameworks/freelancers-studios-talent,
+  frameworks/render-plan-review, library/j1/packaging-direction,
+  library/j1/retail-environment-direction, library/j9/creative-technology,
+  library/j9/experiential-ideas, library/j9/hiring-and-culture,
+  library/j9/partnership-ideas, library/j9/studio-capacity,
+  playbooks/brief-a-creator, playbooks/pitch-and-defend-an-idea
+- not one of the five services: its document is no longer made (6d43ac5320):
+  library/j1/effectiveness-case
+- moved or renamed: creative-director/library/j1/positioning (70% alike):
+  library/j1/positioning-and-platform
+- moved or renamed: creative-director/library/j9/web-direction:
+  library/j9/email-web-app-direction
 - not one of the five services: email, outdoor, app and test knowledge
-  (3e914c647c): checklists/test-readout-review,
-  examples/experiment-plan-rimal-roastery,
-  examples/landing-page-spec-rawda-open-day,
-  examples/landing-page-spec-sahaab-skin-clinic,
-  examples/low-traffic-plan-falak-pottery,
-  examples/low-traffic-plan-tharwa-advisory,
-  examples/sahaab-assessment-conversion, examples/switchback-plan-bayt-fix,
-  frameworks/analytics-for-cro, frameworks/behaviour-models-and-evidence,
-  frameworks/benchmarks-and-lead-quality,
-  frameworks/bilingual-experiment-design, frameworks/business-models-compared,
-  frameworks/chat-attribution-and-answered-rate,
-  frameworks/conversion-counting, frameworks/gated-content-decisions,
-  frameworks/marketplace-and-interference-tests,
-  frameworks/motion-and-3d-hero-testing, frameworks/page-speed-and-mobile,
-  frameworks/prompts-and-overlays, frameworks/ratio-metrics-delta-method,
-  frameworks/seo-split-tests, frameworks/session-replay-and-privacy,
-  frameworks/survey-design, frameworks/test-statistics,
-  frameworks/wallet-and-bnpl-tests, library/examples/cro-tooling-clinic,
-  library/examples/cro-tooling-gym, library/examples/cro-tooling-shop,
-  library/examples/index, library/f5/card-sorting-and-tree-tests,
-  library/f5/channel-scent, library/f5/experiment-qa,
-  library/f5/feature-flags, library/f5/first-click-and-five-second,
-  library/f5/growthbook-decisions-bandits-holdouts,
-  library/f5/growthbook-rollouts-and-ramps, library/f5/growthbook-setup,
-  library/f5/headline-and-value-prop, library/f5/index,
-  library/f5/jtbd-and-language-mining, library/f5/merchandising-tests,
-  library/f5/multivariate-and-bandits, library/f5/page-craft-brief,
-  library/f5/page-craft-lamsa-fitness, library/f5/pricing-page-tests,
-  library/f5/research-led-model, library/f5/research-sprint-noor-dental,
-  library/f5/research-sprint, library/f5/segmentation,
-  library/f5/shipping-and-delivery-messaging, library/f5/site-search-analysis,
-  library/f5/subscription-flows, library/f5/test-build-and-launch,
-  library/f5/test-build-marsa-furniture, library/f5/test-engineering,
-  library/f5/video-on-page, library/j8/b2b-pages, library/j8/bayesian-reading,
-  library/j8/cart-recovery-on-site, library/j8/cuped-worked, library/j8/index,
-  library/j8/listing-tests, library/j8/prioritisation-models,
-  library/j8/programme-management,
-  library/j8/programme-review-sidra-logistics, library/j8/programme-review,
-  library/j8/saas-activation, library/j8/sample-ratio-diagnosis,
-  library/j8/sequential-testing, library/j8/statistics-readout,
-  library/j8/stats-readout-souq-fresh, library/m14/choosing-research-method,
-  library/m14/consent-and-test-branches,
-  library/m14/example-hadaf-training-prototype,
-  library/m14/example-zahra-beauty-consent-test, library/m14/index,
-  library/m14/playbook-prototype-round, library/m14/prototype-tests,
-  library/m14/test-platform-reference, library/m14/uae-benchmarks-refresh,
-  playbooks/ai-referred-visitors, playbooks/assess-from-outside,
-  playbooks/b2b-software-demo-funnel, playbooks/clarity-settings,
-  playbooks/cro-tool-build, playbooks/experiment-plan,
-  playbooks/funnel-analysis, playbooks/hypotheses-and-backlog,
-  playbooks/landing-page-spec, playbooks/low-traffic-pages,
-  playbooks/rollout-and-learning, playbooks/site-audit-fix-list,
-  playbooks/small-scale-personalisation, playbooks/store-conversion,
-  playbooks/test-platform-statistics,
-  playbooks/usability-tests-and-interviews, playbooks/user-research,
-  playbooks/wireframe-and-component-rules, templates/assessment-conversion,
-  templates/experiment-plan, templates/landing-page-spec
-
-## ecommerce: 8
-
-- not one of the five services: no service of the five uses it (a0fad463c7):
-  amazon-ads, marketplace-advertising, noon-ads, quick-commerce-retail-media,
-  retail-media-measurement
-- not one of the five services: advice-only guides about work we do not sell
-  (3d69fc6b12): referral-and-affiliate, retention
-- moved or renamed: ecommerce/reviews-and-user-content (77% alike):
-  reviews-ugc
-
-## ffmpeg: 1
-
-- not one of the five services: podcasts (f9ff6b4578):
-  playbook-podcast-audiogram
-
-## film-editor: 8
-
-- moved or renamed: film-editor/examples/najd-teaser-cut (66% alike):
-  examples/najd-trailer-cut
-- not one of the five services: event and cinema craft (c18ff38212):
-  frameworks/cinema-master-route, playbooks/same-day-event-edit
-- moved or renamed: film-editor/frameworks/teaser-sound-request (86% alike):
-  frameworks/trailer-sound-request
-- moved or renamed: film-editor/frameworks/teaser-structure (73% alike):
-  frameworks/trailer-structure
-- not one of the five services: stickers, film, long form, agency set-up
-  (3342949980): library/h4/documentary-edit
-- moved or renamed: film-editor/playbooks/cut-a-teaser (82% alike):
-  playbooks/cut-a-trailer
-- moved or renamed: film-editor/playbooks/cut-native-style (79% alike):
-  playbooks/cut-creator-style
-
-## film-producer: 22
-
-- not one of the five services: shoot, cinema master and permit craft
-  (58254e90b3): frameworks/camera-specs-and-flicker,
-  frameworks/flicker-and-tlci, library/m10/dcp-delivery,
-  library/m10/event-and-documentary-plan, library/m10/hybrid-plan,
-  library/m10/playbook-event-and-animation-brief,
-  library/m10/playbook-plan-a-hybrid-film,
-  library/m10/uae-rates-and-drones-today,
-  library/money-development/budget-lines,
-  library/money-development/contingency-and-insurance,
-  library/money-development/crew-and-vendors,
-  library/money-development/drone-and-permit-lead-times,
-  library/money-development/recce-and-sun-windows,
-  library/money-development/set-safety-and-offload,
-  library/money-development/stripboard-and-call-sheet,
-  library/money-development/talent-and-buyout-terms,
-  library/money-development/uae-rate-table, playbooks/plan-a-cinema-trailer,
-  playbooks/storage-and-disclosure
-- not one of the five services: shoot, creator, print and email craft
-  (5159e0215e): library/money-development/playbook-quote-a-shoot,
-  library/money-development/uae-shoot-windows
-- not one of the five services: stickers, film, long form, agency set-up
-  (3342949980): library/money-development/series-bible
-
-## generation-specialist: 2
-
-- moved or renamed: generation-specialist/examples/glass-ferry-teaser-plates
-  (82% alike): examples/glass-ferry-trailer-plates
-- moved or renamed: generation-specialist/playbooks/teaser-plates (71% alike):
-  playbooks/trailer-plates
-
-## graphic-designer: 19
-
-- not one of the five services: shoot, creator, print and email craft
-  (5159e0215e): examples/brochure-24-page,
-  library/f1/daleel-free-tool-brochure, library/f1/email-design,
-  library/f1/rimal-share-sticker-email
-- not one of the five services: packaging, store, outdoor and sonic craft
-  (463690fe0c): examples/tea-tin-barcode, frameworks/large-format-and-objects,
-  frameworks/packaging-and-finishing, library/m7/store-screenshots
-- not one of the five services: brochure, long document, flyer, podcast
-  (cddace1f7c): library/f1/long-documents
-- not one of the five services: stickers, film, long form, agency set-up
-  (3342949980): library/f1/stickers
-- moved or renamed:
-  graphic-designer/library/j10/marsa-card-proof-and-lettering (58% alike):
-  library/j10/marsa-pack-proof-and-lettering
-- not one of the five services: no service of the five uses it (a0fad463c7):
-  library/j10/print-and-site-to-handoff, library/j10/stand-design,
-  library/j10/waha-clinic-wayfinding, library/j10/wayfinding,
-  playbooks/press-and-screen-on-site
-- moved or renamed: graphic-designer/library/j10/printer-and-proofs (86%
-  alike): library/j10/print-vendor-and-proofs
-- not one of the five services: signage and event coverage (b3f41f6a98):
-  library/m7/uae-print-and-sign-market
-- moved or renamed: graphic-designer/playbooks/image-prompts-after-intake (71%
-  alike): playbooks/image-prompts-before-the-quote
-
-## judge-standards: 1
-
-- not one of the five services: the card page was retired as a piece the
-  judges mark (4wy) (3b094b474a): standards-card-page
-
-## logo-designer: 3
-
-- not one of the five services: app icons (ed1ed8f543):
-  frameworks/app-icon-spec
-- not one of the five services: company profile, signage, fleet, brochures
-  (65c8e16517): library/j7/signage-and-livery
-- not one of the five services: packaging, store, outdoor and sonic craft
-  (463690fe0c): library/j7/sonic-logo
+  (3e914c647c): library/j9/ooh-cinema-direction

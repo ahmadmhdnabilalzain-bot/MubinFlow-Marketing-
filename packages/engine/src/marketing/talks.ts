@@ -1,0 +1,232 @@
+// The one rule of every talk between two agents: open -> answered ->
+// confirmed, or back to open. Only the opener confirms, and only after
+// an answer. Three answers not confirmed send the talk to the lowest
+// manager above both, whose ruling both sides confirm and cannot
+// refuse. Silence, time or a finished task is never a confirmation. A
+// cancelled task hands the matter back to the opener, to be confirmed or
+// opened again from the start.
+import {
+  MARKETING_TALK_ROUNDS, marketingSeatsAbove, type MarketingConsult,
+  type MarketingTalkChannel, type MarketingTalkTurn,
+} from "@payroll/contract";
+
+export type MarketingTalk = MarketingConsult;
+export type MarketingTalkMove =
+  { ok: true; talk: MarketingTalk } | { ok: false; why: string };
+
+const TOP = "managing-director";
+type Agent = MarketingTalk["asker"];
+
+const no = (why: string): MarketingTalkMove => ({ ok: false, why });
+const yes = (talk: MarketingTalk): MarketingTalkMove => ({ ok: true, talk });
+/** A talk from before this rule: no turn was ever filed in it. Nothing
+ * waits on it, no move is made in it and it confirms nothing. */
+export const marketingTalkBefore = (t: MarketingTalk) =>
+  t.turns.length === 0;
+const PAST = "a talk from before the talk rule is read, never moved";
+const add = (t: MarketingTalk, by: Agent, kind: MarketingTalkTurn["kind"],
+  text: string, at: string): MarketingTalk => ({ ...t,
+  turns: [...t.turns, { by, kind, text, at }] });
+
+/** The lowest manager above both; the managing director where one of
+ * the two is at the top. Never a person: every seat is an agent. */
+export function marketingTalkRuler(a: string, b: string): Agent {
+  const up = marketingSeatsAbove(b);
+  const both = marketingSeatsAbove(a).find((s) => up.includes(s));
+  return (both ?? TOP) as Agent;
+}
+
+export type MarketingTalkStart = {
+  id: string; client: string; channel: MarketingTalkChannel;
+  opener: string; to: string; question: string;
+  askerTask?: string; consultTask?: string; n?: number;
+  jobNumber?: string | undefined;
+  /** A talk that starts with its answer (a version handed over, a
+   * decision made): the answer, in words. */
+  answered?: string;
+  /** `question` is what the code states happened, filed as an event and
+   * nobody's speech; it says whose move is next. */
+  event?: "answerer" | "opener";
+};
+
+const t0 = (id: string) => id as Agent;
+
+/** A new talk; its first turn is the opener's words, or an event. */
+export function marketingTalkOpen(i: MarketingTalkStart, at: string):
+  MarketingTalk {
+  const t: MarketingTalk = { id: i.id, client: i.client as never,
+    channel: i.channel, asker: i.opener as Agent, to: i.to as Agent,
+    askerTask: i.askerTask ?? i.id, consultTask: i.consultTask ?? i.id,
+    n: i.n ?? 1, question: i.question,
+    ...(i.jobNumber === undefined ? {} : { jobNumber: i.jobNumber }),
+    state: "open", askedAt: at,
+    turns: [{ by: i.event ? t0(i.to) : t0(i.opener),
+      kind: i.event ? "event" : "ask", text: i.question, at }] };
+  if (i.answered !== undefined) {
+    return { ...add(t, t.to, "answer", i.answered, at), state: "answered",
+      answer: i.answered, answeredAt: at };
+  }
+  // the record of an answered talk holds what stands to be confirmed
+  return i.event !== "opener" ? t
+    : { ...t, state: "answered", answer: i.question, answeredAt: at };
+}
+
+/** The turns that count now: from the last cancellation, if any. */
+function since(t: MarketingTalk): MarketingTalkTurn[] {
+  return t.turns.slice(t.cancelled?.after ?? 0);
+}
+
+export const marketingTalkRuled = (t: MarketingTalk) =>
+  since(t).some((x) => x.kind === "ruling");
+
+/** Who has confirmed since the ruling. */
+function acked(t: MarketingTalk): string[] {
+  const now = since(t);
+  const at = now.findIndex((x) => x.kind === "ruling");
+  return now.slice(at + 1).filter((x) => x.kind === "confirm")
+    .map((x) => x.by);
+}
+
+/** The agents whose move the talk waits for; [] when it has ended. */
+export function marketingTalkWaits(t: MarketingTalk): Agent[] {
+  if (t.state === "confirmed" || marketingTalkBefore(t)) return [];
+  if (t.ruler !== undefined) {
+    if (!marketingTalkRuled(t)) return [t.ruler];
+    // one who opened the talk and decided it confirms nothing of their own
+    const have = acked(t);
+    return [...new Set([t.asker, t.to])].filter((a) => !have.includes(a)
+      && !(a === t.asker && a === t.ruler));
+  }
+  return t.state === "open" ? [t.to] : [t.asker];
+}
+
+export function marketingTalkAnswer(t: MarketingTalk, by: string,
+  text: string, at: string): MarketingTalkMove {
+  if (marketingTalkBefore(t)) return no(PAST);
+  if (t.state !== "open" || t.ruler !== undefined) {
+    return no("this talk does not wait for an answer");
+  }
+  if (by !== t.to) return no(`only ${t.to} answers this talk`);
+  return yes({ ...add(t, t.to, "answer", text, at), state: "answered",
+    answer: text, answeredAt: at });
+}
+
+/** A machine fact on the talk, filed under the agent it is about. */
+export function marketingTalkEvent(t: MarketingTalk, about: string,
+  fact: string, at: string): MarketingTalk {
+  return t.state === "confirmed" || marketingTalkBefore(t) ? t
+    : add(t, about as Agent, "event", fact, at);
+}
+
+/** The answerer handed a new version of its work over and said nothing:
+ * the fact is filed as an event, nobody's speech, and the opener reads the
+ * work. Only where work was handed over as the talk opened: an event is no
+ * answer to a question. */
+export function marketingTalkHanded(t: MarketingTalk, fact: string,
+  at: string): MarketingTalkMove {
+  if (t.state !== "open" || t.ruler !== undefined || !t.handed) {
+    return no("this talk does not wait for work to be handed over");
+  }
+  return yes({ ...add(t, t.to, "event", fact, at), state: "answered",
+    answer: fact, answeredAt: at });
+}
+
+export function marketingTalkConfirm(t: MarketingTalk, by: string,
+  line: string, at: string): MarketingTalkMove {
+  if (t.state !== "answered") return no("nothing is answered to confirm");
+  if (!marketingTalkWaits(t).includes(by as Agent)) {
+    return no(`this talk does not wait for ${by}`);
+  }
+  const next = add(t, by as Agent, "confirm", line, at);
+  const done = t.ruler === undefined
+    || marketingTalkWaits(next).length === 0;
+  return yes(done ? { ...next, state: "confirmed" } : next);
+}
+
+/** A side that will not confirm a ruling: its words are kept as a turn,
+ * and the talk still waits for it. */
+export function marketingTalkRefused(t: MarketingTalk, by: string,
+  text: string, at: string): MarketingTalkMove {
+  if (!marketingTalkRuled(t)
+    || !marketingTalkWaits(t).includes(by as Agent)) {
+    return no(`no ruling waits for ${by}`);
+  }
+  return yes(add(t, by as Agent, "again", text, at));
+}
+
+/** The opener is not satisfied: the same talk asks again, or goes up. */
+export function marketingTalkAgain(t: MarketingTalk, by: string,
+  text: string, at: string): MarketingTalkMove {
+  if (marketingTalkBefore(t)) return no(PAST);
+  if (t.state !== "answered" || t.ruler !== undefined) {
+    return no("a ruling or an open talk cannot be asked again");
+  }
+  if (by !== t.asker) return no(`only ${t.asker} may ask again`);
+  // a decision is not argued; a cancelled task may reopen the matter
+  const cancelled = t.cancelled !== undefined
+    && since(t).every((x) => x.kind === "cancel");
+  if (t.channel === "override" && !cancelled) {
+    return no("the signer decided: confirm having the decision");
+  }
+  const next: MarketingTalk = { ...add(t, t.asker, "again", text, at),
+    state: "open" };
+  // counted since the last ruling: cancelling never starts them over
+  const all = next.turns;
+  const ruled = all.map((x) => x.kind).lastIndexOf("ruling");
+  const rounds = all.slice(ruled + 1)
+    .filter((x) => x.kind === "again").length;
+  return yes(rounds < MARKETING_TALK_ROUNDS ? next
+    : { ...next, ruler: marketingTalkRuler(t.asker, t.to) });
+}
+
+export function marketingTalkRule(t: MarketingTalk, by: string,
+  text: string, at: string, stands?: boolean): MarketingTalkMove {
+  if (t.ruler === undefined || marketingTalkRuled(t)) {
+    return no("no ruling is due");
+  }
+  if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
+    answer: text, answeredAt: at,
+    ...(stands === undefined ? {} : { stands }) });
+}
+
+/** A ruling that the work does not stand, not yet acted on. */
+export const marketingTalkDue = (t: MarketingTalk): boolean =>
+  t.state === "confirmed" && t.stands === false && t.acted === undefined;
+
+/** The maker acted on such a ruling: what code knows of the act is an
+ * event, and only words the maker returned are filed as its speech. */
+export function marketingTalkActed(t: MarketingTalk,
+  said: { event?: string; words?: string }, at: string): MarketingTalkMove {
+  if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
+  if (!said.event && !said.words) return no("nothing says what was done");
+  let next = t;
+  if (said.event) next = add(next, t.to, "event", said.event, at);
+  if (said.words) next = add(next, t.to, "answer", said.words, at);
+  return yes({ ...next, acted: at });
+}
+
+/** The talk goes up before its third round, where the client may not be
+ * kept waiting: the same ruler and the same end. */
+export function marketingTalkRaise(t: MarketingTalk): MarketingTalkMove {
+  if (marketingTalkBefore(t)) return no(PAST);
+  if (t.state === "confirmed" || t.ruler !== undefined) {
+    return no("this talk has ended or has gone up");
+  }
+  return yes({ ...t, state: "open",
+    ruler: marketingTalkRuler(t.asker, t.to) });
+}
+
+/** A task that carried the talk is cancelled. The talk does not close:
+ * it waits for its opener alone. */
+export function marketingTalkCancel(t: MarketingTalk, by: string,
+  words: string | undefined, at: string): MarketingTalkMove {
+  if (marketingTalkBefore(t)) return no(PAST);
+  if (t.state === "confirmed") return no("this talk has ended");
+  const { ruler: _r, choice: _c, ...rest } = t;
+  const next = { ...rest, state: "answered" as const,
+    cancelled: { by: by as Agent, at, after: t.turns.length } };
+  return yes(words === undefined ? next
+    : { ...add(next, by as Agent, "cancel", words, at),
+      answer: words, answeredAt: at });
+}

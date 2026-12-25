@@ -38,8 +38,7 @@ const { gated } = vi.hoisted(() => ({ gated: [] as string[] }));
 vi.mock("../../org/client-arabic/gated.json",
   () => ({ default: { gated } }));
 
-const RULES = { seat: "performance-lead", escalateTo: "creative-director",
-  maxReturns: 2 };
+const RULES = { seat: "performance-lead", escalateTo: "creative-director" };
 const loopback = (h: string) => h === "127.0.0.1";
 
 async function localSite() {

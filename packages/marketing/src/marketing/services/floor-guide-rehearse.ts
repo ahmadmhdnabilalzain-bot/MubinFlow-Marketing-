@@ -117,6 +117,9 @@ export async function marketingFloorRehearse(i: { root: string;
     const run = async (w: MarketingCouncilMember,
       c: MarketingCouncilMember) => marketingFloorGuidelines({ root: tmp,
       floorDir: floor, writer: w, checker: c, partsDir: parts,
+      // a rehearsal's refusals are all answered: no talk goes up
+      ruler: seat("anthropic", i.checkerModel,
+        { n: 0, calls: [], limits: [] }, () => "{}"),
       // the real study is long and drafted in parts: so is the rehearsal
       oneCallChars: 0,
       ...(i.now === undefined ? {} : { now: i.now }) });
@@ -149,6 +152,7 @@ export async function marketingFloorRehearse(i: { root: string;
         return JSON.stringify({ general: [gl("rh-type-0", "type",
           sitesOf(known).slice(0, 2).map((s) => s.id), 0,
           "Body text is fixed to be plainly readable now.")],
+        words: "I made the body text line readable.",
         ...(fix ? {} : overfill(p)) });
       }
       return /write only the general/.test(p) ? JSON.stringify({

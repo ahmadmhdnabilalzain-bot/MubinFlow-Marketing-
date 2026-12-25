@@ -1,63 +1,47 @@
 {
  "note": [
-  "Staged intake questions of the search-optimisation order (LEDGER 4pj).",
-  "Each text is an array of lines, joined by a space (the",
-  "80-column rule). The contract mirrors the stage and field",
-  "ids (marketing-intake-stages.ts); a test fails when the two",
-  "differ. `source` is the pack file the question came from.",
-  "The Arabic is kept in the gated store:",
-  "org/client-arabic/groups/intake-search-optimisation.json."
+  "The lines of this service's intake list (LEDGER 5dq): what",
+  "must be in hand before payment. `with`: files whose lines it",
+  "also holds; a line here with the same id overrides theirs.",
+  "Arabic: org/client-arabic (held until written)."
  ],
  "service": "search-optimisation",
- "name": {
-  "en": "SEO, GEO and related services"
- },
- "needs": {
-  "site": false,
-  "brandSource": false
- },
+ "name": {"en": "SEO, GEO and related services"},
+ "needs": {"site": false, "brandSource": false}, "with": ["every"],
  "stages": [
   {
-   "id": "business-goal",
-   "title": {
-    "en": "Business and goal"
-   },
+   "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact",
-     "field": "contact",
-     "required": true,
-     "source": "seo-specialist/playbooks/first-90-days.md",
+     "id": "contact", "source": "seo-specialist/playbooks/first-90-days.md",
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
      ]
     },
     {
-     "id": "offer",
-     "field": "offer",
-     "required": true,
-     "source": "seo-specialist/playbooks/first-90-days.md",
+     "id": "offer", "source": "seo-specialist/playbooks/first-90-days.md",
      "en": [
       "In one plain sentence, what do you sell and who is your",
       "ideal buyer?"
      ]
     },
     {
-     "id": "goal",
-     "field": "goal",
-     "required": true,
+     "id": "goal", "field": "goal", "required": true,
      "source": "seo-specialist/playbooks/first-90-days.md",
      "en": [
       "What should better search and smart-answer visibility bring",
-      "you: calls, bookings, sales or trust, and how many per",
-      "month today?"
-     ]
+      "you: calls, bookings, sales or trust, and how many per", "month today?"
+     ],
+     "what": "What search must bring and today's count",
+     "usedBy": [
+      "search-optimisation/search-set", "search-optimisation/measurement-plan"
+     ],
+     "readFrom": [], "inHand": "The result and today's number",
+     "answer": "fact", "ownYes": false
     },
     {
      "id": "whyUs",
-     "field": "whyUs",
-     "required": true,
      "source": "seo-specialist/playbooks/assess-from-outside.md",
      "en": [
       "Why do your best customers choose you over your top two",
@@ -66,8 +50,6 @@
     },
     {
      "id": "buyer",
-     "field": "buyer",
-     "required": false,
      "source": "seo-specialist/playbooks/assess-from-outside.md",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
@@ -76,27 +58,18 @@
     },
     {
      "id": "today",
-     "field": "today",
-     "required": false,
      "source": "seo-specialist/playbooks/assess-from-outside.md",
      "en": [
-      "Before they come to you, what do those buyers use or do",
-      "today?"
+      "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
     {
      "id": "annoys",
-     "field": "annoys",
-     "required": false,
      "source": "seo-specialist/playbooks/assess-from-outside.md",
-     "en": [
-      "What annoys them about doing it that way?"
-     ]
+     "en": ["What annoys them about doing it that way?"]
     },
     {
      "id": "proof",
-     "field": "proof",
-     "required": false,
      "source": "seo-specialist/playbooks/assess-from-outside.md",
      "en": [
       "What can you show for it? A review, a photo, a number or",
@@ -105,107 +78,133 @@
     },
     {
      "id": "notReady",
-     "field": "notReady",
-     "required": false,
      "source": "seo-specialist/playbooks/assess-from-outside.md",
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
      ]
+    },
+    {
+     "id": "site", "field": "site", "required": true,
+     "source": "seo-specialist/playbooks/read-site-audit.md",
+     "en": [
+      "What is your website address? Say none if you have no", "site yet."
+     ],
+     "what": [
+      "Website address, who can change it, its system, rebuild", "planned"
+     ],
+     "usedBy": [
+      "search-optimisation/search-set", "search-optimisation/website-brief"
+     ],
+     "readFrom": ["site-text"], "inHand": "The address, or that there is none",
+     "answer": "fact", "ownYes": true, "touches": ["developer", "tools"]
+    },
+    {
+     "id": "earlierWork", "field": "earlierWork", "required": true,
+     "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": [
+      "Has anyone worked on your search before, bought links,",
+      "had a penalty or moved your address?"
+     ],
+     "what": [
+      "Earlier search work, bought links, a penalty, a move of", "address"
+     ],
+     "usedBy": [
+      "search-optimisation/search-set", "search-optimisation/search-audit"
+     ],
+     "readFrom": ["web-search"],
+     "inHand": "What happened, or that nothing did", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "value", "field": "value", "required": true,
+     "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": [
+      "What is one customer from search worth to you in AED,",
+      "and what counts as success?"
+     ],
+     "what": [
+      "What a customer from search is worth; what counts as", "success"
+     ],
+     "usedBy": ["search-optimisation/measurement-plan"], "readFrom": [],
+     "inHand": "An amount in AED and the measure", "answer": "fact",
+     "ownYes": false
+    },
+    {
+     "id": "oldNames", "field": "oldNames", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Old business names or old addresses people still search",
+      "for? Or none."
+     ],
+     "what": "Old names and addresses searched",
+     "usedBy": ["search-optimisation/seo-audit"], "readFrom": [],
+     "inHand": "The list, or none", "answer": "fact", "ownYes": true
     }
    ]
   },
   {
-   "id": "taste-references",
-   "title": {
-    "en": "Taste and references"
-   },
+   "id": "taste-references", "title": {"en": "Taste and references"},
    "questions": [
     {
      "id": "references",
-     "records": "benchmarks",
-     "required": true,
      "source": "seo-specialist/playbooks/competitive-gap-analysis.md",
      "en": [
       "Name two or three sites that rank or get cited well in",
       "your field, or that you admire, and tell me what you",
-      "like about each.",
-      "No sites in mind? Say: show me three directions."
+      "like about each.", "No sites in mind? Say: show me three directions."
      ]
     },
     {
-     "id": "feel",
-     "field": "feel",
-     "required": true,
-     "source": "ai-search/content-that-gets-cited.md",
+     "id": "feel", "source": "ai-search/content-that-gets-cited.md",
+     "en": ["Which route should we lean on first?"],
      "choices": [
-      {
-       "en": "local visibility: maps, reviews and area pages"
-      },
-      {
-       "en": "authority guides and direct answers"
-      },
-      {
-       "en": "service and product pages that convert"
-      }
-     ],
-     "en": [
-      "Which route should we lean on first?"
+      {"en": "local visibility: maps, reviews and area pages"},
+      {"en": "authority guides and direct answers"},
+      {"en": "service and product pages that convert"}
      ]
     },
     {
-     "id": "assets",
-     "records": "assets",
-     "required": true,
-     "source": "seo-specialist/playbooks/content-gap-brief.md",
+     "id": "assets", "source": "seo-specialist/playbooks/content-gap-brief.md",
      "en": [
-      "Do you already have page copy, case studies, reviews,",
-      "photos and a logo we can use, or must they be written or",
-      "made?"
+      "Which of these do you have, and which should we create:",
+      "page copy, case studies, reviews, photos, a logo? Name", "each."
      ]
     }
    ]
   },
   {
-   "id": "scope",
-   "title": {
-    "en": "Scope"
-   },
+   "id": "scope", "title": {"en": "Scope"},
    "questions": [
     {
-     "id": "site",
-     "field": "site",
-     "required": true,
-     "source": "seo-specialist/playbooks/read-site-audit.md",
-     "en": [
-      "What is your website address? Say none if you have no",
-      "site yet."
-     ]
-    },
-    {
-     "id": "priorities",
-     "field": "priorities",
-     "required": true,
+     "id": "priorities", "field": "priorities", "required": true,
      "source": "seo-specialist/playbooks/on-page-change-set.md",
      "en": [
       "Which services, products or pages matter most to rank,",
       "and which can wait?"
-     ]
+     ],
+     "what": [
+      "Services and pages that matter most; which bring most", "money"
+     ],
+     "usedBy": ["search-optimisation/search-set"],
+     "readFrom": ["site-text", "social"], "inHand": "The order of importance",
+     "answer": "fact", "ownYes": true
     },
     {
-     "id": "locations",
-     "field": "locations",
-     "required": true,
+     "id": "locations", "field": "locations", "required": true,
      "source": "seo-specialist/playbooks/local-seo-multi-location.md",
      "en": [
-      "How many branches or areas do you serve, and do you have",
-      "a Google Business Profile for each?"
-     ]
+      "For each branch or area: its name, address, phone and",
+      "opening hours."
+     ],
+     "what": ["Areas and branches: name, address, phone and hours of", "each"],
+     "usedBy": ["search-optimisation/search-set"],
+     "readFrom": ["google-listing", "site-text"],
+     "inHand": "Each branch with its four details", "answer": "fact",
+     "ownYes": true
     },
     {
      "id": "language",
-     "field": "language",
-     "required": true,
      "source": "seo-specialist/playbooks/multilingual-seo.md",
      "en": [
       "Which language should the work be in: English, Arabic or",
@@ -214,119 +213,173 @@
     },
     {
      "id": "deliverables",
-     "records": "deliverables",
-     "required": true,
-     "askLast": true,
      "source": "seo-specialist/playbooks/first-90-days.md",
      "en": [
       "Here is the exact list of what we will deliver. Please",
       "read it, then press Approve or say yes."
      ]
-    }
-   ]
-  },
-  {
-   "id": "technical-launch",
-   "title": {
-    "en": "Technical and launch"
-   },
-   "questions": [
-    {
-     "id": "access",
-     "field": "access",
-     "required": true,
-     "source": "seo-specialist/playbooks/search-console-settings.md",
-     "en": [
-      "Who can give us Search Console, analytics and website",
-      "editor access?"
-     ]
     },
     {
-     "id": "developer",
-     "field": "developer",
-     "required": true,
-     "source": "seo-specialist/playbooks/migration-protection.md",
-     "en": [
-      "Who changes your website (an agency, a developer or",
-      "you), and are any redesigns or moves planned?"
-     ]
-    },
-    {
-     "id": "launch",
-     "field": "launch",
-     "required": true,
+     "id": "listing", "field": "listing", "required": true,
      "source": "seo-specialist/playbooks/first-90-days.md",
      "en": [
-      "By what date should the work begin?"
-     ]
+      "Your Google Business Profile: who holds it, its",
+      "category, shopfront or service area, photos, who replies",
+      "to reviews, duplicates, and has it had trouble?"
+     ],
+     "what": ["Google listing: exists, who holds it, trouble with it"],
+     "usedBy": [
+      "search-optimisation/search-set", "search-optimisation/access-checklist"
+     ],
+     "readFrom": ["google-listing", "web-search"],
+     "inHand": ["Holder, category, area, photos, replies, duplicates"],
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "words", "field": "words", "required": true,
+     "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": [
+      "Which words do customers use to find you, in Arabic and",
+      "English, and how else is your name spelled?"
+     ],
+     "what": ["Words customers use, both languages, and other spellings"],
+     "usedBy": ["search-optimisation/search-set"],
+     "readFrom": ["site-text", "social", "web-search"],
+     "inHand": "The words and spellings, or that there are none",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "avoidTerms", "field": "avoidTerms", "required": true,
+     "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": [
+      "Which searches or brands must we not target, and which",
+      "rivals rank above you?"
+     ],
+     "what": ["What must not be targeted; rivals who stand above"],
+     "usedBy": ["search-optimisation/search-set"], "readFrom": [],
+     "inHand": "The terms and rivals, or none", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "experts", "field": "experts", "required": true,
+     "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": [
+      "Who is the named author or expert on articles, do they",
+      "agree, who checks facts, and which awards, papers or",
+      "press mention you?"
+     ],
+     "what": ["Proof of knowledge: experts, papers, awards, press"],
+     "usedBy": [
+      "search-optimisation/copy-deliverable", "search-optimisation/search-set"
+     ],
+     "readFrom": ["site-text", "web-search"],
+     "inHand": "The names, consent and checker, or none", "answer": "fact",
+     "ownYes": false
+    },
+    {
+     "id": "noSite", "field": "noSite", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "If you have no website: do we build a website first, or",
+      "listing only?"
+     ],
+     "what": "Search without a website",
+     "usedBy": ["search-optimisation/seo-audit"], "readFrom": [],
+     "inHand": "Their choice, or they have a website", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "directories", "field": "directories", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "May we list your business in directories and ask other",
+      "sites in your name, and from which e-mail?"
+     ],
+     "what": "Listing and asking in their name",
+     "usedBy": ["search-optimisation/seo-audit"], "readFrom": [],
+     "inHand": "Yes with the e-mail, or no", "answer": "consent",
+     "ownYes": true
+    },
+    {
+     "id": "volume", "field": "volume", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "How many months of search work, and how many pages and",
+      "articles a month, have you agreed?"
+     ],
+     "what": "Term and pages or articles a month",
+     "usedBy": ["search-optimisation/seo-audit"], "readFrom": [],
+     "inHand": "Months and counts", "answer": "fact", "ownYes": true
     }
    ]
   },
   {
-   "id": "local-details",
-   "title": {
-    "en": "Local details"
-   },
+   "id": "technical-launch", "title": {"en": "Technical and launch"},
    "questions": [
     {
-     "id": "licence",
-     "field": "licence",
-     "required": false,
-     "requiredFor": [
-      "health",
-      "property",
-      "finance",
-      "law",
-      "education",
-      "construction",
-      "hotels-hospitality",
-      "travel-tourism",
-      "food-drink",
-      "beauty-salons",
-      "fitness-wellness"
-     ],
-     "source": "seo-specialist/playbooks/local-seo.md",
+     "id": "developer", "field": "developer", "required": true,
+     "source": "seo-specialist/playbooks/migration-protection.md",
      "en": [
-      "Does your sector need a licence, permit or approval",
-      "number shown on your pages (for example a trade licence",
-      "or a sector permit)? We only show what you give us and",
-      "never claim compliance."
-     ]
+      "Who changes and puts our changes on your site (developer",
+      "and contact), how fast in days, which system, does it",
+      "allow edits, and is a redesign planned? Or say you have", "no website."
+     ],
+     "what": ["Who changes it, the system, any rebuild or move planned"],
+     "usedBy": ["search-optimisation/search-set"], "readFrom": ["site-tech"],
+     "inHand": ["Person, contact, speed, system, plans, or no website"],
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "launch", "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": ["By what date should the work begin?"]
+    },
+    {
+     "id": "tools", "field": "tools", "required": true,
+     "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": [
+      "For Search Console, Analytics and Bing: which exist, who",
+      "holds them, and will they connect them after payment?"
+     ],
+     "what": [
+      "Search Console, Analytics, Bing: exist, holder, will",
+      "connect after payment"
+     ],
+     "usedBy": [
+      "search-optimisation/access-checklist", "search-optimisation/search-set"
+     ],
+     "readFrom": ["site-tech"],
+     "inHand": "Each one: exists or not, holder, agreement", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "approvals", "field": "approvals", "required": true,
+     "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": ["Who approves changes and new pages?"],
+     "what": "Who approves changes and new pages",
+     "usedBy": ["search-optimisation/review-decision"], "readFrom": [],
+     "inHand": "A name", "answer": "fact", "ownYes": true
     }
    ]
-  }
+  },
+  {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
   "directions": [
    {
     "id": "local-visibility-first",
-    "en": [
-     "Local visibility first: maps, reviews and area",
-     "pages."
-    ]
+    "en": ["Local visibility first: maps, reviews and area", "pages."]
    },
    {
     "id": "authority-and-answers",
     "en": [
-     "Authority and answers: guides that search and smart",
-     "assistants cite."
+     "Authority and answers: guides that search and smart", "assistants cite."
     ]
    },
    {
     "id": "service-pages-first",
-    "en": [
-     "Service pages first: fix the pages that earn the",
-     "enquiry."
-    ]
+    "en": ["Service pages first: fix the pages that earn the", "enquiry."]
    }
   ],
-  "assetKinds": [
-   "copy",
-   "photos",
-   "logo"
-  ],
-  "confirmWords": [
-   "Confirmed"
-  ]
+  "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

@@ -9,7 +9,6 @@ import { ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { register } from 'tsx/esm/api';
 import {
   floorProblem, liveProblems, orderHash, seededRng, worstLines, writeStamp,
 } from './council-gate.mjs';
@@ -24,8 +23,6 @@ import {
 import { isUncapped } from './claude-uncapped.mjs';
 import { councilAgain, keepSuperseded, withoutCouncil } from
   './council-redo.mjs';
-
-register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const BENCH = 'docs/references/owner-concepts/gemini-five.md';
@@ -205,7 +202,8 @@ function recordOf(run, order) {
   return { artifact: 'council-record', role: 'creative-director',
     kind: 'make', model: run.seats.map((s) => s.model).join(', ').slice(0, 200),
     round: 1, started: uae(end - run.elapsedMs), finished: uae(end),
-    files: [], findings: 0, points: [], returns: 0, decidedBy: null,
+    files: [], findings: 0, points: [],
+    talks: [], returns: 0, decidedBy: null,
     done: true, costUsd: run.costUsd,
     orderFileVersion: order.orderVersion ?? 1 };
 }

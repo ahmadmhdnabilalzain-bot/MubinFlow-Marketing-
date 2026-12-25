@@ -2,14 +2,17 @@
 // 4te, 4sm). A named step of the brief flow: the Arabic editor's seat
 // translates the brief's lines; the result is filed on the order as
 // `briefArabic`, queued for the Arabic gate and marked "awaiting
-// Arabic check". The gate itself is held under 4sm: this step drafts,
-// it never judges. The card shows this text only after the gate has
+// Arabic check". The brief's writer confirms the draft before it is
+// filed (brief-arabic-talk). The gate itself is held under 4sm: this
+// step drafts, it never judges. The card shows this text only after the
+// gate has
 // passed it (gate: 'passed'); with none (or
 // one made for an older English brief) it says the translation is
 // being made, never the English as if it were final.
 import crypto from 'node:crypto';
 import { flatten } from './owner-sign.mjs';
 import { arabicNameFaults, listOf } from './product-names.mjs';
+import { briefTalkProblems, confirmBrief } from './brief-arabic-talk.mjs';
 
 export const BRIEF_ARABIC_SEAT = 'arabic-editor';
 export const BRIEF_ARABIC_STATUS = 'awaiting-arabic-check';
@@ -61,11 +64,12 @@ const SYSTEM = 'Translate each English line of a business brief into '
 
 /** Translates the brief's `lines` through `deps.ask` (the Arabic
  * editor's seat), in chunks that keep the order. */
-export async function translateLines(lines, deps) {
+export async function translateLines(lines, deps, note = '') {
   const out = [];
   for (let i = 0; i < lines.length; i += 60) {
     const chunk = lines.slice(i, i + 60);
-    const r = await deps.ask({ seat: BRIEF_ARABIC_SEAT, system: SYSTEM,
+    const r = await deps.ask({ channel: 'arabic-pass',
+      seat: BRIEF_ARABIC_SEAT, system: note ? `${SYSTEM} ${note}` : SYSTEM,
       task: JSON.stringify(chunk) });
     const m = /\[[\s\S]*\]/.exec(r.text ?? '');
     let got = [];
@@ -77,26 +81,50 @@ export async function translateLines(lines, deps) {
   return { ar: out };
 }
 
-/** Files the Arabic draft of the brief `wait` on the order: queued for
- * the Arabic gate, marked awaiting the Arabic check. `lines` are the
- * English lines (from linesOfBody). */
-export async function briefArabic(order, lines, version, deps) {
+/** The draft a waiting talk is about, else a new one. */
+async function draftOf(order, lines, sha, deps) {
+  const had = order.briefArabicDraft;
+  if (had?.sha === sha) return had;
   const t = await translateLines(lines, deps);
-  if (t.problems) return t;
-  const faults = arabicDraftProblems(lines, t.ar,
-    deps.names ? listOf(deps.names) : undefined);
-  if (faults.length > 0) return { problems: faults };
-  const at = deps.now ?? new Date().toISOString();
-  const rec = { status: BRIEF_ARABIC_STATUS, seat: BRIEF_ARABIC_SEAT, at,
-    version, sha: shaOfLines(lines), ar: t.ar.join('\n'),
-    gate: 'queued-held-4sm' };
-  const queue = order.arabicQueue ?? [];
-  return { order: { ...order, briefArabic: rec, arabicQueue: [...queue,
-    { id: `a${queue.length + 1}`, kind: 'brief-arabic', version, at,
-      status: 'queued' }] }, briefArabic: rec };
+  return t.problems ? t : { sha, ar: t.ar, open: [] };
 }
 
-/** The Arabic text that belongs to these English lines, or null. */
+/** Files the Arabic draft of the brief `wait` on the order: queued for
+ * the Arabic gate, marked awaiting the Arabic check. `lines` are the
+ * English lines (from linesOfBody). `deps.keep(order)` saves the order
+ * while the writer and the Arabic seat still talk. */
+export async function briefArabic(order, lines, version, deps) {
+  const sha = shaOfLines(lines);
+  const draft = await draftOf(order, lines, sha, deps);
+  if (draft.problems) return draft;
+  const check = (ar) => arabicDraftProblems(lines, ar,
+    deps.names ? listOf(deps.names) : undefined);
+  const faults = check(draft.ar);
+  if (faults.length > 0) return { problems: faults };
+  const kept = { talks: structuredClone(order.talks ?? []),
+    open: [...draft.open] };
+  const ar = [...draft.ar];
+  const held = () => ({ ...order, talks: kept.talks,
+    briefArabicDraft: { sha, ar, open: kept.open } });
+  await confirmBrief({ id: sha, lines, ar, kept, ask: deps.ask,
+    seat: BRIEF_ARABIC_SEAT,
+    translate: (some, note) => translateLines(some, deps, note),
+    save: () => deps.keep?.(held()) });
+  const mended = check(ar);
+  if (mended.length > 0) return { problems: mended };
+  const at = deps.now ?? new Date().toISOString();
+  const rec = { status: BRIEF_ARABIC_STATUS, seat: BRIEF_ARABIC_SEAT, at,
+    version, sha, ar: ar.join('\n'), gate: 'queued-held-4sm' };
+  const queue = order.arabicQueue ?? [];
+  const { briefArabicDraft, ...rest } = order;
+  return { order: { ...rest, talks: kept.talks, briefArabic: rec,
+    arabicQueue: [...queue, { id: `a${queue.length + 1}`,
+      kind: 'brief-arabic', version, at, status: 'queued' }] },
+  briefArabic: rec };
+}
+
+/** The Arabic text that belongs to these English lines and whose talk
+ * is confirmed, or null. */
 export const currentArabic = (order, lines) =>
   order.briefArabic && order.briefArabic.sha === shaOfLines(lines)
-    ? order.briefArabic : null;
+    && briefTalkProblems(order).length === 0 ? order.briefArabic : null;

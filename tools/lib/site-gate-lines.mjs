@@ -5,8 +5,10 @@
 // two Arabic seats nothing twice.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writerGate } from './arabic-talk.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { keyOf } from './site-seat.mjs';
+import { TALK_FORM } from './gen-loop-talk.mjs';
+import { keyOf, seatRepaired } from './site-seat.mjs';
 import { gatedAgain } from './site-gate-again.mjs';
 import { engineFaults } from './site-engine-check.mjs';
 
@@ -50,6 +52,16 @@ function firstAnswer(ctx, step, sent) {
   };
 }
 
+/** The seats of an arabic-pass talk, as the website documents call. */
+const siteSay = (ctx) => async (role, move, task, t) => {
+  const plain = move === 'rule' || move === 'have';
+  const a = await seatRepaired(ctx, { role, task, facts: null,
+    step: `arabic-talk-wrote-${move}-${role}-${t?.turns.length ?? 0}`,
+    system: plain ? `${TALK_FORM[move]} Answer one JSON object {"words"}.`
+      : 'Answer with the JSON object asked for, nothing else.' }, () => []);
+  return plain ? a.words : JSON.stringify(a);
+};
+
 /** One gate call for `lines`; a quoted term replaced is left out. */
 async function ask(ctx, lines, step) {
   const known = lines.filter((l) => l.quoted).map((l) => l.ar);
@@ -57,8 +69,14 @@ async function ask(ctx, lines, step) {
   const bad = engineFaults(sent);
   if (bad.length > 0) throw new Error(`${step}: a line cannot pass the `
     + `free check, so no gate is paid: ${bad.join('; ')}`);
-  const r = await gatedAgain(ctx.pageGate, sent, step, { known },
-    firstAnswer(ctx, step, sent));
+  const twice = (l, s, o) => gatedAgain(ctx.pageGate, l, s, o,
+    firstAnswer(ctx, step, l));
+  // the writer answers a refusal; where nothing else reads the lines
+  // later (`confirmChanges`), a change too
+  const gate = !ctx.cacheDir ? twice : writerGate(twice, () => ({
+    dir: ctx.cacheDir, changes: Boolean(ctx.confirmChanges),
+    say: siteSay(ctx) }));
+  const r = await gate(sent, step, { known });
   if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${
     r.heldBecause ?? 'not approved'}`);
   const back = new Map((r.lines ?? lines).map((l) => [l.id, l.ar]));

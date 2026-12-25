@@ -50,7 +50,8 @@ const count = (re) => [...sent.matchAll(re)].length;
 async function seat(order, role) {
   const step = role === 'quality-reviewer' ? 'review' : 'website-concept';
   await withSectorBar(() => order, () => withUsage({ job: 'INT-seats',
-    step, root, role, service: 'website' }, () => claudeAsk({ model: MODEL,
+    step, root, role, service: 'website' }, () => claudeAsk({
+      work: 'live-proof', model: MODEL,
     system: `You are the ${role}.`, task: 'Do this step.', step })));
   return `  ${role}: guides ${count(
     /^### From skills\/taste\/library\/sector-bars\//gm)}, studies ${count(

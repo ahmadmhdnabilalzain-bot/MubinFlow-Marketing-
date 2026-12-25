@@ -7,11 +7,11 @@ import { namesGone } from './lib/gone-names.mjs';
 // put together here, so that this file names no seat
 const seat = ['colo', 'urist'].join('');
 
-test('a removed seat is written as a stable code', () => {
+test('a removed seat is written as "removed seat", never its name', () => {
   const out = section(`${seat}: 1`,
     [{ id: 'd1-questions Q1', why: `agent gone (${seat})` }]);
   assert.ok(!namesGone(out), out);
-  assert.match(out, /removed-seat-[0-9a-f]{6}: 1/);
+  assert.match(out, /## removed seat/);
   assert.equal(unnamed(seat), unnamed(seat.toUpperCase()));
   assert.equal(unnamed('copywriter/d1 stays'), 'copywriter/d1 stays');
 });

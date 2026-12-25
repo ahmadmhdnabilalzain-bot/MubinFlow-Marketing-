@@ -9,6 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './lib/ts-load.mjs';
 import { inventedForm, STYLES } from './lib/social-monitor-forms.mjs';
+import { ruled } from './lib/had-testkit.mjs';
 import { findMonitors, monitored, monitorFaults, TAKES }
   from './lib/social-monitors.mjs';
 import { directed, directionFaults, directStep }
@@ -279,7 +280,8 @@ test('a locked take is the cover itself and its man the cast', async (t) => {
     person: { x: 0.35, y: 0.3, w: 0.3, h: 0.6 }, face: 'long face',
     skin: 'olive', signature: 'a mole' }) });
   const w = await lockStep({ w: { picture: 'A man aged 50 walks.',
-    design: {} }, dir: tmp, take: '0123456789ab', character: who, ask });
+    design: {} }, dir: tmp, take: '0123456789ab', character: who, ask,
+    say: async () => '{"settled":true,"words":"I work from it."}' });
   assert.deepEqual(w.design.lock, { take: '0123456789ab' });
   const filed = JSON.parse(fs.readFileSync(path.join(tmp, 'cast', 'char-1',
     'person.json')));
@@ -440,3 +442,26 @@ test('a small phone is closed in on until it can be read', async () => {
   assert.ok(q[1][0] - q[0][0] > 240, `${q}`);
   assert.ok(q[0][1] > 220, 'room for the headline above it');
 });
+
+test('nothing is locked while the maker has no confirmed direction',
+  async (t) => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
+    t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+    await takeOn(tmp);
+    const ask = async () => ({ text: JSON.stringify({
+      head: { x: 0.4, y: 0.3, w: 0.2, h: 0.2 },
+      person: { x: 0.35, y: 0.3, w: 0.3, h: 0.6 }, face: 'long face',
+      skin: 'olive', signature: 'a mole' }) });
+    // never content, and the ruling is not yet had by either side
+    const say = async (_role, step) => (step === 'rule'
+      ? ruled('Use it.')
+      : step === 'have' ? null
+        : '{"settled":false,"words":"The signature is unclear."}');
+    const who = { id: 'char-1', dress: 'smart-modest', sheet: SHEET,
+      age: 50, sex: 'man' };
+    await assert.rejects(lockStep({ w: { picture: 'A man aged 50 walks.',
+      design: {} }, dir: tmp, take: '0123456789ab', character: who, ask,
+    say }), /nothing is locked/);
+    assert.equal(fs.existsSync(path.join(tmp, 'cast', 'char-1',
+      'person.json')), false);
+  });

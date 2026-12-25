@@ -76,7 +76,8 @@ test('4ui: a judge call far over any old cap is still made', async () => {
   const { withUsage } = await import('./lib/usage.mjs');
   await withUsage({ job: 'INT-seat-cost', step: 'judge-x',
     role: 'managing-director' }, () => claudeAsk({
-    model: 'claude-sonnet-5-6', task: 'x'.repeat(1_000_000) }));
+    model: 'claude-sonnet-5-6', task: 'x'.repeat(1_000_000),
+    work: 'draft' }));
   assert.equal(fs.existsSync(log), true, 'the model was not called');
   assert.ok(dir);
 });

@@ -2,8 +2,8 @@
 // 4lq): the client-onboarding agent that holds the chat, and the
 // account-manager agent that reads the draft brief cold. Each call is
 // one short run of the agent's own file and packs: it may read its
-// packs and must submit its answer with one tool. Nothing is scripted
-// here beyond how the answer is handed back.
+// packs, open public pages, and must submit its answer with one tool.
+// Nothing is scripted here beyond how the answer is handed back.
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type { MarketingIntakeChatState } from "@payroll/contract";
@@ -20,6 +20,7 @@ import {
   stagedChatRules, stagedReplyProps, stagedReviewRules, stagedSetData,
 } from "./intake-stages";
 import { laterSteps, needsMethod, needsProps } from "./intake-needs-seat";
+import { BROWSE_RULES, browseTools } from "./intake-browse-seat";
 import {
   POSITIONING_CHAT_RULES, positioningProp,
 } from "./positioning-seat";
@@ -43,10 +44,13 @@ export type IntakeAgentStats = { calls: number; costMicros: number;
 
 /** The name of this loop's tool subset: the agent's own reading tools
  * and the one tool that hands its answer back; no tool of the tool
- * host (the site survey is run by the chat's code, not the agent). */
+ * host. The browser is a port of the chat (`intake-browse-seat.ts`). */
 export const INTAKE_CHAT_TOOLSET = "intake-chat";
 export const INTAKE_CHAT_TOOLS = ["knowledge_search", "read", "grep",
   "reply", "verdict"] as const;
+/** The agent's own reads, given where the host has a browser. */
+export const INTAKE_BROWSE_TOOLS = ["web_open", "web_look",
+  "web_find", "google_listing"] as const;
 
 const PROFILE_CHAT_RULES = "`profile` is what this client already gave "
   + "or said, in any order or chat, with where each line came from. Never "
@@ -70,7 +74,7 @@ const READ: SessionTool[] = [
 ];
 
 const Turn = z.object({
-  say: z.string().min(1),
+  say: z.string().min(1), words: z.string().optional(),
   floor: z.array(z.object({ field: z.string(), value: z.string() }))
     .optional(),
   brief: z.array(z.object({ heading: z.string(), text: z.string() }))
@@ -94,6 +98,7 @@ const Turn = z.object({
   secretSeen: z.boolean().optional(),
 });
 const Verdict = z.object({ enough: z.boolean(),
+  words: z.string().optional(),
   gaps: z.array(z.string()), later: z.array(z.string()).optional() });
 
 const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
@@ -102,7 +107,10 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
   + "brief, and whether the brief is ready for review. Call it once.",
   // `remember` is asked for every turn: left out, what they said is lost
   inputSchema: { type: "object", required: ["say", "remember"], properties: {
-    say: str, ...stagedReplyProps(st.service),
+    say: str, words: { type: "string", description: "Only when the "
+      + "reviewer's points are open: one sentence, to the reviewer, on "
+      + "what you changed for them. Never shown to the client." },
+    ...stagedReplyProps(st.service),
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
     sector: { type: "object", required: ["words", "id"], description:
@@ -131,8 +139,11 @@ const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "
   + "no, the gaps that block when no (at most 3), and what is only "
   + "nice to have (`later`). Call it once.", inputSchema: {
-  type: "object", required: ["enough", "gaps"], properties: {
-    enough: { type: "boolean" }, gaps: { type: "array", maxItems: 3,
+  type: "object", required: ["enough", "gaps", "words"], properties: {
+    enough: { type: "boolean" }, words: { type: "string", description:
+      "One sentence in your own words on this verdict; where earlier "
+      + "points of yours are listed as open, say how they stand." },
+    gaps: { type: "array", maxItems: 3,
       items: str }, later: { type: "array", items: str } } } };
 
 type Run<T> = { value?: T; error?: string };
@@ -145,7 +156,8 @@ export type RunnerExtra = { tools: SessionTool[];
   native?: ("web_search" | "web_fetch")[];
   /** Hears the run's events (a research seat reads what was seen). */
   emit?: SessionRequest["emit"];
-  call: (name: string, input: unknown) => Promise<string | undefined> };
+  call: (name: string, input: unknown) =>
+    Promise<string | ToolReply | undefined> };
 
 async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   id: string, rules: string, tool: SessionTool, shape: z.ZodType<T>,
@@ -177,8 +189,11 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
           return { text: "Received.", images: [] };
         }
         const own = await extra?.call(name, input);
-        if (own !== undefined) return { text: asData(name, own),
-          images: [] };
+        if (own !== undefined) {
+          return typeof own === "string"
+            ? { text: asData(name, own), images: [] }
+            : { ...own, text: asData(name, own.text) };
+        }
         try {
           const text = name === "read" ? packs.read(String(i["path"]))
             : name === "knowledge_search"
@@ -257,8 +272,10 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
     const r = await one(cfg, stats, "client-onboarding",
       `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}${
         i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
-        needsMethod(cfg.root)}\n${fiveServicesRule(cfg.root)}`,
-      replyTool(s), Turn, first);
+        needsMethod(cfg.root)}\n${fiveServicesRule(cfg.root)}${
+        i.browse ? `\n${BROWSE_RULES}` : ""}`,
+      replyTool(s), Turn, first,
+      i.browse ? browseTools(i.browse) : undefined);
     if (!r.value) throw new Error(r.error ?? "no turn");
     return r.value;
   };

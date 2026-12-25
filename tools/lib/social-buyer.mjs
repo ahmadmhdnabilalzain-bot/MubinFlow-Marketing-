@@ -97,7 +97,8 @@ export const buyerReader = (ask, { config } = {}) => async ({ w,
     + `<post>${pieceAsRead(w)}</post>`;
   let bad = [];
   for (let tries = 0; tries < 2; tries++) {
-    const r = await ask({ model: loopModels(config ?? loopConfig()).draft,
+    const r = await ask({ channel: 'stranger-buyer',
+      model: loopModels(config ?? loopConfig()).draft,
       system: '', task: tries ? `${task}\nAnswer the JSON object only, with `
         + `every field in its type (${bad.join(', ')})` : task,
       files: [], step: 'review' });

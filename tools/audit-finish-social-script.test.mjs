@@ -1,6 +1,7 @@
 // An approved script is rendered as approved, or not at all (LEDGER 4xa):
 // a repair of a refused render that changes a word is neither kept nor
 // rendered. Stand-ins only; nothing is spent.
+import { SEAT_YES } from './lib/seat-yes.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import './lib/ts-load.mjs';
 const { vettingDoors } = await import('./lib/social-order-vet.mjs');
+const { standInTalk } = await import('./lib/social-talk-standin.mjs');
 const { seniorSeam } = await import('./lib/social-order-senior.mjs');
 const { fileApproval } =
   await import('./lib/social-script-approval.mjs');
@@ -99,7 +101,7 @@ test('a senior rework is checked against the client\'s own files',
     const org = JSON.parse(fs.readFileSync(`${root}/org/org.json`, 'utf8'));
     const jobs = fs.mkdtempSync(path.join(os.tmpdir(), 'af-senior-'));
     let reads = 0;
-    const seat = async () => (reads++ ? { ok: true }
+    const seat = async () => (reads++ ? SEAT_YES
       : { ok: false, reasons: ['once more'] });
     const { senior } = seniorSeam({ jobsRoot: jobs, jobOf: () => 'INT-x',
       motion: { refusal: async (_m, files) => { given.push(files);
@@ -107,6 +109,7 @@ test('a senior rework is checked against the client\'s own files',
       agents: { seat, repair: async () => w }, names: org.agents
         .map((a) => a.id), matrix: loadApprovals(`${root}/`),
       door: (_s, _r, _c, _o, fn) => fn(), dir: () => jobs,
+      talkAsk: standInTalk,
       written: () => w,
       briefOf: async () => ({ languages: ['en'] }), langsOf: async () => ['en'],
       gated: async (_c, _o, x) => x, asWritten: async (_c, _o, _w, p) => p,

@@ -4,6 +4,7 @@
 // all through the stand-in door and files what each row would file.
 //   node tools/live-run.mjs plan [--json]
 //   node tools/live-run.mjs run [--row WEB-02] [--dry] [--out dir]
+import 'tsx';
 import { pathToFileURL } from "node:url";
 import { ownerRows, plan, planText, ROOT } from "./lib/live-run.mjs";
 import { run } from "./lib/live-run-exec.mjs";

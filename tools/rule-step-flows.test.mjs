@@ -49,6 +49,7 @@ test('the senior review of a post is in the design step, a film is not',
 test('the design of a post is in the design step', async () => {
   assert.equal(await named(async (note) => {
     const { designed } = judgingDoors({ dir: () => '/none',
+      talksOf: () => ({ save: () => {} }),
       sidecar: () => '/none/x', briefOf: async () => {
         note();
         throw new Error('stop');

@@ -23,7 +23,7 @@ export async function hostTeamSeat(env: Env): Promise<TeamSeat> {
     // a config with no switch is held
     if (c.loopConfig().reviewHold?.held !== false) return null;
     const read = await readerOf(env, { job: `INT-team-${client}`,
-      service });
+      channel: "team-queue", service });
     if (!read) return null;
     const seat: Seat = async (a) => ({ text: await read({ role: a.seat,
       system: a.system, task: a.task }) });
@@ -43,7 +43,7 @@ export function teamDecideStep(h: ProdHost,
       return seat(client, (o?.ok && o.record.service) || "website");
     };
     return decideMatters({ records: env.records, at, seat: of,
-      host: env.host, retry: askRetry,
+      host: env.host, store: h.ports.store, retry: askRetry,
       owner: async (client, about) => {
         const tell = env.ports.tellOperations;
         if (!tell) throw new Error("the owner cannot be reached: no mail");

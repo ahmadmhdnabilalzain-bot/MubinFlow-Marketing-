@@ -2,6 +2,7 @@
 // loop (LEDGER 4ty) with the craft pages of the work, rendered by the
 // typed fal path, judged by crops (4zi) and kept with its prompt. A
 // scene with nobody in it goes the place way. Finals are 2K.
+import { peopleTalks } from './people-talk.mjs';
 import { changeTask, FACELESS, momentTask, writeTask } from
   './people-brief.mjs';
 import { bibleText, requirePerson } from './people-cast.mjs';
@@ -56,7 +57,10 @@ export function peopleShot(o, { prompt, uploads = [], character, scene }) {
     u.label !== 'character-sheet')];
   const task = mainTask(prompt, prompt, o.model, person.bible);
   const take = (more) => takeOf(o, { task, uploads: refs, ...more });
+  const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
+  const key = `shot ${keyOf(o, `${person.id} ${task}`, refs)}`;
   return shootJudged({
+    heard: (read) => talk.heard({ key, ...read }),
     first: () => take({}),
     change: (t, words) => take({ task: changeTask(task, t.prompt, words) }),
     fresh: (t) => take({ task: momentTask(task, t.prompt) }),
@@ -82,26 +86,36 @@ export async function placeShot(o, { prompt, uploads = [] }) {
   const task = 'Write the full prompt of one picture for this art '
     + `direction. Answer with the prompt only.\n\n${prompt}`;
   const files = takeFiles(o.dir, keyOf(own, task, uploads));
+  const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
+  const key = `place ${task}`;
   let cost = 0;
   let t;
   for (const [turn, more] of [['place', ''], ['place-again', EMPTY_WORDS]]) {
     t = await turnTake({ turn, files, judge: async (bytes) => {
       const seen = await ageOf(o, bytes);
-      return { believed: seen.ok && seen.youngest === 'nobody',
-        underage: !seen.ok, ...seen };
+      const passed = seen.ok && seen.youngest === 'nobody';
+      // only a take that code passes is the judge's to read
+      const look = passed ? await talk.looks(bytes) : { believed: false };
+      return { underage: !seen.ok, ...seen, passed, ...look };
     }, make: () => takeOf(own, { task: `${task}${more}`, uploads,
       people: false, role: '' }) });
     cost += t.paid;
+    if (t.verdict.passed) {
+      await talk.heard({ key, verdict: t.verdict, bytes: t.bytes });
+    }
     if (t.verdict.believed) break;
   }
+  const ruled = t.verdict.believed ? undefined : await talk.spent({ key });
+  // a person where none may be is a hard refusal: the take is out, and
+  // the two takes stay on file so that no run buys them again
   if (t.verdict.underage) {
-    files.drop?.();
     throw new AgeRefused('the picture may show someone under age');
   }
   // people in it were judged for age only, never for looking made
   if (!t.verdict.believed) {
-    files.drop?.();
-    throw new Error('the scene asked with nobody in it still shows people');
+    throw new Error(ruled
+      ? `the judge did not confirm the scene; ruled: ${ruled}`
+      : 'the scene asked with nobody in it still shows people');
   }
   return { ...t, costUsd: cost };
 }

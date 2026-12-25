@@ -6,10 +6,12 @@ import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
 import { liftFor } from './review-lift.mjs';
 import { docOf, runStep, specOf } from './make-util.mjs';
 import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
+import { ownOf } from './make-text.mjs';
 import { taskOf } from './make-host.mjs';
+import { usedRows } from './site-used.mjs';
 
 export async function submitBuilt(w, artifact, document, base,
-  returned = null, after = 0) {
+  returned = null, after = 0, ctx = {}) {
   const agent = PRODUCER[artifact];
   // a returned version is answered: the store's `submit` step
   const at = { kind: returned ? 'submit' : 'start',
@@ -19,12 +21,20 @@ export async function submitBuilt(w, artifact, document, base,
     builtFrom: document.envelope.builtFrom }), step);
   const tools = w.tools.forRun({ client: w.client, agent, task, step });
   const input = { as: 'for-review', document };
-  const checked = await tools.call('artifact_check', input);
-  const faults = checked.output?.faults ?? (checked.ok ? []
-    : [checked.message]);
-  if (faults.length > 0) return { faults };
-  const sent = await tools.call('artifact_submit', input);
-  return { faults: sent.ok ? [] : [sent.message ?? 'the submit failed'] };
+  const hand = async (given) => {
+    const checked = await tools.call('artifact_check', given);
+    const faults = checked.output?.faults ?? (checked.ok ? []
+      : [checked.message]);
+    if (faults.length > 0) return { faults };
+    const sent = await tools.call('artifact_submit', given);
+    return { faults: sent.ok ? [] : [sent.message ?? 'the submit failed'] };
+  };
+  // the host names the documents still unsaid: the producer speaks
+  const first = await hand(input);
+  const got = await usedRows(ctx, w, artifact, agent, first.faults,
+    document);
+  if (got.hold) return { faults: [got.hold] };
+  return got.rows.length > 0 ? hand({ ...input, used: got.rows }) : first;
 }
 
 /** Why the reviews of this document wait, naming the entry the lead
@@ -50,7 +60,8 @@ export async function reviewRuns(w, artifact, base, deps) {
     if (e.status !== 'in-review'
       || e.reviews.some((r) => r.by === agent)) continue;
     const r = await runStep(w, specOf(w, base, { agent, kind: 'review',
-      artifact, version: e.version, builtFrom: [{ artifact,
+      artifact, version: e.version, returned: ownOf(e, agent),
+      builtFrom: [{ artifact,
         version: e.version }] }), deps);
     if (!r.ok) return `make-run-failed: ${agent}: ${r.why}`;
   }

@@ -24,16 +24,19 @@ export const REPO = path.resolve(import.meta.dirname, "../../..");
  * in USD, and the service its generations are filed under. */
 export type AskOpts = { job?: string; capEnv?: string;
   service: string };
-/** A reader judges; the door opens the pool of the service it reads
- * for, so it too names one. */
-export type ReadOpts = AskOpts;
+type Metered = Omit<AskOpts, "service">;
+/** A reader judges (a read). `channel`: the talk the reading belongs
+ * to (talk-channels.json). The door opens the pool of the service it
+ * reads for, so it too names one. */
+export type ReadOpts = AskOpts & { channel: string };
 
 type Usage = { withUsage: Function;
   jobDir: (r: string, j: string) => string | null;
   writeCap: (d: string, c: number) => void;
   readCap: (d: string) => number | null };
 type Claude = { claudeAsk: (a: { model: string; system: string;
-  task: string; actions?: string[] }) => Promise<{ text: string }> };
+  task: string; channel?: string; work?: string;
+  actions?: string[] }) => Promise<{ text: string }> };
 const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
   file)).href) as Promise<T>;
 
@@ -48,7 +51,7 @@ function seatModel(role: string): string {
 /** The metered job a door runs under: a folder of its own under the
  * jobs root with a cap in USD, refused past it; null where the jobs
  * root or the command line door is not there. */
-async function metered(env: Env, o: ReadOpts) {
+async function metered(env: Env, o: Metered) {
   const root = env.MF_JOBS_ROOT;
   if (!root || !fs.existsSync(path.join(REPO, "tools/lib/claude-ask.mjs"))) {
     return null;
@@ -73,7 +76,8 @@ Promise<Ask | null> {
   if (!m) return null;
   const { u, c, root, job } = m;
   const g = await load<{ generateWith: (j: unknown,
-    a: (c: Record<string, unknown>) => Promise<unknown>) =>
+    a: (c: Record<string, unknown>) => Promise<unknown>,
+    ports: { folder: { job: string; root: string } }) =>
     Promise<{ held: boolean; content: string }> }>(
     "tools/lib/gen-loop-ports.mjs");
   // a seat's text is a generation (LEDGER 4ty): the five-step loop; held
@@ -86,7 +90,8 @@ Promise<Ask | null> {
       u.withUsage({ job, step: `${role}-${q.step}`, role, root,
         service: o.service }, () =>
         c.claudeAsk({ ...q, model: q.model as string,
-          system: q.system as string, task: q.task as string })));
+          system: q.system as string, task: q.task as string })),
+    { folder: { job, root } });
     if (r.held) throw new Error("review held (4ts): the draft is not final");
     return r.content;
   };
@@ -101,7 +106,8 @@ Promise<Ask | null> {
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({
     job, step: role, role, root, service: o.service }, () =>
-    c.claudeAsk({ model: seatModel(role), system, task }))).text;
+    c.claudeAsk({ channel: o.channel, model: seatModel(role),
+      system, task }))).text;
 }
 
 /** A decision a specialist takes, not a text: one metered call on the
@@ -114,6 +120,7 @@ export async function decideOf(env: Env, o: AskOpts &
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({ job,
     step: role, role, root, service: o.service }, () => c.claudeAsk({
-    model: seatModel(role), system, task,
+    // the cap goes into the campaign as built (talk-work.json)
+    work: "campaign-build", model: seatModel(role), system, task,
     actions: DECISIONS[o.decision] }))).text;
 }

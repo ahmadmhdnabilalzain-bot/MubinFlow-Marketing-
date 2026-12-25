@@ -2,6 +2,7 @@
 // sold one round (two now, 4ry ruling) and request routings that still
 // waited on a quote (no quotes now). The store runs it on every read.
 // A record that is not of an old shape comes back untouched.
+import { MarketingAgentId } from "@payroll/contract";
 import { z } from "zod";
 
 const Order = z.looseObject({
@@ -62,9 +63,37 @@ function profile(r: unknown): unknown {
   return rest;
 }
 
+/** A consult as written before 25 December 2026 (midnight in the UAE):
+ * exactly its old fields, so no other record is taken for one. */
+const Consult = z.strictObject({ id: z.string(), client: z.string(),
+  asker: z.string(), to: z.string(), askerTask: z.string(),
+  consultTask: z.string(), n: z.number(), question: z.string(),
+  options: z.array(z.string()).optional(), ref: z.unknown().optional(),
+  jobRef: z.string().optional(), state: z.enum(["open", "answered"]),
+  answer: z.string().optional(), choice: z.number().optional(),
+  askedAt: z.string().refine((at) => Date.parse(at)
+    < Date.parse("2026-12-24T20:00:00.000Z")),
+  answeredAt: z.string().optional() });
+
+/** It had no turns, and is given none: nobody said a word in it that
+ * the talk rule can count. A seat it names that has left the roster is
+ * kept under `was`, and a seat that reads stands in its place. */
+function consult(r: unknown): unknown {
+  const c = Consult.safeParse(r);
+  if (!c.success) return r;
+  const gone = (id: string) => !MarketingAgentId.safeParse(id).success;
+  const { asker, to } = c.data;
+  const was = { ...(gone(asker) ? { asker } : {}),
+    ...(gone(to) ? { to } : {}) };
+  return { ...(r as object), channel: "consult", turns: [],
+    ...(was.asker ? { asker: "operations-manager" } : {}),
+    ...(was.to ? { to: "account-manager" } : {}),
+    ...(was.asker || was.to ? { was } : {}) };
+}
+
 const STEPS: Record<string, (r: unknown) => unknown> = {
   "service-order": order, "job-request-routing": routing,
-  profile,
+  profile, consult,
 };
 
 export const marketingUpgradeStored = (collection: string,

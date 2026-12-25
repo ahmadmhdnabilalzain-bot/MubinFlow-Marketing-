@@ -8,7 +8,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
-  marketingCloseStep, marketingDoneAdjustment, marketingLaunchProblems,
+  marketingCloseStep, marketingAdjustmentMade,
+  marketingAdjustmentReviewed, marketingLaunchProblems,
   marketingStartJobStep,
 } from "@payroll/marketing/marketing";
 import {
@@ -62,8 +63,11 @@ async function main() {
     hosting: (await view()).hosting });
   log("7 one adjustment asked", await jobAct(w.owner, CLIENT, w.job,
     "askChange", form({ request: "Make the phone number larger" })));
-  await marketingDoneAdjustment(env, { kind: "agent", id: "web-developer" },
-    { client: CLIENT, jobNumber: w.job, round: 1 }, "Larger phone number");
+  await marketingAdjustmentMade(env, { client: CLIENT, job: w.job,
+  round: 1 }, { kind: "agent", id: "web-developer" }, "Larger phone number");
+await marketingAdjustmentReviewed(env, { client: CLIENT, job: w.job,
+  round: 1 }, { kind: "agent", id: "quality-reviewer" },
+  "approved", "Larger phone number");
   log("8 adjustment done", (await view()).rounds);
   log("9 final approval", {
     member: await jobAct(w.member, CLIENT, w.job, "approveFinal", form({})),

@@ -38,7 +38,8 @@ async function sent(spec) {
     await withUsage({ job: 'INT-blind', step: 'concept-fresh',
       role: 'creative-director', service: 'website',
       actions: ['judge:strategy'], root: tempDir('blind-') },
-    () => claudeAsk({ model: MODEL, step: 'review', ...spec }));
+    () => claudeAsk({ model: MODEL, step: 'review',
+      channel: 'concept-judge', ...spec }));
   } finally { useSpawn(null); }
   const at = seen.args.indexOf('--system-prompt-file');
   seen.system = at >= 0 ? fs.readFileSync(seen.args[at + 1], 'utf8')

@@ -8,6 +8,8 @@ import { config } from "./lib/gen-loop-testkit.mjs";
 
 const END = { reason: "finished", turns: 1, costMicros: 1000,
   usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
+const TAKEN = (a) => ({ text:
+  '{"settled":true,"words":"I accept it."}', costUsd: 0, model: a.model });
 const block = (o) => `reply 2\n\`\`\`outcomes\n${JSON.stringify(o)}\n\`\`\``;
 
 function inner(log, says) {
@@ -21,6 +23,7 @@ function inner(log, says) {
 async function go(held, o = {}, says = []) {
   const log = { runs: [], said: [], ask: [], rec: [] };
   const ask = async (a) => { log.ask.push(a.model);
+    if (a.system.startsWith("Confirm or not")) return TAKEN(a);
     return { text: JSON.stringify(o.adj ?? { adjustments: [], checked: [
       { segment: "support/bar", reason: "read" }] }), costUsd: 0.01,
     model: a.model }; };
@@ -90,6 +93,7 @@ function asker(held, o = {}) {
   const base = async (a) => { log.asks.push(a.model);
     return { text: o.texts?.[log.asks.length - 1] ?? "answer", costUsd: 0 }; };
   const review = async (a) => { log.reviews.push(a.model);
+    if (a.system.startsWith("Confirm or not")) return TAKEN(a);
     return { text: JSON.stringify(o.adj ?? { adjustments: [], checked: [
       { segment: "support/bar", reason: "read" }] }), costUsd: 0.01 }; };
   const ask = chatAsk(base, { services: ["support"], config: config(held),
@@ -112,7 +116,8 @@ test("a talk, hold lifted: Opus reviews and an adjustment is applied",
     const { log, ask } = asker(false, { adj, texts: ["first", "second"] });
     const r = await ask({ model: "x", system: "s", task: "t" });
     assert.equal(r.text, "second");
-    assert.deepEqual(log.reviews, ["claude-opus-5-6"]);
+    // the review, then the reviewer's reading of the changed answer
+    assert.deepEqual(log.reviews, ["claude-opus-5-6", "claude-opus-5-6"]);
     assert.equal(log.rec[0].status, "final");
   });
 
@@ -122,3 +127,13 @@ test("a talk the owner-terms gate refuses twice is not returned",
     await assert.rejects(() => ask({ model: "x", system: "s",
       task: "t" }), /refused the answer again/);
   });
+
+test("a chat ask under a job that names one service runs", async () => {
+  const ask = chatAsk(async (a) => ({ text: a.system?.startsWith(
+    "Review this") ? '{"adjustments":[],"checked":[]}' : "the answer",
+  costUsd: 0, model: a.model }), { ask: async () => ({
+    text: '{"adjustments":[],"checked":[]}', costUsd: 0 }),
+  config: config(true), usage: { service: "website" } });
+  const r = await ask({ task: "a question" });
+  assert.equal(r.text, "the answer");
+});

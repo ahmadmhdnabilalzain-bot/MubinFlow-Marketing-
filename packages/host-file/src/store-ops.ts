@@ -4,11 +4,9 @@
 // client again, in order, through the in-memory Store gives back the
 // same records, versions, leases and counters, because that Store is
 // the one that decided them the first time.
-import type {
-  MarketingCapabilities, MarketingStore,
-} from "@payroll/marketing/marketing";
 import {
   marketingStoredRefusal, marketingUpgradeStored,
+  type MarketingCapabilities, type MarketingStore,
 } from "@payroll/marketing/marketing";
 
 /** The writes made through the plain operations, after the client. */

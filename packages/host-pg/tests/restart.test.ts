@@ -10,12 +10,15 @@ import {
 import {
   CLIENT, PERIOD, askAsClient, approveAsClient, scriptOf,
 } from "../../marketing/tests/marketing/services/m2a-kit";
+import { withUsed } from
+  "../../marketing/tests/marketing/services/used-kit";
 import { openPgHost, type PgHost, type SqlRunner } from "../src";
 import { fx } from "../../marketing/tests/marketing/kit";
 import { freshDb } from "./kit";
 
 const open = async (db: SqlRunner) => {
-  const r = await openPgHost(db, { scriptFor: (t) => scriptOf(t) });
+  const r = await openPgHost(db,
+    { scriptFor: (t) => withUsed(t, scriptOf(t)) });
   if (!r.ok) throw new Error(r.message);
   return r.host;
 };

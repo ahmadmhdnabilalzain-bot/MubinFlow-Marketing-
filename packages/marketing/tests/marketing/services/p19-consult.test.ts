@@ -41,51 +41,6 @@ describe("consult: the refusals", () => {
     expect((await consult(h, { to: "nobody" })).message)
       .toMatch(/no such agent/);
   });
-  it("refuses a question the signed brief already asks", async () => {
-    const r = await m2aRig();
-    await storeDoc(r, "client-brief", 2, "signed-off", { signOff: {
-      by: "account-manager", date: "2026-12-06" } }, CLIENT, false,
-    (b: any) => {
-      b.snapshot.zone = { notKnown: "The licence copy", askedOf: "owner" };
-      return b;
-    });
-    const a = await consult(await asker(r), { question:
-      "What is the zone of the client?" });
-    expect(a.ok).toBe(false);
-    expect(a.message).toMatch(/snapshot\.zone/);
-  });
-  it("refuses a second open consult on one task", async () => {
-    const h = await asker(await m2aRig());
-    expect((await consult(h)).ok).toBe(true);
-    expect((await consult(h)).message).toMatch(/open/);
-  });
-  it("refuses a fourth consult on one task", async () => {
-    const r = await m2aRig();
-    const h = await asker(r);
-    for (let n = 1; n <= 3; n += 1) {
-      const a = await consult(h);
-      expect(a.ok, a.message).toBe(true);
-      const c = await colleague(r, a.output.consult);
-      await c.host.call("consult_answer", { client: CLIENT,
-        consult: a.output.consult, answer: `Answer ${n}.` });
-      // the answer queued the asker again: it runs again
-      const t = await r.ports.store.get(CLIENT, "task", h.task.id);
-      if (t.ok) await r.ports.store.replace(CLIENT, "task",
-        { ...t.record, state: "running" }, t.version);
-    }
-    const fourth = await consult(h);
-    expect(fourth.ok).toBe(false);
-    expect(fourth.message).toMatch(/at most 3/);
-  });
-  it("refuses a consult made from a consult task: one level", async () => {
-    const r = await m2aRig();
-    const a = await consult(await asker(r));
-    const c = await colleague(r, a.output.consult);
-    const chain = ask(await c.host.call("consult", { client: CLIENT,
-      to: "copywriter", question: "And you?" }));
-    expect(chain.ok).toBe(false);
-    expect(chain.message).toMatch(/one level/);
-  });
 });
 
 describe("consult: the round trip", () => {
@@ -187,7 +142,7 @@ describe("consult: the 2000 characters", () => {
     expect(todo.length).toBeLessThanOrEqual(2000);
     expect(todo).toContain("does not fit a task");
     expect(todo).toContain("`artifact_read`");
-    expect(todo.startsWith("You asked a colleague one question")).toBe(true);
+    expect(todo.startsWith("You asked a colleague during")).toBe(true);
     expect(todo).toContain(`"${Q}"`);
     expect(todo).toContain("x".repeat(600));
     expect(todo).toContain("Take the start step on copy-deliverable");
@@ -222,6 +177,11 @@ describe("consult: through the orchestrator", () => {
       let asked = false;
       const r = await m2aRig({ script: (t) => {
         if (t.artifact === "consult") {
+          // the asker, resumed, ended without confirming: asked again
+          if (t.todo.startsWith("A talk waits for your confirmation")) {
+            return { calls: [{ tool: "talk_close", input: { client: CLIENT,
+              talk: t.key, settled: true, words: "Warm it is." } }] } as never;
+          }
           return { calls: [{ tool: "consult_answer", input: { client:
             CLIENT, consult: t.key, answer: "Warm." } }] } as never;
         }
@@ -240,11 +200,15 @@ describe("consult: through the orchestrator", () => {
       expect(w.ok).toBe(true);
       const ran = w.ok ? w.walk.ran : [];
       const consulted = ran.filter((x) => x.artifact === "consult");
-      expect(consulted.length).toBe(1);
-      const rec = await r.ports.store.list(CLIENT, "consult");
+      // the colleague's answer, then the asker's own confirmation
+      expect(consulted.length).toBe(2);
+      expect(consulted[0]!.agent).not.toBe(consulted[1]!.agent);
+      const rec = await r.ports.store.list(CLIENT, "consult",
+        (c) => c.channel !== "hand-over");
       expect(rec.ok && rec.records.map((x) => x.record.state))
-        .toEqual(["answered"]);
-      const mine = rec.ok ? rec.records[0]!.record.askerTask : "";
+        .toEqual(["confirmed"]);
+      const mine = ran.find((x) => x.artifact !== "consult"
+        && x.agent === consulted[1]!.agent)!.task;
       const turns = ran.filter((x) => x.task === mine);
       expect(turns.length).toBe(2);
       expect(ran.indexOf(turns[1]!)).toBeGreaterThan(

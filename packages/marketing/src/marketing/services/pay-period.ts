@@ -6,6 +6,7 @@
 import {
   marketingPlanInForce, maySpend, type PeriodPayment, type SpendVerdict,
 } from "@payroll/engine/marketing";
+import { marketingFreeTalkTurn } from "./talk-before-payment";
 import {
   MarketingCharge, MarketingPlanApproval, marketingOrderPlanKey,
 } from "@payroll/contract";
@@ -54,9 +55,12 @@ async function paidOrder(store: MarketingStore, client: string,
  * that is paid for (or given free) is not stopped. */
 export async function marketingStepGate(store: MarketingStore,
   gate: (client: string, period: string) => Promise<SpendVerdict>,
-  s: { client: string; period: string; artifact: string }):
+  s: { client: string; period: string; artifact: string; task?: string }):
   Promise<SpendVerdict> {
   if ((await gate(s.client, s.period)).ok) return { ok: true };
+  if (s.task && await marketingFreeTalkTurn(store, s.client, s.task)) {
+    return { ok: true };
+  }
   if (await marketingFreeBeforePayment(store, s)) return { ok: true };
   return gate(s.client, s.period);
 }

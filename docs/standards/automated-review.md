@@ -58,7 +58,7 @@ Verified: 2026-12-11
   sees only the Arabic and writes the English meaning. A fourth call
   compares that English with the brief's intent and marks drift.
 - The piece passes only when all three pass and there is no drift.
-  Any `failed` or `unsure` goes back to the writer: at most 2
+  Any `failed` or `unsure` goes back to the writer: at most 3
   rewrite rounds, then the piece is refused with the findings.
 - An answer that does not parse is a failed reading, retried once.
 - The panel is an extra read; alone it passes nothing. Arabic is

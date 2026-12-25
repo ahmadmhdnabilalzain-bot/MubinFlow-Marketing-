@@ -2,6 +2,7 @@
 // paint and layout shift) on a page holding every block, both looks. No
 // model is called.
 //   node tools/live/site-blocks-gates.mjs
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

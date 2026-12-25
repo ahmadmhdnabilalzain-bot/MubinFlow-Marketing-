@@ -1,5 +1,7 @@
 # Exam floors: questions gone, part 5
 
+A removed seat is not named: "removed seat" and the page's number.
+
 ## out-of-home/questions-gaps: 1 to 0
 
 - the out-of-home agent left: Q1
@@ -153,81 +155,80 @@
 - page left: production-vendors-and-budget.md: Q23
 - page left: creator-and-shoot-permits.md: Q25
 
-## removed-seat-64b2ca/d9-questions: 15 to 0
+## removed seat 1: 15 to 0
 
-- the removed-seat-64b2ca agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
-  Q11, Q12, Q13, Q14, Q15
+- the removed seat 1 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
+  Q12, Q13, Q14, Q15
 
-## removed-seat-64b2ca/hearing-accessibility-questions: 30 to 0
+## removed seat 2: 30 to 0
 
-- the removed-seat-64b2ca agent left: HA1, HA2, HA3, HA4, HA5, HA6, HA7, HA8,
-  HA9, HA10, HA11, HA12, HA13, HA14, HA15, HA16, HA17, HA18, HA19, HA20, HA21,
+- the removed seat 2 agent left: HA1, HA2, HA3, HA4, HA5, HA6, HA7, HA8, HA9,
+  HA10, HA11, HA12, HA13, HA14, HA15, HA16, HA17, HA18, HA19, HA20, HA21,
   HA22, HA23, HA24, HA25, HA26, HA27, HA28, HA29, HA30
 
-## removed-seat-64b2ca/qf-questions: 1 to 0
+## removed seat 3: 1 to 0
 
-- the removed-seat-64b2ca agent left: Q1
+- the removed seat 3 agent left: Q1
 
-## removed-seat-64b2ca/questions-b15: 3 to 0
+## removed seat 4: 3 to 0
 
-- the removed-seat-64b2ca agent left: Q1, Q2, Q3
+- the removed seat 4 agent left: Q1, Q2, Q3
 
-## removed-seat-64b2ca/questions-bar: 16 to 0
+## removed seat 5: 16 to 0
 
-- the removed-seat-64b2ca agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
-  Q11, Q12, Q13, Q14, Q15, Q16
+- the removed seat 5 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
+  Q12, Q13, Q14, Q15, Q16
 
-## removed-seat-64b2ca/questions-voice-timing: 8 to 0
+## removed seat 6: 8 to 0
 
-- the removed-seat-64b2ca agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8
+- the removed seat 6 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8
 
-## removed-seat-64b2ca/sound-craft-questions-2: 24 to 0
+## removed seat 7: 24 to 0
 
-- the removed-seat-64b2ca agent left: Q25, Q26, Q27, Q28, Q29, Q30, Q31, Q32,
-  Q33, Q34, Q35, Q36, Q37, Q38, Q39, Q40, Q41, Q42, Q43, Q44, Q45, Q46, Q47,
-  Q48
+- the removed seat 7 agent left: Q25, Q26, Q27, Q28, Q29, Q30, Q31, Q32, Q33,
+  Q34, Q35, Q36, Q37, Q38, Q39, Q40, Q41, Q42, Q43, Q44, Q45, Q46, Q47, Q48
 
-## removed-seat-64b2ca/sound-craft-questions: 24 to 0
+## removed seat 8: 24 to 0
 
-- the removed-seat-64b2ca agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
-  Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24
+- the removed seat 8 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
+  Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24
 
 ## taste/questions: 37 to 36
 
 - the benchmark page no longer holds the walk-and-talk case: Q35
 
-## removed-seat-545b40/g11-questions: 16 to 0
+## removed seat 1: 16 to 0
 
-- the removed-seat-545b40 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
-  Q11, Q12, Q13, Q14, Q15, Q16
+- the removed seat 1 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
+  Q12, Q13, Q14, Q15, Q16
 
-## removed-seat-545b40/l9-questions-2: 23 to 0
+## removed seat 2: 23 to 0
 
-- the removed-seat-545b40 agent left: Q26, Q27, Q28, Q29, Q30, Q31, Q32, Q33,
-  Q34, Q35, Q36, Q37, Q38, Q39, Q40, Q41, Q42, Q43, Q44, Q45, Q46, Q47, Q48
+- the removed seat 2 agent left: Q26, Q27, Q28, Q29, Q30, Q31, Q32, Q33, Q34,
+  Q35, Q36, Q37, Q38, Q39, Q40, Q41, Q42, Q43, Q44, Q45, Q46, Q47, Q48
 
-## removed-seat-545b40/l9-questions: 25 to 0
+## removed seat 3: 25 to 0
 
-- the removed-seat-545b40 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
-  Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24, Q25
+- the removed seat 3 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
+  Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24, Q25
 
-## removed-seat-545b40/qf-questions: 2 to 0
+## removed seat 4: 2 to 0
 
-- the removed-seat-545b40 agent left: Q1, Q2
+- the removed seat 4 agent left: Q1, Q2
 
-## removed-seat-545b40/questions-a14: 5 to 0
+## removed seat 5: 5 to 0
 
-- the removed-seat-545b40 agent left: Q1, Q2, Q3, Q4, Q5
+- the removed seat 5 agent left: Q1, Q2, Q3, Q4, Q5
 
-## removed-seat-545b40/questions-bar: 15 to 0
+## removed seat 6: 15 to 0
 
-- the removed-seat-545b40 agent left: QB1, QB2, QB3, QB4, QB5, QB6, QB7, QB8,
-  QB9, QB10, QB11, QB12, QB13, QB-X1, QB-X2
+- the removed seat 6 agent left: QB1, QB2, QB3, QB4, QB5, QB6, QB7, QB8, QB9,
+  QB10, QB11, QB12, QB13, QB-X1, QB-X2
 
-## removed-seat-545b40/questions: 21 to 0
+## removed seat 7: 21 to 0
 
-- the removed-seat-545b40 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
-  Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21
+- the removed seat 7 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
+  Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21
 
 ## uae-media-buying/d23-questions: 33 to 0
 

@@ -1,19 +1,22 @@
 // The playable trial: the first movement alone, in a real browser, filmed
 // frame by frame, and judged by the creative director against the plan
-// and what was opened. At most two looks: a third failure goes to our
-// own team, never to the client.
+// and what was opened. A build that fails is looked at again when it is
+// remade; a third failure is ruled by the manager above both.
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels, reviewHeld } from './gen-loop-config.mjs';
 import { jsonOf, parseReview } from './gen-loop-record.mjs';
+import { judgeTalk, latestTalk, meteredSay, ruledStop, talksAt, upSeats }
+  from './judge-talk.mjs';
 import { PASS } from './interaction-plan.mjs';
 import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
 import { serve } from './site-qa-serve.mjs';
+import { raiseNow } from './talk-seats.mjs';
+import { talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
-export const LOOKS = 2;
 /** Milliseconds after the press at which a frame is taken. */
 export const AFTER = [100, 400, 900, 1800];
 
@@ -65,16 +68,20 @@ export async function film(file, plan, dir, launch = launchQa) {
 /** The faults of one look; [] when the director passes it. */
 export async function look(ctx, deps, plan, file, n) {
   const cfg = deps.loop ?? loopConfig();
-  if (reviewHeld(cfg)) return ['interaction: the trial is a review and it '
-    + 'is held (4ts)'];
+  const unread = (why) => Object.assign([why], { unread: why });
+  if (reviewHeld(cfg)) return unread('interaction: the trial is a review and '
+    + 'it is held (4ts)');
   const dir = path.join(path.dirname(path.resolve(file)), '..',
     'interaction-trial', `look-${n}`);
   const frames = await (deps.film ?? film)(file, plan, dir);
-  if (!frames.length) return ['interaction: the plan has no press to film'];
+  if (!frames.length) {
+    return unread('interaction: the plan has no press to film');
+  }
   const said = await withUsage({ job: ctx.jobNumber,
     step: 'website-interaction-trial', role: 'creative-director',
     service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
-  () => (deps.ask ?? claudeAsk)({ model: loopModels(cfg).review,
+  () => (deps.ask ?? claudeAsk)({ channel: 'interaction-trial',
+    model: loopModels(cfg).review,
     step: 'review', actions: ['judge:opening-interaction'],
     system: 'You are the creative director of a UAE agency.',
     files: frames.map((f) => pictureFile(f)),
@@ -83,17 +90,86 @@ export async function look(ctx, deps, plan, file, n) {
         plan: plan.plan })}\n[END DATA]` }));
   const score = Number(jsonOf(said.text, 'the trial').score);
   const { adjustments } = parseReview(said.text, []);
-  return score >= PASS ? [] : [`interaction: the trial scored ${score}: ${
-    adjustments.map((a) => `${a.what} (${a.where})`).join('; ')}`];
+  const faults = score >= PASS ? [] : [`interaction: the trial scored ${
+    score}: ${adjustments.map((a) => `${a.what} (${a.where})`).join('; ')}`];
+  // the talk holds the director's own reply, never a line of ours
+  return Object.defineProperty(faults, 'reply', { value: said.text.trim() });
 }
 
-/** A check that looks at most LOOKS times, then hands it to our team. */
+const TEAM = 'interaction: the ruling stops the trial: it goes to our '
+  + 'own team, never to the client';
+
+/** The director's and the sides' calls of a ruling. */
+const talkSeats = (ctx, deps) => upSeats(meteredSay({ job: ctx.jobNumber,
+  step: 'website-interaction-trial', root: deps.jobsRoot,
+  door: deps.ask ?? claudeAsk }));
+
+const HANDED = 'The built page was handed over to be read against the '
+  + 'plan.';
+
+/** The director's talk with the web developer over the built opening:
+ * each build is looked at, and the talk is kept beside the page. The
+ * returned check carries `talks()`, `said(fault)` (it was the director's
+ * judgement) and `close(why)`, for a build that makes no further page. */
 export function trialOf(ctx, deps, plan) {
-  let n = 0;
-  return async (file) => {
-    if (n >= LOOKS) return ['interaction: the trial failed twice: it goes '
-      + 'to our own team, never to the client'];
-    n += 1;
-    return look(ctx, deps, plan, file, n);
+  const base = `${ctx.jobNumber}/interaction-trial`;
+  let kept = null;
+  let judged = [];
+  const check = async (file) => {
+    const dir = path.join(path.dirname(path.resolve(file)), '..',
+      'interaction-trial');
+    kept = talksAt(path.join(dir, 'talks.json'));
+    judged = [];
+    const { talks, save } = kept;
+    if (ruledStop(latestTalk(talks, base))) return [TEAM];
+    let faults = [];
+    const look1 = async () => {
+      const n = fs.existsSync(dir)
+        ? fs.readdirSync(dir).filter((f) => f.startsWith('look-')).length : 0;
+      const got = await look(ctx, deps, plan, file, n + 1);
+      if (got.unread) throw new Error(got.unread);
+      faults = got;
+      return { settled: !got.length, words: got.reply };
+    };
+    let talk;
+    try {
+      talk = await judgeTalk(talks, { base, channel: 'interaction-trial',
+        opener: 'creative-director', answerer: 'web-developer',
+        // the built page is a fact of the code, nobody's speech
+        about: HANDED, event: 'opener', handed: HANDED, look: look1,
+        up: talkSeats(ctx, deps), save });
+    } catch (e) {
+      // only what cannot be read is a page fault; a failed run is not
+      if (!e.message.startsWith('interaction:')) throw e;
+      return [e.message];
+    }
+    if (ruledStop(talk)) return [TEAM];
+    judged = talk.state === 'confirmed' ? []
+      : [...faults, ...talkProblems([talk])];
+    return judged;
   };
+  return Object.assign(check, {
+    talks: () => kept?.talks ?? [],
+    said: (fault) => judged.includes(fault),
+    /** No further page: an open talk goes to the manager. The ruling says
+     * whether the page as it stands goes on (true) or stops. */
+    async close(why) {
+      const open = latestTalk(kept?.talks, base);
+      if (!open || open.state === 'confirmed') return false;
+      const talk = await raiseNow(kept.talks, open.id, { up: talkSeats(ctx,
+        deps), save: kept.save, fact: `No further page will be generated: ${
+        why}` });
+      return talk.stands === true;
+    },
+  });
+}
+
+/** The pages are spent: an open trial talk goes to the manager. Its ruling
+ * can pass what the director faulted, never a fault of the code. */
+export async function closedTrial(trial, bad, pages) {
+  if (!bad.length || !trial?.close) return bad;
+  const only = bad.every((f) => trial.said(f));
+  const proceed = await trial.close(`${pages} pages were generated; the last `
+    + `faults: ${bad.join('; ')}`);
+  return proceed && only ? [] : bad;
 }

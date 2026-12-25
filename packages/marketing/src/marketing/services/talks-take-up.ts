@@ -1,0 +1,141 @@
+// A talk whose turn sits in a task that has ended is given a new task:
+// an ended, cancelled or finished task never ends or strands a talk.
+import { type MarketingTask } from "@payroll/contract";
+import {
+  marketingTalkOpen, marketingTalkWaits,
+  type MarketingTalk,
+} from "@payroll/engine/marketing";
+import {
+  marketingOk, marketingRefuse, type MarketingStore,
+  type MarketingStoreOps,
+} from "../ports";
+import { marketingHandOverLeft } from "./talks-a";
+import { marketingGulfDay, marketingPeriodAt } from "./period-at";
+import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
+import {
+  marketingTalkAnewId, marketingTalkOldOwed, marketingTalkOldStuck,
+} from "./talks-before";
+import { marketingTalkStuck } from "./talks-alarm";
+
+type Tx = Parameters<typeof marketingTalkFollow>[0];
+
+/** The task where `who` makes its move of the talk. */
+const taskOf = (t: MarketingTalk, who: string) =>
+  who === t.asker ? t.askerTask : t.consultTask;
+
+/** Follows one talk again; true when a move has a new task. */
+async function again(ops: MarketingStoreOps, client: string, id: string,
+  at: MarketingTalkAfter) {
+  const got = await ops.get(client, "consult", id);
+  if (!got.ok) return marketingRefuse("store-failed", got.message);
+  const bad = await marketingTalkFollow(ops as Tx, got.record,
+    got.version, at);
+  if (bad !== null) return bad;
+  const now = await ops.get(client, "consult", id);
+  return now.ok && (now.record.askerTask !== got.record.askerTask
+    || now.record.consultTask !== got.record.consultTask);
+}
+
+/** A task was cancelled: a document it was to use still gets its
+ * receiver's confirmation, on a short task. The talks asked in the task
+ * itself are handed back by `marketingTalkCancelled`. */
+export async function marketingTalksLeftBy(tx: MarketingStoreOps,
+  task: MarketingTask, at: MarketingTalkAfter) {
+  const handed = await marketingHandOverLeft(tx, task);
+  if (handed === null) {
+    return marketingRefuse("store-failed", "no hand-over talks");
+  }
+  for (const id of handed) {
+    const r = await again(tx, task.client, id, at);
+    if (typeof r !== "boolean") return r;
+  }
+  return null;
+}
+
+/** The job and period of an old question: its asker's task's; where that
+ * is lost, the colleague's period, else the client's today. */
+async function whereAsked(tx: Tx, old: MarketingTalk, now: string) {
+  const asked = await tx.get(old.client, "task", old.askerTask);
+  if (asked.ok) return asked.record;
+  const other = await tx.get(old.client, "task", old.consultTask);
+  const period = other.ok ? other.record.period
+    : await marketingPeriodAt(tx, old.client, marketingGulfDay(now))
+      ?? undefined;
+  return { jobNumber: undefined, period };
+}
+
+/** A question from before the talk rule, never confirmed, asked anew
+ * once. Unanswered: the asker's own words open it and the colleague
+ * answers. Answered: the question and answer of then are an event on
+ * it, and the asker confirms or asks again. */
+async function anew(tx: Tx, old: MarketingTalk, now: string) {
+  const id = marketingTalkAnewId(old.client, old.id);
+  if ((await tx.get(old.client, "consult", id)).ok) return false;
+  // a lost asker's task frees nothing: the same seat asks all the same
+  const { jobNumber, period } = await whereAsked(tx, old, now);
+  if (period === undefined) return false;
+  const then = old.state === "answered"
+    ? `Asked before the talk rule and never confirmed. The question: `
+      + `"${old.question}" The answer ${old.to} gave then: `
+      + `"${old.answer}"` : undefined;
+  const same = { id, client: old.client, to: old.to, n: old.n, jobNumber,
+    askerTask: old.askerTask, consultTask: old.consultTask };
+  // what was said then is filed as an event, never as the asker's words
+  const t = then
+    ? marketingTalkOpen({ ...same, channel: "consult", opener: old.asker,
+      question: then, event: "opener" }, now)
+    : marketingTalkOpen({ ...same, channel: "consult", opener: old.asker,
+      question: old.question }, now);
+  const { options, ref, jobRef } = old;
+  const made = await tx.create(old.client, "consult", { ...t,
+    question: old.question, matter: old.id,
+    ...(options ? { options } : {}),
+    ...(ref ? { ref } : {}), ...(jobRef ? { jobRef } : {}) });
+  const got = await tx.get(old.client, "consult", id);
+  if (!made.ok || !got.ok) return false;
+  return await marketingTalkFollow(tx, got.record, got.version,
+    { now, period }) === null;
+}
+
+/** Every such question of a client; how many were asked anew. */
+async function askAnew(store: MarketingStore, client: string,
+  now: string): Promise<number> {
+  const l = await store.list(client, "consult");
+  const all = l.ok ? l.records.map((r) => r.record) : [];
+  for (const { talk, says } of await marketingTalkOldStuck(store, all)) {
+    const at = await whereAsked(store as Tx, talk, now);
+    await marketingTalkStuck(store, client, talk.id, says,
+      { now, period: at.period,
+        jobNumber: talk.jobNumber ?? at.jobNumber });
+  }
+  let done = 0;
+  // a seat that left the roster can ask nothing: the talk stays held
+  for (const record of await marketingTalkOldOwed(store, all)) {
+    if (record.was) continue;
+    const r = await store.transaction(client, async (tx) =>
+      marketingOk({ done: await anew(tx as Tx, record, now) }));
+    if (r.ok && r.done) done += 1;
+  }
+  return done;
+}
+
+/** Each talk that waits in a task now done or cancelled (an answer that
+ * came as the run ended, a report still owed): asked again on a talk
+ * task, which the orchestrator then runs. How many were. */
+export async function marketingTalksTakeUp(ops: MarketingStore,
+  client: string, now: string): Promise<number> {
+  const l = await ops.list(client, "consult", (c) => c.state !== "confirmed");
+  if (!l.ok) return 0;
+  let taken = await askAnew(ops, client, now);
+  for (const { record: c } of l.records) {
+    for (const who of marketingTalkWaits(c)) {
+      const t = await ops.get(client, "task", taskOf(c, who));
+      if (!t.ok || t.record.agent !== who || t.record.artifact === "consult"
+        || !["done", "cancelled"].includes(t.record.state)) continue;
+      const r = await again(ops, client, c.id,
+        { now, period: t.record.period! });
+      if (r === true) taken += 1;
+    }
+  }
+  return taken;
+}

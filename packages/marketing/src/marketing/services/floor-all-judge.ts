@@ -17,12 +17,16 @@ import {
 } from "@payroll/contract";
 import type { MarketingFloorFile } from "./floor-judge";
 import { marketingEnsureReferences } from "./references";
+import {
+  MARKETING_JUDGE_WORDS, marketingFloorTalk, marketingFloorTalkId,
+  marketingJudgeWords, type MarketingJudgeTalkDeps,
+} from "./talks-n-judge";
 import { marketingStandardsFor } from "./standards";
 import {
   marketingLiveJudge, type MarketingLiveInput, type MarketingLiveResult,
 } from "./floor-live-judge";
 
-export type MarketingVisualJudgeDeps = {
+export type MarketingVisualJudgeDeps = MarketingJudgeTalkDeps & {
   /** The judge seat: one call, metered by the caller. */
   judge: (i: { task: string; files: MarketingFloorFile[] }) =>
     Promise<{ text: string; costUsd: number; model: string }>;
@@ -30,6 +34,8 @@ export type MarketingVisualJudgeDeps = {
   now: () => string;
 };
 export type MarketingVisualJudgeInput = {
+  /** The maker's own words on the piece it hands in. */
+  words?: string;
   kind: MarketingFloorPieceKind; subject: string; version: string;
   /** Ours: its pictures. */
   ours: MarketingFloorFile[];
@@ -46,6 +52,8 @@ export type MarketingVisualJudgeInput = {
   cd?: MarketingCdVerdict;
   /** The order holds Arabic; without it that aspect is not scored. */
   arabic?: boolean;
+  /** The agent who made ours; a page's is the web developer. */
+  maker?: string;
 };
 
 const LABELS = ["A", "B", "C", "D"] as const;
@@ -122,16 +130,24 @@ type Call = { text: string; costUsd: number };
 async function ask(d: MarketingVisualJudgeDeps, task: string,
   files: MarketingFloorFile[], letters: string[],
   extras: readonly string[]):
-  Promise<{ j: Record<string, Row>; cost: number; model: string }> {
-  const r = await d.judge({ task, files });
-  try { return { j: marketingVisualParse(r.text, letters, extras),
-    cost: r.costUsd, model: r.model }; } catch (e) {
+  Promise<{ j: Record<string, Row>; cost: number; model: string;
+    words: string }> {
+  const read = (t: string) => {
+    const j = marketingVisualParse(t, letters, extras);
+    const words = marketingJudgeWords(t);
+    if (words === null) throw new Error("floor judge: no words");
+    return { j, words };
+  };
+  const full = `${task}\n${MARKETING_JUDGE_WORDS}`;
+  const r = await d.judge({ task: full, files });
+  try { return { ...read(r.text), cost: r.costUsd, model: r.model }; }
+  catch (e) {
     const again: Call & { model: string } = await d.judge({ files,
-      task: `${task}\n\nYour last answer broke the shape asked for: `
+      task: `${full}\n\nYour last answer broke the shape asked for: `
         + `${String((e as Error).message).slice(0, 500)}\nYOUR ANSWER:\n`
         + `${r.text.slice(0, 20_000)}\nAnswer again with the whole `
         + "corrected JSON object, nothing else." });
-    return { j: marketingVisualParse(again.text, letters, extras),
+    return { ...read(again.text),
       cost: r.costUsd + again.costUsd, model: again.model };
   }
 }
@@ -161,7 +177,8 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
   const refs = new Map<string, { scores: MarketingFloorScores;
     originality: number | null; extra: Row }>();
   let ours: Row = {}; let oursOr: number | null = null;
-  let cost = 0; let model = "";
+  let cost = 0; let model = ""; let words: string | undefined;
+  const id = marketingFloorTalkId("visual", i.kind, i.subject);
   for (let at = 0; at < ids.length; at += BATCH) {
     const group = ids.slice(at, at + BATCH);
     const order = d.shuffle([{ who: "ours", files: i.ours },
@@ -175,7 +192,7 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
         `${LABELS[k]}-`)).map((f) => f.name).join(", ")}`),
     marketingStandardsFor(i.kind, undefined, true), i.arabic === true);
     const r = await ask(d, task, files, letters, extras);
-    cost += r.cost; model = r.model;
+    cost += r.cost; model = r.model; words = r.words;
     order.forEach((e, k) => {
       const row = r.j[LABELS[k] as string]!;
       if (e.who === "ours") {
@@ -188,16 +205,18 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
   }
   const live = await marketingLiveJudge(d, i.kind, ids, i.evidence,
     i.live ?? {});
-  return finish(d, i, { ids, refs, ours, oursOr, extras,
+  return finish(d, i, { ids, refs, ours, oursOr, extras, words,
     cost: cost + live.costUsd + (i.cd?.costUsd ?? 0),
     model: model || live.model, live, notSeen: st.notSeen });
 }
 
-function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
+async function finish(d: MarketingVisualJudgeDeps,
+  i: MarketingVisualJudgeInput,
   r: { ids: string[]; refs: Map<string, { scores: MarketingFloorScores;
     originality: number | null; extra: Row }>; ours: Row;
   oursOr: number | null; extras: string[]; cost: number; model: string;
-  notSeen: string[]; live: MarketingLiveResult }) {
+  notSeen: string[]; live: MarketingLiveResult;
+  words: string | undefined }) {
   const found = r.ids.map((id) => ({ id, ...r.refs.get(id)! }));
   const references = found.map(({ extra: _e, ...x }) => ({ ...x,
     scores: { ...x.scores, ...liveOf(r.live.refs[x.id]) } }));
@@ -214,6 +233,15 @@ function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
     && r.notSeen.length === 0 && references.length > 0
     && r.live.gaps.length === 0
     && marketingCdGateProblems({ kind: i.kind, at, cd: i.cd }).length === 0;
+  const falls = [...c.falls.map((f) =>
+    `${f.criterion} ${f.ours} under ${f.floor}`),
+  ...aspectFalls.map((f) => `${f.aspect} falls short`)];
+  const talk = await marketingFloorTalk(d, {
+    id: marketingFloorTalkId("visual", i.kind, i.subject),
+    version: i.version, words: r.words, made: i.words,
+    maker: i.maker ?? (i.kind === "page" ? "web-developer"
+      : "graphic-designer"), at,
+    open: pass ? null : falls.length ? falls.join("; ") : undefined });
   return MarketingVisualVerdict.parse({ kind: i.kind, subject: i.subject,
     version: i.version, judge: r.model, costUsd: r.cost, references,
     notSeen: r.notSeen, ours: mine, oursOriginality: r.oursOr, ...c,
@@ -222,5 +250,5 @@ function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
     liveGaps: r.live.gaps, liveExcused: r.live.excused,
     ...(i.cd ? { cd: i.cd } : {}),
     notes: r.live.notes.slice(0, 12).map((n) => n.slice(0, 300)),
-    outcome: pass ? "pass" : "fail", at });
+    outcome: pass ? "pass" : "fail", at, ...(talk ? { talk } : {}) });
 }

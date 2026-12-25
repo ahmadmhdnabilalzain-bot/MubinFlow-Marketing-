@@ -4,6 +4,7 @@
 // concepts. It records each step and refuses one out of sequence.
 // Every command and its flags: tools/lib/visual-flow-args.mjs. The
 // commands themselves: tools/lib/visual-flow-commands.mjs.
+import 'tsx';
 import { withUsage } from './lib/usage.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

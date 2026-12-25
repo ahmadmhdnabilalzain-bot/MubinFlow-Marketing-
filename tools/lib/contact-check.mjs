@@ -1,24 +1,25 @@
 // The Conversion Specialist's one job in bar-compare: every page of the
 // built site, in every language, leads a visitor to contact or buy.
 // Code finds pages with nothing to click, the specialist decides the rest
-// by meaning, the creative director signs. It runs on our own site too,
-// once for each build.
+// by meaning, the creative director signs; what they differ on is a talk
+// (contact-talk.mjs). It runs on our own site too, once for each build.
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { seatModelOf } from './approval-seats.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
+import { closeFindings, letGo, openFindings, ruledOn, SIGNER, signTalk,
+  SPECIALIST } from './contact-talk.mjs';
 import { builtPages, deadEnds } from './contact-ways.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
+import { talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 register();
 const c = await import('../../packages/contract/src/index.ts');
 
 const list = (v) => (Array.isArray(v) ? v : []);
-const SPECIALIST = 'cro-specialist';
-const SIGNER = 'creative-director';
 
 /** True while the newest build has no passing contact check. */
 export function contactDue(order) {
@@ -45,28 +46,13 @@ function askTask(pages, again) {
     + 'you must answer: a fault, or a "leads" entry naming the thing in '
     + '"other" that leads to contact or buying. Owner web-developer '
     + 'for structure, links, buttons and forms; copywriter for the words of '
-    + 'the call. Answer JSON only: {"summary":"...","findings":[{"page":'
+    + 'the call. "kind" is "fact" for a way that is missing or dead, or a '
+    + 'button that does not lead to the business\'s own action; "judgement" '
+    + 'for all else. Answer JSON only: {"summary":"...","findings":[{"page":'
     + '"...","problem":"...","evidence":"...","recommendation":"...",'
-    + '"owner":"web-developer|copywriter"}],'
+    + '"owner":"web-developer|copywriter","kind":"fact|judgement"}],'
     + `"leads":[{"page":"...","way":"..."}]}${again ? `\n\n${again}` : ''}`
     + `\n\n${JSON.stringify(pages)}`;
-}
-
-/** Code's dead ends and the specialist's findings, as the audit's body. */
-function bodyOf(said, pages, order, stamp) {
-  const dead = deadEnds(pages);
-  const known = new Set(pages.map((p) => p.page));
-  const own = list(said.findings).filter((f) => known.has(f.page)
-    && !dead.some((d) => d.page === f.page));
-  const findings = [...dead, ...own].map((f, i) => ({ id: `F${i + 1}`,
-    page: f.page, problem: f.problem, evidence: f.evidence,
-    recommendation: f.recommendation, owner: f.owner }));
-  return c.MarketingCroAuditBody.parse({
-    scope: { business: String(order.client ?? 'the client').slice(0, 300),
-      build: String(stamp), pages: pages.map((p) => p.page) },
-    verdict: { result: findings.length ? 'fail' : 'pass',
-      summary: said.summary },
-    findings });
 }
 
 /** The pages with no likely way that the specialist left unanswered. */
@@ -79,64 +65,132 @@ function unanswered(said, pages) {
     && !answered.has(p.page)).map((p) => p.page);
 }
 
-/** The audit the director signs, asked for once again if refused or if
- * the specialist gave no summary: code writes none for it. */
-async function signed(ctx, pages, stamp) {
-  const order = readOrder(ctx.file);
-  let again;
-  let why;
+/** The specialist's findings on the pages read, but none on a page code
+ * found dead: that is code's fact, not said again in their name. */
+function namedIn(said, pages, dead) {
+  const known = new Set(pages.map((p) => p.page));
+  return list(said.findings).filter((f) => known.has(f.page)
+    && !dead.some((d) => d.page === f.page));
+}
+
+/** The ids of the findings a ruling may lift: what the specialist did not
+ * call a judgement is a fact. */
+const judgements = (named) => new Set(named.flatMap((f, i) => (f.kind
+  === 'judgement' ? [`F${i + 1}`] : [])));
+
+/** The specialist's own findings, as the audit's body. */
+function bodyOf(said, pages, order, stamp, dead) {
+  const findings = namedIn(said, pages, dead)
+    .map((f, i) => ({ id: `F${i + 1}`, page: f.page, problem: f.problem,
+      evidence: f.evidence, recommendation: f.recommendation,
+      owner: f.owner }));
+  return c.MarketingCroAuditBody.parse({
+    scope: { business: String(order.client ?? 'the client').slice(0, 300),
+      build: String(stamp), pages: pages.map((p) => p.page) },
+    verdict: { result: findings.length ? 'fail' : 'pass',
+      summary: said.summary },
+    findings });
+}
+
+/** The specialist's audit as { audit }; asked once more if it gave no
+ * summary or left a page unanswered, for code writes neither for it. */
+async function readBy(ctx, pages, stamp, dead, note) {
+  let again = note;
+  let refused;
   for (let n = 0; n < 2; n += 1) {
     const read = await metered(ctx, SPECIALIST)({ step: 'contact-check',
       task: askTask(pages, again), files: [] });
     const said = jsonIn(read.text);
-    if (!String(said.summary ?? '').trim()) {
-      why = 'the Conversion Specialist gave no summary';
-      again = 'Your last answer had no summary. Answer with one.';
-      continue;
-    }
     const open = unanswered(said, pages);
-    if (open.length) {
-      why = `the Conversion Specialist did not answer for: ${open.join(', ')}`;
+    if (!String(said.summary ?? '').trim()) {
+      refused = 'the Conversion Specialist gave no summary';
+      again = 'Your last answer had no summary. Answer with one.';
+    } else if (open.length) {
+      refused = `the Conversion Specialist did not answer for: ${
+        open.join(', ')}`;
       again = `Your last answer left out ${open.join(', ')}. Answer each.`;
-      continue;
+    } else {
+      return { audit: bodyOf(said, pages, readOrder(ctx.file), stamp, dead),
+        judged: judgements(namedIn(said, pages, dead)) };
     }
-    const audit = bodyOf(said, pages, order, stamp);
-    const answer = jsonIn((await metered(ctx, SIGNER)({ step: 'contact-sign',
+  }
+  return { refused };
+}
+
+/** The director's answer: { yes } or { why }. A refusal without words is
+ * asked again, then it is no answer at all. */
+async function asked(ctx, audit, pages, dead) {
+  for (let n = 0; n < 2; n += 1) {
+    const answer = jsonIn((await metered(ctx, SIGNER)({
+      step: 'contact-sign', files: [],
       task: 'Sign this audit of whether every page leads to contact or buy, '
         + 'or say why not. Answer JSON only: {"sign":true|false,"why":"..."}'
-        + `\n\n${JSON.stringify({ audit, pages })}`, files: [] })).text);
-    if (answer.sign === true) return { audit };
-    const no = String(answer.why ?? 'no reason given');
-    why = `the creative director did not sign the contact check: ${no}`;
-    again = `The director did not sign your last audit: ${no}`;
+        + ` with a reason when you do not sign.\n\n${JSON.stringify(
+          { audit, codeFoundDeadEnds: dead, pages })}` })).text);
+    if (answer.sign === true) return { yes: true };
+    if (String(answer.why ?? '').trim()) return { why: String(answer.why) };
   }
-  return { refused: why };
+  return {};
+}
+
+/** The audit the director signs, or the Managing Director rules on. */
+async function signed(ctx, pages, stamp, dead) {
+  const say = (role, step, task) => metered(ctx, role)({ step, task,
+    files: [] }).then((r) => r.text);
+  const read = await readBy(ctx, pages, stamp, dead);
+  if (read.refused) return read;
+  let { audit, judged } = read;
+  const first = await asked(ctx, audit, pages, dead);
+  if (first.yes) return { audit, judged, by: SIGNER };
+  const none = { refused: 'the creative director refused to sign without '
+    + 'a reason' };
+  if (!first.why) return none;
+  const talk = await signTalk({ file: ctx.file, say }, stamp, {
+    why: first.why,
+    sign: async () => {
+      const got = await asked(ctx, audit, pages, dead);
+      if (got.yes) return '';
+      if (!got.why) throw new Error(none.refused);
+      return got.why;
+    },
+    again: async (why) => {
+      const next = await readBy(ctx, pages, stamp, dead,
+        `The director did not sign your last audit: ${why}`);
+      if (next.audit) ({ audit, judged } = next);
+    } });
+  if (talk.state !== 'confirmed') {
+    return { refused: `the talk on the signature is not confirmed (${
+      talk.id})` };
+  }
+  if (talk.stands === false) {
+    return { refused: `the signature was stopped (${ruledOn(talk)})` };
+  }
+  return { audit, judged, by: talk.ruler ?? SIGNER };
 }
 
 export const lineOf = (f) => `${f.page}: ${f.problem}. ${f.recommendation}`;
-
-/** One talk for each who must answer, in the talk channel's shape
- * (channel `contact-check`): the lead joins these to the shared talks. */
-export function contactTalks(entry) {
-  return ['web-developer', 'copywriter'].flatMap((who) => {
-    const mine = list(entry.audit.findings).filter((f) => f.owner === who);
-    if (mine.length === 0) return [];
-    const words = mine.map(lineOf).join(' | ');
-    return [{ channel: 'contact-check', opener: SPECIALIST, answerer: who,
-      about: `[build ${entry.record}] ${words}`, settled: false, words }];
-  });
-}
 
 async function checked(ctx, stamp) {
   const order = readOrder(ctx.file);
   const dir = path.resolve(path.dirname(ctx.file),
     buildOf(order, ctx.file).dir);
-  const made = await signed(ctx, builtPages(dir), stamp);
+  const pages = builtPages(dir);
+  const dead = deadEnds(pages).map((f) => ({ ...f, by: 'code' }));
+  const say = (role, step, task) => metered(ctx, role)({ step, task,
+    files: [] }).then((r) => r.text);
+  await closeFindings({ file: ctx.file, say }, stamp, pages);
+  const made = await signed(ctx, pages, stamp, dead);
   if (made.refused) return { refused: made.refused };
-  const entry = { record: stamp, outcome: made.audit.verdict.result,
-    at: uae(Date.now()), signedBy: SIGNER, audit: made.audit };
+  const talks = list(readOrder(ctx.file).contactTalks);
+  const open = made.audit.findings.filter((f) => !(made.judged.has(f.id)
+    && letGo(talks, f)));
+  const failed = dead.length || open.length;
+  const entry = { record: stamp, outcome: failed ? 'fail' : 'pass',
+    at: uae(Date.now()), signedBy: made.by, facts: dead, audit: made.audit,
+    open };
   writeOrder(ctx.file, { ...readOrder(ctx.file), contactChecks: [
     ...list(readOrder(ctx.file).contactChecks), entry] });
+  await openFindings({ file: ctx.file }, stamp, open);
   return { entry };
 }
 
@@ -154,6 +208,11 @@ export async function contactStep(ctx) {
     }
     entry = made.entry;
   }
-  if (entry.outcome === 'pass') return { ok: true };
-  return { ok: false, findings: entry.audit.findings };
+  if (entry.outcome === 'pass') {
+    const held = talkProblems(list(readOrder(ctx.file).contactTalks));
+    return held.length ? { ok: false, code: 'failed', told: true,
+      message: held.join('; ') } : { ok: true };
+  }
+  return { ok: false, findings: [...entry.facts,
+    ...entry.open ?? entry.audit.findings] };
 }

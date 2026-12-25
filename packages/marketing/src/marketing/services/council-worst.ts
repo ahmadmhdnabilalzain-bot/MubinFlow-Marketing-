@@ -7,6 +7,7 @@
 // free of the budget, so each phase of a seat is also held at one more.
 import {
   MARKETING_COUNCIL_FAILURES_MAX, MARKETING_COUNCIL_REFILLS_MAX,
+  MARKETING_TALK_ROUNDS,
   type MarketingCouncilInput, type MarketingCouncilPhase,
 } from "@payroll/contract";
 import { judgeOf } from "./council-distinct";
@@ -25,7 +26,8 @@ const JUDGE_ROUNDS = 3;
  * packet: 1 358 and 969 tokens measured, times 4, times 1.5. */
 export const PROMPT_EXTRA = { brainstorm: 0, draft: 16_000,
   review: 30_000 } as const;
-export const PROMPT_ALONE = { distinct: 8_200, bench: 8_200 } as const;
+export const PROMPT_ALONE = { distinct: 8_200, bench: 8_200,
+  confirm: 8_200 } as const;
 
 export type MarketingCouncilWorst = { usd: number;
   /** What each seat can be asked, at its ceilings (and a repair of each
@@ -38,13 +40,22 @@ export type MarketingCouncilWorst = { usd: number;
   /** Seats that say nothing of their worst case. */
   unknown: string[] };
 
+/** The most confirmation asks of the ruling: a seat's three turns and
+ * its confirmation of the ruling; for the chair, against each other
+ * seat, two answers, the ruling and its own confirmation. */
+const SEAT_CONFIRMS = MARKETING_TALK_ROUNDS + 1;
+const CHAIR_CONFIRMS = MARKETING_TALK_ROUNDS + 1;
+
 /** How many asks of each phase a seat can be made: one each of
  * brainstorm, draft, review and bench; a refill draft and a refill
- * review in each refill round; the judge's rounds on the judge seat. */
-export function plannedAsks(judge: boolean): Record<string, number> {
+ * review in each refill round; the judge's rounds on the judge seat,
+ * who also chairs the confirmations. */
+export function plannedAsks(judge: boolean, seats = 3):
+  Record<string, number> {
   const refills = MARKETING_COUNCIL_REFILLS_MAX;
   return { brainstorm: 1, draft: 1 + refills, review: 1 + refills,
-    ...(judge ? { distinct: JUDGE_ROUNDS } : {}), bench: 1 };
+    ...(judge ? { distinct: JUDGE_ROUNDS } : {}), bench: 1,
+    confirm: judge ? CHAIR_CONFIRMS * (seats - 1) : SEAT_CONFIRMS };
 }
 
 /** The characters of the prompt of `phase` for this order. */
@@ -75,14 +86,17 @@ export function councilWorstCase(input: MarketingCouncilInput,
   let slipUsd = 0;
   let refills = 0;
   const seats = members.map((m) => {
-    const asks = plannedAsks(m.id === who);
+    const asks = plannedAsks(m.id === who, members.length);
     let usd = 0;
     let largest = 0;
     for (const [phase, n] of Object.entries(asks)) {
-      const one = m.worstAskUsd?.(phase as MarketingCouncilPhase,
-        promptChars(input, base, phase));
+      // a confirmation is asked as a review, on its own short prompt
+      const one = m.worstAskUsd?.((phase === "confirm" ? "review"
+        : phase) as MarketingCouncilPhase,
+      promptChars(input, base, phase));
       if (one === undefined && !unknown.includes(m.id)) unknown.push(m.id);
-      usd += (n + 1) * (one ?? 0);
+      // every ask of a confirmation is priced; no extra repair beside
+      usd += (phase === "confirm" ? n : n + 1) * (one ?? 0);
       if (phase === "draft" || phase === "review") {
         refills += MARKETING_COUNCIL_REFILLS_MAX * (one ?? 0);
       }

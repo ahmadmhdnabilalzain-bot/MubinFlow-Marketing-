@@ -3,6 +3,10 @@
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
 import type {
+  MarketingBrowser, MarketingBrowserConfig,
+} from "./intake-chat-browse";
+import type { MarketingIntakeRuler } from "./talks-n";
+import type {
   MarketingIntakeChatState, MarketingIntakeService, MarketingNeed,
   MarketingSiteFinding, MarketingUploadLook,
 } from "@payroll/contract";
@@ -53,6 +57,8 @@ export type MarketingIntakeAgentInput = {
   social?: MarketingSocialGuide;
   /** What the client's profile holds (4zq): never asked again. */
   profile?: string;
+  /** The agent's own browser over public pages (5dq). */
+  browse?: MarketingBrowser;
 };
 
 /** The agent that holds the chat: the talk so far in, a turn out. */
@@ -72,9 +78,14 @@ export type MarketingIntakeReviewerInput = {
   needs?: MarketingNeed[];
   materials?: MarketingIntakeChatState["materials"];
   positioning?: MarketingIntakeChatState["positioning"];
+  /** The points this reviewer raised before: settled or open now? */
+  open?: string[];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
 export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];
+  /** One sentence in the reviewer's words on this verdict: asked for
+   * again where its earlier points are open and it gave none. */
+  words?: string | undefined;
   /** Nice to have; never blocks. */ later?: string[] | undefined };
 export type MarketingIntakeReviewer =
   (i: MarketingIntakeReviewerInput) => Promise<MarketingIntakeVerdict>;
@@ -86,8 +97,17 @@ export type ChatPorts = Pick<MarketingPorts, "store" | "files"
   | "clock" | "site" | "publicFigures">;
 export type MarketingIntakeChatDeps = { ports: ChatPorts;
   agent: MarketingIntakeAgent; reviewer: MarketingIntakeReviewer;
+  /** Rules a brief talk that goes up, and each side says it has the
+   * ruling; without it the talk stays open and holds. */
+  ruler?: MarketingIntakeRuler;
   /** Reads an uploaded file to text (the intake reader). */
   reader?: MarketingIntakeReader; survey?: SurveyOptions;
+  /** Makes the agent's looks into pictures it can be shown. */
+  pictures?: MarketingBrowserConfig["pictures"];
+  /** The company's Google listing, where a host has it connected. */
+  listing?: MarketingBrowserConfig["listing"];
+  /** A web search by public name, trade and place, where connected. */
+  search?: MarketingBrowserConfig["search"];
   /** Looks at a picture the client hands over (runnerIntakeLooker). */
   looker?: MarketingIntakeLooker;
   /** The social form record's answers; organic-social is gated by the

@@ -11,12 +11,19 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingStore,
 } from "../ports";
+import { marketingOneJob } from "./job-of";
+import {
+  marketingHandOverOpen, marketingHandOverTodo,
+} from "./talks-a";
 import { marketingBriefLine } from "./orchestrator-brief";
 import { marketingFigureTodo } from "./orchestrator-figures";
 import type { MarketingView } from "./orchestrator-facts";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
 } from "./orchestrator-todo";
+import {
+  marketingTalkTask, marketingTalkTurns,
+} from "./talks-unclosed";
 import { marketingToldCut } from "./told-cut";
 
 /** What became of a step's task. */
@@ -32,9 +39,15 @@ const say = (outcome: MarketingTaskOutcome): Step => marketingOk({ outcome });
 function builtFrom(s: MarketingStep, v: MarketingView) {
   if (s.kind !== "start") return [{ artifact: s.artifact,
     version: s.version }];
-  const needs = marketingLifecycleRow(s.artifact)?.needs ?? [];
-  return needs.flatMap((n) => v.have.filter((h) => h.artifact
-    === n.artifact).sort((a, b) => b.version - a.version).slice(0, 1)
+  // every input the row names, conditional and cited ones too: the
+  // task is built from whichever of them exists
+  const row = marketingLifecycleRow(s.artifact);
+  const named = [...(row?.needs ?? []), ...(row?.needsV2 ?? []),
+    ...(row?.needsWhen ?? []),
+    ...(row?.cites ?? [])].flatMap((n) => [n, ...(n.anyOf ?? [])])
+    .map((n) => n.artifact);
+  return [...new Set(named)].flatMap((a) => v.have.filter((h) =>
+    h.artifact === a).sort((x, y) => y.version - x.version).slice(0, 1)
     .map((h) => ({ artifact: h.artifact, version: h.version })));
 }
 
@@ -54,12 +67,12 @@ function openItems(s: MarketingStep, v: MarketingView): string[] {
  * have been, and the reviewers who asked for a change or objected. */
 function returned(s: MarketingStep, v: MarketingView):
   MarketingReturned | undefined {
-  const d = s.kind === "submit" || s.kind === "review"
-    ? docOf(s, v) : undefined;
+  const judges = ["review", "sign-off", "approve"].includes(s.kind);
+  const d = s.kind === "submit" || judges ? docOf(s, v) : undefined;
   if (!d) return undefined;
-  if (s.kind === "review") {
+  if (judges) {
     const own = (d.envelope.ledger ?? []).filter((p) => p.by === s.by
-      && p.state === "open" && p.kind === "blocking")
+      && p.state === "open")
       .map((p) => `${p.id}: ${p.text}`);
     return own.length === 0 ? undefined : { status: d.envelope.status,
       by: [], notes: [], own };
@@ -72,8 +85,7 @@ function returned(s: MarketingStep, v: MarketingView):
     .map((r) => `${r.by} said ${r.verdict}`
       + (r.note === undefined ? "" : `: ${r.note}`));
   const blocking = (d.envelope.ledger ?? []).filter((p) =>
-    p.state === "open" && p.kind === "blocking")
-    .map((p) => `${p.id} (${p.by}): ${p.text}`);
+    p.state === "open").map((p) => `${p.id} (${p.by}): ${p.text}`);
   return { status: d.envelope.status, by, notes, blocking };
 }
 
@@ -102,25 +114,39 @@ export async function marketingEnsureTask(store: MarketingStore,
         (x) => x.task === id);
       if (!runs.ok) return marketingRefuse("store-failed", runs.message);
       const back = await tx.list(client, "consult", (c) =>
-        c.askerTask === id && c.state === "answered");
-      // A run that ended in a consult is no failed try: each answered
-      // consult gives the task its next run.
-      const given = back.ok ? back.records.length : 0;
+        c.askerTask === id);
+      // A run that ended in a consult is no failed try: each answer of a
+      // talk gives the task its next run.
+      const given = back.ok ? back.records.reduce((n, { record: c }) => n
+        + c.turns.filter((x) => x.kind === "answer"
+          || x.kind === "ruling").length + (c.cancelled ? 1 : 0)
+        // a hand-over's first answer is the version itself
+        - (c.channel === "hand-over" ? 1 : 0), 0) : 0;
       return decide(tx, client, got.record, got.version,
         Math.max(0, runs.records.length - given), retries, now);
     }
     const figures = await marketingFigureTodo(tx, client, s);
     const sector = sectorOf(s, v);
-    const task: MarketingTask = { id, client, agent, artifact: s.artifact,
+    const built = builtFrom(s, v);
+    const todo = figures ?? marketingTodoOf(s, openItems(s, v),
+      returned(s, v), marketingBriefLine(s, v) + (lessons?.() ?? ""));
+    const of = marketingOneJob(v.docs.filter((d) => built.some((b) =>
+      b.artifact === d.envelope.artifact
+      && b.version === d.envelope.version)));
+    const task: MarketingTask = { id, client, ...of, agent,
+      artifact: s.artifact,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
       ...(sector === null ? {} : { sector }),
-      todo: figures ?? marketingTodoOf(s, openItems(s, v),
-        returned(s, v), marketingBriefLine(s, v) + (lessons?.() ?? "")),
-      builtFrom: builtFrom(s, v), period: s.period ?? v.period,
+      todo, builtFrom: built, period: s.period ?? v.period,
       state: "queued", createdAt: now };
-    const w = await tx.create(client, "task", task);
-    return w.ok ? say({ kind: "run", task })
+    const told = { ...task,
+      todo: await marketingHandOverTodo(tx, task) };
+    if (!await marketingHandOverOpen(tx, told, now)) {
+      return marketingRefuse("store-failed", "no hand-over talk");
+    }
+    const w = await tx.create(client, "task", told);
+    return w.ok ? say({ kind: "run", task: told })
       : marketingRefuse("store-failed", w.message);
   });
   return r.ok ? r : marketingRefuse("store-failed", r.message);
@@ -132,7 +158,14 @@ task: MarketingTask, version: number, runs: number,
 retries: number, now: string): Promise<Step> {
   const open = task.state === "queued" || task.state === "running"
     || task.state === "failed";
-  if (open && runs <= retries) return say({ kind: "run", task });
+  // a talk still owed has its own turns, whatever the retries
+  const owed = marketingTalkTask(task)
+    ? await marketingTalkTurns(tx, task) : undefined;
+  const begun = owed?.begun === true;
+  if (!owed?.spent && ((open && (runs <= retries || begun))
+    || (task.state === "done" && begun))) {
+    return say({ kind: "run", task });
+  }
   if (open || task.state === "done") {
     const reason = open ? "failed-run" as const : "no-progress" as const;
     const w = await tx.replace(client, "task", { ...task, state: "blocked",

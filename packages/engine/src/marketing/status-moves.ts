@@ -37,7 +37,9 @@ const MOVES = [
   z.strictObject({ kind: z.literal("sign-off"), by, date,
     recorded: z.array(z.string()).max(MARKETING_RUNAWAY_ITEMS).optional() }),
   z.strictObject({ kind: z.literal("return"), by, date,
-    items: z.array(text(1, 300)).max(MARKETING_RUNAWAY_ITEMS).optional() }),
+    items: z.array(text(1, 300)).max(MARKETING_RUNAWAY_ITEMS).optional(),
+    closes: z.array(MarketingPointClose).max(MARKETING_RUNAWAY_ITEMS)
+      .optional() }),
   z.strictObject({ kind: z.literal("approve"), by, date }),
   z.strictObject({ kind: z.literal("client-approve"),
     ...ClientApproval.shape }),

@@ -81,7 +81,7 @@
 //     route shown; without, the guide is said to be needed)
 //   node --import tsx tools/visual-flow.mjs adjust <order.json> <a.json>
 //     ({"request": "..."} asks a round; {"round": n, "change": "..."}
-//     records it done)
+//     hands it to the reviewer's seat; only its pass ends the round)
 //   node --import tsx tools/visual-flow.mjs approve <order.json>
 //     --version n   (the client's final approval, LEDGER 4lo)
 //   node tools/visual-flow.mjs build-match <order.json> --version n
@@ -117,7 +117,7 @@ export const NO_REFERENCES = ['init', 'paid', 'next', 'reintake', 'make',
   'stand-in', 'approve', 'cards', 'cards-preview', 'cards-expand',
   'screen-choice', 'copy-pages',
   'owner-answer', 'owner-pick', 'build-match', 'bar-compare', 'pick',
-  'motion', 'new-concepts',
+  'motion', 'new-concepts', 'hand-overs',
   ...CLIENT_TALK];
 
 /** Commands whose first word after the order is a flag, not a file. */

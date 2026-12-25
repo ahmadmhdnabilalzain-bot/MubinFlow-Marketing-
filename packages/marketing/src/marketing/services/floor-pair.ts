@@ -8,12 +8,16 @@
 // is a port: the judge is given in.
 import { z } from "zod";
 import {
-  MARKETING_FLOOR_CRITERIA, MarketingFloorScores, marketingFloorCompare,
+  MARKETING_FLOOR_CRITERIA, MarketingConsult, MarketingFloorScores,
+  marketingFloorCompare,
   type MarketingFloorScores as Scores,
 } from "@payroll/contract";
 import type { MarketingFloorFile } from "./floor-judge";
 import { marketingEnsureReferences } from "./references";
 import { marketingToldCut } from "./told-cut";
+import {
+  marketingFloorTalk, marketingFloorTalkId, type MarketingJudgeTalkDeps,
+} from "./talks-n-judge";
 
 /** The points a live piece (no words, no menu, no page) can be judged
  * on; the rest of the ten stay null and are not compared. */
@@ -21,16 +25,20 @@ export const MARKETING_EFFECT_POINTS = ["colour", "layout", "imagery",
   "motion"] as const;
 type Point = typeof MARKETING_EFFECT_POINTS[number];
 
-export type MarketingEffectPairDeps = {
+export type MarketingEffectPairDeps = MarketingJudgeTalkDeps & {
   judge: (i: { task: string; files: MarketingFloorFile[] }) =>
     Promise<{ text: string; costUsd: number; model: string }>;
   shuffle: <T>(items: T[]) => T[];
   now: () => string;
 };
 export type MarketingEffectPairInput = {
+  /** The maker's own words on the piece it hands in. */
+  words?: string;
   effect: string; round: number;
   rival: { id: string; name: string; piece: string; url: string };
   ours: MarketingFloorFile[]; theirs: MarketingFloorFile[];
+  /** The agent who made ours. */
+  maker?: string;
 };
 
 /** A reason as lines of at most 76 characters (the repository keeps
@@ -53,6 +61,8 @@ export const MarketingEffectPairVerdict = z.strictObject({
   reasons: z.strictObject({ ours: Reason, rival: Reason,
     verdict: Reason }),
   at: z.string().min(1),
+  /** The judge's talk with the maker (channel `floor-judge`). */
+  talk: MarketingConsult.optional(),
 });
 export type MarketingEffectPairVerdict =
   z.infer<typeof MarketingEffectPairVerdict>;
@@ -151,7 +161,15 @@ export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
   const o = scoresOf(at("ours")), t = scoresOf(at("rival"));
   const c = marketingFloorCompare(o, [t], {
     ours: at("ours").originality, floor: [at("rival").originality] });
+  const when = d.now();
+  const talk = await marketingFloorTalk(d, {
+    id: marketingFloorTalkId("pair", i.effect, i.rival.id),
+    maker: i.maker ?? "web-developer", version: `round ${i.round}`,
+    at: when, words: a.verdict, made: i.words,
+    open: c.falls.length === 0 ? null : c.falls.map((f) =>
+      `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") });
   return MarketingEffectPairVerdict.parse({ effect: i.effect,
+    ...(talk ? { talk } : {}),
     round: i.round, rival: i.rival, judge: r.model, costUsd: r.costUsd,
     shown: order, ours: o, rivalScores: t,
     oursOriginality: at("ours").originality,
@@ -162,5 +180,5 @@ export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
       rival: marketingWrapLines(marketingToldCut(
         at("rival").reason, 700)),
       verdict: marketingWrapLines(marketingToldCut(a.verdict, 700)) },
-    at: d.now() });
+    at: when });
 }

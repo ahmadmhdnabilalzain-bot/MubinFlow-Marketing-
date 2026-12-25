@@ -18,6 +18,7 @@ import { READER } from './people-read.mjs';
 import { sha } from './logo-symbol.mjs';
 import { roundMeter, ROUNDS } from './logo-rounds.mjs';
 import { letterName } from './lettering-pick.mjs';
+import { talksAt, upSeats } from './judge-talk.mjs';
 
 const ACTIONS = ['logo-mark'];
 const src = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
@@ -52,7 +53,7 @@ async function made(ctx, spec, step, role, ports = {}) {
   const r = await generateWith({ actions: ACTIONS,
     service: 'logo-and-identity', ...spec },
   (c) => seat(ctx, `${step}-${c.step}`, role, c),
-  { config: ctx.d.loop, ...ports });
+  { config: ctx.d.loop, folder: ctx.dir && { dir: ctx.dir }, ...ports });
   if (r.held) throw new Error('review held (4ts): nothing is final');
   return r;
 }
@@ -137,7 +138,12 @@ export const letterPort = (ctx) => async (
   let n = 0;
   const files = symbol
     ? [await pictured('symbol.png', null, symbol)] : [];
-  return letterName({ name, face, about, symbol,
+  // the talk is kept in the order's folder, so a stopped run goes on
+  const kept = ctx.dir
+    ? talksAt(path.join(ctx.dir, 'order-file', 'lettering-talks.json')) : {};
+  const up = upSeats(async (agent, c) => (await seat(ctx,
+    'logo-lettering-talk', agent, { ...c, step: 'review' })).text);
+  return letterName({ name, face, about, symbol, ...kept, up,
     ask: async (task) => (await made(ctx, { kind: 'logo', task, files,
       id: `${ctx.job}:lettering:${face}:${n += 1}` }, 'logo-lettering-pick',
     'graphic-designer')).content,
@@ -149,11 +155,12 @@ export const letterPort = (ctx) => async (
             + 'the two as one drawing. ' : ''}Does it read at once, look `
           + 'drawn with care and belong to the name? Reply with JSON only: '
           + '{"verdict":'
-          + '"approve"|"reject","reasons":["..."]}',
+          + '"approve"|"reject","reasons":["..."]}. reasons: why, in your '
+          + 'own words, on either verdict.',
         files: [await pictured('lettering.png', svg, beside)] });
       const got = jsonOf(r.text);
       return { ok: got?.verdict === 'approve',
-        reasons: got?.reasons ?? ['the judge gave no clear verdict'] };
+        reasons: got?.reasons ?? [], said: r.text.trim() };
     } });
 };
 

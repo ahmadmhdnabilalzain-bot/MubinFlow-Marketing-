@@ -3,8 +3,10 @@
 // step.
 import { richProblems, KINDS } from './rich-media-record.mjs';
 import { conceptText } from './preview-prompt.mjs';
+import { received } from './talk-seat.mjs';
 import { SONNET }
   from './claude-pair.mjs';
+import { followRuling } from './follow-ruling.mjs';
 
 const SYSTEM = 'You are the designer of a UAE brand website. Answer with '
   + 'JSON alone.';
@@ -24,9 +26,29 @@ export const richTask = (concept, chosen, kinds = KINDS) => (
 
 /** { richMedia } or { refusal }. `ask` is the metered seat; `chosen`
  * is the client's choice on the order, when made. */
-export async function askRich(concept, ask, chosen, kinds = KINDS) {
-  const said = await ask({ step: 'draft', model: SONNET,
-    system: SYSTEM, task: richTask(concept, chosen, kinds) });
+export async function askRich(concept, ask, chosen, kinds = KINDS,
+  talk = {}) {
+  const choose = (asked) => ask({ work: 'website-motion-choice',
+    step: 'draft', model: SONNET,
+    system: SYSTEM, task: `${richTask(concept, chosen, kinds)}${asked}` });
+  let got = judged(await choose(''), chosen, kinds);
+  if (got.refusal) return got;
+  let costUsd = got.costUsd;
+  const { talks = [], say, save } = talk;
+  const redo = async (asked) => {
+    got = judged(await choose(`\n\n${asked}`), chosen, kinds);
+    if (got.refusal) throw new Error(got.refusal);
+    costUsd += got.costUsd;
+  };
+  await followRuling(await received(talks, { prefix: 'direction/rich-media',
+    channel: 'direction', maker: 'film-editor', director: 'web-developer',
+    material: () => JSON.stringify(got.richMedia), say, save,
+    redo: (q) => redo(`The maker asks: ${q}`) }),
+  (words) => redo(`The ruling to follow: ${words}`));
+  return { richMedia: got.richMedia, costUsd };
+}
+
+function judged(said, chosen, kinds) {
   const json = /\{[\s\S]*\}/.exec(said.text ?? '')?.[0];
   let richMedia = null;
   try { richMedia = json ? JSON.parse(json) : null; } catch (e) {

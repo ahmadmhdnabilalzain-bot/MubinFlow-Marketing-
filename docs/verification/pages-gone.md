@@ -11,4 +11,5 @@ removing commit are in `pages-gone-reasons.json`.
 The lead's rulings: `pages-gone-rulings.md`.
 Pages: pages-gone-list-1.md, pages-gone-list-2.md, pages-gone-list-3.md,
 pages-gone-list-4.md, pages-gone-list-5.md, pages-gone-list-6.md,
-pages-gone-list-7.md, pages-gone-list-8.md, pages-gone-list-9.md.
+pages-gone-list-7.md, pages-gone-list-8.md, pages-gone-list-9.md,
+pages-gone-list-10.md, pages-gone-list-11.md.

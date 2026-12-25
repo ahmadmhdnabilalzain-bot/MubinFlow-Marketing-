@@ -187,36 +187,6 @@
    ["owner",
     "127. Never ignore how the logo renders inside Apple Wallet passes,"]
   ],
-  "docs/pool-report/website.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
-    "]"]
-  ],
-  "docs/pool-report/social-content.md": [
-   ["record",
-    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
-    "]"]
-  ],
-  "docs/pool-report/social-campaigns.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
-    "]"]
-  ],
-  "docs/pool-report/seo-geo.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
-    "]"]
-  ],
-  "docs/pool-report/pictures-and-video.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
-    "]"]
-  ],
-  "docs/pool-report/logo-and-identity.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
-    "]"]
-  ],
   "docs/plan/rival-units.md": [
    ["record",
     "logo rivals (wallet passes, CRM sync, lead capture) 2 rows; studio"]
@@ -1302,9 +1272,7 @@
     "\"file\": \"skills/business-kit/library/f2/",
     "uae-print-vendors.md\","],
    ["generated",
-    "\"file\": \"skills/business-kit/library/f2/uae-print-vendors.md\","],
-   ["generated",
-    "\"file\": \"skills/business-kit/library/m7/digital-business-card.md\","]
+    "\"file\": \"skills/business-kit/library/f2/uae-print-vendors.md\","]
   ],
   "org/rival-gaps/logo.json": [
    ["third","\"packaging, rebranding and a company pro","file\""],
@@ -1803,14 +1771,6 @@
    ["guard",
     "[{ id: uid(3), item: \"email-marketing\" }",
     "] }))).toMatchObject("]
-  ],
-  "packages/marketing/tests/marketing/services/removed-route.test.ts": [
-   ["guard",
-    "const old = { id: uid(10), client: r.cli",
-    "ent, route: \"signage\","],
-   ["guard",
-    "message: \"signage is not a service of th",
-    "e agency.\" };"]
   ],
   "packages/marketing/tests/marketing/services/social-report.test.ts": [
    ["sense",
@@ -4504,6 +4464,22 @@
    ["fixture",
     "'film-model-choice': '- Muse for UGC and",
     " talking; Happy Wan for dance.',"]
+  ],
+  "tools/hand-over-draft.test.mjs": [
+   ["record", "//  account-plan<-agency-scorecard      both were the ",
+    "agency's own work"],
+   ["record", "//  project-plan<-resource-confirmation the agency's ",
+    "own work, gone"],
+   ["record", "//  request-routing<-proposal-draft     the agency's ",
+    "own work, gone"],
+   ["record", "//  work-request<-proposal-draft        the agency's ",
+    "own work, gone"],
+   ["record", "//  experiment-plan<-optimisation-plan  conversion is not ",
+    "sold"],
+   ["record", "//  ops-review<-status-report           the agency's own ",
+    "review is gone"],
+   ["record", "//  ops-review<-task-log                the agency's own ",
+    "review is gone"]
   ]
  }
 }

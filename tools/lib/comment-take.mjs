@@ -7,6 +7,9 @@
 import { fileLessons, openLessons } from './app-lessons.mjs';
 import { keepReading, liveWishes, readBook } from './client-wishes.mjs';
 import { readComment } from './comment-reading.mjs';
+import { ruleAndHave, seatSay } from './talk-say.mjs';
+import { settle, talkProblems, talkRules } from './talks.mjs';
+import { PERSON_ASKS } from './talk-ruling.mjs';
 
 export const COMMENTS = 'client-comments';
 export const MOST_TRIES = 3;
@@ -23,20 +26,105 @@ export async function fileComment(records, { client, id, ...c }) {
   return key;
 }
 
-export const unreadComments = async (records, client) =>
-  (await records.list(COMMENTS, `${client}/`)).map((x) => x.value)
-    .filter((c) => c.status === 'unread' && c.tries < MOST_TRIES);
+/** The matter a person works on the team page, for one comment. */
+const matterOf = (c) => `${c.client}/${c.id}/unread`;
 
-async function failed(records, row, e) {
+/** A time strictly after the last filing: the queue tells filings apart
+ * by it, and a person's "done" must never fall on a newer one. */
+const laterThan = (at) => new Date(Math.max(Date.now(),
+  (Date.parse(at) || 0) + 1)).toISOString();
+
+/** True once a person has marked this filing of the matter done. */
+async function actedOn(records, c) {
+  const sent = await records.get('senior-queue', matterOf(c));
+  const work = await records.get('senior-queue-work', matterOf(c));
+  return Boolean(work?.done) && work.of === sent?.at;
+}
+
+/** What is to be taken up: unread with tries left, and a comment whose
+ * ruling was not had once a person has acted on it. */
+export async function unreadComments(records, client) {
+  const out = [];
+  for (const { value: c } of await records.list(COMMENTS, `${client}/`)) {
+    if (c.status === 'unread' && (c.tries < MOST_TRIES
+      || (c.unruled && await actedOn(records, c)))) out.push(c);
+  }
+  return out;
+}
+
+/** The tries are spent: a talk still open goes to the seat above both,
+ * which rules, and each side says it has the ruling (5df). */
+async function ruleOpenTalks(ask, talks, save, again) {
+  const rules = await talkRules();
+  const say = seatSay((q) => ask({ channel: 'comment-reading', ...q }),
+    'comment-reading');
+  const seats = ruleAndHave(say);
+  // a call that fails is an ask with no ruling: two, then the stop
+  let lost;
+  const rule = (t) => seats.rule(t).catch((e) => {
+    lost = e.message;
+    return '';
+  });
+  const ruled = [];
+  for (const [i, t] of talks.entries()) {
+    if (t.state === 'confirmed') continue;
+    if (t.ruler === undefined) talks[i] = rules.marketingTalkRaise(t).talk;
+    else if (again) {
+      talks[i] = rules.marketingTalkEvent(t, t.ruler, PERSON_ASKS,
+        new Date().toISOString());
+    }
+    await save();
+    const done = await settle(talks, { id: t.id, channel: t.channel,
+      // no reading came, so no maker can act: the senior gets the ruling
+      opener: t.asker, answerer: t.to, save, act: null,
+      rule, have: seats.have }).catch((e) => {
+      throw new Error(lost ? `${e.message} (${lost})` : e.message);
+    });
+    ruled.push(...done.turns.filter((x) => x.kind === 'ruling')
+      .map((x) => x.text));
+  }
+  return ruled;
+}
+
+async function failed(records, was, e, ask) {
+  // the talk and the reading of this run are on the filed row
+  const row = await records.get(COMMENTS, keyOf(was.client, was.id)) ?? was;
   const tries = row.tries + 1;
   await records.put(COMMENTS, keyOf(row.client, row.id), { ...row, tries,
     error: String(e.message ?? e).slice(0, 300) });
-  if (tries >= MOST_TRIES) {
-    await records.put('senior-queue', `${row.client}/${row.id}/unread`, {
-      client: row.client, kind: 'comment-unread', seat: 'account-manager',
-      status: 'open', reasons: ['a client comment could not be read'],
-      at: row.at });
+  if (tries >= MOST_TRIES) await giveUp(records, row, ask);
+}
+
+/** The last reading failed: the open talk is ruled and the case goes to
+ * the senior. Where no ruling is had it waits there for a person. */
+async function giveUp(records, row, ask) {
+  const key = keyOf(row.client, row.id);
+  const held = await records.get(COMMENTS, key);
+  held.talks ??= [];
+  // taken up again only once a person marked it done (unreadComments)
+  const again = Boolean(held.unruled);
+  delete held.unruled;
+  const keep = () => records.put(COMMENTS, key, held);
+  let stop;
+  const rulings = await ruleOpenTalks(ask, held.talks, keep, again)
+    .catch((x) => {
+      stop = x.message;
+      return [];
+    });
+  if (stop === undefined) stop = talkProblems(held.talks)[0];
+  if (stop !== undefined) {
+    held.unruled = true;
+    held.error = `${held.error}; no ruling: ${stop}`;
   }
+  await keep();
+  // a new filing: what a person did on the last one does not count for it
+  const last = await records.get('senior-queue', matterOf(row));
+  await records.put('senior-queue', matterOf(row), {
+    client: row.client, kind: 'comment-unread', seat: 'account-manager',
+    status: 'open', reasons: ['a client comment could not be read',
+      ...rulings, ...(stop === undefined ? [] : [`no ruling: ${stop}; `
+        + 'it waits: mark it done to have it asked again'])],
+    at: laterThan(last?.at) });
 }
 
 /** Reads one filed comment and keeps what it holds. `ask` is the metered
@@ -45,22 +133,35 @@ async function failed(records, row, e) {
 export async function takeComment({ records, profile = records, ask, model,
   row, told,
   piece, terms = [] }) {
+  // its tries are spent: only the ruling is still owed, no new reading
+  if (row.tries >= MOST_TRIES) {
+    await giveUp(records, row, ask);
+    return null;
+  }
   const book = await readBook(profile, row.client);
   const lessons = (await openLessons(records, row.service))
     .map((r) => r.lesson);
+  const key = keyOf(row.client, row.id);
+  const held = { ...row, talks: row.talks ?? [] };
+  const save = () => records.put(COMMENTS, key, held);
+  const keep = { talks: held.talks, save, id: `${key}/reading`,
+    reading: held.held, hold: (r) => { held.held = r; return save(); } };
   let reading;
   try {
     reading = await readComment({ ask, model, comment: row.words, piece,
-      told, wishes: liveWishes(book), lessons, service: row.service });
-  } catch (e) { await failed(records, row, e); return null; }
+      told, wishes: liveWishes(book), lessons, service: row.service, keep });
+    const open = talkProblems(held.talks);
+    if (open.length) throw new Error(open.join('; '));
+  } catch (e) { await failed(records, held, e, ask); return null; }
   const meta = { words: row.words, at: row.at, piece: row.piece,
     order: row.order, service: row.service, business: told?.business };
   const kept = await keepReading(profile, row.client, reading, meta);
   const filed = await fileLessons(records, reading.lessons, {
     client: row.client, comment: row.words, at: row.at,
     service: row.service, terms: [...terms, row.client] });
-  await records.put(COMMENTS, keyOf(row.client, row.id), { ...row,
-    status: 'read', reading, lessons: filed });
+  const { held: _, ...done } = held;
+  await records.put(COMMENTS, key, { ...done, status: 'read', reading,
+    lessons: filed });
   return { reading, kept, lessons: filed };
 }
 

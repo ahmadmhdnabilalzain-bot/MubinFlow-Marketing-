@@ -1,214 +1,171 @@
 # Pages gone, with why, part 3
 
-## removed-seat-3a0c2f: 123
+A removed seat is not named: "removed seat" and the page's number.
 
-- moved or renamed: community/SKILL (89% alike): SKILL
-- moved or renamed: community/checklists/community-rules-review (87% alike):
-  checklists/community-rules-review
-- moved or renamed: community/checklists/engagement-log-review (89% alike):
-  checklists/engagement-log-review
-- moved or renamed: community/checklists/moderation-action (95% alike):
-  checklists/moderation-action
-- moved or renamed: community/checklists/reply-before-sending (93% alike):
-  checklists/reply-before-sending
-- moved or renamed: community/examples/arabizi-refund-complaint (91% alike):
-  examples/arabizi-refund-complaint
-- moved or renamed: community/examples/clinic-replies-sahra (100% alike):
-  examples/clinic-replies-sahra
-- moved or renamed: community/examples/community-rules-daleel (67% alike):
-  examples/community-rules-daleel
-- moved or renamed: community/examples/community-rules-rimal (64% alike):
-  examples/community-rules-rimal
-- moved or renamed: community/examples/conflicting-orders-night-delivery (95%
-  alike): examples/conflicting-orders-night-delivery
-- moved or renamed: community/examples/copied-post-surge-zahra (97% alike):
-  examples/copied-post-surge-zahra
-- moved or renamed: community/examples/cover-budget-hibr (85% alike):
-  examples/cover-budget-hibr
-- moved or renamed: community/examples/cover-hours-nadra-optics (78% alike):
-  examples/cover-hours-nadra-optics
-- moved or renamed: community/examples/engagement-log-rimal (62% alike):
-  examples/engagement-log-rimal
-- moved or renamed: community/examples/engagement-log-sahaab (62% alike):
-  examples/engagement-log-sahaab
-- moved or renamed: community/examples/incident-run-sheet-rihla (86% alike):
-  examples/incident-run-sheet-rihla
-- moved or renamed: community/examples/religion-error-post-nahla (74% alike):
-  examples/religion-error-post-nahla
-- moved or renamed: community/examples/replies-worked-tharwa (97% alike):
-  examples/replies-worked-tharwa
-- moved or renamed: community/examples/review-strike-dental (82% alike):
-  examples/review-strike-dental
-- moved or renamed: community/examples/sample-hidden-comments-farha (95%
-  alike): examples/sample-hidden-comments-farha
-- moved or renamed: community/frameworks/affected-families-script (92% alike):
-  frameworks/affected-families-script
-- moved or renamed: community/frameworks/arabic-english-mixed (89% alike):
-  frameworks/arabic-english-mixed
-- agent gone (removed-seat-3a0c2f); not one of the five services: advice-only
-  guides about work we do not sell (3d69fc6b12):
-  frameworks/building-a-brand-community,
-  frameworks/whatsapp-economics-and-policy,
-  frameworks/whatsapp-message-count-design,
-  library/j4/community-purpose-and-models, library/j4/events-and-amas,
-  library/j4/health-metrics, library/j4/moderator-wellbeing,
-  library/j4/onboarding-path, library/j4/platform-choice,
-  library/j4/playbook-launch-an-owned-community,
-  library/j4/playbook-run-a-moderator-team, library/j4/polls-and-prompts,
-  library/j4/rewards-and-gamification, library/j4/roles-and-tiers,
-  library/j4/shift-handover-and-training, library/j4/volunteer-moderators,
-  library/j5/chatbot-handoff, library/j5/discord-setup-and-moderation,
-  library/j5/forums-discourse, library/j5/open-a-channel,
-  library/j5/opening-the-majlis-server, library/j5/slack-communities,
-  library/j5/telegram-groups-and-bots, library/j5/whatsapp-business-setup,
-  library/m11/choosing-channel-and-tool,
-  library/m11/creators-and-ambassadors-inside,
-  library/m11/playbook-run-a-member-content-month,
-  playbooks/run-an-advocate-programme
-- moved or renamed: community/frameworks/clinic-review-replies (100% alike):
-  frameworks/clinic-review-replies
-- moved or renamed: community/frameworks/collab-and-live-comments (100%
-  alike): frameworks/collab-and-live-comments
-- moved or renamed: community/frameworks/contact-hours-matrix-and-cover-gap
-  (65% alike): frameworks/contact-hours-matrix-and-cover-gap
-- moved or renamed: community/frameworks/cover-budget-and-honest-figure (90%
-  alike): frameworks/cover-budget-and-honest-figure
-- moved or renamed: community/frameworks/escalation-speed (65% alike):
-  frameworks/escalation-speed
-- moved or renamed: community/frameworks/holding-lines (97% alike):
-  frameworks/holding-lines
-- moved or renamed: community/frameworks/holding-statement (84% alike):
-  frameworks/holding-statement
-- moved or renamed: community/frameworks/idempotency-and-retries (100% alike):
-  frameworks/idempotency-and-retries
-- moved or renamed: community/frameworks/impersonators-and-fraud-accounts (92%
-  alike): frameworks/impersonators-and-fraud-accounts
-- moved or renamed: community/frameworks/incident-conflicting-orders (98%
-  alike): frameworks/incident-conflicting-orders
-- moved or renamed: community/frameworks/incident-run-sheet (86% alike):
-  frameworks/incident-run-sheet
-- moved or renamed: community/frameworks/instagram-controls-and-spam-folder
-  (100% alike): frameworks/instagram-controls-and-spam-folder
-- moved or renamed: community/frameworks/intent-classes (93% alike):
-  frameworks/intent-classes
-- moved or renamed: community/frameworks/matters-of-law (93% alike):
-  frameworks/matters-of-law
-- moved or renamed: community/frameworks/measuring-answers (94% alike):
-  frameworks/measuring-answers
-- moved or renamed: community/frameworks/messaging-outside-the-window (95%
-  alike): frameworks/messaging-outside-the-window
-- moved or renamed: community/frameworks/moderation-ladder (100% alike):
-  frameworks/moderation-ladder
-- moved or renamed: community/frameworks/out-of-hours-and-night-cover (68%
-  alike): frameworks/out-of-hours-and-night-cover
-- moved or renamed: community/frameworks/patient-enquiries-and-privacy (97%
-  alike): frameworks/patient-enquiries-and-privacy
-- moved or renamed: community/frameworks/personal-data-in-a-crisis (98%
-  alike): frameworks/personal-data-in-a-crisis
-- moved or renamed: community/frameworks/platform-reply-rules (96% alike):
-  frameworks/platform-reply-rules
-- moved or renamed: community/frameworks/platform-report-steps (98% alike):
-  frameworks/platform-report-steps
-- moved or renamed: community/frameworks/religion-and-our-own-error (74%
-  alike): frameworks/religion-and-our-own-error
-- moved or renamed: community/frameworks/reply-faults (100% alike):
-  frameworks/reply-faults
-- moved or renamed: community/frameworks/response-windows (72% alike):
-  frameworks/response-windows
-- moved or renamed: community/frameworks/review-attacks-and-extortion (95%
-  alike): frameworks/review-attacks-and-extortion
-- moved or renamed: community/frameworks/voice-by-brand (94% alike):
-  frameworks/voice-by-brand
-- moved or renamed: community/library/j4/account-safety (84% alike):
-  library/j4/account-safety
-- moved or renamed: community/library/j4/index (54% alike): library/j4/index
-- moved or renamed: community/library/j5/answer-bank (95% alike):
-  library/j5/answer-bank
-- moved or renamed: community/library/j5/code-and-report-comments (96% alike):
-  library/j5/code-and-report-comments
-- moved or renamed: community/library/j5/comment-coding (97% alike):
-  library/j5/comment-coding
-- moved or renamed: community/library/j5/gulf-dialect-guide (89% alike):
-  library/j5/gulf-dialect-guide
-- moved or renamed: community/library/j5/inbox-suites-and-studios (73% alike):
-  library/j5/inbox-suites-and-studios
-- moved or renamed: community/library/j5/index (72% alike): library/j5/index
-- moved or renamed: community/library/j5/minors-in-community (93% alike):
-  library/j5/minors-in-community
-- moved or renamed: community/library/j5/moderation-settings-by-platform (88%
-  alike): library/j5/moderation-settings-by-platform
-- moved or renamed: community/library/j5/month-of-comments-hayat-clinic (100%
-  alike): library/j5/month-of-comments-hayat-clinic
-- moved or renamed: community/library/j5/ramadan-rumour-tamar-bakery (91%
-  alike): library/j5/ramadan-rumour-tamar-bakery
-- moved or renamed: community/library/j5/rumour-correction (100% alike):
-  library/j5/rumour-correction
-- moved or renamed: community/library/j5/rumour-response (96% alike):
-  library/j5/rumour-response
-- moved or renamed: community/library/j5/seasonal-moderation (87% alike):
-  library/j5/seasonal-moderation
-- moved or renamed: community/library/j5/ticketing-routing (88% alike):
-  library/j5/ticketing-routing
-- moved or renamed: community/library/j5/value-narrative-and-spot-checks (100%
-  alike): library/j5/value-narrative-and-spot-checks
-- moved or renamed: community/library/m11/comment-section-tactics (89% alike):
-  library/m11/comment-section-tactics
-- moved or renamed: community/library/m11/content-formats (82% alike):
-  library/m11/content-formats
-- moved or renamed: community/library/m11/filter-lists-by-platform (87%
-  alike): library/m11/filter-lists-by-platform
-- moved or renamed: community/library/m11/index (76% alike): library/m11/index
-- moved or renamed: community/library/m11/posts-pins-and-starters (90% alike):
-  library/m11/posts-pins-and-starters
-- moved or renamed: community/library/m11/worked-examples (100% alike):
-  library/m11/worked-examples
-- moved or renamed: community/owner-terms (54% alike): owner-terms
-- moved or renamed: community/playbooks/answer-questions (89% alike):
-  playbooks/answer-questions
-- moved or renamed: community/playbooks/handle-complaints (91% alike):
-  playbooks/handle-complaints
-- moved or renamed: community/playbooks/handle-praise-and-mentions (91%
-  alike): playbooks/handle-praise-and-mentions
-- moved or renamed: community/playbooks/log-and-measure (97% alike):
-  playbooks/log-and-measure
-- moved or renamed: community/playbooks/moderate-spam-and-abuse (100% alike):
-  playbooks/moderate-spam-and-abuse
-- moved or renamed: community/playbooks/pass-a-matter-up (78% alike):
-  playbooks/pass-a-matter-up
-- moved or renamed: community/playbooks/reply-to-reviews (98% alike):
-  playbooks/reply-to-reviews
-- moved or renamed: community/playbooks/run-a-comment-crisis (92% alike):
-  playbooks/run-a-comment-crisis
-- moved or renamed: community/playbooks/run-dm-funnels-and-shop-questions (79%
-  alike): playbooks/run-dm-funnels-and-shop-questions
-- agent gone (removed-seat-3a0c2f); not one of the five services: shoot,
-  creator, print and email craft (5159e0215e):
-  playbooks/source-and-brief-ugc-creators
-- moved or renamed: community/playbooks/test-a-keyword-filter (100% alike):
-  playbooks/test-a-keyword-filter
-- moved or renamed: community/playbooks/triage-the-shift (98% alike):
-  playbooks/triage-the-shift
-- moved or renamed: community/playbooks/turn-comments-into-ideas (89% alike):
-  playbooks/turn-comments-into-ideas
-- moved or renamed: community/playbooks/turn-messages-into-leads (92% alike):
-  playbooks/turn-messages-into-leads
-- moved or renamed: community/playbooks/warm-up-and-follow-through (93%
-  alike): playbooks/warm-up-and-follow-through
-- moved or renamed: community/playbooks/write-community-rules (82% alike):
-  playbooks/write-community-rules
-- moved or renamed: community/playbooks/write-reply-sets-and-holding-line (93%
-  alike): playbooks/write-reply-sets-and-holding-line
-- moved or renamed: community/sources (68% alike): sources
-- moved or renamed: community/templates/community-rules (82% alike):
-  templates/community-rules
-- moved or renamed: community/templates/engagement-log (90% alike):
-  templates/engagement-log
-- moved or renamed: community/tools (96% alike): tools
-- moved or renamed: community/uae (98% alike): uae
-
-## compliance: 3
+## client-onboarding: 3
 
 - not one of the five services: advice-only guides about work we do not sell
-  (3d69fc6b12): electronic-marketing-choosing, sms-sender-ids-and-opt-out
-- not one of the five services: media buying pack (8cf868438d):
-  outdoor-and-site-permits
+  (3d69fc6b12): library/l4/discovery-workshop,
+  library/l4/workshop-clinic-tala, library/l4/workshop-method
+
+## removed seat: 81
+
+- moved or renamed: colour-grading/SKILL (90% alike): SKILL
+- moved or renamed: colour-grading/checklists/pre-handoff (100% alike):
+  checklists/pre-handoff
+- moved or renamed: colour-grading/checklists/review-check (90% alike):
+  checklists/review-check
+- moved or renamed: colour-grading/examples/grade-pass-rimal (88% alike):
+  examples/grade-pass-rimal
+- moved or renamed: colour-grading/examples/grade-pass-sahaab (75% alike):
+  examples/grade-pass-sahaab
+- moved or renamed: colour-grading/frameworks/arabic-and-bilingual (88%
+  alike): frameworks/arabic-and-bilingual
+- moved or renamed: colour-grading/frameworks/cdl-and-lut-discipline (98%
+  alike): frameworks/cdl-and-lut-discipline
+- gone with its agent (removed seat 8); not one of the five services: cinema,
+  phone agent, campaign, shoot (e48c30c5ea):
+  frameworks/cinema-and-hdr-finishing
+- moved or renamed: colour-grading/frameworks/colour-pipeline (100% alike):
+  frameworks/colour-pipeline
+- moved or renamed: colour-grading/frameworks/generated-footage-faults (98%
+  alike): frameworks/generated-footage-faults
+- moved or renamed: colour-grading/frameworks/hdr-and-wide-gamut (95% alike):
+  frameworks/hdr-and-wide-gamut
+- moved or renamed: colour-grading/frameworks/hdr-reference-levels (100%
+  alike): frameworks/hdr-reference-levels
+- moved or renamed: colour-grading/frameworks/looks-by-sector (100% alike):
+  frameworks/looks-by-sector
+- moved or renamed: colour-grading/frameworks/masters-and-spec (76% alike):
+  frameworks/masters-and-spec
+- moved or renamed: colour-grading/frameworks/measures-and-tolerances (99%
+  alike): frameworks/measures-and-tolerances
+- moved or renamed: colour-grading/frameworks/photosensitivity-flash-tests
+  (97% alike): frameworks/photosensitivity-flash-tests
+- moved or renamed: colour-grading/frameworks/platform-re-encoding (98%
+  alike): frameworks/platform-re-encoding
+- moved or renamed: colour-grading/frameworks/reading-scopes (98% alike):
+  frameworks/reading-scopes
+- moved or renamed: colour-grading/frameworks/skin-tone-range (98% alike):
+  frameworks/skin-tone-range
+- moved or renamed: colour-grading/frameworks/tool-fluency (93% alike):
+  frameworks/tool-fluency
+- moved or renamed: colour-grading/frameworks/two-engines (90% alike):
+  frameworks/two-engines
+- moved or renamed: colour-grading/library/h3/aces-2-output-ids-and-gamut (98%
+  alike): library/h3/aces-2-output-ids-and-gamut
+- moved or renamed: colour-grading/library/h3/aces-transforms (98% alike):
+  library/h3/aces-transforms
+- moved or renamed: colour-grading/library/h3/camera-curves (98% alike):
+  library/h3/camera-curves
+- moved or renamed: colour-grading/library/h3/chroma-and-illuminants (92%
+  alike): library/h3/chroma-and-illuminants
+- moved or renamed: colour-grading/library/h3/colour-scripts (100% alike):
+  library/h3/colour-scripts
+- moved or renamed: colour-grading/library/h3/container-tags (100% alike):
+  library/h3/container-tags
+- moved or renamed: colour-grading/library/h3/daleel-night-call-film (91%
+  alike): library/h3/daleel-night-call-film
+- moved or renamed: colour-grading/library/h3/day-for-night (94% alike):
+  library/h3/day-for-night
+- moved or renamed: colour-grading/library/h3/delivery-limits (96% alike):
+  library/h3/delivery-limits
+- moved or renamed: colour-grading/library/h3/dolby-vision-and-hdr-trims (98%
+  alike): library/h3/dolby-vision-and-hdr-trims
+- moved or renamed: colour-grading/library/h3/hdr-master-and-sdr-trim (100%
+  alike): library/h3/hdr-master-and-sdr-trim
+- moved or renamed: colour-grading/library/h3/index (100% alike):
+  library/h3/index
+- moved or renamed: colour-grading/library/h3/look-and-time-of-day (95%
+  alike): library/h3/look-and-time-of-day
+- moved or renamed: colour-grading/library/h3/looks-catalogue (100% alike):
+  library/h3/looks-catalogue
+- moved or renamed: colour-grading/library/h3/memory-colours (98% alike):
+  library/h3/memory-colours
+- moved or renamed: colour-grading/library/h3/phone-screens-and-peaks (95%
+  alike): library/h3/phone-screens-and-peaks
+- moved or renamed: colour-grading/library/h3/pipeline-for-a-source (100%
+  alike): library/h3/pipeline-for-a-source
+- moved or renamed: colour-grading/library/h3/relight-and-primaries (100%
+  alike): library/h3/relight-and-primaries
+- moved or renamed: colour-grading/library/h3/resolve-colour-management (100%
+  alike): library/h3/resolve-colour-management
+- moved or renamed: colour-grading/library/h3/rimal-phone-launch-pipeline (96%
+  alike): library/h3/rimal-phone-launch-pipeline
+- moved or renamed: colour-grading/library/h3/sahaab-hdr-or-sdr-decision (98%
+  alike): library/h3/sahaab-hdr-or-sdr-decision
+- moved or renamed: colour-grading/library/h3/tonemap-operators (100% alike):
+  library/h3/tonemap-operators
+- moved or renamed: colour-grading/library/h3/video-metadata-messages (96%
+  alike): library/h3/video-metadata-messages
+- moved or renamed: colour-grading/library/m8/alternatives-rejected (98%
+  alike): library/m8/alternatives-rejected
+- moved or renamed: colour-grading/library/m8/example-rimal-recut-handoff (95%
+  alike): library/m8/example-rimal-recut-handoff
+- moved or renamed: colour-grading/library/m8/ffmpeg-colour-filters (100%
+  alike): library/m8/ffmpeg-colour-filters
+- moved or renamed: colour-grading/library/m8/fusion-and-fairlight-touchpoints
+  (77% alike): library/m8/fusion-and-fairlight-touchpoints
+- moved or renamed: colour-grading/library/m8/grade-round-trip (98% alike):
+  library/m8/grade-round-trip
+- moved or renamed: colour-grading/library/m8/index (100% alike):
+  library/m8/index
+- moved or renamed: colour-grading/library/m8/measure-in-code (97% alike):
+  library/m8/measure-in-code
+- moved or renamed: colour-grading/library/m8/ocio-tools-and-lut-baking (100%
+  alike): library/m8/ocio-tools-and-lut-baking
+- moved or renamed: colour-grading/library/m8/open-colour-tools-stills (96%
+  alike): library/m8/open-colour-tools-stills
+- moved or renamed: colour-grading/library/m8/playbook-grade-handoff-and-qc
+  (97% alike): library/m8/playbook-grade-handoff-and-qc
+- moved or renamed: colour-grading/library/m8/probes-and-profiling (94%
+  alike): library/m8/probes-and-profiling
+- moved or renamed: colour-grading/library/m8/resolve-node-tree (98% alike):
+  library/m8/resolve-node-tree
+- moved or renamed: colour-grading/library/m8/resolve-studio-colour-tools (97%
+  alike): library/m8/resolve-studio-colour-tools
+- moved or renamed: colour-grading/playbooks/brand-across-media (100% alike):
+  playbooks/brand-across-media
+- gone with its agent (removed seat 59); not one of the five services: shoot,
+  creator, print and email craft (5159e0215e): playbooks/brief-the-shooter
+- moved or renamed: colour-grading/playbooks/build-a-look (100% alike):
+  playbooks/build-a-look
+- moved or renamed: colour-grading/playbooks/calibration-and-viewing (98%
+  alike): playbooks/calibration-and-viewing
+- moved or renamed: colour-grading/playbooks/client-review-session (89%
+  alike): playbooks/client-review-session
+- moved or renamed: colour-grading/playbooks/deliver-for-platforms (80%
+  alike): playbooks/deliver-for-platforms
+- moved or renamed: colour-grading/playbooks/deliver-hdr-or-not (95% alike):
+  playbooks/deliver-hdr-or-not
+- moved or renamed: colour-grading/playbooks/grade-a-film (96% alike):
+  playbooks/grade-a-film
+- moved or renamed: colour-grading/playbooks/grade-generated-footage (98%
+  alike): playbooks/grade-generated-footage
+- moved or renamed: colour-grading/playbooks/grade-to-the-real-place (100%
+  alike): playbooks/grade-to-the-real-place
+- moved or renamed: colour-grading/playbooks/hook-and-cover-frame (92% alike):
+  playbooks/hook-and-cover-frame
+- moved or renamed: colour-grading/playbooks/keep-the-product-true (100%
+  alike): playbooks/keep-the-product-true
+- moved or renamed: colour-grading/playbooks/match-shots (99% alike):
+  playbooks/match-shots
+- moved or renamed: colour-grading/playbooks/prove-consistency (100% alike):
+  playbooks/prove-consistency
+- moved or renamed: colour-grading/playbooks/resolve-node-finishing (97%
+  alike): playbooks/resolve-node-finishing
+- moved or renamed: colour-grading/playbooks/rework-after-refusal (92% alike):
+  playbooks/rework-after-refusal
+- moved or renamed: colour-grading/playbooks/secondary-grading (99% alike):
+  playbooks/secondary-grading
+- moved or renamed: colour-grading/playbooks/skin-and-dress (94% alike):
+  playbooks/skin-and-dress
+- moved or renamed: colour-grading/playbooks/variants-and-same-day (90%
+  alike): playbooks/variants-and-same-day
+- moved or renamed: colour-grading/playbooks/version-and-hand-off (88% alike):
+  playbooks/version-and-hand-off
+- moved or renamed: colour-grading/sources (96% alike): sources
+- moved or renamed: colour-grading/templates/grade-pass (91% alike):
+  templates/grade-pass
+- moved or renamed: colour-grading/tools (93% alike): tools
+- moved or renamed: colour-grading/uae (88% alike): uae

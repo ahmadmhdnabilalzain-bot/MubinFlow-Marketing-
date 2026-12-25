@@ -36,6 +36,16 @@ describe("a unit held for payment", () => {
     expect(await workRound(o)).toBe(1);
     expect((await getUnit(db, "u1"))!.state).toBe("done");
   });
+  it("frees only the unit the gate says yes to", async () => {
+    const { db, now, o } = await rig();
+    for (const id of ["u3", "u4"]) {
+      await enqueue(db, now, { id, client: "acme-co", kind: "work" });
+    }
+    await workRound(o);
+    expect(await releasePaidHeld(db, now, async (u) => ({
+      ok: u.id === "u4" }))).toBe(1);
+    expect((await getUnit(db, "u3"))!.state).toBe("held");
+  });
   it("leaves a unit held for another reason alone", async () => {
     const { db, now, pay, gate } = await rig();
     await enqueue(db, now, { id: "u2", client: "acme-co", kind: "work" });

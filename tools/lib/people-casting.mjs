@@ -8,6 +8,7 @@ import { acceptView, bibleOf, bibleText, filePerson, personOnFile, VIEWS,
   viewPrompt } from './people-cast.mjs';
 import { adultsOnly, AgeRefused } from './people-age.mjs';
 import { castFor } from './cast-of.mjs';
+import { peopleTalks } from './people-talk.mjs';
 import { judgeOf } from './people-verdict.mjs';
 import { pictureModel, VIEW_SIZES } from './people-render.mjs';
 import { keepTake, takeFiles, turnTake } from './people-shoot.mjs';
@@ -28,13 +29,20 @@ async function viewOf(o, { bible, id, view, before, scene }) {
         role: 'The same person as image 1, unchanged: ' }),
       judge: (bytes) => judgeOf(o, bytes, { question: acceptView(bible) }),
       keep: o.dir && ((t, v, turn) => keepTake(o.dir, t, v, turn)) });
+    const order = await peopleTalks({ job: o.job, dir: o.dir,
+      ask: o.d?.ask }).heard({
+      key: `view ${id} ${view.id}`, verdict: last.verdict,
+      bytes: last.bytes ?? `${n}` });
     if (last.verdict.believed) return { ...last, id: view.id };
-    task = changeTask(task, last.prompt, last.verdict.change);
+    task = changeTask(task, last.prompt, order ?? last.verdict.change);
   }
+  const ruled = await peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask })
+    .spent({ key: `view ${id} ${view.id}` });
   files.drop?.();
   if (last.verdict.underage) throw new AgeRefused(
     'the casting may show someone under age');
-  throw new Error(`the ${view.id} view of the person was not accepted`);
+  throw new Error(`the ${view.id} view of the person was not accepted${
+    ruled ? `; the manager ruled: ${ruled}` : ''}`);
 }
 
 async function cast(o, character, scene) {

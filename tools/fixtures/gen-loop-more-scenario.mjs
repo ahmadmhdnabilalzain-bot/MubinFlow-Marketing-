@@ -1,12 +1,10 @@
 #!/usr/bin/env node
-// Live scenario of four more sites on the loop (LEDGER 4ty, 4kg, 4ua):
+// Live scenario of three more sites on the loop (LEDGER 4ty, 4kg, 4ua):
 // the talk to the client (liveAsk's chatAsk over the real claudeAsk, the
-// gateway and the door), the package plan's live writer, a 3D model of
-// a product, and a floor-guidelines loop record. The model command and
-// the renders are fakes (USD 0). Part A: the shipped hold. Part B: the
-// hold open in a test config only.
+// gateway and the door), a 3D model of a product and a floor-guidelines
+// loop record. The model command and the renders are fakes (USD 0). Part
+// A: the shipped hold. Part B: the hold open in a test config only.
 //   node --import tsx tools/fixtures/gen-loop-more-scenario.mjs
-import { ruleAnswer } from "../lib/rule-read-standin.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -20,7 +18,6 @@ import { floorLoopRecord } from "../lib/gen-loop-floor.mjs";
 import { makeModel3d } from "../lib/asset-3d/photo-model.mjs";
 import { withUsage, writeCap } from "../lib/usage.mjs";
 
-const { liveWriter } = await import("../../packages/package-plan/src/live.ts");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "loop-more-"));
 process.env.MF_JOBS_ROOT = path.join(tmp, "jobs");
 process.env.MF_CLAUDE_UNCAPPED_FILE = path.join(tmp, "u.json");
@@ -41,38 +38,13 @@ async function talk(title, config) {
     claudeAsk(a)), { config, services: ["website"],
     usage: { job, role: "account-manager", service: "website" },
     onRecord: (r) => recs.push(r) });
-  const r = await ask({ model: "claude-sonnet-5-6", system: "Ask the "
+  const r = await ask({ work: 'live-proof',
+    model: "claude-sonnet-5-6", system: "Ask the "
     + "client one question.", task: "the business read is unclear" });
   say(`TALK ${title}: ${calls.slice(before).map((c) => `${c.step}@${
     c.model}`).join(" ")}; answer ${JSON.stringify(r.text.slice(0, 30))}`);
   say(`  record: ${recs[0].status}, pool ${recs[0].pool.segments.map(
     (s) => s.id).join(",")}`);
-}
-
-async function plan(title, config) {
-  const sent = [];
-  const post = async (q) => {
-    if (q.body.includes("Rule read.")) {
-      const said = JSON.parse(q.body).messages.map((m) => [m.content].flat()
-        .map((c) => c.text ?? c).join("")).join("");
-      return { status: 200, body: JSON.stringify({ content: [{ text:
-        ruleAnswer(said) }] }) };
-    }
-    sent.push(q.body.includes("Review against")
-      ? "review" : "draft");
-  const rev = q.body.includes("Review against");
-  const text = rev ? JSON.stringify({ adjustments: [], checked: [...q.body
-    .matchAll(/## segment ([^\s\\]+)/g)].map((m) => ({ segment: m[1],
-    reason: "read" })) }) : JSON.stringify({ hook: "Sleep safe tonight",
-    cover: "Safe cots", beats: [{ t: 0, picture: "cot", voice: "Sleep safe",
-      text: "Cot" }, { t: 2, picture: "room", voice: "A cot for every "
-      + "night", text: "" }] });
-  return { status: 200, body: JSON.stringify({ content: [{ text }] }) }; };
-  const w = liveWriter({ key: "k", direction: "d", post, loop: { config } });
-  const out = await w.write({ id: "r1", kind: "reel", durationS: 18,
-    slides: null, language: "en", topic: "safe cots" }).catch((e) => e);
-  say(`PLAN ${title}: model calls ${sent.join(",")}; ${out.hook
-    ? `plan made: ${out.hook}` : `not made: ${out.message}`}`);
 }
 
 async function model3d(title, config) {
@@ -81,6 +53,7 @@ async function model3d(title, config) {
     `INT-more-3d-${title}`), 100);
   const r = await makeModel3d("a baby cot", `J-3d-${title}`, {
     service: "website", config,
+    folder: { dir: path.join(tmp, `3d-${title}`) },
     premake: unpausedGate(), ask: (a) => withUsage({ job: `INT-more-3d-${
       title}`, step: `model-3d-${a.step}`, role: "generation-specialist",
     service: "website" }, () => claudeAsk(a)),
@@ -97,7 +70,6 @@ for (const [t, c] of [["held", loopConfig()], ["open", open]]) {
   say(`PART ${t === "held" ? "A: the shipped hold" : "B: hold open "
     + "(test config only)"}`);
   await talk(t, c);
-  await plan(t, c);
   await model3d(t, c);
   say();
 }

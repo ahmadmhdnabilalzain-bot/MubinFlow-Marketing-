@@ -4,7 +4,8 @@
     "A new one fails tools/meaning-check.test.mjs until it is classed:",
     "a word hit is a note to the rule reader, never a drop; only exact",
     "facts and actions refuse. docs/verification/meaning-check.md lists",
-    "the checks still to move."
+    "the checks still to move.",
+    "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning."
   ],
   "files": [
     "packages/ai-visibility/src/llms-txt.ts",
@@ -224,6 +225,8 @@
     "tools/lib/social-people.mjs",
     "tools/lib/social-piece-faults.mjs",
     "tools/lib/social-positioning.mjs",
+    "tools/lib/talk-channels.mjs",
+    "tools/lib/talk-guard.mjs",
     "tools/lib/ui-bans-rules-a.mjs",
     "tools/lib/ui-bans-rules-b.mjs",
     "tools/lib/ui-bans-rules-d.mjs",

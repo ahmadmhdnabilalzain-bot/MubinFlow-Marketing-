@@ -110,7 +110,16 @@ function why(doc: object): string {
 
 async function fileOne(h: ProdHost, client: string, job: string,
   docs: string, name: Name): Promise<void> {
-  let body = readJson(path.join(docs, `${name}.json`));
+  // the writers' talks stay in the order folder and on the step's record,
+  // and one still open holds the record back
+  let { talks, ...body } = readJson(path.join(docs,
+    `${name}.json`)) as Record<string, unknown>;
+  const open = ((talks ?? []) as { id: string; state: string }[])
+    .filter((t) => t.state !== "confirmed");
+  if (open.length > 0) {
+    throw new Error(`card records: ${name}: talk ${open.map((t) => t.id)
+      .join(", ")} is not confirmed`);
+  }
   if (name === "card-preview") {
     body = await withPictures(h, client, docs, body);
   }

@@ -26,7 +26,7 @@ import { stepPreload, type ArtifactInfo } from "./preload";
 import { asData, buildSystemPrompt } from "./prompt";
 import { buildFirstMessage } from "./standards";
 import { scrub, scrubText } from "./scrub";
-import { toolNamesFor } from "./subsets";
+import { toolNamesFor, loopOf } from "./subsets";
 import { makeDispatch, nativeTools, sessionTools } from "./tools";
 import type {
   ModelSession, RunEvent, RunLimits, RunSink, SessionEnd,
@@ -242,7 +242,8 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       artifactInfo(cfg.root, t.artifact)))}`;
   const only = toolNamesFor(cfg.root, agent.id, t);
   const tools = sessionTools(agent, only);
-  const native = nativeTools(agent);
+  // a talk turn reaches no paid search either
+  const native = loopOf(t) === "talk-turn" ? [] : nativeTools(agent);
   const budget = new Budget(cfg.limits, agent.model, system.length
     + first.length + JSON.stringify(tools).length);
   record({ kind: "start", at: startedAt, system, task: first,

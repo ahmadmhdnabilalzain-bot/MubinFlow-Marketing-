@@ -3,6 +3,7 @@
 // live form. It reads the order file and its build, calls the coded
 // steps of packages/site-deploy and records what happened on the order.
 // deps: { env, http, options (DeployOptions), bundle, tell, tools }.
+import { orderTalkProblems } from './talk-gate.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -128,6 +129,8 @@ export function arabicOnlyWordless(order) {
 /** Why the live step cannot start: access, domain, the approved page. */
 function blocked(ctx) {
   const { order, file, deps } = ctx;
+  const open = orderTalkProblems(order, ctx.jobsRoot);
+  if (open.length) return open.join('; ');
   const changed = releaseProblems(order, path.resolve(file),
     { copy: deliveredCopy(ctx.jobNumber) });
   if (changed.length) return changed.join('; ');

@@ -16,6 +16,7 @@ import { symbolPorts } from './logo-symbol-ports.mjs';
 import { judgingOpenHere } from './judging-hold.mjs';
 import { READER } from './people-read.mjs';
 import { writeBrief } from './logo-brief.mjs';
+import { talksAt } from './talks.mjs';
 import { writeSignedBrief } from './logo-run.mjs';
 
 const ACTIONS = ['logo-mark', 'colour-type'];
@@ -52,7 +53,7 @@ export function routeWriter({ job, orderFile, onAnswer, dir,
         if (dir) roundMeter(dir)('calls');
         const { text: system } = buildSystem('logo-designer');
         return ask({ ...c, system: `${system}\n\n${c.system}` });
-      }));
+      }), { folder: dir && { dir } });
     if (r.held) {
       throw new Error('logo routes: review held (4ts); the draft is not '
         + 'final');
@@ -68,7 +69,8 @@ const readBack = ({ job, dir, call = raw }) => async (png) => {
   roundMeter(dir)('calls');
   const r = await withUsage({ job, dir, root: dir, step: 'logo-read-back',
     role: 'quality-reviewer', service: 'logo-and-identity',
-    actions: ACTIONS }, () => call({ model: READER, actions: ACTIONS,
+    actions: ACTIONS }, () => call({ channel: 'lettering-judge',
+      model: READER, actions: ACTIONS,
     system: 'You report what is written in a picture, and nothing else.',
     task: 'What name is written here? Reply with the name only.',
     files: [{ name: 'logo.png', type: 'image/png', bytes: png }] }));
@@ -104,8 +106,12 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
       service: 'logo-and-identity', actions: ['client-brief'] }, fn);
   };
   const ask = orderAsk(call, orderFile);
+  const at = path.join(dir, 'brief-talks.json');
+  const { talks, save } = talksAt(at);
+  fs.mkdirSync(jobDir, { recursive: true });
   return () => writeBrief({ id: `${job}:logo-brief`, facts, agents: AGENTS,
-    generate: generateWith,
+    talks, save,
+    generate: generateWith, folder: { dir: jobDir },
     write: (c) => metered(`logo-brief-${c.step}`, 'client-onboarding',
       () => ask(c)),
     seat: (q, doc) => {

@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import { MarketingOwner, MarketingRef } from "./marketing-fields";
 import { MARKETING_ARABIC_REVIEWERS } from "./marketing-product-review";
+import { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
 import { marketingSeatsAbove } from "./marketing-seats";
 import {
   MarketingLedgerPoint, MarketingPoint, MarketingPointAnswer,
@@ -148,9 +149,9 @@ function checkSignOff(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
     fail(ctx, ["signOff"], `${e.id} has no sign-off in the catalogue`);
   } else if (env.signOff && env.signOff.by !== signer
     && !(marketingSeatsAbove(signer).includes(env.signOff.by)
-      && (env.returns ?? 0) >= 2)) {
+      && (env.returns ?? 0) >= MARKETING_TALK_ROUNDS)) {
     fail(ctx, ["signOff", "by"], `${e.id} is signed off by ${signer}, or `
-      + "after two returns by the seat above (LEDGER 4rd)");
+      + "after three returns by the seat above (LEDGER 4rd)");
   }
   const needs = env.status === "signed-off" || env.status === "released";
   if (needs && signer !== null && !env.signOff) {

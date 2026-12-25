@@ -5,6 +5,7 @@
 // are the harness's own: plain Sonnet calls with no knowledge, no tools
 // and no Opus. Every call logs expected and actual cost; nothing is
 // capped (4ui), an overrun is flagged.
+import 'tsx';
 import { spawnClaude } from "./lib/claude-spawn.mjs";
 import { withKnowledge, withPassages } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";

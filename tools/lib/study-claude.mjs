@@ -1,4 +1,4 @@
-// The one Claude call of the profile study (LEDGER 4um, 4ox): still
+// The Claude calls of the profile study (LEDGER 4um, 4ox): still
 // pictures and text, never frames. Through claudeAsk, so the gateway,
 // the door and spawnClaude apply; no cap stops it (4ui).
 import fs from 'node:fs';
@@ -16,13 +16,14 @@ export const SERVICE = 'social-content';
 
 /** One Claude call on still pictures and text: { text, costUsd }. */
 export function askClaude({ task, stills = [], system = '', root,
-  model = modelOfAgent('marketing-analyst') }) {
+  role = 'marketing-analyst', model = modelOfAgent(role), channel }) {
   const files = stills.map((f) => ({ name: path.basename(f),
     bytes: new Uint8Array(fs.readFileSync(f)) }));
   return withUsage({ actions: ACTIONS,
     job: JOB, step: 'social-study',
-    role: 'marketing-analyst', service: SERVICE,
+    role, service: SERVICE,
     ...(root ? { root } : {}) }, () => claudeAsk({
+    ...(channel ? { channel } : { work: 'research-dossier' }),
     model, system, task, files }));
 }
 

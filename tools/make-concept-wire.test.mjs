@@ -76,6 +76,10 @@ test('4qo: a five that loses twice is recorded as lost, sent back only '
   assert.equal(order.barTest.oursWins, false);
   assert.equal(order.barTest.rounds, 2);
   assert.ok(order.barTest.narrow.length > 0);
+  const talk = order.records.at(-1).talks.find((t) => t.channel
+    === 'concept-bar');
+  assert.deepEqual([talk.asker, talk.to, talk.state],
+    ['creative-director', 'copywriter', 'confirmed']);
 });
 
 test('narrowOf marks our concepts ranked below the fresh best', () => {
@@ -91,6 +95,11 @@ test('4qh: a concept the editor marks narrow reaches the maker marked, '
   const { seen, r, order } = await made('wire-narrow', { narrow: [2] });
   assert.equal(r.code, 0, r.out);
   assert.deepEqual(order.barTest.narrow, [2]);
+  // the director read the editor's mark and took it
+  const talk = order.records.at(-1).talks.find((t) => t.channel
+    === 'concept-edit');
+  assert.deepEqual([talk.asker, talk.to, talk.state],
+    ['creative-director', 'copywriter', 'confirmed']);
   assert.match(seen[0].system, /"narrow":true/);
   assert.match(seen[0].system, /MAY rewrite it/);
   assert.doesNotMatch(seen[0].system, /keeping the council's IDEA/);

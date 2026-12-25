@@ -19,11 +19,12 @@ import { languagesOf } from './social-languages.mjs';
 import { layoutStep } from './social-layout-seam.mjs';
 import { makeTagged } from './social-order-form.mjs';
 import { root } from './social-order-kept.mjs';
+import { orderTalks } from './talk-seat.mjs';
 
 export function contextDoors(k) {
   const {
     base, job, jobsRoot, catalogue, brandOf, hashtags, memory, filesGiven,
-    designer, given, plainBrief
+    designer, given, plainBrief, talkSeat
   } = k;
   const agents = keepsForm(signedWriter(byPieceAgents(inTerms(
     carryRetrieved(given)))));
@@ -73,7 +74,16 @@ export function contextDoors(k) {
   const lay = designer && layoutStep({ designer, door, briefOf, brandFor });
   const tagged = makeTagged({ hashtags, agents, door, briefOf,
     catalogue });
+  // the order's talks between our agents, kept with its work, and the
+  // seat each side of one is asked by
+  const talksOf = (c, o) => orderTalks(base, c, o);
+  const talkSay = (c, o) => (role, step, task, channel) => {
+    if (!talkSeat) throw new Error('this order has no seat for its talks');
+    return door(`social-talk-${step}`, role, c, o,
+      () => talkSeat(task, channel));
+  };
   return {
+    talksOf, talkSay,
     agents, jobOf, clientFiles, catFor, door, matrix, org, names, dir,
     sidecar, filed, written, mem, remembered, briefOf, brandFor, langsOf,
     gated, lay, tagged

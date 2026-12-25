@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"he085f313ff",
+   "hash":"h9aff684b21",
    "tags":[
    "frameworks","playbook","agency","client","read","price","checklist",
    "pricing"
@@ -472,14 +472,14 @@
   ]},
   {"file":
    "consult-answer.md",
-   "hash":"h5d2c193aab",
+   "hash":"h756ad641ef",
    "tags":[
-   "answering","account","client","decision","round","send","third",
-   "characters"
+   "answering","account","client","decision","round","reasons","consult",
+   "contract"
   ],"sections":[
-   [1,1,"Answering a consult in 600 characters"],
+   [1,1,"Answering a consult"],
    [8,2,"The method"],
-   [25,2,"Worked example (invented business)"]
+   [19,2,"Worked example (invented business)"]
   ]},
   {"file":
    "contract-terms.md",

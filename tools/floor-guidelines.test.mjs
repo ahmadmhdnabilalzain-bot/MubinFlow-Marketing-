@@ -37,12 +37,19 @@ const draft = (p) => {
 };
 const seat = (vendor, model, say) => ({ id: vendor, vendor, model,
   ask: async (a) => ({ text: say(a.prompt), costUsd: 0.25 }) });
+const talked = (p) => JSON.parse(/^[A-Z]+:\\n(.*)\\n/.exec(p)[1])
+  .map((t) => t.id);
+const have = (p, say) => p.startsWith('RULINGS:')
+  ? JSON.stringify({ have: talked(p) }) : say();
 export const floorSeats = () => ({
   writer: seat('anthropic', ${JSON.stringify(MODEL)},
-    (p) => JSON.stringify(draft(p))),
-  checker: seat('anthropic', 'claude-opus-5-5', (p) => JSON.stringify({
-    verdicts: JSON.parse(/GUIDELINES:\\n(.*)\\n/.exec(p)[1]).guidelines
-      .map((g) => ({ id: g.id, ok: ${refuse} !== true, why: 'no' })) })) });
+    (p) => have(p, () => JSON.stringify(draft(p)))),
+  checker: seat('anthropic', 'claude-opus-5-5', (p) => have(p, () =>
+    JSON.stringify({ verdicts: JSON.parse(/GUIDELINES:\\n(.*)\\n/
+      .exec(p)[1]).guidelines.map((g) => ({ id: g.id,
+      ok: ${refuse} !== true, why: 'no' })) }))),
+  ruler: seat('anthropic', 'claude-opus-5-5', (p) => JSON.stringify({
+    rulings: talked(p).map((id) => ({ id, keep: false, why: 'no' })) })) });
 `);
   return f;
 };

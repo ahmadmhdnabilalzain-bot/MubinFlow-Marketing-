@@ -5,6 +5,7 @@
 // floor guidelines are named gaps and are not called.
 //   node --import tsx tools/w-makers-live.mjs <scratch-dir> [--live]
 // Without --live nothing is called (dry).
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { main as flowMain } from './visual-flow.mjs';
@@ -34,7 +35,8 @@ const doc = `${SRC}/docs/website-concept.json`;
 const rec = (artifact, kind) => ({ artifact, role: 'creative-director',
   kind, model: 'scratch', round: 1, started: '2026-12-20T08:00:00.000+04:00',
   finished: '2026-12-20T08:00:01.000+04:00', files: [doc], findings: 0,
-  points: [], returns: 0, decidedBy: null, done: true, costUsd: 0,
+  points: [], talks: [], returns: 0,
+  decidedBy: null, done: true, costUsd: 0,
   orderFileVersion: 1 });
 const cdoc = JSON.parse(fs.readFileSync(doc, 'utf8'));
 const pdoc = path.join(dir, 'concept-preview.json');

@@ -11,6 +11,7 @@ import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { reviewFile, systemText } from '../media-review.mjs';
+import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
 import { MODEL } from './concept-bench.mjs';
@@ -23,7 +24,11 @@ import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
-import { afterChanges, roundOf } from './picture-remake.mjs';
+import { afterChanges, heard, pointsOf, roundOf }
+  from './picture-remake.mjs';
+import { byRuling, composedTalk, reviewTalk, talksOf }
+  from './picture-talk.mjs';
+import { spokeOf, wasRuled } from './talk-seats.mjs';
 import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
 import { directorSignOff } from './visual-flow-make.mjs';
@@ -74,7 +79,9 @@ export const approvedFor = (review, version) =>
 export function signRecord(order, made, { model, reviewFile: file }) {
   const rec = directorSignOff(order, { ...made, role: SIGNER },
     { version: made.orderFileVersion ?? 1, model });
-  return { ...rec, reviewFile: file, reviewFiles: undefined,
+  // every record names its talks, none of them too
+  return { ...rec, talks: talksOf(order, made.artifact), reviewFile: file,
+    reviewFiles: undefined,
     ...(made.design ? { design: made.design } : {}) };
 }
 
@@ -148,7 +155,8 @@ export async function reviewOf(order, step, made, file, ctx) {
   const r = await withUsage({ actions: ACTIONS,
     job: ctx.jobNumber, step: `${step}-review`,
     role: SIGNER, service: 'website', root: ctx.deps.jobsRoot,
-    spend: order.spend }, () => ctx.deps.ask({ model: MODEL,
+    spend: order.spend }, () => ctx.deps.ask({ channel: 'picture-judge',
+      model: MODEL,
     system: systemText(SIGNER, []),
     task: taskOf(order, step, version) + moving, files, notesRoot,
     step: 'review' }));
@@ -172,15 +180,19 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
       message: `${step}: no made picture step to judge` };
   }
   // the judged-run list (4wq) stands after any lift
-  const held = heldWhy(judgingHeld(), loopConfig(),
+  const held = heldWhy(judgingHeld(), deps?.loopCfg ?? loopConfig(),
     unlisted(order.orderId, currentScope()));
   if (held) {
     return wait(step, `waits for the creative director's review: ${held}`);
   }
   if (!deps?.ask) return wait(step, 'no creative director seat is '
     + 'connected');
-  const sign = (m, by = { model: m.model, reviewFile: m.files[0] }) =>
-    signStep({ file, step, flow }, m, by);
+  // nothing is signed over a talk the director has not ended
+  const sign = async (m, by = { model: m.model, reviewFile: m.files[0] }) => {
+    const of = { file, step, made: m, jobNumber, deps };
+    if (m.composed) await composedTalk(of);
+    return signStep({ file, step, flow }, m, by);
+  };
   // a composition holds no picture to judge: only its sign-off is owed
   if (made.composed) {
     const done = await sign(made);
@@ -193,10 +205,21 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     if (e instanceof FilmWatchHeld) return wait(step, e.message);
     throw e;
   }
-  if (!approvedFor(r.text, r.version)) {
+  const ok = approvedFor(r.text, r.version);
+  const talk = await reviewTalk({ file, step, made, jobNumber, deps },
+    { ...r, ok, points: pointsOf(r.text) });
+  stampTalk(r.out, talk);
+  if (!ok && wasRuled(talk) && talk.state === 'confirmed'
+    && spokeOf(talk, r.version)) {
+    return byRuling({ file, step, made, r, talk, sign, flow, jobNumber,
+      deps });
+  }
+  if (!ok) {
     return afterChanges({ file, step, order, made, review: r.text, flow,
       jobNumber, deps, sign });
   }
   const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
+  // the director's review, as it came, is its word on the talk
+  await heard(file, step, { settled: true, words: r.text }, deps);
   return sign(made, { model, reviewFile: r.out });
 }

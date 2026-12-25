@@ -7,8 +7,8 @@ import { act, rig, stub } from "./social-order-kit";
 async function delivered(sold: boolean) {
   const s = stub();
   // the kit fills in the posts bought; take it out for the unsold order
-  s.facts.perPeriod = sold
-    ? { static: 1, carousel: 1, motion: 1 } : undefined;
+  if (sold) s.facts.perPeriod = { static: 1, carousel: 1, motion: 1 };
+  else delete s.facts.perPeriod;
   const r = rig(s);
   await r.tick();
   for (const id of ["p1", "p2", "p3"]) {

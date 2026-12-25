@@ -2,7 +2,7 @@
 // of a paper with several reviewers (the win-plan: the recommendation
 // has the strategist alone) review one document; points are data; a
 // reviewer answers for its own earlier points; the maker answers every
-// blocking point; the signer decides after two returns; reviewers who
+// point and note; the signer decides after three returns; reviewers who
 // agreed and whose part is untouched are not asked again.
 import { describe, expect, it } from "vitest";
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
@@ -13,6 +13,8 @@ import {
 import {
   CLIENT, PERIOD, getDoc, m2aRig, runFor, said, storeDoc, submission,
 } from "./m2a-kit";
+import { moveOf } from "./talk-kit";
+import { talks } from "./talk-share-b-kit";
 
 const ART = "win-plan";
 const WHO: string[] = [...MARKETING_ARTIFACTS.find((a) => a.id === ART)!
@@ -36,10 +38,12 @@ async function review(r: Rig, agent: string, v: number, input: object) {
     ref: ref(v), note: `Position of ${agent}.`, ...input }));
 }
 async function decide(r: Rig, v: number, decision: string,
-  openItems: unknown[] = []) {
+  openItems: unknown[] = [], settled: string[] = []) {
   const x = await runFor(r, "managing-director", "sign-off", ART, v);
   return ASK(await x.host.call("signoff_decide", { client: CLIENT,
-    ref: ref(v), kind: "sign-off", decision, openItems }));
+    ref: ref(v), kind: "sign-off", decision, openItems,
+    ...(settled.length === 0 ? {} : { closes: settled.map((point) =>
+      ({ point, how: "fixed", words: "Seen in this version." })) }) }));
 }
 /** Rewords the first text of a row, so the section reads as changed. */
 function retext(row: Record<string, unknown>, v: number) {
@@ -107,13 +111,20 @@ describe("three reviewers, one blocking point and two notes each", () => {
         .toBe(true);
       const bare = await revise(r, 1, [SUM], []).catch((e) => e);
       expect(String(bare.message)).toMatch(/^unanswered-points|answer every/);
-      await revise(r, 1, [SUM, "better", "noneDo"],
-        [...WHO.keys()].map((i) => `p${i}-b`).concat("s1-1"));
+      // every point and note is answered, taken or not
+      await revise(r, 1, [SUM, "better", "noneDo"], [...WHO.keys()]
+        .flatMap((i) => [`p${i}-b`, `p${i}-n1`, `p${i}-n2`])
+        .concat("s1-1"));
       expect(await stepsOf(r)).toEqual(WHO.map((w) =>
         `review ${w} v2`).sort());
       for (const [i, w] of WHO.entries()) {
         expect((await review(r, w, 2, { touches: [OF[i]],
-          closes: [{ point: `p${i}-b`, how: "fixed" }],
+          closes: [{ point: `p${i}-b`, how: "fixed",
+            words: "Seen in this version." },
+            { point: `p${i}-n1`, how: "not-fixed",
+              words: "Seen in this version." },
+            { point: `p${i}-n2`, how: "not-fixed",
+              words: "Seen in this version." }],
           points: [point(`p${i}-n3`, "note", SUM)] })).ok).toBe(true);
       }
       const two = await env(r, 2);
@@ -124,7 +135,9 @@ describe("three reviewers, one blocking point and two notes each", () => {
       expect(said(await decide(r, 2, "pass"))).toMatch(/Record each open/);
       const items = open.map((p) => ({ item: p.text, owner:
         MAKER, due: "2026-12-20", point: p.id }));
-      expect((await decide(r, 2, "pass", items)).ok).toBe(true);
+      // the signer's own reason of version 1 is closed in its words
+      const got = await decide(r, 2, "pass", items, ["s1-1"]);
+      expect(got.ok, JSON.stringify(got)).toBe(true);
       const done = await env(r, 2);
       expect(done.status).toBe("signed-off");
       expect(done.openItems.length).toBe(9);
@@ -157,8 +170,32 @@ describe("three reviewers, one blocking point and two notes each", () => {
     }, 120_000);
 });
 
+const ok = (a: { ok: boolean; message?: string }) =>
+  expect(a.ok, a.message).toBe(true);
+
+/** The talk on a point of the third return: the manager rules on it, and
+ * the other side confirms the ruling. Who opened the talk and decided it
+ * confirms nothing of their own. */
+async function ruled(r: Rig, point: string) {
+  const find = async () => (await talks(r, "return")).find(
+    (t) => t.question.startsWith(`${point}:`))!;
+  const t = await find();
+  expect(t.ruler).toBe("managing-director");
+  ok(await (await moveOf(r, t.id, t.ruler!)).host.call("consult_answer",
+    { client: CLIENT, consult: t.id, answer: "Give the basis, it stands." }));
+  expect((await find()).state).not.toBe("confirmed");
+  for (const who of [t.asker, t.to]) {
+    const a = await (await moveOf(r, t.id, who)).host.call("talk_close",
+      { client: CLIENT, talk: t.id, settled: true,
+        words: "I have the ruling." });
+    const own = who === t.asker && who === t.ruler;
+    expect(a.ok, a.ok ? "" : a.message).toBe(!own);
+  }
+  expect((await find()).state).toBe("confirmed");
+}
+
 describe("a point kept not fixed twice", () => {
-  it("gives the step to the signer, and a third return escalates",
+  it("gives the step to the signer; a third return is ruled on",
     async () => {
       const r = await rig();
       for (const [i, w] of WHO.entries()) {
@@ -171,21 +208,30 @@ describe("a point kept not fixed twice", () => {
       for (const w of WHO) {
         const own = w === WHO[0];
         expect((await review(r, w, 2, { touches: [SUM],
-          ...(own ? { closes: [{ point: "k1", how: "not-fixed" }] }
+          ...(own ? { closes: [{ point: "k1", how: "not-fixed",
+            words: "Seen in this version." }] }
             : {}) })).ok).toBe(true);
       }
       expect((await env(r, 2)).reviews[0]!.verdict).toBe("change");
       await decide(r, 2, "return",
-        [{ item: "The figure still has no basis", owner: MAKER }]);
+        [{ item: "The figure still has no basis", owner: MAKER }],
+        ["s1-1"]);
       await revise(r, 2, [SUM], ["k1", "s2-1"]);
-      const three = await env(r, 3);
-      expect(three.returns).toBe(2);
-      expect(await stepsOf(r)).toEqual(["sign-off managing-director v3"]);
+      // Two returns: the reviewers are still asked, a third round.
+      for (const w of WHO) {
+        const own = w === WHO[0];
+        expect((await review(r, w, 3, { touches: [SUM],
+          ...(own ? { closes: [{ point: "k1", how: "not-fixed",
+            words: "Still no basis." }] } : {}) })).ok).toBe(true);
+      }
       expect((await decide(r, 3, "return", [{ item: "Fix k1 first",
-        owner: MAKER }])).ok).toBe(true);
+        owner: MAKER }], ["s2-1"])).ok).toBe(true);
       const l = await r.ports.notify.list(CLIENT, { kind: "operator" });
       expect(l.ok && l.items.length).toBeGreaterThan(0);
-      expect((await env(r, 3)).returns).toBe(3);
+      await revise(r, 3, [SUM], ["k1", "s3-1"]);
+      expect((await env(r, 4)).returns).toBe(3);
+      expect(await stepsOf(r)).toEqual(["sign-off managing-director v4"]);
+      await ruled(r, "s3-1");
     }, 120_000);
 });
 
@@ -201,7 +247,8 @@ describe("a new blocking point with no ground", () => {
     await revise(r, 1, [SUM], ["g1", "s1-1"]);
     return r;
   };
-  const closes = [{ point: "g1", how: "fixed" }];
+  const closes = [{ point: "g1", how: "fixed",
+    words: "Seen in this version." }];
   it("is refused with the reason, and a note is allowed", async () => {
     const r = await later();
     const w = WHO[0]!;

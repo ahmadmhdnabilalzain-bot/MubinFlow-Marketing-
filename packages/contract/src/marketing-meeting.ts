@@ -5,6 +5,7 @@
 // record the host keeps. Hosts decide who may do what; the schemas
 // only say what a well-formed input looks like.
 import { z } from "zod";
+import { MarketingUsedRows } from "./marketing-used";
 import { IsoDate, Timestamp, text } from "./primitives";
 import {
   MarketingOwner, MarketingPeriod, MarketingRef, marketingProse,
@@ -56,6 +57,7 @@ export type MarketingMeetingCallInput =
 
 /** An attendee's words for one round, and ideas if the kind has them. */
 export const MarketingMeetingContributeInput = z.strictObject({
+  used: MarketingUsedRows,
   client,
   meeting,
   text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
@@ -81,14 +83,14 @@ export const MarketingMeetingDissent = z.strictObject({
 export type MarketingMeetingDissent =
   z.infer<typeof MarketingMeetingDissent>;
 
-/** The chair closes the meeting: what was decided, who does what by
- * when, and who disagreed. */
+/** The chair closes the meeting: what was decided and who does what by
+ * when. Who disagreed is each attendee's own word, in their talk. */
 export const MarketingMeetingCloseInput = z.strictObject({
+  used: MarketingUsedRows,
   client,
   meeting,
   decisions: z.array(text(1, 300)),
   actions: z.array(MarketingMeetingAction),
-  dissent: z.array(MarketingMeetingDissent),
 });
 export type MarketingMeetingCloseInput =
   z.infer<typeof MarketingMeetingCloseInput>;
@@ -121,6 +123,16 @@ export const MarketingMeetingClosed = z.strictObject({
 });
 export type MarketingMeetingClosed = z.infer<typeof MarketingMeetingClosed>;
 
+/** What the chair's close says, kept until each attendee has confirmed
+ * the decisions or recorded dissent. */
+export const MarketingMeetingProposed = z.strictObject({
+  at: Timestamp,
+  decisions: z.array(text(1, 300)),
+  actions: z.array(MarketingMeetingAction),
+});
+export type MarketingMeetingProposed =
+  z.infer<typeof MarketingMeetingProposed>;
+
 /** The record of a meeting the host keeps, one for each id. */
 export const MarketingMeeting = z.strictObject({
   id: MarketingId,
@@ -138,6 +150,7 @@ export const MarketingMeeting = z.strictObject({
   state: z.enum(["open", "closed"]),
   contributions: z.array(MarketingMeetingContribution),
   closed: MarketingMeetingClosed.optional(),
+  proposed: MarketingMeetingProposed.optional(),
 }).superRefine((m, ctx) => {
   if ((m.state === "closed") !== (m.closed !== undefined)) {
     ctx.addIssue({ code: "custom", path: ["closed"],

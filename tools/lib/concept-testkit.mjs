@@ -2,6 +2,8 @@
 // fictional council run for our own site's order, the document its
 // creative director's team submits, and scripted answers for the blind
 // bench and the director's review. Nothing here is paid.
+import { JUDGE_SYSTEM } from './bar-judge.mjs';
+import { had } from './had-testkit.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { session } from './make-testkit.mjs';
@@ -190,12 +192,30 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
     // the seat says how it met each point the door carried (5af)
     const answered = (a) => ({ ...a, text: `${a.text}${barAnswer(k)}` });
     o.doors.push({ agent: k.agent, prefix: k.prefix, task });
-    o.calls.push(/^\[THE CLIENT/.test(task) ? 'create'
+    o.calls.push(/^Confirm or not\./.test(task) ? 'take'
+      : /^\[THE CLIENT/.test(task) ? 'create'
       : /^Apply every/.test(task) ? 'edit' : /^My website/.test(task)
         ? 'fresh' : /^The client's site/.test(task) ? 'judge'
           : /^Ten/.test(task) ? 'bench' : /^Read the five/.test(task)
             ? 'independent' : /^\[DATA concept/.test(task) ? 'distinct'
               : 'review');
+    // the blind judge keeps its narrowing to the end, and is upheld
+    if (system === JUDGE_SYSTEM && task.startsWith('Confirm or not.')) {
+      return answered({ ...base,
+        text: '{"settled":false,"words":"they still read narrow"}' });
+    }
+    if (task.startsWith('Rule on this talk')) {
+      return answered({ ...base,
+        text: '{"stands":true,"words":"the narrowing stands"}' });
+    }
+    if (task.startsWith('Say whether you have this ruling')) {
+      return answered({ ...base, text: had('I have the ruling.') });
+    }
+    // the director takes what the editor changed
+    if (task.startsWith('Confirm or not.')) {
+      return answered({ ...base,
+        text: '{"settled":true,"words":"taken"}' });
+    }
     if (WIRE.test(task)) {
       return answered({ ...base, text: wireAnswer(task, o) });
     }

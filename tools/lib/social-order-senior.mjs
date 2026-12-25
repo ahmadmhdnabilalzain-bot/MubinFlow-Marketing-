@@ -2,6 +2,7 @@
 // to what it returns, by the approval matrix.
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
+import { talksAt } from './talks.mjs';
 import { receiptFaults } from './social-receipt.mjs';
 import { jobDir } from './social-pictures.mjs';
 import {
@@ -43,9 +44,10 @@ export function seniorSeam(k) {
       if (broken.length) return { ok: false, reasons: broken };
       const notes = await watchFor?.() ?? [];
       const seatBrief = notes.length ? { ...b, watchFor: notes } : b;
+      const at = path.join(dir(c, o), `talks-${p.id}.json`);
+      const { talks, save } = talksAt(at);
       const ask = async (i) => {
-        if (i.kind === 'consult') return { stance: 'approve',
-          reasons: [] };
+        if (i.kind !== 'review') return k.talkAsk(i, JSON.stringify(cur));
         // the seat sees the post's picture; a film it judges from its
         // written description (made once, reused) and the figures code
         // measured, never frames (fix-seat-film, LEDGER 4or)
@@ -66,8 +68,7 @@ export function seniorSeam(k) {
         const a = await door('social-seat', i.seat, c, o,
           () => agents.seat(seatBrief, read, i.seat, facts, pics));
         if (!a.ok) reasons = a.reasons;
-        return a.ok ? { verdict: 'approve', reasons: ['read and passed'] }
-          : { verdict: 'return', reasons: a.reasons };
+        return { verdict: a.ok ? 'approve' : 'return', reasons: a.reasons };
       };
       // a returned post goes back to the writer before the seat reads it
       // again: the matrix's own rework step, not the same text twice
@@ -108,6 +109,7 @@ export function seniorSeam(k) {
       };
       const r = await approve({ artifact: 'copy-deliverable', matrix,
         agents: names, ask, rework, secondRead: k.secondRead, body: cur,
+        talks, save,
         brief: JSON.stringify(b), job: jobOf(o), root: k.root });
       if (r.why) return { ok: false, reasons: [r.why] };
       if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];

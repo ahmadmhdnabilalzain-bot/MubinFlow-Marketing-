@@ -31,7 +31,7 @@ links. Open the file the client's words point to, and read it to its end:
   (sections on a cultural error and an agent's wrong offer), then the
   [holding statement](frameworks/holding-statement.md)
 - "consult", "a colleague's question", "quick question": [consult answer](
-  frameworks/consult-answer.md), counted to 600 before sending
+  frameworks/consult-answer.md), giving what the asker needs to act
 - "you decide", "no photos", "shoot", "voice-over", "no set price":
   [plan and field-work checks](checklists/plan-and-field-work-checks.md)
 - "the plan adds up to more than it says", "approve this strategy":
@@ -158,7 +158,7 @@ Account Manager; capacity to the Operations Manager.
 ### Frameworks
 - [Senior method](frameworks/senior-method.md): ending on a next step.
 - [Consult answer](frameworks/consult-answer.md): a colleague asks you a
-  question; the answer is at most 600 characters.
+  question; say what the asker needs to act, at its natural length.
 - [Margin and risk budgets](frameworks/margin-and-risk-budgets.md)
 - [Agency economics](frameworks/agency-economics.md)
 - [Pricing models](frameworks/pricing-models.md): choosing a pricing model.

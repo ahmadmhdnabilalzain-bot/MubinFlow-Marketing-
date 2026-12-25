@@ -14,6 +14,7 @@ import { MarketingFloorSector } from "./marketing-floor";
 import { marketingVerdictCounts } from "./marketing-verdict-void";
 import margin from "../../../org/floor-margin.json";
 import { boundedText } from "./marketing-bounds";
+import { MarketingConsult } from "./marketing-consult";
 
 /** The ten points of the floor (LEDGER 4mi), in the owner's order:
  * type, colour, layout and grid, navigation and menus (desktop, phone,
@@ -230,6 +231,8 @@ const shape = {
   notes: z.array(text(1, 300)),
   outcome: z.enum(["pass", "back", "held"]),
   at: Timestamp,
+  /** The judge's talk with the maker (channel `floor-judge`). */
+  talk: MarketingConsult.optional(),
 };
 type Shape = z.infer<z.ZodObject<typeof shape>>;
 

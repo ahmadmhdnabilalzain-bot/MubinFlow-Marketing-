@@ -1,6 +1,7 @@
 // Runs the cases of tools/social-carousel.test.mjs under tsx: the real
 // seams and templates, a scripted writer and a made picture (nothing is
 // spent). `proof` draws with families on hold: a studio proof only.
+import { SEAT_YES } from './seat-yes.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -28,7 +29,7 @@ async function run(name, design, { proof = true, repair,
   const agents = { write: async () => [carousel(design)],
     repair: async (_b, p, reasons) => { why.push(reasons);
       return repair ? carousel(repair) : p; },
-    seat: async () => ({ ok: true }), revise: async (_b, p) => p };
+    seat: async () => SEAT_YES, revise: async (_b, p) => p };
   const seams = socialSeams({ arabicGate: standInArabic,
   agents, base, platform: 'instagram', proof,
     jobsRoot: path.join(base, 'jobs'), job: `INT-social-${name}`,

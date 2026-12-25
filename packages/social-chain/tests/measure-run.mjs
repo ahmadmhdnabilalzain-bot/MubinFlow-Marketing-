@@ -32,7 +32,8 @@ function parse(t) {
 const writer = { async write(req) {
   let note = "";
   for (let i = 0; i < 3; i++) {
-    const r = await withUsage(usage, () => claudeAsk({ model: MODEL,
+    const r = await withUsage(usage, () => claudeAsk({ work: 'live-proof',
+      model: MODEL,
       system: SYSTEM, task: `${JSON.stringify(req)}\n${note}` }));
     cost += r.costUsd; calls += 1;
     const w = parse(r.text);

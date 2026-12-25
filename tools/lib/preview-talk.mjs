@@ -1,0 +1,71 @@
+// The picture-judge talk of a concept preview (org/talk-channels.json):
+// the director's judge refuses a picture, the prompt writer makes it
+// again, and only the judge's own reading of the new one confirms. One
+// still refused when its remakes are spent gets the writer's last answer,
+// and after three rounds the manager above both rules.
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar, talkFor,
+  talksAt,
+  talksUnder, wasRuled } from './talk-seats.mjs';
+import { settle } from './talks.mjs';
+
+const JUDGE = 'creative-director';
+const MAKER = 'generation-specialist';
+const RULING = ' A picture below the floor is never used, whatever you '
+  + 'rule: say what is made in its place.';
+
+const spentAsk = (refused) => `The creative director holds: ${refused}\n`
+  + 'Event: your remakes are spent, no further picture is made. Answer in '
+  + 'a few lines.';
+
+/** The manager's words where the talk was ruled; the run acts on it. */
+const rulingOf = (t) => (wasRuled(t)
+  ? t.turns.findLast((x) => x.kind === 'ruling').text : undefined);
+
+/** `dir`: the concept's folder; `ask`: the seats' metered door. */
+export function previewTalk({ dir, job, concept, ask }) {
+  const store = talksAt(path.join(dir, 'talks.json'));
+  const root = `${job}/preview-${concept}`;
+  const door = (q) => ask({ ...q, step: 'review' });
+  const seats = doorSeats(door, RULING);
+  // the writer's own words on being told no further picture is made
+  const lastWords = async (refused) => {
+    const { model, system } = await agentSeat(MAKER);
+    return door({ channel: 'picture-judge', agent: MAKER, model, system,
+      task: spentAsk(refused) });
+  };
+  // a ruling stops the pictures: there is nothing for the writer to do
+  const spec = (id, about) => ({ id, channel: 'picture-judge',
+    opener: JUDGE, answerer: MAKER, about, save: store.save, act: null,
+    ...seats, handedOver: true });
+  return {
+    /** The judge's verdict on one picture: `judged`, its own answers,
+     * its turn; `plain`: why code says it fell, an event. `prompt`: the
+     * writer's words for it. */
+    async heard({ bytes, round, passed, plain, judged, prompt }) {
+      const version = `${round}-${createHash('sha256').update(bytes)
+        .digest('hex')}`;
+      const { id, open } = talkFor(store.talks, root, version);
+      if (passed && !open) return;
+      const fact = passed ? filedAs(version)
+        : `${filedAs(version)} ${plain.join('; ')}`;
+      return rulingOf(await settleSoFar(store.talks, {
+        ...spec(id, open ? undefined : judged), fact,
+        read: async () => ({ settled: passed, words: judged }),
+        again: laterAnswer(version, undefined, prompt) }));
+    },
+    /** No more pictures will be made: the writer says so, the judge is
+     * not content, and after three rounds the manager above both rules. */
+    async giveUp() {
+      const had = talksUnder(store.talks, root).at(-1);
+      if (!had || had.state === 'confirmed') return;
+      const refused = had.turns.findLast((x) => ['ask', 'again']
+        .includes(x.kind)).text;
+      return rulingOf(await settle(store.talks, {
+        ...spec(had.id, had.question),
+        again: async () => (await lastWords(refused)).text,
+        read: async () => ({ settled: false, words: refused }) }));
+    },
+  };
+}

@@ -2,14 +2,18 @@
 // The script and storyboard of our order's cinematic reel (p3), free of
 // any film clip: the owner approves the script before the film is made.
 //   node --import tsx tools/social-film-board.mjs <verb> <order> <piece>
-//   verbs: script | mend | revise <notes file> | board [n...] | page
+//   verbs: script | mend (take up the talk) | revise <notes> | board | page
+import 'tsx';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ensureReferences } from './lib/ensure-references.mjs';
-import { citeFigures, mendScript, reviseScript, writeFilmScript } from
-  './lib/social-film-script.mjs';
+import { scriptHolds, settleScript } from './lib/social-film-talk.mjs';
+import { citeFigures, reviseScript,
+  writeFilmScript } from './lib/social-film-script.mjs';
 import { filmPage } from './lib/film-board-page.mjs';
+import { fileTalks } from './lib/talk-seat.mjs';
+import { keepJson } from './lib/talks.mjs';
 import { fileAccepted, orderPictures, restoreAccepted } from
   './lib/picture-file.mjs';
 import { allowedScenes } from './lib/social-storyboard.mjs';
@@ -48,19 +52,30 @@ async function writeScript(how) {
   const file = path.join(dir, 'script.json');
   const onFile = path.join(home, 'ideas-on-file.json');
   const again = { ask, write, door, brief: facts() };
-  const got = how === 'mend'
-    ? await mendScript({ ...again, got: json(file) })
+  // `mend` takes up the talk on the filed script where it stopped
+  // a script whose talk is still open is taken up, never written anew
+  const open = fs.existsSync(file) && scriptHolds(json(file)).length > 0;
+  const got = how === 'mend' || (how !== 'revise' && open) ? json(file)
     : how === 'revise' ? await reviseScript({ ...again, got: json(file),
       notes: fs.readFileSync(rest[0], 'utf8') })
     : await writeFilmScript({ ask, write, door, brief: facts(),
+      kept: fileTalks(path.join(dir, 'talks.json')),
       onFile: fs.existsSync(onFile) ? json(onFile)[0]?.line : '' });
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(file, `${JSON.stringify(got, null, 1)}\n`);
+  const save = () => keepJson(file, got);
+  save();
+  await settleScript({ ...again, got, save });
   console.log(JSON.stringify(got.script, null, 1), got.reading,
     got.mendRefused ?? '');
 }
 
+// no frame is paid for and no page is shown while a talk is open
+function confirmed() {
+  const open = scriptHolds(json(path.join(dir, 'script.json')));
+  if (open.length) throw new Error(`${open.join('; ')}: run mend`);
+}
+
 async function board(only) {
+  confirmed();
   const door = await import('./lib/people-door.mjs');
   const sp = await import('./lib/social-people.mjs');
   const kept = await orderPictures(home);
@@ -106,6 +121,7 @@ async function rewrite(still, why) {
   const { loopConfig, loopModels } = await import(
     './lib/gen-loop-config.mjs');
   return (await metered('rescene', 'generation-specialist', () => claudeAsk({
+    channel: 'film-seats',
     step: 'adjust',
     model: loopModels(loopConfig()).draft, system: '', files: [],
     task: `This first frame was refused: ${why}. Write it again without `
@@ -115,6 +131,7 @@ async function rewrite(still, why) {
 
 // the page the owner reads, from the filed frames only
 async function page() {
+  confirmed();
   const kept = await orderPictures(home);
   await fileAccepted(kept);
   const file = path.join(dir, 'script.json');

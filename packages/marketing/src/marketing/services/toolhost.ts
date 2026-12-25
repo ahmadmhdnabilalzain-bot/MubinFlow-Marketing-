@@ -5,6 +5,7 @@ import { marketingMemoryShotLedger } from "./first-shot-types";
 import {
   MARKETING_TOOLS, MarketingAgentId, MarketingTask,
   marketingLooksLikeCardNumber, type MarketingToolName,
+  type MarketingUsedRows,
 } from "@payroll/contract";
 import { z } from "zod";
 import type { MarketingToolHost } from "../ports";
@@ -21,8 +22,14 @@ import {
   marketingToolEscalate, marketingToolPlatform, marketingToolTask,
 } from "./toolhost-misc";
 import {
-  marketingToolConsult, marketingToolConsultAnswer,
+  marketingToolConsult, marketingToolConsultAnswer, marketingToolTalkClose,
 } from "./toolhost-consult";
+import { marketingToolTalkRead } from "./toolhost-talk-view";
+import { marketingTalkGate } from "./talks";
+import {
+  marketingHandOverConfirm, marketingHandOverMoved,
+  marketingHandOverRows,
+} from "./talks-a";
 import { marketingMemoryMakeAttempts } from "./make-attempts";
 import { MARKETING_MAKE_ROUTES } from "./make-routes";
 import { marketingToolAlarm, marketingToolNote } from "./toolhost-figures";
@@ -85,6 +92,8 @@ const TOOLS: Record<MarketingToolName,
   release_request: marketingToolRelease, task_update: marketingToolTask,
   consult: marketingToolConsult,
   consult_answer: marketingToolConsultAnswer,
+  talk_close: marketingToolTalkClose,
+  talk_read: marketingToolTalkRead,
   escalate: marketingToolEscalate, platform_read: marketingToolPlatform,
   intake_read: marketingToolIntake, media_render: marketingToolRender,
   media_make: marketingToolMake, film_finish: marketingToolFinish,
@@ -126,6 +135,22 @@ function holdsCard(v: unknown, depth = 0): boolean {
   return false;
 }
 
+/** The calls that end a task's work: a talk that waits stops them. */
+const ENDS = ["artifact_submit", "signoff_decide", "review_record",
+  "release_request", "meeting_close"];
+const ends = (tool: string, input: unknown) => ENDS.includes(tool)
+  || (tool === "task_update"
+    && (input as { status?: string }).status === "done")
+  || (tool === "artifact_patch"
+    && (input as { then?: string }).then === "submit");
+
+/** The client a call names: a submit names it in its envelope. */
+const clientOf = (input: unknown) => {
+  const i = input as { client?: string;
+    document?: { envelope?: { client?: string } } };
+  return i.client ?? i.document?.envelope?.client;
+};
+
 async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   Promise<MarketingToolAnswer> {
   if (typeof name !== "string" || !Object.hasOwn(MARKETING_TOOLS, name)) {
@@ -156,8 +181,64 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
         tool === "artifact_submit" ? MARKETING_DOC_ISSUES : undefined)}`,
     "invalid-input");
   }
-  const a = await TOOLS[tool](env, p.data as never);
-  return marketingBounded(env, a, key, asked?.cursor);
+  // a meeting part is handed in too, though it ends no gate
+  const handIn = ends(tool, p.data) || tool === "meeting_contribute";
+  const used = (p.data as { used?: MarketingUsedRows }).used ?? [];
+  const a = await gated(env, tool, p.data, handIn, used);
+  return "refused" in a ? a.refused
+    : marketingBounded(env, a.done, key, asked?.cursor);
+}
+
+/** The tool itself behind the talks' gates; a hand-in confirms what it
+ * used as it files, or is not passed. */
+async function gated(env: MarketingToolEnv, tool: MarketingToolName,
+  data: unknown, handIn: boolean, used: Used) {
+  const no = (why: string) =>
+    ({ refused: marketingToolNo("not-ready", why) });
+  // another client's call is refused by its tool, and reads nothing
+  const mine = handIn && clientOf(data) === env.run.client;
+  const held = (ends(tool, data)
+    ? await marketingTalkGate(env.ports.store, env.run.task) : null)
+    ?? (mine ? await notReceived(env, used) : null);
+  if (held !== null) return no(held);
+  const confirm = mine ? await confirmUsed(env, used) : undefined;
+  if (confirm === null) return no("the hand-over was not kept");
+  let ran = false;
+  let refused = false;
+  const done = await TOOLS[tool]({ ...env, ...(confirm && {
+    confirm: async (tx) => {
+      ran = true;
+      const bad = await confirm(tx);
+      refused = bad !== null;
+      return bad;
+    } }) }, data as never);
+  // the work is on file and its confirmation is not: a fault in the
+  // tool, which files outside `marketingFiling`
+  if (confirm && !ran && done.ok) {
+    return { refused: marketingToolNo("internal", `${tool} filed its work `
+      + "and the confirmation was not written: it files outside "
+      + "marketingFiling", "unavailable") };
+  }
+  // a doubt landed since the check: it says why, and holds the task
+  return refused
+    ? no(await notReceived(env, used) ?? "the hand-over was not kept")
+    : { done };
+}
+
+type Used = NonNullable<MarketingUsedRows>;
+
+async function notReceived(env: MarketingToolEnv, used: Used) {
+  const moved = await marketingHandOverMoved(env.ports.store, env.run.task);
+  if (moved !== null) return moved;
+  const now = await env.ports.clock.now();
+  return now.ok ? marketingHandOverRows(env.ports.store, env.run.task, used,
+    now.instant) : "no clock";
+}
+
+async function confirmUsed(env: MarketingToolEnv, used: Used) {
+  const now = await env.ports.clock.now();
+  return now.ok ? marketingHandOverConfirm(env.ports.store, env.run.task,
+    used, now.instant) : null;
 }
 
 /** The cursor of an input, and the input without it. */

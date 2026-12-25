@@ -11,6 +11,7 @@ const SAMPLE = 'This is stand-in text that only shows the shape of the '
 const AR_BLOCK = Array(12).fill('نرحب بكم في صفحتنا.').join(' ');
 
 /** A page text in the shape the writer is told to keep. */
+import { ARABIC_SETTLED } from './site-testkit.mjs';
 import { partSaid } from './site-standins-parts.mjs';
 import { repaired, shortened } from './site-standins-repair.mjs';
 import { richBlocks, richCopy, varied } from './site-standins-rich.mjs';
@@ -28,6 +29,22 @@ export function standInSeat(log, dieAt = null) {
     if (step === dieAt) throw new Error(`the process died at ${step}`);
     log.push(step);
     if (step === 'headline-ar') return json({ arabic: AR });
+    // the producer's own sentence on each document it built from
+    // a doubt's talk: the maker answers, the producer takes the answer
+    if (step === 'used-answer') {
+      return json({ wrong: false, words: 'The page states it at the top.' });
+    }
+    if (step === 'used-read') {
+      return json({ settled: true, words: 'I now build on the answer.' });
+    }
+    if (step.startsWith('used-')) {
+      return json(Object.fromEntries([...task.matchAll(/^## (\S+@\d+)$/gm)]
+        .map(([, at]) => [at, process.env.MF_STANDIN_WRONG === at
+          ? { words: `${at} names no menu we can find.`, wrong: true }
+          : { words: `I built on what ${at} states.`, wrong: false }])
+        .concat([['own', { wrong: false }]])));
+    }
+    if (step === 'arabic-talk-confirm') return ARABIC_SETTLED;
     if (step.startsWith('answers-')) return json(answersTo(task));
     if (step.startsWith('restate-')) return json({ text: restated(task) });
     if (step.startsWith('legal-fix-')) return json(cutSaid(task));
@@ -193,7 +210,7 @@ export function reviewingSession(client, now, log) {
     const agent = { 'website-brief': ['marketing-strategist'],
       'website-copy': ['arabic-editor', 'gulf-reader'] }[artifact]?.[nth] ?? '';
     const closes = openIds(now, agent).map((point) =>
-      ({ point, how: 'fixed' }));
+      ({ point, how: 'fixed', words: 'Seen in this version.' }));
     await call(r, 'review_record', { client, ref, verdict: 'agree',
       ...(closes.length ? { closes } : {}) });
     r.emit({ kind: 'message', text: 'Reviewed.' });

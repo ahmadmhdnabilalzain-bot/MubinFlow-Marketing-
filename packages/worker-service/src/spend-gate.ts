@@ -4,7 +4,8 @@
 // client that holds the Gulf day of now. Both read the same facts: the
 // period's plan and its charge.
 import {
-  marketingPeriodAt, marketingSpendGate, type MarketingStore,
+  marketingFreeTalkTurn, marketingPeriodAt, marketingSpendGate,
+  type MarketingStore,
 } from "@payroll/marketing/marketing";
 
 export type SpendAnswer = { ok: true } | { ok: false; reason: string };
@@ -13,8 +14,10 @@ export type SpendAnswer = { ok: true } | { ok: false; reason: string };
 export type WalkGate = (client: string, period: string) =>
   Promise<SpendAnswer>;
 
-/** The gate for a queue unit: only its client is needed. */
-export type UnitGate = (u: { client: string }) => Promise<SpendAnswer>;
+/** The gate for a queue unit: its client, and the task of an agent run,
+ * which may be a talk turn that runs unpaid. */
+export type UnitGate = (u: { client: string; payload?: unknown }) =>
+  Promise<SpendAnswer>;
 
 /** The Gulf day (UTC+4) of an instant in milliseconds. */
 export const gulfDay = (ms: number): string =>
@@ -25,6 +28,11 @@ export function spendGates(store: MarketingStore, now: () => number):
   { walk: WalkGate; unit: UnitGate } {
   const walk = marketingSpendGate(store);
   return { walk, unit: async (u) => {
+    const task = (u.payload as { task?: { id?: string } } | null
+      | undefined)?.task?.id;
+    if (task && await marketingFreeTalkTurn(store, u.client, task)) {
+      return { ok: true };
+    }
     const period = await marketingPeriodAt(store, u.client, gulfDay(now()));
     return period === null ? { ok: false, reason: "payment: the client "
       + "has no period today; the unit waits for an order and its payment" }

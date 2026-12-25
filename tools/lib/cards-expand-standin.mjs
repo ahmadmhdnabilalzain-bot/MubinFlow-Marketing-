@@ -2,6 +2,7 @@
 // rehearsal, USD 0; LEDGER 4sm): a maker session that submits the
 // picked concept filled out as a maker would, and a review that
 // approves. They prove the wiring and the gates, not the writing.
+import { answered } from './make-testkit.mjs';
 import { cardPickOf } from './card-pick.mjs';
 import { barFor } from './sector-bar.mjs';
 import { reviewOf } from './make-concept.mjs';
@@ -73,9 +74,11 @@ export function standInBody(order, concept, brand) {
  * the submit gate demands, then submits that exact document. */
 export const standInSession = (doc) => ({ async run(r) {
   const made = doc();
-  const seen = (await r.dispatch('artifact_check', made)).text;
+  // the hand-in's own words on what it used, as the engine asks
+  const dispatch = answered(r);
+  const seen = (await dispatch('artifact_check', made)).text;
   r.emit({ kind: 'message', text: seen });
-  const out = (await r.dispatch('artifact_submit', made)).text;
+  const out = (await dispatch('artifact_submit', made)).text;
   r.emit({ kind: 'message', text: /"ok":\s*true/.test(out)
     ? 'Submitted for review.' : out });
   return END;
@@ -84,7 +87,11 @@ export const standInSession = (doc) => ({ async run(r) {
 /** Answers the fresh reader in its shape, then the review. */
 export const standInReview = (id) => async (q) => ({ model: MODEL,
   costUsd: 0.0001, requestId: 'stand-in', units: { tokensIn: 0, tokensOut: 0 },
-  text: q.system === FRESH_SYSTEM
+  // asked in a talk whether its point is met, the director says so itself
+  text: String(q.task).includes('"settled"')
+    ? JSON.stringify({ settled: true,
+      words: 'The remade page answers my point.' })
+    : q.system === FRESH_SYSTEM
     ? JSON.stringify({ [id]: { sector: 'software company',
       offer: 'a platform of systems' } })
     : 'VERDICT: approved\nSCORE: 95/100\nStand-in review.' });

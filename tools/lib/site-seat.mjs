@@ -48,7 +48,8 @@ async function live(ctx, spec, held) {
     kind: 'text', service: 'website', madeBy: 'gateway', task },
   (q) => meter(() => ask({ ...q, queries,
     system: withStable(`${system}\n\n${q.system}`, same) }),
-  `${step}-${q.step}`), { config: ctx.loop });
+  `${step}-${q.step}`), { config: ctx.loop,
+    folder: { job: ctx.jobNumber, root: ctx.jobsRoot } });
   fs.rmSync(held, { force: true });
   return r.content ?? r.draft;
 }

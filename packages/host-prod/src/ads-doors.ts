@@ -246,7 +246,7 @@ Promise<CreativeMaker> {
     service: "paid-social" }).catch(() => null);
   const read = s.read !== undefined ? s.read : await readerOf(process.env,
     { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
-      service: "paid-social" })
+      channel: "reader-panel", service: "paid-social" })
     .catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);

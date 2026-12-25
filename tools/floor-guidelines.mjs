@@ -23,7 +23,8 @@
 //   [--out run.json] [--members module.mjs] [--root dir]
 //   [--parts-dir dir] [--receipt file] [--max-age-min n]
 // `--members` names a module exporting floorSeats(job) -> {writer,
-// checker}, for a trial; by default the product's own seats are used.
+// checker, ruler}, for a trial; by default the product's own seats are
+// used.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -165,6 +166,7 @@ async function live(m, { root, job, seats, o }) {
       checker: m.MARKETING_FLOOR_CHECKER_MODEL }), null, 1));
   if (run.status !== 'accepted') {
     console.log(`HELD for the operator: ${run.why}`);
+    for (const t of run.talks) console.log(`TALK ${t.id}: ${t.state}`);
     process.exitCode = 1;
     return;
   }

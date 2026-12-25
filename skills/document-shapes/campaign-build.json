@@ -408,6 +408,12 @@
                       "how": {
                         "type": "string",
                         "enum": ["fixed", "not-fixed", "withdrawn"]
+                      },
+                      "words": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100000,
+                        "aim": 300
                       }
                     },
                     "required": ["point", "how"],

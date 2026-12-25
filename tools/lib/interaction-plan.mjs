@@ -1,7 +1,6 @@
 // The shape of a live-3D opening's interaction plan, its code gate and
 // what each agent of the step is asked. Pure: no model, no file.
 export const PASS = 90;
-export const ROUNDS = 2;
 
 export const PLAN_FIELDS = ['rest', 'pointer', 'press', 'scroll', 'enter',
   'back', 'phone', 'keyboard', 'reducedMotion', 'lighter'];
@@ -77,7 +76,8 @@ export const REVIEW_TASK = 'You did not write this plan. Score it from 0 to '
   + '"where","rule"}]}';
 
 export const ADJUST_TASK = 'Apply every adjustment to the plan. Answer the '
-  + 'whole revised plan as one JSON object of the same shape.';
+  + 'whole revised plan as one JSON object of the same shape. Add "answer": '
+  + 'one line to your reviewer saying what you changed, or why not.';
 
 function ideaFaults(p, ids) {
   const ideas = list(p.ideas);

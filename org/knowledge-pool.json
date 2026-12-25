@@ -660,67 +660,67 @@
  "segments": {
   "website/studies": {
    "files": 2637,
-   "bytes": 14803882
+   "bytes": 14804393
   },
   "logo-and-identity/studies": {
    "files": 2121,
-   "bytes": 10654626
+   "bytes": 10655130
   },
   "social-content/studies": {
    "files": 2373,
-   "bytes": 12253778
+   "bytes": 12254282
   },
   "social-campaigns/studies": {
    "files": 2468,
-   "bytes": 12753122
+   "bytes": 12753626
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327641
+   "bytes": 10327809
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5618064
+   "bytes": 5618133
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770249
+   "bytes": 9770588
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6062330
+   "bytes": 6062399
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9854696
+   "bytes": 9855041
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9569922
+   "bytes": 9569999
   },
   "website/order-steps": {
    "files": 54,
-   "bytes": 393358
+   "bytes": 394775
   },
   "logo-and-identity/order-steps": {
    "files": 29,
-   "bytes": 203460
+   "bytes": 204863
   },
   "social-content/order-steps": {
    "files": 46,
-   "bytes": 353555
+   "bytes": 354956
   },
   "seo-geo/order-steps": {
    "files": 18,
-   "bytes": 133889
+   "bytes": 135290
   },
   "social-campaigns/order-steps": {
    "files": 39,
-   "bytes": 275103
+   "bytes": 276504
   },
   "pictures-and-video/order-steps": {
    "files": 32,
-   "bytes": 233184
+   "bytes": 234585
   },
   "website/rules": {
    "files": 32,
@@ -728,11 +728,11 @@
   },
   "pictures-and-video/studies": {
    "files": 840,
-   "bytes": 4903792
+   "bytes": 4904296
   },
   "seo-geo/studies": {
    "files": 712,
-   "bytes": 4064690
+   "bytes": 4065194
   },
   "social-content/rules": {
    "files": 33,
@@ -748,27 +748,27 @@
   },
   "website/review-bar": {
    "files": 275,
-   "bytes": 1467984
+   "bytes": 1467992
   },
   "logo-and-identity/review-bar": {
    "files": 243,
-   "bytes": 1362706
+   "bytes": 1362716
   },
   "social-content/review-bar": {
    "files": 269,
-   "bytes": 1457293
+   "bytes": 1457301
   },
   "seo-geo/review-bar": {
    "files": 250,
-   "bytes": 1408769
+   "bytes": 1408775
   },
   "social-campaigns/review-bar": {
    "files": 278,
-   "bytes": 1493185
+   "bytes": 1493193
   },
   "pictures-and-video/review-bar": {
    "files": 260,
-   "bytes": 1437470
+   "bytes": 1437478
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -11610,7 +11610,7 @@
     "automated-review.md": [
      "Automated review: the checks that replace a person",
      "Owner decision `LEDGER.md` 4er (2026-12-11): no...",
-     "2b4c5fa7f74ab99c",
+     "7e0d84408ffa1ac1",
      "review-bar",
      10131
     ],
@@ -11645,9 +11645,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "57927d0253f0c192",
+     "e372795b8c49450d",
      "order-steps",
-     20098
+     21499
     ],
     "judge-standards.md": [
      "Judge standards",
@@ -11918,7 +11918,7 @@
     "skill-matrix-quality-reviewer.md": [
      "Skill matrix: the quality reviewer",
      "Version 2, 2026-12-11. Owner directions: `LEDGE...",
-     "e54c840e15678747",
+     "2370df2c0c37871f",
      "craft",
      20634
     ],
@@ -14262,9 +14262,9 @@
      "review-check.md": [
       "Checklist: reviewing a kit someone else made",
       "For the reviewers the catalogue names (`arabic-...",
-      "de0355993abcac62",
+      "92dd1d09dbbeee41",
       "review-bar",
-      1435
+      1437
      ]
     },
     "examples": {
@@ -15035,9 +15035,9 @@
      "needs-method.md": [
       "What this order needs: the method",
       "Use this in every intake chat, for any business...",
-      "fe1aa6017620ca4a",
+      "55f8001ea63d86d1",
       "craft",
-      5532
+      5571
      ],
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
@@ -15157,9 +15157,9 @@
       "index.md": [
        "Website discovery: the meeting, held by you",
        "Verified: 2026-12-16",
-       "02896c8ee964237a",
+       "c790006b1c1f31c9",
        "studies",
-       5444
+       5255
       ],
       "new-site.md": [
        "Discovery for a new site: the client has none",
@@ -15178,9 +15178,9 @@
       "staged-questions.md": [
        "Staged questions: the owner's set for each service",
        "Verified: 2026-12-18",
-       "a7cc97c016af1f20",
+       "7fab81ad7771c6c3",
        "studies",
-       2644
+       3344
       ],
       "upgrade.md": [
        "Discovery for an upgrade: the client has a site",
@@ -15379,9 +15379,9 @@
      "lead-a-non-marketer.md": [
       "Playbook: lead a client who is not a marketer",
       "The intake is thin, vague or full of wrong or b...",
-      "bcadde1fa36c10f0",
+      "25c419c558240224",
       "craft",
-      2241
+      2363
      ],
      "platform-setup-and-audit.md": [
       "Playbook: platform set-up and tracking audit, b...",
@@ -15489,9 +15489,9 @@
     "SKILL.md": [
      "Colour grading",
      "As `film-editor` you grade every film the agenc...",
-     "c012cbde7184d9ed",
+     "7b24707662154ba1",
      "craft",
-     12556
+     12558
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -15992,9 +15992,9 @@
      "rework-after-refusal.md": [
       "Playbook: rework after a refusal",
       "A quality reviewer or the Creative Director ref...",
-      "42388a6d09af6037",
+      "73e1ea048a172556",
       "craft",
-      2573
+      2575
      ],
      "secondary-grading.md": [
       "Playbook: secondary grading (windows, keys, tra...",
@@ -17161,9 +17161,9 @@
      "review-check.md": [
       "Checklist: reviewing a composite",
       "Frames of a video: no Claude agent reads them (...",
-      "e505c5159aef5f87",
+      "eb808419a8b2e667",
       "review-bar",
-      2282
+      2284
      ]
     },
     "examples": {
@@ -17760,9 +17760,9 @@
      "close-and-escalate.md": [
       "Closing a task and escalating",
       "Escalate only where this list says so. Everythi...",
-      "2f16ff7a84ad9a25",
+      "9a6c8291c26e6a43",
       "review-bar",
-      2517
+      2519
      ],
      "pre-handoff.md": [
       "Checklist: pre-handoff",
@@ -19310,9 +19310,9 @@
      "signoff-review.md": [
       "Checklist: sign-off (others' work)",
       "Use before signing off a `copy-deliverable`, `d...",
-      "c30e4fddc87bf1ba",
+      "9564253008675d02",
       "review-bar",
-      4778
+      4780
      ]
     },
     "examples": {
@@ -20075,9 +20075,9 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "0e4bd34594ab782c",
+      "ecdd8fef32a8c7d3",
       "craft",
-      8579
+      8686
      ],
      "rights-clearance.md": [
       "Playbook: rights clearance",
@@ -20096,9 +20096,9 @@
      "the-ambition-bar.md": [
       "Playbook: the ambition bar",
       "When you need the three questions, read from \"...",
-      "2026a61102be1975",
+      "f6b95a765d84bff5",
       "craft",
-      6399
+      6403
      ],
      "website-concept-pictures.md": [
       "Playbook: the concept loop, the choice, then mo...",
@@ -20192,9 +20192,9 @@
     "SKILL.md": [
      "Conversion Specialist",
      "You have one job. Before the client approves a...",
-     "5a7d6019ddf13a2d",
+     "2c197a7dabea1dab",
      "craft",
-     2619
+     2735
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -23810,9 +23810,9 @@
      "write-the-generation-plan.md": [
       "Playbook: write the generation plan",
       "Verified: 2026-12-06",
-      "339190ea2e5da66c",
+      "de8854116c9ae416",
       "craft",
-      10144
+      10146
      ]
     },
     "sources.md": [
@@ -24056,9 +24056,9 @@
      "review-check.md": [
       "Checklist: Creative Director review",
       "Marks: `[!]` is a line whose failure may block...",
-      "09eede33c90034e8",
+      "ee3a752fb1c3c02a",
       "review-bar",
-      4018
+      4020
      ]
     },
     "examples": {
@@ -24839,9 +24839,9 @@
      "deliver-and-check-a-video.md": [
       "Playbook: deliver and check a video",
       "Verified: 2026-12-06",
-      "b08417e04d8b8987",
+      "71c8a15a6db9078e",
       "craft",
-      3977
+      3979
      ],
      "export-handoff.md": [
       "Playbook: export, name and hand off",
@@ -25585,9 +25585,9 @@
     "website-order.md": [
      "The website order: who makes, who reviews, what...",
      "Verified: 2026-12-16. No client is named here....",
-     "e5a54f0c36a5b258",
+     "343dc1475198a86d",
      "order-steps",
-     15160
+     15153
     ]
    },
    "judge-standards": {
@@ -25716,9 +25716,9 @@
      "review-check.md": [
       "Checklist: reviewing a logo made by another hand",
       "Use it as the Creative Director (signer) or as...",
-      "a515c336e5a98238",
+      "17070d971054c1a1",
       "review-bar",
-      2280
+      2282
      ]
     },
     "examples": {
@@ -26220,9 +26220,9 @@
      "accept-and-build.md": [
       "Playbook: accept and build",
       "The client has signed one route (or the revised...",
-      "9839496e154879fa",
+      "4e75909226f18df8",
       "order-steps",
-      3609
+      3611
      ],
      "build-the-routes.md": [
       "Playbook: build and show the five routes",
@@ -26372,9 +26372,9 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "22237ee99e7348f0",
+     "86be1033e28c5ac2",
      "order-steps",
-     12212
+     12235
     ],
     "checklists": {
      "msa-review.md": [
@@ -26494,11 +26494,11 @@
       7010
      ],
      "consult-answer.md": [
-      "Answering a consult in 600 characters",
+      "Answering a consult",
       "A colleague's `consult` reaches you as a task w...",
-      "1e47abb7e7eb6302",
+      "444716a1d71372d6",
       "craft",
-      2517
+      2274
      ],
      "contract-terms.md": [
       "Contract terms: MSA structure, new orders, term...",
@@ -31259,9 +31259,9 @@
      "plan-signoff.md": [
       "Playbook: sign off a specialist's plan",
       "Verified: 2026-12-14. A method file: no vendor...",
-      "c3e32dee37ac19ab",
+      "4e8913fd59277359",
       "craft",
-      4324
+      4330
      ],
      "planted-flaw-read.md": [
       "Playbook: read a specialist's artifact for plan...",
@@ -33148,9 +33148,9 @@
      "meeting-kickoff.md": [
       "Playbook: chair the internal kickoff",
       "Verified: 2026-12-11",
-      "481822ae579a2fd7",
+      "eb8e6028d865745f",
       "craft",
-      6312
+      6329
      ],
      "meeting-wip.md": [
       "Playbook: chair the weekly work-in-progress mee...",
@@ -34103,10 +34103,10 @@
     ],
     "adapter.md": [
      "The product's adapter",
-     "Verified: 2026-12-14 (against packages/public-p...",
-     "5a4971a1ccf6ddd6",
+     "Verified: 2026-12-25 (against packages/public-p...",
+     "b69f108292d37df5",
      "craft",
-     6602
+     6866
     ],
     "bulk-and-pagination.md": [
      "Bulk and pagination",

@@ -11,14 +11,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { jobDir, writeOrderId } from './usage.mjs';
 import { receiptFaults } from './social-receipt.mjs';
+import { draftSay } from './draft-say.mjs';
 import { premake } from './pre-make.mjs';
+import { against } from './talk-ruling.mjs';
 import { gateProblems } from './step-gates.mjs';
 import { doneProblems } from './step-loop.mjs';
 import {
   READ, READ_SIGNER, READ_WRITER, arabicKept, filedVersion, makeProblems,
 } from './make-rules.mjs';
 import {
-  CHECK_FIRST, makeTodo, returnedOf, sharedOf,
+  CHECK_FIRST, makeTodo, ownOf, returnedOf, sharedOf,
 } from './make-text.mjs';
 import { gateBrief } from './gate-rules.mjs';
 import { makeRead } from './make-read.mjs';
@@ -30,11 +32,12 @@ import {
 } from './make-util.mjs';
 import { gateFaults } from './gate-rules.mjs';
 import { makeConcept } from './make-concept-run.mjs';
+import { makeTalks } from './make-talk.mjs';
 import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
 import { guidelinesOf } from './website-steps.mjs';
 import { escalation, heldWhy } from './make-escalate.mjs';
-import { secondRead } from './second-read.mjs';
+import { readHeard, secondRead } from './second-read.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { documentMark, trailOf } from './approval-gate.mjs';
@@ -87,7 +90,9 @@ export async function runOne(w, artifact, life, next, doc, base, deps) {
   const back = next.fix ? { openItems: [], back: { status:
     'changes-requested', by: [], notes: next.fix, blocking: [] } }
     : next.kind === 'submit'
-      ? returnedOf(doc.record.envelope, life.signer) : undefined;
+      ? returnedOf(doc.record.envelope, life.signer)
+      : ['sign-off', 'review'].includes(next.kind)
+        ? ownOf(doc.record.envelope, next.agent) : undefined;
   const from = next.builtFrom ?? (next.kind === 'start'
     ? life.needs.filter((n) => n === 'client-brief').map((n) =>
       ({ artifact: n, version: 1 })) : [{ artifact, version: next.version }]);
@@ -115,6 +120,12 @@ const stood = (artifact, at, life, runs) => ({ runs, why: at
 export const currentOf = (doc, life) => doc && doc.record.envelope.version
   > (life.after ?? 0) ? doc : undefined;
 
+const readAgain = (artifact, life, doc, base, deps) => {
+  const { back } = returnedOf(doc.record.envelope, life.signer);
+  return secondRead({ artifact, life, doc, base, deps,
+    reasons: [...back.notes, ...back.blocking] });
+};
+
 /** The maker's runs and the signer's, over the product store; the
  * store's own state decides each (a made document is not made again,
  * so a run that stopped early is carried on, and a document the signer
@@ -126,13 +137,19 @@ export async function makeDoc(w, artifact, first, base, deps) {
   let revised = false;
   let returns = 0;
   let limit = MAX_RUNS;
+  let raised = false;
+  const talk = makeTalks(w, artifact, life.prod, base, deps);
   // the maker's `artifact_check` runs the gates applied below (am-40)
   w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
     order: base.order, body }));
   for (;;) {
     const doc = currentOf(await docOf(w, artifact), life);
     const at = doc?.record.envelope.status;
-    if (at === 'signed-off') return { doc, runs, escalations };
+    if (at === 'signed-off') {
+      const why = await talk.end(doc);
+      return why ? { runs, why }
+        : { doc, runs, escalations, talks: talk.talks };
+    }
     let next = nextOf(doc, life);
     const up = next?.kind === 'sign-off'
       && escalation(deps.root, life, returns);
@@ -155,28 +172,54 @@ export async function makeDoc(w, artifact, first, base, deps) {
       }
     }
     if (!next || runs.length >= limit) {
-      if (at !== 'changes-requested' || !deps.secondRead) {
+      if (at !== 'changes-requested') {
         return stood(artifact, at, life, runs);
       }
-      const { back: why } = returnedOf(doc.record.envelope, life.signer);
-      const read = await secondRead({ artifact, life, doc, base, deps,
-        reasons: [...why.notes, ...why.blocking] });
-      if (read.why) return { runs, why: read.why };
-      // one remake and one reading by the same signer, at the same bar
-      next = read.next;
+      const read = deps.secondRead
+        ? await readAgain(artifact, life, doc, base, deps)
+        : stood(artifact, at, life, runs);
+      if (read.next) {
+        // one remake and one reading by the same signer, at the same bar
+        next = read.next;
+      } else {
+        // our own rounds are spent: the open talks are ruled, and the
+        // ruler of the signer's talk reads one more version, once
+        const up = raised ? {} : await talk.spent(life.signer, doc);
+        if (!up.ruler) return { runs, why: up.why ?? read.why };
+        raised = true;
+        life = { ...life, signer: up.ruler };
+        next = nextOf(doc, life);
+      }
       limit = runs.length + 2;
       returns = 0;
     }
     const r = await runOne(w, artifact, life, next, doc, base, deps);
     runs.push(r);
+    if (next.kind === 'sign-off' && r.status === 'signed-off') {
+      talk.signedBy(next.agent, r.text);
+    }
+    if (next.kind === 'sign-off' && r.status === 'changes-requested') {
+      const why = await talk.returnedBy(next.agent);
+      if (why) return { runs, why };
+      // after three rounds the ruling's seat reads the next version
+      if (talk.ruler()) {
+        life = { ...life, signer: talk.ruler() };
+        returns = 0;
+        limit += 2;
+      } else returns += 1;
+    }
     // a lifted review is one review: a return is reported, not reworked
     if (r.loop?.ownerLift && r.status === 'changes-requested') {
       return { runs, why: `make-lift-spent: ${next.agent} returned `
         + `${artifact}; the owner's lift (${r.loop.ownerLift.ledger}) `
         + 'covers one review' };
     }
-    if (next.kind === 'sign-off' && r.status === 'changes-requested') {
-      returns += 1;
+    if (next.kind === 'sign-off') {
+      // the signer is asked over the document it has just read
+      const text = JSON.stringify((await docOf(w, artifact))?.record.body);
+      const heard = await readHeard(base.order, artifact, life.signer,
+        undefined, deps.talkAsk && ((i) => deps.talkAsk(i, text)));
+      if (heard) deps.write(deps.file, base.order);
     }
     if (!r.ok) return { runs, why: `make-run-failed: ${next.agent}: `
       + `${r.why}` };
@@ -188,7 +231,13 @@ export async function makeDoc(w, artifact, first, base, deps) {
 /** A run's time; now, when it names none. */
 const timeOf = (at) => uae(at ? Date.parse(at) : Date.now());
 
+/** The talks on `artifact` the order keeps confirmed: a record names
+ * them. An open one stays on the order, which holds the approval. */
+const talksOn = (order, artifact) => (order.talks ?? []).filter((t) =>
+  t.state === 'confirmed' && t.id.split(':')[1] === artifact);
+
 function recordsOf(order, artifact, runs, files) {
+  const talks = talksOn(order, artifact);
   let round = 0;
   let returns = 0;
   return runs.map((r) => {
@@ -197,7 +246,8 @@ function recordsOf(order, artifact, runs, files) {
     const back = sign && r.status !== 'signed-off';
     const rec = { artifact, role: r.role, kind: sign ? 'sign-off' : 'make',
       model: r.model ?? 'unknown', round, files, findings: 0,
-      points: [], returns, decidedBy: sign ? r.role : null, done: true,
+      points: [], talks, returns, done: true,
+      decidedBy: sign ? r.role : null,
       started: timeOf(r.run?.startedAt),
       finished: timeOf(r.run?.endedAt),
       costUsd: r.costUsd ?? 0, orderFileVersion: order.orderVersion ?? 1,
@@ -306,6 +356,9 @@ function unguided(w, artifact, docFile, deps) {
 export async function file(w, fileName, order, artifact, made, life, deps) {
   const docFile = path.join(dirOf(fileName), 'docs', `${artifact}.json`);
   const recs = recordsOf(order, artifact, made.runs, [rel(docFile)]);
+  if (made.talks) {
+    recs.at(-1).talks = [...recs.at(-1).talks, ...made.talks];
+  }
   const bad = [...recordProblems(order, recs, deps.agents),
     ...reportBarProblems(order, artifact, made.doc.record.body),
     ...unguided(w, artifact, docFile, deps)];
@@ -365,6 +418,10 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     extra: council?.problems ?? (SITE_DOCS.includes(artifact)
       ? unmetLines(order, artifact, life?.needs ?? []) : undefined) });
   if (bad.length > 0) return refuse(bad);
+  const unheard = await draftSay({ file: fileName, artifact, jobsRoot,
+    jobNumber: opts['job-number'], seat: deps.seat });
+  if (unheard) return refuse([unheard]);
+  order.talks = deps.read(fileName).talks;
   order.names = { en: opts['name-en'] ?? order.names?.en ?? order.client,
     ar: opts['name-ar'] ?? order.names?.ar };
   if (arabicKept(order.names)) order.names.arKept = true;
@@ -377,6 +434,11 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   w.usageJob = opts['job-number'];
   try {
     const base = baseOf(order, opts, d, artifact);
+    const refused = against(order.talks, `${artifact}@${life?.after}`);
+    if (refused.length) {
+      base.shared += '\n\nThe version on file does not stand. Answer this '
+        + `in the new version:\n${refused.join('\n')}`;
+    }
     if (artifact === READ) return await makeRead(w, fileName, order,
       base, d);
     if (artifact === 'website-concept') {

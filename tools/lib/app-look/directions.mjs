@@ -10,8 +10,10 @@ import { checkComp } from './comp-checks.mjs';
 import { shaderLines } from './library.mjs';
 import { dirOf, fileRecord, guideFaults, load, sha } from './order.mjs';
 import { readOf } from './read.mjs';
-import { directorReview, pointsOf, ROUNDS } from './review.mjs';
-import { askJson, askSeat, MAKER, unfence } from './seat.mjs';
+import { mendTalk, talksAt, wasRuled } from '../talk-seats.mjs';
+import { confirmedBy, directorReview, lookSeats, pointsOf, ROUNDS }
+  from './review.mjs';
+import { askJson, askSeat, DIRECTOR, MAKER, unfence } from './seat.mjs';
 
 export const IDS = ['a', 'b', 'c'];
 const SHOWN = ['home', 'chat', 'piece-review', 'figures'];
@@ -114,25 +116,72 @@ const review = (ctx, briefs, work, round) => directorReview(ctx, {
     + 'light and dark at phone width.', ask: reviewAsk(briefs),
   describe: true });
 
-/** The creative director's rounds over the three. */
-async function judged(ctx, briefs, work) {
-  const returned = new Set();
-  let left = [];
+/** The director's reading of the three as they stand: one call a change
+ * of the pictures, however many talks read it. */
+function reader(ctx, briefs, work) {
+  let round = 0;
+  let seen;
   let said;
-  for (let round = 1; round <= ROUNDS + 1; round += 1) {
-    said = await review(ctx, briefs, work, round);
-    left = IDS.filter((id) => said.faults[id].length);
-    if (!left.length || round > ROUNDS) break;
-    for (const id of left) {
-      returned.add(id);
-      const d = briefs.find((b) => b.id === id);
-      work[id] = await made(ctx, d, othersOf(briefs, id), said.faults[id],
-        work[id].html);
+  return async () => {
+    const now = sha(JSON.stringify(pictures(work).map((f) => sha(f.bytes))));
+    if (now !== seen) {
+      round += 1;
+      said = await review(ctx, briefs, work, round);
+      seen = now;
     }
+    return said;
+  };
+}
+
+/** The talk on one direction's faults (app-look): its maker mends, the
+ * director reads it again and alone confirms. */
+function mendOne(ctx, store, briefs, work, { id, points, spent }, look) {
+  const d = briefs.find((b) => b.id === id);
+  return mendTalk(store.talks, { id: `${ctx.order.job}/direction-${id}/${
+    sha(JSON.stringify(points)).slice(0, 8)}`, channel: 'app-look',
+  opener: DIRECTOR, answerer: MAKER, points,
+  look: async () => (await look()).faults[id],
+  remake: async (list) => {
+    work[id] = await made(ctx, d, othersOf(briefs, id), list, work[id].html);
+    return { version: sha(work[id].html), file: `direction-${id}` };
+  }, spent, save: store.save, up: lookSeats(ctx,
+    () => pictures(work).filter((p) => p.name.startsWith(
+      `direction-${id}-`))) });
+}
+
+const TALKS = 3;
+
+/** A talk for each direction the reading faults, and a further one for a
+ * new fault on it; the last allowed is ruled at once. `mend(id, faults,
+ * spent)` gives the talk back. */
+export async function talkFaults(look, mend) {
+  const talks = new Map();
+  const count = new Map();
+  for (;;) {
+    const { faults } = await look();
+    const id = IDS.find((x) => faults[x].length && !wasRuled(talks.get(x)));
+    if (!id) return talks;
+    count.set(id, (count.get(id) ?? 0) + 1);
+    talks.set(id, await mend(id, faults[id], count.get(id) >= TALKS));
   }
+}
+
+/** The creative director's talks over the three. */
+export async function judged(ctx, briefs, work) {
+  const store = talksAt(path.join(dirOf(ctx.file), 'docs',
+    'app-directions-talks.json'));
+  const look = reader(ctx, briefs, work);
+  const talks = await talkFaults(look, (id, points, spent) => mendOne(ctx,
+    store, briefs, work, { id, points, spent }, look));
+  const said = await look();
+  const returned = [...talks.keys()];
+  // a ruled fault stays advisory: the owner judges by picking
+  const left = returned.filter((id) => wasRuled(talks.get(id)));
   keepHeld(ctx.file, said.faults);
-  return { points: pointsOf([...returned], left),
-    shown: published(briefs, [...returned], said.shows) };
+  const words = Object.fromEntries(returned.map((id) => [id,
+    confirmedBy(talks.get(id))]));
+  return { points: pointsOf(returned, left, words), talks: store.talks,
+    shown: published(briefs, returned, said.shows) };
 }
 
 /** A direction made again is described by what its picture now shows. */
@@ -166,14 +215,14 @@ export async function makeDirections(ctx) {
     work[d.id] = await made(ctx, d, othersOf(briefs, d.id));
     ctx.log(`direction ${d.id}: ${work[d.id].faults.length} check faults`);
   }
-  const { points, shown } = await judged(ctx, briefs, work);
+  const { points, shown, talks } = await judged(ctx, briefs, work);
   const kept = keep(ctx.file, shown, work);
   fs.writeFileSync(path.join(dirOf(ctx.file), 'docs', 'app-directions.json'),
     `${JSON.stringify({ directions: kept }, null, 1)}\n`);
   const bare = guideFaults(ctx.file, load(ctx.file), 'app-directions');
   if (bare.length) throw new Error(bare.join('; '));
   fileRecord(ctx.file, { artifact: 'app-directions', role: MAKER,
-    kind: 'make', points, files: kept.map((d) => d.file),
+    kind: 'make', points, talks, files: kept.map((d) => d.file),
     sha256s: kept.map((d) => d.sha256), costUsd: ctx.spent.usd,
     scripted: ctx.scripted });
   return kept;

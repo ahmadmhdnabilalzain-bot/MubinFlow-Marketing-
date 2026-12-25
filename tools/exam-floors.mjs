@@ -112,8 +112,23 @@ export function dead(reasons, rows, cases) {
   return Object.keys(reasons).filter((k) => !used.has(k));
 }
 
+/** Each row's title and entries as the report writes them. */
+export function printed(rows, { unnamed, unnamedWhy }) {
+  const seen = new Map();
+  return rows.map((r) => {
+    const pack = r.file.split('/')[1];
+    const n = (seen.get(pack) ?? 0) + 1;
+    seen.set(pack, n);
+    const path = r.file.replace(/^evals\/|\.md$/g, '');
+    return { title: `${unnamed(path, n)}: ${r.main} to ${r.now}`,
+      gone: r.gone.map((g) => ({ id: unnamed(g.id, n),
+        why: unnamedWhy(g.why, pack, n) })) };
+  });
+}
+
 async function write() {
-  const { section, parts } = await import('./lib/floors-doc.mjs');
+  const doc = await import('./lib/floors-doc.mjs');
+  const { section, parts, UNNAMED } = doc;
   const reasons = readReasons();
   const rows = lost(reasons);
   const cases = lowered(reasons);
@@ -123,12 +138,12 @@ async function write() {
   const idle = dead(reasons, rows, cases);
   if (idle.length) throw new Error(`dead reason:\n${idle.join('\n')}`);
   const dir = 'docs/verification';
-  const made = parts([...rows, ...cases].map((r) => section(
-    `${r.file.replace(/^evals\/|\.md$/g, '')}: ${r.main} to ${r.now}`,
-    r.gone)));
+  const made = parts(printed([...rows, ...cases], doc)
+    .map((r) => section(r.title, r.gone)));
   made.forEach((text, i) => fs.writeFileSync(
     `${dir}/exam-floors-${i + 1}.md`,
-    `# Exam floors: questions gone, part ${i + 1}\n\n${text}`));
+    `# Exam floors: questions gone, part ${i + 1}\n\n${UNNAMED}\n\n${
+      text}`));
   const total = (k) => rows.reduce((n, r) => n + k(r), 0);
   fs.writeFileSync(`${dir}/exam-floors.md`, `# Exam floors after the five
 services

@@ -224,8 +224,12 @@ test('4mn: a held review, or any model that is not Claude, refuses',
       models: ['claude-opus-5-6', 'gemini-3-pro'] }]) {
       const f = withConcept();
       const log = [];
+      const gate = gateOf([], r);
+      // a refusal reaches the writer, who says in its words it stands
+      gate.say = () => async () => JSON.stringify({ settled: true,
+        words: 'I accept that my headline does not stand.', open: [] });
       const out = await visuals(f, { 'website-visuals': stub(log, 'v'),
-        [ARABIC_GATE]: gateOf([], r) });
+        [ARABIC_GATE]: gate });
       assert.equal(out.ok, false);
       assert.deepEqual(log, []);
     }

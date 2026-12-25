@@ -14,13 +14,18 @@
 //   readRules({ draft, services, role?, notes?, ask, root? })
 //   mendRules({ draft, ..., write(draft, findings) })
 //   mendRound({ drafts: [{ id, text, notes? }], ...,
-//     write(draft, findings, id) })
+//     write(draft, findings, id), kept? })   kept: the readings' folder
 // ask({ system, task, files }) -> { text, model }
+import { keptRead } from "./rule-kept.mjs";
 import { isOpus, LoopRefusal } from "./gen-loop-config.mjs";
 import { readAnswer } from "./gen-loop-answer.mjs";
 import { parseRead } from "./rule-answer.mjs";
 import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
 import { withStable } from "./stable-mark.mjs";
+import { answerRead, carryRead, hearRead, openReads, raiseRead }
+  from "./rule-talks.mjs";
+import { MARKETING_TALK_ROUNDS as TALK }
+  from '../../packages/contract/src/marketing-rounds.ts';
 
 export { parseRead };
 export const ROUNDS = 2;
@@ -50,13 +55,16 @@ export const messageOf = (drafts) => drafts.map((d) =>
   + noteList(d.notes) + earlierOf(d)).join("\n\n");
 
 async function readBatch(o, ctx, batch, drafts) {
-  return readAnswer(async (task) => {
-    const a = await o.ask({ system: withStable(SYSTEM, [batch.text]), task,
+  const asked = [batch.text, messageOf(drafts)];
+  return keptRead(o.kept, asked, ctx.seen, () =>
+    readAnswer(async (task) => {
+    const a = await o.ask({ channel: 'rule-read',
+      system: withStable(SYSTEM, [batch.text]), task,
       files: o.files ?? [] });
     if (!isOpus(a.model)) throw new LoopRefusal(`the rule reader was `
       + `served by ${a.model}`);
     return a.text;
-  }, messageOf(drafts), (answer) => parseRead(answer, ctx.files, drafts));
+  }, messageOf(drafts), (answer) => parseRead(answer, ctx.files, drafts)));
 }
 
 /** The sections opened, cut and proved whole, once for a round. */
@@ -65,8 +73,9 @@ function opened(o) {
     { role: o.role, root: o.root });
   const batches = batchesOf(sections, o.batchChars);
   assertWhole(sections, batches);
-  return { batches, files: new Map(sections.flatMap((s) => s.files)
-    .map((f) => [f.path, f.lines])),
+  const files = new Map(sections.flatMap((s) => s.files)
+    .map((f) => [f.path, f.lines]));
+  return { batches, files, seen: new Map(),
   meta: { batches: batches.length,
     chars: batches.reduce((n, b) => n + b.text.length, 0),
     sections: sections.map((s) => ({ id: s.id, sha: s.sha, files:
@@ -110,19 +119,36 @@ const toMend = (state) => [...state.values()].filter((s) =>
   !s.last.setAside && open(s.last));
 
 /** One mend round: the writer corrects each open draft, and only those
- * are read again, only against the batches that held their fault. */
-async function mendOnce(o, ctx, state, list) {
+ * are read again, only against the batches that held their fault; what
+ * now stands clear is read whole once more, and then the reader says
+ * whether its talk is settled. */
+async function mendOnce(o, ctx, state, list, ruled = []) {
   const plan = new Map();
   for (const s of list) {
     const found = s.last.findings.length ? s.last.findings
       : s.last.answers.filter((a) => a.breaks);
-    s.draft = { ...s.draft, text: await o.write(s.draft.text, found,
-      s.draft.id), earlier: s.last.findings };
+    s.draft = { ...s.draft, text: await o.write(s.draft.text,
+      [...found, ...ruled], s.draft.id), earlier: s.last.findings };
     s.rounds += 1;
+    await answerRead(o, s);
     for (const at of s.last.hit) plan.set(at, [...plan.get(at) ?? [],
       s.draft]);
   }
   apply(state, await pass(o, ctx, plan));
+  const final = list.filter((s) => !s.last.setAside && !open(s.last))
+    .map((s) => s.draft);
+  apply(state, await pass(o, ctx, wholePlan(ctx, final)));
+  for (const s of list) await hearRead(o, s, !open(s.last));
+}
+
+/** The ruled rework of each draft a ruling still waits on. */
+async function carryRuled(o, ctx, state) {
+  for (const s of toMend(state)) {
+    await carryRead(o, s, (order) => mendOnce(o, ctx, state, [s], [{
+      file: "the manager's ruling", line: 1, words: "",
+      why: `The manager ruled: ${order}`, fix: order }]),
+    () => !open(s.last));
+  }
 }
 
 function apply(state, got) {
@@ -135,9 +161,11 @@ function apply(state, got) {
 
 const recordOf = (ctx, s) => {
   const r = s.last;
-  const status = r.setAside ? "set-aside" : open(r) ? "blocked" : "clear";
+  const status = r.setAside ? "set-aside"
+    : open(r) || openReads(s.talks) ? "blocked" : "clear";
   return { reader: "rule-reader", status, rounds: s.rounds, ...ctx.meta,
     answers: r.answers, findings: r.findings, history: s.history,
+    talks: s.talks,
     ...(r.setAside ? { reason: r.setAside } : {}) };
 };
 
@@ -146,17 +174,24 @@ const recordOf = (ctx, s) => {
  * still open) or "set-aside" (the reader, with its reason). */
 export async function mendRound(o) {
   const ctx = opened(o);
-  const state = new Map(o.drafts.map((d) => [d.id, { rounds: 0,
-    history: [], draft: { ...d, notes: d.notes ?? [] } }]));
+  // `d.talks`: what an earlier record of the draft holds, never dropped
+  const state = new Map(o.drafts.map(({ talks, ...d }) => [d.id, {
+    rounds: 0, history: [], talks: [...talks ?? []],
+    draft: { ...d, notes: d.notes ?? [],
+      by: d.by ?? o.role ?? "copywriter" } }]));
   const all = () => [...state.values()].map((s) => s.draft);
   apply(state, await pass(o, ctx, wholePlan(ctx, all())));
-  for (let n = 0; n < (o.rounds ?? ROUNDS) && toMend(state).length; n += 1) {
+  for (const s of toMend(state)) await raiseRead(o, s);
+  // a talk left open on a draft that now reads clean: the reader ends it
+  for (const s of state.values()) {
+    if (!openReads(s.talks) || s.last.setAside || open(s.last)) continue;
+    await answerRead(o, s);
+    await hearRead(o, s, true);
+  }
+  for (let n = 0; n < TALK && toMend(state).length; n += 1) {
     await mendOnce(o, ctx, state, toMend(state));
   }
-  // one last whole read of what changed and now stands as final
-  const final = [...state.values()].filter((s) => s.rounds > 0
-    && !s.last.setAside && !open(s.last)).map((s) => s.draft);
-  apply(state, await pass(o, ctx, wholePlan(ctx, final)));
+  await carryRuled(o, ctx, state);
   return new Map([...state].map(([id, s]) => [id,
     { draft: s.draft.text, record: recordOf(ctx, s) }]));
 }
@@ -164,7 +199,7 @@ export async function mendRound(o) {
 /** One draft through the round: { draft, record }. */
 export async function mendRules(o) {
   const out = await mendRound({ ...o, drafts: [{ id: "draft",
-    text: o.draft, notes: o.notes }],
+    text: o.draft, notes: o.notes, talks: o.talks }],
   write: (text, found) => o.write(text, found) });
   return out.get("draft");
 }

@@ -1,5 +1,6 @@
-// The panel: three blind readers, a comparing call, at most two
-// rewrite rounds, and risk classes that are refused, never passed.
+// The panel: three blind readers, a comparing call, at most three
+// rewrite rounds, and risk classes that are refused, never passed. Each
+// reader's refusal is a talk with the writer (talks.ts).
 import type {
   ModelSession, RunLimits,
 } from "@payroll/marketing-runner";
@@ -13,11 +14,19 @@ import type {
   Finding, PanelResult, Piece, ReaderId, ReadingRecord, RiskHit,
   Verdict,
 } from "./types";
+import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
+import {
+  marketingTalkMemory, type MarketingTalkSeats, type MarketingTalkShelf,
+} from "@payroll/engine/marketing";
+import { PanelTalks } from "./talks";
 
 export const READERS: ReaderId[] = ["editor", "gulf", "back-translation"];
-export const MAX_REWRITES = 2;
+export const MAX_REWRITES = MARKETING_TALK_ROUNDS;
 
 export type Returned = { findings: Finding[]; notes: string[] };
+/** The writer's new lines and its own words on what it changed; a
+ * rewrite with no words is not taken. */
+export type Rewritten = { lines: string[]; words: string };
 
 export type PanelOptions = {
   session: ModelSession;
@@ -28,8 +37,17 @@ export type PanelOptions = {
   skillsRoot?: string;
   /** The writer. Gets the findings back; returns the new lines.
    * Without it, a first failure is a refusal. */
-  rewrite?: (piece: Piece, back: Returned) => Promise<string[]>;
+  rewrite?: (piece: Piece, back: Returned) => Promise<Rewritten>;
   now?: () => Date;
+  /** Where the talks are kept, to carry them into another reading. */
+  talks?: MarketingTalkShelf;
+  /** What the piece is, so its talks are not taken for another's;
+   * without it, its channel and intent. */
+  matter?: string;
+  /** The writer's words on a rewrite made since the last reading. */
+  rewritten?: string;
+  /** Rules a talk that goes up; without it the talk stays open. */
+  ruler?: MarketingTalkSeats;
 };
 
 const LIMITS: RunLimits = {
@@ -40,6 +58,7 @@ const defaultSkills = () => join(repoRoot(), "skills");
 const last = (rs: ReadingRecord[]) => rs[rs.length - 1]!;
 
 type Round = {
+  final: ReadingRecord[];
   records: ReadingRecord[]; verdicts: Verdict[]; findings: Finding[];
   notes: string[]; risks: RiskHit[]; drift: boolean;
 };
@@ -67,7 +86,7 @@ async function oneRound(a: Ask, root: string, p: Piece, w: Where):
     }
   }
   const drift = cmp.length === 0 || last(cmp).drift !== false;
-  return { records, verdicts, risks, drift, notes,
+  return { records, final, verdicts, risks, drift, notes,
     findings: final.flatMap((r) => r.findings) };
 }
 
@@ -84,24 +103,41 @@ export async function readPanel(piece: Piece, o: PanelOptions):
   const records: ReadingRecord[] = [];
   let cur = piece;
   let findings: Finding[] = [];
+  const talks = new PanelTalks(o.talks ?? marketingTalkMemory(),
+    o.matter ?? `${piece.channel}:${piece.intent}`);
+  if (o.rewritten) await talks.answer(o.rewritten, now().toISOString());
   for (let round = 1; ; round++) {
     const done = (status: PanelResult["status"], risks: RiskHit[]):
       PanelResult => ({ status, rounds: round - 1, lines: cur.lines,
-      findings, risks, records, costMicros: cost(records) });
+      findings, risks, records, costMicros: cost(records), talks: [] });
+    const end = async (res: PanelResult): Promise<PanelResult> => {
+      // an open talk nobody answered goes up: no word is made for anyone
+      if (res.status !== "passed" || await talks.held() !== null) {
+        await talks.finish(o.ruler, () => now().toISOString());
+      }
+      const held = await talks.held();
+      return { ...res, talks: await talks.all(),
+        ...(res.status === "passed" && held !== null
+          ? { status: "refused" as const } : {}) };
+    };
     const listed = riskHits(cur.lines);
-    if (listed.length > 0) return done("refused-risky", listed);
+    if (listed.length > 0) return end(done("refused-risky", listed));
     const r = await oneRound(a, o.skillsRoot ?? defaultSkills(), cur,
       { round, now });
     records.push(...r.records);
     findings = r.findings;
+    await talks.read(r.final, r.drift, { writer: o.rewrite !== undefined,
+      at: now().toISOString() });
     const res = { ...done("refused", r.risks), rounds: round };
-    if (r.risks.length > 0) return { ...res, status: "refused-risky" };
+    if (r.risks.length > 0) return end({ ...res, status: "refused-risky" });
     if (r.verdicts.every((v) => v === "passed") && !r.drift) {
-      return { ...res, status: "passed" };
+      return end({ ...res, status: "passed" });
     }
-    if (round > MAX_REWRITES || !o.rewrite) return res;
-    const lines = await o.rewrite(cur, { findings: r.findings,
+    if (round > MAX_REWRITES || !o.rewrite) return end(res);
+    const got = await o.rewrite(cur, { findings: r.findings,
       notes: r.notes.concat(r.drift ? ["the meaning drifted"] : []) });
-    cur = { ...cur, lines };
+    if (!got.words.trim()) return end(res);
+    await talks.answer(got.words, now().toISOString());
+    cur = { ...cur, lines: got.lines };
   }
 }

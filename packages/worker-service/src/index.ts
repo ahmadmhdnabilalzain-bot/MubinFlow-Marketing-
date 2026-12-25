@@ -30,6 +30,7 @@ export { runJobs, type JobEnv, type JobRan } from "./jobs";
 export {
   SEARCH_STEPS, clientStep as searchClientStep, newOrder as newSearchOrder,
   nextStep as nextSearchStep, tick as tickSearchOrder,
+  type Reply as SearchReply,
   type Rules as SearchRules, type SearchOrder, type SearchPorts,
 } from "./search-order";
 export type { SocialOrderPorts, SocialRecord } from "./social-order-types";
@@ -159,7 +160,9 @@ export {
 } from "./client-messages";
 export { answerOpenReadBack, answerReadBack, openOrderReadBack,
   ORDER_READ_BACK,
-  type OrderReadBack } from "./order-read-back";
+  type OrderReadBack, type PageDraft } from "./order-read-back";
+export { HAVE_FORM, receiptOf, runTalk, unconfirmed,
+  type TalkReceipt, type TalkSeats } from "./talk-run";
 export { rulesOf } from "./silence";
 export {
   adsOrderWatch, COLL as ADS_ORDER_STATE, makePlan as makeAdsPlan,

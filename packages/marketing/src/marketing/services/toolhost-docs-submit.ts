@@ -22,6 +22,7 @@ import {
 } from "./toolhost-submit-checks";
 import { marketingPackGateNotes } from "./toolhost-pack-gates";
 import { marketingRevision } from "./toolhost-revision";
+import { marketingAnswerTalks } from "./talks-b";
 import {
   marketingAuditMove, marketingMoveFacts, marketingMajorOf,
 } from "./toolhost-moves";
@@ -29,7 +30,7 @@ import { refusal } from "./toolhost-refusal";
 import {
   marketingKeepShownOptions, marketingShownByDocument,
 } from "./shown-options";
-import {
+import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 
@@ -154,7 +155,7 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
   i: Submit): Promise<MarketingToolAnswer> {
   const { ports, run } = env;
   await marketingCiteSweep(env);
-  const r = await ports.store.transaction(run.client,
+  const r = await marketingFiling(env,
     async (tx: MarketingStoreOps) => {
       const { faults, plan } = await marketingSubmitFaults(env, tx, i);
       if (!plan) {
@@ -175,6 +176,8 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
           now.instant);
         if (!k.ok) return marketingRefuse("store-failed", k.message);
       }
+      const said = await marketingAnswerTalks(env, tx, i, envelope);
+      if (said) return said;
       const a = await marketingAuditMove(ports, run.client, run.agent,
         [envelope.artifact, String(envelope.version), "submit"]);
       return a.ok ? marketingOk({ artifact: envelope.artifact,

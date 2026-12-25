@@ -7,6 +7,7 @@
 // code. The records are left in a run folder for the app to show.
 //   node --import tsx tools/social-calendar-dry-run.mjs <run-folder>
 //     [package 1 or 2, default 2]
+import 'tsx';
 import { standInArabic } from './lib/social-arabic.mjs';
 import fs from 'node:fs';
 import path from 'node:path';

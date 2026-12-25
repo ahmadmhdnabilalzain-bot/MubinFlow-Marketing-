@@ -6,13 +6,21 @@
 // ask.json: { "name", "why", "from": {"en","ar"}, "keep": false,
 //   "facts": {}, "words": [min, max], "must": {"en":[],"ar":[]},
 //   "never": [], "brand", "by", "said" }.
-// `keep`: the new passage follows `from`.
+// `keep`: the new passage follows `from`. An agent named in `by` reads
+// the new passage and confirms it before it is filed; a person who asks
+// is the client's own talk.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fileWording } from './client-wording.mjs';
 import { liveGate } from './lib/arabic-headlines.mjs';
+import { writeAtomic } from './lib/atomic-write.mjs';
+import { fileHeld } from './lib/held-file.mjs';
 import { seatRepaired } from './lib/site-seat.mjs';
+import { onNewWork } from './lib/talk-ruling.mjs';
+import { managerOf, readerOf, talksOf } from './lib/site-talk.mjs';
+import { settle, talkProblems } from './lib/talks.mjs';
 import { jobNumberOf } from './lib/website-order-port.mjs';
 
 const RULES = 'You repair one passage of an approved UAE business '
@@ -58,11 +66,85 @@ const taskOf = (ask) => `Passage "${ask.name}". ${ask.why}\n\n${ask.keep
 }:\n${ask.from.en}\n\n${ask.from.ar}\n\nParagraph: ${
   (ask.words ?? [20, 80]).join(' to ')} words.`;
 
+const ROSTER = new URL('../org/org.json', import.meta.url);
+const isAgent = (id) => JSON.parse(fs.readFileSync(ROSTER, 'utf8'))
+  .agents.some((a) => a.id === id);
+
+const written = (ctx, ask, step, task) => seatRepaired(ctx, {
+  role: 'copywriter', step, system: RULES, facts: ask.facts ?? {}, task },
+(x) => repairFaults(ask, x));
+
+const CHECK = 'You asked for a passage of an approved website to be '
+  + 'repaired. Read what you asked and the new passage, both languages.';
+const said = (a) => `${a.en}\n\n${a.ar}`;
+const parted = (t) => {
+  const [h, p, hAr, pAr] = t.split('\n\n');
+  return { en: `${h}\n\n${p}`, ar: `${hAr}\n\n${pAr}` };
+};
+
+const WORDS = ' Add "words" to the object: one line in your own words, '
+  + 'what you wrote or changed.';
+const spoken = async (ctx, ask, step, task) => seatRepaired(ctx, {
+  role: 'copywriter', step, system: `${RULES}${WORDS}`,
+  facts: ask.facts ?? {}, task }, (x) => [...repairFaults(ask, x),
+  ...String(x.words ?? '').trim() ? []
+    : [{ field: 'words', fault: 'say what you did' }]]);
+
+/** The talk of an agent that asked: the passage it confirms. The turns
+ * hold the copywriter's own words; the passage travels as its work. */
+async function confirmed(file, ask, ctx) {
+  const save = () => writeAtomic(file, `${JSON.stringify({
+    ...JSON.parse(fs.readFileSync(file, 'utf8')), talks: talksOf(ctx),
+  }, null, 2)}\n`);
+  const facts = ask.facts ?? {};
+  const talks = talksOf(ctx);
+  const base = `website-copy:field:${ask.name}`;
+  const stuck = (t) => {
+    const [why] = talkProblems([t]);
+    if (!why) return;
+    fileHeld(file, { order: ctx.jobNumber ?? null, matter: base,
+      seat: 'copywriter', why: `${base} is held: ${why}` });
+    throw new Error(`nothing is filed: ${why}`);
+  };
+  // the same ask on a talk ruled and not acted on buys nothing
+  const over = talks.findLast((t) => t.question === ask.why
+    && (t.id === base || t.id.startsWith(`${base}#`)));
+  if (over?.stands === false && !over.acted) stuck(over);
+  const first = await spoken(ctx, ask, `field-${ask.name}`, taskOf(ask));
+  // a later repair of one passage has its own talk, `<id>#2` onwards
+  const mine = talks.filter((t) => t.id === base
+    || t.id.startsWith(`${base}#`));
+  const last = mine.at(-1);
+  const same = last?.work?.first === said(first);
+  const id = !last || same || last.state !== 'confirmed' ? base
+    : `${base}#${mine.length + 1}`;
+  let passage = same ? last.work.passage : said(first);
+  const read = readerOf(ctx, facts, { system: CHECK, step: 'talk-field' },
+    () => talks.filter((t) => t.state === 'answered'
+      && (t.id === base || t.id.startsWith(`${base}#`))));
+  const rewrite = async (open, now) => {
+    const next = await spoken(ctx, ask, `talk-field-${ask.name}`,
+      `${taskOf(ask)}\nStill open: ${open}\nTurn ${now.turns.length}`);
+    passage = said(next);
+    return next.words;
+  };
+  const talk = await settle(talks, { id, channel: 'site-return', opener: ask.by,
+    answerer: 'copywriter', about: ask.why, answer: first.words,
+    read: (t, answer) => read(t, `${answer}\n\n${passage}`),
+    again: rewrite,
+    // on a ruling only a changed passage is new work, not new words
+    act: onNewWork(() => passage, rewrite),
+    work: () => ({ first: said(first), passage }),
+    ...managerOf(ctx, facts), save });
+  stuck(talk);
+  return parted(passage);
+}
+
 /** { ok, faults, to }: asks the seat, then files through the gate. */
 export async function repairField(file, ask, { ctx, gate }) {
-  const a = await seatRepaired(ctx, { role: 'copywriter',
-    step: `field-${ask.name}`, system: RULES, facts: ask.facts ?? {},
-    task: taskOf(ask) }, (x) => repairFaults(ask, x));
+  const a = ask.by !== 'copywriter' && isAgent(ask.by)
+    ? await confirmed(file, ask, ctx)
+    : await written(ctx, ask, `field-${ask.name}`, taskOf(ask));
   const to = Object.fromEntries(['en', 'ar'].map((l) => [l, ask.keep
     ? `${ask.from[l]}\n\n${a[l].trim()}` : a[l].trim()]));
   const filed = await fileWording(file, { from: ask.from, to,

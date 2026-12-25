@@ -31,7 +31,7 @@ licence lines, the file matrix framework, `packages/brand-kit`.
    with the viewer frames (`packages/viewer-frames`). Done when no
    variant differs in shape.
 7. Send `design-deliverable` for review to the Creative Director,
-   its signer. After two returns the signer decides alone. Done when
+   its signer. After three returns the signer decides alone. Done when
    signed.
 
 ## Decision points

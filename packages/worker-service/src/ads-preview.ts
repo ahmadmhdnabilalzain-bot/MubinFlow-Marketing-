@@ -22,7 +22,9 @@ export const SHOWN = "ads-shown", ACTS = "ads-act", ROUNDS = "ads-rounds",
 /** Makes the creatives of a plan: one for each platform it holds. With
  * `change`, the one ad is written again as the client asked. */
 export type CreativeMaker = (client: string, order: string,
-  plan: AdsPlan, change?: { note: string; old: AdsCreative }) =>
+  plan: AdsPlan, change?: { note: string; old: AdsCreative;
+    /** Who asks: the client, or the ads' blind reader. */
+    from?: "reader" }) =>
   Promise<AdsCreative[]>;
 
 type Env = Pick<JobEnv, "host" | "records">;

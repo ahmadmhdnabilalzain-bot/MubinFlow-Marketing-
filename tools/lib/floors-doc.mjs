@@ -1,14 +1,18 @@
-// The floors reports: one section each, entries grouped by reason. No
-// file may name a removed seat (tools/org-23.test.mjs), so such a name
-// is written as a code; the page itself is in git history.
-import crypto from 'node:crypto';
+// The floors reports: one section each, entries grouped by reason.
 import { namesGone } from './gone-names.mjs';
 
-const code = (name) => 'removed-seat-'
-  + crypto.createHash('sha256').update(name).digest('hex').slice(0, 6);
-export const unnamed = (text) => text.replace(/[A-Za-z]+(?:-[A-Za-z]+)*/g,
-  (w) => (namesGone(w) ? code(w.toLowerCase()) : w));
+/** The line at the top of every part. */
+export const UNNAMED = 'A removed seat is not named: "removed seat" and the '
+  + "page's number.";
 
+/** `text` as written; where the finder of removed seats reads a name in it,
+ * "removed seat" and `n`, the page's number in that seat's list. */
+export const unnamed = (text, n) => (namesGone(text, '')
+  ? `removed seat${n ? ` ${n}` : ''}` : text);
+
+/** A reason that speaks of its pack, with the pack's name left out too. */
+export const unnamedWhy = (why, pack, n) => unnamed(
+  why.replaceAll(pack, unnamed(pack, n)), n);
 export const wrap = (text, pad = '') => text.split(' ').reduce((lines, w) => {
   const last = lines.at(-1);
   if (last !== undefined && `${last} ${w}`.length <= 78) {

@@ -6,6 +6,7 @@
 // job's usage.jsonl with the model and the cost the command reports.
 //   node tools/claude-seat.mjs --model <id> --system s.md
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
+import 'tsx';
 import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
 import { takenFrom } from "./lib/claude-pair.mjs";
 export { LEAN };
@@ -124,7 +125,8 @@ async function generated(a, system, task, d = {}) {
     id: `${a.job}:${a.step}`, kind: "text",
     service, task }, (c) => oneCall(a, { ...c,
     step: `${a.step}-${c.step}` }),
-  { config: d.config ?? cfg });
+  { config: d.config ?? cfg,
+    folder: { job: a.job, root: process.env.MF_JOBS_ROOT } });
   fs.writeFileSync(`${a.out}.loop.json`, JSON.stringify(r.record, null, 1));
   return r;
 }

@@ -24,6 +24,7 @@ import { assertWritten } from './social-writer-seat.mjs';
 export function drawingDoors(k) {
   const {
     jobsRoot, pictures, proof, draw, peopleDoor, seeScreens, standIns,
+    talksOf, talkSay,
     jobOf, door, dir, briefOf, brandFor, langsOf, lay,
   } = k;
   // the slides' own scenes, made from the cover's picture (4zb)
@@ -66,7 +67,7 @@ export function drawingDoors(k) {
       ? drawCover(w.picture, screened(await brandFor(c, o)),
         (await langsOf(c, o))[0]) : undefined)),
     scenes: sceneDoor,
-    monitors: monitorsOf({ brandFor, seeScreens, door }),
+    monitors: monitorsOf({ brandFor, seeScreens, door, talksOf, talkSay }),
     chosen: (c, o, w) => lockedShot(w, jobDir(jobsRoot, jobOf(o))),
     own: async (c, o, w, keep, pin, see) => ownScenes({ w, keep, pin, see,
       who: await whoOf(c, o),

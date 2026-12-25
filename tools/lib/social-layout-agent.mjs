@@ -15,17 +15,18 @@ const ACTIONS = ['carousel', 'colour-type', 'headline-hook'];
 const actionsFor = (kinds) => kinds && !kinds.includes('carousel')
   ? ACTIONS.filter((a) => a !== 'carousel') : ACTIONS;
 
-export function designerAgent(ask, { config, id = 'social' } = {}) {
+export function designerAgent(ask, { config, id = 'social', folder } = {}) {
   return async ({ task, files = [], first }) => {
     const full = `${RULES}\n\n${task}`;
-    if (!first) return (await ask({ model: loopModels(config
+    if (!first) return (await ask({ work: 'design-deliverable',
+      model: loopModels(config
       ?? loopConfig()).draft, system: '', task: full, files,
     step: 'adjust' })).text;
     const r = await generateWith({
       actions: actionsFor(actionContext().pieces),
       id: `${id}:layout`, kind: 'social',
       service: 'social', seat: 'graphic-designer',
-      liftStep: 'social-design', files, task: full }, ask, { config });
+      liftStep: 'social-design', files, task: full }, ask, { config, folder });
     if (r.held) throw new ReviewHeld(r.record);
     return r.content;
   };

@@ -2,26 +2,33 @@
 // matter on the team's queue is read by a senior seat, which decides and
 // acts. The account manager first, the managing director when that does
 // not settle it, the owner only for money or a legal matter. The team's
-// page shows what was done; a matter a person has taken is left to them.
+// page shows what was done; a matter a person has taken is left to them. Where
+// the seat whose matter it is did not decide it, that seat confirms the
+// decision before the talk ends (team-talk.ts).
+import type { MarketingStore } from "@payroll/marketing/marketing";
 import {
   plainProblems, queueClientMessage, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { Seat } from "./read-back-website";
 import { TEAM_QUEUE, TEAM_WORK, type QueueSource, type Work }
   from "./team-queue";
+import { openTeamTalk, runTeamTalks } from "./team-talk";
 
 export type DecideDeps = { records: ServiceRecords; at: string;
   /** null: no seat may be asked now, so nothing is decided. */
   seat: (client: string, order?: string) => Promise<Seat | null>;
   retry: (client: string, job: string) => boolean;
   host: Parameters<typeof queueClientMessage>[0]["host"];
+  /** The client's talks between agents (delivery waits for them). */
+  store: MarketingStore;
   owner: (client: string, about: string[]) => Promise<void> };
 
 const SEATS = ["account-manager", "managing-director"] as const;
 const NAMES = { "account-manager": "Account manager",
   "managing-director": "Managing director" } as const;
 type Act = "retry" | "tell-client" | "hold" | "owner";
-type Choice = { act: Act; why: string; en?: string; ar?: string;
+/** `words`: what the seat says to the one whose matter it is. */
+export type Choice = { act: Act; words: string; en?: string; ar?: string;
   about?: "money" | "legal" };
 type Done = Work & { retried?: boolean };
 
@@ -32,11 +39,12 @@ const system = (acts: string[]) => "A matter is waiting on the agency's "
   + 'write in "en" and "ar": the truth, what happens next, never a '
   + 'promise of money, no ids. "hold" leaves it, when the cause clears by '
   + 'itself. "owner" only for money or a legal matter, with "about": '
-  + '"money" or "legal". "unsettled" passes it up. Answer with JSON only: '
-  + '{"act":"","why":"","en":"","ar":"","about":""}';
+  + '"money" or "legal". "unsettled" passes it up. In "words" say, in your '
+  + 'own words, what you decided and why. Answer with JSON only: '
+  + '{"act":"","words":"","en":"","ar":"","about":""}';
 
 /** The seat's answer as a choice; null when it settles nothing. */
-function choiceOf(text: string, acts: string[]): Choice | null {
+export function choiceOf(text: string, acts: string[]): Choice | null {
   const found = /\{[\s\S]*\}/.exec(text)?.[0];
   let c: Partial<Choice>;
   try {
@@ -45,7 +53,8 @@ function choiceOf(text: string, acts: string[]): Choice | null {
     console.warn(`a seat's answer could not be read: ${String(x)}`);
     return null;
   }
-  if (!c.why || !acts.includes(c.act ?? "")) return null;
+  if (typeof c.words !== "string" || !c.words.trim()
+    || !acts.includes(c.act ?? "")) return null;
   if (c.act === "owner") {
     return c.about === "money" || c.about === "legal" ? c as Choice : null;
   }
@@ -67,7 +76,7 @@ async function decide(ask: Seat, m: QueueSource, acts: string[]) {
   return null;
 }
 
-async function carryOut(d: DecideDeps, key: string, m: QueueSource,
+export async function carryOut(d: DecideDeps, key: string, m: QueueSource,
   c: Choice): Promise<string> {
   if (c.act === "retry") {
     return d.retry(m.client, m.order!) ? "the launch is tried again"
@@ -96,26 +105,37 @@ async function one(d: DecideDeps, key: string, m: QueueSource) {
   const acts = [...canRetry ? ["retry"] : [], "tell-client", "hold",
     "owner"];
   const got = await decide(ask, m, acts);
-  // neither seat settled it: it is held and said so, never dropped
-  const seat = got?.seat ?? "managing-director";
-  const choice: Choice = got?.choice
-    ?? { act: "hold", why: "neither seat settled it" };
+  if (!got) return unsettled(d, key, m, had);
+  const { seat, choice } = got;
   const did = await carryOut(d, key, m, choice);
   const by = { id: seat, name: NAMES[seat], at: d.at };
   const kept: Done = { of: m.at, takenBy: by,
     retried: had?.retried === true || choice.act === "retry",
     log: [...had?.log ?? [], { at: d.at, by: seat, name: NAMES[seat],
-      act: "taken", note: `${did}: ${choice.why}` }] };
+      act: "taken", note: `${did}: ${choice.words}` }] };
   await d.records.put(TEAM_WORK, key, kept);
+  await openTeamTalk(d, key, m, seat, did, choice.words);
   return { key, seat, act: choice.act };
+}
+
+/** Neither seat settled it: nothing is filed in a seat's name, so the
+ * matter stays open on the team's page. Where a seat raised it, its talk
+ * stays open with the managing director and the team is told. */
+async function unsettled(d: DecideDeps, key: string, m: QueueSource,
+  had: Done | undefined) {
+  await d.records.put(TEAM_WORK, key, { of: m.at, log: had?.log ?? [],
+    retried: had?.retried === true });
+  await openTeamTalk(d, key, m, "managing-director",
+    "neither seat settled it");
+  return null;
 }
 
 /** Every open matter not yet decided. One matter's fault is logged and
  * asked again at the next turn; the others are still decided. */
 export async function decideMatters(d: DecideDeps) {
   const out: { key: string; seat: string; act: Act }[] = [];
-  for (const { key, value: m } of
-    await d.records.list<QueueSource>(TEAM_QUEUE)) {
+  const queue = await d.records.list<QueueSource>(TEAM_QUEUE);
+  for (const { key, value: m } of queue) {
     if ((m.status ?? "open") !== "open") continue;
     try {
       const done = await one(d, key, m);
@@ -124,5 +144,6 @@ export async function decideMatters(d: DecideDeps) {
       console.error(`matter not decided: ${key}: ${String(x)}`);
     }
   }
+  await runTeamTalks(d, queue);
   return out;
 }

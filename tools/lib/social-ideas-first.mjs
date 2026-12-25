@@ -6,11 +6,16 @@
 import { withActions } from './actions.mjs';
 import { parseDoc } from './social-layout.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
+import { createHash } from 'node:crypto';
 import { IDEA } from './social-idea.mjs';
 import { whoIs } from './social-buyer.mjs';
 import { missingPositioning, positioningFaults }
   from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
+import { askUntil, failedTries, onNewWork, SILENT }
+  from './talk-ruling.mjs';
+import { settle, unsettled } from './talks.mjs';
+import { askerCheck, bossTalk } from './talk-seat.mjs';
 
 const OFFER = 'Do not write any piece yet. Offer at least four truly '
   + 'different ideas for it: different in what is seen and how it is told, '
@@ -58,6 +63,7 @@ const faultsOf = (x, p, set) => [...positioningFaults({ buyer: 'b',
   scene: { moment: x.scene } } }, set.passed)];
 
 const WANTED = 4;
+// tries to gather enough sound ideas
 const ROUNDS = 3;
 
 // sound ideas, asking again with the reasons for those turned away
@@ -88,6 +94,8 @@ export const pickOf = (a, n) => {
   return Number.isInteger(pick) && pick >= 1 && pick <= n ? pick : null;
 };
 
+const UNCHOSEN = 'no readable choice was given';
+
 // the choice in its shape, asked twice; no readable one takes none
 async function choice(ask, n) {
   let a = null;
@@ -95,7 +103,7 @@ async function choice(ask, n) {
     a = await ask();
     if (pickOf(a, n) !== null) return a;
   }
-  return { pick: 0, why: 'no readable choice was given' };
+  return { pick: 0, why: UNCHOSEN };
 }
 
 const toldOf = ({ request, passed, taken, opening, p, direction }) => [
@@ -110,15 +118,104 @@ const toldOf = ({ request, passed, taken, opening, p, direction }) => [
     + `main contrast, ${JSON.stringify([p.difference].flat()[0].say)}.`]
   .filter(Boolean).join('\n');
 
+const keyOf = (task) => createHash('sha256').update(task).digest('hex')
+  .slice(0, 16);
+const PREFIX = 'stranger-buyer/ideas';
+
+/** The talk of this choice not yet used, or the id of a new one. */
+function ideaTalkOf(talks, key) {
+  const mine = talks.filter((t) => t.id.startsWith(`${PREFIX}#`));
+  const had = mine.find((t) => t.work?.key === key && !t.work.used);
+  return had ? { id: had.id, work: had.work }
+    : { id: `${PREFIX}#${mine.length + 1}` };
+}
+
+/** The choice is used: the same words asked later are a new choice. */
+async function closed(talks, id, save) {
+  const i = talks.findIndex((t) => t.id === id);
+  talks[i] = { ...talks[i], work: { ...talks[i].work, used: true } };
+  await save?.();
+}
+
+// the buyer's seat (the creative director) and the writer talk until the
+// buyer takes one; after three rounds the manager above both rules
+async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
+  let { ideas: offered, a = null } = work;
+  const renew = async (ruled) => {
+    let next = await more(`\n${ruled}The buyer took none of these (${a?.why
+      ?? 'no reason given'}): ${offered.map((x) => x.line).join(' | ')}. `
+      + 'Offer new ideas.');
+    // after a ruling an idea already refused is no new one
+    const refused = new Set(offered.map((x) => x.line));
+    if (ruled) next = next.filter((x) => !refused.has(x.line));
+    if (next.length) offered = next;
+  };
+  // new ideas carry a ruling out only when the buyer, who asked, takes one
+  // of them and says so; a no holds the talk
+  const ruledOn = async (order, t) => {
+    const was = offered;
+    let taken = false;
+    try {
+      await renew(`The ruling, obey it: ${order}\n`);
+      if (offered === was) return;
+      const said = await askUntil(t, t.asker, () => pick(offered),
+        (x) => (pickOf(x, offered.length) > 0 || (x.why && x.why !== UNCHOSEN)
+          ? x : undefined), save);
+      const n = said ? pickOf(said, offered.length) : 0;
+      if (!(n > 0)) {
+        t.turns.push({ by: t.asker, kind: said ? 'again' : 'event',
+          text: said?.why ?? SILENT, at: new Date().toISOString(),
+          refusal: true });
+        return;
+      }
+      taken = await askerCheck(t, (task) => say('creative-director',
+        'confirm', task), { idea: offered[n - 1] }, save);
+      if (taken) a = said;
+    } finally {
+      if (!taken) offered = was;
+    }
+  };
+  const talk = await settle(talks, {
+    id, channel: 'stranger-buyer',
+    opener: 'creative-director', answerer: 'copywriter',
+    event: 'answerer', about: 'Ideas were handed to the buyer.',
+    answer: JSON.stringify(work.first), save,
+    work: () => ({ ...work, ideas: offered, a }),
+    read: async () => {
+      a = await pick(offered);
+      const n = pickOf(a, offered.length);
+      return { settled: n > 0, words: said() };
+    },
+    again: async () => {
+      await renew('');
+      return JSON.stringify(offered);
+    },
+    act: onNewWork(() => offered, ruledOn),
+    ...bossTalk(say) });
+  // a talk still held is what stops the run; this only reports it
+  if (unsettled(talk)) {
+    const why = failedTries(talk);
+    throw new Error(`talk ${id}: the buyer's ruling is not met or not `
+      + `confirmed; no line is handed on${why ? `: ${why}` : ''}`);
+  }
+  const ruling = talk.turns.find((x) => x.kind === 'ruling')?.text;
+  // a run taken up at the ruling has no pick yet: the buyer is asked
+  return { ideas: offered, a: a ?? await pick(offered), ruling };
+}
+
 /** `choose({ brief, request, passed, taken, kind, opening, used, wanted,
- * things, door })`: the line for the writer, or '' with no whole
- * positioning or no idea at all. */
+ * things, door, talks, save })`: the line for the writer, or '' with no
+ * whole positioning or no idea at all. The talk is kept in `talks`. */
 export const ideaChooser = (ask, { config } = {}) => async (
   { brief, request, passed, taken, kind, opening, used, wanted, things = [],
-    door, onChoice }) => {
+    piece, door, onChoice, talks = [], save }) => {
   const p = brief.positioning;
   if (missingPositioning(p).length) return '';
-  const call = async (task) => parseDoc((await ask({ task, system: '',
+  const named = (q) => ask({ channel: 'stranger-buyer', ...q });
+  // the buyer's verdict on the talk is its own reply, as it came
+  let last = '';
+  const said = () => last;
+  const call = async (task) => parseDoc(last = (await named({ task, system: '',
     model: loopModels(config ?? loopConfig()).draft, files: [],
     step: 'review' })).text);
   const task = `${IDEA}\n\n${OFFER}\nThe piece is a ${kind
@@ -127,27 +224,35 @@ export const ideaChooser = (ask, { config } = {}) => async (
     + `<brief>${JSON.stringify(brief)}</brief>`;
   const set = { opening, used, wanted, things, asked: request,
     passed: passed ? [passed] : [] };
-  let none = '';
-  for (let round = 0; ; round++) {
-    const ideas = await gathered((why) => door('social-ideas', 'copywriter',
-      () => call(`${task}${why}`)), set, p, none);
-    if (!ideas.length) return '';
-    // choosing is its own action, under the reading's step
-    const a = await choice(() => door('social-buyer', 'creative-director',
-      () => withActions({ stepAs: 'social-idea-choice' }, () => call(
-        `${CHOOSE}\n\n<buyer>${whoIs(p)}</buyer>\n${passed
-          ? `<refused>${passed}</refused>\n` : ''}\n<ideas>${
-          listed(ideas)}</ideas>`))), ideas.length);
-    const pick = pickOf(a, ideas.length);
-    if (pick || round === ROUNDS - 1) {
-      // after the last round the first goes on, marked by the reading of
-      // the piece written from it
-      const idea = ideas[(pick || 1) - 1];
-      onChoice?.({ ideas, choice: a, idea, ...(pick ? {}
-        : { left: 'the buyer took none of the ideas' }) });
-      return chosenLine(idea, a, ideas.length - 1);
-    }
-    none = `\nThe buyer took none of these (${a.why ?? 'no reason given'}): `
-      + `${ideas.map((x) => x.line).join(' | ')}. Offer new ideas.`;
-  }
+  const more = (none) => gathered((why) => door('social-ideas',
+    'copywriter', () => call(`${task}${why}`)), set, p, none);
+  // the talk of this very choice still on file is taken up: its ideas
+  // and the buyer's word are not asked for again
+  // a piece's choice is its own, whatever the others have taken since
+  const key = keyOf(piece === undefined ? task : JSON.stringify([piece,
+    kind, request, passed, opening, brief]));
+  const { id, work } = ideaTalkOf(talks, key);
+  const first = work?.ideas ?? await more('');
+  if (!first.length) return '';
+  // choosing is its own action, under the reading's step
+  const pick = (ideas) => choice(() => door('social-buyer',
+    'creative-director', () => withActions({ stepAs: 'social-idea-choice' },
+      () => call(`${CHOOSE}\n\n<buyer>${whoIs(p)}</buyer>\n${passed
+        ? `<refused>${passed}</refused>\n` : ''}\n<ideas>${
+        listed(ideas)}</ideas>`))), ideas.length);
+  const say = (role, step, words) => door(`social-talk-${step}`, role,
+    async () => (await named({ task: words, system: '', files: [],
+      model: loopModels(config ?? loopConfig()).draft, step: 'review' }))
+      .text);
+  const got = await ideaTalk({ talks, save, say, id, pick, said, more,
+    work: work ?? { key, first, ideas: first } });
+  await closed(talks, id, save);
+  // after a ruling with no pick the first goes on, marked by the reading
+  // of the piece written from it
+  const n = pickOf(got.a, got.ideas.length);
+  const idea = got.ideas[(n || 1) - 1];
+  onChoice?.({ ideas: got.ideas, choice: got.a, idea, ...(n ? {}
+    : { left: 'the buyer took none of the ideas' }) });
+  const ruled = got.ruling ? ` The ruling on it: ${got.ruling}` : '';
+  return `${chosenLine(idea, got.a, got.ideas.length - 1)}${ruled}`;
 };

@@ -1,12 +1,16 @@
 // Filing the hosting answer, each adjustment round, the client's final
 // approval and the live check of a website job (LEDGER 4lo). Each is
 // one record and one history event in one transaction.
+import {
+  MARKETING_BUILD_MAKER, MARKETING_BUILD_REVIEWER,
+} from "./job-adjust";
 import type {
   MarketingAdjustmentRound, MarketingFinalApproval, MarketingJobBy,
   MarketingJobHosting, MarketingLiveCheck, MarketingSiteBar,
 } from "@payroll/contract";
 import {
-  marketingRoundKey, MARKETING_REVISION_ROUNDS,
+  marketingRoundKey, marketingStepRecordKey,
+  MARKETING_REVISION_ROUNDS,
   MARKETING_ROUNDS_USED_MESSAGE,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
@@ -100,7 +104,21 @@ export async function marketingAskAdjustmentIn(tx: MarketingStoreOps,
   return ev.ok ? marketingOk({ round }) : ev;
 }
 
-/** The agent records what it changed; the round is then done. */
+
+/** True when the round's change was made and the reviewer passed it. */
+async function roundPassed(tx: MarketingStoreOps,
+  k: { client: string; jobNumber: string; round: number }) {
+  const step = (kind: "make" | "review", role: string) => tx.get(k.client,
+    "step-record", marketingStepRecordKey({ jobNumber: k.jobNumber,
+      artifact: "website-build", kind, role, round: k.round }));
+  const [made, checked] = [await step("make", MARKETING_BUILD_MAKER),
+    await step("review", MARKETING_BUILD_REVIEWER)];
+  return made.ok && made.record.done && checked.ok && checked.record.done
+    && checked.record.verdict === "approved";
+}
+
+/** The round is done, with what was changed: only after the reviewer's
+ * pass, whoever asks (marketingAdjustmentReviewed calls it). */
 export function marketingDoneAdjustment(env: Env, by: MarketingJobBy,
   k: { client: string; jobNumber: string; round: number },
   change: string): A {
@@ -110,6 +128,10 @@ export function marketingDoneAdjustment(env: Env, by: MarketingJobBy,
     if (!got.ok) return marketingRefuse("no-round", "no such round");
     if (got.record.done) {
       return marketingRefuse("round-done", "that round is already done");
+    }
+    if (!await roundPassed(tx, k)) {
+      return marketingRefuse("not-passed", "a round is done only on the "
+        + `${MARKETING_BUILD_REVIEWER}'s pass of the change`);
     }
     const next: MarketingAdjustmentRound = { ...got.record, change,
       done: true, doneAt: env.now() };

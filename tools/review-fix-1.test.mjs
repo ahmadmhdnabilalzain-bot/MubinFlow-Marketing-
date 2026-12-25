@@ -77,7 +77,8 @@ test('a part\'s name never excuses a small client', () => {
 test('a review\'s model is read from the last Model line', () => {
   const rec = { artifact: 'a', role: 'creative-director',
     reviewFile: 'r.md' };
-  const foot = (m) => `\n---\n\nModel: ${m}\nCost: USD 0.1\n`;
+  const foot = (m) => `\n---\n\nModel: ${m}\nCost: USD 0.1\n`
+    + 'Talk: none nothing-refused\n';
   const body = (m) => `The footer reads:\nModel: ${m}\n`;
   assert.deepEqual(judgementProblems(rec, () => body('the-hero')
     + foot(MODEL)), []);

@@ -8,7 +8,9 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // verdicts.json; pictures: lab/w-effects-imagery/pairs/<pair>/.
 //   node --import tsx tools/effects-imagery-judge.mjs [--effect e]
 //     [--piece key] [--runs 3] [--first-round 6]
+import 'tsx';
 import fs from 'node:fs';
+import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
@@ -63,7 +65,8 @@ export function parseArgs(argv) {
   const a = { runs: 3, firstRound: 6 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (['--effect', '--piece', '--runs', '--first-round'].includes(k)) {
+    if (['--effect', '--piece', '--runs', '--first-round',
+      '--words'].includes(k)) {
       a[k.slice(2).replace(/-(\w)/g, (_, c) => c.toUpperCase())]
         = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
@@ -119,7 +122,8 @@ export async function main(argv) {
       judge: checkedSeat(async ({ task, files }) => {
         const x = await usage.withUsage({ actions: ACTIONS,
           job: JOB, step: 'imagery-judge',
-          role: 'creative-director' }, () => claudeAsk({ model: seat,
+          role: 'creative-director' }, () => claudeAsk({ channel: 'pair-judge',
+            model: seat,
           system, task, files }));
         fs.appendFileSync(answers, `--- ${x.model}, USD ${x.costUsd}\n`
           + `${x.text}\n`);
@@ -134,6 +138,14 @@ export async function main(argv) {
         + ` falls ${v.falls.map((f) => f.criterion).join(',') || 'none'}`
         + `; USD ${v.costUsd}`);
     }
+    // the runs are one verdict of the talk: the piece held, or not
+    await m.marketingFloorTalk({ talks: talkShelf(OUT),
+      seats: judgeSeats({ job: JOB }) }, {
+      id: `pair:${p.effect}:${rival.id}`, maker: 'web-developer',
+      open: holds(run) ? null : 'the piece does not hold against theirs',
+      version: `round ${a.firstRound + a.runs - 1}`,
+      words: run.at(-1)?.reasons.verdict.join(' '), made: a.words,
+      at: new Date().toISOString() });
     rec.runs = rec.runs.filter((x) => x.pair !== name);
     rec.runs.push({ pair: name, runs: run, medians: medians(run),
       ahead: ahead(run), holds: holds(run) });

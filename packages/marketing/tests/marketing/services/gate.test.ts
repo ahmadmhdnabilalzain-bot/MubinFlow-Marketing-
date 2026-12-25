@@ -9,7 +9,7 @@ const AR = ["مرحباً بكم في مقهانا", "قهوة طازجة كل �
 const base: GatePiece = { id: "p1", kind: "text", lines: AR,
   audience: "Residents of Dubai", channel: "Instagram caption",
   intent: "Welcome visitors; fresh coffee every morning." };
-const pass = { verdict: "passed", findings: [] };
+const pass = { verdict: "passed", findings: [], words: "Fine." };
 const english = ["Welcome to our cafe", "Fresh coffee every morning"];
 const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">`
   + `<g fill="#0a3d62"><rect x="10" y="60" width="22" height="30"/>`
@@ -60,7 +60,7 @@ describe("the release gate", () => {
   it("refuses risky wording, leaves it out, tells the client", async () => {
     const s = session({ risky: true });
     const r = await marketingGate(base, { session: s,
-      rewrite: async (p) => p.lines });
+      rewrite: async (p) => ({ lines: p.lines, words: "I changed it." }) });
     expect(r.status).toBe("left-out");
     expect(r.records.some((x) => x.verdict === "refused-risky")).toBe(true);
     expect(r.clientNote).toContain("Checked by automated readers");
@@ -70,7 +70,8 @@ describe("the release gate", () => {
     const bad = session({ bad: true }), good = session();
     const r = await marketingGate(base, {
       session: { run: (q) => (calls ? good : bad).run(q) },
-      rewrite: async (p) => { calls++; return p.lines; } });
+      rewrite: async (p) => { calls++;
+        return { lines: p.lines, words: "I changed it." }; } });
     expect(calls).toBe(1);
     expect(r.status).toBe("released");
   });
@@ -78,7 +79,8 @@ describe("the release gate", () => {
     async () => {
       let calls = 0;
       const r = await marketingGate(base, { session: session({ bad: true }),
-        rewrite: async (p) => { calls++; return p.lines; } });
+        rewrite: async (p) => { calls++;
+        return { lines: p.lines, words: "I changed it." }; } });
       expect(calls).toBeGreaterThan(0);
       expect(r.status).toBe("left-out");
     });

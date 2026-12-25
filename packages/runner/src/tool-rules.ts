@@ -36,6 +36,8 @@ export const ALWAYS: readonly MarketingToolName[] = ["task_update"];
 export type Rule = { kinds: readonly StepKind[];
   roles?: readonly string[]; artifacts?: readonly string[];
   whenRelease?: readonly StepKind[];
+  /** Also on a task of these artifacts: a talk that reaches it. */
+  onTalk?: readonly string[];
   also?: { roles: readonly string[]; kinds: readonly StepKind[] }[] };
 
 const MAKE: StepKind[] = ["start", "submit"];
@@ -64,14 +66,17 @@ export const RULES: Record<MarketingToolName, Rule> = {
   release_request: { kinds: ["release", "show"], whenRelease: MAKE },
   task_update: { kinds: [...STEP_KINDS] },
   escalate: { kinds: [...WORK, "consult"] },
-  consult: { kinds: [...MAKE, "review", "sign-off", "approve"] },
-  consult_answer: { kinds: ["consult"] },
+  consult: { kinds: [...STEP_KINDS] },
+  consult_answer: { kinds: ["consult"], 
+    onTalk: ["escalation", "meeting-notes"] },
+  talk_close: { kinds: [...STEP_KINDS] },
+  talk_read: { kinds: [...STEP_KINDS] },
   platform_read: { kinds: MAKE },
   intake_read: { kinds: MAKE, roles: [...MARKETING_INTAKE_READERS,
     ...MARKETING_SIZING_READERS] },
   media_render: { kinds: MAKE, artifacts: MARKETING_RENDER_ARTIFACTS },
-  media_make: { kinds: SEE, roles: [...MARKETING_MAKE_CALLERS.make,
-    ...MARKETING_MAKE_CALLERS.judge] },
+  media_make: { kinds: [...SEE, "consult"], roles: [
+    ...MARKETING_MAKE_CALLERS.make, ...MARKETING_MAKE_CALLERS.judge] },
   public_read: { kinds: MAKE, roles: MARKETING_PUBLIC_READERS },
   targets_project: { kinds: MAKE, roles: MARKETING_TARGETS_CALLERS },
   site_check: { kinds: SEE, roles: MARKETING_CHECK_CALLERS },
@@ -119,4 +124,7 @@ export const LOOPS: Record<string, readonly MarketingToolName[]> = {
   // and the start and end (`task_update`, in ALWAYS). Its packs it
   // reads with the local reads.
   council: ["artifact_read"],
+  // A turn of a talk inside the intake chat, which may run unpaid:
+  // the talk's own moves and nothing that spends.
+  "talk-turn": ["artifact_read", "consult_answer", "talk_close"],
 };

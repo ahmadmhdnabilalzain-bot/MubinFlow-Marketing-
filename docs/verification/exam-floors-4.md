@@ -1,5 +1,7 @@
 # Exam floors: questions gone, part 4
 
+A removed seat is not named: "removed seat" and the page's number.
+
 ## film-editor/questions-bar: 14 to 13
 
 - page left: same-day-event-edit.md: Q10

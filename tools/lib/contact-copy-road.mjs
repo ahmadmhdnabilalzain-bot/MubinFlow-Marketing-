@@ -11,15 +11,19 @@ const COPY = 'website-copy';
 const no = (why) => ({ ok: false, code: 'failed', told: true,
   message: `contact check: ${why}` });
 
+const BY = 'cro-specialist';
+
 /** The copy moved back in the store, the faults first among its open
- * items; else why not. */
-async function sendBack(w, asks) {
+ * items; else why not. The Conversion Specialist sends it, and `asks`
+ * are its own findings: no words are written for it. */
+export async function sendBack(w, asks) {
+  const words = asks.join(' | ').slice(0, 300);
+  if (!words.trim()) return 'the Conversion Specialist gave no words';
   const found = await docOf(w, COPY);
   if (!found) return 'no website copy is filed';
   const today = uaeToday(Date.now());
   const moved = w.e.marketingApplyMove(found.record.envelope, {
-    kind: 'source-corrected', by: 'creative-director', date: today,
-    reason: 'a page does not lead a visitor to contact or buy' },
+    kind: 'source-corrected', by: BY, date: today, reason: words },
   { today, major: false, newerSignedOff: false });
   if (!moved.ok) return `the copy cannot be returned: ${moved.message}`;
   const openItems = [...asks.map((a) => ({
@@ -28,9 +32,8 @@ async function sendBack(w, asks) {
   const put = await w.store.replace(w.client, 'document', { ...found.record,
     envelope: { ...moved.envelope, openItems } }, found.version);
   if (!put.ok) return put.message;
-  await logEvent(w, { kind: 'agent', id: 'creative-director' }, 'order-file',
-    COPY, `${COPY}-v${found.record.envelope.version}`,
-    'the contact check sent the copy back to its writer');
+  await logEvent(w, { kind: 'agent', id: BY }, 'order-file', COPY,
+    `${COPY}-v${found.record.envelope.version}`, words);
   return null;
 }
 

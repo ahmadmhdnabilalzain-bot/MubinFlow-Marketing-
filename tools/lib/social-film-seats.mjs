@@ -18,7 +18,7 @@ export function seatsOf({ job, order, piece, withUsage,
       actions: ACTIONS, kind: 'text', service: 'social',
       madeBy: 'gateway', task }, (c) => metered(c.step ?? 'draft',
       c.step === 'review' ? 'creative-director' : 'copywriter',
-      () => ask(c)));
+      () => ask(c)), { folder: { job } });
     if (r.held) throw new Error('review held: the script is not final');
     return String(r.content);
   });

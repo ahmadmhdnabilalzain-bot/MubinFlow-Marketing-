@@ -1,5 +1,7 @@
 # Exam floors: questions gone, part 7
 
+A removed seat is not named: "removed seat" and the page's number.
+
 ## project-manager/scenarios-u09: 15 to 13
 
 - not one of the five services: creators: U09-A7_creator_waves,

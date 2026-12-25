@@ -1,5 +1,6 @@
 // A written video and the standing wishes, checked before and after the
 // render; what is refused goes back to the writer in words.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeFilm, motionReasons } from './social-film.mjs';
@@ -12,10 +13,13 @@ import { sameScript } from './social-order-script.mjs';
 import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
 import { assertApproved } from './social-script-approval.mjs';
 import { assertWritten } from './social-writer-seat.mjs';
+import { heldFile } from './talk-say.mjs';
+import { settleWishes } from './wish-checks.mjs';
 
 export function vettingDoors(k) {
   const {
-    jobsRoot, catalogue, motion, genPorts, wishFaults, agents, jobOf,
+    jobsRoot, catalogue, motion, genPorts, wishFaults, wishSay,
+    agents, jobOf,
     clientFiles, catFor, door, dir, mem, briefOf, langsOf, gated, keep
   } = k;
   // a motion the studio would refuse goes back to the writer with the
@@ -90,19 +94,18 @@ export function vettingDoors(k) {
   const { fresh, samePicture } = mem.guards({ agents, door, briefOf,
     catalogue });
   // a written piece that breaks a standing wish goes back to the writer
-  // twice, then the order stops: the client never sees it (4zh)
+  // until the judge reads it and finds no breach, else the order stops:
+  // the client never sees it (4zh)
   const wished = async (c, o, w0) => {
-    let cur = w0;
-    for (let tries = 0; wishFaults; tries++) {
-      const why = await wishFaults(c, o, cur);
-      if (!why.length) return cur;
-      if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
-        + `breaks a standing wish: ${why.join('; ')}`);
-      cur = await gated(c, o, await door('social-repair', 'copywriter',
-        c, o, async () => agents.repair(await briefOf(c, o), cur, why,
-          await catFor(c, o))));
-    }
-    return cur;
+    if (!wishFaults) return w0;
+    const key = createHash('sha256').update(JSON.stringify(w0))
+      .digest('hex').slice(0, 16);
+    return settleWishes(w0, { id: `${o}/wish-${key}`, say: wishSay?.(c, o),
+      held: heldFile(path.join(dir(c, o), 'talks', `wish-${key}.json`)),
+      check: (w) => wishFaults(c, o, w),
+      mend: async (w, why) => gated(c, o, await door('social-repair',
+        'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
+          w, why, await catFor(c, o)))) });
   };
   return {
     vetted, platePng, gen, realPorts, filmOf, madeFilm, fresh, samePicture,

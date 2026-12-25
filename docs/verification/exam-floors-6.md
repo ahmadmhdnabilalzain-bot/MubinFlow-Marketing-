@@ -1,5 +1,7 @@
 # Exam floors: questions gone, part 6
 
+A removed seat is not named: "removed seat" and the page's number.
+
 ## video-production/d20-questions-2: 45 to 43
 
 - event coverage and podcasts are not sold (5di): V72, V74
