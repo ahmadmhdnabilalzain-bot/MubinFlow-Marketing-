@@ -28,13 +28,6 @@ export function marketingBuiltFromRule(refs: readonly Ref[],
     d.envelope?.artifact === r.artifact && d.envelope.version === r.version
     && (job === undefined || d.jobNumber === undefined
       || d.jobNumber === job)));
-  if (missing.length > 0) {
-    (globalThis as any).process.getBuiltinModule("node:fs").appendFileSync(
-      "/tmp/claude-0/s/345957383230/scratchpad/unheld.log",
-      JSON.stringify({ doc: (record as Doc).envelope?.artifact, job,
-        missing, t: new Error().stack?.split("\n").filter((l) =>
-          /tests?\/|road\/src|pilot/.test(l)).slice(0, 1) }) + "\n");
-  }
   return missing.length === 0 ? null : `the document builds on ${missing
     .map((r) => `${r.artifact} v${r.version}`).join(", ")}, which is not `
     + "on file for this client and order";
