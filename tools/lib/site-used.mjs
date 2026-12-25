@@ -250,7 +250,7 @@ export async function producerSays(ctx, artifact, agent, document,
     rows.push({ ref: { artifact: name, version }, words });
   }
   // it goes on: an earlier hold's row is no longer true
-  rowsOff(ctx.order, [`used/${artifact}`]);
+  if (rowsOff(ctx.order, [`used/${artifact}`])) ctx.save();
   return { rows };
 }
 
