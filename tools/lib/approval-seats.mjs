@@ -26,8 +26,10 @@ const CONFIRM = 'Reply with JSON only: {"settled":true|false,"words":'
 const TALK = {
   consult: (i) => [`${i.asker} asks you as ${i.seat}: ${i.question}`,
     CONSULT],
-  answer: (i) => [`${i.asker} is still not content and asks you as ${
-    i.seat}: ${i.question}. Answer what is open.`, SAY],
+  answer: (i) => (i.ruling ? [`You are ${i.seat}. The ruling on ${
+    i.artifact}: ${i.question} Confirm what you did on it.`, HAVE_ASK]
+    : [`${i.asker} is still not content and asks you as ${
+      i.seat}: ${i.question}. Answer what is open.`, SAY]),
   confirm: (i) => [`You are ${i.seat}. You asked: ${i.question} The answer: `
     + `${i.decision}. Does it settle your matter?`, CONFIRM],
   rule: (i) => [`You are ${i.seat}. Two agents under you have not agreed `
@@ -44,7 +46,9 @@ export function taskOf(i, doc) {
     ?? [`You are ${i.seat}. Review ${i.artifact} and decide.`, REVIEW];
   const ways = i.closing === true ? ' This is your closing reading of '
     + 'it: approve, or return it with what is still open.' : '';
-  return `${head}${ways}\n\nDocument:\n${doc}\n\nEarlier positions:\n`
+  const again = i.unclear === true ? ' Your last answer gave no reason. '
+    + 'Give it in "reasons": what is wrong, or why it passes.' : '';
+  return `${head}${ways}${again}\n\nDocument:\n${doc}\n\nEarlier positions:\n`
     + `${seen || 'none'}\n\n${form}`;
 }
 

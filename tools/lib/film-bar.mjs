@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { heldError } from './held-row.mjs';
+import { tellHeld } from './people-takes.mjs';
 import { LATER, keepJson, readKept, settle } from './talks.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
 
@@ -38,6 +40,11 @@ const held = (why) => Object.assign(new Error(`film held against the bar: `
   + `${why} (LEDGER 5ar)`), { unprepared: true });
 
 const OPENER = 'creative-director';
+
+// the makes are used up by the time a ruling comes: it ends the talk,
+// never the bar, and the Account Manager is told
+const ruledHold = (dir, id, why) => heldError(tellHeld(dir,
+  `film-bar/${id}`, held(why).message, null, OPENER));
 const MAKER = 'film-editor';
 
 // the judge opened this talk when a film failed; it is confirmed by its
@@ -70,7 +77,9 @@ async function barTalk({ record, out, bar, d, save }) {
     ...bossTalk(async (...said) => {
       if (!d.barSay) throw held('this host has no seat to rule the talk');
       return d.barSay(...said);
-    }) });
+    }),
+    // a remade film alone meets no ruling: the talk stays the open one
+    act: async () => LATER });
   return ruledText(talk) || undefined;
 }
 
@@ -90,7 +99,7 @@ export async function comparedWithBar({ out, id, dir, d, bar = readBar() }) {
   save();
   const ruling = await barTalk({ record, out, bar, d, save });
   const why = barFault(record, out, bar);
-  // a ruling ends the talk, never the bar: whoever remakes is told it
-  if (why) throw held(ruling ? `${why}; ruled: ${ruling}` : why);
+  if (why && ruling) throw ruledHold(dir, id, `${why}; ruled: ${ruling}`);
+  if (why) throw held(why);
   return { file: name, aspects: record.aspects };
 }
