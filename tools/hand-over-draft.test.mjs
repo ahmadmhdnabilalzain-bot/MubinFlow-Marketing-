@@ -24,8 +24,24 @@ const made = (artifact, role, version = 1) => ({ artifact, role,
 const listed = (records) => handOvers({ services: ['website'], records })
   .map((h) => `${h.artifact}@${h.version}>${h.reader}`);
 
+// The floor was 26. Nine draft rows left and one arrived, so it is 18.
+// Left with its own removed document:
+//  experiment-plan<-optimisation-plan  conversion is not sold
+//  ops-review<-status-report           the agency's own review is gone
+//  ops-review<-task-log                the agency's own review is gone
+//  account-plan<-agency-scorecard      both were the agency's own work
+// Kept document, its removed input left:
+//  project-plan<-resource-confirmation the agency's own work, gone
+//  request-routing<-proposal-draft     the agency's own work, gone
+//  work-request<-proposal-draft        the agency's own work, gone
+// Kept document, its seat rewired:
+//  cro-audit<-performance-report       one job: built pages lead to
+//                                      contact or buy; takes no report
+//  qa-report<-landing-page-build       no landing page is built apart
+// Arrived: qa-report<-website-build    maker is the build's own seat, no
+//  hand-over; no road makes it yet, task 4
 test('every draft row hands the draft to the seat that uses it', () => {
-  assert.ok(rows.length >= 26);
+  assert.ok(rows.length >= 18);
   const missed = rows.filter(({ artifact, need }) => {
     const [from, to] = [producer[need], producer[artifact]];
     return from !== to && !listed([made(need, from), made(artifact, to)])
