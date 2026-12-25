@@ -46,7 +46,7 @@ somebody else's page.
 | serves places and distances | a plan or map | explore-primland 21-28 |
 | many finished jobs | a wall of them; each opens (M5) | bbf 25-28 |
 | one person is the reason | they speak; papers arrive | bennos-light 25-30 |
-| buyer assembles it | each choice builds the result (M11) | lightship 17-22 |
+| the buyer assembles it | each choice builds it (M11) | lightship 17-22 |
 | it changes a state | before becomes after (H3) | sea-shepherd 18-23 |
 | the words are the thing | type is the scene | zentry 1 |
 | one becomes very many | one unit pulls back to all | on-energy 19-24 |

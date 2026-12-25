@@ -26,8 +26,8 @@ Case: good-meat changes one word as the picture wipes (11-16): the word
 and picture were planned as one.
 
 ## T10. Pictures and prepared parts
-1. Reason on file first (T5). Pictures: Nano Banana 3 only (5cv);
-   film: Muse Video 2, Happy Wan.
+1. Reason on file first (T5). Picture model: Nano
+   Banana 3 only, in layers where parts move; film: Muse Video 2, Happy Wan.
 2. Ask for one light, one grade, one lens across a set (C51); a calm area
    where words go; desktop and phone frames as separate pictures.
 3. Look at every picture at full size for hands, faces, letters (B17).

@@ -23,11 +23,12 @@ function pages(dir, at = '') {
 
 const isCase = (f) => /^cases\/(?!finder\.md|index\.md)[^/]+\.md$/.test(f);
 
-/** The pages a map names: in a table row "`folder/` a b c", or one on a
- * "- `folder/a.md`" line. */
+/** The pages a map names: "`folder/` a b c" (the names may wrap onto
+ * indented lines), or one on a "- `folder/a.md`" line. */
 function mapped(map) {
-  const table = map.split('\n').filter((l) => l.startsWith('|')).join('\n');
-  const rows = [...table.matchAll(/`([\w-]+)\/`((?: [a-z0-9-]+)+)/g)]
+  const joined = map.replace(/\n {2,}(?=\S)/g, ' ');
+  const rows = [...joined.matchAll(
+    /^- [^\n]*: `([\w-]+)\/`((?: [a-z0-9-]+)+)/gm)]
     .flatMap(([, d, names]) => names.trim().split(' ')
       .filter((n) => n !== 'and').map((n) => `${d}/${n}.md`));
   const lines = [...map.matchAll(/^- `([^`]+)`/gm)].map((m) => m[1]);

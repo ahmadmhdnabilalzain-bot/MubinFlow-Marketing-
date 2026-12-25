@@ -29,8 +29,8 @@ A concept is still owed (B46).
 
 ## Trades with no case: what to borrow, and why
 
-Rows of `cases/finder.md` marked "none close", and four more. Take the
-working, never the look (B2); each line is from the case's own "Take this".
+Rows of `cases/finder.md` marked "none close", and four more. Take the working,
+never the look (B2); each line is from the case's own "Take this".
 
 - Salon or barber: casa-momo, the host in person with the scores beside
   them; m2-clinic, "from" prices beside each service and booking close.
@@ -63,5 +63,5 @@ working, never the look (B2); each line is from the case's own "Take this".
 - An Arabic-first site: no case is in Arabic. `build/arabic.md` and
   `concept/type.md` lead; say in the concept that no case was near.
 
-No worked trade is given: readers copied the one that stood here. The
-device comes from T1; a case lends only how such a thing is built.
+Case: a water tank cleaner shows its own tanks before and after, a band of
+light passing and the silt gone (the way of m2-clinic, 11-16).

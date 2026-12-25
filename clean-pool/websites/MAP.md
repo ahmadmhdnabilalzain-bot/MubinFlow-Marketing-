@@ -2,32 +2,45 @@
 
 A row names a folder and its pages: `blacklist/` colour is
 `blacklist/colour.md`. A new page: one matter, said in its first line, at most
-150 lines, and its name added to its folder's row.
+150 lines, and its name added to its folder's row. A folder shown with no
+names has no page yet.
 
-| I need | open |
-|---|---|
-| what a great site does; the top rules (R) | `standard/` cases-share rules |
-| what is banned (B, C), by subject | `blacklist/` 3d arabic broken colour |
-| (more) | `blacklist/` components drawn first-screen index layout money |
-| (more) | `blacklist/` movement phone pictures process speed surface tools |
-| (more) | `blacklist/` type whole-page words |
-| one site; which to open | `cases/` finder and `cases/*.md`, one a site |
-| idea, story, first screen, pages | `concept/` brief concepts grid-and-tools |
-| (more) | `concept/` idea index live-or-prepared missing no-case pictures |
-| (more) | `concept/` story frame hurry proof type |
-| layout, type, scroll, film, Arabic, phone | `build/` arabic base clip-mask |
-| (more) | `build/` enquire film index phone reduced-motion scroll-scene |
-| (more) | `build/` states type walk-in frame review |
-| what a movement feels like | `motion/` arrival by-hand camera index pointer |
-| (more) | `motion/` words at-rest |
-| live 3D: light, materials, models, shaders | `3d/` model |
-| films, stills, models made in advance | `blender/` |
-| Nano Banana 3: prompts, edits, people | `pictures/` client-photos |
-| copywriting, English and Arabic | `words/` |
-| tools, libraries, ready materials | `kit/` |
-| loading, caching, streaming | `speed/` first-content |
-| headers, forms, data, payments | `security/` |
-| the client's PDF and the hand-over | `hosting/` |
+- what a great site does; the top rules (R):
+  `standard/` cases-share rules
+- what is banned (B, C), by subject:
+  `blacklist/` 3d arabic broken colour components drawn first-screen hosting
+  index layout money movement phone pictures process speed surface tools type
+  whole-page words
+- one site studied; which to open:
+  `cases/` finder and `cases/*.md`, one a site
+- idea, story, first screen, pages:
+  `concept/` brief concepts frame grid-and-tools hurry idea index
+  live-or-prepared missing no-case pictures proof story type
+- layout, type, scroll, film, Arabic, phone, a form (`build/enquire.md`):
+  `build/` arabic base clip-mask enquire film frame index phone reduced-motion
+  review scroll-scene states type walk-in
+- what a movement feels like:
+  `motion/` at-rest by-hand camera canvas choose drag index letters
+  library lists numbers page-changes panels product-states react
+  scroll-driven springs svg three-and-film vector-and-timelines words
+- live 3D: light, materials, models, shaders:
+  `3d/` model
+- films, stills, models made in advance:
+  `blender/`
+- Nano Banana 3: prompts, edits, people:
+  `pictures/` client-photos
+- copywriting, English and Arabic:
+  `words/` index arabic beside-pictures buttons-forms case-words
+  first-screen length machine-marks machine-marks-arabic one-thing
+  product-pages sections small-print voice worked-1 worked-2
+- tools, libraries, ready materials:
+  `kit/`
+- loading, caching, streaming:
+  `speed/` first-content
+- headers, data safety, payments:
+  `security/`
+- the client's PDF and the hand-over:
+  `hosting/`
 
 Ready materials (start at the first):
 
@@ -48,7 +61,8 @@ Ready materials (start at the first):
 
 Merge the branch `claude/w-clean-pool-entry` first. Write what you ran and
 what you saw in a file outside the pool, commit it (the commit carries your
-`Claude-Session` line), then run, and commit `clean-pool/entries.json`:
+`Claude-Session` line) on its own, never inside a merge commit (it is then
+refused: "names no commit"). Then run, and commit `clean-pool/entries.json`:
 
 ```
 node tools/clean-pool-entry.mjs add <page> --writer <session> --tried <file>
@@ -64,12 +78,13 @@ node tools/clean-pool-entry.mjs add clean-pool/websites/3d/model.md \
 
 ## Who opens what (the door reads this table)
 
-Before it starts, a seat is given every `.md` file of its folders, whole, and
-`cases/finder.md`. A folder with no file yet gives nothing.
+Before it starts, a seat is given what its row names, in that order, whole,
+and `cases/finder.md`. `x/` is every page in the folder. A folder enters a
+row only once it has a page: an empty one stops the step.
 
 | family | folders |
 |---|---|
-| concept | standard, blacklist, concept, motion |
-| design | standard, blacklist, concept, motion, pictures, words |
-| motion | standard, blacklist, concept, motion |
-| build | standard, blacklist, concept, build, motion, 3d, speed |
+| concept | concept/, standard/, blacklist/, motion/ |
+| design | concept/, standard/, blacklist/, motion/, pictures/, words/ |
+| motion | motion/, standard/, blacklist/, concept/ |
+| build | build/, motion/, standard/, blacklist/, concept/, 3d/, speed/ |

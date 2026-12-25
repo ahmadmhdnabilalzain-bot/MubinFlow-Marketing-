@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { carriedRecord, carryFault } from './clean-pool-carry.mjs';
 import { claimProblems, sizeProblems } from './clean-pool-pages.mjs';
 import { originFault, standing } from './clean-pool-proof.mjs';
+import { withUses } from './clean-pool-use.mjs';
 import { problems as finderProblems } from '../clean-pool-finder.mjs';
 
 export const REPO = path.resolve(
@@ -20,18 +21,19 @@ export const ROWS = `${POOL}/entries.json`;
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const shaOf = (root, rel) => sha(fs.readFileSync(path.join(root, rel)));
 
-/* third parties' picture sheets, fetched here to be read, never in git */
-const FETCHED = `${POOL}/websites/pictures`;
+/* third parties' picture sheets, fetched here to be read, never in git:
+ * as .gitignore has it, only a page directly in that folder is ours */
+const FETCHED = `${POOL}/websites/pictures/`;
+const fetched = (rel) => rel.startsWith(FETCHED)
+  && (rel.slice(FETCHED.length).includes('/') || !rel.endsWith('.md'));
 
 /** Every file of the pool but the register itself, found by walking. */
 export function poolFiles(root, dir = POOL) {
   return fs.readdirSync(path.join(root, dir), { withFileTypes: true })
     .flatMap((e) => {
       const rel = `${dir}/${e.name}`;
-      if (e.isDirectory()) {
-        return rel === FETCHED ? [] : poolFiles(root, rel);
-      }
-      return rel === ROWS ? [] : [rel];
+      if (e.isDirectory()) return poolFiles(root, rel);
+      return rel === ROWS || fetched(rel) ? [] : [rel];
     }).sort();
 }
 
@@ -86,7 +88,7 @@ const selfRead = (row) =>
 /** What is false in a row: a given record that does not hold. */
 function recordFaults(root, row) {
   const found = row.tried ? sound(root, 'tried', row.tried) : [];
-  if (row.used) found.push(...usedFaults(root, row));
+  if (row.used && !row.used.auto) found.push(...usedFaults(root, row));
   if (!row.writer?.length) found.push('no writer named');
   if (selfRead(row)) found.push('the writer is its own reader');
   const carried = row.from ? carryFault(root, row.path, row) : '';
@@ -113,6 +115,9 @@ function rowsByPath(rows) {
   return by;
 }
 
+/** The rows with the uses the flow filed by itself. */
+export const seenRows = (root) => withUses(root, readRows(root));
+
 function guarded(finder, root) {
   try {
     return finder(root);
@@ -126,7 +131,7 @@ function guarded(finder, root) {
 export function faults(root = REPO, opts = {}) {
   const { draft = false, finder = finderProblems } = opts;
   const files = poolFiles(root);
-  const by = rowsByPath(readRows(root));
+  const by = rowsByPath(seenRows(root));
   const found = files.flatMap((rel) =>
     fileFaults(root, rel, by.get(rel) ?? [], draft)
       .map((f) => `${rel}: ${f}`));
@@ -153,19 +158,19 @@ function ready(root, rel, mine, draft) {
  * repository's root. Anything else does not exist for it. `draft` holds
  * until the pool is confirmed. */
 export function servedFiles(root = REPO, { draft = false } = {}) {
-  const by = rowsByPath(readRows(root));
+  const by = rowsByPath(seenRows(root));
   return new Set(poolFiles(root).filter((rel) =>
     ready(root, rel, by.get(rel) ?? [], draft)));
 }
 
 /** Records not yet made, one line a file, for the draft mode. */
 export function gaps(root = REPO) {
-  return readRows(root).filter((r) => missing(r).length)
+  return seenRows(root).filter((r) => missing(r).length)
     .map((r) => `${r.path}: not ${missing(r).join(', ')}`);
 }
 
 export function status(root = REPO) {
-  const rows = readRows(root);
+  const rows = seenRows(root);
   const count = (key) => rows.filter((r) => r[key]).length;
   return { files: poolFiles(root).length, rows: rows.length,
     tried: count('tried'), used: count('used'), read: count('read'),

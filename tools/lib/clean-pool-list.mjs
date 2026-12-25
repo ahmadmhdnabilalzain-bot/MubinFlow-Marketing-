@@ -2,11 +2,15 @@
 // it, and what is missing. For the lead, refreshed by command.
 import fs from 'node:fs';
 import path from 'node:path';
-import { poolFiles, readRows } from './clean-pool-entry.mjs';
+import { poolFiles, seenRows } from './clean-pool-entry.mjs';
 
 export const LIST = 'docs/verification/clean-pool/pages.md';
 const SHORT = 6;
-const who = (name) => (name ? name.split('_').pop().slice(-SHORT) : '-');
+/* a session by its last characters, a seat by its name */
+const who = (name) => {
+  if (!name) return '-';
+  return name.startsWith('session_') ? name.slice(-SHORT) : name;
+};
 
 function line(rel, row) {
   const got = { tried: row?.tried?.session, read: row?.read?.session,
@@ -23,7 +27,7 @@ function line(rel, row) {
 }
 
 export function listText(root) {
-  const rows = new Map(readRows(root).map((r) => [r.path, r]));
+  const rows = new Map(seenRows(root).map((r) => [r.path, r]));
   const files = poolFiles(root).filter((f) => !f.endsWith('.gitkeep'));
   return ['# The clean pool, file by file', '',
     'Refresh: `node tools/clean-pool-entry.mjs list`. A name is the last',

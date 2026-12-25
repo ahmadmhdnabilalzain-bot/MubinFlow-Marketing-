@@ -1,0 +1,28 @@
+<link rel=stylesheet href=base.css>
+<style>h2{font-size:clamp(34px,7vw,80px);line-height:1.5;margin-bottom:8px;
+  font-family:'Noto Naskh Arabic',serif}
+.p{display:inline-block}small{color:#d9a441;display:block}
+h2[dir=rtl]{text-align:right}</style>
+<small>Latin, by letter</small><h2 data-by=letter>Quiet rooms by the sea</h2>
+<small>Arabic, by word (right)</small>
+<h2 dir=rtl lang=ar data-by=word>غرف هادئة على شاطئ البحر</h2>
+<small>Arabic, by letter (WRONG, to see it)</small>
+<h2 dir=rtl lang=ar data-by=letter>غرف هادئة على شاطئ البحر</h2>
+<script>
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seg=new Intl.Segmenter(undefined,{granularity:'grapheme'});
+for(const h of document.querySelectorAll('[data-by]')){
+  const text=h.textContent;h.setAttribute('aria-label',text);h.textContent='';
+  const words=text.split(' ');let n=0;
+  words.forEach((w,wi)=>{
+    const word=document.createElement('span');word.className='p';
+    word.setAttribute('aria-hidden','true');
+    const bits=h.dataset.by==='word'?[w]:[...seg.segment(w)].map(s=>s.segment);
+    for(const b of bits){const s=document.createElement('span');
+      s.className='p';s.textContent=b;word.append(s);
+      if(!calm)s.animate([{translate:'0 .5em',opacity:.2},
+        {translate:'0 0',opacity:1}],{duration:600,
+        delay:(n++)*(h.dataset.by==='word'?110:35),fill:'backwards',
+        easing:'cubic-bezier(.2,.8,.2,1)'});}
+    h.append(word,wi<words.length-1?' ':'');});}
+</script>

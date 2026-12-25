@@ -16,8 +16,9 @@ C73. **Never** idle bounce, spin or pulse (one slow lead loop, a loading
   shimmer, are free); **instead** movement with a cause [code] (B29)
 C74. **Never** typing for show (letters decoding as a thing opens, ghost text in
   a field, are free); **instead** whole words [eye]
-C75. **Never** a self-running marquee of logos or words (big words the scroll
-  moves are free); **instead** the few that matter [code]
+C75. **Never** a self-running marquee of logos or words (free: real partners,
+  slow, in the footer; or big words the scroll moves); **instead** the few that
+  matter [code]
 C76. **Never** all cards tilting at once; **instead** one leans, 8 degrees at
   most; hovered: straight, 1.04, lit border, others dim [eye] (B29)
 C77. **Never** numbers counting up for show (a digit that rolls when live data
@@ -31,3 +32,11 @@ C81. **Never** a custom pointer that replaces the hand and lags; **instead**
   keep the real pointer [code]
 C82. **Never** a scroll taken over, jumping or made to wait; **instead** read
   the native scroll (a pinned scene driven by it is wanted) [code] (B26)
+C132. **Never** shapes morphed with CSS `d`; **instead** one shape that moves,
+  or a filmed change [eye]
+C133. **Never** a page change whose words or pictures stretch; **instead** clip,
+  fade or move them at true shape [eye]
+C134. **Never** a scroll entrance on what already stands on the first screen;
+  **instead** it is there at once [eye]
+C137. **Never** a stack of cards rising one after another; **instead** move the
+  one that leads, leave the rest [eye]

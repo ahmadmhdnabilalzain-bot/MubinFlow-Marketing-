@@ -109,7 +109,6 @@ steps, and what to borrow for each trade marked "none close".
 ## By movement
 
 Time is the case's own figure; pictures are its sheet numbers.
-
 | Effect | Case | Time | Pictures |
 |---|---|---|---|
 | Camera dives between rooms | kriss-ai | about 2.3 s | 19-24 |
@@ -145,4 +144,4 @@ Time is the case's own figure; pictures are its sheet numbers.
 | Doors part on the scroll | anduril | follows wheel | 19-24 |
 | Season spreads on a map | explore-primland | about 1.5 s | 21-28 |
 | Camera circles a model at sea | hanwha-ocean | with the hand | 7 |
-| A place turns into data | terminal-industries | about 80 s of hand | 19-24 |
+| Real place becomes data | terminal-industries | about 80 s of hand | 19-24 |
