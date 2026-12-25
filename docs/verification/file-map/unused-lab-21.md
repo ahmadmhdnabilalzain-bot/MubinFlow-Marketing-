@@ -1,278 +1,281 @@
 # Unused: lab (21)
 
-## lab/w-gap-logos/pairs/lime-notch--r5
+## lab/w-gap-props/items/modified-thermos
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modified Thermos
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/lime-starburst--r5
+## lab/w-gap-props/items/modular-airduct-circular-01
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Airduct Circular
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/loop-seal--r5
+## lab/w-gap-props/items/modular-airduct-rectangular-01
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Airduct Rectangular
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/maroon-eight--r5
+## lab/w-gap-props/items/modular-chainlink-fence
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Chainlink Fence
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/mint-snowflake--r5
+## lab/w-gap-props/items/modular-cliff-wall
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: HX Modular Cliff Wall: Environments
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/node-chain--r5
+## lab/w-gap-props/items/modular-electric-cables
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Electric Cables
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/olive-diamonds--r5
+## lab/w-gap-props/items/modular-electricity-poles
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Electricity Poles
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/olive-flourish--r5
+## lab/w-gap-props/items/modular-factory-facade
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Factory Facade
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/olive-lattice--r5
+## lab/w-gap-props/items/modular-fire-escape
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Fire Escape
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/open-cube--r5
+## lab/w-gap-props/items/modular-fort-01
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Fort
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/orange-core--r5
+## lab/w-gap-props/items/modular-industrial-pipes-01
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Industrial Pipes
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/orange-loop--r5
+## lab/w-gap-props/items/modular-metal-gutter
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Metal Gutter
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/orange-splat--r5
+## lab/w-gap-props/items/modular-pipes-plastic-01
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Pipes Plastic
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/pale-drop--r5
+## lab/w-gap-props/items/modular-pipes
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Pipes
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/pink-burst--r5
+## lab/w-gap-props/items/modular-street-seating
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Street Seating
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/pixel-cross--r5
+## lab/w-gap-props/items/modular-urban-apartments-facade
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Urban Apartments Facade
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/red-blackletter--r5
+## lab/w-gap-props/items/modular-wooden-pier
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Modular Wooden Pier
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/red-bloom--r5
+## lab/w-gap-props/items/moon-rock-01
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Moon Rock
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/red-bow--r5
+## lab/w-gap-props/items/moon-rock-02
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Moon Rock 02
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/red-chalice--r5
+## lab/w-gap-props/items/moon-rock-03
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Moon Rock 03
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/red-chevrons--r5
+## lab/w-gap-props/items/moon-rock-04
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Moon Rock 04
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/red-glitch--r5
+## lab/w-gap-props/items/moon-rock-05
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Moon Rock 05
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/red-ribbon-tile--r5
+## lab/w-gap-props/items/moon-rock-06
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Moon Rock 06
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/red-tile--r5
+## lab/w-gap-props/items/moon-rock-07
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Moon Rock 07
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/ringed-planet--r5
+## lab/w-gap-props/items/mosasaurus
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Mosasaurus: 3D Scene
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/rust-fox--r5
+## lab/w-gap-props/items/moss-01
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Moss
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/script-accent--r5
+## lab/w-gap-props/items/mountainside
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Mountainside
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/spark-streak--r5
+## lab/w-gap-props/items/mounted-fluorescent-lights
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Mounted Fluorescent Lights
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/split-ellipse--r5
+## lab/w-gap-props/items/mousetrap
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Mousetrap
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/sprout-tile--r5
+## lab/w-gap-props/items/multi-cleaner-5-litre
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Multi Cleaner 5 Litre
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/stacked-planes--r5
+## lab/w-gap-props/items/multi-cleaner-bottle
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Multi Cleaner Bottle
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/striped-globe--r5
+## lab/w-gap-props/items/namaqualand-boulder-02
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Namaqualand Boulder
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/tan-crescent--r5
+## lab/w-gap-props/items/namaqualand-boulder-03
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Namaqualand Boulder 03
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/tan-quad--r5
+## lab/w-gap-props/items/namaqualand-boulder-04
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Namaqualand Boulder 04
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/teal-star--r5
+## lab/w-gap-props/items/namaqualand-boulder-05
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Namaqualand Boulder 05
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/tilted-ring--r5
+## lab/w-gap-props/items/namaqualand-boulder-06
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Namaqualand Boulder 06
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/twin-arches--r5
+## lab/w-gap-props/items/namaqualand-boulders-01
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Namaqualand Boulders
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/violet-arrowhead--r5
+## lab/w-gap-props/items/namaqualand-cliff-01
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Namaqualand Cliff 01
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/violet-dragon--r5
+## lab/w-gap-props/items/namaqualand-cliff-02
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Namaqualand Cliff
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/violet-frame--r5
+## lab/w-gap-props/items/namaqualand-rocks-01
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Namaqualand Rocks
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/violet-gem--r5
+## lab/w-gap-props/items/namaqualand-stones-01
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Namaqualand Stones
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/violet-knot-x--r5
+## lab/w-gap-props/items/nettle-plant
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Nettle Plant
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/violet-knots--r5
+## lab/w-gap-props/items/oak-barrel
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: HX Oak Barrel: Props
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/violet-stride--r5
+## lab/w-gap-props/items/ocean-buoy
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Ocean Buoy
+LICENCE.txt, README.md
 
-## lab/w-gap-logos/pairs/wire-cube--r5
+## lab/w-gap-props/items/office-notepads
 2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
+Was: Office Notepads
+LICENCE.txt, README.md
 
-## lab/w-gap-mcp/jobs/internal/INT-interface-beat
-1 files, 0.1 MB.
-Was: no description; .jsonl
-usage.jsonl
+## lab/w-gap-props/items/oil-tin
+2 files, 0.0 MB.
+Was: Oil Tin
+LICENCE.txt, README.md
 
-## lab/w-gap-mcp
-6 files, 0.0 MB.
-Was: w-gap-mcp live run, 2026-12-18
-live-run.md, planted-faults.txt, round1.log, round1b.log, round2.log,
-run-pairs.sh
+## lab/w-gap-props/items/old-bed-frame
+2 files, 0.0 MB.
+Was: Old Bed Frame
+LICENCE.txt, README.md
 
-## lab/w-gap-mockups
-10 files, 1.7 MB.
-Was: w-gap-mockups: status against the references
-credit-card.png, device-clear.png, device-orbit.mp4, device.jpg, device.png,
-laptop-embed.png, laptop.png, live-run.md, status.md, t-shirt.png
+## lab/w-gap-props/items/old-drill-press
+2 files, 0.0 MB.
+Was: Old Drill Press
+LICENCE.txt, README.md
 
-## lab/w-gap-mockups/jobs/internal/INT-mockup-beat
-1 files, 0.0 MB.
-Was: no description; .jsonl
-usage.jsonl
+## lab/w-gap-props/items/old-gas-mask
+2 files, 0.0 MB.
+Was: Old Gas Mask
+LICENCE.txt, README.md
 
-## lab/w-gap-mockups/pairs/cap--r1
-2 files, 0.1 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
+## lab/w-gap-props/items/old-military-compressor
+2 files, 0.0 MB.
+Was: Old Military Compressor
+LICENCE.txt, README.md
 
-## lab/w-gap-mockups/pairs/coffee-pouch--r1
-2 files, 0.3 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
+## lab/w-gap-props/items/old-military-crate
+2 files, 0.0 MB.
+Was: Old Military Crate
+LICENCE.txt, README.md
 
-## lab/w-gap-mockups/pairs/credit-card--r1
-2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
+## lab/w-gap-props/items/old-tyre
+2 files, 0.0 MB.
+Was: Old Tyre
+LICENCE.txt, README.md
 
-## lab/w-gap-mockups/pairs/cube-box--r1
-2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
+## lab/w-gap-props/items/ornate-medieval-dagger
+2 files, 0.0 MB.
+Was: Ornate Medieval Dagger
+LICENCE.txt, README.md
 
-## lab/w-gap-mockups/pairs/hand--r1
-2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
+## lab/w-gap-props/items/ornate-medieval-mace
+2 files, 0.0 MB.
+Was: Ornate Medieval Mace
+LICENCE.txt, README.md
 
-## lab/w-gap-mockups/pairs/home-display--r1
-2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
+## lab/w-gap-props/items/ornate-mirror-01
+2 files, 0.0 MB.
+Was: Ornate Mirror
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/ornate-war-hammer
+2 files, 0.0 MB.
+Was: Ornate War Hammer
+LICENCE.txt, README.md

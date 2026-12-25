@@ -1,121 +1,5 @@
 # Unused: lab (8)
 
-## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/creative-d
-1 files, 0.0 MB.
-Was: no description; .json
-document-2026-12.json
-
-## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/marketing-
-1 files, 0.0 MB.
-Was: no description; .json
-record.json
-
-## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/marketing-
-1 files, 0.0 MB.
-Was: no description; .json
-document.json
-
-## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/research-d
-1 files, 0.0 MB.
-Was: no description; .json
-record.json
-
-## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/research-d
-1 files, 0.1 MB.
-Was: no description; .json
-document.json
-
-## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/website-br
-1 files, 0.0 MB.
-Was: no description; .json
-record.json
-
-## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/website-br
-1 files, 0.0 MB.
-Was: no description; .json
-document.json
-
-## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/website-co
-1 files, 0.0 MB.
-Was: no description; .json
-record.json
-
-## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/website-co
-1 files, 0.1 MB.
-Was: no description; .json
-document.json
-
-## lab/client-zero/tree/clients/C-0001
-1 files, 0.0 MB.
-Was: no description; .json
-profile.json
-
-## lab/client-zero/work/assessment-website
-1 files, 0.0 MB.
-Was: no description; .json
-signed.json
-
-## lab/client-zero/work/brand-guidelines
-1 files, 0.0 MB.
-Was: no description; .json
-signed.json
-
-## lab/client-zero/work/client-brief
-2 files, 0.0 MB.
-Was: Open questions: client brief v1, MubinFlow (C-0001-J001)
-open-questions.md, signed.json
-
-## lab/client-zero/work/creative-direction
-4 files, 0.0 MB.
-Was: Screens that carry the landing page (job C-0001-J001)
-period.txt, screens-that-carry-the-page.md, signed.json,
-understanding-check.md
-
-## lab/client-zero/work/marketing-strategy
-2 files, 0.0 MB.
-Was: Plain statements: MubinFlow marketing strategy v1
-plain-statements.md, signed.json
-
-## lab/client-zero/work
-1 files, 0.0 MB.
-Was: MubinFlow product screen inventory (client zero)
-product-screen-inventory.md
-
-## lab/client-zero/work/research-dossier
-2 files, 0.1 MB.
-Was: Source notes: research dossier v1, MubinFlow (C-0001-J001)
-signed.json, sources.md
-
-## lab/client-zero/work/understanding
-6 files, 0.0 MB.
-Was: Understanding check (LEDGER 4kg live scenario)
-README.md, answers-r1.md, answers-r2.md, grades-r1.md, grades-r2.md,
-questions.md
-
-## lab/client-zero/work/website-brief
-1 files, 0.0 MB.
-Was: no description; .json
-signed.json
-
-## lab/client-zero/work/website-concept
-4 files, 0.1 MB.
-Was: The five approved concepts (job C-0001-J001, document v1)
-concepts-r3.md, flow-order.json, lesson-owner-rejection-1.md, v1.json
-
-## lab/craft-3d
-19 files, 0.0 MB.
-Was: craft-3d lab
-01-studio.html, 02-materials.html, 03-objects.html, 04-gltf.html,
-05-screens.html, 06-post.html, 07-scroll.html, 08-phone.html,
-09-poster.html, 10-perf.html, 11-fan.html, 12-spring-books.html,
-13-wire-sphere.html, 14-frost.html, 15-clay.html, README.md,
-clay-render.html, package-lock.json, vite.config.js
-
-## lab/craft-3d/public/hdr
-1 files, 1.6 MB.
-Was: no description; .hdr
-studio_small_09_1k.hdr
-
 ## lab/craft-3d/public/models/camera
 3 files, 0.9 MB.
 Was: no description; .bin .gltf .txt
@@ -249,9 +133,9 @@ Was: no description; .json
 cap.json
 
 ## lab/gaps/U03/jobs/internal/INT-u03-flow-gates
-2 files, 0.0 MB.
-Was: no description; .json .jsonl
-records.json, usage.jsonl
+1 files, 0.0 MB.
+Was: no description; .json
+records.json
 
 ## lab/gaps/U04
 4 files, 0.0 MB.
@@ -279,3 +163,115 @@ live.md, proofs.md
 3 files, 0.0 MB.
 Was: Live scenario, U08: quote a social, a search and a website order
 live-output.txt, live.ts, proofs.md
+
+## lab/gaps/U16
+3 files, 0.0 MB.
+Was: Live scenario U16: file the scored review decision through the
+live-output.txt, live.mjs, proofs.md
+
+## lab/gaps/U17/blind
+1 files, 0.0 MB.
+Was: no description; .md
+image-2026-12-16.md
+
+## lab/gaps/U17
+3 files, 0.0 MB.
+Was: Live scenario, U17: the blind reader looks at two real pictures
+live-output.txt, live.ts, proofs.md
+
+## lab/gaps/U23
+4 files, 0.0 MB.
+Was: U23 live scenario (16 Dec 2026)
+faults-raw.txt, live-built-spatial-starter.txt, live.md, proofs.md
+
+## lab/gaps/U24
+2 files, 0.0 MB.
+Was: U24 proofs: fault planted in the lint, test run, fault removed
+live-run.txt, proofs.md
+
+## lab/gaps/U25
+2 files, 0.0 MB.
+Was: U25 proofs: planted faults
+live.txt, proofs.md
+
+## lab/gaps/u02
+5 files, 0.0 MB.
+Was: U02 proofs: each fault, then the failing test
+output.txt, proofs.md, run.mjs, video-live.ts, video-output.txt
+
+## lab/gaps/u09
+3 files, 0.0 MB.
+Was: U09 cost-basis: proof runs (2026-12-16)
+proofs.md, scenario-output.txt, scenario.ts
+
+## lab/gaps/u14
+3 files, 0.0 MB.
+Was: U14 media-guards: proof runs, 2026-12-16
+proofs.md, scenario-output.txt, scenario.ts
+
+## lab/gaps/u15
+7 files, 5.1 MB.
+Was: U15 studio-craft: proofs (2026-12-16)
+live-log.txt, live-scenario.test.ts.txt, lowerthird-f30.png,
+lowerthird-f8.png, proofs.md, rise-blur1-f5.png, rise-blur4-f5.png
+
+## lab/gaps/u26
+3 files, 0.0 MB.
+Was: U26 proofs: planted faults (todo lines are the blocked rows)
+live-run-2.txt, live-run.txt, proofs.md
+
+## lab/gpu-lighthouse
+6 files, 0.0 MB.
+Was: builds the 'old' font variant from the 'new' sites: Latin and Arabic
+boot.sh, launch.sh, lh.mjs, probe.mjs, server.py, variants.mjs
+
+## lab/landing-concepts
+1 files, 0.0 MB.
+Was: Spend: landing concepts (cap 1.00 USD)
+SPEND.md
+
+## lab/lead-family-council/jobs/internal/INT-council/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
+## lab/lead-family-council2/jobs/internal/INT-council/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
+## lab/lead-family-council3/jobs/internal/INT-council/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
+## lab/lead-family-council3/run/agent-events
+2 files, 0.3 MB.
+Was: no description; .jsonl
+claude-sonnet-web.jsonl, claude-sonnet.jsonl
+
+## lab/lead-family-council3/run
+6 files, 0.0 MB.
+Was: no description; .txt .jsonl .json
+console.txt, console2.txt, members.jsonl, order.json, run-1-refused.json,
+run.json
+
+## lab/lead-family-council4/jobs/internal/INT-council/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
+## lab/lead-floor-guide/jobs/internal/INT-floor-guide/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
+## lab/lead-neon/jobs/internal/INT-lead-neon/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
+## lab/pool-exam/logo-and-identity/2026-12-20
+2 files, 0.1 MB.
+Was: no description; .json .txt
+results.json, summary.txt

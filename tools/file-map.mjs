@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { repoOf } from './lib/file-map/repo.mjs';
-import { mapOf, needs } from './lib/file-map/walk.mjs';
+import { needs } from './lib/file-map/walk.mjs';
+import { poolOf } from './lib/file-map/pool.mjs';
 import { listOf, mapText, summary } from './lib/file-map/report.mjs';
 import { keptOf } from './lib/file-map/kept.mjs';
 import { WAITING, newlyUnused, waitingOf }
@@ -27,14 +28,21 @@ export function fileMap(root = ROOT, skip = () => false) {
   const { roots } = JSON.parse(read(root)('org/file-map-roots.json'));
   const ruled = JSON.parse(read(root)('org/file-map-holders.json')
     || '{"holders":{}}').holders;
-  const map = mapOf(repo, roots, ruled);
+  const cfg = JSON.parse(read(root)('org/file-map-pool.json')
+    || '{"content":[],"except":[],"entries":[]}');
+  const { full: map, pool } = poolOf(repo, roots, ruled, cfg);
+  pool.forEach((p) => { map.files.delete(p); map.undecided.delete(p); });
+  map.unused = map.unused.filter((p) => !pool.has(p));
   const open = [...map.undecided.keys()];
   const owned = keptOf(repo, [...map.unused, ...open],
     [...map.files.keys()]);
-  const kept = new Set([...needs(map.edges, owned)]
-    .filter((p) => !map.files.has(p)));
+  // the study is the owner's, used by something or not
+  const study = paths.filter((p) => cfg.except.some((d) => p.startsWith(d)));
+  study.forEach((p) => map.files.delete(p));
+  const kept = new Set([...needs(map.edges, owned), ...study]
+    .filter((p) => !map.files.has(p) && !pool.has(p)));
   kept.forEach((p) => map.undecided.delete(p));
-  return { ...map, repo, kept,
+  return { ...map, repo, kept, pool,
     unused: map.unused.filter((p) => !kept.has(p)),
     size: (p) => fs.statSync(path.join(root, p)).size };
 }

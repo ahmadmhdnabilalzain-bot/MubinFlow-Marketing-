@@ -1,10 +1,5 @@
 # Unused: packages (6)
 
-## packages/vector-kit/tests
-1 files, 0.0 MB.
-Was: Test cases from the parent brand's documented rules (LEDGER 4ej): the
-wordmark.test.ts
-
 ## packages/vectorise
 1 files, 0.0 MB.
 Was: vectorise

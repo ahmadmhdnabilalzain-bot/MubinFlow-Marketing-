@@ -245,11 +245,6 @@ poster.mjs, sheet.mjs, shoot.mjs, sync-assets.sh
 Was: no description; .html .css .js
 contact.html, index.html, vt.css, vt.js, work.html
 
-## lab/cap/web-orders/fx/jobs/internal/INT-w-reach-web-assemble
-1 files, 0.0 MB.
-Was: no description; .jsonl
-usage.jsonl
-
 ## lab/cap/web-orders/fx/order/build
 16 files, 0.4 MB.
 Was: no description; no type .html .png .ico .txt

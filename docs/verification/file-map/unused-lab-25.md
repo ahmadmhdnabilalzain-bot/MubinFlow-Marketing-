@@ -1,281 +1,281 @@
 # Unused: lab (25)
 
-## lab/w-gap-props/items/power-box-01
+## lab/w-gap-props/items/vintage-hand-drill
 2 files, 0.0 MB.
-Was: Power Box
+Was: Vintage Hand Drill
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/power-cell
+## lab/w-gap-props/items/vintage-lighter
 2 files, 0.0 MB.
-Was: HX Power Cell: Props
+Was: Vintage Lighter
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/projector-screen
+## lab/w-gap-props/items/vintage-microscope
 2 files, 0.0 MB.
-Was: Projector Screen
+Was: Vintage Microscope
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/propane-tank
+## lab/w-gap-props/items/vintage-microwave
 2 files, 0.0 MB.
-Was: Propane Tank
+Was: Vintage Microwave
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/propane-torch-02
+## lab/w-gap-props/items/vintage-oil-lamp
 2 files, 0.0 MB.
-Was: Propane Torch 02
+Was: Vintage Oil Lamp
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/propane-torch
+## lab/w-gap-props/items/vintage-pocket-watch
 2 files, 0.0 MB.
-Was: Propane Torch
+Was: Vintage Pocket Watch
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/pull-chain-light-socket
+## lab/w-gap-props/items/vintage-radio-transceiver
 2 files, 0.0 MB.
-Was: Pull Chain Light Socket
+Was: Vintage Radio Transceiver
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/quiver-tree-01
+## lab/w-gap-props/items/vintage-spacecraft-instrument
 2 files, 0.0 MB.
-Was: Quiver Tree 01
+Was: Vintage Spacecraft Instrument
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/quiver-tree-02
+## lab/w-gap-props/items/vintage-stapler
 2 files, 0.0 MB.
-Was: Quiver Tree
+Was: Vintage Stapler
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/ratchet-wrench
+## lab/w-gap-props/items/vintage-suitcase
 2 files, 0.0 MB.
-Was: Ratchet Wrench
+Was: Vintage Suitcase
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/retro-multimeter
+## lab/w-gap-props/items/vintage-telephone-wall-clock
 2 files, 0.0 MB.
-Was: Retro Multimeter
+Was: Vintage Telephone Wall Clock
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rigged-human-skeleton
+## lab/w-gap-props/items/vintage-video-camera
 2 files, 0.0 MB.
-Was: HX Rigged Human Skeleton: Characters
+Was: Vintage Video Camera
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rock-07
+## lab/w-gap-props/items/vintage-wooden-drawer-01
 2 files, 0.0 MB.
-Was: Rock 07
+Was: Vintage Wooden Drawer
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rock-09
+## lab/w-gap-props/items/wall-clock
 2 files, 0.0 MB.
-Was: Rock
+Was: Wall Clock
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rock-face-01
+## lab/w-gap-props/items/wall-torch
 2 files, 0.0 MB.
-Was: Rock Face 01
+Was: HX Wall Torch: Props
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rock-face-02
+## lab/w-gap-props/items/water-manhole-cover
 2 files, 0.0 MB.
-Was: Rock Face
+Was: Water Manhole Cover
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rock-moss-set-01
+## lab/w-gap-props/items/watering-can-metal-01
 2 files, 0.0 MB.
-Was: Rock Moss Set 01
+Was: Watering Can Metal
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rock-moss-set-02
+## lab/w-gap-props/items/weed-plant-02
 2 files, 0.0 MB.
-Was: Rock Moss Set 02
+Was: Weed Plant
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rockingchair-01
+## lab/w-gap-props/items/wetfloorsign-01
 2 files, 0.0 MB.
-Was: Rockingchair
+Was: Wet Floor Sign
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rollershutter-door
+## lab/w-gap-props/items/wheelchair-01
 2 files, 0.0 MB.
-Was: Rollershutter Door
+Was: Wheelchair
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rollershutter-window-01
+## lab/w-gap-props/items/wicker-basket-01
 2 files, 0.0 MB.
-Was: Rollershutter Window
+Was: Wicker Basket
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rollershutter-window-02
+## lab/w-gap-props/items/wicker-basket-02
 2 files, 0.0 MB.
-Was: Rollershutter Window 02
+Was: Wicker Basket 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rollershutter-window-03
+## lab/w-gap-props/items/wild-rooibos-bush
 2 files, 0.0 MB.
-Was: Rollershutter Window 03
+Was: Wild Rooibos Bush
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/root-cluster-01
+## lab/w-gap-props/items/wine-barrel-01
 2 files, 0.0 MB.
-Was: Root Cluster 01
+Was: Wine Barrel
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/root-cluster-02
+## lab/w-gap-props/items/wine-bottles-01
 2 files, 0.0 MB.
-Was: Root Cluster 02
+Was: Wine Bottles
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/round-spectacles
+## lab/w-gap-props/items/wolf-skull
 2 files, 0.0 MB.
-Was: Round Spectacles
+Was: HX Wolf Skull: Props
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/round-wooden-shield
+## lab/w-gap-props/items/wooden-axe-02
 2 files, 0.0 MB.
-Was: HX Round Wooden Shield: Weapons
+Was: Wooden Axe 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/round-wooden-table-01
+## lab/w-gap-props/items/wooden-axe-03
 2 files, 0.0 MB.
-Was: Round Wooden Table
+Was: Wooden Axe 03
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/round-wooden-table-02
+## lab/w-gap-props/items/wooden-axe
 2 files, 0.0 MB.
-Was: Round Wooden Table 02
+Was: Wooden Axe
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rubber-boots
+## lab/w-gap-props/items/wooden-barrels-01
 2 files, 0.0 MB.
-Was: Rubber Boots
+Was: Wooden Barrels
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rubber-duck-toy
+## lab/w-gap-props/items/wooden-bookshelf-worn
 2 files, 0.0 MB.
-Was: Rubber Duck Toy
+Was: Wooden Bookshelf Worn
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/russian-food-cans-01
+## lab/w-gap-props/items/wooden-bowl-01
 2 files, 0.0 MB.
-Was: Russian Food Cans
+Was: Wooden Bowl
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rusted-hacksaw
+## lab/w-gap-props/items/wooden-bowl-02
 2 files, 0.0 MB.
-Was: Rusted Hacksaw
+Was: Wooden Bowl 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rusted-spade-01
+## lab/w-gap-props/items/wooden-broom
 2 files, 0.0 MB.
-Was: Rusted Spade
+Was: Wooden Broom
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rusted-wheel-rim-01
+## lab/w-gap-props/items/wooden-bucket-01
 2 files, 0.0 MB.
-Was: Rusted Wheel Rim 01
+Was: Wooden Bucket 01
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/rusted-wheel-rim-02
+## lab/w-gap-props/items/wooden-bucket-02
 2 files, 0.0 MB.
-Was: Rusted Wheel Rim
+Was: Wooden Bucket
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/sand-rocks-small-01
+## lab/w-gap-props/items/wooden-bucket
 2 files, 0.0 MB.
-Was: Sand Rocks Small
+Was: HX Wooden Bucket: Props
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/scandinavian-masonry-heater
+## lab/w-gap-props/items/wooden-candlestick
 2 files, 0.0 MB.
-Was: Scandinavian Masonry Heater
+Was: Wooden Candlestick
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/schoolchair-01
+## lab/w-gap-props/items/wooden-crate-01
 2 files, 0.0 MB.
-Was: School Chair
+Was: Wooden Crate
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/schooldesk-01
+## lab/w-gap-props/items/wooden-crate-02
 2 files, 0.0 MB.
-Was: School Desk
+Was: Wooden Crate 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/scifi-cargo-container
+## lab/w-gap-props/items/wooden-cutting-board
 2 files, 0.0 MB.
-Was: HX Sci-Fi Cargo Container: Props
+Was: Wooden Cutting Board
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/scifi-hatch
+## lab/w-gap-props/items/wooden-display-shelves-01
 2 files, 0.0 MB.
-Was: HX Sci-Fi Hatch: Props
+Was: Wooden Display Shelves
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/scifi-wall-panel
+## lab/w-gap-props/items/wooden-hammer-01
 2 files, 0.0 MB.
-Was: HX Sci-Fi Wall Panel: Props
+Was: Wooden Hammer
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/screwdriver
+## lab/w-gap-props/items/wooden-handle-saber
 2 files, 0.0 MB.
-Was: Screwdriver
+Was: Wooden Handle Saber
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/screwdrivers-02
+## lab/w-gap-props/items/wooden-ladder-02
 2 files, 0.0 MB.
-Was: Screwdrivers
+Was: Wooden Ladder 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/seadogs-compass
+## lab/w-gap-props/items/wooden-ladder
 2 files, 0.0 MB.
-Was: Seadogs Compass
+Was: Wooden Ladder
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/searsia-burchellii
+## lab/w-gap-props/items/wooden-lantern-01
 2 files, 0.0 MB.
-Was: Searsia Burchellii
+Was: Wooden Lantern
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/searsia-lucida
+## lab/w-gap-props/items/wooden-military-crate
 2 files, 0.0 MB.
-Was: Searsia Lucida
+Was: Wooden Military Crate
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/security-camera-01
+## lab/w-gap-props/items/wooden-picnic-table
 2 files, 0.0 MB.
-Was: Security Camera
+Was: Wooden Picnic Table
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/security-camera-02
+## lab/w-gap-props/items/wooden-spoon
 2 files, 0.0 MB.
-Was: Security Camera 02
+Was: Wooden Spoon
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/security-light
+## lab/w-gap-props/items/wooden-stool-01
 2 files, 0.0 MB.
-Was: Security Light
+Was: Wooden Stool 01
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/seeding-tray-01
+## lab/w-gap-props/items/wooden-stool-02
 2 files, 0.0 MB.
-Was: Seedling Tray
+Was: Wooden Stool
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/service-pistol
+## lab/w-gap-props/items/wooden-table-02
 2 files, 0.0 MB.
-Was: Service Pistol
+Was: Wooden Table 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/shelf-01
+## lab/w-gap-props/items/woodenchair-01
 2 files, 0.0 MB.
-Was: Shelf
+Was: Wooden Chair
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/ship-pinnace
+## lab/w-gap-props/items/woodentable-01
 2 files, 0.0 MB.
-Was: Ship Pinnace
+Was: Wooden Table 01
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/shrub-01
+## lab/w-gap-props/items/woodentable-02
 2 files, 0.0 MB.
-Was: Shrub 01
+Was: Carved Round Wooden Stool
 LICENCE.txt, README.md

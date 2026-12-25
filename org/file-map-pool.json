@@ -1,0 +1,14 @@
+{
+ "note": [
+  "The old knowledge pool (LEDGER 5dt): no agent reads it any more and",
+  "its files stay until the owner says delete. The 53-website study",
+  "stays with what the owner keeps. entries are the pool's own commands."
+ ],
+ "content": ["skills/**", "knowledge-index/**", "org/knowledge-pool.json"],
+ "except": ["skills/taste/library/sector-bars"],
+ "entries": [
+  "tools/build-pool.mjs", "tools/pool.mjs", "tools/pool-exam.mjs",
+  "tools/pool-proof.mjs", "tools/pool-reach.mjs",
+  "tools/validate-pack.mjs", "tools/check-external-skills.mjs"
+ ]
+}

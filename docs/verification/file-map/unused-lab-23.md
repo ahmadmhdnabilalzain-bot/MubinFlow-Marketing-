@@ -1,281 +1,281 @@
 # Unused: lab (23)
 
-## lab/w-gap-props/items/modern-arm-chair-01
+## lab/w-gap-props/items/propane-torch
 2 files, 0.0 MB.
-Was: Modern Arm Chair
+Was: Propane Torch
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modern-ceiling-lamp-01
+## lab/w-gap-props/items/pull-chain-light-socket
 2 files, 0.0 MB.
-Was: Modern Ceiling Lamp
+Was: Pull Chain Light Socket
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modern-coffee-table-01
+## lab/w-gap-props/items/quiver-tree-01
 2 files, 0.0 MB.
-Was: Modern Coffee Table
+Was: Quiver Tree 01
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modern-coffee-table-02
+## lab/w-gap-props/items/quiver-tree-02
 2 files, 0.0 MB.
-Was: Modern Coffee Table 02
+Was: Quiver Tree
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modern-wooden-cabinet
+## lab/w-gap-props/items/ratchet-wrench
 2 files, 0.0 MB.
-Was: Modern Wooden Cabinet
+Was: Ratchet Wrench
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modified-thermos
+## lab/w-gap-props/items/retro-multimeter
 2 files, 0.0 MB.
-Was: Modified Thermos
+Was: Retro Multimeter
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-airduct-circular-01
+## lab/w-gap-props/items/rigged-human-skeleton
 2 files, 0.0 MB.
-Was: Modular Airduct Circular
+Was: HX Rigged Human Skeleton: Characters
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-airduct-rectangular-01
+## lab/w-gap-props/items/rock-07
 2 files, 0.0 MB.
-Was: Modular Airduct Rectangular
+Was: Rock 07
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-chainlink-fence
+## lab/w-gap-props/items/rock-09
 2 files, 0.0 MB.
-Was: Modular Chainlink Fence
+Was: Rock
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-cliff-wall
+## lab/w-gap-props/items/rock-face-01
 2 files, 0.0 MB.
-Was: HX Modular Cliff Wall: Environments
+Was: Rock Face 01
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-electric-cables
+## lab/w-gap-props/items/rock-face-02
 2 files, 0.0 MB.
-Was: Modular Electric Cables
+Was: Rock Face
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-electricity-poles
+## lab/w-gap-props/items/rock-moss-set-01
 2 files, 0.0 MB.
-Was: Modular Electricity Poles
+Was: Rock Moss Set 01
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-factory-facade
+## lab/w-gap-props/items/rock-moss-set-02
 2 files, 0.0 MB.
-Was: Modular Factory Facade
+Was: Rock Moss Set 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-fire-escape
+## lab/w-gap-props/items/rockingchair-01
 2 files, 0.0 MB.
-Was: Modular Fire Escape
+Was: Rockingchair
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-fort-01
+## lab/w-gap-props/items/rollershutter-door
 2 files, 0.0 MB.
-Was: Modular Fort
+Was: Rollershutter Door
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-industrial-pipes-01
+## lab/w-gap-props/items/rollershutter-window-01
 2 files, 0.0 MB.
-Was: Modular Industrial Pipes
+Was: Rollershutter Window
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-metal-gutter
+## lab/w-gap-props/items/rollershutter-window-02
 2 files, 0.0 MB.
-Was: Modular Metal Gutter
+Was: Rollershutter Window 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-pipes-plastic-01
+## lab/w-gap-props/items/rollershutter-window-03
 2 files, 0.0 MB.
-Was: Modular Pipes Plastic
+Was: Rollershutter Window 03
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-pipes
+## lab/w-gap-props/items/root-cluster-01
 2 files, 0.0 MB.
-Was: Modular Pipes
+Was: Root Cluster 01
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-street-seating
+## lab/w-gap-props/items/root-cluster-02
 2 files, 0.0 MB.
-Was: Modular Street Seating
+Was: Root Cluster 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-urban-apartments-facade
+## lab/w-gap-props/items/round-spectacles
 2 files, 0.0 MB.
-Was: Modular Urban Apartments Facade
+Was: Round Spectacles
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/modular-wooden-pier
+## lab/w-gap-props/items/round-wooden-shield
 2 files, 0.0 MB.
-Was: Modular Wooden Pier
+Was: HX Round Wooden Shield: Weapons
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/moon-rock-01
+## lab/w-gap-props/items/round-wooden-table-01
 2 files, 0.0 MB.
-Was: Moon Rock
+Was: Round Wooden Table
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/moon-rock-02
+## lab/w-gap-props/items/round-wooden-table-02
 2 files, 0.0 MB.
-Was: Moon Rock 02
+Was: Round Wooden Table 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/moon-rock-03
+## lab/w-gap-props/items/rubber-boots
 2 files, 0.0 MB.
-Was: Moon Rock 03
+Was: Rubber Boots
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/moon-rock-04
+## lab/w-gap-props/items/rubber-duck-toy
 2 files, 0.0 MB.
-Was: Moon Rock 04
+Was: Rubber Duck Toy
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/moon-rock-05
+## lab/w-gap-props/items/russian-food-cans-01
 2 files, 0.0 MB.
-Was: Moon Rock 05
+Was: Russian Food Cans
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/moon-rock-06
+## lab/w-gap-props/items/rusted-hacksaw
 2 files, 0.0 MB.
-Was: Moon Rock 06
+Was: Rusted Hacksaw
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/moon-rock-07
+## lab/w-gap-props/items/rusted-spade-01
 2 files, 0.0 MB.
-Was: Moon Rock 07
+Was: Rusted Spade
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/mosasaurus
+## lab/w-gap-props/items/rusted-wheel-rim-01
 2 files, 0.0 MB.
-Was: Mosasaurus: 3D Scene
+Was: Rusted Wheel Rim 01
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/moss-01
+## lab/w-gap-props/items/rusted-wheel-rim-02
 2 files, 0.0 MB.
-Was: Moss
+Was: Rusted Wheel Rim
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/mountainside
+## lab/w-gap-props/items/sand-rocks-small-01
 2 files, 0.0 MB.
-Was: Mountainside
+Was: Sand Rocks Small
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/mounted-fluorescent-lights
+## lab/w-gap-props/items/scandinavian-masonry-heater
 2 files, 0.0 MB.
-Was: Mounted Fluorescent Lights
+Was: Scandinavian Masonry Heater
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/mousetrap
+## lab/w-gap-props/items/schoolchair-01
 2 files, 0.0 MB.
-Was: Mousetrap
+Was: School Chair
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/multi-cleaner-5-litre
+## lab/w-gap-props/items/schooldesk-01
 2 files, 0.0 MB.
-Was: Multi Cleaner 5 Litre
+Was: School Desk
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/multi-cleaner-bottle
+## lab/w-gap-props/items/scifi-cargo-container
 2 files, 0.0 MB.
-Was: Multi Cleaner Bottle
+Was: HX Sci-Fi Cargo Container: Props
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/namaqualand-boulder-02
+## lab/w-gap-props/items/scifi-hatch
 2 files, 0.0 MB.
-Was: Namaqualand Boulder
+Was: HX Sci-Fi Hatch: Props
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/namaqualand-boulder-03
+## lab/w-gap-props/items/scifi-wall-panel
 2 files, 0.0 MB.
-Was: Namaqualand Boulder 03
+Was: HX Sci-Fi Wall Panel: Props
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/namaqualand-boulder-04
+## lab/w-gap-props/items/screwdriver
 2 files, 0.0 MB.
-Was: Namaqualand Boulder 04
+Was: Screwdriver
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/namaqualand-boulder-05
+## lab/w-gap-props/items/screwdrivers-02
 2 files, 0.0 MB.
-Was: Namaqualand Boulder 05
+Was: Screwdrivers
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/namaqualand-boulder-06
+## lab/w-gap-props/items/seadogs-compass
 2 files, 0.0 MB.
-Was: Namaqualand Boulder 06
+Was: Seadogs Compass
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/namaqualand-boulders-01
+## lab/w-gap-props/items/searsia-burchellii
 2 files, 0.0 MB.
-Was: Namaqualand Boulders
+Was: Searsia Burchellii
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/namaqualand-cliff-01
+## lab/w-gap-props/items/searsia-lucida
 2 files, 0.0 MB.
-Was: Namaqualand Cliff 01
+Was: Searsia Lucida
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/namaqualand-cliff-02
+## lab/w-gap-props/items/security-camera-01
 2 files, 0.0 MB.
-Was: Namaqualand Cliff
+Was: Security Camera
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/namaqualand-rocks-01
+## lab/w-gap-props/items/security-camera-02
 2 files, 0.0 MB.
-Was: Namaqualand Rocks
+Was: Security Camera 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/namaqualand-stones-01
+## lab/w-gap-props/items/security-light
 2 files, 0.0 MB.
-Was: Namaqualand Stones
+Was: Security Light
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/nettle-plant
+## lab/w-gap-props/items/seeding-tray-01
 2 files, 0.0 MB.
-Was: Nettle Plant
+Was: Seedling Tray
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/oak-barrel
+## lab/w-gap-props/items/service-pistol
 2 files, 0.0 MB.
-Was: HX Oak Barrel: Props
+Was: Service Pistol
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/ocean-buoy
+## lab/w-gap-props/items/shelf-01
 2 files, 0.0 MB.
-Was: Ocean Buoy
+Was: Shelf
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/office-notepads
+## lab/w-gap-props/items/ship-pinnace
 2 files, 0.0 MB.
-Was: Office Notepads
+Was: Ship Pinnace
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/oil-tin
+## lab/w-gap-props/items/shrub-01
 2 files, 0.0 MB.
-Was: Oil Tin
+Was: Shrub 01
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/old-bed-frame
+## lab/w-gap-props/items/shrub-02
 2 files, 0.0 MB.
-Was: Old Bed Frame
+Was: Shrub 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/old-drill-press
+## lab/w-gap-props/items/shrub-03
 2 files, 0.0 MB.
-Was: Old Drill Press
+Was: Shrub 03
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/old-gas-mask
+## lab/w-gap-props/items/shrub-04
 2 files, 0.0 MB.
-Was: Old Gas Mask
+Was: Shrub 04
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/old-military-compressor
+## lab/w-gap-props/items/shrub-sorrel-01
 2 files, 0.0 MB.
-Was: Old Military Compressor
+Was: Shrub Sorrel
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/old-military-crate
+## lab/w-gap-props/items/side-table-01
 2 files, 0.0 MB.
-Was: Old Military Crate
+Was: Side Table
 LICENCE.txt, README.md

@@ -1,10 +1,5 @@
 # Unused: packages (4)
 
-## packages/proof-scroll/src
-5 files, 0.0 MB.
-Was: The words, once, for both languages. The house and every name are
-copy.ts, css.ts, frames.ts, main.ts, page.ts
-
 ## packages/proof-scroll/tests
 2 files, 0.0 MB.
 Was: no description; .ts
@@ -279,3 +274,8 @@ index.html
 1 files, 0.0 MB.
 Was: no description; .html
 index.html
+
+## packages/site-judge/tests
+1 files, 0.0 MB.
+Was: One small page per tell, plus a page with none. Each page sets its
+judge.test.ts

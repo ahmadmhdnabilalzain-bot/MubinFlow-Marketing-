@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { repoOf } from './lib/file-map/repo.mjs';
 import { mapOf } from './lib/file-map/walk.mjs';
+import { poolOf } from './lib/file-map/pool.mjs';
 import { waitingText } from './lib/file-map/report.mjs';
 import { newlyUnused, waitingOf } from './lib/file-map/waiting.mjs';
 
@@ -244,4 +245,25 @@ test('a loader names a script of the folder above by file name', () => {
   const m = run({ 'src/main.ts': 'import "./data/a";',
     'src/data/a.ts': 'load<M>("node-part.ts");', 'src/node-part.ts': '' });
   assert.equal(tier(m, 'src/node-part.ts'), 'direct');
+});
+
+const CFG = { content: ['skills/**'], except: ['skills/taste/bars/'],
+  entries: ['tools/build-pool.mjs'] };
+const pooled = (files, roots) => {
+  const repo = repoOf(Object.keys(files), (p) => files[p]);
+  return poolOf(repo, [{ part: 'app', files: roots }], {}, CFG);
+};
+
+test('the old pool and what only its machinery uses is one group', () => {
+  const { pool } = pooled({
+    'src/main.ts': 'const p = "skills/a/SKILL.md"; import "./shared";',
+    'src/shared.ts': '', 'skills/a/SKILL.md': '# A long page',
+    'tools/build-pool.mjs': 'import "./own"; import "../src/shared";',
+    'tools/own.mjs': '', 'skills/taste/bars/s.md': '',
+    'docs/copy.md': '# A long page' },
+  ['src/main.ts', 'tools/build-pool.mjs']);
+  for (const p of ['skills/a/SKILL.md', 'tools/build-pool.mjs',
+    'tools/own.mjs', 'docs/copy.md']) assert.ok(pool.has(p), p);
+  assert.ok(!pool.has('src/shared.ts'));
+  assert.ok(!pool.has('skills/taste/bars/s.md'));
 });

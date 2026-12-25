@@ -25,11 +25,6 @@ bundle.ts, run.ts
 Was: The runtime in headless Chromium (software WebGL2): lazy load,
 browser.test.ts, review.test.ts
 
-## packages/engine/tests/marketing
-2 files, 0.0 MB.
-Was: Worked by hand. A sale brings AED 200 at a 40 percent margin:
-audit-time.test.ts, trend-read.test.ts
-
 ## packages/env-scenes
 1 files, 0.0 MB.
 Was: env-scenes
@@ -121,15 +116,14 @@ Was: A live run over the real production host on an in-process PostgreSQL:
 README.md
 
 ## packages/host-prod/src
-3 files, 0.0 MB.
-Was: The search order's form (LEDGER 5di, 4uk): the client's site address,
-search-form.ts, settings-doc.ts, study-ports.ts
+2 files, 0.0 MB.
+Was: docs/deploy/settings.md, written from the settings list:
+settings-doc.ts, study-ports.ts
 
 ## packages/host-prod/tests
-4 files, 0.0 MB.
-Was: The search order's form: what it takes, what it refuses, filed once.
-search-form.test.ts, settings.test.ts, social-wire.test.ts,
-talk-share-p.test.ts
+3 files, 0.0 MB.
+Was: One message names every missing setting before the host takes work;
+settings.test.ts, social-wire.test.ts, talk-share-p.test.ts
 
 ## packages/ig-fetch
 1 files, 0.0 MB.
@@ -276,4 +270,9 @@ README.md
 ## packages/package-plan
 1 files, 0.0 MB.
 Was: The sold mixes (org/packages.json `perPeriod`): a reel is the
+README.md
+
+## packages/page-templates
+1 files, 0.0 MB.
+Was: page-templates
 README.md

@@ -101,10 +101,12 @@ function doubts(edges, holders, files, ruled) {
 
 /** @param roots [{ part, files: patterns }]
  * @param ruled { holder: { list } | { opens: patterns } } */
-export function mapOf(repo, roots, ruled = {}) {
+export function mapOf(repo, roots, ruled = {}, cut = () => false) {
   const cache = new Map();
   const edges = (f) => {
-    if (!cache.has(f)) cache.set(f, edgesOf(repo, f, ruleFor(ruled, f)));
+    if (!cache.has(f)) {
+      cache.set(f, cut(f) ? { out: [] } : edgesOf(repo, f, ruleFor(ruled, f)));
+    }
     return cache.get(f);
   };
   const files = new Map();
@@ -121,7 +123,9 @@ export function mapOf(repo, roots, ruled = {}) {
       unfollowed.add(`${to}:${line}`);
     }
   });
-  tests(repo, edges, files);
+  // a cut file is no user: nothing is sound for leaning on it
+  for (const f of files.keys()) if (cut(f)) files.delete(f);
+  tests({ ...repo, paths: repo.paths.filter((p) => !cut(p)) }, edges, files);
   const undecided = doubts(edges, reached, files, ruled);
   // a line that passes a file on has to go before the file can
   for (const f of files.keys()) {

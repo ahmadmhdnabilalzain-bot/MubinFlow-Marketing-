@@ -1,29 +1,5 @@
 # Unused: lab (7)
 
-## lab/cap/web-orders/stage/shots
-6 files, 2.3 MB.
-Was: no description; .png
-1440-no-script.png, 1440-normal.png, 1440-reduced-motion.png,
-390-no-script.png, 390-normal.png, 390-reduced-motion.png
-
-## lab/cap/web-orders/ui/jobs/internal/INT-w-reach-web-assemble
-1 files, 0.0 MB.
-Was: no description; .jsonl
-usage.jsonl
-
-## lab/cap/web-orders/ui/order/build
-16 files, 0.4 MB.
-Was: no description; no type .html .png .ico .txt
-.htaccess, 404.html, _headers, apple-touch-icon.png,
-dunes-cycles-hero-picture.png, favicon.ico, icon-192.png, icon-512.png,
-icon-maskable.png, index.html, llms-full.txt, llms.txt, mf-runtime.js,
-robots.txt, site.webmanifest, sitemap.xml
-
-## lab/cap/web-orders/ui/order/build/assets
-1 files, 0.1 MB.
-Was: no description; .png
-dunes-cycles-studio-card-1.png
-
 ## lab/cap/web-orders/ui/order/build/fonts
 8 files, 0.2 MB.
 Was: no description; .txt .woff2
@@ -56,88 +32,6 @@ Was: no description; .png
 1440-no-script.png, 1440-normal.png, 1440-reduced-motion.png,
 390-no-script.png, 390-normal.png, 390-reduced-motion.png
 
-## lab/claude-w-social-templates
-9 files, 0.0 MB.
-Was: Social templates: live run files
-.gitignore, README.md, clients.mjs, live-run.mjs, live-run.txt,
-make-sheets.mjs, plant.sh, planted-faults.txt, reel-screen.mts
-
-## lab/claude-w-social-templates/floor-gate
-1 files, 0.0 MB.
-Was: Floor gate verdicts (tools/floor-gate.mjs, kind pictures), 2026-12-17
-README.md
-
-## lab/claude-w-social-templates/floor-gate/final-run
-12 files, 0.0 MB.
-Was: no description; .json .txt .log
-hosp-hearth-en.json, hosp-hearth-en.json.answers.txt, hosp-hearth-en.log,
-pro-ledger-en.json, pro-ledger-en.json.answers.txt, pro-ledger-en.log,
-prop-blueprint-en.json, prop-blueprint-en.json.answers.txt,
-prop-blueprint-en.log, ret-atelier-en.json, ret-atelier-en.json.answers.txt,
-ret-atelier-en.log
-
-## lab/claude-w-social-templates/floor-gate/first-run
-14 files, 0.0 MB.
-Was: no description; .json .txt .log
-hosp-hearth-ar.json, hosp-hearth-ar.json.answers.txt, hosp-hearth-en.json,
-hosp-hearth-en.json.answers.txt, hosp-hearth-en.log, pro-ledger-en.json,
-pro-ledger-en.json.answers.txt, pro-ledger-en.log, prop-blueprint-en.json,
-prop-blueprint-en.json.answers.txt, prop-blueprint-en.log,
-ret-atelier-en.json, ret-atelier-en.json.answers.txt, ret-atelier-en.log
-
-## lab/claude-w-social-templates/floor-social-r2
-49 files, 0.0 MB.
-Was: Social floor gate (tools/floor-social.mjs), 2026-12-17
-README.md, atelier-ar.json, atelier-ar.log, atelier-en.json, atelier-en.log,
-billboard-ar.json, billboard-ar.log, billboard-en.json, billboard-en.log,
-blueprint-ar.json, blueprint-ar.log, blueprint-en.json, blueprint-en.log,
-collage-ar.json, collage-ar.log, collage-en.json, collage-en.log,
-crumb-ar.json, crumb-ar.log, crumb-en.json, crumb-en.log, hearth-ar.json,
-hearth-ar.log, hearth-en.json, hearth-en.log, ledger-ar.json, ledger-ar.log,
-ledger-en.json, ledger-en.log, menu-ar.json, menu-ar.log, menu-en.json,
-menu-en.log, monolith-ar.json, monolith-ar.log, monolith-en.json,
-monolith-en.log, panel-ar.json, panel-ar.log, panel-en.json, panel-en.log,
-poster-ar.json, poster-ar.log, poster-en.json, poster-en.log,
-statement-ar.json, statement-ar.log, statement-en.json, statement-en.log
-
-## lab/claude-w-social-templates/floor-social-r4
-3 files, 0.0 MB.
-Was: no description; .md .json
-README.md, mirror-ar.json, mirror-en.json
-
-## lab/claude-w-social-templates/floor-social
-54 files, 0.1 MB.
-Was: Social floor gate, round 3: median of three runs
-(tools/floor-social.mjs --runs 3)
-README-4og.md, README.md, arch-ar.json, arch-en.json, atelier-ar.json,
-atelier-ar.log, atelier-en.json, atelier-en.log, billboard-ar.json,
-billboard-ar.log, billboard-en.json, billboard-en.log, blueprint-ar.json,
-blueprint-ar.log, blueprint-en.json, blueprint-en.log, collage-ar.json,
-collage-ar.log, collage-en.json, collage-en.log, crumb-ar.json,
-crumb-ar.log, crumb-en.json, crumb-en.log, hearth-ar.json, hearth-ar.log,
-hearth-en.json, hearth-en.log, leaf-ar.json, leaf-en.json, ledger-ar.json,
-ledger-ar.log, ledger-en.json, ledger-en.log, menu-ar.json, menu-ar.log,
-menu-en.json, menu-en.log, monolith-ar.json, monolith-ar.log,
-monolith-en.json, monolith-en.log, panel-ar.json, panel-ar.log,
-panel-en.json, panel-en.log, poster-ar.json, poster-ar.log, poster-en.json,
-poster-en.log, statement-ar.json, statement-ar.log, statement-en.json,
-statement-en.log
-
-## lab/claude-w-social-templates/picture-fit
-1 files, 0.0 MB.
-Was: no description; .json
-planted-dental-on-tea-house.json
-
-## lab/claude-w-social-templates/shots
-4 files, 0.7 MB.
-Was: no description; .jpg
-arch-sheet.jpg, leaf-sheet.jpg, monolith-sheet.jpg, reel-before-after.jpg
-
-## lab/claude-w-social-templates/usage
-2 files, 0.3 MB.
-Was: no description; .json .jsonl
-cap.json, usage.jsonl
-
 ## lab/claude/w-kit-visual/job-INT-kit-visual/order-file
 1 files, 0.0 MB.
 Was: no description; .json
@@ -147,16 +41,6 @@ cap.json
 1 files, 0.0 MB.
 Was: no description; .json
 cap.json
-
-## lab/claude/w-meter-interactions/jobs/internal/INT-meter-ix
-1 files, 0.0 MB.
-Was: no description; .jsonl
-usage.jsonl
-
-## lab/claude/w-meter-interactions
-1 files, 0.0 MB.
-Was: no description; .jsonl
-usage.jsonl
 
 ## lab/client-zero
 9 files, 0.0 MB.
@@ -278,3 +162,119 @@ document.json
 1 files, 0.0 MB.
 Was: no description; .json
 record.json
+
+## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/creative-d
+1 files, 0.0 MB.
+Was: no description; .json
+document-2026-12.json
+
+## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/marketing-
+1 files, 0.0 MB.
+Was: no description; .json
+record.json
+
+## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/marketing-
+1 files, 0.0 MB.
+Was: no description; .json
+document.json
+
+## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/research-d
+1 files, 0.0 MB.
+Was: no description; .json
+record.json
+
+## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/research-d
+1 files, 0.1 MB.
+Was: no description; .json
+document.json
+
+## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/website-br
+1 files, 0.0 MB.
+Was: no description; .json
+record.json
+
+## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/website-br
+1 files, 0.0 MB.
+Was: no description; .json
+document.json
+
+## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/website-co
+1 files, 0.0 MB.
+Was: no description; .json
+record.json
+
+## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/steps/website-co
+1 files, 0.1 MB.
+Was: no description; .json
+document.json
+
+## lab/client-zero/tree/clients/C-0001
+1 files, 0.0 MB.
+Was: no description; .json
+profile.json
+
+## lab/client-zero/work/assessment-website
+1 files, 0.0 MB.
+Was: no description; .json
+signed.json
+
+## lab/client-zero/work/brand-guidelines
+1 files, 0.0 MB.
+Was: no description; .json
+signed.json
+
+## lab/client-zero/work/client-brief
+2 files, 0.0 MB.
+Was: Open questions: client brief v1, MubinFlow (C-0001-J001)
+open-questions.md, signed.json
+
+## lab/client-zero/work/creative-direction
+4 files, 0.0 MB.
+Was: Screens that carry the landing page (job C-0001-J001)
+period.txt, screens-that-carry-the-page.md, signed.json,
+understanding-check.md
+
+## lab/client-zero/work/marketing-strategy
+2 files, 0.0 MB.
+Was: Plain statements: MubinFlow marketing strategy v1
+plain-statements.md, signed.json
+
+## lab/client-zero/work
+1 files, 0.0 MB.
+Was: MubinFlow product screen inventory (client zero)
+product-screen-inventory.md
+
+## lab/client-zero/work/research-dossier
+2 files, 0.1 MB.
+Was: Source notes: research dossier v1, MubinFlow (C-0001-J001)
+signed.json, sources.md
+
+## lab/client-zero/work/understanding
+6 files, 0.0 MB.
+Was: Understanding check (LEDGER 4kg live scenario)
+README.md, answers-r1.md, answers-r2.md, grades-r1.md, grades-r2.md,
+questions.md
+
+## lab/client-zero/work/website-brief
+1 files, 0.0 MB.
+Was: no description; .json
+signed.json
+
+## lab/client-zero/work/website-concept
+4 files, 0.1 MB.
+Was: The five approved concepts (job C-0001-J001, document v1)
+concepts-r3.md, flow-order.json, lesson-owner-rejection-1.md, v1.json
+
+## lab/craft-3d
+19 files, 0.0 MB.
+Was: craft-3d lab
+01-studio.html, 02-materials.html, 03-objects.html, 04-gltf.html,
+05-screens.html, 06-post.html, 07-scroll.html, 08-phone.html,
+09-poster.html, 10-perf.html, 11-fan.html, 12-spring-books.html,
+13-wire-sphere.html, 14-frost.html, 15-clay.html, README.md,
+clay-render.html, package-lock.json, vite.config.js
+
+## lab/craft-3d/public/hdr
+1 files, 1.6 MB.
+Was: no description; .hdr
+studio_small_09_1k.hdr

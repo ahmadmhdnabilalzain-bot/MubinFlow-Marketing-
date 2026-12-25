@@ -1,280 +1,239 @@
 # Unused: lab (19)
 
-## lab/w-gap-image-fx/out
-84 files, 9.5 MB.
-Was: no description; .jpg
-amber-oil.jpg, anaglyph-3d.jpg, arena-glyph.jpg, ascii-art-generator.jpg,
-astral-dust.jpg, bit-plate.jpg, black-ice.jpg, blueprint.jpg,
-braille-gradient.jpg, chroma-shift.jpg, chrome-scales-default-look.jpg,
-code-mist.jpg, contour-map-default-look.jpg, contour-type-default-look.jpg,
-cross-stitch.jpg, crt-filter.jpg, cyanotype-grain.jpg,
-drift-lines-default-look.jpg, echo-blur.jpg, emboss.jpg, engraving.jpg,
-fading-blur.jpg, film-grain-effect.jpg, flare-stipple.jpg, fluted-dusk.jpg,
-fluted-glass.jpg, frosted-glass.jpg, gilded-weave.jpg,
-glass-block-default-look.jpg, glass-drift-default-look.jpg,
-grain-gradient.jpg, graphite-plate.jpg, grid-signal.jpg,
-halftone-generator.jpg, holo-default-look.jpg, image-dithering.jpg,
-infrared.jpg, ink-crosshatch.jpg, ivory-melt.jpg, jumbotron.jpg, knit.jpg,
-lantern-grid.jpg, letterpress.jpg, light-leak.jpg, linocut.jpg,
-liquid-code.jpg, liquid-glass-strips.jpg, luminous-surge.jpg, marquee.jpg,
-mezzotint.jpg, nectar-scan.jpg, newsprint-type.jpg, numeral-field.jpg,
-opaline-echo.jpg, pixel-art-converter.jpg, pixel-sort.jpg,
-pool-light-default-look.jpg, press-screen.jpg, prism-strands.jpg,
-prismatic-veil.jpg, rain-reveal-default-look.jpg,
-retro-matrix-default-look.jpg, riso-glow-default-look.jpg, riso-offset.jpg,
-satin-dots.jpg, screen-print.jpg, silt-grain.jpg, silver-hound.jpg,
-silver-moire.jpg, sky-lattice.jpg, slit-scan.jpg, solarize.jpg,
-spectral-split-default-look.jpg, stained-glass.jpg, stardust-rim.jpg,
-thermal.jpg, trace-motion-default-look.jpg, tulip-study.jpg,
-vhs-tracking.jpg, vignette-bloom.jpg, wave-lines.jpg, winged-reverie.jpg,
-xerox.jpg, zero-bloom.jpg
+## lab/w-gap-logos/pairs/orange-core--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/amber-oil
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/orange-loop--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/anaglyph-3d
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/orange-splat--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/arena-glyph
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/pale-drop--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/ascii-art-generator
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/pink-burst--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/astral-dust
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/pixel-cross--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/bit-plate
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/red-blackletter--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/black-ice
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/red-bloom--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/braille-gradient
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/red-bow--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/chroma-shift
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/red-chalice--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/chrome-scales-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/red-chevrons--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/contour-map-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/red-glitch--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/contour-type-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/red-ribbon-tile--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/cross-stitch
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/red-tile--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/crt-filter
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/ringed-planet--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/drift-lines-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/rust-fox--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/echo-blur
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/script-accent--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/emboss
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/spark-streak--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/engraving
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/split-ellipse--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/fluted-glass
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/sprout-tile--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/frosted-glass
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/stacked-planes--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/gilded-weave
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/striped-globe--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/glass-block-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/tan-crescent--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/glass-drift-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/tan-quad--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/halftone-generator
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/teal-star--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/holo-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/tilted-ring--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/image-dithering
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/twin-arches--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/ink-crosshatch
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/violet-arrowhead--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/ivory-melt
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/violet-dragon--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/knit
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/violet-frame--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/letterpress
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/violet-gem--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/light-leak
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/violet-knot-x--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/liquid-code
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/violet-knots--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/luminous-surge
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/violet-stride--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/marquee
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-logos/pairs/wire-cube--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
 
-## lab/w-gap-image-fx/pairs/mezzotint
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-mcp
+5 files, 0.0 MB.
+Was: no description; .txt .log .sh
+planted-faults.txt, round1.log, round1b.log, round2.log, run-pairs.sh
 
-## lab/w-gap-image-fx/pairs/newsprint-type
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-mockups
+10 files, 1.7 MB.
+Was: w-gap-mockups: status against the references
+credit-card.png, device-clear.png, device-orbit.mp4, device.jpg, device.png,
+laptop-embed.png, laptop.png, live-run.md, status.md, t-shirt.png
 
-## lab/w-gap-image-fx/pairs/opaline-echo
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-mockups/pairs/cap--r1
+2 files, 0.1 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
 
-## lab/w-gap-image-fx/pairs/pixel-art-converter
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-mockups/pairs/coffee-pouch--r1
+2 files, 0.3 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
 
-## lab/w-gap-image-fx/pairs/pixel-sort
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-mockups/pairs/credit-card--r1
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
 
-## lab/w-gap-image-fx/pairs/pool-light-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-mockups/pairs/cube-box--r1
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
 
-## lab/w-gap-image-fx/pairs/prism-strands
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-mockups/pairs/hand--r1
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
 
-## lab/w-gap-image-fx/pairs/prismatic-veil
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-mockups/pairs/home-display--r1
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
 
-## lab/w-gap-image-fx/pairs/rain-reveal-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-mockups/pairs/night-laptop--r1
+2 files, 0.1 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
 
-## lab/w-gap-image-fx/pairs/retro-matrix-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-mockups/pairs/slate-tablet--r1
+2 files, 0.1 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
 
-## lab/w-gap-image-fx/pairs/riso-glow-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-mockups/verdicts
+8 files, 0.0 MB.
+Was: no description; .json
+cap.json, coffee-pouch.json, credit-card.json, cube-box.json, hand.json,
+home-display.json, night-laptop.json, slate-tablet.json
 
-## lab/w-gap-image-fx/pairs/riso-offset
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
-
-## lab/w-gap-image-fx/pairs/silver-moire
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
-
-## lab/w-gap-image-fx/pairs/slit-scan
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
-
-## lab/w-gap-image-fx/pairs/solarize
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
-
-## lab/w-gap-image-fx/pairs/spectral-split-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
+## lab/w-gap-props
+6 files, 0.3 MB.
+Was: w-gap-props: our 3D prop library and scene library (LEDGER 4oa)
+.gitignore, README.md, catalogue.json, live-run.md, planted-faults.txt,
+sha256.json

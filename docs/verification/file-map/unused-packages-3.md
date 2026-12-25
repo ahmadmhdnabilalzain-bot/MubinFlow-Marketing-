@@ -1,10 +1,5 @@
 # Unused: packages (3)
 
-## packages/page-templates
-1 files, 0.0 MB.
-Was: page-templates
-README.md
-
 ## packages/page-templates/live
 5 files, 0.0 MB.
 Was: Headless Chromium for the tests and the live run.
@@ -278,3 +273,8 @@ run.mjs
 1 files, 0.0 MB.
 Was: Builds the proof site into dist/: both pages, the bundle, 48 frames
 build.ts
+
+## packages/proof-scroll/src
+5 files, 0.0 MB.
+Was: The words, once, for both languages. The house and every name are
+copy.ts, css.ts, frames.ts, main.ts, page.ts

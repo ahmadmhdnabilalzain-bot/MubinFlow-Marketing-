@@ -1,277 +1,281 @@
 # Unused: lab (13)
 
-## lab/w-council/attempts/client-zero-8-flow-type-families/agent-events
-2 files, 0.4 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/attempts/client-zero-8-flow-type-families
-3 files, 0.1 MB.
-Was: no description; .jsonl .json
-members.jsonl, order.json, run.json
-
-## lab/w-council/attempts/client-zero-9-note-too-long/agent-events
-2 files, 0.1 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/attempts/client-zero-9-note-too-long
-3 files, 0.0 MB.
-Was: no description; .jsonl .json
-members.jsonl, order.json, run.json
-
-## lab/w-council/attempts/client-zero-r12/agent-events
-2 files, 0.3 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/attempts/client-zero-r12
-3 files, 0.1 MB.
-Was: no description; .jsonl .json
-members.jsonl, order.json, run.json
-
-## lab/w-council/attempts/invented-1-mini-in-gemini
-2 files, 0.0 MB.
-Was: no description; .json
-order.json, run.json
-
-## lab/w-council/attempts/invented-3-statement-fix/agent-events
-2 files, 0.2 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/attempts/invented-3-statement-fix
-3 files, 0.0 MB.
-Was: no description; .jsonl .json
-members.jsonl, order.json, run.json
-
-## lab/w-council/attempts/invented-4-todo-trim/agent-events
-2 files, 0.1 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/attempts/invented-4-todo-trim
-3 files, 0.0 MB.
-Was: no description; .jsonl .json
-members.jsonl, order.json, run.json
-
-## lab/w-council/attempts/invented-5-assessment-signed/agent-events
-2 files, 0.2 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/attempts/invented-5-assessment-signed
-3 files, 0.1 MB.
-Was: no description; .jsonl .json
-members.jsonl, order.json, run.json
-
-## lab/w-council/attempts/invented-6-distinct-refused/agent-events
-2 files, 0.3 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/attempts/invented-6-distinct-refused
-3 files, 0.1 MB.
-Was: no description; .jsonl .json
-members.jsonl, order.json, run.json
-
-## lab/w-council/attempts/invented-r12/agent-events
-2 files, 0.2 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/attempts/invented-r12
-3 files, 0.0 MB.
-Was: no description; .jsonl .json
-members.jsonl, order.json, run.json
-
-## lab/w-council/faults
-2 files, 0.0 MB.
-Was: Plants one fault at a time in the council's code, runs the council
-faults.md, run-faults.mjs
-
-## lab/w-council/jobs/clients/C-0001/jobs/C-0001-J001-website/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
-## lab/w-council/jobs/clients/C-0001/jobs/C-0001-J001-website
-1 files, 0.0 MB.
-Was: no description; .jsonl
-usage.jsonl
-
-## lab/w-council/jobs/internal/INT-council/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
-## lab/w-council/jobs/internal/INT-council
-1 files, 0.0 MB.
-Was: no description; .jsonl
-usage.jsonl
-
-## lab/w-council/runs/client-zero/agent-events
-2 files, 0.3 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/runs/client-zero
-4 files, 0.1 MB.
-Was: Our own site: the council's five (flow run, accepted)
-five.md, members.jsonl, order.json, run.json
-
-## lab/w-council/runs/invented/agent-events
-2 files, 0.2 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/runs/invented
-3 files, 0.1 MB.
-Was: no description; .jsonl .json
-members.jsonl, order.json, run.json
-
-## lab/w-council/stand-in
-5 files, 0.0 MB.
-Was: Stand-in brief: our own site (MubinFlow), for the intake chat
-client-zero-brand.json, client-zero-brief.md, client-zero-screens.json,
-invented-business-read.md, invented-intake.json
-
-## lab/w-counted-gate/order.json.store/audit
-2 files, 0.0 MB.
-Was: no description; .head .jsonl
-demo-bakery.head, demo-bakery.jsonl
-
-## lab/w-counted-gate/order.json.store
-2 files, 0.0 MB.
-Was: no description; .json .jsonl
-format.json, ids.jsonl
-
-## lab/w-counted-gate/order.json.store/store
-2 files, 0.0 MB.
-Was: no description; .jsonl
-demo-bakery.jsonl, operator-own.jsonl
-
-## lab/w-domain-connect
-8 files, 0.0 MB.
-Was: Live run: connect the client's domain (LEDGER 4mb, 4kg)
-README.md, apply-link.mjs, faults.mjs, faults.txt, output.txt, record.mjs,
-sample-guide-tasjeel-ar.html, screens-needed.md
-
-## lab/w-editor
-16 files, 8.0 MB.
-Was: no description; .png .html .json
-beams-1440-after.png, beams-1440-before.png, beams-390-after.png,
-beams-390-before.png, beams-export.html, gallery-1440-after.png,
-gallery-1440-before.png, gallery-390-after.png, gallery-390-before.png,
-gallery-export.html, orb-1440-after.png, orb-1440-before.png,
-orb-390-after.png, orb-390-before.png, orb-export.html, run-log.json
-
-## lab/w-effects-beat
-1 files, 0.0 MB.
-Was: w-effects-beat: live run of the beat check (2026-12-17)
-README.md
-
-## lab/w-effects-beat/jobs/internal/INT-card-art/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
-## lab/w-effects-beat/jobs/internal/INT-card-art
-1 files, 0.0 MB.
-Was: no description; .jsonl
-usage.jsonl
-
-## lab/w-effects-beat/jobs/internal/INT-effects-beat
-1 files, 0.1 MB.
-Was: no description; .jsonl
-usage.jsonl
-
-## lab/w-effects-beat/pairs-r1-archive/blob--horizonx--tools-cobalt-sphere--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/blob--lusion--hero-objects--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/chroma--horizonx--home-gallery--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/film--unicorn-studio--hero-scenes--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/gallery--horizonx--home-gallery--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/gallery--horizonx--tools-spiral-flux--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/glass--horizonx--tools-glow--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/glass--paper-shaders--image-filters--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/orb--horizonx--tools-plasma-orb--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/orb--unicorn-studio--hero-scenes--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/tunnel--horizonx--tools-tunnel-fold--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs/beams--aceternity--background-beams--r4
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs/beams--aceternity--background-beams--r5
-2 files, 0.4 MB.
-Was: no description; .txt .png
-answers.txt, ours-2.png
-
-## lab/w-effects-beat/pairs/blob--horizonx--tools-cobalt-sphere--r10
-4 files, 0.9 MB.
+## lab/w-effects-beat/pairs/film--unicorn-studio--hero-scenes--r6
+4 files, 4.4 MB.
 Was: no description; .txt .png
 answers.txt, ours-1.png, ours-2.png, ours-3.png
 
-## lab/w-effects-beat/pairs/blob--horizonx--tools-cobalt-sphere--r11
+## lab/w-effects-beat/pairs/film--unicorn-studio--hero-scenes--r7
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/film--unicorn-studio--hero-scenes--r8
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/film--unicorn-studio--hero-scenes--r9
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/gallery--horizonx--home-gallery--r11
+4 files, 2.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--home-gallery--r2
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/gallery--horizonx--home-gallery--r3
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/gallery--horizonx--home-gallery--r4
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/gallery--horizonx--home-gallery--r5
+2 files, 0.7 MB.
+Was: no description; .txt .png
+answers.txt, ours-2.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--home-gallery--r6
+4 files, 2.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--home-gallery--r7
+4 files, 2.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--home-gallery--r9
+4 files, 2.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r10
 4 files, 0.8 MB.
 Was: no description; .txt .png
 answers.txt, ours-1.png, ours-2.png, ours-3.png
 
-## lab/w-effects-beat/pairs/blob--horizonx--tools-cobalt-sphere--r12
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r11
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r12
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r13
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r14
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r15
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r16
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r17
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r2
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r3
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r4
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r5
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours-2.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r6
+4 files, 0.7 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r7
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r8
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r9
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glass--horizonx--tools-glow--r10
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glass--horizonx--tools-glow--r2
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/glass--horizonx--tools-glow--r3
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/glass--horizonx--tools-glow--r4
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/glass--horizonx--tools-glow--r5
+2 files, 0.3 MB.
+Was: no description; .txt .png
+answers.txt, ours-2.png
+
+## lab/w-effects-beat/pairs/glass--horizonx--tools-glow--r6
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glass--horizonx--tools-glow--r7
 4 files, 0.9 MB.
 Was: no description; .txt .png
 answers.txt, ours-1.png, ours-2.png, ours-3.png
 
-## lab/w-effects-beat/pairs/blob--horizonx--tools-cobalt-sphere--r13
+## lab/w-effects-beat/pairs/glass--horizonx--tools-glow--r8
+4 files, 0.7 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glass--horizonx--tools-glow--r9
+4 files, 0.8 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glass--paper-shaders--image-filters--r10
+4 files, 0.7 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glass--paper-shaders--image-filters--r2
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/glass--paper-shaders--image-filters--r3
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/glass--paper-shaders--image-filters--r4
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/glass--paper-shaders--image-filters--r5
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours-2.png
+
+## lab/w-effects-beat/pairs/glass--paper-shaders--image-filters--r6
+4 files, 0.7 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glass--paper-shaders--image-filters--r7
+4 files, 0.7 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glass--paper-shaders--image-filters--r8
+4 files, 0.6 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glass--paper-shaders--image-filters--r9
+4 files, 0.6 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glow--horizonx--tools-glow--r10
+4 files, 0.7 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glow--horizonx--tools-glow--r11
+4 files, 0.7 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glow--horizonx--tools-glow--r6
+4 files, 0.7 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glow--horizonx--tools-glow--r7
+4 files, 0.7 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glow--horizonx--tools-glow--r8
+4 files, 0.7 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/glow--horizonx--tools-glow--r9
+4 files, 0.7 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/helix--horizonx--tools-spiral-flux--r6
 4 files, 0.9 MB.
 Was: no description; .txt .png
 answers.txt, ours-1.png, ours-2.png, ours-3.png
 
-## lab/w-effects-beat/pairs/blob--horizonx--tools-cobalt-sphere--r2
+## lab/w-effects-beat/pairs/marquee--aceternity--marquee-3d--r4
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/marquee--aceternity--marquee-3d--r5
+2 files, 0.5 MB.
+Was: no description; .txt .png
+answers.txt, ours-2.png
+
+## lab/w-effects-beat/pairs/orb--horizonx--tools-plasma-orb--r10
 1 files, 0.0 MB.
 Was: no description; .txt
 answers.txt

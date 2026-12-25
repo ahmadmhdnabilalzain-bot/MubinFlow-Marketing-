@@ -137,31 +137,50 @@ answers-social.md, consistency.md, scores-copywriter.md,
 scores-creative-director-b.md, scores-creative-director.md,
 scores-iq-hooks.md, scores-iq-story.md, scores-social.md
 
+## docs/briefs/attachments
+14 files, 0.1 MB.
+Was: gu-ads-wire: what the merged ads units need from the wire
+ads-wire-notes.md, arabic-held-drafts.md, cap-reach.md, ci-red-1224.txt,
+gap-row-edits.md, gemini-concepts-2026-12-21.md, lean-rules.md,
+own-site-open.md, owner-film-guide.md, pack-lanes.txt, pool-plan.md,
+study-sources.txt, w-n-card-bans-list.md, web-200b.md
+
+## docs/briefs/attachments/audit-read
+13 files, 0.2 MB.
+Was: no description; .txt
+engine.txt, host.txt, marketing-a.txt, marketing-b.txt, site-tools.txt,
+sites.txt, social.txt, studio.txt, tools-a.txt, tools-b.txt, tools-c.txt,
+visuals.txt, web.txt
+
+## docs/briefs/attachments/line-audit
+60 files, 0.4 MB.
+Was: no description; .txt
+1.txt, 10.txt, 11.txt, 12.txt, 13.txt, 14.txt, 15.txt, 16.txt, 17.txt,
+18.txt, 19.txt, 2.txt, 20.txt, 21.txt, 22.txt, 23.txt, 24.txt, 25.txt,
+26.txt, 27.txt, 28.txt, 29.txt, 3.txt, 30.txt, 31.txt, 32.txt, 33.txt,
+34.txt, 35.txt, 36.txt, 37.txt, 38.txt, 39.txt, 4.txt, 40.txt, 41.txt,
+42.txt, 43.txt, 44.txt, 45.txt, 46.txt, 47.txt, 48.txt, 49.txt, 5.txt,
+50.txt, 51.txt, 52.txt, 53.txt, 54.txt, 55.txt, 56.txt, 57.txt, 58.txt,
+59.txt, 6.txt, 60.txt, 7.txt, 8.txt, 9.txt
+
 ## docs/briefs
-282 files, 1.3 MB.
-Was: Briefs
-README.md, account-manager.md, ai-search.md, benchmarks.md, best-tools.md,
-cap-a11y.md, cap-aiux.md, cap-camera.md, cap-depth.md, cap-domgl.md,
-cap-gpgpu.md, cap-imagery.md, cap-kinetic.md, cap-layoutsys.md,
-cap-micro.md, cap-perf.md, cap-physics.md, cap-scrollseq.md, cap-shaders.md,
-cap-transitions.md, client-onboarding.md, code-build-4.md, code-coverage.md,
-copywriter.md, corrections-2026-12-06.md, costing.md, course-upgrade.md,
-creative-director.md, ecommerce.md, enterprise-readiness.md,
-final-round-2026-12-06.md, fix-gen-price.md, fix-map.md, fix-pack-text.md,
-fix-pool-generated.md, fix-scope-text.md, graphic-designer.md,
-gulf-reader.md, higgsfield-samples.md, industry-playbooks.md, lead-notes.md,
-managing-director.md, marketing-analyst.md, marketing-strategist.md,
-mastery-build-lead.md, mastery-build.md, measurement.md,
-media-generation.md, media-repos.md, motion-design.md, new-packs.md,
-operations-manager.md, p-common.md, p5-worker-service.md,
-performance-lead.md, platform-specs.md, ppc-specialist.md,
-project-manager.md, prompt-method.md, qf-a2-packs.md, round-63.md,
-s2-a-foundation.md, s2-b-artifact-schemas.md, s2-d2-policy-corrections.md,
-s3-m3-m4.md, s3-m5-meter-billing.md, s3-m6-m7-m8.md, senior-bar-build.md,
-seo-specialist.md, u-depth-2.md, u-depth-4.md, u-depth-5.md, u-depth-6.md,
+255 files, 1.2 MB.
+Was: BM1 to BM5: the owner's reference accounts, studied in full
+benchmarks.md, best-tools.md, cap-a11y.md, cap-aiux.md, cap-camera.md,
+cap-depth.md, cap-domgl.md, cap-gpgpu.md, cap-imagery.md, cap-kinetic.md,
+cap-layoutsys.md, cap-micro.md, cap-perf.md, cap-physics.md,
+cap-scrollseq.md, cap-shaders.md, cap-transitions.md, code-build-4.md,
+code-coverage.md, copywriter.md, corrections-2026-12-06.md, costing.md,
+course-upgrade.md, ecommerce.md, enterprise-readiness.md, fix-gen-price.md,
+fix-map.md, fix-pack-text.md, fix-pool-generated.md, fix-scope-text.md,
+gulf-reader.md, higgsfield-samples.md, lead-notes.md, mastery-build-lead.md,
+mastery-build.md, measurement.md, media-generation.md, media-repos.md,
+motion-design.md, new-packs.md, p5-worker-service.md, performance-lead.md,
+ppc-specialist.md, prompt-method.md, s2-a-foundation.md,
+s2-b-artifact-schemas.md, s2-d2-policy-corrections.md, s3-m3-m4.md,
+s3-m5-meter-billing.md, s3-m6-m7-m8.md, senior-bar-build.md, u-depth-6.md,
 u-depth-7.md, u-fill-3.md, u-fill-6.md, u-fix-e2-agents.md, u-fix-e2.md,
-u-fix-e2r2-agents.md, u-fix-e2r2.md, uae-market.md, w-3d-assets.md,
-w-adjust-guide.md, w-agency-parity.md, w-agent-mistakes.md,
+w-3d-assets.md, w-adjust-guide.md, w-agency-parity.md, w-agent-mistakes.md,
 w-agent-start-line.md, w-app-design-6.md, w-app-design-7.md,
 w-app-design.md, w-app-visual-2.md, w-app-visual.md, w-arabic-fix.md,
 w-arabic-pending.md, w-arabic.md, w-artifact-ids-2.md,
@@ -188,9 +207,9 @@ w-hx-d2.md, w-hx-d3.md, w-hx-recapture.md, w-hx-study.md, w-intake-chat.md,
 w-intake-reopen.md, w-intake-stages.md, w-job-folders.md, w-judge-allow.md,
 w-judge-loop.md, w-judge-scroll.md, w-kit-visual.md, w-know-the-business.md,
 w-knowledge-access.md, w-layer-store.md, w-lean.md, w-ledger-audit.md,
-w-ledger-guard.md, w-leftovers.md, w-lib-units.md, w-library-mcp.md,
-w-line-audit.md, w-live-mark.md, w-loudness.md, w-marketing-showcase.md,
-w-merge-soc.md, w-meter-interactions.md, w-midnight.md, w-motion-checks.md,
+w-ledger-guard.md, w-leftovers.md, w-library-mcp.md, w-line-audit.md,
+w-live-mark.md, w-loudness.md, w-marketing-showcase.md, w-merge-soc.md,
+w-meter-interactions.md, w-midnight.md, w-motion-checks.md,
 w-motion-email-visual.md, w-motion-notes.md, w-motion-phone-judge.md,
 w-n-logo-bans.md, w-nb3-adapter.md, w-no-gemini-arabic.md, w-no-refunds.md,
 w-no-reskin.md, w-open-talk.md, w-open-talks.md, w-option-keep.md,
@@ -215,33 +234,7 @@ w-tool-subsets.md, w-ui-floor.md, w-ui-motion.md, w-upload-kinds.md,
 w-usage-ledger.md, w-visual-audit.md, w-visual-evidence.md,
 w-visual-flow.md, w-voice-candidate.md, w-voice-retime.md,
 w-void-verdicts.md, w-website-flow.md, w-website-guide.md,
-w-wire-delivery-2.md, w-wire-delivery.md, wave-3.md, web-developer.md
-
-## docs/briefs/attachments
-14 files, 0.1 MB.
-Was: gu-ads-wire: what the merged ads units need from the wire
-ads-wire-notes.md, arabic-held-drafts.md, cap-reach.md, ci-red-1224.txt,
-gap-row-edits.md, gemini-concepts-2026-12-21.md, lean-rules.md,
-own-site-open.md, owner-film-guide.md, pack-lanes.txt, pool-plan.md,
-study-sources.txt, w-n-card-bans-list.md, web-200b.md
-
-## docs/briefs/attachments/audit-read
-13 files, 0.2 MB.
-Was: no description; .txt
-engine.txt, host.txt, marketing-a.txt, marketing-b.txt, site-tools.txt,
-sites.txt, social.txt, studio.txt, tools-a.txt, tools-b.txt, tools-c.txt,
-visuals.txt, web.txt
-
-## docs/briefs/attachments/line-audit
-60 files, 0.4 MB.
-Was: no description; .txt
-1.txt, 10.txt, 11.txt, 12.txt, 13.txt, 14.txt, 15.txt, 16.txt, 17.txt,
-18.txt, 19.txt, 2.txt, 20.txt, 21.txt, 22.txt, 23.txt, 24.txt, 25.txt,
-26.txt, 27.txt, 28.txt, 29.txt, 3.txt, 30.txt, 31.txt, 32.txt, 33.txt,
-34.txt, 35.txt, 36.txt, 37.txt, 38.txt, 39.txt, 4.txt, 40.txt, 41.txt,
-42.txt, 43.txt, 44.txt, 45.txt, 46.txt, 47.txt, 48.txt, 49.txt, 5.txt,
-50.txt, 51.txt, 52.txt, 53.txt, 54.txt, 55.txt, 56.txt, 57.txt, 58.txt,
-59.txt, 6.txt, 60.txt, 7.txt, 8.txt, 9.txt
+w-wire-delivery.md, wave-3.md
 
 ## docs/briefs/e1r3-fixes
 13 files, 0.1 MB.

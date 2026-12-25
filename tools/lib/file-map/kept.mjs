@@ -1,7 +1,7 @@
 // What is never listed as unused: the owner's words, the spend records,
-// knowledge pages and what org/kept-by-owner.json names (5dm, 5do).
+// the 53-website study and what org/kept-by-owner.json names (5dm, 5do).
 const ALWAYS = new RegExp(['^spend/', '^LEDGER\\.md$', '^docs/history/',
-  '^docs/ledger/', '^docs/owner', '^skills/', '(^|/)migrations?/',
+  '^docs/ledger/', '^docs/owner', '(^|/)migrations?/',
   '\\.sql$', '^docs/briefs/site-v3-client/screens/'
     + '(insurance-brokers|projects)/', '^org/sector-bar\\.json$',
   '^skills/taste/library/sector-bars', '^lab/sector-bar-',

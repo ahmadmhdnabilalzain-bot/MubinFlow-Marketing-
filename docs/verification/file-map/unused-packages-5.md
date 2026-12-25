@@ -1,10 +1,5 @@
 # Unused: packages (5)
 
-## packages/site-judge/tests
-1 files, 0.0 MB.
-Was: One small page per tell, plus a page with none. Each page sets its
-judge.test.ts
-
 ## packages/site-runtime/src/fx/gallery-fx
 1 files, 0.0 MB.
 Was: Expand: a picture opens larger in a dialog, moving from where it
@@ -277,3 +272,8 @@ Was: vector-kit
 1 files, 0.0 MB.
 Was: Build a wordmark end to end: outline, tighten, SVG, clean.
 wordmark.ts
+
+## packages/vector-kit/tests
+1 files, 0.0 MB.
+Was: Test cases from the parent brand's documented rules (LEDGER 4ej): the
+wordmark.test.ts

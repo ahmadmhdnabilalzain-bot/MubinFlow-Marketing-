@@ -15,7 +15,7 @@ export function counts(map) {
   const add = (p, col) => {
     const key = top(p);
     const row = rows.get(key) ?? { used: 0, open: 0, kept: 0, unused: 0,
-      bytes: 0 };
+      pool: 0, bytes: 0 };
     row[col] += 1;
     if (col === 'unused') row.bytes += map.size(p);
     rows.set(key, row);
@@ -24,6 +24,7 @@ export function counts(map) {
   [...map.undecided.keys()].forEach((p) => add(p, 'open'));
   map.kept.forEach((p) => add(p, 'kept'));
   map.unused.forEach((p) => add(p, 'unused'));
+  map.pool.forEach((p) => add(p, 'pool'));
   return [...rows].sort((a, b) => b[1].bytes - a[1].bytes);
 }
 
@@ -31,9 +32,10 @@ export function summary(map) {
   const rows = counts(map);
   const sum = (k) => rows.reduce((n, [, r]) => n + r[k], 0);
   const line = (name, r) => `${name}: ${r.used} used, ${r.open} not `
-    + `decided, ${r.kept} kept, ${r.unused} unused (${mb(r.bytes)} MB)`;
-  const total = Object.fromEntries(['used', 'open', 'kept', 'unused',
-    'bytes'].map((k) => [k, sum(k)]));
+    + `decided, ${r.kept} kept, ${r.pool} old pool, ${r.unused} unused `
+    + `(${mb(r.bytes)} MB)`;
+  const total = Object.fromEntries(['used', 'open', 'kept', 'pool',
+    'unused', 'bytes'].map((k) => [k, sum(k)]));
   return [...rows.map(([k, r]) => line(k, r)), line('TOTAL', total),
     `not followed: ${map.unfollowed.length} places`].join('\n');
 }
@@ -68,7 +70,9 @@ export function mapText(map) {
   const body = [...roads].sort().map(([via, paths]) =>
     `{"from":${str(via, 70)},\n"dirs":[\n${foldersText(paths)}]}`);
   return `{"note":"Made by tools/file-map.mjs --write; do not edit.",\n`
-    + `"used":[\n${body.join(',\n')}],\n"unfollowed":[\n`
+    + `"used":[\n${body.join(',\n')}],\n`
+    + `"old pool, cut off, kept for now":[\n`
+    + `${foldersText([...map.pool])}],\n"unfollowed":[\n`
     + `${map.unfollowed.map((u) => str(u, 78)).join(',\n')}]}\n`;
 }
 

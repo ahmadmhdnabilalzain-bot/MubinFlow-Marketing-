@@ -17,9 +17,9 @@ Was: no description; .jpg
 dashboard-desktop.jpg, dashboard-phone.jpg
 
 ## lab/cap-camera/public/state
-2 files, 0.1 MB.
+1 files, 0.0 MB.
 Was: no description; .json
-camera.json, reveal.json
+reveal.json
 
 ## lab/cap-camera/public/stills
 22 files, 2.0 MB.

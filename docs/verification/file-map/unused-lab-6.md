@@ -51,11 +51,6 @@ Was: no description; .png
 1440-no-script.png, 1440-normal.png, 1440-reduced-motion.png,
 390-no-script.png, 390-normal.png, 390-reduced-motion.png
 
-## lab/cap/web-orders/hero/jobs/internal/INT-w-reach-web-assemble
-1 files, 0.0 MB.
-Was: no description; .jsonl
-usage.jsonl
-
 ## lab/cap/web-orders/hero/order
 6 files, 0.1 MB.
 Was: Business read
@@ -100,11 +95,6 @@ operator-own.jsonl, stand-in-sidr-salon.jsonl
 Was: no description; .png
 1440-no-script.png, 1440-normal.png, 1440-reduced-motion.png,
 390-no-script.png, 390-normal.png, 390-reduced-motion.png
-
-## lab/cap/web-orders/ktx2/jobs/internal/INT-w-reach-web-assemble
-1 files, 0.0 MB.
-Was: no description; .jsonl
-usage.jsonl
 
 ## lab/cap/web-orders/ktx2/order/build
 16 files, 1.0 MB.
@@ -160,11 +150,6 @@ operator-own.jsonl, stand-in-zaffran-market.jsonl
 Was: no description; .png
 1440-no-script.png, 1440-normal.png, 1440-reduced-motion.png,
 390-no-script.png, 390-normal.png, 390-reduced-motion.png
-
-## lab/cap/web-orders/media/jobs/internal/INT-w-reach-web-assemble
-1 files, 0.0 MB.
-Was: no description; .jsonl
-usage.jsonl
 
 ## lab/cap/web-orders/media/order/build
 16 files, 0.9 MB.
@@ -226,11 +211,6 @@ Was: no description; .png
 1440-no-script.png, 1440-normal.png, 1440-reduced-motion.png,
 390-no-script.png, 390-normal.png, 390-reduced-motion.png
 
-## lab/cap/web-orders/stage/jobs/internal/INT-w-reach-web-assemble
-1 files, 0.0 MB.
-Was: no description; .jsonl
-usage.jsonl
-
 ## lab/cap/web-orders/stage/order/build
 16 files, 0.4 MB.
 Was: no description; no type .html .png .ico .txt
@@ -279,3 +259,22 @@ format.json, ids.jsonl
 2 files, 0.0 MB.
 Was: no description; .jsonl
 operator-own.jsonl, stand-in-falaj-glass.jsonl
+
+## lab/cap/web-orders/stage/shots
+6 files, 2.3 MB.
+Was: no description; .png
+1440-no-script.png, 1440-normal.png, 1440-reduced-motion.png,
+390-no-script.png, 390-normal.png, 390-reduced-motion.png
+
+## lab/cap/web-orders/ui/order/build
+16 files, 0.4 MB.
+Was: no description; no type .html .png .ico .txt
+.htaccess, 404.html, _headers, apple-touch-icon.png,
+dunes-cycles-hero-picture.png, favicon.ico, icon-192.png, icon-512.png,
+icon-maskable.png, index.html, llms-full.txt, llms.txt, mf-runtime.js,
+robots.txt, site.webmanifest, sitemap.xml
+
+## lab/cap/web-orders/ui/order/build/assets
+1 files, 0.1 MB.
+Was: no description; .png
+dunes-cycles-studio-card-1.png

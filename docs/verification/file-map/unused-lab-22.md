@@ -1,277 +1,281 @@
 # Unused: lab (22)
 
-## lab/w-gap-mockups/pairs/night-laptop--r1
-2 files, 0.1 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/slate-tablet--r1
-2 files, 0.1 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/verdicts
-8 files, 0.0 MB.
-Was: no description; .json
-cap.json, coffee-pouch.json, credit-card.json, cube-box.json, hand.json,
-home-display.json, night-laptop.json, slate-tablet.json
-
-## lab/w-gap-props
-6 files, 0.3 MB.
-Was: w-gap-props: our 3D prop library and scene library (LEDGER 4oa)
-.gitignore, README.md, catalogue.json, live-run.md, planted-faults.txt,
-sha256.json
-
-## lab/w-gap-props/covers
-312 files, 0.7 MB.
-Was: no description; .webp
-prop-lubricant-spray.webp, prop-machete.webp, prop-magnifying-glass-01.webp,
-prop-mantel-clock-01.webp, prop-marble-bust-01.webp,
-prop-measuring-tape-01.webp, prop-medical-box.webp, prop-medical-tape.webp,
-prop-medieval-dagger.webp, prop-megaphone-01.webp, prop-metal-detector.webp,
-prop-metal-jerrycan-green.webp, prop-metal-jerrycan.webp,
-prop-metal-jug.webp, prop-metal-office-desk.webp, prop-metal-stool-01.webp,
-prop-metal-stool-02.webp, prop-metal-stool-03.webp,
-prop-metal-tool-chest.webp, prop-metal-toolbox.webp,
-prop-metal-trash-can.webp, prop-mid-century-lounge-chair.webp,
-prop-modern-arm-chair-01.webp, prop-modern-ceiling-lamp-01.webp,
-prop-modern-coffee-table-01.webp, prop-modern-coffee-table-02.webp,
-prop-modern-wooden-cabinet.webp, prop-modified-thermos.webp,
-prop-modular-airduct-circular-01.webp,
-prop-modular-airduct-rectangular-01.webp, prop-modular-chainlink-fence.webp,
-prop-modular-cliff-wall.webp, prop-modular-electric-cables.webp,
-prop-modular-electricity-poles.webp, prop-modular-factory-facade.webp,
-prop-modular-fire-escape.webp, prop-modular-fort-01.webp,
-prop-modular-industrial-pipes-01.webp, prop-modular-metal-gutter.webp,
-prop-modular-pipes-plastic-01.webp, prop-modular-pipes.webp,
-prop-modular-street-seating.webp, prop-modular-urban-apartments-facade.webp,
-prop-modular-wooden-pier.webp, prop-moon-rock-01.webp,
-prop-moon-rock-02.webp, prop-moon-rock-03.webp, prop-moon-rock-04.webp,
-prop-moon-rock-05.webp, prop-moon-rock-06.webp, prop-moon-rock-07.webp,
-prop-mosasaurus.webp, prop-moss-01.webp, prop-mountainside.webp,
-prop-mounted-fluorescent-lights.webp, prop-mousetrap.webp,
-prop-multi-cleaner-5-litre.webp, prop-multi-cleaner-bottle.webp,
-prop-namaqualand-boulder-02.webp, prop-namaqualand-boulder-03.webp,
-prop-namaqualand-boulder-04.webp, prop-namaqualand-boulder-05.webp,
-prop-namaqualand-boulder-06.webp, prop-namaqualand-boulders-01.webp,
-prop-namaqualand-cliff-01.webp, prop-namaqualand-cliff-02.webp,
-prop-namaqualand-rocks-01.webp, prop-namaqualand-stones-01.webp,
-prop-nettle-plant.webp, prop-oak-barrel.webp, prop-ocean-buoy.webp,
-prop-office-notepads.webp, prop-oil-tin.webp, prop-old-bed-frame.webp,
-prop-old-drill-press.webp, prop-old-gas-mask.webp,
-prop-old-military-compressor.webp, prop-old-military-crate.webp,
-prop-old-tyre.webp, prop-ornate-medieval-dagger.webp,
-prop-ornate-medieval-mace.webp, prop-ornate-mirror-01.webp,
-prop-ornate-war-hammer.webp, prop-othonna-cerarioides.webp,
-prop-ottoman-01.webp, prop-outdoor-table-chair-set-01.webp,
-prop-overhead-crane.webp, prop-oxygen-tank.webp,
-prop-pachira-aquatica-01.webp, prop-painted-wooden-bench.webp,
-prop-painted-wooden-cabinet-02.webp, prop-painted-wooden-cabinet.webp,
-prop-painted-wooden-chair-01.webp, prop-painted-wooden-chair-02.webp,
-prop-painted-wooden-nightstand.webp, prop-painted-wooden-shelves.webp,
-prop-painted-wooden-sofa.webp, prop-painted-wooden-stool.webp,
-prop-painted-wooden-table.webp, prop-pastic-torch-6v.webp,
-prop-periwinkle-plant.webp, prop-picke-dirty-01.webp, prop-pine-roots.webp,
-prop-pine-sapling-medium.webp, prop-pine-sapling-small.webp,
-prop-pine-tree-01.webp, prop-pine-tree.webp, prop-pipe-wrench.webp,
-prop-planter-box-01.webp, prop-planter-box-02.webp,
-prop-planter-box-03.webp, prop-planter-pot-clay.webp,
-prop-plastic-bottle-gallon.webp, prop-plastic-broom.webp,
-prop-plastic-container.webp, prop-plastic-crate-01.webp,
-prop-plastic-crate-02.webp, prop-plastic-crate-03.webp,
-prop-plastic-jerrycan.webp, prop-plastic-monobloc-chair-01.webp,
-prop-plastic-thermos.webp, prop-pliers.webp, prop-plunger.webp,
-prop-pocket-watch.webp, prop-portable-cassette-player.webp,
-prop-portable-generator.webp, prop-portable-searchlight.webp,
-prop-portable-welding-cart.webp, prop-postcard-set-01.webp,
-prop-pot-enamel-01.webp, prop-potion-shelf.webp, prop-potted-plant-01.webp,
-prop-potted-plant-02.webp, prop-potted-plant-04.webp,
-prop-power-box-01.webp, prop-power-cell.webp, prop-projector-screen.webp,
-prop-propane-tank.webp, prop-propane-torch-02.webp, prop-propane-torch.webp,
-prop-pull-chain-light-socket.webp, prop-quiver-tree-01.webp,
-prop-quiver-tree-02.webp, prop-ratchet-wrench.webp,
-prop-retro-multimeter.webp, prop-rigged-human-skeleton.webp,
-prop-rock-07.webp, prop-rock-09.webp, prop-rock-face-01.webp,
-prop-rock-face-02.webp, prop-rock-moss-set-01.webp,
-prop-rock-moss-set-02.webp, prop-rockingchair-01.webp,
-prop-rollershutter-door.webp, prop-rollershutter-window-01.webp,
-prop-rollershutter-window-02.webp, prop-rollershutter-window-03.webp,
-prop-root-cluster-01.webp, prop-root-cluster-02.webp,
-prop-round-spectacles.webp, prop-round-wooden-shield.webp,
-prop-round-wooden-table-01.webp, prop-round-wooden-table-02.webp,
-prop-rubber-boots.webp, prop-rubber-duck-toy.webp,
-prop-russian-food-cans-01.webp, prop-rusted-hacksaw.webp,
-prop-rusted-spade-01.webp, prop-rusted-wheel-rim-01.webp,
-prop-rusted-wheel-rim-02.webp, prop-sand-rocks-small-01.webp,
-prop-scandinavian-masonry-heater.webp, prop-schoolchair-01.webp,
-prop-schooldesk-01.webp, prop-scifi-cargo-container.webp,
-prop-scifi-hatch.webp, prop-scifi-wall-panel.webp, prop-screwdriver.webp,
-prop-screwdrivers-02.webp, prop-seadogs-compass.webp,
-prop-searsia-burchellii.webp, prop-searsia-lucida.webp,
-prop-security-camera-01.webp, prop-security-camera-02.webp,
-prop-security-light.webp, prop-seeding-tray-01.webp,
-prop-service-pistol.webp, prop-shelf-01.webp, prop-ship-pinnace.webp,
-prop-shrub-01.webp, prop-shrub-02.webp, prop-shrub-03.webp,
-prop-shrub-04.webp, prop-shrub-sorrel-01.webp, prop-side-table-01.webp,
-prop-side-table-tall-01.webp, prop-signal-flashlight.webp,
-prop-single-root.webp, prop-sledgehammer-01.webp, prop-small-lpg-tank.webp,
-prop-small-oil-can-01.webp, prop-small-plastic-torch.webp,
-prop-small-wooden-table-01.webp, prop-sofa-01.webp, prop-sofa-02.webp,
-prop-sofa-03.webp, prop-spinning-wheel-01.webp,
-prop-spray-paint-bottles-02.webp, prop-spray-paint-bottles.webp,
-prop-standing-chalkboard-01.webp, prop-standing-picture-frame-01.webp,
-prop-standing-picture-frame-02.webp, prop-stationery-supplies.webp,
-prop-steel-frame-shelves-01.webp, prop-steel-frame-shelves-02.webp,
-prop-steel-frame-shelves-03.webp, prop-stick-grenade.webp,
-prop-stone-01.webp, prop-stone-fire-pit.webp, prop-stone-walls-kit.webp,
-prop-strawberry-chocolate-cake.webp, prop-street-lamp-01.webp,
-prop-street-lamp-02.webp, prop-street-rat.webp, prop-sungka-board-02.webp,
-prop-sungka-board.webp, prop-sweet-potato.webp, prop-tea-set-01.webp,
-prop-television-01.webp, prop-television-02.webp,
-prop-throw-pillows-01.webp, prop-tire-pump.webp,
-prop-tongue-groove-pliers.webp, prop-tool-cart.webp, prop-trashbag.webp,
-prop-treasure-chest.webp, prop-tree-small-02.webp, prop-tree-stump-01.webp,
-prop-tree-stump-02.webp, prop-tree-stump.webp, prop-trowel-01.webp,
-prop-ukulele-01.webp, prop-utility-box-01.webp, prop-utility-box-02.webp,
-prop-vintage-binocular.webp, prop-vintage-cabinet-01.webp,
-prop-vintage-crutches-01.webp, prop-vintage-day-bed.webp,
-prop-vintage-electric-kettle.webp, prop-vintage-flashlight.webp,
-prop-vintage-grandfather-clock-01.webp, prop-vintage-hand-drill.webp,
-prop-vintage-lighter.webp, prop-vintage-microscope.webp,
-prop-vintage-microwave.webp, prop-vintage-oil-lamp.webp,
-prop-vintage-pocket-watch.webp, prop-vintage-radio-transceiver.webp,
-prop-vintage-spacecraft-instrument.webp, prop-vintage-stapler.webp,
-prop-vintage-suitcase.webp, prop-vintage-telephone-wall-clock.webp,
-prop-vintage-video-camera.webp, prop-vintage-wooden-drawer-01.webp,
-prop-wall-clock.webp, prop-wall-torch.webp, prop-water-manhole-cover.webp,
-prop-watering-can-metal-01.webp, prop-weed-plant-02.webp,
-prop-wetfloorsign-01.webp, prop-wheelchair-01.webp,
-prop-wicker-basket-01.webp, prop-wicker-basket-02.webp,
-prop-wild-rooibos-bush.webp, prop-wine-barrel-01.webp,
-prop-wine-bottles-01.webp, prop-wolf-skull.webp, prop-wooden-axe-02.webp,
-prop-wooden-axe-03.webp, prop-wooden-axe.webp, prop-wooden-barrels-01.webp,
-prop-wooden-bookshelf-worn.webp, prop-wooden-bowl-01.webp,
-prop-wooden-bowl-02.webp, prop-wooden-broom.webp,
-prop-wooden-bucket-01.webp, prop-wooden-bucket-02.webp,
-prop-wooden-bucket.webp, prop-wooden-candlestick.webp,
-prop-wooden-crate-01.webp, prop-wooden-crate-02.webp,
-prop-wooden-cutting-board.webp, prop-wooden-display-shelves-01.webp,
-prop-wooden-hammer-01.webp, prop-wooden-handle-saber.webp,
-prop-wooden-ladder-02.webp, prop-wooden-ladder.webp,
-prop-wooden-lantern-01.webp, prop-wooden-military-crate.webp,
-prop-wooden-picnic-table.webp, prop-wooden-spoon.webp,
-prop-wooden-stool-01.webp, prop-wooden-stool-02.webp,
-prop-wooden-table-02.webp, prop-woodenchair-01.webp,
-prop-woodentable-01.webp, prop-woodentable-02.webp,
-prop-woodentable-03.webp, prop-worn-metal-rack.webp, prop-yellow-onion.webp,
-table--01.webp, table--tall-01.webp
-
-## lab/w-gap-props/items/lubricant-spray
+## lab/w-gap-props/items/othonna-cerarioides
 2 files, 0.0 MB.
-Was: Lubricant Spray
+Was: Othonna Cerarioides
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/machete
+## lab/w-gap-props/items/ottoman-01
 2 files, 0.0 MB.
-Was: Machete
+Was: Ottoman
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/magnifying-glass-01
+## lab/w-gap-props/items/outdoor-table-chair-set-01
 2 files, 0.0 MB.
-Was: Magnifying Glass
+Was: Outdoor Table Chair Set
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/mantel-clock-01
+## lab/w-gap-props/items/overhead-crane
 2 files, 0.0 MB.
-Was: Mantel Clock
+Was: Overhead Crane
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/marble-bust-01
+## lab/w-gap-props/items/oxygen-tank
 2 files, 0.0 MB.
-Was: Marble Bust
+Was: HX Oxygen Tank: Props
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/measuring-tape-01
+## lab/w-gap-props/items/pachira-aquatica-01
 2 files, 0.0 MB.
-Was: Measuring Tape
+Was: Pachira Aquatica
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/medical-box
+## lab/w-gap-props/items/painted-wooden-bench
 2 files, 0.0 MB.
-Was: Medical Box
+Was: Painted Wooden Bench
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/medical-tape
+## lab/w-gap-props/items/painted-wooden-cabinet-02
 2 files, 0.0 MB.
-Was: Medical Tape
+Was: Painted Wooden Cabinet 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/medieval-dagger
+## lab/w-gap-props/items/painted-wooden-cabinet
 2 files, 0.0 MB.
-Was: HX Medieval Dagger: Weapons
+Was: Painted Wooden Cabinet
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/megaphone-01
+## lab/w-gap-props/items/painted-wooden-chair-01
 2 files, 0.0 MB.
-Was: Megaphone
+Was: Painted Wooden Chair
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/metal-detector
+## lab/w-gap-props/items/painted-wooden-chair-02
 2 files, 0.0 MB.
-Was: Metal Detector
+Was: Painted Wooden Chair 02
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/metal-jerrycan-green
+## lab/w-gap-props/items/painted-wooden-nightstand
 2 files, 0.0 MB.
-Was: Metal Jerrycan Green
+Was: Painted Wooden Nightstand
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/metal-jerrycan
+## lab/w-gap-props/items/painted-wooden-shelves
 2 files, 0.0 MB.
-Was: Metal Jerrycan
+Was: Painted Wooden Shelves
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/metal-jug
+## lab/w-gap-props/items/painted-wooden-sofa
 2 files, 0.0 MB.
-Was: Metal Jug
+Was: Painted Wooden Sofa
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/metal-office-desk
+## lab/w-gap-props/items/painted-wooden-stool
 2 files, 0.0 MB.
-Was: Metal Office Desk
+Was: Painted Wooden Stool
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/metal-stool-01
+## lab/w-gap-props/items/painted-wooden-table
 2 files, 0.0 MB.
-Was: Metal Stool 01
+Was: Painted Wooden Table
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/metal-stool-02
+## lab/w-gap-props/items/pastic-torch-6v
 2 files, 0.0 MB.
-Was: Metal Stool
+Was: Plastic Torch 6V
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/metal-stool-03
+## lab/w-gap-props/items/periwinkle-plant
 2 files, 0.0 MB.
-Was: Metal Stool 03
+Was: Periwinkle Plant
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/metal-tool-chest
+## lab/w-gap-props/items/picke-dirty-01
 2 files, 0.0 MB.
-Was: Metal Tool Chest
+Was: Picke Dirty
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/metal-toolbox
+## lab/w-gap-props/items/pine-roots
 2 files, 0.0 MB.
-Was: Metal Toolbox
+Was: Pine Roots
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/metal-trash-can
+## lab/w-gap-props/items/pine-sapling-medium
 2 files, 0.0 MB.
-Was: Metal Trash Can
+Was: Pine Sapling Medium
 LICENCE.txt, README.md
 
-## lab/w-gap-props/items/mid-century-lounge-chair
+## lab/w-gap-props/items/pine-sapling-small
 2 files, 0.0 MB.
-Was: Mid Century Lounge Chair
+Was: Pine Sapling Small
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/pine-tree-01
+2 files, 0.0 MB.
+Was: Pine Tree
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/pine-tree
+2 files, 0.0 MB.
+Was: HX Pine Tree: Environments
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/pipe-wrench
+2 files, 0.0 MB.
+Was: Pipe Wrench
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/planter-box-01
+2 files, 0.0 MB.
+Was: Planter Box
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/planter-box-02
+2 files, 0.0 MB.
+Was: Planter Box 02
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/planter-box-03
+2 files, 0.0 MB.
+Was: Planter Box 03
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/planter-pot-clay
+2 files, 0.0 MB.
+Was: Planter Pot Clay
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/plastic-bottle-gallon
+2 files, 0.0 MB.
+Was: Plastic Bottle Gallon
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/plastic-broom
+2 files, 0.0 MB.
+Was: Plastic Broom
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/plastic-container
+2 files, 0.0 MB.
+Was: Plastic Container
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/plastic-crate-01
+2 files, 0.0 MB.
+Was: Plastic Crate 01
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/plastic-crate-02
+2 files, 0.0 MB.
+Was: Plastic Crate
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/plastic-crate-03
+2 files, 0.0 MB.
+Was: Plastic Crate 03
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/plastic-jerrycan
+2 files, 0.0 MB.
+Was: Plastic Jerrycan
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/plastic-monobloc-chair-01
+2 files, 0.0 MB.
+Was: Plastic Monobloc Chair
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/plastic-thermos
+2 files, 0.0 MB.
+Was: Plastic Thermos
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/pliers
+2 files, 0.0 MB.
+Was: Pliers
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/plunger
+2 files, 0.0 MB.
+Was: Plunger
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/pocket-watch
+2 files, 0.0 MB.
+Was: Pocket Watch
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/portable-cassette-player
+2 files, 0.0 MB.
+Was: Portable Cassette Player
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/portable-generator
+2 files, 0.0 MB.
+Was: Portable Generator
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/portable-searchlight
+2 files, 0.0 MB.
+Was: Portable Searchlight
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/portable-welding-cart
+2 files, 0.0 MB.
+Was: Portable Welding Cart
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/postcard-set-01
+2 files, 0.0 MB.
+Was: Postcard Set
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/pot-enamel-01
+2 files, 0.0 MB.
+Was: Pot Enamel
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/potion-shelf
+2 files, 0.0 MB.
+Was: HX Potion Shelf: Props
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/potted-plant-01
+2 files, 0.0 MB.
+Was: Potted Plant 01
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/potted-plant-02
+2 files, 0.0 MB.
+Was: Potted Plant 02
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/potted-plant-04
+2 files, 0.0 MB.
+Was: Potted Plant 04
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/power-box-01
+2 files, 0.0 MB.
+Was: Power Box
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/power-cell
+2 files, 0.0 MB.
+Was: HX Power Cell: Props
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/projector-screen
+2 files, 0.0 MB.
+Was: Projector Screen
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/propane-tank
+2 files, 0.0 MB.
+Was: Propane Tank
+LICENCE.txt, README.md
+
+## lab/w-gap-props/items/propane-torch-02
+2 files, 0.0 MB.
+Was: Propane Torch 02
 LICENCE.txt, README.md
