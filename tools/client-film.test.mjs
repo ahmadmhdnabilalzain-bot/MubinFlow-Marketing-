@@ -61,3 +61,16 @@ test('motion-notes refuses a file outside the reference clone', async () => {
   await assert.rejects(main([film, '--cap', '1'], { MF_JOBS_ROOT: tmp() }),
     /refused.*outside the reference clone/);
 });
+
+test('5au counts the claims of every order under the jobs folder',
+  async () => {
+    const gate = lifted(), jobs = tmp(), ask = paid();
+    const see = (o, f) => describeFilm(f, { root: path.join(jobs, o,
+      'docs'), askFn: ask, gate, usage: { job: 'INT-x', step: 's',
+      role: 'r', use: 'u', service: 'website', root: jobs } });
+    const one = clip(10);
+    await assert.rejects(see('order-1', one), /sent/);
+    await assert.rejects(see('order-2', clip(12)), /one film's audit/);
+    // the same film asked again is not a second one
+    await assert.rejects(see('order-2', one), /sent/);
+  });

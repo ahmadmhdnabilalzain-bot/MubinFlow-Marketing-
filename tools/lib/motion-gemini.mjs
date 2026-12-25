@@ -351,7 +351,8 @@ export async function describeFilm(file, { usage, root, askFn, date,
   if (made) {
     // a film a seat is shown is a client's: claimed beside its note
     const r = await describeVideo(file, { usage, root: dir, askFn,
-      withVoice, claim: claim ?? ((h) => claimClientFilm(h, dir, gate)),
+      withVoice, claim: claim ?? ((h) => claimClientFilm(h, dir,
+        { jobs: usage?.root, ...gate })),
       date: date ?? new Date().toISOString().slice(0, 10) });
     if (!r.note) {
       throw new MotionNoteGap(`${path.basename(file)}: the description `

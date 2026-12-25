@@ -28,6 +28,7 @@ const FILM = fs.readFileSync(path.join(ROOT,
 const FILES: Record<string, Uint8Array> = {
   "c/ad-media/a.png": Buffer.from("the picture"),
   "c/ad-media/film.mp4": FILM,
+  "c/ad-media/b.mp4": Buffer.from("a second cut"),
   "c/ad-media/unwatched.mp4": Buffer.from("never watched") };
 const ad = (file: string, kind: "image" | "video"): AdsCreative => ({
   id: "cr-meta", platform: "meta", text: { en: "Fresh", ar: "" },
@@ -117,6 +118,18 @@ describe("the signer sees the ad", () => {
       expect(await w.approve(filed)).toBeNull();
       expect(await w.approve({ ...filed, filmFile: "c/ad-media/b.mp4" }))
         .toBe("unsigned");
+    });
+  it("watches a changed file afresh: the old report is not used",
+    async () => {
+      const w = world();
+      const filed = (filmFile: string) => ({ ...ad("c/ad-media/a.png",
+        "image"), film: "https://youtube.com/watch?v=abcdefghijk",
+      filmFile });
+      expect(await w.sign(filed("c/ad-media/film.mp4"))).toBeNull();
+      expect(await w.sign(filed("c/ad-media/film.mp4"))).toBeNull();
+      expect(w.watched).toEqual(["film.mp4"]);
+      await w.sign(filed("c/ad-media/b.mp4"));
+      expect(w.watched).toEqual(["film.mp4", "b.mp4"]);
     });
   it("asks one client film, and the next waits for the owner's word (5au)",
     async () => {

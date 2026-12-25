@@ -56,17 +56,30 @@ export function clientFilmHeld(claimed, cfg = loopConfig(), root = ROOT) {
     ? ONE_FIRST : null;
 }
 
+const CLAIMS = 'film-audits.json';
+
+/** The client films claimed on every order's folder under `jobs`. */
+const claimed = (jobs) => !fs.existsSync(jobs) ? []
+  : fs.readdirSync(jobs, { recursive: true })
+    .filter((f) => path.basename(f) === CLAIMS
+      && !f.includes('node_modules'))
+    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(jobs, f),
+      'utf8')).audits);
+
 /** A client's film claimed in `dir`, the order's own folder: its hash is
- * never written in the repository. */
-export function claimClientFilm(film, dir, { cfg = loopConfig(),
-  root = ROOT } = {}) {
+ * never written in the repository. `jobs`: the folder holding every
+ * order, so 5au counts them all. */
+export function claimClientFilm(film, dir, { jobs = dir,
+  cfg = loopConfig(), root = ROOT } = {}) {
   assertStudyWatch(cfg, root);
-  const file = path.join(dir, 'film-audits.json');
+  const all = new Set([...claimed(jobs), ...claimed(dir)]);
+  if (all.has(film)) return;
+  const why = clientFilmHeld(all.size, cfg, root);
+  if (why) throw new FilmWatchHeld(why);
+  const file = path.join(dir, CLAIMS);
   const had = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')).audits : [];
-  if (had.includes(film)) return;
-  const why = clientFilmHeld(had.length, cfg, root);
-  if (why) throw new FilmWatchHeld(why);
+  fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify({ audits: [...had, film] })}\n`);
 }
 
