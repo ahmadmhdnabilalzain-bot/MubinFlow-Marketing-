@@ -1,5 +1,6 @@
-// The unused files the lead has not yet read: org/file-map-pending.json.
-// A file with no user that is not on it fails the build (LEDGER 5dr).
+// Unused and not decided files the lead has not yet read:
+// org/file-map-pending.json.
+// A file with no proven user that is not on it fails the build (LEDGER 5dr).
 import path from 'node:path';
 
 export const WAITING = 'org/file-map-pending.json';

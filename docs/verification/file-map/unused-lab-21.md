@@ -225,6 +225,11 @@ answers.txt, ours-1.png
 Was: no description; .txt .png
 answers.txt, ours-1.png
 
+## lab/w-gap-mcp/jobs/internal/INT-interface-beat
+1 files, 0.1 MB.
+Was: no description; .jsonl
+usage.jsonl
+
 ## lab/w-gap-mcp
 6 files, 0.0 MB.
 Was: w-gap-mcp live run, 2026-12-18
@@ -269,10 +274,5 @@ answers.txt, ours.png
 
 ## lab/w-gap-mockups/pairs/home-display--r1
 2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/night-laptop--r1
-2 files, 0.1 MB.
 Was: no description; .txt .png
 answers.txt, ours.png

@@ -1,10 +1,10 @@
 # Unused: docs (1)
 
 ## docs/assessment
-4 files, 0.1 MB.
+5 files, 0.1 MB.
 Was: Assessment F: production (part 1 of 3)
-assess-f-production-1.md, assess-f-production-2.md, rating-compositing.md,
-rating-film-editor.md
+assess-f-production-1.md, assess-f-production-2.md, blender-mastery-gaps.md,
+rating-compositing.md, rating-film-editor.md
 
 ## docs/assessment/bars
 31 files, 0.2 MB.
@@ -257,9 +257,9 @@ Was: W-G3: the SEO and GEO blacklist, as code (LEDGER 4tc)
 brief.md
 
 ## docs/deploy
-2 files, 0.0 MB.
+3 files, 0.0 MB.
 Was: Memory and processor of the production host
-capacity.md, runner.md
+capacity.md, runner.md, settings.md
 
 ## docs/flow-map
 1 files, 0.0 MB.

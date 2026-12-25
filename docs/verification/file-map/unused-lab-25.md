@@ -1,5 +1,10 @@
 # Unused: lab (25)
 
+## lab/w-gap-props/items/power-box-01
+2 files, 0.0 MB.
+Was: Power Box
+LICENCE.txt, README.md
+
 ## lab/w-gap-props/items/power-cell
 2 files, 0.0 MB.
 Was: HX Power Cell: Props
@@ -273,9 +278,4 @@ LICENCE.txt, README.md
 ## lab/w-gap-props/items/shrub-01
 2 files, 0.0 MB.
 Was: Shrub 01
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/shrub-02
-2 files, 0.0 MB.
-Was: Shrub 02
 LICENCE.txt, README.md

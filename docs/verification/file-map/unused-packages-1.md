@@ -5,6 +5,16 @@
 Was: One row per ad (not per campaign day): what one creative did, with
 README.md
 
+## packages/arabic-gate/src
+1 files, 0.0 MB.
+Was: Vetting of the checkers (LEDGER 4me): run each tool on a set of
+vet.ts
+
+## packages/arabic-gate/tests
+1 files, 0.0 MB.
+Was: Runs the real checkers on the held-out vetting set. Needs the tools
+vet-live.test.ts
+
 ## packages/arabic-nlp
 1 files, 0.0 MB.
 Was: arabic-nlp
@@ -29,6 +39,11 @@ cli.ts
 1 files, 0.0 MB.
 Was: Dimensions that count for this piece; a still has no voice. */
 README.md
+
+## packages/brand-kit/tests
+2 files, 0.0 MB.
+Was: The brand guide: thirteen pages, the misuse page never clips, the
+guide.test.ts, letterforms.test.ts
 
 ## packages/business-kit/scripts
 2 files, 0.0 MB.
@@ -215,6 +230,33 @@ browser.test.ts
 Was: Connecting the client's domain (LEDGER 4mb)
 README.md, SOURCES.md
 
+## packages/domain-connect/screens/masked
+38 files, 3.8 MB.
+Was: no description; .png .json
+cloudflare.add-record--name.png, cloudflare.add-record--proxy.png,
+cloudflare.add-record--save.png, cloudflare.add-record--type.png,
+cloudflare.add-record--value.png, cloudflare.add-record.png,
+cloudflare.check-list--columns.png, cloudflare.check-list--list.png,
+cloudflare.check-list.png, cloudflare.open-dns--add.png,
+cloudflare.open-dns--title.png, cloudflare.open-dns.png,
+godaddy.add-record--name.png, godaddy.add-record--save.png,
+godaddy.add-record--type.png, godaddy.add-record--value.png,
+godaddy.add-record.png, godaddy.open-dns--dns-tab.png,
+godaddy.open-dns--subtab.png, godaddy.open-dns.png,
+godaddy.pick-domain--title.png, godaddy.pick-domain.png,
+godaddy.sign-in--title.png, godaddy.sign-in.png, manifest.json,
+tasjeel.add-record--host.png, tasjeel.add-record--type.png,
+tasjeel.add-record--value.png, tasjeel.add-record.png,
+tasjeel.open-dns--dns-mgmt.png, tasjeel.open-dns.png,
+tasjeel.pick-domain--manage.png, tasjeel.pick-domain.png,
+tasjeel.save--save.png, tasjeel.save.png, tasjeel.sign-in--login.png,
+tasjeel.sign-in--title.png, tasjeel.sign-in.png
+
+## packages/domain-connect/tests
+2 files, 0.0 MB.
+Was: LEDGER 4nf: a domain guide is written for the least technical client.
+guide-plain.test.ts, guide-private.test.ts
+
 ## packages/e2e-agency/src
 15 files, 0.0 MB.
 Was: The client's own part, played by the test as the pilot's decisions
@@ -237,43 +279,3 @@ README.md
 Was: A rented machine that will not end: the set-up of remote.test.ts,
 audit-pod-render.test.ts, audit-unstage.test.ts, gateway.test.ts,
 open-pods.test.ts, remote.test.ts
-
-## packages/edit-remote/tests/support
-1 files, 0.0 MB.
-Was: An in-memory R2 and the gateway Worker in front of it, as the one
-fake.ts
-
-## packages/effects-stylise
-1 files, 0.0 MB.
-Was: effects-stylise
-README.md
-
-## packages/embed-targets
-1 files, 0.0 MB.
-Was: embed-targets
-README.md
-
-## packages/embed-targets/live
-2 files, 0.0 MB.
-Was: Builds one target for a page: writes the generated file, bundles it
-bundle.ts, run.ts
-
-## packages/embed-targets/tests
-2 files, 0.0 MB.
-Was: The runtime in headless Chromium (software WebGL2): lazy load,
-browser.test.ts, review.test.ts
-
-## packages/env-scenes
-1 files, 0.0 MB.
-Was: env-scenes
-README.md
-
-## packages/env-scenes/live
-3 files, 0.0 MB.
-Was: The browser side of the tests and the live run: the real renderer
-browser.ts, bundle.ts, run.ts
-
-## packages/env-scenes/tests
-2 files, 0.0 MB.
-Was: Shared by the browser tests: open the real renderer in headless
-browser.test.ts, helpers.ts

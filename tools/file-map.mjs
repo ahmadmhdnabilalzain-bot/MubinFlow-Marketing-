@@ -43,7 +43,9 @@ if (process.argv[1] === import.meta.filename) {
   const map = fileMap();
   console.log(summary(map));
   if (process.argv.includes('--check')) {
-    const fresh = newlyUnused(map.unused, waitingOf(read(ROOT)(WAITING)));
+    // a file not shown to have a user is new debt, decided or not
+    const fresh = newlyUnused([...map.unused, ...map.undecided.keys()],
+      waitingOf(read(ROOT)(WAITING)));
     if (fresh.length) {
       console.error(`\nNo user (use it or delete it):\n${fresh.join('\n')}`);
       process.exitCode = 1;

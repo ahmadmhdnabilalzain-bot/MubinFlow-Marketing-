@@ -1,5 +1,123 @@
 # Unused: packages (5)
 
+## packages/site-judge/tests
+1 files, 0.0 MB.
+Was: One small page per tell, plus a page with none. Each page sets its
+judge.test.ts
+
+## packages/site-runtime/src/fx/gallery-fx
+1 files, 0.0 MB.
+Was: Expand: a picture opens larger in a dialog, moving from where it
+gallery-fx.browser.test.ts
+
+## packages/site-runtime/src/fx/micro-tactile
+1 files, 0.0 MB.
+Was: A short burst of paper. It is decoration only: aria-hidden, never
+micro-tactile.browser.test.ts
+
+## packages/site-runtime/src/fx/review-capc-ui
+2 files, 0.0 MB.
+Was: Bundle entry for the review browser tests: the six units' mounts.
+cam-cursor.browser.test.ts, ui.browser.test.ts
+
+## packages/site-runtime/src/fx/site-utils
+2 files, 0.0 MB.
+Was: Review of capc-site-utils: bugs found on a read of the code, each
+review.browser.test.ts, site-utils.browser.test.ts
+
+## packages/site-runtime/src/fx/text-cycle
+2 files, 0.0 MB.
+Was: One timed run. Reduced motion skips the animation: the final text
+scramble.test.ts, typewriter.test.ts
+
+## packages/site-runtime/src/fx/text-gl
+1 files, 0.0 MB.
+Was: Text as ASCII: the raster is cut into a grid of cells, each cell
+text-gl.browser.test.ts
+
+## packages/site-runtime/src/fx/text-glyph
+1 files, 0.0 MB.
+Was: Real Chromium: the layers, the path length and the Arabic rule are
+glyph.test.ts
+
+## packages/site-runtime/src/fx/text-marks
+1 files, 0.0 MB.
+Was: Contrast of a mark against the text it sits on. A highlight lies
+marks.test.ts
+
+## packages/site-runtime/src/fx/text-swap
+1 files, 0.0 MB.
+Was: The page the browser tests and the lab drive: the module on window.
+text-swap.browser.test.ts
+
+## packages/site-runtime/tests
+43 files, 0.3 MB.
+Was: A page with chosen source modules bundled into it, for the audit
+audit-banner.browser.test.ts, audit-blocks.browser.test.ts, audit-lab.ts,
+audit-loops.browser.test.ts, audit-reveal.browser.test.ts,
+bg-retro.browser.test.ts, browser.test.ts, consent-focus.browser.test.ts,
+consent.browser.test.ts, gpu-entry.ts, gpu.test.ts,
+hero-pause.browser.test.ts, interact-browser.test.ts,
+review-hscroll.browser.test.ts, round2-page.browser.test.ts,
+round2.browser.test.ts, scroll.browser.test.ts,
+sequence-ghost.browser.test.ts, shaders-browser.test.ts, units.test.ts,
+walk-in-core.test.ts, walk-in.browser.test.ts, web-b-alpha.browser.test.ts,
+web-b-ar.browser.test.ts, web-b-atmos.browser.test.ts,
+web-b-audio.browser.test.ts, web-b-clip.browser.test.ts, web-b-clip.test.ts,
+web-b-explode-hover.browser.test.ts, web-b-explode-hover.test.ts,
+web-b-explode.browser.test.ts, web-b-explode.test.ts,
+web-b-fluid.browser.test.ts, web-b-hls.browser.test.ts,
+web-b-keys.browser.test.ts, web-b-ktx2.browser.test.ts,
+web-b-loader.browser.test.ts, web-b-portal.browser.test.ts,
+web-b-post.browser.test.ts, web-b-screen.browser.test.ts,
+web-b-shatter.browser.test.ts, web-b-shatter.test.ts,
+web-b-strands.browser.test.ts
+
+## packages/site-shaders
+1 files, 0.0 MB.
+Was: site-shaders
+README.md
+
+## packages/site-shop
+1 files, 0.0 MB.
+Was: The live run (LEDGER 4kg): one order from the client's sheet to a
+README.md
+
+## packages/site-shop/scripts
+1 files, 0.0 MB.
+Was: The live run (LEDGER 4kg): one order from the client's sheet to a
+live-run.ts
+
+## packages/site-workspace
+1 files, 0.0 MB.
+Was: site-workspace
+README.md
+
+## packages/social-chain
+1 files, 0.0 MB.
+Was: Step 6: the bar per kind of piece and dimension, from the dossiers.
+README.md
+
+## packages/social-templates
+1 files, 0.0 MB.
+Was: Fonts
+README.md
+
+## packages/spec-cost
+1 files, 0.0 MB.
+Was: spec-cost
+README.md
+
+## packages/stranger-test
+1 files, 0.0 MB.
+Was: stranger-test
+README.md
+
+## packages/stranger-test/src
+1 files, 0.0 MB.
+Was: pnpm --filter ./packages/stranger-test check <mark.svg>
+cli.ts
+
 ## packages/task-visitor
 1 files, 0.0 MB.
 Was: task-visitor
@@ -78,19 +196,19 @@ Was: The style gates (tools/check-ui-bans.mjs) read .css, .html and .tsx,
 bank.test.ts, css-scan.ts, stage.ts
 
 ## packages/ui-library/src/elements/charts
-1 files, 0.0 MB.
+2 files, 0.0 MB.
 Was: Writes org/element-library/ui-elements-gaplib-charts.json from the
-records.ts
+gallery-page.tsx, records.ts
 
 ## packages/ui-library/src/elements/feedback
-1 files, 0.0 MB.
+2 files, 0.0 MB.
 Was: Writes org/element-library/ui-elements-gaplib-feedback.json from the
-records.ts
+gallery-page.tsx, records.ts
 
 ## packages/ui-library/src/elements/forms
-4 files, 0.0 MB.
+5 files, 0.0 MB.
 Was: Writes org/element-library/ui-elements-lib2a.json records for the form
-forms.test.ts, records.ts, states.ts, unit.ts
+forms.test.ts, gallery-page.tsx, records.ts, states.ts, unit.ts
 
 ## packages/ui-library/src/elements/index-views
 11 files, 0.0 MB.
@@ -99,9 +217,9 @@ css.ts, gallery-page.tsx, index-views.test.tsx, index.ts, keys.ts,
 page-entry.tsx, page.ts, sample.ts, types.ts, view.tsx, words.ts
 
 ## packages/ui-library/src/elements
-1 files, 0.0 MB.
-Was: Buttons, text effects, section breaks and steps. Motion is on
-kit.test.ts
+2 files, 0.0 MB.
+Was: Writes one unit's record file from the checks' verdicts.
+kit-records.ts, kit.test.ts
 
 ## packages/ui-library/src/elements/layout
 1 files, 0.0 MB.
@@ -159,68 +277,3 @@ Was: vector-kit
 1 files, 0.0 MB.
 Was: Build a wordmark end to end: outline, tighten, SVG, clean.
 wordmark.ts
-
-## packages/vector-kit/tests
-1 files, 0.0 MB.
-Was: Test cases from the parent brand's documented rules (LEDGER 4ej): the
-wordmark.test.ts
-
-## packages/vectorise
-1 files, 0.0 MB.
-Was: vectorise
-README.md
-
-## packages/vectorise/src
-1 files, 0.0 MB.
-Was: Hand the result to vector-kit: its clean-up, then it is ready for
-kit.ts
-
-## packages/vectorise/tests
-1 files, 0.0 MB.
-Was: A 80 x 80 square with a 40 x 40 hole (even-odd, two subpaths).
-vectorise.test.ts
-
-## packages/video-fx
-1 files, 0.0 MB.
-Was: video-fx
-README.md
-
-## packages/video-tools
-1 files, 0.0 MB.
-Was: video-tools
-README.md
-
-## packages/video-tools/tests
-1 files, 0.0 MB.
-Was: A relative file name that starts with "-" must not be read by ffprobe
-motion.test.ts
-
-## packages/viewer-av
-1 files, 0.0 MB.
-Was: The one door to a model (LEDGER 4na, 4nb): every seat that reads or
-README.md
-
-## packages/viewer-frames/scripts
-1 files, 0.0 MB.
-Was: One live proof: a made-up clip whose content is known (drawn by
-proof.ts
-
-## packages/watch
-1 files, 0.0 MB.
-Was: An alert is a record raised by a rule for one cause. The book keeps
-README.md
-
-## packages/web-capture
-1 files, 0.0 MB.
-Was: Turns the page's raw counts into design tokens: what the look is,
-README.md
-
-## packages/web-read
-1 files, 0.0 MB.
-Was: A small cache on disk by URL and day: a repeat read costs nothing.
-README.md
-
-## packages/worker-service
-1 files, 0.0 MB.
-Was: Free proof of the weekly notes (S18): a made-up bakery's monthly search
-README.md

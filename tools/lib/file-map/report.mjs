@@ -150,6 +150,6 @@ export function doubtPage(map) {
 
 /** org/file-map-pending.json for the files named. */
 export function waitingText(paths) {
-  return `{"note":"Unused, not yet read by the lead. Only shrinks.",\n`
+  return `{"note":"Unused or not decided, unread by the lead. Only shrinks.",\n`
     + `"dirs":[\n${foldersText(paths)}]}\n`;
 }

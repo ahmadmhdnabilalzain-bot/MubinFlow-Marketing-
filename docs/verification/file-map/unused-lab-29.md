@@ -1,5 +1,10 @@
 # Unused: lab (29)
 
+## lab/w-gap-shaders/pairs/copper-comets-048--r3
+4 files, 0.1 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
 ## lab/w-gap-shaders/pairs/copper-halftone-orbit-092--r2
 4 files, 0.1 MB.
 Was: no description; .txt .webp

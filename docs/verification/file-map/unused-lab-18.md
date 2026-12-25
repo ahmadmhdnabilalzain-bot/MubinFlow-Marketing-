@@ -1,5 +1,10 @@
 # Unused: lab (18)
 
+## lab/w-gap-cursors/pairs/butterfly--r3
+4 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
 ## lab/w-gap-cursors/pairs/click-burst--r3
 4 files, 0.0 MB.
 Was: no description; .txt .png

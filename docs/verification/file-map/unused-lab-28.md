@@ -1,5 +1,10 @@
 # Unused: lab (28)
 
+## lab/w-gap-props/items/wooden-stool-02
+2 files, 0.0 MB.
+Was: Wooden Stool
+LICENCE.txt, README.md
+
 ## lab/w-gap-props/items/wooden-table-02
 2 files, 0.0 MB.
 Was: Wooden Table 02
@@ -269,11 +274,6 @@ Was: no description; .txt .webp
 answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
 
 ## lab/w-gap-shaders/pairs/copper-comets-048--r2
-4 files, 0.1 MB.
-Was: no description; .txt .webp
-answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
-
-## lab/w-gap-shaders/pairs/copper-comets-048--r3
 4 files, 0.1 MB.
 Was: no description; .txt .webp
 answers.txt, ours-1.webp, ours-2.webp, ours-3.webp

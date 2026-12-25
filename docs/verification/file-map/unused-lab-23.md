@@ -1,5 +1,10 @@
 # Unused: lab (23)
 
+## lab/w-gap-props/items/modern-arm-chair-01
+2 files, 0.0 MB.
+Was: Modern Arm Chair
+LICENCE.txt, README.md
+
 ## lab/w-gap-props/items/modern-ceiling-lamp-01
 2 files, 0.0 MB.
 Was: Modern Ceiling Lamp
@@ -273,9 +278,4 @@ LICENCE.txt, README.md
 ## lab/w-gap-props/items/old-military-crate
 2 files, 0.0 MB.
 Was: Old Military Crate
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/old-tyre
-2 files, 0.0 MB.
-Was: Old Tyre
 LICENCE.txt, README.md

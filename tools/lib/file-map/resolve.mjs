@@ -50,6 +50,10 @@ const basesOf = (repo, from, value) => {
     return [P.join(web, value), P.join('apps/web/public', value)];
   }
   const out = [P.join(P.dirname(from), value)];
+  // a loader takes a bare script name and looks one folder up
+  if (/^[\w.-]+\.(ts|mts|mjs)$/.test(value)) {
+    out.push(P.join(P.dirname(from), '..', value));
+  }
   // "./x" in a script held as a string is from the root it runs in
   if (!value.startsWith('..')) out.push(P.normalize(value));
   if (!value.startsWith('.')) {
@@ -57,6 +61,9 @@ const basesOf = (repo, from, value) => {
   }
   return out;
 };
+
+/** A name of wildcards and marks only says no file in particular. */
+const BARE = /^[*\-_.]*\*[*\-_.]*$/;
 
 /** What a path or pattern names: files, or one folder. */
 export function resolvePath(repo, from, value) {
@@ -70,7 +77,8 @@ export function resolvePath(repo, from, value) {
       const hits = repo.glob(base);
       // "dir/*" says no file: it holds only as a folder's name does
       if (hits.length && hits.length <= WIDE) {
-        return /\/\*+$/.test(base) ? { loose: hits } : { files: hits };
+        const weak = /\/\*+$/.test(base) || BARE.test(clean);
+        return weak ? { loose: hits } : { files: hits };
       }
     } else if (repo.files.has(base)) return { files: [base] };
     else if (repo.dirs.has(base) && base.includes('/')) {

@@ -11,7 +11,8 @@ checks run there and on an untouched copy.
   so they go as whole packages or not at all.
 - packs, validate, package suites ran before the last two tool
   changes: same result on both then.
-- Tool tests: 103 fail only on the deleted copy, in these files.
+- Tool tests: 103 fail only on the deleted copy, in these files
+  (measured before the last three fixes to the tool; not re-run).
   Each batch of deletions needs the rows or tests that name it to go
   too, or the file stays. Do not delete from the list without that.
 

@@ -87,9 +87,10 @@ RUN.md, evidence-used.json, owner-show-refusal.txt, planted-faults.txt,
 usage.jsonl, verdict-card-en-390.json.answers.txt
 
 ## lab/w-floor-c
-4 files, 0.1 MB.
+6 files, 0.1 MB.
 Was: w-floor-c: live run record (2026-12-17)
-captures.txt, plant-faults.sh, planted-faults.txt, run.md
+candidates.json, captures.txt, measurements.json, plant-faults.sh,
+planted-faults.txt, run.md
 
 ## lab/w-floor-converge/jobs/internal/INT-floor-guide/order-file
 1 files, 0.0 MB.
@@ -272,10 +273,5 @@ answers.txt, ours-1.png, ours-2.png, ours-3.png
 
 ## lab/w-gap-cursors/pairs/ascii-field--r3
 4 files, 0.1 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/butterfly--r3
-4 files, 0.0 MB.
 Was: no description; .txt .png
 answers.txt, ours-1.png, ours-2.png, ours-3.png

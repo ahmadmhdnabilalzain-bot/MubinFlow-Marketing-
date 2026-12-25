@@ -1,5 +1,10 @@
 # Unused: lab (26)
 
+## lab/w-gap-props/items/shrub-02
+2 files, 0.0 MB.
+Was: Shrub 02
+LICENCE.txt, README.md
+
 ## lab/w-gap-props/items/shrub-03
 2 files, 0.0 MB.
 Was: Shrub 03
@@ -273,9 +278,4 @@ LICENCE.txt, README.md
 ## lab/w-gap-props/items/vintage-cabinet-01
 2 files, 0.0 MB.
 Was: Vintage Cabinet
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/vintage-crutches-01
-2 files, 0.0 MB.
-Was: Vintage Crutches
 LICENCE.txt, README.md

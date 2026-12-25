@@ -1,5 +1,10 @@
 # Unused: lab (24)
 
+## lab/w-gap-props/items/old-tyre
+2 files, 0.0 MB.
+Was: Old Tyre
+LICENCE.txt, README.md
+
 ## lab/w-gap-props/items/ornate-medieval-dagger
 2 files, 0.0 MB.
 Was: Ornate Medieval Dagger
@@ -273,9 +278,4 @@ LICENCE.txt, README.md
 ## lab/w-gap-props/items/potted-plant-04
 2 files, 0.0 MB.
 Was: Potted Plant 04
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/power-box-01
-2 files, 0.0 MB.
-Was: Power Box
 LICENCE.txt, README.md

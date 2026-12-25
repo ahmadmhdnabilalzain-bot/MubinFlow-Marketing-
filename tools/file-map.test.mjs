@@ -233,3 +233,15 @@ test('a suite named after an unused script goes with it', () => {
     'tools/x.test.mjs': 'import "../src/a"; spawn("tools/x.mjs");' });
   assert.equal(tier(m, 'tools/x.test.mjs'), 'unused');
 });
+
+test('a pattern of wildcards and marks names no file', () => {
+  const m = run({ 'src/main.ts': 'const a = `${x}-${y}`;',
+    'src/new-one': '', 'src/new-one.ts': '' });
+  assert.notEqual(tier(m, 'src/new-one.ts'), 'direct');
+});
+
+test('a loader names a script of the folder above by file name', () => {
+  const m = run({ 'src/main.ts': 'import "./data/a";',
+    'src/data/a.ts': 'load<M>("node-part.ts");', 'src/node-part.ts': '' });
+  assert.equal(tier(m, 'src/node-part.ts'), 'direct');
+});

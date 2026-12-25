@@ -1,5 +1,10 @@
 # Unused: lab (22)
 
+## lab/w-gap-mockups/pairs/night-laptop--r1
+2 files, 0.1 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
 ## lab/w-gap-mockups/pairs/slate-tablet--r1
 2 files, 0.1 MB.
 Was: no description; .txt .png
@@ -269,9 +274,4 @@ LICENCE.txt, README.md
 ## lab/w-gap-props/items/mid-century-lounge-chair
 2 files, 0.0 MB.
 Was: Mid Century Lounge Chair
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/modern-arm-chair-01
-2 files, 0.0 MB.
-Was: Modern Arm Chair
 LICENCE.txt, README.md

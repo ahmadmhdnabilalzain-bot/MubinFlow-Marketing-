@@ -1,5 +1,50 @@
 # Unused: packages (2)
 
+## packages/edit-remote/tests/support
+1 files, 0.0 MB.
+Was: An in-memory R2 and the gateway Worker in front of it, as the one
+fake.ts
+
+## packages/effects-stylise
+1 files, 0.0 MB.
+Was: effects-stylise
+README.md
+
+## packages/embed-targets
+1 files, 0.0 MB.
+Was: embed-targets
+README.md
+
+## packages/embed-targets/live
+2 files, 0.0 MB.
+Was: Builds one target for a page: writes the generated file, bundles it
+bundle.ts, run.ts
+
+## packages/embed-targets/tests
+2 files, 0.0 MB.
+Was: The runtime in headless Chromium (software WebGL2): lazy load,
+browser.test.ts, review.test.ts
+
+## packages/engine/tests/marketing
+2 files, 0.0 MB.
+Was: Worked by hand. A sale brings AED 200 at a 40 percent margin:
+audit-time.test.ts, trend-read.test.ts
+
+## packages/env-scenes
+1 files, 0.0 MB.
+Was: env-scenes
+README.md
+
+## packages/env-scenes/live
+3 files, 0.0 MB.
+Was: The browser side of the tests and the live run: the real renderer
+browser.ts, bundle.ts, run.ts
+
+## packages/env-scenes/tests
+2 files, 0.0 MB.
+Was: Shared by the browser tests: open the real renderer in headless
+browser.test.ts, helpers.ts
+
 ## packages/eval-run/src
 1 files, 0.0 MB.
 Was: The command: run a pack's scenarios through its agent and judge
@@ -75,6 +120,17 @@ races.test.ts
 Was: A live run over the real production host on an in-process PostgreSQL:
 README.md
 
+## packages/host-prod/src
+3 files, 0.0 MB.
+Was: The search order's form (LEDGER 5di, 4uk): the client's site address,
+search-form.ts, settings-doc.ts, study-ports.ts
+
+## packages/host-prod/tests
+4 files, 0.0 MB.
+Was: The search order's form: what it takes, what it refuses, filed once.
+search-form.test.ts, settings.test.ts, social-wire.test.ts,
+talk-share-p.test.ts
+
 ## packages/ig-fetch
 1 files, 0.0 MB.
 Was: ig-fetch
@@ -132,9 +188,9 @@ Was: library-mcp
 README.md
 
 ## packages/library-mcp/src
-1 files, 0.0 MB.
+2 files, 0.0 MB.
 Was: Starts the library server on stdio: `pnpm --filter
-bin.ts
+bin.ts, http-bin.ts
 
 ## packages/lift
 1 files, 0.0 MB.
@@ -181,6 +237,17 @@ check.ts, play.ts, run.ts
 Was: Lottie specification schema (vendored)
 README.md
 
+## packages/marketing/tests/marketing
+3 files, 0.0 MB.
+Was: The chat of a combined identity-and-website order (LEDGER 4rl, 4rq,
+combo-chat.test.ts, review-combo-chat.test.ts, round2-chats.test.ts
+
+## packages/marketing/tests/marketing/services
+6 files, 0.0 MB.
+Was: Audit of the chats of the scope: a concept the five minutes locked
+audit-chats.test.ts, talk-alarm.test.ts, talk-channels.test.ts,
+talk-probes-b.test.ts, talk-probes-d.test.ts, talk-share-n.test.ts
+
 ## packages/media-studio/scripts
 1 files, 0.0 MB.
 Was: Free proof for 4wj: a 600 MB clip made with ffmpeg in a temp folder
@@ -210,68 +277,3 @@ README.md
 1 files, 0.0 MB.
 Was: The sold mixes (org/packages.json `perPeriod`): a reel is the
 README.md
-
-## packages/page-templates
-1 files, 0.0 MB.
-Was: page-templates
-README.md
-
-## packages/page-templates/live
-4 files, 0.0 MB.
-Was: Live run: a page made from a template, in real Chromium, against a
-forms.ts, run.ts, site-blocks.ts, vite-build.ts
-
-## packages/particle-form
-1 files, 0.0 MB.
-Was: particle-form
-README.md
-
-## packages/particle-form/live
-4 files, 0.0 MB.
-Was: Bundles the mount for a page and opens headless Chromium; shared by
-bundle.ts, page.ts, proof.ts, run.ts
-
-## packages/particle-form/tests
-1 files, 0.0 MB.
-Was: The mount in real Chromium: it assembles, scatters from a real
-browser.test.ts
-
-## packages/pay-stripe
-1 files, 0.0 MB.
-Was: Stripe Checkout as the payment port's real adapter. Written from
-README.md
-
-## packages/piece-make
-1 files, 0.0 MB.
-Was: piece-make
-README.md
-
-## packages/piece-make/tests/support
-1 files, 0.0 MB.
-Was: Vitest global set-up: the film is rendered by the studio, which
-assets.ts
-
-## packages/piece-post
-1 files, 0.0 MB.
-Was: Recorded connectors for the three networks (tests), and the live
-README.md
-
-## packages/pilot
-1 files, 0.0 MB.
-Was: decisions file allows, builds the page and says what waits.
-README.md
-
-## packages/proof-cafe
-2 files, 0.0 MB.
-Was: proof-cafe
-.gitignore, README.md
-
-## packages/proof-cafe/checks/arabic/home
-1 files, 0.0 MB.
-Was: Arabic check: proof-cafe home
-findings.md
-
-## packages/proof-cafe/checks/arabic/menu
-1 files, 0.0 MB.
-Was: Arabic check: proof-cafe menu
-findings.md

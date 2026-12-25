@@ -1,5 +1,10 @@
 # Unused: lab (27)
 
+## lab/w-gap-props/items/vintage-crutches-01
+2 files, 0.0 MB.
+Was: Vintage Crutches
+LICENCE.txt, README.md
+
 ## lab/w-gap-props/items/vintage-day-bed
 2 files, 0.0 MB.
 Was: Vintage Day Bed
@@ -273,9 +278,4 @@ LICENCE.txt, README.md
 ## lab/w-gap-props/items/wooden-stool-01
 2 files, 0.0 MB.
 Was: Wooden Stool 01
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/wooden-stool-02
-2 files, 0.0 MB.
-Was: Wooden Stool
 LICENCE.txt, README.md

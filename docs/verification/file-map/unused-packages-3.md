@@ -1,5 +1,80 @@
 # Unused: packages (3)
 
+## packages/page-templates
+1 files, 0.0 MB.
+Was: page-templates
+README.md
+
+## packages/page-templates/live
+5 files, 0.0 MB.
+Was: Headless Chromium for the tests and the live run.
+browser.ts, forms.ts, run.ts, site-blocks.ts, vite-build.ts
+
+## packages/page-templates/tests
+2 files, 0.0 MB.
+Was: Every template in a real browser, in both languages, at desktop and
+browser.test.ts, forms.test.ts
+
+## packages/particle-form
+1 files, 0.0 MB.
+Was: particle-form
+README.md
+
+## packages/particle-form/live
+4 files, 0.0 MB.
+Was: Bundles the mount for a page and opens headless Chromium; shared by
+bundle.ts, page.ts, proof.ts, run.ts
+
+## packages/particle-form/tests
+1 files, 0.0 MB.
+Was: The mount in real Chromium: it assembles, scatters from a real
+browser.test.ts
+
+## packages/pay-stripe
+1 files, 0.0 MB.
+Was: Stripe Checkout as the payment port's real adapter. Written from
+README.md
+
+## packages/piece-make
+1 files, 0.0 MB.
+Was: piece-make
+README.md
+
+## packages/piece-make/tests/support
+1 files, 0.0 MB.
+Was: Vitest global set-up: the film is rendered by the studio, which
+assets.ts
+
+## packages/piece-post
+1 files, 0.0 MB.
+Was: Recorded connectors for the three networks (tests), and the live
+README.md
+
+## packages/pilot
+1 files, 0.0 MB.
+Was: decisions file allows, builds the page and says what waits.
+README.md
+
+## packages/pilot/src
+1 files, 0.0 MB.
+Was: decisions file allows, builds the page and says what waits.
+cli.ts
+
+## packages/proof-cafe
+2 files, 0.0 MB.
+Was: proof-cafe
+.gitignore, README.md
+
+## packages/proof-cafe/checks/arabic/home
+1 files, 0.0 MB.
+Was: Arabic check: proof-cafe home
+findings.md
+
+## packages/proof-cafe/checks/arabic/menu
+1 files, 0.0 MB.
+Was: Arabic check: proof-cafe menu
+findings.md
+
 ## packages/proof-cafe/checks/arabic/visit
 1 files, 0.0 MB.
 Was: Arabic check: proof-cafe visit
@@ -203,79 +278,3 @@ run.mjs
 1 files, 0.0 MB.
 Was: Builds the proof site into dist/: both pages, the bundle, 48 frames
 build.ts
-
-## packages/proof-scroll/src
-5 files, 0.0 MB.
-Was: The words, once, for both languages. The house and every name are
-copy.ts, css.ts, frames.ts, main.ts, page.ts
-
-## packages/proof-scroll/tests
-2 files, 0.0 MB.
-Was: no description; .ts
-proof.test.ts, site.browser.test.ts
-
-## packages/public-provider
-1 files, 0.0 MB.
-Was: What a provider answers is data: bounded, stripped of control
-README.md
-
-## packages/queue
-2 files, 0.0 MB.
-Was: Load proof: numbers of the last run
-PROOF.md, README.md
-
-## packages/queue/tests
-3 files, 0.0 MB.
-Was: W-CAPACITY: the harness drives this package's own queue; the model
-capacity-harness.test.ts, load.test.ts, setup.ts
-
-## packages/reader-panel
-1 files, 0.0 MB.
-Was: Reader panel
-README.md
-
-## packages/rival-find
-1 files, 0.0 MB.
-Was: The handle in an Instagram address, or undefined. */
-README.md
-
-## packages/road
-1 files, 0.0 MB.
-Was: The road of one client
-README.md
-
-## packages/runner
-1 files, 0.0 MB.
-Was: Marketing runner (R2)
-README.md
-
-## packages/scene-events
-1 files, 0.0 MB.
-Was: scene-events
-README.md
-
-## packages/scene-events/live
-9 files, 0.0 MB.
-Was: Bundles the page and opens headless Chromium; shared by the live run
-bundle.ts, desktop.ts, desktop2.ts, kit.ts, look.ts, other.ts, page.ts,
-run.ts, specs.ts
-
-## packages/scene-events/tests
-3 files, 0.0 MB.
-Was: Content taller than a phone screen still appears, and a resize that
-audit-finish-scene.test.ts, browser.test.ts, pause.test.ts
-
-## packages/scene-kit/src/terrain
-1 files, 0.0 MB.
-Was: Proof run: node --import tsx proof.ts <outDir> [--live-osm]
-proof.ts
-
-## packages/scene-sequence
-1 files, 0.0 MB.
-Was: Scene sequence
-README.md
-
-## packages/scene-sequence/live
-3 files, 0.0 MB.
-Was: ffprobe and a hash, for the live runs.
-probe.ts, run-4k120.ts, run.ts

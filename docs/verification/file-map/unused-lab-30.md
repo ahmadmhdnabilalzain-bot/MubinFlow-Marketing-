@@ -46,6 +46,21 @@ section-hero-stats.jpg, section-logos.jpg, section-pricing.jpg,
 section-quote-single.jpg, section-quotes-wall.jpg, section-stats.jpg,
 section-steps.jpg, store-front.jpg, store-gift.jpg
 
+## lab/w-gap-templates/jobs/internal/INT-template-art/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
+## lab/w-gap-templates/jobs/internal/INT-template-art
+1 files, 0.0 MB.
+Was: no description; .jsonl
+usage.jsonl
+
+## lab/w-gap-templates/jobs/internal/INT-templates-beat
+1 files, 0.0 MB.
+Was: no description; .jsonl
+usage.jsonl
+
 ## lab/w-gap-templates
 2 files, 0.1 MB.
 Was: Live run, 2026-12-18
@@ -261,8 +276,3 @@ probe-all.txt, probe-left.txt, probe-order.txt, probe-urls.txt,
 probe-urls2.txt, probe.mjs, refused-list.txt, retry-list.txt,
 shrink-video.sh, summary.mjs, top10.md, urls.txt, urls2.txt,
 verify-claims.mjs
-
-## lab/w-hx-c/claims
-3 files, 0.0 MB.
-Was: no description; .txt
-home.txt, interface-and-docs.txt, machine.txt

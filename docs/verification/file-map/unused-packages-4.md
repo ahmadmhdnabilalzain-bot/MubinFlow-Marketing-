@@ -1,5 +1,97 @@
 # Unused: packages (4)
 
+## packages/proof-scroll/src
+5 files, 0.0 MB.
+Was: The words, once, for both languages. The house and every name are
+copy.ts, css.ts, frames.ts, main.ts, page.ts
+
+## packages/proof-scroll/tests
+2 files, 0.0 MB.
+Was: no description; .ts
+proof.test.ts, site.browser.test.ts
+
+## packages/public-provider
+1 files, 0.0 MB.
+Was: What a provider answers is data: bounded, stripped of control
+README.md
+
+## packages/queue
+2 files, 0.0 MB.
+Was: Load proof: numbers of the last run
+PROOF.md, README.md
+
+## packages/queue/tests
+3 files, 0.0 MB.
+Was: W-CAPACITY: the harness drives this package's own queue; the model
+capacity-harness.test.ts, load.test.ts, setup.ts
+
+## packages/reader-panel
+1 files, 0.0 MB.
+Was: Reader panel
+README.md
+
+## packages/rival-find
+1 files, 0.0 MB.
+Was: The handle in an Instagram address, or undefined. */
+README.md
+
+## packages/road
+2 files, 0.0 MB.
+Was: The road of one client
+ACCOUNT.md, README.md
+
+## packages/road/src
+8 files, 0.0 MB.
+Was: The stand-in for the floor's judge (LEDGER 4ss): a design piece is
+floor-stand.ts, steps-days.ts, steps-finish.ts, steps-piece-gap.ts,
+steps-pieces.ts, steps-silence.ts, steps-start.ts, steps-study.ts
+
+## packages/road/tests
+2 files, 0.0 MB.
+Was: With Meta on from the start, the dossier is asked for what no source
+leaders.test.ts, road.test.ts
+
+## packages/runner
+1 files, 0.0 MB.
+Was: Marketing runner (R2)
+README.md
+
+## packages/scene-events
+1 files, 0.0 MB.
+Was: scene-events
+README.md
+
+## packages/scene-events/live
+9 files, 0.0 MB.
+Was: Bundles the page and opens headless Chromium; shared by the live run
+bundle.ts, desktop.ts, desktop2.ts, kit.ts, look.ts, other.ts, page.ts,
+run.ts, specs.ts
+
+## packages/scene-events/tests
+3 files, 0.0 MB.
+Was: Content taller than a phone screen still appears, and a resize that
+audit-finish-scene.test.ts, browser.test.ts, pause.test.ts
+
+## packages/scene-kit/src/checks
+1 files, 0.0 MB.
+Was: Writes a model summary of the open Blender scene as JSON.
+scene_stats.py
+
+## packages/scene-kit/src/terrain
+1 files, 0.0 MB.
+Was: Proof run: node --import tsx proof.ts <outDir> [--live-osm]
+proof.ts
+
+## packages/scene-sequence
+1 files, 0.0 MB.
+Was: Scene sequence
+README.md
+
+## packages/scene-sequence/live
+3 files, 0.0 MB.
+Was: ffprobe and a hash, for the live runs.
+probe.ts, run-4k120.ts, run.ts
+
 ## packages/schema-ld
 1 files, 0.0 MB.
 Was: schema-ld
@@ -131,9 +223,10 @@ Was: The site worker bundled for the local Cloudflare runtime (workerd, via
 README.md
 
 ## packages/site-deploy/tests
-7 files, 0.0 MB.
+10 files, 0.0 MB.
 Was: We never put a client's website on their host (4qt, 4rx, 4rz): only
-client-site.test.ts, launch-approval.test.ts, launch.test.ts,
+client-site.test.ts, cloudflare-site.test.ts, form-server.test.ts,
+launch-approval.test.ts, launch-worker.test.ts, launch.test.ts,
 review-pages-stop.test.ts, review-site-launch.test.ts, settle-pages.test.ts,
 way-back-meanwhile-pages.test.ts
 
@@ -163,119 +256,26 @@ Was: site-judge
 README.md
 
 ## packages/site-judge/src
+4 files, 0.0 MB.
+Was: site-judge a11y <build-dir|local-url> --task task.json [--json]
+a11y-cli.ts, cli.ts, paths.ts, slop-cli.ts
+
+## packages/site-judge/tests/fixture/ar
 1 files, 0.0 MB.
-Was: site-judge <build-dir|local-url> [--out dir] [--no-video]
-cli.ts
+Was: no description; .html
+index.html
 
-## packages/site-runtime/src/fx/gallery-fx
+## packages/site-judge/tests/fixture/ar/more
 1 files, 0.0 MB.
-Was: Expand: a picture opens larger in a dialog, moving from where it
-gallery-fx.browser.test.ts
+Was: no description; .html
+index.html
 
-## packages/site-runtime/src/fx/micro-tactile
+## packages/site-judge/tests/fixture
 1 files, 0.0 MB.
-Was: A short burst of paper. It is decoration only: aria-hidden, never
-micro-tactile.browser.test.ts
+Was: no description; .html
+index.html
 
-## packages/site-runtime/src/fx/review-capc-ui
-2 files, 0.0 MB.
-Was: Bundle entry for the review browser tests: the six units' mounts.
-cam-cursor.browser.test.ts, ui.browser.test.ts
-
-## packages/site-runtime/src/fx/site-utils
-2 files, 0.0 MB.
-Was: Review of capc-site-utils: bugs found on a read of the code, each
-review.browser.test.ts, site-utils.browser.test.ts
-
-## packages/site-runtime/src/fx/text-cycle
-2 files, 0.0 MB.
-Was: One timed run. Reduced motion skips the animation: the final text
-scramble.test.ts, typewriter.test.ts
-
-## packages/site-runtime/src/fx/text-gl
+## packages/site-judge/tests/fixture/more
 1 files, 0.0 MB.
-Was: Text as ASCII: the raster is cut into a grid of cells, each cell
-text-gl.browser.test.ts
-
-## packages/site-runtime/src/fx/text-glyph
-1 files, 0.0 MB.
-Was: Real Chromium: the layers, the path length and the Arabic rule are
-glyph.test.ts
-
-## packages/site-runtime/src/fx/text-marks
-1 files, 0.0 MB.
-Was: Contrast of a mark against the text it sits on. A highlight lies
-marks.test.ts
-
-## packages/site-runtime/src/fx/text-swap
-1 files, 0.0 MB.
-Was: The page the browser tests and the lab drive: the module on window.
-text-swap.browser.test.ts
-
-## packages/site-runtime/tests
-43 files, 0.3 MB.
-Was: A page with chosen source modules bundled into it, for the audit
-audit-banner.browser.test.ts, audit-blocks.browser.test.ts, audit-lab.ts,
-audit-loops.browser.test.ts, audit-reveal.browser.test.ts,
-bg-retro.browser.test.ts, browser.test.ts, consent-focus.browser.test.ts,
-consent.browser.test.ts, gpu-entry.ts, gpu.test.ts,
-hero-pause.browser.test.ts, interact-browser.test.ts,
-review-hscroll.browser.test.ts, round2-page.browser.test.ts,
-round2.browser.test.ts, scroll.browser.test.ts,
-sequence-ghost.browser.test.ts, shaders-browser.test.ts, units.test.ts,
-walk-in-core.test.ts, walk-in.browser.test.ts, web-b-alpha.browser.test.ts,
-web-b-ar.browser.test.ts, web-b-atmos.browser.test.ts,
-web-b-audio.browser.test.ts, web-b-clip.browser.test.ts, web-b-clip.test.ts,
-web-b-explode-hover.browser.test.ts, web-b-explode-hover.test.ts,
-web-b-explode.browser.test.ts, web-b-explode.test.ts,
-web-b-fluid.browser.test.ts, web-b-hls.browser.test.ts,
-web-b-keys.browser.test.ts, web-b-ktx2.browser.test.ts,
-web-b-loader.browser.test.ts, web-b-portal.browser.test.ts,
-web-b-post.browser.test.ts, web-b-screen.browser.test.ts,
-web-b-shatter.browser.test.ts, web-b-shatter.test.ts,
-web-b-strands.browser.test.ts
-
-## packages/site-shaders
-1 files, 0.0 MB.
-Was: site-shaders
-README.md
-
-## packages/site-shop
-1 files, 0.0 MB.
-Was: The live run (LEDGER 4kg): one order from the client's sheet to a
-README.md
-
-## packages/site-shop/scripts
-1 files, 0.0 MB.
-Was: The live run (LEDGER 4kg): one order from the client's sheet to a
-live-run.ts
-
-## packages/site-workspace
-1 files, 0.0 MB.
-Was: site-workspace
-README.md
-
-## packages/social-chain
-1 files, 0.0 MB.
-Was: Step 6: the bar per kind of piece and dimension, from the dossiers.
-README.md
-
-## packages/social-templates
-1 files, 0.0 MB.
-Was: Fonts
-README.md
-
-## packages/spec-cost
-1 files, 0.0 MB.
-Was: spec-cost
-README.md
-
-## packages/stranger-test
-1 files, 0.0 MB.
-Was: stranger-test
-README.md
-
-## packages/stranger-test/src
-1 files, 0.0 MB.
-Was: pnpm --filter ./packages/stranger-test check <mark.svg>
-cli.ts
+Was: no description; .html
+index.html
