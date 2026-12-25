@@ -211,3 +211,5 @@ asked thrice and holds after one try.
   duplicate site-used skip row and stale option row dropped.
 - reader b67c3b2744: its one composer (the contract function) replaces
   the gate composer; the dropped-stage guard now checks the real files.
+- film-bar: core files the held row (needs a job) ruled or not; Ks case
+  now passes the job and takes either wording of the hold.

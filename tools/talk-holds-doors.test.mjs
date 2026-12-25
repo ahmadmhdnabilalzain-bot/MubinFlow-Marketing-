@@ -136,6 +136,6 @@ test('a film that passes the bar is held while its talk is open',
     barSay: say };
     fs.writeFileSync(path.join(dir, 'x-bar.json'), JSON.stringify({ talks: [
       gone('film-bar', 'creative-director', 'film-editor')] }));
-    await assert.rejects(comparedWithBar({ out, id: 'x', dir, d }),
-      /film held against the bar: talk .* not confirmed/);
+    await assert.rejects(comparedWithBar({ out, id: 'x', dir, d, job: 'J-9' }),
+      /film held against the bar: (talk .*|the ruling is )not confirmed/i);
   });
