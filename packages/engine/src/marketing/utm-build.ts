@@ -69,7 +69,7 @@ function route(i: z.infer<typeof Input>, channel: string):
   const source = i.source ?? r.source;
   if (!source) {
     return amRefuse("invalid-request", `a ${channel} link needs its `
-      + "sender as source (the platform's name, like klaviyo)");
+      + "sender as source (the platform's name, like newsletter)");
   }
   return { source, medium };
 }

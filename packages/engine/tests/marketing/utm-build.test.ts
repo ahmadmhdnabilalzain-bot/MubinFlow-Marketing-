@@ -58,8 +58,8 @@ describe("utm builder", () => {
     const camp = { campaign: "rim_uae_ret_email_welcome_always" };
     expect(marketingBuildUtm({ ...base, ...camp })).toMatchObject({
       ok: false });
-    expect(built({ ...camp, source: "klaviyo" }).params).toMatchObject({
-      utm_source: "klaviyo", utm_medium: "email" });
+    expect(built({ ...camp, source: "newsletter" }).params).toMatchObject({
+      utm_source: "newsletter", utm_medium: "email" });
   });
   it("keeps the link's own query and fragment", () => {
     const r = built({ url: "https://a.example/p?size=m#top" });

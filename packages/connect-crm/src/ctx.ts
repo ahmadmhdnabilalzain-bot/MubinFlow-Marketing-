@@ -1,5 +1,5 @@
 // What the host gives the CRM connector, and what it holds while it
-// runs. One connector serves three providers; each has its own key.
+// runs. One connector serves two providers; each has its own key.
 import type {
   MarketingAdapterCapability, MarketingClock, MarketingSecrets,
 } from "@payroll/marketing/marketing";
@@ -8,7 +8,7 @@ import type { HeldStore } from "./held";
 import type { CrmLedger } from "./ledger";
 import type { Seen } from "./screen";
 
-export type Provider = "hubspot" | "zoho" | "klaviyo";
+export type Provider = "hubspot" | "zoho";
 export const DEFAULT_PURPOSE = "platform-token";
 
 /** The names of the properties a lead's source and consent basis go
