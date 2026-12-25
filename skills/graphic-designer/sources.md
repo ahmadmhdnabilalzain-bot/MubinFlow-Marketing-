@@ -446,15 +446,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: Apple publishes product bezels with its design resources;
   its page tells marketers to review its Marketing Resources and
   Identity Guidelines before using them
-## S66
-- title: Add preview assets to showcase your app
-- publisher: Google Play Console Help
-- url: https://support.google.com/googleplay/android-developer/answer/9866151
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Play listing feature graphic, screenshots, videos; Google
-  licence to use listing assets for promotion
 ## S67
 - title: TIFF, Revision 6.0: format description
 - publisher: Library of Congress, Digital Formats

@@ -62,35 +62,6 @@ closure Mon 17 to Wed 19 May for all parties.
   is reachable on 11 to 13 May.
 Add the slack day: ask for the cut ready on Fri 7 May.
 
-## Asking the seller for swap rights on a fixed slot
-
-A fixed slot (a named programme break, a homepage takeover, an
-insertion date) is priced for the position, so its terms are cheapest
-to agree before the order, not after you slip. Ask in writing, at
-the quote, for each of these, and keep the reply with the order
-[judgment]:
-
-1. **Material deadline and spec**, and the last day for a late file.
-2. **Hold:** is the slot held if material is late, and for how long?
-3. **Creative swap:** the right to replace the film with another
-   version up to a stated day, and its cost.
-4. **Date move:** the right to move to a named alternative slot or
-   take a credit, the notice needed and any penalty
-   (the seller's cancellation and change terms).
-5. **Make-good:** what the seller gives if the spot runs wrong, late
-   or not at all: equal or better, in the same period.
-6. **Pre-emption:** whether the seller may bump you for a higher
-   bidder, and what you receive.
-
-Decision rule: a seller who refuses every swap and date-move right on
-a slot your own schedule cannot hold gets a lower priority in the
-plan; price the risk (a missed slot costs the whole fee) before you
-accept the position. A slot with no written swap term is treated as
-non-swappable [judgment].
-
-Asking for terms never commits the client; the order and its payment
-stay with the client's release.
-
 ## Scheduling inside stated hours
 
 When a client or vendor states the hours it works ("Sunday to Thursday,
