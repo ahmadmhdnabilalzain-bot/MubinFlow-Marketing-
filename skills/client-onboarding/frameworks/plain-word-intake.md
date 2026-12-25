@@ -45,7 +45,8 @@ the business is a normal answer, not a stall.
 1. Make the recommended choice yourself from questions 1 to 6.
 2. Say it in one plain line the client can correct: "I chose X
    because Y; tell me if you would rather Z."
-3. Record the field `assumed`, with who confirms and the date.
+3. Record it as our recommendation, not the client's answer; it is
+   theirs only once they confirm it.
 4. Never re-ask the same question in jargon. Never send a list of
    options the client must understand to answer.
 Done when no field is blocked by a marketing word.

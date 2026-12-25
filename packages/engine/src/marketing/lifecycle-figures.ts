@@ -10,7 +10,7 @@ import type { MarketingBlocked, MarketingStep } from "./lifecycle-moves";
 export type FigureDoc = {
   artifact: MarketingArtifactId; version: number;
   period?: string | undefined; key?: string | undefined;
-  /** Paths of the assumed or not-known figures still open in the body
+  /** Paths of the not-known figures still open in the body
    * (`marketingUnconfirmedFigures` of the contract lists them). */
   figures?: readonly string[] | undefined;
   /** The documents it says it is built from. */
@@ -61,7 +61,7 @@ export function marketingHoldFigures(steps: readonly MarketingStep[],
         + ", which does not exist yet: it waits until it does."));
     } else if (open.length > 0 && FINAL.includes(s.kind)) {
       blocked.push(held(s, [...open], "Provisional: "
-        + `${open.length} money figure(s) are assumed or not known `
+        + `${open.length} money figure(s) are not known `
         + `(${open.slice(0, 3).join(", ")}). It is not released as final `
         + "until the client confirms or replaces each."));
     } else out.push(s);

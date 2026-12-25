@@ -38,9 +38,9 @@ MIT method [S38].
   and partners the client or a regulator has ruled out.
 
 Each fact carries a date and a source: client message, signed brief,
-or measured data. Grade it as the strategist does:
-measured, benchmarked, inferred or assumed. Assumed facts are shown
-as such.
+or measured data. A fact here is what the client stated or confirmed, or
+what was measured; nothing about the client is assumed. What we infer is
+written as ours, with its reason, until they confirm it.
 
 ## Keeping it true
 

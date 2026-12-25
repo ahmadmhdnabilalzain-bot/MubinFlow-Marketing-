@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"h4c6b0cb018",
+   "hash":"hb58c147f34",
    "tags":[
-   "frameworks","read","playbooks","client","access","brief","client's",
+   "frameworks","read","playbooks","access","client","brief","client's",
    "examples"
   ],"sections":[
    [13,1,"Client Intake and Onboarding"],
@@ -161,9 +161,9 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"hc693aec524",
+   "hash":"hc40e94e91f",
    "tags":[
-   "arabic","licence","name","contact","record","client","date","file"
+   "arabic","licence","name","contact","record","client","file","packs"
   ],"sections":[
    [1,1,"The UAE angle for client onboarding"],
    [8,2,"Legal entity and licence"],
@@ -182,7 +182,7 @@
  {"dir":"checklists","files":[
   {"file":
    "onboarding-metrics.md",
-   "hash":"hea36266cda",
+   "hash":"hbffc42dc2c",
    "tags":[
    "client","days","times","first","manager","working","account","items"
   ],"sections":[
@@ -199,7 +199,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"h9ea1fd920d",
+   "hash":"h16f43ebde6",
    "tags":[
    "date","recorded","every","owner","number","baseline","flag","line"
   ],"sections":[
@@ -296,16 +296,16 @@
   ]},
   {"file":
    "noor-bakery-plain-intake.md",
-   "hash":"hcc9333924e",
+   "hash":"h4ea9eba259",
    "tags":[
-   "photos","cake","pictures","asked","customers","instagram","line",
-   "orders"
+   "photos","cake","pictures","asked","customers","instagram","known",
+   "line"
   ],"sections":[
    [1,1,"Example: a plain-word intake (Noor, Jabal, Mina, Zahra)"],
    [5,2,"Noor Bakery: \"you decide\""],
-   [20,2,"Jabal Accounting: wrong request, then a clear one"],
-   [27,2,"Mina Grill: no footage"],
-   [37,2,"Zahra Jewels: a product set"]
+   [21,2,"Jabal Accounting: wrong request, then a clear one"],
+   [28,2,"Mina Grill: no footage"],
+   [38,2,"Zahra Jewels: a product set"]
   ]},
   {"file":
    "property-permit-ask-worked.md",
@@ -356,7 +356,7 @@
   ]},
   {"file":
    "sahaab-client-brief.md",
-   "hash":"h4be76f5f31",
+   "hash":"haabfc98537",
    "tags":[
    "faisal","booking","clinic","known","number","business",
    "consultations","month"
@@ -380,17 +380,17 @@
   ]},
   {"file":
    "takeover-worked.md",
-   "hash":"h6c8c045ca6",
+   "hash":"haf02708ba0",
    "tags":[
    "orders","return","revenue","claim","hind","month","shop","stated"
   ],"sections":[
    [1,1,"Example: takeover baseline for Rumman Pet Supplies (fic…"],
    [18,2,"Numbers (value, definition, window, source, date, class…"],
    [31,2,"The reconciliation"],
-   [53,2,"Exports this week"],
-   [61,2,"\"Not known:\" register"],
-   [69,2,"Reply to Hind (about 100 words)"],
-   [81,2,"To the analyst"]
+   [54,2,"Exports this week"],
+   [62,2,"\"Not known:\" register"],
+   [70,2,"Reply to Hind (about 100 words)"],
+   [82,2,"To the analyst"]
   ]},
   {"file":
    "tharwa-triage.md",
@@ -443,23 +443,6 @@
    [136,2,"Elsewhere"]
   ]},
   {"file":
-   "assumed-path.md",
-   "hash":"h95b031c899",
-   "tags":[
-   "client","assumed","fields","target","baseline","budget","date",
-   "value"
-  ],"sections":[
-   [1,1,"The assumed path: a truthful brief that does not stop t…"],
-   [11,2,"What may be assumed"],
-   [21,2,"The basis: a source with a date"],
-   [41,2,"What follows from an assumption"],
-   [56,2,"Every open field has a route"],
-   [64,2,"Stock"],
-   [71,2,"Failure modes"],
-   [80,2,"Choosing"],
-   [91,2,"Traps"]
-  ]},
-  {"file":
    "brand-asset-inventory.md",
    "hash":"h89989fdbad",
    "tags":[
@@ -492,7 +475,7 @@
   ]},
   {"file":
    "competitors-and-customers.md",
-   "hash":"ha34244b02a",
+   "hash":"h21f0203f51",
    "tags":[
    "customer","record","client","three","competitors","name","date",
    "search"
@@ -562,7 +545,7 @@
   ]},
   {"file":
    "goal-and-ceiling.md",
-   "hash":"hc5829b44d5",
+   "hash":"hf1d2ef3a86",
    "tags":[
    "goal","lead","ceiling","record","booked","client","definition",
    "number"
@@ -578,7 +561,7 @@
   ]},
   {"file":
    "handoff-quality.md",
-   "hash":"h4df660f4c6",
+   "hash":"ha0760130e0",
    "tags":[
    "brief","date","number","owners","open","readers","baseline",
    "approver"
@@ -620,23 +603,35 @@
    [98,2,"6. When you may stop"]
   ]},
   {"file":
-   "plain-word-intake.md",
-   "hash":"he3700c0f6d",
+   "open-fields-and-stock.md",
+   "hash":"hc573b7f9d2",
    "tags":[
-   "clients","know","never","price","line","questions","don't","answer"
+   "fields","stock","answer","known","product","record","baseline",
+   "brief"
+  ],"sections":[
+   [1,1,"Open fields and stock"],
+   [8,2,"Nothing about the client is assumed"],
+   [17,2,"Every open field has a route"],
+   [25,2,"Stock"]
+  ]},
+  {"file":
+   "plain-word-intake.md",
+   "hash":"h5d167d31c5",
+   "tags":[
+   "clients","know","never","price","line","questions","answer","don't"
   ],"sections":[
    [1,1,"Plain-word intake: clients who are not marketers"],
    [12,2,"Map"],
    [16,2,"The rule"],
    [24,2,"The questions (plain words)"],
    [42,2,"\"I don't know\" and wrong answers"],
-   [53,2,"A clear request wins"],
-   [60,2,"The package offer (LEDGER 4hi, 4hj)"],
-   [81,2,"The plan is what is costed"],
-   [86,2,"Worked"],
-   [93,2,"Failure modes"],
-   [99,2,"Choosing"],
-   [108,2,"Traps"]
+   [54,2,"A clear request wins"],
+   [61,2,"The package offer (LEDGER 4hi, 4hj)"],
+   [82,2,"The plan is what is costed"],
+   [87,2,"Worked"],
+   [94,2,"Failure modes"],
+   [100,2,"Choosing"],
+   [109,2,"Traps"]
   ]},
   {"file":
    "platform-access-models.md",
@@ -665,7 +660,7 @@
   ]},
   {"file":
    "qualification-and-budget-ratios.md",
-   "hash":"h56d0387eac",
+   "hash":"h0649676a3f",
    "tags":[
    "client","revenue","budget","goal","spend","return","lead","media"
   ],"sections":[
@@ -698,21 +693,21 @@
   ]},
   {"file":
    "question-design.md",
-   "hash":"hf3eb530b6c",
+   "hash":"h644a5a4a41",
    "tags":[
-   "number","question","customer","first","last","answer","enquiries",
-   "know"
+   "number","question","customer","first","last","answer","client",
+   "enquiries"
   ],"sections":[
    [1,1,"Question design"],
    [7,2,"Principles"],
    [23,2,"Getting numbers the client does not volunteer"],
    [40,2,"When the client does not know"],
-   [47,2,"Pressing on vagueness"],
-   [54,2,"Never ask for"],
-   [64,2,"Recording"],
-   [71,2,"Failure modes"],
-   [80,2,"Choosing"],
-   [87,2,"Traps"]
+   [48,2,"Pressing on vagueness"],
+   [55,2,"Never ask for"],
+   [65,2,"Recording"],
+   [72,2,"Failure modes"],
+   [81,2,"Choosing"],
+   [88,2,"Traps"]
   ]},
   {"file":
    "risk-flags.md",
@@ -845,10 +840,10 @@
   ]},
   {"file":
    "stakeholder-map.md",
-   "hash":"hb177a1b228",
+   "hash":"h30e9ba90d1",
    "tags":[
-   "approver","contact","claims","copy","day-to-day","licence","manager",
-   "name"
+   "approver","contact","claims","role","copy","day-to-day","licence",
+   "manager"
   ],"sections":[
    [1,1,"Framework: stakeholder and approver map"],
    [13,2,"What a senior does, and refuses"],
@@ -1251,7 +1246,7 @@
   ]},
   {"file":
    "discovery-interview.md",
-   "hash":"ha30b274ed5",
+   "hash":"hb14042ed26",
    "tags":[
    "client","questions","intake","done","answer","brief","client's",
    "accounts"
@@ -1259,10 +1254,10 @@
    [1,1,"Playbook: read the intake and list what it must answer"],
    [14,2,"Steps"],
    [58,2,"When an answer is missing"],
-   [83,2,"Decision points"],
-   [98,2,"Quality gate"],
-   [107,2,"Failure modes"],
-   [116,2,"Choosing"]
+   [79,2,"Decision points"],
+   [94,2,"Quality gate"],
+   [103,2,"Failure modes"],
+   [112,2,"Choosing"]
   ]},
   {"file":
    "inherited-account-and-billing.md",
@@ -1377,22 +1372,22 @@
   ]},
   {"file":
    "takeover-baseline.md",
-   "hash":"h0546bcfdd4",
+   "hash":"hb52534e556",
    "tags":[
-   "order","revenue","claim","baseline","ceiling","number","return",
+   "revenue","order","claim","baseline","ceiling","number","return",
    "step"
   ],"sections":[
    [1,1,"Playbook: the takeover baseline and the return claim"],
    [12,2,"Step 1: define each number before pulling it"],
    [21,2,"Step 2: reconcile the claim, one ceiling at a time"],
-   [49,2,"Step 3: trace the double count, then test it"],
-   [65,2,"Step 4: export this week, change nothing"],
-   [76,2,"Step 5: judge the target against what the data can bear"],
-   [88,2,"Keep unmatched sources beside the baseline"],
-   [101,2,"Step 6: seasonal and windows"],
-   [107,2,"Step 7: the hand-off to the analyst"],
-   [114,2,"The reply to the client (about 100 words)"],
-   [119,2,"Failure modes"]
+   [50,2,"Step 3: trace the double count, then test it"],
+   [66,2,"Step 4: export this week, change nothing"],
+   [77,2,"Step 5: judge the target against what the data can bear"],
+   [89,2,"Keep unmatched sources beside the baseline"],
+   [102,2,"Step 6: seasonal and windows"],
+   [108,2,"Step 7: the hand-off to the analyst"],
+   [115,2,"The reply to the client (about 100 words)"],
+   [120,2,"Failure modes"]
   ]},
   {"file":
    "triage-qualify-enquiry.md",
@@ -1427,16 +1422,16 @@
   ]},
   {"file":
    "write-client-brief.md",
-   "hash":"h129245e0d7",
+   "hash":"hca1161d7ea",
    "tags":[
-   "client","intake","write","brief","done","every","read","date"
+   "client","intake","write","brief","done","every","read","client's"
   ],"sections":[
    [1,1,"Playbook: write the client brief"],
-   [19,2,"Steps"],
-   [114,2,"Decision points"],
-   [125,2,"Quality gate"],
-   [131,2,"Failure modes"],
-   [140,2,"Choosing"]
+   [17,2,"Steps"],
+   [112,2,"Decision points"],
+   [123,2,"Quality gate"],
+   [129,2,"Failure modes"],
+   [138,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -1450,10 +1445,10 @@
   ]},
   {"file":
    "client-brief.md",
-   "hash":"hc292a8a5b7",
+   "hash":"hff463f51fa",
    "tags":[
-   "client","name","source","customers","yyyy-mm-dd","date","known",
-   "client's"
+   "client","name","known","customers","source","yyyy-mm-dd","client's",
+   "date"
   ],"sections":[
   ]},
   {"file":

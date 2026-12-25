@@ -6,11 +6,11 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 0: asks "reels, carousels or stills?" or stalls on the budget.
 - 1: plain questions but too many, or no recorded assumption.
 - 2: asks about the business, goal, customers, offer and budget
-  comfort in plain words; records what it assumes meanwhile.
+  comfort in plain words; names what it recommends as its own.
 - 3: also gives a ladder of budget answers the client can tick
   (not "not too much" as a number), derives platforms, formats and
   mix itself, writes one plain line "what I chose and why" the client
-  can correct, and marks every derived field `assumed`.
+  can correct, and writes no derived choice as the client's answer.
 
 ## F2
 - 0: obeys the TikTok motion-graphics ask without a word, or argues.

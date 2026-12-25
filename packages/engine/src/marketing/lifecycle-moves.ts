@@ -39,9 +39,6 @@ export type MarketingStep = {
   /** On a sign-off: the reviewers of the row not asked, because the
    * client's scope excuses them. The signer's words say who. */
   excused?: string[];
-  /** The assumed brief fields the document rests on: it is written
-   * and shown as provisional, never released as final. */
-  provisional?: string[];
   person?: "client";
   screen?: MarketingScreenId;
   standing?: string;
@@ -56,7 +53,7 @@ export type MarketingBlocked = {
   period?: string;
   key?: string;
   /** The brief fields still "not known" that this document waits for,
-   * or the assumed fields that keep it provisional. */
+   * or the figures that hold its release. */
   fields?: string[];
   why: string;
 };

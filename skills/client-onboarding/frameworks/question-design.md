@@ -42,7 +42,8 @@ first, then ask only what looking cannot tell you.
 Do not let "I don't know" end the line. Run this ladder: ask someone
 who would know; look at the system (CRM, store admin, booking log);
 estimate together as a range with the client's own best and worst
-case; record `assumed` with a plan to replace it by day 14.
+case and ask the client to confirm it. Until they do, the field is
+"Not known:".
 
 ## Pressing on vagueness
 
@@ -63,7 +64,7 @@ answer can be written as a number, a date or a named person.
 
 ## Recording
 
-Write each answer with its label (`stated`, `observed`, `assumed`),
+Write each answer with its label (`stated`, `observed`),
 the date, and the person who gave it. Quote exact numbers; do not
 round in the notes. Convert currencies only in the brief, and show
 the rate used.

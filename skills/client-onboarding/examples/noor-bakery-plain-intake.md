@@ -15,7 +15,8 @@ Chosen: Instagram; pictures of cakes and two short reels; client's own
 photos (passed quality; made by the owner). Line sent: "I chose cake
 pictures and two short reels for Instagram, because customers order
 by message from what they see; tell me if you would rather show your
-team." Budget recorded `assumed`: the lowest tick, confirm by date.
+team." Budget: "Not known:", asked again with the ticks; we
+suggest the lowest tick and say it is our suggestion.
 
 ## Jabal Accounting: wrong request, then a clear one
 Asked for motion graphics on TikTok. Customers are small-company

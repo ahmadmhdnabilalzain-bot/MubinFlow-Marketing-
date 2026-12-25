@@ -1,5 +1,5 @@
-// A plan with an assumed or unknown money figure is not released as
-// final until the figure is confirmed; a document built on brand
+// A plan with a money figure that is not known is not released as final
+// until the figure is given; a document built on brand
 // guidelines that do not exist is held (a check, not a trust).
 import { describe, expect, it } from "vitest";
 import { marketingNextSteps } from "../../src/marketing";
@@ -13,8 +13,8 @@ const run = (have: ReturnType<typeof docOf>[]) => {
 };
 const FINAL = ["release", "client-approve"];
 
-describe("an unconfirmed money figure holds the release", () => {
-  it("holds a budget with an assumed amount, naming the figure", () => {
+describe("a money figure not yet given holds the release", () => {
+  it("holds a budget with an open amount, naming the figure", () => {
     const have = [docOf("budget-allocation", { ...signed,
       figures: ["allocation.channelLines.0.amount"] } as never)];
     const r = run(have);
@@ -24,7 +24,7 @@ describe("an unconfirmed money figure holds the release", () => {
     expect(b?.why).toContain("money figure");
     expect(b?.fields).toEqual(["allocation.channelLines.0.amount"]);
   });
-  it("releases once the figures are confirmed", () => {
+  it("releases once the figures are given", () => {
     const have = [docOf("budget-allocation",
       { ...signed, figures: [] } as never)];
     expect(run(have).steps.some((s) => s.artifact === "budget-allocation"

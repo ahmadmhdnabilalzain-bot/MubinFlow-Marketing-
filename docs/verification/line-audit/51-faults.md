@@ -208,3 +208,18 @@ All paths are under `evals/`. Line numbers are those of the file as read.
   line 4. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
+- evals/client-onboarding/d32-questions.md
+  line 7, 9, 12, 17, 19: let an agent assume a client fact;
+  now asked and confirmed (5dp, 5dq).
+- evals/client-onboarding/rubric-4fy.md
+  line 9, 13: let an agent assume a client fact;
+  now asked and confirmed (5dp, 5dq).
+- evals/client-onboarding/rubric.md
+  line 107: let an agent assume a client fact;
+  now asked and confirmed (5dp, 5dq).
+- evals/client-onboarding/rubric-bar.md
+  line 13, 16: let an agent assume a client fact; now asked and confirmed
+  (5dp, 5dq).
+- evals/client-onboarding/rubric-stretch.md
+  line 98, 194: let an agent assume a client fact; now asked and confirmed
+  (5dp, 5dq).

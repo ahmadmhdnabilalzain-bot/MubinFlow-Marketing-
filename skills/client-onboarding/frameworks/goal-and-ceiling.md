@@ -14,7 +14,7 @@ live in the measurement pack, file unit-economics.
 2. Find the value equation in plain terms: customers, average value,
    repeat. Write which term marketing can move.
 3. Walk the path from first contact to sale and record the rate at
-   each step from the client's records; mark missing rates `assumed`.
+   each step from the client's records; a missing rate is "Not known:".
 4. Record the cost ceiling the client sets per result, or derive a
    candidate from contribution (see the measurement pack) and ask the
    client to accept it.

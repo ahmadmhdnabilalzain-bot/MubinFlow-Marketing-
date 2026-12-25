@@ -369,3 +369,6 @@ not edited. Faults to mend at source:
 - docs/standards/product-policy-8.md line 192: said: "Needs: website-concept,
   arabic-brand-sheet"; now: "arabic-brand-sheet (piece-carries-arabic)"; why:
   Ruling 2; mended in org/lifecycle/production.json.
+- docs/standards/skill-matrix-client-onboarding.md
+  line 66, 68, 72, 74, 77, 139: let an agent assume a client fact; now asked
+  and confirmed (5dp, 5dq).

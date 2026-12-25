@@ -30,7 +30,7 @@ function unknownProblems(list = []) {
   const out = [];
   for (const u of list) {
     if (!u.recommended) out.push(`${u.field}: no recommended answer`);
-    if (u.assumed !== true) out.push(`${u.field}: not marked assumed`);
+    if (u.ours !== true) out.push(`${u.field}: not named as ours`);
     if (u.reAsked) out.push(`${u.field}: asked again`);
   }
   return out;
@@ -76,7 +76,7 @@ export function intakeProblems(rec) {
 }
 
 /** The standing example must keep each marker of the rule. */
-export const EXAMPLE_MARKERS = [/assumed/, /Line sent:/, /because/,
+export const EXAMPLE_MARKERS = [/our suggestion/, /Line sent:/, /because/,
   /Source per piece/, /made by smart tools/,
   /reshoot is never in the two revision rounds/, /clear request/,
   /leaves out/];

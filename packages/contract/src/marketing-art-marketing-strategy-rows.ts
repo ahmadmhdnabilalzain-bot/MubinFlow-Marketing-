@@ -4,7 +4,7 @@ import {
   MarketingMeasure,
   MarketingOwner,
   marketingKnown,
-  marketingKnownAskedAssumed as figure,
+  marketingKnownAsked as figure,
   marketingProse,
   marketingSection,
   marketingTable,

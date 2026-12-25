@@ -17,7 +17,7 @@ const GOOD = {
     'Monthly spend: under 5,000, 5,000 to 15,000, over 15,000, not sure?',
     'Do you have good photos of your cakes?'],
   unknowns: [{ field: 'budget', recommended: 'lowest tick',
-    assumed: true, reAsked: false }],
+    ours: true, reAsked: false }],
   line: 'I chose cake pictures and two short reels for Instagram, because '
     + 'customers order from what they see; tell me if you would rather '
     + 'show your team.',
@@ -52,11 +52,11 @@ test('4fy: asking a client to choose formats is caught', () => {
   assert.ok(bad({ questions: many }).some((p) => /questions sent/.test(p)));
 });
 
-test('4fy: "I don\'t know" gets a recommended, assumed answer', () => {
-  const u = (o) => [{ field: 'budget', recommended: 'x', assumed: true,
+test('4fy: "I don\'t know" gets a recommendation named as ours', () => {
+  const u = (o) => [{ field: 'budget', recommended: 'x', ours: true,
     ...o }];
   assert.ok(bad({ unknowns: u({ recommended: '' }) }).length);
-  assert.ok(bad({ unknowns: u({ assumed: false }) }).length);
+  assert.ok(bad({ unknowns: u({ ours: false }) }).length);
   assert.ok(bad({ unknowns: u({ reAsked: true }) }).length);
 });
 
@@ -80,7 +80,7 @@ test('4fy: the standing example keeps every marker', () => {
   const t = read('skills/client-onboarding/examples/'
     + 'noor-bakery-plain-intake.md');
   assert.deepEqual(exampleMissing(t), []);
-  assert.ok(exampleMissing(t.replace(/assumed/g, 'guessed')).length);
+  assert.ok(exampleMissing(t.replace(/our suggestion/g, 'a fact')).length);
   const sk = flat(read('skills/client-onboarding/SKILL.md'));
   assert.match(sk, /Ask about the business, never about formats/);
   assert.match(sk, /"I don't know" gets your recommended choice/);

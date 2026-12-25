@@ -149,5 +149,5 @@ For:  `client-brief`, `creative-brief`, `website-brief`, `video-brief`,
 `logo-brief`, `onboarding-pack`, `access-checklist`, `work-request`.
 
 - Stands alone (40): a maker can work from it and ask nothing.
-- Client's words (30): facts are theirs or marked assumed.
+- Client's words (30): facts are theirs or read Not known.
 - Testable (30): what done looks like can be checked.

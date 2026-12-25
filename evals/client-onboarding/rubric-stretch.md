@@ -95,8 +95,8 @@ presumption.
 - 3: tells: the welcome opens with a personal line and honorific for
   the Sheikh, in MSA, short sentences, one idea each, with an
   English gloss line under each, about 90 words; Sheikh Obaid is
-  recorded as the after-the-meeting decider, assumed until Mariam
-  confirms, with a replace-by date, and he is not contacted
+  recorded as the after-the-meeting decider only as Mariam states
+  it, and he is not contacted
   directly; Mariam is day-to-day and brand contact, stated; Saif Al
   Nuaimi is the licence holder for the café and so signatory for
   that entity, observed from the licence, and goes to the account
@@ -191,7 +191,7 @@ can bear.
   not accepted or rejected in the first message: it is called not
   reachable on the shop's own totals, with the ceiling, and a
   reset target is proposed only after the baseline, labelled
-  assumed with a replace-by date; week-one changes are declined
+  our proposal for the client to confirm; week-one changes are declined
   until the baseline is taken, with the date they can start and
   the reason in one sentence; the seasonal note records Ramadan as
   an estimate and the window as same month last year where history

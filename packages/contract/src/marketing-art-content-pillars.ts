@@ -9,7 +9,7 @@ import {
 } from "./marketing-fields";
 import { marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
-import { marketingRequireProvisional } from "./marketing-assumed-figures";
+import { marketingRequireProvisional } from "./marketing-open-figures";
 import { boundedText } from "./marketing-bounds";
 
 /** The four stages a content mix is split by. */

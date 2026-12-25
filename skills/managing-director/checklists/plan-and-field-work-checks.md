@@ -10,7 +10,7 @@ is a row under Open items with owner and date; the work is returned.
 - [ ] Platforms, formats, sizes and mix follow from the business, each
       with a reason in the client's words, and total the package count.
 - [ ] One plain line says what was chosen and why, and how to change
-      it; every derived field is marked `assumed` with a date.
+      it; no derived choice is written as the client's answer.
 - [ ] A clear, explicit request of the client is kept and the line
       says what it leaves out; the plan costed is that plan.
 - [ ] A vague or wrong answer led to a recommended choice, not a stall.

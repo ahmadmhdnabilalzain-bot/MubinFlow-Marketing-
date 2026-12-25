@@ -1,23 +1,24 @@
-Producer: client-onboarding. A line marked Optional is left out when
-the intake does not answer it; the missing answer is then asked once
-through the account manager, or recorded as an assumption in the
-Open items. Sign-off: account-manager. Readers: every agent; the Hand-off table
-has one row, `to: "all"`, never a row per agent (what each starts with: the
-hand-off test). Each line in the block says what a senior fills in. The source
-of a claim is recorded in the field that has one: Evidence in the competitors
-table and the source line in Customers use `stated` (the client said it),
-`observed` (you saw or ran it) or `assumed` (say how to confirm); elsewhere keep
-the label in your notes. A field with no value, including any number asked of a
-new client (a budget, a baseline, a rate, a target, a date) and any fact the
-client alone knows (the zone, the licence and its authority, a permit, who pays
-the platforms, buyer and user, the people), says "Not known:", what would make
-it known and who is asked. It is never 0 and never a placeholder, and every
-reader treats it as no value, not as zero. The standing of the brief, complete
-or awaiting the client, is worked out by the engine from these lines; never
-write it. Section 13 lists every "Not known" once, worded for the client; with
-none it says "Not applicable:" and why. A competitor that is a category, not a
-firm, has "Not applicable:" and why in its site address. The KPI tree is not
-here: the marketing strategy owns it.
+Producer: client-onboarding. A line marked Optional is left out when the intake
+does not answer it; the missing answer is then asked once through the account
+manager and listed in the Open items. Sign-off: account-manager. Readers: every
+agent; the Hand-off table has one row, `to: "all"`, never a row per agent (what
+each starts with: the hand-off test). Each line in the block says what a senior
+fills in. The source of a claim is recorded in the field that has one: Evidence
+in the competitors table and the source line in Customers use `stated` (the
+client said it), or `observed` (you saw or ran it); elsewhere keep the label in
+your notes. Nothing about the client is assumed: our own recommendation is
+named as ours, with its reason, and is the client's only once they confirm it.
+A field with no value, including any number asked of a new client (a budget, a
+baseline, a rate, a target, a date) and any fact the client alone knows (the
+zone, the licence and its authority, a permit, who pays the platforms, buyer
+and user, the people), says "Not known:", what would make it known and who is
+asked. It is never 0 and never a placeholder, and every reader treats it as no
+value, not as zero. The standing of the brief, complete or awaiting the client,
+is worked out by the engine from these lines; never write it. Section 13 lists
+every "Not known" once, worded for the client; with none it says "Not
+applicable:" and why. A competitor that is a category, not a firm, has "Not
+applicable:" and why in its site address. The KPI tree is not here: the
+marketing strategy owns it.
 
 ```
 # Client brief (`client-brief`)
@@ -75,14 +76,11 @@ like to them at day 90.
 - Close rate at each step from lead to sale (percentages).
 - Capacity ceiling: the most the business can serve a month.
 - A baseline, target, target date or cost ceiling the client has not
-  given may be assumed: its value, the basis and a dated source (see
-  [the assumed path](../frameworks/assumed-path.md)). It is marked
-  assumed; the client confirms or replaces it on the set-up screen.
+  given is "Not known:" and asked; it is never filled in for them.
 
 ## 5. Budget
-- Media budget per month (AED), may be assumed with basis and dated
-  source. Our price: the content package chosen, or "held"; never an
-  assumed figure.
+- Media budget per month (AED), as the client gave it, or "Not known:".
+  Our price: the content package chosen, or "held".
 - VAT basis of the figures: included | excluded.
 - Who pays the platforms: client card | platform invoice to the client |
   "Not known:".
@@ -102,14 +100,14 @@ like to them at day 90.
 - Ideal customer: the main objection.
 - Second segment.
 - Buyer versus user: the same person or not (or "Not known:").
-- Source of these claims: stated | observed | assumed.
+- Source of these claims: stated | observed.
 - Stated by: name and role of who said it, so the strategist knows
   whom to ask.
 
 ## 7. Competitors
 | Name | Site address | Kind | Why listed | Evidence |
 One row per competitor: direct, indirect or aspirational. Evidence is
-one of: stated | observed | assumed.
+one of: stated | observed.
 
 ## 8. Offer and sales process
 - Price points (AED) and margin as a percentage.

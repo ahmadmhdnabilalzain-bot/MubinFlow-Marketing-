@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import {
+  marketingStockFactsOf,
+} from "../../../src/marketing/services/stock-facts";
+
+const doc = (artifact: string, version: number, body: unknown,
+  status = "signed-off", extra: object = {}) => ({
+  envelope: { artifact, version, status, ...extra }, body }) as never;
+
+const brief = doc("client-brief", 1, {
+  offerAndSalesProcess: { heroStock: [{ product: "Infant sleep basket",
+    inStock: false, source: "sheet", date: "2026-12-10" }] },
+});
+
+describe("what the stored documents say of stock", () => {
+  it("holds a promoted product that is out of stock", () => {
+    const plan = doc("paid-media-plan", 1, { creativeAndOffer: {
+      promotedProducts: ["Infant sleep basket"] } }, "draft");
+    expect(marketingStockFactsOf([brief, plan]).stockHolds).toEqual([
+      { product: "Infant sleep basket", why: "out-of-stock" }]);
+  });
+  it("reads the promotion of the build too, and of the latest version", () => {
+    const old = doc("campaign-build", 1, { campaignTable: {
+      promotedProducts: ["Infant sleep basket"] } }, "superseded");
+    const now = doc("campaign-build", 2, { campaignTable: {} }, "draft");
+    expect(marketingStockFactsOf([brief, old, now]).stockHolds)
+      .toEqual([]);
+    expect(marketingStockFactsOf([brief, old]).stockHolds).toHaveLength(1);
+  });
+  it("reads nothing before a brief is signed", () => {
+    const draft = doc("client-brief", 1, {}, "draft");
+    expect(marketingStockFactsOf([draft]))
+      .toEqual({ stockHolds: [] });
+  });
+});

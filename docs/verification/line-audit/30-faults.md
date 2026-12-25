@@ -680,3 +680,12 @@ Line numbers are those of the text as read.
 - skills/managing-director/examples/positioning-and-catalogue-case.md
   line 17: said "paid media management"; says "paid ads management"
   (the fifth service's name, owner order 5dk).
+- skills/managing-director/checklists/plan-and-field-work-checks.md
+  line 13: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/managing-director/checklists/plan-and-field-work-checks.md
+  line 13: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/managing-director/checklists/plan-and-field-work-checks.md
+  line 13: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).

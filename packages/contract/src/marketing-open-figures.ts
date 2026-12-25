@@ -1,7 +1,7 @@
-// The figures of a plan the agency assumed or the client has not
-// given. A document that carries one is provisional: the host lists
-// each figure by its path, the engine holds the release until each is
-// confirmed or replaced, and the envelope says so (`provisional`).
+// The figures of a plan that are not known yet. A document that carries
+// one is provisional: the host lists each figure by its path, the
+// engine holds the release until each is given, and the envelope says
+// so (`provisional`).
 import { z } from "zod";
 
 type Node = unknown;
@@ -9,16 +9,13 @@ type Node = unknown;
 const isObject = (v: Node): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
-/** True for `{ assumed, basis, source, date }` and for
- * `{ notKnown, askedOf }`: a figure that is not yet the client's. */
+/** True for `{ notKnown, askedOf }`: a figure that is not yet given. */
 export function marketingIsUnconfirmed(v: Node): boolean {
-  if (!isObject(v)) return false;
-  return ("assumed" in v && "basis" in v)
-    || ("notKnown" in v && "askedOf" in v);
+  return isObject(v) && "notKnown" in v && "askedOf" in v;
 }
 
-/** The path of each assumed or not-known figure in a body, dotted,
- * in reading order. */
+/** The path of each not-known figure in a body, dotted, in reading
+ * order. */
 export function marketingUnconfirmedFigures(body: Node,
   at: string[] = []): string[] {
   if (marketingIsUnconfirmed(body)) return [at.join(".")];
@@ -41,7 +38,7 @@ export function marketingRequireProvisional(
   const open = marketingUnconfirmedFigures(doc.body);
   if (open.length > 0 && doc.envelope.provisional === undefined) {
     ctx.addIssue({ code: "custom", path: ["envelope", "provisional"],
-      message: `${open.length} figure(s) are assumed or not known `
+      message: `${open.length} figure(s) are not known `
         + `(${open.slice(0, 3).join(", ")}): the document is provisional` });
   }
 }

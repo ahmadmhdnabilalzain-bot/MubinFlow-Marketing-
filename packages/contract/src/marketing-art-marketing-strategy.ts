@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { marketingArtifact } from "./marketing-envelope";
-import { marketingFigureValue } from "./marketing-fields";
-import { marketingRequireProvisional } from "./marketing-assumed-figures";
+import { marketingKnownValue } from "./marketing-fields";
+import { marketingRequireProvisional } from "./marketing-open-figures";
 import {
   MarketingStrategyAgenda,
   MarketingStrategyAudience,
@@ -23,8 +23,8 @@ type Row = Bridge[number];
 /** Whether the lines add to the total; a line not known cannot be
  * added, so it is not held to the sum. */
 function adds(lines: readonly Row[], total: Row): boolean {
-  const parts = lines.map((r) => marketingFigureValue(r.amount));
-  const sum = marketingFigureValue(total.amount);
+  const parts = lines.map((r) => marketingKnownValue(r.amount));
+  const sum = marketingKnownValue(total.amount);
   if (sum === undefined || parts.some((p) => p === undefined)) return true;
   // half a fil apart is the same figure: decimals do not add exactly
   const added = (parts as number[]).reduce((n, x) => n + x, 0);

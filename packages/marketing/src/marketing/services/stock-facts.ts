@@ -1,8 +1,7 @@
-// What the assumed path asks of the stored documents: the brief's
-// assumed fields, the promoted products held by the stock record, and
-// the assumed fields a document was written on.
+// What the stored documents say of stock: the promoted products held by
+// the signed brief's stock record.
 import {
-  marketingBriefAssumed, marketingStockHolds,
+  marketingStockHolds,
 } from "@payroll/engine/marketing";
 import type { StockHold } from "@payroll/engine/marketing";
 import type { MarketingStoredDocument } from "@payroll/contract";
@@ -36,18 +35,11 @@ function promotedOf(docs: readonly Doc[]): string[] {
       "promotedProducts"))])];
 }
 
-/** The assumed fields of the latest signed brief, and the stock holds
- * of what the plan and the build promote. */
-export function marketingAssumedFactsOf(docs: readonly Doc[]):
-  { briefAssumed: string[]; stockHolds: StockHold[] } {
+/** The stock holds of what the plan and the build promote, read
+ * against the latest signed brief. */
+export function marketingStockFactsOf(docs: readonly Doc[]):
+  { stockHolds: StockHold[] } {
   const brief = latest(docs, "client-brief", true);
-  if (brief === undefined) return { briefAssumed: [], stockHolds: [] };
-  return { briefAssumed: marketingBriefAssumed(brief.body)
-    .map((a) => a.field),
-  stockHolds: marketingStockHolds(brief.body, promotedOf(docs)) };
-}
-
-/** The assumed fields a stored document was written on. */
-export function marketingProvisionalOf(d: Doc): string[] {
-  return (d.envelope.provisional ?? []).map((p) => p.field);
+  return { stockHolds: brief === undefined ? []
+    : marketingStockHolds(brief.body, promotedOf(docs)) };
 }

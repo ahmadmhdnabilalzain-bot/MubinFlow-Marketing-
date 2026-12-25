@@ -112,6 +112,7 @@ A removed seat is not named: "removed seat" and the page's number.
 
 ## client-onboarding/d32-questions: 20 to 17
 
+- page left: assumed-path.md: D32-Q1
 - page left: workshop-clinic-tala.md: D32-Q5, D32-Q6, D32-Q7
 - we hold no meetings or calls (4wd); the question under this number now asks
   the written way: D32-Q20

@@ -4,18 +4,14 @@
 import { marketingLifecycleRow } from "./common";
 import { MARKETING_LIFECYCLE } from "@payroll/contract";
 import type { MarketingArtifactId } from "@payroll/contract";
-import type { AssumedField } from "./brief-assumed";
 
 /** One field the brief says "not known" at, and who is asked. */
 export type BriefAsk = { field: string; notKnown: string; askedOf: string };
 
-/** Where a brief stands: nothing asked, or what is still asked.
- * `assumed` lists what the agency assumed and the client is to confirm
- * or replace; it is absent when nothing is assumed. */
+/** Where a brief stands: nothing asked, or what is still asked. */
 export type BriefStanding =
-  | { standing: "complete"; assumed?: AssumedField[] }
-  | { standing: "awaiting-client"; fields: BriefAsk[];
-    assumed?: AssumedField[] };
+  | { standing: "complete" }
+  | { standing: "awaiting-client"; fields: BriefAsk[] };
 
 const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);

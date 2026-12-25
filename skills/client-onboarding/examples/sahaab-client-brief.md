@@ -103,7 +103,7 @@ trusts.
   Faisal sends the price list by 2026-12-11. Gross margin 60 per cent
   on treatments.
 - Enquiries by phone and WhatsApp; two staff answer; opening hours
-  assumed 10:00 to 21:00, Saturday to Thursday.
+  10:00 to 21:00, Saturday to Thursday (observed, Business Profile).
 - Response time to an enquiry: 2 hours (median of the last five
   WhatsApp enquiries); replies took from 25 minutes to 5 hours.
 - No CRM: bookings are written in a sheet.

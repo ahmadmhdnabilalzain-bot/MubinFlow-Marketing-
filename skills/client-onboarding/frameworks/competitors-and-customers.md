@@ -48,7 +48,7 @@ Rules:
 - Ask for two real examples; a story beats a persona.
 - Where the client's view and their data disagree, record both. The
   strategist decides.
-- Mark each claim `stated`, `observed` or `assumed`.
+- Mark each claim `stated` or `observed`; leave out what is neither.
 
 ## Followers and reach: record, do not read
 
