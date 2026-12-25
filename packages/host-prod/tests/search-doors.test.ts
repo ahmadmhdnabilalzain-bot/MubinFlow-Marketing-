@@ -48,6 +48,21 @@ describe("the seat's answer", () => {
   });
 });
 
+describe("the ruler's answer on a change set", () => {
+  const set = { items: [], arabicShown: false, site: "s" } as never;
+  const talk = { ruler: "managing-director", turns: [] } as never;
+  const rule = (reply: string) => searchDoors({ ask: async () => reply,
+    out: mkdtempSync(path.join(tmpdir(), "sd3-")) }).rule!(set, talk);
+  it("says whether the set stands", async () => {
+    expect(await rule('{"words":"Not yet.","drop":[],"stands":false}'))
+      .toEqual({ words: "Not yet.", drop: [], stands: false });
+  });
+  it("is refused without saying so", async () => {
+    await expect(rule('{"words":"Fine.","drop":[]}')).rejects
+      .toThrow(/stands/);
+  });
+});
+
 describe("the search order over its production doors", () => {
   it("audits the real site, asks the approving seat, hands over a pack",
     async () => {

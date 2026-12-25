@@ -9,6 +9,7 @@ import {
   marketingBuiltFromNew, marketingBuiltFromRule,
   marketingJobRule, marketingOk, marketingTalkNamed, MARKETING_TALK_UNHELD,
   marketingTalkEmpty, MARKETING_TALK_EMPTY,
+  marketingTalkDropped, MARKETING_TALK_KEPT,
   marketingRefuse, marketingUpgradeStored,
   type MarketingCollection, type MarketingStoreCode,
   type MarketingStoreOps, marketingValidRange,
@@ -104,7 +105,7 @@ export function marketingStoreOps(
     if (why) return no("invalid-record", why);
     // a write played again was accepted when it was made
     const live = !replaying();
-    if (live && marketingTalkEmpty(c, k.record)) {
+    if (live && marketingTalkEmpty(c, k.record, version !== null)) {
       return no("invalid-record", MARKETING_TALK_EMPTY);
     }
     const talk = live && version === null
@@ -123,6 +124,9 @@ export function marketingStoreOps(
     if (version !== null && !at) return no("not-found", "no such record");
     if (version !== null && at!.version !== version) {
       return no("version-mismatch", "the record has changed");
+    }
+    if (live && at && marketingTalkDropped(c, at.record, k.record)) {
+      return no("invalid-record", MARKETING_TALK_KEPT);
     }
     if (taken(d, c, k.key, k.record)) {
       return no("duplicate-key", "a unique key is already held");

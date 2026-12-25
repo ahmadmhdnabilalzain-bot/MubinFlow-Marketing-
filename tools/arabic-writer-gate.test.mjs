@@ -158,3 +158,31 @@ test('a refusal the writer accepted is not replayed to a later run',
     await s.keep('c', 'o', 'p1', post('post'));
     assert.equal(asked, 2);
   });
+
+const heldOf = (rows) => rows.filter((r) => r.kind === 'held');
+const rowSays = (rows) => {
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].to, 'account-manager');
+  assert.match(rows[0].matter, /^arabic-pass:gate:/);
+  assert.match(rows[0].why, /not confirmed/);
+};
+
+test('a gate talk that stops tells the account manager, once', async () => {
+  const dir = tmp();
+  const { keep } = social(gateOf(), dir);
+  const post1 = () => keep('c', 'o', 'p1', post('post'));
+  await assert.rejects(post1(), STOPPED);
+  await assert.rejects(post1(), STOPPED);
+  rowSays(JSON.parse(fs.readFileSync(path.join(dir, 'held.json'))));
+});
+
+test('a writer who does not agree tells the account manager, on the order',
+  async () => {
+    const file = fileOf(tmp(), {});
+    const say = async (role, move) => (move === 'read' ? JSON.stringify({
+      settled: false, words: 'No.', open: [{ id: 'ar', why: 'no' }] })
+      : 'nothing readable');
+    await assert.rejects(approveHeadlines(file, { id: 'card-1',
+      headline: `Ask us / ${AR}` }, gateOf(say)), /arabic-pass/);
+    rowSays(heldOf(JSON.parse(fs.readFileSync(file)).approvals ?? []));
+  });

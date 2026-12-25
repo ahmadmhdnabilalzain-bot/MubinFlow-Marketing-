@@ -27,7 +27,8 @@ export {
   type IntakeAgentsConfig, type IntakeAgentStats,
 } from "./intake-agents";
 export {
-  marketingCouncilMembers, type MarketingCouncilSeatsConfig,
+  marketingCouncilDirector, marketingCouncilMembers,
+  type MarketingCouncilSeatsConfig,
 } from "./council-members";
 export {
   marketingFloorSeats, type MarketingFloorSeatsConfig,

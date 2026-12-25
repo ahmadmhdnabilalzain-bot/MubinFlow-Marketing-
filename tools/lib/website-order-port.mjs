@@ -3,6 +3,8 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
+import { withOutcome } from './run-outcome.mjs';
+import { releaseRow } from './talk-release.mjs';
 import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
   siteApproval } from './site-approval.mjs';
 import { requeueUnapproved } from './site-requeue.mjs';
@@ -182,6 +184,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
   };
   const port = {
     orders: async () => Object.keys(files),
+    release: (c, id, said) => releaseRow(files[id],
+      jobNumberOf(files[id], id), said, makers.floorSeats),
     state: async (c, id) => {
       // a ruling is met before the order goes on, wherever it stands
       if (!dry) reopenForRuling(files[id]);
@@ -259,6 +263,8 @@ function barred(port, files) {
     job: jobNumberOf(files[id], id), service: 'website',
     root: process.env.MF_JOBS_ROOT },
   () => wrap(fn)(c, id, step));
-  return { ...port, state: wrap(port.state), judge: jobbed(port.judge),
-    run: jobbed(port.run) };
+  const told = (fn) => jobbed((c, id, step) => withOutcome(files[id],
+    () => fn(c, id, step), jobNumberOf(files[id], id)));
+  return { ...port, state: wrap(port.state), judge: told(port.judge),
+    run: told(port.run) };
 }

@@ -13,6 +13,9 @@ import {
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
+import {
+  marketingActDue, marketingActHeld,
+} from "./talks-acted";
 import { refusal } from "./toolhost-refusal";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingEffortBook } from "./effort";
@@ -264,7 +267,8 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
   }
-  return moved(env, i.consult, async (tx, now) => {
+  let unacted: MarketingTalk | undefined;
+  const answer = await moved(env, i.consult, async (tx, now) => {
     const got = await tx.get(run.client, "consult", i.consult);
     if (!got.ok) return marketingRefuse("no-such-document", "no such talk");
     if (!here(env, got.record)) return notYours();
@@ -272,12 +276,34 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
       && (got.record.options?.length ?? 0) <= i.choice) {
       return marketingRefuse("bad-input", "choice is not one of the options");
     }
-    return apply(tx, env, i.consult, now, [i.consult], (t) =>
-      t.ruler === run.agent
-        ? marketingTalkRule(t, run.agent, i.answer, now)
+    const due = marketingActDue(got.record, run.agent);
+    const rules = !due && got.record.ruler === run.agent;
+    if (rules && i.stands === undefined) {
+      return marketingRefuse("bad-input", "a ruling says whether the work "
+        + 'stands: {"consult", "answer", "stands": true or false}');
+    }
+    if (!rules && i.stands !== undefined) {
+      return marketingRefuse("bad-input", "only a manager's ruling says "
+        + "whether the work stands");
+    }
+    // words are never the act: the new version is
+    if (due) {
+      unacted = got.record;
+      return marketingRefuse("already-decided", "the work does not stand: "
+        + "file its new version with `artifact_submit`; words change "
+        + "nothing and the order stays held");
+    }
+    return apply(tx, env, i.consult, now, [i.consult], (t) => rules
+        ? marketingTalkRule(t, run.agent, i.answer, now, i.stands)
         : marketingTalkAnswer(t, run.agent, i.answer, now),
     i.choice === undefined ? {} : { choice: i.choice });
   });
+  // refused as no act: told outside the move that was not stored
+  if (unacted !== undefined) {
+    const at = await env.ports.clock.now();
+    if (at.ok) await marketingActHeld(env.ports.store, unacted, at.instant);
+  }
+  return answer;
 }
 
 /** The opener ends a talk of several once, with every answer in. */

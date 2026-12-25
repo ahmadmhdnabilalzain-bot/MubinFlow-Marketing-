@@ -166,6 +166,9 @@ const changed = async (run, t) => JSON.stringify(verdict(await run.ask({
 /** A ruling's words go to the rework. It is acted only where the work
  * is new and the maker then says so: `confirmed`, asked three times. */
 export function actOn(run, t) {
+  // closing talks with no maker here (second-read.mjs): the ruled one stays
+  // held, never acted
+  if (!run.work) return undefined;
   let done = false;
   const maker = run.maker ?? t.to;
   const act = onNewWork(run.work, async (order, now) => {

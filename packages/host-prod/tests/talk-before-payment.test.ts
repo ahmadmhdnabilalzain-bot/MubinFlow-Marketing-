@@ -17,8 +17,13 @@ const seats: { tools: string[] }[] = [];
 const session = { run: async (r: any) => {
   seats.push({ tools: [...r.tools.map((t: any) => t.name), ...r.native] });
   const id = "watch-o1-1";
-  const a = await r.dispatch("consult_answer", { client: CLIENT,
-    consult: id, answer: "Ask it once." });
+  const say = (more: object) => r.dispatch("consult_answer",
+    { client: CLIENT, consult: id, answer: "Ask it once.", ...more });
+  let a = await say({});
+  // a ruling also says whether the work stands
+  if (a.text.includes("whether the work stands")) {
+    a = await say({ stands: true });
+  }
   if (a.text.includes('"refused":true')) {
     await r.dispatch("talk_close", { client: CLIENT, talk: id,
       settled: true, words: "Taken." });

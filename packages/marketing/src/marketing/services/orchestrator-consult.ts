@@ -2,7 +2,7 @@
 // consult. Like the figures' steps, one task each, made when the
 // question was asked (by the tool host), run once, closed on the answer.
 import {
-  marketingTalkWaits, type MarketingStep,
+  marketingTalkDue, marketingTalkWaits, type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingTalkTask } from "./talks-unclosed";
@@ -38,6 +38,19 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
         ...(task.artifact === "escalation" ? { task: task.id } : {}) };
       steps.set(task.id, step);
     }
+  }
+  // a ruling to act on: the talk has ended, its maker's task has not
+  const owed = await ops.list(client, "consult", marketingTalkDue);
+  for (const { record: c } of owed.ok ? owed.records : []) {
+    const t = await ops.get(client, "task", c.consultTask);
+    // a task on a document: the talk's own tasks are consult tasks
+    if (!t.ok || t.record.agent !== c.to || t.record.artifact === "consult"
+      || ["done", "cancelled"].includes(t.record.state)) continue;
+    const step: MarketingStep & { task: string } = {
+      kind: t.record.step as "submit",
+      artifact: t.record.artifact as never, version: t.record.version,
+      period, by: c.to as never, task: t.record.id };
+    steps.set(t.record.id, step);
   }
   return [...steps.values()];
 }

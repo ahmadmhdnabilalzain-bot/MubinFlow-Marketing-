@@ -4,7 +4,9 @@
 // are on the run's record, so the count outlasts a crash and a change of
 // task.
 import { type MarketingTask } from "@payroll/contract";
-import { marketingTalkWaits } from "@payroll/engine/marketing";
+import {
+  marketingTalkDue, marketingTalkWaits,
+} from "@payroll/engine/marketing";
 import type { MarketingNotify, MarketingStoreOps } from "../ports";
 import { marketingToldCut } from "./told-cut";
 
@@ -20,7 +22,8 @@ export async function marketingTalksOwed(ops: MarketingStoreOps,
   task: MarketingTask) {
   const l = await ops.list(task.client, "consult", (c) =>
     (c.askerTask === task.id || c.consultTask === task.id)
-    && marketingTalkWaits(c).includes(task.agent));
+    && (marketingTalkWaits(c).includes(task.agent)
+      || (marketingTalkDue(c) && c.to === task.agent)));
   return l.ok ? l.records.map((r) => r.record) : [];
 }
 

@@ -6,6 +6,7 @@ import {
   marketingBuiltFromNew, marketingBuiltFromRule,
   marketingCopy, marketingOk, marketingTalkNamed, MARKETING_TALK_UNHELD,
   marketingTalkEmpty, MARKETING_TALK_EMPTY,
+  marketingTalkDropped, MARKETING_TALK_KEPT,
   marketingUpgradeStored,
   type MarketingCollection,
   type MarketingStoreOps, marketingValidRange,
@@ -83,7 +84,7 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
       return row ? asRecord(row.record) : null;
     });
     if (bad2) return bad2;
-    if (marketingTalkEmpty(c, k.record)) {
+    if (marketingTalkEmpty(c, k.record, version !== null)) {
       return no("invalid-record", MARKETING_TALK_EMPTY);
     }
     const talk = version === null
@@ -101,6 +102,14 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
         (await db.run(S.recList, "document")).rows
           .map((r) => asRecord(r.record)));
       if (unheld) return no("invalid-record", unheld);
+    }
+    // read first: the write below is pinned to the version read here
+    if (c === "consult" && version !== null) {
+      const old = (await db.run(S.recGet, c, k.key)).rows[0];
+      if (old && Number(old.version) === version
+        && marketingTalkDropped(c, asRecord(old.record), k.record)) {
+        return no("invalid-record", MARKETING_TALK_KEPT);
+      }
     }
     // no unique key to look for: one statement tries the write, and a
     // refusal is only then looked into

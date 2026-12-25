@@ -105,7 +105,8 @@ export async function attemptProbe(): Promise<Shown> {
     { note: "Still cold" })));
   // no attempt is left in the plan: the maker answers in words
   const say = async (by: string, n: string) => call((await moveOf(rig,
-    b.id, by)).host, "consult_answer", { consult: b.id, answer: n });
+    b.id, by)).host, "consult_answer", { consult: b.id, answer: n,
+    ...((await talkOf(rig, b.id)).ruler === by ? { stands: true } : {}) });
   for (const n of ["The light is warm.", "Look again, it is warm."]) {
     await say(ATTEMPT_MAKER, n);
     await close(rig, b.id, ATTEMPT_JUDGE, false, "No: it is cold.");
@@ -175,7 +176,8 @@ export async function arabicProbe(): Promise<Shown> {
   const held = await arabicRun([failing("a")]);
   const good = await arabicRun([failing("a"), PASS]);
   const up = await arabicRun([failing("a")], { ruler: seat(
-    "creative-director", "opus", ["The text stays held."]) });
+    "creative-director", "opus",
+    ['{"stands": false, "words": "The text stays held."}']) });
   return { block: [marketingTalkHeld(held.record.talks ?? []) ?? ""],
     confirmed: good.record.talks![0]!,
     third: up.record.talks![0]! };

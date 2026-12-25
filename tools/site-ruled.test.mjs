@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { against } from './lib/talk-ruling.mjs';
+import { against, held } from './lib/talk-ruling.mjs';
 import { forStep } from './lib/action-steps.mjs';
 import { of, ruledOrder, run, RULING }
   from './lib/site-ruled-order-testkit.mjs';
@@ -40,9 +40,10 @@ for (const [mode, name] of [['same', 'a writer who changes nothing'],
     assert.equal(third.exit, 1);
     assert.equal(of(third, 'ruled-').length + of(third, 'used-check').length,
       0);
-    // the one who asked said no: that holds it, after one try
+    // two tries over all runs, a refusal or no change alike
     assert.equal(third.talk.turns.filter((t) => t.text
-      === 'A try at the ruled work begins.').length, mode === 'no' ? 1 : 2);
+      === 'A try at the ruled work begins.').length, 2);
+    assert.ok(held(third.talk));
     const rows = third.order.approvals.filter((r) => r.kind === 'held'
       && r.matter === third.talk.id);
     assert.equal(rows.length, 1);
