@@ -8,6 +8,8 @@ import { knownScreenIds } from './card-preview.mjs';
 import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
 import { MEND } from './card-meaning.mjs';
+import { toTalk } from './had-testkit.mjs';
+import { HAVE_ASK, RULE_ASK } from './talks.mjs';
 import { hasArabic } from './card-text-rules.mjs';
 import { slotTable } from './concept-slots.mjs';
 import { ruleAnswer } from './rule-read-standin.mjs';
@@ -210,6 +212,11 @@ function standInRead(task) {
 export const standInAsk = (order) => async (q) => {
   const model = q.model;
   const lens = /## Your lens: (\S+)/.exec(q.task)?.[1];
+  // a ruling on a card drops it; whoever is ruled says they have it
+  const asked = `${q.system}${q.task}`;
+  if (asked.includes(RULE_ASK) || asked.includes(HAVE_ASK)) return {
+    costUsd: 0, model,
+    text: toTalk(asked, 'The card is dropped.', false) };
   // a correction: the stand-in writer hands the card back as it was
   if (MEND.test(q.task)) return { costUsd: 0, model, text: JSON.stringify({
     card: JSON.parse(q.task.slice(q.task.indexOf('{'), q.task.indexOf(

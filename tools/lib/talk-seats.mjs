@@ -172,7 +172,7 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   };
   // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,
-    about: points.join('; '),
+    about: points.join('; '), handedOver: true,
     read: async (t) => {
       left = await look();
       if (left.length) return { settled: false, words: left.join('; ') };
@@ -181,7 +181,8 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
       if (!said.settled) left = [said.words];
       return said;
     },
-    again: mend, ...up, save, spent });
+    // a fault ruled not to stand is mended once more before going on
+    again: mend, ...up, act: mend, save, spent });
 }
 
 /** The answerer's tries are spent, `fact` (code's own, an event): an open

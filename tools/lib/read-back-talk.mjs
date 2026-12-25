@@ -46,6 +46,7 @@ export async function pageTalk(io, deps, state) {
   const open = state.talks.find((t) => t.state !== 'confirmed');
   await seatTalk(state.talks, { id: open?.id ?? `read-back/${io.key}`,
     channel: 'read-back', opener: ASKER, answerer: io.seat,
+    event: 'answerer',
     about: `Is this page the brief the client signed? ${io.task
       .slice(0, 500)}`, handed: 'The page is written.', shown, say: sayOf(deps),
     save: hold, again: async (words) => {

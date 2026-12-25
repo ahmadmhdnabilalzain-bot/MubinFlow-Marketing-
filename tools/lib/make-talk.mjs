@@ -12,8 +12,8 @@ import { settle } from './talks.mjs';
 import { returnedOf } from './make-text.mjs';
 import { dirOf, docOf, runStep, specOf } from './make-util.mjs';
 
-const RULE = ' Start your answer with ACCEPT (the document stands as it '
-  + 'is) or REJECT (it is not used).';
+const RULE = ' stands true: the document stands as it is; stands false: it '
+  + 'is not used.';
 const MENDED = 'the maker sent it back mended';
 
 /** The talks of one document's sign-off, filed beside the order. */
@@ -43,7 +43,8 @@ function mine(talks, c) {
 }
 
 const spec = (c, id) => ({ id, channel: 'make-return', opener: c.signer,
-  answerer: c.maker, save: c.file.save, ...upSeats(seatsOf(c), RULE) });
+  answerer: c.maker, save: c.file.save, ...upSeats(seatsOf(c), RULE),
+  act: null });
 
 /** The signer returned it: the talk opens, or asks again. */
 export async function returned(c) {
@@ -90,8 +91,7 @@ export async function signed(c) {
 }
 
 /** A ruling that says the document is not used. */
-export const rejected = (t) => wasRuled(t) && /^\s*REJECT/i.test(t.turns
-  .findLast((x) => x.kind === 'ruling').text);
+export const rejected = (t) => wasRuled(t) && t.stands === false;
 
 export const heldByRuling = (artifact, t) => `make-held: ${t.ruler} ruled `
   + `${artifact} is not used (the talk with ${t.asker})`;

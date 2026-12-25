@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LATER, settle, talkProblems } from './lib/talks.mjs';
-import { had } from './lib/had-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 
 const spec = (over = {}) => ({ id: 'k1', channel: 'x',
   opener: 'creative-director', answerer: 'copywriter', about: 'the words',
   answer: 'v1', read: async () => ({ settled: true, words: 'Taken.' }),
-  again: async () => 'v2', rule: async () => 'Use v1.',
+  again: async () => 'v2', rule: async () => ruled('Use v1.'),
   have: async () => had('I have it.'), ...over });
 const never = async () => ({ settled: false, words: 'Still not.' });
 const boom = async () => { throw new Error('lost run'); };

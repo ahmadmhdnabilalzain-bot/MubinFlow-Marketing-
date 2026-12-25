@@ -120,7 +120,9 @@ test('a second stop goes its rounds to a ruling both confirm', async () => {
   const seat = async (i) => {
     seen.push(`${i.kind}:${i.seat}`);
     return i.kind === 'review' ? { verdict: 'return',
-      reasons: ['still says nobody is asked'] } : { words: 'Understood.' };
+      reasons: ['still says nobody is asked'] } : {
+      words: 'Understood.', ...(i.kind === 'rule' ? { stands: false } : {}),
+      ...(i.kind === 'have' ? { confirmed: true } : {}) };
   };
   const b = await lastReturn('rounds', ROAD,
     ({ make, back }) => [make(5), back(5)], () => {}, seat);

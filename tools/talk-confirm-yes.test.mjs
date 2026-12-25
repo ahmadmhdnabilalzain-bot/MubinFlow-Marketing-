@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { ruled } from './lib/had-testkit.mjs';
 import { test } from 'node:test';
 import { haveOf, LATER, settle, talkProblems } from './lib/talks.mjs';
 
@@ -12,7 +13,7 @@ const run = (talks, replies, seen = []) => settle(talks, { id: 'J/x',
   answer: 'It fits.', save: () => {},
   read: async () => ({ settled: false, words: 'It is still cut.' }),
   again: async () => 'It still fits.',
-  rule: async () => 'Widen the box.',
+  rule: async () => ruled('Widen the box.'),
   have: async (who, t) => {
     seen.push({ who, t });
     return replies.length > 1 ? replies.shift() : replies[0];

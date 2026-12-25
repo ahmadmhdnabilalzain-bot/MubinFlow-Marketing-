@@ -11,6 +11,7 @@ import { upSeats } from './lib/judge-talk.mjs';
 import { options } from './lib/lettering-draw.mjs';
 import { letterName } from './lib/lettering-pick.mjs';
 import { peopleTalks } from './lib/people-talk.mjs';
+import { had,ruled } from './lib/had-testkit.mjs';
 
 const put = (file, text) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -25,12 +26,11 @@ const whole = (t, proceed) => {
   const kinds = t.turns.map((x) => x.kind);
   assert.equal(kinds.filter((k) => k === 'ruling').length, 1);
   assert.equal(kinds.filter((k) => k === 'confirm').length, 2);
-  assert.match(t.turns.find((x) => x.kind === 'ruling').text,
-    proceed ? /^proceed:/ : /^stop:/);
+  assert.equal(t.stands, proceed);
 };
 const says = (proceed) => (q) => ({ model: 'm', costUsd: 0,
-  text: q.task.includes('"proceed"')
-    ? JSON.stringify({ proceed, words: 'My ruling.' })
+  text: q.task.includes('"stands"')
+    ? ruled('My ruling.', proceed)
     : q.task.includes('the ruling') ? had('I have it.')
       : '{"verdict":"differs","note":"the headline differs"}' });
 

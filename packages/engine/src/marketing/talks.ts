@@ -121,11 +121,13 @@ export function marketingTalkEvent(t: MarketingTalk, about: string,
     : add(t, about as Agent, "event", fact, at);
 }
 
-/** The answerer handed its work over and said nothing: the fact is filed
- * as an event, nobody's speech, and the opener reads the work. */
+/** The answerer handed a new version of its work over and said nothing:
+ * the fact is filed as an event, nobody's speech, and the opener reads the
+ * work. Only where work was handed over as the talk opened: an event is no
+ * answer to a question. */
 export function marketingTalkHanded(t: MarketingTalk, fact: string,
   at: string): MarketingTalkMove {
-  if (t.state !== "open" || t.ruler !== undefined) {
+  if (t.state !== "open" || t.ruler !== undefined || !t.handed) {
     return no("this talk does not wait for work to be handed over");
   }
   return yes({ ...add(t, t.to, "event", fact, at), state: "answered",
@@ -179,13 +181,30 @@ export function marketingTalkAgain(t: MarketingTalk, by: string,
 }
 
 export function marketingTalkRule(t: MarketingTalk, by: string,
-  text: string, at: string): MarketingTalkMove {
+  text: string, at: string, stands?: boolean): MarketingTalkMove {
   if (t.ruler === undefined || marketingTalkRuled(t)) {
     return no("no ruling is due");
   }
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
   return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
-    answer: text, answeredAt: at });
+    answer: text, answeredAt: at,
+    ...(stands === undefined ? {} : { stands }) });
+}
+
+/** A ruling that the work does not stand, not yet acted on. */
+export const marketingTalkDue = (t: MarketingTalk): boolean =>
+  t.state === "confirmed" && t.stands === false && t.acted === undefined;
+
+/** The maker acted on such a ruling: what code knows of the act is an
+ * event, and only words the maker returned are filed as its speech. */
+export function marketingTalkActed(t: MarketingTalk,
+  said: { event?: string; words?: string }, at: string): MarketingTalkMove {
+  if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
+  if (!said.event && !said.words) return no("nothing says what was done");
+  let next = t;
+  if (said.event) next = add(next, t.to, "event", said.event, at);
+  if (said.words) next = add(next, t.to, "answer", said.words, at);
+  return yes({ ...next, acted: at });
 }
 
 /** The talk goes up before its third round, where the client may not be
