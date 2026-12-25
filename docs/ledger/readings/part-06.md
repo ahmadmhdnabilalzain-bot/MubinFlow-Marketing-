@@ -195,8 +195,8 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
     sets the site up fully, staging first, live only after the
     client's approval, then tells the client to change or remove the
     access.
-  - Built on the knowledge we already have. Studies in
-    `docs/briefs/round-29.md`, builds after.
+  - Built on the knowledge we already have. Studies
+    first, builds after.
 
 ### 4dw. Award-level websites from a short brief (owner, 2026-12-11)
 

@@ -34,11 +34,10 @@ list are in `org/packs.json`.
 3. Write paid ad copy with a variant matrix: search, social, video.
 4. Write landing page and website copy.
 5. Write an article from an SEO content brief.
-6. Write email and WhatsApp copy: sequences, subject lines, templates.
-7. Write video and reel scripts: hook, voice-over, on-screen text.
-8. Write Arabic copy and transcreate from English.
-9. Write product descriptions for a store.
-10. Edit, proof and self-check before submission.
+6. Write video and reel scripts: hook, voice-over, on-screen text.
+7. Write Arabic copy and transcreate from English.
+8. Write product descriptions for a store.
+9. Edit, proof and self-check before submission.
 
 Every job outputs a `copy-deliverable`.
 
@@ -72,7 +71,7 @@ Every job outputs a `copy-deliverable`.
 
 Produces: `copy-deliverable`. Consumes: `creative-brief`,
 `creative-direction`, `content-calendar`, `keyword-map`,
-`landing-page-spec`, `lifecycle-map`. Signed off by: creative-director.
+`landing-page-spec`. Signed off by: creative-director.
 
 ## UAE angle
 

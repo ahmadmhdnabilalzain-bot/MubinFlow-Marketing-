@@ -18,9 +18,9 @@ everything is extremely important."
 
 ## What the system is
 
-An AI agency: the agents (`org/`, `skills/<agent>/`), six services
-(website, logo-and-identity, social-content, social-campaigns, seo-geo,
-ugc-photo-video), a knowledge pool built per service from the packs
+An AI agency: the agents (`org/`, `skills/<agent>/`), services
+(website, logo-and-identity, social-content, social-campaigns, seo-geo), a
+knowledge pool built per service from the packs
 (`node tools/build-pool.mjs`, `org/knowledge-map.json`,
 `org/knowledge-pool.json`, `pool/` after a build), one model door
 (`tools/lib/model-door.mjs`, `tools/lib/claude-ask.mjs`,

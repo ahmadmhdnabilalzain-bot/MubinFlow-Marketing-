@@ -1,9 +1,9 @@
 # Marketing agency module: design
 
-Date: 2026-12-06. Status: lead's design, built under the owner's
-standing delegation of technical decisions (`LEDGER.md` 1a, rule 4).
-The owner's words are in `docs/direction/2026-12-06-owner-direction.md`;
-everything else here is the lead's call and can be overruled.
+Date: 2026-12-06. Status: lead's design, built under the owner's standing
+delegation of technical decisions (`LEDGER.md` 1a, rule 4). The owner's words of
+that day are on record in `docs/history/chat-owner-2026-12-06.md`; everything
+else here is the lead's call and can be overruled.
 
 ## Intent
 

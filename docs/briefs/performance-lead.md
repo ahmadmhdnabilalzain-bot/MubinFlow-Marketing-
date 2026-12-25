@@ -26,7 +26,7 @@ list are in `org/packs.json`.
    `budget-allocation`.
 3. Set channel KPIs and guardrails: targets, floors, ceilings,
    stop-loss rules.
-4. Sign off a specialist's plan (paid, SEO, test, lifecycle): the
+4. Sign off a specialist's plan (paid, SEO): the
    review checks for each.
 5. Run the weekly performance review and decide changes ->
    `optimisation-plan`.
@@ -68,10 +68,9 @@ list are in `org/packs.json`.
 
 Produces: `budget-allocation`, `optimisation-plan`.
 Signs off: `seo-audit`, `keyword-map`, `seo-change-set`,
-`paid-media-plan`, `campaign-build`, `cro-audit`, `experiment-plan`,
-`landing-page-spec`, `lifecycle-map`, `email-campaign`,
-`ranking-report`, `paid-report`. Write review checklists by family
-(paid, organic, conversion, lifecycle).
+`paid-media-plan`, `campaign-build`, `landing-page-spec`, `ranking-report`,
+`paid-report`. Write review checklists by family
+(paid, organic).
 Consumes: `marketing-strategy`, `measurement-plan`,
 `performance-report`. Signed off by: managing-director.
 
@@ -109,8 +108,7 @@ Repositories (clone outside this repo, read only, run nothing):
 
 Add a job "Run SEO and paid search as one programme: shared query data, when
 to bid on terms already ranked, shared landing pages, testing messages in ads
-before using them in titles". You consume `research-dossier` and the new
-`lifecycle-report` (monthly email, CRM and WhatsApp performance, produced by
-the Conversion Specialist). `optimisation-plan` is acted on by the SEO, PPC, CRO
+before using them in titles". You consume `research-dossier`.
+`optimisation-plan` is acted on by the SEO, PPC, CRO
 and
 Conversion Specialists: write it for them.

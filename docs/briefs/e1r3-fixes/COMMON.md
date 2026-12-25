@@ -63,9 +63,9 @@ otherwise, keeping the surrounding method.
   own work (audit, build, launch, optimise, report) is cost x 20;
   ad spend is the client's own, never on our invoice (4gr).
   Real-world work is charged
-  as stated, not x 5: a shoot is the shooter's price lines + 20%
-  (4gc); a service with no set price is the higher end of three dated
-  UAE sources (4fz); UGC creators at the 4ga margin tiers.
+  as stated, not x 5: a service with no set price is the higher end of three
+  dated
+  UAE sources (4fz).
 - Revisions: one free revision, on the agency, with no revision line
   on the quote; a rework or new direction is a change order at the
   formula, paid first (4gg, 4ea). The agency works to avoid

@@ -34,8 +34,8 @@ id. Entry ids never change. Unanswered open questions stay in the entry.
 The direction lists ten service areas the module must "handle and
 master", the agent roles with full job descriptions, a thirteen-agent
 workflow "from client onboarding → strategy → execution → reporting",
-and how each role connects. It is kept word for word in
-`docs/direction/2026-12-06-owner-direction.md`. It ends:
+and how each role connects. His words are on record in
+`docs/history/chat-owner-2026-12-06.md`; 5de and 5di now rule. It ends:
 
 > now you need to create the plan and build tasks for the sub sessions
 > as per the above and ingest the required knowledge in details. all
@@ -119,7 +119,7 @@ The text of each call is in `docs/ledger/readings.md`, under its id.
 ## 4. The product concept (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-2.md`. What they settle:
+`docs/history/chat-owner-2026-12-06-2.md`. What they settle:
 
 - The module is self-serve. A business attaches its logo, company
   profile, trade licence and catalogue (with its social links and
@@ -136,56 +136,56 @@ The owner's words are in
 ### 4b. Payment, platforms and route (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-3.md`. Two rulings stand:
+`docs/history/chat-owner-2026-12-06-3.md`. Two rulings stand:
 
 ### 4c. The content selection box (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-4.md`. The client chooses
+`docs/history/chat-owner-2026-12-06-4.md`. The client chooses
 what content is made, one of two ways:
 
 ### 4d. Two budgets, and who invoices (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-5.md`.
+`docs/history/chat-owner-2026-12-06-5.md`.
 
 ### 4e. Editing skills for the content agents (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-6.md`: nine skills of a
+`docs/history/chat-owner-2026-12-06-6.md`: nine skills of a
 video editor that the content agents must hold.
 
 ### 4f. Content pricing and providers (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-7.md`.
+`docs/history/chat-owner-2026-12-06-7.md`.
 
 ### 4h. What the client is shown to expect (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-9.md`.
+`docs/history/chat-owner-2026-12-06-9.md`.
 
 ### 4i. The right output for each platform (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-10.md`. A piece is made
+`docs/history/chat-owner-2026-12-06-10.md`. A piece is made
 at the size its destinations will really show, never above: a larger
 render costs more to make and is squeezed by the platform anyway.
 
 ### 4j. Charging, VAT and the pilot (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-11.md`.
+`docs/history/chat-owner-2026-12-06-11.md`.
 
 ### 4k. Buy at cost, and two attempts at most (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-12.md`.
+`docs/history/chat-owner-2026-12-06-12.md`.
 
 ### 4l. A scheduling platform where needed (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-13.md`. Each platform's
+`docs/history/chat-owner-2026-12-06-13.md`. Each platform's
 own interface stays the first route (4b). A scheduling platform, a
 service that already holds the platforms' approvals and offers one
 interface to many of them, becomes a second route wherever the
@@ -194,7 +194,7 @@ product needs it:
 ### 4m. The client's own keys (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-14.md`. Every platform on
+`docs/history/chat-owner-2026-12-06-14.md`. Every platform on
 the client's screen has a box where the client can enter the
 credentials of its own developer application for that platform (a
 key, a key and secret, or a token, as the platform issues them),
@@ -205,7 +205,7 @@ scheduling platform (4l), behind the same connector interface.
 ### 4n. Full access on each platform (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-15.md`. The agents must
+`docs/history/chat-owner-2026-12-06-15.md`. The agents must
 be able to do on a platform what a senior specialist does in its
 advertising manager: choose the type of campaign, set every
 parameter, build and choose audiences, placements, bids, schedules
@@ -214,7 +214,7 @@ and tracking. Publishing and scheduling alone is not enough.
 ### 4o. Everything an agency needs from a client (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-16.md`. The measure of
+`docs/history/chat-owner-2026-12-06-16.md`. The measure of
 access is what a marketing agency asks of a client it takes on. The
 packs already hold that list as a document, the access checklist
 (`skills/client-onboarding/templates/access-checklist.md`): pages
@@ -226,39 +226,39 @@ brand's own files.
 ### 4p. Who handles comments and replies (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-17.md`. It is the
+`docs/history/chat-owner-2026-12-06-17.md`. It is the
 client's own setting, separate from the review switch:
 
 ### 4q. Competitor study (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-18.md`.
+`docs/history/chat-owner-2026-12-06-18.md`.
 
 ### 4r. No one will review the Arabic (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-19.md`. The operator has
+`docs/history/chat-owner-2026-12-06-19.md`. The operator has
 no Arabic reviewer, so the product may not depend on one. The lead's
 way of managing it, in three layers:
 
 ### 4s. What the media agents must master (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-20.md`: knowledge,
+`docs/history/chat-owner-2026-12-06-20.md`: knowledge,
 judgement and workflow of a senior editor and creator. Where each
 part lives, and what is added:
 
 ### 4t. Applied, and better than the best (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-21.md`. Knowledge in a
+`docs/history/chat-owner-2026-12-06-21.md`. Knowledge in a
 pack is not the test. The test is the work: content that stands
 beside what the six agencies the owner named publish, and is better.
 
 ### 4u. A way to watch and to listen (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-22.md`. The agents judge
+`docs/history/chat-owner-2026-12-06-22.md`. The agents judge
 from measurements and still frames; what needs eyes on moving
 picture or ears was marked for a person. The owner's ruling: find a
 tool that watches and listens, and use another maker's model for
@@ -267,20 +267,20 @@ that one task where it is the one that can.
 ### 4v. A preview of every approved piece (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-24.md`. Every piece of
+`docs/history/chat-owner-2026-12-06-24.md`. Every piece of
 media the module has approved can be seen and played inside the app.
 
 ### 4w. An Arabic expert among the agents (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-26.md`. The agency gains
+`docs/history/chat-owner-2026-12-06-26.md`. The agency gains
 an eighteenth role, the Arabic language editor.
 
 ### 4x. The media creator blueprint (owner, 2026-12-06)
 
 The owner attached a thirty-one section specification of a
 professional media content creator and editor agent and asked whether
-we have all of it (`docs/direction/2026-12-06-owner-direction-27.md`,
+we have all of it (`docs/history/chat-owner-2026-12-06-27.md`,
 with the document beside it). The lead reads it as the bar the media
 work must meet, and decides:
 
@@ -293,12 +293,12 @@ work must meet, and decides:
 ### 4ad. The studio inside the product, and the top five (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-30.md`.
+`docs/history/chat-owner-2026-12-06-30.md`.
 
 ### 4ae. The craft of the render itself (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-31.md`. They correct the
+`docs/history/chat-owner-2026-12-06-31.md`. They correct the
 lead's reading in 4ab and 4ac.
 
   - **Owner, also**: "quality of the render"
@@ -314,7 +314,7 @@ it) is kept outside the repository.
 ### 4ag. A new lead, and the standing rules restated (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-32.md`. A lead on another
+`docs/history/chat-owner-2026-12-06-32.md`. A lead on another
 account takes over on the integration branch.
 
 ### 4ah. The lead's calls on taking over (lead, 2026-12-06)
@@ -326,7 +326,7 @@ account takes over on the integration branch.
 ### 4aj. The agents hold the skills; the module proves it (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-33.md`. He gave the
+`docs/history/chat-owner-2026-12-06-33.md`. He gave the
 client's address again (kept outside the repository), said he had
 seen no generated piece, sent six public links to skills and tools
 for motion graphics, and asked two things.
@@ -338,19 +338,19 @@ for motion graphics, and asked two things.
 ### 4an. The first run: expert decides, one week, the why (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-35.md`.
+`docs/history/chat-owner-2026-12-06-35.md`.
 
   - **Owner, also**: "let the expert decide"
 
 ### 4ao. Speed, and content that earns attention (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-36.md`.
+`docs/history/chat-owner-2026-12-06-36.md`.
 
 ### 4ap. Stronger than any agency in Dubai (owner and lead, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-37.md`.
+`docs/history/chat-owner-2026-12-06-37.md`.
 
 ### 4aq. No outside workflow tool inside the product (lead, 2026-12-06)
 
@@ -359,61 +359,61 @@ The owner's words are in
 ### 4as. The bar for film is a studio's trailer (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-38.md`.
+`docs/history/chat-owner-2026-12-06-38.md`.
 
 ### 4at. The whole agency recommends, before any content (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-39.md`.
+`docs/history/chat-owner-2026-12-06-39.md`.
 
 ### 4au. Film is edited, not only generated (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-40.md`.
+`docs/history/chat-owner-2026-12-06-40.md`.
 
 ### 4aw. A client's papers; a study of rivals (owner and lead, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-42.md`.
+`docs/history/chat-owner-2026-12-06-42.md`.
 
 ### 4ax. Rivals: the five leaders of the field in the city (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-43.md`.
+`docs/history/chat-owner-2026-12-06-43.md`.
 
   - **Owner, also**: "the top five companies of that field in the world"
 
 ### 4ay. Film is judged by watching and hearing it whole (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-44.md`.
+`docs/history/chat-owner-2026-12-06-44.md`.
 
 ### 4az. The client's part is the set-up only; full control (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-45.md`. He restates
+`docs/history/chat-owner-2026-12-06-45.md`. He restates
 earlier rulings (the checkboxes, the two budgets, the set-up
 screen of 4o) and corrects the lead:
 
 ### 4ba. The rival study is ours; a library by field (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-46.md`.
+`docs/history/chat-owner-2026-12-06-46.md`.
 
 ### 4bb. The repository is the lead's to set up properly (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-47.md`.
+`docs/history/chat-owner-2026-12-06-47.md`.
 
 ### 4bc. A field is a speciality and a grade, never a sector (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-48.md`.
+`docs/history/chat-owner-2026-12-06-48.md`.
 
 ### 4bd. Six phases, a proof at each, the best tools (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-49.md`.
+`docs/history/chat-owner-2026-12-06-49.md`.
 
   - **Owner, also**: "It is not possible"
 
@@ -426,19 +426,19 @@ The owner's words are in
 ### 4bh. The price, what a client sees, direct interfaces (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-50.md`.
+`docs/history/chat-owner-2026-12-07-50.md`.
 
   - **Owner, also**: "3 creator-style films of 30 seconds each"
 
 ### 4bi. Search work is priced apart, by the same rule (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-51.md`.
+`docs/history/chat-owner-2026-12-07-51.md`.
 
 ### 4bj. The example client, and no waiting for keys (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-52.md`.
+`docs/history/chat-owner-2026-12-07-52.md`.
 
 ### 4bk. Build to the end without stopping (owner, 2026-12-07)
 
@@ -449,14 +449,14 @@ The owner's words are in
 ### 4bl. Phase 1 is not accepted as it stands (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-53.md`. Phase 1's
+`docs/history/chat-owner-2026-12-07-53.md`. Phase 1's
 confirmation of 2026-12-07 is withdrawn until these hold on the
 example client.
 
 ### 4bm. Arabic content only on one of two grounds (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-54.md`.
+`docs/history/chat-owner-2026-12-07-54.md`.
 
 ### 4bn. The client never sees how the work was made (owner, 2026-12-07)
 
@@ -465,7 +465,7 @@ The owner's words are in
 
 ### 4bo. Every option carries its total price (owner, 2026-12-07)
 
-- The owner's words are in `docs/direction/2026-12-07-owner-direction-55.md`.
+- The owner's words are in `docs/history/chat-owner-2026-12-07-55.md`.
   This replaces "prices to follow" (the outcome of `claude/p2-costs-measured`).
 
 ### 4bp. The client is not asked what can be found (owner, 2026-12-07)
@@ -477,7 +477,7 @@ The owner's words are in
 ### 4bq. The five questions a client is asked (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-56.md`. This replaces
+`docs/history/chat-owner-2026-12-07-56.md`. This replaces
 the last point of 4bp: figures the client holds (enquiries,
 capacity, reply times) are not asked.
 
@@ -489,7 +489,7 @@ capacity, reply times) are not asked.
 ### 4bs. Monthly terms, sign-up, the app's place and look (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-57.md`.
+`docs/history/chat-owner-2026-12-07-57.md`.
 
 - **The owner is shown the interface**: screens are sent to him,
   not described.
@@ -558,7 +558,7 @@ The owner's words are in
   content creator, a senior SEO expert and a senior website designer,
   sent as "examples for the minimum standard required. i cant create
   for each agent but i am showing you an example". Kept as
-  `docs/direction/2026-12-10-owner-direction-58.md`.
+  `docs/history/chat-owner-2026-12-10-58.md`.
 
 ### 4cd. The lead writes to Higgsfield itself (owner, 2026-12-10)
 
@@ -2565,20 +2565,20 @@ The owner's words are in
   these": looka.com, brandmark.io, brandcrowd.com, blinq.me, hihello.com,
   skyne.com, marrow.red, vowels.ae, aimstyle.com.
 - **4nl** (2026-12-17) Owner handed over a benchmark of horizonx.so and a
-  blueprint for beating it, filed as `docs/direction/horizonx-blueprint.md`. The
-  lead's reading: it is direction under 4ng and 4nh, not a spec to copy. Its
-  scorecard (section 12: thirteen capability rows and twelve 0-5 project scores)
-  and its hard gates (broken build, broken route, dead primary action, severe
-  accessibility fault, exposed secret, unverified integration) join the rivals
-  judgement in code, and a test fails on a row we do not hold or a gate not
-  wired.
+  blueprint for beating it, filed as
+  `docs/history/chat-owner-horizonx-blueprint.md`. The lead's reading: it is
+  direction under 4ng and 4nh, not a spec to copy. Its scorecard (section 12:
+  thirteen capability rows and twelve 0-5 project scores) and its hard gates
+  (broken build, broken route, dead primary action, severe accessibility fault,
+  exposed secret, unverified integration) join the rivals judgement in code, and
+  a test fails on a row we do not hold or a gate not wired.
 - **4nm** (2026-12-17) Owner: "for social media we need to beat these":
   feedbird.com, mixbloom.com, lyfemarketing.com, 99dollarsocial.com,
   superside.com, vaynermedia.com, wearesocial.com, jellyfish.com, monks.com,
   whalar.com, viralnation.com, ignitesocialmedia.com, ogilvy.com, edelman.com.
 - **4nn** (2026-12-17) Owner handed over "Autonomous AI Company - Master Build
-  Plan", filed as `docs/direction/master-build-plan.md`: "this would help you to
-  understand what i have in mind".
+  Plan", filed as `docs/history/chat-owner-master-build-plan.md`: "this would
+  help you to understand what i have in mind".
 - **4no** (2026-12-17) Owner, answering whether the system may give credits or
   refunds: "no credits or refunds because the api cost was paid already. and our
   terms and conditions should be extremely clear about it. if someone is asking
