@@ -3,14 +3,17 @@
 import type { Form, Mix } from "./social-calendar";
 import type { SocialPiece } from "./social-order-types";
 
-type Made = Pick<SocialPiece, "kind" | "files" | "film">;
+type Made = Pick<SocialPiece, "kind" | "files" | "film" | "design">;
 const FORMS: Form[] = ["static", "carousel", "motion", "cinematic"];
 
 /** What a made piece is, or null when it is no whole form. */
 export function madeForm(p: Made): Form | null {
   if (p.kind === "post") return "static";
-  // a carousel is its cover and its slides
-  if (p.kind === "carousel") return p.files.length > 2 ? "carousel" : null;
+  // a carousel is its cover and at least one slide, as drawn
+  if (p.kind === "carousel") {
+    const frames = p.design?.slides ?? p.design?.frames ?? 0;
+    return frames > 1 ? "carousel" : null;
+  }
   if (!p.film || p.film.error) return null;
   if (p.film.route) return "cinematic";
   return p.film.uses ? "motion" : null;

@@ -29,7 +29,10 @@ export type PieceFilm = { file?: string; contactSheet?: string;
 export type PieceDesign = { family?: string; shape?: string;
   look?: string | null; overlay?: unknown[]; sizes?: unknown[];
   variants?: unknown[]; loop?: unknown; trend?: string; seed?: number;
-  people?: string | boolean; skipped?: string[] };
+  people?: string | boolean; skipped?: string[];
+  /** The frames drawn: a design family counts `slides`, a layout
+   * `frames`. */
+  slides?: number; frames?: number };
 
 /** Words in the order's languages alone (4yz). */
 export type Caption = Partial<Words>;
