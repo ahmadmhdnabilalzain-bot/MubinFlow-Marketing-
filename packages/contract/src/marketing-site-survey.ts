@@ -75,6 +75,9 @@ export const MarketingSiteReading = z.strictObject({
   language: marketingData(12, 0),
   headings: z.array(z.strictObject({ level: z.number().int().min(1)
     .max(6), text: marketingData(160) })).max(40),
+  /** Read by the chat's agent and not the client's own page: a
+   * rival's or a directory's. */
+  other: z.literal(true).optional(),
   /** The system the site is built on, where the page shows it. */
   system: marketingData(40).optional(),
   /** The page's words, whole: a long one is given in parts. */

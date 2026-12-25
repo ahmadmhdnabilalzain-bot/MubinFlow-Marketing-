@@ -13,6 +13,10 @@ import { t9Rig } from "./t9-kit";
 const C = "demo-bakery";
 const SITE = "https://dune-bakery.example/";
 const INSTA = "https://www.instagram.com/dunebakery";
+// what the client wrote: the addresses that may be opened
+const GIVEN = ["dune-bakery.example", "dune-bakery.example/gone",
+  "instagram.com/dunebakery", ...Array.from({ length: 80 },
+    (_, i) => `dune-bakery.example/p${i}`)];
 
 const read = (address: string, more: Record<string, unknown> = {}) => ({
   address, status: 200, title: "Dune", description: "Bread",
@@ -36,7 +40,7 @@ async function rig(pages: Record<string, unknown>) {
     } };
   const ports = { ...r.ports, site };
   return { ports, asked,
-    b: marketingBrowser({ ports, client: C, order: "o1" }) };
+    b: marketingBrowser({ ports, client: C, order: "o1", given: GIVEN }) };
 }
 
 describe("the chat agent's browser", () => {
@@ -72,7 +76,9 @@ describe("the chat agent's browser", () => {
     const { b, asked } = await rig({
       [INSTA]: read(INSTA, { wall: true, text: "Log in" }) });
     expect((await b.open(INSTA)).text).toContain("behind a sign-in");
-    expect((await b.open(`${INSTA}/`)).text).toContain("once");
+    // the refusal is final, a slash more or less
+    expect((await b.open(`${INSTA}/`)).text)
+      .toContain("behind a sign-in");
     expect(asked).toHaveLength(1);
   });
 
@@ -91,13 +97,15 @@ describe("the chat agent's browser", () => {
           posts: [{ captionData: "New oven" }] }) } as never;
       const p = { ...ports, publicFigures: figures };
       const a = await marketingBrowser({ ports: p, client: C,
-        order: "o3" }).open(INSTA);
+        order: "o3",
+        given: GIVEN }).open(INSTA);
       expect(asked).toEqual([{ platform: "instagram",
         handle: "dunebakery" }]);
       expect(a.text).toContain("1200");
       expect(a.text).toContain("New oven");
       expect(await marketingBrowseCount(p, C, "o3"))
-        .toEqual({ reads: 1, looks: 0, figures: 2, micros: 5640 });
+        .toEqual({ reads: 1, looks: 0, figures: 1, listings: 0, searches: 0,
+          micros: 5640 });
     });
 
   it("counts what a refused read of a source still cost", async () => {
@@ -109,10 +117,12 @@ describe("the chat agent's browser", () => {
         message: "no posts here" }) } as never;
     const p = { ...ports, publicFigures: figures };
     const a = await marketingBrowser({ ports: p, client: C,
-      order: "o4" }).open(INSTA);
+      order: "o4",
+      given: GIVEN }).open(INSTA);
     expect(a.text).toContain("no such account");
     expect(await marketingBrowseCount(p, C, "o4"))
-      .toEqual({ reads: 1, looks: 0, figures: 1, micros: 1880 });
+      .toEqual({ reads: 1, looks: 0, figures: 1, listings: 0, searches: 0,
+        micros: 1880 });
   });
 
   it("counts every call of the order, the refused ones included",
@@ -121,7 +131,8 @@ describe("the chat agent's browser", () => {
       await b.open(SITE);
       await b.open(`${SITE}gone`);
       expect(await marketingBrowseCount(ports, C, "o1"))
-        .toEqual({ reads: 2, looks: 0, figures: 0, micros: 0 });
+        .toEqual({ reads: 2, looks: 0, figures: 0, listings: 0,
+          searches: 0, micros: 0 });
     });
 
   it("has no ceiling, and reads a page only once", async () => {
@@ -136,32 +147,113 @@ describe("the chat agent's browser", () => {
 
   it("gives a long page whole, in parts", async () => {
     const long = `${"bread ".repeat(12_000)}THE-END`;
+    // parts are numbered, and joined they are the page
     const { b, asked } = await rig({
       [SITE]: read(SITE, { text: long }) });
     const one = JSON.parse((await b.open(SITE)).text);
-    expect(one.more).toBeGreaterThan(0);
-    let all = one.text, next = one.more;
-    while (next !== undefined) {
-      const part = JSON.parse((await b.open(SITE, next)).text);
-      all += part.text;
-      next = part.more;
+    expect(one.parts).toBeGreaterThan(1);
+    let all = one.text;
+    for (let p = 2; p <= one.parts; p++) {
+      all += JSON.parse((await b.open(SITE, p)).text).text;
     }
     expect(all).toBe(long);
     expect(asked).toHaveLength(1);
   });
 });
 
-describe("in the chat", () => {
-  it("the agent's turn carries its browser, counted per order",
+describe("the company's Google listing", () => {
+  it("is given to the agent, not kept; its price and id are",
     async () => {
-      const { chat, seen, r } = await chatRig([() =>
-        ({ say: "Hello. What is your business called?" })]);
-      const o = await chat.start({ client: "demo-bakery", order: "o9",
+      const { ports } = await rig({});
+      const told: number[] = [];
+      const listing = async () => ({ ok: true as const, micros: 40_000,
+        places: [{ id: "ChIJx", name: "Dune", address: "1 Demo St",
+          phone: "04", hours: [], rating: 4, ratings: 2, website: null,
+          status: "OPERATIONAL", mapsAddress: null, reviews: [] }] });
+      const b = marketingBrowser({ ports, client: C, order: "o6",
+        listing, told: () => { told.push(1); } });
+      const a = await b.find("Dune Dubai");
+      expect(a.text).toContain("1 Demo St");
+      expect(a.text).toContain("Google");
+      expect(told).toHaveLength(1);
+      const uses = await ports.store.list(C, "web-use");
+      expect(JSON.stringify(uses)).not.toContain("1 Demo St");
+      expect(await marketingBrowseCount(ports, C, "o6"))
+        .toMatchObject({ listings: 1, micros: 40_000 });
+    });
+
+  it("says so where none is connected", async () => {
+    const { b } = await rig({});
+    expect((await b.find("Dune")).text).toContain("not connected");
+  });
+});
+
+describe("in the chat", () => {
+  it("the agent's turn carries its browser, over what the client wrote",
+    async () => {
+      const { chat, seen, r } = await chatRig([
+        () => ({ say: "Hello. What is your business called?" }),
+        () => ({ say: "Thank you. What do you sell?" })]);
+      await chat.start({ client: "demo-bakery", order: "o9",
+        service: "website" });
+      await seen[0]!.browse!.open(SITE);
+      expect((await marketingBrowseCount(r.ports, "demo-bakery", "o9"))
+        .reads).toBe(0);
+      const said = await chat.reply("demo-bakery",
+        `We are Dune Bakery, see ${SITE}`);
+      expect(said.ok, (said as { message?: string }).message).toBe(true);
+      await seen[1]!.browse!.open(SITE);
+      expect((await marketingBrowseCount(r.ports, "demo-bakery", "o9"))
+        .reads).toBe(1);
+    });
+
+  it("sends a reply back that says an unread page was checked",
+    async () => {
+      const { chat, seen } = await chatRig([
+        () => ({ say: "I checked dune-bakery.example and it is fine." }),
+        () => ({ say: "What is your business called?" })]);
+      const o = await chat.start({ client: "demo-bakery", order: "o8",
         service: "website" });
       expect(o.ok, (o as { message?: string }).message).toBe(true);
-      expect(seen[0]!.browse).toBeDefined();
-      await seen[0]!.browse!.open(SITE);
-      expect(await marketingBrowseCount(r.ports, "demo-bakery", "o9"))
-        .toEqual({ reads: 1, looks: 0, figures: 0, micros: 0 });
+      expect(seen).toHaveLength(2);
+      expect(seen[1]!.notice).toContain("was not read");
     });
+});
+
+describe("what the browser will not open", () => {
+  it("an address nobody gave, and no search words with a number",
+    async () => {
+      const { ports, asked } = await rig({ [SITE]: read(SITE) });
+      const searched: string[] = [];
+      const b = marketingBrowser({ ports, client: C, order: "o7",
+        given: ["dune-bakery.example"], search: async (w) => {
+          searched.push(w);
+          return { ok: true, micros: 1880, results: [{ title: "Dune",
+            address: "https://news.example/dune" }] };
+        } });
+      const bad = await b.open("https://x.example/?phone=0501234567");
+      expect(bad.text).toContain("not opened");
+      expect((await b.search("Dune 050 123 4567")).text)
+        .toContain("refused");
+      expect((await b.search("Dune budget AED")).text).toContain("refused");
+      expect(searched).toEqual([]);
+      await b.search("Dune Bakery Dubai");
+      await b.open("https://news.example/dune");
+      expect(asked.map((x) => x.address))
+        .toEqual(["https://news.example/dune"]);
+    });
+
+  it("files a page that is not the client's apart", async () => {
+    const rival = "https://rival.example/";
+    const { ports } = await rig({ [SITE]: read(SITE),
+      [rival]: read(rival) });
+    const b = marketingBrowser({ ports, client: C, order: "o5",
+      own: SITE, given: [SITE, rival] });
+    await b.open(SITE);
+    await b.open(rival);
+    const l = await ports.store.list(C, "site-reading");
+    expect(l.ok && Object.fromEntries(l.records.map((x) =>
+      [x.record.address, x.record.other === true])))
+      .toEqual({ [SITE]: false, [rival]: true });
+  });
 });

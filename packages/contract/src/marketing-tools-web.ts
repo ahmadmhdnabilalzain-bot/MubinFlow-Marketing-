@@ -6,7 +6,7 @@ import { z } from "zod";
 import {
   MARKETING_SITE_WIDTHS, MarketingSiteWidthSchema,
 } from "./marketing-tools-check";
-import { MarketingClientId } from "./marketing-product-ids";
+import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { MARKETING_RUNAWAY_CHARS, Timestamp }
   from "./primitives";
 import { MARKETING_URL_CHARS } from "./marketing-bounds";
@@ -87,7 +87,8 @@ export const MarketingWebUse = z.strictObject({
   task: z.string().min(1).max(120),
   n: z.number().int().min(1),
   /** `public_figures`: a wired source asked for a profile (5dq). */
-  tool: z.enum(["web_read", "web_capture", "public_figures"]),
+  tool: z.enum(["web_read", "web_capture", "public_figures",
+    "places", "search"]),
   // bound: url: the longest address the tool opens
   address: z.string().min(1).max(MARKETING_WEB_LIMITS.maxAddressChars),
   at: Timestamp,
@@ -95,6 +96,11 @@ export const MarketingWebUse = z.strictObject({
   /** `public_figures` only: what the call could have cost, in
    * millionths of a dollar. */
   micros: z.number().int().min(0).optional(),
+  /** Why the address was not read; final for the chat (5dq). */
+  refused: marketingData(400, 0).optional(),
+  /** `public_figures` only: what the source answered, used again
+   * instead of paying twice. */
+  answer: marketingData(200_000, 0).optional(),
   /** `web_capture` only: this call was a glance (one look). */
   glance: z.literal(true).optional(),
   /** `web_read` only: the social profile addresses the page linked.

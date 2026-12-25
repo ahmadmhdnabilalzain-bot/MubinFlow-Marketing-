@@ -49,7 +49,8 @@ export const INTAKE_CHAT_TOOLSET = "intake-chat";
 export const INTAKE_CHAT_TOOLS = ["knowledge_search", "read", "grep",
   "reply", "verdict"] as const;
 /** The agent's own reads, given where the host has a browser. */
-export const INTAKE_BROWSE_TOOLS = ["web_open", "web_look"] as const;
+export const INTAKE_BROWSE_TOOLS = ["web_open", "web_look",
+  "web_find", "google_listing"] as const;
 
 const PROFILE_CHAT_RULES = "`profile` is what this client already gave "
   + "or said, in any order or chat, with where each line came from. Never "

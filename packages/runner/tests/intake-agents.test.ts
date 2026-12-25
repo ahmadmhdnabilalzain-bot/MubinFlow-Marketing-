@@ -141,7 +141,9 @@ describe("the intake agent's own browser (LEDGER 5dq)", () => {
   const browse = { open: async (a: string) => ({ text: `page ${a}`,
     images: [] }), look: async (a: string, view: string) => ({
     text: `look ${a} ${view}`, images: [{ path: "/p.png",
-      mediaType: "image/png" }] }) };
+      mediaType: "image/png" }] }),
+    search: async () => ({ text: "", images: [] }),
+    find: async () => ({ text: "", images: [] }) };
 
   it("opens, looks and searches the web when it is given one",
     async () => {
@@ -160,7 +162,8 @@ describe("the intake agent's own browser (LEDGER 5dq)", () => {
       await agent({ ...input, browse });
       expect(seen[0]!.tools.map((t) => t.name))
         .toEqual(expect.arrayContaining(["web_open", "web_look"]));
-      expect(seen[0]!.native).toEqual(["web_search"]);
+      // search is the host's, so that its words are checked and paid
+      expect(seen[0]!.native).toEqual([]);
       expect(seen[0]!.system).toMatch(/your own browser/);
     });
 

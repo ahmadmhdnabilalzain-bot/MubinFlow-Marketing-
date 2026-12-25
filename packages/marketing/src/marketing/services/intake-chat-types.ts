@@ -104,6 +104,10 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   reader?: MarketingIntakeReader; survey?: SurveyOptions;
   /** Makes the agent's looks into pictures it can be shown. */
   pictures?: MarketingBrowserConfig["pictures"];
+  /** The company's Google listing, where a host has it connected. */
+  listing?: MarketingBrowserConfig["listing"];
+  /** A web search by public name, trade and place, where connected. */
+  search?: MarketingBrowserConfig["search"];
   /** Looks at a picture the client hands over (runnerIntakeLooker). */
   looker?: MarketingIntakeLooker;
   /** The social form record's answers; organic-social is gated by the

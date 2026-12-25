@@ -20,7 +20,7 @@ import {
   Failed, launch, load, window, type SiteLookOptions,
 } from "./session";
 import { systemOf } from "./system";
-import { signInWall } from "./wall";
+import { signInWall, unread } from "./wall";
 
 const CONTROLS = new RegExp("[\\u0000-\\u0008\\u000b-\\u001f\\u007f-\\u009f"
   + "\\u202a-\\u202e\\u2066-\\u2069]", "g");
@@ -108,9 +108,12 @@ async function readPage(o: SiteLookOptions, page: Page, net: Net,
     const secs = o.seconds ?? MARKETING_SITE_LIMITS.seconds;
     const status = await load(page, a.url, net, secs * 1000);
     if (!allowed.includes(new URL(page.url()).hostname.toLowerCase())) {
-      return { address, refused: "the page left the client's own site" };
+      return { address, refused: "the page left the client's own site "
+        + `for ${page.url().slice(0, 400)}` };
     }
     const wall = await signInWall(page, status, a.url);
+    const why = wall === null ? await unread(page, status) : null;
+    if (why !== null) return { address, refused: why };
     const got = await page.evaluate(readCheap);
     const system = await page.evaluate(systemOf);
     const read = MarketingPageRead.safeParse(deep({ ...got, status,

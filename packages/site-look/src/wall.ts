@@ -26,3 +26,23 @@ export async function signInWall(page: Page, status: number,
   }
   return null;
 }
+
+const CHALLENGE = new RegExp("just a moment|verify (that )?you are (a )?"
+  + "human|are you a robot|attention required|access denied|checking "
+  + "your browser", "i");
+
+/** A bot check shown in place of the page, or null. */
+export async function botCheck(page: Page) {
+  const seen = await page.evaluate(() => ({ title: document.title,
+    words: (document.body?.innerText ?? "").slice(0, 600) }));
+  return CHALLENGE.test(seen.title) || (seen.words.length < 300
+    && CHALLENGE.test(seen.words))
+    ? "a bot check, not the page: not read" : null;
+}
+
+/** Why the page is no reading of the site: an error answer or a bot
+ * check; null when it is one. */
+export async function unread(page: Page, status: number) {
+  return status < 200 || status >= 300
+    ? `the page answered ${status}: not read` : botCheck(page);
+}
