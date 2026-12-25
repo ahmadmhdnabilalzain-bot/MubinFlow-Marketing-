@@ -80,6 +80,27 @@ async function screens(change) {
   return { talk: held.talks.at(-1), asked };
 }
 
+test('screen check: the director is ruled and must choose anew', async () => {
+  const run = async (change) => {
+    const held = { rounds: [], talks: [] };
+    const screens = ['home', 'list'].map((id) => ({ id,
+      bytes: Buffer.from(id) }));
+    await chooseViews({ name: 'P', does: 'runs work', screens }, { held,
+      ask: async (q) => {
+        if (q.seat === 'talk') return { text: ofTask(q.system, q.task) };
+        if (q.seat === 'choose') {
+          const id = change && q.task.includes(RULED) ? 'list' : 'home';
+          return { text: JSON.stringify({ views: [id], why: 'work' }) };
+        }
+        if (q.seat === 'read') return { text: '{"says":"a list"}' };
+        return { text: '{"verdict":"vague","why":"unclear"}' };
+      } }).catch(() => {});
+    return held.talks[0];
+  };
+  assert.ok(!(await run(false)).acted);
+  assert.ok((await run(true)).acted);
+});
+
 test('screen choice: the same views again are not acted', async () => {
   const r = await screens(false);
   assert.ok(r.asked.at(-1).includes(RULED));

@@ -113,8 +113,9 @@ async function checked(p, ask, held) {
     },
     ...seats,
     // it does not stand: the director chooses again, as ruled
-    act: async (order, t) => (await chosen(p, ask, held, t,
-      `${again(held.rounds.at(-1))}\nThe manager ruled: ${order}`)).why });
+    act: onNewWork(() => held.rounds.at(-1).views, async (order, t) =>
+      (await chosen(p, ask, held, t,
+        `${again(held.rounds.at(-1))}\nThe manager ruled: ${order}`)).why) });
 }
 
 /** The director takes the reading or asks for another choice; three
