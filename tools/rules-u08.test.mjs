@@ -201,6 +201,8 @@ function countryCounts() {
     { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n')
     .filter((f) => /\.(md|json|mjs)$/.test(f)
       && !/sources\.md$|templates\/|ledger-|rules-register/.test(f)
+      // file paths only, made by tools/file-map.mjs
+      && !/^org\/file-map/.test(f)
       && !/taste\/library\/logos|knowledge-pool/.test(f));
   const out = {};
   for (const n of names) {

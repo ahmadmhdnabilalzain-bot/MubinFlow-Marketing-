@@ -175,6 +175,7 @@ export const HISTORY = [
   ['org/acceptance/', 'acceptance records'],
   ['lab/', 'experiments'],
   ['jobs/', 'built jobs'],
+  ['org/file-map', 'file paths only, made by tools/file-map.mjs'],
 ];
 
 /** History whose lines may name a removed thing but may not miscount the
