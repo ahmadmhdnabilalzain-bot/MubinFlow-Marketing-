@@ -1,12 +1,12 @@
 # Handover
 
-Updated: 2026-12-25T16:05Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T16:22Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5dp, 25 Dec, the owner awake)
+## THE ORDER IN FORCE NOW (5db to 5ds, 25 Dec, the owner awake)
 
 One to three: proof, merge, the same proof on `main`; then four, then five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
@@ -42,30 +42,30 @@ JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 45a4f07c; run 51805423496 on
 599138e1 (13 red, sorted by M); next join, then the whole check. FROZEN
 (P counts, R reads); names out of here; briefs deleted; PR 69; proof.
 TELL HIM: call costs; comments have no reply door; old faults. HE DECIDES:
-accounts connected before or after payment (asked 16:03); ad pictures; HubSpot,
-Zoho; online payment on shops; "we check our delivery".
+ad pictures; HubSpot, Zoho; shop payment; "we check our delivery".
+HIS ORDERS POINT BY POINT: docs/owner-orders.md (5ds), marks by the lead only.
+NEW, 5dq 5dr 5ds: first chat (brief w-intake-study): list 2ezDMnL8xJ6wTHvFRw
+`w-intake-list`, browser 2cubj9sbXTYXePY6LW `w-intake-browser`, cold reader
+2ea827aggcuDG88VCF; no limit ends a talk 2fnRiF7RtmfAjEJtiw `w-no-limits`;
+old ways 2g3XogYceJ7Gevey7p `w-old-ways`; file map 2ghZ3bdpHXz6ykAPau
+`w-file-map` (brief w-whole-read). Accounts are connected AFTER payment.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
-All below is saved and idle. Next was the Insurance Brokers page (5da).
 - BASE for everybody: shape 14a0964ad (folders, MAP.md, keeper of the
   blacklist 2h6vEg2TPHVr8PMwfr) and entry check 90778deaa
   (2frjvC9Vsj5nDnysax): being made one hash. List of pages, tried, read,
   used: `node tools/clean-pool-entry.mjs list`.
-- GUIDES (brief w-clean-pool-making), branches claude/w-make-*:
-  ACCEPTED: speed 46b5d1f41, materials and fonts 067b39a76, motion
-  6b9b79259 (last points), toolkit 877a2a964 (three page moments owed).
+- GUIDES, claude/w-make-*. ACCEPTED: speed 46b5d1f41,
+  materials 067b39a76, motion 6b9b79259, toolkit 877a2a964 (3 moments).
   LAST ROUND: 3d 49add73525 (2cvSqbjkouBDFxWoxZ), blender with fast
   (2hBYo7KRZM45uJYybX). OPEN: pictures d1facbbf3, a layers page, then
   words (2eb935Cr4Z9qFP4P54); secure 2exNjLwqZJhxYgDZXN; hosting PDF
   2hKLrfyvKazbrxJKRR (ten mends).
-- RAISE, the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh: paused.
-- DOOR 2gGuUdgGoSbJAAd6Tj, BLOCK 2fXQKsK8mej718dWpP, EXAM
-  2h8mbnDrnYyNx9sKv6: paused; live runs only on the lead's word.
-- Rules 5cu to 5cy stand in LEDGER.md; briefs w-site-one-picture-maker,
-  w-open-talk, w-clean-up, w-ban-attack; font 2fcmHqKT2ComYMwMTz.
-- ASKED HIM 23:41Z, no answer yet: Nano Banana 3 test pictures under 5
-  dollars to prove the guide (5cm against 5cs). Never assume yes.
+- RAISE (Fable) 2eidjGs1rxH3kY7Ezh, DOOR 2gGuUdgGoSbJAAd6Tj, BLOCK 2fXQKsK8mej718dWpP
+  and EXAM 2h8mbnDrnYyNx9sKv6: paused.
+- Rules 5cu to 5cy: LEDGER.md; font 2fcmHqKT2ComYMwMTz.
+- ASKED HIM, open: Nano Banana 3 test pictures under 5 dollars (5cs).
 Then the look of the apps, then the website (5cl). NO PICTURE, FILM OR 3D
 IS MADE meanwhile (5cm). Claude: Sonnet and Opus 5.6 only (5bm).
 
@@ -225,7 +225,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5dm. A push of notes alone: [skip ci].
+- next ledger number: 5dt. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 
