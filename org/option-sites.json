@@ -109,6 +109,12 @@
  "exempt": [
   {
    "dir": "tools/lib",
+   "file": "cards-drop-talk.mjs",
+   "export": "answerDrops",
+   "why": "talks each dropped item out and returns those that come back"
+  },
+  {
+   "dir": "tools/lib",
    "file": "second-read.mjs",
    "export": "choiceOf",
    "why": "reads the seat's own choice of road from its answer; no options"
