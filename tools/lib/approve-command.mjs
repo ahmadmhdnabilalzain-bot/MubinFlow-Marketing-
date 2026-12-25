@@ -9,7 +9,8 @@ import { loadApprovals, matterOf } from './approvals.mjs';
 import { startProblems } from './step-loop.mjs';
 import { seatAsk } from './approval-seats.mjs';
 import { isVisual } from './seat-eyes.mjs';
-import { decidedElsewhere, makerOnRecord, remaker } from './approve-remake.mjs';
+import { decidedElsewhere, makerOnRecord, namingStep,
+  remaker } from './approve-remake.mjs';
 import { refuse } from './make-util.mjs';
 import { orderLook } from './order-look.mjs';
 
@@ -39,7 +40,8 @@ function problems(order, subject, opts, matrix, deps) {
   }
   if (art) {
     const { needs } = deps.needsOf(subject, order);
-    bad.push(...startProblems(subject, order.signed ?? [], needs));
+    bad.push(...startProblems(subject, order.signed ?? [], needs)
+      .map(namingStep));
     // a ruling on the piece must reach the one who does it
     if (!makerOnRecord(order, subject)) {
       bad.push(`approve: no record of ${subject} names the seat that made `
