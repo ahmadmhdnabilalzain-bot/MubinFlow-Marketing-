@@ -18,7 +18,7 @@ import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
 import { marketingToldCut } from "./told-cut";
-import { marketingKeyedId } from "./common";
+import { marketingTalkOldOwed } from "./talks-before";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
 type Agent = MarketingTask["agent"];
@@ -89,10 +89,6 @@ function holds(c: MarketingTalk & { order?: string | undefined },
   return c.order === undefined || order === null || c.order === order;
 }
 
-/** The id of the talk that asks an old, open question anew. */
-export const marketingTalkAnewId = (client: string, old: string) =>
-  marketingKeyedId("consult-anew", client, old);
-
 /** The talks not confirmed that hold this order, as a sentence that
  * refuses delivery, or null. A talk that tells no order holds every
  * one. Without a job number, `of` names the order. */
@@ -104,11 +100,11 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
     : got?.ok ? got.record.order : null;
   const all = await ops.list(client, "consult");
   if (!all.ok) return UNREAD;
-  const ids = new Set(all.records.map((r) => r.record.id));
-  // an old open question holds until it is asked anew; then that talk
+  // an old question holds until it is asked anew; then that talk does
+  const old = new Set((await marketingTalkOldOwed(ops,
+    all.records.map((r) => r.record))).map((c) => c.id));
   const l = { records: all.records.filter(({ record: c }) =>
-    (marketingTalkBefore(c) ? c.state === "open"
-      && !ids.has(marketingTalkAnewId(client, c.id))
+    (marketingTalkBefore(c) ? old.has(c.id)
       : c.state !== "confirmed" && !c.noHold) && holds(c, job, order)) };
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "

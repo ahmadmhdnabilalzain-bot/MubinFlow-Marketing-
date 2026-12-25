@@ -6,9 +6,12 @@ and is never written that way again. The journal is not rewritten.
 - Read: the store's one upgrade step (`stored-upgrade.ts`), run on every
   read and on replay, gives it the channel `consult` and no turns.
 - A talk with no turns: nothing waits on it, no move is made in it, it
-  confirms nothing. Answered: finished. Open: it holds delivery until
-  its asker's new talk, with the same question, is confirmed.
-- Tests: `tools/old-consult.test.mjs`.
+  confirms nothing. Open or answered, its asker never confirmed: on an
+  order not delivered it holds until a new talk is confirmed. An
+  answered one's new talk carries the question and answer as an event.
+  On a delivered order both stay records and hold nothing.
+- Tests: `tools/old-consult.test.mjs`, `old-consult-ruling.test.mjs`,
+  `packages/host-pg/tests/old-consult.test.ts`.
 
 ## Walk on a copy of the site order (25 December 2026, no paid call)
 

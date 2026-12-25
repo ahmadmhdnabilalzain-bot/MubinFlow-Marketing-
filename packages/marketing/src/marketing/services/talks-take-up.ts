@@ -2,7 +2,7 @@
 // an ended, cancelled or finished task never ends or strands a talk.
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkBefore, marketingTalkOpen, marketingTalkWaits,
+  marketingTalkOpen, marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
@@ -10,9 +10,8 @@ import {
   type MarketingStoreOps,
 } from "../ports";
 import { marketingHandOverLeft } from "./talks-a";
-import {
-  marketingTalkAnewId, marketingTalkFollow, type MarketingTalkAfter,
-} from "./talks";
+import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
+import { marketingTalkAnewId, marketingTalkOldOwed } from "./talks-before";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
@@ -49,22 +48,29 @@ export async function marketingTalksLeftBy(tx: MarketingStoreOps,
   return null;
 }
 
-/** An open question from before the talk rule, never confirmed: its
- * asker's own words open a new talk on the matter, once, and the
- * colleague gets the task to answer it. */
+/** A question from before the talk rule, never confirmed, asked anew
+ * once. Unanswered: the asker's own words open it and the colleague
+ * answers. Answered: the question and answer of then are an event on
+ * it, and the asker confirms or asks again. */
 async function anew(tx: Tx, old: MarketingTalk, now: string) {
   const id = marketingTalkAnewId(old.client, old.id);
   if ((await tx.get(old.client, "consult", id)).ok) return false;
   const asked = await tx.get(old.client, "task", old.askerTask);
   if (!asked.ok) return false;
   const { jobNumber, period } = asked.record;
+  const then = old.state === "answered"
+    ? `Asked before the talk rule and never confirmed. The question: `
+      + `"${old.question}" The answer ${old.to} gave then: `
+      + `"${old.answer}"` : undefined;
   const t = marketingTalkOpen({ id, client: old.client,
     channel: "consult", opener: old.asker, to: old.to,
-    question: old.question, askerTask: old.askerTask,
-    consultTask: old.consultTask, n: old.n, jobNumber }, now);
+    question: then ?? old.question, askerTask: old.askerTask,
+    consultTask: old.consultTask, n: old.n, jobNumber,
+    ...(then ? { event: "opener" as const } : {}) }, now);
   const { options, ref, jobRef } = old;
   const made = await tx.create(old.client, "consult", { ...t,
-    matter: old.id, ...(options ? { options } : {}),
+    question: old.question, matter: old.id,
+    ...(options ? { options } : {}),
     ...(ref ? { ref } : {}), ...(jobRef ? { jobRef } : {}) });
   const got = await tx.get(old.client, "consult", id);
   if (!made.ok || !got.ok) return false;
@@ -75,10 +81,11 @@ async function anew(tx: Tx, old: MarketingTalk, now: string) {
 /** Every such question of a client; how many were asked anew. */
 async function askAnew(store: MarketingStore, client: string,
   now: string): Promise<number> {
-  const l = await store.list(client, "consult", (c) =>
-    marketingTalkBefore(c) && c.state === "open");
+  const l = await store.list(client, "consult");
+  const owed = l.ok ? await marketingTalkOldOwed(store,
+    l.records.map((r) => r.record)) : [];
   let done = 0;
-  for (const { record } of l.ok ? l.records : []) {
+  for (const record of owed) {
     const r = await store.transaction(client, async (tx) =>
       marketingOk({ done: await anew(tx as Tx, record, now) }));
     if (r.ok && r.done) done += 1;
