@@ -10,7 +10,8 @@ import {
   marketingTalkDue, marketingTalkEvent, marketingTalkNoDue,
   marketingTalkNoes, marketingTalkOpen, marketingTalkRefused,
   marketingTalkRule, marketingTalkRuled, marketingTalkRuler,
-  marketingTalkSilent, marketingTalkUnheard,
+  marketingTalkSilent, marketingTalkUnclear, marketingTalkUnheard,
+  marketingTalkVague,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
 
@@ -138,25 +139,31 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
 
 const said = (r: string | MarketingTalkRuling) =>
   typeof r === "string" ? r : r.words;
-/** A ruling counts with its words and, as an object, its flag. */
-const ruled = (r: string | MarketingTalkRuling) => spoke(said(r))
-  && (typeof r === "string" || typeof r.stands === "boolean");
 
-/** The manager's ruling put on the talk; a ruler with nothing to say
- * throws, every time, and is not called past its askings. */
-async function rule(t: MarketingTalk, by: string,
+/** The manager's ruling put on the talk. One with nothing to say, or
+ * with no word on whether the work stands, throws every time; neither is
+ * bought past its count. */
+async function rule(was: MarketingTalk, by: string,
   seats: MarketingTalkSeats, now: () => string,
   keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
-  const { talk, got } = await marketingTalkAsk(t, by, () => seats.rule(t),
-    ruled, now, keep);
-  if (got === null) {
-    throw new Error(`talk ${t.id}: ${by} gave no words, or did not say `
-      + "the work stands or not");
+  let talk = was;
+  while (!marketingTalkUnclear(talk, by)) {
+    const a = await marketingTalkAsk(talk, by, () => seats.rule(talk),
+      (r) => spoke(said(r)), now, keep);
+    talk = a.talk;
+    const got = a.got;
+    if (got === null) throw new Error(`talk ${was.id}: ${by} gave no words`);
+    if (typeof got === "string" || typeof got.stands === "boolean") {
+      const next = took(marketingTalkRule(talk, by, clip(said(got)), now(),
+        typeof got === "string" ? undefined : got.stands));
+      await keep(next);
+      return next;
+    }
+    talk = marketingTalkVague(talk, by, now());
+    await keep(talk);
   }
-  const next = took(marketingTalkRule(talk, by, clip(said(got)), now(),
-    typeof got === "string" ? undefined : got.stands));
-  await keep(next);
-  return next;
+  throw new Error(`talk ${was.id}: ${by} did not say whether the work `
+    + "stands or not; it waits for a person");
 }
 
 /** A talk the channel gives up on before its third round goes up. */
