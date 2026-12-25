@@ -63,7 +63,7 @@ Use when the work is local and the result is sales or visits.
 
 ## Codes: source, QR, store visits
 
-- One code or link per channel and per creator: a promo word, a
+- One code or link per channel: a promo word, a
   short link with its own tracking, a first WhatsApp message that is
   pre-written ("Hi, code S12") and is counted by the code.
 - A QR per placement (poster, screen, bag, table). Each QR opens a
@@ -95,8 +95,7 @@ group. If the sample is below this, report the direction, not a lift.
 
 ## Honest wording
 
-- Rung 3: "Of 612 sign-ups, 214 (35 per cent) came through creator
-  codes."
+- Rung 3: "Of 612 sign-ups, 214 (35 per cent) came through the Instagram link."
 - Rung 4: "In the test area jobs rose 18 per cent against the control
   (about 40 a week); the control moved with the test area for 12 weeks
   beforehand."

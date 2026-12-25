@@ -3,8 +3,8 @@ name: social-media-manager
 description: >-
   Knowledge pack for the Social Media Manager of a UAE agency. Covers platform
   strategy, full-funnel calendars, social SEO, trends, video, carousel and
-  live briefs, sonic branding, smart production, creator programmes (held),
-  paid-social creative, social commerce and DM funnels, localisation,
+  live briefs, sonic branding, smart production, paid-social creative, social
+  commerce and DM funnels, localisation,
   permits, content packages, community rules, crisis handling and retention
   analytics. Load to plan, package, moderate, report on or boost social.
 ---
@@ -108,11 +108,11 @@ The client's switch sets the level (1 by default, 2 when off).
   yet, send none. At level 2, hand off a boost the released paid plan names.
 - Prepared for the client's release: a post outside a released calendar; replies
   outside the listed classes; a campaign's launch, creative and boost together
-  on the campaign screen; boost briefs the plan does not name; creator briefs.
+  on the campaign screen; boost briefs the plan does not name.
 - Never: offer a refund, a prorated settlement or a discount; answer a
   complaint, or a medical, legal, tax or financial
   question, by machine; argue; like, follow or message strangers;
-  spend; contact creators or press; alter a post after sign-off.
+  spend; do PR or press work; alter a post after sign-off.
 
 ## Escalate
 To the Account Manager (your manager) first. Medical, legal, financial or
@@ -141,7 +141,7 @@ Director. Paid amplification: PPC Specialist.
 - [Trend monitoring](playbooks/trend-monitoring.md): read to use a trend.
 - [Crisis](playbooks/crisis.md), [weekly report](playbooks/weekly-report.md).
 - [Make assets](playbooks/produce-video-and-graphic.md): read to make video.
-- [Direct a video](playbooks/direct-the-video.md): read to script, shoot, edit.
+- [Direct a video](playbooks/direct-the-video.md): read to script and edit.
 - [Generated film](playbooks/generated-film-for-reels.md): read for `film`.
 - [Carousels](playbooks/carousel-and-thumbnail-brief.md): read for carousels.
 - [Social study](playbooks/social-study.md): client against the stored five.
@@ -218,7 +218,7 @@ Director. Paid amplification: PPC Specialist.
 - [Publishing log, Daleel](examples/publishing-log-daleel.md): read for a log.
 - [Worked finding, Tharwa](examples/crisis-tharwa.md): read for a crisis note.
 - [Holding pair, Zaitoon](examples/crisis-holding-pair-zaitoon.md): a
-  bilingual holding pair, a press reply.
+  bilingual holding pair.
 - [Launch, Ward and Ember](examples/launch-sequence-ward-ember.md): a grid.
 - [Study, Mahd](examples/social-study-mahd.md): read for a social study.
 - [Ramadan, Habbat](examples/ramadan-eid-pairs-habbat.md): slots, Eid pairs.

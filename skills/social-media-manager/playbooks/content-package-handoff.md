@@ -68,8 +68,8 @@ Effort: 45 minutes per month of content.
 
 - For an item the client posts by hand, the pack states, per
   platform, what the client must do that a scheduled post would have
-  carried: set the cover frame, add the paid partnership label where a creator
-  or partner is involved [S15005], apply the AI label where realistic
+  carried: set the cover frame, add the paid partnership label where a partner
+  is involved [S15005], apply the AI label where realistic
   AI is in the piece [S15006][S15007], and schedule inside the
   platform's limits [S145].
 - A watermark added by another tool makes the post unoriginal for
@@ -96,4 +96,3 @@ hand-off note. A pack the client can post without a call is finished.
   if the client still prefers files, this hand-off.
 - A client who asks the agency to post: that is the service itself,
   inside the package price. Not an extra.
-- A package with a creator piece: the label step spelled out.

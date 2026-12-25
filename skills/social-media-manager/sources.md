@@ -2296,18 +2296,6 @@ page was opened.
 - supports: an account pretending to be you or someone you know can be
   reported through the Help Center impersonation route
 
-## S15011
-- title: Post-level permissioning (Partnership Ads)
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/post-level-permissioning
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: brands can restrict who may tag them in the paid
-  partnership label and keep an approved-creator list; creators give
-  permission per post to promote organic branded content as
-  partnership ads
-
 ## S15013
 - title: How to recover and secure a hacked Instagram profile
 - publisher: Instagram Help

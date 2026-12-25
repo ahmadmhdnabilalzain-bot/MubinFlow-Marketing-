@@ -97,5 +97,5 @@ reels need 200 on a professional account [S144]).
 
 - A home brand with four hours a week: one platform and a pilot. Not
   three.
-- A fee or creator in the plan: client approval through the account
+- A fee in the plan: client approval through the account
   manager first.

@@ -26,8 +26,8 @@ Sources are S5300 to S5313 in the [sources](../../sources.md).
   video, or to diagnose where it loses people.
 - [Caption rules](caption-rules.md): read for caption length, the
   "more" cut, line breaks and two-language blocks.
-- [Podcast and audio clips](audio-clips.md): read to cut clips from a
-  talk, a LIVE, a Space or a video podcast.
+- [Audio and talk clips](audio-clips.md): read to cut clips from a talk, a
+  LIVE or a Space.
 - [Accessibility settings](accessibility-settings.md): read for alt
   text, captions, contrast and hashtag capitals on each post.
 

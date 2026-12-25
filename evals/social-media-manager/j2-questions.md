@@ -34,8 +34,7 @@ File: library/j2/kpi-tree.md
 ### J2-Q4 (basic)
 What is the starting organic floor in the budget split?
 
-Expected: At least 25 per cent, because paid and creators both need owned
-content.
+Expected: At least 25 per cent, because paid needs owned content.
 
 File: library/j2/budget-split.md
 
@@ -50,12 +49,11 @@ tracking and lift tests.
 File: library/j2/budget-split.md
 
 ### J2-Q6 (selection)
-A new local brand with no reviews has AED 40,000 and a landing page.
-Paid-heavy or creator-heavy, and why not the other?
+A new local brand has AED 40,000 and a landing page. Where does the split
+start, and why not all paid?
 
-Expected: Creator-heavy with organic proof first. Paid-heavy reaches a cold
-audience with no proof, so it converts poorly; reviews and creators supply the
-trust.
+Expected: 40 / 60 organic to paid. All paid leaves no owned content to
+amplify, below the 25 per cent organic floor.
 
 File: library/j2/budget-split.md
 
@@ -68,7 +66,7 @@ not at week 2.
 File: library/j2/budget-split.md
 
 ### J2-Q8 (expert)
-A creator bucket and a paid bucket report views per dirham. Why is that
+An organic bucket and a paid bucket report views per dirham. Why is that
 comparison wrong?
 
 Expected: Views are not the job; compare cost per primary result from the KPI

@@ -42,8 +42,8 @@ bursts rather than switching off [S7801].
 
 A Ras Al Khaimah beach café. Sales rise in the cooler months and at Eid.
 Bursts: a late-autumn reopening, Ramadan evenings, Eid weekend, National Day.
-Base all year: the 16-piece package, four a week. Summer: a loyalty
-drive and review replies, no paid reach.
+Base all year: the 16-piece package, four a week. Summer: review replies, no
+paid reach.
 
 ## Choosing
 

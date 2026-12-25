@@ -55,7 +55,7 @@ has owner, asset status and time; the queue holds at least a week.
 
 ## Worked mini-example
 
-Rimal Roastery: 16 posts a month. One shoot day (8 reels), one
+Rimal Roastery: 16 posts a month. One filming day (8 reels), one
 design run (4 carousels), 2 text posts, 2 reserve posts. Cards move
 across the board weekly; the roaster is on camera for the day only.
 
