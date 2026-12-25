@@ -509,6 +509,18 @@
    ]
   },
   {
+   "why": "the change check: a seat judges and talks; it makes nothing",
+   "files": [
+    "tools/lib/adjust-check.mjs"
+   ]
+  },
+  {
+   "why": "the film bar: the judge seat and its talk; it makes nothing",
+   "files": [
+    "tools/lib/film-bar-door.mjs"
+   ]
+  },
+  {
    "why": "one-word brief check, not a generation",
    "files": [
     "apps/web/scripts/w-c8-chat-run.ts"

@@ -481,6 +481,7 @@
     "tools/lib/app-look/build.mjs",
     "tools/lib/app-look/review.mjs",
     "tools/lib/app-look/judging.mjs",
+    "tools/lib/talk-seat.mjs",
     "tools/lib/talk-seats.mjs"
    ]
   },
@@ -1107,6 +1108,7 @@
     "only names a door in code; no agent is reached"
    ],
    "files": [
+    "tools/lib/talk-report.mjs",
     "packages/connect-crm/src/zoho-token.ts",
     "packages/connect-meta/src/ad-library.ts",
     "packages/connect-shopify/src/read.ts",
@@ -1208,6 +1210,11 @@
     "agent is reached"
    ],
    "files": [
+    "tools/talk-probes/approval-kit.mjs",
+    "tools/talk-probes/interaction-score.mjs",
+    "tools/talk-probes/interaction-trial.mjs",
+    "tools/talk-probes/module-review.mjs",
+    "tools/talk-probes/rule-read.mjs",
     "tools/talk-probes/app-look.mjs",
     "tools/talk-probes/comment-reading.mjs",
     "tools/talk-probes/copy-review.mjs",
