@@ -5,7 +5,8 @@ import { MARKETING_ARABIC_REVIEWERS } from "./marketing-product-review";
 import { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
 import { marketingSeatsAbove } from "./marketing-seats";
 import {
-  MarketingLedgerPoint, MarketingPoint, MarketingPointAnswer,
+  MarketingChange, MarketingFiledPoint, MarketingLedgerPoint,
+  MarketingPointAnswer,
   MarketingPointClose, MarketingPointId, MarketingSection,
 } from "./marketing-points";
 import {
@@ -35,7 +36,7 @@ const Review = z.strictObject({
   date: IsoDate,
   note: text(1, 500).optional(),
   /** The points this review raises; the verdict follows from them. */
-  points: z.array(MarketingPoint).optional(),
+  points: z.array(MarketingFiledPoint).optional(),
   /** How it closed its own earlier blocking points. */
   closes: z.array(MarketingPointClose).optional(),
   /** The sections its department rests on: a later version that
@@ -67,6 +68,8 @@ const OpenItem = z.strictObject({
   due: IsoDate.optional(),
   /** The point of the ledger this item records, when it does. */
   point: MarketingPointId.optional(),
+  /** The change asked; every item of a return has it. */
+  change: MarketingChange.optional(),
 });
 
 /** The open item of another document that a fix pass answers. */

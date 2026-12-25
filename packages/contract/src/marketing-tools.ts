@@ -240,6 +240,12 @@ export const MarketingSignoffDecideInput = z.strictObject({
   if (v.decision === "return" && v.openItems.length === 0) {
     fail(ctx, ["openItems"], "a return lists at least one open item");
   }
+  v.openItems.forEach((o, i) => {
+    if (v.decision === "return" && o.change === undefined) {
+      fail(ctx, ["openItems", i, "change"], "say where, what is wrong, "
+        + "what it must become, how and what stays");
+    }
+  });
   if (v.kind === "release" && v.decision !== "pass") {
     fail(ctx, ["decision"], "a seat releases a document or leaves it; "
       + "a return is a sign-off's");

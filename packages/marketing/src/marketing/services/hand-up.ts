@@ -1,7 +1,9 @@
 // A matter handed up travels whole (LEDGER 5dp): what happened, on which
 // piece, the words of both sides, what is asked and the way on. Whoever
 // gets it needs nothing else to act. All words are quoted as data.
-import type { MarketingTask } from "@payroll/contract";
+import {
+  marketingPointWords, type MarketingTask,
+} from "@payroll/contract";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingFitTodo, marketingQuoted } from "./orchestrator-todo";
@@ -36,7 +38,9 @@ export async function marketingOtherSides(ops: MarketingStoreOps,
       && d.envelope.version === ref.version);
     for (const { record: d } of l.ok ? l.records : []) {
       for (const p of d.envelope.ledger ?? []) {
-        if (p.state === "open") out.push({ by: p.by, words: p.text });
+        if (p.state === "open") {
+          out.push({ by: p.by, words: marketingPointWords(p) });
+        }
       }
       for (const r of d.envelope.reviews) {
         if (r.note !== undefined) out.push({ by: r.by, words: r.note });

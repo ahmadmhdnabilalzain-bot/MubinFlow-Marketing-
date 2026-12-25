@@ -3,6 +3,7 @@
 // history, in order, with who did it. A write of a record and its
 // history entry is one transaction: both are kept or neither.
 import {
+  marketingPointWords,
   MARKETING_REVISION_ROUNDS,
   MarketingStoredDocument, marketingDocumentStorageKey,
   MARKETING_OLD_COPY, marketingIsOldCopy,
@@ -296,7 +297,8 @@ export function marketingRaisePoint(env: Env, k: Key, by: By,
     ? { refuse: "that point exists" }
     : { next: { ...r, findings: r.findings + 1,
       points: [...r.points, { ...p, status: "open" as const }] },
-    kind: "point-raised", ref: p.id, what: `${p.id}: ${p.text}` });
+    kind: "point-raised", ref: p.id,
+    what: `${p.id}: ${marketingPointWords(p)}` });
 }
 
 /** The maker answers a point with a fix or a reason. */

@@ -1,5 +1,6 @@
 // Shared by the tests of the review point, override and return talks:
 // a strategy under review, and the real tool host driven seat by seat.
+import { change } from "../change-parts";
 import { marketingToolHost, marketingTalkHold }
   from "../../../src/marketing";
 import {
@@ -40,9 +41,10 @@ export async function seat(r: Rig, agent: string, kind: string,
 }
 
 export const note = (id: string, words = `Note ${id}.`) =>
-  ({ id, text: words, rule: "the checklist line", kind: "note" as const });
+  ({ id, ...change(words), rule: "the checklist line",
+    kind: "note" as const });
 export const block = (id: string, words = `Fix ${id}.`) =>
-  ({ id, text: words, rule: "the checklist line",
+  ({ id, ...change(words), rule: "the checklist line",
     kind: "blocking" as const, ground: "fact" as const });
 
 export async function review(r: Rig, v: number, more: object) {
@@ -55,9 +57,11 @@ export async function decide(r: Rig, v: number, decision: "pass"
     point: string })[]; closes?: object[] } = {}, by = SIGNER) {
   const call = await seat(r, by, "sign-off", v);
   return call("signoff_decide", { ref: REF(v), kind: "sign-off",
-    decision, openItems: (more.items ?? []).map((i) => ({
-      owner: MAKER, due: "2026-12-20",
-      ...(typeof i === "string" ? { item: i } : i) })),
+    decision, openItems: (more.items ?? []).map((i) => {
+      const o = typeof i === "string" ? { item: i } : i;
+      return { owner: MAKER, due: "2026-12-20", ...o,
+        ...(decision === "return" ? { change: change(o.item) } : {}) };
+    }),
     ...(more.closes ? { closes: more.closes } : {}) });
 }
 

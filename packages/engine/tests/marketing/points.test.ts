@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { change } from "./change-parts";
 import {
   marketingCarryOver, marketingChangedSections, marketingSignPoints,
   marketingUnanswered,
@@ -13,7 +14,8 @@ const e = MARKETING_ARTIFACTS.find((a) => a.id === "win-plan")!;
 const who: string = e.reviewers[0]!;
 const D = "2026-12-04";
 const blocking = (id: string, ground = "fact", section = "summary") =>
-  ({ id, text: "t", rule: "r", kind: "blocking" as const, ground, section });
+  ({ id, ...change("t"), rule: "r", kind: "blocking" as const, ground,
+    section });
 const move = (m: Record<string, unknown>) =>
   m as unknown as MarketingMove;
 const review = (env: ReturnType<typeof envelope>, extra: object,

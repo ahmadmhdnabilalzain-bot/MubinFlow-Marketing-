@@ -3,7 +3,7 @@
 // ledger forward and which agreed reviewers need not be asked again.
 // Pure: the host reads the stored versions and passes what it finds.
 import type {
-  MarketingEnvelope, MarketingLedgerPoint, MarketingPoint,
+  MarketingChange, MarketingEnvelope, MarketingLedgerPoint, MarketingPoint,
   MarketingPointClose,
 } from "@payroll/contract";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
@@ -161,15 +161,16 @@ export function marketingReturnProblem(env: MarketingEnvelope, by: string,
  * point the maker answers. Of each earlier reason the signer said:
  * settled, or not and then it stays open. */
 export function marketingReturnPoints(env: MarketingEnvelope, by: string,
-  items: readonly string[], closes: readonly MarketingPointClose[] = []):
+  items: readonly MarketingChange[],
+  closes: readonly MarketingPointClose[] = []):
   { ledger: MarketingLedgerPoint[] } {
   // an approver's return counts no round, so its ids are taken
   const used = new Set((env.ledger ?? []).map((p) => p.id));
   let n = (env.returns ?? 0) + 1;
   while (used.has(`s${n}-1`)) n += 1;
   const own = items.map((t, i): MarketingLedgerPoint => ({
-    id: `s${n}-${i + 1}`, by: by as MarketingLedgerPoint["by"],
-    version: env.version, text: t.slice(0, 300),
+    ...t, id: `s${n}-${i + 1}`, by: by as MarketingLedgerPoint["by"],
+    version: env.version,
     rule: "the signer's return", kind: "blocking", state: "open" }));
   const how = new Map(closes.map((c) => [c.point, c.how]));
   const old = (env.ledger ?? []).map((p): MarketingLedgerPoint => {

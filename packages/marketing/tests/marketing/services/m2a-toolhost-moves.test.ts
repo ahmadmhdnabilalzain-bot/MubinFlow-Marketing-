@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { change, changed } from "../change-parts";
 import {
   CLIENT, m2aRig, runFor, said, storeDoc, submission,
   getDoc,
@@ -25,7 +26,8 @@ const decide = async (r: Rig, agent: string, kind: string, decision:
   string, openItems: unknown[] = [], step = kind === "approval"
   ? "approve" : "sign-off") => ASK(await (await runFor(r, agent, step,
   "marketing-strategy")).host.call("signoff_decide", { client: CLIENT,
-  ref: REF, kind, decision, openItems }));
+  ref: REF, kind, decision, openItems: decision === "return"
+    ? changed(openItems as { item: string }[]) : openItems }));
 const envelope = async (r: Rig) => {
   const g = await getDoc(r, "marketing-strategy", 1);
   if (!g.ok) throw new Error(g.message);
@@ -48,7 +50,7 @@ describe("tool host: review_record", () => {
     expect(said(await review(r, "creative-director", "change")))
       .toMatch(/^move-refused: The points make this review agree/);
     expect((await review(r, "creative-director", "change", { note:
-      "Tighten it.", points: [{ id: "cd-1", text: "Tighten it.",
+      "Tighten it.", points: [{ id: "cd-1", ...change("Tighten it."),
         rule: "the strategy is specific", kind: "blocking",
         ground: "fact" }] })).ok).toBe(true);
   });

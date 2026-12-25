@@ -216,7 +216,7 @@ export async function marketingLessonOnReturn(env: MarketingToolEnv,
   if (hit) return repeatOf(env, i, hit, row.producer);
   if (!p || !p.ground) return null;
   const evidence = `${i.ref.artifact}-v${i.ref.version}-${p.id}`;
-  const quote = marketingToldCut(p.text, 300);
+  const quote = marketingToldCut(p.wrong, 300);
   const fresh = { roles: [row.producer], artifacts: [i.ref.artifact],
     ground: p.ground };
   const open = lessons.open(run.client, marketingLessonKey(fresh));

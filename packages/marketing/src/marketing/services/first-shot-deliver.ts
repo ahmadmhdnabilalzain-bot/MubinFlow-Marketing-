@@ -3,7 +3,9 @@
 // attached taste score sheet does not pass, goes back with the
 // reviewer's points. Nothing here is a model's opinion: the sheet is
 // scored by the engine's own rule and the verdict is the reviewer's.
-import type { MarketingStoredDocument } from "@payroll/contract";
+import {
+  marketingPointWords, type MarketingStoredDocument,
+} from "@payroll/contract";
 import { marketingTasteScore } from "@payroll/engine/marketing";
 
 const REVIEWER = "quality-reviewer";
@@ -16,7 +18,7 @@ string | null {
   const last = own[own.length - 1];
   if (last && last.verdict !== "agree") {
     const pts = (last.points ?? []).slice(0, 5)
-      .map((p) => p.text).join(" | ");
+      .map(marketingPointWords).join(" | ");
     return `below the quality reviewer's pass: it goes back with the `
       + `reviewer's points${pts ? `: ${pts}` : last.note
         ? `: ${last.note}` : ""}`;

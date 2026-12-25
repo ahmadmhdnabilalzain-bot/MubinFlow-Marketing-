@@ -2,6 +2,7 @@
 // the step stayed open after its run.
 import { marketingEventTodo } from "./hand-up";
 import {
+  marketingPointWords,
   marketingVisualKindOf,
   type MarketingAgentId,
   type MarketingTask,
@@ -74,7 +75,7 @@ function returned(s: MarketingStep, v: MarketingView):
   if (judges) {
     const own = (d.envelope.ledger ?? []).filter((p) => p.by === s.by
       && p.state === "open")
-      .map((p) => `${p.id}: ${p.text}`);
+      .map((p) => `${p.id}: ${marketingPointWords(p)}`);
     return own.length === 0 ? undefined : { status: d.envelope.status,
       by: [], notes: [], own };
   }
@@ -86,7 +87,8 @@ function returned(s: MarketingStep, v: MarketingView):
     .map((r) => `${r.by} said ${r.verdict}`
       + (r.note === undefined ? "" : `: ${r.note}`));
   const blocking = (d.envelope.ledger ?? []).filter((p) =>
-    p.state === "open").map((p) => `${p.id} (${p.by}): ${p.text}`);
+    p.state === "open").map((p) =>
+    `${p.id} (${p.by}): ${marketingPointWords(p)}`);
   return { status: d.envelope.status, by, notes, blocking };
 }
 

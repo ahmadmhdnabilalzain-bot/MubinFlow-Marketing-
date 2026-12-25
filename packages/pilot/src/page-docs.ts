@@ -1,4 +1,5 @@
 // The documents, in the order they were made.
+import { marketingPointWords } from "@payroll/contract";
 import type { RunData } from "./page-data";
 import { esc, fold, kv, section, verbatim } from "./page-html";
 
@@ -22,7 +23,8 @@ export function pointsBlock(e: Rec): string {
   if (led.length === 0 && ans.length === 0) return "";
   const row = (p: Rec) => `<tr><td>${esc(p.id)}</td><td>${esc(p.by)}`
     + `</td><td>${esc(p.kind)}${p.ground ? ` (${esc(p.ground)})` : ""}`
-    + `</td><td>${esc(p.text)}<br><span class=n>${esc(p.rule)}</span></td>`
+    + `</td><td>${esc(marketingPointWords(p))}`
+    + `<br><span class=n>${esc(p.rule)}</span></td>`
     + `<td>v${esc(p.version)}</td><td>${esc(STATE[p.state] ?? p.state)}`
     + `${p.closedBy ? ` by ${esc(p.closedBy)} in v${esc(p.closedIn)}` : ""}`
     + `${p.notFixed ? `, kept ${esc(p.notFixed)} time(s)` : ""}</td></tr>`;

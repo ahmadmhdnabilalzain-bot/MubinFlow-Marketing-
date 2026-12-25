@@ -5,6 +5,7 @@
 // is told the decision and its reason, and confirms having it. The
 // record and the rules are the core's (engine talks.ts).
 import {
+  marketingPointWords,
   type MarketingPointClose,
   MARKETING_ARABIC_REVIEWER, type MarketingArtifactSubmitInput,
   type MarketingEnvelope, type MarketingLedgerPoint,
@@ -63,7 +64,7 @@ function fresh(c: Ctx, p: Point, channel: "review-point" | "return" |
   const id = talkId(c, p);
   const job = c.d.jobNumber ?? c.env.run.task.jobNumber;
   return { ...marketingTalkOpen({ id, client: c.env.run.client, channel,
-    opener: p.by, to, question: `${p.id}: ${p.text}`,
+    opener: p.by, to, question: `${p.id}: ${marketingPointWords(p)}`,
     ...(job === undefined ? {} : { jobNumber: job }),
     ...(own === undefined ? {} : { answered: own }) }, c.at.now),
   ref: refOf(c.d) };

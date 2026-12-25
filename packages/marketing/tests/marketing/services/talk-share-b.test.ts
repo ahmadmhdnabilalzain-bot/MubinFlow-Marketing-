@@ -1,5 +1,6 @@
 // Review points, overrides and returns are talks that end only on the
 // opener's confirmation, through the real tool host.
+import { changed } from "../change-parts";
 import { describe, expect, it } from "vitest";
 import { marketingConsultSteps } from "../../../src/marketing";
 import { CLIENT, PERIOD } from "./m2a-kit";
@@ -247,8 +248,8 @@ describe("return: the signer says of each reason", () => {
     ok(await decide(r, 1, "pass"));
     const md = await seat(r, "managing-director", "approve", 1);
     ok(await md("signoff_decide", { ref: REF(1), kind: "approval",
-      decision: "return", openItems: [{ item: "Cut the budget.",
-        owner: MAKER }] }));
+      decision: "return", openItems: changed([{ item: "Cut the budget.",
+        owner: MAKER }]) }));
     const [t] = await talks(r, "return");
     expect([t!.asker, t!.to]).toEqual(["managing-director", MAKER]);
     ok(await revise(r, 2, ["s1-1"]));
