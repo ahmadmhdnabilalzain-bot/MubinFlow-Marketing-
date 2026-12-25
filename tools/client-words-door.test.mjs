@@ -1,5 +1,5 @@
-// The client's own words and the examples they like reach a seat through
-// the one model door (LEDGER 5dp, 5dv), on a real metered call.
+// The client's own words and changes reach a seat on a real metered call
+// through the one model door (LEDGER 5dp).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,8 +9,6 @@ import { tempDir } from './lib/cards-test-kit.mjs';
 import { gatedCommand, withUsage, writeCap } from './lib/usage.mjs';
 import { orderAsk } from './lib/order-context.mjs';
 
-const SITE = 'https://liked.example/';
-const LIKE = 'the calm way it shows one loaf at a time';
 const SAID = 'we open at five and the first tray is gone by six';
 const CHANGE = 'please call the shop a bakehouse';
 
@@ -45,26 +43,10 @@ async function handed({ root, file }, role) {
   return got;
 }
 
-const BENCH = [{ id: 'b1', url: SITE, like: LIKE, dir: null }];
-
 for (const role of ['copywriter', 'web-developer', 'creative-director']) {
   test(`${role} is handed the client's own words and changes`, async () => {
     const got = await handed(orderOn(), role);
     assert.ok(got.includes(SAID), 'what the client said');
     assert.ok(got.includes(CHANGE), 'what the client changed');
   });
-
-  test(`${role} is handed the examples the client likes`, async () => {
-    for (const where of [{ order: { benchmarks: BENCH } },
-      { intake: { benchmarks: [{ url: SITE, like: LIKE }] } }]) {
-      const got = await handed(orderOn(where), role);
-      assert.ok(got.includes(SITE) && got.includes(LIKE), 'the example');
-      assert.match(got, /never copy/i);
-    }
-  });
 }
-
-test('an order with no example says nothing of examples', async () => {
-  assert.doesNotMatch(await handed(orderOn(), 'copywriter'),
-    /examples the client/i);
-});

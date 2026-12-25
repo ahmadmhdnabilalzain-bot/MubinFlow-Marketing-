@@ -8,7 +8,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { materialsText } from "./order-materials.mjs";
-import { examplesText } from "./client-benchmarks.mjs";
 import { cardsFor } from "./ledger-scope.mjs";
 import { isTalk, talkPrefix } from "./talk-core.mjs";
 import { cacheMark, cacheMarkProblems, stableOf, systemWith }
@@ -145,14 +144,13 @@ export function briefOf(order, jobsRoot, root = REPO) {
     throw new DoorRefusal(`order ${order}: the client brief (${env.date}) `
       + `is older than its latest amendment (${latest})`);
   }
-  const liked = examplesText(ord);
-  const body = `${raw}\n${JSON.stringify(amendments)}${liked}${sources}`;
+  const body = `${raw}\n${JSON.stringify(amendments)}${sources}`;
   return { sha256: sha(body), version: env.version ?? null,
     amendments: amendments.length, text: [`## The signed brief of order `
       + `${order} (version ${env.version}), with its amendments`, "",
     JSON.stringify(JSON.parse(raw)), "", "### Amendments",
     JSON.stringify(amendments),
-    "", ...[liked, sources].filter(Boolean)].join("\n") };
+    "", ...(sources ? [sources] : [])].join("\n") };
 }
 
 function moduleText(root, m, agent) {
