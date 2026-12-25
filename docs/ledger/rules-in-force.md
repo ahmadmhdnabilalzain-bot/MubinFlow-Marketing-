@@ -2848,4 +2848,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   own, on files those tasks do not change; it joins after they are on main. What
   the three tasks change is cleaned when they are joined. A test holds the two
   kept things before anything is deleted. The own website order goes as well;
-  product screenshots inside it are kept things.
+  product screenshots inside it are kept things. Every trial made before 25
+  December goes with its log: its order, pictures, runs, reports and old
+  walk-through. What was paid stays only in `spend/`.

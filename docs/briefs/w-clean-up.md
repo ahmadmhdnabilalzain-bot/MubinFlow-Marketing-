@@ -25,15 +25,33 @@ Push there only, no pull request, every push with [skip ci].
   `jobs/mubinflow-ae-site/walk-in/screens/`: if the same picture is in the
   kept folder one copy is enough, else move it there. The rest of
   `jobs/mubinflow-ae-site/` and all of `lab/w-site-mubinflow/` go, by the
-  owner's word ("Delete them too"); their `usage.jsonl` files are cost
-  records and stay, moved under `spend/` if nothing else is left beside
-  them.
-- `LEDGER.md`, `HANDOVER.md`, `docs/history/`, `spend/`, `usage` and cost
-  records, licences and credits of third-party material.
+  owner's word ("Delete them too"), logs included.
+- `LEDGER.md`, `HANDOVER.md`, `docs/history/`, `spend/`, licences and
+  credits of third-party material that stays.
 - Anything outside this repository, and git's own history.
 - What the program, an agent, a pack, a tool, a check or a test reads.
   Used means used: a path built in code counts, a name match does not
   prove either way, so read the place.
+
+## Goes by name, first (the owner, 25 December)
+
+"you will delete them with their log cause it was a mess"; "also the
+pictures they generated earlier for that decoration service and the tea they
+need to be deleted with their log"; "all previous failing tests prior
+starting the new 4 tasks we did need to be deleted".
+
+- Every trial order in `jobs/`, with its pictures, runs, reports, usage and
+  stored state. First check that what each `usage.jsonl` paid is in
+  `spend/`; a sum that is not there is reported to the lead before its file
+  goes.
+- The furniture and interiors maker's prompt set and record, the tea-house
+  pictures, posts, concepts and films, with their runs, verdicts and
+  reports, wherever they lie. A tea picture that a test or the app reads is
+  `later`. The Marketing screenshots that show them: leave, the lead asks.
+- The lab runs of trials before 25 December.
+- Walk-throughs of the old way in `tests/journeys/` that fail or are parked:
+  listed by name with the reason, deleted after the join, never before.
+  An automatic check of a living part is not one of them.
 
 ## How
 
