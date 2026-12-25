@@ -116,3 +116,5 @@ Settled by hand, both meanings kept:
 - talk-act-null: a row for contact-talk, stopped by letGo (only a
   ruling that stands lets a fault go).
 - floors-doc: a removed seat reads "removed seat", not a code.
+- read-back-service: the page call gives `keep`, which the core now
+  requires (read-back-order.ts passes it in the product).
