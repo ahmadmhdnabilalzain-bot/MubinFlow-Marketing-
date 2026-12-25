@@ -12,6 +12,7 @@ import { serverFile } from './site-build/pages/server.mjs';
 import { oneBuild, recover } from './site-build/swap.mjs';
 import { compareBuild } from './build-match-compare.mjs';
 import { fileMatch, matchDue } from './build-match.mjs';
+import { ruledOn } from './build-ruled.mjs';
 import { buildTalks, matched } from './build-talk.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
 import { ownerJudges } from './judge-by.mjs';
@@ -128,8 +129,8 @@ const differsStill = (what) => 'the built pages still differ from the '
   + `approved picture after ${REPAIRS} repairs: ${what}`;
 
 /** The talk brought up to the latest comparison on file. */
-const heard = (ctx) => buildTalks(ctx, 'build-match',
-  matched(list(readOrder(ctx.file).buildMatch).at(-1)));
+const heard = (ctx, how) => buildTalks(ctx, 'build-match',
+  matched(list(readOrder(ctx.file).buildMatch).at(-1)), how);
 
 /** The last comparison of the build as it stands, or null. */
 function standing(order, file) {
@@ -182,6 +183,11 @@ export async function buildMatchStep(ctx) {
     await heard(ctx);
     if (entry.verdict === 'match') return { ok: true, ...built };
     if (!maker || tried(readOrder(file), 'repair').length >= REPAIRS) {
+      // no repair left: the manager rules whether the order goes on
+      if (maker) await heard(ctx, { spent: true });
+      if (ruledOn(readOrder(file), 'build-match', entry.record)) {
+        return { ok: true, ...built };
+      }
       return { ...give(file, differsStill(entry.note)), ...built };
     }
     note(file, 'repair');

@@ -10,6 +10,7 @@ import {
   buildOf, buildRecordOf, fileSha, folderSha, versionFaults,
 } from './build-folder.mjs';
 import { cardPickOf } from './concept-set.mjs';
+import { ruledOn } from './build-ruled.mjs';
 import { barCompareProblems } from './sector-bar-compare.mjs';
 import { previewOf } from './preview-flow.mjs';
 import { talkProblems } from './talks.mjs';
@@ -71,7 +72,8 @@ function entryFaults(order, m, approved, orderFile) {
   if (!approved.some((p) => p.sha256 === m.picture)) {
     out.push('build match: the compared picture is not the approved one');
   }
-  if (m.verdict !== 'match') {
+  if (m.verdict !== 'match'
+    && !ruledOn(order, 'build-match', m.record)) {
     out.push(`build match: version ${m.version} differs from the `
       + `approved picture: ${m.note}`);
   }
@@ -96,7 +98,8 @@ export function matchDue(order) {
     if (!rec || approvedPictures(order).length === 0) return false;
   } catch { return true; /* a lost picture is the step's to report */ }
   return !list(order.buildMatch).some((m) => m.verdict === 'match'
-    && m.record === rec.stamp);
+    && m.record === rec.stamp)
+    && !ruledOn(order, 'build-match', rec.stamp);
 }
 
 /** The order with one comparison filed on it. */

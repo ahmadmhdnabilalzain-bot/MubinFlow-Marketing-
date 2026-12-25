@@ -37,6 +37,10 @@ function world(over = {}) {
 
 const seat = (verdicts, asked = []) => async (q) => {
   asked.push(q);
+  if (q.task.includes('"proceed"')) {
+    return { model: 'claude-opus-5-6', costUsd: 0,
+      text: '{"proceed":false,"words":"It goes back to our own team."}' };
+  }
   const verdict = verdicts[Math.min(asked.length, verdicts.length) - 1];
   return { model: 'claude-opus-5-6', costUsd: 0,
     text: JSON.stringify({ verdict, note: 'the headline differs' }) };
