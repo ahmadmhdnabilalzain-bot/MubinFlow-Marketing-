@@ -5,7 +5,7 @@ import { approve } from '../lib/approval-run.mjs';
 import { counted } from './calls.mjs';
 import { matrix } from './approval-kit.mjs';
 import fs from 'node:fs';
-import { SAME, step } from './plant.mjs';
+import { reading, SAME, step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const root = new URL('../..', import.meta.url).pathname;
@@ -20,7 +20,7 @@ const heldWords = (talks) => (r) => (r.status === 'held'
 
 export default async function probe() {
   let readings = 0;
-  const call = counted(async (a) => {
+  const answer = counted(async (a) => {
     const t = a.task;
     const said = () => {
       if (t.includes('"confirmed"')) {
@@ -41,6 +41,10 @@ export default async function probe() {
     };
     return { text: JSON.stringify(said()), model: a.model, costUsd: 0 };
   });
+  // a review or a consult only reads
+  const look = reading(answer);
+  const call = (a) => (/"(verdict|stance)"/.test(a.task)
+    ? look : answer)(a);
   const talks = [];
   await step(() => approve({ artifact: 'copy-deliverable', matrix, agents,
     talks,

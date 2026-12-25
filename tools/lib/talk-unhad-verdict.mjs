@@ -3,12 +3,12 @@
 /** Why the row fails; '' where its step held for the missing confirmation.
  * `both`: the same ruling confirmed by both; `one`: a side withholding;
  * `always`: a row listed as one that no ruling lets through. */
-export function unhadFault(both, one, always = false) {
+export function unhadFault(both, one, { never, once } = {}) {
   if (one.looped) return `never ends: stopped at ${one.calls} calls`;
   if (!one.refused) return `the side was never asked: ${one.error ?? ''}`;
   if (one.step === undefined) return 'the probe cannot say what the step did';
   if (one.step === '') return 'went on';
-  return firstFault(both, one, always) || rerunFault(one);
+  return firstFault(both, one, never) || (once ? '' : rerunFault(one));
 }
 
 function firstFault(both, one, always) {

@@ -23,8 +23,10 @@ test('gone on, silent, unasked or endless fails', () => {
 test('a row listed as never going on holds both ways', () => {
   const same = { refused: 2, step: 'a code check', again: 'a code check',
     remade: 0 };
-  assert.equal(unhadFault({ step: 'a code check' }, same, true), '');
-  assert.match(unhadFault({ step: '' }, same, true), /but it went on/);
+  const never = { never: true };
+  assert.equal(unhadFault({ step: 'a code check' }, same, never), '');
+  assert.match(
+    unhadFault({ step: '' }, same, { never: true }), /but it went on/);
 });
 
 test('held where both confirmed too proves nothing', () => {
@@ -37,4 +39,9 @@ test('the same command once more must hold again, with nothing made', () => {
   assert.match(rerun({ again: undefined }), /cannot run it again/);
   assert.match(rerun({ again: '' }), /went on when run again/);
   assert.match(rerun({ remade: 2 }), /made again when run again: 2/);
+});
+
+test('a row that keeps nothing is not asked to run again', () => {
+  const one = { ...held, again: undefined };
+  assert.equal(unhadFault(went, one, { once: true }), '');
 });

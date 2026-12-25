@@ -44,7 +44,9 @@ async function run(name, verdicts, alike) {
   const ask = counted(seats(verdicts, alike));
   const r = await make(w, {}, inOrder(maker(one), maker(one), maker(one),
     maker(one)), ask);
-  return { r, talks: talks(), order: read(w.file) };
+  const again = async () => ({ r: await make(w, {}, inOrder(maker(one),
+    maker(one)), ask) });
+  return { r, talks: talks(), order: read(w.file), again };
 }
 
 async function unchecked(fn) {
@@ -69,8 +71,10 @@ export default async function probe() {
   // the distinctness judge never is: three rounds, then the ruling. The
   // maker here submits faults unchecked (a test-only switch), so each
   // revision reaches the judge again
-  const never = await step(() => unchecked(() => run('talk-up',
-    ['approved'], true)), (x) => (x.r.code ? x.r.out : ''));
+  let kept;
+  const never = await step(() => unchecked(async () => (kept = await run(
+    'talk-up', ['approved'], true))), (x) => (x.r.code ? x.r.out : ''),
+  () => unchecked(() => kept.again()));
   assert.match(never.r.out, /make-ruled-out/);
   return { block: recordProblems({ version: 1, talks: stuck.talks }),
     confirmed: good1.talks[0], third: never.talks[0] };

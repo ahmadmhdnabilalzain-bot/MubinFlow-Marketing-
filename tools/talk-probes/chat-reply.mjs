@@ -37,4 +37,5 @@ export default async function probe() {
   const confirmed = await run(true);
   return { block: talkProblems([{ ...confirmed, state: 'answered' }]),
     confirmed, third: await step(() => run(false)) };
+  // no `again`: a chat keeps nothing between questions
 }

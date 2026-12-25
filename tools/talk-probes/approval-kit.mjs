@@ -2,6 +2,7 @@
 // real matrix, with recorded answers only the seat named could give.
 import 'tsx';
 import { counted } from './calls.mjs';
+import { reading } from './plant.mjs';
 import fs from 'node:fs';
 import { loadApprovals } from '../lib/approvals.mjs';
 import { approve } from '../lib/approval-run.mjs';
@@ -27,7 +28,13 @@ export const seats = (by) => async (i) => (i.kind === 'review'
   ? (by[i.seat].length > 1 ? by[i.seat].shift() : by[i.seat][0])()
   : spoken(i));
 
+/** A review and a consult only read; `rework` is what makes. */
+const reads = (ask) => {
+  const look = reading(ask);
+  return (i) => (['review', 'consult'].includes(i.kind) ? look : ask)(i);
+};
+
 export const run = (o) => approve({ artifact: 'copy-deliverable', matrix,
-  agents, talks: [], ...o, ask: counted(o.ask),
+  agents, talks: [], ...o, ask: reads(counted(o.ask)),
   rework: counted(o.rework ?? (async () => {})),
   ...(o.secondRead ? { secondRead: counted(o.secondRead) } : {}) });
