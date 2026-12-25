@@ -1,18 +1,19 @@
 # Handover
 
-Updated: 2026-12-25T18:42Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T19:20Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5du, 25 Dec, the owner awake)
+## THE ORDER IN FORCE NOW (5db to 5dx, 25 Dec, the owner awake)
 
-One to three: proof, merge, the same proof on `main`; then four, then five.
+THREE MERGES (19:10Z): 1 = 23 agents, PR 69; 2 = loops + services, frozen,
+M's branch; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv, 5dw. Then four, five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
-   GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
+   merged into this branch; merge when PR 69 is green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
    80f108e4; next J 9207c8ca, E, I, N, Q, L, C, G. THE MEASURE: tools judge
    2eyGofKkN6RMWLfFJC, `w-review-loops-tools` a000bb7d (new row: what
@@ -38,9 +39,8 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
    `w-clean-docs`. Kept: screenshots of Insurance Brokers and Projects, the
    study of the 53 websites. His website order and all old trials go.
    THEN (5dn) small tests, one at a time, by his word, each run twice.
-JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` a183e09c, services in;
-whole check = run 51827732239, reds with CI 2fJsWnxv1b2qqWE2mW. FROZEN
-(P counts, R reads); names out of here; briefs deleted; PR 69; proof.
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` d2b2da5e, services in; reds
+with CI 2fJsWnxv1b2qqWE2mW. Then freeze (R reads), briefs deleted, proof.
 HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
 HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
 is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.

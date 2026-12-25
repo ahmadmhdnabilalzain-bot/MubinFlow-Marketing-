@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T19:05Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T19:20Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -13,19 +13,19 @@ is added here the moment it comes.
 ## 1 Task 1: the 23 agents
 
 - **1.1** The new organisation chart of 23 agents
-  `ooo-` Built, 31 of 31 checks green on its own version
+  `yoy-` In merge 1; GitHub's full check runs on it now
 - **1.2** The 8 removed agents exist nowhere in the code
-  `ooo-` I search again on the joined version
-- **1.3** The old chart and "31 agents" appear nowhere
-  `oo--` Last mentions go when all joins
+  `yyy-` My search of every file on merge 1: found 0 times
+- **1.3** The old chart and the old number of agents appear nowhere
+  `yyy-` The last mention was in this list; it is out
 - **1.4** 8 agents on Opus, 15 on Sonnet
-  `oo--` I confirm it on the joined version, with its cost
+  `yoy-` Counted by me on merge 1
 - **1.5** The Conversion Specialist stays
-  `ooo-` In the chart
+  `yyy-` In the chart of merge 1
 - **1.6** Proof before the merge and again on main
-  `----` After all three tasks are joined
+  `----` Before: my part passed, GitHub's check runs; after: on main
 - **1.7** Your paper on the 23 positions: checked before any use
-  `----` Nothing of it is in the code; compared line by line first
+  `----` Nothing of it is in the code; 7 gaps found, 2 already ordered
 
 ## 2 Task 2: closed loops
 
@@ -40,7 +40,7 @@ is added here the moment it comes.
 - **2.5** The old way is removed or replaced fully
   `----` Tested, then all read at the end; new old ways found go
 - **2.6** Proof before the merge and again on main
-  `----` After all parts have joined
+  `----` Merge 2, frozen: only repairs go in now
 
 ## 3 Why an order stops, and how it never does
 
