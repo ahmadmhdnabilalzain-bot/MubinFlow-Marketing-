@@ -4,8 +4,9 @@
 // session, no Anthropic key, no batch route), and the ranked preflight
 // (blind readers, `preflightMaker`) looks at them before the client
 // sees the preview. A paid order never receives canned text: with no
-// door, no signed brief, or no usable answer the maker throws, and the
-// machine holds the order under that reason and tries again.
+// door, no signed brief, or a filing that does not fit its shape, the
+// maker throws, and the machine holds the order under that reason and
+// tries again.
 import { ALWAYS_CAPPED, CAP, ONE_EACH } from "./ads-zernio-words";
 import {
   marketingAdLanguages, marketingPositioningBlock, type MarketingAdsForm,

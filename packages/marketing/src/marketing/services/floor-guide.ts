@@ -206,7 +206,7 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
   let draft: MarketingFloorDraft;
   let said: string;
   try { ({ draft, said } = await drafted(i, study, back, w)); } catch (e) {
-    r.problems.push(`the writer gave no usable answer: ${String(e)}`);
+    r.problems.push(`the writer's draft did not come: ${String(e)}`);
     return { next: "held", why: r.problems[0] as string };
   }
   r.problems.push(...codeProblems(draft, study));
@@ -244,7 +244,7 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
     draft = talks.apply(draft);
     r.refused = sent.filter((v) => talks.refusedOpen(v.id));
   } catch (e) {
-    r.problems.push(`the check gave no usable answer: ${String(e)}`);
+    r.problems.push(`the check did not finish: ${String(e)}`);
     return { next: "held", why: r.problems.at(-1) as string };
   }
   if (r.refused.length === 0) {

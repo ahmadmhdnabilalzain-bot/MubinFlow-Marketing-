@@ -46,6 +46,6 @@ export function modelAsk(session: ModelSession, tries = 3): Ask {
       if (p.success) return p.data;
       why = `${end.reason} ${end.error ?? p.error.issues[0]?.message ?? ""}`;
     }
-    throw new Error(`no usable answer to ${name}: ${why}`);
+    throw new Error(`${name} was not filed: ${why}`);
   };
 }
