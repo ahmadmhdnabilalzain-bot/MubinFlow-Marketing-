@@ -161,11 +161,14 @@ describe("team-queue: the raiser confirms the decision", () => {
         ruled ||= t.ruler !== undefined;
         return { words: "again" };
       } });
-    const t = await talk(s);
+    let t = await talk(s);
     expect(ruled).toBe(true);
     expect(t.ruler).toBe("managing-director");
+    // ruled: the matter is not reopened, and a "no" confirms nothing
+    expect(t.state).toBe("answered");
+    await run(s, seats(true));
+    t = await talk(s);
     expect(t.state).toBe("confirmed");
-    // after the ruling the raiser's "not settled" no longer reopens it
     expect(kinds(t).slice(-3)).toEqual(["managing-director:ruling",
       "operations-manager:confirm", "account-manager:confirm"]);
     expect(asked.filter((a) => a === "decide:account-manager"))

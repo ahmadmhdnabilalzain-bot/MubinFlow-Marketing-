@@ -88,9 +88,10 @@ async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
     }
     const c = await seats.confirm(t, who);
     if (c === null) return null;
-    // after a ruling neither side can refuse it
-    return c.settled || t.ruler !== undefined
-      ? marketingTalkConfirm(t, who, clip(c.words), now)
+    if (c.settled) return marketingTalkConfirm(t, who, clip(c.words), now);
+    // after a ruling the matter is not reopened, and a "no" is not a
+    // "yes": nothing is filed and the seat is asked again
+    return t.ruler !== undefined ? null
       : marketingTalkAgain(t, who, clip(c.words), now);
   } catch (x) {
     console.error(`talk ${t.id}: ${who} was not moved: ${String(x)}`);

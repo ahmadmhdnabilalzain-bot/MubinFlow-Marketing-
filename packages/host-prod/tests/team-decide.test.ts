@@ -12,6 +12,7 @@ import { listQueue } from "../src/team-queue";
 const AT = "2026-12-24T10:00:00.000Z";
 const say = (act: string, more: object = {}) =>
   JSON.stringify({ act, words: "the record shows it", ...more });
+const yes = JSON.stringify({ settled: true, words: "that settles it" });
 const EN = "Your website is taking longer. We are trying again now.";
 const AR = "يستغرق موقعكم وقتاً أطول. نحاول مرة أخرى الآن.";
 
@@ -81,7 +82,6 @@ describe("a waiting matter is decided by a seat", () => {
 });
 
 describe("the seat whose matter it is confirms the decision", () => {
-  const yes = JSON.stringify({ settled: true, words: "that settles it" });
   it("asks it, and holds delivery until it has answered", async () => {
     const quiet = await rig({ "account-manager": say("retry") },
       "launch-stuck", "operations-manager");
@@ -190,4 +190,29 @@ describe("the team talk holds the seats' own words and no others", () => {
     expect(await r.item()).toMatchObject({ state: "open", takenBy: null,
       log: [] });
   });
+});
+
+describe("after a ruling", () => {
+  it("tells the seat the ruling stands, and holds until it says it has it",
+    async () => {
+      const r = await rig({}, "launch-stuck", "operations-manager");
+      const systems: string[] = [];
+      let settled = false;
+      const d: DecideDeps = { ...r.d, seat: async () => async (a) => {
+        if (a.seat !== "operations-manager") {
+          return { text: a.system.includes("the ruling stands") ? yes
+            : say("hold") };
+        }
+        systems.push(a.system);
+        return { text: JSON.stringify({ settled, words: "as I see it" }) };
+      } };
+      await decideMatters(d);
+      await decideMatters(d);
+      expect(systems.at(-1)).toContain("the ruling stands");
+      expect(await marketingTalkHold(r.store, "cafe"))
+        .toContain("waits for operations-manager");
+      settled = true;
+      await decideMatters(d);
+      expect(await marketingTalkHold(r.store, "cafe")).toBeNull();
+    });
 });

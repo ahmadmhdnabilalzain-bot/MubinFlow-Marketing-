@@ -126,4 +126,23 @@ describe("team-queue: a seat that gives nothing", () => {
       marketingTeamTalkId(CLIENT, "cafe/two", NOW));
     expect(two.ok && two.record.state).toBe("confirmed");
   });
+  it("after a ruling, a no is never filed as a confirmation",
+    async () => {
+      const s = await opened();
+      // the opener is not satisfied until the talk goes up and is ruled
+      await turns(s, seats([], false).of, 1);
+      const before = (await talk(s)).turns!;
+      expect(before.some((x) => x.kind === "ruling")).toBe(true);
+      expect((await talk(s)).state).not.toBe("confirmed");
+      expect(await by(s, "confirm")).not.toContain(RAISER);
+      await turns(s, seats([], false).of, 1);
+      expect((await talk(s)).state).not.toBe("confirmed");
+      expect(await marketingTalkHold(s, CLIENT)).toContain(ID);
+      const third = seats([], false);
+      await turns(s, third.of, 1);
+      expect(third.stuck).toEqual([`${RAISER},${DECIDER}`]);
+      await turns(s, seats([]).of, 1);
+      expect((await talk(s)).state).toBe("confirmed");
+      expect(await by(s, "confirm")).toContain(RAISER);
+    });
 });

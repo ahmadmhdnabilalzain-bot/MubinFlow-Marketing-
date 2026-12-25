@@ -40,13 +40,15 @@ async function queued(settled: boolean | null) {
   await marketingTeamTalkOpen(s, { client: CLIENT, key: "cafe/launch/J1",
     filed: NOW(), raiser: "operations-manager",
     decider: "account-manager", matter: "launch-stuck: it failed",
-    decision: "the launch is tried again", now: NOW() });
-  if (settled !== null) {
-    await marketingTeamTalkRun(s, CLIENT, {
-      async decide() { return "again"; },
-      async confirm() { return { settled, words: "as I see it" }; } },
-    NOW());
-  }
+    words: "I try it again", fact: "the launch is tried", now: NOW() });
+  const run = (yes: boolean) => marketingTeamTalkRun(s, CLIENT, {
+    async stuck() {},
+    async decide() { return { words: "again" }; },
+    async confirm() { return { settled: yes, words: "as I see it" }; } },
+  NOW());
+  if (settled !== null) await run(settled);
+  // never content: ruled, and then it says it has the ruling
+  if (settled === false) await run(true);
   const t = await s.get(CLIENT, "consult",
     marketingTeamTalkId(CLIENT, "cafe/launch/J1", NOW()));
   return { s, talk: t.ok ? t.record : undefined };

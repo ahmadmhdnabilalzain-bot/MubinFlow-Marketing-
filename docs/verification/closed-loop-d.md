@@ -115,6 +115,31 @@ talk confirmed: operations-manager ask | managing-director event |
   confirm
 ```
 
+After a ruling, a seat that answers "not settled" confirms nothing: it is
+told the ruling stands and the talk stays open until it says it has it.
+The opener refuses until turn five:
+
+```
+turn 1: asked account-manager, operations-manager, account-manager,
+  operations-manager, account-manager, operations-manager, managing-director,
+  operations-manager (ruled), account-manager (ruled), operations-manager
+  (ruled) | delivery HELD | team told 0 | to client 0
+turn 2: asked operations-manager (ruled) | delivery HELD | team told 0 | to
+  client 0
+turn 3: asked operations-manager (ruled) | delivery HELD | team told 1 | to
+  client 0
+turn 4: asked operations-manager (ruled) | delivery HELD | team told 1 | to
+  client 0
+turn 5: asked operations-manager (ruled) | delivery not held | team told 1 |
+  to client 0
+talk confirmed: operations-manager ask | account-manager answer |
+  account-manager event | operations-manager again | account-manager answer |
+  account-manager event | operations-manager again | account-manager answer |
+  account-manager event | operations-manager again | managing-director ruling
+  | managing-director event | account-manager confirm | operations-manager
+  confirm
+```
+
 The real preflight, which makes no call
 (`node --import tsx tools/floor-guidelines.mjs --preflight --job
 INT-floor-d`), before and after the talks' calls were counted:
