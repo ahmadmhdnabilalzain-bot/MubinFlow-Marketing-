@@ -2,7 +2,7 @@
 // declared actions, else its step's, name the craft work, and the work
 // and model name the maker's pages in org/craft-handover.json. A missing
 // guide never stops a call (4zo).
-import { actionContext, actionMap, resolve } from "./actions.mjs";
+import { actionContext, actionMap } from "./actions.mjs";
 import { actionsFor } from "./action-steps.mjs";
 import { craftFor, markOf, craftMap } from "./craft-handover.mjs";
 
@@ -12,18 +12,17 @@ const workOf = (id, map) => {
   return (id.startsWith("judge:") ? a?.judge?.craft : a?.craft)?.work;
 };
 
-/** The call's actions: its own, its step's, what its words ask for. */
-function idsOf(c, order, map, root) {
+/** The call's actions: its own and its step's. The call's words open
+ * no page: only a declared or listed step calls or judges a model. */
+function idsOf(c, order, root) {
   const context = actionContext();
   const declared = [...new Set([...context.actions ?? [],
     ...c.actions ?? []])];
   const { actions, step } = actionsFor(declared, { step: c.step,
     askStep: c.askStep, role: c.role, order, stepKind: c.stepKind }, root);
   const judged = step ? step.judge : c.stepKind === "review";
-  return resolve({ declared: actions, map, review: judged,
-    kind: c.kind ?? context.kind,
-    text: c.actionText ?? c.query ?? "",
-    ...(step ? { only: ["arabic-wording"] } : {}) });
+  return judged ? actions.map((id) => `judge:${id.replace(/^judge:/, "")}`)
+    : actions;
 }
 
 /** { block, files, fixed } of a call: the pages of each work it does,
@@ -33,7 +32,7 @@ export function makerPages(c, { order, root }) {
   const model = c.renderModel ?? actionContext().model;
   const text = c.actionText ?? c.query ?? "";
   const got = [];
-  for (const work of new Set(idsOf(c, order, map, root)
+  for (const work of new Set(idsOf(c, order, root)
     .map((id) => workOf(id, map)).filter(Boolean))) {
     const made = model ?? craftMap(root).defaultModel[work.split("-")[0]];
     if (text.includes(markOf(work, made))) continue;

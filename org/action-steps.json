@@ -36,8 +36,7 @@
     true, "actions": ["web-copy"]},
   "concept-talk": {"does": "judge", "add": true, "web": true, "actions":
     ["website-guide", "web-concept"]},
-  "talk": {"does": "judge", "add": true, "web": true, "actions":
-    ["picture-person"]},
+  "talk": {"does": "judge", "add": true, "web": true, "actions": []},
   "chat-talk": {"does": "judge", "actions": []},
   "talk-legal": {"does": "call", "artefact": "words", "add": true, "web": true,
     "actions": ["legal-page", "web-copy"]},
@@ -394,7 +393,7 @@
    "actions": ["website-guide", "picture-product"]},
   "concept-distinct": {"does": "judge", "actions": ["strategy"]},
   "approve": {"does": "judge", "actions": ["strategy"]},
-  "motion-notes": {"does": "judge", "actions": ["film-shot"]},
+  "motion-notes": {"does": "judge", "actions": []},
   "client-talk": {
    "does": "make",
    "artefact": "message",
@@ -439,9 +438,9 @@
   ["^(headline|edits|revise|route)(-|$)", "website-copy"]],
  "askSteps": {
   "locate": {"does": "judge", "actions": ["app-screen"]},
-  "read": {"does": "judge", "actions": ["picture-person"]},
-  "rewrite": {"does": "make", "actions": ["picture-person"]},
-  "lock-person": {"does": "judge", "actions": ["picture-person"]},
-  "cast": {"does": "make", "actions": ["picture-person"]},
-  "age": {"does": "judge", "actions": ["picture-person"]},
-  "judge": {"does": "judge", "actions": ["picture-person"]}}}
+  "read": {"does": "judge", "actions": []},
+  "rewrite": {"does": "make", "actions": []},
+  "lock-person": {"does": "judge", "actions": []},
+  "cast": {"does": "make", "actions": []},
+  "age": {"does": "judge", "actions": []},
+  "judge": {"does": "judge", "actions": []}}}

@@ -1,12 +1,14 @@
 // The lead's ruling under LEDGER 5dt and 5dy: a step that calls a model
-// keeps reading that model's guide, and nothing of the old pool.
+// keeps reading that model's guide, no other step does, and nothing of
+// the old pool.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { doorOf } from './lib/usage.mjs';
-import { withActions } from './lib/actions.mjs';
+import { withActions, actionMap, ROOT } from './lib/actions.mjs';
+import { recordFaults, requiredGuides } from './lib/prompt-record.mjs';
 import { systemWith, messageOf } from './lib/prompt-cache.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'maker-pages-'));
@@ -53,4 +55,57 @@ test('a task that already carries the pages is not sent them twice', () => {
   const first = sent('social-direct').k.guides;
   const again = sent('social-direct', { query: `${first}\ntask` }).k;
   assert.ok(!again.guides);
+});
+
+const json = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+const ACTIONS = actionMap().actions;
+const workful = (ids) => ids.some((x) =>
+  ACTIONS[x.replace('judge:', '')]?.craft);
+const names = (o, of) => Object.entries(o)
+  .filter(([, v]) => workful(of(v))).map(([k]) => k).sort();
+
+// Every place a maker's page can come from. Each entry calls or judges a
+// picture or film model; a new one is added here with that in view.
+const STEPS = ['card-preview', 'cards-preview', 'direct', 'social-describe',
+  'social-direct', 'social-lock', 'social-people-read',
+  'social-people-rewrite', 'social-picture', 'website-visuals'];
+const DOCS = ['generation-plan', 'website-concept-pictures',
+  'website-visuals'];
+
+test('only the listed steps get a maker page from the step table', () => {
+  const t = json('org/action-steps.json');
+  const rows = (r) => [...r.actions ?? [],
+    ...Object.values(r.byRole ?? {}).flat()];
+  assert.deepEqual(names(t.steps, rows), STEPS);
+  assert.deepEqual(names(t.askSteps, rows), []);
+  assert.deepEqual(names(t.pieces, (v) => v), []);
+  // an unlisted step of the picture maker is picture work
+  assert.deepEqual(names(t.roles, (v) => v), ['generation-specialist']);
+  assert.deepEqual(names(json('org/artifact-actions.json').artifacts,
+    (r) => r.actions), DOCS);
+});
+
+test('a talk about sites, a reference note or bare words get none', () => {
+  for (const [step, more] of [['talk', {}], ['motion-notes', {}],
+    ['no-such-step', { askStep: 'judge' }],
+    ['no-such-step', { actionText: 'a photo of the team, people' }]]) {
+    assert.deepEqual(sent(step, more).k.makerPages, undefined, step);
+  }
+});
+
+test('the picture talk declares its work, so it keeps the page', () => {
+  const { k } = sent('talk', { actions: ['picture-person', 'picture-edit'] });
+  assert.ok(k.makerPages.some((f) => /picture-nano/.test(f)));
+});
+
+test('no render is paid without the model\'s page on its record', () => {
+  for (const [, rows] of json('org/craft-handover.json').makers) {
+    assert.ok(rows.length > 0);
+  }
+  for (const model of ['nano-banana', 'seedream-5', 'muse_video_2_0',
+    'happy_wan', 'kling-4', 'veo-3', 'flux-3', 'eleven_music_v2']) {
+    const why = recordFaults({ guides: [] }, 'p', model).join();
+    assert.match(why, /lacks the guide docs\/benchmarks\/makers\//, model);
+  }
+  assert.throws(() => requiredGuides('a-new-model'), /no maker page/);
 });
