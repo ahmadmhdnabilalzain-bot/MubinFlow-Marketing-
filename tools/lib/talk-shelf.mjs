@@ -4,6 +4,7 @@
 // have the ruling.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 
 export function talkShelf(dir) {
   const file = (id) => path.join(dir,
@@ -13,7 +14,7 @@ export function talkShelf(dir) {
       ? JSON.parse(fs.readFileSync(file(id), 'utf8')) : undefined,
     put: (t) => {
       fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(file(t.id), `${JSON.stringify(t, null, 1)}\n`);
+      writeAtomic(file(t.id), `${JSON.stringify(t, null, 1)}\n`);
     },
   };
 }

@@ -2,6 +2,7 @@
 // the maker of a library piece, kept in the piece's verdict file. A
 // losing round leaves it open; the next round is the maker's new version.
 import fs from 'node:fs';
+import { writeAtomic } from './atomic-write.mjs';
 import { judgeTalk, latestTalk, upSeats } from './judge-talk.mjs';
 
 const said = (v) => (v.outcome === 'win' ? 'it beats the rival'
@@ -13,7 +14,7 @@ export async function pairTalk(file, v, { maker, say }) {
   const rec = JSON.parse(fs.readFileSync(file, 'utf8'));
   rec.talks ??= [];
   const base = `${file.split('/').pop().replace(/\.json$/, '')}/pair`;
-  const save = () => fs.writeFileSync(file,
+  const save = () => writeAtomic(file,
     `${JSON.stringify(rec, null, 1)}\n`);
   const had = latestTalk(rec.talks, base);
   // a ruling ended this piece's talk: later rounds only file verdicts

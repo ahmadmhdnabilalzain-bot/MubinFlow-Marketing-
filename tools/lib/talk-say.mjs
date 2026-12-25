@@ -4,6 +4,7 @@
 // that seat and gives its text back.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { settle } from './talks.mjs';
 
 export const FORM = {
@@ -68,7 +69,7 @@ export function heldFile(file) {
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
   held.save = () => {
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, `${JSON.stringify(held, null, 2)}\n`);
+    writeAtomic(file, `${JSON.stringify(held, null, 2)}\n`);
   };
   return held;
 }

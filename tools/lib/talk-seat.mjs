@@ -4,6 +4,7 @@
 // `say(role, step, task)` asks the seat of `role` and answers its text.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { settle } from './talks.mjs';
 
 const RECEIPT = 'You were given the material below to work from. It is '
@@ -70,7 +71,7 @@ export function fileTalks(file) {
     const filed = () => (fs.existsSync(at) ? talks : undefined);
     files.set(at, { talks, filed, save: () => {
       fs.mkdirSync(path.dirname(at), { recursive: true });
-      fs.writeFileSync(at, `${JSON.stringify(talks, null, 1)}\n`);
+      writeAtomic(at, `${JSON.stringify(talks, null, 1)}\n`);
     } });
   }
   return files.get(at);

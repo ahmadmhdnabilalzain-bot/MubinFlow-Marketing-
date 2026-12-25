@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { handOvers, runHandOvers } from './lib/hand-over.mjs';
+import { folderTalkProblems } from './lib/talk-gate.mjs';
+
+const ARTS = new URL('../org/artifacts.json', import.meta.url);
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'rev-hold-'));
+
+test('a torn talk file holds the delivery wherever it is filed', () => {
+  for (const name of ['talks.json', 'J-1-s.talks.json',
+    'talk-arabic-gate-ab.json', 'brief-signoff-talks.json']) {
+    const dir = tmp();
+    fs.writeFileSync(path.join(dir, name), '[{"asker":"copy');
+    assert.equal(folderTalkProblems(dir).length, 1, name);
+  }
+});
+
+test('a hand-over verdict already paid for is not asked again',
+  async () => {
+    const dir = tmp();
+    const file = path.join(dir, 'order.json');
+    const make = (artifact, role) => ({ kind: 'make', artifact, role });
+    const signed = (artifact) => ({ kind: 'sign-off', verdict: 'approved',
+      artifact, version: 1, files: [] });
+    fs.writeFileSync(file, JSON.stringify({ records: [
+      ...JSON.parse(fs.readFileSync(ARTS, 'utf8')).artifacts
+        .map((x) => make(x.id, x.producer)),
+      signed('cost-model'), signed('client-report'),
+      signed('ops-review')] }));
+    const list = handOvers(JSON.parse(fs.readFileSync(file, 'utf8')))
+      .filter((h) => h.reader === 'managing-director');
+    assert.ok(list.length > 1, 'one reader, several documents');
+    const asked = [];
+    let lost = true;
+    const ask = async ({ task }) => {
+      asked.push(task);
+      if (task.includes('Answer the open question')) {
+        if (lost) throw new Error('lost run');
+        return { text: 'It is monthly.' };
+      }
+      const names = [...task.matchAll(/^## (\S+) v/gm)].map((m) => m[1]);
+      return { text: JSON.stringify(Object.fromEntries((names.length
+        ? names : [list[0].artifact]).map((n, i) => [n, { words: 'ok.',
+        usable: names.length === 0 || n !== list[0].artifact }]))) };
+    };
+    await assert.rejects(runHandOvers(file, {}, { ask }), /lost run/);
+    lost = false;
+    const before = asked.length;
+    await runHandOvers(file, {}, { ask });
+    const again = asked.slice(before).filter((t) =>
+      t.includes('These documents are handed to you'));
+    assert.ok(again.every((t) => !t.includes(`## ${list[2].artifact} v`)));
+  });
