@@ -1,9 +1,12 @@
 // The creative director's review of named pages, in one call. A page
-// under the floor goes back to its writer once, with the reasons.
+// under the floor goes back to its writer with the reasons, and the
+// director reads it again (copy-review-talk) until it is confirmed.
 import { stepLifted } from './generation-lift.mjs';
 import { reviewHeld } from './gen-loop-config.mjs';
 import { SCORE_FLOOR, scoreOf } from './make-rules.mjs';
 import { baselineOf, verdictsOf } from './copy-faults.mjs';
+import { askedOf, copyTalk, sendBack } from './copy-review-talk.mjs';
+import { talkProblems } from './talks.mjs';
 
 /** Why the review may not run under the owner's hold, or null. */
 export const reviewBlocked = (cfg, orderId, root) => (!reviewHeld(cfg)
@@ -37,48 +40,49 @@ export const reviewTask = (pages, briefs) => [
     + `${JSON.stringify(p.en)}\n[END PAGE]`),
 ].join('\n\n');
 
-/** The writer's own refusal of its answer (site-seat); anything else is
- * a failure of the run. */
-const REFUSED = /still wrong after \d+ repairs/;
-
-/** One page back to its writer: the page as it now stands, and why the
- * writer refused its own text, if it did. */
-async function sendBack(page, why, rewrite) {
-  try { return { page: await rewrite(page.name, why) }; } catch (e) {
-    if (!REFUSED.test(e.message)) throw e;
-    return { page, refused: e.message };
-  }
-}
-
 /** The faults still open after these rows, for the review after this. */
 const nextBaseline = (rows, base) => (base
   ? Object.fromEntries(rows.map((r) => [r.name, { points: base[r.name].points,
     faults: [...r.open, ...r.added] }]))
   : baselineOf(Object.fromEntries(rows.map((r) => [r.name, r]))));
 
+/** A talk an earlier run left open is finished first; nothing is
+ * reviewed again meanwhile. */
+async function resumed(pages, had, io) {
+  const record = structuredClone(had);
+  const next = [...pages];
+  await copyTalk(record, next, io);
+  return { pages: next, said: '', record, baseline: record.baseline };
+}
+
 /** `io.ask(pages)` returns the review's text, against `io.baseline`'s
  * named faults when an earlier review gave them; `io.rewrite(name, why)`
- * the page written again; `io.save(record, pages)` files both as they
- * come. `had`: the record of an earlier review. */
+ * the page written again; `io.confirm(pages, faults, refused)` the
+ * director's reading of those; `io.rule` and `io.have` the talk that
+ * goes up; `io.save(record, pages)` files both as they come. `had`: the
+ * record of an earlier review. */
 export async function reviewPages(pages, had, io) {
+  if (talkProblems(had.talks).length > 0) return resumed(pages, had, io);
   const said = await io.ask(pages);
   const rows = io.baseline ? verdictsOf(said, pages, io.baseline)
     : scoresIn(said, pages.map((p) => p.name));
   const scores = Object.fromEntries(rows.map((r) => [r.name, r.score]));
   const record = { scores, sentBack: [...had.sentBack ?? []],
-    refused: {} };
+    refused: {}, talks: [...had.talks ?? []], open: {} };
   const next = [...pages];
   io.save?.(record, next);
   for (const [i, row] of rows.entries()) {
     if (row.score >= SCORE_FLOOR || record.sentBack.includes(row.name)) {
       continue;
     }
+    record.open[row.name] = askedOf(row, io.baseline);
     const got = await sendBack(next[i], row.reasons, io.rewrite);
     next[i] = got.page;
     record.sentBack.push(row.name);
     if (got.refused) record.refused[row.name] = got.refused;
     io.save?.(record, next);
   }
-  return { pages: next, said, record,
-    baseline: nextBaseline(rows, io.baseline) };
+  record.baseline = nextBaseline(rows, io.baseline);
+  if (Object.keys(record.open).length > 0) await copyTalk(record, next, io);
+  return { pages: next, said, record, baseline: record.baseline };
 }
