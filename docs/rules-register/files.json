@@ -26893,7 +26893,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/review-talk-top.test.ts",
-    "packages/engine/tests/marketing/talks-resume.test.ts"
+    "packages/engine/tests/marketing/talk-top.test.ts"
    ]
   },
   {

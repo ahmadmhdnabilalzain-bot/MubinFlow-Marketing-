@@ -185,9 +185,10 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
         JSON.stringify(now))}${noted(now)}` });
     const score = Number(jsonOf(text, 'the review').score);
     const { adjustments } = parseReview(text, []);
-    record.reviews.push({ score, adjustments });
-    return { settled: score >= P.PASS, words: `scored ${score}: ${
-      adjustments.map((a) => a.what).join('; ') || 'no point'}` };
+    const review = { score, adjustments, reply: text.trim() };
+    record.reviews.push(review);
+    // the talk holds the reviewer's own reply, never a line of ours
+    return { settled: score >= P.PASS, words: review.reply };
   };
   const remake = async () => {
     const { adjustments } = record.reviews.at(-1);

@@ -71,7 +71,7 @@ export async function judgeTalk(talks, { base, look, remake, up, handed,
     if (remake) return (await remake()) || { event: AGAIN };
     if (!arrived) return LATER;
     arrived = false;
-    return handed ? { event: handed } : AGAIN;
+    return { event: handed ?? AGAIN };
   };
   // what is judged was handed over: the maker may hand over a new one
   const whole = { handedOver: true, ...spec, ...up, id, handed: atOpen,
