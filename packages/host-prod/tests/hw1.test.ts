@@ -8,6 +8,9 @@ import {
 } from "./kit";
 
 
+const part = (h: Awaited<ReturnType<typeof host>>, id: string) =>
+  h.report().parts.find((p) => p.id === id);
+
 describe("site set-up is wired behind the staging login", () => {
   const site = { secrets: { ...FULL.secrets, "rev-user": "REV_USER",
     "rev-pass": "REV_PASS" }, site: { on: true,
