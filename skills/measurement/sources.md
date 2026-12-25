@@ -2959,7 +2959,7 @@
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: channel rules for manual, Google Ads, DV360, CM360, SA360 and
+- supports: channel rules for manual, Google Ads, CM360, SA360 and
   Merchant Center traffic; AI Assistant, Mobile Push, Paid Shopping rules;
   Unassigned; 15 June 2022 note
 

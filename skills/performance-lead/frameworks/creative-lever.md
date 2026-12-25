@@ -26,7 +26,7 @@ Two ads are different only if they differ in one of these three:
 
 - **Hook:** the first second or the first line that stops the thumb.
 - **Format:** static, short video, carousel, generated presenter to
-  camera, collection (no creator work until talent signs up).
+  camera, collection.
 - **Angle:** the reason to act (price, proof, convenience, fear of
   loss, belonging).
 

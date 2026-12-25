@@ -53,7 +53,7 @@ Second pass: consent for filming; licence wording.
 Before: "Fresh clothes for busy families."
 Why flat: frames the business by its size and the customer as busy.
 After: "Tonight's pickup. Tomorrow's perfect shirt." The van itself as
-the brand: a bold paint scheme, a tracked route, and a driver who signs
+the brand: a bold livery, a tracked route, and a driver who signs
 every bag.
 Picture: the van, big, at golden hour on a real street.
 Second pass: delivery promise matched to the schedule.

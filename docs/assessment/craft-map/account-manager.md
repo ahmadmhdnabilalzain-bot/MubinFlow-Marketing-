@@ -1,5 +1,7 @@
 # Craft map: account-manager
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M1. Scope: the one voice to the client: briefs, expectations,
 approvals, reports, scope and money conversations, escalations,
 growth and retention, for UAE businesses and their teams.
@@ -33,9 +35,8 @@ Topics: 65. Held: 65. Thin: 0. Missing: 0.
   (~playbooks/request-to-brief.md, ~checklists/brief-standard.md,
   ~checklists/brief-coverage.md)
 - HELD: Estimate and phasing of work (~frameworks/estimate-and-phase.md)
-- HELD: Standalone service orders (~playbooks/standalone-service-orders.md)
 - HELD: Scope change and change orders (~playbooks/scope-change.md,
-  ~frameworks/negotiation-scope.md, ~templates/request-routing.md)
+  ~templates/request-routing.md)
 - HELD: Working with the project manager (~frameworks/working-with-pm.md)
 - HELD: Production handover (~playbooks/production-handover.md)
 - HELD: Approvals trail (~frameworks/approvals-trail.md)
@@ -47,16 +48,11 @@ Topics: 65. Held: 65. Thin: 0. Missing: 0.
 ## 2 Presenting and persuading
 
 - HELD: Presenting a strategy (~playbooks/present-strategy.md)
-- HELD: Presenting a plan and field work
-  (~playbooks/present-the-plan-and-field-work.md)
-- HELD: Pitch support (~playbooks/pitch-support.md)
 - HELD: Recommend after assessment (~playbooks/recommend-after-assessment.md)
 - HELD: Presenting creative work and getting a decision
   (~library/g8/present-creative.md)
 - HELD: Storytelling with numbers (client reports)
   (~library/g8/numbers-storytelling.md)
-- HELD: Online and hybrid meeting craft (video, WhatsApp calls)
-  (~library/g8/remote-meetings.md)
 - HELD: Bilingual memo writing (~frameworks/bilingual-memo.md)
 - HELD: Writing for senior executives (one-page decision notes)
   (~library/g8/executive-notes.md)
@@ -73,12 +69,8 @@ Topics: 65. Held: 65. Thin: 0. Missing: 0.
   ~templates/escalation.md)
 - HELD: Feedback translation and rounds (~frameworks/feedback-translation.md,
   ~playbooks/feedback-rounds.md)
-- HELD: Negotiation craft (anchors, concessions, trades)
-  (~library/g8/negotiation-moves.md)
 - HELD: Handling a hostile, shifting or unreasonable client
   (~library/g8/difficult-client.md)
-- HELD: UAE business etiquette: meetings, hierarchy, names, hospitality
-  (~library/g8/gulf-meeting-protocol.md, ~library/g8/names-and-titles)
 - HELD: Cross-cultural client teams (Gulf, South Asian, Western, Levant)
   (~library/g8/cross-cultural-teams.md)
 - HELD: WhatsApp and messaging-app client norms (~uae.md (messaging section),
@@ -90,23 +82,16 @@ Topics: 65. Held: 65. Thin: 0. Missing: 0.
 
 ## 4 Account strategy and growth
 
-- HELD: Account plan and account health (~playbooks/account-health.md,
-  ~templates/account-plan.md)
+- HELD: Account plan and account health (~playbooks/account-health.md)
 - HELD: Account health metrics (~frameworks/account-health-metrics.md)
 - HELD: Account financials (~frameworks/account-financials.md,
   ~frameworks/commercial-basics.md)
-- HELD: Roster review (~playbooks/roster-review.md)
-- HELD: Integrated campaign leadership (~playbooks/integrated-campaign.md)
-- HELD: Partnerships and sponsorship handling
-  (~playbooks/partnerships-and-sponsorship.md)
 - HELD: Upsell, cross-sell and expansion
   (~library/g8/upsell-method.md)
 - HELD: Renewal and retention motion
   (~library/g8/renewal.md, ~library/g8/price-rise-talk)
 - HELD: Client satisfaction measurement (NPS, pulse)
   (~library/g8/client-satisfaction.md)
-- HELD: Quarterly business review
-  (~library/g8/qbr.md, ~library/g8/qbr-template)
 - HELD: Inherited accounts and billing takeover
   (~playbooks/inherited-account-and-billing.md)
 - HELD: Offboarding (~playbooks/offboarding.md)
@@ -130,8 +115,6 @@ Topics: 65. Held: 65. Thin: 0. Missing: 0.
 - HELD: Crisis communication with the client (~frameworks/bad-news-recovery.md,
   ~library/m11/client-crisis-desk.md,
   ~library/m11/playbook-run-a-client-crisis-desk.md)
-- HELD: Invoicing queries and overdue-payment conversations
-  (~library/g8/chase-payment.md, ~library/g8/invoicing-queries)
 - HELD: Contract awareness: SLAs, IP, liability as the client sees them
   (~library/g8/clause-reading.md)
 

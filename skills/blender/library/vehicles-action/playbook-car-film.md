@@ -86,7 +86,7 @@ Codec limits per platform:
 
 - Wheels roll without slide on two frames; the sign is right.
 - Shutter and position written in the job note.
-- Reflections clean; no maker's badge, grille or paint scheme copied.
+- Reflections clean; no maker's badge, grille or livery copied.
 - Speed reads without the speedometer.
 - Legal line: the film shows safe driving as dramatised; no real
   road, plate, person or brand. Guidance for marketers, not legal

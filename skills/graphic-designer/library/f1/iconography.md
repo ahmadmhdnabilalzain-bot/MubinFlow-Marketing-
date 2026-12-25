@@ -71,7 +71,7 @@ arrow, list indent, send); do not mirror a clock, a logo or a tick.
   Not for long lists; they feel heavy.
 - Duotone or colour: onboarding and marketing pages where the icon is
   a picture. Not in toolbars; colour competes with state.
-- Pictograms for print and signs: bold, filled, a clear space of one
+- Pictograms for print and signage: bold, filled, a clear space of one
   stroke width.
 
 ## Checks

@@ -2134,10 +2134,6 @@
           "model": "claude-opus-5-6"
         },
         {
-          "role": "cro-specialist",
-          "model": "claude-sonnet-5-6"
-        },
-        {
           "role": "generation-specialist",
           "model": "claude-opus-5-6"
         },
@@ -2206,7 +2202,6 @@
           "signOff": "creative-director",
           "reviewers": [
             "quality-reviewer",
-            "cro-specialist",
             "creative-director"
           ],
           "needs": [
@@ -2244,7 +2239,6 @@
         "arabic-editor",
         "copywriter",
         "creative-director",
-        "cro-specialist",
         "generation-specialist",
         "graphic-designer",
         "gulf-reader",
@@ -2367,10 +2361,6 @@
           "model": "claude-opus-5-6"
         },
         {
-          "role": "cro-specialist",
-          "model": "claude-sonnet-5-6"
-        },
-        {
           "role": "quality-reviewer",
           "model": "claude-opus-5-6"
         },
@@ -2389,7 +2379,6 @@
           "signOff": "creative-director",
           "reviewers": [
             "quality-reviewer",
-            "cro-specialist",
             "creative-director"
           ],
           "needs": [
@@ -2410,7 +2399,6 @@
       "records": [],
       "roles": [
         "creative-director",
-        "cro-specialist",
         "quality-reviewer",
         "web-developer"
       ],
@@ -4734,10 +4722,6 @@
           {
             "role": "creative-director",
             "model": "claude-opus-5-6"
-          },
-          {
-            "role": "cro-specialist",
-            "model": "claude-sonnet-5-6"
           },
           {
             "role": "generation-specialist",
@@ -7543,7 +7527,7 @@
       "id": "copywriter",
       "path": "skills/copywriter",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 6,
         "frameworks": 38,
@@ -7580,7 +7564,7 @@
       "id": "creative-director",
       "path": "skills/creative-director",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 8,
         "frameworks": 48,
@@ -8488,7 +8472,7 @@
       "id": "web-developer",
       "path": "skills/web-developer",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 11,
         "frameworks": 54,

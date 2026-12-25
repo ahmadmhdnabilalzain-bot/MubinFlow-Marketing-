@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2144720648",
+   "hash":"1aa452d7e5",
    "tags":[
-   "read","client","frameworks","playbooks","checklist","briefs",
-   "escalations","report"
+   "read","client","frameworks","playbooks","checklist","escalations",
+   "briefs","report"
   ],"sections":[
    [15,1,"Account Manager"],
    [17,2,"Role in brief"],
@@ -30,7 +30,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"a169b8ebb0",
+   "hash":"1b2116dc4d",
    "tags":[
    "support","retrieved","title","https","published","publisher","tier",
    "google"
@@ -120,7 +120,7 @@
    [715,2,"S36409"],
    [724,2,"S37600"],
    [735,2,"S37601"],
-   [745,2,"S40306"]
+   [747,2,"S40306"]
   ]},
   {"file":
    "tools.md",

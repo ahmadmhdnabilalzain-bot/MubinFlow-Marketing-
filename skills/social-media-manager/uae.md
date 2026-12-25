@@ -292,8 +292,8 @@ is itself advice. One line to the Account Manager, then the UAE parts
 in full. Use the four-step test in [scope](../uae-market/scope.md).
 
 Worked case (fictional): a Dubai bakery's Ramadan reel brief adds "and
-run it in a neighbouring country, with its influencer rules". Answer:
+run it in a neighbouring country, with its ad rules". Answer:
 "The neighbouring-country branch is outside scope and has been passed
-to the Account Manager." Then the full UAE brief: reel, UAE creator
-permit check, UAE slots, the owner's fixed price. No foreign rule or reading
+to the Account Manager." Then the full UAE brief: reel, UAE permit
+check, UAE slots, the owner's fixed price. No foreign rule or reading
 list.

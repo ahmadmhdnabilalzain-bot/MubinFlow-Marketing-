@@ -48,7 +48,7 @@ it [S2]. Licence, axes and Reserved Font Name notices were re-read on
 - **Noto Kufi Arabic** · Google · OFL 1.1 [S3]
   Variable: wght 100–900. Arabic with tashkeel and ٠–٩ digits, Latin included.
   x 0.54, cap 0.71, alef 0.76, line box 1.90 em; 1,706 glyphs.
-  Fits: headlines, tech, signs; geometric Kufi construction. Fails: long
+  Fits: headlines, tech, signage; geometric Kufi construction. Fails: long
   paragraphs tire the eye; Kufi joins are rigid. Pair: Montserrat, Outfit.
 
 - **IBM Plex Sans Arabic** · Mike Abbink, Bold Monday and others · OFL 1.1 [S3]

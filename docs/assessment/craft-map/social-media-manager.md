@@ -1,5 +1,7 @@
 # Craft map: Social Media Manager
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M3, brief u-craft-map (4gt, 4gw). Built from the profession, then compared
 with the pack. Pack: skills/social-media-manager, plus the shared packs its
 agents/social-media-manager/agent.md lists. No pack file is changed.
@@ -67,18 +69,12 @@ searches, not from every line.
 - Instagram feed, Reels, Stories, broadcast channels: held
   (playbooks/platform-instagram.md, frameworks/ranking-signals.md,
   reels-scorecard.md)
-- Facebook pages, groups and events: held
-  (library/f3/facebook-groups-and-events.md; playbooks/platform-facebook.md)
+- Facebook pages, groups and events: held (playbooks/platform-facebook.md)
 - Threads: held (playbooks/platform-threads.md)
 - Meta Business Suite, portfolios and roles: held
   (library/f3/meta-business-suite-map.md)
-- WhatsApp Business app, API and Channels: held (playbooks/platform-whatsapp.md,
-  community frameworks)
-**TikTok**
 - TikTok organic ranking, search and formats: held
   (playbooks/platform-tiktok.md)
-- TikTok Shop and LIVE gifts: held (library/f3/tiktok-shop-and-live.md)
-**YouTube**
 - Long form, Shorts, community, packaging: held (playbooks/platform-youtube.md)
 **LinkedIn**
 - Pages, personal profiles, newsletters, document posts: held
@@ -87,9 +83,8 @@ searches, not from every line.
 - Posting, lists, communities, Spaces: held (library/f3/platform-x-depth.md;
   playbooks/platform-x.md)
 **Snapchat**
-- Spotlight, Stories, lenses: held (library/f3/snap-lenses.md;
-  playbooks/platform-snapchat.md)
-**Pinterest**
+- Spotlight, Stories, lenses: held (playbooks/platform-snapchat.md)
+  **Pinterest**
 - Pins, boards, Pinterest SEO: held (playbooks/platform-pinterest.md)
 **Local**
 - Google Business Profile posts, Q and A, reviews: held
@@ -105,10 +100,6 @@ searches, not from every line.
   frameworks/retention-engineering.md)
 - Carousels and cover craft: held (playbooks/carousel-and-thumbnail-brief.md)
 - Stories sequences and stickers: held (playbooks/stories.md)
-- Live streaming and event coverage: held
-  (library/m6/live-settings-and-encoders.md, run-a-live-event.md); was thin
-  (playbooks/live-and-event-coverage.md). No per-platform live settings, encoder
-  set-up or moderation desk
 - Series and recurring formats: held (frameworks/series.md)
 - Podcast and audio clips: held (library/f3/audio-clips.md)
 **Craft**
@@ -124,28 +115,14 @@ searches, not from every line.
   frameworks/repurposing.md)
 - Accessibility on social: held (library/f3/accessibility-settings.md;
   playbooks/produce-video-and-graphic.md)
-- Video direction and on-camera coaching: held (playbooks/direct-the-video.md,
-  on-camera-direction.md)
+- Video direction and on-camera coaching: held (playbooks/direct-the-video.md)
 - AI-assisted content and its labelling: held (frameworks/ai-production.md,
   compliance/ai-generated-content.md)
 
 ### Creators
 **Creators**
-- Creator selection and fraud checks: held (frameworks/creator-scoring.md)
-- Briefs, contracts, usage rights and whitelisting: held
-  (library/j2/creator-contracts.md,
-  library/j2/rate-cards.md); was thin
-  (playbooks/creator-collaboration.md, brand-collaborations.md). No contract
-  clause set or rate card method
-- UGC and advocacy programmes: held (playbooks/ugc-and-advocacy.md,
-  creator-and-ugc-programme.md)
 - UAE advertiser permit and creator licence: held
-  (checklists/creator-and-shoot-permits.md,
-  compliance/advertiser-and-creator-permits.md)
-- Affiliate and ambassador models: held
-  (library/j2/ambassador-programmes.md); was thin
-  (ecommerce/referral-and-affiliate.md).
-  No ambassador programme design in this pack
+  (compliance/advertiser-and-creator-permits.md)
 
 ### Community
 **Community**
@@ -174,10 +151,9 @@ searches, not from every line.
 **Paid**
 - Paid social creative and boosting: held (playbooks/paid-social-creative.md,
   boost-handoff.md)
-- Partnership ads, whitelisting, Spark Ads: held
-  (library/j2/partnership-ads-steps.md); was thin (playbooks/boost-handoff.md).
-  Spark Ads and Partnership ad set-up steps thin
-**Search**
+- Partnership ads, whitelisting, Spark Ads: held; was thin
+  (playbooks/boost-handoff.md). Spark Ads and Partnership ad set-up steps thin
+  **Search**
 - Social SEO and platform search: held (frameworks/social-seo.md)
 - Hashtags and keywords: held (frameworks/hashtags-and-keywords.md)
 **Commerce**
@@ -198,9 +174,9 @@ searches, not from every line.
   playbooks/competitor-and-benchmark-watch.md)
 - Executive and client reporting: held (playbooks/weekly-report.md,
   templates/social-report.md)
-- Creator and campaign return on spend: held (library/j2/creator-roi.md);
-  was thin (frameworks/proof-and-holdout.md).
-  No creator ROI model (cost per engaged view, earned media value caveats)
+- Creator and campaign return on spend: held; was thin
+  (frameworks/proof-and-holdout.md). No creator ROI model (cost per engaged
+  view, earned media value caveats)
 
 ### Craft
 **Awards**
@@ -235,10 +211,6 @@ searches, not from every line.
 - Content approvals for regulated sectors: held
   (library/m6/sector-approvals.md); was thin (compliance/preflight-check.md).
   Sector approval chains not mapped per regulator
-- Photo and video shoot logistics on location: held
-  (library/m6/shoot-logistics.md); was thin
-  (checklists/creator-and-shoot-permits.md). Permits held; crew call sheets and
-  location rules not
 - Social team capacity and in-house training: held
   (library/m6/capacity-model.md); was missing. No capacity model or
   client-team enablement
@@ -250,8 +222,8 @@ searches, not from every line.
   rejected-tactics.md)
 - Choosing organic, paid or creator route for a goal: held
   (library/m6/choose-route-and-format.md); was thin
-  (playbooks/boost-handoff.md, creator-collaboration.md). Each route taught
-  alone; no side-by-side choice rule
+  (playbooks/boost-handoff.md). Each route taught alone; no side-by-side
+  choice rule
 - Choosing live, short video, carousel or series by brief: held
   (library/m6/choose-route-and-format.md); was thin
   (frameworks/format-by-kpi.md). Maps format to KPI; misfit cases and

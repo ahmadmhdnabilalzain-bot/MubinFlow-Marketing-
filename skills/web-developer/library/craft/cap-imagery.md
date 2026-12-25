@@ -54,7 +54,7 @@ lens and film, mood, then exclusions.
 - Camera named: "35 mm, shallow depth of field, fine film grain,
   natural colour". Real lens words beat adjectives like stunning.
 - Material detail: grain, dust, wear, oil sheen, weave.
-- Exclusions in the same sentence: no text, no logos, no signs, no
+- Exclusions in the same sentence: no text, no logos, no signage, no
   watermark; for a still life also no people and no hands.
 - Generated people are invented adults, never shown as real staff, a
   customer or a patient; no generated picture is product proof or

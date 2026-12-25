@@ -137,7 +137,7 @@ Not studied; no claims are made about them.
 - Two guessed addresses were not found (a Pentagram page and a
   Morcos Key page).
 - Captured but not written up for lack of time: BP&O's best
-  logos of 2018, Cooper Union (signs, not a logo), Studio
+  logos of 2018, Cooper Union (signage, not a logo), Studio
   Museum, Clusia, Conrad, Women's World Banking.
 - Films on several Pentagram and gallery pages did not play in
   the capture; those studies say so and describe stills only.

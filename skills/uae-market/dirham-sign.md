@@ -50,7 +50,7 @@ Size and space:
 
 - Smallest size: 12 px on screen, 5 pt in print [S31000].
 - Clear space of one third of the symbol's height on all sides when
-  it stands alone (logo-like, signs, UI button, promotional
+  it stands alone (logo-like, signage, UI button, promotional
   layout). The rule does not apply inline with text or numbers
   [S31000].
 

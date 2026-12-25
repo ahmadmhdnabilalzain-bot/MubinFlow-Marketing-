@@ -1,5 +1,7 @@
 # Craft map: operations-manager
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M1. Scope: how an AI-operated agency runs day to day: capacity,
 quality, tools, access, vendors, incidents, service levels, cost
 control, corporate admin and client assurance in the UAE.
@@ -38,7 +40,7 @@ Topics: 66. Held: 58. Thin: 6. Missing: 2.
 - HELD: Theory of constraints and bottleneck work
   (~frameworks/theory-of-constraints.md, ~playbooks/bottleneck.md)
 - HELD: Resource models and confirming resources
-  (~frameworks/resource-models.md, ~playbooks/confirm-resources.md)
+  (~frameworks/resource-models.md)
 - HELD: Continuous improvement (~frameworks/continuous-improvement.md)
 - HELD: Lean method: value-stream mapping, waste, kaizen
   (~frameworks/continuous-improvement.md). Lacks: a value-stream map method for
@@ -51,11 +53,10 @@ Topics: 66. Held: 58. Thin: 6. Missing: 2.
 - HELD: Root-cause analysis (5 whys, fishbone) (~playbooks/quality-system.md).
   Lacks: worked method and when each tool fits
   Filled in L5: `operations-manager/library/l5/rca.md`
-- HELD: Operations review (~playbooks/ops-review.md, ~templates/ops-review.md)
 - HELD: Meeting retro (~playbooks/meeting-retro.md)
-- HELD: KPI and OKR design for operations (~playbooks/ops-review.md). Lacks:
-  operational KPI tree, target-setting, review cadence
-  Filled in L5: `operations-manager/library/l5/kpi-okr.md`
+- HELD: KPI and OKR design for operations. Lacks: operational KPI tree,
+  target-setting, review cadence Filled in L5:
+  `operations-manager/library/l5/kpi-okr.md`
 
 ## 2 Quality and service
 
@@ -122,8 +123,7 @@ Topics: 66. Held: 58. Thin: 6. Missing: 2.
   ~checklists/access-review.md)
 - HELD: Ad-account risk (~frameworks/ad-account-risk.md)
 - HELD: Client assurance and security questionnaires
-  (~frameworks/client-assurance.md,
-  ~templates/security-questionnaire-answers.md)
+  (~frameworks/client-assurance.md)
 - HELD: Business continuity (~frameworks/business-continuity.md)
 - HELD: Retention schedule (~playbooks/retention-schedule.md,
   compliance/media-access-and-retention.md)
@@ -139,26 +139,23 @@ Topics: 66. Held: 58. Thin: 6. Missing: 2.
 - HELD: Endpoint, device and network basics (~frameworks/access-management.md).
   Lacks: device rules, patching, remote work
   Filled in G12: `operations-manager/library/g12/secrets-and-devices.md`.
-- HELD: Third-party and sub-processor risk (~playbooks/vendors-freelancers.md).
-  Lacks: vendor due-diligence scoring and a register
-  Filled in G12: `operations-manager/library/g12/vendor-risk-register.md`.
+- HELD: Third-party and sub-processor risk. Lacks: vendor due-diligence
+  scoring and a register Filled in G12:
+  `operations-manager/library/g12/vendor-risk-register.md`.
 - HELD: Disaster recovery exercises (~frameworks/business-continuity.md). Lacks:
   tabletop scripts and results log
   Filled in G12: `operations-manager/library/g12/restore-and-recovery-drill.md`.
 
 ## 5 People, vendors and admin (UAE)
 
-- HELD: Hiring and onboarding (~playbooks/hiring-onboarding.md)
 - HELD: Team leadership (~playbooks/team-leadership.md)
-- HELD: Vendors and freelancers (~playbooks/vendors-freelancers.md)
 - HELD: Client offboarding (~playbooks/client-offboarding.md)
 - HELD: Corporate admin calendar (licence, tax, VAT, insurance dates)
   (~frameworks/corporate-admin-calendar.md)
 - HELD: Agency financials for operations (~frameworks/agency-financials.md)
-- HELD: UAE HR administration: visas, Emirates ID, wage protection (~uae.md,
-  ~playbooks/hiring-onboarding.md). Lacks: a step list and timeline per visa and
-  labour-card route
-  Filled in G12: `operations-manager/library/g12/uae-hr-admin.md`.
+- HELD: UAE HR administration: visas, Emirates ID, wage protection (~uae.md).
+  Lacks: a step list and timeline per visa and labour-card route Filled in
+  G12: .
 - THIN: Health insurance and benefits administration
   (~frameworks/corporate-admin-calendar.md). Lacks: mandatory-cover rules by
   emirate and dependants
@@ -177,9 +174,6 @@ Topics: 66. Held: 58. Thin: 6. Missing: 2.
   Filled in G12: `operations-manager/library/g12/month-end-close.md`.
 - MISSING: Facilities, workspace and equipment ( ). Lacks: co-working versus
   lease, equipment, insurance
-- THIN: Contractor and freelancer legal status in the UAE
-  (~playbooks/vendors-freelancers.md). Lacks: permit and invoicing rules for
-  freelancers
 
 ## Choosing the approach
 
@@ -192,8 +186,6 @@ techniques are never defaults.
   (~frameworks/auto-adjust-ladder.md)
 - THIN: Choosing SOP or judgement for a task (~playbooks/sop-writing.md). Lacks:
   a rule for when a rule fits
-- THIN: Choosing freelancer, vendor or agent for capacity
-  (~playbooks/vendors-freelancers.md). Lacks: a decision table with why-not
 
 ## Tools a top operations manager uses
 

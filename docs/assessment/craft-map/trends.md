@@ -1,5 +1,7 @@
 # Craft map: trends
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M2 (4gt, 4gw). Packs read: `trends`, `ai-search`, `compliance`,
 `document-shapes`, `ecommerce`, `google-data`, `industry-playbooks`,
 `measurement`, `platform-specs`, `scrapecreators`, `social-listening`,
@@ -137,18 +139,16 @@ missing is stated.
   festivals)
 - Weather, summer and travel rhythms: **held**.
   `trends/library/g11/event-moments.md` (G11). Was thin. `uae-market/calendar-
-  fixed.md`;
   no summer-rhythm and travel-peak reading
 - Generational and youth culture: **held**. `trends/library/g11/generations.md`
   (G11). Was missing. No Gen Z, millennial
   and
   Emirati-youth culture map
-- Technology and AI trends: **held**. `trends/library/g11/consumer-
-  trends-uae.md` (G11). Was thin. `ai-search/SKILL.md`; no tech and AI trend
-  reading for consumers
-- Consumer and retail trends: **held**. `trends/library/g11/consumer-
-  trends-uae.md` (G11). Was thin. `ecommerce/seasonal-playbooks.md`; no
-  consumer-trend reading (quick commerce, wellness, resale)
+- Technology and AI trends: **held**. `trends/library/g11/consumer- (G11). Was
+  thin. `ai-search/SKILL.md`; no tech and AI trend reading for consumers
+- Consumer and retail trends: **held**. `trends/library/g11/consumer- (G11).
+  Was thin. `ecommerce/seasonal-playbooks.md`; no consumer-trend reading
+  (quick commerce, wellness, resale)
 ### Fit
 
 **Brand fit**
@@ -196,8 +196,7 @@ missing is stated.
   `trends/playbooks/moments-next-30-days.md`
 - Listening to replies and comments: **held**.
   `trends/playbooks/listen-to-replies.md`
-- Creator and influencer trend partnership: **held**.
-  `trends/library/l9/creator-trend-partnership.md` (L9). Was thin.
+- Creator and influencer trend partnership: **held**. (L9). Was thin.
   `trends/playbooks/set-a-trend.md`; no creator-trend partnership method
 - Trend reports and client communication: **held**.
   `trends/templates/trend-watch.md`

@@ -69,7 +69,7 @@ Open the file the client's words point to, and read it to its end:
   for by name, "no photos", "do you shoot": [lead a client who is not
   a marketer](playbooks/lead-a-non-marketer.md)
 - "SPF senders", "rua": [domain and email](frameworks/setup-domain-email.md)
-- "influencer", "creator", "brief": [content types and disclosure](
+- "no need to say it is paid": [content types and disclosure](
   ../compliance/content-types-and-disclosure.md)
 
 ## Operating principles
