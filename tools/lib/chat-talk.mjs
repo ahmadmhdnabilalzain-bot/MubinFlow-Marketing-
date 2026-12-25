@@ -7,7 +7,7 @@ import path from 'node:path';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { spoken } from './seat-words.mjs';
-import { settle, talksAt } from './talks.mjs';
+import { settle, talksAt, unsettled } from './talks.mjs';
 import { jobDir } from './usage.mjs';
 
 export const CHAT_ROUNDS = 2;
@@ -31,9 +31,9 @@ export async function replyTalk(o) {
   const { maker, reviewer } = seatsOf({ cfg, job: { kind: 'text',
     madeBy: ctx.role } });
   const { talks, save } = o.book;
-  // an open talk is taken up with the answer on file; after a confirmed
+  // an unsettled talk is taken up with what is on file; after a settled
   // one, this answer is new and is read
-  const open = talks.length && talks.at(-1).state !== 'confirmed';
+  const open = talks.length && unsettled(talks.at(-1));
   let text = o.reply;
   const points = JSON.stringify(o.points);
   const shown = (t) => `--- your points ---\n${points}\n\n--- the talk `

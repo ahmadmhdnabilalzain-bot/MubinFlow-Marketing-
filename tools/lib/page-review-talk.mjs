@@ -4,7 +4,7 @@
 // asks again. No build, no answer: the talk stays open.
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
-import { settle, talkProblems } from './talks.mjs';
+import { settle, talkProblems, unsettled } from './talks.mjs';
 import { talkSystem } from './talk-system.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -30,7 +30,7 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
   const order = readOrder(file);
   const talks = list(order.talks);
   const at = talks.findIndex((t) => t.channel === 'page-review'
-    && t.state !== 'confirmed');
+    && unsettled(t));
   if (at < 0 && seen.outcome === 'pass') return undefined;
   // bracketed, so build 1 is never found inside build 11
   const stamp = `[build ${seen.record}]`;

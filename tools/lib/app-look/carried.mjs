@@ -47,8 +47,8 @@ export function heldFaults(file) {
 
 /** No talk was needed: the director is asked, and its no sends the
  * held faults back to their maker. */
-const askDirector = (up, held) => up.content(DIRECTOR, { channel: 'app-look',
-  question: held.join('; '), answer: 'the screens as they stand' });
+const askDirector = (up, held) => up.reread({ asker: DIRECTOR,
+  channel: 'app-look', question: held.join('; '), turns: [] });
 
 /** `look(held)` says which still stand; `remake(list)` sends them back,
  * in a talk (app-look) only the director ends. The points to record once
