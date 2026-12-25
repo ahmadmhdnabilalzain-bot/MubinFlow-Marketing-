@@ -136,3 +136,4 @@ Settled by hand, both meanings kept:
   the hold on an open bar talk.
 - K: `seen` port and the ads `form` argument added to test stand-ins;
   the ads state keeps no `shown` list (K removed it).
+- main (merge 1) taken in: only generated files clashed; rebuilt.

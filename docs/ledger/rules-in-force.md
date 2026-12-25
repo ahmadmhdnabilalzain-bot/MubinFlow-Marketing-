@@ -588,10 +588,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   those chats. In the ads service, reply to comments when the client says yes,
   within confirmed details; a general comment needs no reply. (Replaced in part
   by 4un, 4uo.)
-- 4gk: Clinics, finance, food and education stay. Where one sector document the
-  client attaches at intake (an advertising approval, a permit, a regulator
-  licence) settles the matter, the agency asks for it and carries on. (Replaced
-  in part by 4un, 5di.)
+- 4gk: Serve clinics, finance, food, education: ask for the one sector permit or
+  ad approval that settles it, carry on. (Replaced in part by 4un, 4rw.)
 - 4gl: Check and set up the client's profile and settings, then run campaigns:
   ask if they have something in mind, else choose what to boost. Set the
   campaign's aim and where people are sent; show the client's insights before we
@@ -617,7 +615,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   landed and the same mistake cannot recur, then moves to exam 2.
 - 4gq: Scheduling puts posts, ours or the client's own, at the peak interaction
   hours for UAE audiences. Scheduling connects with limited access: posting
-  only, no deeper rights. (Replaced in part by 4un, 5di, 4ml.)
+  only, no deeper rights. (Replaced in part by 4un, 4rw, 4ml.)
 - 4gr: Ad spend is the client's (owner, 13 Dec) | - **Owner**: the boosting
   budget the client decides is the client's own money; the agency takes none of
   it. This closes the open question of 4gl: ad spend stays on the client's own
@@ -1614,8 +1612,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   from their public pages, with the source) is listed and matched to ours; a
   capability we lack blocks that service's launch until built and proven, and is
   reported to the owner.
-- 4so: The only exceptions to 4sn are selling domains or hosting (4rz) and
-  markets outside the UAE (4fq). (Replaced in part by 5di.)
+- 4so: the only exceptions to 4sn are selling domains or hosting (4rz), markets
+  outside the UAE (4fq), and UGC, influencer and photo or video shoots until
+  enough talent is registered (4rw).
 - 4sp: MubinFlow's audience is UAE businesses of every size, small, mid-sized
   and large; no page, brief or pack for our own brand narrows it to small or
   mid-sized.
@@ -1697,17 +1696,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   lead do not call visual work good.
 - 4ts: The creative director's review is judging, and runs once the builds are
   merged and the checks green (4vx). (Replaced in part by 4vx.)
-- 4tt: one knowledge pool every agent can search and read (all packs, standards
-  and the taste library, indexed where they live, never copied).
-- 4tu: the pool (4tt) is a map of sections and segments (for example design >
-  logo > bans, craft, taste, studies, references, review bar).
-- 4tv: the pool (4tt, 4tu) is the one home for knowledge.
-- 4tw: The pool's top level is the services of 4rw as 4un splits them. Each
-  service section holds everything for that service in the same segments: rules
-  and bans, craft, taste, studies and references, review bar, order steps.
-  Common knowledge is copied into every service that needs it. (Replaced in part
-  by 4un, 4tx, 4ut.)
-- 4tx: no shared section.
 - 4ty: Every generation, any kind, runs one loop in code: open the pool, make,
   review, apply changes, make the final version. (1) The seat opens its
   service's pool segments (4tt-4tx); the call carries them. (2) Sonnet writes
@@ -1716,9 +1704,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   (4) Sonnet applies every one. (5) The final is made from the adjusted draft or
   plan. No step is skipped, else it is refused; the pre-make gate (4tp) runs
   before spend. (Replaced in part by 4va, 4vx, 4zm.)
-- 4tz: not only generation (4ty) but every agent action (a chat reply, a
-  read-back, a triage, an approval, a plan, a report, a message to a client)
-  opens the pool first.
 - 4ua: The generation loop's review step runs once every pending unit is built
   and the checks are green (4vx). (Replaced in part by 4va, 4vx.)
 - 4ub: the lead runs more workers in parallel, up to the 30 cap (4fn, 4sq),
@@ -1811,13 +1796,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   call path, warm calls of a service read the stable part from the cache,
   measured live; a target of at least 90 per cent of a warm call's input tokens
   read from the cache, and a test fails on any break of the stable part.
-- 4uv: - Order: the pool first (4ur, 4ut); then every open gap of the rival
-  comparison (4sq, `org/workflow-gaps.json`) is closed. - Clean injection: once
-  the pool passes, new knowledge enters only through one ingest command that
-  places it by the map (service and segment), copies common knowledge into every
-  service that needs it, runs the per-service audit on the change and refuses it
-  when it adds any finding (conflict, duplicate gap, wrong scope, cache break).
-  A pool file added or changed any other way fails the check.
 - 4uw: - While work runs, the lead commits and pushes `HANDOVER.md` at least
   every 30 minutes: at every worker check (every 15 to 20 minutes, 4up) and at
   once after any merge or owner instruction. - `HANDOVER.md` carries a line
@@ -1829,17 +1807,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   per core the unit runs as a full cloud sub-session, below that an in-session
   subagent is fine; a test timed out under load is re-run once on a quiet
   machine. (Replaced in part by 4vd.)
-- 4uy: the pool is done, and the subject closed, only when all of these hold on
-  one commit: - The full audit (`node tools/pool.mjs audit --full`) is 0 on
-  every check for every service, and is a gate in `npm run check`. - Every
-  service sits its pool exam through the door with the real loop: Sonnet makes,
-  Opus reviews; each case passes at 90 (4uc). The exam marks use, not access:
-  the pool items the task needs are retrieved, the rules are followed (traps
-  refused), and the maker and the reviewer of a case carried the same service
-  pool (same prefix hash in their pool records). - Caching is measured on that
-  run: share of input read from the cache, and time to first reply cold against
-  warm. - After that, the pool changes only through ingest (4uv); a change any
-  other way fails the checks, so the subject does not reopen.
 - 4uz: A worker opens only for a real unit whose files overlap no running unit,
   with a brief that names its files; no session is opened to fill a slot.
   (Replaced in part by 4vd.)
@@ -1889,9 +1856,19 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   texts stay out of pushed files (lab/private only; pushed results call them
   site A to D); nobody is contacted; seat calls only, no Anthropic API (4us).
   Nothing in 4su changes until the owner reads the result.
-- 4vi: Launch the five services of 5di. Prices are set by the owner at launch
-  and do not hold the build. Arabic is checked by a tool, never by a person.
-  Zernio is the owner's. (Replaced in part by 5di.)
+- 4vi: "we won't launch only one service. We will launch them all except UGC and
+  the photo video", answering the Wednesday terms. Rulings: (1) launch website,
+  logo-and-identity, social-content, social-campaigns and seo-geo;
+  ugc-photo-video stays off. (2) Prices and the Opus review are set by the owner
+  at launch ("a matter of 5-10 minutes"); they do not hold the build. (3)
+  Pictures are not on hold: Nano Banana is reused; the first case study is the
+  upgrade of our own website (order `mubinflow-ae-site`, already allowed by
+  4pq), resumed now through the coded flow (4lc) since the pool is done. (4)
+  Arabic: "There will never be an Arabic reviewer or reader"; Arabic is checked
+  by a tool (an open-source Arabic checker wired as an automatic check), never
+  by a person. (5) Zernio is the owner's (5-10 minutes). (6) Go-live follows:
+  the website upgrade done, the app built, the visuals made by the agents; then
+  deploy to the existing domain.
 - 4vj: "And for render you are connected" / "So you can create a project for
   that" / "Stripe you are already connected as well" / "The repo should have my
   trade license". Done: Render project `mubinflow-marketing` (production and
@@ -2803,14 +2780,18 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5dh: eight agents run on Opus 5.6: the managing director, client onboarding,
   the creative director, the graphic designer, the generation specialist, the
   film editor, the marketing strategist and the quality reviewer. The other
-  fifteen run on Sonnet 5.6, the account manager with them (5bn).
+  fifteen run on Sonnet 5.6; a manager among them decides between two agents on
+  Opus.
 - 5di: five services and no other: website; logo and identity (logo, business
   cards, email signatures, stamp, letterhead, presentation); social media
   content; search; paid ads management. Every other service, open or closed,
   leaves the code whole: its code, knowledge, questions, documents, settings,
   tests, screens and every mention. Owner, same day, on the lead's advice to
   keep the Conversion Specialist for checking that every website page leads
-  visitors to contact or buy: "Fine keep him".
+  visitors to contact or buy: "Fine keep him". Owner, same day, on the knowledge
+  pages outside the five services: "Who told you to work on knowledge? I gave
+  you 4 tasks only"; then, asked whether they stay out: "No we dont do email
+  campaigns, not billboards".
 - 5dj: package 1 is 12 pieces a month and package 2 is 24. The lead's mix until
   the owner says otherwise: an equal share of statics, carousels, motion and
   cinematic reels (3 of each, 6 of each); in package 2 the client splits the 12
@@ -2823,3 +2804,72 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   deleted; a test over the whole list fails when one has none. The three tasks
   before it are merged once their proof has passed on that version, and the same
   proof is run again on main.
+- 5dm: the fifth task's start is set by 5do. Two things are never deleted by it:
+  the screenshots of the owner's two other products (Insurance Brokers,
+  Projects) and the study of the 53 websites, its list, guides and recordings.
+  What the program, its agents and its tests use stays because it is used, not
+  because it is old.
+- 5dn: no old run, its output or its walk-through is proof or an example of what
+  is right. After the fifth task the owner directs one small test at a time: its
+  whole workflow is shown, only what failed is mended, the log is cleared and
+  the same test is run again; then the next one.
+- 5do: the clean-up of 5dm runs beside the first three tasks, on branches of its
+  own, on files those tasks do not change; it joins after they are on main. What
+  the three tasks change is cleaned when they are joined. A test holds the two
+  kept things before anything is deleted. The own website order goes as well.
+  Kept screenshots: Insurance Brokers and Projects; those of Marketing go. Every
+  trial made before 25 December goes with its log: its order, pictures, runs,
+  reports and old walk-through. What was paid stays only in `spend/`. The proof
+  is one search of every file for each thing named, by path, by word and by the
+  picture's own content, before and after, and on main.
+- 5dp: words between agents are never cut or asked to be short. A manager who
+  decides is shown the client's brief, the client's own words, the work and the
+  whole talk. An agent does not refuse a manager's decision; it may only ask
+  what is unclear, and the manager answers in full. Nothing a later step needs
+  from the client may be missing when payment is asked: the order is on hold,
+  the chat is saved, and the agent says what to come back with. No agent takes
+  an answer for the client. The counts of rounds stay only as the last safety.
+  Every stop without a real reason is a fault to mend. Each kind of message
+  holds a fixed list of points, so the other side can act on it alone; a vague
+  one goes back.
+- 5dq: each service has one full checklist. The agent studies the website,
+  social pages and listings with its own browser, shows what it understood, then
+  asks only what is missing; with no website it asks everything. A line closes
+  on a fact the client confirmed, not on a bare yes. Payment is asked only when
+  every line is closed. Accounts are connected after payment; before it the
+  client names them, who holds them, and agrees.
+- 5dr: an order of the owner is applied in three steps: inspect what is in the
+  code, put the new thing in whole, and remove everything that goes against it
+  (code, prompts, guides, templates, tests, settings, briefs). For each order
+  since the three tasks began, one row names the old thing, how it is searched
+  for, and a test that fails if it comes back. Work is not done while such a row
+  is missing or finds anything. A file no service uses goes; every other file is
+  read whole, by record.
+- 5ds: every order of the owner is written point by point in
+  `docs/owner-orders.md` the moment it comes. A point is confirmed only when the
+  lead has seen it in the code, run its test, searched for anything against it
+  and found it on main with green checks. The owner is given the list with what
+  is confirmed and what is not. No test the owner directs is run before all
+  these points pass again. No limit ends a conversation.
+- 5dt: no agent, prompt, tool or step reads the old knowledge pool (`skills/`,
+  its index and every copy). There is no switch and no way back to it. Its files
+  stay until the owner says delete.
+- 5du: nothing of that paper enters an agent before each line is compared with
+  what the agent already has, its real steps and the owner's rules. A line goes
+  in only where it fills a proved gap, for one agent at a time, in that
+  service's small test, and comes out again if the work is not better.
+- 5dv: in every service the agent always asks for examples the client likes
+  (sites, accounts, logos, ads; a name is enough). No answer never holds the
+  order: we make our own direction. A given one is looked at, talked through
+  with the client, and reaches the makers and the judge: never copied, our work
+  goes above it. Then: "All your questions and checklists or whatever are a
+  must"; if the client "in advance ... mentioned an answer for something in the
+  checklist, then it's already triggered"; "he gave a partial answer, then it
+  goes deeper in the questions"; "It's not like the agent will pick and choose".
+  Rule: every line that applies is closed before payment, whoever raised it and
+  whenever. A line answered early is not asked again. A partial answer keeps it
+  open and is followed up until it is whole, however often.
+- 5dw: before payment only the first chat, its own study and the brief run. No
+  concept, strategy, calendar, picture or other work starts, in any service,
+  until that order is paid; then the concepts start by themselves.
+- 5dx: no work on cost figures, tables or estimates until the owner asks.
