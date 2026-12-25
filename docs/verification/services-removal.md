@@ -47,7 +47,7 @@ it (registries, pool, generated JSON), which part 2 edits or rebuilds.
 ### cro-specialist pack and exam (less the kept part), cro pack
 
 - Files: 172 (skills/cro-specialist 134, evals/cro-specialist 33,
-  skills/external 5).
+  skills/external 5). 19 of these are kept (below), so 153 go.
 - Used by: org.json seat, packs.json, pack-services, pool.
 - Mark: goes. Except the files kept in the Conversion Specialist section
   below. The exam is rewritten for the new job.
