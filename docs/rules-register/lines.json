@@ -44327,42 +44327,49 @@
     "\"refusal\": \"Sent back. {kind} must say: {holds}.\","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/talk-content.test.mjs"
    ]
   },
   {
-   "id": "org/talk-content.json:24",
+   "id": "org/talk-content.json:16",
    "file": "org/talk-content.json",
-   "line": 24,
+   "line": 16,
+   "words": [
+    "\"never\": {\"disagree\": \"question\"}"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-content.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:33",
+   "file": "org/talk-content.json",
+   "line": 33,
    "words": [
     "\"holds\": \"what must not change, and the limits that hold\""
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/talk-content.test.mjs"
    ]
   },
   {
-   "id": "org/talk-content.json:87",
+   "id": "org/talk-content.json:103",
    "file": "org/talk-content.json",
-   "line": 87,
+   "line": 103,
    "words": [
     "\"holds\": \"what it must become, so it can be seen or ",
     "checked\""
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/talk-content.test.mjs"
    ]
   },
   {

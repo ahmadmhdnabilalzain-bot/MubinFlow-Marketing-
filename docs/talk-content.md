@@ -16,6 +16,11 @@ Kinds: `task`, `work`, `question`, `answer`, `change`, `approval`,
 
 - Each point is a field named by its `id`, any length. Nothing is cut.
 - `change` holds `changes`, `answer` holds `answers`: one entry each.
+- A decision's `changes` and an approval's `conditions` are that same list,
+  never a line of text; with none, "None: " and why.
+- Pass `from`, `to` (`maker`, `reader`, `manager`) and `ruled` in `opts`:
+  the data says who may send which kind. After a decision no one disagrees
+  upward; they ask a question.
 - A field left empty, or saying only "none" or "as above", is a hole.
   "None: " followed by the reason is not.
 - A hole goes back to the sender as a whole sentence, at most three
@@ -23,10 +28,9 @@ Kinds: `task`, `work`, `question`, `answer`, `change`, `approval`,
 
 ## For the manager's ruling and the maker's answer
 
-- A ruling is a `decision`; where it asks for changed work it also carries
-  the `change` points, one entry a change.
+- A ruling is a `decision`; what it changes is in its `changes`.
 - "This is not clear to me" after a ruling is a `question`.
-- A reader's no is a `change`; a maker's no is `disagree`.
+- A reader's no is a `change`; a maker's no is `disagree`, until a ruling.
 - Work handed to the reader is `work`; a brief to a maker is `task`.
 
 ## Not held by shape

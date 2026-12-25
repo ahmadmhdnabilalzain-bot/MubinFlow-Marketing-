@@ -27,7 +27,7 @@ const list = (points) => ({ type: 'array',
   items: object(Object.fromEntries(points.map((p) => [p.id, text]))) });
 
 /** The JSON schema of a message of `kind`, for a door that forces one. A
- * point that is itself a list may instead say in words why it is empty. */
+ * point that is itself a list may instead say "None: " and why. */
 export function shapeOf(kind) {
   const own = pointsOf(kind).map((p) => [p.id, p.as
     ? { anyOf: [list(entryPoints(p.as)), text] } : text]);
@@ -47,6 +47,24 @@ export function askOf(kind) {
     ...each ? [`- ${each.field}: a list, one entry each, with:`,
       ...lines(each.points)] : [],
     CONTENT.empty.rule, CONTENT.wish].join('\n');
+}
+
+/** An empty list is said in words: "None: " and why. */
+const noneBecause = (v) => typeof v === 'string'
+  && /^none\b[\s:,;-]+\S/i.test(v.trim());
+
+/** Why `kind` may not go from this role to that one, or nothing. */
+function wrongRoad(kind, { from, to, ruled } = {}) {
+  if (!from) return [];
+  const road = `${from}>${to}`;
+  const late = CONTENT.after_decision;
+  const instead = ruled && late.from_to.includes(road) && late.never[kind];
+  if (instead) {
+    return [`Sent back. After a decision the ${from} does not send `
+      + `${kindOf(kind).is} to the ${to}: ask ${kindOf(instead).is}.`];
+  }
+  return kindOf(kind).routes.includes(road) ? []
+    : [`Sent back. A ${from} does not send ${kindOf(kind).is} to a ${to}.`];
 }
 
 const bare = (v) => v.trim().toLowerCase().replace(/[.!]+$/, '');
@@ -74,11 +92,16 @@ function entryHoles(kind, v, none) {
 
 /** Each thing `message` of `kind` fails to hold, as the sentence that sends
  * it back. `questions`: how many an answer has to answer. */
-export function holes(kind, message, { questions } = {}) {
+export function holes(kind, message, opts = {}) {
+  const { questions } = opts;
+  const road = wrongRoad(kind, opts);
+  if (road.length) return road;
   const m = parsed(message) ?? {};
   const { each } = kindOf(kind);
   const own = pointsOf(kind).flatMap((p) => {
-    if (p.as && Array.isArray(m[p.id])) return entryHoles(p.as, m[p.id], p);
+    if (p.as) {
+      return noneBecause(m[p.id]) ? [] : entryHoles(p.as, m[p.id], p);
+    }
     return said(m[p.id]) ? [] : [refusal(kind, p)];
   });
   if (!each) return own;

@@ -6,6 +6,15 @@
   "rule": "Such a field gives its reason."
  },
  "wish": "A wish of taste is no change: say which part, from what to what.",
+ "roles": {
+  "maker": "whose work it is",
+  "reader": "a colleague who takes or checks it",
+  "manager": "the one above both, who rules"
+ },
+ "after_decision": {
+  "from_to": ["maker>manager", "reader>manager"],
+  "never": {"disagree": "question"}
+ },
  "every": [
   {
    "id": "piece",
@@ -28,6 +37,7 @@
  "kinds": {
   "task": {
    "is": "a task or hand-over",
+   "routes": ["manager>maker", "maker>maker", "reader>maker"],
    "points": [
     {"id": "result", "holds": "the result wanted"},
     {"id": "material", "holds": "all the material needed"},
@@ -37,6 +47,7 @@
   },
   "work": {
    "is": "work shown",
+   "routes": ["maker>manager", "maker>reader", "maker>maker"],
    "points": [
     {
      "id": "made",
@@ -50,6 +61,8 @@
   },
   "question": {
    "is": "a question",
+   "routes": ["maker>manager", "maker>reader", "reader>maker",
+    "manager>maker", "reader>manager", "manager>reader"],
    "points": [
     {"id": "known", "holds": "what is known"},
     {"id": "tried", "holds": "what was tried"},
@@ -60,6 +73,8 @@
   },
   "answer": {
    "is": "an answer",
+   "routes": ["manager>maker", "reader>maker", "maker>reader",
+    "maker>manager", "manager>reader", "reader>manager"],
    "points": [],
    "each": {
     "field": "answers",
@@ -73,6 +88,7 @@
   },
   "change": {
    "is": "a change asked",
+   "routes": ["manager>maker", "reader>maker"],
    "points": [],
    "each": {
     "field": "changes",
@@ -93,6 +109,7 @@
   },
   "approval": {
    "is": "an approval",
+   "routes": ["manager>maker", "reader>maker"],
    "points": [
     {
      "id": "seen",
@@ -107,8 +124,14 @@
   },
   "decision": {
    "is": "a decision",
+   "routes": ["manager>maker", "manager>reader"],
    "points": [
     {"id": "sides", "holds": "the matter as each side sees it"},
+    {
+     "id": "changes",
+     "holds": "every change to the piece, or why it has none",
+     "as": "change"
+    },
     {"id": "decision", "holds": "what is decided"},
     {"id": "reason", "holds": "the reason"},
     {"id": "each", "holds": "what each one does now"},
@@ -117,6 +140,7 @@
   },
   "disagree": {
    "is": "not agreeing",
+   "routes": ["maker>manager", "maker>reader", "reader>maker"],
    "points": [
     {"id": "point", "holds": "the point not agreed with"},
     {
@@ -129,6 +153,7 @@
   },
   "blocked": {
    "is": "work that cannot go on",
+   "routes": ["maker>manager", "maker>reader", "reader>manager"],
    "points": [
     {"id": "stops", "holds": "what stops it, in facts"},
     {"id": "tried", "holds": "what was tried"},

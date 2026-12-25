@@ -70,6 +70,37 @@ test('a condition of an approval is a change asked in full', () => {
   assert.deepEqual(holes('approval', msg), []);
 });
 
+test('a list of changes is never a line of text', () => {
+  for (const kind of ['approval', 'decision']) {
+    const id = kind === 'approval' ? 'conditions' : 'changes';
+    for (const line of ['Make it stronger.', 'None.', 'none']) {
+      assert.ok(holes(kind, { ...full(kind), [id]: line }).length, line);
+    }
+    assert.ok(holes(kind, { ...full(kind),
+      [id]: [{ becomes: 'Stronger.' }] }).length >= 4, kind);
+    assert.deepEqual(holes(kind, { ...full(kind),
+      [id]: 'None: no part of the piece changes.' }), [], kind);
+    assert.deepEqual(holes(kind, { ...full(kind),
+      [id]: [fill(CONTENT.kinds.change.each.points)] }), [], kind);
+  }
+});
+
+test('the data says who may send which kind to whom', () => {
+  const up = { from: 'maker', to: 'manager' };
+  assert.deepEqual(holes('disagree', full('disagree'), up), []);
+  const late = holes('disagree', full('disagree'), { ...up, ruled: true });
+  assert.equal(late.length, 1);
+  assert.match(late[0], /a question/);
+  assert.deepEqual(holes('question', full('question'),
+    { ...up, ruled: true }), []);
+  assert.deepEqual(holes('disagree', full('disagree'),
+    { from: 'maker', to: 'reader', ruled: true }), []);
+  assert.equal(holes('decision', full('decision'), up).length, 1);
+  for (const [kind, k] of Object.entries(CONTENT.kinds)) {
+    assert.ok(k.routes.length, `${kind} has no road`);
+  }
+});
+
 test('each question asked gets its own answer', () => {
   assert.equal(holes('answer', full('answer'), { questions: 2 }).length, 1);
 });
