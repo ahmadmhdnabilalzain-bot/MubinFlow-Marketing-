@@ -6,6 +6,7 @@
 // confirms or asks again; the third refusal goes up.
 import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
+  marketingSaid,
   marketingTalkHeld, marketingTalkUp, marketingTalkVerdict,
   marketingTalkMended, type MarketingTalk, type MarketingTalkSeats,
   type MarketingTalkShelf,
@@ -18,7 +19,6 @@ import type { MakeAttempt } from "./make-attempts";
 import { marketingTalkFollow } from "./talks";
 import type { MarketingToolEnv } from "./toolhost-types";
 
-const clip = (s: string, n = 400) => s.length > n ? s.slice(0, n) : s;
 
 async function kept(store: MarketingStore, client: string, id: string):
   Promise<MarketingTalk | undefined> {
@@ -170,7 +170,8 @@ export async function marketingAttemptOwes(env: MarketingToolEnv,
   const owed = t.state === "open" ? t.to
     : t.state === "answered" ? t.asker : null;
   return owed !== env.run.agent ? null : "a talk on this asset waits for "
-    + "you: give `words`, one sentence in your own words to the other seat";
+    + "you: give `words`, your own words to the other seat: each point, "
+    + "in full";
 }
 
 /** The maker's next attempt answers the reviewer's refusal. */
@@ -201,7 +202,8 @@ export async function marketingAttemptVerdict(env: MarketingToolEnv,
   const t = marketingTalkVerdict(was, { id, client: env.run.client,
     channel: "attempt-judge", opener: JUDGE,
     answerer: a.by ?? "generation-specialist", at: now.instant, words,
-    open: refused === null ? null : clip(refused.said),
+    open: refused === null ? null : marketingSaid(refused.said,
+      "the other seat"),
     ...(refused === null ? {} : { found: `Attempt ${a.attempt} of asset `
       + `${a.asset}, piece ${a.piece}, is refused: ${refused.cause}` }) });
   if (!t || (was && t === was)) return;

@@ -1,4 +1,5 @@
 // The panel's shapes. A piece carries no author: readers are blind.
+import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import { z } from "zod";
 
@@ -31,9 +32,9 @@ export const Finding = z.strictObject({
 });
 export type Finding = z.infer<typeof Finding>;
 
-/** The reader's own sentence on its verdict, filed in its talk. */
-const Words = z.string().min(1).max(300)
-  .describe("One sentence in your own words on your verdict.");
+/** The reader's own words on its verdict, filed in its talk. */
+const Words = z.string().min(1).max(MARKETING_RUNAWAY_CHARS)
+  .describe("Your own words on your verdict: each point, in full.");
 
 export const Reading = z.strictObject({
   verdict: z.enum(["passed", "failed", "unsure"]),

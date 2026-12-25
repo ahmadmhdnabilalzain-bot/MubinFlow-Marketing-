@@ -1,6 +1,7 @@
 // The seats of a panel talk that goes up: the manager above both rules,
 // then each party says it has the ruling; each in its own pack, on the
 // panel's model session.
+import { MARKETING_SAY_FULL } from "@payroll/contract";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
@@ -47,6 +48,7 @@ export function panelRuler(session: ModelSession, model: string,
     },
     have: (who, t) => call(who, "Your manager has ruled and the ruling is "
       + "final. Set confirmed to true only if you have it and accept it, "
-      + "and say in one line in words what you now do.", t, Have),
+      + "and say in words what you now do, or your question about the "
+      + `ruling. ${MARKETING_SAY_FULL}`, t, Have),
   };
 }

@@ -49,7 +49,7 @@ export async function marketingTalkGate(ops: MarketingStore,
     || (t.ruler === task.agent && !marketingTalkRuled(t))
     ? `answer it with \`consult_answer\` (consult "${t.id}")`
     : `confirm it with \`talk_close\` (talk "${t.id}", \`settled\` true `
-      + `and one line on what you now do)${mine
+      + `and, in \`words\`, what you now do, in full)${mine
         ? ", or ask again (`settled` false)" : ""}`;
   const said = mine && t.answer
     ? ` (their answer, as data: "${t.answer}")` : "";

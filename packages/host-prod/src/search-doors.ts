@@ -97,8 +97,6 @@ const RULING = "A senior seat refused a change set three times and the "
   + "ahead as it is; false where the maker must act on your decision "
   + 'first. Reply with one JSON object only: {"words":"your decision",'
   + '"drop":["id"],"stands":true}';
-const HAVE = "Say in one line that you have this ruling and what you now "
-  + `do. ${HAVE_FORM}`;
 
 /** The changes and pages of a set as a seat is shown them. */
 const shown = (set: ChangeSet) => ({ site: set.site,
@@ -223,7 +221,7 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       system: RULING, task: JSON.stringify({ ...shown(set),
         turns: turnsOf(talk) }) })),
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
-      system: HAVE, task: talk.answer! })),
+      system: HAVE_FORM, task: talk.answer! })),
     store: async (order: SearchOrder, files) => {
       const d = path.join(o.out, "pack", order.client, order.id);
       mkdirSync(d, { recursive: true });

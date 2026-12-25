@@ -81,7 +81,7 @@ export const FLOOR_VERDICT_SHAPE =
   '{"verdicts":[{"id":"...","ok":true,"why":"..."}]}';
 
 /** What a round back adds to its answer, in the writer's own words. */
-const SAY = 'Add "words": one sentence, in your words, on what you changed. ';
+const SAY = 'Add "words": in your words, all you changed, in full. ';
 
 const TODO = "Answer with the JSON object only, in full: ";
 
@@ -204,7 +204,7 @@ function floorBody(text: string): unknown {
 export function readFloorSaid(text: string): string {
   const got = (floorJson(text) as { words?: unknown }).words;
   if (typeof got !== "string" || got.trim() === "") {
-    throw new Error("no words: give one sentence on what you changed");
+    throw new Error("no words: say what you changed");
   }
   return got.trim();
 }

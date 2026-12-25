@@ -7,13 +7,15 @@ import type {
   MarketingTask,
 } from "@payroll/contract";
 import {
+  marketingSaid,
   marketingTalkActed, marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
   marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
-import { MARKETING_TALK_RULING_ASKS } from "@payroll/contract";
+import {
+  MARKETING_SAY_FULL, MARKETING_TALK_RULING_ASKS } from "@payroll/contract";
 import { jsonOf } from "./council-fields";
 import { each, type CouncilRun } from "./council-round";
 import type { MarketingCouncilMember } from "./council-types";
@@ -54,7 +56,7 @@ export async function marketingMeetingPropose(tx: Tx,
       channel: "meeting-decisions", opener: a, to: m.chair,
       event: "opener", question: proposedText(m, p), askerTask: id,
       consultTask: id, ...(p.decisions.length === 0 ? {} : {
-        answered: marketingToldCut(p.decisions.join(" "), 600) }) }, p.at);
+        answered: marketingSaid(p.decisions.join(" "), "the chair") }) }, p.at);
     const c = await tx.create(m.client, "consult", t);
     const got = c.ok ? await tx.get(m.client, "consult", id) : c;
     if (!got.ok) return marketingRefuse("store-failed", "no talk");
@@ -72,7 +74,7 @@ function dissentOf(talks: readonly MarketingTalk[]) {
     const said = t.turns.filter((x) => x.kind === "again")
       .map((x) => x.text);
     return said.length === 0 ? [] : [{ attendee: t.asker,
-      why: marketingToldCut(said.join(" "), 300) }];
+      why: marketingSaid(said.join(" "), "the attendees") }];
   });
 }
 
@@ -152,7 +154,7 @@ const words = (o: Record<string, unknown>, k: string): string => {
   if (typeof v !== "string" || v.trim() === "") {
     throw new Error(`no ${k} in the answer`);
   }
-  return marketingToldCut(v, 600);
+  return marketingSaid(v, "the seat");
 };
 
 const jsonAnswer = (text: string): Record<string, unknown> => {
@@ -181,9 +183,6 @@ const carries = (next: string, over: string, old: string) =>
   && plain(next).length > plain(over).length
   && !plain(next).includes(plain(old));
 
-/** The ruler's words are short enough to be quoted whole. */
-const RULING_CHARS = 300;
-
 /** One move of the talk by whoever it waits for; null when lost. */
 async function councilMove(t: MarketingTalk, who: string,
   chair: string, say: MarketingCouncilSay):
@@ -195,12 +194,12 @@ async function councilMove(t: MarketingTalk, who: string,
     return say(by, `${SYSTEM} You are the ${by}.`,
       "Rule on the ruling the two cannot agree. Answer "
       + '{"ruling": words, "stands": true or false}: false says the '
-      + "ruling of the chair does not stand. At most "
-      + `${RULING_CHARS} characters.${body}`, (o) => {
+      + "ruling of the chair does not stand. " + MARKETING_SAY_FULL
+      + body, (o) => {
         if (typeof o["stands"] !== "boolean") {
           throw new Error("no stands true or false");
         }
-        return { words: marketingToldCut(words(o, "ruling"), RULING_CHARS),
+        return { words: words(o, "ruling"),
           stands: o["stands"] };
       }).then((r) => r === null ? null
         : must(marketingTalkRule(t, by, r.words, AT, r.stands)));
@@ -280,8 +279,8 @@ function rulingFor(seat: string, w: Ruled): string {
       : "not taken"}`);
   const dropped = w.dropped.filter((d) => d.drafter === seat).map((d) =>
     `${d.id} dropped (${d.why})`);
-  return marketingToldCut(`The five: ${five.join("; ")}. Yours: `
-    + [...mine, ...dropped].join("; "), 600);
+  return marketingSaid(`The five: ${five.join("; ")}. Yours: `
+    + [...mine, ...dropped].join("; "), "the council");
 }
 
 /** Each sitting seat but the chair confirms the ruling with the chair. */

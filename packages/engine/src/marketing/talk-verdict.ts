@@ -4,7 +4,8 @@
 // only the judge's next verdict confirms it; the third refusal goes to
 // the manager above both, whose ruling both sides confirm. The callers
 // give every seat's words; none is written for an agent.
-import type { MarketingTalkChannel } from "@payroll/contract";
+import { MARKETING_RUNAWAY_CHARS, type MarketingTalkChannel }
+  from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkDue, marketingTalkEvent, marketingTalkNoDue,
@@ -63,7 +64,16 @@ export function marketingTalkKeeps(old: MarketingTalk | undefined,
   }
 }
 
-const clip = (s: string, n = 600) => s.trim().slice(0, n);
+/** A seat's words as they are: nothing is cut, and a runaway is refused
+ * aloud. */
+export function marketingSaid(s: string, who: string): string {
+  const t = s.trim();
+  if (t.length > MARKETING_RUNAWAY_CHARS) {
+    throw new Error(`talk: ${who} gave ${t.length} characters, above the `
+      + `${MARKETING_RUNAWAY_CHARS} a turn may hold; nothing is cut.`);
+  }
+  return t;
+}
 const spoke = (s: string | undefined): s is string =>
   s !== undefined && s.trim() !== "";
 
@@ -94,13 +104,14 @@ export type MarketingTalkVerdict = {
 export function marketingTalkMended(t: MarketingTalk, what: string,
   at: string): MarketingTalk {
   return t.state !== "open" || t.ruler !== undefined || !spoke(what) ? t
-    : took(marketingTalkAnswer(t, t.to, clip(what), at));
+    : took(marketingTalkAnswer(t, t.to, marketingSaid(what, t.to), at));
 }
 
 /** What the code measured of a refused piece, as its own event. */
 const measured = (t: MarketingTalk, v: MarketingTalkVerdict) =>
   spoke(v.found)
-    ? marketingTalkEvent(t, v.answerer, clip(v.found), v.at) : t;
+    ? marketingTalkEvent(t, v.answerer, marketingSaid(v.found, v.answerer),
+      v.at) : t;
 
 /** One verdict of the opener over its matter. Undefined: nothing was
  * ever open, so there is nothing to confirm. */
@@ -117,17 +128,19 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
     if (spoke(v.handed)) {
       t = marketingTalkOpen({ ...start, event: "opener",
         question: "A piece was handed over to be judged.",
-        answered: clip(v.handed) }, v.at);
+        answered: marketingSaid(v.handed, v.answerer) }, v.at);
     } else {
       if (v.open === null) return was;
       t = measured(marketingTalkOpen(
-        { ...start, question: clip(v.open, 400) }, v.at), v);
+        { ...start, question: marketingSaid(v.open, v.opener) }, v.at), v);
       return v.event === undefined ? t
-        : marketingTalkEvent(t, v.answerer, clip(v.event), v.at);
+        : marketingTalkEvent(t, v.answerer, marketingSaid(v.event,
+          v.answerer), v.at);
     }
   } else {
     if (v.event !== undefined) {
-      t = marketingTalkEvent(t, v.answerer, clip(v.event), v.at);
+      t = marketingTalkEvent(t, v.answerer, marketingSaid(v.event,
+        v.answerer), v.at);
     }
     if (v.mended !== undefined) t = marketingTalkMended(t, v.mended, v.at);
   }
@@ -135,10 +148,12 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
   if (t.ruler !== undefined || t.state !== "answered") return t;
   if (v.open !== null) {
     return measured(
-      took(marketingTalkAgain(t, t.asker, clip(v.open), v.at)), v);
+      took(marketingTalkAgain(t, t.asker, marketingSaid(v.open, t.asker),
+        v.at)), v);
   }
   return spoke(v.words)
-    ? took(marketingTalkConfirm(t, t.asker, clip(v.words), v.at)) : t;
+    ? took(marketingTalkConfirm(t, t.asker, marketingSaid(v.words, t.asker),
+      v.at)) : t;
 }
 
 /** A talk no further call can move: a seat silent in every asking, a
@@ -190,7 +205,8 @@ async function rule(was: MarketingTalk, by: string,
     const got = a.got;
     if (got === null) throw new Error(`talk ${was.id}: ${by} gave no words`);
     if (typeof got === "string" || typeof got.stands === "boolean") {
-      const next = took(marketingTalkRule(talk, by, clip(said(got)), now(),
+      const next = took(marketingTalkRule(talk, by, marketingSaid(said(got),
+        by), now(),
         typeof got === "string" ? undefined : got.stands));
       await keep(next);
       return next;
@@ -230,7 +246,7 @@ export async function marketingTalkUp(was: MarketingTalk,
       if (got === null) continue;
       const move = got.confirmed === true ? marketingTalkConfirm
         : marketingTalkRefused;
-      t = took(move(t, who, clip(got.words), now()));
+      t = took(move(t, who, marketingSaid(got.words, who), now()));
       await keep(t);
     }
     if (!marketingTalkNoDue(t)) return t;
