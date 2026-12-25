@@ -90,6 +90,15 @@
    "an approved Arabic line, hidden until its set is judged again"
  },
  "files": {
+  "docs/briefs/attachments/intake-checklist.md": [
+    ["subset",
+     "an agency. Several brands or branches in one order. ",
+     "Two services at once."]
+  ],
+  "docs/owner-orders.md": [
+    ["owner",
+     "- **5.6** No email marketing, no email campaigns, no billboards"]
+  ],
   "org/client-arabic/records/client_services.tools.json": [
    ["approved","\"en\": \"Company Profile & Business Kit\""]
   ],
@@ -134,6 +143,32 @@
   ],
   "packages/contract/tests/marketing-floor-all.test.ts": [
    ["guard","it(\"4wy: the digital card page is judged by no one\", () => {"]
+  ],
+  "packages/marketing/tests/marketing/services/intake-replay-ads.ts": [
+   ["clientown",
+    "[\"video made by an influencer\", \"A7 A5\"],"],
+   ["clientown",
+    "[\"wants influencer hiring\", \"P7\"],"],
+   ["clientown",
+    "[\"influencer video reused as ad\", \"A7 A5\"],"]
+  ],
+  "packages/marketing/tests/marketing/services/intake-replay-logo.ts": [
+   ["clientown",
+    "[\"company profile presentation in two languages\", \"L6 A9\"],"],
+   ["clientown",
+    "[\"security firm vehicle livery\", \"L7 A12\"],"],
+   ["clientown",
+    "[\"podcast cover from the mark\", \"L1 A7\"],"]
+  ],
+  "packages/marketing/tests/marketing/services/intake-replay-social.ts": [
+   ["clientown",
+    "[\"cosmetics shop with influencer gifts\", \"S9 S6\"],"]
+  ],
+  "packages/marketing/tests/marketing/services/intake-replay.test.ts": [
+   ["guard",
+    "W7: [/careers|vacanc|brochure|download/],"],
+   ["guard",
+    "S9: [/giveaway|competition|influencer|paid partnership/],"]
   ],
   "tools/visual-evidence.test.mjs": [
    ["guard",

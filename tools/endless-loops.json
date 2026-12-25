@@ -1,7 +1,5 @@
 {
  "packages/connect-crm/src/http.ts": ["if (n > max) { await reader?.cancel()"],
- "packages/connect-email/src/http.ts":
-  ["if (n > max) { await reader?.cancel()"],
  "packages/connect-gbp/src/http.ts": ["if (n > max) { await reader?.cancel()"],
  "packages/connect-google/src/http.ts":
   ["if (n > max) { await reader.cancel()"],
@@ -17,8 +15,6 @@
  "packages/connect-threads/src/http.ts":
   ["if (n > max) { await reader?.cancel()"],
  "packages/connect-tiktok/src/http.ts":
-  ["if (n > max) { await reader?.cancel()"],
- "packages/connect-whatsapp/src/http.ts":
   ["if (n > max) { await reader?.cancel()"],
  "packages/connect-wordpress/src/http.ts":
   ["if (n > max) { await reader?.cancel()"],

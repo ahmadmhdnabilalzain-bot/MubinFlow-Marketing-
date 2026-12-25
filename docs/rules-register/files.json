@@ -15604,7 +15604,7 @@
   },
   {
    "id": "org/intake/organic-social.json",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "\"must be in hand before payment. `with`: files whose lines ",
