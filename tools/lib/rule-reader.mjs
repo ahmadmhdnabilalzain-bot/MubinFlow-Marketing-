@@ -118,6 +118,18 @@ const open = (r) => r.findings.length > 0
 const toMend = (state) => [...state.values()].filter((s) =>
   !s.last.setAside && open(s.last));
 
+/** The writer's new draft, with the ruling's own words where one stands. */
+async function mend(o, s, ruling) {
+  const found = s.last.findings.length ? s.last.findings
+    : s.last.answers.filter((a) => a.breaks);
+  const order = ruling && `The ruling, which you follow: ${ruling}`;
+  const all = order ? [...found, { why: order, fix: order, words: '' }]
+    : found;
+  s.draft = { ...s.draft, text: await o.write(s.draft.text, all,
+    s.draft.id), earlier: s.last.findings };
+  s.rounds += 1;
+}
+
 /** One mend round: the writer corrects each open draft, and only those
  * are read again, only against the batches that held their fault; what
  * now stands clear is read whole once more, and then the reader says
@@ -127,10 +139,11 @@ async function mendOnce(o, ctx, state, list, ruled = []) {
   for (const s of list) {
     const found = s.last.findings.length ? s.last.findings
       : s.last.answers.filter((a) => a.breaks);
-    s.draft = { ...s.draft, text: await o.write(s.draft.text,
-      [...found, ...ruled], s.draft.id), earlier: s.last.findings };
-    s.rounds += 1;
-    await answerRead(o, s);
+    await answerRead(o, s, async () => {
+      s.draft = { ...s.draft, text: await o.write(s.draft.text,
+        [...found, ...ruled], s.draft.id), earlier: s.last.findings };
+      s.rounds += 1;
+    });
     for (const at of s.last.hit) plan.set(at, [...plan.get(at) ?? [],
       s.draft]);
   }
@@ -184,7 +197,8 @@ export async function mendRound(o) {
   for (const s of toMend(state)) await raiseRead(o, s);
   // a talk left open on a draft that now reads clean: the reader ends it
   for (const s of state.values()) {
-    if (!openReads(s.talks) || s.last.setAside || open(s.last)) continue;
+    if (!openReads(s.talks) || s.last.setAside
+      || open(s.last)) continue;
     await answerRead(o, s);
     await hearRead(o, s, true);
   }

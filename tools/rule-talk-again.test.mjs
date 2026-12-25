@@ -7,7 +7,8 @@ import { answerRead, hearRead, openReads, raiseRead }
 test('a confirmed talk does not swallow a later same raise', async () => {
   const s = { talks: [], draft: { id: 'c1', by: 'copywriter' },
     last: { findings: [{ why: 'a mark' }], answers: [] } };
-  const o = {};
+  const o = { ask: async () => ({
+    text: '{"settled":true,"words":"It stands."}' }) };
   await raiseRead(o, s);
   await answerRead(o, s);
   await hearRead(o, s, true);
