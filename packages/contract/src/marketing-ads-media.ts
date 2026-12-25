@@ -1,7 +1,7 @@
 // The picture or film each paid platform needs. We write the ads; the
 // files are the client's own. One table says what each platform takes,
 // with the page it was read from: the upload, the till and the maker of
-// the ads all judge a file by it. X and Google need none.
+// the ads all judge a file by it. X and Google Search need none.
 
 const MB = 1024 * 1024;
 const page = (p: string) => `docs.zernio.com/platforms/${p}`;
