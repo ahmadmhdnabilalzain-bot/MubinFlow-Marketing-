@@ -105,19 +105,23 @@ export function batched(run) {
 
 /** The opener's points, mended by the answerer until the opener is content
  * or a ruling ends it. `look()` -> what still stands (the opener's own
- * reading); `remake(list)` is the answerer's work. */
+ * reading); `remake(list)` is the answerer's work. The points stand now:
+ * an earlier confirmed talk on them was about earlier work, unless a
+ * ruling ended it. */
 export async function mendTalk(talks, { id, channel, opener, answerer,
   points, look, remake, up, save }) {
-  const had = talkConfirmed(talks, id);
-  if (had) return had;
+  const same = talksUnder(talks, id);
+  const last = same.at(-1);
+  const ended = last?.state === 'confirmed';
+  if (ended && wasRuled(last)) return last;
+  const at = ended ? `${id}#${same.length + 1}` : last?.id ?? id;
   let left = points;
   const mend = async () => {
     await remake(left);
     return 'made again by its maker';
   };
-  const open = talks.find((t) => t.id === id);
-  if (!open) await mend();
-  return settle(talks, { id, channel, opener, answerer,
+  if (!talks.some((t) => t.id === at)) await mend();
+  return settle(talks, { id: at, channel, opener, answerer,
     about: points.join('; '), answer: 'made again by its maker',
     read: async () => {
       left = await look();
