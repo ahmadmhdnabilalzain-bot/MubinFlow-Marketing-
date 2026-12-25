@@ -1,6 +1,6 @@
-// LEDGER 4ui: no Claude call of the floor step carries a cost ceiling,
-// and the job's cap does not stop a run whose seats are all Claude. A
-// pair that is not all Claude (a Gemini seat) keeps its cap.
+// LEDGER 4ui: no Claude call of the floor step carries a cost ceiling.
+// 4ys: no money figure stops a live run before launch, whatever the
+// seats; the worst case is still worked out and printed.
 import { describe, expect, it } from "vitest";
 import {
   marketingFloorGuidelines, marketingFloorPreflight,
@@ -59,15 +59,16 @@ describe("no cost ceiling on a Claude floor call (4nd)", () => {
   });
 });
 
-describe("a pair with a seat that is not Claude keeps its cap", () => {
-  it("refuses a missing cap and one below the worst case", () => {
+describe("no money figure stops a pair that is not Claude (4ys)", () => {
+  it("passes with no cap and with one below the worst case", () => {
     const i = { root: floorRoot(), job: "INT-floor-test", live: true,
       writer: { id: "w", vendor: "google", model: WRITER_MODEL },
       checker: { id: "c", vendor: "google", model: CHECKER_MODEL },
       prices: { inUsdPerToken: 2e-6, outUsdPerToken: 10e-6 } };
-    expect(marketingFloorPreflight({ ...i, cap: null }).problems.join())
-      .toMatch(/no cap/);
-    expect(marketingFloorPreflight({ ...i, cap: { capUsd: 1,
-      spentUsd: 0 } }).problems.join()).toMatch(/does not cover/);
+    for (const cap of [null, { capUsd: 1, spentUsd: 99 }]) {
+      const p = marketingFloorPreflight({ ...i, cap });
+      expect(p.problems.join()).not.toMatch(/cap/);
+      expect(p.worstUsd).toBeGreaterThan(0);
+    }
   });
 });
