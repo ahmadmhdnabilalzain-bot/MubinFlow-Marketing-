@@ -185,7 +185,8 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     + 'connected');
   // nothing is signed over a talk the director has not ended
   const sign = async (m, by = { model: m.model, reviewFile: m.files[0] }) => {
-    if (m.composed) await composedTalk({ file, step, made: m, jobNumber, deps });
+    const of = { file, step, made: m, jobNumber, deps };
+    if (m.composed) await composedTalk(of);
     return signStep({ file, step, flow }, m, by);
   };
   // a composition holds no picture to judge: only its sign-off is owed
