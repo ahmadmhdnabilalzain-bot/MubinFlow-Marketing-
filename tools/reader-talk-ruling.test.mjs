@@ -30,11 +30,15 @@ const reading = (ok) => ({ myBusiness: true, clearInThree: true,
   memorable: true, drama: false, standIns: [], repeats: [], silly: [],
   offered: 'Bread by six', differs: 'It is on time' });
 
-async function run({ takes, stands, changes }) {
+const OWN = 'Say the hour before I take it.';
+const say = (confirmed, words) => JSON.stringify({ confirmed, words });
+
+async function run({ takes, stands, changes, reads: answer }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reader-words-'));
   const talksOf = () => fileTalks(path.join(dir, 'talks.json'));
   const orders = [];
   const paid = [];
+  const asks = [];
   let reads = 0;
   const writer = async (_b, was, why) => {
     if (JSON.stringify(why ?? '').includes('Name the hour.')) {
@@ -57,11 +61,17 @@ async function run({ takes, stands, changes }) {
       passed: [] }),
     door: async (_s, _r, _c, _o, fn) => fn(),
     agents: { repair: writer, revise: writer },
-    talkSay: () => async (_role, step) => (step === 'have'
-      ? had('I have the ruling.') : ruled('Name the hour.', stands)),
+    talkSay: () => async (_role, step) => {
+      if (step === 'read') {
+        asks.push(step);
+        return answer ? answer(asks.length) : say(reads > takes, OWN);
+      }
+      return step === 'have' ? had('I have the ruling.')
+        : ruled('Name the hour.', stands);
+    },
   });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
-  return { done, orders, paid, talks: () => talksOf().talks };
+  return { done, orders, paid, asks, talks: () => talksOf().talks };
 }
 
 test('a ruling that does not stand reaches the writer', async () => {
@@ -75,4 +85,42 @@ test('a writer who changes nothing on the ruling holds', async () => {
   await assert.rejects(r.done, /ruled and not acted on/);
   // held: no buyer is paid to read the same words again
   assert.equal(r.paid.at(-1), 'ruled');
+});
+
+const yes = (r) => r.talks()[0].turns.filter((x) => x.kind === 'confirm'
+  && x.by === 'creative-director');
+
+test('a director who says no in words is not filed as a yes', async () => {
+  const r = await run({ takes: 1, stands: true, changes: true,
+    reads: (n) => (n === 1 ? say(false, OWN)
+      : say(true, 'No. I do not take this version.')) });
+  await assert.rejects(r.done, /unclear/);
+  // the first no, then three asks and held
+  assert.equal(r.asks.length, 4);
+  assert.equal(yes(r).length, 0);
+});
+
+test('an answer with no confirmed field is asked again', async () => {
+  const r = await run({ takes: 1, stands: true, changes: true,
+    reads: (n) => (n === 1 ? say(false, OWN)
+      : n < 4 ? '{"words":"Fine by me."}' : say(true, OWN)) });
+  await r.done;
+  assert.equal(r.asks.length, 4);
+  assert.equal(yes(r)[0].text, OWN);
+});
+
+test('the director\'s no holds against a reading that passes', async () => {
+  const r = await run({ takes: 1, stands: true, changes: true,
+    reads: () => say(false, OWN) });
+  await r.done;
+  const turns = r.talks()[0].turns;
+  const ruled = turns.findIndex((x) => x.kind === 'ruling');
+  assert.ok(ruled > 0);
+  assert.ok(!turns.slice(0, ruled).some((x) => x.kind === 'confirm'));
+});
+
+test('a yes while its own faults stand is unclear', async () => {
+  const r = await run({ takes: 99, stands: true, changes: true,
+    reads: () => say(true, 'Take it.') });
+  await assert.rejects(r.done, /unclear/);
 });

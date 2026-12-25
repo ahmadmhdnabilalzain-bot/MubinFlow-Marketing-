@@ -49,3 +49,30 @@ test('nothing new holds the work: one more try, then no more buying',
     assert.equal(talkProblems(w.talks).length, 1);
     assert.equal(w.talks[0].acted, undefined);
   });
+
+// a run that dies during the ask leaves what was saved before it
+test('the try is on file before the maker is asked, two over all runs',
+  async () => {
+    let filed = [];
+    let asked = 0;
+    let dead;
+    const run = (talks) => settle(talks, { id: 'copy-review:1',
+      channel: 'copy-review', opener: 'creative-director',
+      answerer: 'copywriter', about: 'the heading', answer: 'the page',
+      spent: true, save: () => { filed = structuredClone(talks); },
+      rule: async () => ruled('Say the hour.', false),
+      have: async () => had('I have it.'),
+      act: onNewWork(() => 'the same', async () => {
+        asked += 1;
+        dead = structuredClone(filed);
+      }) });
+    let talks = [];
+    for (let n = 0; n < 4; n += 1) {
+      dead = undefined;
+      await run(talks);
+      // every run is taken for dead at the ask
+      talks = structuredClone(dead ?? talks);
+    }
+    assert.equal(asked, 2);
+    assert.equal(talkProblems(talks).length, 1);
+  });

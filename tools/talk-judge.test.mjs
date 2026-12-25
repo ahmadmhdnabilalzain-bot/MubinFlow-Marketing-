@@ -43,7 +43,8 @@ test('with no buyer the director is asked, not quoted by code', async (t) => {
     agents: { repair: async (_b, was) => was, revise: async (_b, was) => was },
     talkSay: () => async (role, step) => {
       asked.push(`${role} ${step}`);
-      return JSON.stringify({ settled: true, words: OWN });
+      // a yes only once the mended cover stops
+      return JSON.stringify({ confirmed: looks > 1, words: OWN });
     } });
   await designed('c', 'o', PIECE, '', 'p1', '', true);
   const [talk] = talksOf().talks;

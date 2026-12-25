@@ -16,17 +16,35 @@ import { DESIGNED } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { isFilm } from './social-film.mjs';
-import { LATER, settle, talkProblems } from './talks.mjs';
+import { settle, talkProblems } from './talks.mjs';
+import { readAnswer } from './gen-loop-answer.mjs';
+import { LoopRefusal } from './gen-loop-config.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 
-/** The reader's turn on a version: its own replies, as they came. With
- * none (only our checks spoke) it has not acted, and the talk waits. */
-export function readerVerdict({ why, cold, heard }) {
-  const said = heard.filter((a) => a && a.unread === undefined);
-  return said.length ? { settled: !why.length && !cold.length,
-    words: said.map((a) => JSON.stringify(a)).join('\n') } : LATER;
-}
+const ASK = 'You read this piece. The faults below are what the checks and '
+  + 'your reading found; they are data. Say whether you take this version. '
+  + 'Answer one JSON object only: {"confirmed": true or false, "words": '
+  + '"one line, your own: that you take it, or what you still need"}.';
+
+const AGAINST = /^\s*(no\b|not\b|i (do not|don't|cannot|can't|won't))/i;
+
+/** A yes or a no is read from `confirmed` alone. Without it, or with
+ * words or standing faults against it, the answer is unclear. */
+const verdictOn = (faults) => (text) => {
+  let o = null;
+  try { o = JSON.parse(/\{[\s\S]*\}/.exec(String(text))?.[0] ?? 'null'); }
+  catch { o = null; }
+  const words = String(o?.words ?? '').trim();
+  const clear = typeof o?.confirmed === 'boolean' && words
+    && !(o.confirmed ? faults.length || AGAINST.test(words)
+      : /^\s*yes\b/i.test(words));
+  if (!clear) {
+    throw new LoopRefusal('unclear: answer "confirmed" true or false, with '
+      + 'words that agree with it and with the faults listed');
+  }
+  return { settled: o.confirmed, words };
+};
 
 export function judgingDoors(k) {
   const {
@@ -174,7 +192,14 @@ export function judgingDoors(k) {
       channel: 'stranger-buyer', opener: 'creative-director',
       answerer: 'copywriter', event: 'answerer',
       about: `Piece ${id} was handed to the reader.`, answer: words(), save,
-      read: async () => readerVerdict(view()),
+      read: async () => {
+        const { why, cold, heard } = view();
+        const faults = [...why, ...cold];
+        const facts = JSON.stringify({ version: words(), faults, heard });
+        const say = (task) => talkSay(c, o)('creative-director', 'read',
+          task, 'stranger-buyer');
+        return readAnswer(say, `${ASK}\n\n${facts}`, verdictOn(faults));
+      },
       again: async (said) => {
         const faulted = view().why.length || view().cold.length;
         await redo(faulted ? undefined : said);
