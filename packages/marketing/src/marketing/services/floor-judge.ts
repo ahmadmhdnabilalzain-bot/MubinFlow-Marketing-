@@ -28,7 +28,7 @@ import { marketingEnsureReferences } from "./references";
 import { marketingStandardsFor } from "./standards";
 import { marketingToldCut } from "./told-cut";
 import {
-  marketingFloorTalk, type MarketingJudgeTalkDeps,
+  marketingFloorTalk, marketingFloorTalkId, type MarketingJudgeTalkDeps,
 } from "./talks-n-judge";
 
 export type MarketingFloorFile = { name: string; bytes: Uint8Array };
@@ -337,7 +337,7 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
     marks.filter((g) => !g.met).length + matches.filter((x) => !x.met)
       .length, reskin.length);
   const talk = await marketingFloorTalk(d, {
-    id: `floor:${i.job}:${i.kind}:${i.subject}`.slice(0, 120),
+    id: marketingFloorTalkId("floor", i.job, i.kind, i.subject),
     maker: i.maker ?? (i.kind === "page" ? "web-developer"
       : "graphic-designer"), version: `round ${i.round}`, at,
     open: outcome === "pass" ? null : [...c.falls.map((f) =>

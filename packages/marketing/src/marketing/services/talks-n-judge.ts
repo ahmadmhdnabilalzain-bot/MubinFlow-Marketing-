@@ -7,8 +7,16 @@ import {
   marketingTalkJudged, marketingTalkMemory, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
+import { marketingKeyedId } from "./common";
 
 export const MARKETING_FLOOR_JUDGE = "creative-director";
+
+/** The talk's id from its matter: in words where it fits the record,
+ * else by its hash, never cut short (two matters must not meet). */
+export function marketingFloorTalkId(...parts: string[]): string {
+  const words = parts.join(":");
+  return words.length <= 120 ? words : marketingKeyedId("talk", ...parts);
+}
 
 export type MarketingJudgeTalkDeps = {
   talks?: MarketingTalkShelf | undefined;

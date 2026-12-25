@@ -16,7 +16,7 @@ import type { MarketingFloorFile } from "./floor-judge";
 import { marketingEnsureReferences } from "./references";
 import { marketingToldCut } from "./told-cut";
 import {
-  marketingFloorTalk, type MarketingJudgeTalkDeps,
+  marketingFloorTalk, marketingFloorTalkId, type MarketingJudgeTalkDeps,
 } from "./talks-n-judge";
 
 /** The points a live piece (no words, no menu, no page) can be judged
@@ -161,7 +161,7 @@ export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
     ours: at("ours").originality, floor: [at("rival").originality] });
   const when = d.now();
   const talk = await marketingFloorTalk(d, {
-    id: `pair:${i.effect}:${i.rival.id}`.slice(0, 120),
+    id: marketingFloorTalkId("pair", i.effect, i.rival.id),
     maker: i.maker ?? "web-developer", version: `round ${i.round}`,
     at: when, open: c.falls.length === 0 ? null : c.falls.map((f) =>
       `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") });

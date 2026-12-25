@@ -18,7 +18,7 @@ import {
 import type { MarketingFloorFile } from "./floor-judge";
 import { marketingEnsureReferences } from "./references";
 import {
-  marketingFloorTalk, type MarketingJudgeTalkDeps,
+  marketingFloorTalk, marketingFloorTalkId, type MarketingJudgeTalkDeps,
 } from "./talks-n-judge";
 import { marketingStandardsFor } from "./standards";
 import {
@@ -224,7 +224,7 @@ async function finish(d: MarketingVisualJudgeDeps,
     `${f.criterion} ${f.ours} under ${f.floor}`),
   ...aspectFalls.map((f) => `${f.aspect} falls short`)];
   const talk = await marketingFloorTalk(d, {
-    id: `visual:${i.kind}:${i.subject}`.slice(0, 120), version: i.version,
+    id: marketingFloorTalkId("visual", i.kind, i.subject), version: i.version,
     maker: i.maker ?? (i.kind === "page" ? "web-developer"
       : "graphic-designer"), at,
     open: pass ? null : falls.length ? falls.join("; ") : undefined });

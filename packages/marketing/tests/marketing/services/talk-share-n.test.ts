@@ -12,6 +12,9 @@ import {
 } from "@payroll/contract";
 import { probeFaults } from "../../../../../tools/talk-probes/shape.mjs";
 import { marketingTalkHold } from "../../../src/marketing";
+import {
+  marketingFloorTalkId,
+} from "../../../src/marketing/services/talks-n-judge";
 import { CLIENT, m2aRig } from "./m2a-kit";
 import { ask, judge, make } from "./mk-kit";
 import {
@@ -150,6 +153,13 @@ describe("floor-judge", () => {
     expect(v.talk).toMatchObject({ state: "confirmed" });
     expect(v.talk?.turns?.map((t) => t.kind))
       .toEqual(["ask", "answer", "confirm"]);
+  });
+  it("never lets two long matters share a talk", () => {
+    const long = "v".repeat(200);
+    const ids = [`${long}a`, `${long}b`].map((s) =>
+      marketingFloorTalkId("pair", s, "rival"));
+    expect(new Set(ids).size).toBe(2);
+    expect(marketingFloorTalkId("pair", "orb", "x")).toBe("pair:orb:x");
   });
   it("reads a verdict made before talks", async () => {
     const v = await floorRound(1, 9, {});
