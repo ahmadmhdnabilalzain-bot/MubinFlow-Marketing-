@@ -16,7 +16,7 @@ const ACT = "00000000-0000-4000-8000-000000000010";
 
 describe("post", () => {
   checkRecord("post", MarketingPost, [
-    ["a kind outside the twelve", "kind", "podcast"],
+    ["a kind outside the list", "kind", "podcast"],
     ["no documents it comes from", "builtFrom", []],
     ["a public post with no platform id", "state", "public",
       "platformPostId"],
