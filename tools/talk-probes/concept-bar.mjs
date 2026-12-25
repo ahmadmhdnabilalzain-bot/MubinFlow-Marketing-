@@ -30,7 +30,7 @@ function ranking(task) {
       s.ours ? 'the five look alike' : 'sharper'])) });
 }
 
-export async function run({ lifts, stands = true }) {
+export async function run({ lifts, stands = true, over = () => null }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-bar-'));
   const ask = async ({ system, task, model }) => {
     let text = had('I have it.');
@@ -51,6 +51,7 @@ export async function run({ lifts, stands = true }) {
     } else if (!task.includes('--- the ruling ---')) {
       text = fresh;
     }
+    text = over({ system, task }) ?? text;
     return { text, model, costUsd: 0,
       units: { tokensIn: 0, tokensOut: 0 } };
   };

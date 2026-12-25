@@ -4,6 +4,7 @@
 // files of the beat checks (tools/logo-beat.mjs, tools/pack-beat.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
+import { openRuled } from './talk-state.mjs';
 import { verdictCounts, voidReason } from './verdict-void.mjs';
 
 export const LIB = 'packages/logo-library';
@@ -63,7 +64,8 @@ export function gapReason(v, kind) {
 
 /** A win stands when each of the last two rounds is a win: one lucky
  * judgement is not enough (the judge's scores move by a point). */
-export const held2 = (rec) => rec.rounds.length >= 2
+export const held2 = (rec) => !openRuled(rec.talks)
+  && rec.rounds.length >= 2
   && rec.rounds.slice(-2).every((r) => r.outcome === 'win'
     && verdictCounts(r));
 
