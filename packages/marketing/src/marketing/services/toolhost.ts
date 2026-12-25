@@ -28,7 +28,7 @@ import { marketingToolTalkRead } from "./toolhost-talk-view";
 import { marketingTalkGate } from "./talks";
 import {
   marketingHandOverConfirm, marketingHandOverMoved,
-  marketingHandOverRows, marketingHandOverUndo,
+  marketingHandOverRows,
 } from "./talks-a";
 import { marketingMemoryMakeAttempts } from "./make-attempts";
 import { MARKETING_MAKE_ROUTES } from "./make-routes";
@@ -190,7 +190,7 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
 }
 
 /** The tool itself behind the talks' gates; a hand-in confirms what it
- * used before it files, or is not passed. */
+ * used as it files, or is not passed. */
 async function gated(env: MarketingToolEnv, tool: MarketingToolName,
   data: unknown, handIn: boolean, used: Used) {
   const no = (why: string) =>
@@ -201,21 +201,19 @@ async function gated(env: MarketingToolEnv, tool: MarketingToolName,
     ? await marketingTalkGate(env.ports.store, env.run.task) : null)
     ?? (mine ? await notReceived(env, used) : null);
   if (held !== null) return no(held);
-  const was = mine ? await confirmUsed(env, used) : [];
+  const confirm = mine ? await confirmUsed(env, used) : undefined;
+  if (confirm === null) return no("the hand-over was not kept");
+  let refused = false;
+  const done = await TOOLS[tool]({ ...env, ...(confirm && {
+    confirm: async (tx) => {
+      const bad = await confirm(tx);
+      refused = bad !== null;
+      return bad;
+    } }) }, data as never);
   // a doubt landed since the check: it says why, and holds the task
-  if (was === null) {
-    return no(await notReceived(env, used) ?? "the hand-over was not kept");
-  }
-  let filed = false;
-  try {
-    const done = await TOOLS[tool](env, data as never);
-    filed = done.ok;
-    return { done };
-  } finally {
-    if (!filed) {
-      await marketingHandOverUndo(env.ports.store, env.run.task.client, was);
-    }
-  }
+  return refused
+    ? no(await notReceived(env, used) ?? "the hand-over was not kept")
+    : { done };
 }
 
 type Used = NonNullable<MarketingUsedRows>;
