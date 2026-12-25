@@ -10,7 +10,6 @@ const URLS = { success: "/ok", cancel: "/no" };
 async function twoPages() {
   const prices: Record<string, number> = { website: 250_000 };
   const w = world({ prices: prices as PriceTable });
-  await w.ready;
   const { client, order } = await signedUp(w, "website");
   w.brief.confirmed = true;
   const page = async () => {

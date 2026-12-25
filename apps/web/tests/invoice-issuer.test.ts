@@ -10,7 +10,7 @@ import { supplierOf } from "../src/server/issuer";
 const order = (client: string) => ({ id: "o1", client, state: "paid",
   lines: [{ kind: "content", description: "Content package",
     quantity: 1, unitFils: 250_000, netFils: 250_000 }],
-  netFils: 250_000, grossFils: 250_000, creditFils: 0 }) as never;
+  netFils: 250_000, grossFils: 250_000 }) as never;
 
 async function issue(env: Record<string, string>) {
   const host = marketingMemoryHost({ start: "2026-12-07T09:00:00.000Z" });

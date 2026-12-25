@@ -37,7 +37,7 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
   if (!found) return refuse("unknown-session", "No order for this event.");
   const { order: o, current } = found;
   if (found.closed) return onClosedPage(d, o, e);
-  const due = o.grossFils - o.creditFils;
+  const due = o.grossFils;
   if (e.currency !== "AED" || (current && e.amount !== due)) {
     return refuse("amount-mismatch", "The sum is not the one asked.");
   }
@@ -78,7 +78,7 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
   }
   await d.book.amend(o.client, o.id, (now) => taken(now, e.session) ? {}
     : { differs: [...(now.differs ?? []), { session: e.session,
-      dueFils: now.grossFils - now.creditFils, paidFils: e.amount }] });
+      dueFils: now.grossFils, paidFils: e.amount }] });
   return { ok: true, applied: true };
 }
 
@@ -99,10 +99,10 @@ function nextOf(o: Order, e: PayEvent, at: string): Order {
 /** An older page's sum is what the client saw and paid: the order takes
  * it, and the difference stays on record for our team. */
 function atPageSum(o: Order, e: PayEvent): Order {
-  const due = o.grossFils - o.creditFils;
+  const due = o.grossFils;
   const on = { ...o, session: e.session };
   if (e.amount === due) return on;
-  const fils = e.amount + o.creditFils;
+  const fils = e.amount;
   return { ...on, netFils: fils, grossFils: fils,
     lines: [{ kind: "service", quantity: 1, unitFils: fils, netFils: fils,
       description: `Your ${o.service ?? o.tier}, at the price paid` }],

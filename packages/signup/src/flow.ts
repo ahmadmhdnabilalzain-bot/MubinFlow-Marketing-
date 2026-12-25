@@ -13,15 +13,13 @@ import {
 } from "./flow-parts";
 import type { EmailProof } from "./email-proof";
 import type { Supplier } from "./invoice";
-import { STUDY } from "./gate";
-import { buildOrder, studyOrder } from "./order";
-import { settleCovered, startPaid, stillOwed } from "./by-credit";
+import { buildOrder } from "./order";
+import { settleFree, startPaid, stillOwed } from "./settle-free";
 import { type ListMissing, tierServices } from "./list-door";
-import { changedOrder, releaseCredit, replaceOrder, unclaim }
-  from "./replace";
+import { changedOrder, replaceOrder, unclaim } from "./replace";
 import { marketingPayAsk } from "./pay-ask";
 import {
-  dayPeriod, isMonthly, periodOfChoice, uaeDay, type PeriodChoice,
+  isMonthly, periodOfChoice, uaeDay, type PeriodChoice,
 } from "./period";
 import {
   MARKETING_PRICE_TABLE, marketingPriceOf, priceKeyOf, type PriceTable,
@@ -39,8 +37,6 @@ export type FlowDeps = {
   texts: Record<Text["id"], Text>; now: () => Date;
   /** The client's tiers, and the service prices a choice writes. */
   tiers: Tiers;
-  /** The study fee in fils, or null for none (the default). */
-  studyFee: () => Promise<number | null>;
   /** With true, the folder of a new client is strict: every record
    * of a job names its job (LEDGER 4ki). Off by default, until the
    * ongoing work opens a job as well. */
@@ -87,15 +83,13 @@ export function createFlow(d: FlowDeps) {
   /** Proved addresses, by the proof that proved them: a finish must
    * name the proof, so no one finishes for an address another proved. */
   const verified = new Map<string, string>();
-  const settleByCredit = settleCovered(d);
+  const openFree = settleFree(d);
   /** LEDGER 4re: a job order is asked for only after the brief is
    * confirmed, and for its full price from the table (no deposit):
    * the order is rewritten to that one line. Other orders: as is. */
   async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
-    if (o.tier !== STUDY) {
-      const owed = await stillOwed(d, o);
-      if (owed) return refuse(owed.code, owed.message);
-    }
+    const owed = await stillOwed(d, o);
+    if (owed) return refuse(owed.code, owed.message);
     if (o.service === undefined) return unsetTier(o);
     const ask = marketingPayAsk(o, {
       paymentsOn: d.paymentsOn?.() ?? true,
@@ -107,7 +101,7 @@ export function createFlow(d: FlowDeps) {
   /** A tier order (no service) is not charged while the owner's table
    * holds no price at all (5ca). */
   async function unsetTier(o: Order): Promise<R<{ order: Order }>> {
-    if (o.tier === STUDY || !d.prices
+    if (!d.prices
       || Object.keys(d.prices).length > 0) return { ok: true, order: o };
     if (await d.practice?.(o.client)) {
       return { ok: true, order: atJobPrice(o, 0) };
@@ -115,30 +109,13 @@ export function createFlow(d: FlowDeps) {
     return refuse("no-price",
       "The price is not set yet. Your order waits at payment.");
   }
-  /** With a study fee set, the order that asks for it (once). With
-   * none, null: the study starts at sign-up. */
-  async function startStudy(client: string):
-  Promise<R<{ order: Order | null }>> {
-    const fee = await d.studyFee();
-    if (fee === null) return { ok: true, order: null };
-    const id = `${client}-${STUDY}`;
-    const had = await d.book.order(client, id);
-    if (had) return { ok: true, order: had };
-    const order: Order = { ...studyOrder(fee), id, client,
-      period: dayPeriod(today()), creditFils: 0,
-      state: "awaiting-payment",
-      notices: [], createdAt: d.now().toISOString() };
-    await d.book.saveOrder(order);
-    return { ok: true, order };
-  }
-
   /** The plan the client filed for an earlier start, unless it has been
    * paid for already. */
   async function movedPlan(client: string, start: string, id: string) {
     const key = await d.planned?.(client);
     if (!key || key.slice(0, 10) >= start) return {};
     const paid = (await d.book.orders(client)).some((o) => o.id !== id
-      && o.state === "paid" && o.tier !== STUDY
+      && o.state === "paid"
       && marketingOrderPlanKey(o) === key);
     return paid ? {} : { planned: key };
   }
@@ -202,16 +179,12 @@ export function createFlow(d: FlowDeps) {
             name: business } },
         { registry: d.supplier.issuer, strict: d.strictJobs === true })
         .catch((e) => { verified.set(i.proof, i.email); throw e; });
-      // a study that costs is asked for now, so none starts unpaid
-      await startStudy(client);
       return { ok: true, client, number: (await d.book.number(client))!,
         owner: { userId: `owner-${i.email}`.slice(0, 80),
           name: business }, receivedBy: marketingStepAgent("sign-up") };
     },
-    startStudy,
     /** The order of a chosen tier for the period the client chose (a
-     * start and its days); not once it is paid. A paid study fee is
-     * credited to the first order. */
+     * start and its days); not once it is paid. */
     async choose(client: string, tier: string, choice: PeriodChoice,
       service?: string, changes?: string):
     Promise<R<{ order: Order; job?: string;
@@ -257,19 +230,10 @@ export function createFlow(d: FlowDeps) {
       if (old) {
         const gone = await replaceOrder(d, old, id);
         if (!gone.ok) return gone;
-        await releaseCredit(d.book, old, await d.book.order(client,
-          `${client}-${STUDY}`));
       }
-      const study = await d.book.order(client, `${client}-${STUDY}`);
-      const free = study?.state === "paid"
-        && (!study.creditedTo || study.creditedTo === id);
-      let creditFils = free ? Math.min(study.grossFils,
-        draft.grossFils) : 0;
       // a payment page already made for the same sum stays this order's:
       // a payment on it must still find the order
-      const owed = draft.grossFils - creditFils;
-      const sameSum = had?.session
-        && had.grossFils - had.creditFils === owed;
+      const sameSum = had?.session && had.grossFils === draft.grossFils;
       // a page open for another sum is closed with the provider first,
       // so that the plan changes at once and no old page takes money
       let closed = had?.closedPages ?? [];
@@ -280,15 +244,10 @@ export function createFlow(d: FlowDeps) {
         }
         closed = [...closed, had.session];
       }
-      // the credit is taken before the order is written: of two orders
-      // chosen at once, one gets it and the other asks the full sum
-      if (creditFils > 0 && study
-        && !await d.book.claimCredit(client, study.id, id)) creditFils = 0;
       const open = had?.session && sameSum
         ? { session: had.session } : {};
       const order: Order = { ...draft, id, client, period, ...open,
-        ...(picked ? { service: picked } : tierServices(t!)), creditFils,
-        ...(creditFils > 0 && study ? { creditFrom: study.id } : {}),
+        ...(picked ? { service: picked } : tierServices(t!)),
         ...(closed.length ? { closedPages: closed } : {}),
         ...(had?.differs ? { differs: had.differs } : {}),
         ...await movedPlan(client, period.start, id),
@@ -303,23 +262,19 @@ export function createFlow(d: FlowDeps) {
       }
       await d.book.saveOrder(order).catch(async (e) => {
         if (old) await unclaim(d.book, old, id);
-        // a credit claimed for an order never written is given back
-        if (creditFils > 0 && study && !study.creditedTo) {
-          await d.book.claimCredit(client, study.id, id, true);
-        }
         throw e;
       });
       await d.opened?.(client, order);
-      // credit is money taken: nothing starts while something is owed
-      const covered = creditFils === order.grossFils
+      // nothing starts while something of the client's is owed
+      const free = order.grossFils === 0
         && !(await stillOwed(d, order));
-      if (covered) await settleByCredit(client, id);
+      if (free) await openFree(client, id);
       // the pick opens the matching job, named by this order (4lm)
       const job = picked ? await d.book.openJob(client, id, picked,
         `Your ${picked}`) : null;
-      // covered by credit: its work starts as a verified payment's does,
-      // once its job stands; a failed start is made good by the runner
-      if (covered) await startPaid(d, client, id);
+      // opened at 0: its work starts as a verified payment's does, once
+      // its job stands; a failed start is made good by the runner
+      if (free) await startPaid(d, client, id);
       return { ok: true, order: (await d.book.order(client, id))!,
         ...(job ? { job } : {}), watchedBy: marketingStepAgent("payment") };
     },
@@ -350,14 +305,13 @@ export function createFlow(d: FlowDeps) {
         return priced;
       }
       const p = priced.order;
-      const due = p.grossFils - p.creditFils;
-      // nothing to charge, a practice order at 0 (5ca) or one the study
-      // credit covers: it opens with no provider called
+      const due = p.grossFils;
+      // nothing to charge, a practice order at 0 (5ca): it opens with
+      // no provider called
       if (due === 0) {
         await d.book.amend(client, id, { lines: p.lines,
-          netFils: p.netFils, grossFils: p.grossFils,
-          creditFils: p.creditFils });
-        const free = await settleByCredit(client, id);
+          netFils: p.netFils, grossFils: p.grossFils });
+        const free = await openFree(client, id);
         if (!free.ok) return free;
         await startPaid(d, client, id);
         return { ok: true, url: urls.success,
@@ -371,11 +325,9 @@ export function createFlow(d: FlowDeps) {
           + (failures ? `:${failures}` : "")
           + (p.closedPages?.length ? `:c${p.closedPages.length}` : ""),
         amount: due, successUrl: urls.success,
-        cancelUrl: urls.cancel, lines: p.creditFils > 0
-          ? [{ description: `${p.tier} ${p.period.start}, after the credit `
-            + "for the study fee", quantity: 1, unit: due }]
-          : [...p.lines.map((l) => ({ description: l.description,
-            quantity: l.quantity, unit: l.unitFils }))] });
+        cancelUrl: urls.cancel, lines: p.lines.map((l) => ({
+          description: l.description, quantity: l.quantity,
+          unit: l.unitFils })) });
       if (!r.ok) return r;
       // only what paying owns is written: a change made in another tab
       // meanwhile stands, and the page just made is closed
@@ -385,7 +337,7 @@ export function createFlow(d: FlowDeps) {
           : now.replacedBy ? "replaced" : undefined;
         return lost ? { closedPages: [...(now.closedPages ?? []),
           r.session] } : { lines: p.lines, netFils: p.netFils,
-          grossFils: p.grossFils, creditFils: p.creditFils,
+          grossFils: p.grossFils,
           session: r.session, state: "awaiting-payment" as const };
       });
       if (lost) {

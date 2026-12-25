@@ -8,7 +8,6 @@ const URLS = { success: "/ok", cancel: "/no" };
 
 async function changed() {
   const w = world();
-  await w.ready;
   const { client, order } = await signedUp(w);
   await w.flow.pay(client, order.id, URLS);
   const old = (await w.book.order(client, order.id))!;
@@ -41,19 +40,19 @@ describe("changing the plan after leaving the payment page", () => {
   });
   it("records money on the closed page and opens nothing", async () => {
     const t = await changed();
-    const due = t.old.grossFils - t.old.creditFils;
+    const due = t.old.grossFils;
     expect(await t.send(t.old.session!, due))
       .toEqual({ ok: true, applied: true });
     await t.send(t.old.session!, due, "paid", "evt-again");
     const o = await t.get();
     expect(o.state).toBe("awaiting-payment");
     expect(o.differs).toEqual([{ session: t.old.session, paidFils: due,
-      dueFils: o.grossFils - o.creditFils }]);
+      dueFils: o.grossFils }]);
     expect(await t.send(t.old.session!, due, "expired"))
       .toEqual({ ok: true, applied: false });
     await t.w.flow.pay(t.client, t.order.id, URLS);
     const paid = await t.get();
-    await t.send(paid.session!, paid.grossFils - paid.creditFils);
+    await t.send(paid.session!, paid.grossFils);
     const done = await t.get();
     expect(done).toMatchObject({ state: "paid", tier: "ambitious" });
     expect(done.differs).toHaveLength(1);
@@ -62,7 +61,6 @@ describe("changing the plan after leaving the payment page", () => {
   });
   it("keeps the page when the provider will not close it", async () => {
     const w = world();
-    await w.ready;
     const { client, order } = await signedUp(w);
     await w.flow.pay(client, order.id, URLS);
     w.pay.port.expire = async () => ({ ok: false, code: "timeout",

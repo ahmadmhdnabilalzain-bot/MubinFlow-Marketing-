@@ -26,31 +26,30 @@ describe("the roads to a payment", () => {
       .toEqual([FLOW, "tools/logo-live-run.mjs"]);
   });
 
-  it("asks the door before every page and every free settling", () => {
+  it("asks the door before every page and every free order", () => {
     const methods = text(FLOW).split(/\n(?= {4}async \w+\()/);
     const money = methods.filter((m) =>
-      /d\.pay\.create\(|settleByCredit\(client/.test(m));
+      /d\.pay\.create\(|openFree\(client/.test(m));
     expect(money.length).toBeGreaterThan(1);
     for (const m of money) {
       const asked = m.search(/priceOfJob\(|stillOwed\(/);
-      const taken = m.search(/d\.pay\.create\(|settleByCredit\(client/);
+      const taken = m.search(/d\.pay\.create\(|openFree\(client/);
       expect(asked, m.slice(0, 40)).toBeGreaterThanOrEqual(0);
       expect(asked, m.slice(0, 40)).toBeLessThan(taken);
     }
   });
 
-  it("only the credit and the signed event write an order paid", () => {
+  it("only a free order and the signed event write an order paid", () => {
     expect(having(/state: "paid", paidAt/)
       .filter((f) => f.startsWith("packages/signup/src/")))
-      .toEqual(["packages/signup/src/by-credit.ts",
-        "packages/signup/src/callback.ts"]);
+      .toEqual(["packages/signup/src/callback.ts",
+        "packages/signup/src/settle-free.ts"]);
   });
 
   it("every page with a pay button asks whether it may be paid", () => {
     const pages = having(/action=\{startPayment\}/);
     expect(pages.length).toBeGreaterThan(2);
-    // the study fee's button is removed with the fee (5dr)
-    for (const f of pages.filter((p) => !p.endsWith("study.tsx"))) {
+    for (const f of pages) {
       expect(text(f), f).toMatch(/\.payState\(/);
     }
   });

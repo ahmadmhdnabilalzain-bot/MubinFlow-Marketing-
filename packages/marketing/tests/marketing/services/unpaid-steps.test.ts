@@ -25,7 +25,7 @@ const studyOrder = (state: "paid" | "awaiting-payment") => ({
   period: { start: "2026-12-06", end: "2026-12-06", days: 1 },
   lines: [{ kind: "study", quantity: 1, description: "Study",
     unitFils: 100, netFils: 100 }], netFils: 100, grossFils: 100,
-  creditFils: 0, state, notices: [],
+  state, notices: [],
   createdAt: "2026-12-06T08:00:00.000Z" });
 
 async function order(r: Awaited<ReturnType<typeof m2aRig>>,

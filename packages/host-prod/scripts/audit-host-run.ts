@@ -63,7 +63,7 @@ async function signUp(h: H, s: S) {
   const flow = createFlow({ book: storeBook(h.ports.store,
     h.capabilities.billing), proof: p.port, pay: scriptedPay().port,
     supplier: supplierOf({}), texts: s.texts, now,
-    studyFee: async () => null, tiers: storeTiers(h.ports.store, now) });
+    tiers: storeTiers(h.ports.store, now) });
   const a = must(await flow.start("owner@demo.example"));
   must(await flow.confirm(a.proof, p.sent.at(-1)!.code));
   const form = () => flow.complete({ mobile: "0500000001",

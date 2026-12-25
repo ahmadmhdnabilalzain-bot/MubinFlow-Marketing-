@@ -116,7 +116,7 @@ async function subjectOf(s: Store, client: string,
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   if (!job) return { job, order: orders.at(-1) };
   const claimed = new Set(jobs.map((j) => j.order));
-  const free = orders.filter((o) => !claimed.has(o.id) && !o.creditedTo);
+  const free = orders.filter((o) => !claimed.has(o.id));
   const newer = free.filter((o) => o.paidAt && o.createdAt > job.openedAt)
     .at(-1);
   if (newer) return { job: undefined, order: newer };
