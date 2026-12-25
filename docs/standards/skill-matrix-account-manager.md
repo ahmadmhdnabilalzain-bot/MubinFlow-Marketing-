@@ -177,7 +177,8 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   changes no price, offers only a smaller order; rubric level 3.
 - State: partly built
 - Backed by: skills/account-manager/frameworks/stakeholder-mapping.md
-- Taught in: who decides in `stakeholder-mapping.md`; the worked plan in `account-plan-daleel.md`.
+- Taught in: who decides in `stakeholder-mapping.md`; the worked plan in
+  `account-plan-daleel.md`.
 - Gap: no scored run; no live negotiation trial.
 - Reference: Harvard Program on Negotiation method; Cialdini on
   commitment. Technique only.
