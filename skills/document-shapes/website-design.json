@@ -631,10 +631,7 @@
         "type": "object",
         "properties": {
           "page": {"$ref": "#/$defs/__schema21"},
-          "by": {
-            "type": "string",
-            "enum": ["quality-reviewer", "cro-specialist"]
-          },
+          "by": {"type": "string", "enum": ["quality-reviewer"]},
           "verdict": {"type": "string", "enum": ["agree", "change", "object"]},
           "note": {
             "type": "string",

@@ -23,7 +23,7 @@ the compliance pack.
 - [Meta structure](meta-structure.md): read to sign an account shape
   and to read "learning limited".
 - [Other platforms](short-video-and-b2b-platforms.md): read to pick
-  TikTok, Snapchat, LinkedIn, Microsoft or Apple and its bid and budget.
+  TikTok, Snapchat, LinkedIn and its bid and budget.
 - [LinkedIn and TikTok in depth](linkedin-tiktok-in-depth.md): read to
   sign a list upload, lead form, event ID set-up or creator post.
 - [Conversion adjustments](conversion-adjustments.md): read before a

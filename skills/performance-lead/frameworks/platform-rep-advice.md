@@ -103,7 +103,7 @@ the way to weigh any of them is below the notes.
   changing with the account; the UAE figures were not confirmed
   ([Amazon Ads](../../ecommerce/SKILL.md),
   [noon ads](../../ecommerce/SKILL.md)) [unverified].
-- **Microsoft, Snap, LinkedIn:** no offer was checked this quarter;
+- **Snap, LinkedIn:** no offer was checked this quarter;
   ask the rep and record the answer here at the next refresh.
 
 ### How to weigh an offer

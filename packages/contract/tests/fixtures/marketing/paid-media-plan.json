@@ -677,19 +677,19 @@
       {
         "hypothesis": "Arabic against English message on Search",
         "experimentPlan": {
-          "notKnown": "`cro-specialist` writes it by 2027-01-15."
+          "notKnown": "`ppc-specialist` writes it by 2027-01-15."
         }
       },
       {
         "hypothesis": "Doctor-led video against clinic-room video on Meta",
         "experimentPlan": {
-          "notKnown": "`cro-specialist` writes it by 2027-02-15."
+          "notKnown": "`ppc-specialist` writes it by 2027-02-15."
         }
       },
       {
         "hypothesis": "WhatsApp entry against a short form",
         "experimentPlan": {
-          "notKnown": "`cro-specialist` writes it by 2027-03-15."
+          "notKnown": "`ppc-specialist` writes it by 2027-03-15."
         }
       }
     ],

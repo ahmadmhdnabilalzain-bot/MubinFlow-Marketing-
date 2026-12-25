@@ -159,8 +159,8 @@ effects that the cue must not bury; detect on the full mix, then decide.
 - A generated voice (labelled, licence clear) fits every film we make; a
   client-supplied describer's voice fits when the client has one.
 - Describing everything fits no brief: choose what the story needs.
-- Do nothing fits: a sound-only piece (a podcast) where there is no
-  picture; WCAG's audio-only rows differ [S7440].
+- Do nothing fits: a sound-only piece where there is no picture; WCAG's
+  audio-only rows differ [S7440].
 
 Fixes: the cue runs over a line of dialogue, shorten or move it; the
 description voice sounds like the narrator, change the voice.

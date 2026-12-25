@@ -80,6 +80,8 @@ Topics: 65. Held: 65. Thin: 0. Missing: 0.
   week section), uae-market/calendar-moving.md)
 - HELD: Gifts, hospitality and conflicts at client level
   (~library/g8/gifts-and-hospitality.md)
+- HELD: UAE business etiquette: meetings, hierarchy, names, hospitality
+  (~library/g8/names-and-titles.md)
 
 ## 4 Account strategy and growth
 
@@ -113,11 +115,11 @@ Topics: 65. Held: 65. Thin: 0. Missing: 0.
   ~checklists/dashboard-review.md)
 - HELD: Regulated launch handling (~playbooks/regulated-launch.md)
 - HELD: Onboarding review (~checklists/onboarding-review.md)
-- HELD: Crisis communication with the client (~frameworks/bad-news-recovery.md,
-  ~library/m11/client-crisis-desk.md,
-  ~library/m11/playbook-run-a-client-crisis-desk.md)
+- HELD: Crisis communication with the client (~frameworks/bad-news-recovery.md)
 - HELD: Contract awareness: SLAs, IP, liability as the client sees them
   (~library/g8/clause-reading.md)
+- HELD: Invoicing queries and overdue-payment conversations
+  (~library/g8/invoicing-queries.md)
 
 ## 6 Leading and tools
 

@@ -33,7 +33,6 @@ and dated 2026-12-13.
   a sale or before a price change.
 - [Basket, AOV and repeat](basket-analysis.md): read for e-commerce
   order-value and cross-sell questions.
-- [App cohorts](app-cohorts.md): read for install-to-value in an app.
 - [Organic analytics](organic-analytics.md): read to read Search Console
   with GA4.
 - [Arabic name and address matching](arabic-name-matching.md): read

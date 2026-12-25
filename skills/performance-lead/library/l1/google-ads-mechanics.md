@@ -22,7 +22,6 @@ Demand Gen [S9000]. The facts that decide a choice:
 - Video has six subtypes (drive conversions, reach, views, ad
   sequence and more); only "drive conversions" is built for sales and
   leads [S9000].
-- App campaigns: installs, engagement, pre-registration [S9000].
 - Shopping needs a Merchant Center account with the product data
   first [S9000].
 
@@ -87,8 +86,6 @@ Never spend on bid tuning while the feed is the problem.
   feed, custom labels. Does not fit: Search only (misses product listings).
   Near alternative: Search plus Shopping split: right at scale, wrong while one
   budget.
-- App for a delivery brand. Fits: App campaigns. Does not fit: Search. Near
-  alternative: Video action: use after installs have data.
 - Brand launch, reach in the Emirates. Fits: Video reach, Demand Gen. Does not
   fit: Search alone. Near alternative: Display: cheap reach but weak
   verification (see [verification](verification.md)).

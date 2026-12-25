@@ -92,7 +92,7 @@ numbers refer to each agent's map. A unit is 10 to 25 topics.
    metadata, audio description, UAE rights tariffs, library music
    sources, synthesis and sample sources, stem separation, field
    recording, alignment, chant and singing. Adds sound-design/
-   playbooks/adr-session.md, dialogue-premix.md and frameworks/
+   playbooks/dialogue-premix.md and frameworks/
    mix-space-and-buses.md, mastering-chain.md, audio-open-tools.md,
    music-sources.md, uae-rights-tariffs.md.
 6. U-compositing-craft (about 25 topics). Needed by every product

@@ -28,8 +28,7 @@ feed.
 2. **Check pacing and anomalies.** Pacing ratio per channel; any
    alert fired ([risk controls](../frameworks/risk-controls.md)). A
    channel above plan is reported with the rule in
-   [over-delivery](
-   ../frameworks/guaranteed-buy-pacing.md#reporting-over-delivery);
+   [over-delivery](../frameworks/risk-controls.md#reporting-over-delivery);
    platform limits behind it are in
    [platform specs, ads](../../platform-specs/SKILL.md).
 3. **Check data lag.** Google reports a conversion against the day of

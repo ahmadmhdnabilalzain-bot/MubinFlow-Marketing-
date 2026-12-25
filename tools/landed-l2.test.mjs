@@ -13,7 +13,7 @@ const flat = (s) => s.replace(/\s+/g, " ");
 const METHODS = [
   "google-account-campaign-settings", "google-assets-reference",
   "rsa-assets-and-ad-strength", "local-call-lead-assets",
-  "display-and-remarketing", "app-campaigns", "merchant-center-feed",
+  "display-and-remarketing", "merchant-center-feed",
   "google-editor-and-planners", "offline-conversion-import",
   "tiktok-ads-reference",
   "snapchat-ads-reference", "linkedin-reference",
@@ -110,7 +110,6 @@ test("8 craft map marks the filled topics held with a file", () => {
     + read("docs/assessment/craft-map/ppc-specialist-2.md"));
   for (const w of ["Display and remarketing: **held**",
     "Merchant Center, feeds and product data: **held**",
-    "App campaigns: **held**",
     "Local, call and lead-form assets: **held**",
     "Snapchat ads: **held**",
     "X and Reddit ads: **held**",

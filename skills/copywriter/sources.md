@@ -812,15 +812,6 @@
 - supports: diagnose the input before drafting (blank, real voice,
   point edit), read taste out of the input, match a writing sample;
   method only, no text copied
-## S134
-- title: Just Do It (Nike trademark and tagline)
-- publisher: Wikipedia
-- url: https://en.wikipedia.org/wiki/Just_Do_It
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: the line was coined in 1988 at an agency, a plain command
-  with no product claim; used as a studied example
 ## S137
 - title: CBUAE introduces framework for the regulation of short term credit
   facilities

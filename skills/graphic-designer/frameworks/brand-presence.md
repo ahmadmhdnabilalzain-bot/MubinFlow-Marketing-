@@ -32,9 +32,9 @@ Choose one per asset and record it in the deliverable [judgment].
    most feed and story posts and ads for known or warm audiences.
 3. Present: logo and name in the first frame and again at the end; the
    brand colours dominate. For paid cold reach where recall is the
-   goal, for banners and for signage.
-4. Dominant: the brand is the content (a launch, a rebrand, an
-   event wordmark, outdoor). Reserve it; it costs attention and
+   goal, and for banners.
+4. Dominant: the brand is the content (a launch or a
+   rebrand). Reserve it; it costs attention and
    trust if used on every post.
 
 ## By platform and placement

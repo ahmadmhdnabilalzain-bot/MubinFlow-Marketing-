@@ -1070,16 +1070,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: weighted untreated units as counterfactual  (listed, not read this
   session `[unverified]`)
 
-## S6222
-- title: Retention overview
-- publisher: Google Analytics Help
-- url: https://support.google.com/analytics/answer/11004084
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: X
-- supports: retention and cohort reports (report text not read
-  `[unverified]`; link checked 2026-12-24)
-
 ## S6223
 - title: Controlling the false discovery rate
 - publisher: Benjamini and Hochberg, JRSS-B 1995

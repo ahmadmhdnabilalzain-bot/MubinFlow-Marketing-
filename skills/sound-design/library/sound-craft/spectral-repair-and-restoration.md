@@ -29,8 +29,6 @@ hand-over sheet.
 - Repair at the source order: clips, then tonal, then clicks, then
   broadband, then room. Room (de-reverb) is last and the least
   trustworthy.
-- A re-record or ADR ([ADR session](adr-session.md)) beats a repair
-  that makes the voice watery.
 
 ## Methods run here
 

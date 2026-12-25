@@ -159,12 +159,12 @@ https://daleelhome.example/ac-repair
 &utm_term=ac-repair-abu-dhabi
 ```
 
-QR code on a vehicle wrap (use a redirect URL that you control so the
+QR code on a business card (use a redirect URL that you control so the
 destination can change without reprinting):
 ```
-https://daleelhome.example/go/van
+https://daleelhome.example/go/card
 ?utm_source=qr&utm_medium=qr
-&utm_campaign=dal_auh_awr_ooh_van-wrap_always
+&utm_campaign=dal_auh_awr_qr_card_always
 ```
 
 WhatsApp broadcast for Sahaab Skin Clinic (the client's own, to an

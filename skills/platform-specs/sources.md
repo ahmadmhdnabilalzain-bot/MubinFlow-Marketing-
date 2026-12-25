@@ -1527,24 +1527,6 @@
 - tier: P
 - supports: Ads Manager safe zone guardrail; bottom 40% free for Reels
   disclaimers; taller than 9:16 zooms or letterboxes
-## S16611
-- title: ChatGPT Ads overview for advertisers (Updated: 3 days ago)
-- publisher: OpenAI Help Center
-- url: https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Who sees ads, ad format, 50 and 100 character limits, 1200 x 1200
-  and 1200 x 675 images, billing
-## S16612
-- title: Creating ads in Ads Manager (Updated: 3 days ago)
-- publisher: OpenAI Help Center
-- url: https://help.openai.com/en/articles/20001212-create-ads-for-chatgpt
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: single and multi-image formats, Learn more CTA only, one URL, UTM
-  allowed
 ## S16615
 - title: Lead Gen Form: specifications
 - publisher: LinkedIn Help

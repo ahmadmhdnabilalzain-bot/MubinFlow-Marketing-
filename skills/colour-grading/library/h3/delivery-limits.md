@@ -12,7 +12,7 @@ When you need X, read from the line of Y:
 ## When to use
 
 Use at the last step before a master leaves, and when a client names a
-screen (a channel, a mall wall, a roadside LED, a brochure). The
+screen (a social channel or a website hero). The
 measures behind the pack's tolerances are `../../frameworks/measures-
 and-tolerances.md`; masters are `../../frameworks/masters-and-spec.md`.
 

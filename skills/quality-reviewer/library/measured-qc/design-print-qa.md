@@ -135,8 +135,8 @@ Rows and thresholds [judgment]; read the supplier's own sheet first:
   ink limit near 300 per cent for coated stock is a common rule [judgment,
   recalled; confirm with the printer]; 280 for uncoated, 240 when the stock is
   unknown [judgment].
-- Image resolution: 300 ppi at the final size for a card or a brochure;
-  lower for a large-format board, as the viewing distance allows.
+- Image resolution: 300 ppi at the final size for a card, a letterhead
+  or a stamp.
 - Line weight: no printed rule under 0.25 pt, and a logo mark keeps
   1.5 pt at card size; text knocked out of
   a dark ground at 8 pt or more with no thin serifs [judgment].
@@ -150,10 +150,9 @@ Rows and thresholds [judgment]; read the supplier's own sheet first:
 
 Choosing: a digital print shop's business cards: boxes, fonts, CMYK and
 300 ppi, and send the shop's own preflight result with the file. A
-large-format banner or a wall: size, bleed, ppi at viewing distance, and
-the supplier's template. A brochure for an offset press: the full list and
-a printed proof (the managing-director agent approves the proof cost). A file
-only for screens: none of this, check the pixel size and colour space.
+letterhead for an offset press: the full list and a printed proof (the
+managing-director agent approves the proof cost). A file only for screens:
+none of this, check the pixel size and colour space.
 
 ## Choosing
 
