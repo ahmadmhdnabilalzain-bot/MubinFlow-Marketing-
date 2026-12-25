@@ -312,8 +312,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       form: await d.form?.(st1.client, st1.order) ?? [] };
     const files = marketingTurnFiles(st0);
     const known = [await marketingProfileShown(d.profile, st1),
-      await marketingEarlierTalks(d.ports.store, st1,
-          st1.turns.filter((x) => x.from === "client").at(-1)?.text),
+      await marketingEarlierTalks(d.ports.store, st1),
       st1.service === "paid-social"
         ? `${adsNeedsNote()}\n${adsMediaNote()}` : undefined]
       .filter(Boolean).join("\n") || undefined;

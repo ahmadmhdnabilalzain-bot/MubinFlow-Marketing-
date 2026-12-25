@@ -13,6 +13,7 @@ import type {
 } from "@payroll/marketing/marketing";
 import { marketingDistinctFiles } from "@payroll/marketing/marketing";
 import { priced } from "./model-cost";
+import { longRead } from "./long-read";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
@@ -164,20 +165,32 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), cfg.limits.maxSeconds * 1000);
   stats.calls += 1;
+  const long = longRead(first);
   try {
     const end = await cfg.session.run({
-      system: `${buildSystemPrompt(agent)}\n${rules}`, first,
-      model: agent.model, tools: [...READ, ...(extra?.tools ?? []), tool],
+      system: `${buildSystemPrompt(agent)}\n${rules}`, first: long.first,
+      model: agent.model, tools: [...READ, ...long.tools,
+        ...(extra?.tools ?? []), tool],
       ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
         : {}),
       native: extra?.native ?? [],
-      limits: { ...cfg.limits,
+      limits: { ...cfg.limits, maxTurns: cfg.limits.maxTurns + long.parts,
         maxCostMicros: priced(agent.model, cfg.limits.maxCostMicros) },
       signal: ctl.signal,
       emit: extra?.emit ?? (() => {}),
       dispatch: async (name, input): Promise<ToolReply> => {
         const i = (input ?? {}) as Record<string, string>;
+        if (name === "read_rest" && long.parts > 0) {
+          const text = long.read(Number(i["part"]));
+          return { text: text === undefined ? "There is no such part."
+            : asData(name, text), images: [] };
+        }
         if (name === tool.name) {
+          const owed = long.unread();
+          if (owed !== undefined) {
+            return { text: `First read part ${owed} with read_rest, and `
+              + "every part after it.", images: [] };
+          }
           if (got !== undefined) return { text: "Already received.",
             images: [] };
           got = input;
@@ -239,6 +252,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
   return async (i: MarketingIntakeAgentInput) => {
     const s = i.state;
     const first = ["The chat so far and what you hold:", dataOf("chat", {
+      ...(i.profile ? { profile: i.profile } : {}),
       scenario: s.scenario, questionSet: stagedSetData(s),
       sectorsWeHold: i.sectors,
       sectorRecorded: s.sector === undefined ? null : { words:
