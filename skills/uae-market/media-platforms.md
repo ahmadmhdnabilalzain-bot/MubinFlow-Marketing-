@@ -95,19 +95,6 @@ changes it at its discretion [S19932].
 - Ramadan ad spend for UAE is estimated near AED 880m for 2026, from
   one economist's estimate, converted at the dirham peg [unverified].
 
-## Influencers
-
-**Advice only: not a service we sell.**
-
-The advertiser permit is issued by the National Media Authority
-(formerly the UAE Media Council) [S38]; NMA pages, read 11 Dec 2026.
-The rule belongs to the `compliance`
-pack, advertiser and creator permits file:
-[compliance](../compliance/SKILL.md).
-
-Guidance for marketers, not legal advice; check the primary source and note the
-date read before acting.
-
 ## Choosing
 
 - TikTok and Instagram: fit reach to under-35 residents and visual

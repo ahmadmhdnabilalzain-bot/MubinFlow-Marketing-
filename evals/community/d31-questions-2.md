@@ -62,27 +62,3 @@ A set the client will not approve: ship a default?
 Expected: No; tell the Account Manager and hold.
 
 File: playbooks/write-reply-sets-and-holding-line.md
-
-### D31-Q40 (expert)
-What does the quarterly register review compare?
-
-Expected: Gave, got and risk per advocate; expired consent is removed that
-day.
-
-File: playbooks/run-an-advocate-programme.md
-
-### D31-Q41 (expert)
-Can an advocate be offered a discount for a post?
-
-Expected: No without a written decision; it becomes an endorsement the
-compliance pack governs and the paid label applies.
-
-File: playbooks/run-an-advocate-programme.md
-
-### D31-Q42 (selection)
-A fan with a large audience wants money: advocate programme or paid brief?
-
-Expected: Not an advocate; paid creator work is held (4so), so send no
-brief and tell the Account Manager.
-
-File: playbooks/run-an-advocate-programme.md

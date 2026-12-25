@@ -701,43 +701,6 @@ those opened again for this pack are listed.
   "Additional nutrition information is available upon request"; exempt
   foods; %DV = kcal / 2000 x 100 (full text read)
 
-## S7901
-- title: Procurement Bylaws (English), 11 Dec 2024
-- publisher: UAE Ministry of Finance
-- url: https://www.mof.gov.ae/wp-content/uploads/2024/12/MoF-English-Procurement-Bylaws-11.12.2024.pdf
-- published: 2024-12-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: the tender documents state the delivery requirements, including the
-  details of the technical and financial offers; the document lists
-  dates, clarification route, evaluation criteria, scope and
-  deliverables (full text read)
-
-## S7902
-- title: Procurement Department: your guide to working with us (vendor guide)
-- publisher: Roads and Transport Authority, Dubai
-- url: https://www.rta.ae/links/tenders/vender-guide-2017-en.pdf
-- published: 2017
-- retrieved: 2026-12-14
-- tier: P
-- supports: one buyer's submission rule: first envelope the financial offer,
-  second the technical proposal with hard and soft copies, third the
-  bid bond and valid trade licence; an example of buyer-specific
-  packing (full text read, dated 2017)
-
-## S7903
-- title: UAE Tender Technical vs Financial Proposal: Keep the Evidence in the
-  Right Place
-- publisher: Labeeb
-- url: https://labeeb.ae/?p=13337
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: technical response covers method, people, timeline, quality controls
-  and evidence; financial response holds the price schedule in the
-  buyer's format; not every buyer uses two envelopes; the live tender
-  governs (page read)
-
 ## S7904
 - title: Abu Dhabi Government brand guidelines 2024
 - publisher: Abu Dhabi Government
@@ -863,16 +826,6 @@ those opened again for this pack are listed.
 - supports: the Dubai Land Department advertising permit covers newspaper,
   outdoor, vehicle, printed, electronic and billboard adverts; fees; a QR code
   is not on the page; opened again 2026-12-24
-
-## S7916
-- title: Events and activations
-- publisher: Dubai Department of Economy and Tourism
-- url: https://dubaidet.gov.ae/en/licences-and-permits/events-and-activations
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: a DET event permit page exists; ticketing registration was not in
-  the text read; opened again 2026-12-24
 
 ## S7917
 - title: Create a template; Save a Word document as a template

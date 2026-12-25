@@ -49,9 +49,6 @@ Open the file the client's words point to, and read it to its end:
 - "our report was wrong", "short note to the MD": [escalation](
   templates/escalation.md) and [client-update](templates/client-update.md),
   "Correction notice"
-- "you decide", "I don't know", "do the photos again", "reshoot",
-  "why is the shoot extra": [present the plan and field work](
-  playbooks/present-the-plan-and-field-work.md)
 - "numbers changed", "platform dropped a window", "when is the month
   final", "upload failed", "dated wrongly": [platform change history](
   frameworks/platform-change-history.md)
@@ -116,9 +113,6 @@ Playbooks (scope and rounds: [inside an order](frameworks/inside-an-order.md)):
 - [Weekly update](playbooks/weekly-meeting.md): read for the weekly update.
 - [Present strategy](playbooks/present-strategy.md): read to win client
   approval.
-- [Present the plan](playbooks/present-the-plan-and-field-work.md): read
-  to present a chosen plan or a line waiting for a price; its shoot and
-  reshoot lines are advice only (we sell no shoot).
 - [Feedback and revisions](playbooks/feedback-rounds.md): read on feedback,
   rounds of changes (one on a social piece, two on a website or logo), and "Two
   ideas, one day".
@@ -134,15 +128,8 @@ Playbooks (scope and rounds: [inside an order](frameworks/inside-an-order.md)):
 - [Recommend](playbooks/recommend-after-assessment.md): the recommendation.
 - [Difficult conversations](playbooks/escalation-talks.md): read for a missed
   target, an agency error or an upset client.
-- [Pitch, RFP and tender support](playbooks/pitch-support.md), advice only,
-  not a service we sell: read when a
-  proposal, pitch or tender is invited; the managing-director pack owns the
-  proposal, price and room.
 - [Lead and mentor the team](playbooks/team-leadership.md): read to set goals,
   balance workload, coach writing or write a hand-over.
-- [Integrated campaign](playbooks/integrated-campaign.md), advice only, not
-  a service we sell: read when PR,
-  creators, outdoor, paid and production run in one plan.
 - [Production hand-over](playbooks/production-handover.md): read when briefs
   become assets and when assets are delivered.
 - [Inherited account](playbooks/inherited-account-and-billing.md): read
@@ -152,12 +139,6 @@ Playbooks (scope and rounds: [inside an order](frameworks/inside-an-order.md)):
   cancels or leaves: open work, money, access, files, data, last report.
 - [Regulated launch](playbooks/regulated-launch.md): read when a fixed
   launch carries claims that need approval; verdicts, critical path.
-- [Roster review](playbooks/roster-review.md): read when a new sponsor
-  or a review asks for a lower fee, notice, ownership or reporting.
-- [Sponsorship](playbooks/partnerships-and-sponsorship.md), advice only, not
-  a service we sell: read for
-  sponsorship, rights holders and ministry work; a request for another
-  country is outside scope, so say so.
 
 Frameworks:
 - [Shown document](frameworks/shown-document.md): read before showing one.
@@ -172,8 +153,6 @@ Frameworks:
   rules, response times and messaging-app limits.
 - [Feedback translation](frameworks/feedback-translation.md): read when feedback
   is vague or contradictory.
-- [Negotiation and scope economics](frameworks/negotiation-scope.md): read when
-  a client asks for more, less or free.
 - [Account health metrics](frameworks/account-health-metrics.md): read to score.
 - [Bad news and service recovery](frameworks/bad-news-recovery.md): read before
   telling a client something unwelcome.
@@ -208,11 +187,6 @@ Examples:
 - [Clinic weekly update](examples/client-update-sahaab.md): a `client-update`.
 - [Coffee roaster escalation](examples/escalation-rimal.md): an `escalation`.
 - [Advisory new order](examples/request-routing-tharwa.md): a `request-routing`.
-- [Field work and a reshoot](examples/field-work-and-reshoot-mina-grill.md):
-  a plain message with a shoot line, and a reshoot new order.
-- [Clinic launch verdicts](examples/regulated-launch-rawda.md): a
-  regulated launch.
-- [Auto group roster review](examples/roster-review-basma.md): a review.
 - [Roaster work request](examples/work-request-rimal.md): a `work-request`.
 - [Roaster recommendation](examples/agency-recommendation-rimal.md): the
   `agency-recommendation`.

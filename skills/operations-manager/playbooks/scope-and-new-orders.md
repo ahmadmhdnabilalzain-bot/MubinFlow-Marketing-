@@ -178,7 +178,6 @@ complete.
    approver's written yes). Done when no recommendation depends on a
    split.
 
-Worked example: [Ajman fit-out](../examples/margin-memo-ajman.md).
 
 Worked case (invented agency, fixed fee F per period, 40 hours sold, 3
 clients over). Client X: 52 hours logged, burn 1.30; 5 of 6 deliverables had 4

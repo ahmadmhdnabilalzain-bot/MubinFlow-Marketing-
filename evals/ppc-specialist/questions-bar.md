@@ -2,36 +2,6 @@
 
 Answer from the pack alone. Each shows the expected answer and file.
 
-### Q1
-How does a TikTok creator authorise a Spark Ad, and what cannot be
-changed afterwards?
-
-Expected: from the video's three dots, Ad settings, Generate, the
-creator gets a post code and sends it; Ads Manager takes up to 20 codes
-at once. The caption cannot be edited after authorisation; a private
-video becomes public when used.
-
-File: playbooks/creator-spark-partnership-ads.md
-
-### Q2
-What are the two kinds of Meta partnership ad permission, and who can
-withdraw them?
-
-Expected: content-level (a code for one post, shared by the creator)
-and account-level (a request in Creator Marketing Hub the creator
-accepts). The creator or partner can revoke at any time.
-
-File: playbooks/creator-spark-partnership-ads.md
-
-### Q3
-Which Spark Ad limits does the pack give?
-
-Expected: videos up to 10 minutes; at most 10,000 Spark Ads per
-Ads Manager account; a video cannot be deleted from the organic
-account until un-authorised.
-
-File: playbooks/creator-spark-partnership-ads.md
-
 ### Q4
 Which Meta form type adds a review step, and what does Google offer
 to confirm a number on a lead form?

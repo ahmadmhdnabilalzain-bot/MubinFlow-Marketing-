@@ -91,8 +91,6 @@ Organic formats
   draft query, or costing X API credit.
 - [AI content labels](organic/ai-content-labels.md): read when a post
   holds AI-made or AI-edited image, voice or video, on any platform.
-- [Creator partnerships](organic/creator-partnerships.md): read when a
-  creator posts for a brand on Instagram or TikTok, or a brand boosts it.
 - [YouTube](organic/youtube.md): read when preparing a YouTube video,
   Short (claims, music, length), thumbnail, channel art, colour space,
   audio layout or an upload by API.

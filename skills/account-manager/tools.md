@@ -35,9 +35,9 @@ relying on one.
 
 ## Meeting notes and recording
 
-Advice only: we hold no calls or meetings with clients. The record is the
-written message in the client's app. Google Meet notes [S11] are background
-only; never record anyone without their agreement.
+We hold no calls or meetings with clients. The record is the written message in
+the client's app. Google Meet notes [S11] are background only; never record
+anyone without their agreement.
 
 ## Dashboards and reports
 

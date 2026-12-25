@@ -293,9 +293,9 @@
   ]},
   {"file":
    "offers-and-dark-patterns.md",
-   "hash":"12837c55e6",
+   "hash":"5076fa43de",
    "tags":[
-   "real","price","client's","offers","date","page","terms","decline"
+   "real","price","offers","client's","date","page","terms","decline"
   ],"sections":[
    [1,1,"Offers, urgency and the line into dark patterns"],
    [16,2,"What you may use"],
@@ -303,11 +303,11 @@
    [68,2,"Launches, guarantees and identity documents"],
    [102,2,"Two requests declined with a replacement"],
    [120,2,"The honest upgrade pattern"],
-   [132,2,"When asked to do one"],
-   [140,2,"Testing offers honestly"],
-   [147,2,"Choosing"],
-   [160,2,"More traps"],
-   [167,2,"Failure modes"]
+   [130,2,"When asked to do one"],
+   [138,2,"Testing offers honestly"],
+   [145,2,"Choosing"],
+   [158,2,"More traps"],
+   [165,2,"Failure modes"]
   ]},
   {"file":
    "trust-and-social-proof.md",

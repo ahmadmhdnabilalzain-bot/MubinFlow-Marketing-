@@ -2301,16 +2301,6 @@
 - supports: synthetic and manipulated media policy; enforcement options; no AI
   label toggle on the page
 
-## S37209
-- title: How to create a partnership ad
-- publisher: Instagram Help Center
-- url: https://help.instagram.com/1168446653551639/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: partnership ad toggle, ad code, account-level permission,
-  identities, separate from branded content label
-
 ## S37210
 - title: IG User Media (updated 28 Sep 2026)
 - publisher: Meta for Developers
@@ -2321,27 +2311,6 @@
 - supports: alt_text image only, story container fields,
   branded_content_sponsor_ids, is_paid_partnership, is_ai_generated,
   collaborators
-
-## S37211
-- title: Create a partnership ad code to share with partners
-- publisher: Instagram Help Center
-- url: https://help.instagram.com/797201308253238
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: ad code, 2 partners at a time, archive behaviour, stop a code, Ad
-  Library
-
-## S37212
-- title: How to turn on the Commercial Content Disclosure setting in TikTok
-  (Jan 2026)
-- publisher: TikTok Ads Help
-- url: https://ads.tiktok.com/resources/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: disclose commercial content, Your brand vs Branded content, 60-day
-  authorisation, TikTok One
 
 ## S37220
 - title: Search Posts

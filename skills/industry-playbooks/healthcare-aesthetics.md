@@ -1,9 +1,5 @@
 # Healthcare and aesthetics clinics
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-06. Worked case: Sahaab Skin Clinic (fictional), a
 single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
 

@@ -21,21 +21,21 @@ token is counted as four characters unless a line says it was measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 378 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 376 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-2054 sources, 12428 KB.
+1988 sources, 12109 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 201 KB |
-| craft | 922 | 6259 KB |
+| craft | 899 | 6089 KB |
 | taste | 41 | 131 KB |
-| studies | 789 | 4282 KB |
-| review-bar | 254 | 1413 KB |
-| order-steps | 21 | 144 KB |
+| studies | 748 | 4146 KB |
+| review-bar | 252 | 1400 KB |
+| order-steps | 21 | 143 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,14 +46,14 @@ Ingest journal: 378 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1758 sources (10466 KB) are common to every service and copied into this one;
-202 (1273 KB) are shared with some services; 94 (702 KB) are this service's
+1692 sources (10153 KB) are common to every service and copied into this one;
+202 (1269 KB) are shared with some services; 94 (701 KB) are this service's
 own.
-- skills/measurement/sources.md (123 KB)
+- skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (99 KB)
+- skills/compliance/sources.md (97 KB)
 - skills/copywriter/sources.md (72 KB)
-- skills/quality-reviewer/sources.md (67 KB)
+- skills/quality-reviewer/sources.md (66 KB)
 
 ## How an agent uses it
 
@@ -67,10 +67,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 294 KB | 75353 |
-| review | 213 KB | 54414 |
+| make | 291 KB | 74534 |
+| review | 212 KB | 54332 |
 | plan | 176 KB | 45113 |
-| study | 278 KB | 71047 |
+| study | 272 KB | 69586 |
 | all | 174 KB | 44433 |
 
 - make opens: rules, craft, taste

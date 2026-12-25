@@ -83,16 +83,6 @@ content package, scheduled for you. Which languages shall we use? Also,
 I will start with your best-selling date loaf. That choice stands unless
 you tell me otherwise."
 
-Worked, a regulated client (invented): a Dubai dental clinic asks for
-creators. Reply: "We do not sell creators yet. No creator is booked until
-the clinic holds the approval its sector regulator requires for health
-advertising; please send the sector document at intake. Until then we can
-make the clinic's own educational content. We cannot say or let anyone say a
-treatment cures or guarantees a result. 'Approval' here means the
-regulator's written permission to run the advertisement, not our review. In
-the rules as we read them, health advertising needs that permission before
-it runs [unverified]. We claim no compliance; your lawyer confirms."
-
 ## Failure modes
 
 - Rounding in the agency's favour: sample reports for rounding bias

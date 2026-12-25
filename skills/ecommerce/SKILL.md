@@ -14,14 +14,12 @@ description: >-
 
 # E-commerce (shared pack)
 
-Scope: the practice of selling physical goods online in the UAE,
-for the strategist, CRO, PPC, SEO, CRM, web developer
-and analyst agents. Email and WhatsApp
-flows and campaigns are not sold: the CRM role pack and the retention
-lines here are advice only. Metric definitions live in
-[measurement](../measurement/SKILL.md); marketplace and platform ad
-policies live in [compliance](../compliance/SKILL.md); culture and the
-calendar live in [uae-market](../uae-market/SKILL.md).
+Scope: the practice of selling physical goods online in the UAE, for the
+strategist, CRO, PPC, SEO, web developer and analyst agents. Email and WhatsApp
+flows and campaigns are not sold. Metric definitions live in
+[measurement](../measurement/SKILL.md); marketplace and platform ad policies
+live in [compliance](../compliance/SKILL.md); culture and the calendar live in
+[uae-market](../uae-market/SKILL.md).
 
 ## How to use this pack
 
@@ -69,10 +67,6 @@ terms and returns decisions are never automatic.
   recovering checkout.
 - [Delivery and returns](delivery-returns.md): read when setting
   shipping promises, carriers or a returns policy.
-- [Retention](retention.md): read when planning repeat purchase,
-  subscription or loyalty.
-- [Referral and affiliate](referral-and-affiliate.md): read when a
-  store wants buyers or partners to bring new buyers for a reward.
 - [Unit economics](unit-economics.md): read when judging store
   profit, ad efficiency or the cost of cash on delivery.
 - [Seasonal playbooks](seasonal-playbooks.md): read when planning

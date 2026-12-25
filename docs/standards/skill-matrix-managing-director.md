@@ -81,19 +81,19 @@ Built: 1 row. Partly built: 8. Not built: 1. Rows: 10.
   packages/engine/tests/marketing/agency-margin.test.ts,
   skills/managing-director/frameworks/agency-economics.md
 
-### MD03. Pitch qualification and new business
+### MD03. Enquiry qualification and new business
 
 - Mastery: qualifies on budget, authority, need and process; declines
-  or reshapes a bad pitch; never writes free strategy.
+  or reshapes a bad enquiry; never writes free strategy.
 - Proof task: answer the evals scenario 2 enquiry and the decline note
   example, then have a second reader score both.
 - Measured by: evals rubric; the proposal checklist.
 - Pass line: rubric level 3 on both; the reply names what would change
   the answer and names a service we sell; no free strategy sent.
-- Taught in: playbooks/win-new-business.md, frameworks/pitch-qualification.md,
-  examples/decline-note-sahaab.md, frameworks/presenting-and-pitching.md
+- Taught in: playbooks/win-new-business.md, 
+  examples/decline-note-sahaab.md
 - State: partly built
-- Backed by: skills/managing-director/frameworks/pitch-qualification.md,
+- Backed by: 
   skills/managing-director/playbooks/win-new-business.md,
   skills/managing-director/examples/decline-note-sahaab.md,
   evals/managing-director/rubric.md

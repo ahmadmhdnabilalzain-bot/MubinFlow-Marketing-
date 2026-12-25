@@ -1,9 +1,5 @@
 # Beauty salons, spas and fitness
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-06. No fixture client sits here; the worked cases use
 stated assumptions, every one tagged [judgment] to be replaced by the
 client's own data by day 60.

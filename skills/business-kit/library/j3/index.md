@@ -14,8 +14,6 @@ claims compliance, certification or that an authority accepts a piece.
   one cell, pages in fours, prices apart.
 - [Annual and impact report](annual-report-structure.md): one spine,
   three layers, freeze date.
-- [Tender and bid pack](tender-pack.md): the buyer's structure, no
-  price in the technical volume.
 - [Menus and price lists](menu-layout.md): order, calories, contrast.
 - [Document typography](document-typography.md): scale, measure,
   leading, tables.
@@ -27,7 +25,6 @@ claims compliance, certification or that an authority accepts a piece.
 
 - [Real estate](sector-real-estate.md): permit, QR, facts block.
 - [Government](sector-government.md): the entity's guide governs.
-- [Events and weddings](sector-events.md): run sheet, badges, lists.
 - [Retail](sector-retail.md): price, unit price, promotion dates.
 
 ## Playbooks

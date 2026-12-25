@@ -2,21 +2,21 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"af07f791eb",
+   "hash":"4aa1f1ea90",
    "tags":[
-   "read","store","pages","listings","live","marketplace","pack",
-   "product"
+   "read","store","pages","listings","live","marketplace","product",
+   "release"
   ],"sections":[
    [15,1,"E-commerce (shared pack)"],
-   [26,2,"How to use this pack"],
-   [38,2,"Acting alone"],
-   [50,2,"Router"]
+   [24,2,"How to use this pack"],
+   [36,2,"Acting alone"],
+   [48,2,"Router"]
   ]},
   {"file":
    "checkout.md",
-   "hash":"fc2272a064",
+   "hash":"6b611de203",
    "tags":[
-   "payment","checkout","cent","judgment","step","order","shows","test"
+   "payment","checkout","cent","step","judgment","order","shows","test"
   ],"sections":[
    [1,1,"Checkout"],
    [6,2,"What the evidence says"],
@@ -24,13 +24,12 @@
    [39,2,"Re-read 2026-12-14 [S14452]"],
    [46,2,"Payment and order states"],
    [68,2,"Instrument it"],
-   [75,2,"Cart and checkout recovery"],
-   [87,2,"Failure modes"],
-   [96,2,"When the standard move is wrong"],
-   [104,2,"Advanced methods"],
-   [116,2,"Choosing"],
-   [125,2,"Traps"],
-   [130,2,"Read log 2026-12-14"]
+   [75,2,"Failure modes"],
+   [84,2,"When the standard move is wrong"],
+   [92,2,"Advanced methods"],
+   [104,2,"Choosing"],
+   [113,2,"Traps"],
+   [118,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "customer-service.md",
@@ -111,7 +110,7 @@
   ]},
   {"file":
    "pricing-promotions.md",
-   "hash":"a9b851d7ef",
+   "hash":"93ae73f93e",
    "tags":[
    "price","cent","discount","order","judgment","contribution","bundles",
    "margin"
@@ -120,13 +119,13 @@
    [9,2,"Price basics for the UAE"],
    [22,2,"Re-read 2026-12-14 [S14455]"],
    [28,2,"The contribution arithmetic of a discount"],
-   [46,2,"Mechanics"],
-   [62,2,"Rules and checks"],
-   [72,2,"Failure modes"],
-   [83,2,"Advanced methods"],
-   [96,2,"Choosing"],
-   [106,2,"Traps"],
-   [112,2,"Read log 2026-12-14"]
+   [45,2,"Mechanics"],
+   [61,2,"Rules and checks"],
+   [71,2,"Failure modes"],
+   [82,2,"Advanced methods"],
+   [95,2,"Choosing"],
+   [105,2,"Traps"],
+   [111,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "product-feeds.md",
@@ -167,51 +166,11 @@
    [123,2,"Read log 2026-12-14"]
   ]},
   {"file":
-   "referral-and-affiliate.md",
-   "hash":"8f70335175",
-   "tags":[
-   "judgment","customers","reward","returns","code","link","order","page"
-  ],"sections":[
-   [1,1,"Referral and affiliate programmes"],
-   [15,2,"Pick the type"],
-   [31,2,"Size the reward from margin"],
-   [56,2,"Design the loop"],
-   [73,2,"Run an affiliate programme"],
-   [92,2,"Disclosure and rules"],
-   [106,2,"Advanced methods"],
-   [119,2,"Choosing"],
-   [129,2,"Fraud and abuse checks"],
-   [138,2,"Measure"],
-   [148,2,"When the standard move is wrong"],
-   [160,2,"Traps"],
-   [166,2,"Vendor basis for link handling, read 2026-12-14"],
-   [175,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "retention.md",
-   "hash":"39978d8db9",
-   "tags":[
-   "monthly","cent","order","subscriptions","judgment","churn","product",
-   "repeat"
-  ],"sections":[
-   [1,1,"Retention for stores"],
-   [11,2,"Know the baseline"],
-   [20,2,"Levers in order of effort"],
-   [38,2,"The arithmetic"],
-   [57,2,"Advanced methods"],
-   [68,2,"Choosing"],
-   [77,2,"When the standard move is wrong"],
-   [84,2,"Failure modes"],
-   [90,2,"Checks"],
-   [99,2,"Traps"],
-   [104,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
    "reviews-ugc.md",
-   "hash":"b49f6179e4",
+   "hash":"c19b3d6e58",
    "tags":[
-   "reviews","products","page","request","client","ratings","read",
-   "check"
+   "reviews","products","page","request","ratings","read","check",
+   "client"
   ],"sections":[
    [1,1,"Reviews and user content"],
    [6,2,"Rules of the platforms"],
@@ -220,11 +179,11 @@
    [41,2,"Display"],
    [50,2,"Respond"],
    [59,2,"User content"],
-   [68,2,"Failure modes"],
-   [79,2,"Advanced methods"],
-   [90,2,"Choosing"],
-   [100,2,"Traps"],
-   [105,2,"Read log 2026-12-14"]
+   [65,2,"Failure modes"],
+   [76,2,"Advanced methods"],
+   [87,2,"Choosing"],
+   [97,2,"Traps"],
+   [102,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "seasonal-playbooks.md",
@@ -248,7 +207,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"33594a4f9c",
+   "hash":"fb5ccf763b",
    "tags":[
    "supports","https","tier","title","published","publisher","retrieved",
    "google"
@@ -281,31 +240,29 @@
    [219,2,"S30"],
    [228,2,"S31"],
    [237,2,"S32"],
-   [246,2,"S58"],
-   [256,2,"S14450"],
-   [267,2,"S14451"],
-   [278,2,"S14452"],
-   [287,2,"S14453"],
-   [298,2,"S14454"],
-   [308,2,"S14455"],
-   [318,2,"S14456"],
-   [330,2,"S14460"],
-   [339,2,"S14461"],
-   [349,2,"S14462"],
-   [361,2,"S14463"],
-   [372,2,"S16900"],
-   [384,2,"S16901"],
-   [396,2,"S16902"],
-   [408,2,"S16903"],
-   [417,2,"S16625"],
-   [427,2,"S16626"],
-   [436,2,"S16628"],
-   [445,2,"S16629"],
-   [453,2,"S16630"],
-   [462,2,"S20010"],
-   [473,2,"S20011"],
-   [483,2,"S45450"],
-   [494,2,"S45451"]
+   [246,2,"S14450"],
+   [257,2,"S14451"],
+   [268,2,"S14452"],
+   [277,2,"S14453"],
+   [288,2,"S14454"],
+   [298,2,"S14455"],
+   [308,2,"S14456"],
+   [320,2,"S14460"],
+   [329,2,"S14461"],
+   [339,2,"S14462"],
+   [351,2,"S14463"],
+   [362,2,"S16900"],
+   [374,2,"S16901"],
+   [386,2,"S16902"],
+   [398,2,"S16903"],
+   [407,2,"S16625"],
+   [417,2,"S16626"],
+   [426,2,"S16628"],
+   [435,2,"S16629"],
+   [443,2,"S20010"],
+   [454,2,"S20011"],
+   [464,2,"S45450"],
+   [475,2,"S45451"]
   ]},
   {"file":
    "store-platforms.md",

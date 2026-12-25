@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e54ac5ab1d",
+   "hash":"4c59852871",
    "tags":[
-   "read","playbooks","client","tool","frameworks","examples",
-   "operations","dates"
+   "read","playbooks","client","tool","frameworks","operations","dates",
+   "load"
   ],"sections":[
    [16,1,"Operations Manager"],
    [29,2,"Operating principles"],
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"ec4d0a6226",
+   "hash":"7f59e60ccf",
    "tags":[
    "supports","tier","title","https","published","publisher","retrieved",
    "google"
@@ -89,98 +89,93 @@
    [437,2,"S58"],
    [445,2,"S61"],
    [458,2,"S65"],
-   [466,2,"S66"],
-   [474,2,"S67"],
-   [482,2,"S68"],
-   [490,2,"S69"],
-   [498,2,"S70"],
-   [506,2,"S71"],
-   [514,2,"S73"],
-   [522,2,"S74"],
-   [530,2,"S75"],
-   [538,2,"S76"],
-   [546,2,"S78"],
-   [554,2,"S79"],
-   [562,2,"S80"],
-   [570,2,"S81"],
-   [578,2,"S82"],
-   [586,2,"S83"],
-   [594,2,"S84"],
-   [602,2,"S85"],
-   [610,2,"S86"],
-   [618,2,"S87"],
-   [626,2,"S88"],
-   [634,2,"S89"],
-   [642,2,"S90"],
-   [650,2,"S91"],
-   [658,2,"S6703"],
-   [667,2,"S6704"],
-   [676,2,"S6705"],
-   [684,2,"S6706"],
-   [693,2,"S6707"],
-   [702,2,"S6708"],
-   [710,2,"S6709"],
-   [718,2,"S6710"],
-   [726,2,"S6711"],
-   [734,2,"S6714"],
-   [744,2,"S9400"],
-   [753,2,"S9401"],
-   [761,2,"S9402"],
-   [770,2,"S9403"],
-   [779,2,"S9404"],
-   [788,2,"S9405"],
-   [797,2,"S9406"],
-   [807,2,"S9407"],
-   [816,2,"S9408"],
-   [825,2,"S9409"],
-   [833,2,"S9410"],
-   [842,2,"S9411"],
-   [852,2,"S9412"],
-   [861,2,"S9413"],
-   [869,2,"S10360"],
-   [877,2,"S10361"],
-   [885,2,"S10362"],
-   [893,2,"S10363"],
-   [901,2,"S10364"],
-   [909,2,"S10365"],
-   [918,2,"S10366"],
-   [926,2,"S10367"],
-   [934,2,"S10368"],
-   [943,2,"S10369"],
-   [951,2,"S10370"],
-   [959,2,"S10371"],
-   [967,2,"S10372"],
-   [975,2,"S10373"],
-   [984,2,"S10374"],
-   [992,2,"S10375"],
-   [1001,2,"S10376"],
-   [1009,2,"S10377"],
-   [1017,2,"S13620"],
-   [1025,2,"S13621"],
-   [1033,2,"S13640"],
-   [1042,2,"S15512"],
-   [1051,2,"S15513"],
-   [1060,2,"S15514"],
-   [1069,2,"S15515"],
-   [1078,2,"S15516"],
-   [1087,2,"S15517"],
-   [1096,2,"S16900"],
-   [1108,2,"S16901"],
-   [1120,2,"S16902"],
-   [1132,2,"S16903"],
-   [1142,2,"S33800"],
-   [1160,2,"S33801"],
-   [1174,2,"S33802"],
-   [1185,2,"S33803"],
-   [1198,2,"S33804"],
-   [1211,2,"S38600"],
-   [1227,2,"S38601"],
-   [1241,2,"S38602"],
-   [1253,2,"S38603"],
-   [1266,2,"S38604"],
-   [1277,2,"S38605"],
-   [1288,2,"S38606"],
-   [1300,2,"S38607"]
+   [466,2,"S67"],
+   [474,2,"S68"],
+   [482,2,"S69"],
+   [490,2,"S70"],
+   [498,2,"S71"],
+   [506,2,"S73"],
+   [514,2,"S74"],
+   [522,2,"S75"],
+   [530,2,"S76"],
+   [538,2,"S78"],
+   [546,2,"S79"],
+   [554,2,"S80"],
+   [562,2,"S81"],
+   [570,2,"S82"],
+   [578,2,"S83"],
+   [586,2,"S84"],
+   [594,2,"S85"],
+   [602,2,"S86"],
+   [610,2,"S87"],
+   [618,2,"S88"],
+   [626,2,"S89"],
+   [634,2,"S90"],
+   [642,2,"S91"],
+   [650,2,"S6703"],
+   [659,2,"S6704"],
+   [668,2,"S6705"],
+   [676,2,"S6706"],
+   [685,2,"S6707"],
+   [694,2,"S6708"],
+   [702,2,"S6709"],
+   [710,2,"S6710"],
+   [718,2,"S6711"],
+   [726,2,"S6714"],
+   [736,2,"S9400"],
+   [745,2,"S9401"],
+   [753,2,"S9402"],
+   [762,2,"S9403"],
+   [771,2,"S9404"],
+   [780,2,"S9405"],
+   [789,2,"S9406"],
+   [799,2,"S9407"],
+   [808,2,"S9408"],
+   [817,2,"S9409"],
+   [825,2,"S9410"],
+   [834,2,"S9411"],
+   [844,2,"S9412"],
+   [853,2,"S9413"],
+   [861,2,"S10360"],
+   [869,2,"S10361"],
+   [877,2,"S10362"],
+   [885,2,"S10363"],
+   [893,2,"S10364"],
+   [901,2,"S10365"],
+   [910,2,"S10366"],
+   [918,2,"S10367"],
+   [926,2,"S10368"],
+   [935,2,"S10369"],
+   [943,2,"S10370"],
+   [951,2,"S10371"],
+   [959,2,"S10372"],
+   [967,2,"S10373"],
+   [976,2,"S10374"],
+   [984,2,"S10375"],
+   [993,2,"S10376"],
+   [1001,2,"S10377"],
+   [1009,2,"S13620"],
+   [1017,2,"S13621"],
+   [1025,2,"S13640"],
+   [1034,2,"S15512"],
+   [1043,2,"S15513"],
+   [1052,2,"S15514"],
+   [1061,2,"S15515"],
+   [1070,2,"S15516"],
+   [1079,2,"S15517"],
+   [1088,2,"S33800"],
+   [1106,2,"S33801"],
+   [1120,2,"S33802"],
+   [1131,2,"S33803"],
+   [1144,2,"S33804"],
+   [1157,2,"S38600"],
+   [1173,2,"S38601"],
+   [1187,2,"S38602"],
+   [1199,2,"S38603"],
+   [1212,2,"S38604"],
+   [1223,2,"S38605"],
+   [1234,2,"S38606"],
+   [1246,2,"S38607"]
   ]},
   {"file":
    "tools.md",
@@ -326,15 +321,6 @@
    [49,2,"What goes to the account manager"]
   ]},
   {"file":
-   "incident-wrong-post-sahaab.md",
-   "hash":"a0d36ff13c",
-   "tags":[
-   "list","send","broadcast","client's","same","message","opt-out",
-   "account"
-  ],"sections":[
-   [1,1,"Example: a wrong broadcast at 17:40 on a Thursday"]
-  ]},
-  {"file":
    "kappa-dubai-agency.md",
    "hash":"51aa3ff507",
    "tags":[
@@ -345,20 +331,6 @@
    [15,2,"Step 2. The counts"],
    [46,2,"Step 3. Read kappa, not the raw figure"],
    [52,2,"Step 4. Fix the codes, then re-code"]
-  ]},
-  {"file":
-   "margin-memo-ajman.md",
-   "hash":"6a922b5d37",
-   "tags":[
-   "line","memo","monthly","orders","reels","check","sadaf","shooter"
-  ],"sections":[
-   [1,1,"Worked example: a margin memo with a check row (Ajman f…"],
-   [15,2,"The model, by line and by client"],
-   [28,2,"Step 7. Check row in the model"],
-   [37,2,"Step 8. Dependency risk"],
-   [44,2,"Step 9. One request-routing trigger"],
-   [50,2,"Step 10. Order limit"],
-   [60,2,"Memo to the Managing Director (summary)"]
   ]},
   {"file":
    "questionnaire-tharwa.md",
@@ -378,17 +350,6 @@
    [60,2,"Not in place"],
    [67,2,"Questions passed on"],
    [71,2,"Sign-off"]
-  ]},
-  {"file":
-   "replay-dubai-clinic.md",
-   "hash":"21f690a7d6",
-   "tags":[
-   "replay","appointment","nudges","time","valid","items","tool","hand"
-  ],"sections":[
-   [1,1,"Worked example: replay classification (a Dubai clinic's…"],
-   [14,2,"Steps 1 and 2. Freeze, list, label"],
-   [35,2,"Step 3. The exact count"],
-   [42,2,"Step 4. Manual route against the fix"]
   ]},
   {"file":
    "service-levels-manar.md",
@@ -1002,10 +963,9 @@
   ]},
   {"file":
    "workflow-open-source.md",
-   "hash":"5825d87e1b",
+   "hash":"38be6decdc",
    "tags":[
-   "clients","licence","needs","read","automation","file","service",
-   "flow"
+   "clients","licence","needs","read","automation","file","flow","server"
   ],"sections":[
    [1,1,"Workflow automation: Activepieces and n8n, read for lic…"],
    [12,2,"Is it open source"],
@@ -1104,18 +1064,16 @@
   ]},
   {"file":
    "cost-per-piece-and-messages.md",
-   "hash":"39e19116e7",
+   "hash":"e626add01f",
    "tags":[
-   "cost","message","monthly","service","marketing","rate","free",
-   "approved"
+   "cost","approved","monthly","piece","pieces","client","done","output"
   ],"sections":[
    [1,1,"Cost per approved piece, and WhatsApp message cost"],
-   [10,2,"Cost per approved piece"],
-   [32,2,"WhatsApp message cost"]
+   [10,2,"Cost per approved piece"]
   ]},
   {"file":
    "incident-response.md",
-   "hash":"02aa24a751",
+   "hash":"8a7f4642f0",
    "tags":[
    "item","post","record","account","cause","time","review","client"
   ],"sections":[
@@ -1126,13 +1084,13 @@
    [54,2,"Order of recovery (fix, test, then outward) [judgment]"],
    [94,2,"By type"],
    [123,2,"Replay after an outage"],
-   [143,2,"Wrong post, step by step"],
-   [195,2,"Blameless review"],
-   [203,2,"Templates"],
-   [208,3,"Holding message (the account manager sends it)"],
-   [227,3,"Review record (within five working days)"],
-   [244,2,"Failure modes"],
-   [256,2,"Choosing"]
+   [142,2,"Wrong post, step by step"],
+   [194,2,"Blameless review"],
+   [202,2,"Templates"],
+   [207,3,"Holding message (the account manager sends it)"],
+   [226,3,"Review record (within five working days)"],
+   [243,2,"Failure modes"],
+   [255,2,"Choosing"]
   ]},
   {"file":
    "meeting-retro.md",
@@ -1206,7 +1164,7 @@
   ]},
   {"file":
    "scope-and-new-orders.md",
-   "hash":"e603a32c91",
+   "hash":"12e7c26222",
    "tags":[
    "hours","order","client","rounds","work","scope","change","free"
   ],"sections":[
@@ -1218,8 +1176,8 @@
    [110,2,"Report to the Managing Director"],
    [118,2,"Worked example (Daleel Home Care, one month)"],
    [140,2,"The memo to the Managing Director"],
-   [194,2,"Failure modes"],
-   [206,2,"Choosing"]
+   [193,2,"Failure modes"],
+   [205,2,"Choosing"]
   ]},
   {"file":
    "service-levels-arabic.md",

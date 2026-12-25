@@ -4,13 +4,9 @@ Verified: 2026-12-13
 
 ## Trigger
 
-Any TikTok Ads Manager build for a UAE client in the campaigns package (LEDGER
-4gr): read this first, then [TikTok and Snapchat](tiktok-snapchat.md) for the
-plan-level choices and [creator and Spark](creator-spark-partnership-ads.md)
-for creators. It walks Ads Manager in order. Each setting has a Decision rule,
-the Default for a small UAE budget, when to Depart, and the Trap. The client's
-own ad account and card carry the spend (4gr); the client changes nothing by
-hand.
+It walks Ads Manager in order. Each setting has a Decision rule, the Default for
+a small UAE budget, when to Depart, and the Trap. The client's own ad account
+and card carry the spend (4gr); the client changes nothing by hand.
 
 ## Inputs
 
@@ -166,12 +162,11 @@ issued, are on file; whether TikTok has a housing category is
 
 ## 8. Spark Ads, creative and specs
 
-- Spark Ads run an organic post, own or a creator's with an
-  authorisation code; likes, comments and follows land on the post
-  [S4215]. Limits: 10-minute video, 10,000 Spark Ads per account; unauthorise
-  before deleting the post [S4215]. Smart+ Web cannot mix Spark and
-  non-Spark [S4205]. A UAE creator promoting a product needs the media
-  permit ([creator ads](creator-spark-partnership-ads.md)).
+- Spark Ads run an organic post, own or a creator's with an authorisation code;
+  likes, comments and follows land on the post [S4215]. Limits: 10-minute video,
+  10,000 Spark Ads per account; unauthorise before deleting the post [S4215].
+  Smart+ Web cannot mix Spark and non-Spark [S4205]. A UAE creator promoting a
+  product needs the media permit.
 - In-feed specs: 9:16 at 540 x 960 or more (16:9 and 1:1 allowed); mp4
   or mov; under 500 MB; bitrate 516 kbps or more; caption up to 4 lines,
   no links or hashtags in a non-Spark caption [S4212].

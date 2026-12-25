@@ -1,9 +1,5 @@
 # FMCG: packaged food, drink, household and personal care
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-10. No fixture client sits here; the case is invented
 and labelled fictional. Creative judgement lives in the creative-director,
 copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
@@ -50,20 +46,6 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
   together; retail media bookings in the autumn.
 - Tone: generous, family-centred, no daytime eating imagery (see the
   creative sector file).
-
-## Sampling and in-store activation
-
-We do not sell activation, promoters or stands: this is the client's own
-work, at the client's cost, and the figures come from the retailer's rate
-card.
-
-- Sampling pays when it creates a purchase on the spot: a clear offer,
-  a trained promoter, a stand visible from the aisle, a script, hygiene.
-- Log samples against units sold at the same store and hour; compare
-  with a matched store without sampling [judgment].
-- Retailers charge for activation space.
-- Digital sampling: a coupon, a trial pack through delivery, a QR to a
-  retailer page. Offer rules: see compliance below.
 
 ## Many-language audiences
 

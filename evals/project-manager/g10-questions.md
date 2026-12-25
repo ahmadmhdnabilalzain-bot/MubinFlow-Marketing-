@@ -124,19 +124,6 @@ C is last despite price. A and B are two points apart, inside the error: tie;
 choose by the largest single risk.
 File: library/g10/procurement.md
 
-### QP20 [expert]
-600 guests in 30 minutes, 12 a minute per lane, peak factor 1.5. Lanes?
-Average 20 a minute; peak 30; 30/12 = 2.5, so 3 lanes. Licensed capacity comes
-from the venue, not this sum.
-File: library/g10/event-delivery.md
-
-### QP21 [expert]
-18 set-ups at 20 minutes, lunch 60, two moves at 30, set-up 60, wrap-down 30.
-Does it fit a 10-hour day?
-360 + 60 + 60 + 60 + 30 = 570 minutes, 9 h 30; 30 minutes of slack, less than
-one re-take: cut set-ups or add a half-day.
-File: library/g10/production-coordination.md
-
 ### QP22 [expert]
 Why does a Friday filing of a 16-day Ras Al Khaimah permit not guarantee a
 date?
@@ -188,12 +175,6 @@ No: single source, record why; negotiate lines. Three quotes for a single-
 source asset waste a week.
 File: library/g10/procurement.md
 
-### QP30 [selection]
-Brief: a counter tasting stand inside the client's shop. Full event chain?
-No: the client's premises rules and a short risk note; the full chain drowns
-it in paper.
-File: library/g10/event-delivery.md
-
 ### QP31 [selection]
 Brief: a monthly retainer. Full charter or the service plan?
 Service plan, plus the benefit owner field; a charter duplicates the plan.
@@ -212,12 +193,6 @@ supplier. Process?
 Order with the client's terms, flag any risk, record single source. Do not run
 three quotes against the client's written choice.
 File: library/g10/procurement.md
-
-### QP34 [selection]
-Brief: an AI-generated product film, no shoot. Production chain?
-No call sheet or filming permit; keep consent and likeness checks and the
-review rounds.
-File: library/g10/production-coordination.md
 
 ### QP35 [selection]
 Brief: the client ends the contract in a dispute. Full closure?

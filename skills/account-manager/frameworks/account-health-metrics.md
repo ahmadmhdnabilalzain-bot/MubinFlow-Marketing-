@@ -93,9 +93,8 @@ working days, with the answer in the account plan.
 - **Sponsor change**: write to the new person in 10 working days, bring the
   results
   record, ask for their goals.
-- **Price pressure**: offer the smaller package at its fixed price, never
-  a discount
-  (see [Negotiation and scope economics](negotiation-scope.md)).
+- **Price pressure**: offer the smaller package at its fixed price, never a
+  discount.
 - **Payment problem**: payment is in advance; nothing starts until the
   order is paid.
 - **Silent client**: one week of focused effort; ask

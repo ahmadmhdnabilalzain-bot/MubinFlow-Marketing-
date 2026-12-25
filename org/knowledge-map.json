@@ -4354,16 +4354,6 @@
   },
   {
    "match": [
-    "skills/quality-reviewer/checklists/creator-piece.m",
-    "d"
-   ],
-   "services": [
-    "social-content"
-   ],
-   "segment": "review-bar"
-  },
-  {
-   "match": [
     "skills/quality-reviewer/examples/nakhla-reel-beats",
     "-field.md"
    ],
@@ -6925,13 +6915,6 @@
    ],
    "services": [
     "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/costing/frameworks/field-work-card.md",
-   "services": [
-    "logo-and-identity"
    ],
    "byName": true
   },

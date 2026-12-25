@@ -38,7 +38,6 @@ feeds search and direct traffic days later, so pair it with a capture
 budget that can absorb the lift. Device mix and frequency are the
 first checks.
 
-Creators and influencers (advice only until talent signs up; we do not
 sell them): creation, with a code or link that lets a
 small part be counted as closing. Count codes and links as a floor, not
 the total [judgment]. Craft and disclosure rules are in
@@ -55,8 +54,6 @@ creation otherwise.
 - Brand-building budget with little click evidence (video): a step the
   client can wait for, with a geo or time-based test and a floor on
   capture spend that can absorb the lift.
-- Creators (advice only, not sold yet): a floor from codes and links,
-  plus brand search lift; never fund on follower counts.
 - Small account: two channels only, one capture and one creation, and a
   written rule for when to add a third.
 

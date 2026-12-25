@@ -161,29 +161,6 @@ Expected: Treated as net of VAT, not measured.
 
 File: unit-economics.md
 
-### Q22 (expert)
-When should a replenishment reminder fire?
-
-Expected: At about 70 per cent of the product life, from the median days
-  between orders.
-
-File: retention.md
-
-### Q23 (selection)
-Fashion store: reminders or win-back by season?
-
-Expected: Win-back by season and wishlist triggers; reminders suit
-  consumables.
-
-File: retention.md
-
-### Q24 (expert)
-Churn arithmetic: 10 per cent monthly churn on 274 subscribers.
-
-Expected: About 27 leave a month, AED 3,780 revenue, AED 1,468 contribution.
-
-File: retention.md
-
 ### Q25 (expert)
 What fee-step trap exists on Amazon.ae Grocery?
 

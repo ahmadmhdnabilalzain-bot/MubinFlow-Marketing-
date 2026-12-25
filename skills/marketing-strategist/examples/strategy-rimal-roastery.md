@@ -1,7 +1,6 @@
 # Marketing strategy (`marketing-strategy`)
 
-Note: email and WhatsApp sends are the client's own task (not sold);
-creator work is not sold until talent signs up.
+
 
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2026-12-06
@@ -275,5 +274,5 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | `social-media-manager` | Calendar and reply voice | 2026-12-21 |
 | `seo-specialist` | Arabic and English product pages | 2026-12-21 |
 | `ppc-specialist` | Meta, TikTok and search structure | 2026-12-21 |
-| `cro-specialist` | Gift-box page; flows: advice only | 2026-12-21 |
+| `cro-specialist` | Gift-box page | 2026-12-21 |
 | `arabic-editor` | Arabic brand sheet from the signed strategy | 2026-12-21 |

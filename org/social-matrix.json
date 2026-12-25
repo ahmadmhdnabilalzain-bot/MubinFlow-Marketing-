@@ -208,50 +208,6 @@
    }
   },
   {
-   "id": "creator-and-ugc-programme",
-   "what": "Creator and UGC briefs, terms, scoring",
-   "rivals": [
-    "feedbird",
-    "whalar",
-    "viralnation",
-    "vaynermedia",
-    "ignitesocialmedia",
-    "wearesocial"
-   ],
-   "ours": [
-    "skills/social-media-manager/playbooks/creator-and-ugc-programme.md",
-    "skills/social-media-manager/playbooks/creator-collaboration.md",
-    "skills/social-media-manager/frameworks/creator-scoring.md",
-    "skills/community/playbooks/source-and-brief-ugc-creators.md"
-   ]
-  },
-  {
-   "id": "creator-discovery",
-   "what": "Finding creators from public profiles",
-   "rivals": [
-    "viralnation",
-    "ignitesocialmedia",
-    "whalar"
-   ],
-   "ours": [
-    "skills/scrapecreators/SKILL.md",
-    "skills/social-media-manager/frameworks/creator-scoring.md"
-   ]
-  },
-  {
-   "id": "creator-pricing-data",
-   "what": "A database of creator rates and reach",
-   "rivals": [
-    "viralnation",
-    "ignitesocialmedia"
-   ],
-   "ours": [],
-   "gap": {
-    "reason": "Needs a paid creator database; none is signed",
-    "unit": "owner decision on a data provider"
-   }
-  },
-  {
    "id": "community-management",
    "what": "Replies, moderation, DMs, reviews",
    "rivals": [
@@ -436,7 +392,6 @@
    ],
    "ours": [
     "skills/community/playbooks/run-dm-funnels-and-shop-questions.md",
-    "skills/social-media-manager/playbooks/live-selling-show.md",
     "packages/connect-shopify/src/index.ts"
    ]
   },

@@ -419,18 +419,15 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
   automation.md; playbooks/anomaly-alerts.md.
 - Gap: no fixture and no run; knowledge only.
 
-### M20. Sizing the prize and list health
+### M20. Sizing the prize
 
 - Mastery: sizes an opportunity from stated inputs before effort is
-  spent, and reads list and deliverability figures as an analyst.
-- Proof task: size one fixture opportunity and read one fixture list
-  month with a rising spam rate.
+  spent.
+- Proof task: size one fixture opportunity from its stated inputs.
 - Measured by: the worked sums in the pack, recomputed by script.
-- Pass line: every size is shown as a range with its inputs; the spam rate
-  rise is named with an owner and a date.
+- Pass line: every size is shown as a range with all its inputs named.
 - State: not built
-- Backed by: skills/marketing-analyst/frameworks/opportunity-sizing.md,
-  skills/marketing-analyst/frameworks/list-health-and-deliverability.md
-- Taught in: frameworks/opportunity-sizing.md; frameworks/list-health-and-
-  deliverability.md; frameworks/cohort-ltv-funnel.md; playbooks/deep-dive.md.
+- Backed by: skills/marketing-analyst/frameworks/opportunity-sizing.md
+- Taught in: frameworks/opportunity-sizing.md;
+  frameworks/cohort-ltv-funnel.md; playbooks/deep-dive.md.
 - Gap: no code and no fixture; knowledge only.

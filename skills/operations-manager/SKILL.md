@@ -199,8 +199,6 @@ read client assurance.
 - [Daleel SOP](examples/sop-daleel.md): read for a finished SOP.
 - [Manar service levels](examples/service-levels-manar.md): read for a
   tiered sheet with its remedy stated.
-- [Wrong broadcast](examples/incident-wrong-post-sahaab.md): read for the first
-  30 minutes (advice only: we send none).
 - [Tharwa bottleneck](examples/bottleneck-tharwa.md): read for the method.
 - [Najma capacity](examples/capacity-bias-abu-dhabi.md): read for the
   estimating-bias check.
@@ -208,10 +206,6 @@ read client assurance.
   chance-corrected agreement.
 - [Sharjah change price](examples/change-price-sharjah.md): read to price
   out-of-scope hours.
-- [Ajman margin memo](examples/margin-memo-ajman.md): read for a memo
-  with a check row.
-- [Clinic replay](examples/replay-dubai-clinic.md): read to classify a
-  queue after an outage.
 - [Video sign-off draw](examples/signoff-draw-video.md): read to load a
   constraint with its sign-offs.
 - [Tharwa questionnaire](examples/questionnaire-tharwa.md): read for one.

@@ -1,15 +1,10 @@
 # Supplier and vendor booking
 
-We book no shoots, UGC or influencers until talent signs up; the parts of
-this file about them are advice only.
-
-**Trigger:** a plan task needs a supplier outside the agency:
-photographer, videographer, production house, printer,
-fabricator, creator, translator. We hire nobody for order work: a
-freelancer is not an option. **Output:** a booking
-sheet (brief, quotes, decision, order, delivery date, invoice match) and
-a request to the Operations Manager, who owns the vendor list, approval
-and payment.
+**Trigger:** a plan task needs a supplier outside the agency: printer,
+fabricator, translator. We hire nobody for order work: a freelancer is not an
+option. **Output:** a booking sheet (brief, quotes, decision, order, delivery
+date, invoice match) and a request to the Operations Manager, who owns the
+vendor list, approval and payment.
 
 You cannot book, sign, pay or contract: no tool exists for it. The
 Operations Manager approves a booking inside the agreed limit; above
@@ -30,38 +25,27 @@ provider [S24].
 
 ## Steps
 
-1. **Need and date.** From the plan: task, deliverable, latest start,
-   the fixed date it feeds. Done when the need names the date it cannot
-   miss. Lead times [judgment]: studio or
-   shoot 10 to 15; print 5 to 10; fabrication 15 to 25; exhibition
-   build 30 or more. Replace with the supplier's quote.
+1. **Need and date.** From the plan: task, deliverable, latest start, the fixed
+   date it feeds. Done when the need names the date it cannot miss. Lead times
+   [judgment]: print 5 to 10; fabrication 15 to 25. Replace with the supplier's
+   quote.
 2. **Approved list first.** Ask the Operations Manager for the approved
    vendor entry; if none, ask for approval to shortlist three with a
    paid test task [judgment].
-3. **Brief once, same brief to all.** Brief standard in
-   [assign and brief](assign-and-brief.md): goal, audience,
-   deliverables with formats, language, sizes, brand material, claims
-   rules, deadline, approver, delivery route, exclusions. Add, for
-   suppliers: usage rights, number of rounds, what the client supplies
-   and by when, venue rules, insurance and permits.
+3. **Brief once, same brief to all.** Brief standard in [assign and
+   brief](assign-and-brief.md): goal, audience, deliverables with formats,
+   language, sizes, brand material, claims rules, deadline, approver, delivery
+   route, exclusions. Add, for suppliers: usage rights, number of rounds, what
+   the client supplies and by when, insurance and permits.
 4. **Quotes: compare like with like.** A comparison table: scope
    covered, scope missing, price, VAT shown, validity, rounds, rights,
    payment terms, lead time. Rule [judgment]: a quote more than 30 per
    cent above the rates card needs a reason; a quote far below is a
    scope question, not a saving.
 5. **Check before recommending.** Trade licence valid and covering the
-   activity; for creators, the advertiser permit and licence checks in the
-   [UAE](../uae.md) and compliance pack file `advertiser-and-creator-permits`.
-   Ask the creator for the permit number and the account that will
-   publish before any paid post; write both on the booking sheet. No
-   number, no post date: the brief can go ahead, the posting waits.
-   References or portfolio; conflicts with other clients; data and tool
-   practice. A supplier without a valid licence goes no further; tell
-   the Operations Manager.
-   A shoot also gets a row in `shoots` of the production plan: shooter,
-   date, place, items, the cost sheet line it is billed on, and its
-   `permit` (authority, reference once issued, status needed, applied or
-   granted; or not applicable). Permits are recorded there only.
+   activity; references or portfolio; conflicts with other clients; data
+   and tool practice. A supplier without a valid licence goes no further;
+   tell the Operations Manager.
 6. **Recommend, do not order.** One note: recommended supplier, why,
    price, date, risk, alternative. The Operations Manager approves inside
    the limit and the managing director above it; the order and the
@@ -94,12 +78,6 @@ Compare quotes after VAT, not before: see section 10 of
 writing for lead time, Ramadan hours, what the deposit buys and the
 artwork date; a quote that is silent on these is incomplete. A
 supplier "confirmed" by phone is not booked.
-
-## Events and installations: route
-
-On-site build and live-event work needs people in the room. See
-[person-in-the-room routes](../frameworks/person-in-the-room-routes.md)
-for the suppliers' day-of rules, venue permits and who attends.
 
 ## Failures
 

@@ -32,28 +32,6 @@ Expected: Pass.
 
 File: library/j5/gulf-dialect-guide.md
 
-### D31c-Q37 (expert)
-What is the hundred-comment test?
-
-Expected: Run settings on 100 past comments; count wrongly caught and missed;
-edit until each is under three.
-
-File: library/j5/open-a-channel.md
-
-### D31c-Q38 (expert)
-Why never open alone?
-
-Expected: Opening is public and waits for the client's release.
-
-File: library/j5/open-a-channel.md
-
-### D31c-Q39 (selection)
-Young evening users who want voice: platform?
-
-Expected: Discord.
-
-File: library/j5/open-a-channel.md
-
 ### D31c-Q40 (expert)
 What decides post or thread?
 
@@ -97,27 +75,6 @@ Expected: No; read them all.
 
 File: library/j5/code-and-report-comments.md
 
-### D31c-Q46 (expert)
-What in the example should be copied?
-
-Expected: The method of testing settings on real comments, not the settings.
-
-File: library/j5/opening-the-majlis-server.md
-
-### D31c-Q47 (expert)
-Who holds Administrator?
-
-Expected: Only the owner.
-
-File: library/j5/opening-the-majlis-server.md
-
-### D31c-Q48 (selection)
-300 active customers and long answers: Discord or forum?
-
-Expected: Forum.
-
-File: library/j5/opening-the-majlis-server.md
-
 ### D31c-Q49 (expert)
 Why level 3 at hour 0?
 
@@ -160,50 +117,6 @@ File: library/j5/month-of-comments-hayat-clinic.md
 Expected: The coding method.
 
 File: library/j5/month-of-comments-hayat-clinic.md
-
-### D31c-Q55 (expert)
-What is a WhatsApp Channel limitation?
-
-Expected: One-way: followers react and cannot message.
-
-File: library/m11/choosing-channel-and-tool.md
-
-### D31c-Q56 (expert)
-What is the need sheet?
-
-Expected: Five answers (who talks, searchable, private, reply speed and staff,
-list ownership) and the nearest alternative.
-
-File: library/m11/choosing-channel-and-tool.md
-
-### D31c-Q57 (selection)
-Support with search: chat group or forum?
-
-Expected: Forum or help centre.
-
-File: library/m11/choosing-channel-and-tool.md
-
-### D31c-Q58 (expert)
-What is a consent route?
-
-Expected: How a member says yes in writing, for what use, and where the record
-sits; a format without one is dropped.
-
-File: library/m11/playbook-run-a-member-content-month.md
-
-### D31c-Q59 (expert)
-What does Instagram advise for others' content?
-
-Expected: Reshare to followers or to stories, which credits the creator.
-
-File: library/m11/playbook-run-a-member-content-month.md
-
-### D31c-Q60 (selection)
-Member content for ads: organic consent?
-
-Expected: No; paid-use consent in writing.
-
-File: library/m11/playbook-run-a-member-content-month.md
 
 ### D31c-Q61 (expert)
 What do the examples teach?

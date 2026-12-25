@@ -151,10 +151,6 @@
   "service": "social-campaigns",
   "q": "may we text everyone on an old list who never agreed to hear from us",
   "want": [
-   {
-    "file": "compliance/electronic-marketing-choosing.md",
-    "has": "consent"
-   }
   ]
  },
  {
@@ -162,10 +158,6 @@
   "service": "social-campaigns",
   "q": "the buyer asks us to knock something off the price before signing",
   "want": [
-   {
-    "file": "negotiation-scope.md",
-    "has": "discount"
-   },
    {
     "file": "present-strategy.md",
     "has": "discount"

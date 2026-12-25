@@ -65,12 +65,10 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
   renewal.
 - Single-threaded relationship (only one contact): add a second relationship in
   30 days by adding the next level to the written review.
-- Champion leaves: write to the successor within 10 working days, restate the
-  value
-  with the results record; see [roster review](roster-review.md).
+- Champion leaves: write to the successor within 10 working days and restate
+  the value with the results record.
 - Client asks for a discount to renew: none is given; renew at the owner's fixed
-  price or a smaller package (see
-  [Negotiation and scope economics](../frameworks/negotiation-scope.md)).
+  price or a smaller package.
 - Upsell while results are behind: fix first; offer only a diagnostic.
 
 ## Quality gate

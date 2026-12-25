@@ -259,12 +259,3 @@ items and offer a smaller first order, paid first (no paid diagnostic is
 sold). Not a free pitch (policy), not a paid pitch if the buyer will not pay
 for anything.
 File: `frameworks/procurement-and-spec-work.md`
-
-### Q26
-Level: selection
-A client says 'cut 25% or we go' and names a board limit. Which move?
-
-Expected answer: Ask what makes it an easy yes, then re-sheet a package inside
-the limit, priced at the owner's fixed price, and ask for a longer term. Not a
-lower price, not split-the-difference, not a bluff walk-away.
-File: `frameworks/negotiation.md`

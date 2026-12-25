@@ -78,11 +78,9 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
 
 ## Actions by specialist
 - One block per specialist (`seo-specialist`, `ppc-specialist`,
-  `cro-specialist`), each with four parts:
-  do this week (exact object, exact edit, due date), do not touch,
-  report back (metric, day, format) and dependencies. An empty part
-  says "Nothing to report". In the `cro-specialist` block, sends are only
-  the client's own: we sell no email or WhatsApp campaigns.
+  `cro-specialist`), each with four parts: do this week (exact object, exact
+  edit, due date), do not touch, report back (metric, day, format) and
+  dependencies. An empty part says "Nothing to report".
 
 ## Message for the account manager
 - Verdict: one line.

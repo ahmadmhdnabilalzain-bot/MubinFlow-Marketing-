@@ -90,37 +90,6 @@ Expected: fortnightly or monthly with a rolling four-week view; one
 
 File: playbooks/weekly-analysis.md Choosing
 
-### Q10
-Gmail's sender page: which senders need DMARC and one-click
-unsubscribe, and what spam-rate ceiling applies?
-
-Expected: senders of more than 5,000 messages a day to Gmail need SPF,
-  DKIM and DMARC (policy may be none) and one-click unsubscribe on
-  marketing mail; spam rate below 0.3 per cent in Postmaster Tools for
-  all senders [S14103].
-
-File: frameworks/list-health-and-deliverability.md Re-read
-
-### Q11 (expert)
-Deliverability fell at Gmail only; engagement elsewhere is flat. What
-do you check first and why?
-
-Expected: authentication and infrastructure (SPF, DKIM, DMARC
-  alignment, PTR) before content; a one-provider drop with flat
-  engagement elsewhere points to a provider-side rule.
-
-File: frameworks/list-health-and-deliverability.md Decision rules 2
-
-### Q12 (selection)
-A client sends 900 emails a week. Use Postmaster Tools or something
-else for health?
-
-Expected: Postmaster may show little at that volume; read bounce and
-  click data from the platform, a seed test the client runs only as a
-  hint, and say what the data cannot see.
-
-File: frameworks/list-health-and-deliverability.md Choosing
-
 ### Q13
 The GA4 Data API standard limits: which hourly cap does a shared
 agency Cloud project hit first, and what is it?

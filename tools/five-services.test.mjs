@@ -1,6 +1,7 @@
 // LEDGER 5di: the five agreed services and nothing else, over every
 // tracked file. Planted faults prove each check can fail.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -34,6 +35,25 @@ test('planted: a removed document, pack or name returns', () => {
 test('ad measurement and the agency-only job are not hits', () => {
   assert.deepEqual(fileHits('a.ts', 'conversions, conversion rate, '
     + 'job: "agency-only", attribution, a proposal to the client'), []);
+});
+
+// The owner removes such work; keeping it under a label is not removal.
+const LABEL = /not\s+a\s+service\s+we\s+sell|advice[\s-]+only/i;
+const labelled = (texts) => texts.filter(([, text]) => LABEL.test(text))
+  .map(([file]) => file);
+
+test('planted: a file kept under a label', () => {
+  assert.deepEqual(labelled([['a.md', 'Advice only for CRM.'],
+    ['b.md', 'not a\nservice we sell'], ['c.md', 'We sell no shoots.']]),
+  ['a.md', 'b.md']);
+});
+
+test('no pack keeps removed work under a label', () => {
+  const tracked = execFileSync('git', ['ls-files', 'skills'],
+    { cwd: ROOT, encoding: 'utf8' }).split('\n').filter((f) =>
+    f.endsWith('.md') && fs.existsSync(path.join(ROOT, f)));
+  assert.deepEqual(labelled(tracked.map((f) =>
+    [f, fs.readFileSync(path.join(ROOT, f), 'utf8')])), []);
 });
 
 test('no tracked file names a removed service', () => {

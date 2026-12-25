@@ -137,8 +137,6 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
     paid report.
   - Dependencies: Mariam (dispatcher) keeps the daily booked-jobs sheet.
 - `cro-specialist`:
-  - Do this week: draft the review-request message for Khalid (owner);
-    the client sends it itself (we sell no messaging campaigns).
   - Do not touch: the Urdu and Arabic copy test until it is read; the
     customer list.
   - Report back: the copy test read, 2026-08-28, as a note; the draft,

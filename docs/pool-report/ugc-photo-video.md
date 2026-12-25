@@ -22,20 +22,20 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 982 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 979 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-2784 sources, 17016 KB.
+2717 sources, 16694 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 194 KB |
-| craft | 1477 | 9805 KB |
+| craft | 1453 | 9630 KB |
 | taste | 41 | 131 KB |
-| studies | 938 | 5192 KB |
-| review-bar | 265 | 1442 KB |
+| studies | 897 | 5058 KB |
+| review-bar | 263 | 1429 KB |
 | order-steps | 36 | 253 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -47,14 +47,14 @@ Ingest journal: 982 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1758 sources (10466 KB) are common to every service and copied into this one;
-827 (5231 KB) are shared with some services; 199 (1335 KB) are this service's
+1692 sources (10153 KB) are common to every service and copied into this one;
+826 (5223 KB) are shared with some services; 199 (1334 KB) are this service's
 own.
-- skills/measurement/sources.md (123 KB)
+- skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (99 KB)
+- skills/compliance/sources.md (97 KB)
 - skills/copywriter/sources.md (72 KB)
-- skills/quality-reviewer/sources.md (67 KB)
+- skills/quality-reviewer/sources.md (66 KB)
 
 ## How an agent uses it
 
@@ -68,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 349 KB | 89408 |
-| review | 207 KB | 52946 |
+| make | 346 KB | 88551 |
+| review | 207 KB | 52864 |
 | plan | 171 KB | 43742 |
-| study | 290 KB | 74148 |
+| study | 284 KB | 72686 |
 | all | 166 KB | 42622 |
 
 - make opens: rules, craft, taste

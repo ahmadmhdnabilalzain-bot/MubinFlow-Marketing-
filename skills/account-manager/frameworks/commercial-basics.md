@@ -72,8 +72,8 @@ position for the Managing Director and counsel.
   dashboard and a monthly written report; content one report per period;
   name an exception report when a measure moves past a
   limit. No report frequency is added or priced by hand.
-- **Say it as a pair** (see [negotiation](negotiation-scope.md)): a
-  reporting change for a named return, never a notice or price change.
+- **Say it as a pair**: a reporting change for a named return, never a notice or
+  price change.
 - Guidance for marketers, not legal advice; counsel reads the terms.
 
 ## Cheques and late payment

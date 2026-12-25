@@ -243,16 +243,6 @@
 - tier: P
 - supports: product reviews data source, 50-review minimum
 
-## S58
-- title: marketingskills (open skills collection, MIT)
-- publisher: Corey Haines
-- url: https://github.com/coreyhaines31/marketingskills
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: method for referral and affiliate programme design (read for
-  coverage; numbers and wording ours)
-
 ## S14450
 - title: Shopify UAE pricing; WooCommerce pricing
 - publisher: Shopify; WooCommerce
@@ -450,15 +440,6 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: link pages sequentially; avoid indexing filter and sort URLs
-## S16630
-- title: Qualify your outbound links to Google
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: rel sponsored for ads and paid placements; rel ugc; rel nofollow
-
 ## S20010
 - title: Stripe pricing (United Arab Emirates)
 - publisher: Stripe

@@ -253,7 +253,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"b712f284f7",
+   "hash":"7d91d5380e",
    "tags":[
    "order","platform","report","whatsapp","call","lead","weekly","count"
   ],"sections":[
@@ -265,9 +265,9 @@
    [71,2,"Cash on delivery distorts reported return"],
    [87,2,"Currency, VAT and time zone in every platform"],
    [110,2,"Creators, consent and price claims"],
-   [130,2,"Choosing"],
-   [142,2,"Reading the breakdowns for the UAE"],
-   [152,2,"Buying behaviour that changes decisions"]
+   [129,2,"Choosing"],
+   [141,2,"Reading the breakdowns for the UAE"],
+   [151,2,"Buying behaviour that changes decisions"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -406,9 +406,9 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-optimisation-plan.md",
-   "hash":"b3c00dab59",
+   "hash":"be813b529c",
    "tags":[
-   "booked","jobs","cent","dhabi","diary","week","search","test"
+   "booked","jobs","cent","dhabi","diary","search","test","week"
   ],"sections":[
    [1,1,"Optimisation plan (optimisation-plan)"],
    [12,2,"Week and verdict"],
@@ -420,9 +420,9 @@
    [107,2,"Boundaries this week"],
    [118,2,"Tests and lead quality"],
    [129,2,"Actions by specialist"],
-   [153,2,"Message for the account manager"],
-   [161,2,"Open items"],
-   [170,2,"Hand-off"]
+   [151,2,"Message for the account manager"],
+   [159,2,"Open items"],
+   [168,2,"Hand-off"]
   ]},
   {"file":
    "layali-fashion-peak-day.md",
@@ -456,7 +456,7 @@
   ]},
   {"file":
    "rimal-budget-allocation.md",
-   "hash":"7914799acf",
+   "hash":"4c72d89d75",
    "tags":[
    "cent","order","roas","budget","tests","above","base","daily"
   ],"sections":[
@@ -464,11 +464,11 @@
    [22,2,"Verdict and ask"],
    [34,2,"Unit economics"],
    [57,2,"Allocation"],
-   [112,2,"Pacing"],
-   [142,2,"Measurement and counting"],
-   [154,2,"Seasonal and capacity notes"],
-   [169,2,"Open items"],
-   [179,2,"Hand-off"]
+   [110,2,"Pacing"],
+   [140,2,"Measurement and counting"],
+   [152,2,"Seasonal and capacity notes"],
+   [167,2,"Open items"],
+   [177,2,"Hand-off"]
   ]},
   {"file":
    "sadaf-sweets-small-account.md",
@@ -546,23 +546,23 @@
   ]},
   {"file":
    "channel-roles.md",
-   "hash":"ba405d451c",
+   "hash":"8818c3c119",
    "tags":[
-   "creation","capture","channel","lift","blended","demand","line",
+   "creation","capture","channel","blended","demand","lift","line",
    "return"
   ],"sections":[
    [1,1,"Channel roles across every channel"],
    [8,2,"The three jobs"],
    [23,2,"Roles by channel"],
-   [51,2,"Choosing"],
-   [63,2,"More traps"],
-   [72,2,"How to use the roles"],
-   [87,2,"When the standard move is wrong"],
-   [97,2,"Failure modes"]
+   [50,2,"Choosing"],
+   [60,2,"More traps"],
+   [69,2,"How to use the roles"],
+   [84,2,"When the standard move is wrong"],
+   [94,2,"Failure modes"]
   ]},
   {"file":
    "creative-lever.md",
-   "hash":"a846e6ad0c",
+   "hash":"3bbb473b9c",
    "tags":[
    "creative","angle","read","angles","test","assets","three","client"
   ],"sections":[
@@ -576,26 +576,26 @@
    [123,2,"Failure modes"],
    [132,2,"Search ad assets, read today"],
    [155,2,"Choosing"],
-   [170,2,"More traps"]
+   [169,2,"More traps"]
   ]},
   {"file":
    "demand-creation-capture.md",
-   "hash":"9496918b7b",
+   "hash":"362548f71d",
    "tags":[
    "brand","search","creation","performance","channel","capture","s15714",
    "report"
   ],"sections":[
    [1,1,"Demand creation and demand capture"],
    [8,2,"The distinction"],
-   [22,2,"How channels feed each other"],
-   [37,2,"Reading the mix"],
-   [46,2,"Brand-search cannibalisation"],
-   [71,2,"Worked example: Sahaab Skin Clinic"],
-   [83,2,"Performance Max: capture and creation in one budget, re…"],
-   [111,2,"Choosing"],
-   [123,2,"More traps"],
-   [130,2,"When the standard move is wrong"],
-   [140,2,"Failure modes"]
+   [21,2,"How channels feed each other"],
+   [36,2,"Reading the mix"],
+   [45,2,"Brand-search cannibalisation"],
+   [70,2,"Worked example: Sahaab Skin Clinic"],
+   [82,2,"Performance Max: capture and creation in one budget, re…"],
+   [110,2,"Choosing"],
+   [122,2,"More traps"],
+   [129,2,"When the standard move is wrong"],
+   [139,2,"Failure modes"]
   ]},
   {"file":
    "forecasting-ranges.md",
@@ -1076,7 +1076,7 @@
   ]},
   {"file":
    "linkedin-tiktok-in-depth.md",
-   "hash":"bef8fd6a48",
+   "hash":"f3bf430a34",
    "tags":[
    "event","budgets","list","form","linkedin","tiktok","campaign",
    "fields"
@@ -1089,8 +1089,8 @@
    [92,2,"TikTok: audiences and budgets"],
    [108,2,"TikTok: event ID and sensitive pages"],
    [126,2,"TikTok: Spark Ads authorisation"],
-   [148,2,"TikTok: special categories"],
-   [160,2,"Numbered checks before sign-off"]
+   [147,2,"TikTok: special categories"],
+   [159,2,"Numbered checks before sign-off"]
   ]},
   {"file":
    "meta-structure.md",
@@ -1308,16 +1308,16 @@
   ]},
   {"file":
    "team-and-commercial.md",
-   "hash":"3fd4b2e7a2",
+   "hash":"5d1498bbe1",
    "tags":[
-   "client","client's","read","bonus","contracts","media","work","count"
+   "client","bonus","client's","media","read","work","contract","count"
   ],"sections":[
    [1,1,"The performance team and the commercial model"],
    [8,2,"Scoring a specialist's work"],
    [29,2,"Fee types"],
-   [49,2,"Performance-fee terms (starting point)"],
-   [59,2,"Conflicts"],
-   [68,2,"Choosing (reading a client's other contracts; we offer …"]
+   [48,2,"Performance-fee terms (starting point)"],
+   [58,2,"Conflicts"],
+   [67,2,"Choosing (reading a client's other contracts; we offer …"]
   ]},
   {"file":
    "video-ctv-audio.md",
@@ -1716,7 +1716,7 @@
  {"dir":"templates","files":[
   {"file":
    "budget-allocation.md",
-   "hash":"77717703c1",
+   "hash":"2578fe4c2b",
    "tags":[
    "yyyy-mm-dd","test","allocation","budget","client","role","applicable",
    "count"
@@ -1725,10 +1725,10 @@
   ]},
   {"file":
    "optimisation-plan.md",
-   "hash":"6cf7f4bf5f",
+   "hash":"90e3e2ebb7",
    "tags":[
    "dates","weekly","yyyy-mm-dd","channel","client","acted","applicable",
-   "block"
+   "line"
   ],"sections":[
    [1,1,"Optimisation plan template"]
   ]}
@@ -1766,7 +1766,7 @@
   ]},
   {"file":
    "tharwa-strategy-review.md",
-   "hash":"1565f1b854",
+   "hash":"f1d0354469",
    "tags":[
    "lead","month","qualified","client","paid","review","strategy","costs"
   ],"sections":[
@@ -1776,10 +1776,10 @@
    [29,2,"Unit economics, from the client's figures"],
    [41,2,"Three changes"],
    [59,2,"Channel roles challenged"],
-   [74,2,"Risks"],
-   [82,2,"Decision needed"],
-   [88,2,"Open items (rows added to the strategy)"],
-   [97,2,"Hand-off"]
+   [73,2,"Risks"],
+   [81,2,"Decision needed"],
+   [87,2,"Open items (rows added to the strategy)"],
+   [96,2,"Hand-off"]
   ]}
  ]}
 ]}

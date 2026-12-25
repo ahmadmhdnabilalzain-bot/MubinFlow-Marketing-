@@ -151,7 +151,6 @@ Playbooks, one per job:
 - [Market read](playbooks/market-read-traffic.md): read for rivals' size.
 - [Coaching note](playbooks/coaching-note.md): read to equip coaching.
 - [Product concept](playbooks/product-concept.md): read to test a product.
-- [Naming](playbooks/naming.md): advice only; naming is not sold.
 - [Launch](playbooks/launch-with-uncertain-date.md): read if a date is unsure.
 Frameworks, domain knowledge:
 - [Angle log](frameworks/angle-log.md): read before ideas; you keep it.
@@ -179,15 +178,12 @@ Frameworks, domain knowledge:
 - [Hiring](frameworks/recruitment-and-employer.md): read for recruitment.
 - [Placements](frameworks/placements-beyond-feeds.md): read beyond feeds.
 - [Creative tests](frameworks/creative-testing.md): read to log a test.
-- [Creators](frameworks/creator-programme.md): read to plan creators.
 - [Gulf research](frameworks/gulf-audience-research.md): read to buy it.
-- [Events](frameworks/events-and-sponsorship.md): read to judge a sponsorship.
 - [Funnel leaks](frameworks/funnel-conversion-diagnosis.md): read for leaks.
 - [B2B authority](frameworks/thought-leadership-and-partners.md): read.
 
 - [One forecast](frameworks/one-forecast-and-reserve.md): read for reserve.
 - [Emerging channels](frameworks/emerging-channels.md): read to judge them.
-- [Meeting craft](frameworks/meeting-craft.md): read before a hard room.
 - [Concepts](frameworks/concept-generation-and-validation.md): read for ideas.
 - [Offer timing](frameworks/offer-timing-and-live-pricing.md): read for offers.
 - [Named rejections](frameworks/named-rejections.md): read before shortcuts.
@@ -214,7 +210,6 @@ Examples, finished work for fixture clients:
 - [Daleel watch](examples/competitor-watch-daleel.md): a watch.
 - [Tharwa pillars](examples/pillars-tharwa-advisory.md): B2B pillars.
 - [Rimal win plan](examples/win-plan-rimal-roastery.md): how we win.
-- [Rimal creators](examples/creator-programme-rimal-roastery.md): creators.
 - [Daleel research](examples/audience-survey-daleel-home-care.md): research.
 - [Sidra Padel](examples/launch-uncertain-date-marjan-dunes.md): gated.
 - [Noor plans](examples/plan-for-a-non-marketer-noor-bakery.md): a vague client.

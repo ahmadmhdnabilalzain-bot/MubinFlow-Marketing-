@@ -77,8 +77,8 @@ Three limits to state in the report [S12170]:
 
 1. Thank every respondent within a day.
 2. Group comments by theme: speed, quality, price, communication.
-3. Tell the client what you will change and by when; report back at the
-   next QBR ([QBR](qbr.md)).
+3. Tell the client what you will change and by when; report back
+   in the next written review.
 4. Track the trend by account and across the roster
    ([health metrics](../../frameworks/account-health-metrics.md)).
 

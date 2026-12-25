@@ -57,9 +57,9 @@ Cost and risk order the routes; it never says one is lesser work.
 3. **The client's own footage, with the right to use it; no stock
    footage** (video-production `ugc-and-rights.md`), edited and
    graded.
-4. **Generation**, when none of the above can make the shot well and
-   the shot is not one of the "never" list below. A shoot is not sold:
-   use the client's own photographs and footage, or generate.
+4. **Generation**, when none of the above can make the shot well and the shot is
+   not one of the "never" list below. We sell no shoot: use the client's own
+   photographs and footage, or generate.
 
 Write the choice on the sheet: "code: <why>" or "photo with motion:
 <why>", beside media-generation's "template render: <why>". The why is

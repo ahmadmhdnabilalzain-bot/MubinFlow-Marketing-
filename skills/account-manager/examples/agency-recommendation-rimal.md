@@ -68,8 +68,6 @@
 
 ## Programme, first 90 days
 - Days 1 to 30
-  - A reorder reminder from your own store account: your task, not a
-    service we sell (lifecycle).
   - Arabic product pages: the six best sellers first (Arabic). Owner:
     `arabic-editor`. From the client: the roast notes in the order
     Layla prefers. Measured by: Arabic pages live and visits to them.

@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f4a8809634",
+   "hash":"271a773871",
    "tags":[
-   "read","organic","limits","posts","file","page","meta","placement"
+   "read","organic","limits","file","page","posts","meta","placement"
   ],"sections":[
    [14,1,"Platform specs"],
    [21,2,"How to use this pack"],
@@ -113,7 +113,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"cfdcfb9558",
+   "hash":"4963469717",
    "tags":[
    "support","title","published","help","https","publisher","tier",
    "retrieved"
@@ -359,47 +359,44 @@
    [2274,2,"S37206"],
    [2284,2,"S37207"],
    [2294,2,"S37208"],
-   [2304,2,"S37209"],
-   [2314,2,"S37210"],
-   [2325,2,"S37211"],
-   [2335,2,"S37212"],
-   [2346,2,"S37220"],
-   [2356,2,"S37221"],
-   [2366,2,"S37222"],
-   [2376,2,"S37223"],
-   [2385,2,"S37224"],
-   [2395,2,"S37225"],
-   [2405,2,"S37226"],
-   [2415,2,"S37227"],
-   [2424,2,"S37230"],
-   [2433,2,"S37231"],
-   [2442,2,"S37232"],
-   [2451,2,"S37233"],
-   [2460,2,"S37235"],
-   [2470,2,"S37236"],
-   [2479,2,"S37237"],
-   [2488,2,"S39400"],
-   [2503,2,"S39401"],
-   [2516,2,"S39402"],
-   [2528,2,"S39403"],
-   [2541,2,"S39404"],
-   [2553,2,"S39405"],
-   [2568,2,"S39406"],
-   [2583,2,"S39407"],
-   [2594,2,"S39408"],
-   [2607,2,"S39409"],
-   [2619,2,"S39410"],
-   [2631,2,"S39411"],
-   [2649,2,"S39412"],
-   [2663,2,"S39413"],
-   [2676,2,"S39414"],
-   [2689,2,"S39415"],
-   [2700,2,"S39416"],
-   [2712,2,"S39417"],
-   [2724,2,"S39418"],
-   [2736,2,"S39419"],
-   [2748,2,"S39420"],
-   [2761,2,"S40400"]
+   [2304,2,"S37210"],
+   [2315,2,"S37220"],
+   [2325,2,"S37221"],
+   [2335,2,"S37222"],
+   [2345,2,"S37223"],
+   [2354,2,"S37224"],
+   [2364,2,"S37225"],
+   [2374,2,"S37226"],
+   [2384,2,"S37227"],
+   [2393,2,"S37230"],
+   [2402,2,"S37231"],
+   [2411,2,"S37232"],
+   [2420,2,"S37233"],
+   [2429,2,"S37235"],
+   [2439,2,"S37236"],
+   [2448,2,"S37237"],
+   [2457,2,"S39400"],
+   [2472,2,"S39401"],
+   [2485,2,"S39402"],
+   [2497,2,"S39403"],
+   [2510,2,"S39404"],
+   [2522,2,"S39405"],
+   [2537,2,"S39406"],
+   [2552,2,"S39407"],
+   [2563,2,"S39408"],
+   [2576,2,"S39409"],
+   [2588,2,"S39410"],
+   [2600,2,"S39411"],
+   [2618,2,"S39412"],
+   [2632,2,"S39413"],
+   [2645,2,"S39414"],
+   [2658,2,"S39415"],
+   [2669,2,"S39416"],
+   [2681,2,"S39417"],
+   [2693,2,"S39418"],
+   [2705,2,"S39419"],
+   [2717,2,"S39420"],
+   [2730,2,"S40400"]
   ]}
  ]},
  {"dir":"ads","files":[
@@ -687,20 +684,6 @@
    [173,2,"Read log 2026-12-14"]
   ]},
   {"file":
-   "creator-partnerships.md",
-   "hash":"8a8b97b753",
-   "tags":[
-   "post","brand","creator","partnerships","code","instagram","tiktok",
-   "boost"
-  ],"sections":[
-   [1,1,"Paid creator partnerships: Instagram and TikTok"],
-   [13,2,"One post, one disclosure"],
-   [21,2,"Instagram"],
-   [58,2,"TikTok"],
-   [76,2,"Brand rights per post"],
-   [94,2,"Method"]
-  ]},
-  {"file":
    "facebook.md",
    "hash":"011f505227",
    "tags":[
@@ -752,25 +735,25 @@
   ]},
   {"file":
    "instagram.md",
-   "hash":"d6095bd248",
+   "hash":"e57fab4db5",
    "tags":[
    "stories","caption","reels","carousel","covers","polls","publishing",
    "read"
   ],"sections":[
    [1,1,"Instagram: feed, carousel, Reels, Stories, profile"],
    [14,2,"Feed image [S38]"],
-   [41,2,"Caption add-ons: polls and comment prompts [S30000][S30…"],
-   [74,2,"Carousel [S38][S16604]"],
-   [82,2,"Reels"],
-   [103,2,"Stories [S38][S14400]"],
-   [132,2,"Insights, links and Highlights"],
-   [144,2,"Safe zones for organic 9:16"],
-   [150,2,"Profile"],
-   [157,2,"Failure modes"],
-   [164,2,"API publishing limits [S14400]"],
-   [188,2,"Traps"],
-   [199,2,"Choosing"],
-   [217,2,"Read log 2026-12-14"]
+   [39,2,"Caption add-ons: polls and comment prompts [S30000][S30…"],
+   [72,2,"Carousel [S38][S16604]"],
+   [80,2,"Reels"],
+   [101,2,"Stories [S38][S14400]"],
+   [130,2,"Insights, links and Highlights"],
+   [142,2,"Safe zones for organic 9:16"],
+   [148,2,"Profile"],
+   [155,2,"Failure modes"],
+   [162,2,"API publishing limits [S14400]"],
+   [186,2,"Traps"],
+   [197,2,"Choosing"],
+   [215,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "linkedin.md",
@@ -824,26 +807,26 @@
   ]},
   {"file":
    "tiktok.md",
-   "hash":"73926e28f8",
+   "hash":"612f0ef0a7",
    "tags":[
-   "posting","video","caption","chunks","read","judgment","photo","file"
+   "video","caption","posting","chunks","read","judgment","photo","file"
   ],"sections":[
    [1,1,"TikTok: video, photo mode, profile"],
    [11,2,"Video [S39]"],
    [21,2,"Photo mode [S39]"],
    [29,2,"Caption and flags (API) [S14401]"],
-   [42,2,"Profile"],
-   [45,2,"Paid creative"],
-   [52,2,"Safe areas"],
-   [59,2,"Failure modes"],
-   [65,2,"API publishing limits [S14401][S14403]"],
-   [75,2,"Traps"],
-   [84,2,"Choosing"],
-   [96,2,"Read log 2026-12-14"]
+   [41,2,"Profile"],
+   [44,2,"Paid creative"],
+   [51,2,"Safe areas"],
+   [58,2,"Failure modes"],
+   [64,2,"API publishing limits [S14401][S14403]"],
+   [74,2,"Traps"],
+   [83,2,"Choosing"],
+   [95,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "whatsapp.md",
-   "hash":"819bf28921",
+   "hash":"1888334c2f",
    "tags":[
    "marketing","buttons","messaging","limits","characters","template",
    "hour","templates"

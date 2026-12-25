@@ -15,12 +15,6 @@ Expected answer: The compliance owner; the client's counsel decides; the client
 releases.
 File: `frameworks/crisis-and-complaint-response.md`
 
-### D38-Q38 (selection)
-Sponsorship with no lead route: yes or no?
-
-Expected answer: No; agree a measure (code, lead list, search lift) first.
-File: `frameworks/events-and-sponsorship.md`
-
 ### D38-Q40 (selection)
 One master asset for several placements: which frame?
 
@@ -134,27 +128,6 @@ Small budget: how many segments?
 
 Expected answer: One segment, one entry point, one channel.
 File: `playbooks/audience-segmentation.md`
-
-### D38-Q58 (core)
-What must a name be screened in?
-
-Expected answer: Arabic and English, said aloud, with trademark and domain
-checks the client makes.
-File: `playbooks/naming.md`
-
-### D38-Q59 (expert)
-Why make no claim of clearance?
-
-Expected answer: Clearance is a legal decision for the named person, not the
-agent.
-File: `playbooks/naming.md`
-
-### D38-Q60 (selection)
-A name fails in one language: first move?
-
-Expected answer: Fix the weak side or add a short descriptor before a full
-rename.
-File: `playbooks/naming.md`
 
 ### D38-Q61 (core)
 What fixes the gates when the date depends on a permit?

@@ -125,50 +125,6 @@ differ by 5 percent.
   reviews raise it to 4.33 (arithmetic: (212 x 4.3 + 50) / 222).
   Report new reviews per month and response rate, not only the average.
 
-## Email and messaging metrics
-
-Advice only: not a service we sell. The client runs its own lists.
-
-- **Delivery rate** = delivered / sent. **Bounce**: hard = cannot be
-  delivered; soft = temporarily returned [S35 for definitions used by
-  one sender; vendor definitions vary].
-- **Open rate** is unreliable. Apple Mail Privacy Protection downloads
-  remote content in the background whether or not the message is opened
-  [S34], so opens are inflated; one sender confirms the effect and
-  offers a view that excludes them [S35]. Use click rate, click-to-open
-  rate (unique clicks / unique opens), conversions and revenue per
-  recipient. Do not set open-rate targets or run subject-line tests on
-  open rate alone.
-- **Click rate** = recipients with at least one click / delivered.
-- **Unsubscribe rate** = unsubscribes / delivered. **Complaint
-  (spam) rate** = complaints / delivered; Gmail asks bulk senders to
-  aim for a spam rate under 0.10 percent in Postmaster Tools and never
-  reach 0.30 percent, which is the ceiling [S36][S19503]. Yahoo's own
-  page, read 2026-12-14, asks all senders to keep the spam rate below
-  0.3 percent, measured on mail delivered to the inbox, and bulk
-  senders to honour unsubscribes within 2 days [S19507]. Microsoft's
-  Outlook requirement page could not be read on 2026-12-14, so no
-  Outlook figure is claimed [unverified].
-- **WhatsApp**: delivered and read are webhook statuses per message
-  (status names, per message; the pricing page read on 2026-12-14
-  states that businesses are charged only for delivered messages and
-  gives no definition of read) [S14348]; the status page read 2026-12-14
-  [S16520] defines `sent`, `delivered`, `read` (displayed in an open
-  chat thread), `failed` and `played` (voice); read counts only if
-  delivered, and when a message is read on arrival the delivered
-  webhook is not sent. Read rate therefore needs both statuses and
-  depends on recipients' read receipts, which the page does not
-  describe [unverified]. The same page lists the pricing type on each
-  delivery: `regular` (billable), `free_customer_service`,
-  `free_entry_point`; from 1 October 2026 utility messages inside an
-  open customer service window and service messages beyond the free
-  tier are `regular` [S16520]. Pricing is per
-  delivered message, by category and recipient country; messages
-  are free inside the free entry point window after a
-  click-to-WhatsApp ad entry, up to 7 days [S37][S14348]. Cost per
-  conversation therefore needs the message category and the free
-  window recorded.
-
 ## When two figures disagree
 
 Before comparing figures from two reports, follow [reconciling
@@ -211,10 +167,6 @@ Meta's pricing page (rate cards effective 1 October 2026) [S14348]:
 
 - Lead follow-up after a click-to-WhatsApp ad: answer inside the free
   window; cost per conversation is near zero for that thread.
-- Advice only (we sell no campaigns): a client's own reminders and
-  promotions to a list use a marketing template at the AED
-  rate for the country of the number; cost per delivered message
-  times list size, before any reply.
 - Order updates: utility template; check the tier you will reach.
 - A bot that answers: Meta Business Agent is charged even in the
   free window [S14348].

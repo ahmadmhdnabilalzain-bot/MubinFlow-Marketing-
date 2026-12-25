@@ -92,11 +92,9 @@ export const VAT_KEPT = {
   'skills/ppc-specialist/frameworks/media-maths.md',
   'skills/project-manager/frameworks/budget-and-commercials.md',
   'skills/project-manager/playbooks/supplier-booking.md',
-  'skills/social-media-manager/library/j2/creator-deal-hayat-clinic.md',
   ]),
   // the agency's own tax administration: not a price or a quote
   agency: L([
-  'skills/account-manager/playbooks/pitch-support.md',
   'skills/compliance/SKILL.md',
   'skills/compliance/e-invoicing-agency-invoices.md',
   'skills/compliance/labour-and-admin-dates.md',

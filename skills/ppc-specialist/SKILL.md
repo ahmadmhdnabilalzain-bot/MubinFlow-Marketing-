@@ -147,7 +147,6 @@ Playbooks:
 - [WhatsApp, lead forms](playbooks/whatsapp-lead-forms.md): read for chat leads
 - [LinkedIn](playbooks/linkedin.md): read for B2B targeting and lead forms
 - [TikTok and Snapchat](playbooks/tiktok-snapchat.md): read to buy short video
-- [Creator, Spark](playbooks/creator-spark-partnership-ads.md): not sold
 - [Spam leads](playbooks/spam-leads-fake-forms.md): leads look fake;
 - [Flowchart](playbooks/media-flowchart.md): read to chart weeks and CPM.
 - [Tracking check](playbooks/tracking-check.md): read before every launch

@@ -19524,9 +19524,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/proposal.test.ts",
-    "skills/quality-reviewer/scripts/creator-price.test.mjs",
-    "tools/prices.test.mjs"
+    "packages/engine/tests/marketing/proposal.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

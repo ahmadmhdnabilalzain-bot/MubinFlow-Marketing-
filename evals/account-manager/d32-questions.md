@@ -11,72 +11,6 @@ Expected: No: a longer term earns no lower fee (4ch); trade scope, timing or
 
 File: library/g8/renewal.md
 
-### D32-Q2 (selection)
-Renewal: sponsor asks for 5 per cent off. Which options are offered?
-
-Expected: Reduced scope at the same rate, or timing or format changes; never a
-  lower rate.
-
-File: library/g8/g8-renewal-price-rise-tharwa.md
-
-### D32-Q3 (expert)
-Who settles a price exception, and what is the rule?
-
-Expected: The managing-director agent settles; price follows the owner's fixed
-price.
-
-File: frameworks/negotiation-scope.md
-
-### D32-Q4 (selection)
-Silent client, large unpaid sum. Who takes the case?
-
-Expected: The managing-director agent settles; the account manager keeps contact
-  warm.
-
-File: library/g8/chase-payment.md
-
-### D32-Q5 (expert)
-INV-114 is 43 days late but the client said a PO number was missing. Which step?
-
-Expected: Credit note and a new invoice with the number; not the formal letter.
-
-File: library/g8/g8-overdue-chase-rimal.md
-
-### D32-Q6 (expert)
-Recompute: 1,218 bookings on AED 70,500. Cost per booking?
-
-Expected: About AED 57.9 over the quarter; the 52 is the last month only.
-
-File: library/g8/g8-qbr-daleel.md
-
-### D32-Q7 (selection)
-QBR with five survey answers: headline the score?
-
-Expected: No; show the comments, the score moves with one answer.
-
-File: library/g8/g8-qbr-daleel.md
-
-### D32-Q8 (basic)
-What comes first in a QBR pack?
-
-Expected: The decision list.
-
-File: library/g8/qbr-template.md
-
-### D32-Q9 (selection)
-Founder in the room, son decides. Who is addressed first?
-
-Expected: The founder first, to the person who will decide after.
-
-File: library/g8/g8-meeting-basma-family-group.md
-
-### D32-Q10 (expert)
-A gift of AED 120 is offered, ceiling AED 300. Action?
-
-Expected: Accept, log date, giver, value and reason.
-
-File: library/g8/g8-meeting-basma-family-group.md
-
 ### D32-Q11 (selection)
 Client threatens to leave over a missed target. Who joins?
 
@@ -92,14 +26,6 @@ Expected: The managing-director agent approves; the client confirms what is
   theirs.
 
 File: playbooks/offboarding.md
-
-### D32-Q13 (selection)
-Client wants a discount to sign. Response?
-
-Expected: Decline in one sentence; offer fewer deliverables at the same rate or
-  a later start.
-
-File: frameworks/negotiation-scope.md
 
 ### D32-Q14 (selection)
 Contradictory feedback from two stakeholders?

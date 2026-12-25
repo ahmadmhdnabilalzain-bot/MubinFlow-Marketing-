@@ -434,3 +434,90 @@ moved to the ppc-specialist pack first.
 - `skills/graphic-designer/library/j10/stand-design.md`
 - `skills/graphic-designer/library/j10/print-and-site-to-handoff.md`
 - `skills/marketing-strategist/examples/offline-plan-daleel-home-care.md`
+
+## Deleted by the rule "advice only is not removed" (share 3)
+
+The owner: anything apart from the five services is removed totally, so a file
+kept under a label is not removed. 136 files by folder.
+
+- skills/account-manager: examples/field-work-and-reshoot-mina-grill.md,
+  examples/regulated-launch-rawda.md, examples/roster-review-basma.md,
+  frameworks/negotiation-scope.md, library/g8/chase-payment.md,
+  library/g8/g8-meeting-basma-family-group.md,
+  library/g8/g8-overdue-chase-rimal.md, library/g8/g8-qbr-daleel.md,
+  library/g8/g8-renewal-price-rise-tharwa.md,
+  library/g8/gulf-meeting-protocol.md, library/g8/negotiation-moves.md,
+  library/g8/price-rise-talk.md, library/g8/qbr-template.md, library/g8/qbr.md,
+  library/g8/remote-meetings.md, playbooks/integrated-campaign.md,
+  playbooks/partnerships-and-sponsorship.md, playbooks/pitch-support.md,
+  playbooks/present-the-plan-and-field-work.md, playbooks/roster-review.md
+- skills/business-kit: library/j3/sector-events.md, library/j3/tender-pack.md
+- skills/client-onboarding: library/l4/discovery-workshop.md,
+  library/l4/workshop-clinic-tala.md, library/l4/workshop-method.md
+- skills/community: frameworks/building-a-brand-community.md,
+  frameworks/whatsapp-economics-and-policy.md,
+  frameworks/whatsapp-message-count-design.md,
+  library/j4/community-purpose-and-models.md, library/j4/events-and-amas.md,
+  library/j4/health-metrics.md, library/j4/moderator-wellbeing.md,
+  library/j4/onboarding-path.md, library/j4/platform-choice.md,
+  library/j4/playbook-launch-an-owned-community.md,
+  library/j4/playbook-run-a-moderator-team.md, library/j4/polls-and-prompts.md,
+  library/j4/rewards-and-gamification.md, library/j4/roles-and-tiers.md,
+  library/j4/shift-handover-and-training.md, library/j4/volunteer-moderators.md,
+  library/j5/chatbot-handoff.md, library/j5/discord-setup-and-moderation.md,
+  library/j5/forums-discourse.md, library/j5/open-a-channel.md,
+  library/j5/opening-the-majlis-server.md, library/j5/slack-communities.md,
+  library/j5/telegram-groups-and-bots.md, library/j5/whatsapp-business-setup.md,
+  library/m11/choosing-channel-and-tool.md,
+  library/m11/creators-and-ambassadors-inside.md,
+  library/m11/playbook-run-a-member-content-month.md,
+  playbooks/run-an-advocate-programme.md
+- skills/compliance: electronic-marketing-choosing.md,
+  sms-sender-ids-and-opt-out.md
+- skills/costing: examples/field-work-restaurant-jewellery.md,
+  frameworks/field-work-card.md, library/g5/influencer-and-creator-fees.md,
+  library/g5/production-budget-structure.md,
+  library/g5/talent-usage-and-buyouts.md,
+  library/g5/uae-crew-and-permit-rates.md, playbooks/cost-field-work.md
+- skills/ecommerce: referral-and-affiliate.md, retention.md
+- skills/managing-director: examples/field-work-signoff-case.md,
+  examples/msa-negotiation-case.md, examples/tender-response-bahar.md,
+  frameworks/negotiation.md, frameworks/pitch-qualification.md,
+  frameworks/presenting-and-pitching.md, frameworks/pricing-under-pressure.md,
+  playbooks/rooms-and-representation.md, playbooks/tender-response.md
+- skills/marketing-analyst: frameworks/list-health-and-deliverability.md,
+  library/g7/social-influencer-lift.md
+- skills/marketing-strategist: examples/creator-programme-rimal-roastery.md,
+  frameworks/creator-programme.md, frameworks/events-and-sponsorship.md,
+  frameworks/meeting-craft.md, library/l3/abm-najd-fleet-leasing.md,
+  library/l3/abm-programme.md, library/l3/abm.md, library/l3/loyalty-design.md,
+  library/l3/loyalty-reset-hayat-bakeries.md, library/l3/pr-and-comms.md,
+  library/l3/pr-plan.md, library/l3/trade-marketing.md, playbooks/naming.md,
+  scripts/loyalty-liability.mjs, scripts/loyalty-liability.test.mjs
+- skills/operations-manager: examples/incident-wrong-post-sahaab.md,
+  examples/margin-memo-ajman.md, examples/replay-dubai-clinic.md
+- skills/platform-specs: ads/broadcast-cinema-and-anghami.md,
+  ads/microsoft-apple-ads.md, ads/noon-talabat-careem.md,
+  organic/creator-partnerships.md
+- skills/ppc-specialist: library/app-ads/apple-ads.md,
+  library/l2/microsoft-ads-import.md, playbooks/creator-spark-partnership-ads.md
+- skills/project-manager: frameworks/person-in-the-room-routes.md,
+  frameworks/run-sheet-and-venue-file.md, library/g10/event-delivery.md,
+  library/g10/g10-event-rimal.md, library/g10/production-coordination.md,
+  playbooks/creator-waves.md, playbooks/tender-costing.md
+- skills/quality-reviewer: checklists/creator-piece.md,
+  examples/wahat-cinema-review.md, playbooks/review-cinema-frames.md,
+  scripts/creator-price.mjs, scripts/creator-price.test.mjs
+- skills/social-media-manager: frameworks/creator-media-kit.md,
+  frameworks/creator-scoring.md, library/f3/facebook-groups-and-events.md,
+  library/f3/snap-lenses.md, library/f3/tiktok-shop-and-live.md,
+  library/j2/ambassador-programmes.md, library/j2/creator-contracts.md,
+  library/j2/creator-deal-hayat-clinic.md, library/j2/creator-roi.md,
+  library/j2/partnership-ads-steps.md, library/j2/rate-cards.md,
+  library/j2/run-a-creator-deal.md, library/m6/live-launch-bayt-fitness.md,
+  library/m6/live-settings-and-encoders.md, library/m6/run-a-live-event.md,
+  playbooks/brand-collaborations.md, playbooks/creator-collaboration.md,
+  playbooks/live-and-event-coverage.md, playbooks/live-selling-show.md,
+  playbooks/on-camera-direction.md, playbooks/platform-whatsapp.md,
+  playbooks/production-vendors-and-budget.md, scripts/creator-roi.mjs,
+  scripts/creator-roi.test.mjs

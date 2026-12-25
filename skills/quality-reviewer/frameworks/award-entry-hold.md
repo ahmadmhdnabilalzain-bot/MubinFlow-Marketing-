@@ -51,16 +51,12 @@ Each row: what is read, then what it is held until.
 
 ## Reading the film for the jury
 
-The jury judges the finished piece with the case it tells. For each
-category read three things beside the studied pieces
-([blind comparison](blind-comparison.md),
-[reference sets](reference-sets.md)): the idea (one sentence, with the
-weakest link), the craft at the size it is judged (cinema: frame by
-frame, [playbook](../playbooks/review-cinema-frames.md); a site: the
-field data, [after launch](field-data-after-launch.md)),
-and the case (what changed, shown in a number with a source).
-Write "at the level", "below" or "not judged" for each, never
-"would win".
+The jury judges the finished piece with the case it tells. For each category
+read three things beside the studied pieces ([blind
+comparison](blind-comparison.md), [reference sets](reference-sets.md)): the idea
+(one sentence, with the weakest link), the craft at the size it is judged, and
+the case (what changed, shown in a number with a source). Write "at the level",
+"below" or "not judged" for each, never "would win".
 
 ## Output
 

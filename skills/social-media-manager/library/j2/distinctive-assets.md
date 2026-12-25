@@ -38,8 +38,6 @@ threshold.
    colour three rivals use is a category cue, not yours.
 5. **Pair a weak asset with a strong one** (a shared colour with an owned
    shape) until it grows.
-6. **Creators carry assets.** The creator brief names two assets that must
-   appear; see [creator contracts](creator-contracts.md).
 
 ## Run here
 

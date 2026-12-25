@@ -7396,8 +7396,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 12,
-        "frameworks": 18,
-        "playbooks": 22,
+        "frameworks": 17,
+        "playbooks": 17,
         "named": {
           "count": 0,
           "files": []
@@ -7564,8 +7564,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 1,
-        "frameworks": 32,
-        "playbooks": 9,
+        "frameworks": 31,
+        "playbooks": 8,
         "named": {
           "count": 3,
           "files": [
@@ -8179,8 +8179,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 6,
-        "frameworks": 30,
-        "playbooks": 19,
+        "frameworks": 26,
+        "playbooks": 17,
         "named": {
           "count": 1,
           "files": [
@@ -8196,8 +8196,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 5,
-        "frameworks": 46,
-        "playbooks": 24,
+        "frameworks": 43,
+        "playbooks": 23,
         "named": {
           "count": 0,
           "files": []
@@ -8292,8 +8292,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 6,
-        "frameworks": 18,
-        "playbooks": 22,
+        "frameworks": 16,
+        "playbooks": 20,
         "named": {
           "count": 0,
           "files": []
@@ -8306,9 +8306,9 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 13,
+        "checklists": 12,
         "frameworks": 28,
-        "playbooks": 21,
+        "playbooks": 20,
         "named": {
           "count": 0,
           "files": []

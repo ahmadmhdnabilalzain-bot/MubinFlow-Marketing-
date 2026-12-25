@@ -169,10 +169,9 @@ the day.
 
 ## WhatsApp
 
-Advice only: we do not answer WhatsApp chats.
+We do not answer WhatsApp chats.
 
 - Reply inside 24 hours; templates outside; opt-in and opt-out. [S4][S5]
-  Cost and AI rules: [WhatsApp economics](whatsapp-economics-and-policy.md).
 - Block and report: a person blocks a contact, business or unknown number
   from the chat, with a tick to report as well. A report sends WhatsApp
   up to five last messages and call basics; the other party is not told.

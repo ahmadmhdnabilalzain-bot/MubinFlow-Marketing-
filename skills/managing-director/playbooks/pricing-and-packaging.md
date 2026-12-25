@@ -68,10 +68,8 @@ your own. Models and failure modes:
 - A discount request: no discount (4ml). Remove scope (a new sheet),
   lengthen the term only as the sheet already prices it; never a lower
   price. [judgment]
-- A brief with human-hour costs, a rival price, an exclusivity request
-  or a repricing request: [AI agency pricing](
-  ../frameworks/ai-agency-pricing.md) section 2b, then [pricing under
-  pressure](../frameworks/pricing-under-pressure.md).
+- A brief with human-hour costs or a repricing request: [AI agency
+  pricing](../frameworks/ai-agency-pricing.md) section 2b.
 - A client wants to pay by results only: see the performance rules in
   the pricing file; require a base fee from the sheet.
 - Competitor undercut: do not match; restate scope difference. Walk away

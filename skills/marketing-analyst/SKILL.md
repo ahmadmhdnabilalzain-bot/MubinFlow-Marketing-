@@ -202,7 +202,6 @@ Frameworks (domain knowledge):
 - [Personal data](frameworks/personal-data-reports.md): read for names, phones.
 - [Sizing](frameworks/opportunity-sizing.md): read to size a prize, rank.
 - [SQL](frameworks/sql-and-bigquery.md): read to write a query to run.
-- [List health](frameworks/list-health-and-deliverability.md): read for lists.
 - [Incident note](frameworks/incident-note-format.md): read in a split.
 - [Staged budget](frameworks/staged-budget-format.md): read for small tests.
 - [Challenge](frameworks/stakeholder-challenge.md): read for an unproven claim.

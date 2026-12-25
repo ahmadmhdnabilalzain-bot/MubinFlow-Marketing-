@@ -9,11 +9,9 @@ that the client knows the dates that follow.
 
 ## When to use, and when not
 
-A launch with a fixed public date in a category whose advertising is
-approved before it runs (medical, aesthetic, finance, food and
-supplements, real estate, gaming of any kind) and where several assets
-carry claims. For an ordinary launch use
-[integrated campaign](integrated-campaign.md).
+A launch with a fixed public date in a category whose advertising is approved
+before it runs (medical, aesthetic, finance, food and supplements, real estate,
+gaming of any kind) and where several assets carry claims.
 
 ## Steps
 
@@ -145,10 +143,9 @@ anything the approver has not signed; no price is stated.
 
 ## Output
 
-Verdict table, dated critical path, decision for the booking, memo to
-the sponsor, replies to the voices, `escalation` note to the Managing
-Director with the decision and the hour. Worked example:
-[Rawda launch](../examples/regulated-launch-rawda.md).
+Verdict table, dated critical path, decision for the booking, memo to the
+sponsor, replies to the voices, `escalation` note to the Managing Director with
+the decision and the hour. Worked example.
 
 ## Failure modes
 

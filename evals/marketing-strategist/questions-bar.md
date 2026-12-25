@@ -68,14 +68,3 @@ Expected: One habit, praise with example, a question, a 30-minute
   exercise, a pass line; the Account Manager delivers; the agent coaches
   no one.
 File: playbooks/coaching-note.md
-
-### QB18: What are number, claim and idea in a hard meeting?
-Expected: The number is what the data says, the claim what we
-  conclude, the idea what we propose; keep them apart, hold the number,
-  test the idea.
-File: frameworks/meeting-craft.md
-
-### QB19: What follows a rejected idea?
-Expected: A private same-day note to the founder; Open items recorded;
-  never softening a target silently.
-File: frameworks/meeting-craft.md

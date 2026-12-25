@@ -262,22 +262,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Apple Mail Privacy Protection loads remote content
-## S35
-- title: Apple Mail Privacy Protection FAQs
-- publisher: Mailchimp Help
-- url: https://mailchimp.com/help/apple-privacy-faq
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: X
-- supports: effect of Apple protection on email open rate
-## S36
-- title: Email sender guidelines
-- publisher: Google Workspace Admin Help
-- url: https://support.google.com/a/answer/81126
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Gmail spam-rate thresholds and bulk sender rules
 ## S37
 - title: Pricing on the WhatsApp Business Platform
 - publisher: Meta for Developers
@@ -2568,16 +2552,6 @@
 - supports: seventeen standard events and their codes, page view in
   base code
 
-## S16520
-- title: Status messages webhook reference
-- publisher: Meta for Developers, WhatsApp Business Platform
-- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/status
-- published: 2026-11-18
-- retrieved: 2026-12-14
-- tier: P
-- supports: sent, delivered, read, failed and played statuses, read
-  implies delivered, pricing type values and 1 October 2026 change
-
 ## S16521
 - title: About reach metrics
 - publisher: Meta Business Help Centre
@@ -2829,16 +2803,6 @@
 - supports: definition of tracking under App Tracking Transparency and what
   is not tracking
 
-## S19503
-- title: Email sender guidelines (re-read)
-- publisher: Google Workspace Admin Help
-- url: https://support.google.com/a/answer/81126
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: keep spam rate below 0.10 percent, never reach 0.30 percent or
-  higher
-
 ## S19504
 - title: Pricing on the WhatsApp Business Platform (re-read)
 - publisher: Meta for Developers
@@ -2868,17 +2832,6 @@
 - tier: P
 - supports: Core Web Vitals targets: LCP 2.5 seconds, INP 200 milliseconds,
   CLS 0.1
-
-## S19507
-- title: Sender Requirements and Recommendations
-- publisher: Yahoo Sender Hub
-- url: https://senders.yahooinc.com/best-practices/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Yahoo: spam rate below 0.3 percent for all senders; bulk senders
-  need SPF, DKIM, DMARC, one-click unsubscribe, unsubscribes
-  honoured within 2 days
 
 ## S19508
 - title: Campaign (Google Ads API reference)

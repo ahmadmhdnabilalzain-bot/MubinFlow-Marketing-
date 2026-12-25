@@ -82,11 +82,11 @@ test('each duplicated rule lives in one file', () => {
   }
 });
 
-test('the 11 platform playbooks link the Arabic register file', () => {
+test('the 10 platform playbooks link the Arabic register file', () => {
   const dir = 'skills/social-media-manager/playbooks';
   const plats = fs.readdirSync(path.join(ROOT, dir))
     .filter((f) => /^platform-.*\.md$/.test(f) && f !== 'platform-strategy.md');
-  assert.equal(plats.length, 11);
+  assert.equal(plats.length, 10);
   for (const f of plats) {
     const t = fs.readFileSync(path.join(ROOT, dir, f), 'utf8');
     assert.match(t, /frameworks\/arabic-register\.md/, f);
