@@ -119,7 +119,7 @@ export const MARKETING_SERVICES = [
       ["SEO: Ranking in Google search results."],
       ["GEO: Being named in the answers that chat", "assistants give."],
       ["AEO: Your answer shown directly when people ask", "a question."],
-      ["AIO: Pages written and laid out so Google's", "summary can use them."],
+      ["AIO: Appearing in the summary Google shows above", "its results."],
       [
         "SXO: The page people land on answers them and",
         "leads them to get in touch.",
