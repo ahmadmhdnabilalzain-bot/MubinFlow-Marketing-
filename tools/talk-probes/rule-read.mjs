@@ -1,4 +1,5 @@
 // Runs the real rule round (mendRound) for the rule-read channel.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';

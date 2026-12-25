@@ -2,6 +2,7 @@
 // The weekly voice check (free metadata reads): names any voice an order
 // holds that is gone or expires within a year.
 //   node tools/check-order-voices.mjs [jobs-root]
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';

@@ -40,13 +40,19 @@ const COMMENTS = /^\s*\/\*[\s\S]*?\*\/|(^|\s)\/\/.*$/gm;
 const STATIC = new RegExp(String.raw`^\s*(?:import|export)\s+(?!type\s)`
   + String.raw`(?:[\w*{}\s,$]+?\s+from\s+)?['"]([^'"\n]+)['"]`, 'gm');
 const CALL = /(?<![\w.$'"`/])import\(\s*['"]([^'"\n]+)['"]/g;
-/** Loaders that compile as they run: a bundler cannot take them. */
+/** Loaders that compile as they run: a bundler cannot take them. A tool
+ * that needs one loads it at its own entry, never in a shared file. */
 const LOADER = /^(tsx|jiti|ts-node|esbuild-register)(\/|$)/;
+/** The same names taken by a road a bundler cannot follow. */
+const HIDDEN = /createRequire|getBuiltinModule/;
+const NAMED = /['"`](?:tsx|jiti|ts-node|esbuild-register)(?:\/[\w/.-]*)?['"`]/;
 
 function importsOf(f) {
   const text = fs.readFileSync(f, 'utf8').replace(COMMENTS, '$1');
-  return [STATIC, CALL].flatMap((re) =>
+  const specs = [STATIC, CALL].flatMap((re) =>
     [...text.matchAll(re)].map((m) => m[1]));
+  if (HIDDEN.test(text) && NAMED.test(text)) specs.push('tsx (hidden)');
+  return specs;
 }
 
 function walkApp() {
@@ -59,7 +65,9 @@ function walkApp() {
     .map((x) => path.relative(ROOT, x));
   for (const f of todo) {
     for (const s of importsOf(f)) {
-      if (LOADER.test(s)) bad.push(`${s}: ${road(f).join(' > ')}`);
+      if (LOADER.test(s) || s === 'tsx (hidden)') {
+        bad.push(`${s}: ${road(f).join(' > ')}`);
+      }
       const to = resolve(s, f);
       if (to && CODE.test(to) && !via.has(to)) {
         via.set(to, f);

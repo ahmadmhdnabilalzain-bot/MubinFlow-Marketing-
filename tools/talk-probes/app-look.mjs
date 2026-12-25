@@ -1,5 +1,6 @@
 // Runs the real direction judging (app-look): the director faults one
 // direction, its maker makes it again, the director reads it again.
+import 'tsx';
 import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import os from 'node:os';

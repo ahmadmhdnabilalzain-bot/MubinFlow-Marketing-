@@ -26,6 +26,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // so that each picture is checked to show the business (LEDGER 4og);
 // a "no" fails.
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the cap.
+import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';

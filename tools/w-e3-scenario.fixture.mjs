@@ -5,6 +5,7 @@
 // order job and the scheduler share one record folder, as in service.
 // Nothing is sent: messages go to an outbox folder.
 //   node --import tsx tools/w-e3-scenario.mjs
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

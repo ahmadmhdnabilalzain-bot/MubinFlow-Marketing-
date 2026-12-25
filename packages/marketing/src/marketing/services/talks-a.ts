@@ -4,6 +4,9 @@
 // for each at that version, or the doubt that goes to its maker. A right
 // to read that nobody uses is no talk, and no run is made for any of it.
 import {
+  marketingHandOverHold, marketingQuestioned,
+} from "./talks-a-held";
+import {
   MarketingAgentId, type MarketingRef, type MarketingStoredDocument,
   type MarketingTask, type MarketingUsedRows,
 } from "@payroll/contract";
@@ -162,16 +165,22 @@ const sentence = (w: string) => w.trim().toLowerCase();
 
 /** The hand-over talks of the task not yet confirmed, or why one of
  * them cannot be read or still waits for its maker. */
-async function unsaid(ops: MarketingStoreOps, task: MarketingTask) {
+async function unsaid(ops: MarketingStoreOps, task: MarketingTask,
+  now: string) {
   const out: { ref: MarketingRef; t: MarketingTalk; version: number }[] = [];
   for (const { ref, doc } of await usedBy(ops, task)) {
     const id = talkId(task, ref, doc);
     const got = await ops.get(task.client, "consult", id);
     if (!got.ok) return `the hand-over of ${name(ref)} could not be read`;
     if (got.record.state === "confirmed") continue;
+    if (marketingQuestioned(got.record)) {
+      await marketingHandOverHold(ops, task.client, task.id, [id], now);
+      return `you have questioned ${name(ref)} (talk "${id}"), here or in `
+        + "another task of yours: hand in after the answer; end your run";
+    }
     if (!marketingTalkWaits(got.record).includes(task.agent)) {
-      return `${name(ref)} is questioned (talk "${id}"): hand in after `
-        + "the answer; end your run";
+      return `the hand-over of ${name(ref)} waits for its maker (talk "${
+        id}"): hand in after the answer; end your run`;
     }
     out.push({ ref, t: got.record, version: got.version });
   }
@@ -195,6 +204,17 @@ function lacking(open: { ref: MarketingRef }[],
     ? "each document in `used` takes its own sentence" : null;
 }
 
+/** Why a doubt has no talk to go up in, or null: one confirmed by
+ * another task of the agent would otherwise drop it unsaid. */
+function unheard(open: { ref: MarketingRef }[], rows: Rows) {
+  const r = rows.find((x) => x.wrong
+    && !open.some((o) => same(o.ref, x.ref)));
+  return r ? `\`used\` marks ${name(r.ref)} wrong, but its hand-over is `
+    + "not open (another task of yours may have confirmed it): put the "
+    + "matter to its maker with `consult`, then hand in without `wrong`"
+    : null;
+}
+
 /** Why the work may not be handed in yet for want of the receiver's own
  * word, or null. A row marked `wrong` goes back to the maker. */
 export async function marketingHandOverRows(ops: MarketingStore,
@@ -206,9 +226,10 @@ export async function marketingHandOverRows(ops: MarketingStore,
   if (!await marketingHandOverOpen(ops, task, now)) {
     return "the hand-over was not kept";
   }
-  const open = await unsaid(ops, task);
+  const open = await unsaid(ops, task, now);
   if (typeof open === "string") return open;
-  const bad = lacking(open, task.builtFrom, rows);
+  const bad = lacking(open, task.builtFrom, rows)
+    ?? unheard(open, rows);
   if (bad !== null) return bad;
   const doubts = open.flatMap((o) => rows.filter((r) => r.wrong
     && same(r.ref, o.ref)).map((r) => ({ ...o, words: r.words })));
@@ -218,11 +239,33 @@ export async function marketingHandOverRows(ops: MarketingStore,
     const w = await ops.transaction(task.client, async (tx) =>
       await marketingTalkFollow(tx, m.talk, d.version,
         { now, period: task.period! }) ?? marketingOk({}));
-    if (!w.ok) return w.message;
+    if (w.ok) {
+      await marketingHandOverHold(ops, task.client, task.id,
+        [d.t.id], now);
+    } else {
+      return `the hand-over of ${name(d.ref)} moved while you spoke `
+        + `(${w.message}): hand in again`;
+    }
   }
   return doubts.length === 0 ? null : `your doubt on ${doubts.map((d) =>
     name(d.ref)).join(", ")} went to the maker: hand in after the answer; `
     + "end your run";
+}
+
+/** One talk confirmed in the receiver's words; true only when it ends
+ * confirmed. */
+async function confirmOne(ops: MarketingStoreOps, task: MarketingTask,
+  id: string, words: string | undefined, now: string): Promise<boolean> {
+  const got = await ops.get(task.client, "consult", id);
+  if (!got.ok) return false;
+  if (got.record.state === "confirmed") return true;
+  if (words === undefined || marketingQuestioned(got.record)) return false;
+  const m = marketingTalkConfirm(got.record, task.agent, words, now);
+  if (!m.ok) return false;
+  const w = await ops.replace(task.client, "consult", m.talk, got.version);
+  if (w.ok) return true;
+  const at = await ops.get(task.client, "consult", id);
+  return at.ok && at.record.state === "confirmed";
 }
 
 /** The work is handed in: each row is the receiver's confirmation of
@@ -231,19 +274,10 @@ export async function marketingHandOverConfirm(ops: MarketingStoreOps,
   run: MarketingTask, rows: Rows, now: string): Promise<boolean> {
   const got = await stored(ops, run);
   if (typeof got === "string") return got === "none";
-  const open = await unsaid(ops, got.record);
-  if (typeof open === "string") return false;
-  for (const o of open) {
-    const row = rows.find((r) => same(r.ref, o.ref));
-    if (!row) return false;
-    const m = marketingTalkConfirm(o.t, got.record.agent, row.words, now);
-    if (!m.ok) return false;
-    const w = await ops.replace(run.client, "consult", m.talk, o.version);
-    if (w.ok) continue;
-    // another task of this agent shares the talk and may have confirmed
-    // it, in its own words, since it was read
-    const at = await ops.get(run.client, "consult", o.t.id);
-    if (!at.ok || at.record.state !== "confirmed") return false;
+  for (const { ref, doc } of await usedBy(ops, got.record)) {
+    const words = rows.find((r) => same(r.ref, ref))?.words;
+    if (!await confirmOne(ops, got.record,
+      talkId(got.record, ref, doc), words, now)) return false;
   }
   return true;
 }
