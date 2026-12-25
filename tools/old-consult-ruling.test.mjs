@@ -36,7 +36,9 @@ const old = (state) => ({ id: ID, client: C, asker: 'operations-manager',
 
 /** `named`: the job the asker's task names; `lost`: it has no task. */
 async function world(state, { named, lost, seat } = {}) {
-  const store = marketingMemoryStore();
+  // an empty talk is only ever played again, never written anew
+  let then = false;
+  const store = marketingMemoryStore({ replaying: () => then });
   const put = async (c, r) => {
     const w = await store.create(C, c, r);
     assert.ok(w.ok, `${c}: ${w.message}`);
@@ -44,8 +46,10 @@ async function world(state, { named, lost, seat } = {}) {
   const job = (number, n, order) => put('job', { client: C, number, n,
     kind: 'website', title: 'Site', order, openedBy: BY,
     openedAt: `2026-12-${17 + n * 4}T09:00:00.000Z` });
+  then = true;
   await put('consult', marketingUpgradeStored('consult',
     seat ? { ...old(state), asker: seat } : old(state)));
+  then = false;
   await job(J1, 1, 'o-first');
   await put('task', { id: lost ? T_ANS : T_ASK, client: C,
     agent: lost ? 'account-manager' : 'operations-manager',
