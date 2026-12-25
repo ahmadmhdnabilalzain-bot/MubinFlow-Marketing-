@@ -47,8 +47,9 @@ export async function confirmEdits(ctx, f, changes, check) {
   for (const { c, id } of rows) {
     if (!id) continue;
     await settle(talks, { id, channel: 'site-legal', opener: OPENER,
-      answerer: ANSWERER, about: `Proposed edit of the ${c.page} legal `
-        + `text. Filed: ${c.from}`, answer: c.to,
+      answerer: ANSWERER, event: 'opener',
+      about: `Proposed edit of the ${c.page} legal text. Filed: ${c.from}`,
+      answer: c.to,
       read: async () => null, save: ctx.save });
   }
   const ask = readerOf(ctx, f, { system: ASK, step: 'talk-legal-read' },

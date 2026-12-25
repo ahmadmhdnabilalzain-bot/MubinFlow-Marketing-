@@ -66,5 +66,10 @@
     "reason": "the writer's own reply; the strings are its task" },
   { "file": "tools/lib/opening-receipt.mjs",
     "line": "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
-    "reason": "the director's own reply; the strings are its task" }
+    "reason": "the director's own reply; the strings are its task" },
+ {
+  "file": "tools/lib/site-legal-talk.mjs",
+  "line": "await settle(talks, { id, channel: 'site-legal', opener: OPENER,",
+  "reason": "Opens only: with no rule or maker, settle moves no ruling."
+ }
 ]

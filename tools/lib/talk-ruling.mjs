@@ -15,6 +15,8 @@ export async function ruling(r, t, spec, at) {
   if (asked(t) >= 2) {
     throw new Error(`${stop} in two asks; the talk waits for a person`);
   }
+  // a call that only opens a talk has no one to ask
+  if (!spec.rule) return LATER;
   // one ask a move: the mark is saved before the next is bought
   const reply = await spec.rule(t);
   if (reply === LATER) return LATER;
@@ -34,6 +36,8 @@ const STOPPED = 'The ruling does not let this version stand: it is not '
  * LATER says it has not acted yet. */
 export async function carryOut(r, t, spec, at) {
   const act = spec.act === undefined ? spec.again : spec.act;
+  // no maker came with this call: the ruling waits for one that has
+  if (act === undefined) return LATER;
   const order = t.turns.findLast((x) => x.kind === 'ruling').text;
   for (let n = 0; n < 2; n += 1) {
     const said = act ? await act(order, t) : { event: STOPPED };
