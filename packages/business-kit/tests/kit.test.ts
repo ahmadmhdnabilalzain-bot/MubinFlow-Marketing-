@@ -23,15 +23,20 @@ describe("business kit", () => {
       "deck/deck-en.pptx", "deck/deck-ar.pptx",
       "letterhead/letterhead-en.docx", "print/letterhead-ar.pdf",
       "print/card-1-front-en.pdf", "print/card-1-back-ar.pdf",
-      "signature/email-signature-1.html", "vcard/1.vcf", "qr/site.svg",
+      "signature/email-signature-1.html", "qr/site.svg",
       "data-sheet.json"]) expect(paths).toContain(p);
+  });
+  it("makes no digital card: no page, tag record or contact file", () => {
+    expect(kit.files.map((f) => f.path)
+      .filter((p) => /^(card|nfc|vcard)\/|\.vcf$/.test(p)))
+      .toEqual([]);
   });
   it("passes every check, and the checks ran on every file", () => {
     expect(kit.checks.every((c) => c.ok)).toBe(true);
     const names = kit.checks.map((c) => c.name);
     for (const n of ["fonts-glyphs", "arabic-shaping", "links",
       "docx:letterhead-ar", "pptx:deck-ar",
-      "signature:sig-1", "vcard:vcard-1", "qr:site",
+      "signature:sig-1", "qr:site",
       "print:card-1-back-ar", "print:letterhead-en"]) {
       expect(names).toContain(n);
     }
@@ -69,8 +74,8 @@ describe("business kit", () => {
     const dir = mkdtempSync(join(tmpdir(), "bk-"));
     writeBusinessKit(kit, dir);
     expect(existsSync(join(dir, "manifest.json"))).toBe(true);
-    expect(readFileSync(join(dir, "vcard/1.vcf"), "utf8"))
-      .toContain("BEGIN:VCARD");
+    expect(readFileSync(join(dir, "signature/email-signature-1.html"),
+      "utf8")).toContain("<table");
   });
   it("opens the Arabic DOCX and deck right to left", () => {
     const dx = textOf(readZip(get("letterhead/letterhead-ar.docx")));

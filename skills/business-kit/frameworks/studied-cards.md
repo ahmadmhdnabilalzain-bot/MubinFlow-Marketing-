@@ -57,8 +57,8 @@ the holder discover the name with a thumb.
 person, small, on a strict grid with wide margins. For money, law,
 clinics and fine dining that restraint is the price signal. Six
 numbers, every handle and the holder's degrees is the average. If
-the client needs more, a QR to a contact page holds it
-([vCard and QR](../playbooks/make-the-vcard-and-qr.md)).
+the client needs more, a QR to the website holds it
+([QR code](../playbooks/make-the-qr-code.md)).
 
 **Is it a system?** A firm with thirty staff needs a rule that
 varies: `echo-capital.md` changes the pattern per card,

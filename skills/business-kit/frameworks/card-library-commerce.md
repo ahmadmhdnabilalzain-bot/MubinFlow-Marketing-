@@ -167,7 +167,6 @@ readable (S12).
   counter. Not a corporate stock for a cafe card.
 - A sector's licence lines: only as the client shows them.
 - A card that must be kept: one finish placed where the hand lands.
-- Near alternative: a digital card with a QR; it costs the keepsake.
 
 ## Traps
 

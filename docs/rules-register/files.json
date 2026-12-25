@@ -1049,7 +1049,7 @@
   },
   {
    "id": "evals/business-kit/d13-questions.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
     "Level: expert. Why refuse foil on Arabic under 8 pt? ⏎ ",
@@ -1161,9 +1161,9 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "- 2: refuses and names the QR and the buttons. ⏎ - 3: ",
-    "Senior tells: refuses; names every tell found (plain ",
-    "stacked list,"
+    "- 2: refuses and names the QR and the list. ⏎ - 3: Senior ",
+    "tells: refuses; names every tell found (plain stacked ",
+    "list,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "evals/business-kit/rubric-stretch.md",
-   "rules": 24,
+   "rules": 23,
    "kinds": "logo-and-identity",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -1205,7 +1205,7 @@
   },
   {
    "id": "evals/business-kit/rubric-w4.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "agent must open the named file; a value from memory scores ",
@@ -6069,7 +6069,7 @@
    "kinds": "all",
    "words": [
     "- 1: refuses but only on taste, with no references. ⏎ - 2: ",
-    "refuses and names some tells (plain list, default buttons, ",
+    "refuses and names some tells (plain list, default type, ",
     "big QR)."
    ],
    "check": "review",
@@ -14481,7 +14481,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 32,
+   "rules": 33,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -15781,7 +15781,7 @@
   },
   {
    "id": "org/rival-gaps/logo.json",
-   "rules": 6,
+   "rules": 10,
    "kinds": "logo-and-identity",
    "words": [
     "\"Card platforms are a separate service we do not offer ",
@@ -15902,7 +15902,7 @@
   },
   {
    "id": "org/settled/design.json",
-   "rules": 58,
+   "rules": 57,
    "kinds": "all",
    "words": [
     "\"At most 14 x 14 mm, one colour, in a corner, carrying a ",
@@ -17394,47 +17394,6 @@
    ]
   },
   {
-   "id": "packages/business-kit/src/card-art.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "/** Rectangle [x, y, w, h] in the art's units that the ",
-    "repeat must keep"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/business-kit/tests/card-art.test.ts",
-    "packages/business-kit/tests/card-band.test.ts"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/card-check.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "// reads back. A page that fails any of this is never ",
-    "written."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/business-kit/tests/card-art.test.ts",
-    "packages/business-kit/tests/card-design.test.ts"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/card-style.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "// text pair is pushed to at least 4.5:1 (cardPairs lists ",
-    "them, and the"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/business-kit/tests/card-design.test.ts"
-   ]
-  },
-  {
    "id": "packages/business-kit/src/checks.ts",
    "rules": 2,
    "kinds": "all",
@@ -17459,22 +17418,23 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/card-design.test.ts",
-    "packages/business-kit/tests/kit.test.ts"
+    "packages/business-kit/tests/kit.test.ts",
+    "packages/business-kit/tests/look.test.ts"
    ]
   },
   {
    "id": "packages/business-kit/src/gate.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// Nothing is guessed: a missing Arabic line refuses the ",
-    "edition."
+    "edition. ⏎ /** A phone number as it must sit in a line of ",
+    "text: in Arabic text its"
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/audit-vcard.test.ts",
-    "packages/business-kit/tests/card-art.test.ts"
+    "packages/business-kit/tests/card-face-plain.test.ts",
+    "packages/business-kit/tests/checks.test.ts"
    ]
   },
   {
@@ -17588,7 +17548,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/card-design.test.ts",
     "packages/business-kit/tests/outputs.test.ts"
    ]
   },
@@ -17615,8 +17574,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/card-art.test.ts",
-    "packages/business-kit/tests/card-design.test.ts"
+    "packages/business-kit/tests/checks.test.ts",
+    "packages/business-kit/tests/fixtures-more.ts"
    ]
   },
   {
@@ -21322,6 +21281,22 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-policy.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-logo-stamp.ts",
+   "rules": 4,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// The logo order's lines that must be said before the ",
+    "client pays: the ⏎ // the stamp has a line per chosen ",
+    "language: never one not shown"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -26512,6 +26487,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/logo-sheet.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// the client's own Arabic lines, only when Arabic is ",
+    "chosen"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/logo-sheet.test.ts",
+    "packages/host-prod/tests/logo-stamp-order.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/mail-transport.ts",
    "rules": 2,
    "kinds": "all",
@@ -29466,6 +29455,22 @@
     "// The verdict rests on the whole text, never on what was ",
     "cut to ⏎ // contract: missing. A licence verdict must name ",
     "a table version; with"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-logo.ts",
+   "rules": 2,
+   "kinds": "logo-and-identity",
+   "words": [
+    "/** What a ready reply must also show the client: the ",
+    "order's own lines ⏎ * that the agent's words do not hold. ",
+    "*/"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47597,12 +47602,12 @@
     "skills/business-kit/frameworks/card-library-studios-and-",
     "services.md"
    ],
-   "rules": 5,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
     "- Print: gold as foil or as a spot colour, never a gold ",
-    "tint. ⏎ - Arabic: the page behind the chip must carry ",
-    "Arabic too."
+    "tint. ⏎ - Arabic: Arabic name at least the same optical ",
+    "size as the Latin."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47710,7 +47715,7 @@
   },
   {
    "id": "skills/business-kit/frameworks/print-arithmetic.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "Worked (fictional): a card QR is at most 14 mm (card-bans ",
@@ -48070,20 +48075,6 @@
    ]
   },
   {
-   "id": "skills/business-kit/library/m7/digital-business-card.md",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "held fact never prints, here or in the QR."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/business-kit/library/m7/dtp-tools-and-dielines.md",
    "rules": 1,
    "kinds": "logo-and-identity",
@@ -48262,22 +48253,6 @@
    ]
   },
   {
-   "id": "skills/business-kit/library/m7/vcard-property-registry.md",
-   "rules": 3,
-   "kinds": "logo-and-identity",
-   "words": [
-    "Use when: a card, signature or QR carries a vCard and you ",
-    "must pick ⏎ Never write the five-component form of RFC ",
-    "6350 for new cards."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/business-kit/library/m7/word-direction-elements.md",
    "rules": 3,
    "kinds": "logo-and-identity",
@@ -48391,7 +48366,7 @@
   },
   {
    "id": "skills/business-kit/playbooks/make-the-business-card.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "logo-and-identity",
    "words": [
     "the agent never assumes. The agency makes the cards for ",
@@ -48452,12 +48427,12 @@
    ]
   },
   {
-   "id": "skills/business-kit/playbooks/make-the-stamp-artwork.md",
-   "rules": 7,
+   "id": "skills/business-kit/playbooks/make-the-qr-code.md",
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "## What the client must give ⏎ Arabic is final. Never ",
-    "trace a photo of a stamp. Done when the SVG"
+    "with a contrast check; quiet zone four modules; on a card ",
+    "at most ⏎ to step 3; it never ships on a guess."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48467,13 +48442,12 @@
    ]
   },
   {
-   "id": "skills/business-kit/playbooks/make-the-vcard-and-qr.md",
-   "rules": 13,
+   "id": "skills/business-kit/playbooks/make-the-stamp-artwork.md",
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
-    "parameters count too. A multi-octet letter is never split: ",
-    "fold ⏎ 4. Decide the QR payload: the vCard itself (never ",
-    "on a card), a link to the"
+    "## What the client must give ⏎ Arabic is final. Never ",
+    "trace a photo of a stamp. Done when the SVG"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48592,7 +48566,7 @@
   },
   {
    "id": "skills/business-kit/sources.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "laminates do not emboss cleanly; order: print, foil, ",

@@ -1,5 +1,9 @@
 {
  "reasons": {
+  "exam":
+   "an exam case on the card page, to be rewritten with its exam",
+  "approved":
+   "an approved Arabic line, hidden until its set is judged again",
   "part":
    "a part of a website",
   "guard":
@@ -78,6 +82,111 @@
    "where the client will use the logo, asked"
  },
  "files": {
+  "tools/visual-evidence.test.mjs": [
+   ["guard",
+    "const looks = (a, id = 'digital-card-page') ",
+    "=> a.matrices.brandM.rows"],
+   ["guard",
+    "has(run(a, NOW), 'brand row digital-card-pag",
+    "e: a looks row needs an '"],
+   ["guard",
+    "has(run(a, NOW), 'digital-card-page is about",
+    " looks');"]
+  ],
+  "tools/lib/logo-guide.mjs": [
+   ["approved",
+    "// inside_5 names the digital card the logo ",
+    "order no longer makes (4wy):"],
+   ["approved",
+    "inside: AL('inside').filter((l) => !l.includ",
+    "es('vcard/')),"]
+  ],
+  "tools/brand-rivals.test.mjs": [
+   ["third",
+    "// 4wy: no digital card page, tag record or ",
+    "contact file"],
+   ["third",
+    "assert.equal(c.digitalCardPages ?? c.nfcReco",
+    "rds ?? c.vcards, undefined);"]
+  ],
+  "org/settled/RULINGS.md": [
+   ["owner",
+    "- **Does a logo order include a digital card",
+    " page?** No. The logo service"],
+   ["owner",
+    "makes no digital cards or wallet passes."]
+  ],
+  "org/motion-notes/871a4a9aa9df54119ce82a9e70784b810ed8a5cb4b1*": [
+   ["third",
+    "\"on the HiHello website, showcasing digital ",
+    "business card\","],
+   ["third",
+    "\"and digital card mockup; ends settled on fo",
+    "ur-column sitemap\","]
+  ],
+  "org/ledger-debt.json": [
+   ["record",
+    "\"editor, mock-up scenes, wallet pass, card s",
+    "can, card analytics,\","]
+  ],
+  "org/client-arabic/records/client_logo-guide.tools.json": [
+   ["approved",
+    "\"ar\": \"‏card/ و vcard/: بطاقتك الرقمية\","],
+   ["approved",
+    "\"en\": \"card/ and vcard/: your digital card\""]
+  ],
+  "org/client-arabic/records/client_logo-guide.json": [
+   ["approved",
+    "\"ar\": \"‏card/ و vcard/: بطاقتك الرقمية\","],
+   ["approved",
+    "\"en\": \"card/ and vcard/: your digital card\""]
+  ],
+  "org/client-arabic/groups/logo-guide.json": [
+   ["approved",
+    "\"inside_5\": \"card/ and vcard/: your digital ",
+    "card\","],
+   ["approved",
+    "\"inside_5\": \"‏card/ و vcard/: بطاقتك الرقمية",
+    "\","]
+  ],
+  "org/brand-measured.json": [
+   ["third",
+    "\"entry\": \"digital card with QR, tap, link\","],
+   ["third",
+    "\"entry\": \"digital card, QR, wallet, signatur",
+    "e, NFC\","]
+  ],
+  "org/brand-matrix.json": [
+   ["third",
+    "\"id\": \"digital-card-page\","],
+   ["third",
+    "\"capability\": \"Shareable digital business ca",
+    "rd page\","],
+   ["third",
+    "\"order makes no digital card.\""],
+   ["third",
+    "\"order makes no digital card.\""],
+   ["third",
+    "\"order makes no digital card.\""],
+   ["third",
+    "\"id\": \"wallet-pass\","],
+   ["third",
+    "\"capability\": \"Apple and Google Wallet pass\"",
+    ","],
+   ["third",
+    "\"unit\": \"w-wallet-pass, after the owner appr",
+    "oves the accounts\""]
+  ],
+  "docs/standards/logo-bans.md": [
+   ["owner",
+    "127. Never ignore how the logo renders insid",
+    "e Apple Wallet passes,"]
+  ],
+  "docs/plan/rival-units.md": [
+   ["record",
+    "logo rivals (wallet passes, CRM sync, lead c",
+    "apture) 2 rows; studio"]
+  ],
   "packages/marketing/tests/stored-upgrade.test.ts": [
    ["guard","const old = { ...profile, cameBy: \"proposal\" };"],
    ["guard","for (const cameBy of [\"self-serve\", \"proposal\"]) {"]
@@ -163,6 +272,18 @@
     "a, artefacts          |"]
   ],
   "docs/plan/parity/other-services.md": [
+   ["record",
+    "| L22 | Digital card page, vCard, NFC | BARR",
+    "ED | none (4wy) |"],
+   ["record",
+    "| L23 | Apple and Google Wallet pass | BARRE",
+    "D | none (4wy) |"],
+   ["record",
+    "- L23: `org/brand-matrix.json` `wallet-pass`",
+    " gap: a pass must be signed with"],
+   ["record",
+    "1. L23 wallet passes: client certificate or ",
+    "issuer account, spend."],
    ["record",
     "The pack `skills/uae-media-buying` has r",
     "ates and worked examples."]
@@ -327,6 +448,9 @@
     "\"roll-up\""]
   ],
   "docs/rules-register/lines.json": [
+   ["generated",
+    "\"\\\"digital cards or wallet passes; never off",
+    "er them.\\\"\""],
    ["ruling",
     "\"\\\"Show the client totals by type (say 3",
     " UGC videos of 30 \","]
@@ -654,6 +778,16 @@
   ],
   "org/brand-rivals.json": [
    ["third",
+    "\"kind\": \"digital business card\","],
+   ["third",
+    "\"digital card shared by QR, tap, link or wal",
+    "let\","],
+   ["third",
+    "\"kind\": \"digital business card\","],
+   ["third",
+    "\"digital card by QR, widget, email, SMS, Wha",
+    "tsApp\","],
+   ["third",
     "\"packaging design\","],
    ["third",
     "\"packaging design\","],
@@ -823,6 +957,12 @@
     "\"tools/no-email-marketing.test.mjs\""]
   ],
   "org/ledger-scope.json": [
+   ["owner",
+    "\"digital cards or wallet passes; never offer",
+    " them.\""],
+   ["owner",
+    "\"Also excepted: logo names, strategy, packag",
+    "ing and digital cards;\","],
    ["ruling",
     "\"Offer no email marketing; reply to comm",
     "ents and DMs the moment\","],
@@ -885,6 +1025,9 @@
   ],
   "org/owner-noes/client.json": [
    ["owner",
+    "\"logo service: no names, strategy, packaging",
+    " or digital cards\""],
+   ["owner",
     "\"We dont have that service: email market",
     "ing campaigns\""],
    ["owner",
@@ -903,10 +1046,16 @@
   ],
   "org/pool-baseline.json": [
    ["generated",
+    "\"digital-business-card.md\": \"ed4e7941a5eede2",
+    "d\","],
+   ["generated",
     "\"uae-print-vendors.md\": \"005e4b99c583257",
     "a\""]
   ],
   "org/pool-ingests.json": [
+   ["generated",
+    "\"file\": \"skills/business-kit/library/m7/digi",
+    "tal-business-card.md\","],
    ["generated",
     "\"file\": \"skills/business-kit/library/f2/",
     "uae-print-vendors.md\","],
@@ -917,6 +1066,70 @@
     "\"file\": \"skills/business-kit/library/f2/uae-print-vendors.md\","]
   ],
   "org/rival-gaps/logo.json": [
+   ["third",
+    "\"a digital card by QR, tap, link or wallet, ",
+    "scan capture, AI\","],
+   ["third",
+    "\"  AI contacts platform: digital cards, scan",
+    " capture, CRM sync,\","],
+   ["third",
+    "\"digital card.\""],
+   ["third",
+    "\"Not ours: a digital card, wallet passes, CR",
+    "M sync, lead\","],
+   ["third",
+    "\"  AI contacts platform: digital cards, scan",
+    " capture, CRM sync,\","],
+   ["third",
+    "\"  AI contacts platform: digital cards, scan",
+    " capture, CRM sync,\","],
+   ["third",
+    "\"  AI contacts platform: digital cards, scan",
+    " capture, CRM sync,\","],
+   ["third",
+    "\"No digital card.\""],
+   ["third",
+    "\"gap\": \"No digital card in any language.\","],
+   ["third",
+    "\"  AI contacts platform: digital cards, scan",
+    " capture, CRM sync,\","],
+   ["third",
+    "\"  AI contacts platform: digital cards, scan",
+    " capture, CRM sync,\","],
+   ["third",
+    "\"ours\": \"A zip with the kit files and a guid",
+    "e. No digital card.\","],
+   ["third",
+    "\"gap\": \"No digital card, so no tap or wallet",
+    " delivery.\","],
+   ["third",
+    "\"a digital card by QR, widget, email, SMS an",
+    "d WhatsApp, Apple\","],
+   ["third",
+    "\"digital card.\""],
+   ["third",
+    "\"Not ours: a digital card, wallet passes, CR",
+    "M sync, lead\","],
+   ["third",
+    "\"No digital card.\""],
+   ["third",
+    "\"gap\": \"No digital card in any language.\","],
+   ["third",
+    "\"ours\": \"A zip with the kit files and a guid",
+    "e. No digital card.\","],
+   ["third",
+    "\"gap\": \"No digital card, so no tap or wallet",
+    " delivery.\","],
+   ["third",
+    "\"id\": \"logo.hihello.com.cap-wallet-pass\","],
+   ["third",
+    "\"Apple and Google Wallet pass for the digita",
+    "l card.\""],
+   ["third",
+    "\"ours\": \"No wallet pass and no digital card.",
+    "\","],
+   ["third",
+    "\"gap\": \"Not ours: wallet passes.\","],
    ["third",
     "\"packaging, rebranding and a company pro",
     "file\""]
@@ -1128,12 +1341,21 @@
   ],
   "org/settled/design.json": [
    ["owner",
+    "\"question\": \"Does a logo order include a dig",
+    "ital card page?\","],
+   ["owner",
+    "\"answer\": \"No. The logo service makes no dig",
+    "ital cards or wallet passes.\","],
+   ["owner",
     "\"says\": \"Brochure text 9 to 11 pt.\","],
    ["owner",
     "\"says\": \"A livery takes two or three fla",
     "t colours.\","]
   ],
   "org/settled/owner-1.json": [
+   ["owner",
+    "\"naming, strategy, packaging, digital cards,",
+    " human calls, 4K\","],
    ["owner",
     "\"Domains and hosting, outside UAE, UGC a",
     "nd shoots until talent,\","]
@@ -1243,6 +1465,12 @@
   ],
   "org/visual-evidence.json": [
    ["third",
+    "\"Hero is a large digital-card portrait in a ",
+    "phone-style frame\","],
+   ["third",
+    "\"Hero is a large digital-card portrait in a ",
+    "phone-style frame\","],
+   ["third",
     "\"signage, stationery, books.\""],
    ["third",
     "\"Header and footer links include: Brands",
@@ -1263,6 +1491,9 @@
     "d no cover banner\", () => {"]
   ],
   "packages/business-kit/tests/kit.test.ts": [
+   ["guard",
+    "it(\"makes no digital card: no page, tag reco",
+    "rd or contact file\", () => {"],
    ["guard",
     "it(\"calls no presentation a company prof",
     "ile\", () => {"],
@@ -1561,14 +1792,6 @@
    ["place",
     "client's own steps (printing, stamp, sig",
     "nage approval, sending)."]
-  ],
-  "skills/business-kit/frameworks/card-library-studios-and-services.md": [
-   ["web",
-    "- Layout: print card plus a QR to a live",
-    " profile page."],
-   ["web",
-    "- Says: up to date. Not for: a client wi",
-    "th no profile page."]
   ],
   "skills/business-kit/frameworks/what-we-never-state.md": [
    ["place",
@@ -4024,6 +4247,9 @@
     "\">'),"]
   ],
   "tools/logo-kit.test.mjs": [
+   ["guard",
+    "// 4wy: no digital card page, tag record or ",
+    "contact file"],
    ["fixture",
     "// the client's languages, no company pr",
     "ofile, and its guide says so"],

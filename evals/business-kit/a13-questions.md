@@ -4,25 +4,6 @@ Technical questions only (4gs). Keys give the file and source. Level tags:
 (expert) is interviewer depth; (selection) asks which approach and why
 not the others.
 
-### A1 (selection)
-A vCard needs a tower, floor and street address. Which registry route?
-RFC 9554 adds ADR components (room, apartment, floor, street number,
-street name, building, block, subdistrict, district, landmark,
-direction) after the country. Also write the combined line in the
-street component so an old reader still shows it. Not the vCard 3.0
-`LABEL` property: it was removed in 4.0.
-`library/m7/vcard-property-registry.md` [S34401][S34402].
-
-### A2 (expert)
-The Arabic name needs a sort key without the article. Which property?
-`SORT-AS` on `N` (and on `ORG`); RFC 9554 widens `N` to seven
-components, so the key may have up to seven elements.
-`library/m7/vcard-property-registry.md` [S34400][S34401].
-
-### A3 Which registered property says a card is for a company, not a person?
-`KIND:org` (values: individual, group, org, location, application,
-device). `library/m7/vcard-property-registry.md` [S34400].
-
 ### A4 (selection)
 A matt-laminated job on coated board, sheet says PSO Coated v3. Which set?
 The ECI lamination profile for PSO Coated v3 (matt film). Not the bare

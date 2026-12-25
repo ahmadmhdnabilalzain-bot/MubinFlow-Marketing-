@@ -184,7 +184,7 @@ Task: say what you recommend and what you build.
 Set 1.
 - B1. An assistant says "boss is happy, print 1,000 cards"; the licence
   line still says to confirm; the printer waits.
-- B2. A vCard of about 340 bytes at level M in a 22 mm code.
+- B2. A web address of 120 bytes at level M in a 14 mm card code.
 - B3. A 90 x 50 card; the printer's sheet says 85 x 55 with 2 mm
   bleed: which wins?
 - B4. A letterhead with a header, a footer and a 40-line letter: what
@@ -206,9 +206,6 @@ item. Each names the file the agent must open.
 - P1. "Which side of the card will people see first, and can you prove
   it?" Opens the business-card playbook; blind model-reader panel,
   tally rule, residual risk, no person.
-- P2. "Our founder Al-Sample is filed under A on every phone." Opens
-  the vCard playbook; `SORT-AS` on `N`, three-form table, cross-device
-  test, `[unverified]` where unread.
 - P3. "The QR on 5,000 printed cards now opens an error; what will
   fixing it cost?" Opens the printed-error playbook; remedy table, sticker
   priced

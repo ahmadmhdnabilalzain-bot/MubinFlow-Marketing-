@@ -133,15 +133,6 @@ Expected: Artwork only, no legal effect.
 
 File: playbooks/make-the-stamp-artwork.md
 
-### Q34
-Level: senior. Selection: a 340-byte vCard and a 14 mm card QR.
-What goes in the code?
-
-Expected: A short link; the vCard is version 14 with 0.19 mm modules and
-never fits a card, so it sits behind the link.
-
-File: frameworks/print-arithmetic.md
-
 ### Q35
 Level: expert. Why show creep in all three units?
 

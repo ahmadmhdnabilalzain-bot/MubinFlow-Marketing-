@@ -50,7 +50,7 @@ a person checked anything.
   finish and print lines, read after the direction (K03, K14).
 - Arabic set as Arabic and justified by kashida:
   `frameworks/arabic-setting-and-kashida.md` (K04, K18).
-- Everything else (sheet, gate, vCard and QR, stationery, deck,
+- Everything else (sheet, gate, QR, stationery, deck,
   signature, stamp, sources, hand-off, changes) is as
   version 1; the rows below keep it.
 
@@ -190,22 +190,20 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   PowerPoint or Slides (no such app on the host) and design is not scored.
   Size M.
 
-### K07. vCard and QR that scan
+### K07. QR that scans, and a vCard inside it
 
 - Mastery: a contact code that reads back to the exact payload, large
   enough, dark on light, with a quiet zone.
-- Proof task: write the vCard and the card QR; decode the SVG and
-  compare the payload; damage the code and see it fail.
-- Measured by: business-kit qr and vcard tests (scan-back decode).
+- Proof task: write the card QR; decode the SVG and compare the
+  payload; damage the code and see it fail.
+- Measured by: business-kit qr tests (scan-back decode).
 - Pass line: the decode equals the payload on the intact code; the
   damaged code and the changed payload both fail; no level L passes.
 - State: built
 - Backed by: packages/business-kit/src/qr.ts,
-  packages/business-kit/src/vcard.ts,
   packages/business-kit/tests/qr.test.ts,
-  packages/business-kit/tests/vcard.test.ts,
   skills/business-kit/playbooks/make-the-vcard-and-qr.md
-- Gap: None for the code (qr and vcard tests pass, decode equals payload). A
+- Gap: None for the code (qr tests pass, decode equals payload). A
   phone camera read is not part of the test.
 
 ### K08. Email signature

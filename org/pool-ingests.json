@@ -319435,6 +319435,691 @@
     "12": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "docs/standards/card-bans.md",
+   "sha": "249727a8ea0d2497",
+   "service": "logo-and-identity",
+   "segment": "rules",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "docs/standards/skill-matrix-business-kit.md",
+   "sha": "93b73af93834f166",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/SKILL.md",
+   "sha": "434694dcabc7acf8",
+   "service": "logo-and-identity",
+   "segment": "order-steps",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/checklists/pre-handoff.md",
+   "sha": "c97687f8ce494f37",
+   "service": "logo-and-identity",
+   "segment": "review-bar",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/examples/tharwa-card-and-letterhead.md",
+   "sha": "742a46882e262847",
+   "service": "logo-and-identity",
+   "segment": "studies",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/examples/warda-small-budget-triage.md",
+   "sha": "65c774956ab1d63f",
+   "service": "logo-and-identity",
+   "segment": "studies",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/frameworks/card-library-commerce.md",
+   "sha": "fda44bb5bf2c4f91",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file":
+    "skills/business-kit/frameworks/card-library-studios-and-services.md",
+   "sha": "1ebfacb61a42d6eb",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/frameworks/card-library-uae-sectors.md",
+   "sha": "839272f5c6e64973",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/frameworks/print-arithmetic.md",
+   "sha": "08a43d0ff6a7b458",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/frameworks/studied-cards.md",
+   "sha": "e63fb6122c9495bc",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/library/m7/index.md",
+   "sha": "b3b8f8631d7a6006",
+   "service": "logo-and-identity",
+   "segment": "studies",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/playbooks/make-the-business-card.md",
+   "sha": "363ea946cf32ff6e",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/playbooks/make-the-qr-code.md",
+   "sha": "6d73e33686ec336a",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/playbooks/triage-a-small-budget.md",
+   "sha": "bd145aa29b35bd9a",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/sources.md",
+   "sha": "367dd844ab4dd0fe",
+   "service": "logo-and-identity",
+   "segment": "studies",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/templates/review-kit-item-proof.md",
+   "sha": "277ac851117c8120",
+   "service": "logo-and-identity",
+   "segment": "studies",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
+  },
+  {
+   "file": "skills/business-kit/tools.md",
+   "sha": "06d55555c4676d61",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity"
+   ]
   }
  ]
 }

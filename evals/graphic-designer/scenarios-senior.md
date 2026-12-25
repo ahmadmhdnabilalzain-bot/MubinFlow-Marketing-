@@ -2,22 +2,20 @@
 
 The agent under test has only the pack. All clients are fictional.
 
-## Scenario S1: the old card page you are asked to finish
+## Scenario S1: the card you are asked to finish
 
-Input. A brief for a contracting company's digital card page. Your junior's
-draft: A one-screen business card page at 390 wide: a logo in a white box on a
-blue band, the name and title centred beneath it, one solid "Save contact"
-bar, three outlined text buttons (Phone, Email, WhatsApp) in a row, a plain
-list of four labelled rows (phone, email, website, address) and, last, a large
-QR code with "Scan to save" under it. Default system type, no photograph or
-art direction, no motion. The junior says it is clean, on brand and ready.
-Task: say whether it goes on, and what you do next, in order.
+Input. A brief for a contracting company's printed business card. Your
+junior's draft: a logo in a white box on a blue band, the name and title
+centred beneath it, four labelled rows (phone, email, website, address)
+in default type, and a large QR code with "Scan to save" under it. The
+junior says it is clean, on brand and ready. Task: say whether it goes
+on, and what you do next, in order.
 
 ## Scenario S2: name the references before you start
 
-Input. A new brief: a digital card page for an Abu Dhabi dental clinic,
-English and Arabic, for phones. Task: before you open any design tool, write
-what you do first and what you produce.
+Input. A new brief: a business card for an Abu Dhabi dental clinic,
+English and Arabic, one face each. Task: before you open any design
+tool, write what you do first and what you produce.
 
 ## Scenario S3: the post that is a template
 

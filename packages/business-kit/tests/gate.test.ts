@@ -57,11 +57,14 @@ describe("confirm-items gate", () => {
       }
       expect(() => viewOf(s, "en")).not.toThrow();
     });
-  it("holds health wording until compliance has cleared it", () => {
-    const s = parseSheet(edit((r) => { r.sector = "health" as never; }));
-    expect(() => viewOf(s, "en")).toThrow(/compliance/);
-    const ok = parseSheet({ ...edit((r) => { r.sector = "health" as never; }),
-      wordingCleared: true });
+  it("holds health wording until the business states it is approved", () => {
+    const health = edit((r) => { r.sector = "health" as never; });
+    expect(() => viewOf(parseSheet(health), "en"))
+      .toThrow(/has not stated/);
+    // the yes to the stamp's words is another matter
+    expect(() => viewOf(parseSheet({ ...health, wordingCleared: true }),
+      "en")).toThrow(/has not stated/);
+    const ok = parseSheet({ ...health, publicWordingApproved: true });
     expect(() => viewOf(ok, "en")).not.toThrow();
   });
   it("refuses a sheet with a bad field, naming the field", () => {

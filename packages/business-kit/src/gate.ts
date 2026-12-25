@@ -14,12 +14,10 @@ export type View = {
   social: { network: string; handle: string }[];
   hours?: string; store?: true; about: string; services: string[];
   people: { name: string; title: string; phone?: string;
-    email?: string; photo?: string; photoLarge?: string;
-    photoFace?: { x: number; y: number; w: number; h: number } }[];
+    email?: string }[];
   credentials: { kind: string; name: string; body: string;
     number?: string }[];
   held: string[]; sector: DataSheet["sector"];
-  cover?: string; work?: string[];
 };
 
 type Both = { en?: string | undefined; ar?: string | undefined };
@@ -32,12 +30,18 @@ function pick(b: Both, lang: Lang, what: string,
   return b.en ?? b.ar ?? "";
 }
 
+/** A phone number as it must sit in a line of text: in Arabic text its
+ * groups would print in reverse order without the two marks. */
+export const phoneRun = (v: Pick<View, "dir">, phone: string): string =>
+  v.dir === "rtl" ? `\u200E${phone}\u200E` : phone;
+
 /** The refusals that need no language: signature, wording, contact. */
 export function sheetGaps(s: DataSheet): string[] {
   const out: string[] = [];
   if (!s.signed) out.push("the client has not signed the data sheet");
-  if (s.sector === "health" && !s.wordingCleared) {
-    out.push("health wording has not been through compliance");
+  if (s.sector === "health" && !s.publicWordingApproved) {
+    out.push("the business has not stated that its public wording is "
+      + "approved for use");
   }
   return out;
 }
@@ -50,9 +54,6 @@ function who(p: Person, lang: Lang, miss: string[]) {
     title: pick(p.title, lang, `title of ${called(p.name)}`, miss) };
   if (p.phone) o.phone = p.phone;
   if (p.email) o.email = p.email;
-  if (p.photo) o.photo = p.photo;
-  if (p.photoLarge) o.photoLarge = p.photoLarge;
-  if (p.photoFace) o.photoFace = p.photoFace;
   return o;
 }
 
@@ -104,8 +105,6 @@ export function viewOf(s: DataSheet, lang: Lang): View {
       .map((x) => who(x, lang, miss)),
     credentials: creds(s.credentials, lang, miss),
     held: heldList(s) };
-  if (s.cover) v.cover = s.cover;
-  if (s.work.length) v.work = s.work;
   if (s.tradeName) v.tradeName = p(s.tradeName, "trade name");
   if (live(s.address.status)) v.address = p(s.address, "address");
   const lic = licenceLine(s, lang, miss);
