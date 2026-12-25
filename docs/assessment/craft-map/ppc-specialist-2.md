@@ -79,6 +79,8 @@ Continues ppc-specialist.md.
   `ppc-specialist/frameworks/make-goods.md`
 - Rep meetings and media negotiation: **held**.
   `ppc-specialist/checklists/rep-meeting-brief.md`
+- Agency scorecards and benchmarks: **held**.
+  `ppc-specialist/library/m17/media-runner-scorecard.md`
 - WhatsApp message costs: **held**.
   `ppc-specialist/frameworks/whatsapp-message-costs.md`
 - API automation and bulk edits: **held**.

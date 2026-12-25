@@ -43,8 +43,13 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
 
 **Hearing**
 
+- T01 Psychoacoustics, masking, equal loudness: HELD.
+  sound-design/library/sound-craft/hearing-masking-and-phase.md.
 - T02 Frequency bands and what each carries: HELD.
   sound-design/frameworks/levels-ducking-and-bands.md.
+- T03 Phase, polarity and mono compatibility: HELD.
+  sound-design/library/sound-craft/hearing-masking-and-phase.md (alignment
+  run).
 - T04 Listening environments: phone, earbud, car, TV, cinema: HELD.
   sound-design/frameworks/phone-playback.md.
 - T05 Hearing accessibility and audio description: HELD.
@@ -84,12 +89,22 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
 - T16 Dubbing and lip-sync to picture: HELD. playbooks/dub-an-arabic-film.md,
   elevenlabs/dubbing.md.
 - T17 Native-listener test of Arabic: HELD. playbooks/native-listener-test.md.
+- T18 Speech alignment and forced timing: HELD.
+  sound-design/library/sound-craft/stem-separation-and-alignment.md.
+- T19 Singing, chant and nasheed voice: HELD.
+  sound-design/library/sound-craft/chant-and-singing.md.
 ### Dialogue
 
 **Edit**
 
 - T20 Dialogue cleaning: noise, hum, clicks: HELD.
   video-editing/dialogue-cleanup.md, playbooks/repair-dialogue.md.
+- T21 Spectral repair and de-reverb: HELD.
+  sound-design/library/sound-craft/spectral-repair-and-restoration.md.
+- T22 ADR and replacement lines: HELD.
+  sound-design/library/sound-craft/adr-session.md.
+- T23 Dialogue premix, levels and room matching: HELD.
+  sound-design/library/sound-craft/dialogue-premix.md.
 - T24 Audio isolation and voice changer: HELD.
   elevenlabs/audio-isolation-and-effects.md.
 ### Effects
@@ -107,6 +122,13 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
 - T29 Whooshes, risers, hits and transitions: HELD.
   frameworks/effects-vocabulary.md, video-editing/sound-design.md.
 - T30 Designing silence and sound-off: HELD. playbooks/sound-off-and-silence.md.
+- T31 Synthesised and procedural sound: HELD.
+  sound-design/library/sound-craft/synthesis-and-sample-sources.md.
+- T33 Effects libraries and licences: HELD.
+  sound-design/library/sound-craft/music-sources.md.
+- T34 Sound design for UI, apps and logos: HELD.
+  sound-design/library/sound-craft/synthesis-and-sample-sources.md (UI
+  sounds).
 ### Music
 
 **Craft**
@@ -119,10 +141,17 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
   playbooks/work-to-the-beat-grid.md.
 - T38 Generated music and its limits: HELD. elevenlabs/music-craft.md,
   music-api.md.
+- T39 Stem separation and remixing: HELD.
+  sound-design/library/sound-craft/stem-separation-and-alignment.md.
 - T41 Trending sound requests: HELD. playbooks/trending-sound-request.md.
+**Rights**
 
 - T43 Music licensing, sync and master rights: HELD.
   frameworks/music-and-licensing.md, playbooks/music-clearance-request.md.
+- T44 UAE rights bodies and tariffs: HELD.
+  sound-design/library/sound-craft/uae-rights-tariffs.md.
+- T45 Library music and stock sources: HELD.
+  sound-design/library/sound-craft/music-sources.md.
 ### Mix
 
 **Mix**
@@ -131,15 +160,27 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
   video-editing/mixing-and-loudness.md.
 - T47 Ducking and side-chain: HELD. frameworks/levels-ducking-and-bands.md,
   video-editing/sound-finishing.md.
+- T48 Reverb, delay and space: HELD.
+  sound-design/library/sound-craft/mix-space-and-buses.md.
+- T49 Automation and bus design: HELD.
+  sound-design/library/sound-craft/mix-space-and-buses.md.
 - T50 Stems, M and E, and hand-off: HELD. playbooks/stems-and-hand-off.md,
   checklists/pre-handoff.md.
 - T51 Final listen and review: HELD. playbooks/final-listen.md,
   checklists/final-listen.md.
 - T52 Fixing a bad sound from client feedback: HELD.
   playbooks/fix-a-bad-sound.md, client-feedback-repair.md.
+- T53 Mastering for streaming and social: HELD.
+  sound-design/library/sound-craft/mastering-chain.md.
 ### Delivery
 
 **Formats**
+
+- T54 Stereo, 5.1, Atmos and binaural: HELD.
+  sound-design/library/sound-craft/atmos-binaural-and-downmix.md.
+- T59 File metadata: BWF, iXML, loudness tags: HELD.
+  sound-design/library/sound-craft/file-metadata.md.
+**Process**
 
 - T60 Making the sound pass document: HELD. playbooks/make-the-sound-pass.md,
   templates/sound-pass.md.
@@ -151,8 +192,27 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
 
 **DAW**
 
+- T64 DAW operation (Pro Tools, Reaper, Fairlight, Logic): HELD.
+  sound-design/library/sound-craft/daw-handover-reference.md.
+- T65 Plugin chains: EQ, compressor, limiter, de-esser: HELD.
+  sound-design/library/sound-craft/plugin-chains.md.
+- T66 Restoration suites (RX-class tools): HELD.
+  sound-design/library/sound-craft/spectral-repair-and-restoration.md
+  (hand-over).
+**Open**
+
+- T67 FFmpeg audio filters (loudnorm, afftdn, acompressor): HELD.
+  sound-design/library/sound-craft/audio-open-tools.md.
+- T68 Open DAWs and editors (Ardour, Audacity, Reaper trial): HELD.
+  sound-design/library/sound-craft/audio-open-tools.md.
+- T69 Python audio (librosa, pyloudnorm, soundfile): HELD.
+  sound-design/library/sound-craft/audio-open-tools.md.
+- T70 Open synths, samplers and sound libraries: HELD.
+  sound-design/library/sound-craft/synthesis-and-sample-sources.md.
 - T71 ElevenLabs API: speech, effects, music, dubbing: HELD. elevenlabs/ (26
   files) and sound-design/tools.md.
+- T72 Whisper and open ASR for transcripts: HELD.
+  sound-design/library/sound-craft/stem-separation-and-alignment.md.
 ### Choosing the approach
 
 **Fit to the brief**

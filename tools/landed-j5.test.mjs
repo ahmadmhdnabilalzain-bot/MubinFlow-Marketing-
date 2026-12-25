@@ -107,10 +107,9 @@ test("6 index links every file; one router item", () => {
 
 test("8 craft map marks the filled topics held with a file", () => {
   const map = flat(read("docs/assessment/craft-map/community.md"));
-  for (const w of ["Live chat and chatbots with human hand-off: held",
-    "Rumours and misinformation in comments: held",
-    "Discord, Telegram and Slack administration: held",
-    "Discourse and forum software: held",
+  // cut (5di): live chat and chatbots, Discord, Telegram and Slack,
+  // Discourse and forum software
+  for (const w of [    "Rumours and misinformation in comments: held",
     "Questions and the answer library: held"]) {
     assert.ok(map.includes(w), `map lacks "${w}"`);
   }

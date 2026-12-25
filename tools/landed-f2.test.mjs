@@ -107,6 +107,8 @@ test('the craft map marks the unit topics held', () => {
     assert.ok(map.includes(`library/f2/${n}.md`), `map names ${n}`);
   }
   assert.match(map, /Paper stocks, weights and grain: held/);
+  // cut (5di): 'Promotional products and gifts'
+  assert.doesNotMatch(map, /Promotional products and gifts: held/);
 });
 
 test('no file leaves a named client or a compliance claim', () => {

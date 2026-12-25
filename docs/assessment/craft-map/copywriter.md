@@ -144,6 +144,8 @@ missing is stated.
   `copywriter/library/l8/case-study-and-white-paper.md`
 - Thought leadership and executive ghostwriting: **held**.
   `copywriter/library/l8/ghostwriting.md`
+- Decks and proposals: **held**.
+  `copywriter/library/l8/deck-and-proposal.md`
 - Employer brand and job ads: **held**.
   `copywriter/library/l8/job-ads.md`
 

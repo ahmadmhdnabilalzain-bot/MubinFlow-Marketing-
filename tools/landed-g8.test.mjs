@@ -119,8 +119,8 @@ test('6 the index links every file and the Router has one item', () => {
 test('7 the craft map marks the topics held with their file', () => {
   const map = fs.readFileSync(path.join(REPO,
     'docs/assessment/craft-map/account-manager.md'), 'utf8');
+  // cut (5di): 'Quarterly business review', 'Negotiation craft'
   for (const t of ['Renewal and retention motion',
-    'Quarterly business review', 'Negotiation craft',
     'Client procurement, vendor registration',
     'Gifts, hospitality and conflicts', 'Learning loop after each',
     'Industry fluency', 'AI use with clients']) {

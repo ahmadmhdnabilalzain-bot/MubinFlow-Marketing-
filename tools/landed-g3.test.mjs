@@ -145,8 +145,8 @@ test('9 index files link every file of the unit', () => {
 
 test('10 craft maps mark the filled topics held with their file', () => {
   const md = rd('docs', 'assessment', 'craft-map', 'managing-director.md');
-  for (const w of ['HELD: Negotiation craft',
-    'HELD: Master services agreement structure',
+  // cut (5di): 'HELD: Negotiation craft'
+  for (const w of ['HELD: Master services agreement structure',
     'HELD: Liability caps, indemnity and insurance',
     'HELD: Dispute resolution, arbitration and mediation']) {
     assert.ok(md.includes(w), w);
