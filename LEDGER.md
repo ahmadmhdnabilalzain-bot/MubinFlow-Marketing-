@@ -3865,7 +3865,7 @@ The owner's words are in
 - **4vs** (2026-12-20) Owner: "Let one of the agents from the logo and
   branding team design the invoice template". The invoice template is
   made through the coded flow (4lc) as an internal logo-and-identity
-  order for our own brand, by the business-kit designer with its pool,
+  order for our own brand, by the Brand Identity Designer with its pool,
   reviewed by the creative director; the client invoice then renders
   from that template, EN and AR. Workers never call it good (4tr).
 - **4vt** (2026-12-20) Owner: "But wait, is the pool done?" / "If not
