@@ -6,21 +6,21 @@ measured.
 
 ## What was upgraded (from git)
 
-47 commits touched the pool's map, scope, cards or door in the last day:
-- Remove words and code for services no longer sold (work in progress) [skip
-  ci]
-- Join the newer share heads; mend a comma in two form tests [skip ci]
-- Join the shares; drop the map rows of removed pack files [skip ci]
-- Bring the marketing, pilot, runner and signup tests to the five services
-  [skip ci]
-- Retire rows and references of the removed knowledge files [skip ci]
-- Cut the labelled parts of the mixed knowledge files [skip ci]
-- Drop outlets outside the five and the unused show class [skip ci]
-- Keep only knowledge a service of the five uses [skip ci]
-- Take rows of removed documents and packs out of the org maps [skip ci]
-- Remove the media buying pack and routes outside the five services [skip ci]
-- Cut matrix rows and map entries of removed services [skip ci]
-- Move the paid ads terms to their own service row; regenerate [skip ci]
+162 commits touched the pool's map, scope, cards or door in the last day:
+- Map the talk rules; the scene chat's quiet view; regenerate
+- A hero photo figure is an aim
+- Join six branches; handover, lead notes and chat record of 15:30Z
+- A client talk carries a small core; order service ids are filed
+- A rubric of its own kind for every deliverable
+- Regenerate after hunt-visuals, practice-clients and own-site-go
+- No business fact on the set-up screen; short films and scopes say what they
+  are
+- Copy: a run's pages share one retrieval, cached in the system text
+- Regenerate after hunt-content, red-tools-2, rule-order and real-material
+- Words rule hunt: invented fees and exam prices out; price check reads prices
+- maker-refusals in every service's rules; the lead pushes only after the
+  quick checks
+- Keep the talk cards free of a script after the merge; regenerate
 
 Ingest journal: 1086 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
@@ -47,7 +47,7 @@ Ingest journal: 1086 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1662 sources (9944 KB) are common to every service and copied into this one;
+1662 sources (9943 KB) are common to every service and copied into this one;
 2377 (12493 KB) are shared with some services; 291 (1534 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
@@ -68,7 +68,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 416 KB | 106485 |
+| make | 416 KB | 106481 |
 | review | 270 KB | 69054 |
 | plan | 230 KB | 58945 |
 | study | 533 KB | 136472 |

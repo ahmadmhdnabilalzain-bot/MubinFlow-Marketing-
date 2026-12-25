@@ -48,16 +48,16 @@ async function barTalk({ record, out, bar, d, save }) {
   await settle(record.talks, { id: nextTalkId(record.talks, 'film-bar'),
     channel: 'film-bar', opener: OPENER, answerer: MAKER,
     about: 'Does the film meet every line of the bar?',
-    answer: `film ${film}`, save,
+    handed: `film ${film}`, save,
     read: async () => {
       const why = barFault(record, out, bar);
       return { settled: !why, words: why || said };
     },
     // only a remade film answers: the same one again waits for its maker
     again: async (open, t) => {
-      if (t.turns.some((x) => x.kind === 'answer'
+      if (t.turns.some((x) => x.kind === 'event'
         && x.text.includes(film))) throw held(open);
-      return `remade film ${film}`;
+      return { event: `remade film ${film}` };
     },
     ...bossTalk(async (...ask) => {
       if (!d.barSay) throw held('this host has no seat to rule the talk');

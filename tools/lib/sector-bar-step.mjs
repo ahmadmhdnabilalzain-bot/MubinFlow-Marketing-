@@ -8,7 +8,7 @@
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { repair } from './build-match-step.mjs';
-import { buildTalks, ranked } from './build-talk.mjs';
+import { buildRuled, buildTalks, ranked } from './build-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
@@ -127,6 +127,10 @@ const tries = (order, kind, stamp) => list(order.barTries).filter((t) =>
 const heard = (ctx) => buildTalks(ctx, 'bar-compare',
   ranked(list(readOrder(ctx.file).barCompare).at(-1)));
 
+/** No further build: the open talks are ruled. */
+const ruled = (ctx, why) => buildRuled(ctx, 'bar-compare',
+  `No further build will be made: ${why}.`);
+
 /** The builder's reasons mend the build; { out } ends the step. */
 async function sendBack(ctx, entry) {
   const mine = entry.returns.filter((r) => BUILD_SEATS.includes(r.seat));
@@ -134,11 +138,17 @@ async function sendBack(ctx, entry) {
     + `references or fails a point (${reasons(entry)})`;
   if (!ctx.maker || mine.length === 0
     || tries(readOrder(ctx.file), 'repair') >= BAR_REPAIRS) {
+    await ruled(ctx, 'no repair is left for the builder');
     return failed(`${why}; it goes back to the seats named`);
   }
   note(ctx.file, 'repair');
   const again = await repair(ctx, mine.map((r) => r.why).join('; '));
-  if (!again.ok) return again;
+  if (!again.ok) {
+    if (again.code !== 'not-connected') {
+      await ruled(ctx, 'the repair was refused');
+    }
+    return again;
+  }
   await heard(ctx);
   return { ok: true, rebuilt: true,
     ...(again.doc ? { doc: again.doc } : {}) };

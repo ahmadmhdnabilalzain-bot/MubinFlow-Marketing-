@@ -678,27 +678,27 @@
   },
   "website/craft": {
    "files": 1616,
-   "bytes": 10441767
+   "bytes": 10441524
   },
   "logo-and-identity/craft": {
    "files": 847,
-   "bytes": 5669836
+   "bytes": 5669593
   },
   "social-content/craft": {
    "files": 1514,
-   "bytes": 9880056
+   "bytes": 9879813
   },
   "seo-geo/craft": {
    "files": 888,
-   "bytes": 6105106
+   "bytes": 6104863
   },
   "social-campaigns/craft": {
    "files": 1516,
-   "bytes": 9985079
+   "bytes": 9984836
   },
   "ugc-photo-video/craft": {
    "files": 1427,
-   "bytes": 9616824
+   "bytes": 9616581
   },
   "website/order-steps": {
    "files": 56,
@@ -26573,11 +26573,11 @@
       7010
      ],
      "consult-answer.md": [
-      "Answering a consult in 600 characters",
+      "Answering a consult",
       "A colleague's `consult` reaches you as a task w...",
-      "1e47abb7e7eb6302",
+      "444716a1d71372d6",
       "craft",
-      2517
+      2274
      ],
      "contract-terms.md": [
       "Contract terms: MSA structure, new orders, term...",

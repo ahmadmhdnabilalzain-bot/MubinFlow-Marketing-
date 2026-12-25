@@ -152,12 +152,13 @@ export function judgingDoors(k) {
       ?? shown().caption);
     return settle(talks, { id: nextTalkId(talks, `stranger-buyer/${id}`),
       channel: 'stranger-buyer', opener: 'creative-director',
-      answerer: 'copywriter', about: 'Would the reader take this piece?',
-      answer: words(), save,
+      answerer: 'copywriter', event: 'answerer',
+      about: `Piece ${id} was handed to the reader.`, answer: words(), save,
       read: async () => {
         const all = [...view().why, ...view().cold];
-        return { settled: !all.length,
-          words: all.join('; ') || 'Taken: I would stop for it.' };
+        // taken: the reader's own reply on this version, as it came
+        return { settled: !all.length, words: all.join('; ')
+          || JSON.stringify({ buyer: view().read ?? null, faults: all }) };
       },
       again: async () => { await redo(); return words(); },
       ...bossTalk(talkSay(c, o)) });

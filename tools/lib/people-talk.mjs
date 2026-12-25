@@ -6,8 +6,8 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
-import { agentSeat, doorSeats, laterAnswer, settleSoFar, talkFor, talksAt,
-  talksUnder, versionTag } from './talk-seats.mjs';
+import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar, talkFor,
+  talksAt, talksUnder } from './talk-seats.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 const JUDGE = 'quality-reviewer';
@@ -44,11 +44,12 @@ export function peopleTalks({ job, dir, ask }) {
       const version = hash(bytes);
       const { id, open } = talkFor(store.talks, idOf(key), version);
       if (verdict.believed && !open) return;
-      const said = `${versionTag(version)} ${verdict.believed ? 'Believed.'
-        : verdict.change || 'refused as looking made'}`;
-      await settleSoFar(store.talks, { ...spec(id, said),
-        read: async () => ({ settled: !!verdict.believed, words: said }),
-        again: laterAnswer(version) });
+      const file = `take ${key}`;
+      await settleSoFar(store.talks, { fact: filedAs(version, file),
+        ...spec(id, open ? undefined : verdict.change),
+        read: async (t) => (verdict.believed ? seats.reread(t)
+          : { settled: false, words: verdict.change }),
+        again: laterAnswer(version, file) });
     },
     async replaced({ key, by }) {
       const had = talksUnder(store.talks, idOf(key)).at(-1);

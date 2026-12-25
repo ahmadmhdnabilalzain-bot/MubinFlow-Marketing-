@@ -20,6 +20,9 @@ import type { MarketingView } from "./orchestrator-facts";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
 } from "./orchestrator-todo";
+import {
+  marketingTalkTask, marketingTalkTurns,
+} from "./talks-unclosed";
 import { marketingToldCut } from "./told-cut";
 
 /** What became of a step's task. */
@@ -151,7 +154,14 @@ task: MarketingTask, version: number, runs: number,
 retries: number, now: string): Promise<Step> {
   const open = task.state === "queued" || task.state === "running"
     || task.state === "failed";
-  if (open && runs <= retries) return say({ kind: "run", task });
+  // a talk still owed has its own turns, whatever the retries
+  const owed = marketingTalkTask(task)
+    ? await marketingTalkTurns(tx, task) : undefined;
+  const begun = owed?.begun === true;
+  if (!owed?.spent && ((open && (runs <= retries || begun))
+    || (task.state === "done" && begun))) {
+    return say({ kind: "run", task });
+  }
   if (open || task.state === "done") {
     const reason = open ? "failed-run" as const : "no-progress" as const;
     const w = await tx.replace(client, "task", { ...task, state: "blocked",

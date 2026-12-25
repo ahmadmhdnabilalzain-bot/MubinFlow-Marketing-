@@ -30869,7 +30869,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-a.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** One talk for each order that uses the version, so one ",
@@ -71741,12 +71741,11 @@
   },
   {
    "id": "skills/managing-director/frameworks/consult-answer.md",
-   "rules": 6,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "Your `consult_answer` is at most 600 characters (protocol ",
-    "section 9b). ⏎ The host refuses a longer one, and a ",
-    "refused answer leaves the colleague"
+    "document by its reference, never paste it. ⏎ 4. Say what ",
+    "you do not know in a few words. If the matter needs a"
    ],
    "check": "review",
    "reasonKey": "guidance",

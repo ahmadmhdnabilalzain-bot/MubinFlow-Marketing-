@@ -500,6 +500,20 @@
    ]
   },
   {
+   "id": "card-preview",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "quality-reviewer, the fact reader of a card preview",
+   "answerer": "generation-specialist, the prompt writer",
+   "confirm": "the reader reads the remade picture: settled or not",
+   "sites": [
+    "tools/lib/card-preview-run.mjs",
+    "tools/lib/card-preview-talk.mjs",
+    "tools/talk-probes/card-preview.mjs"
+   ]
+  },
+  {
    "id": "picture-judge",
    "road": "tools",
    "gate": "tools",
@@ -512,7 +526,6 @@
     "tools/lib/make-preview.mjs",
     "tools/lib/preview-run.mjs",
     "tools/lib/preview-talk.mjs",
-    "tools/lib/card-preview-run.mjs",
     "tools/lib/picture-fit.mjs",
     "tools/lib/cd-judge.mjs",
     "tools/lib/card-preview-command.mjs",
@@ -720,6 +733,18 @@
    ]
   },
   {
+   "id": "guide-dropped",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the maker short of a guide",
+   "answerer": "the research seat",
+   "confirm": "the maker reads why the guide was dropped and the answer",
+   "sites": [
+    "tools/lib/gap-handover.mjs"
+   ]
+  },
+  {
    "id": "guide-research",
    "road": "tools",
    "gate": "tools",
@@ -731,6 +756,18 @@
     "tools/lib/action-gaps.mjs",
     "tools/lib/web-guide.mjs",
     "tools/lib/guide-audit.mjs"
+   ]
+  },
+  {
+   "id": "opening-note",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "generation-specialist",
+   "confirm": "the director reads how the writer uses the opening",
+   "sites": [
+    "tools/lib/opening-talk.mjs"
    ]
   },
   {

@@ -70,13 +70,14 @@ export function deps(list, answers = {}, held = false) {
   const all = { intent: () => ({ feel: 'measured', do: ['try a frame'] }),
     select: () => selectionOf(list), plan: () => planOf(),
     review: () => ({ score: 95, adjustments: [] }),
-    adjust: () => planOf(), have: () => 'I have it and follow it.',
+    adjust: () => planOf(), have: () => ({ confirmed: true,
+      words: 'I have it and follow it.' }),
     rule: () => ({ proceed: false, words: 'not good enough to build' }),
     ...answers };
   const name = (task) => [['intent', 'Before any technique'],
     ['select', 'Choose by meaning'], ['plan', 'Plan the live 3D'],
     ['review', 'You did not write'], ['adjust', 'Apply every adjustment'],
-    ['rule', 'Rule on this talk'], ['have', 'Say in one line']]
+    ['rule', 'Rule on this talk'], ['have', 'Say whether you have']]
     .find(([, head]) => task.startsWith(head))[0];
   const config = loopConfig();
   return { calls, live: true, loop: { ...config,

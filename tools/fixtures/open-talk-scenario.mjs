@@ -9,6 +9,7 @@ import path from 'node:path';
 import { openTalkWorld } from '../lib/open-talk-testkit.mjs';
 import { inviteText } from '../lib/open-talk.mjs';
 import { folderTalkProblems } from '../lib/talk-gate.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 process.env.MF_SPEND_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'sp-'));
 const say = (s = '') => console.log(s);
@@ -64,10 +65,10 @@ await walk('2. asks, the one asked asks too, then a second colleague',
 
 await walk('3. never agreed: three rounds, then the manager rules', (c) => {
   if (c.agent === 'web-developer') {
-    return c.task.includes('ruling') ? 'I have it.' : 'Forty characters.';
+    return c.task.includes('ruling') ? had('I have it.') : 'Forty characters.';
   }
   if (c.agent !== 'copywriter') return 'Forty at most.';
-  if (c.task.includes('was ruled on')) return 'I have it: forty at most.';
+  if (c.task.includes('was ruled on')) return had('I have it: forty at most.');
   if (!c.task.includes('## Your talks') || answered(c)
     && !c.task.includes('(confirmed)')) {
     return ask('web-developer', 'May it be longer than forty?');
