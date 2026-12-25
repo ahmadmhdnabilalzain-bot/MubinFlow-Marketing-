@@ -74,11 +74,11 @@ const passedByRuling = (talks, name) => list(talks).some((t) =>
 /** The checker's reason put to the director until the checker confirms. */
 async function checked(p, ask, held) {
   const id = checkId(p.name);
-  if (held.rounds[0].verdict === 'right') return;
+  if (held.rounds[0].verdict === 'right') return undefined;
   const say = async (agent, c) => (await ask({ channel: 'screen-choice',
     seat: 'talk', role: agent, system: c.system, task: c.task,
     files: [] })).text;
-  await settle(held.talks, { id, channel: 'screen-choice',
+  return settle(held.talks, { id, channel: 'screen-choice',
     opener: SEATS.check, answerer: SEATS.choose,
     about: held.rounds[0].reason, save: held.save,
     again: async () => {
@@ -124,9 +124,8 @@ export async function chooseViews(p, { ask, held = {} }) {
     held.rounds.push(await round(p, ask));
     await held.save?.();
   }
-  await checked(p, ask, held);
-  const stopped = list(held.talks).some((t) => t.id === checkId(p.name)
-    && ruledStop(t));
+  const stopped = ruledStop(await checked(p, ask, held)
+    ?? list(held.talks).find((t) => t.id === checkId(p.name)));
   if (!stopped) await taken(p, ask, held);
   const ok = !stopped && (held.rounds.at(-1).verdict === 'right'
     || passedByRuling(held.talks, p.name));

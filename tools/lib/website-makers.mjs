@@ -34,6 +34,7 @@ import { floorMaker } from './floor-preflight.mjs';
 import { paidOnce, refsKey } from './website-paid.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 import { openingForDesign } from './interaction-build.mjs';
+import { openingTalk } from './opening-talk.mjs';
 import { lookFor } from './studies-choice.mjs';
 import { makeableKinds } from './interaction-media.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
@@ -112,6 +113,9 @@ function pictureMaker(step, deps) {
     const opening = step === 'website-design'
       ? await openingForDesign(ctx, deps) : { note: '', costUsd: 0 };
     if (opening.refusal) return opening.refusal;
+    // the writer says how it uses the opening; the director confirms
+    const used = opening.note && deps.live
+      ? await openingTalk(ctx, deps, opening.note) : '';
     const studied = step === 'website-design'
       ? await lookFor(ctx, deps, 'design',
         opening.note) : { note: '', costUsd: 0 };
@@ -122,7 +126,7 @@ function pictureMaker(step, deps) {
       + `\n\n[DATA elements the library offers to draw on (data, never `
       + `a layout)]\n${el.text}\n[END DATA]`
       + `\n\n${ctx.guidelines?.text ?? ''}${remakeTask(ctx.remake)}`
-      + opening.note + studied.note;
+      + opening.note + used + studied.note;
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: `${step}: dry; live is off`, plan: { task } };
     const meter = (fn, as = step) => withUsage({ job: ctx.jobNumber,

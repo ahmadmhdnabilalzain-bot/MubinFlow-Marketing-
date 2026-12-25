@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { guidesFor } from './lib/social-guides.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { loopWriter } from './lib/social-loop.mjs';
+import { scratchFolder } from './lib/scratch-folder.mjs';
 
 const brief = { languages: ['en'], business: 'Studio', goals: 'Brand awareness',
   mustNotSay: ['Any price'] };
@@ -37,7 +38,8 @@ test('planted: the loop writer sends the guides in its task', async () => {
   let task;
   const ask = async (c) => { task ??= JSON.stringify(c);
     return { text: '[]', model: c.model }; };
-  await loopWriter(ask, { config: loopConfig() })(brief, ['2026-12-28'],
+  await loopWriter(ask, { config: loopConfig(),
+    folder: scratchFolder() })(brief, ['2026-12-28'],
     'instagram', '', [], ['a reel with a generated `film` (kind reel)'])
     .catch(() => {});
   assert.match(task, /Generated film for reels/);

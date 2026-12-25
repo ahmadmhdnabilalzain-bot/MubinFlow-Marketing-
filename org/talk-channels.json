@@ -617,7 +617,7 @@
    "built": true,
    "opener": "the creative director",
    "answerer": "the second viewer",
-   "confirm": "the director takes the reading or asks for another choice",
+   "confirm": "the director takes the reading; the checker confirms",
    "sites": [
     "tools/lib/screen-choice.mjs",
     "tools/lib/screen-choice-command.mjs"
@@ -678,6 +678,18 @@
    ]
   },
   {
+   "id": "guide-dropped",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the maker short of a guide",
+   "answerer": "the research seat",
+   "confirm": "the maker reads why the guide was dropped and the answer",
+   "sites": [
+    "tools/lib/gap-handover.mjs"
+   ]
+  },
+  {
    "id": "guide-research",
    "road": "tools",
    "gate": "tools",
@@ -689,6 +701,18 @@
     "tools/lib/action-gaps.mjs",
     "tools/lib/web-guide.mjs",
     "tools/lib/guide-audit.mjs"
+   ]
+  },
+  {
+   "id": "opening-note",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "generation-specialist",
+   "confirm": "the director reads how the writer uses the opening",
+   "sites": [
+    "tools/lib/opening-talk.mjs"
    ]
   },
   {

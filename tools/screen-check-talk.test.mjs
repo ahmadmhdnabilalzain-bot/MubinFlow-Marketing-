@@ -28,10 +28,12 @@ function seats(from, proceed = true) {
       return { text: JSON.stringify({ why: `Reason ${round}.`,
         verdict: round >= from ? 'right' : 'vague' }) };
     }
+    if (q.task.includes('--- the ruling ---')) {
+      return { text: 'I have the ruling.' };
+    }
     if (q.task.includes('proceed')) {
       return { text: JSON.stringify({ proceed, words: 'My ruling.' }) };
     }
-    if (q.task.includes('"ruling"')) return { text: 'I have the ruling.' };
     return { text: '{"settled":true,"words":"I take these views."}' };
   };
   return { seen, ask };
@@ -64,6 +66,8 @@ test('after three the manager rules to go on', async () => {
   assert.equal(t.turns.filter((x) => x.kind === 'again').length, 3);
   assert.equal(t.turns.filter((x) => x.kind === 'confirm').length, 2);
   assert.equal(t.state, 'confirmed');
+  assert.deepEqual(t.turns.slice(-2).map((x) => x.text),
+    ['I have the ruling.', 'I have the ruling.']);
   assert.equal(s.seen.filter((q) => q.seat === 'choose').length, 4);
   assert.deepEqual(got.views, ['home']);
   assert.deepEqual(choiceProblems([got], ['Projects']), []);

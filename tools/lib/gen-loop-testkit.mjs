@@ -44,6 +44,7 @@ export function fakeModel(over = {}, log = []) {
     rule: () => "Keep draft v2.",
     have: () => "I have the ruling.",
     ack: () => "I have the ruling.",
+    talk: () => "I have the ruling.",
     ...over };
   return async (c) => {
     log.push(c);
