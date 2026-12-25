@@ -62,7 +62,9 @@ async function run(name, steps) {
 export default async function probe() {
   const good = await run('talk-make', (o) => [...round(o, 1),
     submits(briefInput(o, 'for-review', 2, [fixed('s1-1')])),
-    signs('demo-bakery', 'client-brief', 'pass', 2, ['s1-1'])]);
+    signs('demo-bakery', 'client-brief', 'pass', 2, ['s1-1']),
+    // the signer who returned it says its points are met
+    says('{"settled":true,"words":"my points are met"}')]);
   // three returns move the sign-off up: the seat above passes it, and the
   // one who returned it is still not content
   const never = await run('talk-make-up', (o) => [...round(o, 1),
