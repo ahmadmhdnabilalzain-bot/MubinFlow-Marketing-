@@ -12,7 +12,7 @@ import {
   floorWriterPrompt, readFloorPatch,
 } from "../../src/marketing/services/floor-guide-prompts";
 import {
-  checkerOn, floorRoot, goodDraft, onceRefusing, studyOf, writerOn,
+  checkerOn, floorRoot, goodDraft, onceRefusing, studyOf, writerOn, rulerOn,
 } from "./floor-guide-kit";
 
 describe("a study file in the sections of its sites", () => {
@@ -115,7 +115,8 @@ describe("a round back reads only what changed", () => {
     const study = studyOf(root);
     const w = writerOn(() => JSON.stringify(goodDraft(study.sites)));
     const c = checkerOn(onceRefusing({ "general-type": "vague" }));
-    const out = await marketingFloorGuidelines({ root, writer: w,
+    const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+      root, writer: w,
       checker: c });
     expect(out.status).toBe("accepted");
     const readAgain = c.calls.filter((k) =>

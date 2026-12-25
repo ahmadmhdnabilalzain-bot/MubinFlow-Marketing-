@@ -12,6 +12,7 @@ import { serverFile } from './site-build/pages/server.mjs';
 import { oneBuild, recover } from './site-build/swap.mjs';
 import { compareBuild } from './build-match-compare.mjs';
 import { fileMatch, matchDue } from './build-match.mjs';
+import { buildTalks, matched } from './build-talk.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { unlisted } from './judged-runs.mjs';
@@ -126,6 +127,10 @@ const give = (file, why) => {
 const differsStill = (what) => 'the built pages still differ from the '
   + `approved picture after ${REPAIRS} repairs: ${what}`;
 
+/** The talk brought up to the latest comparison on file. */
+const heard = (ctx) => buildTalks(ctx, 'build-match',
+  matched(list(readOrder(ctx.file).buildMatch).at(-1)));
+
 /** The last comparison of the build as it stands, or null. */
 function standing(order, file) {
   const stamp = buildRecordOf(order).stamp;
@@ -160,7 +165,10 @@ async function comparedOf({ file, jobNumber, deps }) {
 export async function buildMatchStep(ctx) {
   const { file, maker } = ctx;
   const order = readOrder(file);
-  if (!matchDue(order)) return { ok: true, note: 'build-match: not due' };
+  if (!matchDue(order)) {
+    await heard(ctx);
+    return { ok: true, note: 'build-match: not due' };
+  }
   const stamp = buildRecordOf(order)?.stamp;
   const why = blocked(order, ctx.deps);
   if (why) return { ...wait(why), waits: stamp };
@@ -170,6 +178,8 @@ export async function buildMatchStep(ctx) {
   for (;;) {
     const { entry, out } = await comparedOf(ctx);
     if (out) return { ...out, ...built };
+    // the seat reads the answer; after three rounds the manager rules
+    await heard(ctx);
     if (entry.verdict === 'match') return { ok: true, ...built };
     if (!maker || tried(readOrder(file), 'repair').length >= REPAIRS) {
       return { ...give(file, differsStill(entry.note)), ...built };
@@ -178,6 +188,7 @@ export async function buildMatchStep(ctx) {
     const again = await repair(ctx, entry.note);
     if (!again.ok) return { ...again, ...built };
     built = { rebuilt: true, ...(again.doc ? { doc: again.doc } : {}) };
+    await heard(ctx);
     // the same files again: comparing them would pay for the same answer
     if (buildOf(readOrder(file), file)?.sha256 === entry.build?.sha256) {
       return { ...give(file, `the repair built the same page, so our own `

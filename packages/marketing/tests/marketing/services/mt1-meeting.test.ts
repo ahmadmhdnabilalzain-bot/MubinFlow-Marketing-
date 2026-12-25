@@ -83,7 +83,7 @@ describe("an ideas session, two rounds and a close", () => {
     expect(d?.envelope.signOff).toBeUndefined();
     const body = d?.body as { decisions: string[]; dissent: unknown[] };
     expect(body.decisions).toEqual(["Go with the second route"]);
-    expect(body.dissent).toHaveLength(1);
+    expect(body.dissent).toHaveLength(0);
   });
 
   it("counts meeting tasks in the bound of runs", async () => {

@@ -27,8 +27,12 @@ export async function marketingTalkGate(ops: MarketingStore,
     return `${now.record.blockedNote ?? "waiting for a talk"}: the task `
       + "goes on when the answer comes; end your run";
   }
+  // a hand-over is also this task's where the task reads that version
+  const reads = (c: MarketingTalk) => c.channel === "hand-over"
+    && c.asker === task.agent && task.builtFrom.some((b) =>
+      b.artifact === c.ref?.artifact && b.version === c.ref.version);
   const l = await ops.list(task.client, "consult", (c) =>
-    (c.askerTask === task.id || c.consultTask === task.id)
+    (c.askerTask === task.id || c.consultTask === task.id || reads(c))
     && marketingTalkWaits(c).includes(task.agent));
   if (!l.ok || l.records.length === 0) return null;
   const t = l.records[0]!.record;

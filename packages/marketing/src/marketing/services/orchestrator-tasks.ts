@@ -11,6 +11,7 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingStore,
 } from "../ports";
+import { marketingHandOverTodo } from "./talks-a";
 import { marketingBriefLine } from "./orchestrator-brief";
 import { marketingFigureTodo } from "./orchestrator-figures";
 import type { MarketingView } from "./orchestrator-facts";
@@ -108,19 +109,23 @@ export async function marketingEnsureTask(store: MarketingStore,
       const given = back.ok ? back.records.reduce((n, { record: c }) => n
         + (c.turns ? c.turns.filter((x) => x.kind === "answer"
           || x.kind === "ruling").length
+          // a hand-over's first answer is the version itself
+          - (c.channel === "hand-over" ? 1 : 0)
           : c.state === "answered" ? 1 : 0), 0) : 0;
       return decide(tx, client, got.record, got.version,
         Math.max(0, runs.records.length - given), retries, now);
     }
     const figures = await marketingFigureTodo(tx, client, s);
     const sector = sectorOf(s, v);
+    const built = builtFrom(s, v);
+    const todo = figures ?? marketingTodoOf(s, openItems(s, v),
+      returned(s, v), marketingBriefLine(s, v) + (lessons?.() ?? ""));
     const task: MarketingTask = { id, client, agent, artifact: s.artifact,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
       ...(sector === null ? {} : { sector }),
-      todo: figures ?? marketingTodoOf(s, openItems(s, v),
-        returned(s, v), marketingBriefLine(s, v) + (lessons?.() ?? "")),
-      builtFrom: builtFrom(s, v), period: s.period ?? v.period,
+      todo: await marketingHandOverTodo(tx, client, agent, built, todo),
+      builtFrom: built, period: s.period ?? v.period,
       state: "queued", createdAt: now };
     const w = await tx.create(client, "task", task);
     return w.ok ? say({ kind: "run", task })

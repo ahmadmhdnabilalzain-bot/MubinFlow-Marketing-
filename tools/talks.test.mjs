@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { settle, talkProblems } from './lib/talks.mjs';
+import { LATER, settle, talkProblems } from './lib/talks.mjs';
 
 const spec = (over = {}) => ({ id: 'k1', channel: 'x',
   opener: 'creative-director', answerer: 'copywriter', about: 'the words',
@@ -63,4 +63,38 @@ test('a talk opens only between agents on the roster', async () => {
     await assert.rejects(settle(talks, spec(over)), /not on the roster/);
     assert.equal(talks.length, 0);
   }
+});
+
+test('new points under a confirmed id get a talk of their own', async () => {
+  const talks = [];
+  let asked = 0;
+  const read = async () => {
+    asked += 1;
+    return { settled: true, words: 'Taken.' };
+  };
+  await settle(talks, spec({ read }));
+  await settle(talks, spec({ read }));
+  assert.equal(talks.length, 1);
+  await settle(talks, spec({ read, about: 'new points' }));
+  const last = await settle(talks, spec({ read, about: 'new points',
+    answer: 'v3' }));
+  assert.deepEqual(talks.map((t) => t.id), ['k1', 'k1#2', 'k1#3']);
+  assert.equal(asked, 3);
+  assert.equal(last.id, 'k1#3');
+});
+
+test('a move not yet made keeps the talk, saved and holding', async () => {
+  const talks = [];
+  const saved = [];
+  const later = spec({ answer: undefined, again: async () => LATER,
+    save: async () => saved.push(talks[0].state) });
+  const t = await settle(talks, later);
+  assert.equal(t.state, 'open');
+  assert.deepEqual(saved, ['open']);
+  assert.match(talkProblems(talks)[0], /not confirmed/);
+  await settle(talks, spec({ answer: undefined, read: never,
+    rule: async () => LATER }));
+  assert.ok(talks[0].ruler);
+  assert.equal(talks.length, 1);
+  assert.notEqual(talks[0].state, 'confirmed');
 });

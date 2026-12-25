@@ -4,8 +4,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { probeFaults } from "../../../../../tools/talk-probes/shape.mjs";
-import { marketingTalkHold } from "../../../src/marketing";
-import { CLIENT, m2aRig, runFor } from "./m2a-kit";
+import {
+  marketingHandOverOpen, marketingReadView, marketingTalkHold,
+} from "../../../src/marketing";
+import {
+  CLIENT, DATE, PERIOD, m2aRig, runFor, storeDoc,
+} from "./m2a-kit";
 import { answer, asked, call, close, done, talkOf, type Rig }
   from "./talk-kit";
 import { SHARE_S } from "./talk-kit-s";
@@ -24,7 +28,8 @@ const probe = (open: Open, to: string) => async () => {
   await close(r, id, "copywriter", true);
   const s = await m2aRig();
   const two = (await open(s)).id;
-  for (let n = 1; n <= 3; n += 1) {
+  // until it goes up: an opening that asks back is already a round
+  for (let n = 1; n <= 3 && !(await talkOf(s, two)).ruler; n += 1) {
     await answer(s, two, to, `Answer ${n}.`);
     await close(s, two, "copywriter", false, `Not yet ${n}.`);
   }
@@ -43,10 +48,31 @@ const escalated: Open = async (r) => {
   return { id: e.output.talk as string, h };
 };
 
+/** The receiver of a signed-off version asks back from the task that
+ * reads it; the maker then answers. */
+const handed: Open = async (r) => {
+  await storeDoc(r, "creative-direction", 1, "signed-off",
+    { signOff: { by: "account-manager", date: DATE } });
+  const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
+    PERIOD);
+  if (!v.ok) throw new Error(v.message);
+  await marketingHandOverOpen(r.ports.store, v.view,
+    "2026-12-06T09:00:00.000Z");
+  const l = await r.ports.store.list(CLIENT, "consult", (c) =>
+    c.channel === "hand-over" && c.asker === "copywriter"
+    && c.ref?.artifact === "creative-direction");
+  const id = l.ok ? l.records[0]!.record.id : "";
+  const h = await runFor(r, "copywriter", "start", "copy-deliverable");
+  await call(h.host, "talk_close",
+    { talk: id, settled: false, words: "Which tone?" });
+  return { id, h };
+};
+
 const PROBES: Record<string, () => Promise<unknown>> = {
   ...SHARE_S,
   consult: probe(asked, "marketing-strategist"),
   escalation: probe(escalated, "creative-director"),
+  "hand-over": probe(handed, "creative-director"),
 };
 
 const LIST = JSON.parse(readFileSync(new URL(

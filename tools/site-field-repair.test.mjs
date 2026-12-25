@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { settledSaid } from './lib/site-testkit.mjs';
 import { repairFaults, repairField } from './site-field-repair.mjs';
 
 const from = { en: '## Old\n\nThe screens show a calendar.',
@@ -43,3 +44,27 @@ test('only the passage is asked for, gated and filed', async () => {
   const [filed] = JSON.parse(fs.readFileSync(file, 'utf8')).wording;
   assert.equal(filed.to.en, good.en);
 });
+
+test('an agent that asked confirms the passage before it is filed',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'repair-talk-'));
+    const file = path.join(dir, 'order.json');
+    fs.mkdirSync(path.join(dir, 'docs'));
+    fs.writeFileSync(path.join(dir, 'docs', 'website-copy.json'),
+      JSON.stringify({ envelope: {}, body: { pages: [{ english: from.en,
+        arabic: from.ar }] } }));
+    fs.writeFileSync(file, JSON.stringify({ records: [{
+      artifact: 'website-copy',
+      files: [path.join(dir, 'docs', 'website-copy.json')] }] }));
+    const ctx = { order: {}, cacheDir: path.join(dir, 'cache'),
+      seat: async ({ step, task }) => (step === 'talk-field'
+        ? settledSaid(task) : JSON.stringify(good)) };
+    const gate = async () => ({ approved: true, models: ['claude-x'] });
+    const r = await repairField(file, { ...ask, by: 'gulf-reader' },
+      { ctx, gate });
+    assert.equal(r.ok, true, r.faults.join('; '));
+    const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.equal(order.talks[0].state, 'confirmed');
+    assert.equal(order.talks[0].asker, 'gulf-reader');
+    assert.equal(order.wording[0].to.ar, good.ar);
+  });

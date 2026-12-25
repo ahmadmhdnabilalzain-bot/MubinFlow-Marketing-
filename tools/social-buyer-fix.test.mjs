@@ -49,6 +49,7 @@ function rig({ answer = YES, sort, write, pictures } = {}) {
         campaign: /IDEA/.test(req) ? { ...p.campaign, idea: 'Your own cake' }
           : p.campaign, caption: { en: 'Baked this morning.' } })) },
     buyer: async () => (calls.buyer++, answer), stranger: async () => null,
+    talkSeat: async () => 'The best version goes on.',
     ideas: async (a) => { calls.ideas.push(a);
       const n = calls.ideas.length;
       a.onChoice?.({ idea: { line: `Line ${n}`,

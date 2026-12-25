@@ -9,10 +9,12 @@ import { captureShots, screenList, shotsOf } from './capture.mjs';
 import { clearCarried, heldFaults } from './carried.mjs';
 import { baselineOf, faultsOf, measure, returnsOf } from './checks.mjs';
 import { directionsOf } from './directions.mjs';
-import { dirOf, fileRecord, guideFaults, lastOf, load } from './order.mjs';
+import { dirOf, fileRecord, guideFaults, lastOf, load, sha }
+  from './order.mjs';
 import { readOf, workOf, worldsOf } from './read.mjs';
-import { directorReview, pointsOf, ROUNDS } from './review.mjs';
-import { forget } from './seat.mjs';
+import { mendTalk, talksAt, wasRuled } from '../talk-seats.mjs';
+import { directorReview, lookSeats, pointsOf } from './review.mjs';
+import { DIRECTOR, forget, MAKER } from './seat.mjs';
 
 const seen = (rows) => ({ screens: rows.map((r) => ({ ...r,
   file: r.file })) });
@@ -24,33 +26,48 @@ function picturesOf(ctx, rows, ids) {
     { width: 1440 }].flatMap((o) => shotFiles(ctx.file, read, ids, o));
 }
 
+/** The talk on one part's faults: its maker makes it again, the director
+ * reads the screens again and alone confirms. */
 async function approved(ctx, rows) {
   const d = directionsOf(ctx.file).find((x) => x.id
     === lastOf(load(ctx.file), 'app-pick').pick);
+  const store = talksAt(path.join(dirOf(ctx.file), 'docs',
+    'app-judging-talks.json'));
   const returned = []; const left = [];
   for (const [part, ids] of Object.entries(GROUPS)) {
     let now = rows;
-    for (let round = 1; round <= ROUNDS + 1; round += 1) {
-      const faults = await directorReview(ctx, {
+    let round = 0;
+    const look = async () => {
+      round += 1;
+      return Object.values(await directorReview(ctx, {
         step: `app-judging-${part}-${round}`, ids,
         files: picturesOf(ctx, now, ids),
         what: `Finished screens of our client app (${ids.join(', ')}): `
           + 'light, dark, Arabic and desktop.',
         ask: `The approved direction: ${d.name}. ${d.idea} Are these true `
-          + 'to it and fit for release?' });
-      const list = Object.values(faults).flat();
-      if (!list.length) break;
-      if (!returned.includes(part)) returned.push(part);
-      if (round > ROUNDS) { left.push(part); break; }
-      await makePart(ctx, part, list);
-      const again = await measure(ctx, { screens: ids, log: ctx.log });
-      const back = returnsOf(faultsOf([...again.rows, ...again.probed],
-        baselineOf(readOf(ctx.file)), again.today));
-      if (back[part]) await makePart(ctx, part, back[part]);
-      now = (await measure(ctx, { screens: ids, log: ctx.log })).rows;
-    }
+          + 'to it and fit for release?' })).flat();
+    };
+    const first = await look();
+    if (!first.length) continue;
+    const talk = await mendTalk(store.talks, { id: `${ctx.order.job}/screens-${
+      part}/${sha(JSON.stringify(first)).slice(0, 8)}`, channel: 'app-look',
+    opener: DIRECTOR, answerer: MAKER, points: first, look,
+    remake: async (list) => { now = await remade(ctx, part, ids, list); },
+    up: lookSeats(ctx), save: store.save });
+    returned.push(part);
+    if (wasRuled(talk)) left.push(part);
   }
-  return pointsOf(returned, left);
+  return { points: pointsOf(returned, left), talks: store.talks };
+}
+
+/** One part made again for the director's faults, then for the checks. */
+async function remade(ctx, part, ids, list) {
+  await makePart(ctx, part, list);
+  const again = await measure(ctx, { screens: ids, log: ctx.log });
+  const back = returnsOf(faultsOf([...again.rows, ...again.probed],
+    baselineOf(readOf(ctx.file)), again.today));
+  if (back[part]) await makePart(ctx, part, back[part]);
+  return (await measure(ctx, { screens: ids, log: ctx.log })).rows;
 }
 
 /** Every screen at phone width, English, light and dark, as it is now. */
@@ -102,7 +119,8 @@ function keepShown(ctx, rows) {
 
 export async function judgeScreens(ctx) {
   const first = await measure(ctx, { log: ctx.log });
-  const points = [...await approved(ctx, first.rows), ...await mended(ctx)];
+  const screens = await approved(ctx, first.rows);
+  const points = [...screens.points, ...await mended(ctx)];
   // a stylesheet made again is checked again over the whole app
   const last = points.length ? await measure(ctx, { log: ctx.log }) : first;
   const open = returnsOf(faultsOf([...last.rows, ...last.probed],
@@ -116,6 +134,7 @@ export async function judgeScreens(ctx) {
   if (bare.length) throw new Error(bare.join('; '));
   const shown = keepShown(ctx, rows);
   fileRecord(ctx.file, { artifact: 'app-judging', role: 'creative-director',
+    talks: screens.talks,
     kind: 'review', points, shown, sha256s: lookShas(ctx.file),
     parts: PARTS, costUsd: ctx.spent.usd, scripted: ctx.scripted });
 }

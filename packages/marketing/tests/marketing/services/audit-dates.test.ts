@@ -13,7 +13,8 @@ const { marketingToolMeetingClose } = await import(
   "../../../src/marketing/services/toolhost-meeting-close");
 const { marketingToolSpendWatch } = await import(
   "../../../src/marketing/services/toolhost-report-spend");
-const { CLIENT, actAs, ask, callIdeas, meetingRig } = await import(
+const { CLIENT, actAs, ask, callIdeas, confirmDecisions, meetingRig }
+  = await import(
   "./mt1-kit");
 
 const NIGHT = "2026-12-06T21:00:00.000Z"; // 01:00 on 7 December in Dubai
@@ -36,7 +37,7 @@ async function spoken() {
 }
 
 const close = (id: string, due: string) => ({ client: CLIENT, meeting: id,
-  decisions: ["Go"], dissent: [], actions: [{ owner: "copywriter",
+  decisions: ["Go"], actions: [{ owner: "copywriter",
     what: "Write three headlines", due }] });
 
 describe("the Gulf day", () => {
@@ -52,6 +53,7 @@ describe("the Gulf day", () => {
     const a = ask(await marketingToolMeetingClose(env,
       close(id, "2026-12-07") as never));
     expect(a.ok, a.message).toBe(true);
+    await confirmDecisions(r, id);
     const l = await r.ports.store.list(CLIENT, "document",
       (d) => d.envelope.artifact === "meeting-notes");
     expect(l.ok && l.records[0]?.record.envelope.date).toBe("2026-12-07");

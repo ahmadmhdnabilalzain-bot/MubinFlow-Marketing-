@@ -24,7 +24,9 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
     (who) => {
       const task = mine.get(who === c.record.asker ? c.record.askerTask
         : c.record.consultTask);
-      return task && task.agent === who ? [{ kind: "start" as const,
+      // the short task of several hand-overs is stepped by talks-a
+      return task && task.agent === who
+        && task.key === c.record.id ? [{ kind: "start" as const,
         artifact: "consult" as never, version: task.version, period,
         key: c.record.id, by: who }] : [];
     }));

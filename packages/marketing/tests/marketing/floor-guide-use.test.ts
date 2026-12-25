@@ -9,7 +9,7 @@ import {
   type MarketingFloorCapture,
 } from "../../src/marketing";
 import {
-  checkerOn, edit, floorRoot, goodDraft, studyOf, verdicts, writerOn,
+  checkerOn, edit, floorRoot, goodDraft, studyOf, verdicts, writerOn, rulerOn,
 } from "./floor-guide-kit";
 
 const enc = new TextEncoder();
@@ -23,7 +23,7 @@ const at = (n: number) => ({ type: n, colour: n, layout: n, navigation: n,
 const written = async () => {
   const root = floorRoot();
   const sites = studyOf(root).sites;
-  const out = await marketingFloorGuidelines({ root,
+  const out = await marketingFloorGuidelines({ ruler: rulerOn(), root,
     writer: writerOn(() => JSON.stringify(goodDraft(sites))),
     checker: checkerOn((_, k) => verdicts(k.prompt)) });
   expect(out.status).toBe("accepted");
