@@ -655,6 +655,10 @@
   {
    "why": "the writer and director talk on the opening; makes nothing",
    "files": ["tools/lib/opening-talk.mjs"]
+  },
+  {
+   "why": "the producer's own sentence and its talk; makes nothing",
+   "files": ["tools/lib/site-used.mjs"]
   }
  ]
 }
