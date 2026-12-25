@@ -22,10 +22,9 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
    H, B, web, each on its judge's yes. Judges: tools 2eyGofKkN6RMWLfFJC,
    app 2ejzLyJih7An4ezfrB. RED OF OURS: orders stand blocked after a
    restart (host-pg, host-file; main passes): p1 2fb6Lf7Am818gLYsdC,
-   `w-talks-p2`. F 2g7pXfwnPEeM5j28bC keeps the table of reds. M
-   2f4mwkwaPS2J9Z1aG4 holds the big merge, `w-join-23-loops`. RULES: code
+   `w-talks-p2`. F 2g7pXfwnPEeM5j28bC keeps the table of reds. RULES: code
    writes no words for an agent; no ruling lifts a fault held by code; a
-   silent seat is asked three times, then held. FROZEN: P counts, R reads.
+   silent seat is asked three times, then held.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
    `w-services-only-five` d8efd334. Judge 2gWqNddtE8CPqP3A4U. NEW, FIRST:
    an agent's client brief has no job number, so payment never opens for a
@@ -36,11 +35,11 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
    mix 2hLXYKhrvyYV7NYHEW. GitHub, all packages: 2fJsWnxv1b2qqWE2mW.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` b7aa5d4a: 23 + loops, names 0;
-services tried on it, nine clashes ruled. Last: 17 shared files, w-talks-b2
-0888b3ba. Then: the eight names out of this file; done briefs
-deleted; PR 69 green; proof. TELL HIM: call costs; Arabic held; no reply
-door for comments; old faults. HE DECIDES: ad pictures; HubSpot and Zoho;
-online payment on shops; the terms' "we check our delivery" (websites only).
+clashes ruled. Then FROZEN (P counts, R reads); the eight names out of this
+file; done briefs deleted; PR 69 green; proof. TELL HIM: call costs; Arabic
+held; no reply door for comments; old faults. HE DECIDES: ad pictures; HubSpot
+and Zoho; online payment on shops; the terms' "we check our delivery"
+(websites only).
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
