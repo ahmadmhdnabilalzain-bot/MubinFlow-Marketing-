@@ -167,3 +167,13 @@ Map headers keep their first counts; m10 and m15 add the named cut
 lines to the lines listed, so a header cannot drift unnoticed. A
 lowered header and a missing held line were both tried: each turns its
 test red. All landed tests pass.
+
+## The business-kit and logo-designer exams read by meaning
+
+Rewritten onto what we sell, with their rubrics where one exists:
+business-kit S1, S3, S4 (stretch), scenarios 3, 5, 7, 10, B4, F7, F8,
+P3, W3-4, W4-3; questions F2 S1, M7 Q28 and Q31, D13 Q47, D39 Q4.
+Five J3 questions cited pages that are gone (Q16, Q18, Q21, Q23, Q33);
+each is now asked of a standing sector page, so the count stays. F7
+gained its own rubric. Logo-designer asks for logo work throughout;
+only stretch S2 changed (logo files for the client's wrap supplier).

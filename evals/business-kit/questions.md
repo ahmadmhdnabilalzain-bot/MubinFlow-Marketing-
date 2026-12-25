@@ -23,22 +23,27 @@ and 233 per cent. `document-typography.md` [S7910].
 Remove cell borders except thin group rules and add cell margins. `document-
 typography.md` [S7911].
 
-### Q16 What does the RFP list for a federal procurement?
-Dates, clarification route, the technical and financial offers required,
-evaluation criteria, scope, timeframe, requirements and terms. `tender-
-pack.md` [S7901].
+### Q16 (selection) A contractor has nine projects. Where do they go?
+More than six: the project slides form an appendix and the main body
+shows a table of them. `sector-contracting.md`.
 
-### Q18 A crest's minimum height and clear space in that guide?
-15 mm high, clear space 0.5X where X is the crest height. `sector-
-government.md` [S7904].
+### Q18 (expert) A clinic sends before-and-after images for the deck. What
+happens before the client sees a proof?
+Mark each `to confirm` and send it to `compliance`; the client with its
+facility manager and medical director confirms, the agency does not
+decide. `sector-health.md`.
 
-### Q21 Who holds the permit figures for a real estate piece?
-The client or broker; the designer reserves space and the QR. `sector-real-
-estate.md`.
+### Q21 (selection) A distributor asks for its price list on the slides.
+What goes there instead?
+A price-list request route: a named person, a WhatsApp number or a QR to
+a request page. A price list is never printed in the presentation.
+`sector-trade.md`.
 
-### Q23 What does Ministerial Decision 245 of 2024 concern?
-The unit price of certain consumer goods, displayed by retail stores. `sector-
-retail.md` [S7912].
+### Q23 (expert) An accounting firm wants "saved a client 20 per cent". When
+may the slide say it?
+Only with the client's figure, the period and permission; no result is
+implied otherwise, and the case stays anonymous unless the other party
+consents. `sector-professional-services.md`.
 
 ### Q25 What two files make a Word template and one with macros?
 A .dotx file; .dotm with macros. `office-templates.md` [S7917].
@@ -64,9 +69,11 @@ About 68. Never print it. `image-rules.md` (`ppi 800 600 297 210`).
 ### Q31 Hero photo 1600 x 1067 px at 210 x 140 mm: 300 ppi? Usable?
 194 ppi: below 300, above the 150 floor; note the exception. `image-rules.md`.
 
-### Q33 What do you do with numbers after the auditor signs off?
-Freeze; no change without the client's finance lead's written note. `annual-
-report-structure.md`.
+### Q33 (selection) A hotel has poor photography. Does its deck still lead
+with the place?
+No: ask for better pictures of the real place or lead with something
+else; a generated picture never stands for their rooms.
+`sector-hospitality.md`.
 
 ### Q34 A 120-page report in Word: what keeps edits stable?
 Styles-driven formatting with five sizes; no manual size changes. `document-

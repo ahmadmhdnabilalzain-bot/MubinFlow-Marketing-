@@ -110,8 +110,8 @@ Digital simulates spot colours by a CMYK mix: ask the printer to print a
 swatch and approve the swatch, not the number; for exactness move to
 offset with a spot ink. `library/f2/colour-and-proofs.md`.
 
-### S1 (selection) 150 invitations, each with a guest name and table
-number. Process?
+### S1 (selection) 150 business cards, each with a different person's
+name and mobile. Process?
 Digital toner (or Indigo): no plates, a per-copy name. Not offset: every
 copy is the same, so names need a second run. Not screen: no variable
 data. `library/f2/print-processes.md`.

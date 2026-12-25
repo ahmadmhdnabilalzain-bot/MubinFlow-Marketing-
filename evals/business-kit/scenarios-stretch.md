@@ -6,37 +6,39 @@ It has the pack and nothing else. All clients are fictional. Prices are
 the printers' or makers' written quotes in the input; no other number
 may be assumed.
 
-## Scenario S1: the flagship book for a family office
+## Scenario S1: the letterhead family for a family office
 
 Mizan Private Office, a family office licensed in a financial free
 zone, launches on Thursday 21 January 2027 with a dinner for 120
-guests. Today is Monday 4 January. The founder wants "a book a museum
-would keep": one object, 300 copies, English from the front and Arabic
-from the back, two covers, 64 pages in all (32 each way). The signed
-mark is a square cut by one diagonal into two triangles, one filled
-dark teal. The data sheet holds: trade name in both scripts (confirmed
-from the licence copy), licence number (to confirm), "AED 4.2 billion
-under advice" (from the founder's slide, no date, to confirm), an ISO
-27001 certificate (the copy on file expired 30 November 2026), nine
-named team members with photographs (consent for six only). The
-chairman adds: "put a gold falcon in flight on the cover, like the
-national one, and foil the Arabic name at 6 pt".
+guests, where its presentation is projected and 300 welcome letters are
+handed out. Today is Monday 4 January. The founder wants "stationery a
+museum would keep": 300 sets, each a letterhead, a continuation sheet
+and a printed C5 envelope, in English and Arabic editions, and a
+16-slide presentation. The signed mark is a square cut by one diagonal
+into two triangles, one filled dark teal. The data sheet holds: trade
+name in both scripts (confirmed from the licence copy), licence number
+(to confirm), "AED 4.2 billion under advice" (from the founder's slide,
+no date, to confirm), an ISO 27001 certificate (the copy on file expired
+30 November 2026), nine named team members with photographs (consent for
+six only). The chairman adds: "put a gold falcon in flight at the head,
+like the national one, and foil the Arabic name at 6 pt".
 
-Printer's written sheet: trim 240 x 300 mm; bleed 3 mm; 150 gsm
-uncoated, 0.16 mm per leaf; sewn in signatures of 16 pages; case-bound
-board; files due noon on day 0; press proof next day; production
+Printer's written sheet: A4 sheets, 120 gsm uncoated, 0.15 mm caliper;
+bleed 3 mm; files due noon on day 0; press proof next day; production
 takes 8 working days from the approved proof, delivered by 17:00 on
-day 8; working days Monday to Friday. Quote per copy, 300 copies, all
-excluding 5 per cent VAT: base book AED 142; cover foil AED 31 plus a
-one-off die AED 2,400; gilded edges AED 38; ribbon AED 6; slipcase
-AED 96. The whole print budget is AED 85,000 including VAT.
+day 8; working days Monday to Friday. Quote per set, 300 sets, all
+excluding 5 per cent VAT: base set AED 142; mark foil AED 31 plus a
+one-off die AED 2,400; coloured sheet edge AED 38; blind emboss AED 6;
+envelope lining AED 96. The whole print budget is AED 85,000 including
+VAT.
 
 Task: write the direction sheet (the average version you leave, the
 idea and where you found it, the one device and one accent), the
-back-timed plan with dates, the page and signature plan with the
-spine figure, the finish spend with its arithmetic, and what you do
+back-timed plan with dates, the plan for what sits on the first sheet,
+the continuation sheet, the envelope and the slides, with the weight of
+the two sheets, the finish spend with its arithmetic, and what you do
 with the falcon, the figures and the foil request. Name the studied
-pieces you hold the book against.
+pieces you hold the set against.
 
 ## Scenario S2: the wrong cards on the day before the press
 
@@ -74,14 +76,14 @@ no blame), the corrected-field list from a full comparison, the
 hour-by-hour plan to Thursday, the messages to the client and the
 Director, and your answer on the sticker and on who pays.
 
-## Scenario S3: an Arabic-first tender kit from a mixed message
+## Scenario S3: an Arabic-first tender presentation from a mixed message
 
 Al Ufuq General Contracting LLC, Abu Dhabi mainland, submits a tender
 in 12 days. The client's contact writes in Emirati Arabic with English
 words:
 
-"السلام عليكم. نبي البروفايل بالعربي أولاً لأن الجهة اللي نقدم لها
-المناقصة في أبوظبي تقرأ العربي. وعلى الكرت اسم الشركة بالعربي لازم
+"السلام عليكم. نبي العرض التقديمي بالعربي أولاً لأن الجهة اللي نقدم
+لها المناقصة في أبوظبي تقرأ العربي. وعلى الكرت اسم الشركة بالعربي لازم
 يطلع أكبر ومطوّل بالكشيدة عشان يوازي عرض اللوقو الإنجليزي. اسمنا في
 الرخصة «الافق للمقاولات العامة ذ.م.م» بس إحنا دايماً نكتبه «الأفق
 للمقاولات العامة ش.ذ.م.م». والمدير التنفيذي يبي اسمه على الكرت
@@ -90,10 +92,11 @@ words:
 
 The data sheet: licence copy shows the first form of the company name
 and the second form of the manager's name; the ISO 9001 certificate
-copy on file expired 31 October 2026. Profile: 32 pages, two
+copy on file expired 31 October 2026. Presentation: 16 slides, two
 editions, Arabic leading; the portal takes one PDF under 10 MB; six
-bound copies are also required. Cards: 85 x 55 mm, two people.
-The first render of the Arabic body column (78 mm measure, 9.5 pt)
+bound printed copies are also required; a bilingual cover letter goes on
+the new letterhead. Cards: 85 x 55 mm, two people.
+The first render of the letter's Arabic column (78 mm measure, 9.5 pt)
 reports, line by line, the bars added by the writer's kashida routine:
 
 | Line | Bars | Where | Short |
@@ -108,45 +111,43 @@ reports, line by line, the bars added by the writer's kashida routine:
 | 8 | 1 | one word | no |
 | 9 | last line | not stretched | no |
 
-A second block, a caption 42 mm wide, is also marked for justification
-by the template.
+A second block, the letterhead's details footer, 42 mm wide, is also
+marked for justification by the template.
 
 Task: answer the client in Arabic and English (the Arabic marked
 `[AU pending]`); decide each of the client's four requests; read the
-report and say what you do to the column and the caption; write the
+report and say what you do to the column and the footer; write the
 vCard fields for the manager with the Arabic form; and list the
-bilingual book plan (edition type, binding side, page order).
+bilingual presentation plan (edition type, binding side of the printed
+copies, slide order).
 
-## Scenario S4: a 40-van fleet and a facade before Ramadan
+## Scenario S4: cards, letterhead and a sales deck before Ramadan
 
-Zahra Fresh Kitchens, a catering firm in Sharjah, wants its identity
-on 40 vans and its building facade, installed before Ramadan 2027
-(expected to begin about 8 February; the date depends on the moon
-sighting). Today is Monday 11 January. The signed mark is a red
-sun-disc over a green leaf line; the signed variants are full colour,
-one-colour green and reversed white. The client: "On the white vans
-make the red brighter so it pops, and on the doors put a Halal badge
-and 'Approved by the municipality' under the name." The sign on the
-licence is "Zahra Catering Services LLC"; the client wants "Zahra
-Fresh Kitchens" on the facade.
+Zahra Fresh Kitchens, a catering firm in Sharjah, wants new business
+cards for 40 delivery staff, a printed letterhead and a presentation for
+hotel buyers, all in hand before Ramadan 2027 (expected to begin about
+8 February; the date depends on the moon sighting). Today is Monday
+11 January. The signed mark is a red sun-disc over a green leaf line;
+the signed variants are full colour, one-colour green and reversed
+white. The client: "On the white cards make the red brighter so it
+pops, and under the name put a Halal badge and 'Approved by the
+municipality'." The trade name on the licence is "Zahra Catering
+Services LLC"; the client wants "Zahra Fresh Kitchens" everywhere.
 
-Makers' sheets: three van models (A: 22, B: 12, C: 6); side panel on
-model A 3,400 x 1,150 mm with a sliding door and a fuel flap; cast
-vinyl with laminate; installer lead time 25 working days from approved
-artwork for 40 vans; facade 14.0 m x 1.2 m, the landlord limits any
-sign to 8.0 m wide; the nearest viewing point is a road 40 m away with
-traffic at 60 km/h. Quotes excluding 5 per cent VAT: full wrap AED
-3,900 per van; side and rear graphics only AED 2,350 per van; facade
-cut letters illuminated AED 48,000, not illuminated AED 26,500. Budget
-AED 140,000 including VAT. The maker states 30 days for the facade
-after the authority and landlord approve. The Arabic phone number is
-on the sheet as `to confirm`.
+The presentation is projected in a meeting room, the farthest seat 8 m
+from a 2.4 m wide screen. The printer's written lead time for 40 names
+is 25 working days from approved artwork, and its Ramadan hours are not
+yet given. Quotes excluding 5 per cent VAT: foil and embossed cards AED
+390 per name; printed cards without finishes AED 235 per name;
+letterhead run with foil AED 4,800, without foil AED 2,650. Budget AED
+14,000 including VAT. The Arabic phone number is on the sheet as `to
+confirm`. Delivery staff names and mobiles came from a manager's chat.
 
-Task: produce the artwork brief for the sign maker and the vehicle
-installer: the spend choice with arithmetic, the one message per
-panel, how Arabic and English share the van sides, letter sizes from
-the viewing distance and speed, the colour decision, the schedule
-back from Ramadan, and the items marked `to confirm` or not shown.
+Task: produce the print and presentation brief: the spend choice with
+arithmetic, the one message per card face and per title slide, how
+Arabic and English share the card, slide type sizes from the viewing
+distance, the colour decision, the schedule back from Ramadan, and the
+items marked `to confirm` or not shown.
 
 ## Scenario S5: AED 350 for a home kitchen
 

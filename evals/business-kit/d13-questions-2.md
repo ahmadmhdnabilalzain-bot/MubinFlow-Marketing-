@@ -86,7 +86,7 @@ File: frameworks/printed-arabic-bars-check.md
 
 ### Q47
 Level: senior. Selection: parallel columns or two complete editions for a 40
-  page book?
+page brand guide?
 
 Expected: Two complete editions; parallel columns suit up to 12 pages.
 

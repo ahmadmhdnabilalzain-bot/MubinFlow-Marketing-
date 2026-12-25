@@ -24,7 +24,7 @@ names and one job title shown in both languages. Write the `FN`, `N`
 and `TITLE` lines with their parameters, and say what breaks if the
 Arabic `N` carries no `ALTID`.
 
-## Scenario W3-4: matt-laminated folders on coated board
+## Scenario W3-4: matt-laminated business cards on coated board
 
 The printer's sheet says "coated board, matt OPP film, ISO Coated v2".
 Name the data set for the proof and the data set the printer measures

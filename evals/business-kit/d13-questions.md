@@ -1,4 +1,4 @@
-# Questions (D13, print, signs and kit items): business kit
+# Questions (D13, print and kit items): business kit
 
 Answer from the pack alone. Each shows the expected answer and file.
 Level: basic, senior or expert. Selection questions are marked.

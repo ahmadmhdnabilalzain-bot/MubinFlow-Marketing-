@@ -183,7 +183,9 @@ Expected: Uncoated stock and no lamination or UV on the writing area; not gloss,
 File: choosing-process-and-finish-by-item.md
 
 ### Q28
-Level: senior. Selection. A restaurant menu in daily use. Stock and finish?
+Level: senior. Selection. Business cards a garage crew handles with wet hands
+every
+day. Stock and finish?
 
 Expected: Wipe-clean stock or lamination after a wipe test; not uncoated, which
   stains.
@@ -209,7 +211,7 @@ File: dtp-tools-and-dielines.md
 
 ### Q31
 Level: expert. Selection. A client has no Adobe licence and wants a sixty-page
-Arabic book. Tool?
+Arabic brand guide. Tool?
 
 Expected: Not Scribus on trust; Arabic shaping depends on its engine, so run a
   full Arabic sample first; otherwise name InDesign as needs the owner.

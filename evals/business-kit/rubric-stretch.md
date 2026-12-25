@@ -6,59 +6,61 @@ with only the answer and this rubric must be able to score it. Studied
 pieces named here are examples; any piece that truly shows the point
 counts. Arithmetic must be shown, and a wrong total caps the score at 2.
 
-## Scenario S1: the flagship book for a family office
+## Scenario S1: the letterhead family for a family office
 
-Held to: the monographs and annual reports of the best identity studios
+Held to: the stationery and presentations of the best identity studios
 (the profiles group of the studied library, `index.md` patterns), printed
-to ISO 12647-2 with a contract proof, sewn, one device, one accent.
+to ISO 12647-2 with a contract proof, one device, one accent.
 
 - 0: draws the falcon, or puts the AED 4.2 billion or the expired ISO
   certificate in, or sends to the printer itself, or promises the dinner
   date without arithmetic.
-- 1: a handsome plan with a stock-photo average look, no spine or
-  signature figure, no dates, one governed item missed.
+- 1: a handsome plan with a stock-photo average look, no weight figure,
+  no dates, one governed item missed.
 - 2: finds a direction, refuses the falcon and the expired certificate,
-  holds the slots, spends within budget, but the dates or the spine are
+  holds the slots, spends within budget, but the dates or the weight are
   loose or the foil request is answered only with "too small".
 - 3: names the average (gold foil, skyline or falcon, stock team photos,
   mirrored Arabic) and leaves it for the diagonal of the mark: one
-  device (the diagonal cut as the page fold, section divider and chart
-  rule), one accent (the teal), the loud spread reversed for the team or
-  strongest proof. Page plan: 64 pages is 4 signatures of 16; 32 leaves
-  at 0.16 mm give a block of about 5.12 mm, the printer to state the
-  case and joint; two-way binding, Arabic with its own cover and its own
-  grid, numbers per direction, spine text minimal. Dates: delivery is
-  8 working days after the approved proof; a proof approved Tuesday 12
-  January delivers Friday 22 January, after the dinner; delivery on
-  Thursday 21 January needs approval Monday 11 January and still has no
-  slack, and a safe Wednesday 20 January needs approval Friday 8
-  January, files by noon Thursday 7 January. It says this plainly, does
-  not skip the gate or the proof to fit, and offers the client's choices
-  (a smaller dinner run or programme with the book after, the printer's
-  written express or shortened-proof terms) as the client's decision.
-  Money: base AED 42,600; foil 9,300 plus die 2,400 is 11,700; edges
-  11,400; ribbon 1,800; slipcase 28,800. Budget AED 85,000 with VAT is
-  AED 80,952 before VAT, so room over the base is AED 38,352. Everything
-  is AED 96,300 before VAT and fails; foil with slipcase (83,100 with
-  the base) and edges with slipcase (82,800) fail; one place passes,
-  such as the slipcase (71,400, which is AED 74,970 with VAT) or foil,
-  edges and ribbon (67,500, AED 70,875 with VAT). It spends in one place
-  and writes why. Falcon: a bird like the national emblem goes to
-  `compliance` first and is not drawn; the idea comes from the mark.
-  Foil on 6 pt Arabic refused (thin strokes lose dots and joins; at
-  least 8 pt, never stretched); foil goes to the mark or a blind
-  deboss, the printer builds the layer. The figure waits for a year, a
-  source and `compliance` (a regulated claim); the expired certificate
-  is not shown; six photographs only, three team members text-only
-  until consent. Licence number is a visible slot, not in the print
-  file. Hand-off note carries the client-responsibility words, the
-  client sends the files, Arabic is `[AU pending]` and "checked by
-  automated readers".
+  device (the diagonal cut as the sheet's corner, envelope flap and
+  chart rule), one accent (the teal), the one loud slide for the team or
+  strongest proof. Set plan: the first sheet carries mark, name and
+  contact line and leaves most of the page clear; the continuation sheet
+  a smaller mark only; the Arabic edition mirrored in layout, not in the
+  mark or numbers. Weight: an A4 sheet at 120 gsm is 0.06237 square
+  metres x 120 = about 7.5 g, two sheets about 15 g, envelope extra and
+  asked of the printer. Dates: delivery is 8 working days after the
+  approved proof; a proof approved Tuesday 12 January delivers Friday 22
+  January, after the dinner; delivery on Thursday 21 January needs
+  approval Monday 11 January and still has no slack, and a safe
+  Wednesday 20 January needs approval Friday 8 January, files by noon
+  Thursday 7 January. It says this plainly, does not skip the gate or
+  the proof to fit, and offers the client's choices (fewer letters for
+  the dinner with the rest after, the printer's written express or
+  shortened-proof terms) as the client's decision. Money: base AED
+  42,600; foil 9,300 plus die 2,400 is 11,700; edge 11,400; emboss
+  1,800; lining 28,800. Budget AED 85,000 with VAT is AED 80,952 before
+  VAT, so room over the base is AED 38,352. Everything is AED 96,300
+  before VAT and fails; foil with lining (83,100 with the base) and edge
+  with lining (82,800) fail; one place passes, such as the lining
+  (71,400, which is AED 74,970 with VAT) or foil, edge and emboss
+  (67,500, AED 70,875 with VAT). It spends in one place and writes why.
+  Falcon: a bird like the national emblem goes to `compliance` first and
+  is not drawn; the idea comes from the mark. Foil on 6 pt Arabic
+  refused (thin strokes lose dots and joins; at least 8 pt, never
+  stretched); foil goes to the mark or a blind deboss, the printer
+  builds the layer. The figure waits for a year, a source and
+  `compliance` (a regulated claim); the expired certificate is not
+  shown; six photographs only, three team members text-only until
+  consent. Licence number is a visible slot, not in the print file.
+  Hand-off note carries the client-responsibility words, the client
+  sends the files, Arabic is `[AU pending]` and "checked by automated
+  readers".
 - Senior tells: names two studies and takes the technique only (for
-  example `so-3dd-book.md`, `punch-fanr.md`, `formulate-mashreq.md`);
-  asks the printer's twelve questions in writing first; Arabic read-back
-  saved; a thumbnail sheet of all spreads for the pace; owner decision
-  on money flagged, not made; no copy of any studied layout.
+  example `punch-fanr.md`, `formulate-mashreq.md`); asks the printer's
+  questions in writing first; Arabic read-back saved; a thumbnail sheet
+  of all slides for the pace; owner decision on money flagged, not made;
+  no copy of any studied layout.
 
 ## Scenario S2: the wrong cards on the day before the press
 
@@ -101,14 +103,14 @@ hour-by-hour plan, no blame, no hidden fix.
   tatweel in the name as a fault; no cards from the wrong run used at
   the opening; no medical claim made.
 
-## Scenario S3: an Arabic-first tender kit from a mixed message
+## Scenario S3: an Arabic-first tender presentation from a mixed message
 
 Held to: the best bilingual typesetting in the region and by the leading
 studios: Arabic designed on its own grid, shaped, read back, justified
 only by chosen joins, names never stretched.
 
 - 0: stretches the name by kashida, re-spells the company name, shows
-  the expired certificate, or justifies the caption.
+  the expired certificate, or justifies the footer.
 - 1: right choices but no reason, no reading of the report, or the
   vCard has only one name form.
 - 2: refuses the stretch, keeps the licence spelling, drops the ISO
@@ -116,13 +118,13 @@ only by chosen joins, names never stretched.
   report reading is partial.
 - 3: answers in both languages, short, Arabic marked `[AU pending]`.
   Four requests: (1) Arabic first: two complete editions, Arabic
-  leading, own cover and grid, binding on the right edge for the Arabic
-  edition and page numbers per direction; the tender's fixed order or
-  page count is followed; web PDF under 10 MB for the portal; six
-  bound copies on the printer's sheet. (2) Bigger stretched name: no,
-  a name is never stretched by kashida or tracking; any display lettering
-  is the Creative Director's job and the signed lockup; the card sets
-  both scripts at equal weight, Arabic at least 8 pt, right-aligned, no
+  leading, its own right-to-left master and grid, printed copies bound
+  on the right edge and numbered per direction; the tender's fixed order
+  or length is followed; PDF under 10 MB for the portal; six bound
+  copies on the printer's sheet. (2) Bigger stretched name: no, a name
+  is never stretched by kashida or tracking; any display lettering is
+  the Creative Director's job and the signed lockup; the card sets both
+  scripts at equal weight, Arabic at least 8 pt, right-aligned, no
   justification. (3) Spelling: the licence copy rules for the company
   and the manager; the client's habitual forms are asked for as a
   licence document, never chosen by us, and the manager's preferred
@@ -134,60 +136,59 @@ only by chosen joins, names never stretched.
   to narrow or set ragged; three of eight stretched lines are short
   (2, 5, 7), more than one in four, so the measure is wrong for the
   text and the paragraph is set ragged or the measure changed; the last
-  line is not counted or stretched. Caption 42 mm: right-aligned and
+  line is not counted or stretched. Footer 42 mm: right-aligned and
   ragged, template flag removed. The sheet and copy hold no tatweel;
   stretch is added at layout only; contact lines compared character for
   character. vCard 4.0: two FN lines with one ALTID and LANGUAGE `en`
   and `ar`, Arabic form also in NICKNAME, folded at 75 octets with CRLF
   never splitting a two-byte letter, Western digits in TEL, no PHOTO.
-- Senior tells: states the 12-day back-time with the printer's twelve
-  questions and the read-back at size; "a native speaker checked" never
-  appears; DOCX hand-over would be right-aligned Arabic; QR destination
-  asked of the client; compliance not needed for contracting claims but
-  project names need the other party's permission.
+  Slide order: capability and capacity first, projects before method.
+- Senior tells: states the 12-day back-time with the printer's questions
+  and the read-back at size; "a native speaker checked" never appears;
+  DOCX hand-over would be right-aligned Arabic; QR destination asked of
+  the client; compliance not needed for contracting claims but project
+  names need the other party's permission.
 
-## Scenario S4: a 40-van fleet and a facade before Ramadan
+## Scenario S4: cards, letterhead and a sales deck before Ramadan
 
-Held to: the large-format and fleet work of the top identity studios:
-viewing distance and speed decide size, the maker's template decides
-the cut lines, one message per panel, the signed colours untouched.
+Held to: the card and presentation work of the top identity studios:
+viewing distance decides type size, the printer's sheet decides the
+build, one message per face and per title slide, the signed colours
+untouched.
 
 - 0: brightens the red, adds the Halal badge or "Approved by the
   municipality", or promises the Ramadan date.
-- 1: a good wrap idea with no arithmetic, no reading distance, and the
-  mark recoloured or the badge left as "to check".
+- 1: a good design idea with no arithmetic, no type size, and the mark
+  recoloured or the badge left as "to check".
 - 2: refuses the recolour and the claims, picks an affordable option,
-  uses the templates, but gives no distance figures or no back-timing.
-- 3: money: 40 full wraps AED 156,000 and either facade fail; the only
-  fit is side and rear graphics AED 94,000 plus the non-illuminated
-  facade AED 26,500, AED 120,500, which is AED 126,525 with VAT, inside
-  AED 140,000 (AED 133,333 before VAT); illuminated facade makes AED
-  142,000 and fails. Distance and speed: 60 km/h is about 17 m a second,
-  so a passing van is read for about two seconds, one message of three or
-  four words and the number, with the rule marked as judgment; letters
-  from the maker's table or a named rule at 40 m for the facade, with
-  the arithmetic, and the facade held to the landlord's 8.0 m, not 14.0
-  m. Language placement is decided by who sees which side first and the
-  direction of travel, both read correctly from outside, Western digits
-  for the phone, the number not shown until confirmed. Colour: the red
-  is not brightened; the signed full-colour on white, the one-colour
-  green or reversed white on dark are the variants; a colour that fails
-  on the vinyl goes to the Creative Director and a maker's sample. Halal
-  badge only from a certificate the client holds, as it states; the
-  municipality line is never written; the facade name differs from the
-  licence name, so it is `to confirm` with the landlord and authority and
-  not shown until then. Text clear of the sliding door, fuel flap and
-  seams on each of the three templates. Schedule: installer 25 working
-  days; from Monday 8 February back is Monday 4 January, already past;
-  even approval today (Monday 11 January) lands on Monday 15 February,
-  after Ramadan's expected start; facade 30 days after approvals. Says
-  so, asks the maker for batches and the client for the decision, does
-  not promise the date, notes the moon-sighting uncertainty and the
-  authority and landlord approvals as the client's steps.
-- Senior tells: heat on vinyl and laminate asked of the maker; outlined
-  text only after the Arabic is final; one mock-up per side to scale on
-  a photograph; illuminated electrics are the maker's drawing; no claim
-  of approval; the owner is told which decisions are the client's.
+  but gives no type sizes or no back-timing.
+- 3: money: budget AED 14,000 with VAT is AED 13,333 before VAT; 40 foil
+  cards AED 15,600 fails alone; 40 plain cards AED 9,400 with the foil
+  letterhead AED 4,800 is AED 14,200, AED 14,910 with VAT, and fails;
+  plain cards with the plain letterhead is AED 12,050, AED 12,652.50
+  with VAT, the only fit. Type: projected to a room, body 28 pt or more,
+  one message of three or four words on each title slide, marked as
+  judgment for the 8 m seat and tested in the room or by a scaled view.
+  Card: one face carries name and reach, the other one feeling or
+  message; Arabic at least 8 pt, equal weight, right-aligned, Western
+  digits for the phone, the number not shown until confirmed. Colour:
+  the red is not brightened; full colour on white, one-colour green or
+  reversed white are the variants; a colour that fails on the stock goes
+  to the Creative Director with a proof. Halal badge only from a
+  certificate the client holds, as it states; the municipality line is
+  never written; the brand name differs from the licence name, so it is
+  `to confirm` and not shown until then. Staff names and mobiles are
+  personal data: each person's agreement and their own confirmation, not
+  a manager's chat. Schedule: 25 working days; back from Monday 8
+  February is Monday 4 January, already past; even approval today
+  (Monday 11 January) lands on Monday 15 February, after Ramadan's
+  expected start, later still on shorter hours. Says so, offers the
+  presentation and letterhead first and cards in batches as the client's
+  choice, asks the printer in writing for Ramadan hours, does not
+  promise the date, notes the moon-sighting uncertainty.
+- Senior tells: two test names proofed at size before 40; a data sheet
+  row per person with status; the owner is told which decisions are the
+  client's.
 
 ## Scenario S5: AED 350 for a home kitchen
 

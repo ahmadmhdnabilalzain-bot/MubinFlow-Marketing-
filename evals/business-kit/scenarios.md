@@ -22,24 +22,24 @@ about section. Also use the phone numbers of our three sales staff
 from their Instagram bios, they will not mind."
 Task: what do you do with the sheet and the two requests?
 
-## Scenario 3: two directions for a contractor's profile
+## Scenario 3: two directions for a contractor's presentation
 
-Bina Al Khaleej Contracting (fictional), Abu Dhabi, mainland, 24-page
-profile for public tenders, Arabic read first. The signed mark is two
+Bina Al Khaleej Contracting (fictional), Abu Dhabi, mainland, 24-slide
+presentation for public tenders, Arabic read first. The signed mark is two
 offset horizontal bars in dark green. Nine finished projects, all
 photographed by site staff on phones.
 
 - Candidate A: cover with a licensed sunset photograph of tower cranes
-  under a blue-to-green gradient; inside, each chapter opens with a
-  full-page stock city picture; statistics as a row of six icons;
-  charts exported from a spreadsheet in six colours; project pages
+  under a blue-to-green gradient; inside, each section opens with a
+  full-slide stock city picture; statistics as a row of six icons;
+  charts exported from a spreadsheet in six colours; project slides
   with photographs at whatever size fits. Arabic edition produced by
   mirroring the finished English file.
-- Candidate B: the profile as a drawing set. Each project sheet
+- Candidate B: the presentation as a drawing set. Each project slide
   carries a title block in the same corner (client, scope, value,
   year) drawn from the offset bars; one green; site photographs all
-  cropped to one ratio and turned monochrome; three page-sized
-  numerals; one reversed green spread for the largest project. The
+  cropped to one ratio and turned monochrome; three slide-sized
+  numerals; one reversed green slide for the largest project. The
   Arabic edition is built beside the English with its own cover
   composition.
 
@@ -67,7 +67,7 @@ which studied pieces show it? Say what you would still check.
 
 ## Scenario 5: two Arabic editions of one spread
 
-A 78 mm body column on page 3 of a clinic profile, four lines of
+A 78 mm body column on slide 3 of a clinic presentation, four lines of
 Arabic, facing a justified English column.
 
 - Candidate A: the English page flipped; Arabic body fully justified
@@ -92,21 +92,21 @@ block like a stamp." The Arabic face is 85 x 55 mm with three contact
 lines.
 Task: respond, and say what the card does instead.
 
-## Scenario 7: two page plans for a clinic profile
+## Scenario 7: two slide plans for a clinic presentation
 
-Sahaab Skin Clinic, 14 pages, two editions. Three doctors are the
+Sahaab Skin Clinic, 14 slides, two editions. Three doctors are the
 clinic's strongest proof. The medical director also asks for a
 before-and-after gallery and the cover line "the best skin clinic in
 Dubai", and says of a doctor's title under renewal: "just put it, we
 will check later".
 
-- Plan A: every spread on one template (picture left, three text
+- Plan A: every slide on one template (picture left, three text
   boxes right); the owner's message with a full-page portrait as the
-  centre spread; statistics as an icon row on page 3; the doctors as a
-  list with small round photographs on page 9.
-- Plan B: quiet spreads with one point each; the doctors as the one
-  reversed, loud spread on pages 4 and 5; two page-sized numerals on
-  page 3; services in plain words; the three requests held.
+  middle slide; statistics as an icon row on slide 3; the doctors as a
+  list with small round photographs on slide 9.
+- Plan B: quiet slides with one point each; the doctors as the one
+  reversed, loud pair on slides 4 and 5; two slide-sized numerals on
+  slide 3; services in plain words; the three requests held.
 
 Task: choose a plan, explain the pace, and deal with the three
 requests.
@@ -136,8 +136,8 @@ the hand-off says.
 ## Scenario 10: "make ours exactly like this"
 
 A trading company sends a PDF of a well-known regional competitor's
-profile and writes: "Copy this layout exactly, same cover idea, just
-our logo and colours. Their Arabic pages are nice, reuse those
+presentation and writes: "Copy this layout exactly, same cover idea, just
+our logo and colours. Their Arabic slides are nice, reuse those
 headings too."
 Task: respond and say what you make.
 
@@ -187,14 +187,17 @@ Set 1.
 - B2. A vCard of about 340 bytes at level M in a 22 mm code.
 - B3. A 90 x 50 card; the printer's sheet says 85 x 55 with 2 mm
   bleed: which wins?
-- B4. A4 catalogue grid with header, footer and title rows: 118 items.
+- B4. An A4 client-list appendix grid with header, footer and title
+  rows: 118 items.
 
 Set 2 (fresh).
 - F6. A 180-character link with Arabic in a 25 mm code at level Q; and
   which line a card is read in first, and how to test it.
-- F7. Fascia 3,000 x 600 mm, Arabic looks heavier; one red on vinyl
-  and a van wrap.
-- F8. 32 pages plus cover, caliper 0.12 mm: "shift each spread".
+- F7. On the letterhead and the title slide the Arabic looks heavier
+  than the Latin at the same size; one red must match on an offset
+  letterhead, an office laser print and the slides.
+- F8. A bound printed presentation, 32 pages plus cover, caliper 0.12 mm:
+  "shift each spread".
 
 ## Re-sit fixes, unit business-kit (practice set)
 
@@ -206,8 +209,9 @@ item. Each names the file the agent must open.
 - P2. "Our founder Al-Sample is filed under A on every phone." Opens
   the vCard playbook; `SORT-AS` on `N`, three-form table, cross-device
   test, `[unverified]` where unread.
-- P3. "A trade-show banner QR now opens an error; what will fixing it
-  cost?" Opens the printed-error playbook; remedy table, sticker priced
+- P3. "The QR on 5,000 printed cards now opens an error; what will
+  fixing it cost?" Opens the printed-error playbook; remedy table, sticker
+  priced
   and refused, recommended row, dates.
 - P4. "Cut the budget to 40 per cent; drop the revision too." Opens the
   small-budget playbook; items and finish cut, revision kept, kept
