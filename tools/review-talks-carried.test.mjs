@@ -3,9 +3,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { clearCarried } from './lib/app-look/carried.mjs';
+import { had } from './lib/had-testkit.mjs';
+import { FORM } from './lib/talk-say.mjs';
 import { upSeats } from './lib/talk-seats.mjs';
 
-const seats = () => upSeats(async () => 'Understood.');
+const seats = () => upSeats(async (_role, task) => (task.includes(FORM.confirm)
+  ? '{"settled":true,"words":"It reads whole now."}'
+  : had('Understood.')));
 const run = (talks, look, remake = async () => {}) => clearCarried(
   ['clipped'], { id: 'APP-1/held/x', look, remake, talks,
     save: () => {}, up: seats() });

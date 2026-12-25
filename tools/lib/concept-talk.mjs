@@ -26,7 +26,8 @@ export const MATTERS = {
   independent: {
     faults: (j) => (j.independent?.ok === false
       ? [j.independent.text] : []),
-    read: (j) => !!j.independent },
+    read: (j) => !!j.independent,
+    passed: (j) => j.independent?.text },
 };
 
 const door = (base, deps) => ({ agent, ...q }) => withUsage({
@@ -49,8 +50,12 @@ async function hearOne(c, j, name, base, deps) {
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
     opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
     about: open ? undefined : said, fact: filedAs(version, file),
-    read: async (t) => (faults.length ? { settled: false, words: said }
-      : seats.reread(t)),
+    // content: the words of the call that was read, else the seat is asked
+    read: async (t) => {
+      if (faults.length) return { settled: false, words: said };
+      const own = m.passed?.(j);
+      return own ? { settled: true, words: own } : seats.reread(t);
+    },
     again: laterAnswer(version, file, answers), ...seats });
 }
 
