@@ -269,7 +269,7 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
   const held = (why: string): MarketingFloorGuidelinesRun => ({
     status: "held", rounds, costUsd: cost(), talks: talks.all(),
     why: talks.open().length === 0 ? why
-      : `${why}; talks still open: ${talks.stuck()}` });
+      : `${why}; not confirmed, talks still open: ${talks.stuck()}` });
   let sent = 0;
   let slips = 0;
   for (let n = 0; ; n += 1) {
