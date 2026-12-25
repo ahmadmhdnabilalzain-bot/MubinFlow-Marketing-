@@ -15257,11 +15257,9 @@
     "\"tick-at-least-one-platform\": \"Tick at least one ",
     "platform.\","
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/package-sizes.test.mjs"
    ]
   },
   {
@@ -15771,34 +15769,6 @@
    "words": [
     "\"the rewrite changed a word that must not differ: A \", ⏎ ",
     "\"word that must not differ differs: ايام الايام.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_app-start-ads.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"We never take it.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_app-start-ads.tools.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"We never take it.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18540,9 +18510,11 @@
     "the whole set ⏎ // never dropped silently and never a dead ",
     "end."
    ],
-   "check": "code",
-   "evidence": [
-    "packages/brand-kit/tests/signage.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -18764,66 +18736,7 @@
    "check": "code",
    "evidence": [
     "packages/business-kit/tests/card-design.test.ts",
-    "packages/business-kit/tests/forms.test.ts"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/flow.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// heading is never left alone at the foot of a page."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/forms-commercial.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// plain fields in fixed columns, so Arabic and Latin ",
-    "cells never"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/forms-letter.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// shared header and footer or the same lockup, never a ",
-    "second mark."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/forms.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** The finished form as PDF bytes; refuses with every ",
-    "reason. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+    "packages/business-kit/tests/kit.test.ts"
    ]
   },
   {
@@ -18836,7 +18749,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/audit-money.test.ts",
+    "packages/business-kit/tests/audit-vcard.test.ts",
     "packages/business-kit/tests/card-art.test.ts"
    ]
   },
@@ -18895,8 +18808,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/checks.test.ts",
-    "packages/business-kit/tests/idml.test.ts"
+    "packages/business-kit/tests/idml.test.ts",
+    "packages/business-kit/tests/look.test.ts"
    ]
   },
   {
@@ -18953,21 +18866,6 @@
    "evidence": [
     "packages/business-kit/tests/card-design.test.ts",
     "packages/business-kit/tests/outputs.test.ts"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/takumi-profile.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// to the column stays ragged and is counted, never faked. ",
-    "⏎ /** English page then Arabic page, one PDF. Both views ",
-    "must be built"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/business-kit/tests/look.test.ts",
-    "packages/business-kit/tests/profile-layout.test.ts"
    ]
   },
   {
@@ -27925,18 +27823,16 @@
   },
   {
    "id": "packages/host-prod/src/ads-zernio-parts.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Meta's button by goal, never \"Learn more\"; else ",
-    "\"Contact us\". */ ⏎ * film needs a thumbnail, which we do ",
-    "not hold: pictures only. */"
+    "* film needs a thumbnail, which we do not hold: pictures ",
+    "only. */ ⏎ * is never turned into another. Leads need the ",
+    "client's instant form;"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-goal-table.test.ts"
    ]
   },
   {
@@ -27950,8 +27846,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-new-writers.test.ts",
-    "packages/host-prod/tests/ads-platforms.test.ts"
+    "packages/host-prod/tests/ads-goal-table.test.ts",
+    "packages/host-prod/tests/ads-new-writers.test.ts"
    ]
   },
   {
@@ -28250,11 +28146,9 @@
     "each build ⏎ // never in another account than the one it ",
     "was built in"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-goal-table.test.ts"
    ]
   },
   {
@@ -41258,7 +41152,7 @@
    "kinds": "all",
    "words": [
     "// reels, so the estimate follows the split, never a fixed ",
-    "24 or 30."
+    "count."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -46310,7 +46204,7 @@
    "rules": 32,
    "kinds": "all",
    "words": [
-    "The calendar was planned once, for the 30-piece month. You ",
+    "The calendar was planned once, for the 24-piece month. You ",
     "do not ⏎ 2. **Refuse a gap.** If `cost-model` is not ",
     "signed, wait: the"
    ],
@@ -51405,9 +51299,8 @@
    "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
-    "presentation. Cut it from the same source as the profile, ",
-    "never rebuilt. ⏎ Type: projected to a room, body at least ",
-    "28 pt; read on screen or"
+    "## What the client must give ⏎ Type: projected to a room, ",
+    "body at least 28 pt; read on screen or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -51449,12 +51342,11 @@
   },
   {
    "id": "skills/business-kit/playbooks/make-the-stationery.md",
-   "rules": 7,
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
-    "footer, a smaller mark on page two. Leave at least 60 per ",
-    "cent of the ⏎ 2. Details line: licence number, TRN and ",
-    "registered address show only if"
+    "## What the client must give ⏎ the licence number or TRN ",
+    "only if they are to be shown;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79447,6 +79339,21 @@
     "mark must live (`harpercollins.md`: a book spine). Done ",
     "when ⏎ None may be a cliché on the list. Spread the kinds: ",
     "at least two"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/logo-designer/playbooks/write-the-usage-guide.md",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "3. Add the do and do not lines for the logo from the short ",
+    "guidelines."
    ],
    "check": "review",
    "reasonKey": "guidance",
