@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { register } from 'tsx/esm/api';
+import { tsxApi } from './ts-loader.mjs';
 import { randomUUID } from 'node:crypto';
 import { withKnowledge, withPassages } from './model-door.mjs';
 import { gatedCommand, withUsage } from './usage.mjs';
@@ -27,7 +27,7 @@ import { byLanguage } from './site-page-text.mjs';
 import { unrepeated } from './rule-binding.mjs';
 import { orderPictures } from './order-pictures.mjs';
 
-register();
+tsxApi().register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;

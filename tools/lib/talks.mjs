@@ -20,16 +20,20 @@
 // answer is itself a later act, `answer` is left out.
 import fs from 'node:fs';
 import path from 'node:path';
-import { tsImport } from 'tsx/esm/api';
 import { writeAtomic } from './atomic-write.mjs';
+import { tsxApi } from './ts-loader.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
   .agents.some((a) => a.id === id);
 
 let loaded;
-export const talkRules = () => (loaded ??= tsImport(
-  '../../packages/engine/src/marketing/talks.ts', import.meta.url));
+export const talkRules = () => (loaded ??= import(
+  '../../packages/engine/src/marketing/talks.ts').catch(plainNode));
+
+/** A tool run as plain `node` cannot load the engine's TypeScript. */
+const plainNode = () => tsxApi().tsImport(
+  '../../packages/engine/src/marketing/talks.ts', import.meta.url);
 
 /** A move not made yet. */
 export const LATER = null;

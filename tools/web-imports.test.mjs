@@ -1,0 +1,77 @@
+// What the app's server bundle pulls in. `next build` fails on a loader
+// such as tsx wherever in the graph it sits, and the build is slow; this
+// walks the same imports in a second.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { test } from 'node:test';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const APP = path.join(ROOT, 'apps/web/src');
+const CODE = /\.(ts|tsx|mts|js|mjs|jsx)$/;
+const TRIES = ['', '.ts', '.tsx', '.mjs', '.js', '/index.ts', '/index.tsx'];
+
+const file = (base) => TRIES.map((t) => base + t).find((f) =>
+  fs.existsSync(f) && fs.statSync(f).isFile());
+
+const PACKAGES = new Map(fs.readdirSync(path.join(ROOT, 'packages'))
+  .flatMap((d) => {
+    const dir = path.join(ROOT, 'packages', d);
+    const json = path.join(dir, 'package.json');
+    if (!fs.existsSync(json)) return [];
+    const p = JSON.parse(fs.readFileSync(json, 'utf8'));
+    return [[p.name, { dir, exports: p.exports ?? {} }]];
+  }));
+
+function resolve(spec, from) {
+  if (spec.startsWith('.')) return file(path.join(path.dirname(from), spec));
+  if (spec.startsWith('@/')) return file(path.join(APP, spec.slice(2)));
+  const [scope, name, ...rest] = spec.split('/');
+  const p = PACKAGES.get(`${scope}/${name}`);
+  if (!p) return undefined;
+  const key = rest.length ? `./${rest.join('/')}` : '.';
+  const to = p.exports[key] ?? (key === '.' ? './src/index.ts' : key);
+  return file(path.join(p.dir, typeof to === 'string' ? to
+    : to.import ?? to.default));
+}
+
+// a comment that starts a line, or ends one after a space
+const COMMENTS = /^\s*\/\*[\s\S]*?\*\/|(^|\s)\/\/.*$/gm;
+const STATIC = new RegExp(String.raw`^\s*(?:import|export)\s+(?!type\s)`
+  + String.raw`(?:[\w*{}\s,$]+?\s+from\s+)?['"]([^'"\n]+)['"]`, 'gm');
+const CALL = /(?<![\w.$'"`/])import\(\s*['"]([^'"\n]+)['"]/g;
+/** Loaders that compile as they run: a bundler cannot take them. */
+const LOADER = /^(tsx|jiti|ts-node|esbuild-register)(\/|$)/;
+
+function importsOf(f) {
+  const text = fs.readFileSync(f, 'utf8').replace(COMMENTS, '$1');
+  return [STATIC, CALL].flatMap((re) =>
+    [...text.matchAll(re)].map((m) => m[1]));
+}
+
+function walkApp() {
+  const todo = fs.readdirSync(APP, { recursive: true })
+    .filter((f) => CODE.test(f) && !/\.test\./.test(f))
+    .map((f) => path.join(APP, f));
+  const via = new Map(todo.map((f) => [f, null]));
+  const bad = [];
+  const road = (f) => (via.get(f) ? [...road(via.get(f)), f] : [f])
+    .map((x) => path.relative(ROOT, x));
+  for (const f of todo) {
+    for (const s of importsOf(f)) {
+      if (LOADER.test(s)) bad.push(`${s}: ${road(f).join(' > ')}`);
+      const to = resolve(s, f);
+      if (to && CODE.test(to) && !via.has(to)) {
+        via.set(to, f);
+        todo.push(to);
+      }
+    }
+  }
+  return { bad, seen: via.size };
+}
+
+test('the app\'s server graph holds no run-time loader', () => {
+  const { bad, seen } = walkApp();
+  assert.ok(seen > 300, `only ${seen} files were walked`);
+  assert.deepEqual(bad, []);
+});
