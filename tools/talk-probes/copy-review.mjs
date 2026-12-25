@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { reviewPages } from '../lib/copy-review.mjs';
 import { copyReviewProblems } from '../lib/copy-review-talk.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 const page = (english) => ({ name: 'Home', en: { english, heading: 'H' } });
 
@@ -25,7 +26,7 @@ function world(verdict) {
   rewrite: async () => page(`version ${version += 1}`),
   confirm: async () => `## Home\n1: ${verdict()}`,
   rule: async () => 'Say only what the facts hold.',
-  have: async () => 'I have the ruling and act on it.' };
+  have: async () => had('I have the ruling and act on it.') };
   for (const k of ['ask', 'rewrite', 'confirm', 'rule', 'have']) {
     io[k] = counted(io[k]);
   }

@@ -43,14 +43,14 @@ export async function sheetTalk(held, id, name, io) {
   await seatTalk(held.talks, { id, channel: 'document-sheet',
     opener: SEATS.checker, answerer: SEATS.writer,
     about: `What did the fact sheet of ${name} lose or get wrong?`,
-    answer: `The sheet, ${held.sheet.length} lines.`, read,
+    handed: `The sheet, ${held.sheet.length} lines.`, read,
     say, rule, save: held.save,
     again: async (words) => {
       const got = await io.mend(held.sheet,
         `${MEND}\n${points ? dataOf(points) : dataOf(words)}`);
       held.sheet = io.keep(got);
       await held.save?.();
-      return `The mended sheet, ${held.sheet.length} lines.`;
+      return { event: `The mended sheet, ${held.sheet.length} lines.` };
     } });
   const open = talkProblems(held.talks);
   if (open.length) throw new Error(open.join('; '));

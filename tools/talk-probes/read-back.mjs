@@ -8,6 +8,7 @@ import path from 'node:path';
 import { factsOf, readBack, readBackHolds }
   from '../lib/read-back.mjs';
 import { pageOf } from '../lib/readback-testkit.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 function order() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'read-back-'));
@@ -24,7 +25,8 @@ const run = async (opener, hold) => {
   const ask = async (a) => {
     if (a.system.includes('Confirm or not')) return { text: opener() };
     if (a.system.includes('Rule on')) return { text: 'Use the page.' };
-    if (a.system.includes('Say in one line')) return { text: 'I have it.' };
+    if (a.system.includes('you have this ruling')) return { text:
+      had('I have it.') };
     return { text: JSON.stringify(page) };
   };
   return readBack(signed, { ask: counted(ask), hold });

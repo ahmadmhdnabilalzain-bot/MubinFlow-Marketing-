@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fillGaps } from '../lib/action-gaps.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 const GAP = { action: 'voice-over', is: 'a voice over', why: 'no guide' };
 
@@ -15,6 +16,9 @@ async function run(settled) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-drop-'));
   const file = path.join(dir, 'talks.json');
   const say = async (_role, step, task) => {
+    if (task.includes('you have this ruling')) {
+      return had('I have the ruling.');
+    }
     if (step === 'answer') return 'The page gave no numbers.';
     if (step !== 'read') return 'Use the nearest guide.';
     if (!task.startsWith('The research seat')) {
