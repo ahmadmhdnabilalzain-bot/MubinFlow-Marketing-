@@ -60,16 +60,8 @@ const madeUp = {
   'app token': (m) => FIXTURE.test(m),
 };
 
-// A content hash in the knowledge index is hex and can read as a
-// number: that one field is blanked, the rest of the file is scanned.
-const INDEX_HASH = /("hash":\s*")([0-9a-f]+)(?=")/g;
-const scanned = (text, file) => (file.startsWith('knowledge-index/')
-  ? text.replace(INDEX_HASH, (_, key, hex) => key + 'x'.repeat(hex.length))
-  : text);
-
 /** Personal findings in one text: [pattern name, matched text]. */
-export function scanPersonal(raw, file = '') {
-  const text = scanned(raw, file);
+export function scanPersonal(text) {
   return PERSONAL.flatMap(([name, re]) =>
     [...text.matchAll(new RegExp(re.source, `${re.flags}g`))]
       .filter((m) => !madeUp[name](m[0]))
@@ -132,7 +124,7 @@ test('public repository: no personal detail or token is tracked', () => {
     if (!fs.existsSync(at(f))) continue;
     const buf = fs.readFileSync(at(f));
     if (buf.includes(0)) continue;
-    for (const [name, at] of scanPersonal(buf.toString('utf8'), f)) {
+    for (const [name, at] of scanPersonal(buf.toString('utf8'))) {
       hits.push(`${f}: ${name} (${at})`);
     }
   }
@@ -151,14 +143,4 @@ test('the personal scan catches real shapes, spares made-up', () => {
     'Bearer ACC-1-xxxxxxxxxxxx', 'Bearer <access>']) {
     assert.deepEqual(scanPersonal(c), [], c);
   }
-});
-
-test('only the hash field of a knowledge-index file is spared', () => {
-  const digits = '05' + '29184736';
-  const hash = `{"hash": "${digits}"}`;
-  const index = 'knowledge-index/a.json';
-  assert.deepEqual(scanPersonal(hash, index), []);
-  assert.equal(scanPersonal(hash, 'org/a.json').length, 1);
-  assert.equal(scanPersonal(`{"tags": ["${digits}"]}`, index).length, 1);
-  assert.equal(scanPersonal(`{"hash": "call ${digits}"}`, index).length, 1);
 });
