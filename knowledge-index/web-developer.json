@@ -5937,17 +5937,17 @@
   ]},
   {"file":
    "forms-crm-whatsapp.md",
-   "hash":"3aab4fa06a",
+   "hash":"14ac1b72d5",
    "tags":[
    "forms","leads","whatsapp","fields","events","done","server","checked"
   ],"sections":[
    [1,1,"Playbook: forms to CRM and WhatsApp"],
    [13,2,"Steps"],
    [57,2,"WhatsApp button"],
-   [79,2,"CRM routes"],
-   [104,2,"Server handler outline"],
-   [120,2,"Choosing"],
-   [140,2,"Failure modes"]
+   [78,2,"CRM routes"],
+   [103,2,"Server handler outline"],
+   [119,2,"Choosing"],
+   [139,2,"Failure modes"]
   ]},
   {"file":
    "handover-notes.md",
@@ -6176,7 +6176,7 @@
   ]},
   {"file":
    "shopify-store-setup.md",
-   "hash":"ca2e82c745",
+   "hash":"b97e2f19d4",
    "tags":[
    "theme","pages","markets","shopify","store","sections","checkout",
    "payments"
@@ -6334,17 +6334,17 @@
   ]},
   {"file":
    "whatsapp-lead-handoff.md",
-   "hash":"cf6f319908",
+   "hash":"7d5b6407ca",
    "tags":[
    "whatsapp","page","form","judgment","button","lead","message","opt-in"
   ],"sections":[
    [1,1,"Playbook: from the website to a WhatsApp conversation"],
-   [12,2,"Two different things"],
-   [26,2,"What the platform rules mean for the page"],
-   [55,2,"Button build"],
-   [74,2,"Form to CRM fields"],
-   [90,2,"Failure behaviour"],
-   [100,2,"Done when"]
+   [11,2,"Two different things"],
+   [25,2,"What the platform rules mean for the page"],
+   [54,2,"Button build"],
+   [73,2,"Form to CRM fields"],
+   [89,2,"Failure behaviour"],
+   [99,2,"Done when"]
   ]},
   {"file":
    "woocommerce-setup.md",

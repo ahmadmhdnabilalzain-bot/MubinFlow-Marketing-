@@ -622,10 +622,10 @@
   ]},
   {"file":
    "sahaab-landing-page.md",
-   "hash":"0ded7ebd8f",
+   "hash":"731b8e4825",
    "tags":[
-   "doctor","arabic","book","consultation","planned","page","skin",
-   "approval"
+   "doctor","arabic","book","consultation","page","planned","approval",
+   "skin"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
    [16,2,"Brief"],
@@ -1092,7 +1092,7 @@
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"c8a86f0089",
+   "hash":"5000a3a610",
    "tags":[
    "line","rate","terms","offers","ramadan","book","copy","view"
   ],"sections":[
@@ -1256,7 +1256,7 @@
   ]},
   {"file":
    "verbal-hooks-retention.md",
-   "hash":"96b7b5dc12",
+   "hash":"37b82137a6",
    "tags":[
    "hooks","first","line","words","arabic","seconds","tests","three"
   ],"sections":[
@@ -1615,9 +1615,9 @@
   ]},
   {"file":
    "long-vs-short-copy.md",
-   "hash":"b28cbff353",
+   "hash":"0f521a26d8",
    "tags":[
-   "long","copy","short","page","price","cent","proof","read"
+   "copy","long","short","page","price","cent","proof","read"
   ],"sections":[
    [1,1,"Long copy or short copy"],
    [10,2,"What readers do"],
@@ -2285,7 +2285,7 @@
   ]},
   {"file":
    "website-order-copy-run.md",
-   "hash":"c67a702264",
+   "hash":"640bbe21f0",
    "tags":[
    "page","arabic","copy","claims","every","done","reads","deck"
   ],"sections":[
@@ -2311,10 +2311,10 @@
   ]},
   {"file":
    "copy-deliverable.md",
-   "hash":"6a5e4a372e",
+   "hash":"a701a820a5",
    "tags":[
-   "yyyy-mm-dd","claim","name","words","asset","client","found",
-   "applicable"
+   "yyyy-mm-dd","claim","name","words","asset","found","applicable",
+   "client"
   ],"sections":[
    [1,1,"Template: copy-deliverable"],
    [145,2,"Notes on filling it in"]

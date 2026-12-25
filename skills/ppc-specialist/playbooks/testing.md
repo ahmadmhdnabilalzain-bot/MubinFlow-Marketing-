@@ -3,8 +3,7 @@
 ## Trigger
 
 A hypothesis from the optimisation routine, a creative brief, or a
-CRO idea needs a clean test. The Conversion Specialist owns the
-test plan; you run the paid-side tests and agree the plan.
+CRO idea needs a clean test. You write the plan for a paid-side test and run it.
 
 ## Inputs
 

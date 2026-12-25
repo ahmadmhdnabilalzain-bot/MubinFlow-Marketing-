@@ -262,7 +262,7 @@ the points that change a hook.
   set of the count rule above, not another count.
 - A recognisable moment beats a clever line: name the problem in the
   viewer's own words [R][Z]. Never open on the logo [X]; a greeting opens
-  only as point 4 above allows.
+  only as point 3 above allows.
 - Seeds for UAE trades are in the [hook bank](hook-starter-bank.md).
 - Sources: `[G]` owner-supplied guide, 2026-12-21; `[Z]`
   https://zeely.ai/blog/how-to-write-ad-scripts-that-convert/; `[R]`

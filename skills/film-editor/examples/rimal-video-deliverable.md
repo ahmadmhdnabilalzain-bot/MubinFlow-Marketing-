@@ -170,5 +170,5 @@ Content Credentials of the generated assets are kept in the export.
 |---|---|---|
 | `social-media-manager` | Take D1 and D2 as signed off | 2027-03-15 |
 | `ppc-specialist` | Use D1 in the boost plan | 2027-03-16 |
-| `cro-specialist` | Not used in email this month | - |
+| `cro-specialist` | Not used this month | - |
 | `web-developer` | Place D3 under the hero | 2027-03-16 |

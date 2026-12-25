@@ -619,7 +619,7 @@
   ]},
   {"file":
    "sahaab-plan.md",
-   "hash":"bf3038b56b",
+   "hash":"9e9e849b17",
    "tags":[
    "booked","month","meta","conversions","approval","arabic","clicks",
    "consultations"
@@ -643,7 +643,7 @@
   ]},
   {"file":
    "tharwa-linkedin.md",
-   "hash":"14898d8acd",
+   "hash":"d2f948f4e1",
    "tags":[
    "leads","month","qualified","client","call","return","linkedin","role"
   ],"sections":[
@@ -1320,7 +1320,7 @@
   ]},
   {"file":
    "test-sample-arithmetic.md",
-   "hash":"5eb4deb6e2",
+   "hash":"8ee32d4baa",
    "tags":[
    "test","cells","click","weeks","gain","rate","sample","baseline"
   ],"sections":[
@@ -2669,23 +2669,23 @@
   ]},
   {"file":
    "testing.md",
-   "hash":"a2e688b248",
+   "hash":"ce61f71acc",
    "tags":[
    "test","results","budget","learning","weeks","audience","audiences",
    "bids"
   ],"sections":[
    [1,1,"Playbook: test creative and audiences inside a learning…"],
    [3,2,"Trigger"],
-   [9,2,"Inputs"],
-   [14,2,"Steps"],
-   [45,2,"Meta creative test ladder"],
-   [58,2,"Test design: Advantage+ audience against manual"],
-   [78,2,"Decision points"],
-   [91,2,"Quality gate"],
-   [95,2,"Output"],
-   [99,2,"Failure modes"],
-   [105,2,"Spend guardrail"],
-   [109,2,"Effort"]
+   [8,2,"Inputs"],
+   [13,2,"Steps"],
+   [44,2,"Meta creative test ladder"],
+   [57,2,"Test design: Advantage+ audience against manual"],
+   [77,2,"Decision points"],
+   [90,2,"Quality gate"],
+   [94,2,"Output"],
+   [98,2,"Failure modes"],
+   [104,2,"Spend guardrail"],
+   [108,2,"Effort"]
   ]},
   {"file":
    "tiktok-campaign-build.md",

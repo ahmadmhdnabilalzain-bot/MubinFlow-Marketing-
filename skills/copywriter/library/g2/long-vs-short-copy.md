@@ -79,8 +79,6 @@ adjectives, never conditions.
 - Ad slot with a hard limit: short, one idea; length lives on the page.
 - Landing page: decide by the table, then check the read-only-sub-heads
   test.
-- Print brochure: long is allowed; the reader holds it; structure by
-  headings still applies.
 
 Why not "always short": complex, high-risk buys lose when detail is
 cut. Why not "always long": cold, cheap buys lose to patience.
