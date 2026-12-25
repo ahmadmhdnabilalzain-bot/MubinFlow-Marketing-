@@ -7423,7 +7423,7 @@
       "id": "arabic-editor",
       "path": "skills/arabic-editor",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 9,
         "frameworks": 23,
