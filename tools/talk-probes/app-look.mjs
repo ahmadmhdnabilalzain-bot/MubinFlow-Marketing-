@@ -1,5 +1,6 @@
 // Runs the real direction judging (app-look): the director faults one
 // direction, its maker makes it again, the director reads it again.
+import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -37,7 +38,8 @@ async function run(stays) {
     } else if (task.startsWith(TALK_FORM.rule)) text = 'Keep the page.';
     return { text, costUsd: 0, model };
   };
-  const ctx = contextOf(file, JSON.parse(fs.readFileSync(file)), { ask });
+  const ctx = contextOf(file, JSON.parse(fs.readFileSync(file)),
+    { ask: counted(ask) });
   try {
     return await judged(ctx, briefs, work());
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }

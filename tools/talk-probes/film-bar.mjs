@@ -1,5 +1,6 @@
 // Runs the real compare with the film bar (comparedWithBar): the judge's
 // talk with the maker, held over films and remakes.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -19,8 +20,9 @@ function bench() {
   const run = (pass, remake = true) => {
     if (remake) fs.writeFileSync(out, `take ${takes += 1}`);
     return comparedWithBar({ out, id: 'p1', dir, d: {
-      compareBar: async () => ({ aspects: lines(pass) }),
-      barSay: async () => 'Remake the shots that miss a line.' } });
+      compareBar: counted(async () => ({ aspects: lines(pass) })),
+      barSay: counted(async () =>
+        'Remake the shots that miss a line.') } });
   };
   const talks = () => JSON.parse(fs.readFileSync(path.join(dir,
     'p1-bar.json'), 'utf8')).talks;

@@ -1,4 +1,5 @@
 // Runs the real filing of a document for the document-sheet channel.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { fileDocument, sheetOf } from '../lib/document-sheet.mjs';
 import { talkProblems } from '../lib/talks.mjs';
@@ -29,7 +30,7 @@ const seats = (content, fail) => async ({ role, task }) => {
 
 const run = async (ask) => {
   const state = {};
-  await sheetOf({ ask, name: 'a.pdf', text, doc: 'doc-1',
+  await sheetOf({ ask: counted(ask), name: 'a.pdf', text, doc: 'doc-1',
     keep: { state } });
   return state.talks[0];
 };
@@ -37,8 +38,8 @@ const run = async (ask) => {
 export default async function probe() {
   const records = memoryRecords();
   const filed = await fileDocument(records, 'a', { name: 'a.pdf', text,
-    service: 'website' }, { ask: seats(() => true,
-    (role) => role === 'account-manager') });
+    service: 'website' }, { ask: counted(seats(() => true,
+    (role) => role === 'account-manager')) });
   // no sheet is filed while the talk is open
   assert.equal(filed.document.sheet, undefined);
   assert.match(filed.document.why, /reader run failed/);
