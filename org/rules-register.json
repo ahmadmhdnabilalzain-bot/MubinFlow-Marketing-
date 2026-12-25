@@ -21332,12 +21332,12 @@
     "be fully reachable, and the agents must use it smartly."
    ],
    "applies": [
-    "arabic",
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/website-guide-roles.test.mjs"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): replaced by 5dt"
    ],
    "kinds": "all"
   },

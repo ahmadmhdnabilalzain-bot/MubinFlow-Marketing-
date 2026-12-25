@@ -111,11 +111,13 @@
  },
  {
   "id": "4lp",
-  "class": "rule",
-  "grade": "enforced",
+  "class": "superseded",
+  "grade": "n/a",
   "evidence": [
-   "tools/website-guide-roles.test.mjs: 4lp council seats"
-  ]
+   "tools/old-pool-cut.test.mjs: no seat is given a page of the pool"
+  ],
+  "supersededBy": "5dt",
+  "why": "replaced by 5dt"
  },
  {
   "id": "4lq",
