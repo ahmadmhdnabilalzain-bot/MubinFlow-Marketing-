@@ -1,4 +1,4 @@
-# Rubric (wave 3): crm-email-specialist
+# Rubric (wave 3): crm-email
 
 Score each: opened the right file (O), used the line that matters (L),
 answer complete (C). One point each.

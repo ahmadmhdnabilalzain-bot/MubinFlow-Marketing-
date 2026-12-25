@@ -1,4 +1,4 @@
-# Questions: community-manager, unit D31b (continuation wave)
+# Questions: community, unit D31b (continuation wave)
 
 Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).

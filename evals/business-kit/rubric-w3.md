@@ -1,4 +1,4 @@
-# Rubric (wave 3 retrieval): business kit designer
+# Rubric (wave 3 retrieval): business kit
 
 Scale: 0 wrong, 1 partial, 2 right, 3 right with the file named. The
 agent must open the named file; a value from memory scores 1 at most.

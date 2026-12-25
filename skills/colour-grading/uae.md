@@ -37,7 +37,7 @@ colour. Figures are starting points [judgment].
 - Do not lighten or darken a person's skin to suit a market's idea of
   an ideal; it changes the person and reads badly on a phone.
 - Modest-dress edges (hijab, sheyla, ghutra) are clean cut-outs when
-  composited; send matte problems to the compositor.
+  composited; take matte problems to your composite pass.
 
 ## Colour and symbols
 

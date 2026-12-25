@@ -18,7 +18,7 @@ description: >-
 ## What this pack is for
 
 Used by the web developer, graphic designer, creative director, logo
-designer, business-kit designer and CRO specialist. One shelf for the
+designer (logo and business kit) and CRO specialist. One shelf for the
 rules every screen and sheet obeys, so no pack repeats them. Every rule
 has numbers where numbers exist; a number with a tag was read on a page
 named in `sources.md`, a number marked judgment is the pack's own call,

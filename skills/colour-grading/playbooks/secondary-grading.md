@@ -167,7 +167,7 @@ The question is which tool isolates the thing, from the brief.
 Traps: a key that passes on frame 1 and chatters at frame 90 (check the
 last frame and the middle); a tracked window left at full strength
 after the subject leaves; a window grade that has no handles tracked
-and breaks in the editor's trim.
+and breaks in the edit's trim.
 
 Reopen if: the engine or edition changes, or the platform recompresses
 harder so a thin edge shows blocks.

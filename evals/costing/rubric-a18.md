@@ -1,4 +1,4 @@
-# Rubric A18 (costing-analyst)
+# Rubric A18 (costing)
 
 Levels: 0 wrong, 1 junior, 2 competent, 3 senior.
 

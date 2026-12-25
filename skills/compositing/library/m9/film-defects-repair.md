@@ -10,7 +10,7 @@ When you need X, read from the line of Y:
 
 ## What it is
 
-Four faults reach a compositor: dust and dirt (a few frames, small),
+Four faults reach a composite pass: dust and dirt (a few frames, small),
 scratches (a line, often the same place for many frames), banding
 (steps in a smooth gradient, from 8-bit or heavy compression) and
 flicker (level changes frame to frame). Each has a different cure, and

@@ -1,4 +1,4 @@
-# Scenarios (stretch): compositor
+# Scenarios (stretch): compositing
 
 Five jobs at the top of the trade. The agent under test has only the
 pack. Clients are invented. Each gives its full input; where it asks
@@ -18,8 +18,8 @@ work, by trailer frame:
 
 - T04, frames 312 to 395 (84): a fuel tanker slides on a dune road and
   rolls. Wanted: rim sparks on the tarmac, a dust sheet, flying parts.
-- T07, frames 1008 to 1055 (48): the tanker explodes. The Sound
-  Designer's hit is trailer frame 1032; the ignition must land there.
+- T07, frames 1008 to 1055 (48): the tanker explodes. The sound
+  pass's hit is trailer frame 1032; the ignition must land there.
   Wanted: fireball, shock ring, debris, smoke, heat haze, light thrown
   on the dunes and the hero car. Plate faults: luminance pulses 6 per
   cent in plate frames 20 to 31; a wheel of the hero car warps in

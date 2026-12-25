@@ -15,7 +15,7 @@ marketing analyst reads data and tracking.
 
 - Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
-- Author: `crm-email-specialist`
+- Author: `cro-specialist`
 - Status: draft | in review | changes requested | signed off | released
 - Built from: `marketing-strategy` v<n>, `measurement-plan` v<n>,
   `access-checklist` v<n>

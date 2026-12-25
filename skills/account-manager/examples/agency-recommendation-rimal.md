@@ -56,7 +56,7 @@
 - Conversion, by `cro-specialist`: the path from lot page to checkout
   is two steps too long on a phone; cash on delivery is offered first.
   Version: v1.
-- Lifecycle, by `crm-email-specialist`: one welcome email, no basket,
+- Lifecycle, by `cro-specialist`: one welcome email, no basket,
   no reorder reminder, no gift reminder before Eid. Version: v1.
 - Website, by `web-developer`: a light store with one heavy slider on
   the home page; tag behaviour could not be judged without access.

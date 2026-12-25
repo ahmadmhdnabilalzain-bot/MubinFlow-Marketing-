@@ -1,4 +1,4 @@
-# Scenarios: community-manager, judges' fixes
+# Scenarios: community, judges' fixes
 
 ## Scenario FX-M1: the sets (Harbour Roast)
 

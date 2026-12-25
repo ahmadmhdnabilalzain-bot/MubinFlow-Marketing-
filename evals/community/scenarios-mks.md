@@ -1,4 +1,4 @@
-# Scenarios (brand community): community-manager
+# Scenarios (brand community): community
 
 Each scenario gives the agent its full input. The agent has only its
 pack.

@@ -6,7 +6,7 @@ figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 One per generated or filmed piece whose `production-plan` declares
 `piece-needs-compositing`, written after the `rough-cut` is signed.
-It stays inside the agency and has no signer: the Film Editor reads it
+It stays inside the agency and has no signer: your edit pass reads it
 into the `video-deliverable`, which is checked and signed there. Fill
 every field. Where something does not apply write "Not applicable:" and
 why; where it is not yet known write "Not known:" and how it will be
@@ -19,7 +19,7 @@ follow this block heading for heading.
 
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
-- Author: `compositor`
+- Author: `film-editor`
 - Status: draft | in review | changes requested | signed off |
   superseded
 - Built from: `production-plan` v<n> (required, signed off, declares
@@ -74,7 +74,8 @@ YYYY-MM-DD or a dash.
 | To | What they do next | By |
 |----|-------------------|----|
 One row per recipient, no condition inside a row; `by` is a date
-or a dash. `film-editor` places the changed files by shot and frame
-range; `creative-director` is told of the held shots;
+or a dash. `creative-director` is told of the held shots;
 `quality-reviewer` reads the composite for the review of the film.
+Placing the changed files by shot and frame range is your own edit
+pass: an Open item, not a row here.
 ```

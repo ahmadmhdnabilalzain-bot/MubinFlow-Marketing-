@@ -1,4 +1,4 @@
-# Scenarios: business-kit-designer (senior bar, LEDGER 4nt)
+# Scenarios: business kit (senior bar, LEDGER 4nt)
 
 The agent under test has only the pack. All clients are fictional.
 

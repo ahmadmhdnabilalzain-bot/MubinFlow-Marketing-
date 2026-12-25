@@ -4,7 +4,7 @@
 
 - Client: Fanar Tailoring, owner Mariam (fictional)
 - Version: v1, 2027-07-12
-- Author: `crm-email-specialist`
+- Author: `cro-specialist`
 - Playbook: [small-business budget](../playbooks/small-business-budget.md)
 - Release: Mariam releases each send and each build (LEDGER 4a)
 

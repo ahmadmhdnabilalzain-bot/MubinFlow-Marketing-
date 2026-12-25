@@ -65,7 +65,7 @@ order:
    ../../frameworks/pass-through-lines.md)).
 
 Run here: the form is checked with
-`node skills/costing-analyst/scripts/budget-check.mjs budget.json`
+`node skills/costing/scripts/budget-check.mjs budget.json`
 (contingency by scope, quote dates, usage end and territory).
 
 ## Choosing

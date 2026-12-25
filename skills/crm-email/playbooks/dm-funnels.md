@@ -15,11 +15,11 @@ claims, `brand-guidelines`, `community-rules`, the CRM and its fields,
 the [lead-source taxonomy](../frameworks/lead-source-taxonomy.md), the
 team that will answer humans (named), opening hours.
 
-Who owns what: the social media manager owns the content and the call
-to comment; the community manager owns moderation, replies and shop
-questions; this role owns the funnel logic, consent record, limits,
-hand-off to the CRM or WhatsApp, and the measurement. Name those packs
-in plain text in the spec; write nothing for them.
+Who owns what: the social media manager owns the content and the call to
+comment, and the moderation, replies and shop questions (community pack); this
+role owns the funnel logic, consent record, limits, hand-off to the CRM or
+WhatsApp, and the measurement. Name those packs in plain text in the spec;
+write nothing for them.
 
 Limits and platform rules are in
 [DM platform limits](../frameworks/dm-platform-limits.md); read it

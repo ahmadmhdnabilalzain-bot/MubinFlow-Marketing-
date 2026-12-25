@@ -11,7 +11,7 @@ Verified: 2026-12-10
 The client or the account team asks for a live review of composited
 work, at the desk or on a call. **The agent cannot attend, speak or
 screen-share.** The person who runs the room is the Creative Director,
-or the account manager (`account-manager`) with the desk compositor
+or the account manager (`account-manager`) with the desk compositing artist
 beside them. You write what they carry in: a review brief, a note sheet,
 an answer script, and then you turn the notes into changes.
 

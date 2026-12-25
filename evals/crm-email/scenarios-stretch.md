@@ -1,8 +1,8 @@
-# Scenarios (stretch): crm-email-specialist
+# Scenarios (stretch): crm-email
 
 The hardest jobs of the role, set at the level of the best lifecycle
 teams in the world. Each scenario gives the agent its full input. The
-agent answers as the Email, CRM and Automation Specialist, using only
+agent answers as the Conversion Specialist, using only
 its pack. All clients are invented. Rubric: `rubric-stretch.md`.
 
 ## Scenario S2: 41,380 customers saw another person's medicines

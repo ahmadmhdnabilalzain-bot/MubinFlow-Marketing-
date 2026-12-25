@@ -17,8 +17,8 @@ content-credentials-handback.md)).
    a web page, a video site, a film or a trailer. An element whose
    right cannot be shown is not used.
 2. The person who licenses is the client's authorised user; a
-   simulated element is made in Blender. The Compositor
-   records it; the Compositor does not pay and does not sign. A paid
+   simulated element is made in Blender. The composite pass
+   records it; the agent does not pay and does not sign. A paid
    element is only an asset of the signed `generation-plan`, inside
    its estimate.
 3. The licence must cover the use: media (cinema, online, social,
@@ -29,7 +29,7 @@ content-credentials-handback.md)).
 4. Ingredient ids: each element gets a short id used in the pass and
    in the manifest record (`E-001`, `E-002`).
 5. Nothing says a person checked the licence. The log says "recorded
-   by the Compositor; terms read by automated readers" and the
+   by the composite pass; terms read by automated readers" and the
    authorised user releases.
 
 ## The form

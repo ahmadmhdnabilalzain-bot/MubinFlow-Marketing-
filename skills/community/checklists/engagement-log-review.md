@@ -22,5 +22,5 @@ Run before the weekly `engagement-log` goes to the Account Manager.
 - [ ] Each bad number has a cause or "not yet known".
 - [ ] Open items each have an owner and a date; each repeated question
       has a count and an idea owner.
-- [ ] The hand-off names the Account Manager, the Marketing Analyst and
-      the Social Media Manager, each with a task.
+- [ ] The hand-off names the Account Manager and the Marketing Analyst,
+      each with a task; your own publishing ideas are Open items.

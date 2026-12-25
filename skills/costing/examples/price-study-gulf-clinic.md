@@ -40,7 +40,7 @@ The reference level of 100 sits above the range's top (71), and the
 log agrees: the package has won 5 of 8 quotes up to 100 and 0 of 6
 above it (14 quotes is under the 30 the method asks for, so this is
 exploratory). The price is the owner's, so the study goes to the owner as
-evidence and the costing analyst costs two variants with their own
+evidence and the project manager costs two variants with their own
 dated sheets, for the owner to price (no price: the owner sets it,
 4ml):
 

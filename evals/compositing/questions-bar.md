@@ -1,4 +1,4 @@
-# Questions (senior bar): compositor
+# Questions (senior bar): compositing
 
 Answer from the pack alone. Each shows the expected answer and file.
 
@@ -56,7 +56,7 @@ File: playbooks/brief-enlarge-and-repair.md
 What is the difference between a grade and a relight?
 
 Expected: a grade changes the whole picture; a relight changes where
-light falls (direction, hardness, colour on an element); the colourist
+light falls (direction, hardness, colour on an element); the grade pass
 owns the grade.
 
 File: playbooks/brief-the-desk.md

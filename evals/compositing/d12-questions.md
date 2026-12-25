@@ -1,7 +1,7 @@
-# Questions: compositor, depth unit D12
+# Questions: compositing, depth unit D12
 
 Technical questions with keys (4gs). Half expert; a third selection (a brief,
-which approach, why not the others, 4gx). Files are in `skills/compositor/`.
+which approach, why not the others, 4gx). Files are in `skills/compositing/`.
 
 ### CD1 (core)
 Name three rules in the order of "when not to composite" that stop a request
@@ -44,7 +44,7 @@ targets are in the light framework. File: `playbooks/relight-a-shot.md`.
 Brief: a whole film must feel warmer. Relight each shot or grade? Why not the
 other?
 
-Expected answer: Grade (Colourist): a mood for the whole piece is a grade; a
+Expected answer: Grade (grade pass): a mood for the whole piece is a grade; a
 relight cannot do that and a grade cannot move one light. File:
 `playbooks/relight-a-shot.md`.
 

@@ -1,4 +1,4 @@
-# Rubric (senior bar): compositor
+# Rubric (senior bar): compositing
 
 Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 `2` competent, `3` senior. Pass: no `0`, mean at least 2.7.
@@ -44,7 +44,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
   hard shadow; product colour holds the brand sheet within delta E 2000
   of 3; the bottle's label and shape untouched; accept test lit-to-shadow
   ratio, highlight colour, shadow direction away from key; "brighter"
-  must not change the product's true colour; the Colourist owns the
+  must not change the product's true colour; the grade pass owns the
   grade; hours 1 to 2 for painted edge light.
 
 ## Scenario 18: the enlargement returns

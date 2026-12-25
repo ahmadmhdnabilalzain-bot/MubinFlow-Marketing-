@@ -10,7 +10,7 @@ Verified: 2026-12-11
 
 A film with many shots to composite (dozens to hundreds), more than
 one desk vendor, a signed effects estimate and a fixed date. The
-Compositor plans, prices against the estimate, issues one package,
+composite pass plans, prices against the estimate, issues one package,
 checks every return and reports to the Creative Director. Read after
 [brief the desk](brief-the-desk.md).
 
@@ -85,7 +85,7 @@ Only then release the rest.
 - Dailies once a week per vendor; the integrity check comes first on
   each return (frame count, size, rate, colour, alpha, depth, naming).
 - A third return of one shot stops the line.
-- No cut is moved without the Film Editor.
+- No cut is moved outside the edit pass.
 - A week spare before delivery.
 - For eight weeks: week 1 proof and package; weeks 2 to 6 dailies;
   week 7 last returns, masters, encodes; week 8 spare and delivery.

@@ -93,7 +93,7 @@ Grade and measure on the master. After a private upload, measure the
 stored copy once and write the drift per figure; the first film of a
 client sets the allowance for the series. A face more than 3 points of
 level or 5 degrees of angle off its master reading is the platform's
-encode, not the grade: tell the Film Editor [judgment].
+encode, not the grade: note it for the edit [judgment].
 
 ## How to use the numbers
 

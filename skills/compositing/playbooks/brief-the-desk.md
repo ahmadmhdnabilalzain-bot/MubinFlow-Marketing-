@@ -1,7 +1,7 @@
 # Playbook: brief the desk (roto, clean-up, relight)
 
 > Advice only: not a service we sell.
-> No desk compositor or freelancer works for us and no step waits for
+> No desk compositing artist or freelancer works for us and no step waits for
 > one (who does the work). Kept for the terms, tests and estimates.
 
 Verified: 2026-12-10
@@ -108,7 +108,7 @@ is not a relight ([relight a shot](relight-a-shot.md)).
 
 Brief adds: one sentence of what is wrong in light terms; the key side,
 hardness and colour wanted, taken from the plate or neighbour shot;
-skin: tone stays true, the Colourist owns the grade (ask for a hold on
+skin: tone stays true, the grade pass owns it (ask for a hold on
 the grade for that shot); UAE noon needs a hard key with a short
 shadow, an iftar scene a low warm lamp.
 

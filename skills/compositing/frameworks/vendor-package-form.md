@@ -29,7 +29,7 @@ Size: <w> x <h> per master; one composition per delivery size
 Name: <film>_<shot>_<task>_v<nnn>.<frame>.exr
 HDR master: <none, or transfer curve (PQ or HLG), primaries (BT.2020
        container; mastering display, such as P3-D65), peak nits,
-       grade owner (the Colourist, named)>
+       grade owner (the grade pass, named)>
 Plate decode: once, by <vendor or tool>, to linear
 Proxy: H.264, labelled PROXY, one encode
 Returns: shot folder, EXR sequence, proxy, return note, element ids
@@ -64,7 +64,7 @@ Hours spent: <h>
 A return that fails the check goes back at once and is not looked at.
 A third return of the same shot stops the line: the lead and the
 Creative Director decide (replace the shot, change the vendor, change
-the cut by the Film Editor).
+the cut in the edit pass).
 
 ## The delivery matrix (one row per delivery)
 

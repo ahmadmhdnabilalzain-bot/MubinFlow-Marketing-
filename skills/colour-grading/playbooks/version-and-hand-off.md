@@ -6,7 +6,7 @@ figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 ## Trigger
 
-You finish a grade or revise one; the Film Editor, a quality reviewer
+You finish a grade or revise one; your edit pass, a quality reviewer
 or another engine needs the files.
 
 ## Inputs
@@ -25,7 +25,7 @@ Project files, CDL and LUT files, the sheet, the `grade-pass`.
    another person could rebuild the grade from the folder.
 4. Write the pass; version it `v<n>` with the date; a changed pass is a
    new version, the old one is marked superseded.
-5. Hand the pass to the Film Editor with the graded master. A quality
+5. Take the pass and the graded master into your edit. A quality
    reviewer reads the pass and the sheet.
 6. Keep reference frames and the look for the series (a new film of the
    same client starts from them).
@@ -34,7 +34,7 @@ Project files, CDL and LUT files, the sheet, the `grade-pass`.
 
 - A change after sign-off of the film: it is a new version of the pass
   and a new `video-deliverable` step; never an edit in place.
-- The editor wants a regrade for a platform: refuse; the export differs,
+- A platform note asks for a regrade: refuse; the export differs,
   the grade does not, unless the safe area hides a key colour.
 - Counting what to re-review after a change (a swapped shot, a re-cut,
   an edited node): the set is the changed or new shots, plus the shot

@@ -1,4 +1,4 @@
-# Scenarios (4fy, 4fz, 4gc): costing-analyst
+# Scenarios (4fy, 4fz, 4gc): costing
 
 Invented clients. Figures marked invented are for the arithmetic only.
 Show the lines you add to the sheet and the rule behind each. Shoot,

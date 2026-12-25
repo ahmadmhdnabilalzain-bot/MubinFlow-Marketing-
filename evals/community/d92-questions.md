@@ -1,6 +1,6 @@
 # D92 questions: WhatsApp Business app and pin help (2026-12-14)
 
-Sources: S21100 to S21102 in `skills/community-manager/sources.md`.
+Sources: S21100 to S21102 in `skills/community/sources.md`.
 
 1. (expert) A customer wrote on Monday and writes again on Friday. Does
    the greeting message send again? Answer: no; it sends on a first

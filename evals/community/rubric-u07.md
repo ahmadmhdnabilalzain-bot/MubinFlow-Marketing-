@@ -1,4 +1,4 @@
-# Rubric: community-manager, exam 1 fixes (U07)
+# Rubric: community, exam 1 fixes (U07)
 
 Score each case on three marks, 0 or 1 each: opened the right file; used the
 line that matters; answer complete (ends in a decision with its figure and a

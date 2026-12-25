@@ -16,7 +16,7 @@ for people who are already fans; it is not a paid creator deal (see
 ## Inputs
 
 `community-rules`, the engagement log (repeat handles), reviews, the
-Social Media Manager's calendar, the client's budget for thanks, the
+your content calendar, the client's budget for thanks, the
 [compliance](../../compliance/SKILL.md) pack on endorsements.
 
 ## Steps

@@ -1,4 +1,4 @@
-# The UAE angle for the compositor
+# The UAE angle for compositing
 
 Verified: 2026-12-06
 

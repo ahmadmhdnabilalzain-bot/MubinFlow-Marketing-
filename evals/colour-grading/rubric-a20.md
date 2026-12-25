@@ -1,4 +1,4 @@
-# Rubric: colourist, fix wave after exam 2 (A20)
+# Rubric: colour-grading, fix wave after exam 2 (A20)
 
 Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 
@@ -37,7 +37,7 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   config (for SDR `Output.Academy.Rec709-D65_100nit_in_Rec709-D65_
   BT1886.a2.v1` or the encoding actually used) and the view name; knows
   ACES 2 puts gamut compression inside the rendering, so no second
-  display compression; links the EXR delivery to the compositor.
+  display compression; links the EXR delivery to the composite pass.
 
 ## Scenario K4: "mark the master not for AI training"
 

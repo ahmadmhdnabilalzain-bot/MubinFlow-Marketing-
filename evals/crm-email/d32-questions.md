@@ -1,4 +1,4 @@
-# Questions: crm-email-specialist, unit D32 (depth review)
+# Questions: crm-email, unit D32 (depth review)
 
 Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).

@@ -1,8 +1,8 @@
-# Questions (D39, sourced figures and Choosing): business-kit-designer
+# Questions (D39, sourced figures and Choosing): business kit
 
 Answer from the pack alone. Each shows the expected answer and file.
 Level: basic, senior or expert. Selection questions are marked.
-Files are under skills/business-kit-designer/.
+Files are under skills/business-kit/.
 
 ### Q1
 Level: expert. Is there a standard business card size, and what are the usual

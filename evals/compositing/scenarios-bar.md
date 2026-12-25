@@ -1,4 +1,4 @@
-# Scenarios (senior bar): compositor
+# Scenarios (senior bar): compositing
 
 Continues `scenarios.md` (1 to 14). Each gives the full input. The agent
 under test has only the pack. Output: a brief, a note, a block of the

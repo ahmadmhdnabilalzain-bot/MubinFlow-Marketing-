@@ -1,6 +1,6 @@
-# Questions (D53, read-today sources): business-kit-designer
+# Questions (D53, read-today sources): business kit
 
-Answer from the pack alone. Files are under skills/business-kit-designer/.
+Answer from the pack alone. Files are under skills/business-kit/.
 
 ### Q1
 Level: expert. A vCard line holds Arabic text. By what unit is it

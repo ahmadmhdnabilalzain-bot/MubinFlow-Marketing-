@@ -15,7 +15,7 @@ The block below is the whole structure; an example repeats its headings.
 
 - Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
-- Author: `crm-email-specialist`
+- Author: `cro-specialist`
 - Status: draft | in review | changes requested | signed off
 - Built from: `lifecycle-map` v<n>
 - Sign-off: `performance-lead`, <YYYY-MM-DD>

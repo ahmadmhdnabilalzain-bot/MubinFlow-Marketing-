@@ -46,7 +46,7 @@ sheet. Add a sixth part, basis, and keep the five others honest.
    made at (hero 3, people 4, plates 2 unless the Generation
    Specialist names another): basis = delivered x (ratio - 1) / 0.9
    x sheet rate. It is the old sheet's omission, owned by the
-   Costing Analyst, and becomes the coverage line of the new sheet.
+   Project Manager, and becomes the coverage line of the new sheet.
    If the takes were not made (one take a shot, say), basis is nil.
 3. Yield: billed seconds beyond the coverage-restated billed
    seconds, x sheet rate. It can be small or negative.

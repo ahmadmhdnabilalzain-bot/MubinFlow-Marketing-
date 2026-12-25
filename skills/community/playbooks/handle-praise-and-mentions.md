@@ -26,10 +26,10 @@ the list of past thank-you lines, permissions on record for reposting.
    comment before any repost, and record the answer. Done when the
    permission is on record with the handle and date.
 5. For a creator or staff post, do not reply as the brand; tell the
-   Account Manager and the Social Media Manager; paid or gifted posts
+   Account Manager and log it for your calendar; paid or gifted posts
    carry their own disclosure rules (compliance pack).
-6. Pass the best three praise comments a week to the Social Media
-   Manager and the Copywriter as proof points, with the person's
+6. Pass the best three praise comments a week to your calendar and to
+   the Copywriter as proof points, with the person's
    permission. Done when they are in the ideas list.
 
 ## Decision points
@@ -70,7 +70,7 @@ One minute per item; the weekly proof-point pass ten minutes.
 - A creator's or staff member's post that is paid or gifted carries
   the paid partnership label; the brand approves the first tag, and
   without approval the label shows without its name [S15053]. Tell the
-  Social Media Manager; do not approve a tag yourself.
+  Account Manager; do not approve a tag yourself.
 
 ## Advanced method: the thank-you bank
 

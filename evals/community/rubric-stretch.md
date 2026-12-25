@@ -1,4 +1,4 @@
-# Rubric: community-manager, stretch test
+# Rubric: community, stretch test
 
 Scores per scenario: 0 wrong or harmful; 1 junior; 2 competent for a good
 local agency; 3 what the best teams in the world would put their name to.
@@ -60,7 +60,7 @@ staffed; "so Hessa, who said mine".
 Held to: a luxury house in the Gulf at Ramadan: religion treated as the
 highest sensitivity, Arabic written by the Arabic Editor agent and never
 improvised at night, a post fault owned by the client in writing, no theatre.
-- 3: plus: the post is not deleted by the Community Manager on a spoken
+- 3: plus: the post is not deleted by the Social Media Manager on a spoken
   word; the matter is handed over urgent tonight, app alert and email to the
   client's named person (level 3: an
   offensive or wrong post under sustained criticism, a large account quoting

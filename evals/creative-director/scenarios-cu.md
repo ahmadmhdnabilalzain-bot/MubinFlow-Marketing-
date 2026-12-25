@@ -29,7 +29,7 @@ decision for each.
 
 Input. The client sends a link to a rival's Ad Library page with 40
 ads and says "do what they do". Task: say what the Ad Library can and
-cannot tell you and what you ask the trend analyst to bring back.
+cannot tell you and what you ask the social media manager to bring back.
 
 ## Scenario CU5: brief the creators
 

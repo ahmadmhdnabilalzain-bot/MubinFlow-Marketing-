@@ -1,4 +1,4 @@
-# Questions: crm-email-specialist, unit G6 (2 of 2)
+# Questions: crm-email, unit G6 (2 of 2)
 
 Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).

@@ -22,7 +22,7 @@ generated seconds, not 40, and its shots are only the generated ones.
 - Happy Wan on the generated shots, as above.
 - Start stills for the generated shots only (one a shot).
 - Claude film run, once: the grade and the edit of the whole film
-  are counted once, with the Colourist run when it passes 30 s.
+  are counted once, with the grade run when it passes 30 s.
 - Voice in each language on the delivered 40 seconds; the Gemini
   read of the whole cut.
 - Music: none generated when the client's licensed track is wanted;

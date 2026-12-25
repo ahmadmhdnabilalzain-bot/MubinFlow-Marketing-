@@ -66,7 +66,7 @@ storyboard classes, and a month's month lines (5.43) are added once.
 Take only the first-pass part (delivered x 0.20 / 0.9) when a sheet
 states one take a shot; the 20 s film is then 12.49, not 19.16.
 
-Where the Colourist run sits: one run, USD 0.345 (8 steps), on the
+Where the grade run sits: one run, USD 0.345 (8 steps), on the
 film's Claude line, added once to a film over 30 seconds. The 40, 45
 and 60 s rows carry it (7.46 + 0.345 = 7.81); 20, 25 and exactly 30 s
 do not. It is never added for each shot or take, and a hybrid cut
@@ -78,7 +78,7 @@ counts it once for the whole film.
 - Voice, music and the Gemini read are priced on delivered seconds;
   they are not repeated for takes.
 - Claude runs are counted once for the film ([counts](token-budgets.md)).
-- The Colourist run is added for a film over 30 seconds (see the
+- The grade run is added for a film over 30 seconds (see the
   table above for where it sits).
 
 ## Steps

@@ -1,4 +1,4 @@
-# Scenarios (deliverability): crm-email-specialist
+# Scenarios (deliverability): crm-email
 
 Each scenario gives a brief and two candidate answers in words. The
 agent says which is stronger and why, then gives what it would do.

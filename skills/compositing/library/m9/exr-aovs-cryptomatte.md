@@ -28,7 +28,7 @@ distance, below); Cryptomatte with 2 ranks (4 ids per pixel) for a
 product shot, 3 ranks (6 ids) for a crowded set [S10801].
 Depart when: the shot has one object and a flat colour (one alpha
 is enough), or the client wants a single flat file (flatten and say so).
-Trap: a render handed back with the beauty only; the compositor then
+Trap: a render handed back with the beauty only; the composite then
 has to roto what the renderer already knew.
 
 Rule: name channels in layers, `layer.channel`, as `depth.Z`,

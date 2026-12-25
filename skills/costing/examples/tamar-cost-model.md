@@ -5,7 +5,7 @@
 
 - Client: Tamar Bakery (fictional)
 - Version: v1, 2027-01-20
-- Author: `costing-analyst`
+- Author: `project-manager`
 - Status: draft
 - Built from: `client-brief` v1
 - Sign-off: `managing-director`, Not known: date, set when the managing
@@ -45,7 +45,8 @@ free round on each social piece costs no line. Change the mix here only.
 
 | Item | Owner | Due |
 |------|-------|-----|
-| Confirm the rate of the voice provider | `costing-analyst` | 2027-01-22 |
+| Confirm the rate of the voice provider | `project-manager` | 2027-01-22 |
+| Read the mix before the plan is set | `project-manager` | 2027-01-23 |
 
 ## Hand-off
 
@@ -53,4 +54,4 @@ free round on each social piece costs no line. Change the mix here only.
 |----|-------------------|----|
 | `account-manager` | Use the cost in the recommendation | 2027-01-23 |
 | `managing-director` | Sign off the model | 2027-01-23 |
-| `project-manager` | Read the mix before the plan is set | 2027-01-23 |
+

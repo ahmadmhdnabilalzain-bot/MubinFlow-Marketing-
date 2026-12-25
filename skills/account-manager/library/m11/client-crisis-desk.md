@@ -18,7 +18,7 @@ script from "Run it"; choice from "Choosing".
 
 Five roles, one person each; a person may hold two in a small client.
 - Owner of the words: the Account Manager drafts and sends.
-- Fact keeper: the specialist closest to the matter (Community Manager,
+- Fact keeper: the specialist closest to the matter (Social Media Manager,
   Performance Lead) gives times, counts and screenshots.
 - Client approver: named in writing before any crisis, with a
   deputy. Only this person can say yes for the client.
@@ -34,7 +34,7 @@ Starting points [judgment]; the client's own rules win.
 - 0 to 15 minutes: acknowledge internally, freeze scheduled posts and
   paid ads on the matter, open the log.
 - 15 to 45 minutes: facts confirmed, draft one holding line (see
-  the Community Manager pack's holding lines).
+  the community pack's holding lines).
 - By 60 minutes: approver's yes or a recorded decision to wait, with
   the time the next decision is due.
 - Every 60 minutes after: a short update to the approver, even if

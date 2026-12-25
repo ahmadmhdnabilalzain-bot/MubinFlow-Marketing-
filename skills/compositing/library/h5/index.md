@@ -39,7 +39,7 @@ blur length. Sources S7200 to S7228 are in `../../sources.md`.
 - [tools-nuke](tools-nuke.md): read for a Nuke graph, Keylight,
   Python and hand-off.
 - [tools-fusion](tools-fusion.md): read for Fusion in Resolve free.
-- [tools-natron](tools-natron.md): read for the free open compositor.
+- [tools-natron](tools-natron.md): read for the free open node compositor.
 - [tools-open-code](tools-open-code.md): read for FFmpeg matte filters,
   OpenCV, Python and open models.
 

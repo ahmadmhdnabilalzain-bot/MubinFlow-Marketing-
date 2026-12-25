@@ -58,7 +58,7 @@ contacts and phone numbers, last quarter's `engagement-log`.
    are a whole number and the gap is stated in hours.
 8. Run the [rules review](../checklists/community-rules-review.md), fix
    and send to the Account Manager. Done when the checklist passes.
-9. After the release, brief the Social Media Manager so posts carry
+9. After the release, note in your publishing calendar that posts carry
    their own FAQ lines and pinned comments.
 
 ## Routing a mixed batch

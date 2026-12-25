@@ -1,6 +1,6 @@
 # Writing community posts: pins, starters, welcomes, notices
 
-Use when the community manager writes what the brand itself posts in a
+Use when the social media manager writes what the brand itself posts in a
 members' space or under its own post: the pinned post, a discussion
 starter, a welcome, a notice. Not for replies (see
 [voice by brand](../../frameworks/voice-by-brand.md)) or polls (see

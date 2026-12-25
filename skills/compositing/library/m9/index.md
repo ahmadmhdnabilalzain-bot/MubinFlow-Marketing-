@@ -1,4 +1,4 @@
-# Unit M9 library: ids, colour, repair, glow, capture and tools (compositor)
+# Unit M9 library: ids, colour, repair, glow, capture and tools (compositing)
 
 Read this to find the file for a compositing job beyond the earlier
 units. Verified: 2026-12-14. Method files carry rule, start, when to
@@ -6,7 +6,7 @@ depart, trap and "## Choosing" (LEDGER 4gx). They are the profession's
 practice, not standards, unless a file says a specification states it.
 Sources S10800 to S10815 are in `../../sources.md`. Script:
 `../../scripts/exr-id.mjs` (Cryptomatte id, half-float step, band
-width). Questions: `evals/compositor/m9-questions.md`.
+width). Questions: `evals/compositing/m9-questions.md`.
 
 ## Frameworks
 

@@ -1,4 +1,4 @@
-# Rubric (stretch): the Costing Analyst
+# Rubric (stretch): costing
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 top tier. The pack
 passes when no scenario scores 0 and the mean is at least 2.7. Exact
@@ -9,7 +9,7 @@ refusals may not. Every figure is USD and cost only.
 
 ## Scenario S1
 - 3: states the mix per month; costs films on Happy Wan at the 1080p
-  rate x 1 / 0.9 with planned coverage and the Colourist run once on a
+  rate x 1 / 0.9 with planned coverage and the grade run once on a
   film over 30 seconds; costs the flythrough on GPU hours at the
   measured 75 s a frame (frames x seconds / 3,600 x the hourly rate, no
   1 / 0.9); refuses 4K video (Happy Wan stops at 1080p) and says the passing
@@ -17,7 +17,7 @@ refusals may not. Every figure is USD and cost only.
   at an estimate tagged `[unverified]`; the 12% discount is declined
   and no price is set; monthly cost, three-month total, sensitivity to
   all pictures and all films, `[unverified]` lines listed.
-- 2: right method, missing coverage, the Colourist rule or the
+- 2: right method, missing coverage, the grade-run rule or the
   sensitivity. 1: an average cost per post. 0: sets a price or a
   discount, or costs 4K video.
 

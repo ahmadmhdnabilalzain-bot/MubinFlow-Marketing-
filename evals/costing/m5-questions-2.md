@@ -1,4 +1,4 @@
-# Questions: costing-analyst, unit M5 (2 of 2)
+# Questions: costing, unit M5 (2 of 2)
 
 Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).

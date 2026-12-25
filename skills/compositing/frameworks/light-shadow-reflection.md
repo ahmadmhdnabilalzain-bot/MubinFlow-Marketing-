@@ -6,7 +6,7 @@ Verified: 2026-12-06
 
 Placing or changing anything in a shot. Light is read from the plate
 and the insert obeys it. Not a lighting course: the numbers a
-compositor needs to match an insert.
+composite needs to match an insert.
 
 ## Read the plate
 

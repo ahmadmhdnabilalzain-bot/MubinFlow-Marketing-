@@ -1,4 +1,4 @@
-# Questions: crm-email-specialist, unit D43 (depth review, vendor reads)
+# Questions: crm-email, unit D43 (depth review, vendor reads)
 
 Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).

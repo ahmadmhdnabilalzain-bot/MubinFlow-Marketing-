@@ -1,6 +1,6 @@
 # D79 questions: community platform help reads (2026-12-14)
 
-Sources: S19800 to S19809 in `skills/community-manager/sources.md`.
+Sources: S19800 to S19809 in `skills/community/sources.md`.
 
 1. (expert) A client's Arabic server turns on Discord's ready-made
    AutoMod word lists and sees no effect on Arabic abuse. Why? Answer:

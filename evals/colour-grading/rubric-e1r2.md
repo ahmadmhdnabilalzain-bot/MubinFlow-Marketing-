@@ -1,4 +1,4 @@
-# Rubric E1R2 (colourist)
+# Rubric E1R2 (colour-grading)
 
 Score each: opened the right file (O), used the line that matters (L),
 answer complete (C). One point each.
@@ -13,7 +13,7 @@ supplied swatch. File: playbooks/grade-generated-footage.md.
 ## E1R2-2
 Must: ratio for the type colour, then for white and for black on the
 same ground; both ratios given; two cures (ground move, type change);
-the type is the designer's call; the colourist never recolours.
+the type is the designer's call; the grade pass never recolours.
 File: frameworks/reading-scopes.md.
 
 ## E1R2-3
