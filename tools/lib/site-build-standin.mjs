@@ -11,6 +11,7 @@ import { pickedIdOf } from './concept-set.mjs';
 import { SCREENS, briefFixture, copyFixture } from './site-build-fixture.mjs';
 import { byLanguage } from './site-page-text.mjs';
 import { ownSite } from './own-site.mjs';
+import { plantedDir, plantScreens } from './planted-screens.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -74,8 +75,8 @@ export function standInOrder(dir, job = path.join(ROOT, ownSite()),
   const sample = (name) => JSON.parse(fs.readFileSync(path.join(samples,
     `${name}.json`), 'utf8'));
   if (!samples) concept.body.landingConcepts[0].screenIds = SCREENS;
-  const order = JSON.parse(fs.readFileSync(path.join(job, 'order.json'),
-    'utf8'));
+  const order = plantScreens(JSON.parse(fs.readFileSync(
+    path.join(job, 'order.json'), 'utf8')));
   // the order's card pick (4yg) names the concept to build
   const picked = pickedIdOf(order);
   if (picked) concept.body.landingConcepts[0].id = picked;
@@ -96,7 +97,7 @@ export function standInOrder(dir, job = path.join(ROOT, ownSite()),
   // the second product's screens, registered as the order's own
   if (samples) order.screenAssets = MARKETING.map((id) => ({ id,
     product: 'MubinFlow - Marketing',
-    file: path.join(CLIENT, 'screens/marketing', `${id}.png`) }));
+    file: path.join(ROOT, plantedDir(), `${id}.png`) }));
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify(order, null, 1));
   return { file, order, deps: { brandDir: path.join(CLIENT, 'brand'),

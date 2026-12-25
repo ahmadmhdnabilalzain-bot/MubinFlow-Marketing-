@@ -933,6 +933,54 @@
    }
   },
   {
+   "name": "the Marketing screens",
+   "paths": [
+    "docs/briefs/site-v3-client/screens/marketing/"
+   ],
+   "words": [
+    "screens/marketing"
+   ],
+   "ids": [
+    "040a0f4c3a7b6e47 07284b8571f2f746 096bc5c49a1fecfe 0b70522f8724704b",
+    "0ede83d0b3c999a2 0f039c9db98be274 13e91bda1ee6039f 158cbd46fa716255",
+    "1bd5a6103f6b5b24 1cd90cbf23061cab 27d618ecda4b2485 2cc005db46a5ab2b",
+    "372cf08f686bfcdb 37a291e1f9feef43 3fa85eeb5dcbd326 42bf0c849a54c093",
+    "437d772cf0efbad7 49ffcf04fc6d8afa 4a81e477475faf0c 53502efc9b2ec311",
+    "55f7e71620747e13 571bf5af9f7a4804 5befeb07da0692b2 6a23a5f13f046fe9",
+    "6a67b93177db55b6 6e1186742f4d62d6 75265fa38be76ab8 75aea8826fc81f38",
+    "7c180062ae6dccca 7d1509d65bac6d1e 7e3e7310243c2c6a 86235d7dc749a72d",
+    "89a164b1a92d9a16 8e50aff8afa83946 a08f00f0d0ec0e0e a33ce99f98f539d7",
+    "a9cccf68de686d49 ba67f28b01526421 bf92470df401395c c1e3be091e71b9c4",
+    "cacf7c1e3c6530f8 d4611ff98e24e4d8 dc63f30a926af303 e42d4c8c2934f742",
+    "e8baead342842561 ed71574be44c5238 f2959080b135f1a9 f5d63f4e7c56c82d",
+    "ffe584e2f8c5d8c9"
+   ],
+   "kept": {
+    "later: a test, pack or program still uses the name": [
+     "docs/briefs/w-marketing-showcase.md",
+     "docs/verification/walk-in/folder/assets.js",
+     "docs/verification/walk-in/folder/index.html",
+     "jobs/fixtures-own-site/docs/website-brief.json",
+     "jobs/fixtures-own-site/order.json",
+     "jobs/fixtures-own-site/order.json.store/store/mubinflow-ae-site.jsonl",
+     [
+      "jobs/fixtures-own-site/runs/website-brief-marketing-strategist-revie",
+      "w.jsonl"
+     ],
+     [
+      "jobs/fixtures-own-site/runs/website-brief-operations-manager-sign-of",
+      "f.jsonl"
+     ],
+     "jobs/mubinflow-ae-site/docs/screen-choice.json",
+     "jobs/mubinflow-ae-site/docs/website-brief.json",
+     "jobs/mubinflow-ae-site/order.json",
+     "jobs/mubinflow-ae-site/order.json.store/store/mubinflow-ae-site.jsonl",
+     "lab/w-site-docs/proof-host-output.txt",
+     "lab/w-site-docs/samples/website-brief.json"
+    ]
+   }
+  },
+  {
    "name": "the documents side",
    "paths": [
 

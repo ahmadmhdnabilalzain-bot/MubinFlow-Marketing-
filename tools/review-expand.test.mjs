@@ -28,6 +28,7 @@ import { standInReview, standInSession, submission }
   from './lib/cards-expand-standin.mjs';
 import { makeDispatch } from './lib/visual-flow-make.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
+import { plantScreens } from './lib/planted-screens.mjs';
 
 const JOB = path.join(ROOT, 'jobs/fixtures-own-site');
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -39,7 +40,7 @@ function picked() {
   fs.cpSync(JOB, dir, { recursive: true });
   const file = path.join(dir, 'order.json');
   // the stored concept and its review are of the two-product order
-  const order = beforeProjects(beforeConcept(read(file)));
+  const order = plantScreens(beforeProjects(beforeConcept(read(file))));
   order.ownerPick = cardPickRecord(file, read(path.join(JOB,
     'docs/card-pick.json')), 'owner', '2026-12-21T00:00:00Z');
   fs.writeFileSync(file, JSON.stringify(order));

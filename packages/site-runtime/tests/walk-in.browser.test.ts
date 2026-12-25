@@ -8,10 +8,14 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildWalkIn } from "../src/walk-in/build";
 import { insideFaults } from "../src/walk-in/checks";
 import { launch } from "./serve";
+// @ts-expect-error a plain module of the tools, no types
+import { plantedDir } from "../../../tools/lib/planted-screens.mjs";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const screens = path.join(root, "docs/briefs/site-v3-client/screens");
 const shot = (f: string) => path.join(screens, f);
+const planted = (f: string) =>
+  path.relative(screens, path.join(root, plantedDir(), f));
 const leaf = (id: string, wide: string, narrow: string) => ({ id,
   name: `Product ${id}`, summary: "One line.", points: ["A point."],
   screen: { wide: shot(wide), narrow: shot(narrow) } });
@@ -28,8 +32,9 @@ beforeAll(async () => {
     leaves: [
       leaf("a", "insurance-brokers/broker-home.webp",
         "insurance-brokers/broker-home-phone.webp"),
-      leaf("b", "marketing/marketing-concepts.png",
-        "marketing/marketing-concepts-phone.png"),
+      // drawn by the test: no capture of the second product is filed
+      leaf("b", planted("marketing-concepts.png"),
+        planted("marketing-concepts-phone.png")),
       leaf("c", "projects/projects-project-home.png",
         "projects/projects-project-home-phone.png")] };
   await writeFile(path.join(dir, "data.json"), JSON.stringify(data));
@@ -40,6 +45,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await browser.close();
   await rm(dir, { recursive: true, force: true });
+  await rm(path.join(root, plantedDir()), { recursive: true, force: true });
 });
 
 // each scene draws all the time: one left open starves the next
