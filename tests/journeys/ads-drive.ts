@@ -5,8 +5,6 @@
 // at later instants and the reply step. Nothing here is a real platform.
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { actAds, adsViewOf, type AdsSeams } from "../../packages/host-prod/src";
-import { giveAdFiles }
-  from "../../packages/host-prod/tests/ads-files-kit";
 import { adsFormStore } from "../../packages/host-prod/src/ads-form";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
@@ -81,8 +79,6 @@ export async function paidAdsClient(w: World, t: { did(s: string): void }) {
     up.order.id, FORM);
   if (!saved.ok) throw new Error(saved.why);
   t.did("ads-form-saved");
-  // Meta's ad needs the client's own file, added on the ads form
-  await giveAdFiles(w.h, up.client);
   await saveProfile(w, up.client);
   // paid on the 20th: the plan begins on the 21st, when the client acts
   w.clock.set(Date.UTC(2026, 11, 20, 9));
