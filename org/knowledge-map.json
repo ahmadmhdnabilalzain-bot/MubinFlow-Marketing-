@@ -18,9 +18,6 @@
   "paid-search": "social-campaigns",
   "search-optimisation": "seo-geo",
   "search-keywords": "seo-geo",
-  "ugc": "pictures-and-video",
-  "photography": "pictures-and-video",
-  "videography": "pictures-and-video",
   "social": "social-content"
  },
  "ignore": [
@@ -228,7 +225,7 @@
    }
   },
   "pictures-and-video": {
-   "holds": "UGC, photography, videography (held)",
+   "holds": "Pictures and films (held)",
    "held": true,
    "rules": [
     "mistakes-of-agents",
