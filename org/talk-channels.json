@@ -807,7 +807,8 @@
    "confirm": "the reader reads the revision: settled or open",
    "sites": [
     "packages/reader-panel/src/reader.ts",
-    "packages/reader-panel/src/talks.ts"
+    "packages/reader-panel/src/talks.ts",
+    "packages/reader-panel/src/ruler.ts"
    ]
   },
   {

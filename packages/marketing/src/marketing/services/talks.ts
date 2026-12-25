@@ -74,14 +74,25 @@ async function park(store: MarketingStore, task: MarketingTask):
     + "answer comes; end your run";
 }
 
+/** Whether a talk holds the delivery of job `job`, which is order
+ * `order` (null: the job could not be read, so nothing is let by). */
+function holds(c: MarketingTalk & { order?: string | undefined },
+  job: string | undefined, order: string | null | undefined) {
+  if (job === undefined) return true;
+  if (c.jobNumber !== undefined) return c.jobNumber === job;
+  return c.order === undefined || order === null || c.order === order;
+}
+
 /** The talks not confirmed that hold this order, as a sentence that
  * refuses delivery, or null. A talk that tells no order holds every
  * one; so does an order with no job number. */
 export async function marketingTalkHold(ops: MarketingStoreOps,
   client: string, job?: string): Promise<string | null> {
+  const got = job === undefined ? undefined
+    : await ops.get(client, "job", job);
+  const order = got?.ok ? got.record.order : null;
   const l = await ops.list(client, "consult", (c) => c.turns !== undefined
-    && c.state !== "confirmed" && (job === undefined
-      || c.jobNumber === undefined || c.jobNumber === job));
+    && c.state !== "confirmed" && holds(c, job, order));
   if (!l.ok) return UNREAD;
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
