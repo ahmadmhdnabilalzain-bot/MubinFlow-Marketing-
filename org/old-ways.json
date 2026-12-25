@@ -564,6 +564,23 @@
                     }
           },
           {
+           "id": "5dq-motion",
+           "order": "5dq",
+           "old": "the website's motion choice asked after payment",
+           "words": [
+                     "3D made in advance, asked after payment",
+                     "pick comes before the choice of motion",
+                     "film or made 3D after the pick"
+                    ],
+           "plant": {
+                     "file": "tools/lib/x.mjs",
+                     "text": [
+                              "out.push('motion: the pick comes before the",
+                              " choice of motion');"
+                             ]
+                    }
+          },
+          {
            "id": "5dq-open",
            "order": "5dq",
            "old": "a must the order goes on without, to be settled later",
