@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"39b2c49fba",
+   "hash":"b63b06feed",
    "tags":[
-   "read","claims","rules","client","data","media","client's","content"
+   "read","claims","rules","client","client's","data","media","content"
   ],"sections":[
    [14,1,"Compliance (shared pack)"],
    [24,2,"Words to route on"],
-   [50,2,"How to use it"],
-   [57,2,"Operating principles"],
-   [76,2,"Definition of done"],
-   [87,2,"Router"],
-   [231,2,"Escalation"]
+   [51,2,"How to use it"],
+   [58,2,"Operating principles"],
+   [77,2,"Definition of done"],
+   [88,2,"Router"],
+   [232,2,"Escalation"]
   ]},
   {"file":
    "ads-in-ai-answers.md",
@@ -32,12 +32,12 @@
   ]},
   {"file":
    "advertiser-and-creator-permits.md",
-   "hash":"4264adddae",
+   "hash":"2741f027e2",
    "tags":[
-   "permits","licence","media","accounts","creators","posts","activity",
-   "need"
+   "permits","media","licence","accounts","activity","content","posts",
+   "s172"
   ],"sections":[
-   [1,1,"Permits for advertisers, creators and influencers"],
+   [1,1,"Permits for promotional posts"],
    [9,2,"Three different documents, often confused"],
    [22,2,"Legal basis"],
    [35,2,"Who needs the permit"],
@@ -46,17 +46,15 @@
    [123,2,"Who can hold it, and how an agency checks"],
    [160,2,"Penalties"],
    [189,2,"Emirate and free zone level"],
-   [214,2,"Scope"],
-   [221,2,"Operating procedure before any creator work"],
-   [234,2,"When the standard move is wrong"],
-   [246,2,"Worked example: Sahaab Skin Clinic (fictional)"],
-   [260,2,"Worked example: Daleel Home Care (fictional)"],
-   [268,2,"Hold the item and ask the client in writing when"],
-   [276,2,"Choosing"]
+   [212,2,"Scope"],
+   [219,2,"When the standard move is wrong"],
+   [229,2,"Worked example: Daleel Home Care (fictional)"],
+   [237,2,"Hold the item and ask the client in writing when"],
+   [244,2,"Choosing"]
   ]},
   {"file":
    "ai-generated-content.md",
-   "hash":"3a1ab26a39",
+   "hash":"7109805287",
    "tags":[
    "labels","page","consent","real","rules","content","s101","file"
   ],"sections":[
@@ -151,9 +149,9 @@
   ]},
   {"file":
    "comparative-and-endorsements.md",
-   "hash":"b3a4fc6784",
+   "hash":"8785ef4f71",
    "tags":[
-   "judgment","claim","reviews","client","advertising","date","label",
+   "judgment","claim","reviews","client","client's","advertising","date",
    "naming"
   ],"sections":[
    [1,1,"Comparative advertising, testimonials, reviews and endo…"],
@@ -162,10 +160,10 @@
    [58,2,"3. Comparative advertising"],
    [78,2,"4. Testimonials and case studies"],
    [99,2,"5. Reviews and ratings"],
-   [121,2,"6. Influencers: disclosure"],
-   [155,2,"7. Worked example (fictional)"],
-   [174,2,"8. Hold the item and ask the client in writing when"],
-   [186,2,"Choosing"]
+   [121,2,"6. Paid relationships: disclosure"],
+   [149,2,"7. Worked example (fictional)"],
+   [168,2,"8. Hold the item and ask the client in writing when"],
+   [180,2,"Choosing"]
   ]},
   {"file":
    "consumer-protection.md",
@@ -205,7 +203,7 @@
   ]},
   {"file":
    "content-types-and-disclosure.md",
-   "hash":"e30f64eafb",
+   "hash":"9f96cadb8f",
    "tags":[
    "label","post","brand","product","sponsored","files","creator","first"
   ],"sections":[
@@ -373,7 +371,7 @@
   ]},
   {"file":
    "financial-promotion-regimes.md",
-   "hash":"f4a6af7ad4",
+   "hash":"5d39d69c7c",
    "tags":[
    "marketing","promotion","financial","activities","licensed","rules",
    "assets","clearly"
@@ -385,32 +383,32 @@
    [100,2,"4. VARA (Dubai, virtual assets)"],
    [168,2,"5. DFSA (DIFC)"],
    [201,2,"6. ADGM (FSRA)"],
-   [216,2,"7. Finfluencers (federal)"],
-   [240,2,"Choosing"]
+   [216,2,"7. People who give recommendations (federal)"],
+   [222,2,"Choosing"]
   ]},
   {"file":
    "financial-promotion.md",
-   "hash":"41b9e08c62",
+   "hash":"20b789f769",
    "tags":[
-   "licence","client","product","judgment","licensed","marketing","vara",
-   "agency"
+   "licence","client","product","licensed","agency","marketing","vara",
+   "judgment"
   ],"sections":[
    [1,1,"Financial promotion: working rules for a marketing agen…"],
    [12,2,"1. First question: who may promote this, and from where?"],
    [34,2,"2. Which regulator, by product [judgment unless tagged]"],
    [57,2,"3. Intake: obtain these from the client before drafting"],
-   [78,2,"4. Claims you never write"],
-   [101,2,"5. Risk warnings and licence display"],
-   [120,2,"6. Unlicensed parties and what the agency must not do"],
-   [136,2,"7. Finfluencers and paid creators"],
-   [155,2,"8. Decision rules: when to hold the item and ask the cl…"],
-   [180,2,"9. Worked example (fictional client)"],
-   [201,2,"10. If results or approvals go wrong"],
-   [210,2,"Choosing"]
+   [76,2,"4. Claims you never write"],
+   [99,2,"5. Risk warnings and licence display"],
+   [118,2,"6. Unlicensed parties and what the agency must not do"],
+   [134,2,"7. Paid voices"],
+   [140,2,"8. Decision rules: when to hold the item and ask the cl…"],
+   [165,2,"9. Worked example (fictional client)"],
+   [186,2,"10. If results or approvals go wrong"],
+   [195,2,"Choosing"]
   ]},
   {"file":
    "food-supplements-cosmetics.md",
-   "hash":"064db626f6",
+   "hash":"93c46efbcf",
    "tags":[
    "claims","products","halal","cosmetics","needs","food","drink",
    "healthy"
@@ -418,16 +416,16 @@
    [1,1,"Food, supplements and cosmetics"],
    [10,2,"Who decides (check first)"],
    [25,2,"Dubai Municipality: pre-approval of adverts"],
-   [47,2,"Food: claims and \"healthy\""],
-   [88,2,"Halal claims"],
-   [108,2,"Organic and \"natural\""],
-   [126,2,"Dietary supplements"],
-   [155,2,"Slimming and weight-loss claims"],
-   [168,2,"Energy drinks"],
-   [186,2,"Cosmetics"],
-   [212,2,"Mini worked example (fictional)"],
-   [229,2,"Stop rules"],
-   [238,2,"Choosing"]
+   [42,2,"Food: claims and \"healthy\""],
+   [83,2,"Halal claims"],
+   [103,2,"Organic and \"natural\""],
+   [121,2,"Dietary supplements"],
+   [150,2,"Slimming and weight-loss claims"],
+   [163,2,"Energy drinks"],
+   [181,2,"Cosmetics"],
+   [207,2,"Mini worked example (fictional)"],
+   [224,2,"Stop rules"],
+   [233,2,"Choosing"]
   ]},
   {"file":
    "free-delivery-and-dated-claims.md",
@@ -448,10 +446,10 @@
   ]},
   {"file":
    "healthcare-advertising.md",
-   "hash":"fac30b4332",
+   "hash":"3107f70d65",
    "tags":[
-   "patients","medical","facility","products","licence","clinics","posts",
-   "claims"
+   "patients","facility","medical","licence","products","clinics",
+   "claims","doctors"
   ],"sections":[
    [1,1,"Healthcare advertising"],
    [10,2,"Which regulator decides (check first)"],
@@ -460,17 +458,17 @@
    [86,2,"Claims the standard rules out (Dubai)"],
    [117,2,"Before-and-after images"],
    [139,2,"Doctor reviews, testimonials, patient content"],
-   [157,2,"Doctors, influencers and creators"],
-   [184,2,"Medical products: prescription medicines, botox, fillers"],
-   [210,2,"Mini worked example (fictional)"],
-   [229,2,"Stop rules (ask the client in writing)"],
-   [241,2,"Patient-data link"],
-   [250,2,"Gaps"],
-   [257,2,"Choosing"]
+   [157,2,"Doctors and the facility"],
+   [176,2,"Medical products: prescription medicines, botox, fillers"],
+   [202,2,"Mini worked example (fictional)"],
+   [221,2,"Stop rules (ask the client in writing)"],
+   [233,2,"Patient-data link"],
+   [242,2,"Gaps"],
+   [249,2,"Choosing"]
   ]},
   {"file":
    "ip-and-likeness-more.md",
-   "hash":"98c72dec7e",
+   "hash":"c0bd5921d8",
    "tags":[
    "judgment","flag","public","rule","client","films","person","without"
   ],"sections":[
@@ -488,9 +486,9 @@
   ]},
   {"file":
    "ip-and-likeness.md",
-   "hash":"f560ba6e4e",
+   "hash":"ded3b58082",
    "tags":[
-   "judgment","client","licence","marks","music","asset","writing",
+   "judgment","client","marks","licence","music","asset","writing",
    "image"
   ],"sections":[
    [3,1,"Intellectual property: marks, copyright, music, stock, …"],
@@ -499,11 +497,11 @@
    [71,2,"3. Trade marks"],
    [109,2,"4. Stock images, templates and fonts"],
    [134,2,"5. Music in social videos"],
-   [176,2,"6. UGC, reposts and influencer content"],
-   [194,2,"7. Landmarks and branded buildings"],
-   [217,2,"8. Decision rules"],
-   [243,2,"9. Worked example (fictional)"],
-   [264,2,"Choosing"]
+   [176,2,"6. Reposts and customer content"],
+   [192,2,"7. Landmarks and branded buildings"],
+   [215,2,"8. Decision rules"],
+   [241,2,"9. Worked example (fictional)"],
+   [262,2,"Choosing"]
   ]},
   {"file":
    "labour-and-admin-dates.md",
@@ -520,7 +518,7 @@
   ]},
   {"file":
    "licence-record.md",
-   "hash":"3a4c683b3c",
+   "hash":"95525447ed",
    "tags":[
    "licence","asset","paid","record","date","client","term","logos"
   ],"sections":[
@@ -599,17 +597,17 @@
   ]},
   {"file":
    "minors-capacity-and-age-rules.md",
-   "hash":"df4684cb29",
+   "hash":"3177ddd98b",
    "tags":[
-   "dates","rule","social","account","data","judgment","media",
-   "permission"
+   "dates","rule","social","data","judgment","media","permission",
+   "platforms"
   ],"sections":[
    [3,1,"Minors: legal age, parental permission and the social m…"],
    [17,2,"1. The age of full capacity is now 18"],
    [50,2,"2. What a person under 18 may do (agency reading)"],
    [65,2,"3. Parental permission in practice"],
    [81,2,"4. Social media: under 15 may not hold accounts"],
-   [123,2,"5. What to write in terms, forms and briefs"]
+   [120,2,"5. What to write in terms, forms and briefs"]
   ]},
   {"file":
    "music-and-broadcast-rights.md",
@@ -644,7 +642,7 @@
   ]},
   {"file":
    "online-content-cybercrime.md",
-   "hash":"0f780e87fa",
+   "hash":"92fef5ea41",
    "tags":[
    "content","posts","comments","page","public","client","publishing",
    "order"
@@ -694,7 +692,7 @@
   ]},
   {"file":
    "platform-ad-policies-meta-formats.md",
-   "hash":"2b3d0ae469",
+   "hash":"c58ddc9b4d",
    "tags":[
    "real","check","file","person","judgment","meta","claims","formats"
   ],"sections":[
@@ -733,7 +731,7 @@
   ]},
   {"file":
    "platform-ad-policies-meta-google.md",
-   "hash":"191645d430",
+   "hash":"3219cfde2f",
    "tags":[
    "meta","products","pages","lists","rules","restricted","targeting",
    "alcohol"
@@ -827,10 +825,10 @@
   ]},
   {"file":
    "promotions-and-competitions.md",
-   "hash":"bddb95d3ff",
+   "hash":"ea77f26cd3",
    "tags":[
-   "permit","prize","promotions","draws","date","judgment","needs",
-   "dubai"
+   "permit","prize","promotions","draws","date","needs","dubai",
+   "judgment"
   ],"sections":[
    [1,1,"Promotions, competitions, raffles and sales events"],
    [11,2,"1. The rule in one line"],
@@ -840,10 +838,10 @@
    [110,2,"5. Free zones and ADGM"],
    [132,2,"6. Lead times and how to apply"],
    [148,2,"7. Social-media giveaways and competitions"],
-   [170,2,"8. Failure modes"],
-   [182,2,"9. Worked example (fictional)"],
-   [200,2,"10. Hold the item and ask the client in writing when"],
-   [215,2,"Choosing"]
+   [167,2,"8. Failure modes"],
+   [179,2,"9. Worked example (fictional)"],
+   [196,2,"10. Hold the item and ask the client in writing when"],
+   [211,2,"Choosing"]
   ]},
   {"file":
    "property-advertising-permits.md",
@@ -866,7 +864,7 @@
   ]},
   {"file":
    "restricted-categories-more.md",
-   "hash":"dd7f73e31f",
+   "hash":"799cad0177",
    "tags":[
    "client","rule","gaming","judgment","gcgra","lotteries","alcohol",
    "federal"
@@ -885,7 +883,7 @@
   ]},
   {"file":
    "restricted-categories.md",
-   "hash":"a8302eed42",
+   "hash":"a8a8bb9438",
    "tags":[
    "tobacco","judgment","alcohol","promotion","advertising","media",
    "client","licensed"
@@ -893,12 +891,12 @@
    [3,1,"Restricted categories: alcohol, tobacco, shisha and vap…"],
    [10,2,"1. The rule that decides most cases"],
    [37,2,"2. Alcohol"],
-   [73,2,"3. Tobacco and tobacco-related goods"],
-   [118,2,"4. Shisha"],
-   [143,2,"5. Vaping and e-cigarettes"],
-   [173,2,"6. Worked example (fictional client)"],
-   [188,2,"7. Sources of drift"],
-   [196,2,"Choosing"]
+   [70,2,"3. Tobacco and tobacco-related goods"],
+   [115,2,"4. Shisha"],
+   [140,2,"5. Vaping and e-cigarettes"],
+   [170,2,"6. Worked example (fictional client)"],
+   [185,2,"7. Sources of drift"],
+   [193,2,"Choosing"]
   ]},
   {"file":
    "sources.md",

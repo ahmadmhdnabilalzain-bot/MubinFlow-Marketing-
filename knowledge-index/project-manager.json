@@ -313,7 +313,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "budget-and-commercials.md",
-   "hash":"6b408fd570",
+   "hash":"16c4147436",
    "tags":[
    "days","costs","cent","forecast","planned","budget","spend","manager"
   ],"sections":[
@@ -655,14 +655,14 @@
   ]},
   {"file":
    "lead-times-uae.md",
-   "hash":"076d5c46c0",
+   "hash":"0e699bbb54",
    "tags":[
-   "plans","permit","times","working","date","days","event","dubai"
+   "plans","times","permit","working","date","days","event","s6500"
   ],"sections":[
    [1,1,"Lead times in the UAE: a table for plans"],
    [12,2,"The table"],
-   [62,2,"Using the table in a plan"],
-   [97,2,"Choosing"]
+   [61,2,"Using the table in a plan"],
+   [96,2,"Choosing"]
   ]},
   {"file":
    "lessons-register.md",
@@ -827,7 +827,7 @@
  {"dir":"library/worked-examples","files":[
   {"file":
    "alain-launch-independence.md",
-   "hash":"fc629c9b27",
+   "hash":"4b9d9893ce",
    "tags":[
    "march","approver","shared","paths","chance","shop","thursday",
    "tuesday"
@@ -1244,7 +1244,7 @@
   ]},
   {"file":
    "stakeholder-map-and-contact-report.md",
-   "hash":"9b0a9387f5",
+   "hash":"86bb0782aa",
    "tags":[
    "client","contact","date","minutes","decision","time","meeting",
    "stand-in"

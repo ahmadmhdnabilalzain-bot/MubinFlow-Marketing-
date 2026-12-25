@@ -275,7 +275,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"df37844a93",
+   "hash":"de478f0e41",
    "tags":[
    "compliance","dates","copy","pack","arabic","client","word","keeps"
   ],"sections":[
@@ -284,10 +284,10 @@
    [32,2,"Work for another country"],
    [47,2,"Calendar and greetings"],
    [84,2,"National symbols and content that stays out"],
-   [112,2,"Price and offer wording"],
-   [131,2,"Messaging and consent"],
-   [144,2,"Healthcare, tax and other regulated copy"],
-   [155,2,"Buying behaviour that changes the words"]
+   [111,2,"Price and offer wording"],
+   [130,2,"Messaging and consent"],
+   [143,2,"Healthcare, tax and other regulated copy"],
+   [154,2,"Buying behaviour that changes the words"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -669,7 +669,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "ad-script-craft.md",
-   "hash":"96ee962291",
+   "hash":"27ed1eacda",
    "tags":[
    "hook","words","script","line","never","seconds","every","first"
   ],"sections":[
@@ -1034,7 +1034,7 @@
   ]},
   {"file":
    "regulated-wording-by-regulator.md",
-   "hash":"5f05fbe271",
+   "hash":"2a66a0fad4",
    "tags":[
    "claim","licence","rules","wording","consent","date","lines","same"
   ],"sections":[
@@ -1056,7 +1056,7 @@
   ]},
   {"file":
    "sector-fmcg.md",
-   "hash":"7c753ee80c",
+   "hash":"6fbbb571a0",
    "tags":[
    "claims","pack","lines","arabic","copy","dates","food","label"
   ],"sections":[
@@ -1256,7 +1256,7 @@
   ]},
   {"file":
    "verbal-hooks-retention.md",
-   "hash":"37b82137a6",
+   "hash":"1bf31e011e",
    "tags":[
    "hooks","first","line","words","arabic","seconds","tests","three"
   ],"sections":[
@@ -2143,7 +2143,7 @@
   ]},
   {"file":
    "micro-budget-business.md",
-   "hash":"b8256ee8fb",
+   "hash":"a4938a3c86",
    "tags":[
    "reviews","read","write","catalogue","profile","budget","business",
    "limit"
@@ -2262,7 +2262,7 @@
   ]},
   {"file":
    "video-and-reel-scripts.md",
-   "hash":"0db70e93b2",
+   "hash":"4e243ecf60",
    "tags":[
    "line","seconds","words","arabic","hook","card","read","scripts"
   ],"sections":[

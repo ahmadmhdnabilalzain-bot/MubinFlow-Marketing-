@@ -276,7 +276,7 @@
     "a reviewer must see that the visual hierarchy reads ",
     "clearly: what is first, second and third is a judgement"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui1-12",
@@ -323,7 +323,7 @@
    "gate": [
     "tabular-nums"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui1-14",
@@ -346,7 +346,7 @@
    "gate": [
     "prompt:glossy-3d-icon"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui1-15",
@@ -416,7 +416,7 @@
     "prompt:close-face",
     "prompt:stock"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui1-18",
@@ -531,7 +531,7 @@
    "gate": [
     "harsh-border"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-A2",
@@ -555,7 +555,7 @@
    "gate": [
     "heavy-shadow"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-A3",
@@ -585,7 +585,7 @@
     "easing",
     "slow-ui"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-A4",
@@ -606,7 +606,7 @@
    "gate": [
     "pastel-badge"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-A5",
@@ -634,7 +634,7 @@
    "gate": [
     "banned-fonts"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-A6",
@@ -656,7 +656,7 @@
    "gate": [
     "icon-stroke"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-A7",
@@ -680,7 +680,7 @@
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-A8",
@@ -705,7 +705,7 @@
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B01",
@@ -732,7 +732,7 @@
    "also": [
     "font-families"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B02",
@@ -760,7 +760,7 @@
     "line-measure",
     "centred-paragraph"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B03",
@@ -783,7 +783,7 @@
     "tabular-nums",
     "date-format"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B04",
@@ -810,7 +810,7 @@
    "also": [
     "spacing-scale"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B05",
@@ -832,7 +832,7 @@
    "gate": [
     "radius-scale"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B06",
@@ -855,7 +855,7 @@
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B07",
@@ -880,7 +880,7 @@
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B08",
@@ -905,7 +905,7 @@
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B09",
@@ -933,7 +933,7 @@
    "also": [
     "site-states"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B10",
@@ -960,7 +960,7 @@
     "focus-ring",
     "site-vitals"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B11",
@@ -982,7 +982,7 @@
    "gate": [
     "vague-buttons"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B12",
@@ -1012,7 +1012,7 @@
     "asset-dims",
     "prompt:baked-text"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B13",
@@ -1036,7 +1036,7 @@
    "gate": [
     "prompt:cliche-people"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B14",
@@ -1062,7 +1062,7 @@
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-B15",
@@ -1087,7 +1087,7 @@
     "favicon-ico",
     "share-meta"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C01",
@@ -1111,7 +1111,7 @@
     "a reviewer must look at the picture: skin, hands, light ",
     "and style faults are seen, not counted"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C02",
@@ -1161,7 +1161,7 @@
     "a reviewer must look at the picture: skin, hands, light ",
     "and style faults are seen, not counted"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C04",
@@ -1184,7 +1184,7 @@
    "gate": [
     "prompt:generator-look"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C05",
@@ -1207,7 +1207,7 @@
     "prompt:cliche-people",
     "prompt:close-face"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C06",
@@ -1229,7 +1229,7 @@
    "gate": [
     "prompt:smart-cliche"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C07",
@@ -1253,7 +1253,7 @@
     "a reviewer must look at the picture: skin, hands, light ",
     "and style faults are seen, not counted"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C08",
@@ -1311,7 +1311,7 @@
    "gate": [
     "blob-bg"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C10",
@@ -1335,7 +1335,7 @@
     "gradient-text",
     "sparkle"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C11",
@@ -1360,7 +1360,7 @@
     "they can tell a true figure or a real person from an ",
     "invented one"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C12",
@@ -1383,7 +1383,7 @@
     "a reviewer must watch it move: pacing, continuity and feel ",
     "are not in a still or in the source"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C13",
@@ -1406,7 +1406,7 @@
    "gate": [
     "gimmick-libs"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C14",
@@ -1435,7 +1435,7 @@
    "gate": [
     "machine-words"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C15",
@@ -1463,7 +1463,7 @@
    "also": [
     "exclamations"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C16",
@@ -1489,7 +1489,7 @@
     "a fluent reader of UAE Arabic must read it: natural, ",
     "unstiff phrasing cannot be measured by a script"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C17",
@@ -1512,7 +1512,7 @@
    "gate": [
     "arabic-stock-phrases"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-C18",
@@ -1534,7 +1534,7 @@
    "gate": [
     "dialect-markers"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-E01",
@@ -1558,7 +1558,7 @@
    "gate": [
     "svg-art"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-E02",
@@ -1581,7 +1581,7 @@
    "gate": [
     "prompt:flat-art"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-E03",
@@ -1605,7 +1605,7 @@
    "gate": [
     "prompt:flat-art"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-E04",
@@ -1627,7 +1627,7 @@
    "gate": [
     "flat-light-card"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-E05",
@@ -1654,7 +1654,7 @@
    ],
    "check": "pre-make",
    "planned": "nb3-route",
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-E06",
@@ -1679,7 +1679,7 @@
     "a working practice: shown by the brief and the report, not ",
     "by any output file"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-E07",
@@ -1708,7 +1708,7 @@
    "also": [
     "webgl-budget"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-S1",
@@ -1732,7 +1732,7 @@
    "gate": [
     "svg-art"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-S2",
@@ -1756,7 +1756,7 @@
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui2-S3",
@@ -1782,7 +1782,7 @@
    "gate": [
     "flat-light-card"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-001",
@@ -2904,7 +2904,7 @@
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-055",
@@ -2970,7 +2970,7 @@
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-058",
@@ -2994,7 +2994,7 @@
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-059",
@@ -3039,7 +3039,7 @@
     "it needs a real device or screen; the report names the gap ",
     "while paid real-device testing is the owner's call (4sj)"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-061",
@@ -3103,7 +3103,7 @@
    "gate": [
     "prompt:glossy-3d-icon"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-064",
@@ -3125,7 +3125,7 @@
    "gate": [
     "asset-dims"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-065",
@@ -3147,7 +3147,7 @@
    "gate": [
     "stock-photos"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-066",
@@ -3169,7 +3169,7 @@
    "gate": [
     "broken-image"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-067",
@@ -3191,7 +3191,7 @@
    "gate": [
     "webgl-budget"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-068",
@@ -3216,7 +3216,7 @@
     "a reviewer must look at the picture: skin, hands, light ",
     "and style faults are seen, not counted"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-069",
@@ -3307,7 +3307,7 @@
    "gate": [
     "img-size"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-073",
@@ -3328,7 +3328,7 @@
    "gate": [
     "prompt:watermark"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-074",
@@ -3351,7 +3351,7 @@
    "gate": [
     "prompt:mixed-style"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-075",
@@ -3683,7 +3683,7 @@
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-090",
@@ -4236,7 +4236,7 @@
    "gate": [
     "novelty-transition"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-115",
@@ -5306,7 +5306,7 @@
    "gate": [
     "blocking-script"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-163",
@@ -5436,7 +5436,7 @@
     "the rule is about what a running flow does; it needs a ",
     "scripted browser run of the flow, not a scan of the source"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-169",
@@ -5550,7 +5550,7 @@
    "gate": [
     "img-alt"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-174",
@@ -5978,7 +5978,7 @@
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
    ],
-   "kinds": "website social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:logo-and-identity seo-geo"
   },
   {
    "id": "ui3-193",
@@ -6706,7 +6706,7 @@
    "gate": [
     "prompt:logo-drawn"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-026",
@@ -7330,7 +7330,7 @@
    "gate": [
     "logo-filters"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-054",
@@ -7420,7 +7420,7 @@
    ],
    "check": "code",
    "planned": "logo-gates",
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-058",
@@ -7550,7 +7550,7 @@
    ],
    "check": "code",
    "planned": "logo-gates",
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-064",
@@ -7570,7 +7570,7 @@
    ],
    "check": "code",
    "planned": "logo-gates",
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-065",
@@ -8108,7 +8108,7 @@
     "a fluent reader of UAE Arabic must read it: natural, ",
     "unstiff phrasing cannot be measured by a script"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-088",
@@ -8639,7 +8639,7 @@
    "gate": [
     "logo:svg"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-111",
@@ -8661,7 +8661,7 @@
    "gate": [
     "logo:svg"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-112",
@@ -8732,7 +8732,7 @@
    "gate": [
     "logo:svg"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-115",
@@ -8820,7 +8820,7 @@
     "a reviewer must watch it move: pacing, continuity and feel ",
     "are not in a still or in the source"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-119",
@@ -9025,7 +9025,7 @@
     "a reviewer must look at the mark: shape, balance and ",
     "optical fit are seen at size, not computed"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-128",
@@ -9232,7 +9232,7 @@
    "gate": [
     "logo:svg"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-137",
@@ -9452,7 +9452,7 @@
    "gate": [
     "logo:kit"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "logo-147",
@@ -10012,7 +10012,7 @@
     "a reviewer must look at the card: balance, focal point and ",
     "taste are seen on the printed face"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "card-022",
@@ -11314,7 +11314,7 @@
     "a reviewer must look at the card: balance, focal point and ",
     "taste are seen on the printed face"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "card-079",
@@ -11475,7 +11475,7 @@
     "a reviewer must look at the card: balance, focal point and ",
     "taste are seen on the printed face"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "card-086",
@@ -11723,7 +11723,7 @@
    "gate": [
     "card:layout"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "card-097",
@@ -11861,7 +11861,7 @@
    "gate": [
     "seo:served-html"
    ],
-   "kinds": "social-content seo-geo social-campaigns pictures-and-video"
+   "kinds": "all-but:website logo-and-identity"
   },
   {
    "id": "seo-003",
@@ -11885,7 +11885,7 @@
     "seo:served-html",
     "seo:core-in-dom"
    ],
-   "kinds": "social-content seo-geo social-campaigns pictures-and-video"
+   "kinds": "all-but:website logo-and-identity"
   },
   {
    "id": "seo-004",
@@ -11997,7 +11997,7 @@
    "gate": [
     "seo:robots-assets"
    ],
-   "kinds": "social-content seo-geo social-campaigns pictures-and-video"
+   "kinds": "all-but:website logo-and-identity"
   },
   {
    "id": "seo-009",
@@ -12461,7 +12461,7 @@
    "gate": [
     "seo:html-tables"
    ],
-   "kinds": "social-content seo-geo social-campaigns pictures-and-video"
+   "kinds": "all-but:website logo-and-identity"
   },
   {
    "id": "seo-029",
@@ -13185,7 +13185,7 @@
    "gate": [
     "seo:social-tags"
    ],
-   "kinds": "social-content seo-geo social-campaigns pictures-and-video"
+   "kinds": "all-but:website logo-and-identity"
   },
   {
    "id": "seo-061",
@@ -13564,7 +13564,7 @@
    "gate": [
     "seo:image-names"
    ],
-   "kinds": "social-content seo-geo social-campaigns pictures-and-video"
+   "kinds": "all-but:website logo-and-identity"
   },
   {
    "id": "seo-077",
@@ -13587,7 +13587,7 @@
    "gate": [
     "seo:image-alt"
    ],
-   "kinds": "social-content seo-geo social-campaigns pictures-and-video"
+   "kinds": "all-but:website logo-and-identity"
   },
   {
    "id": "seo-078",
@@ -14033,7 +14033,7 @@
     "they can tell a true figure or a real person from an ",
     "invented one"
    ],
-   "kinds": "social-content seo-geo social-campaigns pictures-and-video"
+   "kinds": "all-but:website logo-and-identity"
   },
   {
    "id": "seo-097",
@@ -17490,8 +17490,7 @@
    "evidence": [
     "tools/rules-u06.test.mjs",
     "packages/marketing/tests/marketing/services/mt1-meeting.test.ts",
-    "packages/marketing/tests/marketing/services/p19-consult.test.ts",
-    "packages/marketing/tests/marketing/services/rounds-meter.test.ts"
+    "packages/marketing/tests/marketing/services/p19-consult.test.ts"
    ],
    "kinds": "all"
   },
@@ -17586,7 +17585,7 @@
    "evidence": [
     "tools/services.test.mjs"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "L-4dw",
@@ -17959,7 +17958,7 @@
    "evidence": [
     "tools/skill-matrix.test.mjs"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "L-4eo",
@@ -18651,78 +18650,6 @@
    "evidence": [
     "tools/rules-u08b.test.mjs",
     "skills/costing/scripts/field-work-quote.test.mjs"
-   ],
-   "kinds": "social-content social-campaigns pictures-and-video"
-  },
-  {
-   "id": "L-4ga",
-   "source": {
-    "ledger": "4ga",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: user-generated content needs real people ",
-    "reviewing the product on camera. The app gets a sign-up ",
-    "for content creators: their social accounts, their prices ",
-    "for every option (a 30-second review reel, a story only, ",
-    "and so on), age"
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "code",
-   "evidence": [
-    "apps/web/tests/talent-join-page.test.ts",
-    "apps/web/tests/talent-rules.test.ts",
-    "tools/rules-u08b.test.mjs"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4gb",
-   "source": {
-    "ledger": "4gb",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: the client may sell a service (a clinic, ",
-    "say), not a product: then nothing is shipped; the creator ",
-    "books a visit. Client and creator agree the date and how ",
-    "it will go in a chat inside the app that the agency ",
-    "monitors and keeps"
-   ],
-   "applies": [
-    "flow"
-   ],
-   "check": "code",
-   "evidence": [
-    "tools/rules-u09b.test.mjs",
-    "packages/engine/tests/marketing/ugc-4gb.test.ts"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4gc",
-   "source": {
-    "ledger": "4gc",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: the platform is fully automated, so ",
-    "photographers and videographers sign up like UGC creators. ",
-    "An agent asks them every question needed for the agency to ",
-    "know their prices for any client request. Each uploads ",
-    "sample photos and"
-   ],
-   "applies": [
-    "picture",
-    "flow"
-   ],
-   "check": "code",
-   "evidence": [
-    "apps/web/tests/talent-join-page.test.ts",
-    "apps/web/tests/talent-rules.test.ts",
-    "tools/rules-u08b.test.mjs"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
   },
@@ -19477,8 +19404,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/spend-monthly-u09.test.ts",
-    "packages/contract/tests/service-plan-monthly-u09.test.ts"
+    "packages/engine/tests/marketing/spend-monthly-u09.test.ts"
    ],
    "kinds": "all"
   },
@@ -20711,7 +20637,7 @@
    "evidence": [
     "tools/website-flow.test.mjs"
    ],
-   "kinds": "social-content seo-geo social-campaigns pictures-and-video"
+   "kinds": "all-but:website logo-and-identity"
   },
   {
    "id": "L-4kf",
@@ -21591,7 +21517,7 @@
    "evidence": [
     "tools/flow-map.test.mjs"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "L-4lz",
@@ -21877,7 +21803,6 @@
     "packages/marketing/tests/marketing/services/billing.test.ts",
     "packages/marketing/tests/marketing/services/billing-order.test.ts",
     "packages/marketing/tests/marketing/services/plan-sizing.test.ts",
-    "packages/contract/tests/marketing-art-cost-model.test.ts",
     "packages/host-prod/tests/operator.test.ts",
     "packages/spec-cost/tests/spec-cost.test.ts"
    ],
@@ -22491,31 +22416,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4nq",
-   "source": {
-    "ledger": "4nq",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"for ugc the client can share a common request as per the ",
-    "criteria he needs so after who ever approves, then the ",
-    "client payment will be released otherwise it will be ",
-    "reversed\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/services/ugc.test.ts",
-    "packages/contract/tests/marketing-product-ugc.test.ts",
-    "packages/engine/tests/marketing/ugc-rules.test.ts",
-    "packages/pay-stripe/tests/hold.test.ts",
-    "packages/signup/tests/hold.test.ts"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4nr",
    "source": {
     "ledger": "4nr",
@@ -22632,7 +22532,7 @@
     "tools/visual-evidence.test.mjs",
     "tools/visual-recapture.test.mjs"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "L-4nw",
@@ -24889,32 +24789,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4rw",
-   "source": {
-    "ledger": "4rw",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"website / logo including (business cards, email ",
-    "signatures, stamps) / social media content creation / SEO, ",
-    "GEO AND RELATED SERVICES / social media scheduling and ",
-    "campaigns management. for UGC, photography and ",
-    "videography, we will need to start a campaign to collect ",
-    "talents and influencers first then we can launch it\""
-   ],
-   "applies": [
-    "picture",
-    "logo",
-    "card",
-    "seo"
-   ],
-   "check": "code",
-   "evidence": [
-    "tools/launch-services.test.mjs"
-   ],
-   "kinds": "all-but:website"
-  },
-  {
    "id": "L-4rx",
    "source": {
     "ledger": "4rx",
@@ -26667,7 +26541,7 @@
    "also": [
     "tools/ledger-map.test.mjs"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "L-4vt",
@@ -26885,29 +26759,6 @@
     "tools/rival-gaps.test.mjs"
    ],
    "kinds": "logo-and-identity"
-  },
-  {
-   "id": "L-4wc",
-   "source": {
-    "ledger": "4wc",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"For ugc and photo video sign up, we will have it in the ",
-    "launch. Its just a sign up, not a big deal. However ",
-    "clients cant use the service\""
-   ],
-   "applies": [
-    "picture",
-    "flow"
-   ],
-   "check": "code",
-   "evidence": [
-    "apps/web/tests/talent-join-page.test.ts",
-    "apps/web/tests/talent-services-closed.test.ts",
-    "packages/signup/tests/talent-not-orderable.test.ts"
-   ],
-   "kinds": "social-content social-campaigns pictures-and-video"
   },
   {
    "id": "L-4wd",
@@ -28132,7 +27983,7 @@
     "tools/gate-rules-card.test.mjs",
     "tools/card-steps.test.mjs"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "L-4yh",
@@ -28156,7 +28007,7 @@
     "tools/card-preview.test.mjs",
     "tools/card-steps.test.mjs"
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "L-4yi",
@@ -29861,7 +29712,7 @@
     "Code-drawn pictures and logo symbols refused on every ",
     "road; lettering passes only through the craft gate."
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "L-5be",
@@ -29883,7 +29734,7 @@
     "The logo order generates its symbol, makes the clean ",
     "master and checks it; guides and refusals follow."
    ],
-   "kinds": "logo-and-identity social-content social-campaigns pictures-and-video"
+   "kinds": "all-but:website seo-geo"
   },
   {
    "id": "L-5bf",
@@ -31187,6 +31038,9 @@
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
     "The 23 agents everywhere, and the test over every file."
+   ],
+   "also": [
+    "tools/org-23.test.mjs"
    ],
    "kinds": "all"
   },

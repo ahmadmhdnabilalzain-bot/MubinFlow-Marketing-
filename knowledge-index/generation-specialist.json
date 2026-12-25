@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2d693a635b",
+   "hash":"f22d1d75d9",
    "tags":[
    "playbooks","frameworks","prompts","examples","model","plan","picture",
    "film"
@@ -407,9 +407,9 @@
   ]},
   {"file":
    "arabic-in-images.md",
-   "hash":"fb368052ea",
+   "hash":"143b7b8ff3",
    "tags":[
-   "arabic","model","picture","draws","prompt","renderer","word","area"
+   "arabic","model","picture","draws","prompt","renderer","signs","word"
   ],"sections":[
    [1,1,"Arabic in images: the one rule"],
    [11,2,"What this means in a plan"],
@@ -434,7 +434,7 @@
   ]},
   {"file":
    "camera-and-motion-words.md",
-   "hash":"963ed522b5",
+   "hash":"16b928a6e6",
    "tags":[
    "judgment","words","move","beats","frame","risk","seconds","speed"
   ],"sections":[
@@ -781,7 +781,7 @@
   ]},
   {"file":
    "model-facts.md",
-   "hash":"49e3361859",
+   "hash":"ff709c2f8e",
    "tags":[
    "model","plans","video","fields","code","references","change","date"
   ],"sections":[
@@ -902,7 +902,7 @@
   ]},
   {"file":
    "recipes-cars-fashion.md",
-   "hash":"583288191e",
+   "hash":"49afc51f67",
    "tags":[
    "garment","photograph","layer","real","model","colour","judgment",
    "never"
@@ -1108,7 +1108,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "aerial-drone-and-time-lapse.md",
-   "hash":"43a34c440b",
+   "hash":"abd2b93336",
    "tags":[
    "shot","generated","plates","still","place","plate","drone","skyline"
   ],"sections":[
@@ -1472,7 +1472,7 @@
   ]},
   {"file":
    "people-and-consent.md",
-   "hash":"64944333aa",
+   "hash":"15aa118e3e",
    "tags":[
    "person","consent","voice","face","generated","invented","real",
    "class"
@@ -1557,7 +1557,7 @@
   ]},
   {"file":
    "product-and-place-fidelity.md",
-   "hash":"e970645ee5",
+   "hash":"99d5b7a4d2",
    "tags":[
    "place","product","real","client's","label","shot","generated",
    "reference"

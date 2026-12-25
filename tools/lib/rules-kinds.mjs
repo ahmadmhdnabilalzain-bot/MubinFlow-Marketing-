@@ -16,7 +16,8 @@ const ROLE = {
   'ppc-specialist': ['social-campaigns'],
   'performance-lead': ['social-campaigns'],
   zernio: ['social-campaigns'],
-  'film-editor': ['pictures-and-video'], 'film-producer': ['pictures-and-video'],
+  'film-editor': ['pictures-and-video'],
+  'film-producer': ['pictures-and-video'],
   'motion-design': ['pictures-and-video'], 'sound-design':
     ['pictures-and-video'], blender: ['pictures-and-video'],
   compositing: ['pictures-and-video'], 'colour-grading': ['pictures-and-video'],
@@ -53,12 +54,13 @@ export function kindsOfTags(tags) {
   return k.size ? SERVICES.filter((s) => k.has(s)) : SERVICES;
 }
 
-/** A kinds list as one short string: "all", "all-but:<name>" for five,
- * else the names. `expandKinds` reads it back. */
+/** A kinds list as one short string: "all", "all-but:<names>" when one
+ * or two are missing, else the names. `expandKinds` reads it back. */
 export function packKinds(list) {
   if (list.length === SERVICES.length) return 'all';
-  if (list.length === SERVICES.length - 1) {
-    return `all-but:${SERVICES.find((s) => !list.includes(s))}`;
+  if (list.length >= SERVICES.length - 2) {
+    const out = SERVICES.filter((s) => !list.includes(s));
+    return `all-but:${out.join(' ')}`;
   }
   return list.join(' ');
 }
@@ -66,7 +68,8 @@ export function packKinds(list) {
 export function expandKinds(s) {
   if (s === 'all') return [...SERVICES];
   if (s.startsWith('all-but:')) {
-    return SERVICES.filter((x) => x !== s.slice(8));
+    const out = s.slice(8).split(' ');
+    return SERVICES.filter((x) => !out.includes(x));
   }
   return s.split(' ');
 }

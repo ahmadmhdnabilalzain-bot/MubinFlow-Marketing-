@@ -202,14 +202,46 @@ export const MARKETING_LIFECYCLE = {
     release: false,
     feeds: [],
   },
+  "landing-page-build": {
+    stage: "execution",
+    needs: [
+      { artifact: "measurement-plan", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
+    ],
+    needsWhen: [
+      {
+        artifact: "copy-deliverable",
+        status: "signed-off",
+        when: "the page carries a piece's copy",
+        whenId: "page-carries-copy",
+        holdsWhen: "agent",
+      },
+      {
+        artifact: "design-deliverable",
+        status: "signed-off",
+        when: "the page carries a piece's designs",
+        whenId: "page-carries-designs",
+        holdsWhen: "agent",
+      },
+    ],
+    cadence: "per-campaign",
+    clientApproval: "always",
+    release: true,
+    releasedBy: "client",
+    feeds: [],
+  },
   "qa-report": {
     stage: "execution",
     needs: [
-      { artifact: "website-build", status: "draft" },
+      {
+        artifact: "landing-page-build",
+        status: "draft",
+        anyOf: [{ artifact: "website-build", status: "draft" }],
+      },
       { artifact: "measurement-plan", status: "signed-off" },
     ],
     needsWhen: [],
-    cadence: "once",
+    cadence: "per-campaign",
     clientApproval: "none",
     release: false,
     feeds: [],
@@ -1027,7 +1059,7 @@ export const MARKETING_LIFECYCLE = {
       {
         artifact: "production-plan",
         status: "signed-off",
-        anyOf: [{ artifact: "website-build", status: "draft" }],
+        anyOf: [{ artifact: "landing-page-build", status: "draft" }],
       },
     ],
     needsWhen: [
@@ -1447,6 +1479,7 @@ export const MARKETING_ORDER = {
     "seo-change-set",
     "paid-media-plan",
     "campaign-build",
+    "landing-page-build",
     "qa-report",
     "website-build",
     "cro-audit",
@@ -1589,6 +1622,7 @@ export const MARKETING_PIECE_STARTS_WHEN = {
 
 /** What a document that has reached a status starts, by its key. */
 export const MARKETING_STARTS_ON = {
+  "landing-page-build": [{ when: "submitted", starts: ["qa-report"] }],
 } as const;
 
 /** The documents each campaign of a released paid plan starts. */

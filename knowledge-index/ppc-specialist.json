@@ -997,7 +997,7 @@
   ]},
   {"file":
    "frequency-placements.md",
-   "hash":"438ce26708",
+   "hash":"29c6c67fab",
    "tags":[
    "creative","placements","frequency","fatigue","caps","week","audience",
    "cost"
@@ -1757,16 +1757,16 @@
   ]},
   {"file":
    "example-fikra-payroll-channels.md",
-   "hash":"5786d27bba",
+   "hash":"e275d6d767",
    "tags":[
-   "leads","test","cost","buyers","budget","channel","form","linkedin"
+   "leads","test","buyers","cost","budget","channel","form","linkedin"
   ],"sections":[
    [1,1,"Worked example: Fikra Payroll, channel choice (invented)"],
    [9,2,"Decision"],
-   [18,2,"LinkedIn test brief"],
-   [34,2,"Result and lesson"],
-   [41,2,"Traps in this case"],
-   [55,2,"What would change the verdict"]
+   [17,2,"LinkedIn test brief"],
+   [33,2,"Result and lesson"],
+   [40,2,"Traps in this case"],
+   [54,2,"What would change the verdict"]
   ]},
   {"file":
    "example-marjan-movers-calls.md",
@@ -1933,7 +1933,7 @@
   ]},
   {"file":
    "other-channel-test-brief.md",
-   "hash":"ecafdc9d36",
+   "hash":"0abf4ff8ee",
    "tags":[
    "channel","budget","stop","check","reddit","result","rule","test"
   ],"sections":[
@@ -2460,7 +2460,7 @@
   ]},
   {"file":
    "meta-creative-formats.md",
-   "hash":"2cd658022d",
+   "hash":"a574468c3d",
    "tags":[
    "formats","test","concepts","product","offer","real","compliance",
    "judgment"

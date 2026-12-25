@@ -1347,7 +1347,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"261aa80a90",
+   "hash":"b6ab1ecb33",
    "tags":[
    "pentagram","arabic","mark","same","page","media","morcos","studies"
   ],"sections":[
@@ -1390,7 +1390,7 @@
   ]},
   {"file":
    "m7.md",
-   "hash":"65d55bd020",
+   "hash":"780b1f48c0",
    "tags":[
    "mark","gaps","name","parts","seven","suits","white","blocks"
   ],"sections":[
@@ -1452,7 +1452,7 @@
   ]},
   {"file":
    "mit-media-lab.md",
-   "hash":"998c84cc35",
+   "hash":"56ef34609f",
    "tags":[
    "glyph","black","grid","monograms","rules","white","name","same"
   ],"sections":[
@@ -1482,9 +1482,9 @@
   ]},
   {"file":
    "mobil.md",
-   "hash":"2ce7601054",
+   "hash":"d1b33463e9",
    "tags":[
-   "name","letter","alphabet","blue","carrying","sign","suits","built"
+   "name","letter","sign","alphabet","blue","carrying","suits","built"
   ],"sections":[
    [1,1,"Mobil: one red letter"],
    [10,2,"What you see"],
@@ -1634,7 +1634,7 @@
   ]},
   {"file":
    "showtime.md",
-   "hash":"28e9e4061e",
+   "hash":"decd86f16e",
    "tags":[
    "letters","name","word","already","generic","icon","spotlight","suits"
   ],"sections":[
@@ -1664,7 +1664,7 @@
   ]},
   {"file":
    "smithsonian.md",
-   "hash":"58608a72c9",
+   "hash":"5c1745c1f4",
    "tags":[
    "name","institutions","museums","naming","suits","symbol","unit",
    "give"
@@ -3659,7 +3659,7 @@
   ]},
   {"file":
    "floema.md",
-   "hash":"ae74d8a897",
+   "hash":"b0cdd3bc68",
    "tags":[
    "product","page","line","phone","card","materials","photographs",
    "turns"
