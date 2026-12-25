@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { FORM } from './talk-say.mjs';
-import { settle, talkRules } from './talks.mjs';
+import { settle, talkRules, unsettled } from './talks.mjs';
 
 export { talksAt } from './talks.mjs';
 import { wasRuled } from './talk-ruled.mjs';
@@ -30,7 +30,7 @@ export function talkFor(talks, id, version) {
   const mine = talksUnder(talks, id);
   const last = mine.at(-1);
   if (!last) return { id, open: false };
-  return last.state !== 'confirmed' || spokeOf(last, version)
+  return unsettled(last) || spokeOf(last, version)
     ? { id: last.id, open: true }
     : { id: `${id}#${mine.length + 1}`, open: false };
 }
@@ -144,7 +144,7 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   points, look, remake, up, save, spent }) {
   const same = talksUnder(talks, id);
   const last = same.at(-1);
-  const ended = last?.state === 'confirmed';
+  const ended = last !== undefined && !unsettled(last);
   if (ended && wasRuled(last)) return last;
   const at = ended ? `${id}#${same.length + 1}` : last?.id ?? id;
   let left = points;
@@ -158,13 +158,14 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   };
   // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,
-    about: points.join('; '),
+    about: points.join('; '), handedOver: true,
     read: async (t) => {
       left = await look();
       return left.length === 0 ? up.reread(t)
         : { settled: false, words: left.join('; ') };
     },
-    again: mend, ...up, save, spent });
+    // a fault ruled not to stand is mended once more before going on
+    again: mend, ...up, act: mend, save, spent });
 }
 
 /** The answerer's tries are spent, `fact` (code's own, an event): an open

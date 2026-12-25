@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import 'tsx';
 import { chooseViews, choiceProblems } from './lib/screen-choice.mjs';
-import { had } from './lib/had-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 
 const product = { name: 'Projects', does: 'runs building work',
   screens: [{ id: 'home', bytes: Buffer.from('home') }] };
@@ -32,8 +32,8 @@ function seats(from, proceed = true) {
     if (q.task.includes('--- the ruling ---')) {
       return { text: had('I have the ruling.') };
     }
-    if (q.task.includes('proceed')) {
-      return { text: JSON.stringify({ proceed, words: 'My ruling.' }) };
+    if (q.task.includes('"stands"')) {
+      return { text: ruled('My ruling.', proceed) };
     }
     return { text: '{"settled":true,"words":"I take these views."}' };
   };

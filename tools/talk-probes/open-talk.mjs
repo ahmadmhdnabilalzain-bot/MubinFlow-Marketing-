@@ -4,7 +4,7 @@ import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { openTalkWorld } from '../lib/open-talk-testkit.mjs';
 import { folderTalkProblems } from '../lib/talk-gate.mjs';
-import { had } from '../lib/had-testkit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const ASK = JSON.stringify({ ask: { to: 'web-developer',
   question: 'How long may the hero line be on a phone?' } });
@@ -14,6 +14,9 @@ const seats = (settled) => (c) => {
   if (c.agent === 'web-developer') {
     return c.task.includes('"confirmed"') ? had('I have it.')
       : 'Forty characters.';
+  }
+  if (c.task.includes('rule on it')) {
+    return ruled('Keep it to forty characters.');
   }
   if (c.agent !== 'copywriter') return 'Keep it to forty characters.';
   if (c.task.includes('was ruled on')) return had('I have it: forty at most.');

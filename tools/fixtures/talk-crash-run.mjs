@@ -22,8 +22,9 @@ async function record() {
   const { heldFile } = await import('../lib/talk-say.mjs');
   await settleWishes({ t: 'bad' }, { id: 'w/1',
     held: heldFile(at('talks', 'wish.json')),
-    say: async (seat, system) => {
-      if (!system.includes('Confirm or not')) return 'I mended it.';
+    // the director's own confirmation; no ruling is due here
+    say: async (_seat, system) => {
+      if (!system.includes('Confirm or not')) throw new Error('no ruling');
       return JSON.stringify(verdict(true));
     },
     check: async (p) => {

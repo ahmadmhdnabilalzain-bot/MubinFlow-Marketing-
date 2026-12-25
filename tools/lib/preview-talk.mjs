@@ -29,7 +29,8 @@ export function previewTalk({ dir, job, concept, ask }) {
         + 'lines.' })).text;
   };
   const spec = (id, about) => ({ id, channel: 'picture-judge',
-    opener: JUDGE, answerer: MAKER, about, save: store.save, ...seats });
+    opener: JUDGE, answerer: MAKER, about, save: store.save, ...seats,
+    handedOver: true });
   return {
     /** The judge's verdict on one picture; `plain`: why it fell. */
     async heard({ bytes, round, passed, plain }) {

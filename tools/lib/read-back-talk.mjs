@@ -28,8 +28,7 @@ const askedAgain = (task, why) => (why ? `${task}\n${dataOf({
 export async function pageTalk(io, deps, state) {
   // the page is read anew where the facts changed; the talks are kept
   if (state.key !== io.key) Object.assign(state, { key: io.key,
-    got: undefined });
-  state.talks ??= [];
+    talks: state.talks ?? [], got: undefined });
   const page = async (why) => {
     const got = parse((await deps.ask({ channel: 'read-back',
       actions: io.actions, seat: io.seat, system: io.system,
@@ -46,6 +45,7 @@ export async function pageTalk(io, deps, state) {
   const open = state.talks.find((t) => t.state !== 'confirmed');
   await seatTalk(state.talks, { id: open?.id ?? `read-back/${io.key}`,
     channel: 'read-back', opener: ASKER, answerer: io.seat,
+    event: 'answerer',
     about: `Is this page the brief the client signed? ${io.task
       .slice(0, 500)}`, handed: 'The page is written.', shown, say: sayOf(deps),
     save: hold, again: async (words) => {

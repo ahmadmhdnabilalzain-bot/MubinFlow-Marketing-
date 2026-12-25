@@ -7,7 +7,7 @@ import path from 'node:path';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { spoken } from './seat-words.mjs';
-import { settle, talksAt } from './talks.mjs';
+import { settle, talksAt, unsettled } from './talks.mjs';
 import { jobDir } from './usage.mjs';
 
 export const CHAT_ROUNDS = 2;
@@ -31,9 +31,9 @@ export async function replyTalk(o) {
   const { maker, reviewer } = seatsOf({ cfg, job: { kind: 'text',
     madeBy: ctx.role } });
   const { talks, save } = o.book;
-  // an open talk is taken up with the answer on file; after a confirmed
+  // an unsettled talk is taken up with what is on file; after a settled
   // one, this answer is new and is read
-  const open = talks.length && talks.at(-1).state !== 'confirmed';
+  const open = talks.length && unsettled(talks.at(-1));
   let text = o.reply;
   const points = JSON.stringify(o.points);
   const shown = (t) => `--- your points ---\n${points}\n\n--- the talk `
@@ -54,13 +54,12 @@ export async function replyTalk(o) {
     answer: open ? undefined : o.words, rounds: CHAT_ROUNDS,
     read: (t) => say(reviewer, TALK_FORM.confirm, shown(t), verdict),
     again: async (what) => (await adjust(what)).words,
-    rule: async (t) => {
-      const words = await say(t.ruler, TALK_FORM.rule,
-        ruling(t.ruler, shown(t)));
-      if ((await adjust(words)).refused) {
+    rule: (t) => say(t.ruler, TALK_FORM.rule, ruling(t.ruler, shown(t))),
+    act: async (order) => {
+      if ((await adjust(order)).refused) {
         throw new LoopRefusal('the ruling was not applied to the reply');
       }
-      return words;
+      return { event: 'The ruling was applied.' };
     },
     have: (who, t) => say(who, TALK_FORM.have,
       `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`),

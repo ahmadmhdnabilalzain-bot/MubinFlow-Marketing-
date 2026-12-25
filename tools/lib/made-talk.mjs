@@ -5,9 +5,9 @@
 // rules whether the thing is used.
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
-import { readRuling, RULE_FORM, ruledStop } from './judge-talk.mjs';
+import { RULE_FORM, ruledStop } from './judge-talk.mjs';
 import { spoken } from './seat-words.mjs';
-import { settle } from './talks.mjs';
+import { settle, unsettled } from './talks.mjs';
 
 export const madeTalkId = (job) => `${job.id}/made`;
 
@@ -25,7 +25,7 @@ export async function madeTalk(ctx, faults, make, seats) {
   const talks = ctx.record.talks;
   const id = madeTalkId(ctx.job);
   const had = talks.find((t) => t.id === id);
-  if (had?.state === 'confirmed') return had;
+  if (had && !unsettled(had)) return had;
   const { maker, reviewer } = seatsOf(ctx);
   const put = (who, step, task, read) => spoken(
     (words) => seats.say(who, step, words), task, read);
@@ -43,7 +43,7 @@ export async function madeTalk(ctx, faults, make, seats) {
     about: faults.map((f) => f.what).join('; '), read, again,
     rule: (t) => put(t.ruler, 'rule', ruling(t.ruler,
       `${TALK_FORM.rule}${RULE_FORM}\n\n--- the talk ---\n${said(t)}`),
-    readRuling),
+    (reply) => reply),
     have: (who, t) => put(who, who === reviewer ? 'have' : 'ack',
       `--- the ruling ---\n${t.answer}`),
     save: seats.save,

@@ -5,7 +5,7 @@
 // refuse.
 import path from 'node:path';
 import { doorSeats, talksAt, talksUnder } from './talk-seats.mjs';
-import { settle } from './talks.mjs';
+import { settle, unsettled } from './talks.mjs';
 
 export const READER = 'quality-reviewer';
 const MAKER = 'generation-specialist';
@@ -26,8 +26,9 @@ export function talkCard(card, k, d, remake) {
   const store = talksAt(path.join(k.out, `talks-${card.id}.json`));
   const root = `${k.job}/card-preview-${card.id}`;
   const had = talksUnder(store.talks, root);
-  const id = had.at(-1)?.state === 'confirmed'
-    ? `${root}#${had.length + 1}` : had.at(-1)?.id ?? root;
+  const last = had.at(-1);
+  const id = last && !unsettled(last)
+    ? `${root}#${had.length + 1}` : last?.id ?? root;
   return settle(store.talks, { id, channel: 'card-preview', opener: READER,
     answerer: MAKER, save: store.save,
     about: `${k.said}\nEvent: held to the records: ${k.faults.join('; ')}`,
@@ -36,5 +37,6 @@ export function talkCard(card, k, d, remake) {
       return k.prompt;
     },
     read: async () => ({ settled: !k.faults.length, words: k.said }),
-    ...doorSeats(door(card, d), RULING) });
+    // the tries are paid for: a ruling stops the card, it buys none
+    ...doorSeats(door(card, d), RULING), act: null });
 }

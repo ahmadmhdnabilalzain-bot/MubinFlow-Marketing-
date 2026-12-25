@@ -15,6 +15,7 @@ import {
 import { briefTalkProblems, briefWriter }
   from './lib/brief-arabic-talk.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
+import { toTalk } from './lib/had-testkit.mjs';
 
 const REAL = new URL('../jobs/fixtures/site-order-awaiting-brief/',
   import.meta.url)
@@ -132,7 +133,8 @@ test('4ta talks: a lost reading keeps the draft; a writer never content'
         open: [{ id: 'line-2', why: 'say it as an offer' }] }) };
     }
     assert.match(system, /Rule on this talk|have this ruling/);
-    return { text: 'Say the next step as an offer.' };
+    return { text: toTalk(`${system}${task}`,
+      'Say the next step as an offer.') };
   };
   const deps = { ask: seat, keep: (o) => { order = o; } };
   await assert.rejects(briefArabic(order, lines, 1, deps), /run failed/);

@@ -5,7 +5,7 @@
 import { openBlocking } from './site-revise.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
-import { settle } from './talks.mjs';
+import { settle, unsettled } from './talks.mjs';
 
 const CHANNEL = 'site-return';
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -20,7 +20,7 @@ export const returnedPoints = (envelope) => [...openBlocking(envelope),
     === envelope.version)];
 
 const mine = (t, artifact) => t.channel === CHANNEL
-  && t.id.startsWith(`${artifact}:`) && t.state !== 'confirmed';
+  && t.id.startsWith(`${artifact}:`) && unsettled(t);
 const pointOf = (t) => t.id.slice(t.id.indexOf(':') + 1,
   t.id.lastIndexOf('@'));
 const filed = (version) => `Version ${version} is built.`;

@@ -39,6 +39,7 @@
     ["website-guide", "web-concept"]},
   "talk": {"does": "judge", "add": true, "web": true, "actions":
     ["picture-person"]},
+  "chat-talk": {"does": "judge", "actions": []},
   "talk-legal": {"does": "call", "artefact": "words", "add": true, "web": true,
     "actions": ["legal-page", "web-copy"]},
   "talk-legal-read": {"does": "judge", "artefact": "words", "add": true, "web":

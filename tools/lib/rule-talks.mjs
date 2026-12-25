@@ -4,7 +4,8 @@
 // next reading confirms it. A third unsettled reading goes to the manager
 // above both, whose ruling each side confirms in its own words.
 import { jsonOf } from './gen-loop-record.mjs';
-import { HAVE_ASK, LATER, settle, talkProblems } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK, LATER, settle, talkProblems, unsettled }
+  from './talks.mjs';
 
 export const READER = 'quality-reviewer';
 
@@ -26,8 +27,10 @@ const step = (o, s, over, id = idOf(s)) => settle(s.talks, {
   id, channel: 'rule-read', opener: READER,
   answerer: s.draft.by, about: s.about, save: o.save,
   read: async () => LATER, again: async () => LATER,
-  rule: async (t) => word(o, t.ruler, 'Two agents under you have not '
-    + `agreed after three rounds. Give your ruling.\n\n${said(t)}`),
+  rule: async (t) => (await o.ask({ channel: 'rule-read', files: [],
+    system: `Talk. You are the ${t.ruler} of a UAE marketing agency. ${
+      RULE_ASK}`, task: 'Two agents under you have not agreed after three '
+      + `rounds. Give your ruling.\n\n${said(t)}` })).text,
   have: async (who, t) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${who} of a UAE marketing agency. ${HAVE_ASK}`,
     task: 'The ruling below is final. Confirm you have it and what you do.'
@@ -44,7 +47,8 @@ export async function raiseRead(o, s) {
   if (s.draft.by === READER) return;
   s.about = faultsOf(s.last);
   // an ended talk never swallows a later raise, though the words match
-  const ended = s.talks.at(-1)?.state === 'confirmed';
+  const last = s.talks.at(-1);
+  const ended = last !== undefined && !unsettled(last);
   await step(o, s, {}, ended ? `${idOf(s)}#${s.talks.length + 1}` : idOf(s));
 }
 
