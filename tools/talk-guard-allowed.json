@@ -20,11 +20,6 @@
   "reason": "The reply is the turn; the literal instructs."
  },
  {
-  "file": "tools/lib/read-back-talk.mjs",
-  "line": "await seatTalk(state.talks, { id: `read-back/${io.key}`,",
-  "reason": "settle() carries the ruling out itself, by act or again."
- },
- {
   "file": "tools/lib/site-arabic-confirm.mjs",
   "line": "await settle(kept.talks, talkOf({ ctx, f, kept, save, key, first,",
   "reason": "settle() carries the ruling out itself, by act or again."
@@ -42,9 +37,6 @@
   { "file": "tools/lib/arabic-talk.mjs",
     "line": "kept = { first: r, r, open: [], talks: [] };",
     "reason": "a new file record: written only where no file is kept" },
-  { "file": "tools/lib/site-arabic-confirm.mjs",
-    "line": ": { talks: [], open: [], mended: {} };",
-    "reason": "a new cache record: taken only where no file is kept" },
   { "file": "tools/lib/site-approval.mjs",
     "line": "done: true, talks: [], at: approval.at, files: [a.doc] }))],",
     "reason": "a new sign-off record appended to records; none is replaced" },
@@ -88,5 +80,20 @@
   { "file": "tools/lib/social-film-script.mjs",
     "line": "again: (asks) => mended(run, say, asks),",
     "reason":
-      "mended() hands work over as {event}, or files the writer's reply" }
+      "mended() hands work over as {event}, or files the writer's reply" },
+  {
+    "file": "tools/lib/wish-checks.mjs",
+    "line": "again: writerMoves(run),",
+    "reason": "the writer's own reply; the text is a data tag (wish-talk.test)"
+  },
+  {
+    "file": "tools/lib/read-back-talk.mjs",
+    "line": "await seatTalk(state.talks, { id: open?.id ?? fresh,",
+    "reason": "`again` acts on the ruling (read-back-page-talk.test)"
+  },
+  {
+    "file": "tools/lib/talk-seats.mjs",
+    "line": "again: mend, ...up, act: mend, save, spent });",
+    "reason": "words are the maker's own; the fixed text is the event"
+  }
 ]

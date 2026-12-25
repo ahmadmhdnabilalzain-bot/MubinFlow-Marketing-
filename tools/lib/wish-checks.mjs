@@ -129,7 +129,8 @@ export async function settleWishes(piece, { check, mend, say, held = {},
     opener: WISH_SEATS.judge, answerer: WISH_SEATS.writer,
     event: 'answerer',
     about: `Standing wishes broken: ${run.why.join('; ')}`,
-    say, save: held.save, again: writerMoves(run), read: directorReads(run),
+    say, save: held.save, read: directorReads(run),
+    again: writerMoves(run),
     rule: (t) => say(t.ruler, FORM.rule, dataOf({ wishes: run.why,
       piece: clientWords(cur) })) });
   // a ruling cannot set a client's wish aside: the mended piece is

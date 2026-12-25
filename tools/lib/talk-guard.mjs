@@ -101,9 +101,6 @@ function parts(n, names) {
     case 'ArrowFunctionExpression': case 'FunctionExpression':
       return [n.body];
     case 'BlockStatement': return returns(n);
-    // what an event says is code's statement, filed as nobody's speech
-    case 'ObjectExpression': return kids(n).filter((p) => !(p.key
-      && (p.key.name ?? p.key.value) === 'event'));
     default: return kids(n);
   }
 }

@@ -4,6 +4,7 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { had, ruled } from './lib/had-testkit.mjs';
 import { pageTalk } from './lib/read-back-talk.mjs';
 
 const SEAT = 'quality-reviewer';
@@ -49,4 +50,26 @@ test('facts that come back do not pass a new page unasked', async () => {
   // the same facts again, after a stop: the page is not asked twice
   await pageTalk(io('a'), { ask }, state);
   assert.equal(asked, 3);
+});
+
+test('a ruling that does not stand writes the page again', async () => {
+  const state = {};
+  let n = 0;
+  const ask = async ({ seat, system }) => {
+    if (seat === SEAT && /ruling/.test(system)) {
+      return { text: had('I write it as ruled.') };
+    }
+    if (seat === SEAT) return { text: JSON.stringify(page(n += 1)) };
+    if (/did not agree/.test(system)) {
+      return { text: ruled('Say the date.', false) };
+    }
+    if (/this ruling/.test(system)) return { text: had('I have it.') };
+    return { text: '{"settled":false,"words":"The date is missing."}' };
+  };
+  const got = await pageTalk(io('a'), { ask }, state);
+  const [talk] = got.talks;
+  assert.equal(talk.stands, false);
+  assert.equal(talk.state, 'confirmed');
+  assert.equal(talk.turns.at(-1).text, 'The page is written again.');
+  assert.equal(got.got.summary, `page ${n}`);
 });

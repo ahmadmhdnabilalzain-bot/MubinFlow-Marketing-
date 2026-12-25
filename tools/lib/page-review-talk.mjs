@@ -40,10 +40,12 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
     system: talkSystem(role, move), task, files: [] })).text;
   const talk = await settle(talks, {
     id, channel: 'page-review', opener: REVIEWER, answerer: MAKER,
-    about: `${stamp} ${list(seen.returns).join(' | ')}`,
+    // the reviewer's own returns; which build they are of is a fact beside
+    about: list(seen.returns).join(' | ') || seen.words,
+    fact: `${stamp} walked.`,
     read: () => ({ settled: seen.outcome === 'pass', words: seen.words }),
     again: (_open, t) => (t.turns.some((x) => x.text.includes(stamp)) ? null
-      : `New ${stamp}.`),
+      : { event: `New ${stamp}.` }),
     rule: (t) => said(t.ruler, 'rule', JSON.stringify(t.turns)),
     have: (who, t) => said(who, 'have', `--- the ruling ---\n${t.answer}`),
     save: () => writeOrder(file, { ...readOrder(file), talks }),

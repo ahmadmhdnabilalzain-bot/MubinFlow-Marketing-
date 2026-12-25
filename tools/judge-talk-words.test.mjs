@@ -90,6 +90,7 @@ test('a judging talk opens on the judge\'s finding, not a label',
         [['event', true], ['again', false]]);
     }
     assert.match(talk.turns[1].text, /originality/);
-    assert.match(media.talk.turns[1].text, /lands late/);
+    // the director's turn is the review's own lines, nothing put before
+    assert.equal(media.talk.turns[1].text, 'The cut lands late.');
     assert.match(media.talk.turns[0].text, /film\.mp4/);
   });
