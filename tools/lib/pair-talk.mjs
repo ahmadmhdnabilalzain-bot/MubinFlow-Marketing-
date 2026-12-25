@@ -3,7 +3,7 @@
 // losing round leaves it open; the next round is the maker's new version.
 import { judgeTalk, latestTalk, ruledStop, upSeats }
   from './judge-talk.mjs';
-import { keepJson, readKept } from './talks.mjs';
+import { keepJson, readKept, unsettled } from './talks.mjs';
 
 const said = (v) => (v.outcome === 'win' ? 'it beats the rival'
   : `it falls short: ${(v.falls ?? []).map((f) => f.criterion).join(', ')
@@ -32,7 +32,7 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   const had = latestTalk(rec.talks, base);
   // a ruling covers the points it was given: a win or the same points
   // filed again need no talk, new points are a new one
-  const ruled = had?.ruler && had.state === 'confirmed';
+  const ruled = had?.ruler && !unsettled(had);
   if (ruled && (passed || had.turns.some((x) => x.text === words))) {
     return had;
   }

@@ -11,7 +11,7 @@ import { ownerJudges } from './judge-by.mjs';
 import { RULE_FORM } from './judge-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { raiseNow } from './talk-seats.mjs';
-import { RULE_ASK, HAVE_ASK, settle } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK, settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 export const OPENER = 'creative-director';
@@ -47,7 +47,7 @@ function seatsOf({ file, jobNumber, deps }) {
  * of the seat on one build. */
 async function one(ctx, talks, save, { kind, to, build, entry }) {
   const open = talks.find((t) => t.channel === CHANNEL && t.to === to
-    && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed');
+    && t.id.startsWith(`${kind}/`) && unsettled(t));
   const why = entry.blame[to];
   const verdict = { record: entry.record, settled: why === undefined,
     words: why ?? entry.holds };
@@ -84,7 +84,7 @@ export async function buildTalks(ctx, kind, entry) {
   const talks = order.talks ?? [];
   const save = () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
   const waiting = talks.filter((t) => t.channel === CHANNEL
-    && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed');
+    && t.id.startsWith(`${kind}/`) && unsettled(t));
   const seats = new Set([MAKER, ...Object.keys(entry.blame),
     ...waiting.map((t) => t.to)]);
   for (const to of seats) {
