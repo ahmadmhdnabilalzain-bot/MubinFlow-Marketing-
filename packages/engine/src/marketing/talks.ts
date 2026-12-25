@@ -90,17 +90,25 @@ function replies(t: MarketingTalk): MarketingTalkTurn[] {
 const said = (t: MarketingTalk, kind: MarketingTalkTurn["kind"]) =>
   replies(t).filter((x) => x.kind === kind).map((x) => x.by);
 
+/** A turn by which a person released the talk. */
+const freed = (x: MarketingTalkTurn) =>
+  (x as { released?: boolean }).released === true;
+
 /** The sides that said no to the ruling in force: none of them is asked
- * again until there is a new one. */
-export const marketingTalkNoes = (t: MarketingTalk) =>
-  marketingTalkRuled(t) ? said(t, "again") : [];
+ * again until there is a new one, or a person releases the talk. */
+export const marketingTalkNoes = (t: MarketingTalk) => {
+  const now = replies(t);
+  return marketingTalkRuled(t)
+    ? now.slice(now.map(freed).lastIndexOf(true) + 1)
+      .filter((x) => x.kind === "again").map((x) => x.by) : [];
+};
 
 /** A no the manager still owes an answer: each is a round, and after the
  * last round the talk holds as it is. */
 export const marketingTalkNoDue = (t: MarketingTalk) => {
   const now = since(t);
-  const retried = now.map((x) => x.kind === "event" && x.text === RETRY)
-    .lastIndexOf(true);
+  const retried = now.map((x) => freed(x)
+    || (x.kind === "event" && x.text === RETRY)).lastIndexOf(true);
   return marketingTalkNoes(t).length > 0 && now.slice(retried + 1)
     .filter((x) => x.kind === "ruling").length < MARKETING_TALK_ROUNDS;
 };
@@ -220,7 +228,8 @@ const UNCLEAR = "ruled without saying whether the work stands";
 function noted(t: MarketingTalk, who: string, fact: string): number {
   const now = since(t);
   const from = now.map((x) => x.kind === "answer" || x.kind === "ruling"
-    || (x.kind === "event" && x.text === RETRY)).lastIndexOf(true);
+    || freed(x) || (x.kind === "event" && x.text === RETRY))
+    .lastIndexOf(true);
   return now.slice(from + 1).filter((x) => x.kind === "event"
     && x.text === `${who} ${fact}`).length;
 }
