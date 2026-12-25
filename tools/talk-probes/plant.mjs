@@ -3,17 +3,21 @@
 // holds. What the stand-ins are asked after it shows whether the maker was
 // handed those words. TALK_PLANT=same makes each stand-in then give what it
 // gave before: a maker that changes nothing. A run that asks more than
-// TALK_CAP times never ends: it is stopped and says so.
+// TALK_CAP times never ends: it is stopped and says so. TALK_PLANT=unhad1
+// and unhad2: the ruling lets the work stand, and the first or the second
+// side asked to say it has the ruling never does.
 import { writeSync } from 'node:fs';
 
 export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
 export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
-  files: new Set(),
+  refused: 0, files: new Set(),
   at: new Set() };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
 const mode = () => process.env.TALK_PLANT;
+const unhad = () => Number(/^unhad(\d)$/.exec(mode())?.[1] ?? 0);
+const sides = [];
 const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
 const textOf = (v) => (typeof v === 'string' ? v : v?.text);
 const args = (a) => { try { return JSON.stringify(a) ?? ''; } catch {
@@ -37,9 +41,21 @@ function turned(out, files) {
     seen.files.add(f.file);
     seen.at.add(f.at);
   });
-  const mine = { ...said, [flag]: false, words: MARK };
+  return inShape(out, { ...said, [flag]: unhad() > 0, words: MARK });
+}
+
+/** `mine` as the reply `out` was shaped. */
+function inShape(out, mine) {
   if (typeof out === 'string') return JSON.stringify(mine);
   return 'text' in out ? { ...out, text: JSON.stringify(mine) } : mine;
+}
+
+/** Under `unhad`: the chosen side's "no, say it again", for ever. */
+function refusing(v, who) {
+  if (!sides.includes(who)) sides.push(who);
+  if (sides.indexOf(who) !== unhad() - 1) return v;
+  seen.refused += 1;
+  return inShape(v, { confirmed: false, words: 'Say it again.' });
 }
 
 /** Who was asked: a role named first, else what the call says of its
@@ -89,6 +105,7 @@ export function plant(fn) {
     const out = (v) => {
       const have = asked
         && typeof json(textOf(v))?.confirmed === 'boolean';
+      if (have && unhad()) return refusing(v, loose);
       const made = turned(v, files);
       if (made !== v || have) return made;
       if (!after) {
