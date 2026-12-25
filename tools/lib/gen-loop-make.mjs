@@ -143,7 +143,9 @@ function held(ctx, shelf, why) {
 }
 
 async function madeAndJudged(ctx, shelf, sheet, steps) {
-  const at = ctx.part?.waiting?.get() ?? await start(ctx, shelf, sheet, steps);
+  // a shelf that takes files every make itself, and counts them
+  const at = (shelf.take ? null : ctx.part?.waiting?.get())
+    ?? await start(ctx, shelf, sheet, steps);
   if (at.status === "refused") {
     throw refusal(ctx, held(ctx, shelf, `${HELD_FOR}: made ${at.n} times `
       + `and still faulty: ${named(at.faults)}`), at.made);

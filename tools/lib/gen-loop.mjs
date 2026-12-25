@@ -22,7 +22,7 @@ import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
   reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
-import { makeJudged, sheetTask } from "./gen-loop-make.mjs";
+import { makeJudged, MOST_MAKES, sheetTask } from "./gen-loop-make.mjs";
 import { reviewTalk, TALK_FORM } from "./gen-loop-talk.mjs";
 import { partOf } from "./gen-loop-part.mjs";
 import { unsettled } from './talk-state.mjs';
@@ -266,7 +266,8 @@ async function resumed(ctx, had) {
   Object.assign(ctx, { prompt: had.prompt, planId: had.planId });
   ctx.ports.restore?.(had.extra);
   if (had.stage === "make") {
-    await earlierMade(ctx, makeSteps(ctx, makeSave(ctx, had.text)).seats);
+    await earlierMade(ctx, makeSteps(ctx, makeSave(ctx, had.text)).seats,
+      () => (ctx.record.makes?.length ?? 0) < MOST_MAKES);
     return closed(ctx, had.text);
   }
   return ended(ctx, await talked(ctx, had.review, had.text));
