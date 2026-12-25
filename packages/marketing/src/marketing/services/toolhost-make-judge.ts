@@ -3,7 +3,7 @@
 // not look at, is refused only: it cannot be accepted.
 import type { MarketingMediaMakeInput } from "@payroll/contract";
 import { marketingAuditMove } from "./toolhost-moves";
-import { marketingAttemptVerdict } from "./talks-n";
+import { marketingAttemptOwes, marketingAttemptVerdict } from "./talks-n";
 import { settleShot } from "./first-shot-make";
 import { marketingEnsureReferences } from "./references";
 import { madeAnswer, makeKit } from "./toolhost-make-view";
@@ -37,6 +37,9 @@ export async function marketingToolJudge(env: MarketingToolEnv,
     return marketingToolNo("not-usable", "the viewer did not clear this "
       + "attempt: it can be refused, not accepted");
   }
+  // an acceptance that ends a talk carries the reviewer's own words
+  const owes = to === "accepted" ? await marketingAttemptOwes(env, i) : null;
+  if (owes) return marketingToolNo("bad-input", owes);
   const next = { ...a, state: to as "accepted" | "rejected",
     ...(i.note ? { note: i.note } : {}) };
   const w = await attempts.update(next);
@@ -46,6 +49,6 @@ export async function marketingToolJudge(env: MarketingToolEnv,
   await marketingAuditMove(env.ports, env.run.client, env.run.agent,
     ["judge", i.asset, String(i.attempt), to]);
   await marketingAttemptVerdict(env, next, to === "accepted" ? null
-    : `${i.cause}${i.note ? `: ${i.note}` : ""}`);
+    : `${i.cause}${i.note ? `: ${i.note}` : ""}`, i.words);
   return madeAnswer(next, rows.map((x) => x === a ? next : x), [], false);
 }

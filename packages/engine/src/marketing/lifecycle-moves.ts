@@ -120,7 +120,7 @@ function inReview(d: D, e: Entry, f: F): Out {
     && !(r === ED && (own || d.carriesArabic !== true)));
   // The editor is asked only where the row lists it: Arabic in a
   // working paper asks nothing of it.
-  // After two returns the reviewers are not asked again; only the
+  // After three returns the reviewers are not asked again; only the
   // editor, whose review the host itself needs, may still be.
   const left = row.filter((r) => !done.includes(r));
   const pending = marketingSignerOnly(d) ? left.filter((r) => r === ED)

@@ -109,7 +109,8 @@ async function make(tx: Tx, env: MarketingToolEnv, i: MarketingConsultInput,
     agent: p.to, artifact: "consult", step: "start", version: 1, key: p.id,
     todo: marketingConsultTodo(run.agent, p.id, i.question, i.options),
     builtFrom: rec.refs ?? (rec.ref ? [rec.ref] : []),
-    period: run.task.period, state: "queued", createdAt: now };
+    period: run.task.period, state: "queued", createdAt: now,
+    ...(p.jobNumber === undefined ? {} : { jobNumber: p.jobNumber }) };
   const a = await tx.create(run.client, "consult", rec);
   const b = a.ok ? await tx.create(run.client, "task", task) : a;
   return b.ok ? null : marketingRefuse("store-failed", b.message);

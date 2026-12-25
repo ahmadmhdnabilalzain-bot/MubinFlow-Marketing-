@@ -32,6 +32,8 @@ export type MarketingEffectPairDeps = MarketingJudgeTalkDeps & {
   now: () => string;
 };
 export type MarketingEffectPairInput = {
+  /** The maker's own words on the piece it hands in. */
+  words?: string;
   effect: string; round: number;
   rival: { id: string; name: string; piece: string; url: string };
   ours: MarketingFloorFile[]; theirs: MarketingFloorFile[];
@@ -163,7 +165,8 @@ export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
   const talk = await marketingFloorTalk(d, {
     id: marketingFloorTalkId("pair", i.effect, i.rival.id),
     maker: i.maker ?? "web-developer", version: `round ${i.round}`,
-    at: when, open: c.falls.length === 0 ? null : c.falls.map((f) =>
+    at: when, words: a.verdict, made: i.words,
+    open: c.falls.length === 0 ? null : c.falls.map((f) =>
       `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") });
   return MarketingEffectPairVerdict.parse({ effect: i.effect,
     ...(talk ? { talk } : {}),

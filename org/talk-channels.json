@@ -42,6 +42,23 @@
    "sites": ["packages/marketing/src/marketing/services/toolhost-misc.ts"]
   },
   {
+   "id": "alarm-up",
+   "road": "app",
+   "gate": "app-delivery",
+   "built": true,
+   "opener": "account-manager, of an alarm not answered in time",
+   "answerer": "operations-manager",
+   "confirm": "the account manager: settled or what is still open",
+   "sites": [
+    "packages/marketing/src/marketing/services/talks-alarm.ts",
+    "packages/marketing/src/marketing/services/toolhost-figures.ts",
+    "packages/worker-service/src/figures-alarm.ts"
+   ],
+   "probe": [
+    "packages/marketing/tests/marketing/services/talk-alarm.test.ts"
+   ]
+  },
+  {
    "id": "hand-over",
    "road": "app",
    "gate": "app",
@@ -958,6 +975,10 @@
   }
  ],
  "noTalk": [
+  {
+   "why": "reads a seat's verdict into the engine's moves for the channels",
+   "files": ["packages/engine/src/marketing/talk-verdict.ts"]
+  },
   {
    "why": "one yes or no check of a file; nobody is answered",
    "files": ["packages/reader-panel/src/blind.ts"]

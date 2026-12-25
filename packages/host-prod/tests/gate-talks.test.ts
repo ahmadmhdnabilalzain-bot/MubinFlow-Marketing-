@@ -26,7 +26,8 @@ function session(said: string[], stop?: { at: string }) {
         throw new Error("the run stopped");
       }
       said.push(seat);
-      await r.dispatch("submit_words", { words: `${seat} has said it.` });
+      await r.dispatch("submit_words", { words: `${seat} has said it.`,
+        ...(r.system.includes("Set confirmed") ? { confirmed: true } : {}) });
       return USE;
     }
     const f = [{ line: 1, span: "مرحباً", problem: "stiff", fix: "f",
@@ -34,8 +35,9 @@ function session(said: string[], stop?: { at: string }) {
     await r.dispatch(reader === "compare" ? "submit_comparison"
       : "submit_reading", reader === "compare"
       ? { drift: false, points: [] } : reader === "back-translation"
-        ? { verdict: "failed", findings: f, english: ["Welcome"] }
-        : { verdict: "failed", findings: f });
+        ? { verdict: "failed", words: "Stiff.", findings: f,
+          english: ["Welcome"] }
+        : { verdict: "failed", words: "Stiff.", findings: f });
     return USE;
   } };
 }

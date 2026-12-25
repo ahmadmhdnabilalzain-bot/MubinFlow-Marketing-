@@ -28,7 +28,8 @@ import { marketingEnsureReferences } from "./references";
 import { marketingStandardsFor } from "./standards";
 import { marketingToldCut } from "./told-cut";
 import {
-  marketingFloorTalk, marketingFloorTalkId, type MarketingJudgeTalkDeps,
+  MARKETING_JUDGE_WORDS, marketingFloorTalk, marketingFloorTalkId,
+  marketingFloorTalkWaits, marketingJudgeWords, type MarketingJudgeTalkDeps,
 } from "./talks-n-judge";
 
 export type MarketingFloorFile = { name: string; bytes: Uint8Array };
@@ -47,6 +48,8 @@ export type MarketingFloorJudgeDeps = MarketingJudgeTalkDeps & {
   now: () => string;
 };
 export type MarketingFloorJudgeInput = {
+  /** The maker's own words on the piece it hands in. */
+  words?: string;
   job: string; kind: "pictures" | "page"; subject: string; round: number;
   /** The business's sector, in a floor sector's name or its own words. */
   sector: string; ours: MarketingFloorCapture;
@@ -280,13 +283,14 @@ export function marketingFloorAbsent(j: Judged[string] | undefined,
  * once, with the same pictures: the judgement's one slip, as the repair
  * turn of LEDGER 4mq; a second slip stops it. Both calls are paid. */
 async function askAndRead(d: MarketingFloorJudgeDeps, order: Entry[],
-  task: string, want: { id: string }[], still: boolean, asked = false) {
+  task: string, want: { id: string }[], still: boolean, asked = false,
+  waits = false) {
   const files = blindFiles(order);
   const read = (t: string) => ({ j: marketingFloorParse(t),
     absent: marketingFloorAbsent(marketingFloorParse(t)[oursLetter(order)],
       still), marks: marketingFloorMarks(t, want),
     reskin: marketingFloorReskins(t, floorSites(order)),
-    matches: marketingFloorMatches(t, asked) });
+    matches: marketingFloorMatches(t, asked), said: said(t, waits) });
   const r = await d.judge({ task, files });
   try { return { ...read(r.text), r }; } catch (e) {
     const again = await d.judge({ files, task: `${task}\n\nYour last `
@@ -299,6 +303,13 @@ async function askAndRead(d: MarketingFloorJudgeDeps, order: Entry[],
   }
 }
 
+/** The judge's words; asked for again where a talk waits on them. */
+function said(t: string, waits: boolean): string | undefined {
+  const w = marketingJudgeWords(t);
+  if (w === null && waits) throw new Error("floor judge: no words");
+  return w ?? undefined;
+}
+
 /** Judges ours beside three floor sites and returns the verdict. */
 export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   i: MarketingFloorJudgeInput): Promise<MarketingFloorVerdict> {
@@ -309,11 +320,14 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
     ...caps]);
   const want = i.guidelines ?? [];
   const still = i.kind === "pictures";
-  const { j, marks, reskin, absent, r, matches } = await askAndRead(d,
-    order, marketingFloorTask(order, i.kind, want, marketingStandardsFor(
-      still ? "concept" : "page", undefined, true,
-      marketingFloorSectorOf(i.sector) ?? undefined), i.concept ?? ""),
-    want, still, (i.concept ?? "") !== "");
+  const id = marketingFloorTalkId("floor", i.job, i.kind, i.subject);
+  const waits = await marketingFloorTalkWaits(d, id);
+  const { j, marks, reskin, absent, r, matches, said: words } =
+    await askAndRead(d, order, [marketingFloorTask(order, i.kind, want,
+      marketingStandardsFor(still ? "concept" : "page", undefined, true,
+        marketingFloorSectorOf(i.sector) ?? undefined), i.concept ?? ""),
+    ...(waits ? [MARKETING_JUDGE_WORDS] : [])].join("\n"),
+    want, still, (i.concept ?? "") !== "", waits);
   const by = (who: string) => {
     const at = order.findIndex((e) => e.who === who);
     return scoresOf(j[LABELS[at] as string] ?? {}, order[at]!.cap,
@@ -337,7 +351,7 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
     marks.filter((g) => !g.met).length + matches.filter((x) => !x.met)
       .length, reskin.length);
   const talk = await marketingFloorTalk(d, {
-    id: marketingFloorTalkId("floor", i.job, i.kind, i.subject),
+    id, words, made: i.words,
     maker: i.maker ?? (i.kind === "page" ? "web-developer"
       : "graphic-designer"), version: `round ${i.round}`, at,
     open: outcome === "pass" ? null : [...c.falls.map((f) =>

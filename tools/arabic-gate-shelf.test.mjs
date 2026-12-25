@@ -23,11 +23,13 @@ function standInRepo() {
 import fs from 'node:fs';
 const a = (f) => process.argv[process.argv.indexOf(f) + 1];
 const role = a('--role'), task = fs.readFileSync(a('--task'), 'utf8');
-fs.writeFileSync(a('--out'), /ruling|did not agree/.test(task)
-  ? 'It stays held; I have it.' : role === 'copywriter'
+fs.writeFileSync(a('--out'), /The ruling on the text/.test(task)
+  ? 'CONFIRMED: yes\\nSAID: I have it.' : /did not agree/.test(task)
+  ? 'It stays held.' : role === 'copywriter'
     ? 'LINE a: ${AR}\\n'
       + 'SAID: I kept the wording.'
-    : 'VERDICT: faults\\nFAULT a: the wording is wrong');
+    : 'VERDICT: faults\\nSAID: The wording must change.\\n'
+      + 'FAULT a: the wording is wrong');
 `);
   return `${root}/`;
 }

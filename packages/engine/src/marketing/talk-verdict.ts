@@ -8,7 +8,8 @@ import type { MarketingTalkChannel } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkEvent,
-  marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
+  marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
+  marketingTalkRuler,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
 
@@ -21,8 +22,10 @@ export type MarketingTalkShelf = {
 /** The seat calls of a talk that went up. */
 export type MarketingTalkSeats = {
   rule: (t: MarketingTalk) => Promise<string>;
-  have: (who: string, t: MarketingTalk) => Promise<string>;
+  have: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
 };
+/** What a side says of a ruling shown to it. */
+export type MarketingTalkHave = { confirmed: boolean; words: string };
 
 export function marketingTalkMemory(): MarketingTalkShelf {
   const kept = new Map<string, MarketingTalk>();
@@ -71,8 +74,9 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
     const start = { id: v.id, client: v.client, channel: v.channel,
       opener: v.opener, to: v.answerer };
     if (spoke(v.handed)) {
-      t = marketingTalkOpen({ ...start, question: "Is this piece at the "
-        + "mark?", answered: clip(v.handed) }, v.at);
+      t = marketingTalkOpen({ ...start, event: "opener",
+        question: "A piece was handed over to be judged.",
+        answered: clip(v.handed) }, v.at);
     } else {
       if (v.open === null) return was;
       t = marketingTalkOpen({ ...start, question: clip(v.open, 400) }, v.at);
@@ -102,13 +106,26 @@ async function words(who: string, t: MarketingTalk,
   return got;
 }
 
+/** One side's answer to the ruling; null where it gave no words. */
+async function heard(t: MarketingTalk, who: string,
+  seats: MarketingTalkSeats): Promise<MarketingTalkHave | null> {
+  for (let n = 0; n < 2; n += 1) {
+    const got = await seats.have(who, t);
+    if (spoke(got.words)) {
+      return { confirmed: got.confirmed === true, words: clip(got.words) };
+    }
+  }
+  return null;
+}
+
 /** A talk the channel gives up on before its third round goes up. */
 export const marketingTalkForced = (t: MarketingTalk): MarketingTalk =>
   t.state === "confirmed" || t.ruler !== undefined ? t
     : { ...t, ruler: marketingTalkRuler(t.asker, t.to) };
 
-/** The ruling, then each side's own word that it has it. `keep` files
- * each turn as it is made, so a stopped run goes on from it. */
+/** The ruling, then each side's own word on it: only a yes with words
+ * confirms, a no is kept, silence files nothing. `keep` files each turn
+ * as it is made, so a stopped run goes on from it. */
 export async function marketingTalkUp(was: MarketingTalk,
   seats: MarketingTalkSeats, now: () => string,
   keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
@@ -121,9 +138,10 @@ export async function marketingTalkUp(was: MarketingTalk,
     await keep(t);
   }
   for (const who of marketingTalkWaits(t)) {
-    const held = t;
-    t = took(marketingTalkConfirm(t, who,
-      await words(who, held, () => seats.have(who, held)), now()));
+    const got = await heard(t, who, seats);
+    if (got === null) continue;
+    const move = got.confirmed ? marketingTalkConfirm : marketingTalkRefused;
+    t = took(move(t, who, got.words, now()));
     await keep(t);
   }
   return t;

@@ -33,7 +33,14 @@ function whole(parts: readonly MarketingTalk[]) {
       .map(({ step: _s, ...x }) => x) };
 }
 
-/** `talk_read`: one talk, or the client's talks oldest first. */
+/** The agent is one of the sides: it asked, was asked (in this part or
+ * another of the same talk) or ruled. */
+const sideOf = (all: readonly MarketingTalk[], agent: string) =>
+  (t: MarketingTalk) => all.some((p) => (p.id === t.id
+    || (t.group !== undefined && p.group === t.group))
+    && [p.asker, p.to, p.ruler].includes(agent as never));
+
+/** `talk_read`: one talk of the agent's, or its talks oldest first. */
 export async function marketingToolTalkRead(env: MarketingToolEnv,
   i: MarketingTalkReadInput): Promise<MarketingToolAnswer> {
   const { run, ports } = env;
@@ -42,8 +49,9 @@ export async function marketingToolTalkRead(env: MarketingToolEnv,
   }
   const l = await ports.store.list(run.client, "consult");
   if (!l.ok) return marketingToolNo("store-failed", l.message);
-  const all = l.records.map((r) => r.record).sort((a, b) => a.n - b.n)
+  const every = l.records.map((r) => r.record).sort((a, b) => a.n - b.n)
     .sort((a, b) => byTime({ at: a.askedAt }, { at: b.askedAt }));
+  const all = every.filter(sideOf(every, run.agent));
   if (i.talk === undefined) {
     return marketingOk({ output: { talks: all.map((t) => ({ talk: t.id,
       from: t.asker, to: t.to, state: t.state, askedAt: t.askedAt,
