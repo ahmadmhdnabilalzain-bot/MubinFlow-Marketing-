@@ -192,13 +192,19 @@ jobs:
           done
           rm -rf .ci-tools
       - uses: ./.github/actions/checks-setup
-      - run: pnpm --filter @payroll/marketing-studio assets
+        id: setup
+      # a failed download keeps its own name and fails the job; the suites
+      # still run, on the stand-ins, so none drops out unseen
+      - name: Studio media download
+        run: pnpm --filter @payroll/marketing-studio assets
       # image-score's tests run its Python ones too, with -I: the libraries
       # must be the system's, not the runner user's
-      - run: >-
+      - if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: >-
           sudo python3 -m pip install --break-system-packages
           -r packages/image-score/py/requirements.txt
       - name: The browser where the suites look for it, or fail here
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
           test -x "$MARKETING_SITE_CHROMIUM" || {
             echo "::error::no Chromium at '$MARKETING_SITE_CHROMIUM'"
@@ -207,7 +213,8 @@ jobs:
           echo "CHROMIUM_PATH=$MARKETING_SITE_CHROMIUM" >> "$GITHUB_ENV"
           sudo mkdir -p /opt/pw-browsers
           sudo ln -sfn "$MARKETING_SITE_CHROMIUM" /opt/pw-browsers/chromium
-      - run: >-
+      - if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: >-
           node tools/tmp.mjs node tools/package-suites.mjs
           ${{ matrix.shard }}/14
   studio-tests:
