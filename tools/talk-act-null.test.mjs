@@ -23,6 +23,9 @@ const stops = (rows) => {
 const SETS = {
   'lib/card-preview-talk.mjs': ['lib/card-preview-run.mjs',
     /paid\.verdict\?\.stands \? heldOf\(shown\)/],
+  // no reading came: the case is filed for the senior, nothing is read
+  'lib/comment-take.mjs': ['lib/comment-take.mjs',
+    /await giveUp\(records, row, ask\);\s*return null;/],
   'lib/concept-bar-talk.mjs': ['lib/concept-bar-talk.mjs',
     /talk\.stands \? narrow : \[\]/],
   'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
