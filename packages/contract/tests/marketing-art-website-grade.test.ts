@@ -52,6 +52,22 @@ describe("grade", () => {
   });
 });
 
+describe("the pair", () => {
+  const body = (good as { body: Record<string, unknown> }).body;
+  const without = (...keys: string[]) => ({ ...(good as object),
+    body: Object.fromEntries(Object.entries(body)
+      .filter(([k]) => !keys.includes(k))) });
+  it("files a build that states neither", () => {
+    expect(issues(without("grade", "reviewLoop"))).toEqual([]);
+  });
+  it("refuses a grade with no review loop", () => {
+    expect(issues(without("reviewLoop"))).toEqual(["body.reviewLoop"]);
+  });
+  it("refuses a review loop with no grade", () => {
+    expect(issues(without("grade"))).toEqual(["body.grade"]);
+  });
+});
+
 describe("review loop", () => {
   it("refuses premium with the loop skipped", () => {
     const v = withPath(good, "body.grade.premium", true);
