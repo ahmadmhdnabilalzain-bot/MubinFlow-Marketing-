@@ -2,22 +2,22 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"dcc757177f",
+   "hash":"23ee17833d",
    "tags":[
    "playbooks","frameworks","film","read","shots","editing","generated",
    "lock"
   ],"sections":[
-   [18,1,"Film Editor"],
-   [20,2,"Start here"],
-   [27,2,"Role in brief"],
-   [39,2,"Operating principles"],
-   [58,2,"Team leadership is not yours"],
-   [65,2,"Applications you do not own"],
-   [70,2,"Definition of done"],
-   [78,2,"Acting alone"],
-   [94,2,"No people in the loop"],
-   [101,2,"Escalate"],
-   [121,2,"Router"]
+   [19,1,"Film Editor"],
+   [21,2,"Start here"],
+   [28,2,"Role in brief"],
+   [40,2,"Operating principles"],
+   [59,2,"Team leadership is not yours"],
+   [66,2,"Applications you do not own"],
+   [71,2,"Definition of done"],
+   [79,2,"Acting alone"],
+   [95,2,"No people in the loop"],
+   [102,2,"Escalate"],
+   [122,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
@@ -30,9 +30,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"dbac404ffe",
+   "hash":"cf3cbe0e33",
    "tags":[
-   "support","https","published","publisher","title","retrieved","tier",
+   "support","title","https","published","publisher","retrieved","tier",
    "html"
   ],"sections":[
    [1,1,"Sources"],
@@ -63,74 +63,71 @@
    [211,2,"S26"],
    [221,2,"S27"],
    [231,2,"S28"],
-   [241,2,"S29"],
-   [252,2,"S30"],
-   [262,2,"S31"],
-   [271,2,"S32"],
-   [281,2,"S4001"],
-   [292,2,"S4003"],
-   [302,2,"S4004"],
-   [313,2,"S4005"],
-   [323,2,"S4006"],
-   [333,2,"S88"],
-   [345,2,"S7100"],
-   [359,2,"S7101"],
-   [369,2,"S7102"],
-   [380,2,"S7103"],
-   [390,2,"S7104"],
-   [399,2,"S7105"],
-   [409,2,"S7106"],
-   [420,2,"S7107"],
-   [430,2,"S7108"],
-   [440,2,"S7109"],
-   [450,2,"S7110"],
-   [460,2,"S7111"],
-   [469,2,"S7600"],
-   [479,2,"S7601"],
-   [488,2,"S7602"],
-   [497,2,"S7603"],
-   [507,2,"S7604"],
-   [516,2,"S7605"],
-   [525,2,"S7606"],
-   [534,2,"S7607"],
-   [543,2,"S7608"],
-   [552,2,"S7609"],
-   [561,2,"S7610"],
-   [570,2,"S7612"],
-   [579,2,"S8808"],
-   [590,2,"S10900"],
-   [602,2,"S10901"],
-   [613,2,"S10902"],
-   [625,2,"S10903"],
-   [636,2,"S10904"],
-   [647,2,"S12700"],
-   [660,2,"S12701"],
-   [670,2,"S12702"],
-   [680,2,"S14900"],
-   [691,2,"S14901"],
-   [702,2,"S14902"],
-   [712,2,"S14903"],
-   [726,2,"S14904"],
-   [738,2,"S14905"],
-   [749,2,"S14906"],
-   [761,2,"S16703"],
-   [772,2,"S16704"],
-   [784,2,"S16705"],
-   [795,2,"S16706"],
-   [806,2,"S16707"],
-   [818,2,"S16708"],
-   [829,2,"S16709"],
-   [839,2,"S16710"],
-   [851,2,"S16711"],
-   [864,2,"S16712"],
-   [875,2,"S16713"],
-   [885,2,"S16714"],
-   [897,2,"S16715"],
-   [908,2,"S35460"],
-   [923,2,"S35461"],
-   [934,2,"S35462"],
-   [945,2,"S35463"],
-   [956,2,"S50003"]
+   [241,2,"S30"],
+   [251,2,"S4001"],
+   [262,2,"S4003"],
+   [272,2,"S4004"],
+   [283,2,"S4005"],
+   [293,2,"S4006"],
+   [303,2,"S88"],
+   [315,2,"S7100"],
+   [329,2,"S7101"],
+   [339,2,"S7102"],
+   [350,2,"S7103"],
+   [360,2,"S7104"],
+   [369,2,"S7105"],
+   [379,2,"S7106"],
+   [390,2,"S7107"],
+   [400,2,"S7108"],
+   [410,2,"S7109"],
+   [420,2,"S7110"],
+   [430,2,"S7111"],
+   [439,2,"S7600"],
+   [449,2,"S7601"],
+   [458,2,"S7602"],
+   [467,2,"S7603"],
+   [477,2,"S7604"],
+   [486,2,"S7605"],
+   [495,2,"S7606"],
+   [504,2,"S7607"],
+   [513,2,"S7608"],
+   [522,2,"S7609"],
+   [531,2,"S7610"],
+   [540,2,"S7612"],
+   [549,2,"S8808"],
+   [560,2,"S10900"],
+   [572,2,"S10901"],
+   [583,2,"S10902"],
+   [595,2,"S10903"],
+   [606,2,"S10904"],
+   [617,2,"S12700"],
+   [630,2,"S12701"],
+   [640,2,"S12702"],
+   [650,2,"S14900"],
+   [661,2,"S14901"],
+   [672,2,"S14902"],
+   [682,2,"S14903"],
+   [696,2,"S14904"],
+   [708,2,"S14905"],
+   [719,2,"S14906"],
+   [731,2,"S16703"],
+   [742,2,"S16704"],
+   [754,2,"S16705"],
+   [765,2,"S16706"],
+   [776,2,"S16707"],
+   [788,2,"S16708"],
+   [799,2,"S16709"],
+   [809,2,"S16710"],
+   [821,2,"S16711"],
+   [834,2,"S16712"],
+   [845,2,"S16713"],
+   [855,2,"S16714"],
+   [867,2,"S16715"],
+   [878,2,"S35460"],
+   [893,2,"S35461"],
+   [904,2,"S35462"],
+   [915,2,"S35463"],
+   [926,2,"S50003"]
   ]},
   {"file":
    "tools.md",
@@ -254,7 +251,7 @@
   ]},
   {"file":
    "najd-trailer-cut.md",
-   "hash":"b9af08873f",
+   "hash":"b42a094c62",
    "tags":[
    "frames","beat","clips","cuts","every","frame","trailer","bars"
   ],"sections":[
@@ -420,9 +417,9 @@
   ]},
   {"file":
    "after-effects-and-capcut-routes.md",
-   "hash":"ebc5b5cf89",
+   "hash":"f203c09bcc",
    "tags":[
-   "effects","capcut","composite","alpha","captions","creator","rendered",
+   "effects","capcut","composite","alpha","captions","rendered","creator",
    "suite"
   ],"sections":[
    [1,1,"After Effects and CapCut: routes"],
@@ -444,22 +441,6 @@
    [57,2,"Using the five leaders"],
    [65,2,"Choosing"],
    [79,2,"Traps"]
-  ]},
-  {"file":
-   "cinema-master-route.md",
-   "hash":"f15af11123",
-   "tags":[
-   "cinema","master","house","films","container","accepts","editor",
-   "sales"
-  ],"sections":[
-   [1,1,"Cinema master route"],
-   [16,2,"What the sales house states"],
-   [26,2,"A 16:9 master and the container"],
-   [34,2,"Sound"],
-   [44,2,"What the editor delivers to the mastering house"],
-   [54,2,"Lead time and approval"],
-   [60,2,"Failure modes"],
-   [67,2,"Choosing"]
   ]},
   {"file":
    "code-rendered-video.md",
@@ -617,9 +598,9 @@
   ]},
   {"file":
    "picture-lock.md",
-   "hash":"8a831b57e7",
+   "hash":"25d9594eec",
    "tags":[
-   "lock","version","change","pass","shots","move","length","sound"
+   "lock","version","change","shots","move","pass","length","sound"
   ],"sections":[
    [1,1,"Picture lock"],
    [12,2,"What the lock holds"],
@@ -762,17 +743,17 @@
   ]},
   {"file":
    "trailer-sound-request.md",
-   "hash":"05950ac1d5",
+   "hash":"e413410197",
    "tags":[
    "frames","frame","sound","picture","stems","length","silence","start"
   ],"sections":[
    [1,1,"Trailer sound request (to the sound pass)"],
    [9,2,"Header"],
-   [21,2,"Layers, with frames"],
-   [36,2,"Stems"],
-   [41,2,"Checks the editor asks for"],
-   [47,2,"Never"],
-   [52,2,"Choosing"]
+   [18,2,"Layers, with frames"],
+   [33,2,"Stems"],
+   [38,2,"Checks the editor asks for"],
+   [44,2,"Never"],
+   [49,2,"Choosing"]
   ]},
   {"file":
    "trailer-structure.md",
@@ -1452,19 +1433,19 @@
   ]},
   {"file":
    "cut-a-trailer.md",
-   "hash":"0e7b2a73ec",
+   "hash":"c53bdaea41",
    "tags":[
-   "frames","clean","length","shot","bars","beat","frame","frameworks"
+   "frames","clean","length","shot","bars","beat","frame","trailer"
   ],"sections":[
    [1,1,"Playbook: cut a trailer"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [17,2,"Steps"],
-   [63,2,"Decision points"],
-   [80,2,"Quality gate"],
-   [86,2,"Failure modes"],
-   [94,2,"Effort"],
-   [98,2,"Choosing"]
+   [62,2,"Decision points"],
+   [79,2,"Quality gate"],
+   [85,2,"Failure modes"],
+   [93,2,"Effort"],
+   [97,2,"Choosing"]
   ]},
   {"file":
    "cut-an-action-sequence.md",
@@ -1483,27 +1464,6 @@
    [92,2,"Choosing"]
   ]},
   {"file":
-   "cut-creator-style.md",
-   "hash":"9cead15ad1",
-   "tags":[
-   "first","word","frames","caption","film","reads","files","checked"
-  ],"sections":[
-   [1,1,"Playbook: cut in the creator style"],
-   [19,2,"Trigger"],
-   [28,2,"Inputs"],
-   [36,2,"The look, as decisions"],
-   [94,2,"Steps"],
-   [121,2,"What must still be checked"],
-   [157,2,"Decision points"],
-   [178,2,"Quality gate"],
-   [186,2,"Output"],
-   [192,2,"Failure modes"],
-   [204,2,"When results are bad (what to check first)"],
-   [215,2,"Worked mini-example (fictional)"],
-   [239,2,"Effort"],
-   [244,2,"Choosing"]
-  ]},
-  {"file":
    "cut-for-continuity.md",
    "hash":"605b58ef7e",
    "tags":[
@@ -1520,6 +1480,27 @@
    [114,2,"Failure modes"],
    [122,2,"Effort"],
    [127,2,"Choosing"]
+  ]},
+  {"file":
+   "cut-native-style.md",
+   "hash":"cea30e7d47",
+   "tags":[
+   "first","word","frames","caption","film","reads","files","checked"
+  ],"sections":[
+   [1,1,"Playbook: cut in the native phone style"],
+   [16,2,"Trigger"],
+   [24,2,"Inputs"],
+   [32,2,"The look, as decisions"],
+   [90,2,"Steps"],
+   [117,2,"What must still be checked"],
+   [150,2,"Decision points"],
+   [171,2,"Quality gate"],
+   [179,2,"Output"],
+   [185,2,"Failure modes"],
+   [197,2,"When results are bad (what to check first)"],
+   [208,2,"Worked mini-example (fictional)"],
+   [232,2,"Effort"],
+   [237,2,"Choosing"]
   ]},
   {"file":
    "cut-to-voice-and-music.md",
@@ -1728,23 +1709,6 @@
    [60,2,"Choosing"]
   ]},
   {"file":
-   "same-day-event-edit.md",
-   "hash":"71b525ee3f",
-   "tags":[
-   "film","arabic","file","person","event","music","release","captions"
-  ],"sections":[
-   [1,1,"Playbook: same-day edit of an event, launch or activati…"],
-   [5,2,"Trigger"],
-   [17,2,"Decide first"],
-   [34,2,"The brief to the person on site (send a day before)"],
-   [57,2,"The clock (a plan; set times with the person)"],
-   [88,2,"Same-day rules"],
-   [101,2,"Fixture example"],
-   [112,2,"Failure modes"],
-   [121,2,"Effort"],
-   [124,2,"Choosing"]
-  ]},
-  {"file":
    "split-a-two-language-brief.md",
    "hash":"b222fa4133",
    "tags":[
@@ -1863,7 +1827,7 @@
  {"dir":"templates","files":[
   {"file":
    "rough-cut.md",
-   "hash":"b2a5b7df92",
+   "hash":"014cdd100c",
    "tags":[
    "frames","open","shots","items","list","lock","sound","assets"
   ],"sections":[

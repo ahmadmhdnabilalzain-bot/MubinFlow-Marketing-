@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"206612511b",
+   "hash":"59a4b085fa",
    "tags":[
-   "frameworks","read","playbooks","arabic","skills","design","examples",
-   "piece"
+   "frameworks","read","playbooks","arabic","skills","design","piece",
+   "printed"
   ],"sections":[
    [15,1,"Graphic Designer"],
    [16,2,"Role in brief"],
@@ -26,7 +26,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"5c3618f585",
+   "hash":"0a7a1cc0f6",
    "tags":[
    "supports","title","published","tier","https","publisher","retrieved",
    "developer"
@@ -130,123 +130,119 @@
    [822,2,"S107"],
    [834,2,"S108"],
    [845,2,"S109"],
-   [856,2,"S110"],
-   [866,2,"S111"],
-   [876,2,"S112"],
-   [886,2,"S113"],
-   [896,2,"S114"],
-   [906,2,"S115"],
-   [916,2,"S116"],
-   [926,2,"S117"],
-   [937,2,"S118"],
-   [949,2,"S119"],
-   [961,2,"S120"],
-   [972,2,"S121"],
-   [984,2,"S5100"],
-   [995,2,"S5101"],
-   [1005,2,"S5102"],
-   [1016,2,"S5103"],
-   [1025,2,"S5104"],
-   [1034,2,"S5105"],
-   [1043,2,"S5106"],
-   [1053,2,"S5107"],
-   [1062,2,"S5108"],
-   [1071,2,"S5109"],
-   [1080,2,"S5110"],
-   [1090,2,"S5111"],
-   [1099,2,"S5112"],
-   [1109,2,"S5113"],
-   [1118,2,"S5114"],
-   [1128,2,"S5115"],
-   [1138,2,"S5116"],
-   [1148,2,"S5117"],
-   [1158,2,"S5118"],
-   [1168,2,"S5119"],
-   [1177,2,"S5120"],
-   [1187,2,"S5121"],
-   [1197,2,"S5122"],
-   [1206,2,"S5125"],
-   [1216,2,"S5126"],
-   [1227,2,"S8630"],
-   [1236,2,"S8631"],
-   [1245,2,"S8632"],
-   [1254,2,"S8633"],
-   [1264,2,"S8634"],
-   [1274,2,"S8635"],
-   [1284,2,"S8636"],
-   [1293,2,"S8637"],
-   [1302,2,"S8638"],
-   [1312,2,"S8639"],
-   [1321,2,"S8643"],
-   [1330,2,"S8644"],
-   [1340,2,"S8645"],
-   [1350,2,"S8646"],
-   [1360,2,"S8647"],
-   [1370,2,"S8648"],
-   [1379,2,"S8649"],
-   [1388,2,"S10600"],
-   [1398,2,"S10601"],
-   [1408,2,"S10602"],
-   [1417,2,"S10603"],
-   [1426,2,"S10604"],
-   [1435,2,"S10605"],
-   [1445,2,"S10606"],
-   [1455,2,"S10608"],
-   [1464,2,"S10609"],
-   [1473,2,"S13200"],
-   [1484,2,"S13201"],
-   [1495,2,"S13202"],
-   [1505,2,"S13203"],
-   [1515,2,"S15800"],
-   [1525,2,"S15801"],
-   [1535,2,"S15802"],
-   [1545,2,"S15803"],
-   [1554,2,"S15804"],
-   [1564,2,"S15809"],
-   [1574,2,"S15810"],
-   [1584,2,"S15811"],
-   [1594,2,"S15812"],
-   [1604,2,"S17200"],
-   [1613,2,"S17201"],
-   [1622,2,"S17202"],
-   [1631,2,"S17203"],
-   [1641,2,"S17204"],
-   [1651,2,"S17205"],
-   [1661,2,"S18700"],
-   [1671,2,"S18701"],
-   [1680,2,"S18702"],
-   [1690,2,"S18703"],
-   [1700,2,"S18704"],
-   [1709,2,"S18705"],
-   [1718,2,"S18706"],
-   [1727,2,"S18707"],
-   [1737,2,"S19701"],
-   [1746,2,"S19702"],
-   [1755,2,"S19703"],
-   [1764,2,"S19704"],
-   [1774,2,"S19705"],
-   [1784,2,"S19706"],
-   [1795,2,"S19707"],
-   [1804,2,"S19708"],
-   [1814,2,"S19709"],
-   [1825,2,"S19710"],
-   [1835,2,"S19711"],
-   [1845,2,"S19712"],
-   [1856,2,"S19713"],
-   [1866,2,"S19714"],
-   [1876,2,"S19715"],
-   [1886,2,"S19716"],
-   [1895,2,"S33600"],
-   [1906,2,"S33601"],
-   [1917,2,"S33602"],
-   [1927,2,"S33603"],
-   [1941,2,"S33604"],
-   [1952,2,"S33605"],
-   [1964,2,"S33606"],
-   [1976,2,"S33607"],
-   [1988,2,"S33608"],
-   [2000,2,"S17630"],
-   [2009,2,"S17633"]
+   [856,2,"S111"],
+   [866,2,"S112"],
+   [876,2,"S113"],
+   [886,2,"S115"],
+   [896,2,"S116"],
+   [906,2,"S117"],
+   [917,2,"S118"],
+   [929,2,"S119"],
+   [941,2,"S120"],
+   [952,2,"S121"],
+   [964,2,"S5100"],
+   [975,2,"S5101"],
+   [985,2,"S5102"],
+   [996,2,"S5103"],
+   [1005,2,"S5104"],
+   [1014,2,"S5105"],
+   [1023,2,"S5106"],
+   [1033,2,"S5107"],
+   [1042,2,"S5108"],
+   [1051,2,"S5109"],
+   [1060,2,"S5110"],
+   [1070,2,"S5111"],
+   [1079,2,"S5112"],
+   [1089,2,"S5113"],
+   [1098,2,"S5114"],
+   [1108,2,"S5115"],
+   [1118,2,"S5116"],
+   [1128,2,"S5117"],
+   [1138,2,"S5118"],
+   [1148,2,"S5119"],
+   [1157,2,"S5120"],
+   [1167,2,"S5121"],
+   [1177,2,"S5122"],
+   [1186,2,"S5125"],
+   [1196,2,"S5126"],
+   [1207,2,"S8630"],
+   [1216,2,"S8631"],
+   [1225,2,"S8632"],
+   [1234,2,"S8633"],
+   [1244,2,"S8634"],
+   [1254,2,"S8635"],
+   [1264,2,"S8636"],
+   [1273,2,"S8637"],
+   [1282,2,"S8638"],
+   [1292,2,"S8639"],
+   [1301,2,"S8643"],
+   [1310,2,"S8644"],
+   [1320,2,"S8645"],
+   [1330,2,"S8646"],
+   [1340,2,"S8647"],
+   [1350,2,"S8648"],
+   [1359,2,"S8649"],
+   [1368,2,"S10602"],
+   [1377,2,"S10603"],
+   [1386,2,"S10604"],
+   [1395,2,"S10605"],
+   [1405,2,"S10606"],
+   [1415,2,"S10608"],
+   [1424,2,"S10609"],
+   [1433,2,"S13200"],
+   [1444,2,"S13201"],
+   [1455,2,"S13202"],
+   [1465,2,"S13203"],
+   [1475,2,"S15800"],
+   [1485,2,"S15801"],
+   [1495,2,"S15802"],
+   [1505,2,"S15803"],
+   [1514,2,"S15804"],
+   [1524,2,"S15809"],
+   [1534,2,"S15810"],
+   [1544,2,"S15811"],
+   [1554,2,"S15812"],
+   [1564,2,"S17200"],
+   [1573,2,"S17201"],
+   [1582,2,"S17202"],
+   [1591,2,"S17203"],
+   [1601,2,"S17204"],
+   [1611,2,"S17205"],
+   [1621,2,"S18700"],
+   [1631,2,"S18701"],
+   [1640,2,"S18702"],
+   [1650,2,"S18703"],
+   [1660,2,"S18704"],
+   [1669,2,"S18705"],
+   [1678,2,"S18706"],
+   [1687,2,"S18707"],
+   [1697,2,"S19701"],
+   [1706,2,"S19702"],
+   [1715,2,"S19703"],
+   [1724,2,"S19704"],
+   [1734,2,"S19705"],
+   [1744,2,"S19706"],
+   [1755,2,"S19707"],
+   [1764,2,"S19708"],
+   [1774,2,"S19709"],
+   [1785,2,"S19710"],
+   [1795,2,"S19711"],
+   [1805,2,"S19712"],
+   [1816,2,"S19713"],
+   [1826,2,"S19714"],
+   [1836,2,"S19715"],
+   [1846,2,"S19716"],
+   [1855,2,"S33600"],
+   [1866,2,"S33601"],
+   [1877,2,"S33602"],
+   [1887,2,"S33603"],
+   [1901,2,"S33604"],
+   [1912,2,"S33605"],
+   [1924,2,"S33606"],
+   [1936,2,"S33607"],
+   [1948,2,"S33608"],
+   [1960,2,"S17630"],
+   [1969,2,"S17633"]
   ]},
   {"file":
    "tools.md",
@@ -461,14 +457,6 @@
    [135,2,"Changelog"],
    [141,2,"Open items"],
    [150,2,"Hand-off"]
-  ]},
-  {"file":
-   "tea-tin-barcode.md",
-   "hash":"52e9c7e6d7",
-   "tags":[
-   "digit","number","check","held","bars","panel","prints","says"
-  ],"sections":[
-   [1,1,"Worked example: a tea tin with a bad check digit (Wadi …"]
   ]},
   {"file":
    "tharwa-data-post.md",
@@ -832,25 +820,6 @@
    [118,2,"More traps"]
   ]},
   {"file":
-   "large-format-and-objects.md",
-   "hash":"051628481e",
-   "tags":[
-   "painted","sizes","colours","words","arabic","distance","height",
-   "print"
-  ],"sections":[
-   [1,1,"Large format and objects"],
-   [5,2,"When to use"],
-   [13,2,"The method: size by sight, then check by sum"],
-   [44,2,"Resolution and vector"],
-   [52,2,"A painted object (tail fin, vehicle, shopfront)"],
-   [71,3,"The painted-object hand-off sheet"],
-   [88,2,"A hero picture made by an image tool"],
-   [95,2,"A small card and a story from the same art"],
-   [106,2,"Worked example (Sahra Air, invented)"],
-   [115,2,"Traps and decision rules"],
-   [133,2,"Choosing"]
-  ]},
-  {"file":
    "licensing.md",
    "hash":"21e16a64d0",
    "tags":[
@@ -929,28 +898,6 @@
    [97,2,"Traps"]
   ]},
   {"file":
-   "packaging-and-finishing.md",
-   "hash":"7fba8c7402",
-   "tags":[
-   "finishing","label","panel","printed","judgment","foil","colour",
-   "pack"
-  ],"sections":[
-   [1,1,"Packaging and finishing"],
-   [5,2,"When to use"],
-   [21,2,"The dieline"],
-   [45,2,"Panels, language and reading order"],
-   [57,2,"Finishes: what each does and how to prepare it"],
-   [101,2,"Proofing ladder"],
-   [118,2,"Label content"],
-   [132,2,"The data panel on a small label"],
-   [152,2,"Barcodes and curved labels"],
-   [182,2,"Worked mini-example"],
-   [194,2,"Failure modes"],
-   [203,2,"If results are bad, check first"],
-   [209,2,"Choosing"],
-   [222,2,"Traps"]
-  ]},
-  {"file":
    "photo-release.md",
    "hash":"ce9a699ad3",
    "tags":[
@@ -981,6 +928,20 @@
    [54,2,"Worked mini-example"],
    [63,2,"Failure modes"],
    [72,2,"If results are bad, check first"]
+  ]},
+  {"file":
+   "print-finishing.md",
+   "hash":"1deb66b201",
+   "tags":[
+   "finishing","coloured","foil","print","spot","judgment","digital",
+   "emboss"
+  ],"sections":[
+   [1,1,"Print finishing"],
+   [5,2,"When to use"],
+   [16,2,"Finishes: what each does and how to prepare it"],
+   [59,2,"Proofing ladder"],
+   [69,2,"Failure modes"],
+   [75,2,"Choosing"]
   ]},
   {"file":
    "print-review.md",
@@ -1096,21 +1057,21 @@
   ]},
   {"file":
    "sector-fmcg.md",
-   "hash":"38f2357c68",
+   "hash":"6a6e633524",
    "tags":[
-   "pack","brand","shelf","frameworks","arabic","colour","claims",
+   "pack","shelf","brand","colour","frameworks","arabic","claims",
    "product"
   ],"sections":[
    [1,1,"FMCG: the designer's craft"],
    [8,2,"What the client buys"],
    [18,2,"What great work looks like here"],
    [33,2,"The craft rules for this pack's discipline"],
-   [74,2,"Arabic and audience"],
-   [85,2,"What goes wrong"],
-   [95,2,"Rules to check"],
-   [105,2,"Hand-offs"],
-   [114,2,"Choosing"],
-   [127,2,"Traps"]
+   [71,2,"Arabic and audience"],
+   [82,2,"What goes wrong"],
+   [92,2,"Rules to check"],
+   [102,2,"Hand-offs"],
+   [111,2,"Choosing"],
+   [124,2,"Traps"]
   ]},
   {"file":
    "sector-government.md",
@@ -1132,7 +1093,7 @@
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"9b069c4889",
+   "hash":"6d3db2e93d",
    "tags":[
    "menu","room","guest","outlets","arabic","family","bookings","dates"
   ],"sections":[
@@ -1149,7 +1110,7 @@
   ]},
   {"file":
    "sector-luxury.md",
-   "hash":"d5977734fb",
+   "hash":"542b6f94a6",
    "tags":[
    "frameworks","gift","gold","luxury","ramadan","arabic","brand",
    "capsule"
@@ -1388,7 +1349,7 @@
   ]},
   {"file":
    "print-inks-and-pdfx.md",
-   "hash":"f9c7a6144c",
+   "hash":"edb1e89f14",
    "tags":[
    "black","print","overprint","trap","printer","flavour","gain","colour"
   ],"sections":[
@@ -1532,7 +1493,7 @@
   ]},
   {"file":
    "iconography.md",
-   "hash":"d68adf20eb",
+   "hash":"624ab2fd4e",
    "tags":[
    "icon","sizes","checks","drawing","small","favicons","meaning",
    "layered"
@@ -1610,7 +1571,7 @@
   ]},
   {"file":
    "long-documents.md",
-   "hash":"b45b08c27d",
+   "hash":"418efa1b54",
    "tags":[
    "page","judgment","printer","binding","books","heads","print","text"
   ],"sections":[
@@ -1624,7 +1585,7 @@
   ]},
   {"file":
    "marjan-pattern-and-mockup.md",
-   "hash":"83e959c1de",
+   "hash":"570a843e75",
    "tags":[
    "mockup","pattern","foil","line","repeat","gift","illustration",
    "print"
@@ -1639,7 +1600,7 @@
   ]},
   {"file":
    "mockups.md",
-   "hash":"2787a5c702",
+   "hash":"a4e1c2dc94",
    "tags":[
    "artwork","mockups","screen","perspective","print","checks","colour",
    "flat"
@@ -1738,7 +1699,7 @@
   ]},
   {"file":
    "stickers.md",
-   "hash":"e056611f55",
+   "hash":"e698646ffd",
    "tags":[
    "stickers","brand","animated","pack","size","chat","coloured",
    "community"
@@ -1969,20 +1930,20 @@
   ]},
   {"file":
    "brief-to-handin.md",
-   "hash":"df61f19466",
+   "hash":"3e228534fc",
    "tags":[
-   "format","done","files","image","sign","store","brief","design"
+   "format","done","image","brief","design","files","open","sign"
   ],"sections":[
    [1,1,"Playbook: from an open brief to a hand-in with a reason"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [16,2,"Steps"],
-   [44,2,"Decision points"],
-   [54,2,"Quality gate"],
-   [60,2,"Output"],
-   [65,2,"Worked example (invented)"],
-   [76,2,"Choosing"],
-   [83,2,"Failure modes"]
+   [41,2,"Decision points"],
+   [51,2,"Quality gate"],
+   [57,2,"Output"],
+   [62,2,"Worked example (invented)"],
+   [73,2,"Choosing"],
+   [80,2,"Failure modes"]
   ]},
   {"file":
    "choosing-format-medium-finish.md",
@@ -2032,31 +1993,15 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0424963f50",
+   "hash":"71dff0516f",
    "tags":[
-   "read","brief","store","tools","open","script","adobe",
-   "adobe-affinity-and-image"
+   "read","brief","tools","open","adobe","adobe-affinity-and-image",
+   "brand-guidelines-authori","choosing"
   ],"sections":[
    [1,1,"Composition, choosing, stores, fonts, tools and UAE pri…"],
-   [11,2,"The job, brief to hand-in"],
-   [15,2,"Topics"],
-   [32,2,"What was run here"]
-  ]},
-  {"file":
-   "store-screenshots.md",
-   "hash":"a3e01aeb88",
-   "tags":[
-   "sizes","screens","screenshots","text","arabic","listings","apple",
-   "google"
-  ],"sections":[
-   [1,1,"App store screenshots: sizes, layouts and rules"],
-   [17,2,"Sizes"],
-   [38,2,"Layouts"],
-   [63,2,"Arabic and listing language"],
-   [75,2,"Ran here"],
-   [82,2,"Worked example (invented)"],
-   [91,2,"Choosing"],
-   [101,2,"Quality gate"]
+   [10,2,"The job, brief to hand-in"],
+   [14,2,"Topics"],
+   [30,2,"What was run here"]
   ]},
   {"file":
    "uae-print-and-sign-market.md",
@@ -2244,24 +2189,24 @@
   ]},
   {"file":
    "flows-and-wireframes.md",
-   "hash":"64ebe27f61",
+   "hash":"7aab242a8f",
    "tags":[
    "flow","screens","wireframe","action","done","form","phone","booking"
   ],"sections":[
    [1,1,"Playbook: from requirement to flow, wireframe and proto…"],
    [5,2,"Trigger"],
-   [15,2,"Inputs"],
-   [22,2,"Steps"],
-   [57,2,"Decisions and thresholds [judgment unless tagged]"],
-   [69,2,"UAE specifics"],
-   [82,2,"Tools"],
-   [94,2,"Quality gate"],
-   [99,2,"Output"],
-   [105,2,"Worked example (Daleel Home Care booking flow)"],
-   [115,2,"Failure modes"],
-   [123,2,"Effort"],
-   [128,2,"Choosing"],
-   [140,2,"Traps"]
+   [14,2,"Inputs"],
+   [21,2,"Steps"],
+   [56,2,"Decisions and thresholds [judgment unless tagged]"],
+   [68,2,"UAE specifics"],
+   [81,2,"Tools"],
+   [93,2,"Quality gate"],
+   [98,2,"Output"],
+   [104,2,"Worked example (Daleel Home Care booking flow)"],
+   [114,2,"Failure modes"],
+   [122,2,"Effort"],
+   [127,2,"Choosing"],
+   [139,2,"Traps"]
   ]},
   {"file":
    "image-prompts-after-intake.md",
@@ -2381,7 +2326,7 @@
   ]},
   {"file":
    "prepare-print-files.md",
-   "hash":"560fecde49",
+   "hash":"30adb45e23",
    "tags":[
    "printer","proof","colour","done","finished","print","files",
    "printer's"
@@ -2443,7 +2388,7 @@
   ]},
   {"file":
    "scope-and-estimate-design.md",
-   "hash":"08f8981a5b",
+   "hash":"608e731db6",
    "tags":[
    "hours","check","tasks","work","arabic","client","rounds","days"
   ],"sections":[

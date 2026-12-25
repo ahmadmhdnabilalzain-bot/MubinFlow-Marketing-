@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"21dbd7365f",
+   "hash":"4a7cbfa045",
    "tags":[
    "frameworks","reads","playbooks","review","briefs","client","creative",
    "signing"
@@ -41,7 +41,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"c18e97ee21",
+   "hash":"6f2e51b2bd",
    "tags":[
    "supports","title","https","published","publisher","retrieved","tier",
    "help"
@@ -120,105 +120,99 @@
    [573,2,"S74"],
    [582,2,"S76"],
    [593,2,"S77"],
-   [603,2,"S83"],
-   [612,2,"S84"],
-   [622,2,"S85"],
-   [633,2,"S86"],
-   [642,2,"S87"],
-   [652,2,"S88"],
-   [662,2,"S89"],
-   [670,2,"S90"],
-   [680,2,"S91"],
-   [691,2,"S92"],
-   [699,2,"S93"],
-   [709,2,"S94"],
-   [718,2,"S95"],
-   [727,2,"S96"],
-   [735,2,"S97"],
-   [743,2,"S98"],
-   [751,2,"S99"],
-   [759,2,"S100"],
-   [767,2,"S101"],
-   [775,2,"S7700"],
-   [784,2,"S7701"],
-   [792,2,"S7702"],
-   [800,2,"S7703"],
-   [808,2,"S7704"],
-   [816,2,"S7705"],
-   [824,2,"S7706"],
-   [832,2,"S7707"],
-   [840,2,"S7708"],
-   [848,2,"S7709"],
-   [856,2,"S7710"],
-   [864,2,"S7711"],
-   [872,2,"S7712"],
-   [880,2,"S7713"],
-   [888,2,"S7714"],
-   [896,2,"S7715"],
-   [904,2,"S7716"],
-   [912,2,"S7717"],
-   [920,2,"S8501"],
-   [928,2,"S8502"],
-   [936,2,"S8503"],
-   [944,2,"S8504"],
-   [953,2,"S8505"],
-   [962,2,"S8506"],
-   [970,2,"S11420"],
-   [980,2,"S11421"],
-   [989,2,"S11422"],
-   [998,2,"S11423"],
-   [1007,2,"S11424"],
-   [1017,2,"S11425"],
-   [1026,2,"S11426"],
-   [1035,2,"S11427"],
-   [1045,2,"S11428"],
-   [1054,2,"S11429"],
-   [1067,2,"S11430"],
-   [1076,2,"S11434"],
-   [1084,2,"S13405"],
-   [1094,2,"S13406"],
-   [1104,2,"S13409"],
-   [1114,2,"S13410"],
-   [1125,2,"S13411"],
-   [1136,2,"S15240"],
-   [1148,2,"S15241"],
-   [1159,2,"S15242"],
-   [1168,2,"S15244"],
-   [1177,2,"S15245"],
-   [1188,2,"S15246"],
-   [1197,2,"S15247"],
-   [1207,2,"S15248"],
-   [1217,2,"S15249"],
-   [1226,2,"S17300"],
-   [1239,2,"S19150"],
-   [1250,2,"S19151"],
-   [1262,2,"S20500"],
-   [1274,2,"S20501"],
-   [1287,2,"S20502"],
-   [1298,2,"S20503"],
-   [1309,2,"S32000"],
-   [1323,2,"S32001"],
-   [1334,2,"S32002"],
-   [1346,2,"S32003"],
-   [1356,2,"S38910"],
-   [1369,2,"S38911"],
-   [1381,2,"S38912"],
-   [1390,2,"S38913"],
-   [1399,2,"S41001"],
-   [1417,2,"S41002"],
-   [1427,2,"S41003"],
-   [1439,2,"S41004"],
-   [1449,2,"S41005"],
-   [1459,2,"S41006"],
-   [1470,2,"S41007"],
-   [1481,2,"S41008"],
-   [1491,2,"S41009"],
-   [1501,2,"S41010"],
-   [1512,2,"S41011"],
-   [1523,2,"S41012"],
-   [1533,2,"S41013"],
-   [1543,2,"S41014"],
-   [1552,2,"S17630"]
+   [603,2,"S84"],
+   [613,2,"S85"],
+   [624,2,"S86"],
+   [633,2,"S87"],
+   [643,2,"S88"],
+   [653,2,"S89"],
+   [661,2,"S90"],
+   [671,2,"S91"],
+   [682,2,"S92"],
+   [690,2,"S93"],
+   [700,2,"S94"],
+   [709,2,"S95"],
+   [718,2,"S96"],
+   [726,2,"S97"],
+   [734,2,"S98"],
+   [742,2,"S99"],
+   [750,2,"S100"],
+   [758,2,"S101"],
+   [766,2,"S7700"],
+   [775,2,"S7701"],
+   [783,2,"S7702"],
+   [791,2,"S7703"],
+   [799,2,"S7704"],
+   [807,2,"S7705"],
+   [815,2,"S7706"],
+   [823,2,"S7707"],
+   [831,2,"S7708"],
+   [839,2,"S7709"],
+   [847,2,"S7710"],
+   [855,2,"S7711"],
+   [863,2,"S7712"],
+   [871,2,"S7713"],
+   [879,2,"S7715"],
+   [887,2,"S7716"],
+   [895,2,"S7717"],
+   [903,2,"S8501"],
+   [911,2,"S8502"],
+   [919,2,"S8503"],
+   [927,2,"S8505"],
+   [936,2,"S11420"],
+   [946,2,"S11421"],
+   [955,2,"S11422"],
+   [964,2,"S11423"],
+   [973,2,"S11424"],
+   [983,2,"S11425"],
+   [992,2,"S11426"],
+   [1001,2,"S11427"],
+   [1011,2,"S11428"],
+   [1020,2,"S11429"],
+   [1033,2,"S11430"],
+   [1042,2,"S11434"],
+   [1050,2,"S13405"],
+   [1060,2,"S13406"],
+   [1070,2,"S13409"],
+   [1080,2,"S13410"],
+   [1091,2,"S13411"],
+   [1102,2,"S15240"],
+   [1114,2,"S15241"],
+   [1125,2,"S15242"],
+   [1134,2,"S15244"],
+   [1143,2,"S15245"],
+   [1154,2,"S15246"],
+   [1163,2,"S15247"],
+   [1173,2,"S15248"],
+   [1183,2,"S15249"],
+   [1192,2,"S17300"],
+   [1205,2,"S19150"],
+   [1216,2,"S19151"],
+   [1228,2,"S20500"],
+   [1240,2,"S20501"],
+   [1253,2,"S20502"],
+   [1264,2,"S20503"],
+   [1275,2,"S32000"],
+   [1289,2,"S32001"],
+   [1300,2,"S38910"],
+   [1313,2,"S38911"],
+   [1325,2,"S38912"],
+   [1334,2,"S38913"],
+   [1343,2,"S41001"],
+   [1361,2,"S41002"],
+   [1371,2,"S41003"],
+   [1383,2,"S41004"],
+   [1393,2,"S41005"],
+   [1403,2,"S41006"],
+   [1414,2,"S41007"],
+   [1425,2,"S41008"],
+   [1435,2,"S41009"],
+   [1445,2,"S41010"],
+   [1456,2,"S41011"],
+   [1467,2,"S41012"],
+   [1477,2,"S41013"],
+   [1487,2,"S41014"],
+   [1496,2,"S17630"]
   ]},
   {"file":
    "tools.md",
@@ -241,7 +235,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"69a17664a5",
+   "hash":"e291dae3e0",
    "tags":[
    "arabic","compliance","date","emirati","skill","client","reading",
    "uae-market"
@@ -261,6 +255,17 @@
  ]},
  {"dir":"checklists","files":[
   {"file":
+   "coaching-and-craft.md",
+   "hash":"87f6248e5d",
+   "tags":[
+   "checks","fault","gate","named","note","real","case","coaching"
+  ],"sections":[
+   [1,1,"Checks: coaching and craft standard"],
+   [6,2,"At each gate"],
+   [12,2,"Coaching"],
+   [19,2,"Craft standard (before a case or a showing)"]
+  ]},
+  {"file":
    "cultural-review.md",
    "hash":"e61128a6a0",
    "tags":[
@@ -275,17 +280,17 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"e97390b1c4",
+   "hash":"8cfedcec57",
    "tags":[
-   "arabic","name","claims","every","artifacts","client's","frameworks",
-   "asset"
+   "arabic","name","claims","every","artifacts","client's","asset",
+   "dates"
   ],"sections":[
    [1,1,"Checklist: pre-handoff (artifacts you produce)"],
    [7,2,"All artifacts"],
-   [36,2,"Creative brief"],
-   [60,2,"Creative direction"],
-   [71,2,"Brand guidelines"],
-   [80,2,"Review decision"]
+   [35,2,"Creative brief"],
+   [59,2,"Creative direction"],
+   [70,2,"Brand guidelines"],
+   [79,2,"Review decision"]
   ]},
   {"file":
    "review-agency-recommendation.md",
@@ -303,7 +308,7 @@
   ]},
   {"file":
    "review-bar.md",
-   "hash":"555e400263",
+   "hash":"81c85879bb",
    "tags":[
    "brand","hook","arabic","copy","proof","restraint","every","piece"
   ],"sections":[
@@ -337,7 +342,7 @@
   ]},
   {"file":
    "signoff-review.md",
-   "hash":"44993d83e5",
+   "hash":"c987130641",
    "tags":[
    "arabic","every","file","check","failed","field","piece","record"
   ],"sections":[
@@ -346,20 +351,7 @@
    [61,2,"Reviewers and what cannot be checked"],
    [75,2,"Should pass"],
    [87,2,"Video brief extras"],
-   [96,2,"Outdoor and screen extras"],
-   [101,2,"Record"]
-  ]},
-  {"file":
-   "vendor-and-craft-checks.md",
-   "hash":"8f249d8644",
-   "tags":[
-   "checks","gate","named","vendors","credit","fault","files","line"
-  ],"sections":[
-   [1,1,"Checks: vendors, coaching and craft standard"],
-   [10,2,"Before a vendor starts"],
-   [24,2,"At each gate"],
-   [31,2,"Coaching"],
-   [38,2,"Craft standard (before a case or a showing)"]
+   [96,2,"Record"]
   ]}
  ]},
  {"dir":"examples","files":[
@@ -435,7 +427,7 @@
   ]},
   {"file":
    "rimal-brand-guidelines.md",
-   "hash":"9e5a55eeee",
+   "hash":"b73ec4d293",
    "tags":[
    "arabic","rule","roasted","assets","client","colour","every","shows"
   ],"sections":[
@@ -448,12 +440,12 @@
    [102,2,"Layout"],
    [111,2,"Imagery"],
    [136,2,"Motion and sound"],
-   [146,2,"Voice and messaging"],
-   [162,2,"Templates and applications"],
-   [169,2,"Rights"],
-   [177,2,"Governance"],
-   [188,2,"Open items"],
-   [197,2,"Hand-off"]
+   [145,2,"Voice and messaging"],
+   [161,2,"Templates and applications"],
+   [168,2,"Rights"],
+   [176,2,"Governance"],
+   [187,2,"Open items"],
+   [196,2,"Hand-off"]
   ]},
   {"file":
    "rimal-review-decision.md",
@@ -477,7 +469,7 @@
   ]},
   {"file":
    "sahaab-creative-direction.md",
-   "hash":"a62a47e999",
+   "hash":"ac5da03438",
    "tags":[
    "arabic","question","book","clinic","answers","doctor","consultation",
    "skin"
@@ -574,7 +566,7 @@
   ]},
   {"file":
    "ad-format-library-2.md",
-   "hash":"b3aad95612",
+   "hash":"0cfa33e67a",
    "tags":[
    "format","real","review","offer","check","compliance","file",
    "judgment"
@@ -592,7 +584,7 @@
   ]},
   {"file":
    "ad-format-library.md",
-   "hash":"e14d846459",
+   "hash":"3cc18c7855",
    "tags":[
    "format","make","because","fits","works","product","angle","real"
   ],"sections":[
@@ -601,12 +593,12 @@
    [23,2,"How to use it"],
    [36,2,"Meta's own advice"],
    [44,2,"The formats, 1 to 11"],
-   [92,2,"Choosing"],
-   [111,2,"More traps"]
+   [90,2,"Choosing"],
+   [109,2,"More traps"]
   ]},
   {"file":
    "ad-rejections.md",
-   "hash":"e9061ebad4",
+   "hash":"6849a57028",
    "tags":[
    "replace","judgment","client","fake","read","real","name","rule"
   ],"sections":[
@@ -645,26 +637,25 @@
    [246,2,"More traps"]
   ]},
   {"file":
-   "brand-architecture-naming.md",
-   "hash":"bbad201539",
+   "brand-architecture.md",
+   "hash":"43aa8bec9d",
    "tags":[
-   "name","brand","house","means","product","fits","line","naming"
+   "brand","house","line","names","sub-brand","budget","client",
+   "endorsed"
   ],"sections":[
-   [1,1,"Brand architecture and naming"],
+   [1,1,"Brand architecture"],
    [3,2,"When to use it"],
-   [11,2,"Architecture options"],
-   [30,2,"Naming process"],
-   [51,2,"Naming rules"],
-   [65,2,"When the standard move is wrong"],
-   [72,2,"Worked mini-example (Rimal Roastery)"],
-   [79,2,"Failure modes"],
-   [86,2,"What the sources add, read 14 Dec 2026"],
-   [100,2,"Choosing"],
-   [114,2,"More traps"]
+   [10,2,"Architecture options"],
+   [29,2,"When the standard move is wrong"],
+   [32,2,"Worked mini-example (Rimal Roastery)"],
+   [38,2,"Failure modes"],
+   [41,2,"What the sources add, read 14 Dec 2026"],
+   [53,2,"Choosing"],
+   [62,2,"More traps"]
   ]},
   {"file":
    "campaign-systems.md",
-   "hash":"b9fddcda67",
+   "hash":"5a5b403dbb",
    "tags":[
    "idea","assets","text","variants","versions","arabic","fixed","rules"
   ],"sections":[
@@ -700,30 +691,30 @@
   ]},
   {"file":
    "coaching-makers.md",
-   "hash":"315fd013bb",
+   "hash":"748fbe1b8e",
    "tags":[
    "fault","makers","note","work","coaching","brief","fits","round"
   ],"sections":[
    [1,1,"Coaching makers and setting the standard"],
    [3,2,"When to use it"],
    [11,2,"Who your makers are here"],
-   [28,2,"Set the standard before you coach"],
-   [50,2,"The coaching ladder"],
-   [82,2,"What to coach, in order"],
-   [95,2,"Giving feedback that grows a maker"],
-   [109,2,"The fault log"],
-   [124,2,"Raising the standard of the whole team"],
-   [140,2,"UAE and Gulf specifics"],
-   [151,2,"Tools"],
-   [160,2,"Failure modes and how to catch them"],
-   [171,2,"Worked example: Rimal Roastery, a tracking fault"],
-   [182,2,"Choosing"],
-   [197,2,"What the sources add, read 14 Dec 2026"],
-   [205,2,"More traps"]
+   [25,2,"Set the standard before you coach"],
+   [47,2,"The coaching ladder"],
+   [79,2,"What to coach, in order"],
+   [92,2,"Giving feedback that grows a maker"],
+   [106,2,"The fault log"],
+   [121,2,"Raising the standard of the whole team"],
+   [137,2,"UAE and Gulf specifics"],
+   [148,2,"Tools"],
+   [157,2,"Failure modes and how to catch them"],
+   [168,2,"Worked example: Rimal Roastery, a tracking fault"],
+   [179,2,"Choosing"],
+   [194,2,"What the sources add, read 14 Dec 2026"],
+   [202,2,"More traps"]
   ]},
   {"file":
    "colour-accessibility.md",
-   "hash":"f339829261",
+   "hash":"d195cde7de",
    "tags":[
    "text","palette","colour","pairs","teal","contrast","fails","ratio"
   ],"sections":[
@@ -742,7 +733,7 @@
   ]},
   {"file":
    "concept-routes.md",
-   "hash":"98562fe0c2",
+   "hash":"99bd8b4d02",
    "tags":[
    "route","ideas","brief","test","three","cliché","routes","fits"
   ],"sections":[
@@ -759,7 +750,7 @@
   ]},
   {"file":
    "craft-standards-awards.md",
-   "hash":"79c8f7dfe0",
+   "hash":"586a17066b",
    "tags":[
    "work","idea","film","line","read","results","case","craft"
   ],"sections":[
@@ -837,9 +828,9 @@
   ]},
   {"file":
    "distinctive-assets.md",
-   "hash":"4a3ff3b7c0",
+   "hash":"bccd5bebf9",
    "tags":[
-   "assets","brand","colour","logo","linked","sound","uniqueness","fame"
+   "assets","brand","colour","logo","linked","uniqueness","fame","test"
   ],"sections":[
    [1,1,"Distinctive brand assets"],
    [3,2,"When to use it"],
@@ -847,12 +838,12 @@
    [31,2,"Cheap proxy for small clients"],
    [40,2,"Brand timing (owner rule)"],
    [52,2,"Building assets"],
-   [65,2,"When to change an asset"],
-   [75,2,"Worked mini-example (Rimal Roastery)"],
-   [83,2,"Failure modes"],
-   [92,2,"Choosing"],
-   [108,2,"What the sources add, read 14 Dec 2026"],
-   [118,2,"More traps"]
+   [63,2,"When to change an asset"],
+   [73,2,"Worked mini-example (Rimal Roastery)"],
+   [81,2,"Failure modes"],
+   [90,2,"Choosing"],
+   [106,2,"What the sources add, read 14 Dec 2026"],
+   [116,2,"More traps"]
   ]},
   {"file":
    "first-time-right.md",
@@ -870,56 +861,33 @@
    [93,2,"More traps"]
   ]},
   {"file":
-   "freelancers-studios-talent.md",
-   "hash":"a95e9b2fdf",
-   "tags":[
-   "vendor","usage","talent","work","brief","client","craft","gate"
-  ],"sections":[
-   [1,1,"Freelancers, studios, directors and talent"],
-   [3,2,"When to use it"],
-   [14,2,"What you own and what you do not"],
-   [28,2,"Hire or freelancer: your craft view, their decision"],
-   [45,2,"Choose the kind of vendor"],
-   [60,2,"Shortlist method"],
-   [77,2,"Gate order for a regulated film"],
-   [86,2,"The vendor brief"],
-   [101,2,"Terms the brief must carry (a person signs)"],
-   [126,2,"Manage the work through the stages"],
-   [149,2,"Rate each vendor, every job"],
-   [157,2,"Directing talent"],
-   [171,2,"Failure modes and how to catch them"],
-   [181,2,"Worked example: Sahaab Skin Clinic, a patient-story film"],
-   [194,2,"Choosing"],
-   [208,2,"More traps"]
-  ]},
-  {"file":
    "handling-client-notes.md",
-   "hash":"448c8c773a",
+   "hash":"e555079ddc",
    "tags":[
    "notes","brief","moves","rounds","client","date","line","answers"
   ],"sections":[
    [1,1,"Framework: handling client notes"],
    [9,2,"When to use it, and when not"],
-   [20,2,"Whose words, and what they may direct"],
-   [32,2,"Step 1: sort every note into one of five types"],
-   [50,2,"Step 2: ask the question that turns a solution into a p…"],
-   [57,2,"Step 3: weigh and answer"],
-   [69,2,"Notes that contradict each other across stakeholders"],
-   [88,2,"The conflict log: two notes that cannot both be done"],
-   [124,2,"Weak notes and what to do"],
-   [155,2,"Protect the idea in three places"],
-   [164,2,"Control the number of rounds"],
-   [179,3,"After the counted rounds"],
-   [194,2,"Worked example: Sahaab Skin Clinic (fictional)"],
-   [207,2,"What to check first when notes keep coming back"],
-   [216,2,"Failure modes"],
-   [223,2,"Choosing"],
-   [237,2,"What the sources add, read 14 Dec 2026"],
-   [244,2,"More traps"]
+   [19,2,"Whose words, and what they may direct"],
+   [31,2,"Step 1: sort every note into one of five types"],
+   [49,2,"Step 2: ask the question that turns a solution into a p…"],
+   [56,2,"Step 3: weigh and answer"],
+   [68,2,"Notes that contradict each other across stakeholders"],
+   [87,2,"The conflict log: two notes that cannot both be done"],
+   [123,2,"Weak notes and what to do"],
+   [154,2,"Protect the idea in three places"],
+   [163,2,"Control the number of rounds"],
+   [178,3,"After the counted rounds"],
+   [193,2,"Worked example: Sahaab Skin Clinic (fictional)"],
+   [206,2,"What to check first when notes keep coming back"],
+   [215,2,"Failure modes"],
+   [222,2,"Choosing"],
+   [236,2,"What the sources add, read 14 Dec 2026"],
+   [243,2,"More traps"]
   ]},
   {"file":
    "hero-film-craft.md",
-   "hash":"89ffe3e614",
+   "hash":"a2756ae475",
    "tags":[
    "shot","frames","film","frame","reads","hold","table","card"
   ],"sections":[
@@ -931,12 +899,12 @@
    [72,2,"Holds, markers and the end card"],
    [94,2,"Where generated imagery may and may not go"],
    [104,2,"Worked table: Veyra Solstice, 60 s (fictional house)"],
-   [136,2,"Disagreeing stakeholders on a luxury hero"],
-   [156,2,"Three moments for a craft jury"],
-   [169,2,"Failure modes"],
-   [179,2,"Choosing"],
-   [195,2,"What the sources add, read 14 Dec 2026"],
-   [206,2,"More traps"]
+   [135,2,"Disagreeing stakeholders on a luxury hero"],
+   [155,2,"Three moments for a craft jury"],
+   [168,2,"Failure modes"],
+   [178,2,"Choosing"],
+   [194,2,"What the sources add, read 14 Dec 2026"],
+   [205,2,"More traps"]
   ]},
   {"file":
    "honest-picture.md",
@@ -978,10 +946,10 @@
   ]},
   {"file":
    "imagery-motion.md",
-   "hash":"121619d505",
+   "hash":"6c10349e9b",
    "tags":[
-   "second","motion","product","assets","fits","imagery","logo",
-   "direction"
+   "second","motion","product","assets","fits","imagery","direction",
+   "framing"
   ],"sections":[
    [1,1,"Imagery and motion direction"],
    [3,2,"When to use it"],
@@ -989,7 +957,7 @@
    [28,2,"Photography versus illustration versus 3D"],
    [37,2,"Image quality gates"],
    [48,2,"Motion direction"],
-   [67,2,"Briefing an edit (or a client's own shoot)"],
+   [67,2,"Briefing an edit"],
    [74,2,"Worked mini-example (Sahaab Skin Clinic)"],
    [83,2,"Failure modes"],
    [91,2,"What the sources add, read 14 Dec 2026"],
@@ -1075,7 +1043,7 @@
   ]},
   {"file":
    "platform-native-creative.md",
-   "hash":"1191bd3efc",
+   "hash":"3607400d18",
    "tags":[
    "second","platforms","first","hook","piece","read","same","sound"
   ],"sections":[
@@ -1085,16 +1053,16 @@
    [49,2,"The hook window table (owner: this file)"],
    [102,2,"What may differ between sizes"],
    [116,2,"When the standard move is wrong"],
-   [126,2,"Worked mini-example (Daleel Home Care)"],
-   [135,2,"Failure modes"],
-   [144,2,"Choosing"],
-   [158,2,"What the sources add, read 14 Dec 2026"],
-   [167,2,"More traps"],
-   [173,2,"Pictures for a spoken script, read 2026-12-21"]
+   [125,2,"Worked mini-example (Daleel Home Care)"],
+   [134,2,"Failure modes"],
+   [143,2,"Choosing"],
+   [157,2,"What the sources add, read 14 Dec 2026"],
+   [166,2,"More traps"],
+   [171,2,"Pictures for a spoken script, read 2026-12-21"]
   ]},
   {"file":
    "pre-testing.md",
-   "hash":"32ee0627b4",
+   "hash":"797e1c5a86",
    "tags":[
    "test","reading","brand","buyers","decision","panel","record",
    "audience"
@@ -1105,54 +1073,55 @@
    [32,2,"How to read a result"],
    [42,2,"When a test misleads"],
    [59,2,"Checking an audience decision with real buyers"],
-   [102,2,"Pass line and record"],
-   [109,2,"Worked mini-example"],
-   [115,2,"Failure modes"],
-   [126,2,"Rules a test must meet, read 14 Dec 2026"],
-   [148,2,"Choosing"],
-   [162,2,"More traps"]
-  ]},
-  {"file":
-   "production-budgets.md",
-   "hash":"a19c1ac2bf",
-   "tags":[
-   "client","plan","scope","budgets","location","real","refused","effort"
-  ],"sections":[
-   [1,1,"Production budgets: where money shows on screen"],
-   [3,2,"When to use it"],
-   [12,2,"Where money shows"],
-   [29,2,"Scope, not price"],
-   [44,2,"Scope review"],
-   [55,2,"Splitting a hero effort (worked)"],
-   [65,2,"Cutting a budget"],
-   [87,3,"A refused cut stays in the totals"],
-   [103,2,"The small budget"],
-   [108,2,"Where money does not show"],
-   [114,2,"When the standard move is wrong"],
-   [122,2,"Worked mini-example (Daleel Home Care)"],
-   [130,2,"Failure modes"],
-   [138,2,"Choosing"],
-   [153,2,"What the sources add, read 14 Dec 2026"],
+   [101,2,"Pass line and record"],
+   [108,2,"Worked mini-example"],
+   [114,2,"Failure modes"],
+   [125,2,"Rules a test must meet, read 14 Dec 2026"],
+   [147,2,"Choosing"],
    [161,2,"More traps"]
   ]},
   {"file":
+   "production-budgets.md",
+   "hash":"bb89986dd8",
+   "tags":[
+   "scope","budgets","client","effort","plan","refused","check",
+   "generated"
+  ],"sections":[
+   [1,1,"Production budgets: where money shows on screen"],
+   [3,2,"When to use it"],
+   [10,2,"Where money shows"],
+   [25,2,"Scope, not price"],
+   [38,2,"Scope review"],
+   [49,2,"Splitting a hero effort (worked)"],
+   [59,2,"Cutting a budget"],
+   [81,3,"A refused cut stays in the totals"],
+   [97,2,"The small budget"],
+   [102,2,"Where money does not show"],
+   [108,2,"When the standard move is wrong"],
+   [116,2,"Worked mini-example (Daleel Home Care)"],
+   [124,2,"Failure modes"],
+   [132,2,"Choosing"],
+   [145,2,"What the sources add, read 14 Dec 2026"],
+   [150,2,"More traps"]
+  ]},
+  {"file":
    "production-quotes.md",
-   "hash":"9f31ce00cc",
+   "hash":"f0432f465b",
    "tags":[
    "reserve","parts","scope","cropped","open","cut-down","film","plan"
   ],"sections":[
    [1,1,"Production scope: what drives effort, and what a droppe…"],
    [5,2,"When to use it"],
-   [14,2,"Map"],
-   [22,2,"Reserve: keep it for the part that can still move"],
-   [43,2,"A bundle that depends on scope"],
-   [58,2,"A fixed scope carries its reserve first"],
-   [69,2,"Cut-downs cropped from a wider master"],
-   [95,2,"What to take to the client"],
-   [107,2,"Failure modes"],
-   [115,2,"Choosing"],
-   [126,2,"What the sources add, read 14 Dec 2026"],
-   [134,2,"More traps"]
+   [13,2,"Map"],
+   [21,2,"Reserve: keep it for the part that can still move"],
+   [42,2,"A bundle that depends on scope"],
+   [57,2,"A fixed scope carries its reserve first"],
+   [68,2,"Cut-downs cropped from a wider master"],
+   [94,2,"What to take to the client"],
+   [106,2,"Failure modes"],
+   [114,2,"Choosing"],
+   [125,2,"What the sources add, read 14 Dec 2026"],
+   [133,2,"More traps"]
   ]},
   {"file":
    "ramadan-copy.md",
@@ -1222,7 +1191,7 @@
   ]},
   {"file":
    "reference-analysis.md",
-   "hash":"f161c66e6b",
+   "hash":"5e03be2d5b",
    "tags":[
    "reference","principle","work","frame","brief","line","assets","board"
   ],"sections":[
@@ -1237,19 +1206,6 @@
    [126,2,"What the sources add, read 14 Dec 2026"],
    [136,2,"Choosing"],
    [149,2,"More traps"]
-  ]},
-  {"file":
-   "render-plan-review.md",
-   "hash":"3b150d93b4",
-   "tags":[
-   "defaults","codec","file","frames","render","audio","check","remotion"
-  ],"sections":[
-   [1,1,"Reviewing a render plan for code-built video (Remotion)"],
-   [8,2,"When to use it"],
-   [17,2,"Defaults and limits to know [S32002][S32003]"],
-   [79,2,"The check, in order"],
-   [95,2,"Worked case"],
-   [109,2,"Traps"]
   ]},
   {"file":
    "scope-and-automated-review.md",
@@ -1270,41 +1226,41 @@
   ]},
   {"file":
    "sector-fmcg.md",
-   "hash":"6856a8eed3",
+   "hash":"8afd1da80c",
    "tags":[
-   "pack","brands","assets","shelf","buys","sampling","arabic","read"
+   "pack","brands","assets","shelf","buys","arabic","read","first"
   ],"sections":[
    [1,1,"FMCG: sector creative judgement"],
-   [12,2,"What the client buys"],
-   [21,2,"What great work looks like"],
-   [36,2,"The craft rules"],
-   [76,2,"Arabic and audience"],
-   [89,2,"What goes wrong"],
-   [100,2,"Rules to check"],
-   [112,2,"Hand-offs"],
-   [122,2,"What the sources add, read 14 Dec 2026"],
-   [137,2,"Choosing"],
-   [151,2,"More traps"]
+   [9,2,"What the client buys"],
+   [18,2,"What great work looks like"],
+   [33,2,"The craft rules"],
+   [68,2,"Arabic and audience"],
+   [81,2,"What goes wrong"],
+   [92,2,"Rules to check"],
+   [104,2,"Hand-offs"],
+   [114,2,"What the sources add, read 14 Dec 2026"],
+   [129,2,"Choosing"],
+   [141,2,"More traps"]
   ]},
   {"file":
    "sector-government.md",
-   "hash":"ee650dd9f0",
+   "hash":"7d73f8f403",
    "tags":[
-   "entity","national","service","client","official","policy","campaigns",
-   "date"
+   "entity","national","service","client","policy","date","identity",
+   "language"
   ],"sections":[
    [1,1,"Government: sector creative judgement"],
    [10,2,"UAE Design System defaults and national policy (federal…"],
    [93,2,"What the client buys"],
    [101,2,"What great work looks like"],
-   [114,2,"The craft rules"],
-   [154,2,"Arabic and audience"],
-   [171,2,"What goes wrong"],
-   [183,2,"Rules to check"],
-   [196,2,"Hand-offs"],
-   [206,2,"What the sources add, read 14 Dec 2026"],
-   [221,2,"Choosing"],
-   [235,2,"More traps"]
+   [108,2,"The craft rules"],
+   [148,2,"Arabic and audience"],
+   [165,2,"What goes wrong"],
+   [177,2,"Rules to check"],
+   [190,2,"Hand-offs"],
+   [200,2,"What the sources add, read 14 Dec 2026"],
+   [215,2,"Choosing"],
+   [226,2,"More traps"]
   ]},
   {"file":
    "sector-hospitality.md",
@@ -1326,22 +1282,21 @@
   ]},
   {"file":
    "sector-luxury.md",
-   "hash":"58f6efe46b",
+   "hash":"09ca44a352",
    "tags":[
-   "luxury","house","branded","products","arabic","craft","discount",
-   "gift"
+   "luxury","house","arabic","branded","craft","gift","heritage","price"
   ],"sections":[
    [1,1,"Luxury: sector creative judgement"],
    [9,2,"What the client buys"],
    [18,2,"What great work looks like"],
    [30,2,"The craft rules"],
-   [74,2,"Arabic and audience"],
-   [88,2,"What goes wrong"],
-   [100,2,"Rules to check"],
-   [112,2,"Hand-offs"],
-   [122,2,"What the sources add, read 14 Dec 2026"],
-   [133,2,"Choosing"],
-   [146,2,"More traps"]
+   [62,2,"Arabic and audience"],
+   [76,2,"What goes wrong"],
+   [86,2,"Rules to check"],
+   [97,2,"Hand-offs"],
+   [106,2,"What the sources add, read 14 Dec 2026"],
+   [117,2,"Choosing"],
+   [128,2,"More traps"]
   ]},
   {"file":
    "sector-technology.md",
@@ -1360,7 +1315,7 @@
   ]},
   {"file":
    "short-form-loudness.md",
-   "hash":"1ade524d23",
+   "hash":"e12fedf3d1",
    "tags":[
    "loudness","maximum","programme","sheet","short-term","lufs","second",
    "limit"
@@ -1376,7 +1331,7 @@
   ]},
   {"file":
    "signoff-dates-and-fixed-slots.md",
-   "hash":"c34b6a574b",
+   "hash":"f46ee8da66",
    "tags":[
    "dates","working","slot","calendar","hours","counting","days","swap"
   ],"sections":[
@@ -1393,7 +1348,7 @@
   ]},
   {"file":
    "single-minded-proposition.md",
-   "hash":"eab7184500",
+   "hash":"6d525d2b0d",
    "tags":[
    "proposition","claim","idea","insight","tension","test","brand",
    "brief"
@@ -1411,27 +1366,28 @@
   ]},
   {"file":
    "small-budget-ideas.md",
-   "hash":"cbcc8524f0",
+   "hash":"b53c7a1f02",
    "tags":[
-   "trays","spend","target","cent","budget","client","break-even","first"
+   "trays","spend","target","cent","client","break-even","budget",
+   "orders"
   ],"sections":[
    [1,1,"Framework: a small budget, one idea, and the break-even"],
    [5,2,"When to use it"],
-   [14,2,"The method"],
-   [35,2,"Break-even from margin"],
-   [57,2,"The idea and six pieces (worked)"],
-   [77,2,"The half-day shoot (advice: the client films)"],
-   [89,2,"Spend shares"],
-   [105,2,"Four requests, four answers"],
-   [121,2,"Reading the result"],
-   [134,2,"Failure modes"],
-   [141,2,"Choosing"],
-   [156,2,"What the sources add, read 14 Dec 2026"],
-   [164,2,"More traps"]
+   [13,2,"The method"],
+   [34,2,"Break-even from margin"],
+   [56,2,"The idea and six pieces (worked)"],
+   [76,2,"The client's own phone material"],
+   [82,2,"Spend shares"],
+   [96,2,"Three requests, three answers"],
+   [110,2,"Reading the result"],
+   [123,2,"Failure modes"],
+   [130,2,"Choosing"],
+   [142,2,"What the sources add, read 14 Dec 2026"],
+   [148,2,"More traps"]
   ]},
   {"file":
    "story-structures.md",
-   "hash":"eba1f5794d",
+   "hash":"52d84f3be8",
    "tags":[
    "seconds","story","brand","turn","first","payoff","sound","needs"
   ],"sections":[
@@ -1491,7 +1447,7 @@
  {"dir":"library/ambition","files":[
   {"file":
    "before-after-ideas.md",
-   "hash":"1d124e31b0",
+   "hash":"3fef8c530c",
    "tags":[
    "picture","pass","second","real","date","every","wording","face"
   ],"sections":[
@@ -1504,11 +1460,11 @@
    [69,2,"6. Payments app"],
    [78,2,"7. Furniture maker (Dar Leen)"],
    [86,2,"8. EV charging network (Wadi Charge)"],
-   [95,2,"9. Restaurant group (Saffron Row)"],
-   [103,2,"10. Accounting firm"],
-   [111,2,"11. Property brokerage"],
-   [119,2,"12. Nursery and school"],
-   [127,2,"What the twelve share"]
+   [94,2,"9. Restaurant group (Saffron Row)"],
+   [102,2,"10. Accounting firm"],
+   [110,2,"11. Property brokerage"],
+   [118,2,"12. Nursery and school"],
+   [126,2,"What the twelve share"]
   ]},
   {"file":
    "direction-self-check.md",
@@ -1564,10 +1520,10 @@
  {"dir":"library/j1","files":[
   {"file":
    "brief-a-craft-direction.md",
-   "hash":"cb2d251e7b",
+   "hash":"d7de7788a4",
    "tags":[
-   "craft","brief","studio","delivery","legal","loudness","must-haves",
-   "never"
+   "craft","brief","studio","delivery","legal","must-haves","never",
+   "piece"
   ],"sections":[
    [1,1,"Playbook: brief a craft direction"],
    [5,2,"Trigger"],
@@ -1581,7 +1537,7 @@
    [79,2,"Worked example (invented): Zahra Dates, Ramadan film an…"],
    [92,2,"Choosing"],
    [106,2,"What the sources add, read 14 Dec 2026"],
-   [116,2,"More traps"]
+   [115,2,"More traps"]
   ]},
   {"file":
    "cgi-vfx-direction.md",
@@ -1601,15 +1557,15 @@
   ]},
   {"file":
    "index.md",
-   "hash":"32aa35a153",
+   "hash":"00125ee080",
    "tags":[
-   "five","brief","sources","tests","craft","direction","file","here"
+   "brief","five","sources","tests","craft","direction","file","here"
   ],"sections":[
    [1,1,"Index: unit J1, craft direction and strategy hand-over"],
    [10,2,"Craft direction (frameworks)"],
-   [27,2,"Strategy hand-over and briefs (playbooks)"],
-   [36,2,"Script, evals, sources"],
-   [44,2,"What was run here, 14 Dec 2026"]
+   [22,2,"Strategy hand-over and briefs (playbooks)"],
+   [31,2,"Script, evals, sources"],
+   [39,2,"What was run here, 14 Dec 2026"]
   ]},
   {"file":
    "insight-mining.md",
@@ -1646,34 +1602,20 @@
    [77,2,"Choosing"]
   ]},
   {"file":
-   "packaging-direction.md",
-   "hash":"ed8da88b78",
-   "tags":[
-   "pack","proofs","print","structure","brand","fits","judgment","arabic"
-  ],"sections":[
-   [1,1,"Framework: packaging direction"],
-   [7,2,"When to use"],
-   [17,2,"Method: structure, hierarchy, shelf, proof"],
-   [44,2,"Starting points"],
-   [60,2,"Run here"],
-   [66,2,"Trap"],
-   [72,2,"When to depart"],
-   [77,2,"Choosing"]
-  ]},
-  {"file":
    "photo-direction.md",
-   "hash":"424170c8f8",
+   "hash":"c366c0eb4c",
    "tags":[
-   "light","real","brief","client's","colour","frames","product","frame"
+   "client's","generated","real","brief","light","photographs","colour",
+   "frame"
   ],"sections":[
    [1,1,"Framework: art direction of photography"],
    [8,2,"When to use"],
    [16,2,"Method: the shot brief in six calls"],
    [45,2,"Starting points"],
-   [60,2,"Run here"],
-   [67,2,"Trap"],
-   [73,2,"When to depart"],
-   [79,2,"Choosing"]
+   [54,2,"Run here"],
+   [61,2,"Trap"],
+   [67,2,"When to depart"],
+   [73,2,"Choosing"]
   ]},
   {"file":
    "positioning-and-platform.md",
@@ -1697,65 +1639,50 @@
    [126,2,"More traps"]
   ]},
   {"file":
-   "retail-environment-direction.md",
-   "hash":"9d4eb3eada",
-   "tags":[
-   "path","first","fits","judgment","read","sign","stand","graphics"
-  ],"sections":[
-   [1,1,"Framework: retail, store and environmental direction"],
-   [7,2,"When to use"],
-   [17,2,"Method: the visit, in six zones"],
-   [38,2,"Details that fail"],
-   [55,2,"Starting points"],
-   [64,2,"Run here"],
-   [70,2,"Trap"],
-   [76,2,"When to depart"],
-   [81,2,"Choosing"]
-  ]},
-  {"file":
    "set-and-suite-practice.md",
-   "hash":"71f7dff539",
+   "hash":"e6efdf9281",
    "tags":[
-   "films","reviewing","agent","fits","grade","monitor","never","note"
+   "reviewing","films","grade","lock","note","suite","never","reads"
   ],"sections":[
-   [1,1,"Framework: directing a shoot and an edit suite"],
-   [12,2,"When to use"],
-   [21,2,"Method: the day in five beats"],
-   [37,2,"Starting points"],
-   [55,2,"Run here"],
-   [60,2,"Trap"],
-   [66,2,"When to depart"],
-   [72,2,"Choosing"]
+   [1,1,"Framework: directing an edit suite"],
+   [10,2,"When to use"],
+   [16,2,"Method: the suite in four beats"],
+   [25,2,"Starting points"],
+   [34,2,"Run here"],
+   [38,2,"Trap"],
+   [43,2,"When to depart"],
+   [48,2,"Choosing"]
   ]},
   {"file":
    "sonic-direction.md",
-   "hash":"7df4ad25d4",
+   "hash":"304bf5dd8f",
    "tags":[
-   "sound","music","voice","loudness","carry","film","fits","generated"
+   "music","sound","voice","loudness","carry","fits","generated",
+   "library"
   ],"sections":[
    [1,1,"Framework: sound, music and voice direction"],
    [5,2,"When to use"],
    [13,2,"Method: five sound calls"],
    [34,2,"Numbers that matter"],
    [55,2,"Starting points"],
-   [67,2,"Run here"],
-   [75,2,"Trap"],
-   [81,2,"When to depart"],
-   [87,2,"Choosing"]
+   [65,2,"Run here"],
+   [73,2,"Trap"],
+   [79,2,"When to depart"],
+   [85,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/j9","files":[
   {"file":
    "choosing.md",
-   "hash":"24edf0056b",
+   "hash":"fb9f962168",
    "tags":[
-   "file","idea","claims","read","client","film","green","line"
+   "file","claims","idea","read","green","line","budget","choosing"
   ],"sections":[
    [1,1,"Choosing: idea type, platform and route"],
-   [40,2,"Three tie-breakers"],
-   [49,2,"Misfits to catch"],
-   [56,2,"How to use it, and a decision rule"],
-   [65,2,"More traps"]
+   [29,2,"Three tie-breakers"],
+   [38,2,"Misfits to catch"],
+   [42,2,"How to use it, and a decision rule"],
+   [51,2,"More traps"]
   ]},
   {"file":
    "creative-ethics.md",
@@ -1773,22 +1700,6 @@
    [63,2,"Worked example"]
   ]},
   {"file":
-   "creative-technology.md",
-   "hash":"0c6c1c1d1f",
-   "tags":[
-   "needs","build","flash","installation","light","method","moment",
-   "sensors"
-  ],"sections":[
-   [1,1,"Creative technology, interactive and installation"],
-   [13,2,"What a top practitioner holds"],
-   [19,2,"Method 1: the human moment first"],
-   [28,2,"Method 2: pick the lightest stack"],
-   [38,2,"Method 3: safety and access"],
-   [47,2,"Method 4: operations"],
-   [57,2,"Choosing"],
-   [66,2,"Worked example"]
-  ]},
-  {"file":
    "dynamic-creative.md",
    "hash":"7b073a0c0d",
    "tags":[
@@ -1803,37 +1714,6 @@
    [55,2,"Method 5: test, then trim"],
    [60,2,"Choosing"],
    [69,2,"Worked example"]
-  ]},
-  {"file":
-   "email-web-app-direction.md",
-   "hash":"5eb20abc05",
-   "tags":[
-   "email","screens","arabic","method","button","first","read","second"
-  ],"sections":[
-   [1,1,"Email, web and app creative direction"],
-   [12,2,"What a top practitioner holds"],
-   [18,2,"Method 1: email"],
-   [33,2,"Method 2: web"],
-   [45,2,"Method 3: app and in-app screens"],
-   [54,2,"Method 4: Arabic and Latin together"],
-   [59,2,"Choosing"],
-   [68,2,"Worked example"]
-  ]},
-  {"file":
-   "experiential-ideas.md",
-   "hash":"7501fea49e",
-   "tags":[
-   "hour","ideas","rules","visitors","method","outdoor","queue","tray"
-  ],"sections":[
-   [1,1,"Experiential, activation and event ideas"],
-   [12,2,"What a top practitioner holds"],
-   [19,2,"Method 1: the three-scale test"],
-   [31,2,"Method 2: flow and capacity"],
-   [42,2,"Method 3: weather, heat and hours"],
-   [53,2,"Method 4: staffing and script"],
-   [62,2,"Method 5: measurable by design"],
-   [69,2,"Choosing"],
-   [78,2,"Worked example"]
   ]},
   {"file":
    "green-claims.md",
@@ -1853,37 +1733,20 @@
    [71,2,"Worked example"]
   ]},
   {"file":
-   "hiring-and-culture.md",
-   "hash":"e33da9cb6a",
-   "tags":[
-   "method","rule","craft","portfolio","brief","culture","needs","notes"
-  ],"sections":[
-   [1,1,"Hiring, portfolio review and creative culture"],
-   [13,2,"What a top practitioner holds"],
-   [18,2,"Method 1: the role scorecard"],
-   [26,2,"Method 2: portfolio review"],
-   [34,2,"Method 3: the craft task"],
-   [40,2,"Method 4: structured interview"],
-   [47,2,"Method 5: culture"],
-   [54,2,"Choosing"],
-   [63,2,"Worked example"]
-  ]},
-  {"file":
    "index.md",
-   "hash":"8c1e918d7a",
+   "hash":"0196201c6d",
    "tags":[
-   "creative","sources","beyond","choosing","claims","ideas","leadership",
-   "platforms"
+   "sources","beyond","choosing","claims","creative","platforms",
+   "representation","responsibility"
   ],"sections":[
-   [1,1,"Platforms, responsibility and leadership (unit J9)"],
+   [1,1,"Platforms and responsibility (unit J9)"],
    [9,2,"Ideas beyond film and social"],
-   [16,2,"Platforms"],
-   [21,2,"Responsibility"],
-   [31,2,"Leadership"]
+   [13,2,"Platforms"],
+   [18,2,"Responsibility"]
   ]},
   {"file":
    "media-neutral-ideation.md",
-   "hash":"44906349d4",
+   "hash":"e80bb9d332",
    "tags":[
    "limbs","channel","idea","method","integrated","reach","spine",
    "behaviour"
@@ -1896,41 +1759,24 @@
    [37,2,"Method 4: the integrated system map"],
    [43,2,"Method 5: the \"pull\" test"],
    [48,2,"Choosing"],
-   [57,2,"Worked example"]
-  ]},
-  {"file":
-   "partnership-ideas.md",
-   "hash":"8738b45e5f",
-   "tags":[
-   "rights","ideas","method","activation","brand","brief","content",
-   "rule"
-  ],"sections":[
-   [1,1,"Brand partnerships and sponsorship ideas"],
-   [12,2,"What a top practitioner holds"],
-   [17,2,"Method 1: fit test"],
-   [25,2,"Method 2: the activation ratio"],
-   [35,2,"Method 3: the idea sits between two brands"],
-   [42,2,"Method 4: contract points to brief"],
-   [50,2,"Method 5: measure the partnership"],
-   [55,2,"Choosing"],
-   [64,2,"Worked example"]
+   [56,2,"Worked example"]
   ]},
   {"file":
    "playbook-platform-brief.md",
-   "hash":"e59e081dc6",
+   "hash":"b72680d5d9",
    "tags":[
-   "claim","brief","pass","capacity","gate","idea","read","hand-in"
+   "claim","brief","pass","gate","idea","hand-in","platform","read"
   ],"sections":[
    [1,1,"Playbook: from platform brief to hand-in"],
    [9,2,"Steps"],
-   [25,2,"Hand-in template"],
-   [35,2,"Quality gate (all yes to pass)"],
-   [46,2,"Worked example 1: Nakhla Orchard"],
-   [52,2,"Worked example 2: Marsa Homes"],
-   [57,2,"Worked example 3: Dinar Pay"],
-   [62,2,"Choosing"],
-   [70,2,"What the sources add, read 14 Dec 2026"],
-   [76,2,"More traps"]
+   [23,2,"Hand-in template"],
+   [33,2,"Quality gate (all yes to pass)"],
+   [44,2,"Worked example 1: Nakhla Orchard"],
+   [50,2,"Worked example 2: Marsa Homes"],
+   [55,2,"Worked example 3: Dinar Pay"],
+   [60,2,"Choosing"],
+   [68,2,"What the sources add, read 14 Dec 2026"],
+   [74,2,"More traps"]
   ]},
   {"file":
    "representation.md",
@@ -1997,24 +1843,8 @@
    [80,2,"More traps"]
   ]},
   {"file":
-   "studio-capacity.md",
-   "hash":"2767c71748",
-   "tags":[
-   "hours","weeks","work","lead","method","studio","time","cent"
-  ],"sections":[
-   [1,1,"Creative department finance and capacity"],
-   [11,2,"What a top practitioner holds"],
-   [17,2,"Method 1: sellable hours"],
-   [25,2,"Method 2: utilisation and the 85 line"],
-   [32,2,"Method 3: Little's law for lead time"],
-   [40,2,"Method 4: size from effort"],
-   [51,2,"Method 5: the say-no ladder"],
-   [57,2,"Choosing"],
-   [66,2,"Worked example"]
-  ]},
-  {"file":
    "uae-season-codes.md",
-   "hash":"1b9b15d19f",
+   "hash":"159992f6dd",
    "tags":[
    "dates","tone","seasons","flag","image","national","offer","sale"
   ],"sections":[
@@ -2031,6 +1861,19 @@
    [72,2,"What the sources add, read 14 Dec 2026"],
    [82,2,"Method: a season sheet"],
    [89,2,"More traps"]
+  ]},
+  {"file":
+   "web-direction.md",
+   "hash":"189ee168b4",
+   "tags":[
+   "read","screen","arabic","page","seconds","action","book","build"
+  ],"sections":[
+   [1,1,"Web creative direction"],
+   [11,2,"What a top practitioner holds"],
+   [16,2,"Method 1: web"],
+   [28,2,"Method 2: Arabic and Latin together"],
+   [33,2,"Choosing"],
+   [40,2,"Worked example"]
   ]}
  ]},
  {"dir":"library/m15","files":[
@@ -2158,7 +2001,7 @@
   ]},
   {"file":
    "route-choice.md",
-   "hash":"a82841c663",
+   "hash":"ceb17b1716",
    "tags":[
    "route","framework","brief","generation","production","choosing",
    "client","exact"
@@ -2167,17 +2010,17 @@
    [5,2,"When to use"],
    [15,2,"The method"],
    [40,2,"The map"],
-   [57,2,"Starting points"],
-   [65,2,"Depart"],
-   [71,2,"Run here"],
-   [76,2,"Traps"],
-   [83,2,"Choosing"]
+   [55,2,"Starting points"],
+   [63,2,"Depart"],
+   [69,2,"Run here"],
+   [74,2,"Traps"],
+   [81,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "brand-guidelines.md",
-   "hash":"2b124b898b",
+   "hash":"4133f6236a",
    "tags":[
    "arabic","assets","guidelines","logo","rule","brand","page","client"
   ],"sections":[
@@ -2214,30 +2057,6 @@
    [73,2,"Choosing"],
    [89,2,"What the sources add, read 14 Dec 2026"],
    [94,2,"More traps"]
-  ]},
-  {"file":
-   "brief-a-creator.md",
-   "hash":"963183c908",
-   "tags":[
-   "creator","brief","posting","claims","creator's","label","wording",
-   "account"
-  ],"sections":[
-   [1,1,"Playbook: brief a creator and review the delivery"],
-   [8,2,"Trigger"],
-   [17,2,"Inputs"],
-   [24,2,"What the law fixes, and where it lives"],
-   [47,2,"Steps"],
-   [109,2,"Paid creator-to-camera brief"],
-   [136,2,"Synthetic \"creator\" film"],
-   [157,2,"Decision points"],
-   [174,2,"Quality gate"],
-   [180,2,"Output"],
-   [186,2,"Failure modes"],
-   [195,2,"Effort"],
-   [199,2,"Worked example: Rimal Roastery (fictional)"],
-   [213,2,"Choosing"],
-   [229,2,"What the sources add, read 14 Dec 2026"],
-   [236,2,"More traps"]
   ]},
   {"file":
    "client-presentation.md",
@@ -2412,50 +2231,23 @@
    [160,2,"More traps"]
   ]},
   {"file":
-   "pitch-and-defend-an-idea.md",
-   "hash":"be86d04e4a",
-   "tags":[
-   "idea","client","note","work","show","done","pitch","problem"
-  ],"sections":[
-   [1,1,"Playbook: pitch and defend an idea"],
-   [5,2,"Trigger"],
-   [13,2,"Inputs"],
-   [20,2,"Meetings"],
-   [26,2,"Chemistry and credentials meetings"],
-   [50,2,"The tissue session"],
-   [75,2,"The pitch arc of a big idea"],
-   [99,2,"Defend an idea against a weak note"],
-   [119,2,"Present smart-made work honestly"],
-   [137,2,"Scope, not price"],
-   [162,2,"Quality gate"],
-   [168,2,"Output"],
-   [174,2,"Failure modes"],
-   [184,2,"Effort"],
-   [189,2,"Worked example: Daleel Home Care (fictional)"],
-   [199,2,"Choosing"],
-   [212,2,"What the sources add, read 14 Dec 2026"],
-   [219,2,"More traps"]
-  ]},
-  {"file":
    "production-direction.md",
-   "hash":"10da9f1bdd",
+   "hash":"fa9a0ca18c",
    "tags":[
-   "shot","frameworks","films","production","shoots","direct","fitted",
-   "hero"
+   "frameworks","production","assets","client's","consent","film","shot",
+   "cut-down"
   ],"sections":[
    [1,1,"Playbook: direct production (art direction, smart asset…"],
-   [8,2,"Trigger"],
-   [13,2,"Inputs"],
-   [20,2,"Steps"],
-   [62,2,"The hero film spec (products that must be exact)"],
-   [80,2,"Ramadan and sensitive shoots"],
-   [86,2,"Decision points"],
-   [95,2,"Quality gate"],
-   [100,2,"Output"],
-   [105,2,"Failure modes"],
-   [111,2,"Effort"],
-   [115,2,"Choosing"],
-   [137,2,"More traps"]
+   [6,2,"Trigger"],
+   [11,2,"Inputs"],
+   [18,2,"Steps"],
+   [48,2,"The hero film spec (products that must be exact)"],
+   [64,2,"Decision points"],
+   [71,2,"Quality gate"],
+   [75,2,"Output"],
+   [80,2,"Failure modes"],
+   [85,2,"Choosing"],
+   [98,2,"More traps"]
   ]},
   {"file":
    "ramadan-and-eid-creative.md",
@@ -2568,9 +2360,9 @@
  {"dir":"templates","files":[
   {"file":
    "brand-guidelines.md",
-   "hash":"8df898eb87",
+   "hash":"1ec2b86e19",
    "tags":[
-   "rule","line","client","arabic","name","pairs","assets","colours"
+   "rule","line","client","arabic","name","pairs","colours","version"
   ],"sections":[
    [1,1,"Template: brand-guidelines"]
   ]},
@@ -2601,7 +2393,7 @@
   ]},
   {"file":
    "creative-direction.md",
-   "hash":"9b56744d15",
+   "hash":"af1eaa2672",
    "tags":[
    "yyyy-mm-dd","client","line","name","asset","fixed","metric",
    "territory"

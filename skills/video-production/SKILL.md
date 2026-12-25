@@ -34,6 +34,8 @@ An agent cannot hold a camera or sign a consent form.
 - We sell no shoot: footage comes from the client or is generated. Where
   the client shoots, the person on their side must: film, collect consent
   forms and give consent for AI likeness.
+- Judge every clip the client sends by the last section of the
+  [checklist](quality-checklist.md).
   The client releases (release level, LEDGER 4a).
 - Every plan the agent writes names who does each step, in the form
   `Agent` or `Person: <role>`.

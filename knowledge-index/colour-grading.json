@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"80121a5212",
+   "hash":"6e8181c581",
    "tags":[
-   "reading","looks","grade","playbooks","frameworks","colour","shot",
+   "reading","looks","grade","playbooks","colour","frameworks","shot",
    "skin"
   ],"sections":[
    [15,1,"Colour grading"],
@@ -19,9 +19,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"70956d8318",
+   "hash":"e0f20402d7",
    "tags":[
-   "supports","title","published","publisher","tier","https","retrieved",
+   "supports","title","https","published","publisher","tier","retrieved",
    "itu-r"
   ],"sections":[
    [1,1,"Sources"],
@@ -55,68 +55,66 @@
    [271,2,"S28"],
    [281,2,"S29"],
    [290,2,"S30"],
-   [299,2,"S31"],
-   [310,2,"S32"],
-   [322,2,"S33"],
-   [334,2,"S34"],
-   [345,2,"S35"],
-   [355,2,"S36"],
-   [366,2,"S37"],
-   [377,2,"S38"],
-   [388,2,"S39"],
-   [400,2,"S7000"],
-   [413,2,"S7001"],
-   [424,2,"S7002"],
-   [435,2,"S7003"],
-   [446,2,"S7004"],
-   [457,2,"S7005"],
-   [468,2,"S7006"],
-   [478,2,"S7007"],
-   [488,2,"S7008"],
-   [498,2,"S7009"],
-   [509,2,"S7010"],
-   [521,2,"S7011"],
-   [533,2,"S7012"],
-   [543,2,"S7013"],
-   [554,2,"S7014"],
-   [563,2,"S7015"],
-   [573,2,"S7016"],
-   [583,2,"S7017"],
-   [593,2,"S7018"],
-   [602,2,"S7019"],
-   [612,2,"S7020"],
-   [624,2,"S7021"],
-   [633,2,"S7022"],
-   [643,2,"S7023"],
-   [653,2,"S7024"],
-   [664,2,"S7025"],
-   [674,2,"S7026"],
-   [684,2,"S7027"],
-   [695,2,"S7028"],
-   [704,2,"S7029"],
-   [714,2,"S10700"],
-   [725,2,"S10701"],
-   [736,2,"S10702"],
-   [747,2,"S10703"],
-   [761,2,"S10704"],
-   [772,2,"S10705"],
-   [783,2,"S10706"],
-   [793,2,"S13000"],
-   [808,2,"S13001"],
-   [820,2,"S13002"],
-   [831,2,"S35800"],
-   [847,2,"S35801"],
-   [860,2,"S35802"],
-   [875,2,"S35803"],
-   [889,2,"S35804"],
-   [903,2,"S35805"],
-   [914,2,"S35806"],
-   [927,2,"S35807"],
-   [940,2,"S38900"],
-   [951,2,"S38901"],
-   [963,2,"S38902"],
-   [973,2,"S38903"],
-   [983,2,"S38904"]
+   [299,2,"S33"],
+   [311,2,"S34"],
+   [322,2,"S35"],
+   [332,2,"S36"],
+   [343,2,"S37"],
+   [354,2,"S38"],
+   [365,2,"S39"],
+   [377,2,"S7000"],
+   [390,2,"S7001"],
+   [401,2,"S7002"],
+   [412,2,"S7003"],
+   [423,2,"S7004"],
+   [434,2,"S7005"],
+   [445,2,"S7006"],
+   [455,2,"S7007"],
+   [465,2,"S7008"],
+   [475,2,"S7009"],
+   [486,2,"S7010"],
+   [498,2,"S7011"],
+   [510,2,"S7012"],
+   [520,2,"S7013"],
+   [531,2,"S7014"],
+   [540,2,"S7015"],
+   [550,2,"S7016"],
+   [560,2,"S7017"],
+   [570,2,"S7018"],
+   [579,2,"S7019"],
+   [589,2,"S7020"],
+   [601,2,"S7021"],
+   [610,2,"S7022"],
+   [620,2,"S7023"],
+   [630,2,"S7024"],
+   [641,2,"S7025"],
+   [651,2,"S7026"],
+   [661,2,"S7027"],
+   [672,2,"S7028"],
+   [681,2,"S7029"],
+   [691,2,"S10700"],
+   [702,2,"S10701"],
+   [713,2,"S10702"],
+   [724,2,"S10703"],
+   [738,2,"S10704"],
+   [749,2,"S10705"],
+   [760,2,"S10706"],
+   [770,2,"S13000"],
+   [785,2,"S13001"],
+   [797,2,"S13002"],
+   [808,2,"S35800"],
+   [824,2,"S35801"],
+   [837,2,"S35802"],
+   [852,2,"S35803"],
+   [866,2,"S35804"],
+   [880,2,"S35805"],
+   [891,2,"S35806"],
+   [904,2,"S35807"],
+   [917,2,"S38900"],
+   [928,2,"S38901"],
+   [940,2,"S38902"],
+   [950,2,"S38903"],
+   [960,2,"S38904"]
   ]},
   {"file":
    "tools.md",
@@ -235,21 +233,6 @@
    [96,2,"Choosing"]
   ]},
   {"file":
-   "cinema-and-hdr-finishing.md",
-   "hash":"14a5e3f831",
-   "tags":[
-   "cinema","mastering","render","screen","sheet","spec","ceiling","file"
-  ],"sections":[
-   [1,1,"Cinema and HDR finishing"],
-   [13,2,"What a cinema master is"],
-   [27,2,"Make it as its own render"],
-   [46,2,"Cinema checks that differ from a phone"],
-   [59,2,"The spec sheet and the screen"],
-   [73,2,"Worked arithmetic"],
-   [87,2,"Failure modes"],
-   [95,2,"Choosing"]
-  ]},
-  {"file":
    "colour-pipeline.md",
    "hash":"2669ec3771",
    "tags":[
@@ -287,9 +270,9 @@
   ]},
   {"file":
    "hdr-and-wide-gamut.md",
-   "hash":"5cf6f95311",
+   "hash":"73d9bfe2b3",
    "tags":[
-   "mastering","clip","phone","shots","films","wall","check","converted"
+   "mastering","clip","phone","shots","films","check","converted","dolby"
   ],"sections":[
    [1,1,"HDR and wide gamut"],
    [13,2,"Terms"],
@@ -303,8 +286,8 @@
    [113,2,"What HDR does to a generated SDR shot"],
    [121,2,"Rule"],
    [126,2,"Dolby Vision: analysis and trims"],
-   [147,2,"An SDR master on an HDR wall"],
-   [162,2,"Choosing"]
+   [146,2,"An SDR master on an HDR wall"],
+   [161,2,"Choosing"]
   ]},
   {"file":
    "hdr-reference-levels.md",
@@ -340,7 +323,7 @@
   ]},
   {"file":
    "masters-and-spec.md",
-   "hash":"0a4973476f",
+   "hash":"788b196c48",
    "tags":[
    "masters","file","spec","cinema","grade","range","copy","upload"
   ],"sections":[
@@ -348,12 +331,12 @@
    [9,2,"Levels and range (all masters)"],
    [17,2,"Bit depth and codec of the grade master"],
    [31,2,"By destination (check the specs before you promise)"],
-   [55,2,"Resolution"],
-   [63,2,"One delivery table"],
-   [78,2,"Probe before it leaves"],
-   [86,2,"Failure modes"],
-   [92,2,"Worked example (fixture)"],
-   [99,2,"Choosing"]
+   [51,2,"Resolution"],
+   [59,2,"One delivery table"],
+   [74,2,"Probe before it leaves"],
+   [82,2,"Failure modes"],
+   [88,2,"Worked example (fixture)"],
+   [95,2,"Choosing"]
   ]},
   {"file":
    "measures-and-tolerances.md",
@@ -950,7 +933,7 @@
   ]},
   {"file":
    "probes-and-profiling.md",
-   "hash":"90a7e02312",
+   "hash":"c95f2ee8b0",
    "tags":[
    "probe","read","display","screen","calibrated","numbers","report",
    "file"

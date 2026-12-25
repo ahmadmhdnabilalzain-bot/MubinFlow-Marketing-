@@ -7493,7 +7493,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 2,
-        "frameworks": 16,
+        "frameworks": 15,
         "playbooks": 19,
         "named": {
           "count": 0,
@@ -7529,8 +7529,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 2,
-        "frameworks": 20,
-        "playbooks": 23,
+        "frameworks": 18,
+        "playbooks": 19,
         "named": {
           "count": 1,
           "files": [
@@ -7547,7 +7547,7 @@
       "rules": {
         "checklists": 6,
         "frameworks": 38,
-        "playbooks": 24,
+        "playbooks": 18,
         "named": {
           "count": 2,
           "files": [
@@ -7583,8 +7583,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 8,
-        "frameworks": 50,
-        "playbooks": 19,
+        "frameworks": 48,
+        "playbooks": 17,
         "named": {
           "count": 0,
           "files": []
@@ -8018,8 +8018,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 5,
-        "frameworks": 26,
-        "playbooks": 35,
+        "frameworks": 25,
+        "playbooks": 34,
         "named": {
           "count": 2,
           "files": [
@@ -8036,8 +8036,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 1,
-        "frameworks": 11,
-        "playbooks": 14,
+        "frameworks": 9,
+        "playbooks": 13,
         "named": {
           "count": 0,
           "files": []
@@ -8098,7 +8098,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 2,
-        "frameworks": 48,
+        "frameworks": 47,
         "playbooks": 27,
         "named": {
           "count": 2,
@@ -8180,7 +8180,7 @@
       "rules": {
         "checklists": 6,
         "frameworks": 26,
-        "playbooks": 17,
+        "playbooks": 16,
         "named": {
           "count": 1,
           "files": [
@@ -8382,8 +8382,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 4,
-        "frameworks": 23,
-        "playbooks": 24,
+        "frameworks": 22,
+        "playbooks": 22,
         "named": {
           "count": 1,
           "files": [

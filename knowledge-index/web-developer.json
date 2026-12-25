@@ -3611,9 +3611,9 @@
   ]},
   {"file":
    "email-templates.md",
-   "hash":"1bcfdcd935",
+   "hash":"3ca72cc611",
    "tags":[
-   "client","html","email","mail","domain","mjml","sends","text"
+   "client","html","email","mail","sends","domain","mjml","text"
   ],"sections":[
    [1,1,"HTML email templates and deliverability"],
    [15,2,"Build for the client you cannot see"],
