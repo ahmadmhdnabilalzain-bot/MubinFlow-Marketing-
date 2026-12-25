@@ -41,8 +41,7 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` f54bedc7; joins
 879ca078 + 9c7fc0d2 now, then the lead starts the whole check. FROZEN
 (P counts, R reads); names out of here; briefs deleted; PR 69; proof.
-TELL HIM: call costs; comments have no reply door; old faults. HE DECIDES:
-ad pictures; HubSpot, Zoho; shop payment; "we check our delivery".
+HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
 HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
 is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
 5dt: NO AGENT READS THE OLD POOL (brief w-old-pool-cut), 2gGuUdgGoSbJAAd6Tj.
