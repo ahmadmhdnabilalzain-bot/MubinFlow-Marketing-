@@ -153,21 +153,16 @@ const MAX_ROWS: [string, string[]][] = [
     "packages/contract/src/marketing-positioning.ts:NAME_MAX",
     "packages/contract/src/marketing-art-website-copy.ts:LEGAL_MAX",
   ]],
-  ["how many things one call, read or pass takes: not yet ruled", [
+  ["a page or batch size: the rest next, listed or refused aloud", [
     "packages/marketing/src/marketing/services/"
       + "chat-words.ts:MARKETING_TURN_MAX",
     "packages/marketing/src/marketing/services/support-answer.ts:MAX_PER_PASS",
     "packages/marketing/src/marketing/services/"
       + "intake-sort.ts:MARKETING_SORT_MAX",
     "packages/marketing/src/marketing/services/toolhost-shape.ts:MAX_ISSUES",
-    "packages/marketing/src/marketing/services/"
-      + "floor-guide-limits.ts:MARKETING_FLOOR_GATE_FIXES_MAX",
     "packages/runner/src/packs.ts:MAX_HITS",
     "packages/runner/src/preload.ts:MAX_SECTIONS",
-    "packages/worker-service/src/logo-order.ts:MAX_SETS",
     "packages/worker-service/src/search-placements.ts:MAX_TARGETS",
-    "packages/worker-service/src/search-theme-types.ts:MAX_THEMES",
-    "packages/worker-service/src/search-theme-types.ts:MAX_KIN",
     "packages/host-prod/src/study-order.ts:MAX_RIVALS",
     "packages/host-prod/src/ads-zernio-find.ts:MAX_PAGES",
     "packages/engine/src/marketing/ai-answer-run.ts:MAX_RUNS",
@@ -176,11 +171,14 @@ const MAX_ROWS: [string, string[]][] = [
     "packages/contract/src/marketing-tools.ts:MAX_READ_PARAMS",
     "packages/contract/src/marketing-tools.ts:MAX_READ_METRICS",
     "packages/contract/src/marketing-tools-parts.ts:MARKETING_SEND_MAX",
-    "packages/contract/src/marketing-council.ts:MARKETING_COUNCIL_DRAFTS_MAX",
-    "packages/contract/src/marketing-council.ts:MARKETING_COUNCIL_FAILURES_MAX",
-    "packages/contract/src/marketing-council.ts:MARKETING_COUNCIL_REFILLS_MAX",
-    "packages/contract/src/marketing-landing-concepts.ts:MARKETING_SCREEN_MAX",
+  ]],
+  ["the owner's product number", [
+    "packages/worker-service/src/logo-order.ts:MAX_SETS",
     "packages/contract/src/marketing-concept-pick.ts:MARKETING_PICK_MAX",
+  ]],
+  ["what a good answer holds, told to its maker", [
+    "packages/contract/src/marketing-council.ts:MARKETING_COUNCIL_DRAFTS_MAX",
+    "packages/contract/src/marketing-landing-concepts.ts:MARKETING_SCREEN_MAX",
     "packages/contract/src/"
       + "marketing-floor-verdict.ts:MARKETING_FLOOR_ABSENT_MAX",
     "packages/contract/src/"
@@ -191,6 +189,33 @@ const MAX_ROWS: [string, string[]][] = [
       + "marketing-floor-guidelines.ts:MARKETING_FLOOR_SECTOR_MAX",
     "packages/media-gen/src/takes-rate.ts:MAX_LINE_FACTOR",
     "packages/media-gen/src/take-check.ts:WER_MAX",
+  ]],
+  ["ends a paid lab run past it: waits for the lead's ruling", [
+    "packages/marketing/src/marketing/services/"
+      + "floor-guide-limits.ts:MARKETING_FLOOR_GATE_FIXES_MAX",
+    "packages/contract/src/marketing-council.ts:MARKETING_COUNCIL_FAILURES_MAX",
+    "packages/contract/src/marketing-council.ts:MARKETING_COUNCIL_REFILLS_MAX",
+  ]],
+];
+
+/** A ceiling named HELD: what a record was said to hold. */
+const HELD = /^(?:export )?const (\w*_HELD|HELD) *= *\d/gm;
+const HELD_ROWS: [string, string[]][] = [
+  ["the task note's ceiling: being removed by its own unit", [
+    "packages/marketing/src/marketing/services/"
+      + "orchestrator-todo.ts:OWN_HELD",
+    "packages/marketing/src/marketing/services/"
+      + "orchestrator-todo.ts:TODO_HELD",
+  ]],
+  ["split or listed past it, all kept and said", [
+    "packages/marketing/src/marketing/services/intake-chat.ts:SUMMARY_HELD",
+    "packages/marketing/src/marketing/services/intake-parts.ts:PARTS_HELD",
+  ]],
+  ["past it the file or part is held or listed, and said", [
+    "packages/marketing/src/marketing/services/intake-chat.ts:UPLOADS_HELD",
+    "packages/marketing/src/marketing/services/intake-file.ts:FIELDS_HELD",
+    "packages/marketing/src/marketing/services/intake-parts.ts:CLAIMS_HELD",
+    "packages/marketing/src/marketing/services/intake-file.ts:PAGE_HELD",
   ]],
 ];
 
@@ -216,6 +241,11 @@ describe("the ceiling rules see one", () => {
     const found = FILES.filter((n) => HANDLED.test(n)).flatMap((n) =>
       [...read(n).matchAll(LENGTH)].map((m) => `${n}:${m[1]}`));
     expect(found.sort()).toEqual(listed(LENGTH_ROWS));
+  });
+  it("lists every HELD ceiling", () => {
+    const found = FILES.filter((n) => HANDLED.test(n)).flatMap((n) =>
+      [...read(n).matchAll(HELD)].map((m) => `${n}:${m[1]}`));
+    expect(found.sort()).toEqual(listed(HELD_ROWS));
   });
   it("lists every other MAX ceiling", () => {
     const found = FILES.filter((n) => HANDLED.test(n)).flatMap((n) =>

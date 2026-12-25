@@ -19,7 +19,8 @@ import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
 import {
-  marketingTalksOwed, marketingTalkTask, marketingTalkTurns,
+  marketingTalkDueAt, marketingTalksOwed, marketingTalkTask,
+  marketingTalkTurns,
   marketingTellUnclosed, marketingUnclosedMark,
 } from "./talks-unclosed";
 
@@ -91,17 +92,27 @@ async function waitsForColleague(p: Ports, client: string, id: string) {
 }
 
 /** The talk is still this seat's to move: queued again, or, its turns
- * used up, held and told. */
+ * used up, the seat above is called in. With nobody left to call, the
+ * task waits for the time it comes back. */
 async function askAgain(p: Ports, task: MarketingTask) {
+  const set = (state: MarketingTask["state"],
+    why?: Parameters<typeof marketingSetTask>[4]) =>
+    marketingSetTask(p.store, task.client, task.id, state, why);
   if (!(await marketingTalkTurns(p.store, task)).spent) {
-    await marketingSetTask(p.store, task.client, task.id, "queued");
+    await set("queued");
+    return;
+  }
+  await marketingTellUnclosed(p, task.client, task.id);
+  if ((await marketingTalksOwed(p.store, task)).length === 0) {
+    // the carrier of the talk has nothing left to do
+    if (marketingTalkTask(task)) await set("done");
     return;
   }
   const now = await p.clock.now();
-  await marketingSetTask(p.store, task.client, task.id, "blocked", {
-    reason: "no-progress", note: "a talk is still open",
-    at: now.ok ? now.instant : "1970-01-01T00:00:00.000Z" });
-  await marketingTellUnclosed(p, task.client, task.id);
+  const at = now.ok ? now.instant : "1970-01-01T00:00:00.000Z";
+  const due = await marketingTalkDueAt(p.store, task, at);
+  await set("blocked", { reason: "no-progress", at,
+    note: `a talk is still open; it comes back at ${due ?? at}` });
 }
 
 async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,

@@ -26,31 +26,39 @@ const COUNTS: [string, string[]][] = [
     "packages/engine/src/marketing/revisions.ts:SOCIAL_REVISION_ROUNDS",
     "packages/worker-service/src/logo-order.ts:MAX_ROUNDS",
   ]],
-  ["rounds and council: not yet ruled", [
-      "packages/contract/src/marketing-floor-verdict.ts:"
+  ["the owner's three rounds, then the manager or a told hold", [
+    "packages/contract/src/marketing-floor-verdict.ts:"
       + "MARKETING_FLOOR_ROUNDS_MAX",
     "packages/contract/src/marketing-floor-guidelines.ts:"
       + "MARKETING_FLOOR_ROUNDS_BACK_MAX",
     "packages/contract/src/marketing-rounds.ts:MARKETING_TALK_ROUNDS",
+    "packages/marketing/src/marketing/services/talks-unclosed.ts:"
+      + "MARKETING_TALK_UNCLOSED_TURNS",
+  ]],
+  ["the judge's rounds, then the managing director decides", [
     "packages/marketing/src/marketing/services/council-run.ts:DISTINCT_ROUNDS",
     "packages/marketing/src/marketing/services/council-worst.ts:JUDGE_ROUNDS",
+  ]],
+  ["asks of one field; the seat's answer then counts as a slip", [
     "packages/marketing/src/marketing/services/council-fields.ts:FIELD_TRIES",
     "packages/marketing/src/marketing/services/council-fields.ts:FIELD_ROUNDS",
   ]],
-  ["an order's count: not yet ruled", [
-    "packages/marketing/src/marketing/services/talks-unclosed.ts:"
-      + "MARKETING_TALK_UNCLOSED_TURNS",
+  ["the specialist's asks, then the performance lead", [
+    "packages/worker-service/src/ads-bid.ts:OWN_ASKS",
+  ]],
+  ["the owner's two paid takes (4k), then the manager decides", [
+    "packages/media-gen/src/narration-types.ts:MAX_TRIES",
+  ]],
+  ["a send or read fault: retried, then told or handed over", [
     "packages/host-prod/src/form-tidy.ts:ROUNDS",
     "packages/host-prod/src/runner-mail.ts:MAX_TRIES",
     "packages/host-prod/src/read-back-order.ts:TRIES",
     "packages/host-prod/src/stopped.ts:STUCK_TRIES",
     "packages/host-prod/src/stopped.ts:STEP_TRIES",
     "packages/marketing/src/marketing/services/support-answer.ts:MAX_DEFERRALS",
-    "packages/media-gen/src/narration-types.ts:MAX_TRIES",
     "packages/worker-service/src/ads-commerce.ts:MAX_TRIES",
     "packages/worker-service/src/ads-replies.ts:SEND_TRIES",
     "packages/worker-service/src/ads-core.ts:MAX_TRIES",
-    "packages/worker-service/src/ads-bid.ts:ASKS",
     "packages/worker-service/src/schedule-core.ts:MAX_TRIES",
     "packages/worker-service/src/schedule-core.ts:POST_TRIES",
   ]],

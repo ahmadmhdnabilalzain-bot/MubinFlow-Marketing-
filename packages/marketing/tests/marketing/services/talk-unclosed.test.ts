@@ -1,5 +1,6 @@
 // A run that ends without the move it owes is asked again: three turns,
-// then the team is told once by name and the talk stays held. And an
+// then the manager is called in and the team is told once by name; the
+// count never ends, holds or closes the talk by itself. And an
 // escalation task that asked a colleague is run again by the walk.
 import { appendFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -66,7 +67,7 @@ const settle = (talk: string) =>
   run("talk_close", { talk, settled: true, words: "Warm it is." });
 
 describe("an opener whose run ends without closing its talk", () => {
-  it("is given three turns, told once by name, and stays held",
+  it("is given three turns, then the manager is called into the talk",
     async () => {
       const x = await rig(() => []);
       await x.walk();
@@ -74,16 +75,18 @@ describe("an opener whose run ends without closing its talk", () => {
       // the resumed work run is the first of the three
       expect(x.turns()).toBe(3);
       const t = await x.talk();
-      expect(t.state).toBe("answered");
-      expect((await x.task()).record.state).toBe("blocked");
+      expect(t.ruler).toBeDefined();
+      expect(t.state).not.toBe("confirmed");
+      const mine = (await x.task()).record;
+      expect(mine.blockedReason).not.toBe("no-progress");
+      const his = await x.r.ports.store.list(CLIENT, "task", (k) =>
+        k.agent === t.ruler && k.id === t.consultTask);
+      expect(his.ok && his.records.length).toBe(1);
       const told = await x.told();
-      filed(`never closes: ${x.turns()} runs; talk ${t.state}; task `
-        + `${(await x.task()).record.state}; told ${told.length} `
-        + `[${told[0]?.refersTo.slice(1).join(" ")}]`);
+      filed(`never closes: ${x.turns()} runs; talk ${t.state}; ruler `
+        + `${t.ruler}; task ${mine.state}; told ${told.length}`);
       expect(told.length).toBe(1);
       expect(told[0]!.refersTo).toContain(`${t.asker}-with-${t.to}`);
-      expect(await marketingTalkHold(x.r.ports.store, CLIENT))
-        .toContain(t.id);
     });
   it("ends when it closes on the second turn", async () => {
     const x = await rig((n, talk) => (n === 2 ? [settle(talk)] : []));
@@ -112,7 +115,8 @@ describe("an opener whose run ends without closing its talk", () => {
       { ...rest, state: "running" }, now.version);
     await x.walk();
     expect(x.turns()).toBe(3);
-    expect((await x.task()).record.state).toBe("blocked");
+    expect((await x.talk()).ruler).toBeDefined();
+    expect((await x.talk()).state).not.toBe("confirmed");
     expect((await x.told()).length).toBe(1);
     filed(`crash between: ${x.turns()} turns, one of them died; told 1`);
   });
@@ -189,5 +193,59 @@ describe("an escalation task that asked a colleague", () => {
       + `answered "${l.ok ? l.records[0]?.record.answer : ""}"`);
     expect(l.ok && l.records.map((x) => x.record.answer))
       .toEqual(["Take the first."]);
+  });
+});
+
+describe("a talk every seat above is silent on (lead's ruling)", () => {
+  const MIN = 60_000, HOUR = 60 * MIN;
+  async function silent() {
+    let answers = false;
+    const x = await rig((_n, talk) => (answers ? [settle(talk)] : []));
+    let now = Date.parse("2026-12-06T09:00:00.000Z");
+    x.r.ports.clock.now = async () =>
+      ({ ok: true, instant: new Date(now).toISOString() }) as never;
+    await x.walk();
+    await x.walk();
+    const t = await x.talk();
+    const turnsOf = async (agent: string) => {
+      const l = await x.r.ports.store.list(CLIENT, "agent-run", (r) =>
+        r.agent === agent && !!r.errorData?.includes(t.id));
+      return l.ok ? l.records.length : 0;
+    };
+    return { x, t, turnsOf, speak: () => { answers = true; },
+      after: async (ms: number) => {
+        now += ms;
+        await x.r.make().takeUp({ client: CLIENT, period: PERIOD });
+      } };
+  }
+
+  it("goes up seat by seat to the managing director, then alarms the "
+    + "operations manager", async () => {
+    const { x, t, turnsOf } = await silent();
+    expect(t.ruler).toBe("managing-director");
+    expect(t.state).not.toBe("confirmed");
+    expect(await turnsOf("managing-director")).toBe(3);
+    const l = await x.r.ports.store.list(CLIENT, "consult", (c) =>
+      c.channel === "escalation" && c.to === "operations-manager"
+      && c.question.includes(t.id));
+    expect(l.ok && l.records.length).toBe(1);
+    const his = await x.r.ports.store.get(CLIENT, "task", t.consultTask);
+    expect(his.ok && his.record.blockedNote).toContain("comes back at "
+      + "2026-12-06T09:10:00.000Z");
+    filed(`silent chain: ruler ${t.ruler}; alarm raised; ${
+      his.ok ? his.record.blockedNote : ""}`);
+  });
+
+  it("comes back after 10 minutes, 1 hour, then every 6 hours, one "
+    + "turn each", async () => {
+    const { turnsOf, after } = await silent();
+    const seen: number[] = [];
+    for (const ms of [10 * MIN - 1, 1, HOUR - 1, 1, 6 * HOUR - 1, 1,
+      6 * HOUR]) {
+      await after(ms);
+      seen.push(await turnsOf("managing-director"));
+    }
+    filed(`comes back: md turns ${seen.join(" ")}`);
+    expect(seen).toEqual([3, 4, 4, 5, 5, 6, 7]);
   });
 });

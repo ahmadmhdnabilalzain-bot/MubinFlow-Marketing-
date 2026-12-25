@@ -1,8 +1,12 @@
 // The first look at a client's request for a change (LEDGER 4rk, 4rl):
 // before it can cost a round. Returns the answer when the request is
 // not an ordinary change, or null to go on as one.
-import { marketingCardRefusal } from "@payroll/marketing/marketing";
-import { tooLong } from "@payroll/marketing-client-api/limits";
+import {
+  marketingCardRefusal, marketingWordParts,
+} from "@payroll/marketing/marketing";
+import {
+  CLIENT_WORDS_MAX, tooLong,
+} from "@payroll/marketing-client-api/limits";
 
 import { randomUUID } from "node:crypto";
 import type { HostKit } from "./kit";
@@ -35,19 +39,27 @@ async function fact(k: HostKit, seat: Seat, client: string, job: string,
   words: string): Promise<Guarded> {
   const wordsData = `[fact correction for ${job}, not a revision round] `
     .concat(words);
-  if (tooLong(wordsData)) return TOO_LONG;
   const at = await k.ports.clock.now();
-  const r = at.ok ? await k.ports.store.create(client, "client-request", {
-    id: randomUUID(), client, by: seat.signer, at: at.instant,
-    wordsData }) : null;
-  return r?.ok ? { ok: true, free: true, message: says(FACT_DONE) }
+  // past what one request holds, numbered requests keep every word
+  const parts = tooLong(wordsData)
+    ? marketingWordParts(wordsData, CLIENT_WORDS_MAX - 40)
+      .map((p, i, all) => `[part ${i + 1} of ${all.length}] ${p}`)
+    : [wordsData];
+  let kept = at.ok;
+  if (at.ok) {
+    for (const part of parts) {
+      const r = await k.ports.store.create(client, "client-request", {
+        id: randomUUID(), client, by: seat.signer, at: at.instant,
+        wordsData: part });
+      kept = kept && r.ok;
+    }
+  }
+  return kept ? { ok: true, free: true, message: says(FACT_DONE) }
     : { ok: false, code: "unavailable", message: "not kept just now" };
 }
 
 export async function guardChange(k: HostKit, seat: Seat, client: string,
   job: string, words: string): Promise<Guarded | null> {
-  // the one abuse guard on a client's words: told, never cut (4za)
-  if (tooLong(words)) return TOO_LONG;
   // a card number is seen and nothing of the words is kept
   const card = marketingCardRefusal(words);
   if (card) return card;

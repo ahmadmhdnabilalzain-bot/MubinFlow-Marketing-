@@ -1,6 +1,7 @@
 // The three campaign ideas, before anything is designed (LEDGER 4zh):
 // tap one, or say what you would rather. Once chosen it stays in view.
 import { Badge, Button, Card, Textarea } from "../app";
+import { WordGuard } from "./word-guard";
 import { appLine } from "../../lib/app-lines";
 import type { Month } from "../../server/social-view";
 
@@ -32,7 +33,9 @@ export function DirectionPick({ d, order, l, pick }: {
     <form action={pick} className="grid gap-2">{hidden}
       <label htmlFor="other-idea" className="app-t-label">
         {w(l, "other")}</label>
-      <Textarea id="other-idea" name="text" dir="auto" required />
+      <WordGuard>
+        <Textarea id="other-idea" name="text" dir="auto" required />
+      </WordGuard>
       <Button type="submit" variant="secondary" block
         data-testid="other-idea">{w(l, "send")}</Button></form>
   </section>;

@@ -22,11 +22,10 @@ import {
 } from "@payroll/contract";
 import { benchPrompt, benchResult, BENCH_SYSTEM, councilItems,
   readVerdict, referenceItems } from "./council-bench";
+import { councilGates } from "./council-concepts";
 import {
-  brandProblems, conceptProblems, councilConcepts,
-} from "./council-concepts";
-import {
-  DISTINCT_SYSTEM, distinctPrompt, judgeOf, readPairs, SCOPE_SYSTEM,
+  DISTINCT_SYSTEM, distinctPrompt, judgeOf, marketingCouncilDecides,
+  readPairs, SCOPE_SYSTEM,
 } from "./council-distinct";
 import { isFamily } from "./council-family";
 import { councilPreflight } from "./council-preflight";
@@ -162,12 +161,14 @@ function labelled(r: CouncilRun, drafts: MarketingCouncilDraft[]) {
   return order.map((draft, n) => ({ label: `D${n + 1}`, draft }));
 }
 
+/** The judge's rounds before the managing director is called in. */
 const DISTINCT_ROUNDS = 3;
 
 /** The five by the text gate, then cleared by the judge of
  * distinctness: a named pair drops its lower-ranked concept and the
- * five are taken again, up to three times. When the bans leave fewer
- * than five, a refill round asks for replacements (council-refill). */
+ * five are taken again; after three rounds the managing director
+ * decides. When the bans leave fewer than five, a refill round asks
+ * for replacements (council-refill). */
 async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
   kept: MarketingBrandKept, ranked: ReturnType<typeof tally>, w: Work,
   named?: string, ownerJudged = false) {
@@ -181,8 +182,10 @@ async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
   for (let n = 0; n < DISTINCT_ROUNDS; n += 1) {
     const five = await refilled({ r, i, kept, w, check: (x) =>
       quorum(r, x) }, ranked, banned);
-    if (five.length < MARKETING_COUNCIL_PICKS) stop("the backed drafts "
-      + "cannot make five that are totally different");
+    if (five.length < MARKETING_COUNCIL_PICKS) {
+      if (n === 0) stop("fewer than five drafts are backed");
+      break;
+    }
     const ids = five.map((f) => f.draft.id);
     const got = await each(r, "distinct", kin === undefined
       ? DISTINCT_SYSTEM : `${DISTINCT_SYSTEM} ${SCOPE_SYSTEM}`,
@@ -202,9 +205,12 @@ async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
     said.pairs.forEach(([, b]) => banned.add(ids[b] as string));
     off.forEach((x) => banned.add(x.pick));
   }
-  return stop("the judge of distinctness still names a pair that shares "
-    + "an idea, or a concept that does not hold for the whole family, "
-    + `after ${DISTINCT_ROUNDS} rounds`);
+  const of = (ids: string[]) =>
+    ids.map((id) => ranked.find((x) => x.draft.id === id)!);
+  const decided = await marketingCouncilDecides(r, judge.id, ranked, rounds,
+    (ids) => councilGates(of(ids), kept));
+  w.distinct = { judge: judge.id, rounds, decided };
+  return of(decided.picks);
 }
 
 async function review(r: CouncilRun, i: MarketingCouncilInput,
@@ -231,8 +237,7 @@ async function review(r: CouncilRun, i: MarketingCouncilInput,
   const five = await distinctFive(r, i, kept, ranked, w, o.judge,
     o.ownerJudged === true);
   w.picks = five.map((f) => ({ draft: f.draft, backers: f.backers }));
-  const bad = [...brandProblems(w.picks, kept),
-    ...conceptProblems(councilConcepts(w.picks))];
+  const bad = councilGates(five, kept);
   if (bad.length > 0) stop(`the concept contract refuses: ${bad[0]}`);
 }
 

@@ -17,6 +17,8 @@ import type { MarketingCouncilMember } from "./council-types";
 
 /** The judge's rounds (council-run's DISTINCT_ROUNDS). */
 const JUDGE_ROUNDS = 3;
+/** And the managing director's one call after them. */
+const DECIDE_CALLS = 1;
 
 /** What a prompt of each phase holds beside the packet, in characters:
  * the measured input growth of a phase over the brainstorm (16 505 less
@@ -54,7 +56,7 @@ export function plannedAsks(judge: boolean, seats = 3):
   Record<string, number> {
   const refills = MARKETING_COUNCIL_REFILLS_MAX;
   return { brainstorm: 1, draft: 1 + refills, review: 1 + refills,
-    ...(judge ? { distinct: JUDGE_ROUNDS } : {}), bench: 1,
+    ...(judge ? { distinct: JUDGE_ROUNDS + DECIDE_CALLS } : {}), bench: 1,
     confirm: judge ? CHAIR_CONFIRMS * (seats - 1) : SEAT_CONFIRMS };
 }
 

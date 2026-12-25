@@ -36,6 +36,19 @@ const line = { platform: "youtube", adAccountId: "a", dailyAed: 19,
   days: 30, totalAed: 570 } as const;
 
 describe("the ads seats at the knowledge door", () => {
+  it("asks the performance lead with what went wrong", async () => {
+    calls = 0;
+    const decide = await decideOf(env, { job: "INT-door-lead", capEnv: "X",
+      service: "paid-social", decision: "click-cap" });
+    expect(await bidderOf(decide, async () => form)("c", "o1", line,
+      ["no answer", "no answer"])).toEqual(
+      { aed: 1.4, why: "small budget" });
+    expect(calls).toBe(1);
+    const got = usage("INT-door-lead").at(-1)!;
+    expect(got.agent).toBe("performance-lead");
+    expect(got.packs!.map((p) => p.id)).toContain("performance-lead");
+  });
+
   it("asks the ads specialist once, from its bidding pages", async () => {
     calls = 0;
     const decide = await decideOf(env, { job: "INT-door-bid", capEnv: "X",
