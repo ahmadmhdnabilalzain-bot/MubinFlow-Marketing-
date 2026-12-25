@@ -1,26 +1,20 @@
-# Answering a consult in 600 characters
+# Answering a consult
 
 A colleague's `consult` reaches you as a task with the question quoted.
-Your `consult_answer` is at most 600 characters (protocol section 9b).
-The host refuses a longer one, and a refused answer leaves the colleague
-blocked. Count before you send.
+One turn of your `consult_answer` holds up to 6,000 characters (protocol
+section 9b). That is room for a real answer, not a length to fill: name a
+document by its reference, never paste it.
 
 ## The method
 
-1. **Draft** the answer in full, as you would say it. Do not trim as
-   you write.
-2. **Count** its characters, spaces included. Over 600: it is not ready.
-3. **Cut to three things**, in this order:
-   - the decision, in the first words ("No", "Yes, once", "Hold");
-   - the one reason that carries it (drop the second and third);
-   - the next owner and date.
-4. **Count again.** Aim for about 450, so a small edit cannot push it
-   over. Never send over 600.
-5. Say what you do not know in a few words. If the matter needs a
+1. **Lead with the decision** ("No", "Yes, once", "Hold").
+2. **Give the reasons that carry it**, strongest first, and leave out
+   what would not change what your colleague does.
+3. **Name the next owner and date.**
+4. Say what you do not know in a few words. If the matter needs a
    review, a sign-off or a person, say so in the answer; the answer is
    never itself an approval.
-
-What is cut is not lost: the detail goes in your task note.
+5. If you must ask someone who knows before you can answer, ask them.
 
 ## Worked example (invented business)
 
@@ -43,12 +37,12 @@ with the price shown if it is told, and that the decision is recorded in the
 account
 plan."
 
-Cut answer: "Decision: no third round, free or paid; offer a new order
+Answer: "Decision: no third round, free or paid; offer a new order
 at the owner's price, paid first.
 Reason: the contract gives two rounds and it is used; a gift
 becomes the norm and the designer is over hours. Next owner: account
 manager sends the new-order offer to the client by 17:00 Thursday
 and logs the decision in the account plan."
 
-The cut keeps the decision, one reason (the other two sit in the task
-note) and the owner with a date. 355 is under 600: send it.
+The answer keeps the decision, the reason that settles it and the owner
+with a date. The other two reasons sit in your task note.

@@ -18,6 +18,11 @@ import { marketingTaskId } from "./orchestrator-todo";
 import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
+import {
+  marketingTalksOwed, marketingTalkTask, marketingTellUnclosed,
+  marketingUnclosedRuns, MARKETING_TALK_UNCLOSED,
+  MARKETING_TALK_UNCLOSED_TURNS,
+} from "./talks-unclosed";
 
 type Ports = MarketingOrchestratorPorts;
 type Deps = MarketingOrchestratorDeps;
@@ -86,6 +91,21 @@ async function waitsForColleague(p: Ports, client: string, id: string) {
     && t.record.blockedReason === "consult";
 }
 
+/** The talk is still this seat's to move: queued again, or, its turns
+ * used up, held and told. */
+async function askAgain(p: Ports, task: MarketingTask) {
+  const used = await marketingUnclosedRuns(p.store, task);
+  if (used < MARKETING_TALK_UNCLOSED_TURNS) {
+    await marketingSetTask(p.store, task.client, task.id, "queued");
+    return;
+  }
+  const now = await p.clock.now();
+  await marketingSetTask(p.store, task.client, task.id, "blocked", {
+    reason: "no-progress", note: "a talk is still open",
+    at: now.ok ? now.instant : "1970-01-01T00:00:00.000Z" });
+  await marketingTellUnclosed(p, task.client, task.id);
+}
+
 async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,
   task: MarketingTask) {
   try {
@@ -125,7 +145,11 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
     await tellOnce(p, client, task.id, "failed");
     return "failed";
   }
-  const kept = await p.store.create(client, "agent-run", r.run);
+  const waits = await waitsForColleague(p, client, task.id);
+  const owes = !waits && r.run.state === "done" && marketingTalkTask(task)
+    && (await marketingTalksOwed(p.store, task)).length > 0;
+  const kept = await p.store.create(client, "agent-run", owes
+    ? { ...r.run, errorData: MARKETING_TALK_UNCLOSED } : r.run);
   if (!kept.ok) await tellOnce(p, client, r.run.id, "run-not-kept");
   if (r.run.actualCost > 0) {
     // the cost of a run is a cost entry linked to its task, agent and
@@ -137,9 +161,8 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
     if (!c.ok) await tellOnce(p, client, r.run.id, "cost-not-kept");
   }
   const state = r.run.state === "done" ? "done" : "failed";
-  if (!await waitsForColleague(p, client, task.id)) {
-    await marketingSetTask(p.store, client, task.id, state);
-  }
+  if (owes) await askAgain(p, task);
+  else if (!waits) await marketingSetTask(p.store, client, task.id, state);
   if (state === "failed") await tellOnce(p, client, task.id, "failed");
   return state;
 }
@@ -197,6 +220,7 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   if (!t.ok) return "stopped";
   const o = t.outcome;
   if (o.kind === "stopped") {
+    await marketingTellUnclosed(p, v.client, o.task);
     w.stopped.push({ task: o.task, why: o.why });
     if (o.first) await tellOnce(p, v.client, o.task, "stopped");
     return "stopped";
