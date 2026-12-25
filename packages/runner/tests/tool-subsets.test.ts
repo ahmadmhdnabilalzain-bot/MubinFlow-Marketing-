@@ -136,7 +136,7 @@ describe("every lifecycle artifact", () => {
   });
   it("gives each producer the tools only it may use", () => {
     const at = (agent: string, art: string) => names(agent, art, "start");
-    expect(at("web-developer", "landing-page-build")).toEqual(
+    expect(at("web-developer", "website-build")).toEqual(
       expect.arrayContaining(["site_workspace", "site_check", "media_make",
         "media_render", "web_capture"]));
     expect(at("generation-specialist", "generation-plan"))
