@@ -19,14 +19,23 @@ const NO = '{"settled":false,"words":"Not yet."}';
 const HELD = /ruled and not acted on|not confirmed/;
 const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'talk-maker-'));
 
-/** One seat by what it is asked; `changes`: it heeds a ruling. */
-const seats = (changes, seen = []) => (task) => {
+/** One seat by what it is asked. `maker`: its answer to the ruling, as
+ * {confirmed, words}; `taken`: the asker takes the new work. */
+const seats = ({ changes, refuses, taken = true }, seen = []) => (task) => {
+  if (task.includes('Do what the manager ruled')) {
+    seen.push('maker');
+    return JSON.stringify({ confirmed: !refuses,
+      words: changes ? 'Moved as ruled.' : 'As before.' });
+  }
+  if (task.includes('Confirm or not')) {
+    seen.push('asker');
+    return JSON.stringify({ settled: taken, words: taken ? 'I take it.'
+      : 'Still not.' });
+  }
   if (task.includes('"stands"')) return ruled(RULING, false);
   if (task.includes('"confirmed"')) return had('I have it.');
   if (task.includes('"settled"')) return NO;
-  if (!task.includes(RULING)) return 'As before.';
-  seen.push(task);
-  return changes ? 'Moved as ruled.' : 'As before.';
+  return 'As before.';
 };
 
 const opening = (ask) => {
@@ -58,11 +67,15 @@ const SITES = {
 };
 
 for (const [name, run] of Object.entries(SITES)) {
-  test(`${name}: nothing new holds the talk; new words end it`, async () => {
-    await assert.rejects(run(seats(false)), HELD);
+  test(`${name}: held unless new and taken`, async () => {
+    await assert.rejects(run(seats({})), HELD);
+    await assert.rejects(run(seats({ changes: true, refuses: true })),
+      /does not confirm|not acted on/);
+    await assert.rejects(run(seats({ changes: true, taken: false })),
+      /did not take|not acted on/);
     const seen = [];
-    const got = await run(seats(true, seen));
-    assert.equal(seen.length, 1, 'the maker was not given the ruling');
+    const got = await run(seats({ changes: true }, seen));
+    assert.deepEqual(seen, ['maker', 'asker']);
     // what goes on from a writer is what it said under the ruling
     if (name === 'opening note') assert.match(got, /Moved as ruled\./);
   });
@@ -74,9 +87,10 @@ test('study sheets: the same sheets hold, new ones are reported', async () => {
       text: changes && why === RULING ? 'watched again' : 'watch' }],
     task: (parts) => `report on ${parts[0].text}`,
     claude: async ({ task, role }) => {
-      if (role) return { text: seats(true)(task) };
-      return { text: task.includes('SHEETS:') ? `Draft.\nSHEETS: ${NO}`
-        : task.split('\n')[0] };
+      if (role) return { text: seats({})(task) };
+      const ruledOn = task.includes('The ruling on the reel sheets');
+      const said = ruledOn ? '{"settled":true,"words":"I take it."}' : NO;
+      return { text: `${task.split('\n')[0]}\nSHEETS: ${said}` };
     } });
   await assert.rejects(go(false), HELD);
   assert.match((await go(true)).text, /^report on watched again/);
@@ -87,9 +101,10 @@ test('open talk: the same answer holds; a new one ends it', async () => {
     question: 'How long may the hero line be?' } });
   const run = (changes) => {
     const w = openTalkWorld();
-    const seat = seats(changes);
+    const seat = seats({ changes });
     return w.run((c) => {
       if (c.agent === 'copywriter') {
+        if (c.task.includes('Confirm or not')) return seat(c.task);
         if (c.task.includes('was ruled on')) return had('I have it.');
         return c.task.includes('(confirmed)') ? 'Built.' : ask;
       }
@@ -119,7 +134,7 @@ test('hand-over: the same answer holds the order; a new one ends it',
   async () => {
     const unread = { 'website-copy': { usable: false, words: 'Which?' } };
     const go = async (changes) => {
-      const seat = seats(changes);
+      const seat = seats({ changes });
       const ask = async ({ task }) => ({ text: task.includes('"usable"')
         ? JSON.stringify(unread) : seat(task) });
       return runHandOvers(signed(), {}, { ask });
@@ -127,3 +142,15 @@ test('hand-over: the same answer holds the order; a new one ends it',
     assert.match((await go(false)).join(' '), /has not confirmed/);
     assert.deepEqual(await go(true), []);
   });
+
+test('handed over: the same answer on a rerun is still no act', async () => {
+  const talks = [];
+  const seat = seats({});
+  const go = () => handedOver(
+    [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
+      near: [] }], { talks, say: async (_r, _s, t) => seat(t),
+      maker: 'film-editor' });
+  await assert.rejects(go(), HELD);
+  await assert.rejects(go(), HELD);
+  assert.equal(talks.length, 1);
+});

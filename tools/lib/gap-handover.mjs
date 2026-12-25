@@ -4,7 +4,6 @@
 import { renderGuide } from './web-guide.mjs';
 import { bossTalk, nextTalkId, received, verdictOf } from './talk-seat.mjs';
 import { cleared, lastSaid, newWords } from './talk-maker.mjs';
-import { onNewWork } from './talk-ruling.mjs';
 import { wasRuled } from './talk-ruled.mjs';
 import { onRoster, settle } from './talks.mjs';
 
@@ -33,8 +32,10 @@ async function dropped(x, { talks, save, say, maker, researcher }) {
       'guide-dropped'),
     read: async (_t, answer) => verdictOf(await say(maker, 'read',
       `${CHECK}\n\nThe research seat:\n${answer}`, 'guide-dropped')),
-    act: newWords(talks, id, undefined, (order) => say(researcher, 'answer',
-      `${WHY}\n\nThe manager ruled: ${order}`, 'guide-dropped')),
+    act: newWords(talks, id, undefined,
+      (task) => say(researcher, 'answer', `${WHY}\n\n${task}`,
+        'guide-dropped'),
+      (task) => say(maker, 'confirm', task, 'guide-dropped')),
     ...bossTalk(say) });
   return `\n\n### the research seat on its dropped guide\n${
     lastSaid(cleared(talk)) ?? talk.answer}`;
@@ -51,20 +52,13 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
   for (const x of done.filter((d) => d.note?.startsWith('web guide refused'))) {
     block += await dropped(x, { talks, save, say, maker, researcher });
   }
-  // what the research seat added under a ruling, each only once
-  const added = [];
-  const onRuling = onNewWork(() => added.length, async (order) => {
-    const got = String(await say(researcher, 'answer',
-      `The manager ruled: ${order}\n\nFrom these notes only, give what the `
-        + `ruling asks.\n\n${block}`, 'guide-research') ?? '').trim();
-    if (!got || block.includes(got)) return;
-    added.push(got);
-    block += `\n\n### the research seat on the ruling\n${got}`;
-    return got;
-  });
+  const prefix = `guide-research/${done.map((x) => x.gap.action).join('+')}`;
+  const act = newWords(talks, nextTalkId(talks, prefix), block,
+    (task) => say(researcher, 'answer', `From these notes only, answer in a `
+      + `few lines.\n\n${block}\n\n${task}`, 'guide-research'),
+    (task) => say(maker, 'confirm', task, 'guide-research'));
   const talk = await received(talks, { channel: 'guide-research',
-    act: onRuling,
-    prefix: `guide-research/${done.map((x) => x.gap.action).join('+')}`,
+    prefix, act,
     maker, director: researcher, material: () => block, say, save,
     redo: async (q) => {
       block += `\n\n### the research seat answers: ${q}\n${await say(
@@ -72,6 +66,9 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
           + `lines: ${q}\n\n${block}`, 'guide-research')}`;
     } });
   cleared(talk);
+  if (talk.acted) {
+    block += `\n\n### the research seat on the ruling\n${lastSaid(talk)}`;
+  }
   if (wasRuled(talk)) block += `\n\n### the manager ruled\n${talk.answer}`;
   return block;
 }

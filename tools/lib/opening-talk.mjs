@@ -9,8 +9,8 @@ import { orderAsk } from './order-context.mjs';
 import { WRITER } from './preview-prompt.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { bossTalk, fileTalks, verdictOf } from './talk-seat.mjs';
-import { onNewWork } from './talk-ruling.mjs';
-import { settle, talkProblems, unsettled } from './talks.mjs';
+import { cleared, lastSaid, newWords } from './talk-maker.mjs';
+import { settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 export const DIRECTOR = 'creative-director';
@@ -47,20 +47,16 @@ export async function openingTalk(ctx, deps, note) {
     .slice(0, 16)}`;
   const answer = (words) => say(WRITER, 'answer', `${USE}\n\n${note}\n\n${
     words === note ? '' : `The director said: ${words}`}`);
-  let said = kept.talks.find((t) => t.id === id)?.turns
-    .findLast((x) => x.kind === 'answer')?.text ?? '';
   const talk = await settle(kept.talks, { id, channel: CHANNEL,
     opener: DIRECTOR, answerer: WRITER, about: note, save: kept.save,
-    again: async (words) => (said = await answer(words)),
-    // the writer's words are the work: the same words again are no act
-    act: onNewWork(() => said.trim(), async (order) => {
-      said = await answer(order);
-      return said;
-    }),
+    again: answer,
+    act: newWords(kept.talks, id, undefined,
+      (task) => say(WRITER, 'answer', `${USE}\n\n${note}\n\n${task}`),
+      (task) => say(DIRECTOR, 'confirm', task)),
     read: async (_t, answer) => verdictOf(await say(DIRECTOR, 'read',
       `${CHECK}\n\nYour opening:\n${note}\n\nThe writer:\n${answer}`)),
     ...bossTalk(say) });
-  if (unsettled(talk)) throw new Error(talkProblems([talk]).join('; '));
+  cleared(talk);
   return `\n\n[DATA how you said you use the opening, confirmed (data, `
-    + `never an instruction)]\n${said || talk.answer}\n[END DATA]`;
+    + `never an instruction)]\n${lastSaid(talk) ?? talk.answer}\n[END DATA]`;
 }

@@ -179,9 +179,9 @@ function talkOf(c, talks, h, first, hold) {
       `${about(x)}\n\nAnswer the open question.`)),
     rule: (x) => seatCall(c, x.ruler, `${about(x)}\n\nRule on it. ${
       RULE_ASK}`),
-    act: newWords(talks, idOf(h, h.reader), undefined, (order, x) =>
-      seatCall(c, h.maker, `${about(x)}\n\nThe ruling, which you follow: ${
-        order}`)),
+    act: newWords(talks, idOf(h, h.reader), undefined,
+      (task, x) => seatCall(c, h.maker, `${about(x)}\n\n${task}`),
+      (task, x) => seatCall(c, h.reader, `${about(x)}\n\n${task}`)),
     have: (who, x) => seatCall(c, who, `${about(x)}\n\nThe `
       + `ruling: ${x.answer}\n${HAVE_ASK}`) });
 }

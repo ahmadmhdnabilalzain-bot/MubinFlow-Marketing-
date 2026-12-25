@@ -25,6 +25,7 @@ test('the opening writer repeating itself is not acted', async () => {
     if (task.includes('Two of our agents')) text = ruled('Name the room.',
       false);
     if (task.includes('Say whether you have')) text = had('I have it.');
+    if (task.includes('manager ruled and give')) text = had(text);
     return { text, costUsd: 0 };
   };
   await assert.rejects(openingTalk({ file, order, jobNumber: 'J1' },
@@ -40,6 +41,7 @@ test('the director repeating its answer is not acted', async () => {
     } else if (task.includes('did not agree')) {
       text = ruled('Say which moment comes first.', false);
     } else if (task.includes('Say whether you have')) text = had('Yes.');
+    if (task.includes('manager ruled and give')) text = had(text);
     return { text, costUsd: 0 };
   };
   const got = await openingReceipt({ jobNumber: 'J2', order: {},
