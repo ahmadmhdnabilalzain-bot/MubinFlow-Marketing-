@@ -58,6 +58,44 @@ const APPLIED = 'New work came on the ruling.';
 const NOTHING_NEW = 'No new work came on the ruling.';
 const TRIED = 'A try at the ruled work begins.';
 const TRIES = 2;
+const DIED = 'the run stopped during it';
+export const SILENT = 'The one who asked gave no answer on the new work.';
+
+/** The turns on the ruled work as it stands: those since its release. */
+const sinceRelease = (t) => t.turns.slice(t.turns
+  .findLastIndex((x) => x.released) + 1);
+
+/** True where nothing more is bought on the ruled work: its tries are
+ * used, or the one who asked said no, or nothing. */
+function spent(t) {
+  const now = sinceRelease(t);
+  return now.filter((x) => x.text === TRIED).length >= TRIES
+    || now.some((x) => x.refusal);
+}
+
+/** True where the one asked to confirm said nothing and the talk is held. */
+export const silentHeld = (t) => t.state !== 'confirmed'
+  && sinceRelease(t).some((x) => x.refusal);
+
+/** The talk with its hold released: fresh tries under the same limits,
+ * `words` filed as `by`'s own turn. Called by the answer to the talk-held
+ * alarm and nothing else; the caller saves what it gets. */
+export function reopen(t, words, by = 'person') {
+  const ruledHeld = t.state === 'confirmed' && t.stands === false
+    && !t.acted && spent(t);
+  if (!ruledHeld && !silentHeld(t)) {
+    throw new Error(`talk ${t.id} is not held: nothing to reopen`);
+  }
+  const text = String(words ?? '').trim();
+  if (!text) throw new Error(`talk ${t.id}: reopening needs the words`);
+  return { ...t, turns: [...t.turns, { by, kind: 'event', text,
+    at: new Date().toISOString(), released: true }] };
+}
+
+/** What the maker must do: the ruling, then what released each hold. */
+const orderOf = (t) => [t.turns.findLast((x) => x.kind === 'ruling').text,
+  ...t.turns.filter((x) => x.released)
+    .map((x) => `${x.by}, releasing the hold: ${x.text}`)].join('\n');
 
 /** What stands, so that the same thing laid out otherwise reads the same. */
 const laid = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === 'object'
@@ -94,11 +132,14 @@ const unmet = (t, why, at) => ({ ok: true, held: true,
  * record; a try with nothing filed after it died with its run. */
 export function failedTries(t) {
   const out = [];
-  for (const { text } of t.turns) {
-    if (text === TRIED) out.push('the run stopped during it');
-    else if (out.length && text.startsWith(NOTHING_NEW)) {
-      out[out.length - 1] = text.slice(NOTHING_NEW.length).trim()
-        || 'nothing new came';
+  for (const x of sinceRelease(t)) {
+    if (x.text === TRIED) out.push(DIED);
+    else if (!out.length) continue;
+    else if (x.refusal) out[out.length - 1] = x.text;
+    else if (x.text.startsWith(NOTHING_NEW)) {
+      const why = x.text.slice(NOTHING_NEW.length).trim();
+      if (why) out[out.length - 1] = why;
+      else if (out.at(-1) === DIED) out[out.length - 1] = 'nothing new came';
     }
   }
   return out.map((why, i) => `try ${i + 1}: ${why}`).join('; ');
@@ -112,10 +153,8 @@ export function failedTries(t) {
  * runs, and after them nothing more is bought. LATER takes none. */
 export async function carryOut(r, t, spec, at, file) {
   const act = spec.act === undefined ? spec.again : spec.act;
-  if (t.turns.filter((x) => x.text === TRIED).length >= TRIES) {
-    return LATER;
-  }
-  const order = t.turns.findLast((x) => x.kind === 'ruling').text;
+  if (spent(t)) return LATER;
+  const order = orderOf(t);
   const now = act?.counted ? noted(t, TRIED, at()) : t;
   if (now !== t) await file(now);
   for (let n = 0; n < 2; n += 1) {

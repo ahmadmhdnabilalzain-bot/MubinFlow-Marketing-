@@ -8,7 +8,8 @@ import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ensureReferences } from './lib/ensure-references.mjs';
-import { citeFigures, reviseScript, scriptHolds, settleScript,
+import { scriptHolds, settleScript } from './lib/social-film-talk.mjs';
+import { citeFigures, reviseScript,
   writeFilmScript } from './lib/social-film-script.mjs';
 import { filmPage } from './lib/film-board-page.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';

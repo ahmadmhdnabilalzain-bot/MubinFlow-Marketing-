@@ -28,7 +28,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { carryOut, failedTries, ruling } from './talk-ruling.mjs';
+import { carryOut, failedTries, ruling, silentHeld }
+  from './talk-ruling.mjs';
 import { unsettled, waits } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
@@ -50,7 +51,11 @@ export const TALK_CHARS = 6000;
 export { unsettled };
 
 const heldBy = (t) => {
-  if (!waits(t)) return `${t.state}, not confirmed`;
+  if (!waits(t)) {
+    const why = silentHeld(t) ? ` (${t.turns.findLast((x) => x.refusal)
+      .text})` : '';
+    return `${t.state}, not confirmed${why}`;
+  }
   const tries = failedTries(t);
   return `ruled and not acted on${tries ? ` (${tries})` : ''}`;
 };
