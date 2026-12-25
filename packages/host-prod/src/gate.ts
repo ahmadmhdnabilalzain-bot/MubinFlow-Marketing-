@@ -6,6 +6,8 @@ import type { MarketingAction } from "@payroll/contract";
 import type {
   GatePiece, MarketingGateConfig, MarketingStore,
 } from "@payroll/marketing/marketing";
+import { marketingStoreTalks } from "@payroll/marketing/marketing";
+import { panelRuler } from "@payroll/marketing-reader-panel";
 import type { ModelSession } from "@payroll/marketing-runner";
 
 const ID = /^[A-Za-z0-9_.:-]+$/;
@@ -45,7 +47,9 @@ NonNullable<MarketingGateConfig["pieceOf"]> {
 
 /** The gate config of a host: its session, its model, its finder. */
 export function hostGate(o: { session: ModelSession; model: string;
-  store: Pick<MarketingStore, "get"> }): MarketingGateConfig {
-  return { ports: { session: o.session, model: o.model },
-    pieceOf: pieceFinder(o.store) };
+  store: MarketingStore }): MarketingGateConfig {
+  return { ports: { session: o.session, model: o.model,
+    ruler: panelRuler(o.session, o.model) },
+  talksOf: (client) => marketingStoreTalks(o.store, client),
+  pieceOf: pieceFinder(o.store) };
 }

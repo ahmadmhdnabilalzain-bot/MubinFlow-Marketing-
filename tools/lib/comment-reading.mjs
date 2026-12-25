@@ -183,7 +183,7 @@ export async function readComment({ ask, model, comment, piece, told,
     channel: 'comment-reading', opener: maker, answerer: READER,
     about: `${HAND} Comment: ${str(comment, 300)}`,
     answer: JSON.stringify(reading), shown: () => reading,
-    say: seatSay(named),
+    say: seatSay(named, 'comment-reading'),
     save: keep.save,
     again: async (words) => {
       reading = await reader(`\nThe ${maker} asks: ${words}`);

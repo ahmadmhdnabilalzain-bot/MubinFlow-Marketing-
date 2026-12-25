@@ -3,6 +3,7 @@
 // on record, and a piece that did not pass is not released. It runs
 // outside the release transaction, because it calls a model.
 import type { MarketingAction } from "@payroll/contract";
+import type { MarketingTalkShelf } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
 import { marketingGate } from "./gate";
 import type { MarketingGateRecord } from "./gate-record";
@@ -13,6 +14,8 @@ import type { GatePiece, GatePorts, GateResult } from "./gate-types";
 export type MarketingGateConfig = {
   ports: GatePorts;
   pieceOf?: (a: MarketingAction) => Promise<GatePiece | null>;
+  /** A client's talks, kept so a stopped run takes them up. */
+  talksOf?: (client: string) => MarketingTalkShelf;
 };
 
 export const GATE_NO_FINDER = "held: the piece's words are not reachable";
@@ -20,7 +23,10 @@ export const GATE_NO_FINDER = "held: the piece's words are not reachable";
 async function resultOf(a: MarketingAction, g: MarketingGateConfig):
   Promise<GateResult | null> {
   const piece = g.pieceOf ? await g.pieceOf(a) : null;
-  if (piece) return marketingGate(piece, g.ports);
+  if (piece) {
+    return marketingGate(piece, { ...g.ports,
+      ...(g.talksOf ? { talks: g.talksOf(a.client) } : {}) });
+  }
   if (!a.carriesArabic) return null;
   return { piece: a.id, status: "held", held: GATE_NO_FINDER,
     records: [], lines: [] };

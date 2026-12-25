@@ -1,3 +1,4 @@
+import { marketingTalkMemory } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import { readPanel } from "../src";
 import { riskHits } from "../src/risk";
@@ -166,4 +167,18 @@ describe("risk words", () => {
     expect(riskHits(["صيدلية الدواء"])).toEqual([]);
   });
 
+});
+
+describe("one piece's talk is not another's", () => {
+  it("keeps two pieces of one kind apart on one shelf", async () => {
+    const talks = marketingTalkMemory();
+    const bad = () => recorded((w) => w === "back-translation" ? back()
+      : w === "compare" ? same : w === "editor"
+        ? { verdict: "failed", findings: [finding()] } : pass);
+    const read = (matter: string) => readPanel(PIECE, { session: bad(),
+      model: "m", talks, matter, rewrite: async () => PIECE.lines });
+    const one = await read("post-1");
+    const two = await read("post-2");
+    expect(two.talks.map((t) => t.id)).not.toEqual(one.talks.map((t) => t.id));
+  });
 });

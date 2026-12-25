@@ -25,6 +25,10 @@ export const MARKERS = [
   /\b(generateWith|seatJson|seatRepaired|seatAsk|askAgain|askSeat)\(/,
   /\b(askJudge|runSeat|askClaude)\(/,
   /\b(ask|judge|review|read)\(\{[^}]*\b(model|system|seat)\b/,
+  // the seat command is run, or the Google door is called: no import of a
+  // door above need show either
+  /['"`](?:[^'"`]*\/)?claude-seat\.mjs['"`]/,
+  /\b(geminiFetch|throughDoor)\(/,
   // a task is made for an agent, or a tool host is opened for one
   /\bcreate\([^,]+,\s*["']task["']/,
   /\bmakeTasks\(|forRun\(/,

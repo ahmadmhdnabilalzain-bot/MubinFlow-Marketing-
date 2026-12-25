@@ -1,5 +1,6 @@
 // Runs the real receipt the web build waits for; both seats are
 // stand-ins, the talk file and the refusal are the flow's own.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { openingReceipt } from '../lib/opening-receipt.mjs';
@@ -23,7 +24,7 @@ async function run(t, verdicts) {
     return { text, costUsd: 0 };
   };
   const got = await openingReceipt({ jobNumber: 'INT-p', order: {},
-    file: path.join(dir, 'order.json') }, { ask, jobsRoot: dir },
+    file: path.join(dir, 'order.json') }, { ask: counted(ask), jobsRoot: dir },
   { actions: ['website-studies'], material: 'the concept and moments' });
   return { got, talks: read(path.join(dir, 'docs',
     'website-build-talks.json')) };

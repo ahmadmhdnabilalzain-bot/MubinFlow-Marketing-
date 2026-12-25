@@ -15,9 +15,10 @@ const said = (t) => (t.turns ?? []).map((x) => `${x.by} (${x.kind}): `
 
 /** A seat of the talk, asked in its own name. */
 async function word(o, seat, task) {
-  const a = await o.ask({ system: `Talk. You are the ${seat} of a UAE `
-    + 'marketing agency. Answer one JSON object: {"words":"<one or two '
-    + 'plain sentences>"}.', task, files: [] });
+  const a = await o.ask({ channel: 'rule-read',
+    system: `Talk. You are the ${seat} of a UAE marketing agency. `
+      + 'Answer one JSON object: {"words":"<one or two plain sentences>"}.',
+    task, files: [] });
   return jsonOf(a.text, `the ${seat} words`).words;
 }
 

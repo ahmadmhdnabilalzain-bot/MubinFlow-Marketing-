@@ -23,14 +23,14 @@ export async function judgeRuns({ m, c, deps, input, shuffleFor, n, out }) {
   const { talk: _first, ...v } = medianVerdict(runs, c);
   const gate = c.marketingCdGateProblems({ kind: input.kind, at: v.at,
     cd: input.cd });
-  const told = gate.length > 0 ? { ...v, outcome: 'fail' } : v;
+  const verdict = gate.length > 0 ? { ...v, outcome: 'fail' } : v;
   const talk = await m.marketingFloorTalk({ talks, seats }, {
-    id: `visual:${input.kind}:${input.subject}`.slice(0, 120),
+    id: m.marketingFloorTalkId('visual', input.kind, input.subject),
     maker: input.maker ?? (input.kind === 'page' ? 'web-developer'
-      : 'graphic-designer'), version: input.version, at: told.at,
-    open: told.outcome === 'pass' ? null : [...told.falls.map((f) =>
+      : 'graphic-designer'), version: input.version, at: verdict.at,
+    open: verdict.outcome === 'pass' ? null : [...verdict.falls.map((f) =>
       `${f.criterion} ${f.ours} under ${f.floor}`),
-    ...told.aspectFalls.map((f) => `${f.aspect} falls short`)].join('; ')
+    ...verdict.aspectFalls.map((f) => `${f.aspect} falls short`)].join('; ')
       || undefined });
-  return talk ? { ...told, talk } : told;
+  return talk ? { ...verdict, talk } : verdict;
 }

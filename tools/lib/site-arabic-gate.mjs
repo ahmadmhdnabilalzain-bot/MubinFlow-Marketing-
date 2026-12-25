@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { standingOf } from './site-gate-again.mjs';
+import { gateShelf } from './talk-shelf.mjs';
 
 /** A held gate is kept whole, so the reason is read and not guessed. */
 function keepHeld({ jobsRoot, jobNumber }, step, record) {
@@ -34,7 +35,8 @@ export function livePageGate({ root, jobNumber, jobsRoot, brand }) {
       second: seat('arabic-second', 'arabic-editor', rt.second),
       writer: seat('writer', 'copywriter', rt.editor),
       ruler: seat('ruler', 'creative-director',
-        g.marketingRulerModel(runtime)) });
+        g.marketingRulerModel(runtime)),
+      talks: gateShelf(jobsRoot, jobNumber) });
     const kept = jobsRoot ?? process.env.MF_JOBS_ROOT;
     if (!r.approved && kept) keepHeld({ jobsRoot: kept, jobNumber }, step,
       r.record);

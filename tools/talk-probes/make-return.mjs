@@ -2,6 +2,7 @@
 // returns the client brief and signs the mended one, or the seat above
 // signs and the account manager is never content. The sessions are
 // scripted and act through the real tool host and store (nothing paid).
+import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeDispatch, recordProblems }
@@ -18,7 +19,8 @@ const agents = read(path.join(root, 'org', 'org.json')).agents
   .map((a) => a.id);
 
 const make = (file, artifact, opts, session) => makeDispatch('make', file,
-  artifact, opts, { read, write, needsOf, agents, root, session });
+  artifact, opts, { read, write, needsOf, agents, root,
+    session: { run: counted((r) => session.run(r)) } });
 
 const fixed = (point) => ({ point, done: 'Put right.' });
 const round = (order, v) => [

@@ -1,5 +1,6 @@
 // Runs the real gap filling (fillGaps): what the research seat found is
 // handed to the maker, who confirms it before its own call.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -23,8 +24,10 @@ function run({ takes, lost }) {
       ? { settled: true, words: 'I write the take from these.' }
       : { settled: false, words: 'What pace suits it?' });
   };
-  const done = fillGaps([GAP], { dir, say, maker: 'film-editor',
-    ask: async () => 'YES', read: async () => null, ...fileTalks(file) });
+  const done = fillGaps([GAP], { dir, say: counted(say),
+    maker: 'film-editor',
+    ask: counted(async () => 'YES'),
+    read: async () => null, ...fileTalks(file) });
   return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')) };
 }
 

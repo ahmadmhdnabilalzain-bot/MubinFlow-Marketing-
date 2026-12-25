@@ -72,6 +72,22 @@ export async function marketingHandOverOpen(ops: MarketingStoreOps,
   return true;
 }
 
+/** The hand-over talks a task opened and its receiver has not yet
+ * confirmed; null when they could not be read. */
+export async function marketingHandOverLeft(ops: MarketingStoreOps,
+  task: MarketingTask): Promise<string[] | null> {
+  const ids: string[] = [];
+  for (const { ref, doc } of await usedBy(ops, task)) {
+    const id = talkId(task, ref, doc);
+    const t = await ops.get(task.client, "consult", id);
+    if (!t.ok && t.code !== "not-found") return null;
+    if (t.ok && marketingTalkWaits(t.record).includes(task.agent)) {
+      ids.push(id);
+    }
+  }
+  return ids;
+}
+
 /** A new task's `todo`, saying how to question what it is built from. */
 export async function marketingHandOverTodo(ops: MarketingStoreOps,
   task: MarketingTask): Promise<string> {

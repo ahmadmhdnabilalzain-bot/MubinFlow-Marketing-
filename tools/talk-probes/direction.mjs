@@ -1,5 +1,6 @@
 // Runs the real direction of the campaign (makeDirections): the creative
 // director's three directions reach the writer, who confirms them.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -26,8 +27,9 @@ function run({ takes, lost }) {
       ? { settled: true, words: 'I write inside these.' }
       : { settled: false, words: 'Which buyer moment comes first?' });
   };
-  const done = makeDirections({ ask: async () => ({ text: THREE }),
-    brief: {}, say, ...fileTalks(file) });
+  const done = makeDirections({
+    ask: counted(async () => ({ text: THREE })),
+    brief: {}, say: counted(say), ...fileTalks(file) });
   return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')) };
 }
 

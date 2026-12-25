@@ -48,6 +48,9 @@ const FORMS = {
   'packages/x/src/k.ts': 'await tx.create(client, "task", task);',
   'packages/x/src/l.ts': 'const host = tools.forRun({ client });',
   'packages/x/src/m.ts': "import { modelAsk } from './model-ask';",
+  'tools/n.mjs': "spawn('node', [path.join(root, 'tools/claude-seat.mjs')]);",
+  'tools/o.mjs': "await geminiFetch(url, init);",
+  'tools/p.mjs': "const r = await throughDoor(url);",
 };
 
 test('each form of reaching an agent is found where planted', () => {
@@ -80,8 +83,10 @@ test('every channel on the list has its confirmation built', () => {
 
 test('each built tools channel, run for real, blocks, confirms and goes up',
   async () => {
-    const rows = LIST.channels.filter((r) => r.road === 'tools' && r.built);
-    assert.ok(rows.length > 0);
+    // an app row with a probe here has a tools side: run for that too
+    const rows = LIST.channels.filter((r) => r.built && (r.road === 'tools'
+      || fs.existsSync(probeFile(ROOT, r.id))));
+    assert.ok(rows.some((r) => r.id === 'hand-over'));
     for (const { id, rounds } of rows) {
       const probe = (await import(probeFile(ROOT, id))).default;
       assert.deepEqual(probeFaults(id, await probe(), rounds), []);

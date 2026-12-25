@@ -26884,11 +26884,11 @@
   },
   {
    "id": "packages/engine/src/marketing/talks.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// refuse. Silence, time or a finished task is never a ",
-    "confirmation. ⏎ * the two is at the top. Never a person: ",
+    "confirmation. A ⏎ * the two is at the top. Never a person: ",
     "every seat is an agent. */"
    ],
    "check": "code",
@@ -31880,7 +31880,7 @@
    "evidence": [
     "packages/marketing/tests/marketing/services/m2a-return.test.ts",
     [
-     "packages/marketing/tests/marketing/services/talk-share-a",
+     "packages/marketing/tests/marketing/services/review-talks",
      ".test.ts"
     ]
    ]
@@ -32675,6 +32675,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/talk-turns-run.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// for a later day, and its intake talk must not wait with ",
+    "it."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/talks-a.ts",
    "rules": 1,
    "kinds": "all",
@@ -32736,6 +32751,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/talks-take-up.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// an ended, cancelled or finished task never ends or ",
+    "strands a talk."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/review-talks",
+     ".test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/talks.ts",
    "rules": 1,
    "kinds": "all",
@@ -32743,11 +32774,12 @@
     "* refuses delivery, or null. A talk that tells no order ",
     "holds every"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/review-talks",
+     ".test.ts"
+    ]
    ]
   },
   {
@@ -36696,6 +36728,21 @@
    ]
   },
   {
+   "id": "packages/queue/src/resume.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* is asked for itself: a yes for one unit never frees ",
+    "another. Says how"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/queue/src/vendor-data.ts",
    "rules": 2,
    "kinds": "all",
@@ -37211,7 +37258,7 @@
    "check": "code",
    "evidence": [
     "packages/runner/tests/council-host.test.ts",
-    "packages/runner/tests/tool-subsets.test.ts"
+    "packages/runner/tests/talk-turn.test.ts"
    ]
   },
   {
