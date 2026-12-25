@@ -2,12 +2,6 @@
 
 Part 6 of 7.
 
-#### `logo-not-sold-alone`
-Row: arabic-brand-sheet needs marketing-strategy (signed-off).
-When: the client did not buy a logo alone.
-Holds when in scope: organic-social, paid, paid-social, paid-search,
-search-optimisation, search-keywords, website.
-
 ## Lifecycle
 
 #### `client-brief`
@@ -286,3 +280,9 @@ Service: always. Cadence: weekly.
 Client approval: none. Release: yes, by show.
 Screen: shown to the client.
 Needs: status-report, performance-report.
+
+#### `escalation`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.

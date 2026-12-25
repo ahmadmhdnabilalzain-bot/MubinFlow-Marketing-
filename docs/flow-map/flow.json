@@ -3068,7 +3068,7 @@
             "cro-specialist"
           ],
           "needs": [
-            "landing-page-build (draft)",
+            "website-build (draft)",
             "measurement-plan (signed-off)"
           ],
           "needsRecords": [],
@@ -8488,7 +8488,7 @@
       "id": "web-developer",
       "path": "skills/web-developer",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 11,
         "frameworks": 54,

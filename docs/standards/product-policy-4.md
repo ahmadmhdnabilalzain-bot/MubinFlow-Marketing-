@@ -268,10 +268,10 @@ Documents: keyword-map.
 
 #### `website`
 Website: available.
-Documents: assessment-website, landing-page-build, qa-report, cro-audit,
-website-brief, website-concept, concept-preview, concept-cards, card-preview,
-council-record, website-concept-pictures, website-motion-choice, website-copy,
-website-visuals, website-design, website-motion, website-build, website-launch.
+Documents: assessment-website, qa-report, cro-audit, website-brief,
+website-concept, concept-preview, concept-cards, card-preview, council-record,
+website-concept-pictures, website-motion-choice, website-copy, website-visuals,
+website-design, website-motion, website-build, website-launch.
 
 #### `logo-identity`
 Logo and identity: available.

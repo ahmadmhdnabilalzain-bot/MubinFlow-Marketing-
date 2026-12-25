@@ -1588,8 +1588,7 @@ export const MARKETING_PIECE_STARTS_WHEN = {
 } as const;
 
 /** What a document that has reached a status starts, by its key. */
-export const MARKETING_STARTS_ON = {
-} as const;
+export const MARKETING_STARTS_ON = {} as const;
 
 /** The documents each campaign of a released paid plan starts. */
 export const MARKETING_CAMPAIGN_DOCUMENTS = [

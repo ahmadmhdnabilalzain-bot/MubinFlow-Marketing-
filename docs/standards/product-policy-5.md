@@ -22,16 +22,6 @@ Row: campaign-build needs keyword-map (signed-off).
 When: the campaign is a search campaign.
 Holds when in scope: paid-search.
 
-#### `page-carries-copy`
-Row: landing-page-build needs copy-deliverable (signed-off).
-When: the page carries a piece's copy.
-Holds when in scope: the producing agent only.
-
-#### `page-carries-designs`
-Row: landing-page-build needs design-deliverable (signed-off).
-When: the page carries a piece's designs.
-Holds when in scope: the producing agent only.
-
 #### `win-plan-needed`
 Row: agency-recommendation needs win-plan (signed-off).
 When: the client bought more than social media.
@@ -284,3 +274,9 @@ Holds when in scope: the released plan says so.
 Row: client-report needs paid-report (signed-off).
 When: the client runs that channel.
 Holds when in scope: paid-social, paid-search.
+
+#### `logo-not-sold-alone`
+Row: arabic-brand-sheet needs marketing-strategy (signed-off).
+When: the client did not buy a logo alone.
+Holds when in scope: organic-social, paid, paid-social, paid-search,
+search-optimisation, search-keywords, website.
