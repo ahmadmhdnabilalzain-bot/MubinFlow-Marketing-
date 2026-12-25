@@ -367,11 +367,11 @@ tools:
       additionalProperties: false}
   - type: custom
     name: consult_answer
-    description: Answer a colleague's consult; only the colleague asked may. You
-      may consult others first.
+    description: "Answer a colleague's consult; only the colleague asked may. \
+      A ruling adds stands: true or false."
     input_schema: {type: object,properties:{client: *s1,consult: *s1,answer:
-      *s45,choice: *s27},required:[client,consult,answer],additionalProperties:
-      false}
+      *s45,choice: *s27,stands: *s10},required:[client,consult,answer],
+      additionalProperties: false}
   - type: custom
     name: talk_close
     description: "End your talk: settled, or ask again."

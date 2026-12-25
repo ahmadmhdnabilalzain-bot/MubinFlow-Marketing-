@@ -47,6 +47,9 @@ export const MarketingConsultAnswerInput = z.strictObject({
   consult: text(1, 120),
   answer: said,
   choice: z.number().int().min(0).optional(),
+  /** On a manager's ruling, and only there: false, the work does not
+   * stand and its maker acts on the ruling first. */
+  stands: z.boolean().optional(),
 });
 export type MarketingConsultAnswerInput =
   z.infer<typeof MarketingConsultAnswerInput>;

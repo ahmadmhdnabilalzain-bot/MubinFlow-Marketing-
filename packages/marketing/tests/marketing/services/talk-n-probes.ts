@@ -105,7 +105,8 @@ export async function attemptProbe(): Promise<Shown> {
     { note: "Still cold" })));
   // no attempt is left in the plan: the maker answers in words
   const say = async (by: string, n: string) => call((await moveOf(rig,
-    b.id, by)).host, "consult_answer", { consult: b.id, answer: n });
+    b.id, by)).host, "consult_answer", { consult: b.id, answer: n,
+    ...((await talkOf(rig, b.id)).ruler === by ? { stands: true } : {}) });
   for (const n of ["The light is warm.", "Look again, it is warm."]) {
     await say(ATTEMPT_MAKER, n);
     await close(rig, b.id, ATTEMPT_JUDGE, false, "No: it is cold.");

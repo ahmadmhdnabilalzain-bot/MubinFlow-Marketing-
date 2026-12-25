@@ -13,6 +13,7 @@ import {
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
+import { marketingActDue, marketingActedBy } from "./talks-acted";
 import { refusal } from "./toolhost-refusal";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingEffortBook } from "./effort";
@@ -272,9 +273,22 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
       && (got.record.options?.length ?? 0) <= i.choice) {
       return marketingRefuse("bad-input", "choice is not one of the options");
     }
+    const due = marketingActDue(got.record, run.agent);
+    const rules = !due && got.record.ruler === run.agent;
+    if (rules && i.stands === undefined) {
+      return marketingRefuse("bad-input", "a ruling says whether the work "
+        + 'stands: {"consult", "answer", "stands": true or false}');
+    }
+    if (!rules && i.stands !== undefined) {
+      return marketingRefuse("bad-input", "only a manager's ruling says "
+        + "whether the work stands");
+    }
+    const acted = due
+      ? await marketingActedBy(tx, got.record, i.answer, now) : null;
+    if (acted?.bad !== undefined) return acted.bad;
     return apply(tx, env, i.consult, now, [i.consult], (t) =>
-      t.ruler === run.agent
-        ? marketingTalkRule(t, run.agent, i.answer, now)
+      acted?.move !== undefined ? acted.move : rules
+        ? marketingTalkRule(t, run.agent, i.answer, now, i.stands)
         : marketingTalkAnswer(t, run.agent, i.answer, now),
     i.choice === undefined ? {} : { choice: i.choice });
   });
