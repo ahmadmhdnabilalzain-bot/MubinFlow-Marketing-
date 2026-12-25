@@ -113,7 +113,7 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
     + l.records.map((r) => `${r.record.id} (${r.record.asker} with `
       + `${r.record.to}, job ${r.record.jobNumber ?? "not told"}, waits for `
       + `${marketingTalkWaits(r.record).join(", ") || (r.record.was
-        ? `a person: ${Object.values(r.record.was)} left the roster`
+        ? `nobody: ${Object.values(r.record.was)} left the roster`
         : `${r.record.asker} to ask it anew`)})`).join("; ");
 }
 

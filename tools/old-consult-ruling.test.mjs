@@ -121,8 +121,9 @@ for (const state of ['open', 'answered']) {
 
 /** What the operations manager has been told: its talks and its tasks. */
 async function told(store) {
-  const t = (await store.list(C, 'consult', (c) => c.channel
-    === 'escalation' && c.to === 'operations-manager')).records;
+  // the manager answers it, or confirms it where its word releases
+  const t = (await store.list(C, 'consult', (c) => c.channel === 'escalation'
+    && [c.asker, c.to].includes('operations-manager'))).records;
   const k = (await store.list(C, 'task', (x) => x.agent
     === 'operations-manager' && x.state === 'queued')).records;
   return { talks: t.map((r) => r.record), tasks: k.length };

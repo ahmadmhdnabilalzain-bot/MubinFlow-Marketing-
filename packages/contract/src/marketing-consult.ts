@@ -140,6 +140,8 @@ export const MarketingConsult = z.strictObject({
    * were stored. A roster seat stands in their place above. */
   was: z.strictObject({ asker: text(1, 120), to: text(1, 120) })
     .partial().optional(),
+  /** Of an old record: the confirmed talk that settled it. */
+  settledBy: boundedText(1, 120, "id").optional(),
 }).superRefine((c, ctx) => {
   const done = c.state !== "open";
   const has = c.answer !== undefined && c.answeredAt !== undefined;

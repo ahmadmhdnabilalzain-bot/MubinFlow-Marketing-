@@ -15,7 +15,7 @@ import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
 import {
   marketingTalkAnewId, marketingTalkOldOwed, marketingTalkOldStuck,
 } from "./talks-before";
-import { marketingTalkStuck } from "./talks-alarm";
+import { marketingTalkSettle, marketingTalkStuck } from "./talks-alarm";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
@@ -99,9 +99,12 @@ async function askAnew(store: MarketingStore, client: string,
   now: string): Promise<number> {
   const l = await store.list(client, "consult");
   const all = l.ok ? l.records.map((r) => r.record) : [];
-  for (const { talk, says } of await marketingTalkOldStuck(store, all)) {
+  const stuck = await marketingTalkOldStuck(store, all);
+  for (const { talk, says, releases } of stuck) {
+    if (releases && await marketingTalkSettle(store, talk)) continue;
     const { period } = await whereAsked(store as Tx, talk, now);
-    await marketingTalkStuck(store, client, talk.id, says, { now, period });
+    await marketingTalkStuck(store, client, talk.id, says,
+      { now, period }, releases);
   }
   let done = 0;
   // a seat that left the roster can ask nothing: the talk stays held

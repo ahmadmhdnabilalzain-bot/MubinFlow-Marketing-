@@ -82,7 +82,7 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
       return row ? asRecord(row.record) : null;
     });
     if (bad2) return bad2;
-    if (marketingTalkEmpty(c, k.record)) {
+    if (marketingTalkEmpty(c, k.record, version !== null)) {
       return no("invalid-record", MARKETING_TALK_EMPTY);
     }
     const talk = version === null
