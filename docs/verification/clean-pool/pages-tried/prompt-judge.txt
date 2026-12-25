@@ -1,0 +1,17 @@
+You are judging two plans for the product page of a website for a business in
+the United Arab Emirates. Two different planners wrote them from the same firm
+sheet. Read <scratch>/firm-a.md, then <scratch>/plans/product-a-P.md and
+<scratch>/plans/product-a-Q.md. Read no other file. Start no sub-agent.
+
+Judge by meaning, not by length or polish: put yourself in the place of the
+real person who would land on this page in the UAE, and ask which plan, if
+built, would serve that person better and lose the firm fewer customers. For
+each plan say: what it gets right that the other misses; what it misses or gets
+wrong; any fact it invented that is not in the sheet; anything in it that would
+be wrong or odd in the UAE. Then give each a score out of 10 and name the
+better plan, or say they are equal, with the two or three reasons that decided
+it. Also list anything BOTH plans missed that the visitor would need.
+
+Save the verdict (at most 450 words) with the Write tool to
+<scratch>/verdicts/product-a.md and reply with one line: the better plan's
+letter (P, Q or equal) and the two scores.

@@ -41,8 +41,11 @@ The same five, read for what is sold:
   colleague. 5 who teaches, what paper you receive and who issues it.
 
 Price is asked inside 2 and again inside 5. Here a hidden price is asked
-for on WhatsApp within the minute, so give it, or say what sets it and how
-fast the figure comes.
+for on WhatsApp within the minute, so give it early, or say what sets it
+and how fast the figure comes. Inside 4 sits "how do I start": who sets
+it up, how long to the first use or to the door, courier days and the
+rush before Eid counted in. Inside 5 sits "and if it goes wrong": late,
+faulty, does not fit, not what was shown.
 
 ## Pictures (the owner's rule)
 
@@ -61,7 +64,9 @@ fast the figure comes.
 The visitor can say what it is, what it changes for them and what it
 costs or what sets the cost, and knows the next step. One step: the action
 that fits this product (order, book a showing, ask the price), by WhatsApp
-or a call first, with this product's name already in the message.
+or a call first, with this product's name already in the message and a
+place for what the firm asks first (the date needed, the size of the
+fleet, the emirate). Say they may write before they know all of it.
 
 ## On it
 
@@ -71,12 +76,15 @@ and how long that takes; the one action; what to do when it is sold out
 or closed; its own title and link picture, since the link is passed on.
 
 May: one other product, where the buyer truly chooses between two; a true
-named quote; sizes, materials and care as the client gave them.
+named quote; sizes, materials and care as the client gave them; a way to
+try before paying (a showing, a sample of the cloth, a tasting, a first
+class), only where the client offers it.
 
 Never: a feature list in place of an answer (B38); a stage with no real
-feature behind it; a sample screen with foreign names, currency or phone
-numbers; a claim for health, food, money or children that is not in the
-client's own words; a paragraph shared with a sister page.
+feature behind it, or the owner's question kept as a heading over a blank; a
+sample screen with foreign names, currency or phone numbers; a claim for
+health, food, money or children that is not in the client's own words; a
+paragraph shared with a sister page.
 
 ## Proof that counts
 
@@ -96,12 +104,16 @@ product does (who can see, what is recorded); never a badge.
 - For a course: who teaches, dates, the place or the link, the paper
   given at the end and who issues it, what happens if a learner cancels.
 - For all: the price or what sets it; which emirates; who answers the
-  WhatsApp line and when; the buyer's own word for the product.
+  WhatsApp line and when; the buyer's own word for the product; what
+  buyers wrongly expect it to do or include; what happens when it is
+  late, faulty or wrong; how a buyer can try it first.
 
 ## On a phone
 
 The link arrives in a chat: the first screen answers question 1 with no
-scroll and no press. Callouts are part of the crop, large enough to read;
+scroll and no press, by showing the thing itself; a price and a button
+with no product above them answer nothing.
+Callouts are part of the crop, large enough to read;
 a wide screen shot shrunk to a phone answers nothing. The action stays in
 reach without covering the picture (C88).
 

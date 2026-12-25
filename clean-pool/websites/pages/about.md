@@ -16,23 +16,30 @@ they could verify.
 
 ## Their questions, in this order
 
-1. Are you real, licensed, and here? Since when?
-2. Who is behind it: whom will I speak to or meet?
-3. Why do you do it this way, and what do I gain from that?
+1. What do you do, and for whom? One line: this page is also opened
+   cold, by someone who was only sent the link.
+2. Who is behind it, and why do they do it this way? What do I gain?
+3. Are you real, licensed, and here? Since when?
 4. Have you done this for someone like me?
-5. What are you like to deal with: which languages, which hours, how
-   fast an answer?
+5. What are you like to deal with: which languages, which hours, who
+   comes to my home or sees my details, how fast an answer?
 6. How do I reach that person?
 
-Question 1 is first because here it is asked first: many firms are young,
-many serve from another emirate, and a buyer has met sites with no firm
-behind them. History, where it matters, answers 3, never 1.
+Question 3 is answered from the first screen on, as plain facts beside the
+answers to 1 and 2: the licence line (one line, never a block), the place,
+the year. It is never a heading. "A real, licensed firm" said aloud sounds
+like a firm that has been doubted. The reason in question 2 is the firm's
+best argument (nine years running the very yard the product serves); it
+leads and is not folded away. History belongs to 2 or nowhere.
 
 ## What it must settle, and the one next step
 
 The visitor can say: "I know who this is, and they are who they say."
 One step: speak to the named person, by WhatsApp or a call; or go back to
 the product or price they came from, which the page keeps one press away.
+The product's choices, prices and order steps stay on their own pages,
+each one press away by name; the message to the firm names what the
+visitor was looking at. Say "the owner answers" only if she does.
 
 ## On it
 
@@ -77,7 +84,11 @@ logos of software the firm uses, a map of the world.
   firm does should not stray beyond those activities; ask if unsure.
 - Whom a customer really meets or hears on the phone, their name as they
   write it, their role, and a real photograph, or their choice to show
-  none.
+  none. Ask separately whether they wish to be NAMED: an owner, and
+  often a woman owner, may want her work shown and her name kept off.
+- In a trade that enters homes or handles private things (measuring,
+  cleaning, care, repairs): who comes, and what the customer may ask for,
+  such as a woman to measure. Say it on the page when it is true.
 - Why they began and what they refuse to do, told aloud in the talk; the
   writer keeps their phrases.
 - The real place: a photograph of the entrance, the area, the landmark
@@ -89,9 +100,9 @@ logos of software the firm uses, a map of the world.
 ## On a phone
 
 Most arrive from a map listing or a social profile, on a phone, with one
-doubt. The first screen answers questions 1 and 2: the name, the licence
-line, the place, the person, and a press to call. The story comes after
-and may be opened by those who want it.
+doubt. The first screen says what the firm does and who is behind it,
+with the licence line and the place beside them and a press to call.
+The longer story follows for those who want it.
 
 ## In Arabic
 
@@ -114,7 +125,8 @@ and may be opened by those who want it.
 
 ## The one-minute check
 
-1. In ten seconds, find the licence number, a person's name and a place.
+1. In ten seconds, find what the firm does, the licence number, a person
+   and a place.
 2. Swap in a rival's name. Is any sentence now false? If none, rewrite.
 3. Count sentences about the firm against sentences about what a customer
    gains from it. The second must not lose.

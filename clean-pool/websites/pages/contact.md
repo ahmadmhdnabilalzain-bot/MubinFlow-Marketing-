@@ -19,28 +19,38 @@ standing or in a car, and want it over in seconds.
 4. If I write, who answers, in which language, and by when?
 5. What will you ask of me?
 
+The first words still say whose page this is and what the firm does: some
+arrive from a search and have seen no other page.
+
 ## What it must settle, and the one next step
 
 They have reached the firm, or know the hour at which they will be
 answered. One step: the fastest live road at this moment. In opening
 hours that is WhatsApp or a call. Outside them, the page says when the
-message will be read; it does not pretend someone is there.
+message will be read; it does not pretend someone is there. A customer
+with a live problem gets a live road too, never an email address alone;
+if their trouble comes before opening time, say what to do then.
 
 ## On it
 
 Must:
 - The phone as a link that dials, written +971 and in full.
-- WhatsApp with a first line written for them. The page says it opens
-  WhatsApp and they press send (B67).
+- WhatsApp with a first line written for them, which fits any matter
+  ("Hello, I have a question about ...") or is one line a road: a line
+  that says "I would like to order" is wrong for someone chasing an
+  order. The page says it opens WhatsApp and they press send (B67).
 - Hours by named day, the Friday midday break if there is one, and the
   hours for Ramadan and public holidays while they apply.
 - The address as a driver is told it: emirate, area, street, building,
   floor, the landmark, the entrance, where to park. A link that opens the
   pin in the visitor's own map app.
 - For a firm that goes to the customer: the areas served, by name.
-- The languages answered.
+- The languages answered, and the switch to the other language in view.
 - An email address for those who need an answer in writing; companies do.
 - The licence line in the footer, as on every page.
+- For a site that sells: the road for a complaint, with a way to follow
+  one up, and the seller's licence details and address in view
+  (`legal.md`, trade law art. 6.7 and 6.9).
 
 May: a short form; a separate road for complaints and for existing
 orders; a photograph of the entrance or sign; a time to be called back.
@@ -60,9 +70,12 @@ Never:
 
 ## The form, if there is one
 
-Ask the least that lets a person answer: a name, a phone number, the
-matter. Each further field costs enquiries. It says where the message
-goes and when it is read, and it does what the privacy page says. It
+Ask the least that lets a person answer in one go: a name, a phone
+number, the matter, and what this trade always asks next (the emirate,
+the number of buses). Each further field costs enquiries. A buyer who
+must have it in writing may leave an email and choose the reply language.
+It says where the message goes and when it is read, and it does what the
+privacy page says. It
 posts to the client's own account (B54). Building: `build/enquire.md`;
 its words: `words/` (buttons-forms).
 
@@ -89,7 +102,8 @@ page undoes every other page.
 ## On a phone
 
 This is a phone page before it is anything else. Call, WhatsApp and the
-pin are real links under the thumb, on the first screen. The phone field
+pin are real links under the thumb, on the first screen; the phone number
+never sits below the hours. The phone field
 opens the number keys and takes 05x as well as +971. Show today's hours
 by name; a computed "open now" is wrong on the first holiday. Works on a
 weak signal: no heavy map, nothing to wait for.
