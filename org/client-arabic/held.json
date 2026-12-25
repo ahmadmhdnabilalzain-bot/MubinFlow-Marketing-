@@ -656,6 +656,11 @@
    ],
    "english-and-arabic": [
     "English and Arabic"
+   ],
+   "tick-where-you-want-to-post": [
+    "Tick where you want to post and give each handle. ",
+    "On Instagram and Facebook, each post ",
+    "is also shared as a story."
    ]
   },
   "app-pages": {
@@ -891,9 +896,6 @@
    "lines.direction-silence": [
     "We did not hear from you, so we are using the idea we recommended: ",
     "{idea}"
-   ],
-   "lines.answer": [
-    "{answer}"
    ],
    "lines.comment-noted": [
     "We have your note. Your post is unchanged: approve it, or tell us ",
@@ -1179,6 +1181,27 @@
    "ui.hint": [
     "Tell us what to change. Each post has one free round of ",
     "changes."
+   ],
+   "lines.payment": [
+    "Your brief is confirmed. Pay for your content package ",
+    "to start."
+   ],
+   "lines.revision-used": [
+    "This post has had its free round of changes. We would be ",
+    "glad to make you a new post instead."
+   ],
+   "lines.delivery": [
+    "All your posts are approved. Download your content ",
+    "package from your order page. It holds every post, its ",
+    "pictures, a schedule and a short guide on using them. ",
+    "We schedule each one on the accounts you connect."
+   ],
+   "guide.steps_title": [
+    "To post one yourself elsewhere"
+   ],
+   "guide.own": [
+    "Once you approve a post, we schedule it on the accounts ",
+    "you connect. Every post is yours to use as you wish."
    ]
   },
   "ads-order": {
@@ -1209,31 +1232,30 @@
    ]
   },
   "intake-website": {
-   "q.exports": [
-    "Would you like a video file of a moving scene to keep in your ",
-    "hand-off folder? Name the format (MP4 or WebM), the width (1280 ",
-    "or 1920) and the frames a second (24, 30, 60 or 120). Big, fast ",
-    "files make the build much longer and heavier (1920 at 120 is the ",
-    "most we make). Say none if you do not need one."
+   "q.annoys": [
+    "What annoys them about doing it that way?"
    ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
     "and who decides? A few words or a voice note is enough."
    ],
-   "q.today": [
-    "Before they come to you, what do those buyers use or do ",
-    "today?"
+   "q.enquiries": [
+    "Where should enquiries from the site's forms go? Give an ",
+    "e-mail address, and a WhatsApp number if you want it as the ",
+    "site's WhatsApp button. With no e-mail address they go to your ",
+    "account's e-mail. Who answers them?"
    ],
-   "q.annoys": [
-    "What annoys them about doing it that way?"
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
    ],
    "q.proof": [
     "What can you show for it? A review, a photo, a number or ",
     "a finished job is enough."
    ],
-   "q.notReady": [
-    "Is anything not ready yet that we must not talk about? ",
-    "Say nothing if all is ready."
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
    ]
   },
   "fx-marquee": {
@@ -1815,6 +1837,14 @@
    "fix.store-price-mismatch": [
     "Make the markup read the same price the shopper ",
     "sees."
+   ],
+   "report.gsc.none": [
+    "Google Search Console is not connected, so there are no ",
+    "clicks, impressions or positions to show."
+   ],
+   "report.gsc.failed": [
+    "Google Search Console is connected but could not be read this ",
+    "month, so no figures are shown."
    ]
   },
   "site-frame": {
@@ -2425,6 +2455,11 @@
   "ads-preview": {
    "film": [
     "the film is not shown here: {link}"
+   ]
+  },
+  "social-report-roi": {
+   "enquiriesNone": [
+    "Enquiries: not measurable yet."
    ]
   }
  }

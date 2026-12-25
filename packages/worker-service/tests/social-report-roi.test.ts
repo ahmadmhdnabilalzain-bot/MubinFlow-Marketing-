@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { marketingClientLine, marketingClientLineHeld }
+  from "@payroll/contract";
 import { queuedMessages } from "../src/client-messages";
 import { roiReport } from "../src/social-report-roi";
 import { piece, rig } from "./schedule-kit";
@@ -12,6 +14,7 @@ const D = { posts: null, reach: 50, impressions: null, engagements: null,
   clicks: null, followers: null };
 const MONEY = /revenue|sales?\b|profit|\bROI\b|AED|return on|earned you/i;
 const AR_MONEY = /إيراد|مبيعات|أرباح|عائد/;
+const HELD = marketingClientLine("social-report-roi.enquiriesNone").en;
 
 describe("the report sets measurable figures beside what we posted", () => {
   const w = roiReport(G, T, D);
@@ -28,8 +31,9 @@ describe("the report sets measurable figures beside what we posted", () => {
     expect(w.en).toContain("cannot show that a post caused an enquiry");
     expect(w.ar).toContain("لا تثبت");
   });
-  it("keeps the Arabic free of English words", () => {
-    expect(w.ar).not.toMatch(/[A-Za-z]{2,}/);
+  it("keeps the Arabic free of English words, save the held line", () => {
+    expect(w.ar).toContain(HELD);
+    expect(w.ar.replace(HELD, "")).not.toMatch(/[A-Za-z]{2,}/);
   });
 });
 
@@ -37,7 +41,10 @@ describe("what cannot be known yet is said plainly", () => {
   it("enquiries are not measurable and nothing asks for a number", () => {
     const w = roiReport(G, T, D);
     expect(w.en).toContain("Enquiries: not measurable yet");
-    expect(w.ar).toContain("الاستفسارات: لا يمكن قياسها بعد");
+    // this line changed after the gate run: held, so English (4wa)
+    expect(marketingClientLineHeld("social-report-roi.enquiriesNone"))
+      .toBe(true);
+    expect(w.ar).toContain(HELD);
     expect(w.en).not.toMatch(/\b0 enquiries|tell us|send us/);
   });
   it("no platform figure is not measurable yet, never zero reach", () => {

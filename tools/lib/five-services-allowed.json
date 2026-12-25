@@ -90,6 +90,40 @@
    "an approved Arabic line, hidden until its set is judged again"
  },
  "files": {
+  "org/client-arabic/records/client_services.tools.json": [
+   ["approved","\"en\": \"Company Profile & Business Kit\""]
+  ],
+  "org/client-arabic/records/client_services.json": [
+   ["approved","\"en\": \"Company Profile & Business Kit\""]
+  ],
+  "org/client-arabic/records/client_service-chats.tools.json": [
+   ["approved","\"id\": \"client.service-chats.name.ugc\","],
+   ["approved","\"ar\": \"محتوى صنّاع المحتوى (UGC)\","],
+   ["approved","\"en\": \"UGC\""],
+   ["approved","\"id\": \"client.service-chats.name.videography\","],
+   ["approved","\"en\": \"Videography\""]
+  ],
+  "org/client-arabic/records/client_service-chats.json": [
+   ["approved","\"id\": \"client.service-chats.name.ugc\","],
+   ["approved","\"ar\": \"محتوى صنّاع المحتوى (UGC)\","],
+   ["approved","\"en\": \"UGC\""],
+   ["approved","\"id\": \"client.service-chats.name.videography\","],
+   ["approved","\"en\": \"Videography\""]
+  ],
+  "org/client-arabic/records/client_print-labels.tools.json": [
+   ["approved","\"en\": \"Company profile\""]
+  ],
+  "org/client-arabic/records/client_print-labels.json": [
+   ["approved","\"en\": \"Company profile\""]
+  ],
+  "org/client-arabic/records/client_brand-guide.tools.json": [
+   ["approved","\"en\": \"Cover banner\""],
+   ["approved","\"en\": \"bilingual: Bilingual signage and covers\""]
+  ],
+  "org/client-arabic/records/client_brand-guide.json": [
+   ["approved","\"en\": \"Cover banner\""],
+   ["approved","\"en\": \"bilingual: Bilingual signage and covers\""]
+  ],
   "org/motion-notes/871a4a9aa9df54119ce82a9e70784b*": [
    ["third",
     "\"on the HiHello website, showcasing digi",

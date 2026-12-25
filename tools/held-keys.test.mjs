@@ -47,3 +47,13 @@ test('4wa: a screen listed as held has a reason and waiting lines', () => {
     }
   }
 });
+
+// A line that is only slots has nothing to translate, and as a pattern
+// it matches every sentence: the Arabic check then sees nothing.
+test('4wa: every held line has words of its own', () => {
+  const bare = Object.entries(read('held.json').lines).flatMap(([g, d]) =>
+    Object.entries(d).filter(([, parts]) => !/\p{L}{2}/u.test(
+      [parts].flat().join('').replace(/\{\w+\}/g, '')))
+      .map(([k]) => `${g}.${k}`));
+  assert.deepEqual(bare, []);
+});

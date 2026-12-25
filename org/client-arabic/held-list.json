@@ -7,11 +7,16 @@
  ],
  "screens": {
   "/start/social": {
-   "groups": ["app-start-social"],
+   "groups": [
+    "app-start-social"
+   ],
    "why": "new package words; no paid Arabic check before launch (4wa)"
   },
   "/client/chat": {
-   "groups": ["app-start-social", "service-chats"],
+   "groups": [
+    "app-start-social",
+    "service-chats"
+   ],
    "why": "new service names; no paid Arabic check before launch (4wa)"
   }
  },
@@ -220,6 +225,7 @@
   "app-start-social.price-later",
   "app-start-social.six-posts-a-week",
   "app-start-social.three-posts-a-week",
+  "app-start-social.tick-where-you-want-to-post",
   "brand-guide.t045",
   "brand-guide.t046",
   "brand-guide.t047",
@@ -348,7 +354,7 @@
   "intake-search-optimisation.q.today",
   "intake-website.q.annoys",
   "intake-website.q.buyer",
-  "intake-website.q.exports",
+  "intake-website.q.enquiries",
   "intake-website.q.notReady",
   "intake-website.q.proof",
   "intake-website.q.today",
@@ -466,6 +472,8 @@
   "search.geo.no",
   "search.geo.pages",
   "search.geo.question",
+  "search.report.gsc.failed",
+  "search.report.gsc.none",
   "search.themes.audit",
   "search.themes.basis",
   "search.themes.brief",
@@ -502,6 +510,7 @@
   "site-frame.wrongEmail",
   "site-frame.wrongMessage",
   "site-frame.wrongName",
+  "social-report-roi.enquiriesNone",
   "social.direction.choose",
   "social.direction.chosen",
   "social.direction.lead",
@@ -509,6 +518,8 @@
   "social.direction.pick",
   "social.direction.send",
   "social.direction.title",
+  "social.guide.own",
+  "social.guide.steps_title",
   "social.learnt.confirmed",
   "social.learnt.empty",
   "social.learnt.facts",
@@ -517,9 +528,9 @@
   "social.learnt.right",
   "social.learnt.said",
   "social.learnt.title",
-  "social.lines.answer",
   "social.lines.buyer-ask",
   "social.lines.comment-noted",
+  "social.lines.delivery",
   "social.lines.direction-choose",
   "social.lines.direction-choose-wait",
   "social.lines.direction-chosen",
@@ -537,9 +548,11 @@
   "social.lines.month-reminder",
   "social.lines.month-reminder-wait",
   "social.lines.month-silence",
+  "social.lines.payment",
   "social.lines.preview-wait",
   "social.lines.reminder-wait",
   "social.lines.revised-wait",
+  "social.lines.revision-used",
   "social.lines.script-approved",
   "social.lines.script-ready",
   "social.lines.script-returned",

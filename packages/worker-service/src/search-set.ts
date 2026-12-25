@@ -6,7 +6,8 @@
 // stands in its place. Pure: it fetches and writes nothing.
 import {
   marketingClientArabicLines, marketingClientArabicShown,
-  marketingClientLine, marketingClientLineHeld, type MarketingLang,
+  marketingClientLine, marketingClientLineHeld,
+  marketingClientShownLines, type MarketingLang,
 } from "@payroll/contract";
 import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import held from "../../../org/client-arabic/held.json";
@@ -69,8 +70,8 @@ const wordsId = (id: string) => id;
 const line = (id: string, vars = {}): Words =>
   marketingClientLine(`search.${id}`, vars);
 
-const hasLine = (id: string) =>
-  store().some((l) => l.id === `client.search.${id}`);
+const hasLine = (id: string) => marketingClientShownLines("search")
+  .some((l) => l.id === `client.search.${id}`);
 
 /** One line with its own names in each language: the Arabic is the
  * gated Arabic once the group passes, else the English (4me). */
@@ -142,7 +143,7 @@ const ARABIC = /[\u0600-\u06FF]/;
 
 /** Whether an order in Arabic only can be written whole today: both
  * groups passed the gate and none of the order's words is still held. */
-const HELD = /^(title|fix|themes|geo)\./;
+const HELD = /^(title|fix|themes|geo|pages)\./;
 export const arabicAloneReady = (): boolean =>
   marketingClientArabicShown("search")
   && marketingClientArabicShown("search-weekly")
@@ -190,9 +191,15 @@ export function setProblems(s: ChangeSet): string[] {
 function pageProblems(pages: PageToWrite[], langs: MarketingLang[]) {
   const out: string[] = [];
   const arabic = new Map(store().map((l) => [l.id, l.ar]));
+  const alone = langs.includes("ar") && !langs.includes("en");
   for (const p of pages) {
-    const lost = langs.includes("ar") ? p.needs.filter((n) => !ARABIC.test(
-      arabic.get(`client.search.${n}`) ?? "")) : [];
+    const held = p.needs.filter((n) =>
+      marketingClientLineHeld(`search.${n}`));
+    const lost = langs.includes("ar") ? p.needs.filter((n) =>
+      !held.includes(n) && !ARABIC.test(
+        arabic.get(`client.search.${n}`) ?? "")) : [];
+    if (alone && held.length > 0) out.push(`page ${p.id}: the Arabic of `
+      + `${held.join(", ")} is not yet written`);
     if (langs.includes("en")
       && (p.title.en.trim() === "" || p.fix.en.trim() === "")) {
       out.push(`page ${p.id}: English is empty`);
@@ -255,7 +262,7 @@ export function packFiles(s: ChangeSet,
       .join("\n");
     const guide = [`# ${ws("guide.title")}`, "", ws("guide.intro"), "",
       ...[...s.items, ...pages].map((i, n) => `${n + 1}. ${
-        i.title[lang]}: ${ws("guide.step")}`), "", ws("guide.verify"), ""];
+        i.title[lang]}: ${ws("guide.step")}`), ""];
     files[`guide.${lang}.md`] = guide.join("\n");
   }
   files["change-set.json"] = JSON.stringify(onlyChosen(s, langs), null, 2)

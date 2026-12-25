@@ -16,6 +16,8 @@
 //        the open-source checkers alone, no seat, no spend; files the
 //        record and writes gated.json)
 //   node tools/arabic-gate.mjs gated   (gated.json from passing records)
+//   node tools/arabic-gate.mjs hold <group>   (lines not judged as they
+//        read now go to held.json, English; records are not touched)
 // Subjects: a guide id, `common`, `plain`, `messages:<file>:<prefix>`
 // (the strings of an apps/web messages file under a key prefix), or
 // `client:<group>` (a group of org/client-arabic/, the client-facing
@@ -25,6 +27,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { applyToFiles } from "./lib/arabic-apply.mjs";
+import { holdUnjudged } from "./lib/arabic-hold.mjs";
 import { runToolsTier, writeGated } from "./lib/arabic-tools-gate.mjs";
 import { withScope } from "./lib/judging-hold.mjs";
 
@@ -228,6 +231,13 @@ export const MARKETING_ARABIC_RECORDS: ArabicRecords = {${names.length ? "\n"
   return 0;
 }
 
+function hold(group) {
+  const out = holdUnjudged(group,
+    path.join(ROOT, "org/client-arabic"));
+  console.log(`${group}: ${out.length} held: ${out.join(", ")}`);
+  return 0;
+}
+
 export async function main(argv) {
   const { cmd, subject, flags } = parse(argv);
   if (cmd === "list") {
@@ -238,6 +248,7 @@ export async function main(argv) {
   }
   if (cmd === "verify") return verify();
   if (cmd === "gated") return writeGated();
+  if (cmd === "hold") return hold(subject);
   if (cmd === "index") return writeIndex();
   if (cmd === "lines") {
     for (const l of await linesOf(subject)) console.log(JSON.stringify(l));

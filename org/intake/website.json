@@ -193,16 +193,6 @@
      ]
     },
     {
-     "id": "tools",
-     "field": "tools",
-     "required": true,
-     "source": "client-onboarding/library/discovery/site-types.md",
-     "en": [
-      "Which tools must the site connect to: WhatsApp, booking,",
-      "CRM, payment, email? Say none if none."
-     ]
-    },
-    {
      "id": "language",
      "field": "language",
      "required": true,
@@ -210,19 +200,6 @@
      "en": [
       "Should the site be in English, Arabic or both? The",
       "Arabic will be Modern Standard Arabic."
-     ]
-    },
-    {
-     "id": "exports",
-     "field": "exports",
-     "required": false,
-     "source": "client-onboarding/library/discovery/site-types.md",
-     "en": [
-      "Would you like a video file of a moving scene to keep in your",
-      "hand-off folder? Name the format (MP4 or WebM), the width (1280",
-      "or 1920) and the frames a second (24, 30, 60 or 120). Big, fast",
-      "files make the build much longer and heavier (1920 at 120 is the",
-      "most we make). Say none if you do not need one."
      ]
     },
     {
@@ -311,8 +288,10 @@
      "required": true,
      "source": "client-onboarding/library/discovery/index.md",
      "en": [
-      "Where must form enquiries arrive (which email, WhatsApp",
-      "number or system), and who answers them?"
+      "Where should enquiries from the site's forms go? Give an",
+      "e-mail address, and a WhatsApp number if you want it as the",
+      "site's WhatsApp button. With no e-mail address they go to your",
+      "account's e-mail. Who answers them?"
      ]
     }
    ]

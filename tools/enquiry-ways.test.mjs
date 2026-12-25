@@ -1,0 +1,71 @@
+// Where enquiries arrive: the client's answer is used. A named e-mail
+// address takes the forms' mail, a named WhatsApp number is the site's
+// button, and no question asks for what code cannot give.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { buttonFaults, enquiryWays, enquiryWaysOf }
+  from './lib/enquiry-ways.mjs';
+import { inboxOf } from './lib/launch-print.mjs';
+
+test('a named address and number are read; nothing else is', () => {
+  assert.deepEqual(enquiryWays('Sales@Sample.ae and WhatsApp '
+    + '050 123 4567, Mariam answers'),
+  { email: 'sales@sample.ae', whatsapp: '971501234567' });
+  for (const n of ['+971 50 123 4567', '00971501234567', '971501234567']) {
+    assert.equal(enquiryWays(`WhatsApp ${n}`).whatsapp, '971501234567', n);
+  }
+  assert.equal(enquiryWays('واتساب 0501234567').whatsapp, '971501234567');
+  for (const none of ['WhatsApp, Mariam', 'call 050 123 4567', 'our CRM',
+    'WhatsApp +44 20 7946 0958', '', null]) {
+    assert.deepEqual(enquiryWays(none), { email: null, whatsapp: null },
+      String(none));
+  }
+});
+
+function orderWith(words) {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ew-')),
+    'intake.json');
+  fs.writeFileSync(file, JSON.stringify({ order: 'sample-co',
+    signedBy: 'Owner', clientConfirmedAt: '2026-12-25T10:00:00+04:00',
+    floor: { enquiries: { value: words } } }));
+  return { client: 'sample-co', intake: { kind: 'chat', file } };
+}
+
+test('the signed intake\'s answer is the launch inbox', () => {
+  const named = orderWith('Send them to desk@sample.ae');
+  assert.equal(enquiryWaysOf(named).email, 'desk@sample.ae');
+  assert.equal(inboxOf(named, { SITE_FORM_INBOX: 'team@host.ae' }),
+    'desk@sample.ae');
+  assert.equal(inboxOf(orderWith('WhatsApp, Mariam'), {}), null);
+});
+
+test('the named number must be the site\'s button, and the only one', () => {
+  const n = '971501234567';
+  const a = (to) => `<a href="https://wa.me/${to}">Message us</a>`;
+  assert.deepEqual(buttonFaults(a(n), n), []);
+  assert.deepEqual(buttonFaults('<p>No button</p>', null), []);
+  assert.match(buttonFaults('<p>No button</p>', n).join(), /needs a button/);
+  assert.match(buttonFaults(a(n) + a('971509999999'), n).join(),
+    /not the number/);
+});
+
+const site = JSON.parse(fs.readFileSync('org/intake/website.json', 'utf8'));
+const questions = site.stages.flatMap((s) => s.questions);
+const said = (q) => q.en.join(' ');
+
+test('no website question asks for what code cannot give', () => {
+  for (const id of ['exports', 'tools']) {
+    assert.equal(questions.find((q) => q.id === id), undefined, id);
+  }
+  for (const q of questions) {
+    assert.doesNotMatch(said(q), /\bCRM\b|video file|\b4K\b|3840/i, q.id);
+  }
+});
+
+test('the client is told where enquiries go with no address', () => {
+  assert.match(said(questions.find((q) => q.id === 'enquiries')),
+    /With no e-mail address they go to your account's e-mail/);
+});

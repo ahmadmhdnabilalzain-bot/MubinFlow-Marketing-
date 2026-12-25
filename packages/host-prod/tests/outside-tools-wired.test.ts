@@ -64,7 +64,8 @@ describe("the hold is wired into each order type", () => {
   it("website orders, at their paid step", async () => {
     const h = await aHost();
     const port = websiteOrders(h, { files: () => ({}), tools: {
-      picks: () => null, flow: null, jobNumberOf: () => "MF-1",
+      picks: () => null, flow: null, namedInbox: () => null,
+        jobNumberOf: () => "MF-1",
       port: () => ({ maySpend: async () => ({ ok: true }) }),
     } as never });
     need(false);
