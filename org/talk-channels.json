@@ -504,11 +504,9 @@
    "road": "tools",
    "gate": "tools",
    "built": true,
-   "rounds": 0,
-   "roundsWhy": "the drop stands: the writer answers once, no more",
    "opener": "quality-reviewer or graphic-designer, who dropped",
    "answerer": "the card writer",
-   "confirm": "the one who dropped confirms having the answer",
+   "confirm": "the dropper: has the agreement, or takes the drop back",
    "sites": [
     "tools/lib/cards-drop-talk.mjs",
     "tools/talk-probes/cards-drop.mjs"

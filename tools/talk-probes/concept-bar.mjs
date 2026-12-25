@@ -10,6 +10,7 @@ import { runWire } from '../lib/concept-wire.mjs';
 import { JUDGE_SYSTEM } from '../lib/bar-judge.mjs';
 import { EDIT_SYSTEM } from '../lib/edit-pass.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 const five = [1, 2, 3, 4, 5].map((n) => ({
   headline: `Bread number ${n} of the morning`, lead: 'Fresh each day',
@@ -32,7 +33,7 @@ function ranking(task) {
 export async function run({ lifts, stands = true }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-bar-'));
   const ask = async ({ system, task, model }) => {
-    let text = 'I have it.';
+    let text = had('I have it.');
     if (task.startsWith('Confirm or not.')) {
       text = JSON.stringify({ settled: lifts,
         words: lifts ? 'taken' : 'they still look alike' });

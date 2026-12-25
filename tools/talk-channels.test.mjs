@@ -81,7 +81,7 @@ test('a row with no rounds says why', () => {
 test('only the named rows differ from three rounds, each by name', () => {
   assert.deepEqual(LIST.channels.filter((r) => r.rounds !== undefined)
     .map((r) => [r.id, r.rounds]), [['override', 0], ['chat-reply', 2],
-    ['cards-drop', 0], ['intake-watch', 1]]);
+    ['intake-watch', 1]]);
 });
 
 test('every channel on the list has its confirmation built', () => {

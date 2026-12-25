@@ -1,28 +1,65 @@
-// The cards-drop talk: a card the reader or the ranker dropped is answered
-// once by its writer, the dropper confirms, and the drop stands.
+// The cards-drop talk: the writer of a dropped card agrees or objects, the
+// dropper confirms or holds, and after three rounds the manager rules
+// whether the drop stands.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { marketingTalkRuler } from
+  '../packages/engine/src/marketing/talks.ts';
 import { run } from './talk-probes/cards-drop.mjs';
 
-test('one talk for a writer\'s set of cards, and the drop stands',
+const drops = (rec) => rec.talks.filter((t) => t.channel === 'cards-drop');
+const moves = (t) => t.turns.map((x) => x.kind).filter((k) => k !== 'event');
+const out = (rec) => [...rec.readerDropped, ...rec.judgeDropped]
+  .map((x) => x.id);
+const count = (t, kind) => moves(t).filter((k) => k === kind).length;
+
+test('an agreeing writer costs two calls, and the drop stands',
   async () => {
     const { rec, asked } = await run();
-    const talks = rec.talks.filter((t) => t.channel === 'cards-drop');
-    assert.ok(talks.length);
-    for (const t of talks) {
+    assert.ok(drops(rec).length);
+    for (const t of drops(rec)) {
       assert.equal(t.state, 'confirmed');
-      assert.deepEqual(t.turns.map((x) => x.kind).filter((k) => k !== 'event'),
-        ['ask', 'answer', 'confirm']);
-      assert.ok(['quality-reviewer', 'graphic-designer'].includes(t.asker));
+      assert.deepEqual(moves(t), ['ask', 'answer', 'confirm']);
       assert.notEqual(t.asker, t.to);
     }
     // one call each way for a set, never one for each card
-    assert.equal(asked.length, talks.length * 2);
-    const keys = talks.map((t) => t.id);
-    assert.equal(new Set(keys).size, keys.length);
-    const dropped = [...rec.readerDropped, ...rec.judgeDropped];
-    assert.ok(dropped.every((x) => !rec.kept.some((k) => k.id === x.id)));
+    assert.equal(asked.length, drops(rec).length * 2);
+    assert.ok(out(rec).every((id) => !rec.kept.some((k) => k.id === id)));
   });
+
+test('a writer who objects and wins gets the card judged again',
+  async () => {
+    const agreed = await run();
+    const { rec } = await run({ agrees: false, stands: false });
+    for (const t of drops(rec)) {
+      assert.equal(t.state, 'confirmed');
+      assert.equal(t.stands, false);
+      // the engine's ruler: the lowest seat above both sides
+      assert.equal(t.turns.find((x) => x.kind === 'ruling').by,
+        marketingTalkRuler(t.asker, t.to));
+    }
+    // judged again, and no card written for it
+    assert.ok(drops(rec).some((t) => t.id.includes('-again-')));
+    assert.equal(rec.drafted <= agreed.rec.drafted, true);
+  });
+
+test('a writer who objects and loses leaves the drop standing',
+  async () => {
+    const { rec } = await run({ agrees: false, stands: true });
+    for (const t of drops(rec)) {
+      assert.equal(count(t, 'answer'), 3);
+      assert.equal(t.stands, true);
+    }
+    assert.ok(out(rec).every((id) => !rec.kept.some((k) => k.id === id)));
+  });
+
+test('a dropper who says no closes nothing: the talk goes on', async () => {
+  const { rec } = await run({ agrees: true, yes: false, stands: true });
+  for (const t of drops(rec)) {
+    assert.equal(count(t, 'answer'), 3);
+    assert.equal(count(t, 'ruling'), 1);
+  }
+});
 
 test('a silent writer is asked twice, then the run stops', async () => {
   await assert.rejects(run({ silent: true }), /talk/);
