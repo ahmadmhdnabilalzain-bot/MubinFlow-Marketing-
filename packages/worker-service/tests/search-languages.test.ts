@@ -1,12 +1,17 @@
 // LEDGER 5bf: the change set, the pack, the pages and the report of a
 // search order follow the languages the client chose, and no others.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { deliveryZip } from "../src/search-client";
 import { figuresText, noFacts } from "../src/search-report";
 import { newOrder, tick, type SearchPorts } from "../src/search-order";
 import {
   changeSetOf, packFiles, setProblems, type FindingIn,
 } from "../src/search-set";
+
+// the list of groups whose Arabic the gate approved, for this file
+const { gated } = vi.hoisted(() => ({ gated: [] as string[] }));
+vi.mock("../../../org/client-arabic/gated.json",
+  () => ({ default: { gated } }));
 
 const ARABIC = /[\u0600-\u06FF]/;
 const SITE = "https://client.example/";
@@ -43,8 +48,16 @@ describe("search follows the chosen languages", () => {
   });
   it("the report's figures are in the chosen languages only", () => {
     expect(figuresText(noFacts(), ["en"])).not.toMatch(ARABIC);
+    // the search group's Arabic waits for its gate run: English, never
+    // Arabic nobody approved
+    gated.splice(gated.indexOf("search"), gated.includes("search") ? 1 : 0);
+    expect(figuresText(noFacts(), ["ar"]))
+      .toBe(figuresText(noFacts(), ["en"]));
+    // approved (this test's stand-in for the gate's record): Arabic
+    gated.push("search");
     expect(figuresText(noFacts(), ["ar"])).toMatch(ARABIC);
     expect(figuresText(noFacts(), ["ar"])).not.toMatch(/Search Console is/);
+    gated.pop();
   });
   it("an order with no language answer stops and says why", async () => {
     const o = newOrder("S-1", "c1", SITE, false, BRIEF);

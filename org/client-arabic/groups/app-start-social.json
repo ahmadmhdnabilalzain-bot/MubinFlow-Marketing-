@@ -17,11 +17,6 @@
     "package-1": "Package 1",
     "package-2": "Package 2",
     "set-up-your-content": "Set up your content",
-    "tick-where-you-want-to-post": [
-      "Tick where you want to post and give each handle. ",
-      "On Instagram and Facebook, each post ",
-      "is also shared as a story."
-    ],
     "platforms": "Platforms",
     "handle": "Handle",
     "your-goal": "Your goal",
@@ -34,13 +29,6 @@
       "You can pay once your brief is confirmed."
     ],
     "saved": "Saved",
-    "we-have-your-choices-the-next": [
-      "We have your choices. The next step is a short ",
-      "chat about your photos, music and voice."
-    ],
-    "your-page-study-starts-once-payment": [
-      "Your page study starts once payment is received."
-    ],
     "there-is-no-order-to-set": "There is no order to set up yet.",
     "give-the-handle-for": "Give the handle for",
     "give-the-handle-not-a-link": "Give the handle, not a link, for",
@@ -48,10 +36,7 @@
     "choose-a-goal": "Choose a goal.",
     "choose-a-package": "Choose a package.",
     "this-order-is-already-set-up": "This order is already set up.",
-    "too-many-tries-please-wait-a": "Too many tries. Please wait a little.",
-    "this-could-not-be-saved-please": [
-      "This could not be saved. Please try again."
-    ]
+    "too-many-tries-please-wait-a": "Too many tries. Please wait a little."
   },
   "ar": {
     "instagram": "Instagram",
@@ -71,10 +56,6 @@
     "package-1": "الباقة 1",
     "package-2": "الباقة 2",
     "set-up-your-content": "إعداد المحتوى الخاص بك",
-    "tick-where-you-want-to-post": [
-      "حدّد المنصات التي تريد النشر عليها وأدخل اسم ",
-      "الحساب لكل منصة. وعلى إنستغرام وفيسبوك يُنشر كل منشور أيضًا قصةً."
-    ],
     "platforms": "المنصات",
     "handle": "اسم الحساب",
     "your-goal": "هدفك",
@@ -85,13 +66,6 @@
     "pay-now": "ادفع الآن",
     "you-can-pay-once-your-brief": "يمكنك الدفع بعد تأكيد الملخص.",
     "saved": "تم الحفظ",
-    "we-have-your-choices-the-next": [
-      "وصلتنا اختياراتك. الخطوة التالية محادثة قصيرة عن ",
-      "صورك وموسيقاك وصوتك."
-    ],
-    "your-page-study-starts-once-payment": [
-      "تبدأ دراسة صفحتك فور استلام الدفعة."
-    ],
     "there-is-no-order-to-set": "لا يوجد طلب لإعداده بعد.",
     "give-the-handle-for": "أدخل اسم الحساب لمنصة",
     "give-the-handle-not-a-link": "أدخل اسم الحساب، لا الرابط، لمنصة",
@@ -99,7 +73,6 @@
     "choose-a-goal": "اختر هدفًا.",
     "choose-a-package": "اختر باقة.",
     "this-order-is-already-set-up": "تم إعداد هذا الطلب من قبل.",
-    "too-many-tries-please-wait-a": "محاولات كثيرة. يرجى الانتظار قليلًا.",
-    "this-could-not-be-saved-please": "تعذّر الحفظ. يرجى المحاولة مرة أخرى."
+    "too-many-tries-please-wait-a": "محاولات كثيرة. يرجى الانتظار قليلًا."
   }
 }

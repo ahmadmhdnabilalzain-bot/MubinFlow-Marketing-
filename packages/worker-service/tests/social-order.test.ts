@@ -293,3 +293,11 @@ describe("no message promises a person of ours (4qp)", () => {
     }
   });
 });
+
+describe("the reply to a comment is sent as written (4zh)", () => {
+  it("is the same words in both, and refused when there are none", () => {
+    expect(socialLine("answer", { answer: "We open at 9." }))
+      .toEqual({ en: "We open at 9.", ar: "We open at 9." });
+    expect(() => socialLine("answer")).toThrow(/no answer/);
+  });
+});

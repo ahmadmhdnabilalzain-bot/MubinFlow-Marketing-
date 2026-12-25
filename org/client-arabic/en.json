@@ -154,32 +154,12 @@
   },
   "search": {
     "title.home-unreachable": "The home page could not be read",
-    "fix.home-unreachable": [
-      "Restore the home page; nothing else can be ",
-      "judged until it loads."
-    ],
     "title.page-error": "Pages that return an error",
-    "fix.page-error": [
-      "Restore each page, or redirect it to the page ",
-      "that replaced it."
-    ],
     "title.broken-link": "Internal links that lead nowhere",
-    "fix.broken-link": [
-      "Fix or remove each link, or redirect the old ",
-      "address."
-    ],
     "title.redirect-chain": [
       "Redirect chains of two or more hops"
     ],
-    "fix.redirect-chain": [
-      "Link straight to the final address; make old ",
-      "addresses redirect once."
-    ],
     "title.redirect-loop": "Redirects that loop forever",
-    "fix.redirect-loop": [
-      "Break the loop: each old address must end at ",
-      "one live page."
-    ],
     "title.redirect-temporary": [
       "Temporary redirects (302, 303, 307)"
     ],
@@ -187,39 +167,15 @@
       "Use a 301 or 308 where the move is permanent."
     ],
     "title.soft-404": "Missing pages that answer 200",
-    "fix.soft-404": [
-      "Return a real 404 or 410, or restore or ",
-      "redirect the page."
-    ],
     "title.soft-404-probe": "Any address answers 200",
-    "fix.soft-404-probe": [
-      "Make unknown addresses return 404; the server ",
-      "hides every error."
-    ],
     "title.orphan-page": [
       "Pages in the sitemap no page links to"
-    ],
-    "fix.orphan-page": [
-      "Link to each from a page that fits, or drop ",
-      "it from the sitemap."
     ],
     "title.no-https-redirect": [
       "The http address does not move to https"
     ],
-    "fix.no-https-redirect": [
-      "Redirect every http address to its https twin ",
-      "with a 301."
-    ],
     "title.robots-blocks-all": "robots.txt blocks every crawler",
-    "fix.robots-blocks-all": [
-      "Remove the blanket Disallow unless the site ",
-      "is meant to be hidden."
-    ],
     "title.robots-unreachable": "robots.txt could not be read",
-    "fix.robots-unreachable": [
-      "Make /robots.txt answer 200 or 404; a server ",
-      "error bars crawlers."
-    ],
     "title.robots-missing": "No robots.txt",
     "fix.robots-missing": [
       "Add a robots.txt that names the sitemap."
@@ -230,20 +186,8 @@
       "robots.txt."
     ],
     "title.sitemap-problems": "The sitemap has faults",
-    "fix.sitemap-problems": [
-      "Fix the entries named so the sitemap follows ",
-      "the protocol."
-    ],
     "title.sitemap-bad-urls": "Sitemap pages that fail or move",
-    "fix.sitemap-bad-urls": [
-      "List only live, final, indexable addresses in ",
-      "the sitemap."
-    ],
     "title.title-missing": "Pages with no title",
-    "fix.title-missing": [
-      "Give every page a unique title that names ",
-      "what it is."
-    ],
     "title.title-length": "Titles too short or too long",
     "fix.title-length": [
       "Keep titles between about 20 and 65 ",
@@ -254,15 +198,7 @@
       "Write a distinct title for each page."
     ],
     "title.desc-missing": "Pages with no meta description",
-    "fix.desc-missing": [
-      "Write a description of about 70 to 160 ",
-      "characters for each page."
-    ],
     "title.desc-length": "Descriptions too short or too long",
-    "fix.desc-length": [
-      "Keep descriptions between about 70 and 160 ",
-      "characters."
-    ],
     "title.desc-duplicate": "Pages that share a description",
     "fix.desc-duplicate": [
       "Write a distinct description for each page."
@@ -273,25 +209,13 @@
       "subject."
     ],
     "title.h1-multiple": "Pages with more than one h1",
-    "fix.h1-multiple": [
-      "Keep one h1 per page; use h2 and below for ",
-      "the rest."
-    ],
     "title.canonical-missing": "Pages with no canonical link",
     "fix.canonical-missing": [
       "Add a self-referencing canonical link to each ",
       "page."
     ],
     "title.canonical-offsite": "Canonical points to another site",
-    "fix.canonical-offsite": [
-      "Point the canonical at this site unless the ",
-      "page is a copy."
-    ],
     "title.canonical-elsewhere": "Canonical points to another page",
-    "fix.canonical-elsewhere": [
-      "Check that each of these pages is meant to ",
-      "defer to its canonical."
-    ],
     "title.noindex-home": [
       "The home page tells search engines to skip it"
     ],
@@ -306,10 +230,6 @@
     "title.no-structured-data": [
       "No structured data on the home page"
     ],
-    "fix.no-structured-data": [
-      "Add JSON-LD (Organization or LocalBusiness) ",
-      "to the home page."
-    ],
     "title.jsonld-invalid": [
       "Structured data that does not parse"
     ],
@@ -323,31 +243,11 @@
       "Add the fields named for each type."
     ],
     "title.hreflang-missing": "Arabic and English pages not tied",
-    "fix.hreflang-missing": [
-      "Add hreflang links between each English page ",
-      "and its Arabic twin."
-    ],
     "title.hreflang-faults": "hreflang links with faults",
-    "fix.hreflang-faults": [
-      "Each version must list itself and all others, ",
-      "with full addresses."
-    ],
     "title.hreflang-no-return": "hreflang with no link back",
-    "fix.hreflang-no-return": [
-      "Make each language version link back to the ",
-      "page that links to it."
-    ],
     "title.hreflang-language-code": "hreflang codes that are wrong",
-    "fix.hreflang-language-code": [
-      "Use a two-letter language, then an optional ",
-      "region: en, ar-AE."
-    ],
     "title.hreflang-no-x-default": [
       "English and Arabic with no x-default"
-    ],
-    "fix.hreflang-no-x-default": [
-      "Add an x-default alternate naming the page ",
-      "for everyone else."
     ],
     "title.hreflang-lang-mismatch": [
       "hreflang says one language, the page another"
@@ -356,11 +256,6 @@
       "Make the html lang match the hreflang code."
     ],
     "title.viewport-missing": "Pages with no viewport meta",
-    "fix.viewport-missing": [
-      "Add <meta name=\"viewport\" ",
-      "content=\"width=device-width, ",
-      "initial-scale=1\">."
-    ],
     "title.lang-missing": [
       "Pages with no lang on the html element"
     ],
@@ -377,15 +272,7 @@
       "Load every image and media file over https."
     ],
     "title.image-alt-missing": "Images with no alt attribute",
-    "fix.image-alt-missing": [
-      "Describe each meaningful image; use alt=\"\" ",
-      "for pure decoration."
-    ],
     "title.image-no-size": "Images with no width and height",
-    "fix.image-no-size": [
-      "Set width and height so the page does not ",
-      "jump as images load."
-    ],
     "title.image-heavy": "Images over 300 KB",
     "fix.image-heavy": [
       "Resize and compress; serve WebP or AVIF."
@@ -393,60 +280,24 @@
     "title.image-broken": "Images that do not load",
     "fix.image-broken": "Fix or remove each image address.",
     "title.no-contact-route": "No way to get in touch on home",
-    "fix.no-contact-route": [
-      "Put a phone number, WhatsApp link, email or ",
-      "form on the home page."
-    ],
     "title.lcp-slow": [
       "Slow Largest Contentful Paint on a phone"
     ],
-    "fix.lcp-slow": [
-      "Find what is largest above the fold and make ",
-      "it load first."
-    ],
     "title.cls-high": "Layout shifts while loading",
-    "fix.cls-high": [
-      "Reserve space for images, fonts and banners ",
-      "before they load."
-    ],
     "title.inp-slow": "Slow response to taps and clicks",
-    "fix.inp-slow": [
-      "Break up long scripts; defer what is not ",
-      "needed at first paint."
-    ],
     "title.page-heavy": "Heavy pages",
-    "fix.page-heavy": [
-      "Cut what is loaded: images, scripts, fonts ",
-      "and video."
-    ],
     "title.fps-low": "Choppy scrolling",
-    "fix.fps-low": [
-      "Look for heavy effects and large paints ",
-      "(software rendering here)."
-    ],
     "title.console-errors": "Script errors in the console",
     "fix.console-errors": "Fix the errors named.",
     "title.phone-overflow": "The phone page scrolls sideways",
-    "fix.phone-overflow": [
-      "Find the element wider than the screen and ",
-      "constrain it."
-    ],
     "title.browser-failed": "A page could not be measured",
     "fix.browser-failed": [
       "Check the page loads for a visitor with ",
       "scripts on."
     ],
     "title.arabic-missing": "No Arabic pages found",
-    "fix.arabic-missing": [
-      "Plan Arabic pages for the main journeys; have ",
-      "a person write them."
-    ],
     "title.arabic-unlinked": [
       "Arabic pages exist but are not linked"
-    ],
-    "fix.arabic-unlinked": [
-      "Add a visible language switch on every page ",
-      "to its twin."
     ],
     "title.arabic-lang": "Arabic pages not marked lang=ar",
     "fix.arabic-lang": [
@@ -463,57 +314,21 @@
     "title.arabic-mirror": [
       "Arabic layout does not look mirrored"
     ],
-    "fix.arabic-mirror": [
-      "Check the layout in right-to-left; fix ",
-      "elements that stay left."
-    ],
     "title.arabic-digits": [
       "Arabic pages mix two kinds of digits"
-    ],
-    "fix.arabic-digits": [
-      "Choose one digit style for the Arabic pages ",
-      "and apply it throughout."
     ],
     "title.arabic-unread": [
       "The Arabic has not been read by a machine ",
       "reader"
     ],
-    "fix.arabic-unread": [
-      "Run the Arabic check and the reader panel ",
-      "over these pages."
-    ],
-    "title.ai-robots-unreachable": [
-      "robots.txt cannot be read, so smart-search crawlers ",
-      "stay out"
-    ],
-    "fix.ai-robots-unreachable": [
-      "Make /robots.txt answer 200 or 404 so answer ",
-      "engines may read the site."
-    ],
     "title.ai-crawler-blocked": "A smart-search crawler is blocked",
-    "fix.ai-crawler-blocked": [
-      "Let the crawlers that fetch pages for answers ",
-      "read the public pages."
-    ],
     "title.ai-crawler-partly": [
       "A smart-search crawler is blocked on some pages"
     ],
-    "fix.ai-crawler-partly": [
-      "Open the pages that should be quoted to the ",
-      "crawlers that fetch for answers."
-    ],
     "title.ai-h1": "Pages without exactly one h1",
-    "fix.ai-h1": [
-      "Give each page one h1 that says what the page ",
-      "is about."
-    ],
     "title.ai-thin-html": [
       "Pages with very little text in the served ",
       "HTML"
-    ],
-    "fix.ai-thin-html": [
-      "Put the main text in the HTML itself, not ",
-      "only in scripts."
     ],
     "title.ai-answer-first": [
       "The first paragraph is too long to quote"
@@ -523,10 +338,6 @@
       "words."
     ],
     "title.ai-no-list": "No list or table on the page",
-    "fix.ai-no-list": [
-      "Set facts in a list or a table so they are ",
-      "easy to lift."
-    ],
     "title.ai-lang": "No language set on the page",
     "fix.ai-lang": [
       "Set lang on the html element (en or ar)."
@@ -541,17 +352,9 @@
     "title.ai-no-jsonld": [
       "The business is not stated in structured data"
     ],
-    "fix.ai-no-jsonld": [
-      "Add JSON-LD that names the business, its ",
-      "address and its services."
-    ],
     "title.ai-canonical": "No canonical link on the page",
     "fix.ai-canonical": "Add a canonical link to each page.",
     "title.ai-no-date": "No date on the page",
-    "fix.ai-no-date": [
-      "Show and mark up the date a page was last ",
-      "changed."
-    ],
     "sec.technical": "Technical health",
     "sec.onpage": "On-page search",
     "sec.local": [
@@ -567,33 +370,16 @@
     "set.title": [
       "Your search and smart-answer visibility change set"
     ],
-    "set.lead": [
-      "Each change below is written for your site, ",
-      "ranked by impact, with where it was seen."
-    ],
     "guide.title": "How to apply the changes",
-    "guide.intro": [
-      "We guide you; we do not host your site or ",
-      "sell domains. Give each change to whoever ",
-      "manages your site, in this order."
-    ],
     "guide.step": [
       "Apply the change, then open the page to check ",
       "it."
-    ],
-    "guide.verify": [
-      "When you are done, tell us in the chat and we ",
-      "read the site again."
     ],
     "report.title": [
       "Search and smart-answer visibility report"
     ],
     "pack.readme": [
       "Everything in this pack, and how to use it."
-    ],
-    "msg.brief": [
-      "Tell us about your site and what you want ",
-      "from search."
     ],
     "msg.readback": [
       "Read our summary of your brief and confirm ",
@@ -610,48 +396,13 @@
       "Your changes and guide are ready in your ",
       "pack."
     ],
-    "msg.preview": [
-      "Your change set is ready to read. Sign in to see it, then ",
-      "approve it or send your comments. You have two revision rounds. ",
-      "If we hear nothing in {hours} hours, we approve it."
-    ],
-    "msg.reminder": [
-      "A reminder: your change set is waiting for you. Sign in to ",
-      "approve it or send your comments. After {hours} hours of ",
-      "silence we approve it."
-    ],
-    "msg.silence": [
-      "We heard nothing in {hours} hours, so your change set is ",
-      "approved and your pack is being prepared."
-    ],
-    "msg.revising": [
-      "We are changing your change set as you asked. You will see it ",
-      "again to approve."
-    ],
-    "msg.revision-used": [
-      "Your two revision rounds are used. We would be glad to make you a ",
-      "new change set instead."
-    ],
-    "msg.delivery": [
-      "Your pack is ready: the change set, the guide and the set-up ",
-      "steps for your domain and host, in English and Arabic."
-    ],
     "form.title": "Set up your search work",
-    "form.lead": [
-      "Tell us your site, your sector, where you serve and what you ",
-      "want. We check your site and write the fixes for your ",
-      "approval."
-    ],
     "form.site": "Your site address",
     "form.sector": "Your sector",
     "form.areas": "Where you serve (up to five)",
     "form.goals": "What you want (up to three)",
     "form.send": "Save",
     "form.done": "Saved",
-    "form.doneBody": [
-      "We have your choices. The site check starts once payment is ",
-      "received."
-    ],
     "form.price": "Your price",
     "form.month": "a month, paid in advance",
     "form.pay": "Pay now",
@@ -698,73 +449,14 @@
     "form.goal.footfall": "More visitors to my shop",
     "form.goal.ai-answers": "Be named in smart assistant answers",
     "pages.title": "Pages to write",
-    "pages.lead": [
-      "New pages your site needs for the sector, areas and goals you ",
-      "gave us."
-    ],
     "pages.area.title": "{sector} in {area}",
-    "pages.area.fix": [
-      "Write one page for customers in {area}. Say what you offer, ",
-      "the districts you reach, your address or service area and your ",
-      "opening hours, in English and Arabic."
-    ],
     "pages.goal.calls.title": "A page that gets the phone ringing",
-    "pages.goal.calls.fix": [
-      "Put your phone number, a call button and your opening hours at ",
-      "the top, with the three questions callers ask first."
-    ],
     "pages.goal.enquiries.title": "A page that brings enquiries",
-    "pages.goal.enquiries.fix": [
-      "Add a short enquiry form that says when you reply, and answer ",
-      "the questions people ask before they write."
-    ],
     "pages.goal.bookings.title": "A page that takes bookings",
-    "pages.goal.bookings.fix": [
-      "Show your services, their prices and the free times, with one ",
-      "clear button to book."
-    ],
     "pages.goal.orders.title": "A page that takes orders",
-    "pages.goal.orders.fix": [
-      "Show what can be ordered, its price, your delivery areas and ",
-      "times, with one clear button to order."
-    ],
     "pages.goal.footfall.title": "A page that brings people to your shop",
-    "pages.goal.footfall.fix": [
-      "Show your address, a map, your opening hours, where to park ",
-      "and the nearest landmark."
-    ],
     "pages.goal.ai-answers.title": "A questions and answers page",
-    "pages.goal.ai-answers.fix": [
-      "Answer the ten questions customers ask most. Start each answer ",
-      "with a plain sentence that a smart assistant can quote, and name ",
-      "your business in it."
-    ],
-    "report.gsc.read": [
-      "Google Search Console, {from} to {to}: {clicks} clicks, ",
-      "{impressions} impressions, average position {position}."
-    ],
-    "report.gsc.empty": [
-      "Google Search Console, {from} to {to}: your site has not shown ",
-      "in any search yet."
-    ],
-    "report.gsc.none": [
-      "Google Search Console is not connected, so there are no ",
-      "clicks, impressions or positions to show. Connect it in your ",
-      "account and next month's report will include them."
-    ],
-    "report.gsc.failed": [
-      "Google Search Console is connected but could not be read this ",
-      "month, so no figures are shown. We will try again next month."
-    ],
-    "report.ai.line": [
-      "We put {asked} of your agreed questions to a smart assistant; it ",
-      "named your business in {named}."
-    ],
-    "report.ai.none": "No smart assistant check was made this month.",
-    "report.ai.failed": [
-      "The smart assistant check could not be made this month, so no result ",
-      "is shown."
-    ]
+    "report.ai.none": "No smart assistant check was made this month."
   },
   "logo": {
     "msg.concept": [
@@ -1338,12 +1030,11 @@
     ],
     "gsc.none": [
       "No search figures were recorded this week, because Google ",
-      "Search Console is not connected. Connect it in your account and ",
-      "next week's update will include them."
+      "Search Console is not connected."
     ],
     "gsc.failed": [
       "Google Search Console is connected but could not be read ",
-      "this week, so no figures are shown. We will try again next week."
+      "this week, so no figures are shown."
     ],
     "before.read": [
       "The week before, Google Search Console, {from} to {to}: ",
@@ -1359,112 +1050,112 @@
       "Nothing is estimated."
     ]
   },
- "site-story": {
-  "claim": "A claim",
-  "client": "A client",
-  "company": "A company",
-  "about": "About you",
-  "papers": "Documents",
-  "quotes": "Quotes",
-  "pay": "Payment",
-  "policy": "Policy"
- },
- "commerce": {
-  "confirmAsk": "Confirm your request",
-  "confirmYes": "Confirm",
-  "confirmedThanks": "Thank you. It is confirmed.",
-  "confirmNote": [
-   "Held for 24 hours. Confirm with the link in your ",
-   "mail, or wait for our call."
-  ],
-  "byShop": "The shop cancelled this order. Nothing was taken.",
-  "vatIncluded": "Prices include VAT.",
-  "vatNone": "No VAT is charged.",
-  "passed": "That booking has passed.",
-  "email": "Email (optional)",
-  "bookTitle": "Book a time",
-  "free": "Free times",
-  "noTimes": "No free times just now.",
-  "nameLabel": "Full name",
-  "contact": "Mobile or email",
-  "take": "Book this time",
-  "move": "Move to this time",
-  "cancelAsk": "Cancel this booking?",
-  "cancelYes": "Cancel the booking",
-  "payArrival": "You pay on arrival. No payment is taken on this page.",
-  "payDelivery": "You pay on delivery. No payment is taken on this page.",
-  "shopTitle": "Our shop",
-  "quantity": "Quantity",
-  "soldOut": "Sold out",
-  "order": "Place the order",
-  "placed": "Your order is placed. Order number: {id}",
-  "orderTotal": "Total to pay: {total}",
-  "payNow": "Pay on the secure page",
-  "paid": "Your payment is received.",
-  "unpaid": "This order is not paid yet.",
-  "late": "This order had expired. Your payment is being returned.",
-  "lapsed": "This order had expired. Nothing was taken.",
-  "taken": "That time was just taken. Choose another.",
-  "noStock": "An item is no longer available.",
-  "badForm": "Please check the details and send them again.",
-  "tooMany": "Too many tries. Please wait and try again.",
-  "closedPage": "This page is not open yet.",
-  "back": "Back"
- },
- "commerce-owner": {
-  "callThem": "Not confirmed. Call them to confirm.",
-  "confirm": "Confirm",
-  "noOrigin": [
-   "Your public pages are closed until we set the app ",
-   "address."
-  ],
-  "vatLabel": "Your prices",
-  "vatIncludedChoice": "Include VAT",
-  "vatNoneChoice": "I charge no VAT",
-  "bookings": "Bookings",
-  "noBookings": "No bookings yet.",
-  "orders": "Orders",
-  "noOrders": "No orders yet.",
-  "settings": "Booking page and shop",
-  "links": "Your public pages",
-  "confirmed": "Confirmed",
-  "held": "Waiting",
-  "cancelled": "Cancelled",
-  "awaiting-payment": "Not paid yet",
-  "onDelivery": "Pay on delivery",
-  "paidState": "Paid",
-  "fulfilled": "Delivered",
-  "refunded": "Refunded",
-  "refund-requested": "Refund due",
-  "markDelivered": "Mark as delivered",
-  "cancelOrder": "Cancel the order",
-  "serviceEn": "What is booked, in English",
-  "serviceAr": "What is booked, in Arabic",
-  "minutes": "Minutes for one booking",
-  "days": "Opening hours",
-  "from": "From",
-  "to": "To",
-  "closed": "Closed dates",
-  "seller": "Shop name",
-  "products": "Products",
-  "productEn": "Name in English",
-  "productAr": "Name in Arabic",
-  "price": "Price in AED",
-  "stock": "All you hold",
-  "stockNote": [
-   "Stock is every unit you hold, counting those in orders not ",
-   "yet marked delivered. Type the new figure after you count or",
-   " restock."
-  ],
-  "fees": "Delivery fee in AED",
-  "refundEn": "Refund rule in English",
-  "refundAr": "Refund rule in Arabic",
-  "refundDays": "Days to ask for a refund",
-  "save": "Save",
-  "saved": "Saved.",
-  "notSaved": "Not saved. Please check: {field}",
-  "actionFailed": "That could not be done."
- },
+  "site-story": {
+    "claim": "A claim",
+    "client": "A client",
+    "company": "A company",
+    "about": "About you",
+    "papers": "Documents",
+    "quotes": "Quotes",
+    "pay": "Payment",
+    "policy": "Policy"
+  },
+  "commerce": {
+    "confirmAsk": "Confirm your request",
+    "confirmYes": "Confirm",
+    "confirmedThanks": "Thank you. It is confirmed.",
+    "confirmNote": [
+      "Held for 24 hours. Confirm with the link in your ",
+      "mail, or wait for our call."
+    ],
+    "byShop": "The shop cancelled this order. Nothing was taken.",
+    "vatIncluded": "Prices include VAT.",
+    "vatNone": "No VAT is charged.",
+    "passed": "That booking has passed.",
+    "email": "Email (optional)",
+    "bookTitle": "Book a time",
+    "free": "Free times",
+    "noTimes": "No free times just now.",
+    "nameLabel": "Full name",
+    "contact": "Mobile or email",
+    "take": "Book this time",
+    "move": "Move to this time",
+    "cancelAsk": "Cancel this booking?",
+    "cancelYes": "Cancel the booking",
+    "payArrival": "You pay on arrival. No payment is taken on this page.",
+    "payDelivery": "You pay on delivery. No payment is taken on this page.",
+    "shopTitle": "Our shop",
+    "quantity": "Quantity",
+    "soldOut": "Sold out",
+    "order": "Place the order",
+    "placed": "Your order is placed. Order number: {id}",
+    "orderTotal": "Total to pay: {total}",
+    "payNow": "Pay on the secure page",
+    "paid": "Your payment is received.",
+    "unpaid": "This order is not paid yet.",
+    "late": "This order had expired. Your payment is being returned.",
+    "lapsed": "This order had expired. Nothing was taken.",
+    "taken": "That time was just taken. Choose another.",
+    "noStock": "An item is no longer available.",
+    "badForm": "Please check the details and send them again.",
+    "tooMany": "Too many tries. Please wait and try again.",
+    "closedPage": "This page is not open yet.",
+    "back": "Back"
+  },
+  "commerce-owner": {
+    "callThem": "Not confirmed. Call them to confirm.",
+    "confirm": "Confirm",
+    "noOrigin": [
+      "Your public pages are closed until we set the app ",
+      "address."
+    ],
+    "vatLabel": "Your prices",
+    "vatIncludedChoice": "Include VAT",
+    "vatNoneChoice": "I charge no VAT",
+    "bookings": "Bookings",
+    "noBookings": "No bookings yet.",
+    "orders": "Orders",
+    "noOrders": "No orders yet.",
+    "settings": "Booking page and shop",
+    "links": "Your public pages",
+    "confirmed": "Confirmed",
+    "held": "Waiting",
+    "cancelled": "Cancelled",
+    "awaiting-payment": "Not paid yet",
+    "onDelivery": "Pay on delivery",
+    "paidState": "Paid",
+    "fulfilled": "Delivered",
+    "refunded": "Refunded",
+    "refund-requested": "Refund due",
+    "markDelivered": "Mark as delivered",
+    "cancelOrder": "Cancel the order",
+    "serviceEn": "What is booked, in English",
+    "serviceAr": "What is booked, in Arabic",
+    "minutes": "Minutes for one booking",
+    "days": "Opening hours",
+    "from": "From",
+    "to": "To",
+    "closed": "Closed dates",
+    "seller": "Shop name",
+    "products": "Products",
+    "productEn": "Name in English",
+    "productAr": "Name in Arabic",
+    "price": "Price in AED",
+    "stock": "All you hold",
+    "stockNote": [
+      "Stock is every unit you hold, counting those in orders not ",
+      "yet marked delivered. Type the new figure after you count or",
+      " restock."
+    ],
+    "fees": "Delivery fee in AED",
+    "refundEn": "Refund rule in English",
+    "refundAr": "Refund rule in Arabic",
+    "refundDays": "Days to ask for a refund",
+    "save": "Save",
+    "saved": "Saved.",
+    "notSaved": "Not saved. Please check: {field}",
+    "actionFailed": "That could not be done."
+  },
   "host-access": {
     "waits-old": [
       "Your host runs a version too old for us to publish ",

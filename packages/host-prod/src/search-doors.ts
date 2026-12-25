@@ -17,6 +17,7 @@ import type {
 } from "@payroll/marketing-worker-service";
 import { safeFetch } from "../../web-read/src/safe";
 import type { SearchWiring } from "./order-machines";
+import { keepHostZip } from "./host-zip";
 import { reportFacts, weekFacts, type FactsOpts, type GscDoor }
   from "./search-facts";
 import {
@@ -171,6 +172,8 @@ export function searchDoors(o: DoorOpts): SearchPorts {
         writeFileSync(path.join(d, path.basename(n)), t);
       }
     },
+    storeZip: async (order, _name, bytes) =>
+      keepHostZip(order.client, bytes),
     facts: reportFacts({ ask: o.ask, now: o.now
       ?? (() => new Date().toISOString()),
     ...(o.gsc ? { gsc: o.gsc } : {}),

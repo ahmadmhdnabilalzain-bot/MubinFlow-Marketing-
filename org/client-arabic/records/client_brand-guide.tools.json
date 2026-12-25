@@ -264,6 +264,11 @@
    "en": "Avatar and app icon"
   },
   {
+   "id": "client.brand-guide.t051",
+   "ar": "صورة الغلاف",
+   "en": "Cover banner"
+  },
+  {
    "id": "client.brand-guide.t052",
    "ar": "الورق الرسمي",
    "en": "Letterhead"
@@ -460,6 +465,11 @@
    "id": "client.brand-guide.t082",
    "ar": "عربي: المستندات العربية من اليمين إلى اليسار",
    "en": "arabic: Arabic documents, set right to left"
+  },
+  {
+   "id": "client.brand-guide.t083",
+   "ar": "ثنائي اللغة: اللافتات والأغلفة ثنائية اللغة",
+   "en": "bilingual: Bilingual signage and covers"
   },
   {
    "id": "client.brand-guide.m-stretch-it",

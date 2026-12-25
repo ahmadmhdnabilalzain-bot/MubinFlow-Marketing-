@@ -64,7 +64,8 @@ const HOST = rows("optional", [
   ["MARKETING_MOTION_MAKER", "the motion maker to join",
     "motion is not offered"],
   ["MARKETING_SOCIAL", "`on` runs the social content order",
-    "off"],
+    "off. It replaces `MARKETING_SOCIAL_MODEL`, "
+      + "which is no longer read"],
   ["MARKETING_SOCIAL_DIR", "folder of the social pictures",
     "social orders are not made"],
   ["MARKETING_SEARCH_OUT", "folder of the search order's reports",
@@ -173,7 +174,9 @@ const WEB = rows("optional", [
     "the real sign-in"],
   ["MARKETING_DEV_SIGNIN", "development sign-in, refused in production",
     "off"],
-  ["MARKETING_CHAT", "`on` lets the agents hold the chats", "off"],
+  ["MARKETING_CHAT", "`on` lets the agents hold the chats",
+    "off. It replaces `MARKETING_CHAT_MODEL`, "
+      + "which is no longer read"],
   ["MARKETING_CHAT_STANDIN", "stand-in chat (development)", "off"],
   ["MARKETING_CHAT_STANDIN_SECONDS", "stand-in reply delay (development)", "0"],
   ["MARKETING_CHAT_STANDIN_HANG", "stand-in hung turns (development)", "0"],

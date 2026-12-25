@@ -4,7 +4,6 @@
     "t002": "Mark on its grid",
     "t003": "Clear space",
     "t004": "Edition 1",
-    "t005": "The mark, the colour, the type and the rules for using them.",
     "t006": "Cover",
     "t007": "The idea",
     "t008": "The logo",
@@ -56,42 +55,16 @@
     "t058": "Colours from the palette only",
     "t059": "Text passes the contrast pairs",
     "t060": "Nothing stretched, rotated or shadowed",
-    "t061": [
-      "Trade mark registrability is for the client to ",
-      "check with a professional."
-    ],
     "t062": "Hierarchy",
     "t063": "Heading one",
     "t064": "Heading two, a line to lead in",
-    "t065": [
-      "Body text sets at a comfortable measure and ",
-      "leaves room around it. Contrast stays above the ",
-      "AA line."
-    ],
     "t066": "Caption and label",
     "t067": "Name Surname",
     "t068": "Title",
     "t069": "Keep the subject sharp and the ground simple",
     "t070": "Leave room for the lockup inside its clear space",
-    "t071": "Let the palette show up as accents, never as a filter",
-    "t072": [
-      "The mark on its 100-unit grid. The dashed frame ",
-      "is its clear space."
-    ],
-    "t073": [
-      "The bar shows the proportion each colour carries ",
-      "on a page. CMYK values are a starting point for a ",
-      "printer's proof, not exact."
-    ],
     "t074": "Full lockup, in print",
-    "t075": "Full lockup on screen, true size at 1280 px",
     "t076": "The mark alone, true size at 1280 px",
-    "t077": [
-      "Use the horizontal lockup unless the space is ",
-      "square, or the line must read right to left."
-    ],
-    "t078": "AA needs 4.5:1 for text and 3:1 for large text and graphics.",
-    "t079": "mark: Avatars, app icons, favicons",
     "t082": "arabic: Arabic documents, set right to left",
     "m-stretch-it": "Do not stretch it",
     "m-squash-it": "Do not squash it",
@@ -118,16 +91,6 @@
     "v-one-colour": "one-colour",
     "v-black": "black",
     "r-one-mark": "{a}: one mark, one palette, one voice",
-    "r-grid": [
-      "The mark is built on a {a}-unit grid, so it can ",
-      "be redrawn at any size without losing its ",
-      "proportions. Everything in these pages follows ",
-      "from it."
-    ],
-    "r-keep": [
-      "Keep {a}x clear on every side. x is {b}% of the ",
-      "mark's height ({c} units on this artboard)."
-    ],
     "r-mm": "{a} mm wide",
     "r-px-wide": "{a} px wide",
     "r-px": "{a} px",
@@ -148,7 +111,6 @@
     "t002": "الشعار على شبكته",
     "t003": "المساحة الآمنة",
     "t004": "الإصدار 1",
-    "t005": "الشعار والألوان والخطوط وقواعد استخدامها.",
     "t006": "الغلاف",
     "t007": "الفكرة",
     "t008": "الشعار",
@@ -200,37 +162,16 @@
     "t058": "ألوان اللوحة فقط",
     "t059": "النص يجتاز أزواج التباين",
     "t060": "لا شيء ممدود أو مائل أو مظلل",
-    "t061": "قابلية تسجيل العلامة التجارية يتحقق منها العميل مع مختص.",
     "t062": "التدرج",
     "t063": "عنوان رئيسي",
     "t064": "عنوان فرعي يمهّد للنص",
-    "t065": [
-      "يُضبط النص الأساسي بعرض سطر مريح ويترك حوله ",
-      "مساحة، ويبقى التباين فوق حدّ AA."
-    ],
     "t066": "التعليق والوسم",
     "t067": "الاسم الكامل",
     "t068": "المسمى الوظيفي",
     "t069": "اجعل الموضوع واضحًا والخلفية بسيطة",
     "t070": "اترك مكانًا للشعار ضمن مساحته الآمنة",
-    "t071": "دع الألوان تظهر لمسات، لا فلترًا",
-    "t072": [
-      "الشعار على شبكته المؤلفة من 100 وحدة. الإطار ",
-      "المتقطع هو مساحته الآمنة."
-    ],
-    "t073": [
-      "يبيّن الشريط نسبة كل لون في الصفحة. قيم CMYK نقطة ",
-      "انطلاق لبروفة المطبعة وليست دقيقة."
-    ],
     "t074": "الشعار الكامل في الطباعة",
-    "t075": "الشعار الكامل على الشاشة، بحجمه الحقيقي عند 1280 بكسل",
     "t076": "الرمز وحده، بحجمه الحقيقي عند 1280 بكسل",
-    "t077": [
-      "استخدم الصيغة الأفقية ما لم تكن المساحة مربعة أو ",
-      "كان السطر يُقرأ من اليمين إلى اليسار."
-    ],
-    "t078": "يتطلب AA نسبة 4.5:1 للنص و3:1 للنص الكبير والرسوم.",
-    "t079": "الرمز: الصور الشخصية وأيقونات التطبيقات وأيقونات تبويب المتصفح",
     "t082": "عربي: المستندات العربية من اليمين إلى اليسار",
     "m-stretch-it": "لا تمدّده",
     "m-squash-it": "لا تضغطه",
@@ -250,15 +191,6 @@
     "v-one-colour": "لون واحد",
     "v-black": "أسود",
     "r-one-mark": "‏{a}: شعار واحد ولوحة ألوان واحدة وصوت واحد",
-    "r-grid": [
-      "بُني الشعار على شبكة من {a} وحدة، فيمكن إعادة ",
-      "رسمه بأي حجم دون أن تختل نسبه. وكل ما في هذه ",
-      "الصفحات يستمد منه."
-    ],
-    "r-keep": [
-      "اترك مساحة {a}x خالية من كل جانب. x يساوي {b}% من ",
-      "ارتفاع الشعار ({c} وحدة على هذه اللوحة)."
-    ],
     "r-mm": "عرض {a} مم",
     "r-px-wide": "عرض {a} بكسل",
     "r-px": "‏{a} بكسل",

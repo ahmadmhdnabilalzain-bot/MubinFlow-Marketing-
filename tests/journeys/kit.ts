@@ -17,9 +17,13 @@ const HELD: RegExp[] = Object.values((JSON.parse(fs.readFileSync(
   path.resolve(import.meta.dirname,
     "../../org/client-arabic/held.json"), "utf8")) as { lines:
   Record<string, Record<string, string[]>> }).lines).flatMap((g) =>
-  Object.values(g).map((parts) => new RegExp(`^${parts.join("")
-    .replace(/[.*+?^$()|[\]\\]/g, "\\$&")
-    .replace(/\{\w+\}/g, ".+?")}$`)));
+  Object.values(g).map((parts) => parts.join(""))
+    // a line that is mostly slots would match sentences it is not
+    .filter((line) => !/\{\w+\}/.test(line)
+      || (line.replace(/\{\w+\}/g, "").match(/\p{L}/gu)?.length ?? 0) >= 8)
+    .map((line) => new RegExp(`^${line
+      .replace(/[.*+?^$()|[\]\\]/g, "\\$&")
+      .replace(/\{\w+\}/g, ".+?")}$`)));
 
 export const isHeldLine = (en: string) => HELD.some((r) => r.test(en));
 
