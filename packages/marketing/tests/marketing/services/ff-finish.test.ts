@@ -49,7 +49,7 @@ describe("film_finish", () => {
   it("refuses the wrong caller, an earlier pass unsigned, no engine",
     async () => {
       const r = await rig();
-      const colour = await r.run("colourist", "grade-pass");
+      const colour = await r.run("film-editor", "grade-pass");
       const editor = await r.run("film-editor", "rough-cut");
       expect(said(await call(colour, act(r.tl, "conform", "key-conf-01"))))
         .toMatch(/not-your-task/);
@@ -137,7 +137,7 @@ describe("film_finish", () => {
     const declare = (d: string[]) => (b: any) => ({ ...b, piece:
       { ...b.piece, declares: d } });
     const r = await rig(ok);
-    const comp = await r.run("compositor", "composite-pass");
+    const comp = await r.run("film-editor", "composite-pass");
     expect(said(await call(comp, act(r.tl, "composite", "key-comp-01"))))
       .toMatch(/not-ready: the piece has no production-plan/);
     await storeDoc(r, "production-plan", 1, "signed-off", signed,

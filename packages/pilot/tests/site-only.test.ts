@@ -54,11 +54,11 @@ describe("a website-only client, walked with no model", () => {
       expect(dossier).toContain("The owner sends the price list");
       expect(dossier).toContain("The owner names the signer");
       // no source is connected, and the win plan is signed all the same,
-      // after all four of its reviewers
+      // after all three of its reviewers
       expect(of("win-plan")?.envelope.status).toBe("signed-off");
       expect(of("win-plan")?.envelope.reviews.map((r) => r.by).sort())
         .toEqual(["creative-director", "performance-lead",
-          "social-media-manager", "trend-analyst"]);
+          "social-media-manager"]);
       // only the assessments of the services in scope ran: social and
       // paid, and the copy, design and Arabic that serve them
       expect(all.filter((x) => x.envelope.artifact

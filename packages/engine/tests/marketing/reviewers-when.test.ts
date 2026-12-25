@@ -9,7 +9,7 @@ const body = loadFixture("generation-plan").body as
 const only = (...kinds: string[]) => ({ assets: body.assets.filter((a) =>
   kinds.includes(a.kind)) });
 
-describe("the sound designer reviews a plan that has sound", () => {
+describe("the film editor reviews a plan that has sound", () => {
   it("is asked where the plan has voice, effects or music", () => {
     expect(marketingPlanHasSound(body)).toBe(true);
     for (const k of ["voice", "effects", "music"]) {
@@ -21,7 +21,7 @@ describe("the sound designer reviews a plan that has sound", () => {
     const b = only("picture", "film-from-still");
     expect(marketingPlanHasSound(b)).toBe(false);
     expect(marketingReviewersNotAsked("generation-plan", b))
-      .toEqual(["sound-designer"]);
+      .toEqual(["film-editor"]);
   });
   it("asks the film editor only of a film's production plan", () => {
     const plan = (kind: string, declares: string[]) =>
@@ -47,6 +47,6 @@ describe("the sound designer reviews a plan that has sound", () => {
     expect(marketingReviewersNotAsked("design-deliverable", only("picture")))
       .toEqual([]);
     expect(marketingReviewersNotAsked("generation-plan", null))
-      .toEqual(["sound-designer"]);
+      .toEqual(["film-editor"]);
   });
 });

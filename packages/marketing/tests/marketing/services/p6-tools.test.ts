@@ -120,7 +120,7 @@ const RULES = standing("reply-rules", CLIENT, { level: 1,
   platforms: "instagram", limits: "none" } });
 
 describe("reply_send and comment_moderate", () => {
-  const mk = (agent = "community-manager") => rig("community-rules", agent,
+  const mk = (agent = "social-media-manager") => rig("community-rules", agent,
     { replies: true, standing: RULES });
   it("judges a listed class as the one that may stand alone; the "
     + "flagger still holds words no one classified", async () => {
@@ -170,7 +170,7 @@ describe("reply_send and comment_moderate", () => {
     const { host } = await mk();
     expect(said(ask(await host.call("reply_send",
       reply({ client: "other-co" }))))).toMatch(/other-client/);
-    const c = await rig("community-rules", "community-manager",
+    const c = await rig("community-rules", "social-media-manager",
       { standing: RULES });
     await c.r.ports.store.create(CLIENT, "conversation", fx("conversation",
       CLIENT, { id: uid(70), platform: "instagram" }));
