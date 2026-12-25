@@ -27,7 +27,10 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     return had;
   }
   const talk = await judgeTalk(rec.talks, { base, channel, opener,
-    answerer: maker, about: 'our piece judged beside the rival\'s', handed,
+    answerer: maker, handed,
+    // the hand-over is a fact of code; the judge's finding is the matter
+    about: 'Our piece was handed over to be judged beside the rival\'s.',
+    event: 'opener',
     look: async () => ({ settled: passed, words }),
     up: upSeats(say), save, reopen: ruled });
   save();
