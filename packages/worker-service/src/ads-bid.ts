@@ -3,7 +3,8 @@
 // stands in for it: without one, the plan is not made. The question is
 // paid: the specialist is asked twice, then the performance lead once,
 // with what went wrong. If the lead gives none either, the order is told
-// as waiting until somebody acts, and the Account Manager has its row. An answer is kept for as long as what
+// as waiting until somebody acts, and the Account Manager has its
+// row. An answer is kept for as long as what
 // it was asked about stands.
 import type { AdsPlan, AdsPlatformPlan } from "./ads-ports";
 import type { AdsRun } from "./ads-core";
