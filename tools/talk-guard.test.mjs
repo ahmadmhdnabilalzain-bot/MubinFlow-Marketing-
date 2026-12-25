@@ -145,6 +145,20 @@ test('an event where an answer or a yes is due is speech', () => {
     words: { event: 'The work was made again.' } };`), 1);
 });
 
+test('a fact beside the maker\'s own words is not words', () => {
+  const later = `const later = (file, words) => async () => ({
+    event: filed(file), words });
+    const filed = (f) => \`version of \${f}\`;
+    const drawn = 'The picture is drawn.';`;
+  const t = (again) => planted(saidByCode, `${later}
+    settle(t, { channel: 'c', opener: a, answerer: b, event: 'opener',
+      again: ${again} });`);
+  assert.equal(t('later(drawn, said)'), 0);
+  assert.equal(t('later(drawn)'), 0);
+  assert.equal(t(`later(drawn, 'Mended.')`), 1);
+  assert.equal(t(`() => ({ event: 'I agreed.', words: said })`), 1);
+});
+
 test('an allowed row must still name a hit, and say why', () => {
   const hits = [{ file: 'a', text: 'talks: [],' }];
   const row = { file: 'a', line: 'talks: [],', reason: 'never talked' };

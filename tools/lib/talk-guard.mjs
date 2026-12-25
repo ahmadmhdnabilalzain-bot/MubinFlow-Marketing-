@@ -61,9 +61,9 @@ const worded = (s) => /\p{L}{2,}/u.test(s);
 // an event that tells what a seat did or holds is that seat's speech
 const SEAT = /\bI\b|\b(agreed|confirmed|accepted)\b/iu;
 const speaks = (s) => SEAT.test(s);
-/** `{ event }` with no words of anyone's beside it: a fact of code. */
-const bare = (n) => n.properties.length > 0
-  && n.properties.every((p) => p.key && keyOf(p) === 'event');
+/** An object that hands over an `event`: that value is a fact of code. */
+const hands = (n) => n.type === 'ObjectExpression'
+  && n.properties.some((p) => p.key && keyOf(p) === 'event');
 const textOf = (n) => (['StringLiteral', 'TemplateElement']
   .includes(n.type) ? n.value.raw ?? n.value : null);
 // a call that asks a seat: what it is handed is the task, not the answer
@@ -109,6 +109,26 @@ function parts(n, names) {
     default: return kids(n);
   }
 }
+/** The names `n` reads anywhere but in an event's own value. */
+function spokenNames(n, out = new Set()) {
+  if (n.type === 'Identifier') out.add(n.name);
+  const fact = (c) => hands(n) && c.key && keyOf(c) === 'event';
+  for (const c of kids(n)) if (!fact(c)) spokenNames(c, out);
+  return out;
+}
+
+/** The arguments of a call that its function puts only into an event. */
+function factArgs(n, names) {
+  if (n.type !== 'CallExpression') return [];
+  const fn = names.get(n.callee.name);
+  if (!fn?.params) return [];
+  let gives = false;
+  each(fn.body, (x) => { gives ||= hands(x); });
+  const used = gives ? spokenNames(fn.body) : null;
+  return used ? n.arguments.filter((_, i) => fn.params[i]?.name
+    && !used.has(fn.params[i].name)) : [];
+}
+
 /** True where `test` holds for a text of the code that `n` can say.
  * `strict`: an event counts as words too, as where an answer or a yes
  * is due. */
@@ -117,11 +137,15 @@ function found(n, names, test, strict, seen = new Set()) {
   seen.add(n);
   const text = textOf(n);
   if (text !== null) return test(text);
-  if (!strict && n.type === 'ObjectExpression' && bare(n)) {
-    return n.properties.some((p) => found(p.value, names, speaks, true,
-      seen));
+  if (!strict && hands(n)) {
+    return n.properties.some((p) => (p.key && keyOf(p) === 'event'
+      ? found(p.value, names, speaks, true, seen)
+      : found(p.value ?? p.argument ?? p.body, names, test, strict, seen)));
   }
-  return parts(n, names).some((c) => found(c, names, test, strict, seen));
+  const facts = strict ? [] : factArgs(n, names);
+  return parts(n, names).some((c) => (facts.includes(c)
+    ? found(c, names, speaks, true, seen)
+    : found(c, names, test, strict, seen)));
 }
 /** True where the code itself wrote some of these words. */
 export const written = (n, names, strict = false) => found(n, names,
