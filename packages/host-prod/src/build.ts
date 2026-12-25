@@ -312,7 +312,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   const model = await modelOf(config, d, vendors, parts, db);
   // a mail that states a sum is read before it is queued (5ca)
   marketingUseMailReader(d.mailReader ?? runnerMailReader({
-    root: d.root ?? "", session: model.session, model: "claude-sonnet-5-6",
+    root: d.root ?? "", session: model.session,
     limits: { maxTurns: 4, maxSeconds: 120, maxCostMicros: 150_000 } },
   newStats()));
   const finishing = buildEngines(config, parts, d.finishing);

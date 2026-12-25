@@ -22,6 +22,8 @@ import { holds } from './study-lines.mjs';
 import { openingOf } from './visual-flow-amend.mjs';
 import { MOMENTS, momentFaults, MOMENTS_TASK, NAMES }
   from './opening-moments.mjs';
+import { SONNET }
+  from './claude-pair.mjs';
 
 export const TAKEN_DOC = path.join('docs', 'studies-taken.json');
 export const OPEN = [2, 4];
@@ -176,7 +178,7 @@ async function chosen(ctx, deps, seat, calls) {
     data('the concept', JSON.stringify(conceptOf(ctx.order, deps.read)
       ?? null))].join('\n\n');
   const ask = caller(ctx, deps, seat, calls);
-  const model = ctx.models?.draft ?? 'claude-sonnet-5-6';
+  const model = ctx.models?.draft ?? SONNET;
   const said = await gated(ask, 'open', model, openTask(seat, list, own,
     known), (x) => openFaults(x, list, own));
   const ids = [...new Set(said.open.map((x) => x.id))];
@@ -261,7 +263,7 @@ export async function momentsFor(ctx, deps, seat, plan = '') {
         JSON.stringify(owned))}` : ''}\n\n${[...bodies].map(([i, b]) =>
         `### study:${i}\n${withoutHousekeeping(b)}`).join('\n\n')}`;
       const got = await withOrderFile(ctx.file, () => gated(ask, 'moments',
-        ctx.models?.draft ?? 'claude-sonnet-5-6', task,
+        ctx.models?.draft ?? SONNET, task,
         (x) => [...momentFaults(x.moments, has), ...still(x.moments)]));
       kept = got.moments;
       writeAtomic(file, `${JSON.stringify({ ...all, moments: kept }, null,

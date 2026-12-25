@@ -7,6 +7,8 @@ import { ROOT } from './actions.mjs';
 import { entries } from './interaction-index.mjs';
 import { planOf, selectionOf } from './interaction-testkit.mjs';
 import { MOMENTS } from './opening-moments.mjs';
+import { SONNET }
+  from './claude-pair.mjs';
 
 const IDS = ['kpr', 'seed'];
 const figureOf = (id) => /\d+(?:\.\d+)? s\b/.exec(fs.readFileSync(path.join(
@@ -34,5 +36,5 @@ const ANSWERS = [
 export function planningSaid({ task }) {
   const hit = ANSWERS.find(([name]) => task.includes(name));
   return hit ? { text: JSON.stringify(hit[1]()), costUsd: 0,
-    model: 'claude-sonnet-5-6' } : null;
+    model: SONNET } : null;
 }

@@ -9,6 +9,8 @@ import {
   signs, submits, workdir, write, writesRead,
 } from './make-testkit.mjs';
 import { conceptInput, councilRun } from './concept-testkit.mjs';
+import { SONNET }
+  from './claude-pair.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -94,7 +96,7 @@ export const versioned = (input) => {
 };
 
 export const make = async (w, opts, session, ask) => run('make', w.file,
-  'website-concept', { ...w.o, model: 'claude-sonnet-5-6', ...opts },
+  'website-concept', { ...w.o, model: SONNET, ...opts },
 { session, ask, ensure: async () => {} });
 export const good = (w, kept, change) => () => conceptInput(read(w.file), kept,
   path.relative(process.cwd(), path.join(w.dir, 'docs',

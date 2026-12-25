@@ -31190,6 +31190,9 @@
     "no code check fails on a breach yet (ledger map: partial). ",
     "The 23 agents everywhere, and the test over every file."
    ],
+   "also": [
+    "tools/org-23.test.mjs"
+   ],
    "kinds": "all"
   },
   {

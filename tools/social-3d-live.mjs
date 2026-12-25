@@ -59,9 +59,8 @@ const say = (s = '') => { lines.push(s); console.log(s); };
 
 const { sdkSession, doorSession, runnerSocialAgents } = await import(
   '../packages/runner/src/index.ts');
-const model = 'claude-sonnet-5-6';
-const real = runnerSocialAgents({ root: repo, model,
-  session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
+const real = runnerSocialAgents({ root: repo,
+  session: doorSession(sdkSession(), { estimateUsd: 0.12 }),
   limits: { maxTurns: 12, maxSeconds: 300, maxCostMicros: 600_000 } });
 const agents = { ...real,
   write: async (...a) => { let r;
@@ -81,7 +80,7 @@ const agents = { ...real,
     return r; } };
 
 const records = memoryRecords();
-const wiring = await socialOrderWiring({ records, model, agents,
+const wiring = await socialOrderWiring({ records, agents,
   base: path.join(work, 'base'), jobsRoot: process.env.MF_JOBS_ROOT,
   catalogue: await catalogueSummary(),
   briefOf: async () => brief,

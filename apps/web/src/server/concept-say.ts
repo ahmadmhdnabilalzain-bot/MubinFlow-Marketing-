@@ -12,6 +12,7 @@ import { withUsage } from "./usage-context";
 import { loadServer } from "./load";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
+import { chatOn } from "./chat-on";
 
 const slot = globalThis as unknown as { __mubinConcept?:
   MarketingConceptAgent };
@@ -27,16 +28,15 @@ const noAgent: MarketingConceptAgent = async () => {
 
 async function agentOf(): Promise<MarketingConceptAgent> {
   if (slot.__mubinConcept) return slot.__mubinConcept;
-  const model = process.env["MARKETING_CHAT_MODEL"];
-  if (!model) return noAgent;
+    if (!chatOn()) return noAgent;
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
-  return (slot.__mubinConcept = m.runnerConceptAgentOf(model));
+  return (slot.__mubinConcept = m.runnerConceptAgentOf());
 }
 
 /** Whether anyone holds the concept chat on this host. */
 export const conceptReady = () => slot.__mubinConcept !== undefined
-  || Boolean(process.env["MARKETING_CHAT_MODEL"]);
+  || chatOn();
 
 type Body = { landingConcepts?: { id: string; headline: string;
   centralIdea: string; status: string }[];

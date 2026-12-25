@@ -82,24 +82,24 @@ W & { supportLink?: string } {
 
 /** The social content order's ports (LEDGER 4rr, 4sk): the job's own
  * over the host's records, the agents through the knowledge door. Only
- * when `MARKETING_SOCIAL_MODEL` and the folder for the pictures
- * (`MARKETING_SOCIAL_DIR`) are set, and the wiring is there. */
+ * when `MARKETING_SOCIAL` is `on`, the folder for the pictures
+ * (`MARKETING_SOCIAL_DIR`) is set and the wiring is there. Each seat runs
+ * on its own agent's model (5dh). */
 export async function socialOf(h: ProdHost, env: Env):
 Promise<RunnerWiring["social"]> {
-  const model = env.MARKETING_SOCIAL_MODEL;
   const base = env.MARKETING_SOCIAL_DIR;
-  if (!model || !base) return undefined;
+  if (env.MARKETING_SOCIAL !== "on" || !base) return undefined;
   const file = path.resolve(import.meta.dirname,
     "../../../tools/lib/social-order-wiring.mjs");
   if (!fs.existsSync(file)) return undefined;
   const w = await import(pathToFileURL(file).href) as {
     socialOrderWiring(o: { records: unknown; profile: unknown;
-      model: string; base: string; jobsRoot: string; briefOf?: unknown }):
+      base: string; jobsRoot: string; briefOf?: unknown }):
     Promise<{ ports: RunnerWiring["social"] }> };
   const jobsRoot = env.MF_JOBS_ROOT ?? path.join(base, "jobs");
   return (await w.socialOrderWiring({ profile: profileRecords(h),
     records: pgRecords(h.db,
-    h.time.iso), model, base, jobsRoot,
+    h.time.iso), base, jobsRoot,
     briefOf: briefOfBook(h) })).ports;
 }
 

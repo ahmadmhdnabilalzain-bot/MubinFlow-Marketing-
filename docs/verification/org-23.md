@@ -50,3 +50,28 @@ on, and its maker is refused a review of it.
   end: signed-off, reviews by arabic-editor, gulf-reader, quality-reviewer,
       signed by creative-director
 ```
+
+## One model per agent in the chats (5dh)
+
+Walk of 25 December: the real seat constructors of the runner, with a
+session that records the request and stops before any model. No model was
+called, so this shows what is asked for, not what answers.
+
+```
+speaker            claude-opus-5-6    expected USD 1.18
+reviewer           claude-sonnet-5-6  expected USD 0.59
+intake watcher     claude-sonnet-5-6  expected USD 0.59
+
+org/runtime.json: client-onboarding claude-opus-5-6,
+  account-manager claude-sonnet-5-6
+```
+
+Settings `MARKETING_CHAT_MODEL` and `MARKETING_SOCIAL_MODEL` are gone;
+`MARKETING_CHAT=on` and `MARKETING_SOCIAL=on` only switch on.
+`tools/one-model.test.mjs` fails on a model chosen any other way; the
+named exceptions are in `tools/lib/model-places.mjs`.
+
+Cost of a chat, from `spend/`: Opus 5.6 rows are twice Sonnet 5.6. The
+one whole live chat on file (`INT-intake-live-chat`, 3 speaker calls)
+cost USD 1.45 on Sonnet, so about USD 2.91 on Opus at the same tokens.
+The one Opus intake call on file cost USD 1.38. This is thin data.
