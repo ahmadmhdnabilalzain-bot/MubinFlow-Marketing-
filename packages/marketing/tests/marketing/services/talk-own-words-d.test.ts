@@ -39,6 +39,25 @@ describe("the check of a changed site", () => {
       expect(again.ok).toBe(true);
     });
   }
+  it("files the pass in the reviewer's words, the change as made",
+    async () => {
+      const w = await buildWorld();
+      await w.made();
+      const checker = { kind: "agent", id: "quality-reviewer" } as const;
+      await marketingAdjustmentReviewed(w.env, w.k, checker,
+        "changes-asked", "The logo is still small.");
+      await w.made();
+      const r = await marketingAdjustmentReviewed(w.env, w.k, checker,
+        "approved", "It reads well now.", "Made the logo larger.");
+      expect(r.ok).toBe(true);
+      const [t] = await talks(w.r.ports.store, "build-review");
+      expect(spoken(t)).toContain("It reads well now.");
+      expect(spoken(t)).not.toContain("Made the logo larger.");
+      const l = await w.r.ports.store.list(CLIENT, "job-adjustment",
+        () => true);
+      expect((l as any).records[0].record.change)
+        .toBe("Made the logo larger.");
+    });
 });
 
 describe("the reading of a draft brief", () => {
