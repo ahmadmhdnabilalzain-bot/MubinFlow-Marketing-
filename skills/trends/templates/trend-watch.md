@@ -1,9 +1,9 @@
 # Template: trend-watch
 
-Produced by the Trend and Culture Analyst, every week, for each
+Produced by the Social Media Manager, every week, for each
 client with a signed research dossier. The Marketing Strategist
-reviews it; the Account Manager signs it off. The Social Media
-Manager, Creative Director and Copywriter read it. Playbook:
+reviews it; the Account Manager signs it off. The Creative Director
+and Copywriter read it. Playbook:
 [weekly trend watch](../playbooks/weekly-trend-watch.md). The whole
 structure sits in the block below.
 
