@@ -48,6 +48,8 @@ function world(over = {}) {
   const file = put(path.join(dir, 'order.json'), JSON.stringify({
     orderId: 'o-1', client: 'demo', sector: 'software', records: [
       { artifact: 'website-build', buildDir: 'build', finished: 'a' }],
+    // the contact check of this build has passed (its own tests)
+    contactChecks: [{ record: '1|build|a', outcome: 'pass' }],
     ...over }));
   const walk = async () => Object.fromEntries(['main', 'menu', 'phone']
     .map((k) => [k, [1, 2, 3, 4].map((i) => put(path.join(dir, 'walk',

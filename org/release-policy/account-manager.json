@@ -152,7 +152,7 @@
     },
     {
       "id": "pay-for-service",
-      "what": "Pay in full, in advance, for a standalone service",
+      "what": "Pay in full, in advance, for a service bought on its own",
       "owner": "account-manager",
       "kind": "paid",
       "level0": "person",

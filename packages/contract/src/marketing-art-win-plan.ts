@@ -9,9 +9,9 @@ import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
 import { marketingNoPromise } from "./marketing-assessment";
 
-/** The nine disciplines that each assess a new client. */
+/** The seven disciplines that each assess a new client. */
 export const MARKETING_WIN_DISCIPLINES = ["social", "copy", "design",
-  "arabic", "search", "paid", "conversion", "lifecycle", "website"] as const;
+  "arabic", "search", "paid", "website"] as const;
 
 const Field = marketingSection({
   speciality: text(1, 120),

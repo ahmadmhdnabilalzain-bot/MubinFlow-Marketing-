@@ -3,9 +3,7 @@
 // on a document outside the route is dropped for that route only.
 const list = (v) => (Array.isArray(v) ? v : []);
 
-export const ROUTE_IDS = ['marketing', 'website', 'logo', 'profile',
-  'content', 'ugc', 'scheduling', 'campaigns', 'all-in-one',
-  'all-in-one-plus-rework'];
+export const ROUTE_IDS = ['marketing', 'website', 'logo'];
 export const MARKETING = 'marketing';
 
 /** The route with this id, or undefined. */

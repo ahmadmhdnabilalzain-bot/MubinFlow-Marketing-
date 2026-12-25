@@ -996,9 +996,9 @@
   ]},
   {"file":
    "rubric-by-deliverable.md",
-   "hash":"3c74a62f3c",
+   "hash":"e939accddb",
    "tags":[
-   "checked","hold","client","once","colour","first","voice","arabic"
+   "checked","hold","colour","first","once","voice","arabic","brand"
   ],"sections":[
    [1,1,"Rubric by deliverable"],
    [7,2,"website"],
@@ -1009,13 +1009,12 @@
    [53,2,"business-kit"],
    [62,2,"pictures"],
    [71,2,"copy"],
-   [80,2,"proposal"],
-   [92,2,"plan"],
-   [105,2,"audit"],
-   [117,2,"change-set"],
-   [125,2,"report"],
-   [141,2,"reply"],
-   [151,2,"brief"]
+   [80,2,"plan"],
+   [92,2,"audit"],
+   [103,2,"change-set"],
+   [111,2,"report"],
+   [126,2,"reply"],
+   [136,2,"brief"]
   ]},
   {"file":
    "sampling-power.md",

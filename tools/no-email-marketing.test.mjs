@@ -1,6 +1,6 @@
 // LEDGER 4uf: no email marketing, ever. The email-and-messaging service
-// stays off, no campaign sender exists to wire, and the outbox sends
-// only to an order's own contact. Planted faults prove each check can fail.
+// is gone, no campaign sender exists to wire, and the outbox sends only
+// to an order's own contact. Planted faults prove each check can fail.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,7 +14,7 @@ const files = loadFiles();
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const MAIL = 'packages/host-prod/src/runner-mail.ts';
 
-test('email-and-messaging is unavailable and no email artefact is offered',
+test('there is no email-and-messaging service or email artefact',
   () => { assert.deepEqual(servicesProblems(services), []); });
 
 test('no file names a campaign sender or a bulk step', () => {
@@ -26,10 +26,10 @@ test('the outbox sends only to the order\'s own contact', () => {
   assert.deepEqual(outboxProblems(files), []);
 });
 
-test('planted: the service is switched on', () => {
+test('planted: the service returns', () => {
   const s = clone(services);
-  s.services.find((x) => x.id === 'email-and-messaging').available = true;
-  assert.equal(servicesProblems(s).length >= 1, true);
+  s.services.push({ id: 'email-and-messaging', available: false });
+  assert.match(servicesProblems(s).join(), /is back/);
 });
 
 test('planted: an available service offers an email campaign', () => {

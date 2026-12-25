@@ -19,7 +19,7 @@ const ask = (id: MarketingArtifactId, h: MarketingHave[], c: string[]) =>
     conditions: c, order: "acme-job-1",
     orders: [{ id: "acme-job-1", paid: true }] });
 const facts = (job: Parameters<typeof marketingClientFacts>[2]) =>
-  marketingClientFacts([], undefined, job);
+  marketingClientFacts([], job);
 const missing = (r: ReturnType<typeof ask>) => r.missing.map((m) =>
   m.artifact);
 const intake = have("client-brief", "council-record");

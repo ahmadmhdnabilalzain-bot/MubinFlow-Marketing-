@@ -1,193 +1,6 @@
 # The product policy map, part 7
 
-Part 7 of 8.
-
-#### `content-pillars`
-Service: always. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief, research-dossier.
-
-#### `measurement-plan`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief, access-checklist, agency-recommendation.
-
-#### `budget-allocation`
-Service: always. Cadence: monthly.
-Client approval: always. Release: yes, by client.
-Screen: plan.
-Needs: marketing-strategy.
-
-#### `project-plan`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: roadmap-90d, marketing-strategy, client-brief, onboarding-pack,
-resource-confirmation, content-pillars.
-
-#### `status-report`
-Service: always. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: project-plan, task-log.
-
-#### `task-log`
-Service: always. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
-#### `work-request`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief, proposal-draft, marketing-strategy.
-
-#### `request-routing`
-Service: always. Cadence: on-event.
-Client approval: always. Release: yes, by client.
-Screen: change.
-Needs: proposal-draft, roadmap-90d, work-request, service-plan
-(service-sold-alone).
-
-#### `brand-guidelines`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: strategy.
-Needs: marketing-strategy (logo-not-sold-alone), research-dossier
-(logo-not-sold-alone), arabic-brand-sheet (piece-carries-arabic),
-arabic-brand-sheet (client-writes-arabic), logo-brief (logo-sold-alone),
-logo-routes (logo-sold-alone).
-
-#### `creative-direction`
-Service: always. Cadence: monthly.
-Client approval: always. Release: yes, by client.
-Screen: plan.
-Needs: marketing-strategy, content-pillars, research-dossier, brand-guidelines,
-work-request (work-from-request), arabic-brand-sheet (piece-carries-arabic),
-arabic-brand-sheet (client-writes-arabic).
-
-#### `creative-brief`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: marketing-strategy, content-pillars, research-dossier, brand-guidelines,
-work-request (work-from-request), arabic-brand-sheet (piece-carries-arabic),
-arabic-brand-sheet (client-writes-arabic).
-
-#### `review-decision`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
-#### `disclosure-record`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
-#### `copy-deliverable`
-Service: always. Cadence: per-campaign.
-Client approval: unless-standing, waived by released-content-calendar,
-released-paid-plan. Release: yes, by client.
-Screen: batch.
-Needs: creative-brief, creative-direction, brand-guidelines, arabic-brand-sheet
-(piece-carries-arabic).
-
-#### `design-deliverable`
-Service: always. Cadence: per-campaign.
-Client approval: unless-standing, waived by released-content-calendar,
-released-paid-plan. Release: yes, by client.
-Screen: batch, handover.
-Needs: creative-brief, creative-direction, brand-guidelines,
-agency-recommendation, copy-deliverable (asset-carries-copy), generation-plan
-(piece-is-generated), arabic-brand-sheet (piece-carries-arabic), logo-routes
-(logo-sold-alone).
-
-#### `production-plan`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: creative-brief, video-brief (piece-is-video), arabic-brand-sheet
-(piece-carries-arabic).
-
-#### `generation-plan`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: production-plan, arabic-brand-sheet (piece-carries-arabic).
-
-#### `rough-cut`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: production-plan, agency-recommendation, generation-plan
-(piece-is-generated).
-
-#### `grade-pass`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: rough-cut.
-
-#### `sound-pass`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: rough-cut.
-
-#### `composite-pass`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: rough-cut.
-
-#### `video-deliverable`
-Service: always. Cadence: per-campaign.
-Client approval: always. Release: yes, by client.
-Screen: batch.
-Needs: production-plan, rough-cut, grade-pass, sound-pass, composite-pass
-(piece-needs-compositing), copy-deliverable (asset-carries-copy),
-arabic-brand-sheet (piece-carries-arabic).
-
-#### `optimisation-plan`
-Service: always. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: performance-report, budget-allocation, performance-dashboard,
-lifecycle-report (channel-runs-lifecycle), paid-report (channel-runs-paid),
-ranking-report (channel-runs-organic-search).
-
-#### `learning-log`
-Service: always. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: performance-report, paid-report (channel-runs-paid), lifecycle-report
-(channel-runs-lifecycle).
-
-#### `performance-dashboard`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: measurement-plan.
-
-#### `performance-report`
-Service: always. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: paid-report (channel-runs-paid), social-report
-(channel-runs-organic-social), ranking-report (channel-runs-organic-search),
-lifecycle-report (channel-runs-lifecycle).
-
-#### `client-report`
-Service: always. Cadence: monthly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: performance-report, arabic-brand-sheet (piece-carries-arabic),
-paid-report (channel-runs-paid), lifecycle-report (channel-runs-lifecycle).
+Part 7 of 7.
 
 #### `client-update`
 Service: always. Cadence: weekly.
@@ -283,3 +96,171 @@ Client approval: always. Release: yes, by client.
 Screen: plan.
 Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
 (piece-carries-arabic).
+
+#### `engagement-log`
+Service: paid. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: community-rules.
+
+#### `assessment-search`
+Service: search-optimisation. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `seo-audit`
+Service: search-optimisation. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief, access-checklist, measurement-plan.
+
+#### `seo-change-set`
+Service: search-optimisation. Cadence: once.
+Client approval: none. Release: yes, by agent (performance-lead).
+Screen: queue, with the action it feeds.
+Needs: seo-audit, keyword-map, usage-report.
+
+#### `ranking-report`
+Service: search-optimisation. Cadence: once.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: measurement-plan.
+
+#### `keyword-map`
+Service: search-keywords. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: research-dossier, marketing-strategy.
+
+#### `assessment-website`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `landing-page-build`
+Service: website. Cadence: per-campaign.
+Client approval: always. Release: yes, by client.
+Screen: queue, with the action it feeds.
+Needs: measurement-plan, usage-report, copy-deliverable (page-carries-copy),
+design-deliverable (page-carries-designs).
+
+#### `qa-report`
+Service: website. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: landing-page-build, measurement-plan.
+
+#### `cro-audit`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-build.
+
+#### `website-brief`
+Service: website. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: queue, with the action it feeds.
+Needs: assessment-website, client-brief, marketing-strategy.
+
+#### `website-concept`
+Service: website. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: queue, with the action it feeds.
+Needs: client-brief, council-record, assessment-website (site-is-upgrade),
+logo-routes (brand-is-none), brand-guidelines (brand-guidelines-ordered).
+
+#### `concept-preview`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: council-record.
+
+#### `concept-cards`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `card-preview`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: concept-cards.
+
+#### `council-record`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief, assessment-website (site-is-upgrade).
+
+#### `website-concept-pictures`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-concept, concept-preview, logo-routes (brand-is-none),
+brand-guidelines (brand-guidelines-ordered).
+
+#### `website-motion-choice`
+Service: website. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: queue, with the action it feeds.
+Needs: website-concept-pictures.
+
+#### `website-copy`
+Service: website. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: queue, with the action it feeds.
+Needs: website-concept, arabic-brand-sheet (piece-carries-arabic).
+
+#### `website-visuals`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-concept-pictures, logo-routes (brand-is-none), brand-guidelines
+(brand-guidelines-ordered).
+
+#### `website-design`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-visuals, website-copy.
+
+#### `website-motion`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-design, website-motion-choice.
+
+#### `website-build`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-copy, website-visuals, website-design, measurement-plan,
+website-brief, website-motion-choice, website-motion (motion-is-moving).
+
+#### `website-launch`
+Service: website. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: queue, with the action it feeds.
+Needs: website-build, qa-report, usage-report.
+
+#### `logo-brief`
+Service: logo-identity. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: queue, with the action it feeds.
+Needs: client-brief.
+
+#### `logo-routes`
+Service: logo-identity. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: concepts.
+Needs: logo-brief, arabic-brand-sheet (mark-carries-arabic).
+
+#### `business-kit`
+Service: logo-identity. Cadence: once.
+Client approval: unless-standing, waived by template-reexport-rules. Release:
+yes, by client.
+Screen: queue, with the action it feeds.
+Needs: brand-guidelines, logo-routes, usage-report.

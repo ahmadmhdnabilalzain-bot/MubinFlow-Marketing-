@@ -215,8 +215,7 @@ export async function marketingReadView(ports: MarketingFactsPorts,
   if (!lv.ok || scope === null) return no("the level or scope");
   const held = marketingConditions({ inScope: scope, planIds: [],
     declared: [], clientFacts: marketingClientFacts(
-      (pr.record as { languages?: string[] }).languages ?? [],
-      (pr.record as { cameBy?: string }).cameBy) });
+      (pr.record as { languages?: string[] }).languages ?? []) });
   if (!held.ok) return no("the conditions");
   return marketingOk({ view: { client, period, today: day.date,
     level: lv.level, ...(lv.why === undefined ? {}

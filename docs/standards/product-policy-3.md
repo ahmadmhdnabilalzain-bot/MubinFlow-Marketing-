@@ -1,6 +1,6 @@
 # The product policy map, part 3
 
-Part 3 of 8.
+Part 3 of 7.
 
 #### `pause-own-campaign`
 Pause own campaign when a stop rule trips
@@ -44,81 +44,9 @@ Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
 
-### cro-specialist
-
-#### `stop-own-running-test`
-Stop own running test when a guardrail trips
-Agent: cro-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none.
-Person: none.
-
-#### `run-tests-in-test-programme`
-Start and end tests of a test programme
-Agent: cro-specialist. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: test-programme.
-Person: client.
-
-#### `launch-test-outside-programme`
-Test launch or live page change outside a programme
-Agent: cro-specialist. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
-#### `send-survey-or-message`
-On-site survey; never to anyone who opted out
-Agent: cro-specialist. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
-#### `change-claim-price-or-legal-wording`
-Claim, price or legal wording change
-Agent: cro-specialist. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
-#### `spend-extra-for-tests`
-Extra spend for tests
-Agent: cro-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
-#### `restart-stopped-test`
-Start a stopped test again
-Agent: cro-specialist. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
-#### `build-flows-and-segments-in-draft`
-Build and test sequences and segments, score and route leads
-Agent: cro-specialist. Kind: internal. In product: yes.
-Cells: level 0 person, level 1 alone, level 2 alone.
-Standing release: none.
-Person: client.
-
-#### `pause-own-sends`
-Pause own live sends on any channel when a stop rule trips
-Agent: cro-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none.
-Person: none.
-
-#### `process-unsubscribes-and-suppression`
-Honour an unsubscribe or do-not-contact request at once
-Agent: cro-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none.
-Person: none.
-
 #### `upload-audience-or-outcomes-to-ad-platform`
 Upload an audience or outcomes to an ad platform
-Agent: cro-specialist. Kind: live-change. In product: yes.
+Agent: ppc-specialist. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
@@ -261,12 +189,6 @@ Agent: account-manager. In product: no.
 Based on: client-update. From level 2.
 Must state: documents, recipients, frequency, limits, owner, end date.
 
-#### `test-programme`
-Test programme.
-Agent: cro-specialist. In product: yes.
-Based on: landing-page-spec. From level 2.
-Must state: named pages, traffic share, guardrails, owner, end date.
-
 #### `research-pull-rules`
 Research pull rules.
 Agent: marketing-strategist. In product: yes.
@@ -284,3 +206,83 @@ Reminder and invitation templates.
 Agent: account-manager. In product: no.
 Based on: none. From level 2.
 Must state: signed wording, recipients, limits, owner, end date.
+
+#### `template-reexport-rules`
+Template re-export rules.
+Agent: graphic-designer. In product: yes.
+Based on: brand-guidelines. From level 2.
+Must state: templates, sizes, languages, owner, limits, end date.
+
+## Never automatic
+
+#### `spend-above-a-limit`
+Spend above a limit
+Person: client.
+
+#### `reply-to-complaint-or-regulated-question`
+Reply to a complaint or a medical, legal or financial question
+Person: client.
+
+#### `property-ad-without-permit`
+Property advert without permit number (QR code where issued)
+Person: client.
+
+#### `regulated-advert-without-approval`
+Regulated advert without its own approval, not the plan's
+Person: client.
+
+#### `add-or-restore-consent`
+Add or restore a person's consent
+Person: client.
+
+#### `widen-a-release-by-procedure`
+Change a procedure to widen a level, limit or standing release
+Person: client.
+
+#### `change-contract-term-or-price`
+Change a contract term or a price
+Person: managing director (host queue `operator`).
+
+#### `sign-or-alter-legal-terms`
+Sign, draft or alter legal terms
+Person: managing director (host queue `operator`).
+
+#### `promise-a-result`
+Promise or guarantee a result, uplift or rank
+Person: no-one (the product never does it, whoever asks).
+
+#### `publish-claim-without-proof`
+Publish or run a claim without its reviewer or proof
+Person: no-one (the product never does it, whoever asks).
+
+#### `delete-live-data-or-accounts`
+Delete live data, accounts, backups or logs
+Person: client.
+
+#### `pause-another-roles-channel`
+Pause another role's channel
+Person: managing director (host queue `operator`).
+
+#### `share-one-clients-data-with-another`
+Share one client's data with another
+Person: no-one (the product never does it, whoever asks).
+
+#### `hold-client-media-money`
+Hold client media money
+Person: no-one (the product never does it, whoever asks).
+
+#### `take-or-store-a-password`
+Take, store or use a client password; take or store a card
+Person: no-one (the product never does it, whoever asks).
+
+#### `start-work-before-signed-scope`
+Start work before terms are accepted and the plan is approved
+Person: client.
+
+#### `pm-contact-the-client`
+The project manager contacts the client
+Person: managing director (host queue `operator`).
+
+#### `skip-the-gate`
+Skip a gate
+Person: no-one (the product never does it, whoever asks).

@@ -1324,12 +1324,7 @@
         "service": "Service"
       },
       "service": {
-        "website": "I want a website: after the tier, we open a chat about it",
-        "coming": {
-          "search-optimisation": "Search visibility: coming soon",
-          "conversion": "Conversion: coming soon",
-          "logo-identity": "Logo and identity: coming soon"
-        }
+        "website": "I want a website: after the tier, we open a chat about it"
       },
       "noTiers": "Your tiers are being prepared. They appear here when ready.",
       "study": {
@@ -1356,8 +1351,6 @@
           "arabic": "Arabic language",
           "search": "Search",
           "paid": "Paid media",
-          "conversion": "Conversion",
-          "lifecycle": "Email and messaging",
           "website": "Website"
         }
       },

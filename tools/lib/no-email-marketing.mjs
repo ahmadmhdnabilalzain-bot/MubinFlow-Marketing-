@@ -42,16 +42,13 @@ export function sourceFiles(root = ROOT) {
   return walk(root, 'apps/web/src', out);
 }
 
-/** The service list: email-and-messaging stays unavailable and no
+/** The service list: there is no email-and-messaging service (5di) and no
  * available service offers a campaign artefact. */
 export function servicesProblems(services) {
   const out = [];
   const all = services.services ?? [];
   const em = all.find((s) => s.id === 'email-and-messaging');
-  if (!em) out.push('services.json has no email-and-messaging row');
-  else if (em.available !== false) {
-    out.push('email-and-messaging is available: it must stay off (4uf)');
-  }
+  if (em) out.push('email-and-messaging is back: it was removed (4uf, 5di)');
   for (const s of all) {
     if (s.available && (s.artifacts ?? []).some((a) =>
       /email-campaign|lifecycle-map|newsletter/.test(a))) {

@@ -20,7 +20,6 @@ import {
 } from "./orchestrator-seat-release";
 import { marketingConsultSteps } from "./orchestrator-consult";
 import { marketingFigureSteps } from "./orchestrator-figures";
-import { marketingRoundsHold } from "./rounds-meter";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
 
 /** What a walk is made of. */
@@ -112,8 +111,7 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       if (mt === "bound") return marketingOk({ walk: w });
       if (mt === "went") continue;
       const todo = (options.order ?? ((x) => [...x]))(
-        marketingRoundsHold(v.view.docs,
-          s.steps.filter((x) => isAgent(x) && inside(x))));
+        s.steps.filter((x) => isAgent(x) && inside(x)));
       if (await marketingTakeBatch(e, v.view, todo, w, batch) !== "went") {
         return marketingOk({ walk: w });
       }

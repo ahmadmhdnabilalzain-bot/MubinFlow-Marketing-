@@ -11,14 +11,11 @@
     "seo-change-set",
     "paid-media-plan",
     "campaign-build",
-    "cro-audit",
-    "experiment-plan",
-    "landing-page-spec",
     "landing-page-build",
     "qa-report",
     "website-build",
-    "website-launch",
-    "lifecycle-map"
+    "cro-audit",
+    "website-launch"
   ],
   "artifacts": {
     "website-build": {
@@ -194,66 +191,13 @@
       "releaseSeat": "performance-lead"
     },
     "cro-audit": {
-      "needs": [
-        { "artifact": "marketing-strategy", "status": "signed-off" },
-        { "artifact": "performance-report", "status": "draft" }
-      ],
-      "cadence": "quarterly",
+      "needs": [{ "artifact": "website-build", "status": "signed-off" }],
+      "cadence": "once",
       "clientApproval": "none",
       "release": false
-    },
-    "experiment-plan": {
-      "needs": [
-        { "artifact": "cro-audit", "status": "signed-off" },
-        { "artifact": "optimisation-plan", "status": "draft" }
-      ],
-      "cadence": "monthly",
-      "clientApproval": "none",
-      "release": false
-    },
-    "landing-page-spec": {
-      "needs": [
-        { "artifact": "marketing-strategy", "status": "signed-off" },
-        { "artifact": "measurement-plan", "status": "signed-off" }
-      ],
-      "needsWhen": [
-        {
-          "artifact": "optimisation-plan",
-          "status": "draft",
-          "when": "the page comes from an optimisation decision",
-          "whenId": "page-from-optimisation",
-          "holdsWhen": "agent"
-        },
-        {
-          "artifact": "cro-audit",
-          "status": "signed-off",
-          "when": "the page replaces or changes an existing page",
-          "whenId": "page-changes-existing",
-          "holdsWhen": "agent"
-        },
-        {
-          "artifact": "arabic-brand-sheet",
-          "status": "signed-off",
-          "when": "the piece carries Arabic",
-          "whenId": "piece-carries-arabic",
-          "holdsWhen": "plan"
-        }
-      ],
-      "startsOn": [
-        { "when": "signed-off", "starts": ["landing-page-build"] },
-        { "when": "signed-off", "starts": ["generation-plan"],
-          "declares": { "path": ["firstScreen", "declares"],
-            "is": "piece-is-generated" } }
-      ],
-      "cadence": "per-campaign",
-      "perCampaignStart": true,
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
     },
     "landing-page-build": {
       "needs": [
-        { "artifact": "landing-page-spec", "status": "signed-off" },
         { "artifact": "measurement-plan", "status": "signed-off" },
         { "artifact": "usage-report", "status": "signed-off" }
       ],
@@ -285,29 +229,10 @@
           "anyOf": [{ "artifact": "website-build", "status": "draft" }] },
         { "artifact": "measurement-plan", "status": "signed-off" }
       ],
-      "needsWhen": [
-        {
-          "artifact": "landing-page-spec",
-          "status": "signed-off",
-          "when": "the page is a campaign landing page",
-          "whenId": "qa-covers-landing-page",
-          "holdsWhen": "agent"
-        }
-      ],
+      "needsWhen": [],
       "cadence": "per-campaign",
       "clientApproval": "none",
       "release": false
-    },
-    "lifecycle-map": {
-      "needs": [
-        { "artifact": "marketing-strategy", "status": "signed-off" },
-        { "artifact": "measurement-plan", "status": "signed-off" },
-        { "artifact": "access-checklist", "status": "signed-off" }
-      ],
-      "cadence": "quarterly",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
     }
   }
 }

@@ -11,11 +11,11 @@ const W = "website", L = "logo-and-identity", S = "social-content";
 const G = "seo-geo", C = "social-campaigns", U = "ugc-photo-video";
 
 // The service ids of 4on (org/services.json) as pool services.
-export const ALIASES = { website: W, conversion: W, "logo-identity": L,
+export const ALIASES = { website: W, "logo-identity": L,
   "organic-social": S, "search-optimisation": G, "search-keywords": G,
-  paid: C, "paid-social": C, "paid-search": C, "email-and-messaging": C,
+  paid: C, "paid-social": C, "paid-search": C, 
   ugc: U, photography: U, videography: U };
-export const IGNORE = ["always", "agency-only", "standalone"];
+export const IGNORE = ["always"];
 
 // Packs that also serve UGC, photography and videography (held): the
 // packs that make or finish pictures, films and sound.

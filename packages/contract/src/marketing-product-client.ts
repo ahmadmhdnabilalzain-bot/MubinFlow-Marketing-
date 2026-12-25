@@ -49,7 +49,6 @@ export const MarketingClientProfile = z.strictObject({
   regulated: MarketingRegulatedAnswer,
   /** How the client came: by itself (set-up only) or by a signed
    * proposal. A client fact `came-by-proposal` follows from it. */
-  cameBy: z.enum(["self-serve", "proposal"]),
   /** A made-up client: it may be priced with demonstration costs. */
   sample: z.literal(true).optional(),
   /** The Arabic the client asked for (LEDGER 4rh); absent: formal. */

@@ -7,7 +7,7 @@ import { esc, section } from "./page-html";
 
 type Rec = Record<string, any>;
 const DISCIPLINES = ["social", "copy", "design", "arabic", "search",
-  "paid", "conversion", "lifecycle", "website"];
+  "paid", "website"];
 
 const latest = (d: RunData, artifact: string) => d.docs
   .filter((x) => x.record.envelope.artifact === artifact)
@@ -69,7 +69,7 @@ export function recommendationSection(d: RunData): string {
   const made = DISCIPLINES.filter((k) => latest(d, `assessment-${k}`));
   if (!rec && made.length === 0) return "";
   const e = rec?.record.envelope as Rec | undefined;
-  const inner = `<h3>The nine assessments</h3>${DISCIPLINES.map((k) =>
+  const inner = `<h3>The seven assessments</h3>${DISCIPLINES.map((k) =>
     assessment(d, k)).join("")}<h3>The recommendation</h3>`
     + (rec && e ? `<p><a href="#${docId(rec.key)}">The document</a>, made by `
       + `<b>${esc(e.author)}</b>, status ${esc(e.status)}.</p>`
