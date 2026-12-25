@@ -5,7 +5,7 @@ has 210 files under `noTalk`; a second search found more files that the
 list does not name. Numbers in [brackets] are the `noTalk` group;
 [U] is a file the list does not name.
 
-Files read: 275. Not yet read: 53.
+Files read: 298. Not yet read: 30.
 
 ## Verdicts
 
@@ -44,6 +44,15 @@ Files read: 275. Not yet read: 53.
 - [0] tools/lib/study-claude.mjs
 - [0] tools/social-study.mjs
 
+### no new talk: CLI or door shape of a listed row (guide-research, cards-review)
+
+- [U] tools/guide-gaps.mjs
+- [U] tools/lib/card-write.mjs
+
+### no new talk: account-manager pass of the brief is the approval rows
+
+- [U] tools/lib/logo-brief.mjs
+
 ### no new talk: harness or CLI of a listed row (approval, floor-guide, loop-review)
 
 - [U] tools/approvals-live.mjs
@@ -80,6 +89,20 @@ Files read: 275. Not yet read: 53.
 ### no: agent rule text; its review talk is row intake-review
 
 - [U] packages/runner/src/intake-stages.ts
+
+### no: build tool, free proof, lint data, cost flag or test kit
+
+- [U] tools/gen-usage-prices.mjs
+- [U] tools/genfilm-proof-b.mjs
+- [U] tools/lib/app-look/standin.mjs
+- [U] tools/lib/card-steps-testkit.mjs
+- [U] tools/lib/cards-expand-make-testkit.mjs
+- [U] tools/lib/claude-uncapped.mjs
+- [U] tools/lib/code-kinds.mjs
+- [U] tools/lib/comment-reading-cases.mjs
+- [U] tools/lib/concept-testkit.mjs
+- [U] tools/lib/cost-flag.mjs
+- [U] tools/lib/craft-lines.mjs
 
 ### no: catalogue, sizing, record shape or client act; no agent matter
 
@@ -265,28 +288,5 @@ Files read: 275. Not yet read: 53.
 - [5] packages/edit-remote/src/gateway.ts
 - [5] packages/engine/src/marketing/spend-watch.ts
 - [5] packages/host-prod/src/commerce-order-mail.ts
-- [5] packages/host-prod/src/film-part.ts
-
-### no: ports for seats whose talks have rows
-
-- [2] tools/lib/logo-adjust.mjs
-- [2] tools/lib/social-comment-ports.mjs
-- [2] tools/lib/social-order-client.mjs
-
-### no: practice harness or road proof, not a production talk
-
-- [3] packages/e2e-agency/src/practice/client.ts
-- [3] packages/e2e-agency/src/practice/compare.ts
-- [3] packages/e2e-agency/src/practice/judge.ts
-- [3] packages/e2e-agency/src/practice/player.ts
-- [3] packages/road/src/figures.ts
-- [3] packages/road/src/steps-pieces.ts
-- [3] packages/road/src/steps-silence.ts
-
-### no: prompts or checks of seats whose talks have rows
-
-- [5] packages/marketing/src/marketing/services/floor-guide-prompts.ts
-- [5] packages/viewer-frames/src/prompt.ts
-- [5] tools/lib/make-concept.mjs
 
 Continued in `closed-loop-list-2.md`.

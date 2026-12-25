@@ -1,5 +1,28 @@
 # Closed loop: independent read, part 2
 
+- [5] packages/host-prod/src/film-part.ts
+
+### no: ports for seats whose talks have rows
+
+- [2] tools/lib/logo-adjust.mjs
+- [2] tools/lib/social-comment-ports.mjs
+- [2] tools/lib/social-order-client.mjs
+
+### no: practice harness or road proof, not a production talk
+
+- [3] packages/e2e-agency/src/practice/client.ts
+- [3] packages/e2e-agency/src/practice/compare.ts
+- [3] packages/e2e-agency/src/practice/judge.ts
+- [3] packages/e2e-agency/src/practice/player.ts
+- [3] packages/road/src/figures.ts
+- [3] packages/road/src/steps-pieces.ts
+- [3] packages/road/src/steps-silence.ts
+
+### no: prompts or checks of seats whose talks have rows
+
+- [5] packages/marketing/src/marketing/services/floor-guide-prompts.ts
+- [5] packages/viewer-frames/src/prompt.ts
+- [5] tools/lib/make-concept.mjs
 - [5] tools/lib/sector-bar-command.mjs
 - [5] tools/lib/sector-bar-door.mjs
 
@@ -11,6 +34,18 @@
 - [1] tools/lib/picture-composed.mjs
 - [1] tools/lib/website-paid.mjs
 - [1] tools/lib/website-steps.mjs
+
+### no: scan, pure data, stand-in or test kit
+
+- [U] tools/lib/door-scan.mjs
+- [U] tools/lib/floor-run.mjs
+- [U] tools/lib/gen-loop-scan.mjs
+- [U] tools/lib/gen-loop-testkit.mjs
+- [U] tools/lib/interaction-testkit.mjs
+- [U] tools/lib/library-door.mjs
+- [U] tools/lib/load-engine.mjs
+- [U] tools/lib/logo-symbol-sample.mjs
+- [U] tools/lib/maker-write.mjs
 
 ### no: schema, rule text, test kit or deploy file
 
@@ -130,30 +165,7 @@
 
 ## Not yet read
 
-- [U] tools/gen-usage-prices.mjs
-- [U] tools/genfilm-proof-b.mjs
-- [U] tools/guide-gaps.mjs
-- [U] tools/lib/app-look/standin.mjs
-- [U] tools/lib/card-steps-testkit.mjs
-- [U] tools/lib/card-write.mjs
-- [U] tools/lib/cards-expand-make-testkit.mjs
-- [U] tools/lib/claude-uncapped.mjs
-- [U] tools/lib/code-kinds.mjs
-- [U] tools/lib/comment-reading-cases.mjs
-- [U] tools/lib/concept-testkit.mjs
-- [U] tools/lib/cost-flag.mjs
-- [U] tools/lib/craft-lines.mjs
 - [U] tools/lib/create-pass.mjs
-- [U] tools/lib/door-scan.mjs
-- [U] tools/lib/floor-run.mjs
-- [U] tools/lib/gen-loop-scan.mjs
-- [U] tools/lib/gen-loop-testkit.mjs
-- [U] tools/lib/interaction-testkit.mjs
-- [U] tools/lib/library-door.mjs
-- [U] tools/lib/load-engine.mjs
-- [U] tools/lib/logo-brief.mjs
-- [U] tools/lib/logo-symbol-sample.mjs
-- [U] tools/lib/maker-write.mjs
 - [U] tools/lib/model-door.mjs
 - [U] tools/lib/motion-model-testkit.mjs
 - [U] tools/lib/outsider-door.mjs
