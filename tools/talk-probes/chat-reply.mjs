@@ -16,8 +16,8 @@ async function run(settled) {
       text = JSON.stringify({ settled, words: 'as read' });
     } else if (a.system?.startsWith('Review this')) text = points;
     else if (a.system?.startsWith('Rule on')) text = 'Say it shorter.';
-    else if (a.system?.startsWith('Say whether you have')) {
-      text = JSON.stringify({ confirmed: true, words: 'I have it.' });
+    else if (a.system?.startsWith('Say whether')) {
+      text = '{"confirmed":true,"words":"I have it."}';
     }
     return { text, costUsd: 0, model: a.model };
   });

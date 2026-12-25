@@ -2,10 +2,11 @@
 // the engine (talks.ts). The opener refused the work; the other seat
 // answers; the opener's next verdict on that work is its confirmation,
 // with no message after it. Three refusals go to the manager above
-// both, whose ruling both confirm (the engine's marketingTalkUp: a no is
-// filed). Every word is a seat's own call: an empty one is asked for
-// again and nothing is filled in; a call that fails, or a no after the
-// ruling, leaves the talk holding, to be taken up again.
+// both, whose ruling both confirm (the engine's marketingTalkUp: a no
+// goes back to the manager, and after its rounds the talk holds with no
+// seat called). Every word is a seat's own call: an empty one is asked
+// for again and nothing is filled in; a call that fails leaves the talk
+// holding, to be taken up again.
 import type { MarketingTalkChannel } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
