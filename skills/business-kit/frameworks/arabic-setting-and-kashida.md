@@ -172,7 +172,7 @@ at thumbnail size.
 
 ## Worked mini-example
 
-A four-line Arabic paragraph on page 3 of a clinic profile, 78 mm
+A four-line Arabic paragraph on slide 3 of a clinic presentation, 78 mm
 measure, justified to face a justified English column. First render:
 filled by spaces only, a river runs through lines two and three.
 With kashida on, line two takes two short extensions in two words

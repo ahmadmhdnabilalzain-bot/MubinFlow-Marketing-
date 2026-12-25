@@ -203,7 +203,7 @@
   ]},
   {"file":
    "content-types-and-disclosure.md",
-   "hash":"9f96cadb8f",
+   "hash":"f5217edd49",
    "tags":[
    "label","post","brand","product","sponsored","files","creator","first"
   ],"sections":[
@@ -212,10 +212,10 @@
    [57,2,"2. Four questions that sort a piece"],
    [75,2,"3. What each kind must carry"],
    [97,2,"4. Disclosure on each platform"],
-   [150,2,"5. Common cases"],
-   [171,2,"6. Failure modes"],
-   [185,2,"7. Worked example (fictional)"],
-   [202,2,"Choosing"]
+   [146,2,"5. Common cases"],
+   [167,2,"6. Failure modes"],
+   [181,2,"7. Worked example (fictional)"],
+   [198,2,"Choosing"]
   ]},
   {"file":
    "cookies-and-tracking.md",

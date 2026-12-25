@@ -38,14 +38,14 @@ headings and one real paragraph in each language.
 5. Write six to ten directions, one line each, each a different
    idea and none on the average list. A direction names the device,
    the accent, the format and what the Arabic does: "the tile joint
-   of the mark becomes the grid; one terracotta; landscape book that
-   opens like a sample board; Arabic titles run down the joint".
+   of the mark becomes the grid; one terracotta; landscape slides that
+   open like a sample board; Arabic titles run down the joint".
    Done when no two lines differ only in colour or typeface.
 6. Pick two to build, and say why in a line each. Choose the two
    that differ most in idea, not the two you like most; one may be
    quieter and one bolder. Done when the reasons name the client,
    not taste.
-7. Build each as a cover, one spread and both card faces, in the
+7. Build each as a cover slide, one content slide and both card faces, in the
    order's languages at once, with the real name and real headings. Use
    the HTML and CSS writer in `packages/business-kit`
    ([tools](../tools.md)) so the Arabic is shaped and the output is
@@ -56,8 +56,8 @@ headings and one real paragraph in each language.
    thumbnail size and at full size, beside the studies from step 2.
    Ask of each: can the idea be said in one sentence; does one
    device do every job; does the Arabic look designed or
-   translated; which page is the weakest. Done when each direction
-   has its sentence and its weakest page written down.
+   translated; which slide is the weakest. Done when each direction
+   has its sentence and its weakest slide written down.
 9. Choose. Recommend the direction whose idea a member of the
    client's staff could explain; prepare both for the Creative
    Director with the recommended one first, the average version it
@@ -66,7 +66,7 @@ headings and one real paragraph in each language.
 10. Write the direction sheet: device, accent, type roles in both
     scripts, picture treatment, chart style, card faces and their
     jobs, finish and where the one spend goes. Done when another
-    agent could lay out page 9 from the sheet alone.
+    agent could lay out slide 9 from the sheet alone.
 
 ## Decision points
 
@@ -86,7 +86,7 @@ headings and one real paragraph in each language.
   claims and pictures that are governed. Route those through
   `compliance`, not the idea.
 - A small job, such as a card alone: write the directions and build
-  two faces each; skip the spread.
+  two faces each; skip the slides.
 - Budget for one finish only: put it where the hand lands first, an
   edge or a cover, as `lux-capital.md` does, and leave the inside
   plain.
@@ -108,8 +108,8 @@ catalogued artifact of its own.
 
 - Choosing by colour. Two directions that share an idea and differ
   in palette are one direction; the client is choosing nothing.
-- The device arrives late. A shape added to finished pages is a
-  border. It must set the grid before any page is laid out.
+- The device arrives late. A shape added to finished slides is a
+  border. It must set the grid before any slide is laid out.
 - Arabic left for after sign-off. The direction was then never
   tested in the script that the first reader may read.
 - Judging the source, or your own notes about it, in place of the
@@ -121,16 +121,16 @@ catalogued artifact of its own.
 ## Effort
 
 Reading and lines: an hour. Two builds with pictures: half a day.
-The time comes back when thirty pages follow one sheet.
+The time comes back when thirty slides follow one sheet.
 
 ## Choosing
 
 - Six to ten written directions then two built faces: a full kit.
   Misfit: a card alone, which builds two faces per direction and
-  skips the spread.
+  skips the slides.
 - Idea from the trade or the reader: a thin identity (wordmark and one
   colour). Misfit: a rich identity, where the direction extends it.
 - Technique from the nearest study: a "like this one" request.
-  Misfit: copying a real company's profile, which is never rebuilt.
+  Misfit: copying a real company's identity, which is never rebuilt.
 - One finish where the hand lands first: a small budget. Misfit: a
   luxury brief that needs the whole stock to carry the feeling.

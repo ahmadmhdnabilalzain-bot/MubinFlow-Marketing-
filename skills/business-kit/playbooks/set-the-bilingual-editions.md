@@ -23,7 +23,7 @@ The kit list, the client's audience, the printer's binding options,
 3. Build the Arabic beside the English from the same grid, device and
    tokens, as its own composition, never as a mirror at the end. Hold
    it against `punch-dar-al-takaful.md` and `punch-fanr.md` in the
-   studied profiles: Arabic titles at the scale of the English, one
+   studied pieces: Arabic titles at the scale of the English, one
    device working in both directions. Done when both exist in one
    working file before either is polished.
 4. Set what mirrors and what does not: layout order, alignment, page
@@ -66,7 +66,7 @@ The kit list, the client's audience, the printer's binding options,
 
 Both languages complete where text shows; page order and numbers follow
 each language's direction; the Arabic looks designed beside the studied
-UAE profiles; the read-back and the usage check are on file.
+UAE pieces; the read-back and the usage check are on file.
 
 ## Output
 
