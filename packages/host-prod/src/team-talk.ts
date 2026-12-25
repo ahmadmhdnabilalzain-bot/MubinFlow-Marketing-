@@ -83,8 +83,8 @@ function seats(d: DecideDeps, client: string, ask: Ask,
         rules ? AGAIN + STANDS : AGAIN, t), ACTS);
       if (c === null) return null;
       const { stands } = c as { stands?: unknown };
-      // a ruling that does not say is not carried out: asked again
-      if (rules && typeof stands !== "boolean") return null;
+      // a ruling that does not say is not carried out; it is counted
+      if (rules && typeof stands !== "boolean") return { words: c.words };
       // a matter filed again since is left to its own decision
       const did = found ? await carryOut(d, found.key, found.value, c, seat)
         .catch((x: unknown) => {

@@ -10,7 +10,8 @@ import {
   marketingTalkConfirm, marketingTalkDue, marketingTalkEvent,
   marketingTalkNoDue, marketingTalkNoes, marketingTalkOpen,
   marketingTalkRefused, marketingTalkRule, marketingTalkRuled,
-  marketingTalkSilent, marketingTalkUnheard, marketingTalkWaits,
+  marketingTalkSilent, marketingTalkUnclear, marketingTalkUnheard,
+  marketingTalkVague, marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStore } from "../ports";
@@ -65,11 +66,11 @@ export async function marketingTeamTalkOpen(store: MarketingStore, i: {
 /** A decision as the answer or the ruling, what was done beside it. */
 async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
-  Promise<MarketingTalkMove | null> {
+  Promise<MarketingTalkMove | "vague" | null> {
   const said = await seats.decide(t, who);
   if (said === null) return null;
   const rules = !(t.state === "open" && t.ruler === undefined);
-  if (rules && typeof said.stands !== "boolean") return null;
+  if (rules && typeof said.stands !== "boolean") return "vague";
   const m = rules
     ? marketingTalkRule(t, who, clip(said.words), now, said.stands)
     : marketingTalkAnswer(t, who, clip(said.words), now);
@@ -81,7 +82,7 @@ async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
  * could not be asked, "undone" when its decision failed to be done. */
 async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
-  Promise<MarketingTalkMove | "undone" | null> {
+  Promise<MarketingTalkMove | "undone" | "vague" | null> {
   try {
     if ((t.state === "open" && t.ruler === undefined)
       || (who === t.ruler
@@ -105,12 +106,13 @@ async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
  * its say. */
 function next(t: MarketingTalk, asked: Set<string>) {
   const noes: string[] = marketingTalkNoes(t);
-  const sides = marketingTalkWaits(t).filter((w) => !noes.includes(w)
-    && !marketingTalkSilent(t, w));
+  const spent = (w: typeof t.asker) => marketingTalkSilent(t, w)
+    || (w === t.ruler && marketingTalkUnclear(t, w));
+  const sides = marketingTalkWaits(t)
+    .filter((w) => !noes.includes(w) && !spent(w));
   if (sides.length) return sides.find((w) => !asked.has(w));
   const by = marketingTalkNoDue(t) ? t.ruler : undefined;
-  return by !== undefined && !asked.has(by)
-    && !marketingTalkSilent(t, by) ? by : undefined;
+  return by !== undefined && !asked.has(by) && !spent(by) ? by : undefined;
 }
 
 /** A ruling that the decision does not stand was carried out when it was
@@ -127,6 +129,7 @@ function actedOn(t: MarketingTalk, now: string): MarketingTalk {
 /** Held: nobody left to ask, or an act the ruling asks is not done. */
 const held = (t: MarketingTalk) => marketingTalkDue(t)
   || marketingTalkWaits(t).some((w) => marketingTalkSilent(t, w))
+  || (t.ruler !== undefined && marketingTalkUnclear(t, t.ruler))
   || (marketingTalkNoes(t).length > 0 && !marketingTalkNoDue(t));
 
 /** The open talks of the team queue for a client, moved as far as the
@@ -151,9 +154,10 @@ export async function marketingTeamTalkRun(store: MarketingStore,
     for (let who = next(t, asked); who; who = next(t, asked)) {
       const m = await moveOf(t, who, seats, now);
       if (m === "undone") break;
-      if (m === null) {
+      if (m === null || m === "vague") {
         asked.add(who);
-        if (!await keep(marketingTalkUnheard(t, who, now))) break;
+        const note = m === null ? marketingTalkUnheard : marketingTalkVague;
+        if (!await keep(note(t, who, now))) break;
         continue;
       }
       if (!m.ok) throw new Error(`talk ${t.id}: ${m.why}`);
