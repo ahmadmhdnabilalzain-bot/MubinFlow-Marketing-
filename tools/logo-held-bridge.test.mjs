@@ -11,7 +11,10 @@ import './lib/ts-load.mjs';
 
 const { hostMakers } = await import('./lib/logo-host-makers.mjs');
 const { writeBrief } = await import('./lib/logo-brief.mjs');
-const { talksAt } = await import('./lib/talks.mjs');
+const { keepJson, readKept, talksAt } = await import('./lib/talks.mjs');
+const { fileHeldIn } = await import('./lib/held-file.mjs');
+const { heldRoad, releaseLogo } = await import('./lib/logo-held.mjs');
+const { heldTalk } = await import('./lib/held-testkit.mjs');
 const { marketingMemoryStore } = await import(
   '../packages/marketing/src/marketing/index.ts');
 const { answerAlarm, memoryRecords, runJobs, SERVICE_DEFAULTS } =
@@ -126,3 +129,21 @@ for (const [name, past, file, done] of [
       && u.text === WORDS)));
   });
 }
+
+test('a tool\'s own row under the job number, deeper in the folder: the '
+  + 'order still gets one row for the talk, and its answer reaches it',
+async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'logo-deep-'));
+  const file = path.join(dir, 'job', 'order-file', 'lettering-talks.json');
+  const id = 'lettering-judge:1';
+  keepJson(file, { talks: [await heldTalk(id)] });
+  fileHeldIn(path.dirname(file), { order: 'INT-logo-o1', matter: id,
+    seat: 'logo-designer', why: 'held' });
+  const got = await heldRoad(dir, 'o1', async () => ({ ok: false,
+    code: 'failed', message: 'no drawing' }));
+  assert.equal(got.code, 'held');
+  assert.deepEqual(got.held.map((r) => [r.order, r.matter]), [['o1', id]]);
+  await releaseLogo(dir, 'o1', { matter: id, words: WORDS, by: 'person' });
+  assert.ok(readKept(file).talks[0].turns.some((u) => u.released
+    && u.text === WORDS));
+});
