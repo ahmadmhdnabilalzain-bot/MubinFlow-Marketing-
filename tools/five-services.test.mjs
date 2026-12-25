@@ -5,11 +5,31 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { BANNED, catalogueProblems, fileHits, ROOT, treeHits }
-  from './lib/five-services.mjs';
+import { BANNED, catalogueProblems, fileHits, offeredProblems, ROOT,
+  treeHits } from './lib/five-services.mjs';
 
-const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT,
-  'org/services.json'), 'utf8'));
+const json = (f) => JSON.parse(
+  fs.readFileSync(path.join(ROOT, f), 'utf8'));
+const catalogue = json('org/services.json');
+const offered = () => ({ chats: json('org/service-chats.json'),
+  prices: json('org/prices.json'), packages: json('org/packages.json'),
+  intakes: fs.readdirSync(path.join(ROOT, 'org/intake'))
+    .map((f) => f.replace(/\.json$/, '')) });
+
+test('chats, prices, packages and intakes offer only the five', () => {
+  assert.deepEqual(offeredProblems(offered()), []);
+});
+
+test('planted: a chat, price, package or intake form returns', () => {
+  const o = offered();
+  o.chats.services.push({ id: 'ugc', intake: 'videography' });
+  o.prices.items.push({ id: 'signage' });
+  o.packages.packages.push({ id: 'influencer-1' });
+  o.intakes.push('photography');
+  assert.deepEqual(offeredProblems(o), ['chats offers ugc',
+    'chat ugc opens intake videography', 'prices offers signage',
+    'packages offers influencer-1', 'intakes offers photography']);
+});
 
 test('the catalogue sells the five services and no other', () => {
   assert.deepEqual(catalogueProblems(catalogue), []);
@@ -23,18 +43,23 @@ test('planted: a sixth service or route returns', () => {
 });
 
 test('planted: a removed document, pack or name returns', () => {
-  const planted = ['"proposal"', 'skills/crm-email/SKILL.md', 'Klaviyo',
+  const planted = ['ugc clip', 'an influencer', 'videography',
+    'company profile', 'vehicle wrap', 'signage', 'a billboard',
+    'print vendor', 'retail media', 'Mailchimp', '"proposal"',
+    'skills/crm-email/SKILL.md', 'Klaviyo',
     'out-of-home', 'the CLV model', 'service-plan', 'app marketing'];
   for (const text of planted) {
     assert.equal(fileHits('a.md', text).length, 1, text);
   }
   assert.equal(fileHits('org/cost-model.json', '{}').length, 1);
-  assert.equal(BANNED.length, 7);
+  assert.equal(BANNED.length, 14);
 });
 
 test('ad measurement and the agency-only job are not hits', () => {
   assert.deepEqual(fileHits('a.ts', 'conversions, conversion rate, '
-    + 'job: "agency-only", attribution, a proposal to the client'), []);
+    + 'job: "agency-only", attribution, a proposal to the client, '
+    + 'the client\'s own photo shoot, product photography, a press '
+    + 'quote, a car showroom vehicle, outdoor seating'), []);
 });
 
 // The owner removes such work; keeping it under a label is not removal.
