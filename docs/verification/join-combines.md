@@ -26,3 +26,13 @@ deleted), and the motion choice sent it as "The maker asks". Stand-ins:
 
 The ruled reply was sent with no yes from the reviewer. The reviewer reads
 the ruled reply before it goes, so the stand-in now says yes to it.
+
+## Film script and ideas, an asker who says no or is silent (A)
+
+These predate "a no sends the work back" (0c0df63d6a). Words cost no make:
+two tries refused, the manager asked again, one more, then held; silence is
+asked thrice and holds after one try.
+
+- social-ruled-new-work: one try on a no, now three and two rulings. The
+  film stand-in counts only checks of the ruled script; the director's
+  readings before the ruling use the same ask and are not checks.
