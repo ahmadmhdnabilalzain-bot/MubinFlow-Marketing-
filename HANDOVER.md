@@ -89,8 +89,7 @@ Claude is Sonnet 5.6 and Opus 5.6 only
   the Brokers code still parks Arabic: told to him twice; settle before
   that page is public.
 
-TO ASK HIM with the prices: a social piece after its free round; working
-days for website, logo, search work, films.
+TO ASK HIM with the prices: a post after its free round; working days.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
