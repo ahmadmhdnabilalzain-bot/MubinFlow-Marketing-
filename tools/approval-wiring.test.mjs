@@ -107,6 +107,7 @@ test('4rd: no flow file writes a sign-off record or a person seat', () => {
     // the owner's typed approval of the finished site (4yx)
     'tools/lib/site-approval.mjs',
     'tools/lib/site-doc-file.mjs',
+    'tools/lib/visual-flow-make.mjs',
     'tools/lib/visual-flow-records.mjs']);
   for (const f of ['tools/lib/step-loop.mjs', 'tools/lib/make-util.mjs',
     'tools/lib/visual-flow-make.mjs', 'tools/lib/visual-flow-records.mjs',
