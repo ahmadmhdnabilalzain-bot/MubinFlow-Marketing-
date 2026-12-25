@@ -665,6 +665,18 @@
    ]
   },
   {
+   "id": "guide-dropped",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the maker short of a guide",
+   "answerer": "the research seat",
+   "confirm": "the maker reads why the guide was dropped and the answer",
+   "sites": [
+    "tools/lib/gap-handover.mjs"
+   ]
+  },
+  {
    "id": "guide-research",
    "road": "tools",
    "gate": "tools",
