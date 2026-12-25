@@ -31690,6 +31690,20 @@
    ]
   },
   {
+   "id": "org/kept-by-owner.json:4",
+   "file": "org/kept-by-owner.json",
+   "line": 4,
+   "words": [
+    "\"What the owner said is never deleted (25 December ",
+    "2026).\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/kept-by-owner.test.mjs"
+   ]
+  },
+  {
    "id": "org/knowledge-map.json:956",
    "file": "org/knowledge-map.json",
    "line": 956,
@@ -36649,8 +36663,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/sector-bar-studies.test.mjs",
-    "tools/site-study-pass.test.mjs"
+    "tools/kept-by-owner.test.mjs",
+    "tools/sector-bar-studies.test.mjs"
    ]
   },
   {

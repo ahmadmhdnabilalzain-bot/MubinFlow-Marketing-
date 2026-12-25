@@ -1,0 +1,1042 @@
+{
+ "note": [
+  "What the owner said goes (LEDGER 5dm, 5do). Checked by",
+  "tools/gone-by-owner.test.mjs. ids: the first 16 characters of the",
+  "git blob id at 00bef58244 of each deleted picture, film and log."
+ ],
+ "always": [
+  "org/gone-by-owner.json", "tools/gone-by-owner.test.mjs",
+  "LEDGER.md", "HANDOVER.md"
+ ],
+ "things": [
+  {
+   "name": "the website order",
+   "paths": [
+    "jobs/mubinflow-ae-site/superseded/",
+    "jobs/mubinflow-ae-site/superseded-intakes/",
+    "jobs/mubinflow-ae-site/site-work/", "jobs/mubinflow-ae-site/internal/",
+    "jobs/mubinflow-ae-site/walk-in/", "jobs/mubinflow-ae-site/lifts/",
+    "jobs/mubinflow-ae-site/pictures/",
+    "jobs/mubinflow-ae-site/docs/concept-preview/",
+    "jobs/mubinflow-ae-site/docs/card-preview-round2/",
+    "jobs/mubinflow-ae-site/docs/card-preview-round3/",
+    "jobs/mubinflow-ae-site/docs/site-cache/",
+    "jobs/mubinflow-ae-site/docs/legal/",
+    "jobs/mubinflow-ae-site/docs/field-repairs/", "lab/w-site-mubinflow/"
+   ],
+   "words": [
+
+   ],
+   "ids": [
+    "0887d31182174e39 0d2f7790d2796705 16b3808e42ed0ee0 179c9200702639ba",
+    "17b5edf7d5e3de2e 19dd4e4138b93d16 227c8621ecbbfa05 2328cf3bf58b4eaa",
+    "2d49f1bcb40212b5 2f1a227b43816b7b 3dac065205dcd92c 3f7c58b211e585db",
+    "472f74bdcf5c3193 52c3482e4b79de50 5b88b30e204f399c 6387d03811724aad",
+    "6fbd750383dd01da 8d80e8295a0bbcd0 961d5817933ad177 9bc5942005aa6844",
+    "a1eb88092153c5a4 b96e6c301cf723fa ba816a89c7baa458 bad5b2ee8e1c78b6",
+    "c2b74e9bc743977c c5bbf070fbddff6c d88fe26f83e54ba3 dd36c11b861faf18",
+    "de69cdff05ada915 e2c9a62415f2c4ca e85485b26df97ded f174da9eb1eebd39",
+    "fcd672b62a983575"
+   ],
+   "kept": {
+    "same bytes as a deleted copy, and it stays": [
+     "docs/verification/walk-in/folder/screens/broker-home-phone.webp",
+     "docs/verification/walk-in/folder/screens/broker-home.webp",
+     "docs/verification/walk-in/folder/screens/marketing-concepts-phone.webp",
+     "docs/verification/walk-in/folder/screens/marketing-concepts.webp",
+     [
+      "docs/verification/walk-in/folder/screens/projects-project-home-phone",
+      ".webp"
+     ],
+     "docs/verification/walk-in/folder/screens/projects-project-home.webp",
+     "jobs/fixtures-own-site/docs/card-preview/card-b-3/preview.png",
+     "jobs/fixtures-own-site/docs/card-preview/card-s-1/preview.png",
+     "jobs/fixtures-own-site/docs/card-preview/card-s-2/preview.png",
+     "jobs/fixtures-own-site/docs/card-preview/card-s-3/preview.png",
+     "jobs/fixtures-own-site/docs/card-preview/card-s-4/preview.png",
+     "jobs/mubinflow-ae-site/build/assets/website-visuals-card-s-3.png",
+     "jobs/mubinflow-ae-site/docs/card-preview/card-b-1/preview.png",
+     "jobs/mubinflow-ae-site/docs/card-preview/card-b-2/preview.png",
+     "jobs/mubinflow-ae-site/docs/card-preview/card-p-4/preview.png",
+     "jobs/mubinflow-ae-site/docs/card-preview/card-s-2/preview.png",
+     "jobs/mubinflow-ae-site/docs/card-preview/card-s-3/preview.png"
+    ],
+    "later: a test or a program reads it": [
+     "jobs/mubinflow-ae-site/docs/field-repairs/about-founder-2.json",
+     "jobs/mubinflow-ae-site/docs/field-repairs/about-founder.json",
+     "jobs/mubinflow-ae-site/docs/field-repairs/marketing-what-you-get.json",
+     "jobs/mubinflow-ae-site/docs/legal/privacy.ar.txt",
+     "jobs/mubinflow-ae-site/docs/legal/privacy.en.txt",
+     "jobs/mubinflow-ae-site/docs/legal/terms.ar.txt",
+     "jobs/mubinflow-ae-site/docs/legal/terms.en.txt",
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/answers-arabic-brand-sheet-v2",
+      "-e04f51b0f4eb8154.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/answers-measurement-plan-v2-6",
+      "bea37f00b048e8c.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/answers-website-brief-v2-ca94",
+      "38a0cc69783e.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/answers-website-copy-v2-6205d",
+      "cfcec3f3bd2.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/answers-website-copy-v2-d5170",
+      "ba2d274d270.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/answers-website-copy-v3-2e1cb",
+      "f1d4a507775.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/answers-website-copy-v3-repai",
+      "r-1-79aa69f0f27be751.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/answers-website-copy-v4-70cb2",
+      "f7813640eb4.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/answers-website-copy-v4-e4263",
+      "577e322a639.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/contact-form-ar-4f74943b0cc18",
+      "f26.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/contact-form-ar-dc99320cda430",
+      "06b.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/edits-v4-04164aa65c028c36.jso",
+      "n.refused"
+     ],
+     "jobs/mubinflow-ae-site/docs/site-cache/edits-v4-4dd2115083faa418.json",
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/edits-v4-faults-b0a908c09c17e",
+      "247.txt"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/edits-v4-repair-1-87443977e7b",
+      "e6e29.json.refused"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/edits-v4-repair-1-c92c49a462d",
+      "12ba4.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/edits-v4-repair-2-d0c23042153",
+      "6be18.json.refused"
+     ],
+     "jobs/mubinflow-ae-site/docs/site-cache/exact-edits-v4.json",
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/faq-insurance-brokers-ar-3fca",
+      "628231123590.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/faq-insurance-brokers-ar-repa",
+      "ir-1-23bd2cd60cc42560.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/faq-insurance-brokers-en-05e7",
+      "1ab2bb086231.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/faq-insurance-brokers-en-repa",
+      "ir-1-9042108f79f173b7.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/faq-marketing-ar-e1bba8012753",
+      "7a52.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/faq-marketing-en-875723fcfb9c",
+      "084f.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/faq-marketing-en-repair-1-f75",
+      "baf574cd7c5ce.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/field-about-founder-2-80b05c9",
+      "6e35c22e1.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/field-about-founder-a02e6a747",
+      "7bf482d.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/field-about-founder-repair-1-",
+      "883fb11d6e6af3dc.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/field-marketing-what-you-get-",
+      "d8e79fc4ba0e0531.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/first-screen-ar-2625a098abaed",
+      "b65.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/first-screen-ar-repair-1-2764",
+      "fa4609a0deda.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-contact-form-1362e234dab",
+      "f81bf.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-contact-form-cb90c01ab50",
+      "7371b.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-contactForm-62fac291876f",
+      "04cb.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-contactForm-adf2241b92a6",
+      "bfd9.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-edit-contactForm-send-ar",
+      "-e3295f6695167c51.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-edit-home-about-text-ar-",
+      "c10746cb4806757f.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-edit-pages-0-arabic-7697",
+      "4567da4cd43a.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-edit-pages-4-arabic-e0bd",
+      "c467602faa4c.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-faq-insurance-brokers-2e",
+      "c8cc212e1bf29a.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-faq-insurance-brokers-30",
+      "7cc7aca547867b.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-faq-marketing-3a2b6ff364",
+      "2fa2b3.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-faq-marketing-a723154910",
+      "c95ec7.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-first-screen-a1017f024d5",
+      "209f5.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-firstScreen-2ea736b8f0ed",
+      "8456.json"
+     ],
+     "jobs/mubinflow-ae-site/docs/site-cache/gate-home-2b98f4e002e414ff.json",
+     "jobs/mubinflow-ae-site/docs/site-cache/gate-home-83ddb5b7ac835e17.json",
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-sheet-lines-40b2a66eac65",
+      "989b.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-sheet-sample-f8733a911d4",
+      "ef7a5.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-turns-0488e3bdb5c9a117.j",
+      "son"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-turns-a77b054094be06c5.j",
+      "son"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-turns-c298b0a9a664baaf.j",
+      "son"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy--2564a3bac9",
+      "6dc32a.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy--28db257bd9",
+      "3f5ec6.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy--51bbaf18d2",
+      "0ed8aa.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-about-c72b0",
+      "f9370112b50.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-about-d6abe",
+      "ce48d04b6e0.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-contact-59e",
+      "24e558a9890d5.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-contact-669",
+      "1a9fedd12f373.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-contact-ec7",
+      "220f157766044.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-insurance-b",
+      "rokers-424e832e001b69fa.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-insurance-b",
+      "rokers-4f2b2f34bddd0499.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-marketing-0",
+      "746c70968ade27e.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-marketing-1",
+      "8335673ec44b233.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-marketing-d",
+      "863116ce2b415ec.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-privacy-169",
+      "d27b6a1c7f034.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-privacy-205",
+      "9894c6407634f.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-privacy-f77",
+      "952fc1927c215.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-terms-44624",
+      "9326fbfc0d5.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gate-website-copy-terms-dfb41",
+      "5d1ab4c8c9f.json"
+     ],
+     "jobs/mubinflow-ae-site/docs/site-cache/gloss-v2-3bb00052d8e70cd6.json",
+     "jobs/mubinflow-ae-site/docs/site-cache/gloss-v2-afcd525fcd1f2e1e.json",
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gloss-v2-repair-1-4ec3d5bbfcf",
+      "56a22.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/gloss-v2-repair-1-e9c458fcbbb",
+      "0e14e.json"
+     ],
+     "jobs/mubinflow-ae-site/docs/site-cache/gloss-v3-e712d6de98d28a44.json",
+     "jobs/mubinflow-ae-site/docs/site-cache/gloss-v4-2e0807bc7238a567.json",
+     "jobs/mubinflow-ae-site/docs/site-cache/home-ar-62dbe727eb194011.json",
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/home-en-19f69c134debf6a2.json",
+      ".refused"
+     ],
+     "jobs/mubinflow-ae-site/docs/site-cache/home-en-226dd84a66c772f4.json",
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/home-en-faults-2df3eed61758ae",
+      "e4.txt"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/home-en-repair-1-3aa6a076d0e6",
+      "7a2e.json.refused"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/home-en-repair-2-0409cb9e62f1",
+      "8521.json.refused"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/legal-fix-terms-arabic-3-872c",
+      "f0ca8f5acd9d.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/legal-fix-terms-arabic-4-3b8b",
+      "711cd2704926.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/legal-fix-terms-english-0-6a7",
+      "c1474e3041dc4.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/legal-fix-terms-english-1-744",
+      "729958c9582fd.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/legal-fix-terms-english-2-41f",
+      "329ccc09c3d77.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/legal-language-privacy-55bd0b",
+      "05a8813f4b.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/legal-language-privacy-618e50",
+      "df6be9b597.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/legal-language-terms-7c8bcd3c",
+      "d6cb7a64.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/legal-language-terms-e46631bd",
+      "f762b0aa.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-about-v2-b746cd220f246",
+      "38c.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-about-v3-d0e608fc70441",
+      "c17.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-contact-v2-76bab5b5347",
+      "f1373.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-contact-v3-a1be7a56c96",
+      "ec6b4.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-contactForm-v2-a800bb7",
+      "dc91d5e56.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-contactForm-v3-da86fd3",
+      "e99534607.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-faq-insurance-brokers-",
+      "v3-3533257c20dfdc02.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-faq-marketing-v3-8e1d0",
+      "5d28ca3587c.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-firstScreen-v2-de58124",
+      "dd3649b60.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-firstScreen-v3-5b448a8",
+      "310472416.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-home-v2-68acaf0de1c01e",
+      "ee.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-home-v2-e0a50e60f4b2a4",
+      "85.json.refused"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-home-v2-faults-239b6aa",
+      "5c33661f2.txt"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-home-v2-repair-1-0fd9d",
+      "07d19ce9ebc.json.refused"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-home-v2-repair-1-5a002",
+      "7a09b838cdb.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-home-v2-repair-2-65db9",
+      "8e5251167bb.json.refused"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-home-v3-84e0e6adcce521",
+      "89.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-home-v3-f2649d65d44196",
+      "39.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-home-v3-repair-1-9d807",
+      "7ac48a3045a.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-insurance-brokers-v2-b",
+      "5699128c748de2c.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-insurance-brokers-v2-r",
+      "epair-1-8e093eaef2137309.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-insurance-brokers-v3-d",
+      "ff6e4034b20e335.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-marketing-v2-74f36e893",
+      "b1206b4.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-marketing-v2-repair-1-",
+      "5e155e1436a5b48e.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-marketing-v2-repair-1-",
+      "961bd9da3694ca8c.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-marketing-v2-repair-2-",
+      "6ed09b2ef6925c6f.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-marketing-v3-2af9441de",
+      "6331ec8.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-turns-v2-4aee5692db1bf",
+      "c33.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-turns-v2-repair-1-299d",
+      "df39d070ce95.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/revise-turns-v3-fb66271841da5",
+      "d1a.json"
+     ],
+     "jobs/mubinflow-ae-site/docs/site-cache/route-v2-3338e35bed959fda.json",
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/route-v2-faults-56928abf0b473",
+      "ccb.txt"
+     ],
+     "jobs/mubinflow-ae-site/docs/site-cache/route-v3-aa09f60664e1fdfa.json",
+     "jobs/mubinflow-ae-site/docs/site-cache/turns-ar-93b395c0b259afe0.json",
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/turns-ar-repair-1-3b4e22cb65a",
+      "da7cb.json"
+     ],
+     "jobs/mubinflow-ae-site/docs/site-cache/turns-en-8af5df07f299300d.json",
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/turns-en-repair-1-8c9f4c246d1",
+      "4b88b.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy--ar-21f15a0993b6",
+      "0e75.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy--ar-repair-1-25f",
+      "e360827260320.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy--en-e4e2164cf132",
+      "6255.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy--en-repair-1-d89",
+      "b6915c7a9a9e7.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-about-ar-7156805",
+      "537610d65.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-about-en-ca729ad",
+      "ecdac2063.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-about-en-repair-",
+      "1-32695b427440b0fb.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-contact-ar-6964c",
+      "be9fef22ced.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-contact-en-3908c",
+      "23a3add23a3.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-contact-en-repai",
+      "r-1-4792893c4cedc2d4.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-insurance-broker",
+      "s-ar-aec60b9ce4ab99ae.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-insurance-broker",
+      "s-ar-repair-1-7b0126910c66fff6.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-insurance-broker",
+      "s-en-0aed2e28dfd334e3.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-insurance-broker",
+      "s-en-4b246dadb309aa1e.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-insurance-broker",
+      "s-en-795464fed8bf0b84.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-insurance-broker",
+      "s-en-87c0c5e13e656e48.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-insurance-broker",
+      "s-en-8c150a2d03c80461.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-insurance-broker",
+      "s-en-e7123d6b18a5487a.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-insurance-broker",
+      "s-en-repair-1-249c16f0c862b78d.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-ar-a4c",
+      "08877556c41b2.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-154",
+      "b0504dbdc2fd7.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-5d6",
+      "1e2fc26a360ff.json.refused"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-8f4",
+      "f52015f5976c8.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-95e",
+      "f5a15608f86b7.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-9f3",
+      "15ce97f6bbc83.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-ab4",
+      "9226585588c9a.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-c40",
+      "919d78d50d7d0.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-d4a",
+      "4e67567725a77.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-fau",
+      "lts-b842e12a9feb1766.txt"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-rep",
+      "air-1-5abf164c77bb4d7a.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-rep",
+      "air-1-777352b6ed314b6d.json.refused"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-rep",
+      "air-1-820b34ebb17c9146.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-rep",
+      "air-1-c1de3da49a41adfa.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-rep",
+      "air-1-e83fefc5588adeaf.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-rep",
+      "air-1-fd62182aa0eeafa9.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-rep",
+      "air-2-3c747f80f5f8dba7.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-marketing-en-rep",
+      "air-2-5fbf018ffb71db1b.json.refused"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-projects-en-1ffc",
+      "ecb8abfb9c11.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-projects-en-424b",
+      "db91551de42f.json.refused"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-projects-en-769a",
+      "7383ebf853db.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-projects-en-95d9",
+      "c8768293af7a.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-projects-en-d8ff",
+      "aed5f537b5e2.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-projects-en-e061",
+      "f3a69f8eca17.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-projects-en-faul",
+      "ts-9280b93f457d106d.txt"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-projects-en-repa",
+      "ir-1-8194d275435e582a.json.refused"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-projects-en-repa",
+      "ir-1-ac9ce105e8359d66.json"
+     ],
+     [
+      "jobs/mubinflow-ae-site/docs/site-cache/website-copy-projects-en-repa",
+      "ir-2-41f637195453cb8e.json.refused"
+     ],
+     "lab/w-site-mubinflow/4ry-run.txt",
+     "lab/w-site-mubinflow/intake/chat-state.json",
+     "lab/w-site-mubinflow/intake/rivals.json",
+     "lab/w-site-mubinflow/intake/signed-intake-v1.json",
+     "lab/w-site-mubinflow/intake/signed-intake.json",
+     "lab/w-site-mubinflow/intake/transcript.md"
+    ],
+    "a paid-call record": [
+     "jobs/mubinflow-ae-site/internal/INT-mubinflow-ae-site/usage.jsonl",
+     "lab/w-site-mubinflow/engine-run3/usage.jsonl",
+     "lab/w-site-mubinflow/engine-run4/usage.jsonl",
+     "lab/w-site-mubinflow/engine-run5/usage.jsonl",
+     "lab/w-site-mubinflow/spawn-proof/usage.jsonl"
+    ]
+   }
+  },
+  {
+   "name": "the trial orders",
+   "paths": [
+    "jobs/mubinflow-social-1/lifts/", "jobs/mubinflow-social-1/pictures/",
+    "jobs/mubinflow-social-1/work/", "jobs/mubinflow-app-look/",
+    "jobs/internal/", "lab/w-flow-make/"
+   ],
+   "words": [
+
+   ],
+   "ids": [
+    "080bf45c375676e6 0810ccfb829a24a8 0a427f483401625f 0a9c49c6e85bcdfd",
+    "0cb97cf618c60bd1 0d875f4918057e41 1054104233b72461 1198a2b9cde065dd",
+    "20c25d1467aa9e2e 21344595020acc5e 27c3efe28d6607fa 299d48081ce12326",
+    "2a0f92f7a7e9c008 309b3845e14665ee 32a83cea5d3c98e7 366dd57f74b65ef2",
+    "3728714468df2290 3963c81f05dd1973 3cb32d64bf4af10d 3ff6d83815499785",
+    "41980f4ba9bfd526 4285c2253ea28a0a 456e28237e716282 46dcb9813dbfa0f0",
+    "47723227de944708 4ab45ab20b945527 4ca65371d5e4ae48 4ee74e9ffd7e1cb9",
+    "4fa5a88fa61dc6c2 5042b11f977ed40b 543e08e0aa17bfe7 56c70eafaa33eee4",
+    "5722f5f1e5687799 58e1f07dfc140365 5a2c90c4d9aeb592 5b7419b181820176",
+    "5c22e0b8c1c163f1 5e477838fd2c26b3 62031e76fc9da0d3 64323be94cb4237d",
+    "67546595930ad0b3 71e2fd54c7f7b7d4 72bd322880a14a2b 77b5f5a51bd7a30f",
+    "78baa59c9af09bc1 78e7da836ff7c40f 7b455b3b06e200af 7b8f09d26585de87",
+    "7ddfaee15778504c 7e762c314a4c2d6a 83c61c2c3b0c96fa 8cf8c3006ccf169f",
+    "9028c305fe73f288 943643d9e54679a3 95ec152f87e3692d 982e6de782e75b52",
+    "9a72117f91b7ab0d 9e4f872344298b16 a1a0b4309f9d81f6 a2a1a3a8deb6655d",
+    "a5e81b27f20a0796 a9294f7216c49d90 ae74eaf36a38e645 b2abfa55bcd06809",
+    "bda02457f50c6f49 c330813f198b2a75 c3a6232eb4c15f73 c6a0b6244ab9a097",
+    "cb67c88e24d238c5 cb6eaf0135baaa50 ce265865f161c3fc ce5c750532e9b06b",
+    "da0193d34600ad4d df2dab383543dab2 e067d19a16001ab0 e147d5f8636d77b7",
+    "e978994a7caf5706 e9a95e782f838bcc ef4036bfb2a7df21 f602335c9dd33507",
+    "f88ae1efa7cd2a38 fb291d1b47c7e3d1 fbf31046417fb868 fc882a7f0366ec03",
+    "feca28de4de05769 ff3f80099a5ed38b"
+   ],
+   "kept": {
+    "a paid-call record": [
+     "jobs/internal/INT-arabic-gate/usage.jsonl",
+     "jobs/internal/INT-mubinflow-ae-site/usage.jsonl",
+     "jobs/mubinflow-app-look/internal/INT-mubinflow-app-look/usage.jsonl",
+     [
+      "jobs/mubinflow-social-1/work/jobs/internal/INT-social-mubinflow-soci",
+      "al-1/usage.jsonl"
+     ],
+     "lab/w-flow-make/usage.jsonl"
+    ],
+    "later: a test or a program reads it": [
+     "jobs/mubinflow-app-look/order.json",
+     [
+      "jobs/mubinflow-social-1/work/pieces/mubinflow-social-1/mubinflow-soc",
+      "ial-1/p1.png"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "the Marketing app screenshots",
+   "paths": [
+    "lab/w-app-visual/after/", "lab/w-app-visuals/run/",
+    "lab/w-app-visual-2/after/", "lab/w-marketing-screens/"
+   ],
+   "words": [
+
+   ],
+   "ids": [
+    "0293d98035cc176b 03fb02fea289d98f 0572f72d8dd94245 07e39ba7dd0a4e50",
+    "08f5cbef950072b6 0b5846383326c515 0e3fd2a4dafb0f86 0ead26b1c6887ba3",
+    "1070adbb9caa501f 10b5c1ce08f30b18 12631030d9ac674d 1cb7b9cb9bf9c9ea",
+    "1d8f64bb04c98f71 23d58f692b72a2ab 24aa7feed482c1f4 2998bea0b9f371f9",
+    "2bef8fa7651f1876 2e16f9e067a460b3 2eb79127e420c01a 324a3ff8ab829d10",
+    "39f39999a3cb5354 3ed694a20939bcba 41136b660b4da49e 436a9495cb06c414",
+    "43e1cce5f2b61c8a 48006900862518a0 4d1d38836df6312f 4db1b2730be36037",
+    "59f142b67fb186f7 5b999bb3cad786ce 5f16081c230bd1b3 61f8a85e7ca8e0be",
+    "637c3f037494aec2 6b294d7ec8f988e2 6c509d001e1dce86 6ccd86f806295f8f",
+    "6dbf792d66c457dd 6dc6ddeb2c53d99f 71be0de3f6823e59 736b34b1815c3757",
+    "743087abe28254c0 765f8de6a1b9d4b2 76f66f09239b79a9 7e48f984afd2ab80",
+    "7faec09995977c87 805a6d5847addd18 806fee1f5be5390d 81c68c0efe32fd22",
+    "83b317b2349d566a 8626f0567e384869 86627939ba9321d5 87ba58519dd3e128",
+    "8b84f36f957725bf 8bf9b3528359ad42 8ddf01d2d25c6b60 8e667d378a3d4cef",
+    "8f73010e9214b684 8f9296e0c754ae48 96212cf9e1ddf382 991988000d691415",
+    "99fdcd4259a143ff 9f0aba7c7ae8119f a88645fa026d48d2 a9140408eb86de9c",
+    "a9cd8b48381c8b76 ae96e7a9dc916bd9 afc6ae007300a900 aff7cafdd3fbe5f0",
+    "b254b9f110d37bbe b5d76cad6e18a82d bb7a65756afd747e bdd65e195df46e55",
+    "be886f43ade70545 c120ace65a7f3f36 c14d450f961e987d c1c4031bc46a15b3",
+    "c2df2c0b76423aee c5ef03b6e76f4927 c7ca63f20d0882a6 c9eea68474b7cb75",
+    "cd18d89ce5b7eb73 ce069eea5d42942f cfa9583102751f76 d1a18491c5027b66",
+    "d244497d6417b9f8 d5331d50c360541d df41459d5b27eec5 df6322eb903a8a1f",
+    "df79ae13ca8e9d92 dff1134ecd264e96 e06da455ea87c7aa e1aaf170b352a02a",
+    "e2a7e790e9507bc5 e59b86aa093255d1 f18d5d9c890545c6 f3a6a972fed9f82a",
+    "f98a3073b471bc26 fa295de3183da1a0 fbfc4d873a0549f7 fcef27ec2ef2144b"
+   ],
+   "kept": {
+    "a paid-call record": [
+     "lab/w-app-visuals/run/usage.jsonl"
+    ]
+   }
+  },
+  {
+   "name": "the tea house and the furniture maker",
+   "paths": [
+    "lab/claude-w-social-templates/", "lab/w-motion-email-visual/",
+    "lab/w-visual-audit/", "lab/w-library-mcp/", "lab/w-gap-mcp/live-run.md"
+   ],
+   "words": [
+    "Sidra Tea House", "Sidra Oak Interiors", "Loomwood Interiors"
+   ],
+   "ids": [
+    "00564b6ed7013cc7 009f01ad6bdcf173 01233a632f13a7b6 01de93255d55e9b3",
+    "01e7f50730c6be0b 024d5034d87b96fb 028f3ba22bcf2455 046ecacbb93c2672",
+    "050d2ed7ce3e21b4 0524eccaa93614fa 05db2b6253a6a6d6 0ccc7e5e9f2ff50c",
+    "113b2a79f754c1fa 124e8779e1aa46c9 13a0842add9c0db8 13c4d28a5e4ec72a",
+    "13cdec40c5de6d35 144b21f6165b0601 148b96a86e373804 157959b96ffb0d19",
+    "15bb92f5971255da 17b3a1eb8dc057e5 181357bfc80f5872 18cdf2416782ea10",
+    "1d1aef819452ef3f 1d418ac7759144c8 1edab51f179190b1 1f61554ea86512dc",
+    "20e0384ce6250fd6 211b2ad17fd4b8a4 21cd6d8142f52a2d 21eb8ff5aab7875e",
+    "22165944e3a7b946 22bf045217586022 2f0c6799b7c64cbf 30192fa3567bed2d",
+    "323271cbfcf3a3cd 32cdf9de2a9f3673 339002fc43d17150 34f42f7a146af541",
+    "35fcb2f3a2decbda 36031e3e2c5f5633 38fc14b45899a981 39292d3bc17335bb",
+    "3b2f42fc8c18e07a 3b3ce9e970e792ff 3b4f85253b02a7a6 3cf8e1f2a27bf19e",
+    "4028f15cbd9c7e7f 41a514fa92209b6c 41c823f4c51189de 425910c4fdc1a58a",
+    "44118ebf0a35a25c 46bf6cb00340c208 4776261a8cabb3d0 480d5dcdbe4b280c",
+    "481595266a350e38 48b732ef6f631388 4a130b10cbcbc00d 4c43d012f6748836",
+    "4ca303417fc0340f 4e35574d3b4952d2 5440740d4e6005a4 55f49f0fc491dc0c",
+    "561c11272cc564b8 5951b0b4e827f94a 5a9389869968cc91 5bba85d862d3c2a7",
+    "5c8528f9a9a31c1c 5ce1ab7ba55fa7db 5f54e974f244ce5f 60a06092d4cfa347",
+    "61d4f80d63b509f1 642736f23772eb54 6452cca5e366cfd2 65f9e018167eacb3",
+    "661b7238df2e8c00 6765e3ee09aee30e 67a93ff1d41a014a 6a1fa22bf12752ae",
+    "6bcb0134d931197f 6d0ff528a2f6857a 704e8b5c5c9c3b73 706fcaff27468c28",
+    "707d07192f038864 74d52a01b0b7da5e 7517f8202221f7d7 7d8a82a8785fab23",
+    "7d98d5b093b2f505 7dc5b3bb4c0e2fdc 7de43a42035e357f 7ed205b9980d546c",
+    "80ffaa1a68f62e6f 825aaec7f24ab148 8266fbd68a024fb2 84a1b1975de2aac9",
+    "88d87a1543d62522 8a81a2e545dd14f1 8a8c6f41229ea6d0 8cf4b2692eab2ca5",
+    "8f354c4b23bbe934 91f1fc68125fdd65 938058cf5c1335d4 959abced431bc41b",
+    "9b3eac4bd113ac78 9e30ee806a5b1d95 a3cdc99834a9329c a43e620333bc5116",
+    "a469c438dcbdda81 a492e98610091427 a70e5f16f2353bc0 a8874c4a505c87e8",
+    "a95d2d004bf1bfbb aae1ced09a4282da aca2b4ebc1be862a acb4a40705ed3148",
+    "af80565206a51c02 b0b56a6cd350186b b2127c9bf19c1210 b22fa896f75c98de",
+    "b36c1cd24da7961f b8b9d41ac23d5b24 ba28b65dc0a8d55a ba4115421ca16421",
+    "ba5480f1aeb20394 bb7ca8ccfbcb6b6c bdc8051d4a27061d c21b40d76ebb7c9e",
+    "c2bd955df7933960 c519010cbfdd9b63 c5a91d2a56071b19 c5f95c33e0750550",
+    "c672b7acbdc1ad95 c7254feb24f87aac c725e231d0abd9ea cb5da54ee13bf535",
+    "cbf44ec485b1b556 ce76d25a9460960d cf066b10bdaa070c d3d579e78e9cf5b5",
+    "d4877cea85cd36db d69280fc13103cd3 d6a83179e5367fc6 d6e8b51529707469",
+    "d70ad19c30b65b5d d9b74cfefcd3ece2 dac08cfce1b48f0a db374f67dae37ab6",
+    "dd6581cb9567ab12 e18c85530125c74e e5141fbcef741ac8 e5b62b2d76de4fa2",
+    "e73ce4d68e06fb49 e82e25b6c9dded52 e9c9348e31732358 ea8cec96bdbe758b",
+    "eaa48ca72730e9af ed125e2bb7794591 ed2df1f98e830230 ed5f5e07acad0e0c",
+    "eea70c39184f2faf ef96258884c2ac3e efc03afc51c92dc1 efff75ed3648b26c",
+    "f0210dbc100f6ba8 f0881924bbf4ad24 f1de3c95c60eb554 f1e11971605dd8bb",
+    "f32b13dca62a7b87 f403fadc72f4343f f43348517cd111cf f7f9d80b3daec8f9",
+    "f98c1c0ddbe82b05 fa1d3c08555d3568 fcd90089314044ab fd9bade6d7df09d6",
+    "fe49fcb07af3fcda fe795c8dcd902938"
+   ],
+   "kept": {
+    "a paid-call record": [
+     "lab/claude-w-social-templates/usage/usage.jsonl",
+     [
+      "lab/w-motion-email-visual/jobs/internal/INT-motion-email-visual/usag",
+      "e.jsonl"
+     ]
+    ],
+    "later: a test or a program reads it": [
+     "lab/w-library-mcp/transcript-2026-12-17.txt"
+    ],
+    "later: a test, pack or program still uses the name": [
+     "docs/verification/parity-logo-mockups.txt",
+     "docs/verification/parity-logo-packaging.txt",
+     "docs/verification/parity-logo-signage.txt",
+     "docs/verification/prompt-set/furniture.json",
+     "docs/verification/prompt-set/showcase-set.json",
+     "docs/verification/review-logo.txt",
+     "packages/brand-kit/tests/brands.ts",
+     "packages/brand-kit/tests/guide.test.ts",
+     "packages/host-prod/tests/review-logo-real-kit.test.ts",
+     "packages/library-mcp/tests/tools.test.ts",
+     "packages/ui-library/tests/theme.test.ts"
+    ]
+   }
+  },
+  {
+   "name": "the documents side",
+   "paths": [
+
+   ],
+   "words": [
+
+   ],
+   "ids": [
+    "0045ba84b903ab61 0083e0b0d2eb54a3 00e1bb9e3b6d0380 014e0a1dbe59f125",
+    "021ca1d9456c4775 022c7190ac631315 025ce60b821c6923 03b98f60f946d628",
+    "03db865fdf36d6c4 054e5b74c14cbe77 05d544f1b476f7c1 0663cf8c61510eca",
+    "06dd9e07dc34474a 0786275497546f28 07db096d18ce4ff3 0944084c19b2c1a6",
+    "095a3d121dc484be 09abbd70c65523fa 0a1d571c8ba0cc3e 0afc6f024636ea2e",
+    "0ccd7fd6d3e13c9e 0d2b8bdcf4f1541d 0d2f7790d2796705 0db956eaf76014b3",
+    "0f6b8776d9d8de3e 105785ac1147bf7b 10a5393e4211c9cd 10e1e10c79af5dbb",
+    "110a8e4b94793fa6 1125729198d4a144 122d549a01c69adf 131dbe346cf6425f",
+    "135e04cf9d8e8c9f 140419081cde656d 1636e018fda805e4 17eb9598430449c2",
+    "186e953e776bce9d 187a48d5f9d2de8f 19dd4e4138b93d16 1c637fae6bf45f5c",
+    "1d362311715e5c01 1d9254edacc3dfd1 1f33fa4a87b50f78 1ff625c7e576d179",
+    "20b9d9960d4e16c6 21449995a6c4733f 21d88d8d55d35a3a 21ebd6d7a135f30f",
+    "223aec9cc6f6d09d 2241ea781983ffe2 22da86e27bd367e9 23cbe437dd2e3405",
+    "2419b2255ba9c3bc 245def772b8198d6 25a490545313c935 25b47452970014da",
+    "25d3b6f8990fe79f 26a85d4f8b6d2901 2790eafb1beb5d72 27d8f453b140fd69",
+    "27de8eae1a1ee231 28dbe9a0e97523c0 28ef92414ca93639 29a58dcb3dc600ef",
+    "29e4cd0ce461d1be 2a6c49129bcd8a08 2b49730a7323b45c 2be1f708e3c4b09b",
+    "2c7b397f0002bef7 2caf4074859416cd 2cb50c1a68a3fa14 2d9160c7d8aab5e2",
+    "2e8a80902c653319 2ee76eb8409745a9 31d8af589c3712a2 322d7b938d701f4a",
+    "322f6685d1645d33 33aaad19e308f9fb 349017d8a215f6ac 34be1375bdac6310",
+    "34e1f0cec766be24 34f686a4522d3e04 353e5fda584237f2 354b968d1bb55876",
+    "35b67b60d2433288 360601d5f3c2948a 38054f66d9312f74 381ccda5a6729b38",
+    "382379299451a6fb 382b7ba3bbdc0448 382eea17833919ab 3853044714bb9962",
+    "38992c41d2bf830f 3ac264fe75d9466a 3b814f3ab651bc31 3bc613c10c24de68",
+    "3c8bef249b948063 3caf713c186e4cb1 3cc46d94ff8f1530 3d9d072f5dd65a14",
+    "3df9c0ce806d62be 3e3bb2efec982a38 3ec9a88f70f07227 3f07c048a50eeb9a",
+    "3f7c58b211e585db 3fed196c448c57a6 408baf72a47affd2 40ec5723c53a0754",
+    "4116ef6899ec1835 41370a164d84a73e 42624cf68cbf7fb1 430cd384e4af9cab",
+    "43e324b9ca04da59 44452580a1dd082d 44b7f29cba7e12c6 4536650ac5755242",
+    "455a0d211bf3442a 45a49ffd82022207 46c983aa1153cca2 47bdaf38ed1c1ff6",
+    "4ad98053c1a1848b 4b2c311de53eec0d 4b8c07540b3b4311 4c043e74eb79a160",
+    "4c120cced57fcc72 4ce71ebf802a1c7e 4d22976178f42c7e 4fc3b099bc56039e",
+    "4ff60921e03a9409 4ffd553e2aa5cf20 5034b1a6c49b4ece 5112632a7bee4266",
+    "52e385545150e92c 5308684191afcddc 543a256cd8343acb 55156e765607bfea",
+    "551ce57ceb0d2858 555d634071e71a89 57e278d2103bb841 57e548671746a076",
+    "59035a39297b2844 59207e31154ec5fc 5a4e3ad6b880083e 5ae097b50db9155e",
+    "5ae38bd4453aa00d 5b7a7e61f8dc2cd7 5ba5ad2087875963 5c7ecc1966fdcb29",
+    "5c9133bb1af4d1a0 5cbaadfc88b19c51 5e883f1a8d39e77c 5ff886d517712472",
+    "604e9da09321b438 615f8596f9788917 61704e22622d1dc1 61d2048782e2c9b0",
+    "6214391e1fc385bf 626ef48fcd092e5b 629cdd1085e8f9e0 62b729b44e1669b4",
+    "62dfe54ac80e46cd 62e522710e7404e9 63a3b0dd7841a653 64602c5a14dbd13b",
+    "6593d25304da22fb 65a02dbc4ef27d97 65a14aa2957a1e8f 666aa545836f9b3e",
+    "67a6fab6d8aef330 6a5fc6429b7e18d6 6b9ccd50415e4e7c 6cd4ce1696585ee2",
+    "6e92c544ea14a6fa 6e9300a30aeee18a 6ec677e4b491ee8e 6f780e70244acb76",
+    "6f88743b7b121eaa 7016c6eec30dc486 710e1a22658e892a 72c68ee7af33c64c",
+    "72f0425a45a3da13 73dfa8dfb5bb7d97 75a12ed9cae52f87 75e1e9ef24c7b4dc",
+    "767ae1ad9eca1a08 7a0fc6b2b27ac90f 7b71f96fc7cd8f1c 7bafba1aab1ec7e5",
+    "7ca097e984af3d21 7dce3886368244b9 7de93676e1009c0b 7ea44cf58eea8cb9",
+    "803e4b120feb05b6 803fbeaef494fc8c 80fd5fd11715258e 8138d5f83fef0a43",
+    "828b771320540724 82f1c40761f814cc 83bd664f42af6c6a 848c307f5788574c",
+    "8550adb277194957 855c22a35223c345 8686ba1fca8cf11b 87ac5f07018ebe3c",
+    "892e61bbbda3bd52 89bd0f40f76269e1 8b8835308bf77b00 8c40892ffc2d6fc4",
+    "8d76ab63fcdb1dd4 8dde0f1376fa7093 8ee25b24dea52e42 90561f78ff356f7a",
+    "91261b0bdc6df909 92283964907b2975 9258d1afed66b95a 92b74d7bfd6ab12f",
+    "93203adff81a4711 945a50f854a9dc57 94bfa19f6f2f3a89 94f8d174b575e968",
+    "9616b152c9501746 96ea9caf494afdcc 97319b54cad610c8 9750eaf35fdf3b58",
+    "97526968ffa9abac 97bb8fd9bc0a8722 98cf1cca1a4d9a93 98d41ef05d1c0071",
+    "99450adbaf3a0db2 996914c2ae82a282 9a31e492e467384c 9aa075646a371fa0",
+    "9aa37c5debb308cf 9addb8185c27d70c 9bcee639cc82daf9 9c355b3a1db3e7b0",
+    "9c7d5d5123db62e7 9d34d1179a77e2de 9e072801210277fb 9e669386634c5ab8",
+    "9e9e4a47314d864d 9f53f71eef5962eb 9fa5fa0b7096ec97 a1b169b3a76f5cd3",
+    "a1e39fdbe3ab0bca a2e0d0f566bd4f7f a3a020fb5e59ccda a3c75b0811120cd6",
+    "a47f43bfa27301e6 a5b6e6e5bbb6f609 a5d9b193be2a825b a689ce8fe0d6e528",
+    "a765a013ef83cc86 a76933c24507087f a853a2598e00c9fa a86b57d38f9b0638",
+    "a91c792ee375339f a9588365edb19d8f aa77a0f2d74eff17 aaf95e74d5db0900",
+    "ab9d022b7b3c4bce aba7bb6f7cf79eea abc1b17dff95f107 ac52cad4b4e16be2",
+    "ac88815151e3aa48 ae792005a25920e4 aea949bc5d0d5591 aec1ae98e78d17b5",
+    "af978734bb4bd352 afbf04c26cdc923e b04abd9d533e13dc b0733c749353cdf8",
+    "b08f58ec08035d23 b09e9de1f74e4b4b b1486807a54ec7ef b2fa58236afa05b9",
+    "b44ddad1c6d48f5f b49654dc9eac93aa b4d8372e75b3620b b597384d375be36e",
+    "b5dca07d33efbbb0 b60a29e09e5b1985 b7bd402e98759fb9 b7ec1ef49b0eab27",
+    "b812e573d5e32185 b8b44d958ed20f6e b8d957078b353f72 b91c1a551bec89d4",
+    "b921a1dca05eeebd ba4082f62e7a799e ba7d633b2fe2ee48 ba816a89c7baa458",
+    "ba856a388ed23b67 bae1d3e50e10c14a bb54db7e0c44686f bb82bc3abf91f09b",
+    "bba12d230ab95675 bc4b1c87ed0f12a3 bcb53a0d5494c0c0 be34cf8851bd0bdf",
+    "bef69382e4ddbd31 c0a5e11f88b7dea1 c15c573a2891fd59 c1d4817448ffd856",
+    "c267e0b1e070c5df c34c0c18aac4d64b c3e161c30aebb493 c3e89c7c570d2588",
+    "c4ab006b7efd3b60 c55b058a1386eaf7 c56a879fbfc478ed c5d74d8626e020e4",
+    "c635e527c1ca031f c6db817f782e7241 c7f8131ff3e186c5 c815e2df492b80f0",
+    "c85c051700cf9807 c88c966fd612c0cf c989899c215458f8 ca5e11d529ed4dc0",
+    "ca71b0eb4bf7d26d cb167051390d97fa cb423853d253590b cb843a979cae0966",
+    "cc58a4610754a64e cd717ae2b1208258 ce54e570adf4cd82 cedf93fba88935d0",
+    "d00c30ca31a20ebd d020389f4ed88eda d0a3c2d876886a9d d19921c88d7b4759",
+    "d212893c3225cfdf d27e3ac3189dcf73 d2b0131357c56db0 d2b57049f2bff5c6",
+    "d3d15224490db037 d469fffdd339365f d4eed3d2f02c45cc d513b61cac2256e6",
+    "d536261b4a30e203 d5ac3577203cba7d d5c80fb1ed0fa52d d72e3870a0efe518",
+    "d7b454fc842b16dc d8579910ae30f527 d8c1cd85f811eeaa d917ce349eebeff3",
+    "d9ea117f00c42fc4 da8cf0a377ac0151 daa80f11bf0d45f2 dad4e61bdcd2db61",
+    "db4fe5db97d09dd9 de6b60ca3f8413b0 de8bc55aeb263f30 ded6904fffa8730c",
+    "df428d7222e8b7c8 dfaace7716330f4b dfc71e24719a525b e0344a00530d25bf",
+    "e06ee81b6007900f e08dbf24f102a3e6 e092e477f35a2222 e0b234b07120540a",
+    "e12872ce118996e1 e1635ae2db8c910b e18218242daaa741 e3dc54aaadc6b746",
+    "e3df18c79b7ad084 e51e4e167958796a e60630b153733736 e62af42eeee89946",
+    "e83e90385ef416ea e8972e6aff933b9e e8e340f06fb6e756 e9cde2b519d06222",
+    "e9f0991f981e79f4 ead2bb851d0b7d58 eaf1a93e4b3811c6 ebad5d2ff4ebba9e",
+    "ebdab93ec3e6decb ed7a00b6dbd3dcdc edaee007b1de7aee edccc92d6d0fcc05",
+    "edeb95f9bc1d7d5a ee321c0685e32b47 eff6d7c3b2864628 f035cffdc2602c5c",
+    "f07b8180da4eb4b1 f0b1a528e3609a58 f0cd91b2b57d7ac2 f174da9eb1eebd39",
+    "f20da0d7c5f384c2 f2316179f16df2f5 f2b03adbf326edf6 f3c4167717c4d80a",
+    "f440f75503655c46 f4506a0000648f32 f4f3206f5e0d1086 f506660219a63bc6",
+    "f50daa062f1f2c4a f5247b378a8b6987 f54a251c2b990348 f58429977c641e0c",
+    "f9b340dad445ae18 f9e8af649b66e608 fc380a2e602195f3 fcd672b62a983575",
+    "fdee20f8878d7031 ff8cce52cfc6ab31 ff91de01a43b2bfc fff883a01e9431f0"
+   ],
+   "kept": {
+
+   }
+  }
+ ]
+}
