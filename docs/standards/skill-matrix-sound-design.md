@@ -121,9 +121,9 @@ S10 and S11 were corrected. S13 to S19 are new.
 
 - Mastery: every piece lands at its platform's loudness with true
   peak under the limit, measured, never judged by ear.
-- Proof task: mix five pieces for feed, story, TV and radio and run
+- Proof task: mix five pieces for feed, story and website pages and run
   the checks.
-- Measured by: the loudness tests and the audio profile checker.
+- Measured by: the loudness tests.
 - Pass line: every piece within 1 LU of target and under the true-peak
   limit; a file off its profile is refused. Reference: the
   delivery spec of each platform or station.
@@ -132,11 +132,10 @@ S10 and S11 were corrected. S13 to S19 are new.
    playbooks/mix-the-piece.md
 - Backed by: skills/sound-design/frameworks/levels-ducking-and-bands.md,
   packages/edit/src/loudnorm.ts,
-  packages/edit/tests/loudnorm.test.ts,
-  packages/delivery-profiles/src/audio-check.ts
+  packages/edit/tests/loudnorm.test.ts
 - Gap: none for the measured levels. Run on 2026-12-11: five pieces
-  (very quiet to very loud) at each of feed and story (-14), radio
-  (-16) and TV (-23 LUFS): 20 of 20 within 1 LU, true peak under -1.
+  (very quiet to very loud) at feed and story
+  level (-14 LUFS): all within 1 LU, true peak under -1.
   The feed profile's own tolerance is 2 LU, wider than this line.
 
 ### S05. The mix: ducking and bands
@@ -357,7 +356,7 @@ audio check with no person, the cost of sound, and cinema formats.
   leaves; Arabic wording goes to the Arabic gate (4me); a failure blocks.
 - Proof task: run the read-back, the loudness check, the profile check
   and the Arabic gate (4me) on five spots.
-- Measured by: the stt, audio-check and Arabic gate (4me) tests.
+- Measured by: the stt, loudness and Arabic gate (4me) tests.
 - Pass line: every check returns; a failed word, level or profile
   blocks delivery; the report says "checked by automated readers".
   Reference: `docs/standards/automated-review.md`.
@@ -367,7 +366,7 @@ audio check with no person, the cost of sound, and cinema formats.
 - Backed by: skills/sound-design/playbooks/final-listen.md,
   packages/media-gen/src/stt-compare.ts,
   packages/arabic-check,
-  packages/delivery-profiles/src/audio-check.ts
+  packages/edit/src/loudnorm.ts
 - Gap: the parts pass on recorded answers; nothing joins them into one
   blocking gate; the live reads wait for the key (4eg).
 

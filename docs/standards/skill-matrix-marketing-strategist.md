@@ -147,8 +147,7 @@ Built: 4 rows. Partly built: 13. Not built: 1. Rows: 18.
   skills/marketing-strategist/playbooks/budget-forecast.md,
   skills/marketing-strategist/frameworks/one-forecast-and-reserve.md
 - Taught in: skills/marketing-strategist/playbooks/budget-forecast.md,
-  skills/marketing-strategist/frameworks/one-forecast-and-reserve.md,
-  skills/marketing-strategist/frameworks/media-buying-brief.md
+  skills/marketing-strategist/frameworks/one-forecast-and-reserve.md
 - Gap: Seven tests read and pass; the range is the widest spread of the rates
   given, not a probability, and no real history is read in.
 

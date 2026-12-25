@@ -2922,12 +2922,12 @@
   },
   {
    "id": "evals/copywriter/l8-questions-2.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "website social-content seo-geo",
    "words": [
-    "Do not publish the number as fact. Label it \"reported by ",
-    "Najm\", get the ⏎ Drop the rhyme: sound never over meaning; ",
-    "the saj' must not alter the claim or"
+    "Never a fee. Nationals only where the client's adviser ",
+    "cites a rule that ⏎ Do not publish the number as fact. ",
+    "Label it \"reported by Najm\", get the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2954,7 +2954,7 @@
   },
   {
    "id": "evals/copywriter/questions-bar.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website social-content seo-geo",
    "words": [
     "hashtags: at least three of the five. File: ⏎ and TikTok ",
@@ -3005,7 +3005,8 @@
    "rules": 1,
    "kinds": "website social-content seo-geo",
    "words": [
-    "Manage store presence; the agency never logs in."
+    "list, never uses a borrowed login, and reads the live page ",
+    "back against"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3554,10 +3555,12 @@
   },
   {
    "id": "evals/creative-director/d33-questions-5.md",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "At most five, ranked. `creative-operations.md`."
+    "No; a reserve sits on the open parts and attempts, shown ",
+    "beside them, never on ⏎ Four routes must be cut to two ",
+    "before anything is finished. Concept test or a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9546,11 +9549,12 @@
   },
   {
    "id": "evals/pool-exam/pictures-and-video/cases.json",
-   "rules": 6,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "\"quote\": \"Sum inside the estimate with at least 10 per ",
-    "cent spare\" ⏎ \"kind\": \"banned-model\","
+    "\"quote\": \"Cut shorter versions from the locked master, ",
+    "never the reverse.\" ⏎ \"quote\": \"Sum inside the estimate ",
+    "with at least 10 per cent spare\""
    ],
    "check": "review",
    "reasonKey": "guidance",

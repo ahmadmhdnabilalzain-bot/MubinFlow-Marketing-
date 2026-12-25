@@ -375,26 +375,23 @@ the audit that runs without a person, and render capacity.
 - Gap: lengths are refused by the profile; which beats to keep is
   judgement in the pack, and nothing checks a cutdown for them.
 
-### F16. TV, cinema and screen delivery
+### F16. Website and feed delivery
 
-- Mastery: the film leaves in the form a broadcaster, a cinema chain or
-  an outdoor screen takes, at the right loudness, length and legibility.
-- Proof task: deliver one spot to a broadcast profile and a screen
-  profile and run each file through its checker.
-- Measured by: the broadcast and screen checkers in delivery-profiles.
+- Mastery: the film leaves in the form a website page and each social
+  platform takes, at the right loudness, length and legibility.
+- Proof task: deliver one film to a website page and a feed profile and
+  run each file through its checker.
+- Measured by: the profile checker in delivery-profiles.
 - Pass line: each file passes; a file off its profile is refused;
-  loudness within 0.5 LU of -23 LUFS for broadcast (a house check, not
-  an R 128 figure). Reference: EBU R 128 and the screen operators'
-  published specifications.
+  loudness within 1 LU of the profile's target. Reference: each
+  platform's published specifications.
 - State: partly built
 - Backed by: skills/film-editor/playbooks/deliver-the-film.md,
-  packages/delivery-profiles/src/broadcast-data.ts,
-  packages/delivery-profiles/src/dooh-check.ts,
-  packages/delivery-profiles/src/dooh-legibility.ts,
-  packages/delivery-profiles/tests/dooh.test.ts
+  packages/delivery-profiles/src/check.ts,
+  packages/delivery-profiles/tests/check.test.ts
 - Taught in: `deliver-the-film.md`.
-- Gap: the broadcast row is EBU R 128, not a UAE broadcaster's own
-  page (none found); no cinema profile; no film of this kind made.
+- Gap: no profile for a website page's own film; no film delivered this
+  way has been checked end to end.
 
 ### F17. UAE content rules and the calendar
 
