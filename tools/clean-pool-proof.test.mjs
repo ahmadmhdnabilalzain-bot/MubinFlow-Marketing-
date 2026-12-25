@@ -97,3 +97,16 @@ test('a CSS snippet of several declarations is not a setting', () => {
   assert.deepEqual(claimProblems(root,
     ['clean-pool/a.md', 'clean-pool/b.md']), []);
 });
+test('adding again keeps earlier writers and drops only what is stale', () => {
+  const root = pool();
+  enter(root);
+  add(root, [PAGE], { writer: 'session_second' });
+  assert.deepEqual(rows(root)[0].writer, [W, 'session_second']);
+  assert.equal(rows(root)[0].tried.out, 'docs/run.md', 'same text, kept');
+  put(root, PAGE, '# Light\nSee `x.md`.\nSoft light.\n');
+  add(root, [PAGE], { writer: 'session_third' });
+  const [row] = rows(root);
+  assert.deepEqual(row.writer, [W, 'session_second', 'session_third']);
+  assert.deepEqual([row.tried, row.used, row.read], [null, null, null]);
+  assert.throws(() => add(root, [PAGE], { read: W }), /own reader/);
+});

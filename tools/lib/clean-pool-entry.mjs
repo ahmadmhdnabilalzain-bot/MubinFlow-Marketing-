@@ -251,6 +251,8 @@ function makeRow(root, rel, old, flags) {
     read: null, ...same && old, ...records(root, flags),
     ...old?.was && { was: old.was }, spent: spentProofs(old, now),
     date: new Date().toISOString().slice(0, 10) };
+  /* a row is never begun again: who wrote it before still wrote it */
+  row.writer = [...new Set([...old?.writer ?? [], ...row.writer ?? []])];
   if (row.tried && !proofFault(root, row.tried.out)) {
     row.runSha = shaOf(root, row.tried.out);
   }
