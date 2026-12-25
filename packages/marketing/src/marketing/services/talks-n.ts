@@ -107,7 +107,8 @@ export const marketingAttemptTalkTask = (env: MarketingToolEnv,
     i.asset);
 
 /** Store the talk, then the tasks of its next move. */
-async function follow(env: MarketingToolEnv, t: MarketingTalk) {
+async function follow(env: MarketingToolEnv, t: MarketingTalk,
+  moved?: string) {
   const now = await env.ports.clock.now();
   if (!now.ok) return marketingRefuse("store-failed", "no clock");
   const r = await env.ports.store.transaction(t.client, async (tx) => {
@@ -119,7 +120,8 @@ async function follow(env: MarketingToolEnv, t: MarketingTalk) {
     const at = await tx.get(t.client, "consult", t.id);
     if (!at.ok) return marketingRefuse("store-failed", at.message);
     const bad = await marketingTalkFollow(tx, t, at.version,
-      { now: now.instant, period: env.run.task.period });
+      { now: now.instant, period: env.run.task.period,
+        ...(moved === undefined ? {} : { moved }) });
     return bad ?? marketingOk({});
   });
   return r;
@@ -135,8 +137,11 @@ export async function marketingAttemptAnswered(env: MarketingToolEnv,
   const t = await stored(env, a);
   if (!t || t.state !== "open" || t.ruler !== undefined
     || t.to !== env.run.agent) return;
+  // made from another task: the one asking for it is done, or it would
+  // pay for the same thing again
   await follow(env, marketingTalkMended(t,
-    `I made attempt ${a.attempt}`, a.at));
+    `I made attempt ${a.attempt}`, a.at),
+  t.consultTask === env.run.task.id ? undefined : t.consultTask);
 }
 
 /** The reviewer's verdict on an attempt: a refusal opens the talk or

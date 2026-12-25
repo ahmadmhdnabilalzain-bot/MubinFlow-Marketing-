@@ -13,7 +13,7 @@ import {
 import { probeFaults } from "../../../../../tools/talk-probes/shape.mjs";
 import { marketingTalkHold } from "../../../src/marketing";
 import { CLIENT, m2aRig } from "./m2a-kit";
-import { judge, ask } from "./mk-kit";
+import { ask, judge, make } from "./mk-kit";
 import {
   call, close, done, moveOf, talkOf, type Rig,
 } from "./talk-kit";
@@ -102,6 +102,17 @@ describe("attempt-judge", () => {
       expect(at.task).toMatchObject({ state: "queued",
         artifact: "consult", agent: ATTEMPT_MAKER });
       expect(at.task.todo).toContain("media_make");
+    });
+  it("closes the maker's task once answered, so nothing is made twice",
+    async () => {
+      const a = await refusedAttempt();
+      const rig = a.r as never as Rig;
+      const at = await moveOf(rig, a.id, ATTEMPT_MAKER);
+      // the maker remakes from the task it was already in
+      ask(await a.m.call("media_make", make("still-one", "key-own-2",
+        { redo: { replaces: 1, why: "Cold light" } })));
+      const now = await rig.ports.store.get(CLIENT, "task", at.task.id);
+      expect(now.ok && now.record.state).toBe("done");
     });
 });
 
