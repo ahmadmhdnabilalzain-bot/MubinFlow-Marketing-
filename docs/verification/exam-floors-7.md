@@ -1,19 +1,5 @@
 # Exam floors: questions gone, part 7
 
-## project-manager/rubric-bar: 11 to 8
-
-- not one of the five services: tender costing: 16
-- not one of the five services: creators: 23, 24
-
-## project-manager/rubric: 14 to 12
-
-- not one of the five services: creators: 11, 12
-
-## project-manager/scenarios-bar: 11 to 8
-
-- not one of the five services: tender costing: 16
-- not one of the five services: creators: 23, 24
-
 ## project-manager/scenarios-u09: 15 to 13
 
 - not one of the five services: creators: U09-A7_creator_waves,

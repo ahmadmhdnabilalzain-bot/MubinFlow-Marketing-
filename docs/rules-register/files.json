@@ -2309,7 +2309,7 @@
   },
   {
    "id": "evals/compliance/d49-questions.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "writing and never call it cancelled. ⏎ anyway and report ",
@@ -2433,7 +2433,7 @@
   },
   {
    "id": "evals/compliance/questions.md",
-   "rules": 20,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "An agent must answer each from the pack alone. ⏎ ",

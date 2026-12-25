@@ -1,17 +1,5 @@
 # Exam floors: questions gone, part 3
 
-## crm-email-specialist/d60-questions: 30 to 0
-
-- the crm-email-specialist agent left: D60-Q1, D60-Q2, D60-Q3, D60-Q4, D60-Q5,
-  D60-Q6, D60-Q7, D60-Q8, D60-Q9, D60-Q10, D60-Q11, D60-Q12, D60-Q13, D60-Q14,
-  D60-Q15, D60-Q16, D60-Q17, D60-Q18, D60-Q19, D60-Q20, D60-Q21, D60-Q22,
-  D60-Q23, D60-Q24, D60-Q25, D60-Q26, D60-Q27, D60-Q28, D60-Q29, D60-Q30
-
-## crm-email-specialist/d82-questions: 9 to 0
-
-- the crm-email-specialist agent left: Q801, Q802, Q803, Q804, Q805, Q806,
-  Q807, Q808, Q809
-
 ## crm-email-specialist/e3-questions: 35 to 0
 
 - the crm-email-specialist agent left: E3-Q1, E3-Q2, E3-Q3, E3-Q4, E3-Q5,
@@ -255,3 +243,18 @@
 ## ffmpeg/d20-questions-4: 24 to 21
 
 - page left: playbook-podcast-audiogram.md: D97, D98, D99
+
+## film-editor/d30-questions: 39 to 38
+
+- same question, wording follows the page (no human seats, no Remotion): D2,
+  D8, D20
+- same question, key follows the reworded page (no lip-sync pass): D17, D33
+- page left: cut-creator-style.md: D30
+- page left: cinema-master-route.md: D31
+- no After Effects seat (4bv); same question, answer is our agents: D34
+
+## film-editor/d48-questions: 28 to 25
+
+- Remotion left; the question now says so: D25
+- Remotion licence terms left with Remotion (code-rendered video is
+  HyperFrames): D26, D27, D28

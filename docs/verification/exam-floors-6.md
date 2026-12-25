@@ -1,20 +1,5 @@
 # Exam floors: questions gone, part 6
 
-## uae-media-buying/d80-questions: 6 to 0
-
-- the uae-media-buying agent left: Q1, Q2, Q3, Q4, Q5, Q6
-
-## uae-media-buying/questions-gaps: 1 to 0
-
-- the uae-media-buying agent left: Q1
-
-## uae-media-buying/questions: 41 to 0
-
-- the uae-media-buying agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
-  Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24, Q25,
-  Q26, Q27, Q28, Q29, Q30, Q31, Q32, Q33, Q34, Q35, Q36, Q37, Q38, Q39, Q40,
-  Q41
-
 ## video-production/d20-questions-2: 45 to 43
 
 - event coverage and podcasts are not sold (5di): V72, V74
@@ -257,3 +242,17 @@
 
 - email marketing: bought number list: 87
 - not one of the five services: creator posts: 88
+
+## project-manager/rubric-bar: 11 to 8
+
+- not one of the five services: tender costing: 16
+- not one of the five services: creators: 23, 24
+
+## project-manager/rubric: 14 to 12
+
+- not one of the five services: creators: 11, 12
+
+## project-manager/scenarios-bar: 11 to 8
+
+- not one of the five services: tender costing: 16
+- not one of the five services: creators: 23, 24
