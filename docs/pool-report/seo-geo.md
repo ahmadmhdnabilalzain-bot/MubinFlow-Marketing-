@@ -26,7 +26,7 @@ Ingest journal: 401 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-1958 sources, 11890 KB.
+1958 sources, 11889 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ Ingest journal: 401 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1663 sources (9949 KB) are common to every service and copied into this one;
+1663 sources (9948 KB) are common to every service and copied into this one;
 202 (1264 KB) are shared with some services; 93 (691 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
@@ -67,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 290 KB | 74151 |
-| review | 212 KB | 54329 |
-| plan | 176 KB | 45113 |
-| study | 269 KB | 68948 |
-| all | 174 KB | 44433 |
+| make | 290 KB | 74149 |
+| review | 212 KB | 54326 |
+| plan | 176 KB | 45111 |
+| study | 269 KB | 68946 |
+| all | 174 KB | 44431 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 274679 | 68670 |
+| stable door prefix (cached) | 274670 | 68668 |
 | pack list after it | 429 | 107 |
 
 By size, 90.9 per cent of a call is the stable prefix, which a warm call reads

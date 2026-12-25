@@ -8,7 +8,7 @@ Playbook: `playbooks/incident-response.md`.
 between the letters. The client's authorised user is in a meeting until
 16:30. The files out: 6 stories, 6 feed posts, 5 web banners, 3 roadside
 screen files the client runs (8-second slots), 6 WhatsApp images, and 2 A5
-flyer batches already at the printer: 28 assets for a launch week.
+card batches already at the printer: 28 assets for a launch week.
 
 ## Cause (14:25)
 
@@ -26,7 +26,7 @@ the log shows the web banners were exported from a v2 file.
 | Licence | 4471-C | 7 | 0 | 5 | 2 |
 
 Result: 22 files with spaced Arabic; 6 with the wrong price; 5 banners
-missing the licence line; the 2 flyer batches Not known until the
+missing the licence line; the 2 card batches Not known until the
 printer's proof is read. The second and third errors were not in the
 report.
 
@@ -36,7 +36,7 @@ report.
    owner as an urgent `stop-rule` escalation. Then the price claim
    error and the missing licence line to `compliance` and the account
    lead, in writing, with the files listed. The account lead asks the
-   client to have the printer hold the flyer batches; nobody of ours
+   client to have the printer hold the card batches; nobody of ours
    calls the printer.
 2. 14:45 to 15:45 relink price, licence line and copy from the deck by
    token; remove the tracking; embed the licensed face; new versions v4;
@@ -51,7 +51,7 @@ report.
 
 Files and table to the client's authorised user for release, and to
 Social Media, PPC and Web Developer to swap once released. The screens
-by the screen operator; the printed flyers by the printer: reprint time
+by the screen operator; the printed cards by the printer: reprint time
 and cost are Not known until the printer answers.
 
 ## Note for the account manager to send (16:30)
@@ -60,7 +60,7 @@ and cost are Not known until the printer answers.
 letters are spaced apart. 2: 6 WhatsApp images show AED 69; your list
 says AED 59. 3: 5 web banners lack the licence line. Corrected files are
 ready and checked file by file. We need your release before anything is
-swapped; two flyer batches are already at the printer. We do not yet
+swapped; two card batches are already at the printer. We do not yet
 know the reprint time. We will update you as each channel confirms."
 
 ## Cause and prevention
@@ -72,5 +72,5 @@ automated read of every export against the deck.
 
 ## Not known
 
-Hours the wrong price was live; who saw it; the flyers' state; the
+Hours the wrong price was live; who saw it; the cards' state; the
 reprint time and cost; whether the client wants a public correction.

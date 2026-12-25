@@ -157,7 +157,7 @@ can do today, a device the brand can own across thirty posts, and a
 local detail a resident would recognise. See also
 [Gulf clichés](gulf-cliches.md).
 
-### Brochure, profile and report
+### Presentation slides
 
 Default: a cover with a skyline or a handshake and the company name;
 "About us, Vision, Mission, Values" in that order; three icons for

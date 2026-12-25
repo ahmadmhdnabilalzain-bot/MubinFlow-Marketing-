@@ -11,8 +11,8 @@ When you need X, read from the line of Y:
 
 ## When to use
 
-Use at the start of any multi-element layout: a poster, a brochure, a
-page, a slide, a deck, a screen. The grid is chosen before the first
+Use at the start of any multi-element layout: a poster, a letterhead,
+a page, a slide, a deck, a screen. The grid is chosen before the first
 element is placed. Responsive breakpoints are `responsive-layout.md`;
 hierarchy is `hierarchy.md`; type sizes are `type.md`.
 
@@ -37,8 +37,8 @@ Method (A4 portrait, 595.28 x 841.89 pt):
    [judgment] (`arabic-type.md`).
 2. Make the text area height a whole number of baseline steps: top
    margin 54 pt, 58 lines of 12 pt = 696 pt, bottom margin 91.89 pt.
-3. Choose the columns by the content: one for a report, two for a
-   brochure, six for a mixed layout. Six columns on 499.28 pt of
+3. Choose the columns by the content: one for a letter, two for a
+   comparison slide, six for a mixed layout. Six columns on 499.28 pt of
    text width (48 pt side margins) with 12 pt gutters gives columns of
    73.21 pt; pictures span 2, 3, 4 or 6.
 4. Set heading sizes in multiples of the baseline (24 pt on 24 pt,
@@ -75,9 +75,9 @@ sizes; give captions a leading that is half a baseline (6 pt steps).
 
 ## Choosing
 
-- Annual report with tables and charts: a modular grid with a baseline
+- Slides with tables and charts: a modular grid with a baseline
   grid. Not free placement; tables break.
-- Menu or brochure with few words: a two or three column grid with
+- Slide with few words: a two or three column grid with
   large whitespace. A strict baseline is not needed.
 - Social post or story: no formal grid; use margins, a safe area
   (`platform-specs`) and three alignment lines.

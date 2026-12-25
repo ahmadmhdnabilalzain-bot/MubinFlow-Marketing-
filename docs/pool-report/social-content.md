@@ -27,14 +27,14 @@ Ingest journal: 1086 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## What it includes
 
-4332 sources, 23971 KB.
+4331 sources, 23966 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 252 KB |
-| craft | 1515 | 9654 KB |
+| craft | 1514 | 9649 KB |
 | taste | 77 | 230 KB |
-| studies | 2387 | 12037 KB |
+| studies | 2387 | 12036 KB |
 | review-bar | 272 | 1445 KB |
 | order-steps | 48 | 353 KB |
 
@@ -47,8 +47,8 @@ Ingest journal: 1086 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1663 sources (9949 KB) are common to every service and copied into this one;
-2378 (12499 KB) are shared with some services; 291 (1533 KB) are this
+1663 sources (9948 KB) are common to every service and copied into this one;
+2377 (12494 KB) are shared with some services; 291 (1533 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 416 KB | 106574 |
-| review | 270 KB | 69109 |
-| plan | 230 KB | 59000 |
-| study | 533 KB | 136568 |
-| all | 224 KB | 57459 |
+| make | 416 KB | 106538 |
+| review | 270 KB | 69106 |
+| plan | 230 KB | 58998 |
+| study | 533 KB | 136566 |
+| all | 224 KB | 57457 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 439625 | 109906 |
+| stable door prefix (cached) | 439616 | 109904 |
 | pack list after it | 429 | 107 |
 
 By size, 94.1 per cent of a call is the stable prefix, which a warm call reads

@@ -108,7 +108,7 @@ the choice from "Choosing".
 
 ## Choosing
 
-- CMYK PDF/X-3 from our kit: a flyer, card or poster with a plain
+- CMYK PDF/X-3 from our kit: a card, letterhead or poster with a plain
   CMYK workflow and a printer who does not name a flavour. Misfit: a
   file with transparency effects you have not checked after
   flattening; use X-4 if the printer asks for it. X-1a only when the

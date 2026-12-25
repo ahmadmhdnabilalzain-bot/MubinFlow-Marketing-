@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"324977590f",
+   "hash":"da6c8614c5",
    "tags":[
    "frameworks","read","playbooks","arabic","skills","design","piece",
    "examples"
@@ -244,7 +244,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"2c81871581",
+   "hash":"38bc9cba8a",
    "tags":[
    "read","brand","colours","tools","export","text","limits","file"
   ],"sections":[
@@ -376,9 +376,9 @@
   ]},
   {"file":
    "incident-qahwa.md",
-   "hash":"d66d1b8cbb",
+   "hash":"f47da908b7",
    "tags":[
-   "files","arabic","licence","banner","price","flyer","printer","line"
+   "files","arabic","licence","banner","price","card","printer","line"
   ],"sections":[
    [1,1,"Example: fault on live assets (Bayt Al Qahwa, invented)"],
    [5,2,"Report"],
@@ -1345,7 +1345,7 @@
   ]},
   {"file":
    "print-inks-and-pdfx.md",
-   "hash":"edb1e89f14",
+   "hash":"63b5cfff4a",
    "tags":[
    "black","print","overprint","trap","printer","flavour","gain","colour"
   ],"sections":[
@@ -1361,7 +1361,7 @@
  {"dir":"library/d39","files":[
   {"file":
    "adobe-express-depth.md",
-   "hash":"bd56366446",
+   "hash":"a9d5a69505",
    "tags":[
    "brand","express","arabic","client","fonts","logo","colours","plan"
   ],"sections":[
@@ -1425,7 +1425,7 @@
  {"dir":"library/f1","files":[
   {"file":
    "density-and-rhythm.md",
-   "hash":"be16960964",
+   "hash":"2170e33676",
    "tags":[
    "density","pages","space","margin","read","text","body","elements"
   ],"sections":[
@@ -1440,7 +1440,7 @@
   ]},
   {"file":
    "free-tool-route.md",
-   "hash":"4ccd4339d0",
+   "hash":"10f2b7aaab",
    "tags":[
    "tool","version","files","font","scribus","done","free","inkscape"
   ],"sections":[
@@ -1473,7 +1473,7 @@
   ]},
   {"file":
    "grids.md",
-   "hash":"3d8044341c",
+   "hash":"8258036439",
    "tags":[
    "grids","column","line","text","baseline","pages","layout","arabic"
   ],"sections":[
@@ -1696,7 +1696,7 @@
   ]},
   {"file":
    "tools-canva-depth.md",
-   "hash":"9aed37dfb9",
+   "hash":"52e022c107",
    "tags":[
    "brand","canva","fonts","template","colours","plans","templates",
    "tools"
@@ -1741,7 +1741,7 @@
   ]},
   {"file":
    "tools-inkscape.md",
-   "hash":"6eb6ce9637",
+   "hash":"8b7ed2b3b1",
    "tags":[
    "paths","exports","inkscape","convert","need","text","version","check"
   ],"sections":[
@@ -1765,7 +1765,7 @@
   ]},
   {"file":
    "tools-scribus.md",
-   "hash":"5977516b48",
+   "hash":"12c9f77c51",
    "tags":[
    "export","page","scribus","text","colours","scripting","document",
    "file"
@@ -1775,7 +1775,7 @@
    [27,2,"Set-up and export"],
    [56,2,"Scripting"],
    [67,2,"Choosing"],
-   [79,2,"Traps"]
+   [78,2,"Traps"]
   ]}
  ]},
  {"dir":"library/j10","files":[
@@ -1836,7 +1836,7 @@
   ]},
   {"file":
    "print-vendor-and-proofs.md",
-   "hash":"a27a058141",
+   "hash":"fe236abb74",
    "tags":[
    "proofing","colour","vendor","press","file","print","judgment",
    "misfit"
@@ -1929,9 +1929,9 @@
   ]},
   {"file":
    "choosing-format-medium-finish.md",
-   "hash":"9984486947",
+   "hash":"37087aa2ba",
    "tags":[
-   "finish","format","print","card","copies","cost","offset","pages"
+   "finish","format","card","print","copies","cost","offset","pages"
   ],"sections":[
    [1,1,"Choosing the format, medium and finish for a piece"],
    [15,2,"Five questions"],
@@ -1959,7 +1959,7 @@
   ]},
   {"file":
    "composition-and-proportion.md",
-   "hash":"0974ea732a",
+   "hash":"6617203a75",
    "tags":[
    "grouping","ratios","layout","crop","grids","balance","judgment",
    "read"
@@ -2308,9 +2308,9 @@
   ]},
   {"file":
    "prepare-print-files.md",
-   "hash":"30adb45e23",
+   "hash":"4f8700dfbb",
    "tags":[
-   "printer","proof","colour","done","finished","print","files",
+   "printer","proof","colour","done","print","files","finishing",
    "printer's"
   ],"sections":[
    [1,1,"Playbook: prepare print files"],
@@ -2370,7 +2370,7 @@
   ]},
   {"file":
    "scope-and-estimate-design.md",
-   "hash":"608e731db6",
+   "hash":"b680203520",
    "tags":[
    "hours","check","tasks","work","arabic","client","rounds","days"
   ],"sections":[

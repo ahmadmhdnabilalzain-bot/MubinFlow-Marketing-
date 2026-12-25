@@ -662,43 +662,43 @@
  "segments": {
   "website/studies": {
    "files": 2652,
-   "bytes": 14885350
+   "bytes": 14885150
   },
   "logo-and-identity/studies": {
    "files": 2137,
-   "bytes": 10744200
+   "bytes": 10744018
   },
   "social-content/studies": {
    "files": 2387,
-   "bytes": 12325474
+   "bytes": 12325292
   },
   "social-campaigns/studies": {
    "files": 2488,
-   "bytes": 12860062
+   "bytes": 12859880
   },
   "website/craft": {
-   "files": 1617,
-   "bytes": 10448040
+   "files": 1616,
+   "bytes": 10442608
   },
   "logo-and-identity/craft": {
    "files": 847,
-   "bytes": 5670273
+   "bytes": 5669656
   },
   "social-content/craft": {
-   "files": 1515,
-   "bytes": 9886078
+   "files": 1514,
+   "bytes": 9880646
   },
   "seo-geo/craft": {
    "files": 888,
-   "bytes": 6105538
+   "bytes": 6104926
   },
   "social-campaigns/craft": {
-   "files": 1517,
-   "bytes": 9990332
+   "files": 1516,
+   "bytes": 9984900
   },
   "ugc-photo-video/craft": {
-   "files": 1427,
-   "bytes": 9616938
+   "files": 1426,
+   "bytes": 9611506
   },
   "website/order-steps": {
    "files": 56,
@@ -726,59 +726,59 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 276449
+   "bytes": 276440
   },
   "ugc-photo-video/studies": {
    "files": 855,
-   "bytes": 4979768
+   "bytes": 4979586
   },
   "seo-geo/studies": {
    "files": 729,
-   "bytes": 4153811
+   "bytes": 4153629
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 257669
+   "bytes": 257660
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 205565
+   "bytes": 205556
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 218057
+   "bytes": 218048
   },
   "website/review-bar": {
    "files": 278,
-   "bytes": 1490734
+   "bytes": 1490724
   },
   "logo-and-identity/review-bar": {
    "files": 245,
-   "bytes": 1383801
+   "bytes": 1383791
   },
   "social-content/review-bar": {
    "files": 272,
-   "bytes": 1480043
+   "bytes": 1480033
   },
   "seo-geo/review-bar": {
    "files": 252,
-   "bytes": 1430583
+   "bytes": 1430573
   },
   "social-campaigns/review-bar": {
    "files": 281,
-   "bytes": 1516646
+   "bytes": 1516636
   },
   "ugc-photo-video/review-bar": {
    "files": 263,
-   "bytes": 1460220
+   "bytes": 1460210
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 234435
+   "bytes": 234426
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 198320
+   "bytes": 198311
   },
   "website/taste": {
    "files": 91,
@@ -786,23 +786,23 @@
   },
   "logo-and-identity/taste": {
    "files": 141,
-   "bytes": 402740
+   "bytes": 402722
   },
   "social-content/taste": {
    "files": 77,
-   "bytes": 235760
+   "bytes": 235742
   },
   "seo-geo/taste": {
    "files": 41,
-   "bytes": 133789
+   "bytes": 133771
   },
   "social-campaigns/taste": {
    "files": 77,
-   "bytes": 235760
+   "bytes": 235742
   },
   "ugc-photo-video/taste": {
    "files": 41,
-   "bytes": 133789
+   "bytes": 133771
   }
  },
  "tree": {
@@ -14855,7 +14855,7 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-11",
-     "74b95b4ffbc95c18",
+     "58a872d8916024e3",
      "craft",
      7321
     ],
@@ -17754,9 +17754,9 @@
     "SKILL.md": [
      "Copywriter",
      "then the [copy run](playbooks/website-order-cop...",
-     "7c1d696330619b0c",
+     "d74276729ebffa69",
      "craft",
-     14094
+     14092
     ],
     "ambition-index.md": [
      "Ambition first: how the best write",
@@ -17997,9 +17997,9 @@
      "editing-passes.md": [
       "Editing passes",
       "Use after the first full draft and before the s...",
-      "4b771e48debaf35e",
+      "069e6888a099e375",
       "craft",
-      7922
+      7918
      ],
      "headlines-hooks-ctas.md": [
       "Headlines, hooks and calls to action",
@@ -18331,9 +18331,9 @@
       "long-vs-short-copy.md": [
        "Long copy or short copy",
        "Verified: 2026-12-13",
-       "a6776834a450847d",
+       "19738d5ab07891a5",
        "studies",
-       3561
+       3545
       ],
       "message-house.md": [
        "Value proposition, reason to believe and messag...",
@@ -18670,9 +18670,9 @@
     "SKILL.md": [
      "Costing",
      "You are the Project Manager doing the agency's...",
-     "886e02ac403b9b0e",
+     "8e6e29e6be0c5b9b",
      "craft",
-     12519
+     12510
     ],
     "checklists": {
      "cost-sheet-checks.md": [
@@ -18829,7 +18829,7 @@
      "pass-through-lines.md": [
       "Lines kept apart",
       "Ad spend is not here: it is the client's own mo...",
-      "2140e90898e28d95",
+      "1f5cb48f5f4dbe2a",
       "craft",
       3480
      ],
@@ -18906,9 +18906,9 @@
      "service-route-lines.md": [
       "Service route lines",
       "Use when an inquiry for one service is costed (...",
-      "2b1ab49499cd76ea",
+      "97daced2c18ea05b",
       "craft",
-      4581
+      4041
      ],
      "service-run-counts.md": [
       "Run counts for logo, website and kit work",
@@ -19014,9 +19014,9 @@
       "print-runs-and-wastage.md": [
        "Print runs, proofs and wastage",
        "Verified: 2026-12-13",
-       "577a85311bf29152",
+       "d1dfcc4e46e596d6",
        "studies",
-       2518
+       2507
       ],
       "stock-and-font-licence-costing.md": [
        "Stock and font licence costing",
@@ -20868,9 +20868,9 @@
     "music-craft.md": [
      "Music: craft",
      "Verified: 2026-12-10",
-     "133cb3a42701618d",
+     "f618da855d667db3",
      "craft",
-     5193
+     5190
     ],
     "normalisation-and-pronunciation.md": [
      "Normalisation and pronunciation",
@@ -21557,9 +21557,9 @@
     "SKILL.md": [
      "FFmpeg",
      "FFmpeg cuts, joins, mixes, captions, checks and...",
-     "486d75e33f0b48c9",
+     "df1f9b21397c29e6",
      "craft",
-     11071
+     10959
     ],
     "alpha-and-sequences.md": [
      "Alpha, sequences and transparent clips",
@@ -21770,13 +21770,6 @@
      "61aba4c965d9531a",
      "craft",
      4850
-    ],
-    "playbook-podcast-audiogram.md": [
-     "Playbook: podcast episode and audiogram",
-     "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "2b651146300bc71b",
-     "craft",
-     4705
     ],
     "playbook-social-cutdown.md": [
      "Playbook: the social cut-down set",
@@ -24113,9 +24106,9 @@
     "SKILL.md": [
      "Graphic Designer",
      "You design every visual asset the agency ships...",
-     "aa5570210d05605c",
+     "6068718f7c53756f",
      "craft",
-     14937
+     14919
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -24165,9 +24158,9 @@
      "incident-qahwa.md": [
       "Example: fault on live assets (Bayt Al Qahwa, i...",
       "Playbook: `playbooks/incident-response.md`.",
-      "580af9e5de9befa4",
+      "fdf2403b88c80071",
       "studies",
-      3332
+      3326
      ],
      "mazaya-sale-conflicts.md": [
       "Worked example: a sale set with conflicts (Maza...",
@@ -24555,18 +24548,18 @@
       "print-inks-and-pdfx.md": [
        "Print depth: PDF/X, black, overprint and dot gain",
        "Verified: 2026-12-14 (Wikipedia pages on PDF/X,...",
-       "8d0f1194d032e8a8",
+       "ecc042c0f2fbc550",
        "studies",
-       6554
+       6559
       ]
      },
      "d39": {
       "adobe-express-depth.md": [
        "Adobe Express: brand kits and where it stops",
        "Verified: 2026-12-14 (Adobe Help pages on creat...",
-       "8af400d405fd667e",
+       "350b6cb80e67e9ef",
        "studies",
-       3447
+       3450
       ],
       "after-effects-depth.md": [
        "After Effects: expressions, templates and the r...",
@@ -24603,16 +24596,16 @@
       "density-and-rhythm.md": [
        "Whitespace, density and rhythm",
        "Verified: 2026-12-14",
-       "0066d0a974cee304",
+       "4b52cb3249b23cf5",
        "studies",
-       3706
+       3674
       ],
       "free-tool-route.md": [
        "Playbook: the free-tool route for a design deli...",
        "Verified: 2026-12-14 (Inkscape current stable 1...",
-       "2d2816a1baf52c89",
+       "9ce704585a37380c",
        "studies",
-       4746
+       4752
       ],
       "geometric-pattern.md": [
        "Pattern, texture and Islamic geometry",
@@ -24624,9 +24617,9 @@
       "grids.md": [
        "Grids: baseline, column and modular layout systems",
        "Verified: 2026-12-14",
-       "f5200cdfc6f72f25",
+       "e71e136e5d62b385",
        "studies",
-       5086
+       5078
       ],
       "iconography.md": [
        "Iconography: icon systems, app icons and favicons",
@@ -24722,9 +24715,9 @@
       "tools-canva-depth.md": [
        "Canva depth: brand kits, templates, resizing an...",
        "Verified: 2026-12-13",
-       "a2ac07cf29f8f3da",
+       "f059bee0fd1f832b",
        "studies",
-       3456
+       3455
       ],
       "tools-figma-depth.md": [
        "Figma depth: variables, auto layout, components...",
@@ -24743,9 +24736,9 @@
       "tools-inkscape.md": [
        "Inkscape: vector work without Adobe Illustrator",
        "Verified: 2026-12-13",
-       "304138aaecd73f12",
+       "8c35d6b630308e6a",
        "studies",
-       4399
+       4393
       ],
       "tools-krita-gimp.md": [
        "Krita and GIMP: image editing and painting with...",
@@ -24757,9 +24750,9 @@
       "tools-scribus.md": [
        "Scribus: page layout and press PDFs without InD...",
        "Verified: 2026-12-13",
-       "73c2c892130c7c44",
+       "c36c3b2d86ab463b",
        "studies",
-       4049
+       3954
       ]
      },
      "j10": {
@@ -24794,9 +24787,9 @@
       "print-vendor-and-proofs.md": [
        "Print vendor briefs and proofing",
        "Verified: 2026-12-14 (ECI, Fogra, Ghent Workgro...",
-       "3a46435f674753f4",
+       "9b9e2f6359e4ed04",
        "studies",
-       4406
+       4423
       ],
       "seasonal-visual-codes.md": [
        "Seasonal and occasion visual codes",
@@ -24838,9 +24831,9 @@
       "choosing-format-medium-finish.md": [
        "Choosing the format, medium and finish for a piece",
        "Verified: 2026-12-14 (rules are the pack's own...",
-       "9807025b2acffc5f",
+       "db9426ce237dc9d3",
        "studies",
-       4065
+       4035
       ],
       "choosing-image-source.md": [
        "Choosing the image source: photo, illustration,...",
@@ -24852,9 +24845,9 @@
       "composition-and-proportion.md": [
        "Composition: grouping, balance and proportion",
        "Verified: 2026-12-14 (NN/g Gestalt article read...",
-       "2847c499996eac9b",
+       "ad34e541732ada11",
        "studies",
-       4531
+       4523
       ],
       "index.md": [
        "Composition, choosing, stores, fonts, tools and...",
@@ -24988,9 +24981,9 @@
      "prepare-print-files.md": [
       "Playbook: prepare print files",
       "Verified: 2026-12-14 (printer's spec wins; prof...",
-      "71c9367763d78fff",
+      "2f17958d97fe07d7",
       "craft",
-      7724
+      7689
      ],
      "present-and-defend-design.md": [
       "Playbook: present a design and defend it by bri...",
@@ -25009,9 +25002,9 @@
      "scope-and-estimate-design.md": [
       "Playbook: scope, estimate and phase design work",
       "We never shoot or reshoot: where this page says...",
-      "7b0764f5efb424e4",
+      "a5fc73e56d755b0a",
       "craft",
-      10837
+      10840
      ],
      "self-check.md": [
       "Playbook: self-check before submission",
@@ -25103,9 +25096,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-06",
-     "3d3fc6c285e9d66a",
+     "f0ffbc2079aaee6e",
      "craft",
-     14534
+     14527
     ],
     "uae.md": [
      "The UAE angle for design",
@@ -25925,9 +25918,9 @@
      "colour-and-print.md": [
       "Framework: colour and print references",
       "Verified: 2026-12-14",
-      "6544a0940702e3fb",
+      "663c5b9752a8883d",
       "craft",
-      4470
+      4471
      ],
      "construction-and-grids.md": [
       "Framework: construction and grids",
@@ -25946,9 +25939,9 @@
      "file-matrix.md": [
       "Framework: the file matrix",
       "Verified: 2026-12-14",
-      "ac3cfd563a7fff34",
+      "591725684b8683b8",
       "craft",
-      5317
+      5311
      ],
      "judging-a-mark.md": [
       "Framework: judging between marks",
@@ -33778,9 +33771,9 @@
      "critique-rubric.md": [
       "The critique rubric: five levels, each with a p...",
       "Read to give the level in the design director's...",
-      "7effd95c0f6898d7",
+      "04d6027597d51332",
       "review-bar",
-      8644
+      8634
      ],
      "evidence-and-sampling.md": [
       "Evidence and sampling",
@@ -37326,9 +37319,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "b6b5246e88c7d7d6",
+     "7754badb6ca119fe",
      "studies",
-     5962
+     5944
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -37354,9 +37347,9 @@
     "defaults.md": [
      "Defaults: name the obvious choice, then leave i...",
      "Verified: 2026-12-11. Brands in examples are fi...",
-     "9ddd8823920e337f",
+     "23d9eeb6393fca0b",
      "rules",
-     12737
+     12728
     ],
     "great-hook-script-story.md": [
      "Great work: hook, script, story (and the weak s...",

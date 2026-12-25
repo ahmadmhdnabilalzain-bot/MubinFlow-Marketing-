@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"61fd268502",
+   "hash":"bd004ded03",
    "tags":[
    "frameworks","read","playbooks","copy","arabic","examples","claims",
-   "checks"
+   "wording"
   ],"sections":[
    [16,1,"Copywriter"],
    [18,2,"Start here: the client's words, and the file to open"],
@@ -857,7 +857,7 @@
   ]},
   {"file":
    "editing-passes.md",
-   "hash":"61501d5fc7",
+   "hash":"0e9b17b919",
    "tags":[
    "pass","sentence","editing","voice","passes","read","words","line"
   ],"sections":[
@@ -1615,9 +1615,9 @@
   ]},
   {"file":
    "long-vs-short-copy.md",
-   "hash":"b28cbff353",
+   "hash":"a2bac36728",
    "tags":[
-   "long","copy","short","page","price","cent","proof","read"
+   "long","copy","page","short","price","cent","proof","read"
   ],"sections":[
    [1,1,"Long copy or short copy"],
    [10,2,"What readers do"],

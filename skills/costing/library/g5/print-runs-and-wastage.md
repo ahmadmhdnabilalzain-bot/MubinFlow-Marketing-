@@ -8,7 +8,7 @@ analyst's job is to read the printer's quote and test it.
 
 ## When to use, and when not
 
-Use for business cards, letterheads, stamps and brochures. Do not use for a
+Use for business cards, letterheads and stamps. Do not use for a
 proof the client prints on an office printer.
 
 ## How a run is priced
