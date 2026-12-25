@@ -30,7 +30,7 @@ bounce, spin and pulse. This is the loop that satisfies all three.
 @media (prefers-reduced-motion:reduce){
   .pass::after{display:none}.drift{animation:none}}
 ```
-The parent of `.pass` is `position:relative;overflow:hidden`. The band
+The element with `.pass` is placed relatively and clips what leaves it. The band
 crosses in 0.9 s and rests 5.1 s.
 The band lights a real picture; it is not a drawn thing (B14).
 Phone: the same loop, or the drift alone. Reduced motion: the still.

@@ -26,6 +26,11 @@ Send the list in plain words; it takes them ten minutes. [craft]
    the thing fills the picture; a wide band or an upright slice, not the
    whole snapshot. [tried] band 1890 x 790 from a 1920 x 1203 street
    photo; an upright slice of the same photo for the phone.
+   Choose the upright slice by eye for its own subject; the middle of
+   the wide crop is rarely it. [tried]
+   Lettering in a photo that is not the client's (a supplier's name, a
+   plate, another firm's truck) is a question to the client: whose is
+   it, may it show? Never painted out or changed on a guess.
 2. Crop to the detail before the whole where the files are large
    enough: a stitch, a coupling, a hinge. [case] forge-automotive 2-5.
 3. Straighten: uprights upright, horizon level.

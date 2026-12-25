@@ -14,9 +14,11 @@ at most, one Latin and one Arabic (B10).
    alone is not enough: two clinics may sound unlike.
 2. Ask what the buyer already trusts. A hurried buyer on a phone reads
    sturdy and plain; a buyer weighing a large sum reads care in detail.
-3. Take the two or three nearest faces from the kit's type shelf (kit,
-   materials) and set THIS firm's real hook and plain line in each,
-   English and Arabic, at the size of the frame. Look; do not reason.
+3. Take the two or three pairs of `kit/materials/type.md` whose "Says"
+   word is nearest your three words, and set THIS firm's real hook and
+   plain line in each, English and Arabic, at the size of the frame.
+   Look; do not reason. Choose by the "Says" column, never by the
+   trade's row: picked by row, every clinic looks alike.
 4. Choose the Arabic partner with the Latin, never after. It must sound
    the same, stand the same height beside it, and carry the same
    weight. An Arabic face that looks a size smaller is not yet paired.
