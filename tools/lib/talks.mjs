@@ -74,7 +74,7 @@ export async function settle(talks, spec,
     const m = await move(r, talks[i], spec, at);
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
     talks[i] = m.talk;
-    spec.save?.();
+    await spec.save?.();
   }
   return talks[i];
 }

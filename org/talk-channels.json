@@ -260,11 +260,12 @@
    "sites": [
     "tools/lib/document-sheet.mjs", "tools/lib/document-read.mjs"
    ]},
-  {"id": "comment-reading", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the comment reader", "answerer": "the makers it hands to",
-   "confirm": "each maker: received and usable, or a question back",
+  {"id": "comment-reading", "road": "tools", "gate": "tools", "built": true,
+   "opener": "the maker who takes the reading",
+   "answerer": "the account manager, who read the comment",
+   "confirm": "the maker: received and usable, or a question back",
    "sites": [
-    "tools/lib/comment-reading.mjs"
+    "tools/lib/comment-reading.mjs", "tools/lib/talk-seats.mjs"
    ]},
   {"id": "guide-research", "road": "tools", "gate": "tools", "built": false,
    "opener": "the maker short of a guide", "answerer": "the research seat",

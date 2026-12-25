@@ -1,6 +1,7 @@
 // The doors of comments, standing wishes and the campaign's direction
 // for the social order on a host (LEDGER 4zh). Each model call is made
 // under the order's job, so it is metered like every other.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { judgeNotes } from './app-lessons.mjs';
@@ -49,8 +50,9 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     return withUsage({ job, step, role, order: o,
       service: 'social-content', root: jobsRoot }, fn);
   };
-  const seat = (client, role, step, o) => (r) => metered(client, role,
-    step, o, () => ask(r));
+  // the reader and the maker of a talk are each metered as themselves
+  const seat = (client, role, step, o) => (r) => metered(client,
+    r.role ?? role, step, o, () => ask(r));
   const readOne = async (row) => {
     const told = row.order
       ? await briefOf(row.client, row.order).catch(() => ({})) : {};
@@ -69,9 +71,16 @@ export function commentPorts({ records, profile = records, ask, briefOf,
       .map((x) => x.value).find((x) => x.order === order
         && x.words === words && x.reading?.ideaRefused !== undefined);
     if (held) return held.reading;
+    const key = `${client}/${order}/${createHash('sha256').update(words)
+      .digest('hex').slice(0, 16)}`;
+    const talks = await records.get('comment-talks', key) ?? { talks: [] };
+    const save = () => records.put('comment-talks', key, talks);
     return readComment({ model, comment: words, piece, service: 'social',
       told: await briefOf(client, order),
-      ask: seat(client, 'account-manager', 'comment-read', order) });
+      ask: seat(client, 'account-manager', 'comment-read', order),
+      keep: { talks: talks.talks, save, id: `${key}/reading`,
+        reading: talks.reading,
+        hold: (r) => { talks.reading = r; return save(); } } });
   };
   return {
     sort,
