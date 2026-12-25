@@ -14,13 +14,13 @@ const got = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n')
 
 test('the cases ran', () => { assert.equal(r.status, 0, r.stderr); });
 test('planted: no slides, no picture paid', () => {
-  for (const way of ['next', 'held']) {
-    assert.match(got[way].why, /not made as slides/, way);
-    assert.equal(got[way].paid, 0, way);
-  }
+  // with no slides written the writer is asked again, then it is held
+  assert.match(got.next.why, /held for our team.*asked as a carousel/);
+  assert.match(got.held.why, /not made as slides/);
+  for (const way of ['next', 'held']) assert.equal(got[way].paid, 0, way);
 });
 test('planted: a change that drops the slides is refused', () => {
-  assert.match(got.dropped.why, /not made as slides/);
+  assert.match(got.dropped.why, /held for our team.*was a carousel/);
   assert.equal(got.dropped.paid, 1);
 });
 test('planted: a change never shows a stand-in picture', () => {
