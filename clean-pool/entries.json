@@ -1512,33 +1512,41 @@
   },
   {
    "path": "clean-pool/websites/concept/concepts.md",
-   "sha256": "e179c2ffa2548d4acc2376a5f32ef2400bc498838c522eb0c9a9bc87fb29e1d1",
+   "sha256": "2edf171d091aee78e6eb45e3068f948b3b581e1c578a6a4e506d1429e27d69d0",
    "writer": [
     "session_013JoX2frjvC9Vsj5nDnysax",
-    "session_013JoX2eidjGs1rxH3kY7Ezh",
     "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2cvSqbjkouBDFxWoxZ"
+    "session_013JoX2cvSqbjkouBDFxWoxZ",
+    "session_013JoX2eidjGs1rxH3kY7Ezh"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/raise-idea/README.md",
+    "commit": "2af2097fd10df52492d3cf9af4666abd65e58f6b",
+    "session": "session_013JoX2eidjGs1rxH3kY7Ezh"
+   },
    "used": null,
    "read": null,
    "spent": [],
-   "date": "2026-12-24",
-   "runSha": "",
+   "date": "2026-12-25",
+   "runSha": "8d61c2e642c60f8adaa8d1930b6b31534622f1c29a5c3dbb38c143cb2a1334cd",
    "outSha": ""
   },
   {
    "path": "clean-pool/websites/concept/frame.md",
-   "sha256": "71b7c72337bc573077298c4f781fa0c753e516b72b4cb6169b35e78c3d34fcae",
+   "sha256": "ae30df56c2268358c9a1e7d17d4457bb41655eaf6b197af417d77546efc66687",
    "writer": [
     "session_013JoX2eidjGs1rxH3kY7Ezh"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/raise/trials.md",
+    "commit": "8a13d3bf963f3330952f44fb7774311576470335",
+    "session": "session_013JoX2eidjGs1rxH3kY7Ezh"
+   },
    "used": null,
    "read": null,
    "spent": [],
-   "date": "2026-12-24",
-   "runSha": "",
+   "date": "2026-12-25",
+   "runSha": "6b060505817c1f9853e8eb8c2b8d3f26220cebdaceb2ea45b254c280a12df8b4",
    "outSha": ""
   },
   {
@@ -1580,26 +1588,25 @@
   },
   {
    "path": "clean-pool/websites/concept/idea.md",
-   "sha256": "e84d5ed81be15a67ea86db5f038cd1aa05c240dd290474356e8bf727c0df4250",
+   "sha256": "42dc1c10e8a384ea6b0d56641c2b7d030f586492aab58c6c824d14d582130428",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2cvSqbjkouBDFxWoxZ"
+    "session_013JoX2cvSqbjkouBDFxWoxZ",
+    "session_013JoX2eidjGs1rxH3kY7Ezh"
    ],
    "tried": {
-    "out": "docs/verification/clean-pool/how-to-concepts.md",
-    "commit": "129a50994f7aa5945acfbeffc66cc69511f36cff",
-    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+    "out": "docs/verification/clean-pool/raise-idea/README.md",
+    "commit": "2af2097fd10df52492d3cf9af4666abd65e58f6b",
+    "session": "session_013JoX2eidjGs1rxH3kY7Ezh"
    },
    "used": null,
    "read": null,
-   "spent": [],
-   "date": "2026-12-24",
-   "runSha": "c89fde88e535841cf88a12b5cd3e85f34774cfb4f286b4a8c52a320762d54803",
-   "outSha": "",
-   "from": {
-    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
-    "path": "clean-pool/websites/how-to-think.md"
-   }
+   "spent": [
+    "c89fde88e535841cf88a12b5cd3e85f34774cfb4f286b4a8c52a320762d54803"
+   ],
+   "date": "2026-12-25",
+   "runSha": "8d61c2e642c60f8adaa8d1930b6b31534622f1c29a5c3dbb38c143cb2a1334cd",
+   "outSha": ""
   },
   {
    "path": "clean-pool/websites/concept/index.md",
@@ -1703,32 +1710,41 @@
   },
   {
    "path": "clean-pool/websites/concept/story.md",
-   "sha256": "a74634165e5b2baf3674005d0ea7c9758d965973b913cda472a4c6d60a0dcac1",
+   "sha256": "9ee94a98b1232e79429a3ce5f17a99804b5b7cd00de02fb3ef9955661355de63",
    "writer": [
     "session_013JoX2frjvC9Vsj5nDnysax",
     "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2cvSqbjkouBDFxWoxZ"
+    "session_013JoX2cvSqbjkouBDFxWoxZ",
+    "session_013JoX2eidjGs1rxH3kY7Ezh"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/raise-idea/README.md",
+    "commit": "2af2097fd10df52492d3cf9af4666abd65e58f6b",
+    "session": "session_013JoX2eidjGs1rxH3kY7Ezh"
+   },
    "used": null,
    "read": null,
    "spent": [],
-   "date": "2026-12-24",
-   "runSha": "",
+   "date": "2026-12-25",
+   "runSha": "8d61c2e642c60f8adaa8d1930b6b31534622f1c29a5c3dbb38c143cb2a1334cd",
    "outSha": ""
   },
   {
    "path": "clean-pool/websites/concept/type.md",
-   "sha256": "22b63fc5c31d5e82204c41ecf0baac27045dd287b66a03bab6de908bba511ab4",
+   "sha256": "40ddc65fcbf829e14a882157d239c9dbe486b7deeb2cebf968ff598e126be1ad",
    "writer": [
     "session_013JoX2eidjGs1rxH3kY7Ezh"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/raise/trials.md",
+    "commit": "8a13d3bf963f3330952f44fb7774311576470335",
+    "session": "session_013JoX2eidjGs1rxH3kY7Ezh"
+   },
    "used": null,
    "read": null,
    "spent": [],
-   "date": "2026-12-24",
-   "runSha": "",
+   "date": "2026-12-25",
+   "runSha": "6b060505817c1f9853e8eb8c2b8d3f26220cebdaceb2ea45b254c280a12df8b4",
    "outSha": ""
   },
   {
@@ -1984,16 +2000,20 @@
   },
   {
    "path": "clean-pool/websites/motion/at-rest.md",
-   "sha256": "ff8fcce58ae7495f4b39ad9860dd50b1d6f2e2b78a542663eb66c62e30b9af8d",
+   "sha256": "4c78c338f64cccf0ad869af7a0add1a1666dedc3181f8c34c117d1a5e78220bf",
    "writer": [
     "session_013JoX2eidjGs1rxH3kY7Ezh"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/raise/trials.md",
+    "commit": "8a13d3bf963f3330952f44fb7774311576470335",
+    "session": "session_013JoX2eidjGs1rxH3kY7Ezh"
+   },
    "used": null,
    "read": null,
    "spent": [],
-   "date": "2026-12-24",
-   "runSha": "",
+   "date": "2026-12-25",
+   "runSha": "6b060505817c1f9853e8eb8c2b8d3f26220cebdaceb2ea45b254c280a12df8b4",
    "outSha": ""
   },
   {
@@ -2375,16 +2395,20 @@
   },
   {
    "path": "clean-pool/websites/pictures/client-photos.md",
-   "sha256": "dba8bcecdfd7bc9bdcf95079b36e30fd9cd399f6c0e63d10fa89a07738929049",
+   "sha256": "b73381153f838ea998a151d041b3bc570c785063a8d7b15801cee0a8148ea78f",
    "writer": [
     "session_013JoX2eidjGs1rxH3kY7Ezh"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/raise/trials.md",
+    "commit": "8a13d3bf963f3330952f44fb7774311576470335",
+    "session": "session_013JoX2eidjGs1rxH3kY7Ezh"
+   },
    "used": null,
    "read": null,
    "spent": [],
-   "date": "2026-12-24",
-   "runSha": "",
+   "date": "2026-12-25",
+   "runSha": "6b060505817c1f9853e8eb8c2b8d3f26220cebdaceb2ea45b254c280a12df8b4",
    "outSha": ""
   },
   {
