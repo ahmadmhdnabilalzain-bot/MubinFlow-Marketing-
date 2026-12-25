@@ -130,3 +130,56 @@ describe("the field the manager wrote", () => {
     expect(r.heldFor).toBe("seat");
   });
 });
+
+/** Every seat answers as the director with `text` where `when` holds. */
+const director = (m: M[], when: (a: { system: string; prompt: string })
+  => boolean, text: string) => m.map((x): M => ({ ...x, async ask(a) {
+  if (!when(a)) return x.ask(a);
+  x.calls.push(a);
+  return { text, costUsd: 0.01 };
+} }));
+
+describe("a director whose writing fails the gate twice", () => {
+  it("on a field: gets the finding, writes once more, then is held",
+    async () => {
+      resetJudge();
+      const [a, b, c] = three();
+      const long = "x".repeat(100_001);
+      const m = director([a!, broken(b!), c!], (x) => isMd(x.system)
+        && x.prompt.includes("FIELD REPAIR"), JSON.stringify({
+        "concepts.0.layout.1": long }));
+      const r = await run(m);
+      expect([r.status, r.heldFor]).toEqual(["held", "technical"]);
+      const wrote = a!.calls.filter((k) => isMd(k.system)
+        && k.prompt.includes("FIELD REPAIR"));
+      expect(wrote).toHaveLength(2);
+      expect(wrote[1]!.prompt).toContain("Your last write failed");
+      expect(r.refusedWhy).toContain("concepts.0.layout.1");
+      expect(r.heldDrafts).toHaveLength(2);
+      expect(MarketingCouncilRun.safeParse(r).success).toBe(true);
+    });
+  it("on the five: the same, never the judge's last read", async () => {
+    resetJudge();
+    const m = director(three({ same: () => [[1, 2]] }),
+      (x) => x.system.includes("judge of distinctness"),
+      JSON.stringify({ picks: ["none"], why: "x" }));
+    const r = await run(m);
+    expect([r.status, r.heldFor]).toEqual(["held", "technical"]);
+    expect(r.heldDrafts).toHaveLength(2);
+    expect(r.refusedWhy).toContain("picks are not");
+    expect(r.picks).toHaveLength(0);
+  });
+});
+
+describe("the director's orders that do not make five", () => {
+  it("get the finding once more, then are held with both kept", async () => {
+    resetJudge();
+    const m = director(three({ headline: (n) => n < 90 ? "One headline"
+      : undefined }), (x) => x.prompt.includes("every draft"),
+    JSON.stringify({ keep: [], orders: [], why: "none" }));
+    const r = await run(m);
+    expect([r.status, r.heldFor]).toEqual(["held", "technical"]);
+    expect(r.heldDrafts).toHaveLength(2);
+    expect(r.refusedWhy).toContain("do not make five");
+  });
+});

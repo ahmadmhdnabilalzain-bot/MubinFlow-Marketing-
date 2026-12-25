@@ -4,7 +4,7 @@
 // becomes the order's `council-record`, through the same gates as any
 // step. A refused council records nothing, so `website-concept` cannot
 // start without a real council run.
-import { councilExit } from './website-order-step.mjs';
+import { councilExit, keepHeld } from './website-order-step.mjs';
 import { readCost } from './rule-price.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
@@ -324,6 +324,7 @@ export async function councilCommand(file, opts, deps) {
   }
   if (run.status === 'held') {
     console.log(`HELD (${run.heldFor}): ${run.refusedWhy}`);
+    keepHeld(opts['run-dir'], run);
     process.exitCode = councilExit(run);
     return null;
   }

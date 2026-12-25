@@ -276,7 +276,8 @@ function seatsOf(r: CouncilRun, w: Work) {
 }
 
 function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
-  why?: string, ownerJudged = false, heldFor?: "technical" | "seat") {
+  why?: string, ownerJudged = false, heldFor?: "technical" | "seat",
+  heldDrafts: string[] = []) {
   const ms = Math.round(elapsed(r));
   const seats = seatsOf(r, w);
   const { refills, talks = [], ...rest } = w;
@@ -284,6 +285,7 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
     status: why === undefined ? "accepted"
       : heldFor === undefined ? "refused" : "held",
     ...(heldFor === undefined ? {} : { heldFor }),
+    ...(heldDrafts.length === 0 ? {} : { heldDrafts }),
     ...(why === undefined ? {} : { refusedWhy: marketingToldCut(why, 600) }),
     seats, ...rest, talks, ...(ownerJudged ? { ownerJudged } : {}),
     ...(refills.length === 0 ? {} : { refills }),
@@ -330,7 +332,7 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
     if (e instanceof Refused) return record(r, input, w, e.message);
     if (e instanceof Hold) {
       return record(r, input, w, e.message, false,
-        e instanceof Unconfirmed ? "seat" : "technical");
+        e instanceof Unconfirmed ? "seat" : "technical", e.drafts);
     }
     throw e;
   }

@@ -116,19 +116,28 @@ function readDecision(text: string, ids: string[], gates: Gates) {
 }
 
 /** The judge's rounds used up, the managing director decides the five
- * with everything said before them. The council never fails for the
- * count: with no usable answer the five last read stand. */
+ * with everything said before them. It writes, gets the gate's finding
+ * and writes once more; still failing, the run is held as technical. */
 export async function marketingCouncilDecides(r: CouncilRun, seat: string,
   ranked: Backed[], rounds: Round[], gates: Gates) {
   const ids = ranked.map((x) => x.draft.id);
+  // what it wrote and why the gate refused it: asked once more with that
+  const wrote: string[] = [];
+  let finding = "no answer";
   const got = await each(r, "distinct", MD_SYSTEM,
-    () => decidePrompt(ranked, rounds),
-    (_m, a) => readDecision(a.text, ids, gates), seat);
+    () => decidePrompt(ranked, rounds), (_m, a) => {
+      try { return readDecision(a.text, ids, gates); } catch (e) {
+        wrote.push(a.text);
+        finding = e instanceof Error ? e.message : finding;
+        throw e;
+      }
+    }, seat);
   const said = got[0]?.value;
-  const last = rounds.at(-1)?.picks;
-  const picks = said?.picks
-    ?? (last?.every((id) => ids.includes(id)) ? last : undefined);
-  if (!picks) throw new Hold("no five passes the code gates");
+  if (!said) {
+    throw new Hold(`the managing director's five still fail the gate: ${
+      finding}`, wrote.slice(-2));
+  }
+  const picks = said.picks;
   return { by: "managing-director" as const, picks,
-    why: said?.why || "no decision given: the five last read stand" };
+    why: said.why };
 }

@@ -52,20 +52,31 @@ export async function marketingCouncilOrders(r: CouncilRun, seat: string,
   const ids = all.drafts.map((d) => d.id);
   const makers = r.members.filter((m) =>
     r.seats.get(m.id)?.failures.length === 0).map((m) => m.id);
+  const wrote: string[] = [];
+  let finding = "no answer";
   const got = await each(r, "distinct", SYSTEM, () => prompt(all),
     (_m, a) => {
-      const said = Said.parse(jsonOf(a.text));
-      if (said.keep.some((id) => !ids.includes(id))
-        || said.orders.some((o) => !makers.includes(o.maker))
-        || said.keep.length + said.orders.length < MARKETING_COUNCIL_PICKS) {
-        throw new Error("the kept drafts and orders do not make five");
+      try { return read(a.text); } catch (e) {
+        wrote.push(a.text);
+        finding = e instanceof Error ? e.message : finding;
+        throw e;
       }
-      return said;
     }, seat);
   if (got.length === 0) {
-    throw new Hold("the managing director could not be heard on the drafts");
+    throw new Hold(`the managing director's orders still fail the gate: ${
+      finding}`, wrote.slice(-2));
   }
   return got[0]!.value;
+
+  function read(text: string) {
+    const said = Said.parse(jsonOf(text));
+    if (said.keep.some((id) => !ids.includes(id))
+      || said.orders.some((o) => !makers.includes(o.maker))
+      || said.keep.length + said.orders.length < MARKETING_COUNCIL_PICKS) {
+      throw new Error("the kept drafts and orders do not make five");
+    }
+    return said;
+  }
 }
 
 /** Too few drafts are backed: it keeps what stands, orders the rest,
@@ -96,8 +107,8 @@ const MANAGER = "You are the managing director, the manager of this "
 
 /** A field still wrong after its tries goes to the seat's manager with
  * both failures. No slip: the seat's answer stands once written. The
- * contract's gates still read it; a manager that cannot pass them is a
- * technical stop. */
+ * contract's gates still read it; a second write they refuse is a
+ * technical stop with both writes kept. */
 export async function marketingCouncilManagerWrites<T>(r: CouncilRun,
   member: MarketingCouncilMember, phase: MarketingCouncilPhase,
   doc: object, issues: FieldIssue[], first: unknown,
@@ -113,27 +124,36 @@ export async function marketingCouncilManagerWrites<T>(r: CouncilRun,
     spend(r, m.id, a);
     return (jsonOf(a.text) ?? {}) as Record<string, unknown>;
   };
-  let no = "";
-  // both sides confirm: written, shown to the seat, once more on a no
+  let note = "";
+  const wrote: string[] = [];
+  let finding = "";
+  // it writes, gets the finding (the gate's or the seat's) and writes once
   for (let n = 0; n < 2; n += 1) {
     let value: T;
     try {
       const got = await call(boss!, MANAGER, `${fieldPrompt(doc as Fields,
-        issues)}\n\nThe seat's tries failed: ${said}${no}`);
+        issues)}\n\nThe seat's tries failed: ${said}${note}`);
+      wrote.push(JSON.stringify(got));
       applyFieldAnswers(doc as Fields, got, issues);
       value = read(JSON.stringify(doc));
     } catch (e) {
-      throw new Hold(`the field of seat ${member.id} could not be written: ${
-        e instanceof Error ? e.message : said}`);
+      finding = e instanceof Error ? e.message : said;
+      note = `\n\nYour last write failed the gate: ${finding}`;
+      continue;
     }
     const seat = await call(member, MANAGER, "Confirm the ruling. Your "
       + 'manager wrote these fields. Answer {"confirm": true or false, '
       + `"words": ...}.\n${JSON.stringify(written(doc, issues))}`);
     if (seat["confirm"] === true) return { value };
-    no = `\n\nThe seat says no: ${String(seat["words"] ?? "")}`;
+    finding = "";
+    note = `\n\nThe seat says no: ${String(seat["words"] ?? "")}`;
   }
-  throw new Unconfirmed(`seat ${member.id} has not confirmed the field its `
-    + "manager wrote, asked twice: the order is held for a person");
+  if (finding === "") {
+    throw new Unconfirmed(`seat ${member.id} has not confirmed the field its `
+      + "manager wrote, asked twice: the order is held for a person");
+  }
+  throw new Hold(`the field of seat ${member.id} still fails the gate after `
+    + `two writes: ${finding}`, wrote);
 }
 
 type Fields = Parameters<typeof fieldPrompt>[0];

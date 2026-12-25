@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { councilCommand } from './lib/visual-flow-council.mjs';
+import { heldWords, stepResult } from './lib/website-order-step.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
 import { init } from './lib/visual-flow-init.mjs';
 import { startProblems } from './lib/step-loop.mjs';
@@ -134,3 +135,23 @@ test('a real council with a seat that breaks is held, not refused, and '
     assert.ok(!asked.includes(bought), `${bought} was bought again`);
   }
 });
+
+test('a director whose writing fails the gate is named with both drafts',
+  async () => {
+    const f = openOrder('drafts');
+    const dir = `${f}.council`;
+    process.exitCode = 0;
+    await councilCommand(f, { 'job-number': 'C-0001-J001', 'run-dir': dir },
+      { ...deps({ members: three() }), runCouncil: async () => ({
+        status: 'held', heldFor: 'technical', refusedWhy: 'the gate: finding',
+        heldDrafts: ['{"one":1}', '{"two":2}'] }) });
+    process.exitCode = 0;
+    const said = stepResult('council-record', 75, heldWords(f));
+    assert.equal(said.code, 'technical');
+    assert.ok(said.message.includes('the gate: finding'));
+    for (const n of [1, 2]) {
+      const file = path.join(dir, `director-draft-${n}.json`);
+      assert.ok(said.message.includes(file), file);
+      assert.ok(fs.existsSync(file));
+    }
+  });

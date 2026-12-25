@@ -21,7 +21,8 @@ import { takeAdjustments } from './concept-adjust-bridge.mjs';
 import { takePictureAsks } from './picture-again.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
-import { stepArgv, stepResult } from './website-order-step.mjs';
+import { heldWords, stepArgv, stepResult }
+  from './website-order-step.mjs';
 import { buildMatchStep } from './build-match-step.mjs';
 import { returnCopy } from './contact-copy-road.mjs';
 import { BAR, barCompareStep } from './sector-bar-step.mjs';
@@ -221,7 +222,7 @@ export function websiteOrderPort(client, files, flow, dry = false,
         message: `no flow function is bound to ${step}` };
       process.exitCode = 0;
       await flow.main(argv);
-      return stepResult(step, process.exitCode);
+      return stepResult(step, process.exitCode, heldWords(files[id]));
     },
   };
   return barred(port, files);

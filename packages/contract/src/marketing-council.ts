@@ -284,6 +284,8 @@ export const MarketingCouncilRun = z.strictObject({
   /** "held" is not a verdict: `heldFor` says what it waits for. */
   status: z.enum(["accepted", "refused", "held"]),
   heldFor: z.enum(["technical", "seat"]).optional(),
+  /** What the managing director wrote and the gate refused: kept whole. */
+  heldDrafts: z.array(z.string()).optional(),
   refusedWhy: Para.optional(),
   /** Too few drafts were backed: what the managing director kept and
    * ordered from their makers. */
