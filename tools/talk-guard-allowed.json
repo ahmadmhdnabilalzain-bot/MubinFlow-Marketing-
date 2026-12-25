@@ -75,10 +75,6 @@
     "reason":
       "a new record of the client's typed word; no talk is held on it" },
   {
-    "file": "tools/lib/comment-reading.mjs",
-    "line": "await seatTalk(talks, { id: keep.id ?? `${service}/reading`,",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
     "file": "tools/lib/social-direct.mjs",
     "line": "await received(talksOf(c, o).talks, { channel: 'direction',",
     "reason": "settle runs `again` where the ruling does not stand." },
@@ -103,5 +99,14 @@
     "file": "tools/lib/made-talk.mjs",
     "line": "about: faults.map((f) => f.what).join('; '), read, again,",
     "reason":
-      "again files the maker's own reply; its literals are the task sent" }
-]
+      "again files the maker's own reply; its literals are the task sent" },
+  {
+    "file": "packages/host-prod/src/team-talk.ts",
+    "line": "await marketingTeamTalkRun(d.store, client,",
+    "reason":
+      "talks-d reads it: actedOn, else held and told (talk-rounds-d)" },
+  {
+    "file": "packages/host-prod/src/team-decide.ts",
+    "line": "await runTeamTalks(d, queue);",
+    "reason":
+      "talks-d reads it: actedOn, else held and told (talk-rounds-d)" } ]

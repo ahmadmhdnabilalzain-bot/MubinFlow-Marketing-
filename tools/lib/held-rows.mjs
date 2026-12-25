@@ -20,15 +20,23 @@ const read = (file) => {
     throw e;
   }
 };
-const lists = (orderFile, job) => heldDirs(orderFile, job).flatMap((d) => [
-  path.join(d, 'people', 'held.json'), path.join(d, 'held.json')]);
+/** Every held.json under them: a shelf files beside what it made. */
+const lists = (orderFile, job) => [...new Set(heldDirs(orderFile, job)
+  .flatMap((d) => fs.readdirSync(d, { recursive: true })
+    .map((n) => path.join(d, String(n))))
+  .filter((f) => path.basename(f) === 'held.json'))];
+/** Another file may share the name and hold no rows. */
+const rowsIn = (file) => {
+  const v = read(file);
+  return Array.isArray(v) ? v : [];
+};
 /** A row holds the order it names, whichever folder it lies in. */
 const isOf = (job) => (r) => r.kind === 'held'
   && (!job || r.order === job);
 
 export function openRows(orderFile, job) {
   return [...(read(orderFile)?.approvals ?? []),
-    ...lists(orderFile, job).flatMap((f) => read(f) ?? [])].filter(isOf(job));
+    ...lists(orderFile, job).flatMap(rowsIn)].filter(isOf(job));
 }
 
 /** Each row of this order's `matter` becomes `to(row)`; null takes it away. */
@@ -46,8 +54,8 @@ export function changeRows(orderFile, job, matter, to) {
       { ...order, approvals: change(order.approvals) });
   }
   for (const file of lists(orderFile, job)) {
-    const rows = read(file);
-    if (rows && changed(rows)) {
+    const rows = rowsIn(file);
+    if (changed(rows)) {
       writeAtomic(file, `${JSON.stringify(change(rows), null, 1)}\n`);
     }
   }

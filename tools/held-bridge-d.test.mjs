@@ -154,3 +154,11 @@ test('a row that names no order is refused where it is written', () => {
     seat: 'designer', why: WHY }), /names no order/);
   assert.ok(!fs.existsSync(path.join(bare, 'held.json')));
 });
+
+test('a row filed in any folder of the order holds it', async () => {
+  const w = world();
+  w.step(async () => { fileHeldIn(path.join(w.dir, 'shelf'),
+    { order: 'WL-15', matter: 'made:x', seat: 'designer', why: WHY }); });
+  assert.equal(await w.tick(0), 'held');
+  assert.equal((await w.alarms()).length, 1);
+});

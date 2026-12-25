@@ -268,6 +268,29 @@ export const marketingTalkRetry = (t: MarketingTalk, at: string,
 export const marketingTalkRetries = (t: MarketingTalk): number =>
   since(t).filter((x) => x.kind === "event" && x.text === RETRY).length;
 
+/** The ruler's answer to a question on the ruling: the ruling as it now
+ * is. What stood before stays part of it, and both sides confirm it. */
+export function marketingTalkRuleAnswer(t: MarketingTalk, by: string,
+  text: string, at: string, stands: boolean): MarketingTalkMove {
+  if (t.state !== "answered" || !marketingTalkRuled(t)) {
+    return no("no ruling is being confirmed");
+  }
+  if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  return yes({ ...add(t, t.ruler, "ruling", text, at),
+    answer: t.answer?.split("\n").includes(text) ? t.answer
+      : `${t.answer}\n${text}`, answeredAt: at, stands });
+}
+
+/** The ruler's answer where the one who asked still says no to the ruled
+ * work: the ruling as it now is, to be confirmed by both sides again. */
+export function marketingTalkRuledAgain(t: MarketingTalk, by: string,
+  text: string, at: string, stands: boolean): MarketingTalkMove {
+  if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
+  if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
+    answer: `${t.answer}\n${text}`, answeredAt: at, stands });
+}
+
 /** A ruling that the work does not stand, not yet acted on. */
 export const marketingTalkDue = (t: MarketingTalk): boolean =>
   t.state === "confirmed" && t.stands === false && t.acted === undefined

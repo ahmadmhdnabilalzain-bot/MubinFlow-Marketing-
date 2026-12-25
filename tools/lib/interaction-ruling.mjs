@@ -17,7 +17,7 @@ export function ruledRework(work, remake, look, keep) {
     if (did === LATER || did.nothing) return did;
     const read = async () => JSON.stringify(await look());
     return await askerCheck(t, read, {}, keep) ? did : { nothing: true };
-  }, { counted: true });
+  }, { counted: true, free: true });
 }
 
 /** A plan held under the ruling: the Account Manager's row on the order,
