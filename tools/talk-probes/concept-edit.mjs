@@ -44,7 +44,7 @@ async function run(takes) {
     facts: {} };
   try {
     return await runWire({ ask: counted(ask), jobsRoot: root }, ctx,
-      { directorLed: false, barRetries: 0 });
+      { directorLed: false, barRetries: 0 }, { talks: [] });
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 }
 

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { FORM } from './talk-say.mjs';
-import { settle } from './talks.mjs';
+import { settle, talkRules } from './talks.mjs';
 
 export { talksAt } from './talks.mjs';
 
@@ -140,3 +140,21 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
     },
     again: mend, ...up, save });
 }
+
+/** The answerer's tries are spent, `fact` (code's own, an event): an open
+ * talk goes to the manager now, who rules, and both sides confirm. */
+export async function raiseNow(talks, id, { fact, up, save }) {
+  const i = talks.findIndex((t) => t.id === id);
+  if (i < 0 || talks[i].state === 'confirmed') return talks[i];
+  if (!talks[i].ruler) {
+    const r = await talkRules();
+    const at = new Date().toISOString();
+    const raised = r.marketingTalkRaise(r.marketingTalkEvent(talks[i],
+      talks[i].to, fact, at));
+    if (!raised.ok) throw new Error(`talk ${id}: ${raised.why}`);
+    talks[i] = raised.talk;
+    await save?.();
+  }
+  return settle(talks, { id, ...up, save });
+}
+

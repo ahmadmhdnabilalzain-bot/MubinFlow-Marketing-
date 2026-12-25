@@ -127,7 +127,8 @@ async function loop() {
       return JSON.stringify(verdict(done));
     } });
   const got = await withUsage({ job: 'INT-crash', step: 'line',
-    role: 'copywriter', root: DIR }, () => generate(kit.job(),
+    role: 'copywriter', service: 'website', root: DIR },
+  () => generate(kit.job(),
     { config: kit.config(false), model, render: kit.fakeRender() }));
   fs.writeFileSync(at('out.txt'), got.content);
 }

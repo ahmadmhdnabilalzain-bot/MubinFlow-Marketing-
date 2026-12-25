@@ -61,8 +61,9 @@ export async function reviewTalk(ctx, review, first, tools) {
   };
   const { maker, reviewer } = seatsOf(ctx);
   // the reviewer confirms with the craft pages it reviewed with (4zi)
+  const { service } = usageContext();
   const say = (seat, step, model, task) => withUsage({ role: seat,
-    step: `loop-talk-${step}` },
+    step: `loop-talk-${step}`, service },
   () => ask(ctx, step, model, handed(ctx, 'judge', task)));
   await settle(ctx.record.talks, {
     id: `${ctx.job.id}/review`, channel: 'loop-review', about: points,
