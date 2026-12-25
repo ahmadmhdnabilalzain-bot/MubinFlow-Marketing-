@@ -678,27 +678,27 @@
   },
   "website/craft": {
    "files": 1618,
-   "bytes": 10466956
+   "bytes": 10463566
   },
   "logo-and-identity/craft": {
    "files": 851,
-   "bytes": 5714266
+   "bytes": 5710876
   },
   "social-content/craft": {
    "files": 1516,
-   "bytes": 9908593
+   "bytes": 9905203
   },
   "seo-geo/craft": {
    "files": 890,
-   "bytes": 6134288
+   "bytes": 6130898
   },
   "social-campaigns/craft": {
    "files": 1518,
-   "bytes": 10009532
+   "bytes": 10006142
   },
   "ugc-photo-video/craft": {
    "files": 1428,
-   "bytes": 9636708
+   "bytes": 9633318
   },
   "website/order-steps": {
    "files": 56,
@@ -18369,9 +18369,9 @@
     "g2-index.md": [
      "Offer, proof, price and strategy inputs (unit G2)",
      "Verified: 2026-12-13",
-     "b9bbeea1a92dd4a7",
+     "0362b061d7562112",
      "craft",
-     2432
+     2398
     ],
     "l8-index.md": [
      "Owned-channel, language and practice copy (unit...",
@@ -25685,93 +25685,93 @@
     "automotive.md": [
      "Automotive: dealers, rental and servicing",
      "Verified: 2026-12-06. No fixture client sits here.",
-     "f7e24992ed7a41b8",
+     "774d0d72c03f8701",
      "craft",
-     10978
+     10974
     ],
     "b2b-professional-services.md": [
      "B2B professional services",
      "Verified: 2026-12-06. Worked case: Tharwa Advis...",
-     "7266c6e00a8ef089",
+     "a8a54edd02459340",
      "craft",
-     12859
+     12651
     ],
     "beauty-spa-fitness.md": [
      "Beauty salons, spas and fitness",
      "Verified: 2026-12-06. No fixture client sits he...",
-     "8bee1299d4a35dbd",
+     "559c7bcdef6e5674",
      "craft",
-     11137
+     11072
     ],
     "choosing-a-playbook.md": [
      "Choosing and adapting a playbook",
      "Use this when a client straddles sectors, sits...",
-     "474c0a1e24c4ebc2",
+     "53dcca6a32c37336",
      "craft",
-     8215
+     8202
     ],
     "education-training.md": [
      "Education and training",
      "Verified: 2026-12-06. No fixture client sits he...",
-     "73eccc2d618d7fb1",
+     "d7cc7f41317d77a0",
      "craft",
-     13578
+     13483
     ],
     "events-entertainment.md": [
      "Events and entertainment",
      "Verified: 2026-12-06. No fixture client sits he...",
-     "09db159bc2a99950",
+     "e790d6f58fbb5dd1",
      "craft",
-     11387
+     11193
     ],
     "financial-services.md": [
      "Financial services and fintech",
      "Verified: 2026-12-06. No fixture client sits he...",
-     "31ada38c2c43dfe8",
+     "cc4bdea669099e0a",
      "craft",
-     10788
+     10561
     ],
     "fmcg.md": [
      "FMCG: packaged food, drink, household and perso...",
      "Verified: 2026-12-10. No fixture client sits he...",
-     "2973cc86f47187b2",
+     "97a8672832cf902f",
      "craft",
-     6906
+     6646
     ],
     "food-and-delivery.md": [
      "Restaurants, cafes, cloud kitchens and food del...",
      "Verified: 2026-12-06. No fixture client sits he...",
-     "5037458e4f4022bf",
+     "18079b4b57d3fc4b",
      "craft",
-     11498
+     11427
     ],
     "government.md": [
      "Government and semi-government: federal, emirat...",
      "Verified: 2026-12-10. No fixture client sits he...",
-     "601f350fb71e5f3d",
+     "61d865a93c54173d",
      "craft",
-     9223
+     8970
     ],
     "healthcare-aesthetics.md": [
      "Healthcare and aesthetics clinics",
      "Verified: 2026-12-06. Worked case: Sahaab Skin...",
-     "3b22cefd42262dd6",
+     "3f53bf616576cd21",
      "craft",
-     10678
+     10655
     ],
     "home-services.md": [
      "Home services: maintenance, cleaning and moving",
      "Verified: 2026-12-06. Worked case: Daleel Home...",
-     "f20afb4ccdfb2838",
+     "f139b48501d735bf",
      "craft",
-     11302
+     11198
     ],
     "hospitality-tourism.md": [
      "Hospitality and tourism: hotels, tours and attr...",
      "Verified: 2026-12-06. No fixture client sits he...",
-     "e8879244cf04845c",
+     "b0e7098a79699e44",
      "craft",
-     11936
+     11731
     ],
     "know-the-business.md": [
      "Know the business: the business read",
@@ -25811,23 +25811,23 @@
     "luxury.md": [
      "Luxury and premium: maisons, boutiques and prem...",
      "Verified: 2026-12-10. No fixture client sits he...",
-     "50b49aec011961c3",
+     "8dfc50e9e458060a",
      "craft",
-     8554
+     7419
     ],
     "real-estate.md": [
      "Real estate: brokerages and developers",
      "Verified: 2026-12-14 (permit facts); market fig...",
-     "1921dc8c121a9065",
+     "8c58d16e974e2308",
      "craft",
-     14875
+     14767
     ],
     "retail-and-online-stores.md": [
      "Retail and online stores",
      "Verified: 2026-12-06. Worked case: Rimal Roaste...",
-     "0bef5edad786f6bd",
+     "f078f55dc4180092",
      "craft",
-     12491
+     12236
     ],
     "sector-benchmarks.md": [
      "Sector benchmarks and UAE market facts",
@@ -25846,9 +25846,9 @@
     "technology-and-software.md": [
      "Technology and software",
      "Verified: 2026-12-16. Covers B2B software, AI p...",
-     "0554d7f2fb3f9175",
+     "55ce4fb83ad296db",
      "craft",
-     9420
+     9284
     ],
     "website-order.md": [
      "The website order: who makes, who reviews, what...",
