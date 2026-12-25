@@ -14,6 +14,9 @@ export function probeFaults(id, got, rounds = 3) {
   no(c?.state === 'confirmed', 'the talk is not confirmed');
   no(turns(c, 'confirm').some((x) => x.by === c.asker),
     'the opener did not confirm it');
+  // rounds 0: the answer is a decision already made, which the opener
+  // can only confirm having; there is no round to refuse
+  if (rounds === 0) return out;
   no(turns(t, 'again').length === rounds && turns(t, 'ruling').length === 1,
     `no round ${rounds} that goes up to a ruling`);
   no(t?.state === 'confirmed' && new Set(turns(t, 'confirm')
