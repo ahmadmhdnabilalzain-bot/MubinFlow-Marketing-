@@ -50,7 +50,11 @@ export type MarketingIntakeScenario = z.infer<typeof MarketingIntakeScenario>;
  * fields and which are required come from the service's question set
  * (marketing-intake-stages.ts, LEDGER 4pj). */
 
-const At = z.strictObject({ value: marketingData(600), at: Timestamp });
+/** `said` is the index in `turns` of the client's message the answer
+ * stands in, filed by code; an entry without it is not the client's. */
+const At = z.strictObject({ value: marketingData(600), at: Timestamp,
+  // bound: id: a turn index
+  said: z.string().max(8).optional() });
 
 /** A fact of the client's own site, from the survey. */
 export const MarketingSiteFinding = z.strictObject({

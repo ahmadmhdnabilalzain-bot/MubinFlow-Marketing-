@@ -13,7 +13,9 @@ export const MarketingIntakeSource = z.enum(MARKETING_INTAKE_SOURCES);
 export type MarketingIntakeSource = z.infer<typeof MarketingIntakeSource>;
 
 /** A sentence, whole or in the lines of the 80-column rule. */
-const Words = z.union([z.string().min(1).max(300),
+const Words = z.union([
+  // bound: rule: one sentence of a line, under the 80-column file rule
+z.string().min(1).max(300),
   z.array(z.string().min(1).max(80)).min(1).transform((l) => l.join(" "))]);
 
 /** How a line closes: `fact` never by a bare yes or no, `consent` is a
@@ -27,6 +29,7 @@ export const MARKETING_INTAKE_LINE = {
   what: Words,
   /** The later steps that use it, as "<service>/<step>" (all: every
    * service). */
+  // bound: id: a step name, "<service>/<step>"
   usedBy: z.array(z.string().min(1).max(80)).min(1),
   answer: z.enum(MARKETING_LINE_ANSWERS),
   /** Where it can be read first. */
@@ -36,6 +39,7 @@ export const MARKETING_INTAKE_LINE = {
   /** The only reason it may be left out; absent: always needed. */
   notNeeded: Words.optional(),
   /** The lines that open again when the client changes this one. */
+  // bound: id: a line id
   touches: z.array(z.string().min(1).max(40)).optional(),
   /** The client's own yes is needed, even when it was read. */
   ownYes: z.boolean(),

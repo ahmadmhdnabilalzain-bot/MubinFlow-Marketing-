@@ -750,7 +750,9 @@
     "Where will the logo appear: cards, stamp, letterhead, ",
     "presentation, app icon, social avatar?"
    ],
-   "q.files": "Which file types do you need, and who does the printing?",
+   "q.files": [
+    "Which file types do you need, and who does the printing?"
+   ],
    "q.legalName": [
     "What is the exact name on your trade licence, in the ",
     "languages you chose? Skip it if it is the same."
@@ -764,7 +766,9 @@
    "q.publicEmail": [
     "Which email address should customers use?"
    ],
-   "q.website": "What website address goes on your cards?",
+   "q.website": [
+    "What website address goes on your cards?"
+   ],
    "q.about": [
     "In one or two sentences, how should we describe your ",
     "business on your cards page and profile?"
@@ -809,7 +813,9 @@
     "letter for letter in English and Arabic, and how it is ",
     "said aloud."
    ],
-   "q.nameStory": "What does your name mean, and what is its story?",
+   "q.nameStory": [
+    "What does your name mean, and what is its story?"
+   ],
    "q.markKind": [
     "What kind of mark do you like: a name in type, a symbol, ",
     "or both? You may leave it to us."
@@ -1974,7 +1980,9 @@
     "Is anything not ready yet that we must not talk about? ",
     "Say nothing if all is ready."
    ],
-   "q.package": "Which package: 12 or 24 pieces a month?",
+   "q.package": [
+    "Which package: 12 or 24 pieces a month?"
+   ],
    "q.videoSplit": [
     "How should the films be divided between moving graphics ",
     "and cinematic pieces?"
@@ -2008,7 +2016,9 @@
     "Which pictures and films of yours do we use, and what do ",
     "we make ourselves?"
    ],
-   "q.history": "What did you post before that worked or went wrong?",
+   "q.history": [
+    "What did you post before that worked or went wrong?"
+   ],
    "q.approvals": [
     "Who approves each piece and how fast? Silence for 48 ",
     "hours approves it: do you agree?"
@@ -2017,7 +2027,9 @@
     "Who holds the admin login of each account? They will add ",
     "us as a partner after payment: do they agree?"
    ],
-   "q.firstPiece": "When must the first piece go out?",
+   "q.firstPiece": [
+    "When must the first piece go out?"
+   ],
    "q.music": [
     "What music may your films carry: none, no lyrics, calm, ",
     "or your own idea?"
@@ -2088,7 +2100,9 @@
     "Which ads have you run before, what did they cost and ",
     "what did they bring?"
    ],
-   "q.adApprover": "Who approves the ads and any change in the money?",
+   "q.adApprover": [
+    "Who approves the ads and any change in the money?"
+   ],
    "q.metaPage": [
     "Which Facebook Page do you manage, and is your Instagram ",
     "account linked to it? Send the address."
@@ -2117,13 +2131,19 @@
     "On your Reddit ad account, which pixel and which profile ",
     "are set up?"
    ],
-   "q.emirates": "Which emirates should the ads cover?",
+   "q.emirates": [
+    "Which emirates should the ads cover?"
+   ],
    "q.access": [
     "Who owns your ad accounts and payment card, and will ",
     "they add us as a partner after payment?"
    ],
-   "q.capacity": "How many more customers a month can you serve?",
-   "q.tier": "Which of our ad packages do you take?",
+   "q.capacity": [
+    "How many more customers a month can you serve?"
+   ],
+   "q.tier": [
+    "Which of our ad packages do you take?"
+   ],
    "q.assets": [
     "Which of these do you have, and which should we create: ",
     "a logo, brand colours, product photos or videos, ad ",
@@ -2278,7 +2298,9 @@
     "Who are your experts, and which awards, papers or press ",
     "mention you?"
    ],
-   "q.approvals": "Who approves changes and new pages?",
+   "q.approvals": [
+    "Who approves changes and new pages?"
+   ],
    "q.assets": [
     "Which of these do you have, and which should we create: ",
     "page copy, case studies, reviews, photos, a logo? Name ",
@@ -2753,7 +2775,9 @@
     "What is the business called, as your customers know it? ",
     "Write it in each language you use."
    ],
-   "q.legalName": "What is the exact legal name on your trade licence?",
+   "q.legalName": [
+    "What is the exact legal name on your trade licence?"
+   ],
    "q.offer": [
     "In one plain sentence, what do you sell and who is your ",
     "ideal buyer?"
@@ -2762,20 +2786,32 @@
     "List every product or service you sell. Which should ",
     "come first, and which must we never show?"
    ],
-   "q.since": "In which year did the business start?",
-   "q.size": "How many people work in the business?",
+   "q.since": [
+    "In which year did the business start?"
+   ],
+   "q.size": [
+    "How many people work in the business?"
+   ],
    "q.branches": [
     "Which branches do you have, and which areas and emirates ",
     "do you serve?"
    ],
-   "q.publicPhone": "Which phone number should customers see?",
-   "q.publicWhatsapp": "Which WhatsApp number should customers message?",
-   "q.publicEmail": "Which email address should customers use?",
+   "q.publicPhone": [
+    "Which phone number should customers see?"
+   ],
+   "q.publicWhatsapp": [
+    "Which WhatsApp number should customers message?"
+   ],
+   "q.publicEmail": [
+    "Which email address should customers use?"
+   ],
    "q.publicAddress": [
     "What address may we show the public? If there is none to ",
     "show, say so."
    ],
-   "q.hours": "What are your working days and hours?",
+   "q.hours": [
+    "What are your working days and hours?"
+   ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or ",
     "company, and who decides? A few words or a voice note is ",
@@ -2789,9 +2825,15 @@
     "Before they come to you, what do those buyers use or do ",
     "today?"
    ],
-   "q.annoys": "What annoys them about doing it that way?",
-   "q.whyUs": "Why do your best customers choose you over the others?",
-   "q.rivals": "Who are your two or three closest rivals? Name them.",
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.whyUs": [
+    "Why do your best customers choose you over the others?"
+   ],
+   "q.rivals": [
+    "Who are your two or three closest rivals? Name them."
+   ],
    "q.proof": [
     "What can you show for it? A review, a photo, a number or ",
     "a finished job is enough."
@@ -2804,7 +2846,9 @@
     "What should your social media do for the business first: ",
     "enquiries, bookings, sales, awareness or trust?"
    ],
-   "q.measure": "How will you judge that it worked?",
+   "q.measure": [
+    "How will you judge that it worked?"
+   ],
    "q.zone": [
     "Is the business on the mainland or in a free zone, and ",
     "which one?"
@@ -2821,10 +2865,18 @@
     "Which colours and fonts do you use, and is there a brand ",
     "guide? Tell me if there is none."
    ],
-   "q.feel.c0": "ultra-luxury and minimal",
-   "q.feel.c1": "bold, high-energy and modern",
-   "q.feel.c2": "warm, trustworthy and approachable",
-   "q.feel": "If your brand walked into a room, how would it feel?",
+   "q.feel.c0": [
+    "ultra-luxury and minimal"
+   ],
+   "q.feel.c1": [
+    "bold, high-energy and modern"
+   ],
+   "q.feel.c2": [
+    "warm, trustworthy and approachable"
+   ],
+   "q.feel": [
+    "If your brand walked into a room, how would it feel?"
+   ],
    "q.dislike": [
     "What do you dislike in look or words? If nothing, say ",
     "nothing."
@@ -2842,7 +2894,9 @@
     "How is your business name, and any product name, written ",
     "in English and in Arabic?"
    ],
-   "q.never": "What must we never say or show? If nothing, say nothing.",
+   "q.never": [
+    "What must we never say or show? If nothing, say nothing."
+   ],
    "q.notReady": [
     "Is anything not ready yet that we must not talk about? ",
     "Say nothing if all is ready."

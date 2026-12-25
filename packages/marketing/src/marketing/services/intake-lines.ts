@@ -77,14 +77,21 @@ string[] {
     && !out.has(f));
 }
 
-/** Every line not in hand: unanswered, or read from the client's pages
- * and not yet confirmed by them, and the three records. Empty is the
+/** Answers that need the client's own yes and hold no message of
+ * theirs. */
+const unsaid = (st: MarketingIntakeChatState): string[] =>
+  Object.entries(st.floor).filter(([f, v]) => v.said === undefined
+    && marketingIntakeLine(st.service, f)?.ownYes === true)
+    .map(([f]) => f);
+
+/** Every line not in hand: unanswered, read from the client's pages or
+ * ours and not yet said by them, and the three records. Empty is the
  * only state in which a payment link may exist. */
 export function marketingIntakeOpen(st: MarketingIntakeChatState):
 string[] {
   const d = st.deliverables;
   return [...new Set([...marketingLinesMissing(st),
-    ...Object.keys(st.prefilled ?? {}),
+    ...Object.keys(st.prefilled ?? {}), ...unsaid(st),
     ...(st.benchmarks.length === 0 && st.directionPicked === undefined
       ? ["references"] : []),
     ...(st.assetsMissing === undefined ? ["assets"] : []),
