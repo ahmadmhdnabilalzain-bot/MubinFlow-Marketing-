@@ -7,8 +7,6 @@ import os from "node:os";
 import path from "node:path";
 import { forCall, guideBlock, resolve, ROOT, takeFollowed } from
   "./lib/actions.mjs";
-import { fillGaps, keep, readGaps, stored } from "./lib/action-gaps.mjs";
-import { auditDue } from "./lib/guide-audit.mjs";
 import { gatedCommand, readUsage, withUsage } from "./lib/usage.mjs";
 import { assemble, inject } from "./lib/model-door.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
@@ -70,58 +68,3 @@ export function hidden(t, file) {
   link("", 0);
   return root;
 }
-
-const VOICE = "skills/media-generation/voice.md";
-const URL = /\[WEB TEXT (\S+): /;
-const notes = (url) => JSON.stringify({ steps: ["Read each line aloud once",
-  "Keep one thought in each sentence", "Mark the pause before the name"]
-  .map((text) => ({ text, source: url })) });
-const fakeAsk = (seen) => async (q) => {
-  seen.push(q);
-  // the side of a talk that takes what was handed over
-  if (q.system === "") return '{"settled":true,"words":"Taken."}';
-  if (/Answer YES or NO/.test(q.system)) return "NO";
-  if (/CRAFT or REFUSE/.test(q.system)) return "CRAFT";
-  if (/audit/.test(q.system)) {
-    const url = /\[WEB TEXT (\S+)\]/.exec(q.task)[1];
-    return `{"verdict":"accept","why":"agrees","notes":${notes(url)}}`;
-  }
-  return notes(URL.exec(q.task)[1]);
-};
-
-test("a hidden guide: the work goes on, is researched, kept, audited and "
-  + "found by the next order", async (t) => {
-  const root = hidden(t, VOICE);
-  const dir = path.join(root, "gaps"), seen = [];
-  const got = forCall({ declared: ["voice-over"], root });
-  assert.match(got.gaps[0].why, /voice\.md is missing/);
-  assert.ok(got.block.length > 500, "the other guides still go");
-  const o = { task: "Write a voice-over for Client Name.", dir, root,
-    ask: fakeAsk(seen), read: (url) => `page ${url} ${"x".repeat(700)}` };
-  const first = await fillGaps(got.gaps, o);
-  assert.match(first.block, /PROVISIONAL, not yet audited/);
-  assert.equal(first.record[0].used, "research");
-  assert.doesNotMatch(fs.readFileSync(path.join(dir, "gaps.jsonl"), "utf8"),
-    /Client Name/);
-  const calls = seen.length;
-  const second = await fillGaps(got.gaps, o);
-  assert.equal(second.record[0].used, "stored");
-  assert.equal(seen.length, calls, "no second research");
-  const done = await auditDue({ dir, ask: fakeAsk(seen), read: o.read, root });
-  assert.equal(done[0].verdict, "accept");
-  assert.equal(stored(dir, "voice-over").provisional, false);
-  assert.equal(await auditDue({ dir, ask: o.ask, root }), null);
-});
-
-test("web unreachable: the nearest guides, and the record says so",
-  async (t) => {
-    const root = hidden(t, VOICE);
-    const dir = path.join(root, "gaps");
-    const got = forCall({ declared: ["voice-over"], root });
-    const out = await fillGaps(got.gaps, { dir, root, ask: fakeAsk([]),
-      read: () => null });
-    assert.match(out.block, /nearest:/);
-    assert.equal(out.record[0].note, "web unreachable");
-    assert.equal(readGaps(dir)[0].note, "web unreachable");
-    keep(dir, { action: "voice-over", result: "followed" });
-  });

@@ -135,9 +135,6 @@
   "a dry run with stand-in seats: it makes nothing for an order": [
    "tools/lib/motion-model-kit.mjs"
   ],
-  "it checks a guide, and makes nothing for an order": [
-    "tools/lib/guide-audit.mjs"
-  ],
   "a read or a sort of the client's own files: it makes nothing": [
    "packages/intake-reader/src/sdk-see.ts",
    "packages/runner/src/sorter.ts",

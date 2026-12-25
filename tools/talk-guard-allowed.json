@@ -40,10 +40,6 @@
     "reason":
       "a handover goes as {event}; anything else is the maker's own reply" },
   {
-    "file": "tools/lib/gap-handover.mjs",
-    "line": "again: (words) => say(researcher, 'answer',",
-    "reason": "the researcher's own reply; the strings are its task" },
-  {
     "file": "tools/lib/site-approval.mjs",
     "line": "done: true, talks: [], at: approval.at, files: [a.doc] }))],",
     "reason": "a new sign-off record appended to records; none is replaced" },

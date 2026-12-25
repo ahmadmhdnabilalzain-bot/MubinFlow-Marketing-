@@ -1064,14 +1064,11 @@
  },
  {
   "id": "4zo",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "tools/actions.test.mjs",
-   "tools/web-guide.test.mjs"
-  ],
+  "class": "superseded",
+  "grade": "n/a",
+  "evidence": [],
   "fix": "None needed",
-  "why": "a missing guide is researched, used, recorded and filed"
+  "why": "superseded by 5dt: no agent is linked to the pool"
  },
  {
   "id": "4zr",

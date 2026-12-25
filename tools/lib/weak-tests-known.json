@@ -1414,9 +1414,6 @@
  "tools/web-corner-controls.test.mjs": [
   "source-search:7863856249"
  ],
- "tools/web-guide.test.mjs": [
-  "source-search:ad6049bef6"
- ],
  "tools/web-orders.test.mjs": [
   "loop-only:d5326f69df"
  ],

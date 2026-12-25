@@ -2,9 +2,9 @@
 // org/actions.json. A call declares its actions in code; the call's own
 // words add the ones they ask for. The guides are put, whole sections
 // and best first, into the text the seat receives. A missing or empty
-// guide never stops a running order (4zo): it is reported as a gap for
-// action-gaps.mjs to fill. The seat names the
-// guides it followed (or, a judge, broke) in one last tagged line.
+// guide never stops a running order: it is reported as a gap on the
+// record. The seat names the guides it followed (or, a judge, broke)
+// in one last tagged line.
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
@@ -30,12 +30,8 @@ export function actionMap(root = ROOT) {
     path.join(root, "org", "actions.json"), "utf8")));
   const full = (rows) => rows?.map(([f, ...h]) => [f.replace(/^@(\w+)/,
     (_, k) => raw.dirs[k]), ...h]);
-  const more = path.join(root, "org", "learned-guides.json");
-  const learned = fs.existsSync(more)
-    ? JSON.parse(fs.readFileSync(more, "utf8")).actions : {};
-  for (const [id, a] of Object.entries(raw.actions)) {
-    a.guides = [...(full(a.guides) ?? []),
-      ...(learned[id] ?? []).map((f) => [f])];
+  for (const a of Object.values(raw.actions)) {
+    a.guides = full(a.guides) ?? [];
     a.judgeGuides = full(a.judgeGuides);
   }
   const steps = documentRows(root);

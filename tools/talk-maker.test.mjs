@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { handedOver } from './lib/gap-handover.mjs';
 import { runHandOvers } from './lib/hand-over.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 import { openingReceipt } from './lib/opening-receipt.mjs';
@@ -61,16 +60,6 @@ const SITES = {
     if (got.refusal) throw new Error(got.refusal.message);
     return got.note;
   },
-  'guide handed over': async (seat) => handedOver(
-    [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
-      near: [] }], { talks: [], say: async (_r, _s, t) => seat(t),
-      maker: 'film-editor' }),
-  'guide dropped': async (seat) => handedOver(
-    [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
-      near: [], note: 'web guide refused: no source' }],
-    { talks: [], maker: 'film-editor', say: async (_r, _s, t, channel) =>
-      (channel === 'guide-dropped' ? seat(t) : '{"settled":true,"words":"Y"}'),
-    }),
 };
 
 for (const [name, run] of Object.entries(SITES)) {
@@ -159,17 +148,3 @@ test('hand-over: the same answer holds the order; a new one ends it',
     assert.deepEqual(await go(true), []);
     assert.deepEqual(await go(true, true), []);
   });
-
-test('handed over: the same answer on a rerun is still no act', async () => {
-  const talks = [];
-  const seat = seats({});
-  const go = () => handedOver(
-    [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
-      near: [{ file: 'n.md', body: 'Nearest.' }] }],
-    { talks, say: async (_r, _s, t) => seat(t),
-      maker: 'film-editor' });
-  await assert.rejects(go(), HELD);
-  await assert.rejects(go(), HELD);
-  assert.equal(talks.length, 1);
-  assert.ok(!talks[0].acted, 'the rerun closed on the old words');
-});

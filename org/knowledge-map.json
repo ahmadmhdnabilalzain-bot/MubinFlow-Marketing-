@@ -3263,10 +3263,6 @@
    "why": "a kept record of model comparisons: data the film gate reads"
   },
   {
-   "match": "org/research-sources.json",
-   "why": "addresses the research step may read"
-  },
-  {
    "match": "org/stock-words.json",
    "why": "the one list of worn-out words the copy gates read"
   },

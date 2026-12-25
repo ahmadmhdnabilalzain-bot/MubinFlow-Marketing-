@@ -755,32 +755,6 @@
    ]
   },
   {
-   "id": "guide-dropped",
-   "road": "tools",
-   "gate": "tools",
-   "built": true,
-   "opener": "the maker short of a guide",
-   "answerer": "the research seat",
-   "confirm": "the maker reads why the guide was dropped and the answer",
-   "sites": [
-    "tools/lib/gap-handover.mjs"
-   ]
-  },
-  {
-   "id": "guide-research",
-   "road": "tools",
-   "gate": "tools",
-   "built": true,
-   "opener": "the maker short of a guide",
-   "answerer": "the research seat",
-   "confirm": "the maker: received and usable, or a question back",
-   "sites": [
-    "tools/lib/action-gaps.mjs",
-    "tools/lib/web-guide.mjs",
-    "tools/lib/guide-audit.mjs"
-   ]
-  },
-  {
    "id": "opening-note",
    "road": "tools",
    "gate": "tools",
@@ -1180,6 +1154,7 @@
    "files": [
     "packages/runner/src/metered-seat.ts",
     "tools/lib/gen-loop-pool.mjs",
+    "tools/lib/set-marks.mjs",
     "tools/lib/gemini-door.mjs",
     "tools/lib/claude-ask.mjs",
     "tools/lib/call-name.mjs",

@@ -74,13 +74,13 @@ function partOf(root, [file, ...heads], missing) {
 }
 
 // a judge is told a part is not there; no request goes into a prompt,
-// and a maker is told nothing: the door fills the gap (4zo)
+// and a maker is told nothing
 const short = (work, missing) => work.endsWith('judge') && missing.length
   ? `MISSING: ${missing.join('; ')}.\n` : '';
 
 /** { files, text, missing } for one piece of work. A page that is not
- * there never stops an order (4zo): it is named in `missing`, which the
- * door fills and tools/craft-handover.test.mjs holds empty. */
+ * there never stops an order: it is named in `missing`, which
+ * tools/craft-handover.test.mjs holds empty. */
 export function craftFor({ work, model, people = false, root = ROOT }) {
   const map = craftMap(root);
   const made = model ?? map.defaultModel[work.split('-')[0]];

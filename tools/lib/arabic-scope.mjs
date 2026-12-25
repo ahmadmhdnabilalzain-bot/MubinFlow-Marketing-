@@ -311,7 +311,7 @@ export const RULES = [
     'tools/lib/site-build/blocks/story.mjs',
     'tools/lib/site-build/pages/about.mjs',
     'tools/lib/site-build/stage-scenes.mjs', 'tools/lib/social-claims.mjs',
-    'tools/lib/social-piece-faults.mjs', 'tools/lib/web-guide.mjs'],
+    'tools/lib/social-piece-faults.mjs'],
   'sentence ends, figures, money and claim words the checks look for; '
     + 'never shown'),
   G('tools/lib/social-safe.mjs', 'the plain invitation line: it passes '
@@ -324,7 +324,7 @@ export const RULES = [
   M(['packages/contract/src/marketing-agent-words.ts',
     'tools/lib/brand-rules.mjs', 'tools/lib/social-claims.mjs',
     'tools/lib/social-piece-faults.mjs', 'tools/lib/people-age.mjs',
-    'tools/lib/picture-again.mjs', 'tools/lib/web-guide.mjs',
+    'tools/lib/picture-again.mjs',
     'packages/marketing/src/marketing/services/lesson-match.ts'],
   'words the checks look for; never shown'),
   M(['tools/lib/site-build/blocks/figures.mjs',

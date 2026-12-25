@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fillGaps } from './lib/action-gaps.mjs';
 import { matchDue, buildMatchProblems } from './lib/build-match.mjs';
 import { buildTalks, ranked } from './lib/build-talk.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
@@ -96,47 +95,6 @@ test('g: with no repair left the talk goes to the manager', async () => {
   assert.equal(r.ok, false);
   assert.deepEqual(read(w.file).talks.map(ruled), [true]);
 });
-
-const GAP = { action: 'voice-over', is: 'a voice over', why: 'no guide' };
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'gap-talk-'));
-const fill = ({ say, ask, readPage }) => {
-  const dir = tmp();
-  const file = path.join(dir, 'talks.json');
-  return { talks: () => JSON.parse(fs.readFileSync(file, 'utf8')),
-    done: fillGaps([GAP], { dir, say, ask, maker: 'film-editor',
-      read: readPage, ...fileTalks(file) }) };
-};
-
-test('R9: what the manager rules changes what the maker is given',
-  async () => {
-    const say = async (_role, step) => (step === 'read'
-      ? '{"settled":false,"words":"What pace?"}'
-      : step === 'rule' ? stands('Read it slowly, one idea a breath.')
-        : had('Noted.'));
-    const got = await fill({ say, ask: async () => 'YES',
-      readPage: async () => null }).done;
-    assert.match(got.block, /manager ruled[\s\S]*one idea a breath/);
-  });
-
-test('R10: a dropped guide\'s writer hears why, answers, and is answered',
-  async () => {
-    const heard = [];
-    const say = async (_role, step, task) => {
-      if (step === 'answer') {
-        heard.push(task);
-        return 'The page gave no numbers; use the nearest guide.';
-      }
-      return '{"settled":true,"words":"I use the nearest guide."}';
-    };
-    const run = fill({ say, readPage: async () => 'a page about voices',
-      ask: async (q) => (q.task.includes('one word') ? 'NO' : 'not json') });
-    const got = await run.done;
-    assert.ok(heard.some((x) => /refused/.test(x)), 'the writer was not told');
-    const talk = run.talks().find((t) => t.channel === 'guide-dropped');
-    assert.equal(talk.state, 'confirmed');
-    assert.equal(talk.turns[0].kind, 'event');
-    assert.match(got.block, /gave no numbers/);
-  });
 
 test('R16: a ruling to go on lets the step and the approval pass',
   async () => {

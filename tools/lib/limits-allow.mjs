@@ -99,16 +99,10 @@ export const ALLOW = [
     ['visual-flow-council.mjs', 'p.length > 20'],
     // which lines are long enough to be missed, none refused
     ['client-docs.mjs', 'wordsOf(l).length > 2'],
-    // under it the reader got an error page or an empty shell, not a page
-    ['action-gaps.mjs', 'stdout.length > 600'],
   ]),
   ...stays('a search query: a long description is shortened to what a '
     + 'search carries; the order keeps it whole', [
     ['concept-rivals.mjs', 'MAX_WORDS'],
-  ]),
-  ...stays('untrusted web text: one short sentence an item, so that no '
-    + 'passage of a researched page is carried into a prompt', [
-    ['web-guide.mjs', 'MAX.text'],
   ]),
   ...stays('the contract maximum of heroTreatment: over it the text goes '
     + 'back to the writer, never cut', [['concept-expand.mjs', 'HERO_MAX']]),

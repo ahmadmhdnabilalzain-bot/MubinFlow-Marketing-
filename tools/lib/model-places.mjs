@@ -44,7 +44,6 @@ export const USES_THE_PAIR = {
   'packages/e2e-agency/src/practice/round.ts': exam,
   'tools/fal-proof.mjs': tool,
   'tools/seat-sees-website-live.mjs': exam,
-  'tools/lib/action-gaps.mjs': tool,
   'tools/lib/arabic-headlines.mjs': table,
   'tools/lib/capacity-inputs.mjs': table,
   'tools/lib/load-engine.mjs': table,

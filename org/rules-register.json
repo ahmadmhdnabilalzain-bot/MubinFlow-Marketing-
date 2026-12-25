@@ -28714,12 +28714,13 @@
     "audit whatever is missing and make sure it never happens\""
    ],
    "applies": [
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/actions.test.mjs",
-    "tools/web-guide.test.mjs"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): superseded by 5dt: no agent is ",
+    "linked to the pool"
    ],
    "kinds": "all"
   },

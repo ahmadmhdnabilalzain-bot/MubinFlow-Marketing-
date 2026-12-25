@@ -31406,9 +31406,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:352",
+   "id": "org/gen-loop-skip.json:351",
    "file": "org/gen-loop-skip.json",
-   "line": 352,
+   "line": 351,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -31495,6 +31495,21 @@
    ]
   },
   {
+   "id": "org/knowledge-map.json:3371",
+   "file": "org/knowledge-map.json",
+   "line": 3371,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
    "id": "org/knowledge-map.json:3375",
    "file": "org/knowledge-map.json",
    "line": 3375,
@@ -31528,21 +31543,6 @@
    "id": "org/knowledge-map.json:3383",
    "file": "org/knowledge-map.json",
    "line": 3383,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3387",
-   "file": "org/knowledge-map.json",
-   "line": 3387,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -33266,9 +33266,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1262",
+   "id": "org/ledger-debt.json:1261",
    "file": "org/ledger-debt.json",
-   "line": 1262,
+   "line": 1261,
    "words": [
     "\"File the choice on the order; the build refuses another ",
     "depth\","
@@ -33281,9 +33281,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1389",
+   "id": "org/ledger-debt.json:1388",
    "file": "org/ledger-debt.json",
-   "line": 1389,
+   "line": 1388,
    "words": [
     "\"a test refuses an opening shown without that comparison ",
     "on file.\""
@@ -33296,9 +33296,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1403",
+   "id": "org/ledger-debt.json:1402",
    "file": "org/ledger-debt.json",
-   "line": 1403,
+   "line": 1402,
    "words": [
     "\"opening; a test refuses a concept or a build that lacks ",
     "one.\""
@@ -33311,9 +33311,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1417",
+   "id": "org/ledger-debt.json:1416",
    "file": "org/ledger-debt.json",
-   "line": 1417,
+   "line": 1416,
    "words": [
     "\"refuses a screen set of our own whose examples are one ",
     "trade.\""
@@ -33326,9 +33326,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1473",
+   "id": "org/ledger-debt.json:1472",
    "file": "org/ledger-debt.json",
-   "line": 1473,
+   "line": 1472,
    "words": [
     "\"of files; a test refuses an Arabic screen of our apps in ",
     "it.\""
@@ -33341,9 +33341,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1673",
+   "id": "org/ledger-debt.json:1672",
    "file": "org/ledger-debt.json",
-   "line": 1673,
+   "line": 1672,
    "words": [
     "\"The page plan step holds each prompt for his yes and ",
     "refuses a\","
@@ -33356,9 +33356,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1715",
+   "id": "org/ledger-debt.json:1714",
    "file": "org/ledger-debt.json",
-   "line": 1715,
+   "line": 1714,
    "words": [
     "\"a check that refuses a replacement whose old part is ",
     "still there.\""
@@ -33371,9 +33371,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1757",
+   "id": "org/ledger-debt.json:1756",
    "file": "org/ledger-debt.json",
-   "line": 1757,
+   "line": 1756,
    "words": [
     "\"and the check refuses any face that was not picked.\""
    ],
@@ -33385,9 +33385,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1771",
+   "id": "org/ledger-debt.json:1770",
    "file": "org/ledger-debt.json",
-   "line": 1771,
+   "line": 1770,
    "words": [
     "\"and a check that refuses anything else.\""
    ],
@@ -33399,9 +33399,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1785",
+   "id": "org/ledger-debt.json:1784",
    "file": "org/ledger-debt.json",
-   "line": 1785,
+   "line": 1784,
    "words": [
     "\"A check that refuses a clean pool file without its ",
     "record: tried, used,\","
@@ -33414,9 +33414,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1845",
+   "id": "org/ledger-debt.json:1844",
    "file": "org/ledger-debt.json",
-   "line": 1845,
+   "line": 1844,
    "words": [
     "\"The gateway refuses every paid picture and film while the ",
     "audit is\","
@@ -36537,9 +36537,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1005",
+   "id": "org/talk-channels.json:979",
    "file": "org/talk-channels.json",
-   "line": 1005,
+   "line": 979,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36555,9 +36555,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1111",
+   "id": "org/talk-channels.json:1085",
    "file": "org/talk-channels.json",
-   "line": 1111,
+   "line": 1085,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36573,9 +36573,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1121",
+   "id": "org/talk-channels.json:1095",
    "file": "org/talk-channels.json",
-   "line": 1121,
+   "line": 1095,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
