@@ -55,7 +55,7 @@ const INTAKE_ANSWERS = "client-onboarding";
 
 export type MarketingIntakeRuler = {
   rule: (t: MarketingTalk) => Promise<{ enough: boolean; words: string }>;
-  have: (who: string, t: MarketingTalk) => Promise<string>;
+  have: MarketingTalkSeats["have"];
 };
 
 const intakeId = (client: string, order: string) =>

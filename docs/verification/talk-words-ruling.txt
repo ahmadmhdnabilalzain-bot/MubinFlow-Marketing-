@@ -1,0 +1,12 @@
+Real council talk code, scripted seats, no paid call. The opening is
+what the code states happened; the last no is kept, not confirmed.
+
+state: answered
+event alpha: The five: d2. Yours: d1 not taken
+again beta: No, beta objects (1).
+answer alpha: Not taken.
+again beta: No, beta objects (2).
+answer alpha: Not taken.
+again beta: No, beta objects (3).
+ruling managing-director: Keep d1.
+again beta: No, beta objects (4).

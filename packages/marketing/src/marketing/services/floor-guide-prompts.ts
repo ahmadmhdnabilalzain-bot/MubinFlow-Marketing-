@@ -206,7 +206,7 @@ export function readFloorSaid(text: string): string {
   if (typeof got !== "string" || got.trim() === "") {
     throw new Error("no words: give one sentence on what you changed");
   }
-  return got.trim().slice(0, 300);
+  return got.trim();
 }
 
 /** The writer's draft, or throws with why the shape is wrong. */
