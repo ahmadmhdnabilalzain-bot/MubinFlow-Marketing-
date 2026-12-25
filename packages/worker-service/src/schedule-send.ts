@@ -1,4 +1,4 @@
-// The send of one approved post (LEDGER 4rw): what a queue worker does
+// The send of one approved post (LEDGER 5di): what a queue worker does
 // with a post unit, and how the order takes its result in. The send
 // writes only the post's own record, never the order's, so a tick and a
 // send cannot overwrite each other.

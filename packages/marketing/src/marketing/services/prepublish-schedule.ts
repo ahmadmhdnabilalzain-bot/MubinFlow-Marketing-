@@ -1,4 +1,4 @@
-// The gate before a scheduled post is sent for a client (LEDGER 4rw,
+// The gate before a scheduled post is sent for a client (LEDGER 5di,
 // 4ry): the piece is approved (the client signed in, or 48 hours of
 // silence for a piece that may be approved so), the file is the one
 // shown, the account is the client's own and never the agency's, the

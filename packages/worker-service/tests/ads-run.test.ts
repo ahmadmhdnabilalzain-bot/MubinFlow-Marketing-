@@ -1,4 +1,4 @@
-// The ads order's daily run (LEDGER 4un, 4rw): it reads the spend of each
+// The ads order's daily run (LEDGER 4un, 5di): it reads the spend of each
 // started campaign, warns the client at 80 per cent of the approved total,
 // pauses at it by itself, changes nothing but a pause, and never touches
 // what it did not start. The platform doors are recorded stand-ins (4uo).

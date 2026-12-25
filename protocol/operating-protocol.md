@@ -613,23 +613,8 @@ refund. The one free revision never includes a reshoot: a reshoot is
 a new order, paid first.
 
 **Field work.** A client's price never follows our cost, and no
-client sees our cost. Every price comes from the set price list. For a
-shoot or other real-world service, the project manager records the
-fee as field-work lines in our own books, kept apart from the sheet
-lines. The owner's outside-talent rules set the figure:
-
-- a shoot is the shooter's price plus 20%;
-- another real-world service is the higher end of three dated UAE
-  sources;
-- a UGC creator is priced by the tiers of LEDGER 4ga.
-
-The project manager books the shoot before the first piece that needs
-it, so that the preview dates above still hold. The booking and any
-permit are a row of the production plan's `shoots` table: shooter,
-date, place, items, price line, and the permit (authority, reference,
-status, or not applicable). The owner rules name
-the exception: real-world work and creators are priced by the
-field-work card (LEDGER 4fz, 4ga, 4gc).
+client sees our cost. Every price comes from the set price list. We sell
+no shoots and arrange no real-world service (LEDGER 5di).
 
 ## 7. Protective actions
 

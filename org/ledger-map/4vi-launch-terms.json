@@ -193,17 +193,6 @@
   "why": "self-serve rows must be exceptions"
  },
  {
-  "id": "4wc",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "apps/web/tests/talent-join-page.test.ts: both sign-up pages",
-   "apps/web/tests/talent-services-closed.test.ts: stays closed",
-   "packages/signup/tests/talent-not-orderable.test.ts: not orderable"
-  ],
-  "why": "both sign-up pages serve; no client can order talent work"
- },
- {
   "id": "4wd",
   "class": "rule",
   "grade": "enforced",

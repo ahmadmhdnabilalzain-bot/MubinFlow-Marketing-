@@ -1,5 +1,5 @@
 // What the owner's own files decide about the knowledge map (LEDGER
-// 4on, 4rw, 4tz): each check returns its faults, [] when the map holds
+// 4on, 5di, 4tz): each check returns its faults, [] when the map holds
 // to them. `repoFaults` runs them all; tools/build-pool.mjs refuses on
 // any.
 import fs from "node:fs";
@@ -92,7 +92,7 @@ export function fileFaults(root, map) {
   return faults;
 }
 
-/** Order steps (4rw, 4gl): a step is carried whole only where it is
+/** Order steps (5di, 4gl): a step is carried whole only where it is
  * owned; a website order file is an order step of the website only. */
 export function stepFaults(root, map) {
   const faults = [], by = seats(root, map);

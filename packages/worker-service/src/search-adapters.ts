@@ -1,4 +1,4 @@
-// The real adapters of the search order (LEDGER 4rw): the read-only site
+// The real adapters of the search order (LEDGER 5di): the read-only site
 // audit and the AI-readiness reading as the audit steps, a coded gate in
 // the approving seat's place until the seat's own run is allowed (the
 // judging is held, 4sm), and a folder for the hand-over pack. Read only:

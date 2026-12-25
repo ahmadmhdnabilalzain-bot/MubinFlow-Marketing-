@@ -1,4 +1,4 @@
-# Rubric (4fy, 4fz, 4gc): managing-director
+# Rubric (4fy, 4fz): managing-director
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 

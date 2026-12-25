@@ -35,7 +35,7 @@
     {
       "id": "social-content-scheduling",
       "name": "Social media content and scheduling",
-      "ledger": ["4rw", "4ry", "4re", "4qp", "4rz", "4ul", "4un"],
+      "ledger": ["5di", "4ry", "4re", "4qp", "4rz", "4ul", "4un"],
       "overrides": ["4gl"],
       "note": [
         "Scheduling and publishing are part of the social content",

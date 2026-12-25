@@ -1,5 +1,5 @@
 // A paid campaign runs in the client's own ad account, on the client's
-// own budget, and only as the client approved it (LEDGER 4rw, 4re).
+// own budget, and only as the client approved it (LEDGER 5di, 4re).
 // Silence never approves a budget. Every rule is a function that
 // returns the reason, so a test plants the fault. Pure.
 import type { LinkedAccount } from "./accounts";
