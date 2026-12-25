@@ -45,12 +45,15 @@ Under the headers:
 ```
 Options -Indexes
 ErrorDocument 404 /404.html
-<FilesMatch "^(\.|_headers$|_redirects$)">
+RedirectMatch 404 "/\.(?!well-known(/|$))"
+<FilesMatch "^(_headers|_redirects)$">
   Require all denied
 </FilesMatch>
 ```
 Seen: page 200 with all six headers, missing address 404 showing our page,
-`/.env` and `/_headers` 403.
+`/.env` and `/.git/config` 404, `/_headers` and `/_redirects` 403,
+`/.well-known/security.txt` 200. `RedirectMatch` needs `mod_alias`, which a
+plain dot-file `FilesMatch` does not: that one misses `/.git/config`.
 `.htaccess` works only where the server allows overrides.
 `ServerTokens Prod` is in the server's own config, not in `.htaccess`.
 

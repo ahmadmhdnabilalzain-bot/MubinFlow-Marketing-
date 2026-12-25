@@ -55,3 +55,13 @@ delivery check passed; its posts answered as the pages say; no outside
 request before consent. It also found the pages' gaps and two crashing
 inputs; these were mended and re-tested above. Its files stayed in the
 session's scratch folder. The trial was not run a second time.
+
+## Later runs, 25 December 2026
+- Apache 2.4.58 with the builder's new `.htaccess` (`mod_alias` on):
+  `/` 200 with six headers; `/.env`, `/.git/config`, `/.htaccess` 404;
+  `/_headers`, `/_redirects` 403; `/.well-known/security.txt` and
+  `/mf-marker.txt` 200.
+- The hosts page's Apache lines, copied from the page: the same answers.
+- The forms recipe, copied from the page: 11 tests, a doubtful time now
+  kept and marked.
+- `pnpm audit --prod` after the `hono` patch: the `hono` advisory is gone.

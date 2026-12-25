@@ -1,7 +1,8 @@
 # Forms: the server checks, as run here
 
 Node, no packages. `judge` returns the status; the caller stores or mails
-only when `data` is present, and answers `{ok}` for 200.
+only when `data` is present, and answers `{ok}` for 200. When `doubt` is
+true, the mail subject starts "Please check:".
 ```js
 import { createHmac, timingSafeEqual, randomUUID } from 'node:crypto';
 
@@ -62,12 +63,12 @@ export function judge({ method, type, origin, site, ip, body, secret,
   if (tooMany(ip, now)) return { status: 429 };
   const took = stamped ? age(secret, body.stamp, now) : undefined;
   if (body.website || took === null) return { status: 200, spam: true };
-  // a real person can be this fast or this late: say so, never drop
-  if (took < 3000 || took > 86400000) return { status: 409 };
+  // a real person can be this fast or this late: keep it and mark it
+  const doubt = took < 3000 || took > 86400000;
   const { data, errors } = validate(body);
   if (body.consent !== 'on') errors.consent = 'needed';
   return Object.keys(errors).length ? { status: 422, errors }
-    : { status: 200, data, ref: randomUUID().slice(0, 8) };
+    : { status: 200, data, doubt, ref: randomUUID().slice(0, 8) };
 }
 ```
 `secret` comes from an environment variable, 32 random characters or more.
@@ -80,6 +81,5 @@ export function judge({ method, type, origin, site, ip, body, secret,
   be read as forged and every real enquiry dropped.
 - The host runs no code at all: use a form service on the client's account.
 
-On 409 the page says "Please press Send again" and keeps what was typed; on a
-stale stamp it reloads first. The body limit is `LIMIT` for a text form and
+The body limit is `LIMIT` for a text form and
 the file limit plus `LIMIT` for a form with a file (`uploads.md`).

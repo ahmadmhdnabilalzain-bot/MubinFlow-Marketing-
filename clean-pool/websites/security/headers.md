@@ -5,7 +5,7 @@ One value each. The builder writes these into `_headers` and `.htaccess`
 
 | Header | Value and what it stops |
 |---|---|
-| `Strict-Transport-Security` | `max-age=63072000; includeSubDomains`: http |
+| `Strict-Transport-Security` | `max-age=63072000`: going back to http |
 | `X-Content-Type-Options` | `nosniff`: a file run as another kind |
 | `Referrer-Policy` | `strict-origin-when-cross-origin`: address leaks |
 | `Permissions-Policy` | below: camera, microphone, location |
@@ -20,10 +20,11 @@ accelerometer=(self), gyroscope=(self), fullscreen=(self)
 Open a feature only for the page that uses it, as `(self)`. Do not add
 `interest-cohort`: Chromium 2026 logs "Unrecognized feature" on each load.
 
-`includeSubDomains` covers every subdomain the client has, not only this
-site, and a browser remembers it for two years (MDN). Before sending it, ask
-for the list of subdomains and open each over https. If one cannot, send the
-header without it. Do not add `preload`: leaving that list is slow.
+Add `; includeSubDomains` only when the client has said that every subdomain
+is on https: it covers all of them, and a browser remembers it for two years
+(MDN). The builder adds it when the order says so
+(`site.subdomainsHttps: true`). Do not add `preload`: leaving that list is
+slow.
 
 ## The content policy
 Write it from what the page really loads, starting from nothing:

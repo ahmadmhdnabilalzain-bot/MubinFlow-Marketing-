@@ -10,7 +10,7 @@ export const IMMUTABLE = "public, max-age=31536000, immutable";
 export const PERMISSIONS = [
   "camera=()", "microphone=()", "geolocation=()", "usb=()",
   "bluetooth=()", "serial=()", "accelerometer=()", "gyroscope=()",
-  "magnetometer=()", "interest-cohort=()", "payment=(self)",
+  "magnetometer=()", "payment=(self)",
 ].join(", ");
 
 type Rule = { source: string; headers: { key: string; value: string }[] };

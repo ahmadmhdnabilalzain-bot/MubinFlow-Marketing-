@@ -44,6 +44,7 @@ const get = (http: Http, r: Read, path: string) => http({ method: "GET",
   headers: r.login ? { authorization: r.login } : {} });
 
 const NEEDED = ["strict-transport-security", "x-content-type-options",
+  "referrer-policy", "permissions-policy", "x-frame-options",
   "content-security-policy"];
 
 function pageFaults(r: Read, path: string, res: HttpResponse): string[] {

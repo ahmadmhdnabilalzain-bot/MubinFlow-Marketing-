@@ -18,12 +18,14 @@ The code is in `forms-code.md`. Where our own form part fits, use it:
 | body over the limit | cut the connection |
 | more than 5 sends in 10 minutes from one address | 429 |
 | hidden field filled, or stamp forged | 200, drop |
-| stamped under 3 s or over a day ago | 409, say so |
+| stamped under 3 s or over a day ago | 200, keep and mark |
 | no name, no email and no phone, wrong shape, no consent | 422, names |
 
 - Read only the listed fields. Ignore the rest.
 - Strip line breaks from anything that goes into a mail header.
 - Never put what was typed into HTML without escaping it; send mail as text.
+- A doubtful time never drops an enquiry: a real person can be that fast or
+  leave a page open for days. Deliver it, marked "Please check".
 - The server stamps the time and signs it. A time sent by the browser can be
   typed by anyone.
 - Spam gets the same "ok" as a person, so a robot learns nothing.

@@ -403,7 +403,8 @@ export function buildMaker(deps = {}) {
       ?? hardenSite;
     if (harden) {
       await harden(out, { name, origin: made.spec?.origin,
-        logo: iconSource(ctx.order, deps.brandDir, c) });
+        logo: iconSource(ctx.order, deps.brandDir, c),
+        subdomainsHttps: ctx.order.site?.subdomainsHttps === true });
     }
     // the QA gate reads the final site: after the technical layer
     const last = [...await qa(file), ...(harden === hardenSite

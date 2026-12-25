@@ -26,6 +26,11 @@ describe("the headers the app sends", () => {
     expect(value(base, "Cache-Control")).toBe(NO_STORE);
     expect(NO_STORE).toContain("no-store");
   });
+  it("names no feature a browser rejects", async () => {
+    const base = (await rules()).find((r) => r.source === "/:path*")!;
+    expect(value(base, "Permissions-Policy"))
+      .not.toContain("interest-cohort");
+  });
   it("sends the security set on every address", async () => {
     const base = (await rules()).find((r) => r.source === "/:path*")!;
     expect(value(base, "Strict-Transport-Security"))

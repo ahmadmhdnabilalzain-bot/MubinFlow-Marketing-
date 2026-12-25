@@ -5,7 +5,11 @@
 // 'none' (a meta policy cannot carry it); it is never report-only.
 // Hashed files (fonts, pictures) are cached for a year as immutable;
 // HTML for five minutes.
-export const HSTS = 'max-age=63072000; includeSubDomains';
+export const HSTS = 'max-age=63072000';
+/** Covering subdomains breaks any that is not on https, so it is sent
+ * only when the client has said that all of them are. */
+export const hsts = (subdomainsHttps) => (subdomainsHttps === true
+  ? `${HSTS}; includeSubDomains` : HSTS);
 export const REFERRER = 'strict-origin-when-cross-origin';
 export const IMMUTABLE = 'public, max-age=31536000, immutable';
 export const SHORT = 'public, max-age=300, must-revalidate';
@@ -33,7 +37,8 @@ export function permissions(blocks = []) {
     + 'fullscreen=(self)';
 }
 
-const common = (blocks) => [['Strict-Transport-Security', HSTS],
+const common = (blocks, opts = {}) => [
+  ['Strict-Transport-Security', hsts(opts.subdomainsHttps)],
   ['X-Content-Type-Options', 'nosniff'], ['Referrer-Policy', REFERRER],
   ['Permissions-Policy', permissions(blocks)],
   ['X-Frame-Options', 'DENY']];
@@ -47,10 +52,10 @@ export function pathsOf(file) {
 }
 
 /** `_headers`. `pages`: [{ file, csp }] (csp: the page's meta policy). */
-export function headersFile(pages, blocks = []) {
+export function headersFile(pages, blocks = [], opts = {}) {
   const out = ['# Security and caching headers (Netlify, Cloudflare '
     + 'Pages). The policy is enforced, not report-only.', '/*',
-  ...common(blocks).map(([k, v]) => `  ${k}: ${v}`)];
+  ...common(blocks, opts).map(([k, v]) => `  ${k}: ${v}`)];
   for (const p of pages) {
     for (const at of pathsOf(p.file)) {
       out.push(at, `  Content-Security-Policy: ${headerCsp(p.csp)}`,
@@ -65,12 +70,18 @@ export function headersFile(pages, blocks = []) {
 }
 
 /** `.htaccess`: the same headers for Apache (mod_headers). */
-export function htaccessFile(pages, blocks = []) {
+// A cPanel host serves every file it is given: not our settings files,
+// and no dot file or folder but .well-known (certificates use it).
+const DENY = ['RedirectMatch 404 "/\\.(?!well-known(/|$))"',
+  '<FilesMatch "^(_headers|_redirects)$">', '  Require all denied',
+  '</FilesMatch>'];
+
+export function htaccessFile(pages, blocks = [], opts = {}) {
   const set = (k, v) => `  Header always set ${k} "${v.replace(/"/g, '\\"')}"`;
   const out = ['# Security and caching headers for Apache (mod_headers).',
     'AddType font/woff2 .woff2', 'AddType application/manifest+json '
     + '.webmanifest', '<IfModule mod_headers.c>',
-  ...common(blocks).map(([k, v]) => set(k, v))];
+  ...common(blocks, opts).map(([k, v]) => set(k, v))];
   for (const p of pages) {
     const f = p.file.replace(/\\/g, '/');
     out.push(`  <If "%{REQUEST_URI} =~ m#^(${pathsOf(f).map((x) => x
@@ -82,6 +93,6 @@ export function htaccessFile(pages, blocks = []) {
     `  ${set('Cache-Control', v)}`, '  </If>');
   dir('fonts/|img/', IMMUTABLE);
   dir('assets/|mf-runtime\\.js|[^/]+\\.webmanifest', ASSET);
-  out.push('</IfModule>');
+  out.push('</IfModule>', ...DENY);
   return `${out.join('\n')}\n`;
 }

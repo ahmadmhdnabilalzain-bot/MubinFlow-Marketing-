@@ -7,7 +7,9 @@ import path from 'node:path';
 import os from 'node:os';
 import { secureFaults } from './lib/site-secure.mjs';
 import { siteFileFaults } from './lib/site-qa-files.mjs';
-import { permissions } from './lib/site-headers.mjs';
+import { headersFile, htaccessFile, permissions }
+  from './lib/site-headers.mjs';
+import { hardenSite } from './lib/site-harden.mjs';
 
 const CSP = "default-src 'none'; script-src 'self'; base-uri 'none'";
 const page = (body, csp = CSP) => '<!doctype html><head><meta '
@@ -100,4 +102,38 @@ test('the delivery gate reads these faults', () => {
 
 test('the shipped policy names no feature a browser rejects', () => {
   assert.doesNotMatch(permissions(), /interest-cohort/);
+});
+
+const PAGES = [{ file: 'index.html', csp: CSP }];
+
+test('subdomains are covered only when all are known to be https', () => {
+  for (const make of [headersFile, htaccessFile]) {
+    assert.match(make(PAGES), /max-age=63072000/);
+    assert.doesNotMatch(make(PAGES), /includeSubDomains/);
+    assert.match(make(PAGES, [], { subdomainsHttps: true }),
+      /max-age=63072000; includeSubDomains/);
+  }
+});
+
+test('a built folder carries the choice into both files', async () => {
+  const d = folder({ 'index.html': page('<h1>A</h1>') });
+  await hardenSite(d, { name: 'A', subdomainsHttps: true });
+  for (const f of ['_headers', '.htaccess']) {
+    assert.match(fs.readFileSync(path.join(d, f), 'utf8'),
+      /includeSubDomains/, f);
+  }
+});
+
+test('Apache serves no settings or dot file, but .well-known', () => {
+  const t = htaccessFile(PAGES);
+  assert.match(t, /<Files(Match)? "[^"]*_headers/);
+  const rule = /RedirectMatch 404 "([^"]+)"/.exec(t)?.[1];
+  assert.ok(rule, 'no rule for dot files');
+  const re = new RegExp(rule);
+  for (const u of ['/.env', '/.git/config', '/a/.htpasswd']) {
+    assert.ok(re.test(u), u);
+  }
+  for (const u of ['/.well-known/security.txt', '/a.b/c.html', '/']) {
+    assert.ok(!re.test(u), u);
+  }
 });

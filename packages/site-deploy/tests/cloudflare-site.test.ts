@@ -139,8 +139,14 @@ describe("clicks and clocks", () => {
       enquiry({ openedAt: off, consentAt: off, filledMs: "60000" }));
     expect(res.status).toBe(200);
   });
-  test("a send faster than a person types is still refused", async () => {
-    expect((await form({ STAGE: "preview" },
-      enquiry({ filledMs: "200" }))).status).toBe(422);
-  });
 });
+
+test("a send faster than a person types is delivered, and marked",
+  async () => {
+    delivered.length = 0;
+    const LIMIT = { limit: async () => ({ success: true }) };
+    expect((await form({ STAGE: "live", LIMIT, HOLD_KEYS,
+      SITE_FORM_INBOX: "inbox@demo.example" },
+    enquiry({ filledMs: "200" }))).status).toBe(200);
+    expect(JSON.stringify(delivered)).toContain("Please check: ");
+  });

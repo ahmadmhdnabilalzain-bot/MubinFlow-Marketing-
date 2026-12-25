@@ -87,9 +87,10 @@ async function one(dir, f, fonts, state) {
   return { file: f, csp: metaCsp(html), rules: rules.length + more.length };
 }
 
-/** Hardens the folder; returns what was done, for the build record. */
+/** Hardens the folder; returns what was done, for the build record.
+ * subdomainsHttps: the client said every subdomain is on https. */
 export async function hardenSite(dir, { name, origin, logo = null,
-  direction = null }) {
+  direction = null, subdomainsHttps = false }) {
   const files = pagesOf(dir);
   // the Arabic face only where a page is Arabic
   const arabic = files.some((f) => /<html[^>]*\blang="ar|[\u0600-\u06FF]/
@@ -107,9 +108,11 @@ export async function hardenSite(dir, { name, origin, logo = null,
   const blocks = [...new Set(files.flatMap((f) => [...fs.readFileSync(
     path.join(dir, f), 'utf8').matchAll(/data-mf-block="([^"]+)"/g)]
     .map((x) => x[1])))];
-  fs.writeFileSync(path.join(dir, '_headers'), headersFile(pages, blocks));
+  const said = { subdomainsHttps };
+  fs.writeFileSync(path.join(dir, '_headers'),
+    headersFile(pages, blocks, said));
   fs.writeFileSync(path.join(dir, '.htaccess'),
-    htaccessFile(pages, blocks));
+    htaccessFile(pages, blocks, said));
   return { pages: pages.length, rules: pages.reduce((n, p) => n
     + p.rules, 0), origin };
 }
