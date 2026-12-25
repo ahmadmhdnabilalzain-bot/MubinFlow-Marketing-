@@ -4,6 +4,9 @@
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
 import {
+  marketingIntakeAsked, marketingIntakeJudged,
+} from "./talks-n";
+import {
   marketingChatKey, marketingChatSplit, type MarketingIntakeChatState,
   type MarketingIntakeReview,
 } from "@payroll/contract";
@@ -106,17 +109,26 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** The reviewer's yes or no on the brief now, kept on the state. */
   async function review(st: State, at: string) {
     d.step?.("checking-brief");
-    const v = await d.reviewer(reviewInput(
-      await marketingWithoutRemoved(d.profile, st))).catch(asError);
+    const talk = { client: st.client, order: st.order, at };
+    const open = await marketingIntakeAsked(d.ports.store,
+      { ...talk, version: st.briefVersion });
+    const v = await d.reviewer({ ...reviewInput(
+      await marketingWithoutRemoved(d.profile, st)),
+    ...(open.length ? { open } : {}) }).catch(asError);
     if (v instanceof Error) return { error: v.message };
-    const r: MarketingIntakeReview = { enough: v.enough,
+    // the reviewer's verdict moves its talk with the onboarding agent
+    const j = await marketingIntakeJudged(d.ports.store, { ...talk,
+      enough: v.enough, gaps: v.gaps }, d.ruler).catch(asError);
+    if (j instanceof Error) return { error: j.message };
+    const r: MarketingIntakeReview = { enough: j.enough,
       gaps: v.gaps.map((g) => marketingChatClean(g)).filter(Boolean)
         .slice(0, 3), later: (v.later ?? []).map((g) =>
         marketingChatClean(g)).filter(Boolean).slice(0, 20),
       by: "account-manager",
       briefVersion: st.briefVersion,
       scenario: marketingChatScenario(st) ?? "new", at };
-    return { state: { ...st, review: r, ready: r.enough } };
+    return { state: { ...st, review: r, ready: r.enough },
+      held: j.held };
   }
 
   /** The social answers kept so far; undefined for other services. */
@@ -199,7 +211,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       return "stop"; }
     r.cur = v.state;
     if (!r.cur.ready) { r.notice = `the reviewer says not enough: ${
-      r.cur.review!.gaps.join("; ")}`; return "again"; }
+      r.cur.review!.gaps.join("; ") || v.held}`; return "again"; }
     return "on";
   }
 

@@ -1,0 +1,161 @@
+// Two talks kept in the store (engine talk-verdict.ts), by their own
+// channel: `intake-review` (the account manager's cold reading of the
+// draft brief, answered by the onboarding agent's revision) and
+// `attempt-judge` (the quality reviewer's refusal of an attempt,
+// answered by the maker's next attempt). The reviewer's next verdict
+// confirms or asks again; the third refusal goes up.
+import type { MarketingMediaMakeInput } from "@payroll/contract";
+import {
+  marketingTalkHeld, marketingTalkUp, marketingTalkVerdict,
+  marketingTalkMended, type MarketingTalk, type MarketingTalkSeats,
+} from "@payroll/engine/marketing";
+import {
+  marketingOk, marketingRefuse, type MarketingStore,
+} from "../ports";
+import { marketingKeyedId } from "./common";
+import type { MakeAttempt } from "./make-attempts";
+import { marketingTalkFollow } from "./talks";
+import type { MarketingToolEnv } from "./toolhost-types";
+
+const clip = (s: string, n = 400) => s.length > n ? s.slice(0, n) : s;
+
+async function kept(store: MarketingStore, client: string, id: string):
+  Promise<MarketingTalk | undefined> {
+  const r = await store.get(client, "consult", id);
+  return r.ok ? r.record : undefined;
+}
+
+/** Stored as it is, whether new or moved on. */
+async function save(store: MarketingStore, t: MarketingTalk) {
+  return store.transaction(t.client, async (tx) => {
+    const now = await tx.get(t.client, "consult", t.id);
+    const w = now.ok ? await tx.replace(t.client, "consult", t, now.version)
+      : await tx.create(t.client, "consult", t);
+    return w.ok ? marketingOk({}) : marketingRefuse("store-failed",
+      w.message);
+  });
+}
+
+// ---- intake-review -------------------------------------------------
+
+const INTAKE_ASKS = "account-manager";
+const INTAKE_ANSWERS = "client-onboarding";
+
+export type MarketingIntakeRuler = {
+  rule: (t: MarketingTalk) => Promise<{ enough: boolean; words: string }>;
+  have: (who: string, t: MarketingTalk) => Promise<string>;
+};
+
+const intakeId = (client: string, order: string) =>
+  marketingKeyedId("talk", client, "intake-review", order);
+
+/** Before the reviewer reads: the revised brief is the onboarding
+ * agent's answer. Returns the points still open, for the reviewer. */
+export async function marketingIntakeAsked(store: MarketingStore,
+  c: { client: string; order: string; version: number; at: string }):
+  Promise<string[]> {
+  const t = await kept(store, c.client, intakeId(c.client, c.order));
+  if (!t || t.state === "confirmed") return [];
+  await save(store, marketingTalkMended(t,
+    `I revised the brief (version ${c.version})`, c.at));
+  return [t.turns!.at(-1)!.text];
+}
+
+/** The reviewer's verdict moves the talk; it says whether the brief
+ * may go on, ruled where it went up. */
+export async function marketingIntakeJudged(store: MarketingStore,
+  c: { client: string; order: string; enough: boolean; gaps: string[];
+    at: string }, ruler?: MarketingIntakeRuler):
+  Promise<{ enough: boolean; held: string | null }> {
+  const id = intakeId(c.client, c.order);
+  let t = marketingTalkVerdict(await kept(store, c.client, id), { id,
+    client: c.client, channel: "intake-review", opener: INTAKE_ASKS,
+    answerer: INTAKE_ANSWERS, at: c.at,
+    open: c.enough ? null : c.gaps.join("; ") || "the brief is not enough" });
+  let enough = c.enough;
+  if (t && ruler && t.ruler !== undefined && t.state !== "confirmed") {
+    await save(store, t);
+    const got: { enough?: boolean } = {};
+    const seats: MarketingTalkSeats = { have: ruler.have,
+      rule: async (x) => {
+        const r = await ruler.rule(x);
+        got.enough = r.enough;
+        return `${r.enough ? "Enough" : "Not enough"}: ${r.words}`;
+      } };
+    t = await marketingTalkUp(t, seats, () => c.at);
+    // a ruling stored before this run is read from its own words
+    enough = got.enough ?? t.answer?.startsWith("Enough:") ?? false;
+  }
+  if (t) await save(store, t);
+  const held = marketingTalkHeld([t]);
+  return { enough: enough && held === null, held };
+}
+
+// ---- attempt-judge -------------------------------------------------
+
+const JUDGE = "quality-reviewer";
+
+export const marketingAttemptTalkId = (client: string, piece: string,
+  asset: string) =>
+  marketingKeyedId("talk", client, "attempt", piece, asset);
+
+/** True on the maker's own task for this talk, where it may make. */
+export const marketingAttemptTalkTask = (env: MarketingToolEnv,
+  i: Pick<MarketingMediaMakeInput, "piece" | "asset">) =>
+  env.run.task.artifact === ("consult" as never) && i.asset !== undefined
+  && env.run.task.key === marketingAttemptTalkId(env.run.client, i.piece,
+    i.asset);
+
+/** Store the talk, then the tasks of its next move. */
+async function follow(env: MarketingToolEnv, t: MarketingTalk) {
+  const now = await env.ports.clock.now();
+  if (!now.ok) return marketingRefuse("store-failed", "no clock");
+  const r = await env.ports.store.transaction(t.client, async (tx) => {
+    const had = await tx.get(t.client, "consult", t.id);
+    if (!had.ok) {
+      const made = await tx.create(t.client, "consult", t);
+      if (!made.ok) return marketingRefuse("store-failed", made.message);
+    }
+    const at = await tx.get(t.client, "consult", t.id);
+    if (!at.ok) return marketingRefuse("store-failed", at.message);
+    const bad = await marketingTalkFollow(tx, t, at.version,
+      { now: now.instant, period: env.run.task.period });
+    return bad ?? marketingOk({});
+  });
+  return r;
+}
+
+const stored = (env: MarketingToolEnv, a: MakeAttempt) =>
+  kept(env.ports.store, env.run.client,
+    marketingAttemptTalkId(env.run.client, a.piece, a.asset));
+
+/** The maker's next attempt answers the reviewer's refusal. */
+export async function marketingAttemptAnswered(env: MarketingToolEnv,
+  a: MakeAttempt): Promise<void> {
+  const t = await stored(env, a);
+  if (!t || t.state !== "open" || t.ruler !== undefined
+    || t.to !== env.run.agent) return;
+  await follow(env, marketingTalkMended(t,
+    `I made attempt ${a.attempt}`, a.at));
+}
+
+/** The reviewer's verdict on an attempt: a refusal opens the talk or
+ * asks again; an acceptance confirms it. */
+export async function marketingAttemptVerdict(env: MarketingToolEnv,
+  a: MakeAttempt, refused: string | null): Promise<void> {
+  const id = marketingAttemptTalkId(env.run.client, a.piece, a.asset);
+  const was = await stored(env, a);
+  const now = await env.ports.clock.now();
+  if (!now.ok) return;
+  const t = marketingTalkVerdict(was, { id, client: env.run.client,
+    channel: "attempt-judge", opener: JUDGE,
+    answerer: a.by ?? "generation-specialist", at: now.instant,
+    open: refused === null ? null : clip(`Attempt ${a.attempt} of asset `
+      + `${a.asset}, piece ${a.piece}, is refused: ${refused}`) });
+  if (!t || (was && t === was)) return;
+  const fresh = was === undefined || was.state === "confirmed";
+  await follow(env, fresh ? { ...t, askerTask: env.run.task.id,
+    consultTask: env.run.task.id,
+    ...(env.run.task.jobNumber === undefined ? {}
+      : { jobNumber: env.run.task.jobNumber }) } : t);
+}
