@@ -86,9 +86,10 @@ export async function marketingArabicApproved(
   const talks = new ArabicTalks(input.subject, now, d.talks);
   let held: string | undefined;
   const earlier: string[] = [];
-  // a ruling lifts a reader once, and sends the text back once
+  // a ruling lifts a reader once, and sends the text back once: over
+  // restarts too, so a ruling already on the shelf has used it
   const lifted = new Map<ArabicRole, MarketingArabicReview>();
-  let returned = false;
+  let returned = (await talks.all()).some((t) => t.stands === false);
   for (let n = 0; ; n++) {
     let r;
     try {
@@ -110,10 +111,10 @@ export async function marketingArabicApproved(
     }
     if (r.unreadable) { held = r.unreadable; break; }
     // what a ruling says the writer must now do with the text
-    let order = "";
+    let order = await talks.owed();
     if (r.faults.length === 0) {
-      order = await talks.owed();
-      if (order === "" || returned) break;
+      if (order === "" || (returned
+        && n >= MARKETING_ARABIC_MAX_REWRITES)) break;
     } else if (n >= MARKETING_ARABIC_MAX_REWRITES) {
       // a checker's fault is held by code: no ruling is asked to lift it
       if (!returned && r.round.engineFaults.length === 0) {
@@ -128,7 +129,7 @@ export async function marketingArabicApproved(
           continue;
         }
         order = await talks.owed();
-      }
+      } else order = "";
       if (order === "") {
         held = `${r.faults.length} fault(s) stand after ${n} rewrites`;
         break;

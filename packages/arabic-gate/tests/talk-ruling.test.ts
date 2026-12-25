@@ -65,6 +65,42 @@ describe("a ruling holds for the text it was made on", () => {
   });
 });
 
+describe("the one return a ruling makes, over restarts", () => {
+  const again = async (first: ReturnType<typeof deps>) => {
+    const d = deps(false, {});
+    d.talks = first.talks;
+    d.editor = seat("arabic-editor", "sonnet",
+      Array.from({ length: 6 }, () => failing("a")));
+    return { d, r: await run(d) };
+  };
+  it("is not made a second time", async () => {
+    const first = deps(false);
+    first.editor = seat("arabic-editor", "sonnet", [...fails, failing("a")]);
+    await run(first);
+    expect(first.writer.asked).toHaveLength(4);
+    const { d, r } = await again(first);
+    expect(r.approved).toBe(false);
+    expect(d.writer.asked).toHaveLength(3);
+  });
+  it("gives a ruling a lost run left owed to the writer, within three",
+    async () => {
+      const first = deps(false);
+      const ask = first.writer.ask;
+      let n = 0;
+      // the rewrite that carries the ruling comes back as nothing
+      first.writer.ask = async (task) => task.startsWith("The ruling on")
+        || (n += 1) < 4 ? ask(task) : "LINE a: \n";
+      await run(first);
+      expect(marketingTalkDue((await first.talks.get("t:editor"))!))
+        .toBe(true);
+      const { d } = await again(first);
+      expect(d.writer.asked).toHaveLength(3);
+      expect(d.writer.asked[0]).toContain("Say it in plain words.");
+      expect(marketingTalkDue((await first.talks.get("t:editor"))!))
+        .toBe(false);
+    });
+});
+
 describe("a ruling that the text does not stand", () => {
   it("sends it back, and files the writer's words as the act",
     async () => {
