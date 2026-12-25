@@ -24,10 +24,12 @@ test('a new channel that is not on the list is found', () => {
   put('tools/lib/new-judge.mjs', 'await claudeAsk({ model });\n');
   put('packages/x/src/new-task.ts', 'await tx.create(c, "task", t);\n');
   put('tools/lib/plain.mjs', 'export const a = 1;\n');
+  // no file name silences the scan
+  put('tools/lib/x-cases.mjs', 'claudeAsk();\n');
   assert.deepEqual(talkSites(root), ['packages/x/src/new-task.ts',
-    'tools/lib/new-judge.mjs']);
+    'tools/lib/new-judge.mjs', 'tools/lib/x-cases.mjs']);
   const faults = listFaults({ gates: {}, channels: [], noTalk: [] }, root);
-  assert.equal(faults.length, 2);
+  assert.equal(faults.length, 3);
   fs.rmSync(root, { recursive: true, force: true });
 });
 

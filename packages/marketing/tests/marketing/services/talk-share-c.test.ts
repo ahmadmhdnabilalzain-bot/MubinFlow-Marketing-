@@ -12,6 +12,7 @@ import {
   confirmDecisions, confirmed, hold, meetingOf, meetingRig, moveOf,
   setTask, talkOf, talksOf, tasksOf, walk, type Rig,
 } from "./mt1-kit";
+import { runFor } from "./m2a-kit";
 
 /** A meeting whose chair has closed it; the attendees not yet asked. */
 async function proposed(r: Rig) {
@@ -149,6 +150,19 @@ describe("meeting actions: the chair confirms the report", () => {
   });
 });
 
+/** This walk runs the meeting's steps only, so the receivers of the
+ * seeded documents never work: each confirms its own hand-over here. */
+async function receiversConfirm(r: Rig) {
+  const l = await r.ports.store.list(CLIENT, "consult", (c) =>
+    c.channel === "hand-over" && c.state !== "confirmed");
+  for (const { record } of l.ok ? l.records : []) {
+    const h = await runFor(r, record.asker, "start", "consult");
+    const a = await h.host.call("talk_close", { client: CLIENT,
+      talk: record.id, settled: true, words: "Received and usable." });
+    expect(a).toMatchObject({ ok: true });
+  }
+}
+
 describe("through the orchestrator", () => {
   it("ends every talk confirmed and holds nothing", async () => {
     const r = await meetingRig();
@@ -156,6 +170,7 @@ describe("through the orchestrator", () => {
     const w = await walk(r);
     expect(w.ok).toBe(true);
     expect((await meetingOf(r, id)).state).toBe("closed");
+    await receiversConfirm(r);
     expect(await confirmed(r)).toBe(true);
     expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
   });

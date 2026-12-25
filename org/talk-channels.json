@@ -8,7 +8,8 @@
   "app-delivery": [
    "order delivery and close refused while a talk is not confirmed"
   ],
-  "tools": "step record not done and order not delivered while a talk is open"
+  "tools": "step record not done and order not delivered while a talk is open",
+  "floor-write": "the guidelines are not written while a talk is open"
  },
  "channels": [
   {
@@ -164,9 +165,7 @@
    "opener": "any seat that asks instead of doing the work",
    "answerer": "any agent of org/org.json it names",
    "confirm": "the asker: a SETTLED line of its own, or asks again",
-   "sites": [
-    "tools/lib/open-talk.mjs"
-   ]
+   "sites": ["tools/lib/open-talk.mjs"]
   },
   {
    "id": "loop-review",
@@ -308,7 +307,8 @@
     "tools/lib/site-copy-points.mjs",
     "tools/lib/site-doc-file.mjs",
     "tools/site-field-repair.mjs",
-    "tools/lib/site-copy-return.mjs"
+    "tools/lib/site-copy-return.mjs",
+    "tools/lib/site-return-talk.mjs"
    ]
   },
   {
@@ -343,7 +343,8 @@
    "confirm": "the check confirms the proposed edit",
    "sites": [
     "tools/lib/site-legal-language.mjs",
-    "tools/lib/site-legal-offer.mjs"
+    "tools/lib/site-legal-offer.mjs",
+    "tools/lib/site-talk.mjs"
    ]
   },
   {
@@ -432,7 +433,8 @@
     "tools/lib/app-look/directions.mjs",
     "tools/lib/app-look/build.mjs",
     "tools/lib/app-look/review.mjs",
-    "tools/lib/app-look/judging.mjs"
+    "tools/lib/app-look/judging.mjs",
+    "tools/lib/talk-seats.mjs"
    ]
   },
   {
@@ -524,7 +526,8 @@
     "tools/lib/build-match-compare.mjs",
     "tools/lib/build-match-command.mjs",
     "tools/lib/sector-bar-step.mjs",
-    "tools/lib/build-match-step.mjs"
+    "tools/lib/build-match-step.mjs",
+    "tools/lib/build-talk.mjs"
    ]
   },
   {
@@ -948,7 +951,6 @@
     "tools/lib/social-layout.mjs",
     "tools/lib/social-order-seams.mjs",
     "tools/lib/social-order-senior.mjs",
-    "tools/lib/social-order-wiring.mjs",
     "tools/site-build-run.mjs"
    ]
   },
@@ -980,6 +982,43 @@
     "apps/web/src/server/chat-presence.ts",
     "apps/web/src/server/earlier-lines.ts",
     "packages/ai-visibility/src/port.ts"
+   ]
+  },
+  {
+   "why": [
+    "the probe of a row: runs that channel on stand-ins for its test; no",
+    "agent is reached"
+   ],
+   "files": [
+    "tools/talk-probes/app-look.mjs",
+    "tools/talk-probes/comment-reading.mjs",
+    "tools/talk-probes/copy-review.mjs",
+    "tools/talk-probes/document-sheet.mjs",
+    "tools/talk-probes/film-seats.mjs",
+    "tools/talk-probes/page-review.mjs",
+    "tools/talk-probes/picture-judge.mjs",
+    "tools/talk-probes/read-back.mjs"
+   ]
+  },
+  {
+   "why": [
+    "stand-ins, cases or a scenario run of a tool: every seat in it is",
+    "scripted"
+   ],
+   "files": [
+    "tools/gen-loop-session-scenario.mjs",
+    "tools/lib/app-look/standin.mjs",
+    "tools/lib/comment-reading-cases.mjs",
+    "tools/lib/concept-testkit.mjs",
+    "tools/lib/gen-loop-open-testkit.mjs",
+    "tools/lib/motion-model-testkit.mjs",
+    "tools/lib/open-talk-testkit.mjs",
+    "tools/lib/social-layout-lift-cases.mjs",
+    "tools/lib/social-motion-files-film-cases.mjs",
+    "tools/lib/social-seat-guides-cases.mjs",
+    "tools/meaning-check-scenario.mjs",
+    "tools/prompt-door-make-scenario.mjs",
+    "tools/prompt-door-scenario.mjs"
    ]
   }
  ]
