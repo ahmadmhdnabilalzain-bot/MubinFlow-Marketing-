@@ -93,6 +93,7 @@ function filming() {
   const asked = [];
   const talk = talks(dir);
   let serial = 0;
+  // a held film is thrown: the run ends, and the next one starts over
   const go = () => makeGenFilm({ w: { film: FILM }, plate: Buffer.from('p'),
     id: 'p1', dir, d: { ...fakePorts([]), talk,
       shot: async (a) => { bought.push(a);
@@ -100,7 +101,8 @@ function filming() {
       direct: async (a) => { asked.push(a);
         return { scene: `a baker at the oven, ${asked.length}` }; },
       looksReal: async () => ({ believed: false, change: 'waxy skin',
-        words: 'The skin is waxy.' }) } });
+        words: 'The skin is waxy.' }) } })
+    .catch((e) => { if (!e.held) throw e; });
   return { dir, bought, asked, go };
 }
 

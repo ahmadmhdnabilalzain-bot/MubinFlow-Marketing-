@@ -159,14 +159,14 @@ test('the judge\'s no is a talk that only the judge\'s yes ends',
   });
 
 /** The stop without the words on how a person releases a take. */
-const said = (got) => got.error?.message.split('; no further take')[0];
+const said = (got) => got.error?.message.split(' No further take')[0];
 
 // a person where none may be is a hard rule: the take is out, unargued
 test('a place shot with people twice stops, with no talk and no ruling',
   async () => {
     const got = await place([true, true], () => no('People again.'));
     assert.equal(said(got),
-      'the scene asked with nobody in it still shows people');
+      'The scene asked with nobody in it still shows people.');
     assert.match(got.error.message, /may release one in .*releases\.json/);
     assert.deepEqual(got.talks, []);
     assert.equal(got.bought, 2);
@@ -236,7 +236,7 @@ test('a judge\'s no on the last take goes to the manager, no third take',
   async () => {
     const got = await place([false, true], () => no('A hand at the edge.'));
     assert.equal(said(got),
-      'the judge did not confirm the scene; ruled: No person.');
+      'The judge did not confirm the scene; ruled: No person.');
     assert.equal(got.talks[0].state, 'confirmed');
     assert.equal(got.bought, 2);
     const again = await place([false, true], () => no('x'), got.dir);

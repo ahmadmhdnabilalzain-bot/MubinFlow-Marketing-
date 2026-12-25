@@ -14,5 +14,5 @@ export const heldRow = ({ order = null, matter, seat, why, at }) => ({
 
 /** The error that ends a held run: no caller may take it for a result. */
 export const heldError = (row, how) => Object.assign(
-  new Error(how ? `${row.why} ${how}` : row.why),
+  new Error(how ? `${row.why} ${sentence(how)}` : row.why),
   { held: row, unprepared: true });
