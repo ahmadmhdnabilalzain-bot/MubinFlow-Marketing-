@@ -152,7 +152,8 @@ async function talkOf(d: MarketingMockupDeps, i: MarketingMockupInput,
     words, mended: i.words, handed: i.words,
     ...(i.words === undefined
       ? { event: `the mockup, round ${i.round}, was made` } : {}),
-    open: falls.length === 0 ? null : falls.map((f) =>
-      `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") }, d.seats);
+    open: falls.length === 0 ? null : words,
+    ...(falls.length === 0 ? {} : { found: falls.map((f) =>
+      `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") }) }, d.seats);
   return talk ? { talk } : {};
 }

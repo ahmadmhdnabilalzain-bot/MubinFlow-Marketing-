@@ -6,6 +6,7 @@ import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
 import { liftFor } from './review-lift.mjs';
 import { docOf, runStep, specOf } from './make-util.mjs';
 import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
+import { ownOf } from './make-text.mjs';
 import { taskOf } from './make-host.mjs';
 
 export async function submitBuilt(w, artifact, document, base,
@@ -50,7 +51,8 @@ export async function reviewRuns(w, artifact, base, deps) {
     if (e.status !== 'in-review'
       || e.reviews.some((r) => r.by === agent)) continue;
     const r = await runStep(w, specOf(w, base, { agent, kind: 'review',
-      artifact, version: e.version, builtFrom: [{ artifact,
+      artifact, version: e.version, returned: ownOf(e, agent),
+      builtFrom: [{ artifact,
         version: e.version }] }), deps);
     if (!r.ok) return `make-run-failed: ${agent}: ${r.why}`;
   }
