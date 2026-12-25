@@ -45,6 +45,14 @@ export const seatSay = (ask, channel) => async (seat, system, task) =>
   (await ask({ channel, model: modelOfSeat(seat), role: seat,
     step: 'review', system: `${seatSystem(seat)} ${system}`, task })).text;
 
+/** The ruling and each side's word that it has it, asked of the seats. */
+export const ruleAndHave = (say) => ({
+  rule: (t) => say(t.ruler, `${DATA} ${FORM.rule}`, dataOf({
+    about: t.question,
+    turns: (t.turns ?? []).map((x) => ({ by: x.by, said: x.text })) })),
+  have: (who, t) => say(who, `${DATA} ${FORM.have}`,
+    dataOf({ ruling: t.answer })) });
+
 /** One talk whose every move is a seat's own call. `read` replaces the
  * confirmation call where the opener reads the work again anyway, and
  * `rule` the ruling call where the ruling must say more than words. */

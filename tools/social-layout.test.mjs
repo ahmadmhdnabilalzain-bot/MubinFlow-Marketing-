@@ -53,7 +53,8 @@ test('the owner\'s lift for social-design by the graphic designer, and '
   assert.equal(g.none, 'review held (4ts)');
   assert.equal(g.wrong, 'review held (4ts)');
   assert.equal(g.lifted, '{"v":1}');
+  // the reviewer's point ends on their own confirmation
   assert.deepEqual(g.calls.map((c) => c.step), ['draft', 'review',
-    'adjust']);
+    'adjust', 'confirm']);
   assert.deepEqual(g.calls[1].files, ['photograph.png']);
 });

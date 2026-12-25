@@ -67,20 +67,19 @@ function nextId(talks, base) {
  * stop is final: no new talk is opened over it. `look()` ->
  * { settled, words } is the opener's reading of the version that stands;
  * `up` is upSeats(). */
-export async function judgeTalk(talks, { base, look, remake, up, ...spec }) {
+export async function judgeTalk(talks, { base, look, remake, up, handed,
+  ...spec }) {
   const had = latestTalk(talks, base);
   if (had?.state === 'confirmed' && ruledStop(had)) return had;
   const id = nextId(talks, base);
   // a later run brings the new version of a talk left open
   let arrived = talks.find((t) => t.id === id)?.state === 'open';
   const again = async () => {
-    if (remake) {
-      await remake();
-      return AGAIN;
-    }
+    // a maker that says nothing may hand back the fact as { event }
+    if (remake) return (await remake()) ?? AGAIN;
     if (!arrived) return LATER;
     arrived = false;
-    return AGAIN;
+    return handed ? { event: handed } : AGAIN;
   };
   await settle(talks, { ...spec, ...up, id, read: look, again });
   return talks.find((t) => t.id === id);
