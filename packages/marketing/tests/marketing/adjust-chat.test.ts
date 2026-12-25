@@ -17,6 +17,7 @@ import {
 } from "@payroll/contract";
 import { passFloor } from "./floor-kit";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
+import { createCited } from "./services/inputs-kit";
 
 const OP = "operator-own", C = "rimal-cafe";
 const op = { kind: "agent", id: "operations-manager" } as const;
@@ -40,7 +41,7 @@ async function world(build = true) {
   if (build) {
     const f = loadFixture("website-build");
     const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-    const r = await store.create(C, "document", { client: C,
+    const r = await createCited(store, C, { client: C,
       jobNumber: job, envelope: { ...base, client: C, version: 40,
         status: "signed-off", signOff: { by: "operations-manager",
           date: "2027-07-01" } }, body: f["body"] } as never);

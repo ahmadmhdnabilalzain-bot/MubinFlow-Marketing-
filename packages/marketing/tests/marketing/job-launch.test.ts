@@ -15,6 +15,7 @@ import {
 import { passFloor } from "./floor-kit";
 import { REQUIRED_CHECKS } from "@payroll/marketing-site-check/bar";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
+import { createCited } from "./services/inputs-kit";
 
 // The pack example builds from versions up to 9, so ours start at 10.
 const V1 = 10, V2 = 11;
@@ -44,7 +45,7 @@ type W = Awaited<ReturnType<typeof world>>;
 
 async function build(w: W, version: number) {
   const b = loadFixture("website-build");
-  const r = await w.store.create(C, "document", { client: C,
+  const r = await createCited(w.store, C, { client: C,
     jobNumber: w.job, envelope: { ...b["envelope"], client: C, version },
     body: b["body"] } as never);
   expect(r.ok ? "" : r.message).toBe("");

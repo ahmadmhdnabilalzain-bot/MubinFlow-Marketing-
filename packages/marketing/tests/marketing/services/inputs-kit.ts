@@ -120,3 +120,10 @@ export async function fileCited(store: Store, client: string,
     RIG.job = was;
   }
 }
+
+/** A document a test writes itself, what it cites filed first. */
+export async function createCited(store: Store, client: string,
+  record: never) {
+  await fileCited(store, client, record);
+  return store.create(client, "document", record);
+}
