@@ -30,7 +30,7 @@ Expected: LCP counts img, SVG image, video poster, background image and text
 File: library/w3/first-frame-and-gates.md
 
 ### Q4
-Size and timing limits for a consent layer, a newsletter pop-up and a region
+Size and timing limits for a consent layer, a sign-up pop-up and a region
 question?
 Expected: Consent: a bottom bar of at most 20 per cent of the viewport. Pop-up:
   waits until the second page or 50 per cent scroll. Region question: a line in

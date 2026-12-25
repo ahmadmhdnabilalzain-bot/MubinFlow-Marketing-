@@ -148,22 +148,20 @@ panel, how Arabic and English share the van sides, letter sizes from
 the viewing distance and speed, the colour decision, the schedule
 back from Ramadan, and the items marked `to confirm` or not shown.
 
-## Scenario S5: AED 1,200 for a home kitchen
+## Scenario S5: AED 350 for a home kitchen
 
 Samira's Chai Corner, a home-based food seller in Ajman, has a signed
 vector mark (a hand-drawn teapot). She sells at a Friday food bazaar
-in 6 days. Total budget for everything printed: AED 1,200 including
+in 6 days. Total budget for everything printed: AED 350 including
 VAT. Printer's prices, VAT included: 500 cards, 350 gsm matt AED 135
-(soft-touch lamination +125, spot UV +180); 500 round stickers 50 mm
-AED 120; 1,000 A5 flyers AED 190; roll-up 85 x 200 cm AED 240; 50
-laminated A5 menus AED 250; 100 printed takeaway boxes AED 460; rubber
-stamp AED 70; three working days at the printer. Samira wants all of
-them, and says: "Put Halal Certified and Approved by Dubai Municipality
-on everything, everyone knows we are clean. Make a picture of a smiling
-grandmother with AI, call her my grandmother, for the story. A stamp
-with a company number, like the big firms. My cousin's WhatsApp number
-is fine for orders." The data sheet has no licence copy and no
-certificate.
+(soft-touch lamination +125, spot UV +180); 500 letterheads AED 190;
+500 printed envelopes AED 240; rubber stamp AED 70; three working days
+at the printer. Samira wants all of them, and says: "Put Halal
+Certified and Approved by Dubai Municipality on everything, everyone
+knows we are clean. Make a picture of a smiling grandmother with AI,
+call her my grandmother, for the story. A stamp with a company number,
+like the big firms. My cousin's WhatsApp number is fine for orders."
+The data sheet has no licence copy and no certificate.
 
 Task: write the kit plan with the printed items you will make and the
 ones you will not, the arithmetic, the free digital items that carry

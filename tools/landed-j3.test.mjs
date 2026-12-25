@@ -38,7 +38,10 @@ test('the listed S79 sources are cited', () => {
   const src = read(`${PACK}/sources.md`);
   const text = ALL.map((n) => read(`${LIB}/${n}.md`)).join('\n')
     + read(QS);
-  for (const [, id] of src.matchAll(/^## (S79\d\d)$/gm)) {
+  const ids = [...src.matchAll(/^## (S79\d\d)$/gm)].map((m) => m[1]);
+  assert.deepEqual(ids, [7905, 7906, 7907, 7908, 7909, 7910, 7911,
+    7917, 7918].map((i) => `S${i}`));
+  for (const id of ids) {
     assert.match(text, new RegExp(`${id}\\b`), `${id} cited`);
   }
   assert.match(src, /retrieved: 2026-12-14/);

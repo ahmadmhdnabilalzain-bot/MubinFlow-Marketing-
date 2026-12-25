@@ -14,11 +14,11 @@ Expected: The sign is encoded as U+20C3 only from Unicode 18.0, so the device
 File: money.md
 
 ### Q2 (selection)
-A client wants dirham prices on a web page, an email and a printed brochure.
+A client wants dirham prices on a web page, an email and a printed letterhead.
 Which form for each, and why?
 
 Expected: Web and email: 'AED 120', since text must survive any device.
-  Brochure with controlled fonts: the symbol is allowed. Arabic copy: the
+  Letterhead with controlled fonts: the symbol is allowed. Arabic copy: the
   amount then 'درهم'. One style per asset.
 
 File: money.md

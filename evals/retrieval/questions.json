@@ -170,7 +170,7 @@
     "id": "lg-19", "type": "paraphrase", "step": "make",
     "service": "logo-and-identity",
     "q": [
-      "The client has no certificate, yet the brochure copy",
+      "The client has no certificate, yet the website copy",
       "mentions permitted food; what do we write?"
     ],
     "expect": ["c32dd7aeeb38"]
@@ -241,14 +241,14 @@
     "expect": ["8817b71505d4"]
   },
   {
-    "id": "lg-27", "type": "none", "step": "make",
+    "id": "lg-27", "type": "paraphrase", "step": "make",
     "service": "logo-and-identity",
     "filters": {"kind":"brand-kit"},
     "q": [
-      "A leaflet folded in three that walks an importer's customer",
-      "from order to doorstep"
+      "What weight and grain should the letter paper be so it",
+      "folds cleanly?"
     ],
-    "expect": ["b4a99666c4ee"]
+    "expect": ["7c58fb22ce8a"]
   },
   {
     "id": "lg-28", "type": "none", "step": "make",
@@ -637,10 +637,10 @@
     "id": "cm-13", "type": "paraphrase", "step": "make",
     "service": "social-campaigns",
     "q": [
-      "Which billboard format is best when we want a reveal of the",
-      "new product?"
+      "Which LinkedIn ad lets people swipe through a document",
+      "in the feed?"
     ],
-    "expect": ["bde089997c81"]
+    "expect": ["b18cee792ca7"]
   },
   {
     "id": "cm-14", "type": "paraphrase", "step": "make",
@@ -1669,10 +1669,10 @@
     "service": "logo-and-identity",
     "filters": {"kind":"brand-kit"},
     "q": [
-      "Which codes cover clinics, schools and hotels in the",
-      "brochure patterns?"
+      "Which card designs put a pattern on the front and keep",
+      "the back plain?"
     ],
-    "expect": ["1a9e0196c755"]
+    "expect": ["479ba9c0cce0"]
   },
   {
     "id": "nl-09", "type": "paraphrase", "step": "make",
@@ -1748,8 +1748,8 @@
     "id": "nl-17", "type": "paraphrase", "step": "make",
     "service": "social-campaigns",
     "q": [
-      "A billboard slot is fixed by the seller; how do we fit the",
-      "client's approval before it?"
+      "A paid ad slot is fixed by the platform; how do we fit",
+      "the client's approval before it?"
     ],
     "expect": ["6108e325fbae"]
   },

@@ -133,3 +133,4 @@ with a narrow tolerance needs the offset card as the reference.
   proof. Not spot inks: no brand-critical flat colour.
 - Sixty embroidered polos in dark green: a physical thread swatch
   against the Pantone chip. Not an on-screen thread preview.
+The agent writes why this proof fits and why not the nearest one.

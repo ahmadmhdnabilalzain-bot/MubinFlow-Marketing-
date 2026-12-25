@@ -88,10 +88,9 @@ the one Connect button; never run a shared login to a person's profile.
 File: playbooks/platform-linkedin.md
 
 ### D1-Q10 (basic)
-How many newsletters can a LinkedIn author hold at once and what wait applies
-after creating or deleting one?
+How far ahead can a LinkedIn Page post be scheduled?
 
-Expected: Five at once; two weeks before creating a new one.
+Expected: From 1 hour to 3 months ahead.
 
 File: playbooks/platform-linkedin.md
 

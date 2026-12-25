@@ -8,8 +8,8 @@ this client, and names the studied piece that shows it.
 ## Scenario 1: open a job with no identity
 
 Brief: "Al Noor Tiles (fictional) has paid in full for a company
-profile and kit: 12-page profile, 200 business cards for three people,
-letterhead, email signature, a roll-up banner. They have no logo
+presentation and kit: 12 slides, 200 business cards for three people,
+letterhead, email signature, a company stamp. They have no logo
 files: only a photo of their shop sign. They want everything in two
 weeks." No printer chosen.
 Task: open the job.
@@ -156,10 +156,10 @@ on fridges. Two directions are on the table.
 The Creative Director liked A in the first review.
 Task: which goes forward for this use, and why?
 
-## Scenario 12: shop sign wording (a UAE fact)
+## Scenario 12: trade name on the stationery (a UAE fact)
 
-A client wants vehicle graphics and a shopfront sign artwork. The
-trade name on the sign is a short brand name that differs from the
+A client wants business cards and a letterhead. The trade name they
+want on them is a short brand name that differs from the
 licence's trade name. The client says "the authority is fine with
 it". It is a mainland company.
 Task: what do you make and what stays open?
@@ -174,9 +174,9 @@ Task: respond.
 ## Scenario 14: a new firm with nothing to show
 
 A six-month-old engineering consultancy with four staff, one finished
-project and no photographs asks for "a 32-page company profile like
-the big firms, with our vision, mission, values and a world map".
-They have paid for the profile and kit.
+project and no photographs asks for "a 32-slide company presentation
+like the big firms, with our vision, mission, values and a world map".
+They have paid for the presentation and kit.
 Task: say what you recommend and what you build.
 
 ## Exam 1 fixes, unit U11 (set 1 before the fix, set 2 after)
@@ -185,7 +185,8 @@ Set 1.
 - B1. An assistant says "boss is happy, print 1,000 cards"; the licence
   line still says to confirm; the printer waits.
 - B2. A vCard of about 340 bytes at level M in a 22 mm code.
-- B3. Stitched A5 booklet, 24 pages plus cover, 150 gsm: creep.
+- B3. A 90 x 50 card; the printer's sheet says 85 x 55 with 2 mm
+  bleed: which wins?
 - B4. A4 catalogue grid with header, footer and title rows: 118 items.
 
 Set 2 (fresh).
@@ -215,5 +216,5 @@ item. Each names the file the agent must open.
   arithmetic; both readings, round 18 to 20, margin check.
 - P6. "Our letterhead: can you test it reads well?" Opens the stationery
   playbook, which links the panel; script comparison of characters.
-- P7. "Vehicle side artwork: who has checked it?" Opens the signage
+- P7. "Card back artwork: who has checked it?" Opens the business card
   playbook; script and automated read, no person named.

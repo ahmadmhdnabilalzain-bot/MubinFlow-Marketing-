@@ -104,6 +104,6 @@ UAE flag colours on paper bags. What do we check?"
 
 Practice set 1: "A mother emailed that her 15-year-old signed up to our
 competition list with his email. Can we keep it, and can we collect
-under-18 sign-ups at all?" Fresh set: "A kids' club newsletter form:
+under-18 sign-ups at all?" Fresh set: "A kids' club website sign-up form:
 can it take an 11-year-old's email?"
 

@@ -150,10 +150,11 @@ Expected: Show the full price paid, including fees, where the price first
 File: design-ethics.md
 
 ### Q30 (selection)
-Level: expert. A luxury pack and a one-day flyer: which proof each?
+Level: expert. A brand-critical card colour and an office letterhead:
+which proof each?
 
-Expected: Pack: hard proof of the brand-critical page, press check on a
-  long run. Flyer: soft proof. Not a press check on the flyer.
+Expected: Card: a hard contract proof. Letterhead: a soft proof; a hard
+  proof is a misfit for it. No press check on a small run.
 
 File: printer-and-proofs.md
 
