@@ -29482,12 +29482,11 @@
    "words": [
     "* longer one is sent back to the agent, never cut. */"
    ],
-   "check": "code",
-   "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/intake-reade",
-     "r-stories.test.ts"
-    ]
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -29568,11 +29567,11 @@
    "evidence": [
     [
      "packages/marketing/tests/marketing/services/intake-repla",
-     "y-nothing.test.ts"
+     "y.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-repla",
-     "y.test.ts"
+     "packages/marketing/tests/marketing/services/intake-walk.",
+     "test.ts"
     ]
    ]
   },
@@ -29799,8 +29798,8 @@
      "list.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-reade",
-     "r-logo-first.test.ts"
+     "packages/marketing/tests/marketing/services/intake-ways.",
+     "test.ts"
     ]
    ]
   },
