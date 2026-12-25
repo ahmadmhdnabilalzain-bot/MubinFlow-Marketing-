@@ -6,7 +6,6 @@
 // `barCompareProblems` is the one decision on whether a version may be
 // approved; the flow's approve and the app's approve both reach it
 // through the build match.
-import { ruledOn } from './build-ruled.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
@@ -153,7 +152,7 @@ export function barCompareProblems(order, version, orderFile) {
   if (last.row !== bar.row.id) {
     out.push('sector bar: compared with another sector\'s references');
   }
-  if (last.weaker && !ruledOn(order, 'bar-compare', last.record)) {
+  if (last.weaker) {
     out.push(`sector bar: version ${version} is below the middle of its `
       + `references or fails a point: ${list(last.returns)
         .map((r) => r.why).join('; ')}`);
@@ -173,7 +172,6 @@ export function barDue(order, orderFile) {
   if (!build) return false;
   const last = list(order.barCompare).findLast((e) =>
     e.record === build.stamp);
-  return !last || (last.weaker
-    && !ruledOn(order, 'bar-compare', build.stamp)) || Boolean(orderFile
+  return !last || last.weaker || Boolean(orderFile
     && buildOf(order, orderFile)?.sha256 !== last.build?.sha256);
 }

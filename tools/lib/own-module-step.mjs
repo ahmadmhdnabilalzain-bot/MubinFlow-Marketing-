@@ -7,7 +7,7 @@ import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels, reviewHeld } from './gen-loop-config.mjs';
 import { jsonOf, parseReview } from './gen-loop-record.mjs';
-import { judgeTalk, meteredSay, ruledStop, talksAt, TriesSpent, upSeats }
+import { judgeTalk, meteredSay, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
 import { dirOf } from './make-util.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
@@ -120,12 +120,7 @@ async function moduleTalk(run, first, kept) {
     opener: 'quality-reviewer', answerer: 'web-developer',
     about: first.need.what, answer: first.code, look, save: kept.save,
     remake: async () => {
-      try { now = await remade(run, first.need, faults); } catch (e) {
-        if (!e.faults) throw e;
-        // no try left: the last module the page took stands for the ruling
-        inject(run.file, now.id, now.js);
-        throw new TriesSpent(e.message);
-      }
+      now = await remade(run, first.need, faults);
     },
     up: upSeats(meteredSay({ job: ctx.jobNumber, root: deps.jobsRoot,
       step: 'website-interaction-module', door: deps.ask ?? claudeAsk })) });

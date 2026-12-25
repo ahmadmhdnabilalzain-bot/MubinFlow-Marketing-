@@ -8,7 +8,6 @@
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { repair } from './build-match-step.mjs';
-import { ruledOn } from './build-ruled.mjs';
 import { buildTalks, ranked } from './build-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
@@ -124,8 +123,8 @@ const tries = (order, kind, stamp) => list(order.barTries).filter((t) =>
   t.kind === kind && (!stamp || t.record === stamp)).length;
 
 /** The talk brought up to the latest comparison on file. */
-const heard = (ctx, how) => buildTalks(ctx, 'bar-compare',
-  ranked(list(readOrder(ctx.file).barCompare).at(-1)), how);
+const heard = (ctx) => buildTalks(ctx, 'bar-compare',
+  ranked(list(readOrder(ctx.file).barCompare).at(-1)));
 
 /** The builder's reasons mend the build; { out } ends the step. */
 async function sendBack(ctx, entry) {
@@ -134,13 +133,6 @@ async function sendBack(ctx, entry) {
     + `references or fails a point (${reasons(entry)})`;
   if (!ctx.maker || mine.length === 0
     || tries(readOrder(ctx.file), 'repair') >= BAR_REPAIRS) {
-    // the repairs spent on a comparison: the manager rules
-    if (entry.record && ctx.maker && mine.length > 0) {
-      await heard(ctx, { spent: true });
-      if (ruledOn(readOrder(ctx.file), 'bar-compare', entry.record)) {
-        return { ok: true };
-      }
-    }
     return failed(`${why}; it goes back to the seats named`);
   }
   note(ctx.file, 'repair');
