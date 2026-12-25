@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T08:41Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T08:43Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -16,16 +16,16 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   f27dec91, now joining D 1af8d745, E 43f32321, F 33a3cd78, H 38340093, N
-   362d91d8, K e507a611, p1 ef8e836a, web c340b2a5; at its next hash
-   dispatch check.yml. Tools reviewer 2eyGofKkN6RMWLfFJC keeps the table
+   24dee599 (GitHub run 51757036304, two reds known: talks.mjs:102 is J's,
+   p2-reviews third return the core's); next E 43f32321, H 38340093, web
+   2259b9cd, D's old records. Tools reviewer 2eyGofKkN6RMWLfFJC keeps the table
    (accepted: casting, lettering, R4, R6, R7). SENT BACK: C w-talks-c3
    07ea86c7 (copy review, screen choice), B w-talks-b3 82e55190, web R16. G
    by hash only, J's talks shape. Two paid pictures a card IN ALL (4k); no
    talk buys more makes than `main`. RULE: code writes no words for an
    agent. Then FROZEN: Q journeys, P count of calls, R reads the join.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` f0405dd6, GitHub run 51756154791 going. Sixteen
+   `w-services-only-five` 361f4b78 (f0405dd6 in GitHub run 51756154791). Sixteen
    promises the code did not keep are being mended on that base: logo T
    2gMXHuAxpNHLcRSbgh, search 2ehDAU9eN2GumQaRnf, social
    2fJsWnxv1b2qqWE2mW, website 2dcDznHVwUcBBfXqFQ; judged by
