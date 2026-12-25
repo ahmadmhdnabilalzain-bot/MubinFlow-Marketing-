@@ -116,7 +116,9 @@ export async function shootJudged(ports) {
   const held = ports.gate?.();
   // a ruled work whose inputs changed buys nothing unasked either
   if (held?.order && !held.releases && !ports.files?.filed?.('first')) {
-    throw new Error(`ruled: ${held.order}; ${held.how}`);
+    const why = `ruled: ${held.order}`;
+    const row = ports.held?.(why);
+    throw row ? heldError(row, held.how) : new Error(`${why}; ${held.how}`);
   }
   let t = await run('first', () => ports.first(held?.order),
     { carried: held?.order });

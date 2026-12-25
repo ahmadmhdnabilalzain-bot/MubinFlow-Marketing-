@@ -52,10 +52,13 @@ const stands = () => ({ premake: openGate(), check: {},
   judge: async () => ({ believed: false, change: 'waxy', words: 'Waxy.' }),
   run: async () => ({ ok: true, files: [Buffer.from('p')], cost: 1 }) });
 
-function door(dir) {
-  const model = fakeModel({ talk: (c) => (String(c.task).includes('"stands"')
-    ? ruled('Hands only.', false) : had('I have it.')) });
-  return falDoor({ ...stands(), job: 'C-0001-J001', dir,
+function door(dir, more = {}) {
+  const said = (task) => (task.includes('"stands"')
+    ? ruled('Hands only.', false) : task.includes('"settled"')
+      ? JSON.stringify({ settled: false, words: 'Waxy.' })
+      : had('I have it.'));
+  const model = fakeModel({ talk: (c) => said(String(c.task)) });
+  return falDoor({ ...stands(), ...more, job: 'C-0001-J001', dir,
     ask: (c) => model({ ...c, segments: [...String(c.carried).matchAll(
       /## segment (\S+)/g)].map((m) => ({ id: m[1] })) }) });
 }
@@ -108,4 +111,32 @@ test('4k: the stand-in picture never takes a held run for finished',
         sex: 'woman', age: 34, dress: 'casual-modest', people: true,
         under21: false }) }),
       ask: async () => { throw heldError(row); } }), /It is held\./);
+  });
+
+const { shootJudged } = await import('./lib/people-shoot.mjs');
+
+test('4k: a shot stopped by an earlier ruling is a held run too', async () => {
+  const gate = () => ({ order: 'Hands only.', releases: 0, kinds: [],
+    how: 'no further take is bought' });
+  const take = async () => assert.fail('a take was bought');
+  await assert.rejects(shootJudged({ first: take, fresh: take, change: take,
+    faceless: take, judge: take, gate, files: { filed: () => false },
+    held: (why) => heldRow({ matter: 'm', seat: 's', why, at: 'a' }) }),
+  (e) => !!e.held && /Ruled: Hands only\./.test(e.message));
+});
+
+test('4k: a scene held under a ruling says so again as a held run',
+  async () => {
+    const dir = tmp();
+    // code passes the take and the judge says no, so the manager rules
+    const empty = { look: async () => ({ ok: true, youngest: 'nobody' }) };
+    const run = () => door(dir, empty).make({ prompt: 'a desk', ratio: '4:5',
+      people: false }).catch((e) => e);
+    const first = await run();
+    // the filed takes are of other inputs now: nothing is replayed
+    fs.rmSync(path.join(dir, 'takes'), { recursive: true });
+    const again = await run();
+    // one record a work: the second run ends with the first's sentence
+    assert.deepEqual(again.held, first.held);
+    assert.ok(again.held, again.message);
   });

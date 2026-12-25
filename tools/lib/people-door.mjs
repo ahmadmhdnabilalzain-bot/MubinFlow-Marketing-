@@ -97,8 +97,8 @@ export async function placeShot(o, { prompt, uploads = [] }) {
   const takes = [];
   const held = talk.gate(key);
   if (held.order && !held.releases && !files.filed?.('place')) {
-    throw new Error(`the scene is held under a ruling: ${held.order}; ${
-      held.how}`);
+    throw heldError(talk.told({ key,
+      why: `the scene is held under a ruling: ${held.order}` }), held.how);
   }
   const turns = [['place', ''], ['place-again', EMPTY_WORDS],
     ...Array.from({ length: held.releases }, (_, n) =>
