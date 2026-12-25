@@ -6,8 +6,8 @@
 // give every seat's words; none is written for an agent.
 import type { MarketingTalkChannel } from "@payroll/contract";
 import {
-  marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkEvent,
+  marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
+  marketingTalkConfirm, marketingTalkEvent,
   marketingTalkDue, marketingTalkOpen, marketingTalkRefused,
   marketingTalkRule,
   marketingTalkRuler,
@@ -26,7 +26,11 @@ export type MarketingTalkSeats = {
    * callers not yet moved to the flag. */
   rule: (t: MarketingTalk) => Promise<string | MarketingTalkRuling>;
   have: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
+  /** The maker takes a ruling against its piece on as work, or does not.
+   * Without this the ruled talk stays as it is. */
+  take?: (t: MarketingTalk) => Promise<MarketingTalkTake>;
 };
+export type MarketingTalkTake = { takes: boolean; words: string };
 /** The ruler's words, and whether the work stands as it is. */
 export type MarketingTalkRuling = { stands: boolean; words: string };
 /** What a side says of a ruling shown to it. */
@@ -77,6 +81,53 @@ const measured = (t: MarketingTalk, v: MarketingTalkVerdict) =>
   spoke(v.found)
     ? marketingTalkEvent(t, v.answerer, clip(v.found), v.at) : t;
 
+const TAKES = "Takes the ruling: ";
+type Turn = NonNullable<MarketingTalk["turns"]>[number]
+  & { released?: boolean; refusal?: boolean };
+
+/** The turns since a person last released the talk. */
+function sinceRelease(t: MarketingTalk): Turn[] {
+  const turns = (t.turns ?? []) as Turn[];
+  return turns.slice(turns.map((x) => x.released === true)
+    .lastIndexOf(true) + 1);
+}
+const stuck = (t: MarketingTalk) => sinceRelease(t).some((x) => x.refusal);
+const taken = (t: MarketingTalk) => sinceRelease(t)
+  .some((x) => x.text.startsWith(TAKES));
+
+/** A fact filed on a talk the ruling has already ended. */
+function note(t: MarketingTalk, by: string, words: string, at: string,
+  more: { refusal?: boolean } = {}): MarketingTalk {
+  const turn = { by, kind: "event", text: clip(words), at, ...more };
+  return { ...t, turns: [...t.turns ?? [], turn as Turn] };
+}
+
+/** `t` held until a person releases it, for `words`. */
+const hold = (t: MarketingTalk, by: string, words: string, at: string) =>
+  note(t, by, words, at, { refusal: true });
+
+/** A ruling against the piece, put to its maker as work, once. */
+export async function marketingTalkTake(t: MarketingTalk,
+  seats: MarketingTalkSeats, at: string): Promise<MarketingTalk> {
+  if (!seats.take || !marketingTalkDue(t) || stuck(t) || taken(t)) return t;
+  const got = await seats.take(t);
+  return got.takes && spoke(got.words)
+    ? note(t, t.to, TAKES + clip(got.words, 500), at)
+    : hold(t, t.to, `${t.to} did not take the ruling: ${got.words}`, at);
+}
+
+/** The judge's reading of the piece the maker worked on again: its yes
+ * in its own words ends the matter, its no holds it. */
+function reread(t: MarketingTalk, v: MarketingTalkVerdict): MarketingTalk {
+  const fresh = [v.mended, v.handed, v.event].some((x) => x !== undefined);
+  if (!taken(t) || stuck(t) || !fresh) return t;
+  if (v.open !== null) return hold(t, t.asker, v.open, v.at);
+  if (!spoke(v.words)) return t;
+  return took(marketingTalkActed(
+    note(t, t.asker, v.words, v.at),
+    { event: "New work came on the ruling." }, v.at));
+}
+
 /** One verdict of the opener over its matter. Undefined: nothing was
  * ever open, so there is nothing to confirm. */
 export function marketingTalkVerdict(was: MarketingTalk | undefined,
@@ -85,6 +136,7 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
   if (v.open !== null && spoke(v.found) && !spoke(v.open)) {
     throw new Error(`talk ${v.id}: ${v.opener} gave no words`);
   }
+  if (was !== undefined && marketingTalkDue(was)) return reread(was, v);
   let t = was?.state === "confirmed" ? undefined : was;
   if (t === undefined) {
     const start = { id: v.id, client: v.client, channel: v.channel,
@@ -157,7 +209,8 @@ export async function marketingTalkUp(was: MarketingTalk,
   seats: MarketingTalkSeats, now: () => string,
   keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
   let t = was;
-  if (t.ruler === undefined || t.state === "confirmed") return t;
+  if (t.ruler === undefined) return t;
+  if (t.state === "confirmed") return marketingTalkTake(t, seats, now());
   if (!t.turns?.some((x) => x.kind === "ruling")) {
     const by = t.ruler;
     const r = await ruling(t, seats);
@@ -171,7 +224,7 @@ export async function marketingTalkUp(was: MarketingTalk,
     t = took(move(t, who, got.words, now()));
     await keep(t);
   }
-  return t;
+  return marketingTalkTake(t, seats, now());
 }
 
 /** One verdict, kept on the shelf, and taken up where it goes up. */

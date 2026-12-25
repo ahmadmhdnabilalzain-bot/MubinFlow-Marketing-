@@ -9,7 +9,8 @@ import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { repair } from './build-match-step.mjs';
 import { ruledOn } from './build-ruled.mjs';
-import { buildRuled, buildTalks, ranked } from './build-talk.mjs';
+import { buildRuled, buildTalks, owedRuling, ranked, withRuling }
+  from './build-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
@@ -21,6 +22,7 @@ import { heldWhy } from './picture-judge.mjs';
 import { seatModel } from './floor-run.mjs';
 import { barFor } from './sector-bar.mjs';
 import { builtDepthProblems } from './sector-bar-depth.mjs';
+import { pageHeld } from './page-review-talk.mjs';
 import { pageReviewDue, pageReviewStep } from './page-review.mjs';
 import { barDue, blindSet, combineDuels, compareTask, enough, oursAlone,
   POINTS_TASK, readPoints, readRanking, verdictOf }
@@ -127,9 +129,13 @@ const tries = (order, kind, stamp) => list(order.barTries).filter((t) =>
 const heard = (ctx) => buildTalks(ctx, 'bar-compare',
   ranked(list(readOrder(ctx.file).barCompare).at(-1)));
 
-/** No further build: the open talks are ruled. */
-const ruled = (ctx, why) => buildRuled(ctx, 'bar-compare',
-  `No further build will be made: ${why}.`);
+const repairsLeft = (ctx) => tries(readOrder(ctx.file), 'repair')
+  < BAR_REPAIRS;
+/** The open talks are ruled; a repair still to be paid for is said so. */
+const ruled = (ctx, why) => (ctx.maker && repairsLeft(ctx)
+  ? buildRuled(ctx, 'bar-compare', `The builder has not repaired it: ${why}. `
+    + 'One more build follows your ruling.', true)
+  : buildRuled(ctx, 'bar-compare', `No further build will be made: ${why}.`));
 /** True where the manager ruled that this compared build goes on. */
 const passed = (ctx, entry) => ruledOn(readOrder(ctx.file), 'bar-compare',
   entry.record);
@@ -139,17 +145,19 @@ async function sendBack(ctx, entry) {
   const mine = entry.returns.filter((r) => BUILD_SEATS.includes(r.seat));
   const why = entry.why ?? 'the site is below the middle of its '
     + `references or fails a point (${reasons(entry)})`;
-  if (!ctx.maker || mine.length === 0
-    || tries(readOrder(ctx.file), 'repair') >= BAR_REPAIRS) {
+  if (!ctx.maker || mine.length === 0 || !repairsLeft(ctx)) {
     await ruled(ctx, 'no repair is left for the builder');
+    pageHeld(ctx.file, ctx.jobNumber);
     if (passed(ctx, entry)) return { ok: true };
     return failed(`${why}; it goes back to the seats named`);
   }
   note(ctx.file, 'repair');
-  const again = await repair(ctx, mine.map((r) => r.why).join('; '));
+  const again = await repair(ctx, withRuling(mine.map((r) => r.why)
+    .join('; '), owedRuling(readOrder(ctx.file), 'bar-compare')));
   if (!again.ok) {
     if (again.code !== 'not-connected') {
       await ruled(ctx, 'the repair was refused');
+      if (!repairsLeft(ctx)) pageHeld(ctx.file, ctx.jobNumber);
       if (passed(ctx, entry)) return { ok: true };
     }
     return again;
@@ -162,7 +170,7 @@ async function sendBack(ctx, entry) {
 /** Past the comparison, in a run of its own, the reviewer judges the
  * page and files the verdict approval needs; what falls short goes to
  * the builder. */
-async function reviewed(ctx) {
+export async function reviewed(ctx) {
   const why = blocked(readOrder(ctx.file), ctx.deps);
   if (!pageReviewDue(readOrder(ctx.file))) {
     return { ok: true, note: `${BAR}: not due` };

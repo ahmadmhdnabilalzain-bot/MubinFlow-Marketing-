@@ -330,7 +330,9 @@ test('a document the signer returns is revised by its maker and '
     submits(briefInput(order)),
     signs('demo-bakery', 'client-brief', 'return'),
     submits(briefInput(order, 'for-review', 2, [fixed('s1-1')])),
-    signs('demo-bakery', 'client-brief', 'pass', 2)));
+    signs('demo-bakery', 'client-brief', 'pass', 2),
+    // the one who returned it says so in its own words
+    says('{"settled":true,"words":"put right, I am content"}')));
   assert.equal(b.code, 0, b.out);
   const recs = read(w.file).records.filter((r) =>
     r.artifact === 'client-brief');

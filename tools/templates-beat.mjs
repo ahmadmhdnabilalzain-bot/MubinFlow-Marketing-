@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { meteredSay } from './lib/judge-talk.mjs';
-import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
+import { pairTalk, stopIfRuled, versionOf } from './lib/pair-talk.mjs';
 import { readHeld } from './lib/references.mjs';
 import { beatParse, beatTask, beatVerdict, fileVerdict, readVerdicts }
   from './lib/templates-beat.mjs';
@@ -61,7 +61,8 @@ async function shootOurs(pair, dir) {
   const html = marketingTemplateRender(pair.template,
     { preview: true, settings: pair.settings ?? {} }).html;
   const b = await launch();
-  const out = [];
+  // the stills can differ run to run; the page itself says what changed
+  const out = Object.assign([], { version: versionOf(html) });
   try {
     for (const [name, w, h] of [['desktop', 1440, 900],
       ['phone', 390, 844]]) {
@@ -125,6 +126,7 @@ export async function main(argv) {
     const v = beatVerdict({ pair: p, round: a.round, order,
       answer: beatParse(r.text), model: r.model, costUsd: r.costUsd,
       now: () => new Date().toISOString() });
+    v.version = by.ours.version;
     await fileBeat(VERDICTS, v, meteredSay({ job: JOB, step: 'beat-check' }));
     console.log(`${p.template} vs ${p.rival.slug} r${a.round}: `
       + `${v.outcome}; ours ${v.oursOverall} vs ${v.rivalOverall}; falls `
