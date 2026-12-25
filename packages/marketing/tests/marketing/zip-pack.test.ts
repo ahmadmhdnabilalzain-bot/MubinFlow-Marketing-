@@ -3,6 +3,7 @@
 // PDF, no delivery.
 import { describe, expect, it } from "vitest";
 import {
+  marketingSafetyMissing,
   marketingBuildZip, marketingDeliverZip, marketingHostingMissing,
   marketingRecordHosting,
 } from "../../src/marketing";
@@ -61,5 +62,24 @@ describe("5cr: the delivery pack", () => {
     expect(names("cpanel")).not.toContain("_headers");
     expect(names("cloudflare-pages")).toContain("_headers");
     expect(names("cloudflare-pages")).not.toContain(".htaccess");
+  });
+});
+
+describe("the host's safety file", () => {
+  const site = (...paths: string[]) =>
+    paths.map((path) => ({ path, bytes: new Uint8Array() }));
+
+  it("is named when the site lacks it", () => {
+    expect(marketingSafetyMissing(site("index.html"), "cpanel"))
+      .toBe(".htaccess");
+    expect(marketingSafetyMissing(site("index.html", ".htaccess"),
+      "cloudflare-pages")).toBe("_headers");
+  });
+
+  it("passes when the site holds it", () => {
+    expect(marketingSafetyMissing(site(".htaccess"), "other"))
+      .toBeUndefined();
+    expect(marketingSafetyMissing(site("_headers"), "cloudflare-pages"))
+      .toBeUndefined();
   });
 });
