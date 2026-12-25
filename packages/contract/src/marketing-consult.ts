@@ -77,7 +77,8 @@ export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "meeting-decisions", "meeting-action", "council", "floor-guide",
   "team-queue", "intake-review", "floor-judge", "arabic-approve",
   "attempt-judge", "reader-panel", "read-back-page", "search-change-set",
-  "ad-reading", "intake-watch", "lesson", "build-review", "support"] as const;
+  "ad-reading", "intake-watch", "lesson", "build-review", "support",
+  "contact-check"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
 export { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
 

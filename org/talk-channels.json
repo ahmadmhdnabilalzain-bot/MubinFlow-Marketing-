@@ -346,6 +346,20 @@
    ]
   },
   {
+   "id": "contact-check",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the signer of the check, or the Conversion Specialist",
+   "answerer": "the specialist, or who must mend the page",
+   "confirm": "the opener's own yes on the audit or the mended page",
+   "sites": [
+    "tools/lib/contact-check.mjs",
+    "tools/lib/contact-talk.mjs",
+    "tools/talk-probes/contact-check.mjs"
+   ]
+  },
+  {
    "id": "site-return",
    "road": "tools",
    "gate": "tools",
