@@ -25981,8 +25981,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-file/tests/restart.test.ts",
-    "packages/host-file/tests/retired-keys.test.ts"
+    "packages/host-file/tests/old-qa-report.test.ts",
+    "packages/host-file/tests/restart.test.ts"
    ]
   },
   {
@@ -37855,10 +37855,11 @@
   },
   {
    "id": "packages/site-runtime/src/consent/focus.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "// only when the close would leave the visitor nowhere"
+    "// after the library's own attempt, never before it ⏎ // ",
+    "only when the close would leave the visitor nowhere"
    ],
    "check": "review",
    "reasonKey": "guidance",
