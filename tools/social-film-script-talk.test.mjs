@@ -4,8 +4,9 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { reviseScript, scriptHolds, settleScript } from
-  './lib/social-film-script.mjs';
+import { ruled } from './lib/had-testkit.mjs';
+import { reviseScript, scriptHolds, settleScript }
+  from './lib/social-film-script.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   positioning: { buyer: { say: 'A cafe owner in Sharjah' },
@@ -40,7 +41,8 @@ function seats({ write, content = false }) {
     if (task.includes('Confirm or not')) {
       return { text: '{"settled":true,"words":"I shoot it as written."}' };
     }
-    if (task.includes('the manager above both')) return { text: RULING };
+    if (task.includes('the manager above both')) return { text:
+      ruled(RULING, false) };
     if (task.includes('have this ruling')) {
       return { text: '{"confirmed":true,"words":"I shoot to the ruling."}' };
     }

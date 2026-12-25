@@ -27,9 +27,13 @@ const askedAgain = (task, why) => (why ? `${task}\n${dataOf({
  * { got, talks }, or {} when the reader gave no usable page. */
 export async function pageTalk(io, deps, state) {
   // the page is read anew where the facts changed; the talks are kept
-  if (state.key !== io.key) Object.assign(state, { key: io.key,
-    got: undefined });
   state.talks ??= [];
+  // each change of facts is a new reading: its page is confirmed on its
+  // own, also where the facts are ones seen before
+  if (state.key !== io.key) Object.assign(state, { key: io.key,
+    got: undefined, reading: (state.reading ?? 0) + 1 });
+  const fresh = state.reading > 1
+    ? `read-back/${io.key}/${state.reading}` : `read-back/${io.key}`;
   const page = async (why) => {
     const got = parse((await deps.ask({ channel: 'read-back',
       actions: io.actions, seat: io.seat, system: io.system,
@@ -44,7 +48,7 @@ export async function pageTalk(io, deps, state) {
     codeFound: io.faults(state.got) });
   // an open talk goes on over the page that stands now
   const open = state.talks.find((t) => t.state !== 'confirmed');
-  await seatTalk(state.talks, { id: open?.id ?? `read-back/${io.key}`,
+  await seatTalk(state.talks, { id: open?.id ?? fresh,
     channel: 'read-back', opener: ASKER, answerer: io.seat,
     event: 'answerer',
     about: `Is this page the brief the client signed? ${io.task

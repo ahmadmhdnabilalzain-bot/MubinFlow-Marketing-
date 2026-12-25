@@ -23,6 +23,7 @@ async function record() {
   await settleWishes({ t: 'bad' }, { id: 'w/1',
     held: heldFile(at('talks', 'wish.json')),
     say: async (seat, system) => {
+      if (system.includes('did not agree')) throw new Error('no ruling is due');
       if (!system.includes('Confirm or not')) return 'I mended it.';
       return JSON.stringify(verdict(true));
     },
