@@ -246,7 +246,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   checked (idml tests pass). No layout application has opened one; that needs
   an InDesign or Affinity connection. Size M.
 
-### K10. Stamp and social kit
+### K10. Stamp and profile pictures
 
 - Mastery: the company stamp as artwork, and the social picture sizes.
 - Proof task: produce both from the fixture sheet and run the sheet's
@@ -255,8 +255,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: each item has its file and passes its row on the review
   sheet at 4 of 5 or more; none is promised that is not made.
 - State: partly built
-- Backed by: skills/business-kit/playbooks/make-the-stamp-artwork.md,
-  skills/business-kit/playbooks/make-social-and-whatsapp-kit.md
+- Backed by: skills/business-kit/playbooks/make-the-stamp-artwork.md
 - Gap: the stamp is drawn (worker-service logo-stamp.ts) and brand-kit
   social.ts makes avatars; no review sheet score yet. Size M.
 

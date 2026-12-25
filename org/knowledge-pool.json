@@ -670,7 +670,7 @@
   },
   "social-content/studies": {
    "files": 2389,
-   "bytes": 12336678
+   "bytes": 12336627
   },
   "social-campaigns/studies": {
    "files": 2490,
@@ -678,59 +678,59 @@
   },
   "website/craft": {
    "files": 1604,
-   "bytes": 10360955
+   "bytes": 10360773
   },
   "logo-and-identity/craft": {
    "files": 845,
-   "bytes": 5647481
+   "bytes": 5646525
   },
   "social-content/craft": {
    "files": 1501,
-   "bytes": 9794701
+   "bytes": 9793604
   },
   "seo-geo/craft": {
    "files": 886,
-   "bytes": 6087220
+   "bytes": 6087038
   },
   "social-campaigns/craft": {
    "files": 1504,
-   "bytes": 9904110
+   "bytes": 9903127
   },
   "pictures-and-video/craft": {
    "files": 1427,
-   "bytes": 9607950
+   "bytes": 9607872
   },
   "website/order-steps": {
    "files": 56,
-   "bytes": 401918
+   "bytes": 401888
   },
   "logo-and-identity/order-steps": {
    "files": 31,
-   "bytes": 212332
+   "bytes": 212302
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 361509
+   "bytes": 361479
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 146270
+   "bytes": 146240
   },
   "social-campaigns/order-steps": {
    "files": 42,
-   "bytes": 287449
+   "bytes": 287419
   },
   "pictures-and-video/order-steps": {
    "files": 34,
-   "bytes": 241556
+   "bytes": 241526
   },
   "website/rules": {
    "files": 32,
-   "bytes": 276360
+   "bytes": 276262
   },
   "pictures-and-video/studies": {
    "files": 854,
-   "bytes": 4973545
+   "bytes": 4973494
   },
   "seo-geo/studies": {
    "files": 729,
@@ -738,15 +738,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 257580
+   "bytes": 257272
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 205476
+   "bytes": 205378
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 217968
+   "bytes": 217870
   },
   "website/review-bar": {
    "files": 278,
@@ -774,11 +774,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 234346
+   "bytes": 234248
   },
   "pictures-and-video/rules": {
    "files": 27,
-   "bytes": 198231
+   "bytes": 198133
   },
   "website/taste": {
    "files": 91,
@@ -11640,9 +11640,9 @@
     "creative-director-matrix-part-2.md": [
      "Skill matrix: the creative director (rows CD10...",
      "Second half of the matrix. Rows CD01 to CD09, t...",
-     "7c2dc2d133e01ad7",
+     "89ff82bfdfd9bb21",
      "rules",
-     9263
+     9208
     ],
     "external-skills.md": [
      "Skills brought in from public sources",
@@ -11661,9 +11661,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "2151d23a319dcbad",
+     "57927d0253f0c192",
      "order-steps",
-     20128
+     20098
     ],
     "judge-standards.md": [
      "Judge standards",
@@ -11696,44 +11696,44 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Reorder a queue, hold at a WIP cap, move a due...",
-     "58e8db439f5353a6",
+     "5dd74e2fcb463720",
      "rules",
      5128
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Auto-optimise bids and budgets in limits",
-     "4ac534cd25591002",
+     "Run A/B tests inside the test reserve",
+     "479b05e5311fdf40",
      "rules",
-     5843
+     5962
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Launch or edit campaigns, spend or publish (str...",
-     "c3ed7de147ad8de7",
+     "Message customers or rivals unreleased",
+     "0b2d8c22d4b50f20",
      "rules",
-     8211
+     8260
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Row: community-rules needs arabic-brand-sheet (...",
-     "dc97712b0e4c1a52",
+     "Row: paid-media-plan needs keyword-map (signed-...",
+     "2e69bc36289a823c",
      "rules",
-     9812
+     9893
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: arabic-brand-sheet needs marketing-strateg...",
-     "4a047d73138fcda7",
+     "Service: always. Cadence: once.",
+     "3dce1318603e6a61",
      "rules",
-     8440
+     8308
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Service: always. Cadence: on-event.",
-     "a4036bb601f4597d",
+     "b946ecae25bd47eb",
      "rules",
-     7488
+     7370
     ],
     "product-policy.md": [
      "The product policy map",
@@ -11745,9 +11745,9 @@
     "quality-bar.md": [
      "Standard: the quality bar",
      "Version 2, 2026-12-06. It adds to `docs/standar...",
-     "c9184227945234fb",
+     "2562b4405dc10846",
      "rules",
-     17323
+     17281
     ],
     "seo-geo-answer-blocks.md": [
      "The answer block under every heading (owner, LE...",
@@ -11766,9 +11766,9 @@
     "skill-matrix-account-manager.md": [
      "Skill matrix: the account manager",
      "Version 2, 2026-12-11 (round 58: \"Taught in\"...",
-     "221dd520a9f763f2",
+     "4e78b93de6bd5b93",
      "craft",
-     14239
+     14161
     ],
     "skill-matrix-app.md": [
      "Skill matrix: the app itself",
@@ -11787,9 +11787,9 @@
     "skill-matrix-business-kit.md": [
      "Skill matrix: the brand identity designer",
      "Version 2, 2026-12-11 (round 56). Owner directi...",
-     "8c6a565fc03eb5a4",
+     "7fba6f479e16391e",
      "craft",
-     20170
+     20111
     ],
     "skill-matrix-client-onboarding.md": [
      "Skill matrix: client onboarding",
@@ -11808,9 +11808,9 @@
     "skill-matrix-community.md": [
      "Skill matrix: the social media manager",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "a20d1be828f13b4a",
+     "7e40aaf62f508817",
      "craft",
-     17786
+     17672
     ],
     "skill-matrix-compositing.md": [
      "Skill matrix: the film editor",
@@ -11822,9 +11822,9 @@
     "skill-matrix-copywriter.md": [
      "Skill matrix: the copywriter",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "bdd1d1a4af3175e0",
+     "25bba28e65d057fb",
      "craft",
-     21654
+     21550
     ],
     "skill-matrix-costing.md": [
      "Skill matrix: the project manager",
@@ -11864,9 +11864,9 @@
     "skill-matrix-graphic-designer.md": [
      "Skill matrix: the graphic designer",
      "Version 2, 2026-12-11. Owner directions: `LEDGE...",
-     "62fddf740da0a657",
+     "05d9c17160778de9",
      "craft",
-     19857
+     19056
     ],
     "skill-matrix-gulf-reader.md": [
      "Skill matrix: the Gulf Arabic reader",
@@ -11878,9 +11878,9 @@
     "skill-matrix-logo.md": [
      "Skill matrix: the logo designer",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "15dd121458e24d82",
+     "a6d26652bf87dd14",
      "craft",
-     17802
+     17784
     ],
     "skill-matrix-managing-director.md": [
      "Skill matrix: the managing director",
@@ -12011,9 +12011,9 @@
     "video-sheets.md": [
      "Source material: the owner's two video sheets (...",
      "Material for w-motion-notes and the later w-vid...",
-     "c033eb004dc7c885",
+     "afdcfad4907dd34e",
      "studies",
-     3571
+     3520
     ]
    }
   },

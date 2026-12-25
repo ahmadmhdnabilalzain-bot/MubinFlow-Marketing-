@@ -76,7 +76,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 
 - Mastery: a small set of sizes from one scale, line lengths that
   read, and a hierarchy of weight, not of colour.
-- Proof task: set a post, a banner and a one-page flyer from one scale.
+- Proof task: set a post, a slide and a letterhead from one scale.
 - Measured by: layout check minimum size and a scale test.
 - Pass line: every size is a step of the scale; no text under 24 px on
   a 1080 px canvas (running text in a Story 40 px); zero off-scale
@@ -93,7 +93,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 
 - Mastery: right-to-left pages that are mirrored by design, not flipped:
   reading order, numerals, mixed lines and joined letters right.
-- Proof task: lay out one bilingual post and one flyer, then run the
+- Proof task: lay out one bilingual post and one card, then run the
   Arabic copy check on every text line.
 - Measured by: arabic copy check (direction, digits) and layout check.
 - Pass line: zero direction or digit faults; zero words cut in either
@@ -168,7 +168,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 
 - Mastery: files a printer accepts: bleed, marks, colour profile,
   overprint and fonts embedded, with a proof the client can sign.
-- Proof task: make a print-ready flyer and a business card set and run
+- Proof task: make a print-ready letterhead and a business card set and run
   the preflight.
 - Measured by: brand-kit print preflight and the business-kit checks.
 - Pass line: preflight reports zero blocking faults; bleed 3 mm;
@@ -279,22 +279,6 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Gap: Hand-off rules are in packs; no automated developer or printer trial
   exists. Size M.
 
-### G13. Big format and out of home
-
-- Mastery: Sets artwork for roll-ups, hoardings, vehicles and exhibition
-  stands: scale, bleed at size, viewing distance, low-resolution limits.
-- Proof task: Make a roll-up banner and a hoarding at stated viewing
-  distances.
-- Measured by: A size and distance check over the artwork (none exists).
-- Pass line: Type height meets the viewing distance for every size; bleed
-  and effective ppi are stated; files open as made.
-- State: not built
-- Backed by: skills/graphic-designer/frameworks/screens-at-distance.md,
-  skills/graphic-designer/frameworks/print.md
-- Gap: Pack text only; print preflight is built for card and A4 sizes. Size M.
-  Outdoor adverts are not a service we sell (4vi): advice only, or a size shown
-  inside an identity order.
-
 ### G14. Packaging and labels
 
 - Mastery: Lays out a pack, label or sticker with dielines, bilingual
@@ -329,7 +313,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 
 - Mastery: Places the permit number, licence line, advertiser mark or paid
   label the audience and channel need, large enough to read.
-- Proof task: Run a real estate ad and an influencer post with and without
+- Proof task: Run a real estate ad and a paid post with and without
   their marks.
 - Measured by: engine preflight consent and endorsement gates.
 - Pass line: The missing mark is held with its place; present marks are at the
@@ -397,7 +381,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 
 ### G20. Pieces with pages
 
-- Mastery: a brochure, report or deck that holds pace across
+- Mastery: a presentation or deck that holds pace across
   spreads: one system, a rhythm of loud and quiet pages, read as a
   pair.
 - Proof task: lay out a six-page piece in both languages and check

@@ -161,7 +161,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   packages/engine/tests/marketing/health.test.ts,
   skills/account-manager/frameworks/account-health-metrics.md
 - Taught in: scoring in `account-health-metrics.md`; the monthly routine in
-  `account-health.md`; the plan in `account-plan.md`; money in
+  `account-health.md`; money in
   `account-financials.md`.
 - Gap: the score is proven; response time and mood are not measured by
   any tool, and no renewal case has been run.
@@ -177,8 +177,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   changes no price, offers only a smaller order; rubric level 3.
 - State: partly built
 - Backed by: skills/account-manager/frameworks/stakeholder-mapping.md
-- Taught in: who decides in `stakeholder-mapping.md`; the worked plan in
-  `account-plan-daleel.md`.
+- Taught in: who decides in `stakeholder-mapping.md`.
 - Gap: no scored run; no live negotiation trial.
 - Reference: Harvard Program on Negotiation method; Cialdini on
   commitment. Technique only.

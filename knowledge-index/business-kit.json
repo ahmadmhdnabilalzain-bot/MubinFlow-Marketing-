@@ -1066,15 +1066,15 @@
   ]},
   {"file":
    "index.md",
-   "hash":"f4d6b5c94a",
+   "hash":"520e31e44b",
    "tags":[
    "read","mail","file","signature","clients","script","check",
    "ghostscript"
   ],"sections":[
    [1,1,"Kit mapping, documents, signatures, preflight and tools…"],
-   [11,2,"The job, brief to hand-in"],
-   [15,2,"Topics"],
-   [48,2,"What was run here"]
+   [12,2,"The job, brief to hand-in"],
+   [16,2,"Topics"],
+   [49,2,"What was run here"]
   ]},
   {"file":
    "office-cloud-fonts.md",

@@ -41,8 +41,8 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - Proof task: write replies to 10 fixture comments for two brands with different
   voices; run the reply-faults list over them.
 - Measured by: the reply-before-sending checklist and a blind model reader who
-  guesses the brand. Reference: published brand-voice teardowns from Mailchimp
-  and Monzo style guides, technique only; ISO 10002 complaint-handling
+  guesses the brand. Reference: published brand-voice teardowns from the Monzo
+  style guide, technique only; ISO 10002 complaint-handling
   principles as method.
 - Pass line: zero faults on the reply-faults list; the reader names the right
   brand for at least 8 of 10 replies.
@@ -210,8 +210,7 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
   frameworks/platform-reply-rules.md
 - Backed by: packages/connect-meta/src/dm-read.ts,
   skills/community/playbooks/run-dm-funnels-and-shop-questions.md
-- Gap: no trial. `packages/connect-whatsapp` can still send templates to a
-  list; no service we sell uses it.
+- Gap: no trial.
 
 ### CM09. Community rules
 
@@ -350,7 +349,7 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - Mastery: turns a buying message into a lead in the client's CRM, with its
   consent basis and a next step, once.
 - Proof task: pass ten fixture messages with buying intent to the CRM connector.
-- Measured by: the connect-crm tests (hubspot, zoho, klaviyo, rules).
+- Measured by: the connect-crm tests (hubspot, zoho, rules).
 - Pass line: each lead is created once; a repeat creates none; a lead with no
   consent basis is refused.
 - State: partly built
