@@ -45,7 +45,8 @@ test('the producer says what it took, and that is handed in', async () => {
   };
   const r = await submitBuilt(host(sent), 'website-brief',
     { envelope: { builtFrom: [] }, body: {} }, { job: 'j1' }, null, 0,
-    { seat, cacheDir: cacheDir(), order: { talks: [] }, save: () => {} });
+    { seat, cacheDir: cacheDir(), save: () => {},
+      order: { jobNumber: 'J1', talks: [] } });
   assert.deepEqual(r.faults, []);
   assert.equal(asked[0].role, 'account-manager');
   assert.match(asked[0].task, /the menu is hard to find/);
@@ -69,7 +70,8 @@ test('a crash between answer and submit: still one call', async () => {
   } }) };
   const go = (h) => submitBuilt(h, 'website-brief',
     { envelope: { builtFrom: [] }, body: {} }, { job: 'j1' }, null, 0,
-    { seat, cacheDir: dir, order: { talks: [] }, save: () => {} });
+    { seat, cacheDir: dir, save: () => {},
+      order: { jobNumber: 'J1', talks: [] } });
   await assert.rejects(go(dies), /the process died/);
   assert.deepEqual((await go(host(sent))).faults, []);
   assert.equal(calls, 1);
@@ -81,8 +83,8 @@ test('a seat that gives no sentence leaves the document unfiled',
     const sent = [];
     const r = await submitBuilt(host(sent), 'website-brief',
       { envelope: { builtFrom: [] }, body: {} }, { job: 'j1' }, null, 0,
-      { seat: async () => '{}', cacheDir: cacheDir(), jobNumber: 'j1',
-        order: { talks: [] }, save: () => {} });
+      { seat: async () => '{}', cacheDir: cacheDir(),
+        order: { jobNumber: 'J1', talks: [] }, save: () => {} });
     assert.match(r.faults.join(), /no sentence/);
     assert.equal(sent.length, 0);
   });
