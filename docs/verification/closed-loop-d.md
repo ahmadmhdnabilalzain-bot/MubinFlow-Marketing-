@@ -82,11 +82,10 @@ talk answered: operations-manager ask: read-back-waiting: the read-back page
 ## Follow-up: a seat that gives nothing, own words, and the cost shown
 
 25 December 2026, unpaid. The real host and the real `team-decide` step;
-the seats are scripted stand-ins. A silent seat's talk stays open and
-delivery held until its own confirmation; the team is told once and the
-client nothing. A talk holds only the seats' own words; what was done is
-filed as an event. Where neither senior seat settles a matter, the talk
-stays open with the managing director.
+the seats are scripted stand-ins. The matter opens as an event, because
+the queue's code recorded it; a talk quotes only the seats' own words. A
+silent seat, or one that will not confirm a ruling, leaves its talk open
+and delivery held; the team is told once and the client nothing.
 
 ```
 ## the opener is silent for ten turns
@@ -103,23 +102,17 @@ turn 9: asked operations-manager | delivery HELD | team told 1 | to client 0
 turn 10: asked operations-manager | delivery HELD | team told 1 | to client 0
 turn 11: asked operations-manager | delivery not held | team told 1 | to
   client 0
-talk confirmed: operations-manager ask | account-manager answer |
+talk confirmed: account-manager event | account-manager answer |
   account-manager event | operations-manager confirm
 ## neither senior seat settles it at first
 turn 1: asked account-manager, managing-director, managing-director | delivery
   HELD | team told 1 | to client 0
 turn 2: asked managing-director, operations-manager | delivery not held | team
   told 1 | to client 0
-talk confirmed: operations-manager ask | managing-director event |
+talk confirmed: managing-director event | managing-director event |
   managing-director answer | managing-director event | operations-manager
   confirm
-```
-
-After a ruling, a seat that answers "not settled" confirms nothing: it is
-told the ruling stands and the talk stays open until it says it has it.
-The opener refuses until turn five:
-
-```
+## the opener refuses a ruling until turn five
 turn 1: asked account-manager, operations-manager, account-manager,
   operations-manager, account-manager, operations-manager, managing-director,
   operations-manager (ruled), account-manager (ruled), operations-manager
@@ -132,7 +125,7 @@ turn 4: asked operations-manager (ruled) | delivery HELD | team told 1 | to
   client 0
 turn 5: asked operations-manager (ruled) | delivery not held | team told 1 |
   to client 0
-talk confirmed: operations-manager ask | account-manager answer |
+talk confirmed: account-manager event | account-manager answer |
   account-manager event | operations-manager again | account-manager answer |
   account-manager event | operations-manager again | account-manager answer |
   account-manager event | operations-manager again | managing-director ruling
