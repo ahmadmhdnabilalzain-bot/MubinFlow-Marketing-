@@ -87,7 +87,11 @@ export const standInSession = (doc) => ({ async run(r) {
 /** Answers the fresh reader in its shape, then the review. */
 export const standInReview = (id) => async (q) => ({ model: MODEL,
   costUsd: 0.0001, requestId: 'stand-in', units: { tokensIn: 0, tokensOut: 0 },
-  text: q.system === FRESH_SYSTEM
+  // asked in a talk whether its point is met, the director says so itself
+  text: String(q.task).includes('"settled"')
+    ? JSON.stringify({ settled: true,
+      words: 'The remade page answers my point.' })
+    : q.system === FRESH_SYSTEM
     ? JSON.stringify({ [id]: { sector: 'software company',
       offer: 'a platform of systems' } })
     : 'VERDICT: approved\nSCORE: 95/100\nStand-in review.' });

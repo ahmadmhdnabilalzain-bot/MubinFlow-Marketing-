@@ -26,6 +26,7 @@ const askedAgain = (task, why) => (why ? `${task}\n${dataOf({
  * `deps.hold`, so a run that fails is taken up where it stopped. Returns
  * { got, talks }, or {} when the reader gave no usable page. */
 export async function pageTalk(io, deps, state) {
+  // the page is read anew where the facts changed; the talks are kept
   if (state.key !== io.key) Object.assign(state, { key: io.key,
     talks: state.talks ?? [], got: undefined });
   const page = async (why) => {
@@ -40,7 +41,9 @@ export async function pageTalk(io, deps, state) {
   await hold();
   const shown = () => ({ page: state.got.summary, facts: state.got.facts,
     codeFound: io.faults(state.got) });
-  await seatTalk(state.talks, { id: `read-back/${io.key}`,
+  // an open talk goes on over the page that stands now
+  const open = state.talks.find((t) => t.state !== 'confirmed');
+  await seatTalk(state.talks, { id: open?.id ?? `read-back/${io.key}`,
     channel: 'read-back', opener: ASKER, answerer: io.seat,
     event: 'answerer',
     about: `Is this page the brief the client signed? ${io.task

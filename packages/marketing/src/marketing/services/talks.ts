@@ -106,7 +106,7 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
   const past = await marketingTalkOldPast(ops,
     all.records.map((r) => r.record), job);
   const l = { records: all.records.filter(({ record: c }) => !past.has(c.id)
-    && (marketingTalkBefore(c) || (c.state !== "confirmed" && !c.noHold))
+    && (marketingTalkBefore(c) || c.state !== "confirmed")
     && holds(c, job, order)) };
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "

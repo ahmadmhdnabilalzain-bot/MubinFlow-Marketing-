@@ -653,6 +653,10 @@
   {
    "why": "the builder confirms the direction given; makes nothing",
    "files": ["tools/lib/opening-receipt.mjs"]
+  },
+  {
+   "why": "the writer and director talk on the opening; makes nothing",
+   "files": ["tools/lib/opening-talk.mjs"]
   }
  ]
 }

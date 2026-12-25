@@ -142,7 +142,9 @@ for (const [name, opts, seat] of [['a lost asker task', { lost: true }],
     assert.equal(t.tasks, 1);
     assert.ok(t.talks[0].question.includes(ID));
     assert.ok(t.talks[0].question.includes('o-next'));
-    assert.equal(t.talks[0].noHold, true);
+    // the alarm holds: its talk names no job, so it holds every order
+    assert.match(await held(store, J1), new RegExp(t.talks[0].id));
+    assert.match(await held(store, J2), new RegExp(t.talks[0].id));
     assert.equal((await anew(store)).length, seat ? 0 : 1);
   });
 }

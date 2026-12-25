@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { dirOf } from './make-util.mjs';
+import { orderAsk } from './order-context.mjs';
 import { WRITER } from './preview-prompt.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { bossTalk, fileTalks, verdictOf } from './talk-seat.mjs';
@@ -27,8 +28,9 @@ function seatCall({ ctx, deps }) {
     for (let n = 0; n < 2; n += 1) {
       const got = await withUsage({ job: ctx.jobNumber, step: `opening-${
         step}`, role, service: 'website', root: deps.jobsRoot,
-      spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)({ channel:
-        CHANNEL, model: s.model, system: s.system, task, step: 'review' }));
+      spend: ctx.order.spend }, () => orderAsk(deps.ask ?? claudeAsk,
+        ctx.file)({ channel: CHANNEL, model: s.model,
+        system: s.system, task, step: 'review' }));
       if (String(got.text ?? '').trim()) return got.text;
     }
     throw new Error(`talk: ${role} gave no words, asked twice`);

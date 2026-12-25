@@ -8,6 +8,7 @@ import { z } from "zod";
 import { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
 import { MARKETING_RUNAWAY_CHARS, Timestamp, text }
   from "./primitives";
+import { MarketingConsult } from "./marketing-consult";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
 import { MARKETING_RUNAWAY_ITEMS, MARKETING_URL_CHARS, boundedText }
@@ -101,6 +102,8 @@ export const MarketingGuideTask = z.strictObject({
   checks: z.array(MarketingGuideCheck).max(MARKETING_TALK_ROUNDS),
   openedAt: Timestamp, closedAt: Timestamp.optional(),
   heldBecause: text(1, 600).optional(),
+  /** The check as a talk between reviewer and drafter. */
+  talk: MarketingConsult.optional(),
 });
 export type MarketingGuideTask = z.infer<typeof MarketingGuideTask>;
 

@@ -156,6 +156,13 @@ test('R16: a ruling to stop keeps the build held', async () => {
   assert.equal(r.ok, false);
   assert.match(r.message, /after 2 repairs/);
   assert.equal(matchDue(read(w.file)), true);
+  // nothing after it: no approval, so no payment for it, and no more calls
+  assert.match(buildMatchProblems(read(w.file), 3, w.file).join(),
+    /differs from the approved/);
+  const asked = [];
+  const next = await run(w, { ask: seat(['match'], asked) });
+  assert.equal(next.ok, false);
+  assert.equal(asked.length, 0);
 });
 
 test('R17: a weakness of the concept is a talk with its signer',

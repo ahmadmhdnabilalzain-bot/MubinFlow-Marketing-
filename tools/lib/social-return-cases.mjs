@@ -1,6 +1,7 @@
 // Cases of tools/social-return.test.mjs, run under tsx: a post the
 // creative director returns, through the real seams and the real
 // drawing, with stand-in writer, seat and designer (no paid call).
+import { SEAT_YES } from './seat-yes.mjs';
 import { standInTalk } from './social-talk-standin.mjs';
 import './ts-load.mjs';
 import fs from 'node:fs';
@@ -22,7 +23,7 @@ function rig(order) {
   const log = { tasks: [], seats: 0, pictures: 0, answers: [good] };
   const agents = { write: async () => [post],
     seat: async () => (++log.seats === 1 ? { ok: false, reasons: [why] }
-      : { ok: true }),
+      : SEAT_YES),
     repair: async (_b, p) => ({ ...p, ...log.change, design: {
       copy: { en: { headline: 'Warm bread by three' } } } }),
     revise: async (_b, p) => p };

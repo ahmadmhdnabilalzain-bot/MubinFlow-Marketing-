@@ -4,6 +4,7 @@
 // sent comes back); everything else is real: the file door, the plans
 // and prices through media-gen, the refusals, the seam's routing and
 // the record. Prints one JSON line.
+import { SEAT_YES } from './seat-yes.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import os from 'node:os';
 import fs from 'node:fs';
@@ -100,7 +101,7 @@ const agents = { write: async (_b, _d, _p, cat) => { told.push(cat);
   return [reel(ask({ from: 'ghost' }))]; },
 repair: async (_b, w, why, cat) => { repaired++; told.push(why[0]);
   return { ...w, film: ask() }; },
-seat: async () => ({ ok: true }), revise: async (_b, w) => w };
+seat: async () => SEAT_YES, revise: async (_b, w) => w };
 const seams = socialSeams({ arabicGate: standInArabic,
   agents, base, platform: 'instagram',
   // a recorded picture: the real maker reads every prompt for age (4zi)

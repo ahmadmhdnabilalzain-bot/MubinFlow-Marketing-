@@ -1,5 +1,6 @@
 // Runs the seat cases of tools/social-order-seams.test.mjs under tsx
 // (the seams import TypeScript) and prints the counts as JSON.
+import { SEAT_YES } from './seat-yes.mjs';
 import { standInTalk } from './social-talk-standin.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
@@ -25,7 +26,7 @@ function run({ failFirst }) {
     write: async () => [post],
     seat: async (_b, p, who) => { calls.seat.push(who); judged++;
       return failFirst && judged === 1 && !p.caption.en.includes('Bread')
-        ? { ok: false, reasons: ['it promises delivery'] } : { ok: true }; },
+        ? { ok: false, reasons: ['it promises delivery'] } : SEAT_YES; },
     repair: async (_b, p) => { calls.repair++;
       return { ...p, caption: { en: 'Bread, ready by 3 pm.',
         ar: p.caption.ar } }; },
@@ -59,7 +60,7 @@ for (const [name, agents] of [['write', { write: async () => [bad] }],
   ['revise', { revise: async () => bad }]]) {
   const seams = socialSeams({ talkAsk: standInTalk, pictures,
   arabicGate: standInArabic,
-  agents: { seat: async () => ({ ok: true }),
+  agents: { seat: async () => SEAT_YES,
     ...agents }, base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
   briefOf: async () => ({ languages: ['en', 'ar'],
@@ -73,7 +74,7 @@ for (const [name, agents] of [['write', { write: async () => [bad] }],
   const base1 = (await (socialSeams({ talkAsk: standInTalk, pictures,
   arabicGate: standInArabic,
   agents: { write: async () => [post],
-    seat: async () => ({ ok: true }) }, base, platform: 'instagram',
+    seat: async () => SEAT_YES }, base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
   briefOf: async () => ({ languages: ['en', 'ar'],
     business: 'K', sector: 'bakery', offer: 'bread ready by 3 pm',
@@ -91,7 +92,7 @@ out.gated = gated;
   const mk = (repair) => socialSeams({ talkAsk: standInTalk, pictures,
   arabicGate: standInArabic,
   agents: { write: async () => [tags],
-    seat: async () => ({ ok: true }), repair }, base, hashtags: true,
+    seat: async () => SEAT_YES, repair }, base, hashtags: true,
   platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
   job: (o) => `INT-social-${o}`, briefOf: async () => ({
     languages: ['en', 'ar'], business: 'K',
