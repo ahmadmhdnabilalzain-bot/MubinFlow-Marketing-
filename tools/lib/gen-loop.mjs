@@ -194,7 +194,7 @@ async function finalStep(ctx, adjusted, media) {
 
 /** Runs the five steps of one job. `job`: { id, kind, service,
  * segments, task, madeBy?, inputs?, premakeConfig? }. `ports`:
- * { model(call), render?(call), pool?(job), config? }. Returns
+ * { model(call), render?(call), pool?(job), config?, save?(record) }. Returns
  * { content, record }; `content` is null while the review is held
  * (the draft is then in `draft`, never final). */
 export async function generate(job, ports) {
@@ -208,7 +208,7 @@ export async function generate(job, ports) {
     draftModel: models.draft,
     reviewModel: models.review, steps: [], calls: [], adjustments: [],
     status: "open" };
-  const ctx = { job, ports, models, pool, record, media, prompt: {} };
+  const ctx = { job, cfg, ports, models, pool, record, media, prompt: {} };
   const draft = await draftStep(ctx, media);
   // the owner's one-use lift for this very step (4yv), else held
   const lift = reviewHeld(cfg)

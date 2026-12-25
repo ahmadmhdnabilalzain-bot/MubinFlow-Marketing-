@@ -9,7 +9,12 @@
 //   again(words, talk)  the answerer answers what is still open
 //   rule(talk)          the manager above both, after three rounds
 //   have(who, talk)     each side, shown the ruling, confirms having it
+import fs from 'node:fs';
 import { tsImport } from 'tsx/esm/api';
+
+const ORG = new URL('../../org/org.json', import.meta.url);
+export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
+  .agents.some((a) => a.id === id);
 
 let loaded;
 const rules = () => (loaded ??= tsImport(
@@ -31,6 +36,11 @@ const words = (v, what) => {
 async function opened(r, talks, spec, at) {
   const had = talks.findIndex((t) => t.id === spec.id);
   if (had >= 0) return had;
+  for (const id of [spec.opener, spec.answerer]) {
+    if (!onRoster(id)) {
+      throw new Error(`talk ${spec.id}: ${id} is not on the roster`);
+    }
+  }
   talks.push(r.marketingTalkOpen({ id: spec.id, client: spec.client ?? 'us',
     channel: spec.channel, opener: spec.opener, to: spec.answerer,
     question: words(spec.about, 'about'),

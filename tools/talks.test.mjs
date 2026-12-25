@@ -56,3 +56,11 @@ test('three rounds go up, and each side confirms the ruling itself',
     assert.ok(talks[0].ruler);
     assert.deepEqual(had.sort(), ['copywriter', 'creative-director']);
   });
+
+test('a talk opens only between agents on the roster', async () => {
+  for (const over of [{ opener: 'reviewer' }, { answerer: 'maker' }]) {
+    const talks = [];
+    await assert.rejects(settle(talks, spec(over)), /not on the roster/);
+    assert.equal(talks.length, 0);
+  }
+});
