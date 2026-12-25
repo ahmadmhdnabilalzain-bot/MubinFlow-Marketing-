@@ -1,6 +1,8 @@
 // An approved script is rendered as approved, or not at all (LEDGER 4xa):
 // a repair of a refused render that changes a word is neither kept nor
 // rendered. Stand-ins only; nothing is spent.
+import { standInBriefSeats }
+  from './lib/social-video-brief-standin.mjs';
 import { SEAT_YES } from './lib/seat-yes.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,6 +18,7 @@ const { fileApproval } =
 const { loadApprovals } = await import('./lib/approvals.mjs');
 const { scriptSeams, scriptOf } =
   await import('./lib/social-order-script.mjs');
+const { fileSignedBrief } = await import('./lib/social-video-brief.mjs');
 
 const piece = (text, colour = '#000000') => ({ kind: 'reel',
   day: '2027-01-04', platform: 'instagram', caption: { en: 'One.' },
@@ -30,6 +33,9 @@ function rig(answer, bad = 1) {
   fs.writeFileSync(path.join(dir, 'p1.png'), 'plate');
   // the client approved these words: nothing is filmed without that
   fileApproval(dir, 'p1', piece('One team.'));
+  // and the brief of those words is signed
+  fileSignedBrief(dir, 'p1', scriptOf(piece('One team.')).en,
+    { by: 'creative-director', date: '2027-01-04', body: {} });
   const seen = { renders: [], kept: [] };
   const render = async ({ motion: m }) => {
     seen.renders.push(m.props.text);
@@ -40,7 +46,8 @@ function rig(answer, bad = 1) {
   };
   const k = { motion: { refusal: async () => [], render }, dir: () => dir,
     door: (_s, _r, _c, _o, fn) => fn(), gated: async (_c, _o, w) => w,
-    agents: { repair: async (_b, w) => answer(w) }, jobOf: () => 'INT-x',
+    agents: { ...standInBriefSeats,
+      repair: async (_b, w) => answer(w) }, jobOf: () => 'INT-x',
     clientFiles: async () => [], catFor: async () => '',
     briefOf: async () => ({ languages: ['en'] }), langsOf: async () => ['en'],
     mem: { guards: () => ({}) },
@@ -72,6 +79,7 @@ test('the video door says so and keeps the approved piece', async () => {
   const r = rig(reworded);
   const w = piece('One team.');
   const seams = scriptSeams({ written: () => w, samePicture: async () => {},
+    brief: async () => {},
     forPiece: (_o, _id, fn) => fn(), pictured: async () => ({}),
     madeFilm: r.doors.madeFilm, asPiece: () => ({}), dir: () => r.dir });
   await assert.rejects(seams.makeVideo('c', 'o', { id: 'p1' }, scriptOf(w)),
@@ -86,7 +94,8 @@ test('an edited script is checked against the client\'s own files',
     const w = piece('One team.');
     const seams = scriptSeams({ written: () => w,
       briefOf: async () => ({ languages: ['en'] }),
-      door: (_s, _r, _c, _o, fn) => fn(), agents: { revise: async () => w },
+      door: (_s, _r, _c, _o, fn) => fn(), agents: { ...standInBriefSeats,
+        revise: async () => w },
       motion: { refusal: async (_m, files) => { given = files; return []; } },
       clientFiles: async () => ['clip-1'], keep: async () => {} });
     const got = await seams.checkScript('c', 'o', { id: 'p1' }, 'calmer');
@@ -106,7 +115,8 @@ test('a senior rework is checked against the client\'s own files',
     const { senior } = seniorSeam({ jobsRoot: jobs, jobOf: () => 'INT-x',
       motion: { refusal: async (_m, files) => { given.push(files);
         return []; } }, clientFiles: async () => ['clip-1'],
-      agents: { seat, repair: async () => w }, names: org.agents
+      agents: { ...standInBriefSeats,
+        seat, repair: async () => w }, names: org.agents
         .map((a) => a.id), matrix: loadApprovals(`${root}/`),
       door: (_s, _r, _c, _o, fn) => fn(), dir: () => jobs,
       talkAsk: standInTalk,

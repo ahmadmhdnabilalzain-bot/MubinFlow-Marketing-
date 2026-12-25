@@ -2,6 +2,8 @@
 // social-calendar-dry-run.mjs): a scripted writer, a seat that passes
 // every post, and a picture maker that draws a gradient with ffmpeg
 // (no paid call). Counts how many pictures were being made at once.
+import { standInBriefSeats }
+  from './social-video-brief-standin.mjs';
 import { SEAT_YES } from './seat-yes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -82,7 +84,8 @@ export function dryAgents() {
       return { bytes, standIn: true };
     } finally { inflight--; }
   };
-  const agents = { write, repair, revise: async (_b, p) => p,
+  const agents = { ...standInBriefSeats, write, repair,
+    revise: async (_b, p) => p,
     seat: async () => SEAT_YES };
   return { agents, log, picture };
 }

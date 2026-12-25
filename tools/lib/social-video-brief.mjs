@@ -9,7 +9,8 @@ import { assertApproved } from './social-script-approval.mjs';
 import { isFilm } from './social-film.mjs';
 import { scriptOf } from './social-order-script.mjs';
 
-export const SIGNS_VIDEO_BRIEF = 'creative-director';
+/** The creative director signs; a brief handed up is signed above. */
+export const SIGNS_VIDEO_BRIEF = ['creative-director', 'managing-director'];
 
 const fileOf = (dir, id) => path.join(dir, `${id}.video-brief.json`);
 
@@ -28,7 +29,7 @@ export function assertBriefed(dir, id, w) {
   try { held = JSON.parse(fs.readFileSync(fileOf(dir, id), 'utf8')); }
   catch { held = undefined; }
   if (held?.envelope?.status !== 'signed-off'
-    || held.envelope.signOff?.by !== SIGNS_VIDEO_BRIEF
+    || !SIGNS_VIDEO_BRIEF.includes(held.envelope.signOff?.by)
     || held.script !== scriptOf(w).en) {
     throw new Error(`${id}: no video is made before its video-brief is `
       + 'signed on the order');

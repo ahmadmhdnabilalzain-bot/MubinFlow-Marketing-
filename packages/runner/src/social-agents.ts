@@ -15,6 +15,7 @@ import {
   type IntakeAgentStats,
 } from "./intake-agents";
 import { asData } from "./prompt";
+import { videoBriefAgents } from "./social-video-brief-agents";
 import { languagesOf, namesOf, type Lang }
   from "../../../tools/lib/social-languages.mjs";
 import type { SessionTool } from "./types";
@@ -502,5 +503,5 @@ export function runnerSocialAgents(cfg: IntakeAgentsConfig,
         { tools: [], call: async () => undefined, firstImages: pictures });
       if (!r.value) throw new Error(r.error ?? "the seat gave nothing");
       return { ok: r.value.verdict === "approve", reasons: r.value.reasons };
-    }, stats };
+    }, ...videoBriefAgents(cfg, stats), stats };
 }

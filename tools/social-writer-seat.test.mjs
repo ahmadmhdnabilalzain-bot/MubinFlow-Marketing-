@@ -1,6 +1,8 @@
 // A script or a caption comes from the copywriter's seat: a piece whose
 // words the maker wrote itself, or whose record names no seat, is refused
 // before any picture or film is made.
+import { standInBriefSeats }
+  from './lib/social-video-brief-standin.mjs';
 import './lib/ts-load.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,7 +26,8 @@ function rig(writes) {
   const paid = [];
   const seams = socialSeams({ arabicGate: standInArabic, base,
     platform: 'instagram', jobsRoot: path.join(base, 'jobs'), job: 'seat',
-    agents: { write: async () => [writes], repair: async (_b, p) => p },
+    agents: { ...standInBriefSeats,
+      write: async () => [writes], repair: async (_b, p) => p },
     pictures: async () => { paid.push('picture');
       return { bytes: standInPng(), standIn: true }; },
     motion: { refusal: async () => [], render: async () => {

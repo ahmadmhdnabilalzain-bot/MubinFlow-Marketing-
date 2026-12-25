@@ -4,6 +4,8 @@
 // spend are checked before anything is made, and a real order seam
 // (socialSeams) given a writer that asks for a script film reaches it.
 // Fake doors; nothing is sent.
+import { standInBriefSeats }
+  from './social-video-brief-standin.mjs';
 import { SEAT_YES } from './seat-yes.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
@@ -82,7 +84,7 @@ const out = {};
     film });
   const rig = (name, film, fix) => {
     const log = { calls: [], repairs: [] };
-    const agents = { write: async () => [reel(film)],
+    const agents = { ...standInBriefSeats, write: async () => [reel(film)],
       repair: async (_b, p, why) => { log.repairs.push(why);
         return fix(p); },
       seat: async () => SEAT_YES, revise: async (_b, p) => p };

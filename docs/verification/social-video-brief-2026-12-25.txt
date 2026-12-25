@@ -1,0 +1,19 @@
+Social video brief: the order's real seams, stand-in writers and
+seats (no model call, no spend, no real film maker).
+node --test tools/social-script-gate.test.mjs
+ok 1 - the month plan pays for nothing and gives the script
+ok 2 - the whole set pays for nothing and gives the script
+ok 3 - one piece at a time pays for nothing and gives the script
+ok 4 - a comment redo of an unapproved video pays for nothing
+ok 5 - a repair of an unapproved video pays for nothing
+ok 6 - once approved the video is made, and its redo may be too
+ok 7 - an approval holds for its own words only
+ok 8 - a month of 12: each video gets its own signed brief
+ok 9 - a month of 24: each video gets its own signed brief
+ok 10 - no film with no writer of the brief
+ok 11 - no film while the seat returns the brief
+ok 12 - no film while a question waits
+ok 13 - take the signature away and nothing more is made
+# tests 13
+# pass 13
+# fail 0

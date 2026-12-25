@@ -137,3 +137,17 @@ export const MARKETING_VIDEO_BRIEF_SECTIONS = {
 
 /** Body keys that hold header facts and have no `## ` heading. */
 export const MARKETING_VIDEO_BRIEF_HEADER = [] as const;
+
+/** The brief of a social order's video: the written sections of the video
+ * brief. Such an order has no attention case and no shoot, and its
+ * delivery facts are the order's own, so none of those is written. */
+export const MarketingSocialVideoBriefBody = MarketingVideoBriefBody.pick({
+  script: true, shotList: true, captions: true, sound: true,
+  claimsAndRights: true,
+}).extend({
+  summary: MarketingVideoBriefBody.shape.briefSummary.pick({
+    objective: true, audience: true, singleMessage: true, whyNow: true,
+  }),
+});
+export type MarketingSocialVideoBriefBody =
+  z.infer<typeof MarketingSocialVideoBriefBody>;

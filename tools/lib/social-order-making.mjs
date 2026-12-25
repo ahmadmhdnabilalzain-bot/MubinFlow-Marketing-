@@ -34,7 +34,7 @@ export function makingDoors(k) {
     return asPiece(id, m.w, r, m.film);
   };
   const script = scriptSeams({ writeMonth, picture, pictured, madeFilm,
-    keep, forPiece,
+    keep, forPiece, brief: k.brief,
     written, asPiece, door, agents, briefOf, catalogue, motion,
     samePicture, dir, clientFiles });
   // one at a time, a video is its script until that is approved (4xa)

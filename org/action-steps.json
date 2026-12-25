@@ -308,6 +308,15 @@
    "artefact": "words",
    "byPiece": true,
    "actions": ["caption", "headline-hook"]},
+  "social-video-brief": {
+   "does": "make",
+   "artefact": "words",
+   "byPiece": true,
+   "actions": ["film-script", "headline-hook"]},
+  "social-brief-seat": {
+   "does": "judge",
+   "byPiece": true,
+   "actions": ["film-script", "headline-hook"]},
   "social-seat": {
    "does": "judge",
    "byPiece": true,

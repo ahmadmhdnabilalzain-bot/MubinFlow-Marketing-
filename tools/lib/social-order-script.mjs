@@ -137,9 +137,10 @@ export function scriptSeams(k) {
       if (!isFilm(w) || scriptOf(w).en !== script.en) throw new Error(
         `${p.id}: the video is asked for from a script that is not the `
         + 'approved plan');
-      // refused before anything is bought
-      assertBriefed(k.dir(c, o), p.id, w);
       fileApproval(k.dir(c, o), p.id, w);
+      // written and signed, or refused, before anything is bought
+      await k.brief(c, o, p, w);
+      assertBriefed(k.dir(c, o), p.id, w);
       const r = await k.pictured(c, o, p.id, w);
       await k.samePicture(c, o, p.id);
       const m = await k.madeFilm(c, o, p.id, w, r.bytes);

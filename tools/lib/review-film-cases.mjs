@@ -2,6 +2,8 @@
 // seat sends a film back; the writer's new film fails its first make;
 // the render's refusal goes back to the writer (as in the first make)
 // and the piece does not carry the error. Fake doors; nothing is sent.
+import { standInBriefSeats }
+  from './social-video-brief-standin.mjs';
 import { SEAT_YES } from './seat-yes.mjs';
 import { standInTalk } from './social-talk-standin.mjs';
 import { standInArabic } from './social-arabic.mjs';
@@ -23,7 +25,7 @@ let phase = 'first'; let failed = 0; let seats = 0; let n = 0;
 // a new take keeps the approved words and scenes (4xa): only the look moves
 const next = () => ({ ...SPOKEN, speaker: { ...SPOKEN.speaker,
   look: `${SPOKEN.speaker.look}, take ${n += 1}` } });
-const agents = { write: async () => [reel(SPOKEN)],
+const agents = { ...standInBriefSeats, write: async () => [reel(SPOKEN)],
   repair: async () => { log.repairs.push(phase); phase = 'rework';
     return reel(next()); },
   seat: async () => (seats += 1) === 1 ? { ok: false,
