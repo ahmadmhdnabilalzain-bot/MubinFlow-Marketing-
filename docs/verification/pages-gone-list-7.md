@@ -1,5 +1,28 @@
 # Pages gone, with why, part 7
 
+## managing-director: 24
+
+- not one of the five services: its document is no longer made (6d43ac5320):
+  checklists/monthly-review-checks, checklists/proposal-checks,
+  checklists/proposal-pre-release, examples/draft-tharwa,
+  examples/proposal-tharwa-advisory, examples/scorecard-example,
+  frameworks/proposal-and-sow-anatomy, playbooks/monthly-agency-review,
+  templates/agency-scorecard, templates/proposal-draft, templates/proposal
+- not one of the five services: advice-only guides about work we do not sell
+  (3d69fc6b12): examples/field-work-signoff-case,
+  examples/msa-negotiation-case, examples/tender-response-bahar,
+  frameworks/negotiation, frameworks/pitch-qualification,
+  frameworks/presenting-and-pitching, frameworks/pricing-under-pressure,
+  playbooks/rooms-and-representation, playbooks/tender-response
+- moved or renamed: managing-director/frameworks/synthetic-media (68% alike):
+  frameworks/synthetic-media-and-awards
+- not one of the five services: stickers, film, long form, agency set-up
+  (3342949980): playbooks/new-services
+- not one of the five services: agency partnerships (913143ae50):
+  playbooks/partnerships-and-representation
+- moved or renamed: managing-director/playbooks/answer-an-enquiry:
+  playbooks/win-new-business
+
 ## marketing-analyst: 8
 
 - not one of the five services: its document is no longer made (6d43ac5320):

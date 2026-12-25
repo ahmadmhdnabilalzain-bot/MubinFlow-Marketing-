@@ -36,7 +36,7 @@
 
 ## business-kit-designer: 120
 
-- moved or renamed: business-kit/SKILL (64% alike): SKILL
+- moved or renamed: business-kit/SKILL (62% alike): SKILL
 - moved or renamed: business-kit/checklists/pre-handoff (81% alike):
   checklists/pre-handoff
 - moved or renamed: business-kit/checklists/review-check (93% alike):
@@ -65,7 +65,7 @@
   playbooks/write-the-company-profile
 - moved or renamed: business-kit/examples/tharwa-business-kit (69% alike):
   examples/tharwa-business-kit
-- moved or renamed: business-kit/examples/tharwa-card-and-letterhead (84%
+- moved or renamed: business-kit/examples/tharwa-card-and-letterhead (80%
   alike): examples/tharwa-card-and-letterhead
 - agent gone (business-kit-designer); not one of the five services: stands,
   fleet signs, merchandise (c8bb95da7e):
@@ -80,11 +80,11 @@
   alike): frameworks/arabic-setting-and-kashida
 - moved or renamed: business-kit/frameworks/bilingual-options:
   frameworks/bilingual-options
-- moved or renamed: business-kit/frameworks/card-library-commerce (84% alike):
+- moved or renamed: business-kit/frameworks/card-library-commerce (83% alike):
   frameworks/card-library-commerce
 - moved or renamed: business-kit/frameworks/card-library-studios-and-services
-  (92% alike): frameworks/card-library-studios-and-services
-- moved or renamed: business-kit/frameworks/card-library-uae-sectors (87%
+  (84% alike): frameworks/card-library-studios-and-services
+- moved or renamed: business-kit/frameworks/card-library-uae-sectors (86%
   alike): frameworks/card-library-uae-sectors
 - moved or renamed: business-kit/frameworks/card-library (96% alike):
   frameworks/card-library
@@ -96,7 +96,7 @@
   alike): frameworks/halal-and-municipality-claims
 - moved or renamed: business-kit/frameworks/kit-spec-table (67% alike):
   frameworks/kit-spec-table
-- moved or renamed: business-kit/frameworks/print-arithmetic (38% alike):
+- moved or renamed: business-kit/frameworks/print-arithmetic (31% alike):
   frameworks/print-arithmetic
 - moved or renamed: business-kit/frameworks/printed-arabic-bars-check (100%
   alike): frameworks/printed-arabic-bars-check
@@ -110,7 +110,7 @@
   alike): frameworks/sector-professional-services
 - moved or renamed: business-kit/frameworks/sector-trade (76% alike):
   frameworks/sector-trade
-- moved or renamed: business-kit/frameworks/studied-cards (93% alike):
+- moved or renamed: business-kit/frameworks/studied-cards (91% alike):
   frameworks/studied-cards
 - agent gone (business-kit-designer); not one of the five services: company
   profiles (13d2214020): frameworks/studied-profiles
@@ -152,8 +152,8 @@
 - moved or renamed:
   business-kit/library/m7/choosing-process-and-finish-by-item (64% alike):
   library/m7/choosing-process-and-finish-by-item
-- moved or renamed: business-kit/library/m7/digital-business-card (80% alike):
-  library/m7/digital-business-card
+- agent gone (business-kit-designer); the digital business card left the logo
+  order (4wy) (0f153f0b4d): library/m7/digital-business-card
 - moved or renamed: business-kit/library/m7/dtp-tools-and-dielines (98%
   alike): library/m7/dtp-tools-and-dielines
 - agent gone (business-kit-designer); not one of the five services: shoot,
@@ -176,14 +176,15 @@
   library/m7/guideline-to-kit
 - moved or renamed: business-kit/library/m7/guideline-to-proof (69% alike):
   library/m7/guideline-to-proof
-- moved or renamed: business-kit/library/m7/index (90% alike):
+- moved or renamed: business-kit/library/m7/index (82% alike):
   library/m7/index
 - moved or renamed: business-kit/library/m7/office-cloud-fonts (97% alike):
   library/m7/office-cloud-fonts
 - moved or renamed: business-kit/library/m7/preflight-profiles (100% alike):
   library/m7/preflight-profiles
-- moved or renamed: business-kit/library/m7/vcard-property-registry (94%
-  alike): library/m7/vcard-property-registry
+- agent gone (business-kit-designer); the vCard teaching went with the digital
+  card (4wy) (840408a952): library/m7/vcard-property-registry,
+  playbooks/make-the-vcard-and-qr
 - moved or renamed: business-kit/library/m7/word-direction-elements (94%
   alike): library/m7/word-direction-elements
 - moved or renamed: business-kit/owner-terms (54% alike): owner-terms
@@ -200,7 +201,7 @@
 - agent gone (business-kit-designer); not one of the five services: stickers,
   film, long form, agency set-up (3342949980):
   playbooks/make-social-and-whatsapp-kit
-- moved or renamed: business-kit/playbooks/make-the-business-card (90% alike):
+- moved or renamed: business-kit/playbooks/make-the-business-card (86% alike):
   playbooks/make-the-business-card
 - moved or renamed: business-kit/playbooks/make-the-deck (71% alike):
   playbooks/make-the-deck
@@ -210,8 +211,6 @@
   playbooks/make-the-stamp-artwork
 - moved or renamed: business-kit/playbooks/make-the-letterhead (54% alike):
   playbooks/make-the-stationery
-- moved or renamed: business-kit/playbooks/make-the-vcard-and-qr (88% alike):
-  playbooks/make-the-vcard-and-qr
 - moved or renamed: business-kit/playbooks/open-the-kit-job (81% alike):
   playbooks/open-the-kit-job
 - moved or renamed: business-kit/playbooks/release-before-signature (100%
@@ -224,14 +223,14 @@
   alike): playbooks/take-changes-after-signoff
 - moved or renamed: business-kit/playbooks/triage-a-small-budget (69% alike):
   playbooks/triage-a-small-budget
-- moved or renamed: business-kit/sources (65% alike): sources
+- moved or renamed: business-kit/sources (60% alike): sources
 - moved or renamed: business-kit/templates/business-kit (84% alike):
   templates/business-kit
 - moved or renamed: business-kit/templates/review-client-data-sheet (96%
   alike): templates/review-client-data-sheet
-- moved or renamed: business-kit/templates/review-kit-item-proof (71% alike):
+- moved or renamed: business-kit/templates/review-kit-item-proof (72% alike):
   templates/review-kit-item-proof
-- moved or renamed: business-kit/tools (79% alike): tools
+- moved or renamed: business-kit/tools (78% alike): tools
 - moved or renamed: business-kit/uae (86% alike): uae
 
 ## client-onboarding: 3
