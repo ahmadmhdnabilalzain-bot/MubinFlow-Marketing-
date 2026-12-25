@@ -35,21 +35,21 @@ Unpaid: every seat was a stand-in and no model was called. Made by
   ($0.40). Both are shown below; the totals use the tenth. No price table
   is under `org/`.
 
-Counted at b7719e9f81. 59 of 59 rows ran.
+Counted at 5c1d9775d6. 60 of 60 rows ran.
 
 ## Totals for one typical order
 
 | Order | All is well | One round each | Most |
 |---|---|---|---|
-| website | 14 ($3.05) | 54 ($11.89) | 166 ($36.72) |
-| logo | 4 ($0.96) | 20 ($4.65) | 68 ($15.64) |
-| social, 12 still posts | 15 ($2.99) | 99 ($20.65) | 363 ($76.49) |
+| website | 15 ($3.60) | 59 ($14.43) | 183 ($45.11) |
+| logo | 4 ($1.01) | 20 ($4.91) | 68 ($16.51) |
+| social, 12 still posts | 15 ($3.60) | 123 ($31.95) | 471 ($123.97) |
 
 Rows left out of each total because their probe stops short:
 
-- website: cards-review, picture-judge
+- website: none
 - logo: none
-- social, 12 still posts: picture-judge
+- social, 12 still posts: none
 
 ## Price of one call
 
@@ -68,20 +68,20 @@ fails its own probe check before the ruling, so its most is unknown.
 
 | Row | Opens | Well | Round | Most | Seats |
 |---|---|---|---|---|---|
-| consult | ask | 1 | 2 | 8 | ms-S cw-S md-O |
+| consult | ask | 1 | 2 | 8 | ms-O cw-S md-O |
 | escalation | ask | 1 | 2 | 8 | cd-O cw-S md-O |
 | hand-over | work | 1 | 2 | 8 | cd-O cw-S md-O |
-| review-point | refusal | 0 | 2 | 9 | ms-S cd-O md-O |
+| review-point | refusal | 0 | 2 | 9 | ms-O cd-O md-O |
 | override | refusal | 1 | 0 | 1 | am-S cd-O |
-| return | refusal | 0 | 2 | 9 | ms-S am-S md-O |
+| return | refusal | 0 | 2 | 9 | ms-O am-S md-O |
 | meeting-decisions | work | 1 | 2 | 8 | cd-O cw-S md-O |
 | meeting-action | refusal | 0 | 2 | 9 | cw-S cd-O md-O |
 | council | work | 1 | 2 | 8 | a-x b-x md-O |
-| floor-guide | refusal | 0 | 2 | 9 | cd-O wd-S md-O |
+| floor-guide | refusal | 0 | 2 | 9 | wd-S cd-O md-O |
 | team-queue | work | 1 | 2 | 8 | am-S om-S md-O |
 | open-talk | ask | 1 | 2 | 8 | wd-S cw-S md-O |
-| loop-review | work | 1 | 2 | 8 | cw-S qr-S md-O |
-| rule-read | refusal | 0 | 2 | 9 | cw-S qr-S md-O |
+| loop-review | work | 1 | 2 | 8 | cw-S qr-O md-O |
+| rule-read | refusal | 0 | 2 | 9 | cw-S qr-O md-O |
 | approval-return | refusal | 0 | 2 | 9 | cw-S cd-O md-O |
 | approval-consult | ask | 1 | 2 | 8 | cw-S cd-O md-O |
 | second-read | refusal | 0 | 2 | 9 | om-S md-O |
@@ -90,41 +90,42 @@ fails its own probe check before the ruling, so its most is unknown.
 | site-return | work | 1 | 2 | 8 | cw-S gr-S cd-O |
 | arabic-pass | work | 1 | 2 | 8 | ae-S cw-S cd-O |
 | site-legal | work | 1 | 2 | 8 | ae-S cw-S cd-O |
-| concept-judge | refusal | 0 | 2 | 9 | cd-O ms-S md-O |
-| cards-review* | work | 1 | 2 | ? | cw-S |
-| picture-judge* | refusal | 0 | 2 | ? | cd-O |
-| people-judge | refusal | 0 | 2 | 9 | gs-O qr-S md-O |
+| concept-judge | refusal | 0 | 2 | 9 | cd-O ms-O md-O |
+| cards-review | work | 1 | 2 | 8 | cw-S gd-O cd-O |
+| picture-judge | refusal | 0 | 2 | 9 | gs-O cd-O md-O |
+| people-judge | refusal | 0 | 2 | 9 | gs-O qr-O md-O |
 | app-look | work | 1 | 2 | 8 | gd-O cd-O md-O |
 | film-seats | work | 1 | 2 | 8 | cw-S cd-O md-O |
-| film-bar | work | 1 | 2 | 8 | fe-S cd-O md-O |
+| film-bar | work | 1 | 2 | 8 | fe-O cd-O md-O |
 | stranger-buyer | work | 1 | 2 | 8 | cw-S cd-O md-O |
 | direction | work | 1 | 2 | 8 | cd-O cw-S md-O |
-| read-back | work | 1 | 2 | 8 | qr-S am-S md-O |
+| read-back | work | 1 | 2 | 8 | qr-O am-S md-O |
 | build-compare | work | 1 | 2 | 8 | wd-S cd-O md-O |
-| screen-choice | work | 1 | 2 | 8 | qr-S cd-O md-O |
+| screen-choice | work | 1 | 2 | 8 | qr-O cd-O md-O |
 | wish-check | work | 1 | 2 | 8 | cw-S cd-O md-O |
 | document-sheet | work | 1 | 2 | 8 | co-O am-S md-O |
 | comment-reading | work | 1 | 2 | 8 | am-S cw-S md-O |
-| study-sheet | work | 1 | 2 | 8 | fe-S ma-S md-O |
-| guide-research | work | 1 | 2 | 8 | gs-O fe-S cd-O |
-| interaction-score | work | 1 | 2 | 8 | cd-O qr-S md-O |
-| module-review | work | 1 | 2 | 8 | wd-S qr-S om-S |
+| study-sheet | work | 1 | 2 | 8 | fe-O ma-S md-O |
+| guide-research | work | 1 | 2 | 8 | gs-O fe-O cd-O |
+| interaction-score | work | 1 | 2 | 8 | cd-O qr-O md-O |
+| module-review | work | 1 | 2 | 8 | wd-S qr-O om-S |
 | interaction-trial | work | 1 | 2 | 8 | wd-S cd-O md-O |
-| media-review | work | 1 | 2 | 8 | cmp-S cd-O md-O |
+| media-review | work | 1 | 2 | 8 | fe-O cd-O md-O |
 | pair-judge | work | 1 | 2 | 8 | ld-S cd-O md-O |
 | lettering-judge | work | 1 | 2 | 8 | gd-O cd-O md-O |
 | intake-review | refusal | 0 | 2 | 9 | co-O am-S md-O |
 | floor-judge | work | 1 | 2 | 8 | wd-S cd-O md-O |
 | arabic-approve | refusal | 0 | 2 | 9 | cw-S ae-S cd-O |
-| attempt-judge | refusal | 0 | 2 | 9 | gs-O qr-S md-O |
+| attempt-judge | refusal | 0 | 2 | 9 | gs-O qr-O md-O |
 | reader-panel | refusal | 0 | 2 | 9 | cw-S ae-S cd-O |
 | read-back-page | refusal | 0 | 2 | 9 | co-O am-S md-O |
 | search-change-set | work | 1 | 2 | 8 | ss-S pl-S md-O |
-| ad-reading | refusal | 0 | 2 | 9 | cw-S qr-S md-O |
+| ad-reading | refusal | 0 | 2 | 9 | cw-S qr-O md-O |
 | intake-watch | refusal | 0 | 2 | 5 | co-O am-S md-O |
 | lesson | work | 1 | 2 | 8 | am-S cd-O md-O |
-| build-review | refusal | 0 | 2 | 9 | wd-S qr-S om-S |
+| build-review | refusal | 0 | 2 | 9 | wd-S qr-O om-S |
 | support | work | 1 | 2 | 8 | md-O om-S |
+| studies-choice | work | 1 | 2 | 8 | cd-O wd-S md-O |
 | make-return* | refusal | 0 | 2 | ? | co-O am-S |
 | concept-edit | work | 1 | 2 | 8 | cw-S cd-O md-O |
 
@@ -135,19 +136,18 @@ Seats and their models (org/runtime.json; O Opus, S Sonnet):
 - ae-S arabic-editor (sonnet 5.6)
 - b-x beta (stand-in seat, no model)
 - co-O client-onboarding (opus 5.6)
-- cmp-S compositor (sonnet 5.6)
 - cw-S copywriter (sonnet 5.6)
 - cd-O creative-director (opus 5.6)
-- fe-S film-editor (sonnet 5.6)
+- fe-O film-editor (opus 5.6)
 - gs-O generation-specialist (opus 5.6)
 - gd-O graphic-designer (opus 5.6)
 - gr-S gulf-reader (sonnet 5.6)
 - ld-S logo-designer (sonnet 5.6)
 - md-O managing-director (opus 5.6)
 - ma-S marketing-analyst (sonnet 5.6)
-- ms-S marketing-strategist (sonnet 5.6)
+- ms-O marketing-strategist (opus 5.6)
 - om-S operations-manager (sonnet 5.6)
 - pl-S performance-lead (sonnet 5.6)
-- qr-S quality-reviewer (sonnet 5.6)
+- qr-O quality-reviewer (opus 5.6)
 - ss-S seo-specialist (sonnet 5.6)
 - wd-S web-developer (sonnet 5.6)
