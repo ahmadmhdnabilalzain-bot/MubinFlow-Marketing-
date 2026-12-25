@@ -4,12 +4,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { probeFaults } from "../../../../../tools/talk-probes/shape.mjs";
-import {
-  marketingHandOverOpen, marketingReadView, marketingTalkHold,
-} from "../../../src/marketing";
-import {
-  CLIENT, DATE, PERIOD, m2aRig, runFor, storeDoc,
-} from "./m2a-kit";
+import { marketingTalkHold } from "../../../src/marketing";
+import { CLIENT, DATE, m2aRig, runFor, storeDoc } from "./m2a-kit";
 import { answer, asked, call, close, done, talkOf, type Rig }
   from "./talk-kit";
 
@@ -47,21 +43,16 @@ const escalated: Open = async (r) => {
   return { id: e.output.talk as string, h };
 };
 
-/** The receiver of a signed-off version asks back from the task that
- * reads it; the maker then answers. */
+/** The receiver asks back from the task that opened a signed-off
+ * version; the maker then answers. */
 const handed: Open = async (r) => {
   await storeDoc(r, "creative-direction", 1, "signed-off",
     { signOff: { by: "account-manager", date: DATE } });
-  const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
-    PERIOD);
-  if (!v.ok) throw new Error(v.message);
-  await marketingHandOverOpen(r.ports.store, v.view,
-    "2026-12-06T09:00:00.000Z");
-  const l = await r.ports.store.list(CLIENT, "consult", (c) =>
-    c.channel === "hand-over" && c.asker === "copywriter"
-    && c.ref?.artifact === "creative-direction");
-  const id = l.ok ? l.records[0]!.record.id : "";
   const h = await runFor(r, "copywriter", "start", "copy-deliverable");
+  await call(h.host, "artifact_read", { artifact: "creative-direction" });
+  const l = await r.ports.store.list(CLIENT, "consult", (c) =>
+    c.channel === "hand-over" && c.asker === "copywriter");
+  const id = l.ok ? l.records[0]!.record.id : "";
   await call(h.host, "talk_close",
     { talk: id, settled: false, words: "Which tone?" });
   return { id, h };

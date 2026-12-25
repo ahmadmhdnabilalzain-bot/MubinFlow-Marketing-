@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { marketingResumedTodo } from "../../../src/marketing";
-import { CLIENT, m2aRig, handOversOf, runFor, storeDoc } from "./m2a-kit";
+import { CLIENT, m2aRig, runFor, storeDoc } from "./m2a-kit";
 
 type Rig = Awaited<ReturnType<typeof m2aRig>>;
 type Ans = { ok: boolean; message: string; output?: any };
@@ -225,10 +225,6 @@ describe("consult: through the orchestrator", () => {
     async () => {
       let asked = false;
       const r = await m2aRig({ script: (t) => {
-        const handed = handOversOf(t);
-        if (handed.length > 0 && !t.todo.startsWith("You asked")) {
-          return { calls: handed } as never;
-        }
         if (t.artifact === "consult") {
           return { calls: [{ tool: "consult_answer", input: { client:
             CLIENT, consult: t.key, answer: "Warm." } }] } as never;
@@ -247,14 +243,10 @@ describe("consult: through the orchestrator", () => {
         period: "2026-12-01-31d" });
       expect(w.ok).toBe(true);
       const ran = w.ok ? w.walk.ran : [];
-      const rec = await r.ports.store.list(CLIENT, "consult",
-        (x) => x.channel === "consult");
-      // the hand-overs' own short tasks are not the colleague's answer
-      const kept = await r.ports.store.list(CLIENT, "task",
-        (x) => x.key === (rec.ok ? rec.records[0]?.record.id : ""));
-      const ids = kept.ok ? kept.records.map((x) => x.record.id) : [];
-      const consulted = ran.filter((x) => ids.includes(x.task));
+      const consulted = ran.filter((x) => x.artifact === "consult");
       expect(consulted.length).toBe(1);
+      const rec = await r.ports.store.list(CLIENT, "consult",
+        (c) => c.channel !== "hand-over");
       expect(rec.ok && rec.records.map((x) => x.record.state))
         .toEqual(["answered"]);
       const mine = rec.ok ? rec.records[0]!.record.askerTask : "";
