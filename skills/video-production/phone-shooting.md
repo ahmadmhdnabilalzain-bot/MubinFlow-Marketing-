@@ -1,17 +1,18 @@
-# Shooting on a phone
+# A client's own phone clips
 
-Read when briefing a person who films on a phone, or when judging
-footage someone sends. The agent cannot film: it writes the brief and
-the check, a person films.
+Read when a client films their own clips, when judging what they send,
+or for the camera words a prompt uses. The agent cannot film: it writes
+the notes and the check, and the client films. Anyone shown has signed
+consent.
 
-## Brief to the person filming
+## Notes to send the client
 
-Send these as a numbered list the person can follow on site.
+Send these as a numbered list the client can follow.
 
 1. Orientation: film vertical 9:16 for Reels, Shorts and TikTok;
    film a second horizontal take only when the video also goes to a
    site or YouTube. Sizes: [platform-specs](../platform-specs/SKILL.md).
-2. Clean the lens with a soft cloth before every shoot; most soft
+2. Clean the lens with a soft cloth before filming; most soft
    footage is a greasy lens. [judgment]
 3. Use the main (1x) camera, not the front camera, for speech and
    product shots; the main lens has the best sensor and stabiliser.
@@ -66,7 +67,7 @@ Send these as a numbered list the person can follow on site.
 - Use the phone's standard stabilisation; avoid digital zoom and
   heavy "cinematic" modes, which crop and soften. [judgment]
 - Move slowly: a walking shot at half the natural pace looks smooth.
-- A gimbal helps for walk-throughs; a tripod helps for everything else.
+- A tripod or a steady surface helps.
 
 ## Judging footage the agent receives
 
@@ -80,7 +81,7 @@ file. Accept with a note when the problem can be fixed in the edit
 ## Failure modes
 
 - Wrong frame rate mix: check every clip's properties before editing.
-- Phone storage full mid-shoot: check free space before starting.
+- Phone storage full: check free space before starting.
   [judgment]
 - Overheating in a UAE summer car or sun: keep the phone out of direct
   sun and out of the dashboard.
@@ -93,7 +94,7 @@ Deepened 2026-12-14.
   focus; not the front camera or digital zoom.
 - Indoor lamps: 25 fps at 1/50 on a phone app that allows it
   (camera-movement-and-lenses.md); not 30 fps under UAE mains.
-- A moving subject: a gimbal or a walk with elbows in; not
+- A moving subject: a slow walk with elbows in; not
   handheld at full zoom.
 - A product 50 cm away: tap focus on the label edge; not
   autofocus, which hunts.
