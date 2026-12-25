@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { entries } from './lib/interaction-index.mjs';
 import { deps, scratch } from './lib/interaction-testkit.mjs';
-import { read, run, seat, world }
+import { builder, page, read, run, seat, world }
   from './lib/build-match-testkit.mjs';
 import { interactionStep, PLAN_DOC }
   from './lib/website-interaction.mjs';
@@ -61,3 +61,34 @@ test('R6: a new build is a fact on the talk, not words put in a mouth',
     assert.deepEqual(byMaker.map((x) => x.kind), ['event', 'event']);
     assert.ok(byMaker.every((x) => /ready to compare/.test(x.text)));
   });
+
+const ruled = (t) => t.state === 'confirmed'
+  && t.turns.some((x) => x.kind === 'ruling');
+
+test('R7: a refused repair ends in a ruling, not an open talk', async () => {
+  const w = world();
+  const r = await run(w, { ask: seat(['differs']) }, builder(w, [], true));
+  assert.equal(r.ok, false);
+  assert.deepEqual(read(w.file).talks.map(ruled), [true]);
+});
+
+test('R7: a repair that changes nothing ends in a ruling', async () => {
+  const w = world();
+  const b = builder(w);
+  const inner = b.maker;
+  b.maker = async (c) => {
+    const made = await inner(c);
+    fs.writeFileSync(path.join(w.dir, 'build', 'index.html'), page(1));
+    return made;
+  };
+  const r = await run(w, { ask: seat(['differs']) }, b);
+  assert.match(r.message, /built the same page/);
+  assert.deepEqual(read(w.file).talks.map(ruled), [true]);
+});
+
+test('g: with no repair left the talk goes to the manager', async () => {
+  const w = world();
+  const r = await run(w, { ask: seat(['differs']) }, { maker: null });
+  assert.equal(r.ok, false);
+  assert.deepEqual(read(w.file).talks.map(ruled), [true]);
+});

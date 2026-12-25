@@ -7,6 +7,7 @@ import { seatModel } from './floor-run.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { ownerJudges } from './judge-by.mjs';
+import { raiseNow } from './talk-seats.mjs';
 import { settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -70,6 +71,19 @@ export async function buildTalks(ctx, kind, entry) {
     ...waiting.map((t) => t.to)]);
   for (const to of seats) {
     if (to !== OPENER) await one(ctx, talks, save, { kind, to, build, entry });
+  }
+}
+
+/** No further build of this kind will be made: every talk still open
+ * goes to the manager, who rules. */
+export async function buildRuled(ctx, kind, fact) {
+  const order = readOrder(ctx.file);
+  const talks = order.talks ?? [];
+  const save = () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
+  const open = talks.filter((t) => t.channel === CHANNEL
+    && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed');
+  for (const t of open) {
+    await raiseNow(talks, t.id, { fact, up: seatsOf(ctx), save });
   }
 }
 

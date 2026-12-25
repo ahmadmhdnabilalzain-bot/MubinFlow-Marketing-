@@ -181,7 +181,9 @@ test('a repair that builds the same page stops unpaid: our own code',
     };
     const r = await run(w, { ask: seat(['differs'], asked) },
       { ...b, maker: same });
-    assert.equal(asked.length, 1);
+    // one comparison; then the manager rules and both sides confirm
+    assert.equal(asked.filter((q) => q.step === 'review').length, 1);
+    assert.equal(asked.length, 4);
     assert.equal(r.told, true);
     assert.equal(r.rebuilt, true);
     assert.match(r.message, /same page.*our own page code/);
