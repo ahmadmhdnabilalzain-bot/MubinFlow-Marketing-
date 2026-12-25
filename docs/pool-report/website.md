@@ -25,7 +25,7 @@ Ingest journal: 6782 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## What it includes
 
-4715 sources, 27060 KB.
+4715 sources, 27061 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Ingest journal: 6782 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | taste | 91 | 276 KB |
 | studies | 2654 | 14548 KB |
 | review-bar | 278 | 1456 KB |
-| order-steps | 56 | 392 KB |
+| order-steps | 56 | 393 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -59,7 +59,7 @@ service's own.
 The door: every call of the service carries 41 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 312 cards of 220 owner rules (30147 characters) bind this service;
+Rule cards: 312 cards of 220 owner rules (30233 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 405238 | 101310 |
+| stable door prefix (cached) | 405324 | 101331 |
 | pack list after it | 429 | 107 |
 
 By size, 93.7 per cent of a call is the stable prefix, which a warm call reads
