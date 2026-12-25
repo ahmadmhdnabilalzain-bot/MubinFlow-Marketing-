@@ -31444,6 +31444,52 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5dq",
+   "source": {
+    "ledger": "5dq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Of course, we will not connect to the client unless he ",
+    "paid.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One full checklist a service, proved from the later steps. ",
+    "The first chat studies with its own browser, then asks the ",
+    "rest. Payment only when every line is closed."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dr",
+   "source": {
+    "ledger": "5dr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"you will have to apply it 100% in code after you inspect ",
+    "what is there. And whatever that is not aligning with what ",
+    "I'm saying has to be removed totally, because I don't want ",
+    "to end up with mix-up stuff\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One row an order: the old thing, its search, its test."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -1629,6 +1629,34 @@
   "added": "2026-12-25"
  },
  {
+  "id": "5dr",
+  "grade": "partial",
+  "unit": "w-old-ways",
+  "plan": [
+   "One row an order: the old thing, its search, its test."
+  ],
+  "files": [
+   "docs/briefs/w-old-ways.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dq",
+  "grade": "partial",
+  "unit": "w-intake-study",
+  "plan": [
+   "One full checklist a service, proved from the later steps.",
+   "The first chat studies with its own browser, then asks the rest.",
+   "Payment only when every line is closed."
+  ],
+  "files": [
+   "docs/briefs/w-intake-study.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5dp",
   "grade": "partial",
   "unit": "w-full-talks",

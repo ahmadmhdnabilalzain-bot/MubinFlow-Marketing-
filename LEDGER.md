@@ -5721,3 +5721,35 @@ The owner's words are in
   is on hold, the chat is saved, and the agent says what to come back with.
   No agent takes an answer for the client. The counts of rounds stay only as
   the last safety. Every stop without a real reason is a fault to mend.
+- **5dq** (2026-12-25) Owner, asked whether accounts are connected before or
+  after payment: "Of course, we will not connect to the client unless he
+  paid." On the first chat: "What would be all the required information that
+  has to be collected for each service from the client through the
+  conversation that would guarantee no further questions later?"; "Literally
+  every possible scenario"; "those are not the questions of just yes and
+  no"; "we cannot discover something new after we have taken the payment";
+  "we have a browser that should be built in the code, which the agent who
+  is doing the intake can use"; "So the agent will take that full study";
+  what is missing is asked "one after the other"; "he confirms that he
+  collected it fully, 100%. That's the time only when he can ask for the
+  payment. And this should be applicable for every service".
+  Rule: each of the five services has one full checklist. The agent first
+  studies the client's website, social pages and public listings with its
+  own browser, shows what it understood, then asks only what is missing. A
+  line closes on a fact the client confirmed, not on a bare yes. Payment is
+  asked only when every line is closed. Accounts are connected after
+  payment; before it the client names them, who holds them, and agrees.
+- **5dr** (2026-12-25) Owner, while 5dq was being written: "you will have to
+  apply it 100% in code after you inspect what is there. And whatever that
+  is not aligning with what I'm saying has to be removed totally, because I
+  don't want to end up with mix-up stuff"; "this rule applies for whatever
+  we are doing now. Since we started those 3 tasks all the way in this
+  conversation till this moment and going forward"; "I don't want you
+  later, when we are doing a test on something, you tell me, oh, the agent
+  mixed up with something old we did."
+  Rule: an order of the owner is applied in three steps: inspect what is in
+  the code, put the new thing in whole, and remove everything that goes
+  against it (code, prompts, guides, templates, tests, settings, briefs).
+  For each order since the three tasks began, one row names the old thing,
+  how it is searched for, and a test that fails if it comes back. Work is
+  not done while such a row is missing or finds anything.

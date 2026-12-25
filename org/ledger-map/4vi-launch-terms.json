@@ -1813,6 +1813,25 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5dr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-old-ways.md"
+  ],
+  "why": "the rows and their test are being built"
+ },
+ {
+  "id": "5dq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-intake-study.md",
+   "docs/briefs/attachments/intake-checklist.md"
+  ],
+  "why": "the list stands; the code is being built"
+ },
+ {
   "id": "5dp",
   "class": "rule",
   "grade": "partial",
