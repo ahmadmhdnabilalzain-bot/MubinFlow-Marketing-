@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T13:40Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T14:05Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -15,22 +15,23 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   532d1d66 (lot 3 in, web build passes; its red list is due). NEXT, one by
-   one, each on its judge's yes: Q 2fvRRW9QgeY1ubgwwe 56ec6c56 (YES); J
-   efe65d42; G's patch (w-talks-g 247b98b7); N 2dfyTdusDqehizQ4Sg af4f32d3,
-   owner of the helper "only new work ends a ruling" (Q's c3d4623e); web
-   2cfYPrHtCimGnQSWG1; E b4854a8d; D 2ecpFHfEvD3gRVAPpR 163c403a (way out
-   of a held talk) and the bridge; H 2eNy3j6D6s93EfmEuV (a ruled talk is
-   overwritten), then K 35c206e3; p2. JUDGES: tools 2eyGofKkN6RMWLfFJC,
-   app 2ejzLyJih7An4ezfrB, second 2dSUc8e1RYYRPeEGx3. L 2cfnmfnfSwqDsyZ7KA
-   deletes the doubles, joins last. RULES: code writes no words and no
-   ruling for an agent; two tries after a ruling over all runs, then held.
+   7e0a3eb7. Whole GitHub check of it: run 51794659531 (tools and journeys
+   red so far; C 2fg5y8GQYiGh914xG7 has tools, J 2h9orvwKfzN3Su1HbN
+   journeys, p2 2fb6Lf7Am818gLYsdC packages). JOINS NOW: Q's 27037349 (yes),
+   p2 19f83b9f, D f62d2215, G's patch (w-talks-g 247b98b7, patch only). ON A
+   JUDGE'S YES: Q 2fvRRW9QgeY1ubgwwe (held reason names the outage; buyer
+   reads the new script), G's second patch (seven cases, judge B
+   2eLuH5fiSqFcGyTiLC), E f73255b8 (three cases open, judge J), N 05ed2959
+   and web 2cfYPrHtCimGnQSWG1 (take Q's helper), D 163c403a (ads and search
+   talks have no way out yet) and its bridge, H 2eNy3j6D6s93EfmEuV, K, J
+   efe65d42 (judge F). JUDGES: second 2dSUc8e1RYYRPeEGx3, app
+   2ejzLyJih7An4ezfrB; tools 2eyGofKkN6RMWLfFJC: its test decides the freeze.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` 7a937179: exactly five names (checked), four picks
-   in. NO ORDER IS WALKED (owner, 12:15Z). OPEN: 2ehDAU9eN2GumQaRnf holds 32
-   app lines without a record; pick 222d71c5 waits for a mend by
-   2hLXYKhrvyYV7NYHEW, judge 2gWqNddtE8CPqP3A4U; CI 2fJsWnxv1b2qqWE2mW runs
-   main's packages on the same runner. SET ASIDE: the other branches.
+   `w-services-only-five` 7a937179; all five picks judged yes, last ones
+   joining (65e61589). NO ORDER IS WALKED (owner, 12:15Z). OPEN: Arabic
+   2ehDAU9eN2GumQaRnf (32 app lines), judge 2gWqNddtE8CPqP3A4U; CI
+   2fJsWnxv1b2qqWE2mW: main's own 15 red package tests known (run
+   51792353465).
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm): after four is on `main`. Kept by his word: the screenshots
    of his products (docs/briefs/site-v3-client/screens) and the study of
