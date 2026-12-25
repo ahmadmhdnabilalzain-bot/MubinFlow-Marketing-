@@ -23,10 +23,6 @@
     "line": "again: async (words, t) => {",
     "reason":
       "a handover goes as {event}; anything else is the maker's own reply" },
-  { "file": "tools/lib/judge-talk.mjs",
-    "line": "return settle(talks, { ...spec, ...up, id, read: look, again });",
-    "reason":
-      "code's facts go as {event}; a remake's words are the maker's own" },
   { "file": "tools/lib/gap-handover.mjs",
     "line": "again: (words) => say(researcher, 'answer',",
     "reason": "the researcher's own reply; the strings are its task" },

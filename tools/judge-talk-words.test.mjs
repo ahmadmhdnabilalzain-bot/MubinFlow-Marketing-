@@ -11,6 +11,9 @@ import { deps, scratch } from './lib/interaction-testkit.mjs';
 import { interactionStep, PLAN_DOC }
   from './lib/website-interaction.mjs';
 import fs from 'node:fs';
+import os from 'node:os';
+import { mediaTalk } from './lib/media-talk.mjs';
+import { pairTalk } from './lib/pair-talk.mjs';
 import path from 'node:path';
 
 const maker = (t) => t.turns.filter((x) => x.by === t.to
@@ -39,12 +42,12 @@ test('a new version nobody spoke for is an event', async () => {
   const talks = [];
   const run = (settled) => judgeTalk(talks, { base: 'p/pair',
     channel: 'pair-judge', opener: 'creative-director',
-    answerer: 'logo-designer', about: 'our piece beside the rival\'s',
-    answer: 'round 1', up, look: async () => ({ settled,
+    about: 'A piece was handed over to be judged.', event: 'opener',
+    up, look: async () => ({ settled,
       words: settled ? 'it beats the rival' : 'it falls short' }) });
   await run(false);
   await run(true);
-  assert.deepEqual(maker(talks[0]).map(([k]) => k), ['answer', 'event']);
+  assert.deepEqual(maker(talks[0]).map(([k]) => k), ['event', 'event']);
   assert.doesNotMatch(JSON.stringify(talks), /made again by its maker/);
 });
 
@@ -67,3 +70,24 @@ test('the plan writer\'s own line is its turn', async (t) => {
     ['answer', 'I added a way back on press.']);
   assert.equal(got.plan.answer, undefined);
 });
+
+test('a judging talk opens on the judge\'s finding, not a label',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'judge-'));
+    const pair = path.join(dir, 'pair.json');
+    fs.writeFileSync(pair, '{}');
+    const talk = await pairTalk(pair, { brief: 'b', piece: 'p', round: 1,
+      outcome: 'lose', falls: [{ criterion: 'originality' }] },
+    { maker: 'logo-designer', say: async () => 'I have it.' });
+    const media = await mediaTalk({ a: { job: 'J-1', step: 'cut',
+      out: path.join(dir, 'r.md'), role: 'creative-director',
+      maker: 'graphic-designer', media: ['x/film.mp4'] }, returned: true,
+    text: 'The cut lands late.', say: async () => 'I have it.' });
+    for (const t of [talk, media.talk]) {
+      assert.deepEqual(t.turns.map((x) => [x.kind, x.by === t.to]),
+        [['event', true], ['again', false]]);
+    }
+    assert.match(talk.turns[1].text, /originality/);
+    assert.match(media.talk.turns[1].text, /lands late/);
+    assert.match(media.talk.turns[0].text, /film\.mp4/);
+  });
