@@ -45,6 +45,7 @@
     "soonLead": "Your set-up, what waits for you and your figures are here."
   },
   "refusal": {
+    "not-offered": "That is not something we do.",
     "not-signed-in": "Please sign in again.",
     "not-this-client": "That account is not yours to open.",
     "wrong-role": "Your account cannot do this.",
