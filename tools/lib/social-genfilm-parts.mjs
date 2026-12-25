@@ -10,8 +10,7 @@ import path from 'node:path';
 import { madeFile, preparedRefusal, readMade }
   from './social-genfilm-prepared.mjs';
 import { PRICE, PAIR_TAKE_USD } from './social-genfilm-price.mjs';
-import { TAKES as PICTURES } from './people-takes.mjs';
-import { drawCast, drawPlaces, drawProps, Held, VIEWS }
+import { AGAIN, drawCast, drawPlaces, drawProps, Held, LEAD_TAKES, VIEWS }
   from './social-genfilm-draw.mjs';
 import { countCall } from './social-genfilm-calls.mjs';
 import { directorFaults } from './social-genfilm-director.mjs';
@@ -159,12 +158,10 @@ export async function makeParts({ film, plan, id, dir, d, files }) {
  * framing takes its two test takes. */
 export function partsCost({ cast = 2, sides = 2, props = 2 } = {}) {
   const views = Object.keys(VIEWS).length;
-  const pictures = (cast ? PICTURES + (cast - 1) + cast * views : 0)
+  const pictures = (cast ? LEAD_TAKES + (cast - 1) + cast * views : 0)
     + sides + 3 * props;
   const usd = (n, takes) => Math.round((n * PRICE.picture
     + takes * 2 * PAIR_TAKE_USD) * 100) / 100;
   return { pictures, usd: usd(pictures, 1),
-    // a lead's two takes are all it may have
-    worstUsd: usd(pictures * PICTURES - (cast ? PICTURES * (PICTURES - 1)
-      : 0), TAKES * FRAMINGS.length) };
+    worstUsd: usd(pictures * (AGAIN + 1), TAKES * FRAMINGS.length) };
 }

@@ -44281,9 +44281,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:976",
+   "id": "org/talk-channels.json:975",
    "file": "org/talk-channels.json",
-   "line": 976,
+   "line": 975,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -44299,9 +44299,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1064",
+   "id": "org/talk-channels.json:1063",
    "file": "org/talk-channels.json",
-   "line": 1064,
+   "line": 1063,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","

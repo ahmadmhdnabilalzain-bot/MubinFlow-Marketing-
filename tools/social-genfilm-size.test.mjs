@@ -26,11 +26,11 @@ test('an order asking another size is refused before anything', () => {
   }
 });
 
-test('4k: a shot is priced at the size asked', () => {
+test('a shot is priced at the size asked', () => {
   assert.equal(priceOf(planShots(film())), 400_000);
   assert.equal(priceOf(planShots(film('1080p'))), 800_000);
   const retry = { ...film('1080p'), retry: true };
   // was 1.60: wrong, one render of the shot and nothing else. Parts
-  // 2.55, plate 0.13, take 2.88, the shot and its retake 1.60 each
-  assert.equal(estimate(retry).micros, 8_760_000);
+  // 2.68, plate 0.13, take 2.88, the shot and its retake 1.60 each
+  assert.equal(estimate(retry).micros, 8_890_000);
 });

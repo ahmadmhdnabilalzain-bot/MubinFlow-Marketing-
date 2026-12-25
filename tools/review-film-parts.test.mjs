@@ -103,24 +103,25 @@ test('a place is asked for in the film\'s own light and colour',
     assert.ok(place.arg.prompt.includes(colour), place.arg.prompt);
   });
 
-test('4k: a picture refused on both takes is not bought again after a hold',
-  async () => {
+test('a picture that passed is not bought again after a hold', async () => {
+  const stop = (kind, at) => {
     let n = 0;
-    const judge = (a) => ({ believed: a.kind !== 'prop' || ++n < 2,
+    return (a) => ({ believed: a.kind !== kind || ++n < at,
       change: 'flat' });
-    const lead = await make({ doors: { judge } });
-    assert.match(lead.r.error, /prop/);
-    const again = await make({ dir: lead.dir });
-    assert.match(again.r.error, /prop/);
-    // neither the angle that passed nor the refused one is asked for
-    assert.equal(again.of('picture').length, 0);
-  });
+  };
+  const lead = await make({ doors: { judge: stop('prop', 3) } });
+  assert.match(lead.r.error, /prop/);
+  const again = await make({ dir: lead.dir });
+  assert.equal(again.r.error, undefined);
+  // only the one angle that was refused is asked for again
+  assert.equal(again.of('picture').length, 1);
+});
 
-test('4k: a lead candidate that passed is kept over a hold', async () => {
+test('lead candidates that passed are kept over a hold', async () => {
   const first = await make({ doors: { choose: undefined, picture: (() => {
     let n = 0;
     return () => {
-      if (++n === 2) throw new Error('fal is down');
+      if (++n === 3) throw new Error('fal is down');
       return undefined;
     };
   })() } });

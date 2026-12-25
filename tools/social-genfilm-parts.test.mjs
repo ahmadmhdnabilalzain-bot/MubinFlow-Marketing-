@@ -37,13 +37,13 @@ async function make({ film = FILM, dir = tmp(), doors = {}, budget,
   return { r, dir, log, count, made: readMade(madeFile(dir, 'p1')) };
 }
 
-test('4k: an approved script goes by itself to a filmed film', async () => {
+test('an approved script goes by itself to a filmed film', async () => {
   const { r, made, count } = await make();
   assert.equal(r.error, undefined);
   assert.equal(count('write'), 1);
-  // one lead: two faces and one choice, four more views of that face;
+  // one lead: three faces and one choice, four more views of that face;
   // a place; a prop's angles
-  assert.equal(count('picture'), 2 + 4 + 1 + 3);
+  assert.equal(count('picture'), 3 + 4 + 1 + 3);
   assert.equal(count('choose'), 1);
   assert.equal(made.testTake.at(-1).pass, true);
   for (const part of PREPARED) assert.ok(part in made, part);
@@ -167,10 +167,10 @@ test('what was made is not made again', async () => {
   assert.equal(again.count('picture'), 0);
 });
 
-test('4k: the parts of a 30 s film have a price', () => {
+test('the parts of a 30 s film have a price', () => {
   const c = partsCost();
   // the take's blocking clip is billed too; worst: two takes a framing
-  assert.deepEqual(c, { pictures: 19, usd: 5.43, worstUsd: 22.1 });
+  assert.deepEqual(c, { pictures: 20, usd: 5.56, worstUsd: 25.32 });
 });
 
 test('film-prepare opens the film method', () => {
