@@ -40,7 +40,7 @@
     "reason":
       "The turn is the maker's reply; the literal is its instruction." },
   { "file": "tools/lib/visual-flow-council.mjs",
-    "line": "files: [], findings: 0, points: [], talks: [], returns: 0, decidedBy: null,",
+    "line": "talks: [], returns: 0, decidedBy: null,",
     "reason":
       "a new record, appended; the council talks are kept in its run" }
 ]
