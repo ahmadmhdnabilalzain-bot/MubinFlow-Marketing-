@@ -4,7 +4,7 @@ import 'tsx';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { confirmBrief } from './lib/brief-arabic-talk.mjs';
-import { BRIEF_ARABIC_SEAT } from './lib/brief-arabic.mjs';
+import { BRIEF_ARABIC_SEAT, briefArabic } from './lib/brief-arabic.mjs';
 import { copyTalk } from './lib/copy-review-talk.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { talkProblems } from './lib/talks.mjs';
@@ -67,4 +67,27 @@ test('brief Arabic: the same Arabic again holds', async () => {
 test('brief Arabic: new Arabic meets the ruling', async () => {
   const talks = await brief('new');
   assert.deepEqual(talkProblems(talks), []);
+});
+
+test('a held brief files nothing and later runs buy nothing', async () => {
+  let order = {};
+  const bought = [];
+  const ask = async (q) => {
+    bought.push(q.seat);
+    if (q.task.startsWith('["')) return { text: '["مرحبا"]' };
+    if (/"stands"/.test(q.system + q.task)) return { text: await rule() };
+    if (/"confirmed"/.test(q.system)) return { text: had('I have it.') };
+    return { text: JSON.stringify({ settled: false, words: 'not meant',
+      open: [{ id: 'line-1', why: 'wrong sense' }] }) };
+  };
+  const counts = [];
+  for (let run = 0; run < 4; run += 1) {
+    const before = bought.length;
+    await assert.rejects(briefArabic(order, ['Open daily.'], 1,
+      { ask, keep: (o) => { order = o; } }), /ruled and not acted on/);
+    counts.push(bought.length - before);
+  }
+  assert.equal(order.briefArabic, undefined);
+  assert.equal(order.arabicQueue, undefined);
+  assert.deepEqual(counts.slice(2), [0, 0]);
 });

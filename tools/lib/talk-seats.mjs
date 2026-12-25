@@ -162,9 +162,8 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   const onRuling = Object.assign(async (order, t) => {
     const made = await remake([...left.length ? left : points,
       `The ruling, which you follow: ${order}`]) ?? {};
-    if (!made.version) {
-      return { event: 'The work was made again.', words: made.words };
-    }
+    // no version filed: nothing shows the work changed
+    if (!made.version) return { nothing: true };
     const event = filedAs(made.version, made.file);
     return t.turns.some((x) => x.text === event) ? { nothing: true }
       : { event, words: made.words };

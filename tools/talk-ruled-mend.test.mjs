@@ -68,3 +68,10 @@ test('a ruled maker that dies every run is asked twice, no more',
     assert.equal(w.asked.length, 2);
     assert.equal(talkProblems(w.talks).length, 1);
   });
+
+test('a ruled mend that returns no version holds the talk', async () => {
+  const w = world(() => 'I moved it.');
+  await w.run().catch(() => {});
+  assert.equal(talkProblems(w.talks).length, 1);
+  assert.equal(w.talks[0].acted, undefined);
+});

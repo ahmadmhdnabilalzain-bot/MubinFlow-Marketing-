@@ -107,7 +107,10 @@ async function mended(ctx) {
     const points = await clearCarried(held, { look, talks: store.talks,
       id: `${ctx.order.job}/held/${sha(JSON.stringify(held)).slice(0, 8)}`,
       save: store.save, up: lookSeats(ctx, () => nowShots(ctx)),
-      remake: (list) => makePart(ctx, 'system', list) });
+      remake: async (list) => {
+        await makePart(ctx, 'system', list);
+        return { version: lookShas(ctx.file).join() };
+      } });
     return { points, talks: store.talks };
   } catch (e) {
     for (let n = 1; n <= round; n += 1) forget(ctx, `app-judging-held-${n}`);

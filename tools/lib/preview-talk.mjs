@@ -35,9 +35,16 @@ export function previewTalk({ dir, job, concept, ask }) {
     return door({ channel: 'picture-judge', agent: MAKER, model, system,
       task: spentAsk(refused) });
   };
-  // a ruling stops the pictures: there is nothing for the writer to do
+  // no picture follows a ruling: the writer says what is made in its
+  // place, and only words it has not said meet the ruling
+  const act = Object.assign(async (order, t) => {
+    const said = await lastWords(`The ruling, which you follow: ${order}`);
+    const words = said.text.trim();
+    return !words || t.turns.some((x) => x.text === words)
+      ? { nothing: true } : { words };
+  }, { counted: true });
   const spec = (id, about) => ({ id, channel: 'picture-judge',
-    opener: JUDGE, answerer: MAKER, about, save: store.save, act: null,
+    opener: JUDGE, answerer: MAKER, about, save: store.save, act,
     ...seats, handedOver: true });
   return {
     /** The judge's verdict on one picture: `judged`, its own answers,
