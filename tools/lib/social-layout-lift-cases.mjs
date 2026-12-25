@@ -9,6 +9,7 @@ import path from 'node:path';
 import { designerAgent } from './social-layout-agent.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
+import { scratchFolder } from './scratch-folder.mjs';
 
 const held = loopConfig();
 const lift = (step, agent) => ({ order: 'o1', artifact: 'social-piece-p1',
@@ -22,13 +23,15 @@ const ask = async (c) => {
   const text = c.step === 'review' ? JSON.stringify({ adjustments: [{
     what: 'larger', where: 'headline', rule: 'r' }], checked: [] })
     : c.step === 'adjust' ? JSON.stringify({ outcomes: [{ index: 0,
-      status: 'applied', reason: 'done' }], text: '{"v":1}' }) : '{}';
+      status: 'applied', reason: 'done' }], text: '{"v":1}' })
+    : c.step === 'confirm' ? JSON.stringify({ settled: true,
+      words: 'The headline is larger now, as I asked.' }) : '{}';
   return { text, model: c.model };
 };
 const runsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lift-'));
 const run = (lifts, order) => inPiece({ order, piece: 'p1', runsDir },
-  () => designerAgent(ask, { config: { ...held, reviewHold: {
-    ...held.reviewHold, lifts } } })({ task: 't', first: true,
+  () => designerAgent(ask, { folder: scratchFolder(), config: { ...held,
+    reviewHold: { ...held.reviewHold, lifts } } })({ task: 't', first: true,
     files: [{ name: 'photograph.png', bytes: Buffer.from('x'),
       type: 'image/png' }] }).then((x) => x, (e) => e.message));
 
