@@ -241,3 +241,45 @@ Arabic paragraph on the client's machine; not a design file they cannot
 open.
 
 File: dtp-tools-and-dielines.md
+
+### Q34
+Level: basic. Does a finished PDF prove itself CMYK because inkcov printed four
+numbers?
+
+Expected: No; inkcov gave the same numbers for the RGB and CMYK copies. Search
+  the colour operators.
+
+File: preflight-profiles.md
+
+### Q35
+Level: senior. A kit folder has a printed card and a phone page per person.
+What must the QR on that page carry, and why?
+
+Expected: The vCard itself, so a scan saves the contact with no network and
+  does not die with a page.
+
+File: digital-business-card.md
+
+### Q36
+Level: senior. Why does every row of the guideline mapping table end in a test?
+
+Expected: So someone can run it; "looks on brand" is not a test.
+
+File: guideline-to-kit.md
+
+### Q37
+Level: expert. A conversion pass leaves a font unembedded although an earlier
+pass had it embedded. What is the likely cause and rule?
+
+Expected: The pass ran without /prepress settings; embed on every pass.
+
+File: preflight-profiles.md
+
+### Q38
+Level: expert. Selection. A client wants view counts on a digital card. What do
+you say?
+
+Expected: The page cannot count views; that needs the client's own accounts,
+  so it is named as a gap, not promised.
+
+File: digital-business-card.md

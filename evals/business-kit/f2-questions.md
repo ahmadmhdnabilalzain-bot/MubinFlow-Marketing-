@@ -149,3 +149,84 @@ on the sheet without checking again. `library/f2/paper-stocks.md`.
 proof?
 A physical stamp impression beside a physical swatch: stamp ink spreads
 and darkens. Not an on-screen preview. `library/f2/colour-and-proofs.md`.
+
+### F19 What does a caliper of 4 mils on a card stock sheet come to in
+microns?
+101.6 microns (1 mil is 25.4 microns). `library/f2/paper-stocks.md` [S5228].
+
+### F20 A sheet's weight is given in gsm. What does that figure measure, and
+what does it not?
+Mass per square metre, not thickness. `library/f2/paper-stocks.md`.
+
+### F21 What is bulk on a stock sheet?
+Caliper divided by weight in gsm: the same weight can differ in thickness.
+`library/f2/paper-stocks.md` [S5227].
+
+### F22 Which paper condition is FOGRA52, and what does a sheet without
+brighteners print?
+Uncoated with optical brighteners; without them the white differs and the
+colour is yellower. `library/f2/paper-stocks.md` [S5204].
+
+### F23 How wide is the gap between two card trims at 3 mm bleed with no
+gutter?
+6 mm: the gap holds both bleeds. `library/f2/imposition.md`.
+
+### F24 What two page boxes must a PDF for imposition carry, and how is it
+checked?
+TrimBox and BleedBox, BleedBox larger than TrimBox; check with `pdfinfo -box`.
+`library/f2/imposition.md`.
+
+### F25 A letterhead file and a card file go to the printer. How is each file
+laid out?
+One item per page at trim plus bleed, same page size throughout; singles for
+imposition. `library/f2/imposition.md`.
+
+### F26 In what order do print, hot foil, emboss, die cut and edge painting
+run?
+Print, foil, emboss or deboss, die cut, edge painting last.
+`library/f2/finishes-reference.md` [S5211].
+
+### F27 Which finish on a matt card shows a gloss logo, and how is it drawn?
+Spot UV over matt lamination, with shapes overlapping the print, on its own
+named spot channel. `library/f2/finishes-reference.md`.
+
+### F28 How far from cut and fold lines does a die maker want text kept?
+At least 1 mm, and our card and fold margins still apply.
+`library/f2/finishes-reference.md` [S5212].
+
+### E19 (expert) Two card stocks weigh the same, yet one feels much thicker.
+Why, and which figure goes into a spine or creep sum?
+Uncoated at one weight is about 1.5 times thicker than gloss coated
+(292 against 190 microns at 80 lb cover); use caliper, not weight.
+`library/f2/paper-stocks.md` [S5227].
+
+### E20 (expert) A spot UV outline traced exactly round a printed logo is
+proofed. What goes wrong and what do you change?
+UV registration drifts by about 0.5 mm and leaves a gap on one side; design
+an overlap. `library/f2/finishes-reference.md`.
+
+### E21 (expert) A contract proof on gloss paper is signed for a letterhead
+on uncoated stock. What is wrong?
+A proof must simulate the paper; ask for paper simulation on.
+`library/f2/colour-and-proofs.md`.
+
+### E22 (expert) Ink coverage averaged over the page reads 72 per cent. Why
+can the sheet still set off?
+An average hides the peak; read the largest channel sum on a raster and check
+it against the printer's limit. `library/f2/colour-and-proofs.md`.
+
+### S9 (selection) 60 letterheads with a two-colour logo are needed
+next week. Which process, and why not offset?
+Digital toner: a short run has no plate set-up to repay; offset costs plates
+and a day or more. `library/f2/print-processes.md` [S5218][S5219].
+
+### S10 (selection) 2,000 name cards of one design, a flat brand green, on
+dark stock. Process and why not the others?
+Screen: thick opaque ink on dark stock. Not digital: a toner press only
+simulates a spot colour. Ask the printer for quotes if offset is offered.
+`library/f2/print-processes.md`.
+
+### S11 (selection) A card the owner wants to write on, with a warm feel.
+Which stock, and why not soft-touch?
+300 gsm uncoated: writable and warm; a film repels a pen.
+`library/f2/paper-stocks.md`.

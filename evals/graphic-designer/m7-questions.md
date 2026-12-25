@@ -228,3 +228,70 @@ shown. Which format, and what misfits?
 Expected: A social post or website page; offset print misfits.
 
 File: choosing-format-medium-finish.md
+
+### Q36
+Level: basic. On a 1080 px wide post, where does the golden section split it?
+
+Expected: At 667.5 px and 412.5 px.
+
+File: composition-and-proportion.md
+
+### Q37
+Level: basic. How many axes are registered for variable fonts, and which are
+they?
+
+Expected: Five: weight, width, slant, italic and optical size.
+
+File: variable-fonts.md
+
+### Q38
+Level: senior. A layout has equal spacing everywhere and feels loose. Which
+rule is broken and what starting gaps fix it?
+
+Expected: Grouping by space: 1 unit inside a group, 2 between groups, 4
+  between sections.
+
+File: composition-and-proportion.md
+
+### Q39
+Level: senior. A page wants a custom-axis value that the standard font
+properties do not reach. What is used and what does it override?
+
+Expected: font-variation-settings, which overrides the standard properties.
+
+File: variable-fonts.md
+
+### Q40
+Level: senior. One brand file is asked to serve 1080 by 1350, 1080 by 1920 and
+A4. Why not crop one master?
+
+Expected: Their ratios differ (1.25, 1.778, 1.414), so compose each one again.
+
+File: composition-and-proportion.md
+
+### Q41
+Level: expert. An Arabic variable family looks right at Regular and Bold but a
+joined form breaks between them. What was not tested and what follows?
+
+Expected: Test both extremes and halfway; a form that breaks at one weight
+  breaks the family.
+
+File: variable-fonts.md
+
+### Q42
+Level: expert. Selection. A brand wants one weight used once on a printed card.
+A variable or a static file, and why not the other?
+
+Expected: Static: one weight used once makes a static file smaller; a variable
+  file pays for range nobody uses.
+
+File: variable-fonts.md
+
+### Q43
+Level: expert. Selection. A launch offer and a formal invitation are to be laid
+out. Symmetric or asymmetric for each, and why not the other?
+
+Expected: Asymmetric for the offer so one element leads; symmetric for the
+  invitation, which wants calm; swapping them weakens both.
+
+File: composition-and-proportion.md
