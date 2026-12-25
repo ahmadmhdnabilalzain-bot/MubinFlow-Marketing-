@@ -1,0 +1,335 @@
+# Services removal: the list (part 1, nothing deleted)
+
+Base: `claude/w-org-23`, read beside `claude/w-closed-loop` (LEDGER 5di).
+The five: website; logo and identity; social media content; search; paid
+ads management. File counts are tracked files that match the item, without
+`org/acceptance/` and `lab/`. They leave out shared files that only mention
+it (registries, pool, generated JSON), which part 2 edits or rebuilds.
+
+## Goes
+
+### Email and messaging service and its documents
+
+- Files: 13 (packages/contract 12, org/intake 1).
+- Used by: services.json, lifecycle rows, recommendation, win plan, the
+  learning and report needs; intake questions.
+- Mark: goes. No email marketing (5di). Already switched off; lifecycle-*.ts
+  in the engine is the document lifecycle and is NOT part of this.
+
+### crm-email pack and its exam
+
+- Files: 143 (skills/crm-email 114, evals/crm-email 29).
+- Used by: packs.json, pack-services, cro-specialist seat, knowledge pool and
+  maps.
+- Mark: goes. Serves only email and messaging.
+
+### Campaign email sender and email builder
+
+- Files: 49 (packages/connect-email 32, packages/email-build 17).
+- Used by: connect-email: host-prod vendors.ts and ledger.ts, site-forms
+  inbox.ts. email-build: no runtime import; arabic-scope, landed-g6 tests.
+- Mark: goes. Marketing mail. Order mail is host-prod mail transport and
+  stays. Part 2 must give the website form inbox a plain sender first.
+
+### WhatsApp marketing connector
+
+- Files: 23 (packages/connect-whatsapp 23).
+- Used by: host-prod vendors.ts and ledger.ts only; no step sends with it.
+- Mark: goes. Template sends to consent lists are messaging marketing.
+
+### Conversion: service, four documents, CRO intake
+
+- Files: 16 (packages/contract 15, org/intake 1).
+- Used by: services.json; needs of landing-page-build and qa-report (the start
+  gate ignores out-of-scope needs, gates.ts:399); recommendation.
+- Mark: goes. Conversion is not one of the five. Already switched off.
+
+### cro-specialist pack, exam and external cro pack
+
+- Files: 172 (skills/cro-specialist 134, evals/cro-specialist 33,
+  skills/external 5).
+- Used by: org.json seat, packs.json, pack-services, pool.
+- Mark: goes. Serves conversion. Seat: see agents below. Website page advice
+  in it is to be checked for moves to web-developer before deleting.
+
+### A/B test maths
+
+- Files: 19 (packages/experiment-stats 19).
+- Used by: No runtime import; landed-j8 test and pack script gates.
+- Mark: goes. Serves conversion only.
+
+### UGC: orders, chat, clocks, billing, contract
+
+- Files: 12 (packages/engine 5, packages/marketing 5, packages/contract 2).
+- Used by: contract index, marketing collections, route "ugc".
+- Mark: goes. Not a service.
+
+### Talent sign-up (UGC, photography, videography)
+
+- Files: 16 (apps/web 13, packages/contract 2, packages/signup 1).
+- Used by: /join pages, proposal-price.ts talent lines, service-chats.
+- Mark: goes. Not a service. Also goes: ugc, photography, videography rows of
+  service-chats.json and the LATER rule in change-rules.ts.
+
+### Agency-only documents
+
+- Files: 34 (packages/contract 34).
+- Used by: services.json "agency-only", org.json onboarding stage, needs of
+  agency-recommendation, project-plan, work-request, client-brief.
+- Mark: goes. No client has them. Price comes from prices.json, not the cost
+  model. Part 2 must rewrite those needs.
+
+### Standalone service plan and update
+
+- Files: 7 (packages/contract 7).
+- Used by: services.json "standalone" (never available), needs of
+  request-routing.
+- Mark: goes. No such sold service; each of the five has its own flow.
+
+### Company profile parts of the business kit
+
+- Files: 4 (packages/business-kit 4).
+- Used by: business-kit kit.ts, docx-out.ts, kit-html.ts; route "profile";
+  service order route "profile"; billing-order TITLE.
+- Mark: goes. Not one of the five. tpl-sheets and docx-out also make the
+  letterhead: edit them, delete only the profile parts.
+
+### Signage and vehicle flats
+
+- Files: 3 (packages/brand-kit 3).
+- Used by: kit-extra.ts, file-matrix.ts, guide pages.
+- Mark: goes. Not in the listed identity items.
+
+## Not sure
+
+### Brochure and signage as words
+
+- Files: 1 (apps/web 1).
+- Used by: order thread: spots a request for more work.
+- Mark: not sure. It only recognises extra asks (menu, flyer, brochure,
+  signage, app). Keep: it guards against free work. The en.json "Company
+  profile" upload is a client file we read, not a product: keep.
+
+### out-of-home pack and exam
+
+- Files: 22 (skills/out-of-home 18, evals/out-of-home 4).
+- Used by: paid seats through pack-services (paid, paid-social, paid-search).
+- Mark: not sure. Billboards are not managing ads on an account. Recommend:
+  goes.
+
+### app-marketing pack and exam
+
+- Files: 26 (skills/app-marketing 18, evals/app-marketing 8).
+- Used by: social, paid and search seats.
+- Mark: not sure. App promotion can sit inside paid ads and social. Lead to
+  say.
+
+### costing pack and exam
+
+- Files: 132 (skills/costing 113, evals/costing 19).
+- Used by: project-manager; template is cost-model.
+- Mark: not sure. Its document goes; its cost arithmetic may still feed
+  prices.
+
+### Booking on a client website
+
+- Files: 25 (packages/site-booking 23, packages/host-prod 2).
+- Used by: host-prod commerce doors, page-templates, website intake question.
+- Mark: not sure. Part of a website, or a sixth thing? Recommend: stays with
+  website.
+
+### Shop on a client website
+
+- Files: 48 (packages/site-shop 30, packages/host-prod 18).
+- Used by: host-prod commerce doors, page-templates, website intake.
+- Mark: not sure. Same question. It is UAE-only and holds no card data.
+
+### Shopify store connector
+
+- Files: 21 (packages/connect-shopify 21).
+- Used by: No runtime import.
+- Mark: not sure. Could serve website shop or shop catalogue ads; today
+  nothing calls it.
+
+### Proof sites (cafe, clinic, gpu, law, scroll)
+
+- Files: 163 (packages/proof-cafe 47, packages/proof-law 41,
+  packages/proof-clinic 34, packages/proof-gpu 24, packages/proof-scroll 17).
+- Used by: No runtime import; arabic-scope and weak-tests lists.
+- Mark: not sure. Demo sites for invented firms: website craft, not a service.
+  Nothing sells or orders them. Recommend: goes, unless the website bar uses
+  them.
+
+### Client SDK
+
+- Files: 23 (packages/client-sdk 23).
+- Used by: No import; generated from client-api for a mobile app.
+- Mark: not sure. client-api stays; a mobile app is not one of the five but
+  may be the platform link. Lead to say.
+
+### Old bundle routes
+
+- Files: 0 (only shared files).
+- Used by: Routes content, scheduling, campaigns, all-in-one,
+  all-in-one-plus-rework: MARKETING_ROUTES in marketing-product.ts and
+  services.json routes; all unavailable.
+- Mark: not sure. Combinations of the five under other names. Recommend: goes.
+  Route "profile" and "ugc" go. No files of their own.
+
+### CLV and marketing mix model
+
+- Files: 49 (packages/clv 25, packages/mix-model 24).
+- Used by: No runtime import.
+- Mark: not sure. Client revenue modelling; none of the five calls it.
+  Recommend: goes.
+
+### Client CRM connector
+
+- Files: 34 (packages/connect-crm 34).
+- Used by: site-forms ports (a form enquiry into the client CRM).
+- Mark: not sure. Website forms need the lead write; Klaviyo list and flow
+  reading serves email: cut that part.
+
+## Stays
+
+### Conversion events and attribution
+
+- Files: 28 (packages/conversions 16, packages/attribution 12).
+- Used by: worker-service ads-roi.ts.
+- Mark: stays. Paid ads: return on ad spend.
+
+### Listening checks and pack
+
+- Files: 35 (skills/social-listening 18, packages/listening 12,
+  evals/social-listening 5).
+- Used by: worker-service ads-listen.ts.
+- Mark: stays. Paid ads: brand listening.
+
+### Crisis watch and ad comments
+
+- Files: 9 (packages/worker-service 9).
+- Used by: ads flow.
+- Mark: stays. Paid ads: comments, messages, crisis.
+
+### Catalogue feed rewrite and checks
+
+- Files: 27 (packages/feed-opt 23, packages/engine 4).
+- Used by: engine feed check; feed-opt has no caller yet.
+- Mark: stays. Paid ads: shop catalogue ads.
+
+### Ad report and campaign records
+
+- Files: 20 (packages/ad-report 18, packages/contract 1, packages/marketing
+  1).
+- Used by: worker-service tests, social-winners.
+- Mark: stays. Paid ads.
+
+### Shop reader, package plan, social chain
+
+- Files: 66 (packages/shop-read 25, packages/social-chain 24,
+  packages/package-plan 17).
+- Used by: social content step 1.
+- Mark: stays. Social content: reads the client site.
+
+### Business kit and its pack
+
+- Files: 275 (packages/business-kit 128, skills/business-kit 126,
+  evals/business-kit 21).
+- Used by: logo order.
+- Mark: stays. Logo and identity. Less the profile parts above.
+
+### Order mail and notices
+
+- Files: 20 (packages/notify 18, packages/host-prod 2).
+- Used by: all orders.
+- Mark: stays. Receipts, previews, reminders (serves all five).
+
+### Client API and our own delivery record
+
+- Files: 17 (packages/client-api 16, packages/contract 1).
+- Used by: apps/web.
+- Mark: stays. Every service; marketing-product-crm is the website delivery
+  record.
+
+### Website editing connectors and domains
+
+- Files: 141 (packages/domain-connect 111, packages/connect-wordpress 30).
+- Used by: site flow.
+- Mark: stays. Website and search.
+
+### Out-of-scope gate and email ban test
+
+- Files: 2 (tools/lib 1, tools 1).
+- Used by: npm run check.
+- Mark: stays. Part 2 replaces it with the five-services test.
+## Agents: documents still made once the marked things are gone
+
+From `org/artifacts.json` (producer) minus the four switched-off
+services. "Not sure" items own no document, so they do not change this.
+
+- managing-director: NONE. Loses: proposal-draft, proposal, agency-scorecard.
+- account-manager: agency-recommendation, work-request, request-routing,
+  website-brief, website-motion-choice, client-update, escalation. Loses:
+  account-plan.
+- client-onboarding: client-brief, access-checklist, onboarding-pack.
+- marketing-strategist: win-plan, research-dossier, competitor-watch,
+  marketing-strategy, roadmap-90d, content-pillars.
+- project-manager: project-plan, status-report, task-log, website-launch,
+  meeting-notes. Loses: cost-model, service-plan, service-update.
+- operations-manager: usage-report, sop. Loses:
+  security-questionnaire-answers, resource-confirmation, ops-review.
+- creative-director: brand-guidelines, creative-direction, creative-brief,
+  review-decision, website-concept, concept-cards, council-record.
+- copywriter: assessment-copy, copy-deliverable, website-copy.
+- graphic-designer: assessment-design, design-deliverable, website-design.
+- arabic-editor: arabic-brand-sheet, assessment-arabic.
+- gulf-reader: NONE.
+- social-media-manager: assessment-social, content-calendar, trend-watch,
+  video-brief, community-rules, publishing-log, engagement-log, social-report.
+- performance-lead: budget-allocation, optimisation-plan.
+- seo-specialist: assessment-search, seo-audit, keyword-map, seo-change-set,
+  ranking-report.
+- ppc-specialist: assessment-paid, paid-media-plan, campaign-build,
+  paid-report.
+- cro-specialist: NONE. Loses: assessment-conversion, assessment-lifecycle,
+  cro-audit, experiment-plan, landing-page-spec, lifecycle-map,
+  lifecycle-report.
+- web-developer: assessment-website, landing-page-build, qa-report,
+  website-motion, website-build.
+- marketing-analyst: measurement-plan, learning-log, performance-dashboard,
+  performance-report, client-report. Loses: effectiveness-case.
+- generation-specialist: generation-plan, card-preview, concept-preview,
+  website-concept-pictures, website-visuals.
+- film-producer: production-plan.
+- film-editor: rough-cut, grade-pass, sound-pass, composite-pass,
+  video-deliverable.
+- logo-designer: logo-brief, logo-routes, business-kit.
+- quality-reviewer: disclosure-record.
+
+## Agents left with none (reported, not removed)
+
+- managing-director: Loses proposals and the scorecard, but is still the final
+  approver (approvals.json) and signs website concepts: stays.
+- gulf-reader: Made no document before this; it is a reader. Stays.
+- cro-specialist: All seven documents go. It still has a seat on the website
+  design review and the ad arithmetic tools. Recommend: retire in part 2, lead
+  to decide.
+
+## For the lead before part 2
+
+1. Out-of-home, app-marketing, costing: go or stay.
+2. Booking and shop on a client website: part of "website" or not.
+3. Proof sites, client SDK, CLV, mix model, bundle routes: go or stay.
+4. The knowledge pool, rules registers, benchmarks, standards and exam
+   rows that mention removed things are regenerated or edited in part 2;
+   they were not itemised one by one here.
+5. Pack text that teaches email or conversion inside kept packs (copywriter,
+   graphic-designer, platform-specs: see pack-file-services.json) goes with
+   the service; files listed there for email-and-messaging are the start.
+6. `tools/lib/services.mjs` pins the service ids: part 2 test lives there.
+
+## How to re-run the counts
+
+Counts are `git ls-files` matches; each item shows the folders counted.
+Not proven here: that each "goes" item can be deleted with checks green.
+That is part 2.
