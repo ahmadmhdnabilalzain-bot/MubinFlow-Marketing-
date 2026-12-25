@@ -127,10 +127,9 @@ export async function jobWorld(o: { brief?: boolean;
   if (!chosen.job) throw new Error("the pick opened no job");
   const j = { job: { number: chosen.job } };
   await seedNeeds(kit, j.job.number, o.brief !== false);
-  // the door reads the intake list (5dp): a confirmed brief has it full
-  if (o.brief !== false) {
-    await giveList(kit.ports.store, CLIENT, orderId, "website");
-  }
+  // with `brief: false` one answer of the list is still owed
+  await giveList(kit.ports.store, CLIENT, orderId, "website",
+    o.brief === false ? ["goal"] : []);
   return { kit, w, orderId, job: j.job.number,
     owner: await seatOf(kit, "owner"), member: await seatOf(kit, "member"),
     operator: await seatOf(kit, "operator") };
