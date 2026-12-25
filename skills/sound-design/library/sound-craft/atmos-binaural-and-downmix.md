@@ -5,8 +5,7 @@ Verified: 2026-12-14
 Read when a deliverable names Dolby Atmos, 5.1, "immersive", "binaural"
 or "headphone mix", or when a surround mix must fold to stereo. The
 format overview is in
-[spatial and delivery formats][spatial-and-delivery-formats]; cinema
-levels are in [cinema calibration](cinema-calibration.md). This file adds
+[spatial and delivery formats][spatial-and-delivery-formats]. This file adds
 the detail: what a bed and an object are, how a binaural cue is built,
 and the downmix arithmetic, with runs. The agent has no Atmos
 renderer; it specifies, measures and hands over.

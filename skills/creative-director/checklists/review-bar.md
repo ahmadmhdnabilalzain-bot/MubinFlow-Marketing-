@@ -138,8 +138,7 @@ Aspects each kind of piece carries:
 
 - [ ] A delivery spec names loudness (spot: programme, maximum
   short-term, true peak), and a code-built render has its command
-  reviewed ([short-form loudness](../frameworks/short-form-loudness.md),
-  [render plan](../frameworks/render-plan-review.md)).
+  reviewed ([short-form loudness](../frameworks/short-form-loudness.md)).
 - [ ] A site or app sign-off cites a sampled evaluation
   ([WCAG-EM](../frameworks/accessibility-evaluation.md)), never a
   compliance claim.

@@ -54,25 +54,6 @@ Expected: 8 to 12 brands, 30 days of posts and ads, tag topic, format, stage
 
 File: library/l9/trend-effect-and-category-map.md
 
-### Q32 (selection)
-A creator brief for a clinic that needs trust and slow approvals: origin
-creator, carrier set or host? Why not the others?
-
-Expected: A host creator; trust brief. Origin fits fast rides, a carrier set
-  needs shared fast approvals.
-
-File: library/l9/creator-trend-partnership.md
-
-### Q33 (expert)
-Which checks must a creator pass before a trend brief is sent, and why the
-permit?
-
-Expected: Evidence of using the trend, paid posts not under half of organic
-  median, and an advertiser permit seen with a date; promotional content
-  needs the permit. Adviser confirms rules.
-
-File: library/l9/creator-trend-partnership.md
-
 ### Q34
 What is the sentence form of an insight, and what separates it from an
 observation?
@@ -201,3 +182,20 @@ Expected: Rising on the script, a second independent source, window of 3
   other verdict.
 
 File: library/l9/playbook-deep-read-a-trend.md
+
+### Q49 (selection)
+A rise with proof and a small sum: a boost of the client's own post, or a
+new advert? Why not the other?
+
+Expected: Boost the working post; a new advert loses the post's social
+  proof.
+
+File: library/l9/trend-formats-and-paid.md
+
+### Q50 (expert)
+A meme is in irony or residue and the client wants their own version. Skip
+or make it, and what is checked first on any meme from a film or song?
+
+Expected: Skip; a meme from a film or music clip needs a rights check.
+
+File: library/l9/meme-anatomy.md

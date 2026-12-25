@@ -71,14 +71,6 @@ the `quality-reviewer` judges, specialists own passes, the
 `managing-director` hires; you review cuts and brief editors. File:
 `SKILL.md`; `playbooks/review-and-brief-another-editor.md`.
 
-### Q10
-Can a same-day event film be made without a person on site?
-
-Expected: no; the client's own staff film and ingest (we shoot nothing);
-you brief them, cut, caption and
-prepare the release for the client's approver. File:
-`playbooks/same-day-event-edit.md`.
-
 ### Q11
 What is shipped from an AI tool raw?
 

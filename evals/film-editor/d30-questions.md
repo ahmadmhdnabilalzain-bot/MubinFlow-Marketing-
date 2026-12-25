@@ -174,13 +174,7 @@ move the picture.
 ### D30 (expert) A realistic generated person speaks in the first person
   for a regulated client. Allowed?
 No. An obvious character with no claim to be real is allowed and labelled.
-`film-editor/playbooks/cut-creator-style.md`
-
-### D31 (selection) A 16:9 master goes to a cinema flat container. Pillarbox
-  or fill, and what does each cost?
-Pillarbox: 39 black columns a side, no scaling, no loss. Fill: a 4 per cent
-upscale and 3.9 per cent of the height cropped; titles must stay inside.
-`film-editor/frameworks/cinema-master-route.md`
+`film-editor/playbooks/cut-native-style.md`
 
 ### D32 (expert) A signed Arabic film is dubbed with a real doctor's face on
   screen and a generated voice. First move?

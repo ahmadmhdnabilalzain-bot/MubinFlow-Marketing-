@@ -52,11 +52,6 @@ automatically and lasts over 5 seconds needs one.
 Captions for prerecorded audio; audio description for important
 visual information. `library/j1/sonic-direction.md` [S7707][S7706].
 
-### J12 What does the FEFCO code name?
-Corrugated box styles, by number, in a shared international system.
-Ask the maker for the dieline as a vector file.
-`library/j1/packaging-direction.md` [S7714].
-
 ### J13 Which colour system do VFX studios use to interchange images?
 ACES, with linear scene-referred renders handed over as OpenEXR.
 `library/j1/cgi-vfx-direction.md` [S7715][S7717].
@@ -144,11 +139,6 @@ frame is slow. `library/j1/motion-direction.md`.
 ### J34 (selection) A challenger with one strong attribute for a clear group.
 Niche or best-for frame. A leader frame fails the evidence test; a new
 category costs a long teaching job. `library/j1/positioning-and-platform.md`.
-
-### J36 (selection) A seasonal limited run of a premium food range.
-Sleeve over a stock pack: cheap, quick. Custom structure costs tooling
-and lead time; digital short run for variants.
-`library/j1/packaging-direction.md`.
 
 ### J37 (selection) New category, unknown habits, six weeks.
 Interviews plus a short diary; a survey only bounds what you already

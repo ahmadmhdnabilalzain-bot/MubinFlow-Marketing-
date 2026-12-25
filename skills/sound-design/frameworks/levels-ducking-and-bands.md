@@ -99,10 +99,8 @@ real recorded speech was not tested. [engine note]
   by 3 LU or less on the whole piece, and a centre line by under
   3 dB. A correlation meter that goes negative means a phase fault:
   find the stereo widener or the out-of-phase layer.
-- Cinema numbers (calibrated room, Leq(m)) are in
-  [trailer and theatrical sound](trailer-and-theatrical-sound.md) and
-  apply only to a cinema job. A social piece takes its network's own
-  loudness and delivery profile from `packages/delivery-profiles`.
+- A social piece takes its network's own loudness and delivery profile
+  from `packages/delivery-profiles`.
 
 ## Which gap applies
 

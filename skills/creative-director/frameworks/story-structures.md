@@ -177,7 +177,7 @@ Rules that follow, all [judgment] built on the evidence below:
 - Logo-first openings in feed: viewers scroll past. Detect: drop-off
   at second 1 to 2 in the platform's retention graph.
 - A story that needs the voice-over to be understood. Detect: mute it;
-  if the idea disappears, it is a radio script with pictures.
+  if the idea disappears, it is a spoken script with pictures.
 - A brand you can cut out. Detect: put a rival's logo on the cut; if it
   still works, the brand is not in the story.
 - Two turns in 15 seconds. Detect: say the story in one sentence; an

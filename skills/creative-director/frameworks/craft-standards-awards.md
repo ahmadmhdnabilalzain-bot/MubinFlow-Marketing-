@@ -120,7 +120,7 @@ have no winner.
 A body of work is built from the first day, not at the end.
 
 1. **Credit log per piece.** Role, name, company, date, usage period,
-   for every maker: agent role, freelancer, studio, talent. Done when
+   for every maker: agent role, freelancer, studio. Done when
    a stranger could reconstruct who made what.
 2. **Permission to show.** Agree with the client in writing whether
    and where the piece may be shown, and whether the client's name may

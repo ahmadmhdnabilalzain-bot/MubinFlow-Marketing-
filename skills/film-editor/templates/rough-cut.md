@@ -89,7 +89,7 @@ lock list; no condition inside a row; by is YYYY-MM-DD or a dash.
 - **Full block, every field** fits a film with a grade, sound or composite
   pass to run beside it; the signature is the lock.
 - **Short block** (shots, length, rhythm, open issues; the rest written
-  "Not applicable:" with why) fits a same-day event film with no pass to
-  protect; see the [same-day playbook](../playbooks/same-day-event-edit.md).
+  "Not applicable:" with why) fits a small social edit with no pass to
+  protect.
 - **A new version, never an edit** after the signature: the next version
   is v+1 (see [picture lock](../frameworks/picture-lock.md)).

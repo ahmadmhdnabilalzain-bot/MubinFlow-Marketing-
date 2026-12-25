@@ -52,7 +52,6 @@ Pick the format after the idea, not before. [judgment]
   Good when there is no video; keep captions in view.
 - **Long-form cut** (a webinar or interview into clips):
   [repurposing.md](repurposing.md).
-- **Live:** [live.md](live.md).
 
 Lengths and limits per platform: [platform-specs](../platform-specs/SKILL.md).
 
@@ -231,5 +230,4 @@ repeat a "fresh bean date" offer. Fit test: audience yes, voice yes,
 sector yes, culture yes, rights no (the sound has no business
 licence), timing yes (rising, week 2), value yes. The rights fail can
 be swapped: keep the pour format, use a cleared track, add the
-roast-date proof; re-run: 7 of 7, so adapt and join in week 3. Tier 1
-([budgets-and-roles.md](budgets-and-roles.md)).
+roast-date proof; re-run: 7 of 7, so adapt and join in week 3.

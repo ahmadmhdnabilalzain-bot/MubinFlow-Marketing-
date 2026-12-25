@@ -119,8 +119,7 @@ Only what the size or the platform forces:
   breaks the piece, fix the composition at the source.
 - "Native" never means low effort or off-brand. Fixed assets (colour,
   logo, voice, signature device) stay in every size.
-- A UGC style (advice only: we sell no UGC) suits trust and proof; for regulated
-  claims use an expert reading copy the client's expert approved.
+- For regulated claims use an expert reading copy the client's expert approved.
 - Trend formats age in weeks. If sign-off takes longer, skip it.
 
 ## Worked mini-example (Daleel Home Care)
@@ -144,7 +143,7 @@ one van asset, one production.
 ## Choosing
 
 - Native look (vertical, handheld, captioned): fits organic and
-  creator-style paid on short-video platforms. Near alternative, a
+  paid on short-video platforms. Near alternative, a
   polished master cut down: why not, the crop and the first second fail.
 - Polished master: fits a brand film on broad reach and TV-style
   placements; make platform cuts as separate edits.
@@ -160,14 +159,13 @@ one van asset, one production.
 - YouTube's ABCD framework (attract, brand, connect, direct) is the
   platform's own checklist for effective video [S14].
 - TikTok's creative best practices page and the Spark Ads help pages
-  describe what a native creative and a boosted creator post are
+  describe what a native creative and a boosted post are
   [S15][S61][S62].
 - Meta's text rules for ads favour short, clear text [S58].
 
 ## More traps
 
 - A hook that depends on sound on a muted placement.
-- A boosted creator post without the creator's permission code.
 - Captions that cover the brand cue in a safe zone.
 
 ## Pictures for a spoken script, read 2026-12-21

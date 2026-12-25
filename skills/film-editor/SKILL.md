@@ -10,7 +10,8 @@ description: >-
   picture lock, Arabic and English captions, the edit suite's tools, and
   how an edit hides or exposes the faults of generated footage, auto
   captions, optional hand-over to an editing application, archive and
-  close-out, same-day event edits and smart-assisted post. Load to
+  close-out
+  and smart-assisted post. Load to
   make a rough-cut, to take in the grade, sound and composite passes, or
   to deliver a video-deliverable.
 ---
@@ -145,7 +146,7 @@ Playbooks:
   "call by call" or a "new order" too.
 - [Deliver the film](playbooks/deliver-the-film.md): read to deliver.
 - [Drive the edit suite](playbooks/drive-the-edit-suite.md): `edit_look`,
-  `edit_try`, `edit_render`; [creator style](playbooks/cut-creator-style.md).
+  `edit_try`, `edit_render`; [native style](playbooks/cut-native-style.md).
 - [Hand over to a person](playbooks/hand-over-to-a-person.md): an edit
   app; [auto captions](playbooks/auto-captions.md): speech to timed words.
 - [Keep generated sources](playbooks/keep-generated-sources.md): clips to
@@ -160,7 +161,7 @@ Playbooks:
   signed and delivered; "hand-over", "archive", "which stems".
 - [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
   judge a cut by others, or brief one.
-- [Same-day event edit](playbooks/same-day-event-edit.md): a film in hours;
+a film in hours;
   [smart-assisted post](playbooks/ai-assisted-post.md): a smart tool cut part;
   [cut a trailer](playbooks/cut-a-trailer.md): a trailer or teaser.
 - [Cut an action sequence](playbooks/cut-an-action-sequence.md): a fight,
@@ -202,7 +203,6 @@ Frameworks:
   motion graphics or a CapCut source.
 - [Trailer structure](frameworks/trailer-structure.md): acts, pace;
   [action cut rules](frameworks/action-cut-rules.md): six rules for action;
-  [cinema master route](frameworks/cinema-master-route.md): cinema only.
 - Ask another role: [trailer sound](frameworks/trailer-sound-request.md),
   [effects](frameworks/effects-request.md),
   [shot](frameworks/shot-request.md) requests.

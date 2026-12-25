@@ -5,8 +5,7 @@ Verified: 2026-12-14
 ## Trigger
 
 A brief asks for a customer case study, a white paper, a report or a
-guide meant to win a considered (often B2B) buyer. A short press item
-stays in [press and announcements](../../playbooks/press-and-announcements.md).
+guide meant to win a considered (often B2B) buyer.
 
 ## Inputs
 

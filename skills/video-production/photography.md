@@ -1,14 +1,12 @@
 # Photography direction by subject
 
-Advice only: shoots are not a service we sell.
-
-Read when directing photos of products, food, interiors, people or
-services in action. The agent writes the shot brief, the styling list
-and the selection and edit notes; a person photographs.
+Read when briefing a generated picture, or judging a photo the client
+supplies, of products, food, interiors, people or services in action.
+We sell no shoot.
 
 Verified: 2026-12-06
 
-## Every shoot
+## Every picture
 
 1. Write a shot list with the final use for each frame: marketplace
    or shop listing, feed post, ad, Google Business Profile, website

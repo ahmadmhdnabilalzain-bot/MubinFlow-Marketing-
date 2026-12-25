@@ -19,18 +19,17 @@ than three pieces. Not for a single film with versions.
    line.
 2. **Format.** Length, platform, aspect ratio, opening and closing
    device (title, sound, end card).
-3. **Cast and voices.** Each recurring person with age, look, what
-   they want, what they never do, and their usage term; see
-   `talent-and-buyout-terms.md`. For a generated character: the
+3. **Cast and voices.** Each recurring person with age, look, what they want,
+   what they never do, and their usage term. For a generated character: the
    reference images, the voice file and the licence.
 4. **World.** The places, props, time of year, and a map of what
-   is shot where.
+   appears where.
 5. **Look and sound.** Link the look book; add the music and
    the sound logo.
 6. **Episode grid.** A table: number, title, one-line story,
-   location, cast, shoot block, release date.
-7. **Cadence.** Release days, and the lead time from shoot to
-   air; see `schedule-and-float.md`.
+   place, cast, batch, release date.
+7. **Cadence.** Release days, and the lead time from batch to
+   release; see `schedule-and-float.md`.
 8. **Continuity.** Dress, hair, props and set state per episode;
    see `video-production/continuity.md`.
 9. **Voice and rules.** What the characters say and do not say;
@@ -42,17 +41,15 @@ than three pieces. Not for a single film with versions.
 1. Write the premise and test it in the concept test
    (`concept-pitch-and-test.md`).
 2. Fix the format first; everything else depends on length.
-3. Build the grid for the first block (three to six episodes) and
-   shoot them together; shooting by location is cheaper than by
-   order [judgment].
+3. Build the grid for the first batch (three to six episodes) and
+   make them together; one place's shots at a time [judgment].
 4. Make a continuity sheet for each recurring person and place.
 5. Plan a release buffer of at least two finished episodes ahead.
 6. After each episode, update the bible with what changed.
 
 ## Rules
 
-1. **Block rule.** Shoot in blocks and plan the cast days for the
-   block; see `stripboard-and-call-sheet.md`.
+1. **Batch rule.** Make episodes in batches, one look for the batch.
 2. **Buffer rule.** Never release the last finished episode; the
    buffer is the series' float.
 3. **Cast rule.** A recurring person has a term that outlasts the

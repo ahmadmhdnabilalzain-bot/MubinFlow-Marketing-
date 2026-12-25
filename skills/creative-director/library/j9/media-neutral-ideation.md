@@ -51,13 +51,12 @@ idea first as a sentence, then as a behaviour, then pick media.
 |-------|-----|-------------------|
 | Launch with a big budget | Spine plus 4 limbs | Single hero film |
 | Always-on small budget | One channel, one behaviour | Many thin limbs |
-| Retail event | Offline limb first | Social-first |
 | B2B | Content series | Mass reach |
 
 ## Worked example
 
 Hayat Clinics (invented) wants a check-up campaign. Spine: "Know your
-number." Limbs: a printed pocket card (prove), a booking page (convert),
+number." Limbs: a social post (prove), a booking page (convert),
 a doctor's two-minute voice note (reach). Roles one each; gate: medical
 director approval per limb (see
 [sector codes](sector-codes-health-finance.md)).

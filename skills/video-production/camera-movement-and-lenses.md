@@ -177,8 +177,7 @@ Cannot (plan around it):
 - A precise follow focus; Cinematic mode cannot save a missed focus.
 
 When a shot is beyond the phone, change the shot (closer, brighter,
-slower), not the claim. A tier above a phone:
-[budgets-and-roles.md](budgets-and-roles.md).
+slower), not the claim.
 
 ## The UAE's practical problems
 

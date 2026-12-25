@@ -155,8 +155,7 @@ speaker "five seconds of silence".
    `viewer-or-check`.
 6. Group by setup and sort by light to get the shot list.
 7. Add coverage (below), then count set-ups: more than 12 for one
-   30 second video is over budget at tiers 0 and 1
-   ([budgets-and-roles.md](budgets-and-roles.md)).
+   30 second video is too many.
 8. Run [permits-and-consent.md](permits-and-consent.md) on the list
    before the call sheet goes out.
 

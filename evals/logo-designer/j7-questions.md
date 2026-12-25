@@ -72,25 +72,6 @@ A photographic scene of the real frontage, with no other brand in it.
 Not a flat card (hides scale), not a render (a day to build), not a
 printed sample (money for a mark that may change). `mockups.md`.
 
-### J17 What two figures does a sonic logo's first test say, and why a phone?
-1 to 3 s starting length [judgment]; test on the worst speaker because a
-phone speaker carries little below about 300 Hz [judgment]. `sonic-logo.md`.
-
-### J18 What integrated loudness is the EBU R 128 target?
--23.0 LUFS; 1.0 LU where not practical, 0.2 LU QC (a broadcast
-convention). `sonic-logo.md` [S8308].
-
-### J19 (expert) A sting read -28.6 LUFS, -27.1 dBFS. After `loudnorm`?
-To -23 and to -16: what were the loudness and the peak?
--23.0 LUFS with -21.5 dBFS; -16.0 LUFS with -14.5 dBFS. A platform sets
-its own target: ask on the day. `sonic-logo.md`.
-
-### J20 (selection) One shop, a podcast, no video: which audio form?
-Sonic logo, jingle, sound palette or a voice sign-off?
-A voice sign-off, perhaps with a short motif; a jingle and a palette cost
-more than the shop returns; a long sonic logo has no touchpoint.
-`sonic-logo.md`.
-
 ### J21 Where does the tagline sit, and what goes first at small size?
 In its own artwork, never part of the mark; it is dropped first, so the
 small master has none. `naming-and-tagline-lockups.md`.
@@ -130,7 +111,7 @@ words). `trade-mark-search.md`, `cultural-review.md` [S8305].
 
 ### J29 Which kinds of mark does the UAE law list beyond words and logos?
 3D, colour, sound, scent, hologram, position and motion marks.
-`sonic-logo.md`, `trade-mark-search.md` [S8305].
+`trade-mark-search.md` [S8305].
 
 ### J30 (selection) Final mark, retail brand: which depth of screen?
 Knockout, class sweep or the agent's register search?
@@ -202,3 +183,7 @@ UFO: a folder of plain files, human readable and application independent
 ### J44 Which licence is the common open font choice, since when?
 SIL Open Font License 1.1, unchanged since 2007 [S8314].
 `custom-typeface.md`.
+
+### J45 (selection) A mark for a retail brand: quick knockout or sweep?
+The class sweep: all variants, neighbour classes and an image search; a
+quick knockout fits routes only. `trade-mark-search.md`.

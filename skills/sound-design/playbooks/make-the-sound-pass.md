@@ -113,8 +113,6 @@ the Creative Director. Tell the client what changes and what is kept.
   brief did not buy.
 - A dubbed Arabic version of a film: [dub an Arabic
   film](dub-an-arabic-film.md); the pass holds only the ledger.
-- A cinema trailer: [cinema trailer sound](cinema-trailer-sound.md);
-  its loudness is a room, not a LUFS figure.
 - A budget under about AED 2,000 for several films: reuse one bed
   and one cast voice (cut order above) rather than thinning the mix
   or the rights row. Thinning the check fits no brief.

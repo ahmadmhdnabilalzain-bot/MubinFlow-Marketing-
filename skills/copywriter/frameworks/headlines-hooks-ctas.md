@@ -114,8 +114,7 @@ on a description to finish the claim.
    TikTok links a call-to-action card to higher recall and
    likeability (its own 2020 analysis, method not shown) [S111]: a
    direction, not a promise. A promo code or QR code in a script is
-   also a commercial signal that carries a label duty
-   ([creator scripts](../playbooks/creator-scripts.md)).
+   also a commercial signal that carries a label duty.
 
 ## Worked mini-example
 

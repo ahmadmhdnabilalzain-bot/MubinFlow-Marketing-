@@ -62,8 +62,7 @@ second is the platform's published limit, read from `platform-specs`.
   the host for it, never assume it.
 - Cinema or broadcast: 15, 20, 30 and 45 are the lengths a buyer
   expects; ask 30 as the master and 15 as the cut-down [judgment].
-  A trailer or a hero film has its own rules: see
-  [plan a cinema trailer](../playbooks/plan-a-cinema-trailer.md) and
+  A hero film has its own rules: see
   [plan a hero film](../playbooks/plan-a-hero-film.md).
 
 ## The nest

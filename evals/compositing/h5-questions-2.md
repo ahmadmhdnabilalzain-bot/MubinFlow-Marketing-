@@ -156,20 +156,6 @@ Expected answer: type (green or blue), mix (default 0.5), expand, red, green,
 blue, brightness, alpha; green defaults to -1 [S7208]. File: `library/h5/tools-
 open-code.md`
 
-### Q46 (selection)
-A hero 4K matte job with long hair and a deep-render passes pack, and a 10 s
-social clip with a screen. Which tool route?
-
-Expected answer: Hero: no Nuke artist or seat is ours; say so (a paid tool
-needs the owner). The social clip: Fusion free or Natron. File:
-`library/h5/tools-nuke.md`
-
-### Q47 (basic)
-Why is Cryptomatte asked of a 3D artist on a product render?
-
-Expected answer: It gives ID mattes with motion blur, transparency and depth of
-field kept, so no hand roto is needed [S7210]. File: `library/h5/tools-nuke.md`
-
 ### Q48 (basic)
 What does the free Fusion lack compared with Studio, per the pages read?
 

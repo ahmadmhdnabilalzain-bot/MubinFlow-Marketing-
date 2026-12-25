@@ -44,22 +44,6 @@ retargeting visitors who left at the price. What does the text do?
 Answer the objection that stopped the visit, beside the offer's
 condition; not a brand line. File: library/g2/paid-social-copy.md.
 
-### QG30 [core]: what is the Amazon title limit and what characters are barred?
-75 characters including spaces for all but media; ! $ ? _ { } ^ are
-not allowed; item highlights add 125 characters. File:
-library/g2/marketplace-copy.md.
-
-### QG31 [expert]: a stuffed title was suppressed. How do you rebuild it?
-Brand, product type, key attribute, size or count, variant; no promotion
-or repeats; move the place and claim to bullets; run title-check. File:
-library/g2/marketplace-copy.md.
-
-### QG32 [selection]
-a brand with many colour variants lists on a marketplace. Where does colour
-go?
-In the child titles only; keep colour and size out of the parent. File:
-library/g2/marketplace-copy.md.
-
 ### QG33 [core]: fact, observation, insight: how do they differ?
 A fact is a datum, an observation is a pattern, an insight explains a
 behaviour in the buyer's words and opens a route. File:

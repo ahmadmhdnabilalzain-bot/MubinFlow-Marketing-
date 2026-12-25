@@ -37,9 +37,6 @@ description: >-
 - "Average", "median", "typical", "usually takes", "delivered only", "outside
   the works": [claims](frameworks/specificity-proof-claims.md), "Quoting a
   typical figure", then steps 6 to 8.
-- "Radio, spot, :30, :15, flight": [radio](playbooks/radio-copy.md), steps 6a
-  and 11a, then [seasonal](playbooks/seasonal-copy.md) if the flight touches
-  Ramadan or Eid.
 - "another country", "for the region", "a regional version", "dialect
   for": [UAE](uae.md), "Work for another country": decline in one line, name
   nothing foreign, pass to the account manager.
@@ -133,18 +130,12 @@ Playbooks ([site text we write](frameworks/site-text-we-write.md)):
 - [SEO article](playbooks/seo-article.md): read when writing from an SEO
   brief.
 - [Video scripts](playbooks/video-and-reel-scripts.md): read for video
-  scripts. [Creator scripts](playbooks/creator-scripts.md): creator-led.
+  scripts.
   [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.
-  [Long form](playbooks/long-form-and-podcast-scripts.md): long video, podcast.
-  [Radio](playbooks/radio-copy.md): :30 and :15 spots, route, flight.
   [Products](playbooks/product-descriptions.md): store copy.
 - [Seasonal copy](playbooks/seasonal-copy.md): Ramadan, Eid, National Day.
-  [Names and taglines](playbooks/names-and-taglines.md): naming jobs.
-  [Press](playbooks/press-and-announcements.md): releases, announcements.
 - [Brand platform and film](playbooks/brand-platform-and-launch-film.md):
   read for a campaign platform, boards, a launch film, long copy.
-- [Recall and crisis](playbooks/crisis-and-recall-copy.md): read for a
-  recall notice, staff script, release order or update.
 - [Instalment copy](playbooks/fintech-instalment-copy.md): read for
   buy-now-pay-later flows, fees, which amount leads, a legal line on each
   asset, reminders, bilingual strings.
@@ -210,7 +201,6 @@ Template, examples, checklists:
 - [Sahaab page](examples/sahaab-landing-page.md): medical copy.
   [Tharwa article](examples/tharwa-article.md): dated tax content.
 - [Launch platform](examples/raha-reopening-platform.md): a platform and film.
-  [Recall notice](examples/hamra-recall-notice.md): a recall set.
 - [Instalment strings](examples/rasid-instalment-strings.md): a flow.
   [Micro business](examples/noura-micro-business.md): a small business.
 - [Daleel script](examples/daleel-video-script.md): a script.
@@ -221,8 +211,7 @@ Template, examples, checklists:
   [typical figure](examples/laundry-typical-figure.md),
   [offer and VAT](examples/furniture-offer-vat.md),
   [implied defects](examples/optician-implied-defects.md),
-  [promise check](examples/gym-promise-check.md),
-  [radio route](examples/car-wash-radio.md); [owner terms](owner-terms.md).
+  [promise check](examples/gym-promise-check.md); [owner terms](owner-terms.md).
 - [Pre-handoff](checklists/pre-handoff.md): every submission.
   [Claims check](checklists/claims-and-policy.md): defect hunt, two languages.
   [Arabic review](checklists/arabic-review.md): anything with Arabic.
@@ -230,8 +219,7 @@ Template, examples, checklists:
   [Text hygiene](checklists/arabic-text-hygiene.md): "NFC", "zero hits".
 - [Ambition first](ambition-index.md): [files](library/ambition/index.md).
 - [Offer, proof, price, strategy](g2-index.md): [files](library/g2/index.md).
-- [Site, language, practice](l8-index.md): [files](library/l8/index.md);
-  [depth](library/d22/index.md): second files of long playbooks.
+- [Site, language, practice](l8-index.md): [files](library/l8/index.md).
 Reference: [UAE](uae.md) (language, calendar, price wording),
 [Tools](tools.md) (checkers, copy fields), [Sources](sources.md) (trace a tag).
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
