@@ -83,7 +83,10 @@ export { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
 
 const Turn = z.strictObject({
   by: MarketingAgentId,
-  kind: z.enum(["ask", "answer", "again", "confirm", "ruling", "cancel"]),
+  // `event` is a machine fact (a piece was made): it is nobody's speech
+  // and moves the talk nowhere
+  kind: z.enum(["ask", "answer", "again", "confirm", "ruling", "cancel",
+    "event"]),
   text: said,
   at: Timestamp,
 });

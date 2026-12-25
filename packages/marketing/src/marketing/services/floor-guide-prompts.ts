@@ -80,6 +80,9 @@ export const FLOOR_DRAFT_SHAPE = `{"general":[${GUIDELINE}],`
 export const FLOOR_VERDICT_SHAPE =
   '{"verdicts":[{"id":"...","ok":true,"why":"..."}]}';
 
+/** What a round back adds to its answer, in the writer's own words. */
+const SAY = 'Add "words": one sentence, in your words, on what you changed. ';
+
 const TODO = "Answer with the JSON object only, in full: ";
 
 export type FloorBack = { draft: string; why: string[];
@@ -89,7 +92,10 @@ export type FloorBack = { draft: string; why: string[];
 
 export const FLOOR_PATCH_SHAPE = `{"general":[${GUIDELINE}],`
   + `"sectors":[{"sector":"law","guidelines":[${GUIDELINE}]}],`
-  + '"drop":["ids to remove"]}';
+  + '"drop":["ids to remove"],"words":"..."}';
+/** A round back answered with the whole draft. */
+export const FLOOR_REDO_SHAPE = `${FLOOR_DRAFT_SHAPE.slice(0, -1)},`
+  + '"words":"..."}';
 
 const LIMITS = "Change at most "
   + `${MARKETING_FLOOR_LIMITS.patchMax} guidelines. At most `
@@ -118,7 +124,7 @@ export function floorWriterPrompt(s: MarketingFloorStudy,
   if (back.base === undefined) {
     return `${head}\n\nLAST DRAFT:\n${back.draft}\n${list}\nRound 2: `
       + `${above} Fix every point and answer with the whole JSON object `
-      + `again. ${DROP}${LIMITS}\n${ask}`;
+      + `again. ${DROP}${LIMITS}${SAY}\n${TODO}${KEYS}${FLOOR_REDO_SHAPE}`;
   }
   // A seat reads a long packet page by page and may stop early (run 9
   // saw one answer that it had been shown no draft): what it must act on
@@ -127,7 +133,7 @@ export function floorWriterPrompt(s: MarketingFloorStudy,
     + "the points sent back are on the first page, each with the "
     + "guideline as it stands. Answer with only the "
     + "guidelines you change or add (same id replaces; a new id adds) "
-    + `and the ids to drop, nothing else. ${DROP}${LIMITS}\n${TODO}${KEYS}`
+    + `and the ids to drop. ${DROP}${LIMITS}${SAY}\n${TODO}${KEYS}`
     + FLOOR_PATCH_SHAPE;
 }
 
@@ -173,7 +179,8 @@ export function floorCheckBatchPrompt(b: { items: { id: string;
     + "guideline@site). Say whether that site's section backs the "
     + `sentence. Give one verdict for each of ${b.items.length} items: `
     + `JSON only: ${FLOOR_VERDICT_SHAPE}. `
-    + "Refuse (ok false, say why) a vague or unchecked sentence, one the "
+    + "Every verdict carries `why`, one short sentence in your words. "
+    + "Refuse (ok false) a vague or unchecked sentence, one the "
     + "site does not back, or one below what the study shows.";
 }
 
@@ -187,9 +194,24 @@ export function floorJson(text: string): unknown {
   throw new Error("the answer holds no JSON object");
 }
 
+/** An answer without the writer's own `words`, which is read apart. */
+function floorBody(text: string): unknown {
+  const { words: _w, ...rest } = floorJson(text) as { words?: unknown };
+  return rest;
+}
+
+/** The writer's words on its revision; a round back must carry them. */
+export function readFloorSaid(text: string): string {
+  const got = (floorJson(text) as { words?: unknown }).words;
+  if (typeof got !== "string" || got.trim() === "") {
+    throw new Error("no words: give one sentence on what you changed");
+  }
+  return got.trim().slice(0, 300);
+}
+
 /** The writer's draft, or throws with why the shape is wrong. */
 export function readFloorDraft(text: string): MarketingFloorDraft {
-  const r = MarketingFloorDraft.safeParse(floorJson(text));
+  const r = MarketingFloorDraft.safeParse(floorBody(text));
   if (!r.success) {
     throw new Error("the draft's shape is wrong: " + r.error.issues
       .slice(0, 6).map((i) => `${i.path.join(".")}: ${i.message}`)
@@ -214,7 +236,7 @@ export function readFloorVerdicts(text: string,
     }
     if (typeof v["ok"] !== "boolean") throw new Error(`${id}: no ok`);
     const why = typeof v["why"] === "string" ? v["why"].trim() : "";
-    if (!v["ok"] && why === "") throw new Error(`${id}: refused, no why`);
+    if (why === "") throw new Error(`${id}: a verdict with no why`);
     out.push({ id, ok: v["ok"], why });
   }
   const missing = all.filter((g) => !out.some((v) => v.id === g.id));
@@ -239,7 +261,7 @@ const floorAll = (d: MarketingFloorDraft) => [...d.general,
  * id is replaced, a new one is added, a dropped id is removed. */
 export function readFloorPatch(text: string, base: MarketingFloorDraft):
   MarketingFloorDraft {
-  const r = Patch.safeParse(floorJson(text));
+  const r = Patch.safeParse(floorBody(text));
   if (!r.success) {
     throw new Error("the changes' shape is wrong: " + r.error.issues
       .slice(0, 6).map((i) => `${i.path.join(".")}: ${i.message}`)
