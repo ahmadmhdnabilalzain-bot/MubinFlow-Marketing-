@@ -46,6 +46,10 @@ export type MarketingIntakeAgentTurn = {
   words?: string | undefined;
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
+  /** The addresses the reply says were looked at, and those it only
+   * writes: every address in `say` is in one of the two. */
+  checked?: string[] | undefined;
+  mentioned?: string[] | undefined;
   /** Lines filled from what was read, to be shown to the client. */
   found?: { field: string; value: string; from: string[] }[]
     | undefined;

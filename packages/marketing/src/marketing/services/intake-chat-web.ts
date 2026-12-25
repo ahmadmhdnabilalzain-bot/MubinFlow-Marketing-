@@ -5,7 +5,7 @@ import type { MarketingIntakeChatState } from "@payroll/contract";
 import { marketingBrowser, type MarketingBrowser }
   from "./intake-chat-browse";
 import {
-  marketingAddressesIn, marketingUnseen,
+  marketingAddressesIn, marketingUndeclared, marketingUnseen,
 } from "./intake-chat-guard";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
@@ -34,17 +34,23 @@ export function marketingChatBrowser(d: MarketingIntakeChatDeps,
     told: () => d.step?.("reading-site") });
 }
 
-/** Why the turn goes back, or null: it says a page was seen, or fills
- * a line from one, that the record holds no reading of. */
+/** Why the turn goes back, or null: an address in the reply that is
+ * not declared, or one declared as looked at (`checked`, or where a
+ * line was found) that the record holds no reading of. */
 export async function marketingTurnFault(d: MarketingIntakeChatDeps,
   st: State, t: MarketingIntakeAgentTurn): Promise<string | null> {
   const from = (t.found ?? []).flatMap((f) => f.from)
     .filter((a) => a !== "google-listing");
+  const looked = [...t.checked ?? [], ...from];
   const say = typeof t.say === "string" ? t.say : JSON.stringify(t.say);
+  const loose = marketingUndeclared(say, [...looked, ...t.mentioned ?? []]);
+  if (loose.length > 0) {
+    return `you wrote ${loose.join(", ")}: name each address in `
+      + "`checked` if you say you looked at it, else in `mentioned`";
+  }
   const unseen = await marketingUnseen({ ports: d.ports,
-    client: st.client, order: st.order },
-  [say, ...from.map((a) => `I read ${a} today.`)].join("\n"));
-  return unseen.length === 0 ? null : "you said you saw "
-    + `${unseen.join(", ")}, which was not read: say so only of pages `
-    + "that were read, or open them first";
+    client: st.client, order: st.order }, looked);
+  return unseen.length === 0 ? null : "you declared "
+    + `${unseen.join(", ")} as looked at, which was not read: open it `
+    + "first, or move it to `mentioned` and do not say you saw it";
 }

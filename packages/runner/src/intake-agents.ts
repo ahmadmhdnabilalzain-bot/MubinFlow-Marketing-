@@ -78,6 +78,8 @@ const Turn = z.object({
   say: z.string().min(1), words: z.string().optional(),
   floor: z.array(z.object({ field: z.string(), value: z.string() }))
     .optional(),
+  checked: z.array(z.string()).optional(),
+  mentioned: z.array(z.string()).optional(),
   found: z.array(z.object({ field: z.string(), value: z.string(),
     from: z.array(z.string()) })).optional(),
   brief: z.array(z.object({ heading: z.string(), text: z.string() }))
@@ -114,6 +116,10 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
       + "reviewer's points are open: one sentence, to the reviewer, on "
       + "what you changed for them. Never shown to the client." },
     ...stagedReplyProps(st.service),
+    checked: { type: "array", items: str, description: "Each address "
+      + "`say` states you looked at. Empty when none." },
+    mentioned: { type: "array", items: str, description: "Each other "
+      + "address written in `say`." },
     found: { type: "array", description: "Lines of the question set you "
       + "filled from what you read, never from the client: the line's "
       + "`field`, its `value`, and `from`, the addresses read "

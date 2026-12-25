@@ -78,6 +78,34 @@ describe("a line filled from reading", () => {
   });
 });
 
+// "I checked your site": the words are not read, the declared data is
+const AR = "\u0631\u0627\u062c\u0639\u062a dune-bakery.example "
+  + "\u0648\u0647\u0648 \u062c\u064a\u062f";
+
+describe("what a reply says was seen", () => {
+  const rig = async () => {
+    const r = await t9Rig({});
+    const d = { ports: { ...r.ports, site: siteOf() } } as never;
+    return { d, fault: (t: object) =>
+      marketingTurnFault(d, state(), t as never) };
+  };
+
+  it.each([["Arabic", AR], ["English", "dune-bakery.example looks good."]])(
+    "goes back in %s when an address is not declared", async (_l, say) => {
+      const { fault } = await rig();
+      expect(await fault({ say })).toContain("`checked`");
+    });
+
+  it("is held against the readings, not the words", async () => {
+    const { d, fault } = await rig();
+    const t = { say: AR, checked: [SITE] };
+    expect(await fault(t)).toContain("not read");
+    expect(await fault({ say: AR, mentioned: [SITE] })).toBeNull();
+    await marketingChatBrowser(d, state()).open(SITE);
+    expect(await fault(t)).toBeNull();
+  });
+});
+
 describe("a new company with nothing online", () => {
   it.each(SERVICES)("%s: every line is left to the talk", (service) => {
     const st = state({ service, floor: { site: { value: "none", at: AT,
