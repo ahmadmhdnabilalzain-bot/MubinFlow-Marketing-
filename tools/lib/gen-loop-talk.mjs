@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { readAnswer } from './gen-loop-answer.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
-import { onRoster, settle } from './talks.mjs';
+import { HAVE_ASK, onRoster, settle } from './talks.mjs';
 import { usageContext, withUsage } from './usage.mjs';
 
 export const TALK_FORM = {
@@ -15,7 +15,7 @@ export const TALK_FORM = {
     + 'what you now accept, or what is still open"}.',
   rule: 'Rule on this talk: the reviewer and the maker did not agree. '
     + 'Answer with your decision in a few lines.',
-  have: 'Say in one line that you have this ruling and what you now do.',
+  have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
 };
 TALK_FORM.ack = TALK_FORM.have;
 

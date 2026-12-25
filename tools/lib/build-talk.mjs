@@ -7,7 +7,7 @@ import { seatModel } from './floor-run.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { ownerJudges } from './judge-by.mjs';
-import { settle } from './talks.mjs';
+import { HAVE_ASK, settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 export const OPENER = 'creative-director';
@@ -18,7 +18,8 @@ const ready = (stamp) => `Build ${stamp} is ready to compare.`;
 const RULE = 'Rule on this talk: the comparing seat and the answering seat '
   + 'did not agree after three rounds. Answer with your decision in a few '
   + 'lines.';
-const HAVE = 'Say in one line that you have this ruling and what you now do.';
+const HAVE = 'Say whether you have this ruling and what you now do. '
+  + HAVE_ASK;
 
 const shown = (t) => (t.turns ?? []).map((x) => `${x.by} (${x.kind}): ${
   x.text}`).join('\n');

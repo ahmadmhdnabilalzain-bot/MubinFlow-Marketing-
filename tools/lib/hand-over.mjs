@@ -12,7 +12,7 @@ import { roleText } from './lean-door.mjs';
 import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
-import { settle, TALK_CHARS } from './talks.mjs';
+import { HAVE_ASK, TALK_CHARS, settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -127,8 +127,8 @@ function talkOf(c, talks, h, first, hold) {
     again: (words, x) => (hold ? null : seatCall(c, h.maker,
       `${about(x)}\n\nAnswer the open question.`)),
     rule: (x) => seatCall(c, x.ruler, `${about(x)}\n\nRule on it.`),
-    have: (who, x) => seatCall(c, who, `${about(x)}\n\nSay in one line `
-      + 'that you have this ruling.') });
+    have: (who, x) => seatCall(c, who, `${about(x)}\n\nThe `
+      + `ruling: ${x.answer}\n${HAVE_ASK}`) });
 }
 
 /** Runs every waiting hand-over of the order file and saves the talks.

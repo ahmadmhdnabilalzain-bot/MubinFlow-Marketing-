@@ -9,7 +9,8 @@
 //   read(talk, answer)  the opener, shown the answer: { settled, words }
 //   again(words, talk)  the answerer answers what is still open
 //   rule(talk)          the manager above both, after three rounds
-//   have(who, talk)     each side, shown the ruling, confirms having it
+//   have(who, talk)     each side, shown the ruling, confirms having it:
+//                       { confirmed, words } (HAVE_ASK); only a yes counts
 // Every turn is on file as it happens: written whole to a file beside and
 // renamed over (`keepJson`), read back by `readKept`, so a run that dies
 // goes on from the last turn. `work()`, where given, is filed with the
@@ -67,6 +68,26 @@ export function talksAt(file) {
   return { talks, save: () => keepJson(file, talks) };
 }
 
+/** What every seat shown a ruling is asked, after the ruling. */
+export const HAVE_ASK = 'Reply with one JSON object only: {"confirmed": '
+  + 'true or false, "words": "one line in your own words: what you now do, '
+  + 'or why you do not confirm"}.';
+const HAVE_AGAIN = 'The ruling is final. What is asked is your '
+  + 'confirmation that you have it.';
+
+/** A side's reply to a ruling, as its seat gave it: text or the object
+ * read from it. Without the flag it is words that confirm nothing. */
+export function haveOf(reply) {
+  let o = reply;
+  if (typeof reply === 'string') {
+    try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
+      return { confirmed: false, words: reply.trim() };
+    }
+  }
+  return { confirmed: o?.confirmed === true,
+    words: typeof o?.words === 'string' ? o.words.trim() : '' };
+}
+
 const words = (v, what) => {
   if (typeof v !== 'string' || v.trim() === '') {
     throw new Error(`talk: ${what} gave no words`);
@@ -111,6 +132,32 @@ async function kept(talks, i, spec) {
   await spec.save?.();
 }
 
+/** One side's word on the ruling, asked once more where it is not a
+ * yes. A no is kept as its turn, and the talk goes on holding (`held`). */
+async function confirmHad(r, t, spec, at) {
+  const who = r.marketingTalkWaits(t)[0];
+  let now = t;
+  let shown = t;
+  for (let n = 0; n < 2; n += 1) {
+    const reply = await spec.have(who, shown);
+    if (reply === LATER) break;
+    const h = haveOf(reply);
+    if (h.confirmed && h.words) {
+      return r.marketingTalkConfirm(now, who, words(h.words, who), at());
+    }
+    if (h.words) {
+      const no = r.marketingTalkRefused(now, who, words(h.words, who), at());
+      if (!no.ok) return no;
+      now = no.talk;
+    }
+    if (n === 0) {
+      now = r.marketingTalkEvent(now, who, HAVE_AGAIN, at());
+      shown = { ...now, answer: `${HAVE_AGAIN}\n\n${t.answer}` };
+    }
+  }
+  return now === t ? LATER : { ok: true, talk: now, held: true };
+}
+
 /** The one next move of a talk, made by the seat it waits for; LATER
  * where that seat has not acted. */
 async function move(r, t, spec, at) {
@@ -120,12 +167,7 @@ async function move(r, t, spec, at) {
     return rule === LATER ? LATER
       : r.marketingTalkRule(t, t.ruler, words(rule, 'the ruling'), at());
   }
-  const who = r.marketingTalkWaits(t)[0];
-  if (t.ruler) {
-    const line = await spec.have(who, t);
-    return line === LATER ? LATER
-      : r.marketingTalkConfirm(t, who, words(line, who), at());
-  }
+  if (t.ruler) return confirmHad(r, t, spec, at);
   if (t.state === 'open') {
     const said = await spec.again(t.turns.at(-1).text, t);
     return said === LATER ? LATER
@@ -154,6 +196,7 @@ export async function settle(talks, spec,
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
     talks[i] = m.talk;
     await kept(talks, i, spec);
+    if (m.held) break;
   }
   return talks[i];
 }
