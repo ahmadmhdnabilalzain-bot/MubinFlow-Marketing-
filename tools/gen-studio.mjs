@@ -4,6 +4,7 @@
 // family. `--check` writes nothing and exits 1 when a file on disk
 // differs, is missing or is stray.
 // Run with the tsx loader: node --import tsx tools/gen-studio.mjs
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildCatalogue } from '../packages/studio/src/catalogue.ts';

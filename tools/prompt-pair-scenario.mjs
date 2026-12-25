@@ -2,6 +2,7 @@
 // with a stand-in reader and a stand-in vendor: no paid call leaves this
 // machine (4tz, 4kg).
 //   node tools/prompt-pair-scenario.mjs
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

@@ -11,6 +11,7 @@
 // The channel here is the development transport (an outbox folder under
 // <host folder>/scheduler-out); a real e-mail transport is one more
 // implementation of MarketingSendChannel and is chosen by the host.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { openFileHost } from '../packages/host-file/src/index.ts';

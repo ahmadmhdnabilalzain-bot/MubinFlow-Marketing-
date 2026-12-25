@@ -1,6 +1,7 @@
 // The gaps running orders met (LEDGER 4zo):
 //   node tools/guide-gaps.mjs list|audit [--ingest] [--dir d]
 // `--ingest` (a checkout) also puts accepted guides into the pool.
+import 'tsx';
 import { gapDir, readGaps } from "./lib/action-gaps.mjs";
 import { auditGaps, auditSeat, openGaps } from "./lib/guide-audit.mjs";
 

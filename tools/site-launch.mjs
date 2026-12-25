@@ -5,6 +5,7 @@
 // settings are missing. `rollback` asks for the version before: the
 // runner, which holds the client's sealed access, does it at its next
 // tick.
+import 'tsx';
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { jobNumberOf } from './lib/website-order-port.mjs';

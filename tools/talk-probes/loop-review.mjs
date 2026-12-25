@@ -1,4 +1,5 @@
 // Runs the real loop (generate) for the loop-review channel.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { generate } from '../lib/gen-loop.mjs';

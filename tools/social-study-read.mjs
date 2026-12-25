@@ -5,6 +5,7 @@
 // call goes through the usage gateway under a job, the service
 // social-content and the pool door; Claude through claudeAsk, which
 // starts the command with spawnClaude. No cap stops a call (4ui).
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

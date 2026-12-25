@@ -58,7 +58,9 @@ export function rewriteTask(lines: readonly MarketingArabicLine[],
     + `The text:\n${show(lines)}\n\nFaults to put right:\n${f}\n\n`
     + "Answer with one LINE record for every line you change, in the form "
     + "LINE <line id>: <the corrected Arabic>. Change nothing else. "
-    + "Return the LINE records only: no explanation, no preamble, no notes.";
+    + "End with one more line, SAID: <what you changed, in your own "
+    + "words>. Return those records only: no explanation, no preamble, "
+    + "no notes.";
 }
 
 type Rec = { key: string; id: string; body: string };
@@ -130,4 +132,9 @@ export function parseRewrite(text: string,
   const changed = new Map(given.filter((r) => !allowed || allowed.has(r.id))
     .map((r) => [r.id, r.body]));
   return lines.map((l) => ({ ...l, ar: changed.get(l.id) ?? l.ar }));
+}
+
+/** The writer's own words on its rewrite, or null. */
+export function writerWords(text: string): string | null {
+  return /^[\s*>-]*SAID\s*:\s*(\S.*)$/mu.exec(text)?.[1]?.trim() ?? null;
 }

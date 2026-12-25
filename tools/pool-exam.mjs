@@ -8,6 +8,7 @@
 // A real sit spends Claude calls (one seat and one judge a case); a
 // dry run swaps stand-ins for both and spends nothing. Results go to
 // lab/pool-exam/<service>/<date>/ with a summary line a case.
+import 'tsx';
 import fs from "node:fs";
 import path from "node:path";
 import { REPO, SERVICES, loadCases, serviceProblems }

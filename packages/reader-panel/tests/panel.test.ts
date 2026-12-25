@@ -59,7 +59,8 @@ describe("panel", () => {
       : allPass(w, n, undefined as never);
     let got: unknown;
     const r = await readPanel(PIECE, o(s, { rewrite: async (_p: unknown,
-      b: unknown) => { got = b; return ["أهلاً بكم", PIECE.lines[1]]; } }));
+      b: unknown) => { got = b; return { words: "I changed it.",
+        lines: ["أهلاً بكم", PIECE.lines[1]] }; } }));
     expect(r.status).toBe("passed");
     expect(r.rounds).toBe(2);
     expect(r.lines[0]).toBe("أهلاً بكم");
@@ -72,7 +73,8 @@ describe("panel", () => {
       : allPass(w, n, undefined as never);
     let writes = 0;
     const r = await readPanel(PIECE, o(s, { rewrite: async () => {
-      writes++; return [`أهلاً ${writes}`, PIECE.lines[1]];
+      writes++; return { words: "I changed it.",
+        lines: [`أهلاً ${writes}`, PIECE.lines[1]!] };
     } }));
     expect(r.status).toBe("refused");
     expect(writes).toBe(3);
@@ -103,7 +105,8 @@ describe("panel", () => {
     const s: Script = (w, n) => w === "gulf"
       ? { verdict: "failed", findings: [finding("religious")] }
       : allPass(w, n, undefined as never);
-    const r = await readPanel(PIECE, o(s, { rewrite: async () => [] }));
+    const r = await readPanel(PIECE, o(s, { rewrite: async () =>
+      ({ lines: [], words: "I changed it." }) }));
     expect(r.status).toBe("refused-risky");
     expect(r.risks).toEqual([{ risk: "religious", line: 1,
       span: "مرحباً", by: "gulf" }]);
@@ -176,9 +179,34 @@ describe("one piece's talk is not another's", () => {
       : w === "compare" ? same : w === "editor"
         ? { verdict: "failed", findings: [finding()] } : pass);
     const read = (matter: string) => readPanel(PIECE, { session: bad(),
-      model: "m", talks, matter, rewrite: async () => PIECE.lines });
+      model: "m", talks, matter,
+      rewrite: async () => ({ lines: PIECE.lines, words: "I changed it." }) });
     const one = await read("post-1");
     const two = await read("post-2");
     expect(two.talks.map((t) => t.id)).not.toEqual(one.talks.map((t) => t.id));
+  });
+});
+
+describe("the writer's answer in a reader's talk", () => {
+  const once: Script = (w, n) => w === "editor" && n === 1
+    ? { verdict: "failed", findings: [finding()] }
+    : allPass(w, n, undefined as never);
+  const WORDS = "I took the stiff greeting out.";
+  const LINES = ["أهلاً بكم", PIECE.lines[1]!];
+
+  it("is the writer's own words from its rewrite", async () => {
+    const r = await readPanel(PIECE, o(once, {
+      rewrite: async () => ({ lines: LINES, words: WORDS }) }));
+    const t = r.talks.find((x) => x.id.endsWith(":editor"))!;
+    expect(t.turns!.find((x) => x.kind === "answer")!.text).toBe(WORDS);
+    expect(r.status).toBe("passed");
+  });
+  it("refuses a rewrite that says nothing", async () => {
+    const r = await readPanel(PIECE, o(once, {
+      rewrite: async () => ({ lines: LINES, words: " " }) }));
+    expect(r.status).toBe("refused");
+    expect(r.lines).toEqual(PIECE.lines);
+    expect(r.talks.flatMap((t) => t.turns ?? [])
+      .filter((x) => x.kind === "answer")).toEqual([]);
   });
 });

@@ -28,5 +28,7 @@ export function seat(name: string, model: "sonnet" | "opus",
       return a!;
     } };
 }
-export const rewrite = (id: string, ar: string) => `LINE ${id}: ${ar}`;
+/** As the writer is asked to answer: the line, then its own words. */
+export const rewrite = (id: string, ar: string) =>
+  `LINE ${id}: ${ar}\nSAID: I put that line right.`;
 export const NOW = () => "2026-12-17T09:00:00+04:00";

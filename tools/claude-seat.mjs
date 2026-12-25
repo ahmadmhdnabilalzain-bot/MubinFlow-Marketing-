@@ -6,6 +6,7 @@
 // job's usage.jsonl with the model and the cost the command reports.
 //   node tools/claude-seat.mjs --model claude-opus-5-6 --system s.md
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
+import 'tsx';
 import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
 import { takenFrom } from "./lib/claude-pair.mjs";
 export { LEAN };

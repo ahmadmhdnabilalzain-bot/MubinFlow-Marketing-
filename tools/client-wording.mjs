@@ -2,6 +2,7 @@
 // editor's gate has read the new Arabic (Claude only):
 //   node --import tsx tools/client-wording.mjs <order.json> <change.json>
 // change.json: { "from": {"en","ar"}, "to": {"en","ar"}, "by", "said" }
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
