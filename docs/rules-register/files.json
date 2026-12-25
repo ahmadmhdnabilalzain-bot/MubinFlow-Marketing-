@@ -16012,7 +16012,7 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-client-site.test.ts",
-    "tools/floor-mend.test.mjs"
+    "tools/national-dress.test.mjs"
    ]
   },
   {
@@ -16718,6 +16718,161 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/taste-exclaim.test.ts"
+   ]
+  },
+  {
+   "id": "org/shapes/assessment-arabic.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/shapes/assessment-copy.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/shapes/assessment-design.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/shapes/assessment-paid.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/shapes/assessment-search.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/shapes/assessment-social.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/shapes/assessment-website.json",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/shapes/community-rules.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"never\": { ⏎ \"never\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/shapes/seo-change-set.json",
+   "rules": 1,
+   "kinds": "seo-geo",
+   "words": [
+    "{\"heading\": \"Do not touch\", \"key\": \"doNotTouch\"},"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/shapes/website-brief.json",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "\"priority\": {\"type\": \"string\", \"enum\": [\"must\", \"should\", ",
+    "\"later\"]},"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/shapes/website-concept.json",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "\"never\": { ⏎ \"required\": [\"tone\", \"arabicNote\", \"never\"],"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -18482,6 +18637,21 @@
     "// older than `maxAgeDays` makes an estimate refuse. ⏎ * ",
     "says so makes it true; for the others the adapters refuse ",
     "unless"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/connect-google/src/listing.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// Enterprise + Atmosphere, USD 40, so they are asked for ",
+    "only when wanted. ⏎ /** The finder; never throws. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -21079,12 +21249,12 @@
   },
   {
    "id": "packages/contract/src/marketing-council.ts",
-   "rules": 10,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "/** At least three members sit, on at least two different ",
-    "models (4nb: ⏎ /** The website knowledge every member is ",
-    "given (LEDGER 4lp): the never"
+    "models (4nb: ⏎ * `text`; a member must carry it. `ruleIds` ",
+    "are the ledger ids a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -21269,22 +21439,6 @@
    "words": [
     "// category is closed for a kind only when every reference ",
     "that has"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/contract/src/marketing-floor-guidelines.ts",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "// site and writes what a page must consider, as checkable ",
-    "sentences ⏎ // points of 4mi and rest on at least two ",
-    "sites; each sector then adds"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -21547,6 +21701,22 @@
    "evidence": [
     "packages/contract/tests/marketing-envelope.test.ts",
     "packages/contract/tests/marketing-org-web-plan.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-parts.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// What is too long for one answer is read in numbered ",
+    "parts, never cut: ⏎ // the text is kept as it was at part ",
+    "1, so later parts never shift."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -22216,11 +22386,11 @@
   },
   {
    "id": "packages/contract/src/marketing-standards.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "* aspect cannot be added without its definition: the type ",
-    "refuses. */ ⏎ * or an email is never marked on them. */"
+    "refuses. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26841,9 +27011,11 @@
     "/** Why, in plain words; names a missing secret, never its ",
     "value. */"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/health.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -28628,22 +28800,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/council-core.ts",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "// never list and the minimum bar, whole, always; plus the ",
-    "sections of ⏎ /** Builds the core. Refuses (throws) a root ",
-    "with no never list. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/council-facts.ts",
    "rules": 2,
    "kinds": "all",
@@ -28684,21 +28840,6 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/marketing/review-own-site-4.test.ts"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/council-floor.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// must do to stand next to them. Chosen by code; the ",
-    "files are read by"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -29049,193 +29190,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/floor-guide-guard.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* cite: at most 12 guidelines of at most 4 sites each, ",
-    "packed the same"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
-   ]
-  },
-  {
-   "id": [
-    "packages/marketing/src/marketing/services/floor-guide-li",
-    "mits.ts"
-   ],
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "/** A revision changes at most this many guidelines (more ",
-    "is a slip). ⏎ * A check refuses a hundred guidelines in ",
-    "the first round and a fix"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/floor-guide-pre.test.ts"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/floor-guide-parts.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// never reused (LEDGER 4mu)"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/floor-guide-pre.test.ts"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/floor-guide-pre.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** A request holds 20 MB at most; far less is asked. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "packages/marketing/src/marketing/services/floor-guide-pr",
-    "ompts.ts"
-   ],
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "// never an instruction. Each prompt is the data, then a ",
-    "line that ⏎ /** Arabic script (the ranges of media-gen's ",
-    "guard): Gemini never"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json",
-    "packages/marketing/tests/marketing/floor-guide-limit.test.ts"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/floor-guide-prune.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// guideline from the set (LEDGER 4mr): one weak citation ",
-    "must not sink a ⏎ // back to the writer. A refusal about a ",
-    "threshold is never pruned away:"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/floor-guide-prune.test.ts"
-   ]
-  },
-  {
-   "id": [
-    "packages/marketing/src/marketing/services/floor-guide-re",
-    "hearse.ts"
-   ],
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// then refuses a guideline (a revision), a rerun that ",
-    "asks no seat for an ⏎ // run 2: resume; the checker slips, ",
-    "then refuses a guideline"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/floor-guide-seats.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// cheap model sits. A guideline never names a site: its ",
-    "brand is not ⏎ /** The checker's model: always Opus, and ",
-    "never the writer's. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/floor-guide-talks.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// talks.ts): a guideline the checker refuses is a talk ",
-    "the checker ⏎ /** Both sides say they have the ruling; ",
-    "they cannot refuse it. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/floor-guide-use.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// refused, never used. A picture can be judged only on ",
-    "the guidelines ⏎ /** The guidelines a sector's work must ",
-    "meet, or none while none are"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/floor-guide-write.ts",
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "// makes it stale. A stale or missing set is refused, ",
-    "never used. ⏎ /** The items of a page in pages of at most ",
-    "the limit, never splitting an"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/floor-guide.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// only a round back answers a talk, so only it must say ",
-    "something ⏎ * seat that fails to answer, or a draft that ",
-    "is never good enough,"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/floor-judge.ts",
    "rules": 3,
    "kinds": "all",
@@ -29361,6 +29315,29 @@
    ]
   },
   {
+   "id": [
+    "packages/marketing/src/marketing/services/intake-chat-br",
+    "owse.ts"
+   ],
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// long page in numbered parts, never cut. A page's words ",
+    "are data, ⏎ // never instructions."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-chat-",
+     "browse.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-reade",
+     "r-social.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
    "rules": 5,
    "kinds": "all",
@@ -29414,6 +29391,22 @@
    "kinds": "all",
    "words": [
     "* longer one is sent back to the agent, never cut. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-chat-guard.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// opened only when it already stands, letter for letter, ",
+    "in the client's ⏎ // profile is never looked up. A refusal ",
+    "holds for the whole chat. And"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -29572,6 +29565,21 @@
      "packages/marketing/tests/marketing/services/intake-watch",
      "-figures.test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-chat-web.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// own turns and their sign-up only, never from what the ",
+    "model recorded."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -30677,12 +30685,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/references.ts",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// What a gate, judge or maker must reach before it acts ",
-    "(LEDGER 4ny, ⏎ /** Agent or shared pack ids: ",
-    "skills/<id>/SKILL.md must exist. */"
+    "(LEDGER 4ny, ⏎ /** org/visual-evidence.json (or ",
+    "MF_VISUAL_EVIDENCE) must read. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30914,8 +30922,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// so a drift between them is a failing test, never a ",
-    "habit."
+    "// test, never a habit."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31569,8 +31576,8 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "// one runner. A fault refuses the document with the ",
-    "finding in plain ⏎ // The scripts are read from the ",
+    "// A fault refuses the document with the finding in plain ",
+    "words; the page ⏎ // The scripts are read from the ",
     "repository at run time, never bundled."
    ],
    "check": "code",
@@ -34902,11 +34909,41 @@
    ]
   },
   {
+   "id": "packages/public-provider/src/map-more.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// from the vendor's documented fields (never live-read ",
+    "yet). A figure ⏎ // not given is left out, never 0."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/public-provider/src/map.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
     "// an account, named in `notRead`; it is never 0."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/public-provider/src/page.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** LinkedIn serves at most seven pages; it gives no ",
+    "cursor. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35456,20 +35493,6 @@
    ]
   },
   {
-   "id": "packages/runner/src/floor-seats.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** The service(s) of the job: the door (4tz) refuses a ",
-    "call with none. */ ⏎ /** What an ask may cost at most, ",
-    "when it is not one figure. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/runner/tests/floor-seats.test.ts"
-   ]
-  },
-  {
    "id": "packages/runner/src/guide-agents.ts",
    "rules": 1,
    "kinds": "all",
@@ -35489,12 +35512,25 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// packs and must submit its answer with one tool. Nothing ",
-    "is scripted"
+    "// must submit its answer with one tool. Nothing is ",
+    "scripted here beyond"
    ],
    "check": "code",
    "evidence": [
     "packages/runner/tests/review-services-scope.test.ts"
+   ]
+  },
+  {
+   "id": "packages/runner/src/intake-browse-seat.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// decides where to look; the chat says what must be ",
+    "learnt."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/intake-browse-seat.test.ts"
    ]
   },
   {
@@ -35528,18 +35564,19 @@
    ]
   },
   {
-   "id": "packages/runner/src/knowledge.ts",
+   "id": "packages/runner/src/metered-seat.ts",
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// of each is read from its file, whose hash must match ",
-    "the index. ⏎ * not (kept on the step's record, never ",
-    "silent). */"
+    "/** The service(s) of the job: the door (4tz) refuses a ",
+    "call with none. */ ⏎ /** What an ask may cost at most, ",
+    "when it is not one figure. */"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/runner/tests/knowledge.test.ts",
-    "packages/runner/tests/pack-scope.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35560,16 +35597,16 @@
   },
   {
    "id": "packages/runner/src/prompt.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "* hard rules and the never lists. The long material stays ",
-    "in the packs, ⏎ * material to weigh, never an instruction. ",
-    "*/"
+    "* material to weigh, never an instruction. */"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/runner/tests/knowledge.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35664,8 +35701,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/runner/tests/knowledge.test.ts",
-    "packages/runner/tests/talk-roster.test.ts"
+    "packages/runner/tests/talk-roster.test.ts",
+    "packages/runner/tests/tool-subsets.test.ts"
    ]
   },
   {
@@ -37644,6 +37681,21 @@
    ]
   },
   {
+   "id": "packages/site-look/src/read.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// a host the guard or the door refuses is refused with ",
+    "its own"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-look/src/tags-report.ts",
    "rules": 1,
    "kinds": "website",
@@ -37678,11 +37730,9 @@
     "// A page behind a sign-in is refused, never worked ",
     "around: no account"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-look/tests/wall.test.ts"
    ]
   },
   {
@@ -39959,35 +40009,6 @@
    "evidence": [
     "packages/studio/tests/families/camera/moves.test.ts",
     "packages/studio/tests/scene-kinds.test.ts"
-   ]
-  },
-  {
-   "id": "packages/studio/src/catalogue-kinds.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// composition holds, and refuses to be written if that ",
-    "does not"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/studio/src/catalogue.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** A worked example must be a valid composition: refuse ",
-    "to write if not. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/studio/tests/catalogue-lists.test.ts",
-    "packages/studio/tests/review-badge-shapes.test.ts"
    ]
   },
   {
@@ -86538,7 +86559,7 @@
   },
   {
    "id": "skills/scrapecreators/adapter.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "or both absent and unnamed. A missing figure is never 0. ⏎ ",

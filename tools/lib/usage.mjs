@@ -544,24 +544,24 @@ export async function gatedFetch(url, init = {}) {
   const noProxy = proxyProblem(r.provider);
   if (noProxy) fail(noProxy);
   const dir = folder(c);
-  // a render names the pool-carrying plan call that made its prompt
+  // a render names the rules-carrying plan call that made its prompt
   const render = isRender(r);
   if (render) {
     const lines = readUsage(dir);
     const why = planProblem(c.planId, lines, r.json?.prompt);
     if (why) fail(`job ${c.job ?? "none"}: ${why} (4tz)`);
   }
-  // only a call that SENDS text can carry the pool: reading a batch's
-  // results sends none, and its line files no pool (W-DOOR)
+  // only a call that SENDS text can carry the rules: reading a batch's
+  // results sends none, and its line files none (W-DOOR)
   const sends = r.method === "POST";
   if (sends) barHttp(c, r.provider);
   const k = DOOR_PROVIDERS.has(r.provider) && sends ? doorOf(c, dir) : null;
   const put = k ? inject(r.provider, bodyOf(init), k)
     : { delivered: false };
-  // a call that cannot carry the pool is refused, never sent; a picture
+  // a call that cannot carry the rules is refused, never sent; a picture
   // or film model is the one listed exception (LEDGER 4tz)
   if (k && !put.delivered && !put.exempt) {
-    fail(`job ${c.job ?? "none"}: the call cannot carry the pool: `
+    fail(`job ${c.job ?? "none"}: the call cannot carry the rules: `
       + `${put.why ?? "it was not delivered"}`);
   }
   // the cap is held on the request as made, before the door's text

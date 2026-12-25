@@ -4,10 +4,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { wordsOf } from "./pool-proof-used.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "..", "..");
+
+const wordsOf = (text) => String(text).toLowerCase()
+  .split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
 
 /** The tools a loop seat writes its work through. */
 export const WRITES = new Set(["artifact_submit", "artifact_check",

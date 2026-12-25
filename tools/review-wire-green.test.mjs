@@ -7,7 +7,6 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { timeJob } from "./order-timing.mjs";
-import { fileSpend } from "./lib/pool-exam-run.mjs";
 
 test("a deliverable with no stamp is said, never a NaN time", () => {
   const r = timeJob({ job: "J1", kind: "website", paidAt:
@@ -15,16 +14,6 @@ test("a deliverable with no stamp is said, never a NaN time", () => {
   assert.equal(r.minutes, null);
   assert.equal(r.status, "bad-deliverable-stamp");
 });
-
-test("fileSpend of a job with no folder files nothing and does not throw",
-  () => {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rwg-"));
-    process.env.MF_SPEND_ROOT = path.join(tmp, "spend");
-    try {
-      assert.equal(fileSpend({ root: path.join(tmp, "jobs"),
-        job: "C-0001-J001", repo: tmp }), 0);
-    } finally { delete process.env.MF_SPEND_ROOT; }
-  });
 
 test("a form field's placeholder attribute is no placeholder text",
   async () => {

@@ -6,6 +6,7 @@
  ],
  "sites": {
   "tools/lib/website-motion-maker.mjs": ["motion-script"],
+  "packages/runner/src/metered-seat.ts": ["web-copy", "judge:web-copy"],
   "tools/lib/people-door.mjs": ["picture-person", "picture-edit"],
   "tools/lib/people-read.mjs": ["picture-person", "picture-edit"],
   "tools/claude-seat.mjs": ["arabic-wording"],

@@ -33,7 +33,9 @@ test('5dt: every agent gets a call for every service, with the rules of '
 });
 
 test('5dt: no module of the door is a file of the old pool', () => {
-  for (const m of registry(ROOT).modules) {
+  const modules = registry(ROOT).modules;
+  assert.ok(modules.length > 5);
+  for (const m of modules) {
     for (const f of m.files) {
       assert.doesNotMatch(f, /^(skills|knowledge-index|library|pool)\//,
         `${m.id}: ${f}`);

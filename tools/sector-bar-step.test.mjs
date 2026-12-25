@@ -95,7 +95,7 @@ test('blind: letters only, the same sheets of every walk, one call for '
   // one blind call for each reference, never more than 20 pictures
   const ranks = asked;
   assert.equal(ranks.length, STUDIES.length);
-  assert.ok(asked.every((q) => q.files.length <= 20));
+  assert.ok(asked.length > 0 && asked.every((q) => q.files.length <= 20));
   const [rank] = ranks;
   const sent = `${rank.task} ${rank.files.map((f) => f.name).join(' ')}`;
   for (const s of STUDIES) assert.doesNotMatch(sent, new RegExp(s.store));

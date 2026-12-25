@@ -15806,7 +15806,6 @@
    "check": "code",
    "evidence": [
     "tools/hand-edit.test.mjs",
-    "packages/runner/tests/packs.test.ts",
     "packages/marketing/tests/marketing/audit-tamper.test.ts"
    ],
    "kinds": "all"
@@ -19208,7 +19207,7 @@
    ],
    "check": "code",
    "evidence": [
-    "skills/ppc-specialist/scripts/check-meta-build.test.mjs"
+    "tools/gates/check-meta-build.test.mjs"
    ],
    "kinds": "all"
   },
@@ -21744,13 +21743,15 @@
     "the layout, colors combination, menus, animation,,etc\""
    ],
    "applies": [
-    "picture"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/floor-added.test.mjs"
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): superseded by 5dt: studies and ",
+    "guidelines were pool text"
    ],
-   "kinds": "social-content social-campaigns pictures-and-video"
+   "kinds": "all"
   },
   {
    "id": "L-4mj",
@@ -21764,15 +21765,13 @@
     "guidelines\""
    ],
    "applies": [
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/floor-guide.test.ts",
-    "tools/floor-guidelines.test.mjs",
-    "packages/marketing/tests/marketing/floor-guide-use.test.ts",
-    "packages/runner/tests/council-floor-guidelines.test.ts",
-    "tools/council-gate.test.mjs"
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): superseded by 5dt: the guidelines were ",
+    "pool text; gone"
    ],
    "kinds": "all"
   },
@@ -21924,8 +21923,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/floor-guide-pre.test.ts",
-    "packages/marketing/tests/marketing/floor-guide-keep.test.ts",
     "packages/runner/tests/council-seat-session.test.ts"
    ],
    "kinds": "all"
@@ -22116,8 +22113,7 @@
    "check": "code",
    "evidence": [
     "tools/claude-uncapped.test.mjs",
-    "packages/runner/tests/claude-uncapped.test.ts",
-    "packages/marketing/tests/marketing/floor-guide-ceiling.test.ts"
+    "packages/runner/tests/claude-uncapped.test.ts"
    ],
    "kinds": "all"
   },
@@ -22860,8 +22856,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/judging-hold.test.mjs",
-    "tools/judge-standards.test.mjs"
+    "tools/judging-hold.test.mjs"
    ],
    "kinds": "all"
   },
@@ -22883,7 +22878,6 @@
    "evidence": [
     "packages/contract/tests/marketing-knowledge.test.ts",
     "packages/marketing/tests/marketing/services/brief-line.test.ts",
-    "tools/judge-standards.test.mjs",
     "tools/order-context.test.mjs"
    ],
    "kinds": "all"
@@ -22924,7 +22918,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/runner/tests/pack-scope.test.ts",
+    "tools/old-pool-cut.test.mjs",
     "tools/pack-services.test.mjs"
    ],
    "kinds": "all"
@@ -23322,7 +23316,6 @@
    "check": "code",
    "evidence": [
     "tools/reference-index.test.mjs",
-    "tools/judge-standards.test.mjs",
     "tools/order-sector.test.mjs"
    ],
    "kinds": "all"
@@ -25395,12 +25388,13 @@
     "agents. like a knowledge pool\""
    ],
    "applies": [
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/knowledge-pool.test.mjs"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): superseded by 5dt: no agent is ",
+    "linked to the pool"
    ],
    "kinds": "all"
   },
@@ -25417,15 +25411,15 @@
     "reading the whole pool\""
    ],
    "applies": [
-    "logo",
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/knowledge-pool.test.mjs"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): superseded by 5dt: no agent is ",
+    "linked to the pool"
    ],
-   "kinds": "logo-and-identity"
+   "kinds": "all"
   },
   {
    "id": "L-4tv",
@@ -25443,10 +25437,11 @@
    "applies": [
     "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/pool-audit-full.test.mjs"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): superseded by 5dt: no agent is ",
+    "linked to the pool"
    ],
    "kinds": "all"
   },
@@ -25461,17 +25456,15 @@
     "services breakdown\""
    ],
    "applies": [
-    "picture",
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/knowledge-pool.test.mjs",
-    "tools/knowledge-pool.test.mjs",
-    "tools/knowledge-pool.test.mjs"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): superseded by 5dt: no agent is ",
+    "linked to the pool"
    ],
-   "kinds": "social-content social-campaigns pictures-and-video"
+   "kinds": "all"
   },
   {
    "id": "L-4tx",
@@ -25486,11 +25479,11 @@
    "applies": [
     "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/knowledge-pool.test.mjs",
-    "tools/knowledge-pool.test.mjs",
-    "tools/pool-fix-role.test.mjs"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): superseded by 5dt: no agent is ",
+    "linked to the pool"
    ],
    "kinds": "all"
   },
@@ -25534,7 +25527,6 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/knowledge-pool.test.mjs",
     "tools/model-door.test.mjs"
    ],
    "kinds": "all"
@@ -25954,9 +25946,7 @@
     "owner rule on the pool; unit FIX-MAP"
    ],
    "also": [
-    "tools/pool-audit-full.test.mjs",
     "tools/cache-check.test.mjs",
-    "tools/pool-exam.test.mjs",
     "tools/model-door.test.mjs"
    ],
    "kinds": "all"
@@ -25999,14 +25989,13 @@
     "important and it has to be done perfectly.\""
    ],
    "applies": [
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/pool-audit-full.test.mjs",
-    "tools/pool-audit-full.test.mjs",
-    "tools/pool-cache.test.mjs",
-    "tools/knowledge-pool.test.mjs"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): superseded by 5dt: no agent is ",
+    "linked to the pool"
    ],
    "kinds": "all"
   },
@@ -26031,8 +26020,6 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/pool-ingest.test.mjs",
-    "tools/pool-ingest-generated.test.mjs",
     "tools/rules-debt2-pool.test.mjs"
    ],
    "kinds": "all"
@@ -26143,8 +26130,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/judging-scope.test.mjs",
-    "tools/pool-exam.test.mjs"
+    "tools/judging-scope.test.mjs"
    ],
    "kinds": "all"
   },
@@ -26185,9 +26171,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/judging-service.test.mjs",
-    "tools/pool-exam.test.mjs",
-    "tools/retrieval.test.mjs"
+    "tools/judging-service.test.mjs"
    ],
    "kinds": "all"
   },
@@ -26291,8 +26275,11 @@
    "applies": [
     "process"
    ],
-   "check": "code",
-   "evidence": [
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): superseded by 5dt: both doors of the ",
+    "A/B carried pool text; gone"
    ],
    "kinds": "all"
   },
@@ -26415,7 +26402,7 @@
    "check": "code",
    "evidence": [
     "tools/ledger-scope.test.mjs"
-    ],
+   ],
    "kinds": "all"
   },
   {
@@ -26432,11 +26419,13 @@
     "section?\""
    ],
    "applies": [
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/pool-report.test.mjs"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): superseded by 5dt: no agent is ",
+    "linked to the pool"
    ],
    "kinds": "all"
   },
@@ -27107,19 +27096,13 @@
     "mind\""
    ],
    "applies": [
-    "copy"
+    "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
+   "check": "n/a",
+   "reasonKey": "superseded",
    "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Run of 2026-12-22 with the index built: held-out set 2 ",
-    "top-3 recall is 71.7 per cent against the 85 bar (the ",
-    "floor test is todo). Next: a retrieval round to lift it, ",
-    "then drop the todo."
-   ],
-   "also": [
-    "tools/retrieval.test.mjs"
+    "superseded (ledger map): superseded by 5dt: no agent is ",
+    "linked to the pool"
    ],
    "kinds": "all"
   },
@@ -27139,12 +27122,9 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/craft-lines.test.mjs",
     "tools/sound-craft-plan.test.mjs",
     "tools/camera-craft.test.mjs",
-    "tools/social-genfilm-craft.test.mjs",
-    "tools/craft-retrieval.test.mjs",
-    "tools/craft-cgi-vfx-retrieval.test.mjs"
+    "tools/social-genfilm-craft.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28856,8 +28836,7 @@
     "tools/actions-sites.test.mjs",
     "tools/social-seat-guides.test.mjs",
     "tools/action-steps.test.mjs",
-    "tools/social-receipt.test.mjs",
-    "tools/pool-wanted.test.mjs"
+    "tools/social-receipt.test.mjs"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
   },
@@ -28951,7 +28930,6 @@
    ],
    "also": [
     "tools/order-steps-replay.test.mjs",
-    "tools/pool-wanted.test.mjs",
     "tools/social-receipt.test.mjs"
    ],
    "kinds": "all"

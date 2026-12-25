@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { actionMap, forCall, ROOT } from "./lib/actions.mjs";
 import { callSites } from "./lib/gen-loop-scan.mjs";
-import { siteProblems, unreadGuides } from "./lib/actions-scan.mjs";
+import { siteProblems } from "./lib/actions-scan.mjs";
 
 const json = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
 
@@ -39,14 +39,4 @@ test("planted: a site that declares none, or another, is found", () => {
     /"caption" is not declared/);
   assert.match(siteProblems(ROOT, { sites: {}, none: {}, byArtifact: {} },
     ["tools/x.mjs"], read(seat)).join(), /in no list/);
-});
-
-test("every guide of the pool is opened or listed with a reason", () => {
-  const unread = unreadGuides(ROOT);
-  assert.deepEqual(unread, [], `unread: ${unread.join(" ")}`);
-});
-
-test("planted: a new guide nothing opens is found", () => {
-  assert.deepEqual(unreadGuides(ROOT, ["skills/x/frameworks/new.md"]),
-    ["skills/x/frameworks/new.md"]);
 });

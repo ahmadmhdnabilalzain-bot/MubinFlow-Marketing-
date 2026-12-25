@@ -2,19 +2,21 @@
 // a model call path builds its request without the door's cache
 // boundary, when the cache's life is not 1 hour, or when anything that
 // varies (a date, an id, the task, the role's words) sits before the
-// boundary. Call paths are found with the pool audit's check 5 finder
-// (SITE, DIRS, walk), not a copy of it.
+// boundary.
 import fs from "node:fs";
 import path from "node:path";
 import { walk, code, NOT_CALLS, SDK_WRAPPED, SERVICE_FROM_CALLER }
   from "./door-scan.mjs";
-import { SITE, DIRS } from "./pool-audit-paths.mjs";
 import { assemble, inject, REPO } from "./model-door.mjs";
-import { SERVICES } from "./knowledge-pool.mjs";
+import { SERVICES } from "./rules-kinds.mjs";
 import { CACHE_BOUNDARY, CACHE_ENV, CACHE_TTL, cacheMark, firstDifference,
   systemWith, volatileIn } from "./prompt-cache.mjs";
 
 /** What a file must name to put the door's boundary in its request. */
+// a model call site, and the folders that hold them
+const SITE = new RegExp("(?<![.\\w])(gatedCommand|doorSession|"
+  + "marketingMeteredSeat|spawnClaude|sdkSession)\\(", "g");
+const DIRS = ["tools", "packages", "engines", "apps"];
 const CARRIER = new RegExp("withKnowledge\\(|knowledgeSystem\\(|"
   + "systemWith\\(|sdkSystem\\(|CACHE_BOUNDARY");
 const EXEMPT = { ...NOT_CALLS, ...SDK_WRAPPED, ...SERVICE_FROM_CALLER };

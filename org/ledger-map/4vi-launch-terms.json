@@ -56,23 +56,21 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/ledger-scope.test.mjs: the real doors",
-   "tools/door-split.test.mjs: ceilings once switched"
+   "tools/ledger-scope.test.mjs: the real doors"
   ],
   "why": "doors carry own-service cards only; audit is lead conduct"
  },
  {
   "id": "4vo",
-  "class": "rule",
-  "grade": "enforced",
+  "class": "superseded",
+  "grade": "n/a",
   "evidence": [
-   "tools/pool-report.test.mjs",
    "test: 4vo: every service has a section answering every question;",
    "test: planted: a page with a service or a question cut is",
    "test: refused",
    "docs/verification/pool-report.md"
   ],
-  "why": "pool report built by W-DOOR-SPLIT item 8"
+  "why": "superseded by 5dt: no agent is linked to the pool"
  },
  {
   "id": "4vp",
@@ -366,12 +364,10 @@
  },
  {
   "id": "4wt",
-  "class": "rule",
-  "grade": "partial",
-  "evidence": [
-   "tools/retrieval.test.mjs"
-  ],
-  "why": "W-RETRIEVAL round 3 adds embeddings and the 85 per cent floor"
+  "class": "superseded",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "superseded by 5dt: no agent is linked to the pool"
  },
  {
   "id": "4wu",
@@ -380,9 +376,7 @@
   "evidence": [
    "tools/sound-craft-plan.test.mjs: sound",
    "tools/camera-craft.test.mjs: camera and colour",
-   "tools/social-genfilm-craft.test.mjs: effects",
-   "tools/craft-retrieval.test.mjs: retrieval",
-   "tools/craft-cgi-vfx-retrieval.test.mjs: retrieval"
+   "tools/social-genfilm-craft.test.mjs: effects"
   ],
   "why": "four craft slices are cited by their order steps"
  },
@@ -1103,8 +1097,7 @@
    "tools/actions-sites.test.mjs",
    "tools/social-seat-guides.test.mjs",
    "tools/action-steps.test.mjs",
-   "tools/social-receipt.test.mjs",
-   "tools/pool-wanted.test.mjs"
+   "tools/social-receipt.test.mjs"
   ],
   "why": "a call takes its step's action; no guide opened, not shown"
  },
@@ -1137,7 +1130,6 @@
   "grade": "partial",
   "evidence": [
    "tools/order-steps-replay.test.mjs",
-   "tools/pool-wanted.test.mjs",
    "tools/social-receipt.test.mjs"
   ],
   "why": "every website step opens its own guides; ours is judged again"
@@ -1569,7 +1561,7 @@
    "tools/lib/card-preview.mjs",
    "tools/prompt-door.test.mjs",
    "packages/media-gen/tests/written-prompt.test.ts",
-    "tools/prompt-set.test.mjs",
+   "tools/prompt-set.test.mjs",
    "docs/verification/prompt-door.md"
   ],
   "why": "no exact reviewed words, no payment; media_make and art scripts wait"

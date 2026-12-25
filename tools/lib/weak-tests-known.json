@@ -597,11 +597,7 @@
  "packages/road/tests/road.test.ts": [
   "no-assertion:cb763c0833"
  ],
- "packages/runner/tests/council-floor.test.ts": [
-  "loop-only:ed79b7bb4c"
- ],
  "packages/runner/tests/council-members.test.ts": [
-  "every:adb9071a9a",
   "loop-only:115c0cbe8f"
  ],
  "packages/runner/tests/social-agents.test.ts": [
@@ -1100,9 +1096,6 @@
  "tools/domain-connect.test.mjs": [
   "source-search:871c73a10a"
  ],
- "tools/door-split.test.mjs": [
-  "loop-only:9ebee640af"
- ],
  "tools/element-library.test.mjs": [
   "loop-only:ce51ab1576"
  ],
@@ -1143,13 +1136,7 @@
  ],
  "tools/judging-service.test.mjs": [
   "loop-only:9078a04fcb",
-  "source-search:156051166e"
- ],
- "tools/knowledge-pool.test.mjs": [
-  "every:00bafc2a66",
-  "loop-only:b9c5ecb907",
-  "every:b9c5ecb907",
-  "loop-only:80818de716"
+  "source-search:4c95982072"
  ],
  "tools/landed-arabic-editor.test.mjs": [
   "loop-only:a33c3cc9ef"
@@ -1243,9 +1230,6 @@
  "tools/logo-kit.test.mjs": [
   "every:f503f25d72"
  ],
- "tools/model-door.test.mjs": [
-  "loop-only:63cbd230c9"
- ],
  "tools/motion-notes-path.test.mjs": [
   "source-search:f7ca1e64e2"
  ],
@@ -1268,21 +1252,6 @@
  "tools/pack-services.test.mjs": [
   "loop-only:98c33a28c1"
  ],
- "tools/pool-audit-full.test.mjs": [
-  "loop-only:b3d64b9864"
- ],
- "tools/pool-ingest.test.mjs": [
-  "every:793acb5702"
- ],
- "tools/pool-map-3b.test.mjs": [
-  "every:80e026fa05"
- ],
- "tools/pool-report.test.mjs": [
-  "every:8a1f545371"
- ],
- "tools/pool-retrieve.test.mjs": [
-  "every:36fb83d7bb"
- ],
  "tools/practical-tests.test.mjs": [
   "loop-only:35f4d35c54"
  ],
@@ -1291,15 +1260,6 @@
  ],
  "tools/reference-consumers.test.mjs": [
   "loop-only:5830e7f03f"
- ],
- "tools/retrieval-loop.test.mjs": [
-  "source-search:452238d451"
- ],
- "tools/retrieval-rerank.test.mjs": [
-  "loop-only:36f05e8252"
- ],
- "tools/retrieval.test.mjs": [
-  "loop-only:df119c9c30"
  ],
  "tools/review-arabic-gate.test.mjs": [
   "loop-only:bd96b5a82b"
@@ -1409,9 +1369,6 @@
  ],
  "tools/social-cover.test.mjs": [
   "every:edda86ba88"
- ],
- "tools/sound-craft-plan.test.mjs": [
-  "loop-only:cabd4f0e4e"
  ],
  "tools/sound-library.test.mjs": [
   "loop-only:0996a58cbe",

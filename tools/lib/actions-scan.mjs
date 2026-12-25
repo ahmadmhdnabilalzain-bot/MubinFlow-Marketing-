@@ -1,10 +1,9 @@
 // The two scans behind tools/actions-sites.test.mjs: call sites without
-// their actions, and guides of the pool that no action opens.
+// their actions.
 import fs from "node:fs";
 import path from "node:path";
 import { actionMap } from "./actions.mjs";
 import { craftMap } from "./craft-handover.mjs";
-import { flatten, loadPool } from "./knowledge-pool.mjs";
 
 const SEAT = new RegExp("(?<![.\\w])(claudeAsk|gatedCommand|doorSession|"
   + "generateWith|askOf|readerOf|chatAsk)\\(|[.](claudeAsk|ask)\\(\\{");
@@ -69,29 +68,4 @@ export function barFiles(root) {
     ...s.references.flatMap((r) => [r.study, ...(r.moreStudies ?? [])])]);
   const any = "skills/taste/library/sector-bars/any-site.md";
   return [...new Set([any, ...studies].filter(Boolean))];
-}
-
-/** The unopened guides in each group of org/actions-unread.json (the
- * first that matches), and last those no group covers. */
-export function unreadByGroup(root, files) {
-  const known = opened(root);
-  const groups = JSON.parse(fs.readFileSync(path.join(root, "org",
-    "actions-unread.json"), "utf8")).groups.map((g) => ({ ...g,
-    files: [] }));
-  const none = { why: "no reason given", count: 0, files: [] };
-  const pool = files ?? flatten(loadPool(root).tree).map((f) => f.path);
-  for (const f of pool.filter((x) => GUIDE.test(x) && !known.has(x))) {
-    (groups.find((g) => new RegExp(g.match.join?.join("") ?? g.match)
-      .test(f)) ?? none).files.push(f);
-  }
-  return [...groups, none];
-}
-
-/** Guides no reason covers: a new one raises its group past the count
- * recorded when the group was judged. */
-export function unreadGuides(root, files) {
-  return unreadByGroup(root, files).filter((g) => files
-    ? g.why === "no reason given" || g.files.length
-      && g.why.startsWith("not yet tied")
-    : g.files.length > g.count).flatMap((g) => g.files);
 }

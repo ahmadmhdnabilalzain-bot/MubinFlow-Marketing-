@@ -200,8 +200,8 @@ RunnerStep {
 
 /** Once a month, the traits held by three clients of a sector and
  * channel are written as agency candidates for the lead to review
- * (LEDGER 4wl); nothing enters a pack from here, only `pool.mjs ingest`
- * after the lead's review. The step is cheap and writes once a month. */
+ * (LEDGER 4wl); nothing enters a pack from here. The step is cheap and
+ * writes once a month. */
 function lessonsExportStep(h: ProdHost): RunnerStep {
   return { id: "lessons-export", everyMs: 6 * 60 * MIN, run: async () => {
     const got = await exportMonthly(pgRecords(h.db, h.time.iso),

@@ -10,21 +10,11 @@ import { forCall, guideBlock, resolve, ROOT, takeFollowed } from
 import { fillGaps, keep, readGaps, stored } from "./lib/action-gaps.mjs";
 import { auditDue } from "./lib/guide-audit.mjs";
 import { gatedCommand, readUsage, withUsage } from "./lib/usage.mjs";
-import { assemble, inject, withPassages } from "./lib/model-door.mjs";
+import { assemble, inject } from "./lib/model-door.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
-import { retrieve } from "./lib/pool-retrieve.mjs";
 
 const PEOPLE = "Write the prompt for a picture of a broker and an owner "
   + "beside the claims section of the website.";
-
-test("a website order with a picture of people opens the people guides",
-  () => {
-    const k = assemble("generation-specialist", undefined,
-      { service: "website", query: PEOPLE });
-    assert.ok(k.pool.guides.actions.includes("picture-person"));
-    assert.match(k.guides, /photographed-people/);
-    assert.match(k.guides, /nano-banana/);
-  });
 
 test("a scenario opens storyline and hooks, a judge the judge's", () => {
   const made = forCall({ text: "Write a film scenario for a broker." });
@@ -44,21 +34,6 @@ test("the maker is told what the judge judges by", () => {
       assert.ok(made.includes(f.file), `${id}: ${f.file}`);
     }
   }
-});
-
-test("the guides stand next to the task; the system text is the same "
-  + "bytes whatever the task", () => {
-  const of = (q) => assemble("copywriter", undefined,
-    { service: "website", query: q, actions: ["web-copy"] });
-  const a = of("Write the words of a landing page section.");
-  const b = of("Write a picture prompt for a team.");
-  assert.equal(withKnowledge("x", a), withKnowledge("x", b));
-  assert.ok(withPassages("TASK", a).endsWith(`${a.guides}\n\nTASK`));
-  const body = JSON.stringify({ model: "claude-sonnet-5-6",
-    messages: [{ role: "user", content: "TASK" }] });
-  const sent = JSON.parse(inject("anthropic", body, a).body);
-  assert.equal(sent.messages[0].content[0].text, a.guides);
-  assert.equal(sent.messages[0].content[1].text, "TASK");
 });
 
 test("a cheap declaration cannot replace what the call makes", () => {
@@ -149,33 +124,4 @@ test("web unreachable: the nearest guides, and the record says so",
     assert.equal(out.record[0].note, "web unreachable");
     assert.equal(readGaps(dir)[0].note, "web unreachable");
     keep(dir, { action: "voice-over", result: "followed" });
-  });
-
-test("a page the index lists and the disk lacks does not stop the door",
-  (t) => {
-    const root = hidden(t, VOICE);
-    const got = retrieve({ services: ["social-content"], kind: "make",
-      role: "film-editor", query: "voice take narration speech", root });
-    assert.ok(got.length > 0);
-  });
-
-test("the gateway hands the guides over and records which were followed",
-  async (t) => {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), "used-"));
-    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-    let handed = "";
-    const got = await withUsage({ job: "INT-guides", step: "s",
-      role: "copywriter", service: "social-content", root },
-    () => gatedCommand({ provider: "anthropic", model: "claude-sonnet-5-6",
-      query: "Write a caption.", actions: ["caption"], estimateUsd: 1 },
-    async (k) => {
-      handed = k.guides;
-      return { text: "A caption.\n<guides>G1: short</guides>", costUsd: 0,
-        units: { tokensIn: 1, tokensOut: 1 }, requestId: "r" };
-    }));
-    assert.match(handed, /## The guides for this action: caption/);
-    assert.equal(got.text, "A caption.");
-    const lines = readUsage(path.join(root, "internal", "INT-guides"));
-    assert.match(JSON.stringify(lines),
-      /"followed":"followed G1"/);
   });

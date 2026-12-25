@@ -2,10 +2,8 @@
 // reason: read by tools/no-small-limits.test.mjs. A line joins only when
 // what breaks without it can be named.
 const stays = (why, at) => at.map(([file, has]) => ({ file, has, why }));
-
 export const ALLOW = [
   ...stays('the passage budget a call carries, as retrieve() holds it', [
-    ['picked-pages.mjs', 'MAX_CHARS'],
   ]),
   ...stays('the search reader path carries no pool: a short list out and '
     + 'its own prompts in keep it from making or judging', [
@@ -14,8 +12,6 @@ export const ALLOW = [
   ]),
   ...stays('provider maximum', [
     ['fal-scribe.mjs', 'MAX_AUDIO_BYTES'],
-    ['rerank-client.mjs', 'slice(0, 1500)'],
-    ['retrieval-corpus.mjs', 'embedText'],
     ['web-reach-alpha.mjs', 'FRAMES_MAX'],
   ]),
   ...stays('file format: a PNG header is 24 bytes', [
@@ -44,7 +40,7 @@ export const ALLOW = [
   ...stays('layout: wraps or cuts for the screen, nothing is lost', [
     ['site-harden.mjs', '78'], ['web-enums.mjs', 'next.length > 78'],
     ['web-enums.mjs', 'w.length > 78'], ['workflow-gaps.mjs', 'wrapText'],
-    ['pool-report.mjs', '78'], ['rules-sweep.mjs', 'const wrap'],
+     ['rules-sweep.mjs', 'const wrap'],
     ['logo-pair.mjs', 'w.slice(0, n)'], ['logo-pair.mjs', 'at(\'ours\')'],
     ['logo-pair.mjs', 'at(\'rival\')'],
     ['site-icons.mjs', 'name.length > 12'],
@@ -68,12 +64,10 @@ export const ALLOW = [
     ['read-back.mjs', 'MAX_WORDS'],
   ]),
   ...stays('a short quote that points at the line, the line itself stands', [
-    ['pool-proof-page.mjs', 'words.slice(0, 74)'],
     ['ai-word.mjs', 'o.line.slice'], ['arabic-tools-tier.mjs', 'f.excerpt'],
     ['briefing-gate.mjs', 's.slice(0, 60)'],
     ['seo-geo-g-content.mjs', 'f.text'], ['seo-geo-g-intl.mjs', 'f.text'],
     ['ui-bans.mjs', 't.slice(0, 87)'],
-    ['card-text-rules.mjs', 'l.slice(0, 80)'],
     ['word-notes.mjs', 'l.trim().slice(0, 80)'],
     // the comment is kept whole; a lesson's field holds 160
     ['app-lessons.mjs', 'scrub(comment, terms)'],
@@ -91,26 +85,15 @@ export const ALLOW = [
     ['bar-fresh.mjs', 'FRESH_TASK_CAP'],
     ['cache-check-live.mjs', 'slice(0, 20)'],
     ['cache-check-live.mjs', 'length > 20'],
-    ['pool-audit-contra.mjs', 'c.text'],
-    ['pool-audit-rules.mjs', 'EXCLUDED'],
-    ['pool-audit.mjs', 'a.text.slice'], ['pool-audit.mjs', 'jacc('],
-    ['pool-exam-run.mjs', 'err.message'],
-    ['pool-ingest-cli.mjs', 'faults.slice'],
     ['rules-sweep.mjs', 't.length > 400'],
     ['rules-sweep.mjs', 'words: pieces'], ['ledger-scope.mjs', 'CARD_MAX'],
   ]),
   ...stays('search index or ranking: which entries, no words cut', [
-    ['hybrid.mjs', 'words.slice(0, k), dense'],
-    ['hybrid.mjs', 'fuse([words'], ['knowledge-index.mjs', 'HEADING_MAX'],
-    ['knowledge-pool.mjs', 'l.length > 12'],
-    ['knowledge-search.mjs', 'text.slice(0, 20_000)'],
-    ['knowledge-search.mjs', 'c.word'],
   ]),
   ...stays('reading a page: picks which lines are headings or copy', [
     ['leaders-parse.mjs', '.slice(0, 10)'],
     ['leaders-parse.mjs', 'hit.text'], ['leaders-parse.mjs', 'SKIP_HEAD'],
     ['leaders-parse.mjs', '!l.links'], ['leaders-study.mjs', 'WALL.test'],
-    ['retrieval-corpus.mjs', 'Verified'],
     ['rival-scan.mjs', 'l.length > 15'], ['site-build/maker.mjs', '>= 25'],
     ['visual-flow-council.mjs', 'lit.length > 20'],
     ['visual-flow-council.mjs', 'p.length > 20'],
@@ -153,7 +136,6 @@ export const ALLOW = [
     ['rules-assets.mjs', 'b.length > 24'],
     ['rules-assets.mjs', 'b.length > 10'],
     ['rules-assets.mjs', 'b.length > 30'],
-    ['pool-reach.mjs', 'l.length >= 30'], // a line long enough to know
   ]),
   ...stays('the record\'s own field holds 300 (engine status-moves)', [
     ['contact-copy-road.mjs', "asks.join(' | ').slice(0, 300)"],
