@@ -122,3 +122,20 @@ test('a step out of turn is refused', async () => {
   const r = await step(file, 'card-preview', deps);
   assert.equal(r.ok, false);
 });
+
+test('a step\'s record carries the talks of its work', async () => {
+  const file = cardOrder();
+  const { deps } = standInDeps(file, { failImageFor: -1 });
+  await step(file, 'concept-cards', deps);
+  const docs = path.join(path.dirname(file), 'docs');
+  const talk = { id: 'x', state: 'confirmed', turns: [] };
+  const shown = read(path.join(docs, 'concept-cards.json')).shown;
+  fs.mkdirSync(path.join(docs, 'card-preview'), { recursive: true });
+  fs.writeFileSync(path.join(docs, 'card-preview',
+    `talks-${shown[0]}.json`), JSON.stringify([talk]));
+  await step(file, 'card-preview', deps);
+  const rec = (name) => read(file).records.find((r) => r.artifact === name);
+  assert.deepEqual(rec('card-preview').talks, [talk]);
+  assert.deepEqual(rec('concept-cards').talks,
+    read(path.join(docs, 'concept-cards.json')).talks);
+});

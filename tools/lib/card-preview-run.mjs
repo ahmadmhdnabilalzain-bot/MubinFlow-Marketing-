@@ -3,6 +3,8 @@
 // (card-preview-talk.mjs) of remakes, ruled after three rounds. Every
 // part that reaches a model or the network is passed in (`d`):
 // { image, ask, model, rasterise? }.
+import { recordMade } from './picture-record.mjs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { cardRefs } from './card-preview.mjs';
 import { briefOf, cropOf, recordFaults, recordPath, writePrompt,

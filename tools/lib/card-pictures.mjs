@@ -7,6 +7,7 @@ import path from 'node:path';
 import { journaled } from './call-journal.mjs';
 import { cardFacts } from './card-preview.mjs';
 import { previewCard } from './card-preview-run.mjs';
+import { talksAt } from './talk-seats.mjs';
 import { shownCards } from './card-preview-command.mjs';
 import { jobLines } from './card-preview-plan.mjs';
 import { writeAtomic } from './atomic-write.mjs';
@@ -96,7 +97,9 @@ export async function cardPicturesStep({ file, deps, jobNumber }) {
       .map((r) => `${r.card}: ${r.reasons.join('; ')}`).join(' | ')}` };
   }
   const shown = cards.map((x) => x.id);
-  fileStep(file, 'card-preview', { role: WRITER, files: [doc],
+  const talks = cards.flatMap((x) => talksAt(path.join(i.out,
+    `talks-${x.id}.json`)).talks);
+  fileStep(file, 'card-preview', { role: WRITER, files: [doc], talks,
     costUsd: summary.costUsd }, { pictures: shown.length,
     shortlist: shown });
   return { ok: true, doc: { artifact: 'card-preview', body: summary } };
