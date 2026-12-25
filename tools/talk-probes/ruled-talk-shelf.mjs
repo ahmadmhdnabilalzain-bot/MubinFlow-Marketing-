@@ -1,0 +1,26 @@
+// A ruled judges' talk: the live seats of lib/talk-shelf.mjs on its shelf.
+import 'tsx';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { judgeSeats, talkShelf } from '../lib/talk-shelf.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
+import { counted } from './calls.mjs';
+
+export default async function probe() {
+  const { marketingTalkJudged } = await import(
+    '../../packages/engine/src/marketing/talk-verdict.ts');
+  const shelf = talkShelf(fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-')));
+  const ask = counted(async (role, task) => (task.includes('"confirmed"')
+    ? had('I have it.') : ruled('Cut the second panel.')));
+  const seats = judgeSeats({ job: 'INT-x', ask });
+  let third;
+  for (let n = 1; n <= 4; n += 1) {
+    third = await marketingTalkJudged(shelf, { id: 'f1', client: 'c',
+      channel: 'floor-judge', opener: 'creative-director',
+      answerer: 'web-developer', at: `2026-01-0${n}T00:00:00Z`,
+      open: 'Still crowded.', words: 'Still crowded.',
+      mended: n > 1 ? 'I moved it.' : undefined }, seats);
+  }
+  return { third };
+}

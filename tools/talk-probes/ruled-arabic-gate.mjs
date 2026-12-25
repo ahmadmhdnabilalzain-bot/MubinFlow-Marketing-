@@ -1,0 +1,30 @@
+// A ruled Arabic gate talk (lib/arabic-talk.mjs writerGate).
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { writerGate } from '../lib/arabic-talk.mjs';
+import { AR } from '../lib/site-testkit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
+import { counted } from './calls.mjs';
+
+const LINE = 'hero.title';
+
+export default async function probe() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-arabic-'));
+  const open = [{ id: LINE, why: 'it says less' }];
+  const say = counted(async (role, move, task) => {
+    if (move === 'mend') {
+      return JSON.stringify({ lines: [{ id: LINE, ar: AR }] });
+    }
+    if (move === 'rule') return ruled('Say all of it.');
+    if (move === 'have' || /ruling/.test(task)) return had('I have it.');
+    return JSON.stringify({ settled: false, words: 'It says less.', open });
+  });
+  const gate = writerGate(async (lines) => ({ approved: true,
+    lines: lines.map((l) => ({ ...l, ar: `${l.ar}.` })) }),
+  () => ({ writer: 'copywriter', dir, say }));
+  await gate([{ id: LINE, en: 'Book a visit', ar: AR }]).catch((e) => e);
+  const file = fs.readdirSync(dir).find((f) => f.startsWith('talk-arabic'));
+  return { third: JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'))
+    .talks[0] };
+}

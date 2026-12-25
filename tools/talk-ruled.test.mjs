@@ -15,6 +15,9 @@ const IDS = JSON.parse(fs.readFileSync(path.join(ROOT,
   'org/talk-channels.json'), 'utf8')).channels
   .filter((r) => r.road === 'tools' && r.built && r.rounds !== 0)
   .map((r) => r.id);
+// cases for ruled talks that no channel probe goes through
+const CASES = ['approval-seats', 'arabic-gate', 'hand-over', 'talk-shelf']
+  .map((n) => `ruled-${n}`);
 
 const run = (id, mode) => new Promise((done) => execFile(process.execPath,
   ['--import', 'tsx', RUN, id], { cwd: ROOT, timeout: 120000,
@@ -27,7 +30,7 @@ const run = (id, mode) => new Promise((done) => execFile(process.execPath,
 
 async function all(mode) {
   const out = [];
-  const queue = [...IDS];
+  const queue = [...IDS, ...CASES];
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (queue.length) out.push(await run(queue.shift(), mode));
   }));
