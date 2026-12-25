@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T12:10Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T12:37Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -16,23 +16,22 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   2410ec01 joins ONE lot now: K 67084765, D 3e8cf8a8, J 9cdc8264, p1
-   df3853a3 (judge: yes), alarms M ff20ca1d, guard d593fabc, F 475c628d.
-   Then E (two paid takes, 4k), C 959f737f, Q, N b7e0fefd, F, G add9c4ad,
-   H, B, web, each on its judge's yes. Judges: tools 2eyGofKkN6RMWLfFJC,
-   app 2ejzLyJih7An4ezfrB. RED OF OURS: orders stand blocked after a
-   restart (host-pg, host-file; main passes): p1 2fb6Lf7Am818gLYsdC,
-   `w-talks-p2`. F 2g7pXfwnPEeM5j28bC keeps the table of reds. RULES: code
-   writes no words for an agent; no ruling lifts a fault held by code; a
-   silent seat is asked three times, then held.
+   2410ec01, lot 2 not pushed yet. JUDGED YES, next lot: J a2659649, C
+   7089b34a, B a20b70c1, p1 df3853a3, alarms ff20ca1d + b5d103b0, guard
+   2aace480. WITH THE TOOLS JUDGE 2eyGofKkN6RMWLfFJC: C 499e1e8a, E (from
+   48b24c5f, new hash due), web, G's patch. WITH THE APP JUDGE
+   2ejzLyJih7An4ezfrB: p2 19f83b9f, D, K, N, H, Q, each to give a last hash.
+   F 2g7pXfwnPEeM5j28bC keeps the table of reds. RULES: code writes no words
+   and no ruling for an agent; no ruling lifts a fault held by code; a
+   silent seat is asked three times, then held; the way out is D's.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five`. Judge 2gWqNddtE8CPqP3A4U. OWNER 12:08Z, on the
-   knowledge outside the five: "No we dont do email campaigns, not
-   billboards": it stays out, no new cuts. JOINS NOW: exams L 3f498322,
-   card-page afdc447e, logo T 840408a9 on its yes. PAUSED till he says:
-   `w-services-intake` 6ddb6eab 2eNx4QGQ93nUWzaSMz (payment never opens for
-   a real client; main too). GOING: Arabic 2ehDAU9eN2GumQaRnf, website
-   2dcDznHVwUcBBfXqFQ, ads 2eRR9MBAvVreW15gMw, mix 2hLXYKhrvyYV7NYHEW.
+   `w-services-only-five`. OWNER, 12:15Z: "I didn't ask you to test any
+   service": NO ORDER IS WALKED, nothing found that way is mended. JOINS:
+   L 3f498322, card-page afdc447e, logo fde31e4a, website 518e6720,
+   feb134d3, 65c0a40d, ads 6c9e0dde (mail reader only), mix and Arabic
+   2ehDAU9eN2GumQaRnf on their last hash. SET ASIDE, never joined unless he
+   asks: the rest of those branches and `w-services-intake`. Trial join M
+   2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 738ea278: 51 reds, all listed.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` b7aa5d4a: 23 + loops, names 0;
 clashes ruled. Then FROZEN (P counts, R reads); the eight names out of this
