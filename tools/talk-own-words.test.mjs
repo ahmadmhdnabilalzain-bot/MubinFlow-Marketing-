@@ -14,7 +14,8 @@ import { falDoor } from './lib/people-door.mjs';
 import { peopleTalks, storeOf } from './lib/people-talk.mjs';
 import { openGate } from './lib/pre-make.mjs';
 import { shootJudged } from './lib/people-shoot.mjs';
-import { shotsLookMade } from './lib/social-genfilm-people.mjs';
+import { looksRealDoor, shotsLookMade }
+  from './lib/social-genfilm-people.mjs';
 import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { mendTalk, upSeats } from './lib/talk-seats.mjs';
 
@@ -107,8 +108,9 @@ async function place(people, judge,
     media: { makeUpload: (_k, l) => ({ label: l }),
       planFalEndpoint: () => ({}) },
     config: config(false), premake: openGate(),
-    look: async () => ({ ok: true,
-      youngest: people[take - 1] ? 40 : 'nobody' }),
+    look: async () => (people[take - 1] === 'unreadable'
+      ? { ok: false, youngest: null }
+      : { ok: true, youngest: people[take - 1] ? 40 : 'nobody' }),
     small: async () => ({ text: '{"people":false,"under21":false}' }),
     ask: async (c) => {
       asked.push(c);
@@ -249,4 +251,32 @@ test('heard gives the manager\'s ruling back to whoever makes the take',
         verdict: { believed: false, words: `Tell ${n}.` } }));
     }
     assert.deepEqual(got, [undefined, undefined, 'Show hands only.']);
+  });
+
+test('the film judge\'s turn is the judge\'s own, never the adults line',
+  async () => {
+    const got = await looksRealDoor({ model: 'm',
+      watch: async () => ({ youngest: 19, seen: ['a face'] }),
+      ask: async () => ({ text: JSON.stringify({ believed: true, tells: [],
+        change: 'The face reads as very young.' }) }) })('shot.mp4');
+    assert.equal(got.words, 'The face reads as very young.');
+    assert.equal(got.believed, false);
+  });
+
+test('an age answer nobody can read: the take is not used', async () => {
+  const got = await place(['unreadable', 'unreadable'], () => yes('Fine.'));
+  assert.match(got.error.message, /may show someone under age/);
+  assert.equal(shownTo(got), 0);
+  assert.deepEqual(got.talks, []);
+});
+
+test('a judge with no words for a refusal is asked twice, then it stops',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mute-'));
+    let asked = 0;
+    const talk = peopleTalks({ job: 'J-m', dir,
+      ask: async () => (asked += 1, { text: '' }) });
+    await assert.rejects(talk.heard({ key: 'k', bytes: 'b',
+      verdict: { believed: false } }), /gave no words/);
+    assert.equal(asked, 2);
   });

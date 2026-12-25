@@ -53,10 +53,14 @@ export function peopleTalks({ job, dir, ask }) {
   // only where the look itself gave no words
   const judgeLine = async ({ believed, youngest }) => {
     const s = await agentSeat(JUDGE);
-    return (await door({ model: s.model, system: s.system, task: 'You '
-      + `looked at a picture and ${believed ? 'accept' : 'refuse'} it`
+    return askedTwice(async () => (await door({ model: s.model,
+      system: s.system, task: 'You looked at a picture and '
+      + `${believed ? 'accept' : 'refuse'} it`
       + `${youngest ? ` (youngest seen: ${youngest})` : ''}. Say so in one `
-      + 'line.' })).text;
+      + 'line.' })).text, (text) => {
+      if (!text?.trim()) throw new Error('talk: the judge gave no words');
+      return text.trim();
+    });
   };
   const spec = (id, about) => ({ id, channel: 'people-judge', opener: JUDGE,
     answerer: MAKER, about, save: store.save, ...seats });
