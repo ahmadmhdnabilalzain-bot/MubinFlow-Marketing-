@@ -75,6 +75,9 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/screen-choice-command.mjs',
     why: 'screens are read against the signed brief\'s stock line; the '
       + 'blind reader goes by the picture alone, so no order context' },
+  { file: 'tools/lib/judge-talk.mjs',
+    why: 'a ruling and its receipt read only the talk\'s own words, which '
+      + 'come from calls already made with the order context' },
   { file: 'tools/lib/interaction-trial.mjs',
     why: 'the director sees filmed frames and the plan made from the '
       + 'order context; it scores and writes nothing for the order' },

@@ -302,7 +302,8 @@ export async function main() {
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
   const returned = pv ? pv.returned : returnedBy(r.text);
   const { talk, line } = await mediaTalk({ a, text: r.text, returned,
-    say: meteredSay({ job: a.job, step: a.step }) });
+    say: meteredSay({ job: a.job, step: a.step,
+      door: orderAsk(claudeAsk, a.order) }) });
   fs.writeFileSync(a.out, reviewFile(r, r.model, usd, sent)
     + wrapLong(tail) + line);
   console.log(`wrote ${a.out}; cost USD ${usd} (${r.inputTokens} in, `
