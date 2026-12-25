@@ -62,8 +62,8 @@ old ways 2g3XogYceJ7Gevey7p `w-old-ways`; file map 2ghZ3bdpHXz6ykAPau
   (2hBYo7KRZM45uJYybX). OPEN: pictures d1facbbf3, a layers page, then
   words (2eb935Cr4Z9qFP4P54); secure 2exNjLwqZJhxYgDZXN; hosting PDF
   2hKLrfyvKazbrxJKRR (ten mends).
-- RAISE (Fable) 2eidjGs1rxH3kY7Ezh, DOOR 2gGuUdgGoSbJAAd6Tj, BLOCK 2fXQKsK8mej718dWpP
-  and EXAM 2h8mbnDrnYyNx9sKv6: paused.
+- RAISE (Fable) 2eidjGs1rxH3kY7Ezh, DOOR 2gGuUdgGoSbJAAd6Tj, BLOCK
+  2fXQKsK8mej718dWpP, EXAM 2h8mbnDrnYyNx9sKv6: paused.
 - Rules 5cu to 5cy: LEDGER.md; font 2fcmHqKT2ComYMwMTz.
 - ASKED HIM, open: Nano Banana 3 test pictures under 5 dollars (5cs).
 Then the look of the apps, then the website (5cl). NO PICTURE, FILM OR 3D

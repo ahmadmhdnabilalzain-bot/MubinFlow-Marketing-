@@ -73,5 +73,16 @@ A14 is for the knowledge pool, later, by the owner's own word.
 | C9 | A file no service uses is gone | - | - | - | - |
 | C10 | Every file left is read whole, not skimmed | - | - | - | - |
 
+## Message D: what a conversation between agents holds
+
+| No | The owner's order | C | T | N | M |
+|---|---|---|---|---|---|
+| D1 | One list of what every message must hold | - | - | - | - |
+| D2 | No conversation goes in without it | - | - | - | - |
+| D3 | An agent tells its manager all needed to decide | - | - | - | - |
+| D4 | A manager says exactly what changes, and how | - | - | - | - |
+| D5 | A vague wish ("more luxurious") is not accepted | - | - | - | - |
+| D6 | It holds for every craft and case, not examples | - | - | - | - |
+
 The orders before these (23 agents, closed loops, five services, clean-up)
 get their own table here, from their own words, before their proof is run.

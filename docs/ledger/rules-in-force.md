@@ -2860,7 +2860,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   from the client may be missing when payment is asked: the order is on hold,
   the chat is saved, and the agent says what to come back with. No agent takes
   an answer for the client. The counts of rounds stay only as the last safety.
-  Every stop without a real reason is a fault to mend.
+  Every stop without a real reason is a fault to mend. Each kind of message
+  holds a fixed list of points, so the other side can act on it alone; a vague
+  one goes back.
 - 5dq: each of the five services has one full checklist. The agent first studies
   the client's website, social pages and public listings with its own browser,
   shows what it understood, then asks only what is missing. A line closes on a

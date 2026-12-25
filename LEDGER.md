@@ -5712,7 +5712,11 @@ The owner's words are in
   client who will share it later: "the conversation is saved and it's on
   hold ... Otherwise, we cannot proceed with the order"; "There's nothing
   called no usable answer"; missing skill "will be solved later on in the
-  knowledge pool".
+  knowledge pool". Later the same day: "you need to come up with a list of
+  requirements ... that need to be in every conversation, so that no single
+  conversation goes in without those"; a manager "has to mention exactly
+  what needs to be changed and how the agent will need to do it"; "You have
+  to generalize how conversations move between agents".
   Rule: words between agents are never cut or asked to be short. A manager
   who decides is shown the client's brief, the client's own words, the work
   and the whole talk. An agent does not refuse a manager's decision; it may
@@ -5720,7 +5724,9 @@ The owner's words are in
   step needs from the client may be missing when payment is asked: the order
   is on hold, the chat is saved, and the agent says what to come back with.
   No agent takes an answer for the client. The counts of rounds stay only as
-  the last safety. Every stop without a real reason is a fault to mend.
+  the last safety. Every stop without a real reason is a fault to mend. Each
+  kind of message holds a fixed list of points, so the other side can act
+  on it alone; a vague one goes back.
 - **5dq** (2026-12-25) Owner, asked whether accounts are connected before or
   after payment: "Of course, we will not connect to the client unless he
   paid." On the first chat: "What would be all the required information that
