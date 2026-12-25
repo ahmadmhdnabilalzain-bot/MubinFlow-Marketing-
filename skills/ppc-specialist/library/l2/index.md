@@ -16,7 +16,6 @@ Read this file to find the right reference. Older files stay in
   for calls, locations and in-ad forms.
 - [Display and remarketing](display-and-remarketing.md): read for lists,
   exclusions and the move of Display into Demand Gen.
-- [App campaigns](app-campaigns.md): read for installs and in-app goals.
 - [Merchant Center feeds](merchant-center-feed.md): read for sources,
   attribute rules, VAT and diagnostics.
 - [Editor and planners](google-editor-and-planners.md): read for bulk

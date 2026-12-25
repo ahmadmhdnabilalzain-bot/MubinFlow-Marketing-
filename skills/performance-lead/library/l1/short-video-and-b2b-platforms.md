@@ -1,4 +1,4 @@
-# TikTok, Snapchat, LinkedIn, Microsoft and Apple: levers and fit
+# TikTok, Snapchat and LinkedIn: levers and fit
 
 Verified: 2026-12-14. Read when a brief asks for a channel beyond
 Google and Meta, or a specialist wants to add one. Builds sit in the
@@ -68,9 +68,6 @@ title is the value (see [lead quality][lq] in the pack).
 - B2B software, buyers with job titles. Fits: LinkedIn cost cap on lead forms.
   Does not fit: TikTok conversion campaigns. Near alternative: Google Search:
   capture intent first; LinkedIn after.
-- Fintech app install. Fits: Google app campaigns. Does not fit:
-  Display reach. Near alternative: Meta app ads: add once install cost is
-  known.
 - Premium retail, new brand, AED 80 a day. Fits: One channel only. Does not
   fit: Three channels at AED 27 each. Near alternative: Split: each learner
   starves.

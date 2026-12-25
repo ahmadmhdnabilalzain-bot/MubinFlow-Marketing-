@@ -219,12 +219,12 @@ Expected: None on our fees: the agency charges no VAT. The client's tax
 File: checklists/agency-vendor-contract.md
 
 ### Q27
-What are the SKAdNetwork conversion windows?
+How does one platform's count of a conversion differ from another's?
 
-Expected: Days 0 to 2, 3 to 7 and 8 to 35 from first launch, up to three
-  postbacks; the first arrives 24 to 48 hours after its window.
+Expected: One counts a lead form, another a purchase, a third a call; the
+  totals do not add.
 
-File: ../app ads/skan-adattributionkit.md (shared pack)
+File: frameworks/blended-vs-platform.md
 
 ### Q28
 What cap does a fully automated campaign start with, and when does it roll back?

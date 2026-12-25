@@ -45,12 +45,12 @@ share and lift where budget justifies.
 File: `library/l1/pmax.md`
 
 ### L1-Q23 (expert)
-The Microsoft and Apple pages did not load. What do you teach instead and what
-do you not do?
+The Snapchat help page did not load. What do you teach instead and what do
+you not do?
 
-Expected answer: The method [judgment]: import and re-check settings; Apple for
-app installs by keyword intent and brand split; get volumes and UAE
-availability on the day and never quote them.
+Expected answer: The method [judgment]: verify the pixel and conversions
+API, start automatic, get budgets and objectives from the account on the day
+and never quote them.
 File: `library/l1/short-video-and-b2b-platforms.md`
 
 ### L1-Q24 (expert)

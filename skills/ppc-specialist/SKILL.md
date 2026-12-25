@@ -237,9 +237,8 @@ Shared packs: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),
 [platform specs](../platform-specs/SKILL.md),
 [measurement](../measurement/SKILL.md), [ecommerce](../ecommerce/SKILL.md),
-[industry playbooks](../industry-playbooks/SKILL.md). For Google app campaigns
-and Meta app promotion, read
-[app ads](library/app-ads/index.md). When search or video spend is
+[industry playbooks](../industry-playbooks/SKILL.md).
+When search or video spend is
 paired with other routes, or you plan a brand-lift or geo test, load
 [incrementality](frameworks/incrementality.md) and
 [geo test design](frameworks/geo-test-design.md).

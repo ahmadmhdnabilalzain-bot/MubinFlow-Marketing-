@@ -353,16 +353,6 @@
 - supports: verification options are set by Google; video verification; phone
   codes cannot be received by automated menus
 
-## S5608
-- title: Add and manage Play Console users and permissions
-- publisher: Play Console Help
-- url: https://support.google.com/googleplay/android-developer/answer/9844686
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: owner and admin roles; account and app permissions; groups; access
-  expiry dates; only the owner links a payments profile
-
 ## S5609
 - title: LinkedIn Insight Tag installation and status
 - publisher: LinkedIn Marketing Solutions Help
