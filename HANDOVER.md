@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T02:23Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T02:50Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -12,11 +12,11 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 One thing at a time, confirmed facts only, "done" only after the lead's own
 proof; he asked for more sub-sessions for speed (01:40Z).
 - THE 23 AGENTS (5de). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23` joins
-  docs-b 21f9913d, records cd91f91b, docs baa28e9d, then whole check.
+  all parts and reviews into one tree (39f3a6b9), then whole check; 5dh.
   Reviews: code 2ehDAU9eN2GumQaRnf, proof test 2fJsWnxv1b2qqWE2mW (owns
   gone-names), guides 2gWqNddtE8CPqP3A4U.
 - THE CLOSED LOOP (5df). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-  9b275577; list org/talk-channels.json, 57 kinds so far. Branches
+  3139d2ec holds shares c-l; b, k, m, n, p, q, s, t come next. Branches
   w-talks-a to -n, -p, -q, -s, -t ("Closed loop · X"); K, L: open talk,
   any agent any matter; reader R proves the list. Old way deleted and shut
   at run time; regenerate agents/ at the join (talk_close). His order
