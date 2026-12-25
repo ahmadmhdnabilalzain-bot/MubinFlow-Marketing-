@@ -410,7 +410,10 @@
            "old": "a direction picked when the client names no example",
            "words": [
                      "propose the (three )?(style )?directions",
-                     "\\bdirectionPick(ed)?\\b"
+                     "show me three directions",
+                     "\\bdirectionPicked\\b",
+                     "\\bdirectionPick\\??:",
+                     "\\.directionPick\\b"
                     ],
            "only": [
                     "^packages/[^/]+/src/",
