@@ -7,6 +7,7 @@ import type { MarketingWatch } from "@payroll/marketing/marketing";
 import type { IntakeAgentsConfig, IntakeAgentStats } from "./intake-agents";
 import { asData } from "./prompt";
 import { SONNET } from "../../../tools/lib/claude-pair.mjs";
+import { withUsage } from "../../../tools/lib/usage.mjs";
 
 export const INTAKE_WATCH_RULES = [
   "You read a marketing agency's live onboarding chat with a client "
@@ -74,8 +75,11 @@ export function runnerMailReader(cfg: IntakeAgentsConfig,
   stats: IntakeAgentStats) {
   const read = reading<{ mail: string; figures: string[] }>(cfg, stats,
     MAIL_READER_RULES, "mail");
-  return async (i: { mail: string; figures: string[] }) => {
-    const v = await read(i);
+  return async ({ job, role, service, ...i }: { mail: string;
+    figures: string[]; job: string; role: string; service: string }) => {
+    // the meter's own words go to the door, never to the model
+    const v = await withUsage({ job, step: "mail-read", role, service },
+      () => read(i));
     return { ok: v.ok, reason: v.reason };
   };
 }
