@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 22,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ ALL (4k); web 2cfYPrHtCimGnQSWG1: an event never ",
-    "answers a question; core"
+    "(4zr). ⏎ first six (at most 10 dollars), then stops for ",
+    "the lead."
    ],
    "check": "review",
    "reasonKey": "guidance",
