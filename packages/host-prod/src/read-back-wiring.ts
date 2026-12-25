@@ -18,6 +18,17 @@ const WRITE = "Restate this client's order on one short page, in plain "
 const CHECK = "Check the page against the order it restates. Answer OK "
   + "when nothing is added, missing or wrong, else say what is.";
 
+type Door = { servicesOf: (raw: unknown) => string[] };
+/** The service the paid order is for, as the pool names it: it books the
+ * cost and picks what the reader is shown, so it is never guessed. An
+ * order with none, or one the pool does not know, is refused. */
+async function serviceOf(facts: unknown): Promise<string> {
+  const d = await import(pathToFileURL(path.join(REPO,
+    "tools/lib/model-door.mjs")).href) as Door;
+  const order = (facts as { order?: { service?: string } } | null)?.order;
+  return d.servicesOf(order?.service)[0]!;
+}
+
 const json = (t: string) => {
   const m = /\{[\s\S]*\}/.exec(t);
   return m ? JSON.parse(m[0]) as { en?: unknown; ar?: unknown } : {};
@@ -42,8 +53,7 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
   page: async (o) => {
     if (held()) return null;
     const job = { ...readBackJob(o.client),
-      service: (o.facts as { order?: { service?: string } } | null)
-        ?.order?.service ?? "website" };
+      service: await serviceOf(o.facts) };
     const write = await askOf(env, job);
     const check = await readerOf(env, job);
     if (!write || !check) return null;
