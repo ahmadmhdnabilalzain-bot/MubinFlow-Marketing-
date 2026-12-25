@@ -1,4 +1,5 @@
 // Runs the real module step for the module-review channel.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,6 +22,7 @@ async function run(review) {
     ask: async (q) => ({ costUsd: 0, text: q.step !== 'review'
       ? JSON.stringify({ code: CODE })
       : q.actions ? review() : upWords(q.task) }) };
+  deps.ask = counted(deps.ask);
   let faults;
   try {
     faults = await checkWithModules({ jobNumber: 'INT-p', order: {} }, deps,

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingIntakeJudged, marketingOpenJob, marketingTalkHold,
 } from "../../../src/marketing";
-import { marketingWatchTalk }
+import { marketingWatched }
   from "../../../src/marketing/services/intake-watch-talk";
 import { CLIENT, m2aRig } from "./m2a-kit";
 
@@ -48,10 +48,11 @@ describe("an intake talk holds its own order only", () => {
     const { r, job, held } = await world();
     const one = await job("ord-1");
     const two = await job("ord-2");
-    const bad = await marketingWatchTalk(r.ports.store, { client: CLIENT,
-      order: "ord-1" } as never, { ok: false, lost: false,
-      reason: "it promised a price" } as never, "It costs 5.", AT, false);
-    expect(bad).toBeNull();
+    const out = await marketingWatched(r.ports.store, { refused: 0,
+      cur: { client: CLIENT, order: "ord-1" } as never }, { ok: false,
+      lost: false, reason: "it promised a price" } as never,
+    "It costs 5.", AT);
+    expect(out).toBe("again");
     expect(await held(two)).toBeNull();
     expect(await held(one)).toContain("account-manager");
   });

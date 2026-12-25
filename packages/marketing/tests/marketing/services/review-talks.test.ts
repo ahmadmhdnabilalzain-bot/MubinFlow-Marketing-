@@ -1,5 +1,6 @@
 // Review of the closed loops: each case here is a road by which a talk
 // could end without its opener, or stay open for ever.
+import { marketingTalkWaits } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import {
   marketingConsultSteps, marketingLogEvent, marketingOpenJob,
@@ -37,7 +38,7 @@ const canceller = (r: Rig) =>
   runFor(r, "project-manager", "start", "project-plan");
 
 describe("a talk never stays open for ever", () => {
-  it("cancelling the task asked in leaves the asked one a task",
+  it("cancelling the task asked in asks the opener, never closes",
     async () => {
       const r = await m2aRig();
       const { a } = await escalated(r, "copywriter", "creative-director");
@@ -47,8 +48,12 @@ describe("a talk never stays open for ever", () => {
         { task: id, status: "cancelled", note: "not needed" });
       expect(c.ok, c.message).toBe(true);
       const talk = await talkOf(r, id);
-      const t = (await taskOf(r, talk.consultTask)).record;
-      expect([t.agent, t.state]).toEqual(["creative-director", "queued"]);
+      expect(talk.state).toBe("answered");
+      expect(talk.turns.at(-1)).toMatchObject({ kind: "cancel" });
+      const t = (await taskOf(r, talk.askerTask)).record;
+      // the opener's own task still runs: it confirms from there
+      expect([t.agent, t.state]).toEqual(["copywriter", "running"]);
+      expect(marketingTalkWaits(talk)).toEqual(["copywriter"]);
     });
 
   it("cancelling a receiver's task asks it to confirm its hand-overs",

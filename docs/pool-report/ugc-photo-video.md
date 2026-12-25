@@ -32,7 +32,7 @@ Ingest journal: 922 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 201 KB |
-| craft | 1495 | 9935 KB |
+| craft | 1495 | 9936 KB |
 | taste | 41 | 131 KB |
 | studies | 966 | 5306 KB |
 | review-bar | 268 | 1453 KB |
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 358413 | 89603 |
+| stable door prefix (cached) | 358619 | 89655 |
 | pack list after it | 462 | 116 |
 
 By size, 92.9 per cent of a call is the stable prefix, which a warm call reads

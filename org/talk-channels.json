@@ -907,6 +907,7 @@
    "answerer": "the seat above",
    "confirm": "the passing seat: has what was done, or asks again",
    "sites": [
+    "packages/worker-service/src/support-draft.ts",
     "packages/marketing/src/marketing/services/support-answer.ts",
     "packages/marketing/src/marketing/services/talks-s.ts"
    ]
@@ -1011,6 +1012,7 @@
   {
    "why": "the model door or meter itself; it passes no work between agents",
    "files": [
+    "tools/lib/gemini-door.mjs",
     "tools/lib/claude-ask.mjs",
     "tools/lib/call-name.mjs",
     "tools/lib/usage.mjs",
@@ -1085,6 +1087,8 @@
   {
    "why": "test-practice harness or road proof; not an agency agent",
    "files": [
+    "tools/fal-proof.mjs",
+    "tools/social-seat-live.mjs",
     "packages/e2e-agency/src/practice/client.ts",
     "packages/e2e-agency/src/practice/compare.ts",
     "packages/e2e-agency/src/practice/judge.ts",

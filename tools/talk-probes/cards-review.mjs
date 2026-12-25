@@ -1,5 +1,6 @@
 // Runs the real card road (cards-review): the ranking's notes go to each
 // writer, the ranker scores the adjusted cards again. Stand-in seats.
+import { counted } from './calls.mjs';
 import { standInAsk } from '../lib/cards-standin.mjs';
 import { finish, runCards } from '../lib/cards-run.mjs';
 import { MODELS, ownOrder } from '../lib/cards-test-kit.mjs';
@@ -28,7 +29,7 @@ function marking(order, low) {
 export default async function probe() {
   const order = ownOrder();
   const run = (low) => runCards(order, { models: MODELS, job: 'J1',
-    ask: marking(order, low) });
+    ask: counted(marking(order, low)) });
   const good = await run();
   const victim = good.kept[0];
   const never = await run(victim.filled.headline);

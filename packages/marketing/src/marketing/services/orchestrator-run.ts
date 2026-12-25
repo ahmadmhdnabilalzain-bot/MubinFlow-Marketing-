@@ -188,7 +188,7 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   Promise<MarketingReady | "stopped" | "bound"> {
   const now = await p.clock.now();
   if (!now.ok) return "stopped";
-  const gate = stepGate(p, d, s.artifact);
+  const gate = stepGate(p, d, s.artifact, marketingTaskId(v.client, s));
   if (gate) await marketingResumePaid(p.store, v.client,
     marketingTaskId(v.client, s), v.period, gate);
   const t = await marketingEnsureTask(p.store, v.client, s, v, now.instant,
@@ -224,10 +224,12 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
 }
 
 /** The payment rule for a step on this document; undefined: no gate. */
-export function stepGate(p: Ports, d: Deps, artifact: string) {
+export function stepGate(p: Ports, d: Deps, artifact: string,
+  task?: string) {
   const may = d.maySpend;
   return may && ((client: string, period: string) => marketingStepGate(
-    p.store, may, { client, period, artifact }));
+    p.store, may, { client, period, artifact,
+      ...(task ? { task } : {}) }));
 }
 
 /** Asked before every agent step: an unpaid one is blocked for payment,
@@ -235,7 +237,7 @@ export function stepGate(p: Ports, d: Deps, artifact: string) {
 export async function marketingStepPaid(p: Ports, d: Deps,
   task: MarketingTask, period: string, w: MarketingWalk, at: string):
   Promise<boolean> {
-  const gate = stepGate(p, d, task.artifact);
+  const gate = stepGate(p, d, task.artifact, task.id);
   if (!gate) return true;
   const g = await gate(task.client, period);
   if (g.ok) return true;

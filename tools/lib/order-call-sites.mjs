@@ -70,6 +70,9 @@ const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/open-talk-testkit.mjs',
     why: 'the stand-in for the model in the talk tests: no real call' },
+  { file: 'tools/lib/talk-shelf.mjs',
+    why: 'the ruler of a talk reads only what the two sides said; it '
+      + 'writes nothing for the order' },
   { file: 'tools/lib/copy-review-command.mjs',
     why: 'one paid review of pages already filed, judged from each '
       + 'product\'s filed facts; it scores and writes nothing for the '

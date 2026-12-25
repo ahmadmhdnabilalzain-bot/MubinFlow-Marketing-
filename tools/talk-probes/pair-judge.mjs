@@ -1,4 +1,5 @@
 // Runs the real pair judge and its talk for the pair-judge channel.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,13 +20,14 @@ async function run(ours) {
   fs.writeFileSync(file, '{}');
   for (const [i, n] of ours.entries()) {
     const d = { shuffle: (x) => x, now: () => 'now',
-      compare: marketingFloorCompare, judge: async () => ({ costUsd: 0,
-        model: 'm', text: JSON.stringify({ A: side(n), B: side(7),
-          verdict: 'seen' }) }) };
+      compare: marketingFloorCompare,
+      judge: counted(async () => ({ costUsd: 0, model: 'm',
+        text: JSON.stringify({ A: side(n), B: side(7),
+          verdict: 'seen' }) })) };
     const v = await logoPairJudge(d, { logo: 'l', row: 'row', round: i + 1,
       rival: { id: 'r' }, ours: still, theirs: still });
     await pairTalk(file, v, { maker: 'logo-designer',
-      say: async (who, c) => upWords(c.task) });
+      say: counted(async (who, c) => upWords(c.task)) });
   }
   const { talks } = read(file);
   t.done();

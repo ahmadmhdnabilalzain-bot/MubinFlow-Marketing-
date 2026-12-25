@@ -446,9 +446,9 @@ async function withGapsFilled(k, c) {
 }
 
 /** A side of the guide talk, asked under its own role. */
-const talkSeat = (role, step, task) => withUsage({ role,
-  step: `guide-talk-${step}` }, () => seatAsk({ model: "claude-sonnet-5-6",
-  system: "", task }));
+const talkSeat = (role, step, task, channel) => withUsage({ role,
+  step: `guide-talk-${step}` }, () => seatAsk({ channel,
+  model: "claude-sonnet-5-6", system: "", task }));
 
 /** The research and check seats: metered like any call. */
 async function seatAsk(q) {

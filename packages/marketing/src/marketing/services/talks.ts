@@ -2,9 +2,12 @@
 // move, the task where the next agent makes its move; the gate that
 // keeps a task from ending while a talk waits for its agent; and the
 // hold on delivering an order while a talk is not confirmed.
+import { marketingIntakeTalk, MARKETING_TALK_TURN_STEP }
+  from "./talk-before-payment";
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkWaits, type MarketingTalk,
+  marketingTalkCancel, marketingTalkRuled, marketingTalkWaits,
+  type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
@@ -12,6 +15,7 @@ import {
   from "../ports";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
+import { marketingToldCut } from "./told-cut";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
 type Agent = MarketingTask["agent"];
@@ -36,7 +40,8 @@ export async function marketingTalkGate(ops: MarketingStore,
   const t = l.records[0]!.record;
   const mine = t.asker === task.agent && t.state === "answered"
     && t.ruler === undefined;
-  const how = t.state === "open" || (t.ruler === task.agent && !ruledYet(t))
+  const how = t.state === "open"
+    || (t.ruler === task.agent && !marketingTalkRuled(t))
     ? `answer it with \`consult_answer\` (consult "${t.id}")`
     : `confirm it with \`talk_close\` (talk "${t.id}", \`settled\` true `
       + `and one line on what you now do)${mine
@@ -50,7 +55,7 @@ export async function marketingTalkGate(ops: MarketingStore,
 /** The answer or the ruling is still awaited. */
 const out = (t: MarketingTalk) => t.turns !== undefined
   && t.state !== "confirmed"
-  && (t.ruler === undefined ? t.state === "open" : !ruledYet(t));
+  && (t.ruler === undefined ? t.state === "open" : !marketingTalkRuled(t));
 
 /** An opener ending its task while its talk is out: the task is held
  * as for a consult, and goes on when the answer comes. */
@@ -68,9 +73,6 @@ async function park(store: MarketingStore, task: MarketingTask):
   return `waiting for consult ${t.id}: the task goes on when the `
     + "answer comes; end your run";
 }
-
-const ruledYet = (t: MarketingTalk) =>
-  t.turns.some((x) => x.kind === "ruling");
 
 /** Whether a talk holds the delivery of job `job`, which is order
  * `order` (null: the job could not be read, so nothing is let by). */
@@ -108,7 +110,8 @@ async function moveTask(tx: Tx, t: MarketingTalk, who: Agent,
   const id = marketingTaskId(t.client, { kind: "start",
     artifact: "consult" as never, version, key: t.id, by: who });
   const task: MarketingTask = { id, client: t.client, agent: who,
-    artifact: "consult", step: "start", version, key: t.id, todo,
+    artifact: "consult", version, key: t.id, todo,
+    step: marketingIntakeTalk(t) ? MARKETING_TALK_TURN_STEP : "start",
     builtFrom: built, period: at.period, state: "queued",
     createdAt: at.now };
   const w = await tx.create(t.client, "task", task);
@@ -118,6 +121,8 @@ async function moveTask(tx: Tx, t: MarketingTalk, who: Agent,
 /** Another talk the same task opened is still out: the opener runs
  * again once, with every answer in. */
 async function moreOut(tx: Tx, t: MarketingTalk): Promise<boolean> {
+  const own = await tx.get(t.client, "task", t.askerTask);
+  if (own.ok && own.record.state === "cancelled") return false;
   const l = await tx.list(t.client, "consult", (c) => c.id !== t.id
     && c.askerTask === t.askerTask && c.asker === t.asker && out(c));
   return l.ok && l.records.length > 0;
@@ -204,4 +209,37 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   if (out(t)) await hold(tx, t, at.now);
   const w = await tx.replace(t.client, "consult", t, version);
   return w.ok ? null : marketingRefuse("store-failed", w.message);
+}
+
+/** A cancelled task's open talks go back to their openers, each asked to
+ * confirm the cancellation or open the matter again. A move task made
+ * for the other side, with nothing left to do, is closed. */
+export async function marketingTalkCancelled(tx: Tx, task: MarketingTask,
+  by: Agent, note: string, now: string) {
+  const l = await tx.list(task.client, "consult", (c) =>
+    c.state !== "confirmed"
+    && (c.askerTask === task.id || c.consultTask === task.id));
+  if (!l.ok) return marketingRefuse("store-failed", l.message);
+  const text = marketingToldCut(`The task ${task.id} was cancelled: ${note}`
+    + " Confirm the cancellation, or ask again to open the matter.", 600);
+  // the colleagues of one question share the opener's one task
+  const groups = new Map<string, string>();
+  for (const { record, version } of l.records) {
+    const m = marketingTalkCancel(record, by, text, now);
+    if (!m.ok) continue;
+    const askerTask = record.group && groups.get(record.group);
+    const bad = await marketingTalkFollow(tx,
+      askerTask ? { ...m.talk, askerTask } : m.talk, version,
+      { now, period: task.period });
+    if (bad !== null) return bad;
+    const after = await tx.get(task.client, "consult", record.id);
+    if (record.group && after.ok) {
+      groups.set(record.group, after.record.askerTask);
+    }
+    const other = record.consultTask;
+    if (other !== task.id && !await closeMoved(tx, m.talk, other)) {
+      return marketingRefuse("store-failed", "the task did not close");
+    }
+  }
+  return null;
 }

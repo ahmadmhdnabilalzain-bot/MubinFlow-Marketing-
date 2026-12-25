@@ -42,8 +42,8 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
       parts = await sheets(why);
       return material();
     },
-    ...bossTalk(async (role, step, said) =>
-      (await claude({ task: said, role })).text) });
+    ...bossTalk(async (role, step, said, channel) =>
+      (await claude({ task: said, role, channel })).text) });
   // taken up after a stop, the talk can end with no report call made
   if (!report) await read();
   const ruled = talk.turns.some((x) => x.kind === 'ruling');

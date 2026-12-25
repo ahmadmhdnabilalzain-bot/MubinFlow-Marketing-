@@ -171,9 +171,9 @@ const WRITER = 'copywriter';
 const DIRECTOR = 'creative-director';
 
 const seatSay = (ask, door) => (role, step, task) => door(
-  `social-script-${step}`, role, async () => (await ask({ step: 'review',
-    model: loopModels(loopConfig()).draft, system: '', files: [], task }))
-    .text);
+  `social-script-${step}`, role, async () => (await ask({ channel: 'film-seats',
+    step: 'review', model: loopModels(loopConfig()).draft, system: '',
+    files: [], task })).text);
 
 // one mend on what the director still asks; a mend that breaks a rule
 // keeps the script, and the answer says so
