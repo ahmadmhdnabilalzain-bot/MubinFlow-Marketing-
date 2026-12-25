@@ -182,3 +182,20 @@ Expected: Rising on the script, a second independent source, window of 3
   other verdict.
 
 File: library/l9/playbook-deep-read-a-trend.md
+
+### Q49 (selection)
+A rise with proof and a small sum: a boost of the client's own post, or a
+new advert? Why not the other?
+
+Expected: Boost the working post; a new advert loses the post's social
+  proof.
+
+File: library/l9/trend-formats-and-paid.md
+
+### Q50 (selection, expert)
+A meme is in irony or residue and the client wants their own version. Skip
+or make it, and what is checked first on any meme from a film or song?
+
+Expected: Skip; a meme from a film or music clip needs a rights check.
+
+File: library/l9/meme-anatomy.md

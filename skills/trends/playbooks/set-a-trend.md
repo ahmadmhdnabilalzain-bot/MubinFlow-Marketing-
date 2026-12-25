@@ -81,16 +81,15 @@ hours a week than the later figure, the rhythm is fortnightly.
 
 ## Worked example
 
-Rimal Roastery. The leaders post pour-over and gear reviews; none
-posts the roast-to-door five-day story or Arabic brewing in plain
-Arabic speech (counts: 0 of 40 posts read for each). Owned format:
-"Day 5", a weekly 20-second reel following one batch from roast to
-door, in Arabic and English, shot by Omar's team (12 hours for
-episode 1, 5.5 after, one a week). Search interest in the Arabic
-for "قهوة مختصة" is read next to the English; replies ask
-how fresh the beans are. Test: 3 episodes, the median to beat 1.5
-times Rimal's own reel median. `by Thu 2026-12-17 15:00 Gulf` for the strategist's
-answer.
+Rimal Roastery. The leaders post pour-over and gear reviews; none posts the
+roast-to-door five-day story or Arabic brewing in plain Arabic speech
+(counts: 0 of 40 posts read for each). Owned format: "Day 5", a weekly
+20-second reel following one batch from roast to door, in Arabic and
+English, shot by Omar's team (12 hours for episode 1, 5.5 after, one a
+week). Search interest in the Arabic for "قهوة مختصة" is read next to the
+English; replies ask how fresh the beans are. Test: 3 episodes, the median
+to beat 1.5 times Rimal's own reel median. `by Thu 2026-12-17 15:00 Gulf`
+for the strategist's answer.
 
 ## Traps
 

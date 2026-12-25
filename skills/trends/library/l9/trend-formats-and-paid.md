@@ -39,8 +39,9 @@ safe zones are in the platform-specs pack.
 
 ## Paid boost rules
 
-Spark Ads use organic posts as ads: the client's own account's posts; the engagement goes to
-the organic post; videos up to 10 minutes can be sparked [S9818].
+Spark Ads use organic posts as ads: the client's own account's posts; the
+engagement goes to the organic post; videos up to 10 minutes can be sparked
+[S9818].
 
 Rules [judgment unless tagged]:
 1. Boost only a post whose organic engagement beats the account's

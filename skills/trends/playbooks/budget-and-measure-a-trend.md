@@ -19,9 +19,9 @@ table of `set-a-trend`; the cost of a cleared sound.
    5.5 ([sizing table](set-a-trend.md)): hours for n episodes are
    12 + 5.5 x (n - 1). Take the largest n that fits the hours, then
    cost it: hours times the hourly rate.
-3. **Fixed lines**: a sound (a commissioned original or a cleared library track; a borrowed
-   viral sound is never a line, it dies with the trend and may not be
-   cleared for paid use).
+3. **Fixed lines**: a sound (a commissioned original or a cleared library
+   track; a borrowed viral sound is never a line, it dies with the trend and
+   may not be cleared for paid use).
 4. **Reserve**: the sum minus all lines. It must be at least 5% of the
    sum [judgment]; below that, drop an episode or a line. The reserve
    is spent only on a named person's decision, never by default.
@@ -53,9 +53,10 @@ With a cleared library track at 0, the reserve is 9,075.
    Example: at least 3 distinct accounts posted the format within 14
    days of episode 3, none the client, none in the seed log, with at
    most 1 such post in the 28 days before.
-3. **Count only unpaid and unseeded adopters.** Strike the client, every account in the seed log, staff and partners. A
-   post that tags the client's account is read; a post by an account
-   that received a gift is struck, even if it is excellent.
+3. **Count only unpaid and unseeded adopters.** Strike the client, every
+   account in the seed log, staff and partners. A post that tags the
+   client's account is read; a post by an account that received a gift is
+   struck, even if it is excellent.
 4. **Strength**: the client's own median for the kind needs five posts
    ([review rides](review-rides.md)). With fewer, say "no median of
    its own yet" and use the leaders' median of views over followers
