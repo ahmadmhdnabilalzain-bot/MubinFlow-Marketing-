@@ -1,4 +1,7 @@
 {
+  "packages/arabic-gate/src/approve.ts": [
+    "n >= MARKETING_ARABIC_MAX_REWRITES"
+  ],
  "packages/connect-crm/src/http.ts": ["if (n > max) { await reader?.cancel()"],
  "packages/connect-email/src/http.ts":
   ["if (n > max) { await reader?.cancel()"],
