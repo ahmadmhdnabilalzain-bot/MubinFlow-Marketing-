@@ -1,4 +1,4 @@
-# Scenarios (4fy, 4fz, 4gc): account-manager
+# Scenarios (4fy, 4fz): account-manager
 
 Invented clients. Write what the client reads, in plain words, and
 what you record. The client never sees a cost or the

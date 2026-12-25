@@ -17490,8 +17490,7 @@
    "evidence": [
     "tools/rules-u06.test.mjs",
     "packages/marketing/tests/marketing/services/mt1-meeting.test.ts",
-    "packages/marketing/tests/marketing/services/p19-consult.test.ts",
-    "packages/marketing/tests/marketing/services/rounds-meter.test.ts"
+    "packages/marketing/tests/marketing/services/p19-consult.test.ts"
    ],
    "kinds": "all"
   },
@@ -18655,78 +18654,6 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
-   "id": "L-4ga",
-   "source": {
-    "ledger": "4ga",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: user-generated content needs real people ",
-    "reviewing the product on camera. The app gets a sign-up ",
-    "for content creators: their social accounts, their prices ",
-    "for every option (a 30-second review reel, a story only, ",
-    "and so on), age"
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "code",
-   "evidence": [
-    "apps/web/tests/talent-join-page.test.ts",
-    "apps/web/tests/talent-rules.test.ts",
-    "tools/rules-u08b.test.mjs"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4gb",
-   "source": {
-    "ledger": "4gb",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: the client may sell a service (a clinic, ",
-    "say), not a product: then nothing is shipped; the creator ",
-    "books a visit. Client and creator agree the date and how ",
-    "it will go in a chat inside the app that the agency ",
-    "monitors and keeps"
-   ],
-   "applies": [
-    "flow"
-   ],
-   "check": "code",
-   "evidence": [
-    "tools/rules-u09b.test.mjs",
-    "packages/engine/tests/marketing/ugc-4gb.test.ts"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4gc",
-   "source": {
-    "ledger": "4gc",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: the platform is fully automated, so ",
-    "photographers and videographers sign up like UGC creators. ",
-    "An agent asks them every question needed for the agency to ",
-    "know their prices for any client request. Each uploads ",
-    "sample photos and"
-   ],
-   "applies": [
-    "picture",
-    "flow"
-   ],
-   "check": "code",
-   "evidence": [
-    "apps/web/tests/talent-join-page.test.ts",
-    "apps/web/tests/talent-rules.test.ts",
-    "tools/rules-u08b.test.mjs"
-   ],
-   "kinds": "social-content social-campaigns ugc-photo-video"
-  },
-  {
    "id": "L-4gd",
    "source": {
     "ledger": "4gd",
@@ -19477,8 +19404,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/spend-monthly-u09.test.ts",
-    "packages/contract/tests/service-plan-monthly-u09.test.ts"
+    "packages/engine/tests/marketing/spend-monthly-u09.test.ts"
    ],
    "kinds": "all"
   },
@@ -21877,7 +21803,6 @@
     "packages/marketing/tests/marketing/services/billing.test.ts",
     "packages/marketing/tests/marketing/services/billing-order.test.ts",
     "packages/marketing/tests/marketing/services/plan-sizing.test.ts",
-    "packages/contract/tests/marketing-art-cost-model.test.ts",
     "packages/host-prod/tests/operator.test.ts",
     "packages/spec-cost/tests/spec-cost.test.ts"
    ],
@@ -22487,31 +22412,6 @@
    "evidence": [
     "apps/web/tests/help-assisted.test.ts",
     "tools/no-client-password.test.mjs"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4nq",
-   "source": {
-    "ledger": "4nq",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"for ugc the client can share a common request as per the ",
-    "criteria he needs so after who ever approves, then the ",
-    "client payment will be released otherwise it will be ",
-    "reversed\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/services/ugc.test.ts",
-    "packages/contract/tests/marketing-product-ugc.test.ts",
-    "packages/engine/tests/marketing/ugc-rules.test.ts",
-    "packages/pay-stripe/tests/hold.test.ts",
-    "packages/signup/tests/hold.test.ts"
    ],
    "kinds": "all"
   },
@@ -24889,32 +24789,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4rw",
-   "source": {
-    "ledger": "4rw",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"website / logo including (business cards, email ",
-    "signatures, stamps) / social media content creation / SEO, ",
-    "GEO AND RELATED SERVICES / social media scheduling and ",
-    "campaigns management. for UGC, photography and ",
-    "videography, we will need to start a campaign to collect ",
-    "talents and influencers first then we can launch it\""
-   ],
-   "applies": [
-    "picture",
-    "logo",
-    "card",
-    "seo"
-   ],
-   "check": "code",
-   "evidence": [
-    "tools/launch-services.test.mjs"
-   ],
-   "kinds": "all-but:website"
-  },
-  {
    "id": "L-4rx",
    "source": {
     "ledger": "4rx",
@@ -26885,29 +26759,6 @@
     "tools/rival-gaps.test.mjs"
    ],
    "kinds": "logo-and-identity"
-  },
-  {
-   "id": "L-4wc",
-   "source": {
-    "ledger": "4wc",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"For ugc and photo video sign up, we will have it in the ",
-    "launch. Its just a sign up, not a big deal. However ",
-    "clients cant use the service\""
-   ],
-   "applies": [
-    "picture",
-    "flow"
-   ],
-   "check": "code",
-   "evidence": [
-    "apps/web/tests/talent-join-page.test.ts",
-    "apps/web/tests/talent-services-closed.test.ts",
-    "packages/signup/tests/talent-not-orderable.test.ts"
-   ],
-   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "L-4wd",

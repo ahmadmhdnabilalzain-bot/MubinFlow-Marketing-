@@ -114,7 +114,7 @@
  {"dir":"checklists","files":[
   {"file":
    "cost-sheet-checks.md",
-   "hash":"9b4d2ad9a9",
+   "hash":"23175c2dbc",
    "tags":[
    "lines","price","every","cost","date","sheet","read","client"
   ],"sections":[
@@ -425,7 +425,7 @@
   ]},
   {"file":
    "pass-through-lines.md",
-   "hash":"e114a01ffb",
+   "hash":"8d79a836f3",
    "tags":[
    "lines","quote","licence","apart","costs","figure","three","client"
   ],"sections":[
@@ -1194,7 +1194,7 @@
   ]},
   {"file":
    "estimate-a-package.md",
-   "hash":"d46a7dcbe3",
+   "hash":"c16c09eb48",
    "tags":[
    "costs","price","done","client","counts","frameworks","line","package"
   ],"sections":[

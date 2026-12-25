@@ -287,9 +287,6 @@
   "4fx": "lead",
   "4fy": "all",
   "4fz": "lead",
-  "4ga": "lead",
-  "4gb": "lead",
-  "4gc": "lead",
   "4gd": "lead",
   "4ge": "lead",
   "4gf": "lead",
@@ -611,7 +608,6 @@
   "4nn": "lead",
   "4no": "all",
   "4np": "lead",
-  "4nq": "lead",
   "4nr": "all",
   "4ns": [
    "website",
@@ -774,7 +770,6 @@
   "4rt": "lead",
   "4ru": "all",
   "4rv": "lead",
-  "4rw": "lead",
   "4rx": [
    "website"
   ],
@@ -927,7 +922,6 @@
   "4wb": [
    "logo-and-identity"
   ],
-  "4wc": "lead",
   "4wd": [
    "logo-and-identity"
   ],
@@ -1787,8 +1781,7 @@
    "beyond us."
   ],
   "4so": [
-   "Only exceptions to 4sn: domain or hosting sales, non-UAE markets, and",
-   "UGC, influencer or shoots until talent registers."
+   "Only exceptions to 4sn: domain or hosting sales and non-UAE markets."
   ],
   "4sp": [
    "Serve UAE businesses of every size; never narrow our own audience",
@@ -2332,8 +2325,8 @@
    "maker."
   ],
   "4vi": [
-   "Offer website, logo and identity, social content, SEO, scheduling",
-   "and campaigns; UGC and photo or video shoots wait."
+   "Offer website, logo and identity, social media content, search and",
+   "paid ads management."
   ],
   "4vy": [
    "No design or video type the leading studios make is beyond us;",
@@ -4027,7 +4020,6 @@
   "4ud": "replaced by 4zm; video watching carded as 4or",
   "4ue": "rival-comparison exceptions, carded as 4so",
   "4vu": "a method on trial for concepts; 4yg holds",
-  "4rw": "replaced by 5di",
   "4wn": "replaced by 5dj",
   "3a": "a lead's build call on the module or its packs, held in code",
   "3b": "a lead's build call on the module or its packs, held in code",
@@ -4109,12 +4101,7 @@
   "5ce": "our own example screens: the lead carries it to their maker",
   "5ci": "our own app screenshots: the lead carries it to their makers",
   "5cj": "one order, our own site: the lead carries it to its writer",
-  "4ga": "replaced by 5di",
-  "4gb": "replaced by 5di",
-  "4gc": "replaced by 5di",
   "4hp": "replaced by 5di",
-  "4nq": "replaced by 5di",
-  "4wc": "replaced by 5di",
   "4fz": "replaced by 5di"
  }
 }

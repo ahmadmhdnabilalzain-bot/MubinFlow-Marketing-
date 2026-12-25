@@ -1,4 +1,4 @@
-# Launch readiness: the five services (4ri, 4rw)
+# Launch readiness: the five services (4ri, 5di)
 
 Audit of the coded path a real client takes, on branch
 `claude/w-w-readiness`, 20 December 2026. Marks: **built** (code and a
@@ -214,7 +214,7 @@ scheduling notes below now belong to social content.
 - **Production, approvals**: partial | Publishing log in no approval matter
 - **Quality gates**: built | `prepublish*.ts` (alt text, sizing, labels)
 - **Delivery**: partial | `content-zip.ts` says the agency does not post
-  (4gl); the service needs posting on the client's behalf, so 4gl and 4rw
+  (4gl); the service needs posting on the client's behalf, so 4gl and 5di
   disagree
 - **Reminders**: missing
 - **Support, dashboard, metering**: shared
@@ -288,7 +288,7 @@ must not edit the contract; U1 owns it.
 
 1. The service id for scheduling and campaigns (the test accepts
    `social-scheduling`, `scheduling` or `campaign-management`).
-2. 4gl says the agency does not post; 4rw sells scheduling and
+2. 4gl says the agency does not post; 5di sells scheduling and
    campaign management. Which holds for the service?
 3. `owner-go` and `apps/web/src/app/operator`: remove or keep as the
    owner's own site only (4qp).

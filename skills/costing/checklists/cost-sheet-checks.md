@@ -42,7 +42,7 @@ Each item passes or fails on evidence in the sheet.
       margin, no discount.
 - [ ] Permits, licences, printing are apart, at cost; ad spend is on no line
   (the client's own, 4gr). We sell no shoots and arrange no real-world service
-  (4so, 4wc).
+  (5di).
 - [ ] A claude run that sends tools carries the tool-use overhead; a
       server-tool run carries its search charges ([tokens](
       ../frameworks/token-budgets.md)).

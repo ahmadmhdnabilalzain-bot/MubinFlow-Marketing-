@@ -1664,15 +1664,6 @@
   ]
  },
  {
-  "id": "4rw",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "tools/launch-services.test.mjs: a start for every service"
-  ],
-  "why": "owner: five services launch together, UGC later"
- },
- {
   "id": "4rx",
   "class": "rule",
   "grade": "enforced",

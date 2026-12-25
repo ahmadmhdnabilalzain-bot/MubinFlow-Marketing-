@@ -270,21 +270,6 @@
    ]
   },
   {
-   "id": "evals/account-manager/scenarios-preview-clock.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "the deadline: the hold is let go, the client was never ",
-    "debited."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "evals/account-manager/scenarios-resit.md",
    "rules": 1,
    "kinds": "all",
@@ -35695,12 +35680,12 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
-    "finish must ⏎ * the proof is claimed for that address, ",
-    "never again. */"
+    "finish must ⏎ // a job is for its own price at every step, ",
+    "never the tier's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -41701,7 +41686,7 @@
    "kinds": "all",
    "words": [
     "// A closed ads order never keeps spending (LEDGER 4un, ",
-    "4rw): when the ⏎ * and tells the client; null when the ",
+    "5di): when the ⏎ * and tells the client; null when the ",
     "order is open, never started a"
    ],
    "check": "code",

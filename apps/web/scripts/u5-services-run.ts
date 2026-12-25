@@ -1,4 +1,4 @@
-// The five services, live (LEDGER 4rw, 4rk, 4kg): the sign-up takes
+// The five services, live (LEDGER 5di, 4rk, 4kg): the sign-up takes
 // each; the real client-onboarding and account-manager agents (Sonnet,
 // metered here, hard stop at USD 0.80) hold a real chat for the search
 // service of a fictional Sharjah furniture workshop, the client

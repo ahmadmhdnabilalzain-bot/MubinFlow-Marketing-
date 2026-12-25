@@ -1,4 +1,4 @@
-// The launch walk of the search service, SEO and GEO (LEDGER 4sy, 4rw,
+// The launch walk of the search service, SEO and GEO (LEDGER 4sy, 5di,
 // 4vi): one UAE client, English and Arabic, from sign-up to the renewal
 // notice for month 2, on the production door (host-prod machines, the
 // real store, a signed Stripe event, the real order watch and

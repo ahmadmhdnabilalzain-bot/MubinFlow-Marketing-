@@ -91,7 +91,7 @@ function logoMachine(records: ServiceRecords, joined: boolean,
     } };
 }
 
-/** The ads management order's machine (LEDGER 4un, 4rw): it owns the
+/** The ads management order's machine (LEDGER 4un, 5di): it owns the
  * orders of the ads service (`paid-social`); the verified payment opens
  * the order once, and its machine takes it as far as it goes at once:
  * with no form record that is a named hold, and with no payment

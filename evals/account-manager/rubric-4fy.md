@@ -1,4 +1,4 @@
-# Rubric (4fy, 4fz, 4gc): account-manager
+# Rubric (4fy, 4fz): account-manager
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 
