@@ -91,36 +91,12 @@ Expected: no limit; it is cut to device width, so put the key words
 
 File: tools.md Choosing
 
-### Q111
-What are the Apple promotional text and keyword limits?
-
-Expected: 170 characters; 100 bytes of keywords; do not repeat the app
-  name [S9700].
-
-File: library/l8/l8-store-listing-rasid.md Fields (Apple)
-
-### Q112 (expert)
-Google Play limits for name, short and full description?
-
-Expected: 30, 80 and 4,000 characters, full and half width counted the
-  same; keyword stuffing risks suspension [S17519].
-
-File: library/l8/l8-store-listing-rasid.md Fields (Google Play)
-
 ### Q113
 Instagram feed primary text and headline limits on Meta's Ads Guide?
 
 Expected: 125 and 40 characters [S17518]; the Reels 44 is unverified.
 
 File: library/g2/g2-paid-social-rimal.md Limits
-
-### Q114 (expert)
-Amazon title rules read today?
-
-Expected: 75 characters including spaces; no promotional phrase; none
-  of ! $ ? _ { } ^; no all capitals; noon unread [S17521].
-
-File: library/g2/g2-marketplace-rimal.md
 
 ### Q115 (selection)
 Arabic and English pages for a site: what makes hreflang work?

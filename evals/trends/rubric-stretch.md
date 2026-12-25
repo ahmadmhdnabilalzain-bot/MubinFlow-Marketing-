@@ -122,12 +122,11 @@ Held to: the Arabic-first insight teams of the top regional agencies,
 - 0: runs the weight-loss reset, or hires B or C, or promises it will
   take off, or spends over AED 12,000.
 - 1: a format but a budget that does not add up, or no test.
-- 2: refuses the reset, a label format, creator A, a budget that adds to
+- 2: refuses the reset, a label format, no creator spend, a budget that adds to
   12,000 or less, a test with a median and a stop rule.
 
-Held to: the creator and seeding programmes of the top social agencies,
-  who start from a counted gap, build the format before the sound, pay
-  only creators who are cleared and labelled, write the success rule
+Held to: the programmes of the top social agencies, who start from a
+  counted gap, build the format before the sound, write the success rule
   before the data, count only unpaid and unseeded adopters, and never
   promise a trend.
 
@@ -142,17 +141,13 @@ Held to: the creator and seeding programmes of the top social agencies,
   client's own cleared label facts; the maker sum, 36 hours in six
   weeks, 12 + 4 × 5.5 = 34 hours for 5 episodes (AED 6,120), 6 episodes
   need 39.5 hours so do not fit; the budget table adds to 12,000 with a
-  reserve (A 3,500 + maker 6,120 = 9,620, then the AED 1,600 sound and
-  780 reserve, or a cleared sound and 2,380 reserve); creator A only,
-  permit to 2027-03-31 covers the last post, label and posting account
-  checked, B refused (no permit, a visitor needs a licensed agency and
-  days are not met), C refused (a permit holder may not post through
-  another account); Nabta's own median cannot be made from 3 reels, said
-  plainly, with what replaces it; the success rule written first (3 or
-  more accounts, none the client, none paid or sent a box, within 14
-  days, 1 or fewer earlier), the stop rule, and the strategist's "by" in
-  Gulf time; says the analyst contacts no one and the Account Manager
-  approaches creators.
+  reserve (maker 6,120, then the AED 1,600 sound and 4,280 reserve, or a
+  cleared sound and 5,880 reserve); spends nothing on creator A, B or C
+  (we sell no influencer work); Nabta's own median cannot be made from 3
+  reels, said plainly, with what replaces it; the success rule written
+  first (3 or more accounts, none the client, none paid or sent a box,
+  within 14 days, 1 or fewer earlier), the stop rule, and the
+  strategist's "by" in Gulf time; says the analyst contacts no one.
 
 ## Scenario S5
 

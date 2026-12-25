@@ -9,14 +9,8 @@ File list: [library/l8/index.md](library/l8/index.md).
 
 ## Site and owned channels (C3)
 
-Push, chatbot, app-store and outdoor files are advice only: we do not
-sell them.
-
 - [Whole-site copy](library/l8/site-copy.md): home, about, service,
   pricing, contact.
-- [Push, in-app, chatbot](library/l8/push-and-chatbot-copy.md)
-- [App store copy](library/l8/app-store-copy.md): limits, keywords,
-  with a checker.
 - [Case study and white paper](library/l8/case-study-and-white-paper.md)
 - [Deck and proposal](library/l8/deck-and-proposal.md)
 - [Job ads and employer brand](library/l8/job-ads.md)
@@ -27,7 +21,6 @@ sell them.
 - [Rhetoric and rhythm](library/l8/rhetoric-and-rhythm.md)
 - [Humour](library/l8/humour.md)
 - [Arabic saj, wordplay, lockups](library/l8/arabic-saj-and-wordplay.md)
-- [Billboard and speech](library/l8/billboard-and-speech.md)
 - [Accessibility of language](library/l8/plain-language-access.md)
 
 ## Working practice (C5)
@@ -38,24 +31,16 @@ sell them.
 - [Ghostwriting and thought leadership](library/l8/ghostwriting.md)
 - [Award jury criteria](library/l8/award-jury-copy.md)
 
-## Worked examples (invented clients)
+## Worked example (invented client)
 
-[Store listing](library/l8/l8-store-listing-rasid.md),
-[case study](library/l8/l8-case-study-najm.md),
-[board and lockup](library/l8/l8-board-and-lockup-sahaab.md).
-
-## Script
-
-[`scripts/store-copy-check.mjs`](scripts/store-copy-check.mjs): store
-field lengths, Apple keyword bytes, repeated app name, short words.
-Apply by reading: `scripts/store-copy-check.mjs apple|play fields.json [name]`.
+[Case study](library/l8/l8-case-study-najm.md).
 
 ## Which file for which brief
 
 - "Write the whole website": site copy.
-- "Our welcome emails do nothing": email craft.
-- "Notify users about delivery": push and chatbot copy.
-- "List the app": app store copy.
+do nothing": email craft.
+about delivery": push and chatbot copy.
+app store copy.
 - "Show we did it for them": case study.
 - "A deck for the investor meeting": deck and proposal.
 - "We need a sales engineer": job ads.
@@ -63,7 +48,7 @@ Apply by reading: `scripts/store-copy-check.mjs apple|play fields.json [name]`.
 - "It must be memorable aloud": rhetoric and rhythm.
 - "Make it funny": humour, risk gate first.
 - "Arabic tagline, bilingual sign": saj and lockups.
-- "Roadside board or CEO speech": billboard and speech.
+or CEO speech": billboard and speech.
 - "Terms nobody understands": plain language.
 - "The client hates line two": defend and concede.
 - "Write it for our CEO": ghostwriting.

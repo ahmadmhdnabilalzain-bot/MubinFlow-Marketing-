@@ -600,15 +600,6 @@
 - supports: mixed-format strategy; video: key message in the first three
   seconds; six or more placements advised
 
-## S83
-- title: Understanding SC 1.2.2: Captions (Prerecorded)
-- publisher: W3C WAI
-- url: https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: captions for prerecorded audio in video, Level A
-
 ## S84
 - title: ICC Advertising and Marketing Communications Code
 - publisher: International Chamber of Commerce
@@ -885,14 +876,6 @@
 - retrieved: 2026-12-14
 - tier: S
 - supports: positioning defines how a product is different and better
-## S7714
-- title: FEFCO Code
-- publisher: FEFCO
-- url: https://www.fefco.org/technical-information/fefco-code
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: international code system for corrugated box styles
 ## S7715
 - title: ACES Documentation: Getting Started
 - publisher: Academy of Motion Picture Arts and Sciences
@@ -941,15 +924,6 @@
 - retrieved: 2026-12-14
 - tier: X
 - supports: average number in a system = arrival rate x time in system
-## S8504
-- title: Can I email: all HTML and CSS features
-- publisher: Can I email
-- url: https://www.caniemail.com/features/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: email client support list for CSS features such as
-  prefers-color-scheme
 ## S8505
 - title: Create a responsive display ad
 - publisher: Google Ads Help
@@ -959,14 +933,6 @@
 - tier: P
 - supports: image 1.91:1 1200x628 min 600x314; square 1200x1200;
   logo sizes; 30 and 90 character headlines; 5120 KB
-## S8506
-- title: WebXR Device API
-- publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: WebXR needs a secure context; browser support varies
 ## S11420
 - title: How Users Read on the Web
 - publisher: Nielsen Norman Group
@@ -1331,28 +1297,6 @@
   the structured set; complete processes in full; compare sets;
   factors in sample size; sample evaluation alone does not support a
   conformance claim; AA the recommended target
-## S32002
-- title: npx remotion render (command line reference)
-- publisher: Remotion AG
-- url: https://www.remotion.dev/docs/cli/render
-- published: 2026-12-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: render flags, defaults and version of introduction:
-  codec, crf, video-bitrate, prores-profile, x264-preset, gop,
-  image-format, pixel-format, color-space, scale, frames, muted,
-  enforce-audio-track, audio-bitrate, sample-rate, concurrency,
-  timeout, hardware-acceleration
-## S32003
-- title: Encoding guide (codecs, CRF, audio codec and extension maps)
-- publisher: Remotion AG
-- url: https://www.remotion.dev/docs/encoding
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: CRF range and default per codec; default codec by file
-  extension; audio codec and container combinations; AV1 limits
-
 ## S38910
 - title: UAE Design System 4.0.4, Layout and spacing; Colour system
 - publisher: TDRA

@@ -98,15 +98,6 @@ Turbo and Flash trade polish for latency.
 
 File: frameworks/speech-models-and-settings.md
 
-### Q12
-Which cinema trailer loudness unit applies, and may it be turned into
-LUFS?
-
-Expected: Leq(m) in a calibrated room, "confirm with distributor"; never
-convert it by a rule of thumb.
-
-File: playbooks/cinema-trailer-sound.md
-
 ### Q14 (expert)
 No Gulf voice passes the attested-usage test for a Reel. What do you do?
 
@@ -114,12 +105,3 @@ Expected: formal Arabic (MSA), tell the Director; an MSA voice is never
 labelled as a dialect.
 
 File: playbooks/spoken-arabic.md
-
-### Q15 (selection)
-A brand with one film asks for a "sonic identity system". Do you build
-one?
-
-Expected: no; a voice and a bed in the sound-pass; the system fits five
-or more films a year.
-
-File: playbooks/brand-sound-system.md

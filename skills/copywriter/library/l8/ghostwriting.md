@@ -5,10 +5,8 @@ Verified: 2026-12-14
 ## Trigger
 
 A brief asks for words that appear under an executive's or founder's
-name: a byline article, an op-ed, a LinkedIn post, a keynote, a
-foreword, a podcast answer. Press releases stay in
-[press and announcements](../../playbooks/press-and-announcements.md);
-founder scripts for video in
+name: a byline article, an op-ed or a LinkedIn post. Founder scripts
+for video are in
 [founder-led scripts](../../playbooks/founder-led-scripts.md).
 
 ## Inputs
@@ -54,7 +52,6 @@ firm may publish, the publication's rules, and the approval route.
 
 - A rare, strong view: op-ed.
 - A set of lessons from the firm's work: byline article.
-- A speaking slot: speech ([billboard and speech](billboard-and-speech.md)).
 - A weekly presence: short posts from a bank of stories in the voice
   file.
 - A person with no real view: do not manufacture one; the piece

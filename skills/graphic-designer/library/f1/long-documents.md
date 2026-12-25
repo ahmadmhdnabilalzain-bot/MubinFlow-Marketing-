@@ -91,4 +91,4 @@ profiles, books, menus, manuals. The two-to-eight page piece is
   the printer converts (`prepare-print-files.md`).
 - Read the PDF from the first page to the last at 100% once.
 - Proof: a printed proof on the final stock before the run
-  (`packaging-and-finishing.md`).
+  (`print-finishing.md`).

@@ -148,8 +148,8 @@ date read before acting.
   announced [S34].
 - Luxury brief: restraint and a regional maker; see the sector file
   [S67][S68].
-- Creator or influencer: we do not sell it until talent signs up; a
-  client's own creator needs the advertiser permit [S50][S56].
+- We sell no creator or influencer work. A client's own creator
+  needs the advertiser permit [S50][S56].
 - smart imagery of people or symbols: approval and disclosure [S30][S47].
 - Bilingual identity: the Arabic and Latin drawn together; the Brand
   Identity Designer's frameworks hold the method.

@@ -11,9 +11,8 @@ notes, 163.
 Use it when a client or a client's senior gives feedback on creative:
 in the app, an email, a markup, a voice note. It decides what to do
 with each note. For the structure of a presentation and routine
-subjective feedback see [presentation](../playbooks/client-presentation.md);
-for how to defend a whole idea see
-[pitch and defend](../playbooks/pitch-and-defend-an-idea.md). Do not
+subjective feedback see
+[presentation](../playbooks/client-presentation.md). Do not
 use this to override a legal or cultural block: those are not notes,
 they are stops ([cultural review](../checklists/cultural-review.md)).
 

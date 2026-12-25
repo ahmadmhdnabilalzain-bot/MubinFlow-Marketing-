@@ -10,15 +10,6 @@ else change the shot; the row carries frames, spec, alpha and accept test.
 
 File: frameworks/who-does-the-work.md
 
-### Q2
-What is the accept test for a returned matte?
-
-Expected: halo within 6 levels on black, grey, white and the plate; core
-holes under 0.2 per cent; area change under 2 per cent; no edge toggling
-rise; no shimmer at phone size.
-
-File: playbooks/brief-the-desk.md
-
 ### Q3
 What does a senior check before a returned file is looked at?
 
@@ -52,33 +43,6 @@ held, consent on file; the blind viewers read it.
 
 File: playbooks/brief-enlarge-and-repair.md
 
-### Q7
-What is the difference between a grade and a relight?
-
-Expected: a grade changes the whole picture; a relight changes where
-light falls (direction, hardness, colour on an element); the grade pass
-owns the grade.
-
-File: playbooks/brief-the-desk.md
-
-### Q8
-Nuke Roto or RotoPaint: what is the difference?
-
-Expected: Roto draws Bezier and B-spline shapes only; RotoPaint adds paint
-strokes for rig removal and dustbusting.
-
-File: playbooks/hand-off-to-nuke-and-after-effects.md
-
-### Q9
-What are After Effects Content-Aware Fill's methods and what is its
-output?
-
-Expected: Object (moving objects) and Surface; lighting correction
-Subtle, Moderate, Strong; the output is a fill layer that must be
-checked.
-
-File: playbooks/hand-off-to-nuke-and-after-effects.md
-
 ### Q10
 In what order is a layered still built, and in what form is the product?
 
@@ -87,22 +51,6 @@ smart object of the supplied photograph, edge treatment, light and colour
 match, grain, graphics; non-destructive masks.
 
 File: playbooks/stills-pass.md
-
-### Q11
-A client in the room asks for a bigger pack. What is the answer?
-
-Expected: size is the product's; offer a move closer to camera if the
-scene allows; no scaling to flatter.
-
-File: playbooks/client-in-the-room.md
-
-### Q12
-Can the agent attend a client review?
-
-Expected: no; we hold no meeting or live review. Notes come written in the
-app; the agent answers in writing and acts on them.
-
-File: playbooks/client-in-the-room.md
 
 ### Q13
 After a bench re-render, what is written about Content Credentials?

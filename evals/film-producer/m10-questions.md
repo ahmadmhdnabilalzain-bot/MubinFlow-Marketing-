@@ -4,65 +4,6 @@ Technical questions only (4gs). Keys give the file and source. Tags:
 (expert) is interviewer depth; (selection) asks which approach and why
 not the others.
 
-### P1 Which DCP frame rate is guaranteed on every DCI projector?
-24 fps video and 48 kHz audio.
-`film-producer/library/m10/dcp-delivery.md` [S10902]
-
-### P2 (expert) A 25 fps film goes into a 24 fps DCP. What changes?
-Frames play slower and audio is resampled to match; a 90 s film becomes
-93.75 s and pitch falls about 71 cents. A fixed 90 s slot fails.
-`film-producer/library/m10/dcp-delivery.md` [S10902]
-
-### P3 What is DCI Flat for 2K?
-1.85:1 at 1998x1080; other ratios are padded with black.
-`film-producer/library/m10/dcp-delivery.md` [S10906]
-
-### P4 What bandwidth range does DCP-o-matic allow and what do most
-  commercial DCPs use?
-50 to 250 Mbit/s; most use 75 to 125.
-`film-producer/library/m10/dcp-delivery.md` [S10901]
-
-### P5 (expert) What is the per-frame size at the 250 Mbit/s cap at 24 fps?
-About 1.30 MB (250 000 000 / 8 / 24).
-`film-producer/library/m10/dcp-delivery.md` [S10903]
-
-### P6 Which drive format is guaranteed in all cinemas?
-ext2; the Disk Writer tool formats it.
-`film-producer/library/m10/dcp-delivery.md` [S10904]
-
-### P7 (selection) A cinema ad network takes a ProRes master. DCP-o-matic
-  or the seller's own transcode?
-Ask the seller first: their transcode saves the DCP step.
-`film-producer/library/m10/dcp-delivery.md`
-
-### P8 What does an encrypted DCP need to play?
-A KDM for each screen.
-`film-producer/library/m10/dcp-delivery.md` [S10905]
-
-### P9 What does the DCP verifier report?
-Errors, Bv2.1 errors and warnings; fix every error.
-`film-producer/library/m10/dcp-delivery.md` [S10903]
-
-### P10 What is the producer's first question about each shot in a hybrid
-  film?
-Does a real person, product, label or place have to be exactly itself?
-If yes, shoot it.
-`film-producer/library/m10/hybrid-plan.md`
-
-### P11 (expert) Why shoot before generating in a hybrid film?
-Generated shots need the shoot's light, lens and colour as reference.
-`film-producer/library/m10/hybrid-plan.md`
-
-### P12 (selection) A title sequence with no live shot to match: shoot
-  first or generate first?
-Generate first; nothing has to match a live shot.
-`film-producer/library/m10/hybrid-plan.md`
-
-### P13 What should be captured on set for generated shots?
-References of each setup, a clean plate, a grey card and chart, lens and
-height notes, light direction.
-`film-producer/library/m10/hybrid-plan.md`
-
 ### P14 What are the three audition pieces for a voice?
 One with numbers and a price, one with brand name and a foreign word,
 one emotional line.
@@ -119,15 +60,6 @@ Generated or rendered, labelled as an impression; the sold unit and view
 are shot.
 `film-producer/library/m10/sector-plans.md`
 
-### P25 What is the camera plan rule for an event?
-One camera is a wide safety that never leaves its frame.
-`film-producer/library/m10/event-and-documentary-plan.md`
-
-### P26 (selection) A panel of four, two cameras or multi-camera with ISO?
-Multi-camera with ISO and a sync plan if a day is allowed for the edit;
-two cameras otherwise.
-`film-producer/library/m10/event-and-documentary-plan.md`
-
 ### P27 Name the animation gate after which change is a new order.
 The locked animatic.
 `film-producer/library/m10/animation-planning.md`
@@ -136,14 +68,6 @@ The locked animatic.
 By finished seconds, characters, places, lip-sync lines and language
 versions; get quotes per second from two vendors.
 `film-producer/library/m10/animation-planning.md`
-
-### P29 Why were UAE rates and drone times not given?
-No primary page was readable on 14 Dec 2026; the method stands.
-`film-producer/library/m10/uae-rates-and-drones-today.md`
-
-### P30 (selection) Quote of a foreign day rate to fill a gap: use it?
-No. Mark "no UAE quote yet" and ask in writing.
-`film-producer/library/m10/uae-rates-and-drones-today.md`
 
 ### P31 (expert) A talent release covers the shoot day only. The client
   wants a six-month cut-down in a new market. What is the finding?

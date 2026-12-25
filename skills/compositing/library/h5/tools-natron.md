@@ -107,10 +107,6 @@ Natron to and from the other tools in this pack:
 5. Natron to Blender. Write EXR frames with WriteOIIO and read them in
    Blender's compositor or as an image sequence texture; keep file
    names with the shot id and a four-digit pad.
-6. Natron to a desk with Nuke or After Effects: send EXR or PNG
-   sequences and the `.ntp`, not a ProRes; the desk cannot open the
-   graph, so list the nodes and settings in the pass
-   (`playbooks/hand-off-to-nuke-and-after-effects.md`).
 
 Traps in every handshake:
 

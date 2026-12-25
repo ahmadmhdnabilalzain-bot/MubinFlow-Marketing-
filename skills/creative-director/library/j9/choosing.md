@@ -5,17 +5,11 @@ Verified: 2026-12-14
 Read at the start of a brief to pick the kind of idea and the platform
 route. Each line gives the file, then what the other option fails at.
 
-- "Get people to try it": [experiential](experiential-ideas.md).
-  A film cannot give a taste.
-- "Make it interactive": [creative technology](creative-technology.md).
-  Not an app when a web page will do.
-- "Use a celebrity or event": [partnership](partnership-ideas.md).
-  Not sponsorship without activation.
 - "Make it integrated": [media-neutral](media-neutral-ideation.md).
   Not one film cut to many ratios.
 - "Thousands of products": [dynamic](dynamic-creative.md).
   Not a hand cut per item.
-- "Inbox, site, app": [email, web, app](email-web-app-direction.md).
+- "A website": [web](web-direction.md).
   Not a poster layout on a screen.
   Not a social cut projected.
 - "Eco, green, net zero": [green claims](green-claims.md).
@@ -32,11 +26,6 @@ route. Each line gives the file, then what the other option fails at.
   Not claims without approval.
 - Shop, online store: [retail](sector-codes-retail.md).
   Not a brand film as a price ad.
-- Client hiring a maker (advice only):
-  [hiring](hiring-and-culture.md). Not a CV alone.
-- Work does not fit: [capacity](studio-capacity.md).
-  Not saying yes to everything.
-
 ## Three tie-breakers
 
 1. If the claim could cost the client a fine or trust, the claim file
@@ -48,14 +37,11 @@ route. Each line gives the file, then what the other option fails at.
 
 ## Misfits to catch
 
-- An experiential idea for a client with no site permit: stop, ask.
 - A dynamic build for 4 products: make 4 hand-made versions.
-- A creative-technology piece with face tracking and no consent plan:
-  decline until data rules are met.
-
+- A face or voice with no consent record: decline until it is on file.
 ## How to use it, and a decision rule
 
-1. Name the brief's verb ("try", "interact", "sell", "protect").
+1. Name the brief's verb ("sell", "protect").
 2. Find the line; read that file before any idea.
 3. Where two lines fit, read the stricter claim file first.
 4. Where none fits, write the idea with no medium and say so.

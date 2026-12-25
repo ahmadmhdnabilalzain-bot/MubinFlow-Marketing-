@@ -5,8 +5,8 @@ Verified: 2026-12-13
 ## When to use it
 
 Use it when a film or print asset must go live on a date that is
-fixed by a seller (a TV or screen slot, a press insertion, a launch
-event) and the client's sign-off must fit before it, with public
+fixed by a seller (a booked ad slot or a
+launch date) and the client's sign-off must fit before it, with public
 holidays or office closures in between. The seller's own written terms govern.
 
 ## Map
@@ -123,8 +123,8 @@ Tue 10:00 to 12:00. Finish Tue 2 March 12:00. A 7-hour job would be
 - Count back from the on-air date on one calendar (the brief's): fits
   any timeline. Near alternative, count forward from the brief: why not,
   a fixed slot does not move.
-- Ask the seller for swap rights on a fixed slot: fits OOH, cinema and
-  broadcast slots; get the swap in writing before booking.
+- Ask the seller for swap rights on a fixed slot: fits booked ad
+  slots; get the swap in writing before booking.
 - Stated hours inside a day (prayer, school, iftar): fits any
   schedule that touches the client's own filming or a launch moment.
 - Two versions staged for a date set by announcement (Ramadan start,

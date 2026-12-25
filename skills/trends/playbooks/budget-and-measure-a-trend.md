@@ -10,8 +10,7 @@ every post the client caused.
 ## Inputs
 
 The sum and the weeks; the maker's hours a week and rate; the sizing
-table of `set-a-trend`; creators' fees, permit numbers and posting
-accounts the Account Manager gives you; the cost of a cleared sound.
+table of `set-a-trend`; the cost of a cleared sound.
 
 ## Part 1: the money
 
@@ -20,19 +19,16 @@ accounts the Account Manager gives you; the cost of a cleared sound.
    5.5 ([sizing table](set-a-trend.md)): hours for n episodes are
    12 + 5.5 x (n - 1). Take the largest n that fits the hours, then
    cost it: hours times the hourly rate.
-3. **Fixed lines**: each cleared and labelled creator's fee (advice
-   only: we sell no influencer work until talent signs up); a sound
-   (a commissioned original or a cleared library track; a borrowed
-   viral sound is never a line, it dies with the trend and may not be
-   cleared for paid use).
+3. **Fixed lines**: a sound (a commissioned original or a cleared library
+   track; a borrowed viral sound is never a line, it dies with the trend and
+   may not be cleared for paid use).
 4. **Reserve**: the sum minus all lines. It must be at least 5% of the
    sum [judgment]; below that, drop an episode or a line. The reserve
    is spent only on a named person's decision, never by default.
 5. **The table adds to the sum or less.** Write the total and the
    reserve beside it. If a line is conditional, give both totals.
-6. **Refusals with reasons**: no spend on an uncleared creator, a
-   post through another account, a borrowed sound, or paid reach
-   behind a sign.
+6. **Refusals with reasons**: no spend on a creator (we sell no
+   influencer work), a borrowed sound, or paid reach behind a sign.
 
 Worked example. Invented client Bahar Tea House, 8 weeks, AED 15,000.
 Maker 5 hours a week at AED 150: 40 hours.
@@ -43,26 +39,24 @@ Maker 5 hours a week at AED 150: 40 hours.
 | 6 | 12 + 5 x 5.5 = 39.5 | yes |
 | 7 | 12 + 6 x 5.5 = 45 | no |
 
-Six episodes: 39.5 x 150 = AED 5,925. Creator A, permit on file to
-the last post's date, fee 4,000. Commissioned sound 1,200. Lines total
-11,125; reserve 15,000 - 11,125 = 3,875, which is 25.8% of the sum.
-With a cleared library track at 0, the reserve is 5,075.
+Six episodes: 39.5 x 150 = AED 5,925. Commissioned sound 1,200. Lines
+total 7,125; reserve 15,000 - 7,125 = 7,875, which is 52.5% of the sum.
+With a cleared library track at 0, the reserve is 9,075.
 
 ## Part 2: measure your own trend
 
 1. **The seed log**: keep a list by role, never by name or handle in
-   client text: "creator A", "box recipients 1 to 12", "client staff",
+   client text: "box recipients 1 to 12", "client staff",
    "partner accounts". Everything the client or the agency sent, paid
-   or briefed is in it. An approach is the client's (advice only until
-   talent signs up); you record the roles.
+   or briefed is in it.
 2. **The success rule, written first**: before any episode is read.
    Example: at least 3 distinct accounts posted the format within 14
    days of episode 3, none the client, none in the seed log, with at
    most 1 such post in the 28 days before.
-3. **Count only unpaid and unseeded adopters.** Strike the client, the
-   creators, every account in the seed log, staff and partners. A
-   post that tags the client's account is read; a post by an account
-   that received a gift is struck, even if it is excellent.
+3. **Count only unpaid and unseeded adopters.** Strike the client, every
+   account in the seed log, staff and partners. A post that tags the
+   client's account is read; a post by an account that received a gift is
+   struck, even if it is excellent.
 4. **Strength**: the client's own median for the kind needs five posts
    ([review rides](review-rides.md)). With fewer, say "no median of
    its own yet" and use the leaders' median of views over followers
@@ -77,7 +71,7 @@ With a cleared library track at 0, the reserve is 5,075.
 
 ## Failure modes
 
-- Counting the client's creators and gifted accounts as adopters.
+- Counting gifted accounts as adopters.
 - A reserve spent by default.
 - A median from fewer than five posts.
 - A success rule written after the data.

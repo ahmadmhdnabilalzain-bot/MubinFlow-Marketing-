@@ -70,8 +70,7 @@ a delivery spec or a source asks for them.
 - The container's "r_frame_rate" is the lowest rate every timestamp
   fits; "avg_frame_rate" is frames / duration. They match for a
   constant-rate file; a gap means variable rate, common for phone
-  clips: conform before cutting. Probe command: step 3 of the
-  [offload routine](../library/money-development/set-safety-and-offload.md).
+  clips: conform before cutting.
 
 ## Checks
 

@@ -15,10 +15,6 @@ Do not publish the number as fact. Label it "reported by Najm", get the
 customer's log, or use an anonymous version that says what was changed. File:
 library/l8/case-study-and-white-paper.md.
 
-### QL25 [expert]: a modal appears on first launch before value is shown. Fault?
-Modals are for a decision the user must make now; showing one first costs trust.
-Use a tooltip or banner after value. File: library/l8/push-and-chatbot-copy.md.
-
 ### QL26 [expert]: why keep the month-one failure in a case study?
 A case with no obstacle reads as an advertisement; an honest obstacle makes the
 result believable. File: library/l8/case-study-and-white-paper.md.
@@ -73,12 +69,6 @@ brand with no traffic data. Which approach?
 Page map with one job per page, home written last. Not a landing page (the brief
 is a site) and not template product text only. File: library/l8/site-copy.md.
 
-### QL37 [selection]: a fintech launch needs a notification when an instalment
-is due tomorrow. Push, modal or email? Why not the others?
-Push with a trigger and stop condition: a time-bound event. Not a modal (no
-decision needed), not a sales email (it is a service alert). File:
-library/l8/push-and-chatbot-copy.md.
-
 ### QL38 [selection]: a buyer is choosing between three freight vendors. Case
 study or white paper?
 Case study with a number: the buyer is choosing a vendor. A white paper suits a
@@ -123,19 +113,8 @@ outstanding words. File: library/l8/award-jury-copy.md.
 plain benefit?
 Plain benefit. A curiosity gap spends trust a cold list cannot refill and
 invites spam complaints. File: library/l8/email-craft.md.
-### QL46 [expert]: why can an unsourced "No. 1 app" in a listing fail twice?
-It is a claim with no source (claims check), and a store can treat
-repetitive or irrelevant text as grounds for suspension. File:
-library/l8/app-store-copy.md.
-
 ### QL47 [expert]: what separates an op-ed byline from a polished
 corporate article under a personal name?
 The op-ed holds a position the person can defend and has read; the
 corporate article spends the executive's credibility on a brochure.
 File: library/l8/ghostwriting.md.
-
-### QL48 [expert]: why does a chatbot hand-off line need a promised
-time only if the client keeps it?
-A time promise the team misses breaks trust at the moment of a
-complaint; say what the person will receive and pass the context. File:
-library/l8/push-and-chatbot-copy.md.

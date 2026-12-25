@@ -82,8 +82,6 @@ and 0.01 noise, written and read back):
 
 - Fits: a CG product or set job with several objects to regrade or
   matte apart: ask for Cryptomatte plus light groups.
-- Fits: a vendor hand-over: write the channel list in the package form
-  (`frameworks/vendor-package-form.md`) so the return can be checked.
 - Does not fit: a live-action plate with no CG; there is no id to
   read; use `library/h5/matte-craft-2.md` or the AI route.
 - Near alternative: object-id passes with flat colour (no filter): quick

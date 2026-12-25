@@ -2,9 +2,6 @@
 
 Verified: 2026-12-10
 
-**Packaging and in-store sampling are advice only: not a service we
-sell.**
-
 Load for packaged food, drink, household and personal-care brands sold
 through shelves, marketplaces and quick commerce. Rules live in
 compliance and industry-playbooks.
@@ -61,12 +58,7 @@ https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
    buys the product. Test comprehension per language by the attested-usage
    method: two blind reads, a back-translation and two dated public sources per
    phrase.
-6. **Sampling and in-store activation.** A sampling idea earns its
-   cost if it creates a purchase on the spot: a clear offer, a
-   trained promoter, a stand that shows the pack from the aisle.
-   Brief the stand, the uniform, the script and the hygiene rules as
-   one design job. Capture a count of samples against sales to learn.
-7. **Claims on pack and ad** ("natural", "no added sugar", "high
+6. **Claims on pack and ad** ("natural", "no added sugar", "high
    protein") are regulated; the creative never adds a claim the pack
    does not hold. Nutrition and health words go to compliance.
 8. **Price promotion** is a separate message from the brand idea:
@@ -140,9 +132,7 @@ date read before acting.
   famous pack and a season or a flavour insight. Near alternative, a
   new identity for the season: why not, it breaks the asset that sells.
 - Retail-media creative first: fits a marketplace or quick-commerce
-  brand; the thumbnail is the ad. Not for a brand sold by sampling.
-- Sampling and in-store activation: fits a new variant with a clear
-  offer; count samples against sales.
+  brand; the thumbnail is the ad.
 - Brand film: fits a category leader with a large budget; a challenger
   with a small budget builds assets and availability first.
 - Many-language shelf talkers: fit categories where data shows the

@@ -7,8 +7,8 @@ Only enough depth to say what the product would and would not use.
 ## What exists
 
 - Studio API: create, update, delete and convert projects and chapters,
-  snapshots, stream project or chapter audio, pronunciation dictionaries
-  for a project, and create a podcast [S3]. Studio is an editor for large
+  snapshots, stream project or chapter audio and pronunciation
+  dictionaries for a project [S3]. Studio is an editor for large
   project files and is not eligible for zero retention [S29].
 - ElevenAgents: conversational voice agents with telephony, tools,
   workflows and a WebSocket [S3]. Realtime v1 Mini and Max are complete
@@ -27,7 +27,7 @@ Only enough depth to say what the product would and would not use.
 - Agents and Realtime: no. They serve live callers, a different product,
   and need their own consent, disclosure and recording rules; any
   automated calling or messaging must follow the policy and law [S14]
-  [judgment]. A phone assistant is not a service we sell.
+  [judgment].
 - Webhooks: yes, if a long job (dubbing, transcription) is added; the
   platform recommends them over polling [S38].
 - History and usage endpoints: useful for reconciling spend against the
@@ -73,10 +73,9 @@ Only enough depth to say what the product would and would not use.
 - One 30-second spot or a reel voice-over: a single speech call, not
   a project (see [speech request](speech-request.md)); a project
   adds state and cost for no gain.
-- A long explainer or podcast the client will revise by section: one
+- A long explainer the client will revise by section: one
   split per section, so a change re-renders one section (Studio projects
   would do the same, but the adapter has no Studio route).
-- A phone assistant: not a service we sell.
 
 ## Traps
 

@@ -74,16 +74,6 @@ field list. The figures below were read on the dates shown; check
   @ or hashtags; display name 20 characters [S20123].
 - **Google Business Profile posts and product text**: short, factual;
   accuracy supports ranking and trust.
-- **WhatsApp Business templates** (advice only; the client submits and
-  sends them): authored in WhatsApp Manager or via
-  API; each template needs a category (marketing, utility or
-  authentication); only approved ones send [S16]. Read 14 December
-  2026: utility must be non-promotional and tied to the user's order,
-  account or service; a generic survey is not utility; mixed content
-  is marketing. A template chosen as utility that WhatsApp judges to
-  be marketing is approved as marketing, and a review can be asked
-  for within 60 days [S17509]. What the API lets a program do: create
-  and submit templates, read status.
 
 ## Testing tools
 

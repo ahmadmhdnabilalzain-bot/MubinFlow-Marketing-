@@ -35,11 +35,7 @@ write a number here.
 - Web hero: BT.709 SDR, tagged; poster still in sRGB; two browsers.
 - Broadcast TV: we make no broadcast master (5ay); work only to a
   station's own sheet if the client brings one.
-- Cinema: a DCP is a Studio output in Resolve [S23]; its own render
-  in P3, gamma 2.6, 48 cd per square metre, never a retagged SDR file
-  ([cinema and HDR finishing](cinema-and-hdr-finishing.md)); ask for the
-  cinema's spec and measure the master against it (the client's own
-  screening stays theirs).
+- Cinema: not sold; we make no cinema master (5ay).
 - HDR wall: plays the SDR master at SDR white; no HDR master from
   model-made SDR pictures (hdr-and-wide-gamut).
 - Outdoor screen: the screen's own gamut and brightness; ask the

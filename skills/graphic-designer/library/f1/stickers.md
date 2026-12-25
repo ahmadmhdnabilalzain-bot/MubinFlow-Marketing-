@@ -76,7 +76,7 @@ the day and add it to `../../../platform-specs/SKILL.md` (not verified here).
 - Branded Instagram or TikTok stickers (their effects and
   sticker tools): follow the platform's own spec and review.
 - Printed stickers (physical): a different job: die lines, bleed 3 mm,
-  vinyl; see `packaging-and-finishing.md`.
+  vinyl; see `print-finishing.md`.
 
 ## Checks
 

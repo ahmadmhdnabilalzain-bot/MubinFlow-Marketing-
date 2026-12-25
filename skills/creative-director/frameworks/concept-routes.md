@@ -143,7 +143,7 @@ days.
   the farm's name and harvest month, supplied by the roaster.
 - "Coffee for every mood" fails the swap test and gate 1; dropped.
 - Choose A and C: A carries the proof, C makes a series that does not
-  need a shoot each time.
+  need new client filming each time.
 
 ## Choosing
 

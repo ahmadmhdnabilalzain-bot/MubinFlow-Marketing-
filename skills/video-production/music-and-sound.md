@@ -75,11 +75,6 @@ broadcast -23; an audio ad -16.
 Speech first, music 12 to 18 dB below speech [judgment]; fade music
 under key lines; check loudness (see [editing.md](editing.md)).
 
-## Live audio
-
-Music played in a live stream is monitored for rights; use only
-cleared audio in live video (see [live.md](live.md)).
-
 ## Why bother with sound
 
 Meta reports that Reels campaigns with music or voice-over showed up

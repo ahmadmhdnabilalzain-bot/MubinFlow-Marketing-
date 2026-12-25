@@ -11,7 +11,7 @@ figures instead. Gemini never reads Arabic (a cropped caption excepted).
 Use it when you direct, write or review a hero film of 30 seconds or
 more for a product that must look exact: a watch, a jewel, a car, a
 pen. Skip it for social cutdowns made from an existing hero and for
-templated posts. Cinema numbers here are for the cinema job only.
+templated posts.
 Films are 720p or 1080p; there is no 4K film (stills may be larger).
 
 ## The grammar of a luxury film
@@ -126,12 +126,11 @@ average 102.9 frames.
 Sum: 48+120+96+72+120+72+96+120+72+96+192+96+168+72 = 1,440.
 The hold is 192 frames (8 s), well over 48; the end card is 72.
 
-Cutdowns from the same plates: 30 s = 720 frames (shots 1, 2, 5, 7,
-11 trimmed to 144, 13 trimmed to 120, 14: 48+120+120+96+144+120+72);
-15 s = 360 (1, 7, 11 trimmed to 144, 14: 48+96+144+72); 6 s = 144
-(11 trimmed to 72, then 14: 72+72). Every film file is 720p or 1080p,
-cinema included; a sheet that asks for 4K is told we do not supply it
-(5ay).
+Cutdowns from the same plates: 30 s = 720 frames (shots 1, 2, 5, 7, 11
+trimmed to 144, 13 trimmed to 120, 14: 48+120+120+96+144+120+72); 15 s = 360
+(1, 7, 11 trimmed to 144, 14: 48+96+144+72); 6 s = 144 (11 trimmed to 72,
+then 14: 72+72). Every film file is 720p or 1080p; a sheet that asks for 4K
+is told we do not supply it (5ay).
 
 ## Disagreeing stakeholders on a luxury hero
 

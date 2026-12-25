@@ -7,8 +7,8 @@ sheet read; nothing here was run in a RIP).
 Use when: a print job is colour-critical or text-heavy, the printer's
 spec names a PDF flavour or a profile, or a black looks muddy or weak.
 Not for: the basic set-up, bleed and resolution numbers (see
-[print basics](../../frameworks/print.md)); packaging and finishes (see
-[packaging](../../frameworks/packaging-and-finishing.md)).
+[print basics](../../frameworks/print.md)); finishes (see
+[print finishing](../../frameworks/print-finishing.md)).
 
 Map: the file flavour from "PDF/X flavours"; black from "Blacks";
 overprint from "Overprint and knockout"; tone from "Dot gain";

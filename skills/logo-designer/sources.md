@@ -661,17 +661,6 @@ thin the sentence also carries `[unverified]`.
   second language in Latin letters, logo); no third-party products;
   lighting inside the sign; fascia from 80 cm; horizontal sign
   thickness limits
-## S8308
-- title: EBU R 128: Loudness normalisation and permitted maximum level of
-  audio signals
-- publisher: European Broadcasting Union
-- url: https://tech.ebu.ch/docs/r/r128.pdf
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: programme loudness target -23.0 LUFS, 1.0 LU where not practical
-  (live), 0.2 LU QC meter error, measured to ITU-R BS.1770; method
-  only, used here as a measuring convention
 ## S8309
 - title: About Colour Blindness
 - publisher: Colour Blind Awareness
@@ -768,17 +757,6 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-14
 - tier: S
 - supports: requirements and process for contributing an open font
-## S8320
-- title: Sound trademark
-- publisher: Wikipedia
-- url: https://en.wikipedia.org/wiki/Sound_trademark
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: a sound logo is a sound that identifies commercial origin;
-  background reading, not law
-  Primary: S19116
-
 ## S8321
 - title: Color symbolism
 - publisher: Wikipedia
@@ -1464,19 +1442,6 @@ thin the sentence also carries `[unverified]`.
 - tier: P
 - supports: Wolff Olins calls itself a global brand consultancy; the founding
   year was not on the page; opened again 2026-12-24
-
-## S19116
-- title: Trademarks
-- publisher: WIPO
-- url: https://www.wipo.int/en/web/trademarks/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: a trademark is a sign distinguishing goods or services; may
-  consist of non-visible signs such as sounds; sound mark representation
-  methods in WIPO Magazine, Feb 2009, wipo.int/en/web/wipo-
-  magazine/articles/smell-sound-and-taste-getting-a-sense-of-non-traditional-
-  marks-36622
 
 ## S19117
 - title: What is the difference between direct thermal and thermal transfer

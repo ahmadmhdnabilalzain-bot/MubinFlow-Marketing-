@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 ## When to use
 
-Use it when a piece needs a sound idea: a sonic logo, music, a voice, a
+Use it when a piece needs a sound idea: music, a voice, a
 mix. It extends [Ramadan sound](../../frameworks/ramadan-sound.md) to the
 whole year. The film editor agent builds it; this file is how the
 creative director briefs and judges. The channel's delivery sheet
@@ -37,7 +37,7 @@ overrides every level here.
   ±1.0 LU allowed only where that is not practical (live) and ±0.2 LU
   for meter error in QC, and true peak no higher than −1 dBTP [S7700], measured
   with an algorithm like ITU-R BS.1770 [S7702]. Use it as the method
-  for a TV or cinema delivery; the channel's own sheet wins.
+  where a delivery sheet asks for it; the channel's sheet wins.
 - Spots, promos and stingers (up to about 2 minutes) also carry a
   maximum short-term limit of -18.0 LUFS: read
   [short-form loudness](../../frameworks/short-form-loudness.md).
@@ -54,8 +54,6 @@ overrides every level here.
 
 ## Starting points
 
-- Sonic logo: 1 to 3 seconds, one idea, works on one instrument and on
-  a phone speaker; test with sound off too (a visual cue).
 - Voice-over: 2.5 words per second in English, a little less in
   Arabic for long vowels; a generated shot never above 2.5 [judgment];
   time a script by measuring the generated read.
@@ -75,7 +73,7 @@ and heard by the listening tool.
 ## Trap
 
 Approving a mix for one kind of speaker only. Most of the audience hears
-it through a phone or a mall TV in noise; hear a phone-like, noisy copy
+it through a phone in noise; hear a phone-like, noisy copy
 with the listening tool.
 
 ## When to depart
@@ -86,13 +84,13 @@ the idea" for sound-off social, where the picture and captions carry.
 
 ## Choosing
 
-- **Commissioned score.** Fits a hero film, an ownable theme; not a
-  week-long social run. Nearest alternative: library.
+- **Commissioned score.** Fits a hero film; not a week-long social run.
+  Nearest alternative: library.
 - **Library track.** Fits fast, cheap, many cuts; not a distinctive
   asset, because another brand can license it.
 - **Generated music.** No client piece carries it before the agency
   has ElevenLabs' Scale plan (terms read 24 December 2026: Free to Pro
-  are for individual use); film, TV and radio need enterprise terms.
+  are for individual use).
 - **Client's own voice file.** Fits a real accent; we hire no voice
   actor. **Synthetic voice** (designed
   or library) fits quick variants; no real voice is cloned.

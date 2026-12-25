@@ -34,8 +34,6 @@ function routerLine(playbook) {
 
 const PB = 'playbooks/';
 const cases = [
-  ['F1', 'tools.md', "shooter's own price lines", 'shoot price rule',
-    'Bayt Rutab'],
   ['F2', `${PB}scope-a-brief-to-the-estimate.md`,
     "price the scope at the client's rates", 'budget at client rates',
     'Hayat Family Clinic'],
@@ -61,22 +59,6 @@ for (const [id, file, phrase, what, example] of cases) {
     if (example) has(file, example, `worked example for ${id}`);
   });
 }
-
-test('F1: SKILL.md price lines carry the shoot rule', () => {
-  const t = norm(read('SKILL.md').split('## Price and acceptance')[1]
-    .split('## Operating')[0]);
-  for (const w of ['shoot', 'shooter', 'photographer', '+ 20%', '4gc',
-    'no revision line', '4gg']) {
-    assert.ok(t.includes(w), `SKILL.md Price lines is missing "${w}"`);
-  }
-  has('tools.md', 'A shoot is the shooter', 'worked sum note');
-  const router = norm(read('SKILL.md').split('## Router')[1]);
-  const price = router.slice(router.indexOf('[Price, quote'),
-    router.indexOf('[Plan check]'));
-  for (const w of ['shoot', 'shooter', 'photographer']) {
-    assert.ok(price.includes(w), `Router Price line lacks "${w}"`);
-  }
-});
 
 test('Router lines name each playbook with the new words', () => {
   const want = {
@@ -106,8 +88,6 @@ test('F7/F8/F9: plan-check and playbook rows are present', () => {
     'item 7');
   has('checklists/plan-check.md', 'stripped: yes', 'rights row');
   has(`${PB}write-the-production-plan.md`, 'stripped: yes', 'rights row');
-  has('checklists/plan-check.md', 'calendar-fixed.md', 'midday ban row');
-  has('checklists/plan-check.md', 'heat and dust', 'summer row');
   for (const w of ['protected area', 'level set on the screen',
     'source tag']) {
     has(`${PB}plan-the-deliverables.md`, w, 'F9 steps 10 to 13');
@@ -140,13 +120,11 @@ test('qc playbook: re-approval follows 4ft, preview five days out', () => {
 
 test('price-lines: each kind by its rule, edge cases', () => {
   const r = priceLines([
-    { name: 'sessions', kind: 'shoot', cost: 1000, qty: 3 },
     { name: 'card', kind: 'generated', cost: 9, qty: 1, price: 50 },
     { name: 'permit', kind: 'pass-through', cost: 250 },
   ]);
-  assert.equal(r.byKind.shoot, 3600);
   assert.equal(r.byKind.generated, 50);
-  assert.equal(r.total, 3900);
+  assert.equal(r.total, 300);
   assert.equal(priceLines([]).total, 0);
 });
 

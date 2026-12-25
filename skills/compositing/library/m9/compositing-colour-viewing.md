@@ -72,7 +72,6 @@ display "sRGB - Display", scene_linear role = ACEScg):
 
 - Fits: any job where files pass between Blender, Nuke, Fusion,
   Natron or After Effects: one config, one working space, written down.
-- Fits: a cinema job (`frameworks/cinema-delivery-exr-acescg.md`).
 - Does not fit: a quick social cut from phone footage with no CG; a
   display-referred sRGB comp is faster and the risk is small; say so.
 - Near alternative: the app's own colour management (Resolve's, After

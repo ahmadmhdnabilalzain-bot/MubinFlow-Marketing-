@@ -71,7 +71,6 @@ phone speaker folds highs into noise.
 ## Sample sources
 
 Free libraries and their licences are in [music sources](music-sources.md).
-Recording your own is in [field recording](field-recording.md).
 The repository's effects library and its licences are in the engine's
 `external/sound-effects` notes ([tools](../../tools.md)).
 
@@ -82,9 +81,7 @@ The repository's effects library and its licences are in the engine's
   melodic sting; a recorded sample fits anything that must sound physical
   (a pour, a hinge, a cloth).
 - A generated effect ([effects vocabulary][effects-vocabulary]) fits a
-  fast sketch; code fits a sound that must be exact and repeatable;
-  neither fits a sound that must carry a mark in law (see
-  [brand sound system](../../playbooks/brand-sound-system.md)).
+  fast sketch; code fits a sound that must be exact and repeatable.
 - A Gulf or maqam colour needs a player the client engages, not a
   default patch.
 

@@ -195,9 +195,7 @@ Frameworks:
 - [Tool fluency](frameworks/tool-fluency.md):
   read for Baselight, Lumetri, CapCut and the hand-off route.
 - [Masters and spec](frameworks/masters-and-spec.md):
-  read for master codec, bit depth, TV, cinema and outdoor files.
-- [Cinema and HDR finishing](frameworks/cinema-and-hdr-finishing.md):
-  read only for a cinema master or an HDR wall (cinema job only).
+  read for master codec, bit depth, TV and screen files.
 - [Arabic and bilingual](frameworks/arabic-and-bilingual.md):
   read when text sits on the grade or versions exist in two languages,
   or for an Arabic title or caption whose letters look broken.

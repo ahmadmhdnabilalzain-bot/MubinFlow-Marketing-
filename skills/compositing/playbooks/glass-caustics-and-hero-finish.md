@@ -110,9 +110,8 @@ product to meet it:
 sRGB photographs converted once to ACEScg, straight alpha, range
 stated, 16-bit EXR, lossless intermediates, one encode; dither 0.5 to 1
 per cent before 8-bit; banding test at four times contrast on the
-gradient of the window and the marble ([cinema delivery](
-../frameworks/cinema-delivery-exr-acescg.md) for a screen job).
-Cinema pre-roll needs a mastering house; a craft submission may carry
+gradient of the window and the marble. A
+craft submission may carry
 disclosure rules for generated material: ask the Creative Director.
 
 ## Answer the wishes in one table

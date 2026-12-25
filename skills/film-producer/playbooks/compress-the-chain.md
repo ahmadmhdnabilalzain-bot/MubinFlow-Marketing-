@@ -1,37 +1,34 @@
-# Playbook: compress a chain, with permits on a short deadline
+# Playbook: compress a chain on a short deadline
 
 Verified: 2026-12-14
 
 ## Trigger
 
 The chain of steps is longer than the days left, and someone proposes
-more staff ("add two producers"); or a shoot needs a permit and the
-date is near.
+more staff ("add two producers").
 
 ## Inputs
 
 The steps with durations; who does each; which steps wait on someone
-outside the studio (client, authority, broadcaster); the permit rule in
-`video-production` (`permits-and-consent.md`).
+outside the studio (client, broadcaster).
 
 ## Steps
 
 1. Split every step into work and wait. Work is hands-on time that more
    people can share. Wait is elapsed time spent on someone else:
-   client approval, an authority's permit, a broadcaster's check,
+   client approval, a broadcaster's check,
    render queues. Done when each step shows two numbers.
 2. Find the critical path: the longest chain where each step needs the
    one before. Worked case, Burj Sands Hotel (fictional): script,
-   storyboard, client approval, permits, shoot, edit, client review,
-   legal, delivery, 2 working days each except the permit (10 or more): 26
-   working days serial. Waits: client approval
-   2, permits 10 working days or more (14 calendar), client review 2,
-   legal 2. Done when the path and its length are written.
+   storyboard, client approval, generation, edit, client review, legal,
+   delivery, 2 working days each: 16 working days serial. Waits: client
+   approval 2, client review 2, legal 2. Done when the path and its
+   length are written.
 3. Apply staff only where work can be shared. Added people shorten a
    step's work time if it divides (two editors cut two versions at once)
    and never its wait. Each person added costs a handover day
-   [judgment]. In the case, staff touch script, storyboard, shoot, edit
-   and delivery work; none of the waits move. Done when the new length
+   [judgment]. In the case, staff touch script, storyboard, generation,
+   edit and delivery work; none of the waits move. Done when the new length
    is recalculated, not assumed.
 3b. Fit the hours. (1) Productive hours available = working days x
    productive hours per day [judgment] minus fixed approval days. (2)
@@ -51,26 +48,15 @@ outside the studio (client, authority, broadcaster); the permit rule in
    the two lowest-value versions first: 29 h, float 7 h (19 per cent),
    fits. Done when the answer is hours that fit, the float and the
    drop order.
-4. Overlap what does not depend: start the permit application as soon
-   as the shot list and locations are fixed, not after client approval
-   of the cut; write the legal pre-read while the edit runs; QC while
-   the final grade renders. Check each overlap against the dependency:
-   an authority that wants the script before it permits makes the script
-   a predecessor.
-5. Back-plan the permit: shoot date minus the permit lead time minus
-   five working days if the authority's time was not read (the compliance
-   file says Dubai and Abu Dhabi times were not read) minus the days to
-   prepare the application. Never promise a date before the permit is
-   held. A fixer's "it is fine" is not a source: cite the authority's
-   lead time. Done when the earliest shoot date is a date, not a hope,
-   and the answer ends with two lines: apply by <date> and fallback
-   <route> ready by <date>.
+4. Overlap what does not depend: write the legal pre-read while the
+   edit runs; QC while the final grade renders. Check each overlap
+   against the dependency: a reviewer who wants the script first makes
+   the script a predecessor.
+5. Back-plan each outside wait: deadline minus the wait minus the work
+   left. Never promise a date that rests on an answer not yet given.
 6. Decide, in this order: (a) move the date to the earliest feasible
-   date; (b) change the route for the blocked shot: generate it, film it
-   without the drone, or film on private ground where the owner's
-   written consent is enough; (c) drop the shot; (d) refuse the date.
-   Staff is never the answer to a wait.
-
+   date; (b) change the route for the blocked shot; (c) drop the shot;
+   (d) refuse the date. Staff is never the answer to a wait.
 7. When the observed waits run past the plan, fix the decision rule
    today: "if the external answer is not back by day X, release the
    digital first or move the dependent date." (a) Compute X: apply by reading
@@ -95,30 +81,14 @@ outside the studio (client, authority, broadcaster); the permit rule in
 
 ## Decision points
 
-- Working days left are less than the lead time plus the five-day
-  margin: build the fallback in parallel from day one (generate the
-  plate, private ground with written owner consent, or drop the shot),
-  not after a refusal. Apply on the same day.
-
+- Working days left are less than the chain: build the fallback in
+  parallel from day one, not after a refusal.
 - Earliest feasible date within one working day of the ask: accept with
   a named risk; otherwise tell the client today, with options (a) to
-  (c), not after the permit is refused.
-- A drone shot whose permit is not held by the day before: it is cut
-  from the call sheet (see permits and consent), the day is shot
-  without it.
-- Two producers asked for: say what they can share (prep, call sheets,
-  delivery versions) and what they cannot (the waits), with the new
-  length computed.
-
-## Worked case: a rooftop shot (fictional)
-
-Dune Ridge Resort wants a rooftop shot in 15 working days; the permit
-window is 15 working days plus the five-day margin, and a fixer says it
-is fine. Margin is gone, so: apply by today (day 1); fallback is a
-generated rooftop plate from a greybox reference, ready by day 6, built
-in parallel. If the permit arrives by day 15 the filmed shot replaces
-the plate; if not, the plate stands. The fixer's claim is logged, not
-relied on.
+  (c).
+- Two producers asked for: say what they can share (prep, delivery
+  versions) and what they cannot (the waits), with the new length
+  computed.
 
 ## Output
 
@@ -127,13 +97,12 @@ the earliest feasible date, and the options with their cost to the date.
 
 ## Quality gate
 
-Work and wait are separate columns; the critical path is shown; the
-permit date is back-planned from the rule, with its source named.
+Work and wait are separate columns; the critical path is shown; each
+outside wait has its owner and date.
 
 ## Failure modes
 
 - Dividing 18 days by the number of people.
-- Starting the permit after the approvals it does not depend on.
 - Telling the client the date holds because staff were added.
 
 ## Effort
@@ -142,19 +111,13 @@ Forty minutes with the schedule open.
 
 ## Traps
 
-- Starting the shoot the same week as the permit, with no fallback.
 - Compressing by cutting the review gate: a gate is never the saving.
-- Assuming a permit's time from a foreign city or a past job: only the
-  issuing body's written time counts (see [UAE rates and
-  drones](../library/m10/uae-rates-and-drones-today.md)).
 - Moving a trigger date after the fallback has started.
 
 ## Choosing
 
-- **Run steps in parallel** fits independent steps (a permit and a
-  casting); **run in series** fits steps that share an output.
-- **A fallback shot** fits a late permit; **a moved date** fits a hero
-  aerial where the shot is the film.
-- **A licensed house applies** fits every public-place or drone permit;
-  the agency does not apply in its own name.
+- **Run steps in parallel** fits independent steps; **run in series**
+  fits steps that share an output.
+- **A fallback shot** fits a shot that waits on outside input; **a moved
+  date** fits a hero shot the film cannot lose.
 - **Cut scope, not review** fits a deadline that cannot move.

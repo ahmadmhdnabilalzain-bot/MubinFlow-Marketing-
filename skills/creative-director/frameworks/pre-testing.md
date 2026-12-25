@@ -58,12 +58,11 @@ informs the director's decision; it never makes it.
 
 ## Checking an audience decision with real buyers
 
-Advice only: the agency runs no buyer calls or panels; it advises the
-client, who reads its own records and asks its own buyers. Use it when
-the campaign was built on a data-led audience ("women 25
-to 34") and someone on the client side says the people who pay are
-different. The decision stands until evidence beats it; this is the
-way to get evidence before the work is made.
+The agency runs no buyer calls or panels: the client reads its own records
+and asks its own buyers. Use it when the campaign was built on a data-led
+audience ("women 25 to 34") and someone on the client side says the people
+who pay are different. The decision stands until evidence beats it; this is
+the way to get evidence before the work is made.
 
 1. **State both claims as testable sentences** and the rule that
    settles them, before asking anyone: "if most of the last 30

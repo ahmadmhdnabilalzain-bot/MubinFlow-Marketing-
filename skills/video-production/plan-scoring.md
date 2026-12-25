@@ -116,9 +116,9 @@ Seven lines, scored 1 to 10. Anchors describe things on the page.
 
 - 2: no cost, or no named return.
 - 5: cost listed; return named (a metric) but no sum.
-- 8: cost listed by line (people, kit, location, permits, music,
-  generation credits, editing); the cheapest tier that carries the
-  idea chosen ([budgets-and-roles.md](budgets-and-roles.md)); the
+- 8: cost listed by line (people, kit, location, music,
+  generation credits, editing); the cheapest way that carries the
+  idea chosen; the
   return stated as a number the client tracks, with the break-even in
   the client's own figures (see the sum below); reuse listed.
 - 9: all of 8, the lines sum to the estimate, the break-even sum is
