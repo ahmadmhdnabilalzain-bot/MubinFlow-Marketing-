@@ -54,7 +54,10 @@ async function lastReturn(name, choose, more, seen = () => {}) {
     .filter((n) => n > 0)
     .map((n) => ({ point: `s${n}-1`, done: 'Put the open item right.' }));
   const make = (v) => submits(briefInput(order, 'for-review', v, fixed(v)));
-  const back = (v) => signs('demo-bakery', BRIEF, 'return', v);
+  // a seat says of its own last reason whether it is settled: the
+  // account manager at v2, the final seat at v4
+  const back = (v) => signs('demo-bakery', BRIEF, 'return', v,
+    v % 2 === 0 ? [`s${v - 1}-1`] : []);
   const asked = [];
   const session = inOrder(make(1), back(1), make(2), back(2), make(3),
     back(3), ...more({ make, back,
