@@ -35,10 +35,12 @@ async function run({ takes, stands, changes, reply = (w) => w }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reader-words-'));
   const talksOf = () => fileTalks(path.join(dir, 'talks.json'));
   const orders = [];
+  const paid = [];
   let reads = 0;
   const writer = async (_b, was, why) => {
     if (JSON.stringify(why ?? '').includes('Name the hour.')) {
       orders.push(why);
+      paid.push('ruled');
       if (!changes) return was;
     }
     return { ...was, caption: { en: `${was.caption.en} Six.` } };
@@ -46,7 +48,10 @@ async function run({ takes, stands, changes, reply = (w) => w }) {
   const { designed } = judgingDoors({ dir: () => dir, talksOf,
     sidecar: () => path.join(dir, 'none.json'), filed: () => {},
     briefOf: async () => BRIEF, brandFor: async () => ({}),
-    buyer: async () => reading(reads++ >= takes),
+    buyer: async () => {
+      paid.push('buyer');
+      return reading(reads++ >= takes);
+    },
     resume: async (_c, _o, _k, _asked, make) => make(),
     refusedIdeas: () => [], gated: async (_c, _o, w) => w,
     setOfPiece: async () => ({ opening: false, used: [], things: [],
@@ -58,7 +63,7 @@ async function run({ takes, stands, changes, reply = (w) => w }) {
         ? reply(OWN) : ruled('Name the hour.', stands)),
   });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
-  return { done, orders, talks: () => talksOf().talks };
+  return { done, orders, paid, talks: () => talksOf().talks };
 }
 
 test('the director speaks in its own words', async () => {
@@ -87,4 +92,6 @@ test('a ruling that does not stand reaches the writer', async () => {
 test('a writer who changes nothing on the ruling holds', async () => {
   const r = await run({ takes: 99, stands: false, changes: false });
   await assert.rejects(r.done, /ruled and not acted on/);
+  // held: no buyer is paid to read the same words again
+  assert.equal(r.paid.at(-1), 'ruled');
 });

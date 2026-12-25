@@ -146,11 +146,14 @@ export function judgingDoors(k) {
         view: () => j,
         redo: async (order) => {
           // an unreadable buyer is no reason to write again; a ruling is
+          const was = JSON.stringify(cur);
           if (order || !(j.read?.unread !== undefined
             && j.cold.length === 1)) {
             await mend(order ? { ...j, why: [...j.why, order] } : j,
               tries++);
           }
+          // nothing new on a ruling: held, and no reader is paid
+          if (order && JSON.stringify(cur) === was) return;
           j = await judge();
         } });
     }
