@@ -67,4 +67,6 @@ test('no model is reachable from the job', () => {
 test('the browser stands where the suites look for it', () => {
   assert.ok(job.includes(
     '"$MARKETING_SITE_CHROMIUM" /opt/pw-browsers/chromium'));
+  assert.match(job, /CHROMIUM_PATH=\$MARKETING_SITE_CHROMIUM/);
+  assert.match(job, /test -x "\$MARKETING_SITE_CHROMIUM"/);
 });

@@ -165,8 +165,13 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/checks-setup
       - run: pnpm --filter @payroll/marketing-studio assets
-      # some suites launch the browser from this fixed path
-      - run: |
+      - name: The browser where the suites look for it, or fail here
+        run: |
+          test -x "$MARKETING_SITE_CHROMIUM" || {
+            echo "::error::no Chromium at '$MARKETING_SITE_CHROMIUM'"
+            exit 1
+          }
+          echo "CHROMIUM_PATH=$MARKETING_SITE_CHROMIUM" >> "$GITHUB_ENV"
           sudo mkdir -p /opt/pw-browsers
           sudo ln -sfn "$MARKETING_SITE_CHROMIUM" /opt/pw-browsers/chromium
       - run: >-
