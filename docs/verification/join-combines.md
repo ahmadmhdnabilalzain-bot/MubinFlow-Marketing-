@@ -12,3 +12,12 @@ one more only, two in all (its test expectation is unchanged).
   refused page is never read again.
 - interaction-trial, "says no on a later page": the held row after one no;
   now after two.
+
+## Motion choice and film ruling (A)
+
+Code: a ruling was redone twice (by the talk, then by followRuling, now
+deleted), and the motion choice sent it as "The maker asks". Stand-ins:
+
+- review-talks-followed: rulings are given in the asked shape; the motion
+  maker changes its choice once ruled and its director says yes; the film
+  makers say nothing of their own go.

@@ -9,7 +9,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { scopeOf } from './visual-flow-council.mjs';
 import { fileTalks, received } from './talk-seat.mjs';
-import { followRuling } from './follow-ruling.mjs';
 
 const MIN = 10;
 const TRIES = 3;
@@ -109,20 +108,21 @@ export async function strategyStatements(o, seat, gates, maker) {
     const redo = async (asked) => {
       said = await write(` ${asked}`) || said;
     };
-    await followRuling(await received(record.talks, {
+    await received(record.talks, {
       prefix: 'direction/statements',
       channel: 'direction', maker: 'creative-director',
       director: 'marketing-strategist',
       material: () => said.map((x) => x.text).join('\n'),
       save: fileTalks(path.join(o.out, 'talks.json')).save,
-      redo: (q) => redo(`The creative director asks: ${q}`),
+      redo: (q, ruled) => redo(ruled ? `The ruling to follow: ${q}`
+        : `The creative director asks: ${q}`),
       say: async (role, _step, words) => {
         const who = role === 'creative-director' ? maker : seat;
         const got = await who.ask({ phase: 'brainstorm', system: '',
           prompt: words, signal: AbortSignal.timeout(900_000) });
         record.costUsd += got.costUsd;
         return got.text;
-      } }), (words) => redo(`The ruling to follow: ${words}`));
+      } });
   }
   fs.mkdirSync(o.out, { recursive: true });
   record.ok = said !== '';
