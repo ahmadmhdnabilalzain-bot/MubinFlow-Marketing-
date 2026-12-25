@@ -33,7 +33,8 @@ describe("a payment while a step runs", () => {
         return { ok: true };
       } });
     const step = websiteOrders(h, { files: filesIn(dir),
-      tools: { port, picks: () => ({}), jobNumberOf: () => "c1",
+      tools: { port, picks: () => ({}), namedInbox: () => null,
+        jobNumberOf: () => "c1",
         flow: {} } as never }).run("c1", "c1", "build", at);
     await running;
     await recordVerifiedPayment(db, { client: "c1", order: "c1", at,

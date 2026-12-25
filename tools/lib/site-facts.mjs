@@ -173,7 +173,7 @@ function signedFacts(order) {
       'Insurance Brokers': OWN_POSITIONING['Insurance Brokers'],
       Marketing: OWN_POSITIONING.Marketing,
       Projects: OWN_POSITIONING.Projects } } : {}),
-    tools: val(intake, 'tools'), language: val(intake, 'language'),
+    language: val(intake, 'language'),
     licence: val(intake, 'licence'), domain: val(intake, 'domain'),
     enquiries: val(intake, 'enquiries'),
     contact: val(intake, 'contact'), launch: val(intake, 'launch'),

@@ -9,6 +9,7 @@ import path from 'node:path';
 import { uaeToday } from './uae-today.mjs';
 import { buildRecordOf, builtSite } from './build-folder.mjs';
 import { deliveredCopy, releaseProblems } from './build-match.mjs';
+import { enquiryWaysOf } from './enquiry-ways.mjs';
 import { inboxOf } from './launch-print.mjs';
 import { BACK, LIVE, STAGING, ownLaunch, pagesUp, unsettled }
   from './site-launch-due.mjs';
@@ -172,6 +173,7 @@ async function liveElsewhere(ctx, at, host, own) {
     receive: (files) => (deps.receive
       ? deps.receive({ client: order.client, job: jobNumber, files,
         orderDir: path.dirname(path.resolve(file)),
+        named: enquiryWaysOf(order).email,
         ...(at.site.config === null ? {}
           : { inbox: inboxOf(order, deps.env ?? process.env) }) })
       : Promise.resolve({ ok: true, files })) });

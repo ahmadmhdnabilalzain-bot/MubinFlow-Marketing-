@@ -1,14 +1,9 @@
-// The export choice of a website order (CAP-BAKE-EXPORTS): the client
-// may ask, in the intake, for the scene clip as a file of their own,
-// beyond the page clip (MP4, 640 wide, 30 frames a second). The answer
-// is one optional intake field, `exports`, in the client's words; this
-// reads it into a format, a width and a frame rate. What the choice
-// costs (time, weight) is said in the intake question itself (4me).
+// The export choice of a scene clip (CAP-BAKE-EXPORTS): words read
+// into a format, a width and a frame rate, beyond the page clip (MP4,
+// 640 wide, 30 frames a second). No intake asks for one today.
 import { CLASSES } from './frame-rate.mjs';
 import { FILM_SIZES } from '../../org/film-sizes.mjs';
 import { overNote } from './client-bounds.mjs';
-import fs from 'node:fs';
-import path from 'node:path';
 
 /** What the page clip is, always (the page carries no heavier clip). */
 export const PAGE_CLIP = { format: 'mp4', width: 640,
@@ -47,23 +42,6 @@ export function parseExports(text) {
     .filter(Boolean).join('; ');
   const capped = why ? { reason: why } : {};
   return { format, width, fps, words: t, ...capped };
-}
-
-const readJson = (f) => {
-  try { return JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')); } catch {
-    return {};
-  }
-};
-
-/** The order's export choice: a chat intake keeps it as the floor
- * answer `exports`; a recorded stand-in brief as `exports`. */
-export function exportsOf(order) {
-  const file = order?.intake?.file;
-  if (!file) return null;
-  const s = readJson(file);
-  const v = order.intake.kind === 'chat' ? s.floor?.exports?.value
-    : s.exports;
-  return parseExports(typeof v === 'string' ? v : v?.value);
 }
 
 /** The formats a choice makes: one file each. */
