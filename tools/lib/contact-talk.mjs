@@ -6,7 +6,7 @@
 //     the specialist's own yes on the mended page
 // After three rounds the manager above both rules; a side that says no to
 // the ruling closes nothing.
-import { ruling, RULE_FORM } from './judge-talk.mjs';
+import { readRuling, RULE_FORM } from './judge-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { verdictOf } from './talk-say.mjs';
@@ -49,7 +49,7 @@ const haveOf = (say, refusals) => async (who, t) => {
  * own yes as on every road, the ruling and the word on it as here. */
 const above = (say, refusals) => ({
   ...upSeats((who, task) => say(who, 'contact-word', task)),
-  rule: async (t) => ruling(await say(t.ruler, 'contact-rule', 'Two of '
+  rule: async (t) => readRuling(await say(t.ruler, 'contact-rule', 'Two of '
     + 'our agents did not agree after three rounds. You are the manager '
     + `above both. ${DATA}${RULE_FORM}\n\n${turnsOf(t)}`)),
   have: haveOf(say, refusals),

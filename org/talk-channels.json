@@ -1083,6 +1083,10 @@
  ],
  "noTalk": [
   {
+   "why": "the walks' stand-in for the model: it refuses or passes a call",
+   "files": ["tools/lib/stand-in-ask.mjs"]
+  },
+  {
    "why": "reads a seat's verdict into the engine's moves for the channels",
    "files": ["packages/engine/src/marketing/talk-verdict.ts"]
   },

@@ -342,7 +342,7 @@
   ]},
   {"file":
    "signoff-review.md",
-   "hash":"hc987130641",
+   "hash":"h0511431e50",
    "tags":[
    "arabic","every","file","check","failed","field","piece","record"
   ],"sections":[
@@ -2268,7 +2268,7 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"h6bf98c9d34",
+   "hash":"h254eb33186",
    "tags":[
    "note","sign","changes","fail","files","brief","decline","order"
   ],"sections":[
@@ -2281,9 +2281,9 @@
    [120,2,"Choosing"],
    [132,2,"Quality gate"],
    [138,2,"Pictures and films: the Opus seat judges"],
-   [161,2,"Output"],
-   [165,2,"Failure modes"],
-   [178,2,"Effort"]
+   [163,2,"Output"],
+   [167,2,"Failure modes"],
+   [180,2,"Effort"]
   ]},
   {"file":
    "rights-clearance.md",
@@ -2325,9 +2325,9 @@
   ]},
   {"file":
    "the-ambition-bar.md",
-   "hash":"hac1be98f94",
+   "hash":"hedc0cd6912",
    "tags":[
-   "tests","concept","rules","check","company","fails","first","idea"
+   "tests","concept","rules","three","check","company","fails","first"
   ],"sections":[
    [1,1,"Playbook: the ambition bar"],
    [7,2,"Trigger"],

@@ -20,12 +20,12 @@ token is counted as four characters unless a line says it was measured.
 - Merge w-org-23; give each tools test file a time limit [skip ci]
 - Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 6536 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 6565 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4688 sources, 26916 KB.
+4688 sources, 26918 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Ingest journal: 6536 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | taste | 91 | 276 KB |
 | studies | 2635 | 14450 KB |
 | review-bar | 276 | 1450 KB |
-| order-steps | 54 | 384 KB |
+| order-steps | 54 | 385 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,7 +45,7 @@ Ingest journal: 6536 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1645 sources (9854 KB) are common to every service and copied into this one;
+1645 sources (9856 KB) are common to every service and copied into this one;
 2350 (12286 KB) are shared with some services; 693 (4776 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
@@ -66,7 +66,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 447 KB | 114360 |
+| make | 447 KB | 114356 |
 | review | 288 KB | 73835 |
 | plan | 249 KB | 63616 |
 | study | 582 KB | 149053 |
@@ -101,10 +101,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 404437 | 101109 |
+| stable door prefix (cached) | 405838 | 101460 |
 | pack list after it | 429 | 107 |
 
-By size, 93.6 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.7 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

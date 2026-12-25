@@ -39,7 +39,8 @@ const said = (q, verdict) => {
     ? '{"proceed":false,"words":"The page stays held."}'
     : 'Understood: the page stays held.';
 };
-const seat = (verdict) => async (q) => ({ model: modelOfAgent('creative-director'),
+const seat = (verdict) => async (q) => ({
+  model: modelOfAgent('creative-director'),
   costUsd: 0, text: q.step === 'talk' && !q.task.includes('"proceed"')
     && q.task.includes('this ruling') ? had('I have the ruling.')
     : said(q, verdict) });

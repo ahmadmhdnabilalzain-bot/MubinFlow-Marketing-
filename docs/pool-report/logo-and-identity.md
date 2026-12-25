@@ -21,12 +21,12 @@ measured.
 - Merge w-org-23; give each tools test file a time limit [skip ci]
 - Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 828 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 841 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-3408 sources, 18076 KB.
+3408 sources, 18078 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ Ingest journal: 828 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | taste | 141 | 393 KB |
 | studies | 2121 | 10413 KB |
 | review-bar | 244 | 1347 KB |
-| order-steps | 29 | 199 KB |
+| order-steps | 29 | 200 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,8 +46,8 @@ Ingest journal: 828 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1645 sources (9854 KB) are common to every service and copied into this one;
-1472 (6907 KB) are shared with some services; 291 (1338 KB) are this service's
+1645 sources (9856 KB) are common to every service and copied into this one;
+1472 (6907 KB) are shared with some services; 291 (1339 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -67,7 +67,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 322 KB | 82483 |
+| make | 322 KB | 82478 |
 | review | 250 KB | 64000 |
 | plan | 205 KB | 52365 |
 | study | 476 KB | 121813 |
@@ -102,10 +102,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 360647 | 90162 |
+| stable door prefix (cached) | 362050 | 90513 |
 | pack list after it | 429 | 107 |
 
-By size, 92.9 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.0 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 
