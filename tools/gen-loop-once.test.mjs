@@ -25,7 +25,7 @@ function seat(bad, log = []) {
     confirm: () => JSON.stringify(seen++ < bad
       ? { settled: false, words: FAULT.what }
       : { settled: true, words: "Mended." }),
-    rule: () => '{"proceed":false,"words":"Not used."}',
+    rule: () => '{"stands":false,"words":"Not used."}',
     adjust: () => JSON.stringify({ outcomes: [{ index: 0,
       status: "applied" }], text: "draft v2" }) }, log);
 }

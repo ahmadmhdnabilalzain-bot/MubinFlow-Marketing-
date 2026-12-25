@@ -32,9 +32,9 @@ export function world(over = {}) {
 
 export const seat = (verdicts, asked = [], proceed = false) => async (q) => {
   asked.push(q);
-  if (q.task.includes('"proceed"')) {
+  if (q.task.includes('"stands"')) {
     return { model: 'claude-opus-5-6', costUsd: 0,
-      text: JSON.stringify({ proceed, words: 'My ruling.' }) };
+      text: JSON.stringify({ stands: proceed, words: 'My ruling.' }) };
   }
   if (q.task.includes('you have this ruling')) {
     return { model: 'claude-opus-5-6', costUsd: 0,

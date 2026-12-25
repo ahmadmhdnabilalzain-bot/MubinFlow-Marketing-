@@ -36,7 +36,7 @@ const run = (t, code, score = 95) => {
   const asked = [];
   const ask = async (c) => { asked.push(c.model);
     if (c.task.startsWith('Rule on')) return { costUsd: 0, text:
-      '{"proceed":false,"words":"not safe enough"}' };
+      '{"stands":false,"words":"not safe enough"}' };
     return { costUsd: 0, text: JSON.stringify(c.step === 'review'
       ? { score, adjustments: score >= 90 ? [] : [{ what:
         'sharper', where: 'the lamp', rule: 'contrast' }] } : { code }) }; };
@@ -109,7 +109,7 @@ const noted = (t, rewrite, ruling = '') => {
     tasks.push(c.task);
     const say = (x) => ({ costUsd: 0, text: JSON.stringify(x) });
     if (c.task.startsWith('Rule on')) {
-      return say({ proceed: true, words: ruling });
+      return say({ stands: true, words: ruling });
     }
     if (c.task.startsWith('Say in one line')) {
       return { costUsd: 0, text: 'I have it.' };

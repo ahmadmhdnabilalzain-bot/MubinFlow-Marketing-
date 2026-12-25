@@ -6,7 +6,7 @@ import { fileDocument, sheetOf } from '../lib/document-sheet.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { memoryRecords }
   from '../../packages/worker-service/src/records.ts';
-import { had } from '../lib/had-testkit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const LINE = { area: 'product', say: 'It sorts post', page: '1' };
 const LOST = { area: 'product', say: 'It files post too', page: '1' };
@@ -19,7 +19,7 @@ const seats = (content, fail) => async ({ role, task, system }) => {
     return { text: had('I have the ruling.') };
   }
   if (role === 'managing-director') {
-    return { text: '{"words":"Keep the sheet.","facts":[]}' };
+    return { text: '{"stands":true,"words":"Keep the sheet."}' };
   }
   if (role === 'client-onboarding' && !task.includes('found the points')) {
     return { text: JSON.stringify({ facts: [LINE] }) };

@@ -45,7 +45,8 @@ const seats = (proceed, looks) => ({ loop: config(), ask: async (c) => {
     return { costUsd: 0, text: JSON.stringify(low) };
   }
   return { costUsd: 0, text: c.task.startsWith('Rule on')
-    ? JSON.stringify({ proceed, words: 'the ruling' }) : had('I have it.') };
+    ? JSON.stringify({ stands: proceed, words: 'the ruling' })
+    : had('I have it.') };
 } });
 const talksOf = (dir) => JSON.parse(fs.readFileSync(path.join(dir,
   'interaction-trial', 'talks.json'), 'utf8'));

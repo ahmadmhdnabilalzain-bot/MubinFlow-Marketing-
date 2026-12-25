@@ -9,7 +9,7 @@ import { doorSeats, filedAs, laterAnswer, settleSoFar, spokeOf, talkFor,
 import { withUsage } from './usage.mjs';
 
 const MAKER = 'creative-director';
-const RULING = ' Begin with ACCEPT: (the document stands) or REJECT: (it '
+const RULING = ' stands true: the document stands; stands false: it '
   + 'is not filed).';
 const UNLIKE = /the judge rates the difference/;
 
@@ -48,7 +48,7 @@ async function hearOne(c, j, name, base, deps) {
   const file = `website-concept version ${version}`;
   const answers = (c.doc.record.envelope.answers ?? [])
     .map((a) => a.answer).filter(Boolean).join('; ');
-  const seats = doorSeats(door(base, deps), RULING);
+  const seats = { ...doorSeats(door(base, deps), RULING), act: null };
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
     opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
     about: open ? undefined : said, fact: filedAs(version, file),

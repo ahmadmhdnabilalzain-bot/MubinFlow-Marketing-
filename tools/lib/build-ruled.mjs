@@ -14,8 +14,8 @@ export const handed = (t) => list(t.turns).findLast((x) => x.kind === 'event'
 export function ruledOn(order, kind, stamp) {
   const mine = list(order.talks).filter((t) => t.channel === 'build-compare'
     && t.id.startsWith(`${kind}/`) && handed(t) === ready(kind, stamp));
-  const rulings = mine.flatMap((t) => t.turns.filter((x) =>
+  const ruled = mine.filter((t) => t.turns.some((x) =>
     x.kind === 'ruling'));
-  return rulings.length > 0 && mine.every((t) => t.state === 'confirmed')
-    && rulings.every((r) => r.text.startsWith('proceed:'));
+  return ruled.length > 0 && mine.every((t) => t.state === 'confirmed')
+    && ruled.every((t) => t.stands === true);
 }

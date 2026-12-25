@@ -21,7 +21,7 @@ const FAULT = { what: "the handle is bent", where: "left", rule: "bar" };
 const kinds = (t) => t.turns.map((x) => x.kind);
 const yes = JSON.stringify({ settled: true, words: "Mended." });
 const no = JSON.stringify({ settled: false, words: "Still bent." });
-const STOP = '{"proceed":false,"words":"Send it to our own team."}';
+const STOP = '{"stands":false,"words":"Send it to our own team."}';
 const judged = (c) => c.task.includes("--- the made thing ---");
 const review = (c, faults) => JSON.stringify({ adjustments: faults,
   checked: c.segments.map((s) => ({ segment: s.id, reason: "read" })) });
@@ -71,7 +71,7 @@ test("B: three rounds, never a third make, then the manager rules",
 
 test("B: a ruling to proceed keeps the made thing", async () => {
   const m = await make(() => no,
-    () => '{"proceed":true,"words":"Use it."}');
+    () => '{"stands":true,"words":"Use it."}');
   assert.equal((await m.run).content, "made");
 });
 

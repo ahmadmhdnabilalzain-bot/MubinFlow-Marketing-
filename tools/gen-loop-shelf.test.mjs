@@ -23,7 +23,7 @@ function seat(judge) {
     confirm: () => { const [f] = judge(); return JSON.stringify(f
       ? { settled: false, words: f.what }
       : { settled: true, words: "Mended." }); },
-    rule: () => '{"proceed":false,"words":"Not used."}',
+    rule: () => '{"stands":false,"words":"Not used."}',
     adjust: () => JSON.stringify({ outcomes: [{ index: 0,
       status: "applied" }], text: "draft v2" }) });
 }

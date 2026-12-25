@@ -61,8 +61,8 @@ const judge = (beaten, no = [], asked = [], duels = []) => async (q) => {
   asked.push(q);
   const base = { model: 'claude-opus-5-6', costUsd: 0 };
   if (q.step === 'talk') {
-    return { ...base, text: q.task.includes('"proceed"')
-      ? '{"proceed":false,"words":"It goes back."}'
+    return { ...base, text: q.task.includes('"stands"')
+      ? '{"stands":false,"words":"It goes back."}'
       : q.task.includes('"settled"')
         ? '{"settled":false,"words":"The concept is weak."}' : 'I have it.' };
   }

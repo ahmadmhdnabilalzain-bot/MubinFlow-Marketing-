@@ -11,8 +11,8 @@ test('a ruling to stop is not undone by judging again', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-ruling-'));
   const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
     role: 'creative-director', maker: 'film-editor', media: ['a.png'] };
-  const say = async (_agent, { task }) => (task.includes('proceed')
-    ? '{"proceed":false,"words":"It goes to our team."}' : had('I have it.'));
+  const say = async (_agent, { task }) => (task.includes('"stands"')
+    ? '{"stands":false,"words":"It goes to our team."}' : had('I have it.'));
   const run = (returned) => mediaTalk({ a, returned, say,
     text: `Judged.\nVerdict: ${returned ? 'returned' : 'pass'}` });
   let got;

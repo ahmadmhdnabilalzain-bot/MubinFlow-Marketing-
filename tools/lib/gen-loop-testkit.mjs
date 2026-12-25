@@ -3,7 +3,7 @@
 import { loopConfig } from "./gen-loop-config.mjs";
 import { standInReading } from './prompt-write.mjs';
 import { stepOf, withFixed } from "./gen-loop-fake.mjs";
-import { had } from './had-testkit.mjs';
+import { had, ruled } from './had-testkit.mjs';
 
 export const SEG = [{ id: "logo-bans", files: ["org/gen-loop.json"] },
   { id: "logo-review-bar", files: ["org/pre-make.json"] }];
@@ -42,7 +42,7 @@ export function fakeModel(over = {}, log = []) {
     adjust: () => JSON.stringify({ outcomes: [{ index: 0,
       status: "applied" }], text: "draft v2" }),
     confirm: () => JSON.stringify({ settled: true, words: "Taken." }),
-    rule: () => "Keep draft v2.",
+    rule: () => ruled("Keep draft v2."),
     have: () => had('I have the ruling.'),
     ack: () => had('I have the ruling.'),
     talk: () => had('I have the ruling.'),

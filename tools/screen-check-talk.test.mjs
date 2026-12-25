@@ -31,8 +31,8 @@ function seats(from, proceed = true) {
     if (q.task.includes('--- the ruling ---')) {
       return { text: 'I have the ruling.' };
     }
-    if (q.task.includes('proceed')) {
-      return { text: JSON.stringify({ proceed, words: 'My ruling.' }) };
+    if (q.task.includes('"stands"')) {
+      return { text: JSON.stringify({ stands: proceed, words: 'My ruling.' }) };
     }
     return { text: '{"settled":true,"words":"I take these views."}' };
   };

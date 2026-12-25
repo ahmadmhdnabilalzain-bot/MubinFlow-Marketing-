@@ -14,7 +14,7 @@ import { isBlindRead, isRuleRead } from './rule-door.mjs';
 import { keepJson, readKept, settle, talkRules, TALK_CHARS }
   from './talks.mjs';
 import { jobDir, usageContext, withUsage } from './usage.mjs';
-import { HAVE_ASK } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK } from './talks.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -158,7 +158,7 @@ const spec = (t, talk) => ({ id: talk.id, channel: 'open-talk',
   read: (x) => verdict(t, x),
   again: (words, x) => colleague(t, x.to, brief(t, x, 'Answer it.')),
   rule: (x) => colleague(t, x.ruler, brief(t, x, 'You are above both: '
-    + 'rule on it in a few lines.')),
+    + `rule on it. ${RULE_ASK}`)),
   have: async (who, x) => (who === t.seat.id
     ? (await turn(t, `Talk ${x.id} was ruled on: ${x.answer}\n`
       + HAVE_ASK)).text
