@@ -141,6 +141,8 @@ export const MarketingConsult = z.strictObject({
   stands: z.boolean().optional(),
   /** When the maker acted on a ruling that did not stand. */
   acted: Timestamp.optional(),
+  /** When such a ruling stopped the work: nothing was acted. */
+  stopped: Timestamp.optional(),
   /** Work was handed over as the talk opened: a new version may be. */
   handed: z.literal(true).optional(),
   answer: said.optional(),
