@@ -670,19 +670,19 @@
  "segments": {
   "website/studies": {
    "files": 2743,
-   "bytes": 15268132
+   "bytes": 15268134
   },
   "logo-and-identity/studies": {
    "files": 2225,
-   "bytes": 11107055
+   "bytes": 11107057
   },
   "social-content/studies": {
    "files": 2491,
-   "bytes": 12764573
+   "bytes": 12764575
   },
   "social-campaigns/studies": {
    "files": 2611,
-   "bytes": 13425141
+   "bytes": 13425143
   },
   "website/craft": {
    "files": 1670,
@@ -738,11 +738,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 944,
-   "bytes": 5344964
+   "bytes": 5344966
   },
   "seo-geo/studies": {
    "files": 798,
-   "bytes": 4422810
+   "bytes": 4422812
   },
   "social-content/rules": {
    "files": 33,
@@ -30636,9 +30636,9 @@
     "sources.md": [
      "sources.md",
      "recommended event names (read again 2026-12-13)",
-     "7736318f6c8db230",
+     "1c39bc783ea161ef",
      "studies",
-     126408
+     126410
     ],
     "spend-for-target.md": [
      "From a target to the spend it needs",

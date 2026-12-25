@@ -1306,7 +1306,8 @@
 - published: 2012-03
 - retrieved: 2026-12-13
 - tier: P
-- supports: three discounted lifetime value formulas by timing of first payment; geometric
+- supports: three discounted lifetime value formulas by timing of first payment;
+  geometric
   series
 
 ## S313
