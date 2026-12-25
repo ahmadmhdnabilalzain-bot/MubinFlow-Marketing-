@@ -67,7 +67,8 @@ const told = (f) => (typeof f === 'string' ? f : f.file ? `${f.file} line ${
 
 const paid = async (d, role, q, spend) => {
   const r = await withUsage({ job: d.job, step: STEP_RULES, role,
-    service: 'website', root: d.jobsRoot }, () => d.ask({ ...q,
+    service: 'website', root: d.jobsRoot }, () => d.ask({ channel: 'rule-read',
+      ...q,
     step: 'review' }));
   spend.usd += r.costUsd ?? 0;
   return r;

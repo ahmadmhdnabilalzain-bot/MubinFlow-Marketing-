@@ -34,7 +34,8 @@ export const strangerReader = (ask, { config } = {}) => async ({ w,
   const seen = files.length ? 'The picture is attached.'
     : `The picture shows: ${coverShows(w.picture)}\n`
       + `The words on it: ${coverText(w)}`;
-  const r = await ask({ model: loopModels(config ?? loopConfig()).draft,
+  const r = await ask({ channel: 'stranger-buyer',
+    model: loopModels(config ?? loopConfig()).draft,
     system: '', task: `${TASK}\n\n<post>${seen}</post>`,
     files: files.map(asFile),
     step: 'review' });

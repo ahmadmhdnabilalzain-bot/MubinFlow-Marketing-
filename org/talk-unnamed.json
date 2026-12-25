@@ -1,0 +1,29 @@
+{
+ "note": [
+  "Callers of claudeAsk that do not yet name their call",
+  "(tools/lib/call-name.mjs), each with the share that is changing that",
+  "call. It names it and takes its file off; then this list goes."
+ ],
+ "owner": {
+  "tools/lib/approval-seats.mjs": "e",
+  "tools/lib/comment-reading.mjs": "i",
+  "tools/lib/copy-review-command.mjs": "f",
+  "tools/lib/document-read.mjs": "i",
+  "tools/lib/document-sheet.mjs": "i",
+  "tools/lib/read-back.mjs": "i",
+  "tools/lib/screen-choice-command.mjs": "i",
+  "tools/lib/social-ideas-first.mjs": "h",
+  "tools/lib/website-interaction.mjs": "m"
+ },
+ "callers": [
+  "tools/lib/approval-seats.mjs",
+  "tools/lib/comment-reading.mjs",
+  "tools/lib/copy-review-command.mjs",
+  "tools/lib/document-read.mjs",
+  "tools/lib/document-sheet.mjs",
+  "tools/lib/read-back.mjs",
+  "tools/lib/screen-choice-command.mjs",
+  "tools/lib/social-ideas-first.mjs",
+  "tools/lib/website-interaction.mjs"
+ ]
+}

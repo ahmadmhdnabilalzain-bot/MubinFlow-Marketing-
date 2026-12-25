@@ -23,7 +23,8 @@ import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
-import { afterChanges, pointsOf, roundOf } from './picture-remake.mjs';
+import { afterChanges, heard, pointsOf, roundOf }
+  from './picture-remake.mjs';
 import { byRuling, composedTalk, reviewTalk, talksOf }
   from './picture-talk.mjs';
 import { spokeOf, wasRuled } from './talk-seats.mjs';
@@ -152,7 +153,8 @@ export async function reviewOf(order, step, made, file, ctx) {
   const r = await withUsage({ actions: ACTIONS,
     job: ctx.jobNumber, step: `${step}-review`,
     role: SIGNER, service: 'website', root: ctx.deps.jobsRoot,
-    spend: order.spend }, () => ctx.deps.ask({ model: MODEL,
+    spend: order.spend }, () => ctx.deps.ask({ channel: 'picture-judge',
+      model: MODEL,
     system: systemText(SIGNER, []),
     task: taskOf(order, step, version) + moving, files, notesRoot,
     step: 'review' }));
@@ -214,5 +216,6 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
       jobNumber, deps, sign });
   }
   const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
+  await heard(file, step, { settled: true, words: 'Approved.' }, deps);
   return sign(made, { model, reviewFile: r.out });
 }

@@ -1,0 +1,93 @@
+// The open talk through the real orchestrator, the agents played by a
+// script: a talk of two, one of them asks on, that one asks back to the
+// first asker (a ring), and every talk ends confirmed with no hand.
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { marketingTalkHold } from "../../../src/marketing";
+import { askAsClient, CLIENT, m2aRig } from "./m2a-kit";
+
+const A = "marketing-strategist";
+const B = "creative-director";
+const C = "project-manager";
+
+type T = { artifact: string; agent: string; key?: string; todo: string };
+const run = (tool: string, input: object) =>
+  ({ tool, input: { client: CLIENT, ...input } });
+
+async function walk() {
+  let first = "";
+  const asked = new Set<string>();
+  const once = (k: string) => !asked.has(k) && !!asked.add(k);
+  const r = await m2aRig({ script: (t: T) => {
+    const talk = /[Tt]alk "([^"]+)"/.exec(t.todo)?.[1];
+    if (t.todo.startsWith("You asked")) {
+      // end what you opened, then go on: a colleague still gets an answer
+      return { calls: [run("talk_close",
+        { talk, settled: true, words: "Taken." }),
+      ...(t.artifact === "consult" ? [run("consult_answer",
+        { consult: t.key, answer: `Answer of ${t.agent}.` })] : [])] } as never;
+    }
+    if (t.artifact === "consult") {
+      if (t.agent === A && once("a-asks-on")) {
+        return { calls: [run("consult",
+          { to: C, question: "What does the plan allow?" })] } as never;
+      }
+      if (t.agent === C && once("ring-back")) {
+        return { calls: [run("consult",
+          { to: first, question: "Which month is it for?" })] } as never;
+      }
+      return { calls: [run("consult_answer",
+        { consult: t.key, answer: `Answer of ${t.agent}.` })] } as never;
+    }
+    if (once("opens")) {
+      first = t.agent;
+      return { calls: [run("consult",
+        { to: [A, B], question: "Which tone suits the offer?" })] } as never;
+    }
+    return { calls: [] } as never;
+  } });
+  await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
+  const w = await r.make().runClient({ client: CLIENT,
+    period: "2026-12-01-31d" });
+  return { r, w, first: () => first };
+}
+
+describe("open talk through the orchestrator", () => {
+  it("ends a talk of two, a sub-talk and a ring, all confirmed",
+    async () => {
+      const { r, w, first } = await walk();
+      expect(w.ok).toBe(true);
+      const l = await r.ports.store.list(CLIENT, "consult");
+      const talks = l.ok ? l.records.map((x) => x.record) : [];
+      const lines = talks.map((t) => `${t.asker} -> ${t.to} [${t.state}]`
+        + `: ${(t.turns ?? []).map((x) => `${x.by} ${x.kind}`).join(", ")}`);
+      if (process.env.TALK_PROOF) {
+        writeFileSync(process.env.TALK_PROOF, `${lines.join("\n")}\n`
+          + `runs: ${w.ok ? w.walk.ran.length : 0}\n`
+          + `hold: ${await marketingTalkHold(r.ports.store, CLIENT)}\n`);
+      }
+      expect(talks.length).toBe(4);
+      expect(talks.some((t) => t.to === first()), lines.join("\n")).toBe(true);
+      expect(talks.map((t) => t.state), lines.join("\n"))
+        .toEqual(talks.map(() => "confirmed"));
+      expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
+    });
+});
+
+describe("a run that ends without its answer", () => {
+  it("shows the talk as stuck, by name, never lost", async () => {
+    const r = await m2aRig({ script: (t: T) => {
+      if (t.artifact === "consult") return { calls: [] } as never;
+      return { calls: t.agent === "copywriter" ? [] : [run("consult",
+        { to: "copywriter", question: "Warm?" })] } as never;
+    } });
+    await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
+    const w = await r.make().runClient({ client: CLIENT,
+      period: "2026-12-01-31d" });
+    const l = await r.ports.store.list(CLIENT, "consult");
+    const open = l.ok ? l.records.map((x) => x.record) : [];
+    expect(open.length).toBeGreaterThan(0);
+    const stopped = w.ok ? w.walk.stopped.map((x) => x.task) : [];
+    for (const t of open) expect(stopped).toContain(t.consultTask);
+  });
+});

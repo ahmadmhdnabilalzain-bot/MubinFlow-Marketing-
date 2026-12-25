@@ -26,7 +26,8 @@ const SENT = ['approved', 'page', 'page-phone', 'page-arabic'];
 
 /** The creative director's seat compares the two pictures. */
 export async function seatVerdict(files, ask, model) {
-  const r = await ask({ model, task: SEAT_TASK, step: 'review',
+  const r = await ask({ channel: 'build-compare',
+    model, task: SEAT_TASK, step: 'review',
     files: files.flatMap((f, i) => (f ? [{ name: `${SENT[i]}${
       path.extname(f)}`, bytes: fs.readFileSync(f) }] : [])) });
   const found = /\{[\s\S]*\}/.exec(String(r.text ?? ''));

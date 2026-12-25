@@ -110,7 +110,8 @@ test('the scene writer drafts, is reviewed and mends in the loop', async () => {
     motionRender: (spec) => { used = spec; throw new Error('stop here'); } })(
     ctx(order('made-3d', [made])));
   assert.match(r.message, /stop here/);
-  assert.deepEqual(log.map((c) => c.step), ['draft', 'review', 'adjust']);
+  assert.deepEqual(log.map((c) => c.step),
+    ['draft', 'review', 'adjust', 'confirm']);
   assert.match(log[0].carried, /## segment /);
   assert.deepEqual(used.objects[0].transform.position, [0, 0, 1]);
 });

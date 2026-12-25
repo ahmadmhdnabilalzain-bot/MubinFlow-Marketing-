@@ -52,8 +52,7 @@ describe("search follows the chosen languages", () => {
     const ports = { audit: async () => [f("title-missing")],
       approve: async () => { throw new Error("not reached"); },
       store: async () => {} } as SearchPorts;
-    await tick(o, ports, "2026-12-24",
-      { seat: "performance-lead", escalateTo: "x", maxReturns: 1 });
+    await tick(o, ports, "2026-12-24", { seat: "performance-lead" });
     expect(o.log.join()).toMatch(/no language answer/);
     expect(o.set).toBeUndefined();
   });

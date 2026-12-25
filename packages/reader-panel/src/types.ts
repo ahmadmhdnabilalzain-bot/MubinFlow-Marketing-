@@ -1,4 +1,5 @@
 // The panel's shapes. A piece carries no author: readers are blind.
+import type { MarketingTalk } from "@payroll/engine/marketing";
 import { z } from "zod";
 
 export type Piece = {
@@ -70,4 +71,6 @@ export type PanelResult = {
   risks: RiskHit[];
   records: ReadingRecord[];
   costMicros: number;
+  /** The readers' talks with the writer, as they stand. */
+  talks: MarketingTalk[];
 };

@@ -20,7 +20,7 @@ export function askClaude({ task, stills = [], system = '', root,
   return withUsage({ actions: ACTIONS,
     job: JOB, step: 'social-study',
     role: 'marketing-analyst', service: SERVICE,
-    ...(root ? { root } : {}) }, () => claudeAsk({
+    ...(root ? { root } : {}) }, () => claudeAsk({ work: 'research-dossier',
     model, system, task, files }));
 }
 

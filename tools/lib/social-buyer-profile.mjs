@@ -82,7 +82,8 @@ export function drafter({ ask, research, model, brief }) {
         facts.map((f) => f.say))}</profile>\n<findings>${
         JSON.stringify(found)}</findings>`;
     for (let tries = 0; tries < 2; tries++) {
-      const r = await ask({ system: '', task, files: [], step: 'review',
+      const r = await ask({ work: 'marketing-strategy',
+        system: '', task, files: [], step: 'review',
         model: model ?? loopModels(loopConfig()).draft });
       const got = shaped(parseDoc(r.text), missing);
       if (got) return { ...got, findings: found };

@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingConsultSteps, marketingTalkHold }
   from "../../../src/marketing";
-import { CLIENT, m2aRig, runFor } from "./m2a-kit";
+import { CLIENT, m2aRig, runFor, scriptOf } from "./m2a-kit";
 import { answer, asked, call, close, done, moveOf, Q, talkOf }
   from "./talk-kit";
 
@@ -127,11 +127,12 @@ async function walk(confirms: boolean) {
     }
     if (t.todo.startsWith("You asked")) {
       const talk = /Talk "([^"]+)"/.exec(t.todo)![1];
-      return { calls: confirms ? [{ tool: "talk_close", input: {
-        client: CLIENT, talk, settled: true, words: "Warm it is." } }]
-        : [] } as never;
+      const s = scriptOf(t);
+      return { ...s, calls: confirms ? [{ tool: "talk_close", input: {
+        client: CLIENT, talk, settled: true, words: "Warm it is." } },
+      ...s.calls] : s.calls } as never;
     }
-    if (asked) return { calls: [] } as never;
+    if (asked) return scriptOf(t);
     asked = true;
     return { calls: [{ tool: "consult", input: { client: CLIENT,
       to: t.agent === "copywriter" ? "marketing-strategist"
@@ -142,7 +143,8 @@ async function walk(confirms: boolean) {
   const w = await r.make().runClient({ client: CLIENT,
     period: "2026-12-01-31d" });
   expect(w.ok).toBe(true);
-  const l = await r.ports.store.list(CLIENT, "consult");
+  const l = await r.ports.store.list(CLIENT, "consult",
+    (c) => c.channel !== "hand-over");
   results.push(...(l.ok ? l.records.map((x) => x.record.state) : []));
   return { r, states: results,
     hold: await marketingTalkHold(r.ports.store, CLIENT) };

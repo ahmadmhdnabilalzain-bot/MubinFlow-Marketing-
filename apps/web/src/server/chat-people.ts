@@ -54,6 +54,7 @@ export const runnerSheetAsk: SheetAsk = async ({ role, system, task,
   const service = POOLS.find(([re]) => re.test(from ?? ""))?.[1]
     ?? "website";
   return withUsage({ role, step: "fact-sheet", service }, () => claudeAsk({
+    work: 'client-brief', 
     model: SHEET_MODEL, system, task }));
 };
 

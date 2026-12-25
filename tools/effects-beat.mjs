@@ -9,6 +9,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //     [--round 1] [--seed n]
 // MF_JOBS_ROOT defaults to lab/w-effects-beat/jobs (job INT-effects-beat).
 import fs from 'node:fs';
+import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
@@ -112,11 +113,14 @@ export async function main(argv) {
       key: 'rival', clip: piece.clip, dsf: piece.dsf,
       waitMs: piece.waitMs });
     const answers = path.join(dir, 'answers.txt');
-    const d = { shuffle: shuffler(a.seed === undefined ? undefined
+    const d = { talks: talkShelf(path.dirname(VERDICTS)),
+      seats: judgeSeats({ job: JOB }),
+      shuffle: shuffler(a.seed === undefined ? undefined
       : Number(a.seed)), now: () => new Date().toISOString(),
     judge: checkedSeat(async ({ task, files }) => {
       const r = await withUsage({ job: JOB, step: 'beat-check',
         role: 'creative-director', service: SERVICE }, () => claudeAsk({
+          channel: 'pair-judge', 
         model: seat, system, task, files }));
       fs.appendFileSync(answers, `--- ${r.model}, USD ${r.costUsd}\n`
         + `${r.text}\n`);

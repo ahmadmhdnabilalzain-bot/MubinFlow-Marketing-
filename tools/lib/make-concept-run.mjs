@@ -78,7 +78,8 @@ async function ask(deps, step, job, task, system) {
   return withUsage({ actions: ACTIONS,
     job, step, role: 'creative-director',
     service: 'website', root: deps.jobsRoot }, () => call({
-    model: MODEL, system, task, step: 'review' }));
+    channel: 'concept-judge', model: MODEL, system, task,
+    step: 'review' }));
 }
 
 /** The question, asked once more when its answer broke a rule it

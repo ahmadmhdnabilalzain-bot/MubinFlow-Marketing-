@@ -105,15 +105,16 @@ describe("marketingArabicApproved", () => {
     expect(writer.asked).toHaveLength(1);
   });
 
-  it("holds the text after two rewrites that still fail", async () => {
+  it("holds the text after three rewrites that still fail", async () => {
     const { p, writer } = run({ editor: [failing("a")],
       writer: [rewrite("a", "سجّل الدخول إلى حسابك على جودادي مرة أخرى."),
-        rewrite("a", "سجّل دخولك إلى حسابك على جودادي.")] });
+        rewrite("a", "سجّل دخولك إلى حسابك على جودادي."),
+        rewrite("a", "سجّل الدخول إلى حسابك على جودادي اليوم.")] });
     const r = await p;
     expect(r.approved).toBe(false);
-    expect(writer.asked).toHaveLength(2);
-    expect(r.record.rounds).toHaveLength(3);
-    expect(r.record.heldBecause).toMatch(/after 2 rewrites/);
+    expect(writer.asked).toHaveLength(3);
+    expect(r.record.rounds).toHaveLength(4);
+    expect(r.record.heldBecause).toMatch(/after 3 rewrites/);
   });
 
   it("refuses two seats of one model", async () => {

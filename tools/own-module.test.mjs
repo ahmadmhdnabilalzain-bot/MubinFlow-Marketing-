@@ -35,6 +35,8 @@ const run = (t, code, score = 95) => {
   const { dir, file } = page(t);
   const asked = [];
   const ask = async (c) => { asked.push(c.model);
+    if (c.task.startsWith('Rule on')) return { costUsd: 0, text:
+      '{"proceed":false,"words":"not safe enough"}' };
     return { costUsd: 0, text: JSON.stringify(c.step === 'review'
       ? { score, adjustments: score >= 90 ? [] : [{ what:
         'sharper', where: 'the lamp', rule: 'contrast' }] } : { code }) }; };
@@ -60,11 +62,17 @@ test('planted: a module that does nothing is tried twice, not filed',
     assert.deepEqual(catalogue(r.dir), []);
   });
 
-test('planted: a review under 90 keeps it out of the catalogue',
+test('planted: under 90 three times is ruled, and a stop keeps it out',
   async (t) => {
     const r = run(t, GOOD, 60);
-    assert.match((await r.go()).join(), /reviewer scored 60/);
+    assert.match((await r.go()).join(), /ruling drops the module a-lamp/);
     assert.deepEqual(catalogue(r.dir), []);
+    const [talk] = JSON.parse(fs.readFileSync(path.join(r.dir,
+      'module-talks.json'), 'utf8'));
+    assert.equal(talk.state, 'confirmed');
+    assert.equal(talk.ruler, 'operations-manager');
+    assert.deepEqual(talk.turns.filter((x) => x.kind === 'confirm')
+      .map((x) => x.by).sort(), ['quality-reviewer', 'web-developer']);
   });
 
 test('planted: outside address, storage, eval and stray imports', async () => {

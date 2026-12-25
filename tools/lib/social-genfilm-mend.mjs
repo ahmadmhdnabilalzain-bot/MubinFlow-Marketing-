@@ -141,6 +141,7 @@ export const directDoor = ({ ask, model }) => async ({ shot, scene,
     + `Shot ${shot}, model ${was}, one of ${models.join(' or ')}.\nSCENE: `
     + `${scene}\nFAULTS:\n${faults.map((f) => `- ${f}`).join('\n')}\n`
     + 'Answer with JSON only: {"scene"?:"...","model"?:"...","why":"..."}';
-  const r = await ask({ step: 'direct', model, task, files: [] });
+  const r = await ask({ channel: 'people-judge',
+    step: 'direct', model, task, files: [] });
   return JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]);
 };

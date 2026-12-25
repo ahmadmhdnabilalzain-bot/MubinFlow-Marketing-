@@ -7,7 +7,9 @@ import { createHash } from "node:crypto";
 import { marketingChatKey, marketingClientLine }
   from "@payroll/contract";
 import { clearMatter, fileMatter, ORDER_READ_BACK, queueClientMessage,
-  type OrderReadBack } from "@payroll/marketing-worker-service";
+  unconfirmed, type OrderReadBack, type PageDraft }
+  from "@payroll/marketing-worker-service";
+import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { ProdHost } from "./build";
 import { eachClient } from "./each-client";
 import { pgRecords } from "./kv";
@@ -18,7 +20,11 @@ import { websiteConfirm, websiteInputs, websitePage, type Seat }
   from "./read-back-website";
 
 export type ReadBackAsk = { client: string; order: string;
-  facts: unknown; corrections: string[] };
+  facts: unknown; corrections: string[];
+  /** The talk of checker and writer so far, the page it is about, and
+   * the door that keeps both after every move. */
+  talks: MarketingTalk[]; draft?: PageDraft;
+  keep: (draft: PageDraft) => Promise<void> };
 /** The page in both languages; null when nothing could be asked,
  * { refused } when what was asked gave no page that stands. */
 export type ReadBackMaker = (o: ReadBackAsk) =>
@@ -69,6 +75,10 @@ async function ask(h: ProdHost, make: ReadBack, a: ReadBackAsk,
     under: (fn) => underOrderFile(h.db, a.client, fn) }) ?? null;
 }
 
+/** How often a lost call of an unconfirmed talk is taken up before it
+ * waits for the team, who were told of it by the talk's name. */
+const TRIES = 3;
+
 async function makePage(h: ProdHost, make: ReadBack, client: string,
   order: string, was: OrderReadBack | undefined) {
   const records = pgRecords(h.db, h.time.iso), at = h.time.iso();
@@ -76,21 +86,30 @@ async function makePage(h: ProdHost, make: ReadBack, client: string,
   const corrections = was?.corrections ?? [];
   const version = (was?.version ?? 0) + 1;
   const now = await inputs(h, make, client, order, corrections);
-  // asked and held: nothing is paid again until something changes
-  if (was?.status === "held" && was.askedFor === now.print) return false;
+  const open = unconfirmed(was?.talks) !== undefined;
+  const same = was?.status === "held" && was.askedFor === now.print;
+  const tries = same ? (was.tries ?? 0) + 1 : 0;
+  // asked and held: nothing is paid again until something changes, and a
+  // lost call of an open talk is taken up only so often
+  if (same && !(open && tries < TRIES)) return false;
+  const talks = was?.talks ?? [];
+  let draft = was?.draft;
+  const kept = () => ({ order, version: version - 1, corrections,
+    ...(talks.length > 0 ? { talks } : {}),
+    ...(draft ? { draft } : {}) });
+  const put = (askedFor?: string) => records.put(ORDER_READ_BACK,
+    `${client}/${order}`, { ...kept(), status: "held", tries,
+      ...(askedFor ? { askedFor } : {}) });
   const held = (why: string, askedFor?: string) => Promise.all([
     fileMatter(env, matter, { client, kind: "read-back-waiting", at,
-      reasons: [`no read-back page: ${why}`] }),
-    records.put(ORDER_READ_BACK, `${client}/${order}`,
-      { order, status: "held", version: version - 1, corrections,
-        ...(askedFor ? { askedFor } : {}) })]);
+      reasons: [`no read-back page: ${why}`] }), put(askedFor)]);
   // marked before the call, so a run that dies in it is counted too
-  await records.put(ORDER_READ_BACK, `${client}/${order}`, { order,
-    status: "held", version: version - 1, corrections, askedFor: now.print });
+  await put(now.print);
   let page;
   try {
     page = await ask(h, make, { client, order, corrections,
-      facts: now.facts }, now.site);
+      facts: now.facts, talks, ...(draft ? { draft } : {}),
+      keep: async (d) => { draft = d; await put(now.print); } }, now.site);
   } catch (e) {
     await held((e as Error).message, now.print);
     throw e;
@@ -110,7 +129,8 @@ async function makePage(h: ProdHost, make: ReadBack, client: string,
     en: marketingClientLine("order.read-back", { page: page.en }).en,
     ar: marketingClientLine("order.read-back", { page: page.ar }).ar });
   await records.put(ORDER_READ_BACK, `${client}/${order}`,
-    { order, status: "awaiting-client", version, page, corrections });
+    { order, status: "awaiting-client", version, page, corrections,
+      ...(talks.length > 0 ? { talks } : {}) });
   await clearMatter(env, matter);
   return true;
 }

@@ -92,7 +92,8 @@ export async function ask(deps, ctx, step, role, system, task, kind) {
   return withUsage({ actions: ACTIONS,
     job: ctx.job, step, role, service: 'website',
     root: deps.jobsRoot }, () => call({ model: MODEL, system, task,
-    ...(kind ? { step: kind } : {}) }));
+    ...(kind ? { step: kind, channel: 'concept-judge' }
+      : { work: 'website-concept' }) }));
 }
 
 /** The concepts in a pass's answer; throws when it holds none. */

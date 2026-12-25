@@ -135,8 +135,7 @@ const ports = (): SearchPorts => ({
     verdict: "approved", at: "", notes: [] }),
   store: async () => undefined,
 });
-const rules = { seat: "performance-lead", escalateTo: "managing-director",
-  maxReturns: 2 };
+const rules = { seat: "performance-lead" };
 const paid = (brief = BRIEF): SearchOrder => {
   const o = newOrder("S-9", "c9", SITE, false, brief, ["en", "ar"]);
   clientStep(o, "brief"); clientStep(o, "readback", "typed yes");

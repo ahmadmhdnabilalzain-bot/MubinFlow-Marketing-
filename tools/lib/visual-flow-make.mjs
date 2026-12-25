@@ -35,7 +35,7 @@ import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
 import { guidelinesOf } from './website-steps.mjs';
 import { escalation, heldWhy } from './make-escalate.mjs';
-import { secondRead } from './second-read.mjs';
+import { readHeard, secondRead } from './second-read.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { documentMark, trailOf } from './approval-gate.mjs';
@@ -194,6 +194,13 @@ export async function makeDoc(w, artifact, first, base, deps) {
         + `${artifact}; the owner's lift (${r.loop.ownerLift.ledger}) `
         + 'covers one review' };
     }
+    if (next.kind === 'sign-off') {
+      const heard = await readHeard(base.order, artifact, life.signer, {
+        settled: r.status === 'signed-off',
+        words: `Read again: ${r.status}.` },
+      deps.talkAsk && ((i) => deps.talkAsk(i, '')));
+      if (heard) deps.write(deps.file, base.order);
+    }
     if (!r.ok) return { runs, why: `make-run-failed: ${next.agent}: `
       + `${r.why}` };
   }
@@ -213,7 +220,8 @@ function recordsOf(order, artifact, runs, files) {
     const back = sign && r.status !== 'signed-off';
     const rec = { artifact, role: r.role, kind: sign ? 'sign-off' : 'make',
       model: r.model ?? 'unknown', round, files, findings: 0,
-      points: [], returns, decidedBy: sign ? r.role : null, done: true,
+      points: [], talks: [], returns, done: true,
+      decidedBy: sign ? r.role : null,
       started: timeOf(r.run?.startedAt),
       finished: timeOf(r.run?.endedAt),
       costUsd: r.costUsd ?? 0, orderFileVersion: order.orderVersion ?? 1,

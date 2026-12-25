@@ -93,6 +93,8 @@ test('the lettering is picked by one seat and judged on the drawing',
 test('a lettering the judge does not clearly approve fails closed',
   async () => {
     const ask = (c) => (c.files?.length ? 'nice'
+      : c.task.startsWith('Rule on') ? '{"proceed":false,"words":"no"}'
+      : c.task.startsWith('Say in one') ? 'I have it.'
       : `{"choice":"${/^([a-z]+-\d+):/m.exec(c.task)[1]}",`
         + '"why":"it suits the name well"}');
     const got = await letterPort({ d: { ask: seats(ask, []),

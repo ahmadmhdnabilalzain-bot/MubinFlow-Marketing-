@@ -25,7 +25,7 @@ const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
 /** The host sets who holds the chats. */
 export function setChatPeople(p: { agent: MarketingIntakeAgent;
   reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader;
-  watch?: ChatPeople["watch"] }) {
+  watch?: ChatPeople["watch"]; ruler?: NonNullable<ChatPeople["ruler"]> }) {
   slot.__mubinChat = p;
 }
 
@@ -137,6 +137,7 @@ export async function runChat(a: ChatAct,
       ...(p.reader ? { reader: p.reader } : {}),
       ...(p.looker ? { looker: p.looker } : {}),
       ...(p.watch ? { watch: p.watch } : {}),
+      ...(p.ruler ? { ruler: p.ruler } : {}),
       ...(social ? { social } : {}),
       ...(release ? { release } : {}),
       ...(form ? { form } : {}),

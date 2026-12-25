@@ -31,7 +31,8 @@ async function scene(seat, a) {
   const kit = await import(new URL(
     '../../packages/scene-kit/src/render/index.ts', import.meta.url).href);
   if (!kit.findBpyPython()) return { held: 'no render machine is on' };
-  const r = await seat({ step: 'film-blocking', model: (await models()).draft,
+  const r = await seat({ work: 'production-plan',
+    step: 'film-blocking', model: (await models()).draft,
     files: [], task: 'Write the grey blocking of this shot as one JSON '
       + 'object only: {"scene": {"shapes": [{"id", "color": a grey, "boxes": '
       + '[[x, y, z, width, depth, height]]}]}, "from": '
@@ -67,7 +68,8 @@ export function partsPorts(o, judges = filmJudges(o)) {
     talk: peopleTalks({ job: o.job, dir: o.dir, ask: o.ask }),
     async write(task) {
       const block = forCall({ declared: ['film-prepare'] }).block;
-      const r = await seat({ step: 'film-prepare', model: (await models())
+      const r = await seat({ work: 'production-plan',
+        step: 'film-prepare', model: (await models())
         .draft, files: [], task: `${block}\n\nYou are the film producer. `
         + task });
       return r.text;
@@ -85,7 +87,8 @@ export function partsPorts(o, judges = filmJudges(o)) {
         ? SHEET_QUESTION : ''}${NONE}${QUESTION}` });
     },
     async choose({ entry, look, pictures }) {
-      const r = await seat({ step: 'judge', model: (await models()).review,
+      const r = await seat({ work: 'production-plan',
+        step: 'judge', model: (await models()).review,
         task: `Pick the sheet that best serves the part "${entry.role}" and `
           + `this look: ${JSON.stringify(look)}. Answer {"pick": n} only, n `
           + 'from 0 in the order of the pictures.',
@@ -98,7 +101,7 @@ export function partsPorts(o, judges = filmJudges(o)) {
       for (const t of takes) seen.push({ model: t.model,
         seen: await judges.watch(t.file) });
       const names = JSON.stringify(takes.map((t) => t.model));
-      const r = await judges.ask({ step: 'judge',
+      const r = await judges.ask({ channel: 'people-judge', step: 'judge',
         task: `${forCall({ declared: ['film-prepare'] }).block}\n\nJudge the `
           + 'test take against the cast sheet and place in the pictures: '
           + 'face, light and acting. A viewer wrote what each model\'s take '

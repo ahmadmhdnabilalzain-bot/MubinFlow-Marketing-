@@ -143,7 +143,8 @@ export function caller(ctx, deps, seat, calls) {
     const said = await adjusted((sent) => withUsage({ actions,
       job: ctx.jobNumber, step: row.step, role, service: 'website',
       root: deps.jobsRoot, spend: ctx.order.spend },
-    () => (deps.studiesAsk ?? claudeAsk)({ model, system: SYSTEM,
+    () => (deps.studiesAsk ?? claudeAsk)({ work: 'website-concept',
+      model, system: SYSTEM,
       task: sent, actions, step: 'draft' })), task);
     row.costUsd = said.costUsd ?? 0;
     return said.text;

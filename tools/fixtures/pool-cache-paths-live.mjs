@@ -43,7 +43,7 @@ const PATHS = [
 async function call(name, role, step, task, i) {
   try {
     await withUsage({ job: JOB, step: `${name}-${i + 1}`, role, service },
-      () => claudeAsk({ model: models[role], step,
+      () => claudeAsk({ work: 'live-proof', model: models[role], step,
         system: `You are the ${role}. Answer briefly.`, task }));
   } catch (err) { if (!(err instanceof RuleBreach)) throw err; }
 }
