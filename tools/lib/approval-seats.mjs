@@ -19,6 +19,8 @@ const CONSULT = 'Reply with JSON only: {"stance":"approve"|"return",'
   + '"reasons":["..."]}. "reasons" is never empty: your own words.';
 const SAY = 'Reply with JSON only: {"words":"<one or two plain '
   + 'sentences>"}.';
+const REMADE = 'Reply with JSON only: {"words":"<the whole changed '
+  + 'document>"}.';
 const CONFIRM = 'Reply with JSON only: {"settled":true|false,"words":'
   + '"<what you now do, or what is still open>"}.';
 
@@ -30,6 +32,9 @@ const TALK = {
     i.seat}: ${i.question}. Answer what is open.`, SAY],
   confirm: (i) => [`You are ${i.seat}. You asked: ${i.question} The answer: `
     + `${i.decision}. Does it settle your matter?`, CONFIRM],
+  remake: (i) => [`You are ${i.seat}. You made ${i.artifact}. The manager `
+    + `ruled on it: ${i.question} Give the whole document, changed as `
+    + 'ruled.', REMADE],
   rule: (i) => [`You are ${i.seat}. Two agents under you have not agreed `
     + `on ${i.artifact} after three rounds. Give your ruling.`, RULE_ASK],
   have: (i) => [`You are ${i.seat}. The ruling on ${i.artifact} is above. `

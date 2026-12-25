@@ -81,12 +81,16 @@ export async function decideOnOrder(order, subject, opts) {
   order.talks ??= [];
   const r = await approve({ artifact: subject, matrix, ask: opts.ask,
     talks: order.talks, save: opts.save,
-    rework: opts.rework, now: opts.now, stopOnReturn: opts.stopOnReturn,
+    rework: opts.rework, maker: opts.maker,
+    work: opts.work, now: opts.now, stopOnReturn: opts.stopOnReturn,
     prior: opts.prior,
     agents: opts.agents ?? agentsOf(opts.root ?? ROOT) });
   // the version decided on, taken by the caller before the run
-  const kept = r.records.map((x) => (x.kind === 'approval' && opts.docMark
-    ? { ...x, docMark: opts.docMark } : x));
+  // a mark that the caller's own rework moves is read after the run
+  const mark = typeof opts.docMark === 'function' ? opts.docMark()
+    : opts.docMark;
+  const kept = r.records.map((x) => (x.kind === 'approval' && mark
+    ? { ...x, docMark: mark } : x));
   order.approvals = [...(order.approvals ?? []), ...kept];
   if (r.status === 'signed-off' && matterOf(matrix, subject)) {
     order.signed = [...new Set([...(order.signed ?? []), subject])];

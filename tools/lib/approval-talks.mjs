@@ -37,6 +37,18 @@ async function spoken(ask) {
 const log = (t) => (t.turns ?? []).map((x) => ({ seat: x.by, kind: x.kind,
   reasons: [x.text] }));
 
+/** The maker's own words on the change, filed under its own name; false
+ * where it gives none. */
+async function answers(run, t, order) {
+  const r = await run.ask({ kind: 'answer', seat: run.maker, asker: t.asker,
+    artifact: run.artifact, question: order, positions: run.records });
+  const text = r?.words?.trim();
+  if (text) {
+    t.turns.push({ by: run.maker, kind: 'answer', text, at: run.now() });
+  }
+  return Boolean(text);
+}
+
 /** A consult ruled against the document: the maker reworks it on the whole
  * ruling and the one who asked reads the changed one; a no leaves the
  * ruling unmet. With no maker to rework it (`run.work` shows what stands)
@@ -53,6 +65,7 @@ function remadeOn(run) {
   return Object.assign(async (order, t) => {
     const did = await made(order, t);
     if (did === LATER || did.nothing) return did;
+    if (!await answers(run, t, order)) return { nothing: true };
     return await askerCheck(t, () => read(t), {}, run.save)
       ? did : { nothing: true };
   }, { counted: true });

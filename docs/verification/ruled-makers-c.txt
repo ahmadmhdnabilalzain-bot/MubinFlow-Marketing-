@@ -1,0 +1,20 @@
+A consult ruled 'does not stand' reaches the one who made the piece.
+Logo order: the designer changes the picked route, the kit is built
+again. approve command: the seat named on the piece's record writes
+it anew; a record naming none is refused at the start. The asker reads
+the changed one. Real logo order and real command, stand-ins, no paid
+call (tools/talk-ruled-makers.test.mjs).
+
+Before:
+not ok 1 - logo: the designer changes the kit and the asker reads it
+not ok 2 - approve: the seat on the record remakes it and the asker reads it
+not ok 3 - approve: a record that names no maker is refused at the start
+# pass 0
+# fail 3
+After: 4 pass, 0 fail.
+
+Approval and logo suites (264 tests) then visual-flow and strategy
+(99): all pass but visual-flow-make 'final seat returning it', red
+without this change. tools/approvals-live.mjs: 3 talks, 0 open.
+Not covered: a picture piece decided by the command cannot be remade
+there; its ruled talk stays held.

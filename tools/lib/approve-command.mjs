@@ -9,6 +9,7 @@ import { loadApprovals, matterOf } from './approvals.mjs';
 import { startProblems } from './step-loop.mjs';
 import { seatAsk } from './approval-seats.mjs';
 import { isVisual } from './seat-eyes.mjs';
+import { makerOnRecord, remaker } from './approve-remake.mjs';
 import { refuse } from './make-util.mjs';
 import { orderLook } from './order-look.mjs';
 
@@ -37,6 +38,11 @@ function problems(order, subject, opts, matrix, deps) {
   if (art) {
     const { needs } = deps.needsOf(subject, order);
     bad.push(...startProblems(subject, order.signed ?? [], needs));
+    // a ruling on the piece must reach the one who does it
+    if (!makerOnRecord(order, subject)) {
+      bad.push(`approve: no record of ${subject} names the seat that made `
+        + 'it, so a ruling on it would reach nobody');
+    }
     // a seat decides on what it is shown, never on an empty page; a
     // visual artefact is shown its pictures (seat-eyes refuses none)
     if (!isVisual(subject) && !docText(order, subject, opts).trim()) {
@@ -61,11 +67,13 @@ export async function approveCommand(file, subject, opts, deps) {
   const ask = deps.ask ?? seatAsk({ root, order: file,
     docOf: () => docText(order, subject, opts),
     look: (artifact) => orderLook(order, artifact) });
+  const remake = remaker({ order, subject, ask,
+    text: () => docText(order, subject, opts) });
   const r = await decideOnOrder(order, subject, { root, matrix, ask,
+    ...remake,
     stopOnReturn: true, prior: priorOf(order, subject),
     save: () => deps.write(file, order),
-    now: () => new Date().toISOString(),
-    docMark: documentMark(order, subject) });
+    now: () => new Date().toISOString() });
   if (matrix.decisions?.[subject]) {
     order.decisions = [...(order.decisions ?? []), { subject,
       status: r.status, by: r.by, about: String(opts.about) }];
