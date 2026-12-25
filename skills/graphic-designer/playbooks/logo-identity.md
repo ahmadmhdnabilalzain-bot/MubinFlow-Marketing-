@@ -21,10 +21,10 @@ if any, `creative-brief`, usage list (where the logo appears).
 ## Steps
 
 1. Audit usage: list every place the logo appears (avatar, favicon,
-   letterhead, signs, video end card, app icon). Done when the list
+   letterhead, signage, video end card, app icon). Done when the list
    has sizes for each.
 2. Construct in vector on a grid. Build the primary lockup first;
-   check at 16 px (favicon) and 1 m (signs).
+   check at 16 px (favicon) and 1 m (signage).
 3. Draw required variants: primary, stacked, horizontal, icon only,
    one-colour (dark), reversed (on dark), greyscale. Each must work
    without gradients if it will be printed on one colour.

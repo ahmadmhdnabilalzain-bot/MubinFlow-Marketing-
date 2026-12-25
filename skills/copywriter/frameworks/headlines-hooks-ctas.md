@@ -164,7 +164,7 @@ praised and the single action.
    Arabic sentence allows.
 5. **Subject line as a user benefit or answer.** Phrase it as the
    answer to a real reader question ("when will my order arrive?")
-   rather than a label [S14100]. Trap: a generic "Newsletter, issue
+   rather than a label [S14100]. Trap: a generic "Update, issue
    12", which the reader deletes unseen.
 6. **Button and link labels carry the destination.** A standalone
    "Learn more" has poor information scent, leaves screen-reader users

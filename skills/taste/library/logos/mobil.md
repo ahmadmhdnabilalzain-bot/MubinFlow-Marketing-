@@ -57,7 +57,7 @@ different sign at every station.
 - If the name is mispronounced, let the mark teach it.
 - Carry one shape from the logo into the built space.
 - Offer a custom or licensed alphabet as part of an identity when
-  signs is the main medium.
+  signage is the main medium.
 
 ## Suits and does not suit
 

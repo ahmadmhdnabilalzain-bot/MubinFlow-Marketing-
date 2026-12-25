@@ -16,7 +16,7 @@ platform's own rules.
 
 - Lines 22-48: what the dimensions mean and the rules for all.
 - Lines 49-117: the manual-tagging rules, channel by channel.
-- Lines 118-149: Google Ads, DV360, CM360, SA360, Merchant Center.
+- Lines 118-149: Google Ads, CM360, SA360, Merchant Center.
 - Lines 150-164: engaged sessions, key event names, report dates.
 
 ## The three dimensions and the rules that apply to all
@@ -112,7 +112,7 @@ Traps that follow from the rules:
 - A medium of `push` or `mobile-banner` is read as Mobile Push, not
   Display, if it meets the push rule; check the medium text for the
   words `mobile` and `notification` [S31400].
-- Medium `whatsapp`, `qr`, `gbp`, `influencer`: no rule, so
+- Medium `whatsapp`, `qr`, `gbp`: no rule, so
   Unassigned [S31400]. Build a custom channel group for them.
 
 ## Google Ads and Google Marketing Platform traffic
@@ -132,9 +132,6 @@ campaign type decides Paid Shopping [S31400].
   Gen or Local. The page says Cross-network includes Demand Gen,
   Performance Max and Smart Shopping.
 - **Paid Social**: network Social; or campaign type Social.
-- DV360: Display for standard, expandable and native display
-  formats; Paid Video for video formats; Audio for audio; Paid
-  Other for publisher-hosted, tracking and unknown formats.
 - CM360 (through Floodlight): Display, Paid Video, Audio and Paid
   Other by creative format; tracking formats are Paid Other.
 - SA360 non-Google engines (Bing, Yahoo, Baidu, Yandex and others)

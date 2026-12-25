@@ -22,7 +22,7 @@ each for the reading direction and text length.
 
 1. Decide the mode: (a) separate Arabic and English assets (default for
    ads and posts); (b) one bilingual asset with stacked lines;
-   (c) side by side (rare: print flyers, signs). Done when the mode is
+   (c) side by side (rare: signage). Done when the mode is
    written in the deliverable.
 2. Get final copy in both languages. Note the length ratio; Arabic
    usually takes a similar or slightly smaller width at a larger size

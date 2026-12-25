@@ -2,7 +2,7 @@
 
 - Link: https://floema.com/
 - Kind: a maker's site and catalogue: urban, golf and nature furniture
-  and signs in recycled materials
+  and signage in recycled materials
 - Business and audience: a Portuguese manufacturer; towns, golf
   courses, architects
 - Source: the owner's list; studio named as Burocratik by our search
@@ -61,7 +61,7 @@ nobody touching; the sentence holds still.
    while its film plays. The card fades out and returns under the new
    name and colour in about 0.5 s (RePlastic A 28.3, Golf 40.8, Details
    54.6); a small counter "0N made to last" sits on the left.
-4. Cream band (A 68 to 74): the signs claim, "Floema est. 2007", a
+4. Cream band (A 68 to 74): the signage claim, "Floema est. 2007", a
    dark block wiping down into a photograph, a statement, two news
    cards, then "recent products": two large renders (a lounger, a
    recycling bin) with colour dots and sizes.

@@ -64,7 +64,7 @@ def screen(path, w=585, h=1266):
     d.text((40, 560), "Recent", font=font(24, True), fill=(235, 238, 245))
     items = [("Studio rent", "Today", "- AED 4,200", False),
              ("Client payment", "Yesterday", "+ AED 9,800", True),
-             ("Print and signs", "Mon", "- AED 1,150", False),
+             ("Print and signage", "Mon", "- AED 1,150", False),
              ("Retainer", "Sun", "+ AED 6,400", True)]
     for i, it in enumerate(items):
         row(d, 610 + i * 104, *it)

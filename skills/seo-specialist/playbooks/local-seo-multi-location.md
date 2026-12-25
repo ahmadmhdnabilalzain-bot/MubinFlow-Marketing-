@@ -169,7 +169,7 @@ sector are in [UAE](../uae.md).
 - Brief: franchise with different owners. Agree who controls each
   profile in writing.
 - Brief: pop-up or event site. No profile unless it is staffed and
-  has signs; use posts on the main one.
+  has signage; use posts on the main one.
 
 ## Failure modes
 

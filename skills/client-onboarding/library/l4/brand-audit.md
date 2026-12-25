@@ -21,7 +21,7 @@ Score 0 (absent), 1 (weak), 2 (usable), 3 (strong):
 4. Imagery: consistent style, rights proven.
 5. Voice: written rules or three sample lines in both languages.
 6. Claims: each claim has proof and a permit where the sector needs one.
-7. Consistency across site, social, print, signs.
+7. Consistency across site, social, print, signage.
 8. Gaps: missing formats (social avatar, favicon).
 Total over 24: 20+ keep; 12 to 19 fix named parts; under 12 rebuild
 or reset with the logo agent.

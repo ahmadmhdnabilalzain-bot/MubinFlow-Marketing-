@@ -42,7 +42,7 @@ also what show business is.
 - Findability: in a grid of channels, a red disc with three
   letters is spotted fast.
 - Ownership: a generic word becomes a trademark by its treatment.
-- Economy: one drawing serves broadcast, print, signs, mobile.
+- Economy: one drawing serves broadcast, print, signage, mobile.
 
 ## The weak version
 
