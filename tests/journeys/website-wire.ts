@@ -27,12 +27,13 @@ const floor = (lang: Lang) => [
   { field: "domain", value: "Not yet" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "enquiryEmail", value: "none" },
-  { field: "enquiryWhatsapp", value: "none" },
+  { field: "enquiryWhatsapp", value: "+971500000001" },
   { field: "callPhone", value: "none" },
   { field: "publicDetails", value: "Not given; no shop to visit" },
   { field: "licence", value: "Trade licence number shown as given" }];
 export const LIST = ["4 pages: home, shop, about, contact",
-  "English and Arabic", "WhatsApp order link"];
+  "English and Arabic", "WhatsApp order link",
+  "Enquiries go to our account e-mail; WhatsApp +971500000001"];
 const BRIEF = [{ heading: "The business",
   text: "A home bakery selling custom cakes in Dubai." },
 { heading: "Sections wanted", text: "Hero, signature cakes, how to "
@@ -71,7 +72,8 @@ export async function briefChat(w: World, client: string, order: string,
   const started = await chat.start({ client, order, service: "website" });
   const said: { ok: boolean }[] = [started];
   for (const words of ["We bake custom cakes in Dubai for families.",
-    "Home, shop, about, contact; orders by WhatsApp; both languages. "
+    "Home, shop, about, contact; orders by WhatsApp on 0500000001; "
+      + "both languages. "
       + "I like example.com/cakes.",
     "Yes, that is everything. I like example.com/cakes."]) {
     said.push(await chat.reply(client, words));
