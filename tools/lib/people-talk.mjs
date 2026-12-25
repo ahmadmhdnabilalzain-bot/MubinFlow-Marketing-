@@ -18,9 +18,9 @@ const hash = (x) => createHash('sha256').update(x).digest('hex')
   .slice(0, 12);
 const stores = new Map();
 
-/** The order's people talks; kept in memory where there is no folder. */
+/** The order's people talks, on file in its folder. */
 export function storeOf(dir) {
-  if (!dir) return { talks: [], save: () => {} };
+  if (!dir) throw new Error('people talks: no order folder to keep them in');
   const file = path.resolve(dir, 'people', 'talks.json');
   if (!stores.has(file)) stores.set(file, talksAt(file));
   return stores.get(file);

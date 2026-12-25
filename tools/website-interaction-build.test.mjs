@@ -96,3 +96,55 @@ test('R8: the writer answers the opening and the director confirms before '
   assert.ok(tasks.some((x) => /confirmed \(data[\s\S]*I light the pressed/
     .test(x)), 'the confirmed words are not in the prompt task');
 });
+
+const press = { ...planned, plan: { ...planned.plan, behaviours: [{ id: 'o',
+  trigger: 'press', target: 'main' }] } };
+/** A build whose director scores `score`; `code(n)`: what the browser
+ * check finds on the n-th page. */
+const trialRun = (t, score, code) => {
+  let pages = 0;
+  const { ctx, dir } = scratch(t);
+  const shot = path.join(dir, 'shot.png');
+  fs.writeFileSync(shot, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+  const draft = stepAsk(async () => ({ text: GOOD, costUsd: 0 }));
+  const ask = async (r) => {
+    const say = (text) => ({ text, costUsd: 0 });
+    if (r.task.startsWith('These are frames')) {
+      return say(JSON.stringify({ score, adjustments: [{ what: 'flat',
+        where: 'press', rule: 'idea' }] }));
+    }
+    if (r.task.startsWith('Rule on')) {
+      return say('{"proceed":false,"words":"our team takes it"}');
+    }
+    if (r.task.startsWith('Say in one line')) return say('I have it.');
+    return draft(r);
+  };
+  const make = buildMaker({ live: true, ask, read, premake: openGate(),
+    jobsRoot: dir, loop: config(false), clip: async () => [],
+    qa: async () => [], harden: false, interaction: async () => press,
+    film: async () => [shot], interact: async () => code(pages += 1) });
+  const talks = () => fs.readdirSync(dir, { recursive: true })
+    .filter((f) => f.endsWith(path.join('interaction-trial', 'talks.json')))
+    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+  return { make: () => make(ctx), talks };
+};
+
+test('R5: the pages run out with the trial talk open: the manager rules',
+  async (t) => {
+    const r = trialRun(t, 70, (n) => (n === 1 ? []
+      : ['interaction: a press that does nothing']));
+    const got = await r.make();
+    assert.equal(got.ok, false);
+    const [talk] = r.talks();
+    assert.equal(talk.state, 'confirmed');
+    assert.equal(talk.turns.filter((x) => x.kind === 'ruling').length, 1);
+  });
+
+test('R5: the build record keeps the trial talk', async (t) => {
+  const r = trialRun(t, 95, () => []);
+  const got = await r.make();
+  assert.ok(got.records, got.message);
+  const [talk] = got.records[0].talks;
+  assert.equal(talk?.channel, 'interaction-trial');
+  assert.equal(talk.state, 'confirmed');
+});
