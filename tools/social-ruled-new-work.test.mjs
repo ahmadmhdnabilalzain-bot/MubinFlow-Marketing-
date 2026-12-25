@@ -47,15 +47,27 @@ const READ = { myBusiness: true, clearInThree: true, coverShows: true,
 const onRuled = (task) => (task.includes('Loaves at 6.') ? READ
   : { ...READ, offerClear: false });
 
-const film = (rewrite, buyer = onRuled) => {
+// what the one who asked says of the new work
+const YES = { settled: true, words: 'That is what I asked for.' };
+const NO = { settled: false, words: 'The hour is still not there.' };
+const asksCheck = (q) => q.task.includes('Confirm or not');
+
+const film = (rewrite, buyer = onRuled, check = YES) => {
   const w = { got: { script: script('Bread by 6.'), base: '',
     reading: { myBusiness: false } }, tasks: [] };
   const write = async (task) => { w.tasks.push(task);
     const got = rewrite(task);
     return typeof got === 'string' ? got : JSON.stringify(got); };
+  w.checks = [];
   w.run = () => settleScript({ got: w.got, brief, write, save: () => {},
-    ask: async (q) => (q.task.includes('<post>') ? json(buyer(q.task))
-      : verdict(q)) });
+    ask: async (q) => {
+      if (q.task.includes('<post>')) return json(buyer(q.task));
+      if (!asksCheck(q)) return verdict(q);
+      w.checks.push(q.task);
+      return json(check);
+    } });
+  w.said = () => w.got.talks[0].turns
+    .filter((t) => t.by === 'creative-director').at(-1)?.text;
   w.ruled = () => w.tasks.filter((t) => t.includes(RULING)).length;
   return w;
 };
@@ -90,11 +102,15 @@ const ideas = (tag) => ({ ideas: [1, 2, 3, 4].map((n) => ({
   opens: { who: 'buyer', at: 'workplace' } })) });
 
 /** `onRuling`: what the writer gives once it is handed the ruling. */
-const choice = (onRuling, onNew = 1) => {
+const choice = (onRuling, onNew = 1, check = YES) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'idea-ruled-'));
-  const w = { tasks: [], picks: 0 };
+  const w = { tasks: [], picks: 0, checks: 0 };
   const talks = () => fileTalks(path.join(dir, 'talks.json'));
   const ask = async (q) => {
+    if (asksCheck(q)) {
+      w.checks += 1;
+      return json(check);
+    }
     if (q.task.includes('<ideas>')) {
       w.picks += 1;
       return json(q.task.includes('ruled line')
@@ -188,9 +204,48 @@ test('ideas: new ones the buyer takes none of: held, not acted',
     assert.equal(talk.acted, undefined);
     assert.equal(talkProblems([talk]).length, 1);
     assert.match(talk.work.left, /it names the hour/);
-    // a second run has the second try, and there is no third
-    await assert.rejects(w.run(), /ruling/);
+    // a no is final: no new round
     const bought = [w.tasks.length, w.picks];
     await assert.rejects(w.run(), /ruling/);
     assert.deepEqual([w.tasks.length, w.picks], bought);
   });
+
+test('film: the asker checks the new script in its own words', async () => {
+  const w = film((task) => script(task.includes(RULING)
+    ? 'Loaves at 6.' : 'Bread by 6.'));
+  await w.run();
+  assert.equal(w.checks.length, 1);
+  assert.match(w.checks[0], /Loaves at 6\./);
+  assert.equal(w.said(), YES.words);
+});
+
+for (const [name, check, asks] of [['says no', NO, 1], ['is silent', {}, 3]]) {
+  test(`film: an asker who ${name} holds it, with no new round`, async () => {
+    const w = film((task) => script(task.includes(RULING)
+      ? 'Loaves at 6.' : 'Bread by 6.'), onRuled, check);
+    for (let n = 0; n < 3; n += 1) await w.run();
+    assert.deepEqual([w.checks.length, w.ruled()], [asks, 1]);
+    assert.equal(w.got.script.caption, 'Bread by 6.');
+    assert.equal(scriptHolds(w.got).length, 1);
+    assert.equal(w.got.talks[0].acted, undefined);
+    assert.match(w.said(), /still not there|no answer/);
+  });
+
+  test(`ideas: an asker who ${name} holds it, with no new round`, async () => {
+    const w = choice(ideas('ruled'), 1, check);
+    await assert.rejects(w.run(), /ruling/);
+    const bought = [w.tasks.length, w.picks, w.checks];
+    await assert.rejects(w.run(), /ruling/);
+    assert.deepEqual([w.tasks.length, w.picks, w.checks], bought);
+    assert.equal(w.checks, asks);
+    assert.equal(w.talks()[0].acted, undefined);
+  });
+}
+
+test('ideas: the asker\'s yes is on the talk in its own words', async () => {
+  const w = choice(ideas('ruled'));
+  await w.run();
+  assert.equal(w.checks, 1);
+  assert.ok(w.talks()[0].turns.some((t) => t.kind === 'confirm'
+    && t.by === 'creative-director' && t.text === YES.words));
+});

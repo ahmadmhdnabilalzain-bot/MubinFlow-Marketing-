@@ -88,9 +88,25 @@ export const onNewWork = (work, make) => Object.assign(async (order, t) => {
 const noted = (t, text, at) => ({ ...t,
   turns: [...t.turns, { by: t.to, kind: 'event', text, at }] });
 
-/** Files that nothing came of one try; the ruling stays not acted on. */
-const unmet = (t, at) => ({ ok: true, held: true,
-  talk: noted(t, NOTHING_NEW, at) });
+/** Files that nothing came of one try, and why where the try failed; the
+ * ruling stays not acted on. */
+const unmet = (t, why, at) => ({ ok: true, held: true,
+  talk: noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at),
+  ...(why ? { stop: why } : {}) });
+
+/** What stopped each counted try of the ruled work, from the talk's own
+ * record; a try with nothing filed after it died with its run. */
+export function failedTries(t) {
+  const out = [];
+  for (const { text } of t.turns) {
+    if (text === TRIED) out.push('the run stopped during it');
+    else if (out.length && text.startsWith(NOTHING_NEW)) {
+      out[out.length - 1] = text.slice(NOTHING_NEW.length).trim()
+        || 'nothing new came';
+    }
+  }
+  return out.map((why, i) => `try ${i + 1}: ${why}`).join('; ');
+}
 
 /** A ruling that does not stand: the maker does what it says (`act`, else
  * `again`; `act: null` where the ruling stops the work). What happened is
@@ -112,9 +128,7 @@ export async function carryOut(r, t, spec, at, file) {
       if (now !== t) await file(t);
       return LATER;
     }
-    if (said?.nothing) {
-      return { ...unmet(now, at()), ...(said.why ? { stop: said.why } : {}) };
-    }
+    if (said?.nothing) return unmet(now, said.why, at());
     const did = typeof said === 'string' ? { words: said.trim() }
       : { event: said?.event, words: said?.words };
     if (did.event || did.words) return r.marketingTalkActed(now, did, at());

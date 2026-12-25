@@ -28,7 +28,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { carryOut, ruling } from './talk-ruling.mjs';
+import { carryOut, failedTries, ruling } from './talk-ruling.mjs';
 import { unsettled, waits } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
@@ -49,12 +49,17 @@ export const TALK_CHARS = 6000;
 
 export { unsettled };
 
+const heldBy = (t) => {
+  if (!waits(t)) return `${t.state}, not confirmed`;
+  const tries = failedTries(t);
+  return `ruled and not acted on${tries ? ` (${tries})` : ''}`;
+};
+
 /** Why talks still hold the work; [] when every one is confirmed. */
 export const talkProblems = (talks) => (!Array.isArray(talks)
   ? ['no talks on the record: nothing was confirmed']
   : talks.filter(unsettled)
-    .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${waits(t)
-      ? 'ruled and not acted on' : `${t.state}, not confirmed`}`));
+    .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${heldBy(t)}`));
 
 /** What `file` keeps; `empty` where there is none. A file that cannot
  * be read may hold a talk, so nothing starts over on it. */
