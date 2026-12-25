@@ -53,6 +53,8 @@ export function fakeCommand(say, seen, opener) {
 export function openTalkWorld(root = fs.mkdtempSync(path.join(os.tmpdir(),
   'open-talk-'))) {
   const job = 'INT-open-talk';
+  // stand-in calls cost nothing: their lines stay out of spend/
+  process.env.MF_SPEND_ROOT ??= path.join(root, 'spend');
   const dir = jobDir(root, job);
   const seen = [];
   const run = async (say, step = 'web-copy',

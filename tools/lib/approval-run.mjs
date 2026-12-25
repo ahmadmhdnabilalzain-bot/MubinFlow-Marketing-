@@ -188,12 +188,12 @@ async function afterHold(run, seat, opts) {
   return ok ? end('signed-off') : end('held', { secondStop: true });
 }
 
-/** A talk left open by an earlier run is answered by what stands now. */
+/** A talk left open by an earlier run is answered by what stands now. A
+ * matter handed up waits for the seat above's own words. */
 async function takenUp(run) {
   for (const t of heldTalks(run.talks, run.artifact)) {
-    if (t.state !== 'open') continue;
-    const colleague = t.channel === 'approval-consult'
-      && !t.id.includes(':up:');
+    if (t.state !== 'open' || t.id.includes(':up:')) continue;
+    const colleague = t.channel === 'approval-consult';
     const a = colleague && await askConsult(run, t.asker,
       { seat: t.to, question: t.turns.at(-1).text });
     await answered(run, t, a ? (a.reasons ?? []).join('; ') || a.stance
