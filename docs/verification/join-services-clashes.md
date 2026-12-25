@@ -10,8 +10,8 @@ last section; the rest of that head is not replayed.
 
 ## Deleted on one side: stays deleted (32)
 
-- The eight removed agents' `agent.md`, and
-  `knowledge-index/business-kit-designer.json`.
+- The eight removed agents' `agent.md`, and the one knowledge index
+  file of theirs.
 - `skills/cro-specialist/checklists/test-readout-review.md` and 18 files
   in `skills/document-shapes/`.
 - `packages/package-plan/tests/live.test.ts`,

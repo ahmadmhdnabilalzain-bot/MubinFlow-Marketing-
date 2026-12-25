@@ -37079,6 +37079,24 @@
    ]
   },
   {
+   "id": "org/talk-channels.json:1086",
+   "file": "org/talk-channels.json",
+   "line": 1086,
+   "words": [
+    "\"why\": \"the walks' stand-in for the model: it refuses or ",
+    "passes a call\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/talk-alarm.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/talk-channel",
+     "s.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "org/template-verdicts.json:305",
    "file": "org/template-verdicts.json",
    "line": 305,

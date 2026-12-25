@@ -4,6 +4,7 @@
 // judge of a social film, a carousel, a website, a logo and an ad, and
 // searches it for every card of that service.
 //   node tools/rule-reach.mjs [--write]
+import 'tsx';
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";

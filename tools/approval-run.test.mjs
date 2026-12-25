@@ -31,7 +31,8 @@ test('4rd: a seat sends it back with reasons, then approves', async () => {
   const r = await approve({ artifact: A, matrix, agents,
     rework: async (a, reasons, seat) => sent.push({ a, reasons, seat }),
     ask: script({ 'review:creative-director': [
-      v('return', { reasons: ['the story is thin'] }), v('approve')] }) });
+      v('return', { reasons: ['the story is thin'] }), v('approve')],
+    'answer:graphic-designer': [words()] }) });
   assert.equal(r.status, 'signed-off');
   assert.equal(r.by, 'creative-director');
   assert.deepEqual(sent, [{ a: A, reasons: ['the story is thin'],
@@ -101,8 +102,11 @@ test('4rd: doubt escalates; three returns escalate', async () => {
     'confirm:creative-director': [took()] }) });
   assert.equal(d.by, 'managing-director');
   const t = await approve({ artifact: A, matrix, agents, ask: script({
-    'review:creative-director': [v('return'), v('return'), v('return')],
-    'review:managing-director': [v('approve')] }) });
+    // three returns, and its own last reading of the maker's answers
+    'review:creative-director': [v('return'), v('return'), v('return'),
+      v('approve')],
+    'review:managing-director': [v('approve')],
+    'answer:graphic-designer': [words(), words(), words()] }) });
   assert.equal(t.by, 'managing-director');
   assert.equal(t.records.filter((x) => x.kind === 'return').length, 3);
   assert.match(t.records.find((x) => x.kind === 'escalation').reasons[0],
