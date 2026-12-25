@@ -46,11 +46,14 @@ export const LATER = null;
 export const TALK_CHARS = 6000;
 
 /** Why talks still hold the work; [] when every one is confirmed. */
+const waits = (t) => t.state === 'confirmed' && t.stands === false
+  && !t.acted;
+
 export const talkProblems = (talks) => (!Array.isArray(talks)
   ? ['no talks on the record: nothing was confirmed']
-  : talks.filter((t) => t.state !== 'confirmed')
-    .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${t.state}, not `
-      + 'confirmed'));
+  : talks.filter((t) => t.state !== 'confirmed' || waits(t))
+    .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${waits(t)
+      ? 'ruled and not acted on' : `${t.state}, not confirmed`}`));
 
 /** What `file` keeps; `empty` where there is none. A file that cannot
  * be read may hold a talk, so nothing starts over on it. */
@@ -222,15 +225,19 @@ async function ruling(r, t, spec, at) {
     + 'not; the talk is kept');
 }
 
+const STOPPED = 'The ruling does not let this version stand: it is not '
+  + 'taken on as it is.';
+
 /** A ruling that does not stand: the maker does what it says (`act`, else
- * `again`; `act: null` where the ruling stops the work). */
+ * `again`; `act: null` where the ruling stops the work). What happened is
+ * filed; a maker that returns nothing has not acted, and the work holds. */
 async function carryOut(r, t, spec, at) {
   const act = spec.act === undefined ? spec.again : spec.act;
   const order = t.turns.findLast((x) => x.kind === 'ruling').text;
-  const said = act ? await act(order, t) : { event: undefined };
-  if (said === LATER) return LATER;
-  return r.marketingTalkActed(t, typeof said === 'string' ? { words: said }
-    : { event: said?.event, words: said?.words }, at());
+  const said = act ? await act(order, t) : { event: STOPPED };
+  const did = typeof said === 'string' ? { words: said.trim() }
+    : { event: said?.event, words: said?.words };
+  return did.event || did.words ? r.marketingTalkActed(t, did, at()) : LATER;
 }
 
 /** The answerer's turn. What the code knows of its act is an event line;

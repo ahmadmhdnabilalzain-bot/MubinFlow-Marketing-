@@ -138,7 +138,8 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
       return left.length === 0 ? up.reread(t)
         : { settled: false, words: left.join('; ') };
     },
-    again: mend, ...up, save });
+    // a fault ruled not to stand is mended once more before going on
+    again: mend, ...up, act: mend, save });
 }
 
 /** The answerer's tries are spent, `fact` (code's own, an event): an open
