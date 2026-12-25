@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readComment } from '../lib/comment-reading.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const READING = JSON.stringify({ changes_piece: true,
   about_piece: ['make the photo bigger'] });
@@ -32,5 +33,5 @@ export default async function probe() {
     }) }), /maker run failed/);
   return { block: talkProblems(keep.talks),
     confirmed: (await run(() => verdict(true)))[0],
-    third: (await run(() => verdict(false)))[0] };
+    third: (await step(() => run(() => verdict(false))))[0] };
 }

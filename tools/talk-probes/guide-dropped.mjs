@@ -9,6 +9,7 @@ import { fillGaps } from '../lib/action-gaps.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const GAP = { action: 'voice-over', is: 'a voice over', why: 'no guide' };
 
@@ -45,7 +46,7 @@ async function run(settled) {
 
 export default async function probe() {
   const confirmed = await run(true);
-  const third = await run(false);
+  const third = await step(() => run(false));
   return { block: talkProblems([{ ...confirmed, state: 'open' }]), confirmed,
     third };
 }

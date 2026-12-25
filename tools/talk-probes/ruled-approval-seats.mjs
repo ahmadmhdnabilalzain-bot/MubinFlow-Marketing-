@@ -5,12 +5,18 @@ import { approve } from '../lib/approval-run.mjs';
 import { counted } from './calls.mjs';
 import { matrix } from './approval-kit.mjs';
 import fs from 'node:fs';
+import { step } from './plant.mjs';
+import { talkProblems } from '../lib/talks.mjs';
 
 const root = new URL('../..', import.meta.url).pathname;
 const agents = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'))
   .agents.map((a) => a.id);
 const consult = { verdict: 'consult', reasons: ['one doubt'],
   consult: { seat: 'copywriter', question: 'Is the tone right?' } };
+
+/** An approval the flow holds, with what its talks still wait for. */
+const heldWords = (talks) => (r) => (r.status === 'held'
+  ? `held: ${talkProblems(talks).join('; ')}` : '');
 
 export default async function probe() {
   let readings = 0;
@@ -36,11 +42,12 @@ export default async function probe() {
     return { text: JSON.stringify(said()), model: a.model, costUsd: 0 };
   });
   const talks = [];
-  await approve({ artifact: 'copy-deliverable', matrix, agents, talks,
+  await step(() => approve({ artifact: 'copy-deliverable', matrix, agents,
+    talks,
     ask: seatAsk({ root, docOf: () => 'The hero line.', call,
       // a stand-in picture: the seats of a visual piece must see one
       look: async () => [{ name: 'page.png', type: 'image/png',
         bytes: Buffer.from('png') }] }),
-    rework: async () => {} });
+    rework: async () => {} }), heldWords(talks));
   return { third: talks[0] };
 }

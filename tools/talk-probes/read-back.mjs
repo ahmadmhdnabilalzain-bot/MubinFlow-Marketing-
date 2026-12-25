@@ -9,6 +9,7 @@ import { factsOf, readBack, readBackHolds }
   from '../lib/read-back.mjs';
 import { pageOf } from '../lib/readback-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 function order() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'read-back-'));
@@ -43,7 +44,8 @@ export default async function probe() {
     status: 'awaiting-client', talks: held.talks, diff: [], faults: [] } },
   'concept');
   const good = await run(verdict(true));
-  const never = await run(verdict(false));
+  const never = await step(() => run(verdict(false)),
+    (o) => readBackHolds(o, 'concept').join('; '));
   return { block, confirmed: good.readBack.talks[0],
     third: never.readBack.talks[0] };
 }

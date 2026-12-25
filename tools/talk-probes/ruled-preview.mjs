@@ -6,6 +6,7 @@ import path from 'node:path';
 import { previewTalk } from '../lib/preview-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
+import { step } from './plant.mjs';
 
 export default async function probe() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-preview-'));
@@ -17,9 +18,10 @@ export default async function probe() {
   });
   const talk = previewTalk({ dir, job: 'INT-x', concept: 'a', ask });
   for (let round = 1; round <= 4; round += 1) {
-    await talk.heard({ bytes: Buffer.from(`p${round}`), round, passed: false,
+    await step(() => talk.heard({ bytes: Buffer.from(`p${round}`), round,
+      passed: false,
       plain: ['cut off'], judged: 'The hand is cut off.',
-      prompt: 'A hand holding a cup.' }).catch((e) => e);
+      prompt: 'A hand holding a cup.' })).catch((e) => e);
   }
   const file = path.join(dir, 'talks.json');
   const got = JSON.parse(fs.readFileSync(file, 'utf8'));

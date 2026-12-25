@@ -10,7 +10,7 @@ import { writeSync } from 'node:fs';
 
 export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
 export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
-  refused: 0, files: new Set(),
+  refused: 0, step: undefined, files: new Set(),
   at: new Set() };
 
 // a ruling's call site is many awaits down
@@ -90,12 +90,30 @@ function counted() {
   process.exit(0);
 }
 
+/** Who was asked to confirm: the seat by name, else what the call says. */
+const sideOf = ([q], loose) => (typeof q === 'string' ? q
+  : q?.role ?? q?.agent ?? q?.seat ?? loose);
+
 /** A yes or no to "have you this ruling", however the seat shapes it and
  * whichever code asked. */
 function asksHave(v, given, asked) {
   const said = json(textOf(v)) ?? (typeof v === 'object' ? v : null);
   return typeof said?.confirmed === 'boolean'
     && (asked || /confirmed|"have"/.test(given));
+}
+
+/** What the step of a probe did after its ruling: `fn` is the flow's own
+ * call, `read` the words its gate holds it with ('' where it went on). A
+ * call that throws is a step held, in its words. */
+export async function step(fn, read = () => '') {
+  try {
+    const got = await fn();
+    seen.step = String(await read(got) ?? '');
+    return got;
+  } catch (e) {
+    seen.step = String(e.message || e);
+    throw e;
+  }
 }
 
 /** `fn` under the plant; itself where nothing is planted. Under `same`
@@ -114,7 +132,7 @@ export function plant(fn) {
     const out = (v) => {
       const have = unhad() ? asksHave(v, given, asked)
         : asked && typeof json(textOf(v))?.confirmed === 'boolean';
-      if (have && unhad()) return refusing(v, loose);
+      if (have && unhad()) return refusing(v, sideOf(a, loose));
       // unhad0: the same standing ruling, confirmed by both
       const made = turned(v, files);
       if (made !== v || have) return made;

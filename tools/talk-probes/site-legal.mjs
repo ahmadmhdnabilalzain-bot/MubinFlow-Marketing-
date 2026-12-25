@@ -11,6 +11,7 @@ import path from 'node:path';
 import { legalChanges } from '../lib/site-legal-offer.mjs';
 import { siteTalkProblems } from '../lib/site-talk.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const facts = { legal: { terms: { ar: GONE } }, live: ['Flow - Brokers'],
   products: [], offerWords: 'Brokerage work.' };
@@ -42,7 +43,7 @@ export default async function probe() {
   const good = await run(verdict(true));
   assert.equal((await good.done)[0].to, CUT);
   const never = await run(verdict(false));
-  await never.done;
+  await step(() => never.done);
   return { block: siteTalkProblems(lost.ctx.order, 'website-copy'),
     confirmed: good.ctx.order.talks[0], third: never.ctx.order.talks[0] };
 }

@@ -8,6 +8,7 @@ import { deps, scratch } from '../lib/interaction-testkit.mjs';
 import { interactionStep } from '../lib/website-interaction.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends } from './version-kit.mjs';
+import { step } from './plant.mjs';
 
 async function run(review, rule) {
   const t = ends();
@@ -28,7 +29,8 @@ export default async function probe() {
   assert.equal(lost.got.ok, false);
   const good = await run(() => ({ score: 95, adjustments: [] }));
   assert.equal(good.got.ok, true, good.got.message);
-  const never = await run(low);
+  const never = await step(() => run(low),
+    (n) => (n.got.ok ? '' : n.got.message));
   assert.equal(never.got.ok, false);
   return { block: talkProblems(lost.talks), confirmed: good.talk,
     third: never.talk };

@@ -9,6 +9,7 @@ import { loopConfig } from '../lib/gen-loop-config.mjs';
 import { trialOf } from '../lib/interaction-trial.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, upWords } from './version-kit.mjs';
+import { step } from './plant.mjs';
 
 const PLAN = { plan: {}, behaviours: [] };
 
@@ -53,7 +54,7 @@ export default async function probe() {
   const good = await run(95, 1);
   assert.deepEqual(good.faults, []);
   // three pages bring the ruling; the fourth is a later build's
-  const never = await run(60, 4);
+  const never = await step(() => run(60, 4), (n) => n.faults.join('; '));
   assert.match(never.faults.join(), /ruling stops/);
   return { block: talkProblems(open.talks), confirmed: good.talks[0],
     third: never.third };

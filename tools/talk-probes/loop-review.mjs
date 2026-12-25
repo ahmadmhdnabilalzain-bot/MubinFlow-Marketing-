@@ -6,6 +6,7 @@ import { generate } from '../lib/gen-loop.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { config, fakeModel, fakeRender, job }
   from '../lib/gen-loop-testkit.mjs';
+import { step } from './plant.mjs';
 
 const run = (over) => generate(job(), { config: config(false),
   model: counted(fakeModel(over)), render: fakeRender() });
@@ -18,7 +19,7 @@ export default async function probe() {
   const good = await run({ confirm: verdict(true) });
   const open = { ...good.record, talks: good.record.talks.map((t) =>
     ({ ...t, state: 'answered' })) };
-  const never = await run({ confirm: verdict(false) });
+  const never = await step(() => run({ confirm: verdict(false) }));
   return { block: recordProblems(open, good.content),
     confirmed: good.record.talks[0], third: never.record.talks[0] };
 }

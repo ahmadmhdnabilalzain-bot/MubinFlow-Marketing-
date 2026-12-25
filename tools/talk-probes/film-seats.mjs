@@ -5,6 +5,7 @@ import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { scriptHolds, settleScript } from '../lib/social-film-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   positioning: { buyer: { say: 'A cafe owner in Sharjah' },
@@ -65,6 +66,6 @@ export default async function probe() {
   await good.done;
   assert.deepEqual(scriptHolds(good.got), []);
   const never = run({ content: false });
-  await never.done;
+  await step(() => never.done, () => scriptHolds(never.got).join('; '));
   return { block, confirmed: good.got.talks[0], third: never.got.talks[0] };
 }

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { openTalkWorld } from '../lib/open-talk-testkit.mjs';
 import { folderTalkProblems } from '../lib/talk-gate.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const ASK = JSON.stringify({ ask: { to: 'web-developer',
   question: 'How long may the hero line be on a phone?' } });
@@ -38,6 +39,6 @@ export default async function probe() {
   const block = folderTalkProblems(good.dir);
   await good.run(counted(seats(true)));
   const never = openTalkWorld();
-  await never.run(counted(seats(false)));
+  await step(() => never.run(counted(seats(false))));
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

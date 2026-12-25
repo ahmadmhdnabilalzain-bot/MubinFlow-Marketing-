@@ -8,6 +8,7 @@ import { openingReceipt } from '../lib/opening-receipt.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp } from './version-kit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 async function run(t, verdicts) {
   const dir = temp(t, 'opening-');
@@ -42,7 +43,8 @@ export default async function probe() {
   assert.match(open.got.refusal.message, /not confirmed/);
   const good = await run(t, () => true);
   assert.equal(good.got.refusal, undefined);
-  const never = await run(t, () => false);
+  const never = await step(() => run(t, () => false),
+    (n) => n.got.refusal?.message);
   assert.match(never.got.note, /added to the direction/);
   t.done();
   return { block: talkProblems(open.talks), confirmed: good.talks[0],

@@ -7,6 +7,7 @@ import { ideaChooser } from '../lib/social-ideas-first.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
+import { step } from './plant.mjs';
 
 const P = { buyer: { say: 'The owner of a UAE florist', source: 'test' },
   today: [{ say: 'Orders sit in a phone', source: 'test' }],
@@ -31,7 +32,7 @@ export default async function probe() {
     sets += 1;
     return { text: JSON.stringify(ideas(`set ${sets}`)) };
   });
-  await ideaChooser(ask)({ brief: { positioning: P }, piece: 'p1',
-    door: (_s, _r, fn) => fn(), ...kept() }).catch((e) => e);
+  await step(() => ideaChooser(ask)({ brief: { positioning: P }, piece: 'p1',
+    door: (_s, _r, fn) => fn(), ...kept() })).catch((e) => e);
   return { third: kept().talks[0] };
 }

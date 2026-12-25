@@ -13,6 +13,7 @@ import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { inOrder, read, session } from '../lib/make-testkit.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const maker = (input) => session(counted(async (r) => {
   const doc = input();
@@ -68,7 +69,8 @@ export default async function probe() {
   // the distinctness judge never is: three rounds, then the ruling. The
   // maker here submits faults unchecked (a test-only switch), so each
   // revision reaches the judge again
-  const never = await unchecked(() => run('talk-up', ['approved'], true));
+  const never = await step(() => unchecked(() => run('talk-up',
+    ['approved'], true)), (x) => (x.r.code ? x.r.out : ''));
   assert.match(never.r.out, /make-ruled-out/);
   return { block: recordProblems({ version: 1, talks: stuck.talks }),
     confirmed: good1.talks[0], third: never.talks[0] };

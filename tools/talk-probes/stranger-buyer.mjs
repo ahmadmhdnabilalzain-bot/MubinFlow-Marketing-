@@ -10,6 +10,7 @@ import { judgingDoors } from '../lib/social-order-judge.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   languages: ['en'], positioning: { buyer: { say: 'A cafe owner' },
@@ -74,6 +75,6 @@ export default async function probe() {
   const good = await run({ takes: 1 });
   assert.equal((await good.done).left, undefined);
   const never = await run({ takes: 99 });
-  assert.ok((await never.done).left);
+  assert.ok((await step(() => never.done)).left);
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

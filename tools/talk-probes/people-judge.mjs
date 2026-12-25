@@ -11,6 +11,7 @@ import { looksRealDoor, shotsLookMade }
   from '../lib/social-genfilm-people.mjs';
 import { FORM } from '../lib/talk-say.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 /** `real(n)`: whether the judge believes take n. */
 async function run(real, takes) {
@@ -45,6 +46,7 @@ async function run(real, takes) {
 export default async function probe() {
   const good = await run((n) => n > 1, 2);
   const stuck = await run(() => false, 1);
-  const never = await run(() => false, 4);
+  const never = await step(() => run(() => false, 4),
+    (r) => r.open.join('; '));
   return { block: stuck.open, confirmed: good.talk, third: never.talk };
 }

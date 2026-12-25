@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
+import { talkProblems } from '../lib/talks.mjs';
 
 const BAD = 'marked live';
 const SECTIONS = [{ id: 's/rules', sha: 'x', listed: ['a.md'],
@@ -37,7 +39,9 @@ export default async function probe() {
     throw new Error('the writer run failed');
   }), /writer run failed/);
   const good = await got(run(async (d) => d.replace(BAD, 'ready')));
-  const never = await got(run(async (d) => d));
+  const never = await step(() => got(run(async (d) => d)), (r) => r.status
+    === 'blocked' && `blocked: ${talkProblems(r.talks).join('; ')}`
+    || '');
   // the record gate on the same read, its talk filed unfinished
   const open = good.talks.map((t) => ({ ...t, state: 'answered' }));
   const gate = (talks) => recordProblems({ version: 2,

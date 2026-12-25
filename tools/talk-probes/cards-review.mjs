@@ -8,6 +8,7 @@ import { MODELS, ownOrder } from '../lib/cards-test-kit.mjs';
 import { rankSystem } from '../lib/concept-select.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 /** The ranker never passes the card with this headline once reviewing. */
 function marking(order, low) {
@@ -35,7 +36,8 @@ export default async function probe() {
     ask: counted(marking(order, low)) });
   const good = await run();
   const victim = good.kept[0];
-  const never = await run(victim.filled.headline);
+  const never = await step(() => run(victim.filled.headline),
+    (r) => (r.status === 'held' ? r.reasons.join('; ') : ''));
   const open = { rounds: 1, seats: [], gateDropped: [], readerDropped: [],
     judgeDropped: [], costUsd: 0, talks: good.talks.map((t) =>
       ({ ...t, state: 'answered' })) };

@@ -16,6 +16,8 @@ import {
   workdir, write, writesRead,
 } from '../lib/make-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
+import { talkProblems } from '../lib/talks.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '../..');
@@ -48,7 +50,8 @@ async function run(name, steps) {
       writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\nOk.')));
     await make(file, 'client-brief', opts, inOrder(...steps(read(file))));
     const at = path.join(w.dir, 'docs', 'client-brief-signoff-talks.json');
-    return { order: read(file), talks: JSON.parse(fs.readFileSync(at,
+    const exit = process.exitCode ?? 0;
+    return { exit, order: read(file), talks: JSON.parse(fs.readFileSync(at,
       'utf8')) };
   } finally {
     console.log = log;
@@ -67,7 +70,7 @@ export default async function probe() {
     says('{"settled":true,"words":"my points are met"}')]);
   // three returns move the sign-off up: the seat above passes it, and the
   // one who returned it is still not content
-  const never = await run('talk-make-up', (o) => [...round(o, 1),
+  const never = await step(() => run('talk-make-up', (o) => [...round(o, 1),
     ...round(o, 2), ...round(o, 3),
     submits(briefInput(o, 'for-review', 4, [fixed('s3-1')])),
     signs('demo-bakery', 'client-brief', 'pass', 4, ['s3-1']),
@@ -76,7 +79,8 @@ export default async function probe() {
     // a mended maker is run again on the ruling
     submits(briefInput(o, 'for-review', 5)),
     says('{"settled":true,"words":"Seen."}'),
-    signs('demo-bakery', 'client-brief', 'pass', 5)]);
+    signs('demo-bakery', 'client-brief', 'pass', 5)]), (n) => (n.exit
+    ? talkProblems(n.talks).join('; ') || 'exit 1' : ''));
   const rec = good.order.records.findLast((r) => r.talks);
   const block = recordProblems(good.order, [{ ...rec, talks: rec.talks
     .map((t) => ({ ...t, state: 'answered' })) }], agents);

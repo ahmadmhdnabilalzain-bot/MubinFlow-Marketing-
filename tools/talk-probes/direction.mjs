@@ -10,6 +10,7 @@ import { makeDirections } from '../lib/social-directions.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const THREE = JSON.stringify({ pick: 1, options: [
   { say: 'Bread arrives before the first guest sits down', why: 'Mornings' },
@@ -44,6 +45,6 @@ export default async function probe() {
   const good = run({ takes: 1 });
   await good.done;
   const never = run({ takes: 99 });
-  await never.done;
+  await step(() => never.done);
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

@@ -6,33 +6,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFile } from 'node:child_process';
+import { planted as run, ROOT, rows } from './lib/talk-rows.mjs';
 import { ruledSites } from './lib/talk-ruled-sites.mjs';
 import { waitFaults } from './lib/talk-waits.mjs';
 
-const ROOT = new URL('..', import.meta.url).pathname;
-const RUN = path.join(ROOT, 'tools/talk-probes/plant-run.mjs');
-const IDS = JSON.parse(fs.readFileSync(path.join(ROOT,
-  'org/talk-channels.json'), 'utf8')).channels
-  .filter((r) => r.road === 'tools' && r.built && r.rounds !== 0)
-  .map((r) => r.id);
-// cases for ruled talks that no channel probe goes through
-const CASES = ['approval-seats', 'arabic-gate', 'hand-over', 'talk-shelf',
-  'carried', 'brief-arabic', 'preview', 'field-repair', 'ideas',
-  'used'].map((n) => `ruled-${n}`);
-
-const run = (id, mode) => new Promise((done) => execFile(process.execPath,
-  ['--import', 'tsx', RUN, id], { cwd: ROOT, timeout: 600000,
-    maxBuffer: 2 ** 26, env: { ...process.env, TALK_PLANT: mode } },
-  (e, out) => {
-    const line = /^PLANT (.*)$/m.exec(out ?? '')?.[1];
-    done({ id, ...(line ? JSON.parse(line)
-      : { ruled: 0, files: [], error: String(e) }) });
-  }));
-
 async function all(mode) {
   const out = [];
-  const queue = [...IDS, ...CASES];
+  const queue = rows();
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (queue.length) out.push(await run(queue.shift(), mode));
   }));

@@ -5,6 +5,7 @@ import { upSeats } from '../lib/talk-seats.mjs';
 import { standinSeat } from '../lib/talk-standin.mjs';
 import { toTalk } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
+import { step } from './plant.mjs';
 
 export default async function probe() {
   const seat = counted(async (agent, task) => {
@@ -16,8 +17,9 @@ export default async function probe() {
   });
   const talks = [];
   const remake = counted(async () => 'I moved the ring.');
-  await clearCarried(['the ring is clipped'], { id: 'APP-1/held/x', talks,
+  await step(() => clearCarried(['the ring is clipped'], { id: 'APP-1/held/x',
+    talks,
     save: () => {}, up: upSeats(seat), remake,
-    look: async () => ['the ring is clipped'] }).catch((e) => e);
+    look: async () => ['the ring is clipped'] })).catch((e) => e);
   return { third: talks[0] };
 }

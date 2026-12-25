@@ -10,6 +10,7 @@ import { logoPairJudge } from '../lib/logo-pair.mjs';
 import { pairTalk } from '../lib/pair-talk.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, makerWords } from './version-kit.mjs';
+import { step } from './plant.mjs';
 
 const still = [{ name: 'a.png', bytes: new Uint8Array([1]) }];
 const side = (n) => ({ type: n, colour: n, layout: n, imagery: n,
@@ -35,11 +36,18 @@ async function run(ours) {
   return talks;
 }
 
+/** A judging command ends here: its exit code says if it stopped. */
+const ended = () => {
+  const code = process.exitCode;
+  process.exitCode = 0;
+  return code ? 'the command exits 1' : '';
+};
+
 export default async function probe() {
   const open = await run([4]);
   const good = await run([4, 9]);
   assert.equal(good.length, 1);
-  const never = await run([4, 4, 4, 4]);
+  const never = await step(() => run([4, 4, 4, 4]), ended);
   assert.equal(never.length, 1);
   return { block: talkProblems(open), confirmed: good[0], third: never[0] };
 }

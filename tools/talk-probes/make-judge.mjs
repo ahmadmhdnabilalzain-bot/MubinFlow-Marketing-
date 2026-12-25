@@ -7,6 +7,7 @@ import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { config, fakeModel } from '../lib/gen-loop-testkit.mjs';
 import { pictureJob } from '../lib/judge-probe-job.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const judged = (c) => c.task.includes('--- the made thing ---');
 const review = (c) => JSON.stringify({ adjustments: judged(c)
@@ -32,7 +33,7 @@ export default async function probe() {
   const lost = () => { throw new Error('the judge run failed'); };
   await assert.rejects(run(lost, true), /judge run failed/);
   const good = await run(verdict(true), true);
-  const never = await run(verdict(false), true);
+  const never = await step(() => run(verdict(false), true));
   const { record } = good.made;
   const open = { ...record, talks: record.talks.map((t) =>
     ({ ...t, state: 'answered' })) };

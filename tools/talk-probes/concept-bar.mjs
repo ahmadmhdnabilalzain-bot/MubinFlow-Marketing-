@@ -11,6 +11,7 @@ import { JUDGE_SYSTEM } from '../lib/bar-judge.mjs';
 import { EDIT_SYSTEM } from '../lib/edit-pass.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const five = [1, 2, 3, 4, 5].map((n) => ({
   headline: `Bread number ${n} of the morning`, lead: 'Fresh each day',
@@ -76,7 +77,7 @@ export async function run({ lifts, stands = true }) {
 
 export default async function probe() {
   const good = await run({ lifts: true });
-  const never = await run({ lifts: false });
+  const never = await step(() => run({ lifts: false }));
   const block = doneProblems({ done: true, talks: good.talks.map((t) =>
     ({ ...t, state: 'answered' })) });
   return { block, confirmed: good.talks[0], third: never.talks[0] };

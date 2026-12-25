@@ -4,6 +4,7 @@ import { confirmBrief } from '../lib/brief-arabic-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { AR } from '../lib/site-testkit.mjs';
+import { step } from './plant.mjs';
 
 const no = JSON.stringify({ settled: false, words: 'Not meant.',
   open: [{ id: 'line-1', why: 'says another thing' }] });
@@ -19,7 +20,8 @@ export default async function probe() {
   });
   const translate = counted(async () => ({ ar: [`${AR}.`] }));
   const kept = { talks: [], open: [] };
-  await confirmBrief({ id: 'x', lines: ['Offer'], ar: [AR], kept, ask,
-    translate, save: () => {}, seat: 'arabic-editor' }).catch((e) => e);
+  await step(() => confirmBrief({ id: 'x', lines: ['Offer'], ar: [AR], kept,
+    ask,
+    translate, save: () => {}, seat: 'arabic-editor' })).catch((e) => e);
   return { third: kept.talks[0] };
 }

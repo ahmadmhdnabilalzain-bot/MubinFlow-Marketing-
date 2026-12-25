@@ -12,6 +12,7 @@ import { fileSha } from '../lib/build-folder.mjs';
 import { buildMatchProblems } from '../lib/build-match.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step as told } from './plant.mjs';
 
 const put = (file, text) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -76,7 +77,9 @@ export default async function probe() {
   await step(never, 'differs');
   // the next step refuses, buys no build and files no second row
   const none = () => assert.fail('no build is left to buy');
-  assert.equal((await step(never, 'differs', none)).ok, false);
+  assert.equal((await told(() => step(never, 'differs', none), () =>
+    buildMatchProblems(read(never.file), 1, never.file).join('; '))).ok,
+  false);
   assert.deepEqual(read(never.file).approvals.filter((r) => r.kind === 'held')
     .map((r) => r.to), ['account-manager']);
   return { block: buildMatchProblems(read(held.file), 1, held.file),

@@ -10,6 +10,7 @@ import { runWire } from '../lib/concept-wire.mjs';
 import { EDIT_SYSTEM } from '../lib/edit-pass.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const five = (lead) => [1, 2, 3, 4, 5].map((n) => ({
   headline: `Bread number ${n} of the morning`, lead,
@@ -50,7 +51,7 @@ async function run(takes) {
 
 export default async function probe() {
   const good = await run((n) => n > 1);
-  const never = await run(() => false);
+  const never = await step(() => run(() => false));
   const block = doneProblems({ done: true, talks: good.talks.map((t) =>
     ({ ...t, state: 'answered' })) });
   return { block, confirmed: good.talks[0], third: never.talks[0] };

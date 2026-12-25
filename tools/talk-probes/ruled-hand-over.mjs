@@ -7,6 +7,7 @@ import { runHandOvers } from '../lib/hand-over.mjs';
 import { directorSignOff } from '../lib/visual-flow-make.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
+import { step } from './plant.mjs';
 
 export default async function probe() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-hand-'));
@@ -33,6 +34,7 @@ export default async function probe() {
     return { text: JSON.stringify({ 'website-copy': { usable: false,
       words: 'Which screen?' } }) };
   });
-  await runHandOvers(file, {}, { ask }).catch((e) => e);
+  await step(() => runHandOvers(file, {}, { ask }),
+    (got) => [got].flat().join('; ')).catch((e) => e);
   return { third: JSON.parse(fs.readFileSync(file, 'utf8')).talks[0] };
 }

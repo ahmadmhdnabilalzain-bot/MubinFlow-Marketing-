@@ -7,6 +7,7 @@ import { talkProblems } from '../lib/talks.mjs';
 import { memoryRecords }
   from '../../packages/worker-service/src/records.ts';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const LINE = { area: 'product', say: 'It sorts post', page: '1' };
 const LOST = { area: 'product', say: 'It files post too', page: '1' };
@@ -51,5 +52,5 @@ export default async function probe() {
   const state = await records.get('sheet-talks', `a/${filed.document.id}`);
   return { block: talkProblems(state.talks),
     confirmed: await run(seats((t) => t.includes('files post too'))),
-    third: await run(seats(() => false)) };
+    third: await step(() => run(seats(() => false))) };
 }

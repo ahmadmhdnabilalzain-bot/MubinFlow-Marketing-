@@ -10,6 +10,7 @@ import { fillGaps } from '../lib/action-gaps.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const GAP = { action: 'voice-over', is: 'a voice over', why: 'no guide' };
 
@@ -50,6 +51,6 @@ export default async function probe() {
   const good = run({ takes: 1 });
   assert.match((await good.done).block, /research seat answers/);
   const never = run({ takes: 99 });
-  await never.done;
+  await step(() => never.done);
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { usedRows } from '../lib/site-used.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
+import { step } from './plant.mjs';
 
 const AT = 'assessment-website@1';
 const DOUBT = JSON.stringify({ [AT]: { words: 'It names no menu.',
@@ -29,9 +30,9 @@ export default async function probe() {
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-used-')) };
   const ask = `add to \`used\` your own sentence for ${AT}: `
     + 'what you took from it';
-  await usedRows(ctx, { client: 'c1', store }, 'website-brief',
+  await step(() => usedRows(ctx, { client: 'c1', store }, 'website-brief',
     'account-manager', [ask],
-    { envelope: { builtFrom: [] }, body: { aim: 'show the menu first' } })
-    .catch((e) => e);
+    { envelope: { builtFrom: [] }, body: { aim: 'show the menu first' } }),
+  (got) => got?.hold).catch((e) => e);
   return { third: ctx.order.talks[0] };
 }

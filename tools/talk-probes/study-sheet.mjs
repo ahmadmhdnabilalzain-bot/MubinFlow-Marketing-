@@ -10,6 +10,7 @@ import path from 'node:path';
 import { studyReport } from '../lib/study-talk.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 // recorded stand-ins: the analyst's report and verdict, a sheet a watch,
 // and each seat's line on a ruling; `lost` fails the second watch
@@ -54,6 +55,7 @@ export default async function probe() {
   assert.equal((await good.done).text, 'The report.');
   assert.deepEqual(good.asked, [undefined, 'What is the hook?']);
   const never = run({ takes: 99 });
-  assert.match((await never.done).text, /## Ruling on the sheets/);
+  assert.match((await step(() => never.done)).text,
+    /## Ruling on the sheets/);
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

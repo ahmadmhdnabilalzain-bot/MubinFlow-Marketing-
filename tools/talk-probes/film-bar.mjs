@@ -9,6 +9,7 @@ import path from 'node:path';
 import { comparedWithBar, readBar } from '../lib/film-bar.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const lines = (pass) => Object.fromEntries(readBar().aspects.map((a) =>
   [a.id, { pass, seen: pass ? `${a.id} is met` : `${a.id} is missing` }]));
@@ -44,7 +45,7 @@ export default async function probe() {
   await one.run(true);
   const two = bench();
   for (let n = 0; n < 3; n += 1) {
-    assert.deepEqual(await two.run(false), { remake: true });
+    await step(() => two.run(false));
   }
   return { block, confirmed: one.talks()[0], third: two.talks()[0] };
 }

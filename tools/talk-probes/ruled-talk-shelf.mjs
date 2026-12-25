@@ -6,6 +6,8 @@ import path from 'node:path';
 import { judgeSeats, talkShelf } from '../lib/talk-shelf.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
+import { step } from './plant.mjs';
+import { talkProblems } from '../lib/talks.mjs';
 
 export default async function probe() {
   const { marketingTalkJudged } = await import(
@@ -22,5 +24,6 @@ export default async function probe() {
       open: 'Still crowded.', words: 'Still crowded.',
       mended: n > 1 ? 'I moved it.' : undefined }, seats);
   }
+  await step(() => third, (t) => talkProblems([t]).join('; '));
   return { third };
 }

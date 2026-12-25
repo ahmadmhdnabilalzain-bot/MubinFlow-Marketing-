@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { settleWishes, wishFaults } from '../lib/wish-checks.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const SEE = { say: 'Never use see.', ban: ['see'] };
 const BAD = { caption: 'Come and see it' };
@@ -41,7 +42,7 @@ export default async function probe() {
   await run(() => true, good);
   // the fourth mend, made on the ruling, is the first that keeps it
   const never = {};
-  await run((turn) => turn > 3, never);
+  await step(() => run((turn) => turn > 3, never));
   return { block: talkProblems(lost.talks), confirmed: good.talks[0],
     third: never.talks[0] };
 }

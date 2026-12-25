@@ -8,6 +8,7 @@ import { loopConfig } from '../lib/gen-loop-config.mjs';
 import { checkWithModules } from '../lib/own-module-step.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, upWords } from './version-kit.mjs';
+import { step } from './plant.mjs';
 
 const CODE = "export default function mount() { document.title = 'x'; }";
 const PLAN = { plan: {}, needsModule: [{ what: 'a lamp' }], behaviours: [] };
@@ -48,7 +49,8 @@ export default async function probe() {
   assert.match(lost.faults.join(), /reviewer run failed/);
   const good = await run(score(95));
   assert.deepEqual(good.faults, []);
-  const never = await run(score(60));
+  const never = await step(() => run(score(60)),
+    (n) => n.faults.join('; '));
   return { block: talkProblems(lost.talks), confirmed: good.talks[0],
     third: never.talks[0] };
 }

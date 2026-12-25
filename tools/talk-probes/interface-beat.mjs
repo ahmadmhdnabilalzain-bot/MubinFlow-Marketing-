@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileBeat } from '../interface-beat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, makerWords } from './version-kit.mjs';
+import { step } from './plant.mjs';
 
 const lost = (round) => ({ pair: 'p', date: `d${round}`, outcome: 'rival',
     rounds: [{ reason: 'no sign-in steps', outcome: 'rival' }] });
@@ -25,7 +26,15 @@ async function run(rounds, wins) {
   return talks[0];
 }
 
+/** A judging command ends here: its exit code says if it stopped. */
+const ended = () => {
+  const code = process.exitCode;
+  process.exitCode = 0;
+  return code ? 'the command exits 1' : '';
+};
+
 export default async function probe() {
   return { block: talkProblems([await run(1, false)]),
-    confirmed: await run(1, true), third: await run(4, false) };
+    confirmed: await run(1, true),
+    third: await step(() => run(4, false), ended) };
 }

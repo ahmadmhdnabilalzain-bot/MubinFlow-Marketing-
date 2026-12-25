@@ -11,6 +11,7 @@ import { previewCard } from '../lib/card-preview-run.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { PNG } from '../lib/preview-testkit.mjs';
 import { FORM } from '../lib/talk-say.mjs';
+import { step } from './plant.mjs';
 
 const card = { id: 'c1', headline: 'One name. A system.', planId: 'p',
   lead: 'Choose your system.',
@@ -62,7 +63,8 @@ async function run(ok, dies = false) {
 export default async function probe() {
   const open = await run(() => false, true);
   const good = await run((n) => n > 1);
-  const never = await run(() => false);
+  const never = await step(() => run(() => false), (r) => (r.row.outcome
+    === 'held' ? r.row.reasons.join('; ') : ''));
   return { block: open.row.outcome === 'held' ? open.row.reasons : [],
     confirmed: good.talk, third: never.talk };
 }

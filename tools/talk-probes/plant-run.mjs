@@ -14,6 +14,7 @@ try {
 }
 process.stdout.write(`PLANT ${JSON.stringify({ ruled: seen.ruled,
   reached: seen.reached, calls: seen.calls, refused: seen.refused,
+  step: seen.step?.slice(0, 400),
   fresh: seen.fresh, files: [...seen.files], at: [...seen.at], error,
   talk: talk && { stands: talk.stands, acted: talk.acted,
     state: talk.state } })}\n`);

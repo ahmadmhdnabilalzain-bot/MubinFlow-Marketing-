@@ -7,6 +7,7 @@ import path from 'node:path';
 import { judgementProblems, reviewFile } from '../media-review.mjs';
 import { mediaTalk, returnedBy } from '../lib/media-talk.mjs';
 import { ends, makerWords, temp } from './version-kit.mjs';
+import { step } from './plant.mjs';
 
 async function run(verdicts) {
   const t = ends();
@@ -32,7 +33,8 @@ export default async function probe() {
   const open = await run(['returned']);
   const good = await run(['returned', 'pass']);
   assert.deepEqual(good.gate, []);
-  const never = await run(['returned', 'returned', 'returned']);
+  const never = await step(() => run(['returned', 'returned', 'returned']),
+    (n) => n.gate.join('; '));
   assert.match(never.gate.join(), /ruling of talk .* stops/);
   return { block: open.gate, confirmed: good.talk, third: never.talk };
 }

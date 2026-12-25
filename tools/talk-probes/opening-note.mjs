@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { openingTalk } from '../lib/opening-talk.mjs';
 import { talkProblems, talksAt } from '../lib/talks.mjs';
+import { step } from './plant.mjs';
 
 const NOTE = '\n\n[DATA the opening]\n{"does":"a press opens a room"}';
 
@@ -41,7 +42,7 @@ async function run(settled) {
 
 export default async function probe() {
   const confirmed = await run(true);
-  const third = await run(false);
+  const third = await step(() => run(false));
   return { block: talkProblems([{ ...confirmed, state: 'open' }]), confirmed,
     third };
 }
