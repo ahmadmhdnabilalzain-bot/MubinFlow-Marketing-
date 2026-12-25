@@ -5740,10 +5740,15 @@ The owner's words are in
   is doing the intake can use"; "So the agent will take that full study";
   what is missing is asked "one after the other"; "he confirms that he
   collected it fully, 100%. That's the time only when he can ask for the
-  payment. And this should be applicable for every service".
-  Rule: each of the five services has one full checklist. The agent first
-  studies the client's website, social pages and public listings with its
-  own browser, shows what it understood, then asks only what is missing. A
+  payment. And this should be applicable for every service". Later that day,
+  of a client who just opened a company and has no website: "this guy brief
+  will be much longer than normal guys because he doesn't have a website. So
+  he will literally need to explain everything for us"; "he will have to
+  actually ask so many questions for us to understand every aspect of his
+  business and then accordingly build the website correctly".
+  Rule: each service has one full checklist. The agent studies the website,
+  social pages and listings with its own browser, shows what it understood,
+  then asks only what is missing; with no website it asks everything. A
   line closes on a fact the client confirmed, not on a bare yes. Payment is
   asked only when every line is closed. Accounts are connected after
   payment; before it the client names them, who holds them, and agrees.

@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T17:11Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T17:40Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
@@ -14,42 +14,42 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   5c481155; joining p2 c5032a1c, I 6c9e88a1. THE MEASURE: tools judge
+   5c481155; joining I 6c9e88a1, p2, N, web, L. THE MEASURE: tools judge
    2eyGofKkN6RMWLfFJC, `w-review-loops-tools` a000bb7d (new row: what
    starts the change; 21 talks to clear). ONE RULE: stands:false hands its
    words to the maker, one rework, asker checks, else HELD, account manager
    told. NEW (5dp, brief w-full-talks): A Q 2fvRRW9QgeY1ubgwwe 6d7d3c16,
-   B H 2eNy3j6D6s93EfmEuV 6d18f0fc, C p2 `w-full-intake`. THEN I
-   2dcDznHVwUcBBfXqFQ 4f3f9d9c (NO), L 2cfnmfnfSwqDsyZ7KA 0116cd04, G
-   2epCbE78tq3qrkVhCi fe7834c6 (patch), web 2cfYPrHtCimGnQSWG1 480a8513, E
-   2fsMdCezphqDxnGJ29 35f6ec30, J j3 6685d808, T 2gMXHuAxpNHLcRSbgh abe44363, N
+   B H 2eNy3j6D6s93EfmEuV a5abebf4. THEN I
+   2dcDznHVwUcBBfXqFQ 1f6d2064 (NO), L 2cfnmfnfSwqDsyZ7KA d9913bea yes, G
+   2epCbE78tq3qrkVhCi fe7834c6 (patch), web 2cfYPrHtCimGnQSWG1 1db02169, E
+   2fsMdCezphqDxnGJ29 35f6ec30, J j3 65b5bff1, T 2gMXHuAxpNHLcRSbgh abe44363, N
    2dfyTdusDqehizQ4Sg b0891777, K 2e6PQSRBPrWR6T2pZc 8003a281 (H 7d783695), D
    2ecpFHfEvD3gRVAPpR, p2 2fb6Lf7Am818gLYsdC 4ee6663f. JUDGES:
    2dSUc8e1RYYRPeEGx3 (Q, web, N), app 2ejzLyJih7An4ezfrB (K, D), F
    2g7pXfwnPEeM5j28bC (K, T, J), B 2eLuH5fiSqFcGyTiLC (G, I, L), J (E, L2), P
-   2gFGW8LK3XUjhKjAKr (C 2fg5y8GQYiGh914xG7, p2).
+   2gFGW8LK3XUjhKjAKr. C 2fg5y8GQYiGh914xG7 2526e4bb (tools judge).
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` 3bdbec5b + 879ca078 with judge 2gWqNddtE8CPqP3A4U;
-   yes: Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9, CI 2fJsWnxv1b2qqWE2mW, click cap
-   1381e88e. PAYMENT DOOR 2eRR9MBAvVreW15gMw 9c43dbd4. NO ORDER IS WALKED.
+   `w-services-only-five` 3bdbec5b, 879ca078: yes of 2gWqNddtE8CPqP3A4U;
+   yes too: Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9, CI 2fJsWnxv1b2qqWE2mW, click cap
+   1381e88e. PAYMENT DOOR 2eRR9MBAvVreW15gMw d0ecdcfc. NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: now, BESIDE the three, joined after them): brief
    w-clean-up; 2cre8xjFoLm3HSrX9E `w-clean-lab`, 2hLXYKhrvyYV7NYHEW
    `w-clean-docs`. Kept: screenshots of Insurance Brokers and Projects, the
    study of the 53 websites. His website order and all old trials go.
    THEN (5dn) small tests, one at a time, by his word, each run twice.
-JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` f54bedc7; run 51805423496 on
-599138e1 (13 red, sorted by M); next join, then the whole check. FROZEN
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` f54bedc7; joins
+879ca078 + 9c7fc0d2 now, then the lead starts the whole check. FROZEN
 (P counts, R reads); names out of here; briefs deleted; PR 69; proof.
 TELL HIM: call costs; comments have no reply door; old faults. HE DECIDES:
 ad pictures; HubSpot, Zoho; shop payment; "we check our delivery".
 HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
 is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
-NEW, 5dq 5dr 5ds: first chat (brief w-intake-study): list 2ezDMnL8xJ6wTHvFRw
-`w-intake-list`, browser 2cubj9sbXTYXePY6LW `w-intake-browser`, cold reader
-2ea827aggcuDG88VCF; no limit ends a talk 2fnRiF7RtmfAjEJtiw `w-no-limits`;
-old ways 2g3XogYceJ7Gevey7p `w-old-ways` 6591e526; map 2ghZ3bdpHXz6ykAPau
-`w-file-map` (w-whole-read); talk content (w-talk-content) L 2cfnmfnfSwqDsyZ7KA.
+NEW, 5dq 5dr 5ds: first chat (brief w-intake-study; no website = longer
+brief, all asked): list 2ezDMnL8xJ6wTHvFRw `w-intake-list` 0341b257, browser
+2cubj9sbXTYXePY6LW `w-intake-browser`, cold reader 2ea827aggcuDG88VCF; no
+limit 2fnRiF7RtmfAjEJtiw `w-no-limits`; old ways 2g3XogYceJ7Gevey7p; map
+2ghZ3bdpHXz6ykAPau (w-whole-read); talk content L 2cfnmfnfSwqDsyZ7KA.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 

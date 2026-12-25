@@ -2864,12 +2864,12 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   Every stop without a real reason is a fault to mend. Each kind of message
   holds a fixed list of points, so the other side can act on it alone; a vague
   one goes back.
-- 5dq: each of the five services has one full checklist. The agent first studies
-  the client's website, social pages and public listings with its own browser,
-  shows what it understood, then asks only what is missing. A line closes on a
-  fact the client confirmed, not on a bare yes. Payment is asked only when every
-  line is closed. Accounts are connected after payment; before it the client
-  names them, who holds them, and agrees.
+- 5dq: each service has one full checklist. The agent studies the website,
+  social pages and listings with its own browser, shows what it understood, then
+  asks only what is missing; with no website it asks everything. A line closes
+  on a fact the client confirmed, not on a bare yes. Payment is asked only when
+  every line is closed. Accounts are connected after payment; before it the
+  client names them, who holds them, and agrees.
 - 5dr: an order of the owner is applied in three steps: inspect what is in the
   code, put the new thing in whole, and remove everything that goes against it
   (code, prompts, guides, templates, tests, settings, briefs). For each order

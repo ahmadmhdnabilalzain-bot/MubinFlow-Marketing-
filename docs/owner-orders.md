@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T17:11Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T17:40Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -30,7 +30,7 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` Parts are joining one by one
 - **2.2** No talk ends without a final confirmation
-  `o---` The guard still names places to mend; parts are joining
+  `o---` Five more kinds finished, with their reviewer
 - **2.3** The manager's approval after checking the work is the confirmation
   `o---` Built, joining
 - **2.4** Talks are open, like in a real company
@@ -47,7 +47,7 @@ is added here the moment it comes.
 - **3.2** An agent does not disagree with its manager
   `o---` Shared part written, in review
 - **3.3** The manager has the whole brief and chat history
-  `o---` Shared part written, in review
+  `----` Gap found: some managers saw no brief; being built in
 - **3.4** Managers run on the higher model
   `o---` Opus for decisions is written for all three, in review
 - **3.5** The chat cannot end with something still missing
@@ -59,49 +59,49 @@ is added here the moment it comes.
 - **3.8** "Later": chat saved, on hold, told to come back
   `----` Being built
 - **3.9** A manager's change reaches the maker as a task
-  `o---` 21 talks checked one by one; reviewers clear them now
+  `o---` A decision after the website is signed is being added
 - **3.10** The maker does it, the manager checks it
   `o---` Same work as the line above
 - **3.11** Words arrive whole: not cut, summed up or limited
-  `o---` In review; places that still cut: from 162 down to 38
+  `o---` In review; what may be short is 29 rows, none an agent's words
 - **3.12** Both sides say all the other needs
-  `----` Starting, see the next list
+  `----` List written; the code that refuses less is written too
 - **3.13** Three rounds only as an alarm, never the way
   `----` Goes in after the loops have joined
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk
-  `----` Limits going out; long pages now come in full, in parts
+  `o---` No turn or clock limit ends a run; last rows in work
 
 ## 4 What a conversation between agents holds
 
 - **4.1** One list of what every message must hold
-  `----` List written, now going into the code
+  `o---` List written and read by the lead
 - **4.2** No conversation goes in without it
-  `----` Starting
+  `----` Refusing code written, now wired road by road
 - **4.3** An agent tells its manager all needed to decide
-  `----` Starting
+  `----` In the list, not wired yet
 - **4.4** A manager says exactly what changes, and how
-  `----` Starting
+  `----` In the list: where, what is wrong, what it becomes, how
 - **4.5** A vague wish ("more luxurious") is not accepted
-  `----` Starting
+  `----` In the list and refused by the code, not wired yet
 - **4.6** It holds for every craft and case, not examples
-  `----` Starting
+  `----` By kind of message, no trade named; not wired yet
 
 ## 5 Task 3: the five services
 
 - **5.1** Exactly five services, nothing else in the code
-  `oo--` Reviewer: all aimed checks green, last full run going
+  `oo--` Reviewer said yes; joining now
 - **5.2** Letterhead and presentation are in service 2
-  `oo--` Built, waits to join
+  `oo--` Reviewed, joining now
 - **5.3** Social media packages of 12 and 24 a month
-  `oo--` Built, waits to join
+  `oo--` Reviewed, joining now
 - **5.4** Paid ads on all platforms, Meta added
-  `oo--` Built, waits to join
+  `oo--` Reviewed, joining now
 - **5.5** No Pinterest ads
-  `oo--` Built, waits to join
+  `oo--` Reviewed, joining now
 - **5.6** No email marketing, no email campaigns, no billboards
-  `oo--` Built, waits to join
+  `oo--` Reviewed, joining now
 - **5.7** Proved by the code only, no service is tested
   `----` My own search on the joined version
 - **5.8** Proof before the merge and again on main
@@ -112,13 +112,13 @@ is added here the moment it comes.
 - **6.1** Accounts are connected only after payment
   `----` Being built
 - **6.2** One full checklist for each of the five services
-  `----` First parts in the code, being completed
+  `o---` About 60 lines added today; being read by hand
 - **6.3** Every possible scenario thought of in the list
-  `----` 500 invented clients played, 100 for each service
+  `----` 500 invented clients played; harder cases looked for now
 - **6.4** No line closed by a bare yes or no
-  `----` Being built
+  `o---` A yes, a no or "you decide" alone closes no fact
 - **6.5** Nothing asked of the client after payment
-  `----` Not yet: nearly all of the 500 were still asked
+  `o---` Still asked: website, logo, social, search 0; ads 22 of 100
 - **6.6** The agent in the chat has its own browser
   `o---` Written; safety faults found in review being mended
 - **6.7** It studies the website: look, age, services, sector
@@ -134,9 +134,11 @@ is added here the moment it comes.
 - **6.12** It confirms the list is complete, 100%
   `----` Being built
 - **6.13** Only then can payment be asked
-  `o---` First part written; an unguarded card charge goes
+  `o---` Written; an old way to charge a card is being deleted
 - **6.14** The same for every service, the logo included
   `----` Being built
+- **6.15** No website yet: a longer brief, the client tells us all
+  `----` Said at 17:35; given to the list, browser and reader
 
 ## 7 Task 4: an agent for every task
 
