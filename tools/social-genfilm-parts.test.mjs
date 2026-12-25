@@ -15,6 +15,7 @@ import { paidCalls } from './lib/social-genfilm-calls.mjs';
 import { PREPARED, readMade, madeFile }
   from './lib/social-genfilm-prepared.mjs';
 import { partsCost } from './lib/social-genfilm-parts.mjs';
+import { heldError, heldRow } from './lib/held-row.mjs';
 import { blockingSpec, boxesObj }
   from './lib/social-genfilm-block.mjs';
 
@@ -36,6 +37,15 @@ async function make({ film = FILM, dir = tmp(), doors = {}, budget,
   const count = (n) => log.filter((l) => l.name === n).length;
   return { r, dir, log, count, made: readMade(madeFile(dir, 'p1')) };
 }
+
+test('4k: a part held past its takes ends the run, not the film only',
+  async () => {
+    const held = heldError(heldRow({ matter: 'm', seat: 's',
+      why: 'the cast is held', at: '2026-12-25T00:00:00.000Z' }));
+    await assert.rejects(make({ doors: { picture: () => {
+      throw held;
+    } } }), /The cast is held\./);
+  });
 
 test('an approved script goes by itself to a filmed film', async () => {
   const { r, made, count } = await make();

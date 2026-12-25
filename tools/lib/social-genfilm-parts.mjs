@@ -145,6 +145,7 @@ export async function makeParts({ film, plan, id, dir, d, files }) {
     await block(k);
     return {};
   } catch (e) {
+    if (e?.held) throw e;
     // no fault here is the script writer's to mend: the film waits
     return { held: String(e?.message ?? e) };
   }
