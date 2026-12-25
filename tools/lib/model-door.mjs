@@ -220,8 +220,11 @@ export function briefOf(order, jobsRoot, root = REPO) {
     throw new DoorRefusal(`order ${order}: the client brief (${env.date}) `
       + `is older than its latest amendment (${latest})`);
   }
+  // the client's own answers the host put on the order (5dq)
+  const answers = typeof ord.clientAnswers === "string"
+    ? ord.clientAnswers : "";
   const body = `${raw}\n${JSON.stringify(amendments)}${sources}`;
-  return { sha256: sha(body), version: env.version ?? null,
+  return { sha256: sha(body), version: env.version ?? null, answers,
     amendments: amendments.length, text: [`## The signed brief of order `
       + `${order} (version ${env.version}), with its amendments`, "",
     JSON.stringify(JSON.parse(raw)), "", "### Amendments",
@@ -299,7 +302,9 @@ export function assemble(role, root = REPO, opts = {}) {
       notice, ""].join("\n");
   // the order's brief comes after the role's own words (stable first:
   // the service's pool, the role, the order, the message; W-CACHE)
-  const order = brief?.text ?? "";
+  // a blind read is of the work alone
+  const order = [brief?.text, opts.blind === true ? "" : brief?.answers]
+    .filter(Boolean).join("\n\n");
   // the passages of this task come after the stable prefix, so the
   // prefix stays one cacheable block (4tz); their ids go on the record
   // the guides of the call's actions (4zn); retrieval by words is only

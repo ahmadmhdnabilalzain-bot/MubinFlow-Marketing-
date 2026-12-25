@@ -141,6 +141,7 @@ export function orderContext(order, opts = {}) {
     + `${p.history}\nSector patterns (the only values of a concept's `
     + `\`sectorPattern\`): ${p.patterns}\n${wishesOf(order)}`
     + `${orderProfileBlock(order, { room: 12_000 }).trim()}\n`
+    + `${order?.clientAnswers ?? ''}\n`
     + `${lessonContext(serviceFolder(), 'website')}[END DATA]`
     + `${own ? `\n${own}` : ''}`;
 }

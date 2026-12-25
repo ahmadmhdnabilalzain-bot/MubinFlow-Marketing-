@@ -11,6 +11,7 @@ import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { publicDoor } from "./public-door";
 import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import { audit } from "@payroll/marketing-site-audit";
 import { sectionOf } from "@payroll/marketing-site-audit";
@@ -175,7 +176,9 @@ export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
   wordpress?: (client: string) =>
   Promise<{ wp: FixDoor & PageReader; log?: FixLog } | null>;
   /** The client's profile (4zq) as the block a writer's task carries. */
-  profile?: ProfileOf };
+  profile?: ProfileOf;
+  /** What the client called public: the pack's files pass it (5dq). */
+  publicOf?: (client: string) => Promise<string[] | null> };
 
 export type ProfileOf = (client: string) => Promise<string>;
 
@@ -233,6 +236,8 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       system: HAVE_FORM, task: talk.answer! })),
     store: async (order: SearchOrder, files) => {
       const d = path.join(o.out, "pack", order.client, order.id);
+      publicDoor(Object.values(files), await o.publicOf?.(order.client)
+        ?? null);
       mkdirSync(d, { recursive: true });
       for (const [n, t] of Object.entries(files)) {
         writeFileSync(path.join(d, path.basename(n)), t);

@@ -5,11 +5,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { publishBuild } from "@payroll/marketing-site-deploy";
+import { folderWords, publicDoor } from "./public-door";
 
 /** Publishes `<order dir>/build` under the job's number. False when the
  * host has no builds folder or the order has no build. */
 export function publishSite(builds: string | undefined, job: string,
-  orderDir: string): boolean {
+  orderDir: string, allowed: string[] | null): boolean {
   const from = path.join(orderDir, "build");
   if (!fs.existsSync(from)) return false;
   if (!builds) {
@@ -17,6 +18,7 @@ export function publishSite(builds: string | undefined, job: string,
       + "is not published");
     return false;
   }
+  publicDoor(folderWords(from), allowed);
   publishBuild({ root: builds, name: job.toLowerCase() }, from);
   return true;
 }
