@@ -91,5 +91,10 @@
   {
     "file": "tools/lib/site-arabic-confirm.mjs",
     "line": "again: (_open, t) => mend(run, t),",
-    "reason": "The turn is the seat's mended lines." }
+    "reason": "The turn is the seat's mended lines." },
+  {
+    "file": "tools/lib/talk-seats.mjs",
+    "line": "again: mend, ...up, act: mend, save, spent });",
+    "reason":
+      "mend() files a code fact as an event; the words are the maker's own" }
 ]

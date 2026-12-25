@@ -8,6 +8,7 @@
 // rules. The director takes the reading, or asks again
 // (org/talk-channels.json).
 import { ruledStop, upSeats } from './judge-talk.mjs';
+import { filedAs } from './talk-seats.mjs';
 import { seatTalk } from './talk-say.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
@@ -69,7 +70,9 @@ const checkId = (name) => `screen-check/${name}`;
 /** The manager's ruling to go on over a reading not passed. */
 const passedByRuling = (talks, name) => list(talks).some((t) =>
   t.id === checkId(name) && t.state === 'confirmed'
-  && t.turns.some((x) => x.kind === 'ruling') && !ruledStop(t));
+  && t.turns.some((x) => x.kind === 'ruling') && !ruledStop(t))
+  && !list(talks).some((t) => t.id === `screen-choice/${name}`
+    && ruledStop(t));
 
 /** The choice that answers this turn of `t`: the one already paid for and
  * filed where a run died before the talk filed its turn, else a new one. */
@@ -91,16 +94,26 @@ async function checked(p, ask, held) {
   const say = async (agent, c) => (await ask({ channel: 'screen-choice',
     seat: 'talk', role: agent, system: c.system, task: c.task,
     files: [] })).text;
+  // a choice that named no screen was never read: that is a fact of code
+  const [first] = held.rounds;
+  const matter = first.views.length ? { about: first.reason }
+    : { about: filedAs('choice'), event: 'opener' };
+  const seats = upSeats(say);
   return settle(held.talks, { id, channel: 'screen-choice',
-    opener: SEATS.check, answerer: SEATS.choose,
-    about: held.rounds[0].reason, save: held.save,
+    opener: SEATS.check, answerer: SEATS.choose, ...matter, save: held.save,
     again: async (_, t) => (await chosen(p, ask, held, t,
       again(held.rounds.at(-1)))).why,
     read: async () => {
       const last = held.rounds.at(-1);
-      return { settled: last.verdict === 'right', words: last.reason };
+      // the checker read nothing of a choice with no screen: ask it
+      return last.views.length
+        ? { settled: last.verdict === 'right', words: last.reason }
+        : seats.reread(held.talks.find((t) => t.id === id));
     },
-    ...upSeats(say) });
+    ...seats,
+    // it does not stand: the director chooses again, as ruled
+    act: async (order, t) => (await chosen(p, ask, held, t,
+      `${again(held.rounds.at(-1))}\nThe manager ruled: ${order}`)).why });
 }
 
 /** The director takes the reading or asks for another choice; three
@@ -110,13 +123,16 @@ async function taken(p, ask, held) {
     channel: 'screen-choice', seat: 'talk', role: seat, system, task,
     files: [] })).text;
   const [last] = held.rounds.slice(-1);
-  await seatTalk(held.talks, { id: `screen-choice/${p.name}`,
+  // the views are handed over; what is said of them is the reader's own
+  return seatTalk(held.talks, { id: `screen-choice/${p.name}`,
     channel: 'screen-choice', opener: SEATS.choose, answerer: SEATS.read,
-    about: `What do the views chosen for ${p.name} say it does? It `
-      + `${p.does}`.slice(0, 300), answer: roundWords(last),
+    about: `The views chosen for ${p.name} were shown to a stranger.`,
+    event: 'opener', answer: last.says || undefined,
     shown: () => roundWords(held.rounds.at(-1)), say, save: held.save,
-    again: async (words, t) =>
-      roundWords(await chosen(p, ask, held, t, words)) });
+    again: async (words, t) => {
+      const r = await chosen(p, ask, held, t, words);
+      return r.says || { event: filedAs('choice') };
+    } });
 }
 
 /** `p`: { name, does, screens: [{ id, bytes }] }; `ask({ seat, task,
@@ -131,8 +147,10 @@ export async function chooseViews(p, { ask, held = {} }) {
     held.rounds.push(await round(p, ask));
     await held.save?.();
   }
-  const stopped = ruledStop(await checked(p, ask, held)
-    ?? list(held.talks).find((t) => t.id === checkId(p.name)));
+  const ruled = await checked(p, ask, held)
+    ?? list(held.talks).find((t) => t.id === checkId(p.name));
+  // the choice made under a stop ruling goes on only where it is passed
+  const stopped = ruledStop(ruled) && held.rounds.at(-1).verdict !== 'right';
   if (!stopped) await taken(p, ask, held);
   const ok = !stopped && (held.rounds.at(-1).verdict === 'right'
     || passedByRuling(held.talks, p.name));

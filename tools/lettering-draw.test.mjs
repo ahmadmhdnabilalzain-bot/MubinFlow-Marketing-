@@ -7,7 +7,7 @@ import './lib/logo-tsx.mjs';
 import { FACES, draw, options } from './lib/lettering-draw.mjs';
 import { letterName } from './lib/lettering-pick.mjs';
 import { letteringFaults } from './lib/lettering-craft.mjs';
-import { had } from './lib/had-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 
 const AR = 'مقهى زيتون';
 const rec = (name, face, change, made = draw(face, name, change)) => ({
@@ -57,7 +57,7 @@ test('spacing changes where letters stand, never their shapes', () => {
 });
 
 const seat = (answer) => async () => JSON.stringify(answer);
-const yes = async () => SEAT_YES;
+const yes = async () => ({ ok: true, reasons: ['it reads at once'] });
 
 test('the seat picks, the gate and the judge pass it', async () => {
   const first = options('inter', 'Zaytoon')[0];
@@ -77,7 +77,7 @@ test('no clear choice, or a refusing judge, fails closed', async () => {
   const refused = await letterName({ name: 'Zaytoon', face: 'inter',
     ask: seat({ choice: first.id, why: 'the cut leans like a leaf' }),
     judge: async () => ({ ok: false, reasons: ['weak'] }),
-    up: { rule: async () => 'stop: not good enough',
+    up: { rule: async () => ruled('not good enough', false),
       have: async () => had('I have it.') } });
   assert.equal(refused.ok, false);
   assert.match(refused.faults.join(), /weak/);

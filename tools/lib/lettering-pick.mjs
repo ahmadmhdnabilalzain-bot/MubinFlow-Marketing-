@@ -63,13 +63,15 @@ async function judged(run, { judge, talks, save, up }) {
     if (!made) throw new NoDrawing();
     now = made;
   };
+  const talk0 = () => latestTalk(talks, base);
   const look = async () => {
     const verdict = await judge({ name, svg: now.made.svg,
       change: now.change, symbol });
-    if (verdict?.ok === true) return { settled: true, words: 'approved' };
-    const why = (verdict?.reasons ?? ['no verdict']).join('; ');
-    notes.push(`${now.pick.id}: ${why}`);
-    return { settled: false, words: why };
+    const ok = verdict?.ok === true;
+    const why = (verdict?.reasons ?? []).join('; ');
+    if (!ok) notes.push(`${now.pick.id}: ${why}`);
+    // a judge that gave no reason is asked for its own word
+    return why ? { settled: ok, words: why } : up.reread(talk0());
   };
   // a talk left answered is read on the version drawn now
   if (latestTalk(talks, base)?.state !== 'open') await next();
