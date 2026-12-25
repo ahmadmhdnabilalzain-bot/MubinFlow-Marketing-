@@ -10,7 +10,9 @@ const UUID = "0f8fad5b-d9cb-469f-a165-70867728950e";
 const OK = { "snapchat-profile": UUID, "linkedin-page": "107655573",
   "linkedin-admin": "yes", "reddit-pixel": "yes",
   "reddit-profile": "yes", "meta-page": "yes", "tiktok-identity": "yes",
-  "x-payment": "yes" };
+  "x-payment": "yes",
+  "youtube-film": "https://youtu.be/dQw4w9WgXcQ",
+  "youtube-site": "https://bakery.example/" };
 const form = (platforms: string[], extra: object = {}) => ({
   platforms: platforms.map((platform) => ({ platform, adAccount: null })),
   goal: "visits", emirates: ["dubai"], languages: ["english"],

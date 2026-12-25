@@ -51,6 +51,7 @@ const S16 = SOURCE("costing", "S16");
 export const FORECAST_ROWS: Partial<Record<AdsPlatform, Row>> = {
   meta: { cpm: meta("meta-cpm", "cpm", 6.7, 10.5, 17.4, S15),
     cpc: meta("meta-cpc", "cpc", 0.52, 0.71, 0.98, S16) },
+  youtube: { min: min(5, null, SOURCE("ppc-specialist", "S30")) },
   tiktok: { min: min(50, null, SOURCE("ppc-specialist", "S9136")) },
   linkedin: { min: min(10, null, SOURCE("ppc-specialist", "S9135")) },
   snapchat: { min: min(null, 5, SOURCE("ppc-specialist", "S4230")) },

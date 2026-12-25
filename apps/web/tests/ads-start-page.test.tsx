@@ -37,7 +37,7 @@ describe("the ads form page", () => {
   it("asks each platform's questions beside it, hidden until ticked",
     async () => {
       const html = await page(["meta", "tiktok", "snapchat", "linkedin",
-        "x", "reddit"]);
+        "x", "reddit", "youtube"]);
       for (const n of ADS_NEEDS) {
         expect(html).toContain(`name="${n.field}"`);
         expect(html).toContain(n.ask);

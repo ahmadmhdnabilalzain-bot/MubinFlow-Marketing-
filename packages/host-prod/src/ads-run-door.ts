@@ -15,6 +15,7 @@ import {
  * status change: Meta ads are `facebook`, X ads `twitter`). */
 export const ZERNIO_PLATFORM: Record<AdsPlatform, string> = {
   meta: "facebook", tiktok: "tiktok", google: "google",
+  youtube: "google",
   snapchat: "snapchat", linkedin: "linkedin", x: "twitter",
   reddit: "reddit" };
 

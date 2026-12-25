@@ -8,7 +8,9 @@ const page = (p: string) => `docs.zernio.com/platforms/${p}`;
 
 /** A stored file as measured. */
 export type AdsFile = { type: string; width: number; height: number;
-  bytes: number; seconds?: number };
+  bytes: number; seconds?: number;
+  /** The file is the client's logo, not a picture for an ad. */
+  logo?: boolean };
 
 /** The name endings an ad file may have. */
 export const ADS_MEDIA_TYPES: readonly string[] =
@@ -17,7 +19,9 @@ export const ADS_MEDIA_TYPES: readonly string[] =
 type Film = { types?: readonly string[]; maxBytes: number;
   minSeconds?: number; maxSeconds?: number; minSide?: number };
 export type AdsMediaRule = { name: string; image?: { maxBytes: number };
-  video?: Film; tall?: boolean; needs: string; source: string };
+  video?: Film; tall?: boolean; needs: string; source: string;
+  /** Takes the client's logo only: square, this many pixels or more. */
+  logo?: number };
 
 export const ADS_MEDIA: Readonly<Record<string, AdsMediaRule>> = {
   meta: { name: "Meta", image: { maxBytes: 30 * MB },
@@ -39,6 +43,10 @@ export const ADS_MEDIA: Readonly<Record<string, AdsMediaRule>> = {
     needs: "a picture (JPEG or PNG, at most 5 MB) or an MP4 film of 3 "
       + "seconds to 30 minutes, at most 500 MB",
     source: page("linkedin-ads/create-ads") },
+  youtube: { name: "YouTube", image: { maxBytes: 5 * MB }, logo: 128,
+    needs: "your logo, square (1:1), 128 pixels or more (JPEG or PNG, "
+      + "at most 5 MB)",
+    source: page("google-ads/demand-gen") },
   // a Reddit film needs a thumbnail, which we do not hold
   reddit: { name: "Reddit", image: { maxBytes: Infinity },
     needs: "a picture (JPEG or PNG)",
@@ -57,9 +65,13 @@ string | undefined {
   const r = ADS_MEDIA[platform];
   if (!r) return undefined;
   const kind = adsFileKind(f.type), want = r[kind];
+  if (!!r.logo !== !!f.logo) return `${r.name} needs ${r.needs}`;
   if (!want) {
     return `${r.name} takes no ${kind === "image" ? "picture" : "film"}: `
       + `it needs ${r.needs}`;
+  }
+  if (r.logo && (f.width !== f.height || f.width < r.logo)) {
+    return `${r.name} needs a square logo of ${r.logo} pixels or more`;
   }
   if (r.tall && Math.abs(f.width / f.height - 9 / 16) > 0.01) {
     return `${r.name} needs an upright 9:16 file and yours is ${f.width} `
@@ -99,4 +111,4 @@ export function adsMediaRefusal(platforms: readonly string[],
 export const adsMediaNote = () => "We write the ads. The pictures or "
   + "films are the client's: they add them on the paid ads form. "
   + Object.values(ADS_MEDIA).map((r) => `${r.name}: ${r.needs}`).join("; ")
-  + ". X and Google need none.";
+  + ". X and Google Search need none.";

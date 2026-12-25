@@ -20,10 +20,11 @@ import { findByName } from "./ads-zernio-find";
 import { planFault } from "./ads-ports-meta";
 import { ZERNIO_PLATFORM } from "./ads-run-door";
 import { partsOf } from "./ads-zernio-parts";
+import { youtubeParts } from "./ads-youtube-parts";
 export { bodyOf } from "./ads-zernio-words";
 
-export const ZERNIO_WRITERS = ["meta", "tiktok", "snapchat",
-  "linkedin", "x", "reddit"] as const;
+export const ZERNIO_WRITERS = ["meta", "tiktok", "youtube",
+  "snapchat", "linkedin", "x", "reddit"] as const;
 const BUILT = "ads-zernio-built", SENT = "ads-zernio-send";
 /** The service remembers a key for about a day: an unclear create is
  * sent again only well inside that, never after. [judgment] */
@@ -125,7 +126,8 @@ Promise<{ id: string; adSet?: string }
     retry: true };
   await d.records.put(SENT, at, { hash, sent: address,
     first: held?.hash ? held.first ?? 0 : now } satisfies Sent);
-  const r = await post(d, `ad-accounts/${encodeURIComponent(ref)}/ads`,
+  const r = await post(d, `ad-accounts/${encodeURIComponent(ref)}/`
+    + (x === "youtube" ? "youtube-ads" : "ads"),
     hash, { ...body, ...address });
   if (r.status === 429) {
     // an earlier send that got no answer still counts
@@ -172,7 +174,9 @@ Promise<AdsBuildAnswer> {
     + "dirhams", "currency");
   if (account.timeZone && account.timeZone !== "Asia/Dubai") return no(
     "the ad account's time zone is not Dubai", "timezone");
-  const made = await partsOf(d, client, order, form, c);
+  const yt = x === "youtube";
+  const made = yt ? await youtubeParts(d, client, form, c)
+    : await partsOf(d, client, order, form, c);
   if (!made.parts) return no(made.why!, made.mend);
   const endDate = plusDays(p.startDate, p.days - 1);
   if (endDate < d.today()) return no("the days of the plan are over",
@@ -186,16 +190,21 @@ Promise<AdsBuildAnswer> {
     if (!made.file) return {};
     const url = await d.address(client, made.file);
     if (!url) return undefined;
+    if (yt) return { logoUrl: url };
     return made.video ? { video: { url } } : { imageUrl: url };
   };
-  const sent = await create(d, x, at, p.accountRef, {
-    accountId: p.adAccountId, adAccountId: p.accountRef, ...made.parts,
-    name,
-    budgetAmount: p.dailyAed, budgetType: "daily",
-    // off at the campaign alone: a resume writes only that switch
-    campaignStatus: "PAUSED", adSetStatus: "ACTIVE", adStatus: "ACTIVE",
-    countries: ["AE"], startDate: `${p.startDate}T00:00:00+04:00`,
-    endDate: `${endDate}T23:59:59+04:00` }, made.file ?? "", share);
+  const days = { countries: ["AE"],
+    startDate: `${p.startDate}T00:00:00+04:00`,
+    endDate: `${endDate}T23:59:59+04:00` };
+  const sent = await create(d, x, at, p.accountRef, yt
+    // this door makes everything with the campaign paused, always
+    ? { ...made.parts, name, budgetAmount: p.dailyAed, ...days }
+    : { accountId: p.adAccountId, adAccountId: p.accountRef,
+      ...made.parts, name,
+      budgetAmount: p.dailyAed, budgetType: "daily",
+      // off at the campaign alone: a resume writes only that switch
+      campaignStatus: "PAUSED", adSetStatus: "ACTIVE", adStatus: "ACTIVE",
+      ...days }, made.file ?? "", share);
   if (!("id" in sent)) return { ...no(sent.why, sent.mend),
     ...(sent.retry ? { retry: true } : {}) };
   if (made.second) {

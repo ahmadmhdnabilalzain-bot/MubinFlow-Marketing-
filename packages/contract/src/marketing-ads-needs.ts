@@ -20,6 +20,8 @@ const page = (p: string) => `docs.zernio.com/platforms/${p}`;
  * X and Reddit (their help pages refused to be read, 2026-12-25). */
 export const ADS_MINIMUMS: Readonly<Record<string,
   { aed: number; source: string }>> = {
+  // YouTube is bought as a Demand Gen campaign: USD 5 a day
+  youtube: { aed: 19, source: "skills/ppc-specialist/sources.md#S30" },
   meta: { aed: 2, source: "developers.facebook.com/documentation/"
     + "ads-commerce/marketing-api/reference/ad-campaign" },
   tiktok: { aed: 184,
@@ -35,9 +37,9 @@ export const ADS_ACCOUNT_MINIMUM_NOTE = "Facebook and Instagram, "
   + "before any ad starts, and you raise the budget or untick that "
   + "platform.";
 
-export type AdsNeed = { platform: "meta" | "tiktok" | "snapchat"
+export type AdsNeed = { platform: "meta" | "tiktok" | "snapchat" | "youtube"
   | "linkedin" | "x" | "reddit"; field: string;
-  kind: "uuid" | "page" | "yes"; ask: string; help: string;
+  kind: "uuid" | "page" | "yes" | "film" | "link"; ask: string; help: string;
   source: string };
 
 export const ADS_NEEDS: readonly AdsNeed[] = [
@@ -66,6 +68,14 @@ export const ADS_NEEDS: readonly AdsNeed[] = [
       + "Company Page?",
     help: "If not, ask an administrator of the Page to give you one of "
       + "these roles.", source: page("linkedin-ads/create-ads") },
+  { platform: "youtube", field: "youtube-film", kind: "film",
+    ask: "The link of your film on your own YouTube channel",
+    help: "Open the film on YouTube and copy its address.",
+    source: page("google-ads/demand-gen") },
+  { platform: "youtube", field: "youtube-site", kind: "link",
+    ask: "The website address a click on the ad opens",
+    help: "It begins https://",
+    source: page("google-ads/demand-gen") },
   { platform: "x", field: "x-payment", kind: "yes",
     ask: "Does your X Ads account have a payment method?",
     help: "In X Ads, add a payment method.",
@@ -84,12 +94,22 @@ const SHAPE: Record<AdsNeed["kind"], RegExp> = {
   uuid: /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i,
   page: /^(urn:li:organization:)?\d{3,20}$/,
   yes: /^yes$/,
+  // a film on YouTube by its 11-character id, and nothing else
+  film: new RegExp("^https://(?:(?:www\\.|m\\.)?youtube\\.com/"
+    + "(?:watch\\?v=|shorts/)|youtu\\.be/)([\\w-]{11})"
+    + "(?:[?&#]\\S*)?$"),
+  link: /^https:\/\/[^\s"'<>]+\.[^\s"'<>]+$/,
 };
+
+/** The id of the film a YouTube address names, or nothing. */
+export const adsYoutubeId = (url: string): string | undefined =>
+  SHAPE.film.exec(url.trim())?.[1];
 
 /** The names the client reads on the form. */
 export const ADS_PLATFORM_NAMES: Readonly<Record<string, string>> = {
   meta: "Facebook and Instagram", tiktok: "TikTok", google: "Google Search",
-  snapchat: "Snapchat", linkedin: "LinkedIn", x: "X", reddit: "Reddit" };
+  youtube: "YouTube", snapchat: "Snapchat", linkedin: "LinkedIn", x: "X",
+  reddit: "Reddit" };
 const named = (p: string) => ADS_PLATFORM_NAMES[p] ?? p;
 
 export type AdsAnswers = Readonly<Partial<Record<string, string>>>;
@@ -106,7 +126,8 @@ export function adsNeedsRefusal(ticked: readonly string[],
 /** What the campaign writer reads: the ids of the ticked platforms. */
 export function adsIdentityOf(ticked: readonly string[],
   answers: AdsAnswers = {}): Record<string, string> {
-  return Object.fromEntries(ADS_NEEDS.filter((n) => n.kind !== "yes"
+  return Object.fromEntries(ADS_NEEDS.filter((n) =>
+    (n.kind === "uuid" || n.kind === "page")
     && ticked.includes(n.platform) && answers[n.field])
     .map((n) => [n.platform, answers[n.field]!.trim()]));
 }

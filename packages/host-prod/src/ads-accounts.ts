@@ -119,8 +119,16 @@ export function adsAccountsPort(d: AdsAccountsDeps): AdsAccountsPort & {
         const adAccountId = owned ? await adAccountOf(d, profileId,
           platform, f?.platforms.find((p) => p.platform === platform)
             ?.adAccount ?? null) : undefined;
-        out.push({ platform, accountId: a.accountId, username: a.username,
-          owned, ...(adAccountId ? { adAccountId } : {}) });
+        const row = { platform, accountId: a.accountId,
+          username: a.username, owned };
+        out.push({ ...row, ...(adAccountId ? { adAccountId } : {}) });
+        // a Google Ads account also buys the client's YouTube ads
+        if (platform !== "google" || !owned) continue;
+        const yt = await adAccountOf(d, profileId, platform,
+          f?.platforms.find((p) => p.platform === "youtube")
+            ?.adAccount ?? null);
+        out.push({ ...row, platform: "youtube",
+          ...(yt ? { adAccountId: yt } : {}) });
       }
       return out;
     },

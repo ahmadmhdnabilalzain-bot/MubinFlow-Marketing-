@@ -12,8 +12,8 @@ import {
 } from "./marketing-ads-needs";
 
 /** The platforms a client may tick ("google" is Google Search only). */
-export const ADS_PLATFORMS = ["meta", "tiktok", "google", "snapchat",
-  "linkedin", "x", "reddit"] as const;
+export const ADS_PLATFORMS = ["meta", "tiktok", "google", "youtube",
+  "snapchat", "linkedin", "x", "reddit"] as const;
 /** Which reply doors each platform really has: a platform with no door
  * is promised none, on the client's page or by the agent. Meta's
  * messages close after 24 hours. */
@@ -22,6 +22,7 @@ export const ADS_REPLY_DOORS: Record<(typeof ADS_PLATFORMS)[number],
   meta: { comment: true, message: true, windowHours: 24 },
   tiktok: { comment: true, message: false },
   google: { comment: true, message: false },
+  youtube: { comment: false, message: false },
   linkedin: { comment: true, message: false },
   x: { comment: true, message: false },
   snapchat: { comment: false, message: false },

@@ -15603,12 +15603,12 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 34,
+   "rules": 35,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
     "letters.\" ⏎ \"The least your budget must give each ",
-    "platform: TikTok AED 184 \","
+    "platform: TikTok \","
    ],
    "check": "code",
    "evidence": [
