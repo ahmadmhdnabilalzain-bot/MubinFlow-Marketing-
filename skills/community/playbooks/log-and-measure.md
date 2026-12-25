@@ -35,8 +35,8 @@ order records for lead outcomes,
    an owner and a due date.
 7. Run the [log review](../checklists/engagement-log-review.md).
 8. Hand off: the Account Manager gets the escalations that need a person;
-   the Marketing Analyst reads the summary; the Social Media Manager
-   gets the ideas. Done when each row names a due date.
+   the Marketing Analyst reads the summary; the ideas go on your
+   publishing list. Done when each row names a due date.
 
 ## Decision points
 

@@ -121,11 +121,12 @@
 | No Eid or sale in the window | Layla (founder) | 2027-01-08 |
 | Confirm delivery times in the copy | Omar (operations) | 2027-01-08 |
 | Ramadan start date confirmed before day 21 | `cro-specialist` | 2027-01-22 |
+| Note the client's own send dates | `cro-specialist` | 2027-02-01 |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
 | `web-developer` | builds the variant, split and events | 2027-01-08 |
 | `ppc-specialist` | holds campaign changes on the five pages | 2027-02-01 |
-| `crm-email-specialist` | notes the client's own send dates | 2027-02-01 |
+
 | `marketing-analyst` | confirms events; runs sample-ratio check | 2027-01-14 |

@@ -1,4 +1,4 @@
-# Questions: colourist, unit M8 (tools and hand-off depth), part 1
+# Questions: colour-grading, unit M8 (tools and hand-off depth), part 1
 
 Technical questions on `library/m8/`. Depth is in each heading: basic,
 expert or selection (given a brief, which approach and why not the

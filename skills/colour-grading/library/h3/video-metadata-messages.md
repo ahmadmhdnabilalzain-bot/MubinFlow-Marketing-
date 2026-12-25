@@ -8,7 +8,7 @@ as "not for AI training", or to carry a signed origin in the video
 stream itself. Content provenance claims and the C2PA manifest rules
 are the compliance pack's: see
 the compliance pack's `SKILL.md` (AI-generated content).
-This file covers only what the video stream can carry; the colourist
+This file covers only what the video stream can carry; the grade
 does not decide the claim.
 
 ## What exists
@@ -100,7 +100,7 @@ content provider named in a certificate [S35806]:
 ## Rules for a grade-pass
 
 1. Writing, signing and keeping these messages is an encoder and
-   packaging job (film-editor, operations). The colourist notes the
+   packaging job (the edit pass, operations). The grade pass notes the
    request and the file it applies to; no colour edit touches it.
 2. Any re-encode that rewrites the stream (a platform re-encode, a
    conform) drops or re-times them: say so, and check the final file
@@ -115,6 +115,6 @@ content provider named in a certificate [S35806]:
 Worked case: a client asks "mark the master not for AI training".
 Answer: value 1 (not for AI training) in an AI usage restrictions
 request with the persistence flag at 1; delivered in the master,
-sent to the editor for the stream; the pass says "a request, no
+carried into the edit for the stream; the pass says "a request, no
 receiver is bound; checked present in master file [probe date]; not
 promised to survive platform re-encode".

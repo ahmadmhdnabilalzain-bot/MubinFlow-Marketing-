@@ -23,7 +23,7 @@ this file gives the rule for choosing the level.
   does not control; negative comments at three times the page's normal
   hourly rate; a wrong or offensive post under sustained criticism.
   Route: app alert and email to the client contact, hand-up to the
-  Account Manager, Social Media Manager holds posts; clock: 30 minutes.
+  Account Manager, you hold scheduled posts; clock: 30 minutes.
 - **Level 4, severe**: press, regulator, lawyer, a threat, self-harm,
   child safety, a data leak, impersonation with money lost, an insult
   to religion or the state. Route: hand-up to the Account Manager, app
@@ -109,8 +109,8 @@ Rimal Roastery: two customers in five days report an itchy reaction
 after the same blend. First report: level 2, acknowledgement line,
 batch and date asked in private. Second: level 3. Alert Layla in the app
 and by email and hand up to the Account Manager within 30 minutes;
-ask the Social Media Manager to
-hold posts that mention the blend; give no cause or reassurance in
+hold your scheduled
+posts that mention the blend; give no cause or reassurance in
 public; log both with the batch.
 
 ## Advanced method: the alert tree test

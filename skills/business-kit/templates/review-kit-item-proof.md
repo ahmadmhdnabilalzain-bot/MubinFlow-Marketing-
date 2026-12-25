@@ -7,7 +7,7 @@ passes or fails on evidence.
 ```
 # Item proof: <item> <edition> <version>
 - Version: <number and date>
-- Author: business-kit-designer
+- Author: logo-designer
 - Client: <client name>
 - Data sheet version: <number>
 - Printer or maker: <name and the sheet date>

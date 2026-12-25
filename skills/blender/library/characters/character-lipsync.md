@@ -166,7 +166,7 @@ every line [judgment]. Decision rule:
 Starting point: mux the approved voice file onto the PNG sequence as above,
 never a re-encoded copy of it. Depart for a film with music and
 effects: mix first, then mux the mix, and keep the voice at the level
-set by the sound designer. Captions, Arabic shaping and the end card
+set by the sound pass. Captions, Arabic shaping and the end card
 follow
 [tool-ffmpeg-assembly.md](../../../motion-design/tool-ffmpeg-assembly.md).
 

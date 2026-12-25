@@ -1,7 +1,7 @@
-# Scenarios (stretch): business kit designer
+# Scenarios (stretch): business kit
 
 Each scenario gives the agent its full input. The agent answers as the
-business kit designer, with the work product asked for and the reasons.
+brand identity designer, with the work product asked for and the reasons.
 It has the pack and nothing else. All clients are fictional. Prices are
 the printers' or makers' written quotes in the input; no other number
 may be assumed.

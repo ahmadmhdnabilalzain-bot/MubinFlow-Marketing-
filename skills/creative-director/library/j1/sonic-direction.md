@@ -6,7 +6,7 @@ Verified: 2026-12-14
 
 Use it when a piece needs a sound idea: a sonic logo, music, a voice, a
 mix. It extends [Ramadan sound](../../frameworks/ramadan-sound.md) to the
-whole year. The sound designer agent builds it; this file is how the
+whole year. The film editor agent builds it; this file is how the
 creative director briefs and judges. The channel's delivery sheet
 overrides every level here.
 

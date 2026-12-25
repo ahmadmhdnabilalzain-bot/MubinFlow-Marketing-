@@ -4,7 +4,7 @@
 
 - Client: Raha Kids, UAE children's retailer (fictional)
 - Version: v1, 2027-07-12
-- Author: `crm-email-specialist`
+- Author: `cro-specialist`
 - Status: draft for sign-off by `performance-lead`
 - Release: the client's authorised user releases each send below
   (LEDGER 4a); the agent sends nothing

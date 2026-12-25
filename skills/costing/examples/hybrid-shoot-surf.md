@@ -25,7 +25,7 @@ USD. 1080p vertical; Arabic and English; ten active clients (share USD
   Happy Wan at 0.20 a second: 7.78.
 - Stills for the 3 generated shots 0.33; voice, 40 s, 0.12; read of
   the 40 s cut 0.04. No music line: the licence is third-party.
-- Claude film run 7.46 with the Colourist run 0.35, grade and edit
+- Claude film run 7.46 with the grade run 0.35, grade and edit
   counted once.
 - Hero film 16.08.
 

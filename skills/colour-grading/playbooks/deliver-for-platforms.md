@@ -2,7 +2,7 @@
 
 ## Trigger
 
-The grade is done and the film goes to the Film Editor for the
+The grade is done and the film goes to your edit pass for the
 `video-deliverable`; or a platform shows a colour shift.
 
 ## Inputs
@@ -22,8 +22,8 @@ for each placement, the master's probe output.
    thin saturated edges.
 5. Check two lifts and two brightnesses on phone and laptop models;
    mark `viewer-or-check`.
-6. Pass the graded master and its note to the Film Editor. Do not
-   produce per-platform grades; the editor exports per platform.
+6. Take the graded master and its note into your edit pass. Do not
+   produce per-platform grades; the edit exports per platform.
 7. If a platform shows a shift, diagnose in order: tags, range,
    export setting, then the grade (colour-pipeline).
 
@@ -32,15 +32,15 @@ for each placement, the master's probe output.
 - Destination wants HDR: only with an HDR master, metadata and a
   measured check on an HDR display model [S4] [judgment]. Otherwise
   decline and say why. No person checks it.
-- Safe area covers a key colour (a brand bar under a caption): ask the
-  Film Editor to move it, not the grade.
+- Safe area covers a key colour (a brand bar under a caption): move it
+  in the edit, not in the grade.
 - Two destinations disagree (a web hero and a phone short): one grade;
   they differ in export only.
 
 ## Quality gate
 
 Levels and tags verified by probe; phone view at two brightnesses
-checked; note to the Film Editor lists any limit the grade accepted.
+checked; note for the edit lists any limit the grade accepted.
 
 ## Output
 
@@ -59,7 +59,7 @@ note for `video-deliverable`.
 
 ## Settings and numbers to check (read 2026-12-14)
 
-Platform settings the Film Editor exports with, so the grade is not
+Platform settings the edit exports with, so the grade is not
 blamed for them (YouTube's own page [S13001]; take the other
 platforms from the platform-specs pack):
 
@@ -74,7 +74,7 @@ platforms from the platform-specs pack):
   [S13002]. A broadcast channel's own sheet wins when it has one.
 
 Rule: the grade note gives levels (peak, floor, clipped share) and
-tags; the export settings are the Film Editor's. If a shift appears,
+tags; the export settings are the edit's. If a shift appears,
 change one thing at a time in the order: tag, range, bitrate, grade.
 
 ## Choosing

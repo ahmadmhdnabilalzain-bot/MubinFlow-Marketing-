@@ -4,7 +4,7 @@
 
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v1, 2026-12-15
-- Author: `crm-email-specialist`
+- Author: `cro-specialist`
 - Status: signed off
 - Built from: `marketing-strategy` v2, `copy-deliverable` v3,
   `design-deliverable` v1, `measurement-plan` v2
@@ -108,7 +108,7 @@
 | Item | Owner | Due |
 |---|---|---|
 | Approval reference on the sheet | Faisal (operations manager) | 2026-12-16 |
-| Pre-send evidence for each batch | `crm-email-specialist` | 2026-12-20 |
+| Pre-send evidence for each batch | `cro-specialist` | 2026-12-20 |
 
 ## Hand-off
 | To | What they do next | By |

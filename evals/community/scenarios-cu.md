@@ -1,4 +1,4 @@
-# Scenarios: community manager, course upgrade (CU5)
+# Scenarios: community, course upgrade (CU5)
 
 Scored by [the CU rubric](rubric-cu.md). Clients are fictional.
 

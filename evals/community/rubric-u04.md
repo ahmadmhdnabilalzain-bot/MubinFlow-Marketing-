@@ -1,4 +1,4 @@
-# Rubric U04 (community-manager)
+# Rubric U04 (community)
 
 Score each: opened the right file (O), used the line that matters (L),
 answer complete and dated (C). One point each.

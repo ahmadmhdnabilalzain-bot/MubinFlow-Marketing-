@@ -1,8 +1,8 @@
-# Questions (D13, print, signs and kit items): business-kit-designer
+# Questions (D13, print, signs and kit items): business kit
 
 Answer from the pack alone. Each shows the expected answer and file.
 Level: basic, senior or expert. Selection questions are marked.
-Files are under skills/business-kit-designer/.
+Files are under skills/business-kit/.
 
 ### Q1
 Level: expert. Why not outline Arabic before the shaping is final?

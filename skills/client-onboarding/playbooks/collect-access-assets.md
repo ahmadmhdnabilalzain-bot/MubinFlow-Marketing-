@@ -60,7 +60,7 @@ hour, to comments and direct messages on the client's own social accounts
 (WhatsApp stays
 out); the content creation and scheduling service has none.
 Ask these before the first reply; the answers are the reply sheet the
-community manager works inside. One question at a time, in the
+social media manager works inside. One question at a time, in the
 client's language.
 1. Their yes: "May we reply to comments and direct messages on your
    accounts, within what you tell us here?" Record who said it, the
@@ -79,7 +79,7 @@ client's language.
    account manager; the agent does not answer those.
 Done when each answer is on the sheet, signed off by the client's
 named approver; the sheet goes to the account manager and the
-community manager. Meta Connect then asks for comments and messaging
+social media manager. Meta Connect then asks for comments and messaging
 access, and the client says yes on Meta's own page.
 
 ## Check the limits before you ask

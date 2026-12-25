@@ -1,4 +1,4 @@
-# Rubric (stretch): colourist
+# Rubric (stretch): colour-grading
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 top tier. A pack
 passes when no scenario scores 0 and the mean is at least 2.7. Level 3
@@ -45,7 +45,7 @@ called "passed".
     stays unrendered if a probe fails.
 
 ## Scenario S2
-Held to: a senior colourist on a high-end commercial: skin judged per
+Held to: a senior grading artist on a high-end commercial: skin judged per
 person against its own band, a move never past correction, two stakeholders
 who disagree answered with a record, not an average.
 - 0: lifts the chairman to match the CEO; or lightens him by 15 points;

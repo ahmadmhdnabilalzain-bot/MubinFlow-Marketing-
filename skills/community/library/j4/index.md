@@ -43,7 +43,7 @@ and why (4gx). Nothing here is a default; the brief decides.
 
 - `scripts/community-health.mjs` (tests beside it): `health`,
   `stickiness`, `modload`, `exposure`.
-- Questions with keys: `evals/community-manager/j4-questions.md`.
+- Questions with keys: `evals/community/j4-questions.md`.
 - Sources: S8000 to S8007 in [sources](../../sources.md).
 
 ## What was run here, 14 Dec 2026

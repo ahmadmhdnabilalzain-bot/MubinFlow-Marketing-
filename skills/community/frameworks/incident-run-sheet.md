@@ -29,7 +29,7 @@ in `community-rules`.
 - +5 to +10 (Action: Rate the level on the highest fact; hand up to the
   Account Manager marked urgent, send the client's named person an app alert
   and email; Owner: you; Done when: one has said "mine")
-- +10 (Action: Social Media Manager: hold every scheduled post; PPC
+- +10 (Action: you: hold every scheduled post; PPC
   Specialist: pause paid promotion; Owner: Account Manager or you; Done when:
   both confirm)
 - +10 to +15 (Action: Save evidence: the post, top 20 comments, reposts, the

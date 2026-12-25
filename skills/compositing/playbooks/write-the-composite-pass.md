@@ -5,7 +5,7 @@ Verified: 2026-12-06
 ## Trigger
 
 The work on the shots is done or held, and the pass must be recorded
-and handed to the Film Editor.
+and taken into your edit pass.
 
 ## Inputs
 
@@ -45,7 +45,7 @@ and after files; the signed `rough-cut` and `generation-plan`.
    removed in the provenance record where the tool keeps it (the C2PA
    specification has "placed" and "removed" as named actions [S16]).
 7. Open items: every held shot, with owner and due date.
-8. Hand off: to the Film Editor with the changed files named by shot
+8. Hand off: into your edit pass with the changed files named by shot
    and frame range; copy to the Creative Director. Each file has the
    rough cut clip's size, frame rate, frame count and in and out
    points to the frame, a stated colour space and range, and a form
@@ -63,7 +63,7 @@ and after files; the signed `rough-cut` and `generation-plan`.
   request, when the work is a refusal (see [when not to
   composite](when-not-to-composite.md)).
 - Near alternative: a note in the hand-off only; not for work that
-  changes files, since the Film Editor needs the shot ids and frame
+  changes files, since the edit pass needs the shot ids and frame
   ranges to place them.
 
 ## Decision points
@@ -90,7 +90,7 @@ say "checked by automated readers"; write
 - A pass that says "done" with no numbers.
 - Before and after of different frames.
 - A held item buried in a row and not in Open items.
-- Files renamed so the Film Editor cannot place them.
+- Files renamed so the edit cannot place them.
 
 ## Effort
 

@@ -1,4 +1,4 @@
-# Questions: crm-email-specialist, unit F7 (authentication, CRM depth)
+# Questions: crm-email, unit F7 (authentication, CRM depth)
 
 Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).

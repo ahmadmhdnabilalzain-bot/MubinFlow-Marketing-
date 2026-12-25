@@ -27,7 +27,7 @@ checking the edit and for drafts, not offered as finished work.
 
 Each answer is `not-connected`, with what would do the work:
 
-- **Speech as timed words**: not a compositor's.
+- **Speech as timed words**: not a composite job.
 - **Relight**: moving or adding a light. A grade is not a relight.
 - **Cut-out**: segmentation of a subject from footage. Today: a plain
   background or a shape mask.
@@ -39,7 +39,7 @@ Each answer is `not-connected`, with what would do the work:
 
 ## Three routes, and no person
 
-No desk compositor, freelancer or outside vendor works for the
+No desk compositing artist, freelancer or outside vendor works for the
 agency, and no step waits for a person (settled 24 December). Where a
 file of this pack names a person, desk or vendor at work, read it as
 knowledge of the craft, never as a route. We book no shoot: where a

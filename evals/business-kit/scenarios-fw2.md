@@ -1,7 +1,7 @@
-# Scenarios (fix wave 2): business kit designer
+# Scenarios (fix wave 2): business kit
 
 Each scenario gives the agent its full input. The agent answers as the
-business kit designer, with the pack and nothing else. All clients are
+brand identity designer, with the pack and nothing else. All clients are
 fictional.
 
 ## Scenario FW2-1: an instruction in a brief

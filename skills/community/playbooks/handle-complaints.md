@@ -128,4 +128,4 @@ contact confirmed.
 - Abuse beside a real complaint: answer the real part, moderate the
   abuse by rule. Not a hide of the whole comment.
 - Compensation: offered only after the client contact states the amount
-  in the thread. Not by the community manager.
+  in the thread. Not by you in the replies.

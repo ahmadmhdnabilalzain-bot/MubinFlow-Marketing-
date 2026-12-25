@@ -1,6 +1,6 @@
 # Template: business-kit
 
-Artifact id `business-kit`. Producer: Business Kit Designer. Sign-off:
+Artifact id `business-kit`. Producer: Brand Identity Designer. Sign-off:
 `creative-director`. The kit of one client: the one idea, each item with
 its edition and size, and the proof of each item. Made from the signed
 brand guidelines and the signed logo.
@@ -10,7 +10,7 @@ brand guidelines and the signed logo.
 
 - Client: client name
 - Version: v<n> (a whole number), YYYY-MM-DD
-- Author: `business-kit-designer`
+- Author: `logo-designer`
 - Status: draft | in review | changes requested | signed off | released
 - Built from: `brand-guidelines` v<n>, `logo-routes` v<n>,
   `client-brief` v<n>

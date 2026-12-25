@@ -1,4 +1,4 @@
-# Rubric B17 (colourist)
+# Rubric B17 (colour-grading)
 
 Score each: opened the right file (O), used the line that matters (L),
 answer complete (C). One point each.
@@ -19,7 +19,7 @@ File: frameworks/hdr-reference-levels.md.
 Must: hash types 0 to 6 (SHA-1 to SHA-512/256) with block and digest
 sizes; reserved values are ignored; the digest restarts at each DSCI
 and the start flag must be 1 for a first DSCI of an id; the
-colourist grades first and signs last; no claim of protection.
+grade pass comes first and signs last; no claim of protection.
 File: library/h3/video-metadata-messages.md.
 
 ## B17-4

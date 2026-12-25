@@ -18,7 +18,7 @@ size; films 1080p or 720p only, never 4K (5ay).
   does not put on Opus (LEDGER 4hg).
 - Claude Opus 5.6: input USD 4, output USD 20, 2026-12-21 [S1]. The
   model of Managing Director, Account Manager, Client Onboarding,
-  Creative Director, Generation Specialist, Sound Designer and
+  Creative Director, Generation Specialist, Film Editor and
   Graphic Designer (4hg, 4lf, 4na).
 - Claude Fable 5.2, input USD 8, output USD 40, 2026-12-14 [S1];
   superseded: no agent runs it after LEDGER 4hg; kept only as the
@@ -203,8 +203,8 @@ of the total)
   marked `[unverified]` when the page cannot be read, never an empty
   guess. Over 30 days, treat as unreadable.
 ## Readings of 2026-12-14
-Page text saved as plain text; SHA-256 of that text; read by the Costing
-Analyst role; expiry 2027-01-13. Google's pages were read at the developer
+Page text saved as plain text; SHA-256 of that text; read by the Project
+Manager role; expiry 2027-01-13. Google's pages were read at the developer
 address ai.google.dev/gemini-api/docs/pricing, not the S5 address.
 - Claude [S1] platform.claude.com/docs/en/about-claude/pricing
   b916691ced695884d018a6e6d1ccf45e1b079d6c7948307f3d035b081c389b5d

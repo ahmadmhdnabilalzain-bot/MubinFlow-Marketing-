@@ -2,7 +2,7 @@
 
 - Client: Rimal Roastery (fictional)
 - Version: v2, 2027-03-09
-- Author: `colourist`
+- Author: `film-editor`
 - Status: in review
 - Built from: `rough-cut` v1 (signed off), `generation-plan` v1 (signed
   off, all assets accepted), `production-plan` v1 (signed off),
@@ -86,9 +86,10 @@ All three shots take the look LUT after their CDL.
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Retake if banding shows after re-encode | `colourist` | 2027-03-11 |
+| Retake if banding shows after re-encode | `film-editor` | 2027-03-11 |
+| Take the graded shots into the final | `film-editor` | 2027-03-11 |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `film-editor` | takes the graded shots into the final | 2027-03-11 |
+| `quality-reviewer` | reads the grade for the film review | 2027-03-11 |

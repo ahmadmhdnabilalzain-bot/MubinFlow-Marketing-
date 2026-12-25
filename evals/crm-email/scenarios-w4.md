@@ -1,4 +1,4 @@
-# Scenarios W4: crm-email-specialist (rendering table)
+# Scenarios W4: crm-email (rendering table)
 
 Data read 2026-12-14.
 

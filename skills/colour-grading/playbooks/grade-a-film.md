@@ -39,12 +39,12 @@ are already accepted.
     (deliver-for-platforms). Done when the checks pass.
 11. Build the before-and-after sheet and write the grade-pass
     (prove-consistency, template). Done when every field is filled.
-12. Run the pre-hand-off checklist and send to the Film Editor.
+12. Run the pre-hand-off checklist and take it into your edit pass.
 
 ## Decision points
 
 - Shot needs a stronger grade than three moves: it is a take
-  problem; raise it with the Film Editor or the generation
+  problem; take it to your edit pass or the generation
   specialist, do not push the grade.
 - Look conflicts with the product's true colour: the product wins.
 - The best-lit shot of a scene is a wide with no face: it is the hero
@@ -68,7 +68,7 @@ space; the sheet shows each shot before and after.
 - Grading before the transform or before matching.
 - A look applied under the corrections so each shot's fix fights it.
 - A grade that moves the cut: it never does; changes to the lock go
-  to the Film Editor.
+  through your edit pass.
 
 ## Effort
 

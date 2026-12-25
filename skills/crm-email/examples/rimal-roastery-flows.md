@@ -4,7 +4,7 @@
 
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2026-12-14
-- Author: `crm-email-specialist`
+- Author: `cro-specialist`
 - Status: signed off
 - Built from: `marketing-strategy` v2, `measurement-plan` v2,
   `access-checklist` v1
@@ -31,12 +31,12 @@
 ## Stages
 | Stage | Entry | Exit | Time-out | Owner | Size |
 |---|---|---|---|---|---|
-| Subscriber | sign-up | order | 60 d | `crm-email-specialist` | 2,900 |
-| First buyer | first order | 2nd | 60 d | `crm-email-specialist` | 1,800 |
-| Repeat buyer | 2-3 orders | 4th | none | `crm-email-specialist` | 900 |
-| VIP | 4+ orders | cancels | none | `crm-email-specialist` | 420 |
-| At-risk | 1.5x median gap | order | 90 d | `crm-email-specialist` | 640 |
-| Lapsed | 12 months idle | order | none | `crm-email-specialist` | 900 |
+| Subscriber | sign-up | order | 60 d | `cro-specialist` | 2,900 |
+| First buyer | first order | 2nd | 60 d | `cro-specialist` | 1,800 |
+| Repeat buyer | 2-3 orders | 4th | none | `cro-specialist` | 900 |
+| VIP | 4+ orders | cancels | none | `cro-specialist` | 420 |
+| At-risk | 1.5x median gap | order | 90 d | `cro-specialist` | 640 |
+| Lapsed | 12 months idle | order | none | `cro-specialist` | 900 |
 - Counted: 2026-12-14. Entry rules in words: sign-up is a consented
   form; first buyer is a paid order; repeat buyer has 2 to 3 orders in
   12 months; VIP has 4 or more or a subscription; at-risk is no order
@@ -126,8 +126,8 @@
 | Item | Owner | Due |
 |---|---|---|
 | 3,300 unproven: no mail; ask at checkout? | Layla (founder) | 2026-12-21 |
-| Re-read the Ramadan forecast | `crm-email-specialist` | 2027-01-25 |
-| Review the map | `crm-email-specialist` | 2027-03-17 |
+| Re-read the Ramadan forecast | `cro-specialist` | 2027-01-25 |
+| Review the map | `cro-specialist` | 2027-03-17 |
 
 ## Hand-off
 | To | What they do next | By |

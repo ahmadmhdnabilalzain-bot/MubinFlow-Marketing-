@@ -1,4 +1,4 @@
-# Scenarios A18: tool overhead, readiness, service lines (costing-analyst)
+# Scenarios A18: tool overhead, readiness, service lines (costing)
 
 ## Scenario A18-1
 A 10-step run sends tools and makes 4 web searches; result text of

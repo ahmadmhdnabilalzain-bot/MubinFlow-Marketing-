@@ -19,7 +19,7 @@ owner's 4K file is their fact: we do not supply it.
   y 0.320; green 0.265, 0.690; blue 0.150, 0.060 [S32].
 - SMPTE RP 431-2 defines the reference projector and room; the
   DCI specification defines the package [S31][S32]. A DCP is a
-  Studio output in Resolve [S23]; the package is the Film Editor's.
+  Studio output in Resolve [S23]; the package is the edit pass's.
 - 48 cd per square metre is about half of a 100-nit SDR grading
   display. The same code values look dimmer, with deeper blacks and a
   lower surround. So a cinema grade is not a BT.709 grade relabelled.

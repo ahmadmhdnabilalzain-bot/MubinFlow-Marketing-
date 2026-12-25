@@ -94,7 +94,7 @@ Three comments in one week ask when a new tax rule applies to them.
 
 - Class: fact question, repeated three times. Not answered in the
   threads beyond "a note is coming".
-- Idea sent to the Social Media Manager: a post "Questions we were asked
+- Idea put on the publishing list: a post "Questions we were asked
   this week", an adviser answers in the firm's words; compliance
   confirms dates before it goes. Log ids behind it: three.
 

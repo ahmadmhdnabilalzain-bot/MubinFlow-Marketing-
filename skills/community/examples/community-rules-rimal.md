@@ -4,7 +4,7 @@
 
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-03-01
-- Author: `community-manager`
+- Author: `social-media-manager`
 - Status: released
 - Built from: `brand-guidelines` v1, `arabic-brand-sheet` v1,
   `marketing-strategy` v1
@@ -76,24 +76,24 @@ for the batch and date by private message and gives no cause.
 
 Out of hours, an allergy report wakes Layla; what needs Rimal's people waits
 for 09:00, our replies do not. A second report on one product inside seven
-days is level 3: the Social Media Manager holds posts that name the product.
+days is level 3: hold your scheduled posts that name the product.
 
 - Early review trigger: any level 3 incident.
 
 ## Machine boundaries
 
 - Class praise. Sends one specific thank-you. Limits: Instagram, TikTok;
-  one reply per thread. Owner `community-manager`; ends 2027-06-30.
+  one reply per thread. Owner `social-media-manager`; ends 2027-06-30.
 - Class delivery policy. Sends the dated FAQ line on delivery areas and
   roast dates. Limits: Instagram; the line is under 90 days
-  old. Owner `community-manager`; ends 2027-06-30.
+  old. Owner `social-media-manager`; ends 2027-06-30.
 - WhatsApp holding lines belong to the client's own staff; on our
   channels we reply within 15 minutes, any hour.
 - Never: advice on health, pregnancy, caffeine or allergies; a reply to
   a complaint; a refund or a promise; a reply after a safe stop.
 - Disclosure: an automated reply says a person follows up; each platform's
   window rule holds.
-- Safe stop, who may stop: `community-manager`.
+- Safe stop, who may stop: `social-media-manager`.
 - Safe stop, how it is logged: in the engagement log at once; the
   account manager is told at once.
 
@@ -101,12 +101,12 @@ days is level 3: the Social Media Manager holds posts that name the product.
 
 | Item | Owner | Due |
 |---|---|---|
-| Quarterly review of rules and lists | `community-manager` | 2027-05-31 |
+| Quarterly review of rules and lists | `social-media-manager` | 2027-05-31 |
 | Dated FAQ: Eid delivery cut-off | Omar | 2027-03-20 |
+| Pin the FAQ comment on delivery | `social-media-manager` | 2027-03-08 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
 | `account-manager` | Prepare the rules for release | 2027-03-06 |
-| `social-media-manager` | Pin the FAQ comment on delivery | 2027-03-08 |

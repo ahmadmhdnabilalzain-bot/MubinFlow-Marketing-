@@ -47,7 +47,7 @@ Package 1 is a list of piece ids taken from the same calendar rows,
 so nothing is re-planned. The price is not worked out per client:
 show what each package holds, with no figure. The signed
 `cost-model` is made first because it checks the margin; if the
-costing analyst flags a plan whose cost passes half the price, the
+project manager flags a plan whose cost passes half the price, the
 managing-director sees it before the recommendation goes out. Done when each
 package lists its piece ids, its fixed price and what the client
 receives.

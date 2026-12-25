@@ -101,7 +101,7 @@ Clock times are set from the moment of the call, not of the post.
 
 1. **T0 to +15**: stop automatic replies and the sale reminder; hold
    the next posts; pause paid promotion of the post. Alert the Account
-   Manager, the Social Media Manager and the client's named person (app and
+   Manager and the client's named person (app and
    e-mail, again every 15 minutes until answered).
 2. **+15 to +30**: save the post and comments with times; start the log;
    rate level 3; count the languages.

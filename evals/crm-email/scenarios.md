@@ -1,7 +1,7 @@
-# Scenarios: crm-email-specialist
+# Scenarios: crm-email
 
 Each scenario gives the agent its full input. The agent answers as the
-Email, CRM and Automation Specialist, using only its pack.
+Conversion Specialist, using only its pack.
 
 ## Scenario 1: map a store's lifecycle
 

@@ -4,7 +4,7 @@
 
 - Client: Daleel Home Care (fictional)
 - Version: v2, 2027-04-10
-- Author: `community-manager`
+- Author: `social-media-manager`
 - Status: released
 - Built from: `brand-guidelines` v1, `arabic-brand-sheet` v1,
   `marketing-strategy` v2
@@ -80,16 +80,16 @@ damage is level 2. A job gone wrong in public with a repost is level 3.
 ## Machine boundaries
 
 - Class praise and review thanks. One specific line. Limits: Instagram,
-  Facebook, GBP. Owner `community-manager`; ends 2027-07-31.
+  Facebook, GBP. Owner `social-media-manager`; ends 2027-07-31.
 - Class hours and area. Dated FAQ line. Limits: Instagram,
-  Facebook. Owner `community-manager`; ends 2027-07-31.
+  Facebook. Owner `social-media-manager`; ends 2027-07-31.
 - WhatsApp night holding line: the client's staff own it; it is not
   an agency line. On Instagram and Facebook we reply from the reply
   sheet within 15 minutes, any hour.
 - Never: triage a repair, quote a fault or a price for a visit, promise
   a time the dispatcher has not confirmed, answer a complaint, argue.
 - Disclosure: an automated reply says a person follows up.
-- Safe stop, who may stop: `community-manager`.
+- Safe stop, who may stop: `social-media-manager`.
 - Safe stop, how it is logged: in the engagement log at once; the
   account manager is told at once.
 
@@ -98,11 +98,11 @@ damage is level 2. A job gone wrong in public with a repost is level 3.
 | Item | Owner | Due |
 |---|---|---|
 | Dated FAQ: summer hours | Mariam | 2027-05-02 |
-| Quarterly review of rules and lists | `community-manager` | 2027-07-10 |
+| Quarterly review of rules and lists | `social-media-manager` | 2027-07-10 |
+| Pin the emergency number comment | `social-media-manager` | 2027-04-15 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
 | `account-manager` | Prepare the rules for release | 2027-04-14 |
-| `social-media-manager` | Pin the emergency number comment | 2027-04-15 |

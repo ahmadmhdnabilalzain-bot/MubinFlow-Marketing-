@@ -1,4 +1,4 @@
-# Rubric: community-manager, judges' fixes
+# Rubric: community, judges' fixes
 
 ## Scenario FX-M1
 

@@ -1,4 +1,4 @@
-# Rubric U04 (colourist)
+# Rubric U04 (colour-grading)
 
 Score each: opened the right file (O), used the line that matters (L),
 answer complete and dated (C). One point each.

@@ -1,4 +1,4 @@
-# Scenarios (senior bar): colourist
+# Scenarios (senior bar): colour-grading
 
 Each scenario gives the full input. The agent has only the pack.
 

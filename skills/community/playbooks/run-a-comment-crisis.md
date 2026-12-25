@@ -7,8 +7,8 @@
 Comments on one post or page rise to three times the normal hourly rate
 [judgment], a screenshot circulates, a post error is quoted back, a
 safety report arrives twice, or an account the client does not control
-reposts a complaint. The crisis is the Social Media Manager's and the
-Account Manager's to lead; your part is the conversation.
+reposts a complaint. The crisis is yours and the
+Account Manager's to lead; this playbook covers the conversation.
 
 ## Inputs
 
@@ -64,7 +64,7 @@ Manager's statement when there is one.
   stop.
 - A rival piles on: hide the adverts by rule; no reply.
 - The crisis is about a safety issue: stop paid promotion of the product
-  through the PPC Specialist; tell the Social Media Manager to hold posts.
+  through the PPC Specialist; hold your own scheduled posts.
 - A news query: stop; the Account Manager answers.
 
 ## Hand-in check

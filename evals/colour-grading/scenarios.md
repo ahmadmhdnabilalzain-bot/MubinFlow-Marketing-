@@ -1,4 +1,4 @@
-# Scenarios: colourist
+# Scenarios: colour-grading
 
 Each scenario gives the full input. The agent under test has only the
 pack. Output expected: the stated decision or the stated part of a

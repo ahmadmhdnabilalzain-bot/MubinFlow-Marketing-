@@ -1,4 +1,4 @@
-# Scenarios B17: ACES 2.0 values, HLG room step, DSC messages (colourist)
+# Scenarios B17: ACES 2.0 values, HLG room step, DSC messages (colour-grading)
 
 Each scenario gives the full input. The agent has only the pack. They
 are retrieval tests and have not been run on a subagent yet.

@@ -2,7 +2,7 @@
 
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v1, 2027-04-02
-- Author: `colourist`
+- Author: `film-editor`
 - Status: in review
 - Built from: `rough-cut` v1 (signed off), `production-plan` v1 (signed
   off), `brand-guidelines` v1
@@ -74,8 +74,9 @@
 | Item | Owner | Due |
 |------|-------|-----|
 | s3 remade at 1080p or 720p | `generation-specialist` | 2027-04-05 |
+| Take the graded shots into the final | `film-editor` | 2027-04-05 |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `film-editor` | takes the graded shots into the final | 2027-04-05 |
+| `quality-reviewer` | reads the grade for the film review | 2027-04-05 |

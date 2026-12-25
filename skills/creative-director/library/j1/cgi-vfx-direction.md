@@ -39,7 +39,7 @@ one free round); a change to an earlier signed stage is a new quote.
   Reference Platform, so files open the same everywhere [S7716].
   Name the year in the hand-in so the studio's tools and yours match.
 - **Passes.** Beauty, depth, object or cryptomatte IDs, shadows and
-  reflections as separate layers let the colourist change one element
+  reflections as separate layers let the grade change one element
   without a re-render [judgment].
 - **Camera match.** On a live-action plate, collect lens, height,
   tilt, a grey and a chrome ball and a set of measurements; the VFX

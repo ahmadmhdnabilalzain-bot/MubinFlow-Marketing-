@@ -1,4 +1,4 @@
-# Questions: community-manager
+# Questions: community
 
 Factual questions an agent must answer from the pack.
 

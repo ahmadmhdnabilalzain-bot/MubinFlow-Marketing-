@@ -50,7 +50,7 @@ treat the result as within 10 per cent [judgment].
 ## Coloured type
 
 A pass that fails a pair has two cures: move the ground (the
-colourist's) or change the type colour (the designer's). Method:
+grade's) or change the type colour (the designer's). Method:
 
 1. Compute the ratio for the type colour as set, by the method above
    (relative luminance of the brightest patch under the text).
@@ -62,7 +62,7 @@ colourist's) or change the type colour (the designer's). Method:
    with both ratios, and propose the type colour or a plate as the
    designer's call.
 
-Rule: the colourist never recolours type. Report the pair and the cure
+Rule: the grade never recolours type. Report the pair and the cure
 on each side: what the ground can do, and what the type can do.
 
 Worked case, invented: a gold line (201, 162, 76) over a warm graded
