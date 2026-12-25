@@ -7,7 +7,7 @@ import { runCards } from '../lib/cards-run.mjs';
 import { MODELS, ownOrder } from '../lib/cards-test-kit.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 
 /** A seat of the talk as `say` gives it: `agrees` for the writer,
  * `yes` for the dropper's confirmation, `stands` for the manager. */
@@ -22,8 +22,8 @@ const reply = (q, { agrees = true, yes = agrees, stands = true }) => {
   return { confirmed: yes, words: yes ? 'Closed.' : 'I hold my drop.' };
 };
 
-export async function run({ silent = false, ...say } = {}) {
-  const order = ownOrder();
+export async function run({ silent = false, ...say } = {},
+  order = ownOrder()) {
   const stand = standInAsk(order);
   const asked = [];
   const ask = async (q) => {
@@ -44,8 +44,9 @@ export default async function probe() {
   const talks = dropsOf((await run()).rec);
   const block = doneProblems({ done: true, talks: talks.map((t) =>
     ({ ...t, state: 'answered' })) });
-  const last = await step(() => run({ agrees: false }),
-    (r) => doneProblems(r.rec).join('; '));
+  const kept = ownOrder();
+  const last = await step(() => run({ agrees: false }, kept),
+    (r) => doneProblems(r.rec).join('; '), SAME);
   const third = dropsOf(last.rec)[0];
   return { block, confirmed: talks[0], third };
 }

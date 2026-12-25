@@ -8,11 +8,10 @@ import { upSeats } from '../lib/judge-talk.mjs';
 import { letterName } from '../lib/lettering-pick.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { upWords } from './version-kit.mjs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 
-async function run(judge) {
+async function run(judge, talks = []) {
   const pick = options('inter', 'Zaytoon')[0];
-  const talks = [];
   let got;
   try {
     got = await letterName({ name: 'Zaytoon', face: 'inter', talks,
@@ -35,8 +34,9 @@ export default async function probe() {
   assert.equal(lost.got.ok, false);
   const good = await run(async () => ({ ok: true, reasons: ['clear'] }));
   assert.equal(good.got.ok, true, good.got.faults?.join());
-  const never = await step(() => run(no),
-    (n) => (n.got.ok ? '' : n.got.faults?.join('; ') || n.got.message));
+  const kept = [];
+  const never = await step(() => run(no, kept),
+    (n) => (n.got.ok ? '' : n.got.faults?.join('; ') || n.got.message), SAME);
   assert.equal(never.got.ok, false);
   return { block: talkProblems(lost.talks), confirmed: good.talks[0],
     third: never.talks[0] };

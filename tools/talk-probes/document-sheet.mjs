@@ -7,7 +7,7 @@ import { talkProblems } from '../lib/talks.mjs';
 import { memoryRecords }
   from '../../packages/worker-service/src/records.ts';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 
 const LINE = { area: 'product', say: 'It sorts post', page: '1' };
 const LOST = { area: 'product', say: 'It files post too', page: '1' };
@@ -34,8 +34,7 @@ const seats = (content, fail) => async ({ role, task, system }) => {
     : JSON.stringify({ lost: [LOST], wrong: [] }) };
 };
 
-const run = async (ask) => {
-  const state = {};
+const run = async (ask, state = {}) => {
   await sheetOf({ ask: counted(ask), name: 'a.pdf', text, doc: 'doc-1',
     keep: { state } });
   return state.talks[0];
@@ -50,7 +49,8 @@ export default async function probe() {
   assert.equal(filed.document.sheet, undefined);
   assert.match(filed.document.why, /reader run failed/);
   const state = await records.get('sheet-talks', `a/${filed.document.id}`);
+  const kept = {};
   return { block: talkProblems(state.talks),
     confirmed: await run(seats((t) => t.includes('files post too'))),
-    third: await step(() => run(seats(() => false))) };
+    third: await step(() => run(seats(() => false), kept), undefined, SAME) };
 }

@@ -43,8 +43,9 @@ async function run(score, builds, ruling = upWords) {
     if (n === 2) third = filed()[0];
   }
   const talks = filed();
-  t.done();
-  return { faults, talks, third };
+  // once more on the page as it stands: the trial alone
+  const again = async () => ({ faults: await check(file) });
+  return { faults, talks, third, again };
 }
 
 export default async function probe() {
@@ -54,7 +55,9 @@ export default async function probe() {
   const good = await run(95, 1);
   assert.deepEqual(good.faults, []);
   // three pages bring the ruling; the fourth is a later build's
-  const never = await step(() => run(60, 4), (n) => n.faults.join('; '));
+  let kept;
+  const never = await step(async () => (kept = await run(60, 4)),
+    (n) => n.faults.join('; '), () => kept.again());
   assert.match(never.faults.join(), /ruling stops/);
   return { block: talkProblems(open.talks), confirmed: good.talks[0],
     third: never.third };
