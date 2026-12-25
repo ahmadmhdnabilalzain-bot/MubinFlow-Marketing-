@@ -6,6 +6,7 @@
 import crypto from 'node:crypto';
 import { JUDGE_SEAT, JUDGE_SYSTEM, seatModel } from './bar-judge.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
+import { cleared } from './talk-maker.mjs';
 import { agentSeat, upSeats, wasRuled } from './talk-seats.mjs';
 import { dataOf, verdictOf } from './talk-say.mjs';
 import { settle } from './talks.mjs';
@@ -41,7 +42,8 @@ export async function answerBar({ job, directorLed }, dirs, narrow, v,
   const held = v.reasons.ours ?? JSON.stringify(v.reasons);
   const tag = crypto.createHash('sha256').update(JSON.stringify(concepts))
     .digest('hex').slice(0, 12);
-  const talk = await settle(file.talks, {
+  // only a talk both have confirmed lifts or keeps the narrowing
+  const talk = cleared(await settle(file.talks, {
     id: `${job}/concept-bar:${tag}`, channel: 'concept-bar',
     opener: JUDGE, answerer: maker, save: file.save, about: held,
     material: () => JSON.stringify(concepts),
@@ -51,6 +53,6 @@ export async function answerBar({ job, directorLed }, dirs, narrow, v,
       answerAsk(words, concepts))).text,
     read: async (t, answer) => verdictOf((await say(JUDGE,
       `${TALK_FORM.confirm}\n${dataOf({ concepts, answer })}`)).text),
-    ...upSeats(async (who, task) => (await say(who, task)).text, RULE) });
+    ...upSeats(async (who, task) => (await say(who, task)).text, RULE) }));
   return wasRuled(talk) && talk.stands ? narrow : [];
 }
