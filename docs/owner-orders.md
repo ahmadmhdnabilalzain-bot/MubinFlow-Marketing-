@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T16:42Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T17:11Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -36,7 +36,7 @@ is added here the moment it comes.
 - **2.4** Talks are open, like in a real company
   `o---` The last limits are being removed, see below
 - **2.5** The old way is removed or replaced fully
-  `----` Checked by a test and a full reading at the end
+  `----` Tested, then all read at the end; new old ways found go
 - **2.6** Proof before the merge and again on main
   `----` After all parts have joined
 
@@ -49,21 +49,21 @@ is added here the moment it comes.
 - **3.3** The manager has the whole brief and chat history
   `o---` Shared part written, in review
 - **3.4** Managers run on the higher model
-  `----` 2 of 5 do; the other 3 use Opus for decisions: going in
+  `o---` Opus for decisions is written for all three, in review
 - **3.5** The chat cannot end with something still missing
   `----` Being built
 - **3.6** Nothing assumed, nothing left to sort out later
   `----` A path that assumed facts was found and is being removed
 - **3.7** Missing: no payment, no link, order on hold
-  `----` Being built
+  `o---` Payment now reads the list; first part written
 - **3.8** "Later": chat saved, on hold, told to come back
   `----` Being built
 - **3.9** A manager's change reaches the maker as a task
-  `o---` 21 talks being checked one by one by a new test
+  `o---` 21 talks checked one by one; reviewers clear them now
 - **3.10** The maker does it, the manager checks it
   `o---` Same work as the line above
 - **3.11** Words arrive whole: not cut, summed up or limited
-  `o---` Written, in review; about 50 old lines being removed
+  `o---` In review; places that still cut: from 162 down to 38
 - **3.12** Both sides say all the other needs
   `----` Starting, see the next list
 - **3.13** Three rounds only as an alarm, never the way
@@ -71,7 +71,7 @@ is added here the moment it comes.
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk
-  `----` All limits listed, removal started
+  `----` Limits going out; long pages now come in full, in parts
 
 ## 4 What a conversation between agents holds
 
@@ -91,7 +91,7 @@ is added here the moment it comes.
 ## 5 Task 3: the five services
 
 - **5.1** Exactly five services, nothing else in the code
-  `oo--` Final version is with the reviewer
+  `oo--` Reviewer: all aimed checks green, last full run going
 - **5.2** Letterhead and presentation are in service 2
   `oo--` Built, waits to join
 - **5.3** Social media packages of 12 and 24 a month
@@ -114,17 +114,17 @@ is added here the moment it comes.
 - **6.2** One full checklist for each of the five services
   `----` First parts in the code, being completed
 - **6.3** Every possible scenario thought of in the list
-  `----` 100 invented clients played, gaps going in
+  `----` 500 invented clients played, 100 for each service
 - **6.4** No line closed by a bare yes or no
   `----` Being built
 - **6.5** Nothing asked of the client after payment
-  `----` Being built
+  `----` Not yet: nearly all of the 500 were still asked
 - **6.6** The agent in the chat has its own browser
-  `----` Being built
+  `o---` Written; safety faults found in review being mended
 - **6.7** It studies the website: look, age, services, sector
   `----` Being built
 - **6.8** It opens each social page and reads it
-  `----` Being built
+  `o---` Written for each platform, not tried on a real one yet
 - **6.9** Social pages not on the website: it asks for them
   `----` Being built
 - **6.10** It says what it checked, then what is missing
@@ -134,7 +134,7 @@ is added here the moment it comes.
 - **6.12** It confirms the list is complete, 100%
   `----` Being built
 - **6.13** Only then can payment be asked
-  `----` Being built
+  `o---` First part written; an unguarded card charge goes
 - **6.14** The same for every service, the logo included
   `----` Being built
 
@@ -156,7 +156,7 @@ is added here the moment it comes.
 - **8.3** Kept: the study of the 53 websites
   `o---` Checked again before the merge
 - **8.4** Old walk-throughs and trial orders go, with their logs
-  `----` Being built
+  `----` In work; a report still used as proof waits for new tests
 - **8.5** Decoration and tea pictures go, with their logs
   `----` Next
 - **8.6** Tests that failed before the four tasks go
