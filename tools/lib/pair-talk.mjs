@@ -30,19 +30,27 @@ export const versionOf = (...parts) => parts.reduce((h, p) => h
 function onNewPiece({ rec, base, version, maker, say, check, save }) {
   let seen = rec.ruledOn?.[base]?.version;
   return onNewWork(() => seen, async (order, t) => {
-    const had = rec.ruledOn?.[base];
-    if (had?.talk !== t.id) {
-      const said = await say(maker, { ...await agentSeat(maker),
-        channel: t.channel, task: `${MADE}\n\n${order}` });
-      const got = haveOf(said);
-      rec.ruledOn = { ...rec.ruledOn, [base]: { talk: t.id, version,
-        said: got.confirmed ? got.words : '' } };
+    let had = rec.ruledOn?.[base];
+    const first = had?.talk !== t.id;
+    // each release of a hold brings words the maker has not yet heard
+    const freed = t.turns.filter((x) => x.released).length;
+    if (first || had.freed !== freed) {
+      const got = haveOf(await say(maker, { ...await agentSeat(maker),
+        channel: t.channel, task: `${MADE}\n\n${order}` }));
+      // a refusal or silence is filed and holds the talk until reopened
+      if (!got.confirmed || !got.words) {
+        t.turns.push({ by: maker, kind: 'event', refusal: true,
+          text: got.words || `${maker} gave no answer on the ruling.`,
+          at: new Date().toISOString() });
+        throw new Error(t.turns.at(-1).text);
+      }
+      had = { talk: t.id, version: first ? version : had.version,
+        said: got.words, freed };
+      rec.ruledOn = { ...rec.ruledOn, [base]: had };
       save();
-      return LATER;
+      if (first) return LATER;
     }
-    // a maker that did not take the ruling on leaves it open
-    if (!had.said || !version || !had.version
-      || version === had.version) return LATER;
+    if (!version || !had.version || version === had.version) return LATER;
     if (!await check(t, { ruling: order, maker: had.said })) {
       throw new Error(t.turns.at(-1).text);
     }

@@ -8,15 +8,17 @@ import os from 'node:os';
 import path from 'node:path';
 import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
 import { fileBeat, oursOf } from './interface-beat.mjs';
+import { reopenHeld } from './talk-reopen.mjs';
 
 const ORDER = 'Set the headline in the heavier face.';
 
-function seats(t, { maker = true, asker = true } = {}) {
+function seats(t, answers = {}) {
   const asked = [];
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pair-ruled-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const say = async (agent, c) => {
     asked.push({ agent, task: c.task });
+    const { maker = true, asker = true } = answers;
     if (c.task.startsWith('The manager ruled')) {
       return JSON.stringify({ confirmed: maker,
         words: maker ? 'I will set it heavier.' : 'I will not.' });
@@ -141,4 +143,38 @@ test('comments and spacing do not make a new piece', async () => {
   assert.equal(versionOf('<p>a</p>'), versionOf('<p>a</p>\n<!-- x -->\n'));
   assert.equal(versionOf('a { }'), versionOf('a /* y */ { }'));
   assert.notEqual(versionOf('<p>a</p>'), versionOf('<p>b</p>'));
+});
+
+test('a person reopens a refused ruling; the maker is asked again',
+  async (t) => {
+    const answers = { maker: false };
+    const s = await ruled(t, answers);
+    answers.maker = true;
+    assert.equal((await s.run(win('two'))).acted, undefined);
+    reopenHeld(s.file, 'Please take it on.');
+    assert.equal((await s.run(win('two'))).acted, undefined);
+    assert.equal(handed(s.asked).length, 2);
+    assert.match(handed(s.asked)[1].task, /Please take it on/);
+    assert.ok((await s.run(win('three'))).acted);
+    process.exitCode = 0;
+  });
+
+test('after a reopen the maker hears the words and the judge reads again',
+  async (t) => {
+    const answers = { asker: false };
+    const s = await ruled(t, answers);
+    assert.equal((await s.run(win('two'))).acted, undefined);
+    answers.asker = true;
+    reopenHeld(s.file, 'Look once more.');
+    assert.ok((await s.run(win('three'))).acted);
+    assert.match(handed(s.asked).at(-1).task, /Look once more/);
+    process.exitCode = 0;
+  });
+
+test('only a held talk is reopened, and only with words', async (t) => {
+  const s = await ruled(t);
+  assert.throws(() => reopenHeld(s.file, 'Again.'), /no one held talk/);
+  const r = await ruled(t, { maker: false });
+  assert.throws(() => reopenHeld(r.file, ' '), /needs the words/);
+  process.exitCode = 0;
 });
