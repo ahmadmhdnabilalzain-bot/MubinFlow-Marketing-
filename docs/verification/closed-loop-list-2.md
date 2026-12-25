@@ -1,5 +1,49 @@
 # Closed loop: independent read, part 2
 
+- [5] tools/lib/sector-bar-command.mjs
+- [5] tools/lib/sector-bar-door.mjs
+
+### no: runs a step or client command; its talks sit in listed rows
+
+- [1] tools/lib/card-held.mjs
+- [1] tools/lib/client-flow-commands.mjs
+- [1] tools/lib/make-host.mjs
+- [1] tools/lib/picture-composed.mjs
+- [1] tools/lib/website-paid.mjs
+- [1] tools/lib/website-steps.mjs
+
+### no: schema, rule text, test kit or deploy file
+
+- [U] packages/arabic-gate/tests/kit.ts
+- [U] packages/client-api/src/ports.ts
+- [U] packages/client-api/src/schemas.ts
+- [U] packages/client-api/tests/fake.ts
+- [U] packages/client-sdk/src/api-types.gen.ts
+- [U] packages/connect-meta/src/ads-leadform.ts
+- [U] packages/connect-x/src/pages.ts
+- [U] packages/contract/src/marketing-art-agency-recommendation.ts
+- [U] packages/contract/src/marketing-art-client-brief.ts
+- [U] packages/contract/src/marketing-art-council-record.ts
+- [U] packages/contract/src/marketing-art-work-request.ts
+- [U] packages/contract/src/marketing-dossier-read.ts
+- [U] packages/contract/src/marketing-hidden-names.ts
+- [U] packages/contract/src/marketing-motion-note.ts
+- [U] packages/domain-connect/tests/arabic-kit.ts
+- [U] packages/engine/src/marketing/brief-standing.ts
+- [U] packages/engine/src/marketing/reviewers-when.ts
+- [U] packages/host-file/tests/live-job-folders.ts
+- [U] packages/host-prod/deploy/Dockerfile
+
+### no: second reader covered by row document-sheet
+
+- [2] tools/client-profile.mjs
+
+### no: talk covered by row rule-read
+
+- [7] packages/media-gen/src/written.ts
+
+### no: talk with the client only (outside the unit), or client data
+
 - [2] apps/web/src/app/client/piece/[id]/page.tsx
 - [2] apps/web/src/components/client/job-cards.tsx
 - [2] apps/web/src/server/open-question.ts
@@ -19,9 +63,24 @@
 - [2] tools/lib/client-dossier.mjs
 - [5] tools/lib/client-questions.mjs
 
+### no: test kit with scripted seats
+
+- [U] packages/marketing/tests/marketing/council-kit.ts
+- [U] packages/marketing/tests/marketing/floor-guide-kit.ts
+- [U] packages/marketing/tests/marketing/services/m2a-kit.ts
+
 ### no: tool dispatcher; its tools are listed themselves
 
 - [4] packages/marketing/src/marketing/services/toolhost.ts
+
+### no: vendor, price or provider plumbing
+
+- [U] packages/host-prod/src/vendors.ts
+- [U] packages/marketing/src/marketing/services/claude-uncapped.ts
+- [U] packages/media-gen/src/matte-runpod.ts
+- [U] packages/media-gen/src/prices-anthropic.ts
+- [U] packages/media-gen/src/take-retry.ts
+- [U] packages/queue/src/batch-session.ts
 
 ### no: vendor, store, render, page or billing code; no agent answered
 
@@ -71,41 +130,6 @@
 
 ## Not yet read
 
-- [U] packages/host-prod/src/vendors.ts
-- [U] packages/marketing/src/marketing/services/claude-uncapped.ts
-- [U] packages/marketing/src/marketing/services/concept-pick.ts
-- [U] packages/marketing/src/marketing/services/council-record.ts
-- [U] packages/marketing/src/marketing/services/plan-sizing.ts
-- [U] packages/marketing/src/marketing/services/switches-expert.ts
-- [U] packages/marketing/src/marketing/services/toolhost-types.ts
-- [U] packages/marketing/tests/marketing/council-kit.ts
-- [U] packages/marketing/tests/marketing/floor-guide-kit.ts
-- [U] packages/marketing/tests/marketing/services/m2a-kit.ts
-- [U] packages/media-gen/src/matte-runpod.ts
-- [U] packages/media-gen/src/prices-anthropic.ts
-- [U] packages/media-gen/src/take-retry.ts
-- [U] packages/page-templates/src/contact.ts
-- [U] packages/pilot/src/questions.ts
-- [U] packages/queue/src/batch-session.ts
-- [U] packages/queue/src/metered-session.ts
-- [U] packages/queue/src/sim/day.ts
-- [U] packages/queue/src/vendor-data.ts
-- [U] packages/rival-find/src/live-search.ts
-- [U] packages/runner/src/door-session.ts
-- [U] packages/runner/src/intake-stages.ts
-- [U] packages/site-deploy/src/host-backup.ts
-- [U] packages/site-forms/src/block.ts
-- [U] packages/social-chain/tests/measure-run.mjs
-- [U] packages/ui-library/src/elements/kit-words.ts
-- [U] packages/ui-motion/src/pieces-a.ts
-- [U] packages/viewer-frames/src/questions.ts
-- [U] tools/approvals-live.mjs
-- [U] tools/approvals-scenario.mjs
-- [U] tools/cost-watch.mjs
-- [U] tools/create-pass.mjs
-- [U] tools/film-long-proof.mjs
-- [U] tools/floor-guidelines.mjs
-- [U] tools/gen-loop-session-scenario.mjs
 - [U] tools/gen-usage-prices.mjs
 - [U] tools/genfilm-proof-b.mjs
 - [U] tools/guide-gaps.mjs

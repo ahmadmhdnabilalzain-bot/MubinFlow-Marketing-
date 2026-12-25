@@ -5,7 +5,7 @@ has 210 files under `noTalk`; a second search found more files that the
 list does not name. Numbers in [brackets] are the `noTalk` group;
 [U] is a file the list does not name.
 
-Files read: 240. Not yet read: 88.
+Files read: 275. Not yet read: 53.
 
 ## Verdicts
 
@@ -44,6 +44,13 @@ Files read: 240. Not yet read: 88.
 - [0] tools/lib/study-claude.mjs
 - [0] tools/social-study.mjs
 
+### no new talk: harness or CLI of a listed row (approval, floor-guide, loop-review)
+
+- [U] tools/approvals-live.mjs
+- [U] tools/approvals-scenario.mjs
+- [U] tools/floor-guidelines.mjs
+- [U] tools/gen-loop-session-scenario.mjs
+
 ### no new talk: judge inside row concept-judge (back via concept-wire)
 
 - [0] tools/lib/bar-fresh.mjs
@@ -69,6 +76,20 @@ Files read: 240. Not yet read: 88.
 - [0] tools/scenes-judge.mjs
 - [0] tools/shaders-beat.mjs
 - [0] tools/templates-beat.mjs
+
+### no: agent rule text; its review talk is row intake-review
+
+- [U] packages/runner/src/intake-stages.ts
+
+### no: catalogue, sizing, record shape or client act; no agent matter
+
+- [U] packages/marketing/src/marketing/services/concept-pick.ts
+- [U] packages/marketing/src/marketing/services/council-record.ts
+- [U] packages/marketing/src/marketing/services/plan-sizing.ts
+- [U] packages/marketing/src/marketing/services/switches-expert.ts
+- [U] packages/marketing/src/marketing/services/toolhost-types.ts
+- [U] packages/page-templates/src/contact.ts
+- [U] packages/pilot/src/questions.ts
 
 ### no: classifier, data or picture tool; code takes the answer
 
@@ -106,6 +127,11 @@ Files read: 240. Not yet read: 88.
 - [U] apps/web/src/server/sign-in-off.ts
 - [U] apps/web/tests/owner-demo-store.ts
 - [U] apps/web/tests/owner-fixture.ts
+
+### no: client page or form code; no agent matter
+
+- [U] packages/site-deploy/src/host-backup.ts
+- [U] packages/site-forms/src/block.ts
 
 ### no: code gate, store, order context or barrel; no seat answers another
 
@@ -177,6 +203,16 @@ Files read: 240. Not yet read: 88.
 - [0] tools/logo-live-run.mjs
 - [0] tools/seat-sees-website-live.mjs
 
+### no: measure, proof, dry run, words, questions or cost report
+
+- [U] packages/social-chain/tests/measure-run.mjs
+- [U] packages/ui-library/src/elements/kit-words.ts
+- [U] packages/ui-motion/src/pieces-a.ts
+- [U] packages/viewer-frames/src/questions.ts
+- [U] tools/cost-watch.mjs
+- [U] tools/create-pass.mjs
+- [U] tools/film-long-proof.mjs
+
 ### no: model door, meter, queue or runner plumbing
 
 - [1] packages/host-prod/src/job-usage.ts
@@ -197,6 +233,14 @@ Files read: 240. Not yet read: 88.
 - [1] tools/lib/lean-door.mjs
 - [1] tools/lib/usage-meter.mjs
 - [1] tools/lib/usage.mjs
+
+### no: model session, queue, search or door plumbing
+
+- [U] packages/queue/src/metered-session.ts
+- [U] packages/queue/src/sim/day.ts
+- [U] packages/queue/src/vendor-data.ts
+- [U] packages/rival-find/src/live-search.ts
+- [U] packages/runner/src/door-session.ts
 
 ### no: one seat or code reads, door only
 
@@ -244,49 +288,5 @@ Files read: 240. Not yet read: 88.
 - [5] packages/marketing/src/marketing/services/floor-guide-prompts.ts
 - [5] packages/viewer-frames/src/prompt.ts
 - [5] tools/lib/make-concept.mjs
-- [5] tools/lib/sector-bar-command.mjs
-- [5] tools/lib/sector-bar-door.mjs
-
-### no: runs a step or client command; its talks sit in listed rows
-
-- [1] tools/lib/card-held.mjs
-- [1] tools/lib/client-flow-commands.mjs
-- [1] tools/lib/make-host.mjs
-- [1] tools/lib/picture-composed.mjs
-- [1] tools/lib/website-paid.mjs
-- [1] tools/lib/website-steps.mjs
-
-### no: schema, rule text, test kit or deploy file
-
-- [U] packages/arabic-gate/tests/kit.ts
-- [U] packages/client-api/src/ports.ts
-- [U] packages/client-api/src/schemas.ts
-- [U] packages/client-api/tests/fake.ts
-- [U] packages/client-sdk/src/api-types.gen.ts
-- [U] packages/connect-meta/src/ads-leadform.ts
-- [U] packages/connect-x/src/pages.ts
-- [U] packages/contract/src/marketing-art-agency-recommendation.ts
-- [U] packages/contract/src/marketing-art-client-brief.ts
-- [U] packages/contract/src/marketing-art-council-record.ts
-- [U] packages/contract/src/marketing-art-work-request.ts
-- [U] packages/contract/src/marketing-dossier-read.ts
-- [U] packages/contract/src/marketing-hidden-names.ts
-- [U] packages/contract/src/marketing-motion-note.ts
-- [U] packages/domain-connect/tests/arabic-kit.ts
-- [U] packages/engine/src/marketing/brief-standing.ts
-- [U] packages/engine/src/marketing/reviewers-when.ts
-- [U] packages/host-file/tests/live-job-folders.ts
-- [U] packages/host-prod/deploy/Dockerfile
-
-### no: second reader covered by row document-sheet
-
-- [2] tools/client-profile.mjs
-
-### no: talk covered by row rule-read
-
-- [7] packages/media-gen/src/written.ts
-
-### no: talk with the client only (outside the unit), or client data
-
 
 Continued in `closed-loop-list-2.md`.
