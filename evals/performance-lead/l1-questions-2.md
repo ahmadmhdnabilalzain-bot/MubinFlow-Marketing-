@@ -119,3 +119,11 @@ policy route?
 Expected answer: Pay or verify first; a billing class is not answered by a
 policy explanation; the appeal comes after.
 File: `library/l1/account-recovery.md`
+
+### L1-Q33 (selection)
+A new client has no payment history with the platform. Prepay, a credit
+line or a card, and why?
+
+Expected answer: Prepay in two-week tranches; a credit line does not fit,
+and a card works only if its limit is high enough (heading: Choosing).
+File: `library/l1/billing.md`

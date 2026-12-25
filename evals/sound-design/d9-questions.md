@@ -105,3 +105,33 @@ Expected: formal Arabic (MSA), tell the Director; an MSA voice is never
 labelled as a dialect.
 
 File: playbooks/spoken-arabic.md
+
+### Q15 (expert)
+A wardrobe door is motion-blurred in frames 118 to 121 and its edge first
+meets the frame at 122. Where does the peak of the hit go?
+
+Expected: On 122, the first frame of visible contact, never the last
+blurred frame; the onset may lead by 1 to 2 frames so the peak lands there
+(heading: Sync on a blurred frame).
+
+File: playbooks/effects-to-picture.md
+
+### Q16
+An LED venue screen redraws at 60 Hz and the film runs at 25 fps. What is
+the refresh cadence and what does it do to a pan?
+
+Expected: 60 / 25 = 2.4 redraws a frame, an uneven pattern that judders on
+pans; prefer a delivery rate that divides the refresh rate
+(heading: Refresh cadence on a venue screen).
+
+File: frameworks/spatial-and-delivery-formats.md
+
+### Q17 (selection)
+A medical brand's film and a young food app's film have the same joins.
+Which gets whooshes, and why not both?
+
+Expected: The food app gets more; the medical brand gets few or none. The
+brand's weight decides and is written as a line in the pass
+(heading: Steps, step 3).
+
+File: playbooks/effects-to-picture.md
