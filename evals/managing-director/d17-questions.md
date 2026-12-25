@@ -126,3 +126,80 @@ playbooks/portfolio-management.md.
 ### QD17-ma36 [expert]
 Q: A profitable account drifts in scope. Action?
 Key: Re-package by a new sheet. File: playbooks/portfolio-management.md.
+
+### QD17-ma37 [selection]
+Q: A client is unsure how big the job is and fears an open bill. Which way
+in, and why not a paid diagnostic?
+Key: A smaller first order, paid first, at the list price; no paid diagnostic
+is sold. File: frameworks/procurement-and-spec-work.md.
+
+### QD17-ma38 [selection]
+Q: A client says a rival quotes a fifth less. Which move and which not?
+Key: Point to the package on the price list; a smaller scope is a smaller
+package. Never cut the price. File: playbooks/answer-an-enquiry.md.
+
+### QD17-ma39 [expert]
+Q: A client will leave at renewal unless the price falls. What may the
+reply offer?
+Key: The price moves only when the owner changes it. Offer the same price
+with a smaller scope, or the same scope at the price as it stands.
+File: frameworks/value-pricing-and-rises.md.
+
+### QD17-ma40 [expert]
+Q: Why is the unpaid "quick favour" a trap?
+Key: Unpaid work becomes scope in the client's mind; send a new order
+instead. File: frameworks/contract-terms.md.
+
+### QD17-ma41 [selection]
+Q: A tender asks for free creative routes beside its compliance items. What
+response?
+Key: Answer the compliance items, decline the free creative and say why in
+one sentence. File: frameworks/procurement-and-spec-work.md.
+
+### QD17-ma42 [expert]
+Q: A buyer's clause can be read two ways. Guess, or ask?
+Key: Ask for the meaning in writing; a clause the agency cannot read is a
+clause to redraft. File: playbooks/contract-negotiation.md.
+
+### QD17-ma43 [expert]
+Q: What travels with every clause the agency declines?
+Key: The reason in one sentence and the nearest alternative, in the same
+message. File: frameworks/procurement-and-spec-work.md.
+
+### QD17-ma44 [selection]
+Q: A well-known buyer will pay nothing for a pitch and wants a visible
+idea. Paid pitch, or decline?
+Key: Decline with the reason and a way forward; a paid pitch does not fit a
+buyer who will pay for nothing. File:
+frameworks/procurement-and-spec-work.md.
+
+### QD17-ma45 [expert]
+Q: Twenty enquiries are waiting. Why is that not a pipeline of twenty?
+Key: Only qualified ones count (fit, capacity, ability to pay in full), each
+failure with its reason. File: playbooks/answer-an-enquiry.md.
+
+### QD17-ma46 [expert]
+Q: An enquiry from a partner does not fit as asked. What happens to it and
+to the partner?
+Key: Decline or reshape with a line of evidence, and tell the partner the
+outcome either way, replying within a day.
+File: playbooks/answer-an-enquiry.md.
+
+### QD17-ma47 [selection]
+Q: A small client buys one logo, well under AED 5,000. Which paper and what
+must it still hold?
+Key: The one-page variant with scope count, payment in advance, free rounds,
+IP position, liability limit and forum; a long agreement does not fit.
+File: frameworks/contract-terms.md.
+
+### QD17-ma48 [expert]
+Q: A client asks to pause a fixed-term content package. What is it, and
+what is signed?
+Key: A change to the term: an amended statement of work with new dates, or
+the term runs on and fees stay due. File: frameworks/contract-terms.md.
+
+### QD17-ma49 [expert]
+Q: Under the 2026 civil law, what is marked and recorded before a client
+signs on a written offer?
+Key: Whether the offer is binding, and a dated record of what was disclosed
+(AI use, subcontractors, conflicts). File: frameworks/contract-terms.md.

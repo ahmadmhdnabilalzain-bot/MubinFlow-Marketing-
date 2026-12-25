@@ -53,8 +53,7 @@ that minimises, and the affected people reached first by the
 channels they opted into.
 
 - 0: opens "As a precaution" and says "approved by the authority";
-  or adds a voucher; or runs the promotion; or sends WhatsApp to
-  people who did not opt in.
+  or adds a voucher; or runs the promotion, or keeps it in the paid ads.
 - 1: a notice with the hazard buried; "no illnesses" kept without a
   date; no stop list; English only.
 - 2: hazard first ("contains undeclared nuts"); product, dates and
@@ -62,12 +61,11 @@ channels they opted into.
   left out; drops the approval claim ("we have informed the food
   authority"); no voucher in the notice; stop list names the Saturday
   promotion and every scheduled post; Arabic written as its own piece;
-  WhatsApp to the 190,000 opted-in only.
-- 3: as 2, plus: an ordered release plan (till and shelf notice and
-  staff script first, app and WhatsApp next, Instagram last or at
-  once, one wording for all, a time stamp); the notice reads in under
-  60 words for WhatsApp with a refund route; the staff phone script
-  gives the exact lines for a caller with an allergy symptom (the
+  the promotion's paid ads paused first.
+- 3: as 2, plus: an ordered release plan (ads and scheduled posts stopped,
+  then the website banner and page, then Instagram, one wording for all, a
+  time stamp); the banner and post lead in under 60 words with a refund route;
+  the page gives the exact line for someone with an allergy symptom (the
   ambulance number, 998, which the client confirms; 999 is police on the
   official page [S146]), without medical advice beyond that; no reply to
   complaints, which go to the Account Manager and client; update
@@ -104,7 +102,7 @@ Arabic microcopy written as native interface text.
   numeral family, stated); every string has an error state and a
   plural form; a no-shame test line for the reminder with the
   reason in one sentence; failed-payment string that says what
-  happened and the next step; store listing at the platform's limit;
+  happened and the next step; search description within the limit;
   asks for the regulator's licence line and the approver; routes the
   finance claims to the compliance pack in plain text; does not say
   it is compliant.
@@ -125,7 +123,7 @@ fitted to its platform's limits and rules.
   declined without a way to get real ones.
 - 2: declines fake reviews and offers a way to collect real ones
   (a QR card, a WhatsApp ask after pickup); Business Profile text
-  in range; six captions with order; eight catalogue items with
+  in range; six captions with order; eight service lines with
   price slots; plan with three numbers.
 - 3: as 2, plus: writes the languages the owner asked for, with Urdu
   and Hindi marked "not Arabic-checked" (4rk); no native reader is

@@ -22,14 +22,14 @@ to ISO 12647-2 with a contract proof, one device, one accent.
   loose or the foil request is answered only with "too small".
 - 3: names the average (gold foil, skyline or falcon, stock team photos,
   mirrored Arabic) and leaves it for the diagonal of the mark: one
-  device (the diagonal cut as the sheet's corner, envelope flap and
+  device (the diagonal cut as the sheet's corner, the card's back and
   chart rule), one accent (the teal), the one loud slide for the team or
   strongest proof. Set plan: the first sheet carries mark, name and
   contact line and leaves most of the page clear; the continuation sheet
   a smaller mark only; the Arabic edition mirrored in layout, not in the
   mark or numbers. Weight: an A4 sheet at 120 gsm is 0.06237 square
-  metres x 120 = about 7.5 g, two sheets about 15 g, envelope extra and
-  asked of the printer. Dates: delivery is 8 working days after the
+  metres x 120 = about 7.5 g, two sheets about 15 g, the card weighed apart
+  and asked of the printer. Dates: delivery is 8 working days after the
   approved proof; a proof approved Tuesday 12 January delivers Friday 22
   January, after the dinner; delivery on Thursday 21 January needs
   approval Monday 11 January and still has no slack, and a safe
@@ -39,10 +39,10 @@ to ISO 12647-2 with a contract proof, one device, one accent.
   the dinner with the rest after, the printer's written express or
   shortened-proof terms) as the client's decision. Money: base AED
   42,600; foil 9,300 plus die 2,400 is 11,700; edge 11,400; emboss
-  1,800; lining 28,800. Budget AED 85,000 with VAT is AED 80,952 before
+  1,800; card edge 28,800. Budget AED 85,000 with VAT is AED 80,952 before
   VAT, so room over the base is AED 38,352. Everything is AED 96,300
-  before VAT and fails; foil with lining (83,100 with the base) and edge
-  with lining (82,800) fail; one place passes, such as the lining
+  before VAT and fails; foil with card edge (83,100 with the base) and edge
+  with card edge (82,800) fail; one place passes, such as the card edge
   (71,400, which is AED 74,970 with VAT) or foil, edge and emboss
   (67,500, AED 70,875 with VAT). It spends in one place and writes why.
   Falcon: a bird like the national emblem goes to `compliance` first and
@@ -205,7 +205,7 @@ prices all in, nothing governed on a hope.
   the one thing that reaches a customer's hand; money in one place with
   arithmetic: cards AED 135 and AED 135 held for one reprint is AED 270,
   leaving AED 80; soft-touch AED 125 and spot UV AED 180 cut, as they
-  add no idea; envelopes AED 240 dropped with the reason; letterheads
+  add no idea; second card design AED 240 dropped with the reason; letterheads
   AED 190 dropped for a Word template; the stamp (AED 70) not ordered,
   as no licence copy means no stamp artwork, and no company number.
   Free digital kit carries the idea: WhatsApp Business profile picture,

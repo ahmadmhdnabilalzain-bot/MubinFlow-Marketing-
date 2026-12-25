@@ -20,17 +20,17 @@ token is counted as four characters unless a line says it was measured.
 - Merge w-org-23; give each tools test file a time limit [skip ci]
 - Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 6536 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 6551 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4688 sources, 26916 KB.
+4688 sources, 26915 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 269 KB |
-| craft | 1600 | 10087 KB |
+| craft | 1600 | 10086 KB |
 | taste | 91 | 276 KB |
 | studies | 2635 | 14450 KB |
 | review-bar | 276 | 1450 KB |
@@ -46,7 +46,7 @@ Ingest journal: 6536 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 ## Common knowledge copied into it
 
 1645 sources (9854 KB) are common to every service and copied into this one;
-2350 (12286 KB) are shared with some services; 693 (4776 KB) are this
+2350 (12285 KB) are shared with some services; 693 (4776 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)

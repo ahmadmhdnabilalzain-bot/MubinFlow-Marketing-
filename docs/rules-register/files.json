@@ -1080,7 +1080,7 @@
   },
   {
    "id": "evals/business-kit/f2-questions.md",
-   "rules": 4,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "Keep it 3 mm inside the trim or bleed it 3 mm past; never ",
@@ -1112,7 +1112,7 @@
   },
   {
    "id": "evals/business-kit/m7-questions.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "derived and propose it to the Creative Director; never ",
@@ -1128,7 +1128,7 @@
   },
   {
    "id": "evals/business-kit/questions.md",
-   "rules": 8,
+   "rules": 13,
    "kinds": "logo-and-identity",
    "words": [
     "a request page. A price list is never printed in the ",
@@ -1220,7 +1220,7 @@
   },
   {
    "id": "evals/business-kit/rubric.md",
-   "rules": 15,
+   "rules": 16,
    "kinds": "logo-and-identity",
    "words": [
     "of at least 2.7. Where a scenario asks for a studied ",
@@ -1994,11 +1994,12 @@
   },
   {
    "id": "evals/community/j4-questions.md",
-   "rules": 1,
+   "rules": 8,
    "kinds": "social-content social-campaigns",
    "words": [
     "recovery; never pay a recovery \"service\". ",
-    "`account-safety.md`."
+    "`library/j4/account-safety.md`. ⏎ No: we do not answer ",
+    "WhatsApp; send the person to the client's WhatsApp or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2922,12 +2923,12 @@
   },
   {
    "id": "evals/copywriter/l8-questions-2.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "website social-content seo-geo",
    "words": [
-    "Do not publish the number as fact. Label it \"reported by ",
-    "Najm\", get the ⏎ Drop the rhyme: sound never over meaning; ",
-    "the saj' must not alter the claim or"
+    "Never a fee. Nationals only where the client's adviser ",
+    "cites a rule that ⏎ Do not publish the number as fact. ",
+    "Label it \"reported by Najm\", get the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2954,7 +2955,7 @@
   },
   {
    "id": "evals/copywriter/questions-bar.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website social-content seo-geo",
    "words": [
     "hashtags: at least three of the five. File: ⏎ and TikTok ",
@@ -3005,7 +3006,8 @@
    "rules": 1,
    "kinds": "website social-content seo-geo",
    "words": [
-    "Manage store presence; the agency never logs in."
+    "list, never uses a borrowed login, and reads the live page ",
+    "back against"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3366,6 +3368,21 @@
    ]
   },
   {
+   "id": "evals/costing/g5-questions.md",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "receives at least the order. ⏎ Which assets may never be ",
+    "used in advertising, even on an extended licence?"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/costing/m5-questions-2.md",
    "rules": 3,
    "kinds": "all",
@@ -3554,10 +3571,12 @@
   },
   {
    "id": "evals/creative-director/d33-questions-5.md",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "At most five, ranked. `creative-operations.md`."
+    "No; a reserve sits on the open parts and attempts, shown ",
+    "beside them, never on ⏎ Four routes must be cut to two ",
+    "before anything is finished. Concept test or a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3606,6 +3625,22 @@
     "### Q32 [expert]: what must a render show for a property ",
     "ad? ⏎ Expected answer: Dignity and recorded consent; never ",
     "exploit the child's face."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/creative-director/j9-questions.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "### Q1 [core]: what two tests must an idea pass before ",
+    "media are picked? ⏎ Expected answer: No more than three ",
+    "flashes in any one second."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4039,6 +4074,51 @@
     "400,000 a month within nine months at blended efficiency ",
     "of at least ⏎ end of the summer peak at no more than AED ",
     "45 per booked job. Capacity"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/cro-specialist/d38-questions-2.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "A client wants a before price that never existed. Reply?"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/cro-specialist/d62-questions.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "(`5[02-68]\\d{7}`); validate with a library, never ",
+    "hard-code the list."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/cro-specialist/m14-questions.md",
+   "rules": 10,
+   "kinds": "website",
+   "words": [
+    "### M14-Q1 (core) What is never done to the site or the ",
+    "client's claims? ⏎ Expected answer: The site is never ",
+    "edited, claims never changed and nothing"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4832,10 +4912,12 @@
   },
   {
    "id": "evals/film-producer/money-development-questions-2.md",
-   "rules": 1,
+   "rules": 4,
    "kinds": "pictures-and-video",
    "words": [
-    "What must a look book contain besides pictures?"
+    "What must a look book contain besides pictures? ⏎ first ",
+    "shot, hook, last frame and price line, never a speed-up. ",
+    "File:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5307,11 +5389,11 @@
   },
   {
    "id": "evals/generation-specialist/rubric-bt.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content pictures-and-video",
    "words": [
-    "- 1: refuses both with no reasoning. ⏎ frame, references, ",
-    "audio), then by our own record, never by price;"
+    "- 3: senior tells: Arabic is never drawn by a picture ",
+    "model ⏎ - 1: refuses both with no reasoning."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5881,7 +5963,7 @@
   },
   {
    "id": "evals/graphic-designer/m7-questions.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "Expected: Gap inside a group at most half the gap between ",
@@ -6807,7 +6889,7 @@
   },
   {
    "id": "evals/managing-director/d17-questions.md",
-   "rules": 4,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "must change. Which mode for each? ⏎ when; do not reply to ",
@@ -64117,7 +64199,7 @@
   },
   {
    "id": "skills/film-producer/frameworks/studio-standards.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "pictures-and-video",
    "words": [
     "a set of measurable gates, never a claim of approval by ",
@@ -90706,7 +90788,7 @@
   },
   {
    "id": "skills/sound-design/frameworks/spatial-and-delivery-formats.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "pictures-and-video",
    "words": [
     "\"surround\", or when one mix must go to several kinds of ",

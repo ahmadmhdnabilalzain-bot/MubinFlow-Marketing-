@@ -124,9 +124,9 @@ Expected: 8 pt against 7 pt; Arabic looks smaller at the same point size.
 File: frameworks/kit-spec-table.md
 
 ### Q52
-Level: basic. The three common envelope sizes?
+Level: basic. The UAE business card and the letterhead: what sizes?
 
-Expected: DL 110 x 220 mm, C5 162 x 229 mm, C4 229 x 324 mm.
+Expected: card 90 x 50 mm; letterhead A4, 210 x 297 mm.
 
 File: frameworks/kit-spec-table.md
 

@@ -41,15 +41,15 @@ test('no foreign market is named', () => {
   assert.doesNotMatch(text, /\$\s?\d/);
 });
 
-test('questions: at least 12, a third expert, 2 selection, with keys', () => {
+test('questions: at least 30, a third expert, 6 selection, with keys', () => {
   const s = rd('evals/film-producer/money-development-questions.md') + '\n'
     + rd('evals/film-producer/money-development-questions-2.md');
   const qs = s.split('\n### ').slice(1);
-  assert.ok(qs.length >= 12, `${qs.length} questions`);
+  assert.ok(qs.length >= 30, `${qs.length} questions`);
   const kind = (q) => q.split('\n')[0];
   const expert = qs.filter((q) => /: expert/.test(kind(q)));
   assert.ok(expert.length * 3 >= qs.length, `${expert.length} expert`);
-  assert.ok(qs.filter((q) => /: selection/.test(kind(q))).length >= 2);
+  assert.ok(qs.filter((q) => /: selection/.test(kind(q))).length >= 6);
   for (const q of qs) {
     assert.match(q, /Answer: /);
     assert.match(q, /File:\s+`[a-z-]+\.md`/);

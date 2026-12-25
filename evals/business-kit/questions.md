@@ -133,3 +133,112 @@ ship .dotm only when macros are asked for. `office-templates.md`.
 ### Q57 (selection) A fixed legal form arrives. Your template or the owner's
 file?
 The form owner's file wins; do not restyle it. `office-templates.md`.
+
+### Q58 What body size range does the pack give for print, and for the web?
+Print 10 to 12 pt; web 15 to 25 px. `document-typography.md` [S7909].
+
+### Q59 How many steps does a type scale hold, and which ratios are named?
+At most five; 1.2 for dense documents, 1.25 to 1.333 for display.
+`document-typography.md`.
+
+### Q60 A scale from 10 pt at 1.25 gives a 6.4 pt step. What may it be used
+for?
+A footnote limit only; it is too small for text. `document-typography.md`.
+
+### Q61 How are paragraphs spaced?
+Space after the paragraph, 0.5 to 1 line, never blank lines.
+`document-typography.md`.
+
+### Q62 What do Word's Single, 1.5 and Double come to as shares of point size?
+About 117, 175 and 233 per cent. `document-typography.md` [S7910].
+
+### Q63 How are numbers and text aligned in a table?
+Numbers right with tabular figures, text left, no vertical rules.
+`document-typography.md`.
+
+### Q64 What row height suits 9 pt table text?
+7 to 8 mm. `document-typography.md`.
+
+### Q65 What leading do Arabic paragraphs take?
+1.5 to 1.8 of the point size. `document-typography.md`.
+
+### Q66 Body text on a slide read from a distance: what size at least?
+18 pt and up. `document-typography.md`.
+
+### Q67 What floor does small print on a label have?
+6.5 to 7 pt. `document-typography.md`.
+
+### Q68 Which type sizes hold for English and Arabic details on a card?
+English 6.5 to 8.5 pt, Arabic 7.5 to 9.5 pt. `document-typography.md` [S7909].
+
+### Q69 When is a picture chosen well enough to be done?
+It has one job and its caption can be written without guessing.
+`image-rules.md`.
+
+### Q70 What resolution floor holds for a large item seen from afar?
+150 ppi; 300 ppi at final size is the usual print target. `image-rules.md`.
+
+### Q71 A set of staff portraits mixes wide and tight crops. What is the rule?
+One crop family across the set. `image-rules.md`.
+
+### Q72 How far past trim does a picture bleed, and how far inside stay faces?
+3 mm past trim; faces and logos 5 mm inside. `image-rules.md`.
+
+### Q73 What opacity does a bottom gradient under text start at?
+40 to 60 per cent black. `image-rules.md`.
+
+### Q74 (selection) A client wants a one-page letter. Which layout, and why not
+a
+dense column grid?
+One column at about 10.5 pt with tables; a grid suits longer work.
+`document-typography.md`.
+
+### Q75 (selection) A slide shows a table of figures. How is it set, and why
+not
+tabs and spaces?
+Tabular numerals and a repeating header; spacing breaks on edit.
+`document-typography.md`.
+
+### Q76 (selection) A shop needs product pictures for one presentation. Cut-
+outs or
+lifestyle shots in a row?
+Cut-outs in one light; lifestyle shots in a row differ in scale.
+`image-rules.md`.
+
+### Q77 (selection) An About-us slide: abstract stock or people and place?
+People and place with captions; abstract stock says nothing. `image-rules.md`.
+
+### Q78 (selection) A property deck holds renders and site photos. How are they
+shown?
+Each labelled as what it is; never mixed without a label. `image-rules.md`.
+
+### Q79 (selection) Ten staff write letters in Word. Which file do they get,
+and
+why not a copied Word file?
+A .dotx with styles; copied files drift apart. `office-templates.md`.
+
+### Q80 (selection) A team writes in Google Docs and Slides. Build from an
+uploaded Office file?
+No: a Slides theme and a styled Doc marked as the template, since layouts
+and fonts change on upload. `office-templates.md`.
+
+### Q81 (expert) A 600 px wide file is upscaled and now reports 300 ppi. Is it
+fit
+for print?
+No: the number rose, the detail did not; judge by pixels. `image-rules.md`.
+
+### Q82 (expert) Two months after delivery every document looks different.
+Which
+cause, and what guards against it?
+Direct formatting; lock styles where the software allows and teach the
+style gallery. `office-templates.md`.
+
+### Q83 (expert) Who tests a delivered template, and what do they make?
+Someone who did not build it writes a page, a table and a slide; fix what
+breaks. `office-templates.md`.
+
+### Q84 (expert) A clinic has no photography and asks for a generated picture
+of
+its own staff. What do you say?
+No: a generated picture serves only setting or mood, with disclosure,
+never their real product, place or staff. `image-rules.md`.
