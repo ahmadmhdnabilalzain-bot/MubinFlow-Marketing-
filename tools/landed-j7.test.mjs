@@ -52,8 +52,8 @@ test('sources S8300 to S8322 are listed and cited', () => {
   const src = read(`${PACK}/sources.md`);
   const text = ALL.map((n) => read(`${LIB}/${n}.md`)).join('\n')
     + read(QS);
-  // retired with the sonic logo (5di)
-  const gone = [8308, 8320, 19116];
+  // retired with the sonic logo and signage (5di)
+  const gone = [8307, 8308, 8320, 19116];
   for (let i = 8300; i <= 8322; i++) {
     if (gone.includes(i)) continue;
     assert.match(src, new RegExp(`^## S${i}$`, 'm'), `S${i} listed`);
