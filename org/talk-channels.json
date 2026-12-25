@@ -29,6 +29,7 @@
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-consult.ts",
     "packages/marketing/src/marketing/services/orchestrator-consult.ts",
+    "packages/marketing/src/marketing/services/talks-acted.ts",
     "packages/marketing/src/marketing/services/talks.ts"
    ]
   },
@@ -906,6 +907,7 @@
    "confirm": "each reviewer reads the rewrite: settled or open",
    "sites": [
     "packages/arabic-gate/src/approve.ts",
+    "packages/arabic-gate/src/judge.ts",
     "packages/arabic-gate/src/seats-live.ts",
     "packages/arabic-gate/src/talks.ts"
    ]
