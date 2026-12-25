@@ -233,6 +233,11 @@ export async function settle(talks, spec,
     if (m === LATER) break;
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
     talks[i] = m.talk;
+    // where a client waits, the matter goes up before the third round
+    const again = m.talk.turns.filter((x) => x.kind === 'again').length;
+    if (spec.rounds && !m.talk.ruler && again >= spec.rounds) {
+      talks[i] = r.marketingTalkRaise(m.talk).talk;
+    }
     await kept(talks, i, spec);
     if (m.held) break;
   }

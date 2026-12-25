@@ -30,7 +30,7 @@ export function verdict(text) {
 }
 
 /** The two seats of the talk: the job's maker and the reviewer. */
-function seatsOf(ctx) {
+export function seatsOf(ctx) {
   const { reviewers, makers } = ctx.cfg.talk;
   const maker = [ctx.job.madeBy, usageContext().role].find(onRoster)
     ?? makers[ctx.job.kind];
@@ -41,7 +41,7 @@ function seatsOf(ctx) {
 const ownWords = (id) => fs.readFileSync(
   new URL(`../../skills/${id}/SKILL.md`, import.meta.url), 'utf8');
 
-const ruling = (id, body) => `--- you are ${id}, the manager above both `
+export const ruling = (id, body) => `--- you are ${id}, the manager above both `
   + `---\n${ownWords(id)}\n\n${body}`;
 
 /** The talk about one review's points. `tools.ask` and `tools.applied`

@@ -8,7 +8,7 @@ import { seatModel } from './floor-run.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { ownerJudges } from './judge-by.mjs';
-import { RULE_FORM, ruling } from './judge-talk.mjs';
+import { readRuling, RULE_FORM } from './judge-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { raiseNow } from './talk-seats.mjs';
 import { HAVE_ASK, settle } from './talks.mjs';
@@ -39,7 +39,7 @@ function seatsOf({ file, jobNumber, deps }) {
     spend: readOrder(file).spend }, () => deps.ask({
     channel: CHANNEL, model: deps.model ?? seatModel(), step: 'talk',
     task }))).text;
-  return { say, rule: async (t) => ruling(await say(t.ruler,
+  return { say, rule: async (t) => readRuling(await say(t.ruler,
     `${RULE}${RULE_FORM}\n${shown(t)}`)),
     have: (who, t) => say(who, `${HAVE}\n--- the ruling ---\n${t.answer}`) };
 }
