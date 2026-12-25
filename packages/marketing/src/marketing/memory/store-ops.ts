@@ -6,7 +6,8 @@ import {
 } from "@payroll/contract";
 import {
   MARKETING_COLLECTIONS, marketingCopy, marketingJobNamed,
-  marketingJobRule, marketingOk, marketingRefuse, marketingUpgradeStored,
+  marketingJobRule, marketingOk, marketingTalkNamed, MARKETING_TALK_UNHELD,
+  marketingRefuse, marketingUpgradeStored,
   type MarketingCollection, type MarketingStoreCode,
   type MarketingStoreOps, marketingValidRange,
 } from "../ports";
@@ -98,6 +99,11 @@ export function marketingStoreOps(
       named === undefined ? null : d.get("job")?.get(named)?.record
         ?? null);
     if (why) return no("invalid-record", why);
+    const talk = version === null
+      ? marketingTalkNamed(c, k.record) : undefined;
+    if (talk !== undefined && !d.get("consult")?.has(talk)) {
+      return no("invalid-record", MARKETING_TALK_UNHELD);
+    }
     if (version === null && at) return no("exists", "the key is taken");
     if (version !== null && !at) return no("not-found", "no such record");
     if (version !== null && at!.version !== version) {
