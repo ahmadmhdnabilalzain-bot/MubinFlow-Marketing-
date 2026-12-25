@@ -11,12 +11,17 @@ import { clearCarried, heldFaults, keepHeld } from
 import { published, reviewAsk } from './lib/app-look/directions.mjs';
 import { load, newOrder, save } from './lib/app-look/order.mjs';
 import { upSeats } from './lib/talk-seats.mjs';
+import { standinSeat } from './lib/talk-standin.mjs';
 import { toTalk } from './lib/had-testkit.mjs';
 
 const talking = () => ({ id: 'APP-1/held/x', talks: [], save: () => {},
-  up: upSeats(async (agent, task) => (/"settled":true\|false/.test(task)
-    ? '{"settled":true,"words":"Mended: I accept it."}'
-    : toTalk(task, 'Understood.'))) });
+  up: upSeats(async (agent, task) => {
+    if (/"settled":true\|false/.test(task)) {
+      return '{"settled":true,"words":"Mended: I accept it."}';
+    }
+    return /"stands"|"confirmed"/.test(task) ? toTalk(task, 'Understood.')
+      : standinSeat('Understood.')(agent, task);
+  }) });
 
 /** An order whose directions step left `id` faulted, `id` picked. */
 function picked(id = 'b') {

@@ -35,7 +35,7 @@ function run(answers: unknown[]) {
     judge: async ({ task }) => { calls.push(task);
       return { text: JSON.stringify({ ...answers[calls.length - 1] as object,
         words: "B is flatter." }),
-        costUsd: 0.25, model: "claude-opus-5-5" }; } };
+        costUsd: 0.25, model: "claude-opus-5-6" }; } };
   const v = marketingFloorJudge(d, { job: "INT-claude-only",
     kind: "pictures", subject: "c1", round: 1, sector: "software",
     ours: files("ours") });

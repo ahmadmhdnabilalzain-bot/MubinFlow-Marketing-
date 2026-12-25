@@ -62,8 +62,12 @@ const judge = (beaten, no = [], asked = [], duels = []) => async (q) => {
   asked.push(q);
   const base = { model: 'claude-opus-5-6', costUsd: 0 };
   if (q.step === 'talk') {
-    return { ...base, text: /you have this ruling/.test(q.task)
-      ? had('I have it.') : ruled('Our own team takes it.', false) };
+    const asks = (w) => q.task.includes(w);
+    const text = asks('"stands"') ? ruled('It goes back.', false)
+      : asks('"settled"')
+        ? '{"settled":false,"words":"The concept is weak."}'
+        : had('I have it.');
+    return { ...base, text };
   }
   if (q.step === 'review') {
     const points = barFor({ sector: 'software' }).points;

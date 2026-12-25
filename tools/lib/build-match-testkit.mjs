@@ -30,11 +30,11 @@ export function world(over = {}) {
   return { dir, file };
 }
 
-export const seat = (verdicts, asked = []) => async (q) => {
+export const seat = (verdicts, asked = [], proceed = false) => async (q) => {
   asked.push(q);
   if (q.task.includes('"stands"')) {
     return { model: 'claude-opus-5-6', costUsd: 0,
-      text: ruled('The page goes to our own team.', false) };
+      text: ruled('My ruling.', proceed) };
   }
   if (q.task.includes('you have this ruling')) {
     return { model: 'claude-opus-5-6', costUsd: 0,

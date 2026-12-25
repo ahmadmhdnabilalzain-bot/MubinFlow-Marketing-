@@ -185,9 +185,10 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
         JSON.stringify(now))}${noted(now)}` });
     const score = Number(jsonOf(text, 'the review').score);
     const { adjustments } = parseReview(text, []);
-    record.reviews.push({ score, adjustments });
-    return { settled: score >= P.PASS, words: `scored ${score}: ${
-      adjustments.map((a) => a.what).join('; ') || 'no point'}` };
+    const review = { score, adjustments, reply: text.trim() };
+    record.reviews.push(review);
+    // the talk holds the reviewer's own reply, never a line of ours
+    return { settled: score >= P.PASS, words: review.reply };
   };
   const remake = async () => {
     const { adjustments } = record.reviews.at(-1);
@@ -196,7 +197,11 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
         'opening-interaction', 'live-3d-scene'], task: `${P.ADJUST_TASK}\n\n${
         data('the plan', JSON.stringify(now))}\n\n${data('the adjustments',
         JSON.stringify(adjustments))}\n\n${planTask(c)}` }, faults);
+    // the line is for the talk, not part of the plan
+    const { answer, ...revised } = now;
+    now = revised;
     record.plan = now;
+    return String(answer ?? '').trim();
   };
   let talk = done;
   if (!talk) {

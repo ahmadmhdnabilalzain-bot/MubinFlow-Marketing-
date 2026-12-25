@@ -8,6 +8,7 @@
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { repair } from './build-match-step.mjs';
+import { ruledOn } from './build-ruled.mjs';
 import { buildRuled, buildTalks, ranked } from './build-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
@@ -129,6 +130,9 @@ const heard = (ctx) => buildTalks(ctx, 'bar-compare',
 /** No further build: the open talks are ruled. */
 const ruled = (ctx, why) => buildRuled(ctx, 'bar-compare',
   `No further build will be made: ${why}.`);
+/** True where the manager ruled that this compared build goes on. */
+const passed = (ctx, entry) => ruledOn(readOrder(ctx.file), 'bar-compare',
+  entry.record);
 
 /** The builder's reasons mend the build; { out } ends the step. */
 async function sendBack(ctx, entry) {
@@ -138,6 +142,7 @@ async function sendBack(ctx, entry) {
   if (!ctx.maker || mine.length === 0
     || tries(readOrder(ctx.file), 'repair') >= BAR_REPAIRS) {
     await ruled(ctx, 'no repair is left for the builder');
+    if (passed(ctx, entry)) return { ok: true };
     return failed(`${why}; it goes back to the seats named`);
   }
   note(ctx.file, 'repair');
@@ -145,6 +150,7 @@ async function sendBack(ctx, entry) {
   if (!again.ok) {
     if (again.code !== 'not-connected') {
       await ruled(ctx, 'the repair was refused');
+      if (passed(ctx, entry)) return { ok: true };
     }
     return again;
   }

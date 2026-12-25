@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fillGaps } from './lib/action-gaps.mjs';
+import { matchDue, buildMatchProblems } from './lib/build-match.mjs';
+import { buildTalks, ranked } from './lib/build-talk.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
 import { entries } from './lib/interaction-index.mjs';
 import { deps, scratch } from './lib/interaction-testkit.mjs';
@@ -136,4 +138,40 @@ test('R10: a dropped guide\'s writer hears why, answers, and is answered',
     assert.equal(talk.state, 'confirmed');
     assert.equal(talk.turns[0].kind, 'event');
     assert.match(got.block, /gave no numbers/);
+  });
+
+test('R16: a ruling to go on lets the step and the approval pass',
+  async () => {
+    const w = world();
+    const r = await run(w, { ask: seat(['differs'], [], true) });
+    assert.equal(r.ok, true, r.message);
+    assert.equal(matchDue(read(w.file)), false);
+    const problems = buildMatchProblems(read(w.file), 3, w.file);
+    assert.doesNotMatch(problems.join(), /differs from the approved/);
+  });
+
+test('R16: a ruling to stop keeps the build held', async () => {
+  const w = world();
+  const r = await run(w, { ask: seat(['differs'], [], false) });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /after 2 repairs/);
+  assert.equal(matchDue(read(w.file)), true);
+});
+
+test('R17: a weakness of the concept is a talk with its signer',
+  async () => {
+    const w = world();
+    const asked = [];
+    const ctx = { file: w.file, jobNumber: 'J1', deps: { jobsRoot: w.dir,
+      ask: async (q) => {
+        asked.push(q.task);
+        return { costUsd: 0, text:
+          '{"settled":false,"words":"The idea is thin."}' };
+      } } };
+    await buildTalks(ctx, 'bar-compare', ranked({ record: 'a', weaker: true,
+      returns: [{ seat: 'creative-director', why: 'no idea shows' }] }));
+    const talk = read(w.file).talks.find((t) => t.to === 'creative-director');
+    assert.equal(talk?.asker, 'managing-director');
+    assert.ok(talk.turns.some((x) => x.text === 'The idea is thin.'));
+    assert.match(asked[0], /no idea shows/);
   });

@@ -71,21 +71,31 @@ const passedByRuling = (talks, name) => list(talks).some((t) =>
   t.id === checkId(name) && t.state === 'confirmed'
   && t.turns.some((x) => x.kind === 'ruling') && !ruledStop(t));
 
+/** The choice that answers this turn of `t`: the one already paid for and
+ * filed where a run died before the talk filed its turn, else a new one. */
+async function chosen(p, ask, held, t, words) {
+  const n = t.turns.filter((x) => x.kind === 'answer').length;
+  let r = held.rounds.find((x) => x.talk === t.id && x.n === n);
+  if (!r) {
+    r = { ...await round(p, ask, words), talk: t.id, n };
+    held.rounds.push(r);
+    await held.save?.();
+  }
+  return r;
+}
+
 /** The checker's reason put to the director until the checker confirms. */
 async function checked(p, ask, held) {
   const id = checkId(p.name);
-  if (held.rounds[0].verdict === 'right') return;
+  if (held.rounds[0].verdict === 'right') return undefined;
   const say = async (agent, c) => (await ask({ channel: 'screen-choice',
     seat: 'talk', role: agent, system: c.system, task: c.task,
     files: [] })).text;
-  await settle(held.talks, { id, channel: 'screen-choice',
+  return settle(held.talks, { id, channel: 'screen-choice',
     opener: SEATS.check, answerer: SEATS.choose,
     about: held.rounds[0].reason, save: held.save,
-    again: async () => {
-      held.rounds.push(await round(p, ask, again(held.rounds.at(-1))));
-      await held.save?.();
-      return held.rounds.at(-1).why;
-    },
+    again: async (_, t) => (await chosen(p, ask, held, t,
+      again(held.rounds.at(-1)))).why,
     read: async () => {
       const last = held.rounds.at(-1);
       return { settled: last.verdict === 'right', words: last.reason };
@@ -105,11 +115,8 @@ async function taken(p, ask, held) {
     about: `What do the views chosen for ${p.name} say it does? It `
       + `${p.does}`.slice(0, 300), answer: roundWords(last),
     shown: () => roundWords(held.rounds.at(-1)), say, save: held.save,
-    again: async (words) => {
-      held.rounds.push(await round(p, ask, words));
-      await held.save?.();
-      return roundWords(held.rounds.at(-1));
-    } });
+    again: async (words, t) =>
+      roundWords(await chosen(p, ask, held, t, words)) });
 }
 
 /** `p`: { name, does, screens: [{ id, bytes }] }; `ask({ seat, task,
@@ -124,9 +131,8 @@ export async function chooseViews(p, { ask, held = {} }) {
     held.rounds.push(await round(p, ask));
     await held.save?.();
   }
-  await checked(p, ask, held);
-  const stopped = list(held.talks).some((t) => t.id === checkId(p.name)
-    && ruledStop(t));
+  const stopped = ruledStop(await checked(p, ask, held)
+    ?? list(held.talks).find((t) => t.id === checkId(p.name)));
   if (!stopped) await taken(p, ask, held);
   const ok = !stopped && (held.rounds.at(-1).verdict === 'right'
     || passedByRuling(held.talks, p.name));
@@ -139,11 +145,12 @@ export function choiceProblems(records, products) {
   return products.flatMap((name) => {
     const r = list(records).find((x) => x.product === name);
     if (!r) return [`${name}: no screen choice on record`];
-    const open = talkProblems(r.talks);
-    if (open.length) return [`${name}: ${open.join('; ')}`];
     const last = list(r.rounds).at(-1);
-    return r.views?.length && last?.says && (last.verdict === 'right'
-      || passedByRuling(r.talks, name)) ? []
-      : [`${name}: no stranger has said what it does from its screens`];
+    if (!r.views?.length || !last?.says || (last.verdict !== 'right'
+      && !passedByRuling(r.talks, name))) {
+      return [`${name}: no stranger has said what it does from its screens`];
+    }
+    const open = talkProblems(r.talks);
+    return open.length ? [`${name}: ${open.join('; ')}`] : [];
   });
 }

@@ -152,7 +152,8 @@ async function opened(r, talks, spec, at) {
   // would else all read the last one
   const i = talks.push(r.marketingTalkOpen({ id, client: spec.client ?? 'us',
     channel: spec.channel, opener: spec.opener, to: spec.answerer,
-    question: words(spec.about, 'about'), event: spec.event,
+    question: words(spec.about, 'about'),
+    ...(spec.event ? { event: spec.event } : {}),
     answered: spec.answer === undefined
       ? undefined : words(spec.answer, spec.answerer) }, at())) - 1;
   // work handed over as it opens: a new version may be handed over later
@@ -293,6 +294,11 @@ export async function settle(talks, spec,
     if (m === LATER) break;
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
     talks[i] = m.talk;
+    // where a client waits, the matter goes up before the third round
+    const again = m.talk.turns.filter((x) => x.kind === 'again').length;
+    if (spec.rounds && !m.talk.ruler && again >= spec.rounds) {
+      talks[i] = r.marketingTalkRaise(m.talk).talk;
+    }
     await kept(talks, i, spec);
     if (m.held) break;
   }
