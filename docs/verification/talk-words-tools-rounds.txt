@@ -1,0 +1,45 @@
+Run: scripted seats (no model, no paid call), the real tools.
+Scenarios: a vague screen reading three times; a page under the
+floor on three versions; spent tries (tools/spent-ruling.test.mjs).
+
+== screen choice: screen-check/Projects (confirmed)
+  ask marketing-strategist: Too broad 1.
+  answer creative-director: Home, try 2.
+  again marketing-strategist: Too broad 2.
+  answer creative-director: Home, try 3.
+  again marketing-strategist: Too broad 3.
+  answer creative-director: Home, try 4.
+  again marketing-strategist: Too broad 4.
+  ruling managing-director: proceed: Use the home view.
+  confirm marketing-strategist: I have the ruling.
+  confirm creative-director: I have the ruling.
+
+== screen choice: screen-choice/Projects (confirmed)
+  ask creative-director: What do the views chosen for Projects say it does? It runs work
+  answer quality-reviewer: The views home: a stranger said "runs something"; held to the record: vague (Too broad 4.).
+  confirm creative-director: I take these views.
+
+== copy review: copy-review:1 (confirmed)
+  ask creative-director: {"B":{"points":29,"faults":["no proof"]}}
+  answer copywriter: [{"name":"B","en":{"english":"version 1","heading":"H"}}]
+  confirm creative-director: ## B
+1: mended
+
+== copy review: copy-review:2 (confirmed)
+  ask creative-director: {"B":{"points":29,"faults":["no proof"]}}
+  answer copywriter: [{"name":"B","en":{"english":"version 2","heading":"H"}}]
+  confirm creative-director: ## B
+1: mended
+
+== copy review: copy-review:3 (confirmed)
+  ask creative-director: {"B":{"points":29,"faults":["no proof"]}}
+  answer copywriter: [{"name":"B","en":{"english":"version 3","heading":"H"}}]
+  ruling managing-director: Keep the claim plain.
+  confirm creative-director: I have the ruling.
+  confirm copywriter: I have the ruling.
+
+== spent tries
+ok 1 - lettering: tries spent, the manager decides the drawing
+ok 2 - casting view: takes spent, the manager rules
+# pass 2
+# fail 0

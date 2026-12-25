@@ -105,9 +105,10 @@ async function opened(r, talks, spec, at) {
   // would else all read the last one
   const i = talks.push(r.marketingTalkOpen({ id, client: spec.client ?? 'us',
     channel: spec.channel, opener: spec.opener, to: spec.answerer,
-    question: words(spec.about, 'about'), event: spec.event,
-    answered: spec.answer === undefined ? undefined
-      : words(spec.answer, 'answer') }, at())) - 1;
+    question: words(spec.about, 'about'),
+    ...(spec.event ? { event: spec.event } : {}),
+    answered: spec.answer === undefined
+      ? undefined : words(spec.answer, 'answer') }, at())) - 1;
   // opening is a move too: a run that fails here finds the talk filed
   await kept(talks, i, spec);
   return i;

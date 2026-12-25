@@ -4,8 +4,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { clearCarried } from './lib/app-look/carried.mjs';
 import { upSeats } from './lib/talk-seats.mjs';
+import { standinSeat } from './lib/talk-standin.mjs';
 
-const seats = () => upSeats(async () => 'Understood.');
+const seats = () => upSeats(standinSeat('Understood.'));
 const run = (talks, look, remake = async () => {}) => clearCarried(
   ['clipped'], { id: 'APP-1/held/x', look, remake, talks,
     save: () => {}, up: seats() });

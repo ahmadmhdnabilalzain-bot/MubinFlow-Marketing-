@@ -8,8 +8,6 @@ import { baselineOf, verdictsOf } from './copy-faults.mjs';
 import { askedOf, copyTalk, sendBack } from './copy-review-talk.mjs';
 import { talkProblems } from './talks.mjs';
 
-const PAGE_ROUNDS = 3;
-
 /** Why the review may not run under the owner's hold, or null. */
 export const reviewBlocked = (cfg, orderId, root) => (!reviewHeld(cfg)
   || stepLifted(cfg, orderId, 'website-copy', root) ? null
@@ -75,9 +73,6 @@ export async function reviewPages(pages, had, io) {
   io.save?.(record, next);
   for (const [i, row] of rows.entries()) {
     if (row.score >= SCORE_FLOOR) continue;
-    // a new fault is a further round: the third goes to the manager
-    if (record.sentBack.filter((n) => n === row.name).length
-      >= PAGE_ROUNDS - 1) record.spent = true;
     record.open[row.name] = askedOf(row, io.baseline);
     const got = await sendBack(next[i], row.reasons, io.rewrite);
     next[i] = got.page;

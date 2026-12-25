@@ -8,5 +8,13 @@
   "file": "tools/lib/hand-over.mjs",
   "line": "again: (words, x) => (hold ? null : seatCall(c, h.maker,",
   "reason": "The turn is the maker's reply; the literal is its instruction."
- }
+ },
+  { "file": "tools/lib/people-talk.mjs",
+    "line": "if (!dir) return { talks: [], save: () => {} };",
+    "reason": "an in-memory store where there is no folder: nothing kept" },
+  { "file": "tools/lib/app-look/apply.mjs", "line": "talks: [],",
+    "reason": "a new restore record; the applied record keeps its talks" },
+  { "file": "tools/lib/app-look/order.mjs",
+    "line": "talks: [], done: true,",
+    "reason": "a default on a new record; the talks of rec replace it" }
 ]

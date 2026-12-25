@@ -51,6 +51,13 @@ test('a page under 90 goes to its writer; again when it falls again,\n'
   assert.equal(last.state, 'confirmed');
   assert.equal(last.turns.filter((x) => x.kind === 'confirm').length, 2);
   assert.match(sent.at(-1)[1], /The ruling, which you follow/);
+  // another page's first fall is not already spent
+  const other = await reviewPages([page('C', 'c')], got.record,
+    { ...io, ask: async () => '## C\nSCORE: 71/100\n1. no proof',
+      rewrite: async (name) => page(name, 'new'),
+      confirm: async () => '## C\n1: mended' });
+  assert.deepEqual(ruled, ['managing-director']);
+  assert.equal(other.record.talks.at(-1).state, 'confirmed');
 });
 
 test('a review the owner has not lifted is refused', () => {
