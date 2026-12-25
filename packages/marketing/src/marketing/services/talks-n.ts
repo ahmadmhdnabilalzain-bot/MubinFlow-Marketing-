@@ -4,6 +4,7 @@
 // `attempt-judge` (the quality reviewer's refusal of an attempt,
 // answered by the maker's next attempt). The reviewer's next verdict
 // confirms or asks again; the third refusal goes up.
+import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
   marketingSaid,
@@ -101,11 +102,11 @@ export async function marketingIntakeJudged(store: MarketingStore,
     await save(store, t);
     const got: { enough?: boolean } = {};
     const seats: MarketingTalkSeats = { have: ruler.have,
-      rule: async (x) => {
+      rule: marketingRuling(async (x) => {
         const r = await ruler.rule(x);
         got.enough = r.enough;
         return `${r.enough ? "Enough" : "Not enough"}: ${r.words}`;
-      } };
+      }) };
     t = await marketingTalkUp(t, seats, () => c.at, async (x) => {
       const w = await save(store, x);
       if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);

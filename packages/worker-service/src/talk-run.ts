@@ -7,6 +7,7 @@
 // seat called). Every word is a seat's own call: an empty one is asked
 // for three times in all, on record, and nothing is filled in; a call
 // that fails leaves the talk holding, to be taken up again.
+import { marketingRuling } from "@payroll/contract/ruling";
 import { MARKETING_SAY_RULING, type MarketingTalkChannel }
   from "@payroll/contract";
 import {
@@ -70,11 +71,11 @@ export async function askedOf<T>(t: MarketingTalk, who: string,
 async function up(t: MarketingTalk, seats: TalkSeats, at: () => string,
   file: File): Promise<void> {
   const next = await marketingTalkUp(t, {
-    rule: async (x) => {
+    rule: marketingRuling(async (x) => {
       const r = await seats.rule(x);
       return typeof r === "string" ? marketingSaid(r, x.ruler!)
         : { ...r, words: marketingSaid(r.words, x.ruler!) };
-    },
+    }),
     have: seats.have }, at, file);
   if (next.state === "confirmed") return;
   const who = marketingTalkWaits(next)[0]!;

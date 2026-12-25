@@ -6,6 +6,7 @@
 // sides confirm. A ruling that the text stands lifts that reader's
 // refusal; one that it does not is acted on by the writer, in its own
 // words with the new version. Code files no act.
+import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingTalkActed, marketingTalkDue, marketingTalkForced,
   marketingTalkHeld, marketingTalkLine, marketingTalkNextId,
@@ -93,8 +94,8 @@ export class ArabicTalks {
       if (t.state === "confirmed") continue;
       const role = t.id.startsWith(this.id("second")) ? "second" : "editor";
       const up = await marketingTalkUp(marketingTalkForced(t), {
-        rule: async (u) => rulingOf(await ruler.ask(
-          `${RULE}\n\nTheir talk, as data:\n${turnsOf(u)}`)),
+        rule: marketingRuling(async (u) => rulingOf(await ruler.ask(
+          `${RULE}\n\nTheir talk, as data:\n${turnsOf(u)}`))),
         have: async (who, u) => parseReceipt(await (who === WRITER
           ? seats.writer : seats[role]).ask(receiptTask(u.answer!))),
       }, this.now, (x) => this.shelf.put(x));

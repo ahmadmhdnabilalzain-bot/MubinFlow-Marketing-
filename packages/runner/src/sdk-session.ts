@@ -2,6 +2,7 @@
 // given no default prompt, no settings, no memory, no plugins and no
 // built-in tool except the web tools the agent's file enables. Every
 // other tool is an in-process one that calls `dispatch`.
+import { marketingModelNow } from "@payroll/contract/ruling";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -100,7 +101,8 @@ function options(r: SessionRequest, seen: string[]): Options {
   // a chat turn given up on ends the model's process too (5bz)
   onStop(() => ctl.abort());
   const nat = r.native.map((n) => NATIVE[n]);
-  return { model: r.model, systemPrompt: sdkSystem(r.system), cwd: mkdtempSync(
+  return { model: marketingModelNow(r.model), systemPrompt: sdkSystem(
+    r.system), cwd: mkdtempSync(
     path.join(tmpdir(), "runner-")), tools: nat,
   mcpServers: { [SERVER]: server }, strictMcpConfig: true,
   allowedTools: [...nat, ...r.tools.map((t) => `mcp__${SERVER}__${t.name}`)],

@@ -3,6 +3,7 @@
 // answers the notes and takes out what it agrees to, and the senior's
 // next verdict on that set is its confirmation. No count of returns
 // decides anything: the engine's three rounds and ruling do.
+import { marketingRuling } from "@payroll/contract/ruling";
 import { marketingTalkActed, marketingTalkDue, marketingTalkOpen,
   type MarketingTalk } from "@payroll/engine/marketing";
 import { ownWords } from "./own-words";
@@ -105,11 +106,11 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
     },
     again: async (open) => (await took(o, () => door(p.answer,
       "answer the notes").call(p, set(), open))).words,
-    rule: async (t) => {
+    rule: marketingRuling(async (t) => {
       const got = await took(o, () => door(p.rule, "rule")
         .call(p, set(), t));
       return { stands: got.stands, words: got.words };
-    },
+    }),
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
   }, () => at);
   if (marketingTalkDue(talk)) await actOn(o, p, talk, at);

@@ -92,3 +92,21 @@ const TIGHT = new RegExp('\\b(words|why|note|problem|fix|fault|because|'
 test('no shape refuses a long answer a seat gives', () =>
   assert.deepEqual(sources.flatMap(({ file, text }) => text.split('\n')
     .filter((l) => TIGHT.test(l)).map((l) => `${file}: ${l.trim()}`)), []));
+
+// a manager's ruling goes out on the ruling model (LEDGER 5dh): every
+// place that defines how a ruling is asked for marks its call so
+const ASKS_RULING = /\brule: async \(|\brule: \(\w+\) =>|await ask\("ruler"/;
+
+test('every ruling asked for is marked as a ruling', () =>
+  assert.deepEqual(sources.filter(({ text }) => ASKS_RULING.test(text)
+    && !/marketingRuling\(|marketingAsRuling\(/.test(text)).map((
+      s) => s.file), []));
+
+// ...and every door a ruling can pass asks which model that call takes
+const DOORS = ['runner/src/sdk-session.ts', 'runner/src/door-session.ts',
+  'runner/src/council-member.ts', 'runner/src/floor-seats.ts',
+  'host-prod/src/model-ask.ts'];
+
+test('every model door takes the ruling model for a ruling', () =>
+  assert.deepEqual(DOORS.filter((d) => !sources.find((s) => s.file === d)
+    ?.text.includes('marketingModelNow(')), []));

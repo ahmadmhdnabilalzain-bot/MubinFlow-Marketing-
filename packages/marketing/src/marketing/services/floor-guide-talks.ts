@@ -5,6 +5,7 @@
 // refused, or the run's last round, takes it to the manager above both,
 // whose ruling is final and which both seats confirm. The set is not
 // written while a talk is open.
+import { marketingAsRuling } from "@payroll/contract/ruling";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
@@ -179,10 +180,11 @@ export class FloorTalks {
       found: this.found.get(t.id),
       turns: t.turns!.map((x) => ({ by: x.by, kind: x.kind,
         text: x.text })) }));
-    const got = await ask("ruler", `TALKS:\n${JSON.stringify(cases)}\n\n`
+    const got = await marketingAsRuling(() => ask("ruler",
+      `TALKS:\n${JSON.stringify(cases)}\n\n`
       + "Round 1: rule each: keep (the guideline stands as written) or "
       + `drop. Answer with JSON only: ${RULINGS}`, RULINGS,
-    readRulings(ids));
+    readRulings(ids)));
     for (const r of got) {
       const keep = r.keep && this.stands.has(r.id);
       this.ruled.set(r.id, keep);

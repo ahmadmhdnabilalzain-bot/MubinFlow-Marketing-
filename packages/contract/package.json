@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./meta-graph-version": "./src/meta-graph-version.ts"
+    "./meta-graph-version": "./src/meta-graph-version.ts",
+    "./ruling": "./src/ruling.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",

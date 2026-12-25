@@ -6,6 +6,7 @@
 // through the knowledge door, each by the seat the machine names. Nothing
 // here is scripted: a seat's answer that is not what was asked for is
 // refused and the step is tried again by the next tick.
+import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -217,9 +218,10 @@ export function searchDoors(o: DoorOpts): SearchPorts {
     answer: async (set, open) => replyOf(await o.ask({
       role: "seo-specialist", system: MAKER,
       task: JSON.stringify({ ...shown(set), open }) })),
-    rule: async (set, talk) => rulingOf(await o.ask({ role: talk.ruler!,
+    rule: marketingRuling(async (set, talk) => rulingOf(await o.ask(
+      { role: talk.ruler!,
       system: RULING, task: JSON.stringify({ ...shown(set),
-        turns: turnsOf(talk) }) })),
+        turns: turnsOf(talk) }) }))),
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE_FORM, task: talk.answer! })),
     store: async (order: SearchOrder, files) => {

@@ -4,6 +4,7 @@
 // and only its pass confirms. Three rewrites not passed go up to the
 // lowest manager above both, whose ruling both act on. No ad reaches the
 // client while its talk is not confirmed.
+import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingSaid,
   marketingTalkAgain, marketingTalkAsk, marketingTalkBookkeeping,
@@ -130,13 +131,13 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
       words: r.verdict === "failed" ? "" : r.why };
   };
   const next = await marketingTalkUp(t, {
-    rule: async (x) => {
+    rule: marketingRuling(async (x) => {
       const got = await seat("You are the manager above the writer and the "
         + "reader of a paid ad. Your ruling is final.", "May the ad as last "
         + "written be shown to the client? Say clear to show it, stop to "
         + "hold it, and why, in full.", history(x));
       return { stands: got.clear, words: got.words };
-    },
+    }),
     have: async (who, x) => {
       const ruling = `${x.id}#${x.turns!.filter((y) =>
         y.kind === "ruling").length}`;
