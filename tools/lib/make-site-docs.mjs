@@ -171,6 +171,21 @@ const makerRun = (artifact) => ({ role: PRODUCER[artifact], kind: 'make',
   version: 1, costUsd: 0, run: { startedAt: new Date().toISOString(),
     endedAt: new Date().toISOString() } });
 
+/** A ruled document the order counts as signed, or holds for the client's
+ * approval, is taken off it as a reopened one is: what is made on the
+ * ruling is signed, and shown to the client, as a new version. */
+async function unsigned(w, fileName, order, artifact, deps, loop) {
+  if (!order.signed?.includes(artifact)
+    && !order.awaiting?.some((a) => a.artifact === artifact)) return;
+  const made = order.records?.findLast((r) => r.artifact === artifact
+    && r.kind === 'make')?.files?.[0];
+  await loop.supersede(w, fileName, order, artifact,
+    made ? path.resolve(made) : '');
+  order.remakes.at(-1).why = 'a ruling: it cannot stay as it is';
+  deps.write(fileName, order);
+  console.log(`REMAKE ${artifact}: a ruling takes its signature back`);
+}
+
 /** `loop`: { makeDoc, file } of visual-flow-make, passed to keep one
  * copy of the signer's loop and of the filing gates. */
 export async function makeSiteDoc(w, fileName, order, life, base, deps,
@@ -180,6 +195,7 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
     loop, words);
   const due = ruledOn(order, artifact);
   if (due.length === 0 || !await docOf(w, artifact)) return make();
+  await unsigned(w, fileName, order, artifact, deps, loop);
   const { made, left } = await remade({ ctx: seatContext(order, base, deps),
     due, read: async () => (await docOf(w, artifact)).record, make });
   const [held] = left;

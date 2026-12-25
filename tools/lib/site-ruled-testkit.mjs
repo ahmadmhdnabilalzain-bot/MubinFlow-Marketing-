@@ -3,10 +3,13 @@
 // writer and the producer (USD 0). Its own process (4tr, 4ua):
 //   node --import tsx <this file> <order.json> <jobs root> <mode>
 // mode: yes | same (the writer changes nothing) | no (the producer refuses)
+// A fifth word names the document and drives the order's clock (makePre of
+// the design step) in place of one `make`.
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [file, jobsRoot, mode] = process.argv.slice(2);
+const [file, jobsRoot, mode, clock] = process.argv.slice(2);
+const artifact = clock ?? 'arabic-brand-sheet';
 process.env.MF_JOBS_ROOT = jobsRoot;
 process.env.MF_SPEND_ROOT = path.join(jobsRoot, 'spend');
 await import('./gen-loop-open-testkit.mjs');
@@ -23,7 +26,7 @@ const seat = async (s) => {
   if (s.step.startsWith('ruled-')) {
     const was = JSON.parse(s.task.split('[DOCUMENT]\n')[1]
       .split('\n[END DOCUMENT]')[0]);
-    if (mode !== 'same') was.register.addressRule += ' Never a single man.';
+    if (mode !== 'same') change(was);
     return JSON.stringify({ body: was });
   }
   if (s.step === 'used-check') {
@@ -32,13 +35,40 @@ const seat = async (s) => {
   }
   return free(s);
 };
+/** A sentence more in the first words the document holds. */
+function change(body) {
+  if (body.register) {
+    body.register.addressRule += ' Never a single man.';
+    return;
+  }
+  lengthen(body);
+}
+
+/** The first run of words anywhere in the body gets the sentence. */
+function lengthen(node) {
+  for (const [k, v] of Object.entries(node)) {
+    if (typeof v === 'string' && / \w+ /.test(v)) {
+      node[k] = `${v} Never a single man.`;
+      return true;
+    }
+    if (v && typeof v === 'object' && lengthen(v)) return true;
+  }
+  return false;
+}
 const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-await makeDispatch('make', file, 'arabic-brand-sheet',
-  { 'job-number': order.jobNumber }, { ...flow.makeDeps(),
-    root: path.resolve(import.meta.dirname, '..', '..'), seat,
-    pageGate: standInPageGate, loop: config(false),
-    session: stand.reviewingSession(order.client,
-      { artifact: 'arabic-brand-sheet', version: 2, open: () => [] }, []) });
+const deps = { ...flow.makeDeps(),
+  root: path.resolve(import.meta.dirname, '..', '..'), seat,
+  pageGate: standInPageGate, loop: config(false),
+  session: stand.reviewingSession(order.client,
+    { artifact, version: 2, open: () => [] }, []) };
+const make = (name) => makeDispatch('make', file, name,
+  { 'job-number': order.jobNumber }, deps);
+let step;
+if (clock) {
+  const { makePre } = await import('./website-order-port.mjs');
+  step = await makePre({ main: ([, , name]) => make(name) }, file,
+    'website-design', order.jobNumber);
+} else await make(artifact);
 process.stdout.write(`\n@@${JSON.stringify({ exit: process.exitCode ?? 0,
-  log })}\n`);
+  step, log })}\n`);
 process.exitCode = 0;

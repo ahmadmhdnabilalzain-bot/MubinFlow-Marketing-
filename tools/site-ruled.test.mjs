@@ -1,54 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { seedOrder } from './live/web-assemble/seed.mjs';
-import { settle, LATER } from './lib/talks.mjs';
 import { against } from './lib/talk-ruling.mjs';
 import { forStep } from './lib/action-steps.mjs';
+import { of, ruledOrder, run, RULING } from './lib/site-ruled-order.mjs';
 
-const RULING = 'State that no single man is ever addressed.';
 const AT = 'arabic-brand-sheet@1';
-
-/** The talk as the used-source road leaves it once the manager rules. */
-async function ruledTalk() {
-  const talks = [];
-  const yes = async () => ({ confirmed: true, words: 'I have the ruling.' });
-  await settle(talks, { id: `hand-over/${AT}>copywriter`,
-    channel: 'hand-over', opener: 'copywriter', answerer: 'arabic-editor',
-    about: 'The rule names no single reader.', answer: 'It does.',
-    handedOver: true, read: async () => ({ settled: false, words: 'No.' }),
-    again: async () => 'It does.', ruler: undefined, spent: true,
-    rule: async () => ({ stands: false, words: RULING }), have: yes,
-    act: async () => LATER, client: 'stand-in-marsa' });
-  return talks[0];
-}
-
-async function ruledOrder() {
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-'));
-  const file = seedOrder(out);
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  // the copy's writer already used the sheet: the ruling ends that talk
-  const ruled = await ruledTalk();
-  assert.ok(order.talks.some((t) => t.id === ruled.id));
-  order.talks = order.talks.map((t) => (t.id === ruled.id ? ruled : t));
-  fs.writeFileSync(file, JSON.stringify(order));
-  return { file, jobs: path.join(out, 'jobs') };
-}
-
-function run({ file, jobs }, mode) {
-  const kit = path.join(import.meta.dirname, 'lib/site-ruled-testkit.mjs');
-  const r = spawnSync(process.execPath,
-    ['--import', 'tsx', kit, file, jobs, mode], { encoding: 'utf8' });
-  const said = r.stdout.split('\n@@')[1];
-  assert.ok(said, `${r.stdout}${r.stderr.slice(-1500)}`);
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const talk = order.talks.find((t) => t.id.startsWith(`hand-over/${AT}>`));
-  return { ...JSON.parse(said), order, talk };
-}
-const of = (got, start) => got.log.filter((s) => s.step.startsWith(start));
 
 test('the writer has the ruling, files anew, the producer closes it',
   async () => {
