@@ -394,7 +394,8 @@ test('at the limit a ruling that stands is had, and the ruler reads one '
     submits(briefInput(order, 'for-review', 4, [fixed('s3-1')])),
     signs('demo-bakery', 'client-brief', 'return', 4),
     says(YES), says(had('I have it.')), says(had('Had.')),
-    says(YES), says(had('I have it.')), says(had('Had.')),
+    // the last seat's own talk: the ruler is its asker, so one side has it
+    says(YES), says(had('Had.')),
     submits(briefInput(order, 'for-review', 5,
       [fixed('s3-1'), fixed('s4-1')])),
     signs('demo-bakery', 'client-brief', 'pass', 5, ['s3-1', 's4-1'])];

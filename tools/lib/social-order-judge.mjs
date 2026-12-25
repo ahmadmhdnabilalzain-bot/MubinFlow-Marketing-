@@ -115,7 +115,7 @@ export function judgingDoors(k) {
     };
     // a repair mends the piece, it does not swap the chosen idea, unless
     // the idea itself missed or the buyer said no twice
-    const mend = async (j, tries, ruled) => {
+    const mend = async (j, tries) => {
       const keep0 = idea;
       let anew = '';
       if (!locked && (backToIdeas(j.read) || noes >= 2)) {
@@ -123,7 +123,7 @@ export function judgingDoors(k) {
           kind: cur.kind, passed: cur.campaign?.idea });
         if (anew) idea = anew;
       }
-      const all = [...j.why, ...j.cold, ...ruled ? [ruled] : []];
+      const all = [...j.why, ...j.cold];
       const to = anew ? `That idea is over (${all.join('; ')}). ${anew}`
         : [...all.map((x) => `design: ${x}`), ...(keep0 ? ['Keep this '
           + `idea, its scene and its cover line: ${keep0}`] : [])];
@@ -145,8 +145,7 @@ export function judgingDoors(k) {
     // what a reader faults is a talk with the writer, ended only by the
     // reader taking a version or by the ruling of the manager above both
     if (j.cold.length) {
-      const say = talkSay(c, o);
-      await readerTalk({ ...talksOf(c, o), say, id, shown: () => cur,
+      await readerTalk({ c, o, id, shown: () => cur,
         view: () => j,
         redo: async (said) => {
           // an unreadable buyer is no reason to write again

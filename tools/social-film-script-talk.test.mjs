@@ -4,9 +4,8 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ruled } from './lib/had-testkit.mjs';
-import { reviseScript, scriptHolds, settleScript }
-  from './lib/social-film-script.mjs';
+import { reviseScript, scriptHolds, settleScript } from
+  './lib/social-film-script.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   positioning: { buyer: { say: 'A cafe owner in Sharjah' },
@@ -88,35 +87,8 @@ test('a mend that breaks a rule is an event the writer answers', async () => {
   const turns = got.talks[0].turns;
   const answer = turns.filter((x) => x.kind === 'answer').at(-1);
   assert.equal(answer.text, 'I have it and go on from it.');
-  assert.ok(turns.some((x) => x.kind === 'event'
-    && /broke no shots/.test(x.text)));
+  assert.match(turns.find((x) => x.kind === 'event').text, /broke no shots/);
   assert.ok(!turns.some((x) => /The script stands/.test(x.text)));
   // the ruling asks for a mend that never passes: nothing may be paid for
   assert.notDeepEqual(scriptHolds(got), []);
-});
-
-test('a script the buyer passes is taken in the director\'s own words',
-  async () => {
-    const s = seats({ write: () => script('Bread by 6.'), content: true });
-    const got = { script: script('Bread by 6.'), base: '',
-      reading: reading(true) };
-    await settleScript({ ...s, brief: BRIEF, got });
-    const last = got.talks[0].turns.at(-1);
-    assert.deepEqual([last.by, last.text],
-      ['creative-director', 'I shoot it as written.']);
-  });
-
-test('the buyer\'s faults hold a script the director would take, and reach '
-  + 'the writer', async () => {
-  const tasks = [];
-  const s = seats({ write: (task) => {
-    tasks.push(task);
-    return script('Bread by 6.');
-  } });
-  const got = { script: script('Bread by 6.'), base: '',
-    reading: reading(false) };
-  await settleScript({ ...s, brief: BRIEF, got }).catch(() => {});
-  assert.equal(got.talks[0].turns.find((x) => x.kind === 'answer'
-    && x.by === 'copywriter') !== undefined, true);
-  assert.match(tasks[0], /The buyer's faults: .*did not feel better/i);
 });

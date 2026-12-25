@@ -49,9 +49,12 @@ async function brief(again) {
     return { text: JSON.stringify({ settled: false, words: 'not meant',
       open: [{ id: 'line-1', why: 'wrong sense' }] }) };
   };
+  // a held brief stops its caller
   await confirmBrief({ id: 'c1', lines: ['Open daily.'], ar: ['old'], kept,
     ask, seat: BRIEF_ARABIC_SEAT, translate: async (_, why) => ({
-      ar: [why.includes(ORDER) ? again : 'old'] }) });
+      ar: [why.includes(ORDER) ? again : 'old'] }) }).catch((e) => {
+    if (!/ruled and not acted on/.test(e.message)) throw e;
+  });
   return kept.talks;
 }
 
