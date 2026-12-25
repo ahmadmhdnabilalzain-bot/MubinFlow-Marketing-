@@ -20,8 +20,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const json = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const agents = () => json('org/org.json').agents;
-/** A talk this many turns long shows to the operator; work goes on. */
-const LONG_TALK = 10;
+/** A call with this many talks shows to the operator; work goes on. One
+ * talk always ends (three rounds, then a ruling); their number has no
+ * limit. */
+export const MANY_TALKS = 8;
 const running = new Set();
 
 /** What a seat is told, once, so that it knows it may ask. */
@@ -67,11 +69,6 @@ function keep(t, talk) {
   const all = load(t.seat.file).filter((x) => x.id !== talk.id);
   fs.mkdirSync(path.dirname(t.seat.file), { recursive: true });
   writeAtomic(t.seat.file, `${JSON.stringify([...all, talk], null, 2)}\n`);
-  const n = talk.turns.length;
-  if (n % LONG_TALK === 0 && talk.state !== 'confirmed') {
-    console.warn(`LONG TALK ${talk.id}: ${n} turns, this call has cost `
-      + `USD ${t.spent.toFixed(4)} in talks so far`);
-  }
 }
 
 const said = (talk, me) => talk.turns.map((x) =>
@@ -182,6 +179,10 @@ async function talkWith(t, ask) {
     to: ask.to, question: ask.question.trim().slice(0, TALK_CHARS),
     jobNumber: t.seat.job }, new Date().toISOString());
   keep(t, talk);
+  if ((t.talks.size + 1) % MANY_TALKS === 0) {
+    console.warn(`MANY TALKS ${talk.id}: talk ${t.talks.size + 1} of this `
+      + `call, USD ${t.spent.toFixed(4)} spent in it so far`);
+  }
   return run(t, talk);
 }
 

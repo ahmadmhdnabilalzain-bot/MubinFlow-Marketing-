@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { askedIn, jobTalkProblems, orderTalkProblems }
+import { askedIn, jobTalkProblems, MANY_TALKS, orderTalkProblems }
   from './lib/open-talk.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 
@@ -182,6 +182,26 @@ test('an open talk holds the order delivery', async () => {
   assert.match(orderTalkProblems(w.root, 'o-talk')[0], /not confirmed/);
   assert.deepEqual(orderTalkProblems(w.root, 'o-other'), []);
 });
+
+test('many talks in one call are shown with their cost, none is cut',
+  async (t) => {
+    const warned = t.mock.method(console, 'warn', () => {});
+    const w = openTalkWorld();
+    let n = 0;
+    const r = await w.run((c) => {
+      if (c.agent !== 'copywriter') return 'Yes.';
+      if (!asked(c)) return ask('gulf-reader', 'Question 1?');
+      n += 1;
+      return n > MANY_TALKS ? 'SETTLED: yes.\nDone.'
+        : `SETTLED: yes.\n${ask('gulf-reader', `Question ${n + 1}?`)}`;
+    });
+    assert.equal(r.text, 'Done.');
+    assert.equal(w.talks().length, MANY_TALKS + 1);
+    const said = warned.mock.calls.map((c) => c.arguments[0])
+      .filter((x) => x.startsWith('MANY TALKS'));
+    assert.equal(said.length, 1);
+    assert.match(said[0], /gulf-reader.*USD \d/);
+  });
 
 test('only a whole answer that is an ask is a question', () => {
   assert.equal(askedIn('Built for Ajman.'), null);
