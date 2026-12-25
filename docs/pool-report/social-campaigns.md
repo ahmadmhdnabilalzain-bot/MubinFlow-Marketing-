@@ -6,35 +6,36 @@ measured.
 
 ## What was upgraded (from git)
 
-54 commits touched the pool's map, scope, cards or door in the last day:
-- Drop the old subject aliases and recast one eval case [skip ci]
-- Rename the subject id in the newest ingest records [skip ci]
-- Cut unsold services from the protocol and standards [skip ci]
-- Prune ingest and baseline records of files that are gone [skip ci]
-- Close the talent and UGC rules under 5di; repoint three [skip ci]
-- Regenerate after the joins; keep register kinds under 80 [skip ci]
-- Call the held subject pictures-and-video [skip ci]
-- Retire 4so's talent exception under 5di [skip ci]
-- Clear removed-service words from packs and exams; allow exact lines [skip
+80 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the four approved package picks [skip ci]
+- Regenerate after joining logo [skip ci]
+- Regenerate after joining L and the card-page retirement [skip ci]
+- Lot 2 joins: regenerate; p2-reviews helper type mended [skip ci]
+- The vCard teaching goes, stamp words leave alone, launch walk (4wy) [skip
   ci]
-- Ledger: retire the entries 5di replaced whole [skip ci]
-- Merge w-org-23; give each tools test file a time limit [skip ci]
-- Join the clear-out review and ads heads; regenerate [skip ci]
+- Delete nine finished briefs; the count rule reads briefs and ledger [skip
+  ci]
+- Lower the door ceilings and move one listed line [skip ci]
+- Big join: ingest the video playbook under pictures-and-video [skip ci]
+- Lead's rulings: repeats, wrong keys, dropped subjects, floors report
+- Retire the card-page piece kind from the judges (4wy) [skip ci]
+- Ingest the joined page through the pool tool [skip ci]
+- Record the pool ingests of the mended pages [skip ci]
 
-Ingest journal: 1077 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 1100 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4389 sources, 24260 KB.
+4390 sources, 24248 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 212 KB |
-| craft | 1499 | 9625 KB |
+| craft | 1499 | 9624 KB |
 | taste | 77 | 230 KB |
-| studies | 2466 | 12448 KB |
-| review-bar | 279 | 1475 KB |
+| studies | 2468 | 12454 KB |
+| review-bar | 278 | 1458 KB |
 | order-steps | 39 | 270 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -46,11 +47,11 @@ Ingest journal: 1077 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1645 sources (9856 KB) are common to every service and copied into this one;
-2410 (12585 KB) are shared with some services; 334 (1827 KB) are this
+1646 sources (9845 KB) are common to every service and copied into this one;
+2410 (12584 KB) are shared with some services; 334 (1827 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
-- docs/standards/judge-standards.md (121 KB)
+- docs/standards/judge-standards.md (113 KB)
 - skills/compliance/sources.md (96 KB)
 - skills/quality-reviewer/sources.md (66 KB)
 - skills/marketing-analyst/sources.md (63 KB)
@@ -67,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 375 KB | 96109 |
-| review | 231 KB | 59232 |
-| plan | 190 KB | 48589 |
-| study | 507 KB | 129671 |
-| all | 185 KB | 47343 |
+| make | 375 KB | 96121 |
+| review | 231 KB | 59213 |
+| plan | 190 KB | 48601 |
+| study | 507 KB | 129755 |
+| all | 185 KB | 47354 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 292261 | 73065 |
+| stable door prefix (cached) | 292253 | 73063 |
 | pack list after it | 429 | 107 |
 
 By size, 91.4 per cent of a call is the stable prefix, which a warm call reads
