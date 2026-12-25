@@ -4,7 +4,7 @@
 // It does so inside its own next task that reads the document; one with
 // no such task gets one short task for all that wait for it together.
 import {
-  MARKETING_ARTIFACTS, MarketingAgentId, type MarketingDocument,
+  MARKETING_ARTIFACTS, MarketingAgentId, type MarketingStoredDocument,
   type MarketingRef, type MarketingTask,
 } from "@payroll/contract";
 import {
@@ -41,7 +41,7 @@ function consumersOf(artifact: string): string[] {
 
 /** The agents a version is handed to: in scope, never its maker, and
  * not one whose review or sign-off of it is already on record. */
-export function marketingReceivers(doc: MarketingDocument,
+export function marketingReceivers(doc: MarketingStoredDocument,
   scope: MarketingView["scope"]): Agent[] {
   const e = doc.envelope;
   const seen = [e.author, e.signOff?.by,
@@ -50,15 +50,15 @@ export function marketingReceivers(doc: MarketingDocument,
     .filter((a) => !seen.includes(a) && marketingReviewerInScope(a, scope));
 }
 
-function finalOf(doc: MarketingDocument): boolean {
+function finalOf(doc: MarketingStoredDocument): boolean {
   const e = doc.envelope;
   return FINAL.includes(e.status) || (e.status === "in-review"
     && marketingCatalogueEntry(e.artifact)?.signOff === null);
 }
 
 /** The newest final version of each document of the period. */
-function handed(v: MarketingView): MarketingDocument[] {
-  const newest = new Map<string, MarketingDocument>();
+function handed(v: MarketingView): MarketingStoredDocument[] {
+  const newest = new Map<string, MarketingStoredDocument>();
   for (const d of v.docs.filter(finalOf)) {
     if (d.period !== undefined && d.period !== v.period) continue;
     const at = `${d.envelope.artifact}|${d.key ?? ""}|${d.period ?? ""}`;
@@ -167,7 +167,11 @@ export async function marketingHandOverSteps(ops: MarketingStoreOps,
   client: string, period: string, steps: readonly MarketingStep[],
   now: string): Promise<MarketingStep[]> {
   const all = await waiting(ops, client);
-  if (all.length === 0) return [];
+  // a client's approval still to come opens more work: its tasks take
+  // these hand-overs with them
+  if (all.length === 0 || steps.some((s) => s.kind === "client-approve")) {
+    return [];
+  }
   const busy = await stillToRun(ops, client, steps);
   if (busy.size > 0) return [];
   const out: MarketingStep[] = [];

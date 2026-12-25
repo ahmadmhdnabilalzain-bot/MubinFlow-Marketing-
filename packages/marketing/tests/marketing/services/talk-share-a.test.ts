@@ -174,6 +174,21 @@ describe("hand-over: no end without the receiver's word", () => {
     expect((await close(c, t.id, true)).ok).toBe(true);
     expect((await talkOf(r, "copywriter")).state).toBe("confirmed");
   });
+  it("does not hold the maker's other work built on that version",
+    async () => {
+      const r = await handed();
+      const h = await reading(r, "copywriter");
+      const t = await talkOf(r, "copywriter");
+      await close(h.host, t.id, false, "Which tone?");
+      expect((await finish(await reading(r, MAKER))).ok).toBe(true);
+    });
+  it("waits for the client's approval before a short task", async () => {
+    const r = await handed();
+    const approval = [{ kind: "client-approve", artifact: DOC,
+      version: 1, by: "client", period: PERIOD }];
+    expect(await marketingHandOverSteps(r.ports.store, CLIENT, PERIOD,
+      approval as never, AT)).toEqual([]);
+  });
   it("goes up after three rounds and ends on both confirming", async () => {
     const r = await handed();
     let h = await reading(r, "copywriter");

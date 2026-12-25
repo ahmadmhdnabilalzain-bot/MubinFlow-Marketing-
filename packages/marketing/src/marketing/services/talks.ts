@@ -25,7 +25,7 @@ export async function marketingTalkGate(ops: MarketingStoreOps,
   }
   // a hand-over is also this task's where the task reads that version
   const reads = (c: MarketingTalk) => c.channel === "hand-over"
-    && task.builtFrom.some((b) => b.artifact === c.ref?.artifact
+    && c.asker === task.agent && task.builtFrom.some((b) => b.artifact === c.ref?.artifact
       && b.version === c.ref.version);
   const l = await ops.list(task.client, "consult", (c) =>
     (c.askerTask === task.id || c.consultTask === task.id || reads(c))
