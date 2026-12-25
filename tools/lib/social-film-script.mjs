@@ -7,6 +7,9 @@ import { adultsOnly, MIN_AGE } from './people-age.mjs';
 import { buyerFaults, buyerReader } from './social-buyer.mjs';
 import { drinkFault } from './scene-drink.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
+import { loopConfig, loopModels } from './gen-loop-config.mjs';
+import { settle, talkProblems } from './talks.mjs';
+import { bossTalk, nextTalkId } from './talk-seat.mjs';
 
 const says = (brief) => Object.values(brief.facts ?? {}).flat()
   .filter((f) => f?.say);
@@ -164,19 +167,58 @@ export async function writeFilmScript({ ask, write, brief, onFile,
   return { ideas, script, reading, base };
 }
 
-/** One rewrite on what the buyer's reading asks, held to the same
- * checks; the old script stays when the new one breaks a rule. */
-export async function mendScript({ ask, write, brief, got, door }) {
-  const asks = buyerFaults(got.reading);
-  if (!asks.length) return got;
+const WRITER = 'copywriter';
+const DIRECTOR = 'creative-director';
+
+const seatSay = (ask, door) => (role, step, task) => door(
+  `social-script-${step}`, role, async () => (await ask({ step: 'review',
+    model: loopModels(loopConfig()).draft, system: '', files: [], task }))
+    .text);
+
+// one mend on what the director still asks; a mend that breaks a rule
+// keeps the script, and the answer says so
+async function mended({ ask, write, brief, got, door }, asks) {
   const f = filmOrder(brief);
-  const task = `${rulesOf(f)}\n\n${got.base}\n\nThe buyer read this script: `;
-  const script = read(await write(`${task}${JSON.stringify(got.script)}`
-    + `\nMend exactly this and keep the rest: ${asks.join('; ')}`));
+  const task = `${rulesOf(f)}\n\n${got.base}\n\nThe buyer read this `
+    + `script: ${JSON.stringify(got.script)}\nMend exactly this and keep `
+    + `the rest: ${asks}`;
+  const script = read(await write(task));
   const why = scriptChecks(script, f);
-  if (why.length) return { ...got, mendRefused: why };
-  return { ...got, script, first: got.script, firstReading: got.reading,
-    reading: await readScript({ ask, brief, script, door }) };
+  if (why.length) {
+    got.mendRefused = why;
+    return `The script stands: the mend broke ${why.join('; ')}`;
+  }
+  got.first ??= got.script;
+  got.firstReading ??= got.reading;
+  got.script = script;
+  got.reading = await readScript({ ask, brief, script, door });
+  return `Mended script: ${JSON.stringify(script)}`;
+}
+
+/** Why the script's talk still holds the frames and the page. */
+export const scriptHolds = (got) => talkProblems(got?.talks);
+
+/** The creative director reads as the buyer and the copywriter mends,
+ * until the director says it is settled (the film-seats talk). Kept in
+ * `got.talks`; `save()` files `got` after each move. With no reading (no
+ * whole positioning) nobody has asked anything. */
+export async function settleScript(a) {
+  const { got, door = bare, save } = a;
+  if (!got.reading) return got;
+  got.talks ??= [];
+  const say = seatSay(a.ask, door);
+  await settle(got.talks, { id: nextTalkId(got.talks, 'film-script'),
+    channel: 'film-seats', opener: DIRECTOR, answerer: WRITER,
+    about: 'Read the script as its buyer',
+    answer: JSON.stringify(got.script), save,
+    read: async () => {
+      const faults = buyerFaults(got.reading);
+      return { settled: !faults.length, words: faults.join('; ')
+        || `Taken: ${got.reading.offered || 'the script stands'}` };
+    },
+    again: (asks) => mended({ ...a, door }, asks),
+    ...bossTalk(say) });
+  return got;
 }
 
 

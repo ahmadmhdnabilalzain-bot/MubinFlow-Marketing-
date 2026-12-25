@@ -33,7 +33,7 @@ export function teamDecideStep(h: ProdHost,
   return { id: "team-decide", everyMs: 5 * 60_000, run: () => {
     const env = envOf(), at = h.time.iso();
     return decideMatters({ records: env.records, at, seat,
-      host: env.host, retry: askRetry,
+      host: env.host, store: h.ports.store, retry: askRetry,
       owner: async (client, about) => {
         const tell = env.ports.tellOperations;
         if (!tell) throw new Error("the owner cannot be reached: no mail");

@@ -30,7 +30,7 @@ export const MARKERS = [
   /\bmakeTasks\(|forRun\(/,
 ];
 const SKIP = new RegExp('\\.(test|spec)\\.|/(tests?|__tests__|fixtures)/'
-  + '|\\.d\\.[mc]?ts$|scenario|-cases\\.mjs$|testkit|-fake|stand-?in');
+  + '|\\.d\\.[mc]?ts$');
 const CODE = /\.(mjs|cjs|js|ts|tsx|mts)$/;
 const BUILT = new Set(['node_modules', '.next', 'dist', 'out', 'coverage',
   '.turbo']);

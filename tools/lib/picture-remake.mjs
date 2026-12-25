@@ -15,7 +15,8 @@ import { openCall } from './paid-job.mjs';
 import { composeStep } from './picture-composed.mjs';
 import { excused, isOutage } from './picture-outage.mjs';
 import { otherModels } from './picture-models.mjs';
-import { asksClient, freshRead, roadLine } from './second-read.mjs';
+import { asksClient, closeReads, freshRead, openRead, readHeard, roadLine }
+  from './second-read.mjs';
 
 const makes = (order, step) => (order.records ?? []).filter((r) =>
   r.artifact === step && r.kind === 'make');
@@ -47,7 +48,7 @@ export const remakeRefs = (remake) => (remake?.previous ?? []).map((f) =>
     fs.readFileSync(path.resolve(f)) }));
 
 /** Files the remade record as round 2 by the flow's own `step`. */
-async function fileRemade(file, step, rec, flow, round = 2) {
+export async function fileRemade(file, step, rec, flow, round = 2) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'remake-'));
   try {
     const recFile = path.join(dir, 'record.json');
@@ -143,6 +144,30 @@ async function withModel({ file, step, flow, jobNumber, deps }, model,
   }
 }
 
+/** A second read's talk, heard by the director's next reading. */
+export async function heard(file, step, v, deps) {
+  const order = readOrder(file);
+  const ask = deps.talkAsk && ((i) => deps.talkAsk(i, step));
+  if (await readHeard(order, step, 'creative-director', v, ask)) {
+    writeOrderFile(file, order);
+  }
+}
+
+/** No further picture: the director says whether that settles it. */
+async function withoutPicture(file, step, deps) {
+  const order = readOrder(file);
+  const open = (order.talks ?? []).find((t) => t.state !== 'confirmed'
+    && t.id.startsWith(`second-read:${step}:`));
+  if (!open || !deps.talkAsk) return;
+  const ask = (i) => deps.talkAsk(i, step);
+  const v = await ask({ kind: 'confirm', seat: 'creative-director',
+    artifact: step, question: open.question,
+    decision: 'The step is made without that picture.' });
+  await readHeard(order, step, 'creative-director', v, ask);
+  await closeReads(order, step, ask);
+  writeOrderFile(file, order);
+}
+
 /** Refused after the remake: the other models in turn, one a pass, then
  * the step without the picture. It never stays held. */
 async function otherWays(ctx, points) {
@@ -158,6 +183,7 @@ async function otherWays(ctx, points) {
         + `with ${model}, waits for the creative director's review` };
     }
   }
+  await withoutPicture(file, step, deps);
   return composeStep({ file, step, sign, fileRemade: (rec) => fileRemade(
     file, step, rec, flow, rec.round) }, points);
 }
@@ -175,6 +201,8 @@ async function afterSecond(ctx, points) {
     ({ choice } = await freshRead({ artifact: step, order,
       seat: 'creative-director', reasons: points, ask: deps.secondRead,
       root: deps.root, job: ctx.jobNumber }));
+    await openRead(order, step, 'creative-director', 'generation-specialist',
+      roadLine('creative-director', choice));
     writeOrderFile(file, order);
   }
   if (choice.road === 'ask-client' && !had?.answer) {
@@ -189,6 +217,8 @@ async function afterSecond(ctx, points) {
  * sign }; `sign(made)` signs the step as the director's seat does. */
 export async function afterChanges(ctx) {
   const points = pointsOf(ctx.review);
+  await heard(ctx.file, ctx.step, { settled: false,
+    words: points.join('; ') || 'changes asked' }, ctx.deps);
   if (roundOf(ctx.order, ctx.step) < 2) return remake(ctx, points);
   return afterSecond(ctx, points);
 }

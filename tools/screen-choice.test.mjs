@@ -19,6 +19,10 @@ function seats() {
   const seen = [];
   const ask = async (q) => {
     seen.push(q);
+    // the director takes the reading
+    if (q.seat === 'talk') {
+      return { text: '{"settled":true,"words":"I take these views."}' };
+    }
     const n = seen.filter((s) => s.seat === q.seat).length;
     if (q.seat === 'choose') {
       return { text: JSON.stringify({ views: [n === 1 ? 'loader' : 'home'],
@@ -78,7 +82,8 @@ test('no paid picture of a suite without the choice on record', () => {
 test('a screen named by its file is that screen, answer kept', async () => {
   const text = JSON.stringify({ views: ['home.png'], why: 'w' });
   const got = await chooseViews(product, { ask: async (q) => ({ text:
-    q.seat === 'choose' ? text
+    q.seat === 'choose' ? text : q.seat === 'talk'
+      ? '{"settled":true,"words":"I take it."}'
       : JSON.stringify({ says: 's', verdict: 'right' }) }) });
   assert.deepEqual(got.views, ['home']);
   assert.equal(got.rounds[0].answer, text);
@@ -98,8 +103,9 @@ test('a rerun keeps every standing choice in the filed record', async () => {
     files: [path.join(dir, 'brief.json')] }] };
   const run = () => screenChoiceCommand(path.join(dir, 'order.json'),
     { 'screens-dir': dir, paid: true, 'job-number': 'J' },
-    { read: () => order, ask: async (q) => ({ text: JSON.stringify({
-      views: [q.files[0]?.name], says: 's', verdict: 'right' }) }) });
+    { read: () => order, ask: async (q) => ({ text: JSON.stringify(
+      q.seat === 'talk' ? { settled: true, words: 'I take it.' }
+        : { views: [q.files[0]?.name], says: 's', verdict: 'right' }) }) });
   await run();
   const file = path.join(dir, 'docs', 'screen-choice.json');
   const first = JSON.parse(fs.readFileSync(file, 'utf8'));
