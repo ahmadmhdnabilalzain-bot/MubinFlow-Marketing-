@@ -4,6 +4,7 @@
 // scripted and act through the real tool host and the real product
 // store (nothing paid); the live run is filed under lab/w-flow-make.
 import test from 'node:test';
+import { had } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -390,8 +391,9 @@ test('4rd: the final seat returning it holds the document, filed with '
     submits(briefInput(order, 'for-review', 4, [fixed('s3-1')])),
     signs('demo-bakery', 'client-brief', 'return', 4),
     // no run is left: each open talk goes up, is ruled and is had
-    says('REJECT: it is not used.'), says('I have it.'), says('Had.'),
-    says('REJECT: it is not used.'), says('I have it.'), says('Had.')];
+    says('REJECT: it is not used.'), says(had('I have it.')), says(had('Had.')),
+    says('REJECT: it is not used.'), says(had('I have it.')),
+    says(had('Had.'))];
   const b = await run('make', w.file, 'client-brief', w.o,
     inOrder(...steps));
   assert.equal(b.code, 1);
