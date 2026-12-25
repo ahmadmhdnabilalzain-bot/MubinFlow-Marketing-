@@ -12,10 +12,10 @@ export const CLEAN: MarketingToolRun[] = [
   { tool: "languagetool", ran: true, findings: [] },
   { tool: "camel", ran: true, findings: [] }];
 
-export const PASS = "VERDICT: pass";
+export const PASS = "VERDICT: pass\nSAID: I find no fault in these lines.";
 export const failing = (line: string, fix?: string) =>
-  `VERDICT: faults\nFAULT ${line}: the wording is wrong`
-  + (fix ? ` | FIX: ${fix}` : "");
+  `VERDICT: faults\nSAID: The wording of ${line} must change.\n`
+  + `FAULT ${line}: the wording is wrong` + (fix ? ` | FIX: ${fix}` : "");
 
 /** A seat that answers from a script, one answer for each ask. */
 export function seat(name: string, model: "sonnet" | "opus",

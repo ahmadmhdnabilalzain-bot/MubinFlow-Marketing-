@@ -44,12 +44,12 @@ export class ArabicTalks {
     }
   }
 
-  /** One reader's verdict on the text it was shown. */
-  async verdict(role: ArabicRole, open: string | null) {
+  /** One reader's verdict on the text it was shown, in its words. */
+  async verdict(role: ArabicRole, open: string | null, words: string) {
     const id = this.id(role);
     const t = marketingTalkVerdict(await this.shelf.get(id), {
       id, client: "mubinflow-arabic", channel: "arabic-approve",
-      opener: READER, answerer: WRITER, open, at: this.now() });
+      opener: READER, answerer: WRITER, open, words, at: this.now() });
     if (t) await this.shelf.put(t);
   }
 

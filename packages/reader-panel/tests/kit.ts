@@ -37,10 +37,12 @@ export const PIECE = {
   intent: "Welcome visitors; fresh coffee every morning.",
 };
 
-export const pass = { verdict: "passed", findings: [] };
+export const pass = { verdict: "passed", findings: [],
+  words: "I find nothing to change." };
 export const back = (english = ["Welcome to our cafe",
   "Fresh coffee every morning"], verdict = "passed") =>
-  ({ verdict, findings: [], english });
+  ({ verdict, findings: [], english,
+    words: "I find nothing to change." });
 export const same = { drift: false, points: [] };
 export const finding = (risk = "none", line = 1, span = "مرحباً") =>
   ({ line, span, problem: "p", fix: "f", risk });

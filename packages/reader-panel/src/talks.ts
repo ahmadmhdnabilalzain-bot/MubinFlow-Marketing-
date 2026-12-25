@@ -76,7 +76,7 @@ export class PanelTalks {
       if (open === undefined) continue;
       const t = marketingTalkVerdict(was, { id, client: "mubinflow-arabic",
         channel: "reader-panel", opener: PANEL_READER_AGENT[r],
-        answerer: WRITER, open, at: o.at });
+        answerer: WRITER, open, words: rec?.words, at: o.at });
       if (t) await this.shelf.put(t);
     }
   }

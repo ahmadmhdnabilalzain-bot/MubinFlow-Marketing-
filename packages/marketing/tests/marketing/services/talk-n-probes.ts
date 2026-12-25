@@ -176,7 +176,8 @@ export async function arabicProbe(): Promise<Shown> {
 }
 
 // ---- reader-panel ----
-const NO = { verdict: "failed", findings: [finding("none", 2, "قهوة")] };
+const NO = { verdict: "failed", words: "Stiff.",
+  findings: [finding("none", 2, "قهوة")] };
 export const panelRun = (editorFails: number,
   more: Partial<PanelOptions> = {}) => {
   const s: Script = (w, n) => w === "back-translation" ? back()

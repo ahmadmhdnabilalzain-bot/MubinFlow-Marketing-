@@ -7,7 +7,7 @@ import { marketingFixture, marketingGateActions }
 import { hostServices } from "../src";
 import { freshDb, host, CLIENT, START } from "./kit";
 
-const PASS = { verdict: "passed", findings: [] };
+const PASS = { verdict: "passed", findings: [], words: "Fine." };
 const EN = ["Fresh bread", "Every morning"];
 const ID = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
 const AID = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";
@@ -18,8 +18,9 @@ const session = (verdict: "passed" | "failed") => ({ run: async (r: any) => {
   const f = verdict === "passed" ? [] : [{ line: 1, span: "x",
     problem: "p", fix: "f", risk: "legal" }];
   const a = w === "compare" ? { drift: false, points: [] }
-    : w === "back-translation" ? { verdict, findings: f, english: EN }
-      : { verdict, findings: f };
+    : w === "back-translation"
+      ? { verdict, words: "Read.", findings: f, english: EN }
+      : { verdict, words: "Read.", findings: f };
   await r.dispatch(w === "compare" ? "submit_comparison"
     : "submit_reading", a);
   return { reason: "finished" as const, turns: 1, costMicros: 1,

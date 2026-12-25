@@ -34,8 +34,9 @@ function session(said: string[], stop?: { at: string }) {
     await r.dispatch(reader === "compare" ? "submit_comparison"
       : "submit_reading", reader === "compare"
       ? { drift: false, points: [] } : reader === "back-translation"
-        ? { verdict: "failed", findings: f, english: ["Welcome"] }
-        : { verdict: "failed", findings: f });
+        ? { verdict: "failed", words: "Stiff.", findings: f,
+          english: ["Welcome"] }
+        : { verdict: "failed", words: "Stiff.", findings: f });
     return USE;
   } };
 }

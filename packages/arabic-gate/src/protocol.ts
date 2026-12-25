@@ -3,13 +3,14 @@
 // reads: a line that starts with a keyword begins a record; any other
 // line continues the one before.
 //   VERDICT: pass | faults
+//   SAID: <one sentence, the seat's own words for the talk on it>
 //   FAULT <line id>: <what is wrong> | FIX: <the corrected Arabic>
 //   CLEAR <ref>: <why the checker's finding is not a fault>
 //   LINE <line id>: <the corrected Arabic>
 import type { MarketingArabicFinding, MarketingArabicLine } from "./types";
 
 export type RefFinding = MarketingArabicFinding & { ref: string };
-export type ReviewAnswer = { verdict: "pass" | "faults";
+export type ReviewAnswer = { verdict: "pass" | "faults"; words?: string;
   faults: { line: string; fault: string; fix?: string | undefined }[];
   clears: { ref: string; because: string }[] };
 
@@ -44,7 +45,8 @@ export function reviewTask(role: "editor" | "second",
     + `client will read. ${RULES}\n\nThe text:\n${show(lines)}\n\n`
     + `Findings of the checkers run on this machine (each must be a CLEAR `
     + `with a reason, or a FAULT):\n${f}\n\nAnswer only in these lines: `
-    + "one VERDICT line (pass only if no fault stands), a FAULT line for "
+    + "one VERDICT line (pass only if no fault stands), one SAID line "
+    + "(one sentence in your words on your verdict), a FAULT line for "
     + "each fault (the line id, what is wrong, and FIX: the corrected "
     + "line), and a CLEAR line for each finding above that is not a "
     + "fault. Do not review the English.";
@@ -69,11 +71,11 @@ function records(text: string, join = true): Rec[] {
   const out: Rec[] = [];
   for (const raw of text.split("\n")) {
     const line = raw.replace(/^[\s*>-]+/, "").trim();
-    const m = /^(VERDICT|FAULT|CLEAR|LINE)\b\s*([^:]*?)\s*:\s*(.*)$/u
+    const m = /^(VERDICT|SAID|FAULT|CLEAR|LINE)\b\s*([^:]*?)\s*:\s*(.*)$/u
       .exec(line);
     if (m) {
       let [head, body] = [m[2]!, m[3]!.trim()];
-      if (head === "" && m[1] !== "VERDICT") {
+      if (head === "" && m[1] !== "VERDICT" && m[1] !== "SAID") {
         const lead = /^\[([^\]]+)\]\s*(.*)$/u.exec(body);  // FAULT: [id] ...
         if (lead) [head, body] = [`[${lead[1]}]`, lead[2]!];
       }
@@ -100,6 +102,12 @@ function refsOf(id: string, body: string): string[] {
   return nums.map((n) => `F${n}`);
 }
 
+/** The seat's own words in a reply, or null where it gave none. */
+export function seatWords(text: string): string | null {
+  const got = records(text, false).find((r) => r.key === "SAID")?.body;
+  return got ? got.slice(0, 300) : null;
+}
+
 /** The review a seat gave, or null when it is not in the form. A
  * verdict may be worded pass/ok/approved or fail/faults; a list of
  * faults is a failing verdict whatever the word. */
@@ -112,12 +120,13 @@ export function parseReview(text: string): ReviewAnswer | null {
     return { line: r.id, fault: fault!.trim() || "fault",
       ...(fix?.trim() ? { fix: fix.trim() } : {}) };
   });
+  const words = seatWords(text);
   if (!word && faults.length === 0) return null;
   const clears = rs.filter((r) => r.key === "CLEAR").flatMap((r) =>
     refsOf(r.id, r.body).map((ref) => ({ ref, because: r.body })));
   const pass = /^(pass|ok|approved)/i.test(word ?? "");
   return { verdict: pass && faults.length === 0 ? "pass" : "faults",
-    faults, clears };
+    ...(words === null ? {} : { words }), faults, clears };
 }
 
 /** The lines after a rewrite. A writer may change only the lines the
@@ -132,9 +141,4 @@ export function parseRewrite(text: string,
   const changed = new Map(given.filter((r) => !allowed || allowed.has(r.id))
     .map((r) => [r.id, r.body]));
   return lines.map((l) => ({ ...l, ar: changed.get(l.id) ?? l.ar }));
-}
-
-/** The writer's own words on its rewrite, or null. */
-export function writerWords(text: string): string | null {
-  return /^[\s*>-]*SAID\s*:\s*(\S.*)$/mu.exec(text)?.[1]?.trim() ?? null;
 }
