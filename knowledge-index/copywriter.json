@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"40bb6aea0f",
+   "hash":"h40bb6aea0f",
    "tags":[
    "frameworks","read","playbooks","copy","arabic","examples","wording",
    "claims"
@@ -19,7 +19,7 @@
   ]},
   {"file":
    "ambition-index.md",
-   "hash":"2ec69d42af",
+   "hash":"h2ec69d42af",
    "tags":[
    "ambition","library","read","draft","first","index","self-check",
    "work"
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "g2-index.md",
-   "hash":"14162d258c",
+   "hash":"h14162d258c",
    "tags":[
    "library","price","offer","framed","brief","script","idea","long"
   ],"sections":[
@@ -41,7 +41,7 @@
   ]},
   {"file":
    "l8-index.md",
-   "hash":"cb529ca1e5",
+   "hash":"hcb529ca1e5",
    "tags":[
    "library","copy","language","craft","case","deck","file",
    "ghostwriting"
@@ -55,7 +55,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"394e892dec",
+   "hash":"h394e892dec",
    "tags":[
    "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
@@ -64,7 +64,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"2600e38231",
+   "hash":"h2600e38231",
    "tags":[
    "supports","title","published","publisher","https","retrieved","tier",
    "google"
@@ -254,7 +254,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"3f57edfa08",
+   "hash":"h3f57edfa08",
    "tags":[
    "read","text","tools","search","pages","arabic","client's",
    "description"
@@ -272,7 +272,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"de478f0e41",
+   "hash":"hde478f0e41",
    "tags":[
    "compliance","dates","copy","pack","arabic","client","word","keeps"
   ],"sections":[
@@ -290,7 +290,7 @@
  {"dir":"checklists","files":[
   {"file":
    "arabic-calques-and-surfaces.md",
-   "hash":"ca82ae1401",
+   "hash":"hca82ae1401",
    "tags":[
    "arabic","line","write","word","coffee","english","every","hooks"
   ],"sections":[
@@ -302,7 +302,7 @@
   ]},
   {"file":
    "arabic-review.md",
-   "hash":"aeebb5f75a",
+   "hash":"haeebb5f75a",
    "tags":[
    "arabic","line","gate","forms","address","text","english","masculine"
   ],"sections":[
@@ -314,7 +314,7 @@
   ]},
   {"file":
    "arabic-text-hygiene.md",
-   "hash":"97c0026c19",
+   "hash":"h97c0026c19",
    "tags":[
    "string","step","checks","form","list","arabic","becomes","copy"
   ],"sections":[
@@ -326,7 +326,7 @@
   ]},
   {"file":
    "claims-and-policy.md",
-   "hash":"65d20bb8ec",
+   "hash":"h65d20bb8ec",
    "tags":[
    "claims","date","line","compliance","check","client","states","copy"
   ],"sections":[
@@ -340,7 +340,7 @@
   ]},
   {"file":
    "close-and-escalate.md",
-   "hash":"0d376f62d5",
+   "hash":"h0d376f62d5",
    "tags":[
    "client's","never","director","items","note","reason","task",
    "claiming"
@@ -352,7 +352,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"9aa9841984",
+   "hash":"h9aa9841984",
    "tags":[
    "claim","hook","written","arabic","date","every","lines","names"
   ],"sections":[
@@ -369,7 +369,7 @@
  {"dir":"examples","files":[
   {"file":
    "assessment-copy-daleel.md",
-   "hash":"918b1e7dfc",
+   "hash":"h918b1e7dfc",
    "tags":[
    "pages","first","read","reviews","home","seen","evidence","replies"
   ],"sections":[
@@ -386,7 +386,7 @@
   ]},
   {"file":
    "bayan-website-copy.md",
-   "hash":"bccb78edd4",
+   "hash":"hbccb78edd4",
    "tags":[
    "monthly","call","books","founder","dubai","hanan","contact","free"
   ],"sections":[
@@ -404,7 +404,7 @@
   ]},
   {"file":
    "car-hire-price-condition.md",
-   "hash":"d746979196",
+   "hash":"hd746979196",
    "tags":[
    "condition","price","hire","versions","descriptions","pinned",
    "headline","arabic"
@@ -418,7 +418,7 @@
   ]},
   {"file":
    "daleel-search-ads.md",
-   "hash":"76e07eb152",
+   "hash":"h76e07eb152",
    "tags":[
    "arabic","review","owner","booking","called","khalid","search","c0412"
   ],"sections":[
@@ -439,7 +439,7 @@
   ]},
   {"file":
    "daleel-video-script.md",
-   "hash":"235497407a",
+   "hash":"h235497407a",
    "tags":[
    "arabic","hook","called","first","text","waiting","booking","c0422"
   ],"sections":[
@@ -462,7 +462,7 @@
   ]},
   {"file":
    "fragrance-test-rule.md",
-   "hash":"58aae4c9c2",
+   "hash":"h58aae4c9c2",
    "tags":[
    "order","control","click","variant","budget","cost","step","cent"
   ],"sections":[
@@ -476,7 +476,7 @@
   ]},
   {"file":
    "furniture-offer-vat.md",
-   "hash":"2522b1294c",
+   "hash":"h2522b1294c",
    "tags":[
    "price","cent","shelf","applies","client","november","offer","paid"
   ],"sections":[
@@ -486,7 +486,7 @@
   ]},
   {"file":
    "gym-promise-check.md",
-   "hash":"577594df9e",
+   "hash":"h577594df9e",
    "tags":[
    "included","month","pages","promise","december","extras","join",
    "surprises"
@@ -499,7 +499,7 @@
   ]},
   {"file":
    "laundry-typical-figure.md",
-   "hash":"840309d657",
+   "hash":"h840309d657",
    "tags":[
    "orders","delivered","hours","fortnight","october","placed","steps",
    "every"
@@ -512,7 +512,7 @@
   ]},
   {"file":
    "noura-micro-business.md",
-   "hash":"7fb7004886",
+   "hash":"h7fb7004886",
    "tags":[
    "review","owner","arabic","profile","whatsapp","applicable","noura",
    "items"
@@ -534,7 +534,7 @@
   ]},
   {"file":
    "optician-implied-defects.md",
-   "hash":"8b070721a6",
+   "hash":"h8b070721a6",
    "tags":[
    "test","clear","client","drop","free","implies","minutes","optician"
   ],"sections":[
@@ -544,7 +544,7 @@
   ]},
   {"file":
    "rasid-instalment-strings.md",
-   "hash":"44425f7425",
+   "hash":"h44425f7425",
    "tags":[
    "arabic","listings","payment","applicable","card","late","terms",
    "choice"
@@ -568,7 +568,7 @@
   ]},
   {"file":
    "rimal-instagram-captions.md",
-   "hash":"ebddd1a3ae",
+   "hash":"hebddd1a3ae",
    "tags":[
    "arabic","posts","first","captions","form","applicable","hook",
    "digits"
@@ -596,7 +596,7 @@
   ]},
   {"file":
    "sahaab-landing-page.md",
-   "hash":"6179a2b8de",
+   "hash":"h6179a2b8de",
    "tags":[
    "doctor","arabic","book","consultation","planned","page","skin",
    "approval"
@@ -620,7 +620,7 @@
   ]},
   {"file":
    "tharwa-article.md",
-   "hash":"bb80d0dfaf",
+   "hash":"hbb80d0dfaf",
    "tags":[
    "free","zone","licence","register","founders","call","date",
    "registration"
@@ -643,7 +643,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "ad-script-craft.md",
-   "hash":"27ed1eacda",
+   "hash":"h27ed1eacda",
    "tags":[
    "hook","words","script","line","never","seconds","every","first"
   ],"sections":[
@@ -666,7 +666,7 @@
   ]},
   {"file":
    "ad-script-fields.md",
-   "hash":"6b4ce81473",
+   "hash":"h6b4ce81473",
    "tags":[
    "lines","seconds","proof","every","place","shape","launch","lead"
   ],"sections":[
@@ -678,7 +678,7 @@
   ]},
   {"file":
    "arabic-address-gender.md",
-   "hash":"a83a68fd0a",
+   "hash":"ha83a68fd0a",
    "tags":[
    "line","arabic","feminine","masculine","form","address","audience",
    "gender"
@@ -698,7 +698,7 @@
   ]},
   {"file":
    "arabic-craft.md",
-   "hash":"0478518686",
+   "hash":"h0478518686",
    "tags":[
    "arabic","dialect","line","names","latin","words","client","emirati"
   ],"sections":[
@@ -720,7 +720,7 @@
   ]},
   {"file":
    "awareness-stages.md",
-   "hash":"82e9f4f372",
+   "hash":"h82e9f4f372",
    "tags":[
    "stage","query","search","words","claims","page","reader","stages"
   ],"sections":[
@@ -740,7 +740,7 @@
   ]},
   {"file":
    "british-house-style.md",
-   "hash":"d3352ae864",
+   "hash":"hd3352ae864",
    "tags":[
    "name","spelling","english","copy","words","client","piece","brand"
   ],"sections":[
@@ -758,7 +758,7 @@
   ]},
   {"file":
    "claim-research.md",
-   "hash":"450cc542cf",
+   "hash":"h450cc542cf",
    "tags":[
    "claim","source","primary","client's","recording","check","date",
    "days"
@@ -779,7 +779,7 @@
   ]},
   {"file":
    "copy-patterns-at-scale.md",
-   "hash":"72ebc6dca9",
+   "hash":"h72ebc6dca9",
    "tags":[
    "module","slots","date","hook","words","variants","claim","read"
   ],"sections":[
@@ -799,7 +799,7 @@
   ]},
   {"file":
    "copy-rejections.md",
-   "hash":"cdcba9ad0d",
+   "hash":"hcdcba9ad0d",
    "tags":[
    "replace","real","review","bars","client","customers","meta","wants"
   ],"sections":[
@@ -813,7 +813,7 @@
   ]},
   {"file":
    "copy-structures.md",
-   "hash":"7539169227",
+   "hash":"h7539169227",
    "tags":[
    "stage","readers","fails","rule","desire","hook","offer","proof"
   ],"sections":[
@@ -831,7 +831,7 @@
   ]},
   {"file":
    "editing-passes.md",
-   "hash":"0e9b17b919",
+   "hash":"h0e9b17b919",
    "tags":[
    "pass","sentence","editing","voice","passes","read","words","line"
   ],"sections":[
@@ -850,7 +850,7 @@
   ]},
   {"file":
    "headlines-hooks-ctas.md",
-   "hash":"40bfb6bb69",
+   "hash":"h40bfb6bb69",
    "tags":[
    "line","arabic","hooks","page","first","headline","words","forms"
   ],"sections":[
@@ -870,7 +870,7 @@
   ]},
   {"file":
    "hook-starter-bank.md",
-   "hash":"face8fa8f0",
+   "hash":"hface8fa8f0",
    "tags":[
    "here","words","hook","area","booking","same","date","know"
   ],"sections":[
@@ -884,7 +884,7 @@
   ]},
   {"file":
    "localisation-transcreation.md",
-   "hash":"0af8c3eb36",
+   "hash":"h0af8c3eb36",
    "tags":[
    "arabic","english","translation","first","brief","check","cultural",
    "line"
@@ -901,7 +901,7 @@
   ]},
   {"file":
    "machine-text-marks.md",
-   "hash":"3a5ff4f71f",
+   "hash":"h3a5ff4f71f",
    "tags":[
    "every","paragraph","read","text","arabic","checks","client","draft"
   ],"sections":[
@@ -913,7 +913,7 @@
   ]},
   {"file":
    "opening-situation.md",
-   "hash":"edaa9bd537",
+   "hash":"hedaa9bd537",
    "tags":[
    "line","word","voice","situation","edit","angle","arabic","client"
   ],"sections":[
@@ -933,7 +933,7 @@
   ]},
   {"file":
    "persuasion-and-manipulation.md",
-   "hash":"8864d2c881",
+   "hash":"h8864d2c881",
    "tags":[
    "real","arabic","price","counts","true","device","limited","authority"
   ],"sections":[
@@ -953,7 +953,7 @@
   ]},
   {"file":
    "policy-safe-wording.md",
-   "hash":"731a9d685b",
+   "hash":"h731a9d685b",
    "tags":[
    "rules","pages","claims","wording","compliance","date","needed",
    "policy"
@@ -976,7 +976,7 @@
   ]},
   {"file":
    "proofreader-marks-and-error-count.md",
-   "hash":"0d0a769229",
+   "hash":"h0d0a769229",
    "tags":[
    "errors","marks","class","count","read","taste","copy","fits"
   ],"sections":[
@@ -993,7 +993,7 @@
   ]},
   {"file":
    "readability-scanning-microcopy.md",
-   "hash":"7dace4b403",
+   "hash":"h7dace4b403",
    "tags":[
    "word","arabic","field","pages","buttons","read","length","sentence"
   ],"sections":[
@@ -1008,7 +1008,7 @@
   ]},
   {"file":
    "regulated-wording-by-regulator.md",
-   "hash":"2a66a0fad4",
+   "hash":"h2a66a0fad4",
    "tags":[
    "claim","licence","rules","wording","consent","date","lines","same"
   ],"sections":[
@@ -1030,7 +1030,7 @@
   ]},
   {"file":
    "sector-fmcg.md",
-   "hash":"bbf4f9813a",
+   "hash":"hbbf4f9813a",
    "tags":[
    "claims","pack","lines","arabic","copy","dates","food","label"
   ],"sections":[
@@ -1050,7 +1050,7 @@
   ]},
   {"file":
    "sector-government.md",
-   "hash":"41d992952e",
+   "hash":"h41d992952e",
    "tags":[
    "arabic","public","compliance","copy","dates","entity","lines",
    "entity's"
@@ -1066,7 +1066,7 @@
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"5000a3a610",
+   "hash":"h5000a3a610",
    "tags":[
    "line","rate","terms","offers","ramadan","book","copy","view"
   ],"sections":[
@@ -1086,7 +1086,7 @@
   ]},
   {"file":
    "sector-luxury.md",
-   "hash":"2e2f909675",
+   "hash":"h2e2f909675",
    "tags":[
    "line","fact","arabic","copy","client","gifting","luxury","words"
   ],"sections":[
@@ -1106,7 +1106,7 @@
   ]},
   {"file":
    "sector-real-estate.md",
-   "hash":"b4368e7a2e",
+   "hash":"hb4368e7a2e",
    "tags":[
    "copy","line","arabic","permit","name","compliance","off-plan","read"
   ],"sections":[
@@ -1122,7 +1122,7 @@
   ]},
   {"file":
    "site-text-we-write.md",
-   "hash":"f09b7f0b81",
+   "hash":"hf09b7f0b81",
    "tags":[
    "text","site","write","client","pages","read","arabic","lines"
   ],"sections":[
@@ -1133,7 +1133,7 @@
   ]},
   {"file":
    "social-search-words.md",
-   "hash":"4449e8d059",
+   "hash":"h4449e8d059",
    "tags":[
    "phrase","search","lead","first","arabic","text","words","read"
   ],"sections":[
@@ -1148,7 +1148,7 @@
   ]},
   {"file":
    "specificity-proof-claims.md",
-   "hash":"25b724dbbd",
+   "hash":"h25b724dbbd",
    "tags":[
    "claims","proof","client","date","figure","judgment","needs",
    "customer"
@@ -1172,7 +1172,7 @@
   ]},
   {"file":
    "static-ad-copy-formats.md",
-   "hash":"7faf8eddd6",
+   "hash":"h7faf8eddd6",
    "tags":[
    "offers","price","words","static","angle","formats","real","write"
   ],"sections":[
@@ -1197,7 +1197,7 @@
   ]},
   {"file":
    "testing-copy.md",
-   "hash":"60b0b7667e",
+   "hash":"h60b0b7667e",
    "tags":[
    "testing","clicks","reading","rules","send","rate","cent","copy"
   ],"sections":[
@@ -1215,7 +1215,7 @@
   ]},
   {"file":
    "ux-writing-and-content-design.md",
-   "hash":"1c99fa99fd",
+   "hash":"h1c99fa99fd",
    "tags":[
    "string","arabic","form","error","designers","name","quote","number"
   ],"sections":[
@@ -1230,7 +1230,7 @@
   ]},
   {"file":
    "verbal-hooks-retention.md",
-   "hash":"1bf31e011e",
+   "hash":"h1bf31e011e",
    "tags":[
    "hooks","first","line","words","arabic","seconds","tests","three"
   ],"sections":[
@@ -1249,7 +1249,7 @@
   ]},
   {"file":
    "voice-of-customer.md",
-   "hash":"5a27aedee3",
+   "hash":"h5a27aedee3",
    "tags":[
    "reviews","code","copy","words","theme","call","s12418","chat"
   ],"sections":[
@@ -1267,7 +1267,7 @@
   ]},
   {"file":
    "website-copy-kit.md",
-   "hash":"2156bc0458",
+   "hash":"h2156bc0458",
    "tags":[
    "cards","page","line","first","words","proof","screen","action"
   ],"sections":[
@@ -1285,7 +1285,7 @@
   ]},
   {"file":
    "website-system-copy.md",
-   "hash":"f11b127e29",
+   "hash":"hf11b127e29",
    "tags":[
    "pages","text","words","arabic","search","errors","form","legal"
   ],"sections":[
@@ -1304,7 +1304,7 @@
   ]},
   {"file":
    "writing-for-screen.md",
-   "hash":"5327403f7f",
+   "hash":"h5327403f7f",
    "tags":[
    "words","arabic","title","description","hold","read","video","first"
   ],"sections":[
@@ -1317,7 +1317,7 @@
   ]},
   {"file":
    "writing-for-search-and-ai.md",
-   "hash":"147146441b",
+   "hash":"h147146441b",
    "tags":[
    "pages","query","answers","content","date","intent","readers","name"
   ],"sections":[
@@ -1338,7 +1338,7 @@
  {"dir":"library/ambition","files":[
   {"file":
    "ambition-first-method.md",
-   "hash":"0256f9ebfc",
+   "hash":"h0256f9ebfc",
    "tags":[
    "check","drafts","line","first","client","same","steps","claim"
   ],"sections":[
@@ -1352,7 +1352,7 @@
   ]},
   {"file":
    "before-after-first-screens.md",
-   "hash":"155f821bbd",
+   "hash":"h155f821bbd",
    "tags":[
    "move","headline","lead","buttons","moved","bookings","wording","flat"
   ],"sections":[
@@ -1374,7 +1374,7 @@
   ]},
   {"file":
    "how-the-best-write.md",
-   "hash":"d6742a77c8",
+   "hash":"hd6742a77c8",
    "tags":[
    "agents","leaders","money","pages","moves","never","product","first"
   ],"sections":[
@@ -1388,7 +1388,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"fa8fa11cdf",
+   "hash":"hfa8fa11cdf",
    "tags":[
    "files","ambition-first","ambition-index","first","ambition",
    "ambition-first-method","before-after-first-scree","best"
@@ -1397,7 +1397,7 @@
   ]},
   {"file":
    "top-company-self-check.md",
-   "hash":"968ff45bd0",
+   "hash":"h968ff45bd0",
    "tags":[
    "line","five","test","headline","questions","hand-over","write",
    "answer"
@@ -1414,7 +1414,7 @@
  {"dir":"library/g2","files":[
   {"file":
    "behavioural-levers.md",
-   "hash":"5eb7828d25",
+   "hash":"h5eb7828d25",
    "tags":[
    "trap","levers","line","buyer","moves","effect","copy","loss"
   ],"sections":[
@@ -1426,7 +1426,7 @@
   ]},
   {"file":
    "challenge-a-brief.md",
-   "hash":"c72620a15b",
+   "hash":"hc72620a15b",
    "tags":[
    "brief","questions","insight","route","answer","client","done",
    "message"
@@ -1445,7 +1445,7 @@
   ]},
   {"file":
    "competitor-message-map.md",
-   "hash":"3b0c641baa",
+   "hash":"h3b0c641baa",
    "tags":[
    "claim","proof","competitor","theme","brand","category","client",
    "page"
@@ -1463,7 +1463,7 @@
   ]},
   {"file":
    "copy-learning-log.md",
-   "hash":"a788567028",
+   "hash":"ha788567028",
    "tags":[
    "test","lesson","client","next","results","entry","read","dates"
   ],"sections":[
@@ -1479,7 +1479,7 @@
   ]},
   {"file":
    "g2-message-house.md",
-   "hash":"3580ab6b92",
+   "hash":"h3580ab6b92",
    "tags":[
    "pillars","answer","dhabi","roof","booked","house","technicians",
    "call"
@@ -1493,7 +1493,7 @@
   ]},
   {"file":
    "g2-offer-frames.md",
-   "hash":"e00f84be1e",
+   "hash":"he00f84be1e",
    "tags":[
    "price","line","frame","rejected","unit","doubt","guarantee","plan"
   ],"sections":[
@@ -1507,7 +1507,7 @@
   ]},
   {"file":
    "g2-paid-social-rimal.md",
-   "hash":"dbf3f860f1",
+   "hash":"hdbf3f860f1",
    "tags":[
    "roasted","dubai","first","read","days","feed","reels","text"
   ],"sections":[
@@ -1520,7 +1520,7 @@
   ]},
   {"file":
    "guarantees-and-risk-reversal.md",
-   "hash":"560784b622",
+   "hash":"h560784b622",
    "tags":[
    "promise","guarantee","claims","promises","result","starting","refund",
    "trial"
@@ -1535,7 +1535,7 @@
   ]},
   {"file":
    "idea-methods.md",
-   "hash":"d554e2371a",
+   "hash":"hd554e2371a",
    "tags":[
    "idea","line","start","trap","insight","tension","brief","methods"
   ],"sections":[
@@ -1550,7 +1550,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"d26760ff0f",
+   "hash":"hd26760ff0f",
    "tags":[
    "copy","example","files","message","offer","brief","framing",
    "g2-index"
@@ -1559,7 +1559,7 @@
   ]},
   {"file":
    "insight-and-tension.md",
-   "hash":"a24921f980",
+   "hash":"ha24921f980",
    "tags":[
    "insight","buyer","category","codes","tension","want","break","read"
   ],"sections":[
@@ -1574,7 +1574,7 @@
   ]},
   {"file":
    "jobs-and-segments.md",
-   "hash":"7dea98317f",
+   "hash":"h7dea98317f",
    "tags":[
    "claims","segments","copy","first","ladder","market","anxiety","brief"
   ],"sections":[
@@ -1589,7 +1589,7 @@
   ]},
   {"file":
    "long-vs-short-copy.md",
-   "hash":"cc19693940",
+   "hash":"hcc19693940",
    "tags":[
    "copy","long","short","page","price","cent","proof","read"
   ],"sections":[
@@ -1605,7 +1605,7 @@
   ]},
   {"file":
    "message-house.md",
-   "hash":"4ab4a8d684",
+   "hash":"h4ab4a8d684",
    "tags":[
    "pillars","value","house","proof","claim","attribute","roof",
    "audience"
@@ -1622,7 +1622,7 @@
   ]},
   {"file":
    "objection-mining.md",
-   "hash":"c5f12e8129",
+   "hash":"hc5f12e8129",
    "tags":[
    "answer","objection","first","doubt","page","buyer","reason","types"
   ],"sections":[
@@ -1637,7 +1637,7 @@
   ]},
   {"file":
    "offer-and-price-framing.md",
-   "hash":"80be64d4f9",
+   "hash":"h80be64d4f9",
    "tags":[
    "price","buyer","rules","anchoring","frame","starting","trap","bundle"
   ],"sections":[
@@ -1658,7 +1658,7 @@
   ]},
   {"file":
    "paid-social-copy.md",
-   "hash":"d4b8c4f2eb",
+   "hash":"hd4b8c4f2eb",
    "tags":[
    "text","first","fields","conditions","line","offer","steps","captions"
   ],"sections":[
@@ -1677,7 +1677,7 @@
  {"dir":"library/l8","files":[
   {"file":
    "ad-script-shapes.md",
-   "hash":"f15dd7e560",
+   "hash":"hf15dd7e560",
    "tags":[
    "seconds","https","script","launch","step","lines","product","date"
   ],"sections":[
@@ -1690,7 +1690,7 @@
   ]},
   {"file":
    "arabic-saj-and-wordplay.md",
-   "hash":"fff2000fe7",
+   "hash":"hfff2000fe7",
    "tags":[
    "arabic","same","word","line","lockups","english","rhyme","meaning"
   ],"sections":[
@@ -1704,7 +1704,7 @@
   ]},
   {"file":
    "careers-page.md",
-   "hash":"da26645b12",
+   "hash":"hda26645b12",
    "tags":[
    "role","vacancies","advert","client's","adviser","line","confirm",
    "page"
@@ -1724,7 +1724,7 @@
   ]},
   {"file":
    "copy-operations-and-mentoring.md",
-   "hash":"01e5b6b442",
+   "hash":"h01e5b6b442",
    "tags":[
    "approvals","piece","version","approved","keep","record","steps",
    "copy"
@@ -1739,7 +1739,7 @@
   ]},
   {"file":
    "deck-and-proposal.md",
-   "hash":"6b5ec5a7ff",
+   "hash":"h6b5ec5a7ff",
    "tags":[
    "deck","reads","proposal","words","done","headline","proof","steps"
   ],"sections":[
@@ -1753,7 +1753,7 @@
   ]},
   {"file":
    "defend-and-concede.md",
-   "hash":"d8955aad4c",
+   "hash":"hd8955aad4c",
    "tags":[
    "copy","lines","brief","comments","claims","client","defending",
    "reason"
@@ -1771,7 +1771,7 @@
   ]},
   {"file":
    "ghostwriting.md",
-   "hash":"cf82e9e2c7",
+   "hash":"hcf82e9e2c7",
    "tags":[
    "executive's","view","stories","check","piece","words","arabic",
    "byline"
@@ -1786,7 +1786,7 @@
   ]},
   {"file":
    "humour.md",
-   "hash":"ba68ef1f70",
+   "hash":"hba68ef1f70",
    "tags":[
    "joke","arabic","readers","brand","gate","humour","trap","line"
   ],"sections":[
@@ -1800,7 +1800,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"d3996acdd8",
+   "hash":"hd3996acdd8",
    "tags":[
    "copy","files","case","ghostwriting","humour","l8-index","language",
    "page"
@@ -1809,7 +1809,7 @@
   ]},
   {"file":
    "l8-case-study-najm.md",
-   "hash":"6bcae5582e",
+   "hash":"h6bcae5582e",
    "tags":[
    "reem","spares","dispatch","case","cent","deliveries","late","najm"
   ],"sections":[
@@ -1820,7 +1820,7 @@
   ]},
   {"file":
    "plain-language-access.md",
-   "hash":"e56013956e",
+   "hash":"he56013956e",
    "tags":[
    "plain","wording","read","readers","terms","english","language",
    "meaning"
@@ -1834,7 +1834,7 @@
   ]},
   {"file":
    "rhetoric-and-rhythm.md",
-   "hash":"30ae049301",
+   "hash":"h30ae049301",
    "tags":[
    "line","words","starting","trap","read","rhythm","three","aloud"
   ],"sections":[
@@ -1847,7 +1847,7 @@
   ]},
   {"file":
    "site-copy.md",
-   "hash":"58a847100b",
+   "hash":"h58a847100b",
    "tags":[
    "page","home","write","done","price","steps","claims","contact"
   ],"sections":[
@@ -1862,7 +1862,7 @@
   ]},
   {"file":
    "story-craft.md",
-   "hash":"2aa0f3dc37",
+   "hash":"h2aa0f3dc37",
    "tags":[
    "story","turn","trap","brand","change","customer","details","founder"
   ],"sections":[
@@ -1875,7 +1875,7 @@
   ]},
   {"file":
    "website-case-study.md",
-   "hash":"c1ddc3dc2f",
+   "hash":"hc1ddc3dc2f",
    "tags":[
    "customer","case","result","page","quote","study","consent","figure"
   ],"sections":[
@@ -1889,7 +1889,7 @@
   ]},
   {"file":
    "writer-designer-pair.md",
-   "hash":"ea799140e3",
+   "hash":"hea799140e3",
    "tags":[
    "copy","deck","layout","arabic","both","design","designer","field"
   ],"sections":[
@@ -1905,7 +1905,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "arabic-copy-and-transcreation.md",
-   "hash":"aad779e5f6",
+   "hash":"haad779e5f6",
    "tags":[
    "arabic","line","english","gate","check","done","write","record"
   ],"sections":[
@@ -1924,7 +1924,7 @@
   ]},
   {"file":
    "assess-new-client.md",
-   "hash":"a1896f78f2",
+   "hash":"ha1896f78f2",
    "tags":[
    "pages","read","look","words","site","name","client's","done"
   ],"sections":[
@@ -1944,7 +1944,7 @@
   ]},
   {"file":
    "brand-voice-and-messaging.md",
-   "hash":"55abf0fcc3",
+   "hash":"h55abf0fcc3",
    "tags":[
    "voice","traits","arabic","client","brand","tone","guide","words"
   ],"sections":[
@@ -1964,7 +1964,7 @@
   ]},
   {"file":
    "edit-proof-self-check.md",
-   "hash":"10e417b242",
+   "hash":"h10e417b242",
    "tags":[
    "edit","signs","lines","pass","check","checklist","claims","done"
   ],"sections":[
@@ -1983,7 +1983,7 @@
   ]},
   {"file":
    "fintech-instalment-copy.md",
-   "hash":"fae09b39f9",
+   "hash":"hfae09b39f9",
    "tags":[
    "line","amount","payment","plan","done","arabic","number","claims"
   ],"sections":[
@@ -2001,7 +2001,7 @@
   ]},
   {"file":
    "first-screen-company-site.md",
-   "hash":"86310a4732",
+   "hash":"h86310a4732",
    "tags":[
    "products","headline","company","live","name","words","lead","line"
   ],"sections":[
@@ -2023,7 +2023,7 @@
   ]},
   {"file":
    "founder-led-scripts.md",
-   "hash":"85630760c0",
+   "hash":"h85630760c0",
    "tags":[
    "founder","claims","words","beats","scripts","founder's","note",
    "story"
@@ -2041,7 +2041,7 @@
   ]},
   {"file":
    "landing-page-copy.md",
-   "hash":"fb7a5012d3",
+   "hash":"hfb7a5012d3",
    "tags":[
    "page","words","proofs","language","arabic","price","write","done"
   ],"sections":[
@@ -2062,7 +2062,7 @@
   ]},
   {"file":
    "mentoring-and-editing-writers.md",
-   "hash":"d649abb743",
+   "hash":"hd649abb743",
    "tags":[
    "line","fault","writers","editing","notes","arabic","first","claim"
   ],"sections":[
@@ -2083,7 +2083,7 @@
   ]},
   {"file":
    "micro-budget-business.md",
-   "hash":"b8256ee8fb",
+   "hash":"hb8256ee8fb",
    "tags":[
    "reviews","read","write","catalogue","profile","budget","business",
    "limit"
@@ -2102,7 +2102,7 @@
   ]},
   {"file":
    "paid-ad-copy.md",
-   "hash":"769352da05",
+   "hash":"h769352da05",
    "tags":[
    "price","assets","line","read","headline","write","claims","condition"
   ],"sections":[
@@ -2125,7 +2125,7 @@
   ]},
   {"file":
    "product-descriptions.md",
-   "hash":"b1524f0269",
+   "hash":"hb1524f0269",
    "tags":[
    "title","product","facts","descriptions","feed","arabic","page",
    "s12411"
@@ -2146,7 +2146,7 @@
   ]},
   {"file":
    "seasonal-copy.md",
-   "hash":"69fc83768d",
+   "hash":"h69fc83768d",
    "tags":[
    "ramadan","dates","greetings","asset","write","client","working",
    "rule"
@@ -2162,7 +2162,7 @@
   ]},
   {"file":
    "seo-article.md",
-   "hash":"3d8a1352b9",
+   "hash":"h3d8a1352b9",
    "tags":[
    "article","date","fits","answer","page","results","query","rule"
   ],"sections":[
@@ -2182,7 +2182,7 @@
   ]},
   {"file":
    "social-captions.md",
-   "hash":"c64480e619",
+   "hash":"hc64480e619",
    "tags":[
    "captions","posts","platform","action","hook","text","line","reel"
   ],"sections":[
@@ -2202,7 +2202,7 @@
   ]},
   {"file":
    "video-and-reel-scripts.md",
-   "hash":"4e243ecf60",
+   "hash":"h4e243ecf60",
    "tags":[
    "line","seconds","words","arabic","hook","card","read","scripts"
   ],"sections":[
@@ -2225,7 +2225,7 @@
   ]},
   {"file":
    "website-lines-and-social-film.md",
-   "hash":"7c06181bf4",
+   "hash":"h7c06181bf4",
    "tags":[
    "lines","words","post","arabic","opening","done","headline","holds"
   ],"sections":[
@@ -2241,7 +2241,7 @@
   ]},
   {"file":
    "website-order-copy-run.md",
-   "hash":"640bbe21f0",
+   "hash":"h640bbe21f0",
    "tags":[
    "page","arabic","copy","claims","every","done","reads","deck"
   ],"sections":[
@@ -2259,7 +2259,7 @@
  {"dir":"templates","files":[
   {"file":
    "assessment-copy.md",
-   "hash":"64031dba8f",
+   "hash":"h64031dba8f",
    "tags":[
    "read","item","findings","yyyy-mm-dd","line","looked","signed","three"
   ],"sections":[
@@ -2267,7 +2267,7 @@
   ]},
   {"file":
    "copy-deliverable.md",
-   "hash":"63634e88d3",
+   "hash":"h63634e88d3",
    "tags":[
    "claim","yyyy-mm-dd","name","words","asset","found","applicable",
    "client"
@@ -2277,7 +2277,7 @@
   ]},
   {"file":
    "website-copy.md",
-   "hash":"1fb5a16a84",
+   "hash":"h1fb5a16a84",
    "tags":[
    "claim","yyyy-mm-dd","arabic","page","client","every","found","known"
   ],"sections":[

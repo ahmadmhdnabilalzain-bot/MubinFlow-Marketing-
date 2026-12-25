@@ -15,7 +15,7 @@ const round = (n: number, verdict: "fix" | "accept") => ({
   critique: "The hero scroll stutters and the type jumps at the fold.",
   critiqueBy: "quality-reviewer",
   verdict,
-  fixes: "Moved the hero animation to the compositor thread.",
+  fixes: "Moved the hero animation to the GPU thread.",
   date: "2026-12-04",
 });
 const premium = (rounds: unknown[]) => {
@@ -105,5 +105,20 @@ describe("review loop", () => {
     const rs = structuredClone(three);
     rs[0]!.critiqueBy = "web-developer";
     expect(issues(premium(rs)).length).toBeGreaterThan(0);
+  });
+});
+
+describe("a build stored before the grade", () => {
+  const without = (...keys: string[]) => {
+    const v = structuredClone(good) as { body: Record<string, unknown> };
+    for (const k of keys) delete v.body[k];
+    return v;
+  };
+  it("still reads, so the stored record plays again", () => {
+    expect(issues(without("grade", "reviewLoop"))).toEqual([]);
+  });
+  it("cannot call itself premium without a loop", () => {
+    const v = withPath(without("reviewLoop"), "body.grade.premium", true);
+    expect(issues(v)).toEqual(["body.reviewLoop"]);
   });
 });

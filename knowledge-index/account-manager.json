@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1aa452d7e5",
+   "hash":"h1aa452d7e5",
    "tags":[
    "read","client","frameworks","playbooks","checklist","escalations",
    "briefs","report"
@@ -18,7 +18,7 @@
   ]},
   {"file":
    "g8-index.md",
-   "hash":"34f5d28e3f",
+   "hash":"h34f5d28e3f",
    "tags":[
    "library","client","renewals","first","buyers","craft","decision",
    "gulf"
@@ -30,7 +30,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"a169b8ebb0",
+   "hash":"ha169b8ebb0",
    "tags":[
    "support","retrieved","title","https","published","publisher","tier",
    "google"
@@ -124,7 +124,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"572cc859d7",
+   "hash":"h572cc859d7",
    "tags":[
    "client","record","tickets","approvals","decision","tools","client's",
    "contacts"
@@ -141,7 +141,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"265f91f6c8",
+   "hash":"h265f91f6c8",
    "tags":[
    "clients","approvals","skill","compliance","dates","plan","time",
    "work"
@@ -162,7 +162,7 @@
  {"dir":"checklists","files":[
   {"file":
    "asset-verdicts.md",
-   "hash":"306718c37b",
+   "hash":"h306718c37b",
    "tags":[
    "claims","verdicts","approval","approver","asset","consent","date",
    "file"
@@ -176,7 +176,7 @@
   ]},
   {"file":
    "brief-coverage.md",
-   "hash":"ebdd89b615",
+   "hash":"hebdd89b615",
    "tags":[
    "line","brief","client","deliverable","missing","plan","anything",
    "every"
@@ -185,7 +185,7 @@
   ]},
   {"file":
    "brief-standard.md",
-   "hash":"8b4e9c3da2",
+   "hash":"h8b4e9c3da2",
    "tags":[
    "brief","dates","lists","client","named","states","assets","brand"
   ],"sections":[
@@ -198,7 +198,7 @@
   ]},
   {"file":
    "client-facing-pages.md",
-   "hash":"9dff228c5c",
+   "hash":"h9dff228c5c",
    "tags":[
    "client","cost","pages","agency","internal","line","never","note"
   ],"sections":[
@@ -206,7 +206,7 @@
   ]},
   {"file":
    "client-report-review.md",
-   "hash":"06307d2a08",
+   "hash":"h06307d2a08",
    "tags":[
    "report","fail","client","client's","cover","decisions","goal",
    "headline"
@@ -219,7 +219,7 @@
   ]},
   {"file":
    "creative-review.md",
-   "hash":"899924b521",
+   "hash":"h899924b521",
    "tags":[
    "compliance","dates","claims","creative","rules","brand","calendar",
    "numbers"
@@ -233,7 +233,7 @@
   ]},
   {"file":
    "dashboard-review.md",
-   "hash":"811d0b0264",
+   "hash":"h811d0b0264",
    "tags":[
    "client","content","definition","fail","number","sign-off","users",
    "view"
@@ -244,7 +244,7 @@
   ]},
   {"file":
    "measurement-review.md",
-   "hash":"e31adca816",
+   "hash":"he31adca816",
    "tags":[
    "measurement","rules","baseline","events","fail","follow","plan",
    "sign-off"
@@ -253,7 +253,7 @@
   ]},
   {"file":
    "onboarding-review.md",
-   "hash":"46de295d26",
+   "hash":"h46de295d26",
    "tags":[
    "client","never","brief","document","known","access","honest",
    "checklist"
@@ -265,7 +265,7 @@
   ]},
   {"file":
    "recommendation-checks.md",
-   "hash":"861949184e",
+   "hash":"h861949184e",
    "tags":[
    "client","action","names","price","reads","claim","first","month"
   ],"sections":[
@@ -273,7 +273,7 @@
   ]},
   {"file":
    "signoff-assessment-social.md",
-   "hash":"2f861ab7d8",
+   "hash":"h2f861ab7d8",
    "tags":[
    "site","page","read","returned","account","assessment","client's",
    "counted"
@@ -282,7 +282,7 @@
   ]},
   {"file":
    "strategy-review.md",
-   "hash":"dc007a2f86",
+   "hash":"hdc007a2f86",
    "tags":[
    "client","compliance","decision","date","fail","performance","risk",
    "sign-off"
@@ -298,7 +298,7 @@
  {"dir":"examples","files":[
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"6dd950fc65",
+   "hash":"h6dd950fc65",
    "tags":[
    "pages","arabic","client","product","order","store","owner","paid"
   ],"sections":[
@@ -319,7 +319,7 @@
   ]},
   {"file":
    "client-update-sahaab.md",
-   "hash":"625d951f40",
+   "hash":"h625d951f40",
    "tags":[
    "track","landing","page","weekly","acne","approval","bookings",
    "campaign"
@@ -335,7 +335,7 @@
   ]},
   {"file":
    "escalation-rimal.md",
-   "hash":"870cbeaf4a",
+   "hash":"h870cbeaf4a",
    "tags":[
    "check","client","link","page","layla","live","message","owner"
   ],"sections":[
@@ -352,7 +352,7 @@
   ]},
   {"file":
    "motion-choice.md",
-   "hash":"7e20fce0bc",
+   "hash":"h7e20fce0bc",
    "tags":[
    "choice","client","najma","account-manager","creative-director","film",
    "items","motion"
@@ -364,7 +364,7 @@
   ]},
   {"file":
    "najma-website-brief.md",
-   "hash":"5d7f567ab5",
+   "hash":"h5d7f567ab5",
    "tags":[
    "booking","pages","action","clinic","proof","director","goals","huda"
   ],"sections":[
@@ -380,7 +380,7 @@
   ]},
   {"file":
    "request-routing-tharwa.md",
-   "hash":"e2b4b90dee",
+   "hash":"he2b4b90dee",
    "tags":[
    "order","hessa","scope","video","plan","series","article","carries"
   ],"sections":[
@@ -395,7 +395,7 @@
   ]},
   {"file":
    "work-request-rimal.md",
-   "hash":"6889d7b102",
+   "hash":"h6889d7b102",
    "tags":[
    "date","layla","launch","orders","roasted","founder","influencers",
    "omar"
@@ -414,7 +414,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "account-financials.md",
-   "hash":"5828771063",
+   "hash":"h5828771063",
    "tags":[
    "hours","sheet","price","order","cost","monthly","paid","cent"
   ],"sections":[
@@ -431,7 +431,7 @@
   ]},
   {"file":
    "account-health-metrics.md",
-   "hash":"59533fb413",
+   "hash":"h59533fb413",
    "tags":[
    "score","approval","account","clients","goal","monthly","questions",
    "review"
@@ -452,7 +452,7 @@
   ]},
   {"file":
    "approvals-trail.md",
-   "hash":"a181cd19bd",
+   "hash":"ha181cd19bd",
    "tags":[
    "approvals","client","decision","approved","approver","names","record",
    "rules"
@@ -470,7 +470,7 @@
   ]},
   {"file":
    "bad-news-recovery.md",
-   "hash":"d9c19a1fea",
+   "hash":"hd9c19a1fea",
    "tags":[
    "cost","client","error","order","price","unit","list","below"
   ],"sections":[
@@ -488,7 +488,7 @@
   ]},
   {"file":
    "bilingual-memo.md",
-   "hash":"825191fb51",
+   "hash":"h825191fb51",
    "tags":[
    "line","date","arabic","check","decision","memo","read","clients"
   ],"sections":[
@@ -511,7 +511,7 @@
   ]},
   {"file":
    "client-context.md",
-   "hash":"19a2087c5c",
+   "hash":"h19a2087c5c",
    "tags":[
    "client","file","claims","every","dates","agent","fill","account"
   ],"sections":[
@@ -538,7 +538,7 @@
   ]},
   {"file":
    "commercial-basics.md",
-   "hash":"0d59c0ac1a",
+   "hash":"h0d59c0ac1a",
    "tags":[
    "payment","client","report","agency","terms","invoice","paid","notice"
   ],"sections":[
@@ -555,7 +555,7 @@
   ]},
   {"file":
    "communication-cadence.md",
-   "hash":"1fa0f4c740",
+   "hash":"h1fa0f4c740",
    "tags":[
    "client","chat","written","decisions","channel","answer","email",
    "hours"
@@ -572,7 +572,7 @@
   ]},
   {"file":
    "estimate-and-phase.md",
-   "hash":"58dfa9f0e5",
+   "hash":"h58dfa9f0e5",
    "tags":[
    "phase","hours","estimate","price","never","specialists","time","work"
   ],"sections":[
@@ -590,7 +590,7 @@
   ]},
   {"file":
    "expectation-management.md",
-   "hash":"efa6c29e45",
+   "hash":"hefa6c29e45",
    "tags":[
    "date","learning","month","client","page","result","days","week"
   ],"sections":[
@@ -604,7 +604,7 @@
   ]},
   {"file":
    "feedback-translation.md",
-   "hash":"91703a8080",
+   "hash":"h91703a8080",
    "tags":[
    "direction","feedback","feeling","brand","client","make","need","test"
   ],"sections":[
@@ -621,7 +621,7 @@
   ]},
   {"file":
    "inside-an-order.md",
-   "hash":"0cf996af24",
+   "hash":"h0cf996af24",
    "tags":[
    "client","concepts","chat","logo","never","pick","change","order"
   ],"sections":[
@@ -634,7 +634,7 @@
   ]},
   {"file":
    "platform-change-history.md",
-   "hash":"03c444e6bf",
+   "hash":"h03c444e6bf",
    "tags":[
    "conversion","window","click","days","dates","google","report","last"
   ],"sections":[
@@ -646,7 +646,7 @@
   ]},
   {"file":
    "senior-method.md",
-   "hash":"ed93fae527",
+   "hash":"hed93fae527",
    "tags":[
    "rules","step","client","contract","date","next","reply","round"
   ],"sections":[
@@ -662,7 +662,7 @@
   ]},
   {"file":
    "shown-document.md",
-   "hash":"87c50361af",
+   "hash":"h87c50361af",
    "tags":[
    "shown","document","client","message","send","calendar","january",
    "note"
@@ -673,7 +673,7 @@
   ]},
   {"file":
    "stakeholder-mapping.md",
-   "hash":"8a92cdbdc5",
+   "hash":"h8a92cdbdc5",
    "tags":[
    "owner","contact","role","day-to-day","buyer","family","approver",
    "champion"
@@ -692,7 +692,7 @@
   ]},
   {"file":
    "working-with-pm.md",
-   "hash":"5cb644d8e7",
+   "hash":"h5cb644d8e7",
    "tags":[
    "clients","manager","date","project","plan","working","days","scope"
   ],"sections":[
@@ -714,7 +714,7 @@
  {"dir":"library/g8","files":[
   {"file":
    "ai-talk-tracks.md",
-   "hash":"dbe5a2d247",
+   "hash":"hdbe5a2d247",
    "tags":[
    "clients","tools","checked","data","review","ai-made","claims",
    "objections"
@@ -727,7 +727,7 @@
   ]},
   {"file":
    "clause-reading.md",
-   "hash":"d88e398f20",
+   "hash":"hd88e398f20",
    "tags":[
    "clients","work","payment","reading","terms","clause","wants",
    "counsel"
@@ -739,7 +739,7 @@
   ]},
   {"file":
    "client-satisfaction.md",
-   "hash":"6d3bd6e0e7",
+   "hash":"h6d3bd6e0e7",
    "tags":[
    "score","answer","client","margin","minus","question","detractors",
    "promoter"
@@ -754,7 +754,7 @@
   ]},
   {"file":
    "creative-brief-craft.md",
-   "hash":"a6690e3406",
+   "hash":"ha6690e3406",
    "tags":[
    "insight","brief","proposition","test","idea","brand","first","three"
   ],"sections":[
@@ -766,7 +766,7 @@
   ]},
   {"file":
    "crm-log.md",
-   "hash":"b5f70f75f8",
+   "hash":"hb5f70f75f8",
    "tags":[
    "notes","renewal","account","date","decision","free","record",
    "contact"
@@ -779,7 +779,7 @@
   ]},
   {"file":
    "cross-cultural-teams.md",
-   "hash":"49b993eb64",
+   "hash":"h49b993eb64",
    "tags":[
    "teams","asian","frameworks","gulf","person","south","agenda","both"
   ],"sections":[
@@ -790,7 +790,7 @@
   ]},
   {"file":
    "difficult-client.md",
-   "hash":"5b4b137cc4",
+   "hash":"h5b4b137cc4",
    "tags":[
    "payment","scope","work","first","abuse","client","escalate","methods"
   ],"sections":[
@@ -802,7 +802,7 @@
   ]},
   {"file":
    "executive-notes.md",
-   "hash":"42d7f48e0c",
+   "hash":"h42d7f48e0c",
    "tags":[
    "need","decision","memos","three","first","line","page","choice"
   ],"sections":[
@@ -814,7 +814,7 @@
   ]},
   {"file":
    "gifts-and-hospitality.md",
-   "hash":"7f2eaf5ee5",
+   "hash":"h7f2eaf5ee5",
    "tags":[
    "gifts","accept","ceiling","client","hospitality","public","above",
    "buyers"
@@ -827,7 +827,7 @@
   ]},
   {"file":
    "group-clients.md",
-   "hash":"b71a942dc1",
+   "hash":"hb71a942dc1",
    "tags":[
    "brands","group","budget","lead","shared","allocation","clients",
    "decides"
@@ -840,7 +840,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"e28591920c",
+   "hash":"he28591920c",
    "tags":[
    "client","craft","decision","files","first","names","notes","renewals"
   ],"sections":[
@@ -851,7 +851,7 @@
   ]},
   {"file":
    "industry-fluency.md",
-   "hash":"d6b9574893",
+   "hash":"hd6b9574893",
    "tags":[
    "cost","client","figures","marketing","sales","lever","price",
    "reading"
@@ -864,7 +864,7 @@
   ]},
   {"file":
    "invoicing-queries.md",
-   "hash":"5c43100fe3",
+   "hash":"h5c43100fe3",
    "tags":[
    "order","invoice","client","answer","once","scope","errors","purchase"
   ],"sections":[
@@ -875,7 +875,7 @@
   ]},
   {"file":
    "large-buyer-procurement.md",
-   "hash":"60e10fbf27",
+   "hash":"h60e10fbf27",
    "tags":[
    "payment","buyers","contract","register","supplier","document","order",
    "registration"
@@ -887,7 +887,7 @@
   ]},
   {"file":
    "learning-loop.md",
-   "hash":"4103df7ce4",
+   "hash":"h4103df7ce4",
    "tags":[
    "clients","case","review","actions","project","account","causes",
    "learning"
@@ -900,7 +900,7 @@
   ]},
   {"file":
    "names-and-titles.md",
-   "hash":"4d27305e18",
+   "hash":"h4d27305e18",
    "tags":[
    "names","family","first","client's","arabic","contact","forms","some"
   ],"sections":[
@@ -912,7 +912,7 @@
   ]},
   {"file":
    "numbers-storytelling.md",
-   "hash":"8e05895ccb",
+   "hash":"h8e05895ccb",
    "tags":[
    "chart","numbers","monthly","reader","base","note","page","bars"
   ],"sections":[
@@ -923,7 +923,7 @@
   ]},
   {"file":
    "present-creative.md",
-   "hash":"4b37066794",
+   "hash":"h4b37066794",
    "tags":[
    "work","criteria","decision","route","show","creative","feedback",
    "order"
@@ -936,7 +936,7 @@
   ]},
   {"file":
    "renewal.md",
-   "hash":"3a47ecd9cc",
+   "hash":"h3a47ecd9cc",
    "tags":[
    "renewal","notice","price","term","client","date","scope","read"
   ],"sections":[
@@ -951,7 +951,7 @@
   ]},
   {"file":
    "upsell-method.md",
-   "hash":"7557e699e2",
+   "hash":"h7557e699e2",
    "tags":[
    "clients","service","results","first","package","same","expansion",
    "names"
@@ -964,7 +964,7 @@
   ]},
   {"file":
    "vague-ask-hypothesis.md",
-   "hash":"682cafc02a",
+   "hash":"h682cafc02a",
    "tags":[
    "feels","premium","read","book","hypothesis","make","question",
    "action"
@@ -978,7 +978,7 @@
  {"dir":"library/m11","files":[
   {"file":
    "capacity-promising.md",
-   "hash":"76b9ee24e6",
+   "hash":"h76b9ee24e6",
    "tags":[
    "dates","client","hours","cent","load","booked","buffer","manager"
   ],"sections":[
@@ -992,7 +992,7 @@
   ]},
   {"file":
    "choosing-by-client-type.md",
-   "hash":"605195c8d6",
+   "hash":"h605195c8d6",
    "tags":[
    "client","escalation","first","senior","table","client's","group",
    "present"
@@ -1006,7 +1006,7 @@
   ]},
   {"file":
    "choosing-report-format.md",
-   "hash":"4f7ebfe589",
+   "hash":"h4f7ebfe589",
    "tags":[
    "report","reader","asks","monthly","fits","client","dashboard","lead"
   ],"sections":[
@@ -1019,7 +1019,7 @@
   ]},
   {"file":
    "choosing-scope-option.md",
-   "hash":"d1419c6d95",
+   "hash":"hd1419c6d95",
    "tags":[
    "work","options","client","date","fits","order","record","first"
   ],"sections":[
@@ -1031,7 +1031,7 @@
   ]},
   {"file":
    "client-workspace.md",
-   "hash":"a73a6a4665",
+   "hash":"ha73a6a4665",
    "tags":[
    "client","access","tool","folder","link","files","reports","agency"
   ],"sections":[
@@ -1044,7 +1044,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"70ed6d693e",
+   "hash":"h70ed6d693e",
    "tags":[
    "read","choosing","promising","sources","client","date","file",
    "method"
@@ -1056,7 +1056,7 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"49207a537e",
+   "hash":"h49207a537e",
    "tags":[
    "client","manager","posts","chooses","example","head","order",
    "account"
@@ -1073,7 +1073,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "account-health.md",
-   "hash":"a0f7fdf015",
+   "hash":"ha0f7fdf015",
    "tags":[
    "renewal","results","account","days","goal","done","health","review"
   ],"sections":[
@@ -1090,7 +1090,7 @@
   ]},
   {"file":
    "deliverable-signoff.md",
-   "hash":"59081d1356",
+   "hash":"h59081d1356",
    "tags":[
    "client","checklist","sign","deliverable","done","line","sign-off",
    "artifact"
@@ -1108,7 +1108,7 @@
   ]},
   {"file":
    "escalation-talks.md",
-   "hash":"71d98e7fcd",
+   "hash":"h71d98e7fcd",
    "tags":[
    "clients","note","facts","write","date","first","hold","offered"
   ],"sections":[
@@ -1136,7 +1136,7 @@
   ]},
   {"file":
    "feedback-rounds.md",
-   "hash":"054aa4fa7a",
+   "hash":"h054aa4fa7a",
    "tags":[
    "rounds","brief","feedback","client","client's","counted","items",
    "changes"
@@ -1156,7 +1156,7 @@
   ]},
   {"file":
    "inherited-account-and-billing.md",
-   "hash":"927a855915",
+   "hash":"h927a855915",
    "tags":[
    "client","card","account","agency","billing","list","logins","primary"
   ],"sections":[
@@ -1169,7 +1169,7 @@
   ]},
   {"file":
    "monthly-report.md",
-   "hash":"f46ad0f917",
+   "hash":"hf46ad0f917",
    "tags":[
    "report","results","client","done","goal","headline","lead","monthly"
   ],"sections":[
@@ -1186,7 +1186,7 @@
   ]},
   {"file":
    "offboarding.md",
-   "hash":"76ae997f96",
+   "hash":"h76ae997f96",
    "tags":[
    "client","date","data","list","close","access","done","account"
   ],"sections":[
@@ -1204,7 +1204,7 @@
   ]},
   {"file":
    "present-strategy.md",
-   "hash":"2f4c4a6a96",
+   "hash":"h2f4c4a6a96",
    "tags":[
    "client","decision","approval","done","memo","goal","strategy",
    "approved"
@@ -1222,7 +1222,7 @@
   ]},
   {"file":
    "preview-clock.md",
-   "hash":"7c5b4f0d73",
+   "hash":"h7c5b4f0d73",
    "tags":[
    "piece","client","window","approval","preview","rounds","final",
    "first"
@@ -1237,7 +1237,7 @@
   ]},
   {"file":
    "production-handover.md",
-   "hash":"f6875f8083",
+   "hash":"hf6875f8083",
    "tags":[
    "master","right","arabic","asset","client","delivery","adaptation",
    "date"
@@ -1252,7 +1252,7 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"eec017f43c",
+   "hash":"heec017f43c",
    "tags":[
    "client","assessment","tiers","price","never","done","holds","line"
   ],"sections":[
@@ -1268,7 +1268,7 @@
   ]},
   {"file":
    "regulated-launch.md",
-   "hash":"70c9b7f040",
+   "hash":"h70c9b7f040",
    "tags":[
    "claims","date","assets","waves","working","count","path","approval"
   ],"sections":[
@@ -1285,7 +1285,7 @@
   ]},
   {"file":
    "request-to-brief.md",
-   "hash":"f60198ef45",
+   "hash":"hf60198ef45",
    "tags":[
    "brief","client","scope","request","done","date","change","client's"
   ],"sections":[
@@ -1302,7 +1302,7 @@
   ]},
   {"file":
    "scope-change.md",
-   "hash":"ba92a56d57",
+   "hash":"hba92a56d57",
    "tags":[
    "scope","clients","orders","request","swap","date","price","signed"
   ],"sections":[
@@ -1320,7 +1320,7 @@
   ]},
   {"file":
    "service-orders.md",
-   "hash":"696af2a8b0",
+   "hash":"h696af2a8b0",
    "tags":[
    "rounds","client","orders","service","asks","done","feedback",
    "inquiry"
@@ -1339,7 +1339,7 @@
   ]},
   {"file":
    "team-leadership.md",
-   "hash":"b5fc27ffca",
+   "hash":"hb5fc27ffca",
    "tags":[
    "clients","first","weekly","account","date","days","decision","person"
   ],"sections":[
@@ -1355,7 +1355,7 @@
   ]},
   {"file":
    "weekly-meeting.md",
-   "hash":"dc276c2d6a",
+   "hash":"hdc276c2d6a",
    "tags":[
    "update","client","decisions","done","client-update","weekly",
    "working","actions"
@@ -1375,7 +1375,7 @@
  {"dir":"templates","files":[
   {"file":
    "agency-recommendation.md",
-   "hash":"77001a4de2",
+   "hash":"h77001a4de2",
    "tags":[
    "client","line","price","tiers","assessments","choice","name","reads"
   ],"sections":[
@@ -1383,7 +1383,7 @@
   ]},
   {"file":
    "client-update.md",
-   "hash":"3453993bdb",
+   "hash":"h3453993bdb",
    "tags":[
    "date","weekly","client","decisions","name","yyyy-mm-dd","line",
    "correction"
@@ -1394,7 +1394,7 @@
   ]},
   {"file":
    "escalation.md",
-   "hash":"fc17156eaf",
+   "hash":"hfc17156eaf",
    "tags":[
    "client","note","yyyy-mm-dd","decision","unknown","cost","date",
    "escalation"
@@ -1403,7 +1403,7 @@
   ]},
   {"file":
    "request-routing.md",
-   "hash":"b6049e90f9",
+   "hash":"hb6049e90f9",
    "tags":[
    "client","dates","yyyy-mm-dd","change","request","line","scope",
    "signed"
@@ -1413,7 +1413,7 @@
   ]},
   {"file":
    "website-brief.md",
-   "hash":"a03cfd45d7",
+   "hash":"ha03cfd45d7",
    "tags":[
    "client","pages","date","yyyy-mm-dd","goals","naming","name","proof"
   ],"sections":[
@@ -1421,7 +1421,7 @@
   ]},
   {"file":
    "website-motion-choice.md",
-   "hash":"505782a4e9",
+   "hash":"h505782a4e9",
    "tags":[
    "client","yyyy-mm-dd","choice","made","film","name","asked","owner"
   ],"sections":[
@@ -1429,7 +1429,7 @@
   ]},
   {"file":
    "work-request.md",
-   "hash":"95e543838e",
+   "hash":"h95e543838e",
    "tags":[
    "date","client","request","scope","name","role","yyyy-mm-dd","assets"
   ],"sections":[

@@ -676,27 +676,27 @@
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10329326
+   "bytes": 10328946
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5627499
+   "bytes": 5627130
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9772319
+   "bytes": 9771876
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6063120
+   "bytes": 6062954
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9856598
+   "bytes": 9856323
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9573413
+   "bytes": 9572097
   },
   "website/order-steps": {
    "files": 54,
@@ -11785,9 +11785,9 @@
     "skill-matrix-colour-grading.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "0deb9536627cfe06",
+     "15a775fea1d97017",
      "craft",
-     22969
+     22692
     ],
     "skill-matrix-community.md": [
      "Skill matrix: the social media manager",
@@ -11806,9 +11806,9 @@
     "skill-matrix-copywriter.md": [
      "Skill matrix: the copywriter",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "32a6c5ae4fc15d5e",
+     "757f7593ee7938de",
      "craft",
-     21505
+     21431
     ],
     "skill-matrix-costing.md": [
      "Skill matrix: the project manager",
@@ -11834,9 +11834,9 @@
     "skill-matrix-film-editor.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "191599559efe5ee4",
+     "5dcc902fe0af7ab4",
      "craft",
-     25008
+     24456
     ],
     "skill-matrix-generation-specialist.md": [
      "Skill matrix: the generation specialist",
@@ -11869,9 +11869,9 @@
     "skill-matrix-managing-director.md": [
      "Skill matrix: the managing director",
      "Version 2, 2026-12-11 (round 58: a Taught in fi...",
-     "4a9cdf53a357f4dd",
+     "55fd80dba3f60fdf",
      "craft",
-     11557
+     11465
     ],
     "skill-matrix-marketing-analyst.md": [
      "Skill matrix: the marketing analyst",
@@ -11897,9 +11897,9 @@
     "skill-matrix-performance-lead.md": [
      "Skill matrix: the performance lead",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "08b1e777bed9beee",
+     "1d0526edb59c2750",
      "craft",
-     20797
+     20688
     ],
     "skill-matrix-ppc-specialist.md": [
      "Skill matrix: the PPC specialist",
@@ -11939,9 +11939,9 @@
     "skill-matrix-sound-design.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "345a69346140c31d",
+     "75d90e1e677708e8",
      "craft",
-     19638
+     19243
     ],
     "skill-matrix-trends.md": [
      "Skill matrix: the social media manager",
@@ -11953,9 +11953,9 @@
     "skill-matrix-web.md": [
      "Skill matrix: the web developer",
      "Version 3, 2026-12-11 (round 56: a Taught in fi...",
-     "b0ab1653e52b9b20",
+     "1e728cd09d041edf",
      "craft",
-     34947
+     34885
     ],
     "talk-rules.md": [
      "Rules that bind a reply to a client",
@@ -43375,9 +43375,9 @@
      "website-motion.md": [
       "Template: website-motion",
       "The motion step of a website order (`LEDGER.md`...",
-      "31a79899d1a750c8",
+      "06af9a55450e5b72",
       "craft",
-      2324
+      2449
      ]
     },
     "tools.md": [

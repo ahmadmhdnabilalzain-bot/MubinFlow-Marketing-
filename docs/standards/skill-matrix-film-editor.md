@@ -43,7 +43,7 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 18. Not built: 1. Rows: 22.
+Built: 3 rows. Partly built: 17. Not built: 2. Rows: 22.
 
 Round 58 added a "Taught in" field to every row (the pack file that
 teaches it), changed the judges in the proofs to model viewers (4er),
@@ -375,26 +375,17 @@ the audit that runs without a person, and render capacity.
 - Gap: lengths are refused by the profile; which beats to keep is
   judgement in the pack, and nothing checks a cutdown for them.
 
-### F16. TV, cinema and screen delivery
+### F16. Screen delivery
 
-- Mastery: the film leaves in the form a broadcaster, a cinema chain or
-  an outdoor screen takes, at the right loudness, length and legibility.
-- Proof task: deliver one spot to a broadcast profile and a screen
-  profile and run each file through its checker.
-- Measured by: the broadcast and screen checkers in delivery-profiles.
-- Pass line: each file passes; a file off its profile is refused;
-  loudness within 0.5 LU of -23 LUFS for broadcast (a house check, not
-  an R 128 figure). Reference: EBU R 128 and the screen operators'
-  published specifications.
-- State: partly built
-- Backed by: skills/film-editor/playbooks/deliver-the-film.md,
-  packages/delivery-profiles/src/broadcast-data.ts,
-  packages/delivery-profiles/src/dooh-check.ts,
-  packages/delivery-profiles/src/dooh-legibility.ts,
-  packages/delivery-profiles/tests/dooh.test.ts
+- Mastery: the film leaves in the form a screen operator takes, at the
+  right length and legibility.
+- Proof task: none is run: we sell no screen delivery (LEDGER 5di).
+- Measured by: nothing in the code; the screen checkers left it.
+- Pass line: every screen order is refused: no such service is sold.
+- State: not built
+- Backed by: skills/film-editor/playbooks/deliver-the-film.md
 - Taught in: `deliver-the-film.md`.
-- Gap: the broadcast row is EBU R 128, not a UAE broadcaster's own
-  page (none found); no cinema profile; no film of this kind made.
+- Gap: no screen profile or checker; the service is not sold.
 
 ### F17. UAE content rules and the calendar
 

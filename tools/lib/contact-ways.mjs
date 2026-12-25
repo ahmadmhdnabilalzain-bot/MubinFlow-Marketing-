@@ -18,20 +18,31 @@ function kindOf(href) {
   return KINDS.find(([, re]) => re.test(href))?.[0];
 }
 
-/** The ways one page offers: links, forms and buying buttons. */
+const linksOf = (html) => [...html.matchAll(
+  /<a\b[^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)]
+  .map(([, href, words]) => ({ href, words: clean(words),
+    kind: kindOf(href.trim()) }));
+
+const buttonsOf = (html) => [...html.matchAll(
+  /<button\b[^>]*>([\s\S]*?)<\/button>/gi)].map(([, w]) => clean(w));
+
+/** The likely ways one page offers: links, forms and buying buttons. The
+ * address and word lists only gather candidates: they judge nothing. */
 export function waysOf(html) {
-  const links = [...html.matchAll(
-    /<a\b[^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)]
-    .flatMap(([, href, words]) => {
-      const kind = kindOf(href.trim());
-      return kind ? [{ kind, href, words: clean(words) }] : [];
-    });
+  const links = linksOf(html).filter((l) => l.kind)
+    .map(({ kind, href, words }) => ({ kind, href, words }));
   const forms = /<form\b/i.test(html) ? [{ kind: 'form', words: '' }] : [];
-  const buttons = [...html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/gi)]
-    .map(([, w]) => clean(w))
-    .filter((w) => BUY.test(w))
+  const buttons = buttonsOf(html).filter((w) => BUY.test(w))
     .map((w) => ({ kind: 'buy', words: w }));
   return [...links, ...forms, ...buttons];
+}
+
+/** Every other thing to click, for the specialist to judge by meaning. */
+export function otherOf(html) {
+  return [...linksOf(html).filter((l) => !l.kind)
+    .map(({ href, words }) => ({ href, words })),
+  ...buttonsOf(html).filter((w) => !BUY.test(w))
+    .map((words) => ({ words }))];
 }
 
 const htmlFiles = (dir, at = '') => fs.readdirSync(path.join(dir, at),
@@ -49,13 +60,15 @@ export function builtPages(dir) {
     if (/http-equiv="refresh"/i.test(html)) return [];
     const body = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, '');
     return [{ page: file, text: clean(body).slice(0, 1500),
-      ways: waysOf(body) }];
+      ways: waysOf(body), other: otherOf(body) }];
   });
 }
 
-/** The fault code finds alone: a page that offers no way at all. */
-export const deadEnds = (pages) => pages.filter((p) => p.ways.length === 0)
+/** The fault code finds alone, a fact and no word list: a page with no
+ * link, form or button at all. */
+export const deadEnds = (pages) => pages
+  .filter((p) => p.ways.length === 0 && p.other.length === 0)
   .map((p) => ({ page: p.page, problem: 'No way to contact or buy',
-    evidence: 'No contact link, form or buying button on the page',
+    evidence: 'No link, form or button on the page',
     recommendation: 'Add the call to contact or buy to this page.',
     owner: 'web-developer' }));

@@ -30,7 +30,7 @@ const SITE = {
   'en/menu.html': '<p>Our menu</p>',
 };
 /** A seat that answers by step; `sign` lists the director's answers. */
-const seat = (findings, sign = [true]) => {
+const seat = (findings, sign = [true], leads = []) => {
   const calls = [];
   const signs = [...sign];
   return { calls, jobsRoot: fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-')),
@@ -38,7 +38,7 @@ const seat = (findings, sign = [true]) => {
       calls.push(q);
       const body = q.step === 'contact-sign'
         ? { sign: signs.shift(), why: 'a page was missed' }
-        : { summary: 'Read.', findings };
+        : { summary: 'Read.', findings, leads };
       return { text: JSON.stringify(body), costUsd: 0, model: 'fake' };
     } };
 };
@@ -124,3 +124,38 @@ test('a missing summary is asked again, never written by code', async () => {
     ['contact-check', 'contact-check']);
   assert.equal(read(file).contactChecks, undefined);
 });
+
+// The owner's rule of 24 December: the lists gather, the specialist judges.
+test('a page that sells without any listed word passes', async () => {
+  const file = order({ 'en/index.html':
+    '<a href="https://shop.example/x">Shop now</a>',
+  'ar/index.html': '<button>احجز</button>' });
+  assert.deepEqual(deadEnds(builtPages(path.join(path.dirname(file), 'b'))),
+    []);
+  const deps = seat([], [true], [{ page: 'en/index.html', way: 'Shop now' },
+    { page: 'ar/index.html', way: 'احجز' }]);
+  assert.deepEqual(await run(file, deps), { ok: true });
+  assert.match(deps.calls[0].task, /Shop now/);
+});
+
+test('a page with the words and no way to buy or contact fails', async () => {
+  const bare = order({ 'en/index.html': '<p>Order now. Contact us.</p>' });
+  const r = await run(bare, seat([]));
+  assert.deepEqual(r.findings.map((f) => f.page), ['en/index.html']);
+  const nav = order({ 'en/index.html':
+    '<p>Buy today.</p><a href="/about">About</a>' });
+  const said = await run(nav, seat([{ page: 'en/index.html', problem: 'No way',
+    evidence: 'Only About', recommendation: 'Add one', owner:
+    'web-developer' }]));
+  assert.equal(said.ok, false);
+});
+
+test('a page left unanswered is asked again, then nothing passes', async () => {
+  const file = order({ 'en/index.html': '<a href="/about">About</a>' });
+  const deps = seat([]);
+  const r = await run(file, deps);
+  assert.match(r.message, /did not answer for: en\/index\.html/);
+  assert.match(deps.calls[1].task, /left out en\/index\.html/);
+  assert.equal(read(file).contactChecks, undefined);
+});
+

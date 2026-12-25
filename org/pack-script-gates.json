@@ -104,7 +104,7 @@
    "scripts": [
     "blender/alignment-cues", "blender/turntable-loop", "blender/viseme-keys",
     "business-kit/doc-checks", "business-kit/print-checks",
-    "film-producer/clearance-log-check", "graphic-designer/sign-size-check",
+    "film-producer/clearance-log-check",
     "motion-design/check-motion-spec", "seo-specialist/check-seo-tooling",
     "trends/check-culture-claims", "zernio/check-zernio-plan"]},
   {"reason": "store or listing fields that no step body holds",

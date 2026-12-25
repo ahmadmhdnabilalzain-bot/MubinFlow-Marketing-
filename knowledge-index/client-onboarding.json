@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4c6b0cb018",
+   "hash":"h4c6b0cb018",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
@@ -19,7 +19,7 @@
   ]},
   {"file":
    "g1-index.md",
-   "hash":"918d2e8d5f",
+   "hash":"h918d2e8d5f",
    "tags":[
    "read","frameworks","set-up","audit","domain","playbooks","dmarc",
    "examples"
@@ -32,7 +32,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"4f18398070",
+   "hash":"h4f18398070",
    "tags":[
    "supports","title","tier","https","published","publisher","retrieved",
    "google"
@@ -143,7 +143,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"2661e2f784",
+   "hash":"h2661e2f784",
    "tags":[
    "client's","pitfalls","tools","forms","reading","sharing","folder",
    "product"
@@ -161,7 +161,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"c693aec524",
+   "hash":"hc693aec524",
    "tags":[
    "arabic","licence","name","contact","record","client","date","file"
   ],"sections":[
@@ -182,7 +182,7 @@
  {"dir":"checklists","files":[
   {"file":
    "onboarding-metrics.md",
-   "hash":"ea36266cda",
+   "hash":"hea36266cda",
    "tags":[
    "client","days","times","first","manager","working","account","items"
   ],"sections":[
@@ -199,7 +199,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"9ea1fd920d",
+   "hash":"h9ea1fd920d",
    "tags":[
    "date","recorded","every","owner","number","baseline","flag","line"
   ],"sections":[
@@ -212,7 +212,7 @@
   ]},
   {"file":
    "signoff-review.md",
-   "hash":"c6f2447157",
+   "hash":"hc6f2447157",
    "tags":[
    "brief","client","known","manager","words","account","answers","asks"
   ],"sections":[
@@ -221,7 +221,7 @@
   ]},
   {"file":
    "tracking-audit.md",
-   "hash":"f8a59b5119",
+   "hash":"hf8a59b5119",
    "tags":[
    "evidence","event","test","platforms","shows","click","consent","data"
   ],"sections":[
@@ -238,7 +238,7 @@
  {"dir":"examples","files":[
   {"file":
    "blocked-account-worked.md",
-   "hash":"6e9222e855",
+   "hash":"h6e9222e855",
    "tags":[
    "account","owner","record","maryam","manager","month","tariq's",
    "admin"
@@ -251,7 +251,7 @@
   ]},
   {"file":
    "daleel-access-checklist.md",
-   "hash":"27250e623d",
+   "hash":"h27250e623d",
    "tags":[
    "owner","khalid","agency","status","platform","record","account",
    "asset"
@@ -268,7 +268,7 @@
   ]},
   {"file":
    "g1-setup-marsa-dental.md",
-   "hash":"6ea3fa317f",
+   "hash":"h6ea3fa317f",
    "tags":[
    "domain","page","booking","google","widget","business","owner","step"
   ],"sections":[
@@ -283,7 +283,7 @@
   ]},
   {"file":
    "g1-setup-zaitoon-bakery.md",
-   "hash":"ad2aa4ca94",
+   "hash":"had2aa4ca94",
    "tags":[
    "store","events","order","plan","records","tiktok","account","both"
   ],"sections":[
@@ -296,7 +296,7 @@
   ]},
   {"file":
    "noor-bakery-plain-intake.md",
-   "hash":"cc9333924e",
+   "hash":"hcc9333924e",
    "tags":[
    "photos","cake","pictures","asked","customers","instagram","line",
    "orders"
@@ -309,7 +309,7 @@
   ]},
   {"file":
    "property-permit-ask-worked.md",
-   "hash":"4061aa8a79",
+   "hash":"h4061aa8a79",
    "tags":[
    "piece","held","permit","client","three","numbers","pieces","post"
   ],"sections":[
@@ -321,7 +321,7 @@
   ]},
   {"file":
    "regulated-launch-worked.md",
-   "hash":"3ec1902121",
+   "hash":"h3ec1902121",
    "tags":[
    "licence","account","agency","client","number","date","first",
    "manager"
@@ -340,7 +340,7 @@
   ]},
   {"file":
    "rimal-onboarding-pack.md",
-   "hash":"cfbb59750f",
+   "hash":"hcfbb59750f",
    "tags":[
    "layla","founder","part","access","confirm","ends","set-up","arabic"
   ],"sections":[
@@ -356,7 +356,7 @@
   ]},
   {"file":
    "sahaab-client-brief.md",
-   "hash":"4be76f5f31",
+   "hash":"h4be76f5f31",
    "tags":[
    "faisal","booking","clinic","known","number","business",
    "consultations","month"
@@ -380,7 +380,7 @@
   ]},
   {"file":
    "takeover-worked.md",
-   "hash":"6c8c045ca6",
+   "hash":"h6c8c045ca6",
    "tags":[
    "orders","return","revenue","claim","hind","month","shop","stated"
   ],"sections":[
@@ -394,7 +394,7 @@
   ]},
   {"file":
    "tharwa-triage.md",
-   "hash":"e99e8e6a4e",
+   "hash":"he99e8e6a4e",
    "tags":[
    "leads","qualified","referrals","conditional","hessa","month",
    "decision","emailed"
@@ -409,7 +409,7 @@
   ]},
   {"file":
    "visibility-baseline-worked.md",
-   "hash":"5f0de17c8f",
+   "hash":"h5f0de17c8f",
    "tags":[
    "search","tool","prompt","terms","client","date","read","arabic"
   ],"sections":[
@@ -427,7 +427,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "access-limits-and-states.md",
-   "hash":"1463ca5972",
+   "hash":"h1463ca5972",
    "tags":[
    "manager","account","owner","request","user","clients","access",
    "cannot"
@@ -444,7 +444,7 @@
   ]},
   {"file":
    "assumed-path.md",
-   "hash":"95b031c899",
+   "hash":"h95b031c899",
    "tags":[
    "client","assumed","fields","target","baseline","budget","date",
    "value"
@@ -461,7 +461,7 @@
   ]},
   {"file":
    "brand-asset-inventory.md",
-   "hash":"89989fdbad",
+   "hash":"h89989fdbad",
    "tags":[
    "licence","arabic","asset","brand","checks","file","fonts","logo"
   ],"sections":[
@@ -476,7 +476,7 @@
   ]},
   {"file":
    "client-words.md",
-   "hash":"5686ddb400",
+   "hash":"h5686ddb400",
    "tags":[
    "client's","words","escalate","note","account-manager","intake","item",
    "client"
@@ -492,7 +492,7 @@
   ]},
   {"file":
    "competitors-and-customers.md",
-   "hash":"a34244b02a",
+   "hash":"ha34244b02a",
    "tags":[
    "customer","record","client","three","competitors","name","date",
    "search"
@@ -509,7 +509,7 @@
   ]},
   {"file":
    "data-protection-at-intake.md",
-   "hash":"f1599a0c43",
+   "hash":"hf1599a0c43",
    "tags":[
    "client","collect","customer","data","list","email","fields","account"
   ],"sections":[
@@ -525,7 +525,7 @@
   ]},
   {"file":
    "enterprise-onboarding.md",
-   "hash":"255529c3ad",
+   "hash":"h255529c3ad",
    "tags":[
    "brands","group","access","date","waves","emirate","accounts",
    "agencies"
@@ -548,7 +548,7 @@
   ]},
   {"file":
    "expectations-14-days.md",
-   "hash":"453616bd88",
+   "hash":"h453616bd88",
    "tags":[
    "weeks","first","decision","judgment","budget","client","dates","read"
   ],"sections":[
@@ -562,7 +562,7 @@
   ]},
   {"file":
    "goal-and-ceiling.md",
-   "hash":"c5829b44d5",
+   "hash":"hc5829b44d5",
    "tags":[
    "goal","lead","ceiling","record","booked","client","definition",
    "number"
@@ -578,7 +578,7 @@
   ]},
   {"file":
    "handoff-quality.md",
-   "hash":"4df660f4c6",
+   "hash":"h4df660f4c6",
    "tags":[
    "brief","date","number","owners","open","readers","baseline",
    "approver"
@@ -593,7 +593,7 @@
   ]},
   {"file":
    "media-source-per-piece.md",
-   "hash":"af37a6b649",
+   "hash":"haf37a6b649",
    "tags":[
    "piece","client's","client","photos","real","check","rights","fail"
   ],"sections":[
@@ -607,7 +607,7 @@
   ]},
   {"file":
    "needs-method.md",
-   "hash":"ddd200e886",
+   "hash":"hddd200e886",
    "tags":[
    "needs","work","never","file","show","openly","real","answers"
   ],"sections":[
@@ -621,7 +621,7 @@
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"e3700c0f6d",
+   "hash":"he3700c0f6d",
    "tags":[
    "clients","know","never","price","line","questions","don't","answer"
   ],"sections":[
@@ -640,7 +640,7 @@
   ]},
   {"file":
    "platform-access-models.md",
-   "hash":"96059dea9e",
+   "hash":"h96059dea9e",
    "tags":[
    "client","account","admin","manager","agency","owner","page","connect"
   ],"sections":[
@@ -653,7 +653,7 @@
   ]},
   {"file":
    "property-in-notes.md",
-   "hash":"bb540107af",
+   "hash":"hbb540107af",
    "tags":[
    "property","permits","adverts","notes","client","townhouse","until",
    "broker"
@@ -665,7 +665,7 @@
   ]},
   {"file":
    "qualification-and-budget-ratios.md",
-   "hash":"56d0387eac",
+   "hash":"h56d0387eac",
    "tags":[
    "client","revenue","budget","goal","spend","return","lead","media"
   ],"sections":[
@@ -682,7 +682,7 @@
   ]},
   {"file":
    "question-banks.md",
-   "hash":"87ab70bffb",
+   "hash":"h87ab70bffb",
    "tags":[
    "question","clients","first","content","margin","sector","banks",
    "permit"
@@ -698,7 +698,7 @@
   ]},
   {"file":
    "question-design.md",
-   "hash":"f3eb530b6c",
+   "hash":"hf3eb530b6c",
    "tags":[
    "number","question","customer","first","last","answer","enquiries",
    "know"
@@ -716,7 +716,7 @@
   ]},
   {"file":
    "risk-flags.md",
-   "hash":"b7bb7c4605",
+   "hash":"hb7bb7c4605",
    "tags":[
    "flags","action","account","detect","manager","plan","raises","work"
   ],"sections":[
@@ -730,7 +730,7 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"af857492fa",
+   "hash":"haf857492fa",
    "tags":[
    "rounds","client","accounts","counts","brief","manager","proposal",
    "order"
@@ -751,7 +751,7 @@
   ]},
   {"file":
    "setup-domain-email.md",
-   "hash":"02a07da48c",
+   "hash":"h02a07da48c",
    "tags":[
    "domain","records","dmarc","sending","dkim","report","mail","client"
   ],"sections":[
@@ -768,7 +768,7 @@
   ]},
   {"file":
    "setup-ga4-bigquery.md",
-   "hash":"37bdcbe88b",
+   "hash":"h37bdcbe88b",
    "tags":[
    "events","link","data","export","streaming","daily","project","s37806"
   ],"sections":[
@@ -780,7 +780,7 @@
   ]},
   {"file":
    "setup-google.md",
-   "hash":"f3378a2a54",
+   "hash":"hf3378a2a54",
    "tags":[
    "account","links","client","manager","agency","google","properties",
    "client's"
@@ -800,7 +800,7 @@
   ]},
   {"file":
    "setup-meta.md",
-   "hash":"8048834c91",
+   "hash":"h8048834c91",
    "tags":[
    "portfolio","business","events","names","page","whatsapp","assets",
    "meta"
@@ -818,7 +818,7 @@
   ]},
   {"file":
    "setup-other-platforms.md",
-   "hash":"127ecd1c1b",
+   "hash":"h127ecd1c1b",
    "tags":[
    "pages","manager","account","admin","events","pixels","campaign",
    "fits"
@@ -832,7 +832,7 @@
   ]},
   {"file":
    "setup-search-console.md",
-   "hash":"edf935a14a",
+   "hash":"hedf935a14a",
    "tags":[
    "properties","client","owners","user","prefix","s37800","siteurl",
    "verified"
@@ -845,7 +845,7 @@
   ]},
   {"file":
    "stakeholder-map.md",
-   "hash":"b177a1b228",
+   "hash":"hb177a1b228",
    "tags":[
    "approver","contact","claims","copy","day-to-day","licence","manager",
    "name"
@@ -867,7 +867,7 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"f1627af7c2",
+   "hash":"hf1627af7c2",
    "tags":[
    "client","site","never","brief","questions","logo","list","read"
   ],"sections":[
@@ -883,7 +883,7 @@
   ]},
   {"file":
    "new-site.md",
-   "hash":"271cb22f18",
+   "hash":"h271cb22f18",
    "tags":[
    "client","page","site","business","customers","domain","hosting",
    "know"
@@ -894,7 +894,7 @@
   ]},
   {"file":
    "site-types.md",
-   "hash":"98acc9f849",
+   "hash":"h98acc9f849",
    "tags":[
    "client","photos","booking","visitor","work","needs","prices",
    "products"
@@ -909,7 +909,7 @@
   ]},
   {"file":
    "staged-questions.md",
-   "hash":"ee9c69ce01",
+   "hash":"hee9c69ce01",
    "tags":[
    "client","questions","record","line","list","never","service","words"
   ],"sections":[
@@ -920,7 +920,7 @@
   ]},
   {"file":
    "upgrade.md",
-   "hash":"a1aac1b0c9",
+   "hash":"ha1aac1b0c9",
    "tags":[
    "site","client","pages","logo","survey","file","whether","client's"
   ],"sections":[
@@ -933,7 +933,7 @@
  {"dir":"library/l4","files":[
   {"file":
    "brand-audit.md",
-   "hash":"cdb025e17a",
+   "hash":"hcdb025e17a",
    "tags":[
    "licence","fonts","needs","score","client","keep","logo","rebuild"
   ],"sections":[
@@ -945,7 +945,7 @@
   ]},
   {"file":
    "client-due-diligence.md",
-   "hash":"5c0b786980",
+   "hash":"h5c0b786980",
    "tags":[
    "list","client","name","record","checks","licence","date","number"
   ],"sections":[
@@ -957,7 +957,7 @@
   ]},
   {"file":
    "client-education.md",
-   "hash":"5913d27c43",
+   "hash":"h5913d27c43",
    "tags":[
    "rounds","client","feedback","guide","agency","check","comments",
    "frameworks"
@@ -970,7 +970,7 @@
   ]},
   {"file":
    "competitor-baseline.md",
-   "hash":"296aa4ef2d",
+   "hash":"h296aa4ef2d",
    "tags":[
    "search","brand","libraries","tool","share","date","client","record"
   ],"sections":[
@@ -982,7 +982,7 @@
   ]},
   {"file":
    "conflicts-log.md",
-   "hash":"b3d9b5e27e",
+   "hash":"hb3d9b5e27e",
    "tags":[
    "client","category","same","exclusivity","live","both","conflicts",
    "emirate"
@@ -995,7 +995,7 @@
   ]},
   {"file":
    "customer-discovery-inputs.md",
-   "hash":"bbac426808",
+   "hash":"hbbac426808",
    "tags":[
    "review","customer","interviews","language","mining","client","counts",
    "first"
@@ -1008,7 +1008,7 @@
   ]},
   {"file":
    "data-migration.md",
-   "hash":"f5d2d5827b",
+   "hash":"hf5d2d5827b",
    "tags":[
    "lists","email","client","consent","loads","cleaning","imported",
    "rows"
@@ -1021,7 +1021,7 @@
   ]},
   {"file":
    "government-vendor-registration.md",
-   "hash":"5215344648",
+   "hash":"h5215344648",
    "tags":[
    "entity","supplier","register","stages","terms","work","authority",
    "data"
@@ -1033,7 +1033,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"39084aeba7",
+   "hash":"h39084aeba7",
    "tags":[
    "read","client","checked","planning","risk","discovery","file",
    "intake"
@@ -1047,7 +1047,7 @@
   ]},
   {"file":
    "intake-risk-najma-jewellery.md",
-   "hash":"3c5537573b",
+   "hash":"h3c5537573b",
    "tags":[
    "jewellery","list","online","budget","checked","goal","licence",
    "month"
@@ -1064,7 +1064,7 @@
   ]},
   {"file":
    "intake-risk-screen.md",
-   "hash":"2d8058f27a",
+   "hash":"h2d8058f27a",
    "tags":[
    "client","data","done","list","budget","checks","decline","hold"
   ],"sections":[
@@ -1079,7 +1079,7 @@
   ]},
   {"file":
    "nda-dpa-clause-set.md",
-   "hash":"776d01683e",
+   "hash":"h776d01683e",
    "tags":[
    "data","terms","client","customer","lists","access","agency","claim"
   ],"sections":[
@@ -1090,7 +1090,7 @@
   ]},
   {"file":
    "package-and-kickoff-choice.md",
-   "hash":"7de64d8d3d",
+   "hash":"h7de64d8d3d",
    "tags":[
    "kickoff","package","choosing","client's","format","goal","budget",
    "call"
@@ -1102,7 +1102,7 @@
   ]},
   {"file":
    "pulse-check.md",
-   "hash":"917e5c5a67",
+   "hash":"h917e5c5a67",
    "tags":[
    "questions","reading","client","days","three","working","write",
    "choosing"
@@ -1114,7 +1114,7 @@
   ]},
   {"file":
    "sector-budget-norms.md",
-   "hash":"a67b2f11f8",
+   "hash":"ha67b2f11f8",
    "tags":[
    "budget","floors","goal","rate","sector","clicks","minimum","cost"
   ],"sections":[
@@ -1126,7 +1126,7 @@
   ]},
   {"file":
    "sector-onboarding-variants.md",
-   "hash":"2f16719742",
+   "hash":"h2f16719742",
    "tags":[
    "collect","hours","inputs","kickoff","rule","trap","variants","brand"
   ],"sections":[
@@ -1139,7 +1139,7 @@
   ]},
   {"file":
    "success-plan-90.md",
-   "hash":"f015976303",
+   "hash":"hf015976303",
    "tags":[
    "gate","plan","client","days","date","first","access","brief"
   ],"sections":[
@@ -1154,7 +1154,7 @@
   ]},
   {"file":
    "success-plan-sama-travel.md",
-   "hash":"6f79e98900",
+   "hash":"h6f79e98900",
    "tags":[
    "client","booked","first","tour","gate","goal","agency","days"
   ],"sections":[
@@ -1169,7 +1169,7 @@
   ]},
   {"file":
    "time-to-value.md",
-   "hash":"32a88cb1cc",
+   "hash":"h32a88cb1cc",
    "tags":[
    "first","client","value","service","judgment","measure","report",
    "time"
@@ -1183,7 +1183,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "baseline-snapshot.md",
-   "hash":"844f0f53cb",
+   "hash":"h844f0f53cb",
    "tags":[
    "ceiling","baseline","done","months","number","search","recorded",
    "first"
@@ -1200,7 +1200,7 @@
   ]},
   {"file":
    "blocked-account-recovery.md",
-   "hash":"43a61e98c7",
+   "hash":"h43a61e98c7",
    "tags":[
    "client","account","owner","agency","assets","done","portfolio",
    "record"
@@ -1218,7 +1218,7 @@
   ]},
   {"file":
    "collect-access-assets.md",
-   "hash":"f7655a9cd5",
+   "hash":"hf7655a9cd5",
    "tags":[
    "client","accounts","access","connect","done","manager","platform",
    "assets"
@@ -1235,7 +1235,7 @@
   ]},
   {"file":
    "contract-scope-handoff.md",
-   "hash":"4e886b86b9",
+   "hash":"h4e886b86b9",
    "tags":[
    "terms","account","manager","accepted","confirmed","scope","stated",
    "done"
@@ -1251,7 +1251,7 @@
   ]},
   {"file":
    "discovery-interview.md",
-   "hash":"a30b274ed5",
+   "hash":"ha30b274ed5",
    "tags":[
    "client","questions","intake","done","answer","brief","client's",
    "accounts"
@@ -1266,7 +1266,7 @@
   ]},
   {"file":
    "inherited-account-and-billing.md",
-   "hash":"2e6762f509",
+   "hash":"h2e6762f509",
    "tags":[
    "client","account","card","method","agency","agency's","client's",
    "date"
@@ -1280,7 +1280,7 @@
   ]},
   {"file":
    "kickoff-meeting.md",
-   "hash":"5b4d02744f",
+   "hash":"h5b4d02744f",
    "tags":[
    "dates","note","client","first","pack","confirm","answers","approver"
   ],"sections":[
@@ -1298,7 +1298,7 @@
   ]},
   {"file":
    "lead-a-non-marketer.md",
-   "hash":"5899043276",
+   "hash":"h5899043276",
    "tags":[
    "client","done","intake","plan","words","answer","piece","source"
   ],"sections":[
@@ -1315,7 +1315,7 @@
   ]},
   {"file":
    "platform-setup-and-audit.md",
-   "hash":"842015af29",
+   "hash":"h842015af29",
    "tags":[
    "platform","done","client","frameworks","asset","audit","plan","read"
   ],"sections":[
@@ -1330,7 +1330,7 @@
   ]},
   {"file":
    "project-setup.md",
-   "hash":"293ad6cdc6",
+   "hash":"h293ad6cdc6",
    "tags":[
    "client","days","manager","date","done","hours","account","folders"
   ],"sections":[
@@ -1345,7 +1345,7 @@
   ]},
   {"file":
    "regulated-launch-path.md",
-   "hash":"1086034332",
+   "hash":"h1086034332",
    "tags":[
    "date","permit","worked","days","step","path","gate","number"
   ],"sections":[
@@ -1363,7 +1363,7 @@
   ]},
   {"file":
    "remove-a-former-agency.md",
-   "hash":"dbe1a61103",
+   "hash":"hdbe1a61103",
    "tags":[
    "path","agency","client","shared","removal","every","exports","logins"
   ],"sections":[
@@ -1377,7 +1377,7 @@
   ]},
   {"file":
    "takeover-baseline.md",
-   "hash":"0546bcfdd4",
+   "hash":"h0546bcfdd4",
    "tags":[
    "order","revenue","claim","baseline","ceiling","number","return",
    "step"
@@ -1396,7 +1396,7 @@
   ]},
   {"file":
    "triage-qualify-enquiry.md",
-   "hash":"1d9a01f0b4",
+   "hash":"h1d9a01f0b4",
    "tags":[
    "client","done","property","qualify","account","notes","reply",
    "manager"
@@ -1410,7 +1410,7 @@
   ]},
   {"file":
    "welcome-and-setup.md",
-   "hash":"e5f9baa46b",
+   "hash":"he5f9baa46b",
    "tags":[
    "client","welcome","account","set-up","connect","done","ends",
    "message"
@@ -1427,7 +1427,7 @@
   ]},
   {"file":
    "write-client-brief.md",
-   "hash":"129245e0d7",
+   "hash":"h129245e0d7",
    "tags":[
    "client","intake","write","brief","done","every","read","date"
   ],"sections":[
@@ -1442,7 +1442,7 @@
  {"dir":"templates","files":[
   {"file":
    "access-checklist.md",
-   "hash":"819a1e3d9c",
+   "hash":"h819a1e3d9c",
    "tags":[
    "yyyy-mm-dd","client","access","asset","owner","date","platform",
    "connect"
@@ -1450,7 +1450,7 @@
   ]},
   {"file":
    "client-brief.md",
-   "hash":"c292a8a5b7",
+   "hash":"hc292a8a5b7",
    "tags":[
    "client","name","source","customers","yyyy-mm-dd","date","known",
    "client's"
@@ -1458,7 +1458,7 @@
   ]},
   {"file":
    "onboarding-pack.md",
-   "hash":"0a286873e9",
+   "hash":"h0a286873e9",
    "tags":[
    "parts","client","yyyy-mm-dd","set-up","agent","date","name","owner"
   ],"sections":[

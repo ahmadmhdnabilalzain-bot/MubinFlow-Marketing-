@@ -23,6 +23,8 @@ const F = (at, why) => ({ at, kind: 'fixed', why });
 export const RULES = [
   G('org/client-arabic/', 'the store client code reads (group files)'),
   G('apps/web/src/messages/', 'the app messages and their records'),
+  M('tools/lib/five-services-allowed.json',
+    'lines the five-services scan lets stand; never shown'),
   G('packages/domain-connect/guides/', 'the guide records'),
   G(/^packages\/domain-connect\/src\/(guide-|plain)/,
     'the domain guides, gated by their own records'),

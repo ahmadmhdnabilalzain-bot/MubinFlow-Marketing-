@@ -59,8 +59,9 @@ const LANGUAGES: [string, Record<L, string>][] = [
   ["both", { en: "English and Arabic", ar: T("english-and-arabic") }]];
 const W: Record<string, Record<L, string>> = {
   title: { en: "Set up your content", ar: T("set-up-your-content") },
-  lead: { en: "Tick where you want to post and give each handle. Every post "
-    + "is also shared as a story.", ar: T("tick-where-you-want-to-post") },
+  lead: { en: "Tick where you want to post and give each handle. On "
+    + "Instagram and Facebook, each post is also shared as a "
+    + "story.", ar: T("tick-where-you-want-to-post") },
   platforms: { en: "Platforms", ar: T("platforms") },
   handle: { en: "Handle", ar: T("handle") },
   goal: { en: "Your goal", ar: T("your-goal") },
