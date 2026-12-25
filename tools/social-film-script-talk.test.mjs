@@ -87,8 +87,35 @@ test('a mend that breaks a rule is an event the writer answers', async () => {
   const turns = got.talks[0].turns;
   const answer = turns.filter((x) => x.kind === 'answer').at(-1);
   assert.equal(answer.text, 'I have it and go on from it.');
-  assert.match(turns.find((x) => x.kind === 'event').text, /broke no shots/);
+  assert.ok(turns.some((x) => x.kind === 'event'
+    && /broke no shots/.test(x.text)));
   assert.ok(!turns.some((x) => /The script stands/.test(x.text)));
   // the ruling asks for a mend that never passes: nothing may be paid for
   assert.notDeepEqual(scriptHolds(got), []);
 });
+
+test('a script the buyer faults in nothing is still the director\'s to take',
+  async () => {
+    const s = seats({ write: () => script('Bread by 6.'), content: true });
+    const got = { script: script('Bread by 6.'), base: '',
+      reading: reading(true), talks: [] };
+    await settleScript({ ...s, brief: BRIEF, got });
+    const turns = got.talks[0].turns;
+    assert.equal(turns.at(-1).text, 'I shoot it as written.');
+    assert.match(s.calls.find((c) => c[0] === 'creative-director')[1],
+      /Bread by six/);
+    assert.equal(turns[0].kind, 'event');
+  });
+
+test('the director\'s no holds a script the buyer faults in nothing',
+  async () => {
+    const s = seats({ write: () => script('Bread by 6.'), content: true });
+    const no = { ...s, ask: async (a) => (a.task.includes('Confirm or not')
+      ? { text: '{"settled":false,"words":"Show the loaf."}' } : s.ask(a)) };
+    const got = { script: script('Bread by 6.'), base: '',
+      reading: reading(true), talks: [] };
+    await settleScript({ ...no, brief: BRIEF, got }).catch(() => {});
+    assert.ok(got.talks[0].turns.some((t) => t.text === 'Show the loaf.'));
+    assert.ok(!got.talks[0].turns.some((t) => t.kind === 'confirm'
+      && /Taken/.test(t.text)));
+  });

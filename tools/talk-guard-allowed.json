@@ -32,15 +32,6 @@
     "reason":
       "a scratch record the live run writes itself; it never held a talk" },
   {
-    "file": "tools/lib/build-talk.mjs",
-    "line": "again: async (words, t) => {",
-    "reason":
-      "a handover goes as {event}; anything else is the maker's own reply" },
-  {
-    "file": "tools/lib/gap-handover.mjs",
-    "line": "again: (words) => say(researcher, 'answer',",
-    "reason": "the researcher's own reply; the strings are its task" },
-  {
     "file": "tools/lib/site-approval.mjs",
     "line": "done: true, talks: [], at: approval.at, files: [a.doc] }))],",
     "reason": "a new sign-off record appended to records; none is replaced" },
@@ -65,11 +56,6 @@
     "line": "again: (_open, t) => mend(run, t),",
     "reason": "The turn is the seat's mended lines." },
   {
-    "file": "tools/lib/talk-seats.mjs",
-    "line": "again: mend, ...up, act: mend, save, spent });",
-    "reason":
-      "mend() files a code fact as an event; the words are the maker's own" },
-  {
     "file": "tools/lib/make-signoff.mjs",
     "line": "round: 1, done: true, talks: [],",
     "reason":
@@ -87,17 +73,24 @@
     "line": "await received(talks, {",
     "reason": "settle runs `again` where the ruling does not stand." },
   {
-    "file": "tools/lib/wish-checks.mjs",
-    "line":
-      "answer: JSON.stringify(clientWords(cur)), say, save: held.save,",
-    "reason": "The turn is the writer's own piece, nothing added." },
-  {
-    "file": "tools/lib/wish-checks.mjs",
-    "line": "again: async (words) => set(await mend(cur, [...why, words])),",
-    "reason": "It returns the writer's mended piece alone." },
-  {
     "file": "tools/lib/made-talk.mjs",
     "line": "about: faults.map((f) => f.what).join('; '), read, again,",
     "reason":
-      "again files the maker's own reply; its literals are the task sent" }
+      "again files the maker's own reply; its literals are the task sent" },
+  {
+    "file": "packages/worker-service/src/ads-talk.ts",
+    "line":
+      "?? { creatives: await make(), talks: [], shown: [] };",
+    "reason":
+      "A new record only; kept talks are taken up (ads-talk.test)." },
+  {
+    "file": "packages/host-prod/src/team-talk.ts",
+    "line": "await marketingTeamTalkRun(d.store, client,",
+    "reason":
+      "seats.decide carries the ruling out in the run (team-decide.test)." },
+  {
+    "file": "packages/host-prod/src/team-decide.ts",
+    "line": "await runTeamTalks(d, queue);",
+    "reason":
+      "Returns nothing; team-talk acts on rulings (team-decide.test)." }
 ]

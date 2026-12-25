@@ -6,6 +6,7 @@ import { EYE_QUESTION } from '../eye-question.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from '../atomic-write.mjs';
+import { keepable } from '../talks.mjs';
 import { claudeAsk } from '../claude-ask.mjs';
 import { generateWith } from '../gen-loop-ports.mjs';
 import { loopConfig } from '../gen-loop-config.mjs';
@@ -73,7 +74,7 @@ export async function askSeat(ctx, spec) {
     writeAtomic(`${held}.refused`, text);
     throw e;
   }
-  writeAtomic(held, text);
+  if (keepable(spec.task, text)) writeAtomic(held, text);
   return text;
 }
 
