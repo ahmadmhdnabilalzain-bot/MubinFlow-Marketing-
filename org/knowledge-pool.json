@@ -660,43 +660,43 @@
  "segments": {
   "website/studies": {
    "files": 2637,
-   "bytes": 14803880
+   "bytes": 14804391
   },
   "logo-and-identity/studies": {
    "files": 2121,
-   "bytes": 10654617
+   "bytes": 10655128
   },
   "social-content/studies": {
    "files": 2373,
-   "bytes": 12253769
+   "bytes": 12254280
   },
   "social-campaigns/studies": {
    "files": 2468,
-   "bytes": 12753113
+   "bytes": 12753624
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327785
+   "bytes": 10327946
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5618053
+   "bytes": 5618214
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770163
+   "bytes": 9770588
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6062238
+   "bytes": 6062399
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9854616
+   "bytes": 9855041
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9569838
+   "bytes": 9569999
   },
   "website/order-steps": {
    "files": 54,
@@ -728,11 +728,11 @@
   },
   "pictures-and-video/studies": {
    "files": 840,
-   "bytes": 4903783
+   "bytes": 4904294
   },
   "seo-geo/studies": {
    "files": 712,
-   "bytes": 4064681
+   "bytes": 4065192
   },
   "social-content/rules": {
    "files": 33,
@@ -15035,9 +15035,9 @@
      "needs-method.md": [
       "What this order needs: the method",
       "Use this in every intake chat, for any business...",
-      "fe1aa6017620ca4a",
+      "55f8001ea63d86d1",
       "craft",
-      5532
+      5571
      ],
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
@@ -15157,9 +15157,9 @@
       "index.md": [
        "Website discovery: the meeting, held by you",
        "Verified: 2026-12-16",
-       "02896c8ee964237a",
+       "c790006b1c1f31c9",
        "studies",
-       5444
+       5255
       ],
       "new-site.md": [
        "Discovery for a new site: the client has none",
@@ -15178,9 +15178,9 @@
       "staged-questions.md": [
        "Staged questions: the owner's set for each service",
        "Verified: 2026-12-18",
-       "a7cc97c016af1f20",
+       "7fab81ad7771c6c3",
        "studies",
-       2644
+       3344
       ],
       "upgrade.md": [
        "Discovery for an upgrade: the client has a site",
@@ -15379,9 +15379,9 @@
      "lead-a-non-marketer.md": [
       "Playbook: lead a client who is not a marketer",
       "The intake is thin, vague or full of wrong or b...",
-      "bcadde1fa36c10f0",
+      "25c419c558240224",
       "craft",
-      2241
+      2363
      ],
      "platform-setup-and-audit.md": [
       "Playbook: platform set-up and tracking audit, b...",
@@ -34103,10 +34103,10 @@
     ],
     "adapter.md": [
      "The product's adapter",
-     "Verified: 2026-12-14 (against packages/public-p...",
-     "5a4971a1ccf6ddd6",
+     "Verified: 2026-12-25 (against packages/public-p...",
+     "b69f108292d37df5",
      "craft",
-     6602
+     6866
     ],
     "bulk-and-pagination.md": [
      "Bulk and pagination",

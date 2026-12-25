@@ -6,6 +6,7 @@ import {
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingIntakeLine, marketingIntakeOpen } from "./intake-lines";
+import { marketingPathWords } from "./service-order";
 
 const RECORD: Record<string, string> = {
   references: "example sites you like, or a style you pick",
@@ -23,8 +24,14 @@ export async function marketingListMissing(
   if (!r.ok || (order !== undefined && r.record.order !== order)) {
     return [`the ${name} questions, not yet answered`];
   }
-  const out = marketingIntakeOpen(r.record).map((f) => RECORD[f]
-    ?? marketingIntakeLine(service, f)?.what ?? f);
+  const out = marketingIntakeOpen(r.record).map((f) => {
+    const q = marketingIntakeLine(service, f);
+    const what = RECORD[f] ?? q?.what ?? f;
+    // a line that waits for a logo says the way there, told at once
+    return q?.waitsFor === undefined ? what
+      : `${[what].flat().join(" ")} (with no logo yet: ${
+        marketingPathWords([service], { logo: false, site: false })})`;
+  });
   if (!r.record.confirmedAt) {
     out.push(`your confirmation of the ${name} answers`);
   }
