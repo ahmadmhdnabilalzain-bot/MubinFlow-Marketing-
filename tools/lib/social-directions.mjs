@@ -3,7 +3,8 @@
 // each with one line on why it would catch their buyer, and the one we
 // would pick. The client taps one or says what they would rather.
 import { gateClientText } from './owner-terms-gate.mjs';
-import { received } from './talk-seat.mjs';
+import { bossTalk, received } from './talk-seat.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { talkProblems } from './talks.mjs';
 
 const TASK = 'You plan one campaign for a business in the United Arab '
@@ -49,7 +50,11 @@ export function parseDirections(text) {
 /** `ask` is the metered seat call; one more try when the first answer
  * is not three different directions. */
 export async function makeDirections({ ask, model, brief, say, talks = [],
-  save }) {
+  save, order }) {
+  // the talk on file comes before new directions: only its word is asked
+  await unfinished({ talks, save, order, matter: 'direction/campaign',
+    of: (t) => t.id.startsWith('direction/campaign#'),
+    material: () => 'the three directions on the talk', ...bossTalk(say) });
   const three = async (asked) => {
     let why = '';
     for (let tries = 0; ; tries++) {

@@ -105,7 +105,7 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     directions: async (c, o) => makeDirections({ model,
       brief: await briefOf(c, o),
       ask: seat(c, 'marketing-strategist', 'social-direction', o),
-      say: talkSay(c, o), ...orderTalks(base, c, o) }),
+      say: talkSay(c, o), ...orderTalks(base, c, o), order: o }),
     /** What makes the piece be refused before the client sees it. */
     wishFaults: async (c, o, piece) => refuseByWishes({ model, piece,
       wishes: liveWishes(await readBook(profile, c)),
