@@ -95,8 +95,10 @@ export const NEW_FLOOR = [{ field: "contact", value: "Mariam, 0501234567" },
   { field: "pages", value: "One landing page" },
   { field: "domain", value: "Not yet" },
   { field: "launch", value: "1 February" },
+  { field: "enquiryEmail", value: "none" },
+  { field: "enquiryWhatsapp", value: "none" },
+  { field: "callPhone", value: "none" },
   { field: "publicDetails", value: "Not given; no shop to visit" },
-  { field: "enquiries", value: "WhatsApp, answered by Mariam" },
   { field: "licence", value: "Trade licence number shown as given" }];
 /** The same, for a client that has the site SITE. */
 export const UPGRADE_FLOOR = NEW_FLOOR.map((f) => f.field === "site"

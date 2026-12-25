@@ -1266,12 +1266,6 @@
     "Who buys from you, exactly: what kind of person or company, ",
     "and who decides? A few words or a voice note is enough."
    ],
-   "q.enquiries": [
-    "Where should enquiries from the site's forms go? Give an ",
-    "e-mail address, and a WhatsApp number if you want it as the ",
-    "site's WhatsApp button. With no e-mail address they go to your ",
-    "account's e-mail. Who answers them?"
-   ],
    "q.notReady": [
     "Is anything not ready yet that we must not talk about? ",
     "Say nothing if all is ready."
@@ -1291,9 +1285,21 @@
     "paid on delivery."
    ],
    "q.publicDetails": [
-    "What phone number, e-mail, address and opening hours should your ",
-    "site show customers? With no office, or anything you want left ",
-    "off, say so: we show only what you give."
+    "What else may your site show customers: a public e-mail, your ",
+    "address, your opening hours? With no office, or anything you ",
+    "want left off, say so: we show only what you give."
+   ],
+   "q.enquiryEmail": [
+    "Which e-mail address should receive the enquiries from your ",
+    "site's forms? Say none and they go to your account's e-mail."
+   ],
+   "q.enquiryWhatsapp": [
+    "Which WhatsApp number should the site's button open? Say none ",
+    "for no button."
+   ],
+   "q.callPhone": [
+    "Which phone number should customers call? It is shown on the ",
+    "site. Say none to show no number."
    ]
   },
   "fx-marquee": {

@@ -24,10 +24,12 @@ const floor = (lang: Lang) => [
   { field: "whyUs", value: "Fresh, made to order, same-day delivery" },
   { field: "feel", value: "warm, trustworthy and approachable" },
   { field: "pages", value: "Home, shop, about, contact" },
-  { field: "tools", value: "WhatsApp" },
   { field: "domain", value: "Not yet" },
   { field: "launch", value: "Sunday 3 January" },
-  { field: "enquiries", value: "WhatsApp, answered by Noor" },
+  { field: "enquiryEmail", value: "none" },
+  { field: "enquiryWhatsapp", value: "none" },
+  { field: "callPhone", value: "none" },
+  { field: "publicDetails", value: "Not given; no shop to visit" },
   { field: "licence", value: "Trade licence number shown as given" }];
 export const LIST = ["4 pages: home, shop, about, contact",
   "English and Arabic", "WhatsApp order link"];

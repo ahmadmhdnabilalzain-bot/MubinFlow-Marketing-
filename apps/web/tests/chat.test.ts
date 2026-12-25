@@ -15,9 +15,12 @@ import { ASKED, DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 const C = "demo-bakery";
 const FLOOR = ["contact", "site", "offer", "action", "whyUs",
-  "feel", "pages", "language", "domain", "launch", "publicDetails", "enquiries",
+  "feel", "pages", "language", "domain", "launch",
+  "enquiryEmail", "enquiryWhatsapp", "callPhone",
+  "publicDetails",
   "licence"].map((field) => ({ field,
-  value: field === "site" ? "none" : `answer for ${field}` }))
+  value: field === "site" || /^(enquiry|callPhone)/.test(field) ? "none"
+    : `answer for ${field}` }))
   .concat(ASKED);
 const LIST = ["1 landing page", "WhatsApp link"];
 // what the real agent works out and sends (LEDGER 5bw)

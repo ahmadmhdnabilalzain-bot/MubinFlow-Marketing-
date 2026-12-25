@@ -144,7 +144,7 @@ test('the brief invents no audience and the sheet no suite', async () => {
 
 test("another order's or an unconfirmed intake meets no need", async () => {
   const good = { order: 'a', signedBy: 'x', clientConfirmedAt: '2026-01-01',
-    floor: { domain: { value: 'a.test' }, enquiries: { value: 'Form' } } };
+    floor: { domain: { value: 'a.test' }, enquiryEmail: { value: 'none' } } };
   const met = (intake) => {
     const file = path.join(tmp(), 'intake.json');
     fs.writeFileSync(file, JSON.stringify(intake));

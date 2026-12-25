@@ -37,7 +37,7 @@ export const MET_BY = {
     { source: 'picked concept', field: 'picks or ownerPick.ids',
       holds: (o) => list(o.picks).length > 0
         || list(o.ownerPick?.ids).length > 0 }],
-  'access-checklist': [floor('domain'), floor('enquiries')],
+  'access-checklist': [floor('domain'), floor('enquiryEmail')],
   'agency-recommendation': [
     { source: 'confirmed deliverables', field: 'deliverables.confirmedAt',
       holds: (_o, i) => said(i?.deliverables?.confirmedAt) },

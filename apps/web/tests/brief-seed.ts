@@ -12,7 +12,9 @@ export const LIST = ["A website of five pages in English and Arabic",
   "A booking form that reaches you on WhatsApp",
   "Photography direction for every page"];
 const FLOOR = ["contact", "site", "offer", "action", "whyUs", "feel",
-  "pages", "language", "domain", "launch", "publicDetails", "enquiries",
+  "pages", "language", "domain", "launch",
+  "enquiryEmail", "enquiryWhatsapp", "callPhone",
+  "publicDetails",
   "licence"].map((field) => ({ field, value:
     field === "site" ? "none"
       : field === "pages" ? "Home, Menu, Our story, Gallery, Contact"
@@ -20,7 +22,8 @@ const FLOOR = ["contact", "site", "offer", "action", "whyUs", "feel",
           : field === "whyUs" ? "The finest bakery in Dubai, known for "
             + "its sourdough across the whole city"
             : field === "feel" ? "Warm, confident and generous"
-              : `answer for ${field}` })).concat(ASKED);
+              : /^(enquiry|callPhone)/.test(field) ? "none"
+                : `answer for ${field}` })).concat(ASKED);
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
   way: "known" as const, status: "met" as const }];

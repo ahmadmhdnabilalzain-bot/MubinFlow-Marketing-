@@ -13,7 +13,7 @@ import { MET_BY, agencySigned, metFromSources, recordMet,
 
 const INTAKE = { order: 'demo', signedBy: 'client-onboarding',
   clientConfirmedAt: '2026-01-01', floor: { domain: { value: 'example.test' },
-  enquiries: { value: 'A form' } }, deliverables: {
+  enquiryEmail: { value: 'none' } }, deliverables: {
   confirmedAt: '2026-01-01', list: ['A website'] } };
 
 /** An order with every source standing, after `cut` removes one. */
@@ -33,7 +33,7 @@ const CUTS = {
   'businessRead.file': (o) => { delete o.businessRead; },
   'picks or ownerPick.ids': (o) => { delete o.ownerPick; },
   'floor.domain.value': (_o, i) => { delete i.floor.domain; },
-  'floor.enquiries.value': (_o, i) => { delete i.floor.enquiries; },
+  'floor.enquiryEmail.value': (_o, i) => { delete i.floor.enquiryEmail; },
   'deliverables.confirmedAt': (_o, i) => {
     delete i.deliverables.confirmedAt; },
   'deliverables.list': (_o, i) => { i.deliverables.list = []; },

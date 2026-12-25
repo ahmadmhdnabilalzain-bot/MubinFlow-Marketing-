@@ -19,12 +19,12 @@ function orderWith(floor) {
 }
 
 test('a read that calls an answered form inbox unknown is refused', () => {
-  const o = orderWith({});
+  const o = orderWith({ enquiryEmail: { value: 'desk@sample.ae' } });
   const bad = 'Business: a bakery\nForm inbox: Not known: ask the client.';
   const f = carriedFaults(o, bad);
   assert.equal(f.length, 1);
-  assert.match(f[0], /enquiries/);
-  assert.match(f[0], /WhatsApp, Mariam/);
+  assert.match(f[0], /enquiryEmail/);
+  assert.match(f[0], /desk@sample\.ae/);
 });
 
 test('a read that states the answer passes', () => {
@@ -34,13 +34,14 @@ test('a read that states the answer passes', () => {
 
 test('an unanswered field may be not known', () => {
   const at = '2026-12-16T09:00:00.000Z';
-  const o = orderWith({ enquiries: { value: '', at } });
+  const o = orderWith({ enquiryEmail: { value: '', at } });
   assert.deepEqual(carriedFaults(o, 'Form inbox: Not known: ask'), []);
 });
 
 test('the agent is handed the answers to carry', () => {
-  const t = carriedText(orderWith({}));
-  assert.match(t, /enquiries: WhatsApp, Mariam/);
+  const t = carriedText(orderWith({ enquiryEmail: {
+    value: 'desk@sample.ae' } }));
+  assert.match(t, /enquiryEmail: desk@sample\.ae/);
   assert.match(t, /never `Not known:`/);
 });
 

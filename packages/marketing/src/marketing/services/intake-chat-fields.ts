@@ -14,6 +14,7 @@ import {
   marketingDeliverablesHash, marketingIntakeFieldsFor, marketingIntakeSet,
 } from "./intake-chat-sets";
 import { marketingNeedsProblems } from "./intake-needs";
+import { marketingWayProblems } from "./intake-public";
 
 /** Text made safe for a record: no control or direction marks, one
  * line. Words are kept whole (4za): `max` is only for an id, or for a
@@ -115,7 +116,7 @@ export function marketingChatProblems(st: MarketingIntakeChatState,
     out.push(...marketingPositioningProblems(st));
   }
   out.push(...marketingNeedsProblems(st));
-  const g = guardrailProblems(st);
+  const g = [...guardrailProblems(st), ...marketingWayProblems(st)];
   out.push(...(beforeConfirm && st.deliverables !== undefined
     ? g.filter((p) => !p.includes("confirming word")) : g));
   if (!need.brandSource) {

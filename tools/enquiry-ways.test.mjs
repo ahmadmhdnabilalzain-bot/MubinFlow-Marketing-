@@ -6,40 +6,43 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { buttonFaults, enquiryWays, enquiryWaysOf }
-  from './lib/enquiry-ways.mjs';
+import { buttonFaults, enquiryWaysOf } from './lib/enquiry-ways.mjs';
 import { inboxOf } from './lib/launch-print.mjs';
 
-test('a named address and number are read; nothing else is', () => {
-  assert.deepEqual(enquiryWays('Sales@Sample.ae and WhatsApp '
-    + '050 123 4567, Mariam answers'),
-  { email: 'sales@sample.ae', whatsapp: '971501234567' });
-  for (const n of ['+971 50 123 4567', '00971501234567', '971501234567']) {
-    assert.equal(enquiryWays(`WhatsApp ${n}`).whatsapp, '971501234567', n);
-  }
-  assert.equal(enquiryWays('واتساب 0501234567').whatsapp, '971501234567');
-  for (const none of ['WhatsApp, Mariam', 'call 050 123 4567', 'our CRM',
-    'WhatsApp +44 20 7946 0958', '', null]) {
-    assert.deepEqual(enquiryWays(none), { email: null, whatsapp: null },
-      String(none));
-  }
-});
-
-function orderWith(words) {
+function orderWith(floor, list, more = {}) {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ew-')),
     'intake.json');
+  const values = Object.fromEntries(Object.entries(floor)
+    .map(([k, value]) => [k, { value }]));
   fs.writeFileSync(file, JSON.stringify({ order: 'sample-co',
     signedBy: 'Owner', clientConfirmedAt: '2026-12-25T10:00:00+04:00',
-    floor: { enquiries: { value: words } } }));
+    floor: values, deliverables: { list }, ...more }));
   return { client: 'sample-co', intake: { kind: 'chat', file } };
 }
 
-test('the signed intake\'s answer is the launch inbox', () => {
-  const named = orderWith('Send them to desk@sample.ae');
-  assert.equal(enquiryWaysOf(named).email, 'desk@sample.ae');
+const FLOOR = { enquiryEmail: 'desk@sample.ae',
+  enquiryWhatsapp: '+971557654321', callPhone: '+97141234567' };
+const LINE = 'Enquiries go to desk@sample.ae; WhatsApp 055 765 4321; '
+  + 'calls 04 123 4567';
+
+test('each way is read from its own confirmed field', () => {
+  const named = orderWith(FLOOR, ['A website', LINE]);
+  assert.deepEqual(enquiryWaysOf(named), { email: 'desk@sample.ae',
+    whatsapp: '971557654321', phone: '97141234567' });
   assert.equal(inboxOf(named, { SITE_FORM_INBOX: 'team@host.ae' }),
     'desk@sample.ae');
-  assert.equal(inboxOf(orderWith('WhatsApp, Mariam'), {}), null);
+});
+
+test('what the client did not confirm, or said none to, counts for '
+  + 'nothing', () => {
+  const nothing = { email: null, whatsapp: null, phone: null };
+  const unseen = orderWith(FLOOR, ['A website']);
+  assert.deepEqual(enquiryWaysOf(unseen), nothing);
+  assert.equal(inboxOf(unseen, {}), null);
+  const unsigned = orderWith(FLOOR, [LINE], { clientConfirmedAt: '' });
+  assert.deepEqual(enquiryWaysOf(unsigned), nothing);
+  assert.deepEqual(enquiryWaysOf(orderWith({ enquiryEmail: 'none',
+    enquiryWhatsapp: 'none', callPhone: 'none' }, ['A website'])), nothing);
 });
 
 test('the named number must be the site\'s button, and the only one', () => {
@@ -66,8 +69,8 @@ test('4wf: no question offers 4K or asks what code cannot give', () => {
 });
 
 test('the client is told where enquiries go with no address', () => {
-  assert.match(said(questions.find((q) => q.id === 'enquiries')),
-    /With no e-mail address they go to your account's e-mail/);
+  assert.match(said(questions.find((q) => q.id === 'enquiryEmail')),
+    /Say none and they go to your account's e-mail/);
 });
 
 test('before payment, a shop\'s orders are said to be paid on delivery',

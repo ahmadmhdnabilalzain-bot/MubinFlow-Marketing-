@@ -17,7 +17,7 @@ import {
   marketingChatAddress, marketingChatClean, marketingChatKeep,
   marketingChatMissing, marketingChatScenario,
 } from "./intake-chat-fields";
-import { marketingPublicProblems } from "./intake-public";
+import { marketingWayTaken } from "./intake-public";
 import { marketingIntakeKnown } from "./intake-chat-sets";
 import {
   marketingPositioningTaken, marketingPositioningUnshown,
@@ -130,10 +130,9 @@ function floorOf(st: MarketingIntakeChatState,
         floor["site"] = { value: a, at };
       }
     } else {
-      const made = f.field === "publicDetails"
-        ? marketingPublicProblems(st, v) : [];
-      if (made.length > 0) problems.push(...made);
-      else floor[f.field] = { value: v, at };
+      const w = marketingWayTaken(st, f.field, v);
+      if (w.problems.length > 0) problems.push(...w.problems);
+      else floor[f.field] = { value: w.value, at };
     }
   }
   return { floor, problems, site };

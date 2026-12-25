@@ -95,7 +95,7 @@ it("the website asks the owner's questions in the owner's order", () => {
   expect(q[2]).toContain("pages");
   expect(q[2]).not.toContain("tools");
   expect(q[3]).toEqual(["domain", "traffic", "maintainer", "launch",
-    "publicDetails", "enquiries"]);
+    "enquiryEmail", "enquiryWhatsapp", "callPhone", "publicDetails"]);
   expect(q[4]).toEqual(["licence"]);
   const feel = marketingIntakeSet("website").stages[1]!.questions[1]!;
   expect(feel.choices).toHaveLength(3);

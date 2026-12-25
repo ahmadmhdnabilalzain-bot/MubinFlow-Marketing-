@@ -1,35 +1,36 @@
-// Where the client said enquiries must arrive (website intake, the
-// `enquiries` answer). A valid e-mail address named there is where the
-// forms' mail goes; a named WhatsApp number is the site's button. With
-// no address the mail goes to the account's e-mail.
+// Where the client said enquiries must go (website intake): a field
+// each for the receiving e-mail, the WhatsApp number and the phone for
+// calls, already one value apiece. A value counts only when it stands
+// in the list the client confirmed. With no e-mail the forms' mail goes
+// to the account's.
 import { intakeFile } from './need-sources.mjs';
 
-const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+/;
-const WHATSAPP = /whats\s?app|wa\.me|واتس\s?اب/i;
-const PHONE = /(\+|\b00)?\d[\d\s().-]{6,}\d/g;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const digits = (s) => s.replace(/\D/g, '');
 
-/** A UAE number as wa.me takes it (971...), or null. */
-function uae(run) {
-  const d = run.replace(/\D/g, '').replace(/^00/, '');
-  const n = /^0\d{8,9}$/.test(d) ? `971${d.slice(1)}` : d;
-  return /^971[2-9]\d{7,8}$/.test(n) ? n : null;
+/** The confirmed value of a field, or null: unset, "none" or unseen. */
+function confirmed(i, field, shape, spelt) {
+  const v = i?.floor?.[field]?.value;
+  if (!i?.clientConfirmedAt || typeof v !== 'string' || !shape.test(v)) {
+    return null;
+  }
+  const seen = (i.deliverables?.list ?? []).some((l) =>
+    spelt(l).includes(spelt(v).replace(/^971/, '')));
+  return seen ? v : null;
 }
 
-/** { email, whatsapp } named in the client's words; null: not named. */
-export function enquiryWays(words) {
-  const t = String(words ?? '');
-  const email = EMAIL.exec(t)?.[0].toLowerCase() ?? null;
-  const rest = t.replace(EMAIL, ' ');
-  const whatsapp = WHATSAPP.test(rest)
-    ? (rest.match(PHONE) ?? []).map(uae).find(Boolean) ?? null : null;
-  return { email, whatsapp };
-}
+/** A line's digits, so a number reads the same spaced or with 0. */
+const numberText = (s) => digits(String(s).replace(/\(0\)/g, ''));
 
-/** The same, read from the order's signed intake. */
 export function enquiryWaysOf(order) {
   const i = intakeFile(order);
-  const v = i?.floor?.enquiries?.value ?? i?.enquiries;
-  return enquiryWays(typeof v === 'string' ? v : v?.value);
+  const phone = (f) => {
+    const v = confirmed(i, f, /^\+?\d{6,15}$/, numberText);
+    return v && digits(v);
+  };
+  return { email: confirmed(i, 'enquiryEmail', EMAIL,
+    (s) => String(s).toLowerCase()),
+  whatsapp: phone('enquiryWhatsapp'), phone: phone('callPhone') };
 }
 
 const LINK = /(?:wa\.me\/|api\.whatsapp\.com\/send\?phone=)\+?(\d+)/g;

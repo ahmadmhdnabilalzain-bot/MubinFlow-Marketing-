@@ -41,8 +41,9 @@ describe("a Dubai clinic start-up", () => {
         floor: FLOOR([["pages", "Home, treatments, team, contact"],
           ["language", "English and Arabic"],
           ["domain", "Not yet"], ["launch", "1 March"],
-          ["publicDetails", "not given"],
-          ["enquiries", "WhatsApp, answered by the front desk"]]) }),
+          ["enquiryEmail", "none"],
+          ["enquiryWhatsapp", "none"], ["callPhone", "none"],
+          ["publicDetails", "not given"]]) }),
       () => ({ say: `Here is what we deliver: ${READBACK} Press Approve `
         + "or say yes.",
       floor: FLOOR([["licence", "DHA licence shown as given"]]),

@@ -31,7 +31,7 @@ test('the answer reaches the facts the copywriter and builder read', () => {
   assert.equal(publicOf(order), GIVEN);
   assert.equal(factsOf(order).publicDetails, GIVEN);
   assert.match(publicNote(GIVEN), /04 123 4567/);
-  assert.match(RULES, /only as `publicDetails` gives them/);
+  assert.match(RULES, /only as `publicDetails`, `callPhone`/);
 });
 
 test('what was given is shown in any spelling; nothing else is', () => {
@@ -55,7 +55,7 @@ test('the named WhatsApp button stands; an unasked order is not judged',
   });
 
 test('the copywriter\'s page is refused for a number not given', () => {
-  const f = { publicDetails: 'not given', enquiries: 'email', live: [],
+  const f = { publicDetails: 'not given', live: [],
     products: [], client: 'Sample Co', languages: ['en'],
     concept: { headline: { en: 'Bread' } } };
   const faults = englishFaults('About', f)({ heading: 'About us',
@@ -70,13 +70,14 @@ test('the website set asks it, and requires it, before payment', () => {
   const q = web.stages.flatMap((s) => s.questions)
     .find((x) => x.id === 'publicDetails');
   assert.equal(q.required, true);
-  assert.match(q.en.join(' '), /phone number, e-mail, address and opening/);
+  assert.match(q.en.join(' '),
+    /public e-mail, your address, your opening hours/);
 });
 
 test('the account\'s own phone or e-mail is never shown unless public', () => {
   const order = orderWith({ publicDetails: { value: 'not given' },
     contact: { value: 'Sample Co, +971501112222' },
-    enquiries: { value: 'desk@account.example' } });
+    enquiryEmail: { value: 'none' } });
   const f = factsOf(order);
   for (const page of ['<a href="tel:+971501112222">call</a>',
     '<p>desk@account.example</p>']) {

@@ -22,7 +22,6 @@ import { BLOCK, H1_WORDS } from './aims.mjs';
 import { BLOCK_SHAPES } from './site-build/blocks/index.mjs';
 import { textOf } from './site-page-text.mjs';
 import { PUBLIC_RULE, publicFaults } from './public-details.mjs';
-import { enquiryWays } from './enquiry-ways.mjs';
 
 export const ROLE = 'copywriter';
 export const RULES = 'Write website copy for a UAE business. Use only '
@@ -111,7 +110,9 @@ export const arabicFirstTask = (page, f) => `Page "${page}". Write it in `
 
 /** Contact details in `text` the client did not give for the pages. */
 const contactFaults = (f, field, text) => publicFaults(text,
-  f.publicDetails, enquiryWays(f.enquiries).whatsapp)
+  f.publicDetails === undefined ? undefined
+    : [f.publicDetails, f.callPhone && `+${f.callPhone}`].join(' '),
+  f.enquiryWhatsapp)
   .map((fault) => ({ field, fault }));
 
 export function englishFaults(page, f) {

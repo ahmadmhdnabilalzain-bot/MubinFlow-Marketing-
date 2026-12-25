@@ -24,11 +24,19 @@ import {
   marketingDossierFor,
 } from '../../packages/contract/src/marketing-dossier-read.ts';
 import { answeredLanguages, wants } from './scope-languages.mjs';
+import { enquiryWaysOf } from './enquiry-ways.mjs';
 
 const PROFILE_ROOM = 12_000;
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const val = (i, k) => i?.floor?.[k]?.value ?? '';
+
+/** What the pages may show, and the confirmed ways to the business. */
+function waysFacts(order, intake) {
+  const { whatsapp, phone } = enquiryWaysOf(order);
+  return { publicDetails: intake?.floor?.publicDetails?.value,
+    enquiryWhatsapp: whatsapp, callPhone: phone };
+}
 
 /** The pages the client confirmed: the first sentence of `pages`. */
 export function pagesOf(intake) {
@@ -175,8 +183,7 @@ function signedFacts(order) {
       Projects: OWN_POSITIONING.Projects } } : {}),
     language: val(intake, 'language'),
     licence: val(intake, 'licence'), domain: val(intake, 'domain'),
-    enquiries: val(intake, 'enquiries'),
-    publicDetails: intake?.floor?.publicDetails?.value,
+    ...waysFacts(order, intake),
     contact: val(intake, 'contact'), launch: val(intake, 'launch'),
     deliverables: list(intake?.deliverables?.list),
     ...profileOf(order),

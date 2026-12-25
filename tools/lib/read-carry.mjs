@@ -9,7 +9,9 @@ import path from 'node:path';
 /** Answers the read must carry, with the words a read line about it
  * would use (a line that says `Not known` and uses one is a fault). */
 const CARRIED = {
-  enquiries: /enquir|inbox|\bforms?\b|\bleads?\b/i,
+  enquiryEmail: /enquir|inbox|\bforms?\b|\bleads?\b/i,
+  enquiryWhatsapp: /whatsapp/i,
+  callPhone: /\bcalls? (phone|number)/i,
   contact: /contact|phone|number|email|whatsapp/i,
   launch: /launch|(?:site|website|domain) go-live|(?<!go-)live date|deadline/i,
   domain: /domain/i,

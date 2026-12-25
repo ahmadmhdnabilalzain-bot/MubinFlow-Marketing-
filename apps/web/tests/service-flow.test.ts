@@ -38,7 +38,8 @@ const floorOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
   return [...f.required, ...f.optional].map((field) => ({ field,
     value: field === "site" ? "none"
-      : field === "notReady" ? "nothing" : `answer for ${field}` }));
+      : field === "notReady" ? "nothing" : /^(enquiry|callPhone)/.test(field)
+      ? "none" : `answer for ${field}` }));
 };
 const peopleFor = (service: MarketingIntakeService): ChatPeople => {
   let n = 0;

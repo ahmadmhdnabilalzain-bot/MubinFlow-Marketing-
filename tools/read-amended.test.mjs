@@ -43,7 +43,7 @@ function orderWith(floor) {
 }
 
 test('only what follows "Not known" is unknown (carried answers)', () => {
-  const o = orderWith({ enquiries: { value:
+  const o = orderWith({ enquiryEmail: { value:
     'Form requests go to the inbox; address set at build time.' },
   contact: { value: 'The team, through this order' } });
   const ok = [
@@ -56,7 +56,7 @@ test('only what follows "Not known" is unknown (carried answers)', () => {
 });
 
 test('a label or another thing\'s go-live is not an answered field', () => {
-  const o = orderWith({ enquiries: { value: 'Form requests go to the inbox' },
+  const o = orderWith({ enquiryEmail: { value: 'Forms go to the inbox' },
     launch: { value: 'No fixed date; after the client approves' } });
   const t = ['5. Leaders: Not known: no rival scan has been done.',
     '8. Open: Not known: the Marketing app go-live date (ask the owner).',

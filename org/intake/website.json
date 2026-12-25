@@ -284,26 +284,44 @@
      ]
     },
     {
+     "id": "enquiryEmail",
+     "field": "enquiryEmail",
+     "required": true,
+     "source": "client-onboarding/library/discovery/new-site.md",
+     "en": [
+      "Which e-mail address should receive the enquiries from your",
+      "site's forms? Say none and they go to your account's e-mail."
+     ]
+    },
+    {
+     "id": "enquiryWhatsapp",
+     "field": "enquiryWhatsapp",
+     "required": true,
+     "source": "client-onboarding/library/discovery/new-site.md",
+     "en": [
+      "Which WhatsApp number should the site's button open? Say none",
+      "for no button."
+     ]
+    },
+    {
+     "id": "callPhone",
+     "field": "callPhone",
+     "required": true,
+     "source": "client-onboarding/library/discovery/new-site.md",
+     "en": [
+      "Which phone number should customers call? It is shown on the",
+      "site. Say none to show no number."
+     ]
+    },
+    {
      "id": "publicDetails",
      "field": "publicDetails",
      "required": true,
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
-      "What phone number, e-mail, address and opening hours should your",
-      "site show customers? With no office, or anything you want left",
-      "off, say so: we show only what you give."
-     ]
-    },
-    {
-     "id": "enquiries",
-     "field": "enquiries",
-     "required": true,
-     "source": "client-onboarding/library/discovery/index.md",
-     "en": [
-      "Where should enquiries from the site's forms go? Give an",
-      "e-mail address, and a WhatsApp number if you want it as the",
-      "site's WhatsApp button. With no e-mail address they go to your",
-      "account's e-mail. Who answers them?"
+      "What else may your site show customers: a public e-mail, your",
+      "address, your opening hours? With no office, or anything you",
+      "want left off, say so: we show only what you give."
      ]
     }
    ]
