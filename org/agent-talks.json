@@ -31,13 +31,17 @@
     "file": "packages/marketing/src/marketing/services/toolhost-consult.ts",
     "name": "marketingToolTalkClose"
    }},
-  {"id": "hand-over", "road": "app", "gate": "app", "built": false,
+  {"id": "hand-over", "road": "app", "gate": "app", "built": true,
    "opener": "the receiver of a version", "answerer": "the maker of it",
    "confirm": "the receiver: received and usable, or a question back",
    "sites": [
+    "packages/marketing/src/marketing/services/talks-a.ts",
     "packages/marketing/src/marketing/services/orchestrator-tasks.ts",
     "packages/marketing/src/marketing/services/orchestrator-run.ts"
-   ]},
+   ], "proof": {
+    "file": "packages/marketing/src/marketing/services/toolhost-consult.ts",
+    "name": "marketingToolTalkClose"
+   }},
   {"id": "review-point", "road": "app", "gate": "app", "built": false,
    "opener": "the reviewer", "answerer": "the maker",
    "confirm": "the reviewer closes each point and note",
