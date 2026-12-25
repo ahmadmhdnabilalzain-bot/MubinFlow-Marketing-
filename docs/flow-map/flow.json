@@ -7503,7 +7503,7 @@
       "id": "client-onboarding",
       "path": "skills/client-onboarding",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 4,
         "frameworks": 27,
@@ -7573,7 +7573,7 @@
       "id": "copywriter",
       "path": "skills/copywriter",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 7,
         "frameworks": 38,
@@ -7610,7 +7610,7 @@
       "id": "creative-director",
       "path": "skills/creative-director",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 8,
         "frameworks": 50,
@@ -8072,7 +8072,7 @@
       "id": "film-editor",
       "path": "skills/film-editor",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 5,
         "frameworks": 26,
@@ -8152,7 +8152,7 @@
       "id": "graphic-designer",
       "path": "skills/graphic-designer",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 2,
         "frameworks": 48,
@@ -8250,7 +8250,7 @@
       "id": "marketing-strategist",
       "path": "skills/marketing-strategist",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 5,
         "frameworks": 49,

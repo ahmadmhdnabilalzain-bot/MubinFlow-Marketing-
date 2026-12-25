@@ -2,18 +2,18 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"399b24eaa2",
+   "hash":"ced5e6f13b",
    "tags":[
-   "reads","playbooks","framework","shot","work","checked","product",
-   "pass"
+   "reads","playbooks","framework","shot","work","pass","checked",
+   "product"
   ],"sections":[
-   [14,1,"Compositor"],
+   [14,1,"Compositing"],
    [20,2,"Role in brief"],
-   [36,2,"Operating principles"],
-   [61,2,"Definition of done"],
-   [71,2,"Acting alone"],
-   [89,2,"Escalate"],
-   [109,2,"Router"]
+   [34,2,"Operating principles"],
+   [59,2,"Definition of done"],
+   [69,2,"Acting alone"],
+   [87,2,"Escalate"],
+   [107,2,"Router"]
   ]},
   {"file":
    "sources.md",
@@ -149,14 +149,14 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"49c1ba9be0",
+   "hash":"f773f2c9a1",
    "tags":[
    "tools","track","draft","work","agent","engine","file","finished"
   ],"sections":[
-   [1,1,"Tools of the compositor"],
+   [1,1,"Tools of the composite pass"],
    [10,2,"The edit bench (this repository)"],
    [29,2,"FFmpeg filters (draft engine, host program)"],
-   [48,2,"Desk compositors (knowledge; we hold no seat)"],
+   [48,2,"Desk compositing artists (knowledge; we hold no seat)"],
    [85,2,"Services (a model, a hosted API)"],
    [98,2,"Measures from frames"],
    [116,2,"File and colour handling"],
@@ -167,12 +167,12 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"473d6f031f",
+   "hash":"d9d8aa11b8",
    "tags":[
    "plate","light","product","shadows","real","compositing","dress",
    "edge"
   ],"sections":[
-   [1,1,"The UAE angle for the compositor"],
+   [1,1,"The UAE angle for compositing"],
    [11,2,"Light and place"],
    [36,2,"Dress and people"],
    [63,2,"Marks, flags and places"],
@@ -196,11 +196,11 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"7a62d346e3",
+   "hash":"cb6a1140c9",
    "tags":[
-   "file","frame","shot","every","frames","limits","work","character"
+   "file","frame","shot","pass","every","frames","limits","work"
   ],"sections":[
-   [1,1,"Checklist: before the composite pass goes to the Film E…"],
+   [1,1,"Checklist: before the composite pass goes to your edit …"],
    [5,2,"Authority"],
    [13,2,"Each shot with work"],
    [31,2,"Truth"],
@@ -210,9 +210,9 @@
   ]},
   {"file":
    "review-check.md",
-   "hash":"0d8cf8abca",
+   "hash":"816f89d19c",
    "tags":[
-   "frame","asset","reads","right","edge","look","written","cent"
+   "frame","asset","reads","right","composite","edge","look","written"
   ],"sections":[
    [1,1,"Checklist: reviewing a composite"],
    [11,2,"At normal speed, phone size"],
@@ -225,7 +225,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-composite-pass.md",
-   "hash":"4cb382f33d",
+   "hash":"bac6f5199c",
    "tags":[
    "frames","reads","generated","panel","rejected","shots","tracked",
    "patch"
@@ -234,7 +234,7 @@
    [15,2,"Shots"],
    [70,2,"Alternatives rejected"],
    [94,2,"Open items"],
-   [99,2,"Hand-off"]
+   [100,2,"Hand-off"]
   ]},
   {"file":
    "mawj-vendor-package.md",
@@ -261,7 +261,7 @@
   ]},
   {"file":
    "rimal-composite-pass.md",
-   "hash":"b3c8841eb9",
+   "hash":"03bb151158",
    "tags":[
    "frames","cent","reads","label","rejected","generated","limit",
    "supplied"
@@ -270,13 +270,13 @@
    [15,2,"Shots"],
    [79,2,"Alternatives rejected"],
    [102,2,"Open items"],
-   [109,2,"Hand-off"]
+   [110,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-declined-composite.md",
-   "hash":"f717736adf",
+   "hash":"7cd309484f",
    "tags":[
-   "result","shot","skin","change","compositor","director","film","note"
+   "composite","film","result","shot","skin","change","director","note"
   ],"sections":[
    [1,1,"Worked decision: a composite to refuse"],
    [7,2,"The request"],
@@ -296,7 +296,7 @@
   ]},
   {"file":
    "wasl-launch-clock.md",
-   "hash":"7f252d268c",
+   "hash":"ff2d883286",
    "tags":[
    "hours","shot","planned","price","first","method","checks","reserve"
   ],"sections":[
@@ -311,7 +311,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "aces-gamut-compression-in-comp.md",
-   "hash":"a4cd7821f6",
+   "hash":"7d27cab3a4",
    "tags":[
    "s35604","applied","pulls","s35605","aces","despill","inverted",
    "returned"
@@ -325,7 +325,7 @@
   ]},
   {"file":
    "alpha-colour-and-bit-depth.md",
-   "hash":"82555031c7",
+   "hash":"1bd91a5807",
    "tags":[
    "colour","alpha","file","test","white","blend","clip","edge"
   ],"sections":[
@@ -356,7 +356,7 @@
   ]},
   {"file":
    "content-credentials-handback.md",
-   "hash":"5fa037efa7",
+   "hash":"6b0021368a",
    "tags":[
    "manifest","records","c2pa","label","read","write","ingredients",
    "known"
@@ -374,7 +374,7 @@
   ]},
   {"file":
    "crop-arithmetic-phone-footage.md",
-   "hash":"16ac57ba0c",
+   "hash":"35af5151b0",
    "tags":[
    "crop","clips","frames","width","edge","short","cent","enlargement"
   ],"sections":[
@@ -408,7 +408,7 @@
   ]},
   {"file":
    "grain-sharpness-and-colour-match.md",
-   "hash":"7e6d585c83",
+   "hash":"9f83b4f1c9",
    "tags":[
    "grain","plate","insert","cent","match","colour","judgment","noise"
   ],"sections":[
@@ -425,7 +425,7 @@
   ]},
   {"file":
    "landmarks-and-the-dead.md",
-   "hash":"55594d3b83",
+   "hash":"2e1b0d1ec3",
    "tags":[
    "real","reads","compliance","landmarks","building","effect","face",
    "never"
@@ -445,10 +445,10 @@
   ]},
   {"file":
    "licensed-element-log.md",
-   "hash":"ce0f3bb515",
+   "hash":"6cb8475972",
    "tags":[
-   "element","term","generated","simulated","used","licence","media",
-   "record"
+   "element","term","generated","simulated","used","licence","pass",
+   "media"
   ],"sections":[
    [1,1,"Framework: the licensed-element log"],
    [5,2,"When to use"],
@@ -460,7 +460,7 @@
   ]},
   {"file":
    "light-shadow-reflection.md",
-   "hash":"7baea00f64",
+   "hash":"73304a3acf",
    "tags":[
    "shadow","light","cent","object","judgment","plate","reflection",
    "colour"
@@ -564,7 +564,7 @@
   ]},
   {"file":
    "product-truth-and-honest-edits.md",
-   "hash":"28ff20ed54",
+   "hash":"26fe4803f6",
    "tags":[
    "mark","product","photographs","never","supplied","date","colour",
    "compliance"
@@ -594,7 +594,7 @@
   ]},
   {"file":
    "vendor-package-form.md",
-   "hash":"ec34198d7e",
+   "hash":"68929039d7",
    "tags":[
    "vendor","return","master","shot","delivery","films","check",
    "composition"
@@ -610,7 +610,7 @@
   ]},
   {"file":
    "who-does-the-work.md",
-   "hash":"29ae0b28c6",
+   "hash":"9f2238d355",
    "tags":[
    "bench","work","frames","reads","agent","result","service","shot"
   ],"sections":[
@@ -714,7 +714,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"6f5583ad6b",
+   "hash":"9a54cfa143",
    "tags":[
    "read","models","matte","blur","brief","clean","elements","plate"
   ],"sections":[
@@ -931,7 +931,7 @@
   ]},
   {"file":
    "capture-to-comp.md",
-   "hash":"62a8e65502",
+   "hash":"d4b503203d",
    "tags":[
    "splats","photographs","product","capture","client","rule","shot",
    "client's"
@@ -945,7 +945,7 @@
   ]},
   {"file":
    "comfyui-repair.md",
-   "hash":"9306192ff1",
+   "hash":"882efd261f",
    "tags":[
    "models","still","frame","image","mask","comfyui","hole","node"
   ],"sections":[
@@ -958,11 +958,11 @@
   ]},
   {"file":
    "compositing-colour-viewing.md",
-   "hash":"5c7f6fbb58",
+   "hash":"892c746632",
    "tags":[
    "view","config","file","space","colour","data","displays","read"
   ],"sections":[
-   [1,1,"Colour in the compositor: view, working space and data"],
+   [1,1,"Colour in compositing: view, working space and data"],
    [11,2,"What it is"],
    [21,2,"Rule"],
    [43,2,"Roles that matter in a composite"],
@@ -971,7 +971,7 @@
   ]},
   {"file":
    "exr-aovs-cryptomatte.md",
-   "hash":"67e651d813",
+   "hash":"70cf432b1b",
    "tags":[
    "channels","cryptomatte","ranks","name","depth","file","float",
    "pixels"
@@ -985,7 +985,7 @@
   ]},
   {"file":
    "film-defects-repair.md",
-   "hash":"59f6b07120",
+   "hash":"57280b93fe",
    "tags":[
    "banding","frame","frames","level","flicker","steps","mean","median"
   ],"sections":[
@@ -1012,10 +1012,10 @@
   ]},
   {"file":
    "index.md",
-   "hash":"5bfe3c9a07",
+   "hash":"3015890062",
    "tags":[
-   "file","read","capture","cryptomatte","licences","script","unit",
-   "alternatives-rejected"
+   "file","read","capture","compositing","cryptomatte","licences",
+   "script","unit"
   ],"sections":[
    [1,1,"Unit M9 library: ids, colour, repair, glow, capture and…"],
    [11,2,"Frameworks"],
@@ -1079,7 +1079,7 @@
   ]},
   {"file":
    "action-effects-and-the-hit-frame.md",
-   "hash":"c1400e3f64",
+   "hash":"1e7aa04e6d",
    "tags":[
    "frames","frame","flash","plate","first","light","shot","effects"
   ],"sections":[
@@ -1097,9 +1097,9 @@
   ]},
   {"file":
    "brief-enlarge-and-repair.md",
-   "hash":"28ebb133f2",
+   "hash":"999d911333",
    "tags":[
-   "face","generated","shot","rate","filmed","frames","never","reads"
+   "face","generated","shot","rate","frames","never","reads","resize"
   ],"sections":[
    [1,1,"Playbook: brief enlargement and generated-footage repair"],
    [9,2,"Trigger"],
@@ -1111,7 +1111,7 @@
   ]},
   {"file":
    "brief-the-desk.md",
-   "hash":"337f60d369",
+   "hash":"556ad423cb",
    "tags":[
    "brief","shot","hand","hour","plate","works","frame","hair"
   ],"sections":[
@@ -1131,7 +1131,7 @@
   ]},
   {"file":
    "clean-up-and-remove.md",
-   "hash":"52650dc545",
+   "hash":"5343a8524a",
    "tags":[
    "shot","patch","object","rung","still","check","frame","plate"
   ],"sections":[
@@ -1148,7 +1148,7 @@
   ]},
   {"file":
    "client-in-the-room.md",
-   "hash":"0294b1b50a",
+   "hash":"6f7c52c6a3",
    "tags":[
    "change","note","review","room","truth","client's","look","claim"
   ],"sections":[
@@ -1181,9 +1181,9 @@
   ]},
   {"file":
    "deadline-clock.md",
-   "hash":"b1079c94ee",
+   "hash":"14c1bee49c",
    "tags":[
-   "hour","shots","step","never","plate","repair","reserve","returns"
+   "hour","shots","step","never","pass","plate","repair","reserve"
   ],"sections":[
    [1,1,"Playbook: the deadline clock"],
    [9,2,"When to use"],
@@ -1237,7 +1237,7 @@
   ]},
   {"file":
    "graphics-over-film.md",
-   "hash":"588a9916ce",
+   "hash":"9b97ee0504",
    "tags":[
    "graphics","space","arabic","logo","screen","tracked","type","code"
   ],"sections":[
@@ -1255,7 +1255,7 @@
   ]},
   {"file":
    "hand-off-to-nuke-and-after-effects.md",
-   "hash":"e4b11a370a",
+   "hash":"04525056a3",
    "tags":[
    "shot","works","effects","files","framework","returned","tool",
    "object"
@@ -1272,7 +1272,7 @@
   ]},
   {"file":
    "open-the-job.md",
-   "hash":"7c0889dfb2",
+   "hash":"060c3e82b4",
    "tags":[
    "shots","work","task","needs","product","frame","inserts","plate"
   ],"sections":[
@@ -1308,9 +1308,9 @@
   ]},
   {"file":
    "relight-a-shot.md",
-   "hash":"19600c76d5",
+   "hash":"90234e155b",
    "tags":[
-   "light","shot","face","grade","subject","relight","bench","direction"
+   "light","shot","grade","face","subject","relight","bench","direction"
   ],"sections":[
    [1,1,"Playbook: relight a shot"],
    [5,2,"Trigger"],
@@ -1326,7 +1326,7 @@
   ]},
   {"file":
    "repair-generated-faults.md",
-   "hash":"7a9f001a92",
+   "hash":"da0808efb8",
    "tags":[
    "shots","faults","repair","still","detail","frame","texture","attempt"
   ],"sections":[
@@ -1343,7 +1343,7 @@
   ]},
   {"file":
    "run-many-vendors.md",
-   "hash":"6e1d32f797",
+   "hash":"fac5d05b1e",
    "tags":[
    "shots","vendors","package","step","week","return","work","delivery"
   ],"sections":[
@@ -1414,7 +1414,7 @@
   ]},
   {"file":
    "when-not-to-composite.md",
-   "hash":"4d08fcb1a0",
+   "hash":"a1a84337ee",
    "tags":[
    "rules","shot","product","cheaper","consent","director","work",
    "alternative"
@@ -1430,9 +1430,9 @@
   ]},
   {"file":
    "where-a-cut-out-runs.md",
-   "hash":"31cf2393f3",
+   "hash":"74170808ce",
    "tags":[
-   "film","costs","estimate","starts","place","seconds","budget","frame"
+   "film","estimate","costs","starts","place","seconds","budget","frame"
   ],"sections":[
    [1,1,"Playbook: where a cut-out runs and what it costs"],
    [5,2,"Trigger"],
@@ -1449,9 +1449,9 @@
   ]},
   {"file":
    "write-the-composite-pass.md",
-   "hash":"a437995c07",
+   "hash":"035ce53f8b",
    "tags":[
-   "shots","files","frame","work","held","check","count","done"
+   "shots","files","frame","pass","work","held","check","count"
   ],"sections":[
    [1,1,"Playbook: write the composite pass"],
    [5,2,"Trigger"],
@@ -1468,7 +1468,7 @@
  {"dir":"templates","files":[
   {"file":
    "composite-pass.md",
-   "hash":"ee00ad8c31",
+   "hash":"0729f2b929",
    "tags":[
    "shot","count","reads","signed","file","frame","frames","work"
   ],"sections":[

@@ -35,7 +35,7 @@
   ]},
   {"file":
    "g3-index.md",
-   "hash":"edc18a7bd2",
+   "hash":"22cc3e1be7",
    "tags":[
    "frameworks","negotiation","contracts","costing","price","agency's",
    "buyers","checked"
@@ -273,7 +273,7 @@
   ]},
   {"file":
    "proposal-checks.md",
-   "hash":"82b1e31f01",
+   "hash":"aa1ff6c59e",
    "tags":[
    "client","checks","fixed","price","terms","claim","compliance","date"
   ],"sections":[
@@ -288,9 +288,9 @@
   ]},
   {"file":
    "proposal-pre-release.md",
-   "hash":"69d3000950",
+   "hash":"2b05395733",
    "tags":[
-   "check","line","date","done","proposal","costing","price","client"
+   "check","line","date","done","proposal","price","client","figure"
   ],"sections":[
    [1,1,"Proposal pre-release check"],
    [16,2,"Check 1: kind, count and length on every line"],
@@ -313,7 +313,7 @@
   ]},
   {"file":
    "signoff-recommendation.md",
-   "hash":"63c5443328",
+   "hash":"2709bd2a01",
    "tags":[
    "client","sign","fails","hold","none","reads","says","chosen"
   ],"sections":[
@@ -327,9 +327,9 @@
   ]},
   {"file":
    "strategy-approval-checks.md",
-   "hash":"eee5cdae36",
+   "hash":"663964a1d2",
    "tags":[
-   "times","ceiling","contribution","media","units","cost","plan","sales"
+   "times","ceiling","contribution","media","units","plan","sales","cost"
   ],"sections":[
    [1,1,"Strategy approval checks"],
    [8,2,"Chain"],
@@ -473,7 +473,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "agency-economics.md",
-   "hash":"d96fdbd3bf",
+   "hash":"e620a5e0be",
    "tags":[
    "margin","cost","agency","revenue","targets","price","profit",
    "delivery"
@@ -494,7 +494,7 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"72efeaf3da",
+   "hash":"be8c256d2e",
    "tags":[
    "price","cost","sheet","package","client","never","pricing","period"
   ],"sections":[
@@ -622,7 +622,7 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"20ce8581d8",
+   "hash":"bec50c5dfc",
    "tags":[
    "work","orders","terms","client","contract","s5801","article","never"
   ],"sections":[
@@ -742,7 +742,7 @@
   ]},
   {"file":
    "negotiation.md",
-   "hash":"2ecf47e316",
+   "hash":"8f707654d8",
    "tags":[
    "price","package","terms","fixed","agency","client","sheet","fits"
   ],"sections":[
@@ -774,7 +774,7 @@
   ]},
   {"file":
    "pitch-qualification.md",
-   "hash":"0117f72d67",
+   "hash":"1c9d8bb3f7",
    "tags":[
    "pitch","hours","chance","clients","fail","capacity","decline","loss"
   ],"sections":[
@@ -812,10 +812,10 @@
   ]},
   {"file":
    "pricing-models.md",
-   "hash":"e497845826",
+   "hash":"56991938cb",
    "tags":[
    "price","fixed","package","models","offered","scope","worked",
-   "owner's"
+   "project"
   ],"sections":[
    [1,1,"Pricing models"],
    [13,2,"The models and how each fails"],
@@ -829,9 +829,9 @@
   ]},
   {"file":
    "pricing-under-pressure.md",
-   "hash":"7864b502c1",
+   "hash":"aa865dceae",
    "tags":[
-   "price","tiers","cost","client","hold","sheet","worked","line"
+   "price","tiers","client","cost","hold","sheet","worked","line"
   ],"sections":[
    [1,1,"Pricing under pressure"],
    [20,2,"1. A cheaper rival, run by bots or not"],
@@ -961,7 +961,7 @@
   ]},
   {"file":
    "value-pricing-and-rises.md",
-   "hash":"8b6f030b84",
+   "hash":"5f5fa50391",
    "tags":[
    "price","package","rises","client","fixed","scope","value","changes"
   ],"sections":[
@@ -1301,9 +1301,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-package-pricing.md",
-   "hash":"a57884de05",
+   "hash":"b395ca5c42",
    "tags":[
-   "price","sheet","package","costing","done","pricing","check","fixed"
+   "price","sheet","package","cost","done","pricing","check","fixed"
   ],"sections":[
    [1,1,"Playbook: price an output package or hybrid fee"],
    [14,2,"Steps"],
@@ -1346,7 +1346,7 @@
   ]},
   {"file":
    "contract-negotiation.md",
-   "hash":"52c4810936",
+   "hash":"34408f41ea",
    "tags":[
    "clause","paper","done","terms","agency","client","frameworks",
    "signed"
@@ -1440,9 +1440,9 @@
   ]},
   {"file":
    "new-services.md",
-   "hash":"be965caaa2",
+   "hash":"93fc637461",
    "tags":[
-   "clients","pilot","costed","service","date","below","demand","line"
+   "clients","pilot","service","costed","date","below","demand","line"
   ],"sections":[
    [1,1,"Playbook: test a new service line"],
    [12,2,"What a senior does and refuses"],
@@ -1521,10 +1521,9 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"41cdea4ebc",
+   "hash":"04e850ccfc",
    "tags":[
-   "price","sheet","costing","client","owner's","package","pricing",
-   "never"
+   "price","sheet","client","cost","owner's","package","pricing","never"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
    [27,2,"Steps"],
@@ -1609,7 +1608,7 @@
   ]},
   {"file":
    "tender-response.md",
-   "hash":"cd621e8d2a",
+   "hash":"63d34c9ddb",
    "tags":[
    "price","scoring","work","done","paid","terms","media","owner's"
   ],"sections":[
@@ -1661,10 +1660,10 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"a8ba8f5867",
+   "hash":"de20498844",
    "tags":[
    "client","date","yyyy-mm-dd","never","work","proposal","client's",
-   "costed"
+   "days"
   ],"sections":[
    [1,1,"Template: proposal"]
   ]}

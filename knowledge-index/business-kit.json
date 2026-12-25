@@ -2,12 +2,12 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"459af7ef8e",
+   "hash":"c35ecbd491",
    "tags":[
    "playbook","frameworks","library","arabic","files","print","cards",
    "read"
   ],"sections":[
-   [18,1,"Business Kit Designer"],
+   [18,1,"Business kit"],
    [20,2,"Role in brief"],
    [33,2,"The studied library"],
    [43,2,"The method"],
@@ -210,7 +210,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"2f5779ae03",
+   "hash":"229d7a2a33",
    "tags":[
    "client","arabic","authority","lines","checked","compliance",
    "documents","first"
@@ -321,7 +321,7 @@
   ]},
   {"file":
    "tharwa-business-kit.md",
-   "hash":"a4d846cc1d",
+   "hash":"227952a759",
    "tags":[
    "both","business","card","envelope","items","letterhead","sheet",
    "client"
@@ -965,7 +965,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"b05851bec8",
+   "hash":"2236afcdda",
    "tags":[
    "print","file","here","production","sources","boxes","brief",
    "calendar"
@@ -1276,7 +1276,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"230825484f",
+   "hash":"fe05534292",
    "tags":[
    "guide","document","dubai","pages","price","brief","file","lists"
   ],"sections":[
@@ -1911,7 +1911,7 @@
   ]},
   {"file":
    "make-the-email-signature.md",
-   "hash":"f7316bcd97",
+   "hash":"ae25aefca3",
    "tags":[
    "client","signature","mail","done","blocked","text","table","files"
   ],"sections":[
@@ -1987,7 +1987,7 @@
   ]},
   {"file":
    "open-the-kit-job.md",
-   "hash":"314933f112",
+   "hash":"e628e0feed",
    "tags":[
    "client","items","logo","note","order","done","stamp","director"
   ],"sections":[
@@ -2151,16 +2151,16 @@
  {"dir":"templates","files":[
   {"file":
    "business-kit.md",
-   "hash":"8918c7cb0e",
+   "hash":"520768d502",
    "tags":[
    "item","yyyy-mm-dd","business-kit","client","idea","next","signed",
-   "business"
+   "brand"
   ],"sections":[
    [1,1,"Template: business-kit"]
   ]},
   {"file":
    "review-client-data-sheet.md",
-   "hash":"5874ef7f3c",
+   "hash":"ad22aba28a",
    "tags":[
    "status","source","client","name","licence","value","values","file"
   ],"sections":[
@@ -2170,7 +2170,7 @@
   ]},
   {"file":
    "review-kit-item-proof.md",
-   "hash":"e406d4590e",
+   "hash":"893ea5e0f8",
    "tags":[
    "fails","pass","checked","item","proof","sheet","line","name"
   ],"sections":[

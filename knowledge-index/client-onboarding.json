@@ -252,7 +252,7 @@
   ]},
   {"file":
    "daleel-access-checklist.md",
-   "hash":"74c6908351",
+   "hash":"d30da5bff1",
    "tags":[
    "owner","khalid","agency","status","platform","record","account",
    "asset"
@@ -428,7 +428,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "access-limits-and-states.md",
-   "hash":"51741a334f",
+   "hash":"b717e5bca9",
    "tags":[
    "manager","account","owner","request","user","clients","access",
    "cannot"
@@ -752,7 +752,7 @@
   ]},
   {"file":
    "setup-domain-email.md",
-   "hash":"a82e7d0215",
+   "hash":"a9d5f2b9cb",
    "tags":[
    "domain","records","dmarc","sending","dkim","report","client","mail"
   ],"sections":[
@@ -1266,7 +1266,7 @@
   ]},
   {"file":
    "collect-access-assets.md",
-   "hash":"8723278a60",
+   "hash":"f7655a9cd5",
    "tags":[
    "client","accounts","access","connect","done","manager","platform",
    "assets"
@@ -1363,7 +1363,7 @@
   ]},
   {"file":
    "platform-setup-and-audit.md",
-   "hash":"6ad0da6a8b",
+   "hash":"281610b84c",
    "tags":[
    "platform","done","client","frameworks","asset","audit","plan","read"
   ],"sections":[
@@ -1490,7 +1490,7 @@
  {"dir":"templates","files":[
   {"file":
    "access-checklist.md",
-   "hash":"8bd7933c20",
+   "hash":"c8ccd9cc76",
    "tags":[
    "yyyy-mm-dd","access","client","asset","owner","platform","date",
    "connect"

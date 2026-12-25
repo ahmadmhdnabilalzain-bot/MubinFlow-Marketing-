@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0765ab9881",
+   "hash":"1c02ccc11f",
    "tags":[
-   "read","file","command","film","platform","ffmpeg","loudness","needs"
+   "read","file","film","command","platform","ffmpeg","loudness","needs"
   ],"sections":[
    [17,1,"FFmpeg"],
    [19,2,"What this pack is for"],
@@ -16,7 +16,7 @@
   ]},
   {"file":
    "alpha-and-sequences.md",
-   "hash":"fca5004002",
+   "hash":"081734b2c7",
    "tags":[
    "alpha","format","overlay","webm","card","ffmpeg","prores","colour"
   ],"sections":[
@@ -51,7 +51,7 @@
   ]},
   {"file":
    "analysis-filters-detectors.md",
-   "hash":"b3cfdfd8b7",
+   "hash":"be73deb7e6",
    "tags":[
    "black","file","findings","print","ffmpeg","info","null","clipped"
   ],"sections":[
@@ -101,7 +101,7 @@
   ]},
   {"file":
    "audio-codecs-layouts-rates.md",
-   "hash":"67dd4e1979",
+   "hash":"e261871f89",
    "tags":[
    "opus","rates","stereo","file","channel","audio","layouts","ffmpeg"
   ],"sections":[
@@ -118,7 +118,7 @@
   ]},
   {"file":
    "audio-loudness.md",
-   "hash":"23dd34321f",
+   "hash":"2d6fddc43d",
    "tags":[
    "target","measuring","file","true","loudnorm","dynamic","peak","input"
   ],"sections":[
@@ -135,7 +135,7 @@
   ]},
   {"file":
    "audio-mixing-and-ducking.md",
-   "hash":"e56691e762",
+   "hash":"9c182ec86a",
    "tags":[
    "ducking","voice","levels","amix","channel","ffmpeg","mono","music"
   ],"sections":[
@@ -150,7 +150,7 @@
   ]},
   {"file":
    "colour-conversion-and-tonemap.md",
-   "hash":"58c174a769",
+   "hash":"f5af45afc3",
    "tags":[
    "color","bt709","tags","primaries","converting","zscale","clip",
    "colorspace"
@@ -167,7 +167,7 @@
   ]},
   {"file":
    "colour-tags-and-range.md",
-   "hash":"1302f47adc",
+   "hash":"2c61c263f4",
    "tags":[
    "range","tags","color","bt709","file","primaries","converting","full"
   ],"sections":[
@@ -254,7 +254,7 @@
   ]},
   {"file":
    "encoding-prores-and-masters.md",
-   "hash":"719f30af12",
+   "hash":"aeaa197a49",
    "tags":[
    "prores","masters","alpha","ffv1","frame","rate","vendor","ffmpeg"
   ],"sections":[
@@ -445,7 +445,7 @@
   ]},
   {"file":
    "playbook-ad-versions.md",
-   "hash":"7890ca7540",
+   "hash":"47ca51ff98",
    "tags":[
    "files","spec","platform","matrix","ad5s","every","json","caption"
   ],"sections":[
@@ -481,7 +481,7 @@
   ]},
   {"file":
    "playbook-bilingual-captioned-master.md",
-   "hash":"8a44b9089a",
+   "hash":"17d2ddb320",
    "tags":[
    "arabic","files","captions","language","burned","tracks","both","soft"
   ],"sections":[
@@ -498,9 +498,9 @@
   ]},
   {"file":
    "playbook-generated-assembly.md",
-   "hash":"bf4c8fba68",
+   "hash":"18cdb14f55",
    "tags":[
-   "clips","rates","generated","joining","sizes","colour","film","filter"
+   "clips","film","rates","generated","joining","sizes","colour","filter"
   ],"sections":[
    [1,1,"Playbook: assembling generated clips"],
    [9,2,"Trigger"],
@@ -515,7 +515,7 @@
   ]},
   {"file":
    "playbook-podcast-audiogram.md",
-   "hash":"a9675124a5",
+   "hash":"b0162af425",
    "tags":[
    "audio","clips","episode","waveform","caption","file","audiogram",
    "metadata"
@@ -534,7 +534,7 @@
   ]},
   {"file":
    "playbook-social-cutdown.md",
-   "hash":"3e1442cdc7",
+   "hash":"8a0e45ed0f",
    "tags":[
    "files","captions","done","master","lengths","ratio","crop","loudness"
   ],"sections":[

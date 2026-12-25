@@ -2,12 +2,12 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"8ea6eaae34",
+   "hash":"637db91dad",
    "tags":[
    "frameworks","trends","playbooks","ride","read","rising","weekly",
    "client"
   ],"sections":[
-   [16,1,"Trend and Culture Analyst"],
+   [16,1,"Trend and culture"],
    [18,2,"Role in brief"],
    [35,2,"Operating principles"],
    [64,2,"Definition of done"],
@@ -107,11 +107,11 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"1cb0053ae1",
+   "hash":"c181636f53",
    "tags":[
    "read","trend","lists","pages","searches","public","counted","data"
   ],"sections":[
-   [1,1,"Tools of the trend analyst"],
+   [1,1,"Tools for trend work"],
    [9,2,"publicread (the product's tool)"],
    [24,2,"Google Trends"],
    [38,2,"YouTube Data API"],
@@ -127,12 +127,12 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"10162c2279",
+   "hash":"aa7c79f4ca",
    "tags":[
-   "dates","read","trend","account","another","country","foreign",
+   "trend","dates","read","account","another","country","foreign",
    "source"
   ],"sections":[
-   [1,1,"The Emirates and the trend analyst"],
+   [1,1,"The Emirates and trend work"],
    [7,2,"Who the audience is"],
    [18,2,"Language"],
    [24,2,"The week and the day"],
@@ -154,7 +154,7 @@
   ]},
   {"file":
    "trend-watch-review.md",
-   "hash":"4e6e9aebc4",
+   "hash":"83eacac913",
    "tags":[
    "thing","dates","client","none","read","source","agree","call"
   ],"sections":[
@@ -165,7 +165,7 @@
  {"dir":"examples","files":[
   {"file":
    "brand-pile-on-lamsa.md",
-   "hash":"d830889b11",
+   "hash":"bb346e1f08",
    "tags":[
    "posts","hours","accounts","client's","hold","days","delivered",
    "mockery"
@@ -202,7 +202,7 @@
   ]},
   {"file":
    "trend-watch-rimal.md",
-   "hash":"edabf84e0d",
+   "hash":"0d2384f686",
    "tags":[
    "posts","accounts","read","gift","days","rising","seen","slots"
   ],"sections":[
@@ -213,13 +213,13 @@
    [96,2,"Slots"],
    [110,2,"Moments"],
    [123,2,"Open items"],
-   [130,2,"Hand-off"]
+   [131,2,"Hand-off"]
   ]},
   {"file":
    "trend-watch-sahaab.md",
-   "hash":"f6cde06ec2",
+   "hash":"265e1a81fd",
    "tags":[
-   "read","slot","posts","ramadan","none","days","accounts","arabic"
+   "read","slot","posts","none","ramadan","days","accounts","arabic"
   ],"sections":[
    [1,1,"Weekly trend watch (trend-watch)"],
    [15,2,"Window"],
@@ -228,13 +228,13 @@
    [75,2,"Slots"],
    [88,2,"Moments"],
    [107,2,"Open items"],
-   [114,2,"Hand-off"]
+   [115,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
   {"file":
    "answer-a-senior.md",
-   "hash":"1c2d14e4d1",
+   "hash":"869517aaf5",
    "tags":[
    "rule","ride","sign","read","boost","move","accounts","never"
   ],"sections":[
@@ -262,7 +262,7 @@
   ]},
   {"file":
    "dialect-checklist.md",
-   "hash":"7f6e6bc374",
+   "hash":"5c558a5c29",
    "tags":[
    "gulf","form","arabic","read","term","editor","dialect","emirati"
   ],"sections":[
@@ -420,7 +420,7 @@
   ]},
   {"file":
    "sensitivity-screen.md",
-   "hash":"6c9bca6cd3",
+   "hash":"fe1d840641",
    "tags":[
    "read","stop","post","reader","clears","compliance","hour","screen"
   ],"sections":[
@@ -477,12 +477,12 @@
   ]},
   {"file":
    "sources-and-limits.md",
-   "hash":"bb852836f0",
+   "hash":"75d853afef",
    "tags":[
-   "read","source","lists","trends","accounts","official","terms",
+   "read","source","trend","lists","accounts","official","terms",
    "creative"
   ],"sections":[
-   [1,1,"What the analyst may read, and its limits"],
+   [1,1,"What trend work may read, and its limits"],
    [8,2,"The rule"],
    [15,2,"What works, by kind of signal"],
    [44,2,"What cannot be read officially"],
@@ -494,7 +494,7 @@
   ]},
   {"file":
    "speed-and-timing.md",
-   "hash":"6206a23d39",
+   "hash":"0ff18e0a0e",
    "tags":[
    "hours","chain","ride","time","window","gulf","call","days"
   ],"sections":[
@@ -619,12 +619,11 @@
   ]},
   {"file":
    "index.md",
-   "hash":"198eb8e113",
+   "hash":"9f24ff370c",
    "tags":[
-   "read","claim","culture","generations","check","date","event",
-   "example"
+   "read","claim","culture","generations","trends","check","date","event"
   ],"sections":[
-   [1,1,"UAE culture map: index (unit G11, trend-analyst)"],
+   [1,1,"UAE culture map: index (unit G11, trends)"],
    [6,2,"Methods"],
    [19,2,"Playbook and example"],
    [26,2,"Script"]
@@ -885,9 +884,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "brand-pile-on.md",
-   "hash":"afe64ac869",
+   "hash":"b52f3e84c0",
    "tags":[
-   "hour","posts","read","client's","hold","items","replies","alert"
+   "hour","posts","hold","read","client's","items","replies","alert"
   ],"sections":[
    [1,1,"Playbook: the brand is the pile-on"],
    [3,2,"Trigger"],
@@ -901,7 +900,7 @@
   ]},
   {"file":
    "brief-sites-72-hours.md",
-   "hash":"4d4912fc3b",
+   "hash":"77169db51a",
    "tags":[
    "hours","sites","check","pack","sheet","ride","local","release"
   ],"sections":[
@@ -911,12 +910,12 @@
    [18,2,"The 72 hours [judgment]"],
    [40,2,"The site sheet"],
    [48,2,"Steps"],
-   [62,2,"Decision points"],
-   [71,2,"Failure modes"],
-   [79,2,"Worked example"],
-   [103,2,"Effort"],
-   [107,2,"Traps"],
-   [113,2,"Choosing"]
+   [61,2,"Decision points"],
+   [70,2,"Failure modes"],
+   [78,2,"Worked example"],
+   [102,2,"Effort"],
+   [106,2,"Traps"],
+   [112,2,"Choosing"]
   ]},
   {"file":
    "budget-and-measure-a-trend.md",
@@ -936,7 +935,7 @@
   ]},
   {"file":
    "calendar-slots.md",
-   "hash":"ca9d36c86f",
+   "hash":"880f00f468",
    "tags":[
    "slots","things","idea","open","weekly","client","done","posts"
   ],"sections":[
@@ -987,7 +986,7 @@
   ]},
   {"file":
    "listen-to-replies.md",
-   "hash":"03ac587446",
+   "hash":"2621b339a6",
    "tags":[
    "replies","counts","read","posts","done","idea","themes","creator"
   ],"sections":[
@@ -1135,7 +1134,7 @@
   ]},
   {"file":
    "review-ride-retention.md",
-   "hash":"77404fa987",
+   "hash":"84bc8ae093",
    "tags":[
    "read","ride","posts","median","month","retention","count","first"
   ],"sections":[
@@ -1153,7 +1152,7 @@
   ]},
   {"file":
    "review-rides.md",
-   "hash":"aaa6cf6898",
+   "hash":"e00ad30e30",
    "tags":[
    "rides","miss","read","date","posts","release","type","first"
   ],"sections":[
@@ -1169,9 +1168,9 @@
   ]},
   {"file":
    "ride-a-trend.md",
-   "hash":"b37413d9a7",
+   "hash":"fb270aa7c6",
    "tags":[
-   "ride","posts","hour","done","screen","cleared","manager","named"
+   "ride","posts","hour","done","screen","cleared","named","pack"
   ],"sections":[
    [1,1,"Playbook: ride a trend on its day"],
    [3,2,"Trigger"],
@@ -1185,7 +1184,7 @@
   ]},
   {"file":
    "set-a-trend.md",
-   "hash":"b2fc599047",
+   "hash":"4be939e9b7",
    "tags":[
    "hours","format","client","creator","weeks","client's","done",
    "collaboration"
@@ -1255,9 +1254,9 @@
  {"dir":"templates","files":[
   {"file":
    "trend-watch.md",
-   "hash":"fcd429086f",
+   "hash":"d11b2af504",
    "tags":[
-   "yyyy-mm-dd","read","call","hour","ride","rising","slots","thing"
+   "read","yyyy-mm-dd","call","hour","ride","rising","slots","thing"
   ],"sections":[
    [1,1,"Template: trend-watch"]
   ]}
