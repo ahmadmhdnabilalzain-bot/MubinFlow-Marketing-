@@ -2,8 +2,9 @@
 // loop (LEDGER 4ty) with the craft pages of the work, rendered by the
 // typed fal path, judged by crops (4zi) and kept with its prompt. A
 // scene with nobody in it goes the place way. Finals are 2K.
+import { heldError } from './held-row.mjs';
 import { peopleTalks } from './people-talk.mjs';
-import { changeTask, FACELESS, momentTask, writeTask } from
+import { changeTask, FACELESS, momentTask, ruledTask, writeTask } from
   './people-brief.mjs';
 import { bibleText, requirePerson } from './people-cast.mjs';
 import { adultsOnly, AgeRefused } from './people-age.mjs';
@@ -61,7 +62,10 @@ export function peopleShot(o, { prompt, uploads = [], character, scene }) {
   const key = `shot ${keyOf(o, `${person.id} ${task}`, refs)}`;
   return shootJudged({
     heard: (read) => talk.heard({ key, ...read }),
-    first: () => take({}),
+    gate: () => talk.gate(key),
+    spent: () => talk.spent({ key }),
+    held: (why) => talk.told({ key, why }),
+    first: (words) => take(words ? { task: ruledTask(task, words) } : {}),
     change: (t, words) => take({ task: changeTask(task, t.prompt, words) }),
     fresh: (t) => take({ task: momentTask(task, t.prompt) }),
     faceless: () => take({ task: facelessTask(prompt, person, o.model),
@@ -90,22 +94,44 @@ export async function placeShot(o, { prompt, uploads = [] }) {
   const key = `place ${task}`;
   let cost = 0;
   let t;
-  for (const [turn, more] of [['place', ''], ['place-again', EMPTY_WORDS]]) {
-    t = await turnTake({ turn, files, judge: async (bytes) => {
+  const takes = [];
+  const held = talk.gate(key);
+  if (held.order && !held.releases && !files.filed?.('place')) {
+    throw heldError(talk.told({ key,
+      why: `the scene is held under a ruling: ${held.order}` }), held.how);
+  }
+  const turns = [['place', ''], ['place-again', EMPTY_WORDS],
+    ...Array.from({ length: held.releases }, (_, n) =>
+      [`released-${n + 1}`, EMPTY_WORDS])];
+  for (const [turn, more] of turns) {
+    const carried = files.filed?.(turn) ? undefined : talk.gate(key).order;
+    const asked = `${task}${more}`;
+    t = await turnTake({ turn, files, carried, judge: async (bytes) => {
       const seen = await ageOf(o, bytes);
       const passed = seen.ok && seen.youngest === 'nobody';
       // only a take that code passes is the judge's to read
       const look = passed ? await talk.looks(bytes) : { believed: false };
       return { underage: !seen.ok, ...seen, passed, ...look };
-    }, make: () => takeOf(own, { task: `${task}${more}`, uploads,
-      people: false, role: '' }) });
+    }, make: () => takeOf(own, { task: carried
+      ? ruledTask(asked, carried) : asked, uploads, people: false,
+    role: '' }) });
     cost += t.paid;
+    takes.push(t);
     if (t.verdict.passed) {
-      await talk.heard({ key, verdict: t.verdict, bytes: t.bytes });
+      await talk.heard({ key, verdict: t.verdict, bytes: t.bytes,
+        carried: t.carried ?? null });
     }
     if (t.verdict.believed) break;
   }
-  const ruled = t.verdict.believed ? undefined : await talk.spent({ key });
+  let ruled;
+  if (!t.verdict.believed) {
+    await talk.spent({ key });
+    ruled = talk.ruledOn(key);
+    // only a no of taste is lifted; what code refuses never reaches this
+    const stood = ruled?.stands && takes.findLast((x) => x.verdict.passed
+      && x.verdict.taste);
+    if (stood) return { ...stood, costUsd: cost };
+  }
   // a person where none may be is a hard refusal: the take is out, and
   // the two takes stay on file so that no run buys them again
   if (t.verdict.underage) {
@@ -113,9 +139,10 @@ export async function placeShot(o, { prompt, uploads = [] }) {
   }
   // people in it were judged for age only, never for looking made
   if (!t.verdict.believed) {
-    throw new Error(ruled
-      ? `the judge did not confirm the scene; ruled: ${ruled}`
-      : 'the scene asked with nobody in it still shows people');
+    const why = ruled
+      ? `the judge did not confirm the scene; ruled: ${ruled.words}`
+      : 'the scene asked with nobody in it still shows people';
+    throw heldError(talk.told({ key, why }), held.how);
   }
   return { ...t, costUsd: cost };
 }

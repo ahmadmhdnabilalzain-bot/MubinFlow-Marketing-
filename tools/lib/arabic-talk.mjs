@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { writeAtomic } from './atomic-write.mjs';
+import { fileHeld, fileHeldIn } from './held-file.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 
@@ -108,24 +109,37 @@ async function talked(run, file) {
   about: kept.first.approved ? 'the Arabic gate changed lines you wrote'
     : 'the Arabic gate refused lines you wrote',
   read: (t) => readBy(run, t), mend: (ruling, t) => mendBy(run, ruling, t) });
+  // a side that does not confirm leaves the talk open: nothing goes on,
+  // and the Account Manager is told
+  const stop = (why, cause) => {
+    run.tell(spec.id, why);
+    return new Error(why, cause && { cause });
+  };
   let t;
   try { t = await settle(kept.talks, spec); } catch (e) {
-    throw new Error(`${e.message}; ${talkProblems(kept.talks).join('; ')}`,
-      { cause: e });
+    throw stop(`${e.message}; ${talkProblems(kept.talks).join('; ')}`, e);
   }
-  // a side that does not confirm leaves the talk open: nothing goes on
   const open = talkProblems([t]);
-  if (open.length) throw new Error(open.join('; '));
+  if (open.length) throw stop(open.join('; '));
   return kept.r;
 }
 
+/** Files the held row on the order where the caller has one, else in the
+ * gate's own folder; once a talk. */
+const teller = ({ dir, order, job = null }) => (matter, why) => {
+  const row = { order: job, matter, seat: ARABIC_SEAT, why };
+  return order ? fileHeld(order, row) : fileHeldIn(dir, row);
+};
+
 /** `gate(lines, ...rest)` with the writer's own word on whatever it
- * changed or refused. `opts(...rest)` -> { writer, dir, say?, changes? }:
+ * changed or refused. `opts(...rest)` -> { writer, dir, say?, changes?,
+ * order?, job? }, `order` the order's file:
  * `changes: false` where the writer reads every line later anyway. A gate
  * carries its live seats as `gate.say`. */
 export const writerGate = (gate, opts) => async (sent, ...rest) => {
+  const where = opts(...rest);
   const { writer = 'copywriter', dir, say = gate.say?.(...rest),
-    changes = true } = opts(...rest);
+    changes = true } = where;
   const file = path.join(dir, `talk-arabic-gate-${shaOf([writer, sent])}`
     + '.json');
   let kept = fs.existsSync(file)
@@ -138,7 +152,8 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
   kept.talks ??= [];
   if (!say) throw new Error('the Arabic gate changed or refused words and '
     + 'no writer seat is there to confirm it: nothing goes on');
-  const out = await talked({ gate, rest, sent, writer, say, kept }, file);
+  const out = await talked({ gate, rest, sent, writer, say, kept,
+    tell: teller(where) }, file);
   // a refusal the writer accepted stays on record, and is not replayed:
   // a later run asks the gate again
   if (!out.approved) fs.renameSync(file, file.replace(/json$/, 'refused.json'));
