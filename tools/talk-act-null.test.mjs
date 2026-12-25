@@ -28,6 +28,8 @@ const SETS = {
   'lib/judge-talk.mjs': ['lib/judge-talk.mjs', /ruledStop\(had\)/],
   'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(t\)\) return/],
   'lib/picture-talk.mjs': ['lib/picture-talk.mjs', /talk\.stands === false/],
+  'lib/preview-talk.mjs': ['lib/preview-run.mjs',
+    /if \(ruling\) \{\s*return \{ kind: 'ruled'/],
 };
 /** Those who take `act: null` with the seats of judge-talk.mjs. */
 const SEATED = {
