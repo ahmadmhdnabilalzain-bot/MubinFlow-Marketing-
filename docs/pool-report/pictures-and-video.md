@@ -21,8 +21,8 @@ measured.
 - Move the paid ads terms to their own service row; regenerate [skip ci]
 - Give the Conversion Specialist one job in bar-compare [skip ci]
 
-Ingest journal: 1014 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
-2026-12-23, 2026-12-24, 2026-12-25.
+Ingest journal: 963 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+2026-12-24, 2026-12-25.
 
 ## What it includes
 
