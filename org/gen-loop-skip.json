@@ -214,7 +214,10 @@
  "notGeneration": [
   {
    "why": "a reader confirms a document it was handed: it makes nothing",
-   "files": ["tools/lib/hand-over.mjs"]
+   "files": [
+      "tools/lib/hand-over.mjs",
+      "tools/lib/site-used.mjs"
+    ]
   },
   {
    "why": "reads a client's chat message or earlier talk; makes nothing",

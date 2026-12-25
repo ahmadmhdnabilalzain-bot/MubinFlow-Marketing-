@@ -81,7 +81,7 @@ test('a seat that gives no sentence leaves the document unfiled',
     const sent = [];
     const r = await submitBuilt(host(sent), 'website-brief',
       { envelope: { builtFrom: [] }, body: {} }, { job: 'j1' }, null, 0,
-      { seat: async () => '{}', cacheDir: cacheDir(),
+      { seat: async () => '{}', cacheDir: cacheDir(), jobNumber: 'j1',
         order: { talks: [] }, save: () => {} });
     assert.match(r.faults.join(), /no sentence/);
     assert.equal(sent.length, 0);
