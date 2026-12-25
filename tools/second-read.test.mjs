@@ -171,7 +171,10 @@ test('a maker that would repeat itself follows the road', async () => {
     followed ? 'pass' : 'return', v, followed ? ['s3-1', 's4-1'] : [])
     .run(r));
   const b = await lastReturn('follow', ROAD,
-    () => [maker(5), signer(5), taken()], (o) => { order = o; }, reading);
+    () => [maker(5), signer(5), taken(),
+      // the one who returned it says so in its own words
+      says('{"settled":true,"words":"put right, I am content"}')],
+    (o) => { order = o; }, reading);
   assert.equal(b.code, 0, b.out);
   assert.equal(followed, true);
 });
