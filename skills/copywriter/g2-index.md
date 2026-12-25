@@ -52,7 +52,6 @@ starting point, when to depart, the trap, and a "Choosing" part.
 - "We need a campaign idea": insight, competitor map, idea methods.
 - "The brief says everyone": challenge a brief, then jobs.
 - "Write the Instagram ad": paid social text fields.
-marketplace titles (advice only).
 - "What did the last test teach us": copy learning log.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
