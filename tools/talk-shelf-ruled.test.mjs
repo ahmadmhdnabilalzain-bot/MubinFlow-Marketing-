@@ -1,0 +1,34 @@
+// The judges' talk (floor, effects, scenes, mockups): a manager's ruling
+// against the piece is filed with its flag and holds the work.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import 'tsx';
+import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { marketingTalkHeld, marketingTalkJudged }
+  from '../packages/engine/src/marketing/talk-verdict.ts';
+
+const ruled = JSON.stringify({ stands: false,
+  words: 'Cut the second panel.' });
+const had = JSON.stringify({ confirmed: true, words: 'I have it.' });
+
+test('a ruling that the piece does not stand holds it', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shelf-ruled-'));
+  const shelf = talkShelf(dir);
+  const seats = judgeSeats({ job: 'INT-x', ask: async (role, task) =>
+    (/"confirmed"/.test(task) ? had : ruled) });
+  let talk;
+  // handed over, then refused three times: the manager rules
+  for (let n = 1; n <= 4; n += 1) {
+    talk = await marketingTalkJudged(shelf, { id: 'f1', client: 'c',
+      channel: 'floor-judge', opener: 'creative-director',
+      answerer: 'web-developer', at: `2026-01-0${n}T00:00:00Z`,
+      open: 'Still crowded.', words: 'Still crowded.',
+      mended: n > 1 ? 'I moved it.' : undefined }, seats);
+  }
+  assert.equal(talk.turns.some((x) => x.kind === 'ruling'), true);
+  assert.equal(talk.stands, false, 'the flag the manager gave');
+  assert.ok(marketingTalkHeld([talk]), 'the piece is held');
+});
