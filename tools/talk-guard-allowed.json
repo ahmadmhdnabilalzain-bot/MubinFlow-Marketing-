@@ -6,7 +6,8 @@
   {
     "file": "tools/lib/hand-over.mjs",
     "line": "again: (words, x) => (hold ? null : seatCall(c, h.maker,",
-    "reason": "The maker's reply is the turn; the literal is its instruction" },
+    "reason":
+      "The maker's reply is the turn; the literal is its instruction" },
   {
     "file": "tools/lib/app-look/apply.mjs",
     "line": "talks: [],",
@@ -22,7 +23,8 @@
       "a new make record; this make talks in the talks.json beside the order" },
   {
     "file": "tools/lib/website-motion-maker.mjs",
-    "line": "points: [], talks: [], returns: 0, decidedBy: null, done: true,",
+    "line":
+      "points: [], talks: [], returns: 0, decidedBy: null, done: true,",
     "reason": "a new make record; the motion maker runs no talk" },
   {
     "file": "tools/w-makers-live.mjs",
@@ -44,7 +46,8 @@
     "reason": "the writer's own reply; the strings are its task" },
   {
     "file": "tools/lib/opening-receipt.mjs",
-    "line": "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
+    "line":
+      "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
     "reason": "the director's own reply; the strings are its task" },
   {
     "file": "tools/lib/site-approval.mjs",
@@ -78,8 +81,8 @@
   {
     "file": "tools/lib/make-signoff.mjs",
     "line": "round: 1, done: true, talks: [],",
-    "reason": "a new record of the client's typed word; no talk is held on it"
-  },
+    "reason":
+      "a new record of the client's typed word; no talk is held on it" },
   {
     "file": "tools/lib/comment-reading.mjs",
     "line": "await seatTalk(talks, { id: keep.id ?? `${service}/reading`,",
@@ -98,7 +101,8 @@
     "reason": "settle runs `again` where the ruling does not stand." },
   {
     "file": "tools/lib/wish-checks.mjs",
-    "line": "answer: JSON.stringify(clientWords(cur)), say, save: held.save,",
+    "line":
+      "answer: JSON.stringify(clientWords(cur)), say, save: held.save,",
     "reason": "The turn is the writer's own piece, nothing added." },
   {
     "file": "tools/lib/wish-checks.mjs",
