@@ -68,7 +68,7 @@ function nextId(talks, base) {
  * { settled, words } is the opener's reading of the version that stands;
  * `up` is upSeats(). */
 export async function judgeTalk(talks, { base, look, remake, up, handed,
-  ...spec }) {
+  atOpen, ...spec }) {
   const had = latestTalk(talks, base);
   if (had?.state === 'confirmed' && ruledStop(had)) return had;
   const id = nextId(talks, base);
@@ -81,6 +81,7 @@ export async function judgeTalk(talks, { base, look, remake, up, handed,
     arrived = false;
     return handed ? { event: handed } : AGAIN;
   };
-  await settle(talks, { ...spec, ...up, id, read: look, again });
+  await settle(talks, { ...spec, ...up, id, handed: atOpen, read: look,
+    again });
   return talks.find((t) => t.id === id);
 }
