@@ -49,7 +49,7 @@ channels and their code places: `org/talk-channels.json`.
 5. The record is saved after every move, where the flow keeps a record on
    disk, so a run that fails goes on where it stopped.
 6. The gate is in the flow's real path: while a talk is not confirmed the
-   step is not done and nothing of it is delivered. Old records read.
+   step is not done and nothing of it is delivered, old records too.
 7. Per channel one probe, `tools/talk-probes/<channel>.mjs`, that runs
    the channel's real function, failing first; then `built: true` on your
    row only. Recorded stand-ins of a model answer only what the real seat

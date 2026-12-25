@@ -38,7 +38,7 @@ hold. Channels and their code places: `org/agent-talks.json`.
    Per channel, failing first: unconfirmed blocks the task and the
    delivery; the confirmation frees both; the third round goes up and
    ends; nobody confirms for another; a lost run is taken up again; an
-   old record without turns still reads. One test file per share:
+   old record with no confirmation is held too. One test file per share:
    `packages/marketing/tests/marketing/services/talk-share-<x>.test.ts`.
 4. Set `built` to true only on your own rows, once those tests pass.
 5. Ids that stay only (`w-org-23` removes eight agents): `copywriter`,
