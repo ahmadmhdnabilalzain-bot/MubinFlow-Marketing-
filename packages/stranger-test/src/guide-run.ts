@@ -1,6 +1,6 @@
 // The guide task: a model is given only the short guide (words and
 // pictures) and places the mark on each layout. The checker measures.
-import { quietWatch } from "@payroll/marketing-runner";
+import { quietWatch } from "@payroll/marketing-runner/quiet";
 import type { ModelSession, RunLimits } from "@payroll/marketing-runner";
 import { z } from "zod";
 import { judgeAll, type Guide, type Judged, type Layout,

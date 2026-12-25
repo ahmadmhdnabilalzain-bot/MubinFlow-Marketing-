@@ -1,6 +1,6 @@
 // One call to a model session that has one tool. What comes back is
 // checked against a zod shape; anything else is a failed answer.
-import { quietWatch } from "@payroll/marketing-runner";
+import { quietWatch } from "@payroll/marketing-runner/quiet";
 import type {
   ModelSession, RunLimits,
 } from "@payroll/marketing-runner";

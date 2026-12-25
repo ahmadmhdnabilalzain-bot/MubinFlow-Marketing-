@@ -122,3 +122,5 @@ Settled by hand, both meanings kept:
   "Social media content creation".
 - hw1 and door-list (chat part): the `part` helper put back after the
   old road was deleted; one field typed as present.
+- chat part: a value import of the runner entry from six packages broke
+  the web build; they import "@payroll/marketing-runner/quiet" now.

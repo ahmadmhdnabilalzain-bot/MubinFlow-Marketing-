@@ -4,7 +4,7 @@
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { quietWatch } from "@payroll/marketing-runner";
+import { quietWatch } from "@payroll/marketing-runner/quiet";
 import type { ModelSession, RunLimits } from "@payroll/marketing-runner";
 import { renderPng } from "@payroll/marketing-vector-kit";
 import { z } from "zod";

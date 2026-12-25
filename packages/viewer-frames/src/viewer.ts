@@ -8,7 +8,7 @@ import {
   marketingRefuse, type MarketingClock, type MarketingFiles,
   type MarketingViewer,
 } from "@payroll/marketing/marketing";
-import { quietWatch } from "@payroll/marketing-runner";
+import { quietWatch } from "@payroll/marketing-runner/quiet";
 import type {
   ModelSession, RunLimits, SessionEnd, ToolReply,
 } from "@payroll/marketing-runner";

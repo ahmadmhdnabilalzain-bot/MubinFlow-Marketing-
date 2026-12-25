@@ -3,7 +3,7 @@
 // the file needs, so no page is left out for its number. Nothing here
 // throws; what cannot be done is said, page by page, so the text can
 // say what was left out.
-import { quietWatch } from "@payroll/marketing-runner";
+import { quietWatch } from "@payroll/marketing-runner/quiet";
 import { questionOf, readAnswer, SYSTEM } from "./answer";
 import { keepFields } from "./fields";
 import type {

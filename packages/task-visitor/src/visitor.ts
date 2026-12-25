@@ -2,7 +2,7 @@
 // what a visitor sees, answering one action at a time.
 import path from "node:path";
 import type { Browser } from "playwright-core";
-import { quietWatch } from "@payroll/marketing-runner";
+import { quietWatch } from "@payroll/marketing-runner/quiet";
 import type { ModelSession, RunLimits, SessionEnd }
   from "@payroll/marketing-runner";
 import { perform } from "./act";
