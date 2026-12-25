@@ -121,3 +121,7 @@ ok 6 - a sign-off record names the talks kept on the document
 ok 7 - a matter handed up is asked in the seat's words alone
 # pass 7
 # fail 0
+
+Meaning check: talk-guard.mjs classed.
+# pass 10
+# fail 0
