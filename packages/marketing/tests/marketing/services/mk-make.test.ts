@@ -109,18 +109,21 @@ describe.each([false, true])("with the store %s", (store) => {
         expect(said(ask(await h.call("media_make",
           make("still-one", "key-still-2"))))).toMatch(/^redo-refused/);
         expect(said(ask(await h.call("media_make", make("still-one",
-          "key-still-2", { redo: { replaces: 1, why: "Looks fine" } })))))
+          "key-still-2", { words: "I mended the light.",
+          redo: { replaces: 1, why: "Looks fine" } })))))
           .toMatch(/^redo-refused/);
         expect(ask(await rv.call("media_make", judge("still-one", 1,
           "refuse", { note: "Light is cold" }))).ok).toBe(true);
         const b = ask(await h.call("media_make", make("still-one",
-          "key-still-2", { redo: { replaces: 1, why: "Light is cold" } })));
+          "key-still-2", { words: "I mended the light.",
+          redo: { replaces: 1, why: "Light is cold" } })));
         expect(b.ok).toBe(true);
         expect(b.output).toMatchObject({ attempt: 2, replaces: 1 });
         expect(b.output.redoes).toMatchObject({ attempts: 2, redone: 1,
           redoPercent: 50 });
         expect(said(ask(await h.call("media_make", make("still-one",
-          "key-still-3", { redo: { replaces: 2, why: "More" } })))))
+          "key-still-3", { words: "I mended the light.",
+          redo: { replaces: 2, why: "More" } })))))
           .toMatch(/attempts-used|redo-refused/);
       });
     it("refuses a film even once its still is accepted", async () => {
@@ -129,7 +132,8 @@ describe.each([false, true])("with the store %s", (store) => {
       const rv = await reviewer(r);
       await h.call("media_make", make("still-one", "key-still-1"));
       const j = ask(await rv.call("media_make",
-        judge("still-one", 1, "accept")));
+        judge("still-one", 1, "accept",
+        { words: "It will do now." })));
       expect(j.output.state).toBe("accepted");
       expect(said(ask(await h.call("media_make",
         make("shot-one", "key-shot-1")))))
@@ -146,11 +150,13 @@ describe.each([false, true])("with the store %s", (store) => {
           make("still-one", "key-still-1")));
         expect(a.output).toMatchObject({ looked: "problem", usable: false });
         expect(said(ask(await rv.call("media_make",
-          judge("still-one", 1, "accept"))))).toMatch(/^not-usable/);
+          judge("still-one", 1, "accept",
+        { words: "It will do now." }))))).toMatch(/^not-usable/);
         await rv.call("media_make", judge("still-one", 1, "refuse",
           { note: "The viewer found a problem" }));
         expect(said(ask(await rv.call("media_make",
-          judge("still-one", 1, "accept"))))).toMatch(/^already-decided/);
+          judge("still-one", 1, "accept",
+        { words: "It will do now." }))))).toMatch(/^already-decided/);
       });
     it("is the reviewer's alone to judge, and needs a reason to refuse",
       async () => {
@@ -158,7 +164,8 @@ describe.each([false, true])("with the store %s", (store) => {
         await (await maker(r)).call("media_make",
           make("still-one", "key-still-1"));
         expect(said(ask(await (await maker(r)).call("media_make",
-          judge("still-one", 1, "accept"))))).toMatch(/^not-your-task/);
+          judge("still-one", 1, "accept",
+        { words: "It will do now." }))))).toMatch(/^not-your-task/);
         expect(said(ask(await (await reviewer(r)).call("media_make",
           judge("still-one", 1, "refuse"))))).toMatch(/^bad-input/);
       });
