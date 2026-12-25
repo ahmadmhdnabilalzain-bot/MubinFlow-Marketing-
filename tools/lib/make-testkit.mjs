@@ -86,7 +86,7 @@ export const session = (script) => ({ async run(r) {
 
 /** A hand-in asked for the scripted agent's word on each document its
  * task uses is sent again with its own sentence for each. */
-const answered = (r) => async (name, input) => {
+export const answered = (r) => async (name, input) => {
   const first = await r.dispatch(name, input);
   const ask = /own sentence for (.+?): what you took/.exec(first.text);
   if (!ask) return first;

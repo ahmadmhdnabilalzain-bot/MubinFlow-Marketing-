@@ -1,7 +1,7 @@
 // The stand-ins of the social rehearsal, one for each paid port and no
 // other: writer, senior seat, picture, studio render, the generated
-// film's doors and the film describer. Their words are placeholders of
-// the right shape, not copy to publish. Every call is logged.
+// film's doors, the film describer and the talk seat. Their words are
+// placeholders of the right shape, not copy to publish. Calls are logged.
 import { SEAT_YES } from './seat-yes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -84,7 +84,11 @@ export function standIns() {
     const frames = Number(/of (\d+) frame/.exec(task)?.[1] ?? 1);
     return JSON.stringify(standInDoc(frames));
   };
-  return { log, agents, film: gen, designer,
+  // a stand-in's line in an approval talk, marked as one
+  const talkAsk = async (i) => { log.push({ call: 'talk' });
+    const words = `stand-in ${i.seat}: ${i.kind} on ${i.artifact}`;
+    return { settled: true, words }; };
+  return { log, agents, film: gen, designer, talkAsk,
     motion: { refusal: REAL.refusal, render },
     // these play the made work: a piece marked a stand-in is never shown
     pictures: async () => { log.push({ call: 'picture' });

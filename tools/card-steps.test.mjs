@@ -79,8 +79,9 @@ test('a failed picture is retried alone, then held', async () => {
   assert.equal(r.ok, false);
   assert.match(r.message, /card-/);
   const images = calls.filter((c) => c === 'image').length - before;
-  // 4 pass at once; the failing one: 3 tries of a picture and a remake
-  assert.equal(images, 4 + 3 * 2);
+  // 4 pass at once; the failing one: a picture and three remakes in
+  // its talk, then ruled, and bought no more
+  assert.equal(images, 4 + 4);
   await step(file, 'card-preview', deps);
   assert.equal(calls.filter((c) => c === 'image').length - before,
     images, 'a held picture is not bought again');
@@ -120,4 +121,21 @@ test('a step out of turn is refused', async () => {
   const { deps } = standInDeps(file);
   const r = await step(file, 'card-preview', deps);
   assert.equal(r.ok, false);
+});
+
+test('a step\'s record carries the talks of its work', async () => {
+  const file = cardOrder();
+  const { deps } = standInDeps(file, { failImageFor: -1 });
+  await step(file, 'concept-cards', deps);
+  const docs = path.join(path.dirname(file), 'docs');
+  const talk = { id: 'x', state: 'confirmed', turns: [] };
+  const shown = read(path.join(docs, 'concept-cards.json')).shown;
+  fs.mkdirSync(path.join(docs, 'card-preview'), { recursive: true });
+  fs.writeFileSync(path.join(docs, 'card-preview',
+    `talks-${shown[0]}.json`), JSON.stringify([talk]));
+  await step(file, 'card-preview', deps);
+  const rec = (name) => read(file).records.find((r) => r.artifact === name);
+  assert.deepEqual(rec('card-preview').talks, [talk]);
+  assert.deepEqual(rec('concept-cards').talks,
+    read(path.join(docs, 'concept-cards.json')).talks);
 });

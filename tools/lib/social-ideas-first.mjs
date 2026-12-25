@@ -135,31 +135,30 @@ async function closed(talks, id, save) {
 
 // the buyer's seat (the creative director) and the writer talk until the
 // buyer takes one; after three rounds the manager above both rules
-async function ideaTalk({ talks, save, say, id, work, pick, more }) {
-  let { ideas: got, a = null } = work;
+async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
+  let { ideas: offered, a = null } = work;
   const talk = await settle(talks, {
     id, channel: 'stranger-buyer',
     opener: 'creative-director', answerer: 'copywriter',
-    about: 'Which of these ideas would stop the buyer?',
-    answer: listed(work.first), save,
-    work: () => ({ ...work, ideas: got, a }),
+    event: 'answerer', about: 'Ideas were handed to the buyer.',
+    answer: JSON.stringify(work.first), save,
+    work: () => ({ ...work, ideas: offered, a }),
     read: async () => {
-      a = await pick(got);
-      const n = pickOf(a, got.length);
-      return { settled: n > 0, words: n ? `I take idea ${n}. ${a.why ?? ''}`
-        : `I take none: ${a.why ?? 'no reason given'}` };
+      a = await pick(offered);
+      const n = pickOf(a, offered.length);
+      return { settled: n > 0, words: said() };
     },
     again: async () => {
       const next = await more(`\nThe buyer took none of these (${a.why
-        ?? 'no reason given'}): ${got.map((x) => x.line).join(' | ')}. `
+        ?? 'no reason given'}): ${offered.map((x) => x.line).join(' | ')}. `
         + 'Offer new ideas.');
-      if (next.length) got = next;
-      return listed(got);
+      if (next.length) offered = next;
+      return JSON.stringify(offered);
     },
     ...bossTalk(say) });
   const ruling = talk.turns.find((x) => x.kind === 'ruling')?.text;
   // a run taken up at the ruling has no pick yet: the buyer is asked
-  return { ideas: got, a: a ?? await pick(got), ruling };
+  return { ideas: offered, a: a ?? await pick(offered), ruling };
 }
 
 /** `choose({ brief, request, passed, taken, kind, opening, used, wanted,
@@ -171,7 +170,10 @@ export const ideaChooser = (ask, { config } = {}) => async (
   const p = brief.positioning;
   if (missingPositioning(p).length) return '';
   const named = (q) => ask({ channel: 'stranger-buyer', ...q });
-  const call = async (task) => parseDoc((await named({ task, system: '',
+  // the buyer's verdict on the talk is its own reply, as it came
+  let last = '';
+  const said = () => last;
+  const call = async (task) => parseDoc(last = (await named({ task, system: '',
     model: loopModels(config ?? loopConfig()).draft, files: [],
     step: 'review' })).text);
   const task = `${IDEA}\n\n${OFFER}\nThe piece is a ${kind
@@ -200,7 +202,7 @@ export const ideaChooser = (ask, { config } = {}) => async (
     async () => (await named({ task: words, system: '', files: [],
       model: loopModels(config ?? loopConfig()).draft, step: 'review' }))
       .text);
-  const got = await ideaTalk({ talks, save, say, id, pick, more,
+  const got = await ideaTalk({ talks, save, say, id, pick, said, more,
     work: work ?? { key, first, ideas: first } });
   await closed(talks, id, save);
   // after a ruling with no pick the first goes on, marked by the reading

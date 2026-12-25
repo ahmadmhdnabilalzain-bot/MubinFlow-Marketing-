@@ -3,6 +3,9 @@
 // a test fails if a file asks Claude and is in neither list. `needle`:
 // the text that proves the site reads the context.
 export const ORDER_CALL_SITES = [
+  { file: 'tools/lib/adjust-check.mjs',
+    call: 'adjustment check and its talk',
+    needle: 'orderAsk(c.opts.ask ?? claudeAsk, c.file)' },
   { file: 'tools/lib/hand-over.mjs', call: 'hand-over confirmation',
     needle: 'orderAsk(claudeAsk, file)' },
   { file: 'tools/lib/studies-choice.mjs', call: 'studies chosen',
@@ -68,6 +71,9 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/opening-talk.mjs',
+    why: 'a seat hears the director\'s opening and the writer\'s own words '
+      + 'on using it; both come from calls made with the order context' },
   { file: 'tools/lib/open-talk-testkit.mjs',
     why: 'the stand-in for the model in the talk tests: no real call' },
   { file: 'tools/lib/talk-shelf.mjs',

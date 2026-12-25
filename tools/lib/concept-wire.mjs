@@ -200,8 +200,7 @@ export const editTools = (deps, ctx, redo, spent) => ({ redo,
 /** The whole of the wire: `{ ok, directions, narrow, rounds, costUsd }`
  * or `{ ok: false, faults }`. Round 1 is the first five; a lost bar
  * test sends the five back to the create pass once more (barRetries). */
-export async function runWire(deps, ctx, cfg = wireConfig(),
-  file = { talks: [] }) {
+export async function runWire(deps, ctx, cfg, file) {
   const rounds = [];
   let cost = 0; let reasons = null; let dirs = [];
   for (let n = 0; n <= cfg.barRetries; n++) {

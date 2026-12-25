@@ -66,6 +66,11 @@ async function reading(record, next, io) {
 
 /** Runs the step's talk to its confirmation. `record.open`: the pages
  * sent back and their faults; `next`: every page as it now stands. */
+// a new fault on a new version is a further round: the third is ruled
+const PAGE_ROUNDS = 3;
+const spent = (record) => Object.keys(record.open ?? {}).some((name) =>
+  record.sentBack.filter((n) => n === name).length >= PAGE_ROUNDS);
+
 export async function copyTalk(record, next, io) {
   const waiting = record.talks.find((t) => t.state !== 'confirmed');
   if (Object.keys(record.open).some((n) => pick(next, n) < 0)) {
@@ -75,6 +80,7 @@ export async function copyTalk(record, next, io) {
   await settle(record.talks, {
     id: waiting?.id ?? `copy-review:${record.talks.length + 1}`,
     channel: 'copy-review', opener: DIRECTOR, answerer: WRITER,
+    spent: spent(record),
     about: JSON.stringify(record.open),
     answer: JSON.stringify(Object.keys(record.open).map((n) =>
       record.refused[n] ?? next[pick(next, n)])),

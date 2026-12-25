@@ -18,6 +18,7 @@ import { planOf } from './lib/card-preview-plan.mjs';
 import { guidesText } from './lib/stable-guides.mjs';
 import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
 import { PNG, ROOT } from './lib/preview-testkit.mjs';
+import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
   + 'Hover: nothing, phone same. Press: nothing, phone same.';
@@ -121,6 +122,10 @@ async function run(reads, more = {}) {
         asked.push(q);
         return standInWriter(q);
       }
+      if (q.task.startsWith(TALK_FORM.rule)) {
+        return { text: 'REJECT: the card goes out without this picture.' };
+      }
+      if (q.task.startsWith(TALK_FORM.have)) return { text: 'I have it.' };
       read.push(q.files.map((f) => f.name));
       return { costUsd: 0.01, text: JSON.stringify({ faults: [], ...same,
         lines: reads[Math.min(n++, reads.length - 1)] }) };
@@ -130,7 +135,10 @@ async function run(reads, more = {}) {
     // our own order: its wordmark says so, so our screens are known
     { out, order: { brand: { logo: {
       file: 'mubinflow-wordmark-paper.svg' } } }, opts, facts }, d);
-  return { row, sent, asked, read, dir: path.join(out, card.id) };
+  const file = path.join(out, `talks-${card.id}.json`);
+  const talks = fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  return { row, sent, asked, read, talks, dir: path.join(out, card.id) };
 }
 
 test('references go with the call; one remake fixes it', async () => {
@@ -148,10 +156,30 @@ test('references go with the call; one remake fixes it', async () => {
   }
 });
 
-test('still wrong after the remake: held with its reasons', async () => {
+test('a refusal is a talk the reader confirms in its words', async () => {
+  const r = await run([good.slice(1), good]);
+  const [t] = r.talks;
+  assert.equal(t.state, 'confirmed');
+  assert.deepEqual([t.asker, t.to],
+    ['quality-reviewer', 'generation-specialist']);
+  assert.match(t.turns[0].text, /Event: .*headline/);
+  assert.equal(t.turns.at(-1).by, 'quality-reviewer');
+  assert.match(t.turns.at(-1).text, /"lines"/);
+});
+
+test('a picture that passes first opens no talk', async () => {
+  assert.deepEqual((await run([good])).talks, []);
+});
+
+test('still wrong: three rounds, the manager rules, held', async () => {
   const r = await run([good.slice(1)]);
+  const kinds = r.talks[0].turns.map((x) => x.kind);
+  assert.equal(kinds.filter((x) => x === 'again').length, 3);
+  assert.equal(kinds.filter((x) => x === 'ruling').length, 1);
+  assert.equal(kinds.filter((x) => x === 'confirm').length, 2);
   assert.equal(r.row.outcome, 'held');
-  assert.equal(r.sent.length, 2);
+  assert.equal(r.row.ruled, true);
+  assert.equal(r.sent.length, 4);
   assert.match(r.row.reasons[0], /headline/);
 });
 
