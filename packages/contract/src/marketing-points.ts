@@ -44,9 +44,9 @@ export type MarketingChange = z.infer<typeof MarketingChange>;
 /** A point's words: its parts; a point stored before them, its text. */
 export function marketingPointWords(p: { [K in keyof MarketingChange
   | "text"]?: string | undefined }): string {
-  return p.wrong === undefined ? p.text ?? "" : `${p.wrong} Where: `
-    + `${p.where}. It must become: ${p.becomes}. How: ${p.how}. Keep: `
-    + `${p.stays}.`;
+  if (p.wrong === undefined) return p.text ?? "";
+  return `${p.wrong.replace(/[.\s]+$/, "")}. Where: ${p.where}. It must `
+    + `become: ${p.becomes}. How: ${p.how}. Keep: ${p.stays}.`;
 }
 
 /** A point as a reviewer raises it. */
