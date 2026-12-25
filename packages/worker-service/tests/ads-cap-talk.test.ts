@@ -165,6 +165,21 @@ describe("the click cap before the plan", () => {
     expect((await w.talks())[0]!.state).toBe("confirmed");
   });
 
+  it("counts no call that failed as silence", async () => {
+    let down = true;
+    const w = world(() => {
+      if (down) throw new Error("service down");
+      return YES;
+    });
+    await w.r.pay();
+    await w.run(5);
+    await nothing(w.r);
+    down = false;
+    await w.run(2, 5);
+    expect((await w.talks())[0]!.state).toBe("confirmed");
+    expect(w.r.st.shows).toBeGreaterThan(0);
+  });
+
   it("is a new matter for a new budget", async () => {
     const w = world(() => ({ words: "" }));
     await w.r.pay();

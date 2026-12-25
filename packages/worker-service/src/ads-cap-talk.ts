@@ -43,7 +43,8 @@ const history = (t: MarketingTalk) => t.turns.map((x) =>
   `${x.by} ${x.kind}: ${x.text}`).join("\n");
 
 /** One seat's answer: words and a plain yes or no, or it is asked again.
- * The asking is filed before the call, so a lost run counts too. */
+ * The asking is filed before the call, so a lost run counts too. A call
+ * that fails said nothing: it is taken back, and a later tick asks. */
 async function seat(o: Run, ask: CapAsk) {
   const call = o.r.p.capSeat;
   if (!call) throw held("no seat is joined to confirm it");
@@ -51,8 +52,13 @@ async function seat(o: Run, ask: CapAsk) {
   while ((silent[ask.role] ?? 0) < ASKINGS) {
     silent[ask.role] = (silent[ask.role] ?? 0) + 1;
     await o.save();
-    const got = await call(o.r.client, o.r.order, ask).catch(() => null);
-    if (got && typeof got.yes === "boolean" && got.words.trim()) {
+    const got = await call(o.r.client, o.r.order, ask)
+      .catch(async (e: unknown) => {
+        silent[ask.role]! -= 1;
+        await o.save();
+        throw e;
+      });
+    if (typeof got.yes === "boolean" && got.words.trim()) {
       delete silent[ask.role];
       return { yes: got.yes, words: cut(got.words) };
     }
