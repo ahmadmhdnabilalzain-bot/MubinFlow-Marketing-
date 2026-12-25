@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T16:28Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T16:42Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -30,7 +30,7 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` Parts are joining one by one
 - **2.2** No talk ends without a final confirmation
-  `o---` 37 places in the joined version still to mend
+  `o---` The guard still names places to mend; parts are joining
 - **2.3** The manager's approval after checking the work is the confirmation
   `o---` Built, joining
 - **2.4** Talks are open, like in a real company
@@ -45,29 +45,29 @@ is added here the moment it comes.
 - **3.1** No "no usable answer": its cause found and mended
   `----` Being built
 - **3.2** An agent does not disagree with its manager
-  `----` Being built
+  `o---` Shared part written, in review
 - **3.3** The manager has the whole brief and chat history
-  `----` Being built
+  `o---` Shared part written, in review
 - **3.4** Managers run on the higher model
   `----` 2 of 5 do; the other 3 use Opus for decisions: going in
 - **3.5** The chat cannot end with something still missing
   `----` Being built
 - **3.6** Nothing assumed, nothing left to sort out later
-  `----` Being built
+  `----` A path that assumed facts was found and is being removed
 - **3.7** Missing: no payment, no link, order on hold
   `----` Being built
 - **3.8** "Later": chat saved, on hold, told to come back
   `----` Being built
 - **3.9** A manager's change reaches the maker as a task
-  `o---` 25 of 49 talks pass, the rest being mended
+  `o---` 21 talks being checked one by one by a new test
 - **3.10** The maker does it, the manager checks it
   `o---` Same work as the line above
 - **3.11** Words arrive whole: not cut, summed up or limited
-  `----` Being built
+  `o---` Written, in review; about 50 old lines being removed
 - **3.12** Both sides say all the other needs
   `----` Starting, see the next list
 - **3.13** Three rounds only as an alarm, never the way
-  `----` Waits for the loops to join
+  `----` Goes in after the loops have joined
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk
@@ -91,7 +91,7 @@ is added here the moment it comes.
 ## 5 Task 3: the five services
 
 - **5.1** Exactly five services, nothing else in the code
-  `oo--` Last version is being read a final time
+  `oo--` Final version is with the reviewer
 - **5.2** Letterhead and presentation are in service 2
   `oo--` Built, waits to join
 - **5.3** Social media packages of 12 and 24 a month
@@ -112,7 +112,7 @@ is added here the moment it comes.
 - **6.1** Accounts are connected only after payment
   `----` Being built
 - **6.2** One full checklist for each of the five services
-  `----` First list written, being completed
+  `----` First parts in the code, being completed
 - **6.3** Every possible scenario thought of in the list
   `----` 100 invented clients played, gaps going in
 - **6.4** No line closed by a bare yes or no
@@ -150,7 +150,7 @@ is added here the moment it comes.
 ## 8 Task 5: the clean-up
 
 - **8.1** Runs beside the three tasks
-  `oo--` About 5,000 old files gone on its own version
+  `oo--` About 6,200 old files gone on its own version
 - **8.2** Kept: Insurance Brokers and Projects screenshots
   `o---` Checked again before the merge
 - **8.3** Kept: the study of the 53 websites
@@ -175,11 +175,11 @@ is added here the moment it comes.
 - **9.2** The order is applied whole in the code
   `----` Shown by this list
 - **9.3** What goes against it is removed totally
-  `----` Search per order being written
+  `----` Search written: 27 rows, 9 still find something
 - **9.4** This for all orders since the three tasks began
-  `----` Being built
+  `----` Every order of today has its row
 - **9.5** No agent can meet an old way in a later test
-  `----` Being built
+  `----` The 23 agents' instructions are being read whole
 - **9.6** Each point confirmed and proved to you
   `----` This list, updated every 30 minutes
 - **9.7** No answer or work goes against what you decided

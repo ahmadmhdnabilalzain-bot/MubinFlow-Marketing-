@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T16:22Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T16:42Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
@@ -14,12 +14,12 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   d63ec149, now joining p2 bc45e926, C 4082a63a, Q. THE MEASURE: tools judge
-   2eyGofKkN6RMWLfFJC, `w-review-loops-tools` 4c1523b4 (49 of 56 rows red on an
-   old core; run on each newest head now). ONE RULE: stands:false hands its
+   90b123eb, p2's slow test left out. THE MEASURE: tools judge
+   2eyGofKkN6RMWLfFJC, `w-review-loops-tools` a000bb7d (new row: what
+   starts the change; 21 talks to clear, 5 C's). ONE RULE: stands:false hands its
    words to the maker, one rework, asker checks, else HELD, account manager
-   told. NEW (5dp, brief w-full-talks): A Q 2fvRRW9QgeY1ubgwwe (5e568672 yes),
-   B H 2eNy3j6D6s93EfmEuV, C intake 2fb6Lf7Am818gLYsdC `w-full-intake`. THEN I
+   told. NEW (5dp, brief w-full-talks): A Q 2fvRRW9QgeY1ubgwwe 3d7bbde5,
+   B H 2eNy3j6D6s93EfmEuV 3b721acb, C p2 `w-full-intake`. THEN I
    2dcDznHVwUcBBfXqFQ 22ace53c, L 2cfnmfnfSwqDsyZ7KA 0116cd04, G
    2epCbE78tq3qrkVhCi 42522a2d (patch), web 2cfYPrHtCimGnQSWG1 3f723aab, E
    2fsMdCezphqDxnGJ29 41a52327, J j3 ece8e6d5, T 2gMXHuAxpNHLcRSbgh e77acd2f, N
@@ -29,7 +29,7 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
    2g7pXfwnPEeM5j28bC (K, T, J), B 2eLuH5fiSqFcGyTiLC (G, I, L), J (E, L2), P
    2gFGW8LK3XUjhKjAKr (C 2fg5y8GQYiGh914xG7, p2).
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` c02eb8aa with judge 2gWqNddtE8CPqP3A4U, the last;
+   `w-services-only-five` 3bdbec5b with judge 2gWqNddtE8CPqP3A4U, the last;
    yes: Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9, CI 2fJsWnxv1b2qqWE2mW. Click
    cap talk: 2eRR9MBAvVreW15gMw 1381e88e yes. NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
@@ -48,7 +48,7 @@ is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
 NEW, 5dq 5dr 5ds: first chat (brief w-intake-study): list 2ezDMnL8xJ6wTHvFRw
 `w-intake-list`, browser 2cubj9sbXTYXePY6LW `w-intake-browser`, cold reader
 2ea827aggcuDG88VCF; no limit ends a talk 2fnRiF7RtmfAjEJtiw `w-no-limits`;
-old ways 2g3XogYceJ7Gevey7p `w-old-ways`; file map 2ghZ3bdpHXz6ykAPau
+old ways 2g3XogYceJ7Gevey7p `w-old-ways` 6591e526; map 2ghZ3bdpHXz6ykAPau
 `w-file-map` (w-whole-read); talk content (w-talk-content) L 2cfnmfnfSwqDsyZ7KA.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
