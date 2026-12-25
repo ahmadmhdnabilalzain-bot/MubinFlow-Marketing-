@@ -23,7 +23,7 @@ RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
 RUN pip install --no-cache-dir --ignore-installed cryptography
 RUN pip install --no-cache-dir "runpod>=1.7" "diffusers>=0.43" \
       transformers accelerate safetensors sentencepiece \
-      "huggingface_hub>=0.30" pillow
+      "huggingface_hub>=1.0" pillow
 
 # The site-film job: Playwright for Python, pinned, and the Chromium
 # it drives with its system libraries. NOT built or run by the unit

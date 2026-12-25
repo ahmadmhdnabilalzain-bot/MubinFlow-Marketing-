@@ -69,6 +69,22 @@ test('what the door adds names no path of the old pool', () => {
   assert.deepEqual([...bad], []);
 });
 
+test('no image or deploy guide builds the old pool\'s search', () => {
+  const files = ['engines/gpu-studio/Dockerfile',
+    'packages/host-prod/deploy/Dockerfile', 'docs/plan/deploy-runbook.md',
+    'docs/deploy/capacity.md', '.github/workflows/gpu-studio-image.yml'];
+  const bad = files.filter((f) => /rerank|embed\.py|model_pins/i
+    .test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+  assert.deepEqual(bad, []);
+});
+
+test('the studio image needs no transfer package to download', () => {
+  const image = fs.readFileSync(path.join(ROOT,
+    'engines/gpu-studio/Dockerfile'), 'utf8');
+  // the base image turns hf_transfer on; hub 1.0 no longer reads it
+  assert.match(image, /"huggingface_hub>=1\.0"/);
+});
+
 test('no seat holds a tool that opens the old pool', async () => {
   const bad = [];
   for (const id of agentIds(ROOT)) {
