@@ -15794,38 +15794,6 @@
    ]
   },
   {
-   "id": "org/rival-gaps/social-campaigns.json",
-   "rules": 15,
-   "kinds": "all",
-   "words": [
-    "\"the client signed in to approve; silence never approves\", ",
-    "⏎ \"the client signed in to approve; silence never ",
-    "approves\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/rival-gaps/social-campaigns.json",
-   "rules": 15,
-   "kinds": "all",
-   "words": [
-    "\"the client signed in to approve; silence never approves\", ",
-    "⏎ \"the client signed in to approve; silence never ",
-    "approves\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/rival-gaps/social-content.json",
    "rules": 22,
    "kinds": "all",
