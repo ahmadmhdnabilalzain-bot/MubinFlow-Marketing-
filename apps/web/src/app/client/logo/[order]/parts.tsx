@@ -9,11 +9,22 @@ import { LOGO_PIECES } from "../../../../lib/logo-pieces";
 import type { LogoScreen } from "../../../../server/logo-view-node";
 import { logoForm } from "./actions";
 import type { Words } from "./words";
+import pkg from "../../../../../../../org/logo-package.json";
 
 type Base = { order: string; w: Words };
 const Hidden = ({ order, kind }: { order: string; kind: string }) => <>
   <input type="hidden" name="order" value={order} />
   <input type="hidden" name="kind" value={kind} /></>;
+
+/** What the service hands over: one line for each step of the package
+ * (LEDGER 5dj), so the two lists cannot drift apart. */
+export function Gets({ w }: { w: Words }) {
+  return <Card><div lang={w.lang}><CardHeader level={2}
+    title={w.text("gets")} /></div>
+    <ul className="grid gap-1.5">{pkg.steps.map((s) => <li key={s.id}
+      data-part={s.id} className="app-t-body">{w(`part.${s.id}`)}</li>)}
+    </ul></Card>;
+}
 
 export function Send({ order, kind, label }: { order: string;
   kind: string; label: React.ReactNode }) {

@@ -41,8 +41,8 @@
         "Scheduling and publishing are part of the social content",
         "package (4ul, 4un), through the client's own connected accounts",
         "only, never ours. Paid ads management is a separate service with",
-        "its own form (4un, 4uo): its campaign and monitor code here is",
-        "parked until that service is designed."
+        "its own form (4un, 4uo, 5dk): the campaign and monitor steps and",
+        "the ads terms in this row are that service's."
       ],
       "accounts": { "connector": "zernio", "areas": ["posting"],
         "campaignAreas": ["posting", "analytics", "ads"],

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3b8c3bc8b3",
+   "hash":"ee9fe5cbf6",
    "tags":[
    "mark","reading","frameworks","five","logo","routes","playbooks",
    "arabic"
@@ -1664,6 +1664,22 @@
    [106,2,"Choosing"],
    [121,2,"What the sources add, read 14 Dec 2026"],
    [129,2,"More traps"]
+  ]},
+  {"file":
+   "write-the-usage-guide.md",
+   "hash":"770fe56c4e",
+   "tags":[
+   "part","client","folder","guide","line","page","done","files"
+  ],"sections":[
+   [1,1,"Playbook: write the usage guide"],
+   [3,2,"Trigger"],
+   [8,2,"Inputs"],
+   [13,2,"Steps"],
+   [25,2,"Quality gate"],
+   [30,2,"Output"],
+   [34,2,"Failure modes"],
+   [39,2,"Effort"],
+   [43,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
