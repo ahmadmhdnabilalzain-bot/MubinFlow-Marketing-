@@ -69,13 +69,10 @@ async function attempt(ctx, shelf, at, steps) {
   }
 }
 
-/** The makes this job may buy: the house two, or what its caller has left. */
-const mostOf = (ctx) => Math.min(ctx.job.most ?? MOST_MAKES, MOST_MAKES);
-
 /** Buys the next make and files it; three tries in a row stop with the
  * vendor's own message, and a later run may try again. */
 async function buy(ctx, shelf, at, steps) {
-  if (at.n >= mostOf(ctx)) {
+  if (at.n >= MOST_MAKES) {
     throw refusal(ctx, `bought ${at.n} times and nothing is on file`);
   }
   let got;
@@ -110,7 +107,7 @@ export async function makeJudged(ctx, sheet, steps) {
 /** The maker's answer to the judge: mends the sheet and buys the next
  * make where one is left; null where none is. */
 const remake = (ctx, shelf, at, steps) => async (points) => {
-  if (at.n >= mostOf(ctx)) return null;
+  if (at.n >= MOST_MAKES) return null;
   const mended = await steps.mend(at.plan, [{ what: points,
     where: "the made thing", rule: "the make talk" }]);
   const plan = await steps.fit(mended.text);

@@ -81,8 +81,7 @@ const partsOf = (args) => Object.fromEntries(Object.entries(args ?? {})
 function takesOf(d, dir, id, shot, ask) {
   const bought = sends(dir, `shot ${id} ${shot}`);
   const talk = `film ${shot}`;
-  const cap = TAKES + (d.talk?.gate?.(talk).releases ?? 0);
-  if (bought.count() >= cap) {
+  if (bought.count() >= TAKES + (d.talk?.gate?.(talk).releases ?? 0)) {
     const why = `shot ${shot} has had its ${bought.count()} paid takes`;
     d.talk?.told?.({ key: talk, why });
     // nothing is sent: the ask's own count is left as it was
@@ -90,7 +89,7 @@ function takesOf(d, dir, id, shot, ask) {
     throw Object.assign(new Error(`${why} (4k): held until a person `
       + 'releases one more'), { unprepared: true });
   }
-  return { ...bought, most: cap - bought.count(), sent: bought.add };
+  return bought;
 }
 
 /** `d` with each paid door answering from `dir` when the same was asked
@@ -134,16 +133,12 @@ export function paidOnce(d, dir, id = 'film') {
       takes?.add();
       countDoor(dir, id, name, args, said ? [...changed, said] : changed);
       let got;
-      let rendered = false;
       try {
-        got = await d[name](takes
-          ? { ...args, takes: { most: takes.most, sent: takes.sent,
-            made: () => { rendered = true; } } }
-          : args);
+        got = await d[name](args);
         ask.done();
       } catch (e) {
         // nothing came of the call, so it was no take
-        if (!rendered) takes?.undo();
+        takes?.undo();
         // a lost answer is looked up, not bought again
         if (openCall(e)) ask.unsent(); else ask.failed(e);
         throw e;

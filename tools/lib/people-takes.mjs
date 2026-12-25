@@ -84,19 +84,6 @@ export function once(dir, id, make) {
   return running.get(key);
 }
 
-/** A door that renders again inside one call counts each render past the
- * first (the caller counted that one) before it is sent. */
-export function renders(takes, send) {
-  let made = 0;
-  return async (...args) => {
-    if (made) takes?.sent();
-    const got = await send(...args);
-    takes?.made();
-    made += 1;
-    return got;
-  };
-}
-
 /** The releases a person wrote for one talk: rows { talk, by, on, take? },
  * `take` being 'change' (the default), 'fresh' or 'faceless'. */
 export const releasesOf = (dir, talk) => rowsIn(fileIn(dir,
