@@ -27,7 +27,7 @@ const floor = (lang: Lang) => [
   { field: "feel", value: "warm, trustworthy and approachable" },
   { field: "pages", value: "Home, shop, about, contact" },
   { field: "tools", value: "WhatsApp" },
-  { field: "domain", value: "Not yet" },
+  { field: "domain", value: "None yet: we buy mimi.ae before launch" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "enquiries", value: "WhatsApp, answered by Noor" },
   { field: "licence", value: "Trade licence number shown as given" }];

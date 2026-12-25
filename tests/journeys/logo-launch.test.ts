@@ -38,7 +38,8 @@ const SAY: Record<Lang, string[]> = {
   ar: ["نخبز كعكًا مخصصًا.", "دافئ وودود ومرح قليلًا.",
     "لافتة المحل والعلب وإنستغرام.", "تم التأكيد"] };
 const OWN_ARABIC = { aboutAr: "مخبز منزلي للكعك المخصص",
-  servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي" };
+  servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي",
+  legalName: "مخبز ديمو ذ.م.م", authorityAr: "دائرة الاقتصاد في دبي" };
 const FLOOR = (l: Lang) => [
   { field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: l === "en" ? "Custom cakes for families in Dubai"
