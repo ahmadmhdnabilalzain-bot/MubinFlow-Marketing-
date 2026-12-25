@@ -26,3 +26,14 @@ function rerunFault(one) {
   if (one.again === '') return 'went on when run again';
   return one.remade ? `made again when run again: ${one.remade} calls` : '';
 }
+
+/** A run where the yes comes on the second go: it must go on, unmade. */
+export function lateFault(late) {
+  if (late.looped) return `never ends: stopped at ${late.calls} calls`;
+  if (!late.refused) return `the side was never asked: ${late.error ?? ''}`;
+  if (late.step === '') return 'went on before the yes came';
+  if (late.again === undefined) return 'the probe cannot run it again';
+  if (!late.released) return 'not judged: no held talk on file to release';
+  if (late.again !== '') return `still held: ${late.again.slice(0, 100)}`;
+  return late.remade ? `made again: ${late.remade} calls` : '';
+}

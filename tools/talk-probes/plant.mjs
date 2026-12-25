@@ -6,20 +6,57 @@
 // TALK_CAP times never ends: it is stopped and says so. TALK_PLANT=unhad1
 // and unhad2: the ruling lets the work stand, and the first or the second
 // side asked to say it has the ruling never does.
-import { writeSync } from 'node:fs';
+import fs, { writeSync } from 'node:fs';
 
 import { TALK } from './talk-asks.mjs';
 
 export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
 export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
-  remade: 0, made: [],
+  remade: 0, made: [], asked: 0, released: 0,
   refused: 0, step: undefined, files: new Set(),
   at: new Set() };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
 const mode = () => process.env.TALK_PLANT;
-const unhad = () => Number(/^unhad(\d)$/.exec(mode())?.[1] ?? 0);
+// `late1`, `late2`: as unhad, and on the second run the yes comes
+const unhad = () => Number(/^(?:unhad|late)(\d)$/.exec(mode())?.[1] ?? 0);
+const late = () => mode()?.startsWith('late');
+const comes = () => rerun && late();
+// the folders the probe keeps its state in: a release looks there
+const dirs = [];
+if (late()) {
+  const make = fs.mkdtempSync;
+  fs.mkdtempSync = (...a) => {
+    const dir = make(...a);
+    dirs.push(dir);
+    return dir;
+  };
+}
+
+/** What lets a held talk be asked again: the account manager's release. */
+async function release() {
+  const { releaseHeld } = await import('../lib/talk-release.mjs');
+  for (const dir of dirs.filter((d) => fs.existsSync(d))) {
+    seen.released += releaseHeld(dir, 'The answer has come: ask again.',
+      'account-manager').length;
+    await reread(dir);
+  }
+}
+
+/** A real second run is a new process; this one keeps its talk files in
+ * memory, so each is read anew. */
+async function reread(dir) {
+  const { fileTalks } = await import('../lib/talk-seat.mjs');
+  for (const name of fs.readdirSync(dir, { recursive: true })) {
+    const file = `${dir}/${name}`;
+    if (!file.endsWith('.json')
+      || !fs.readFileSync(file, 'utf8').includes('"turns"')) continue;
+    const now = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const { talks } = Array.isArray(now) ? fileTalks(file) : {};
+    talks?.splice(0, talks.length, ...now);
+  }
+}
 let agreed = 0;
 let rerun = false;
 const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
@@ -135,6 +172,7 @@ export async function step(fn, read = () => '', again) {
   seen.step = failed ? String(failed.message || failed)
     : String(await read(got) ?? '');
   if (again) {
+    if (late()) await release();
     rerun = true;
     seen.again = await worded(again === SAME ? fn : again, read);
     rerun = false;
@@ -164,7 +202,9 @@ export function plant(fn) {
     const out = (v) => {
       const have = unhad() ? asksHave(v, given, asked)
         : asked && typeof json(textOf(v))?.confirmed === 'boolean';
-      if (have && unhad() && seen.ruled > 0) return refusing(v);
+      // on the second run: was a side asked to say it has the ruling?
+      if (have && rerun) seen.asked += 1;
+      if (have && unhad() && seen.ruled > 0 && !comes()) return refusing(v);
       // unhad0: the same standing ruling, confirmed by both
       const made = turned(v, files);
       if (made !== v || have) return made;
