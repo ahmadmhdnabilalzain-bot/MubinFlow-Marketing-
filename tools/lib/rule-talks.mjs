@@ -96,7 +96,8 @@ export async function carryRead(o, s, mend, clear) {
       { draft: s.draft.text }, o.save);
     return good ? did : { nothing: true };
   };
-  await step(o, s, { act: Object.assign(act, { counted: true }) }, t.id);
+  const marked = Object.assign(act, { counted: true, free: true });
+  await step(o, s, { act: marked }, t.id);
 }
 
 export const openReads = (talks) => talkProblems(talks).length > 0;

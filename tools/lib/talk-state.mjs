@@ -17,3 +17,8 @@ export const ruledText = (t) => [...new Set(t.turns
  * maker, where it has one, holds nothing. */
 export const passes = (v) => v.outcome === 'pass'
   && (v.talk === undefined || !unsettled(v.talk));
+
+/** The asker's own readable "no" to ruled work: it sends the work back
+ * and holds nothing by itself. Silence is filed as an event, and holds. */
+export const askerNo = (t, x) => x.refusal === true && x.kind === 'again'
+  && x.by === t.asker;

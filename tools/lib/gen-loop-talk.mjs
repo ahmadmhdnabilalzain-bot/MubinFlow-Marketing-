@@ -87,7 +87,7 @@ export async function reviewTalk(ctx, review, first, tools) {
       if ((await mend(order)).outcome === 'refused') {
         throw new LoopRefusal('the ruling was not applied');
       }
-    }),
+    }, { free: true }),
     have: (who, t) => say(who, who === reviewer ? 'have' : 'ack',
       who === reviewer ? ctx.models.review : ctx.models.draft,
       `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`),

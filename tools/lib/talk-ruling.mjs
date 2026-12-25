@@ -1,41 +1,11 @@
 // The manager's ruling and what is done with it: the two moves of a talk
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
 import { asRuling } from './ruling-model.mjs';
-import { ruledText, waits } from './talk-state.mjs';
+import { ASKINGS, askUntil } from './talk-ask.mjs';
+import { askerNo, ruledText, waits } from './talk-state.mjs';
 import { haveOf, LATER, ruleOf, words } from './talks.mjs';
 
-/** How often a seat that answers nothing readable is asked, in all. H's
- * ASKS in the contract takes this constant's place once it is joined. */
-export const ASKINGS = 3;
-
-const askedOf = (t, who) => t.asks?.[who] ?? 0;
-const count = (t, who, n) => {
-  const { [who]: _, ...rest } = t.asks ?? {};
-  t.asks = n ? { ...rest, [who]: n } : rest;
-};
-
-/** `read` of `who`'s answer to `ask()`. Each asking is counted on the talk
- * and filed by `save` before it is made, so a run that dies has used it;
- * a readable answer clears the count. `read` gives undefined for one that
- * is not readable. Undefined once ASKINGS are used; LATER takes none. */
-export async function askUntil(t, who, ask, read, save) {
-  while (askedOf(t, who) < ASKINGS) {
-    const was = askedOf(t, who);
-    count(t, who, was + 1);
-    await save?.();
-    const reply = await ask();
-    if (reply === LATER) {
-      count(t, who, was);
-      await save?.();
-      return LATER;
-    }
-    const got = read(reply);
-    if (got === undefined) continue;
-    count(t, who, 0);
-    return got;
-  }
-  return undefined;
-}
+export { ASKINGS, askUntil };
 
 const RULE_AGAIN = 'No ruling was read: say in the shape asked whether the '
   + 'work stands.';
@@ -91,8 +61,8 @@ const answered = (now, spec, shown, file) => askUntil(now, now.ruler,
 const askedBefore = (t, who) => {
   const turns = sinceRelease(t);
   const from = turns.findIndex((x) => x.kind === 'ruling');
-  return turns.slice(from + 1)
-    .filter((x) => x.kind === 'again' && x.by === who).length > 1;
+  return turns.slice(from + 1).filter((x) => x.kind === 'again'
+    && x.by === who && !x.refusal).length > 1;
 };
 
 /** One side's word on the ruling. A side does not refuse it: where it does
@@ -159,7 +129,7 @@ export const against = (talks, at) => (talks ?? []).filter((t) =>
 const APPLIED = 'New work came on the ruling.';
 const NOTHING_NEW = 'No new work came on the ruling.';
 const TRIED = 'A try at the ruled work begins.';
-const TRIES = 2;
+const FREE_TRIED = 'A try at the ruled work, which costs no make, begins.';
 const DIED = 'the run stopped during it';
 export const SILENT = 'The one who asked gave no answer on the new work.';
 
@@ -167,17 +137,36 @@ export const SILENT = 'The one who asked gave no answer on the new work.';
 const sinceRelease = (t) => (t.turns ?? []).slice((t.turns ?? [])
   .findLastIndex((x) => x.released) + 1);
 
-/** True where nothing more is bought on the ruled work: its tries are
- * used, or the one who asked said no, or nothing. */
+const refusals = (t) => sinceRelease(t)
+  .filter((x) => x.refusal && !askerNo(t, x));
+
+/** A counted try's mark, either kind. */
+const isTry = (x) => x.text === TRIED || x.text === FREE_TRIED;
+
+/** True where nothing more is bought on the ruled work: a side gave no
+ * answer, or its makes are used. Two over all runs; free work the asker
+ * has refused twice has one more, on the manager's answer. */
 function spent(t) {
   const now = sinceRelease(t);
-  return now.filter((x) => x.text === TRIED).length >= TRIES
-    || now.some((x) => x.refusal);
+  const starts = now.filter(isTry);
+  const more = starts.at(-1)?.text === FREE_TRIED
+    && now.filter((x) => askerNo(t, x)).length >= 2;
+  return refusals(t).length > 0 || starts.length >= (more ? 3 : 2);
+}
+
+/** True where free work was refused twice and the manager has not yet
+ * been asked about it. */
+function askManager(t) {
+  const now = sinceRelease(t);
+  const at = now.map((x, i) => (askerNo(t, x) ? i : -1))
+    .filter((i) => i >= 0)[1];
+  return at !== undefined
+    && !now.slice(at).some((x) => x.kind === 'ruling');
 }
 
 /** True where a seat refused or confirmed nothing, and the talk is held. */
 export const silentHeld = (t) => t.state !== 'confirmed'
-  && sinceRelease(t).some((x) => x.refusal);
+  && refusals(t).length > 0;
 
 /** True where nothing more is asked or bought on the talk by itself. */
 export const held = (t) => silentHeld(t) || (t.ruler !== undefined
@@ -198,10 +187,12 @@ export function reopen(t, words, by = 'person') {
     at: new Date().toISOString(), released: true }] };
 }
 
-/** What the maker must do: the ruling, then what released each hold. */
+/** What the maker must do: the ruling, then what the one who asked said
+ * of the new work, and what released each hold. */
 const orderOf = (t) => [ruledText(t),
-  ...t.turns.filter((x) => x.released)
-    .map((x) => `${x.by}, releasing the hold: ${x.text}`)].join('\n');
+  ...t.turns.filter((x) => x.released || askerNo(t, x))
+    .map((x) => `${x.by}, ${x.released ? 'releasing the hold'
+      : 'of the new work'}: ${x.text}`)].join('\n');
 
 /** What stands, so that the same thing laid out otherwise reads the same. */
 const laid = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === 'object'
@@ -212,7 +203,8 @@ const laid = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === 'object'
  * before and after `make(order, t)`; `make` may give the maker's own
  * words, or LATER where it has not acted. Nothing new (a refusal, or a
  * try that failed) is no act: the talk holds. Its tries are counted. */
-export const onNewWork = (work, make) => Object.assign(async (order, t) => {
+export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
+  async (order, t) => {
   const before = laid(await work());
   let words;
   try {
@@ -223,23 +215,34 @@ export const onNewWork = (work, make) => Object.assign(async (order, t) => {
   if (words === LATER) return LATER;
   if (laid(await work()) === before) return { nothing: true };
   return { event: APPLIED, words };
-}, { counted: true });
+  }, { counted: true, free });
 
 const noted = (t, text, at) => ({ ...t,
   turns: [...t.turns, { by: t.to, kind: 'event', text, at }] });
 
 /** Files that nothing came of one try, and why where the try failed; the
  * ruling stays not acted on. */
-const unmet = (t, why, at) => ({ ok: true, held: true,
+const unmet = (t, why, at, stays) => ({ ok: true, held: stays,
   talk: noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at),
   ...(why ? { stop: why } : {}) });
+
+/** The manager is asked about work still refused: its answer is the
+ * ruling as it now is, which both sides then confirm. */
+async function again(r, t, spec, at, file) {
+  const now = structuredClone(t);
+  const got = await answered(now, spec, now, file);
+  if (got === LATER) return LATER;
+  if (!got) return holding(now, now.ruler, `No answer on the work of ${t.to}.`);
+  return r.marketingTalkRuledAgain(now, now.ruler, got.words, at(),
+    got.stands);
+}
 
 /** What stopped each counted try of the ruled work, from the talk's own
  * record; a try with nothing filed after it died with its run. */
 export function failedTries(t) {
   const out = [];
   for (const x of sinceRelease(t)) {
-    if (x.text === TRIED) out.push(DIED);
+    if (isTry(x)) out.push(DIED);
     else if (!out.length) continue;
     else if (x.refusal) out[out.length - 1] = x.text;
     else if (x.text.startsWith(NOTHING_NEW)) {
@@ -265,8 +268,10 @@ export async function carryOut(r, t, spec, at, file) {
   if (spent(t)) return LATER;
   // nobody acts on it: the work stops, and nothing is filed as acted
   if (!act) return r.marketingTalkStopped(t, at());
+  if (act.free && askManager(t)) return again(r, t, spec, at, file);
   const order = orderOf(t);
-  const now = act?.counted ? noted(t, TRIED, at()) : t;
+  const now = act?.counted
+    ? noted(t, act.free ? FREE_TRIED : TRIED, at()) : t;
   if (now !== t) await file(now);
   for (let n = 0; n < 2; n += 1) {
     const said = await act(order, now);
@@ -274,7 +279,11 @@ export async function carryOut(r, t, spec, at, file) {
       if (now !== t) await file(t);
       return LATER;
     }
-    if (said?.nothing) return unmet(now, said.why, at());
+    if (said?.nothing) {
+      // the asker's own no sends the work back while a make is left
+      const sent = now.turns.slice(t.turns.length).some((x) => askerNo(t, x));
+      return unmet(now, said.why, at(), !sent || spent(now));
+    }
     const did = typeof said === 'string' ? { words: said.trim() }
       : { event: said?.event, words: said?.words };
     if (did.event || did.words) return r.marketingTalkActed(now, did, at());

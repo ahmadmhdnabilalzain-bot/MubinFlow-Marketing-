@@ -203,7 +203,7 @@ export function judgingDoors(k) {
       act: onNewWork(words, async (order) => {
         await redo(order, true);
         return words();
-      }),
+      }, { free: true }),
       ...bossTalk(talkSay(c, o)) });
     // a piece the talk still holds goes no further
     if (unsettled(done)) {

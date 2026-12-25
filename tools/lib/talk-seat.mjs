@@ -117,7 +117,7 @@ const checked = (act, check) => Object.assign(async (order, t) => {
   const did = await act(order, t);
   if (did === LATER || did?.nothing) return did;
   return await check(t, did?.words) ? did : { nothing: true };
-}, { counted: act?.counted });
+}, { counted: act?.counted, free: act?.free });
 
 /** `who`'s own verdict on `material`, from its own call. */
 export const readBy = async (say, who, material, channel) => verdictOf(
@@ -134,7 +134,7 @@ export async function received(talks, { prefix, channel, maker, director,
   // one ruling buys one redo, and only new material carries it out
   const made = act ?? onNewWork(material, async (order) => {
     await redo(order, true);
-  });
+  }, { free: true });
   const id = nextTalkId(talks, prefix);
   const talk = await run(talks, id, () => settle(talks, { id, channel,
     opener: maker, answerer: director, about: 'Received and usable?',

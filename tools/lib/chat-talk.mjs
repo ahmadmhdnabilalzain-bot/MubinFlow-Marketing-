@@ -60,7 +60,7 @@ export async function replyTalk(o) {
       if ((await adjust(order)).refused) {
         throw new LoopRefusal('the ruling was not applied to the reply');
       }
-    }),
+    }, { free: true }),
     have: (who, t) => say(who, TALK_FORM.have,
       `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`),
     save,

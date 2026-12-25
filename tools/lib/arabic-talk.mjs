@@ -46,7 +46,7 @@ export function arabicSpec({ id, writer, about, shown, save, read, mend,
     // the mend's answer is data, never filed as anyone's words
     act: onNewWork(work, async (order, t) => {
       await mend(`The ruling, which you follow: ${order}`, t);
-    }),
+    }, { free: true }),
     have: (who, t) => say(who, 'have', `--- the ruling ---\n${t.answer}`) };
 }
 
