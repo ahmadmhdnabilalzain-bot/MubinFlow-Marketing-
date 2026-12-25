@@ -23,6 +23,7 @@ import {
 import {
   marketingToolConsult, marketingToolConsultAnswer, marketingToolTalkClose,
 } from "./toolhost-consult";
+import { marketingToolTalkRead } from "./toolhost-talk-view";
 import { marketingTalkGate } from "./talks";
 import { marketingMemoryMakeAttempts } from "./make-attempts";
 import { MARKETING_MAKE_ROUTES } from "./make-routes";
@@ -87,6 +88,7 @@ const TOOLS: Record<MarketingToolName,
   consult: marketingToolConsult,
   consult_answer: marketingToolConsultAnswer,
   talk_close: marketingToolTalkClose,
+  talk_read: marketingToolTalkRead,
   escalate: marketingToolEscalate, platform_read: marketingToolPlatform,
   intake_read: marketingToolIntake, media_render: marketingToolRender,
   media_make: marketingToolMake, film_finish: marketingToolFinish,
