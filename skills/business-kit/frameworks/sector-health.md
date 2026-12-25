@@ -1,4 +1,4 @@
-# Framework: sector page, health
+# Framework: sector slides, health
 
 Verified: 2026-12-11
 

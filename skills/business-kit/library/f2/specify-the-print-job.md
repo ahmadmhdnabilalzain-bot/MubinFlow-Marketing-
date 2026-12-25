@@ -18,7 +18,7 @@ date from the job note, the client's quantity range, the data sheet.
 
 1. Write the brief in one line per item: what it does, who holds it,
    where it is used (wallet, desk, office printer, hot site). Done when each
-   item has a use. Nothing downstream is chosen from a catalogue before
+   item has a use. Nothing downstream is chosen from a price list before
    this line exists (4gx).
 2. Choose the process with
    [print processes](print-processes.md): ask for the

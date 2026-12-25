@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks a document designer makes before a catalogue, report, menu or
+// Checks a document designer makes before a letterhead, slide or
 // template leaves the studio. Lengths in millimetres, sizes in points.
 //   scale    <basePt> <ratio> [--up 4] [--down 2]
 //   contrast <fgHex> <bgHex>
@@ -62,7 +62,7 @@ export function ppi(pxW, pxH, mmW, mmH) {
   return { ppi: eff, print300: eff >= 300, usable150: eff >= 150 };
 }
 
-// Page count for a stitched or bound catalogue, in multiples of 4.
+// Page count for a stitched or bound job, in multiples of 4.
 export function pages(items, perPage, front = 0, back = 0) {
   if (!Number.isInteger(items) || items < 0) throw new Error('items');
   if (perPage <= 0) throw new Error('perPage must be above 0');

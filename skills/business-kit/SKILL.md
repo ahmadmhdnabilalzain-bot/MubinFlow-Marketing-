@@ -32,7 +32,7 @@ to `compliance`, checks to the Quality Reviewer.
 Your eye comes from work studied as pictures, kept in the taste pack (reach it
 through [taste](../taste/SKILL.md); first [reference
 first](../taste/reference-first.md)): `skills/taste/library/profiles/` (29
-profiles, brochures and reports) and `skills/taste/library/cards/` (57 cards).
+studied books and reports) and `skills/taste/library/cards/` (57 cards).
 Open each group's `index.md` first: it holds the ten patterns that separate the
 top from the average. In this pack a file name in code, such as `punch-fanr.md`,
 names a study in one of those two directories. Read a study before you lean on
@@ -148,8 +148,7 @@ templates, check them, and hand them to the Creative Director.
 ## Router
 - [Open the job](playbooks/open-the-kit-job.md): read first, any kit job.
 - [Find the direction](playbooks/find-the-direction.md): before any layout.
-- Study [profiles](frameworks/studied-profiles.md),
-  [cards](frameworks/studied-cards.md); [owner terms](owner-terms.md).
+- Study [cards](frameworks/studied-cards.md); [owner terms](owner-terms.md).
 - [Arabic setting and kashida](frameworks/arabic-setting-and-kashida.md): read
   before setting any Arabic text, and to read the read-back. Playbooks, by job:
 - [Data sheet](playbooks/build-the-data-sheet.md): collect facts.
@@ -198,9 +197,8 @@ Frameworks:
 - [Printed Arabic bars](frameworks/printed-arabic-bars-check.md): kashida;
   [halal claims](frameworks/halal-and-municipality-claims.md): badges.
 - [Spec table](frameworks/kit-spec-table.md): sizes, stock, finishes, type.
-- [Print arithmetic](frameworks/print-arithmetic.md): read for products per
-  catalogue page, QR version and module size, booklet creep, Ramadan
-  dates; "creep", "caliper", "stitched booklet", "page count".
+- [Print arithmetic](frameworks/print-arithmetic.md): read for QR version
+  and module size, and Ramadan dates.
 
 - [Charts](frameworks/data-charts.md): a chart, timeline or pie in a layout.
 - [Formats and libraries](frameworks/formats-and-libraries.md): file types.
@@ -222,8 +220,7 @@ Shared: [uae-market](../uae-market/SKILL.md) (landscape, culture),
 [platform-specs](../platform-specs/SKILL.md) (social sizes),
 [media-generation](../media-generation/SKILL.md) (pictures, only where
 the client has none), [design-foundations](../design-foundations/SKILL.md).
-- [Documents](library/j3/index.md): report, tender, menu;
-  [M7](library/m7/index.md): kit mapping, invoice, preflight, tools.
+- [Documents](library/j3/index.md): type, pictures, Office templates.
 - [Email clients](library/m7/email-client-support-tables.md): dark mode,
   right-to-left; [all clients](library/m7/email-client-feature-data.md),
   [flex, grid](library/m7/email-client-feature-data-css.md).

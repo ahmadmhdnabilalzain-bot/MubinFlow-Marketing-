@@ -1,4 +1,4 @@
-# Framework: sector page, professional services
+# Framework: sector slides, professional services
 
 Verified: 2026-12-11
 
@@ -8,7 +8,7 @@ Consulting, accounting and tax advisory, engineering, design, agencies
 and legal-adjacent firms.
 ## Lead with people and method [judgment]
 
-- The profile sells judgement, so biographies are real content, not an
+- The presentation sells judgement, so biographies are real content, not an
   appendix. One half page per partner, with consent and the client's own photo.
 - Method: how an engagement runs, in four to six steps with the output of
   each. Name the team roles, not slogans.

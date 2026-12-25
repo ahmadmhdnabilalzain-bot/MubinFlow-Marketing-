@@ -56,7 +56,7 @@ material; each costs nothing in claims.
    printer, name the ink, not the benefit [judgment].
 5. Reuse: undated stationery (no year, no phone number that changes)
    lasts longer; a diary is dated by nature.
-6. Digital first: a PDF or QR for a long brochure; print the summary.
+6. Digital first: a PDF or QR for a long document; print the summary.
 
 ## Trade-offs the agent states
 
@@ -74,7 +74,7 @@ material; each costs nothing in claims.
   printer, the certificate in the bid. Not an unproven "eco" line.
 - A start-up with a brand promise on nature: recycled uncoated, aqueous
   coat, one-colour print, a written spec. Not foil and soft-touch.
-- A short-life event flyer: smallest size, smallest run, recycled stock
+- A short-life card run: smallest size, smallest run, recycled stock
   if the sheet shows the colour well. Not a heavy laminated piece.
 - A premium client who wants no claim: a certificate-backed stock
   without a label, if the client does not want the mark. Not a

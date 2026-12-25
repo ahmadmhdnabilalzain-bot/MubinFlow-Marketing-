@@ -45,13 +45,6 @@ refusals from "Stop rules"; the choice from "Choosing".
   numbering done at the press.
 - Invoice or receipt book: carbonless sets; Misfit: any design with a
   foil or gloss.
-- Folder with pocket: board with matt lamination; Misfit: uncoated
-  where cartons are handled all day.
-- Brochure under 500 copies: digital, stitched; over 5,000 offset;
-  quote both between. Misfit: a die cut on 200 copies.
-- Menu in a restaurant: wipe-clean stock or lamination, a wipe test;
-  Misfit: uncoated, which
-  stains.
 - ID card, badge: PVC or the card printer's own process; Misfit: paper
   with lamination for a daily-use pass.
 - Sticker or label: label converter; check the adhesive for the

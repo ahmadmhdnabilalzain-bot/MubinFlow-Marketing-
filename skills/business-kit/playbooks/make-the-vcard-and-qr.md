@@ -157,7 +157,7 @@ it a sorting algorithm can file the card in the wrong place
   the code bigger.
 - Contact page does not exist yet: build the code to a page the client
   has created and confirmed; never to a placeholder.
-- A code on a roll-up: size by viewing distance, not the card rule.
+- A code on a slide: size it for the back row, not by the card rule.
 
 ## Quality gate
 
@@ -182,12 +182,12 @@ An hour per person set; the decode check is the slow part.
 
 ## Choosing
 
-- vCard 4.0 file on the QR: a sign or page where the contact is the
-  point. Misfit: a printed card, which takes a short link.
-- Short link to a contact page: a card or roll-up needing a large
+- vCard 4.0 file on the QR: a slide or page where the contact is
+  the point. Misfit: a printed card, which takes a short link.
+- Short link to a contact page: a card or slide needing a large
   margin of error. Misfit: a page that does not exist yet; never a
   placeholder.
-- Size by viewing distance: a roll-up. Misfit: the card limit of
+- Size by viewing distance: a slide. Misfit: the card limit of
   14 mm.
 
 ## Sourced figures and traps
