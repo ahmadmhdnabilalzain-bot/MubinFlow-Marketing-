@@ -53,7 +53,10 @@ async function approved(ctx, rows) {
     const talk = await mendTalk(store.talks, { id: `${ctx.order.job}/screens-${
       part}/${sha(JSON.stringify(first)).slice(0, 8)}`, channel: 'app-look',
     opener: DIRECTOR, answerer: MAKER, points: first, look,
-    remake: async (list) => { now = await remade(ctx, part, ids, list); },
+    remake: async (list) => {
+      now = await remade(ctx, part, ids, list);
+      return { version: sha(JSON.stringify(now)), file: `screens ${part}` };
+    },
     up: lookSeats(ctx), save: store.save });
     returned.push(part);
     words[part] = confirmedBy(talk);

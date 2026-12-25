@@ -59,7 +59,7 @@ function talkOn({ state, mend, d, talks }, id, note) {
   const role = d.writerOf(card()).role;
   return settleSoFar(talks, { id: `${d.job}/card-${id}`,
     channel: 'cards-review',
-    opener: RANKER, answerer: role, about: note, answer: answer(),
+    opener: RANKER, answerer: role, about: note, handed: answer(),
     read: async () => {
       if (state.gone.has(id)) {
         return jsonOf((await door(d)({ agent: RANKER, model: d.models.cd,
@@ -76,7 +76,7 @@ function talkOn({ state, mend, d, talks }, id, note) {
     },
     again: async (words) => {
       await mend([id, words]);
-      return answer();
+      return { event: answer() };
     },
     ...doorSeats(door(d), RULING) });
 }

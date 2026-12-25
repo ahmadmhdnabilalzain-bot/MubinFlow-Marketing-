@@ -22,6 +22,7 @@ const v = (verdict, extra = {}) => ({ verdict, reasons: [verdict], ...extra });
 const st = (stance) => ({ stance, reasons: [stance] });
 const took = () => ({ settled: true, words: 'I take the decision.' });
 const words = () => ({ words: 'This is what I did.' });
+const yes = () => ({ confirmed: true, words: 'I have it.' });
 const open = (talks) => talks.filter((t) => t.state !== 'confirmed');
 
 test('4rd: a seat sends it back with reasons, then approves', async () => {
@@ -115,8 +116,8 @@ test('4rd: the final seat decides; three returns hold it', async () => {
     // the maker says what it made of each of the three remakes
     'answer:performance-lead': [words(), words(), words(), words()],
     'rule:managing-director': [words()],
-    'have:managing-director': [words()],
-    'have:performance-lead': [words()] }) });
+    'have:managing-director': [yes()],
+    'have:performance-lead': [yes()] }) });
   assert.equal(r.status, 'held');
   assert.equal(r.by, 'managing-director');
   assert.ok(r.records.every((x) => agents.includes(x.decidedBy)));
