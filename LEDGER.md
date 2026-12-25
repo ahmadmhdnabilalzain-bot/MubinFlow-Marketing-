@@ -5745,7 +5745,11 @@ The owner's words are in
   will be much longer than normal guys because he doesn't have a website. So
   he will literally need to explain everything for us"; "he will have to
   actually ask so many questions for us to understand every aspect of his
-  business and then accordingly build the website correctly".
+  business and then accordingly build the website correctly". And on the
+  order of services, as in 4lu: "if he doesn't have a logo, then we can't
+  design the website directly"; "you can proceed with the other service
+  first, design the logo and the business kit"; "Once you have those done,
+  then we will start with the website, because this is the logical workflow".
   Rule: each service has one full checklist. The agent studies the website,
   social pages and listings with its own browser, shows what it understood,
   then asks only what is missing; with no website it asks everything. A

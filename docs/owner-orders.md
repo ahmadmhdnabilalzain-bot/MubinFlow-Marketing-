@@ -139,6 +139,8 @@ is added here the moment it comes.
   `----` Being built
 - **6.15** No website yet: a longer brief, the client tells us all
   `----` Said at 17:35; given to the list, browser and reader
+- **6.16** Logical order: logo first, then website, then search
+  `----` Said at 17:40; one table for the chat and the payment
 
 ## 7 Task 4: an agent for every task
 

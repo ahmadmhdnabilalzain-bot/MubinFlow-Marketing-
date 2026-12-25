@@ -31454,6 +31454,7 @@
     "paid.\""
    ],
    "applies": [
+    "logo",
     "flow"
    ],
    "check": "review",
@@ -31464,7 +31465,7 @@
     "The first chat studies with its own browser, then asks the ",
     "rest. Payment only when every line is closed."
    ],
-   "kinds": "all"
+   "kinds": "logo-and-identity"
   },
   {
    "id": "L-5dr",
