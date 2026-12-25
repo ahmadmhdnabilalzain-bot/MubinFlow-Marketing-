@@ -5,11 +5,8 @@
 // same records, versions, leases and counters, because that Store is
 // the one that decided them the first time.
 import {
-  marketingUpgradeStored, type MarketingCapabilities,
-  type MarketingStore,
-} from "@payroll/marketing/marketing";
-import {
   marketingStoredRefusal, marketingUpgradeStored,
+  type MarketingCapabilities, type MarketingStore,
 } from "@payroll/marketing/marketing";
 
 /** The writes made through the plain operations, after the client. */
@@ -54,10 +51,6 @@ export async function play(
   }
   const m = mem as unknown as Record<string, (...a: unknown[]) =>
     Promise<Played>>;
-  // a record written in a shape since removed is played as it is read
-  const args = o.op === "create" || o.op === "replace"
-    ? [o.args[0], marketingUpgradeStored(String(o.args[0]), o.args[1]),
-      ...o.args.slice(2)] : o.args;
   const call = (): Promise<Played> => {
     if (o.op === "issueInvoiceNumber") {
       return m[o.op]!(caps.billing, ...args);
