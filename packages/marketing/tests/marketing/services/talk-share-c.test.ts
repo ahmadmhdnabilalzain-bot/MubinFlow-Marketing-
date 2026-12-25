@@ -6,7 +6,7 @@ import { MarketingCouncilRun } from "@payroll/contract";
 import {
   marketingConsultSteps, marketingRunCouncil, marketingTalkHold,
 } from "../../../src/marketing";
-import { input, three } from "../council-kit";
+import { input, member, three } from "../council-kit";
 import {
   ACTIONS, CLIENT, PERIOD, answer, callIdeas, close, closeMeeting,
   confirmDecisions, confirmed, hold, meetingOf, meetingRig, moveOf,
@@ -241,4 +241,39 @@ describe("council: each seat confirms the chair's ruling", () => {
     expect(r.status).toBe("accepted");
     expect(talk(r).state).toBe("confirmed");
   });
+  it("chairs with a sitting seat where the judge's dropped out",
+    async () => {
+      const m = [member("alpha", { fail: "review" }), member("beta", {
+        vendor: "google" }), member("gamma"), member("delta")];
+      const real = m[2]!.ask.bind(m[2]);
+      let objected = false;
+      m[2]!.ask = async (q) => {
+        if (q.prompt.startsWith("A seat objects")) {
+          return { costUsd: 0, text: '{"answer": "Not taken: weaker."}' };
+        }
+        return real(q);
+      };
+      const delta = m[3]!.ask.bind(m[3]);
+      m[3]!.ask = async (q) => {
+        if (!q.prompt.startsWith("Confirm the ruling") || objected) {
+          return delta(q);
+        }
+        objected = true;
+        return { costUsd: 0,
+          text: '{"confirm": false, "words": "Mine was better."}' };
+      };
+      const beta = m[1]!.ask.bind(m[1]);
+      m[1]!.ask = async (q) => q.prompt.startsWith("A seat objects")
+        ? { costUsd: 0, text: '{"answer": "Not taken: weaker."}' }
+        : beta(q);
+      const r = await marketingRunCouncil(input, m, { rng: seeded(),
+        judge: "alpha", ownerJudged: true });
+      expect(r.status, r.refusedWhy).toBe("accepted");
+      expect(r.talks!.map((t) => t.seat)).not.toContain("alpha");
+      expect(r.talks!.map((t) => `${t.seat} ${t.state}`).sort())
+        .toEqual(["delta confirmed", "gamma confirmed"]);
+      expect(r.seats[0]!.failures).not.toEqual([]);
+      expect(r.talks!.find((t) => t.seat === "delta")!.turns.map((t) =>
+        t.kind)).toContain("again");
+    });
 });
