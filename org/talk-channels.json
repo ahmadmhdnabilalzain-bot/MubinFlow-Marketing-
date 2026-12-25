@@ -90,7 +90,8 @@
    "probe": [
     "packages/marketing/tests/marketing/services/talk-probes-b.test.ts"
    ],
-   "rounds": 0
+   "rounds": 0,
+   "roundsWhy": "the signer's decision stands; the reviewer only confirms it"
   },
   {
    "id": "return",
@@ -965,6 +966,7 @@
   {
    "why": "measures our library or bench; no maker is answered in the run",
    "files": [
+    "tools/lib/talk-report.mjs",
     "tools/cd-judge.mjs",
     "tools/concept-bench.mjs",
     "tools/converge-replay.mjs",
@@ -1160,7 +1162,6 @@
     "work itself"
    ],
    "files": [
-    "tools/lib/talk-seat.mjs",
     "packages/host-prod/src/ads-doors.ts",
     "packages/host-prod/src/ads-edit.ts",
     "packages/host-prod/src/website-makers.ts",
@@ -1237,7 +1238,6 @@
    ],
    "files": [
     "tools/count-talk-calls.mjs",
-    "tools/lib/talk-crash-kit.mjs",
     "tools/gen-loop-session-scenario.mjs",
     "tools/lib/app-look/standin.mjs",
     "tools/lib/comment-reading-cases.mjs",

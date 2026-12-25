@@ -2,6 +2,7 @@
 // UAE order opened through `init`, and scripted model sessions that
 // act through the real tool host and the real product store, so that
 // nothing is paid and every gate is the real one.
+import { answering } from './hand-in-rows-testkit.mjs';
 import { plantBrief } from './brief-fixture.mjs';
 import './gate-testkit.mjs';
 import './sector-bar-testkit.mjs';
@@ -80,7 +81,7 @@ const END = { reason: 'finished', turns: 2, costMicros: 4200,
 /** A scripted model: `script(request, helpers)` acts through the
  * request's dispatch, as a model's tool calls would. */
 export const session = (script) => ({ async run(r) {
-  await script(r);
+  await script(answering(r));
   return END;
 } });
 
