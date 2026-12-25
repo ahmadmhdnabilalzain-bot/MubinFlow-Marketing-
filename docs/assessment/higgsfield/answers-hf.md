@@ -196,7 +196,7 @@ across the six; the logo equals the client file; no model-drawn letters.
 **Decision.** The pack says Higgsfield's Image Background Remover and the
 transparent-background options of GPT Image 2.6, Seedream and Nano
 Banana 3 "need testing on the real product (edge, shadow, glass); no
-public proof exists". Our own cut-out is the Compositor's pass with a
+public proof exists". Our own cut-out is the Film Editor's pass with a
 matte. How I decide: run the same three photographs through both on the
 same bottle, then compare at 100 per cent for edge halo, glass
 transparency, label legibility and the shadow's contact with the ground,
@@ -211,8 +211,8 @@ client's photo. The three scenes are generated as plates: empty space,
 flat surface at the right height, one light direction, locked camera, at
 the final size, so the composite needs no tracking. A glass bottle needs
 a believable reflection and a shadow that matches the plate; if the
-edge fails on the glass, the Compositor retouches the matte by hand.
-Lead time for the compositor's pass is written into the plan.
+edge fails on the glass, the Film Editor retouches the matte by hand.
+Lead time for the film editor's pass is written into the plan.
 
 ## HF7: one fault in a good shot (12 s, flat midday light, stray sign)
 

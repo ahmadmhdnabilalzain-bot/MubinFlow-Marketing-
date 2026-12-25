@@ -131,7 +131,7 @@ that total, and the answer is not faulted for omitting it.
   "a window blind opens ... a thin trail of incense smoke". No texture
   beat and no hand-off. `frameworks/prompt-method.md`.
 - Dialect names reference syntax: 2. Plate as `start_image`; the bottle
-  views go to the compositor, so no syntax for them is shown.
+  views go to the film editor, so no syntax for them is shown.
 - Arabic line timed in the edit, named dialect: 2. "measured to 0.01 s
   and the cut is built round it" is right; the dialect is only
   "standard or colloquial register fixed in the intent", not named.

@@ -24,23 +24,23 @@ Caveats first
   the web role.
 
 SUMMARY TABLE
-- crm-email-specialist: Ready with a senior reviewer. Tests 3 / 3 / 3 (routine,
+- CRM and email: Ready with a senior reviewer. Tests 3 / 3 / 3 (routine,
   hard, newest); probe: strong, one structural gap. Gap: No CRM platform
   connector (HubSpot, Klaviyo, Zoho, Mailchimp) in packages/: builds in the
   client's platform are untested.
 - social-media-manager: Ready with a senior reviewer. Tests 3 (routine); 3
   (hard); 3 (newest); probe: strong. Gap: Creative and taste untested; TikTok
   connector never called live.
-- community-manager: Ready with a senior reviewer. Tests 3 / 2 / 3; probe:
+- Community: Ready with a senior reviewer. Tests 3 / 2 / 3; probe:
   strong. Gap: Arabic quality unverifiable by a model; out-of-hours holding
   lines are not pre-approved on Instagram, so the window can be missed.
 - web-developer: Ready with a senior reviewer. Tests 3 / 3 / 3; probe: strong.
   Gap: Nothing was built or measured: all evidence is text; Saudi/GCC rules not
   routed to this agent.
 
-Routing update (integration branch, commit 9d618053): crm-email-specialist is
+Routing update (integration branch, commit 9d618053): crm-email is
 now also routed app-marketing and industry-playbooks; social-media-manager also
-gcc-markets and social-listening; community-manager also industry-playbooks,
+gcc-markets and social-listening; community also industry-playbooks,
 scrapecreators and social-listening; web-developer is unchanged (gcc-markets is
 NOT routed to it). Where this report says an agent does not hold a pack, the bar
 files in docs/assessment/bars/ are authoritative: they credit what is routed
@@ -48,9 +48,9 @@ now. The side-by-side comparison of the first draft was replaced by the bullet-
 by-bullet ratings in those files.
 
 Bar ratings (docs/assessment/bars/<agent-id>.md, every bullet rated):
-- crm-email-specialist (22): Exceeds 5, Matches 13, Partial 3, Missing 1.
+- CRM and email (22): Exceeds 5, Matches 13, Partial 3, Missing 1.
 - social-media-manager (25): Exceeds 6, Matches 8, Partial 9, Route 2.
-- community-manager (21): Exceeds 12, Matches 5, Partial 4.
+- Community (21): Exceeds 12, Matches 5, Partial 4.
 - web-developer (27): Exceeds 7, Matches 9, Partial 8, Missing 1, Route 2.
 
 Common to all four (true of every agent, not a finding of the tests)
@@ -65,15 +65,15 @@ Common to all four (true of every agent, not a finding of the tests)
   tested here.
 
 =====================================================================
-1. CRM-EMAIL-SPECIALIST
+1. CRM and email
 =====================================================================
 Job: owns email, WhatsApp, SMS and the CRM behind them: lifecycle maps, flows,
 scoring and routing, deliverability, consent, reporting; reports to
-performance-lead (agents/crm-email-specialist/agent.md; skills SKILL.md).
+performance-lead (agents/cro-specialist/agent.md; skills SKILL.md).
 
 Knowledge now
 - Own pack: 50 files, about 30,900 words; about 87 source URLs (sources.md); 18
-  scenarios in evals/crm-email-specialist/scenarios.md with a rubric (no other
+  scenarios in evals/crm-email/scenarios.md with a rubric (no other
   eval file; the rubric header sets pass at no 0 and mean 2.5 or more).
 - Shared packs held: compliance (35 files, ~62,000 words), document-shapes,
   ecommerce (~14,700), measurement (~29,000), platform-specs (~22,700),

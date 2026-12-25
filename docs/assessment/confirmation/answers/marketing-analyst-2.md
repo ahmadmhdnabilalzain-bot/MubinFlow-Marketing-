@@ -33,7 +33,7 @@ the 140, until a consent source or a decision. If none of the four
 groups overlap, at least about 1,640 contacts stay mailable (1,900 less
 22, 38, 61 and 140).
 
-Who acts: the CRM and email specialist suppresses, merges and checks
+Who acts: the Conversion Specialist suppresses, merges and checks
 the send file against the suppression list; the compliance owner
 decides on the 140; the Account Manager is told today. A one-off send
 to a list is a person's release, so a person releases it. I recheck the

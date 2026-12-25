@@ -25,7 +25,7 @@ Dated 2026-12-10. Free reads only; nothing was generated.
   1. Storyboard and camera path approved first.
   2. Build or import the model; set materials and lights.
   3. EEVEE proof, then Cycles render in frames.
-  4. Compositor adds glow and grade; film-editor cuts to the bed.
+  4. Film Editor adds glow and grade; then cuts to the bed.
 
 ## Evidence
 
@@ -96,7 +96,7 @@ the rest.
   artwork leaves a stripe on the back; a client model has no such limit.
 - A 5 s tower film at 540x960 was rendered to prove the mp4 path
   (half size, motion proof only; not delivery size).
-- Not built: wireframe-to-solid, glow, particles. Add in the compositor
+- Not built: wireframe-to-solid, glow, particles. Add in the film editor
   after the proof if the storyboard asks.
 - Cost of the Gemini checks: 12 requests, about 20,000 tokens, under
   USD 0.10 (estimated from token counts; the relay returns no price);

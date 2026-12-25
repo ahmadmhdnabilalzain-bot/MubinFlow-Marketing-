@@ -47,21 +47,21 @@ Pool files: 6575.
 |seo-specialist|no real record|2330|0|0|0|0|0|0|0|0|
 |ppc-specialist|no real record|2344|0|0|0|0|0|0|0|0|
 |cro-specialist|no real record|2374|0|0|0|0|0|0|0|0|
-|crm-email-specialist|no real record|2264|0|0|0|0|0|0|0|0|
-|costing-analyst|no real record|2460|0|0|0|0|0|0|0|0|
+|crm-email|no real record|2264|0|0|0|0|0|0|0|0|
+|costing|no real record|2460|0|0|0|0|0|0|0|0|
 |web-developer|reached but not seen used|2782|96|2|89|0|0|0|0|0|
 |marketing-analyst|no real record|2369|0|0|0|0|0|0|0|0|
 |generation-specialist|reached but not seen used|2733|439|0|224|0|0|0|0|0|
 |film-producer|no real record|2619|0|0|0|0|0|0|0|0|
 |film-editor|no real record|2795|0|0|0|0|0|0|0|0|
-|colourist|no real record|2589|0|0|0|0|0|0|0|0|
-|sound-designer|no real record|2574|0|0|0|0|0|0|0|0|
-|compositor|no real record|2698|0|0|0|0|0|0|0|0|
+|colour-grading|no real record|2589|0|0|0|0|0|0|0|0|
+|sound-design|no real record|2574|0|0|0|0|0|0|0|0|
+|compositing|no real record|2698|0|0|0|0|0|0|0|0|
 |logo-designer|no real record|2281|0|0|0|0|0|0|0|0|
-|business-kit-designer|no real record|2348|0|0|0|0|0|0|0|0|
+|business-kit|no real record|2348|0|0|0|0|0|0|0|0|
 |quality-reviewer|no real record|4071|5|0|0|0|0|0|0|0|
-|trend-analyst|no real record|2278|0|0|0|0|0|0|0|0|
-|community-manager|no real record|2305|0|0|0|0|0|0|0|0|
+|trends|no real record|2278|0|0|0|0|0|0|0|0|
+|community|no real record|2305|0|0|0|0|0|0|0|0|
 
 ## Per service
 

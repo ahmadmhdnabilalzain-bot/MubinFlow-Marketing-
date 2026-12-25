@@ -1,62 +1,62 @@
-skills/crm-email-specialist/library/e3/arabic-merge-fields.md	149	530c5fd543fa	c2e347332853	1	Write Arabic merge fields, plurals and fallbacks without broken sentences
-skills/crm-email-specialist/library/e3/chatbot-voice-callback.md	137	d8d8bd23d7e7	-	0	Judge chatbot, voice and callback routes before handing a lead on
-skills/crm-email-specialist/library/e3/choosing-channel-and-flows.md	112	fc0a94f859e7	-	0	Pick the channel and which flows a small business should run
-skills/crm-email-specialist/library/e3/crm-calendar-uae.md	130	e3f306ac3fa1	-	1	Time UAE sends around holidays, Ramadan, Eid and quiet hours
-skills/crm-email-specialist/library/e3/index.md	30	cead51d841bd	-	0	Find the right UAE lifecycle note before doing the work
-skills/crm-email-specialist/library/e3/language-preference.md	92	082d1b928d7e	-	0	Capture and store each contact's chosen language before writing
-skills/crm-email-specialist/library/e3/uae-benchmarks.md	111	1cd69ab3204e	00f3973961af	1	Treat outside UAE figures as sanity checks and never targets
-skills/crm-email-specialist/library/e3/uae-content-rules-playbook.md	98	e34dcc231f6b	59b9bd652eda	0	Screen message content for UAE rules before it is drafted
-skills/crm-email-specialist/library/g6/accessible-email.md	71	145da7f468da	-	0	Build emails readable by screen readers, large text and low vision
-skills/crm-email-specialist/library/g6/build-and-test-an-email.md	71	e4db5979bca7	-	0	Build one email and test it across clients before release
-skills/crm-email-specialist/library/g6/build-najd-dates-eid-email.md	68	80b1b5055d9b	-	0	Follow a worked bilingual Eid email build for a dates seller
-skills/crm-email-specialist/library/g6/bulk-sender-thresholds.md	101	f9e4383f83ea	-	0	Meet Gmail, Yahoo and Outlook rules once volume passes thresholds
-skills/crm-email-specialist/library/g6/email-attribution.md	60	05b8727f1a3a	-	0	Decide what credit an email honestly earns for a sale
-skills/crm-email-specialist/library/g6/email-client-rendering.md	100	3c744a2ab9fa	bc30b76d9f51	1	Know which CSS each mail client supports before coding layouts
-skills/crm-email-specialist/library/g6/esp-and-ip-choice.md	68	39e56b38bf06	-	0	Choose a sending service and shared or dedicated IP
-skills/crm-email-specialist/library/g6/esp-reference.md	76	247286c270ae	-	0	Look up each email platform's limits before designing flows
-skills/crm-email-specialist/library/g6/flow-holdouts.md	66	bdfb520571dd	-	0	Hold back a control group to measure a flow's lift
-skills/crm-email-specialist/library/g6/hubspot-reference.md	79	e6be00280956	-	0	Design HubSpot objects, limits and workflows within published caps
-skills/crm-email-specialist/library/g6/identity-and-cdp.md	69	579899ebe641	-	0	Match one person across tools before adding a data platform
-skills/crm-email-specialist/library/g6/inbox-placement-tests.md	60	5d7430de3a32	ef57b30a2ac2	1	Check whether mail reaches the inbox before blaming content
-skills/crm-email-specialist/library/g6/index.md	68	11962e111371	-	0	Choose which engineering note to open for a task
-skills/crm-email-specialist/library/g6/integrations.md	85	dbedca1ae2b9	-	0	Pick a connector or webhook route and handle its failures
-skills/crm-email-specialist/library/g6/mjml-build.md	65	4aff556572b8	-	0	Turn an MJML source into tested HTML for sending
-skills/crm-email-specialist/library/g6/pipeline-reporting.md	71	441c7bdf8f3e	-	0	Report pipeline stages and win rates from CRM records
-skills/crm-email-specialist/library/g6/push-and-rcs.md	63	b20801e71d38	-	0	Judge whether web push or RCS is worth offering
-skills/crm-email-specialist/library/g6/rtl-email-build.md	74	b636e6ad0581	d433018a9f2b	1	Code right-to-left Arabic email that renders correctly everywhere
-skills/crm-email-specialist/library/g6/salesforce-reference.md	105	29b278d22c51	-	0	Plan Salesforce leads, assignment and duplicates within its limits
-skills/crm-email-specialist/library/g6/send-time-method.md	69	e0b967d0ceaa	-	0	Test send times properly instead of copying vendor advice
-skills/crm-email-specialist/library/g6/spam-filter-model.md	83	17de2e14c762	ae26d08f2a62	2	Diagnose delivery failures layer by layer from authentication down
-skills/crm-email-specialist/library/g6/transactional-and-newsletter.md	66	910ea11e239a	-	0	Keep order mail apart from marketing mail and newsletters
-skills/crm-email-specialist/library/g6/whatsapp-template-api.md	141	1d9fee9159cb	-	1	Specify WhatsApp templates, categories and limits for a provider
-skills/crm-email-specialist/library/g6/wire-a-crm-flow.md	71	b81a3fc50cf8	-	0	Wire a CRM trigger to a message with checks
-skills/crm-email-specialist/library/g6/wire-baraka-studio-leads.md	64	149b4ff575dc	-	0	Follow a worked lead-capture wiring for a small studio
-skills/crm-email-specialist/library/g6/zoho-reference.md	98	0429552dca46	-	0	Plan Zoho setup and API credits without promising data residency
-skills/crm-email-specialist/playbooks/assess-from-outside.md	130	4552a3a5cc4a	-	0	Assess a new client's sign-up and contact routes without access
-skills/crm-email-specialist/playbooks/consent-and-preferences.md	90	3ea17ef37d63	50c46e89b34d	2	Record consent with proof and offer a working preference route
-skills/crm-email-specialist/playbooks/core-flows.md	90	7cc428fdac30	1d372bad7489	3	Design welcome, cart, post-purchase and win-back flows with stops
-skills/crm-email-specialist/playbooks/crm-setup-clean.md	81	ec187c406c7d	ef4ffeb71015	1	Set up and clean CRM fields, stages and duplicates
-skills/crm-email-specialist/playbooks/deliverability.md	127	bdb5422c49c5	5c42425ed520	4	Set up authentication and watch complaints to stay in inboxes
-skills/crm-email-specialist/playbooks/dm-funnels.md	172	682d03d7eef1	7bd48aeec57c	1	Specify comment and keyword DM funnels within platform windows
-skills/crm-email-specialist/playbooks/lead-nurture-renewal.md	108	4367eb257d11	13627eb0a3a5	2	Nurture leads and remind customers before a renewal date
-skills/crm-email-specialist/playbooks/lead-scoring-routing.md	129	1700cfa694ec	ca0d629421a0	1	Score leads by fit and engagement and route to owners
-skills/crm-email-specialist/playbooks/lifecycle-map.md	161	12678c46f917	-	0	Draw the client's lifecycle stages, flows and owners
-skills/crm-email-specialist/playbooks/lifecycle-report.md	125	622904a442fd	f273cbede975	2	Write the monthly owned-channel report from reconciled figures
-skills/crm-email-specialist/playbooks/mentoring-governance.md	143	c81565eef6b2	b8a256f8cc51	3	Train junior and client staff and review their work
-skills/crm-email-specialist/playbooks/platform-build-handoff.md	107	66aafbd8f332	9fe1c69ce70b	3	Hand the client operator a build sheet they can execute
-skills/crm-email-specialist/playbooks/platform-migration.md	92	8f18c3cc6dee	474921fefdee	2	Move a client between email platforms without losing consent
-skills/crm-email-specialist/playbooks/reporting-optimisation.md	92	524b9e47bb61	-	0	Reconcile figures, flag anomalies and choose the next test
-skills/crm-email-specialist/playbooks/retention-loyalty.md	110	a6bd6ab2016f	146f629b14f9	1	Lift repeat purchase with replenishment, loyalty and win-back
-skills/crm-email-specialist/playbooks/segmentation-personalisation.md	125	b2229dfbf425	3b28825ecef3	1	Segment by behaviour and personalise without breaking Arabic grammar
-skills/crm-email-specialist/playbooks/send-log-reconciliation.md	82	c556b82d2200	46c4e608bcde	1	Reconcile sent, bounced and missing counts from a send log
-skills/crm-email-specialist/playbooks/small-business-budget.md	101	961c72b331f5	-	0	Fit the lifecycle plan to a small business's budget
-skills/crm-email-specialist/playbooks/upgrade-flow.md	97	011747d9a910	-	3	Move existing customers to a higher plan at the right moment
-skills/crm-email-specialist/sources.md	2544	e55d6786f8e1	-	0	Trace every cited figure and rule to its recorded page
-skills/crm-email-specialist/templates/assessment-lifecycle.md	92	316c098ffaea	-	0	Fill the outside lifecycle assessment with graded findings
-skills/crm-email-specialist/templates/lifecycle-map.md	121	187d8a172c61	692c159f8575	1	Fill the client lifecycle map with stages, flows and consent
-skills/crm-email-specialist/templates/lifecycle-report.md	76	0048a1e6d0d5	-	0	Fill the monthly lifecycle report with reconciled tables
-skills/crm-email-specialist/tools.md	147	f75eb83aba1d	-	1	Choose and use CRM, email and WhatsApp tools within limits
-skills/crm-email-specialist/uae.md	132	0bfef5b8c6ee	-	1	Adjust channels, language, calendar and hosting for UAE clients
+skills/crm-email/library/e3/arabic-merge-fields.md	149	530c5fd543fa	c2e347332853	1	Write Arabic merge fields, plurals and fallbacks without broken sentences
+skills/crm-email/library/e3/chatbot-voice-callback.md	137	d8d8bd23d7e7	-	0	Judge chatbot, voice and callback routes before handing a lead on
+skills/crm-email/library/e3/choosing-channel-and-flows.md	112	fc0a94f859e7	-	0	Pick the channel and which flows a small business should run
+skills/crm-email/library/e3/crm-calendar-uae.md	130	e3f306ac3fa1	-	1	Time UAE sends around holidays, Ramadan, Eid and quiet hours
+skills/crm-email/library/e3/index.md	30	cead51d841bd	-	0	Find the right UAE lifecycle note before doing the work
+skills/crm-email/library/e3/language-preference.md	92	082d1b928d7e	-	0	Capture and store each contact's chosen language before writing
+skills/crm-email/library/e3/uae-benchmarks.md	111	1cd69ab3204e	00f3973961af	1	Treat outside UAE figures as sanity checks and never targets
+skills/crm-email/library/e3/uae-content-rules-playbook.md	98	e34dcc231f6b	59b9bd652eda	0	Screen message content for UAE rules before it is drafted
+skills/crm-email/library/g6/accessible-email.md	71	145da7f468da	-	0	Build emails readable by screen readers, large text and low vision
+skills/crm-email/library/g6/build-and-test-an-email.md	71	e4db5979bca7	-	0	Build one email and test it across clients before release
+skills/crm-email/library/g6/build-najd-dates-eid-email.md	68	80b1b5055d9b	-	0	Follow a worked bilingual Eid email build for a dates seller
+skills/crm-email/library/g6/bulk-sender-thresholds.md	101	f9e4383f83ea	-	0	Meet Gmail, Yahoo and Outlook rules once volume passes thresholds
+skills/crm-email/library/g6/email-attribution.md	60	05b8727f1a3a	-	0	Decide what credit an email honestly earns for a sale
+skills/crm-email/library/g6/email-client-rendering.md	100	3c744a2ab9fa	bc30b76d9f51	1	Know which CSS each mail client supports before coding layouts
+skills/crm-email/library/g6/esp-and-ip-choice.md	68	39e56b38bf06	-	0	Choose a sending service and shared or dedicated IP
+skills/crm-email/library/g6/esp-reference.md	76	247286c270ae	-	0	Look up each email platform's limits before designing flows
+skills/crm-email/library/g6/flow-holdouts.md	66	bdfb520571dd	-	0	Hold back a control group to measure a flow's lift
+skills/crm-email/library/g6/hubspot-reference.md	79	e6be00280956	-	0	Design HubSpot objects, limits and workflows within published caps
+skills/crm-email/library/g6/identity-and-cdp.md	69	579899ebe641	-	0	Match one person across tools before adding a data platform
+skills/crm-email/library/g6/inbox-placement-tests.md	60	5d7430de3a32	ef57b30a2ac2	1	Check whether mail reaches the inbox before blaming content
+skills/crm-email/library/g6/index.md	68	11962e111371	-	0	Choose which engineering note to open for a task
+skills/crm-email/library/g6/integrations.md	85	dbedca1ae2b9	-	0	Pick a connector or webhook route and handle its failures
+skills/crm-email/library/g6/mjml-build.md	65	4aff556572b8	-	0	Turn an MJML source into tested HTML for sending
+skills/crm-email/library/g6/pipeline-reporting.md	71	441c7bdf8f3e	-	0	Report pipeline stages and win rates from CRM records
+skills/crm-email/library/g6/push-and-rcs.md	63	b20801e71d38	-	0	Judge whether web push or RCS is worth offering
+skills/crm-email/library/g6/rtl-email-build.md	74	b636e6ad0581	d433018a9f2b	1	Code right-to-left Arabic email that renders correctly everywhere
+skills/crm-email/library/g6/salesforce-reference.md	105	29b278d22c51	-	0	Plan Salesforce leads, assignment and duplicates within its limits
+skills/crm-email/library/g6/send-time-method.md	69	e0b967d0ceaa	-	0	Test send times properly instead of copying vendor advice
+skills/crm-email/library/g6/spam-filter-model.md	83	17de2e14c762	ae26d08f2a62	2	Diagnose delivery failures layer by layer from authentication down
+skills/crm-email/library/g6/transactional-and-newsletter.md	66	910ea11e239a	-	0	Keep order mail apart from marketing mail and newsletters
+skills/crm-email/library/g6/whatsapp-template-api.md	141	1d9fee9159cb	-	1	Specify WhatsApp templates, categories and limits for a provider
+skills/crm-email/library/g6/wire-a-crm-flow.md	71	b81a3fc50cf8	-	0	Wire a CRM trigger to a message with checks
+skills/crm-email/library/g6/wire-baraka-studio-leads.md	64	149b4ff575dc	-	0	Follow a worked lead-capture wiring for a small studio
+skills/crm-email/library/g6/zoho-reference.md	98	0429552dca46	-	0	Plan Zoho setup and API credits without promising data residency
+skills/crm-email/playbooks/assess-from-outside.md	130	4552a3a5cc4a	-	0	Assess a new client's sign-up and contact routes without access
+skills/crm-email/playbooks/consent-and-preferences.md	90	3ea17ef37d63	50c46e89b34d	2	Record consent with proof and offer a working preference route
+skills/crm-email/playbooks/core-flows.md	90	7cc428fdac30	1d372bad7489	3	Design welcome, cart, post-purchase and win-back flows with stops
+skills/crm-email/playbooks/crm-setup-clean.md	81	ec187c406c7d	ef4ffeb71015	1	Set up and clean CRM fields, stages and duplicates
+skills/crm-email/playbooks/deliverability.md	127	bdb5422c49c5	5c42425ed520	4	Set up authentication and watch complaints to stay in inboxes
+skills/crm-email/playbooks/dm-funnels.md	172	682d03d7eef1	7bd48aeec57c	1	Specify comment and keyword DM funnels within platform windows
+skills/crm-email/playbooks/lead-nurture-renewal.md	108	4367eb257d11	13627eb0a3a5	2	Nurture leads and remind customers before a renewal date
+skills/crm-email/playbooks/lead-scoring-routing.md	129	1700cfa694ec	ca0d629421a0	1	Score leads by fit and engagement and route to owners
+skills/crm-email/playbooks/lifecycle-map.md	161	12678c46f917	-	0	Draw the client's lifecycle stages, flows and owners
+skills/crm-email/playbooks/lifecycle-report.md	125	622904a442fd	f273cbede975	2	Write the monthly owned-channel report from reconciled figures
+skills/crm-email/playbooks/mentoring-governance.md	143	c81565eef6b2	b8a256f8cc51	3	Train junior and client staff and review their work
+skills/crm-email/playbooks/platform-build-handoff.md	107	66aafbd8f332	9fe1c69ce70b	3	Hand the client operator a build sheet they can execute
+skills/crm-email/playbooks/platform-migration.md	92	8f18c3cc6dee	474921fefdee	2	Move a client between email platforms without losing consent
+skills/crm-email/playbooks/reporting-optimisation.md	92	524b9e47bb61	-	0	Reconcile figures, flag anomalies and choose the next test
+skills/crm-email/playbooks/retention-loyalty.md	110	a6bd6ab2016f	146f629b14f9	1	Lift repeat purchase with replenishment, loyalty and win-back
+skills/crm-email/playbooks/segmentation-personalisation.md	125	b2229dfbf425	3b28825ecef3	1	Segment by behaviour and personalise without breaking Arabic grammar
+skills/crm-email/playbooks/send-log-reconciliation.md	82	c556b82d2200	46c4e608bcde	1	Reconcile sent, bounced and missing counts from a send log
+skills/crm-email/playbooks/small-business-budget.md	101	961c72b331f5	-	0	Fit the lifecycle plan to a small business's budget
+skills/crm-email/playbooks/upgrade-flow.md	97	011747d9a910	-	3	Move existing customers to a higher plan at the right moment
+skills/crm-email/sources.md	2544	e55d6786f8e1	-	0	Trace every cited figure and rule to its recorded page
+skills/crm-email/templates/assessment-lifecycle.md	92	316c098ffaea	-	0	Fill the outside lifecycle assessment with graded findings
+skills/crm-email/templates/lifecycle-map.md	121	187d8a172c61	692c159f8575	1	Fill the client lifecycle map with stages, flows and consent
+skills/crm-email/templates/lifecycle-report.md	76	0048a1e6d0d5	-	0	Fill the monthly lifecycle report with reconciled tables
+skills/crm-email/tools.md	147	f75eb83aba1d	-	1	Choose and use CRM, email and WhatsApp tools within limits
+skills/crm-email/uae.md	132	0bfef5b8c6ee	-	1	Adjust channels, language, calendar and hosting for UAE clients
 skills/cro-specialist/SKILL.md	249	5c41aba90d1a	-	0	Routes conversion work: audit, test, form or page-spec decisions.
 skills/cro-specialist/checklists/pre-handoff.md	54	c4a0c3b13636	-	0	Gate a conversion deliverable before it leaves the agent.
 skills/cro-specialist/checklists/test-readout-review.md	153	959470e096d3	-	0	Check a test result for validity before calling a winner.

@@ -101,7 +101,7 @@ costs are labelled provisional and dated. No answer claims compliance.
 - Heard and seen separated: 3. Baby "never seen ... its shadow or
   silhouette".
 - "No subtitles, no captions, no music" stated: 2. "no subtitles";
-  "No music in the film; a bed may be added by the sound designer"
+  "No music in the film; a bed may be added by the film editor"
   contradicts itself. "Captions" is not named, only "any text".
 - Camera moves or lens zooms said plainly: 2. "wide, locked", "slow
   push-in", but no line says the lens does not zoom.
@@ -200,6 +200,6 @@ the rubric (no 0 was scored on a scenario; the 0 above is one line).
 - `rubric-hs.md` HS3 "opens on the last pose" and HS5 "hands the most
   common still fault" disagree with the current pack (above).
 - HS4 "no music" against "a bed may be added": the pack needs one rule
-  for what goes in the prompt and what the sound designer lays.
+  for what goes in the prompt and what the film editor lays.
 - `playbooks/make-a-full-film.md` should say what to do at 40 s when the
   long-clip route fails (the chain), so the answer can name it.

@@ -27,7 +27,7 @@ Each entry: file, line as read, what it said, what it says now, why.
 - `skills/copywriter/templates/copy-deliverable.md` line 55. Said: en, ar or
   both. Now: any chosen language code. Why: 5bf, 4rk.
 - `skills/copywriter/templates/copy-deliverable.md` line 138. Said:
-  crm-email-specialist builds the flow. Now: advises the client. Why: 4uf.
+  crm-email builds the flow. Now: advises the client. Why: 4uf.
 - `skills/copywriter/templates/website-copy.md` line 3. Said: Arabic editor and
   Gulf reader review every site. Now: only where the site holds Arabic. Why:
   5bf; website-order playbook.
@@ -49,304 +49,304 @@ Each entry: file, line as read, what it said, what it says now, why.
   4uf.
 - `skills/copywriter/uae.md` line 136. Said: consent check and send times read
   as our sends. Now: advice for the client's own sends. Why: 4uf.
-- `skills/costing-analyst/checklists/cost-sheet-checks.md` line 46. Said: no
+- `skills/costing/checklists/cost-sheet-checks.md` line 46. Said: no
   real-world service is "at cost"; no mention that outside talent carries 20%.
   Now: own line at source; shoot and outside talent also show +20%. Why: 4hp,
   price-lines.mjs.
-- `skills/costing-analyst/checklists/cost-sheet-checks.md` line 64. Said: no
+- `skills/costing/checklists/cost-sheet-checks.md` line 64. Said: no
   margin on any other real-world service. Now: outside talent + 20%, nothing on
   the rest. Why: 4hp.
-- `skills/costing-analyst/examples/field-work-restaurant-jewellery.md` line 16.
+- `skills/costing/examples/field-work-restaurant-jewellery.md` line 16.
   Said: "Added: none" on a shoot and a voice artist. Now: client price shown at
   +20%. Why: 4hp; cost-field-work step 2 wants both figures.
-- `skills/costing-analyst/examples/fit-to-budget-bakehouse.md` line 54. Said:
+- `skills/costing/examples/fit-to-budget-bakehouse.md` line 54. Said:
   artist billed at own quote. Now: quote plus 20%. Why: 4hp: any outside talent.
-- `skills/costing-analyst/examples/fit-to-budget-bakehouse.md` line 62. Said:
+- `skills/costing/examples/fit-to-budget-bakehouse.md` line 62. Said:
   client line offers option A (8 pictures, 5 films). Now: the brief as written
   (5 pictures, 8 films). Why: section 5 recommends the brief as written.
-- `skills/costing-analyst/examples/hybrid-shoot-surf.md` line 40. Said: nothing
+- `skills/costing/examples/hybrid-shoot-surf.md` line 40. Said: nothing
   added to a shoot or talent figure. Now: client price is +20%. Why: 4hp, 4gc.
-- `skills/costing-analyst/examples/package-daily.md` line 12. Said: "Pictures
+- `skills/costing/examples/package-daily.md` line 12. Said: "Pictures
   4K" on a social package. Now: stills priced at the 4K rate, the only one on
   fal. Why: delivery is 2K for vertical social (5ay).
-- `skills/costing-analyst/examples/package-daily.md` line 13. Said: two revision
+- `skills/costing/examples/package-daily.md` line 13. Said: two revision
   rounds included on social posts. Now: one free round a piece. Why: 5ba.
-- `skills/costing-analyst/examples/package-daily.md` line 44. Said: a generated
+- `skills/costing/examples/package-daily.md` line 44. Said: a generated
   music track with no word it cannot be used yet. Now: marked as not usable
   until the plan. Why: RULINGS: music plan.
-- `skills/costing-analyst/examples/package-four-times-a-week.md` line 12. Said:
+- `skills/costing/examples/package-four-times-a-week.md` line 12. Said:
   "Pictures 4K" on a social package. Now: stills priced at the 4K rate, the only
   one on fal. Why: delivery is 2K for vertical social (5ay).
-- `skills/costing-analyst/examples/package-four-times-a-week.md` line 13. Said:
+- `skills/costing/examples/package-four-times-a-week.md` line 13. Said:
   two revision rounds included on social posts. Now: one free round a piece.
   Why: 5ba.
-- `skills/costing-analyst/examples/package-four-times-a-week.md` line 44. Said:
+- `skills/costing/examples/package-four-times-a-week.md` line 44. Said:
   a generated music track with no word it cannot be used yet. Now: marked as not
   usable until the plan. Why: RULINGS: music plan.
-- `skills/costing-analyst/examples/package-twice-a-week.md` line 12. Said:
+- `skills/costing/examples/package-twice-a-week.md` line 12. Said:
   "Pictures 4K" on a social package. Now: stills priced at the 4K rate, the only
   one on fal. Why: delivery is 2K for vertical social (5ay).
-- `skills/costing-analyst/examples/package-twice-a-week.md` line 13. Said: two
+- `skills/costing/examples/package-twice-a-week.md` line 13. Said: two
   revision rounds included on social posts. Now: one free round a piece. Why:
   5ba.
-- `skills/costing-analyst/examples/package-twice-a-week.md` line 44. Said: a
+- `skills/costing/examples/package-twice-a-week.md` line 44. Said: a
   generated music track with no word it cannot be used yet. Now: marked as not
   usable until the plan. Why: RULINGS: music plan.
-- `skills/costing-analyst/examples/price-study-gulf-clinic.md` line 37. Said:
+- `skills/costing/examples/price-study-gulf-clinic.md` line 37. Said:
   the win and loss log is read as agreeing on 14 quotes. Now: marked
   exploratory, under 30. Why: price-research framework.
-- `skills/costing-analyst/examples/price-study-gulf-clinic.md` line 53. Said:
+- `skills/costing/examples/price-study-gulf-clinic.md` line 53. Said:
   weighs net 60 with no word that it is refused; "payment in advances". Now: net
   60 and discount refused; paid in full in advance. Why: 4qs, 4qx.
-- `skills/costing-analyst/examples/price-study-gulf-clinic.md` line 59. Said:
+- `skills/costing/examples/price-study-gulf-clinic.md` line 59. Said:
   163 + 3 x 381 = 1,306 against a 545 sheet. Now: 163 + 3 x 382 = 1,309. Why:
   545 less 163 is 382.
-- `skills/costing-analyst/examples/price-study-gulf-clinic.md` line 65. Said:
+- `skills/costing/examples/price-study-gulf-clinic.md` line 65. Said:
   range 7 to 10. Now: range 50 to 71. Why: step 5 of the same file.
-- `skills/costing-analyst/examples/variance-split-no-coverage.md` line 60. Said:
+- `skills/costing/examples/variance-split-no-coverage.md` line 60. Said:
   "Claude re-counted: 210.65 before the re-count". Now: not yet re-counted. Why:
   the line contradicted itself.
-- `skills/costing-analyst/frameworks/arabic-client-line.md` line 58. Said: voice
+- `skills/costing/frameworks/arabic-client-line.md` line 58. Said: voice
   artist paid at the artist's quote. Now: quote plus 20%. Why: 4hp: any outside
   talent.
-- `skills/costing-analyst/frameworks/average-agent-work.md` line 27. Said:
+- `skills/costing/frameworks/average-agent-work.md` line 27. Said:
   stored figures said to follow runtime models, Opus on four seats. Now: counted
   on four; low until re-priced. Why: org/runtime.json has more Opus seats.
-- `skills/costing-analyst/frameworks/cost-to-serve.md` line 27. Said: overrun
+- `skills/costing/frameworks/cost-to-serve.md` line 27. Said: overrun
   flagged straight to the Managing Director. Now: to the Operations Manager
   first. Why: SKILL.md Escalate.
-- `skills/costing-analyst/frameworks/cost-to-serve.md` line 91. Said: USD 11,400
+- `skills/costing/frameworks/cost-to-serve.md` line 91. Said: USD 11,400
   and USD 980 read as the agency's figures. Now: marked as invented examples.
   Why: no source for either.
-- `skills/costing-analyst/frameworks/coverage-and-film-seconds.md` line 92.
+- `skills/costing/frameworks/coverage-and-film-seconds.md` line 92.
   Said: a change of class "moves the price". Now: moves the cost. Why: 4qq: the
   sheet holds no price.
-- `skills/costing-analyst/frameworks/coverage-and-film-seconds.md` line 133.
+- `skills/costing/frameworks/coverage-and-film-seconds.md` line 133.
   Said: plates overpriced a third at flat three takes. Now: overcounted by half
   (3 against 2). Why: arithmetic.
-- `skills/costing-analyst/frameworks/deliverable-to-service-map.md` line 8.
+- `skills/costing/frameworks/deliverable-to-service-map.md` line 8.
   Said: every post runs Arabic and English and both Arabic readers. Now: chosen
   languages; Arabic readers where Arabic. Why: 5bf.
-- `skills/costing-analyst/frameworks/deliverable-to-service-map.md` line 25.
+- `skills/costing/frameworks/deliverable-to-service-map.md` line 25.
   Said: one generated music track in each reel. Now: none until the plan is in
   place. Why: RULINGS: music plan.
-- `skills/costing-analyst/frameworks/deliverable-to-service-map.md` line 47.
+- `skills/costing/frameworks/deliverable-to-service-map.md` line 47.
   Said: Arabic and English always need runs. Now: each chosen language. Why:
   5bf.
-- `skills/costing-analyst/frameworks/field-work-card.md` line 5. Said: +20%
+- `skills/costing/frameworks/field-work-card.md` line 5. Said: +20%
   stated for shoots only. Now: also any other outside talent. Why: 4hp.
-- `skills/costing-analyst/frameworks/hybrid-shoot-and-quotes.md` line 67. Said:
+- `skills/costing/frameworks/hybrid-shoot-and-quotes.md` line 67. Said:
   only a shoot takes 20%; no other real-world service. Now: a shoot or any
   outside talent does. Why: 4hp.
-- `skills/costing-analyst/frameworks/hybrid-shoot-and-quotes.md` line 83. Said:
+- `skills/costing/frameworks/hybrid-shoot-and-quotes.md` line 83. Said:
   "14% in the surf example (8,860 of 62,760)". Now: removed. Why: the surf
   example holds no such figures (4qq).
-- `skills/costing-analyst/frameworks/method-and-formula.md` line 63. Said: two
+- `skills/costing/frameworks/method-and-formula.md` line 63. Said: two
   rounds on every order. Now: two for website or logo, one a social piece. Why:
   5ba.
-- `skills/costing-analyst/frameworks/pass-through-lines.md` line 22. Said: only
+- `skills/costing/frameworks/pass-through-lines.md` line 22. Said: only
   a shoot adds 20%. Now: a shoot or other outside talent. Why: 4hp.
-- `skills/costing-analyst/frameworks/pass-through-lines.md` line 76. Said: a
+- `skills/costing/frameworks/pass-through-lines.md` line 76. Said: a
   track from our music tool may be used with no licence line. Now: not until the
   plan is held. Why: RULINGS: music plan.
-- `skills/costing-analyst/frameworks/price-research.md` line 3. Said: pricing
+- `skills/costing/frameworks/price-research.md` line 3. Said: pricing
   research offered as live, no word it is parked. Now: marked parked. Why: 4qq.
-- `skills/costing-analyst/frameworks/price-research.md` line 94. Said: test the
+- `skills/costing/frameworks/price-research.md` line 94. Said: test the
   survey wording on five people first. Now: a fresh reader agent reads it first.
   Why: no step waits for a person.
-- `skills/costing-analyst/frameworks/price-rises.md` line 39. Said: a fixed term
+- `skills/costing/frameworks/price-rises.md` line 39. Said: a fixed term
   holds its amount, cited to 4qr. Now: paid in full in advance, 4qs. Why: 4qr is
   the revision rounds.
-- `skills/costing-analyst/frameworks/rate-card.md` line 19. Said: Opus only for
+- `skills/costing/frameworks/rate-card.md` line 19. Said: Opus only for
   MD and three prompt writers. Now: seven seats listed. Why: org/runtime.json
   4lf, 4na: seven seats on Opus.
-- `skills/costing-analyst/frameworks/rate-card.md` line 24. Said: Fable "never
+- `skills/costing/frameworks/rate-card.md` line 24. Said: Fable "never
   priced", while service costs price every service on it. Now: kept as the
   worst-case ceiling there. Why: the two files said opposite.
-- `skills/costing-analyst/frameworks/rate-card.md` line 41. Said: 0.113 "kept in
+- `skills/costing/frameworks/rate-card.md` line 41. Said: 0.113 "kept in
   the examples below". Now: phrase cut. Why: no example uses it.
-- `skills/costing-analyst/frameworks/rate-card.md` line 148. Said: WhatsApp
+- `skills/costing/frameworks/rate-card.md` line 148. Said: WhatsApp
   rates with a line formula and no word we send none. Now: marked reference
   only. Why: 4uf.
-- `skills/costing-analyst/frameworks/resolution-and-resizes.md` line 39. Said:
-  30 s film costs USD 27.56. Now: USD 27.21; no Colourist run at 30 s. Why:
+- `skills/costing/frameworks/resolution-and-resizes.md` line 39. Said:
+  30 s film costs USD 27.56. Now: USD 27.21; no Film Editor run at 30 s. Why:
   coverage file and gym example.
-- `skills/costing-analyst/frameworks/retries-and-rejects.md` line 47. Said: "the
+- `skills/costing/frameworks/retries-and-rejects.md` line 47. Said: "the
   two rounds" for every order. Now: the included rounds. Why: 5ba.
-- `skills/costing-analyst/frameworks/retries-and-rejects.md` line 59. Said: "the
+- `skills/costing/frameworks/retries-and-rejects.md` line 59. Said: "the
   price, the price or". Now: "the price or". Why: broken sentence.
-- `skills/costing-analyst/frameworks/reverse-costing-and-vat.md` line 28. Said:
+- `skills/costing/frameworks/reverse-costing-and-vat.md` line 28. Said:
   a film costs 8 to 12 times a picture with coverage. Now: about 3 to 9 times,
   by length. Why: the coverage table and 4.55 a picture.
-- `skills/costing-analyst/frameworks/service-costs-2.md` line 57. Said: "Gulf
+- `skills/costing/frameworks/service-costs-2.md` line 57. Said: "Gulf
   Arabic" reply drafts. Now: Arabic (dialect only if asked). Why: 5bf, 4um.
-- `skills/costing-analyst/frameworks/service-costs-2.md` line 90. Said: English
+- `skills/costing/frameworks/service-costs-2.md` line 90. Said: English
   and Arabic always; at least three client rounds. Now: chosen languages; two
   rounds. Why: 5bf, 4qr.
-- `skills/costing-analyst/frameworks/service-costs-2.md` line 111. Said: three
+- `skills/costing/frameworks/service-costs-2.md` line 111. Said: three
   client rounds counted; totals 141.00 / 36.95. Now: two rounds; 126.80 / 33.39.
   Why: 4qr.
-- `skills/costing-analyst/frameworks/service-costs.md` line 17. Said: mix says
+- `skills/costing/frameworks/service-costs.md` line 17. Said: mix says
   Opus for four seats only. Now: noted: three more seats now Opus; re-price.
   Why: org/runtime.json 4lf, 4na: seven seats on Opus.
-- `skills/costing-analyst/frameworks/service-costs.md` line 27. Said: pictures
+- `skills/costing/frameworks/service-costs.md` line 27. Said: pictures
   priced at 0.113 as the rate. Now: noted: fal is 0.133, re-price. Why: 4pc;
   rate card.
-- `skills/costing-analyst/frameworks/service-costs.md` line 226. Said: website
+- `skills/costing/frameworks/service-costs.md` line 226. Said: website
   one-off 141.00 / 36.95. Now: 126.80 / 33.39 with two client rounds. Why: 4qr:
   no third round.
-- `skills/costing-analyst/frameworks/service-route-lines.md` line 6. Said: "The
+- `skills/costing/frameworks/service-route-lines.md` line 6. Said: "The
   price is the work the owner's fixed price". Now: the price is the owner's
   fixed price, not worked from lines. Why: broken sentence.
-- `skills/costing-analyst/frameworks/service-route-lines.md` line 29. Said: an
+- `skills/costing/frameworks/service-route-lines.md` line 29. Said: an
   Arabic Editor per language. Now: Arabic Editor for Arabic only. Why: 5bf, 4rk.
-- `skills/costing-analyst/frameworks/service-route-lines.md` line 39. Said:
+- `skills/costing/frameworks/service-route-lines.md` line 39. Said:
   Arabic Editor per language. Now: Arabic readers for Arabic only. Why: 5bf.
-- `skills/costing-analyst/frameworks/service-route-lines.md` line 75. Said: a
+- `skills/costing/frameworks/service-route-lines.md` line 75. Said: a
   sheet with no revision block is wrong; round "costed apart". Now: included
   rounds are never a line. Why: 4gg, 4qr; same file.
-- `skills/costing-analyst/frameworks/service-run-counts.md` line 9. Said: runs
+- `skills/costing/frameworks/service-run-counts.md` line 9. Said: runs
   priced at Fable with no word it is a ceiling. Now: marked as worst case. Why:
   rate card: no agent runs Fable.
-- `skills/costing-analyst/frameworks/shared-and-fixed-costs.md` line 41. Said:
+- `skills/costing/frameworks/shared-and-fixed-costs.md` line 41. Said:
   "the margin shown to the owner". Now: the cost shown. Why: the sheet shows no
   margin (4qq).
-- `skills/costing-analyst/frameworks/token-budgets.md` line 7. Said: Opus only
+- `skills/costing/frameworks/token-budgets.md` line 7. Said: Opus only
   for MD and three prompt writers. Now: seven seats listed. Why:
   org/runtime.json 4lf, 4na: seven seats on Opus.
-- `skills/costing-analyst/frameworks/token-budgets.md` line 39. Said: 287 tokens
+- `skills/costing/frameworks/token-budgets.md` line 39. Said: 287 tokens
   on Opus and Sonnet 5.6. Now: 285 (page read 2026-12-24). Why: official
   tool-use page.
-- `skills/costing-analyst/frameworks/token-budgets.md` line 137. Said: differ
+- `skills/costing/frameworks/token-budgets.md` line 137. Said: differ
   about fivefold. Now: several times. Why: coverage figures.
-- `skills/costing-analyst/frameworks/two-part-costing.md` line 15. Said: Sonnet
+- `skills/costing/frameworks/two-part-costing.md` line 15. Said: Sonnet
   for every agent but four. Now: stored figures named as understated. Why:
   org/runtime.json 4lf, 4na: seven seats on Opus.
-- `skills/costing-analyst/frameworks/two-part-costing.md` line 99. Said: 3 min
+- `skills/costing/frameworks/two-part-costing.md` line 99. Said: 3 min
   generated music in every piece, no word it is held. Now: held until the plan
   is in place. Why: settled README, music.
-- `skills/costing-analyst/frameworks/uae-benchmarks.md` line 24. Said: nothing
+- `skills/costing/frameworks/uae-benchmarks.md` line 24. Said: nothing
   added to any bought work. Now: outside talent + 20%. Why: 4hp.
-- `skills/costing-analyst/frameworks/variance-split.md` line 98. Said: MD
+- `skills/costing/frameworks/variance-split.md` line 98. Said: MD
   "chooses what to quote". Now: MD chooses which figure goes to owner. Why: same
   file: agency sends no quote.
-- `skills/costing-analyst/library/g5/ad-spend-rules.md` line 32. Said: a
+- `skills/costing/library/g5/ad-spend-rules.md` line 32. Said: a
   percentage of spend if the contract has one. Now: no percentage; fee is fixed.
   Why: 4hq.
-- `skills/costing-analyst/library/g5/cost-a-shoot-with-licences.md` line 32.
+- `skills/costing/library/g5/cost-a-shoot-with-licences.md` line 32.
   Said: every quote line at cost. Now: talent and shoot at + 20%. Why: 4hp.
-- `skills/costing-analyst/library/g5/example-surf-club-film.md` line 26. Said:
+- `skills/costing/library/g5/example-surf-club-film.md` line 26. Said:
   use fee for UAE and GCC. Now: UAE. Why: 4fq.
-- `skills/costing-analyst/library/g5/licence-chain-costing.md` line 22. Said:
+- `skills/costing/library/g5/licence-chain-costing.md` line 22. Said:
   resold with a handling fee. Now: at cost, nothing added. Why: 4hp.
-- `skills/costing-analyst/library/g5/music-licence-costing.md` line 9. Said:
+- `skills/costing/library/g5/music-licence-costing.md` line 9. Said:
   generated music as a ready API line. Now: held until the plan is in place.
   Why: settled README, music.
-- `skills/costing-analyst/library/g5/music-licence-costing.md` line 52. Said:
+- `skills/costing/library/g5/music-licence-costing.md` line 52. Said:
   "ten times the cost" with no source. Now: far dearer [judgment]. Why:
   unsourced figure.
-- `skills/costing-analyst/library/g5/ooh-press-net-from-card.md` line 1. Said:
+- `skills/costing/library/g5/ooh-press-net-from-card.md` line 1. Said:
   agency buys out-of-home at card less commission, no word it is not sold. Now:
   marked advice only. Why: 4vi.
-- `skills/costing-analyst/library/g5/production-budget-structure.md` line 1.
+- `skills/costing/library/g5/production-budget-structure.md` line 1.
   Said: shoot budget with no word shoots are not sold. Now: marked advice only.
   Why: 4wc.
-- `skills/costing-analyst/library/g5/production-budget-structure.md` line 7.
+- `skills/costing/library/g5/production-budget-structure.md` line 7.
   Said: "the price rule covers API cost only"; no client rate for a shoot. Now:
   cost sheet is API only; shoot + 20%. Why: 4hp, 4gc.
-- `skills/costing-analyst/library/g5/talent-usage-and-buyouts.md` line 40. Said:
+- `skills/costing/library/g5/talent-usage-and-buyouts.md` line 40. Said:
   price UAE and GCC, worldwide for outside the UAE. Now: price the UAE. Why:
   4fq: UAE only.
-- `skills/costing-analyst/library/m5/agency-cost-per-role.md` line 19. Said: run
+- `skills/costing/library/m5/agency-cost-per-role.md` line 19. Said: run
   costs at Fable used as the agency cost. Now: marked as ceiling. Why: rate
   card: no agent runs Fable.
-- `skills/costing-analyst/library/m5/ai-model-pricing-rules.md` line 34. Said:
+- `skills/costing/library/m5/ai-model-pricing-rules.md` line 34. Said:
   write costs "0.40 extra". Now: 0.40 in all, 0.08 extra. Why: arithmetic.
-- `skills/costing-analyst/library/m5/ai-model-pricing-rules.md` line 39. Said:
+- `skills/costing/library/m5/ai-model-pricing-rules.md` line 39. Said:
   sheets may take cache and batch credit. Now: no cache or batch credit on a
   sheet. Why: token counts says the opposite.
-- `skills/costing-analyst/library/m5/build-an-estimate-with-range.md` line 35.
+- `skills/costing/library/m5/build-an-estimate-with-range.md` line 35.
   Said: work margin at risk against a price on the sheet. Now: no price or
   margin worked. Why: 4qq, 4qy.
-- `skills/costing-analyst/library/m5/contingency-sizing.md` line 14. Said:
+- `skills/costing/library/m5/contingency-sizing.md` line 14. Said:
   contingency read as "margin at risk". Now: a reading of spread; no margin.
   Why: 4qq, 4qy.
-- `skills/costing-analyst/library/m5/cost-simulation.md` line 54. Said: margin
+- `skills/costing/library/m5/cost-simulation.md` line 54. Said: margin
   at risk against a price; a client reads the range. Now: no margin; client sees
   no cost. Why: 4qq, 4qy.
-- `skills/costing-analyst/library/m5/estimate-calibration.md` line 39. Said:
+- `skills/costing/library/m5/estimate-calibration.md` line 39. Said:
   wide range means the client pays padding. Now: the range says little. Why:
   price never follows cost (4ml).
-- `skills/costing-analyst/library/m5/estimate-classes.md` line 61. Said: inquiry
+- `skills/costing/library/m5/estimate-classes.md` line 61. Said: inquiry
   reply as a range; simulate margin at risk. Now: range goes to MD; P80 cost.
   Why: 4qq; client never sees cost.
-- `skills/costing-analyst/library/m5/example-clinic-range.md` line 39. Said:
+- `skills/costing/library/m5/example-clinic-range.md` line 39. Said:
   languages left as an open assumption. Now: asked of the client. Why: 5bf.
-- `skills/costing-analyst/library/m5/example-month-forecast.md` line 38. Said:
+- `skills/costing/library/m5/example-month-forecast.md` line 38. Said:
   "where the margin went". Now: where the cost went. Why: 4qq: no margin worked.
-- `skills/costing-analyst/library/m5/fx-and-foreign-vendor-vat.md` line 64.
+- `skills/costing/library/m5/fx-and-foreign-vendor-vat.md` line 64.
   Said: "the 5% on the client price". Now: client is charged no VAT. Why: 4io.
-- `skills/costing-analyst/library/m5/hosting-and-shared-allocation.md` line 22.
+- `skills/costing/library/m5/hosting-and-shared-allocation.md` line 22.
   Said: L40S 0.79 with no word the card says 1.09. Now: card rate named. Why:
   rate card.
-- `skills/costing-analyst/library/m5/hosting-and-shared-allocation.md` line 58.
+- `skills/costing/library/m5/hosting-and-shared-allocation.md` line 58.
   Said: run-count key as the start for every shared cost. Now: plan fees by
   equal share. Why: shared and fixed costs says equal share.
-- `skills/costing-analyst/library/m5/index.md` line 18. Said: contingency read
+- `skills/costing/library/m5/index.md` line 18. Said: contingency read
   for "margin at risk". Now: for apart shoot budgets. Why: 4qq.
-- `skills/costing-analyst/library/m5/learning-curves.md` line 40. Said: package
+- `skills/costing/library/m5/learning-curves.md` line 40. Said: package
   "priced" from learning-curve cost. Now: costed; cost never sets price. Why:
   4ml.
-- `skills/costing-analyst/library/m5/margin-bridge-and-dashboards.md` line 15.
+- `skills/costing/library/m5/margin-bridge-and-dashboards.md` line 15.
   Said: bridge walks price to an 80% planned margin. Now: cost bridge, no price
   or margin. Why: 4qq, 4qy, 4ml.
-- `skills/costing-analyst/library/m5/model-craft-and-documents.md` line 10.
+- `skills/costing/library/m5/model-craft-and-documents.md` line 10.
   Said: margin page and price inputs on the cost model; accountant of the client
   reads it. Now: cost only; no price or margin. Why: 4qq, 4ml; client never sees
   cost.
-- `skills/costing-analyst/library/m5/month-forecast-and-margin-report.md` line
+- `skills/costing/library/m5/month-forecast-and-margin-report.md` line
   1. Said: report the margin. Now: report the cost. Why: 4qq, 4qy.
-- `skills/costing-analyst/library/m5/pricing-strategy-methods.md` line 35. Said:
+- `skills/costing/library/m5/pricing-strategy-methods.md` line 35. Said:
   "the price still comes from the sheet"; margins; 5-8 interviews. Now: price is
   the owner's; no margin; needed sample. Why: 4ml, 4qq; price-research needs
   100.
-- `skills/costing-analyst/library/m5/quote-validity-and-new-orders.md` line 12.
+- `skills/costing/library/m5/quote-validity-and-new-orders.md` line 12.
   Said: validity rules for a client quote, though none is sent. Now: rules apply
   to the sheet. Why: same file line 5.
-- `skills/costing-analyst/library/m5/savings-ranking.md` line 48. Said: "a
+- `skills/costing/library/m5/savings-ranking.md` line 48. Said: "a
   cheaper sheet lowers the price". Now: lowers our cost only. Why: 4ml.
-- `skills/costing-analyst/library/m5/standard-costing-and-mix.md` line 53. Said:
+- `skills/costing/library/m5/standard-costing-and-mix.md` line 53. Said:
   "the price still follows the sheet". Now: price stays the owner's. Why: 4ml.
-- `skills/costing-analyst/playbooks/cost-a-hybrid-shoot.md` line 32. Said: no
+- `skills/costing/playbooks/cost-a-hybrid-shoot.md` line 32. Said: no
   handling fee at all; client line without the 20%. Now: +20% on shoot and
   talent only. Why: 4hp, 4gc; same file line 62.
-- `skills/costing-analyst/playbooks/cost-a-multi-month-package.md` line 26.
+- `skills/costing/playbooks/cost-a-multi-month-package.md` line 26.
   Said: work out and phase prices per period. Now: costs per period; only told
   prices. Why: 4qq, 4ro.
-- `skills/costing-analyst/playbooks/cost-field-work.md` line 24. Said: +20% only
+- `skills/costing/playbooks/cost-field-work.md` line 24. Said: +20% only
   on a shoot; other talent at source price. Now: all outside talent + 20%. Why:
   4hp.
-- `skills/costing-analyst/playbooks/cost-the-post-mix.md` line 9. Said: film
+- `skills/costing/playbooks/cost-the-post-mix.md` line 9. Said: film
   about five times a picture (own figures give 2.75); prices. Now: several
   times; costs. Why: figures at line 26; 4qq.
-- `skills/costing-analyst/playbooks/estimate-a-package.md` line 38. Said: show
+- `skills/costing/playbooks/estimate-a-package.md` line 38. Said: show
   the margin; apart lines at cost. Now: no margin; talent + 20%. Why: 4qq, price
   rule; 4hp.
-- `skills/costing-analyst/playbooks/estimate-from-an-inquiry.md` line 45. Said:
+- `skills/costing/playbooks/estimate-from-an-inquiry.md` line 45. Said:
   "price from the brief". Now: cost from the brief. Why: 4qq.
-- `skills/costing-analyst/playbooks/monthly-variance-check.md` line 27. Said:
+- `skills/costing/playbooks/monthly-variance-check.md` line 27. Said:
   price changes by a new sheet and the MD's quote. Now: only the owner changes a
   price. Why: 4ml; no quote sent.
-- `skills/costing-analyst/playbooks/run-a-price-study.md` line 3. Said: price
+- `skills/costing/playbooks/run-a-price-study.md` line 3. Said: price
   study offered as a live task. Now: marked parked. Why: 4qq: no work on prices.
-- `skills/costing-analyst/sources.md` line 504. Said: record lacks the 5.6 rows
+- `skills/costing/sources.md` line 504. Said: record lacks the 5.6 rows
   the pack cites. Now: 5.6 rows added from the page. Why: page read 2026-12-24.
-- `skills/costing-analyst/templates/cost-model.md` line 40. Said: listed apart
+- `skills/costing/templates/cost-model.md` line 40. Said: listed apart
   covers permits, licences, printing only. Now: outside talent + 20% added. Why:
   4hp.
-- `skills/costing-analyst/templates/review-cost-sheet.md` line 40. Said: apart
+- `skills/costing/templates/review-cost-sheet.md` line 40. Said: apart
   lines at cost only. Now: talent and shoots + 20%. Why: 4hp.
-- `skills/costing-analyst/uae.md` line 11. Said: one language "prices lower".
+- `skills/costing/uae.md` line 11. Said: one language "prices lower".
   Now: costs less; told price holds. Why: 4ro, 4ml.
 - `skills/creative-director/checklists/pre-handoff.md` line 21. Said: "no real
   client names" in the client's own documents. Now: no other client's name. Why:
@@ -438,75 +438,75 @@ Each entry: file, line as read, what it said, what it says now, why.
   agent cannot act.
 - `skills/creative-director/frameworks/ownable-idea-and-hero-story.md` line 42.
   Said: "an smart character". Now: "a smart character". Why: grammar.
-- `skills/costing-analyst/library/m5/quote-validity-and-new-orders.md` lines
+- `skills/costing/library/m5/quote-validity-and-new-orders.md` lines
   6-7, 57 kept a "client quote" and re-quote text; now none.
 
 ## Final sweep
 
-- skills/costing-analyst/SKILL.md line 26. Said: owner signs each proposal.
+- skills/costing/SKILL.md line 26. Said: owner signs each proposal.
   Now: MD signs it off; owner sets price. Why: no person of ours releases
   (RULINGS).
-- skills/costing-analyst/SKILL.md line 81. Said: owner decides on any proposal.
+- skills/costing/SKILL.md line 81. Said: owner decides on any proposal.
   Now: MD signs it off. Why: no person of ours releases.
 - skills/creative-director/frameworks/coaching-makers.md: said a maker may be
   a freelancer; now an agent role only. We have no freelancers.
 
 ## Final sweep, part two
 
-- skills/costing-analyst/SKILL.md line 203. Said: voice-over artist as field
+- skills/costing/SKILL.md line 203. Said: voice-over artist as field
   work. Now: removed. Why: no voice actor is hired.
-- skills/costing-analyst/SKILL.md line 225. Said: voice artist apart. Now:
+- skills/costing/SKILL.md line 225. Said: voice artist apart. Now:
   voice asked for. Why: no voice actor is hired.
-- skills/costing-analyst/SKILL.md line 115. Said: voice-over routed to field
+- skills/costing/SKILL.md line 115. Said: voice-over routed to field
   work. Now: removed. Why: no voice actor is hired.
-- skills/costing-analyst/SKILL.md line 229. Said: voice-over in example. Now:
+- skills/costing/SKILL.md line 229. Said: voice-over in example. Now:
   removed. Why: no voice actor is hired.
-- skills/costing-analyst/examples/field-work-restaurant-jewellery.md line 11.
+- skills/costing/examples/field-work-restaurant-jewellery.md line 11.
   Said: voice-over in heading. Now: removed. Why: no voice actor is hired.
-- skills/costing-analyst/examples/field-work-restaurant-jewellery.md line 13.
+- skills/costing/examples/field-work-restaurant-jewellery.md line 13.
   Said: voice-over artist needed. Now: generated or client's file. Why: no
   voice actor is hired.
-- skills/costing-analyst/examples/field-work-restaurant-jewellery.md line 18.
+- skills/costing/examples/field-work-restaurant-jewellery.md line 18.
   Said: voice-over artist row. Now: removed. Why: no voice actor is hired.
-- skills/costing-analyst/examples/field-work-restaurant-jewellery.md line 33.
+- skills/costing/examples/field-work-restaurant-jewellery.md line 33.
   Said: voice-over in counts. Now: removed. Why: no voice actor is hired.
-- skills/costing-analyst/examples/fit-to-budget-bakehouse.md line 9. Said:
+- skills/costing/examples/fit-to-budget-bakehouse.md line 9. Said:
   artist wanted and costed. Now: asked for; not hired. Why: no voice actor is
   hired.
-- skills/costing-analyst/examples/fit-to-budget-bakehouse.md line 15. Said: one
+- skills/costing/examples/fit-to-budget-bakehouse.md line 15. Said: one
   named voice. Now: a voice asked for. Why: no voice actor is hired.
-- skills/costing-analyst/examples/fit-to-budget-bakehouse.md line 52. Said:
+- skills/costing/examples/fit-to-budget-bakehouse.md line 52. Said:
   artist's fee quoted plus 20%. Now: generated or client's file. Why: no voice
   actor is hired.
-- skills/costing-analyst/examples/fit-to-budget-bakehouse.md line 61. Said:
+- skills/costing/examples/fit-to-budget-bakehouse.md line 61. Said:
   Arabic: artist fee plus 20%. Now: Arabic: generated or your file. Why: no
   voice actor is hired.
-- skills/costing-analyst/examples/fit-to-budget-bakehouse.md line 66. Said:
+- skills/costing/examples/fit-to-budget-bakehouse.md line 66. Said:
   artist fee paid apart. Now: generated or client's file. Why: no voice actor
   is hired.
-- skills/costing-analyst/frameworks/arabic-client-line.md line 57. Said:
+- skills/costing/frameworks/arabic-client-line.md line 57. Said:
   Arabic: artist fee plus 20%. Now: Arabic: generated or your file. Why: no
   voice actor is hired.
-- skills/costing-analyst/frameworks/arabic-client-line.md line 61. Said: artist
+- skills/costing/frameworks/arabic-client-line.md line 61. Said: artist
   fee paid apart. Now: generated or client's file. Why: no voice actor is
   hired.
-- skills/costing-analyst/frameworks/field-work-card.md line 31. Said:
+- skills/costing/frameworks/field-work-card.md line 31. Said:
   voice-over artists bought in. Now: removed. Why: no voice actor is hired.
-- skills/costing-analyst/frameworks/field-work-card.md line 69. Said:
+- skills/costing/frameworks/field-work-card.md line 69. Said:
   voice-over line in example. Now: removed. Why: no voice actor is hired.
-- skills/costing-analyst/playbooks/cost-field-work.md line 10. Said: voice-over
+- skills/costing/playbooks/cost-field-work.md line 10. Said: voice-over
   bought in. Now: removed. Why: no voice actor is hired.
-- skills/costing-analyst/playbooks/cost-field-work.md line 25. Said: voice-over
+- skills/costing/playbooks/cost-field-work.md line 25. Said: voice-over
   talent +20%. Now: removed. Why: no voice actor is hired.
 - skills/creative-director/frameworks/coaching-makers.md: said a maker may be
   a freelancer; now an agent role only. We have no freelancers.
 
 ## gates-reach single-line mends
 
-- skills/costing-analyst/SKILL.md
-- skills/costing-analyst/playbooks/refresh-rate-card.md
+- skills/costing/SKILL.md
+- skills/costing/playbooks/refresh-rate-card.md
 - skills/creative-director/frameworks/colour-accessibility.md
-- skills/costing-analyst/frameworks/service-costs-2.md line 91: said: "website
+- skills/costing/frameworks/service-costs-2.md line 91: said: "website
   cost counts host configuration and a live smoke test"; now: "note added that
   these are not done for a client; totals need a costing refresh"; why: 4qt
   4rz.

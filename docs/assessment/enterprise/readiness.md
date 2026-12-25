@@ -112,14 +112,14 @@ may be out by a factor of two. Get quotes before any decision.
 - `skills/measurement` names GA4, offline events and mix models with
   no adapter note saying the app cannot run them (compare
   `skills/google-data/adapter-today.md`, which is honest about it).
-- `skills/ecommerce` and `skills/crm-email-specialist` have no
+- `skills/ecommerce` and `skills/crm-email` have no
   "adapter today" file saying which connectors exist; Mailgun and
   WhatsApp only.
 - `skills/higgsfield/adapter.md` and `skills/elevenlabs/adapter-and-
   gaps.md` should state the commercial-use status from `LEDGER.md`
   4cj so an agent never promises cleared output.
 - The handover says 18 agents at its top and 26 further down; the
-  Costing Analyst (a 28th, `LEDGER.md` 4ch) is not yet built.
+  Project Manager (a 28th, `LEDGER.md` 4ch) is not yet built.
 - `packages/signup/src/texts/` placeholders must be replaced before
   any client signs.
 

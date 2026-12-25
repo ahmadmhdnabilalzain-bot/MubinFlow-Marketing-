@@ -1,13 +1,13 @@
 # Customer and web: four agents
 
-The CRM and Email Specialist, the Social Media Manager, the Community Manager
-and the Web Developer. Together they hold 95 senior-bar points. Before the
+CRM and email, the Social Media Manager, Community and the
+Web Developer. Together they hold 95 senior-bar points. Before the
 build 48 were matched; now 90 are. One is still partly open and four are a
 person's job by design.
 
 Read the main summary first (README.md in this folder).
 
-## CRM and Email Specialist
+## CRM and email
 
 **What it does for a client.** It owns email, WhatsApp, SMS and the customer
 records behind them: lifecycle maps, flows, segments, sending rules and
@@ -42,9 +42,9 @@ reports.
 
 **Verdict: Ready for most work, named gaps.**
 
-**Where it lives.** Pack `skills/crm-email-specialist/`; bar
-`docs/assessment/bars/crm-email-specialist.md`; coverage
-`docs/assessment/coverage/crm-email-specialist.md`.
+**Where it lives.** Pack `skills/crm-email/`; bar
+`docs/assessment/bars/crm-email.md`; coverage
+`docs/assessment/coverage/crm-email.md`.
 
 ## Social Media Manager
 
@@ -84,7 +84,7 @@ and on-camera work in writing.
 `docs/assessment/bars/social-media-manager.md`; coverage
 `docs/assessment/coverage/social-media-manager.md`.
 
-## Community Manager
+## Community
 
 **What it does for a client.** It reads and answers comments, messages and
 reviews, enforces the community rules, handles complaints, and passes serious
@@ -121,9 +121,9 @@ matters up.
 
 **Verdict: Ready to work under review.**
 
-**Where it lives.** Pack `skills/community-manager/`; bar
-`docs/assessment/bars/community-manager.md`; coverage
-`docs/assessment/coverage/community-manager.md`.
+**Where it lives.** Pack `skills/community/`; bar
+`docs/assessment/bars/community.md`; coverage
+`docs/assessment/coverage/community.md`.
 
 ## Web Developer
 

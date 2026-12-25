@@ -80,25 +80,25 @@ creative-director	whole	skills/judge-standards/standards-ui-component.md
 creative-director	passage L127-160; passage L1-36	skills/arabic-editor/frameworks/web-ui-and-insurance-terms.md
 creative-director	passage L1-55	skills/blender/library/vehicles-action/playbook-shooter-style.md
 creative-director	passage L82-109	skills/blender/library/vehicles-action/shooter-style-action.md
-creative-director	passage L45-90	skills/business-kit-designer/playbooks/make-social-and-whatsapp-kit.md
-creative-director	passage L1-58	skills/colourist/checklists/pre-handoff.md
-creative-director	passage L1-34	skills/colourist/checklists/review-check.md
-creative-director	passage L65-95	skills/colourist/frameworks/reading-scopes.md
-creative-director	passage L1-38; passage L39-68	skills/colourist/frameworks/skin-tone-range.md
-creative-director	passage L1-34	skills/colourist/library/h3/daleel-night-call-film.md
-creative-director	passage L101-105	skills/colourist/playbooks/hook-and-cover-frame.md
-creative-director	passage L47-78	skills/compositor/checklists/pre-handoff.md
-creative-director	passage L1-42	skills/compositor/checklists/review-check.md
-creative-director	passage L1-41	skills/compositor/examples/sahaab-declined-composite.md
-creative-director	passage L1-37; passage L38-62	skills/compositor/examples/wasl-launch-clock.md
-creative-director	passage L1-54	skills/compositor/frameworks/light-shadow-reflection.md
-creative-director	passage L1-38	skills/compositor/frameworks/owner-reply-in-arabic.md
-creative-director	passage L1-41	skills/compositor/frameworks/safe-areas-and-bands.md
-creative-director	passage L1-44	skills/compositor/library/h5/camera-match.md
-creative-director	passage L1-39	skills/compositor/playbooks/accept-returned-work.md
-creative-director	passage L153-196; passage L197-207	skills/compositor/playbooks/brief-the-desk.md
-creative-director	passage L1-41; passage L110-123	skills/compositor/playbooks/deadline-clock.md
-creative-director	passage L1-40	skills/compositor/playbooks/glass-caustics-and-hero-finish.md
+creative-director	passage L45-90	skills/business-kit/playbooks/make-social-and-whatsapp-kit.md
+creative-director	passage L1-58	skills/colour-grading/checklists/pre-handoff.md
+creative-director	passage L1-34	skills/colour-grading/checklists/review-check.md
+creative-director	passage L65-95	skills/colour-grading/frameworks/reading-scopes.md
+creative-director	passage L1-38; passage L39-68	skills/colour-grading/frameworks/skin-tone-range.md
+creative-director	passage L1-34	skills/colour-grading/library/h3/daleel-night-call-film.md
+creative-director	passage L101-105	skills/colour-grading/playbooks/hook-and-cover-frame.md
+creative-director	passage L47-78	skills/compositing/checklists/pre-handoff.md
+creative-director	passage L1-42	skills/compositing/checklists/review-check.md
+creative-director	passage L1-41	skills/compositing/examples/sahaab-declined-composite.md
+creative-director	passage L1-37; passage L38-62	skills/compositing/examples/wasl-launch-clock.md
+creative-director	passage L1-54	skills/compositing/frameworks/light-shadow-reflection.md
+creative-director	passage L1-38	skills/compositing/frameworks/owner-reply-in-arabic.md
+creative-director	passage L1-41	skills/compositing/frameworks/safe-areas-and-bands.md
+creative-director	passage L1-44	skills/compositing/library/h5/camera-match.md
+creative-director	passage L1-39	skills/compositing/playbooks/accept-returned-work.md
+creative-director	passage L153-196; passage L197-207	skills/compositing/playbooks/brief-the-desk.md
+creative-director	passage L1-41; passage L110-123	skills/compositing/playbooks/deadline-clock.md
+creative-director	passage L1-40	skills/compositing/playbooks/glass-caustics-and-hero-finish.md
 creative-director	passage L1-33	skills/copywriter/checklists/arabic-calques-and-surfaces.md
 creative-director	passage L1-29	skills/copywriter/checklists/arabic-review.md
 creative-director	passage L1-38; passage L39-70	skills/copywriter/checklists/claims-and-policy.md
@@ -242,12 +242,12 @@ creative-director	passage L1-115; passage L116-123	skills/judge-standards/standa
 creative-director	passage L1-107	skills/judge-standards/standards-post.md
 creative-director	passage L1-44; passage L45-80	skills/media-generation/photographed-people.md
 creative-director	passage L1-34	skills/motion-design/templates-and-systems.md
-creative-director	passage L1-46	skills/sound-designer/checklists/pre-handoff.md
-creative-director	passage L1-37	skills/sound-designer/checklists/sound-craft-review-bar.md
-creative-director	passage L1-36; passage L37-58	skills/sound-designer/examples/live-failure-incident-example.md
-creative-director	passage L55-89	skills/sound-designer/frameworks/ad-mix-recipes-and-ducking.md
-creative-director	passage L1-38	skills/sound-designer/playbooks/native-listener-test.md
-creative-director	passage L1-38	skills/sound-designer/templates/sound-pass.md
+creative-director	passage L1-46	skills/sound-design/checklists/pre-handoff.md
+creative-director	passage L1-37	skills/sound-design/checklists/sound-craft-review-bar.md
+creative-director	passage L1-36; passage L37-58	skills/sound-design/examples/live-failure-incident-example.md
+creative-director	passage L55-89	skills/sound-design/frameworks/ad-mix-recipes-and-ducking.md
+creative-director	passage L1-38	skills/sound-design/playbooks/native-listener-test.md
+creative-director	passage L1-38	skills/sound-design/templates/sound-pass.md
 creative-director	passage L74-107	skills/taste/great-words.md
 creative-director	passage L1-42	skills/taste/library/profiles/blacksun-rightmove.md
 creative-director	passage L1-44	skills/taste/library/profiles/emperor-annual-review-2022.md
@@ -1088,7 +1088,7 @@ generation-specialist	passage L1-38	skills/taste/library/websites/gulf-mediclini
 generation-specialist	passage L34-68	skills/taste/library/websites/lexis-world.md
 generation-specialist	passage L1-41	skills/taste/library/websites/wf-web-elements.md
 generation-specialist	passage L41-112	skills/taste/reference-first.md
-generation-specialist	passage L1-39; passage L40-78	skills/trend-analyst/playbooks/brief-sites-72-hours.md
+generation-specialist	passage L1-39; passage L40-78	skills/trends/playbooks/brief-sites-72-hours.md
 generation-specialist	passage L1-33; passage L82-112	skills/web-developer/frameworks/premium-brand-sites.md
 generation-specialist	passage L135-175; passage L1-38	skills/web-developer/library/craft/svg-for-sites.md
 generation-specialist	passage L129-164; passage L1-37	skills/website-guide/anti-patterns.md

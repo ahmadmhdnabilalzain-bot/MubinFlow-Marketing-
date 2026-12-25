@@ -8,8 +8,8 @@ Dated 2026-12-10. Free reads only; nothing was generated.
 
 ## Route
 
-- Tool and model: film-editor and compositor in the Blender
-  sequencer and compositor, or a scripted ffmpeg chain; colourist
+- Tool and model: film-editor and compositing in the Blender
+  sequencer and compositing, or a scripted ffmpeg chain; colour-grading
   for grade. No generation model is involved.
 - Settings: 1080x1920 at 25 or 30 fps, beat grid measured from the
   bed (see G03), constant frame rate, proxies for speed.
@@ -18,7 +18,7 @@ Dated 2026-12-10. Free reads only; nothing was generated.
 - Steps:
   1. Put cut points on grid frames.
   2. Whip and glitch by recipe; speed ramp by retimed strips; split
-     screen by compositor masks; light leak as an overlay clip; match
+     screen by film editor masks; light leak as an overlay clip; match
      cut by aligning shape and motion at the cut.
   3. Render, check frame drops, check cut times against the grid.
 

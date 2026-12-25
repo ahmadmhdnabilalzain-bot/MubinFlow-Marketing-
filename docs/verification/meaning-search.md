@@ -69,7 +69,7 @@ on with words, by design, and nothing read the warning.
   answer: ai-search/playbooks/wrong-facts.md
 - m14 (social-campaigns): words missed, whole missed
   "a flood of furious replies under our advert, what happens first"
-  answer: community-manager/playbooks/run-a-comment-crisis.md
+  answer: community/playbooks/run-a-comment-crisis.md
 - m15 (social-campaigns): words missed, whole missed
   "may we text everyone on an old list who never agreed to hear from us"
   answer: compliance/electronic-marketing-choosing.md

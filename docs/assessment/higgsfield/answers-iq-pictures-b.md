@@ -28,7 +28,7 @@ is "not found" and I do not plan on it.
   accept rows, Bria RMBG 3.0 through its API (USD 0.018 a picture, an
   estimate from Bria's blog) or Photoroom segment.
 - Lay each real photograph on its plate with matte, contact shadow and a
-  reflection on the marble or velvet; the Compositor owns this pass.
+  reflection on the marble or velvet; the Film Editor owns this pass.
 - Fall-back if composites look pasted: GPT Image 2.6 edit with the
   bottle photograph as reference 1 and the plate as the first image,
   then the label and glass calligraphy region is composited back from

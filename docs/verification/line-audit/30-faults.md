@@ -579,7 +579,7 @@ Each entry: file, line as read, what it said, what it says now, why.
   all pricing parked, never quoted, while step 7 quotes two. Now: the two
   social content packages excepted. Why: 4vf, 4wn.
 - skills/marketing-analyst/frameworks/list-health-and-deliverability.md line 9.
-  Said: the CRM and email specialist sends and fixes. Now: the specialist
+  Said: the Conversion Specialist sends and fixes. Now: the specialist
   advises; the client sends. Why: we send no campaign (4uf).
 - skills/managing-director/frameworks/contract-terms.md: let a small change be
   absorbed free and a second favour go unpaid; now only a fact correction is

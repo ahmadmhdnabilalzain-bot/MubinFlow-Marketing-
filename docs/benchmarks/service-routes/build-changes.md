@@ -19,7 +19,7 @@ true`:
 Each: stage; producer; consumers; reviewers; sign-off.
 
 - `service-plan`: planning; project-manager; account-manager,
-  operations-manager, costing-analyst, the route lead; reviewer
+  operations-manager, costing, the route lead; reviewer
   operations-manager; sign-off account-manager.
 - `service-update`: reporting; project-manager; account-manager; no
   reviewer; no sign-off.
@@ -29,10 +29,10 @@ Each: stage; producer; consumers; reviewers; sign-off.
 - `logo-routes`: production; logo-designer; creative-director,
   graphic-designer; reviewers arabic-editor, gulf-reader,
   quality-reviewer; sign-off creative-director.
-- `profile-brief`: onboarding; business-kit-designer; copywriter,
+- `profile-brief`: onboarding; business-kit; copywriter,
   graphic-designer, arabic-editor; reviewer arabic-editor; sign-off
   creative-director.
-- `profile-facts`: onboarding; business-kit-designer; copywriter,
+- `profile-facts`: onboarding; business-kit; copywriter,
   graphic-designer, quality-reviewer; reviewers quality-reviewer,
   arabic-editor; sign-off account-manager.
 - `site-spec`: execution; web-developer; copywriter, graphic-designer,
@@ -96,17 +96,17 @@ Route row: `id`, `name`, `lead`, `services`, `skips`, `roles`
 (`producers`, `signers`), `rounds`. `marketing` has no skips.
 Roles overrides: `creative-brief` producer `web-developer` in
 `website`; `design-deliverable` producer `logo-designer` in `logo` and
-`business-kit-designer` in `profile`; `brand-guidelines` producer
+`business-kit` in `profile`; `brand-guidelines` producer
 `logo-designer` and signer `creative-director` in `logo`.
 
 ## 3. Agents and policy (`org/`)
 
-- `org/org.json`: add `logo-designer` and `business-kit-designer`
+- `org/org.json`: add `logo-designer` and `business-kit`
   (group creative, reportsTo `creative-director`, `pipelineAgent`
   null, `placedBy` owner); add both to the creative director's
   `manages`. Stages in `org.json` carry no route logic and stay.
 - `org/release-policy/`: new `logo-designer.json` and
-  `business-kit-designer.json` (classes: the re-export of a
+  `business-kit.json` (classes: the re-export of a
   signed-off asset only, as `graphic-designer.json`; nothing public);
   `web-developer.json` gains the classes in `host-access-flow.md` s5;
   `never.json` gains `change-domain-registration-or-nameservers`;
@@ -119,7 +119,7 @@ Roles overrides: `creative-brief` producer `web-developer` in
 - `org/runtime.json` and `org/packs.json`: entries for the two new
   agents (model, minimum counts, templates). `[unread]` in detail;
   the agent-build rounds own these, not this route work.
-- `org/packs.json` `web-developer` and `costing-analyst` templates
+- `org/packs.json` `web-developer` and `costing` templates
   and minima change if new playbooks are added.
 
 ## 4. Tools (`tools/`)
@@ -149,7 +149,7 @@ in `packages/contract/src/` (by `npm run gen:org`).
 
 ## 6. Packs and docs (hand-written)
 
-- `skills/costing-analyst/`: `frameworks/deliverable-to-service-map.md`
+- `skills/costing/`: `frameworks/deliverable-to-service-map.md`
   (route mapping and cost keys), `frameworks/pass-through-lines.md`
   (add host plan and domain as apart lines), `frameworks/rate-card.md`
   (3D, hosting-preview lines once read), new playbook
@@ -162,7 +162,7 @@ in `packages/contract/src/` (by `npm run gen:org`).
   `skills/project-manager/`, `skills/operations-manager/`,
   `skills/managing-director/`: route intake, `service-plan`, quoting a
   route, sign-off of the route artifacts.
-- New packs `skills/logo-designer/` and `skills/business-kit-designer/`
+- New packs `skills/logo-designer/` and `skills/business-kit/`
   (agent-build rounds; inputs: LG1, CK1).
 - `docs/standards/hand-offs.md`: a short section on routes (what a
   route is, what "skips" means for needs, per-route reporting).
@@ -187,7 +187,7 @@ in `packages/contract/src/` (by `npm run gen:org`).
 ## 8. Decisions the lead closes before the build (with a lean)
 
 1. Option B (routes) over option A: yes (overview s3).
-2. Logo designer and business-kit designer report to the creative
+2. Logo designer and business-kit report to the creative
    director: yes.
 3. Sold rounds: five concept routes + two refinements (logo), two
    rounds (profile, website): yes [judgment].
@@ -207,6 +207,6 @@ in `packages/contract/src/` (by `npm run gen:org`).
 
 Host-by-host steps (WD2), formats and tools (LG1), profile contents
 (CK1), creative web skills (WD1) are separate studies. No price figure
-was computed: the Costing Analyst needs the rate lines for 3D and
+was computed: the Project Manager needs the rate lines for 3D and
 hosting previews first. The `[unread]` tool files were not read
 beyond `tools/lib/services.mjs`.

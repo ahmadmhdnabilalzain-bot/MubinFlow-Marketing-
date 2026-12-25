@@ -95,22 +95,22 @@ or no way to hold the quality yet. Nothing was generated for this study.
 
 - 10 s cinematic skyline or architecture film, golden hour, whip pans,
   flare, end card: needs real footage of the client's own buildings.
-  Film-editor, colourist, motion-design for the end card. Can today as
+  Film-editor, colour-grading, motion-design for the end card. Can today as
   an edit of supplied footage. Generated: generation-specialist on Muse
   Video 2 or Happy Wan for a fictional or generic skyline. Close (an
   Emaar-grade glossy real-looking tower needs the client's reference
   pictures; a real named tower cannot be invented).
 - Long-exposure light streaks, whip-pan blur, speed ramps, rack focus,
-  lens flare: colourist and compositor, or Muse Video 2 or Happy Wan
+  lens flare: colour-grading and compositing, or Muse Video 2 or Happy Wan
   prompts. Close.
 - Burj Khalifa-type LED and laser projections, fireworks, fountains:
   real events; generated pyrotechnics at this scale are Close at best.
 - Event teaser, 8 cuts a 10 s, beat-matched, 3D gold logo reveal with
-  glow: film-editor to a beat grid from sound-designer, logo build in
+  glow: film-editor to a beat grid from sound-design, logo build in
   blender or motion-design. Close: beat-matching to a track is in the
   packs, not yet seen run on a real cut.
 - Orchestral-electronic hybrid score, ambient synth, synthwave: ElevenLabs
-  music through sound-designer, once the plan that covers agency use is in
+  music through sound-design, once the plan that covers agency use is in
   place. Close; "trailer" quality not proven.
 - Arabic and English stacked titles, Arabic first: arabic-editor and
   motion-design overlay. Can today.
@@ -122,7 +122,7 @@ or no way to hold the quality yet. Nothing was generated for this study.
   coat, bun, face: generation-specialist plus references. Gap for 70 s
   continuity; Close for 5 to 10 s shots cut together.
 - Time-lapse and archive match-dissolve between old construction and
-  today: needs the client's archive; compositor and film-editor. Can
+  today: needs the client's archive; compositing and film-editor. Can
   today with supplied footage.
 - Single pictures and carousels: a woman on a promenade, a skyline, a
   flag against the tower: real photography or a generated picture (Nano

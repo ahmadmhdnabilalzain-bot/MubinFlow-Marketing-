@@ -183,11 +183,11 @@ Line numbers are those of the text as read.
   Now: 14 a month. Sadaf caps any single order
   Why: same client named twice after the mend
 - skills/operations-manager/frameworks/agency-financials.md, line 10.
-  Said: Operations does not set prices or test lines: a price is the Costing
-  Analyst's the owner's fixed price
+  Said: Operations does not set prices or test lines: a price is the Project
+  Manager's the owner's fixed price
   Now: Operations does not set prices or test lines: a price is the owner's
   fixed price
-  Why: garbled sentence gave the price both to the Costing Analyst and to the
+  Why: garbled sentence gave the price both to the Project Manager and to the
   owner
 - skills/operations-manager/frameworks/agency-financials.md, line 36.
   Said: `artifact_read`. A delivery plan and a burn measure; price is the the

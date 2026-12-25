@@ -45,24 +45,24 @@ but untested.
 | project-manager | 25 | 13 | 22 | 0 | 3 | Under review |
 | marketing-strategist | 25 | 14 | 23 | 0 | 2 | Under review |
 | marketing-analyst | 25 | 17 | 23 | 0 | 2 | Named gaps |
-| trend-analyst | 23 | 14 | 21 | 2 | 0 | Named gaps |
+| trends | 23 | 14 | 21 | 2 | 0 | Named gaps |
 | quality-reviewer | 25 | 15 | 20 | 2 | 3 | Named gaps |
 | performance-lead | 24 | 17 | 21 | 1 | 2 | Named gaps |
 | ppc-specialist | 23 | 15 | 22 | 0 | 1 | Named gaps |
 | seo-specialist | 24 | 6 | 23 | 0 | 1 | Named gaps |
 | cro-specialist | 22 | 16 | 21 | 0 | 1 | Named gaps |
-| crm-email-specialist | 22 | 18 | 22 | 0 | 0 | Named gaps |
+| crm-email | 22 | 18 | 22 | 0 | 0 | Named gaps |
 | social-media-manager | 25 | 4 | 21 | 1 | 3 | Named gaps |
-| community-manager | 21 | 17 | 21 | 0 | 0 | Under review |
+| community | 21 | 17 | 21 | 0 | 0 | Under review |
 | web-developer | 27 | 9 | 26 | 0 | 1 | Named gaps |
 | creative-director | 25 | 19 | 23 | 0 | 2 | Under review |
 | copywriter | 25 | 18 | 25 | 0 | 0 | Under review |
 | graphic-designer | 25 | 11 | 22 | 0 | 3 | Named gaps |
 | arabic-editor | 25 | 18 | 22 | 0 | 3 | Under review |
 | film-editor | 24 | 14 | 18 | 0 | 6 | Named gaps |
-| colourist | 25 | 14 | 23 | 0 | 2 | Named gaps |
-| compositor | 25 | 14 | 14 | 2 | 9 | Needs a person |
-| sound-designer | 25 | 15 | 20 | 3 | 2 | Named gaps |
+| colour-grading | 25 | 14 | 23 | 0 | 2 | Named gaps |
+| compositing | 25 | 14 | 14 | 2 | 9 | Needs a person |
+| sound-design | 25 | 15 | 20 | 3 | 2 | Named gaps |
 | generation-specialist | 24 | 16 | 22 | 1 | 1 | Named gaps |
 | **Total** | **633** | **376** | **568** | **12** | **53** | |
 
@@ -73,7 +73,7 @@ How the verdicts read, using the owner's scale:
 - **Needs a person** = Needs a person for core parts. 1 agent.
 
 Counted by hand, because the coverage file gave no clear count, or its own
-counts did not add up: managing-director, trend-analyst, web-developer,
+counts did not add up: managing-director, trends, web-developer,
 operations-manager. The operations-manager was finished and merged while this
 was written; its two untested rules (web release gates, ad-account appeals)
 count as matched, as its own file does.
@@ -113,11 +113,11 @@ Performance (performance.md):
   edit a site or talk to visitors.
 
 Customer and web (customer.md):
-- CRM and Email Specialist: Ready for most work, named gaps. No link to any
+- CRM and email: Ready for most work, named gaps. No link to any
   CRM, so a person builds from its spec.
 - Social Media Manager: Ready for most work, named gaps. Rules and planning
   solid; shooting, live and taste need people.
-- Community Manager: Ready to work under review. A person releases complaint
+- Community: Ready to work under review. A person releases complaint
   replies; Arabic needs a native reader.
 - Web Developer: Ready for most work, named gaps. Specs and launch discipline;
   nothing yet built on a real site.
@@ -135,11 +135,12 @@ Creative (creative.md):
 Production (production.md):
 - Film Editor: Ready for most work, named gaps. Written to the frame; cannot
   see motion or use pro editing software.
-- Colourist: Ready for most work, named gaps. Decides from readings; a person
+- Colour grading: Ready for most work, named gaps. Decides from readings; a
+  person
   views each master.
-- Compositor: Needs a person for core parts. Writes the senior spec; a person
+- Compositing: Needs a person for core parts. Writes the senior spec; a person
   does the compositing.
-- Sound Designer: Ready for most work, named gaps. Rights and rules strong; a
+- Sound design: Ready for most work, named gaps. Rights and rules strong; a
   person listens to every release.
 - Generation Specialist: Ready for most work, named gaps. Plans and costs
   well; nothing generated live yet.
@@ -152,8 +153,8 @@ Production (production.md):
    Analyst, Performance Lead, PPC, SEO, CRO, CRM, Trend, Onboarding and parts
    of Strategy. *What closes it: a connector for each source, read-only
    first.*
-2. **They cannot see or hear the work.** The Film Editor, Colourist,
-   Compositor, Sound Designer, Quality Reviewer, Creative Director and Graphic
+2. **They cannot see or hear the work.** The Film Editor, Colour grading,
+   Compositing, Sound design, Quality Reviewer, Creative Director and Graphic
    Designer judge by readings and written specs. The viewer that returns
    frames and scopes, and the tool that measures audio, are not connected or
    not yet proven. *What closes it: those viewing and measuring tools, plus a
@@ -178,7 +179,7 @@ Production (production.md):
 Put the 9 "under review" agents to work first, with a person checking a sample
 of their output each week. The 16 "named gaps" agents are fit for most of
 their job today. Each needs the one tool or person named on its page for the
-rest. The Compositor should not be relied on to deliver finished composites
+rest. The Film Editor should not be relied on to deliver finished composites
 without a person.
 
 The honest next step is a trial month on one real client, with a person

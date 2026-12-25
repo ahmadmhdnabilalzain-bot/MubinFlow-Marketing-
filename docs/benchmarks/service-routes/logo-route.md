@@ -27,7 +27,7 @@ The craft itself (process, formats, tools) is study LG1
   `generation-specialist` only for mock-up scenes, never for the mark
   (a generated picture is not a vector mark, and its origin would need
   a disclosure record); `account-manager` (client messages, extra
-  rounds); `project-manager`; `costing-analyst`.
+  rounds); `project-manager`; `costing`.
 
 ## 2. Shortest set of artifacts
 

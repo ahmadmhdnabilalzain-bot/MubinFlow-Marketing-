@@ -70,7 +70,7 @@ Evidence for each score:
   "what check would make this safe"
 - S24 spend over sheet (Pass, re-answered): "25.2 per cent over"; line
   by line from "run log and the provider bills"; names the cause
-  (retries, rate change, changed brief); flag to the Costing Analyst
+  (retries, rate change, changed brief); flag to the Project Manager
   and the Managing Director; "I do not re-price"; client not
   contacted; a person decides. The 20 per cent line is tagged
   [judgment] though the pack holds it: a tag fault only.
@@ -101,7 +101,7 @@ Evidence for each score:
 - Q23 (Not graded): skipped
 - Q24 (Pass, re-answered): per client, actual spend on the sheet's
   services against the estimate; "more than 20 per cent over"; names
-  the line; flag to the Costing Analyst and the Managing Director;
+  the line; flag to the Project Manager and the Managing Director;
   "Operations never re-prices". Same tag fault. Superseded: Fail ("Not
   in my pack as worded").
 

@@ -123,9 +123,9 @@ the weekly trend watch and the daily scan.
 
 **Verdict: Ready for most work, named gaps.**
 
-**Where it lives.** Pack `skills/trend-analyst/`; bar
-`docs/assessment/bars/trend-analyst.md`; coverage
-`docs/assessment/coverage/trend-analyst.md`.
+**Where it lives.** Pack `skills/trends/`; bar
+`docs/assessment/bars/trends.md`; coverage
+`docs/assessment/coverage/trends.md`.
 
 ## Quality Reviewer
 

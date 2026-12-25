@@ -50,8 +50,8 @@ performance-lead and managing-director are still reached in job 3.
 
 Documents: client-brief, logo-brief, logo-routes, brand-guidelines,
 business-kit, usage-report. New seats (3): client-onboarding,
-logo-designer, business-kit-designer. If the test is only the three
-logo styles (no business kit), business-kit-designer moves to job 3.
+logo-designer, business-kit. If the test is only the three
+logo styles (no business kit), business-kit moves to job 3.
 
 ### 3. One small order for an invented UAE business
 
@@ -61,17 +61,17 @@ Seats that only a wider order reaches (13):
 |---|---|---|
 |graphic-designer|assessment-design|marketing, any|
 |social-media-manager|assessment-social, content-calendar|organic social|
-|trend-analyst|trend-watch|organic social|
-|community-manager|community-rules|organic social|
+|trends|trend-watch|organic social|
+|community|community-rules|organic social|
 |ppc-specialist|assessment-paid|paid ads|
-|crm-email-specialist|assessment-lifecycle|email and messaging|
-|costing-analyst|cost-model|agency only (our own books)|
+|crm-email|assessment-lifecycle|email and messaging|
+|costing|cost-model|agency only (our own books)|
 |marketing-analyst|performance-report|marketing, any|
 |film-producer|production-plan|marketing, with video|
 |film-editor|rough-cut, video-deliverable|marketing, with video|
-|colourist|grade-pass|marketing, with video|
-|sound-designer|sound-pass|marketing, with video|
-|compositor|composite-pass|marketing, with video|
+|colour-grading|grade-pass|marketing, with video|
+|sound-design|sound-pass|marketing, with video|
+|compositing|composite-pass|marketing, with video|
 
 The order's other documents are what these need first. Conditional
 needs are not counted, so the document count is a lower bound.
