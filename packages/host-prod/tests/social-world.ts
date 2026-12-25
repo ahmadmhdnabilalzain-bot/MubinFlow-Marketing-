@@ -20,12 +20,12 @@ fs.copyFileSync(path.join(__dirname, "..", "..", "signup", "tests",
 
 /** A client with a sign-up order for the content package, its brief. */
 export async function world(opts: { brief?: boolean; pay?: boolean;
-  unasked?: boolean } = {}) {
+  unasked?: boolean; noLogo?: boolean } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const h = await host(await freshDb());
   const s = await hostServices(h).signup();
-  await haveLogo(h);
+  if (!opts.noLogo) await haveLogo(h);
   const store = h.ports.store, at = new Date().toISOString();
   await store.create("operator-own", "client-number", { client:
     "operator-own", n: 12, owner: CLIENT, at });

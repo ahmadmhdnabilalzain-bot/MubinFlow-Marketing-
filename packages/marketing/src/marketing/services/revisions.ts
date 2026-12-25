@@ -70,19 +70,11 @@ export type RevisionAnswer =
   | { ok: false; code: "unreadable" | "refused" | "card-number-refused";
     message: string };
 
-/** What a change record holds of the client's words (the contract's
- * ceiling). A longer change is refused in words, never cut. */
-const CHANGE_HELD = 2000;
-
 /** Sorts, counts, and only then sends the piece back. */
 export async function marketingRequestRevision(
   d: Deps, a: RevisionAsk): Promise<RevisionAnswer> {
   const card = marketingCardRefusal(a.words);
   if (card) return card;
-  if (a.words.length > CHANGE_HELD) {
-    return { ok: false, code: "refused", message: `a change is `
-      + `${CHANGE_HELD} characters or less; nothing was recorded` };
-  }
   // the same request sent again is answered as it was, not counted anew
   const had = await d.store.get(a.client, "client-change", a.id);
   if (had.ok && had.record.revision !== undefined

@@ -79,15 +79,14 @@ describe("the watch on a live conversation", () => {
     expect(g.told).toEqual([]);
   });
 
-  it("keeps a long reason whole, and its talk told as cut", async () => {
+  it("keeps a long reason whole, in the chat and in its talk", async () => {
     const reason = "it asks again ".repeat(100).trim();
     const g = await rig(OK, { ...LOST, reason });
     await g.chat.reply(CLIENT, "We fit kitchens.");
     expect((await state(g.chat)).safeRoad?.reason).toBe(reason);
     const l = await g.ports.store.list(CLIENT, "consult");
     if (!l.ok) throw new Error(l.message);
-    expect(l.records[0]!.record.question).toMatch(/ \[cut\]$/);
-    expect(l.records[0]!.record.question).toHaveLength(400);
+    expect(l.records[0]!.record.question).toContain(reason);
   });
 
   it("takes the safe road at once when the client is lost", async () => {

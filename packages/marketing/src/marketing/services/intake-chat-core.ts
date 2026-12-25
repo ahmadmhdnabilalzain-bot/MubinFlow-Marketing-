@@ -3,6 +3,7 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
+import { marketingOrderNote } from "./service-order";
 import {
   marketingIntakeAsked, marketingIntakeJudged,
 } from "./talks-n";
@@ -308,6 +309,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         await marketingWithoutRemoved(d.profile, r.cur),
         takenOver ? [...why].join("\n") : r.notice, r.sa, known),
         browse: marketingChatBrowser(d, r.cur) };
+      const path = await marketingOrderNote(d.ports.store, r.cur);
+      if (path) input.orderOfWork = path;
       d.step?.("studying");
       const t = await d.agent(takenOver ? { ...input, takenOver } : input)
         .catch(asError);

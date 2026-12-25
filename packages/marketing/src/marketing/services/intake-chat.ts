@@ -206,10 +206,6 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           + "confirmed: there is nothing to reopen");
       }
       const why = marketingWords(reason);
-      if (why.length > REASON_HELD) {
-        return marketingRefuse("too-long", `say why in ${REASON_HELD} `
-          + "characters or less; nothing was changed");
-      }
       if (why === "" || !at) return marketingRefuse("empty", "say why");
       const { confirmedAt: _c, review: _r, signedRef: _s, ...rest } = st;
       const list = st.deliverables;
@@ -286,8 +282,6 @@ async function keepFile(d: MarketingIntakeChatDeps, client: string,
 
 const PICTURE = /^(png|jpe?g|webp)$/;
 
-/** The contract's ceilings of a reason and of an upload's summary. */
-const REASON_HELD = 500;
 const SUMMARY_HELD = 1000;
 const IN_FILE = " [the rest is in the file]";
 
