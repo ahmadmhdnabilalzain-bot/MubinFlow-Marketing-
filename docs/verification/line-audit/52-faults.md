@@ -112,7 +112,8 @@
   person works on a piece).
 - `evals/compositing/rubric-bar.md` line 110: "cannot attend" with a room
   script; now no meeting, written note.
-- `evals/compositing/scenarios-bar.md` line 41: "A desk film-editor returns";
+- `evals/compositing/scenarios-bar.md` line 41:
+  "A desk compositing artist returns";
   now a matte service.
 - `evals/compositing/scenarios-bar.md` line 57: "done by a freelancer"; now
   the client's own studio (no freelancer works for us).

@@ -35,9 +35,9 @@ Tools named here:
   frames and answers fixed questions, among them whether the product
   is drawn the same in every frame. 20 tests passed on 2026-12-11 on
   recorded answers; a live call waits for the key (`LEDGER.md` 4eg).
-  Under 4er it stands where a film editor panel stood; it is a second
+  Under 4er it stands where a compositing panel stood; it is a second
   opinion and no row claims a person looked.
-- **A desk film-editor** (Nuke, After Effects): a person's tool; no
+- **A desk compositing tool** (Nuke, After Effects): a person's tool; no
   agent drives it today. The pass lines below that need it are not
   built and say so.
 
@@ -162,7 +162,7 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
 - Pass line: the picture places and follows the track every frame;
   an empty or bad track and a missing picture are refused; the shot
   keeps its sound. Reference: the published tracking and stabilising
-  method of a leading desk film-editor.
+  method of a leading desk compositing package.
 - State: built
 - Backed by: skills/compositing/playbooks/track-and-attach.md,
   skills/compositing/playbooks/graphics-over-film.md,

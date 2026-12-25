@@ -89,7 +89,7 @@ Files not listed were not read in full this pass and are left unscored.
   methods and sources unchanged
 - `three-d-arabic-text.md`: 2 (was 1); D20: Choosing added; advanced methods
   and sources unchanged
-- `three-d-film-editor-handoffs.md`: 2 (was 1); D20: Choosing added; advanced
+- `three-d-compositor-handoffs.md`: 2 (was 1); D20: Choosing added; advanced
   methods and sources unchanged
 - `three-d-grease-pencil.md`: 2 (was 1); D20: Choosing added; advanced methods
   and sources unchanged

@@ -47,7 +47,7 @@ of LEDGER 4gt.
   frameworks/alpha-colour-and-bit-depth.md,
   frameworks/cinema-delivery-exr-acescg.md.
 - T03 OpenEXR, multilayer files, AOVs, Cryptomatte: HELD.
-  blender/three-d-film-editor-handoffs.md, render-output-settings.md; no
+  blender/three-d-compositor-handoffs.md, render-output-settings.md; no
   Cryptomatte method or AOV recipe set.
   Filled in unit M9: library/m9/exr-aovs-cryptomatte.md
   (EXR sizes and half steps run; Cryptomatte hash reproduced; no renderer

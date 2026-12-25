@@ -189,7 +189,7 @@ feels lost:
 5. Hardware-Grade Performance Discipline
 Even the most futuristic visuals feel cheap if a single frame drops:
 
-* Strict Film Editor-Only Animations. Never animate `width`, `height`, `top`,
+* Strict Compositor-Only Animations. Never animate `width`, `height`, `top`,
   `left`, or `margin`—these trigger expensive browser layout recalculations.
   Only animate GPU-composited properties (`transform`, `opacity`, `clip-path`,
   and `filter`).

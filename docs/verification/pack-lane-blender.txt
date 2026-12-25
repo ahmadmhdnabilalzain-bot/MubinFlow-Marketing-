@@ -97,7 +97,7 @@ Every file of skills/blender and skills/gemini was read whole.
 - skills/blender/strip-reference.md | whole | no change
 - skills/blender/three-d-animation-rigging.md | whole | mended
 - skills/blender/three-d-arabic-text.md | whole | no change
-- skills/blender/three-d-film-editor-handoffs.md | whole | no change
+- skills/blender/three-d-compositor-handoffs.md | whole | no change
 - skills/blender/three-d-geometry-nodes.md | whole | no change
 - skills/blender/three-d-grease-pencil.md | whole | no change
 - skills/blender/three-d-lighting-camera-choosing.md | whole | no change

@@ -65,7 +65,7 @@ was changed**.
 * **After Effects layer work:** Layered comps, expressions, motion
   graphics templates, Roto Brush and Content-Aware Fill for social and
   brand work, delivered in the client's formats.
-* **Blender compositor and 3D passes:** Film Editor nodes, camera
+* **Blender compositor and 3D passes:** Compositor nodes, camera
   solves, and rendered passes (depth, normals, cryptomatte) for
   product-in-scene and CGI-over-film work, driven headlessly.
 * **Photoshop stills compositing:** Layered, colour-managed stills

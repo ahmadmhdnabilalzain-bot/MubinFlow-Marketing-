@@ -196,7 +196,7 @@ blender.org developer docs release notes).
   mask, clip, text, adjustment strips; speed, multicam, transitions;
   colour modifiers (balance, curves, hue, white balance); audio
   pitch, echo, equaliser; proxies; FFmpeg encode.
-- Film Editor (compositing): node based; keying; Stabilize 2D from the Movie
+- Compositor: node based; keying; Stabilize 2D from the Movie
   Clip
   Editor; tracking; Open Image Denoise.
 - Python: `blender -b file.blend --python x.py`; `bpy` sequence

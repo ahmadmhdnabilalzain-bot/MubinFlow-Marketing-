@@ -69,7 +69,7 @@ owner in plain words, with what closes it.
 ### PT04. Arabic type in stills and motion
 
 - Make: Make 10 Arabic headline stills (2K) and 3 kinetic Arabic titles, 5 s
-  each at 1080x1920, through the film editor or Blender (EEVEE).
+  each at 1080x1920, through compositing or Blender (EEVEE).
 - Confirmed when: Letters joined and shaped; 20 of 20 test words right; native
   reader signs off 3 of 3 titles; no drift between frames.
 - Estimate USD 0.91 (USD 0.91 at the API floor rate); running total USD 2.51.

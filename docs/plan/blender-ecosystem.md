@@ -77,7 +77,7 @@ Each area: what the pack holds, what is missing, and which items fill it.
 
 ### Compositing
 - Have: all compositor nodes with socket tables, keying and masks, passes and
-  file output, three-d-film-editor-handoffs.md, Cryptomatte.
+  file output, three-d-compositor-handoffs.md, Cryptomatte.
 - Missing: automatic pass and file-output set-up, naming and versioning of
   outputs, a way to turn a built node tree back into a version-pinned script,
   spline mask authoring (the engine refuses a local grade).

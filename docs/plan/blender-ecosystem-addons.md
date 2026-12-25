@@ -84,7 +84,7 @@ MIT. About 60 were read; the rest were screened by title and tags.
 - Licence: GPL-3.0-or-later (extension index). Adoptable.
 - Blender 4.2+; version 4.3.0; size 81 KB; updated 2026-11-16.
 - Headless: Not stated; an export operator. Test in a script.
-- Adds: Turns a node group (geometry, shader, film-editor) into Python that
+- Adds: Turns a node group (geometry, shader, compositing) into Python that
   rebuilds it. Lets an author keep a version-pinned script for any downloaded
   node group instead of a .blend nobody can diff.
 - Gains: film-editor, 3D builder, web developer (hero scene). Area: compositing,
@@ -104,7 +104,7 @@ MIT. About 60 were read; the rest were screened by title and tags.
 - Licence: GPL-3.0-or-later (extension index). Adoptable.
 - Blender 4.2+; version 1.2.0; size 30 KB; updated 2026-12-07.
 - Headless: Not stated; drawing is interactive, the result is a mask.
-- Adds: Bezier spline masks with softening in the film editor. Our engine
+- Adds: Bezier spline masks with softening in the Blender compositor. Our engine
   refuses
   a local grade; a mask pass is the stated workaround.
 - Gains: film-editor. Area: compositing, colour.
@@ -259,7 +259,8 @@ MIT. About 60 were read; the rest were screened by title and tags.
 - Licence: GPL-3.0-or-later (extension index). Adoptable.
 - Blender 4.2+; version 3.3.0; size 53 KB; updated 2026-09-22.
 - Headless: Not stated.
-- Adds: Calibrates scene colour against a Macbeth chart in the film editor.
+- Adds: Calibrates scene colour against a Macbeth chart in the
+  Blender compositor.
 - Gains: film-editor. Area: colour.
 
 ### R27 Persian Type

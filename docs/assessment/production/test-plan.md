@@ -35,7 +35,7 @@ method.md`). The test answers the eleven qualities in `quality.md`.
    references first (`seedance-2-5.md`). The 15 s film is four 3.75 s
    trims of four 5 s takes; the hook is the fifth.
 5. **Product composite.** A person lays the generated packshot over
-   the plate for the label and wordmark frames in a desk film-editor
+   the plate for the label and wordmark frames in a desk compositing artist
    (`compositing/`); Blender for any 3D hero move
    (`blender/playbook-product.md`). No credits; person time.
 6. **Sport extras (Brand S only).** One Genjutsu motion-transfer shot

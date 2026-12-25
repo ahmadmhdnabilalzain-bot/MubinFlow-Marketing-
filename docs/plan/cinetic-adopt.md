@@ -50,7 +50,7 @@ Making and timing:
   as numbers. Taken as `skills/motion-design/transition-timings.md`.
   Our own effect code (`fx-distort`, `fx-blur-lens`, `particle-form`,
   `video-tools` transitions) already covers motion; no tested need
-  to port a NumPy and OpenCV film-editor (fx.py, 470 lines).
+  to port a NumPy and OpenCV compositing script (fx.py, 470 lines).
 - Three clocks of tempo, first-two-seconds rule, busy and quiet
   planned together (launch.md, effects.md): **better**. Taken into
   `skills/video-editing/pace-review.md`.
@@ -102,7 +102,7 @@ Knowledge (through the pool door, service and segment in the log):
 ## What we left, and why
 
 - The sound catalogue and listening data: licences per recording.
-- The Python film-editor, lettering and kinetic tools: we already do
+- The Python compositing, lettering and kinetic tools: we already do
   the work in TypeScript; a second stack adds cost, not capability.
 - The Remotion kit: our studio is the renderer; two kits would split
   the library the agents read.

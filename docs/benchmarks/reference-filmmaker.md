@@ -81,7 +81,7 @@ travel and music-video promo craft for property and place films.
   Happy Wan with a shot list; Close for 4 to 8 s shots of generic city,
   Gap for a named real place (Souq Waqif, Doha skyline) being true.
 - Hyperlapse, tilt-shift, viewfinder overlay, scanlines, thermal
-  inversion: film-editor and Blender; some are code effects. Close.
+  inversion: compositing and Blender; some are code effects. Close.
 - Split-screen, centre 16:9 frame in a 9:16 canvas, collage: motion-design
   and film-editor. Can today.
 - Poetic English voice-over, calm, deep: ElevenLabs. Can today.

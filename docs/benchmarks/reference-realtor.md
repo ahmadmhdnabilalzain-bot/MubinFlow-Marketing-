@@ -90,7 +90,7 @@ no lip-sync tool on a finished clip, and a listing shows the real home.
   effect, Close until run.
 - 3D camera-tracked kinetic type on floors and counters, rolling price
   counter, grid of price cards, notification and phone pop-ups: motion-
-  design (HyperFrames) with film-editor tracking, or Blender tracking.
+  design (HyperFrames) with compositing tracking, or Blender tracking.
   Close: the packs describe tracked type; not run on a clip.
 - VFX hooks (flight into a house, garage-to-studio change, building
   growing on a lot, bullet in a pipe, a witch flying): generation-

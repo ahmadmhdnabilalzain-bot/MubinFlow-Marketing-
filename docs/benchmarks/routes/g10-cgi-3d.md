@@ -96,7 +96,7 @@ the rest.
   artwork leaves a stripe on the back; a client model has no such limit.
 - A 5 s tower film at 540x960 was rendered to prove the mp4 path
   (half size, motion proof only; not delivery size).
-- Not built: wireframe-to-solid, glow, particles. Add in the film editor
+- Not built: wireframe-to-solid, glow, particles. Add in compositing
   after the proof if the storyboard asks.
 - Cost of the Gemini checks: 12 requests, about 20,000 tokens, under
   USD 0.10 (estimated from token counts; the relay returns no price);

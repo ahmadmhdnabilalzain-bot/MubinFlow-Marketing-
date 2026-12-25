@@ -169,7 +169,7 @@ lead. Nothing is wired.
 
 ## blender: film-editor (1)
 
-- top level: three-d-film-editor-handoffs
+- top level: three-d-compositor-handoffs
 
 ## film-editor (colour-grading): film-editor (1)
 

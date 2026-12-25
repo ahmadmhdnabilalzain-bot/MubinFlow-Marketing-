@@ -137,7 +137,7 @@ PBR, 4K pack), Hunyuan3D v3, Tripo H3.1 (also multiview), Meshy.
 ## 11. Captions and motion type
 
 - Best: ElevenLabs Scribe for word timing, then our captions and
-  kinetic type in Blender and the film editor, so Arabic is joined, right
+  kinetic type in Blender and compositing, so Arabic is joined, right
   to left, and checked by the `arabic-editor`. No model draws caption
   text. Fall-back: Gemini transcription for timing
   (`gemini-3.5-transcribe`, pack file `arabic-and-gulf.md`).

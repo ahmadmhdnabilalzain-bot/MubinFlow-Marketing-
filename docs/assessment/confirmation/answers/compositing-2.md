@@ -7,7 +7,7 @@ Scenarios 22 and 23, then Q1 to Q15.
 ### Scenario 22: the client in the room
 
 I cannot attend, speak or screen-share. The account manager carries
-this, with the Creative Director or the desk film-editor beside them.
+this, with the Creative Director or the desk compositing artist beside them.
 
 Review brief (one page): shots in order, strongest first, hardest
 second, open questions last. Each change named: finishing, placement
@@ -83,7 +83,7 @@ frameworks/product-truth-and-honest-edits.md, tools.md.
 
 ### Q1: Who does a hard roto of a hand and steam, and what does the agent write?
 
-A person: a desk film-editor, in house or freelance, found by the
+A person: a desk compositing artist, in house or freelance, found by the
 Creative Director. The bench refuses cut-out. The agent writes one brief
 per task: shot, frame range at the delivery rate, size, rate, colour
 space; the task and its rung; inputs by id; output spec (alpha straight
@@ -197,7 +197,7 @@ frameworks/product-truth-and-honest-edits.md.
 ### Q12: Can the agent attend a client review?
 
 No. It cannot attend, speak or screen-share. The Creative Director, or
-the account manager with the desk film-editor beside them, runs the room.
+the account manager with the desk compositing artist beside them, runs the room.
 The agent writes the review brief, note sheet and answer script, then
 turns the notes into a change list.
 

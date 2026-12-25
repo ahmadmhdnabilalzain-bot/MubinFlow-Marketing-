@@ -138,7 +138,7 @@ is a Gap.
 **Closes it.** A product bench on the first paid test (three
 reference views, 5 s image-to-video, label legible at the last
 frame); shoe and logo laid over the generated plate by a person in a
-desk film-editor with the real photograph; a 3D model for hero moves;
+desk compositing artist with the real photograph; a 3D model for hero moves;
 generate wide and cut to the real pack for close-ups.
 
 ## 4. People: one face and body, hands, motion of sport and pour

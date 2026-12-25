@@ -246,8 +246,8 @@ the owner); taught to vendor-documentation depth (yes, partly, no).
 -  deferred, needs the owner; taught partly (one 139-line playbook; the
 -  colour page, nodes, Resolve colour management and HDR tool pages are
 -  not at manual depth).
-- Blender colour management and film-editor: in LEDGER 4bv; taught yes
--  (blender/colour-ocio-aces.md and compositor node references).
+- Blender colour management and the Blender compositor: in LEDGER 4bv;
+  taught yes (blender/colour-ocio-aces.md and compositor node references).
 - FFmpeg colour filters and signalstats: open, in LEDGER; taught
 -  partly (named in tools.md, no option-level reference).
 - OpenColorIO command-line tools (ociobakelut, ociocheck): open; not

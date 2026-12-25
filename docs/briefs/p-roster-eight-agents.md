@@ -1,4 +1,4 @@
-# Eight new agents, and the path of a generated film
+# New agents and eight packs, and the path of a generated film
 
 ROLE: WORKER
 
@@ -29,11 +29,7 @@ and someone who answers the client's audience.
 - `generation-specialist`; Generation Specialist;
   creative-director
 - `film-editor`; Film Editor; creative-director
-- `film-editor`; Film Editor; creative-director
-- `film-editor`; Film Editor; creative-director
-- `film-editor`; Film Editor; creative-director
 - `quality-reviewer`; Quality Reviewer; operations-manager
-- `social-media-manager`; Social Media Manager; account-manager
 - `social-media-manager`; Social Media Manager; account-manager
 
 **The path of a piece that is generated.** Documents in order:
@@ -108,7 +104,7 @@ in item 3 above as a rule with a test (the tool itself is another
 unit: write the rule against the Media port's request), generated
 files, `org/runtime.json`, the tests these break.
 
-1. The eight agents, the six new documents and every change of
+1. The new agents, the six new documents and every change of
    maker and reviewer above exist as data and move as stated,
    proved on the orchestrator's scripted walk for a made-up
    client: one generated picture and one generated film of three

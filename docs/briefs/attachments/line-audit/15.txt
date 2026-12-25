@@ -51,7 +51,7 @@ skills/blender/sources.md
 skills/blender/strip-reference.md
 skills/blender/three-d-animation-rigging.md
 skills/blender/three-d-arabic-text.md
-skills/blender/three-d-film-editor-handoffs.md
+skills/blender/three-d-compositor-handoffs.md
 skills/blender/three-d-geometry-nodes.md
 skills/blender/three-d-grease-pencil.md
 skills/blender/three-d-lighting-camera-choosing.md

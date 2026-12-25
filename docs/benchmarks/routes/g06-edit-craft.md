@@ -9,8 +9,8 @@ Dated 2026-12-10. Free reads only; nothing was generated.
 ## Route
 
 - Tool and model: film-editor in the Blender
-  sequencer, or a scripted ffmpeg chain; the same agent grades and
-  mixes. No generation model is involved.
+  sequencer and Blender compositor, or a scripted ffmpeg chain; the same agent
+  grades and mixes. No generation model is involved.
 - Settings: 1080x1920 at 25 or 30 fps, beat grid measured from the
   bed (see G03), constant frame rate, proxies for speed.
 - Inputs from the client: supplied or generated clips, a music bed

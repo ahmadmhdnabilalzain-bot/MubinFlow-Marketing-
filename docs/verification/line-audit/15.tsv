@@ -51,7 +51,7 @@ skills/blender/sources.md	2420	5b283acf70c0	-	0	Look up the source behind each n
 skills/blender/strip-reference.md	292	ba3670477c87	-	0	Look up every sequencer strip property with its range
 skills/blender/three-d-animation-rigging.md	264	a6179542445c	-	2	Keyframe objects and simple rigs and read the curves
 skills/blender/three-d-arabic-text.md	256	f1c42e6fad77	-	0	Get shaped Arabic into a scene as picture or outline
-skills/blender/three-d-film-editor-handoffs.md	267	802629693899	-	0	Hand render passes to the edit with alpha and colour right
+skills/blender/three-d-compositor-handoffs.md	267	802629693899	-	0	Hand render passes to the edit with alpha and colour right
 skills/blender/three-d-geometry-nodes.md	269	acd9cdce6f56	44d67df13849	1	Scatter and vary objects with geometry node scripts
 skills/blender/three-d-grease-pencil.md	177	532a6b0920a9	d0d1f19ef968	1	Make drawn strokes and write-on effects in three dimensions
 skills/blender/three-d-lighting-camera-choosing.md	35	b58f8566da7c	0d14ec90e629	1	Choose a lighting setup and lens for the shot's purpose

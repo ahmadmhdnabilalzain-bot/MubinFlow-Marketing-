@@ -152,7 +152,7 @@ agent: nodes, keying, tracking, headless python read; composite runs
 rating: Matches
 evidence: blender/compositor-keying-masks.md; blender/
   compositor-nodes-matte-transform.md; blender/python-headless.md;
-  blender/three-d-film-editor-handoffs.md.
+  blender/three-d-compositor-handoffs.md.
 
 19. Photoshop stills compositing
 senior: layered, colour-managed stills, smart objects, retouch.
