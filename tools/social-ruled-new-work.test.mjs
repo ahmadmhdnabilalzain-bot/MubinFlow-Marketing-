@@ -9,6 +9,8 @@ import { test } from 'node:test';
 import { scriptHolds, settleScript } from './lib/social-film-script.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
+import { onNewWork } from './lib/talk-ruling.mjs';
+import { LATER, settle, talkProblems } from './lib/talks.mjs';
 
 const json = (v) => ({ text: JSON.stringify(v) });
 const RULING = 'RULED: name the hour.';
@@ -35,13 +37,25 @@ const brief = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   mustNotSay: ['Any price'], facts: { offers: [{ source: 'their site',
     say: 'Loaves are delivered by 6 each morning. Order a tasting box' }] } };
 
-const film = (rewrite) => {
+// the buyer's reading of a script, in its fixed shape
+const READ = { myBusiness: true, clearInThree: true, coverShows: true,
+  offerClear: true, wantsMore: true, stronger: true, memorable: true,
+  drama: false, standIns: [], repeats: [], silly: [], offered: 'bread',
+  differs: 'it is at the door' };
+
+// by default the buyer takes only the script made on the ruling
+const onRuled = (task) => (task.includes('Loaves at 6.') ? READ
+  : { ...READ, offerClear: false });
+
+const film = (rewrite, buyer = onRuled) => {
   const w = { got: { script: script('Bread by 6.'), base: '',
     reading: { myBusiness: false } }, tasks: [] };
   const write = async (task) => { w.tasks.push(task);
-    return JSON.stringify(rewrite(task)); };
+    const got = rewrite(task);
+    return typeof got === 'string' ? got : JSON.stringify(got); };
   w.run = () => settleScript({ got: w.got, brief, write, save: () => {},
-    ask: async (q) => verdict(q) });
+    ask: async (q) => (q.task.includes('<post>') ? json(buyer(q.task))
+      : verdict(q)) });
   w.ruled = () => w.tasks.filter((t) => t.includes(RULING)).length;
   return w;
 };
@@ -73,14 +87,15 @@ const ideas = (tag) => ({ ideas: [1, 2, 3, 4].map((n) => ({
   opens: { who: 'buyer', at: 'workplace' } })) });
 
 /** `onRuling`: what the writer gives once it is handed the ruling. */
-const choice = (onRuling) => {
+const choice = (onRuling, onNew = 1) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'idea-ruled-'));
-  const w = { tasks: [] };
+  const w = { tasks: [], picks: 0 };
   const talks = () => fileTalks(path.join(dir, 'talks.json'));
   const ask = async (q) => {
     if (q.task.includes('<ideas>')) {
+      w.picks += 1;
       return json(q.task.includes('ruled line')
-        ? { pick: 1, why: 'it names the hour' }
+        ? { pick: onNew, why: 'it names the hour' }
         : { pick: 0, why: 'none is true' });
     }
     if (q.task.includes('<brief>')) {
@@ -110,4 +125,70 @@ test('ideas: nothing new on the ruling: no line is handed on', async () => {
 test('ideas: new ideas on the ruling are chosen from', async () => {
   const w = choice(ideas('ruled'));
   assert.match(await w.run(), /ruled line 1/);
+});
+
+// the same work in another order, or less of it, is not new work
+const turned = (o) => Object.fromEntries(Object.entries(o).reverse());
+
+test('film: the same script with its keys turned is not new work',
+  async () => {
+    const w = film(() => turned(script('Bread by 6.')));
+    for (let n = 0; n < 4; n += 1) await w.run();
+    assert.equal(w.ruled(), 2);
+    assert.equal(scriptHolds(w.got).length, 1);
+  });
+
+test('film: an unreadable rewrite counts as a try, and says why',
+  async () => {
+    const w = film((task) => (task.includes(RULING)
+      ? 'I will not.' : script('Bread by 6.')));
+    await assert.rejects(w.run());
+    await assert.rejects(w.run());
+    await w.run();
+    await w.run();
+    assert.equal(w.ruled(), 2);
+    assert.equal(scriptHolds(w.got).length, 1);
+  });
+
+test('film: a new script the buyer still faults does not stand', async () => {
+  const w = film((task) => script(task.includes(RULING)
+    ? 'Loaves at 6.' : 'Bread by 6.'),
+  () => ({ ...READ, offerClear: false }));
+  for (let n = 0; n < 4; n += 1) await w.run();
+  assert.equal(w.ruled(), 2);
+  assert.equal(scriptHolds(w.got).length, 1);
+});
+
+test('a maker not ready is asked again, however often', async () => {
+  const w = { page: 'first', calls: 0, talks: [] };
+  const run = () => settle(w.talks, { id: 'copy-review:1',
+    channel: 'copy-review', opener: 'creative-director',
+    answerer: 'copywriter', about: 'the heading', answer: 'the page',
+    spent: true, rule: async () => ({ stands: false, words: RULING }),
+    have: async () => ({ confirmed: true, words: 'I have it.' }),
+    act: onNewWork(() => w.page, async () => {
+      w.calls += 1;
+      if (w.calls < 3) return LATER;
+      w.page = 'second';
+    }) });
+  for (let n = 0; n < 3; n += 1) await run();
+  assert.equal(w.calls, 3);
+  assert.deepEqual(talkProblems(w.talks), []);
+});
+
+for (const [name, again] of [
+  ['the same ideas turned about', (s) => ({ ideas: [...s.ideas].reverse() })],
+  ['three of the same four', (s) => ({ ideas: s.ideas.slice(1) })]]) {
+  test(`ideas: ${name} are not new work`, async () => {
+    const w = choice(again(ideas('set 1')));
+    for (let n = 0; n < 3; n += 1) await assert.rejects(w.run(), /ruling/);
+  });
+}
+
+test('ideas: new ones the buyer takes none of go to no writer', async () => {
+  const w = choice(ideas('ruled'), 0);
+  await assert.rejects(w.run(), /ruling/);
+  const [asked, picked] = [w.tasks.length, w.picks];
+  await assert.rejects(w.run(), /ruling/);
+  assert.deepEqual([w.tasks.length, w.picks], [asked, picked]);
 });

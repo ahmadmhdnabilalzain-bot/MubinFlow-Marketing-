@@ -139,9 +139,12 @@ async function closed(talks, id, save) {
 async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
   let { ideas: offered, a = null } = work;
   const renew = async (ruled) => {
-    const next = await more(`\n${ruled}The buyer took none of these (${a?.why
+    let next = await more(`\n${ruled}The buyer took none of these (${a?.why
       ?? 'no reason given'}): ${offered.map((x) => x.line).join(' | ')}. `
       + 'Offer new ideas.');
+    // after a ruling an idea already refused is no new one
+    const refused = new Set(offered.map((x) => x.line));
+    if (ruled) next = next.filter((x) => !refused.has(x.line));
     if (!next.length) return;
     offered = next;
     // the buyer's word was on the ideas before these
@@ -172,7 +175,16 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
   }
   const ruling = talk.turns.find((x) => x.kind === 'ruling')?.text;
   // a run taken up at the ruling has no pick yet: the buyer is asked
-  return { ideas: offered, a: a ?? await pick(offered), ruling };
+  a ??= await pick(offered);
+  if (talk.stands === false && !(pickOf(a, offered.length) > 0)) {
+    // the buyer's no is kept, so a later run buys nothing to hear it again
+    const i = talks.findIndex((t) => t.id === id);
+    talks[i] = { ...talks[i], work: { ...work, ideas: offered, a } };
+    await save?.();
+    throw new Error(`talk ${id}: after the ruling the buyer took none of `
+      + 'the new ideas; no line is handed on');
+  }
+  return { ideas: offered, a, ruling };
 }
 
 /** `choose({ brief, request, passed, taken, kind, opening, used, wanted,

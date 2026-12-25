@@ -178,7 +178,7 @@ const seatSay = (ask, door) => (role, step, task) => door(
 
 // one mend on what the director still asks; a mend that breaks a rule
 // keeps the script, and the answer says so
-async function mended({ ask, write, brief, got, door }, asks) {
+async function mended({ ask, write, brief, got, door, ruled }, asks) {
   const f = filmOrder(brief);
   const task = `${rulesOf(f)}\n\n${got.base}\n\nThe buyer read this `
     + `script: ${JSON.stringify(got.script)}\nMend exactly this and keep `
@@ -189,10 +189,17 @@ async function mended({ ask, write, brief, got, door }, asks) {
     got.mendRefused = why;
     return `The script stands: the mend broke ${why.join('; ')}`;
   }
+  const reading = await readScript({ ask, brief, script, door });
+  // after a ruling the buyer's reading is one of the checks it must pass
+  const left = ruled ? buyerFaults(reading) : [];
+  if (left.length) {
+    got.mendRefused = left;
+    return `The script stands: the buyer still says ${left.join('; ')}`;
+  }
   got.first ??= got.script;
   got.firstReading ??= got.reading;
   got.script = script;
-  got.reading = await readScript({ ask, brief, script, door });
+  got.reading = reading;
   return `Mended script: ${JSON.stringify(script)}`;
 }
 
@@ -220,7 +227,7 @@ export async function settleScript(a) {
     again: (asks) => mended({ ...a, door }, asks),
     // a ruling is met by a new script that passes its checks, or not at all
     act: onNewWork(() => got.script, async (order) => {
-      await mended({ ...a, door }, order);
+      await mended({ ...a, door, ruled: true }, order);
     }),
     ...bossTalk(say) });
   return got;
