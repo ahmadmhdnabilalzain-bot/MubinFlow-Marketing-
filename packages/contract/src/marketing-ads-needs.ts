@@ -163,8 +163,24 @@ export function adsOffRefusal(ticked: readonly string[],
  * every goal but awareness sends people there (Snapchat's followers
  * too), and Meta's, Reddit's and Google's ads always link to it. */
 export const adsSendsToSite = (platform: string, goal: string) =>
-  platform === "meta" || platform === "reddit" || platform === "google"
-  || goal === "visits" || (platform === "snapchat" && goal === "followers");
+  // a YouTube ad opens the address given on the ads form
+  platform !== "youtube" && (platform === "meta" || platform === "reddit"
+    || platform === "google" || goal === "visits"
+    || (platform === "snapchat" && goal === "followers"));
+
+/** The longest business name each shows on its ad. */
+export const ADS_NAME_CAPS: Readonly<Record<string, number>> = {
+  snapchat: 32, youtube: 25 };
+
+/** Before payment: the business name fits every ticked platform's ad. */
+export function adsNameRefusal(ticked: readonly string[],
+  name: string): string | undefined {
+  const p = ticked.find((x) => [...name].length
+    > (ADS_NAME_CAPS[x] ?? Infinity));
+  return p && `${named(p)} shows a business name of at most `
+    + `${ADS_NAME_CAPS[p]} characters and yours is longer. `
+    + `Untick ${named(p)}`;
+}
 
 /** Before payment: a ticked platform whose ad links to the website has
  * one to link to. */

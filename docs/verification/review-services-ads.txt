@@ -139,3 +139,14 @@ stand-in). Journeys (three files): 13 passed, 2 skipped. Related tool
 tests: 6 of 1301 fail, as before. Upload road run on the real web routes
 for TikTok, Snapchat, LinkedIn, Reddit and Meta: none, wrong, right,
 removed. Not proven: a real phone, and real platform acceptance.
+
+Third round: the writer's commits up to d80404ba70 (floors, "Google
+Search", YouTube). Changed: the YouTube writer is told its 90 character
+line and a line of each language is judged alone; a business name too
+long for YouTube or Snapchat is refused before payment; a YouTube order
+is not asked for the account's website; the preview and figures pages
+name YouTube and Google Search. Checks: contract 4001, host-prod ads
+tests 307, apps/web ads and wording 150, engine review 16,
+worker-service ads 413, journeys 13 passed 2 skipped, Arabic check 0
+findings (no spelling layer here), related tool tests 6 of 1301 fail as
+before. Not proven: a live YouTube create and its job answer.

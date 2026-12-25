@@ -3,7 +3,9 @@
 // (docs.zernio.com/v2/ads/create-ad-account-youtube-ad, read
 // 2026-12-25). A Demand Gen campaign on YouTube only. It bids for clicks
 // (there is no bidding for views), so it serves the visits goal alone.
-import { adsYoutubeId, type MarketingAdsForm } from "@payroll/contract";
+import {
+  ADS_NAME_CAPS, adsYoutubeId, type MarketingAdsForm,
+} from "@payroll/contract";
 import type { AdsCreative } from "@payroll/marketing-worker-service";
 import type { ZernioPortDeps } from "./ads-zernio-port";
 import type { Parts } from "./ads-zernio-parts";
@@ -12,7 +14,6 @@ import { CAP } from "./ads-zernio-words";
 /** The most a click may cost, in dirhams; the daily budget still caps
  * the spend. [judgment] */
 export const CLICK_BID_AED = 2;
-const NAME = 25;
 
 export async function youtubeParts(d: ZernioPortDeps, client: string,
   form: MarketingAdsForm, c: AdsCreative): Promise<Parts> {
@@ -32,7 +33,7 @@ export async function youtubeParts(d: ZernioPortDeps, client: string,
       why: "youtube needs your square logo and none is stored" };
   }
   const { name } = await d.business(client);
-  if ([...name].length > NAME) return { mend: "long" as const,
+  if ([...name].length > ADS_NAME_CAPS.youtube!) return { mend: "long" as const,
     why: "your business name is too long to be shown on the ad" };
   const en = form.languages.includes("english");
   const ar = form.languages.some((l) => l !== "english");

@@ -6,7 +6,9 @@
 import type {
   AdsCreative, AdsMend, AdsPlatform,
 } from "@payroll/marketing-worker-service";
-import { ADS_MEDIA, adsSendsToSite } from "@payroll/contract";
+import {
+  ADS_MEDIA, ADS_NAME_CAPS, adsSendsToSite,
+} from "@payroll/contract";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { ALWAYS_CAPPED, apart, bodyOf, CAP } from "./ads-zernio-words";
 import type { ZernioPortDeps } from "./ads-zernio-port";
@@ -16,8 +18,6 @@ const GOALS = { followers: "engagement", awareness: "awareness",
 
 /** The longest business name each takes. Snapchat's is its page's; the
  * other figure is ours. */
-const NAME_CAP: Partial<Record<AdsPlatform, number>> = { snapchat: 32 };
-
 /** The goal asked of the service and what it needs, or nothing: a goal
  * is never turned into another. Leads need the client's instant form;
  * Reddit has no engagement goal, so no follower ad is made there. */
@@ -86,7 +86,8 @@ export async function partsOf(d: ZernioPortDeps, client: string,
   const each = apart(c, form);
   const body = each ? c.text.en : bodyOf(c, form);
   const second = each ? c.text.ar : undefined;
-  if (x !== "x" && x !== "reddit" && b.name.length > (NAME_CAP[x] ?? 255)) {
+  const cap = ADS_NAME_CAPS[x] ?? 255;
+  if (x !== "x" && x !== "reddit" && b.name.length > cap) {
     return { mend: "long" as const,
       why: "your business name is too long to be shown on the ad" };
   }
