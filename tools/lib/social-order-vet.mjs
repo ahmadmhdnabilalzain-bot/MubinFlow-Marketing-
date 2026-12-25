@@ -11,7 +11,7 @@ import {
 } from '../../packages/engine/src/marketing/ad-script.ts';
 import { sameScript } from './social-order-script.mjs';
 import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
-import { assertApproved } from './social-script-approval.mjs';
+import { assertMayMake } from './social-video-brief.mjs';
 import { assertWritten } from './social-writer-seat.mjs';
 import { heldFile } from './talk-say.mjs';
 import { settleWishes } from './wish-checks.mjs';
@@ -62,7 +62,7 @@ export function vettingDoors(k) {
   // the one door to a video's voice and film
   const filmOf = async (c, o, id, w, plate) => {
     assertWritten(id, w);
-    assertApproved(dir(c, o), id, w);
+    assertMayMake(dir(c, o), id, w);
     return makeFilm({ w, id, mp: motion, plate: plate
       ?? platePng(c, o, id), dir: dir(c, o), gen: gen(c, o),
     files: await clientFiles(c, o) });

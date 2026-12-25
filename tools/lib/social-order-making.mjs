@@ -6,6 +6,7 @@ import { monthWriter } from './social-order-next.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { withActions } from './actions.mjs';
 import { scriptPiece, scriptSeams } from './social-order-script.mjs';
+import { assertBriefed } from './social-video-brief.mjs';
 
 export function makingDoors(k) {
   const {
@@ -26,6 +27,7 @@ export function makingDoors(k) {
   // a written piece made whole: kept, pictured, filmed
   const whole = async (c, o, w, id, person, take = picture) => {
     await keep(c, o, id, w);
+    assertBriefed(dir(c, o), id, w);
     const r = await take(c, o, id, w, person);
     await samePicture(c, o, id);
     const m = await madeFilm(c, o, id, w, r.bytes);

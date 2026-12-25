@@ -18,6 +18,7 @@ import { formOfWritten, PARALLEL } from './social-order-form.mjs';
 import { motionWords, takes } from './social-script-words.mjs';
 import { passedTakes } from './social-genfilm-prepared.mjs';
 import { fileApproval } from './social-script-approval.mjs';
+import { assertBriefed } from './social-video-brief.mjs';
 import { claimFaults } from './social-positioning.mjs';
 
 const none = (x) => x === undefined || x === '' ? 'none' : x;
@@ -136,6 +137,8 @@ export function scriptSeams(k) {
       if (!isFilm(w) || scriptOf(w).en !== script.en) throw new Error(
         `${p.id}: the video is asked for from a script that is not the `
         + 'approved plan');
+      // refused before anything is bought
+      assertBriefed(k.dir(c, o), p.id, w);
       fileApproval(k.dir(c, o), p.id, w);
       const r = await k.pictured(c, o, p.id, w);
       await k.samePicture(c, o, p.id);

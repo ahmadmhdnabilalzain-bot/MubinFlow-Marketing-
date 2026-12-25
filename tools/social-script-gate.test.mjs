@@ -12,6 +12,7 @@ import path from 'node:path';
 const { socialSeams } = await import('./lib/social-order-seams.mjs');
 const { standInArabic } = await import('./lib/social-arabic.mjs');
 const { standInPng } = await import('./lib/social-pictures.mjs');
+const { fileSignedBrief } = await import('./lib/social-video-brief.mjs');
 
 const AT = '2026-12-21T08:00:00Z';
 const reel = (more = {}) => ({ kind: 'reel', platform: 'instagram',
@@ -45,8 +46,13 @@ function rig({ revised, repaired } = {}) {
     describe: async () => ({ text: 'a film' }),
     briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'cafe',
       goals: 'reach', tone: 'warm' }) });
-  return { seams, paid };
+  return { seams, paid, base };
 }
+
+/** The signed brief, as the order's step files it. */
+const signBrief = (base, p) => fileSignedBrief(
+  path.join(base, 'pieces', 'c', 'o1'), p.id, p.script.en,
+  { by: 'creative-director', date: AT.slice(0, 10), body: {} });
 
 const newLook = reel({ picture: 'A different counter at noon' });
 
@@ -90,7 +96,8 @@ test('a repair of an unapproved video pays for nothing', async () => {
 
 test('once approved the video is made, and its redo may be too',
   async () => {
-    const { seams, paid, p } = await planned({ revised: newLook });
+    const { seams, paid, base, p } = await planned({ revised: newLook });
+    signBrief(base, p);
     await assert.rejects(seams.makeVideo('c', 'o1', p, { en: 'other' }),
       /not the approved plan/);
     const made = await seams.makeVideo('c', 'o1', p, p.script);
@@ -103,10 +110,30 @@ test('once approved the video is made, and its redo may be too',
 test('an approval holds for its own words only', async () => {
   const other = reel();
   other.motion.props.text.text = 'Tea by ten.';
-  const { seams, paid, p } = await planned({ revised: other });
+  const { seams, paid, base, p } = await planned({ revised: other });
+  signBrief(base, p);
   await seams.makeVideo('c', 'o1', p, p.script);
   paid.length = 0;
   const got = await seams.revise('c', 'o1', p, 'say tea');
   assert.match(got.rescript.en, /Tea by ten/);
+  assert.deepEqual(paid, []);
+});
+
+test('no video is made without its signed video-brief', async () => {
+  const { seams, paid, base, p } = await planned();
+  const file = path.join(base, 'pieces', 'c', 'o1',
+    `${p.id}.video-brief.json`);
+  await assert.rejects(seams.makeVideo('c', 'o1', p, p.script),
+    /video-brief is signed/);
+  signBrief(base, p);
+  const signed = JSON.parse(fs.readFileSync(file, 'utf8'));
+  // take the signature away, and no film
+  for (const unsigned of [{ envelope: { status: 'draft' } },
+    { envelope: { status: 'signed-off', signOff: { by: 'copywriter' } } },
+    { script: 'another script' }]) {
+    fs.writeFileSync(file, JSON.stringify({ ...signed, ...unsigned }));
+    await assert.rejects(seams.makeVideo('c', 'o1', p, p.script),
+      /video-brief is signed/);
+  }
   assert.deepEqual(paid, []);
 });

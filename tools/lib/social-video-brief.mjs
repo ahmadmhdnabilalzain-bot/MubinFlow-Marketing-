@@ -1,0 +1,42 @@
+// The video-brief of a social video, beside its piece. A video is made
+// only from a brief the creative director signed, for the script the
+// client approved: a changed script needs a new brief. Every paid
+// picture, voice and film of a video asks here (social-order-draw.mjs,
+// social-order-vet.mjs), and so does each road to a film.
+import fs from 'node:fs';
+import path from 'node:path';
+import { assertApproved } from './social-script-approval.mjs';
+import { isFilm } from './social-film.mjs';
+import { scriptOf } from './social-order-script.mjs';
+
+export const SIGNS_VIDEO_BRIEF = 'creative-director';
+
+const fileOf = (dir, id) => path.join(dir, `${id}.video-brief.json`);
+
+/** Files the brief signed for the script `script` of piece `id`. */
+export function fileSignedBrief(dir, id, script, { by, date, body }) {
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(fileOf(dir, id), JSON.stringify({ envelope: {
+    artifact: 'video-brief', status: 'signed-off',
+    signOff: { by, date } }, script, body }, null, 1));
+}
+
+/** Throws for a video with no signed brief of its script as it stands. */
+export function assertBriefed(dir, id, w) {
+  if (!isFilm(w)) return;
+  let held;
+  try { held = JSON.parse(fs.readFileSync(fileOf(dir, id), 'utf8')); }
+  catch { held = undefined; }
+  if (held?.envelope?.status !== 'signed-off'
+    || held.envelope.signOff?.by !== SIGNS_VIDEO_BRIEF
+    || held.script !== scriptOf(w).en) {
+    throw new Error(`${id}: no video is made before its video-brief is `
+      + 'signed on the order');
+  }
+}
+
+/** What anything paid for a piece asks first. */
+export function assertMayMake(dir, id, w) {
+  assertApproved(dir, id, w);
+  assertBriefed(dir, id, w);
+}
