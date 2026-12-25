@@ -193,9 +193,9 @@ export async function directStep({ w, review, brief, brand, door, c, o, id,
     channel: 'direction', maker: 'generation-specialist',
     director: 'creative-director', material: () => JSON.stringify(got), save,
     redo: async (q) => { got = await scenes(`\n\nThe maker asks: ${q}`); },
-    say: (role, step, task) => door(`social-talk-${step}`, role, c, o,
-      async () => (await own({ step: 'review', system: '', files: [], task,
-        model: loopModels(loopConfig()).draft })).text) });
+    say: (role, step, task, channel) => door(`social-talk-${step}`, role, c,
+      o, async () => (await own({ channel, step: 'review', system: '',
+        files: [], task, model: loopModels(loopConfig()).draft })).text) });
   return directed(w, got, base);
 }
 

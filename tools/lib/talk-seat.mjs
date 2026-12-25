@@ -1,7 +1,8 @@
 // What the channels of the tools road share beside `settle` (talks.mjs):
 // the words asked of a seat, its yes or no, the manager's ruling by its
 // own seat, the "received and usable" talk, and a talk file on disk.
-// `say(role, step, task)` asks the seat of `role` and answers its text.
+// `say(role, step, task, channel)` asks the seat of `role` and answers its
+// text; the call it makes names that channel.
 import fs from 'node:fs';
 import path from 'node:path';
 import { settle } from './talks.mjs';
@@ -33,8 +34,8 @@ const turnsOf = (t) => (t.turns ?? []).map((x) =>
 
 /** `rule` and `have` of a talk, each asked of its own seat. */
 export const bossTalk = (say) => ({
-  rule: (t) => say(t.ruler, 'rule', `${RULE}\n\n${turnsOf(t)}`),
-  have: (who, t) => say(who, 'have', `${HAVE}\n\n${t.answer}`),
+  rule: (t) => say(t.ruler, 'rule', `${RULE}\n\n${turnsOf(t)}`, t.channel),
+  have: (who, t) => say(who, 'have', `${HAVE}\n\n${t.answer}`, t.channel),
 });
 
 /** The id of the talk on this matter: the open one, else the next. */
@@ -52,7 +53,7 @@ export function received(talks, { prefix, channel, maker, director,
     opener: maker, answerer: director, about: 'Received and usable?',
     answer: material(), save,
     read: async () => verdictOf(await say(maker, 'read',
-      `${RECEIPT}\n\n${material()}`)),
+      `${RECEIPT}\n\n${material()}`, channel)),
     again: async (question) => { await redo(question); return material(); },
     ...bossTalk(say) });
 }
@@ -79,3 +80,8 @@ export function fileTalks(file) {
 /** The talks of one client order, beside its pieces. */
 export const orderTalks = (base, c, o) => fileTalks(path.join(base,
   'pieces', c, o, 'talks.json'));
+
+/** A seat of a talk over the metered call `ask`, on `model`. */
+export const channelSeat = (ask, model) => async (task, channel) =>
+  (await ask({ channel, task, system: '', files: [], step: 'review',
+    model })).text;

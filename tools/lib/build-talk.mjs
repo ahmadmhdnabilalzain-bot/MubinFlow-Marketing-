@@ -27,7 +27,8 @@ function seatsOf({ file, jobNumber, deps }) {
   const say = async (role, task) => (await withUsage({ job: jobNumber,
     step: 'talk', role, service: 'website', root: deps.jobsRoot,
     spend: readOrder(file).spend }, () => deps.ask({
-    model: deps.model ?? seatModel(), step: 'talk', task }))).text;
+    channel: CHANNEL, model: deps.model ?? seatModel(), step: 'talk',
+    task }))).text;
   return { rule: (t) => say(t.ruler, `${RULE}\n${shown(t)}`),
     have: (who, t) => say(who, `${HAVE}\n--- the ruling ---\n${t.answer}`) };
 }

@@ -68,7 +68,8 @@ export async function composedTalk(ctx) {
   const ask = door(ctx, readOrder(file));
   const say = async (agent, task) => {
     const { model, system } = await agentSeat(agent);
-    return (await ask({ agent, model, system, task })).text;
+    return (await ask({ channel: had.channel, agent, model, system, task }))
+      .text;
   };
   const note = 'Composed without the picture.';
   return settle(store.talks, { id: had.id, channel: had.channel,
