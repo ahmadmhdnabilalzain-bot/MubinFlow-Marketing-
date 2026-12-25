@@ -1,0 +1,7 @@
+Run: scripted seats (no model, no paid call), the real tools.
+The maker's turn in judging talks (tools/judge-talk-words.test.mjs).
+ok 1 - the designer answers in the reason it gave
+ok 2 - a new version nobody spoke for is an event
+ok 3 - the plan writer's own line is its turn
+# pass 3
+# fail 0

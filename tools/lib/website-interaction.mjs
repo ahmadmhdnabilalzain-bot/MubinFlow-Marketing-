@@ -196,7 +196,11 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
         'opening-interaction', 'live-3d-scene'], task: `${P.ADJUST_TASK}\n\n${
         data('the plan', JSON.stringify(now))}\n\n${data('the adjustments',
         JSON.stringify(adjustments))}\n\n${planTask(c)}` }, faults);
+    // the line is for the talk, not part of the plan
+    const { answer, ...revised } = now;
+    now = revised;
     record.plan = now;
+    return String(answer ?? '').trim();
   };
   let talk = done;
   if (!talk) {
