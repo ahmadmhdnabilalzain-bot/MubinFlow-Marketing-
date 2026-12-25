@@ -41,8 +41,8 @@ export function plan(p: Served, role: Role, items: number, b: Bounds,
   }
   const t = ENDPOINTS[p];
   const pages = role === "posts"
-    ? Math.min(MAX_PAGES, Math.ceil(items / t.posts.pageSize)) : 1;
-  const credits = role === "posts" ? pages * t.posts.credits
+    ? Math.min(MAX_PAGES, Math.ceil(items / t.posts!.pageSize)) : 1;
+  const credits = role === "posts" ? pages * t.posts!.credits
     : t.account.reduce((n, e) => n + e.credits, 0);
   const micros = credits * CREDIT_MICROS;
   const run = pos(b.maxRunMicros, DEFAULTS.maxRunMicros);

@@ -3,12 +3,27 @@
 // side says it has the ruling. `say(seat, system, task)` is one call of
 // that seat and gives its text back.
 import fs from 'node:fs';
-import { RULE_ASK, HAVE_ASK, keepJson, readKept, settle } from './talks.mjs';
+import { FULL, RULE_ASK, HAVE_ASK, keepJson, readKept, settle }
+  from './talks.mjs';
+import { CONTENT, pointsOf } from './talk-content.mjs';
+
+export { FULL };
+
+/** What a message of `kind` holds, its list's entries among them. */
+const pointsSaid = (kind) => [...pointsOf(kind),
+  ...CONTENT.kinds[kind].each?.points ?? []].map((p) => p.holds).join('; ');
+
+/** The words that ask what "words" holds, from org/talk-content.json:
+ * `no`, where the reply may say no. */
+export const holds = (yes, no) => (no
+  ? `In "words", each in full. Where yes: ${pointsSaid(yes)}. `
+    + `Where no: ${pointsSaid(no)}.`
+  : `In "words", each in full: ${pointsSaid(yes)}.`);
 
 export const FORM = {
   confirm: 'Confirm or not. You opened this matter; read the answer. '
-    + 'Answer one JSON object: {"settled":true|false,"words":"one line: '
-    + 'what you now do, or what is still open"}.',
+    + 'Answer one JSON object: {"settled":true|false,"words":"what you now '
+    + `do, or what is still open"}. ${FULL}`,
   rule: `Rule on this talk: the two seats did not agree. ${RULE_ASK}`,
   have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
 };
@@ -31,9 +46,9 @@ export function verdictOf(text) {
 
 const RUNTIME = new URL('../../org/runtime.json', import.meta.url);
 
-/** The seat's model in org/runtime.json. */
-export function modelOfSeat(seat) {
-  const m = JSON.parse(fs.readFileSync(RUNTIME, 'utf8')).models?.[seat];
+/** The seat's model in org/runtime.json, or in the one at `file`. */
+export function modelOfSeat(seat, file = RUNTIME) {
+  const m = JSON.parse(fs.readFileSync(file, 'utf8')).models?.[seat];
   if (!m) throw new Error(`org/runtime.json has no model for ${seat}`);
   return m;
 }
@@ -44,11 +59,16 @@ export const seatSay = (ask, channel) => async (seat, system, task) =>
   (await ask({ channel, model: modelOfSeat(seat), role: seat,
     step: 'review', system: `${seatSystem(seat)} ${system}`, task })).text;
 
+/** The matter, the work and the whole talk; the client's brief and words
+ * join them at the model door (ruling-case.mjs). */
+export const ruledCase = (t) => ({ about: t.question,
+  work: t.work ?? t.turns?.find((x) => x.kind === 'answer')?.text
+    ?? 'no work is filed on this talk',
+  turns: (t.turns ?? []).map((x) => ({ by: x.by, said: x.text })) });
+
 /** The ruling and each side's word that it has it, asked of the seats. */
 export const ruleAndHave = (say) => ({
-  rule: (t) => say(t.ruler, `${DATA} ${FORM.rule}`, dataOf({
-    about: t.question,
-    turns: (t.turns ?? []).map((x) => ({ by: x.by, said: x.text })) })),
+  rule: (t) => say(t.ruler, `${DATA} ${FORM.rule}`, dataOf(ruledCase(t))),
   have: (who, t) => say(who, `${DATA} ${FORM.have}`,
     dataOf({ ruling: t.answer })) });
 
@@ -61,10 +81,8 @@ export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
   return settle(talks, { ...spec, again, save,
     read: read ?? (async (t, answer) => verdictOf(await say(spec.opener,
       `${DATA} ${FORM.confirm}`, shown(t, spec.shown?.() ?? answer)))),
-    rule: rule
-      ?? ((t) => say(t.ruler, `${DATA} ${FORM.rule}`, shown(t, t.answer))),
-    have: (who, t) => say(who, `${DATA} ${FORM.have}`,
-      dataOf({ ruling: t.answer })) });
+    rule: rule ?? ruleAndHave(say).rule,
+    have: ruleAndHave(say).have });
 }
 
 /** What one piece of work's talk keeps in a file, written after every

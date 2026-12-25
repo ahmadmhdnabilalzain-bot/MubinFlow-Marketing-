@@ -23,10 +23,13 @@ export const wrap = (text, pad = '') => text.split(' ').reduce((lines, w) => {
 
 export function section(title, gone) {
   const by = new Map();
-  for (const g of gone) by.set(g.why, [...(by.get(g.why) ?? []), g.id]);
+  for (const g of gone) {
+    const why = g.why && unnamed(g.why);
+    by.set(why, [...(by.get(why) ?? []), unnamed(g.id)]);
+  }
   const rows = [...by].map(([w, ids]) => wrap(
     `- ${w}: ${ids.map((i) => i.replace(/:$/, '')).join(', ')}`, '  '));
-  return `${wrap(`## ${title}`, '  ')}\n\n`
+  return `${wrap(`## ${unnamed(title)}`, '  ')}\n\n`
     + `${rows.join('\n') || '- every question is still asked, moved'}\n`;
 }
 

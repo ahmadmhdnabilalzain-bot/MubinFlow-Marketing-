@@ -49,7 +49,7 @@ async function replaced(said) {
   const heard = [];
   const ask = async (c) => {
     heard.push(c.task);
-    return { text: c.task.includes('Answer in one line') ? said : yes };
+    return { text: c.task.startsWith('The judge refused a take') ? said : yes };
   };
   const t = peopleTalks({ job: 'J-1', dir, ask });
   await t.heard({ key: 'film s1', bytes: Buffer.from('take 1'),

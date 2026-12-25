@@ -397,6 +397,20 @@
     "it(\"walks every method of the three services with arbitrary values",
     "\","]
   ],
+  "org/intake/website.json": [
+   ["client",
+    "\"and photos, or a menu or brochure to download? Send them",
+    "\","]
+  ],
+  "packages/marketing/tests/marketing/services/intake-ways.test.ts": [
+   ["subset",
+    "it(\"two services at once: a shared line is the same line in both",
+    "\","]
+  ],
+  "org/client-arabic/held.json": [
+   ["client",
+    "\"and photos, or a menu or brochure to download? Send them \","]
+  ],
   "packages/contract/src/marketing-product-service-order.ts": [
    ["subset","/** The two services sold alone. */"]
   ],
@@ -477,6 +491,12 @@
     "chure|leaflet|poster|banner\""],
    ["refused",
     "+ \"|signage|sign ?board|packaging\");"]
+  ],
+  "apps/web/src/messages/en.json": [
+   ["the brochure or about-us paper a client gives us, not a service",
+    "\"profile\": \"Company profile\","],
+   ["the brochure or about-us paper a client gives us, not a service",
+    "\"profileHint\": \"A brochure or about-us paper.\","]
   ],
   "apps/web/tests/new-work.test.ts": [
    ["refused",
@@ -1765,14 +1785,6 @@
    ["guard",
     "[{ id: uid(3), item: \"email-marketing\" }",
     "] }))).toMatchObject("]
-  ],
-  "packages/marketing/tests/marketing/services/removed-route.test.ts": [
-   ["guard",
-    "const old = { id: uid(10), client: r.cli",
-    "ent, route: \"signage\","],
-   ["guard",
-    "message: \"signage is not a service of th",
-    "e agency.\" };"]
   ],
   "packages/marketing/tests/marketing/services/social-report.test.ts": [
    ["sense",
@@ -4466,6 +4478,22 @@
    ["fixture",
     "'film-model-choice': '- Muse for UGC and",
     " talking; Happy Wan for dance.',"]
+  ],
+  "tools/hand-over-draft.test.mjs": [
+   ["record", "//  account-plan<-agency-scorecard      both were the ",
+    "agency's own work"],
+   ["record", "//  project-plan<-resource-confirmation the agency's ",
+    "own work, gone"],
+   ["record", "//  request-routing<-proposal-draft     the agency's ",
+    "own work, gone"],
+   ["record", "//  work-request<-proposal-draft        the agency's ",
+    "own work, gone"],
+   ["record", "//  experiment-plan<-optimisation-plan  conversion is not ",
+    "sold"],
+   ["record", "//  ops-review<-status-report           the agency's own ",
+    "review is gone"],
+   ["record", "//  ops-review<-task-log                the agency's own ",
+    "review is gone"]
   ]
  }
 }

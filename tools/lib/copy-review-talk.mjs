@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { namedFaults, verdictsOf } from './copy-faults.mjs';
 import { dirOf } from './make-util.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { RULE_ASK, settle, talkProblems, unsettled } from './talks.mjs';
 
 const DIRECTOR = 'creative-director';
@@ -113,10 +114,11 @@ export async function copyTalk(record, next, io) {
       return io.rule(t.ruler, `${JSON.stringify({ turns: t.turns,
         faults: record.open })}\n${RULE_ASK}`);
     },
-    act: async (order) => {
+    // the ruling is acted on only where a page sent back came out new
+    act: onNewWork(() => JSON.stringify(Object.keys(record.open)
+      .map((n) => next[pick(next, n)])), async (order) => {
       await mend(record, next, io, `The ruling, which you follow: ${order}`);
-      return { event: 'The ruling was applied.' };
-    },
+    }, { free: true }),
     have: (who, t) => io.have(who, `--- the ruling ---\n${t.answer}`),
     save: () => {
       noteSettled(record, id);

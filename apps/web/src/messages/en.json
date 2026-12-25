@@ -315,8 +315,10 @@
       "website": "Website",
       "file": {
         "licence": "Trade licence",
+        "profile": "Company profile",
         "logo": "Logo",
         "licenceHint": "We read it to know your sector.",
+        "profileHint": "A brochure or about-us paper.",
         "logoHint": "A picture file."
       },
       "fileKept": "{n} kept",

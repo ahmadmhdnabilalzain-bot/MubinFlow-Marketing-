@@ -9,12 +9,13 @@ import { LoopRefusal } from './gen-loop-config.mjs';
 import { RULE_ASK, HAVE_ASK, onRoster, settle,
   talkProblems, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck } from './talk-seat.mjs';
 import { usageContext, withUsage } from './usage.mjs';
 
 export const TALK_FORM = {
   confirm: 'Confirm or not. You raised these points; read what was done. '
-    + 'Answer one JSON object: {"settled":true|false,"words":"one line: '
-    + 'what you now accept, or what is still open"}.',
+    + 'Answer one JSON object: {"settled":true|false,"words":"what you '
+    + 'now accept, or what is still open"}.',
   rule: `Rule on this talk: the reviewer and the maker did not agree. ${
     RULE_ASK}`,
   have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
@@ -83,11 +84,16 @@ export async function reviewTalk(ctx, review, first, tools) {
       return say(t.ruler, 'rule', ctx.models.review,
         ruling(t.ruler, shown()));
     },
-    act: onNewWork(() => text, async (order) => {
+    // the reviewer reads the ruled draft; on a no the earlier one stands
+    act: onNewWork(() => text, async (order, t) => {
+      const was = text;
       if ((await mend(order)).outcome === 'refused') {
         throw new LoopRefusal('the ruling was not applied');
       }
-    }),
+      if (text !== was && !await askerCheck(t, (task) => say(reviewer,
+        'confirm', ctx.models.review, task),
+      { ruling: order, draft: text }, () => save?.(text))) text = was;
+    }, { free: true }),
     have: (who, t) => say(who, who === reviewer ? 'have' : 'ack',
       who === reviewer ? ctx.models.review : ctx.models.draft,
       `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`),

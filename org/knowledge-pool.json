@@ -660,43 +660,43 @@
  "segments": {
   "website/studies": {
    "files": 2637,
-   "bytes": 14803884
+   "bytes": 14804397
   },
   "logo-and-identity/studies": {
    "files": 2121,
-   "bytes": 10654642
+   "bytes": 10655155
   },
   "social-content/studies": {
    "files": 2373,
-   "bytes": 12253794
+   "bytes": 12254307
   },
   "social-campaigns/studies": {
    "files": 2468,
-   "bytes": 12753138
+   "bytes": 12753651
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10324459
+   "bytes": 10324528
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5614920
+   "bytes": 5615045
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9767030
+   "bytes": 9767500
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6059105
+   "bytes": 6059311
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9851483
+   "bytes": 9851953
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9566705
+   "bytes": 9566911
   },
   "website/order-steps": {
    "files": 54,
@@ -728,11 +728,11 @@
   },
   "pictures-and-video/studies": {
    "files": 840,
-   "bytes": 4903808
+   "bytes": 4904321
   },
   "seo-geo/studies": {
    "files": 712,
-   "bytes": 4064706
+   "bytes": 4065219
   },
   "social-content/rules": {
    "files": 33,
@@ -11771,9 +11771,9 @@
     "skill-matrix-business-kit.md": [
      "Skill matrix: the brand identity designer",
      "Version 2, 2026-12-11 (round 56). Owner directi...",
-     "93b73af93834f166",
+     "8d06edad1e5696ff",
      "craft",
-     19944
+     19863
     ],
     "skill-matrix-client-onboarding.md": [
      "Skill matrix: client onboarding",
@@ -12709,9 +12709,9 @@
      "website-motion-choice.md": [
       "Template: website-motion-choice",
       "The client picks one of three for the website (...",
-      "cb2976ce2c02efaa",
+      "38e3074882c19499",
       "craft",
-      1801
+      1664
      ],
      "work-request.md": [
       "Template: work-request",
@@ -15028,9 +15028,9 @@
      "needs-method.md": [
       "What this order needs: the method",
       "Use this in every intake chat, for any business...",
-      "fe1aa6017620ca4a",
+      "55f8001ea63d86d1",
       "craft",
-      5532
+      5571
      ],
      "open-fields-and-stock.md": [
       "Open fields and stock",
@@ -15157,9 +15157,9 @@
       "index.md": [
        "Website discovery: the meeting, held by you",
        "Verified: 2026-12-16",
-       "02896c8ee964237a",
+       "c790006b1c1f31c9",
        "studies",
-       5444
+       5255
       ],
       "new-site.md": [
        "Discovery for a new site: the client has none",
@@ -15178,9 +15178,9 @@
       "staged-questions.md": [
        "Staged questions: the owner's set for each service",
        "Verified: 2026-12-18",
-       "a7cc97c016af1f20",
+       "7fab81ad7771c6c3",
        "studies",
-       2644
+       3344
       ],
       "upgrade.md": [
        "Discovery for an upgrade: the client has a site",
@@ -15379,9 +15379,9 @@
      "lead-a-non-marketer.md": [
       "Playbook: lead a client who is not a marketer",
       "The intake is thin, vague or full of wrong or b...",
-      "bcadde1fa36c10f0",
+      "25c419c558240224",
       "craft",
-      2241
+      2363
      ],
      "platform-setup-and-audit.md": [
       "Playbook: platform set-up and tracking audit, b...",
@@ -20075,9 +20075,9 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "ecdd8fef32a8c7d3",
+      "d66f953e7bb3e5a6",
       "craft",
-      8686
+      8731
      ],
      "rights-clearance.md": [
       "Playbook: rights clearance",
@@ -26431,9 +26431,9 @@
      "positioning-and-catalogue-case.md": [
       "Worked case: positioning and service catalogue",
       "Verified: 2026-12-10",
-      "5a316d6f67edaf77",
+      "21da0aac1ddc22d5",
       "studies",
-      2705
+      2707
      ]
     },
     "frameworks": {
@@ -34103,10 +34103,10 @@
     ],
     "adapter.md": [
      "The product's adapter",
-     "Verified: 2026-12-14 (against packages/public-p...",
-     "5a4971a1ccf6ddd6",
+     "Verified: 2026-12-25 (against packages/public-p...",
+     "b69f108292d37df5",
      "craft",
-     6602
+     6866
     ],
     "bulk-and-pagination.md": [
      "Bulk and pagination",

@@ -58,8 +58,8 @@ export function marketingMockupTask(files: Record<"A" | "B", string[]>) {
     + " and originality (how far it goes beyond what is common). Judge "
     + "only what you see; use the whole scale: a good piece is 7, an "
     + "award-winning one 9. Reply with one JSON object only: "
-    + `{"A": {${form}, "reason": "your whole reason"}, "B": {...}, `
-    + '"verdict": "which is better and why, in full"}.'].join("\n");
+    + `{"A": {${form}, "reason": "one or two sentences"}, "B": {...}, `
+    + '"verdict": "one sentence on which is better and why"}.'].join("\n");
 }
 
 export function marketingMockupParse(text: string): Answer {
@@ -134,9 +134,9 @@ export async function marketingMockupJudge(d: MarketingMockupDeps,
     rivalOriginality: at("rival").originality, oursOverall: c.oursOverall,
     falls: c.falls, outcome: c.falls.length === 0 ? "win" : "lose",
     ...await talkOf(d, i, c.falls, a.verdict),
-    reasons: { ours: marketingMockupWrap(at("ours").reason),
-      rival: marketingMockupWrap(at("rival").reason),
-      verdict: marketingMockupWrap(a.verdict) },
+    reasons: { ours: marketingMockupWrap(at("ours").reason.slice(0, 700)),
+      rival: marketingMockupWrap(at("rival").reason.slice(0, 700)),
+      verdict: marketingMockupWrap(a.verdict.slice(0, 700)) },
     at: d.now() };
 }
 

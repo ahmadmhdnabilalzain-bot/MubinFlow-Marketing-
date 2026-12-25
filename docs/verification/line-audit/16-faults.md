@@ -264,3 +264,9 @@ Line numbers are those of the text as read.
 - skills/client-onboarding/frameworks/handoff-quality.md
   line 39: let an agent assume a client fact; now asked and confirmed (5dp,
   5dq).
+- skills/client-onboarding/library/discovery/index.md: said answers could wait
+  or be taken as "I will check"; now every line is in hand before payment
+  (5dq).
+- skills/client-onboarding/library/discovery/staged-questions.md: said answers
+  could wait or be taken as "I will check"; now every line is in hand before
+  payment (5dq).

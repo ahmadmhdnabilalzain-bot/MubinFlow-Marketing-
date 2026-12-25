@@ -67,7 +67,7 @@ export const STEPS = [
     artifacts: [], actors: ['client'],
     clientSees: 'the previews the director passed; picks one',
     gates: [sl('pickProblems'), ow('designBuildProblems')] },
-  { id: 'motion-choice', title: 'Live 3D, film or made 3D asked',
+  { id: 'motion-choice', title: 'Static, 3D or animated asked',
     artifacts: [], actors: ['client'], clientSees: 'the question',
     gates: [ow('motionChoiceProblems')] },
   { id: 'details', title: 'Copy, visual set and design details',

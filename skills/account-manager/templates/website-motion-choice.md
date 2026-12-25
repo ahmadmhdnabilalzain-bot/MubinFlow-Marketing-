@@ -1,14 +1,12 @@
 # Template: website-motion-choice
 
 The client picks one of three for the website (`LEDGER.md` 5bb): live
-3D, film, or 3D made in advance. It is asked before payment, as a line
-of the list of what is required (`LEDGER.md` 5dq, later than 5bb); this
-record files that answer once the concept pictures are signed off. The
+3D, film, or 3D made in advance, asked after payment. The
 `account-manager` asks and records it (our own brand site carries all
-three). The choice is the client's own and is binding. On our own site
-the owner chooses. Film or made 3D means a `website-motion` is made;
-live 3D is made in the build. An order that stored the old answer
-"static" is asked again.
+three); the order is paid. The choice is the client's own and is binding.
+On our own site the owner chooses. Film or made 3D means a
+`website-motion` is made; live 3D is made in the build. An order that
+stored the old answer "static" is asked again.
 
 ```
 # Website motion choice (`website-motion-choice`)

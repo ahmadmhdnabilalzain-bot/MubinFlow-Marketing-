@@ -5,7 +5,9 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-98 commits touched the pool's map, scope, cards or door in the last day:
+80 commits touched the pool's map, scope, cards or door in the last day:
+- Floors reports write a removed seat as a code; mend four reds [skip ci]
+- Business kit matrix: K07 is the QR code alone; regenerate [skip ci]
 - Join: regenerated [skip ci]
 - Regenerate after the four approved package picks [skip ci]
 - Regenerate after joining logo [skip ci]
@@ -18,20 +20,18 @@ token is counted as four characters unless a line says it was measured.
 - Lower the door ceilings and move one listed line [skip ci]
 - Big join: ingest the video playbook under pictures-and-video [skip ci]
 - Lead's rulings: repeats, wrong keys, dropped subjects, floors report
-- Retire the card-page piece kind from the judges (4wy) [skip ci]
-- Ingest the joined page through the pool tool [skip ci]
 
-Ingest journal: 6595 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 6603 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4689 sources, 26903 KB.
+4689 sources, 26904 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 269 KB |
-| craft | 1600 | 10082 KB |
+| craft | 1600 | 10083 KB |
 | taste | 91 | 276 KB |
 | studies | 2637 | 14457 KB |
 | review-bar | 275 | 1434 KB |

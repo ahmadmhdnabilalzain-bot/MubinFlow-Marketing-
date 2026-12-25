@@ -9,6 +9,7 @@ import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { holds } from './talk-say.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC_SEAT = 'arabic-editor';
@@ -16,7 +17,8 @@ const ARABIC_SEAT = 'arabic-editor';
 const CHANGED = 'You wrote these Arabic lines. The Arabic gate changed '
   + 'some (`now`) or refused them (`held`). Say whether you accept what '
   + 'it did. Where you do not, name the lines and why. Answer one JSON '
-  + 'object {"settled":true|false,"words":"one line","open":[{"id","why"}]}.';
+  + 'object {"settled":true|false,"words":"…","open":[{"id","why"}]}. '
+  + holds('approval', 'change');
 const MEND = 'The writer of these Arabic lines does not accept what was '
   + 'done to the ones named. Answer each with the line that stands: '
   + 'Modern Standard Arabic, names in Latin letters. Answer one JSON '
@@ -38,13 +40,13 @@ export function arabicSpec({ id, writer, about, shown, save, read, mend,
     answerer: ARABIC_SEAT, event: 'opener', about, handed: shown, save, read,
     again: (_w, t) => mend('', t),
     rule: async (t) => {
-      return say(t.ruler, 'rule', `${JSON.stringify(
+      return await say(t.ruler, 'rule', `${JSON.stringify(
         { turns: t.turns, open: open() })}\n${RULE_ASK}`);
     },
     // the mend's answer is data, never filed as anyone's words
     act: onNewWork(work, async (order, t) => {
       await mend(`The ruling, which you follow: ${order}`, t);
-    }),
+    }, { free: true }),
     have: (who, t) => say(who, 'have', `--- the ruling ---\n${t.answer}`) };
 }
 

@@ -5,6 +5,7 @@
 // creative director's. The logo wins only when code, not the judge,
 // finds no point and no summary short of the rival's. Nothing here
 // calls a model: the judge is given in.
+import { versionOf } from './pair-talk.mjs';
 import { clicheRubric } from './logo-ban-cliche.mjs';
 
 /** The points a still logo with a name can be judged on. */
@@ -57,8 +58,8 @@ export function logoPairTask(files, kind = 'logo') {
   `Score each from 0 to 10 on: ${scale} and originality (how far it goes `
     + 'beyond what is common). Judge only what you see, and use the whole '
     + 'scale: a good one is 7, an award-winning one 9. Reply with one JSON '
-    + `object only: {"A": {${form}, "reason": "your whole reason"}, `
-    + '"B": {...}, "verdict": "which is better and why, in full"}.',
+    + `object only: {"A": {${form}, "reason": "one or two sentences"}, `
+    + '"B": {...}, "verdict": "one sentence on which is better and why"}.',
   ...(kind === 'logo' ? [clicheRubric()] : [])]
     .join('\n');
 }
@@ -119,12 +120,13 @@ export async function logoPairJudge(d, i) {
   const o = scoresOf(at('ours'), kind), t = scoresOf(at('rival'), kind);
   const c = d.compare(o, [t], { ours: at('ours').originality,
     floor: [at('rival').originality] });
-  return { kind, logo: i.logo, row: i.row, round: i.round, rival: i.rival,
+  return { version: versionOf(...by.ours.map((f) => f.bytes)),
+    kind, logo: i.logo, row: i.row, round: i.round, rival: i.rival,
     judge: r.model, costUsd: r.costUsd, shown: order, ours: o,
     rivalScores: t, oursOriginality: at('ours').originality,
     rivalOriginality: at('rival').originality, oursOverall: c.oursOverall,
     falls: c.falls, outcome: c.falls.length === 0 ? 'win' : 'lose',
-    reasons: { ours: wrapLines(at('ours').reason),
-      rival: wrapLines(at('rival').reason),
-      verdict: wrapLines(a.verdict) }, at: d.now() };
+    reasons: { ours: wrapLines(at('ours').reason.slice(0, 700)),
+      rival: wrapLines(at('rival').reason.slice(0, 700)),
+      verdict: wrapLines(a.verdict.slice(0, 700)) }, at: d.now() };
 }

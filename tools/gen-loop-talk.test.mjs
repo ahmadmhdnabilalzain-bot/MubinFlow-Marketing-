@@ -77,7 +77,9 @@ test('a ruling the maker refuses delivers nothing', async () => {
 
 test('the talk is saved after each move', async () => {
   const { saved, talk } = await ruled();
-  assert.equal(saved.length, talk.turns.length - 1);
+  // one a move after the opening, and one before each side is asked to
+  // confirm the ruling: the asking is on file before it is made
+  assert.equal(saved.length, talk.turns.length - 1 + 2);
   assert.equal(saved.at(-1)[0].state, 'confirmed');
 });
 

@@ -28,7 +28,8 @@ import { handInAdFiles } from "./ad-files";
 import { ARABIC, LANGS, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
 import { saveProfile } from "./profile";
-import { giveAdFiles } from
+
+import { giveWebsite } from
   "../../packages/host-prod/tests/ads-files-kit";
 
 const WALK = process.env["WALK_OUT"];
@@ -48,7 +49,7 @@ async function start(lang: Lang, p: Door) {
   const up = await signUp(w, "paid-social");
   if (!up.order) throw new Error(up.refused?.message ?? "no order");
   await saveProfile(w, up.client);
-  await giveAdFiles(w.h, up.client);
+  await giveWebsite(w.h, up.client);
   const at = (ms: number) => { w.clock.set(ms); return w.h.time.iso(); };
   const { client } = up, order = up.order.id;
   return { lang, w, p, env, records, up, client, order, at,

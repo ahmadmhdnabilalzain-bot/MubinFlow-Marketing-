@@ -2,7 +2,7 @@
 // talks.ts). A record keeps its talks in `talks`; while one is not
 // confirmed the step is not done and nothing of it is delivered.
 //
-// A channel is a few lines: `settle(record.talks ??= [], { id, channel,
+// A channel is this: `settle(record.talks ??= [], { id, channel,
 // opener, answerer, about, answer | handed, read, again, rule, have, save })`;
 // `answer` is the answerer's own words, `handed` what the code states it did.
 // Every function is the seat's own call; nothing is confirmed in its
@@ -28,7 +28,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { carryOut, failedTries, ruling } from './talk-ruling.mjs';
+import { carryOut, confirmHad, failedTries, ruling, silentHeld }
+  from './talk-ruling.mjs';
 import { unsettled, waits } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
@@ -44,13 +45,31 @@ export const talkRules = () => (loaded ??= Promise.all([
 
 /** A move not made yet. */
 export const LATER = null;
-/** Room for one turn of a talk, in characters. */
-export const TALK_CHARS = 6000;
+/** A guard against a runaway reply, never a length to write to: a turn
+ * over it is refused aloud, and nothing is ever cut. */
+export const TALK_CHARS = 100_000;
+
+/** `text` as it is, or a throw that says why it is not taken. */
+export function whole(text, who) {
+  if (text.length > TALK_CHARS) {
+    throw new Error(`talk: ${who} gave ${text.length} characters, above the `
+      + `${TALK_CHARS} a turn may hold; nothing is cut`);
+  }
+  return text;
+}
+
+/** What every ask of a seat's words says. */
+export const FULL = 'Give everything the other needs to do the work: each '
+  + 'point, in full.';
 
 export { unsettled };
 
 const heldBy = (t) => {
-  if (!waits(t)) return `${t.state}, not confirmed`;
+  if (!waits(t)) {
+    const why = silentHeld(t) ? ` (${t.turns.findLast((x) => x.refusal)
+      .text})` : '';
+    return `${t.state}, not confirmed${why}`;
+  }
   const tries = failedTries(t);
   return `ruled and not acted on${tries ? ` (${tries})` : ''}`;
 };
@@ -85,16 +104,15 @@ export function talksAt(file) {
 
 /** What every seat shown a ruling is asked, after the ruling. */
 export const HAVE_ASK = 'Reply with one JSON object only: {"confirmed": '
-  + 'true or false, "words": "one line in your own words: what you now do, '
-  + 'or why you do not confirm"}.';
-const HAVE_AGAIN = 'The ruling is final. What is asked is your '
-  + 'confirmation that you have it.';
-
+  + 'true or false, "words": "what you now do, or your question about the '
+  + 'ruling"}. The ruling stands; you do not refuse it. "confirmed": false '
+  + 'means it is not clear to you yet: put your question in "words", and the '
+  + `manager answers it. ${FULL}`;
 /** What the manager above both is asked, after what was said. */
 export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'false, "words": "your ruling; where it does not stand, what the maker '
   + 'must now do"}. stands true: the work goes on as it is. stands false: the '
-  + 'maker does what you say before anything goes on or is paid.';
+  + `maker does what you say before anything goes on or is paid. ${FULL}`;
 
 /** The ruling as the seat gave it, text or object; null without a flag. */
 export function ruleOf(reply) {
@@ -115,18 +133,29 @@ export function haveOf(reply) {
   let o = reply;
   if (typeof reply === 'string') {
     try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
-      return { confirmed: false, words: reply.trim() };
+      return { confirmed: false, words: reply.trim(), unread: true };
     }
   }
   return { confirmed: o?.confirmed === true,
-    words: typeof o?.words === 'string' ? o.words.trim() : '' };
+    words: typeof o?.words === 'string' ? o.words.trim() : '',
+    ...(typeof o?.confirmed !== 'boolean' || o.unread
+      ? { unread: true } : {}) };
 }
 
-const words = (v, what) => {
+/** May a door keep `answer` to `asked`? A ruling or confirmation that
+ * cannot be read is not kept: asking again must reach the seat. */
+export function keepable(asked, answer) {
+  if (asked.includes(RULE_ASK)) return ruleOf(answer) !== null;
+  if (!asked.includes(HAVE_ASK)) return true;
+  const h = haveOf(answer);
+  return !h.unread && h.words !== '';
+}
+
+export const words = (v, what) => {
   if (typeof v !== 'string' || v.trim() === '') {
     throw new Error(`talk: ${what} gave no words`);
   }
-  return v.trim().slice(0, TALK_CHARS);
+  return whole(v.trim(), what);
 };
 
 const firstAnswer = (t) => t.turns.find((x) => x.kind === 'answer')?.text;
@@ -188,32 +217,6 @@ async function kept(talks, i, spec) {
   await spec.save?.();
 }
 
-/** One side's word on the ruling, asked once more where it is not a
- * yes. A no is kept as its turn, and the talk goes on holding (`held`). */
-async function confirmHad(r, t, spec, at) {
-  const who = r.marketingTalkWaits(t)[0];
-  let now = t;
-  let shown = t;
-  for (let n = 0; n < 2; n += 1) {
-    const reply = await spec.have(who, shown);
-    if (reply === LATER) break;
-    const h = haveOf(reply);
-    if (h.confirmed && h.words) {
-      return r.marketingTalkConfirm(now, who, words(h.words, who), at());
-    }
-    if (h.words) {
-      const no = r.marketingTalkRefused(now, who, words(h.words, who), at());
-      if (!no.ok) return no;
-      now = no.talk;
-    }
-    if (n === 0) {
-      now = r.marketingTalkEvent(now, who, HAVE_AGAIN, at());
-      shown = { ...now, answer: `${HAVE_AGAIN}\n\n${t.answer}` };
-    }
-  }
-  return now === t ? LATER : { ok: true, talk: now, held: true };
-}
-
 /** The answerer's turn. What the code knows of its act is an event line;
  * only words its seat returned are filed as its speech. */
 function answerOf(r, t, said, at) {
@@ -228,12 +231,12 @@ function answerOf(r, t, said, at) {
 
 /** The one next move of a talk, made by the seat it waits for; LATER
  * where that seat has not acted. */
-async function move(r, t, spec, at) {
+async function move(r, t, spec, at, file) {
   const ruled = (t.turns ?? []).some((x) => x.kind === 'ruling');
   if (t.ruler && !ruled) {
     return ruling(r, t, spec, at);
   }
-  if (t.ruler) return confirmHad(r, t, spec, at);
+  if (t.ruler) return confirmHad(r, t, spec, at, file);
   if (t.state === 'open') {
     const said = await spec.again(t.turns.at(-1).text, t);
     return said === LATER ? LATER : answerOf(r, t, said, at);
@@ -260,13 +263,13 @@ export async function settle(talks, spec,
     talks[i] = r.marketingTalkForced(talks[i]);
     await kept(talks, i, spec);
   }
+  const file = async (t) => {
+    talks[i] = t;
+    await kept(talks, i, spec);
+  };
   while (talks[i].state !== 'confirmed' || r.marketingTalkDue(talks[i])) {
-    const m = talks[i].state === 'confirmed'
-      ? await carryOut(r, talks[i], spec, at, async (t) => {
-        talks[i] = t;
-        await kept(talks, i, spec);
-      })
-      : await move(r, talks[i], spec, at);
+    const m = await (talks[i].state === 'confirmed' ? carryOut : move)(r,
+      talks[i], spec, at, file);
     if (m === LATER) break;
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
     talks[i] = m.talk;

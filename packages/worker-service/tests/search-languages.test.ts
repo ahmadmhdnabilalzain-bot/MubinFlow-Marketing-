@@ -1,8 +1,6 @@
 // LEDGER 5bf: the change set, the pack, the pages and the report of a
 // search order follow the languages the client chose, and no others.
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { marketingClientLine } from "@payroll/contract";
 import { deliveryZip } from "../src/search-client";
 import { figuresText, noFacts } from "../src/search-report";
 import { newOrder, tick, type SearchPorts } from "../src/search-order";
@@ -52,23 +50,6 @@ describe("search follows the chosen languages", () => {
       expect(ar).toMatch(ARABIC);
       expect(ar).not.toMatch(/Search Console is|in any search/);
     }
-  });
-  // 4wa: two lines changed after their gate. They read English until
-  // their Arabic passes; this fails the day it does, to be removed.
-  it("only the two held Search Console lines read in English", () => {
-    const held = JSON.parse(readFileSync(new URL(
-      "../../../org/client-arabic/held-list.json", import.meta.url),
-      "utf8")).keys as string[];
-    for (const [id, state] of [["gsc.none", { state: "not-connected" }],
-      ["gsc.failed", { state: "failed", why: "x" }]] as const) {
-      expect(held).toContain(`search.report.${id}`);
-      const l = marketingClientLine(`search.report.${id}`);
-      expect(l.ar).toBe(l.en);
-      expect(figuresText({ ...noFacts(), searchConsole: state }, ["ar"]))
-        .toContain(l.en);
-    }
-    expect(held.filter((k) => k.startsWith("search.report.")))
-      .toEqual(["search.report.gsc.failed", "search.report.gsc.none"]);
   });
   it("an order with no language answer stops and says why", async () => {
     const o = newOrder("S-1", "c1", SITE, false, BRIEF);

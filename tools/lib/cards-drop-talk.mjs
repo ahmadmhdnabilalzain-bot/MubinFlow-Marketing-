@@ -7,6 +7,7 @@ import { dataOf } from './talk-say.mjs';
 import { doorSeats } from './talk-seats.mjs';
 import { HAVE_ASK, haveOf, settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
+import { holds } from './talk-say.mjs';
 
 export const READER = 'quality-reviewer';
 export const RANKER = 'graphic-designer';
@@ -18,7 +19,7 @@ const SEATS = {
 };
 
 const AGREE_ASK = 'Answer one JSON object: {"agrees": true or false, '
-  + '"words": "a few lines in your own words"}.';
+  + `"words": "your own words"}. ${holds('approval', 'change')}`;
 const RULING = ' stands true: the drop stands and the cards stay out; '
   + 'stands false: they go back among the candidates.';
 const TAKEN_BACK = 'The drop is taken back: the cards go back among the '

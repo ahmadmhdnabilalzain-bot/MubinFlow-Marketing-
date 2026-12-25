@@ -771,8 +771,8 @@
         "The brief is confirmed, then the client pays in",
         "full, before any concept"
       ],
-      "inCode": true,
-      "status": "proven",
+      "inCode": false,
+      "status": "partial",
       "actors": [
         "client"
       ],
@@ -813,7 +813,7 @@
             "off or no price the order waits at payment; only",
             "the signed Stripe event pays"
           ],
-          "proven": true,
+          "proven": false,
           "probes": [
             {
               "file": "tools/lib/pay-first.mjs",
@@ -828,8 +828,27 @@
               "test": "packages/signup/tests/pay-first.test.ts",
               "says": "refuses while the brief is not confirmed",
               "label": "packages/signup/src/pay-ask.ts marketingPayAsk",
-              "problems": []
+              "problems": [
+                [
+                  "packages/signup/src/pay-ask.ts marketingPayAsk:",
+                  "test file",
+                  "packages/signup/tests/pay-first.test.ts does not",
+                  "assert \"refuses while the brief is not",
+                  "confirmed\""
+                ]
+              ]
             }
+          ],
+          "gap": [
+            "payment is asked only after the intake is",
+            "complete and the brief confirmed; with payments",
+            "off or no price the order waits at payment; only",
+            "the signed Stripe event pays:",
+            "packages/signup/src/pay-ask.ts marketingPayAsk:",
+            "test file",
+            "packages/signup/tests/pay-first.test.ts does not",
+            "assert \"refuses while the brief is not",
+            "confirmed\""
           ]
         },
         {
@@ -2025,7 +2044,7 @@
     {
       "order": 10,
       "id": "motion-choice",
-      "title": "Live 3D, film or made 3D asked",
+      "title": "Static, 3D or animated asked",
       "inCode": true,
       "status": "proven",
       "actors": [
@@ -2034,10 +2053,10 @@
       "requirements": [
         {
           "id": "motion-choice",
-          "ledger": "4lm 6, 4lo, 5bb, 5dq",
+          "ledger": "4lm 6, 4lo, 5bb",
           "text": [
-            "the client picks live 3D, film or made 3D before",
-            "payment"
+            "the client picks live 3D, film or made 3D after",
+            "the pick"
           ],
           "proven": true,
           "probes": [
@@ -3854,7 +3873,7 @@
             "model": "claude-sonnet-5-6"
           }
         ],
-        "state": "proven",
+        "state": "partial",
         "proof": [
           {
             "id": "pay-first",
@@ -3888,7 +3907,7 @@
               "off or no price the order waits at payment; only",
               "the signed Stripe event pays"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": "tools/lib/pay-first.mjs askProblems",
@@ -3898,8 +3917,27 @@
               {
                 "label": "packages/signup/src/pay-ask.ts marketingPayAsk",
                 "test": "packages/signup/tests/pay-first.test.ts",
-                "problems": []
+                "problems": [
+                  [
+                    "packages/signup/src/pay-ask.ts marketingPayAsk:",
+                    "test file",
+                    "packages/signup/tests/pay-first.test.ts does not",
+                    "assert \"refuses while the brief is not",
+                    "confirmed\""
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "payment is asked only after the intake is",
+              "complete and the brief confirmed; with payments",
+              "off or no price the order waits at payment; only",
+              "the signed Stripe event pays:",
+              "packages/signup/src/pay-ask.ts marketingPayAsk:",
+              "test file",
+              "packages/signup/tests/pay-first.test.ts does not",
+              "assert \"refuses while the brief is not",
+              "confirmed\""
             ]
           },
           {
@@ -4661,10 +4699,10 @@
         "proof": [
           {
             "id": "motion-choice",
-            "ledger": "4lm 6, 4lo, 5bb, 5dq",
+            "ledger": "4lm 6, 4lo, 5bb",
             "text": [
-              "the client picks live 3D, film or made 3D before",
-              "payment"
+              "the client picks live 3D, film or made 3D after",
+              "the pick"
             ],
             "proven": true,
             "probes": [
@@ -8527,6 +8565,22 @@
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
+      ]
+    },
+    {
+      "step": "payment",
+      "requirement": "pay-ask",
+      "ledger": "4re, 4qq, 4qx",
+      "gap": [
+        "payment is asked only after the intake is",
+        "complete and the brief confirmed; with payments",
+        "off or no price the order waits at payment; only",
+        "the signed Stripe event pays:",
+        "packages/signup/src/pay-ask.ts marketingPayAsk:",
+        "test file",
+        "packages/signup/tests/pay-first.test.ts does not",
+        "assert \"refuses while the brief is not",
+        "confirmed\""
       ]
     },
     {

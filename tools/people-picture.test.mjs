@@ -72,14 +72,11 @@ const takes = (verdicts) => {
     judge: async () => ({ believed: verdicts.shift(), change: 'pores' }) } };
 };
 
-test('a no is changed twice, then a fresh moment, then no faces',
+test('4k: a no is changed once, and no take past two is bought by itself',
   async () => {
-    const t = takes([false, false, false, false, true]);
-    const got = await shootJudged(t.ports);
-    assert.deepEqual(t.turns, ['first', 'change', 'change', 'fresh',
-      'faceless']);
-    assert.equal(got.faceless, true);
-    assert.equal(got.costUsd, 5);
+    const t = takes([false, false, true]);
+    await assert.rejects(shootJudged(t.ports), /no take reads/);
+    assert.deepEqual(t.turns, ['first', 'change']);
   });
 
 test('what still looks made is never handed back', async () => {

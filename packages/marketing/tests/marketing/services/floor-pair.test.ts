@@ -110,16 +110,3 @@ describe("the effect pair judge", () => {
     for (const p of MARKETING_EFFECT_POINTS) expect(t).toContain(p);
   });
 });
-
-describe("a judge's long reason", () => {
-  it("is kept whole, never cut or refused", async () => {
-    const long = Array.from({ length: 400 }, (_, i) => `word${i}`).join(" ");
-    const d = deps(9, 6);
-    d.judge = async () => ({ model: "m", costUsd: 0.1,
-      text: JSON.stringify({ A: score(9, long), B: score(6, long),
-        verdict: long }) });
-    const v = await marketingEffectPairJudge(d, input);
-    expect(v.reasons.ours.join(" ")).toBe(long);
-    expect(v.reasons.rival.join(" ")).toBe(long);
-  });
-});

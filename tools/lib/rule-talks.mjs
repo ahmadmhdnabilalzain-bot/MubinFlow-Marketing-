@@ -4,6 +4,8 @@
 // next reading confirms it. A third unsettled reading goes to the manager
 // above both, whose ruling each side confirms in its own words.
 import { jsonOf } from './gen-loop-record.mjs';
+import { held, onNewWork } from './talk-ruling.mjs';
+import { askerCheck } from './talk-seat.mjs';
 import { RULE_ASK, HAVE_ASK, LATER, settle, talkProblems, unsettled }
   from './talks.mjs';
 
@@ -26,6 +28,7 @@ const idOf = (s) => `rule-read:${s.draft.id}`;
 const step = (o, s, over, id = idOf(s)) => settle(s.talks, {
   id, channel: 'rule-read', opener: READER,
   answerer: s.draft.by, about: s.about, save: o.save,
+  material: () => s.draft.text,
   read: async () => LATER, again: async () => LATER,
   rule: async (t) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${t.ruler} of a UAE marketing agency. ${
@@ -75,6 +78,27 @@ export async function hearRead(o, s, clear) {
       + 'corrected draft again and found no fault. Say so in your own '
       + `words.\n\n${s.about}`) };
   } });
+}
+
+/** A ruling against the draft: the writer works once more under its
+ * whole words (`mend`), and the reader, where its own reading is clear
+ * (`clear()`), confirms the changed draft in its own words. */
+export async function carryRead(o, s, mend, clear) {
+  const t = s.talks.at(-1);
+  if (t?.stands !== false || t.acted || held(t)) return;
+  const made = onNewWork(() => s.draft.text, mend);
+  const ask = async (task) => (await o.ask({ channel: 'rule-read', files: [],
+    system: `Talk. You are the ${READER} of a UAE marketing agency.`,
+    task })).text;
+  const act = async (order, talk) => {
+    const did = await made(order, talk);
+    if (did.nothing) return did;
+    const good = clear() && await askerCheck(talk, ask,
+      { draft: s.draft.text }, o.save);
+    return good ? did : { nothing: true };
+  };
+  const marked = Object.assign(act, { counted: true, free: true });
+  await step(o, s, { act: marked }, t.id);
 }
 
 export const openReads = (talks) => talkProblems(talks).length > 0;

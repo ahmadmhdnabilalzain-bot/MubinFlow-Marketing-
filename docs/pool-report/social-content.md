@@ -6,7 +6,9 @@ measured.
 
 ## What was upgraded (from git)
 
-98 commits touched the pool's map, scope, cards or door in the last day:
+80 commits touched the pool's map, scope, cards or door in the last day:
+- Floors reports write a removed seat as a code; mend four reds [skip ci]
+- Business kit matrix: K07 is the QR code alone; regenerate [skip ci]
 - Join: regenerated [skip ci]
 - Regenerate after the four approved package picks [skip ci]
 - Regenerate after joining logo [skip ci]
@@ -19,20 +21,18 @@ measured.
 - Lower the door ceilings and move one listed line [skip ci]
 - Big join: ingest the video playbook under pictures-and-video [skip ci]
 - Lead's rulings: repeats, wrong keys, dropped subjects, floors report
-- Retire the card-page piece kind from the judges (4wy) [skip ci]
-- Ingest the joined page through the pool tool [skip ci]
 
-Ingest journal: 1246 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 1247 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4297 sources, 23755 KB.
+4297 sources, 23756 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 251 KB |
-| craft | 1499 | 9538 KB |
+| craft | 1499 | 9539 KB |
 | taste | 77 | 230 KB |
 | studies | 2373 | 11967 KB |
 | review-bar | 269 | 1423 KB |
@@ -48,7 +48,7 @@ Ingest journal: 1246 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 ## Common knowledge copied into it
 
 1646 sources (9843 KB) are common to every service and copied into this one;
-2363 (12403 KB) are shared with some services; 288 (1519 KB) are this
+2363 (12404 KB) are shared with some services; 288 (1519 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (113 KB)

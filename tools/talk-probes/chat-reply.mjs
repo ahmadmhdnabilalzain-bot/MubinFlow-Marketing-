@@ -7,7 +7,7 @@ import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 
 const points = JSON.stringify({ adjustments: [{ what: 'shorter',
-  where: 'all', rule: 'support/bar' }], checked: [] });
+  where: 'all', rule: 'account-manager/bar' }], checked: [] });
 
 async function run(settled) {
   const rec = [];
@@ -16,7 +16,9 @@ async function run(settled) {
     let text = JSON.stringify(a).includes('Say it shorter.')
       ? 'the short answer' : 'the answer';
     if (a.system?.startsWith('Confirm or not')) {
-      text = JSON.stringify({ settled, words: 'as read' });
+      // shown the ruled reply, the reviewer takes it
+      const taken = String(a.task).includes('"reply":"the short answer"');
+      text = JSON.stringify({ settled: settled || taken, words: 'as read' });
     } else if (a.system?.startsWith('Review this')) text = points;
     else if (a.system?.startsWith('Rule on')) {
       text = ruled('Say it shorter.', false);

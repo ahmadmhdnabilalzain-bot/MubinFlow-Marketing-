@@ -2,8 +2,13 @@
 // `mountScreen` on a phone model inside a tall page and gives the test
 // hooks to read what the page shows: the block's state, the video
 // element's flags, and pixel numbers from screenshots.
+import { FrameMeter } from "../src/scenes/form";
 import { mountScreen } from "../src/web-b/screen";
 import type { Env } from "../src/capabilities";
+
+// The frame budget has its own tests. Here a slow software renderer must
+// not end the block half way through what these tests are about.
+FrameMeter.prototype.over = () => false;
 
 const q = new URLSearchParams(location.search);
 const env: Env = { reducedMotion: q.get("rm") === "1", coarsePointer: false,

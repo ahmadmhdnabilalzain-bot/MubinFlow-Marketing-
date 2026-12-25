@@ -14,7 +14,7 @@ Delivery margin by service line, with hours and clients:
 
 | Line | Fees AED | Delivery margin | Clients | Hours |
 |---|---|---|---|---|
-| Paid ads management | 780,000 | 52% | 9 | 1,900 |
+| Paid media management | 780,000 | 52% | 9 | 1,900 |
 | Social content (Arabic and English) | 540,000 | 41% | 8 | 3,100 |
 | Website builds | 300,000 | 33% | 4 | 1,800 |
 | SEO | 210,000 | 49% | 5 | 1,100 |

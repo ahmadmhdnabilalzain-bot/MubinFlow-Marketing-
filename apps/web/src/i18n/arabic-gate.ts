@@ -6,6 +6,7 @@
 import {
   marketingGateMessages,
 } from "@payroll/marketing-arabic-gate/messages";
+import { withHeld } from "./arabic-held";
 import checkout from
   "../messages/arabic-records/messages_ar_signup.checkout.json";
 import hosted from
@@ -40,5 +41,5 @@ export const gatedArabic = (ar: Messages, en: Messages,
 /** What the pages serve: the gated parts, and the pending parts, which
  * show English until they have a record (LEDGER 4np, 4me). */
 export const servedArabic = (ar: Messages, en: Messages,
-  records = ARABIC_RECORDS) => marketingGateMessages(
-  gatedArabic(ar, en, records), en, PENDING_ARABIC, records);
+  records = ARABIC_RECORDS) => withHeld(marketingGateMessages(
+  gatedArabic(ar, en, records), en, PENDING_ARABIC, records), en);

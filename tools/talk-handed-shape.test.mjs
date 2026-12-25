@@ -15,11 +15,12 @@ import { settle } from './lib/talks.mjs';
 const YES = 'The new work settles my point.';
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'own-words-'));
 
-/** A seat that answers only the opener's confirmation; `said` collects
- * every word handed to the code. */
-const seat = (said) => async () => {
+/** A seat that says its line, or confirms; `said` collects every word
+ * handed to the code. */
+const seat = (said) => async (q) => {
   said.push(YES);
-  return { text: JSON.stringify({ settled: true, words: YES }),
+  const line = /Say what you changed/.test(q.task);
+  return { text: line ? YES : JSON.stringify({ settled: true, words: YES }),
     model: 'm', costUsd: 0, units: {} };
 };
 
@@ -77,7 +78,8 @@ for (const part of ['direction-a', 'screens-home']) {
     const said = ['The text is cut off.'];
     const talks = [];
     let done = 0;
-    const up = upSeats(async () => (await seat(said)()).text);
+    const up = upSeats(async (_, task) =>
+      (await seat(said)({ task })).text);
     await mendTalk(talks, { id: `J-own/${part}/x`, channel: 'app-look',
       opener: 'creative-director', answerer: 'web-developer',
       points: [said[0]], look: async () => (done ? [] : [said[0]]),
