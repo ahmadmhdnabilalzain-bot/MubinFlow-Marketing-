@@ -22,7 +22,7 @@ import { marketingFindDoc, marketingMoveStored } from "./toolhost-moves";
 import {
   marketingBuildPayload, type MarketingBuilt,
 } from "./toolhost-payload";
-import {
+import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 import { marketingNoBudgetFor, marketingSpendFacts } from "./toolhost-spend";
@@ -110,7 +110,7 @@ function actionOf(env: MarketingToolEnv, i: Input, b: MarketingBuilt,
 
 async function store(env: MarketingToolEnv, i: Input) {
   const { ports, run } = env;
-  return ports.store.transaction(run.client, async (tx) => {
+  return marketingFiling(env, async (tx) => {
     const v = await marketingReadView(ports, tx, run.client,
       run.task.period);
     if (!v.ok) return marketingRefuse("facts-unreadable", v.message);

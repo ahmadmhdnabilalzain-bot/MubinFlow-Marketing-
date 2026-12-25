@@ -86,26 +86,26 @@ export async function turnTake({ turn, make, judge, files = {}, keep }) {
  * shown. */
 export async function shootJudged(ports) {
   let cost = 0;
-  // the manager's ruling words the takes still to come, and the stop
-  let ruled;
   const run = async (turn, make, judge = ports.judge) => {
     const t = await turnTake({ turn, make, judge, files: ports.files,
       keep: ports.keep });
-    ruled = await ports.heard?.({ verdict: t.verdict,
-      bytes: t.bytes ?? turn }) ?? ruled;
+    // a ruling that the take does not stand orders the next one
+    const order = await ports.heard?.({ verdict: t.verdict,
+      bytes: t.bytes ?? turn });
     cost += t.paid;
-    return t;
+    return { ...t, order };
   };
   const done = (t, faceless) => ({ ...t, costUsd: cost, faceless });
   let t = await run('first', ports.first);
   for (let n = 1; n <= CHANGES && !t.verdict.believed; n += 1) {
     const was = t;
     t = await run(`change-${n}`, () => ports.change(was,
-      ruled ?? was.verdict.change));
+      was.order ?? was.verdict.change));
   }
   if (!t.verdict.believed) {
     const was = t;
-    t = await run('fresh', () => ports.fresh(was));
+    t = await run('fresh', () => (was.order
+      ? ports.change(was, was.order) : ports.fresh(was)));
   }
   if (t.verdict.believed) return done(t, false);
   const f = await run('faceless', ports.faceless,
@@ -116,5 +116,5 @@ export async function shootJudged(ports) {
   if (f.verdict.underage) throw new AgeRefused(
     'the takes may show someone under age');
   throw new Error('no take reads as photographed: '
-    + f.verdict.change + (ruled ? `; ruled: ${ruled}` : ''));
+    + f.verdict.change);
 }

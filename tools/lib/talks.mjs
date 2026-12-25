@@ -260,7 +260,10 @@ export async function settle(talks, spec,
   }
   while (talks[i].state !== 'confirmed' || r.marketingTalkDue(talks[i])) {
     const m = talks[i].state === 'confirmed'
-      ? await carryOut(r, talks[i], spec, at)
+      ? await carryOut(r, talks[i], spec, at, async (t) => {
+        talks[i] = t;
+        await kept(talks, i, spec);
+      })
       : await move(r, talks[i], spec, at);
     if (m === LATER) break;
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);

@@ -15,7 +15,7 @@ import { marketingEscalationTodo } from "./orchestrator-todo";
 import { refusal } from "./toolhost-refusal";
 import { marketingEffortBook } from "./effort";
 import { marketingTalksLeftBy } from "./talks-take-up";
-import {
+import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 import { marketingTalkCancelled } from "./talks";
@@ -45,7 +45,7 @@ export async function marketingToolTask(env: MarketingToolEnv,
   if (i.task !== run.task.id && !cancel) {
     return marketingToolNo("not-your-task", "not your task");
   }
-  const r = await ports.store.transaction(run.client, (tx) =>
+  const r = await marketingFiling(env, (tx) =>
     cancel ? cancelTask(env, tx, i) : setOwn(env, tx, i));
   if (r.ok && cancel) await logCancel(env, i.task);
   if (r.ok && i.status === "blocked") await tellOperator(env, run.task.id);
@@ -155,7 +155,9 @@ async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
     question: `Escalated: ${i.reason}.`, askerTask: run.task.id,
     consultTask: key, jobNumber: run.task.jobNumber }, now.instant);
   const r = await ports.store.transaction(run.client, async (tx) => {
+    const job = run.task.jobNumber;
     const w = await tx.create(run.client, "task", { id: key,
+      ...(job === undefined ? {} : { jobNumber: job }),
       client: run.client, agent: i.to as never, artifact: "escalation",
       todo, step: "start", version: 1, key: key.slice(0, 36),
       builtFrom: i.ref ? [i.ref] : [], period: run.task.period,

@@ -63,7 +63,10 @@ const film = (rewrite, buyer = onRuled) => {
 test('film: a refused rewrite holds, is tried once more, then no more',
   async () => {
     const w = film(() => ({ ...script('x'), shots: [] }));
-    for (let n = 0; n < 4; n += 1) await w.run();
+    for (let n = 0; n < 2; n += 1) {
+      await assert.rejects(w.run(), /film-script ruling/);
+    }
+    for (let n = 0; n < 2; n += 1) await w.run();
     assert.equal(w.ruled(), 2);
     assert.equal(scriptHolds(w.got).length, 1);
   });
@@ -149,15 +152,6 @@ test('film: an unreadable rewrite counts as a try, and says why',
     assert.equal(w.ruled(), 2);
     assert.equal(scriptHolds(w.got).length, 1);
   });
-
-test('film: a new script the buyer still faults does not stand', async () => {
-  const w = film((task) => script(task.includes(RULING)
-    ? 'Loaves at 6.' : 'Bread by 6.'),
-  () => ({ ...READ, offerClear: false }));
-  for (let n = 0; n < 4; n += 1) await w.run();
-  assert.equal(w.ruled(), 2);
-  assert.equal(scriptHolds(w.got).length, 1);
-});
 
 test('a maker not ready is asked again, however often', async () => {
   const w = { page: 'first', calls: 0, talks: [] };

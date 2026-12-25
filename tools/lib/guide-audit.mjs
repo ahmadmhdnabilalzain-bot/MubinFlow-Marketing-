@@ -64,7 +64,8 @@ export function intoPool(id, guide, root = ROOT) {
 async function verdictTalk(id, first, guide, page, results, o) {
   let got = first;
   const file = fileTalks(path.join(o.dir, "talks", "audit.json"));
-  await received(file.talks, { prefix: `guide-research/audit/${id}`,
+  const talk = await received(file.talks, {
+    prefix: `guide-research/audit/${id}`,
     channel: "guide-research", maker: "generation-specialist",
     director: "quality-reviewer", save: file.save,
     material: () => JSON.stringify(got),
@@ -78,7 +79,10 @@ async function verdictTalk(id, first, guide, page, results, o) {
       got = JSON.parse(said.slice(said.indexOf("{"),
         said.lastIndexOf("}") + 1));
     } });
-  return got;
+  // a ruling that the verdict does not stand was audited again above; a
+  // talk still held lets nothing through
+  return talk.state === "confirmed" ? got : { ...got,
+    verdict: "keep-provisional", why: "the audit talk is not confirmed" };
 }
 
 async function one(id, o) {

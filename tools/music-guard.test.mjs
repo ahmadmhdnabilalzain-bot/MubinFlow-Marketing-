@@ -2,10 +2,15 @@
 // says the music plan covers client work is on; off by default.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { laidScore, musicDoor } from './lib/social-genfilm-finish.mjs';
 import { genFilmPorts } from './lib/social-genfilm-ports.mjs';
 import { finishPorts } from './lib/social-genfilm-finish-ports.mjs';
 
+/** A scratch order folder: the people talks are kept in it. */
+const orderDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'order-'));
 const film = { score: { prompt: 'Calm oud' } };
 const run = async (o) => {
   let calls = 0;
@@ -39,7 +44,7 @@ test('the live ports hand the setting to the finish', async () => {
     for (const [musicPlanInPlace, why] of [[true, /no ElevenLabs key/],
       [false, /generated music is refused/]]) {
       const d = await genFilmPorts({ job: 'music-guard', brief: {},
-        musicPlanInPlace });
+        musicPlanInPlace, dir: orderDir() });
       const got = await laidScore({ film, out: 'f.mp4', seconds: 5,
         d: { music: d.music, mix: async () => {} } });
       assert.match(got.reason, why);

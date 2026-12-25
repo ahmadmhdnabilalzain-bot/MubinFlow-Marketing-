@@ -5,9 +5,8 @@ import { judgeTalk, latestTalk, ruledStop, upSeats }
   from './judge-talk.mjs';
 import { keepJson, readKept, unsettled } from './talks.mjs';
 
-const said = (v) => (v.outcome === 'win' ? 'it beats the rival'
-  : `it falls short: ${(v.falls ?? []).map((f) => f.criterion).join(', ')
-    || v.outcome}`);
+/** The judge's own sentence on the pair, as it was filed. */
+const sentence = (v) => [v.reasons?.verdict ?? []].flat().join(' ');
 
 /** A ruling against the piece fails the command that judged it. */
 export function stopIfRuled(talk) {
@@ -23,7 +22,7 @@ export function stopIfRuled(talk) {
  * (`words`), and names its own channel, piece and judge. */
 export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   opener = 'creative-director', piece, passed = v.outcome === 'win',
-  words = said(v), handed = `round ${v.round}` }) {
+  words = sentence(v), handed = `round ${v.round}` }) {
   const rec = readKept(file, {});
   rec.talks ??= [];
   const base = `${piece
@@ -36,13 +35,15 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   if (ruled && (passed || had.turns.some((x) => x.text === words))) {
     return had;
   }
+  const up = upSeats(say);
+  // a verdict filed with no sentence is asked of the judge
+  const look = async () => (words ? { settled: passed, words }
+    : up.reread(latestTalk(rec.talks, base)));
   const talk = await judgeTalk(rec.talks, { base, channel, opener,
-    answerer: maker, handed,
     // the hand-over is a fact of code; the judge's finding is the matter
-    about: 'Our piece was handed over to be judged beside the rival\'s.',
-    event: 'opener',
-    look: async () => ({ settled: passed, words }),
-    up: upSeats(say), save, reopen: ruled });
+    answerer: maker, event: 'opener', handed,
+    about: `${handed} was handed over to be judged beside the rival's.`,
+    look, up, save, reopen: ruled });
   save();
   return talk;
 }

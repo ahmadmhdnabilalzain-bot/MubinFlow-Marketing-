@@ -8,7 +8,7 @@ import type {
 } from "@payroll/engine/marketing";
 import {
   marketingRefuse, type MarketingAnswer, type MarketingPorts,
-  type MarketingToolCode,
+  type MarketingStoreOps, type MarketingToolCode,
 } from "../ports";
 import type { MarketingFlagger } from "./flagger";
 import type { MarketingMeter } from "./meter";
@@ -156,7 +156,19 @@ export type MarketingToolEnv = {
   opts: MarketingToolOptions; run: MarketingToolRun;
   /** What this run has read of documents, and of paged answers. */
   reads?: MarketingReads;
+  /** A hand-in's confirmations, written by `marketingFiling`. */
+  confirm?: (tx: MarketingStoreOps) =>
+    Promise<ReturnType<typeof marketingRefuse<string>> | null>;
 };
+
+/** The transaction in which a tool files a hand-in's work: what the
+ * hand-in confirms is written in it too, so both stand or neither. */
+export const marketingFiling = <T extends object>(env: MarketingToolEnv,
+  step: (tx: MarketingStoreOps) => Promise<MarketingAnswer<T, string>>) =>
+  env.ports.store.transaction<T>(env.run.client, async (tx) => {
+    const done = await step(tx);
+    return done.ok ? await env.confirm?.(tx) ?? done : done;
+  });
 
 /** What one run has read: which documents it has the outline of, which
  * parts it has read to the last page, and the pages seen of each ask. */

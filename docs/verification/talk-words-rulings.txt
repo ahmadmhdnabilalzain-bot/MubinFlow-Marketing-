@@ -1,0 +1,156 @@
+Run: scripted seats (no model, no paid call), the real tools.
+Words by code removed: screen choice, people, lettering.
+ok 1 - each name is offered changes that belong to it
+ok 2 - every offered change passes the gate and alters the drawing
+ok 3 - the face without the change is refused as typed
+ok 4 - Arabic keeps its dots and joins
+ok 5 - spacing changes where letters stand, never their shapes
+ok 6 - the seat picks, the gate and the judge pass it
+ok 7 - no clear choice, or a refusing judge, fails closed
+ok 8 - an unknown face draws nothing
+ok 9 - a cut is made only on a plain stem, never on a serif
+ok 10 - no join where the two crossbars already touch
+ok 11 - everyday names can be drawn
+ok 12 - does not stand: the next take carries the ruling
+ok 13 - a refusal after the ruled take is a talk of its own
+ok 14 - stands: the shot goes on as before
+ok 15 - a remade picture is an event; the judge speaks its verdict
+ok 16 - a yes with no words is asked of the judge, never written for it
+ok 17 - the look itself carries the judge's words
+ok 18 - the checker opens, the director answers, the checker confirms
+ok 19 - a right first reading opens no checker talk
+ok 20 - after three the manager rules to go on
+ok 21 - a ruling that the views do not stand is acted on, then judged
+ok 22 - still wrong after the ruled choice: no views go on
+ok 23 - a run that dies after the second choice does not pay it again
+# pass 23
+# fail 0
+
+Pair judge: the judge's own sentence opens its talk.
+ok 1 - the designer answers in the reason it gave
+ok 2 - a new version nobody spoke for is an event
+ok 3 - the plan writer's own line is its turn
+ok 4 - a judging talk opens on the judge's finding, not a label
+ok 5 - a pair verdict with no sentence is asked of the judge
+ok 6 - every way one agent reaches another is on the list
+ok 7 - a new channel that is not on the list is found
+ok 8 - each form of reaching an agent is found where planted
+ok 9 - a row with no confirmation is refused
+ok 10 - a row with no rounds says why
+ok 11 - only two rows differ from three rounds, each by name
+ok 12 - every channel on the list has its confirmation built
+ok 13 - each built tools channel, run for real, blocks, confirms and goes up
+ok 14 - a probe that shows nothing is refused
+# pass 14
+# fail 0
+
+Guard after its change ad725bc09a, my files:
+ok 1 - an empty talks list over an open talk is seen
+ok 2 - a ruling nobody reads is seen
+ok 3 - words code wrote under an agent are seen
+ok 4 - a question opened as an event is nobody's words
+ok 5 - a bare event is a fact of code, not words
+ok 6 - a talk handed to a printer is not read
+ok 7 - a fixed word turned into text is still code's
+ok 8 - an allowed row must still name a hit, and say why
+ok 9 - no row of the allowed list is dead
+Left in my files: people-talk:127 (E's file now).
+
+Joined J's final shape 35c709e9d1 (scripted seats, no model):
+# tests 498
+# pass 497
+# fail 0
+ok 1 - an empty talks list over an open talk is seen
+ok 2 - a ruling nobody reads is seen
+ok 3 - words code wrote under an agent are seen
+ok 4 - a question opened as an event is nobody's words
+ok 5 - a bare event is a fact of code, not words
+ok 6 - a talk handed to a printer is not read
+ok 7 - a fixed word turned into text is still code's
+ok 8 - an allowed row must still name a hit, and say why
+ok 9 - no row of the allowed list is dead
+Guard hit left in my old files: people-talk:127 (E's file).
+
+Make flow second read: the signer's own words (no model, scripted).
+ok 1 - the signer is asked, and its words are the confirmation
+ok 2 - with no seat to ask, the talk stays open for its closing
+# pass 2
+# fail 0
+
+Assigned reds: voice cast, music guard, floor rules (stand-ins only).
+ok 1 - the voice seat casts from the allowed rows with a reason
+ok 2 - a run with a score is refused, and nothing is bought
+ok 3 - the door opens once the plan is set as in place
+ok 4 - the live ports hand the setting to the finish
+ok 5 - the live finish ports keep the door shut until the plan is on
+ok 6 - a client who wants no music gets none, plan in place or not
+ok 7 - a client who asked for music still reaches the door
+ok 8 - 4mt: a judge that says "re-skin" sends a perfect page back
+ok 9 - 4mt: the free layout check sends a colour-swapped floor site back at no cost, and lets an original layout on
+ok 10 - 4mt: the floor gate runs the layout check before any paid call, and every maker is told never to re-skin
+ok 11 - 4mw: ours must beat the best floor site by the margin on aesthetics, usability and originality
+ok 12 - 4mw: the margin lives in one file and makers are told to exceed the floor
+# pass 12
+# fail 0
+
+Second read, colleague silence, records' talks: real flow (makeDispatch,
+real product store, scripted sessions; no model, no paid call).
+ok 1 - the signer is asked, and its words are the confirmation
+ok 2 - with no seat to ask, the talk stays open for its closing
+ok 3 - a new version handed in is an event, never the maker's word
+ok 4 - a silent colleague is asked three times, then the talk is held
+ok 5 - a verdict with no reasons is silence, not the opener's words
+ok 6 - a sign-off record names the talks kept on the document
+ok 7 - another road: remade once and signed by the final seat
+ok 8 - a second stop files nothing and says so for the owner
+ok 9 - a second stop goes its rounds to a ruling both confirm
+ok 10 - only the client knows: a plain question, in both languages
+ok 11 - an answer that names no road is refused, never guessed
+ok 12 - a maker that would repeat itself follows the road
+ok 13 - the client's answer is taken once, into the amendments
+# pass 13
+# fail 0
+
+Hand-up in the seat's words (F's two lines taken into approval-talks).
+ok 1 - the signer is asked, and its words are the confirmation
+ok 2 - with no seat to ask, the talk stays open for its closing
+ok 3 - a new version handed in is an event, never the maker's word
+ok 4 - a silent colleague is asked three times, then the talk is held
+ok 5 - a verdict with no reasons is silence, not the opener's words
+ok 6 - a sign-off record names the talks kept on the document
+ok 7 - a matter handed up is asked in the seat's words alone
+# pass 7
+# fail 0
+
+Meaning check: talk-guard.mjs classed.
+# pass 10
+# fail 0
+
+Sign-off gate: a ruled talk not acted on holds. Before the mend:
+ok 1 - a return filed after the approval cancels it
+ok 2 - an approval filed after the return stands
+ok 3 - an approval of one version does not sign the next
+ok 4 - a review after a return files a fresh approval
+not ok 5 - a ruling that does not stand holds the sign-off until acted on
+ok 6 - the same ruling, acted on, holds nothing
+# pass 5
+# fail 1
+After:
+ok 1 - a return filed after the approval cancels it
+ok 2 - an approval filed after the return stands
+ok 3 - an approval of one version does not sign the next
+ok 4 - a review after a return files a fresh approval
+ok 5 - a ruling that does not stand holds the sign-off until acted on
+ok 6 - the same ruling, acted on, holds nothing
+# pass 6
+# fail 0
+
+Verdict count: a ruled talk not acted on. Before the mend:
+not ok 17 - a pass does not count while its ruled talk is not acted on
+# pass 16
+# fail 1
+After (tools, then contract vitest):
+# pass 19
+# fail 0
+ Test Files  186 passed (186)
+      Tests  3960 passed (3960)

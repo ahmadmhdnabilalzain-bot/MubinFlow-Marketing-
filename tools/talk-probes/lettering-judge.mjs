@@ -32,7 +32,7 @@ export default async function probe() {
     return no();
   });
   assert.equal(lost.got.ok, false);
-  const good = await run(async () => ({ ok: true }));
+  const good = await run(async () => ({ ok: true, reasons: ['clear'] }));
   assert.equal(good.got.ok, true, good.got.faults?.join());
   const never = await run(no);
   assert.equal(never.got.ok, false);

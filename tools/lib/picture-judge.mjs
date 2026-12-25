@@ -218,6 +218,7 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
       jobNumber, deps, sign });
   }
   const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
+  // the director's review, as it came, is its word on the talk
   await heard(file, step, { settled: true, words: r.text }, deps);
   return sign(made, { model, reviewFile: r.out });
 }

@@ -46,7 +46,8 @@ MarketingAnswer<{ store: FileStore }, "damaged">> {
       return at === undefined ? deps.clock.now()
         : marketingOk({ instant: at });
     } };
-  const mem = marketingMemoryStore({ clock,
+  let loading = true;
+  const mem = marketingMemoryStore({ clock, replaying: () => loading,
     ...(deps.transactionMs === undefined ? {}
       : { transactionMs: deps.transactionMs }) });
   const pinned = <T>(at: string | undefined, fn: () => Promise<T>) =>
@@ -69,6 +70,7 @@ MarketingAnswer<{ store: FileStore }, "damaged">> {
     journals.set(key, await openJournal(partPath(deps.dir, key), r.end,
       limit));
   }
+  loading = false;
   return marketingOk({ store: wrap(deps, mem, pinned, pin, journals,
     torn) });
 }
