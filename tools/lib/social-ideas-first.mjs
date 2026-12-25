@@ -11,6 +11,8 @@ import { whoIs } from './social-buyer.mjs';
 import { missingPositioning, positioningFaults }
   from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
+import { settle } from './talks.mjs';
+import { bossTalk, nextTalkId } from './talk-seat.mjs';
 
 const OFFER = 'Do not write any piece yet. Offer at least four truly '
   + 'different ideas for it: different in what is seen and how it is told, '
@@ -58,6 +60,7 @@ const faultsOf = (x, p, set) => [...positioningFaults({ buyer: 'b',
   scene: { moment: x.scene } } }, set.passed)];
 
 const WANTED = 4;
+// tries to gather enough sound ideas
 const ROUNDS = 3;
 
 // sound ideas, asking again with the reasons for those turned away
@@ -110,12 +113,40 @@ const toldOf = ({ request, passed, taken, opening, p, direction }) => [
     + `main contrast, ${JSON.stringify([p.difference].flat()[0].say)}.`]
   .filter(Boolean).join('\n');
 
+// the buyer's seat (the creative director) and the writer talk until the
+// buyer takes one; after three rounds the manager above both rules
+async function ideaTalk({ talks, save, say, ideas, pick, more }) {
+  let got = ideas, a = null;
+  const talk = await settle(talks, {
+    id: nextTalkId(talks, 'stranger-buyer/ideas'), channel: 'stranger-buyer',
+    opener: 'creative-director', answerer: 'copywriter',
+    about: 'Which of these ideas would stop the buyer?',
+    answer: listed(got), save,
+    read: async () => {
+      a = await pick(got);
+      const n = pickOf(a, got.length);
+      return { settled: n > 0, words: n ? `I take idea ${n}. ${a.why ?? ''}`
+        : `I take none: ${a.why ?? 'no reason given'}` };
+    },
+    again: async () => {
+      const next = await more(`\nThe buyer took none of these (${a.why
+        ?? 'no reason given'}): ${got.map((x) => x.line).join(' | ')}. `
+        + 'Offer new ideas.');
+      if (next.length) got = next;
+      return listed(got);
+    },
+    ...bossTalk(say) });
+  const ruling = talk.turns.find((x) => x.kind === 'ruling')?.text;
+  // a run taken up at the ruling has no pick yet: the buyer is asked
+  return { ideas: got, a: a ?? await pick(got), ruling };
+}
+
 /** `choose({ brief, request, passed, taken, kind, opening, used, wanted,
- * things, door })`: the line for the writer, or '' with no whole
- * positioning or no idea at all. */
+ * things, door, talks, save })`: the line for the writer, or '' with no
+ * whole positioning or no idea at all. The talk is kept in `talks`. */
 export const ideaChooser = (ask, { config } = {}) => async (
   { brief, request, passed, taken, kind, opening, used, wanted, things = [],
-    door, onChoice }) => {
+    door, onChoice, talks = [], save }) => {
   const p = brief.positioning;
   if (missingPositioning(p).length) return '';
   const call = async (task) => parseDoc((await ask({ task, system: '',
@@ -127,27 +158,27 @@ export const ideaChooser = (ask, { config } = {}) => async (
     + `<brief>${JSON.stringify(brief)}</brief>`;
   const set = { opening, used, wanted, things, asked: request,
     passed: passed ? [passed] : [] };
-  let none = '';
-  for (let round = 0; ; round++) {
-    const ideas = await gathered((why) => door('social-ideas', 'copywriter',
-      () => call(`${task}${why}`)), set, p, none);
-    if (!ideas.length) return '';
-    // choosing is its own action, under the reading's step
-    const a = await choice(() => door('social-buyer', 'creative-director',
-      () => withActions({ stepAs: 'social-idea-choice' }, () => call(
-        `${CHOOSE}\n\n<buyer>${whoIs(p)}</buyer>\n${passed
-          ? `<refused>${passed}</refused>\n` : ''}\n<ideas>${
-          listed(ideas)}</ideas>`))), ideas.length);
-    const pick = pickOf(a, ideas.length);
-    if (pick || round === ROUNDS - 1) {
-      // after the last round the first goes on, marked by the reading of
-      // the piece written from it
-      const idea = ideas[(pick || 1) - 1];
-      onChoice?.({ ideas, choice: a, idea, ...(pick ? {}
-        : { left: 'the buyer took none of the ideas' }) });
-      return chosenLine(idea, a, ideas.length - 1);
-    }
-    none = `\nThe buyer took none of these (${a.why ?? 'no reason given'}): `
-      + `${ideas.map((x) => x.line).join(' | ')}. Offer new ideas.`;
-  }
+  const more = (none) => gathered((why) => door('social-ideas',
+    'copywriter', () => call(`${task}${why}`)), set, p, none);
+  const first = await more('');
+  if (!first.length) return '';
+  // choosing is its own action, under the reading's step
+  const pick = (ideas) => choice(() => door('social-buyer',
+    'creative-director', () => withActions({ stepAs: 'social-idea-choice' },
+      () => call(`${CHOOSE}\n\n<buyer>${whoIs(p)}</buyer>\n${passed
+        ? `<refused>${passed}</refused>\n` : ''}\n<ideas>${
+        listed(ideas)}</ideas>`))), ideas.length);
+  const say = (role, step, words) => door(`social-talk-${step}`, role,
+    async () => (await ask({ task: words, system: '', files: [],
+      model: loopModels(config ?? loopConfig()).draft, step: 'review' }))
+      .text);
+  const got = await ideaTalk({ talks, save, say, ideas: first, pick, more });
+  // after a ruling with no pick the first goes on, marked by the reading
+  // of the piece written from it
+  const n = pickOf(got.a, got.ideas.length);
+  const idea = got.ideas[(n || 1) - 1];
+  onChoice?.({ ideas: got.ideas, choice: got.a, idea, ...(n ? {}
+    : { left: 'the buyer took none of the ideas' }) });
+  const ruled = got.ruling ? ` The ruling on it: ${got.ruling}` : '';
+  return `${chosenLine(idea, got.a, got.ideas.length - 1)}${ruled}`;
 };

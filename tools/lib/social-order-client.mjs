@@ -13,6 +13,7 @@ import { lostCaptions, namesOf } from './social-languages.mjs';
 import { usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
 import { directStep, reworded } from './social-direct.mjs';
+import { talkProblems } from './talks.mjs';
 import { lockStep } from './social-lock.mjs';
 import { sameScript, scriptOf } from './social-order-script.mjs';
 import {
@@ -27,7 +28,7 @@ export function clientSeams(k) {
     jobsRoot, catalogue, directAsk, lockSeat, agents, jobOf, door, dir,
     written, mem, briefOf, brandFor, langsOf, gated, lay, tagged, whoOf,
     doorOf, pictured, redesign, keep, asPiece, buyerLook, designed, vetted,
-    madeFilm, rewritten, reviewed,
+    madeFilm, rewritten, reviewed, talksOf,
   } = k;
   return {
     async repair(c, o, p, reasons) {
@@ -132,6 +133,8 @@ export function clientSeams(k) {
       return { files: (await pictured(c, o, p.id, w)).files };
     },
     async deliver(c, o, pieces) {
+      const open = talkProblems(talksOf(c, o).talks);
+      if (open.length) return { ok: false, message: open.join('; ') };
       const [main, second] = await langsOf(c, o);
       const lost = pieces.flatMap((p) => lostCaptions(p.caption,
         second ? [main, second] : [main]).map((l) =>

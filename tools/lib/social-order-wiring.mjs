@@ -60,6 +60,9 @@ export async function socialOrderWiring({ records, profile = records, model,
   stranger = given ? undefined : strangerReader(claudeAsk),
   buyer = given ? undefined : buyerReader(claudeAsk),
   ideas = given ? undefined : ideaChooser(claudeAsk),
+  talkSeat = given ? undefined : async (task) => (await claudeAsk({ task,
+    system: '', files: [], step: 'review',
+    model: loopModels(loopConfig()).draft })).text,
   // the parts of the buyer nobody gave: researched and drafted by the
   // marketing strategist (a test's own `positioner` stands in)
   positioner,
@@ -144,6 +147,7 @@ export async function socialOrderWiring({ records, profile = records, model,
     // client or the maker
     ...(designer ? { designer } : {}), ...(stranger ? { stranger } : {}),
     ...(buyer ? { buyer } : {}), ...(ideas ? { ideas } : {}),
+    ...(talkSeat ? { talkSeat } : {}),
     ...(sorter || !given ? { sorter: sorter ?? said.sort } : {}),
     ...(seeScreens ? { seeScreens } : {}),
     ...(directAsk ? { directAsk } : {}),

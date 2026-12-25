@@ -50,6 +50,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   designer,
   // the stranger who sees only the cover (4zb); none in a test's order
   stranger,
+  // the seat asked for a talk's verdict, ruling and receipt: task → text
+  talkSeat,
   // the client's standing wishes and the app's open lessons (4zh)
   wishFaults, watchFor,
   // the buyer who reads the whole piece (4zd); likewise
@@ -69,7 +71,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     draw, trial, peopleDoor, metric, hashtags, memory, describePicture,
     filesGiven, arabicGate, directAsk, seeScreens, lockSeat, designer,
     stranger, wishFaults, watchFor, buyer, ideas, sorter, standIns,
-    secondRead, root,
+    secondRead, root, talkSeat,
   };
   // each part adds its own doors; a later part may use an earlier one
   Object.assign(k, contextDoors(k));
