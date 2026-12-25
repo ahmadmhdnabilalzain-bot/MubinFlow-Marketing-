@@ -7,5 +7,6 @@ export * from "./services/talks";
 export * from "./services/talks-d";
 export * from "./services/talks-n-judge";
 export * from "./services/talks-n";
+export * from "./services/talks-gate-take-up";
 export * from "./services/orchestrator-consult";
 export * from "./services/talks-a";

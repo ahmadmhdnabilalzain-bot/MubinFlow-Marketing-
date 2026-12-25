@@ -191,7 +191,8 @@ describe("arabic-approve and reader-panel", () => {
     await expect(panelRun(9, { talks, rewrite: async () => {
       throw new Error("the run stopped");
     } })).rejects.toThrow("stopped");
-    const next = await panelRun(0, { talks, rewritten: true });
+    const next = await panelRun(0, { talks,
+      rewritten: "I changed it." });
     expect(next.status).toBe("passed");
     expect(next.talks?.every((t) => t.state === "confirmed")).toBe(true);
   });

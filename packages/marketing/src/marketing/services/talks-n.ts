@@ -39,11 +39,11 @@ async function save(store: MarketingStore, t: MarketingTalk) {
 
 /** A shelf in the store, under `client`: for the talks of a gate that
  * reads one client's piece, so that a restart takes them up. */
-export function marketingStoreTalks(store: MarketingStore, client: string):
-  MarketingTalkShelf {
+export function marketingStoreTalks(store: MarketingStore, client: string,
+  of: { jobNumber?: string; order?: string } = {}): MarketingTalkShelf {
   return { get: (id) => kept(store, client, id),
     put: async (t) => {
-      const w = await save(store, { ...t, client });
+      const w = await save(store, { ...of, ...t, client });
       if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
     } };
 }
