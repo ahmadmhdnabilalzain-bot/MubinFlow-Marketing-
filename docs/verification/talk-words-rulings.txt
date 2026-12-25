@@ -1,16 +1,27 @@
 Run: scripted seats (no model, no paid call), the real tools.
-What a ruling that does not stand changes (people, screen choice).
-ok 1 - does not stand: the next take carries the ruling
-ok 2 - a refusal after the ruled take is a talk of its own
-ok 3 - stands: the shot goes on as before
-ok 4 - a remade picture is an event; the judge speaks its verdict
-ok 5 - a yes with no words is asked of the judge, never written for it
-ok 6 - the look itself carries the judge's words
-ok 7 - the checker opens, the director answers, the checker confirms
-ok 8 - a right first reading opens no checker talk
-ok 9 - after three the manager rules to go on
-ok 10 - a ruling that the views do not stand is acted on, then judged
-ok 11 - still wrong after the ruled choice: no views go on
-ok 12 - a run that dies after the second choice does not pay it again
-# pass 12
+Words by code removed: screen choice, people, lettering.
+ok 1 - each name is offered changes that belong to it
+ok 2 - every offered change passes the gate and alters the drawing
+ok 3 - the face without the change is refused as typed
+ok 4 - Arabic keeps its dots and joins
+ok 5 - spacing changes where letters stand, never their shapes
+ok 6 - the seat picks, the gate and the judge pass it
+ok 7 - no clear choice, or a refusing judge, fails closed
+ok 8 - an unknown face draws nothing
+ok 9 - a cut is made only on a plain stem, never on a serif
+ok 10 - no join where the two crossbars already touch
+ok 11 - everyday names can be drawn
+ok 12 - does not stand: the next take carries the ruling
+ok 13 - a refusal after the ruled take is a talk of its own
+ok 14 - stands: the shot goes on as before
+ok 15 - a remade picture is an event; the judge speaks its verdict
+ok 16 - a yes with no words is asked of the judge, never written for it
+ok 17 - the look itself carries the judge's words
+ok 18 - the checker opens, the director answers, the checker confirms
+ok 19 - a right first reading opens no checker talk
+ok 20 - after three the manager rules to go on
+ok 21 - a ruling that the views do not stand is acted on, then judged
+ok 22 - still wrong after the ruled choice: no views go on
+ok 23 - a run that dies after the second choice does not pay it again
+# pass 23
 # fail 0

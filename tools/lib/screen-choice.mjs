@@ -8,6 +8,7 @@
 // rules. The director takes the reading, or asks again
 // (org/talk-channels.json).
 import { ruledStop, upSeats } from './judge-talk.mjs';
+import { filedAs } from './talk-seats.mjs';
 import { seatTalk } from './talk-say.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
@@ -93,16 +94,23 @@ async function checked(p, ask, held) {
   const say = async (agent, c) => (await ask({ channel: 'screen-choice',
     seat: 'talk', role: agent, system: c.system, task: c.task,
     files: [] })).text;
+  // a choice that named no screen was never read: that is a fact of code
+  const [first] = held.rounds;
+  const matter = first.views.length ? { about: first.reason }
+    : { about: filedAs('choice'), event: 'opener' };
+  const seats = upSeats(say);
   return settle(held.talks, { id, channel: 'screen-choice',
-    opener: SEATS.check, answerer: SEATS.choose,
-    about: held.rounds[0].reason, save: held.save,
+    opener: SEATS.check, answerer: SEATS.choose, ...matter, save: held.save,
     again: async (_, t) => (await chosen(p, ask, held, t,
       again(held.rounds.at(-1)))).why,
     read: async () => {
       const last = held.rounds.at(-1);
-      return { settled: last.verdict === 'right', words: last.reason };
+      // the checker read nothing of a choice with no screen: ask it
+      return last.views.length
+        ? { settled: last.verdict === 'right', words: last.reason }
+        : seats.reread(held.talks.find((t) => t.id === id));
     },
-    ...upSeats(say),
+    ...seats,
     // it does not stand: the director chooses again, as ruled
     act: async (order, t) => (await chosen(p, ask, held, t,
       `${again(held.rounds.at(-1))}\nThe manager ruled: ${order}`)).why });
@@ -115,13 +123,16 @@ async function taken(p, ask, held) {
     channel: 'screen-choice', seat: 'talk', role: seat, system, task,
     files: [] })).text;
   const [last] = held.rounds.slice(-1);
+  // the views are handed over; what is said of them is the reader's own
   return seatTalk(held.talks, { id: `screen-choice/${p.name}`,
     channel: 'screen-choice', opener: SEATS.choose, answerer: SEATS.read,
-    about: `What do the views chosen for ${p.name} say it does? It `
-      + `${p.does}`.slice(0, 300), answer: roundWords(last),
+    about: `The views chosen for ${p.name} were shown to a stranger.`,
+    event: 'opener', answer: last.says || undefined,
     shown: () => roundWords(held.rounds.at(-1)), say, save: held.save,
-    again: async (words, t) =>
-      roundWords(await chosen(p, ask, held, t, words)) });
+    again: async (words, t) => {
+      const r = await chosen(p, ask, held, t, words);
+      return r.says || { event: filedAs('choice') };
+    } });
 }
 
 /** `p`: { name, does, screens: [{ id, bytes }] }; `ask({ seat, task,

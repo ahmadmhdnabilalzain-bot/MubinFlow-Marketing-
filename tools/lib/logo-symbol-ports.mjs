@@ -155,11 +155,12 @@ export const letterPort = (ctx) => async (
             + 'the two as one drawing. ' : ''}Does it read at once, look `
           + 'drawn with care and belong to the name? Reply with JSON only: '
           + '{"verdict":'
-          + '"approve"|"reject","reasons":["..."]}',
+          + '"approve"|"reject","reasons":["..."]}. reasons: why, in your '
+          + 'own words, on either verdict.',
         files: [await pictured('lettering.png', svg, beside)] });
       const got = jsonOf(r.text);
       return { ok: got?.verdict === 'approve',
-        reasons: got?.reasons ?? ['the judge gave no clear verdict'] };
+        reasons: got?.reasons };
     } });
 };
 
