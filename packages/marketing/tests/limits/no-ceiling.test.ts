@@ -166,8 +166,6 @@ const MAX_ROWS: [string, string[]][] = [
     "packages/runner/src/preload.ts:MAX_SECTIONS",
     "packages/worker-service/src/logo-order.ts:MAX_SETS",
     "packages/worker-service/src/search-placements.ts:MAX_TARGETS",
-    "packages/worker-service/src/search-theme-types.ts:MAX_THEMES",
-    "packages/worker-service/src/search-theme-types.ts:MAX_KIN",
     "packages/host-prod/src/study-order.ts:MAX_RIVALS",
     "packages/host-prod/src/ads-zernio-find.ts:MAX_PAGES",
     "packages/engine/src/marketing/ai-answer-run.ts:MAX_RUNS",

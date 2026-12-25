@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { marketingClientArabicLines } from "@payroll/contract";
 import { themeFiles } from "../src/search-theme-files";
-import { SECTOR_TYPES } from "../src/search-theme-types";
+import { SECTOR_TYPES, themeTypes } from "../src/search-theme-types";
 import { themeProblems, themesOf, type ThemeSet }
   from "../src/search-themes";
 import {
@@ -41,6 +41,20 @@ describe("keyword themes (S10)", () => {
       }
       expect(themeProblems(s)).toEqual([]);
     });
+  it("keeps every type the client's pages name, and its kin", () => {
+    const named = ["bakery", "cafe", "patisserie", "juice", "ice-cream"];
+    const s = make([{ id: "title-missing", level: "high", count: 5,
+      owner: "seo-specialist", evidence: named.map((n) => ({
+        url: `${SITE}${n}` })) }]);
+    expect(s.themes.map((t) => t.id).sort()).toEqual(
+      named.map((n) => `theme-${n}`).sort());
+    const rest = SECTOR_TYPES["food"]!.length - named.length;
+    for (const t of themeTypes("food", [{ id: "a", level: "high",
+      count: 5, owner: "seo-specialist", evidence: named.map((n) => ({
+        url: `${SITE}${n}` })) }], SITE)) {
+      expect(t.kin).toHaveLength(rest);
+    }
+  });
   it("reads the bakery from the client's own pages", () => {
     const t = make().themes.find((x) => x.id === "theme-bakery")!;
     expect(t.basis).toBe("pages");
