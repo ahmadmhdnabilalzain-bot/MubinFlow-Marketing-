@@ -3,6 +3,7 @@
 // a new fact about the business, what was asked, and where the app
 // itself was at fault. Code then keeps only what it may keep: the
 // comment is data, so nothing read from it can widen what the app does.
+import { onNewWork } from './talk-ruling.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
 
@@ -175,6 +176,10 @@ export async function readComment({ ask, model, comment, piece, told,
   if (!handsOn(reading)) return reading;
   const maker = makerOf(service);
   const talks = keep.talks ?? [];
+  const reread = async (asked) => {
+    reading = await reader(asked);
+    await keep.hold?.(reading);
+  };
   await seatTalk(talks, { id: keep.id ?? `${service}/reading`,
     channel: 'comment-reading', opener: maker, answerer: READER,
     event: 'answerer',
@@ -182,9 +187,10 @@ export async function readComment({ ask, model, comment, piece, told,
     answer: JSON.stringify(reading), shown: () => reading,
     say: seatSay(named, 'comment-reading'),
     save: keep.save,
+    act: onNewWork(() => reading,
+      (order) => reread(`\nThe manager ruled: ${order}`)),
     again: async (words) => {
-      reading = await reader(`\nThe ${maker} asks: ${words}`);
-      await keep.hold?.(reading);
+      await reread(`\nThe ${maker} asks: ${words}`);
       return JSON.stringify(reading);
     } });
   return reading;

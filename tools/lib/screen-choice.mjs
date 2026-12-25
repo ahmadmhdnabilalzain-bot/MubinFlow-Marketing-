@@ -7,6 +7,7 @@
 // next choice, and only the checker confirms; after three the manager
 // rules. The director takes the reading, or asks again
 // (org/talk-channels.json).
+import { onNewWork } from './talk-ruling.mjs';
 import { ruledStop, upSeats } from './judge-talk.mjs';
 import { filedAs } from './talk-seats.mjs';
 import { seatTalk } from './talk-say.mjs';
@@ -124,11 +125,18 @@ async function taken(p, ask, held) {
     files: [] })).text;
   const [last] = held.rounds.slice(-1);
   // the views are handed over; what is said of them is the reader's own
+  const chosenViews = () => {
+    const { views, says } = held.rounds.at(-1);
+    return [views, says];
+  };
   return seatTalk(held.talks, { id: `screen-choice/${p.name}`,
     channel: 'screen-choice', opener: SEATS.choose, answerer: SEATS.read,
     about: `The views chosen for ${p.name} were shown to a stranger.`,
     event: 'opener', answer: last.says || undefined,
     shown: () => roundWords(held.rounds.at(-1)), say, save: held.save,
+    act: onNewWork(chosenViews, async (order, t) => {
+      await chosen(p, ask, held, t, order);
+    }),
     again: async (words, t) => {
       const r = await chosen(p, ask, held, t, words);
       return r.says || { event: filedAs('choice') };
