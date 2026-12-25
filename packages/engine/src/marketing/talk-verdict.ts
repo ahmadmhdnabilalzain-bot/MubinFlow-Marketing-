@@ -285,7 +285,7 @@ async function rule(was: MarketingTalk, by: string,
     talk = marketingTalkVague(talk, by, now());
     await keep(talk);
   }
-  throw new Error(`talk ${was.id}: ${by} did not say whether the work `
+  throw new Error(`talk ${was.id}: ${by} did not say the work `
     + "stands or not; it waits for a person");
 }
 
