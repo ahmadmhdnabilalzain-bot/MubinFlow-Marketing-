@@ -24507,6 +24507,7 @@
     "tools/talk-mend-ruled.test.mjs",
     "tools/people-ruled-take.test.mjs",
     "tools/film-ruled-held.test.mjs",
+    "tools/film-remake.test.mjs",
     "tools/judge-own-age.test.mjs",
     "packages/engine/tests/marketing/lifecycle.test.ts",
     "tools/website-flow.test.mjs",
