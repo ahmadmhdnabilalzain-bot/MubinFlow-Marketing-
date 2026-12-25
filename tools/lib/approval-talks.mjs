@@ -5,7 +5,7 @@
 // back to the answerer, and after three rounds to the manager above both.
 import fs from 'node:fs';
 import { LATER, settle, unsettled } from './talks.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, reasked } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -94,6 +94,18 @@ export async function raise(run, channel, seat, answerer, about, more) {
     && t.id.split(':')[1] === run.artifact).length + 1;
   return step(run, { id: `${channel}:${run.artifact}:${n}`, channel,
     asker: seat, to: answerer, question: about, ...more });
+}
+
+/** The unfinished talks a manager has already ruled on. */
+export const ruledTalks = (run) => heldTalks(run.talks, run.artifact)
+  .filter((t) => t.turns.some((x) => x.kind === 'ruling'));
+
+/** A ruled talk a side never confirmed: only that confirmation is asked,
+ * the bounded askings; nothing is read, reworked or made. */
+export async function confirmAgain(run, t) {
+  const afresh = reasked(t, run.now());
+  run.talks[run.talks.indexOf(t)] = afresh;
+  await step(run, afresh, { act: async () => LATER });
 }
 
 /** The answerer's own words on what is open, when the talk waits for
