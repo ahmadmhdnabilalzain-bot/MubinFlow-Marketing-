@@ -25,7 +25,6 @@ import {
   sameSignature, refuse, type CheckoutInput, type PayCode, type PayEvent,
   type PayPort, type R,
 } from "@payroll/marketing-signup";
-import { stripeHold } from "./hold";
 import { expireSession, paidSessions } from "./paid-sessions";
 
 export type HttpRequest = {
@@ -135,9 +134,6 @@ export function eventOf(body: string): R<{ event: PayEvent }, PayCode> {
   const kind = KINDS[String(e.type)];
   const o = asObj(asObj(e.data).object);
   const meta = asObj(o.metadata);
-  if (meta.hold === "1") {
-    return refuse("not-for-us", "A held request, not a paid order.");
-  }
   if (!kind || typeof e.id !== "string" || typeof o.id !== "string") {
     return refuse("not-for-us", "An event this product does not act on.");
   }
@@ -180,7 +176,6 @@ export function signatureOk(i: {
 export function stripePay(o: StripeOptions): PayPort {
   const http = o.http ?? liveHttp;
   return {
-    hold: stripeHold(o, http),
     paidSince: (sinceMs) => paidSessions(o, http, sinceMs),
     expire: (session) => expireSession(o, http, session),
     async create(i) {
@@ -249,7 +244,6 @@ PayCode> {
     ? msg.slice(0, 300) : `Stripe answered ${res.status}.`);
 }
 
-export { holdEventOf, holdForm, stripeHold } from "./hold";
 export { TEST_KEY } from "./launch-gate";
 export {
   choosePay, livePayOnly, PURPOSE, type PayChoice, type StripeSecrets,

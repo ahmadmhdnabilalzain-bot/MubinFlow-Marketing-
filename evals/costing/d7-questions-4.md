@@ -3,27 +3,6 @@
 Answer from the pack alone. Technical questions only. Levels: expert,
 selection (given a brief, which approach, why not the others).
 
-### D7-Q91 (expert)
-Source rule for other real-world services?
-
-Expected: The higher end of three dated UAE sources.
-
-File: playbooks/cost-field-work.md
-
-### D7-Q92 (expert)
-No source found?
-
-Expected: No line; ask.
-
-File: playbooks/cost-field-work.md
-
-### D7-Q93 (selection)
-One rate for every venue?
-
-Expected: No; a mall differs from a studio.
-
-File: playbooks/cost-field-work.md
-
 ### D7-Q94 (expert)
 Which party owns the check?
 
@@ -109,48 +88,6 @@ Expected: The schedule is the fee; the reseller's is a quote compared with a
 second.
 
 File: library/g5/check-a-supplier-quote.md
-
-### D7-Q106 (expert)
-Contingency by scope class?
-
-Expected: 5% known, 10% mixed, 15% open [judgment], or the P80 range.
-
-File: library/g5/cost-a-shoot-with-licences.md
-
-### D7-Q107 (expert)
-Does the agency cost sheet carry it?
-
-Expected: No (4ch).
-
-File: library/g5/cost-a-shoot-with-licences.md
-
-### D7-Q108 (selection)
-Licence-only request?
-
-Expected: Check the quote and the chain; not this playbook.
-
-File: library/g5/cost-a-shoot-with-licences.md
-
-### D7-Q109 (expert)
-Why is the contingency here and not on the cost sheet?
-
-Expected: This budget is kept apart; the sheet carries none (4ch).
-
-File: library/g5/production-budget-structure.md
-
-### D7-Q110 (expert)
-Trap with contingency?
-
-Expected: Spending it on a client change; a change is a new order.
-
-File: library/g5/production-budget-structure.md
-
-### D7-Q111 (selection)
-Fee on a supplier quote?
-
-Expected: No handling fee and no cost times a number on a quote.
-
-File: library/g5/production-budget-structure.md
 
 ### D7-Q112 (expert)
 What does the P80 range do on the agency sheet?

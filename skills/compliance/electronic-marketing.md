@@ -1,12 +1,10 @@
 Verified: 2026-12-06
 
 # Electronic marketing: SMS, calls, email, WhatsApp
-Advice only: not a service we sell.
 
-Load before drafting, scheduling or approving any unsolicited or
-promotional message sent to a UAE phone number or inbox. Scope: the
-channels a marketer controls. Consent in general: personal-data file;
-here only sending. [Choosing](electronic-marketing-choosing.md).
+Load before drafting, scheduling or approving any unsolicited or promotional
+message sent to a UAE phone number or inbox. Scope: the channels a marketer
+controls. Consent in general: personal-data file; here only sending.
 
 ## 1. Which instrument applies (check in this order)
 
@@ -154,12 +152,6 @@ Vendor checklist before the first send [judgment]:
   list.
 - Complaint contact at the vendor and the telco, named.
 
-Sender-ID registration with e& and du (formats, documents, NOC, the
-24 to 48 hour approval, consent upload) is in [SMS sender IDs and
-opt-out](sms-sender-ids-and-opt-out.md), read from the operators' own
-pages on 2026-12-14. Neither page states a fee or a full timeline:
-ask the SMS vendor for the current checklist in writing and plan weeks,
-not days [judgment].
 
 Classification trap: a "reminder" that includes a discount code is
 marketing. Test: if removing the offer leaves a message the customer
@@ -169,7 +161,8 @@ fastest route to a blocked sender ID [judgment].
 
 ## 5. Email
 
-- No UAE federal email-marketing statute or TDRA email annex was found in opened
+- No UAE federal statute on promotional email or TDRA email annex was found in
+  opened
   sources. Ask the client to put to TDRA or their lawyer whether the 2009 policy
   reaches a client's own list; until they answer, apply the working rule below.
   The 2009 policy defines electronic communications to include email and
@@ -213,15 +206,14 @@ Meta's policy [S39] (last updated 23 September 2026):
   gambling and cryptocurrency are on its restricted list; a clinic
   client's promotion by WhatsApp may be refused whatever the licence.
 
-The Resolution treats social-app marketing messages as telemarketing
+The Resolution treats social-app promotional messages as telemarketing
 [S31]. So a WhatsApp promotion needs the platform opt-in and the
 UAE-law basis, and Meta's rules do not replace either.
 
 ## 6b. WhatsApp platform changes (read 2026-12-10)
 
-These are Meta's platform rules, not UAE law. The rate card and cost
-model are in crm-email `frameworks/whatsapp-cost-model.md`;
-cite it for each change below.
+These are Meta's platform rules, not UAE law. Cite Meta's dated
+rate card for each change below.
 Meta's developer pricing and template pages were opened [S147][S149].
 - Service messages are charged again from 1 October 2026, after 1,000
   free a month per business phone number. With no payment method on
@@ -254,8 +246,7 @@ App push
   in the app's interface, and the app gives a way to opt out [S144].
 - Android 13 and later: an app sending notifications asks for the
   POST_NOTIFICATIONS runtime permission [S145].
-- Detail and build steps: app-marketing `push-and-in-app-messages.md`.
-  A UAE push promotion still needs the consent record in section 7.
+- A UAE push promotion still needs the consent record in section 7.
 
 ## 7. Evidence to keep (opt-in file)
 
@@ -285,7 +276,7 @@ the telco annex period [S34]) [judgment]. Log withdrawals with times.
 
 ## 10. Worked example: Rimal Roastery (fictional)
 
-Rimal has a 9,400-address email list on Klaviyo that has only ever
+Rimal has a 9,400-address email list that has only ever
 received a welcome email. The founder asks for a Friday 8 pm SMS to
 "everyone" with "20% off beans". Rimal holds no SMS opt-in list, and
 the email consents were never recorded for SMS.

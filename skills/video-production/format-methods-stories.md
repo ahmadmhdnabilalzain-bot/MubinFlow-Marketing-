@@ -39,8 +39,7 @@ grading and checks are our agents' work.
   the order's languages.
 - **Usual failure**: beautiful and empty, the brand absent until the
   end; fix: a brand fact in the first third and a change that the
-  viewer can name. Also over budget: tier 3
-  ([budgets-and-roles.md](budgets-and-roles.md)).
+  viewer can name.
 
 ## Founder or company story
 
@@ -70,8 +69,8 @@ grading and checks are our agents' work.
 - **Rules before steps**: (a) the customer is real and willing;
   nothing is scripted for them or invented, and no actor is presented
   as a customer; (b) written consent covering where, how long and
-  whether paid use is allowed, saved with date and link
-  ([ugc-and-rights.md](ugc-and-rights.md)); (c) no incentive hidden:
+  whether paid use is allowed, saved with date and link; (c) no incentive
+  hidden:
   a gift or payment is disclosed where the law or platform requires
   ([compliance](../compliance/SKILL.md)); (d) the customer sees and
   approves how their words are used; (e) regulated sectors: no
@@ -142,7 +141,7 @@ grading and checks are our agents' work.
   where moments pass once.
 - **Steps**: (1) Agent: the event run sheet, must-have moments and
   people, a shot list by time (arrivals, speaker, crowd, details,
-  closing); (2) Person: permits and venue permission, a consent
+  closing); (2) Person: venue permission, a consent
   notice for guests where required
   ([permits-and-consent.md](permits-and-consent.md)); (3) Person:
   camera operator and a second shooter, a sound feed; (4) Person: the client

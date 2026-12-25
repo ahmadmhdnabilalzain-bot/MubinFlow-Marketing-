@@ -18,37 +18,30 @@ For clients who are not marketers, use the nine plain questions in
 
 ## By service line
 
-Paid search: which services earn most margin; which areas you serve;
-what you refuse to take; call handling hours; any past account and
-its history; brand terms and who bids on them.
-Paid social: what makes someone trust you before buying; existing
-creative that worked; audiences already tested; how leads are
-followed up; who approves creative.
-SEO: pages that bring customers today; terms you want to own; site
-platform and who edits it; Arabic version status; past migrations.
-Social media content creation and scheduling: asked in an open briefing
-conversation after the form and the visual profile study, not from a
-fixed list (LEDGER 4ul, 4um): tone examples; what staff can appear on
-camera; the client's own photos and material; content you can show; any
-special offer this month and its price; music (none, no lyrics, calm,
-other); voiceover (male or female, language, and the dialect the client
-asks for, any Arabic dialect); approval needed per piece. Every piece is
-also shared as a story. The client connects each platform with one click.
-Social media ads management (its own form and workflow, LEDGER 4un, 4uo):
-which platforms (Meta, TikTok, Snapchat, LinkedIn, Google or YouTube, X);
-something in mind to promote, else the agency picks the offer and the
-aim; booking through Instagram or WhatsApp, so the right link goes on
-each ad; the reply sheet for comments and DMs: which details may be
-confirmed, such as the location. WhatsApp stays out. It makes no
-organic posts.
-Logo and brand kit: what stays of the current brand. Scheduling is part
-of social content. The former all in one and all in one plus full rework
-bundles are not sold: ask the banks of the services ordered.
-Email and CRM (advice only: not a service we sell): ask nothing; if the
-client raises it, say we do not run email.
-Web and CRO: where visitors leave (if known); form length; booking
-flow; payment methods; speed complaints; who can edit.
-Ecommerce: catalogue size; margins by product; stock and delivery
+Paid search: which services earn most margin; which areas you serve; what you
+refuse to take; call handling hours; any past account and its history; brand
+terms and who bids on them. Paid social: what makes someone trust you before
+buying; existing creative that worked; audiences already tested; how leads are
+followed up; who approves creative. SEO: pages that bring customers today; terms
+you want to own; site platform and who edits it; Arabic version status; past
+migrations. Social media content creation and scheduling: asked in an open
+briefing conversation after the form and the visual profile study, not from a
+fixed list (LEDGER 4ul, 4um): tone examples; what staff can appear on camera;
+the client's own photos and material; content you can show; any special offer
+this month and its price; music (none, no lyrics, calm, other); voiceover (male
+or female, language, and the dialect the client asks for, any Arabic dialect);
+approval needed per piece. Every piece is also shared as a story. The client
+connects each platform with one click. Social media ads management (its own form
+and workflow, LEDGER 4un, 4uo): which platforms (Meta, TikTok, Snapchat,
+LinkedIn, Google or YouTube, X); something in mind to promote, else the agency
+picks the offer and the aim; booking through Instagram or WhatsApp, so the right
+link goes on each ad; the reply sheet for comments and DMs: which details may be
+confirmed, such as the location. WhatsApp stays out. It makes no organic posts.
+Logo and brand kit: what stays of the current brand. Scheduling is part of
+social content. The former all in one and all in one plus full rework bundles
+are not sold: ask the banks of the services ordered. Web and CRO: where visitors
+leave (if known); form length; booking flow; payment methods; speed complaints;
+who can edit. Ecommerce: catalogue size; margins by product; stock and delivery
 limits; cash-on-delivery share and returns; marketplace listings.
 
 ## By sector

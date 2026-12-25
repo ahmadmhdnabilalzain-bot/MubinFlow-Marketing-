@@ -74,8 +74,7 @@ the owner's and the manager's asks.
    split studies behind such floors are from other markets), conversion
    when B is met, event amplification only after C. Hold one reserve
    (about 10 per cent) to a named date. Media is booked with
-   cancellation terms to match the gates
-   ([media buying brief](../frameworks/media-buying-brief.md)).
+   cancellation terms to match the gates.
    Done when the budget table sums to the client's figure.
 6. **Check the calendar.** Ramadan and Eid dates are estimates until
    announced ([UAE](../uae.md), [seasonality](
@@ -93,18 +92,14 @@ the owner's and the manager's asks.
    (nights x rate x commission rate). Set the allowable cost per booking
    from the mix of new and displaced bookings, and judge brand-term
    search on the lower number. Done when the arithmetic shows both.
-9. **Answer each stakeholder in one line:** yes, no, or yes with
-   changes, and why ([meeting craft](../frameworks/meeting-craft.md)).
-   Typical answers: a celebrity at a large fee, no unless a pilot with a
-   measure and a permit check passes ([creators](
-   ../frameworks/creator-programme.md)); a highway board for "the whole
-   city talking", no, reach is bought where booking demand is; a deep
-   agent discount, no (it cuts the rate the market learns, harms the
-   brand, and a price promotion needs its permit first, see
-   [promotions](../../compliance/promotions-and-competitions.md)), with
-   a value-add instead (credit, late checkout, a direct-only perk);
-   a guaranteed volume from a third party, no (no
-   refund term, no audience source).
+9. **Answer each stakeholder in one line:** yes, no, or yes with changes, and
+   why. Typical answers: a highway board for "the whole city
+   talking", no, reach is bought where booking demand is; a deep agent discount,
+   no (it cuts the rate the market learns, harms the brand, and a price
+   promotion needs its permit first, see
+   [promotions](../../compliance/promotions-and-competitions.md)), with a
+   value-add instead (credit, late checkout, a direct-only perk); a guaranteed
+   volume from a third party, no (no refund term, no audience source).
 10. **Measure direct against agent.** A holdout or geo split for direct
     versus agent mix, and one forecast (low, base, stretch) quoted by
     reference everywhere ([one forecast](

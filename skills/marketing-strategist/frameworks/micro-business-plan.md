@@ -7,12 +7,11 @@ advice.
 
 ## When to use
 
-A very small business (a home kitchen, a one-person service, a stall)
-with a budget under about AED 5,000 a month, orders by message, no
-tracking, and a list of wishes (followers, a website, a giveaway, a
-famous creator, "ads like the big ones"). The output is one page the
-owners can run themselves, in plain words. Shape: [playbook shapes](
-playbook-shapes.md), shape 6.
+A very small business (a home kitchen, a one-person service, a stall) with a
+budget under about AED 5,000 a month, orders by message, no tracking, and a list
+of wishes (followers, a website, a giveaway, "ads like the big ones"). The
+output is one page the owners can run themselves, in plain words. Shape:
+[playbook shapes]( playbook-shapes.md), shape 6.
 
 ## Step 1: name the constraint first
 
@@ -73,10 +72,6 @@ Worked: 90 repeat customers place about 65 per cent of orders. Actions:
   and tag-chains are the engagement trick the pack refuses
   ([named rejections](named-rejections.md)). Reshape: a referral gift
   with each order.
-- A famous creator: no; a fee larger than the month's contribution for
-  buyers the kitchen cannot bake for. A neighbourhood food creator
-  gifted a box is the owner's own act, with a permit check; we sell no
-  creator work until talent signs up.
 - A website: not yet; messages and the map listing carry the orders.
 - "Ads like the big ones": not in month 1. In month 2, a paid test of at
   most AED 500 to 900, with a pass line: cost per new customer at or
@@ -105,7 +100,7 @@ met.
 
 ## The one page
 
-Header: the constraint in one line. Then: what the money buys (the
-three actions, an optional AED 500 to 900 test in month 2), what it does
-not (followers, giveaway, famous creator, website), the arithmetic in
-three lines, the sheet, the re-read dates. Plain words, no jargon.
+Header: the constraint in one line. Then: what the money buys (the three
+actions, an optional AED 500 to 900 test in month 2), what it does not
+(followers, giveaway, website), the arithmetic in three lines, the sheet, the
+re-read dates. Plain words, no jargon.

@@ -33,12 +33,8 @@ a hand-in with a gate. Examples use invented UAE businesses.
 
 - [Atmos, binaural and downmix](atmos-binaural-and-downmix.md):
   beds, objects, binaural modes, the fold and its loudness.
-- [Cinema calibration](cinema-calibration.md): digital level
-  to sound pressure, the pink-noise file, the stage's sheet.
 - [File metadata](file-metadata.md): bext, time reference,
   loudness fields, iXML, and which edits drop them.
-- [Podcast and audiobook chain](podcast-and-audiobook-chain.md):
-  mono against dual-mono, per-speaker levels, the encode check.
 - [Audio description](../hearing-accessibility/audio-description.md):
   gaps, words that fit, the programme duck measured per line.
 
@@ -52,8 +48,6 @@ a hand-in with a gate. Examples use invented UAE businesses.
   Demucs run, silence maps, Whisper and aligners.
 - [Synthesis and sample sources](synthesis-and-sample-sources.md):
   FM sounds as code, open synths.
-- [Field recording](field-recording.md): brief, gain, check,
-  catalogue.
 - [Music and sound sources](music-sources.md): free
   libraries and the per-track licence check.
 - [UAE music rights and tariffs](uae-rights-tariffs.md):

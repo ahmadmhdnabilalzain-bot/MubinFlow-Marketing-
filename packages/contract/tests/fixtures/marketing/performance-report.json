@@ -17,10 +17,6 @@
         "version": 1
       },
       {
-        "artifact": "lifecycle-report",
-        "version": 1
-      },
-      {
         "artifact": "publishing-log",
         "version": 1
       }

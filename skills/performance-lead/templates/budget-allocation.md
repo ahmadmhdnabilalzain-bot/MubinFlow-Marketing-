@@ -55,9 +55,6 @@ first allocation, so it is named in `Built from` only when one exists.
   evidence, one target (a ROAS number or a CPA in AED), floor, ceiling
   in AED (a capped line's ceiling is its amount), low-base-high
   forecast in AED of revenue or leads, stop-loss and owner.
-- Owned channels (the client's own email, WhatsApp, SMS sends; not sold
-  by us): their media spend in AED and fees, or "Not known:" and who
-  finds it. Omit if the client runs none.
 - Test budget: AED and percentage (10 to 15 per cent).
 - Test plan: the tests to run (angles, formats, platforms), with the AED
   each; each test: hypothesis, decision rule, sample

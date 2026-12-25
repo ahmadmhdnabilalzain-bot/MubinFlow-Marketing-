@@ -102,26 +102,6 @@ Expected answer: Decline the promise; plan accuracy, structure and first-hand
 content, audited monthly.
 File: `frameworks/emerging-channels.md`
 
-### D38-Q16 (core)
-When may a business start a WhatsApp conversation?
-
-Expected answer: Only with an approved message template, after opt-in; free
-replies are allowed inside the 24-hour window.
-File: `frameworks/lifecycle-strategy.md`
-
-### D38-Q17 (expert)
-What does the 24-hour window do?
-
-Expected answer: It opens and resets with each user message and allows non-
-template replies.
-File: `frameworks/lifecycle-strategy.md`
-
-### D38-Q18 (selection)
-A list with no consent records: what is planned?
-
-Expected answer: Build opt-in first; plan nothing else for that list.
-File: `frameworks/lifecycle-strategy.md`
-
 ### D38-Q19 (core)
 Name two Google questions that test people-first content.
 

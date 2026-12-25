@@ -1786,6 +1786,42 @@
   "why": "being built; the test comes with it"
  },
  {
+  "id": "5di",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-services-only-five.md"
+  ],
+  "why": "being built; the tests come with it"
+ },
+ {
+  "id": "5dj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/packages.json"
+  ],
+  "why": "being built; the tests come with it"
+ },
+ {
+  "id": "5dk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/service-chats.json"
+  ],
+  "why": "being built; the tests come with it"
+ },
+ {
+  "id": "5dl",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "LEDGER.md"
+  ],
+  "why": "the fourth task of the night; built after the first three"
+ },
+ {
   "id": "5dh",
   "class": "rule",
   "grade": "partial",

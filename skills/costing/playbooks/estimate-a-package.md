@@ -37,11 +37,7 @@ durations, periods); the client's plan of post types if one exists; the
    then, for one of the two social packages only, show its told price
    ([price rule](../frameworks/price-rule.md)); work no margin. Done
    when the sheet shows USD, AED and the price or "price held".
-8. List the apart lines at cost, outside talent + 20% (4hp). Done
-   when each is quoted or "none".
-   A piece whose media is a shoot or a real-world service follows the
-   [field-work card](../frameworks/field-work-card.md); done when each
-   such line is its own line, outside the fixed-price total.
+8. List the apart lines at cost. Done when each is quoted or "none".
 9. Run the [checks](../checklists/cost-sheet-checks.md), then hand the
    sheet to the Managing Director and Operations Manager.
 
@@ -89,7 +85,7 @@ About forty minutes for a new package, ten for a mix change.
 
 ## Choosing
 - This playbook: a monthly social package with a plan of post types.
-  Does not fit: a standalone service (website, logo, kit), which runs
+  Does not fit: a single service (website, logo, kit), which runs
   [estimate from an inquiry](estimate-from-an-inquiry.md); a package
   over several periods with changing mix, which runs
   [multi-period](cost-a-multi-month-package.md).

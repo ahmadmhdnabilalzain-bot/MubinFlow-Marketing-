@@ -10,9 +10,9 @@ describe("the council's seats (LEDGER 4ly, 4db)", () => {
   const seats = marketingCouncilMembers("INT-council", { root });
   it("are an Opus creative director and two Sonnet seats (4na)", () => {
     expect(seats.map((s) => [s.id, s.vendor, s.model])).toEqual([
-      ["claude-opus-creative-director", "anthropic", "claude-opus-5-6"],
-      ["claude-sonnet", "anthropic", "claude-sonnet-5-6"],
-      ["claude-sonnet-web", "anthropic", "claude-sonnet-5-6"]]);
+      ["creative-director", "anthropic", "claude-opus-5-6"],
+      ["marketing-strategist", "anthropic", "claude-opus-5-6"],
+      ["web-developer", "anthropic", "claude-sonnet-5-6"]]);
   });
   it("all read the packs, and sit on two different models (4nb)", () => {
     expect(seats.every((s) => s.readsPacks === true)).toBe(true);

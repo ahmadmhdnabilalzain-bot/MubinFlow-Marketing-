@@ -5,9 +5,7 @@ Verified: 2026-12-14
 Read when a sound file goes to a broadcaster, a dubbing stage, a
 post house or an archive, or when "the timecode shifted", "the
 loudness tag is missing" or "the take names vanished" is the complaint.
-Naming and stems are in [stems and hand-off][stems-and-hand-off];
-the broadcaster's spec is in
-[broadcaster spec intake](../../playbooks/broadcaster-spec-intake.md).
+Naming and stems are in [stems and hand-off][stems-and-hand-off].
 This file is what the headers hold and how an edit can silently drop
 them. Social files need none of it.
 

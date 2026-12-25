@@ -23,15 +23,6 @@ uncoated; if the printer's page names ISO Coated v2, FOGRA39. The
 printer's written profile always wins.
 `library/f2/colour-and-proofs.md` [S5205][S5204].
 
-### F5 Size and thickness of a CR80 badge card?
-85.60 x 53.98 mm (ISO/IEC 7810 ID-1), usually 30 mil, about 0.76 mm.
-`library/f2/make-id-and-passes.md` [S5207][S5208].
-
-### F6 Where is a standard slot punch and what is kept clear?
-About 14.7 x 3.2 mm, 5 mm below the edge; text, photo and codes out
-of a 24.9 x 13.3 mm zone centred on that edge; makers differ, so use the
-supplier's figure. `library/f2/make-id-and-passes.md` [S5206][S5207].
-
 ### F7 Smallest positive foil line and foil type size?
 0.1 mm (0.28 pt) line; foil type 8 pt recommended, 7 pt the floor.
 `library/f2/finishes-reference.md` [S5211].
@@ -55,19 +46,6 @@ Pages / 2 x leaf caliper = 48 x 0.11 = 5.28 mm, plus any cover
 allowance. `library/f2/imposition.md`, `scripts/print-checks.mjs`
 [S5224][S5225].
 
-### F12 The federal UAE weekend, and Sharjah's?
-Saturday and Sunday for the federal government; Friday to Sunday in
-Sharjah. `library/f2/make-diaries.md` [S5220].
-
-### F13 Why does a diary carry a moon-sighting line beside Hijri holidays?
-Islamic holidays are fixed by moon sighting, so a printed date may move by
-a day. `library/f2/make-diaries.md` [S5221].
-
-### F14 The UAE bag ban: date, rule, and who confirms?
-From 1 January 2024 single-use bags under 50 microns of any material,
-paper included, are banned; the client confirms the emirate's current
-rule. `library/f2/make-labels-and-bags.md` [S5209][S5210].
-
 ### F17 Offset against digital crossover figures, and why they differ?
 Digital is cost-effective to about 500; newer presses 1,000 to 1,500;
 for letter colour pages toner against offset near 5,000 to 8,000. Size,
@@ -90,18 +68,12 @@ The gap between two trims holds both neighbours' bleeds; a smaller gap
 makes the bleeds overlap and the cutter shows the other job's colour.
 `library/f2/imposition.md`.
 
-### E3 (expert) Ghostscript ink_cov reports 81.3 71.8 71.8 90.8. Is TAC
+### E3 (selection) Ghostscript ink_cov reports 81.3 71.8 71.8 90.8. Is TAC
 315? What do you do?
 No. They are page averages; peak TAC is the highest sum at any point.
 Render a CMYK raster (`-sDEVICE=tiff32nc`), take the largest channel
 sum (400 for a 100/100/100/100 square) and compare with the printer's
 limit. `library/f2/colour-and-proofs.md`.
-
-### E4 (expert) Why odd weights in a voucher code check character?
-An odd weight is invertible mod 32, so a changed character always
-changes the sum; weights 1, 2, 3 let some changes pass (1,915 of 2,000
-caught in the run). It does not catch every swap of two characters.
-`library/f2/make-certificates-and-vouchers.md`.
 
 ### E5 (expert) `pdfinfo -box` shows five identical boxes. What does that
 mean and what do you do?
@@ -135,27 +107,17 @@ colour of the next job in its ink zone, and there is no press check or
 colour proof. Use a dedicated run or a digital proof.
 `library/f2/imposition.md`.
 
-### E12 (expert) A card has a contactless chip. Can you punch a slot?
-Only on cards made for it: the antenna can be damaged or disturbed;
-use the supplier's slot-ready stock or a clear holder.
-`library/f2/make-id-and-passes.md` [S5206][S5207].
-
-### E13 (expert) Contract proof on gloss for an uncoated job: what is
+### E13 (selection) Contract proof on gloss for an uncoated job: what is
 wrong?
 A proof must simulate the paper; gloss shows colour the uncoated sheet
 will never reach (dot gain, duller white). Ask for paper simulation or
 a proof on the real stock. `library/f2/colour-and-proofs.md`.
 
-### E14 (expert) A PMS orange is out of CMYK gamut and the job is digital.
+### E14 (selection) A PMS orange is out of CMYK gamut and the job is digital.
 What now?
 Digital simulates spot colours by a CMYK mix: ask the printer to print a
 swatch and approve the swatch, not the number; for exactness move to
 offset with a spot ink. `library/f2/colour-and-proofs.md`.
-
-### E15 (expert) Why print a card's QR code by the real module size test?
-A module under about 0.4 mm may not scan on the real stock; test on two
-phones and shorten the payload before enlarging the code.
-`library/f2/make-id-and-passes.md`, `frameworks/print-arithmetic.md`.
 
 ### S1 (selection) 150 invitations, each with a guest name and table
 number. Process?
@@ -169,25 +131,7 @@ Offset with a spot orange and a wet proof or press check. Not a CMYK
 build (dull); not a soft proof or digital proof alone; not digital
 (no spot ink). `library/f2/colour-and-proofs.md`.
 
-### S4 (selection) 2,000 glass honey jar labels kept in a fridge.
-Face stock?
-PP film or a varnished paper with a permanent or fridge adhesive,
-digital by the quantity point. Not uncoated paper: moisture and oil
-stain. `library/f2/make-labels-and-bags.md`.
-
-### S5 (selection) 400 teacher planners of 112 pages, used flat.
-Binding?
-Wire-o: flat opening, any count. Not stitched (above about 64 pages);
-not sewn (needs sections of 16 and does not open flat on a desk).
-`library/f2/make-diaries.md`.
-
 ### S6 (selection) A tender scores sustainability. Which print choice?
 FSC stock from a certified printer with the certificate in the bid,
 aqueous coat, no film lamination. Not a bare "eco" line; not
 soft-touch film. `library/f2/sustainable-print.md`.
-
-### S7 (selection) 5,000 identical event tickets, each with a number.
-Production?
-Offset with numbering by the printer, or digital with a code per
-ticket; random codes if copying is a risk. Not hand-typed numbers.
-`library/f2/make-certificates-and-vouchers.md`.

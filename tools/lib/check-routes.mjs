@@ -19,9 +19,6 @@ function shape(r, ctx) {
   if (!Number.isInteger(r.rounds) || r.rounds < 0) {
     out.push(`${at}: rounds is not a whole number`);
   }
-  if (r.id !== MARKETING && !list(r.services).includes('standalone')) {
-    out.push(`${at}: a route sold alone holds the standalone service`);
-  }
   for (const s of list(r.services)) {
     if (!ctx.serviceIds.has(s)) out.push(`${at}: service "${s}" is unknown`);
   }

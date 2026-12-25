@@ -87,7 +87,7 @@ describe("action (rule 4)", () => {
     expect(issuePath(MarketingAction, a)).toBe("allowedBy.by");
   });
   it("accepts protective for a protective class only", () => {
-    const ok = as({ classId: "pause-own-sends",
+    const ok = as({ classId: "stop-own-automation",
       allowedBy: { by: "protective" } });
     expect(issuePath(MarketingAction, ok)).toBe(null);
     const bad = as({ allowedBy: { by: "protective" } });

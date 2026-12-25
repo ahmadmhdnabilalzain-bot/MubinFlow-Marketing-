@@ -13,7 +13,7 @@ const OWN =
 const PACK = 'skills/logo-designer';
 const LIB = `${PACK}/library/j7`;
 const read = (p) => fs.readFileSync(p, 'utf8');
-const FRAMEWORKS = ['mockups', 'sonic-logo',
+const FRAMEWORKS = ['mockups',
   'naming-and-tagline-lockups', 'trade-mark-search', 'ai-marks',
   'cultural-review', 'custom-typeface', 'colour-meaning',
   'tools-open-vector'];
@@ -52,7 +52,10 @@ test('sources S8300 to S8322 are listed and cited', () => {
   const src = read(`${PACK}/sources.md`);
   const text = ALL.map((n) => read(`${LIB}/${n}.md`)).join('\n')
     + read(QS);
+  // retired with the sonic logo and signage (5di)
+  const gone = [8307, 8308, 8320, 19116];
   for (let i = 8300; i <= 8322; i++) {
+    if (gone.includes(i)) continue;
     assert.match(src, new RegExp(`^## S${i}$`, 'm'), `S${i} listed`);
     assert.match(text, new RegExp(`S${i}\\b`), `S${i} cited`);
   }
@@ -60,7 +63,7 @@ test('sources S8300 to S8322 are listed and cited', () => {
 });
 
 test('runs are stated and paid tools are marked for the owner', () => {
-  for (const n of ['sonic-logo', 'custom-typeface',
+  for (const n of ['custom-typeface',
     'tools-open-vector', 'colour-meaning', 'trade-mark-search']) {
     assert.match(read(`${LIB}/${n}.md`), /Run here/, n);
   }
@@ -112,7 +115,7 @@ test('index links every file and the router names the index', () => {
 test('the craft map marks the J7 topics as held', () => {
   const m = read('docs/assessment/craft-map/logo-designer.md');
   assert.equal((m.match(/Unit J7/g) || []).length >= 10, true);
-  for (const f of ['custom-typeface', 'colour-meaning', 'sonic-logo',
+  for (const f of ['custom-typeface', 'colour-meaning',
     'cultural-review', 'naming-and-tagline-lockups',
     'mockups', 'trade-mark-search', 'ai-marks', 'tools-open-vector']) {
     assert.ok(m.includes(`library/j7/${f}.md`), f);

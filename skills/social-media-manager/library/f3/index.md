@@ -9,16 +9,10 @@ Sources are S5300 to S5313 in the [sources](../../sources.md).
 
 ## Platform depth
 
-- [Facebook Groups and Events](facebook-groups-and-events.md): read to
-  set up, moderate or run a Group, Admin Assist, or an Event.
 - [LinkedIn depth](platform-linkedin-depth.md): read for Page roles,
   newsletters, document posts and employee advocacy.
 - [X depth](platform-x-depth.md): read for Lists, Communities, Spaces
   and long posts.
-- [Snapchat Lenses](snap-lenses.md): read when a client asks for a
-  Lens, a filter or Lens Studio limits.
-- [TikTok Shop and LIVE](tiktok-shop-and-live.md): read for TikTok
-  selling, LIVE rules, and whether Shop is open in the UAE.
 - [Meta Business Suite map](meta-business-suite-map.md): read for
   portfolios, Page roles, partner access and agency set-up.
 
@@ -32,8 +26,8 @@ Sources are S5300 to S5313 in the [sources](../../sources.md).
   video, or to diagnose where it loses people.
 - [Caption rules](caption-rules.md): read for caption length, the
   "more" cut, line breaks and two-language blocks.
-- [Podcast and audio clips](audio-clips.md): read to cut clips from a
-  talk, a LIVE, a Space or a video podcast.
+- [Audio and talk clips](audio-clips.md): read to cut clips from a talk, a
+  LIVE or a Space.
 - [Accessibility settings](accessibility-settings.md): read for alt
   text, captions, contrast and hashtag capitals on each post.
 

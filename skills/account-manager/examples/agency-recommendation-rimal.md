@@ -9,11 +9,9 @@
 - Version: v1, 2026-12-06
 - Author: `account-manager`
 - Status: signed off
-- Built from: `client-brief` v1; `research-dossier` v1;
-  `assessment-social` v1; `assessment-copy` v1; `assessment-design` v1;
-  `assessment-arabic` v1; `assessment-search` v1; `assessment-paid` v1;
-  `assessment-conversion` v1; `assessment-lifecycle` v1;
-  `assessment-website` v1
+- Built from: `client-brief` v1, `research-dossier` v1, `assessment-social` v1,
+  `assessment-copy` v1, `assessment-design` v1, `assessment-arabic` v1,
+  `assessment-search` v1, `assessment-paid` v1, `assessment-website` v1
 - Reviews: `marketing-strategist`: agree, 2026-12-06
 - Sign-off: `managing-director`, 2026-12-06
 
@@ -70,8 +68,6 @@
 
 ## Programme, first 90 days
 - Days 1 to 30
-  - A reorder reminder from your own store account: your task, not a
-    service we sell (lifecycle).
   - Arabic product pages: the six best sellers first (Arabic). Owner:
     `arabic-editor`. From the client: the roast notes in the order
     Layla prefers. Measured by: Arabic pages live and visits to them.
@@ -131,9 +127,8 @@
   site's speed for real visitors waits for the search console.
 
 ## What we advise against
-- A TikTok challenge and influencers now: the store cannot yet carry
-  new visitors to a second order, and we cannot promise what they
-  would bring.
+- A TikTok challenge now: the store cannot yet carry new visitors to a second
+  order. We sell no influencer work.
 - Any promise of freshness beyond the roast date you can keep.
 - Discounts to push cash on delivery: it adds refused parcels.
 - We will not guarantee a return, sales or ranking; we state targets

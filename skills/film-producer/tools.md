@@ -37,8 +37,7 @@ records what a plan must know of each tool so a shot row is possible.
 - Use: greybox previs: simple blocks, a camera set to a real focal
   length and a depth of field, and the move [S10]. The result is a
   frame or a short reference video the generation-specialist may use
-  for camera and layout (`generation-specialist`,
-  `frameworks/film-lessons.md`, section 1). Blender is also the
+  for camera and layout. Blender is also the
   finishing engine (`blender` pack; `film_finish`).
 - Settings that matter: the camera's focal length in mm or its field
   of view, its focal point and aperture for depth of field, the
@@ -79,56 +78,18 @@ records what a plan must know of each tool so a shot row is possible.
   discount. If the client asks for a cheaper variant after paying: the
   payment is final, the variant is a new order
   costed the same way (sheet / 0.9), priced by the owner and paid
-  first. A shoot is the shooter's price + 20% (4gc): see "A shoot"
-  below.
+  first.
 - `packages/delivery-profiles`: each destination's size, rate and
   loudness as data, and the file checker. The plan names a profile
   id, never a copied figure.
 - `packages/beat-gate`: the check that a piece beats the client's own
   and the rivals' work; it applies to the social workflow's pieces.
 
-## A shoot
+## Price lines
 
-No shoot can be ordered yet: not until enough talent is registered
-(4so). The working below is for that day. A booked shoot is priced from the
-shooter's own price lines, never from the cost sheet (4gc, 4fz).
-
-1. Take the shooter's own price lines for the request: session length,
-   per item, extras, travel, an added hour. Add them. Done when every
-   line the shooter quoted is in the sum and none is invented.
-2. The agency price is that sum plus 20% (4gc). Never cost times a
-   number (4ml): our own work is the owner's fixed price. Done when the quote
-   shows the sum, the 20% and the price.
-3. A new order that adds hours adds the shooter's line plus 20%.
-   It is paid first, like any new order.
-4. Permits, location fees and licences are pass-through lines at what
-   they cost, no margin (4ch). Ad spend is the client's own and is on
-   no line.
-5. A service with no set price takes the higher end of three dated UAE
-   sources (4fz); write the three dates beside the three figures.
-6. Read `scripts/price-lines.mjs <lines.json>`. Each line has a name, a
-   kind (sheet, generated, shoot, pass-through), a cost and an optional
-   qty. It returns the price per kind and the total. Done when the
-   total on the quote equals its output.
-
-Worked case (fictional, Bayt Rutab Dates, a Fujairah date farm): a
-two-session product shoot, a mall display fee and a generated end card.
-
-| Line | Kind | Shooter's cost, AED | Price, AED |
-|---|---|---|---|
-| Two sessions at 2,200 | shoot | 4,400 | 5,280 |
-| 24 items at 45 | shoot | 1,080 | 1,296 |
-| Prop stylist | shoot | 600 | 720 |
-| Travel to Fujairah, two days at 350 | shoot | 700 | 840 |
-| One added hour | shoot | 400 | 480 |
-| Mall display fee | pass-through | 1,200 | 1,200 |
-| End card, 3 kept shots at 18 / 0.9 = 20 | generated | 60 | 300 |
-
-The shooter's own price lines add to 7,180; plus 20% is 8,616. The
-fee passes through at 1,200. The end card is sheet 60, at the owner's price 300.
-The total is 10,116. If the client later adds an hour, the new order is
-400 x 1.2 = 480, paid first. Marking 7,180 up by a multiple is wrong for a
-shoot.
+Read `scripts/price-lines.mjs <lines.json>`. Each line has a name, a kind
+(sheet, generated, pass-through), a cost and an optional qty. Done when
+the total on the quote equals its output.
 
 ## The finishing and mixing tools
 

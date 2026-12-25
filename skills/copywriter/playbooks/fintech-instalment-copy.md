@@ -9,7 +9,7 @@ Verified: 2026-12-11
 
 A buy-now-pay-later or instalment product: sign-up, eligibility,
 checkout choice, plan confirmation, reminders, failed payment, the
-store listing and the launch page. Inputs: the product facts (number
+launch page. Inputs: the product facts (number
 of instalments, period, fees, caps, how approval works), the
 licence line the client's regulator requires, the approver, the frame
 list. Finance claims are checked against the compliance pack; you do
@@ -79,12 +79,8 @@ not give financial advice and you never say a product is compliant.
    State the address once (a noun or neutral form for a mixed
    audience). Check each string for direction and digits
    ([bidi](../frameworks/ux-writing-and-content-design.md)). Gloss.
-8. **Write the hero and the store listing** (the listing is advice
-   only: not a service we sell). The hero says the plan
-   and the cost in one line; the listing is written to the store's
-   limit (30 words in the brief; Apple's and Google's field limits
-   are in [platform specs](../../platform-specs/SKILL.md)). Done when
-   the fee is in the first half of the listing.
+8. **Write the hero.** It says the plan and the cost in one line. Done
+   when the fee is in the first half of the line.
 9. **Ask** the client for the licence line, the licensed entity, the
    approver of finance claims, the fee wording signed off and the
    date the terms were last changed.

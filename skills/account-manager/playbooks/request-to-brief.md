@@ -12,10 +12,10 @@ in [Brief standard](../checklists/brief-standard.md).
 
 ## Inputs
 
-Artifact ids consumed: `proposal` (Scope of work, Exclusions, Change control),
-`client-brief` (Goal, target, ceiling, lead definition; Baseline; Constraints
+Artifact ids consumed: the accepted order (scope, exclusions), `client-brief`
+(Goal, target, ceiling, lead definition; Baseline; Constraints
 and permits), `onboarding-pack` (Project setup and onboarding timeline),
-`resource-confirmation` (People and load, Start date), `roadmap-90d`,
+ `roadmap-90d`,
 `content-calendar`, `client-update`.
 
 `client-brief` (the baseline), the signed scope of work or proposal, the current
@@ -85,7 +85,6 @@ specialist who did not see the request could start from it alone.
 
 `work-request` (template linked above), plus the confirmation message to the
 client, which the client releases (release level, LEDGER 4a).
-
 
 ## Failure modes
 

@@ -108,10 +108,6 @@
           "when": "in-scope"
         },
         {
-          "artifact": "lifecycle-map",
-          "when": "in-scope"
-        },
-        {
           "artifact": "paid-media-plan",
           "when": "in-scope"
         }
@@ -176,10 +172,6 @@
       "person": "named-on-grant",
       "gesture": "Make a standing release no plan document creates.",
       "grants": [
-        {
-          "standing": "test-programme",
-          "person": "client"
-        },
         {
           "standing": "research-pull-rules",
           "person": "client"
@@ -249,13 +241,7 @@
       "starts": "after-charge",
       "refund": "none",
       "gesture": "Pay the full price after intake, before any concept.",
-      "note": "No cancellation and no refund of work in progress (LEDGER 4ea).",
-      "documents": [
-        {
-          "artifact": "service-plan",
-          "when": "in-scope"
-        }
-      ]
+      "note": "No cancellation and no refund of work in progress (LEDGER 4ea)."
     },
     "concepts": {
       "person": "client",
@@ -281,13 +267,6 @@
       "actions": [
         "hand-over-logo-files",
         "re-export-signed-off-logo"
-      ]
-    },
-    "status": {
-      "person": "client",
-      "gesture": "Read the written update on a paid order.",
-      "shows": [
-        "service-update"
       ]
     }
   }

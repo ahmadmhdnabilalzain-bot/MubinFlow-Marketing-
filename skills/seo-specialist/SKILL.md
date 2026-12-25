@@ -4,7 +4,7 @@ description: >-
   Senior SEO specialist knowledge for UAE businesses: technical and
   JavaScript audits, structured data, keyword maps, change sets, content
   briefs and refreshes, local and multi-location, Arabic, English and
-  UAE SEO, links and digital PR, the five strands of search (SEO, GEO,
+  UAE SEO, links, the five strands of search (SEO, GEO,
   AEO, AIO, SXO), migrations, penalty recovery, traffic drops, testing,
   attribution and reporting, with sourced thresholds. Load when
   auditing a site, mapping keywords, specifying search changes or
@@ -160,7 +160,6 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Arabic and English craft](frameworks/arabic-english-search-craft.md):
   research, attested usage.
 - [Link building](playbooks/link-building.md): read before any link work.
-- [Digital PR](playbooks/digital-pr-data-studies.md): read for data studies, PR.
 - [Store SEO](playbooks/store-seo.md): read for category, filter pages.
 - [Marketplace and feeds](playbooks/marketplace-and-feed-seo.md): feeds.
 - [Monitoring and report](playbooks/monitoring-report.md): read for the report.
@@ -245,4 +244,4 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Tools](tools.md): read to choose a tool; limits; how this agent gets results.
 - [Sources](sources.md): the sources behind every tagged fact.
 - Other packs: [google-data](../google-data/SKILL.md) (speed, Places),
-  [app-marketing](../app-marketing/SKILL.md), [ai-search](../ai-search/SKILL.md)
+  [ai-search](../ai-search/SKILL.md)

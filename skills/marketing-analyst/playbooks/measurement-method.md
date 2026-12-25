@@ -24,14 +24,12 @@ past test records, the decision and its owner.
    converting journeys. Experiment: the sample size fixed first. Done
    when each limit is passed or the plan changes. A failed limit is a
    finding, not a reason to run the tool anyway.
-   For a mix model write the spec first with
-   [mix model spec](../frameworks/mix-model-spec.md): parameters
-   against rows, collinearity, reverse causality, priors from tests.
+   For a mix model write down first: parameters against rows,
+   collinearity, reverse causality and priors from tests.
 4. **Fix the rules before running:** metric, minimum effect, stop date,
    and the sentence you will write for each outcome. Done when the
    rules are in the plan and unchanged by the result.
-5. **Run the tool** (`packages/mix-model`, `packages/lift`,
-   `packages/attribution`, `packages/experiment-stats`). If a tool is
+5. **Run the tool** (`packages/lift`, `packages/attribution`). If a tool is
    not in the runtime, say so and use the manual method in the
    measurement pack. Done when the output and its settings are saved
    with the report.
@@ -137,8 +135,7 @@ holdouts, on-off tests or an honest "not shown".
 - Holdout or on-off: fits a mid-size account with a stable baseline; a
   weak-evidence label travels with it.
 - Observational read: fits no test being possible; always labelled.
-- Mix model: fits several channels and a long history
-  ([mix model spec](../frameworks/mix-model-spec.md)).
+- Mix model: fits several channels and a long history.
 Choose the lowest rung that the volume, budget and lag allow.
 
 Sources: [S14137], [S14138].

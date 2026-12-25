@@ -9,7 +9,7 @@ line marked `[ ]` is a note: advice that never holds the document.
 You are not a reviewer of `agency-recommendation`, the quote: the
 strategist is its only reviewer. The account manager may consult you
 while drafting; you have no veto. You are the reviewer of
-`cost-model`. State your position in the first line: `agree` or
+cost sheet. State your position in the first line: `agree` or
 `change: <what and why>`. You judge what the agency can run, hold and
 keep safe; the managing director signs; the client then chooses a
 package and pays. You do not rewrite another discipline's content.
@@ -42,7 +42,7 @@ package and pays. You do not rewrite another discipline's content.
 10. [!] For a social-media client: two packages, 12 and 24 pieces per
        period, no VAT charged (package 1 listed as piece ids of package 2);
        each price is the table's, or `price not set yet`, never worked out
-       per client, and the signed `cost-model` shows the margin (a plan
+       per client, and the signed cost sheet shows the margin (a plan
        whose cost passes half its price is flagged to the MD).
 11. [!] The strategy, calendar and plans it rests on are signed; the
        quote promises nothing a plan does not hold.

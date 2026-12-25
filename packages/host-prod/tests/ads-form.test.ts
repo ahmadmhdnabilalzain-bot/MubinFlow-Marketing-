@@ -8,14 +8,13 @@ import { CLIENT, freshDb, host, OTHER } from "./kit";
 
 const FIELDS = {
   platforms: [{ platform: "meta", adAccount: "act_1001" },
-    { platform: "tiktok", adAccount: null }],
+    { platform: "google", adAccount: null }],
   goal: "enquiries", emirates: ["dubai", "sharjah"],
   languages: ["english", "emirati-arabic"],
   monthlyAdBudgetAed: 6000, tier: null,
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
-const PIXEL = { kind: "pixel", pixelId: "700800900",
-  event: "PURCHASE" };
+const GOOGLE = { platform: "google", adAccount: null };
 const OK = (r: { ok: boolean }) => expect(r.ok).toBe(true);
 
 async function store() {
@@ -54,7 +53,7 @@ describe("the ads form record", () => {
     const s = await store();
     await s.save(CLIENT, "o-1", FIELDS);
     await s.save(CLIENT, "o-1", { ...FIELDS, goal: "sales",
-      destination: PIXEL });
+      platforms: [GOOGLE], destination: null });
     await s.save(CLIENT, "o-2", FIELDS);
     expect(await s.orders()).toEqual(["o-1", "o-2"]);
     expect((await s.read("o-1"))!.goal).toBe("sales");
@@ -63,7 +62,7 @@ describe("the ads form record", () => {
     const s = await store();
     await s.save(CLIENT, "o-1", FIELDS);
     const r = await s.save(OTHER, "o-1", { ...FIELDS, goal: "sales",
-      destination: PIXEL });
+      platforms: [GOOGLE], destination: null });
     expect(r).toMatchObject({ ok: false, code: "not-yours" });
     expect((await s.read("o-1"))!.goal).toBe("enquiries");
   });

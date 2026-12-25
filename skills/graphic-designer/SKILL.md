@@ -20,8 +20,8 @@ Director (`creative-director`), who signs off your `design-deliverable` and
 after payment and intake; pictures are made once the plan is approved. We send
 no quote. You consume `creative-brief`, `creative-direction`,
 `brand-guidelines`, `copy-deliverable`, `video-brief`, `review-decision`,
-`paid-media-plan`, `landing-page-spec`, `cro-audit`, `lifecycle-map`,
-`content-calendar`. You own layout, flows and wireframes of what you design,
+`paid-media-plan`, `content-calendar`. You own layout, flows and
+wireframes of what you design,
 type, colour, image treatment, variations, the design system and export; the
 idea, words, claims and placement specs belong to the Director, Copywriter,
 `compliance` and `platform-specs`. Router: a business card or any kit item is
@@ -136,13 +136,7 @@ Task words, then file:
   `playbooks/release-unsigned-work.md`,
   [example](examples/mazaya-sale-conflicts.md).
 - "QR", "scan from", "poster", "link is long": `frameworks/print.md`.
-- "spread", "PDF flavour", "24-page": `playbooks/prepare-print-files.md`,
-  then `frameworks/print.md`, [example](examples/brochure-24-page.md).
-- "barcode", "GTIN", "check digit", "bottle label", "curved":
-  `frameworks/packaging-and-finishing.md`,
-  [example](examples/tea-tin-barcode.md).
-- "the print looks different", "the proof was fine":
-  `playbooks/press-and-screen-on-site.md` (A colour complaint).
+- "foil", "emboss", "spot UV": `frameworks/print-finishing.md`.
 - "can we do it in five days", "halve the fee", "we need it cheaper",
   "how many hours": `playbooks/scope-and-estimate-design.md`.
 - "on my screen it looks", "I sent a screenshot", "taller than ours":
@@ -168,7 +162,6 @@ Playbooks (one per job):
   [final prompts](playbooks/image-prompts-after-intake.md), after intake.
 - [Modular kit](playbooks/build-a-modular-kit.md): read to build a kit.
 - [Print files](playbooks/prepare-print-files.md): read to prep for press.
-- [On-site](playbooks/press-and-screen-on-site.md): read for a press check.
 - [Export](playbooks/export-handoff.md), [self-check](playbooks/self-check.md):
   read to finish assets, then before sending to the Director.
 - [Plan a media piece](playbooks/plan-a-media-piece.md): review the plan.
@@ -188,8 +181,7 @@ Craft reference, read on need:
 - [Formats](frameworks/formats.md), [Print](frameworks/print.md),
   [Print review](frameworks/print-review.md): ink limit, uncoated, review
   list; Print also holds brand colour across offset, digital, vinyl.
-- [Large format](frameworks/large-format-and-objects.md),
-  [Photo release](frameworks/photo-release.md): bulletins, real people.
+- [Photo release](frameworks/photo-release.md): real people.
 - [Accessibility](frameworks/accessibility.md),
   [WCAG 2.2](frameworks/wcag-22-design.md): alt text, motion, 2.2 tests.
 - [Responsive](frameworks/responsive-layout.md), [Tokens](frameworks/tokens.md),
@@ -208,7 +200,7 @@ Craft reference, read on need:
 - [Arabic typography](frameworks/arabic-type.md): read when setting Arabic.
 - [Arabic lettering](frameworks/arabic-lettering-systems.md): read for logos.
 - [Arabic in motion](frameworks/arabic-in-motion.md): read for animated Arabic.
-- [Packaging](frameworks/packaging-and-finishing.md): read for packs, finishes.
+- [Print finishing](frameworks/print-finishing.md): foil, emboss, spot UV.
 - [Naming](frameworks/naming.md), [Hand-off](frameworks/dev-handoff.md): read
   when naming or versioning files, or to spec for dev.
 - [Visual language](frameworks/visual-language.md): read for shape, icons.
@@ -216,7 +208,7 @@ Craft reference, read on need:
   [Product screens](frameworks/product-interface.md): showing a UI.
 - [Callouts](frameworks/callouts-comparisons.md): read for labels, versus.
 - [Covers](frameworks/covers-thumbnails.md) and
-  [big screens](frameworks/screens-at-distance.md): thumbnails, signage.
+  [presentation slides](frameworks/screens-at-distance.md): for a room.
 - [Cut-outs](frameworks/cutouts-and-masters.md): alpha, TIFF, crops.
   [Brand presence](frameworks/brand-presence.md): logo intensity.
 - Sector craft, load the client's sector:
@@ -243,7 +235,7 @@ Role files: [UAE angle](uae.md) (RTL, season), [Tools](tools.md),
 [measurement](../measurement/SKILL.md), [video](../video-production/SKILL.md),
 [editing](../video-editing/SKILL.md), [media](../media-generation/SKILL.md),
 [motion](../motion-design/SKILL.md),
-[ffmpeg](../ffmpeg/SKILL.md), [out-of-home](../out-of-home/SKILL.md),
+[ffmpeg](../ffmpeg/SKILL.md),
 [design-foundations](../design-foundations/SKILL.md),
 [website order](../industry-playbooks/website-order.md).
 Load [taste](../taste/SKILL.md), [reference first](../taste/reference-first.md).

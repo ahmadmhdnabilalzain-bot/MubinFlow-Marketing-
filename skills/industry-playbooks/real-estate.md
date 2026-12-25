@@ -1,9 +1,5 @@
 # Real estate: brokerages and developers
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-14 (permit facts); market figures read 2026-12-06.
 Read with [choosing a playbook](choosing-a-playbook.md)
 if the client is both broker and developer: the two buy differently.
@@ -81,9 +77,8 @@ if the client is both broker and developer: the two buy differently.
 - Each listing may be marketed by at most three licensed brokers [S34]:
   a fourth agent on the same unit is a stop case, and exclusivity
   becomes a sales argument with owners [judgment].
-- Other players: WhatsApp (first contact), Google Business Profile for
-  the agency, the developer's own site and sales gallery, and CRM
-  routing to the first available agent [judgment].
+- Other players: WhatsApp (first contact), Google Business Profile for the
+  agency, the developer's own site and sales gallery [judgment].
 
 ## The journey
 
@@ -98,11 +93,8 @@ if the client is both broker and developer: the two buy differently.
 
 ## Channels that carry the load, and the ones that waste money
 
-- Carry: portal listings; Google search on project names and area
-  terms; Meta lead and click-to-WhatsApp campaigns; a broker's own
-  contact database; developer co-op budgets [judgment].
-- App-first notes for property are in app-marketing uae-app-sectors.md,
-  through the [app-marketing](../app-marketing/SKILL.md) pack.
+- Carry: portal listings; Google search on project names and area terms; Meta
+  lead and click-to-WhatsApp campaigns; developer co-op budgets [judgment].
 - Waste: broad brand awareness video with no lead path; Meta lead forms
   with no phone verification (junk numbers inflate volume); boosting
   posts to a general audience; influencer posts with no permit. A
@@ -187,9 +179,9 @@ break-even rule, not forecasts; cost per lead rises as spend scales.
 - Medium, AED 50,000: about 1,560 leads, 140 viewings, 11 deals; two
   or three projects, retargeting, phone verification, the client's own call
   review.
-- Larger, AED 120,000: about 3,750 leads, 340 viewings, 27 deals on
-  paper; in practice the lead price rises, so treat as an upper bound.
-  Adds launch bursts, overseas campaigns, event support, CRM routing.
+- Larger, AED 120,000: about 3,750 leads, 340 viewings, 27 deals on paper; in
+  practice the lead price rises, so treat as an upper bound. Adds launch bursts
+  and overseas campaigns.
 - Abu Dhabi off-plan permits are charged per project per broker:
   about AED 25,000 for three months [S33][S35]. At AED 56,000
   commission, two projects cost AED 50,000 in permits, about one sale,

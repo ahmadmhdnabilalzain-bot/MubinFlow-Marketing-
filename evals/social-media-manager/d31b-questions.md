@@ -30,30 +30,6 @@ people who engaged, one each, opt-in honoured. Not a keyword bot.
 
 File: playbooks/platform-x.md
 
-### D31b-Q4 (expert)
-Why can a Channel not carry customer support?
-
-Expected: Followers cannot message; Channels are one-way, and the Business
-Platform has no Channel publishing endpoint.
-
-File: playbooks/platform-whatsapp.md
-
-### D31b-Q5 (expert)
-How do you quote WhatsApp costs safely?
-
-Expected: Keep the rate as a symbol, read Meta's page and the UAE rate card on
-the day, record the date; prices change on quarter days.
-
-File: playbooks/platform-whatsapp.md
-
-### D31b-Q6 (selection)
-One-way tips to opted-in followers versus bookings: which product for each?
-
-Expected: Tips: a Channel. Bookings and service questions: the Business
-Platform and the inbox.
-
-File: playbooks/platform-whatsapp.md
-
 ### D31b-Q7 (expert)
 What may a boosted story contain?
 
@@ -173,54 +149,6 @@ A trend tied to religion: adapt or skip?
 Expected: Skip.
 
 File: playbooks/trend-monitoring.md
-
-### D31b-Q22 (expert)
-How does paid use of a creator's Instagram post work technically?
-
-Expected: Partnership ads: the creator gives permission per post and the brand
-can restrict who may tag it with an approved-creator list; the contract clause
-is matched by a platform permission.
-
-File: playbooks/creator-and-ugc-programme.md
-
-### D31b-Q23 (expert)
-What is on the rights ledger?
-
-Expected: Per piece: organic rights and period, paid rights, platform
-permission and date, exclusivity, label check, takedown clause and expiry; a
-reminder 30 days before expiry.
-
-File: playbooks/creator-and-ugc-programme.md
-
-### D31b-Q24 (selection)
-Ad creative is the job: organic-only brief or paid periods first?
-
-Expected: Paid periods and platform permission first.
-
-File: playbooks/creator-and-ugc-programme.md
-
-### D31b-Q25 (expert)
-How do you compare vendor quotes?
-
-Expected: In one grid with the same lines (day rate, inclusions, revisions,
-delivery, licence, cancellation, travel) and on cost per usable finished
-piece.
-
-File: playbooks/production-vendors-and-budget.md
-
-### D31b-Q26 (expert)
-What contingency does the budget carry?
-
-Expected: 10 to 15 per cent.
-
-File: playbooks/production-vendors-and-budget.md
-
-### D31b-Q27 (selection)
-Fewer than three shoots a quarter: rent or buy?
-
-Expected: Rent.
-
-File: playbooks/production-vendors-and-budget.md
 
 ### D31b-Q28 (expert)
 What is the moment map?

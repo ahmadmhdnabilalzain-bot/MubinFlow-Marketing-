@@ -52,10 +52,10 @@ Resolution is at final size, so a 2 m wide banner at 100 dpi is 7,874 px
 wide. Design at 1:10 scale at 1,000 dpi equivalent where the tool
 allows, or at the printer's recommended scale.
 
-For outdoor boards, screens and facades see the out-of-home pack
-(`../out-of-home/SKILL.md`). Road-site rules (no video visible to
-drivers, content guidelines, Arabic above English on shopfronts) are in
-uae-media-buying `public-space-rules.md`.
+For outdoor boards, screens and facades, the road-site rules (no video visible
+to
+drivers, content guidelines, Arabic above English on shopfronts) come from
+the media owner's written specification.
 
 ## CMYK profiles
 
@@ -112,8 +112,7 @@ is a problem, because the extra pages become a loose 2-page leaf
   strip at the binding. Ask the printer for the loss; when it is not
   given, hold about 3 mm each side of the fold [judgment]. Keep faces,
   letters and prices out of that strip and extend the picture across
-  it, so nothing that matters falls in the loss. Worked example:
-  `../examples/brochure-24-page.md`.
+  it, so nothing that matters falls in the loss. 
 - Spine width: leaves times thickness, from the printer's sample, not a
   formula. 24 leaves of 150 gsm uncoated at about 0.18 mm give about
   4.3 mm before the cover [judgment]; the printer confirms.

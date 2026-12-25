@@ -133,8 +133,6 @@ panel is automated.
 To show which face leads for each holder, run steps 1 to 4 on the Arabic
 face for an Arabic-speaking holder and on the English face for an
 English-speaking one; each must put its own name first on its own face.
-Other items link here: [stationery](make-the-stationery.md)
-uses the same panel on a render.
 
 ## Decision points
 

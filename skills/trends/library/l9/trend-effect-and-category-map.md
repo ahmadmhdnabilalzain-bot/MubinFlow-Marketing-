@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 Read when a client asks "did riding it work?" or "what is our
 category doing?". Unit L9 (T3). The ride review forms stay in
-review-rides and review-ride-retention; the effectiveness-case shape is
+review-rides and review-ride-retention; the results note shape is
 in the document-shapes pack.
 
 Decision rule: claim an effect only against a comparison, with the

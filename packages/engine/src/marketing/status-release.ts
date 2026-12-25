@@ -96,23 +96,6 @@ function reopen(c: Ctx, m: Ours): Out {
     date: m.date });
 }
 
-/** A document with no signer carries its client approval in the release. */
-function carried(c: Ctx, m: Release): Out | null {
-  const own = c.entry.signOff === null && needsClient(c, m);
-  if (!own) {
-    return m.clientApproval === undefined ? null : no(
-      "client-approval-unexpected", "This release takes no client approval.");
-  }
-  if (m.clientApproval === undefined) {
-    return no("client-approval-not-given", "The release must carry the "
-      + "client's name, role, date and proof.");
-  }
-  const bad = badDate(c, m.clientApproval.date);
-  if (bad) return bad;
-  return m.date < m.clientApproval.date ? no("date-too-early",
-    "The release is dated before the client approval it carries.") : null;
-}
-
 /** The standing kinds that waive this document: the data's own list
  * from the lifecycle row, narrowed (never widened) by the facts. */
 function waived(c: Ctx): readonly string[] {
@@ -179,10 +162,11 @@ function checks(c: Ctx, m: Release): Out | null {
   if (marketingApprovalRequired(c.entry, c.facts.major) && !c.env.approval) {
     return no("approval-missing", "The approval is not there.");
   }
-  const bad = carried(c, m);
-  if (bad) return bad;
-  if (m.clientApproval === undefined && needsClient(c, m)
-    && !c.env.clientApproval) {
+  if (m.clientApproval !== undefined) {
+    return no("client-approval-unexpected",
+      "This release takes no client approval.");
+  }
+  if (needsClient(c, m) && !c.env.clientApproval) {
     return no("client-approval-missing", "The client has not approved.");
   }
   return badDate(c, m.date);
@@ -197,11 +181,10 @@ export function marketingRelease(c: Ctx, m: Release): Out {
 function release(c: Ctx, m: Release): Out {
   const bad = gate(c, m) ?? checks(c, m);
   if (bad) return bad;
-  const { kind: _kind, standingRelease, clientApproval, ...rest } = m;
+  const { kind: _kind, standingRelease, clientApproval: _none, ...rest } = m;
   const r = standingRelease === undefined ? rest : { ...rest, standingRelease };
   const patch: Parameters<typeof done>[1] = { status: "released",
     release: r };
-  if (clientApproval !== undefined) patch.clientApproval = clientApproval;
   return done(c.env, patch);
 }
 

@@ -39,7 +39,7 @@ client's brand wins over any season.
 ## Summer
 
 - Tone: indoor comfort, travel, value, family. Midday outdoor heat is a
-  real constraint (see [experiential](experiential-ideas.md)).
+  real constraint.
 - Trap: summer imagery of the beach for brands whose audience is away.
 
 ## Shopping festival and sale seasons

@@ -172,6 +172,17 @@ those opened again for this pack are listed.
   0.375 in at the fore edge above 32 pages; do not build creep
   compensation into the file, the imposition software shingles pages
 
+## S67
+- title: Envato Elements brochure templates (access record)
+- publisher: Envato
+- url: https://elements.envato.com/graphic-templates/brochure
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: not readable by agents: one ordinary browser load returned
+  403 and a "Just a moment" challenge, as its robots file did; stopped,
+  not solved, not waited out; nothing taken (ledger 4ee)
+
 ## S71
 - title: Arabic and Persian Layout Requirements
 - publisher: W3C Internationalization Working Group
@@ -376,61 +387,6 @@ those opened again for this pack are listed.
   maximum ink runs from 330 per cent (ISO Coated v2) to 220 per cent
   (newspaper profile)
 
-## S5206
-- title: ID card size, layout and artwork: CR80 templates
-- publisher: InstantCard
-- url: https://instantcard.net/card-layout-and-artwork/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: slot is 14.7 x 3.2 mm, 5 mm from the edge, keep-out 24.9 x
-  13.3 mm; bleed 1/16 in; keep 2 mm clear round an exposed chip; punch
-  only cards made for it when contactless
-
-## S5207
-- title: CR80 ID card size and specs
-- publisher: IDCoast
-- url: https://idcoast.com/guides/cr80-id-card-size-and-specs
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: ISO/IEC 7810 ID-1 nominal 85.60 x 53.98 mm; 30 mil (about
-  0.762 mm) PVC; slot 9/16 x 1/8 in, 3/16 in below the top edge; safe
-  area 0.1 in; a clear holder needs no slot
-
-## S5208
-- title: ID card size: 3.375 x 2.125 in
-- publisher: NameBadge
-- url: https://www.namebadge.com/learn/id-cards-printing/id-card-size-dimensions
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: CR80 is usually 30 mil (0.76 mm) thick and fits standard holders,
-  lanyards, slot punches and readers; page opened 2026-12-24 and its terms
-  found
-
-## S5209
-- title: UAE bans single-use plastic cups, straws, bags and food containers
-- publisher: Plastics News
-- url: https://www.plasticsnews.com/public-policy/sp-uae-single-use-plastic-ban-2026/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: from 1 January 2024 single-use bags of any material, paper
-  included, under 50 microns are banned; paper, wood, recycled plastics are
-  exempt as materials; exemptions include garbage, medicine and fresh-food
-  bags; page opened 2026-12-24 and its terms found
-
-## S5210
-- title: Abu Dhabi Emirate Single Use Plastic Policy
-- publisher: Environment Agency Abu Dhabi
-- url: https://www.ead.gov.ae/-/media/Project/EAD/EAD/Documents/KnowledgeHub/LawsandPolicies/en/SINGLEUSEPLASTICPOLICY313.pdf
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: the emirate has its own single-use plastic policy; read the current
-  text before any bag spec; page opened 2026-12-24 and its terms found
-
 ## S5211
 - title: Print FAQ: bleed, line weights, foil, letterpress, die cuts
 - publisher: Print Peppermint
@@ -522,27 +478,6 @@ those opened again for this pack are listed.
   are listed by Hijri date; Islamic holidays are determined by moon
   sighting
 
-## S5222
-- title: General food labelling requirements, Code of Practice 05 of 2019
-- publisher: Abu Dhabi Agriculture and Food Safety Authority
-- url: https://www.adafsa.gov.ae/CMS/Guidelines/Code%20of%20Practice%20No.%20(05)%20of%202019%20General%20Food%20Labelling%20Requirements.pdf
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: a food code of practice exists; validity dates are not written on
-  the Arabic sticker but on the original label (; the client reads the full
-  text); page opened 2026-12-24 and its terms found
-
-## S5223
-- title: United Arab Emirates: labeling and marking requirements
-- publisher: Export.gov (archived)
-- url: https://legacy.export.gov/article?id=United-Arab-Emirates-labeling-marking-requirements
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: labels in Arabic only or Arabic and English; Arabic
-  stickers are accepted (archived page, excerpt)
-
 ## S5224
 - title: Book spine width calculator
 - publisher: PrintNinja
@@ -596,64 +531,6 @@ those opened again for this pack are listed.
 - retrieved: 2026-12-13
 - tier: S
 - supports: 4 mils is exactly 0.004 in and 101.6 microns (mil x 25.4)
-
-## S5229
-- title: Imprint everything: a guide to printing methods
-- publisher: Promotion Select
-- url: https://www.promotionselect.com/blog/imprint-everything-a-guide-to-printing-methods
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: pad printing suits oddly shaped or rounded hard items such as
-  tumblers, glasses, pens; page opened 2026-12-24 and its terms found
-
-## S5231
-- title: Full-colour printed lanyards
-- publisher: Pinpops
-- url: https://www.pinpops.eu/en/sublimation-printed-lanyard/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: sublimation allows unlimited colours and gradients, the
-  dye infused into the fabric; stock widths 10, 15, 20 and 25 mm; the
-  maker publishes artwork instructions per width
-
-## S7901
-- title: Procurement Bylaws (English), 11 Dec 2024
-- publisher: UAE Ministry of Finance
-- url: https://www.mof.gov.ae/wp-content/uploads/2024/12/MoF-English-Procurement-Bylaws-11.12.2024.pdf
-- published: 2024-12-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: the tender documents state the delivery requirements, including the
-  details of the technical and financial offers; the document lists
-  dates, clarification route, evaluation criteria, scope and
-  deliverables (full text read)
-
-## S7902
-- title: Procurement Department: your guide to working with us (vendor guide)
-- publisher: Roads and Transport Authority, Dubai
-- url: https://www.rta.ae/links/tenders/vender-guide-2017-en.pdf
-- published: 2017
-- retrieved: 2026-12-14
-- tier: P
-- supports: one buyer's submission rule: first envelope the financial offer,
-  second the technical proposal with hard and soft copies, third the
-  bid bond and valid trade licence; an example of buyer-specific
-  packing (full text read, dated 2017)
-
-## S7903
-- title: UAE Tender Technical vs Financial Proposal: Keep the Evidence in the
-  Right Place
-- publisher: Labeeb
-- url: https://labeeb.ae/?p=13337
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: technical response covers method, people, timeline, quality controls
-  and evidence; financial response holds the price schedule in the
-  buyer's format; not every buyer uses two envelopes; the live tender
-  governs (page read)
 
 ## S7904
 - title: Abu Dhabi Government brand guidelines 2024
@@ -781,16 +658,6 @@ those opened again for this pack are listed.
   outdoor, vehicle, printed, electronic and billboard adverts; fees; a QR code
   is not on the page; opened again 2026-12-24
 
-## S7916
-- title: Events and activations
-- publisher: Dubai Department of Economy and Tourism
-- url: https://dubaidet.gov.ae/en/licences-and-permits/events-and-activations
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: a DET event permit page exists; ticketing registration was not in
-  the text read; opened again 2026-12-24
-
 ## S7917
 - title: Create a template; Save a Word document as a template
 - publisher: Microsoft Support
@@ -867,16 +734,6 @@ those opened again for this pack are listed.
 - supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
   it as [unverified] for: adverts carry a QR code from the Madmoun service
   that lets a buyer verify the permit (search excerpt read; secondary)
-
-## S10650
-- title: Ministerial Decision No. 243 of 2025 on the Electronic Invoicing System
-- publisher: UAE Ministry of Finance
-- url: https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-no.-243-of-2025-on-the-Electronic-Invoicing-System.pdf
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: structured electronic format; Article 7 data fields prescribed by
-  the Ministry; credit notes; storage in the State
 
 ## S10651
 - title: Create a Gmail signature
@@ -1043,16 +900,6 @@ those opened again for this pack are listed.
 - tier: S
 - supports: spine set by page count, paper stock and cover choice;
   a wrong spine leaves gaps or wraps artwork
-
-## S17207
-- title: International Article Number (EAN)
-- publisher: Wikipedia
-- url: https://en.wikipedia.org/wiki/International_Article_Number
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: GTIN-13 check digit is modulo 10 with alternating weights
-  3 and 1; last data digit has weight 3; quiet zone is required
 
 ## S34400
 - title: vCard Elements registry (properties, parameters, values)

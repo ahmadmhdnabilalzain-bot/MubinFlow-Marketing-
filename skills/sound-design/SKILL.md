@@ -59,8 +59,7 @@ automated listening check (`packages/audio-check`).
 ## Definition of done
 The sound-pass lists every voice, effect and music item with its asset
 and right; the mix meets the platform's loudness and peak, measured on
-the export; the voice stays 12 dB or more over the music in speech (a cinema
-trailer's Act III is the one 6 dB case: levels file);
+the export; the voice stays 12 dB or more over the music in speech;
 the muted film still carries its message; Arabic lines are reviewed by
 the `arabic-editor`; stems are named and referenced; the pre-hand-off
 checklist passes on evidence; what was not checked is stated.
@@ -106,10 +105,6 @@ Playbooks (one per job):
 - [Dub an Arabic film](playbooks/dub-an-arabic-film.md):
   read when a film needs a second-language voice, or for sign-offs,
   "who signs", "approvals for the dub".
-- [Radio and audio spot](playbooks/radio-and-audio-spot.md):
-  read for a sound-only spot on radio or streaming.
-- [Brand sound system](playbooks/brand-sound-system.md):
-  read for a sonic logo and the brand's sound rules.
 - [Cast a brand voice](playbooks/cast-a-brand-voice.md): read to
   choose one, to compare auditions or to write the client the result.
 - [Direct a voice take](playbooks/direct-a-voice-take.md):
@@ -137,10 +132,6 @@ Playbooks (one per job):
 - [Voice attestation test](playbooks/native-listener-test.md):
   read before an Arabic voice reaches a market, or for "native
   listener", "Gulf listeners", "test with listeners".
-- [Broadcaster and radio spec intake](playbooks/broadcaster-spec-intake.md):
-  read before any station, platform or venue master, and for "LED
-  wall", "venue screen", "frame rate" or "conform" (then
-  [spatial and delivery formats](frameworks/spatial-and-delivery-formats.md)).
 - [Foley and ADR request](playbooks/foley-and-adr-request.md):
   read when a sound must be recorded by a performer.
 - [Repair dialogue](playbooks/repair-dialogue.md):
@@ -152,8 +143,6 @@ Playbooks (one per job):
 - [Client feedback repair](playbooks/client-feedback-repair.md):
   read when a client says the sound is wrong, or sends points after
   delivery: "Classify every point" first.
-- [Cinema trailer sound](playbooks/cinema-trailer-sound.md):
-  read for a trailer or film that plays in a cinema.
 - [Live failure incident](playbooks/live-failure-incident.md):
   read when a film on air fails on loudness, licence or voice.
 
@@ -201,8 +190,6 @@ Frameworks:
   read for Atmos, spatial or many-destination delivery.
 - [Sound rights and consent](frameworks/sound-rights-and-consent.md):
   read for consent, music and disclosure.
-- [Trailer and theatrical sound](frameworks/trailer-and-theatrical-sound.md):
-  read for cinema acts, calibrated room, stems and the trailer ceiling.
 - [Gulf voice shortlist](frameworks/gulf-voice-shortlist.md):
   read, dated, to cast a Gulf-dialect voice a client asked for (never
   Emirati speech in an advert).
@@ -221,8 +208,6 @@ Templates, checklists, examples:
   read for a film with voice, music, effects.
 - [Home care Arabic spot](examples/sound-pass-daleel-arabic.md):
   read for an Emirati Arabic voice and a bed.
-- [Cinema trailer example](examples/cinema-trailer-sound-example.md):
-  read for a cinema cue sheet by frame.
 - [Live failure example](examples/live-failure-incident-example.md):
   read for an incident plan with gain arithmetic.
 - [Peak ledger example](examples/peak-ledger-showroom.md): a gain note.
@@ -233,7 +218,7 @@ Role files:
 - [Tools](tools.md): read when driving ElevenLabs or the edit suite.
 - [Sources](sources.md): read to check where a fact comes from.
 - [Sound craft](library/sound-craft/index.md): read for ADR, premix, repair,
-  masking, reverb, mastering, Atmos, cinema level, podcast, UAE music tariffs.
+  masking, reverb, mastering, Atmos, UAE music tariffs.
 
 Shared: [video-editing](../video-editing/SKILL.md) loudness;
 [video-production](../video-production/SKILL.md) captions;

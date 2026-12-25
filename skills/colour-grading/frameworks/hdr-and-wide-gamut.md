@@ -125,8 +125,7 @@ HDR only when none holds and the HDR conditions there are met.
 
 ## Dolby Vision: analysis and trims
 
-Read when a client says "Dolby Vision, nothing less". Cinema and wall
-numbers are in [cinema and HDR finishing](cinema-and-hdr-finishing.md).
+Read when a client says "Dolby Vision, nothing less".
 
 - Dolby Vision carries dynamic metadata. A pass analyses each shot
   (minimum, mid and peak of the PQ picture, "L1"), then optional trims

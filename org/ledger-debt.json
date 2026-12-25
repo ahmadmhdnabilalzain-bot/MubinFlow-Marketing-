@@ -1590,6 +1590,58 @@
   "added": "2026-12-25"
  },
  {
+  "id": "5di",
+  "grade": "partial",
+  "unit": "w-services",
+  "plan": [
+   "Only the five services left in the code, and the test for it."
+  ],
+  "files": [
+   "org/services.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dj",
+  "grade": "partial",
+  "unit": "w-services",
+  "plan": [
+   "The two packages at 12 and 24, everywhere they are read."
+  ],
+  "files": [
+   "org/packages.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dk",
+  "grade": "partial",
+  "unit": "w-services",
+  "plan": [
+   "The name, the platforms, a writer for each; no Pinterest."
+  ],
+  "files": [
+   "org/service-chats.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dl",
+  "grade": "partial",
+  "unit": "w-task-owners",
+  "plan": [
+   "Every task with one agent, and the test over the whole list."
+  ],
+  "files": [
+   "org/lifecycle/production.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5dh",
   "grade": "partial",
   "unit": "w-org-23",

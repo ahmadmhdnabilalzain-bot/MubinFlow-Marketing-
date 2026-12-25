@@ -30,9 +30,7 @@ verdict; otherwise ship "watch" or "skip" with the reason.
    ([semiotics](semiotics.md)); the sensitivity screen; send Arabic
    and heritage lines to the gulf-reader.
 6. Insight and action (30 minutes): [trend-to-insight](trend-to-insight.md);
-   format and sum ([trend-formats-and-paid](trend-formats-and-paid.md));
-   creator only as advice, not sold until talent signs up
-   ([creator-trend-partnership](creator-trend-partnership.md)).
+   format and sum ([trend-formats-and-paid](trend-formats-and-paid.md)).
 7. Measure plan (10 minutes): baseline and effect rung
    ([trend-effect-and-category-map](trend-effect-and-category-map.md)).
 8. Write the hand-in and the why-not line.

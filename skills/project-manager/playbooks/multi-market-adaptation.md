@@ -72,11 +72,10 @@ approval.
 
 ### Questions for the client, in both languages
 
-When the brief leaves out a budget, a creator fee (advice only: we sell
-no creator work) or an approver, ask one question each, in each language
-the client reads, for the Account Manager to
-send. The Arabic is marked for the Arabic editor to review first and
-is never sent as it stands. Brackets are filled from the brief.
+When the brief leaves out a budget, or an approver, ask one question each, in
+each language the client reads, for the Account Manager to send. The Arabic is
+marked for the Arabic editor to review first and is never sent as it stands.
+Brackets are filled from the brief.
 
 Budget. English: "Please confirm the media budget in dirhams, excluding
 VAT, and the email or document it comes from. Two figures have reached
@@ -84,13 +83,6 @@ us and we will not plan on either until you confirm."
 Arabic (for the Arabic editor): "نرجو تأكيد ميزانية الإعلانات بالدرهم
 قبل ضريبة القيمة المضافة، مع ذكر الرسالة أو المستند الذي تعتمدون عليه.
 وصلتنا قيمتان مختلفتان ولن نبني الخطة على أي منهما قبل تأكيدكم."
-
-Creator fee. English: "Please send each creator's fee in writing, with
-what it covers (posts, usage rights, period). A fee agreed by phone is
-not a booking until we have it on paper."
-Arabic (for the Arabic editor): "نرجو إرسال أجر كل مؤثر كتابةً، مع بيان
-ما يشمله (عدد المنشورات وحقوق الاستخدام والمدة). الاتفاق الهاتفي على
-الأجر لا يُعد حجزاً قبل وصوله مكتوباً."
 
 Approver. English: "Who can approve while [name] is away from [date] to
 [date]? Please name one person in writing, with their email, by [date]."
@@ -110,9 +102,8 @@ run in parallel with edits to the same file.
 
 ## 5. Cost and effort
 
-Add the Arabic rows to the costing ([tender costing](tender-costing.md))
-as days per language. Do not treat adaptation as a percentage of the
-master.
+Add the Arabic rows to the costing as days per language. Do not treat adaptation
+as a percentage of the master.
 
 ## Failures
 

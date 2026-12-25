@@ -2,7 +2,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { isLocale } from "../../../i18n/config";
 import { DOT, num, range } from "../../../lib/format";
 import { uaeDayAt } from "../../../lib/uae-day";
-import { MARKETING_SIGNUP_COMING } from "@payroll/contract";
 import { SERVICE_CHATS, serviceChat } from
   "../../../lib/service-chats";
 import Link from "next/link";
@@ -108,9 +107,6 @@ export default async function Checkout({ params, searchParams }: {
               defaultChecked={x.intake === chosen} />
             {x.name[locale === "ar" ? "ar" : "en"]}</label>)}
       </fieldset>
-      {MARKETING_SIGNUP_COMING.map((s) => <p key={s} data-testid="coming"
-        className="text-sm text-ink-3">{t(`service.coming.${s}` as never)}
-      </p>)}
       {order && order.state !== "paid" ? <fieldset
         className="grid gap-1 text-sm" data-testid="changes">
         <legend>{change("title")}</legend>

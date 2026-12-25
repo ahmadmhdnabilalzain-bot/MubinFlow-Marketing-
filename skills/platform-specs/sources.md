@@ -295,7 +295,7 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: Pinterest ad specs
+- supports: organic Pin ratio and title length
 
 ## S35
 - title: TikTok Auction In-Feed Ads
@@ -422,15 +422,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Gmail CSS limits, style block cap, dark theme handling
-
-## S49
-- title: Why is my email being clipped?
-- publisher: Klaviyo Help Center
-- url: https://help.klaviyo.com/hc/en-us/articles/115000591251
-- published: 2026-10-27
-- retrieved: 2026-12-06
-- tier: X
-- supports: Gmail clipping thresholds
 
 ## S50
 - title: Review and decrease the size of marketing emails
@@ -792,15 +783,6 @@
 - tier: P
 - supports: REC sizes, logo, headline, custom image limits
 
-## S90
-- title: Online video (OLV) ad specs
-- publisher: Amazon Ads
-- url: https://advertising.amazon.com/resources/ad-specs/dsp/video/online-video-ads
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: OLV length, bit rate, tags
-
 ## S91
 - title: Streaming TV and Prime Video ad specs
 - publisher: Amazon Ads
@@ -819,24 +801,6 @@
 - tier: P
 - supports: audio file, RMS and peak, companion image
 
-## S93
-- title: Sponsored Brands video creative
-- publisher: Amazon Ads
-- url: https://advertising.amazon.com/resources/ad-specs/sponsored-brands-video
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: SB video specs; UAE locale listed
-
-## S94
-- title: Desktop display ad specs
-- publisher: Amazon Ads
-- url: https://advertising.amazon.com/resources/ad-specs/dsp/desktop
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: DSP desktop sizes and weights
-
 ## S95
 - title: Mobile banner ad specs
 - publisher: Amazon Ads
@@ -854,24 +818,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: logo, headline, banner, carousel, video rules
-
-## S97
-- title: How to create a Brand Ads campaign
-- publisher: noon Ads Support
-- url: https://adsupport.noon.com/en/articles/10696604-how-to-create-a-brand-ads-campaign
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: brand ad formats, product counts
-
-## S98
-- title: How to create Brand Carousel ads
-- publisher: noon Ads Support
-- url: https://adsupport.noon.com/en/articles/14333605-how-to-create-brand-carousel-ads
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: carousel 3 to 20 SKUs, placement
 
 ## S99
 - title: How to create a Product Ads campaign
@@ -900,15 +846,6 @@
 - tier: P
 - supports: RSA counts, path limit
 
-## S102
-- title: ImageAdExtension data object
-- publisher: Microsoft Learn
-- url: https://learn.microsoft.com/en-us/advertising/campaign-management-service/imageadextension
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: image ratios, alt text
-
 ## S103
 - title: Audience ads
 - publisher: Microsoft Learn
@@ -926,15 +863,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: Apple image and video asset specs
-
-## S105
-- title: Ad placement options
-- publisher: Apple Ads Help
-- url: https://ads.apple.com/app-store/help/ad-placements/0081-ad-placement-options
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: four placements, country count
 
 ## S106
 - title: Create ad variations
@@ -1071,51 +999,6 @@
 - tier: P
 - supports: none read; handle character rules stay unverified
 
-## S121
-- title: 2023 MVM On Screen Advertising Rate Card UAE
-- publisher: Motivate Val Morgan (UAE cinema sales house)
-- url: https://motivatevalmorgan.com/wp-content/uploads/2023/08/2023-MVM-On-Screen-Advertising-Rate-Card-UAE.pdf
-- published: 2023
-- retrieved: 2026-12-10
-- tier: S
-- supports: UAE cinema material: one DCP per location, 1998 x 1080, 82 dB
-
-## S122
-- title: AdMatx audio guide, Anghami row (host unreachable from here)
-- publisher: AdMatx support
-- url: https://support.admatx.com/198814-Audio-Guide
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: X
-- supports: third-party note that Anghami is 20 seconds or under, no companion
-
-## S123
-- title: EBU R 128 loudness normalisation and permitted maximum level
-- publisher: EBU
-- url: https://tech.ebu.ch/docs/r/r128.pdf
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: -23 LUFS, -1 dBTP; short-form advert rule
-
-## S124
-- title: ITU-R BS.1770 loudness and true-peak meters
-- publisher: ITU
-- url: https://www.itu.int/rec/R-REC-BS.1770
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: meter basis for LUFS and dBTP
-
-## S125
-- title: DCM Cinema Production Requirements 2026 (UK)
-- publisher: DCM
-- url: https://www.dcm.co.uk/uploads/files/Production/DCM-Cinema-Production-Requirements-2026.pdf
-- published: 2026
-- retrieved: 2026-12-10
-- tier: S
-- supports: Leq(m) 82 dB check to ISO 21727 (UK, not UAE)
-
 ## S126
 - title: Use hashtags on Instagram
 - publisher: Instagram Help Center
@@ -1180,15 +1063,6 @@
 - supports: Smart Bidding Exploration, partner reporting, creator hub, AI Max
   updates
 
-## S818
-- title: News
-- publisher: Apple Ads
-- url: https://ads.apple.com/news
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Apple Search Ads is now Apple Ads
-
 ## S821
 - title: Performance Max campaigns specs and format requirements
 - publisher: Google Ads Help
@@ -1224,28 +1098,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: business name and logo assets; RSA limits
-
-## S825
-- title: 3GPP TS 23.040 V20.0.0, Technical realization of the Short Message
-  Service (SMS)
-- publisher: 3GPP
-- url: https://www.3gpp.org/ftp/Specs/archive/23_series/23.040/
-- published: 2026-09
-- retrieved: 2026-12-13
-- tier: P
-- supports: 140 octets per message; concatenated messages hold 153 default
-  alphabet characters or 67 UCS2 characters; up to 255 parts
-
-## S826
-- title: 3GPP TS 23.038 V19.0.0, Alphabets and language-specific information
-- publisher: 3GPP
-- url: https://www.3gpp.org/ftp/Specs/archive/23_series/23.038/
-- published: 2025-10
-- retrieved: 2026-12-13
-- tier: P
-- supports: GSM 7-bit default alphabet and extension table; Arabic cannot
-  be encoded in it and needs UCS2; each extension character reduces the
-  count by one
 
 ## S8804
 - title: Marketing API authorization and Access Tier
@@ -1438,29 +1290,6 @@
 - supports: 150 KB image limit; HTML5 ZIP 600 KB and 40 files; HTML5
   access gate; regional size table
 
-## S14476
-- title: Microsoft responsive search ads; Apple Ads creative assets and
-  placements
-- publisher: Microsoft Learn; Apple Ads
-- url: https://ads.apple.com/app-store/h/help/design-your-own-ads-with-creative-assets
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Apple 3:2 1920 x 1280 to 3840 x 2560; 91 and 90 countries;
-  Microsoft 3 to 15 headlines and 2 to 4 descriptions (learn.microsoft.com
-  responsivesearchad page)
-
-## S14477
-- title: Amazon Ads specs: Sponsored Brands video, audio, eCommerce
-- publisher: Amazon Ads
-- url: https://advertising.amazon.com/resources/ad-specs/sponsored-brands-video
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: video 6 to 45 s, resolutions, 500 MB, bitrate; audio 10 to 60
-  s with loudness targets; eCommerce creative up to 20 ASINs, video US
-  only as of June 2026
-
 ## S14478
 - title: About ads in AI-powered experiences in Google Search
 - publisher: Google Ads Help
@@ -1471,46 +1300,6 @@
 - supports: ads in AI Overviews and AI Mode in English in the United States
   and select English-speaking markets; eligible campaign types; matching;
   AI explainers; OpenAI help pages returned no text the same day
-
-## S14479
-- title: Spotify audio ad specs and creative guide
-- publisher: Spotify Advertising
-- url: https://ads.spotify.com/en-US/ad-specs/audio-ad-specs/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: file, bitrate, loudness -16 LUFS, true peak -2.0 dBTP, script
-  length, advertiser name, long-form ads; Careem Ads page careem.com/ads
-
-## S14480
-- title: noon Brand Ads setup
-- publisher: noon Ads Support
-- url: https://adsupport.noon.com/en/articles/10696604-how-to-create-a-brand-ads-campaign
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: brand name and headline in English and Arabic; fallback to
-  English when there is no Arabic name
-
-## S14481
-- title: UAE cinema rate card; EBU R 128; UK cinema production requirements
-- publisher: Motivate Val Morgan; European Broadcasting Union; DCM
-- url: https://tech.ebu.ch/docs/r/r128.pdf
-- published: 2026
-- retrieved: 2026-12-14
-- tier: P
-- supports: -23.0 LUFS target, 1.0 LU where not practical (live), 0.2 LU
-  measurement allowance; UAE rate card 1998 x 1080, Dolby Stereo 82 dB,
-  one DCP per location (2023 card); UK sheet Leq(m) 82 dB per ISO 21727
-
-## S14482
-- title: IAB DOOH creative specifications (section 4)
-- publisher: Interactive Advertising Bureau
-- url: https://www.iab.com/wp-content/uploads/2019/03/DOOHSection4.pdf
-- published: 2019-03
-- retrieved: 2026-12-14
-- tier: P
-- supports: poster and video file sizes, DPI, weights and loop lengths
 
 ## S14483
 - title: Advantage+ creative, get started (Marketing API)
@@ -1533,16 +1322,6 @@
 - supports: limits 250, 2,000, 10,000, 100,000, unlimited; 80 mps default,
   1,000 mps upgrade, 20 mps shared numbers; marketing on Cloud API
   stops 2027-10-13, new accounts from 2027-04-13
-
-## S14485
-- title: Gmail clipping; Gmail sender requirements
-- publisher: Klaviyo; Google Workspace Admin Help
-- url: https://help.klaviyo.com/hc/en-us/articles/115000591251
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: 102 KB desktop, 20 KB iOS, 75 KB other mobile; one-click
-  unsubscribe above 5,000 messages a day (support.google.com/a/answer/81126)
 
 ## S14486
 - title: Instagram content publishing; Google Ads account limits
@@ -1766,24 +1545,6 @@
 - tier: P
 - supports: single and multi-image formats, Learn more CTA only, one URL, UTM
   allowed
-## S16613
-- title: ResponsiveSearchAd data object (Campaign Management API)
-- publisher: Microsoft Learn
-- url: https://learn.microsoft.com/en-us/advertising/campaign-management-service/responsivesearchad?view=bingads-13
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: headline 30, description 90, Path1 and Path2 15 characters, domain
-  plus paths 67
-## S16614
-- title: Apple Ads available countries and regions
-- publisher: Apple
-- url: https://ads.apple.com/app-store/countries-and-regions
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: list of App Store countries and regions; United Arab Emirates
-  listed
 ## S16615
 - title: Lead Gen Form: specifications
 - publisher: LinkedIn Help
@@ -1802,34 +1563,6 @@
 - tier: P
 - supports: up to 12 fields; first name, last name, email preselected; custom
   questions required
-## S16617
-- title: Streaming TV and Prime Video ad specs
-- publisher: Amazon Ads
-- url: https://advertising.amazon.com/resources/ad-specs/dsp/video/streaming-tv-prime-video-ads
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: locale list that includes UAE; supply source availability varies by
-  locale
-## S16618
-- title: 3GPP TS 23.040 V18.0.0 (2024-05) technical realization of SMS
-- publisher: ETSI
-- url: https://www.etsi.org/deliver/etsi_ts/123000_123099/123040/18.00.00_60/ts_123040v180000p.pdf
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: 140 octet limit; concatenated short messages with 8-bit and 16-bit
-  reference numbers; user data header
-## S16619
-- title: 3GPP TS 23.038 V18.0.0 (2024-05) alphabets and language-specific
-  information
-- publisher: ETSI
-- url: https://www.etsi.org/deliver/etsi_ts/123000_123099/123038/18.00.00_60/ts_123038v180000p.pdf
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: GSM 7-bit default alphabet and extension table; UCS2 16-bit
-
 ## S20800
 - title: Post and share updates
 - publisher: LinkedIn Help
@@ -2568,16 +2301,6 @@
 - supports: synthetic and manipulated media policy; enforcement options; no AI
   label toggle on the page
 
-## S37209
-- title: How to create a partnership ad
-- publisher: Instagram Help Center
-- url: https://help.instagram.com/1168446653551639/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: partnership ad toggle, ad code, account-level permission,
-  identities, separate from branded content label
-
 ## S37210
 - title: IG User Media (updated 28 Sep 2026)
 - publisher: Meta for Developers
@@ -2588,27 +2311,6 @@
 - supports: alt_text image only, story container fields,
   branded_content_sponsor_ids, is_paid_partnership, is_ai_generated,
   collaborators
-
-## S37211
-- title: Create a partnership ad code to share with partners
-- publisher: Instagram Help Center
-- url: https://help.instagram.com/797201308253238
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: ad code, 2 partners at a time, archive behaviour, stop a code, Ad
-  Library
-
-## S37212
-- title: How to turn on the Commercial Content Disclosure setting in TikTok
-  (Jan 2026)
-- publisher: TikTok Ads Help
-- url: https://ads.tiktok.com/resources/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: disclose commercial content, Your brand vs Branded content, 60-day
-  authorisation, TikTok One
 
 ## S37220
 - title: Search Posts

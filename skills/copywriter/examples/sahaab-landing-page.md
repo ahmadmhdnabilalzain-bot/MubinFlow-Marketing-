@@ -4,8 +4,7 @@
 - Version: v1, 2026-12-06
 - Author: `copywriter`
 - Status: in review
-- Built from: `creative-brief` v1, `creative-direction` v1,
-  `landing-page-spec` v1, `keyword-map` v1
+- Built from: `creative-brief` v1, `creative-direction` v1, `keyword-map` v1
 - Reviews: `arabic-editor`: agree, 2026-12-06
 - Sign-off: `creative-director`, Not known: date, set when the creative
   director signs off after review
@@ -228,7 +227,7 @@ Every Arabic hook below goes through the Arabic gate (4me).
 ## Test plan
 - Not applicable: a single page for a single placement; a test needs
   traffic the clinic's budget cannot reach on one page. The
-  `cro-specialist` plans page tests from the `landing-page-spec`.
+  `cro-specialist` checks the built page before the client approves it.
 
 ## Self-check
 - Pre-handoff checklist: passed except the licence number and doctor names to

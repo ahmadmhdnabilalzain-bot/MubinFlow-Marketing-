@@ -1,9 +1,5 @@
 # Government and semi-government: federal, emirate and entity work
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-10. No fixture client sits here; the case is invented
 and labelled fictional. Creative judgement lives in the creative-director,
 copywriter and graphic-designer files named `frameworks/sector-government.md`.
@@ -70,13 +66,9 @@ copywriter and graphic-designer files named `frameworks/sector-government.md`.
 
 ## Channels and their roles
 
-- Owned and official: the entity site and app, the official social
-  accounts, SMS where consent or the service relationship allows.
-- Paid: search for service queries (people look for the service, not
-  the campaign); video and social for awareness; out-of-home and screens
-  for national occasions and safety messages; radio for commuters;
-  press for formal notices. Plan with `uae-media-buying`; creators only
-  with the permit chain in compliance.
+- Owned and official: the entity site and app, the official social accounts.
+- Paid: search for service queries (people look for the service, not the
+  campaign); video and social for awareness.
 - Partners: schools, community centres, employers, banks and retailers
   that reach people who do not follow government accounts.
 - Waste: a promotion dressed as national pride; a campaign that sends
@@ -132,7 +124,7 @@ copywriter and graphic-designer files named `frameworks/sector-government.md`.
 - AI visuals of leaders or national symbols: `ai-generated-content.md`.
 - SMS and email: `electronic-marketing.md`. Creators:
   `advertiser-and-creator-permits.md`.
-- Out-of-home sites: `outdoor-and-site-permits.md`.
+
 - Guidance for marketers, not legal advice; confirm with the entity.
 
 ## Worked case (fictional): Wadi Roads Authority renewal drive
@@ -144,10 +136,9 @@ before a deadline. All figures are assumptions [judgment].
   of 150,000 due vehicles = 19,500 extra online renewals.
 - Value: each online renewal saves a counter visit costing the entity
   AED 18 (its own number to confirm). Saving AED 351,000.
-- Ceiling: spend up to half the saving, AED 175,500, so AED 9 per extra
-  renewal. A media plan of AED 120,000 at 60 per cent of the gap closed
-  (11,700 renewals) is AED 10.3 each: over the ceiling; trim paid and
-  lean on SMS and the site.
+- Ceiling: spend up to half the saving, AED 175,500, so AED 9 per extra renewal.
+  A media plan of AED 120,000 at 60 per cent of the gap closed (11,700 renewals)
+  is AED 10.3 each: over the ceiling; trim paid and lean on the site.
 - Test: three emirate zones get the campaign, one holds out; read the
   renewal rate in each at day 14 and at the deadline.
 
@@ -155,8 +146,8 @@ before a deadline. All figures are assumptions [judgment].
 
 - Small, AED 30,000 to 80,000 a month: search, owned channels, one
   creative family, bilingual; fits a task order.
-- Medium, AED 150,000 to 400,000: add video, out-of-home and radio for
-  a campaign month, plus languages.
+- Medium, AED 150,000 to 400,000: add video for a campaign month, plus
+  languages.
 - Large, above that: national season, many approvers, partners,
   tracking study. Public budgets are set by the entity, not the agency.
 
@@ -182,5 +173,5 @@ before a deadline. All figures are assumptions [judgment].
 
 creative-director, copywriter and graphic-designer
 `frameworks/sector-government.md`; arabic-editor for every official
-line; account-manager for the approval chain; uae-media-buying for
-buying; measurement for uptake tests; compliance for symbols.
+line; account-manager for the approval chain; measurement for uptake tests;
+compliance for symbols.

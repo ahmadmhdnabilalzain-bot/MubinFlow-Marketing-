@@ -1,7 +1,7 @@
 # Playbook: check that phone numbers, URLs and QR codes resolve
 
 ## Trigger
-Any piece, film end card, design export or creator post that
+Any piece, film end card, design export or post that
 carries a phone number, a WhatsApp number, a web address, a short
 link, a QR code or a handle. Run it in the last step before a
 verdict, on the export that will be released, never the master.
@@ -50,8 +50,7 @@ link check if present.
    over a busy picture; a margin round it [S34] (four modules is the
    usual figure [unverified], read it from the client's spec); not
    cropped by any export's safe zone; large enough to scan from where
-   a viewer sits (for a screen shown at a distance, read the
-   out-of-home `glance-reading.md` rule). A QR on a video the viewer
+   a viewer sits  A QR on a video the viewer
    watches on the same phone cannot be scanned by that phone: ask for a
    tap link or a short URL as well. [judgment]
 7. **Record**: `pass: string equals sheet; contact test by <tool>,

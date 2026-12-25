@@ -15,7 +15,7 @@ Recommendations and decisions needed), `performance-dashboard`,
 `measurement-plan`.
 
 `client-report`, `performance-dashboard`, `measurement-plan`, the `client-brief`
-baseline and goals, last month's report, the `account-plan`, Performance Lead
+baseline and goals, last month's report, Performance Lead
 notes on what changed in campaigns, invoice and media-spend status.
 
 ## Steps

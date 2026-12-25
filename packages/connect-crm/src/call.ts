@@ -31,7 +31,7 @@ export const tidy = (s: unknown, max = 300): string =>
   String(s ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, max);
 
 const NAME: Record<Provider, string> = { hubspot: "HubSpot",
-  zoho: "Zoho CRM", klaviyo: "Klaviyo" };
+  zoho: "Zoho CRM" };
 export const nameOf = (p: Provider) => NAME[p];
 
 /** The client's key for a provider, opened for this call only. */

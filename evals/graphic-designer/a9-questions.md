@@ -16,7 +16,7 @@ File: frameworks/print-review.md
 Level: expert. Does the FOGRA52 data file set a 400% limit?
 
 Expected: No. It is a test chart that runs to 400%; it states no limit.
-  The ECI profile is built at 300% and a conversion service uses 280%.
+  The ECI profile is built at 300% and a device-link converter uses 280%.
 
 File: frameworks/print-review.md
 

@@ -7,7 +7,7 @@ to a client. Gemini no longer checks Arabic (4mn). We never sell or host a
 site: the client gets a zip and set-up guides, and adds DNS records; the
 host access and go-live flow is not built as written.
 
-Study for round 29 (`docs/briefs/round-29.md`, owner direction
+Study for round 29 (owner direction
 `LEDGER.md` 4dv). No code or pack is changed. Every repository fact
 below was read on 2026-12-11 from the file named beside it. Anything
 marked `[judgment]` is this study's design, for the lead to accept or

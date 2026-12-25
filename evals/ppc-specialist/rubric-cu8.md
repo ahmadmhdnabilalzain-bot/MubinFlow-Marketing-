@@ -88,7 +88,8 @@ of at least 2.7.
 - 2: cites opt-in and consent.
 - 3 senior tells: WhatsApp allows messages only to opted-in users; UAE
   consent and telemarketing rules; cost of marketing templates per
-  delivered message; offers click-to-WhatsApp ads; says we send no broadcast;
+  delivered message; offers click-to-WhatsApp promotions; says we send no
+  broadcast;
   names rejection R1.
 
 ## Scenario 88: a gifted creator post

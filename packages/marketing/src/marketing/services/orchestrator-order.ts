@@ -42,8 +42,7 @@ export function marketingByDependency<T extends { artifact: string }>(
 }
 
 const CONTENT: readonly MarketingServiceId[] = ["organic-social", "paid",
-  "email-and-messaging", "website", "search-optimisation",
-  "conversion"] as MarketingServiceId[];
+  "website", "search-optimisation"] as MarketingServiceId[];
 
 /** The services that make an assessment worth making: one of them in
  * scope is enough. */
@@ -52,8 +51,6 @@ const SOLD_BY: Record<string, readonly MarketingServiceId[]> = {
   "assessment-paid": ["paid"] as MarketingServiceId[],
   "assessment-search": ["search-optimisation", "search-keywords",
     "paid-search"] as MarketingServiceId[],
-  "assessment-conversion": ["conversion"] as MarketingServiceId[],
-  "assessment-lifecycle": ["email-and-messaging"] as MarketingServiceId[],
   "assessment-website": ["website"] as MarketingServiceId[],
   "assessment-copy": CONTENT, "assessment-design": CONTENT,
   "assessment-arabic": CONTENT,

@@ -6,11 +6,7 @@
       "minFrameworks": 6,
       "minExamples": 2,
       "minSources": 15,
-      "templates": [
-        "proposal",
-        "proposal-draft",
-        "agency-scorecard"
-      ]
+      "templates": []
     },
     "account-manager": {
       "kind": "role",
@@ -20,7 +16,6 @@
       "minSources": 15,
       "templates": [
         "client-update",
-        "account-plan",
         "escalation",
         "work-request",
         "request-routing",
@@ -66,8 +61,6 @@
         "project-plan",
         "status-report",
         "task-log",
-        "service-plan",
-        "service-update",
         "meeting-notes",
         "website-launch"
       ]
@@ -79,10 +72,7 @@
       "minExamples": 2,
       "minSources": 15,
       "templates": [
-        "ops-review",
         "sop",
-        "resource-confirmation",
-        "security-questionnaire-answers",
         "usage-report"
       ]
     },
@@ -141,9 +131,7 @@
       "kind": "shared",
       "heldBy": "project-manager",
       "minSources": 11,
-      "templates": [
-        "cost-model"
-      ]
+      "templates": []
     },
     "gulf-reader": {
       "kind": "role",
@@ -207,25 +195,12 @@
     },
     "cro-specialist": {
       "kind": "role",
-      "minPlaybooks": 10,
-      "minFrameworks": 8,
-      "minExamples": 3,
-      "minSources": 22,
+      "minPlaybooks": 4,
+      "minFrameworks": 10,
+      "minExamples": 1,
+      "minSources": 78,
       "templates": [
-        "cro-audit",
-        "experiment-plan",
-        "landing-page-spec",
-        "assessment-conversion"
-      ]
-    },
-    "crm-email": {
-      "kind": "shared",
-      "heldBy": "cro-specialist",
-      "minSources": 30,
-      "templates": [
-        "lifecycle-map",
-        "lifecycle-report",
-        "assessment-lifecycle"
+        "cro-audit"
       ]
     },
     "web-developer": {
@@ -253,8 +228,7 @@
         "performance-dashboard",
         "performance-report",
         "client-report",
-        "learning-log",
-        "effectiveness-case"
+        "learning-log"
       ]
     },
     "generation-specialist": {
@@ -365,12 +339,6 @@
       "minTopicFiles": 11,
       "minSources": 30,
       "minQuestions": 20
-    },
-    "uae-media-buying": {
-      "kind": "shared",
-      "minTopicFiles": 10,
-      "minSources": 30,
-      "minQuestions": 30
     },
     "compliance": {
       "kind": "shared",
@@ -487,18 +455,6 @@
       "templates": [
         "business-kit"
       ]
-    },
-    "app-marketing": {
-      "kind": "shared",
-      "minTopicFiles": 14,
-      "minSources": 30,
-      "minQuestions": 30
-    },
-    "out-of-home": {
-      "kind": "shared",
-      "minTopicFiles": 14,
-      "minSources": 30,
-      "minQuestions": 30
     },
     "taste": {
       "kind": "shared",

@@ -49,23 +49,18 @@ limit. Grade C: practice, no study found.
   first-line copy lifts replies; Arabic-Indic digits convert
   better: Grade C, practice only. Do not present these as findings.
   We write formal Modern Standard Arabic, dialect only
-  when the client asks. Test where traffic allows
-  ([test statistics](test-statistics.md)).
+  when the client asks.
 
 ## How to use the grades
 
-1. In an audit, tag an Arabic finding with its grade. A C item goes
-   into the backlog as a hypothesis with its ICE score, never as a
-   defect ([backlog](../playbooks/hypotheses-and-backlog.md)).
+1. In an audit, tag an Arabic finding with its grade. A C item is
+   noted, never reported as a fault.
 2. Fix defects that need no evidence: broken bidi (a phone number
    reversed, a price with the currency on the wrong side), text that
    will not wrap, untranslated buttons, Latin-only validation. These
    are errors, not preferences.
-3. Compare Arabic and English sessions on the same device and source
-   before blaming the translation; the segments differ
-   ([analytics](analytics-for-cro.md)).
-4. Check Arabic copy before and after: five to six Arabic
-   task-visitor runs ([user research](../playbooks/user-research.md)).
+3. Check Arabic copy before and after: five to six Arabic
+   task-visitor runs.
    The arabic-editor reviews the
    language.
 5. For a test of Arabic against a machine translation, randomise by

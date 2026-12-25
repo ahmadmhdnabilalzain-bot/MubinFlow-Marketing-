@@ -4,7 +4,7 @@
 - Version: v2, 2026-10-13
 - Author: `account-manager`
 - Status: released
-- Built from: `proposal-draft` v1, `roadmap-90d` v3, `work-request` v4
+- Built from: `roadmap-90d` v3, `work-request` v4
 - Sign-off: `managing-director`, 2026-10-13
 - Client approval: Hessa, managing partner, 2026-10-14, in the app
 - Release: `managing-director` agent, 2026-10-13, level 1

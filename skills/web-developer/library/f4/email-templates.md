@@ -4,8 +4,8 @@ Verified: 2026-12-13 (MJML, Google sender, Gmail CSS pages read; MJML
 compiled here).
 
 Use when: a site sends order, booking or lead emails (service mail) and needs
-the template built and tested. Newsletters and campaigns: Advice only: not a
-service we sell; never offer them. Domain records
+the template built and tested. We send no newsletters or
+campaigns and never offer them. Domain records
 (see [domains and DNS](../../playbooks/domains-dns-hosting.md)).
 
 Map: markup from "Build for the client you cannot see"; MJML from

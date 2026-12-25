@@ -152,8 +152,7 @@ fast subject reads as drift. Name speed in seconds, not adjectives.
 
 The video models take shot language as a crew uses it. See the
 `generation-specialist` file `frameworks/camera-and-motion-words.md`
-for the supported lexicon, and `frameworks/film-prompt-anatomy.md` for
-the order of a prompt. This file gives the translation.
+for the supported lexicon. This file gives the translation.
 
 - Focal length: write the effect and a lens name, not a number alone.
   "A wide 24 mm lens, deep focus, the table and window both sharp".

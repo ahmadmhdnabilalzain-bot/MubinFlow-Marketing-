@@ -33,7 +33,7 @@ function assessment(id: string, survey: { byKind: object[] },
   return s;
 }
 
-describe("the nine assessments carry the host's counts", () => {
+describe("the seven assessments carry the host's counts", () => {
   it("returns an assessment with no coverage or a count that is not "
     + "the host's, and takes the host's", async () => {
     const { r, survey } = await rig();

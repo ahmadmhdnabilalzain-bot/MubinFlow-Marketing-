@@ -46,7 +46,7 @@ final prompt is the one place a weak line costs a paid attempt.
 5. Check the set as a set: the pieces differ from each other as the
    series says, no two share a hook, and the language rotation
    follows the calendar. Done when the set was read side by side.
-6. Hand the lines to the project manager for the `cost-model` and
+6. Hand the lines to the project manager for the cost sheet and
    send each plan to the quality-reviewer, the one reviewer, with the
    Creative Director signing. Done when each plan is signed.
 7. After the client accepts, press generate from the signed plans.

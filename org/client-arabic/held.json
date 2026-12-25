@@ -29,6 +29,9 @@
    ]
   },
   "service-chats": {
+   "name.social-campaigns": [
+    "Paid ads management"
+   ],
    "name.logo": [
     "Logo, cards, signatures, stamps, letterhead ",
     "and presentation"
@@ -53,10 +56,66 @@
    ]
   },
   "app-start-ads": {
+   "platform.reddit": [
+    "Reddit"
+   ],
    "lawNote": [
     "UAE consumer law (Federal Law 15 of 2020, article 26) asks for ",
     "Arabic in adverts to consumers, with other languages beside it. ",
     "This is not legal advice. The choice is yours."
+   ],
+   "where": [
+    "For Facebook and Instagram enquiries or bookings (your own ",
+    "Page and instant form)"
+   ],
+   "googleNote": [
+    "On Google your ad is a search ad that sends people to your ",
+    "page. It promises no enquiry, booking or sale."
+   ],
+   "minimums": [
+    "The least your budget must give each platform: LinkedIn AED ",
+    "37 a day, Snapchat AED 5 a day."
+   ],
+   "choose": [
+    "Choose"
+   ],
+   "yes": [
+    "Yes"
+   ],
+   "no": [
+    "No"
+   ],
+   "needs.snapchat-profile.ask": [
+    "Your Snapchat Public Profile ID"
+   ],
+   "needs.snapchat-profile.help": [
+    "In Snapchat Business Manager, open Public Profiles, choose ",
+    "your profile and copy its ID."
+   ],
+   "needs.linkedin-page.ask": [
+    "Your LinkedIn Company Page ID"
+   ],
+   "needs.linkedin-page.help": [
+    "Open your Company Page as its administrator: the number in ",
+    "the page's address is its ID."
+   ],
+   "needs.linkedin-admin.ask": [
+    "Are you an administrator of that Company Page?"
+   ],
+   "needs.linkedin-admin.help": [
+    "If not, ask an administrator of the Page to add you as one."
+   ],
+   "needs.reddit-pixel.ask": [
+    "Does your Reddit ad account have a pixel?"
+   ],
+   "needs.reddit-pixel.help": [
+    "In Reddit Ads Manager, open Events Manager and create a pixel."
+   ],
+   "needs.reddit-profile.ask": [
+    "Does your Reddit ad account have a profile to post from?"
+   ],
+   "needs.reddit-profile.help": [
+    "In Reddit Ads Manager, add a profile."
    ]
   },
   "app-logo": {
@@ -1074,7 +1133,9 @@
    "step.website-film-script": [
     "read your film's script and approve it"
    ],
-   "step.hosting": ["get your finished files and hand-over guide ready"],
+   "step.hosting": [
+    "get your finished files and hand-over guide ready"
+   ],
    "documents-wait": [
     "Your website documents are ready. Read them and approve ",
     "them once, so we can carry on."
@@ -1734,48 +1795,6 @@
     "Say nothing if all is ready."
    ]
   },
-  "intake-email-and-messaging": {
-   "q.buyer": [
-    "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
-   ],
-   "q.today": [
-    "Before they come to you, what do those buyers use or do ",
-    "today?"
-   ],
-   "q.annoys": [
-    "What annoys them about doing it that way?"
-   ],
-   "q.proof": [
-    "What can you show for it? A review, a photo, a number or ",
-    "a finished job is enough."
-   ],
-   "q.notReady": [
-    "Is anything not ready yet that we must not talk about? ",
-    "Say nothing if all is ready."
-   ]
-  },
-  "intake-conversion": {
-   "q.buyer": [
-    "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
-   ],
-   "q.today": [
-    "Before they come to you, what do those buyers use or do ",
-    "today?"
-   ],
-   "q.annoys": [
-    "What annoys them about doing it that way?"
-   ],
-   "q.proof": [
-    "What can you show for it? A review, a photo, a number or ",
-    "a finished job is enough."
-   ],
-   "q.notReady": [
-    "Is anything not ready yet that we must not talk about? ",
-    "Say nothing if all is ready."
-   ]
-  },
   "app-client-job": {
    "held-step": [
     "We are on it: this step is waiting on our side"
@@ -2206,6 +2225,11 @@
    ],
    "slotMoved": [
     "The post \"{id}\" has a new time: {when} (Gulf time)."
+   ]
+  },
+  "platforms": {
+   "reddit": [
+    "Reddit"
    ]
   }
  }

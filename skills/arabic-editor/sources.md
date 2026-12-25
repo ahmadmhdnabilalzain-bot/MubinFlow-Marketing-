@@ -359,8 +359,7 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-11
 - tier: P
 - supports: UCS-2 as the alphabet for Arabic text; the joined-message
-  figures are in TS 23.040, see platform-specs sms-segments.md
-  (read with the GSM 03.38 summary, retrieved the same day)
+  figures are in TS 23.040
 
 ## S39
 - title: What is the effect of Unicode bidi controls in markup?
@@ -1299,7 +1298,7 @@ Every volatile fact in this pack cites one of these.
   the two scripts share a line or block
 
 ## S41001
-- title: Dubai out-of-home content technical manual, version 1.08
+- title: Dubai OOH content technical manual, version 1.08
 - publisher: Dubai Municipality
 - url: https://dmpmedia.dm.gov.ae/uploads/2026/10/DUBAI-OOH-Content-Technical-Manual.pdf
 - published: 2026

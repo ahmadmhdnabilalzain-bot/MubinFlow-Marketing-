@@ -2,7 +2,7 @@
 
 Use for install-to-value questions in UAE apps (delivery, banking,
 fitness, retail). Attribution partners and SKAN are in
-[app marketing](../../../app-marketing/attribution-partners.md).
+the ads pack's app ads files.
 
 Decision rule: judge acquisition by day-7 and day-30 retention and
 revenue per install of each install cohort, not by installs and cost

@@ -47,8 +47,7 @@ export const MET_BY = {
 
 /** The services whose orders buy those documents themselves. */
 const BOUGHT_BY = ['organic-social', 'paid', 'paid-social',
-  'paid-search', 'search-optimisation', 'email-and-messaging',
-  'conversion'];
+  'paid-search', 'search-optimisation', ];
 const websiteOnly = (order) =>
   !list(order.services).some((s) => BOUGHT_BY.includes(s));
 

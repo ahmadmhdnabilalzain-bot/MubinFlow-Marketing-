@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import {
-  MARKETING_FIXED_PRICES, MARKETING_NOT_OFFERED, MARKETING_NO_PRICE_TEXT,
+  MARKETING_FIXED_PRICES,
   marketingCheckFixedLine, marketingFixedPriceFils,
-  marketingMarginFlag, marketingTalentPriceFils,
+  marketingMarginFlag,
   marketingPieceApiMicros,
   marketingProposalPrice,
 } from "../../src/marketing";
@@ -53,19 +53,12 @@ describe("proposal price (4ml: never cost times a number)", () => {
     expect(r.ok && r.passThroughFils).toBe(5000);
     expect(r.ok && r.totalFils).toBe(r.ok ? r.fixedPriceFils + 5000 : 0);
   });
-  it("refuses an item not in the table: no price, the owner sets it",
-    () => {
-      const r = marketingProposalPrice({ rate, items: [{
-        item: "poster-print", pieces: [piece] }] });
-      expect(r).toMatchObject({ ok: false, code: "no-price" });
-      expect(!r.ok && r.message).toContain(MARKETING_NO_PRICE_TEXT);
-      expect(marketingFixedPriceFils("poster-print"))
-        .toMatchObject({ ok: false, code: "no-price" });
-    });
-  it("refuses what is not offered", () => {
-    expect(marketingProposalPrice({ rate, items: [
-      { item: "email-marketing" }] }))
-      .toMatchObject({ ok: false, code: "not-offered" });
+  it("refuses an item not in the table as no service", () => {
+    const r = marketingProposalPrice({ rate, items: [{
+      item: "poster-print", pieces: [piece] }] });
+    expect(r).toMatchObject({ ok: false, code: "not-a-service" });
+    expect(marketingFixedPriceFils("poster-print", true))
+      .toMatchObject({ ok: false, code: "not-a-service" });
   });
   it("refuses bad input", () => {
     expect(marketingProposalPrice({ rate, items: [] }))
@@ -82,8 +75,8 @@ describe("proposal price (4ml: never cost times a number)", () => {
 
 const table = JSON.parse(readFileSync(
   new URL("./frozen-prices.json", import.meta.url), "utf8")) as {
-  items: { id: string; price: number }[]; notOffered: string[];
-  talentMultiplier: number; vat: string;
+  items: { id: string; price: number }[];
+  vat: string;
 };
 
 describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
@@ -92,7 +85,6 @@ describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
       [i.id, i.price]));
     expect(MARKETING_FIXED_PRICES).toEqual(fromFile);
     expect(table.vat).toBe("none");
-    expect([...MARKETING_NOT_OFFERED]).toEqual(table.notOffered);
     expect(table).not.toHaveProperty("otherMultiplier");
   });
   it("accepts the fixed amount, refuses any other amount", () => {
@@ -104,10 +96,10 @@ describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
       }
     }
   });
-  it("refuses email and WhatsApp at any amount", () => {
-    for (const id of MARKETING_NOT_OFFERED) {
+  it("refuses anything outside the table at any amount", () => {
+    for (const id of ["newsletter", "message-campaign", "paid-ads"]) {
       expect(marketingCheckFixedLine(id, 100_000))
-        .toMatchObject({ ok: false, code: "not-offered" });
+        .toMatchObject({ ok: false, code: "not-a-service" });
     }
   });
   it("says what the pack says: no VAT, no hosting in the table", () => {
@@ -120,32 +112,10 @@ describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
   });
 });
 
-describe("talent at x 1.2 (4hp, 4fz)", () => {
-  it("is the same rate at every payout, no bands", () => {
-    for (const aed of [300, 500, 2500, 5000, 10000, 20000]) {
-      expect(marketingTalentPriceFils(aed * 100)).toBe(aed * 120);
-    }
-    expect(table.talentMultiplier).toBe(1.2);
-  });
-  it("joins the quote total for every talent type", () => {
-    const talent = ["ugc creator", "photographer", "videographer"].map(
-      (label) => ({ label, payoutFils: 100_000 }));
-    const r = marketingProposalPrice({ rate, items: [], talent });
-    expect(r.ok && r.talentFils).toBe(360_000);
-    expect(r.ok && r.totalFils).toBe(360_000);
-  });
-  it("refuses a talent line with no label or a bad amount", () => {
-    expect(marketingProposalPrice({ rate, items: [], talent: [
-      { label: " ", payoutFils: 100 }] })).toMatchObject({ code: "bad-line" });
-    expect(marketingProposalPrice({ rate, items: [], talent: [
-      { label: "x", payoutFils: -1 }] })).toMatchObject({ code: "bad-line" });
-  });
-});
-
 describe("nothing outside the table is guessed (4ml)", () => {
-  it("an item not in the table has no price", () => {
+  it("an item not in the table is no service", () => {
     expect(marketingCheckFixedLine("poster-print", 100))
-      .toMatchObject({ ok: false, code: "no-price" });
+      .toMatchObject({ ok: false, code: "not-a-service" });
   });
 });
 

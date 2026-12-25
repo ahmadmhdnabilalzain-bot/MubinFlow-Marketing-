@@ -96,8 +96,7 @@ frame rates and whether it resamples; apply by reading
 that divides the refresh rate. A venue master is made for that venue,
 never converted from another master; the beat grid and cue frames are
 re-derived. A speed change moves the pitch: ratio, cents and tempo
-are stated. Steps and an example:
-[broadcaster spec intake](../playbooks/broadcaster-spec-intake.md).
+are stated. 
 
 ## Decision points
 

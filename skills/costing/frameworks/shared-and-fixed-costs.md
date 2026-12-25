@@ -1,7 +1,7 @@
 # Shared and fixed costs
 
-Use for costs that are not made by one client's posts: Cloudflare
-relays and hosting, platform subscriptions and monthly minimums.
+Use for costs that are not made by one client's posts: Cloudflare relays,
+platform subscriptions and monthly minimums.
 
 ## The rule
 Allocate each shared monthly cost to a client by an equal share across
@@ -13,11 +13,9 @@ the card shows each at its monthly figure.
 - Cloudflare Workers Paid plan: USD 5 a month for the account, plus
   request and CPU overage after the included 10 million requests and
   30 million CPU ms [S9]. The Gemini and Google relays run on it.
-- Hosting for the client's reports and pages: at the account's
-  monthly cost, from the invoice.
-- Allocation on sheets: the Workers Paid plan, USD 5 a month [S9],
-  shared equally by the active clients; with 10 active clients, USD
-  0.50 each. Hosting is added from the invoice when it exists.
+
+- Allocation on sheets: the Workers Paid plan, USD 5 a month [S9], shared
+  equally by the active clients; with 10 active clients, USD 0.50 each.
 
 ## Steps
 1. Read the last full month's invoices for the shared services.
@@ -28,9 +26,8 @@ Done when the line names the invoice month and the client count.
 ## Monthly lines over a project term
 For a project of a few weeks, sort every shared line into one kind
 and say the kind on the sheet:
-- **(a) Flat plan, billed per month started** (hosting, a plan fee):
-  count the whole calendar months the project touches, because the
-  provider bills whole months.
+- **(a) Flat plan, billed per month started** (a plan fee): count the whole
+  calendar months the project touches, because the provider bills whole months.
 - **(b) Usage-priced** (relay requests, CPU milliseconds): count by
   use, shared on the use; never multiply by months.
 - **(c) Per-project one-off**: once, at its invoice.

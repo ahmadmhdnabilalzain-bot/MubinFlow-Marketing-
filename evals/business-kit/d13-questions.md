@@ -69,28 +69,6 @@ Expected: At least 60 per cent.
 
 File: playbooks/make-the-stationery.md
 
-### Q16
-Level: expert. Client asks for VAT calculated in the template. Answer?
-
-Expected: Refuse; give plain fields and leave tax logic to the finance tool.
-
-File: playbooks/make-invoice-and-quotation.md
-
-### Q17
-Level: senior. Selection: a client on a finance system. Word template or a
-layout brief?
-
-Expected: A layout brief; the system makes the document.
-
-File: playbooks/make-invoice-and-quotation.md
-
-### Q18
-Level: basic. Why keep quotation and invoice separate?
-
-Expected: Their terms differ; one file risks the wrong wording.
-
-File: playbooks/make-invoice-and-quotation.md
-
 ### Q19
 Level: senior. Selection: a bilingual room. One deck or two?
 

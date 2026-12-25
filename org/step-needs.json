@@ -191,9 +191,6 @@
   "write-doc"
  ],
  "artifacts": {
-  "proposal-draft": [],
-  "proposal": [],
-  "security-questionnaire-answers": [],
   "client-brief": [
    "read-intake",
    "read-web",
@@ -206,7 +203,6 @@
   "onboarding-pack": [
    "read-intake"
   ],
-  "resource-confirmation": [],
   "arabic-brand-sheet": [],
   "assessment-social": [
    "survey-site",
@@ -235,15 +231,6 @@
    "survey-site",
    "platform-figures"
   ],
-  "assessment-conversion": [
-   "survey-site",
-   "see-web",
-   "walk-app"
-  ],
-  "assessment-lifecycle": [
-   "survey-site",
-   "platform-figures"
-  ],
   "assessment-website": [
    "survey-site",
    "see-web",
@@ -255,7 +242,6 @@
    "see-web"
   ],
   "agency-recommendation": [],
-  "cost-model": [],
   "research-dossier": [
    "read-web",
    "see-web",
@@ -346,11 +332,8 @@
   ],
   "cro-audit": [
    "see-web",
-   "walk-app",
-   "platform-figures"
+   "walk-app"
   ],
-  "experiment-plan": [],
-  "landing-page-spec": [],
   "landing-page-build": [
    "build-site",
    "check-site",
@@ -403,7 +386,6 @@
   "website-launch": [
    "ask-release"
   ],
-  "lifecycle-map": [],
   "optimisation-plan": [],
   "learning-log": [],
   "performance-dashboard": [
@@ -424,22 +406,13 @@
    "ad-maths",
    "watch-spend"
   ],
-  "lifecycle-report": [
-   "platform-figures"
-  ],
   "client-report": [
    "platform-figures"
   ],
-  "effectiveness-case": [],
   "client-update": [],
-  "account-plan": [],
   "escalation": [],
-  "ops-review": [],
   "usage-report": [],
   "sop": [],
-  "agency-scorecard": [],
-  "service-plan": [],
-  "service-update": [],
   "logo-brief": [],
   "logo-routes": [
    "make-picture",

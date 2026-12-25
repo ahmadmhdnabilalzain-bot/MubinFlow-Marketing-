@@ -7,9 +7,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { check, blurPx } from '../skills/compositing/scripts/comp-check.mjs';
 
-const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
-
 const PACK = 'skills/compositing';
 const LIB = path.join(PACK, 'library/h5');
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -18,7 +15,7 @@ const lib = (n) => read(path.join(LIB, `${n}.md`));
 const CRAFT = ['matte-craft-2', 'ai-matting', 'camera-match',
   'relight-with-depth', 'camera-solve-and-screens',
   'clean-plates-and-beauty', 'set-extension', 'element-library'];
-const TOOLS = ['tools-nuke', 'tools-fusion', 'tools-natron',
+const TOOLS = ['tools-fusion', 'tools-natron',
   'tools-open-code'];
 const PLAYBOOKS = ['matte-job', 'integration-match-job',
   'set-and-elements-job', 'clean-and-screen-job'];
@@ -50,14 +47,12 @@ test('craft and tool files carry the 4gt and 4gx parts', () => {
   }
 });
 
-test('methods that ran say so; paid tools need the owner', () => {
+test('methods that ran say so', () => {
   for (const n of ['matte-craft-2', 'camera-match', 'relight-with-depth',
     'camera-solve-and-screens', 'clean-plates-and-beauty',
     'tools-open-code']) {
     assert.match(lib(n), /Ran here/, n);
   }
-  assert.match(lib('tools-nuke'), OWN);
-  assert.match(lib('tools-nuke'), /Nothing was run in Nuke/);
   assert.match(lib('ai-matting'), /no model was run/);
 });
 

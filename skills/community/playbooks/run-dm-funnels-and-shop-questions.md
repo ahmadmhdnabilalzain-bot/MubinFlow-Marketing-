@@ -24,15 +24,7 @@ client did not confirm, anger or abuse is not answered: it goes to the
 client and the Account Manager. WhatsApp is not answered here. The
 funnel below is only for the keyword route.
 
-## Inputs
-
-`community-rules`, the price list and stock facts (client contact), the
-platform windows ([reply rules](../frameworks/platform-reply-rules.md)),
-[message count design](../frameworks/whatsapp-message-count-design.md),
-[WhatsApp economics](../frameworks/whatsapp-economics-and-policy.md),
-the compliance pack on electronic marketing and data protection.
-
-## Steps
+x
 
 1. Choose the trigger: a comment keyword, an ad click to a chat, an
    ice-breaker question, a QR code. Done when one trigger is named per

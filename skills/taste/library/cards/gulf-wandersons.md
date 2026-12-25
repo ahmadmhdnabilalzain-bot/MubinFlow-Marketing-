@@ -47,7 +47,6 @@ A glossy card with a photograph of a bottle and ten coffee-cup icons.
 
 ## Lessons for our agent
 
-- For cafés and drinks, design the loyalty card first.
 - Say "from here" with coordinates, a district or a date, not a
   landmark.
 - A shaped edge is a cheap die and a strong memory.
@@ -56,8 +55,8 @@ A glossy card with a photograph of a bottle and ten coffee-cup icons.
 
 ## Suits and does not suit
 
-- Suits: a cafe or drinks brand that can design the loyalty card first, as a
-  travel document with a shaped edge
+- Suits: a cafe or drinks brand with a travel or place idea, carried by a shaped
+  edge
 - Does not suit: a brand with no travel or place idea; the ruled form here
   also lacks Arabic labels
 - Use it as an idea to adapt, not a standard to copy; the look came from one

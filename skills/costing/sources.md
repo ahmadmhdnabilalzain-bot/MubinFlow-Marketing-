@@ -212,17 +212,6 @@ Every volatile fact in this pack cites one of these.
 - supports: definitions of the four crossing points and the acceptable range;
   the method suits a single product and only approximates elasticity
 
-## S6000
-- title: Permit Fees (Dubai Film and TV Commission)
-- publisher: Dubai Film and TV Commission
-- url: https://www.filmdubai.gov.ae/s/site/how-to-film-in-dubai/permit-fees
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: processing fee AED 520; scripted long-form government location fee
-  AED 2,500 up to 30 days; fines AED 25,000, 15,000 and 25,000 (USD 681, 6,807,
-  4,084); licensed producer or broadcaster; opened again 2026-12-24
-
 ## S6001
 - title: Adobe Stock license information
 - publisher: Adobe
@@ -245,39 +234,6 @@ Every volatile fact in this pack cites one of these.
 - supports: font licences are separate by use; desktop counted by
   users, web by monthly page views, apps by titles, ads and email by
   impressions, servers by service
-
-## S6003
-- title: Understanding the UAE Media Council's Advertiser Permit regime
-- publisher: Lexology
-- url: https://www.lexology.com/library/detail.aspx?g=fc922d9b-8ca9-4e93-9479-e644d512458e
-- published: 2026
-- retrieved: 2026-12-13
-- tier: S
-- supports: nothing confirmed: on 2026-12-24 the page returned no text. Lines
-  cite it as [unverified] for: from 1 February 2026 an individual publishing
-  advertising content online from the UAE needs an advertiser permit.; the
-  regulator's own page returned no text
-
-## S6004
-- title: UAE film tax credits and incentives
-- publisher: Entertainment Partners
-- url: https://www.ep.com/production-incentives/africa-and-middle-east/uae/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: Abu Dhabi cash rebate of 30% on qualifying spend, applied for
-  online; the rate is read from the film commission on the day; page opened
-  2026-12-24 and its terms found
-
-## S6005
-- title: How to calculate advertising agency commission rates
-- publisher: Agency Management Institute
-- url: https://agencymanagementinstitute.com/advertising-agency-commission-rates/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: X
-- supports: a 15% commission is 15% of gross; gross is net times
-  1.1765 (17.65% on net), not net times 1.15
 
 ## S6006
 - title: How quantity and print run length affect unit cost

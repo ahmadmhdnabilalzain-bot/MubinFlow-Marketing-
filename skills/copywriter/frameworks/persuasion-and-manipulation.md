@@ -100,7 +100,7 @@ Also manipulation: a scripted experience the creator has not had; a
 product treated as free speech (Meta counts free gifts as exchange of
 value [S118]); pods, bought comments or follow swaps; a synthetic
 creator giving a testimonial; a founder fronting a claim they cannot
-prove ([creator scripts](../playbooks/creator-scripts.md)).
+prove.
 
 ## Procedure
 

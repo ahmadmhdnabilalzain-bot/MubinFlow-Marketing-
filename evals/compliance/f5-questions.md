@@ -2,33 +2,6 @@
 
 Answer from the pack only. A third are selection questions.
 
-### F5-1
-Between which hours may a promotional SMS be sent, and what does the
-agency rule add?
-
-Expected: 07:00 to 21:00 UAE time (TDRA policy v1.1). Agency rule
-[judgment]: send inside 09:00 to 18:00 unless the client confirms a
-wider window in writing.
-File: sms-sender-ids-and-opt-out.md
-
-### F5-2
-What must a promotional sender ID look like, and may the same ID be held
-on both operators?
-
-Expected: Starts with AD-, then 3 to 8 characters; not all numeric; at
-most two special characters (the hyphen does not count). Unique in the
-UAE: an ID issued on one operator cannot be issued on the other.
-File: sms-sender-ids-and-opt-out.md
-
-### F5-3
-A client wants to ask people to reply YES by text to give consent. Right?
-
-Expected: No. The advertiser's contract bars asking for consent by text
-or voice call (Art 9.2.5). Collect it on a form, at checkout, by QR code
-or in person. Keep the consent file while sending and two years after
-the last message.
-File: sms-sender-ids-and-opt-out.md
-
 ### F5-4
 A reel uses a commercial track. The licence says "for broadcast". Is that
 enough?

@@ -136,22 +136,6 @@ date read before acting.
    identifiers from the consent tool, no sending identifiers of people
    who declined [judgment].
 
-## Messaging and email measurement
-
-Advice only: not a service we sell. The client runs its own lists.
-
-- Keep a clean, consented list; record source and time (see the legal
-  frame above). Keep suppression lists permanent.
-- Open rate is not a consent-safe or reliable KPI (above). Measure
-  click, conversion, unsubscribe and complaint rates; target a spam
-  rate under 0.10 percent and never reach 0.30 percent or higher;
-  read again from Google's own page on 2026-12-14 [S36][S19503].
-- WhatsApp: record opt-in, template category and the free-window rule
-  (a free entry point window of up to 7 days opens when you answer a
-  click-to-WhatsApp ad enquiry on a phone app, and the first 1,000
-  service messages a month per number are free) [S37][S19504].
-  Prices are in the pricing pack, not here.
-
 ## Failure modes
 
 - A banner launched without tag testing: all ad conversions vanish for

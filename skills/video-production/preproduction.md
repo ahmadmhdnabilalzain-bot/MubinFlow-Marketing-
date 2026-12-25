@@ -26,21 +26,20 @@ the client films it or the scenes are generated.
    needed, who does it. Done when a person on site can tick every row
    without reading the script.
 6. **Call sheet.** Date, address with a map pin, call time, sunrise
-   and sunset, who attends, contact, permit and consent form status, kit,
+   and sunset, who attends, contact, consent form status, kit,
    meal and water, weather fallback. Done when someone who has never
    seen the brief can arrive and start.
-7. **Rights and permits check.** Before the call sheet is sent, run
+7. **Rights check.** Before the call sheet is sent, run
    [permits-and-consent.md](permits-and-consent.md): location,
-   people, music, drone. Done when each is marked cleared, not needed
+   people, music. Done when each is marked cleared, not needed
    or blocked.
 
 ## Decision rules
 
 - Shoot more than the edit needs, but never fewer than one cover
   shot and one close-up per beat. [judgment]
-- Plan one location and one outfit per video for budget tiers 0 and
-  1 (see [budgets-and-roles.md](budgets-and-roles.md)); every
-  extra location is a half day. [judgment]
+- Plan one location and one outfit per video; every extra location
+  costs the client a half day. [judgment]
 - Batch: film four to eight videos in one session with the same
   light and set; change top or prop between them. [judgment]
 - Schedule outdoor shoots in the UAE for the first and last two
@@ -59,7 +58,7 @@ AI is used, consent form status.
 Shot list columns: id, beat, framing, movement, subject, location,
 light, audio, person responsible, done.
 
-Call sheet blocks: logistics, people, permits, safety, schedule,
+Call sheet blocks: logistics, people, consent, safety, schedule,
 kit, contacts, weather and fallback.
 
 ## Worked example (fictional: Daleel Home Care, 20 seconds)
@@ -80,9 +79,6 @@ the technician, both before the call.
 - Shot list in script order: the crew walks back and forth; regroup
   by location and light.
 - No audio plan: add room tone and a quiet take for every location.
-- Call sheet without the permit line: nobody knows the site needs a
-  film permit until a guard stops the shoot.
-
 ## Choosing
 
 Deepened 2026-12-14.
@@ -96,4 +92,4 @@ Deepened 2026-12-14.
 - A voice-over script: 55 to 62 English words for 25 seconds; not a
   page, which cannot be read in time.
 - Near alternative: the client's own people filming on a phone
-  (phone-shooting.md) when they are the point.
+  when they are the point.

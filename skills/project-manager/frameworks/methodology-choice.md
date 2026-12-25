@@ -44,8 +44,6 @@ a hybrid [S26].
   weeks (learn and adjust).
 - Creative concept development: iterative, rounds capped (taste needs
   rounds).
-- Exhibition or event build (advice only: events are not sold):
-  linear, fixed date, run-sheet.
 
 Rule: do not run Scrum ceremonies for a team of one agent and one
 signer; the ceremony costs more than it controls. Use the smallest

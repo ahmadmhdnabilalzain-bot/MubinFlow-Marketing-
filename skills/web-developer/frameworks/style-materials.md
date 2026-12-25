@@ -198,7 +198,7 @@ roaster's hands and the bag, no flat-lay beans. Leaned on:
 - The client has signed guidelines. Then type and colour are given;
   spend the judgement on texture, motion and image, and raise a
   failing colour with the `graphic-designer` instead of changing it.
-- The page is a paid landing page built from a `landing-page-spec`.
+- The page is a paid landing page built from a page brief.
   The spec's order of offer, proof and action stands; materials are
   still yours to make specific.
 - A studied piece fits too well. Take the technique and change the

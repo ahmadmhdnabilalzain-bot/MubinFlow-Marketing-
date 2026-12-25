@@ -38,10 +38,8 @@ Pick the format after the idea, not before. [judgment]
 - **Skit or POV.** A short scene with a character. Good for reach and
   brand personality; high cost in script and acting; poor for brands
   that need gravity.
-- **Customer story or review.** Real person, written consent
-  ([ugc-and-rights.md](ugc-and-rights.md)). Strong proof; UGC is not sold until
-  talent
-  signs up.
+- **Customer story or review.** Real person, written consent. Strong
+  proof.
 - **Day in the life or tour.** A place and a person. Good for
   hospitality, schools.
 - **Reply to a comment or question.** Reuses a real viewer question
@@ -54,7 +52,6 @@ Pick the format after the idea, not before. [judgment]
   Good when there is no video; keep captions in view.
 - **Long-form cut** (a webinar or interview into clips):
   [repurposing.md](repurposing.md).
-- **Live:** [live.md](live.md).
 
 Lengths and limits per platform: [platform-specs](../platform-specs/SKILL.md).
 
@@ -233,5 +230,4 @@ repeat a "fresh bean date" offer. Fit test: audience yes, voice yes,
 sector yes, culture yes, rights no (the sound has no business
 licence), timing yes (rising, week 2), value yes. The rights fail can
 be swapped: keep the pour format, use a cleared track, add the
-roast-date proof; re-run: 7 of 7, so adapt and join in week 3. Tier 1
-([budgets-and-roles.md](budgets-and-roles.md)).
+roast-date proof; re-run: 7 of 7, so adapt and join in week 3.

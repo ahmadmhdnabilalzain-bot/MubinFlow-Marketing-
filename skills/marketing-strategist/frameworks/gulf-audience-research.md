@@ -95,9 +95,9 @@ The UAE population is mostly expatriates, with Emiratis a small
 minority [unverified]; an unweighted panel will not look like the
 customer base.
 
-1. Define the target: the client's customers or buyers, not the
-   whole population. Weight to the customer profile where the client
-   has one (CRM by nationality group, language, emirate).
+1. Define the target: the client's customers or buyers, not the whole
+   population. Weight to the customer profile where the client has one (customer
+   records by nationality group, language, emirate).
 2. Where no profile exists, weight to the public age, sex and emirate
    distribution of the target adults, and to a stated nationality-
    group split. Mark the split as assumed.

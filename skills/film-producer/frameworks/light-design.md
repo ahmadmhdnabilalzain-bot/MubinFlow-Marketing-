@@ -111,8 +111,7 @@ Mood by temperature, when the brief does not say:
 
 ## Words a video model obeys
 
-The `generation-specialist` file `frameworks/film-prompt-anatomy.md`
-sets where light sits in a prompt. Write:
+Write:
 
 - Source and direction: "soft window light from the left at 45
   degrees, a white wall bouncing a gentle fill".

@@ -110,8 +110,8 @@ garbled lettering is never kept.
   with two 656-row bands, until 9:16 shots are requested through the
   Director with the frame and fault.
 - Cinema: the licence is online and social; no cinema use until the row
-  says so, asked of the `account-manager`. Cinema
-  masters are not a service we sell.
+  says so, asked of the `account-manager`. We make no
+  cinema master.
 - Nothing is called cleared; the release is the client's.
 
 ## Return to the Director

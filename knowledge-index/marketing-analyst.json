@@ -2,26 +2,26 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4c23212ff6",
+   "hash":"718e412c68",
    "tags":[
    "read","frameworks","playbooks","reports","examples","data","limits",
    "dashboards"
   ],"sections":[
    [14,1,"Marketing Analyst"],
    [16,2,"Role in brief"],
-   [32,2,"Scope"],
-   [41,2,"Operating principles"],
-   [63,2,"Definition of done"],
-   [70,2,"Acting alone"],
-   [86,2,"Escalate"],
-   [97,2,"Router"]
+   [31,2,"Scope"],
+   [40,2,"Operating principles"],
+   [62,2,"Definition of done"],
+   [69,2,"Acting alone"],
+   [85,2,"Escalate"],
+   [96,2,"Router"]
   ]},
   {"file":
    "sources.md",
-   "hash":"23a4f13095",
+   "hash":"bbf559fb40",
    "tags":[
-   "support","google","retrieved","tier","https","published","publisher",
-   "title"
+   "support","google","retrieved","title","https","published","publisher",
+   "tier"
   ],"sections":[
    [1,1,"Sources"],
    [4,2,"S1"],
@@ -95,164 +95,153 @@
    [616,2,"S128"],
    [625,2,"S129"],
    [634,2,"S130"],
-   [643,2,"S131"],
-   [652,2,"S132"],
-   [661,2,"S134"],
-   [670,2,"S136"],
-   [679,2,"S200"],
-   [688,2,"S201"],
-   [697,2,"S210"],
-   [706,2,"S211"],
-   [715,2,"S212"],
-   [725,2,"S213"],
-   [735,2,"S214"],
-   [745,2,"S98"],
-   [755,2,"S215"],
-   [765,2,"S216"],
-   [775,2,"S217"],
-   [786,2,"S218"],
-   [796,2,"S219"],
-   [805,2,"S220"],
-   [815,2,"S221"],
-   [825,2,"S222"],
-   [836,2,"S223"],
-   [847,2,"S224"],
-   [858,2,"S225"],
-   [867,2,"S226"],
-   [878,2,"S227"],
-   [888,2,"S228"],
-   [898,2,"S229"],
-   [908,2,"S231"],
-   [918,2,"S232"],
-   [928,2,"S6200"],
-   [938,2,"S6201"],
-   [948,2,"S6202"],
-   [957,2,"S6203"],
-   [966,2,"S6204"],
-   [975,2,"S6205"],
-   [984,2,"S6206"],
-   [993,2,"S6207"],
-   [1002,2,"S6208"],
-   [1011,2,"S6209"],
-   [1020,2,"S6210"],
-   [1030,2,"S6211"],
-   [1040,2,"S6212"],
-   [1049,2,"S6213"],
-   [1058,2,"S6214"],
-   [1067,2,"S6215"],
-   [1076,2,"S6216"],
-   [1085,2,"S6217"],
-   [1094,2,"S6218"],
-   [1103,2,"S6219"],
-   [1112,2,"S6220"],
-   [1122,2,"S6221"],
-   [1132,2,"S6222"],
-   [1142,2,"S6223"],
-   [1152,2,"S6224"],
-   [1162,2,"S9600"],
-   [1172,2,"S9601"],
-   [1182,2,"S9602"],
-   [1192,2,"S9603"],
-   [1201,2,"S9604"],
-   [1210,2,"S9605"],
-   [1219,2,"S9606"],
-   [1229,2,"S9607"],
-   [1239,2,"S9608"],
-   [1248,2,"S9609"],
-   [1257,2,"S9610"],
-   [1267,2,"S9611"],
-   [1277,2,"S9612"],
-   [1287,2,"S9613"],
-   [1297,2,"S9614"],
-   [1307,2,"S9615"],
-   [1316,2,"S9616"],
-   [1325,2,"S9617"],
-   [1335,2,"S12400"],
-   [1345,2,"S12401"],
-   [1355,2,"S12402"],
-   [1365,2,"S12403"],
-   [1375,2,"S12404"],
-   [1385,2,"S12405"],
-   [1395,2,"S12406"],
-   [1405,2,"S12420"],
-   [1415,2,"S12421"],
-   [1425,2,"S12422"],
-   [1434,2,"S12423"],
-   [1444,2,"S12424"],
-   [1454,2,"S12425"],
-   [1463,2,"S14100"],
-   [1473,2,"S14101"],
-   [1483,2,"S14102"],
-   [1492,2,"S14103"],
-   [1502,2,"S14104"],
-   [1511,2,"S14105"],
-   [1521,2,"S14106"],
-   [1530,2,"S14107"],
-   [1540,2,"S14108"],
-   [1550,2,"S14109"],
-   [1560,2,"S14110"],
-   [1569,2,"S14111"],
-   [1578,2,"S14112"],
-   [1588,2,"S14113"],
-   [1597,2,"S14114"],
-   [1607,2,"S14115"],
-   [1617,2,"S14116"],
-   [1626,2,"S14117"],
-   [1637,2,"S14118"],
-   [1647,2,"S14119"],
-   [1656,2,"S14120"],
-   [1665,2,"S14121"],
-   [1675,2,"S14122"],
-   [1685,2,"S14123"],
-   [1695,2,"S14124"],
-   [1705,2,"S14125"],
-   [1714,2,"S14126"],
-   [1724,2,"S14127"],
-   [1734,2,"S14128"],
-   [1745,2,"S14129"],
-   [1755,2,"S14130"],
-   [1764,2,"S14131"],
-   [1774,2,"S14132"],
-   [1784,2,"S14133"],
-   [1795,2,"S14134"],
-   [1805,2,"S14135"],
-   [1815,2,"S14136"],
-   [1825,2,"S14137"],
-   [1835,2,"S14138"],
-   [1844,2,"S14139"],
-   [1854,2,"S14140"],
-   [1863,2,"S14141"],
-   [1873,2,"S17511"],
-   [1882,2,"S17512"],
-   [1891,2,"S17513"],
-   [1900,2,"S17514"],
-   [1908,2,"S17515"],
-   [1917,2,"S17516"],
-   [1925,2,"S17517"],
-   [1936,2,"S31409"],
-   [1946,2,"S31416"],
-   [1956,2,"S31424"],
-   [1966,2,"S31425"],
-   [1976,2,"S31428"],
-   [1986,2,"S36620"],
-   [1997,2,"S37300"],
-   [2007,2,"S37301"],
-   [2016,2,"S37302"],
-   [2025,2,"S37303"],
-   [2034,2,"S37304"],
-   [2044,2,"S37305"],
-   [2053,2,"S39700"],
-   [2065,2,"S39701"],
-   [2076,2,"S39702"],
-   [2087,2,"S39703"],
-   [2098,2,"S39704"],
-   [2110,2,"S40700"],
-   [2122,2,"S40701"],
-   [2135,2,"S40702"]
+   [643,2,"S132"],
+   [652,2,"S134"],
+   [661,2,"S136"],
+   [670,2,"S200"],
+   [679,2,"S201"],
+   [688,2,"S210"],
+   [697,2,"S211"],
+   [706,2,"S212"],
+   [716,2,"S213"],
+   [726,2,"S98"],
+   [736,2,"S217"],
+   [747,2,"S218"],
+   [757,2,"S219"],
+   [766,2,"S220"],
+   [776,2,"S221"],
+   [786,2,"S222"],
+   [797,2,"S223"],
+   [808,2,"S224"],
+   [819,2,"S225"],
+   [828,2,"S226"],
+   [839,2,"S229"],
+   [849,2,"S231"],
+   [859,2,"S232"],
+   [869,2,"S6200"],
+   [879,2,"S6201"],
+   [889,2,"S6202"],
+   [898,2,"S6203"],
+   [907,2,"S6204"],
+   [916,2,"S6205"],
+   [925,2,"S6206"],
+   [934,2,"S6207"],
+   [943,2,"S6208"],
+   [952,2,"S6209"],
+   [961,2,"S6210"],
+   [971,2,"S6211"],
+   [981,2,"S6212"],
+   [990,2,"S6213"],
+   [999,2,"S6214"],
+   [1008,2,"S6215"],
+   [1017,2,"S6216"],
+   [1026,2,"S6217"],
+   [1035,2,"S6218"],
+   [1044,2,"S6219"],
+   [1053,2,"S6220"],
+   [1063,2,"S6221"],
+   [1073,2,"S6222"],
+   [1083,2,"S6223"],
+   [1093,2,"S9600"],
+   [1103,2,"S9601"],
+   [1113,2,"S9602"],
+   [1123,2,"S9603"],
+   [1132,2,"S9604"],
+   [1141,2,"S9605"],
+   [1150,2,"S9606"],
+   [1160,2,"S9607"],
+   [1170,2,"S9608"],
+   [1179,2,"S9609"],
+   [1188,2,"S9610"],
+   [1198,2,"S9611"],
+   [1208,2,"S9612"],
+   [1218,2,"S9613"],
+   [1228,2,"S9614"],
+   [1238,2,"S9615"],
+   [1247,2,"S9616"],
+   [1256,2,"S9617"],
+   [1266,2,"S12400"],
+   [1276,2,"S12401"],
+   [1286,2,"S12402"],
+   [1296,2,"S12403"],
+   [1306,2,"S12404"],
+   [1316,2,"S12405"],
+   [1326,2,"S12406"],
+   [1336,2,"S12420"],
+   [1346,2,"S12421"],
+   [1356,2,"S12422"],
+   [1365,2,"S12423"],
+   [1375,2,"S12424"],
+   [1385,2,"S12425"],
+   [1394,2,"S14100"],
+   [1404,2,"S14101"],
+   [1414,2,"S14102"],
+   [1423,2,"S14105"],
+   [1433,2,"S14106"],
+   [1442,2,"S14107"],
+   [1452,2,"S14108"],
+   [1462,2,"S14109"],
+   [1472,2,"S14110"],
+   [1481,2,"S14111"],
+   [1490,2,"S14112"],
+   [1500,2,"S14113"],
+   [1509,2,"S14114"],
+   [1519,2,"S14115"],
+   [1529,2,"S14116"],
+   [1538,2,"S14117"],
+   [1549,2,"S14118"],
+   [1559,2,"S14119"],
+   [1568,2,"S14120"],
+   [1577,2,"S14121"],
+   [1587,2,"S14122"],
+   [1597,2,"S14123"],
+   [1607,2,"S14126"],
+   [1617,2,"S14127"],
+   [1627,2,"S14128"],
+   [1638,2,"S14129"],
+   [1648,2,"S14130"],
+   [1657,2,"S14131"],
+   [1667,2,"S14132"],
+   [1677,2,"S14133"],
+   [1688,2,"S14134"],
+   [1698,2,"S14135"],
+   [1708,2,"S14136"],
+   [1718,2,"S14137"],
+   [1728,2,"S14138"],
+   [1737,2,"S14139"],
+   [1747,2,"S14140"],
+   [1756,2,"S14141"],
+   [1766,2,"S17511"],
+   [1775,2,"S17512"],
+   [1784,2,"S17513"],
+   [1793,2,"S17514"],
+   [1801,2,"S17515"],
+   [1810,2,"S17516"],
+   [1818,2,"S17517"],
+   [1829,2,"S31409"],
+   [1839,2,"S31416"],
+   [1849,2,"S31424"],
+   [1859,2,"S31425"],
+   [1869,2,"S31428"],
+   [1879,2,"S36620"],
+   [1890,2,"S37300"],
+   [1900,2,"S37301"],
+   [1909,2,"S37302"],
+   [1918,2,"S37303"],
+   [1927,2,"S37304"],
+   [1937,2,"S37305"],
+   [1946,2,"S39700"],
+   [1958,2,"S39701"],
+   [1969,2,"S39702"],
+   [1980,2,"S39703"],
+   [1991,2,"S39704"],
+   [2003,2,"S40700"],
+   [2015,2,"S40701"],
+   [2028,2,"S40702"]
   ]},
   {"file":
    "tools.md",
-   "hash":"19479c1a8b",
+   "hash":"1ba704e7a7",
    "tags":[
    "events","read","reports","client","figure","data","limits","tools"
   ],"sections":[
@@ -265,15 +254,15 @@
    [61,2,"What reaches the agent"],
    [68,2,"Search Console"],
    [76,2,"Commerce and CRM"],
-   [85,2,"Warehouse (where one exists)"],
-   [92,2,"Choosing"],
-   [105,2,"Chart and design"],
-   [109,2,"socialreport (the agency's own tool)"],
-   [135,2,"Rivals' public figures: official routes before any scra…"]
+   [83,2,"Warehouse (where one exists)"],
+   [90,2,"Choosing"],
+   [103,2,"Chart and design"],
+   [107,2,"socialreport (the agency's own tool)"],
+   [133,2,"Rivals' public figures: official routes before any scra…"]
   ]},
   {"file":
    "uae.md",
-   "hash":"5e8c6e41b7",
+   "hash":"5c080cbbab",
    "tags":[
    "dates","days","report","forecasts","year","data","client","ramadan"
   ],"sections":[
@@ -285,11 +274,11 @@
    [64,2,"Two shops or two lines in one report"],
    [77,2,"Leads analytics does not see"],
    [88,2,"Platforms and market behaviour"],
-   [96,2,"Data protection"],
-   [107,2,"Calendar page re-read 2026-12-14 [S14141]"],
-   [118,2,"Decision rules"],
-   [130,2,"Traps"],
-   [137,2,"Choosing"]
+   [95,2,"Data protection"],
+   [106,2,"Calendar page re-read 2026-12-14 [S14141]"],
+   [117,2,"Decision rules"],
+   [129,2,"Traps"],
+   [136,2,"Choosing"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -422,21 +411,6 @@
    [44,2,"The record"]
   ]},
   {"file":
-   "effectiveness-case-daleel.md",
-   "hash":"f6af1699c8",
-   "tags":[
-   "booked","monthly","calls","jobs","target","baseline","daleel","peak"
-  ],"sections":[
-   [1,1,"Effectiveness case: Daleel Home Care summer peak (effec…"],
-   [14,2,"1. Challenge and objectives"],
-   [26,2,"2. Insight and strategy"],
-   [34,2,"3. The idea and its execution"],
-   [40,2,"4. Results"],
-   [60,2,"5. Evidence and limits"],
-   [67,2,"Open items"],
-   [70,2,"Hand-off"]
-  ]},
-  {"file":
    "geo-limits-qasr.md",
    "hash":"0e32d2d98c",
    "tags":[
@@ -476,18 +450,18 @@
   ]},
   {"file":
    "learning-log-rimal.md",
-   "hash":"9d519714c6",
+   "hash":"45791099b8",
    "tags":[
    "clicks","date","line","arabic","opens","post","reel","t-0202"
   ],"sections":[
    [1,1,"Learning log (learning-log)"],
-   [12,2,"Tests"],
-   [29,2,"Findings"],
-   [45,2,"Recurring corrections"],
-   [56,2,"Next period"],
-   [65,2,"Withdrawn"],
-   [71,2,"Open items"],
-   [77,2,"Hand-off"]
+   [11,2,"Tests"],
+   [28,2,"Findings"],
+   [44,2,"Recurring corrections"],
+   [55,2,"Next period"],
+   [64,2,"Withdrawn"],
+   [70,2,"Open items"],
+   [76,2,"Hand-off"]
   ]},
   {"file":
    "measurement-plan-sahaab.md",
@@ -512,21 +486,8 @@
    [143,2,"Hand-off"]
   ]},
   {"file":
-   "mix-model-brief-hadiya.md",
-   "hash":"6b37612d4c",
-   "tags":[
-   "weekly","sale","city","search","test","brand","pair","priors"
-  ],"sections":[
-   [1,1,"Worked example: mix model brief and geo test for Tamkee…"],
-   [9,2,"1. Why the numbers cannot be used"],
-   [17,2,"2. Model brief"],
-   [29,2,"3. Priors, with values"],
-   [42,2,"4. The test that can settle brand search"],
-   [57,2,"5. Note to the CFO (through the Account Manager)"]
-  ]},
-  {"file":
    "performance-report-rimal.md",
-   "hash":"a1b057f0f0",
+   "hash":"f8da621060",
    "tags":[
    "revenue","pace","orders","weekly","days","mean","meta","sale"
   ],"sections":[
@@ -590,16 +551,16 @@
   ]},
   {"file":
    "wrong-sign-zaytoun.md",
-   "hash":"a9d584f5a8",
+   "hash":"dcf272b4aa",
    "tags":[
    "outdoor","weeks","model","test","interval","ruled","three",
    "coefficient"
   ],"sections":[
    [1,1,"Worked example: Zaytoun Electronics, outdoor reads nega…"],
-   [8,2,"The finding"],
-   [14,2,"Three tests"],
-   [33,2,"The written claim, at the strength the design allows"],
-   [45,2,"What was ruled out"]
+   [7,2,"The finding"],
+   [13,2,"Three tests"],
+   [32,2,"The written claim, at the strength the design allows"],
+   [44,2,"What was ruled out"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -726,7 +687,7 @@
   ]},
   {"file":
    "cohort-ltv-funnel.md",
-   "hash":"49b7483e9c",
+   "hash":"0ccc26fe44",
    "tags":[
    "cohorts","repeat","customers","fits","funnels","step","month","order"
   ],"sections":[
@@ -743,9 +704,9 @@
    [92,3,"Cohort definitions: pick the trait that explains the di…"],
    [105,3,"LTV: three methods, in order of trust"],
    [120,3,"Funnels: the choices that change the number"],
-   [142,3,"Moving a segment to ads"],
-   [149,2,"Traps"],
-   [158,2,"Choosing"]
+   [141,3,"Moving a segment to ads"],
+   [148,2,"Traps"],
+   [157,2,"Choosing"]
   ]},
   {"file":
    "consent-and-privacy.md",
@@ -828,28 +789,28 @@
   ]},
   {"file":
    "data-quality-checks.md",
-   "hash":"98b03976a9",
+   "hash":"f1309afd2f",
    "tags":[
-   "tests","pass","orders","same","checks","fail","data","listed"
+   "tests","pass","orders","same","checks","fail","data","source"
   ],"sections":[
    [1,1,"Framework: data quality checks before analysis"],
    [3,2,"When to use"],
    [8,2,"The battery"],
    [45,3,"CRM and email list hygiene (run weekly on any list)"],
-   [67,3,"Cleaning and fill tests (run when a table feeds a model…"],
-   [79,2,"Reading results"],
-   [86,2,"Worked mini-example"],
-   [94,2,"Failure modes"],
-   [100,2,"Test 8 settled, read and run 2026-12-14 [S14127]"],
-   [116,2,"Decision rules"],
-   [126,2,"Traps"],
-   [135,2,"Choosing"]
+   [65,3,"Cleaning and fill tests (run when a table feeds a model…"],
+   [77,2,"Reading results"],
+   [84,2,"Worked mini-example"],
+   [92,2,"Failure modes"],
+   [98,2,"Test 8 settled, read and run 2026-12-14 [S14127]"],
+   [114,2,"Decision rules"],
+   [124,2,"Traps"],
+   [133,2,"Choosing"]
   ]},
   {"file":
    "escalation-record.md",
-   "hash":"49c102bb9c",
+   "hash":"515e0a5bfb",
    "tags":[
-   "task","escalations","escalate","client's","complaint","data","note",
+   "task","escalations","escalate","note","client's","complaint","data",
    "account-manager"
   ],"sections":[
    [1,1,"Framework: escalations, the task history and submitting"],
@@ -901,26 +862,6 @@
    [105,2,"Choosing"]
   ]},
   {"file":
-   "list-health-and-deliverability.md",
-   "hash":"305ea2a180",
-   "tags":[
-   "send","rates","read","clicks","mail","cent","list","report"
-  ],"sections":[
-   [1,1,"Framework: email and CRM list health, read as an analyst"],
-   [6,2,"When to use"],
-   [14,2,"What a senior does, in order"],
-   [34,2,"The lines a senior holds"],
-   [58,2,"Trend reading"],
-   [64,2,"UAE and Gulf specifics"],
-   [79,2,"Tools"],
-   [88,2,"Common failures and how to catch them"],
-   [97,2,"Worked example: Rimal Roastery newsletter, week 48"],
-   [109,2,"Re-read 2026-12-14: what the Gmail guideline page says …"],
-   [132,2,"Decision rules"],
-   [146,2,"Traps"],
-   [156,2,"Choosing"]
-  ]},
-  {"file":
    "llm-assisted-analysis.md",
    "hash":"527b9d021f",
    "tags":[
@@ -939,7 +880,7 @@
   ]},
   {"file":
    "media-mix-incrementality.md",
-   "hash":"c42aafb84d",
+   "hash":"209b743526",
    "tags":[
    "weekly","test","spend","incremental","paired","channels","purchases",
    "sale"
@@ -956,27 +897,8 @@
    [135,2,"Failure modes"]
   ]},
   {"file":
-   "mix-model-spec.md",
-   "hash":"506fe5c43f",
-   "tags":[
-   "channel","priors","test","week","data","model","control","spend"
-  ],"sections":[
-   [1,1,"Framework: writing a mix-model specification"],
-   [5,2,"When to use"],
-   [12,2,"What the model is"],
-   [19,2,"The specification, line by line"],
-   [39,2,"Parameters against data"],
-   [49,2,"Checks before any result is shown"],
-   [73,2,"Output"],
-   [80,2,"Failure modes"],
-   [85,2,"Meridian settings read 2026-12-14 [S14124][S14125]"],
-   [112,2,"Decision rules"],
-   [124,2,"Traps"],
-   [131,2,"Choosing"]
-  ]},
-  {"file":
    "opportunity-sizing.md",
-   "hash":"ee61c97fd8",
+   "hash":"658afa3394",
    "tags":[
    "share","demand","month","booking","cent","searches","click",
    "impression"
@@ -988,13 +910,13 @@
    [49,2,"Impact-over-effort score"],
    [56,2,"Sample-size arithmetic for the test behind an option"],
    [64,2,"UAE specifics"],
-   [76,2,"Tools"],
-   [86,2,"Common failures and how to catch them"],
-   [94,2,"Worked example: Sahaab Skin Clinic"],
-   [119,2,"Impression share, read 2026-12-14 [S14118]"],
-   [129,2,"Decision rules"],
-   [140,2,"Traps"],
-   [147,2,"Choosing"]
+   [75,2,"Tools"],
+   [85,2,"Common failures and how to catch them"],
+   [93,2,"Worked example: Sahaab Skin Clinic"],
+   [118,2,"Impression share, read 2026-12-14 [S14118]"],
+   [128,2,"Decision rules"],
+   [139,2,"Traps"],
+   [146,2,"Choosing"]
   ]},
   {"file":
    "personal-data-reports.md",
@@ -1050,7 +972,7 @@
   ]},
   {"file":
    "reporting-apis.md",
-   "hash":"69057f9974",
+   "hash":"c50dd8a05e",
    "tags":[
    "hour","requests","reporting","project","pull","quota","date",
    "metrics"
@@ -1058,14 +980,14 @@
    [1,1,"Framework: platform reporting APIs"],
    [6,2,"When to use"],
    [11,2,"Freshness and limits by source"],
-   [79,2,"Local and messaging sources"],
-   [110,2,"Design rules"],
-   [126,2,"Worked mini-example"],
-   [133,2,"Failure modes"],
-   [139,2,"GA4 Data API quota, re-read 2026-12-14 [S14105]"],
-   [157,2,"Decision rules"],
-   [171,2,"Traps"],
-   [181,2,"Choosing"]
+   [77,2,"Local and messaging sources"],
+   [108,2,"Design rules"],
+   [124,2,"Worked mini-example"],
+   [131,2,"Failure modes"],
+   [137,2,"GA4 Data API quota, re-read 2026-12-14 [S14105]"],
+   [155,2,"Decision rules"],
+   [169,2,"Traps"],
+   [179,2,"Choosing"]
   ]},
   {"file":
    "reporting-tool-limits.md",
@@ -1217,7 +1139,7 @@
   ]},
   {"file":
    "app-cohorts.md",
-   "hash":"420872d6d2",
+   "hash":"92616a4169",
    "tags":[
    "cohort","install","retention","active","users","paid","apps","cost"
   ],"sections":[
@@ -1336,7 +1258,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"97807a13d5",
+   "hash":"77f68a5dde",
    "tags":[
    "read","tests","customer","statistics","list","readout","scripts",
    "analytics"
@@ -1344,9 +1266,9 @@
    [1,1,"Statistics depth and customer analytics: index (unit G7)"],
    [7,2,"Statistics core"],
    [27,2,"Customer and commerce analytics"],
-   [46,2,"Playbooks (brief to hand-in, each with a quality gate)"],
-   [55,2,"Worked examples (invented UAE businesses)"],
-   [61,2,"Script"]
+   [44,2,"Playbooks (brief to hand-in, each with a quality gate)"],
+   [53,2,"Worked examples (invented UAE businesses)"],
+   [59,2,"Script"]
   ]},
   {"file":
    "multiple-comparisons.md",
@@ -1391,7 +1313,7 @@
   ]},
   {"file":
    "playbook-customer-analytics.md",
-   "hash":"bc506d294c",
+   "hash":"ac090c7072",
    "tags":[
    "lists","holdout","calibration","contact","action","customer","read",
    "sizes"
@@ -1461,30 +1383,30 @@
   ]},
   {"file":
    "regression.md",
-   "hash":"614b351329",
+   "hash":"c98b6b80ab",
    "tags":[
    "coefficient","week","fitted","interval","price","questions","spend",
    "against"
   ],"sections":[
    [1,1,"Regression for marketing questions"],
-   [11,2,"Method"],
-   [24,2,"Checks before you trust it"],
-   [37,2,"Traps"],
-   [44,2,"Choosing"],
-   [54,2,"Own run on 2026-12-13"]
+   [10,2,"Method"],
+   [23,2,"Checks before you trust it"],
+   [36,2,"Traps"],
+   [43,2,"Choosing"],
+   [53,2,"Own run on 2026-12-13"]
   ]},
   {"file":
    "response-curves.md",
-   "hash":"fedc9a49fa",
+   "hash":"b9bdfd614e",
    "tags":[
-   "curve","returns","spend","marginal","channel","model","fitted",
-   "average"
+   "curve","returns","spend","marginal","channel","fitted","average",
+   "dirham"
   ],"sections":[
    [1,1,"Response curves and marginal returns"],
-   [11,2,"Method"],
-   [25,2,"Traps"],
-   [34,2,"Choosing"],
-   [43,2,"Own run on 2026-12-13"]
+   [10,2,"Method"],
+   [24,2,"Traps"],
+   [33,2,"Choosing"],
+   [42,2,"Own run on 2026-12-13"]
   ]},
   {"file":
    "segmentation-rfm.md",
@@ -1511,18 +1433,6 @@
    [27,2,"Traps"],
    [34,2,"Choosing"],
    [41,2,"Worked figures"]
-  ]},
-  {"file":
-   "social-influencer-lift.md",
-   "hash":"d8b5f4c85b",
-   "tags":[
-   "creator","sales","code","cost","lift","post","reads","against"
-  ],"sections":[
-   [1,1,"Social and influencer lift"],
-   [15,2,"Method"],
-   [35,2,"Traps"],
-   [43,2,"Choosing"],
-   [51,2,"Worked figures"]
   ]}
  ]},
  {"dir":"library/l7","files":[
@@ -1635,17 +1545,18 @@
   ]},
   {"file":
    "mmm-run-guide.md",
-   "hash":"45a23643a5",
+   "hash":"1365abde2e",
    "tags":[
-   "s9610","channels","model","spend","weekly","data","fits","meridian"
+   "s9610","channels","spend","weekly","data","fits","meridian",
+   "regression"
   ],"sections":[
    [1,1,"Run guide: Robyn and Meridian"],
-   [12,2,"Data"],
-   [22,2,"Robyn (R, open source)"],
-   [33,2,"Meridian (Python, open source)"],
-   [40,2,"Check any run"],
-   [45,2,"Traps"],
-   [50,2,"Choosing"]
+   [11,2,"Data"],
+   [21,2,"Robyn (R, open source)"],
+   [32,2,"Meridian (Python, open source)"],
+   [39,2,"Check any run"],
+   [44,2,"Traps"],
+   [49,2,"Choosing"]
   ]},
   {"file":
    "pipelines-and-scheduling.md",
@@ -1748,7 +1659,7 @@
   ]},
   {"file":
    "attribution-incrementality.md",
-   "hash":"7336f414a1",
+   "hash":"0ea467b90e",
    "tags":[
    "model","tests","channels","attribution","direction","platform",
    "click","done"
@@ -1769,9 +1680,9 @@
   ]},
   {"file":
    "dashboard-build.md",
-   "hash":"0c24dc5127",
+   "hash":"c3f8bf4d13",
    "tags":[
-   "tiles","page","done","join","dashboard","blends","data","frameworks"
+   "tiles","page","done","join","dashboard","blends","reporting","data"
   ],"sections":[
    [1,1,"Playbook: design and build a dashboard"],
    [3,2,"Trigger"],
@@ -1789,7 +1700,7 @@
   ]},
   {"file":
    "data-collection.md",
-   "hash":"e2ac899528",
+   "hash":"73c1e029b6",
    "tags":[
    "dates","time","source","spend","done","join","table","campaign"
   ],"sections":[
@@ -1830,30 +1741,10 @@
    [116,2,"Choosing"]
   ]},
   {"file":
-   "effectiveness-case.md",
-   "hash":"ddceba281b",
-   "tags":[
-   "results","case","done","objective","test","baseline","client","award"
-  ],"sections":[
-   [1,1,"Playbook: the effectiveness case"],
-   [8,2,"Trigger"],
-   [13,2,"Inputs"],
-   [20,2,"Steps"],
-   [56,2,"Decision points"],
-   [72,2,"Quality gate"],
-   [80,2,"Output"],
-   [84,2,"Failure modes"],
-   [92,2,"Effort"],
-   [96,2,"Methods and rules, sourced 2026-12-14"],
-   [117,2,"Decision rules"],
-   [125,2,"Traps"],
-   [132,2,"Choosing"]
-  ]},
-  {"file":
    "experiment-analysis.md",
-   "hash":"ebf2cb33a5",
+   "hash":"ca794444ff",
    "tags":[
-   "test","metric","read","interval","looks","planned","sample","stop"
+   "test","metric","read","planned","interval","looks","sample","stop"
   ],"sections":[
    [1,1,"Playbook: analyse an experiment"],
    [3,2,"Trigger"],
@@ -1898,24 +1789,24 @@
   ]},
   {"file":
    "measurement-method.md",
-   "hash":"c913bcc0a8",
+   "hash":"514cde0b33",
    "tags":[
-   "lift","test","model","budget","done","attribution","conversions",
+   "lift","test","budget","done","model","attribution","conversions",
    "decision"
   ],"sections":[
    [1,1,"Playbook: choose the method, run it, write what it means"],
    [3,2,"Trigger"],
    [8,2,"Inputs"],
    [13,2,"Steps"],
-   [59,2,"Decision points"],
-   [81,2,"Quality gate"],
-   [86,2,"Output"],
-   [90,2,"Failure modes"],
-   [96,2,"Effort"],
-   [99,2,"Platform lift thresholds, read 2026-12-14 [S14137][S141…"],
-   [114,2,"Decision rules"],
-   [125,2,"Traps"],
-   [132,2,"Choosing"]
+   [57,2,"Decision points"],
+   [79,2,"Quality gate"],
+   [84,2,"Output"],
+   [88,2,"Failure modes"],
+   [94,2,"Effort"],
+   [97,2,"Platform lift thresholds, read 2026-12-14 [S14137][S141…"],
+   [112,2,"Decision rules"],
+   [123,2,"Traps"],
+   [130,2,"Choosing"]
   ]},
   {"file":
    "measurement-plan.md",
@@ -1945,7 +1836,7 @@
   ]},
   {"file":
    "monthly-client-report.md",
-   "hash":"964abe3720",
+   "hash":"3bb004a2c7",
    "tags":[
    "monthly","client","report","decision","figure","summary","date",
    "done"
@@ -1968,7 +1859,7 @@
   ]},
   {"file":
    "monthly-learning-log.md",
-   "hash":"79fe0ae8b9",
+   "hash":"916dbe7316",
    "tags":[
    "test","monthly","corrections","client","learning","adopt","change",
    "code"
@@ -2011,7 +1902,7 @@
   ]},
   {"file":
    "tracking-audit.md",
-   "hash":"548f5099e5",
+   "hash":"b5a9deee11",
    "tags":[
    "data","script","test","event","order","session","list","check"
   ],"sections":[
@@ -2032,7 +1923,7 @@
   ]},
   {"file":
    "weekly-analysis.md",
-   "hash":"8191841a79",
+   "hash":"e4c250cd4a",
    "tags":[
    "week","frameworks","check","done","last","data","finding","cause"
   ],"sections":[
@@ -2054,7 +1945,7 @@
  {"dir":"templates","files":[
   {"file":
    "client-report.md",
-   "hash":"db23c27299",
+   "hash":"ce650cce94",
    "tags":[
    "client","yyyy-mm-dd","line","figure","dates","units","arabic",
    "monthly"
@@ -2062,18 +1953,8 @@
    [1,1,"Template: client-report"]
   ]},
   {"file":
-   "effectiveness-case.md",
-   "hash":"e0bb2e8af6",
-   "tags":[
-   "results","case","client","dates","entry","target","objective",
-   "source"
-  ],"sections":[
-   [1,1,"Template: effectiveness-case"],
-   [80,2,"Field notes for a senior"]
-  ]},
-  {"file":
    "learning-log.md",
-   "hash":"48fde2e05f",
+   "hash":"3ea826fd76",
    "tags":[
    "item","client","learning","list","test","yyyy-mm-dd","applicable",
    "findings"
@@ -2100,7 +1981,7 @@
   ]},
   {"file":
    "performance-report.md",
-   "hash":"14bb426139",
+   "hash":"b4f34cbcac",
    "tags":[
    "yyyy-mm-dd","week","confidence","change","changes","client","days",
    "effort"

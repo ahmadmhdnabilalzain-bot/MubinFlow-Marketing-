@@ -251,7 +251,7 @@ export const RULES = [
     'packages/e2e-agency/src/gate.ts',
     'packages/e2e-agency/src/recorded.ts',
     'packages/motion-html/src/tokens.ts',
-    'packages/email-build/src/check.ts', 'packages/signup/src/pdf.ts',
+    'packages/signup/src/pdf.ts',
     'packages/brand-kit/src/checks.ts',
     'packages/brand-kit/src/guide-pages2.ts',
     'packages/studio/src/prepare.ts', 'packages/studio/src/runtime.ts',

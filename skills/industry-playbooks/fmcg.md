@@ -1,9 +1,5 @@
 # FMCG: packaged food, drink, household and personal care
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-10. No fixture client sits here; the case is invented
 and labelled fictional. Creative judgement lives in the creative-director,
 copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
@@ -32,14 +28,6 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
 - Shelf: pack legibility at three metres, facings, price points, shelf
   talkers, end-caps and fixtures. Retail terms (listing fees, trade
   spend) are the client's contract; the agency does not assume them.
-- Retail media and marketplaces: sponsored tiles on marketplaces and
-  retailer sites; the thumbnail is the ad. See `ecommerce` for
-  `amazon-ads.md`, `noon-ads.md`, `marketplace-advertising.md` and
-  `retail-media-measurement.md`, and `uae-media-buying`
-  `retail-media.md`.
-- Quick commerce: dark-store apps list by search and category; see
-  `ecommerce` `quick-commerce-retail-media.md` for what is confirmed
-  and what is not. Plan around availability and rank in the app.
 - Role of paid social and video: build recognition and drive trial;
   link to a shoppable retailer page where one exists [judgment].
 
@@ -59,20 +47,6 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
 - Tone: generous, family-centred, no daytime eating imagery (see the
   creative sector file).
 
-## Sampling and in-store activation
-
-We do not sell activation, promoters or stands: this is the client's own
-work, at the client's cost, and the figures come from the retailer's rate
-card.
-
-- Sampling pays when it creates a purchase on the spot: a clear offer,
-  a trained promoter, a stand visible from the aisle, a script, hygiene.
-- Log samples against units sold at the same store and hour; compare
-  with a matched store without sampling [judgment].
-- Retailers charge for activation space.
-- Digital sampling: a coupon, a trial pack through delivery, a QR to a
-  retailer page. Offer rules: see compliance below.
-
 ## Many-language audiences
 
 - Residents shop in Arabic, English, Hindi, Urdu, Malayalam, Tagalog and
@@ -81,8 +55,8 @@ card.
 - Test comprehension per language with the gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`); do not use a machine
   translation on pack or in print.
-- Community retail (traditional trade, community events) reaches
-  groups that modern-trade ads miss; plan these as separate lines.
+- Community retail (traditional trade) reaches groups that modern-trade ads
+  miss.
 - See [uae-market](../uae-market/SKILL.md) `languages.md`.
 
 ## Measures and benchmarks
@@ -109,7 +83,7 @@ card.
   [compliance](../compliance/SKILL.md), `food-supplements-cosmetics.md`.
 - Price, "free" and dated claims: `consumer-protection.md`,
   `free-delivery-and-dated-claims.md`.
-- Draws, gifts and sampling offers: `promotions-and-competitions.md`.
+- Draws and gift offers: `promotions-and-competitions.md`.
 - Comparisons and creators: `comparative-and-endorsements.md`,
   `advertiser-and-creator-permits.md`.
 - Children and health claims: `media-content-standards.md`.
@@ -135,17 +109,15 @@ assumptions [judgment].
 
 ## What a budget buys [judgment]
 
-- Small, AED 30,000 to 80,000 a month: retail media, social, one
-  retailer promotion, sampling in a few stores.
-- Medium, AED 100,000 to 300,000: add video, out-of-home, many
-  retailers.
+- Small, AED 30,000 to 80,000 a month: social ads and search.
+- Medium, AED 100,000 to 300,000: add video.
 - Large: national, multi-language, panel tracking and a lift study.
 
 ## The first 90 days
 
 1. Weeks 1 to 2: audit distribution, out-of-stocks, pack and listings;
    get sell-out access.
-2. Weeks 3 to 8: retail media tests, one social route, sampling pilot.
+2. Weeks 3 to 8: one social route.
 3. Weeks 9 to 12: read rate of sale and share; plan Ramadan and Eid.
 
 ## How it goes wrong
@@ -155,16 +127,13 @@ assumptions [judgment].
 - Clicks counted as brand proof. Signal: no sell-out change.
 - Machine-translated pack text. Signal: the gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`) flags it.
-- Sampling without a script. Signal: samples, no sales.
 - A claim beyond the pack. Signal: compliance flag at review.
 - Price promotion trains the shopper to wait. Signal: promo share rises
   and base sales fall.
 
 ## Hand-offs
 
-creative-director, copywriter and graphic-designer
-`frameworks/sector-fmcg.md`; ecommerce and platform-specs for tiles;
-ppc-specialist and measurement for retail media and lift;
-video-production for product and sampling film;
-retail-and-online-stores.md and food-and-delivery.md for related
-sector facts.
+creative-director, copywriter and graphic-designer `frameworks/sector-fmcg.md`;
+ecommerce and platform-specs for tiles; ppc-specialist and measurement for lift;
+video-production for product film; retail-and-online-stores.md and
+food-and-delivery.md for related sector facts.

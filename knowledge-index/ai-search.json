@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"25739a725c",
+   "hash":"5b1d1a7c73",
    "tags":[
    "read","client","playbooks","product","search","answer","arabic",
    "facts"
@@ -178,43 +178,42 @@
   ]},
   {"file":
    "measurement.md",
-   "hash":"1cb583b50a",
+   "hash":"02961dc917",
    "tags":[
-   "page","reports","search","prompt","shows","citations","judgment",
+   "reports","page","search","prompt","shows","citations","judgment",
    "queries"
   ],"sections":[
    [1,1,"Measuring AI visibility"],
    [6,2,"First-party data"],
    [28,2,"Referral traffic in analytics"],
-   [54,2,"The prompt set"],
-   [67,2,"Arabic and English are reported apart"],
-   [81,2,"Reading the Search Console AI data"],
-   [103,2,"Choosing"],
-   [120,2,"The audit sheet and the readiness score"],
-   [132,2,"What tools can and cannot show"],
-   [140,2,"Report format"],
-   [148,2,"Failure modes"]
+   [53,2,"The prompt set"],
+   [66,2,"Arabic and English are reported apart"],
+   [80,2,"Reading the Search Console AI data"],
+   [102,2,"Choosing"],
+   [119,2,"The audit sheet and the readiness score"],
+   [131,2,"What tools can and cannot show"],
+   [139,2,"Report format"],
+   [147,2,"Failure modes"]
   ]},
   {"file":
    "paid-in-answers.md",
-   "hash":"de638ee5b9",
+   "hash":"b8999e9d26",
    "tags":[
-   "page","campaign","client","answers","budget","conversion","listed",
-   "overviews"
+   "page","campaign","client","answers","conversion","listed","billed",
+   "budget"
   ],"sections":[
    [1,1,"Paid placements in AI answers"],
    [8,2,"The one-line position"],
    [18,2,"ChatGPT ads"],
    [76,2,"Google: ads in AI Overviews and AI Mode"],
-   [96,2,"Bing and Copilot"],
-   [109,2,"Decision rules [judgment]"],
-   [127,2,"Re-read on 2026-12-14 (earlier reading 2026-12-10 kept …"],
-   [152,2,"Advanced methods"],
-   [169,2,"More Choosing"],
-   [181,2,"Measurement"],
-   [196,2,"Compliance pointer"],
-   [209,2,"Failure modes"],
-   [220,2,"Choosing"]
+   [96,2,"Decision rules [judgment]"],
+   [114,2,"Re-read on 2026-12-14 (earlier reading 2026-12-10 kept …"],
+   [139,2,"Advanced methods"],
+   [156,2,"More Choosing"],
+   [168,2,"Measurement"],
+   [183,2,"Compliance pointer"],
+   [196,2,"Failure modes"],
+   [207,2,"Choosing"]
   ]},
   {"file":
    "products.md",
@@ -372,22 +371,22 @@
   ]},
   {"file":
    "third-party-citations.md",
-   "hash":"55fa9c5c38",
+   "hash":"a0359a0f21",
    "tags":[
    "link","placements","list","brief","cited","directories","judgment",
    "answers"
   ],"sections":[
    [1,1,"Earning third-party citations"],
-   [6,2,"Evidence base"],
-   [18,2,"Method"],
-   [42,2,"Choosing"],
-   [58,2,"Roundups and comparison posts"],
-   [79,2,"Link and mention rules read from Google, 2026-12-14"],
-   [97,2,"Advanced methods"],
-   [116,2,"More Choosing"],
-   [128,2,"More traps"],
-   [135,2,"Rules"],
-   [144,2,"Failure modes"]
+   [7,2,"Evidence base"],
+   [19,2,"Method"],
+   [43,2,"Choosing"],
+   [59,2,"Roundups and comparison posts"],
+   [80,2,"Link and mention rules read from Google, 2026-12-14"],
+   [98,2,"Advanced methods"],
+   [117,2,"More Choosing"],
+   [129,2,"More traps"],
+   [136,2,"Rules"],
+   [145,2,"Failure modes"]
   ]}
  ]},
  {"dir":"playbooks","files":[
@@ -412,7 +411,7 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"5c11a82603",
+   "hash":"8dddc7a768",
    "tags":[
    "days","pages","brief","reports","access","bing","citations","change"
   ],"sections":[

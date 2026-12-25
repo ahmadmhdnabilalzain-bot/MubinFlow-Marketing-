@@ -1,7 +1,6 @@
 # Marketing strategy (`marketing-strategy`)
 
-Note: email and WhatsApp sends are the client's own task (not sold);
-creator work is not sold until talent signs up.
+
 
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v1, 2026-12-06
@@ -266,5 +265,5 @@ replaced by day-60 data.
 | `social-media-manager` | Calendar and reply voice | 2026-12-21 |
 | `seo-specialist` | Arabic and English treatment pages | 2026-12-21 |
 | `ppc-specialist` | Search structure from the channel table | 2026-12-21 |
-| `cro-specialist` | Booking and form; recall: advice only | 2026-12-21 |
+| `cro-specialist` | Booking and form | 2026-12-21 |
 | `arabic-editor` | Arabic brand sheet from the signed strategy | 2026-12-21 |

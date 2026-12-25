@@ -9,24 +9,18 @@ Use for what is listed beside the sheet total, at what it costs the
 agency, never marked up (owner, LEDGER 4ml).
 
 ## The three
-- Permits and licences from authorities (a filming permit, a media
-  permit) and other government fees: the issuer's published figure.
+- Permits and licences from authorities (a media permit) and other government
+  fees: the issuer's published figure.
 - Third-party licences: music, stock, fonts, creator rights: the
   rights holder's own quote.
 - Printing: the higher end of three dated UAE sources.
 
-Real-world services (a shoot, models, a voice-over artist, a stylist,
-drone, travel) are advice only: we arrange none until enough talent is
-registered (4so, 4wc). When we do, they are not "at cost". Each is priced on the
-[field-work card](field-work-card.md): the higher end of three dated UAE
-sources, its own line outside the fixed-price total; a shoot or other
-outside talent adds the owner's 20% (4gc, 4hp). Statutory fees (permits,
-government licences) are priced at the issuer's published figure, one dated
-source; printing and other bought-in services use the three-source rule. A
-supplier's written quote for those counts as one of the three dated sources,
-not as the price: find two more, take the higher, and keep the quote's
-validity and lapse date. Fewer than three readable: no line, and the
-quotation waits.
+We sell no shoots and arrange no real-world service (4so, 4wc). Statutory fees
+(permits, government licences) are priced at the issuer's published figure, one
+dated source; printing and other bought-in services use the three-source rule. A
+supplier's written quote for those counts as one of the three dated sources, not
+as the price: find two more, take the higher, and keep the quote's validity and
+lapse date. Fewer than three readable: no line, and the quotation waits.
 
 ## Rules
 - At cost and outside the total: these lines are shown apart from
@@ -37,26 +31,21 @@ quotation waits.
   the sheet says "none" or names the request that needs it.
 - Each quote carries its date, its validity (14 days is common),
   its lapse date and a request to reconfirm when the proposal goes
-  out ([hybrid](hybrid-shoot-and-quotes.md)).
+  out.
 - A quote from the supplier or authority is the cost; no estimate
   without one. If none exists, write the line `[unverified]` and ask
   the Account Manager to obtain it.
 - Never fold a licence into a service line to avoid a second line.
 
-## Worked
-A client asks for a licensed song in a film: Account Manager gets the
-licence quote (invented figure, USD 490); the sheet lists it at that
-figure apart. The film and voice lines are unchanged.
-A filming permit (invented figure): the authority's page, read today,
-lists USD 270; the line is USD 270 apart, issuer and date named.
-Printing 50 flyers (invented): three dated quotes, USD 245, 300 and
-272; the line is USD 300 apart, the higher end, nothing added.
+## Worked A client asks for a licensed song in a film: Account Manager gets the
+licence quote (invented figure, USD 490); the sheet lists it at that figure
+apart. The film and voice lines are unchanged. A media permit (invented figure):
+the authority's page, read today, lists USD 270; the line is USD 270 apart,
+issuer and date named. Printing 50 flyers (invented): three dated quotes, USD
+245, 300 and 272; the line is USD 300 apart, the higher end, nothing added.
 
-## Wrong lines to correct
-- "Talent at cost", "crew at cost", "voice-over at cost": rewrite as a
-  field-work line with its three sources (worked: a 2-day crew quote
-  of USD 10,300 plus sources of 11,200 and 9,900 gives 11,200, the
-  higher end, not 10,300).
+## Wrong lines to correct - "Talent at cost", "crew at cost": remove the line;
+we sell no shoots.
 - A permit or music licence the client asked for stays at the
   issuer's figure; a fine is never a line. Printing is not "at the
   printer's quote": it takes three dated sources.
@@ -70,10 +59,9 @@ date read before acting.
 
 ## Choosing
 - Apart, never cost times a number: permits (issuer's figure), third-party
-  licences (rights holder's quote), printing (three dated sources).
-  On the sheet at the fixed price: the agency's own API work. On the field-work
-  card: shoots and real-world services (+ 20% on a shoot and on outside
-  talent, 4hp).
+  licences (rights holder's quote), printing (three dated sources). On the sheet
+  at the fixed price: the agency's own API work. We sell no shoots and arrange
+  no real-world service.
 - A licence the client asked for: an apart line with the issuer's
   quote and its dates. A track the agency's own music tool makes: no
   licence line (the card prices the generation); none goes to a client.

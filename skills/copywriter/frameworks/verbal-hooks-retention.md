@@ -64,9 +64,7 @@ set found that past advice did not always point the right way
 [S122][S123]. So the list generates options; only a test picks.
 
 **Count rule.** Write **seven** to think with, one per distinct form,
-then cut. Test **three**, one variable each. Brief a creator **five**,
-one per type, marked by who would own it
-([creator scripts](../playbooks/creator-scripts.md)). The editor
+then cut. Test **three**, one variable each. The editor
 shoots or cuts the chosen hook **two or three ways** when the take is
 cheap. "Three hooks" in another file means the test set.
 
@@ -182,11 +180,8 @@ rule above applies.
    foreign in the first second, so write the hook in Arabic first.
 2. Address gender is decided before the first word
    ([address and gender](arabic-address-gender.md)).
-3. Voice: on-camera creator hooks need the creator's own words; give
-   the beat and the must-say, not a script they will not say
-   ([creator scripts](../playbooks/creator-scripts.md)).
-4. A greeting is a legitimate opening only when the speaker's own
-   audience expects it (a creator's usual "السلام عليكم", a majlis-style
+3. A greeting is a legitimate opening only when the speaker's own
+   audience expects it (a founder's usual "السلام عليكم", a majlis-style
    address). Then the greeting is the hook, and it carries a "you" or
    the face in the first frame. TikTok reports higher recall for
    creators who greet and higher intent for "you" in the first five

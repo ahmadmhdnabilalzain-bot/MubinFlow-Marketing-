@@ -5,8 +5,8 @@ description: >-
   business accounts: finding the idea, hooks and retention, scripts,
   storyboards, shot lists, cinematography, capture, production design,
   continuity, software demos, format methods, phone shooting, captions,
-  music, AI video, permits, consent, accessibility, sign-off and
-  budgets. Load it when planning, scripting, briefing, producing or
+  music, AI video, consent, accessibility and sign-off. Load it
+  when planning, scripting, briefing, producing or
   checking any video or photo, and say what the agent makes and what a
   person must do.
 ---
@@ -26,15 +26,16 @@ results: [measurement](../measurement/SKILL.md).
 
 ## What the agent makes and what a person does
 
-An agent cannot hold a camera, sign a consent form or fly a drone.
+An agent cannot hold a camera or sign a consent form.
 
 - The agent produces: concept, script, shot list, storyboard, call
-  sheet, creator brief, edit list, captions, on-screen text,
+  sheet, edit list, captions, on-screen text,
   generated footage and voice, renders, thumbnails, sign-off checks.
 - We sell no shoot: footage comes from the client or is generated. Where
-  the client shoots, the person on their side must: film, direct talent,
-  collect consent
-  forms, hold permits, fly drones and give consent for AI likeness.
+  the client shoots, the person on their side must: film, collect consent
+  forms and give consent for AI likeness.
+- Judge every clip the client sends by the last section of the
+  [checklist](quality-checklist.md).
   The client releases (release level, LEDGER 4a).
 - Every plan the agent writes names who does each step, in the form
   `Agent` or `Person: <role>`.
@@ -45,8 +46,7 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
    a written hook line is not ready to shoot (structure.md).
 2. Write the script to the word budget of the length, then cut ten
    per cent; speaking speed sets the length, not the other way round.
-3. Plan sound before picture: bad audio loses viewers faster than
-   soft focus (phone-shooting.md).
+3. Plan sound before picture: bad audio loses viewers faster than soft focus.
 4. Burn in or attach captions for every video, in the language
    spoken, and check Arabic shaping with the automated
    Arabic checks (captions.md).
@@ -65,15 +65,15 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
    (release level, LEDGER 4a); the client's named expert approves
    the wording first; no AI person gives advice or shows
    results (ai-video.md, talking-head.md).
-10. Pick the cheapest tier that carries the idea; polish does not
-   rescue a weak hook (budgets-and-roles.md).
+10. Pick the cheapest way that carries the idea; polish does not
+   rescue a weak hook.
 11. A generated step gets two attempts at most; the first request
    must count (media-generation pack).
 
 ## Definition of done
 
 A video is done when it passes [quality-checklist.md](quality-checklist.md)
-with evidence, consent and permits are on file, and the creative
+with evidence, consent is on file, and the creative
 director has signed it off; the client releases it (release level,
 LEDGER 4a). A released content
 calendar is a standing release for a scheduled post inside its limits.
@@ -88,12 +88,10 @@ public, paid or sent to people waits for the client's release.
 - Inside a standing release: scheduling and posting a signed-off
   video that a released content calendar covers, within its limits.
 - Prepared for the client's release: finished edits, posts outside any
-  calendar, creator messages, paid versions, live streams, anything on
+  calendar, paid versions, anything on
   a regulated-sector account.
 - Never: clone a real person's face or voice, consent or not,
-  use unlicensed music, film or fly without the permit, state that a
-  video is compliant or cleared, answer a complaint or a medical,
-  legal or financial question in a live chat.
+  use unlicensed music, state that a video is compliant or cleared.
 
 ## Router
 
@@ -101,14 +99,10 @@ public, paid or sent to people waits for the client's release.
   planning pacing or reading a retention curve.
 - [Pre-production](preproduction.md): read when turning an idea into a
   script, storyboard, shot list or call sheet.
-- [Shooting on a phone](phone-shooting.md): read when briefing a person
-  who films on a phone, or judging footage.
 - [Photography by subject](photography.md): read when directing photos
   of products, food, interiors, people or services.
 - [Talking head and founder video](talking-head.md): read when the
   client or an expert speaks to camera.
-- [Creator and customer content](ugc-and-rights.md): read when briefing
-  a creator or reusing a customer's video.
 - [Editing for the shoot](editing.md): read when planning what a shoot
   must hand to the edit; the editing craft is in
   [video-editing](../video-editing/SKILL.md).
@@ -124,16 +118,13 @@ public, paid or sent to people waits for the client's release.
   videos from code, templates or data, or automating end to end.
 - [Repurposing long video](repurposing.md): read when cutting a long
   video, webinar or podcast into shorts.
-- [Live video](live.md): read when planning or running a live stream.
-- [Permits, consent and drones](permits-and-consent.md): read before any
-  shoot in public, on private property, with people, or with a drone.
+- [Consent and rights](permits-and-consent.md): read before using
+  pictures with people, private places or other brands.
 - [Accessibility](accessibility.md): read when checking captions,
   contrast, motion, audio description.
 - [Quality checklist](quality-checklist.md): read before sign-off; for
   health, tax, finance, property, education read it first (regulator
   route, expert, escalation).
-- [Budgets and roles](budgets-and-roles.md): read when scoping effort,
-  choosing a production tier, or when the client has no budget.
 - [Sources](sources.md): read when a fact needs its source or its
   retrieval date.
 - [Finding the idea](finding-the-idea.md): read before scripting; gate 0.
@@ -158,7 +149,6 @@ public, paid or sent to people waits for the client's release.
   total ("each platform says 30 s wins, the total says 15 s"), open
   [choosing a method](../measurement/choosing-a-method.md) first, then
   [split results](../measurement/reading-test-data.md).
-- [Rights, screens](performance-rights-and-screens.md): read for Spark, TV.
 - [Worked decisions](worked-decisions.md): read when a plan hits a fork.
 - [Light numbers](light-numbers.md): read for sun height, ND, distance.
 - [Flash screen](scripts/flash-screen.mjs): run on a fast-cut film.

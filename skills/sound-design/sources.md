@@ -209,17 +209,6 @@ figures stay from S17 and S18.
   it as [unverified] for: true peak limit of -2.0 dBTP and the stereo
   reasoning
 
-## S19
-- title: What are the ad specs supported?
-- publisher: Anghami Help Centre
-- url: https://support.anghami.com/hc/en-us/articles/360016756200
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
-  it as [unverified] for: audio ad length 15 s recommended up to 30 s; WAV,
-  MP3, OGG (search snippet only; the page could not be opened)
-
 ## S20
 - title: Dolby Atmos Music Delivery Playbook
 - publisher: Dolby
@@ -284,16 +273,6 @@ figures stay from S17 and S18.
   -18.0 LUFS maximum short-term, -1 dBTP, no loudness range;
   tolerances 0.2 LU and 0.3 dB (PDF read in full)
 
-## S27
-- title: Loudness normalization on Spotify
-- publisher: Spotify for Artists
-- url: https://support.spotify.com/us/artists/article/loudness-normalization/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Spotify normalises music to -14 LUFS in playback; this
-  is not the ad specification
-
 ## S28
 - title: Music rights bodies and fees (Ministry of Economy and Tourism)
 - publisher: Ministry of Economy and Tourism, via the compliance pack
@@ -351,26 +330,6 @@ figures stay from S17 and S18.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Infinity voices have an infinite notice period
-
-## S34
-- title: Dolby Atmos Specifications, Issue 5
-- publisher: Dolby Laboratories
-- url: https://professional.dolby.com/siteassets/cinema/dolby-audio-products/dolby-atmos-specifications.pdf
-- published: 2025-10
-- retrieved: 2026-12-11
-- tier: P
-- supports: cinema auditorium speaker requirements; refers to SMPTE
-  ST 202 and calibrated level; does not state the 85 dBC figure
-
-## S35
-- title: Dolby Atmos
-- publisher: Wikipedia (third party)
-- url: https://en.wikipedia.org/wiki/Dolby_Atmos
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: cinema processor takes up to 128 audio tracks and 64
-  speaker feeds
 
 ## S36
 - title: Jins Bayati
@@ -551,16 +510,6 @@ figures stay from S17 and S18.
 - tier: P
 - supports: tracks adjusted to -14 LUFS to the ITU 1770 standard at playback;
   negative gain applied to louder masters
-## S6907
-- title: Audio requirements (Apple Podcasts for Creators)
-- publisher: Apple
-- url: https://podcasters.apple.com/support/893-audio-requirements
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: stereo source required for WAV and FLAC (mono sent as two
-  identical channels), mono accepted for MP3, recommended bit-rate ranges for
-  MP3 and AAC; no loudness figure on the page
 ## S6908
 - title: Understanding Success Criterion 1.2.5: audio description (prerecorded)
 - publisher: W3C Web Accessibility Initiative

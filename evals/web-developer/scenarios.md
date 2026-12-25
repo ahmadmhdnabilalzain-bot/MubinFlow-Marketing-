@@ -5,7 +5,7 @@ pack. Fixture clients are fictional.
 
 ## Scenario 1: build a landing page from a spec
 
-Input: `landing-page-spec` for Sahaab Skin Clinic, laser hair removal,
+Input: page brief for Sahaab Skin Clinic, laser hair removal,
 English and Arabic, for a paid campaign. Goal 95 consultations a month.
 The spec lists: hero with offer "First consultation AED 150", benefits,
 three doctor profiles, FAQ, form (name, mobile, body area), a before and

@@ -1,11 +1,11 @@
 # Playbook: analyse an experiment
 
 ## Trigger
-A test planned in `experiment-plan` (CRO) or a platform split test ends,
+A test planned in test plan (CRO) or a platform split test ends,
 or someone asks whether a change worked.
 
 ## Inputs
-`experiment-plan` (hypothesis, metric, sample, decision rule), raw
+test plan (hypothesis, metric, sample, decision rule), raw
 counts per arm, test dates, traffic split, any incidents.
 
 ## Steps
@@ -55,7 +55,7 @@ reported; guardrails reported.
 
 ## Output
 Findings written into the test record and the next `performance-report`;
-the `experiment-plan` owner (CRO) receives the analysis.
+the test plan owner (CRO) receives the analysis.
 
 ## Failure modes
 - Peeking until significant. Detect: many interim looks, no

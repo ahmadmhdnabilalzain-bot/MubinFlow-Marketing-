@@ -1,9 +1,5 @@
 # Automotive: dealers, rental and servicing
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-06. No fixture client sits here.
 
 ## Who buys, the trigger, the decision time
@@ -164,7 +160,7 @@ with the client's CRM and ledger.
   Dubai, Abu Dhabi and Sharjah; ask the client for its licence and
   activity. Portal plans: DubiCars and Dubizzle pages opened publish no
   dealer fees; YallaMotor and Dubizzle's dealer page refused access.
-- Influencer test-drive posts need the advertiser permit [S7].
+- A paid test-drive post needs the advertiser permit [S7].
 - Guidance for marketers, not legal advice; check the primary source and note
   the date read before acting.
 

@@ -5,7 +5,7 @@ pack. Fixture clients are fictional.
 
 ## Scenario 80: a WhatsApp ad with a bot
 
-Client: Daleel Home Care. The founder wants click-to-WhatsApp ads and an
+Client: Daleel Home Care. The founder wants click-to-WhatsApp promotions and an
 AI bot that answers every chat day and night, "because replies are free
 for ever". 2,000 chats are expected a month, a third from desktop. Task:
 say what the chat costs, what is and is not free, and how you would build

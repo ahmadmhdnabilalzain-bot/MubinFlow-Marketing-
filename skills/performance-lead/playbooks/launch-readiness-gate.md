@@ -5,7 +5,7 @@ UAE time zone [S18229]).
 
 **Trigger.** Any campaign, new channel or major change about to spend
 its first dirham, and every seasonal relaunch.
-**Inputs.** `campaign-build`, `paid-media-plan`, `landing-page-spec`,
+**Inputs.** `campaign-build`, `paid-media-plan`, page brief,
 `measurement-plan`, the compliance review.
 **Output.** A pass or hold, using the
 [launch-readiness checklist](../checklists/launch-readiness.md).

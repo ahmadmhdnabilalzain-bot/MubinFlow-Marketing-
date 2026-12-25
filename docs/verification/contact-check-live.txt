@@ -1,0 +1,17 @@
+# contact check, code part, on our own built site (no model call)
+# run: 2026-12-25, tools/lib/contact-ways.mjs
+ar/about.html {"page":4}
+ar/contact.html {"page":5,"form":1}
+ar/index.html {"page":5}
+ar/insurance-brokers.html {"page":5}
+ar/marketing.html {"page":3}
+ar/privacy.html {"page":3}
+ar/terms.html {"page":3}
+en/about.html {"page":4}
+en/contact.html {"page":5,"form":1}
+en/index.html {"page":5}
+en/insurance-brokers.html {"page":5}
+en/marketing.html {"page":3}
+en/privacy.html {"page":3}
+en/terms.html {"page":3}
+pages read: 14 dead ends: 0 

@@ -5,7 +5,7 @@ says "AI made it cheaper"; a client or prospect asks for fees tied to
 results.
 
 Inputs: the Project Manager's cost sheet for the exact package,
-`proposal` draft, client baseline. Method: [pricing for an AI agency](
+accepted order draft, client baseline. Method: [pricing for an AI agency](
 ../frameworks/ai-agency-pricing.md).
 
 Also read: [AI agency pricing](../frameworks/ai-agency-pricing.md),
@@ -36,8 +36,7 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
 7. **Answer a discount request** using section 4 of the framework.
    Done when the reply trades output, not the price.
 8. **Check media and honesty.** No results bonus; fees and
-   media on separate lines. Done when [proposal checks](
-   ../checklists/proposal-checks.md) pass.
+   media on separate lines. Done when both hold.
 9. **Check cost to serve: run it for every package** in the brief,
    not only the one called a problem. For each, apply by reading
    `scripts/agency-sums.mjs cost-to-serve --sheet S --checks K
@@ -86,7 +85,7 @@ the author; no results bonus; regulated-sector rule applied;
 
 ## Output
 
-Package and fee section of `proposal`; one line on `agency-scorecard`.
+Package and fee section of accepted order; one line on monthly figures.
 
 ## Failure modes
 

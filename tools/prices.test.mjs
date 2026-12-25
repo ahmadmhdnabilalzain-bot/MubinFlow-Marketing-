@@ -5,8 +5,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { creatorPrice, shootPrice } from
-  '../skills/quality-reviewer/scripts/creator-price.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -35,21 +33,14 @@ export function priceProblems(p) {
   if (JSON.stringify(p).match(/vat/gi)?.length !== 2) {
     out.push('VAT appears only as the "none" line');
   }
-  for (const n of ['email-marketing', 'whatsapp-marketing']) {
-    if (!p.notOffered.includes(n)) out.push(`${n} must be not offered`);
-    if (p.items.some((i) => i.id.includes(n.split('-')[0]))) {
-      out.push(`${n} must not be priced`);
-    }
-  }
   if (p.items.some((i) => i.id.includes('host'))) {
     out.push('hosting must not be priced: we sell none (4qt)');
   }
-  if (p.talentMultiplier !== 1.2) out.push('talent is x 1.2');
   if ('otherMultiplier' in p) out.push('no fallback multiplier (4ml)');
   return out;
 }
 
-test('the table holds the agreed prices, no VAT, no email, no WhatsApp',
+test('the table holds the agreed items and prices, and no VAT',
   () => assert.deepEqual(priceProblems(prices()), []));
 
 test('a hosting line in the table is refused (4qt)', () => {
@@ -66,7 +57,6 @@ test('the check fails on a wrong price, a VAT line, a priced email', () => {
   assert.ok(bad((p) => { p.vat = '5%'; return p; }).length);
   assert.ok(bad((p) => { p.items.push({ id: 'email', price: 1000 });
     return p; }).length);
-  assert.ok(bad((p) => { p.notOffered = []; return p; }).length);
 });
 
 test('every priced service has a full-scope cost list (4hm)', () => {
@@ -88,11 +78,4 @@ test('the pack no longer pins x 20 for campaigns (4gr)', () => {
   assert.match(skill, /price held until its cost is measured \(4ro\)/);
   const t = read('tools/landed-scheduling-bundles.test.mjs');
   assert.doesNotMatch(t, /campaigns are x 20, not x 5/);
-});
-
-test('a talent line is price x 1.2 for every type (4hp, 4fz)', () => {
-  for (const p of [300, 500, 2500, 5000, 10000]) {
-    assert.equal(creatorPrice(p).client, p * 1.2);
-    assert.equal(shootPrice([p]).client, p * 1.2);
-  }
 });

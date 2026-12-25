@@ -6,9 +6,7 @@ Read when planning, shooting or reading the results of a batch of
 paid social video and image creative made for volume. The idea system
 (what the brand says and why) belongs to the creative director; this
 file turns ideas into a batch the ad system can use and reads the
-results back. Rights for creator posts and the Arabic and screen
-cut-downs are in
-[performance-rights-and-screens.md](performance-rights-and-screens.md).
+results back.
 We sell no shoot: any shoot below is the client's own; without one, the
 concepts are generated.
 

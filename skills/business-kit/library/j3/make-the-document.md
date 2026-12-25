@@ -18,7 +18,6 @@ spec (see [specify the print job](../f2/specify-the-print-job.md)).
 1. Name the type and open its framework:
    [catalogue](catalogue-structure.md),
    [annual report](annual-report-structure.md),
-   [tender](tender-pack.md),
    [templates](office-templates.md). Done when the job note names it.
 2. Ask who owns each governed fact (figures, permits, calories, prices)
    and the freeze date. Done when each has a named client owner.

@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# Brief: five new shared packs
+# Brief: new shared packs
 
 The mastery audits (`LEDGER.md` 4by) found five fields no pack
 holds. Each is a new shared pack, built to sections 4 to 7 of
@@ -48,20 +48,6 @@ marketing-analyst.
   thresholds, who is speaking), Arabic news monitoring, and what to
   do where a tool cannot be trusted. Vendor help centres read live;
   academic Arabic sentiment benchmarks via research search.
-
-## out-of-home (3 units)
-
-Owner role: graphic-designer. Holders: creative-director,
-copywriter, film-editor. Creative craft and file specs for
-outdoor and screens; buying and measurement are in
-`uae-media-buying`, planning in the strategist's pack.
-- Formats and network specs as read on media owners' spec sheets;
-  seven-second loops; glance reading at speed; sun and glare
-  contrast; day-part and weather-triggered content; motion and
-  sound-free rules; bilingual lockups at distance; content
-  approvals (media owner and each emirate's authority, as read);
-  worked examples; a playbook for delivering a film to a screen
-  network.
 
 ## uae-media-buying (2 units)
 

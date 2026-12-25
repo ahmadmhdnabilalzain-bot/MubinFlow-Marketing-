@@ -343,16 +343,6 @@
 - supports: hero, hub and help defined as a programming model from Google and
   YouTube; a few tentpole moments, a regular series, always-on answers
 
-## S51
-- title: Custom product pages
-- publisher: Apple Developer
-- url: https://developer.apple.com/app-store/custom-product-pages/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: up to 70 additional product page versions, each with a unique URL,
-  usable in ads
-
 ## S52
 - title: Product page optimization
 - publisher: Apple Developer
@@ -373,45 +363,6 @@
 - supports: one asset at a time recommended; minimum detectable effect and
   draw result; up to five localised experiments
 
-## S54
-- title: Permit for Visiting Individuals to Provide Advertising or Media
-  Content on Social Media
-- publisher: National Media Authority (UAE)
-- url: https://www.nma.gov.ae/en/services/permit-for-visiting-individuals-to-provide-advertising-or-media-content-on-social-media
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: visitor permit covers paid or free advertising content; fee AED
-  500; service delivery time 3 working days; applied for through the portal
-
-## S55
-- title: Partnership Ads Creation
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: partnership ads boost existing media with a media ID or an ad
-  code; brand or creator can be the primary identity
-
-## S56
-- title: How to use Content Suite to create and launch Spark Ads
-- publisher: TikTok Ads Manager Help
-- url: https://ads.tiktok.com/help/article/how-to-use-content-suite-to-create-and-launch-spark-ads
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Spark authorisation requests default to 365 days
-## S57
-- title: Advertiser Permit
-- publisher: National Media Authority (UAE)
-- url: https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: who needs the permit; one-year and three-month validity;
-  exemptions; holder duties; no start date or lead time stated
-
 ## S58
 - title: Web Vitals
 - publisher: web.dev (Google)
@@ -430,16 +381,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: INP at or under 200 ms is good; over 500 ms is poor
-
-## S60
-- title: Effectiveness
-- publisher: Institute of Practitioners in Advertising (IPA)
-- url: https://ipa.co.uk/effectiveness/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: IPA frames effectiveness as success measured by results
-  that activity achieved; Effectiveness Awards and accreditation exist
 
 ## S61
 - title: Data protection laws
@@ -884,52 +825,6 @@
 - supports: Advertiser Permit under Decision 3 of 2025 and Federal Decree-Law
   55 of 2023; exemption for own product; resident one year, visitor three
   months to six; no decision in 15 working days is deemed rejected
-## S9201
-- title: Federal Law No. 15 of 2020 on Consumer Protection (hosted copy)
-- publisher: Ministry of Economy and Tourism
-- url: https://www.moet.gov.ae/documents/20121/0/Law_15_2020_pdf.pdf/b676fd26-275c-3652-e949-8b3663e7bd79
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Art 18 prior licence for promotions and general price discounts;
-  fake prizes or discounts are misleading advertising; Art 4 right that data
-  is not used for promotion and marketing
-## S9202
-- title: IFRIC 13 Customer Loyalty Programmes (superseded by IFRS 15)
-- publisher: IFRS Foundation
-- url: https://www.ifrs.org/issued-standards/list-of-standards/ifric-13-customer-loyalty-programmes/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: award credits as a separate component of the sale; part of the
-  price allocated to them as a liability
-## S9203
-- title: IFRS 15 Revenue from Contracts with Customers
-- publisher: IFRS Foundation
-- url: https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: revenue recognised as goods or services transfer; effective 1
-  January 2018
-## S9204
-- title: AMEC Integrated Evaluation Framework
-- publisher: AMEC
-- url: https://amecorg.com/amecframework/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: evaluation beyond outputs to outcomes and impact across paid,
-  earned, shared and owned media
-## S9205
-- title: About Public Relations
-- publisher: PRSA
-- url: https://www.prsa.org/about/all-about-pr
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: PR as a strategic communication process building mutually
-  beneficial relationships between organisations and publics
 ## S9206
 - title: EAST: four simple ways to apply behavioural insights
 - publisher: Behavioural Insights Team
@@ -956,25 +851,6 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: COM-B; nine intervention functions and seven policy categories
-## S9209
-- title: Ministry of Economy and Tourism home page (Arabic)
-- publisher: Ministry of Economy and Tourism
-- url: https://www.moec.gov.ae/en/consumer-protection
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: a service for price-increase applications is listed on the home
-  page; terms not read
-## S9210
-- title: The Account-Based Marketing Guide for Modern Marketers (abstract page)
-- publisher: MarTech and Oracle
-- url: https://martech.org/account-based-marketing-guide/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: ABM treats each account as a market of one; abstract only, the
-  e-book was not read
-
 ## S11320
 - title: Data protection laws
 - publisher: UAE Government portal (u.ae)
@@ -1260,17 +1136,6 @@
 - tier: P
 - supports: four questions eliminate, reduce, raise, create; canvas axes:
   factors and offering level
-
-## S19600
-- title: Barcelona Principles 3.0
-- publisher: AMEC (International Association for the Measurement and
-  Evaluation of Communication)
-- url: https://amecorg.com/2020/07/barcelona-principles-3-0/
-- published: 2020-07-09
-- retrieved: 2026-12-14
-- tier: P
-- supports: seven principles; SMART goals as prerequisite; outputs,
-  outcomes and impact; AVEs are not the value of communication
 
 ## S19601
 - title: The Five Forces

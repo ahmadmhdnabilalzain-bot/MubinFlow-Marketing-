@@ -10,7 +10,7 @@ import {
   marketingServiceOf, type MarketingHave, type MarketingJobFacts,
   type MarketingStartResult,
 } from "@payroll/engine/marketing";
-import { marketingClientLine, type MarketingServiceId }
+import { marketingClientLine, marketingModelOf, type MarketingServiceId }
   from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
@@ -73,7 +73,7 @@ export async function marketingBuildFactsOf(s: Reads, client: string,
     ?.choice?.motion;
   const held = marketingConditions({ inScope: service ? [service] : [],
     planIds: [], declared: [], clientFacts: marketingClientFacts([],
-      undefined, { ...extra, ...(motion === "live-3d" || motion === "film"
+      { ...extra, ...(motion === "live-3d" || motion === "film"
         || motion === "made-3d" ? { motion } : {}) }) });
   return { scope: service ? [service] : [], period,
     conditions: held.ok ? held.held : [] };
@@ -156,7 +156,8 @@ export async function marketingAdjustmentAsked(env: Env, client: string,
     const round = asked.round;
     const step = await marketingStartStepIn(tx, env.now, { client, job,
       artifact: "website-build", kind: "make", role: "web-developer",
-      round }, { kind: "agent", id: "web-developer" }, "claude-sonnet-5-6", 1);
+      round }, { kind: "agent", id: "web-developer" },
+      marketingModelOf("web-developer"), 1);
     return step.ok ? marketingOk({ round }) : step;
   });
 }

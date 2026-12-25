@@ -30,7 +30,6 @@ export const MARKETING_PLATFORM_KIND = {
   "linkedin-ads": "advertising",
   "snapchat-ads": "advertising",
   "x-ads": "advertising",
-  "pinterest-ads": "advertising",
   "google-analytics": "measurement",
   "search-console": "measurement",
   "tag-manager": "measurement",
@@ -50,7 +49,6 @@ export const MARKETING_AD_SERVES = {
   "linkedin-ads": { service: "paid-social", boosts: ["linkedin"] },
   "snapchat-ads": { service: "paid-social", boosts: ["snapchat"] },
   "x-ads": { service: "paid-social", boosts: ["x"] },
-  "pinterest-ads": { service: "paid-social", boosts: ["pinterest"] },
 } as const satisfies Record<MarketingAdPlatformId, {
   service: MarketingServiceId; boosts: readonly Publishing[];
 }>;

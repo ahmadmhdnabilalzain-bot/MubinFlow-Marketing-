@@ -1,100 +1,6 @@
 # The product policy map, part 4
 
-Part 4 of 8.
-
-#### `owner-scorecard-release`
-Monthly scorecard to the owner.
-Agent: managing-director. In product: no.
-Based on: agency-scorecard. From level 2.
-Must state: recipient, schedule, owner, limits, end date.
-
-#### `template-reexport-rules`
-Template re-export rules.
-Agent: graphic-designer. In product: yes.
-Based on: brand-guidelines. From level 2.
-Must state: templates, sizes, languages, owner, limits, end date.
-
-## Never automatic
-
-#### `spend-above-a-limit`
-Spend above a limit
-Person: client.
-
-#### `reply-to-complaint-or-regulated-question`
-Reply to a complaint or a medical, legal or financial question
-Person: client.
-
-#### `property-ad-without-permit`
-Property advert without permit number (QR code where issued)
-Person: client.
-
-#### `regulated-advert-without-approval`
-Regulated advert without its own approval, not the plan's
-Person: client.
-
-#### `add-or-restore-consent`
-Add or restore a person's consent
-Person: client.
-
-#### `widen-a-release-by-procedure`
-Change a procedure to widen a level, limit or standing release
-Person: client.
-
-#### `change-contract-term-or-price`
-Change a contract term or a price
-Person: managing director (host queue `operator`).
-
-#### `sign-or-alter-legal-terms`
-Sign, draft or alter legal terms
-Person: managing director (host queue `operator`).
-
-#### `promise-a-result`
-Promise or guarantee a result, uplift or rank
-Person: no-one (the product never does it, whoever asks).
-
-#### `publish-claim-without-proof`
-Publish or run a claim without its reviewer or proof
-Person: no-one (the product never does it, whoever asks).
-
-#### `delete-live-data-or-accounts`
-Delete live data, accounts, backups or logs
-Person: client.
-
-#### `pause-another-roles-channel`
-Pause another role's channel
-Person: managing director (host queue `operator`).
-
-#### `share-one-clients-data-with-another`
-Share one client's data with another
-Person: no-one (the product never does it, whoever asks).
-
-#### `hold-client-media-money`
-Hold client media money
-Person: no-one (the product never does it, whoever asks).
-
-#### `take-or-store-a-password`
-Take, store or use a client password; take or store a card
-Person: no-one (the product never does it, whoever asks).
-
-#### `start-work-before-signed-scope`
-Start work before terms are accepted and the plan is approved
-Person: client.
-
-#### `pm-contact-the-client`
-The project manager contacts the client
-Person: managing director (host queue `operator`).
-
-#### `skip-the-gate`
-Skip a gate
-Person: no-one (the product never does it, whoever asks).
-
-#### `sign-off-own-work`
-Sign off own work
-Person: no-one (the product never does it, whoever asks).
-
-#### `claim-a-plan-is-compliant`
-Say a plan is compliant
-Person: no-one (the product never does it, whoever asks).
+Part 4 of 7.
 
 #### `launch-edit-or-publish-by-strategist`
 Launch or edit campaigns, spend or publish (strategy role)
@@ -232,8 +138,8 @@ Performed by: the client.
 Gesture: approve.
 Once a period. Approve and release each document; create each release.
 Documents: budget-allocation, creative-direction (new-campaign),
-content-calendar (in-scope), community-rules (in-scope), lifecycle-map
-(in-scope), paid-media-plan (in-scope).
+content-calendar (in-scope), community-rules (in-scope), paid-media-plan
+(in-scope).
 Standing releases: released-content-calendar, reply-rules,
 budget-and-bid-limits, budget-move-limits, released-paid-plan.
 Charges: content-creating-budget.
@@ -265,8 +171,8 @@ People: client, operator.
 #### `grant`
 Performed by: the person who makes the grant.
 Make a standing release no plan document creates.
-Grants: test-programme (client), research-pull-rules (client),
-template-reexport-rules (client), ops-queue-rules (operator).
+Grants: research-pull-rules (client), template-reexport-rules (client),
+ops-queue-rules (operator).
 
 #### `change`
 Performed by: the client.
@@ -285,3 +191,95 @@ A piece leaves when: posted on every destination it was made for.
 Performed by: the person the held item names.
 Release or refuse one held item, as the named person.
 Held by: never-automatic, platform-rule.
+
+#### `link`
+Performed by: the client.
+Link a platform; stores the consents the platform asks.
+
+#### `switch`
+Performed by: the client.
+On is level 1, off is level 2; default on.
+Level 0: No approved plan, or paused by the client or the company.
+
+#### `order`
+Performed by: the client.
+Gesture: approve.
+Pay the full price after intake, before any concept.
+Charges: service-price.
+
+#### `concepts`
+Performed by: the client.
+Gesture: choose.
+Choose a logo route; two revision rounds.
+Documents: logo-routes (in-scope).
+
+#### `handover`
+Performed by: the client.
+Gesture: release.
+Receive signed-off logo files; ask for a re-export.
+Documents: design-deliverable.
+Actions: hand-over-logo-files, re-export-signed-off-logo.
+
+## Services
+
+#### `always`
+Always in scope: available.
+Documents: client-brief, access-checklist, onboarding-pack, arabic-brand-sheet,
+assessment-social, assessment-copy, assessment-design, assessment-arabic,
+agency-recommendation, win-plan, research-dossier, competitor-watch,
+marketing-strategy, roadmap-90d, content-pillars, measurement-plan,
+budget-allocation, project-plan, status-report, task-log, work-request,
+request-routing, brand-guidelines, creative-direction, creative-brief,
+review-decision, disclosure-record, copy-deliverable, design-deliverable,
+production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
+composite-pass, video-deliverable, optimisation-plan, learning-log,
+performance-dashboard, performance-report, client-report, client-update,
+escalation, sop, usage-report, meeting-notes.
+
+#### `organic-social`
+Organic social: available.
+Documents: content-calendar, video-brief, trend-watch, publishing-log,
+social-report.
+
+#### `paid`
+Paid media: available.
+In scope when any part is: paid-social, paid-search.
+Documents: assessment-paid, paid-media-plan, campaign-build, paid-report,
+community-rules, engagement-log.
+
+#### `paid-social`
+Paid social: available.
+Part of: paid.
+Documents: none.
+
+#### `paid-search`
+Paid search: available.
+Part of: paid.
+Documents: none.
+
+#### `search-optimisation`
+SEO, GEO, AEO, AIO and SXO: available.
+Documents: assessment-search, seo-audit, seo-change-set, ranking-report.
+
+#### `search-keywords`
+Search keywords: available.
+In scope when any of: search-optimisation, paid-search.
+Documents: keyword-map.
+
+#### `website`
+Website: available.
+Documents: assessment-website, landing-page-build, qa-report, cro-audit,
+website-brief, website-concept, concept-preview, concept-cards, card-preview,
+council-record, website-concept-pictures, website-motion-choice, website-copy,
+website-visuals, website-design, website-motion, website-build, website-launch.
+
+#### `logo-identity`
+Logo and identity: available.
+Documents: logo-brief, logo-routes, business-kit.
+
+## Conditional needs
+
+#### `motion-is-moving`
+Row: website-build needs website-motion (signed-off).
+When: the client chose a film or made 3D.
+Holds when in scope: the client's profile says so.

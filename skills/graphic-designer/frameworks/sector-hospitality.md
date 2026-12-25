@@ -62,7 +62,7 @@ Imagery and photography (see `frameworks/photo.md`)
 - Family and adult venues: keep separate image libraries; an
   adult-venue image never lands in a family campaign.
 
-Formats (see `frameworks/print.md`, `frameworks/packaging-and-finishing.md`)
+Formats (see `frameworks/print.md`, `frameworks/print-finishing.md`)
 - Menus: printed on a stock that survives handling; wipe-clean
   laminate and a QR menu both need a plain-text fallback.
 - Room-imagery sets: hero, bed, bath, view, a detail, a plan;

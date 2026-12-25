@@ -56,23 +56,12 @@ version. [judgment]
 - Numerals, dates and the Hijri date: choose the form once in the plan
   (`uae-market` pack, `languages.md`).
 
-## Permits and places
+## Places
 
-- Dubai: the Dubai Film and TV Commission is the sole authority for
-  shooting permits [S7]. Abu Dhabi: the Abu Dhabi Film Commission
-  handles shooting permits; confirm its applicant licence condition
-  with it before quoting [S7]. The compliance pack holds the other emirates
-  and the drone
-  rules (`ip-and-likeness-more.md`, `outdoor-and-site-permits.md`).
-- Production steps, lead times and the permit table: `video-production`
-  pack, `permits-and-consent.md`. Start a public-place or drone
-  application at least 10 working days before a shoot [judgment].
-- A generated film needs no street permit; a live-action plate, an
-  aerial shot or a crowd does. Say which shots are generated so the
-  permit table lists only the filmed ones.
-- Malls, hotels, towers and beaches run by an operator need the
-  operator's written consent whatever public permit exists. Government
-  and security-sensitive sites are off limits without written approval.
+A client's own footage of a mall, hotel, tower or beach needs the
+operator's written consent; government and security-sensitive sites are
+off limits without written approval. We make no shoot and apply for no
+permit.
 
 ## Light and place
 
@@ -100,7 +89,7 @@ version. [judgment]
 - National Day (2 and 3 December), Eid, the summer break and the
   shopping festivals set windows (`calendar-fixed.md`,
   `calendar-moving.md`). Choose the launch date with the planner, and
-  check the shoot days against the working week
+  check the release days against the working week
   (`uae-market`, `working-week.md`).
 - Content standards and the age rating system are the media
   regulator's (`compliance` pack, `media-content-standards.md`). The
@@ -119,21 +108,15 @@ version. [judgment]
   Eid, the school year or the festival it sits beside.
 - A Friday launch: check the audience's habit in the data; do not
   assume a Western release day [judgment].
-- One shoot day for a tower plus a beach plus a street: three
-  operators, three consents, three lead times.
 
 ## Choosing
 
-- **A generated shot** fits a street, a skyline or a crowd that would
-  need a permit and has no truth claim; **a filmed shot** fits a place
-  that must be real; only the filmed shots go on the permit table.
-- **Start the application 10 working days ahead** is the starting point
-  [judgment]; the issuing body's own written time replaces it (no UAE
-  lead time could be read from a primary page; see [UAE rates and
-  drones](library/m10/uae-rates-and-drones-today.md)).
+- **A generated shot** fits a street, a skyline or a crowd with no
+  truth claim; **the client's own footage** fits a place that must be
+  real.
 - **Blue or golden hour** fits an exterior; **shade, interior or night**
   fits midday.
 - **Expose for the white** fits kandura, abaya or ghutra in frame; one
   exposure for all skins is rejected.
-- **The operator's written consent** is needed for a mall, hotel, tower
-  or beach whatever the public permit says.
+- **The operator's written consent** is needed for a client's footage
+  of a mall, hotel, tower or beach.

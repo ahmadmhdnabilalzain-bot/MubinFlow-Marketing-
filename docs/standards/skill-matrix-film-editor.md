@@ -392,8 +392,7 @@ the audit that runs without a person, and render capacity.
   packages/delivery-profiles/src/dooh-check.ts,
   packages/delivery-profiles/src/dooh-legibility.ts,
   packages/delivery-profiles/tests/dooh.test.ts
-- Taught in: `deliver-the-film.md`; the out-of-home pack's film delivery
-  files, linked from the router.
+- Taught in: `deliver-the-film.md`.
 - Gap: the broadcast row is EBU R 128, not a UAE broadcaster's own
   page (none found); no cinema profile; no film of this kind made.
 

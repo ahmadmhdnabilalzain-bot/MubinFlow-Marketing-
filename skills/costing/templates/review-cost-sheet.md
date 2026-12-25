@@ -7,7 +7,7 @@ attaches to the proposal file; the client never sees it.
 Client; package name; months; sheet date. One line each; a senior
 fills the package exactly as offered.
 
-## Order header (standalone services only)
+## Order header (single services only)
 Route; no round line (rounds are included); the apart
 lines. Provider fees are never on the sheet (4dy).
 
@@ -37,10 +37,9 @@ Total USD. No price, no margin, no flag (pricing is parked, 4qq,
 ## How the cost moves
 Cost if every post is a picture; as assumed; if every post is a film.
 
-## Apart, not multiplied
-Ad spend; permits; third-party licences; printing, at cost; outside
-talent and shoots at + 20% (4hp): each a figure with its quote, date
-and validity, or "none". Never inside the total.
+## Apart, not multiplied Ad spend; permits; third-party licences; printing, at
+cost: each a figure with its quote, date and validity, or "none". Never inside
+the total.
 
 ## Unverified and assumptions
 Every `[unverified]` rate and each assumption (90% pass rate, mix,

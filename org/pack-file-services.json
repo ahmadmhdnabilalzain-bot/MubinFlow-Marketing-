@@ -27,15 +27,6 @@
     "files": [
      "playbooks/paid-ads.md"
     ]
-   },
-   {
-    "services": [
-     "email-and-messaging"
-    ],
-    "files": [
-     "library/f1/email-design.md",
-     "library/f1/rimal-share-sticker-email.md"
-    ]
    }
   ],
   "copywriter": [
@@ -46,9 +37,7 @@
     "files": [
      "examples/rimal-instagram-captions.md",
      "playbooks/social-captions.md",
-     "frameworks/social-search-words.md",
-     "playbooks/creator-scripts.md",
-     "library/d22/creator-scripts-choosing.md"
+     "frameworks/social-search-words.md"
     ]
    },
    {
@@ -59,20 +48,7 @@
      "playbooks/paid-ad-copy.md",
      "examples/daleel-search-ads.md",
      "library/g2/g2-paid-social-rimal.md",
-     "library/g2/paid-social-copy.md",
-     "library/l8/billboard-and-speech.md"
-    ]
-   },
-   {
-    "services": [
-     "email-and-messaging"
-    ],
-    "files": [
-     "playbooks/email-and-whatsapp.md",
-     "examples/rimal-ramadan-whatsapp.md",
-     "examples/rimal-ramadan-emails.md",
-     "library/l8/email-craft.md",
-     "checklists/sms-send-test.md"
+     "library/g2/paid-social-copy.md"
     ]
    },
    {
@@ -82,24 +58,6 @@
     ],
     "files": [
      "playbooks/seo-article.md"
-    ]
-   }
-  ],
-  "creative-director": [
-   {
-    "services": [
-     "paid"
-    ],
-    "files": [
-     "library/j9/ooh-cinema-direction.md"
-    ]
-   },
-   {
-    "services": [
-     "organic-social"
-    ],
-    "files": [
-     "playbooks/brief-a-creator.md"
     ]
    }
   ],
@@ -121,7 +79,6 @@
     ],
     "files": [
      "checklists/social-post-sheet.md",
-     "checklists/creator-piece.md",
      "examples/nakhla-reel-beats-field.md"
     ]
    }

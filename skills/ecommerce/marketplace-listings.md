@@ -63,9 +63,7 @@ brand and product-type exceptions in a downloadable sheet.
 
 Marketplaces publish little about ranking. Practitioners treat sales
 velocity, conversion, price competitiveness, availability, delivery
-promise, review score and advertising as the drivers. [judgment] The
-only lever with a published mechanism is paid placement: see
-[marketplace advertising](marketplace-advertising.md).
+promise, review score and advertising as the drivers. [judgment] 
 
 ## Procedure
 

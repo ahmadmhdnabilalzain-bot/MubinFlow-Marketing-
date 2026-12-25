@@ -6,7 +6,7 @@ import { FULL_SCOPE } from "./walkthrough-kit";
 
 const done = (artifact: string) => ({ artifact, version: 1,
   status: "signed-off", clientApproved: true, period: "2026-12-01-31d" });
-const ONBOARDED = ["proposal", "client-brief", "access-checklist",
+const ONBOARDED = ["client-brief", "access-checklist",
   "onboarding-pack"];
 const RESEARCHED = [...ONBOARDED, "research-dossier", "marketing-strategy",
   "content-pillars"];

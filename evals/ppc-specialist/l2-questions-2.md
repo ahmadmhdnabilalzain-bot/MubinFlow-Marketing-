@@ -74,25 +74,6 @@ Expected: Qualified leads becomes the recommended goal, and the only bid
 
 File: library/l2/linkedin-reference.md Objectives and bids
 
-### Q28
-What do DV360 line items have to sit inside, and what does that parent
-control?
-
-Expected: An insertion order. Line items share its budget and dates, and its
-  objective fixes the KPIs, bid strategies and line item types available.
-
-File: library/l2/dv360-reference.md Structure
-
-### Q29 (expert)
-What does enabling Floodlight optimisation for YouTube and Demand Gen do in
-DV360?
-
-Expected: It is an advertiser-level setting; lines optimise to chosen Floodlight
-  activities using engaged-view conversions, and YouTube auto-tagging turns on
-  and cannot be disabled.
-
-File: library/l2/dv360-reference.md Floodlight
-
 ### Q30
 Which two Meta dedup options exist, and which is recommended?
 
@@ -126,15 +107,6 @@ Expected: A call asset with call reporting on and a 60-second duration, and an
   ad schedule limited to staffed hours. Not a lead form.
 
 File: library/l2/local-call-lead-assets.md Choosing
-
-### Q34 (selection)
-A start-up with AED 5,000 a month asks for Microsoft Advertising import. Do
-it?
-
-Expected: No. One search engine learned well beats two learned badly; skip it
-  until Google is healthy.
-
-File: library/l2/microsoft-ads-import.md When it earns a place
 
 ### Q35 (selection)
 A fixed-fee service wants prices in the ad. Which asset, and which type does
@@ -171,14 +143,6 @@ Expected: One primary source, plus supplemental sources for fixes; never two
 
 File: library/l2/merchant-center-feed.md Choosing
 
-### Q39 (selection)
-A premium UAE publisher offers a fixed Ramadan flight. DV360 route?
-
-Expected: A programmatic guaranteed deal for a fixed flight; PMP for premium
-  auction inventory. Test a deal before a large commitment.
-
-File: library/l2/dv360-reference.md Choosing
-
 ### Q40 (selection)(expert)
 A budget of AED 25,000, Google already works, and the director wants Reddit,
 TikTok and LinkedIn. How do you decide?
@@ -188,3 +152,12 @@ Expected: Run the test brief: one channel with a cost target from Google, a cap
   TikTok mismatches the audience.
 
 File: library/l2/other-channel-test-brief.md Choosing
+
+### Q45 (selection)
+A small shop with a new Snapchat pixel and no sales events yet asks for a
+sales campaign. Which objective first?
+
+Expected: Traffic with landing page views, to build the pixel; a purchase
+  goal with no events fails, and sales with pixel purchase waits for enough.
+
+File: library/l2/snapchat-ads-reference.md Choosing

@@ -69,8 +69,7 @@ file shapes what follows them. Pacing is in
 - **Ramadan and Eid** arcs follow the
   [calendar pairs](../../examples/ramadan-eid-pairs-habbat.md); family,
   giving and patience are safe spines, boasting is not.
-- **Real people** in a story sign the consent line in the
-  [permits checklist](../../checklists/creator-and-shoot-permits.md).
+- **Real people** in a story give written consent first.
 
 ## Choosing
 

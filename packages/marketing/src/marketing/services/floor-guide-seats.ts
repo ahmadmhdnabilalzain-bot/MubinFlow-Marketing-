@@ -3,12 +3,18 @@
 // Claude Opus checks (as in 4mn); Gemini sits in neither seat, and no
 // cheap model sits. A guideline never names a site: its brand is not
 // ours to take.
+import { marketingModelOf } from "@payroll/contract";
 import type { MarketingCouncilMember } from "./council-types";
 
-/** The writer's model: the creative director's seat, on Claude. */
-export const MARKETING_FLOOR_WRITER_MODEL = "claude-sonnet-5-6";
+// Each seat is an agent on its own model (5dh): the web developer, on
+// Sonnet, writes; the creative director, on Opus, checks.
+export const MARKETING_FLOOR_WRITER = "web-developer";
+export const MARKETING_FLOOR_CHECKER = "creative-director";
+export const MARKETING_FLOOR_WRITER_MODEL =
+  marketingModelOf(MARKETING_FLOOR_WRITER);
 /** The checker's model: always Opus, and never the writer's. */
-export const MARKETING_FLOOR_CHECKER_MODEL = "claude-opus-5-6";
+export const MARKETING_FLOOR_CHECKER_MODEL =
+  marketingModelOf(MARKETING_FLOOR_CHECKER);
 
 const CHEAP = /haiku|flash|[-_]lite|[-_]mini\b|nano/i;
 const GEMINI = /gemini|google/i;

@@ -19,13 +19,13 @@ const lib = (n) => read(path.join(LIB, `${n}.md`));
 
 const CRAFT = ['retouching', 'photo-direction', 'illustration',
   'iconography', 'geometric-pattern', 'mockups', 'grids',
-  'density-and-rhythm', 'long-documents', 'slide-design', 'email-design',
+  'density-and-rhythm', 'long-documents', 'slide-design',
   'share-image-matrix', 'stickers'];
 const TOOLS = ['tools-inkscape', 'tools-krita-gimp', 'tools-scribus',
   'tools-fontforge', 'tools-figma-depth', 'tools-canva-depth'];
 const PLAYBOOKS = ['image-craft', 'layout-craft', 'free-tool-route'];
-const EXAMPLES = ['rimal-share-sticker-email', 'sahaab-retouch-and-icons',
-  'daleel-free-tool-brochure', 'marjan-pattern-and-mockup'];
+const EXAMPLES = ['sahaab-retouch-and-icons',
+  'marjan-pattern-and-mockup'];
 const ALL = [...CRAFT, ...TOOLS, ...PLAYBOOKS, ...EXAMPLES];
 
 test('every topic has a file inside the size and line limits', () => {

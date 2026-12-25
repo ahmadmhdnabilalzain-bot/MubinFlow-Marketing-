@@ -114,12 +114,6 @@ with hidden source fields (see [forms, CRM, WhatsApp](forms-crm-whatsapp.md)).
 Client gives a private-app token with write scope on contacts only
 (deals if used). A forced CRM failure must keep the submission.
 
-## Email lists
-
-Mailchimp, Klaviyo or Brevo by the form's server handler; the client
-creates the list and the consent wording; double opt-in where the
-client's rules need it. Test one signup end to end.
-
 ## Analytics and pixels
 
 GA4 and one Tag Manager container; Meta, TikTok, Snap and LinkedIn

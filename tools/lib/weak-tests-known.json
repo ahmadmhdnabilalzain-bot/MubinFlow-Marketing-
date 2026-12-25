@@ -124,12 +124,6 @@
  "packages/client-sdk/tests/drift.test.ts": [
   "loop-only:4bbcf7e9d6"
  ],
- "packages/connect-crm/tests/klaviyo.test.ts": [
-  "every:a76cec02af"
- ],
- "packages/connect-pinterest/tests/ads-write.test.ts": [
-  "every:78f7fb0bcc"
- ],
  "packages/connect-snapchat/tests/link.test.ts": [
   "every:7b5645d6f9"
  ],
@@ -138,9 +132,6 @@
  ],
  "packages/connect-tiktok/tests/ads-write.test.ts": [
   "loop-only:62b0d341c2"
- ],
- "packages/connect-whatsapp/tests/proof.test.ts": [
-  "every:9ae223a666"
  ],
  "packages/connect-wordpress/tests/rollback.test.ts": [
   "every:a48f5d5918"

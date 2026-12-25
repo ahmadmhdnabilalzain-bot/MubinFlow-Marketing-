@@ -76,7 +76,7 @@ test('4fr: runtime.json holds no Haiku off a mechanical seat', () => {
 test('4fr: Opus is for the named set; every other agent is Sonnet', () => {
   const OPUS_SET = ['client-onboarding', 'creative-director',
     'film-editor', 'generation-specialist', 'graphic-designer',
-    'managing-director'];
+    'managing-director', 'marketing-strategist', 'quality-reviewer'];
   const m = runtime().models;
   for (const [id, model] of Object.entries(m)) {
     const want = OPUS_SET.includes(id) ? 'claude-opus-5-6'
@@ -97,19 +97,19 @@ test('4fr: HANDOVER.md keeps "Haiku for mechanical work"', () => {
 // (4na) and the final-prompt
 // writers (generation-specialist, graphic-designer), and the film editor,
 // who took the colour, sound and compositing work (owner, 25 Dec 2026).
-test('4hg: the Opus set is these seven and the runner note says so', () => {
+test('4hg: the Opus set is these eight and the runner note says so', () => {
   const opus = Object.entries(runtime().models)
     .filter(([, v]) => v === 'claude-opus-5-6').map(([k]) => k).sort();
   assert.deepEqual(opus, ['client-onboarding', 'creative-director',
     'film-editor', 'generation-specialist', 'graphic-designer',
-    'managing-director']);
+    'managing-director', 'marketing-strategist', 'quality-reviewer']);
   assert.match(flat(runtime().note.join(' ')),
     /Opus: MD, prompt writers \(4hg\)/);
   const bad = runtime();
   bad.models['project-manager'] = 'claude-opus-5-6';
   const got = Object.entries(bad.models)
     .filter(([, v]) => v === 'claude-opus-5-6').length;
-  assert.equal(got, 7, 'an extra Opus agent changes the set');
+  assert.equal(got, 9, 'an extra Opus agent changes the set');
 });
 
 // 4fl: use the installed skills and plugins without asking.
@@ -171,22 +171,6 @@ test('4fk: HANDOVER.md records the Sonnet markers and the private repo', () => {
     /Marks and causes stay in the private `mubinflow-exams` repository/);
 });
 
-// 4ga and 4gc: the price of outside talent (4hp replaced the 4ga
-// bands): their price plus a flat 20 per cent, never x 5; a shoot is
-// its lines plus 20 per cent. The sign-ups are not built (4fv).
-test('4ga/4gc: the creator and shoot prices are flat 20 per cent', async () => {
-  const { creatorPrice, shootPrice } = await import(
-    '../skills/quality-reviewer/scripts/creator-price.mjs');
-  for (const p of [100, 499, 500, 2500, 5000, 10000, 10001, 40000]) {
-    const r = creatorPrice(p);
-    assert.ok(Math.abs(r.client - p * 1.2) < 1e-6, `price ${p}`);
-    assert.ok(Math.abs(r.margin - p * 0.2) < 1e-6, `margin ${p}`);
-  }
-  assert.equal(shootPrice([800, 450, 250]).margin, 300);
-  assert.notEqual(creatorPrice(300).client, 600, 'old 4ga band');
-  assert.notEqual(creatorPrice(300).client, 300 * 5, 'never x 5');
-});
-
 // 4fq: UAE only. A ratchet over the packs, agents and org data: the
 // legacy mentions below (mostly "decline this request" trigger lists)
 // may only shrink; any new mention of another country fails. Cleaning
@@ -196,7 +180,6 @@ const OTHER = new RegExp('\\b(Saudi|KSA|Riyadh|Jeddah|Oman|Muscat|Qatar|Doha'
 const LEGACY = {
   // A studied site's footer; frozen until the floor step reruns (4ua).
   'skills/web-developer/library/floor/construction.md': 1,
-  'skills/costing/library/g5/talent-usage-and-buyouts.md': 2,
   'skills/creative-director/SKILL.md': 1,
   'skills/creative-director/frameworks/scope-and-automated-review.md': 2,
   'skills/film-producer/SKILL.md': 3, 'skills/film-producer/uae.md': 1,

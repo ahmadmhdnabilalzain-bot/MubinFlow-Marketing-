@@ -1,7 +1,7 @@
 # Terms and over-budget offers (LEDGER 4qr)
 
-Use when a small client of a standalone service (logo, website,
-company profile and kit) writes an offer that the terms do not sell:
+Use when a small client of one service (logo, website) writes an offer that the
+terms do not sell:
 a budget, more options, unlimited changes, a refund, a rush. Pricing
 is parked (4qq, 4qy), so the desk quotes no amount; it answers what
 the terms say and hands the rest up in words the Account Manager can

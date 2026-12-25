@@ -13,9 +13,8 @@ Example: [Daleel plan](../examples/daleel-project-plan.md).
 - Version: v<n> (a whole number), YYYY-MM-DD
 - Author: `project-manager`
 - Status: draft | in review | changes requested | signed off | superseded
-- Built from: `roadmap-90d` v<n>, `marketing-strategy` v<n>,
-  `content-pillars` v<n>, `client-brief` v<n>, `onboarding-pack` v<n>,
-  `resource-confirmation` v<n>
+- Built from: `roadmap-90d` v<n>, `marketing-strategy` v<n>, `content-pillars`
+  v<n>, `client-brief` v<n>, `onboarding-pack` v<n>
 - Sign-off: `operations-manager`, YYYY-MM-DD
 
 ## Objective and commitments
@@ -96,7 +95,7 @@ Table two | ID | Signer | Outside party | Start | End | After |
 Table | Agent | Week | Planned hours | Available hours | Percent |
 - Agent is an agent id; Week is the Monday, YYYY-MM-DD; Percent is a
   number; flag above 80 amber and above 90 red
-- Confirmation: the `resource-confirmation` version and its date
+- Confirmation: the resource check version and its date
 
 ## Cadence and escalation
 - Daily check: time (HH:MM, Gulf Standard Time); digest time (HH:MM)

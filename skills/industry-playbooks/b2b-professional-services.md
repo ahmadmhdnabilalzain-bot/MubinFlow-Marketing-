@@ -1,9 +1,5 @@
 # B2B professional services
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-06. Worked case: Tharwa Advisory (fictional), an
 accounting, VAT and corporate tax firm in a Dubai free zone.
 
@@ -34,10 +30,8 @@ accounting, VAT and corporate tax firm in a Dubai free zone.
   Pass [S169]. Its deadlines drive search interest; a firm that
   promotes tax-agent services states whether it is registered
   [unverified].
-- Dubai Chambers: its membership service registers mainland and
-  free-zone companies [S170]; new-member volumes are reported [S29].
-  Events and the member network are a route to new companies
-  [judgment].
+- Dubai Chambers: its membership service registers mainland and free-zone
+  companies [S170]; new-member volumes are reported [S29].
 - LinkedIn: the partner's voice and matched audiences; Google search on
   service terms [judgment].
 - Banks and accounting software are referral partners in practice;
@@ -111,9 +105,9 @@ accounting, VAT and corporate tax firm in a Dubai free zone.
 
 ## Channels that carry the load, and the ones that waste money
 
-- Carry: referrals and partner networks (banks, lawyers, formation
-  firms); search on specific service terms; LinkedIn for the partner's
-  voice and targeted ads; email to the existing CRM; webinars.
+- Carry: referrals and partner networks (banks, lawyers, formation firms);
+  search on specific service terms; LinkedIn for the partner's voice and
+  targeted ads.
 - Waste: broad awareness; ads to titles of people who cannot buy;
   gated content that is generic.
 
@@ -160,8 +154,8 @@ economics) [judgment].
   ([uae-market](../uae-market/SKILL.md), `money.md`). If 35 per cent of
   enquiries qualify [judgment], a qualified lead costs AED 983, a
   little over the cap. Qualification, not the click, is the lever.
-- Goal of 25 qualified leads: at AED 900 that is AED 22,500, above the
-  AED 12,000 budget. Referrals and CRM email must supply about half.
+- Goal of 25 qualified leads: at AED 900 that is AED 22,500, above the AED
+  12,000 budget. Referrals, which we do not run, must supply about half.
 
 ## Seasonality
 
@@ -180,11 +174,10 @@ economics) [judgment].
   Federal Tax Authority or a tax adviser ([compliance](../compliance/SKILL.md)
   covers how to advertise the service). Interest rises in the three
   weeks before a deadline [judgment].
-- Q4 budgets and January new-company waves; Ramadan 2027 is forecast
-  to begin about 8 February (dates in
-  [uae-market](../uae-market/SKILL.md), `calendar-moving.md`) and slows
-  business-hours calls [S6]. July and August are the lull; use them
-  for CRM clean-up and content.
+- Q4 budgets and January new-company waves; Ramadan 2027 is forecast to begin
+  about 8 February (dates in [uae-market](../uae-market/SKILL.md),
+  `calendar-moving.md`) and slows business-hours calls [S6]. July and August are
+  the lull; use them for content.
 - Hours [judgment]: partner posts at 08:00 and 12:30; discovery calls
   Tuesday to Thursday mornings; in Ramadan move calls to late morning.
 
@@ -195,9 +188,9 @@ economics) [judgment].
   `map-of-regulators.md`. Tax advice is not a prior-approval sector
   there; whether another authority covers it was not found. Ask the
   client.
-- Cold email, calls and WhatsApp to the CRM: file
-  `electronic-marketing.md` in the same pack; the 1,900-contact list
-  needs opt-in evidence first.
+- The client's own cold email, calls and WhatsApp: file
+  `electronic-marketing.md` in the same pack; the 1,900-contact list needs
+  opt-in evidence first.
 - Client data and case studies: file `data-protection.md`.
 - Partner or creator posts that are paid for or gifted need the
   advertiser permit: file `advertiser-and-creator-permits.md`.
@@ -207,26 +200,22 @@ economics) [judgment].
 
 ## What a monthly budget buys [judgment]
 
-Uses AED 983 per qualified lead on search (rising with spend), AED
-1,500 on LinkedIn matched audiences, AED 500 on CRM email, 22 per cent
-close.
+Uses AED 983 per qualified lead on search (rising with spend), AED 1,500 on
+LinkedIn matched audiences, 22 per cent close.
 
 - Small, AED 8,000: search on 5 to 8 terms, partner posts, a lead
   magnet. 8,000 / 983 = 8 qualified leads, 1.8 clients, AED 4,444 each.
 - Medium, AED 12,000 (Tharwa): search 7,000 (7.1), LinkedIn 3,000 (2.0),
-  CRM email and retargeting 2,000 (4.0): 13 qualified leads, 2.9
-  clients, AED 4,138 each. Short of the goal of 25: say so.
-- Larger, AED 30,000: search 12,000 at AED 1,300 (9.2), LinkedIn
-  10,000 at AED 1,500 (6.7), partner events 8,000 at AED 2,000 (4.0):
-  20 qualified leads, 4.4 clients, AED 6,818 each: inside the AED 15,600
-  ceiling, not the AED 900 cap.
+  retargeting 2,000 (no lead rate assumed): 9 qualified leads, 2.0 clients, AED
+  6,000 each. Short of the goal of 25: say so.
+- Larger, AED 30,000: search 12,000 at AED 1,300 (9.2), LinkedIn 10,000 at AED
+  1,500 (6.7), retargeting 8,000 (no lead rate assumed): 16 qualified leads, 3.5
+  clients, AED 8,571 each: inside the AED 15,600 ceiling, not the AED 900 cap.
 
 ## The first 90 days
 
-1. Weeks 1 to 2: define qualified lead; track the booked call; clean
-   the 1,900-contact CRM.
-2. Weeks 3 to 8: search on registration and filing terms; partner posts
-   weekly; email the CRM with a dated update.
+1. Weeks 1 to 2: define qualified lead; track the booked call.
+2. Weeks 3 to 8: search on registration and filing terms; partner posts weekly.
 3. Weeks 9 to 12: report qualified leads and proposals; refine the
    target firm size.
 

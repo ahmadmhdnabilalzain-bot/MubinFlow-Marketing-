@@ -8,7 +8,7 @@ managing director's seat, shown as host queue `operator`.
 `In product: no` is the agency's own sales, staffing, tooling and
 billing, which the product does not do.
 
-Part 1 of 8.
+Part 1 of 7.
 
 ## Action classes
 
@@ -52,17 +52,10 @@ Standing release: none.
 Person: managing director (host queue `operator`).
 
 #### `send-proposal-price-or-contract-term`
-Send a proposal, price or contract term
+Send a price or contract term
 Agent: managing-director. Kind: sent-to-client. In product: no.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
-Person: managing director (host queue `operator`).
-
-#### `send-monthly-scorecard-to-owner`
-Send the monthly scorecard to the owner
-Agent: managing-director. Kind: internal. In product: no.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: owner-scorecard-release.
 Person: managing director (host queue `operator`).
 
 #### `spend-above-client-budget`
@@ -152,7 +145,7 @@ Standing release: none.
 Person: client.
 
 #### `pay-for-service`
-Pay in full, in advance, for a standalone service
+Pay in full, in advance, for a service bought on its own
 Agent: account-manager. Kind: paid. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
@@ -188,13 +181,6 @@ Person: none.
 
 #### `send-social-report-to-client`
 Send the social report to the client
-Agent: account-manager. Kind: shown-to-client. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none.
-Person: none.
-
-#### `show-service-update`
-Show the client an update on the one service they bought
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
@@ -294,3 +280,12 @@ Agent: marketing-strategist. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
+
+### project-manager
+
+#### `add-overtime-or-capacity`
+Overtime or extra capacity
+Agent: project-manager. Kind: paid. In product: no.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
+Person: managing director (host queue `operator`).

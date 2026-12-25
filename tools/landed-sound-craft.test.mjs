@@ -15,14 +15,14 @@ const pack = (p) => read(`skills/sound-design/${p}`);
 
 const PLAYBOOKS = ['adr-session', 'dialogue-premix',
   'spectral-repair-and-restoration',
-  'podcast-and-audiobook-chain', 'field-recording', 'chant-and-singing']
+  'chant-and-singing']
   .map((n) => `library/sound-craft/${n}.md`)
   .concat(['library/hearing-accessibility/audio-description.md']);
 const FRAMEWORKS = ['hearing-masking-and-phase', 'mix-space-and-buses',
   'mastering-chain', 'plugin-chains', 'audio-open-tools',
   'daw-handover-reference', 'stem-separation-and-alignment',
   'synthesis-and-sample-sources', 'music-sources', 'uae-rights-tariffs',
-  'atmos-binaural-and-downmix', 'cinema-calibration', 'file-metadata']
+  'atmos-binaural-and-downmix', 'file-metadata']
   .map((n) => `library/sound-craft/${n}.md`);
 const ALL = [...PLAYBOOKS, ...FRAMEWORKS];
 

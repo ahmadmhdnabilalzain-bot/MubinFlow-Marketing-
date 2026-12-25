@@ -51,8 +51,8 @@ short-term loudness.
   normalises on playback. For those use the platform sheet in
   [specs](../../platform-specs/SKILL.md) and the figures in
   [sonic direction](../library/j1/sonic-direction.md).
-- Loudness belongs to the film editor's sound pass. The mix method, the
-  radio and multichannel supplements and the true-peak ceiling for
+- Loudness belongs to the film editor's sound pass. The mix method and
+  the true-peak ceiling for
   re-broadcast are in the `sound-design` pack, topic broadcast
   loudness (its file on levels, ducking and bands). Do not copy
   those figures here.

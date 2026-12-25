@@ -76,8 +76,6 @@ lead's tools page says what each one does.
 ## Commerce and CRM
 - **Shopify.** Orders, customers, discount codes; reports and ShopifyQL
   [S130]; API leaky-bucket limits [S129].
-- **Klaviyo.** Email and SMS revenue; rate tiers [S131]; open rates
-  inflated by Apple Mail Privacy Protection [S132].
 - **CRM or lead sheet.** Source, stage, value and turnover band fields;
   the anchor for lead clients.
 - **Call tracking.** Number per source; log duration and outcome.

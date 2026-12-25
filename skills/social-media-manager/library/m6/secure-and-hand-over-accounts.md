@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A new client, a new creator, a team change or a client taking social
+A new client, a team change or a client taking social
 in-house. Uses [account recovery](account-recovery.md),
 [capacity model](capacity-model.md) and
 [inbox suites](inbox-suites-and-care-handoff.md).
@@ -26,9 +26,7 @@ filed with the client; removal dated.
 ## Choosing
 
 Use at every onboarding and exit; it fits clients with business
-accounts. It does not fit a one-off creator post, where the creator
-keeps the login and the contract covers it; the nearest alternative, the
-creator contract file, is why creators are out of scope here.
+accounts. 
 
 ## Method detail and platform facts (read 2026-12-14)
 

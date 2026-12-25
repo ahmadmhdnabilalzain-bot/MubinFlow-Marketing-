@@ -14,7 +14,7 @@ to it.
   with consent. WhatsApp allows messages only to users who opted in
   [S801]; UAE consent and telemarketing rules apply on top
   ([compliance pack](../../compliance/SKILL.md)).
-- Offer: click-to-WhatsApp ads. We send no campaign or bulk message for
+- Offer: click-to-WhatsApp promotions. We send no campaign or bulk message for
   anyone.
 
 ## R2. Paid or gifted promotion with no permit or label
@@ -22,9 +22,8 @@ to it.
 - Refuse to boost, whitelist or authorise a creator post when the creator
   has no permit on file, the post hides the partnership label, or the
   agreement lacks paid-use terms [S819]. Free gifts count as promotion.
-- Offer: the content team's own piece or the client's own footage. We
-  sell no creator work until talent has signed up
-  ([creator ads](../playbooks/creator-spark-partnership-ads.md)).
+- Offer: the content team's own piece or the client's own footage. We sell no
+  creator work.
 
 ## R3. A second account to get round a suspension or a policy
 

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"637db91dad",
+   "hash":"37d1b4619b",
    "tags":[
    "frameworks","trends","playbooks","ride","read","rising","weekly",
    "client"
@@ -178,14 +178,14 @@
   ]},
   {"file":
    "budget-trend-bahar.md",
-   "hash":"7fec6fd237",
+   "hash":"85667f56e4",
    "tags":[
-   "leaf","posts","creator","account","arabic","bahar","client","english"
+   "leaf","arabic","bahar","english","episodes","format","posts","pour"
   ],"sections":[
    [1,1,"Worked example: Bahar Tea House, a format set with AED …"],
    [10,2,"Format"],
    [15,2,"Budget"],
-   [30,2,"Test, written first"]
+   [28,2,"Test, written first"]
   ]},
   {"file":
    "ramadan-quarter-sidra.md",
@@ -673,22 +673,6 @@
    [73,2,"Choosing"]
   ]},
   {"file":
-   "creator-trend-partnership.md",
-   "hash":"2a720ba39e",
-   "tags":[
-   "creator","trend","brief","rule","brand","permit","account","posts"
-  ],"sections":[
-   [1,1,"Playbook: partner with a creator on a trend"],
-   [16,2,"Inputs"],
-   [22,2,"Steps"],
-   [50,2,"Decision points"],
-   [58,2,"Starting point and departure"],
-   [65,2,"Hand-in"],
-   [71,2,"Quality gate"],
-   [78,2,"Failure modes"],
-   [84,2,"Choosing"]
-  ]},
-  {"file":
    "data-storytelling-and-sheets.md",
    "hash":"13aac6914f",
    "tags":[
@@ -731,21 +715,21 @@
   ]},
   {"file":
    "index.md",
-   "hash":"195228253c",
+   "hash":"b4a8675870",
    "tags":[
-   "trend","read","playbook","index","method","activation","analysis",
+   "trend","read","index","method","playbook","activation","analysis",
    "club"
   ],"sections":[
    [1,1,"Trend detection, activation and analysis: index (unit L…"],
    [7,2,"Detection (T2)"],
    [19,2,"Activation (T3)"],
-   [30,2,"Analysis methods (T4)"],
-   [37,2,"Playbook and example"],
-   [44,2,"Script"]
+   [28,2,"Analysis methods (T4)"],
+   [35,2,"Playbook and example"],
+   [42,2,"Script"]
   ]},
   {"file":
    "meme-anatomy.md",
-   "hash":"9d5a62a4f7",
+   "hash":"52058857f7",
    "tags":[
    "meme","brand","post","remix","turn","slot","brand's","first"
   ],"sections":[
@@ -769,17 +753,17 @@
   ]},
   {"file":
    "playbook-deep-read-a-trend.md",
-   "hash":"5bdb1b3464",
+   "hash":"134e174bb0",
    "tags":[
    "minutes","read","lead","line","skip","verdict","why-not","event"
   ],"sections":[
    [1,1,"Playbook: deep read of a candidate trend"],
    [15,2,"Steps"],
-   [40,2,"Starting point and departure"],
-   [47,2,"Hand-in"],
-   [54,2,"Quality gate"],
-   [61,2,"Failure modes"],
-   [67,2,"Choosing"]
+   [38,2,"Starting point and departure"],
+   [45,2,"Hand-in"],
+   [52,2,"Quality gate"],
+   [59,2,"Failure modes"],
+   [65,2,"Choosing"]
   ]},
   {"file":
    "read-news-and-forums.md",
@@ -811,7 +795,7 @@
   ]},
   {"file":
    "trend-effect-and-category-map.md",
-   "hash":"2ad4691eba",
+   "hash":"57d313a016",
    "tags":[
    "post","trend","ride","against","branded","category","lift","read"
   ],"sections":[
@@ -838,15 +822,15 @@
   ]},
   {"file":
    "trend-formats-and-paid.md",
-   "hash":"c2023b4549",
+   "hash":"ac0ceef976",
    "tags":[
-   "post","trend","fits","boost","page","search","misfit","needs"
+   "post","trend","fits","page","search","boost","misfit","needs"
   ],"sections":[
    [1,1,"Trend formats by platform, paid boost and search capture"],
    [13,2,"Format by platform"],
    [40,2,"Paid boost rules"],
-   [71,2,"Search capture"],
-   [94,2,"Choosing"]
+   [66,2,"Search capture"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "trend-statistics.md",
@@ -919,19 +903,19 @@
   ]},
   {"file":
    "budget-and-measure-a-trend.md",
-   "hash":"42875b503d",
+   "hash":"1911e69052",
    "tags":[
-   "hours","post","weeks","accounts","reserve","client","lines","read"
+   "hours","post","weeks","reserve","client","lines","read","rule"
   ],"sections":[
    [1,1,"Playbook: budget a trend you set, and measure it clean"],
    [3,2,"Trigger"],
    [10,2,"Inputs"],
-   [16,2,"Part 1: the money"],
-   [51,2,"Part 2: measure your own trend"],
-   [78,2,"Failure modes"],
-   [86,2,"Effort"],
-   [92,2,"Traps"],
-   [98,2,"Choosing"]
+   [15,2,"Part 1: the money"],
+   [46,2,"Part 2: measure your own trend"],
+   [72,2,"Failure modes"],
+   [80,2,"Effort"],
+   [86,2,"Traps"],
+   [92,2,"Choosing"]
   ]},
   {"file":
    "calendar-slots.md",
@@ -1184,22 +1168,21 @@
   ]},
   {"file":
    "set-a-trend.md",
-   "hash":"4be939e9b7",
+   "hash":"63dfaafad9",
    "tags":[
-   "hours","format","client","creator","weeks","client's","done",
-   "collaboration"
+   "hours","format","weeks","client","done","owned","rhythm","arabic"
   ],"sections":[
    [1,1,"Playbook: set a trend, not only follow one"],
    [3,2,"Trigger"],
    [10,2,"Inputs"],
    [17,2,"What can be set"],
-   [31,2,"Steps"],
-   [59,2,"Sizing table for an owned format [judgment]"],
-   [77,2,"Decision points"],
-   [86,2,"Failure modes"],
-   [94,2,"Worked example"],
-   [109,2,"Traps"],
-   [115,2,"Choosing"]
+   [28,2,"Steps"],
+   [50,2,"Sizing table for an owned format [judgment]"],
+   [68,2,"Decision points"],
+   [76,2,"Failure modes"],
+   [82,2,"Worked example"],
+   [94,2,"Traps"],
+   [100,2,"Choosing"]
   ]},
   {"file":
    "vet-a-sound.md",

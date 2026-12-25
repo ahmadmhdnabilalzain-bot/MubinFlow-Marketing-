@@ -8,8 +8,8 @@ small or absent, assets do the recognising.
 
 ## When to use, and when not
 
-Use when a brand's posts look like any category post, when a new creator or
-agency joins, and before a refresh. Do not use it to choose a logo: that is
+Use when a brand's posts look like any category post, when a new agency joins,
+and before a refresh. Do not use it to choose a logo: that is
 the Brand Identity Designer's job. Do not run a consumer test here: ask for the
 client's
 brand-health data.
@@ -38,8 +38,6 @@ threshold.
    colour three rivals use is a category cue, not yours.
 5. **Pair a weak asset with a strong one** (a shared colour with an owned
    shape) until it grows.
-6. **Creators carry assets.** The creator brief names two assets that must
-   appear; see [creator contracts](creator-contracts.md).
 
 ## Run here
 
@@ -62,5 +60,5 @@ State in the brief why the choice fits and why the nearest does not.
 ## Quality gate
 
 An audit list of repeated cues; each scored high or low on fame and on
-uniqueness, with the basis named; one asset chosen for the quarter; creator
+uniqueness, with the basis named; one asset chosen for the quarter; video
 briefs name it; the sound or colour is in the style sheet.

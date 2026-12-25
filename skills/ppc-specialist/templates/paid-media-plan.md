@@ -100,7 +100,7 @@ gets every field on every item. The structure is the fenced block.
 - Above them: who signs off and who releases.
 
 ## Test plan
-- For each test: hypothesis, `experiment-plan` id and version (or "Not
+- For each test: hypothesis, test plan id and version (or "Not
   known:" and who writes it).
 
 ## Reporting rhythm

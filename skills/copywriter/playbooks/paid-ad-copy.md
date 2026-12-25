@@ -22,7 +22,7 @@ social or video placements.
 
 `creative-brief`, `creative-direction`, `paid-media-plan`
 (structure, audiences, budgets), `keyword-map` (search),
-`landing-page-spec` (the page the ad lands on), audience and offer
+the page the ad lands on, audience and offer
 from the brief, and the claims the client can prove.
 
 ## Steps

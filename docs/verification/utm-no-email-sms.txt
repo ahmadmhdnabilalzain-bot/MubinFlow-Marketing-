@@ -1,0 +1,11 @@
+Live run, 25 December 2026: link builder without email and sms
+build meta: {"utm_source":"newsletter","utm_medium":"paid-social","utm_campaign"
+:"rim_uae_sal_meta_eid-gifting_202703","utm_content":"feed_v2"}
+build email: "the campaign name breaks the naming rule: channel \"email\" is not
+ on the list: meta, goog, tt, li, yt, snap, x, wa, seo, ooh"
+build sms: "the campaign name breaks the naming rule: channel \"sms\" is not on 
+the list: meta, goog, tt, li, yt, snap, x, wa, seo, ooh"
+stored link: {"tagged":true,"params":{"utm_source":"news","utm_medium":"email","
+utm_campaign":"rim_uae_ret_email_welcome_always"},"faults":[]}
+stored name: [{"field":"channel","code":"bad-field","message":"channel \"email\"
+ is not on the list: meta, goog, tt, li, yt, snap, x, wa, seo, ooh"}]

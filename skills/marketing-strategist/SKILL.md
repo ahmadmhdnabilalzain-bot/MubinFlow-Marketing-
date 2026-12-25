@@ -105,7 +105,7 @@ The client's switch sets the level (1 by default, 2 when off).
   frameworks/one-forecast-and-reserve.md): "find savings", "cut 20%".
 - [Geo tests](frameworks/geo-test-power.md): "run the test again",
   "was that lift real", "test in two emirates"; "the survey says":
-  [sums before the test](playbooks/effectiveness-case.md).
+  [sums before the test](../measurement/test-sums-and-claims.md).
 - [Family](playbooks/family-statements.md): "several products", "coming soon".
 - [Split](playbooks/journey-channel-plan.md): "the 60:40"; [odds](
   playbooks/audience-segmentation.md): "why did they lapse"; [reach](
@@ -149,10 +149,8 @@ Playbooks, one per job:
 - [Hand-off](playbooks/team-briefing.md): read to write hand-offs.
 - [Annual plan and 360](playbooks/annual-plan-360.md): read for the year.
 - [Market read](playbooks/market-read-traffic.md): read for rivals' size.
-- [Effectiveness case](playbooks/effectiveness-case.md): read to prove it.
 - [Coaching note](playbooks/coaching-note.md): read to equip coaching.
 - [Product concept](playbooks/product-concept.md): read to test a product.
-- [Naming](playbooks/naming.md): advice only; naming is not sold.
 - [Launch](playbooks/launch-with-uncertain-date.md): read if a date is unsure.
 Frameworks, domain knowledge:
 - [Angle log](frameworks/angle-log.md): read before ideas; you keep it.
@@ -180,17 +178,12 @@ Frameworks, domain knowledge:
 - [Hiring](frameworks/recruitment-and-employer.md): read for recruitment.
 - [Placements](frameworks/placements-beyond-feeds.md): read beyond feeds.
 - [Creative tests](frameworks/creative-testing.md): read to log a test.
-- [Creators](frameworks/creator-programme.md): read to plan creators.
 - [Gulf research](frameworks/gulf-audience-research.md): read to buy it.
-- [Offline](frameworks/offline-and-earned-media.md): read for boards, radio, PR.
-- [Events](frameworks/events-and-sponsorship.md): read to judge a sponsorship.
-- [Lifecycle](frameworks/lifecycle-strategy.md): read for repeat and CRM.
 - [Funnel leaks](frameworks/funnel-conversion-diagnosis.md): read for leaks.
 - [B2B authority](frameworks/thought-leadership-and-partners.md): read.
-- [Media buying brief](frameworks/media-buying-brief.md): read to brief.
+
 - [One forecast](frameworks/one-forecast-and-reserve.md): read for reserve.
 - [Emerging channels](frameworks/emerging-channels.md): read to judge them.
-- [Meeting craft](frameworks/meeting-craft.md): read before a hard room.
 - [Concepts](frameworks/concept-generation-and-validation.md): read for ideas.
 - [Offer timing](frameworks/offer-timing-and-live-pricing.md): read for offers.
 - [Named rejections](frameworks/named-rejections.md): read before shortcuts.
@@ -217,10 +210,7 @@ Examples, finished work for fixture clients:
 - [Daleel watch](examples/competitor-watch-daleel.md): a watch.
 - [Tharwa pillars](examples/pillars-tharwa-advisory.md): B2B pillars.
 - [Rimal win plan](examples/win-plan-rimal-roastery.md): how we win.
-- [Rimal creators](examples/creator-programme-rimal-roastery.md): creators.
-- [Rimal case](examples/effectiveness-case-rimal-roastery.md): a worked case.
 - [Daleel research](examples/audience-survey-daleel-home-care.md): research.
-- [Daleel offline](examples/offline-plan-daleel-home-care.md): boards.
 - [Sidra Padel](examples/launch-uncertain-date-marjan-dunes.md): gated.
 - [Noor plans](examples/plan-for-a-non-marketer-noor-bakery.md): a vague client.
 - [Replan](examples/replan-lamsa-pilates.md): Lamsa, a slipping plan.
@@ -231,10 +221,8 @@ Examples, finished work for fixture clients:
 - [Nujum calendar](examples/calendar-shift-nujum-tutoring.md): a shift.
 Shared packs this role loads for depth:
 - [ai-search](../ai-search/SKILL.md): answers, citations.
-  [app-marketing](../app-marketing/SKILL.md): apps and stores.
-- [out-of-home](../out-of-home/SKILL.md): boards, screens, permits.
-  [social-listening](../social-listening/SKILL.md): Arabic listening.
-- [uae-media-buying](../uae-media-buying/SKILL.md): routes and rates.
+- [social-listening](../social-listening/SKILL.md): Arabic listening.
+
 Checklists and reference:
 - [Arabic risk line](checklists/arabic-automated-checks.md): residual risk.
 - [Figures not given](checklists/figures-not-given.md): ask or assume.

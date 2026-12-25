@@ -106,10 +106,6 @@ import gIntakeSearchKeywords from
   "../../../org/client-arabic/groups/intake-search-keywords.json";
 import gIntakeSearchOptimisation from
   "../../../org/client-arabic/groups/intake-search-optimisation.json";
-import gIntakeEmailAndMessaging from
-  "../../../org/client-arabic/groups/intake-email-and-messaging.json";
-import gIntakeConversion from
-  "../../../org/client-arabic/groups/intake-conversion.json";
 import gIntakeLogoIdentity from
   "../../../org/client-arabic/groups/intake-logo-identity.json";
 import gServiceChats from
@@ -210,8 +206,6 @@ const FILES: Readonly<Record<string, File>> = {
   "intake-paid-search": gIntakePaidSearch,
   "intake-search-keywords": gIntakeSearchKeywords,
   "intake-search-optimisation": gIntakeSearchOptimisation,
-  "intake-email-and-messaging": gIntakeEmailAndMessaging,
-  "intake-conversion": gIntakeConversion,
   "intake-logo-identity": gIntakeLogoIdentity,
   "service-chats": gServiceChats,
   "services": gServices,

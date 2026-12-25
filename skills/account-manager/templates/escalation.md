@@ -12,8 +12,8 @@ One page, sent the same working day the trigger fires. Process:
 - Version: v<n>, YYYY-MM-DD
 - Author: `account-manager`
 - Status: draft | in review | superseded
-- Built from: `account-plan` v<n>; also useful: `client-report` v<n>,
-  `client-update` v<n>, `status-report` v<n>
+- Built from: also useful: `client-report` v<n>, `client-update` v<n>,
+  `status-report` v<n>
 
 ## Issue
 Three sentences, facts only: what happened, when, who is affected; then

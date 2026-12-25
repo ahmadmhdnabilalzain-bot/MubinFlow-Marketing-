@@ -9,7 +9,7 @@ import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 
 const kinds = Object.keys(MARKETING_ASSESSMENT_MAKERS);
 
-describe("the nine assessments", () => {
+describe("the seven assessments", () => {
   it.each(kinds)("accepts the %s example", (k) => {
     const schema = marketingSchemaFor(`assessment-${k}`) as any;
     const r = schema.safeParse(loadFixture(`assessment-${k}`));
@@ -150,8 +150,8 @@ describe("agency-recommendation", () => {
     expect(at("body.tiers", t)).toBe("body.tiers.1");
   });
   it("names a connection exactly when the product waits", () => {
-    expect(at("body.programme.0.connection", undefined))
-      .toBe("body.programme.0.connection");
+    expect(at("body.programme.2.connection", undefined))
+      .toBe("body.programme.2.connection");
   });
   it("refuses a tier holding an unknown action", () => {
     expect(at("body.tiers.0.holds", ["zz"]))

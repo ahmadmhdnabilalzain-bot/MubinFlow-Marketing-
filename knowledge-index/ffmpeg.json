@@ -319,7 +319,7 @@
   ]},
   {"file":
    "gif-webp-avif.md",
-   "hash":"6597aec629",
+   "hash":"10f0fc004d",
    "tags":[
    "webp","avif","still","animated","looping","palette","dither","ffmpeg"
   ],"sections":[
@@ -582,7 +582,7 @@
   ]},
   {"file":
    "reframing-social-ratios.md",
-   "hash":"2a72d77765",
+   "hash":"3433e21f8f",
    "tags":[
    "cropped","frame","blurred","scale","subject","shot","ffmpeg","rule"
   ],"sections":[

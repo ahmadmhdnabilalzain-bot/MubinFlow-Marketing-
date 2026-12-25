@@ -15,8 +15,8 @@ list (retail), and the print spec.
 
 1. Name the sector and open its framework:
    [real estate](sector-real-estate.md),
-   [government](sector-government.md), [events](sector-events.md),
-   [retail](sector-retail.md). Done when the job note names it.
+   [government](sector-government.md), [retail](sector-retail.md). Done when
+   the job note names it.
 2. List the governed facts and who holds each: permit numbers, escrow
    or project numbers, approvals, prices, dates. Done when each has a
    named client owner.

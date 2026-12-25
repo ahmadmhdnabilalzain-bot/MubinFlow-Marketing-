@@ -37,8 +37,8 @@ are in the lead's message that started your session; they are not
 written in this file (4vh). Read each site's public pages with
 `node tools/web.mjs read <url>` (or tools/render-text.mjs when it
 renders only in a browser). From what the sites say, write ten short
-briefs spread over the six services (website, logo-and-identity,
-social-content, social-campaigns, seo-geo, ugc-photo-video), at least
+briefs spread over the services (website, logo-and-identity,
+social-content, social-campaigns, seo-geo), at least
 one per service, each with the business, audience, goal and one
 concrete task whose answer is TEXT (copy, a plan, a page outline, a
 content calendar, an SEO change list, a shot list, a naming and

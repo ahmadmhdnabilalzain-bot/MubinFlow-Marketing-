@@ -169,9 +169,9 @@ templates, check them, and hand them to the Creative Director.
 - [Stationery](playbooks/make-the-stationery.md): letterhead, envelope,
   slip. [Email signature](playbooks/make-the-email-signature.md).
   [Stamp artwork](playbooks/make-the-stamp-artwork.md).
-- [Deck](playbooks/make-the-deck.md): presentation and pitch.
+- [Deck](playbooks/make-the-deck.md): pitch;
   [Social and WhatsApp](playbooks/make-social-and-whatsapp-kit.md): kit.
-  [Invoice and quotation](playbooks/make-invoice-and-quotation.md).
+
 - [Editable sources](playbooks/deliver-editable-sources.md): packing files.
 - [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.
 - [After sign-off](playbooks/take-changes-after-signoff.md): late changes.
@@ -203,6 +203,7 @@ Frameworks:
 - [Print arithmetic](frameworks/print-arithmetic.md): read for products per
   catalogue page, QR version and module size, booklet creep, Ramadan
   dates; "creep", "caliper", "stitched booklet", "page count".
+
 - [Charts](frameworks/data-charts.md): a chart, timeline or pie in a layout.
 - [Formats and libraries](frameworks/formats-and-libraries.md): file types.
 - [What we never state](frameworks/what-we-never-state.md): wording about

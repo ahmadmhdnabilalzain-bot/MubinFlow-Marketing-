@@ -20,7 +20,8 @@ const slots = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
 // passes only when its whole text is one of these brand or platform
 // names, which stay in Latin letters; an untranslated sentence fails.
 const KEPT_LATIN = ["WhatsApp", "Instagram", "Facebook", "TikTok",
-  "Snapchat", "Google", "Meta", "YouTube", "LinkedIn", "X", "Pinterest",
+  "Snapchat", "Google", "Meta", "YouTube", "LinkedIn", "X",
+  "Pinterest", "Reddit",
   "Google Business Profile"];
 
 describe("the client Arabic store", () => {

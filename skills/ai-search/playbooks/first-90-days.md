@@ -113,7 +113,7 @@ what is Firm, then what is Plausible and testable.
 - No baseline, so nothing can be shown.
 - Content produced at scale that thins quality [S3].
 
-Effort: about 0.5 day a week for a small site, more with PR.
+Effort: about 0.5 day a week for a small site, more for a large site.
 
 
 ## Choosing what to do first

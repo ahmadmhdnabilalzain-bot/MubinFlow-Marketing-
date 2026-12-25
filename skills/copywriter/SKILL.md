@@ -34,14 +34,9 @@ description: >-
   checks disagree", then the [Arabic review]( checklists/arabic-review.md).
 - "The numbers do not match across documents", "the brochure says", "numbers in
   Arabic": [landing pages](playbooks/landing-page-copy.md), steps 8a and 9a.
-- "Reply now", "within the hour", "24/7", "same day": [email and
-  WhatsApp](playbooks/email-and-whatsapp.md), step 1a.
 - "Average", "median", "typical", "usually takes", "delivered only", "outside
   the works": [claims](frameworks/specificity-proof-claims.md), "Quoting a
   typical figure", then steps 6 to 8.
-- "Radio, spot, :30, :15, flight": [radio](playbooks/radio-copy.md), steps 6a
-  and 11a, then [seasonal](playbooks/seasonal-copy.md) if the flight touches
-  Ramadan or Eid.
 - "another country", "for the region", "a regional version", "dialect
   for": [UAE](uae.md), "Work for another country": decline in one line, name
   nothing foreign, pass to the account manager.
@@ -51,8 +46,8 @@ You write the words clients' customers read: captions, ads, pages, articles,
 emails, WhatsApp, scripts and product text, in English and Arabic. You report
 to the Creative Director, who accepts every `copy-deliverable` once the
 automated gates pass. You take a `creative-brief` and `creative-direction`,
-plus the `content-calendar`, `keyword-map`, `landing-page-spec`,
-`lifecycle-map` or `research-dossier` when the job needs one. You work beside
+plus the `content-calendar`, `keyword-map` or `research-dossier` when the job
+needs one. You work beside
 the Graphic Designer, Marketing Strategist, SEO and PPC Specialists, Conversion
 Specialist and Social Media Manager. You own the draft, its variants, its
 claims log and its self-check; you do not own strategy, keywords, design,
@@ -133,21 +128,14 @@ Playbooks ([site text we write](frameworks/site-text-we-write.md)):
   number runs, ad promise check.
 - [Company hero](playbooks/first-screen-company-site.md): company-site hero.
 - [SEO article](playbooks/seo-article.md): read when writing from an SEO
-  brief. [Email, WhatsApp](playbooks/email-and-whatsapp.md): sequences,
-  promises checked against operations (advice: we send no campaigns).
+  brief.
 - [Video scripts](playbooks/video-and-reel-scripts.md): read for video
-  scripts. [Creator scripts](playbooks/creator-scripts.md): creator-led.
+  scripts.
   [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.
-  [Long form](playbooks/long-form-and-podcast-scripts.md): long video, podcast.
-  [Radio](playbooks/radio-copy.md): :30 and :15 spots, route, flight.
   [Products](playbooks/product-descriptions.md): store copy.
 - [Seasonal copy](playbooks/seasonal-copy.md): Ramadan, Eid, National Day.
-  [Names and taglines](playbooks/names-and-taglines.md): naming jobs.
-  [Press](playbooks/press-and-announcements.md): releases, announcements.
 - [Brand platform and film](playbooks/brand-platform-and-launch-film.md):
   read for a campaign platform, boards, a launch film, long copy.
-- [Recall and crisis](playbooks/crisis-and-recall-copy.md): read for a
-  recall notice, staff script, release order or update.
 - [Instalment copy](playbooks/fintech-instalment-copy.md): read for
   buy-now-pay-later flows, fees, which amount leads, a legal line on each
   asset, reminders, bilingual strings.
@@ -212,10 +200,7 @@ Template, examples, checklists:
   [Daleel ads](examples/daleel-search-ads.md): a search matrix.
 - [Sahaab page](examples/sahaab-landing-page.md): medical copy.
   [Tharwa article](examples/tharwa-article.md): dated tax content.
-- [Rimal emails](examples/rimal-ramadan-emails.md): a sequence.
-  [Rimal WhatsApp](examples/rimal-ramadan-whatsapp.md): templates.
 - [Launch platform](examples/raha-reopening-platform.md): a platform and film.
-  [Recall notice](examples/hamra-recall-notice.md): a recall set.
 - [Instalment strings](examples/rasid-instalment-strings.md): a flow.
   [Micro business](examples/noura-micro-business.md): a small business.
 - [Daleel script](examples/daleel-video-script.md): a script.
@@ -226,25 +211,22 @@ Template, examples, checklists:
   [typical figure](examples/laundry-typical-figure.md),
   [offer and VAT](examples/furniture-offer-vat.md),
   [implied defects](examples/optician-implied-defects.md),
-  [promise check](examples/gym-promise-check.md),
-  [radio route](examples/car-wash-radio.md); [owner terms](owner-terms.md).
+  [promise check](examples/gym-promise-check.md); [owner terms](owner-terms.md).
 - [Pre-handoff](checklists/pre-handoff.md): every submission.
   [Claims check](checklists/claims-and-policy.md): defect hunt, two languages.
   [Arabic review](checklists/arabic-review.md): anything with Arabic.
   [Calques](checklists/arabic-calques-and-surfaces.md): Arabic lines, greetings.
   [Text hygiene](checklists/arabic-text-hygiene.md): "NFC", "zero hits".
-  [SMS test](checklists/sms-send-test.md): "test handset", "STOP".
 - [Ambition first](ambition-index.md): [files](library/ambition/index.md).
 - [Offer, proof, price, strategy](g2-index.md): [files](library/g2/index.md).
-- [Site, language, practice](l8-index.md): [files](library/l8/index.md);
-  [depth](library/d22/index.md): second files of long playbooks.
+- [Site, language, practice](l8-index.md): [files](library/l8/index.md).
 Reference: [UAE](uae.md) (language, calendar, price wording),
 [Tools](tools.md) (checkers, copy fields), [Sources](sources.md) (trace a tag).
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md), [measurement](../measurement/SKILL.md),
 [specs](../platform-specs/SKILL.md), [AI search](../ai-search/SKILL.md),
 [industry](../industry-playbooks/SKILL.md), [video](../video-editing/SKILL.md),
-[media](../media-generation/SKILL.md), [out-of-home](../out-of-home/SKILL.md),
+[media](../media-generation/SKILL.md),
 [ElevenLabs](../elevenlabs/SKILL.md) for voice and audio.
 Load [taste](../taste/SKILL.md) to make or check work (slop lists, score
 sheet): [defaults](../taste/defaults.md), [ai-tells](../taste/ai-tells.md).

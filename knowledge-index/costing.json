@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d82c5921f2",
+   "hash":"d52858e022",
    "tags":[
-   "costing","read","frameworks","price","package","sheet","client",
+   "costing","frameworks","read","price","sheet","package","client",
    "line"
   ],"sections":[
    [15,1,"Costing"],
@@ -14,7 +14,7 @@
    [75,2,"Acting alone"],
    [86,2,"Escalate"],
    [98,2,"Task words, then file"],
-   [130,2,"Router"]
+   [127,2,"Router"]
   ]},
   {"file":
    "g3-index.md",
@@ -31,9 +31,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"75c40659ab",
+   "hash":"f31f5bfe66",
    "tags":[
-   "tier","pricing","published","supports","https","publisher",
+   "pricing","tier","supports","https","published","publisher",
    "retrieved","title"
   ],"sections":[
    [1,1,"Sources"],
@@ -59,42 +59,38 @@
    [184,2,"S5827"],
    [195,2,"S5828"],
    [205,2,"S5829"],
-   [215,2,"S6000"],
-   [226,2,"S6001"],
-   [238,2,"S6002"],
-   [249,2,"S6003"],
-   [261,2,"S6004"],
-   [272,2,"S6005"],
-   [282,2,"S6006"],
-   [292,2,"S10400"],
-   [306,2,"S10401"],
-   [319,2,"S10403"],
-   [331,2,"S10404"],
-   [342,2,"S10405"],
-   [353,2,"S10406"],
-   [363,2,"S10407"],
-   [374,2,"S10408"],
-   [385,2,"S10409"],
-   [396,2,"S10410"],
-   [407,2,"S10411"],
-   [417,2,"S10412"],
-   [428,2,"S12600"],
-   [439,2,"S12601"],
-   [452,2,"S16900"],
-   [464,2,"S16901"],
-   [476,2,"S16902"],
-   [488,2,"S16903"],
-   [498,2,"S35490"],
-   [511,2,"S35491"],
-   [522,2,"S35492"],
-   [534,2,"S35494"],
-   [546,2,"S35495"],
-   [556,2,"S35496"],
-   [566,2,"S35497"],
-   [576,2,"S35498"],
-   [586,2,"S35499"],
-   [598,2,"S35500"],
-   [609,2,"S14624"]
+   [215,2,"S6001"],
+   [227,2,"S6002"],
+   [238,2,"S6006"],
+   [248,2,"S10400"],
+   [262,2,"S10401"],
+   [275,2,"S10403"],
+   [287,2,"S10404"],
+   [298,2,"S10405"],
+   [309,2,"S10406"],
+   [319,2,"S10407"],
+   [330,2,"S10408"],
+   [341,2,"S10409"],
+   [352,2,"S10410"],
+   [363,2,"S10411"],
+   [373,2,"S10412"],
+   [384,2,"S12600"],
+   [395,2,"S12601"],
+   [408,2,"S16900"],
+   [420,2,"S16901"],
+   [432,2,"S16902"],
+   [444,2,"S16903"],
+   [454,2,"S35490"],
+   [467,2,"S35491"],
+   [478,2,"S35492"],
+   [490,2,"S35494"],
+   [502,2,"S35495"],
+   [512,2,"S35496"],
+   [522,2,"S35497"],
+   [532,2,"S35498"],
+   [542,2,"S35499"],
+   [554,2,"S35500"],
+   [565,2,"S14624"]
   ]},
   {"file":
    "tools.md",
@@ -118,26 +114,15 @@
  {"dir":"checklists","files":[
   {"file":
    "cost-sheet-checks.md",
-   "hash":"8a53411417",
+   "hash":"5a1fe2b4a6",
    "tags":[
-   "lines","price","every","cost","date","sheet","client","read"
+   "lines","price","every","date","cost","sheet","client","read"
   ],"sections":[
    [1,1,"Checklist: cost sheet"],
-   [75,2,"If the load doubles"]
+   [70,2,"If the load doubles"]
   ]}
  ]},
  {"dir":"examples","files":[
-  {"file":
-   "field-work-restaurant-jewellery.md",
-   "hash":"d3357b37c0",
-   "tags":[
-   "shoot","extras","clients","figure","items","video","costing","talent"
-  ],"sections":[
-   [1,1,"Example: field work for a restaurant and a jewellery se…"],
-   [11,2,"Mina Grill (venue shoot)"],
-   [22,2,"Zahra Jewels (a product set and extras)"],
-   [32,2,"What the client sees"]
-  ]},
   {"file":
    "fit-to-budget-bakehouse.md",
    "hash":"71a3743b31",
@@ -152,21 +137,6 @@
    [47,2,"5. Recommendation"],
    [52,2,"6. The voice asked for"],
    [57,2,"7. The line for the Account Manager"]
-  ]},
-  {"file":
-   "hybrid-shoot-surf.md",
-   "hash":"313689cbeb",
-   "tags":[
-   "films","months","hero","line","shoot","client","costed","talent"
-  ],"sections":[
-   [1,1,"Hybrid shoot: Sahil Surf School, two months"],
-   [13,2,"The mix"],
-   [23,2,"The hero film, USD"],
-   [32,2,"Months"],
-   [43,2,"Apart from the sheet, at cost"],
-   [57,2,"No contingency, no handling fee"],
-   [65,2,"One figure?"],
-   [69,2,"The note"]
   ]},
   {"file":
    "package-daily.md",
@@ -236,22 +206,6 @@
    [28,2,"Where the cost comes from"],
    [34,2,"Apart, at cost, not multiplied"],
    [37,2,"Unverified and assumptions"]
-  ]},
-  {"file":
-   "tamar-cost-model.md",
-   "hash":"1b2baf615b",
-   "tags":[
-   "rate","card","cost","fictional","period","read","social-package-1",
-   "dated"
-  ],"sections":[
-   [1,1,"Cost model (cost-model)"],
-   [14,2,"The package"],
-   [20,2,"Cost lines"],
-   [31,2,"Priced items"],
-   [36,2,"Total and price"],
-   [40,2,"Listed apart"],
-   [44,2,"Open items"],
-   [51,2,"Hand-off"]
   ]},
   {"file":
    "three-months-gym.md",
@@ -364,10 +318,10 @@
   ]},
   {"file":
    "coverage-and-film-seconds.md",
-   "hash":"962f6e6bc4",
+   "hash":"facf5aa65e",
    "tags":[
-   "film","seconds","take","shots","delivered","generates","plates",
-   "ratio"
+   "film","seconds","take","shots","delivered","generates","line",
+   "plates"
   ],"sections":[
    [1,1,"Coverage and film seconds"],
    [9,2,"Three shot classes and their takes"],
@@ -377,9 +331,9 @@
    [75,2,"Start stills and the rest of the film"],
    [84,2,"Steps"],
    [94,2,"Decision points"],
-   [105,2,"Rivals' films, read once (LEDGER 4fa)"],
-   [117,2,"Failure modes"],
-   [125,2,"Choosing"]
+   [103,2,"Rivals' films, read once (LEDGER 4fa)"],
+   [115,2,"Failure modes"],
+   [123,2,"Choosing"]
   ]},
   {"file":
    "currency-and-rounding.md",
@@ -397,7 +351,7 @@
   ]},
   {"file":
    "deliverable-to-service-map.md",
-   "hash":"2538f94a7e",
+   "hash":"4a520cbbae",
    "tags":[
    "seconds","generation","film","post","line","still","read","client"
   ],"sections":[
@@ -423,23 +377,6 @@
    [82,2,"Choosing"]
   ]},
   {"file":
-   "field-work-card.md",
-   "hash":"a5410eb28f",
-   "tags":[
-   "cost","line","figure","shoots","sources","other","date","read"
-  ],"sections":[
-   [1,1,"Field-work card: shoots and other real-world services"],
-   [15,2,"Map"],
-   [19,2,"The shoot"],
-   [30,2,"Other real-world services (owner, 4fz)"],
-   [48,2,"No figure, no line"],
-   [54,2,"Each line carries"],
-   [60,2,"Timing and revisions"],
-   [66,2,"Worked (invented figures)"],
-   [74,2,"When the standard move is wrong"],
-   [82,2,"Choosing"]
-  ]},
-  {"file":
    "gpu-render-lines.md",
    "hash":"73c913675b",
    "tags":[
@@ -457,26 +394,8 @@
    [97,2,"Choosing"]
   ]},
   {"file":
-   "hybrid-shoot-and-quotes.md",
-   "hash":"968296c712",
-   "tags":[
-   "line","price","generated","quote","second","shoot","agency","sheet"
-  ],"sections":[
-   [1,1,"Hybrid shoot, third-party quotes and fees"],
-   [11,2,"Two kinds of second"],
-   [21,2,"Lines of the hybrid film"],
-   [32,2,"What is apart, outside the total"],
-   [49,2,"No contingency line"],
-   [59,2,"No handling fee"],
-   [72,2,"One price on the sheet"],
-   [79,2,"What to tell the Managing Director and the owner"],
-   [87,2,"Steps"],
-   [96,2,"Failure modes"],
-   [102,2,"Choosing"]
-  ]},
-  {"file":
    "media-rates.md",
-   "hash":"07a6c6df63",
+   "hash":"d707a27666",
    "tags":[
    "planning","rates","client's","median","monthly","platform","quote",
    "high"
@@ -485,13 +404,13 @@
    [7,2,"Rule"],
    [14,2,"Public figures, dated (read 2026-12-11)"],
    [25,2,"Steps"],
-   [36,2,"Choosing"]
+   [35,2,"Choosing"]
   ]},
   {"file":
    "method-and-formula.md",
-   "hash":"e2122604dd",
+   "hash":"8678068fb4",
    "tags":[
-   "line","sheet","cost","price","rate","package","film","never"
+   "line","sheet","cost","price","rate","film","package","counts"
   ],"sections":[
    [1,1,"Method and formula"],
    [9,2,"The six steps"],
@@ -501,22 +420,22 @@
    [59,2,"What the formula never does"],
    [69,2,"When the standard move is wrong"],
    [81,2,"Other ways in"],
-   [91,2,"Check first when a sheet looks wrong"],
-   [97,2,"Choosing"]
+   [88,2,"Check first when a sheet looks wrong"],
+   [94,2,"Choosing"]
   ]},
   {"file":
    "pass-through-lines.md",
-   "hash":"2d4d32960c",
+   "hash":"e4c53e7c9b",
    "tags":[
-   "lines","quote","costs","three","licence","apart","dated","figure"
+   "lines","quote","costs","licence","three","apart","figure","permits"
   ],"sections":[
    [1,1,"Lines kept apart"],
    [11,2,"The three"],
-   [31,2,"Rules"],
-   [46,2,"Worked"],
-   [55,2,"Wrong lines to correct"],
-   [64,2,"When the standard move is wrong"],
-   [71,2,"Choosing"]
+   [25,2,"Rules"],
+   [40,2,"Worked"],
+   [49,2,"Wrong lines to correct"],
+   [58,2,"When the standard move is wrong"],
+   [65,2,"Choosing"]
   ]},
   {"file":
    "price-ladder-and-cuts.md",
@@ -573,7 +492,7 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"3f928ae8f6",
+   "hash":"edd990623c",
    "tags":[
    "read","page","free","rate","month","prices","second","account"
   ],"sections":[
@@ -642,16 +561,15 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"f5762b2216",
+   "hash":"a8af0b130a",
    "tags":[
-   "fable","month","one-off","runs","task","rework","arabic","estimate"
+   "fable","month","one-off","pages","arabic","runs","task","costs"
   ],"sections":[
    [1,1,"Service costs, part 2"],
    [6,2,"4. Paid ads management, about 20 live ads a month"],
    [54,2,"5. Community management, comments and DMs daily"],
    [90,2,"6a. Website, per site, full scope (LEDGER 4ho)"],
-   [146,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"],
-   [160,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
+   [146,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"]
   ]},
   {"file":
    "service-costs.md",
@@ -671,7 +589,7 @@
   ]},
   {"file":
    "service-route-lines.md",
-   "hash":"1a37508393",
+   "hash":"f5124125b4",
    "tags":[
    "lines","never","route","arabic","costed","counted","month","content"
   ],"sections":[
@@ -716,7 +634,7 @@
   ]},
   {"file":
    "terms-and-over-budget-offers.md",
-   "hash":"6add72f06b",
+   "hash":"5931e1b691",
    "tags":[
    "rounds","costing","terms","client","offers","work","amount","budget"
   ],"sections":[
@@ -748,31 +666,31 @@
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"47837b602f",
+   "hash":"91d7ab96ca",
    "tags":[
-   "generation","costing","rate","card","cinematic","sheet","reels",
+   "costing","generation","rate","card","cinematic","sheet","reels",
    "seconds"
   ],"sections":[
    [1,1,"Two-part costing"],
    [9,2,"Part one, the agents' work"],
    [29,2,"Part two, generation, per piece by its kind"],
-   [65,2,"Standard piece costs"],
-   [106,3,"Packages, a month"],
-   [116,3,"No price, no margin, no flag (LEDGER 4qq, 4qy)"],
-   [125,3,"Not on the card; read before use"],
-   [130,2,"Arithmetic, by a calculator tool"],
-   [141,2,"Checks before the sheet leaves"]
+   [62,2,"Standard piece costs"],
+   [103,3,"Packages, a month"],
+   [113,3,"No price, no margin, no flag (LEDGER 4qq, 4qy)"],
+   [122,3,"Not on the card; read before use"],
+   [127,2,"Arithmetic, by a calculator tool"],
+   [138,2,"Checks before the sheet leaves"]
   ]},
   {"file":
    "uae-benchmarks.md",
-   "hash":"41a1668599",
+   "hash":"043a22bec6",
    "tags":[
    "price","benchmarks","cost","page","parked","pricing","range",
    "supplier's"
   ],"sections":[
    [1,1,"UAE market benchmarks (parked)"],
    [8,2,"What stays"],
-   [21,2,"Choosing"]
+   [19,2,"Choosing"]
   ]},
   {"file":
    "variance-split.md",
@@ -833,65 +751,15 @@
    [30,2,"Choosing"]
   ]},
   {"file":
-   "cost-a-shoot-with-licences.md",
-   "hash":"cf3e0e7af9",
-   "tags":[
-   "shoot","cost","line","date","music","print","quote","stock"
-  ],"sections":[
-   [1,1,"Playbook: cost a shoot and its licences, brief to hand-…"],
-   [8,2,"When to use, and when not"],
-   [14,2,"Steps"],
-   [36,2,"Quality gate"],
-   [42,2,"Choosing"]
-  ]},
-  {"file":
-   "example-bakehouse-creator.md",
-   "hash":"e93dadab77",
-   "tags":[
-   "creator","quote","days","dollars","shoot","billboard","brief","card"
-  ],"sections":[
-   [1,1,"Worked example: a creator campaign for Layali Bakehouse"],
-   [10,2,"Brief"],
-   [16,2,"Lines"],
-   [32,2,"Result"],
-   [38,2,"Choosing"]
-  ]},
-  {"file":
-   "example-surf-club-film.md",
-   "hash":"c44d531794",
-   "tags":[
-   "talent","shoot","dollars","film","lines","music","printed","aerial"
-  ],"sections":[
-   [1,1,"Worked example: a shoot and licences for Marina Surf Cl…"],
-   [10,2,"Brief"],
-   [17,2,"Lines"],
-   [34,2,"Result"],
-   [41,2,"Choosing"]
-  ]},
-  {"file":
    "index.md",
-   "hash":"a18e27209b",
+   "hash":"38d95a1a35",
    "tags":[
-   "read","licences","permit","script","sources","budget","card","client"
+   "read","script","sources","examples","fonts","licence","licences",
+   "music"
   ],"sections":[
    [1,1,"G5 index: production and licence costing"],
    [8,2,"Topics"],
-   [30,2,"Playbooks and examples"]
-  ]},
-  {"file":
-   "influencer-and-creator-fees.md",
-   "hash":"b1b1caf576",
-   "tags":[
-   "creator","rule","creator's","paid","compliance","content","fits",
-   "permit"
-  ],"sections":[
-   [1,1,"Influencer and creator fees"],
-   [8,2,"When to use, and when not"],
-   [14,2,"The UAE rule first"],
-   [24,2,"Figures"],
-   [32,2,"Rules: rule, start, depart, trap"],
-   [55,2,"Choosing"],
-   [65,2,"Quality gate"]
+   [20,2,"Playbooks and examples"]
   ]},
   {"file":
    "licence-chain-costing.md",
@@ -921,19 +789,6 @@
    [59,2,"Quality gate"]
   ]},
   {"file":
-   "ooh-press-net-from-card.md",
-   "hash":"35a3d6f650",
-   "tags":[
-   "gross","card","commission","rules","client","media","agency","owner"
-  ],"sections":[
-   [1,1,"Out-of-home, press and audio: net from the rate card"],
-   [11,2,"When to use, and when not"],
-   [17,2,"Gross, net and commission"],
-   [25,2,"Rules: rule, start, depart, trap"],
-   [44,2,"Choosing"],
-   [53,2,"Quality gate"]
-  ]},
-  {"file":
    "print-runs-and-wastage.md",
    "hash":"81cd7963ab",
    "tags":[
@@ -945,20 +800,6 @@
    [23,2,"Rules: rule, start, depart, trap"],
    [47,2,"Choosing"],
    [57,2,"Quality gate"]
-  ]},
-  {"file":
-   "production-budget-structure.md",
-   "hash":"b9769ac928",
-   "tags":[
-   "line","talent","rules","contingency","quote","shoot","starting",
-   "client"
-  ],"sections":[
-   [1,1,"Production budget structure: above and below the line"],
-   [14,2,"When to use, and when not"],
-   [21,2,"The form (starting structure)"],
-   [40,2,"Rules: rule, start, depart, trap"],
-   [71,2,"Choosing"],
-   [83,2,"Quality gate"]
   ]},
   {"file":
    "stock-and-font-licence-costing.md",
@@ -974,35 +815,6 @@
    [30,2,"Rules: rule, start, depart, trap"],
    [53,2,"Choosing"],
    [63,2,"Quality gate"]
-  ]},
-  {"file":
-   "talent-usage-and-buyouts.md",
-   "hash":"08cd37fa18",
-   "tags":[
-   "terms","rules","buy-outs","lines","territory","date","person",
-   "release"
-  ],"sections":[
-   [1,1,"Talent, usage and buy-outs"],
-   [11,2,"When to use, and when not"],
-   [20,2,"The four terms of a use fee"],
-   [28,2,"Rules: rule, start, depart, trap"],
-   [56,2,"Choosing"],
-   [68,2,"Quality gate"]
-  ]},
-  {"file":
-   "uae-crew-and-permit-rates.md",
-   "hash":"7cda588f0c",
-   "tags":[
-   "crew","permits","production","rule","film","page","applicant",
-   "applies"
-  ],"sections":[
-   [1,1,"UAE crew day rates, permits and who pays"],
-   [8,2,"When to use, and when not"],
-   [14,2,"What is sourced"],
-   [35,2,"What is not sourced"],
-   [42,2,"Rules: rule, start, depart, trap"],
-   [62,2,"Choosing"],
-   [71,2,"Quality gate"]
   ]}
  ]},
  {"dir":"library/m5","files":[
@@ -1076,21 +888,21 @@
   ]},
   {"file":
    "contingency-sizing.md",
-   "hash":"21b34caed5",
+   "hash":"bbfb66f382",
    "tags":[
-   "class","line","contingency","sheet","simulated","budget","price",
-   "figure"
+   "class","line","contingency","sheet","simulated","price","figure",
+   "never"
   ],"sections":[
    [1,1,"Contingency sized by uncertainty"],
-   [17,2,"Three ways, in order of preference"],
-   [32,2,"Where it sits"],
-   [45,2,"Rule, start, depart, trap"],
-   [54,2,"Worked"],
-   [62,2,"Choosing"]
+   [15,2,"Three ways, in order of preference"],
+   [30,2,"Where it sits"],
+   [43,2,"Rule, start, depart, trap"],
+   [52,2,"Worked"],
+   [60,2,"Choosing"]
   ]},
   {"file":
    "cost-simulation.md",
-   "hash":"7d5b0ea442",
+   "hash":"ff4c129ea0",
    "tags":[
    "lines","likely","contingency","high","sheet","uncertain","above",
    "film"
@@ -1100,8 +912,8 @@
    [22,2,"Simulate the total"],
    [36,2,"Worked (ran here, 2026-12-14)"],
    [45,2,"Which percentile"],
-   [60,2,"Traps"],
-   [69,2,"Choosing"]
+   [59,2,"Traps"],
+   [68,2,"Choosing"]
   ]},
   {"file":
    "estimate-calibration.md",
@@ -1252,17 +1064,16 @@
   ]},
   {"file":
    "model-craft-and-documents.md",
-   "hash":"523909c99d",
+   "hash":"0542627654",
    "tags":[
-   "cost","sheet","lines","price","models","scripted","spreadsheet",
-   "test"
+   "sheet","lines","cost","price","scripted","spreadsheet","test","cell"
   ],"sections":[
    [1,1,"Spreadsheet models, scripted models and documents"],
    [8,2,"Spreadsheet craft"],
    [26,2,"Scripted model"],
    [36,2,"Documents"],
-   [49,2,"Traps"],
-   [55,2,"Choosing"]
+   [47,2,"Traps"],
+   [53,2,"Choosing"]
   ]},
   {"file":
    "month-forecast-and-margin-report.md",
@@ -1346,23 +1157,6 @@
  ]},
  {"dir":"playbooks","files":[
   {"file":
-   "cost-a-hybrid-shoot.md",
-   "hash":"52c1179f30",
-   "tags":[
-   "shoot","generates","line","done","seconds","quote","figure","film"
-  ],"sections":[
-   [1,1,"Playbook: cost a hybrid shoot"],
-   [6,2,"Trigger"],
-   [10,2,"Inputs"],
-   [15,2,"Steps"],
-   [38,2,"Decision points"],
-   [44,2,"Quality gate"],
-   [48,2,"Output"],
-   [51,2,"Failure modes"],
-   [55,2,"Effort"],
-   [58,2,"Choosing"]
-  ]},
-  {"file":
    "cost-a-multi-month-package.md",
    "hash":"3762c4f756",
    "tags":[
@@ -1379,24 +1173,6 @@
    [60,2,"Failure modes"],
    [64,2,"Effort"],
    [67,2,"Choosing"]
-  ]},
-  {"file":
-   "cost-field-work.md",
-   "hash":"6932e22b9d",
-   "tags":[
-   "line","price","shoots","sources","field-work","done","piece",
-   "service"
-  ],"sections":[
-   [1,1,"Playbook: cost the field work of a package"],
-   [8,2,"Trigger"],
-   [12,2,"Inputs"],
-   [17,2,"Steps"],
-   [37,2,"Decision points"],
-   [47,2,"Quality gate"],
-   [51,2,"Output"],
-   [55,2,"Failure modes"],
-   [59,2,"Effort"],
-   [62,2,"Choosing"]
   ]},
   {"file":
    "cost-the-post-mix.md",
@@ -1418,25 +1194,25 @@
   ]},
   {"file":
    "estimate-a-package.md",
-   "hash":"5f10683054",
+   "hash":"c97a77d6ef",
    "tags":[
-   "costs","price","done","line","frameworks","client","counts","package"
+   "costs","price","done","client","counts","frameworks","line","package"
   ],"sections":[
    [1,1,"Playbook: estimate a package"],
    [3,2,"Trigger"],
    [7,2,"Inputs"],
    [12,2,"Steps"],
-   [48,2,"Several services at once"],
-   [65,2,"Decision points"],
-   [77,2,"Quality gate"],
-   [80,2,"Output"],
-   [83,2,"Failure modes"],
-   [87,2,"Effort"],
-   [90,2,"Choosing"]
+   [45,2,"Several services at once"],
+   [62,2,"Decision points"],
+   [74,2,"Quality gate"],
+   [77,2,"Output"],
+   [80,2,"Failure modes"],
+   [84,2,"Effort"],
+   [87,2,"Choosing"]
   ]},
   {"file":
    "estimate-from-an-inquiry.md",
-   "hash":"2d7008eb2f",
+   "hash":"190f4f9471",
    "tags":[
    "price","lines","client","cost","count","estimate","frameworks",
    "never"
@@ -1521,23 +1297,14 @@
  ]},
  {"dir":"templates","files":[
   {"file":
-   "cost-model.md",
-   "hash":"260390e112",
-   "tags":[
-   "costs","item","line","price","yyyy-mm-dd","counts","client",
-   "cost-model"
-  ],"sections":[
-   [1,1,"Template: cost-model"]
-  ]},
-  {"file":
    "review-cost-sheet.md",
-   "hash":"9e7c2dd4fa",
+   "hash":"eb1b4ac7d4",
    "tags":[
    "line","cost","date","film","rate","sheet","totals","client"
   ],"sections":[
    [1,1,"Template: cost sheet"],
    [6,2,"Header"],
-   [10,2,"Order header (standalone services only)"],
+   [10,2,"Order header (single services only)"],
    [14,2,"Assumed mix (change here only)"],
    [19,2,"Rate card and rate"],
    [22,2,"Lines"],

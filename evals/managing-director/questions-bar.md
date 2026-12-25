@@ -55,16 +55,6 @@ never a model or tool.
 
 File: frameworks/ai-agency-pricing.md
 
-### Q7
-Who attends a pitch with a fee above AED 20,000 a month, and may an
-avatar present?
-
-Expected: No one of ours attends: it goes in writing, with price and legal
-terms settled beforehand; no, a generated presenter
-may not stand in for the agency in a pitch, review or public talk.
-
-File: playbooks/rooms-and-representation.md
-
 ### Q8
 What is the score needed to run a new service line pilot, and the
 minimum demand score?

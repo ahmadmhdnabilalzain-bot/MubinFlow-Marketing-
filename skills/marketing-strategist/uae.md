@@ -65,7 +65,7 @@ full overlay. Key facts for 2027:
 - Festival dates (Dubai Shopping Festival, Summer Surprises, Home
   Festival) are in the same pack's fixed calendar file.
 - Federal government works Monday to Friday with a short Friday [S26];
-  private firms vary. B2B outreach: Monday to Thursday. [judgment]
+  private firms vary. B2B posts and ads: Monday to Thursday. [judgment]
 - Autumn sales: use each retailer's own event name and dates; no
   authoritative dated source was found [unverified].
 - Summer: many residents travel; local services demand shifts; confirm
@@ -132,11 +132,7 @@ date read before acting.
 
 ## Shared packs for wider plans
 
-- When choosing channels beyond social and search, load
-  [uae-media-buying](../uae-media-buying/SKILL.md) route-map first and
-  the public-space rules before any outdoor plan. Creative craft and file
-  specs for outdoor and screens are in the
-  [out-of-home](../out-of-home/SKILL.md) pack.
+
 - For the cost-per-visit rule on portal leads, see industry-playbooks
   lead-platforms.md, through the
   [industry-playbooks](../industry-playbooks/SKILL.md) pack.

@@ -25,7 +25,7 @@ off specialists' artifacts ([plan sign-off](playbooks/plan-signoff.md)).
 You sign the four outside assessments; you are not a reviewer of
 `agency-recommendation` (consult only). You consume `marketing-strategy`,
 `research-dossier`, `measurement-plan`, `performance-report`,
-`performance-dashboard`, `lifecycle-report` and `agency-scorecard`.
+`performance-dashboard`, lead report.
 
 ## Operating principles
 
@@ -226,9 +226,8 @@ Templates, examples, checklists:
 - Review checklists: [paid](checklists/review-paid.md) (`paid-media-plan`,
   `campaign-build`, `paid-report`); [organic](checklists/review-organic.md)
   (`seo-audit`, `keyword-map`, `seo-change-set`, `ranking-report`);
-  [conversion](checklists/review-conversion.md) (`cro-audit`, `experiment-plan`,
-  `landing-page-spec`); [lifecycle](checklists/review-lifecycle.md)
-  (`lifecycle-map`, `email-campaign`, `lifecycle-report`)
+  [conversion](checklists/review-conversion.md)
+  (`cro-audit`)
 - [Sign assessments](checklists/sign-assessments.md): the four outside
   assessments (search, paid, conversion, lifecycle)
 - [Challenge a platform structure](checklists/challenge-platform-structure.md):
@@ -239,10 +238,6 @@ Templates, examples, checklists:
   department's position on `agency-recommendation`
 
 Reference:
-- For any outdoor, screen, CTV, radio, retail-media or press buy, load
-  [uae-media-buying](../uae-media-buying/SKILL.md) for routes, dated rates,
-  proof of play and the measurement design; the client's own authorised user
-  places every order.
 - [UAE angle](uae.md): WhatsApp leads, spam, COD, time zone; [tools](tools.md),
   [sources](sources.md): reports, cited sources
 - [G1 index](library/g1/index.md), [L1 index](library/l1/index.md): set-up,

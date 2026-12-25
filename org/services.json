@@ -138,27 +138,6 @@
       ]
     },
     {
-      "id": "email-and-messaging",
-      "name": "Email and messaging",
-      "available": false,
-      "artifacts": [
-        "assessment-lifecycle",
-        "lifecycle-map",
-        "lifecycle-report"
-      ]
-    },
-    {
-      "id": "conversion",
-      "name": "Conversion",
-      "available": false,
-      "artifacts": [
-        "assessment-conversion",
-        "cro-audit",
-        "experiment-plan",
-        "landing-page-spec"
-      ]
-    },
-    {
       "id": "website",
       "name": "Website",
       "available": true,
@@ -166,6 +145,7 @@
         "assessment-website",
         "landing-page-build",
         "qa-report",
+        "cro-audit",
         "website-brief",
         "website-concept",
         "concept-preview",
@@ -183,22 +163,6 @@
       ]
     },
     {
-      "id": "agency-only",
-      "name": "The agency's own work",
-      "available": false,
-      "artifacts": [
-        "proposal",
-        "proposal-draft",
-        "cost-model",
-        "security-questionnaire-answers",
-        "resource-confirmation",
-        "ops-review",
-        "agency-scorecard",
-        "account-plan",
-        "effectiveness-case"
-      ]
-    },
-    {
       "id": "logo-identity",
       "name": "Logo and identity",
       "available": true,
@@ -206,15 +170,6 @@
         "logo-brief",
         "logo-routes",
         "business-kit"
-      ]
-    },
-    {
-      "id": "standalone",
-      "name": "One service ordered on its own",
-      "available": false,
-      "artifacts": [
-        "service-plan",
-        "service-update"
       ]
     }
   ],
@@ -232,10 +187,7 @@
         "paid-search",
         "search-optimisation",
         "search-keywords",
-        "email-and-messaging",
-        "conversion",
-        "website",
-        "agency-only"
+        "website"
       ],
       "skips": [],
       "conditional": [],
@@ -257,8 +209,7 @@
       "available": true,
       "services": [
         "always",
-        "logo-identity",
-        "standalone"
+        "logo-identity"
       ],
       "skips": [
         "access-checklist",
@@ -323,8 +274,7 @@
       "lead": "web-developer",
       "available": false,
       "services": [
-        "always",
-        "standalone"
+        "always"
       ],
       "skips": [
         "onboarding-pack",
@@ -368,202 +318,6 @@
         "producers": {
           "creative-brief": "web-developer"
         },
-        "signers": {}
-      },
-      "rounds": 2
-    },
-    {
-      "id": "profile",
-      "name": "Company Profile & Business Kit",
-      "approvers": [
-        "account-manager",
-        "creative-director",
-        "managing-director"
-      ],
-      "available": false,
-      "services": [
-        "always",
-        "standalone"
-      ],
-      "skips": [
-        "access-checklist",
-        "onboarding-pack",
-        "assessment-social",
-        "agency-recommendation",
-        "win-plan",
-        "research-dossier",
-        "competitor-watch",
-        "marketing-strategy",
-        "roadmap-90d",
-        "content-pillars",
-        "measurement-plan",
-        "budget-allocation",
-        "project-plan",
-        "status-report",
-        "work-request",
-        "creative-direction",
-        "rough-cut",
-        "grade-pass",
-        "sound-pass",
-        "composite-pass",
-        "video-deliverable",
-        "optimisation-plan",
-        "learning-log",
-        "performance-dashboard",
-        "performance-report",
-        "client-report",
-        "client-update",
-        "sop"
-      ],
-      "conditional": [
-        "assessment-copy",
-        "assessment-design",
-        "assessment-arabic",
-        "brand-guidelines",
-        "creative-brief",
-        "disclosure-record",
-        "production-plan",
-        "generation-plan"
-      ],
-      "roles": {
-        "producers": {},
-        "signers": {}
-      },
-      "rounds": 2,
-      "pendingLead": "logo-designer"
-    },
-    {
-      "id": "content",
-      "name": "Content",
-      "lead": "account-manager",
-      "available": false,
-      "services": [
-        "always",
-        "organic-social",
-        "standalone"
-      ],
-      "skips": [
-        "roadmap-90d",
-        "budget-allocation"
-      ],
-      "conditional": [],
-      "roles": {
-        "producers": {},
-        "signers": {}
-      },
-      "rounds": 1
-    },
-    {
-      "id": "ugc",
-      "name": "UGC Content",
-      "lead": "account-manager",
-      "available": false,
-      "services": [
-        "always",
-        "organic-social",
-        "standalone"
-      ],
-      "skips": [
-        "roadmap-90d",
-        "budget-allocation",
-        "marketing-strategy",
-        "content-pillars"
-      ],
-      "conditional": [],
-      "roles": {
-        "producers": {},
-        "signers": {}
-      },
-      "rounds": 1
-    },
-    {
-      "id": "scheduling",
-      "name": "Scheduling",
-      "lead": "account-manager",
-      "available": false,
-      "services": [
-        "always",
-        "organic-social",
-        "standalone"
-      ],
-      "skips": [
-        "marketing-strategy",
-        "content-pillars",
-        "roadmap-90d",
-        "budget-allocation"
-      ],
-      "conditional": [],
-      "roles": {
-        "producers": {},
-        "signers": {}
-      },
-      "rounds": 1
-    },
-    {
-      "id": "campaigns",
-      "name": "Campaigns",
-      "lead": "account-manager",
-      "available": false,
-      "services": [
-        "always",
-        "organic-social",
-        "standalone",
-        "paid",
-        "paid-social"
-      ],
-      "skips": [],
-      "conditional": [],
-      "roles": {
-        "producers": {},
-        "signers": {}
-      },
-      "rounds": 2
-    },
-    {
-      "id": "all-in-one",
-      "name": "All in one",
-      "lead": "account-manager",
-      "available": false,
-      "services": [
-        "always",
-        "organic-social",
-        "standalone",
-        "paid",
-        "paid-social",
-        "paid-search",
-        "search-optimisation",
-        "search-keywords",
-        "website"
-      ],
-      "skips": [],
-      "conditional": [],
-      "roles": {
-        "producers": {},
-        "signers": {}
-      },
-      "rounds": 2
-    },
-    {
-      "id": "all-in-one-plus-rework",
-      "name": "All in one with rework",
-      "lead": "account-manager",
-      "available": false,
-      "services": [
-        "always",
-        "organic-social",
-        "standalone",
-        "paid",
-        "paid-social",
-        "paid-search",
-        "search-optimisation",
-        "search-keywords",
-        "website",
-        "logo-identity"
-      ],
-      "skips": [],
-      "conditional": [],
-      "roles": {
-        "producers": {},
         "signers": {}
       },
       "rounds": 2

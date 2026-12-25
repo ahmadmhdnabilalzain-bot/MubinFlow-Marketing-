@@ -60,8 +60,6 @@ Reopen when: the client sends footage shot on a green screen.
 
 - Fits every composite pass; the two rejected routes are picked from the
   nearest in method.
-- Fits a vendor brief: list what you rejected so the vendor does not
-  propose it again.
 - Does not fit a task with one possible route; say so in one line.
 - Near alternative: a long options memo; not for a short job: the
   block is faster and is read.

@@ -9,7 +9,7 @@ Report to the lead (the session named in your kickoff message).
 
 Read first, all parts: `CLAUDE.md` (Worker, Everyone);
 `LEDGER.md` 4o, 4ab, 4al, 4an, 4ao, 4ap, 4at;
-`docs/direction/2026-12-06-owner-direction-39.md`; this brief
+`docs/history/chat-owner-2026-12-06-39.md`; this brief
 whole (the parts depend on the names fixed here); then what your
 part names.
 

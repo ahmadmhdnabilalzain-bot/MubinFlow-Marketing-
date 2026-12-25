@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ced5e6f13b",
+   "hash":"e633c094f1",
    "tags":[
-   "reads","playbooks","framework","shot","work","pass","checked",
+   "reads","framework","playbooks","shot","work","pass","checked",
    "product"
   ],"sections":[
    [14,1,"Compositing"],
@@ -17,7 +17,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"3931fd2eed",
+   "hash":"6e152dc50d",
    "tags":[
    "https","publisher","title","published","retrieved","supports","tier",
    "wikipedia"
@@ -63,93 +63,82 @@
    [351,2,"S38"],
    [361,2,"S39"],
    [371,2,"S40"],
-   [381,2,"S41"],
-   [391,2,"S42"],
-   [401,2,"S43"],
-   [411,2,"S44"],
-   [422,2,"S45"],
-   [433,2,"S46"],
-   [443,2,"S47"],
-   [453,2,"S48"],
-   [463,2,"S49"],
-   [473,2,"S50"],
-   [483,2,"S51"],
-   [492,2,"S52"],
-   [502,2,"S53"],
-   [511,2,"S54"],
-   [521,2,"S55"],
-   [530,2,"S56"],
-   [540,2,"S57"],
-   [553,2,"S58"],
-   [564,2,"S7200"],
-   [574,2,"S7201"],
-   [584,2,"S7202"],
-   [594,2,"S7203"],
-   [604,2,"S7204"],
-   [614,2,"S7205"],
-   [624,2,"S7206"],
-   [634,2,"S7207"],
-   [644,2,"S7208"],
-   [656,2,"S7209"],
-   [666,2,"S7210"],
-   [676,2,"S7211"],
-   [686,2,"S7212"],
-   [695,2,"S7213"],
-   [705,2,"S7214"],
-   [715,2,"S7215"],
-   [725,2,"S7216"],
-   [735,2,"S7217"],
-   [745,2,"S7218"],
-   [754,2,"S7219"],
-   [764,2,"S7220"],
-   [773,2,"S7221"],
-   [783,2,"S7222"],
-   [792,2,"S7223"],
-   [801,2,"S7224"],
-   [810,2,"S7225"],
-   [820,2,"S7226"],
-   [830,2,"S7227"],
-   [840,2,"S7228"],
-   [850,2,"S10800"],
-   [860,2,"S10801"],
-   [870,2,"S10802"],
-   [880,2,"S10803"],
-   [889,2,"S10804"],
-   [899,2,"S10805"],
-   [909,2,"S10806"],
-   [918,2,"S10807"],
-   [928,2,"S10808"],
-   [937,2,"S10809"],
-   [946,2,"S10810"],
-   [955,2,"S10811"],
-   [965,2,"S10812"],
-   [974,2,"S10813"],
-   [984,2,"S10814"],
-   [994,2,"S10815"],
-   [1004,2,"S10816"],
-   [1014,2,"S10817"],
-   [1024,2,"S15400"],
-   [1034,2,"S15401"],
-   [1044,2,"S15402"],
-   [1054,2,"S15403"],
-   [1063,2,"S16450"],
-   [1072,2,"S16451"],
-   [1081,2,"S16452"],
-   [1090,2,"S16453"],
-   [1099,2,"S35600"],
-   [1110,2,"S35601"],
-   [1120,2,"S35602"],
-   [1130,2,"S35603"],
-   [1140,2,"S35604"],
-   [1150,2,"S35605"],
-   [1159,2,"S35606"],
-   [1168,2,"S35607"],
-   [1177,2,"S35608"],
-   [1186,2,"S35609"]
+   [381,2,"S42"],
+   [391,2,"S43"],
+   [401,2,"S44"],
+   [412,2,"S45"],
+   [423,2,"S46"],
+   [433,2,"S47"],
+   [443,2,"S48"],
+   [453,2,"S50"],
+   [463,2,"S51"],
+   [472,2,"S52"],
+   [482,2,"S53"],
+   [491,2,"S54"],
+   [501,2,"S55"],
+   [510,2,"S56"],
+   [520,2,"S57"],
+   [533,2,"S58"],
+   [544,2,"S7200"],
+   [554,2,"S7201"],
+   [564,2,"S7202"],
+   [574,2,"S7203"],
+   [584,2,"S7204"],
+   [594,2,"S7205"],
+   [604,2,"S7206"],
+   [614,2,"S7207"],
+   [624,2,"S7208"],
+   [636,2,"S7209"],
+   [646,2,"S7210"],
+   [656,2,"S7211"],
+   [666,2,"S7213"],
+   [676,2,"S7215"],
+   [686,2,"S7216"],
+   [696,2,"S7217"],
+   [706,2,"S7218"],
+   [715,2,"S7219"],
+   [725,2,"S7220"],
+   [734,2,"S7221"],
+   [744,2,"S7222"],
+   [753,2,"S7223"],
+   [762,2,"S7224"],
+   [771,2,"S7225"],
+   [781,2,"S7226"],
+   [791,2,"S7227"],
+   [801,2,"S7228"],
+   [811,2,"S10800"],
+   [821,2,"S10801"],
+   [831,2,"S10802"],
+   [841,2,"S10803"],
+   [850,2,"S10806"],
+   [859,2,"S10807"],
+   [869,2,"S10808"],
+   [878,2,"S10809"],
+   [887,2,"S10810"],
+   [896,2,"S10811"],
+   [906,2,"S10814"],
+   [916,2,"S15400"],
+   [926,2,"S15401"],
+   [936,2,"S15402"],
+   [946,2,"S15403"],
+   [955,2,"S16450"],
+   [964,2,"S16451"],
+   [973,2,"S16452"],
+   [982,2,"S16453"],
+   [991,2,"S35600"],
+   [1002,2,"S35601"],
+   [1012,2,"S35602"],
+   [1022,2,"S35603"],
+   [1032,2,"S35604"],
+   [1042,2,"S35605"],
+   [1051,2,"S35606"],
+   [1060,2,"S35607"],
+   [1069,2,"S35608"],
+   [1078,2,"S35609"]
   ]},
   {"file":
    "tools.md",
-   "hash":"f773f2c9a1",
+   "hash":"987a7ebf34",
    "tags":[
    "tools","track","draft","work","agent","engine","file","finished"
   ],"sections":[
@@ -157,13 +146,13 @@
    [10,2,"The edit bench (this repository)"],
    [29,2,"FFmpeg filters (draft engine, host program)"],
    [48,2,"Desk compositing artists (knowledge; we hold no seat)"],
-   [85,2,"Services (a model, a hosted API)"],
-   [98,2,"Measures from frames"],
-   [116,2,"File and colour handling"],
-   [123,2,"Pitfalls across tools"],
-   [129,2,"filmfinish (the host's finishing tool)"],
-   [144,2,"Choosing"],
-   [167,2,"Decision rule"]
+   [82,2,"Services (a model, a hosted API)"],
+   [95,2,"Measures from frames"],
+   [113,2,"File and colour handling"],
+   [120,2,"Pitfalls across tools"],
+   [126,2,"filmfinish (the host's finishing tool)"],
+   [141,2,"Choosing"],
+   [164,2,"Decision rule"]
   ]},
   {"file":
    "uae.md",
@@ -235,19 +224,6 @@
    [70,2,"Alternatives rejected"],
    [94,2,"Open items"],
    [100,2,"Hand-off"]
-  ]},
-  {"file":
-   "mawj-vendor-package.md",
-   "hash":"ebc66dea35",
-   "tags":[
-   "shots","background","package","hero","weeks","worked","cinema",
-   "vendors"
-  ],"sections":[
-   [1,1,"Worked example: Mawj Air, vendors for a route film (fic…"],
-   [13,2,"The money"],
-   [23,2,"The package"],
-   [29,2,"The matrix"],
-   [36,2,"The rhythm"]
   ]},
   {"file":
    "nawras-cream-hero.md",
@@ -338,21 +314,6 @@
    [74,2,"Tests"],
    [84,2,"When the standard move is wrong"],
    [94,2,"Failure modes"]
-  ]},
-  {"file":
-   "cinema-delivery-exr-acescg.md",
-   "hash":"ba40667b62",
-   "tags":[
-   "size","file","cinema","mastering","plate","colour","made","never"
-  ],"sections":[
-   [1,1,"Framework: cinema delivery, EXR and ACEScg"],
-   [9,2,"When to use"],
-   [24,2,"Sizes (read 2026-12-11, DCI containers [S49])"],
-   [42,2,"The working files"],
-   [67,2,"The chain"],
-   [81,2,"What to say honestly"],
-   [92,2,"Tests before hand-off"],
-   [100,2,"Failure modes"]
   ]},
   {"file":
    "content-credentials-handback.md",
@@ -593,24 +554,8 @@
    [63,2,"Failure modes"]
   ]},
   {"file":
-   "vendor-package-form.md",
-   "hash":"68929039d7",
-   "tags":[
-   "vendor","return","master","shot","delivery","films","check",
-   "composition"
-  ],"sections":[
-   [1,1,"Framework: the vendor package"],
-   [9,2,"When to use"],
-   [17,2,"The form (copy into the pass; fill every field)"],
-   [42,2,"The return note (one per shot, per version)"],
-   [54,2,"The integrity check (first on every return, before any …"],
-   [69,2,"The delivery matrix (one row per delivery)"],
-   [97,2,"Choosing"],
-   [109,2,"Failure modes"]
-  ]},
-  {"file":
    "who-does-the-work.md",
-   "hash":"9f2238d355",
+   "hash":"20b17290ef",
    "tags":[
    "bench","work","frames","reads","agent","result","service","shot"
   ],"sections":[
@@ -622,8 +567,8 @@
    [66,2,"Routing table"],
    [86,2,"What the agent never claims"],
    [94,2,"When a task is hard"],
-   [102,2,"Licences"],
-   [111,2,"Failure modes"]
+   [101,2,"Licences"],
+   [110,2,"Failure modes"]
   ]}
  ]},
  {"dir":"library/h5","files":[
@@ -714,7 +659,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"9a54cfa143",
+   "hash":"7bff0a0887",
    "tags":[
    "read","models","matte","blur","brief","clean","elements","plate"
   ],"sections":[
@@ -724,8 +669,8 @@
    [23,2,"Tracking and repair"],
    [30,2,"Set and elements"],
    [37,2,"Tools"],
-   [46,2,"Playbooks (brief to hand-in)"],
-   [56,2,"Worked examples (fictional UAE businesses)"]
+   [44,2,"Playbooks (brief to hand-in)"],
+   [54,2,"Worked examples (fictional UAE businesses)"]
   ]},
   {"file":
    "integration-match-job.md",
@@ -873,7 +818,7 @@
   ]},
   {"file":
    "tools-natron.md",
-   "hash":"8a51476312",
+   "hash":"c31b285373",
    "tags":[
    "files","natron","project","read","node","render","blender","frame"
   ],"sections":[
@@ -883,22 +828,8 @@
    [43,2,"Where it stops"],
    [60,2,"Command line"],
    [82,2,"File interchange"],
-   [126,2,"Choosing"],
-   [149,2,"Decision rule"]
-  ]},
-  {"file":
-   "tools-nuke.md",
-   "hash":"7072180480",
-   "tags":[
-   "nuke","read","script","colour","graph","merge","matte","artist"
-  ],"sections":[
-   [1,1,"Nuke: node graph, channels, Python, hand-off"],
-   [15,2,"When to use"],
-   [24,2,"Graph"],
-   [43,2,"Keying and ID mattes"],
-   [57,2,"Python"],
-   [68,2,"Hand-off to Nuke"],
-   [77,2,"Choosing"]
+   [122,2,"Choosing"],
+   [145,2,"Decision rule"]
   ]},
   {"file":
    "tools-open-code.md",
@@ -917,7 +848,7 @@
  {"dir":"library/m9","files":[
   {"file":
    "alternatives-rejected.md",
-   "hash":"bea72ad7a1",
+   "hash":"cb9a5a3c72",
    "tags":[
    "rejected","pass","route","tried","fact","routes","rule","because"
   ],"sections":[
@@ -944,21 +875,8 @@
    [73,2,"Choosing"]
   ]},
   {"file":
-   "comfyui-repair.md",
-   "hash":"882efd261f",
-   "tags":[
-   "models","still","frame","image","mask","comfyui","hole","node"
-  ],"sections":[
-   [1,1,"ComfyUI for repair: inpaint, upscale and fill on a fram…"],
-   [15,2,"What it is"],
-   [25,2,"Inpaint"],
-   [44,2,"Upscale"],
-   [59,2,"Licences"],
-   [70,2,"Choosing"]
-  ]},
-  {"file":
    "compositing-colour-viewing.md",
-   "hash":"892c746632",
+   "hash":"306acc45dc",
    "tags":[
    "view","config","file","space","colour","data","displays","read"
   ],"sections":[
@@ -971,9 +889,9 @@
   ]},
   {"file":
    "exr-aovs-cryptomatte.md",
-   "hash":"70cf432b1b",
+   "hash":"3bf0e3078e",
    "tags":[
-   "channels","cryptomatte","ranks","name","depth","file","float",
+   "cryptomatte","ranks","channels","name","depth","file","float",
    "pixels"
   ],"sections":[
    [1,1,"EXR, AOVs and Cryptomatte: what to ask a renderer for, …"],
@@ -1012,15 +930,15 @@
   ]},
   {"file":
    "index.md",
-   "hash":"3015890062",
+   "hash":"18e024625e",
    "tags":[
-   "file","read","capture","compositing","cryptomatte","licences",
-   "script","unit"
+   "file","capture","compositing","cryptomatte","read","unit",
+   "alternatives-rejected","band"
   ],"sections":[
    [1,1,"Unit M9 library: ids, colour, repair, glow, capture and…"],
    [11,2,"Frameworks"],
-   [32,2,"Playbook"],
-   [37,2,"What this unit did not close"]
+   [28,2,"Playbook"],
+   [33,2,"What this unit did not close"]
   ]},
   {"file":
    "playbook-finish-pass.md",
@@ -1038,27 +956,15 @@
   ]},
   {"file":
    "tools-fusion-and-natron-notes.md",
-   "hash":"2ab511036e",
+   "hash":"034252621a",
    "tags":[
-   "free","natron","read","fusion","library","limits","resolve","tool"
+   "free","natron","read","fusion","limits","resolve","tool","version"
   ],"sections":[
    [1,1,"Fusion free and Natron: what to check before relying on…"],
    [10,2,"What it is"],
    [20,2,"Limits that matter"],
    [39,2,"What to check on any returned project"],
    [48,2,"Choosing"]
-  ]},
-  {"file":
-   "tools-scripts-and-expressions.md",
-   "hash":"047acc34b9",
-   "tags":[
-   "nuke","read","effects","scripting","file","rendering","text","nodes"
-  ],"sections":[
-   [1,1,"Nuke scripting and After Effects expressions: read a ha…"],
-   [14,2,"What it is"],
-   [24,2,"Nuke"],
-   [54,2,"After Effects"],
-   [75,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[
@@ -1079,7 +985,7 @@
   ]},
   {"file":
    "action-effects-and-the-hit-frame.md",
-   "hash":"1e7aa04e6d",
+   "hash":"4017dd4b01",
    "tags":[
    "frames","frame","flash","plate","first","light","shot","effects"
   ],"sections":[
@@ -1087,13 +993,13 @@
    [5,2,"When to use"],
    [13,2,"What the bench can and cannot do"],
    [22,2,"Step 1: judge the plate before any effect"],
-   [45,2,"Step 2: the hit frame (trailers and sound-led cuts)"],
-   [72,2,"Step 3: the explosion, as numbers"],
-   [110,2,"Step 4: light on the world (not a glow layer)"],
-   [127,2,"Step 5: smaller effects"],
-   [142,2,"Step 6: routes, hours, order"],
-   [163,2,"Landmarks and credentials"],
-   [170,2,"Failure modes"]
+   [44,2,"Step 2: the hit frame (trailers and sound-led cuts)"],
+   [71,2,"Step 3: the explosion, as numbers"],
+   [109,2,"Step 4: light on the world (not a glow layer)"],
+   [126,2,"Step 5: smaller effects"],
+   [141,2,"Step 6: routes, hours, order"],
+   [162,2,"Landmarks and credentials"],
+   [169,2,"Failure modes"]
   ]},
   {"file":
    "brief-enlarge-and-repair.md",
@@ -1108,26 +1014,6 @@
    [43,2,"Repair brief (generated faults)"],
    [66,2,"Worked example (Daleel Home Care)"],
    [75,2,"Failure modes"]
-  ]},
-  {"file":
-   "brief-the-desk.md",
-   "hash":"556ad423cb",
-   "tags":[
-   "brief","shot","hand","hour","plate","works","frame","hair"
-  ],"sections":[
-   [1,1,"Playbook: brief the desk (roto, clean-up, relight)"],
-   [9,2,"Trigger"],
-   [17,2,"Order of work"],
-   [28,2,"The brief, every task (copy these fields)"],
-   [44,2,"Roto (hair, hands, glass, motion blur)"],
-   [80,2,"Clean-up (moving removal, paint)"],
-   [102,2,"Relight"],
-   [124,2,"Estimating a list of shots"],
-   [162,2,"Worked example (Rimal Roastery)"],
-   [172,2,"Failure modes"],
-   [178,2,"Choosing"],
-   [195,2,"Traps"],
-   [201,2,"Decision rule"]
   ]},
   {"file":
    "clean-up-and-remove.md",
@@ -1145,22 +1031,6 @@
    [87,2,"Output"],
    [92,2,"Failure modes"],
    [100,2,"Effort"]
-  ]},
-  {"file":
-   "client-in-the-room.md",
-   "hash":"6f7c52c6a3",
-   "tags":[
-   "change","note","review","room","truth","client's","look","claim"
-  ],"sections":[
-   [1,1,"Playbook: client in the room (review at the desk)"],
-   [9,2,"Trigger"],
-   [18,2,"Before the room (you write)"],
-   [33,2,"Choosing"],
-   [42,2,"Note sheet (the person fills it in the room)"],
-   [50,2,"Answer script (the person says)"],
-   [67,2,"After the room (you do)"],
-   [79,2,"Worked example (Sahaab Skin Clinic)"],
-   [87,2,"Failure modes"]
   ]},
   {"file":
    "cut-out-a-subject.md",
@@ -1216,7 +1086,7 @@
   ]},
   {"file":
    "glass-caustics-and-hero-finish.md",
-   "hash":"5e5039e713",
+   "hash":"684ac75895",
    "tags":[
    "bottle","glass","light","photographs","plate","step","caustics",
    "cent"
@@ -1231,9 +1101,9 @@
    [87,2,"Step 5: when the plate was resized"],
    [96,2,"Step 6: the cap, the label, the liquid"],
    [108,2,"Step 7: pipeline and delivery"],
-   [118,2,"Answer the wishes in one table"],
-   [132,2,"2.5D: when a flat layer will do"],
-   [141,2,"Hours and holds"]
+   [117,2,"Answer the wishes in one table"],
+   [131,2,"2.5D: when a flat layer will do"],
+   [140,2,"Hours and holds"]
   ]},
   {"file":
    "graphics-over-film.md",
@@ -1252,23 +1122,6 @@
    [85,2,"Output"],
    [89,2,"Failure modes"],
    [96,2,"Effort"]
-  ]},
-  {"file":
-   "hand-off-to-nuke-and-after-effects.md",
-   "hash":"04525056a3",
-   "tags":[
-   "shot","works","effects","files","framework","returned","tool",
-   "object"
-  ],"sections":[
-   [1,1,"Playbook: hand off to Nuke, Fusion and After Effects"],
-   [9,2,"Trigger"],
-   [16,2,"Choosing the desk tool"],
-   [46,2,"What goes in (the package)"],
-   [62,2,"What comes back (the return)"],
-   [74,2,"UAE and agency specifics"],
-   [83,2,"Worked example (Daleel Home Care)"],
-   [92,2,"Failure modes"],
-   [98,2,"Files and nodes (see also)"]
   ]},
   {"file":
    "open-the-job.md",
@@ -1340,25 +1193,6 @@
    [79,2,"Output"],
    [84,2,"Failure modes"],
    [91,2,"Effort"]
-  ]},
-  {"file":
-   "run-many-vendors.md",
-   "hash":"fac5d05b1e",
-   "tags":[
-   "shots","vendors","package","step","week","return","work","delivery"
-  ],"sections":[
-   [1,1,"Playbook: running many vendors"],
-   [9,2,"When to use"],
-   [17,2,"Step 1: tier the shots and apply the ladder first"],
-   [36,2,"Step 2: the money against the signed estimate"],
-   [56,2,"Step 3: one package for all ([vendor package]("],
-   [66,2,"Step 4: the delivery matrix"],
-   [76,2,"Step 5: prove the path, then fan out"],
-   [83,2,"Step 6: the rhythm"],
-   [95,2,"Step 7: counts and records"],
-   [101,2,"Step 8: what goes to the Creative Director, in this ord…"],
-   [109,2,"Choosing"],
-   [121,2,"Failure modes"]
   ]},
   {"file":
    "stills-pass.md",

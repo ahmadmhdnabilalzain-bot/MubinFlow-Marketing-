@@ -121,8 +121,7 @@ Make a true fact bigger by form: scale, speed, repetition.
 A real customer says it, or their words are on screen.
 
 - Works when the words are specific, short and checkable; written
-  reviews with the customer's permission
-  ([ugc-and-rights.md](ugc-and-rights.md)).
+  reviews with the customer's permission.
 - Fails when the words are generic ("great service"), edited to say
   more than was said, or when the sector restricts testimonials or
   results (health: see Sahaab Skin Clinic below).
@@ -167,8 +166,8 @@ Build the idea on a sound the product makes.
 - The claim is urgency: method 4.
 - The sector restricts results: methods 5, 9 and an expert talking
   head ([talking-head.md](talking-head.md)); never 7 with outcomes.
-- If two methods fit, take the one the client can make at the lower
-  production tier ([budgets-and-roles.md](budgets-and-roles.md)).
+- If two methods fit, take the one the client can make with
+  less work.
 
 ## Judging two candidate ideas against each other
 

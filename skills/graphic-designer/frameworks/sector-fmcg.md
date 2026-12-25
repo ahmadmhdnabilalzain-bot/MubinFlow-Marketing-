@@ -36,9 +36,6 @@ Layout
 - Test the pack at three sizes: a 1 m shelf view, a handheld view and
   a 360 px thumbnail on a quick-commerce app. The brand and variant
   must read in all three [judgment].
-- Hierarchy on pack: brand, variant, benefit, then the legal block.
-  Label content and Arabic panels are set before art (see
-  `frameworks/packaging-and-finishing.md`).
 - Shelf strips and wobblers: one message, the pack's colour, no
   new type. Retail-media banners: product first, price second,
   pack at readable size; use the retailer's template limits from
@@ -57,7 +54,7 @@ Imagery (see `frameworks/photo.md`)
   what is inside. Never retouch a texture or size beyond the pack's
   truth. Product cut-outs follow `frameworks/cutouts-and-masters.md`.
 
-Formats (see `frameworks/packaging-and-finishing.md`, `frameworks/print.md`)
+Formats (see `frameworks/print.md`)
 - Packs: dieline first; keep type off folds, seams and heat-seal
   zones; proof on the real substrate; foil or emboss as separate
   artwork [S74].

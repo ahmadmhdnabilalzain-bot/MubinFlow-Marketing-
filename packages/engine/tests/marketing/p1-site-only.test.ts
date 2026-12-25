@@ -35,10 +35,10 @@ function brief(over: Record<string, unknown> = {}, qs?: string[]) {
   return body;
 }
 const read = (body: unknown, over: Record<string, unknown> = {}) =>
-  marketingBriefReview({ cameBy: "self-serve", body, stated: "",
+  marketingBriefReview({ body, stated: "",
     observed: SITE, ...over });
 
-describe("a self-serve client with a website only", () => {
+describe("a client with a website only", () => {
   it("is signed as awaiting-client, with the fields asked", () => {
     const r = read(brief());
     expect(r.ok).toBe(true);
@@ -107,12 +107,6 @@ describe("the faults for which a brief is returned", () => {
     const f = faults(read(b, { stated: "mainland" }));
     expect(f).toContain("question-without-gap:snapshot.zone");
   });
-  it("a proposal client with a not known goal", () => {
-    const r = read(brief(), { cameBy: "proposal" });
-    expect(faults(r)).toContain(
-      `proposal-not-known:${GOAL}.baselineValue`);
-    expect(faults(r)).not.toContain("proposal-not-known:snapshot.zone");
-  });
 });
 
 describe("what waits for the answer and what does not", () => {
@@ -131,11 +125,11 @@ describe("what waits for the answer and what does not", () => {
     docOf("agency-recommendation", { status: "signed-off",
       clientApproved: true })];
 
-  it("opens the access checklist and the nine assessments", () => {
+  it("opens the access checklist and the seven assessments", () => {
     const starts = next([], unknown).steps.filter((s) =>
       s.kind === "start").map((s) => s.artifact);
     expect(starts).toContain("access-checklist");
-    expect(starts.filter((a) => a.startsWith("assessment-"))).toHaveLength(9);
+    expect(starts.filter((a) => a.startsWith("assessment-"))).toHaveLength(7);
   });
 
   it("holds the measurement plan, naming its fields", () => {

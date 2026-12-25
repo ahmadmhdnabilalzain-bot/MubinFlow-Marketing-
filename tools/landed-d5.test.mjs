@@ -15,7 +15,6 @@ const DEEPENED = {
     'playbooks/landing-page-copy.md',
     'playbooks/product-descriptions.md',
     'playbooks/paid-ad-copy.md',
-    'playbooks/email-and-whatsapp.md',
     'playbooks/social-captions.md',
     'frameworks/voice-of-customer.md',
   ],

@@ -4,8 +4,8 @@ Verified: 2026-12-14
 
 ## When to use
 
-Developers, brokerages and property managers. The kit is a brochure
-plus model-flat sheet, plan sheets, a price and payment sheet, a
+Developers, brokerages and property managers. The kit is a model-flat sheet,
+plan sheets, a price and payment sheet, a
 sales-office set and outdoor boards.
 
 ## Rule: the permit and the project facts come first
@@ -38,8 +38,6 @@ sales-office set and outdoor boards.
 - Brochure A4 landscape 16 to 24 pages; one fold-out master plan.
 - Sales-office board: render, three facts, QR, permit line at a
   readable size, not hidden in the corner.
-- Outdoor boards follow the authority's outdoor guidance when one
-  applies.
 
 ## When to depart
 

@@ -2,6 +2,8 @@
 
 Verified: 2026-12-11
 
+Not readable by agents, so nothing was taken: Envato Elements [S67].
+
 ## When to use it
 
 The client sells to the public: a boutique or online shop, a cafe or

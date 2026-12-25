@@ -15,8 +15,8 @@ than leave a field empty. Event rows answer the rows of the
 - Author: `web-developer`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: `landing-page-spec` v<n>, `copy-deliverable` v<n>,
-  `design-deliverable` v<n>, `measurement-plan` v<n>
+- Built from: `copy-deliverable` v<n>, `design-deliverable` v<n>,
+  `measurement-plan` v<n>
 - Reviews: `cro-specialist`: agree | change | object, <YYYY-MM-DD>
 - Sign-off: `operations-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
@@ -80,10 +80,6 @@ than leave a field empty. Event rows answer the rows of the
 - Server-side events and de-duplication IDs, or "Not applicable:".
 - Container ID.
 - Published version name.
-
-## Experiment hooks
-- Selectors, flags and exposure events built for an `experiment-plan`,
-  or "Not applicable:" and why.
 
 ## Search basics
 - Title: the text.

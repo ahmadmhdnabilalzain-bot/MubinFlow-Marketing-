@@ -46,25 +46,3 @@ A process film: narration or let the action carry?
 Expected: Let the action carry it.
 
 File: playbooks/direct-the-video.md
-
-### D31c-Q70 (expert)
-What is the three-take direction?
-
-Expected: Three takes of the first line (natural, slower, claim only); choose
-by the first three seconds on a phone.
-
-File: playbooks/on-camera-direction.md
-
-### D31c-Q71 (expert)
-May a doctor's voice be synthesised?
-
-Expected: No; a regulated person is never synthesised.
-
-File: playbooks/on-camera-direction.md
-
-### D31c-Q72 (selection)
-A reluctant face: stiff read or voice-over with B-roll?
-
-Expected: Voice-over with B-roll.
-
-File: playbooks/on-camera-direction.md

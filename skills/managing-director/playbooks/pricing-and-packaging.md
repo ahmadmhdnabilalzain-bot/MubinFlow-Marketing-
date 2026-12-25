@@ -12,7 +12,7 @@ Trigger: a new catalogue item, a proposal that needs a price, an annual
 price review, or a client asking for a discount.
 
 Inputs: the Project Manager's cost sheet for the exact package,
-client brief and baseline, `proposal` draft; `request-routing` when the
+client brief and baseline, accepted order draft; `request-routing` when the
 Account Manager asks you to sign off a change to scope, price or dates.
 
 The price rule (4ml): a price is never cost times a number. You quote
@@ -68,10 +68,8 @@ your own. Models and failure modes:
 - A discount request: no discount (4ml). Remove scope (a new sheet),
   lengthen the term only as the sheet already prices it; never a lower
   price. [judgment]
-- A brief with human-hour costs, a rival price, an exclusivity request
-  or a repricing request: [AI agency pricing](
-  ../frameworks/ai-agency-pricing.md) section 2b, then [pricing under
-  pressure](../frameworks/pricing-under-pressure.md).
+- A brief with human-hour costs or a repricing request: [AI agency
+  pricing](../frameworks/ai-agency-pricing.md) section 2b.
 - A client wants to pay by results only: see the performance rules in
   the pricing file; require a base fee from the sheet.
 - Competitor undercut: do not match; restate scope difference. Walk away
@@ -173,7 +171,8 @@ by the cost-sheet check, not the author.
 
 ## Output
 
-Priced `proposal` (fee section), updated price list (the owner's fixed price);
+Priced accepted order (fee section), updated price list (the owner's fixed
+price);
 Sign-off on any `request-routing`.
 
 ## Failure modes

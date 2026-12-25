@@ -2,25 +2,13 @@
  "en": {
   "name.website": "Website",
   "name.social-content": "Social media content creation",
-  "name.seo-geo": "SEO, GEO and related services",
-  "name.social-campaigns": [
-   "Social media scheduling and campaign management"
-  ],
-  "name.ugc": "UGC",
-  "name.photography": "Photography",
-  "name.videography": "Videography"
+  "name.seo-geo": "SEO, GEO and related services"
  },
  "ar": {
   "name.website": "الموقع الإلكتروني",
   "name.social-content": "إنشاء محتوى وسائل التواصل الاجتماعي",
   "name.seo-geo": [
    "تحسين محركات البحث (SEO) و(GEO) والخدمات ذات الصلة"
-  ],
-  "name.social-campaigns": [
-   "جدولة المحتوى وإدارة الحملات على وسائل التواصل الاجتماعي"
-  ],
-  "name.ugc": "محتوى صنّاع المحتوى (UGC)",
-  "name.photography": "التصوير الفوتوغرافي",
-  "name.videography": "التصوير بالفيديو"
+  ]
  }
 }

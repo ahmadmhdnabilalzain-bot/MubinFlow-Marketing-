@@ -40,15 +40,14 @@ calendar: organic-first, paid-first, or organic-only.
    bar: for example, saves and shares per reach in the top fifth of the
    last 20 posts, read after 48 hours, and the claim is approved for
    paid. [judgment] Organic-first, adapted.
-3. **Does it live on context?** Replies, a creator's relationship, an
-   in-joke, a trending sound or a "tell us below" call to action: it
-   works because of where it sits. Organic-only; do not force it into
-   an ad.
-4. **Is the right cleared?** Music, a creator's face or voice, a
-   customer's story and any staff or patient appearance that was cleared
-   for organic may not be cleared for paid use or for the partnership
-   or whitelisted ad format. Check the licence and consent
-   (compliance; the forms are in video-production) before adapting.
+3. **Does it live on context?** Replies, a relationship, an in-joke, a trending
+   sound or a "tell us below" call to action: it works because of where it sits.
+   Organic-only; do not force it into an ad.
+4. **Is the right cleared?** Music, a person's face or voice, a customer's story
+   and any staff or patient appearance that was cleared for organic may not be
+   cleared for paid use or for the partnership or whitelisted ad format. Check
+   the licence and consent (compliance; the forms are in video-production)
+   before adapting.
 
 ## What changes when a piece is adapted
 

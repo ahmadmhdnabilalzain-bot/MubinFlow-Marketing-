@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 **Trigger**: a page has a form or a WhatsApp button, or leads arrive
 without source data.
-**Inputs**: `landing-page-spec` (fields, thank-you state),
+**Inputs**: page brief (fields, thank-you state),
 `measurement-plan` (UTM rules, events), CRM name and access from the
 cro-specialist, the client's WhatsApp number.
 **Output**: working form and button, test log, field map, spam

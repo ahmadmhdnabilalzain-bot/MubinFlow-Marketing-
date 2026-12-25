@@ -1,6 +1,6 @@
 {
  "note": [
-  "Master build plan (docs/direction/master-build-plan.md) mapped",
+  "Master build plan (docs/history/chat-owner-master-build-plan.md) mapped",
   "against this repository, one row per numbered section and",
   "sub-section, 1 to 19 (LEDGER 4nn). Written 2026-12-17 by",
   "w-plan-gap from the code and a live run (lab/w-plan-gap).",
@@ -359,7 +359,7 @@
    "title": "What \"viral\" means in the system",
    "status": "partial",
    "where": [
-    "packages/experiment-stats", "packages/lift", "packages/attribution",
+    "packages/lift", "packages/attribution",
     "packages/engine/src/marketing/measures.ts"
    ],
    "gap": [
@@ -759,12 +759,11 @@
    "status": "partial",
    "where": [
     "packages/connect-meta", "packages/connect-google",
-    "packages/connect-linkedin", "packages/connect-whatsapp",
-    "packages/connect-email", "packages/connect-crm", "packages/pay-stripe",
+    "packages/connect-linkedin", "packages/connect-crm", "packages/pay-stripe",
     "packages/connect-shopify"
    ],
    "gap": [
-    "Social, search read, CRM, email, WhatsApp, payments held.",
+    "Social, search read, CRM, payments held.",
     "Missing: Bing, TikTok and Google Ads writes, stock,",
     "accounting export."
    ],
@@ -946,7 +945,6 @@
    "title": "Initial scorecards",
    "status": "partial",
    "where": [
-    "packages/contract/src/marketing-art-agency-scorecard.ts",
     "org/floor-margin.json", "packages/beat-gate"
    ],
    "gap": [

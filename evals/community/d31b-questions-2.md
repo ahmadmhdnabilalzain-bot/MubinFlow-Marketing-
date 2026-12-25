@@ -3,27 +3,6 @@
 Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).
 
-### D31b-Q31 (expert)
-What replaced the Handover Protocol on Instagram?
-
-Expected: Conversation Routing, which designates which connected app responds.
-
-File: library/j5/chatbot-handoff.md
-
-### D31b-Q32 (expert)
-Why prepare a template for a 23:00 hand-off?
-
-Expected: Outside the 24-hour window WhatsApp allows only approved templates.
-
-File: library/j5/chatbot-handoff.md
-
-### D31b-Q33 (selection)
-Under 30 enquiries a day: bot or person?
-
-Expected: A person with an answer bank.
-
-File: library/j5/chatbot-handoff.md
-
 ### D31b-Q34 (expert)
 What do Instagram's teen defaults mean for a brand?
 

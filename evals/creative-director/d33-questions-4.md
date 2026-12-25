@@ -114,19 +114,6 @@ Real people, a place and exact product. Shoot or generate?
 The client's own photographs or footage (we shoot nothing); generate only
 ideas and plates. `production-direction.md`, `ai-asset-direction.md`.
 
-### Q138
-
-What does Effie weight highest?
-
-Results. `effectiveness-case.md` [S71].
-
-### Q139 (expert)
-
-How should creative's part of a result be stated?
-
-Which part the creative caused, not all of it; creative was 47 per cent of
-lift in one reading. `effectiveness-case.md` [S41].
-
 ### Q140 (selection)
 
 An idea with no results yet. Write an effectiveness case?

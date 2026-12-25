@@ -2,41 +2,21 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9d884428bb",
+   "hash":"4aa1f1ea90",
    "tags":[
-   "read","store","marketplace","pages","planning","product","returns",
-   "listings"
+   "read","store","pages","listings","live","marketplace","product",
+   "release"
   ],"sections":[
    [15,1,"E-commerce (shared pack)"],
-   [26,2,"How to use this pack"],
-   [38,2,"Acting alone"],
-   [50,2,"Router"]
-  ]},
-  {"file":
-   "amazon-ads.md",
-   "hash":"4dca3481cf",
-   "tags":[
-   "brand","amazon","sponsored","display","products","pages","listings",
-   "sellers"
-  ],"sections":[
-   [1,1,"Amazon Ads for Amazon.ae sellers"],
-   [8,2,"Re-read 2026-12-14 [S14458]"],
-   [16,2,"Names in 2026"],
-   [27,2,"Who can buy what"],
-   [43,2,"Sponsored Brands"],
-   [65,2,"Display and DVA+ for sellers"],
-   [76,2,"Measurement"],
-   [91,2,"Failure modes"],
-   [100,2,"Advanced methods"],
-   [113,2,"Choosing"],
-   [121,2,"Traps"],
-   [126,2,"Read log 2026-12-14"]
+   [24,2,"How to use this pack"],
+   [36,2,"Acting alone"],
+   [48,2,"Router"]
   ]},
   {"file":
    "checkout.md",
-   "hash":"fc2272a064",
+   "hash":"6b611de203",
    "tags":[
-   "payment","checkout","cent","judgment","step","order","shows","test"
+   "payment","checkout","cent","step","judgment","order","shows","test"
   ],"sections":[
    [1,1,"Checkout"],
    [6,2,"What the evidence says"],
@@ -44,17 +24,16 @@
    [39,2,"Re-read 2026-12-14 [S14452]"],
    [46,2,"Payment and order states"],
    [68,2,"Instrument it"],
-   [75,2,"Cart and checkout recovery"],
-   [87,2,"Failure modes"],
-   [96,2,"When the standard move is wrong"],
-   [104,2,"Advanced methods"],
-   [116,2,"Choosing"],
-   [125,2,"Traps"],
-   [130,2,"Read log 2026-12-14"]
+   [75,2,"Failure modes"],
+   [84,2,"When the standard move is wrong"],
+   [92,2,"Advanced methods"],
+   [104,2,"Choosing"],
+   [113,2,"Traps"],
+   [118,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "customer-service.md",
-   "hash":"f990604283",
+   "hash":"ed5434bee0",
    "tags":[
    "messages","service","marketing","read","charges","business","free",
    "staff"
@@ -93,27 +72,8 @@
    [116,2,"Read log 2026-12-14"]
   ]},
   {"file":
-   "marketplace-advertising.md",
-   "hash":"dcf1af4d14",
-   "tags":[
-   "sale","products","budget","targeting","brand","bidding","break-even",
-   "cost"
-  ],"sections":[
-   [1,1,"Marketplace advertising basics"],
-   [9,2,"How the platforms charge"],
-   [25,2,"Re-read 2026-12-14 [S14457]"],
-   [35,2,"Break-even logic"],
-   [50,2,"Campaign plan"],
-   [62,2,"Decision rules"],
-   [72,2,"Failure modes"],
-   [83,2,"Advanced methods"],
-   [97,2,"Choosing"],
-   [107,2,"Traps"],
-   [113,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
    "marketplace-listings.md",
-   "hash":"19aa45d04b",
+   "hash":"b5c5140bb5",
    "tags":[
    "pages","cent","price","listings","product","brand","referral",
    "return"
@@ -123,36 +83,16 @@
    [29,2,"Re-read 2026-12-14 [S14456]"],
    [44,2,"Listing anatomy"],
    [62,2,"Ranking signals"],
-   [70,2,"Procedure"],
-   [81,2,"Failure modes"],
-   [92,2,"Advanced methods"],
-   [108,2,"Choosing"],
-   [118,2,"Traps"],
-   [123,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "noon-ads.md",
-   "hash":"b4a30b7d27",
-   "tags":[
-   "products","brand","pages","targets","budget","campaign","click",
-   "days"
-  ],"sections":[
-   [1,1,"noon ads"],
-   [8,2,"Products"],
-   [26,2,"Re-read 2026-12-14 [S14457]"],
-   [33,2,"How a winner is chosen"],
-   [47,2,"Bidding and budget"],
-   [66,2,"Attribution and reading results"],
-   [82,2,"Billing and incentives"],
-   [93,2,"Failure modes"],
-   [100,2,"Advanced methods"],
-   [113,2,"Choosing"],
-   [122,2,"Traps"],
-   [128,2,"Read log 2026-12-14"]
+   [68,2,"Procedure"],
+   [79,2,"Failure modes"],
+   [90,2,"Advanced methods"],
+   [106,2,"Choosing"],
+   [116,2,"Traps"],
+   [121,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "payments.md",
-   "hash":"dbe376af08",
+   "hash":"cc17979c21",
    "tags":[
    "cent","order","card","payments","page","judgment","later","cost"
   ],"sections":[
@@ -160,17 +100,17 @@
    [6,2,"The menu"],
    [30,2,"Re-read 2026-12-14 [S14451]"],
    [38,2,"Pay later: use and limits"],
-   [52,2,"Cash on delivery: the true cost"],
-   [75,2,"Payment states on the page"],
-   [88,2,"Failure modes"],
-   [98,2,"Advanced method: net margin per method"],
-   [107,2,"Choosing"],
-   [118,2,"Traps"],
-   [124,2,"Read log 2026-12-14"]
+   [51,2,"Cash on delivery: the true cost"],
+   [74,2,"Payment states on the page"],
+   [87,2,"Failure modes"],
+   [97,2,"Advanced method: net margin per method"],
+   [106,2,"Choosing"],
+   [117,2,"Traps"],
+   [123,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "pricing-promotions.md",
-   "hash":"a9b851d7ef",
+   "hash":"93ae73f93e",
    "tags":[
    "price","cent","discount","order","judgment","contribution","bundles",
    "margin"
@@ -179,13 +119,13 @@
    [9,2,"Price basics for the UAE"],
    [22,2,"Re-read 2026-12-14 [S14455]"],
    [28,2,"The contribution arithmetic of a discount"],
-   [46,2,"Mechanics"],
-   [62,2,"Rules and checks"],
-   [72,2,"Failure modes"],
-   [83,2,"Advanced methods"],
-   [96,2,"Choosing"],
-   [106,2,"Traps"],
-   [112,2,"Read log 2026-12-14"]
+   [45,2,"Mechanics"],
+   [61,2,"Rules and checks"],
+   [71,2,"Failure modes"],
+   [82,2,"Advanced methods"],
+   [95,2,"Choosing"],
+   [105,2,"Traps"],
+   [111,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "product-feeds.md",
@@ -226,90 +166,11 @@
    [123,2,"Read log 2026-12-14"]
   ]},
   {"file":
-   "quick-commerce-retail-media.md",
-   "hash":"1d868c1f82",
-   "tags":[
-   "brand","networks","judgment","media","reports","sales","careem",
-   "advertising"
-  ],"sections":[
-   [1,1,"Quick commerce and retailer media in the UAE"],
-   [8,2,"What is confirmed and what is not"],
-   [32,2,"Re-read 2026-12-14 [S14459]"],
-   [40,2,"How to approach a network with no public console"],
-   [62,2,"Fit by business type"],
-   [75,2,"Failure modes"],
-   [83,2,"Advanced methods"],
-   [96,2,"Choosing"],
-   [103,2,"Traps"],
-   [108,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "referral-and-affiliate.md",
-   "hash":"8f70335175",
-   "tags":[
-   "judgment","customers","reward","returns","code","link","order","page"
-  ],"sections":[
-   [1,1,"Referral and affiliate programmes"],
-   [15,2,"Pick the type"],
-   [31,2,"Size the reward from margin"],
-   [56,2,"Design the loop"],
-   [73,2,"Run an affiliate programme"],
-   [92,2,"Disclosure and rules"],
-   [106,2,"Advanced methods"],
-   [119,2,"Choosing"],
-   [129,2,"Fraud and abuse checks"],
-   [138,2,"Measure"],
-   [148,2,"When the standard move is wrong"],
-   [160,2,"Traps"],
-   [166,2,"Vendor basis for link handling, read 2026-12-14"],
-   [175,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "retail-media-measurement.md",
-   "hash":"159dc6c567",
-   "tags":[
-   "sales","marketplace","returns","platform","total","judgment","read",
-   "windows"
-  ],"sections":[
-   [1,1,"Measuring marketplace and retail media"],
-   [8,2,"The three returns"],
-   [24,2,"Windows differ: never compare raw numbers"],
-   [37,2,"Worked case: Rimal Roastery, one month"],
-   [52,2,"Advanced methods"],
-   [66,2,"Choosing"],
-   [73,2,"Checking that ads add sales"],
-   [91,2,"Rank and ads"],
-   [102,2,"Off-site retail media"],
-   [116,2,"Feeds and catalogue quality"],
-   [126,2,"Failure modes"],
-   [134,2,"Traps"],
-   [139,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "retention.md",
-   "hash":"6782ceffb2",
-   "tags":[
-   "monthly","cent","order","subscriptions","judgment","churn","product",
-   "repeat"
-  ],"sections":[
-   [1,1,"Retention for stores"],
-   [14,2,"Know the baseline"],
-   [23,2,"Levers in order of effort"],
-   [41,2,"The arithmetic"],
-   [60,2,"Advanced methods"],
-   [71,2,"Choosing"],
-   [80,2,"When the standard move is wrong"],
-   [87,2,"Failure modes"],
-   [93,2,"Checks"],
-   [102,2,"Traps"],
-   [107,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
    "reviews-ugc.md",
-   "hash":"b49f6179e4",
+   "hash":"c19b3d6e58",
    "tags":[
-   "reviews","products","page","request","client","ratings","read",
-   "check"
+   "reviews","products","page","request","ratings","read","check",
+   "client"
   ],"sections":[
    [1,1,"Reviews and user content"],
    [6,2,"Rules of the platforms"],
@@ -318,11 +179,11 @@
    [41,2,"Display"],
    [50,2,"Respond"],
    [59,2,"User content"],
-   [68,2,"Failure modes"],
-   [79,2,"Advanced methods"],
-   [90,2,"Choosing"],
-   [100,2,"Traps"],
-   [105,2,"Read log 2026-12-14"]
+   [65,2,"Failure modes"],
+   [76,2,"Advanced methods"],
+   [87,2,"Choosing"],
+   [97,2,"Traps"],
+   [102,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "seasonal-playbooks.md",
@@ -346,10 +207,10 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"efff37cb0b",
+   "hash":"fb5ccf763b",
    "tags":[
    "supports","https","tier","title","published","publisher","retrieved",
-   "amazon"
+   "google"
   ],"sections":[
    [1,1,"Sources"],
    [3,2,"S1"],
@@ -373,67 +234,35 @@
    [165,2,"S21"],
    [174,2,"S22"],
    [183,2,"S23"],
-   [192,2,"S24"],
-   [201,2,"S25"],
-   [210,2,"S26"],
-   [219,2,"S27"],
-   [228,2,"S28"],
-   [237,2,"S29"],
-   [246,2,"S30"],
-   [255,2,"S31"],
-   [264,2,"S32"],
-   [273,2,"S34"],
-   [282,2,"S35"],
-   [291,2,"S36"],
-   [300,2,"S37"],
-   [309,2,"S38"],
-   [318,2,"S39"],
-   [327,2,"S40"],
-   [336,2,"S41"],
-   [345,2,"S42"],
-   [354,2,"S43"],
-   [363,2,"S44"],
-   [372,2,"S45"],
-   [381,2,"S46"],
-   [390,2,"S47"],
-   [399,2,"S48"],
-   [408,2,"S49"],
-   [417,2,"S50"],
-   [426,2,"S52"],
-   [435,2,"S53"],
-   [444,2,"S54"],
-   [453,2,"S55"],
-   [462,2,"S56"],
-   [471,2,"S57"],
-   [480,2,"S58"],
-   [490,2,"S14450"],
-   [501,2,"S14451"],
-   [512,2,"S14452"],
-   [521,2,"S14453"],
-   [532,2,"S14454"],
-   [542,2,"S14455"],
-   [552,2,"S14456"],
-   [564,2,"S14457"],
-   [574,2,"S14458"],
-   [585,2,"S14459"],
-   [595,2,"S14460"],
-   [604,2,"S14461"],
-   [614,2,"S14462"],
-   [626,2,"S14463"],
-   [637,2,"S16900"],
-   [649,2,"S16901"],
-   [661,2,"S16902"],
-   [673,2,"S16903"],
-   [682,2,"S16625"],
-   [692,2,"S16626"],
-   [701,2,"S16627"],
-   [710,2,"S16628"],
-   [719,2,"S16629"],
-   [727,2,"S16630"],
-   [736,2,"S20010"],
-   [747,2,"S20011"],
-   [757,2,"S45450"],
-   [768,2,"S45451"]
+   [192,2,"S27"],
+   [201,2,"S28"],
+   [210,2,"S29"],
+   [219,2,"S30"],
+   [228,2,"S31"],
+   [237,2,"S32"],
+   [246,2,"S14450"],
+   [257,2,"S14451"],
+   [268,2,"S14452"],
+   [277,2,"S14453"],
+   [288,2,"S14454"],
+   [298,2,"S14455"],
+   [308,2,"S14456"],
+   [320,2,"S14460"],
+   [329,2,"S14461"],
+   [339,2,"S14462"],
+   [351,2,"S14463"],
+   [362,2,"S16900"],
+   [374,2,"S16901"],
+   [386,2,"S16902"],
+   [398,2,"S16903"],
+   [407,2,"S16625"],
+   [417,2,"S16626"],
+   [426,2,"S16628"],
+   [435,2,"S16629"],
+   [443,2,"S20010"],
+   [454,2,"S20011"],
+   [464,2,"S45450"],
+   [475,2,"S45451"]
   ]},
   {"file":
    "store-platforms.md",

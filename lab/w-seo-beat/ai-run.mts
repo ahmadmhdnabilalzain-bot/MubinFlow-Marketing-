@@ -54,7 +54,7 @@ const PROMPTS = [
     + "تناسب شركة صغيرة للبحث والظهور"),
 ];
 
-const ctx = (step: string) => ({ job: JOB, step, role: "ai-visibility",
+const ctx = (step: string) => ({ job: JOB, step, role: "marketing-analyst",
   root: ROOT });
 
 function gemini(): Engine {

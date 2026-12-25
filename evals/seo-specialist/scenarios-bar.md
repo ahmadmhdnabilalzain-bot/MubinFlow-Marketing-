@@ -41,12 +41,6 @@ Client: Tharwa Advisory. The guide "corporate tax registration
 deadlines" has lost 38 per cent of clicks over two quarters. A junior
 proposes changing the date to today's and adding 800 words. Decide.
 
-## Scenario 28: a link package and a data idea (digital PR)
-
-Client: Tharwa Advisory. Hessa asks for 20 authority links this quarter.
-Arjun has anonymised data from 320 owner questionnaires. Design the
-plan and say what you will not do.
-
 ## Scenario 29: who are our real rivals? (competitive gap)
 
 Client: Daleel Home Care. Khalid names three competitors. The results
@@ -58,7 +52,7 @@ four local firms. Plan the gap analysis and say what data you use.
 Client: Rimal Roastery, which has launched a subscription app (assumed
 for this scenario), wants SEO to "also do the App Store". Search Console
 queries differ in Arabic from the store keywords. Define what the SEO role owns
-and what it hands to `app-marketing`.
+and what it hands to `app ads`.
 
 ## Scenario 32: what is SEO worth? (revenue attribution)
 

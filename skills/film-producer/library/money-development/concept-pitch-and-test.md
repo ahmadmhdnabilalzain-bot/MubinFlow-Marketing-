@@ -1,9 +1,7 @@
-# Concept pitch and testing the concept before spend
+# Testing the concept before spend
 
 Verified: 2026-12-14. T05. Methods are common practice of concept
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
 
 research; no UAE panel result is quoted. Measurement rules (sample,
 significance, split results) are the `measurement` pack's
@@ -15,21 +13,19 @@ Use when a film will cost real money and the idea is not obviously
 right, or the client and a team disagree. Not for a cheap phone job:
 make it and measure.
 
-## The pitch form (five pages or five minutes)
+## The concept page
 
 1. **The problem and the one message.** The client's goal in a line.
 2. **The idea.** One sentence, then one picture of the film.
-3. **Why it fits.** The viewer, the platform, the moment (see
-   `uae-shoot-windows.md` and `../../uae.md` for season and
-   calendar).
-4. **What it takes.** Route, length, versions, rough range of
-   cost from the rate table, time.
+3. **Why it fits.** The viewer, the platform, the moment (see `../../uae.md`
+   for season and calendar).
+4. **What it takes.** Route, length, versions and time.
 5. **Risk and proof.** What could fail and the cheapest test.
 
-Pitch two or three ideas, never ten. Say which one you recommend
-and why the others are weaker.
+Offer two or three ideas, never ten. Say which one you recommend and why
+the others are weaker.
 
-## Cheap tests before the shoot
+## Cheap tests before the spend
 
 - **Reading test.** Five model readers, each briefed as a target
   viewer, read the treatment and say what the film is for. If
@@ -53,7 +49,7 @@ and why the others are weaker.
    differences; do not read a 3% gap from twenty people.
 3. **Stop rule.** Agree what result changes the plan, before
    running it.
-4. **Cost rule.** A test costs less than the part of the shoot it
+4. **Cost rule.** A test costs less than the part of the film it
    would change, or it is not worth running.
 5. **Language rule.** Test in the viewer's own language and dialect.
 6. **Ownership rule.** The client decides; the test informs.

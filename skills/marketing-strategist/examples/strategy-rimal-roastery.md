@@ -1,7 +1,6 @@
 # Marketing strategy (`marketing-strategy`)
 
-Note: email and WhatsApp sends are the client's own task (not sold);
-creator work is not sold until talent signs up.
+
 
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2026-12-06
@@ -30,22 +29,22 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
   Arabic site is partial, and cash orders (28%, 14% refused) cost AED
   5.45 an order placed.
 - Guiding policy: grow through customers we already have first
-  (subscriptions, email flows), buy new customers only where the cost is
+  (subscriptions, the shop's own pages), buy new customers only where the cost
+  is
   recovered from contribution within 90 days, and win the gifting peaks.
   No marketplace expansion or discount-led acquisition this quarter.
 - Actions table:
 
 | Action | Owner | Date |
 | --- | --- | --- |
-| Email flows to consented list (client's) | `client` | 2027-01-08 |
 | Subscription pause, skip, 10% bundle | Layla, founder | 2027-01-22 |
 | Arabic pages for the top 10 products | `web-developer` | 2027-01-29 |
 | Gift-box landing page | `cro-specialist` | 2027-02-05 |
-| Meta prospecting with creator content | `ppc-specialist` | 2027-01-15 |
+| Meta prospecting with short video | `ppc-specialist` | 2027-01-15 |
 | WhatsApp confirmation of cash orders | Omar, operations | 2027-01-15 |
 
-- Total monthly budget: AED 35,000 media. First 30 days: flows,
-  tracking, consent check, creator briefs.
+- Total monthly budget: AED 35,000 media. First 30 days: tracking, consent
+  check, video briefs.
 
 ## Objectives and KPI tree
 - Business goal: AED 400,000 revenue a month by 2027-09-06 with
@@ -109,7 +108,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | Reason 2 | Tasting notes you can trust | Roaster's notes |
 | Reason 3 | Pause or skip any time | Subscription page |
 | CTA, discover | See this week's roast | Landing page |
-| CTA, return | Reorder in one tap | Email flow |
+| CTA, return | Reorder in one tap | Shop page |
 
 - Language approach: English first with full Arabic product pages and
   Arabic gifting copy; Arabic is written for Arabic readers. Arabic line
@@ -142,11 +141,10 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 |Meta retargeting|Convert|Visitors|Reason 3|CAC|3,000|`ppc-specialist`|
 | TikTok | Reach | Brewers | Reason 2 | CAC | 5,000 | `ppc-specialist` |
 |Search, Shopping|Capture|Brewers|Promise|CAC|8,000|`ppc-specialist`|
-|Creator boosts|Reach|Gifters|Reason 1|CAC|4,000|`social-media-manager`|
-|Email, WhatsApp|Retain|Customers|CTA, return|Reorder|0|`client`|
+|Boosted posts|Reach|Gifters|Reason 1|CAC|4,000|`social-media-manager`|
 
-  Rows sum to AED 35,000 a month, the total monthly budget (email
-  platform AED 2,500 is non-media).
+  Rows sum to AED 35,000 a month, the total monthly budget (content is
+  non-media).
 - Rejected channels table:
 
 | Channel | Rule it failed | Reason |
@@ -155,7 +153,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | Discount-led acquisition | Payback | Cost above AED 71.80 |
 
 ## Brand and activation balance
-- Split: about 69% reach (prospecting, TikTok and creator boosts, AED 24,000)
+- Split: about 69% reach (prospecting, TikTok and boosted posts, AED 24,000)
   and 31% conversion (search and retargeting, AED 11,000). The 60:40 finding is
   award data from outside the UAE and does not decide this case.
 - Evidence grade: assumed.
@@ -205,13 +203,13 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | Optimistic | Gifting and organic | AED | 40,000 |
 | Optimistic | Total added; revenue 454,900 | AED | 244,900 |
 
-- Efficiency: total marketing AED 45,000 (media 35,000; email platform
-  2,500, creator fees and seeding 5,000, content 2,500). Base 400,000 /
+- Efficiency: total marketing AED 45,000 (media 35,000; content
+  10,000). Base 400,000 /
   45,000 = 8.9; pessimistic 7.4; optimistic 10.1, all above 4 and the
   break-even of 2.58. Base contribution after marketing: 400,000 / 138 x
   53.59 = 155,333, less 45,000 = AED 110,333 a month.
 - Binding constraint: demand quality and site conversion, not budget;
-  the plan spends on flows and pages first.
+  the plan spends on pages first.
 - Decision triggers table:
 
 | Trigger | Number | Action |
@@ -235,7 +233,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | Gift page lifts conversion | assumed | 4 | 4 |
 | Pause and skip lifts take-up | inferred | 4 | 3 |
 | Arabic pages lift Arabic orders | assumed | 3 | 4 |
-| Flows lift reorder to 40% | assumed | 5 | 3 |
+| Pause and skip lift reorder to 40% | assumed | 5 | 3 |
 
 - First five tests table:
 
@@ -275,5 +273,5 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | `social-media-manager` | Calendar and reply voice | 2026-12-21 |
 | `seo-specialist` | Arabic and English product pages | 2026-12-21 |
 | `ppc-specialist` | Meta, TikTok and search structure | 2026-12-21 |
-| `cro-specialist` | Gift-box page; flows: advice only | 2026-12-21 |
+| `cro-specialist` | Gift-box page | 2026-12-21 |
 | `arabic-editor` | Arabic brand sheet from the signed strategy | 2026-12-21 |

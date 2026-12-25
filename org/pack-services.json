@@ -26,11 +26,6 @@
    "search-keywords",
    "website"
   ],
-  "app-marketing": [
-   "organic-social",
-   "paid",
-   "search-optimisation"
-  ],
   "arabic-editor": "all",
   "blender": [
    "organic-social",
@@ -121,22 +116,16 @@
   "copywriter": "all",
   "costing": "all",
   "creative-director": "all",
-  "crm-email": [
-   "email-and-messaging"
-  ],
   "cro": [
-   "conversion",
    "paid",
    "website"
   ],
   "cro-specialist": [
-   "conversion",
    "website"
   ],
   "design-foundations": "all",
   "document-shapes": "all",
   "ecommerce": [
-   "conversion",
    "website",
    "paid"
   ],
@@ -217,11 +206,6 @@
    "website"
   ],
   "operations-manager": "all",
-  "out-of-home": [
-   "paid",
-   "paid-social",
-   "paid-search"
-  ],
   "performance-lead": [
    "paid",
    "paid-social",
@@ -229,8 +213,7 @@
   ],
   "platform-specs": [
    "organic-social",
-   "paid",
-   "email-and-messaging"
+   "paid"
   ],
   "ppc-specialist": [
    "paid",
@@ -292,11 +275,6 @@
    "organic-social"
   ],
   "uae-market": "all",
-  "uae-media-buying": [
-   "paid",
-   "paid-social",
-   "paid-search"
-  ],
   "video-editing": [
    "organic-social",
    "paid",

@@ -6,8 +6,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { checkSignature } from
   '../skills/business-kit/scripts/signature-check.mjs';
-import { check } from
-  '../skills/graphic-designer/scripts/store-shot-check.mjs';
 
 const read = (p) => fs.readFileSync(p, 'utf8');
 /** Retired ids must be neither listed nor cited. */
@@ -23,19 +21,25 @@ const PACKS = {
   gd: {
     pack: 'skills/graphic-designer',
     topics: ['composition-and-proportion', 'choosing-format-medium-finish',
-      'choosing-image-source', 'store-screenshots', 'variable-fonts',
+      'choosing-image-source', 'variable-fonts',
       'brand-guidelines-authoring', 'uae-print-and-sign-market',
       'adobe-affinity-and-image-tools'],
     playbook: 'brief-to-handin',
     ids: [10600, 10609],
     // retired with the other generators (R3): the FLUX licence page
-    retired: { 10607: 'FLUX licence: other generators are not taught' },
+    retired: {
+      10607: 'FLUX licence: other generators are not taught',
+      10600: 'app store pages are not sold',
+      10601: 'app store pages are not sold',
+    },
     evals: 'evals/graphic-designer/m7-questions.md',
     map: 'docs/assessment/craft-map/graphic-designer.md',
   },
   kit: {
     pack: 'skills/business-kit',
-    topics: ['guideline-to-kit', 'einvoice-layout',
+    min: 28,
+    retired: { 10650: 'e-invoicing layout: not a thing we make' },
+    topics: ['guideline-to-kit',
       'email-signature-clients', 'arabic-in-office-tools',
       'preflight-profiles', 'choosing-process-and-finish-by-item',
       'dtp-tools-and-dielines'],
@@ -81,7 +85,7 @@ for (const [k, c] of Object.entries(PACKS)) {
     () => {
       const t = read(c.evals);
       const n = (t.match(/^### Q\d+$/gm) || []).length;
-      assert.ok(n >= 30, `${n} questions`);
+      assert.ok(n >= (c.min ?? 30), `${n} questions`);
       assert.equal((t.match(/^Expected:/gm) || []).length, n);
       assert.ok((t.match(/Level: expert/g) || []).length * 3 >= n);
       assert.ok((t.match(/Selection\./g) || []).length >= 6);
@@ -108,8 +112,3 @@ test('the signature script passes a good file and fails an image', () => {
     '<img src="a.png" alt="x" width="500" height="80">').ok, false);
 });
 
-test('the store script passes one size and fails an alpha file', () => {
-  assert.equal(check('apple', 'ipad13', 2064, 2752).ok, true);
-  assert.equal(check('apple', 'ipad13', 2064, 2752, { alpha: true }).ok,
-    false);
-});

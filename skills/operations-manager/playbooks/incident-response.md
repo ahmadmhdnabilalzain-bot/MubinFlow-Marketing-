@@ -138,7 +138,6 @@ queue"). Do not press "replay all" first.
 4. Compare with the manual route: minutes by hand for the valid items
    against waiting for the fix. State both times.
 
-Worked example: [a Dubai clinic](../examples/replay-dubai-clinic.md).
 
 ## Wrong post, step by step
 

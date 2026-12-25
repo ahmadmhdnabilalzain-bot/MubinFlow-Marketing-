@@ -59,10 +59,9 @@ A swipe file of 409 live ads sorted into 21 formats shows what advertisers
 choose to run, not what converts; the Ad Library shows no results or spend
 [S171][judgment]. Use the list as input to test, never as evidence:
 
-- To camera: the client's own people filmed by the client, vertical,
-  opening on the problem, captions burned in. We do no shoots, and
-  creators are not sold until talent signs up.
-- Comment reply or podcast clip: answer a real comment on screen, or
+- To camera: the client's own people filmed by the client, vertical, opening on
+  the problem, captions burned in. We do no shoots and sell no creator work.
+- Comment reply or talk clip: answer a real comment on screen, or
   clip about 20 seconds of a real conversation with the speaker named.
 - Point-of-view, skit or captioned moment: write the caption first, one
   take, the product only at the end.

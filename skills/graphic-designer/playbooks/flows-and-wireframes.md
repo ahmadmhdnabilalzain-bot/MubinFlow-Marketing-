@@ -4,8 +4,7 @@ Verified: 2026-12-10
 
 ## Trigger
 
-A page, a landing flow, an in-app banner, a booking or lead form, a
-microsite or an email series (advice only, not a service we sell)
+A page, a landing flow, a booking or lead form or a microsite
 is to be designed, and no layout exists.
 For a single social post or ad use the social and paid playbooks. The
 site map of a whole website, the CMS and the build belong to the
@@ -14,10 +13,10 @@ flow of one journey, its screens and states.
 
 ## Inputs
 
-`creative-brief`, `landing-page-spec` (the page's job and sections),
+`creative-brief` (the page's job and sections),
 `cro-audit` where one exists, `brand-guidelines`, `copy-deliverable`
-or the copywriter's draft, `lifecycle-map` for where the person came
-from. If the landing-page-spec is missing, ask the Creative Director.
+or the copywriter's draft. If the page's job is missing, ask the Creative
+Director.
 
 ## Steps
 

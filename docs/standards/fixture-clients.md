@@ -93,9 +93,8 @@ margin as the contribution margin and say so. Invent no other cost.
 - Budget: AED 35,000 a month in media.
 - Today: Shopify store (`rimalroastery.example`) in English with a
   partial Arabic version; Instagram 22,400 followers; TikTok 6,300;
-  email list of 9,400 on Klaviyo with only a welcome email; a listing
-  on one marketplace; Meta ads run by the founder; cash on delivery is
-  28 per cent of orders and returns from it are high.
+  a listing on one marketplace; Meta ads run by the founder; cash on
+  delivery is 28 per cent of orders and returns from it are high.
 - People: Layla (founder, brand voice owner), Omar (operations and
   fulfilment).
 - Audience: coffee enthusiasts 25 to 44, home brewers and small offices;

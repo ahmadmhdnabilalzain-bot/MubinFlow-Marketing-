@@ -46,14 +46,6 @@ describe("scope in the gates", () => {
   it("a document of a service in scope can", () => {
     expect(can(id, all).ok).toBe(true);
   });
-  it("a document the product does not make cannot start", () => {
-    const out = ids.find((x) => x === "proposal" || x === "account-plan")!;
-    expect(can(out, [])).toMatchObject({ ok: false, code: "out-of-scope" });
-    const wide = MARKETING_SERVICES.map((s) => s.id);
-    expect(marketingCanStart(out, [], { scope: wide, period: PERIOD,
-      conditions: [] })).toMatchObject({ ok: false,
-      code: "not-in-product" });
-  });
   it("a need on a document out of scope is no gate", () => {
     const apart = (x: Id, n: MarketingNeed) => {
       const s = marketingServiceOf(n.artifact);

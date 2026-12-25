@@ -1,6 +1,6 @@
 # Service route lines
 
-Use when an inquiry for a standalone service is costed (LEDGER 4dw,
+Use when an inquiry for one service is costed (LEDGER 4dw,
 4qr). One block per route. Units, prices and dates come from the
 [rate card](rate-card.md); this file only says which lines a route has.
 The price is the owner's fixed price, never worked from

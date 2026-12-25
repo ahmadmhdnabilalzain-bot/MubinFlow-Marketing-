@@ -3,7 +3,7 @@
 Verified: 2026-12-10
 
 **Trigger:** a new client or renewal needs service levels in the
-`proposal` or `onboarding-pack`; a client says "you are slow"; a breach
+accepted order or `onboarding-pack`; a client says "you are slow"; a breach
 needs reporting; the escalation path is unnamed or out of date.
 
 **Who decides.** Operations designs, measures and reports. A service
@@ -12,7 +12,8 @@ the account manager presents it (see the account-manager pack). Operations
 never sends it to a client. No claim of a guarantee unless the contract
 carries one and counsel has read it.
 
-**Inputs:** `proposal`, capacity table, `task-log`, approvals trail, inbox and
+**Inputs:** accepted order, capacity table, `task-log`, approvals trail, inbox
+and
 chat timestamps (exported by the account manager, or the tool is read through
 its API), `escalation` artifacts, incident log.
 
@@ -93,7 +94,7 @@ Monthly, per client, from the log:
 - Every breach: item, tier, clock times, cause (capacity, gate, client
   wait, outage), fix and owner. Never hide a breach by pausing the clock
   without a client wait on record, or by re-tiering after the event.
-- Internal: the `ops-review` carries the table. Client-facing: the
+- Internal: the monthly operations figures carries the table. Client-facing: the
   account manager sends it with the monthly report, in the client's
   language and with the cause plainly stated.
 - A breach that repeats twice in three months gets a change in the log

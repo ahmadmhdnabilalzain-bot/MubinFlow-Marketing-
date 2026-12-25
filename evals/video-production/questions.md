@@ -27,24 +27,6 @@ Expected answer: Credit the artist in the video description; tracks marked
 attribution not required need no credit. [S3]
 File: `music-and-sound.md`
 
-### Q4
-RIGHTS: A customer posts a good clip of a Rimal Roastery order. May the agency
-reuse it on the brand account?
-
-Expected answer: Only with written permission covering the intended uses,
-saved with the post link and date; others in frame need consent, and the
-trending sound must be cleared for a business account. [judgment][S1]
-File: `ugc-and-rights.md`
-
-### Q5
-RIGHTS: Who owns the copyright in a video a creator makes for the client when
-there is no written agreement, and what does the brief fix?
-
-Expected answer: Judgment: the maker usually keeps it; the brief and contract
-must state usage rights: channels, paid use, duration, territory, exclusivity
-and raw files. [judgment]
-File: `ugc-and-rights.md`
-
 ### Q6
 DISCLOSURE: When does YouTube require creators to disclose AI use, and give
 one example that needs no disclosure.
@@ -126,32 +108,6 @@ Expected answer: No more than three flashes in any one-second period, unless
 below the general and red flash thresholds. [S6]
 File: `accessibility.md`
 
-### Q16
-What must a call sheet carry for a drone shot, and what if the permit is late?
-
-Expected answer: A named registered pilot, the operator authorisation and the
-flight approval references from the compliance pack; if the permit is late,
-drop the drone shot and use ground footage. [judgment]
-File: `permits-and-consent.md`
-
-### Q17
-How early does a public-place or drone application start, and what is the rule
-for an emirate the compliance pack names no route for?
-
-Expected answer: At least 10 working days before the shoot; plan no crewed
-public shoot inside 10 working days there, and the client's local contact
-confirms the first authority in writing. [judgment]
-File: `permits-and-consent.md`
-
-### Q18
-Where does the pack send an agent for who needs a UAE Advertiser Permit,
-and what must be on file before a creator posts?
-
-Expected answer: The compliance pack's advertiser and creator permits
-file; the permit number, or the reason none is needed, is on file and
-shown on the account before posting.
-File: `ugc-and-rights.md`
-
 ### Q19
 Where does the pack send an agent for permit, filming and drone rules, and may
 the agent quote a fee from memory?
@@ -159,15 +115,6 @@ the agent quote a fee from memory?
 Expected answer: To the compliance pack's files named in the pack (for example
 ip-and-likeness-more.md); no, copy the compliance file's wording and tag.
 [judgment]
-File: `permits-and-consent.md`
-
-### Q20
-Which fields go on a signed consent form for a person filmed, and who signs
-for someone under 18?
-
-Expected answer: Name, contact, shoot date, uses allowed (channels, paid use,
-length, territory), signature and right to withdraw; a parent or guardian
-signs for anyone under 18. [judgment]
 File: `permits-and-consent.md`
 
 ### Q21

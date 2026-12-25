@@ -8,7 +8,7 @@ are marked provisional.
 
 ## Inputs
 Four weekly `performance-report`s, the month's clean table, `paid-report`,
-`ranking-report`, `social-report`, `lifecycle-report`, `task-log`,
+`ranking-report`, `social-report`, `task-log`,
 the goal in `measurement-plan`,
 the previous `client-report`, the Account Manager's notes on the
 client's mood and questions.

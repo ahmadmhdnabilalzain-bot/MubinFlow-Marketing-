@@ -37,8 +37,7 @@ and are measured differently, so classify every finding.
 
 1. For each step in the funnel list what the visitor must do and what
    they must believe.
-2. For each, mark effort (F) or fear (A) and the evidence grade
-   (see [behaviour models](behaviour-models-and-evidence.md)).
+2. For each, mark effort (F) or fear (A) and the evidence grade.
 3. Rank by drop-off at the step times the number of people reaching
    it.
 4. Fix F with removal or reduction; fix A with information placed at
@@ -79,8 +78,7 @@ and are measured differently, so classify every finding.
   first (show delivery and VAT before the account step). Does not fit:
   shortening the form first.
 - Drop at the payment step: trust, card decline messages and payment
-  methods (see [trust](trust-and-social-proof.md) and
-  [wallets](wallet-and-bnpl-tests.md)).
+  methods (see [trust](trust-and-social-proof.md)).
 - Drop at account creation: guest checkout. Near alternative: create the
   account after the order from the confirmation page.
 - Enquiry form drop: fields and phone anxiety; offer WhatsApp.

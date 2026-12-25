@@ -114,8 +114,7 @@ the method with no named client.
   judge space, light and location.
 - **Steps**: (1) Agent: the listing facts and a facts sheet (areas,
   rooms, fees, dates) sourced to the client; (2) Person: permission
-  from the owner, building management and any occupant, and permits
-  for drones and public places
+  from the owner, building management and any occupant 
   ([permits-and-consent.md](permits-and-consent.md)); (3) Agent: shot
   list: exterior at the best hour, then each room wide from a corner at
   chest height, details, the view, the surroundings with distances to
@@ -129,7 +128,7 @@ the method with no named client.
 - **Delivered**: a property film or walkthrough, stills, social cuts,
   floor-plan references.
 - **Usual failure**: spatial exaggeration, edited views, a competitor
-  or a neighbour's face in frame, a drone flown without a permit. The
+  or a neighbour's face in frame. The
   sector's advertising rules (permit numbers, approvals) are in
   [industry-playbooks](../industry-playbooks/SKILL.md) and
   [compliance](../compliance/SKILL.md).
@@ -172,10 +171,9 @@ the method with no named client.
 
 ## Choosing a treatment
 
-Name the treatment before the script; match the goal, the proof and the
-tier ([budgets-and-roles.md](budgets-and-roles.md)). [judgment]
+Name the treatment before the script; match the goal, the proof. [judgment]
 
-- Cinematic product film: desire for a hero product; tier 2 to 3;
+- Cinematic product film: desire for a hero product;
   method: brand film steps with product-design checks.
 - Direct-response advertisement: a measurable action; product
   advertisement above.
@@ -194,9 +192,6 @@ tier ([budgets-and-roles.md](budgets-and-roles.md)). [judgment]
 - Social-first talking head: [talking-head.md](talking-head.md).
 - Animation-led storytelling: motion-graphics steps with character
   and story ([story-craft.md](story-craft.md)).
-- UGC-style content (not sold until talent signs up):
-  [ugc-and-rights.md](ugc-and-rights.md); label it
-  where a viewer could mistake it for an unpaid customer.
 - Photo-led editorial or carousel: photography campaign; the graphic
   designer for layout.
 - Corporate presentation and internal communication: corporate

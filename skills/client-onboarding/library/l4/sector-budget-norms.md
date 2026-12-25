@@ -60,6 +60,6 @@ records the date; this file gives none.
 - Client will not discuss money: state the budget is "Not known:" and
   ask once. No pilot package is sold.
 - Decline: the minimum is over five times the budget [judgment] and
-  no organic route exists; name the nearest option (a smaller
-  standalone service, or a later start).
+  no organic route exists; name the nearest option (one smaller service, or a
+  later start).
 Trap: matching the budget to the package instead of the goal.

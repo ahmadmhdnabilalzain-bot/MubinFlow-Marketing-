@@ -8,7 +8,6 @@ Run before every post. Each item passes or fails on evidence.
       or the calendar's standing release) linked for this version.
 - [ ] Client approval recorded where the post makes a medical, tax,
       legal or price claim.
-- [ ] Creator permit number on file if a paid creator is involved.
 
 ## Content
 

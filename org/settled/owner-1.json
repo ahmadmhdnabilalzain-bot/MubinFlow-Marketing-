@@ -776,19 +776,19 @@
    "what": "Module direction document",
    "ledger": "1b",
    "state": "used",
-   "where": "docs/direction/2026-12-06-owner-direction.md"
+   "where": "LEDGER.md 5de and 5di"
   },
   {
    "what": "31-section media creator blueprint",
    "ledger": "4x",
    "state": "used",
-   "where": "docs/direction/2026-12-06-owner-direction-27-blueprint.md"
+   "where": "docs/history/chat-owner-2026-12-06-27-blueprint.md"
   },
   {
    "what": "Three senior capability files",
    "ledger": "4cc",
    "state": "filed as the minimum",
-   "where": "docs/direction/2026-12-10-owner-direction-58.md"
+   "where": "docs/history/chat-owner-2026-12-10-58.md"
   },
   {
    "what": "25 Instagram reference accounts",
@@ -860,13 +860,13 @@
    "what": "horizonx.so and its beat-it blueprint",
    "ledger": "4ng, 4nl",
    "state": "used",
-   "where": "docs/direction/horizonx-blueprint.md"
+   "where": "docs/history/chat-owner-horizonx-blueprint.md"
   },
   {
    "what": "Autonomous AI Company build plan",
    "ledger": "4nn",
    "state": "partly (debt row)",
-   "where": "docs/direction/master-build-plan.md"
+   "where": "docs/history/chat-owner-master-build-plan.md"
   },
   {
    "what": "shadcn/ui and Aceternity UI",

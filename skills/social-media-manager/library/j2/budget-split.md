@@ -1,4 +1,4 @@
-# Budget split across organic, paid and creators
+# Budget split across organic and paid
 
 Verified: 2026-12-14
 
@@ -27,51 +27,43 @@ lift tests or holdouts in the UAE audience (see
 
 ## The split in three buckets [judgment]
 
-- **Organic production**: content, community time, tools. Never zero: paid and
-  creators both need owned content to amplify.
+- **Organic production**: content, community time, tools. Never zero: paid
+  needs owned content to amplify.
 - **Paid amplification**: boosts, partnership or Spark ads, always-on
   retargeting.
-- **Creators**: fees, gifted product, usage rights; only where the
-  client arranges creators itself (we sell none yet, 4so).
 
-Starting splits by job (organic / paid / creators):
+Starting splits by job (organic / paid):
 
-- Awareness for a new brand: 30 / 35 / 35.
-- Leads for a service firm: 35 / 50 / 15.
-- Retail or food, repeat sales: 40 / 35 / 25.
-- Launch month, then fall back: 25 / 45 / 30 for the launch, then the
-  always-on split for the rest of the quarter.
+- Awareness for a new brand: 40 / 60.
+- Leads for a service firm: 40 / 60.
+- Retail or food, repeat sales: 55 / 45.
+- Launch month, then fall back: 35 / 65 for the launch, then the always-on
+  split for the rest of the quarter.
 
 ## Rules: rule, start, depart, trap
 
 1. **Fix the floor first.** Start: organic at least 25 per cent. Depart: a
-   brand with a large client-made content library. Trap: paying creators to
-   fill a calendar the team cannot feed.
+   brand with a large client-made content library. Trap: boosting a
+   calendar the team cannot feed.
 2. **Hold back 10 per cent.** Release it at week 6 to the bucket with the
    lowest cost per primary result. Trap: releasing on week 2 noise.
-3. **Creators are a fee plus a paid-use line.** Budget the usage rights and
-   the ad spend behind a creator's post as one item; a post nobody amplifies
-   often misses its purpose.
-4. **Re-split quarterly, not weekly.** Depart for a crisis or a cancelled
+3. **Re-split quarterly, not weekly.** Depart for a crisis or a cancelled
    event. Trap: chasing the last seven days.
-5. **Compare on one measure.** Cost per primary result from the [KPI
+4. **Compare on one measure.** Cost per primary result from the [KPI
    tree](kpi-tree.md); never views per dirham across buckets.
 
 ## Worked split (invented)
 
 A Dubai fitness studio, AED 60,000 for a quarter, job: 120 trial bookings.
-Start 35 / 45 / 20 gives 21,000 organic, 27,000 paid, 12,000 creators; 6,000
-held back out of the paid and creators lines. At week 6 trials cost AED 310
-from paid and AED 420 from creators, so the hold-back goes to paid. The script
-`scripts/creator-roi.mjs split` checks the shares sum to 100.
+Start 40 / 60 gives 24,000 organic and 36,000 paid; 6,000 of the paid line is
+held back. At week 6 the hold-back is released to the ad with the lowest cost
+per trial.
 
 ## Choosing
 
 - **Paid-heavy** fits leads with a landing page we control; not a brand with
   no proof or reviews yet, where paid reaches a cold audience that does not
   convert.
-- **Creator-heavy** fits trust-led categories (food, family, health services
-  within the rules); not a regulated claim.
 - **Organic-heavy** fits a brand with a strong community and small funds; not
   a launch with a date.
 

@@ -14,11 +14,11 @@ export const MARKETING_UTM_OBJECTIVES = ["awr", "trf", "eng", "lgn",
   "sal", "app", "ret"] as const;
 /** The channels of a campaign name. */
 export const MARKETING_UTM_CHANNELS = ["meta", "goog", "tt", "li", "yt",
-  "snap", "x", "wa", "email", "sms", "seo", "ooh"] as const;
+  "snap", "x", "wa", "seo", "ooh"] as const;
 /** The placements of an ad set name. */
 export const MARKETING_UTM_PLACEMENTS = ["auto", "feed", "reels",
   "stories", "search", "pmax"] as const;
-/** The languages of an ad set, a creative or an email. */
+/** The languages of an ad set or a creative. */
 export const MARKETING_UTM_LANGUAGES = ["en", "ar", "ur", "hi",
   "bi"] as const;
 /** The formats of an ad name. */
@@ -29,9 +29,9 @@ export const MARKETING_UTM_CTAS = ["book", "shop", "learn", "call",
   "wa"] as const;
 
 /** What a channel sends as source and medium, paid and unpaid. A
- * null source is the sender's own name, which the caller gives. */
+ * channel with no row is never tagged. */
 export const MARKETING_UTM_ROUTES: Record<string, {
-  source: string | null; paid: string | null; organic: string | null;
+  source: string; paid: string; organic: string | null;
 }> = {
   meta: { source: "facebook", paid: "paid-social", organic: "social" },
   tt: { source: "tiktok", paid: "paid-video", organic: "social" },
@@ -41,8 +41,5 @@ export const MARKETING_UTM_ROUTES: Record<string, {
   x: { source: "x", paid: "paid-social", organic: "social" },
   goog: { source: "google", paid: "cpc", organic: null },
   wa: { source: "whatsapp", paid: "whatsapp", organic: "whatsapp" },
-  email: { source: null, paid: "email", organic: "email" },
-  sms: { source: null, paid: "sms", organic: "sms" },
   ooh: { source: "qr", paid: "qr", organic: "qr" },
-  seo: { source: null, paid: null, organic: null },
 };

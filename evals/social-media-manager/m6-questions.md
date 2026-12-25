@@ -66,37 +66,6 @@ panels differ in definitions; an API pull needs access and owner approval.
 
 File: library/m6/insights-catalogue.md
 
-### M6-Q9 (basic)
-What is YouTube's minimum H.264 bitrate for 1080p at 30 fps?
-
-Expected: 5 Mbps; recommended 14.
-
-File: library/m6/live-settings-and-encoders.md
-
-### M6-Q10 (expert)
-Why is the low-latency option not offered at 4K on YouTube?
-
-Expected: At 4K all streams are optimised for quality at normal latency.
-
-File: library/m6/live-settings-and-encoders.md
-
-### M6-Q11 (expert)
-Your office test passed but the hotel show stuttered. What rule was broken?
-
-Expected: Rehearse on the venue network; use cable to the encoder; keep
-bitrate well under measured upload.
-
-File: library/m6/live-settings-and-encoders.md
-
-### M6-Q12 (selection)
-A two-camera launch panel of 45 minutes. Phone live or encoder, and why not
-the others?
-
-Expected: Encoder with a stream key and a trained operator; a phone fits one
-host; a recorded reel loses the Q and A.
-
-File: library/m6/live-settings-and-encoders.md
-
 ### M6-Q13 (basic)
 What must be done to Arabic auto-captions from a mobile editor?
 

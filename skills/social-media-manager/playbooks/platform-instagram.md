@@ -156,7 +156,6 @@ Each value below was read again on the Help page named; the figures in
 - Stories and Highlights: [stories](stories.md). Story caption by
   API: [Instagram specs, Stories](../../platform-specs/organic/instagram.md).
 - Reels diagnosis: [scorecard](../frameworks/reels-scorecard.md).
-- Brand partners: [collaborations](brand-collaborations.md).
 - Growth shortcuts we refuse:
   [rejected tactics](../frameworks/rejected-tactics.md).
 - Insights window is 90 days at most in the app and views is the lead

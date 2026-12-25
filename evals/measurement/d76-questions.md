@@ -49,15 +49,17 @@ read 2026-12-14; the BG/NBD figures were run once.
     campaign. Risk? Answer: GA4 may put it in Paid Shopping [S14347].
 16. [expert] What length limit does Meta's campaign reference give for
     the name? Answer: none stated [S19509]; test an upload.
-17. [expert] Klaviyo: which UTM parameters are required? Answer:
+17. [expert] the client's mail tool: which UTM parameters are required? Answer:
     utm_source and utm_medium; others optional; up to five custom
     [S19510].
-18. [expert] What is Klaviyo's default utm_medium since 2 June 2025?
+18. [expert] What is the client's mail tool's default utm_medium since 2 June
+    2025?
     Answer: Message type (email, sms, whatsapp, push) [S19510].
 19. [selection] A recipient is in two selected segments and the source
     uses the segment name. Which value? Answer: the one selected first
     in the campaign wizard [S19510].
-20. [selection] How do you read A/B variants of a Klaviyo email in GA4?
+20. [selection] How do you read A/B variants of a the client's mail tool email
+    in GA4?
     Answer: track links separately, send the letter as an event
     parameter, register an event-scoped custom dimension first [S19510].
 21. [expert] Name Similarweb's four input sources. Answer: direct

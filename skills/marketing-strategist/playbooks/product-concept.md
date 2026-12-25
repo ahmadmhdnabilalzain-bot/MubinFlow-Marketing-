@@ -25,10 +25,9 @@ purpose checked, see [UAE](../uae.md)). Cost to serve from the client.
    [concept generation](../frameworks/concept-generation-and-validation.md).
    Done when 5 to 8 concepts each show a buyer, a moment, a benefit
    and the customer lines behind them.
-4. **Screen for the client.** Cost to serve, capability, regulated
-   claims, permit lead time ([compliance](../../compliance/SKILL.md)),
-   Arabic and English names (see [naming](naming.md)). Done when each
-   concept has pass or fail on each.
+4. **Screen for the client.** Cost to serve, capability, regulated claims,
+   permit lead time ([compliance](../../compliance/SKILL.md)), Arabic and
+   English names. Done when each concept has pass or fail on each.
 5. **Live test** the best two or three: pre-order page, waiting list,
    a priced message test. Done when each has a stop date and a
    decision rule.

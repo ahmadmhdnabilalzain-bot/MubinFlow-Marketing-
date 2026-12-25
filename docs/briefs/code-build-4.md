@@ -102,13 +102,6 @@ the rows for your unit first (`CC1*.md`, `cc2*.md`, `cc3*.md`, `cc4*.md`).
   run through a passed-in model caller, recording whether the brand is
   named, its position, the competitors named, and the sources cited;
   a trend over runs. Tests use a stand-in caller only.
-- **CB23 Out-of-home and DOOH profiles.** New files
-  `packages/delivery-profiles/src/dooh-*.ts` with tests: screen and
-  print sizes, resolution, frame rate, duration, safe areas and
-  reading distance rules for common UAE out-of-home formats, and a
-  spec checker for a finished file; a legibility test on text size
-  against viewing distance. Cite each source; mark a spec "confirm
-  with the operator" where no public page gives it.
 - **CB24 Wire the media pieces into the router.** In
   `packages/media-gen` and `packages/edit`: add the `mask` role in
   `sheet.ts` and `refs.ts`; let the host set

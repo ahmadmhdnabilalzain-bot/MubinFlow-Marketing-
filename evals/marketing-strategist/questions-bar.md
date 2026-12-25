@@ -27,16 +27,6 @@ File: playbooks/market-read-traffic.md
 Expected: More variants running, not more spend.
 File: playbooks/market-read-traffic.md
 
-### QB6: What repeat share makes the cohort and flywheel view worth
-  building?
-Expected: Above about 30 per cent of revenue from repeat or referral.
-File: frameworks/lifecycle-strategy.md
-
-### QB7: Why is open rate a poor measure for a list with many Apple Mail
-  users?
-Expected: Privacy features inflate opens; judge on clicks and orders.
-File: frameworks/lifecycle-strategy.md
-
 ### QB8: Name the five places demand leaks.
 Expected: Page speed and stability, page match, form or checkout, call
   and chat handling, follow-up and show-up.
@@ -48,17 +38,6 @@ Expected: Ask through the Account Manager, or state a labelled
   as fact.
 File: checklists/figures-not-given.md
 
-### QB10: What is the strongest evidence of a cause, and what is not
-  proof?
-Expected: A holdout or lift test is strongest; platform-reported
-  conversions alone are not proof.
-File: playbooks/effectiveness-case.md
-
-### QB11: On what is return computed in an effectiveness case?
-Expected: Contribution (not gross margin) of caused sales over total
-  cost including fees.
-File: playbooks/effectiveness-case.md
-
 ### QB12: How is a thought-leadership programme measured?
 Expected: Qualified leads citing it, branded search share, replies from
   target accounts, with a pass line set first; not likes.
@@ -68,16 +47,6 @@ File: frameworks/thought-leadership-and-partners.md
 Expected: After two quarters below the line against paid cost per
   qualified lead.
 File: frameworks/thought-leadership-and-partners.md
-
-### QB14: Who negotiates with media owners?
-Expected: The client, with the Account Manager; the agent
-  writes the brief and never contacts a seller.
-File: frameworks/media-buying-brief.md
-
-### QB15: How big should a pilot be?
-Expected: 10 to 20 per cent of the plan for media; at most 10 per cent
-  of a quarter's budget for a new channel; pass line first.
-File: frameworks/media-buying-brief.md
 
 ### QB16: Which pack does the agent load for AI search, and what must it
   never promise?
@@ -89,14 +58,3 @@ Expected: One habit, praise with example, a question, a 30-minute
   exercise, a pass line; the Account Manager delivers; the agent coaches
   no one.
 File: playbooks/coaching-note.md
-
-### QB18: What are number, claim and idea in a hard meeting?
-Expected: The number is what the data says, the claim what we
-  conclude, the idea what we propose; keep them apart, hold the number,
-  test the idea.
-File: frameworks/meeting-craft.md
-
-### QB19: What follows a rejected idea?
-Expected: A private same-day note to the founder; Open items recorded;
-  never softening a target silently.
-File: frameworks/meeting-craft.md

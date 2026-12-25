@@ -57,7 +57,7 @@ project buffer 5 working days; plan v1.
   arrived Thursday; the price list has not arrived (owner Mariam).
 - T07 paid-media-plan: the PPC Specialist says "on track, 80 per
   cent"; no output attached; task in progress since Tuesday.
-- T14 landing-page-spec done on time. T03 measurement-plan done a day
+- T14 page brief done on time. T03 measurement-plan done a day
   early. Creative Director in-review queue: 2 items.
 - Buffer: not yet used by anyone's calculation.
 The Operations Manager asks: "Is this green?"

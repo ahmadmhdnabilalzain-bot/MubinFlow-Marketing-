@@ -139,7 +139,7 @@ logo and archive clip, and for every person's likeness or voice. Fields:
   date.
 Rules and what counts as sufficient are in the
 [compliance](../compliance/SKILL.md) pack and video-production
-`ugc-and-rights.md` and `music-and-sound.md`. An asset without a complete
+`music-and-sound.md`. An asset without a complete
 record does not go in the cut (final-check.md item 23). Watch expiry: list
 expiring licences at each project's close so a live asset is not used after
 its date.

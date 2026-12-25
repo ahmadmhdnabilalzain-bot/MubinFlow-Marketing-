@@ -5,24 +5,10 @@
     "paid-report",
     "social-report",
     "ranking-report",
-    "lifecycle-report",
     "client-report",
-    "effectiveness-case",
-    "client-update",
-    "account-plan",
-    "service-update"
+    "client-update"
   ],
   "artifacts": {
-    "service-update": {
-      "needs": [
-        { "artifact": "service-plan", "status": "signed-off" },
-        { "artifact": "usage-report", "status": "signed-off" }
-      ],
-      "cadence": "weekly",
-      "clientApproval": "none",
-      "release": true,
-      "releasedBy": "show"
-    },
     "paid-report": {
       "needs": [{ "artifact": "measurement-plan", "status": "signed-off" }],
       "cadence": "weekly",
@@ -62,15 +48,6 @@
       "releasedBy": "show",
       "feeds": ["optimisation-plan"]
     },
-    "lifecycle-report": {
-      "needs": [
-        { "artifact": "lifecycle-map", "status": "signed-off" }
-      ],
-      "cadence": "monthly",
-      "clientApproval": "none",
-      "release": false,
-      "feeds": ["optimisation-plan"]
-    },
     "client-report": {
       "needs": [{ "artifact": "performance-report", "status": "draft" }],
       "needsWhen": [
@@ -87,13 +64,6 @@
           "when": "the client runs that channel",
           "whenId": "channel-runs-paid",
           "holdsWhen": ["paid-social", "paid-search"]
-        },
-        {
-          "artifact": "lifecycle-report",
-          "status": "signed-off",
-          "when": "the client runs that channel",
-          "whenId": "channel-runs-lifecycle",
-          "holdsWhen": ["email-and-messaging"]
         }
       ],
       "cadence": "monthly",
@@ -110,33 +80,6 @@
       "clientApproval": "none",
       "release": true,
       "releasedBy": "show"
-    },
-    "effectiveness-case": {
-      "needs": [
-        { "artifact": "measurement-plan", "status": "signed-off" },
-        { "artifact": "client-report", "status": "signed-off" }
-      ],
-      "cadence": "quarterly",
-      "clientApproval": "none",
-      "release": false
-    },
-    "account-plan": {
-      "needs": [
-        { "artifact": "client-report", "status": "signed-off" },
-        { "artifact": "agency-scorecard", "status": "draft" }
-      ],
-      "needsWhen": [
-        {
-          "artifact": "engagement-log",
-          "status": "draft",
-          "when": "the agency handles the replies",
-          "whenId": "agency-handles-replies",
-          "holdsWhen": "plan"
-        }
-      ],
-      "cadence": "quarterly",
-      "clientApproval": "none",
-      "release": false
     }
   }
 }

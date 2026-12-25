@@ -81,7 +81,7 @@ container alone. [judgment]
 - **True peak over the ceiling**: lower the master by the excess plus
   a margin and render the audio again; never trust the encoded file
   to keep the headroom the source had. [judgment]
-- **Integrated level outside -16 to -13 LUFS** is advice only. Start
+- **Integrated level outside -16 to -13 LUFS** is a flag, not a fail. Start
   near -15 to -14 for web and read the platform's own page. [S20]
 
 ## Failure modes

@@ -32,7 +32,7 @@ Time limit: 6 hours.
 `packages/brand-kit` (brand guide, logo files and lockups, social
 avatars and covers, app icon) and `packages/business-kit` outputs
 other than the card page (business card print front and back,
-email signature, company profile EN and AR, letterhead, deck: every
+email signature, letterhead, deck: every
 slide type, quotation, invoice, certificate and letter forms). The
 brand guide becomes a real multi-page guide (cover, story, logo,
 colour, type specimens, imagery, patterns, applications, misuse that

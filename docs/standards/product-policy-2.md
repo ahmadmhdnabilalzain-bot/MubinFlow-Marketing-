@@ -1,15 +1,6 @@
 # The product policy map, part 2
 
-Part 2 of 8.
-
-### project-manager
-
-#### `add-overtime-or-capacity`
-Overtime or extra capacity
-Agent: project-manager. Kind: paid. In product: no.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: managing director (host queue `operator`).
+Part 2 of 7.
 
 ### operations-manager
 
@@ -285,3 +276,10 @@ Agent: ppc-specialist. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 alone, level 2 alone.
 Standing release: none.
 Person: client.
+
+#### `pause-own-campaign`
+Pause own campaign when a stop rule trips
+Agent: ppc-specialist. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none.
+Person: none.
