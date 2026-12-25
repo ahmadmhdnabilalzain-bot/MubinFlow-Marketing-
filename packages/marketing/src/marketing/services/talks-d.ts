@@ -35,7 +35,6 @@ export type MarketingTeamSeats = {
  * the seat's, so it is not counted and the next turn tries again. */
 export class MarketingTeamActFailed extends Error {}
 
-
 export const marketingTeamTalkId = (client: string, key: string,
   filed: string): string =>
   marketingKeyedId("consult", client, "team", key, filed);

@@ -210,7 +210,6 @@ export class FloorTalks {
 
 /** A turn holds a seat's words whole, up to what a turn may hold. */
 const whole = (s: string) => marketingToldCut(s, MARKETING_TALK_TURN_CHARS);
-/** What of a talk is sent back in a prompt. */
 
 const VERDICTS = '{"verdicts":[{"id":"...","ok":true,"why":"..."}]}';
 const RULINGS = '{"rulings":[{"id":"...","keep":true,"why":"..."}]}';
