@@ -115,12 +115,17 @@ export function marketingTalkEvent(t: MarketingTalk, about: string,
     : add(t, about as Agent, "event", fact, at);
 }
 
-/** The answerer handed its work over and said nothing: the fact is filed
- * as an event, nobody's speech, and the opener reads the work. */
+/** Work handed over on a talk that was opened by a piece handed over: the
+ * fact is filed as an event, nobody's speech, and the opener reads the
+ * work. A question somebody asked is never closed this way. */
 export function marketingTalkHanded(t: MarketingTalk, fact: string,
   at: string): MarketingTalkMove {
   if (t.state !== "open" || t.ruler !== undefined) {
     return no("this talk does not wait for work to be handed over");
+  }
+  const [first, next] = t.turns;
+  if (first?.kind !== "event" || !next || next.kind === "answer") {
+    return no("a question is answered in words, not by a hand-over");
   }
   return yes({ ...add(t, t.to, "event", fact, at), state: "answered",
     answer: fact, answeredAt: at });
