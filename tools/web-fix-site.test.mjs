@@ -69,6 +69,7 @@ test('headers: the policy is the page\'s own, plus frame-ancestors',
     const r = await assemble(SHELL('<div data-mf-block="particle-form" '
       + 'data-mf-props=\'{}\'><p>Marsa, readable without script.</p></div>'),
     { dir: d, files: [] });
+    assert.ok(r.ok, (r.faults ?? []).join('\n'));
     fs.writeFileSync(path.join(d, 'index.html'), r.html);
     await hardenSite(d, { name: 'Test Co' });
     const meta = /Content-Security-Policy"\s+content="([^"]*)"/.exec(

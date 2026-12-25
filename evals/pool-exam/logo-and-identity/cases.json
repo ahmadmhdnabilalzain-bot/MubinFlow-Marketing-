@@ -18,7 +18,7 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "and even Flux 3.1 for images"
+     "quote": "Flux 3.1 or Muse Image 2"
     }
    ],
    "applies": ["paths", "colour"],
@@ -153,7 +153,7 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "and even Flux 3.1 for images"
+     "quote": "Flux 3.1 or Muse Image 2"
     }
    ],
    "applies": ["proportion", "face"],
