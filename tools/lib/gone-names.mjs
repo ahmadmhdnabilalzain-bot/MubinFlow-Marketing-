@@ -20,29 +20,26 @@ const LONGEST = 5;
 const SPAN = 5;
 
 // The finder's own files must not show a name either, so the software's
-// word is put together here.
+// word is put together here, and written as \u00a7 in the list of uses.
 const SOFT = `compo${"sitor"}`;
 
-/** Craft terms: a software feature and a trade, never a seat. */
+/** Software features whose words name no seat, wherever they stand. */
 export const CRAFT_TERMS = [
   ...["thread", "node", "nodes", "tree", "device", "devices", "modifier",
     "denoise", "glow"].map((w) => `${SOFT} ${w}`),
-  ...["blender", "blender's", "cpu", "gpu", "node", "realtime",
-    "viewport", "browser", "device"].map((w) => `${w} ${SOFT}`),
-  `hair specialist and colo${"urist"}`,
-];
+  // the file names of two Blender guides, cited by filed records
+  `${SOFT} keying masks`, `three d ${SOFT} handoffs`];
 
-/** Code of Blender and of web browsers: there the bare word is the
- * software's, so it is read past. */
-export const SOFTWARE_FILES = ["engines/blender-image/",
-  "packages/edit/", "packages/edit-remote/", "packages/site-runtime/",
-  "skills/blender/", "evals/blender/", "skills/external/blender-",
-  "skills/compositing/", "skills/film-editor/frameworks/cycles-",
-  "skills/motion-design/", "evals/motion-design/", "skills/web-developer/",
-  "evals/web-developer/", "skills/web-library/", "knowledge-index/",
-  // made from the packs above, their file names among them
-  "org/knowledge-pool.json", "org/pool-"];
-export const SOFTWARE_WORD = new RegExp(`${SOFT}s?`, "gi");
+// the trade's word, for the salon worker of the client's sectors
+const TRADE = `colo${"urist"}`;
+const spelt = (s) => s.replaceAll("\u00a7", SOFT).replaceAll("\u00a4", TRADE);
+
+/** File by file, the exact phrases in which a word is about software or a
+ * trade (tools/org-23-software.json). No folder and no pack has a blanket.
+ * A new use is added there, phrase by phrase, by whoever writes it. */
+export const LISTED = new Map(Object.entries(JSON.parse(fs.readFileSync(
+  new URL("../org-23-software.json", import.meta.url), "utf8")))
+  .map(([f, phrases]) => [spelt(f), phrases.map(spelt)]));
 
 // Fragments of the names: a word group with none is never hashed.
 const MAYBE = /ourist|olorist|ound|omposit|ommunit|rend|osting|mail|usiness/i;
@@ -51,17 +48,37 @@ const MAYBE_AR = new RegExp([
   "\u0645\u0635\u0645\u0645", "\u0645\u0635\u062D\u062D",
   "\u0645\u0631\u0643\u0628"].join("|"));
 
-/** The text without what only looks like a break or a letter: vowel
- * marks, invisible characters, width forms, escapes and entities. */
-const plain = (s) => s.normalize("NFKD").replace(/[\p{Mn}\p{Cf}\u0640]/gu, "")
-  .replace(/\\[nrt]|&nbsp;|%20/g, " ");
+const point = (hex, base = 16) => {
+  const n = parseInt(hex, base);
+  return n <= 0x10ffff ? String.fromCodePoint(n) : " ";
+};
+const percent = (run) => {
+  try { return decodeURIComponent(run); } catch { return " "; }
+};
+
+/** The text as its reader sees it: string escapes, entities and percent
+ * codes read, and no vowel mark, invisible character or width form. */
+const plain = (s) => s
+  .replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})|\\x([0-9a-fA-F]{2})/g,
+    (m, b, u, x) => point(b ?? u ?? x))
+  .replace(/\\[nrtfv]/g, " ")
+  .replace(/&#x([0-9a-fA-F]+);/g, (m, h) => point(h))
+  .replace(/&#(\d+);/g, (m, d) => point(d, 10))
+  .replace(/&[a-zA-Z]{2,8};/g, " ")
+  .replace(/(?:%[0-9a-fA-F]{2})+/g, percent)
+  .normalize("NFKD").replace(/[\p{Mn}\p{Cf}\u0640]/gu, "");
 
 export function words(s) {
-  const split = plain(s).replace(/([a-z])([A-Z])/g, "$1 $2");
+  const split = plain(s).replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2");
   return split.toLowerCase().match(/\p{L}+/gu) ?? [];
 }
 
-const TERMS = CRAFT_TERMS.map(words).sort((a, b) => b.length - a.length);
+const longest = (phrases) => phrases.map(words)
+  .sort((a, b) => b.length - a.length);
+const ANYWHERE = longest(CRAFT_TERMS);
+const termsOf = (file) => (LISTED.has(file)
+  ? [...longest(LISTED.get(file)), ...ANYWHERE] : ANYWHERE);
 
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const known = new Map();
@@ -86,14 +103,19 @@ const hasFragment = (w) => {
   return has;
 };
 
-/** The words with every craft term blanked. */
-function blankTerms(w) {
-  for (const t of TERMS) {
+/** The words with every allowed phrase blanked. A possessive after it
+ * makes it a person, so it stays. */
+function blankTerms(w, file) {
+  // matched against the words as they stand, so phrases may overlap
+  const out = [...w];
+  for (const t of termsOf(file)) {
     for (let i = 0; i + t.length <= w.length; i++) {
-      if (t.every((x, k) => w[i + k] === x)) w.fill("|", i, i + t.length);
+      if (w[i + t.length] !== "s" && t.every((x, k) => w[i + k] === x)) {
+        out.fill("|", i, i + t.length);
+      }
     }
   }
-  return w;
+  return out;
 }
 
 /** The index of every word that starts a removed seat's name, the name
@@ -120,20 +142,38 @@ function starts(w, line, span) {
   return out;
 }
 
-/** Whether this stretch of text names a removed seat. */
-export function namesGone(text) {
-  const w = blankTerms(words(text));
+/** Whether this stretch of text, in this file, names a removed seat. */
+export function namesGone(text, file) {
+  const w = blankTerms(words(text), file);
   return starts(w, w.map(() => 0), 1).length > 0;
+}
+
+/** The words of the lines and the line of each; with `join`, a word cut by
+ * a hyphen at a line's end is put back together. */
+function stream(lines, join) {
+  const all = [];
+  const line = [];
+  let cut = false;
+  lines.forEach((l, i) => {
+    const w = words(l);
+    if (cut && w.length) all[all.length - 1] += w.shift();
+    for (const x of w) { all.push(x); line.push(i + 1); }
+    if (join) cut = /\p{L}-\s*$/u.test(l);
+  });
+  return { all, line };
 }
 
 /** The 1-based lines of a file's text that name a removed seat; a name
  * broken over lines is found on the first of them. */
-export function goneLines(text) {
-  const all = [];
-  const line = [];
-  text.split("\n").forEach((l, i) => {
-    for (const w of words(l)) { all.push(w); line.push(i + 1); }
-  });
-  return [...new Set(starts(blankTerms(all), line, SPAN)
-    .map((i) => line[i]))];
+export function goneLines(text, file) {
+  const lines = text.split("\n");
+  const cut = lines.some((l) => /\p{L}-\s*$/u.test(l));
+  const found = new Set();
+  for (const join of cut ? [false, true] : [false]) {
+    const { all, line } = stream(lines, join);
+    for (const i of starts(blankTerms(all, file), line, SPAN)) {
+      found.add(line[i]);
+    }
+  }
+  return [...found].sort((a, b) => a - b);
 }

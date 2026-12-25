@@ -10,8 +10,7 @@ import { fileURLToPath } from "node:url";
 import { MarketingAgentId, marketingArtifact }
   from "../packages/contract/src/index.ts";
 import { z } from "../packages/contract/node_modules/zod/index.js";
-import { goneLines, namesGone, SOFTWARE_FILES, SOFTWARE_WORD, textOf }
-  from "./lib/gone-names.mjs";
+import { goneLines, namesGone, textOf } from "./lib/gone-names.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "..");
@@ -74,10 +73,8 @@ test("the finder of removed seats sees ids, titles and Arabic", () => {
 test("no file or path names a removed seat", () => {
   const found = [];
   for (const f of tracked()) {
-    const soft = SOFTWARE_FILES.some((s) => f.startsWith(s));
-    const read = (s) => (soft ? s.replace(SOFTWARE_WORD, "software") : s);
-    if (namesGone(read(f))) found.push(f);
-    for (const n of goneLines(read(fileText(f)))) found.push(`${f}:${n}`);
+    if (namesGone(f, f)) found.push(f);
+    for (const n of goneLines(fileText(f), f)) found.push(`${f}:${n}`);
   }
   assert.equal(found.length, 0, `${found.length} places, the first:\n${
     found.slice(0, 60).join("\n")}`);
