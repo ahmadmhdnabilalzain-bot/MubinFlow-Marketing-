@@ -38,7 +38,6 @@ Promise<OpenQuestion | null> {
 }
 
 /** What one profile line holds (the dossier contract's `say`). */
-const LINE_MAX = 4000;
 
 /** "ok", or the code of the refusal. */
 export async function answerQuestion(seat: Seat, client: string,
@@ -68,7 +67,7 @@ async function keepAnswer(seat: Seat, client: string, q: OpenQuestion,
   if (asksNewWork(text)) return "new-order";
   // the profile keeps the words whole or not at all (4za)
   const say = `${q.ask ?? "Asked for this order"}: ${text}`;
-  if (say.length > LINE_MAX) return "too-long";
+  if (tooLong(say)) return "too-long";
   const kept = q.ask === null
     ? await logoDo(seat, client, job, { kind: "facts", text })
     : await saveAnswersOf(seat, client, { [job]: text })

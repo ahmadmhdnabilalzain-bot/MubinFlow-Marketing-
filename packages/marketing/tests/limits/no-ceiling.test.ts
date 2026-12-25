@@ -64,6 +64,9 @@ const TURN_ROWS: [string, string[]][] = [
 
 /** Every ceiling on a length, under what it does. */
 const LENGTH_ROWS: [string, string[]][] = [
+  ["the rule that a lesson quotes no more of outside words", [
+    "packages/contract/src/marketing-lesson.ts:MARKETING_LESSON_QUOTE_CHARS",
+  ]],
   ["abuse guard: past it nothing is read, and the person is told", [
     "packages/client-api/src/limits.ts:CLIENT_WORDS_MAX",
     "packages/contract/src/primitives.ts:MARKETING_RUNAWAY_CHARS",
@@ -79,15 +82,13 @@ const LENGTH_ROWS: [string, string[]][] = [
     "packages/marketing/src/marketing/services/floor-guide-write.ts:"
       + "MARKETING_FLOOR_PAGE_LINES",
   ]],
-  ["the shape of what an agent writes: not yet ruled", [
+  ["an aim in the schema, not a ceiling: the runaway guard is the max", [
     "packages/contract/src/marketing-consult.ts:MARKETING_TALK_TURN_CHARS",
     "packages/contract/src/marketing-meeting.ts:"
       + "MARKETING_MEETING_AGENDA_CHARS",
     "packages/contract/src/marketing-meeting.ts:MARKETING_MEETING_TEXT_CHARS",
     "packages/contract/src/marketing-meeting.ts:MARKETING_MEETING_IDEA_CHARS",
     "packages/contract/src/marketing-lesson.ts:MARKETING_LESSON_RULE_CHARS",
-    "packages/contract/src/marketing-lesson.ts:MARKETING_LESSON_QUOTE_CHARS",
-    "packages/contract/src/marketing-lesson.ts:MARKETING_LESSON_BLOCK_CHARS",
   ]],
   ["what is shown to a model or a cost estimate, the record is whole", [
     "packages/marketing/src/marketing/services/concept-pick.ts:MAX_LINES",
@@ -123,6 +124,12 @@ const MAX = new RegExp("^(?:export )?const (MAX_\\w+|\\w+_MAX) *= *\\d",
 const OTHER = new RegExp("CHARS|LENGTH|_LINES|WORDS|_TRIES|ROUNDS|ASKS|"
   + "STEPS|RESTARTS|DEFERRALS");
 const MAX_ROWS: [string, string[]][] = [
+  ["the image maker's own prompt limit: said, nothing cut", [
+    "packages/media-gen/src/film-chain.ts:SHEET_PROMPT_MAX",
+  ]],
+  ["split into parts of this size, all kept", [
+    "packages/marketing/src/marketing/services/intake-sort.ts:STATEMENT_MAX",
+  ]],
   ["abuse or memory guard on a file, a request or a tree", [
     "packages/marketing/src/marketing/services/worker-answer.ts:MAX_DEPTH",
     "packages/marketing/src/marketing/services/worker-answer.ts:MAX_ITEMS",
@@ -138,25 +145,13 @@ const MAX_ROWS: [string, string[]][] = [
     "packages/engine/src/marketing/arabic-compare.ts:MAX_TEXT",
     "packages/contract/src/marketing-product-action.ts:ANSWER_MAX",
   ]],
-  ["what an agent writes, refused past it: not yet ruled", [
-    "packages/marketing/src/marketing/services/adjust-chat.ts:MAX_REQUEST",
-    "packages/marketing/src/marketing/services/concept-chat.ts:MAX_CHANGE",
-    "packages/marketing/src/marketing/services/combo-chat.ts:MAX_CHANGE",
-    "packages/marketing/src/marketing/services/"
-      + "intake-chat-positioning.ts:WHY_MAX",
-    "packages/marketing/src/marketing/services/"
-      + "intake-chat-positioning.ts:SOURCE_MAX",
-    "packages/marketing/src/marketing/services/intake-sort.ts:STATEMENT_MAX",
-    "packages/marketing/src/marketing/services/"
-      + "council-repair.ts:COUNCIL_TASK_MAX",
+  ["an aim in the schema, not a ceiling: the runaway guard is the max", [
     "packages/contract/src/marketing-positioning.ts:SAY_MAX",
     "packages/contract/src/marketing-positioning.ts:SOURCE_MAX",
     "packages/contract/src/marketing-positioning.ts:DECIDES_MAX",
     "packages/contract/src/marketing-positioning.ts:FINDING_MAX",
     "packages/contract/src/marketing-positioning.ts:NAME_MAX",
     "packages/contract/src/marketing-art-website-copy.ts:LEGAL_MAX",
-    "packages/media-gen/src/film-chain.ts:SHEET_PROMPT_MAX",
-    "apps/web/src/server/open-question.ts:LINE_MAX",
   ]],
   ["how many things one call, read or pass takes: not yet ruled", [
     "packages/marketing/src/marketing/services/"

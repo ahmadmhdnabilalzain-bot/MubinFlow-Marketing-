@@ -14,7 +14,7 @@ import {
   marketingDayPeriodKey, type MarketingAgentId, type MarketingTask,
 } from "@payroll/contract";
 import {
-  MARKETING_COUNCIL_PREFACE, MARKETING_COUNCIL_TASK_MAX,
+  MARKETING_COUNCIL_PREFACE,
   marketingCouncilQuestionAt, marketingOk, marketingRefuse,
   type MarketingClock,
   type MarketingCouncilAnswer, type MarketingCouncilAsk,
@@ -199,16 +199,10 @@ const abortOn = (s: AbortSignal) => {
 };
 
 export const PREFACE = MARKETING_COUNCIL_PREFACE;
-/** The most a task holds, preface and question together. */
-export const TASK_MAX = MARKETING_COUNCIL_TASK_MAX;
-
-/** The council's question as a task for the agent. A question too long
- * for a task is an error, never cut short. */
+/** The council's question as a task for the agent, whole. */
 function council(c: MarketingClaudeMemberConfig, todo: string,
   a: MarketingCouncilAsk, period: string, at: string): MarketingTask {
   const text = `${PREFACE}\n\n${todo}`;
-  if (text.length > TASK_MAX) throw new Error(`${c.id}: the question is `
-    + `${text.length} characters, a task holds ${TASK_MAX}`);
   return { id: c.ids(), client: c.client, agent: c.agent,
     artifact: "consult", step: "loop-council", todo: text,
     builtFrom: [], period, version: 1, state: "running", createdAt: at };
