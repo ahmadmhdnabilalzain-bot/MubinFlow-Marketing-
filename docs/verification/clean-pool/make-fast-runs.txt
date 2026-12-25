@@ -1,0 +1,27 @@
+Runs, 24 December, this container. Branch claude/w-make-fast.
+
+1. Apache 2.4.58, .htaccess from htaccessFile() BEFORE the change:
+   home page 8831 bytes, no content-encoding (scripts and styles too).
+2. Same, AFTER the change:
+   /            200 gzip 130 bytes, max-age=300, must-revalidate
+   app.js       gzip, app.css gzip (both max-age=3600)
+   a.avif/.webp 50000 bytes, no encoding, 1 year immutable
+   .glb .wasm .webm .mp4: right types, not compressed
+   range 0-99   206 Partial Content
+   (test text repeats, so the ratio flatters; the fact is the encoding)
+3. nginx 1.24.0 with the block in speed/hosts.md: nginx -t successful;
+   same results; /nope answers 404.
+4. Throttled phone (150 ms, 1600 kbit/s, CPU 4x), three 0.187.0:
+   slow.html  LCP 9708 ms, CLS 0, blocking 729 ms, 1815 KB
+   fast.html  LCP 472 ms, CLS 0, blocking 0 ms, 16 KB before scroll
+   fast.html after scrolling: film playing, canvas drawn, +682 KB
+   Screens looked at: first screen, film, 3D view all present.
+5. node --test tools/site-speed.test.mjs: 3 fail before, 3 pass after.
+6. Fresh reader (Sonnet sub-agent, only speed/, invented Dubai flower
+   shop "Bloom Creek", own nginx): made config, home page with picture and
+   film, 404 page; 200/206/404 and cache values as written, without asking.
+   Found: manifest served text/plain and uncached; no gzip behind a proxy;
+   sample paths outside img/; small files uncompressed unexplained;
+   HTTP/2, faststart, naming and 404 links not said. All mended.
+7. nginx block as printed now: nginx -t ok; manifest
+   application/manifest+json, gzip with a Via header, max-age=3600.

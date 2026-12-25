@@ -1,0 +1,20 @@
+One load each, 24 December 23:20 UTC, Chromium as a Pixel 7, 8 s after
+load, from a data centre through a proxy. LCP and CLS are lab readings.
+HTTP version and compression: curl, against each site's own certificate.
+
+site        req     KB scriptKB  LCPms   CLS  lazy/img hosts  404  page cache-control
+apple        46   1975      425   1356  0.00      0/51     0  404  max-age=0
+nike        318  15741     3895   4292  0.11   128/135    36  404  max-age=900
+microsoft   282   8398     2774   6640  0.53     23/44    30  404  max-age=600,s-
+stripe      253   3189     2429    796  0.00     40/41    30  404  -
+rivian      323   5334     2819    588  0.00     25/31     7  404  no-cache
+oryzo       113   9952      308  11768  0.00      8/23     5  404  public, max-ag
+lightship    59   9517     1497    648  0.00     20/24    22  404  -
+seed        230   3434     2787    536  0.00     14/18    67  403  s-maxage=300, 
+kombu        68   4941     1551   3992  0.00      0/40    14  404  no-store, no-c
+polestar     64   2277     1626    628  0.00      0/31    15  404  maxage=30, s-m
+
+curl, Accept-Encoding br, gzip, zstd (all HTTP/2):
+apple gzip; nike gzip; microsoft gzip; stripe gzip; rivian gzip;
+oryzo zstd, offers h3; lightship zstd, offers h3; seed br;
+kombu br, offers h3; polestar br.

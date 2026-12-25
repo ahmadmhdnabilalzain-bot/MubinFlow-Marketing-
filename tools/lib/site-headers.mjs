@@ -64,6 +64,15 @@ export function headersFile(pages, blocks = []) {
   return `${out.join('\n')}\n`;
 }
 
+// Netlify and Cloudflare compress by themselves; Apache sends text whole
+// unless it is told.
+const DEFLATE = ['<IfModule mod_deflate.c>',
+  '  AddOutputFilterByType DEFLATE text/html text/css text/plain '
+  + 'text/xml', '  AddOutputFilterByType DEFLATE text/javascript '
+  + 'application/javascript application/json',
+  '  AddOutputFilterByType DEFLATE image/svg+xml '
+  + 'application/manifest+json application/xml', '</IfModule>'];
+
 /** `.htaccess`: the same headers for Apache (mod_headers). */
 export function htaccessFile(pages, blocks = []) {
   const set = (k, v) => `  Header always set ${k} "${v.replace(/"/g, '\\"')}"`;
@@ -82,6 +91,6 @@ export function htaccessFile(pages, blocks = []) {
     `  ${set('Cache-Control', v)}`, '  </If>');
   dir('fonts/|img/', IMMUTABLE);
   dir('assets/|mf-runtime\\.js|[^/]+\\.webmanifest', ASSET);
-  out.push('</IfModule>');
+  out.push('</IfModule>', ...DEFLATE);
   return `${out.join('\n')}\n`;
 }
