@@ -24507,6 +24507,7 @@
     "tools/talk-mend-ruled.test.mjs",
     "tools/people-ruled-take.test.mjs",
     "tools/film-ruled-held.test.mjs",
+    "tools/film-remake.test.mjs",
     "tools/build-words.test.mjs",
     "tools/talk-mend-no.test.mjs",
     "tools/talk-app-held.test.mjs",

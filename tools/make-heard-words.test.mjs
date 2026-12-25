@@ -6,7 +6,7 @@ import 'tsx';
 import { openRead, readHeard } from './lib/second-read.mjs';
 import { answered, answerOpen, handUp, raise, readOpen }
   from './lib/approval-talks.mjs';
-import { directorSignOff } from './lib/visual-flow-make.mjs';
+import { directorSignOff } from './lib/visual-flow-records.mjs';
 
 const CD = 'creative-director';
 const SAID = 'One page now, as I asked.';
