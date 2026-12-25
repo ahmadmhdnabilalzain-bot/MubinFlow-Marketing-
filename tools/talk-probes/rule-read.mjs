@@ -30,8 +30,12 @@ export default async function probe() {
     throw new Error('the writer run failed');
   }), /writer run failed/);
   const good = await got(run(async (d) => d.replace(BAD, 'ready')));
-  const held = await got(run(async (d) => d, { rounds: 1 }));
   const never = await got(run(async (d) => d));
-  return { block: recordProblems({ version: 2, rules: held }, 'x'),
+  // the record gate on the same read, its talk filed unfinished
+  const open = good.talks.map((t) => ({ ...t, state: 'answered' }));
+  const gate = (talks) => recordProblems({ version: 2,
+    rules: { ...good, talks } }, 'x');
+  const clean = gate(good.talks);
+  return { block: gate(open).filter((p) => !clean.includes(p)),
     confirmed: good.talks?.[0], third: never.talks?.[0] };
 }
