@@ -49,7 +49,7 @@ function Edit({ f, l, acts }: { f: MarketingDossierFact; l: L;
     <form action={acts.change} className="grid gap-2">
       <input type="hidden" name="id" value={f.id} />
       <Textarea name="say" defaultValue={f.say} dir="auto" required
-        rows={3} maxLength={4000} aria-label={w(l, "change")}
+        rows={3} aria-label={w(l, "change")}
         className="min-h-20" />
       <Button type="submit" size="sm" className="justify-self-start">
         {w(l, "save")}</Button>

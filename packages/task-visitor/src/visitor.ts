@@ -2,6 +2,7 @@
 // what a visitor sees, answering one action at a time.
 import path from "node:path";
 import type { Browser } from "playwright-core";
+import { quietWatch } from "@payroll/marketing-runner";
 import type { ModelSession, RunLimits, SessionEnd }
   from "@payroll/marketing-runner";
 import { perform } from "./act";
@@ -68,15 +69,15 @@ export async function runVisitor(o: VisitorOptions):
         images: [{ path: shot, mediaType: "image/png" }] };
     };
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), o.maxSeconds * 1000);
     const limits: RunLimits = { maxTurns: o.maxSteps + 3,
       maxSeconds: o.maxSeconds, maxCostMicros: 2_000_000 };
+    const quiet = quietWatch(limits, () => ctl.abort());
     end = await o.session.run({ system: SYSTEM, model: o.model, limits,
       first: firstMessage(o.task.words, describe(await look(page))),
-      native: [], signal: ctl.signal, emit: () => {}, dispatch,
+      native: [], signal: ctl.signal, emit: () => quiet.heard(), dispatch,
       tools: [{ name: "act", inputSchema: ACT_SCHEMA,
         description: "Takes one action on the page." }] })
-      .finally(() => clearTimeout(timer));
+      .finally(() => quiet.done());
   } catch (e) {
     ended = "error"; why = e instanceof Error ? e.message : "failed";
   }

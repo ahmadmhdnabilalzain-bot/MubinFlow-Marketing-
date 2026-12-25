@@ -74,7 +74,7 @@ export function deskEngine(): DeskEngine {
     start: (client, talk, order, step, wanted) => runChat({ kind: "start",
       client, order, service: talk }, step, wanted),
     reply: async (client, talk, text, step, by, wanted) => {
-      if (tooLong(text, "chat")) return { ok: false, code: "too-long",
+      if (tooLong(text)) return { ok: false, code: "too-long",
         message: "shorten the words and send them again" };
       const n = talkName(talk);
       return n.kind === "intake"

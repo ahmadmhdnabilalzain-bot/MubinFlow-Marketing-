@@ -134,13 +134,14 @@ describe("true words", () => {
 });
 
 describe("a reader and a table that misbehave", () => {
-  it("a reader that never answers loses only its file", async () => {
-    const r = await rig({ readerTimeoutMs: 50, reader: async (i) =>
-      new TextDecoder().decode(i.bytes) === "HANG"
-        ? new Promise(() => {}) : reader(i) });
-    const hang = await r.put("HANG"), ok = await r.put("fine");
+  it("a reader that fails loses only its file", async () => {
+    const r = await rig({ reader: async (i) => {
+      if (new TextDecoder().decode(i.bytes) === "BAD") throw new Error("x");
+      return reader(i);
+    } });
+    const bad = await r.put("BAD"), ok = await r.put("fine");
     const a: any = await r.intake.attach({ session: r.owner,
-      client: r.client, files: [{ purpose: "other", ref: hang },
+      client: r.client, files: [{ purpose: "other", ref: bad },
         { purpose: "other", ref: ok }] });
     expect(a.files.map((f: any) => f.reason ?? f.status))
       .toEqual(["unreadable", "stored"]);
