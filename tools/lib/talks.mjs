@@ -135,9 +135,15 @@ async function move(r, t, spec, at) {
   if (t.state === 'open') {
     const said = await spec.again(t.turns.at(-1).text, t);
     if (said === LATER) return LATER;
-    return said?.event !== undefined
-      ? r.marketingTalkHanded(t, words(said.event, 'the fact'), at())
-      : r.marketingTalkAnswer(t, t.to, words(said, t.to), at());
+    if (said?.event === undefined) {
+      return r.marketingTalkAnswer(t, t.to, words(said, t.to), at());
+    }
+    const fact = words(said.event, 'the fact');
+    // words and a hand-over: the fact stands beside the answer
+    return said.words === undefined
+      ? r.marketingTalkHanded(t, fact, at())
+      : r.marketingTalkAnswer(r.marketingTalkEvent(t, t.to, fact, at()),
+        t.to, words(said.words, t.to), at());
   }
   const v = await spec.read(t, t.answer);
   if (v === LATER) return LATER;
