@@ -870,6 +870,10 @@
    ]
   },
   "logo": {
+   "msg.wake": [
+    "Your logo is approved. What was waiting for it can ",
+    "start now: reply yes and we carry on."
+   ],
    "auto.kit": [
     "your logo, cards, signatures, stamp, letterhead and ",
     "presentation"

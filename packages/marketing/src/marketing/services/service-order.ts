@@ -76,3 +76,49 @@ export async function marketingClientHas(
   }
   return has;
 }
+
+const OURS = "our logo, which you approved";
+type Stored = Pick<MarketingStore, "get" | "transaction">;
+
+/** What the chat's agent is told about the order of work (LEDGER 4lu):
+ * the first two questions, the whole path for this client, and after our
+ * logo's approval that only their yes is asked. */
+export async function marketingOrderNote(store: Pick<MarketingStore, "get">,
+  st: { client: string; service: string;
+    floor: Record<string, { value: string } | undefined> }):
+  Promise<string | undefined> {
+  if (st.floor["logoFiles"]?.value === OURS) {
+    return "Their logo is approved and in hand: do not ask for logo "
+      + "files. Tell them this order can start and ask only for their yes.";
+  }
+  const has = await marketingClientHas(store, st.client);
+  if (has.logo && has.site) return undefined;
+  const path = marketingPathWords([st.service], { ...has, site: true });
+  return "Your first two questions, before any other: do you have a "
+    + "website? do you have a logo? Skip one the client has already "
+    + "answered, here or earlier; never ask it twice."
+    + (path ? ` If they have no logo, tell them at the start, in your own `
+      + `words: ${path}` : "");
+}
+
+/** Our logo is approved: every chat that waited for one has it now.
+ * The services that were waiting. */
+export async function marketingLogoApproved(store: Stored, client: string,
+  at: string): Promise<string[]> {
+  const woken: string[] = [];
+  for (const service of CHATS) {
+    if (!NEEDS[service]?.includes("logo")) continue;
+    const key = marketingChatKey(client, service);
+    await store.transaction(client, async (tx) => {
+      const r = await tx.get(client, "intake-chat", key);
+      if (!r.ok || r.record.service !== service
+        || r.record.floor["logoFiles"] !== undefined) return r;
+      const w = await tx.replace(client, "intake-chat", { ...r.record,
+        floor: { ...r.record.floor, logoFiles: { value: OURS, at } } },
+      r.version);
+      if (w.ok) woken.push(service);
+      return w;
+    });
+  }
+  return woken;
+}

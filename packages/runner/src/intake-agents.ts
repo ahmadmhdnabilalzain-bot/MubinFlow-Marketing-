@@ -263,6 +263,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
     const s = i.state;
     const first = ["The chat so far and what you hold:", dataOf("chat", {
       ...(i.profile ? { profile: i.profile } : {}),
+      ...(i.orderOfWork ? { orderOfWork: i.orderOfWork } : {}),
       scenario: s.scenario, questionSet: stagedSetData(s),
       sectorsWeHold: i.sectors,
       sectorRecorded: s.sector === undefined ? null : { words:
