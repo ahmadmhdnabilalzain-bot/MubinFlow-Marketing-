@@ -1,15 +1,12 @@
-# Playbook: cut in the creator style
+# Playbook: cut in the native phone style
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
 figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
-> Advice only: not a service we sell. UGC, influencer and shoot orders are
-> held (4so). A creator brief is not sent and no creator is contacted.
-
 Verified: 2026-12-14
 
-Read when the plan asks for a creator-led, UGC or "native" look: a
+Read when the plan asks for a "native" look: a
 person talking to camera, a phone-shot feel, captions that move, no
 studio polish. The look is a set of editing choices; this playbook turns
 each into frames and says what must still be checked, because the native
@@ -18,18 +15,16 @@ that do not relax.
 
 ## Trigger
 
-A `video-brief` or `creative-brief` names a creator, UGC, "authentic",
-"native" or "reaction" style; or a creator's own files arrive to be cut;
-or the plan has a generated "person" speaking to camera. Who owns what:
-the Marketing Strategist sets the programme, the Creative Director owns
-the creator brief, the Copywriter owns the script, you own the cut, the
+A `video-brief` or `creative-brief` names an "authentic", "native" or "reaction"
+style; or the client's own phone files arrive to be cut; or the plan has a generated "person" speaking to camera. Who owns what:
+the Creative Director owns the brief, the Copywriter owns the script, you own the cut, the
 Quality Reviewer owns the check.
 
 ## Inputs
 
 `video-brief`, `creative-brief`, `copy-deliverable` (the approved lines,
 claims log and disclosure line), `production-plan`, `generation-plan`,
-the accepted assets or the creator's files with their rights record,
+the accepted assets or the client's files with their rights record,
 `arabic-brand-sheet` for any Arabic line, the voice file if the voice is
 generated (`sound-pass` when it exists).
 
@@ -58,7 +53,7 @@ generated (`sound-pass` when it exists).
    a deliberate cut and not a glitch. [judgment]
 5. **Punch-ins obey pixels.** Every punch-in keeps a pixel ratio of 1.0
    or more ([reframing](../frameworks/reframing.md)). A 1080-wide source
-   allows no punch-in; use cutaways, or the creator's own larger file.
+   allows no punch-in; use cutaways, or a larger file from the client.
    No generated clip is requested above 1080p (5ay).
 6. **Captions are part of the look, with a floor.** Burn captions of
    speech, 2 to 4 words a block, 1 or 2 lines, inside the platform's safe
@@ -79,15 +74,15 @@ generated (`sound-pass` when it exists).
    quiet and ends with the film. The track's rights and its level belong to
    the sound pass ([cut to voice and music](cut-to-voice-and-music.md));
    you place the cuts, you do not choose a trending sound.
-9. **Audio and picture stay locked.** A creator's footage is cut by
+9. **Audio and picture stay locked.** Phone footage is cut by
    frames at the film's rate; a jump cut moves the voice with the picture,
    never the picture alone.
 10. **One call to action, held.** The end holds one action, spoken and
-    written, at least 2 s if it is an end card; a creator-style film that ends
+    written, at least 2 s if it is an end card; a native-style film that ends
     on a logo sting reads as an advertisement at the worst moment. [judgment]
 
 TikTok itself advises a DIY, not overly polished style, people such as
-creators, employees or customers, and text of 5 to 10 words a second at
+employees or customers, and text of 5 to 10 words a second at
 most [S2]. Treat 10 words a second as a ceiling no caption nears: the
 holds in [reading time](../frameworks/reading-time.md) are slower.
 
@@ -97,13 +92,13 @@ holds in [reading time](../frameworks/reading-time.md) are slower.
    Done when each cue maps to a numbered decision above or is marked
    "not possible with this footage".
 2. Take in the footage ([take in the assets](take-in-the-assets.md)): rate,
-   size, sound, first spoken frame, last clean frame. For a real creator's
+   size, sound, first spoken frame, last clean frame. For a client's
    file, read the rights record first; a file with none does not go in the
    timeline. Done when each file has its window and its record.
 3. Paper cut the speech: transcribe each phrase from the approved script
-   and mark where the creator's own words differ. Done when each phrase
+   and mark where the speaker's own words differ. Done when each phrase
    has frames and a verdict: as scripted, near, or off script.
-4. Cut. A word the creator added that makes a claim is not kept unless the
+4. Cut. A word the speaker added that makes a claim is not kept unless the
    claims log holds it. Done when every spoken claim appears in the log.
 5. Cover the jump cuts: place scale changes, cutaways and graphics so
    nothing is still for more than 3 seconds. Done when the change list has
@@ -127,30 +122,27 @@ The look relaxes style, not duty. Each item is a pass or a fail.
   the `copy-deliverable` approved where the plan puts one. The label
   rules are in [compliance](../../compliance/SKILL.md) (its content types
   and disclosure file); you do not rewrite them and you do not cut the
-  line to save time. A creator-style film with no sign it is paid is a
+  line to save time. A paid film with no sign it is paid is a
   stop, not a style choice.
 - **Meaning unchanged.** Count the words removed from each sentence. If
   any cut changes what is claimed, promised or negated (a dropped "not",
   an order of clauses that flips a comparison), put the sentence back or
-  ask the `copywriter`. The brief to a creator allows the client to edit
-  for the agreed uses, not to change what the creator said.
+  ask the `copywriter`. An edit does not change what a speaker said.
 - **No fake person.** A generated face speaking as a customer, patient or
   expert, with first-person testimony ("I used it for three months"), is
-  an invented endorsement. Do not cut it into a creator-style film; send
+  an invented endorsement. Do not cut it into a native-style film; send
   it to the Creative Director to rule with compliance
   ([generated content](../../compliance/SKILL.md) file). Where the
   plan shows a generated person as an obvious character, the label
   follows the compliance file.
-- **Permit and rights.** The creator's permit status and usage rights are
-  recorded by the programme owner and the Creative Director; confirm that
-  the record exists and covers the use (organic or paid, length, territory)
-  before the film is built. No record: hold, say so.
+- **Rights.** Confirm a record that covers the use (organic or paid,
+  length, territory) before the film is built. No record: hold, say so.
 - **Real people in frame.** Bystanders, children, staff or customers need
   consent on record ([compliance](../../compliance/SKILL.md), people and
   consent files); blur is a repair for a stray face, not a plan.
 - **Regulated clients.** A before-and-after, an outcome claim or a
-  medical statement in creator style is the client's regulator's concern
-  first. For a clinic film such as Sahaab's, a creator-style cut is
+  medical statement in this style is the client's regulator's concern
+  first. For a clinic film such as Sahaab's, a native-style cut is
   limited to a doctor speaking a reviewed script and the approved
   disclaimer line; no outcome imagery; the doctor signs each claim.
 
@@ -168,11 +160,11 @@ The look relaxes style, not duty. Each item is a pass or a fail.
 - **Generated people.** An obvious character with no claim of being a
   real person: allowed; label per the compliance file. A realistic person
   speaking in the first person for a regulated client: no.
-- **The creator's cut is better than the plan.** Their pacing is the style.
+- **The client's own cut is better than the plan.** Its pacing is the style.
   Keep it if every check passes; write the difference from the plan in the
   `rough-cut`. Do not "improve" it into an ad.
 - **Footage under 60 per cent of the plan's length.** Shorten the film.
-  Do not slow the creator to fit
+  Do not slow the speaker to fit
   ([speed and time](../frameworks/speed-and-time.md)).
 
 ## Quality gate
@@ -247,10 +239,10 @@ three cutaways.
   scrolling feed; **polish** fits a film beside brand work on the
   client's page, keeping the structure and dropping the roughest cues.
   Mixing the two breaks the effect.
-- **Keep the creator's pacing** fits a cut that passes every check and is
+- **Keep the client's pacing** fits a cut that passes every check and is
   better than the plan; write the difference in the `rough-cut`.
 - **Shorten the film** fits footage under 60 per cent of the plan's
-  length; slowing the creator is rejected.
+  length; slowing the speaker is rejected.
 - **A labelled generated character** fits an obvious one; a realistic
   person speaking in the first person for a regulated client is never
   chosen.

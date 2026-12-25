@@ -69,9 +69,7 @@ reserved, how long. See [change after lock](../playbooks/change-after-lock.md).
 ## Choosing
 
 - **Lock at the rough cut's signature** fits any film that has a grade,
-  a mix or a composite pass to run beside it. It does not fit a
-  one-person, same-day social edit with no pass to protect: the
-  `same-day-event-edit` playbook fixes its own end.
+  a mix or a composite pass to run beside it.
 - **Lock before the voice and music are accepted** never fits: the cut
   moves to them. Wait, or lock a version that says which assets are
   still open and re-open it only through a new version.
