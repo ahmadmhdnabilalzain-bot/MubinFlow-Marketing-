@@ -23,6 +23,9 @@
    ]
   },
   "app-start-ads": {
+   "platform.google": [
+    "Google Search"
+   ],
    "signInAsks": [
     "The platform's own sign-in may ask for more; we use only what ",
     "is listed here."
@@ -49,10 +52,10 @@
     "and Instagram AED 2 a day."
    ],
    "accountMinimum": [
-    "Facebook and Instagram, Google, X and Reddit may set their own ",
-    "minimum for your ad account: if yours is higher than your budget ",
-    "gives it, we tell you before any ad starts, and you raise the ",
-    "budget or untick that platform."
+    "Facebook and Instagram, Google Search, X and Reddit may set their ",
+    "own minimum for your ad account: if yours is higher than your ",
+    "budget gives it, we tell you before any ad starts, and you raise ",
+    "the budget or untick that platform."
    ],
    "choose": [
     "Choose"
