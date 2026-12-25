@@ -26,7 +26,9 @@ const BRIEF = 'client-brief';
 // a fresh read is only wired with a seat that can end its talk (5dg)
 const SEAT = async (i) => (i.kind === 'review'
   ? { verdict: 'return', reasons: ['still says nobody is asked'] }
-  : { words: 'Understood.' });
+  : { words: 'Understood.',
+    ...(i.kind === 'rule' ? { stands: false } : {}),
+    ...(i.kind === 'have' ? { confirmed: true } : {}) });
 
 async function run(file, artifact, opts, session, secondRead,
   talkAsk = SEAT) {
