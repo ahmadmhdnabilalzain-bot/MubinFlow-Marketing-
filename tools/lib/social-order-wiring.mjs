@@ -56,6 +56,8 @@ export async function briefWithBrand(records, c, o, brief) {
 export async function socialOrderWiring({ records, profile = records, model,
   base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
+  // the agents' model session: the host's own when it was handed one
+  session: own,
   motion, pictures, describe, genPorts, spend, proof, draw, trial,
   peopleDoor, brandOf, performanceOf, memory, filesOf, standIns, arabicGate,
   designer = given ? undefined : designerAgent(claudeAsk),
@@ -84,7 +86,7 @@ export async function socialOrderWiring({ records, profile = records, model,
   const { recordsPorts } = await import(store);
   // no actions here: each call takes its step's and its piece's (4zt)
   const runnerAgents = given ?? runnerSocialAgents({ root,
-    session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
+    session: doorSession(own ?? sdkSession(), { model, estimateUsd: 0.12 }),
     model, limits: { maxTurns: 12, maxSeconds: 240,
       maxCostMicros: 400_000 } }, undefined, guidesOfPiece);
   // the writer is a generation (4ty): it runs the five-step loop; the
@@ -109,7 +111,7 @@ export async function socialOrderWiring({ records, profile = records, model,
   const jobName = (o) => `INT-social-${String(o).toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`;
   const research = async (i) => runnerPositioningResearch({ root, model,
-    session: doorSession(sdkSession(), { model, estimateUsd: 0.3 }),
+    session: doorSession(own ?? sdkSession(), { model, estimateUsd: 0.3 }),
     limits: { maxTurns: 24, maxSeconds: 300, maxCostMicros: 900_000 } })(i);
   // a paid draft is metered under the order's job like every seat
   const draftFor = (c, o, brief) => positioner ?? (given ? undefined
