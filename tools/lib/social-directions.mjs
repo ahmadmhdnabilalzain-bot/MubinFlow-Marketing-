@@ -93,9 +93,8 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
       } });
     const [open] = talkProblems([talk]);
     if (open) throw new Error(`the campaign is not taken on: ${open}`);
-  } catch (e) {
-    await owed();
-    throw e;
+  } finally {
+    if (order) await owed();
   }
   file.drop();
   return got;

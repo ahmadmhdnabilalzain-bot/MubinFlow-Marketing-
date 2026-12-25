@@ -256,7 +256,9 @@ export async function checkWithModules(ctx, deps, plan, file, root) {
   if (reviewHeld(cfg)) return ['interaction: a module needs its review and '
     + 'the review is held (4ts)'];
   const models = loopModels(cfg);
-  const owed = () => owedModules(talkFileOf(ctx, file), ctx, deps, file);
+  const owed = () => owedModules(talkFileOf(ctx, file), ctx, file,
+    upSeats(meteredSay({ job: ctx.jobNumber, root: deps.jobsRoot,
+      step: 'website-interaction-module', door: deps.ask ?? claudeAsk })));
   try {
     await owed();
   } catch (e) {
