@@ -6,12 +6,11 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
-import { agentSeat, askedTwice, doorSeats, rulingOf, settleSoFar, spokeOf,
-  talkFor, talksAt, talksUnder, TalkWaits, versionTag }
-  from './talk-seats.mjs';
+import { agentSeat, askedTwice, doorSeats, filedAs, rulingOf, settleSoFar,
+  spokeOf, talkFor, talksAt, talksUnder, versionTag } from './talk-seats.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
-import { settle, talkProblems } from './talks.mjs';
+import { LATER, settle, talkProblems } from './talks.mjs';
 
 const JUDGE = 'quality-reviewer';
 const MAKER = 'generation-specialist';
@@ -26,12 +25,10 @@ const hash = (x) => createHash('sha256').update(x).digest('hex')
 const stores = new Map();
 
 /** A take made since is handed over as a fact, nobody's speech; the same
- * take read again moves nothing. */
+ * take read again is no new one. */
 const handed = (version) => async (_, t) => {
-  if (spokeOf(t, version)) {
-    throw new TalkWaits('the new take is not made yet');
-  }
-  return { event: `${versionTag(version)} Another take was handed over.` };
+  if (spokeOf(t, version)) return LATER;
+  return { event: filedAs(version) };
 };
 
 /** The order's people talks, on file in its folder. */
