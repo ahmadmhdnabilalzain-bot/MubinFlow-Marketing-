@@ -99,7 +99,7 @@ export class FloorTalks {
     for (const [id, t] of this.talks) {
       if (t.state !== "open" || t.ruler !== undefined) continue;
       this.put(id, marketingTalkAnswer(t, FLOOR_TALK_WRITER,
-        marketingSaid(words, FLOOR_TALK_WRITER),
+        marketingSaid(words),
         this.now()));
     }
   }
@@ -128,7 +128,7 @@ export class FloorTalks {
         v.id.split("@")[0] === id).map((v) => v.why))].join("; ");
       if (bad.has(id) || why === "") continue;
       this.put(id, marketingTalkConfirm(this.talks.get(id)!,
-        FLOOR_TALK_CHECKER, marketingSaid(why, FLOOR_TALK_CHECKER), this.now(
+        FLOOR_TALK_CHECKER, marketingSaid(why), this.now(
           )));
     }
     for (const [id, v] of bad) this.refuse(v, byId.get(id), last);
@@ -156,11 +156,10 @@ export class FloorTalks {
     if (t === undefined || t.state === "confirmed") {
       this.talks.set(id, marketingTalkOpen({ id, client: "mubinflow-floor",
         channel: "floor-guide", opener: FLOOR_TALK_CHECKER,
-        to: FLOOR_TALK_WRITER, question: marketingSaid(why,
-          FLOOR_TALK_CHECKER) }, this.now()));
+        to: FLOOR_TALK_WRITER, question: marketingSaid(why) }, this.now()));
     } else {
       this.put(id, marketingTalkAgain(t, FLOOR_TALK_CHECKER, marketingSaid(
-        why, FLOOR_TALK_CHECKER),
+        why),
         this.now()));
     }
     this.found.set(id, v.found);
@@ -188,7 +187,7 @@ export class FloorTalks {
       const keep = r.keep && this.stands.has(r.id);
       this.ruled.set(r.id, keep);
       this.put(r.id, marketingTalkRule(this.talks.get(r.id)!,
-        FLOOR_TALK_RULER, marketingSaid(r.why, FLOOR_TALK_RULER), this.now(),
+        FLOOR_TALK_RULER, marketingSaid(r.why), this.now(),
           keep));
     }
     await this.confirmRuled(ids, ask);

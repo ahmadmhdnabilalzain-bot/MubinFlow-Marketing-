@@ -202,8 +202,7 @@ export async function marketingAttemptVerdict(env: MarketingToolEnv,
   const t = marketingTalkVerdict(was, { id, client: env.run.client,
     channel: "attempt-judge", opener: JUDGE,
     answerer: a.by ?? "generation-specialist", at: now.instant, words,
-    open: refused === null ? null : marketingSaid(refused.said,
-      "the other seat"),
+    open: refused === null ? null : marketingSaid(refused.said),
     ...(refused === null ? {} : { found: `Attempt ${a.attempt} of asset `
       + `${a.asset}, piece ${a.piece}, is refused: ${refused.cause}` }) });
   if (!t || (was && t === was)) return;

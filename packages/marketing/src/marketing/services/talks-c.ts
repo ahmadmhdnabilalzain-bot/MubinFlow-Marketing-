@@ -55,7 +55,7 @@ export async function marketingMeetingPropose(tx: Tx,
       channel: "meeting-decisions", opener: a, to: m.chair,
       event: "opener", question: proposedText(m, p), askerTask: id,
       consultTask: id, ...(p.decisions.length === 0 ? {} : {
-        answered: marketingSaid(p.decisions.join(" "), "the chair") }) }, p.at);
+        answered: marketingSaid(p.decisions.join(" ")) }) }, p.at);
     const c = await tx.create(m.client, "consult", t);
     const got = c.ok ? await tx.get(m.client, "consult", id) : c;
     if (!got.ok) return marketingRefuse("store-failed", "no talk");
@@ -73,7 +73,7 @@ function dissentOf(talks: readonly MarketingTalk[]) {
     const said = t.turns.filter((x) => x.kind === "again")
       .map((x) => x.text);
     return said.length === 0 ? [] : [{ attendee: t.asker,
-      why: marketingSaid(said.join(" "), "the attendees") }];
+      why: marketingSaid(said.join(" ")) }];
   });
 }
 
@@ -153,7 +153,7 @@ const words = (o: Record<string, unknown>, k: string): string => {
   if (typeof v !== "string" || v.trim() === "") {
     throw new Error(`no ${k} in the answer`);
   }
-  return marketingSaid(v, "the seat");
+  return marketingSaid(v);
 };
 
 const jsonAnswer = (text: string): Record<string, unknown> => {
@@ -279,7 +279,7 @@ function rulingFor(seat: string, w: Ruled): string {
   const dropped = w.dropped.filter((d) => d.drafter === seat).map((d) =>
     `${d.id} dropped (${d.why})`);
   return marketingSaid(`The five: ${five.join("; ")}. Yours: `
-    + [...mine, ...dropped].join("; "), "the council");
+    + [...mine, ...dropped].join("; "));
 }
 
 /** Each sitting seat but the chair confirms the ruling with the chair. */

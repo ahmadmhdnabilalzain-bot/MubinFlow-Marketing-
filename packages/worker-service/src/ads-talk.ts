@@ -71,7 +71,7 @@ async function rewrite(o: AdsTalkRun, old: AdsCreative, note: string) {
   return next;
 }
 
-const spoken = (s: string) => marketingSaid(s, "the seat");
+const spoken = (s: string) => marketingSaid(s);
 const said = (c: AdsCreative) => spoken([c.text.en, c.text.ar]
   .filter(Boolean).join(" / "));
 

@@ -66,7 +66,7 @@ export function marketingTalkKeeps(old: MarketingTalk | undefined,
 
 /** A seat's words as they are: nothing is cut, and a runaway is refused
  * aloud. */
-export function marketingSaid(s: string, who: string): string {
+export function marketingSaid(s: string, who = "a seat"): string {
   const t = s.trim();
   if (t.length > MARKETING_RUNAWAY_CHARS) {
     throw new Error(`talk: ${who} gave ${t.length} characters, above the `

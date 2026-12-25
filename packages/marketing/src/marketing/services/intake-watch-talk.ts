@@ -19,8 +19,8 @@ import type { MarketingWatchVerdict } from "./intake-chat-watch";
 const WATCH = "account-manager", CHAT = "client-onboarding";
 /** The most the record holds of the question (400) and of a turn (600):
  * a longer one is told as cut. The reason stays whole on the safe road. */
-const asked = (s: string) => marketingSaid(s, "the watcher");
-const said = (s: string) => marketingSaid(s, "the seat");
+const asked = (s: string) => marketingSaid(s);
+const said = (s: string) => marketingSaid(s);
 const mine = (order: string) => `watch-${order}-`.replace(/[^\w.-]/g, "-");
 
 type Held = { talk: MarketingTalk; version: number };

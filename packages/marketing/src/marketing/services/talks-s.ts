@@ -35,9 +35,9 @@ export async function marketingTalkTell(store: MarketingStore,
     & { answered?: string | undefined }, at: At) {
   const { answered, ...start } = i;
   const talk = marketingTalkOpen({ ...start,
-    question: marketingSaid(i.question, "the asker"),
+    question: marketingSaid(i.question),
     ...answered === undefined ? {}
-      : { answered: marketingSaid(answered, "the answerer") } }, at.now);
+      : { answered: marketingSaid(answered) } }, at.now);
   return store.transaction(talk.client, async (tx) => {
     const made = await tx.create(talk.client, "consult", talk);
     if (!made.ok) {
@@ -108,7 +108,7 @@ export async function marketingBuildTalk(store: MarketingStore,
       "a ruling says whether the work stands: true or false");
   }
   const id = marketingBuildTalkId(i.client, i.job, i.round);
-  const words = marketingSaid(said, "the seat");
+  const words = marketingSaid(said);
   const period = await marketingTalkPeriod(store, i.client, i.now);
   return store.transaction(i.client, async (tx) => {
     const got = await tx.get(i.client, "consult", id);
