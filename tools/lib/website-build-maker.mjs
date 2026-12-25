@@ -466,5 +466,8 @@ export async function buildDoc(ctx, dir, deps = {}) {
     system: 'not wired yet', testMethod: 'not tested yet',
     result: 'open' }], publishedVersionName: `${ctx.jobNumber}-v1` },
   findingsOfTheLastRound: na('round 1 has no earlier round'),
-  whatIsLeft: na('nothing is left open by the build itself') } };
+  whatIsLeft: na('nothing is left open by the build itself'),
+  // what this build can be: no authored 3D, no review rounds (4ji)
+  grade: { level: 'weekend', premium: false, authored3d: [] },
+  reviewLoop: na('not premium') } };
 }

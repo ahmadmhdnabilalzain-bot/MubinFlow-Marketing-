@@ -91,3 +91,18 @@ describe("review loop", () => {
     expect(issues(premium(rs)).length).toBeGreaterThan(0);
   });
 });
+
+describe("a build stored before the grade", () => {
+  const without = (...keys: string[]) => {
+    const v = structuredClone(good) as { body: Record<string, unknown> };
+    for (const k of keys) delete v.body[k];
+    return v;
+  };
+  it("still reads, so the stored record plays again", () => {
+    expect(issues(without("grade", "reviewLoop"))).toEqual([]);
+  });
+  it("cannot call itself premium without a loop", () => {
+    const v = withPath(without("reviewLoop"), "body.grade.premium", true);
+    expect(issues(v)).toEqual(["body.reviewLoop"]);
+  });
+});
