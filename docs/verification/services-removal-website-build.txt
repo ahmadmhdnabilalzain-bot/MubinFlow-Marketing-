@@ -1,0 +1,89 @@
+Website build takes over from the landing page build, 2026-12-25 07:40 UTC,
+tree 04bf4994dd. Tool door, site checks and grade rules run as
+code on an in-memory store with a stand-in media model. No model call and
+no live agent run: the brief allows no paid call.
+ ✓ tests/marketing/services/p1-web-plan.test.ts > media_make: a website build 
+with a generation plan > makes one asset of the signed plan, not plan-refused 76
+ms
+ ✓ tests/marketing/services/p1-web-plan.test.ts > media_make: a website build 
+with a generation plan > is plan-refused when the piece has no plan, and spends 
+nothing 11ms
+ ✓ tests/marketing/services/p1-web-plan.test.ts > media_make: a website build 
+with a generation plan > is plan-refused while the plan is not signed 12ms
+ ✓ tests/marketing/services/web-build-submit.test.ts > artifact_submit: the we
+bsite build and its site checks > is refused when the built pages fail, and noth
+ing is stored 109ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_make: the web deve
+loper > passes the door in its own website build 72ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_make: the web deve
+loper > is refused in any other document's task 13ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_make: the web deve
+loper > is refused for a piece that is not its own 13ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_make: the web deve
+loper > never judges, in a website build or anywhere 12ms
+ ✓ tests/marketing/services/web-build-submit.test.ts > artifact_submit: the we
+bsite build and its site checks > is refused where nothing is built 17ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_render: the web de
+veloper > renders the shot route in its website build 52ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_render: the web de
+veloper > is refused the scene and composition routes 12ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_render: the web de
+veloper > is refused in any other document's task 14ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_render: the web de
+veloper > is refused for a piece that is not its own 11ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > the picture routes > hav
+e no fallback: every need is Nano Banana 3 (4pc) 3ms
+ ✓ tests/marketing/services/p1-web-start.test.ts > the website build to a made
+ picture > lets the plan start while the build is in progress 6ms
+ ✓ tests/marketing/services/p1-web-start.test.ts > the website build to a made
+ picture > then accepts the web developer's make from the signed plan 48ms
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+ ✓ tests/marketing/needs-any-of.test.ts > a generation plan starts from a buil
+d in progress > starts from a signed production plan, as before 8ms
+ ✓ tests/marketing/needs-any-of.test.ts > a generation plan starts from a buil
+d in progress > waits for the production plan when there is nothing else 1ms
+ ✓ tests/marketing/needs-any-of.test.ts > a generation plan starts from a buil
+d in progress > starts the site's plan from the website build 3ms
+ ✓ tests/marketing/needs-any-of.test.ts > a generation plan starts from a buil
+d in progress > never starts another piece's plan from the website build 0ms
+ ✓ tests/marketing/needs-any-of.test.ts > a generation plan starts from a buil
+d in progress > does not start from a production plan only in draft 0ms
+ ✓ tests/marketing/needs-any-of.test.ts > only one document has an alternative
+ > lists one `anyOf` in the whole lifecycle 0ms
+ ✓ tests/marketing/website-qa.test.ts > a website order from build to launch >
+ starts the quality report on a build draft 13ms
+ ✓ tests/marketing/website-qa.test.ts > a website order from build to launch >
+ starts the quality report on a build in-review 1ms
+ ✓ tests/marketing/website-qa.test.ts > a website order from build to launch >
+ is ready to launch once the report is signed off 1ms
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+ ✓ tests/marketing-art-website-grade.test.ts > grade > accepts a premium recor
+d with three rounds 11ms
+ ✓ tests/marketing-art-website-grade.test.ts > grade > accepts agency-scale wi
+th an authored .glb 3ms
+ ✓ tests/marketing-art-website-grade.test.ts > grade > refuses agency-scale wi
+th no authored 3D 2ms
+ ✓ tests/marketing-art-website-grade.test.ts > grade > refuses agency-scale wh
+ose 3D file is not a model 2ms
+ ✓ tests/marketing-art-website-grade.test.ts > grade > refuses a grade that is
+ not listed 1ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses premium w
+ith the loop skipped 1ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses premium w
+ith two rounds 3ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses rounds ou
+t of number 1ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses a last ro
+und that is not accept 1ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses an early 
+round that accepts 1ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses a round w
+ith one film 2ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses a round w
+ith no reference film 1ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses a critiqu
+e by anyone but the quality-reviewer 1ms
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
