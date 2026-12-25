@@ -168,6 +168,17 @@ test('a text passed once as a fact is still code\'s words', () => {
   assert.equal(t('later(AGAIN)'), 1);
 });
 
+test('a seat\'s label never stands in for its words', () => {
+  const t = (x) => planted(saidByCode, `answered(run, t, ${x});`);
+  assert.equal(t(`a.reasons.join('; ') || a.stance`), 1);
+  assert.equal(t(`(r.reasons ?? []).join('; ') || r.verdict`), 1);
+  assert.equal(t(`reasons.join('; ') || verdict`), 1);
+  assert.equal(t('got.words ?? r.verdict'), 1);
+  assert.equal(t('rec.ruled || r.verdict'), 0);
+  assert.equal(t('v.reason ?? v.verdict'), 0);
+  assert.equal(t(`a.reasons.join('; ') || LATER`), 0);
+});
+
 test('an allowed row must still name a hit, and say why', () => {
   const hits = [{ file: 'a', text: 'talks: [],' }];
   const row = { file: 'a', line: 'talks: [],', reason: 'never talked' };

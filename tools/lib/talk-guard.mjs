@@ -176,10 +176,22 @@ function turnKeys(n, m) {
     .filter((k) => !event || (k !== 'about' && k !== 'question'));
 }
 
+// a seat's reasons, or else the label it picked: code choosing its words
+const WORDS = /^(join|words|reasons)$/;
+const LABEL = /^(verdict|stance)$/;
+const last = (n) => n?.property?.name ?? n?.name
+  ?? (n?.callee ? last(n.callee) : '');
+const stoodIn = (n) => n.type === 'LogicalExpression'
+  && n.operator !== '&&' && LABEL.test(last(n.right))
+  && WORDS.test(last(n.left));
+
 /** Turns whose text is code's: a talk's question, answer or verdict. */
 export function saidByCode(tree, names) {
   const out = [];
   each(tree, (n) => {
+    if (stoodIn(n)) {
+      out.push([n.loc.start.line, 'a label stands in for words']);
+    }
     if (n.type !== 'ObjectExpression') return;
     const m = propsOf(n);
     for (const k of turnKeys(n, m)) {
