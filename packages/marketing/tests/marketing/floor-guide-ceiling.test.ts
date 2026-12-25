@@ -26,7 +26,8 @@ describe("no cost ceiling on a Claude floor call (4nd)", () => {
     const writer = { id: "w", vendor: "anthropic", model: WRITER_MODEL,
       async ask() {
         if (slip) { slip = false; return { text: "no", costUsd: 0.1 }; }
-        return { text: JSON.stringify(goodDraft(sites)), costUsd: 0.1 };
+        return { text: JSON.stringify({ ...goodDraft(sites),
+          say: "I gave it a number." }), costUsd: 0.1 };
       } };
     const refuse = onceRefusing({ "general-type": "vague, no number" });
     const checker = checkerOn((n, k) => refuse(n, k));

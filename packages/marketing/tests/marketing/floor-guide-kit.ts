@@ -88,10 +88,22 @@ export function seat(vendor: string, model: string,
       calls.push(c);
       // a scripted seat confirms a ruling the way a model must
       const r = c.prompt.startsWith("RULINGS:") ? haveAll(c.prompt)
-        : say(calls.length - 1, c);
+        : withWords(c.prompt, say(calls.length - 1, c));
       if (r instanceof Error) throw r;
       return { text: r, costUsd };
     } };
+}
+
+/** What a scripted writer says of the revision it hands back. */
+export const WRITER_SAYS = "I named the number the gate reads.";
+/** A round back is answered with the writer's own words, as a model
+ * must; an answer that already carries `say` is left as it is. */
+function withWords(prompt: string, r: string | Error): string | Error {
+  if (r instanceof Error || !/\nRound 2: /.test(prompt)) return r;
+  let j: Record<string, unknown>;
+  try { j = JSON.parse(r) as Record<string, unknown>; } catch { return r; }
+  return ["general", "sectors", "drop"].some((k) => k in j) && !("say" in j)
+    ? JSON.stringify({ ...j, say: WRITER_SAYS }) : r;
 }
 
 export const writerOn = (say: Parameters<typeof seat>[2]) =>
@@ -105,7 +117,8 @@ export const talkIds = (prompt: string): string[] => (JSON.parse(
   { id: string }[]).map((t) => t.id);
 /** A seat's confirmation that it has each ruling. */
 export const haveAll = (prompt: string): string =>
-  JSON.stringify({ have: talkIds(prompt) });
+  JSON.stringify({ have: talkIds(prompt).map((id) => ({ id,
+    say: `I have the ruling on ${id}.` })) });
 /** The managing director: keeps, or drops when `keep` says so. */
 export const rulerOn = (keep: (id: string) => boolean = () => true) =>
   seat("anthropic", CHECKER_MODEL, (_n, c) => JSON.stringify({ rulings:
