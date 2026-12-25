@@ -20,6 +20,7 @@ import { fileBeat as interfaceFile } from "./interface-beat.mjs";
 const FAULT = { what: "the handle is bent", where: "left", rule: "bar" };
 const kinds = (t) => t.turns.map((x) => x.kind);
 const yes = JSON.stringify({ settled: true, words: "Mended." });
+const HAD = JSON.stringify({ confirmed: true, words: "I have it." });
 const no = JSON.stringify({ settled: false, words: "Still bent." });
 const STOP = '{"proceed":false,"words":"Send it to our own team."}';
 const judged = (c) => c.task.includes("--- the made thing ---");
@@ -104,7 +105,7 @@ async function chat(reads) {
     let text = review({ segments: [{ id: "support/bar" }] }, ADJ);
     if (a.system.startsWith("Confirm or not")) text = reads[r++] ?? no;
     else if (a.system.startsWith("Rule on")) text = "Say it in one line.";
-    else if (a.system.startsWith("Say in one line")) text = "I have it.";
+    else if (a.system.startsWith("Say whether")) text = HAD;
     return { text, costUsd: 0.01, model: a.model };
   };
   const s = chatSession(inner, { services: ["support"], ask,
@@ -164,7 +165,7 @@ const tmp = (t) => {
   return path.join(dir, "v.json");
 };
 const talksIn = (f) => JSON.parse(fs.readFileSync(f, "utf8")).talks;
-const up = async (_, c) => (c.task.startsWith("Rule on") ? STOP : "I have it");
+const up = async (_, c) => (c.task.startsWith("Rule on") ? STOP : HAD);
 
 test("E: a lost template is a talk with its maker, one per piece",
   async (t) => {
@@ -190,7 +191,7 @@ test("F: a lost interface pair is a talk that a new verdict keeps",
     await interfaceFile(file, v("rival"), up);
     const [open] = talksIn(file);
     assert.equal(open.channel, "interface-beat");
-    assert.match(open.turns.at(-1).text, /no sign-in steps/);
+    assert.ok(open.turns.some((x) => /no sign-in steps/.test(x.text)));
     await interfaceFile(file, v("ours"), up);
     assert.equal(talksIn(file)[0].state, "confirmed");
   });
@@ -276,7 +277,8 @@ test("a new rule round keeps an open talk and lets the reader end it",
       sections: [{ id: "s/rules", sha: "x", listed: ["a.md"], files: [{
         path: "a.md", sha: "y", lines: 1, text: "Rule A." }] }],
       ask: async () => ({ model: "claude-opus-5-6", text:
-        '{"findings":[],"notes":[],"setAside":null}' }),
+        '{"findings":[],"notes":[],"setAside":null,'
+        + '"words":"I read it again."}' }),
       write: async (d) => d,
       drafts: [{ id: "c1", text: "Ours, ready.", talks: [open] }] });
     const { record } = out.get("c1");

@@ -16,7 +16,9 @@ async function run(settled) {
       text = JSON.stringify({ settled, words: 'as read' });
     } else if (a.system?.startsWith('Review this')) text = points;
     else if (a.system?.startsWith('Rule on')) text = 'Say it shorter.';
-    else if (a.system?.startsWith('Say in one line')) text = 'I have it.';
+    else if (a.system?.startsWith('Say whether')) {
+      text = '{"confirmed":true,"words":"I have it."}';
+    }
     return { text, costUsd: 0, model: a.model };
   });
   await chatAsk(ask, { services: ['support'], ask, config: config(false),
