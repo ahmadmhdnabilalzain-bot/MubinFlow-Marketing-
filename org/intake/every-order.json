@@ -109,9 +109,8 @@
      "id": "assets", "records": "assets", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "Which of these do you have, and which should we create:",
-      "a logo, brand colours, page text, product or team",
-      "photos? Name each."
+      "Which of these do you have, and which are missing: a",
+      "logo, brand colours, page text, product or team photos?", "Name each."
      ],
      "what": "Which of copy, photos and logo are missing",
      "usedBy": ["all/production-plan", "all/generation-plan"],

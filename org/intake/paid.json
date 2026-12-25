@@ -143,9 +143,8 @@
      "id": "assets",
      "source": "ppc-specialist/playbooks/meta-creative-formats.md",
      "en": [
-      "Which of these do you have, and which should we create:",
-      "a logo, brand colours, product photos or videos, ad",
-      "copy? Name each."
+      "Which of these do you have, and which are missing: a",
+      "logo, brand colours, product photos or videos, ad copy?", "Name each."
      ]
     }
    ]
@@ -158,7 +157,7 @@
      "source": "performance-lead/playbooks/budget-allocation.md",
      "en": [
       "Which channels do you want considered: search, social,",
-      "video, display, outdoor?"
+      "video, display?"
      ],
      "what": "Platforms, or that we choose",
      "usedBy": ["paid/ads-order", "paid/access-checklist"], "readFrom": [],

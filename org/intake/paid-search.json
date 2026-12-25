@@ -101,8 +101,8 @@
     {
      "id": "assets", "source": "ppc-specialist/playbooks/google-ads-build.md",
      "en": [
-      "Which of these do you have, and which should we create:",
-      "ad copy, a logo, a landing page? Name each."
+      "Which of these do you have, and which are missing: ad",
+      "copy, a logo, a landing page? Name each."
      ]
     }
    ]

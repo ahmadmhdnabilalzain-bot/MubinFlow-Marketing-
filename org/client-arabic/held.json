@@ -850,9 +850,9 @@
     "their source, live talk or sent, and language?"
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "an old mark, brand colours, a tagline, photos of your ",
-    "sign or cards? Name each."
+    "Which of these do you have, and which are missing: an ",
+    "old mark, brand colours, a tagline, photos of your sign ",
+    "or cards? Name each."
    ],
    "q.pieces": [
     "Which pieces are in the order: cards, e-mail signature, ",
@@ -1374,9 +1374,9 @@
     "payment."
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "a logo, brand colours, page text, product or team ",
-    "photos? Name each."
+    "Which of these do you have, and which are missing: a ",
+    "logo, brand colours, page text, product or team photos? ",
+    "Name each."
    ],
    "q.pages": [
     "Do you need one landing page or several? Name each page, ",
@@ -2097,8 +2097,8 @@
     "or your own idea?"
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "a logo, brand colours, photos, videos, written captions? ",
+    "Which of these do you have, and which are missing: a ",
+    "logo, brand colours, photos, videos, written captions? ",
     "Name each."
    ],
    "q.cadence": [
@@ -2133,8 +2133,10 @@
     "account?"
    ],
    "q.promotions": [
-    "Giveaways, competitions or paid ",
-    "partnerships: which do you want, or none?"
+    "In the months of this order, do you plan anything our ",
+    "posts must announce: an offer, an opening or a ",
+    "competition of your own? Give each with its dates and ",
+    "exact terms, or say nothing is planned."
    ],
    "q.complaints": [
     "A complaint or bad comment: who do we tell, and how ",
@@ -2250,9 +2252,9 @@
     "Which of our ad packages do you take?"
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "a logo, brand colours, product photos or videos, ad ",
-    "copy? Name each."
+    "Which of these do you have, and which are missing: a ",
+    "logo, brand colours, product photos or videos, ad copy? ",
+    "Name each."
    ],
    "q.runDates": [
     "How long should the ads run: the start and end date?"
@@ -2302,6 +2304,10 @@
     "Are there ads or brands you like? A name is enough; say ",
     "what you like in each, or say none. Only if you like: it ",
     "is never a must."
+   ],
+   "q.channels": [
+    "Which channels do you want considered: search, social, ",
+    "video, display?"
    ]
   },
   "intake-paid-social": {
@@ -2329,9 +2335,9 @@
     "card, and will they connect them after payment?"
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "a logo, brand colours, product photos or videos, ad ",
-    "copy? Name each."
+    "Which of these do you have, and which are missing: a ",
+    "logo, brand colours, product photos or videos, ad copy? ",
+    "Name each."
    ],
    "q.references": [
     "Are there ads or brands you like? A name is enough; say ",
@@ -2368,8 +2374,8 @@
     "Say nothing if all is ready."
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "ad copy, a logo, a landing page? Name each."
+    "Which of these do you have, and which are missing: ad ",
+    "copy, a logo, a landing page? Name each."
    ],
    "q.references": [
     "Are there ads or brands you like? A name is enough; say ",
@@ -2398,8 +2404,8 @@
     "Say nothing if all is ready."
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "a keyword list, service pages, a logo? Name each."
+    "Which of these do you have, and which are missing: a ",
+    "keyword list, service pages, a logo? Name each."
    ],
    "q.references": [
     "When you search for what you sell, which sites that come ",
@@ -2475,9 +2481,8 @@
     "Who approves changes and new pages?"
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "page copy, case studies, reviews, photos, a logo? Name ",
-    "each."
+    "Which of these do you have, and which are missing: page ",
+    "copy, case studies, reviews, photos, a logo? Name each."
    ],
    "q.noSite": [
     "If you have no website: do we build a website first, or ",
@@ -3126,9 +3131,9 @@
     "say none. Only if you like: it is never a must."
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "a logo, brand colours, page text, product or team ",
-    "photos? Name each."
+    "Which of these do you have, and which are missing: a ",
+    "logo, brand colours, page text, product or team photos? ",
+    "Name each."
    ],
    "q.billTo": [
     "Who do we bill: the name on the invoice, the billing ",

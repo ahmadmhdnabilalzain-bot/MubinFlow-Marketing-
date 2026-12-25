@@ -138,9 +138,8 @@
     {
      "id": "assets", "source": "client-onboarding/library/discovery/index.md",
      "en": [
-      "Which of these do you have, and which should we create:",
-      "a logo, brand colours, page text, product or team",
-      "photos? Name each."
+      "Which of these do you have, and which are missing: a",
+      "logo, brand colours, page text, product or team photos?", "Name each."
      ]
     },
     {

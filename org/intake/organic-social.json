@@ -152,8 +152,8 @@
       "social-media-manager/playbooks/", "content-system-and-batching.md"
      ],
      "en": [
-      "Which of these do you have, and which should we create:",
-      "a logo, brand colours, photos, videos, written captions?", "Name each."
+      "Which of these do you have, and which are missing: a",
+      "logo, brand colours, photos, videos, written captions?", "Name each."
      ]
     }
    ]
@@ -375,12 +375,15 @@
      "id": "promotions", "field": "promotions", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "Giveaways, competitions or paid",
-      "partnerships: which do you want, or none?"
+      "In the months of this order, do you plan anything our",
+      "posts must announce: an offer, an opening or a",
+      "competition of your own? Give each with its dates and",
+      "exact terms, or say nothing is planned."
      ],
-     "what": "Giveaways and paid partnerships",
+     "what": "What the client itself announces in these months",
      "usedBy": ["organic-social/content-calendar"], "readFrom": [],
-     "inHand": "Those named, or none", "answer": "fact", "ownYes": true
+     "inHand": ["Each with its dates and exact terms, or nothing planned"],
+     "answer": "fact", "ownYes": true
     }
    ]
   },
