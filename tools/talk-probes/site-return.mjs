@@ -1,5 +1,6 @@
 // Runs the real functions of the site-return channel: the writer's
 // answers, then the reviewer's own act on the stored document.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

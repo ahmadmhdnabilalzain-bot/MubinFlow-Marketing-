@@ -7,6 +7,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // answers to lab/w-gap-templates/pairs/.
 //   node --import tsx tools/templates-beat.mjs [--template id]
 //     [--round 1] [--seed n]
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

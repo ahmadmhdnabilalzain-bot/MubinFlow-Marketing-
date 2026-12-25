@@ -31,12 +31,18 @@ export const Finding = z.strictObject({
 });
 export type Finding = z.infer<typeof Finding>;
 
+/** The reader's own sentence on its verdict, filed in its talk. */
+const Words = z.string().min(1).max(300)
+  .describe("One sentence in your own words on your verdict.");
+
 export const Reading = z.strictObject({
   verdict: z.enum(["passed", "failed", "unsure"]),
+  words: Words,
   findings: z.array(Finding).max(60),
 });
 export const BackReading = z.strictObject({
   verdict: z.enum(["passed", "failed", "unsure"]),
+  words: Words,
   findings: z.array(Finding).max(60),
   /** The English meaning, one entry per Arabic line, in order. */
   english: z.array(z.string().min(1).max(1000)).max(200),
@@ -55,7 +61,7 @@ export type ReadingRecord = {
   round: number; attempt: 1 | 2;
   model: string; at: string; seconds: number; costMicros: number;
   ok: boolean; error?: string;
-  verdict?: Verdict; findings: Finding[];
+  verdict?: Verdict; findings: Finding[]; words?: string;
   english?: string[]; drift?: boolean;
 };
 

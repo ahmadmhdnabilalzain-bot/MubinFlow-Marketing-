@@ -1,0 +1,83 @@
+// A talk of the service moves only on a seat's own words: none are filled
+// in, a "no" after the ruling closes nothing, and a run lost on the way
+// is taken up where it stood.
+import { describe, expect, it } from "vitest";
+import type { MarketingTalk } from "@payroll/engine/marketing";
+import { runTalk, type TalkSeats } from "../src/talk-run";
+
+const AT = "2026-12-25T00:00:00Z";
+const START = { id: "o/1", client: "c1", channel: "search-change-set" as
+  const, opener: "quality-reviewer", to: "seo-specialist",
+  question: "Mend the title." };
+
+/** Never settled, so every talk goes to the ruling. */
+function seats(more: Partial<TalkSeats> = {}) {
+  const asked: string[] = [];
+  const s: TalkSeats = {
+    read: async () => ({ settled: false, words: "Still wrong." }),
+    again: async () => "I changed it.",
+    rule: async () => { asked.push("rule"); return "It stays out."; },
+    have: async (who) => { asked.push(who);
+      return { confirmed: true, words: `${who} has it.` }; },
+    ...more };
+  return { s, asked };
+}
+const run = (talks: MarketingTalk[], s: TalkSeats, start = START) =>
+  runTalk(talks, start, s, () => AT);
+const texts = (t: MarketingTalk) => t.turns!.map((x) => x.text);
+
+describe("no word of a talk is filled in", () => {
+  for (const part of ["again", "rule"] as const) {
+    it(`asks again, then leaves it, when ${part} says nothing`, async () => {
+      const talks: MarketingTalk[] = [];
+      let n = 0;
+      await expect(run(talks, seats({ [part]: async () => {
+        n += 1; return "  "; } }).s)).rejects.toThrow(/no words of its own/);
+      expect(n).toBe(2);
+      expect(texts(talks[0]!)).not.toContain("(no words)");
+      expect(talks[0]!.state).not.toBe("confirmed");
+    });
+  }
+  it("does not take a verdict or a receipt with no words", async () => {
+    for (const more of [{ read: async () => ({ settled: true, words: "" }) },
+      { have: async () => ({ confirmed: true, words: " " }) }]) {
+      const talks: MarketingTalk[] = [];
+      await expect(run(talks, seats(more).s)).rejects
+        .toThrow(/no words of its own/);
+      expect(talks[0]!.turns!.filter((t) => t.kind === "confirm"))
+        .toEqual([]);
+    }
+  });
+  it("opens nothing on an empty question", async () => {
+    const talks: MarketingTalk[] = [];
+    await expect(run(talks, seats().s, { ...START, question: " " }))
+      .rejects.toThrow(/no words of its own/);
+    expect(talks).toEqual([]);
+  });
+});
+
+describe("after a ruling", () => {
+  it("is not closed by a no, and is not ruled twice", async () => {
+    const talks: MarketingTalk[] = [];
+    const no = seats({ have: async () => ({ confirmed: false,
+      words: "I cannot do that." }) });
+    await expect(run(talks, no.s)).rejects
+      .toThrow(/has not confirmed.*I cannot do that/);
+    expect(talks[0]!.turns!.filter((t) => t.kind === "confirm")).toEqual([]);
+    const yes = seats();
+    expect((await run(talks, yes.s)).state).toBe("confirmed");
+    expect(yes.asked).not.toContain("rule");
+  });
+  it("asks only who has not answered, after a run that stopped",
+    async () => {
+      const talks: MarketingTalk[] = [];
+      let n = 0;
+      await expect(run(talks, seats({ have: async (who) => {
+        if ((n += 1) === 2) throw new Error("the run stopped");
+        return { confirmed: true, words: `${who} has it.` };
+      } }).s)).rejects.toThrow("stopped");
+      const next = seats();
+      expect((await run(talks, next.s)).state).toBe("confirmed");
+      expect(next.asked).toHaveLength(1);
+    });
+});

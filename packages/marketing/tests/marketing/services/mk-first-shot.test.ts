@@ -70,7 +70,7 @@ describe("right first time: waste and the second attempt", () => {
         "refuse", { note: "Cold" }));
       const m = await maker(r);
       const raw = (redo: object) => ({ ...make("still-one", "key-two-2"),
-        redo });
+        redo, words: "I mended the light." });
       for (const redo of [{ replaces: 1, why: "Cold" },
         { replaces: 1, why: "Cold", cause: "prompt-fault" },
         { replaces: 1, why: "Cold", cause: "prompt-fault",
@@ -86,7 +86,8 @@ describe("right first time: waste and the second attempt", () => {
       await once(r, "key-three-1");
       await (await reviewer(r)).call("media_make", judge("still-one", 1,
         "refuse", { note: "Cold" }));
-      const a = await once(r, "key-three-2", { redo: { replaces: 1,
+      const a = await once(r, "key-three-2", { words: "I mended the light.",
+      redo: { replaces: 1,
         why: "Cold light", cause: "prompt-fault",
         fix: "Do name the colour of the light in every prompt" } });
       expect(a.ok).toBe(true);

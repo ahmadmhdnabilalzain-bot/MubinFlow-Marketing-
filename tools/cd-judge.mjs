@@ -12,6 +12,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // brief.json: { business, facts: [...], results: [...] }; the results
 // are real and sourced, or empty (proof is then not applicable).
 // piece.json: { headline, ctas: [...], copy: [...] }.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

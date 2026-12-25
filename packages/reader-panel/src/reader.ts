@@ -42,6 +42,7 @@ async function once(a: Ask, id: ReaderId, system: string, p: Piece,
       ? "the English is not one entry per line" : null);
   if (bad) return { ...base, ok: false, error: bad, findings: [] };
   return { ...base, ok: true, verdict: v.verdict, findings: v.findings,
+    words: v.words,
     ...(id === "back-translation" ? { english: v.english } : {}) };
 }
 

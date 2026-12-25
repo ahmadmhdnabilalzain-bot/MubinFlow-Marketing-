@@ -9,6 +9,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // machine (LEDGER 4mg): the pairs' rival-*.png are git-ignored.
 //   node --import tsx tools/shaders-beat.mjs --look <id> | --tech <id>
 //     [--round n] [--seed n] [--url <catalogue url>]
+import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';

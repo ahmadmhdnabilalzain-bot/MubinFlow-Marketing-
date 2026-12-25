@@ -16,6 +16,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //     [--order order.json]  (its shared context goes to the judge, 4px)
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the
 // cap. Exit code 3 when the work goes back or is held, 0 when it passes.
+import 'tsx';
 import { OWNER_ONLY } from './lib/judge-by.mjs';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
@@ -47,7 +48,8 @@ export function parseArgs(argv) {
         a.ours.push(argv[++i]);
       }
     } else if (['--kind', '--job', '--subject', '--sector', '--round',
-      '--ours-url', '--ours-dir', '--out', '--seed', '--order'].includes(k)) {
+      '--ours-url', '--ours-dir', '--out', '--seed', '--order',
+      '--words'].includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
   }
@@ -166,6 +168,7 @@ export async function floorVerdict(a, d = {}) {
     return await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
       subject: a.subject, round, sector: a.sector, ours,
       ...(a.concept ? { concept: a.concept } : {}),
+      ...(a.words ? { words: a.words } : {}),
       guidelines: m.marketingFloorGuidelinesInUse(
         (await import('../packages/contract/src/index.ts'))
           .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });

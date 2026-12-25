@@ -3,6 +3,7 @@
 // orders: unpaid and silent, paid and silent, paid with both rounds
 // used and no approval. Nothing is sent: messages go to an outbox.
 //   node --import tsx tools/w-e2-scenario.mjs
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

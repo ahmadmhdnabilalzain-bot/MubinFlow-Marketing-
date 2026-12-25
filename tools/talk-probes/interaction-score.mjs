@@ -1,4 +1,5 @@
 // Runs the real interaction step for the interaction-score channel.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

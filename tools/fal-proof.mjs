@@ -11,6 +11,7 @@
 //   MF_JOBS_ROOT=/tmp/jobs node tools/fal-proof.mjs --job INT-x
 //     --service social-content --step plan-x --task task.md --out
 //     plan.md --run "node --import tsx lab/x/run.mjs" [--file f.txt]
+import 'tsx';
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

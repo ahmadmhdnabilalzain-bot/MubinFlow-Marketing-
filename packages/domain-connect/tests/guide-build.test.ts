@@ -1,6 +1,6 @@
 // A provider with no guide gets one (LEDGER 4mb): a task opens when
 // the guide is refused, an agent drafts from the provider's own help
-// pages, a second checks every step, two rounds at most, and only a
+// pages, a second checks every step, three rounds at most, and only a
 // checked guide is served. Faults are planted in lab/w-adjust-guide.
 import { describe, expect, it } from "vitest";
 import {
@@ -219,7 +219,7 @@ describe("only a checked guide is served", () => {
   });
 });
 
-describe("two rounds at most, then held for the operator", () => {
+describe("three rounds at most, then held for the operator", () => {
   it("a failed check goes back to the drafter with its findings",
     async () => {
       const w = await world();
@@ -232,19 +232,19 @@ describe("two rounds at most, then held for the operator", () => {
         .toContain("not on the page");
       expect((await taskOf(w)).rounds).toBe(2);
     });
-  it("two failed rounds hold the task, and a third is refused",
+  it("three failed rounds hold the task, and a fourth is refused",
     async () => {
       const w = await world();
-      const d = drafting([draft(), draft(), draft()]);
+      const d = drafting([draft(), draft(), draft(), draft()]);
       const c = checking([false]);
       const r = await run(w, d, c);
       expect(r.ok && r.task.state).toBe("held");
-      expect(d.calls).toHaveLength(2);
+      expect(d.calls).toHaveLength(3);
       const t = await taskOf(w);
       expect(t.heldBecause).toContain("not on the page");
       const again = await run(w, d, c);
       expect(again.ok).toBe(false);
-      expect(d.calls).toHaveLength(2);
+      expect(d.calls).toHaveLength(3);
       const sentence = await marketingNeedGuide(w.env, OP, C, w.job,
         "Zed Hosting", D);
       expect(sentence.ok && sentence.state).toBe("held");

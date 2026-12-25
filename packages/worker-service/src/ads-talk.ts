@@ -23,7 +23,9 @@ const READER = "quality-reviewer", WRITER = "copywriter";
 const cut = (s: string) => marketingToldCut(s, 600);
 
 export type AdsTalks = { creatives: AdsCreative[];
-  talks: MarketingTalk[] };
+  talks: MarketingTalk[];
+  /** Talks whose ruling let the ad be shown; any other ruled ad is held. */
+  shown: string[] };
 export type AdsTalkRun = { env: Pick<JobEnv, "records">; key: string;
   client: string; order: string; plan: AdsPlan; write: CreativeMaker;
   read: PanelRead; now: () => string };
@@ -109,8 +111,8 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
       + "reader of a paid ad. Your ruling is final.", "May the ad as last "
       + "written be shown to the client? Say clear to show it, stop to "
       + "hold it, and why in one sentence.");
-    state.talks[i] = moved(marketingTalkRule(t, t.ruler!, cut(
-      `${r.verdict === "clear" ? "show" : "hold"}: ${r.why}`), at));
+    if (r.verdict === "clear") (state.shown ??= []).push(t.id);
+    state.talks[i] = moved(marketingTalkRule(t, t.ruler!, cut(r.why), at));
     return;
   }
   const has = (who: string) => t.turns!.some((x) => x.by === who
@@ -122,8 +124,13 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
     t = moved(marketingTalkConfirm(t, t.to, said(c), at));
   } else {
     const r = await seat("You read paid social ads and raised points on "
-      + "this one.", "The manager has ruled. Say in one sentence that you "
-      + "have the ruling and what you now accept.");
+      + "this one.", "The manager has ruled. Say clear if you have the "
+      + "ruling and accept it, stop if not, and in one sentence what you "
+      + "now accept.");
+    if (r.verdict !== "clear") {
+      throw new Error(`talk ${t.id} is not confirmed: the reader has not `
+        + `accepted the ruling: ${r.why}`);
+    }
     t = moved(marketingTalkConfirm(t, t.asker, cut(r.why), at));
   }
   state.talks[i] = t;
@@ -131,17 +138,17 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
 
 /** Held: the claims gate does not pass it, or the manager ruled it
  * held. A ruling never lifts the claims gate. */
-export const talkHeld = (t: MarketingTalk | undefined, r: Read) =>
+export const talkHeld = (t: MarketingTalk | undefined, r: Read,
+  shown: readonly string[]) =>
   !r.readings.find((x) => x.criterion === GATE.key)?.clear
-  || !!t?.turns?.some((x) => x.kind === "ruling"
-    && x.text.startsWith("hold"));
+  || (t?.ruler !== undefined && !shown.includes(t.id));
 
 /** The writer's ads, each point of the reader talked out; a run lost on
  * the way is taken up from what was kept. */
 export async function talkedAds(o: AdsTalkRun,
   make: () => Promise<AdsCreative[]>): Promise<AdsTalks> {
   const kept = await o.env.records.get<AdsTalks>(ADS_TALKS, o.key);
-  const state = kept ?? { creatives: await make(), talks: [] };
+  const state = kept ?? { creatives: await make(), talks: [], shown: [] };
   const save = () => o.env.records.put(ADS_TALKS, o.key, state);
   await save();
   for (let n = 0; n < state.creatives.length; n++) {

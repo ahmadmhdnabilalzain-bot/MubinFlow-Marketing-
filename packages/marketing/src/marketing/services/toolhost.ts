@@ -30,6 +30,7 @@ import {
   marketingHandOverConfirm, marketingHandOverMoved,
   marketingHandOverRows,
 } from "./talks-a";
+import { marketingHandInTurn } from "./talks-a-held";
 import { marketingMemoryMakeAttempts } from "./make-attempts";
 import { MARKETING_MAKE_ROUTES } from "./make-routes";
 import { marketingToolAlarm, marketingToolNote } from "./toolhost-figures";
@@ -144,6 +145,13 @@ const ends = (tool: string, input: unknown) => ENDS.includes(tool)
   || (tool === "artifact_patch"
     && (input as { then?: string }).then === "submit");
 
+/** The client a call names: a submit names it in its envelope. */
+const clientOf = (input: unknown) => {
+  const i = input as { client?: string;
+    document?: { envelope?: { client?: string } } };
+  return i.client ?? i.document?.envelope?.client;
+};
+
 async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   Promise<MarketingToolAnswer> {
   if (typeof name !== "string" || !Object.hasOwn(MARKETING_TOOLS, name)) {
@@ -177,25 +185,34 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   // a meeting part is handed in too, though it ends no gate
   const handIn = ends(tool, p.data) || tool === "meeting_contribute";
   const used = (p.data as { used?: MarketingUsedRows }).used ?? [];
-  const held = (ends(tool, p.data)
+  const run = () => gated(env, tool, p.data, handIn, used);
+  const a = await (handIn
+    ? marketingHandInTurn(env.ports.store, env.run.task, run) : run());
+  return "refused" in a ? a.refused
+    : marketingBounded(env, a.done, key, asked?.cursor);
+}
+
+/** The tool itself behind the talks' gates; a hand-in confirms what it
+ * used, or is not passed. */
+async function gated(env: MarketingToolEnv, tool: MarketingToolName,
+  data: unknown, handIn: boolean, used: Used) {
+  const held = (ends(tool, data)
     ? await marketingTalkGate(env.ports.store, env.run.task) : null)
     // another client's call is refused by its tool, and reads nothing
-    ?? (handIn && !otherClient(env, p.data)
+    ?? (handIn && clientOf(data) === env.run.client
       ? await notReceived(env, used) : null);
-  if (held !== null) return marketingToolNo("not-ready", held);
-  const a = await TOOLS[tool](env, p.data as never);
-  if (handIn && a.ok && !await confirmUsed(env, used)) {
-    return marketingToolNo("store-failed", "the hand-over was not kept");
+  if (held !== null) {
+    return { refused: marketingToolNo("not-ready", held) };
   }
-  return marketingBounded(env, a, key, asked?.cursor);
+  const done = await TOOLS[tool](env, data as never);
+  if (handIn && done.ok && !await confirmUsed(env, used)) {
+    return { refused: marketingToolNo("store-failed",
+      "the hand-over was not kept") };
+  }
+  return { done };
 }
 
 type Used = NonNullable<MarketingUsedRows>;
-
-const otherClient = (env: MarketingToolEnv, input: unknown) => {
-  const { client } = input as { client?: string };
-  return client !== undefined && client !== env.run.client;
-};
 
 async function notReceived(env: MarketingToolEnv, used: Used) {
   const moved = await marketingHandOverMoved(env.ports.store, env.run.task);

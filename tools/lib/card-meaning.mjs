@@ -116,12 +116,12 @@ function judged(row, record) {
 
 /** One read for all the cards of a round (the shared reader): only the
  * changed ones are read again, against the batches that held a fault. */
-async function readLoop(order, rows, d, spend, rounds) {
+async function readLoop(order, rows, d, spend) {
   const by = new Map(rows.filter((r) => !r.faults.length)
     .map((r) => [r.id, r]));
   if (!by.size) return;
   const dir = d.jobsRoot && jobDir(d.jobsRoot, d.job);
-  const got = await mendRound({ services: 'website', rounds,
+  const got = await mendRound({ services: 'website',
     ...(dir ? { kept: path.join(dir, 'rule-reads') } : {}),
     drafts: [...by.values()].map((r) => ({ id: r.id, text: cardText(r.card),
       by: r.by,
@@ -139,7 +139,7 @@ async function readLoop(order, rows, d, spend, rounds) {
 /** Every card read and mended: { kept, dropped: [{ id, faults }],
  * records: { id: record }, costUsd }. A card whose read fails is held
  * with the reason, never passed. `o.first`: a card's faults to mend
- * before the read; `o.rounds`: 0 reads once and mends nothing. */
+ * before the read. */
 export async function meaningRead(order, cards, d, seatOf, o = {}) {
   const spend = { usd: 0 };
   const rows = [];
@@ -152,7 +152,7 @@ export async function meaningRead(order, cards, d, seatOf, o = {}) {
     }
   }
   try {
-    await readLoop(order, rows, d, spend, o.rounds);
+    await readLoop(order, rows, d, spend);
   } catch (e) {
     for (const r of rows.filter((x) => !x.faults.length
       && !x.record)) r.faults = [`not read: ${e.message}`];

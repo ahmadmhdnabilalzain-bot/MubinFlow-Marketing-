@@ -1,4 +1,5 @@
 // Runs the real refusal by a client's wish for the wish-check channel.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { settleWishes, wishFaults } from '../lib/wish-checks.mjs';

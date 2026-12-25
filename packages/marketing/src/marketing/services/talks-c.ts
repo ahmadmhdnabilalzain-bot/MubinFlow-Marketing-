@@ -8,7 +8,8 @@ import type {
 } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkWaits,
+  marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
+  marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { jsonOf } from "./council-fields";
@@ -24,19 +25,18 @@ import { marketingTalkFollow } from "./talks";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
-const ASK = "Do you confirm the decisions of this meeting? If not, "
-  + "settled false and your dissent in words.";
-
 const decisionTalk = (meeting: string, attendee: string) =>
   `${meeting}-dec-${attendee}`;
 export const marketingActionTalk = (meeting: string, n: number) =>
   `${meeting}-act-${n}`;
 
-function decisionsText(m: MarketingMeeting,
+/** What happened, as the code states it: the attendee is to confirm or
+ * record dissent. */
+function proposedText(m: MarketingMeeting,
   p: MarketingMeetingProposed): string {
-  const list = p.decisions.map((d, i) => `${i + 1}. ${d}`).join(" ");
-  return marketingToldCut(`${m.kind} meeting on "${m.agenda}". `
-    + (list === "" ? "No decision was taken." : `Decisions: ${list}`), 600);
+  return marketingToldCut(`The chair closed the ${m.kind} meeting on `
+    + `"${m.agenda}" with ${p.decisions.length} decision(s), for each `
+    + "attendee to confirm or dissent.", 400);
 }
 
 /** The chair's close as a proposal, and one talk for each attendee. */
@@ -48,9 +48,10 @@ export async function marketingMeetingPropose(tx: Tx,
   for (const a of m.attendees) {
     const id = decisionTalk(m.id, a);
     const t = marketingTalkOpen({ id, client: m.client,
-      channel: "meeting-decisions", opener: a, to: m.chair, question: ASK,
-      askerTask: id, consultTask: id,
-      answered: decisionsText(m, p) }, p.at);
+      channel: "meeting-decisions", opener: a, to: m.chair,
+      event: "opener", question: proposedText(m, p), askerTask: id,
+      consultTask: id, ...(p.decisions.length === 0 ? {} : {
+        answered: marketingToldCut(p.decisions.join(" "), 600) }) }, p.at);
     const c = await tx.create(m.client, "consult", t);
     const got = c.ok ? await tx.get(m.client, "consult", id) : c;
     if (!got.ok) return marketingRefuse("store-failed", "no talk");
@@ -86,8 +87,8 @@ async function actionTalks(tx: Tx, m: MarketingMeeting,
     const id = marketingActionTalk(m.id, n);
     const t = marketingTalkOpen({ id, client: m.client,
       channel: "meeting-action", opener: m.chair, to: a.owner as string,
-      question: marketingToldCut(`Report this action done: ${a.what} `
-        + `(due ${a.due}).`, 400), askerTask: id,
+      event: "answerer", question: marketingToldCut("The meeting set an "
+        + `action: ${a.what} (due ${a.due}).`, 400), askerTask: id,
       consultTask: ids[n]! }, at);
     const c = await tx.create(m.client, "consult", t);
     if (!c.ok && c.code !== "exists") return c.message;
@@ -194,14 +195,11 @@ async function councilMove(t: MarketingTalk, who: string,
       if (typeof o["confirm"] !== "boolean") {
         throw new Error("no confirm true or false");
       }
-      if (final && o["confirm"] !== true) {
-        throw new Error("a final ruling is confirmed, not refused");
-      }
       return { ok: o["confirm"], words: words(o, "words") };
     });
   if (got === null) return null;
-  return must(got.ok ? marketingTalkConfirm(t, who, got.words, AT)
-    : marketingTalkAgain(t, who, got.words, AT));
+  const no = final ? marketingTalkRefused : marketingTalkAgain;
+  return must((got.ok ? marketingTalkConfirm : no)(t, who, got.words, AT));
 }
 
 /** The talk of one seat with the chair, run to its end or until a
@@ -210,13 +208,15 @@ export async function marketingCouncilTalk(job: string, seat: string,
   chair: string, ruling: string, say: MarketingCouncilSay):
   Promise<MarketingCouncilTalk> {
   let t = marketingTalkOpen({ id: `council-${seat}`, client: job,
-    channel: "council", opener: seat, to: chair, question:
-    "Confirm the ruling on your points.", answered: ruling }, AT);
+    channel: "council", opener: seat, to: chair, event: "opener",
+    question: ruling }, AT);
   while (t.state !== "confirmed") {
     const who = marketingTalkWaits(t)[0] as string;
     const next = await councilMove(t, who, chair, say);
     if (next === null) break;
     t = next;
+    // a no to the final ruling leaves the talk open, to be shown
+    if (ruled(t) && t.turns.at(-1)!.kind === "again") break;
   }
   return { seat, state: t.state,
     turns: t.turns.map((x) => ({ by: x.by, kind: x.kind,
