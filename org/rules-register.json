@@ -31263,7 +31263,7 @@
     "The test that holds the kept things, then the deletions ",
     "beside. Joined after the three tasks are on main."
    ],
-   "kinds": "social-content social-campaigns ugc-photo-video"
+   "kinds": "social-content social-campaigns pictures-and-video"
   },
   {
    "id": "L-5dp",
@@ -31287,7 +31287,7 @@
     "ruling. No payment while a must from the client is ",
     "missing."
    ],
-   "kinds": "social-content social-campaigns ugc-photo-video"
+   "kinds": "social-content social-campaigns pictures-and-video"
   },
   {
    "id": "L-5dq",
@@ -31457,7 +31457,7 @@
    "also": [
     "tools/pay-first.test.mjs"
    ],
-   "kinds": "social-content social-campaigns ugc-photo-video"
+   "kinds": "social-content social-campaigns pictures-and-video"
   },
   {
    "id": "L-5dx",
