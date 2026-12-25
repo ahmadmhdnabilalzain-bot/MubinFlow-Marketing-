@@ -319156,7 +319156,7 @@
    "date": "2026-12-25",
    "before": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319170,7 +319170,7 @@
    },
    "after": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319192,7 +319192,7 @@
    "date": "2026-12-25",
    "before": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319206,7 +319206,7 @@
    },
    "after": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319228,7 +319228,7 @@
    "date": "2026-12-25",
    "before": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319242,7 +319242,7 @@
    },
    "after": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319264,7 +319264,7 @@
    "date": "2026-12-25",
    "before": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319278,7 +319278,7 @@
    },
    "after": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319300,7 +319300,7 @@
    "date": "2026-12-25",
    "before": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319314,7 +319314,7 @@
    },
    "after": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319336,7 +319336,7 @@
    "date": "2026-12-25",
    "before": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319350,7 +319350,7 @@
    },
    "after": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319372,7 +319372,7 @@
    "date": "2026-12-25",
    "before": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319386,7 +319386,7 @@
    },
    "after": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319408,7 +319408,7 @@
    "date": "2026-12-25",
    "before": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319422,7 +319422,7 @@
    },
    "after": {
     "1": 0,
-    "2": 3197,
+    "2": 0,
     "3": 92,
     "4": 0,
     "5": 0,
@@ -319435,6 +319435,221 @@
     "12": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "docs/standards/judge-standards.md",
+   "sha": "fb5f188ba94eac62",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "pictures-and-video"
+   ]
+  },
+  {
+   "file": "org/cd-rubric.json",
+   "sha": "05e81fe767aabeb5",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "pictures-and-video"
+   ]
+  },
+  {
+   "file": "skills/creative-director/checklists/review-bar.md",
+   "sha": "2b77baa87f3bb398",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "pictures-and-video"
+   ]
+  },
+  {
+   "file": "skills/judge-standards/SKILL.md",
+   "sha": "8c7ceda5deaf2c0d",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "pictures-and-video"
+   ]
+  },
+  {
+   "file": "skills/quality-reviewer/frameworks/rubric-by-deliverable.md",
+   "sha": "670f23651c4bda22",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "pictures-and-video"
+   ]
   },
   {
    "file": "docs/standards/skill-matrix-managing-director.md",
@@ -319470,12 +319685,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
@@ -319511,12 +319721,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "docs/standards/skill-matrix-seo-specialist.md",
@@ -319552,12 +319757,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "docs/standards/skill-matrix-sound-design.md",
@@ -319593,12 +319793,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/colour-grading/playbooks/deliver-for-platforms.md",
@@ -319634,12 +319829,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/compositing/frameworks/content-credentials-handback.md",
@@ -319675,12 +319865,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/costing/library/g5/music-licence-costing.md",
@@ -319716,12 +319901,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/creative-director/frameworks/sector-fmcg.md",
@@ -319757,12 +319937,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/film-producer/frameworks/format-and-look.md",
@@ -319798,12 +319973,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/film-producer/frameworks/studio-standards.md",
@@ -319839,12 +320009,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/film-producer/sources.md",
@@ -319880,12 +320045,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/graphic-designer/frameworks/sector-hospitality.md",
@@ -319921,12 +320081,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/motion-design/end-cards.md",
@@ -319962,12 +320117,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/sound-design/frameworks/levels-ducking-and-bands.md",
@@ -320003,12 +320153,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/sound-design/frameworks/spatial-and-delivery-formats.md",
@@ -320044,12 +320189,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "pictures-and-video"
-   ]
+   "prefixChanged": []
   }
  ]
 }

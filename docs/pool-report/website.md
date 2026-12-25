@@ -20,12 +20,12 @@ token is counted as four characters unless a line says it was measured.
 - Merge w-org-23; give each tools test file a time limit [skip ci]
 - Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 6551 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 6541 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4688 sources, 26915 KB.
+4687 sources, 26899 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Ingest journal: 6551 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | craft | 1600 | 10086 KB |
 | taste | 91 | 276 KB |
 | studies | 2635 | 14450 KB |
-| review-bar | 276 | 1450 KB |
+| review-bar | 275 | 1434 KB |
 | order-steps | 54 | 384 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -45,11 +45,11 @@ Ingest journal: 6551 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1645 sources (9854 KB) are common to every service and copied into this one;
+1644 sources (9838 KB) are common to every service and copied into this one;
 2350 (12285 KB) are shared with some services; 693 (4776 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
-- docs/standards/judge-standards.md (121 KB)
+- docs/standards/judge-standards.md (113 KB)
 - skills/compliance/sources.md (96 KB)
 - skills/quality-reviewer/sources.md (66 KB)
 - skills/marketing-analyst/sources.md (63 KB)
@@ -67,7 +67,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | step | size | tokens (about) |
 | --- | --- | --- |
 | make | 447 KB | 114360 |
-| review | 288 KB | 73835 |
+| review | 288 KB | 73804 |
 | plan | 249 KB | 63616 |
 | study | 582 KB | 149053 |
 | all | 242 KB | 61941 |
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 404437 | 101109 |
+| stable door prefix (cached) | 404383 | 101096 |
 | pack list after it | 429 | 107 |
 
 By size, 93.6 per cent of a call is the stable prefix, which a warm call reads

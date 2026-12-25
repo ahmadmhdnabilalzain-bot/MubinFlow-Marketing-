@@ -12,13 +12,13 @@ import {
 } from "../../src/marketing";
 import { evidenceOf } from "./floor-kit";
 
-const KIND = "card-page" as const;
+const KIND = "post" as const;
 const ids = marketingReferencesOf(KIND).map((r) => r.id);
 const f = (n: string) => ({ name: n, bytes: new Uint8Array([1]) });
 const pictures = Object.fromEntries(ids.map((id) => [id, [f("a.png")]]));
 const row = (n: number, texture = n) => ({ type: n, colour: n, layout: n,
   imagery: n, clarity: n, navigation: n, originality: n, copy: n,
-  icons: n, texture, forms: n });
+  icons: n, texture, templates: n });
 
 /** A scripted seat: the score of each candidate, found by its files. */
 function seat(score: (who: "ours" | string) => number, calls: string[],
@@ -76,8 +76,8 @@ describe("the judge beside the whole list", () => {
       (w) => w === "ours" ? 3 : 6);
     expect(v.aspectFalls.map((f) => f.aspect)).toEqual(["texture"]);
     expect(v.outcome).toBe("fail");
-    expect(Object.keys(v.aspects).sort()).toEqual(["copy", "forms",
-      "icons", "texture"]);
+    expect(Object.keys(v.aspects).sort()).toEqual(["copy",
+      "icons", "templates", "texture"]);
   });
   it("keeps ours lowest score of every call", async () => {
     let n = 0;
@@ -96,7 +96,7 @@ describe("the judge beside the whole list", () => {
   });
   it("refuses to judge when no reference has pictures", async () => {
     await expect(run(() => 9, { evidence: {} })).rejects
-      .toThrow("no reference of card-page has pictures");
+      .toThrow("no reference of post has pictures");
   });
   it("reads a bad answer as a slip", () => {
     expect(() => marketingVisualParse("{}", ["A"])).toThrow();

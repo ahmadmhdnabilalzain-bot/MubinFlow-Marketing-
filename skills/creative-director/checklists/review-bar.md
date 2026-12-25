@@ -42,7 +42,6 @@ The aspects, as the director judges them:
 
 Aspects each kind of piece carries:
 - page: hook, arc, brand, copy, proof, restraint
-- card-page: hook, arc, brand, copy, proof, restraint
 - post: hook, arc, brand, copy, proof, restraint
 - story: hook, arc, brand, copy, proof, restraint
 - ad: hook, arc, brand, copy, proof, restraint

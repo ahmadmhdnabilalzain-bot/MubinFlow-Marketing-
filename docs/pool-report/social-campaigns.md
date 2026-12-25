@@ -21,12 +21,12 @@ measured.
 - Merge w-org-23; give each tools test file a time limit [skip ci]
 - Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 1082 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 1072 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4389 sources, 24257 KB.
+4388 sources, 24241 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Ingest journal: 1082 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | craft | 1499 | 9624 KB |
 | taste | 77 | 230 KB |
 | studies | 2466 | 12447 KB |
-| review-bar | 279 | 1475 KB |
+| review-bar | 278 | 1458 KB |
 | order-steps | 39 | 269 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -46,11 +46,11 @@ Ingest journal: 1082 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1645 sources (9854 KB) are common to every service and copied into this one;
+1644 sources (9838 KB) are common to every service and copied into this one;
 2410 (12584 KB) are shared with some services; 334 (1827 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
-- docs/standards/judge-standards.md (121 KB)
+- docs/standards/judge-standards.md (113 KB)
 - skills/compliance/sources.md (96 KB)
 - skills/quality-reviewer/sources.md (66 KB)
 - skills/marketing-analyst/sources.md (63 KB)
@@ -68,7 +68,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | step | size | tokens (about) |
 | --- | --- | --- |
 | make | 375 KB | 96114 |
-| review | 231 KB | 59232 |
+| review | 231 KB | 59202 |
 | plan | 190 KB | 48589 |
 | study | 507 KB | 129671 |
 | all | 185 KB | 47343 |
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 290860 | 72715 |
+| stable door prefix (cached) | 290806 | 72702 |
 | pack list after it | 429 | 107 |
 
 By size, 91.4 per cent of a call is the stable prefix, which a warm call reads

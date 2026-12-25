@@ -61,8 +61,10 @@ export function plainProblems(whole: string): string[] {
 
 // Where a message is read by the owner-terms gate: the scheduling and
 // campaigns services post for the client, so their mail keeps 4gl aside.
+// The social order's mail is the scheduling service's: its package
+// includes scheduling (4ul).
 const mailPlace = (m: { key: string }): string =>
-  /^schedule\//.test(m.key) ? "mail:scheduling"
+  /^(schedule|social)\//.test(m.key) ? "mail:scheduling"
     : /^campaign/.test(m.key) ? "mail:campaigns" : "mail";
 
 /** Queues a message once per key; false when it was queued already. */
