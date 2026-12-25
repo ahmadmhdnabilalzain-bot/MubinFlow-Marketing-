@@ -726,7 +726,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 276360
+   "bytes": 276359
   },
   "pictures-and-video/studies": {
    "files": 853,
@@ -738,15 +738,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 257580
+   "bytes": 257369
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 205476
+   "bytes": 205475
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 217968
+   "bytes": 217967
   },
   "website/review-bar": {
    "files": 278,
@@ -774,11 +774,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 234346
+   "bytes": 234345
   },
   "pictures-and-video/rules": {
    "files": 27,
-   "bytes": 198231
+   "bytes": 198230
   },
   "website/taste": {
    "files": 91,
@@ -11696,44 +11696,44 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Reorder a queue, hold at a WIP cap, move a due...",
-     "58e8db439f5353a6",
+     "5dd74e2fcb463720",
      "rules",
      5128
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Auto-optimise bids and budgets in limits",
-     "4ac534cd25591002",
+     "Run A/B tests inside the test reserve",
+     "479b05e5311fdf40",
      "rules",
-     5843
+     5962
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Launch or edit campaigns, spend or publish (str...",
-     "c3ed7de147ad8de7",
+     "Message customers or rivals unreleased",
+     "0b2d8c22d4b50f20",
      "rules",
-     8211
+     8260
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Row: community-rules needs arabic-brand-sheet (...",
-     "dc97712b0e4c1a52",
+     "Row: paid-media-plan needs keyword-map (signed-...",
+     "2e69bc36289a823c",
      "rules",
-     9812
+     9893
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: arabic-brand-sheet needs marketing-strateg...",
-     "4a047d73138fcda7",
+     "Service: always. Cadence: once.",
+     "3dce1318603e6a61",
      "rules",
-     8440
+     8308
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Service: always. Cadence: on-event.",
-     "a4036bb601f4597d",
+     "b946ecae25bd47eb",
      "rules",
-     7488
+     7370
     ],
     "product-policy.md": [
      "The product policy map",

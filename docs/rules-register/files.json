@@ -15332,8 +15332,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/delivery-profiles/tests/dooh.test.ts",
-    "packages/delivery-profiles/tests/film-sizes.test.ts"
+    "packages/delivery-profiles/tests/film-sizes.test.ts",
+    "tools/film-sizes.test.mjs"
    ]
   },
   {
@@ -22446,21 +22446,6 @@
    ]
   },
   {
-   "id": "packages/delivery-profiles/src/dooh-check.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// figure no page gives is listed under `confirm`, never ",
-    "judged. A"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/delivery-profiles/src/index.ts",
    "rules": 1,
    "kinds": "all",
@@ -22471,21 +22456,6 @@
    "evidence": [
     "packages/delivery-profiles/tests/captions.test.ts",
     "packages/delivery-profiles/tests/check.test.ts"
-   ]
-  },
-  {
-   "id": "packages/delivery-profiles/src/market-core.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** The picture's edge must be pure white (RGB 255, 255, ",
-    "255). */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

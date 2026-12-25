@@ -283,6 +283,11 @@
     "holds the roll-up; the other entries rep",
     "ort per target. Do not retry;"]
   ],
+  "packages/brand-kit/tests/files.test.ts": [
+   ["guard",
+    "it(\"writes each one square and round, an",
+    "d no cover banner\", () => {"]
+  ],
   "packages/business-kit/tests/kit.test.ts": [
    ["guard",
     "it(\"calls no presentation a company prof",
@@ -303,7 +308,20 @@
   "packages/contract/tests/marketing-art-logo-brief.test.ts": [
    ["guard",
     "[\"a use that is not listed\", \"body.uses.",
-    "0.use\", \"billboard\"],"]
+    "0.use\", \"billboard\"],"],
+   ["guard",
+    "[\"a removed use\", \"body.uses.0.use\", \"si",
+    "gnage\"],"]
+  ],
+  "packages/contract/tests/marketing-product-actions.test.ts": [
+   ["guard",
+    "[\"a kind outside the list\", \"kind\", \"pod",
+    "cast\"],"]
+  ],
+  "packages/contract/tests/marketing-product-client.test.ts": [
+   ["guard",
+    "[\"a kind outside the list\", \"kinds.0\", \"",
+    "podcast\"],"]
   ],
   "packages/contract/tests/marketing-product-money.test.ts": [
    ["guard",
@@ -385,10 +403,23 @@
     "[{ id: uid(3), item: \"email-marketing\" }",
     "] }))).toMatchObject("]
   ],
+  "packages/marketing/tests/marketing/services/removed-route.test.ts": [
+   ["guard",
+    "const old = { id: uid(10), client: r.cli",
+    "ent, route: \"signage\","],
+   ["guard",
+    "message: \"signage is not a service of th",
+    "e agency.\" };"]
+  ],
   "packages/marketing/tests/marketing/services/social-report.test.ts": [
    ["sense",
     "// The weekly roll-up: figures from read",
     "ings against the client's own"]
+  ],
+  "packages/mockup-studio/tests/models.test.ts": [
+   ["guard",
+    "const SIGNS = [\"billboard\", \"signboard\",",
+    " \"banner\", \"stage\"];"]
   ],
   "packages/runner/tests/pack-scope.test.ts": [
    ["guard",
@@ -413,7 +444,13 @@
     "`\");"],
    ["guard",
     "expect(hits.filter((f) => /^(out-of-home",
-    "|platform-specs)\\//.test(f)))"]
+    "|platform-specs)\\//.test(f)))"],
+   ["guard",
+    "// 5di: the out-of-home pack left with i",
+    "ts service"],
+   ["guard",
+    "expect(a.packs.map((p) => p.id)).not.toC",
+    "ontain(\"out-of-home\");"]
   ],
   "packages/signup/tests/parts.test.ts": [
    ["guard",
@@ -454,7 +491,10 @@
    ["clientown",
     "- `covers/newsletter-form-390.webp`"],
    ["clientown",
-    "- `loops/newsletter-form.mp4`"]
+    "- `loops/newsletter-form.mp4`"],
+   ["technical",
+    "packages/ui-library/docs/components/news",
+    "letter-form.md"]
   ],
   "packages/ui-library/src/families.ts": [
    ["clientown",
@@ -1053,10 +1093,6 @@
    ["site",
     "Social links only for real profiles. A n",
     "ewsletter field only if the"]
-  ],
-  "skills/document-shapes/logo-brief.json": [
-   ["data",
-    "\"signage\","]
   ],
   "skills/ecommerce/sources.md": [
    ["cite",
