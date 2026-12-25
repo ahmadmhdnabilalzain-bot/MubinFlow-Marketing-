@@ -17490,8 +17490,7 @@
    "evidence": [
     "tools/rules-u06.test.mjs",
     "packages/marketing/tests/marketing/services/mt1-meeting.test.ts",
-    "packages/marketing/tests/marketing/services/p19-consult.test.ts",
-    "packages/marketing/tests/marketing/services/rounds-meter.test.ts"
+    "packages/marketing/tests/marketing/services/p19-consult.test.ts"
    ],
    "kinds": "all"
   },
@@ -18670,11 +18669,11 @@
    "applies": [
     "process"
    ],
-   "check": "code",
-   "evidence": [
-    "apps/web/tests/talent-join-page.test.ts",
-    "apps/web/tests/talent-rules.test.ts",
-    "tools/rules-u08b.test.mjs"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): Closed by 5di: the agency sells ",
+    "no talent or UGC work"
    ],
    "kinds": "all"
   },
@@ -18692,12 +18691,13 @@
     "monitors and keeps"
    ],
    "applies": [
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/rules-u09b.test.mjs",
-    "packages/engine/tests/marketing/ugc-4gb.test.ts"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): Closed by 5di: the agency sells ",
+    "no talent or UGC work"
    ],
    "kinds": "all"
   },
@@ -18715,16 +18715,15 @@
     "sample photos and"
    ],
    "applies": [
-    "picture",
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "apps/web/tests/talent-join-page.test.ts",
-    "apps/web/tests/talent-rules.test.ts",
-    "tools/rules-u08b.test.mjs"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): Closed by 5di: the agency sells ",
+    "no talent or UGC work"
    ],
-   "kinds": "social-content social-campaigns pictures-and-video"
+   "kinds": "all"
   },
   {
    "id": "L-4gd",
@@ -19477,8 +19476,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/spend-monthly-u09.test.ts",
-    "packages/contract/tests/service-plan-monthly-u09.test.ts"
+    "packages/engine/tests/marketing/spend-monthly-u09.test.ts"
    ],
    "kinds": "all"
   },
@@ -21877,7 +21875,6 @@
     "packages/marketing/tests/marketing/services/billing.test.ts",
     "packages/marketing/tests/marketing/services/billing-order.test.ts",
     "packages/marketing/tests/marketing/services/plan-sizing.test.ts",
-    "packages/contract/tests/marketing-art-cost-model.test.ts",
     "packages/host-prod/tests/operator.test.ts",
     "packages/spec-cost/tests/spec-cost.test.ts"
    ],
@@ -22505,13 +22502,11 @@
    "applies": [
     "process"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/services/ugc.test.ts",
-    "packages/contract/tests/marketing-product-ugc.test.ts",
-    "packages/engine/tests/marketing/ugc-rules.test.ts",
-    "packages/pay-stripe/tests/hold.test.ts",
-    "packages/signup/tests/hold.test.ts"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): Closed by 5di: the agency sells ",
+    "no talent or UGC work"
    ],
    "kinds": "all"
   },
@@ -26898,16 +26893,15 @@
     "clients cant use the service\""
    ],
    "applies": [
-    "picture",
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "apps/web/tests/talent-join-page.test.ts",
-    "apps/web/tests/talent-services-closed.test.ts",
-    "packages/signup/tests/talent-not-orderable.test.ts"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): Closed by 5di: the agency sells ",
+    "no talent or UGC work"
    ],
-   "kinds": "social-content social-campaigns pictures-and-video"
+   "kinds": "all"
   },
   {
    "id": "L-4wd",

@@ -308,8 +308,7 @@
   "evidence": [
    "tools/rules-u06.test.mjs: 4dr tests",
    "packages/marketing/tests/marketing/services/mt1-meeting.test.ts",
-   "packages/marketing/tests/marketing/services/p19-consult.test.ts",
-   "packages/marketing/tests/marketing/services/rounds-meter.test.ts"
+   "packages/marketing/tests/marketing/services/p19-consult.test.ts"
   ]
  },
  {
@@ -914,33 +913,33 @@
  },
  {
   "id": "4ga",
-  "class": "rule",
-  "grade": "enforced",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Closed by 5di: the agency sells no talent or UGC work",
   "evidence": [
-   "apps/web/tests/talent-join-page.test.ts: serves /join/creator",
-   "apps/web/tests/talent-rules.test.ts: accounts and prices required",
-   "tools/rules-u08b.test.mjs: 4ga/4gc price tests"
-  ]
+   "tools/five-services.test.mjs"
+  ],
+  "supersededBy": "5di"
  },
  {
   "id": "4gb",
-  "class": "rule",
-  "grade": "enforced",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Closed by 5di: the agency sells no talent or UGC work",
   "evidence": [
-   "tools/rules-u09b.test.mjs",
-   "packages/engine/tests/marketing/ugc-4gb.test.ts"
+   "tools/five-services.test.mjs"
   ],
-  "fix": "build UGC chat and clocks"
+  "supersededBy": "5di"
  },
  {
   "id": "4gc",
-  "class": "rule",
-  "grade": "enforced",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Closed by 5di: the agency sells no talent or UGC work",
   "evidence": [
-   "apps/web/tests/talent-join-page.test.ts: serves /join/shooter",
-   "apps/web/tests/talent-rules.test.ts: shooter needs price and sample",
-   "tools/rules-u08b.test.mjs: 4ga/4gc price tests"
-  ]
+   "tools/five-services.test.mjs"
+  ],
+  "supersededBy": "5di"
  },
  {
   "id": "4gd",

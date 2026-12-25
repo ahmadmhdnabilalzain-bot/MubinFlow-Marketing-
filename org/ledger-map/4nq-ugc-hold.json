@@ -1,18 +1,12 @@
 [
   {
     "id": "4nq",
-    "class": "rule",
-    "grade": "enforced",
+    "class": "superseded",
+    "grade": "n/a",
+    "why": "Closed by 5di: the agency sells no talent or UGC work",
     "evidence": [
-      "packages/marketing/tests/marketing/services/ugc.test.ts",
-      "packages/contract/tests/marketing-product-ugc.test.ts",
-      "packages/engine/tests/marketing/ugc-rules.test.ts",
-      "packages/pay-stripe/tests/hold.test.ts",
-      "packages/signup/tests/hold.test.ts",
-      "packages/marketing/src/marketing/services/billing-ugc.ts",
-      "lab/w-pay-hold-monthly/live-run.txt",
-      "lab/w-pay-hold-monthly/planted-faults.txt"
+     "tools/five-services.test.mjs"
     ],
-    "fix": "Host glue: the hosted hold page and its call-back route"
-  }
+    "supersededBy": "5di"
+   }
 ]

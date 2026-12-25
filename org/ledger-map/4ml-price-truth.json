@@ -4,21 +4,20 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/price-truth.test.mjs",
-      "packages/engine/tests/marketing/proposal.test.ts",
-      "packages/engine/tests/marketing/service-rules.test.ts",
-      "packages/engine/tests/marketing/expectation.test.ts",
-      "packages/marketing/tests/marketing/services/as1-host.test.ts",
-      "packages/marketing/tests/marketing/services/billing.test.ts",
-      "packages/marketing/tests/marketing/services/billing-order.test.ts",
-      "packages/marketing/tests/marketing/services/plan-sizing.test.ts",
-      "packages/contract/tests/marketing-art-cost-model.test.ts",
-      "packages/host-prod/tests/operator.test.ts",
-      "packages/spec-cost/tests/spec-cost.test.ts",
-      "lab/w-price-truth/plant.py",
-      "lab/w-price-truth/proofs/summary.txt",
-      "lab/w-price-truth/live-run.md"
+     "tools/price-truth.test.mjs",
+     "packages/engine/tests/marketing/proposal.test.ts",
+     "packages/engine/tests/marketing/service-rules.test.ts",
+     "packages/engine/tests/marketing/expectation.test.ts",
+     "packages/marketing/tests/marketing/services/as1-host.test.ts",
+     "packages/marketing/tests/marketing/services/billing.test.ts",
+     "packages/marketing/tests/marketing/services/billing-order.test.ts",
+     "packages/marketing/tests/marketing/services/plan-sizing.test.ts",
+     "packages/host-prod/tests/operator.test.ts",
+     "packages/spec-cost/tests/spec-cost.test.ts",
+     "lab/w-price-truth/plant.py",
+     "lab/w-price-truth/proofs/summary.txt",
+     "lab/w-price-truth/live-run.md"
     ],
     "fix": "Piece prices per kind need the owner; see the live run notes"
-  }
+   }
 ]
