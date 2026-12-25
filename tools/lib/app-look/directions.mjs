@@ -143,7 +143,10 @@ function mendOne(ctx, store, briefs, work, { id, points, spent }, look) {
   look: async () => (await look()).faults[id],
   remake: async (list) => {
     work[id] = await made(ctx, d, othersOf(briefs, id), list, work[id].html);
-  }, spent, up: lookSeats(ctx), save: store.save });
+    return { version: sha(work[id].html), file: `direction-${id}` };
+  }, spent, save: store.save, up: lookSeats(ctx,
+    () => pictures(work).filter((p) => p.name.startsWith(
+      `direction-${id}-`))) });
 }
 
 const TALKS = 3;

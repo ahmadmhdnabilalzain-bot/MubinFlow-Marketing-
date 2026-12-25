@@ -53,8 +53,11 @@ async function approved(ctx, rows) {
     const talk = await mendTalk(store.talks, { id: `${ctx.order.job}/screens-${
       part}/${sha(JSON.stringify(first)).slice(0, 8)}`, channel: 'app-look',
     opener: DIRECTOR, answerer: MAKER, points: first, look,
-    remake: async (list) => { now = await remade(ctx, part, ids, list); },
-    up: lookSeats(ctx), save: store.save });
+    remake: async (list) => {
+      now = await remade(ctx, part, ids, list);
+      return { version: sha(JSON.stringify(now)), file: `screens ${part}` };
+    },
+    up: lookSeats(ctx, () => picturesOf(ctx, now, ids)), save: store.save });
     returned.push(part);
     words[part] = confirmedBy(talk);
     if (wasRuled(talk)) left.push(part);
@@ -103,7 +106,7 @@ async function mended(ctx) {
   try {
     const points = await clearCarried(held, { look, talks: store.talks,
       id: `${ctx.order.job}/held/${sha(JSON.stringify(held)).slice(0, 8)}`,
-      save: store.save, up: lookSeats(ctx),
+      save: store.save, up: lookSeats(ctx, () => nowShots(ctx)),
       remake: (list) => makePart(ctx, 'system', list) });
     return { points, talks: store.talks };
   } catch (e) {

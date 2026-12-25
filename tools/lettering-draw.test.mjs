@@ -7,6 +7,7 @@ import './lib/logo-tsx.mjs';
 import { FACES, draw, options } from './lib/lettering-draw.mjs';
 import { letterName } from './lib/lettering-pick.mjs';
 import { letteringFaults } from './lib/lettering-craft.mjs';
+import { had } from './lib/had-testkit.mjs';
 
 const AR = 'مقهى زيتون';
 const rec = (name, face, change, made = draw(face, name, change)) => ({
@@ -77,7 +78,7 @@ test('no clear choice, or a refusing judge, fails closed', async () => {
     ask: seat({ choice: first.id, why: 'the cut leans like a leaf' }),
     judge: async () => ({ ok: false, reasons: ['weak'] }),
     up: { rule: async () => 'stop: not good enough',
-      have: async () => 'I have it.' } });
+      have: async () => had('I have it.') } });
   assert.equal(refused.ok, false);
   assert.match(refused.faults.join(), /weak/);
 });

@@ -9,6 +9,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
+import { ruledOn } from './build-ruled.mjs';
 import { barFor } from './sector-bar.mjs';
 import { builtDepthProblems } from './sector-bar-depth.mjs';
 import { LEAST_REFERENCES, sameCounts, spread }
@@ -152,7 +153,7 @@ export function barCompareProblems(order, version, orderFile) {
   if (last.row !== bar.row.id) {
     out.push('sector bar: compared with another sector\'s references');
   }
-  if (last.weaker) {
+  if (last.weaker && !ruledOn(order, 'bar-compare', last.record)) {
     out.push(`sector bar: version ${version} is below the middle of its `
       + `references or fails a point: ${list(last.returns)
         .map((r) => r.why).join('; ')}`);
@@ -172,6 +173,7 @@ export function barDue(order, orderFile) {
   if (!build) return false;
   const last = list(order.barCompare).findLast((e) =>
     e.record === build.stamp);
-  return !last || last.weaker || Boolean(orderFile
+  return !last || (last.weaker
+    && !ruledOn(order, 'bar-compare', build.stamp)) || Boolean(orderFile
     && buildOf(order, orderFile)?.sha256 !== last.build?.sha256);
 }

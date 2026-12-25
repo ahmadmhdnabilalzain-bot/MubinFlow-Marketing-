@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { studyReport } from '../lib/study-talk.mjs';
 import { talkProblems } from '../lib/talks.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 // recorded stand-ins: the analyst's report and verdict, a sheet a watch,
 // and each seat's line on a ruling; `lost` fails the second watch
@@ -22,6 +23,9 @@ function run({ takes, lost }) {
     return [{ title: 'Reel 1 sheet', text: `watch ${asked.length}` }];
   };
   const claude = async ({ task }) => {
+    if (task.includes('you have this ruling')) {
+      return { text: had('I have the ruling.') };
+    }
     if (!task.includes('SHEETS:')) return { text: 'Use what is kept.' };
     const settled = reads++ >= takes;
     return { text: `The report.\nSHEETS: ${JSON.stringify({ settled,

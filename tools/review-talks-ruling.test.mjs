@@ -5,13 +5,14 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { judgeTalk, ruledStop } from './lib/judge-talk.mjs';
 import { mediaTalk, reviewTalkFault } from './lib/media-talk.mjs';
+import { had } from './lib/had-testkit.mjs';
 
 test('a ruling to stop is not undone by judging again', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-ruling-'));
   const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
     role: 'creative-director', maker: 'film-editor', media: ['a.png'] };
   const say = async (_agent, { task }) => (task.includes('proceed')
-    ? '{"proceed":false,"words":"It goes to our team."}' : 'I have it.');
+    ? '{"proceed":false,"words":"It goes to our team."}' : had('I have it.'));
   const run = (returned) => mediaTalk({ a, returned, say,
     text: `Judged.\nVerdict: ${returned ? 'returned' : 'pass'}` });
   let got;
@@ -26,7 +27,7 @@ test('a ruling to stop is not undone by judging again', async () => {
 test('no judged channel opens a new talk over a ruling to stop', async () => {
   const talks = [];
   const up = { rule: async () => 'stop: it goes to our team.',
-    have: async () => 'I have it.' };
+    have: async () => had('I have it.') };
   const run = (settled) => judgeTalk(talks, { base: 'INT-r/module/x',
     channel: 'module-review', opener: 'quality-reviewer',
     answerer: 'web-developer', about: 'the module', answer: 'code', up,

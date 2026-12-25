@@ -3,8 +3,9 @@
 // several talks, and the seat above two agents that rules after three
 // rounds, on its own model and with its own instructions.
 import fs from 'node:fs';
-import { TALK_FORM, verdict } from './gen-loop-talk.mjs';
-import { LoopRefusal } from './gen-loop-config.mjs';
+import { TALK_FORM } from './gen-loop-talk.mjs';
+import { verdictOf } from './talk-seat.mjs';
+import { FORM } from './talk-say.mjs';
 import { settle, talkRules } from './talks.mjs';
 
 export { talksAt } from './talks.mjs';
@@ -34,15 +35,19 @@ export function talkFor(talks, id, version) {
     : { id: `${id}#${mine.length + 1}`, open: false };
 }
 
+/** The line that states a version was filed. */
+export const filedAs = (version, file) =>
+  `${versionTag(version)} filed${file ? `: ${file}` : ''}.`;
+
 /** `again` for an answerer that works between readings: its answer is
- * there once the version read differs from the one last faulted. */
-export const laterAnswer = (version) => async (_, t) => {
+ * there once the version read differs from the one last faulted. That is
+ * an event; `words` are what the answerer said with it, if anything. */
+export const laterAnswer = (version, file, words) => async (_, t) => {
   // a version already faulted, read again, is no new answer
-  if (t.turns.some((x) => ['ask', 'again'].includes(x.kind)
-    && x.text.startsWith(versionTag(version)))) {
+  if (spokeOf(t, version)) {
     throw new TalkWaits('the new version is not made yet');
   }
-  return `${versionTag(version)} made again.`;
+  return { event: filedAs(version, file), words };
 };
 
 /** `settle`, stopping quietly where the answerer's work is still due. */
@@ -73,47 +78,37 @@ const ruledWords = (t) => `--- the matter ---\n${t.question}\n\n--- what `
   + `was said ---\n${t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)
     .join('\n')}`;
 
-/** A seat's silence, or an answer that says nothing, is asked once more;
- * then the run stops. `read(text)` gives what the seat said or throws. */
+const MENDED = 'You were asked to mend these points and have made the work '
+  + 'again. Say in one line what you changed.';
+
+/** An answer that says nothing is asked once more; then the run stops. */
 export async function askedTwice(ask, read) {
-  try { return read(await ask()); } catch (e) {
-    if (!(e instanceof LoopRefusal)) throw e;
-    return read(await ask());
-  }
+  try { return read(await ask()); } catch { return read(await ask()); }
 }
 
 /** What a seat said, never a word of code's. */
-export function spoken(text) {
+function spoken(text) {
   if (typeof text !== 'string' || !text.trim()) {
-    throw new LoopRefusal('the confirmation gave no words');
+    throw new Error('talk: the seat gave no words for its confirmation');
   }
   return text.trim();
 }
 
-const MENDED = 'You were asked to mend these points and have made the work '
-  + 'again. Say in one line what you changed.';
-
-/** `ask(agent, task, channel, check)` -> the words of that agent's seat.
- * `form` is added to the manager's instruction where a channel needs a set
- * answer. `check(text)` refuses an answer the door may then not keep. */
-export function upSeats(ask, form = '') {
-  const said = (who, task, t, read = spoken) => askedTwice(
-    () => ask(who, task, t.channel, read), read);
-  return {
-    rule: (t) => said(t.ruler,
-      `${TALK_FORM.rule}${form}\n\n${ruledWords(t)}`, t),
-    have: (who, t) => said(who,
-      `${TALK_FORM.have}\n\n--- the ruling ---\n${t.answer}`, t),
-    // the answerer's own line on the work it made again
-    mended: (who, t, points) => said(who, `${MENDED}\n\n--- the points `
-      + `---\n${points.join('\n')}\n\n(turn ${t.turns.length})`, t),
-    // the opener's own yes or no once its reading names no fault
-    content: (who, t) => said(who, `${TALK_FORM.confirm}\n\n--- your `
-      + `points ---\n${t.question}\n\n--- what was done ---\n${
-        t.answer}\n\nYour reading of the new version names no fault. `
-      + `(turn ${t.turns?.length ?? 0})`, t, verdict),
-  };
-}
+/** `ask(agent, task, channel)` -> the words of that agent's seat. `form`
+ * is added to the manager's instruction where a channel needs a set answer. */
+export const upSeats = (ask, form = '') => ({
+  rule: (t) => ask(t.ruler, `${TALK_FORM.rule}${form}\n\n${ruledWords(t)}`,
+    t.channel),
+  have: (who, t) => ask(who, `${TALK_FORM.have}\n\n--- the ruling ---\n${
+    t.answer}`, t.channel),
+  // the opener's own word on work that nothing of its reading faults
+  reread: (t) => askedTwice(() => ask(t.asker,
+    `${FORM.confirm}\n\n${ruledWords(t)}`, t.channel), verdictOf),
+  // the answerer's own line on the work it made again
+  mended: (who, t, points) => askedTwice(() => ask(who,
+    `${MENDED}\n\n--- the points ---\n${points.join('\n')}\n\n(turn ${
+      t.turns.length})`, t.channel), spoken),
+});
 
 /** The same, over a door `({ channel, model, system, task }) -> { text }`. */
 export const doorSeats = (door, form = '') => upSeats(
@@ -153,20 +148,21 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   if (ended && wasRuled(last)) return last;
   const at = ended ? `${id}#${same.length + 1}` : last?.id ?? id;
   let left = points;
-  const mend = async (_, t) => {
-    await remake(left);
-    return up.mended(answerer, t, left);
+  // `what` is what the opener said last: its no on a clean reading
+  const mend = async (what, t) => {
+    if (!left.length) left = [what];
+    const made = await remake(left) ?? {};
+    return { event: made.version ? filedAs(made.version, made.file)
+      : 'The work was made again.',
+    words: made.words ?? await up.mended?.(answerer, t, left) };
   };
   // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,
     about: points.join('; '),
     read: async (t) => {
       left = await look();
-      if (left.length) return { settled: false, words: left.join('; ') };
-      const said = await up.content(opener, t);
-      // a no closes nothing: its words are what is mended next
-      if (!said.settled) left = [said.words];
-      return said;
+      return left.length === 0 ? up.reread(t)
+        : { settled: false, words: left.join('; ') };
     },
     again: mend, ...up, save, spent });
 }

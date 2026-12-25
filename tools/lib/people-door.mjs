@@ -87,39 +87,35 @@ export async function placeShot(o, { prompt, uploads = [] }) {
     + `direction. Answer with the prompt only.\n\n${prompt}`;
   const files = takeFiles(o.dir, keyOf(own, task, uploads));
   const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
+  const key = `place ${task}`;
   let cost = 0;
   let t;
   for (const [turn, more] of [['place', ''], ['place-again', EMPTY_WORDS]]) {
     t = await turnTake({ turn, files, judge: async (bytes) => {
       const seen = await ageOf(o, bytes);
-      return { believed: seen.ok && seen.youngest === 'nobody',
-        underage: !seen.ok, ...seen };
+      const passed = seen.ok && seen.youngest === 'nobody';
+      // only a take that code passes is the judge's to read
+      const look = passed ? await talk.looks(bytes) : { believed: false };
+      return { underage: !seen.ok, ...seen, passed, ...look };
     }, make: () => takeOf(own, { task: `${task}${more}`, uploads,
       people: false, role: '' }) });
-    await talk.nobody({ key: `place ${task}`, believed: t.verdict.believed,
-      bytes: t.bytes ?? turn });
     cost += t.paid;
+    if (t.verdict.passed) {
+      await talk.heard({ key, verdict: t.verdict, bytes: t.bytes });
+    }
     if (t.verdict.believed) break;
   }
-  // the judge's own no refuses a take the age reading passed; with no
-  // take left it goes to the manager above both
-  const key = `place ${task}`;
-  const held = talk.problems([key]).length > 0;
-  const ruled = held || !t.verdict.believed
-    ? await talk.spent({ key }) : undefined;
+  const ruled = t.verdict.believed ? undefined : await talk.spent({ key });
+  // a person where none may be is a hard refusal: the take is out, and
+  // the two takes stay on file so that no run buys them again
   if (t.verdict.underage) {
-    files.drop?.();
     throw new AgeRefused('the picture may show someone under age');
   }
   // people in it were judged for age only, never for looking made
   if (!t.verdict.believed) {
-    files.drop?.();
-    throw new Error('the scene asked with nobody in it still shows people'
-      + `; ruled: ${ruled}`);
-  }
-  if (held) {
-    files.drop?.();
-    throw new Error(`the judge did not confirm the scene; ruled: ${ruled}`);
+    throw new Error(ruled
+      ? `the judge did not confirm the scene; ruled: ${ruled}`
+      : 'the scene asked with nobody in it still shows people');
   }
   return { ...t, costUsd: cost };
 }

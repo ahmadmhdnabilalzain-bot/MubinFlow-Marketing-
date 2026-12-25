@@ -221,6 +221,61 @@
    "sites": ["tools/lib/open-talk.mjs"]
   },
   {
+   "id": "make-judge",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the reviewer of the loop",
+   "answerer": "the maker",
+   "confirm": "the judge reads each new version: settled or open",
+   "sites": [
+    "tools/lib/made-talk.mjs",
+    "tools/lib/gen-loop-make.mjs",
+    "tools/lib/gen-loop.mjs"
+   ]
+  },
+  {
+   "id": "chat-reply",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the Opus reviewer of the reply",
+   "answerer": "the agent that replies",
+   "confirm": "the reviewer reads the changed reply before it is sent",
+   "rounds": 2,
+   "roundsWhy": "a client waits in a live chat: the manager rules after two",
+   "sites": [
+    "tools/lib/chat-talk.mjs",
+    "tools/lib/gen-loop-chat.mjs"
+   ]
+  },
+  {
+   "id": "templates-beat",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "web-developer",
+   "confirm": "the judge sees the mended template: settled or open",
+   "sites": [
+    "tools/templates-beat.mjs",
+    "tools/lib/pair-talk.mjs"
+   ]
+  },
+  {
+   "id": "interface-beat",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "web-developer",
+   "confirm": "the next blind verdict: settled or open",
+   "sites": [
+    "tools/interface-beat.mjs",
+    "tools/lib/pair-talk.mjs"
+   ]
+  },
+  {
    "id": "loop-review",
    "road": "tools",
    "gate": "tools",
@@ -316,6 +371,7 @@
    "confirm": "the seat confirms the road taken",
    "sites": [
     "tools/lib/second-read.mjs",
+    "tools/lib/second-read-wiring.mjs",
     "tools/lib/visual-flow-commands.mjs",
     "tools/lib/picture-remake.mjs"
    ]
@@ -1031,9 +1087,7 @@
     "tools/concept-bench.mjs",
     "tools/converge-replay.mjs",
     "tools/floor-social.mjs",
-    "tools/interface-beat.mjs",
     "tools/props-judge.mjs",
-    "tools/templates-beat.mjs",
     "tools/seat-sees-website-live.mjs",
     "tools/logo-live-run.mjs",
     "tools/lead/replay.mjs",
@@ -1288,6 +1342,8 @@
     "tools/talk-probes/read-back.mjs",
     "tools/talk-probes/concept-edit.mjs",
     "tools/talk-probes/people-judge.mjs",
+    "tools/talk-probes/chat-reply.mjs",
+    "tools/talk-probes/make-judge.mjs",
     "tools/talk-probes/studies-choice.mjs"
    ]
   },
