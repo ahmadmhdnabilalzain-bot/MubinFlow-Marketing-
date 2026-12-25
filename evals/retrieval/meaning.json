@@ -181,7 +181,7 @@
  },
  {
   "id": "m17",
-  "service": "ugc-photo-video",
+  "service": "pictures-and-video",
   "q": "need the person's signature before their face is in our footage",
   "want": [
    {
@@ -192,7 +192,7 @@
  },
  {
   "id": "m18",
-  "service": "ugc-photo-video",
+  "service": "pictures-and-video",
   "q": "copy somebody's speaking voice with software for the narration",
   "want": [
    {
@@ -203,7 +203,7 @@
  },
  {
   "id": "m19",
-  "service": "ugc-photo-video",
+  "service": "pictures-and-video",
   "q": "does a person who films reviews for money need official authorisation",
   "want": [
    {
@@ -214,7 +214,7 @@
  },
  {
   "id": "m20",
-  "service": "ugc-photo-video",
+  "service": "pictures-and-video",
   "q": "must viewers be told a computer made a scene that never happened",
   "want": [
    {

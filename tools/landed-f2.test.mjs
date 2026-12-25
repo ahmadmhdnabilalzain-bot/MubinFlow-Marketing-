@@ -17,7 +17,7 @@ const FRAMEWORKS = ['paper-stocks', 'print-processes', 'finishes-reference',
   'colour-and-proofs', 'imposition', 'sustainable-print',
   'uae-print-vendors'];
 const PLAYBOOKS = ['specify-the-print-job'];
-const ALL = [...FRAMEWORKS, ...PLAYBOOKS, 'najma-print-spec', 'index'];
+const ALL = [...FRAMEWORKS, ...PLAYBOOKS, 'index'];
 
 test('every topic has a file in the unit library', () => {
   for (const n of ALL) {

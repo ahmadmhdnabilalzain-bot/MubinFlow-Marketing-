@@ -77,6 +77,17 @@ For:  `copy-deliverable`, `website-copy`.
 - True (20): every claim is in the brief and sourced.
 - Arabic (15): written natively, not translated.
 
+## proposal
+
+For:  `agency-recommendation`.
+
+- Their problem (30): starts from what this client said.
+- Scope (30): what is delivered, how many, when, what is not.
+- True (25): no figure, result or claim without a source.
+- One decision (15): the client knows what to say yes to.
+
+Return at once if it holds a price of ours while none is set (5ca).
+
 ## plan
 
 For:  `win-plan`, `marketing-strategy`, `roadmap-90d`, `content-pillars`,

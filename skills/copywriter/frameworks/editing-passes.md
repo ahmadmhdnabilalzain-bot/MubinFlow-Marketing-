@@ -153,7 +153,7 @@ starting point, when to depart, and a trap.
   documents; its rules are a reference for clarity, not for voice.
 
 ## Choosing
-- Five full passes: fits a landing page, a brochure, a script, a
+- Five full passes: fits a landing page, a deck, a script, a
   press note; does not fit a caption, a subject line or a button,
   where two passes (structure, proof) are enough.
 - Heavy rewrite: fits a draft with no centre or wrong stage; does not

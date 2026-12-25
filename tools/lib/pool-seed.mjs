@@ -13,7 +13,7 @@ export const SEGMENTS = ["rules", "craft", "taste", "studies",
   "review-bar", "order-steps"];
 
 const W = "website", L = "logo-and-identity", S = "social-content";
-const G = "seo-geo", C = "social-campaigns", U = "ugc-photo-video";
+const G = "seo-geo", C = "social-campaigns", U = "pictures-and-video";
 const ALL = "all";
 const std = (n, services, segment) => ({ match: `docs/standards/${n}`,
   services, ...(segment ? { segment } : {}) });

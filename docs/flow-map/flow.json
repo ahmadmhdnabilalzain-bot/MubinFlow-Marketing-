@@ -7458,8 +7458,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 2,
-        "frameworks": 21,
-        "playbooks": 20,
+        "frameworks": 19,
+        "playbooks": 18,
         "named": {
           "count": 2,
           "files": [
@@ -7543,7 +7543,7 @@
       "id": "copywriter",
       "path": "skills/copywriter",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 6,
         "frameworks": 38,
@@ -7580,7 +7580,7 @@
       "id": "creative-director",
       "path": "skills/creative-director",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 8,
         "frameworks": 48,
@@ -8488,7 +8488,7 @@
       "id": "web-developer",
       "path": "skills/web-developer",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 11,
         "frameworks": 54,

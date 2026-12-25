@@ -133,9 +133,7 @@ test('4ru: no kept file is stale, and the named files are clean', () => {
   const stale = Object.values(VAT_KEPT).flatMap((g) => Object.keys(g))
     .filter((f) => !have.has(f));
   assert.deepEqual(stale, []);
-  for (const f of ['business-kit/playbooks/plan-the-book-print',
-    'business-kit/examples/hadaf-book-plan',
-    'managing-director/playbooks/pricing-and-packaging',
+  for (const f of ['managing-director/playbooks/pricing-and-packaging',
     'film-producer/library/money-development/budget-lines',
     'costing/examples/package-daily']) {
     assert.deepEqual(vatFaults(read(`skills/${f}.md`)), [], f);

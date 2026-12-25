@@ -41,11 +41,6 @@ it. File: library/l8/humour.md.
 Balanced clauses ending on the same sound; the trap is sound chosen over
 meaning. File: library/l8/arabic-saj-and-wordplay.md.
 
-### QL16 [core]: how many words does the pack allow on a board?
-Seven or fewer, or a written reason, per the outdoor glance-reading file;
-this file adds the craft inside the limit. File: library/l8/billboard-and-
-speech.md.
-
 ### QL17 [core]: what level does WCAG 3.1.5 set and what level is it?
 Lower secondary reading ability; it is Level AAA, a stretch goal, not a baseline
 [S9702]. File: library/l8/plain-language-access.md.

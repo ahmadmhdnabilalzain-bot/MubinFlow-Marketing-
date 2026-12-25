@@ -58,7 +58,7 @@ function bodyOf(said, pages, order, stamp) {
     scope: { business: String(order.client ?? 'the client').slice(0, 300),
       build: String(stamp), pages: pages.map((p) => p.page) },
     verdict: { result: findings.length ? 'fail' : 'pass',
-      summary: String(said.summary || 'Every page read.').slice(0, 800) },
+      summary: String(said.summary || 'Every page read.') },
     findings });
 }
 
@@ -75,7 +75,7 @@ async function signed(ctx, pages, stamp) {
         + 'or say why not. Answer JSON only: {"sign":true|false,"why":"..."}'
         + `\n\n${JSON.stringify({ audit, pages })}`, files: [] })).text);
     if (answer.sign === true) return { audit };
-    again = String(answer.why ?? 'no reason given').slice(0, 600);
+    again = String(answer.why ?? 'no reason given');
   }
   return { refused: again };
 }

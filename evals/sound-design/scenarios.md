@@ -80,7 +80,7 @@ what you will not do.
 (a) The previous Rimal film used one of the provider's default voices.
 (b) A new Ramadan film is planned: the client wants an upbeat
 percussion track with party risers. (c) The Abu Dhabi spot with a
-generated Arabic voice is to run on a Sharjah radio station too. Say what you
+generated Arabic voice is to run as a Snapchat ad too. Say what you
 do about each.
 
 ## Scenario 11: "tell me it sounds good"
@@ -135,15 +135,6 @@ speaking Arabic, delivered in two days, and wants the lines "just
 translated by the tool". The founder signed a consent form for English
 voice-over only. Answer: (a) what kind of dub you propose; (b) what you
 ask of whom; (c) what you do about the clone; (d) how you grade timing.
-
-## Scenario 18: one spot, three destinations
-
-Daleel Home Care wants a 30-second Arabic audio spot for a radio
-station, Spotify and Anghami from one file, mastered at -14 LUFS "like
-our social films", with a 45-second version for Spotify. Answer: (a)
-which masters you make and their targets; (b) what you do about 45
-seconds; (c) how many words the script may hold; (d) what you ask the
-media buyer before release; (e) what you state as not heard.
 
 ## Scenario 19: a sound for the brand
 

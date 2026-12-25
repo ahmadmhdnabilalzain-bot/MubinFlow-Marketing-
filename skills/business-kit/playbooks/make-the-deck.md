@@ -41,15 +41,18 @@ It is delivered as PowerPoint in each language.
 5. Figures: each carries a year and a source the client can show; charts
    follow the data and are never mirrored. Done when no number lacks a
    source line.
-6. Speaker notes only if the client asks; if included, the client's
+6. Give each slide one point and put the strongest proof on its own
+   slide; treat every picture the same way (one crop, one colour, one
+   background). Done when the thumbnails read as one set.
+7. Speaker notes only if the client asks; if included, the client's
    words. Done when notes match the slide.
-7. Write the PPTX with the writer package; set direction per paragraph
+8. Write the PPTX with the writer package; set direction per paragraph
    for Arabic. Test in PowerPoint and Google Slides where either can be
    opened. Done when the Arabic slide keeps order, joins and alignment in
    each app opened, and any other is noted "not checked in <app>".
-8. Export a PDF for sending, under the client's mail limit. Done when the
+9. Export a PDF for sending, under the client's mail limit. Done when the
    PDF matches the PPTX slide by slide.
-9. Google Slides copy only by import of the PPTX into the client's own
+10. Google Slides copy only by import of the PPTX into the client's own
    Drive, with access they grant through the secure form; never ask for
    a password. Converted decks lose some effects, fonts and
    right-to-left details; open the copy and check the Arabic slide. Done

@@ -57,7 +57,7 @@ location, client approver for claims.
    -14 LUFS, -1 dBTP (LUD1); the piece working muted (LUD11, LUD12).
    Done when every sound has a visible event and an id, and the review
    bar (sound craft review bar) has its measured checks listed.
-7. List risks: claims and their approvers, talent releases, minors,
+7. List risks: claims and their approvers, likeness releases, minors,
    disclosure, AI use, sensitive content in the UAE (religion, dress,
    alcohol, gambling, medical outcomes).
 8. Add a cut-down plan: 8 to 15 second versions and a still. For each

@@ -36,7 +36,7 @@ conditions [S1]:
 
 The FAQ states that fonts may be used for books and print, logos and
 other graphics, posters, business cards, stationery, video titling,
-signage, t-shirts and similar work with no extra permission; the
+signs, t-shirts and similar work with no extra permission; the
 artwork stays the author's [S2].
 
 ## OFL limits
@@ -66,7 +66,7 @@ artwork stays the author's [S2].
 - Mobile app: allowed to bundle with the app; include the OFL text in
   the app's licences screen [S1][S2].
 - Video and social: allowed (video titling is named) [S2].
-- Merchandise and signage: allowed [S2].
+- Merchandise and signs: allowed [S2].
 - Selling the font or an edited copy as a product: an edited copy must
   be renamed if the family has a Reserved Font Name, and stays OFL.
 

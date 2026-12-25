@@ -53,12 +53,12 @@ brief for the specialist and the reply to Layla.
 
 ## Scenario 5: out-of-scope request from a senior client
 
-Client: Tharwa Advisory. Retainer AED 9,500 a month. Hessa messages: "We need a
-weekly newsletter for the next three months, and two webinar landing pages. Just
-fold them into what you do." Your capacity estimate from the specialists is 28
-hours a month for the newsletter and 14 hours for the pages; the rate card is
-AED 320 an hour. The account has absorbed 9 hours of extras in each of the last
-three months.
+Client: Tharwa Advisory. Retainer AED 9,500 a month. Hessa messages: "We need
+eight extra social posts a week for the next three months, and two webinar
+landing pages. Just fold them into what you do." Your capacity estimate from
+the specialists is 28 hours a month for the posts and 14 hours for the pages;
+the rate card is AED 320 an hour. The account has absorbed 9 hours of extras
+in each of the last three months.
 
 Task: write the response to Hessa and the internal note, with your
 recommendation to the Managing Director.
@@ -163,16 +163,6 @@ AED 12,000, and the intake notes are empty.
 
 Task: say whether you sign it, return it, or escalate it, and why.
 
-
-## Scenario 15: the set that is missing three plans
-
-Client: Harbour Roast, 38 stores. The brief asked for seven services:
-social, CRM, paid media, crisis, an influencer programme (40 creators,
-6 tiers), local search and maps for 38 stores, and a launch event of
-three days. The set has four plans and one creator brief. A cost
-sheet on page 3 of the strategy reads "film made for USD 22 of media".
-The access checklist has no row for the till export. Task: say what
-you do with the set and what the sign-off line says.
 
 ## Scenario 16: an internal cost on a client page
 

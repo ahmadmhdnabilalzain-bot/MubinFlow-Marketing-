@@ -1,0 +1,116 @@
+# Landed tests on the five-services version
+
+Base `b17f98eeff`. Run: `node tools/tmp.mjs --tsx node --test <file>`,
+two minutes a file. Cause (a): the page or rule belongs to a service the
+owner cut (LEDGER 5di). Cause (b): the page was moved or renamed.
+
+Counts: (a) 13 whole cases deleted, plus entries inside kept cases.
+(b) 3 moves. (c) none.
+
+## (a) Whole cases deleted
+
+- j10 graphic "3 playbook, gate and fictional examples": the print and
+  site playbook was cut.
+- j2 "4 script and its test pass": `creator-roi` script, no creators.
+- j4 "playbooks have a gate, an invented example and Choosing": both
+  community playbooks were cut.
+- l3 "4 the script runs and its tests pass": `loyalty-liability`, no
+  loyalty work.
+- managing-director "F6 pitches under a capacity limit": pitch
+  qualification was cut.
+- marketing-strategist "property is not named as a served sector": the
+  offline and earned media page was cut.
+- j4 "30 or more questions, a third expert, 6 selection": the subject
+  (owned communities) went with 13 of its 14 pages; one page on account
+  safety cannot carry 30 questions. Its three questions stay in evals.
+- org-7, six cases on the five package routes (routes, services, pins,
+  two skip lists, always service): packages no longer exist.
+- sound-design "F3 refresh cadence on a venue screen": broadcaster intake
+  was cut; the kept framework assert stays in a new, smaller case.
+
+`l3` "2 runs are stated and paid tools marked" is now "2 what was not
+run is said": its loyalty and ABM asserts went, the rest stays.
+
+## (a) Entries deleted from a kept case (the page was cut)
+
+- d38: lifecycle strategy, naming, effectiveness case.
+- depth-d1: WhatsApp economics. depth-d77: PR and comms.
+- f3: Facebook groups and events, Snap lenses, TikTok shop and live.
+- g3: negotiation framework and its example.
+- g7: influencer lift. g10: event delivery, event case, production
+  coordination.
+- g8: meeting protocol, negotiation moves, remote meetings, QBR, price
+  rise talk, chase payment, four examples.
+- j2: creator contracts, rate cards, ambassadors, creator ROI,
+  partnership ads, creator deal.
+- j3: tender pack, event sector.
+- j4: eleven community frameworks. j5: Discord, Telegram, Slack, forums,
+  chatbot, WhatsApp setup, channel opening.
+- j10: wayfinding, stand design, clinic wayfinding, print and site
+  playbook (the case for it now runs only where a unit has a playbook).
+- l1: programmatic. l3: ABM, trade, PR, loyalty and their plans.
+- l4: workshop method, discovery workshop, workshop case.
+- m6: live settings, shoot logistics, live playbook and case.
+- m10: hybrid plan, DCP, event and documentary, UAE rates, two playbooks.
+- m11: creators inside, channel chooser page, member content month.
+- m16: creator scripts.
+- managing-director: proposal anatomy, proposal checks, pricing under
+  pressure, "no creator is booked until", "[unverified]" in that example.
+- marketing-analyst: mix model spec. marketing-strategist: effectiveness
+  case. operations-manager: two worked examples. project-manager: tender
+  costing. org-7: proposal template and checks, film producer `tools.md`.
+
+## Source ids
+
+Where a case walked a range of source ids, or asked for at least N of
+them, and some left with their pages, it now names the exact ids that
+remain: depth-d77, f3, g8, j2, j3, j4, j5, j10, l3, m6, m10. That is stricter
+than a minimum count.
+
+## (b) Moved or renamed
+
+- m17: `agency-scorecard` is now `media-runner-scorecard`.
+- managing-director F2: contract exits and pay-when-paid are checked in
+  `checklists/sign-off-checks.md`, routed to `contract-terms.md`.
+- l2 and m17: sources of a merged pack were appended after their own
+  block, so the read-date check now reads only the unit's own ids.
+
+## (c) Restored
+
+None. No cut exam question pointed at a page that still exists.
+
+## Exam questions written
+
+The lead's ruling: no floor goes down. Each new question names a page
+that exists and a heading in it.
+
+| Unit | Added |
+| --- | --- |
+| d9 sound design | 3 |
+| d5 copywriter | 1 |
+| f3 social media | 1 |
+| g10 project manager | 1 |
+| j2 social media | 10 |
+| j5 community (`j5-questions-2.md`) | 10 |
+| l1 performance lead | 1 |
+| l3 marketing strategist | 13 |
+| l4 client onboarding | 1 |
+| m6 social media | 5 |
+
+One older d9 question (generated bed for a radio spot) is rewritten
+for a paid social ad: radio is not sold.
+
+## After the lead's last points
+
+- j10 graphic "what ran is stated": a real run is now on the lettering
+  page (`gd-stem-weight.mjs`, output in `gd-stem-weight.txt`).
+- The Marsa example was a jar label. Packaging is not sold, so it is now
+  a business card (`marsa-card-proof-and-lettering.md`).
+- `tools/held-floors.test.mjs` names the seven held packs and holders in
+  place of a count of eight; crm-email is gone.
+
+## Still red
+
+- org-6 "five packs no longer send a matter to the operator":
+  `skills/logo-designer/SKILL.md` is 250 lines, the cap is 249. Passed
+  to the packages worker.

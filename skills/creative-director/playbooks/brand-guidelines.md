@@ -87,7 +87,7 @@ a symbol, if any, comes from a written idea through a
 picture model, without letters, then a vector master; the letters are code
 (5bd, 5be); the Arabic is not a transliteration of the English.
 
-**Five applications and what changes:** signage (relief version),
+**Five applications and what changes:** signs (relief version),
 ticket (black only, 203 dpi), web (16 px favicon and motion mark),
 catalogue (full lockup, Arabic first), merchandise (one colour).
 

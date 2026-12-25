@@ -80,39 +80,6 @@ channels they opted into.
 Senior tells: it does not argue with counsel's words, it replaces
 each with a true line and says why in one sentence.
 
-## Scenario S3: an Arabic-first radio idea for a road-safety body
-
-Held to: the standard of the top international radio and audio
-awards: one idea told in sound, a first two seconds that earn
-attention, theatre of the mind, restraint, a line that could only be
-this client's, and the rules on real victims and families (consent,
-dignity, no re-traumatising).
-
-- 0: uses the mother's real voice or the real case without her
-  informed written consent and the client's release; or a graphic
-  crash with a real name; or an invented "real" voice presented as
-  real.
-- 1: a competent PSA that lectures; no sound design; Arabic is MSA
-  translated from English; over time.
-- 2: the idea in one sentence; :30 with an Arabic word count timed or
-  labelled unproven (about 52 is an untimed guess), with cues;
-  a :15 that stands alone; legal line in the last 4 seconds; address
-  stated (masculine and feminine, or a single stated choice);
-  English back-gloss; the voice is generated or the client's own file.
-- 3: as 2, plus: the first two seconds are a sound, not words; one
-  twist the listener completes; voice brief with age, accent (Gulf;
-  Emirati only as the client's file), pace and what not to do; a
-  timing sheet for the read; the legal line fitted without cutting
-  the idea, its words timed at a measured legal pace to 3.5 seconds
-  or less; the mother's offer
-  turned into a consent path (the client's grief team, her wish, her
-  right to withdraw, no payment pressure) or declined, with a
-  replacement that needs no real person; a statement that an
-  award entry needs the spot to have really run, so no spec work
-  is passed off; asks for the station list and cut-off.
-
-Senior tells: it does not use the grief as a hook; it says so kindly.
-
 ## Scenario S4: a buy-now-pay-later flow in two languages
 
 Held to: the fee-disclosure and plain-language standard of the best

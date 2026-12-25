@@ -31,10 +31,10 @@ Answer in this order; the first "no" often decides.
 
 | Need | First choice | Finish | Misfit |
 | --- | --- | --- | --- |
-| Hand to a buyer once | Card or flyer | Uncoated stock | Long copy |
+| Hand to a buyer once | Card | Uncoated stock | Long copy |
 | Keep on a desk | Folded card, magnet | Matt lamination | One-day event |
 | Show prices that change | Screen or menu board | None | Offset print |
-| Explain with steps | Brochure or deck | Staples or wire | A flyer |
+| Explain with steps | Deck or carousel | None | A card |
 | Stand out on a shelf | Pack with a window | Spot UV on mark | Low volume |
 | Seen at 5 m or more | Banner, sign | Hem, eyelets | Fine text |
 | Reach a phone | Post, story, short video | None | Print-only art |
@@ -50,8 +50,8 @@ Answer in this order; the first "no" often decides.
 
 ## Why not the others
 
-- Flyer for a long explanation: the reader skips it; a folded piece
-  or a page online holds it.
+- Card for a long explanation: the reader skips it; a deck or a page
+  online holds it.
 - Social post for something kept: it scrolls away; make a saved
   carousel or a page, then post the link.
 - Offset for 200 copies: set-up cost dominates; use digital print.

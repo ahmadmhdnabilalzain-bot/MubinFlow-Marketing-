@@ -86,9 +86,8 @@ client's licence documents and logo files, if any.
   the client plainly that the kit starts when the identity is signed.
 - Kit list names more than the order: tell the account manager now;
   the extra is a new order, paid in advance.
-- Client wants an item this pack has no playbook for (a calendar, a
-  menu): it is a design job, not a kit item; ask the Creative Director
-  whether the graphic designer takes it.
+- Client wants an item this pack has no playbook for: we do not make it; say
+  so and tell the account manager.
 - Client wants IDML of their job or INDD: not promised; offer PDF, SVG,
   EPS, DOCX, PPTX, our own IDML templates, fonts and licences ([editable
   sources](deliver-editable-sources.md)).

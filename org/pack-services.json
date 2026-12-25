@@ -229,7 +229,6 @@
   "project-manager": "all",
   "quality-reviewer": "all",
   "risk-assessment": [
-   "agency-only",
    "website"
   ],
   "scrapecreators": [
@@ -261,7 +260,6 @@
    "website"
   ],
   "status-report": [
-   "agency-only",
    "paid",
    "search-optimisation"
   ],

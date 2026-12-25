@@ -49,13 +49,6 @@ and went live Wednesday at 10:00. By Thursday noon there are 4 enquiry
 forms against the 15 we promised for the first two days. The client is
 panicking. Is it broken? What do I check first?"
 
-### U09-A7 creator waves
-
-Brand lead at Beit Hanan: "We launch the date syrup with 24 creators in
-three waves of eight over three weeks. Wave one posts in four days and
-three creators have not sent drafts. How do you plan the waves, and what
-must be true before wave two?"
-
 ### U09-A8 part-time shared resource
 
 Producer: "The client's Arabic approver answers on Sundays and Tuesdays
@@ -74,9 +67,9 @@ What do I put in the board pack?"
 
 ### U09-B2 green until launch
 
-Account lead: "A junior told me after the event that she knew the
-influencer contracts were not signed three weeks ago, but the report
-said green and she did not want to be the one. How do I stop that?"
+Account lead: "A junior told me after the event that she knew the photo
+licences were not signed three weeks ago, but the report said green and she
+did not want to be the one. How do I stop that?"
 
 ### U09-B3 route: bring it forward
 
@@ -88,9 +81,3 @@ to start five days sooner because a rival posted theirs. Can we?"
 Operations lead: "35 items in progress, ten finished a week, so I told
 a client 3.5 weeks. They waited 7. Six items have waited on the client
 for weeks. What went wrong with my number?"
-
-### U09-B5 creator waves and small counts
-
-Brand manager at Dar Habib: "Wave one of our two creator waves went out
-yesterday: five creators, 3,000 views on the lowest, 40,000 on the
-best. Should I drop the low ones from wave two?"

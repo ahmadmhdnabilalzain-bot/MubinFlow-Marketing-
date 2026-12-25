@@ -6,7 +6,7 @@ Verified: 2026-12-14
 without source data.
 **Inputs**: page brief (fields, thank-you state),
 `measurement-plan` (UTM rules, events), CRM name and access from the
-cro-specialist, the client's WhatsApp number.
+client, the client's WhatsApp number.
 **Output**: working form and button, test log, field map, spam
 controls. Goes into the `landing-page-build` and `qa-report`.
 
@@ -73,8 +73,7 @@ controls. Goes into the `landing-page-build` and `qa-report`.
 - Prefer a form when the client needs qualification or a CRM record;
   prefer WhatsApp for emergency or service trades, where people expect
   chat (Daleel Home Care).
-- Business API integrations (CRM to WhatsApp) belong to the
-  cro-specialist; do not wire them without their request.
+- We wire no WhatsApp Business API or CRM-to-WhatsApp messaging.
 
 ## CRM routes
 
@@ -92,7 +91,7 @@ controls. Goes into the `landing-page-build` and `qa-report`.
   opened; check the live docs before building. [unverified]
 - Zoho Insert Records: `POST /crm/{version}/Leads`; duplicate checks
   are available; the `trigger` key controls workflows (do not trigger
-  email automations you have not agreed with the cro-specialist).
+  email automations the client has not agreed).
   [S35]
 - A Bitrix24 webhook URL contains a secret: keep it on the server,
   prefer POST. [S97]

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"c5b3af05d0",
+   "hash":"29bc8301a7",
    "tags":[
    "frameworks","read","replies","playbooks","reviews","examples","rules",
    "comments"
@@ -1408,19 +1408,19 @@
   ]},
   {"file":
    "run-dm-funnels-and-shop-questions.md",
-   "hash":"6308149d1b",
+   "hash":"f9414d9434",
    "tags":[
    "answered","funnels","keyword","price","person","comment","message",
    "questions"
   ],"sections":[
    [1,1,"Playbook: DM funnels, keyword triggers and shop questio…"],
    [5,2,"Trigger"],
-   [15,2,"Live replies come first"],
-   [66,2,"Decision points"],
-   [84,2,"Quality gate"],
-   [90,2,"Failure modes"],
-   [96,2,"Worked example"],
-   [104,2,"Effort"]
+   [16,2,"Live replies come first"],
+   [67,2,"Decision points"],
+   [85,2,"Quality gate"],
+   [91,2,"Failure modes"],
+   [97,2,"Worked example"],
+   [105,2,"Effort"]
   ]},
   {"file":
    "test-a-keyword-filter.md",
@@ -1533,7 +1533,7 @@
   ]},
   {"file":
    "write-reply-sets-and-holding-line.md",
-   "hash":"6f347ab316",
+   "hash":"e5ebec9298",
    "tags":[
    "reply","arabic","line","sets","write","holding","client","first"
   ],"sections":[

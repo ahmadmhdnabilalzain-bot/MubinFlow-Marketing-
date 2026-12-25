@@ -54,17 +54,9 @@ test('F2 sync on the first frame of visible contact', () => {
   has('sources.md', 'BT.1359', 'the thresholds need a source row');
 });
 
-test('F3 refresh cadence on a venue screen', () => {
-  const f = 'playbooks/broadcaster-spec-intake.md';
-  has(f, 'refresh cadence', 'method');
-  has(f, '13. ', 'question 13');
-  has(f, '14. ', 'question 14');
-  has(f, 'scripts/refresh-cadence.mjs', 'the script is not named');
-  has(f, 'Dubai', 'worked example');
+test('F3 refresh cadence stays in the delivery framework', () => {
   has('frameworks/spatial-and-delivery-formats.md', 'refresh cadence',
     'framework section');
-  routerHas('Broadcaster and radio spec intake',
-    ['LED wall', 'venue screen', 'frame rate', 'conform']);
 });
 
 test('F4 music cue sheet and licence tier', () => {
@@ -87,7 +79,7 @@ test('F5 classify every client point', () => {
 
 test('every playbook with a new method ends with a hand-in check', () => {
   for (const p of ['make-the-sound-pass', 'effects-to-picture',
-    'broadcaster-spec-intake', 'music-clearance-request',
+    'music-clearance-request',
     'client-feedback-repair']) {
     has(`playbooks/${p}.md`, '## Hand-in check', 'hand-in questions');
   }

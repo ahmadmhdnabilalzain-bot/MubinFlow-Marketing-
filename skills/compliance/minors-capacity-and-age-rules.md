@@ -115,9 +115,6 @@ What this means for work [judgment]:
 - No behavioural or profile targeting of anyone under 18: contextual
   only (Resolution 106 Art 5, written for platforms; we apply it)
   [judgment].
-- A teen influencer under 15 cannot hold the account that carries the
-  campaign. The parent or an adult runs it, and the disclosure goes on
-  that account.
 - Do not rely on a platform's own minimum age of 13: the UAE rule is 15.
 
 ## 5. What to write in terms, forms and briefs

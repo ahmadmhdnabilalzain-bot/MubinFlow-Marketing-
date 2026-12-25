@@ -14,8 +14,8 @@ Scribus 1.6.1 (installed and run here under a virtual display
 [S5126]) is free, open source page layout software: master pages,
 paragraph and character styles, text frames that link across pages,
 native CMYK and spot colours, bleeds and crop marks, and PDF export
-with prepress options. It is the free route for brochures, menus,
-catalogues, forms and print-ready flyers.
+with prepress options. It is the free route for print-ready cards,
+letterheads and forms.
 - Weaker than InDesign: its Arabic and complex-script handling
   depends on its text engine and the system libraries; test every
   Arabic line, shaping, numbers and mixed text, before you commit
@@ -66,9 +66,8 @@ catalogues, forms and print-ready flyers.
 
 ## Choosing
 
-- 24 page printed brochure or a menu with a free budget: Scribus,
-  with a printer who accepts PDF/X-3 or X-4.
-- A one-page flyer: Scribus or Inkscape; the layout is simple.
+- A letterhead or card with a free budget: Scribus, with a printer who
+  accepts PDF/X-3 or X-4.
 - A document that must be edited by non-designers: not Scribus; Canva
   or a word processor, then a designer finalises (`tools-canva-depth.md`).
 - Hundreds of data-driven pages: Scribus scripts or HTML to PDF.

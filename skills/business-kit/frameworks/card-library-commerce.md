@@ -27,7 +27,7 @@ readable (S12).
 - Print: foil plate apart; no foil line under 0.3 mm.
 - Seen: V1 elegant raised foil accents.
 
-### R2 Packaging-insert square
+### R2 Square card for a parcel
 - Layout: square card, mark centred, one handle; no thank-you or
   mood line.
 - Type and colour: one sans; two flat colours.
@@ -70,7 +70,7 @@ readable (S12).
 - Layout: QR and "scan to order" on the back, brand on the front.
 - Type and colour: dark code on a plain area.
 - Stock and finish: matt; no gloss over the code.
-- Says: easy to order. Not for: no live menu page.
+- Says: easy to order. Not for: no live ordering page.
 - Arabic: prompt in both languages.
 - Print: QR at most 14 x 14 mm on a card; decode the proof in code.
 - Seen: V1 uncluttered QR code.
@@ -82,27 +82,8 @@ readable (S12).
 - Says: local, honest. Not for: a fine-dining room.
 - Arabic: heavier Arabic weight on kraft.
 - Print: stock sample first; colour shifts.
-- Seen: V1 kraft stock menu cards.
+- Seen: V1 kraft stock cards.
 
-### F4 Recipe or menu-taster back
-- Layout: back carries one drawn or photographed dish (the client's),
-  front the name and address; no dish line on the card.
-- Type and colour: warm dark text on cream.
-- Stock and finish: uncoated 350 gsm.
-- Says: a taste of the kitchen. Not for: a changing menu.
-- Arabic: the card stays name and contacts in the chosen languages.
-- Print: contact text at 6.5 to 8.5 pt; cream stock lowers
-  contrast, so darken ink.
-- Seen: V1 restaurants idea set.
-
-### F5 Edible card for a launch
-- Layout: a food-safe printed sugar or wafer sheet insert, once.
-- Type and colour: bold mark, one colour.
-- Stock and finish: edible sheet by a food printer.
-- Says: a novelty. Not for: routine hand-outs.
-- Arabic: Arabic text on food needs the same checks; keep it short.
-- Print: food-safe inks only; not a standard printer job.
-- Seen: V1 creative edible design concepts.
 
 ## Beauty and wellness
 

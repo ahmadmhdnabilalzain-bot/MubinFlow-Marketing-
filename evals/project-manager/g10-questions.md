@@ -205,3 +205,13 @@ Brief: a regulated claim in a retainer. Which quality check first?
 A claim check against the source and the licence record before any other
 check; a form check alone misses a wrong claim.
 File: library/g10/quality-plan.md
+
+### QP37 [expert]
+A two-week project ends late because approvals went to a person who was
+away. The team writes "the client was slow". What goes on record instead?
+
+A cause, not a feeling: approvals went to a person who was away with no
+delegate named in the charter, with the days lost. A project under two
+weeks needs one line in the closure note only (heading: The lessons
+register).
+File: library/g10/lessons-register.md

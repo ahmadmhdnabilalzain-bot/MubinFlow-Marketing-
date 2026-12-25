@@ -81,6 +81,8 @@ export const RULES = [
   I('tools/lib/social-loop.mjs',
     'an instruction to the writer that quotes Arabic forms; never shown'),
   M('tools/lib/social-order-terms.mjs', 'product names matched in a text'),
+  M('tools/lib/contact-ways.mjs',
+    'the words a buy link or button is read by; never shown'),
   M('tools/lib/site-build/stage-shape.mjs',
     'a title shape the code matches; never shown'),
   M(['packages/marketing/src/marketing/services/toolhost-terms.ts',

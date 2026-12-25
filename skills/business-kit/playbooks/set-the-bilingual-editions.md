@@ -92,7 +92,7 @@ Setting up: half a day; each page then costs a second layout.
 
 ## Choosing
 
-- Two complete editions: the usual pick, a profile or brochure read in one
+- Two complete editions: the usual pick, a presentation read in one
   language. Misfit: a one-sheet item, where both fit on one face.
 - Parallel columns: a short profile up to 12 pages. Misfit: long text,
   where the blocks differ in length and break the columns.

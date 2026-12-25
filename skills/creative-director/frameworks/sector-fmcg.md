@@ -41,7 +41,7 @@ https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
    variant name big. Arabic and English share the front only if each stays
    legible. Test a mock pack on a real shelf before sign-off (the client's
    team) ([production budgets](production-budgets.md)).
-3. **Retail-media creative** (marketplace, supermarket and quick-
+3. **Marketplace creative** (marketplace, supermarket and quick-
    commerce sponsored slots): the thumbnail is the ad. Product large,
    brand clear, one reason to buy, no clutter. Keep the same asset
    system so shelf, search tile and social read as one brand. See
@@ -83,7 +83,7 @@ https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
 - The seasonal idea replaces the lead asset; recognition drops.
 - A pack that is beautiful at A4 and lost on a shelf.
 - A claim on social that the pack does not support.
-- Retail-media tiles that differ from the pack, so shoppers doubt it.
+- Marketplace tiles that differ from the pack, so shoppers doubt it.
 - A Ramadan film with a daytime food close-up.
 - A promoter without a script; samples given, nothing sold.
 - Arabic text set from a machine translation.
@@ -104,12 +104,12 @@ date read before acting.
 ## Hand-offs
 
 - copywriter `frameworks/sector-fmcg.md`: pack, shelf and
-  retail-media copy.
+  marketplace copy.
 - graphic-designer `frameworks/sector-fmcg.md`: packs,
   shelf strips, retail banners.
 - ecommerce and platform-specs packs: marketplace tile and listing specs.
 - video-production: product, food and sampling film.
-- ppc-specialist and measurement: retail-media and brand-lift tests.
+- ppc-specialist and measurement: marketplace and brand-lift tests.
 
 ## What the sources add, read 14 Dec 2026
 
@@ -131,7 +131,7 @@ date read before acting.
 - Limited-edition pack with one changed cue: fits a mature brand with a
   famous pack and a season or a flavour insight. Near alternative, a
   new identity for the season: why not, it breaks the asset that sells.
-- Retail-media creative first: fits a marketplace or quick-commerce
+- Marketplace creative first: fits a marketplace or quick-commerce
   brand; the thumbnail is the ad.
 - Brand film: fits a category leader with a large budget; a challenger
   with a small budget builds assets and availability first.

@@ -86,12 +86,6 @@ File: frameworks/recruitment-and-employer.md
 Expected: Up to 70 additional versions, each with its own link.
 File: frameworks/placements-beyond-feeds.md
 
-### Q20: What do four lines of a brief for signage or an exhibition
-  screen state?
-Expected: Distance and dwell, sound off, one short message and a clear
-  loop, and the one action.
-File: frameworks/placements-beyond-feeds.md
-
 ### Q21: What does a test record hold?
 Expected: Hypothesis, variable and variants, audience, dates, metric,
   result, limits, decision.

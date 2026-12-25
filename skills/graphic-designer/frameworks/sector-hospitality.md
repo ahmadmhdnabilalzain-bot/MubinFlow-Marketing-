@@ -23,7 +23,7 @@ face without losing the family [judgment].
   contemporary Arabic restaurant that honours Bedouin hospitality
   inside a luxury parent brand, built from terracotta, brass, rugs
   and mosaic, lit at 2700K with lanterns and soft strips [S85].
-  Lesson for the designer: the menu, the signage and the photographs
+  Lesson for the designer: the menu, the signs and the photographs
   inherit the room's materials and warm light.
 - Grand Hyatt Dubai, Panini packaging (Lewis Moberly): venue
   identities for each dining outlet; a spontaneous logotype and

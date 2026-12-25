@@ -1,4 +1,4 @@
-// Order steps of the knowledge map (LEDGER 4tz, 4rw, 4gl): what an
+// Order steps of the knowledge map (LEDGER 4tz, 5di, 4gl): what an
 // order does, step by step, carried whole by every call of the service
 // that owns the step; the other services that hold the pack list it.
 import fs from "node:fs";
@@ -6,7 +6,7 @@ import path from "node:path";
 import { SERVICES, packServices, dirOf } from "./pool-packs.mjs";
 
 const W = "website", L = "logo-and-identity", S = "social-content";
-const G = "seo-geo", C = "social-campaigns", U = "ugc-photo-video";
+const G = "seo-geo", C = "social-campaigns", U = "pictures-and-video";
 
 // The pack card and the playbooks that open, present, round, hand over.
 const STEP = ["(^|/)SKILL\\.md$|/playbooks/",

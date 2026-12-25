@@ -18,12 +18,12 @@
 | 5 | T02 | none | client | in progress | blocked |
 | 6 | T02 | none | client | blocked | delivered |
 | 7 | T08 | budget-allocation | performance-lead | queued | in progress |
-| 8 | T14 | page brief | cro-specialist | queued | in progress |
+| 8 | T14 | page brief | ppc-specialist | queued | in progress |
 | 9 | T03 | measurement-plan | marketing-analyst | in progress | in review |
 | 10 | T04 | measurement-plan | account-manager | in review | signed off |
 | 11 | T08 | budget-allocation | performance-lead | in progress | in review |
 | 12 | T08 | budget-allocation | performance-lead | in review | in progress |
-| 13 | T14 | page brief | cro-specialist | in progress | in review |
+| 13 | T14 | page brief | ppc-specialist | in progress | in review |
 
 | n | timestamp | reason |
 |---|-----------|--------|

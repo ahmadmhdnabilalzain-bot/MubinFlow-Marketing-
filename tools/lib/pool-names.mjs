@@ -19,8 +19,8 @@ export const NAME_WORDS = {
     "ai visibility", "serp", "backlinks?", "llm", "answer engine"),
   "social-campaigns": words("ads?", "paid", "ppc", "campaigns?",
     "bidding", "retargeting", "audiences?", "schedul\\w*"),
-  "ugc-photo-video": words("ugc", "photos?", "photography", "video",
-    "videos", "film", "footage", "shoot", "videography"),
+  "pictures-and-video": words("photos?", "photography",
+    "pictures?", "video", "videos", "film", "footage"),
 };
 
 /** The services whose work a source path names. */

@@ -16,19 +16,14 @@ headings and one real paragraph in each language.
 
 ## Steps
 
-1. Say who holds the thing and where. A tender officer with forty
-   profiles on a desk, a bank's relationship manager, a patient at a
+1. Say who holds the thing and where. A buyer with forty
+   cards in a drawer, a bank's relationship manager, a patient at a
    reception desk, a buyer at a trade stand: each reads differently.
    Done when the first reader, the first language and the moment of
    use are one sentence in the job note.
-2. Read the field. Open the two group indexes named in
-   [studied profiles](../frameworks/studied-profiles.md) and
-   [studied cards](../frameworks/studied-cards.md), then the three or
-   four studies nearest the client, including one from another
-   sector. Done when each is noted with the one technique you might
-   take and why it worked there.
+2. Open the two nearest studies in the taste pack and name what each does.
 3. Write the average version. In four or five lines, describe the
-   profile and the card any model or junior would make for this
+   presentation and the card any model or junior would make for this
    client: the cover picture, the colours, the chart style, the
    Arabic treatment, the card layout. Use the "weak version" section
    of the studies and `topshelf-reports.md` as the benchmark, and

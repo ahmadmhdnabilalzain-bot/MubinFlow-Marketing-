@@ -158,7 +158,7 @@ Verified: 2026-12-14.
 - Licence form against social form: the licence form, until the
   client says otherwise. Why not the more common one: the licence is
   the legal name.
-- Two spellings on the signage: ask; record both as a conflict.
+- Two spellings on the signs: ask; record both as a conflict.
   Why not pick: a silent pick becomes the rule.
 - Brand with no Arabic form: "Latin only" and a placement rule. Why
   not coin an Arabic name: naming is the client's decision.

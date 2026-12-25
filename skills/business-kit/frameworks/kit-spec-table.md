@@ -22,22 +22,14 @@ printer's sheet contradicts.
   dieline from the maker.
 - Compliment slip: 210 x 99 mm or DL sized; stock 100 to 120 gsm; no
   finish.
-- Brochure: A4 or A5; 4, 8 or 12 pages; cover 250 to 300 gsm, inner 130
-  to 170 gsm; lamination, spot UV, saddle stitch or perfect bind.
-- Folder: A4 with pocket; stock 300 to 350 gsm; die-cut, lamination,
-  foil; dieline from the maker.
-- Roll-up: 850 x 2,000 mm; banner film; stand included; bottom 200 mm
-  free of text.
-- Vehicle wrap: the maker's template; cast vinyl; laminate; installer's
-  warranty.
 
 ## Arabic type minimums [judgment]
 
 Arabic at the same point size looks smaller than Latin; set it larger.
 - Card type: see card bans (`docs/standards/card-bans.md`)
   (ruling 5); a legal line counts as a contact detail.
-- Body text on letterhead, brochure and profile: 9 pt minimum for
-  print, 10 pt for a long text; line space 1.5 to 1.8 times the size.
+- Body text on letterhead: 9 pt minimum for print, 10 pt for a long text;
+  line space 1.5 to 1.8 times the size.
 - Foil or emboss on Arabic: large, thicker strokes only.
 - Check on the smallest item and the printer's proof, not on screen.
 

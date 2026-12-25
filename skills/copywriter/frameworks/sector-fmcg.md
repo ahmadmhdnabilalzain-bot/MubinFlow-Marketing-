@@ -2,7 +2,7 @@
 
 Verified: 2026-12-10
 
-Use for pack copy, shelf strips, retail-media and marketplace lines,
+Use for pack copy, shelf strips, marketplace and marketplace lines,
 seasonal grocery campaigns and sampling scripts. Skip for restaurant
 menus (see [hospitality](sector-hospitality.md)). The example is
 fictional: Wahat Dairy, a laban and yoghurt brand sold in supermarkets
@@ -14,7 +14,7 @@ Shelf presence and repeat purchase. The shopper decides in seconds, in
 a crowded aisle or a thumbnail grid, and the brand wins by being
 recognised and by one clear reason to choose it. Briefs are: launch a
 variant; defend the shelf against a price-led rival; win Ramadan, the
-peak season; or lift retail-media sales. Copy is tiny and has to work
+peak season; or lift marketplace sales. Copy is tiny and has to work
 beside a pack, a price and a promotional strip. Ask for the pack
 panels, the approved claims list, the promo mechanic and its dates, and
 the retailer's text limits.
@@ -54,7 +54,7 @@ Arabic written for the moment [judgment].
 4. **Taste and quality words** (fresh, creamy) are fine when the
    product supports them; add the fact (days from milking, ingredient
    count) where the client has it.
-5. **Retail-media and marketplace copy.** Respect the retailer's
+5. **Marketplace and marketplace copy.** Respect the retailer's
    character limits (platform-specs and ecommerce packs); put the
    brand, size and key benefit in the first 40 characters, because
    truncation cuts the end [judgment]. Never put a price in a title
@@ -123,7 +123,7 @@ date read before acting.
 
 - Creative Director: the single pack claim and the occasion line.
 - Graphic Designer: pack panels, shelf strip, legibility in Arabic.
-- PPC Specialist and Performance Lead: retail-media variants.
+- PPC Specialist and Performance Lead: marketplace variants.
 - Social Media Manager: Ramadan and sampling content.
 - Arabic Language Editor: pack text and proofs, both languages.
 - Account Manager: approved claims list, formula evidence.
@@ -163,7 +163,7 @@ and the approver decide what applies to a pack.
 3. **Promo line builder.** Mechanic, quantity, dates, stores, in both
    languages, from one row of the promo sheet; strike-through prices
    carry the dated prior price record.
-4. **Retail-media lines.** Put brand, size and benefit in the first 40
+4. **Marketplace lines.** Put brand, size and benefit in the first 40
    characters `[judgment]`, then check the retailer's own limit.
 5. **Ramadan check.** Evening and family wording, no daytime eating on
    screen, stock promises tied to confirmed supply.
@@ -190,7 +190,7 @@ and the approver decide what applies to a pack.
   staples; playful voice fits kids, parent-safe.
 - One-fact claim: fits a pack with a provable fact; a story fits a
   brand with heritage and no provable edge.
-- Retail-media short copy: fits quick commerce; shelf strips three to
+- Marketplace short copy: fits quick commerce; shelf strips three to
   five words.
 Choose by shopper moment, evidence held and the retailer's limits.
 

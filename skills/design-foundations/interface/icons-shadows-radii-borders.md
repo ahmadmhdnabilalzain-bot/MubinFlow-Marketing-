@@ -16,7 +16,7 @@ shadow sizes are the pack's own [judgment].
   (default), 32 (feature lists), 48 (empty states). [judgment]
 - One family, one stroke: 1 to 1.25 px on screen interface icons, 1.25
   px at 16 px and below; filled for selected, outline for default.
-  Print, signage and pictogram sets keep their own heavier line.
+  Print, signs and pictogram sets keep their own heavier line.
 - Do not mix icon styles: filled, outline, hand-drawn and 3D never share
   a screen. The one allowed pair is outline default with a filled
   twin for "selected", and the rule is written in the design notes.

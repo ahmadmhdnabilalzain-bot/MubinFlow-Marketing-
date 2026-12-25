@@ -124,6 +124,5 @@ their role; due is YYYY-MM-DD or a dash.
 | To | What they do next | By |
 |----|-------------------|----|
 One row per consumer: `social-media-manager`, `ppc-specialist`,
-`cro-specialist`, `web-developer`; give the manifest location;
-by is YYYY-MM-DD or a dash.
+`web-developer`; give the manifest location; by is YYYY-MM-DD or a dash.
 ```

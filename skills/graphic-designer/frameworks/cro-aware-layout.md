@@ -5,11 +5,12 @@ Verified: 2026-12-10
 ## When to use
 
 Use when a page, ad landing, form, email or banner exists to get one
-action, and the layout is a lever on that action. The cro-specialist
-pack owns test design, analysis and the verdict on a result; the
-`measurement` pack holds the statistics. This file is the designer's
-half: layouts that give a test something to test, and how to read the
-evidence before redrawing. Ads and variations: `variations.md`.
+action, and the layout is a lever on that action. We run no split test on a
+website. The PPC Specialist may compare two ads, each leading to its own page:
+that is an ad test, sold under paid ads. The `measurement` pack holds the
+statistics. This file is the designer's half: layouts that give a test
+something to test, and how to read the evidence before redrawing. Ads and
+variations: `variations.md`.
 
 ## Principles of the layout
 
@@ -64,9 +65,9 @@ intent; a cold area can be a good page that already worked.
   of blocks, proof position. If two change, you learn nothing.
 - Segments: do not mix Arabic and English visitors in one result; the
   winner in one language is not the winner in the other.
-- Sample, duration and the call belong to the cro-specialist and the
-  `measurement` pack; the designer supplies variants that differ in one
-  field and the record of what differs.
+- Sample, duration and the call belong to the ppc-specialist and the
+  `measurement` pack; the designer supplies variants that differ in one field
+  and the record of what differs.
 - A variant needs a name, a screenshot, the hypothesis and the rule for
   stopping; send these in the design-deliverable.
 

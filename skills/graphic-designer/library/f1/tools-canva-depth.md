@@ -35,7 +35,7 @@ governance is `playbooks/template-system.md`; brand rules are in
 
 ## Templates
 
-- Build one template per piece type (post, story, cover, flyer,
+- Build one template per piece type (post, story, cover, card,
   slide) with text frames sized for the longest real line, and
   with locked elements (logo, footer) for brand safety where the
   plan supports it [unverified].

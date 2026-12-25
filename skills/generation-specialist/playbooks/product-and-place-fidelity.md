@@ -119,7 +119,7 @@ real product. Source for the film route: `docs/research/ai-film-1.md`.
 
 - The client says "just have the model make the box": the box is
   composited from the real pack file, or the shot waits for a photograph.
-- A model returns the right place with wrong signage: composite the real
+- A model returns the right place with wrong signs: composite the real
   sign; do not reroll for luck.
 - The venue is a real building that must be recognisable: reference
   plates and a `viewer-frames` check of the geometry; if it fails, the shot

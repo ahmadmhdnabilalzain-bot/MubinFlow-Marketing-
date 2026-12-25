@@ -1,4 +1,4 @@
-// The five services launch together (LEDGER 4ri, 4rw), each with its
+// The five services launch together (LEDGER 4ri, 5di), each with its
 // own chat (4rk). This fails while any of the five has no chat entry in
 // the service map (the sign-up list in the contract, and a chat that
 // starts for that service) or no intake path (a question set under
@@ -12,7 +12,7 @@ import fs from 'node:fs';
 const root = new URL('..', import.meta.url).pathname;
 const read = (f) => fs.readFileSync(`${root}${f}`, 'utf8');
 
-/** The five services of 4rw, with the ids each may be filed under. */
+/** The five services of 5di, with the ids each may be filed under. */
 export const LAUNCH = [
   { name: 'website', ids: ['website'] },
   { name: 'logo, cards, signatures, stamps', ids: ['logo-identity'] },
@@ -73,10 +73,8 @@ for (const s of LAUNCH) {
       `org/intake/${id}.json is missing`);
   });
 
-  test(`${s.name}: not listed as coming only`, () => {
-    const coming = listOf(CHAT, 'MARKETING_SIGNUP_COMING');
-    const id = of(signup) ?? of(coming);
-    assert.ok(id, 'in neither the signup nor the coming list');
-    assert.ok(!coming.includes(id), `${id} is only "coming" (4ri)`);
-  });
 }
+
+test('no service is held back in a coming list (4ri)', () => {
+  assert.ok(!read(CHAT).includes('MARKETING_SIGNUP_COMING'));
+});

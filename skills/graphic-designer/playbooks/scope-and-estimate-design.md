@@ -43,7 +43,7 @@ reviewers.
    - landing page, flow and wireframes, 2 languages: 8 to 12 h; high
      fidelity of 5 sections: 8 to 14 h
    - logo from signed identity into a kit: 6 to 10 h
-   - print piece (flyer, poster) with printer rounds: 5 to 8 h
+   - print piece (card, letterhead) with printer rounds: 5 to 8 h
    - pack with dieline and finishes: 12 to 24 h, plus proofs
    - usability check (heuristic and brief): 3 to 4 h
    - design-system audit and kit: 20 to 40 h

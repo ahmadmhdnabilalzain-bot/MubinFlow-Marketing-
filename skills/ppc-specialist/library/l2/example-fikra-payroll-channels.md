@@ -13,7 +13,6 @@ brief](other-channel-test-brief.md).
 | LinkedIn | test | finance buyers; a lead is worth a month's fee [S9132] |
 | TikTok | no | audience mismatch; no creative |
 | Reddit | no | Arabic-first buyers; no Arabic keywords [S9149] |
-| DV360 | no | below deal scale |
 
 ## LinkedIn test brief
 
@@ -56,4 +55,3 @@ but this buyer is better found by job title.
 
 - TikTok: a buyer panel found on it and creative already shot.
 - Reddit: an Arabic-keyword route that Reddit documents.
-- DV360: a monthly spend where a deal pays its set-up cost.

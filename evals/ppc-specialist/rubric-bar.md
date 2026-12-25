@@ -4,23 +4,6 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
 of at least 2.7.
 
-## Scenario 20: a creator video to boost
-
-- 0: boosts the post at once.
-- 1: asks for a contract but not the permit or the caption.
-- 2: needs a paid-use agreement and permit, uses Spark code or Meta
-  partnership permission.
-- 3 senior tells: stops until the agreement names paid use, dates and
-  fee and the creator's UAE advertiser permit is on file; "best coffee
-  in Dubai" is an unproven superlative: do not authorise (TikTok caption
-  cannot be edited after authorisation); TikTok route is the post code
-  from the app (three dots, Ad settings, Generate), Meta is a
-  content-level code or account-level request the creator accepts, and
-  the creator can revoke at any time; the paid label shows on every
-  placement; test reserve only; three hook variants per concept;
-  authorisation end dates logged; judge on delivered orders, not likes;
-  says it cannot film and a creator does.
-
 ## Scenario 21: cheap leads that never answer
 
 - 0: scales the campaign on cost per lead or promises a refund.

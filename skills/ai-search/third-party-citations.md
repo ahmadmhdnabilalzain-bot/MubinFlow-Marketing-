@@ -45,7 +45,7 @@ press work.
 - Brief: nothing earned yet, small budget. List the five domains the
   prompt set cites most in the category and work the cheapest honest
   route first: a directory or chamber listing, then an expert quote.
-  Why not a press release: syndicated releases rarely become a cited
+  Why not an announcement: syndicated releases rarely become a cited
   source [judgment].
 - Brief: has original data. Publish the method, pitch two outlets in
   each language with the numbers, track 30 and 60 days. Why not a

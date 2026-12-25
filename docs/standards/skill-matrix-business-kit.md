@@ -292,7 +292,6 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Backed by: skills/business-kit/checklists/review-check.md,
   skills/business-kit/templates/review-kit-item-proof.md,
   skills/business-kit/examples/tharwa-card-and-letterhead.md,
-  skills/business-kit/examples/sahaab-profile-and-sheet.md,
   skills/taste/library/cards/index.md,
   skills/taste/library/profiles/index.md
 - Gap: The studied library is the reference set and the two examples show a

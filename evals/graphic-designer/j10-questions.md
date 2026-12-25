@@ -10,7 +10,7 @@ Level: basic. Which proof types exist, from cheapest to most real?
 Expected: Soft proof, hard (contract) proof, wet or press proof, press
   check; samples on real stock for signs and vinyl.
 
-File: print-vendor-and-proofs.md
+File: printer-and-proofs.md
 
 ### Q10
 Level: expert. What must a written vendor brief contain?
@@ -18,7 +18,7 @@ Level: expert. What must a written vendor brief contain?
 Expected: Quantity, size, stock, colours, finish, file format, delivery,
   proof type and who signs.
 
-File: print-vendor-and-proofs.md
+File: printer-and-proofs.md
 
 ### Q11
 Level: expert. A vendor cannot say what standard the control strip checks.
@@ -27,7 +27,7 @@ Level: expert. A vendor cannot say what standard the control strip checks.
 Expected: A picture, not a proof; ask for the standard and tolerance in
   writing.
 
-File: print-vendor-and-proofs.md
+File: printer-and-proofs.md
 
 ### Q12
 Level: senior. What does Delta E tell you, and who sets the tolerance?
@@ -35,7 +35,7 @@ Level: senior. What does Delta E tell you, and who sets the tolerance?
 Expected: How far a colour is from target; the tolerance for the job is
   agreed with the vendor in writing.
 
-File: print-vendor-and-proofs.md
+File: printer-and-proofs.md
 
 ### Q13
 Level: basic. Is Display-P3 bigger or smaller than sRGB?
@@ -155,7 +155,7 @@ Level: expert. A luxury pack and a one-day flyer: which proof each?
 Expected: Pack: hard proof of the brand-critical page, press check on a
   long run. Flyer: soft proof. Not a press check on the flyer.
 
-File: print-vendor-and-proofs.md
+File: printer-and-proofs.md
 
 ### Q31 (selection)
 Level: senior. A fashion brand with a vivid green and a muted B2B tool:

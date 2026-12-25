@@ -97,10 +97,7 @@ if the client is both broker and developer: the two buy differently.
   lead and click-to-WhatsApp campaigns; developer co-op budgets [judgment].
 - Waste: broad brand awareness video with no lead path; Meta lead forms
   with no phone verification (junk numbers inflate volume); boosting
-  posts to a general audience; influencer posts with no permit. A
-  creator paid to post needs the advertiser permit: see
-  [compliance](../compliance/SKILL.md), file
-  `advertiser-and-creator-permits.md`.
+  posts to a general audience.
 - Every advertisement about a specific property needs the regulator's
   permit before it runs, and is held until the permit number, and the
   QR code where issued, are on it; see the flags below and

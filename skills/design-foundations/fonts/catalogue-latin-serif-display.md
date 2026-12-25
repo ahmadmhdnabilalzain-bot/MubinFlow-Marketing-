@@ -164,7 +164,7 @@ it [S2]. Licence, axes and Reserved Font Name notices were re-read on
 - **Staatliches** · Brian LaRossa, Erica Carras · OFL 1.1 [S3]
   1 static style. Latin.
   x 0.70, cap 0.70, line box 1.25 em; 424 glyphs.
-  Fits: signage and event titles; capitals only. Fails: body; one weight. Pair:
+  Fits: signs and event titles; capitals only. Fails: body; one weight. Pair:
   Changa.
 
 - **Righteous** · Astigmatic · OFL 1.1 [S3]

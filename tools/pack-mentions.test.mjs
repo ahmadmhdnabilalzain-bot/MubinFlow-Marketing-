@@ -14,6 +14,14 @@ test('planted: a named pack file that is gone', () => {
     [['skills/a/SKILL.md', text]]), ['skills/a/SKILL.md: gone.md']);
 });
 
+test('planted: a relative path that misses its file', () => {
+  const have = ['skills/a/playbooks/p.md', 'skills/b/kept.md'];
+  const text = 'run (`../b/kept.md`) then [it](../../b/kept.md)';
+  assert.deepEqual(missingMentions(have,
+    [['skills/a/playbooks/p.md', text]]),
+  ['skills/a/playbooks/p.md: ../b/kept.md']);
+});
+
 test('every pack file named in a pack, exam or script exists', () => {
   const tracked = execFileSync('git', ['ls-files'],
     { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n')

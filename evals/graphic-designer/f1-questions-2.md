@@ -102,11 +102,11 @@ heavy and outline in a warm consumer tab bar can feel thin. File:
 `library/f1/iconography.md`
 
 ### Q35 (selection)
-A vehicle wrap proposal and an early packaging concept both need mockups. Choose
-a type for each and say why not a 3D render for the second.
+A social post proposal and an early business card concept both need
+mockups. Choose a type for each and say why not a 3D render for the second.
 
-Expected answer: Perspective on a straight-on photo of the real vehicle; flat
-dieline view for early packaging, because a 3D render costs time before
+Expected answer: A device frame only if it helps, else the post alone; flat
+view for the early card, because a 3D render costs time before
 direction is agreed. File: `library/f1/mockups.md`
 
 ### Q36 (selection)

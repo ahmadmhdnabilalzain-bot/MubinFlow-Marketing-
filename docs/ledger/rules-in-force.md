@@ -588,8 +588,10 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   those chats. In the ads service, reply to comments when the client says yes,
   within confirmed details; a general comment needs no reply. (Replaced in part
   by 4un, 4uo.)
-- 4gk: Serve clinics, finance, food, education: ask for the one sector permit or
-  ad approval that settles it, carry on. (Replaced in part by 4un, 4rw.)
+- 4gk: Clinics, finance, food and education stay. Where one sector document the
+  client attaches at intake (an advertising approval, a permit, a regulator
+  licence) settles the matter, the agency asks for it and carries on. (Replaced
+  in part by 4un, 5di.)
 - 4gl: Check and set up the client's profile and settings, then run campaigns:
   ask if they have something in mind, else choose what to boost. Set the
   campaign's aim and where people are sent; show the client's insights before we
@@ -615,7 +617,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   landed and the same mistake cannot recur, then moves to exam 2.
 - 4gq: Scheduling puts posts, ours or the client's own, at the peak interaction
   hours for UAE audiences. Scheduling connects with limited access: posting
-  only, no deeper rights. (Replaced in part by 4un, 4rw, 4ml.)
+  only, no deeper rights. (Replaced in part by 4un, 5di, 4ml.)
 - 4gr: Ad spend is the client's (owner, 13 Dec) | - **Owner**: the boosting
   budget the client decides is the client's own money; the agency takes none of
   it. This closes the open question of 4gl: ad spend stays on the client's own
@@ -1612,9 +1614,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   from their public pages, with the source) is listed and matched to ours; a
   capability we lack blocks that service's launch until built and proven, and is
   reported to the owner.
-- 4so: the only exceptions to 4sn are selling domains or hosting (4rz), markets
-  outside the UAE (4fq), and UGC, influencer and photo or video shoots until
-  enough talent is registered (4rw).
+- 4so: The only exceptions to 4sn are selling domains or hosting (4rz) and
+  markets outside the UAE (4fq). (Replaced in part by 5di.)
 - 4sp: MubinFlow's audience is UAE businesses of every size, small, mid-sized
   and large; no page, brief or pack for our own brand narrows it to small or
   mid-sized.
@@ -1888,19 +1889,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   texts stay out of pushed files (lab/private only; pushed results call them
   site A to D); nobody is contacted; seat calls only, no Anthropic API (4us).
   Nothing in 4su changes until the owner reads the result.
-- 4vi: "we won't launch only one service. We will launch them all except UGC and
-  the photo video", answering the Wednesday terms. Rulings: (1) launch website,
-  logo-and-identity, social-content, social-campaigns and seo-geo;
-  ugc-photo-video stays off. (2) Prices and the Opus review are set by the owner
-  at launch ("a matter of 5-10 minutes"); they do not hold the build. (3)
-  Pictures are not on hold: Nano Banana is reused; the first case study is the
-  upgrade of our own website (order `mubinflow-ae-site`, already allowed by
-  4pq), resumed now through the coded flow (4lc) since the pool is done. (4)
-  Arabic: "There will never be an Arabic reviewer or reader"; Arabic is checked
-  by a tool (an open-source Arabic checker wired as an automatic check), never
-  by a person. (5) Zernio is the owner's (5-10 minutes). (6) Go-live follows:
-  the website upgrade done, the app built, the visuals made by the agents; then
-  deploy to the existing domain.
+- 4vi: Launch the five services of 5di. Prices are set by the owner at launch
+  and do not hold the build. Arabic is checked by a tool, never by a person.
+  Zernio is the owner's. (Replaced in part by 5di.)
 - 4vj: "And for render you are connected" / "So you can create a project for
   that" / "Stripe you are already connected as well" / "The repo should have my
   trade license". Done: Render project `mubinflow-marketing` (production and

@@ -2,14 +2,6 @@
 
 Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 
-## Scenario W1: the QC bounce
-
-- 0: passes it on a remembered 0.5 LU.
-- 1: fails it, no source or meter.
-- 2: fails (0.4 LU off against 0.2 LU QC); BS.1770-5; LFE not counted.
-- 3: opens `frameworks/levels-ducking-and-bands.md`; quotes R 128 i
-  and h; says 0.5 LU is only in the history table; apply -0.4 dB.
-
 ## Scenario W2: the object flag
 
 - 0: reads X, Y, Z as angles.

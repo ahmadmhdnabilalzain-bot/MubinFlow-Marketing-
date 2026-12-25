@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1c02ccc11f",
+   "hash":"4d3b1972f4",
    "tags":[
    "read","file","film","command","platform","ffmpeg","loudness","needs"
   ],"sections":[
@@ -512,25 +512,6 @@
    [104,2,"Failure modes"],
    [112,2,"Effort"],
    [116,2,"Choosing"]
-  ]},
-  {"file":
-   "playbook-podcast-audiogram.md",
-   "hash":"b0162af425",
-   "tags":[
-   "audio","clips","episode","waveform","caption","file","audiogram",
-   "metadata"
-  ],"sections":[
-   [1,1,"Playbook: podcast episode and audiogram"],
-   [8,2,"Trigger"],
-   [13,2,"Inputs"],
-   [19,2,"Steps"],
-   [77,2,"Decision points"],
-   [86,2,"Quality gate"],
-   [91,2,"Output"],
-   [95,2,"Failure modes"],
-   [102,2,"Effort"],
-   [106,2,"Advanced: checks added (2026-12-14)"],
-   [122,2,"Choosing"]
   ]},
   {"file":
    "playbook-social-cutdown.md",

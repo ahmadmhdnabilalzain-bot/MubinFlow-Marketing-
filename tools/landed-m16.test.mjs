@@ -11,7 +11,6 @@ const gone = [
   ['ai-search/playbooks/audit.md', 'from a US IP'],
   ['uae-market/media-platforms.md', 'US$240m'],
   ['copywriter/frameworks/persuasion-and-manipulation.md', '1,818'],
-  ['copywriter/playbooks/creator-scripts.md', '(US, sample'],
 ];
 
 test('foreign figures removed by the M16 sweep stay out', () => {

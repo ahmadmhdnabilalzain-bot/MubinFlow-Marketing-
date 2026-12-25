@@ -1,4 +1,4 @@
-# Scenarios (4fy, 4fz, 4gc): client-onboarding
+# Scenarios (4fy, 4fz): client-onboarding
 
 Clients who are not marketers. Invented clients. Answer as the intake
 agent would: what you ask, what you decide, what you write down. The

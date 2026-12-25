@@ -1,6 +1,6 @@
 # Playbook: pick and brief a test on another channel
 
-Trigger: a client or the plan names TikTok, Snapchat, LinkedIn, DV360,
+Trigger: a client or the plan names TikTok, Snapchat, LinkedIn,
 X or Reddit, or Meta and Google have plateaued and a new
 channel is proposed. Output is a one-page test brief for the
 performance lead. Builds are in [TikTok](tiktok-ads-reference.md),
@@ -57,7 +57,6 @@ goal, format, tracking, stop rule, risk, the owner of each item.
 - Young, mobile, video, retail or food: TikTok first, then Snapchat.
 - Live moment or launch buzz: X, with exclusions.
 - English-speaking hobby or tech niche: Reddit.
-- Premium publisher placements at scale: DV360 deals.
 - Budget under about AED 6,000 a month in total [judgment]: none;
   deepen Meta and Google.
 
