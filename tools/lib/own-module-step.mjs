@@ -3,6 +3,7 @@
 // it, and the reviewer (Opus 5.6) reads it in one talk with the
 // developer: what the reviewer (or a ruling) confirms is filed. Every
 // call is metered under the order's spend rule.
+import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels, reviewHeld } from './gen-loop-config.mjs';
@@ -17,6 +18,7 @@ import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { raiseNow } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { withUsage } from './usage.mjs';
 
 export const TRIES = 2;
@@ -234,6 +236,18 @@ async function reviewedAll(run, made) {
   return [];
 }
 
+/** A module's talk on file comes before anything is written again. */
+async function owedFirst(ctx, deps, file) {
+  const kept = talksAt(talkFileOf(ctx, file));
+  const { rule, have } = upSeats(meteredSay({ job: ctx.jobNumber,
+    root: deps.jobsRoot, step: 'website-interaction-module',
+    door: deps.ask ?? claudeAsk }));
+  await unfinished({ talks: kept.talks, save: kept.save,
+    order: ctx.jobNumber, matter: 'interaction module', rule, have,
+    of: (t) => t.channel === 'module-review',
+    material: () => fs.readFileSync(file, 'utf8') });
+}
+
 /** The live check with the written modules in the page. `deps.interact`
  * tries the page; a module that passes it and the review is filed. */
 export async function checkWithModules(ctx, deps, plan, file, root) {
@@ -241,6 +255,12 @@ export async function checkWithModules(ctx, deps, plan, file, root) {
   if (reviewHeld(cfg)) return ['interaction: a module needs its review and '
     + 'the review is held (4ts)'];
   const models = loopModels(cfg);
+  try {
+    await owedFirst(ctx, deps, file);
+  } catch (e) {
+    if (!e.held) throw e;
+    return [`interaction: ${e.message}`];
+  }
   let last = [];
   let made = [];
   for (let n = 1; n <= TRIES; n += 1) {
