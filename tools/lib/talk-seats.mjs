@@ -84,10 +84,13 @@ export async function askedTwice(ask, read) {
   try { return read(await ask()); } catch { return read(await ask()); }
 }
 
+/** A seat was asked and gave nothing that can be taken. */
+export class NoWords extends Error {}
+
 /** What a seat said, never a word of code's. */
 function spoken(text) {
   if (typeof text !== 'string' || !text.trim()) {
-    throw new Error('talk: the seat gave no words for its confirmation');
+    throw new NoWords('talk: the seat gave no words for its confirmation');
   }
   return text.trim();
 }
@@ -101,8 +104,22 @@ export const HOLDS = 'Your check of the work still finds the points '
 function covering(text, points) {
   const own = spoken(text);
   if (points.some((_, i) => !new RegExp(`(^|\\n)\\s*${i + 1}[.)]\\s*\\S`)
-    .test(own))) throw new Error('talk: the no does not answer every point');
+    .test(own))) throw new NoWords('talk: the no does not answer every point');
   return own;
+}
+
+function verdict(text) {
+  try { return verdictOf(text); } catch (e) { throw new NoWords(e.message); }
+}
+
+/** The reading of the answer `task` asks for, where it asks a side of a
+ * talk for its own word; a door that keeps answers checks with it. */
+export function readingOf(task) {
+  if (task.includes(FORM.confirm)) return verdict;
+  if (task.startsWith(MENDED)) return spoken;
+  if (!task.startsWith(HOLDS)) return undefined;
+  const points = task.split('--- the points ---')[1].match(/^\d+\. /gm);
+  return (text) => covering(text, points);
 }
 
 /** `ask(agent, task, channel)` -> the words of that agent's seat. `form`
@@ -114,7 +131,7 @@ export const upSeats = (ask, form = '') => ({
     t.answer}`, t.channel),
   // the opener's own word on work that nothing of its reading faults
   reread: (t) => askedTwice(() => ask(t.asker,
-    `${FORM.confirm}\n\n${ruledWords(t)}`, t.channel), verdictOf),
+    `${FORM.confirm}\n\n${ruledWords(t)}`, t.channel), verdict),
   // the opener's own no on the points its check still finds
   holds: (t, points) => askedTwice(() => ask(t.asker, `${HOLDS}\n\n--- the `
     + `points ---\n${points.map((p, i) => `${i + 1}. ${p}`).join('\n')}\n\n`
