@@ -1017,13 +1017,13 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "cro-audit",
-    name: "Conversion audit of a page or funnel",
+    name: "Contact and buy check of the built site",
     stage: "execution",
     producer: "cro-specialist",
     inProduct: true,
-    consumers: ["web-developer", "graphic-designer", "copywriter"],
+    consumers: ["web-developer", "copywriter"],
     reviewers: [],
-    signOff: "performance-lead",
+    signOff: "creative-director",
     approval: null,
   },
   {

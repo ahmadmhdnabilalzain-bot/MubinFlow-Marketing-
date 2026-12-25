@@ -20,6 +20,7 @@ import { seatModel } from './floor-run.mjs';
 import { barFor } from './sector-bar.mjs';
 import { builtDepthProblems } from './sector-bar-depth.mjs';
 import { pageReviewDue, pageReviewStep } from './page-review.mjs';
+import { contactDue, contactStep, lineOf } from './contact-check.mjs';
 import { barDue, blindSet, combineDuels, compareTask, enough, oursAlone,
   POINTS_TASK, readPoints, readRanking, verdictOf }
   from './sector-bar-compare.mjs';
@@ -151,7 +152,36 @@ async function reviewed(ctx) {
     seat: BUILD_SEATS[0], why: r })) });
 }
 
-/** `ctx`: { file, flow, jobNumber, deps, maker }. */
+/** Why the contact check may not ask now, or null. */
+function contactBlocked(order, deps) {
+  const held = heldWhy(judgingHeld(), deps?.loop ?? loopConfig(),
+    unlisted(order.orderId, currentScope()));
+  if (held) return `waits for the contact check: ${held}`;
+  return deps?.ask ? null : 'no senior seat is connected';
+}
+
+/** The contact check of this build; faults go back to the writer of the
+ * words, then to the builder, who builds with them. */
+async function contacted(ctx) {
+  const order = readOrder(ctx.file);
+  if (!contactDue(order)) return { ok: true };
+  const why = contactBlocked(order, ctx.deps ?? {});
+  if (why) return wait(why);
+  const done = await contactStep(ctx);
+  if (done.ok || !done.findings) return done;
+  const words = done.findings.filter((f) => f.owner === 'copywriter');
+  if (words.length) {
+    if (!ctx.copy) return failed('the copy goes back to its writer');
+    const revised = await ctx.copy(words.map(lineOf));
+    if (!revised.ok) return revised;
+  }
+  const returns = done.findings.map((f) => ({ seat: BUILD_SEATS[0],
+    why: lineOf(f) }));
+  return sendBack(ctx, { why: `a page does not lead to contact or buy: ${
+    returns.map((r) => r.why).join(' | ')}`, returns });
+}
+
+/** `ctx`: { file, flow, jobNumber, deps, maker, copy }. */
 export async function barCompareStep(ctx) {
   const { file, deps = {} } = ctx;
   const order = readOrder(file);
@@ -161,6 +191,8 @@ export async function barCompareStep(ctx) {
     return sendBack(ctx, { why: flat.join('; '), returns: [
       { seat: BUILD_SEATS[0], why: flat.join('; ') }] });
   }
+  const contact = await contacted(ctx);
+  if (!contact.ok || contact.rebuilt) return contact;
   if (!barDue(order, file)) return reviewed(ctx);
   const bar = barFor(order);
   if (!bar.ok) return wait(bar.why);

@@ -35,10 +35,10 @@ function brief(over: Record<string, unknown> = {}, qs?: string[]) {
   return body;
 }
 const read = (body: unknown, over: Record<string, unknown> = {}) =>
-  marketingBriefReview({ cameBy: "self-serve", body, stated: "",
+  marketingBriefReview({ body, stated: "",
     observed: SITE, ...over });
 
-describe("a self-serve client with a website only", () => {
+describe("a client with a website only", () => {
   it("is signed as awaiting-client, with the fields asked", () => {
     const r = read(brief());
     expect(r.ok).toBe(true);
@@ -106,12 +106,6 @@ describe("the faults for which a brief is returned", () => {
     const b = brief({ snapshot: { zone: "mainland", tradeName: "C" } });
     const f = faults(read(b, { stated: "mainland" }));
     expect(f).toContain("question-without-gap:snapshot.zone");
-  });
-  it("a proposal client with a not known goal", () => {
-    const r = read(brief(), { cameBy: "proposal" });
-    expect(faults(r)).toContain(
-      `proposal-not-known:${GOAL}.baselineValue`);
-    expect(faults(r)).not.toContain("proposal-not-known:snapshot.zone");
   });
 });
 

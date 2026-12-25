@@ -42,7 +42,7 @@
   ]},
   {"file":
    "l8-index.md",
-   "hash":"b0301d5d65",
+   "hash":"ab9003a707",
    "tags":[
    "library","copy","craft","language","file","script","store","award"
   ],"sections":[
@@ -1901,21 +1901,6 @@
    [83,2,"Quality gate"]
   ]},
   {"file":
-   "brochure-deck-packaging.md",
-   "hash":"5acf11f284",
-   "tags":[
-   "decks","reads","proposals","claim","pack","words","front","proof"
-  ],"sections":[
-   [1,1,"Playbook: brochures, decks, proposals and packaging copy"],
-   [5,2,"Trigger"],
-   [13,2,"Brochure and deck: steps"],
-   [34,2,"Proposal: steps"],
-   [47,2,"Packaging and shelf copy: steps"],
-   [65,2,"Choosing"],
-   [76,2,"Traps"],
-   [83,2,"Quality gate"]
-  ]},
-  {"file":
    "case-study-and-white-paper.md",
    "hash":"066633237f",
    "tags":[
@@ -1944,6 +1929,20 @@
    [58,2,"Choosing"],
    [71,2,"Traps"],
    [78,2,"Quality gate"]
+  ]},
+  {"file":
+   "deck-and-proposal.md",
+   "hash":"6b5ec5a7ff",
+   "tags":[
+   "deck","reads","proposal","words","done","headline","proof","steps"
+  ],"sections":[
+   [1,1,"Playbook: deck and proposal copy"],
+   [5,2,"Trigger"],
+   [11,2,"Deck: steps"],
+   [32,2,"Proposal: steps"],
+   [45,2,"Choosing"],
+   [54,2,"Traps"],
+   [60,2,"Quality gate"]
   ]},
   {"file":
    "defend-and-concede.md",
@@ -1994,7 +1993,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1ade4f672c",
+   "hash":"f6123b2fbb",
    "tags":[
    "copy","example","files","case","ghostwriting","humour","l8-index",
    "language"

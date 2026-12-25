@@ -16,19 +16,15 @@
   "paid": "social-campaigns",
   "paid-social": "social-campaigns",
   "paid-search": "social-campaigns",
-  "email-and-messaging": "social-campaigns",
   "search-optimisation": "seo-geo",
   "search-keywords": "seo-geo",
-  "conversion": "website",
   "ugc": "ugc-photo-video",
   "photography": "ugc-photo-video",
   "videography": "ugc-photo-video",
   "social": "social-content"
  },
  "ignore": [
-  "always",
-  "agency-only",
-  "standalone"
+  "always"
  ],
  "services": {
   "website": {
@@ -3050,6 +3046,15 @@
   {
    "file": "docs/standards/product-policy-3.md",
    "item": "#### `change-above-ppc-limits`",
+   "services": [
+    "seo-geo",
+    "social-campaigns"
+   ],
+   "why": "ppc-specialist's action: its pack serves these only (4on)"
+  },
+  {
+   "file": "docs/standards/product-policy-3.md",
+   "item": "#### `upload-audience-or-outcomes-to-ad-platform`",
    "services": [
     "seo-geo",
     "social-campaigns"

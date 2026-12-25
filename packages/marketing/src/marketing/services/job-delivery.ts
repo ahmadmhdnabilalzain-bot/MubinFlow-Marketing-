@@ -73,7 +73,7 @@ export async function marketingBuildFactsOf(s: Reads, client: string,
     ?.choice?.motion;
   const held = marketingConditions({ inScope: service ? [service] : [],
     planIds: [], declared: [], clientFacts: marketingClientFacts([],
-      undefined, { ...extra, ...(motion === "live-3d" || motion === "film"
+      { ...extra, ...(motion === "live-3d" || motion === "film"
         || motion === "made-3d" ? { motion } : {}) }) });
   return { scope: service ? [service] : [], period,
     conditions: held.ok ? held.held : [] };

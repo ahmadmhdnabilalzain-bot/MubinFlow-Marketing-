@@ -670,43 +670,43 @@
  "segments": {
   "website/studies": {
    "files": 2756,
-   "bytes": 15325955
+   "bytes": 15324645
   },
   "logo-and-identity/studies": {
    "files": 2239,
-   "bytes": 11168045
+   "bytes": 11166735
   },
   "social-content/studies": {
    "files": 2505,
-   "bytes": 12825898
+   "bytes": 12824588
   },
   "social-campaigns/studies": {
    "files": 2625,
-   "bytes": 13486670
+   "bytes": 13485360
   },
   "website/craft": {
    "files": 1686,
-   "bytes": 10981011
+   "bytes": 10984960
   },
   "logo-and-identity/craft": {
    "files": 893,
-   "bytes": 6072602
+   "bytes": 6072565
   },
   "social-content/craft": {
    "files": 1581,
-   "bytes": 10431446
+   "bytes": 10431409
   },
   "seo-geo/craft": {
    "files": 932,
-   "bytes": 6492315
+   "bytes": 6492278
   },
   "social-campaigns/craft": {
    "files": 1602,
-   "bytes": 10628664
+   "bytes": 10628627
   },
   "ugc-photo-video/craft": {
    "files": 1489,
-   "bytes": 10138900
+   "bytes": 10138863
   },
   "website/order-steps": {
    "files": 61,
@@ -734,27 +734,27 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 276792
+   "bytes": 276688
   },
   "ugc-photo-video/studies": {
    "files": 958,
-   "bytes": 5406283
+   "bytes": 5404973
   },
   "seo-geo/studies": {
    "files": 812,
-   "bytes": 4483820
+   "bytes": 4482510
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 258139
+   "bytes": 258035
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 205655
+   "bytes": 205804
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 218147
+   "bytes": 218296
   },
   "website/review-bar": {
    "files": 283,
@@ -782,11 +782,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 234778
+   "bytes": 234674
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 198663
+   "bytes": 198559
   },
   "website/taste": {
    "files": 91,
@@ -11711,37 +11711,37 @@
     "product-policy-3.md": [
      "The product policy map, part 3",
      "Pause own campaign when a stop rule trips",
-     "5691b288faf3e7f3",
+     "ddc6850e7ce70ac6",
      "rules",
-     5843
+     5626
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Launch or edit campaigns, spend or publish (str...",
-     "92110f14a6b2c959",
+     "Sign off own work",
+     "e2a0d4aa9187b656",
      "rules",
-     8307
+     8235
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Row: community-rules needs arabic-brand-sheet (...",
-     "4e825403233b0bc9",
+     "Row: website-build needs website-motion (signed...",
+     "24fc47ddb409805e",
      "rules",
-     9911
+     9846
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: arabic-brand-sheet needs marketing-strateg...",
-     "6b741ea4f5cbbe48",
+     "Row: client-report needs paid-report (signed-off).",
+     "8636fa8f0c198942",
      "rules",
-     8473
+     8427
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
-     "Service: always. Cadence: on-event.",
-     "5d1ec3abb38f869e",
+     "Service: always. Cadence: weekly.",
+     "6612e5c5c4a4a0f4",
      "rules",
-     7365
+     7661
     ],
     "product-policy.md": [
      "The product policy map",
@@ -18881,9 +18881,9 @@
     "l8-index.md": [
      "Owned-channel, language and practice copy (unit...",
      "Verified: 2026-12-14",
-     "e4d11259a9cc3c9b",
+     "3675f22476724a78",
      "craft",
-     2946
+     2909
     ],
     "library": {
      "ambition": {
@@ -19110,13 +19110,6 @@
        "studies",
        3959
       ],
-      "brochure-deck-packaging.md": [
-       "Playbook: brochures, decks, proposals and packa...",
-       "Verified: 2026-12-14",
-       "3d95eab488299691",
-       "studies",
-       3763
-      ],
       "case-study-and-white-paper.md": [
        "Playbook: case studies and white papers",
        "Verified: 2026-12-14",
@@ -19130,6 +19123,13 @@
        "a6e301336f221bd9",
        "studies",
        3775
+      ],
+      "deck-and-proposal.md": [
+       "Playbook: deck and proposal copy",
+       "Verified: 2026-12-14",
+       "61d2ae2d8695a3a1",
+       "studies",
+       2478
       ],
       "defend-and-concede.md": [
        "Playbook: presenting, defending and taking feed...",
@@ -19155,9 +19155,9 @@
       "index.md": [
        "Site, owned-channel, language and practice copy...",
        "The files of unit L8. The index with \"which fi...",
-       "64e1cc9997eb6106",
+       "410c630a2496ab76",
        "studies",
-       1257
+       1232
       ],
       "job-ads.md": [
        "Playbook: job ads and employer-brand copy",
@@ -21287,11 +21287,11 @@
       5763
      ],
      "cro-audit.md": [
-      "Playbook: check that every page leads to contac...",
-      "Trigger: a new build of a website, ours include...",
-      "53568b69b651b367",
+      "Playbook: audit a page or funnel for conversion",
+      "Verified: 2026-12-14 (method file; no vendor pa...",
+      "462570a152f04db4",
       "craft",
-      1768
+      5935
      ],
      "forms-and-lead-flows.md": [
       "Playbook: optimise forms and lead flows",
@@ -21319,9 +21319,9 @@
      "cro-audit.md": [
       "Template: cro-audit",
       "Artifact id `cro-audit`. Producer: `cro-special...",
-      "d8ae3eb3f6b144de",
+      "6417f0b54b8d6b30",
       "craft",
-      1183
+      1002
      ]
     },
     "tools.md": [

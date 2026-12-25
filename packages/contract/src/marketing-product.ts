@@ -147,6 +147,7 @@ export const MARKETING_SERVICES = [
       "assessment-website",
       "landing-page-build",
       "qa-report",
+      "cro-audit",
       "website-brief",
       "website-concept",
       "concept-preview",
@@ -391,7 +392,6 @@ export const MARKETING_SCREENS = {
     person: "named-on-grant",
     gesture: "Make a standing release no plan document creates.",
     grants: [
-      { standing: "test-programme", person: "client" },
       { standing: "research-pull-rules", person: "client" },
       { standing: "template-reexport-rules", person: "client" },
       { standing: "ops-queue-rules", person: "operator" },
@@ -436,7 +436,6 @@ export const MARKETING_SCREENS = {
     refund: "none",
     gesture: "Pay the full price after intake, before any concept.",
     note: "No cancellation and no refund of work in progress (LEDGER 4ea).",
-    documents: [],
   },
   concepts: {
     person: "client",
@@ -450,11 +449,6 @@ export const MARKETING_SCREENS = {
     gesture: "Receive signed-off logo files; ask for a re-export.",
     documents: [{ artifact: "design-deliverable", when: "always" }],
     actions: ["hand-over-logo-files", "re-export-signed-off-logo"],
-  },
-  status: {
-    person: "client",
-    gesture: "Read the written update on a paid order.",
-    shows: [],
   },
 } as const;
 

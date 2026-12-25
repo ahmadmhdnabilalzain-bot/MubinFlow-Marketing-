@@ -603,8 +603,6 @@
           "arabic",
           "search",
           "paid",
-          "conversion",
-          "lifecycle",
           "website"
         ]
       },
@@ -808,16 +806,7 @@
             "items": {
               "type": "object",
               "properties": {
-                "service": {
-                  "type": "string",
-                  "enum": [
-                    "search",
-                    "website",
-                    "conversion",
-                    "email",
-                    "messaging"
-                  ]
-                },
+                "service": {"type": "string", "enum": ["search", "website"]},
                 "workId": {
                   "type": "string",
                   "minLength": 1,

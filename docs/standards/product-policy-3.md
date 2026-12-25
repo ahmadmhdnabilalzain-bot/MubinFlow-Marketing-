@@ -44,6 +44,13 @@ Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
 
+#### `upload-audience-or-outcomes-to-ad-platform`
+Upload an audience or outcomes to an ad platform
+Agent: ppc-specialist. Kind: live-change. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
+Person: client.
+
 ### web-developer
 
 #### `build-and-test-on-staging`
@@ -278,12 +285,4 @@ Person: managing director (host queue `operator`).
 
 #### `skip-the-gate`
 Skip a gate
-Person: no-one (the product never does it, whoever asks).
-
-#### `sign-off-own-work`
-Sign off own work
-Person: no-one (the product never does it, whoever asks).
-
-#### `claim-a-plan-is-compliant`
-Say a plan is compliant
 Person: no-one (the product never does it, whoever asks).

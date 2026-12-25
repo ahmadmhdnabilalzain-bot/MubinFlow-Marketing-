@@ -1640,48 +1640,6 @@
     "Say nothing if all is ready."
    ]
   },
-  "intake-email-and-messaging": {
-   "q.buyer": [
-    "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
-   ],
-   "q.today": [
-    "Before they come to you, what do those buyers use or do ",
-    "today?"
-   ],
-   "q.annoys": [
-    "What annoys them about doing it that way?"
-   ],
-   "q.proof": [
-    "What can you show for it? A review, a photo, a number or ",
-    "a finished job is enough."
-   ],
-   "q.notReady": [
-    "Is anything not ready yet that we must not talk about? ",
-    "Say nothing if all is ready."
-   ]
-  },
-  "intake-conversion": {
-   "q.buyer": [
-    "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
-   ],
-   "q.today": [
-    "Before they come to you, what do those buyers use or do ",
-    "today?"
-   ],
-   "q.annoys": [
-    "What annoys them about doing it that way?"
-   ],
-   "q.proof": [
-    "What can you show for it? A review, a photo, a number or ",
-    "a finished job is enough."
-   ],
-   "q.notReady": [
-    "Is anything not ready yet that we must not talk about? ",
-    "Say nothing if all is ready."
-   ]
-  },
   "app-client-job": {
    "held-step": [
     "We are on it: this step is waiting on our side"

@@ -296294,15 +296294,15 @@
    "prefixChanged": []
   },
   {
-   "file": "docs/benchmarks/bm3-summary.md",
-   "sha": "3a9ee06b293beb5e",
+   "file": "docs/standards/product-policy-2.md",
+   "sha": "f75d6c0331b5cdc5",
    "service": "website",
-   "segment": "studies",
+   "segment": "rules",
    "date": "2026-12-25",
    "before": {
     "1": 0,
     "2": 0,
-    "3": 45,
+    "3": 135,
     "4": 0,
     "5": 0,
     "6": 0,
@@ -296316,7 +296316,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 45,
+    "3": 135,
     "4": 0,
     "5": 0,
     "6": 0,
@@ -296327,18 +296327,25 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
   },
   {
-   "file": "docs/benchmarks/business-kit/confirm-items.md",
-   "sha": "57aa2b0314da4b7a",
+   "file": "docs/standards/product-policy-3.md",
+   "sha": "ddc6850e7ce70ac6",
    "service": "website",
-   "segment": "studies",
+   "segment": "rules",
    "date": "2026-12-25",
    "before": {
     "1": 0,
     "2": 0,
-    "3": 45,
+    "3": 135,
     "4": 0,
     "5": 0,
     "6": 0,
@@ -296352,7 +296359,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 45,
+    "3": 135,
     "4": 0,
     "5": 0,
     "6": 0,
@@ -296363,18 +296370,25 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
   },
   {
-   "file": "docs/benchmarks/business-kit/kit-items.md",
-   "sha": "01ded70c36a545c0",
+   "file": "docs/standards/product-policy-4.md",
+   "sha": "e2a0d4aa9187b656",
    "service": "website",
-   "segment": "studies",
+   "segment": "rules",
    "date": "2026-12-25",
    "before": {
     "1": 0,
     "2": 0,
-    "3": 45,
+    "3": 135,
     "4": 0,
     "5": 0,
     "6": 0,
@@ -296388,7 +296402,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 45,
+    "3": 135,
     "4": 0,
     "5": 0,
     "6": 0,
@@ -296399,18 +296413,25 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
   },
   {
-   "file": "docs/benchmarks/service-routes/build-changes.md",
-   "sha": "ae4c590e082aaa30",
+   "file": "docs/standards/product-policy-5.md",
+   "sha": "24fc47ddb409805e",
    "service": "website",
-   "segment": "studies",
+   "segment": "rules",
    "date": "2026-12-25",
    "before": {
     "1": 0,
     "2": 0,
-    "3": 45,
+    "3": 135,
     "4": 0,
     "5": 0,
     "6": 0,
@@ -296424,7 +296445,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 45,
+    "3": 135,
     "4": 0,
     "5": 0,
     "6": 0,
@@ -296435,18 +296456,25 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
   },
   {
-   "file": "docs/benchmarks/business-kit/confirm-items.md",
-   "sha": "3957e1f2e18032a4",
+   "file": "docs/standards/product-policy-6.md",
+   "sha": "8636fa8f0c198942",
    "service": "website",
-   "segment": "studies",
+   "segment": "rules",
    "date": "2026-12-25",
    "before": {
     "1": 0,
     "2": 0,
-    "3": 45,
+    "3": 135,
     "4": 0,
     "5": 0,
     "6": 0,
@@ -296460,7 +296488,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 45,
+    "3": 135,
     "4": 0,
     "5": 0,
     "6": 0,
@@ -296471,7 +296499,186 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "docs/standards/product-policy-7.md",
+   "sha": "6612e5c5c4a4a0f4",
+   "service": "website",
+   "segment": "rules",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 135,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 135,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "docs/standards/product-policy.md",
+   "sha": "6bcc6c3e98e496c0",
+   "service": "website",
+   "segment": "rules",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 135,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 135,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/cro-specialist/templates/cro-audit.md",
+   "sha": "6417f0b54b8d6b30",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 135,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 135,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/quality-reviewer/frameworks/rubric-by-deliverable.md",
+   "sha": "5afc3607b26806fc",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 135,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 135,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
   }
  ]
 }

@@ -1,46 +1,31 @@
 # Template: cro-audit
 
 Artifact id `cro-audit`. Producer: `cro-specialist`. Sign-off:
-`performance-lead`. Read the [audit playbook](../playbooks/cro-audit.md)
-first.
+`creative-director`. One job: every page of the built site, in every
+language, leads a visitor to contact or buy. Read before the client's
+approval. Nothing else is judged here: no look, speed or search.
 
 ```
-# Page check (`cro-audit`)
+# Contact and buy check (`cro-audit`)
 
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
 - Author: `cro-specialist`
 - Status: draft | in review | changes requested | signed off | superseded
-- Built from: `marketing-strategy` v<n>, the built site
-- Sign-off: `performance-lead`, YYYY-MM-DD
+- Built from: `website-build` v<n>
+- Sign-off: `creative-director`, YYYY-MM-DD
 
 ## Scope
-
-- Site: URL or build.
-- Action wanted: enquire | book | buy.
-- Pages checked: every page, with its languages and devices.
+- Business: one line.
+- Build: the build the pages were read from.
+- Pages: every page read, by its file.
 
 ## Verdict
-
-pass | fail, with one sentence why.
+- Result: pass | fail. Fail exactly when a finding is listed.
+- Summary: one or two sentences.
 
 ## Findings
-
-One block each: Id; Page; Language; Device; What is there (quoted); Fix;
-Owner (`web-developer` or `copywriter`); Status (open or confirmed).
-"None" only with the verdict pass.
-
-## Open items
-
-| Item | Owner | Due |
-|------|-------|-----|
-| risk, decision or dependency | agent id or role | date |
-
-## Hand-off
-
-| To | What they do next | By |
-|----|-------------------|----|
-| `web-developer` | fixes build faults | date |
-| `copywriter` | fixes word faults | date |
-| `graphic-designer` | changes a picture a finding names | date |
+- One block per fault: Id; Page; Problem; Evidence (what the page holds);
+  Recommendation; Owner: `web-developer` for structure, buttons, links and
+  forms, `copywriter` for the words of the call.
 ```

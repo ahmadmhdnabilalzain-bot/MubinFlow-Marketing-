@@ -13,16 +13,6 @@ const Routing = z.looseObject({
   priceFils: z.number().optional(), order: z.string().optional(),
   paidAt: z.string().optional(), round: z.number().optional(),
 });
-const Plan = z.looseObject({
-  envelope: z.looseObject({ artifact: z.literal("service-plan") }),
-  body: z.looseObject({
-    scope: z.looseObject({ roundsSold: z.literal(1) }) }) });
-const Update = z.looseObject({
-  envelope: z.looseObject({ artifact: z.literal("service-update") }),
-  body: z.looseObject({ rounds: z.looseObject({
-    used: z.number(), left: z.number() })
-    .refine((r) => r.used + r.left === 1) }) });
-
 function order(r: unknown): unknown {
   const o = Order.safeParse(r);
   return o.success ? { ...o.data,
@@ -42,22 +32,17 @@ function routing(r: unknown): unknown {
     state: "recorded", was };
 }
 
-function document(r: unknown): unknown {
-  const plan = Plan.safeParse(r);
-  if (plan.success) {
-    const { body } = plan.data;
-    return { ...plan.data, body: { ...body,
-      scope: { ...body.scope, roundsSold: 2 } } };
-  }
-  const update = Update.safeParse(r);
-  if (!update.success) return r;
-  const { body } = update.data;
-  return { ...update.data, body: { ...body,
-    rounds: { ...body.rounds, left: body.rounds.left + 1 } } };
+/** How a client came is no longer kept: only proposals differed. */
+function profile(r: unknown): unknown {
+  const p = z.looseObject({ cameBy: z.string() }).safeParse(r);
+  if (!p.success) return r;
+  const { cameBy: _, ...rest } = p.data;
+  return rest;
 }
 
 const STEPS: Record<string, (r: unknown) => unknown> = {
-  "service-order": order, "job-request-routing": routing, document,
+  "service-order": order, "job-request-routing": routing,
+  profile,
 };
 
 export const marketingUpgradeStored = (collection: string,

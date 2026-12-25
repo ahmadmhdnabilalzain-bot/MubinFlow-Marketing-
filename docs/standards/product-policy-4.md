@@ -2,6 +2,14 @@
 
 Part 4 of 7.
 
+#### `sign-off-own-work`
+Sign off own work
+Person: no-one (the product never does it, whoever asks).
+
+#### `claim-a-plan-is-compliant`
+Say a plan is compliant
+Person: no-one (the product never does it, whoever asks).
+
 #### `launch-edit-or-publish-by-strategist`
 Launch or edit campaigns, spend or publish (strategy role)
 Person: client.
@@ -171,8 +179,8 @@ People: client, operator.
 #### `grant`
 Performed by: the person who makes the grant.
 Make a standing release no plan document creates.
-Grants: test-programme (client), research-pull-rules (client),
-template-reexport-rules (client), ops-queue-rules (operator).
+Grants: research-pull-rules (client), template-reexport-rules (client),
+ops-queue-rules (operator).
 
 #### `change`
 Performed by: the client.
@@ -219,10 +227,6 @@ Gesture: release.
 Receive signed-off logo files; ask for a re-export.
 Documents: design-deliverable.
 Actions: hand-over-logo-files, re-export-signed-off-logo.
-
-#### `status`
-Performed by: the client.
-Read the written update on a paid order.
 
 ## Services
 
@@ -272,18 +276,11 @@ Documents: keyword-map.
 
 #### `website`
 Website: available.
-Documents: assessment-website, landing-page-build, qa-report, website-brief,
-website-concept, concept-preview, concept-cards, card-preview, council-record,
-website-concept-pictures, website-motion-choice, website-copy, website-visuals,
-website-design, website-motion, website-build, website-launch.
+Documents: assessment-website, landing-page-build, qa-report, cro-audit,
+website-brief, website-concept, concept-preview, concept-cards, card-preview,
+council-record, website-concept-pictures, website-motion-choice, website-copy,
+website-visuals, website-design, website-motion, website-build, website-launch.
 
 #### `logo-identity`
 Logo and identity: available.
 Documents: logo-brief, logo-routes, business-kit.
-
-## Conditional needs
-
-#### `motion-is-moving`
-Row: website-build needs website-motion (signed-off).
-When: the client chose a film or made 3D.
-Holds when in scope: the client's profile says so.

@@ -2,6 +2,13 @@
 
 Part 5 of 7.
 
+## Conditional needs
+
+#### `motion-is-moving`
+Row: website-build needs website-motion (signed-off).
+When: the client chose a film or made 3D.
+Holds when in scope: the client's profile says so.
+
 #### `piece-carries-arabic`
 Row: community-rules needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -36,7 +43,7 @@ Holds when in scope: the producing agent only.
 Row: agency-recommendation needs win-plan (signed-off).
 When: the client bought more than social media.
 Holds when in scope: paid, paid-social, paid-search, search-optimisation,
-search-keywords, email-and-messaging, conversion, website.
+search-keywords, website.
 
 #### `assessment-search-sold`
 Row: agency-recommendation needs assessment-search (signed-off).
@@ -137,13 +144,13 @@ Holds when in scope: the released plan says so.
 Row: brand-guidelines needs marketing-strategy (signed-off).
 When: the client did not buy a logo alone.
 Holds when in scope: organic-social, paid, paid-social, paid-search,
-search-optimisation, search-keywords, email-and-messaging, conversion, website.
+search-optimisation, search-keywords, website.
 
 #### `logo-not-sold-alone`
 Row: brand-guidelines needs research-dossier (signed-off).
 When: the client did not buy a logo alone.
 Holds when in scope: organic-social, paid, paid-social, paid-search,
-search-optimisation, search-keywords, email-and-messaging, conversion, website.
+search-optimisation, search-keywords, website.
 
 #### `piece-carries-arabic`
 Row: brand-guidelines needs arabic-brand-sheet (signed-off).
@@ -279,8 +286,3 @@ Holds when in scope: paid-social, paid-search.
 Row: client-report needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
-
-#### `channel-runs-paid`
-Row: client-report needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.

@@ -15385,37 +15385,6 @@
    ]
   },
   {
-   "id": "org/client-arabic/groups/intake-conversion.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"and page copy we can use, or must they be written or ",
-    "made?\" ⏎ \"sector permit)? We only show what you give us ",
-    "and never \","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/groups/intake-email-and-messaging.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"sector permit)? We only show what you give us and never ",
-    "\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/groups/intake-logo-identity.json",
    "rules": 3,
    "kinds": "logo-and-identity",
@@ -15605,7 +15574,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 27,
+   "rules": 25,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -16126,70 +16095,6 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_intake-conversion.json",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "\"a logo and page copy we can use, or must they be \", ⏎ ",
-    "\"give us and never claim compliance.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_intake-conversion.tools.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"a logo and page copy we can use, or must they be \", ⏎ ",
-    "\"give us and never claim compliance.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "org/client-arabic/records/client_intake-email-and-messag",
-    "ing.json"
-   ],
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"give us and never claim compliance.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "org/client-arabic/records/client_intake-email-and-messag",
-    "ing.tools.json"
-   ],
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"give us and never claim compliance.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/records/client_intake-logo-identity.json",
    "rules": 3,
    "kinds": "logo-and-identity",
@@ -16682,37 +16587,6 @@
    "kinds": "all",
    "words": [
     "\"say\": \"do not say what not to show\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/intake/conversion.json",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "\"Is anything not ready yet that we must not talk about?\", ",
-    "⏎ \"logo and page copy we can use, or must they be ",
-    "written\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/intake/email-and-messaging.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"Is anything not ready yet that we must not talk about?\", ",
-    "⏎ \"us and never claim compliance.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -22099,19 +21973,6 @@
    ]
   },
   {
-   "id": "packages/contract/src/marketing-art-cost-model.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** A cost model never sets a price (owner, LEDGER 4ml). ",
-    "Each item sold"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-art-cost-model.test.ts"
-   ]
-  },
-  {
    "id": "packages/contract/src/marketing-art-council-record.ts",
    "rules": 2,
    "kinds": "all",
@@ -22255,20 +22116,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/contract/src/marketing-art-service-plan.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** What the client pays direct and never through the ",
-    "agency. */ ⏎ * 4hn). The agency never spends above it. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-art-service-plan.test.ts",
-    "packages/contract/tests/service-plan-monthly-u09.test.ts"
    ]
   },
   {
@@ -22989,6 +22836,21 @@
    "words": [
     "// A motion note (LEDGER 4or, 4os, 4ou): the rules a note ",
     "must meet and"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-not-set.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A field nobody gave us says so: it is never filled in ",
+    "with a guess."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33046,7 +32908,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost-prices.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// A recommendation's prices are the owner's (4ml), never ",
@@ -66698,21 +66560,6 @@
    ]
   },
   {
-   "id": "skills/cro-specialist/templates/cro-audit.md",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "- Measure: metrics, window, control, guard metric that ",
-    "must not fall,"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/cro-specialist/templates/experiment-plan.md",
    "rules": 4,
    "kinds": "website",
@@ -67386,20 +67233,6 @@
    ]
   },
   {
-   "id": "skills/document-shapes/assessment-conversion.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/assessment-copy.json",
    "rules": 1,
    "kinds": "all",
@@ -67415,20 +67248,6 @@
   },
   {
    "id": "skills/document-shapes/assessment-design.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/assessment-lifecycle.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -67503,21 +67322,6 @@
    "kinds": "all",
    "words": [
     "\"never\": { ⏎ \"never\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/security-questionnaire-answers.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"3. What we hold, what we do not\", \"key\": ",
-    "\"held\"},"
    ],
    "check": "review",
    "reasonKey": "guidance",

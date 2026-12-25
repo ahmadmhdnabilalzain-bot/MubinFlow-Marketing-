@@ -171,7 +171,7 @@ export type MarketingFinishingAct = z.infer<typeof MarketingFinishingAct>;
 
 /** The services that are priced as lines of their own (4bh, 4bi). */
 export const MarketingServiceName = z.enum([
-  "content", "search", "website", "conversion", "email", "messaging",
+  "content", "search", "website",
 ]);
 
 /** What a client pays for one service for its period, and the tier

@@ -26,7 +26,7 @@ const PROFILE = (client: string) => ({ client, names: { en: "Fixture",
   "not-regulated", value: false, source: "licence-activity",
   tableVersion: 1, sectors: [], decidedAt: "2026-12-06T09:00:00Z" },
 languages: ["en", "ar"], links: [{ kind: "website",
-  url: "https://fixture.example" }], cameBy: "proposal", sample: true });
+  url: "https://fixture.example" }], sample: true });
 
 let n = 0;
 function record() {

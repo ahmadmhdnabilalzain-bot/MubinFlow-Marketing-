@@ -345,15 +345,20 @@
   ]},
   {"file":
    "cro-audit.md",
-   "hash":"d44ea68e47",
+   "hash":"0cf1acfb8a",
    "tags":[
-   "page","action","every","check","fault","first","build","claims"
+   "page","finding","conversion","frameworks","data","first","funnel",
+   "check"
   ],"sections":[
-   [1,1,"Playbook: check that every page leads to contact or buy"],
-   [6,2,"Inputs"],
-   [12,2,"Steps"],
-   [33,2,"Decision rules"],
-   [40,2,"Failure modes"]
+   [1,1,"Playbook: audit a page or funnel for conversion"],
+   [20,2,"Inputs"],
+   [29,2,"Steps"],
+   [67,2,"Advanced practice [judgment]"],
+   [81,2,"Choosing"],
+   [94,2,"More traps"],
+   [100,2,"Decision points"],
+   [110,2,"Failure modes"],
+   [118,2,"What to check first when conversion fell"]
   ]},
   {"file":
    "forms-and-lead-flows.md",
@@ -395,9 +400,9 @@
  {"dir":"templates","files":[
   {"file":
    "cro-audit.md",
-   "hash":"4d36240b95",
+   "hash":"fc2b63b09e",
    "tags":[
-   "cro-audit","date","page","build","built","changes","check","client"
+   "page","cro-audit","every","read","build","built","client","contact"
   ],"sections":[
    [1,1,"Template: cro-audit"]
   ]}

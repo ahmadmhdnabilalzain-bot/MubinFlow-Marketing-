@@ -69,7 +69,8 @@
         [15, "Choices", "says what is not done and why"]] },
     "audit": { "artifacts": ["assessment-social", "assessment-copy",
         "assessment-design", "assessment-arabic", "assessment-search",
-        "assessment-paid", "assessment-website", "seo-audit", "cro-audit", "qa-report"],
+        "assessment-paid", "assessment-website", "seo-audit",
+        "cro-audit", "qa-report"],
       "aspects": [
         [35, "Seen", "each finding cites what was read and when"],
         [30, "Ranked", "ordered by what it costs the client"],
@@ -82,7 +83,9 @@
         [30, "Reversible", "how to put it back is written"],
         [30, "Checked", "the check before and after is named"]] },
     "report": { "artifacts": ["performance-report", "social-report",
-        "ranking-report", "paid-report", "client-report", "usage-report", "performance-dashboard",
+        
+        "ranking-report", "paid-report", "client-report",
+        "usage-report", "performance-dashboard",
         "status-report", "client-update"],
       "gate": "social-report-check",
       "never": "a price of ours (5ca), or a figure with no source",

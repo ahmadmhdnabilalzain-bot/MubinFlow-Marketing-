@@ -117,18 +117,15 @@
   "costing": "all",
   "creative-director": "all",
   "cro": [
-   "conversion",
    "paid",
    "website"
   ],
   "cro-specialist": [
-   "conversion",
    "website"
   ],
   "design-foundations": "all",
   "document-shapes": "all",
   "ecommerce": [
-   "conversion",
    "website",
    "paid"
   ],
@@ -216,8 +213,7 @@
   ],
   "platform-specs": [
    "organic-social",
-   "paid",
-   "email-and-messaging"
+   "paid"
   ],
   "ppc-specialist": [
    "paid",

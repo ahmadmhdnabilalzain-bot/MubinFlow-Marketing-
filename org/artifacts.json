@@ -737,16 +737,15 @@
     },
     {
       "id": "cro-audit",
-      "name": "Conversion audit of a page or funnel",
+      "name": "Contact and buy check of the built site",
       "stage": "execution",
       "inProduct": true,
       "producer": "cro-specialist",
       "consumers": [
         "web-developer",
-        "graphic-designer",
         "copywriter"
       ],
-      "signOff": "performance-lead"
+      "signOff": "creative-director"
     },
     {
       "id": "landing-page-build",
