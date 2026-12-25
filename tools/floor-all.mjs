@@ -30,6 +30,7 @@ import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import { holdRuled } from './lib/floor-hold.mjs';
+import { held } from './lib/talk-ruling.mjs';
 import { passes, waits } from './lib/talk-state.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -234,7 +235,7 @@ export async function main(argv) {
   if (v.cd) console.log(`  creative director: ${v.cd.pass ? 'pass'
     : 'FAIL'}, total ${v.cd.math.total}`);
   for (const n of v.notes) console.log(`  note: ${n}`);
-  if (v.talk && waits(v.talk)) holdRuled(a, v.talk);
+  if (v.talk && (waits(v.talk) || held(v.talk))) holdRuled(a, v.talk);
   if (!passes(v)) process.exitCode = 3;
 }
 

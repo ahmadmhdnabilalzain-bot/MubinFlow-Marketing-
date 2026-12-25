@@ -68,8 +68,9 @@ test('floor-gate exits 3 on a pass whose talk is ruled against',
     assert.equal(passes({ ...v, outcome: 'fail', talk: undefined }), false);
   });
 
-const verdict = (talk) => ({ outcome: 'pass', round: 5, oursOverall: 9,
-  costUsd: 0, summary: { ours: 9, best: 8 }, falls: [], reskin: [], talk });
+const verdict = (talk) => ({ jobNumber: 'INT-x', outcome: 'pass',
+  round: 5, oursOverall: 9, costUsd: 0, summary: { ours: 9, best: 8 }, falls:
+    [], reskin: [], talk });
 const PASS = { open: null, words: 'Clear now.', mended: 'I cut it.',
   handed: 'I cut it.' };
 

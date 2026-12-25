@@ -13,7 +13,8 @@ import {
   type MarketingFloorGuideline,
 } from "@payroll/contract";
 import {
-  marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkActed, marketingTalkAgain,
+  marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
@@ -184,7 +185,7 @@ export class FloorTalks {
       const keep = r.keep && this.stands.has(r.id);
       this.ruled.set(r.id, keep);
       this.put(r.id, marketingTalkRule(this.talks.get(r.id)!,
-        FLOOR_TALK_RULER, whole(r.why), this.now()));
+        FLOOR_TALK_RULER, whole(r.why), this.now(), keep));
     }
     await this.confirmRuled(ids, ask);
   }
@@ -204,6 +205,14 @@ export class FloorTalks {
         this.put(id, marketingTalkConfirm(this.talks.get(id)!, who,
           whole(said.get(id)!), this.now()));
       }
+    }
+    // "does not stand" is acted on by the drop, a fact of the code
+    for (const id of ids) {
+      const t = this.talks.get(id)!;
+      if (!marketingTalkDue(t)) continue;
+      this.put(id, marketingTalkActed(t,
+        { event: "The guideline was dropped from the draft." },
+        this.now()));
     }
   }
 }

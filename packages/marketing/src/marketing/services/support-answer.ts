@@ -15,6 +15,13 @@ import {
 import type { MarketingNotify } from "../ports/notify";
 import type { MarketingStore } from "../ports/store";
 import { marketingKeyedId } from "./common";
+import {
+  marketingSupportAsked as asked, marketingSupportLine as line,
+  marketingSupportSaid as said,
+} from "./support-asked";
+import {
+  marketingSupportHeld, marketingSupportReask,
+} from "./support-reask";
 import { marketingTalkPeriod, marketingTalkTell } from "./talks-s";
 
 /** What a seat is asked to settle. */
@@ -23,7 +30,9 @@ export type MarketingSupportAsk = { seat: string; round: number;
   order?: string | undefined; message: string; from?: string;
   /** The last seat: nobody above it, so a matter it cannot settle goes
    * to the owner. */
-  final?: boolean };
+  final?: boolean;
+  /** The account manager's words, where a held talk is asked again. */
+  note?: string };
 /** What a seat answers: the reply in both languages, and whether it
  * settles the matter. */
 export type MarketingSupportDraft =
@@ -50,8 +59,6 @@ export const marketingManagementLine = (days: number) => {
     { days: d.en }).en, ar: marketingClientLine("support-answer.management",
     { days: d.ar }).ar };
 };
-/** A reply on one line, every word kept (4za). */
-const line = (s: string) => s.replace(/\s+/g, " ").trim();
 const MAX_PER_PASS = 20;
 const HOUR = 3_600_000;
 /** A reply over its cap is tried again after 1, 2, 4 and 8 hours; after
@@ -85,6 +92,7 @@ export async function marketingAnswerSupport(env: Env,
       // unread replies are not no replies: the next pass looks again
       if (!rs.ok) continue;
       const prior = rs.records.map((x) => x.record);
+      await marketingSupportReask(env, draft, e);
       if (prior.some((r) => ["answered", "held", "owner"]
         .includes(r.outcome))) continue;
       const waits = prior.filter((r) => r.outcome === "deferred")
@@ -108,24 +116,24 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
   let seat: string | null = round === 1 ? e.seat : e.escalatesTo;
   while (seat !== null && round <= 2) {
     const last = round === 2 || e.escalatesTo === null;
-    const d = await draft({ seat, round, matter: e.matter, topic: e.topic,
-      lang: e.lang, email: e.email, order: e.order, message: e.message,
-      ...(round > 1 ? { from: e.seat } : {}), ...(last ? { final: true }
-        : {}) });
+    const d = await asked(draft, { seat, round, matter: e.matter,
+      topic: e.topic, lang: e.lang, email: e.email, order: e.order,
+      message: e.message, ...(round > 1 ? { from: e.seat } : {}),
+      ...(last ? { final: true } : {}) });
     if (!d.ok && d.code === "over-cap" && deferrals < MAX_DEFERRALS) {
       return defer(env, e, seat, round, deferrals, out);
     }
     if (!d.ok && d.code !== "over-cap") { out.failed += 1; return; }
-    const settled = d.ok && d.settled;
+    const settled = d.ok && said(d) && d.settled;
     if (!settled && last) {
-      return toOwner(env, e, seat, round, d.ok ? d : null, out);
+      return toOwner(env, e, seat, round, d.ok && said(d) ? d : null, out);
     }
     const id = `reply-${e.id}-r${round}`;
     const text = settled && d.ok ? { en: line(d.en), ar: line(d.ar) }
       : null;
     if (text && !await queue(env, e, id, text)) { out.failed += 1; return; }
     if (text && round > 1
-      && !await back(env, e, seat, `I answered it: ${text.en}`)) {
+      && !await back(env, e, seat, text.en)) {
       out.failed += 1;
       return;
     }
@@ -150,15 +158,19 @@ const queue = async (env: Env, e: MarketingSupportEntry, id: string,
 };
 
 /** What the seat above did, told to the seat that passed the matter.
- * Written before the last reply record, so a failed pass tells it. */
+ * Where it drafted nothing, no answer is filed and the question stays
+ * open. Written before the last reply record, so a failed pass tells
+ * it. */
 async function back(env: Env, e: MarketingSupportEntry, seat: string,
-  answered: string): Promise<boolean> {
+  answered: string | undefined): Promise<boolean> {
   const now = env.now();
   const r = await marketingTalkTell(env.store, {
     id: marketingKeyedId("talk-support", e.client, e.id), client: e.client,
     channel: "support", opener: e.seat, to: seat, answered,
-    question: `I passed the support matter "${e.matter}" (entry ${e.id}) `
-      + "up to you." },
+    // what happened, and nobody's speech
+    event: "answerer",
+    question: `The support matter "${e.matter}" (entry ${e.id}) was `
+      + "passed up." },
   { now, period: await marketingTalkPeriod(env.store, e.client, now) });
   return r.ok;
 }
@@ -174,8 +186,14 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
     ar: line(`${d ? `${line(d.ar)} ` : ""}${ml.ar}`) };
   const id = `reply-${e.id}-r${round}`;
   if (!await queue(env, e, id, text)) { out.failed += 1; return; }
-  if (round > 1 && !await back(env, e, seat,
-    `It is with management. The client was told: ${text.en}`)) {
+  // the seat's draft only: the management line is the code's, for the client
+  if (round > 1 && !await back(env, e, seat, d ? line(d.en) : undefined)) {
+    out.failed += 1;
+    return;
+  }
+  // passed up and nothing drafted: the talk stays open and holds
+  if (round > 1 && !d && !await marketingSupportHeld(env.store, e, seat,
+    env.now())) {
     out.failed += 1;
     return;
   }

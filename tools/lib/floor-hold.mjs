@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { heldRow } from './held-row.mjs';
+import { withOrderFile } from './sector-bar-door.mjs';
 import { judgeSeats, talkShelf } from './talk-shelf.mjs';
 import { held, reopen } from './talk-ruling.mjs';
 
@@ -24,11 +25,15 @@ function tell(a, t) {
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
   if (rows.some((r) => r.matter === t.id)) return;
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
-  const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler,
-    why: `${a.kind} ${a.subject} is held: ${t.ruler} ruled against it: ${
-      ruling}`, at: new Date().toISOString() });
+  const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
+    : t.turns.at(-1).text;
+  const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
+    why: `${a.kind} ${a.subject} is held: ${why}`,
+    at: new Date().toISOString() });
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `${JSON.stringify([...rows, row], null, 1)}\n`);
+  // the release opens the talk by the verdict file (talk-release.mjs)
+  fs.writeFileSync(file, `${JSON.stringify([...rows,
+    { ...row, verdict: path.resolve(a.out) }], null, 1)}\n`);
   console.log(`  ${row.why}`);
 }
 
@@ -51,7 +56,13 @@ export async function reopenFloor(out, words, seats) {
   shelfOf(out).put(freed);
   const { marketingTalkTake } = await import(
     '../../packages/engine/src/marketing/index.ts');
-  shelfOf(out).put(await marketingTalkTake(freed,
-    seats ?? judgeSeats({ job: v.job }), new Date().toISOString()));
+  const ask = () => marketingTalkTake(freed,
+    seats ?? judgeSeats({ job: v.jobNumber }), new Date().toISOString(),
+    shelfOf(out).put);
+  // a website call carries its order: the job's own, unless one is named
+  const order = path.join(process.env.MF_JOBS_ROOT ?? '', v.jobNumber,
+    'order.json');
+  shelfOf(out).put(await (!process.env.MF_ORDER_FILE && fs.existsSync(order)
+    ? withOrderFile(order, ask) : ask()));
   return t.id;
 }

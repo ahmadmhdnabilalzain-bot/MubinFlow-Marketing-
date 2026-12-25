@@ -66,16 +66,15 @@ function metered(job: string, agent: string, m: MarketingCouncilMember,
       ?? 0.35 });
 }
 
-/** The three seats of a council for a job. Throws if one is cheap. */
-export function marketingCouncilMembers(job: string,
-  c: MarketingCouncilSeatsConfig): MarketingCouncilMember[] {
+/** Builds one Claude seat of a job's council. */
+function claudeSeat(job: string, c: MarketingCouncilSeatsConfig) {
   const dir = c.dir;
   if (dir !== undefined) {
     fs.mkdirSync(path.join(dir, "agent-events"), { recursive: true });
   }
   // every call of a seat, the refill rounds too, is metered (LEDGER 4la)
   // under the job, the step `council` and the seat's agent as its role
-  const claude = (id: string, agent: string, model = "claude-sonnet-5-6") =>
+  return (id: string, agent: string, model = "claude-sonnet-5-6") =>
     metered(job, agent, marketingClaudeCouncilMember({
     id, agent: agent as never, model, root: c.root,
     client: "mubinflow-council", clock: marketingTestClock().port,
@@ -87,6 +86,21 @@ export function marketingCouncilMembers(job: string,
         e.kind === "start" ? { ...e, system: `[${e.system.length} chars: `
           + "the agent file]" } : e)}\n`) }) }),
     c.service);
+}
+
+/** The managing director's own seat: it rules where a seat of the
+ * council and the chair cannot agree. */
+export function marketingCouncilDirector(job: string,
+  c: MarketingCouncilSeatsConfig): MarketingCouncilMember {
+  const m = claudeSeat(job, c)("claude-managing-director",
+    "managing-director");
+  return filed(m, c.dir);
+}
+
+/** The three seats of a council for a job. Throws if one is cheap. */
+export function marketingCouncilMembers(job: string,
+  c: MarketingCouncilSeatsConfig): MarketingCouncilMember[] {
+  const claude = claudeSeat(job, c);
   const seats = [
     claude("claude-opus-creative-director", "creative-director",
       directorModel(c.root)),
@@ -94,5 +108,5 @@ export function marketingCouncilMembers(job: string,
     claude("claude-sonnet-web", "web-developer"),
   ];
   marketingCheckCouncilSeats(seats);
-  return seats.map((m) => filed(m, dir));
+  return seats.map((m) => filed(m, c.dir));
 }

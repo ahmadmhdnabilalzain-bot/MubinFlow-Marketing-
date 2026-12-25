@@ -23,6 +23,8 @@ import type { OrderState } from "./types";
 import {
   guarded, keep, tell, type OrderKind, type OrderRecord,
 } from "./order-kind";
+import { holdReleased, holdRun } from "./order-held";
+import { AFTER_TALK, waitLasts } from "./order-stuck";
 export type { OrderKind, OrderRecord } from "./order-kind";
 
 /** An endless-loop guard, well above the real count of steps. */
@@ -80,6 +82,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
     if (st.done ? !rec?.done : st.step.split(":").at(-1) === "delivery") {
       const why = await deliveryHold(e, client, order);
       if (why !== null) {
+        await waitLasts(e, { client, order, st, why, at, way: AFTER_TALK });
         out.push({ job: `${k.record}:${order}`, slot: st.step,
           state: "held", why });
         return;
@@ -90,6 +93,12 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         "stage", (k.words ?? say).finished());
       await e.records.put(k.record, rk, { step: "done", since: at,
         done: true });
+      return;
+    }
+    if (rec?.held !== undefined && rec.step === st.step
+      && !await holdReleased(e, k, client, order, rk, rec)) {
+      out.push({ job: `${k.record}:${order}`, slot: st.step,
+        state: "held" });
       return;
     }
     if (isHeldStep(st.step)) {
@@ -131,6 +140,10 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         const r = await guarded(e, k, client, order, st.step, at,
           begin(e, k, client, order, st, at));
         if (!r.ok) why = r.message;
+        if (!r.ok && r.code === "held") {
+          await holdRun(e, client, order, rec, r, at);
+          await e.records.put(k.record, rk, rec);
+        }
         if (!r.ok && OUR_SIDE.test(r.message)) {
           await tell(e, client, `order/${order}/waiting/${st.step}`, at,
             "stage", say.waitingOnUs);
@@ -142,6 +155,9 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
       const now = await p.state(client, order);
       if (now.documents !== undefined) {
         await tellDocuments(e, client, order, now.documents, at);
+      }
+      if (why !== undefined && ran?.state === "not-connected") {
+        await waitLasts(e, { client, order, st: now, why, at });
       }
       if (why !== undefined || now.documents !== undefined) {
         await keep(e, k, rk, rec, waitedFor(now, why));
