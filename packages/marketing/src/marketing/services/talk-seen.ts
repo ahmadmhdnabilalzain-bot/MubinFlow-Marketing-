@@ -10,7 +10,8 @@ const CHATS = ["intake-chat", "adjust-chat", "concept-chat",
   "scene-chat"] as const;
 
 /** Every message the client wrote, in every chat. */
-async function chatted(store: Store, client: string): Promise<string[]> {
+async function chatted(store: Store, client: string,
+  live: readonly Said[]): Promise<string[]> {
   const said: Said[] = [];
   for (const kind of CHATS) {
     const got = await store.list(client, kind);
@@ -21,16 +22,21 @@ async function chatted(store: Store, client: string): Promise<string[]> {
       said.push(...x.turns.filter((t) => t.from === "client"));
     }
   }
+  for (const t of live.filter((x) => x.from === "client")) {
+    if (!said.some((s) => s.at === t.at && s.text === t.text)) said.push(t);
+  }
   return said.sort((a, b) => a.at.localeCompare(b.at)).map((t) => t.text);
 }
 
 /** The client's own words, whole: what they typed in a form, question
- * beside answer, and every chat message, oldest first. */
+ * beside answer, and every chat message, oldest first. `live`: the turns
+ * of a chat in hand, which the store may not hold yet. */
 export async function marketingClientWords(store: Store, client: string,
-  form: object = {}): Promise<string> {
-  const filled = Object.entries(form).map(([q, a]) =>
-    `${q}: ${typeof a === "string" ? a : JSON.stringify(a)}`);
-  const said = await chatted(store, client);
+  form: object = {}, live: readonly Said[] = []): Promise<string> {
+  const filled = Array.isArray(form) ? form.map(String)
+    : Object.entries(form).map(([q, a]) =>
+      `${q}: ${typeof a === "string" ? a : JSON.stringify(a)}`);
+  const said = await chatted(store, client, live);
   if (!filled.length && !said.length) {
     const why = `client ${client} has no form answers and no chat message `
       + "on record: the account manager must get the client's words "

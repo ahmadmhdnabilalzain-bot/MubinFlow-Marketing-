@@ -9,13 +9,15 @@ import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
   marketingSaid,
   marketingTalkHeld, marketingTalkUp, marketingTalkVerdict,
-  marketingTalkMended, type MarketingTalk, type MarketingTalkSeats,
+  marketingTalkMended, type MarketingSeen, type MarketingTalk,
+  type MarketingTalkSeats,
   type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
 } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingClientWords } from "./talk-seen";
 import type { MakeAttempt } from "./make-attempts";
 import { marketingTalkFollow } from "./talks";
 import type { MarketingToolEnv } from "./toolhost-types";
@@ -55,7 +57,8 @@ const INTAKE_ASKS = "account-manager";
 const INTAKE_ANSWERS = "client-onboarding";
 
 export type MarketingIntakeRuler = {
-  rule: (t: MarketingTalk) => Promise<{ enough: boolean; words: string }>;
+  rule: (t: MarketingTalk, seen: MarketingSeen) =>
+    Promise<{ enough: boolean; words: string }>;
   have: MarketingTalkSeats["have"];
 };
 
@@ -82,7 +85,12 @@ export async function marketingIntakeAsked(store: MarketingStore,
  * may go on, ruled where it went up. */
 export async function marketingIntakeJudged(store: MarketingStore,
   c: { client: string; order: string; enough: boolean; gaps: string[];
-    words?: string | undefined; at: string },
+    words?: string | undefined; at: string;
+    /** The draft judged, as the ruler reads it. */
+    draft: string;
+    /** What the client typed in forms, and the chat in hand. */
+    form?: object | undefined; said?: readonly { from: string;
+      text: string; at: string }[] | undefined },
   ruler?: MarketingIntakeRuler):
   Promise<{ enough: boolean; held: string | null }> {
   const id = intakeId(c.client, c.order);
@@ -102,8 +110,11 @@ export async function marketingIntakeJudged(store: MarketingStore,
     await save(store, t);
     const got: { enough?: boolean } = {};
     const seats: MarketingTalkSeats = { have: ruler.have,
-      rule: marketingRuling(async (x) => {
-        const r = await ruler.rule(x);
+      seen: async () => ({ brief: `draft, not signed yet: ${c.draft}`,
+        client: await marketingClientWords(store, c.client, c.form, c.said),
+        work: c.draft }),
+      rule: marketingRuling(async (x: MarketingTalk, s?: MarketingSeen) => {
+        const r = await ruler.rule(x, s!);
         got.enough = r.enough;
         return `${r.enough ? "Enough" : "Not enough"}: ${r.words}`;
       }) };

@@ -1,0 +1,36 @@
+// The manager who rules on a draft brief sees it, named as unsigned,
+// beside the client's own words.
+import { describe, expect, it } from "vitest";
+import {
+  marketingIntakeAsked, marketingIntakeJudged,
+  type MarketingIntakeRuler,
+} from "../../../src/marketing";
+import { CLIENT, m2aRig } from "./m2a-kit";
+
+describe("the manager who rules on a draft brief", () => {
+  it("sees the draft, not signed, and the client's words", async () => {
+    const r = await m2aRig();
+    const shown: unknown[] = [];
+    const ruler: MarketingIntakeRuler = {
+      rule: async (_t, seen) => {
+        shown.push(seen);
+        return { enough: true, words: "Go on as it is." };
+      },
+      have: async (who) => ({ confirmed: true, words: `${who} has it.` }),
+    };
+    for (let n = 1; n <= 4; n += 1) {
+      const c = { client: CLIENT, order: "ord-1",
+        at: "2026-12-26T09:00:00.000Z" };
+      await marketingIntakeAsked(r.ports.store, { ...c, words: `v${n}` });
+      await marketingIntakeJudged(r.ports.store, { ...c, enough: false,
+        words: "Still no audience.", gaps: ["no audience is named"],
+        draft: "THE DRAFT", form: ["They typed: families"],
+        said: [{ from: "client", text: "we sell to families",
+          at: c.at }] }, ruler);
+    }
+    expect(shown).toEqual([{ brief: "draft, not signed yet: THE DRAFT",
+      client: "The form, as the client filled it:\nThey typed: families\n"
+        + "The client's messages:\nwe sell to families",
+      work: "THE DRAFT" }]);
+  });
+});
