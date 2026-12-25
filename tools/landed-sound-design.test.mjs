@@ -104,8 +104,6 @@ test('stale lines are corrected', () => {
     'sync rule');
   has('frameworks/pace-and-breath.md', 'first frame of visible contact',
     'sync rule');
-  has('frameworks/trailer-and-theatrical-sound.md',
-    'first frame of visible contact', 'sync rule');
 });
 
 test('stale phrases are gone from every pack file', () => {

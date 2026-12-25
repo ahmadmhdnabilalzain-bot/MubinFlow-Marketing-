@@ -331,26 +331,6 @@ figures stay from S17 and S18.
 - tier: P
 - supports: Infinity voices have an infinite notice period
 
-## S34
-- title: Dolby Atmos Specifications, Issue 5
-- publisher: Dolby Laboratories
-- url: https://professional.dolby.com/siteassets/cinema/dolby-audio-products/dolby-atmos-specifications.pdf
-- published: 2025-10
-- retrieved: 2026-12-11
-- tier: P
-- supports: cinema auditorium speaker requirements; refers to SMPTE
-  ST 202 and calibrated level; does not state the 85 dBC figure
-
-## S35
-- title: Dolby Atmos
-- publisher: Wikipedia (third party)
-- url: https://en.wikipedia.org/wiki/Dolby_Atmos
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: cinema processor takes up to 128 audio tracks and 64
-  speaker feeds
-
 ## S36
 - title: Jins Bayati
 - publisher: MaqamWorld
@@ -530,16 +510,6 @@ figures stay from S17 and S18.
 - tier: P
 - supports: tracks adjusted to -14 LUFS to the ITU 1770 standard at playback;
   negative gain applied to louder masters
-## S6907
-- title: Audio requirements (Apple Podcasts for Creators)
-- publisher: Apple
-- url: https://podcasters.apple.com/support/893-audio-requirements
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: stereo source required for WAV and FLAC (mono sent as two
-  identical channels), mono accepted for MP3, recommended bit-rate ranges for
-  MP3 and AAC; no loudness figure on the page
 ## S6908
 - title: Understanding Success Criterion 1.2.5: audio description (prerecorded)
 - publisher: W3C Web Accessibility Initiative
