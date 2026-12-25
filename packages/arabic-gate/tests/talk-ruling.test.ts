@@ -17,7 +17,8 @@ const ruled = (stands: boolean) =>
   JSON.stringify({ stands, words: stands ? "It reads well enough."
     : "Say it in plain words." });
 const fails = Array.from({ length: 4 }, () => failing("a"));
-function deps(stands: boolean, more: Partial<MarketingApprovalDeps> = {}) {
+function deps(stands: boolean,
+  more: Pick<Partial<MarketingApprovalDeps>, "runTools"> = {}) {
   return { editor: seat("arabic-editor", "sonnet", fails),
     second: seat("second", "opus", [PASS]),
     writer: seat("writer", "sonnet", [rewrite("a", FIXED)]),
