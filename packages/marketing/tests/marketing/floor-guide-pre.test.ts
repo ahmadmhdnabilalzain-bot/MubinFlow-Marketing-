@@ -21,6 +21,7 @@ import {
   marketingFloorWorstCaseUsd as floorWorstCaseUsd, marketingFloorPreflight,
   marketingFloorReceiptProblems, marketingFloorRehearse,
   marketingFloorWriteReceipt, MARKETING_FLOOR_LIMITS,
+  marketingFloorTalkCalls,
 } from "../../src/marketing";
 import {
   floorNoArabic, floorPromptKey,
@@ -33,6 +34,9 @@ import {
 } from "./floor-guide-kit";
 
 const PRICES = { inUsdPerToken: 3e-6, outUsdPerToken: 15e-6 };
+/** The writer's confirmations of the rulings, at these prices. */
+const confirms = () => marketingFloorTalkCalls().writer.reduce((t, c) => t
+  + c.inTokens * PRICES.inUsdPerToken + c.limit * PRICES.outUsdPerToken, 0);
 const seats = { writer: { id: "w", vendor: "anthropic", model: WRITER_MODEL },
   checker: { id: "c", vendor: "anthropic", model: CHECKER_MODEL } };
 const pre = (root: string, o: object = {}) => marketingFloorPreflight({
@@ -152,7 +156,7 @@ describe("the worst case and the time of an answer", () => {
       const first = plan.filter((c) => c.kind !== "revision");
       const rev = plan.find((c) => c.kind === "revision")!;
       const want = first.reduce((t, c) => t + cost(c), 0)
-        + BACK * cost(rev) + 2 * Math.max(...plan.map(cost));
+        + BACK * cost(rev) + 2 * Math.max(...plan.map(cost)) + confirms();
       expect(floorWorstCaseUsd(plan, PRICES)).toBeCloseTo(want, 10);
       expect(floorWorstCaseUsd(plan, { inUsdPerToken: 0,
         outUsdPerToken: 0 })).toBe(0);
@@ -175,7 +179,7 @@ describe("the worst case and the time of an answer", () => {
     const rev = plan.find((c) => c.kind === "revision")!;
     const dearest = Math.max(...plan.map(cost), ...checker);
     const want = first.reduce((t, c) => t + cost(c), 0) + BACK * cost(rev)
-      + checker.reduce((t, c) => t + c, 0) + 2 * dearest;
+      + checker.reduce((t, c) => t + c, 0) + 2 * dearest + confirms();
     expect(floorWorstCaseUsd(plan, PRICES, new Set(), checker))
       .toBeCloseTo(want, 8);
     const p = pre(floorRoot());
@@ -183,6 +187,22 @@ describe("the worst case and the time of an answer", () => {
     expect(p.checkerCeilingUsd).toBeCloseTo(checker.reduce((t, c) => t + c,
       0), 8);
   });
+  it("counts the ruling, both confirmations and a dropped one's check",
+    () => {
+      const t = marketingFloorTalkCalls();
+      // a talk goes up on its third refusal or in the last round
+      expect(t.rounds).toBe(2);
+      expect(t.writer).toHaveLength(t.rounds);
+      // per ruling round the ruler and the checker; per round back one
+      // check of what the writer dropped
+      expect(t.claudeUsd).toHaveLength(2 * t.rounds
+        + MARKETING_FLOOR_ROUNDS_BACK_MAX);
+      expect(t.claudeUsd.every((c) => c >= 0.1)).toBe(true);
+      const all = marketingFloorCheckerCeilings(studyOf(floorRoot()));
+      expect(all.slice(-t.claudeUsd.length)).toEqual(t.claudeUsd);
+      expect(floorWorstCaseUsd([], { inUsdPerToken: 1, outUsdPerToken: 0 }))
+        .toBe(t.writer.reduce((n, c) => n + c.inTokens, 0));
+    });
   it("holds a checker call to 1.5 times the measured cost of its text", () => {
     const rate = 2 * 0.8553 / 161_588;
     expect(marketingFloorCheckerCallUsd(200_000)).toBeCloseTo(1.5 * rate

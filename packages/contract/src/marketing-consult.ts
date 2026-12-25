@@ -100,6 +100,8 @@ export const MarketingConsult = z.strictObject({
   client: MarketingClientId,
   asker: MarketingAgentId,
   to: MarketingAgentId,
+  /** Turns in a row on which no waiting seat gave anything. */
+  missed: z.number().int().min(1).optional(),
   askerTask: text(1, 120),
   consultTask: text(1, 120),
   n: z.number().int().min(1),

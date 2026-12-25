@@ -12,7 +12,7 @@ import type { MarketingTalk } from "@payroll/engine/marketing";
 import {
   marketingFloorGuidelines, marketingMemoryStore, marketingTalkHold,
   marketingTeamTalkId, marketingTeamTalkOpen, marketingTeamTalkRun,
-  type MarketingTeamSeats,
+  MarketingTeamActFailed, type MarketingTeamSeats,
 } from "../../../src/marketing";
 import {
   checkerOn, floorRoot, goodDraft, onceRefusing, rulerOn, studyOf,
@@ -114,7 +114,7 @@ const open = (store: ReturnType<typeof marketingMemoryStore>) =>
   marketingTeamTalkOpen(store, { client: CLIENT, key: "cafe/launch/J1",
     filed: NOW(), raiser: "operations-manager",
     decider: "account-manager", matter: "launch-stuck: it failed",
-    decision: "the launch is tried again: the record shows it",
+    words: "the record shows it", fact: "the launch is tried again",
     now: NOW() });
 const ID = marketingTeamTalkId(CLIENT, "cafe/launch/J1", NOW());
 const talk = async (s: ReturnType<typeof marketingMemoryStore>) => {
@@ -125,7 +125,11 @@ const talk = async (s: ReturnType<typeof marketingMemoryStore>) => {
 /** Seats that say `settled`, and note who was asked for what. */
 const seats = (settled: boolean | null, asked: string[] = []):
   MarketingTeamSeats => ({
-  async decide(_t, seat) { asked.push(`decide:${seat}`); return "again"; },
+  async stuck() {},
+  async decide(_t, seat) {
+    asked.push(`decide:${seat}`);
+    return { words: "again" };
+  },
   async confirm(_t, seat) {
     asked.push(`confirm:${seat}`);
     return settled === null ? null : { settled, words: "as I see it" };
@@ -142,7 +146,8 @@ describe("team-queue: the raiser confirms the decision", () => {
     await run(s, seats(true, asked));
     expect(asked).toEqual(["confirm:operations-manager"]);
     expect(kinds(await talk(s))).toEqual(["operations-manager:ask",
-      "account-manager:answer", "operations-manager:confirm"]);
+      "account-manager:answer", "account-manager:event",
+      "operations-manager:confirm"]);
     expect(await marketingTalkHold(s, CLIENT)).toBeNull();
   });
   it("asks the decider again, and takes the third round up", async () => {
@@ -154,13 +159,16 @@ describe("team-queue: the raiser confirms the decision", () => {
       async decide(t, seat) {
         asked.push(`decide:${seat}`);
         ruled ||= t.ruler !== undefined;
-        return "again";
+        return { words: "again" };
       } });
-    const t = await talk(s);
+    let t = await talk(s);
     expect(ruled).toBe(true);
     expect(t.ruler).toBe("managing-director");
+    // ruled: the matter is not reopened, and a "no" confirms nothing
+    expect(t.state).toBe("answered");
+    await run(s, seats(true));
+    t = await talk(s);
     expect(t.state).toBe("confirmed");
-    // after the ruling the raiser's "not settled" no longer reopens it
     expect(kinds(t).slice(-3)).toEqual(["managing-director:ruling",
       "operations-manager:confirm", "account-manager:confirm"]);
     expect(asked.filter((a) => a === "decide:account-manager"))
@@ -183,3 +191,4 @@ describe("team-queue: the raiser confirms the decision", () => {
     expect((await talk(s)).state).toBe("confirmed");
   });
 });
+

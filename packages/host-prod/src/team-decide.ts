@@ -27,7 +27,8 @@ const SEATS = ["account-manager", "managing-director"] as const;
 const NAMES = { "account-manager": "Account manager",
   "managing-director": "Managing director" } as const;
 type Act = "retry" | "tell-client" | "hold" | "owner";
-export type Choice = { act: Act; why: string; en?: string; ar?: string;
+/** `words`: what the seat says to the one whose matter it is. */
+export type Choice = { act: Act; words: string; en?: string; ar?: string;
   about?: "money" | "legal" };
 type Done = Work & { retried?: boolean };
 
@@ -38,8 +39,9 @@ const system = (acts: string[]) => "A matter is waiting on the agency's "
   + 'write in "en" and "ar": the truth, what happens next, never a '
   + 'promise of money, no ids. "hold" leaves it, when the cause clears by '
   + 'itself. "owner" only for money or a legal matter, with "about": '
-  + '"money" or "legal". "unsettled" passes it up. Answer with JSON only: '
-  + '{"act":"","why":"","en":"","ar":"","about":""}';
+  + '"money" or "legal". "unsettled" passes it up. In "words" say, in your '
+  + 'own words, what you decided and why. Answer with JSON only: '
+  + '{"act":"","words":"","en":"","ar":"","about":""}';
 
 /** The seat's answer as a choice; null when it settles nothing. */
 export function choiceOf(text: string, acts: string[]): Choice | null {
@@ -51,7 +53,8 @@ export function choiceOf(text: string, acts: string[]): Choice | null {
     console.warn(`a seat's answer could not be read: ${String(x)}`);
     return null;
   }
-  if (!c.why || !acts.includes(c.act ?? "")) return null;
+  if (typeof c.words !== "string" || !c.words.trim()
+    || !acts.includes(c.act ?? "")) return null;
   if (c.act === "owner") {
     return c.about === "money" || c.about === "legal" ? c as Choice : null;
   }
@@ -102,19 +105,29 @@ async function one(d: DecideDeps, key: string, m: QueueSource) {
   const acts = [...canRetry ? ["retry"] : [], "tell-client", "hold",
     "owner"];
   const got = await decide(ask, m, acts);
-  // neither seat settled it: it is held and said so, never dropped
-  const seat = got?.seat ?? "managing-director";
-  const choice: Choice = got?.choice
-    ?? { act: "hold", why: "neither seat settled it" };
+  if (!got) return unsettled(d, key, m, had);
+  const { seat, choice } = got;
   const did = await carryOut(d, key, m, choice);
   const by = { id: seat, name: NAMES[seat], at: d.at };
   const kept: Done = { of: m.at, takenBy: by,
     retried: had?.retried === true || choice.act === "retry",
     log: [...had?.log ?? [], { at: d.at, by: seat, name: NAMES[seat],
-      act: "taken", note: `${did}: ${choice.why}` }] };
+      act: "taken", note: `${did}: ${choice.words}` }] };
   await d.records.put(TEAM_WORK, key, kept);
-  await openTeamTalk(d, key, m, seat, `${did}: ${choice.why}`);
+  await openTeamTalk(d, key, m, seat, did, choice.words);
   return { key, seat, act: choice.act };
+}
+
+/** Neither seat settled it: nothing is filed in a seat's name, so the
+ * matter stays open on the team's page. Where a seat raised it, its talk
+ * stays open with the managing director and the team is told. */
+async function unsettled(d: DecideDeps, key: string, m: QueueSource,
+  had: Done | undefined) {
+  await d.records.put(TEAM_WORK, key, { of: m.at, log: had?.log ?? [],
+    retried: had?.retried === true });
+  await openTeamTalk(d, key, m, "managing-director",
+    "neither seat settled it");
+  return null;
 }
 
 /** Every open matter not yet decided. One matter's fault is logged and

@@ -102,3 +102,31 @@ describe("the metered checker seat", () => {
     expect(lines(f)[0]).toMatchObject({ outcome: "unknown", costUsd: 0.5 });
   });
 });
+
+// The ruling seat's calls pass the door for each service sold at launch
+// (4ri, 4tz), with a stand-in in place of the model.
+describe("the managing director's ruling seat at the door", () => {
+  const ruler = (service: string | undefined, m = inner(0.1)) =>
+    marketingMeteredSeat(m, { job: "INT-floor-seat", step: "floor-rule",
+      role: "managing-director", service, estimateUsd: 0.5 });
+
+  it.each(["website", "logo-and-identity", "social-content", "seo-geo",
+    "social-campaigns"])("passes for %s", async (service) => {
+    const f = job(5);
+    const m = inner(0.1);
+    const a = await ruler(service, m).ask(ask());
+    expect(m.n).toBe(1);
+    expect(a.text.startsWith("ok")).toBe(true);
+    // only a website call carries the sector bar (5af)
+    expect(m.sent.includes("## The sector bar of this order"))
+      .toBe(service === "website");
+    expect(lines(f)[0]).toMatchObject({ role: "managing-director",
+      step: "floor-rule", outcome: "ok" });
+  });
+  it("is refused with no service, before the model is asked", async () => {
+    job(5);
+    const m = inner(0.1);
+    await expect(ruler(undefined, m).ask(ask())).rejects.toThrow(/service/);
+    expect(m.n).toBe(0);
+  });
+});
