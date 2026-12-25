@@ -51,7 +51,9 @@ describe("film_finish", () => {
       const r = await rig();
       const colour = await r.run("film-editor", "grade-pass");
       const editor = await r.run("film-editor", "rough-cut");
-      expect(said(await call(colour, act(r.tl, "conform", "key-conf-01"))))
+      // conform is the film editor's: another maker may only wait
+      const other = await r.run("graphic-designer", "design-deliverable");
+      expect(said(await call(other, act(r.tl, "conform", "key-conf-01"))))
         .toMatch(/not-your-task/);
       expect(said(await call(colour, act(r.tl, "grade", "key-grade-01"))))
         .toMatch(/not-ready: the piece has no rough-cut/);

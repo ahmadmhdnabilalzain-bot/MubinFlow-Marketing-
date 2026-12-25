@@ -578,7 +578,7 @@ tools:
     name: reply_send
     description: "Reply in a conversation under the client's signed community \
       rules: alone inside a listed class, by a person's release outside it. \
-      Only the community manager may."
+      Only the social media manager may."
     input_schema: {type: object,properties:{client: *s50,rules: *s8,
       conversation: *s30,words: *s37,replyClass: *s33,standingRelease: *s40},
       required:[client,rules,conversation,words,replyClass],
@@ -586,7 +586,7 @@ tools:
   - type: custom
     name: comment_moderate
     description: Hide or delete a comment under the client's signed community
-      rules; a person releases what the rules do not list. Only the community
+      rules; a person releases what the rules do not list. Only the social media
       manager may.
     input_schema: {type: object,properties:{client: *s50,rules: *s8,
       conversation: *s30,message: *s30,how: *s32,replyClass: *s33,
