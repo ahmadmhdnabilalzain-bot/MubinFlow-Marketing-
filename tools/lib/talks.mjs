@@ -9,6 +9,8 @@
 //   again(words, talk)  the answerer answers what is still open
 //   rule(talk)          the manager above both, after three rounds
 //   have(who, talk)     each side, shown the ruling, confirms having it
+// `read` or `again` answers null while the seat has not acted yet: the
+// talk is kept as it stands, holding the work, and a later run goes on.
 import { tsImport } from 'tsx/esm/api';
 
 let loaded;
@@ -52,10 +54,12 @@ async function move(r, t, spec, at) {
   }
   if (t.state === 'open') {
     const open = t.turns.at(-1).text;
-    return r.marketingTalkAnswer(t, t.to, words(await spec.again(open, t),
-      t.to), at());
+    const next = await spec.again(open, t);
+    return next === null ? null
+      : r.marketingTalkAnswer(t, t.to, words(next, t.to), at());
   }
   const v = await spec.read(t, t.answer);
+  if (v === null) return null;
   if (typeof v?.settled !== 'boolean') {
     throw new Error('talk: the opener did not say settled or not');
   }
@@ -70,8 +74,10 @@ export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
   const r = await rules();
   const i = await opened(r, talks, spec, at);
+  spec.save?.();
   while (talks[i].state !== 'confirmed') {
     const m = await move(r, talks[i], spec, at);
+    if (m === null) break;
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
     talks[i] = m.talk;
     spec.save?.();

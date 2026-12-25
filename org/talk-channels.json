@@ -141,7 +141,7 @@
     "tools/lib/copy-review.mjs", "tools/lib/copy-review-command.mjs",
     "tools/lib/ask-again.mjs"
    ]},
-  {"id": "site-return", "road": "tools", "gate": "tools", "built": false,
+  {"id": "site-return", "road": "tools", "gate": "tools", "built": true,
    "opener": "the reviewer of returned copy", "answerer": "the writer",
    "confirm": "the reviewer confirms each point is met",
    "sites": [
@@ -160,7 +160,7 @@
     "tools/lib/site-turns.mjs", "tools/lib/site-home.mjs",
     "tools/lib/site-faq.mjs", "tools/lib/brief-arabic.mjs"
    ]},
-  {"id": "site-legal", "road": "tools", "gate": "tools", "built": false,
+  {"id": "site-legal", "road": "tools", "gate": "tools", "built": true,
    "opener": "the legal check", "answerer": "the Arabic seat",
    "confirm": "the check confirms the proposed edit",
    "sites": [
@@ -235,7 +235,7 @@
    "sites": [
     "tools/lib/read-back.mjs"
    ]},
-  {"id": "build-compare", "road": "tools", "gate": "tools", "built": false,
+  {"id": "build-compare", "road": "tools", "gate": "tools", "built": true,
    "opener": "the comparing seat", "answerer": "the site maker",
    "confirm": "the seat compares the rebuilt page: settled or not",
    "sites": [

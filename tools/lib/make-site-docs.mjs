@@ -19,6 +19,9 @@ import { returnedCopy } from './site-copy-return.mjs';
 import { guardFaults } from './site-guard.mjs';
 import { clientWords } from './site-client-words.mjs';
 import { revised } from './site-revise.mjs';
+import { answerReturns, closeReturns, returnedPoints }
+  from './site-return-talk.mjs';
+import { siteTalkProblems } from './site-talk.mjs';
 import { missingLegal } from './site-legal.mjs';
 import { livePageGate } from './site-arabic-gate.mjs';
 import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
@@ -36,7 +39,8 @@ const BUILDERS = { 'website-brief': websiteBrief,
 
 export const seatContext = (order, base, deps) => ({ order, jobNumber: base.job,
   jobsRoot: deps.jobsRoot, ask: deps.ask, seat: deps.seat,
-  loop: deps.loop, cacheDir: path.join(dirOf(deps.file), 'docs',
+  loop: deps.loop, save: () => deps.write?.(deps.file, order),
+  cacheDir: path.join(dirOf(deps.file), 'docs',
     'site-cache'),
   pageGate: deps.pageGate ?? livePageGate({ root: repo,
     jobNumber: base.job, jobsRoot: deps.jobsRoot,
@@ -68,7 +72,9 @@ async function ensureBuilt(w, order, artifact, base, deps) {
   let built = back && artifact === 'website-copy'
     ? await returnedCopy(order, facts, had.record, ctx)
     : await BUILDERS[artifact](order, facts, ctx);
-  if (back) built = await revised(ctx, facts, back, built);
+  const points = back ? returnedPoints(back) : [];
+  if (back) built = await revised(ctx, facts, back, built,
+    points.filter((x) => x.kind === 'note'));
   built = { ...built, document: clientWords(built.document) };
   if (old) built.document.envelope.version = e.version + 1;
   const left = guardFaults(order, artifact, built.document,
@@ -78,6 +84,8 @@ async function ensureBuilt(w, order, artifact, base, deps) {
     back?.version, old ? e.version : 0);
   if (faults.length > 0) return { bad: faults.map((f) =>
     `make-check: ${f}`) };
+  if (back) await answerReturns(ctx, facts, { artifact, points,
+    version: built.document.envelope.version, done: built.done });
   return { doc: await docOf(w, artifact) };
 }
 
@@ -96,6 +104,18 @@ async function keepOpen(w, artifact, before, signed) {
     { ...signed.record, envelope: { ...now, openItems } }, signed.version);
   if (!put.ok) throw new Error(`open items: ${put.message}`);
   return docOf(w, artifact);
+}
+
+/** The reviewers' own acts on the answers; the document is filed only
+ * when every talk about it is confirmed. */
+async function confirmed(order, artifact, doc, base, deps) {
+  try {
+    await closeReturns(seatContext(order, base, deps), factsOf(order),
+      artifact, doc.record.envelope);
+  } catch (e) {
+    return [`make-run-failed: ${artifact}: ${e.message}`];
+  }
+  return siteTalkProblems(order, artifact).map((p) => `make-talk: ${p}`);
 }
 
 /** Corrected before the client's approval: the waiting version is kept
@@ -153,6 +173,8 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
     return refuse([`make-unreviewed: ${artifact}: ${unread.join(', ')} `
       + 'recorded no review of this version; nothing is filed']);
   }
+  const talked = await confirmed(order, artifact, doc, base, deps);
+  if (talked.length) return refuse(talked);
   await loop.file(w, fileName, order, artifact, { ...made, doc,
     runs: [makerRun(artifact), ...made.runs] }, life, deps);
 }
