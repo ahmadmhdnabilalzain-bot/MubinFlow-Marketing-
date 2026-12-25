@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import {
   block, decide, review, revise, rigB, talks,
 } from "./talk-share-b-kit";
+import { marketingTodoOf }
+  from "../../../src/marketing/services/orchestrator-todo";
 
 const WORDS = "The price line now matches the order.";
 
@@ -42,5 +44,14 @@ describe("closing a point takes the closer's words", () => {
     const no = await decide(r, 2, "pass");
     expect(no.ok).toBe(false);
     expect(no.message).toContain("words");
+  });
+});
+
+describe("the task that asks for a close", () => {
+  it("asks for the closer's own words", () => {
+    const todo = marketingTodoOf({ kind: "review",
+      artifact: "marketing-strategy",
+      version: 2 } as never, [], { own: ["p-1: Fix it."] } as never);
+    expect(todo).toContain("`words`");
   });
 });

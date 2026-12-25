@@ -41,7 +41,7 @@ async function decide(r: Rig, v: number, decision: string,
   return ASK(await x.host.call("signoff_decide", { client: CLIENT,
     ref: ref(v), kind: "sign-off", decision, openItems,
     ...(settled.length === 0 ? {} : { closes: settled.map((point) =>
-      ({ point, how: "fixed" })) }) }));
+      ({ point, how: "fixed", words: "Seen in this version." })) }) }));
 }
 /** Rewords the first text of a row, so the section reads as changed. */
 function retext(row: Record<string, unknown>, v: number) {
@@ -117,9 +117,12 @@ describe("four reviewers, one blocking point and two notes each", () => {
         `review ${w} v2`).sort());
       for (const [i, w] of WHO.entries()) {
         expect((await review(r, w, 2, { touches: [OF[i]],
-          closes: [{ point: `p${i}-b`, how: "fixed" },
-            { point: `p${i}-n1`, how: "not-fixed" },
-            { point: `p${i}-n2`, how: "not-fixed" }],
+          closes: [{ point: `p${i}-b`, how: "fixed",
+            words: "Seen in this version." },
+            { point: `p${i}-n1`, how: "not-fixed",
+              words: "Seen in this version." },
+            { point: `p${i}-n2`, how: "not-fixed",
+              words: "Seen in this version." }],
           points: [point(`p${i}-n3`, "note", SUM)] })).ok).toBe(true);
       }
       const two = await env(r, 2);
@@ -130,7 +133,9 @@ describe("four reviewers, one blocking point and two notes each", () => {
       expect(said(await decide(r, 2, "pass"))).toMatch(/Record each open/);
       const items = open.map((p) => ({ item: p.text, owner:
         MAKER, due: "2026-12-20", point: p.id }));
-      expect((await decide(r, 2, "pass", items)).ok).toBe(true);
+      // the signer's own reason of version 1 is closed in its words
+      const got = await decide(r, 2, "pass", items, ["s1-1"]);
+      expect(got.ok, JSON.stringify(got)).toBe(true);
       const done = await env(r, 2);
       expect(done.status).toBe("signed-off");
       expect(done.openItems.length).toBe(12);
@@ -177,7 +182,8 @@ describe("a point kept not fixed twice", () => {
       for (const w of WHO) {
         const own = w === WHO[0];
         expect((await review(r, w, 2, { touches: [SUM],
-          ...(own ? { closes: [{ point: "k1", how: "not-fixed" }] }
+          ...(own ? { closes: [{ point: "k1", how: "not-fixed",
+            words: "Seen in this version." }] }
             : {}) })).ok).toBe(true);
       }
       expect((await env(r, 2)).reviews[0]!.verdict).toBe("change");
@@ -208,7 +214,8 @@ describe("a new blocking point with no ground", () => {
     await revise(r, 1, [SUM], ["g1", "s1-1"]);
     return r;
   };
-  const closes = [{ point: "g1", how: "fixed" }];
+  const closes = [{ point: "g1", how: "fixed",
+    words: "Seen in this version." }];
   it("is refused with the reason, and a note is allowed", async () => {
     const r = await later();
     const w = WHO[0]!;

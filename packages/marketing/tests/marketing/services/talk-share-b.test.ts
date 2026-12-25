@@ -31,9 +31,10 @@ describe("review point: the reviewer closes each point and note", () => {
       expect((await talks(r, "review-point")).map((t) => t.state))
         .toEqual(["answered", "answered"]);
       no(await review(r, 2, { closes: [{ point: "p-1",
-        how: "fixed" }] }), "p-2");
-      ok(await review(r, 2, { closes: [{ point: "p-1", how: "fixed" },
-        { point: "p-2", how: "fixed" }] }));
+        how: "fixed", words: "Seen in this version." }] }), "p-2");
+      ok(await review(r, 2, { closes: [{ point: "p-1", how: "fixed",
+        words: "Seen in this version." },
+        { point: "p-2", how: "fixed", words: "Seen in this version." }] }));
       expect((await talks(r, "review-point")).map((t) => t.state))
         .toEqual(["confirmed", "confirmed"]);
     });
@@ -49,7 +50,7 @@ describe("review point: the reviewer closes each point and note", () => {
       no(await signer("talk_close", { talk: t!.id, settled: true,
         words: "Fine." }), "not a talk of yours");
       ok(await review(r, 2, { closes: [{ point: "p-1",
-        how: "not-fixed" }] }));
+        how: "not-fixed", words: "Seen in this version." }] }));
       const [again] = await talks(r, "review-point");
       expect(again!.state).toBe("open");
       expect(await hold(r)).toContain(again!.id);
@@ -190,8 +191,8 @@ describe("return: the signer says of each reason", () => {
     no(await decide(r, 2, "return", { items: ["Say it again."] }),
       "s1-1");
     ok(await decide(r, 2, "return", { items: ["Say it again."], closes: [
-      { point: "s1-1", how: "not-fixed" },
-      { point: "s1-2", how: "fixed" }] }));
+      { point: "s1-1", how: "not-fixed", words: "Seen in this version." },
+      { point: "s1-2", how: "fixed", words: "Seen in this version." }] }));
     const by = Object.fromEntries((await talks(r, "return")).map(
       (t) => [t.question.split(":")[0], t.state]));
     expect(by).toMatchObject({ "s1-1": "open", "s1-2": "confirmed" });
@@ -203,9 +204,12 @@ describe("return: the signer says of each reason", () => {
     let open = ["s1-1"];
     for (let v = 2; v <= 4; v += 1) {
       ok(await decide(r, v, "return", { items: [`Still ${v}.`],
-        closes: open.map((point) => ({ point, how: "not-fixed" }))
-          .concat(v === 2 ? [{ point: "s1-2", how: "fixed" }] : [])
-          .concat(v > 2 ? [{ point: `s${v - 1}-1`, how: "fixed" }]
+        closes: open.map((point) => ({ point, how: "not-fixed",
+          words: "Seen in this version." }))
+          .concat(v === 2 ? [{ point: "s1-2", how: "fixed",
+            words: "Seen in this version." }] : [])
+          .concat(v > 2 ? [{ point: `s${v - 1}-1`, how: "fixed",
+            words: "Seen in this version." }]
             : []) }));
       if (v === 4) break;
       ok(await revise(r, v + 1, [...open, `s${v}-1`]));
@@ -230,7 +234,8 @@ describe("return: the signer says of each reason", () => {
     const maker = await seat(r, MAKER, "submit", 2);
     no(await maker("talk_close", { talk: t.id, settled: true,
       words: "Done." }), "not a talk of yours");
-    ok(await decide(r, 2, "pass"));
+    ok(await decide(r, 2, "pass", { closes: ["s1-1", "s1-2"].map((point) =>
+      ({ point, how: "fixed", words: "Seen in this version." })) }));
     expect((await talks(r, "return")).map((x) => x.state))
       .toEqual(["confirmed", "confirmed"]);
     expect(await hold(r)).toBeNull();
