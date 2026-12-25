@@ -1141,10 +1141,6 @@
    "files": ["tools/lib/stand-in-ask.mjs"]
   },
   {
-    "why": "code asks one specialist for a click cap: no agent answers",
-    "files": ["packages/host-prod/src/ads-bidder.ts"]
-  },
-  {
    "why": "reads a seat's verdict into the engine's moves for the channels",
    "files": ["packages/engine/src/marketing/talk-verdict.ts"]
   },
