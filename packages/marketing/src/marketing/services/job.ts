@@ -18,6 +18,7 @@ import { marketingOk, marketingRefuse, type MarketingAnswer }
 import type { MarketingCollection } from "../ports/collections";
 import type { MarketingStore, MarketingStoreOps } from "../ports/store";
 import { marketingLaunchProblems } from "./job-launch-gate";
+import { marketingTalkHold } from "./talks";
 
 /** What the job functions need: the Store and the time. */
 export type MarketingJobEnv = { store: MarketingStore; now: () => string;
@@ -87,6 +88,10 @@ async function appendIn(ops: MarketingStoreOps, now: () => string,
   if (!l.ok) return l;
   if (l.last?.kind === "closed" && !AFTER_CLOSE.includes(e.kind)) {
     return marketingRefuse("job-closed", "the job is closed");
+  }
+  if (e.kind === "closed" || e.kind === "delivered") {
+    const talks = await marketingTalkHold(ops, e.client, e.job);
+    if (talks !== null) return marketingRefuse("not-ready", talks);
   }
   if (e.kind === "closed" && job.record.kind === "website"
     && !e.silence) {
@@ -336,6 +341,8 @@ export function marketingCloseStep(env: Env, k: Key, by: By,
       return { refuse: "a blocking point is open" };
     }
     if (k.artifact === "website-launch" && verdict === "approved") {
+      const talks = await marketingTalkHold(tx, k.client, k.job);
+      if (talks !== null) return { refuse: talks };
       const p = await marketingLaunchProblems(tx, k.client, k.job,
         { stands: await env.stands?.(k.client, k.job) });
       if (p.length) return { refuse: `not live: ${p.join("; ")}` };

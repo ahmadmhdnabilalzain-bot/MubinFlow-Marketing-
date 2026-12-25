@@ -65,7 +65,8 @@ Promise<Ask | null> {
   if (!m) return null;
   const { u, c, root, job } = m;
   const g = await load<{ generateWith: (j: unknown,
-    a: (c: Record<string, unknown>) => Promise<unknown>) =>
+    a: (c: Record<string, unknown>) => Promise<unknown>,
+    ports: { folder: { job: string; root: string } }) =>
     Promise<{ held: boolean; content: string }> }>(
     "tools/lib/gen-loop-ports.mjs");
   // a seat's text is a generation (LEDGER 4ty): the five-step loop; held
@@ -77,7 +78,8 @@ Promise<Ask | null> {
       u.withUsage({ job, step: `${role}-${q.step}`, role, root,
         service: o.service }, () =>
         c.claudeAsk({ ...q, model: q.model as string,
-          system: q.system as string, task: q.task as string })));
+          system: q.system as string, task: q.task as string })),
+    { folder: { job, root } });
     if (r.held) throw new Error("review held (4ts): the draft is not final");
     return r.content;
   };

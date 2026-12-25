@@ -1,6 +1,7 @@
 // Runs the real copy step (websiteCopy) and the real return step
 // (returnedCopy) for the arabic-pass channel. The seats and the Arabic
 // gate are stand-ins; the order is made up.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -33,6 +34,7 @@ function world(said) {
     }
     return plain(spec);
   };
+  ctx.seat = counted(ctx.seat);
   const talk = () => {
     const file = fs.readdirSync(dir).find((f) => f.startsWith('talk-arabic'));
     return JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')).talks[0];
@@ -46,6 +48,7 @@ async function onReturn(document) {
   const seats = returnSeats(dir, () => {
     throw new Error('the writer run failed');
   });
+  seats.seat = counted(seats.seat);
   await assert.rejects(returnedCopy(ORDER, FACTS, returnedOf(document),
     seats), /writer run failed; talk arabic-pass:.*not confirmed/);
 }

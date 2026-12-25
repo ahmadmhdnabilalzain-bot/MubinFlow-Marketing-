@@ -1,4 +1,5 @@
 // Runs the real seat door (claudeAsk) for the open-talk channel.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { openTalkWorld } from '../lib/open-talk-testkit.mjs';
 import { folderTalkProblems } from '../lib/talk-gate.mjs';
@@ -25,10 +26,10 @@ export default async function probe() {
     if (c.task.includes('has answered')) throw new Error('lost run');
     return seats(true)(c);
   };
-  await assert.rejects(good.run(lost), /lost run/);
+  await assert.rejects(good.run(counted(lost)), /lost run/);
   const block = folderTalkProblems(good.dir);
-  await good.run(seats(true));
+  await good.run(counted(seats(true)));
   const never = openTalkWorld();
-  await never.run(seats(false));
+  await never.run(counted(seats(false)));
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

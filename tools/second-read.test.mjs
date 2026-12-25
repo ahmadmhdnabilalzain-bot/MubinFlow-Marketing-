@@ -50,18 +50,20 @@ async function lastReturn(name, choose, more, seen = () => {}, talkAsk) {
   assert.equal(r.code, 0, r.out);
   const order = read(file);
   seen(order);
+  // three rounds with the account manager, then the seat above returns it
+  // too: it is the final seat, and the second read is due.
   // the returns leave s1-1, s2-1 ...; each is answered once
-  const fixed = (v) => [v > 1 ? v - 1 : 0, v > 3 ? v - 2 : 0]
+  const fixed = (v) => [v > 1 ? v - 1 : 0, v > 4 ? v - 2 : 0]
     .filter((n) => n > 0)
     .map((n) => ({ point: `s${n}-1`, done: 'Put the open item right.' }));
   const make = (v) => submits(briefInput(order, 'for-review', v, fixed(v)));
   // a seat says of its own last reason whether it is settled: the
-  // account manager at v2, the final seat at v4
+  // account manager at v2 and v3, the final seat from its second return
   const back = (v) => signs('demo-bakery', BRIEF, 'return', v,
-    v % 2 === 0 ? [`s${v - 1}-1`] : []);
+    v === 1 || v === 4 ? [] : [`s${v - 1}-1`]);
   const asked = [];
   const session = inOrder(make(1), back(1), make(2), back(2), make(3),
-    back(3), ...more({ make, back,
+    back(3), make(4), back(4), ...more({ make, back,
       pass: (v) => signs('demo-bakery', BRIEF, 'pass', v,
         fixed(v).map((f) => f.point)) }));
   const b = await run(file, BRIEF, o, session, async (ask) => {
@@ -79,7 +81,7 @@ const reads = (o) => o.approvals.filter((a) => a.kind === 'second-read');
 
 test('another road: remade once and signed by the final seat', async () => {
   const b = await lastReturn('road', ROAD,
-    ({ make, pass }) => [make(4), pass(4), taken()]);
+    ({ make, pass }) => [make(5), pass(5), taken()]);
   assert.equal(b.code, 0, b.out);
   assert.equal(b.asked.length, 1);
   assert.equal(b.asked[0].seat, 'managing-director');
@@ -94,7 +96,7 @@ test('another road: remade once and signed by the final seat', async () => {
 
 test('a second stop files nothing and says so for the owner', async () => {
   const b = await lastReturn('stop', ROAD,
-    ({ make, back }) => [make(4), back(4)]);
+    ({ make, back }) => [make(5), back(5)]);
   assert.equal(b.code, 1);
   assert.match(b.out, /make-second-stop: managing-director/);
   assert.equal(b.asked.length, 1);
@@ -112,7 +114,7 @@ test('a second stop goes its rounds to a ruling both confirm', async () => {
       reasons: ['still says nobody is asked'] } : { words: 'Understood.' };
   };
   const b = await lastReturn('rounds', ROAD,
-    ({ make, back }) => [make(4), back(4)], () => {}, seat);
+    ({ make, back }) => [make(5), back(5)], () => {}, seat);
   const [talk] = b.order.talks;
   assert.equal(talk.state, 'confirmed', seen.join(' '));
   assert.ok(talk.turns.some((t) => t.kind === 'ruling'));
@@ -142,17 +144,18 @@ test('a maker that would repeat itself follows the road', async () => {
   // it changes its document only when its task carries the road
   const maker = (v) => session(async (r) => {
     const input = briefInput(order, 'for-review', v, v > 1
-      ? [1, 2, 3].filter((n) => n < v && n >= v - 2).map((n) =>
+      ? [1, 2, 3, 4].filter((n) => n < v
+        && n >= (v > 4 ? v - 2 : v - 1)).map((n) =>
         ({ point: `s${n}-1`, done: 'Put the open item right.' })) : []);
     followed = JSON.stringify(r).includes(ROAD.words);
     await submits(input).run(r);
   });
   // it passes only what followed
   const signer = (v) => session(async (r) => signs('demo-bakery', BRIEF,
-    followed ? 'pass' : 'return', v, followed ? ['s2-1', 's3-1'] : [])
+    followed ? 'pass' : 'return', v, followed ? ['s3-1', 's4-1'] : [])
     .run(r));
   const b = await lastReturn('follow', ROAD,
-    () => [maker(4), signer(4), taken()], (o) => { order = o; });
+    () => [maker(5), signer(5), taken()], (o) => { order = o; });
   assert.equal(b.code, 0, b.out);
   assert.equal(followed, true);
 });

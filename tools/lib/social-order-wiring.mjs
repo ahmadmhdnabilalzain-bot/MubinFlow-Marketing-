@@ -14,7 +14,7 @@ import { buyerReader } from './social-buyer.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
 import { socialSeams } from './social-order-seams.mjs';
 import { claudeAsk } from './claude-ask.mjs';
-import { orderTalks } from './talk-seat.mjs';
+import { channelSeat, orderTalks } from './talk-seat.mjs';
 import { loopWriter } from './social-loop.mjs';
 import { screenSeer } from './social-monitors.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
@@ -62,9 +62,8 @@ export async function socialOrderWiring({ records, profile = records,
   stranger = given ? undefined : strangerReader(claudeAsk),
   buyer = given ? undefined : buyerReader(claudeAsk),
   ideas = given ? undefined : ideaChooser(claudeAsk),
-  talkSeat = given ? undefined : async (task) => (await claudeAsk({ task,
-    system: '', files: [], step: 'review',
-    model: loopModels(loopConfig()).draft })).text,
+  talkSeat = given ? undefined
+    : channelSeat(claudeAsk, loopModels(loopConfig()).draft),
   // the parts of the buyer nobody gave: researched and drafted by the
   // marketing strategist (a test's own `positioner` stands in)
   positioner,
@@ -119,9 +118,9 @@ export async function socialOrderWiring({ records, profile = records,
       writeBrief(jobsRoot, o, brief, new Date().toISOString().slice(0, 10));
       const under = (role, step, fn) => withUsage({ job, step, order: o,
         role, service: 'social-content', root: jobsRoot }, fn);
-      const say = (role, step, task) => under(role, `social-talk-${step}`,
-        async () => (await claudeAsk({ task, system: '', files: [],
-          step: 'review', model })).text);
+      const say = (role, step, task, channel) => under(role,
+        `social-talk-${step}`,
+        () => channelSeat(claudeAsk, model)(task, channel));
       return under('marketing-strategist', 'social-positioning',
         () => drafter({ ask: claudeAsk, research, brief, say,
           ...orderTalks(base, c, o) })(asked));

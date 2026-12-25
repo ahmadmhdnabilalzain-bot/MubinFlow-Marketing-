@@ -331,7 +331,8 @@ export function buildMaker(deps = {}) {
     const gen = (t) => generateWith({ actions,
       id: `${ctx.jobNumber}:website-build:`
       + `${n += 1}`, kind: 'website', service: 'website', task: t,
-    visual: true }, asked, { config: deps.loop, look });
+    visual: true }, asked, { config: deps.loop, look,
+      folder: { job: ctx.jobNumber, root: deps.jobsRoot } });
     const final = path.join(dirOf(ctx.file), 'build');
     return inBuild(final, ctx, async (out, keep) => {
     const file = path.join(out, 'index.html');

@@ -1,5 +1,6 @@
 // Runs the real film script talk (settleScript): the creative director
 // reads as the buyer, the copywriter mends.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { scriptHolds, settleScript } from '../lib/social-film-script.mjs';
 
@@ -36,7 +37,8 @@ const run = ({ content, lost }) => {
     return { text: JSON.stringify(reading(content)) };
   };
   const write = async () => JSON.stringify(SCRIPT);
-  return { got, done: settleScript({ ask, write, brief: BRIEF, got }) };
+  return { got, done: settleScript({ ask: counted(ask),
+    write: counted(write), brief: BRIEF, got }) };
 };
 
 export default async function probe() {

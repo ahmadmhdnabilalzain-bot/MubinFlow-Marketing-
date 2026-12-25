@@ -16,13 +16,14 @@ export const SERVICE = 'social-content';
 
 /** One Claude call on still pictures and text: { text, costUsd }. */
 export function askClaude({ task, stills = [], system = '', root,
-  role = 'marketing-analyst', model = modelOfAgent(role) }) {
+  role = 'marketing-analyst', model = modelOfAgent(role), channel }) {
   const files = stills.map((f) => ({ name: path.basename(f),
     bytes: new Uint8Array(fs.readFileSync(f)) }));
   return withUsage({ actions: ACTIONS,
     job: JOB, step: 'social-study',
     role, service: SERVICE,
-    ...(root ? { root } : {}) }, () => claudeAsk({ work: 'research-dossier',
+    ...(root ? { root } : {}) }, () => claudeAsk({
+    ...(channel ? { channel } : { work: 'research-dossier' }),
     model, system, task, files }));
 }
 

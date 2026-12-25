@@ -1,5 +1,6 @@
 // Runs the real build-match step for the build-compare channel: the seat
 // compares the builder's page, a repair answers, the next look confirms.
+import { counted } from './calls.mjs';
 import '../lib/open-hold-for-tests.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -47,7 +48,8 @@ function step(w, verdict, maker) {
       records: [...o.records, read(rec)] }));
   } };
   return buildMatchStep({ file: w.file, jobNumber: 'J1', flow,
-    maker: maker ?? built, deps: { ask: seat(verdict), jobsRoot: w.dir,
+    maker: counted(maker ?? built),
+    deps: { ask: counted(seat(verdict)), jobsRoot: w.dir,
       loop: config(false), capture: (from, to) => {
         put(to, `shot of ${fs.readFileSync(path.join(from,
           'index.html'))}`);

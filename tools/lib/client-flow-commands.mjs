@@ -27,8 +27,8 @@ const hostLog = async (file, order, actor, what, id, text) => {
 };
 
 /** The live model call: one metered Sonnet call under the job number. */
-export function liveAsk(job, service) {
-  return async ({ seat, system, task, model }) => {
+export function liveAsk(job, service, send) {
+  return async ({ seat, system, task, model, channel, work }) => {
     const { withUsage } = await import('./usage.mjs');
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { chatAsk } = await import('./gen-loop-chat.mjs');
@@ -37,11 +37,14 @@ export function liveAsk(job, service) {
     // the call names its service, or the door refuses it (4tz)
     const talk = chatAsk((a) => withUsage({ actions: ACTIONS,
       job, step: `client-talk-${
-      a.step ?? 'ask'}`, role: seat, service }, () => claudeAsk(a)),
+      a.step ?? 'ask'}`, role: seat, service }, () => (send ?? claudeAsk)(a)),
     { services: [].concat(service ?? []),
       usage: { job, role: seat, service } });
-    // a manager who rules on a talk is asked at its own model
-    return talk({ model: model ?? modelOfAgent(seat), system, task });
+    // a manager who rules on a talk is asked at its own model, and
+    // the caller's own name of the call goes with it
+    return talk({ ...(channel ? { channel } : {}),
+      ...(work ? { work } : {}),
+      model: model ?? modelOfAgent(seat), system, task });
   };
 }
 

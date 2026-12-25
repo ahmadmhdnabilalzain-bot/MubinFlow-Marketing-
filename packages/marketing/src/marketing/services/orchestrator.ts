@@ -18,6 +18,7 @@ import type { MarketingMeter } from "./meter";
 import {
   marketingCollect, marketingWalk, type MarketingWalkEnv,
 } from "./orchestrator-walk";
+import { marketingTalkTurns } from "./talk-turns-run";
 import type { MarketingToolHostFactory } from "./toolhost";
 
 /** Why the orchestrator refused. */
@@ -100,7 +101,7 @@ export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
   } catch {
     const bad = async (_input: unknown) => marketingRefuse(
       "internal-error" as const, "the options cannot be read");
-    return { runClient: bad, takeUp: bad };
+    return { runClient: bad, takeUp: bad, talkTurns: bad };
   }
   return {
     /** Walks one client and period until every step open waits for a
@@ -113,6 +114,10 @@ export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
         return marketingWalk(env, p.value.client, p.value.period);
       }, marketingRefuseInternal);
     },
+    /** Runs the talk turns that run unpaid, whatever the period. */
+    talkTurns: async (client: string) => marketingSafely(async () =>
+      marketingOk({ walk: await marketingTalkTurns(env, client) }),
+    marketingRefuseInternal),
     /** Keeps the runs placed earlier and since ended, for a client
      * and period; how many were taken up. */
     takeUp: async (input: unknown) => {

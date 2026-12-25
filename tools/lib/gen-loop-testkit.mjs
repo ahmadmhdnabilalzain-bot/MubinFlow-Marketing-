@@ -12,7 +12,9 @@ export const job = (over = {}) => ({ id: "job-1", kind: "text",
 
 /** The loop's config with the hold set as the test needs. */
 export const config = (held, over = {}) => ({ ...loopConfig(),
-  stubPool: loopConfig().testStubPool, reviewHold: { held }, ...over });
+  stubPool: loopConfig().testStubPool, reviewHold: { held },
+  // a test's fake run outlives nothing (no shipped config says so)
+  unfiled: true, ...over });
 
 /** A review call that judges a made thing, not a written sheet. */
 export const isJudge = (c) => String(c.task).includes(

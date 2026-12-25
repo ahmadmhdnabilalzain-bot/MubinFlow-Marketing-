@@ -22,19 +22,19 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 664 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
-2026-12-24, 2026-12-25.
+Ingest journal: 637 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+2026-12-24.
 
 ## What it includes
 
-3602 sources, 19159 KB.
+3602 sources, 19161 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 236 KB |
-| craft | 900 | 5986 KB |
+| craft | 900 | 5987 KB |
 | taste | 141 | 393 KB |
-| studies | 2247 | 10936 KB |
+| studies | 2247 | 10937 KB |
 | review-bar | 250 | 1378 KB |
 | order-steps | 34 | 230 KB |
 
@@ -47,8 +47,8 @@ Ingest journal: 664 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10661 KB) are common to every service and copied into this one;
-1476 (6937 KB) are shared with some services; 330 (1587 KB) are this service's
+1796 sources (10660 KB) are common to every service and copied into this one;
+1476 (6937 KB) are shared with some services; 330 (1588 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 338 KB | 86535 |
-| review | 259 KB | 66286 |
-| plan | 213 KB | 54622 |
-| study | 501 KB | 128360 |
-| all | 209 KB | 53514 |
+| make | 339 KB | 86751 |
+| review | 259 KB | 66313 |
+| plan | 214 KB | 54661 |
+| study | 502 KB | 128630 |
+| all | 209 KB | 53535 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -96,14 +96,14 @@ Left out of the pool on purpose:
 - sample data, art or asset records for pages and templates (7)
 - generated from the packs: the packs are in the pool (1)
 - the lead's hand-over file, not guidance for making (1)
-- the owner's plans: read by the lead, quoted in the ledger (2)
+- the owner's plans: read by the lead, quoted in the ledger (3)
 - the ledger's side files: the ledger itself is carried (2)
 
 ## Context size
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 386256 | 96564 |
+| stable door prefix (cached) | 386405 | 96601 |
 | pack list after it | 462 | 116 |
 
 By size, 93.4 per cent of a call is the stable prefix, which a warm call reads

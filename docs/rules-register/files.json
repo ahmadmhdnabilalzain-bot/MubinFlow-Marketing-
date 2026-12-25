@@ -26884,17 +26884,17 @@
   },
   {
    "id": "packages/engine/src/marketing/talks.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// refuse. Silence, time or a finished task is never a ",
-    "confirmation. ⏎ * the two is at the top. Never a person: ",
+    "confirmation. A ⏎ * the two is at the top. Never a person: ",
     "every seat is an agent. */"
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/talks-resume.test.ts",
-    "packages/engine/tests/marketing/talks.test.ts"
+    "packages/engine/tests/marketing/review-talk-top.test.ts",
+    "packages/engine/tests/marketing/talks-resume.test.ts"
    ]
   },
   {
@@ -31880,7 +31880,7 @@
    "evidence": [
     "packages/marketing/tests/marketing/services/m2a-return.test.ts",
     [
-     "packages/marketing/tests/marketing/services/talk-share-a",
+     "packages/marketing/tests/marketing/services/review-talks",
      ".test.ts"
     ]
    ]
@@ -32675,12 +32675,28 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/talks-a.ts",
+   "id": "packages/marketing/src/marketing/services/talk-turns-run.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
+    "// for a later day, and its intake talk must not wait with ",
+    "it."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/talks-a.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
     "/** One talk for each order that uses the version, so one ",
-    "order never"
+    "order never ⏎ /** Why the rows of a hand-in do not speak ",
+    "for each document used. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32736,6 +32752,26 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/talks-take-up.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// an ended, cancelled or finished task never ends or ",
+    "strands a talk."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/review-talk-",
+     "cancel.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/review-talk-",
+     "left.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/talks.ts",
    "rules": 1,
    "kinds": "all",
@@ -32743,11 +32779,16 @@
     "* refuses delivery, or null. A talk that tells no order ",
     "holds every"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/review-talk-",
+     "launch.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/review-talk-",
+     "resubmit.test.ts"
+    ]
    ]
   },
   {
@@ -35848,22 +35889,6 @@
    ]
   },
   {
-   "id": "packages/package-plan/src/live.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// `ANTHROPIC_API_KEY` is never read). The reply must be ",
-    "one JSON ⏎ // reply is asked again with the faults, at ",
-    "most twice more."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/package-plan/src/mix.ts",
    "rules": 1,
    "kinds": "all",
@@ -36712,6 +36737,21 @@
    ]
   },
   {
+   "id": "packages/queue/src/resume.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* is asked for itself: a yes for one unit never frees ",
+    "another. Says how"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/queue/src/vendor-data.ts",
    "rules": 2,
    "kinds": "all",
@@ -37227,7 +37267,7 @@
    "check": "code",
    "evidence": [
     "packages/runner/tests/council-host.test.ts",
-    "packages/runner/tests/tool-subsets.test.ts"
+    "packages/runner/tests/talk-turn.test.ts"
    ]
   },
   {
@@ -44704,7 +44744,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/audit-search.test.ts",
-    "packages/worker-service/tests/round2-locks.test.ts"
+    "packages/worker-service/tests/review-talk-hold.test.ts"
    ]
   },
   {
@@ -44764,7 +44804,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/audit-search.test.ts",
-    "packages/worker-service/tests/round2-locks.test.ts"
+    "packages/worker-service/tests/review-talk-hold.test.ts"
    ]
   },
   {
@@ -45296,8 +45336,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/round2-steps.test.ts",
-    "packages/worker-service/tests/stops.test.ts"
+    "packages/worker-service/tests/review-talk-hold.test.ts",
+    "packages/worker-service/tests/round2-steps.test.ts"
    ]
   },
   {

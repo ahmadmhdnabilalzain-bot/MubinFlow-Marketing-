@@ -1,5 +1,5 @@
 // One channel of each kind of talk file, run in a process that may stop
-// for real. `node --import tsx talk-crash-kit.mjs <kind> <dir> <stop>`:
+// for real. `node --import tsx talk-crash-run.mjs <kind> <dir> <stop>`:
 // the seat call named `stop` exits the process before it answers. Every
 // seat call is logged to <dir>/calls.log. No model is called.
 import fs from 'node:fs';
@@ -18,8 +18,8 @@ const work = () => (fs.existsSync(at('work.txt'))
   ? fs.readFileSync(at('work.txt'), 'utf8') : 'v1');
 
 async function record() {
-  const { settleWishes } = await import('./wish-checks.mjs');
-  const { heldFile } = await import('./talk-say.mjs');
+  const { settleWishes } = await import('../lib/wish-checks.mjs');
+  const { heldFile } = await import('../lib/talk-say.mjs');
   await settleWishes({ t: 'bad' }, { id: 'w/1',
     held: heldFile(at('talks', 'wish.json')),
     say: async () => { throw new Error('no ruling is due'); },
@@ -34,7 +34,7 @@ async function record() {
 }
 
 async function judge() {
-  const { judgeTalk, talksAt } = await import('./judge-talk.mjs');
+  const { judgeTalk, talksAt } = await import('../lib/judge-talk.mjs');
   const { talks, save } = talksAt(at('talks', 'judge.json'));
   await judgeTalk(talks, { base: 'j/1', channel: 'pair-judge',
     opener: 'creative-director', answerer: 'copywriter', about: 'words',
@@ -52,7 +52,7 @@ async function judge() {
 const ORDER = { orderId: 'O-1', talks: [] };
 
 async function order() {
-  const { reviewTalk, composedTalk } = await import('./picture-talk.mjs');
+  const { reviewTalk, composedTalk } = await import('../lib/picture-talk.mjs');
   const file = at('order.json');
   if (!fs.existsSync(file)) {
     fs.writeFileSync(file, JSON.stringify(ORDER));
@@ -81,8 +81,8 @@ const ideas = (tag) => ({ ideas: [1, 2, 3, 4].map((n) => ({
   opens: { who: 'buyer', at: 'workplace' } })) });
 
 async function idea() {
-  const { ideaChooser } = await import('./social-ideas-first.mjs');
-  const { fileTalks } = await import('./talk-seat.mjs');
+  const { ideaChooser } = await import('../lib/social-ideas-first.mjs');
+  const { fileTalks } = await import('../lib/talk-seat.mjs');
   const ask = async ({ task }) => {
     if (task.includes('<ideas>')) {
       paid(task.includes('again line') ? 'confirm' : 'open');
@@ -99,9 +99,9 @@ async function idea() {
 }
 
 async function loop() {
-  const { generate } = await import('./gen-loop.mjs');
-  const kit = await import('./gen-loop-testkit.mjs');
-  const { withUsage } = await import('./usage.mjs');
+  const { generate } = await import('../lib/gen-loop.mjs');
+  const kit = await import('../lib/gen-loop-testkit.mjs');
+  const { withUsage } = await import('../lib/usage.mjs');
   let mends = 0;
   const log = fs.existsSync(at('calls.log'))
     ? fs.readFileSync(at('calls.log'), 'utf8') : '';
@@ -133,7 +133,7 @@ async function loop() {
 }
 
 async function open() {
-  const { openTalkWorld } = await import('./open-talk-testkit.mjs');
+  const { openTalkWorld } = await import('../lib/open-talk-testkit.mjs');
   const world = openTalkWorld(DIR);
   await world.run(({ agent, task }) => {
     if (agent !== 'copywriter') {

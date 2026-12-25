@@ -17812,8 +17812,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/rules-u06.test.mjs",
-    "packages/package-plan/tests/live.test.ts"
+    "tools/rules-u06.test.mjs"
    ],
    "kinds": "all"
   },

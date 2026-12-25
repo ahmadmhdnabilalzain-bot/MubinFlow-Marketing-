@@ -124,7 +124,8 @@ async function generated(a, system, task, d = {}) {
     id: `${a.job}:${a.step}`, kind: "text",
     service, task }, (c) => oneCall(a, { ...c,
     step: `${a.step}-${c.step}` }),
-  { config: d.config ?? cfg });
+  { config: d.config ?? cfg,
+    folder: { job: a.job, root: process.env.MF_JOBS_ROOT } });
   fs.writeFileSync(`${a.out}.loop.json`, JSON.stringify(r.record, null, 1));
   return r;
 }

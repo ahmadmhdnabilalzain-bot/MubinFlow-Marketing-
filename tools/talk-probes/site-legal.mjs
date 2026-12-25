@@ -1,5 +1,6 @@
 // Runs the real legalChanges for the site-legal channel: the Arabic
 // editor's proposed edit, read by the writer of the copy.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -26,7 +27,7 @@ const verdict = (settled) => (items) => ({ verdicts: items.map(({ id }) =>
     : 'The sentence does not read well yet.' })) });
 
 async function run(read) {
-  const ctx = { order: {}, seat: seat(read),
+  const ctx = { order: {}, seat: counted(seat(read)),
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'talk-legal-')) };
   return { ctx, done: legalChanges(ctx, facts) };
 }

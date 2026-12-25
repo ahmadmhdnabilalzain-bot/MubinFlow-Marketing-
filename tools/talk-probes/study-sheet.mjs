@@ -1,6 +1,7 @@
 // Runs the real report step of the profile study (studyReport): the
 // video reader's sheets go to the analyst, who takes them in the report
 // call or has the reels watched again.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -25,7 +26,8 @@ function run({ takes, lost }) {
     return { text: `The report.\nSHEETS: ${JSON.stringify({ settled,
       words: settled ? 'I report from these.' : 'What is the hook?' })}` };
   };
-  const done = studyReport({ dir, sheets, claude, stills: [],
+  const done = studyReport({ dir, stills: [],
+    sheets: counted(sheets), claude: counted(claude),
     task: (parts) => `report on ${parts[0].text}` });
   const talks = () => JSON.parse(fs.readFileSync(
     path.join(dir, 'talks.json'), 'utf8'));

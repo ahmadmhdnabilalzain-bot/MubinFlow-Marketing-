@@ -111,3 +111,31 @@ describe("the reader's point is told to the writer and confirmed", () => {
     }
   });
 });
+
+describe("the ad talk closes only on the reader's own words", () => {
+  /** Stops "best"; passes the rest, with no why `empty` times over. */
+  const mute = (empty: number) => {
+    const base = reader().read;
+    let left = empty;
+    const read: PanelRead = async (q) => {
+      const r = await base(q);
+      if (q.material.includes("best") || left <= 0) return r;
+      left -= 1;
+      return { ...r, why: "" };
+    };
+    return read;
+  };
+  it("reads again when a pass comes with no words", async () => {
+    const d = door([BAD, GOOD], mute(4));
+    await d.preview.show(C, ORDER, PLAN);
+    const [t] = await d.talks();
+    expect(turns(t!, "confirm")[0]!.text).toContain("plain");
+  });
+  it("stays unconfirmed when the words never come", async () => {
+    const d = door([BAD, GOOD], mute(99));
+    await expect(d.preview.show(C, ORDER, PLAN))
+      .rejects.toThrow(/no words of its own/);
+    const [t] = await d.talks();
+    expect(t!.state).toBe("answered");
+  });
+});

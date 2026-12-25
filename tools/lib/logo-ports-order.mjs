@@ -52,7 +52,7 @@ export function routeWriter({ job, orderFile, onAnswer, dir,
         if (dir) roundMeter(dir)('calls');
         const { text: system } = buildSystem('logo-designer');
         return ask({ ...c, system: `${system}\n\n${c.system}` });
-      }));
+      }), { folder: dir && { dir } });
     if (r.held) {
       throw new Error('logo routes: review held (4ts); the draft is not '
         + 'final');
@@ -107,9 +107,10 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
   const ask = orderAsk(call, orderFile);
   const at = path.join(dir, 'brief-talks.json');
   const { talks, save } = talksAt(at);
+  fs.mkdirSync(jobDir, { recursive: true });
   return () => writeBrief({ id: `${job}:logo-brief`, facts, agents: AGENTS,
     talks, save,
-    generate: generateWith,
+    generate: generateWith, folder: { dir: jobDir },
     write: (c) => metered(`logo-brief-${c.step}`, 'client-onboarding',
       () => ask(c)),
     seat: (q, doc) => {

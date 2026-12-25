@@ -88,8 +88,9 @@ function pictureLoop(k, direction, ask, d) {
   (c) => withUsage({ actions: ACTIONS,
     job: JOB, step: step(c.step), role:
     'graphic-designer' }, () => ask(c)),
-  { config: d.config, render: ({ plan, stage, planId }) => imageOf(plan,
-    step(`render-${stage}`), d, planId) });
+  { config: d.config, folder: { job: JOB, root: process.env.MF_JOBS_ROOT },
+    render: ({ plan, stage, planId }) => imageOf(plan,
+      step(`render-${stage}`), d, planId) });
 }
 
 export async function main() {

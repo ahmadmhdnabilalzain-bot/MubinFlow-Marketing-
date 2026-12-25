@@ -2,6 +2,7 @@
 // knows which agent is calling and when, so no input names either.
 import { z } from "zod";
 import { IsoDate, Money, Timestamp, text } from "./primitives";
+import { MarketingUsedRows } from "./marketing-used";
 import { MarketingEnvelope } from "./marketing-envelope";
 import { MarketingPeriod, MarketingRef } from "./marketing-fields";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
@@ -155,6 +156,7 @@ function checkSubmit(
 
 /** The host stores a document as a draft or puts it in review, never more. */
 export const MarketingArtifactSubmitInput = z.strictObject({
+  used: MarketingUsedRows,
   document: z.strictObject({
     envelope: MarketingEnvelope,
     body: z.record(z.string(), z.unknown()),
@@ -168,6 +170,7 @@ export type MarketingArtifactSubmitInput =
  * `artifact_submit`, taken loosely so that the host can tell every
  * fault of its shape with every other fault, in one answer. */
 export const MarketingArtifactCheckInput = z.strictObject({
+  used: MarketingUsedRows,
   document: z.unknown(),
   as: SubmitAs,
 });
@@ -177,6 +180,7 @@ export type MarketingArtifactCheckInput =
 /** A field-level repair of the draft last sent (4xx): only the faulted
  * paths travel, and the host checks or submits the patched document. */
 export const MarketingArtifactPatchInput = z.strictObject({
+  used: MarketingUsedRows,
   client,
   // bound: id
   artifact: z.string().min(1).max(80),
@@ -195,6 +199,7 @@ export type MarketingArtifactPatchInput =
  * and the closing of its own earlier blocking points. The verdict
  * follows from them; one given must agree with them. */
 export const MarketingReviewRecordInput = z.strictObject({
+  used: MarketingUsedRows,
   client,
   ref: MarketingRef,
   verdict: z.enum(["agree", "change", "object"]).optional(),
@@ -222,6 +227,7 @@ export type MarketingReviewRecordInput =
 
 /** The host records the calling agent's pass or return as signer. */
 export const MarketingSignoffDecideInput = z.strictObject({
+  used: MarketingUsedRows,
   client,
   ref: MarketingRef,
   kind: z.enum(["sign-off", "approval", "release"]),
@@ -271,6 +277,7 @@ function checkPayload(v: Request, ctx: Ctx) {
  * only for a class that carries none (a show of a document, named by
  * `ref`) and for a post already stored, named by `post`. */
 export const MarketingReleaseRequestInput = z.strictObject({
+  used: MarketingUsedRows,
   client,
   action: MarketingActionClassId,
   summary: note,
@@ -293,6 +300,7 @@ export type MarketingReleaseRequestInput =
 
 /** The host updates the status of one of the calling agent's tasks. */
 export const MarketingTaskUpdateInput = z.strictObject({
+  used: MarketingUsedRows,
   client,
   task: text(1, 120),
   status: z.enum(["started", "blocked", "done", "cancelled"]),

@@ -14,6 +14,7 @@ import { seatsOf } from './concept-cards.mjs';
 import { BUILT_ON_PICK } from './order-wiring.mjs';
 import { PAIR }
   from './claude-pair.mjs';
+import { gateShelf } from './talk-shelf.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
@@ -130,7 +131,8 @@ export function liveGate({ root, jobNumber, jobsRoot }) {
       second: seat('arabic-second', 'arabic-editor', rt.second),
       writer: seat('writer', 'copywriter', rt.editor),
       ruler: seat('ruler', 'creative-director',
-        g.marketingRulerModel(runtime)) });
+        g.marketingRulerModel(runtime)),
+      talks: gateShelf(jobsRoot, job) });
     const models = [...new Set(r.record.rounds.flatMap((x) => x.reviews
       .map((v) => v.model)))];
     return { approved: r.approved, models, lines: r.lines, heldBecause:

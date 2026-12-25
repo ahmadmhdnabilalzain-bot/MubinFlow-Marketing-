@@ -1,4 +1,5 @@
 // Runs the real refusal by a client's wish for the wish-check channel.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { settleWishes, wishFaults } from '../lib/wish-checks.mjs';
 import { talkProblems } from '../lib/talks.mjs';
@@ -14,18 +15,20 @@ const check = (w) => wishFaults([SEE], w);
 /** `takes(n)`: whether the writer's n-th mend keeps the wish. */
 const run = (takes, held) => {
   let n = 0;
-  return settleWishes(BAD, { id: 'o1/wish', check, say, held,
-    mend: async () => (takes(++n) ? GOOD : BAD) });
+  return settleWishes(BAD, { id: 'o1/wish', check, held,
+    say: counted(say),
+    mend: counted(async () => (takes(++n) ? GOOD : BAD)) });
 };
 
 export default async function probe() {
   const lost = {};
   let n = 0;
-  await assert.rejects(settleWishes(BAD, { id: 'o1/wish', say, held: lost,
+  await assert.rejects(settleWishes(BAD, { id: 'o1/wish',
+    say: counted(say), held: lost,
     check: (w) => {
       if (n++) throw new Error('the judge run failed');
       return check(w);
-    }, mend: async () => GOOD }), /judge run failed/);
+    }, mend: counted(async () => GOOD) }), /judge run failed/);
   const good = {};
   await run(() => true, good);
   // the fourth mend, made on the ruling, is the first that keeps it

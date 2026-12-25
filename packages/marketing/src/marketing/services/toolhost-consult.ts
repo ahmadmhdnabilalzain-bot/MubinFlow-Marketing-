@@ -134,6 +134,10 @@ async function open(tx: Tx, env: MarketingToolEnv, i: MarketingConsultInput,
   const { run } = env;
   const t = await tx.get(run.client, "task", run.task.id);
   if (!t.ok) return marketingRefuse("store-failed", "no task");
+  if (t.record.state === "cancelled") {
+    return marketingRefuse("already-decided", "a cancelled task opens "
+      + "no talk");
+  }
   const from = await lineage(tx, run.task);
   const ns = await numbers(tx, env, to.length);
   const ids = ns.map((n) => idOf(run.client, run.task.id, n));

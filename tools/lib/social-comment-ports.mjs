@@ -55,9 +55,9 @@ export function commentPorts({ records, profile = records, ask, briefOf,
   // the reader and the maker of a talk are each metered as themselves
   const seat = (client, role, step, o) => (r) => metered(client,
     r.role ?? role, step, o, () => ask(r));
-  const talkSay = (c, o) => async (role, step, task) => (await seat(c, role,
-    `social-talk-${step}`, o)({ model, system: '', task, step: 'make' }))
-    .text;
+  const talkSay = (c, o) => async (role, step, task, channel) => (await seat(
+    c, role, `social-talk-${step}`, o)({ channel, model, system: '', task,
+    step: 'make' })).text;
   const readOne = async (row) => {
     const told = row.order
       ? await briefOf(row.client, row.order).catch(() => ({})) : {};
@@ -111,7 +111,7 @@ export function commentPorts({ records, profile = records, ask, briefOf,
       ask: seat(c, 'creative-director', 'wish-check', o) }),
     // the seats of the talk about a refused piece
     wishSay: (c, o) => seatSay((r) => metered(c, r.role, 'wish-check', o,
-      () => ask(r))),
+      () => ask(r)), 'wish-check'),
     watchFor: () => judgeNotes(records, 'social'),
   };
 }

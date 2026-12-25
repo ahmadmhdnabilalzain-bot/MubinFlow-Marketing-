@@ -124,8 +124,9 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id) {
     return (got.facts ?? []).map((f) => factOf(f, leftOut, doc, kind))
       .filter(Boolean);
   };
-  const call = async (role, system, extra) => jsonOf((await ask({ role,
-    system, task: task(name, chunk, extra, about) })).text);
+  const call = async (role, system, extra) => jsonOf((await ask({
+    channel: 'document-sheet', role, system,
+    task: task(name, chunk, extra, about) })).text);
   const shown = (sheet) => `\n\n[THE SHEET]\n${sheet.map(lineOf)
     .join('\n')}\n[END SHEET]`;
   // a sheet already paid for is taken up, not written again

@@ -26,12 +26,12 @@ Ingest journal: 370 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-2106 sources, 12711 KB.
+2106 sources, 12712 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 208 KB |
-| craft | 945 | 6417 KB |
+| craft | 945 | 6418 KB |
 | taste | 41 | 131 KB |
 | studies | 814 | 4386 KB |
 | review-bar | 257 | 1423 KB |
@@ -46,7 +46,7 @@ Ingest journal: 370 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10661 KB) are common to every service and copied into this one;
+1796 sources (10660 KB) are common to every service and copied into this one;
 215 (1358 KB) are shared with some services; 95 (708 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -67,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 304 KB | 77867 |
-| review | 220 KB | 56300 |
-| plan | 183 KB | 46919 |
-| study | 288 KB | 73762 |
-| all | 181 KB | 46233 |
+| make | 305 KB | 77971 |
+| review | 220 KB | 56321 |
+| plan | 183 KB | 46938 |
+| study | 289 KB | 73888 |
+| all | 181 KB | 46252 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -95,14 +95,14 @@ Left out of the pool on purpose:
 - sample data, art or asset records for pages and templates (7)
 - generated from the packs: the packs are in the pool (1)
 - the lead's hand-over file, not guidance for making (1)
-- the owner's plans: read by the lead, quoted in the ledger (2)
+- the owner's plans: read by the lead, quoted in the ledger (3)
 - the ledger's side files: the ledger itself is carried (2)
 
 ## Context size
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 283510 | 70878 |
+| stable door prefix (cached) | 283586 | 70897 |
 | pack list after it | 462 | 116 |
 
 By size, 91.2 per cent of a call is the stable prefix, which a warm call reads

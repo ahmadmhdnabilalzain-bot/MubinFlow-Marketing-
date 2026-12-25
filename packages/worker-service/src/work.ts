@@ -4,7 +4,7 @@
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { marketingDayPeriodKey } from "@payroll/contract";
 import {
-  marketingPeriodAt, marketingReadView, marketingStepsOf,
+  marketingPeriodAt, marketingReadView, marketingConsultSteps, marketingStepsOf,
   marketingTriggers,
   type MarketingView,
 } from "@payroll/marketing/marketing";
@@ -38,8 +38,10 @@ export async function readWork(ports: ServicePorts, client: string,
   const trig = await marketingTriggers(ports.store, v.view);
   const s = marketingStepsOf(v.view, trig);
   if (!s.ok) return { ok: false, message: s.message };
+  // a talk still open is work, whatever period it began in
+  const talks = await marketingConsultSteps(ports.store, client, period);
   return { ok: true, work: { client, period, view: v.view,
-    agent: s.steps.filter(isAgent),
+    agent: [...s.steps.filter(isAgent), ...talks.filter(isAgent)],
     waiting: s.steps.filter((x) => !isAgent(x)) } };
 }
 

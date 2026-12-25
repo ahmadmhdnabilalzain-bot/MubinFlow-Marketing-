@@ -19,6 +19,8 @@ import { fakeCommand } from './lib/open-talk-testkit.mjs';
 import { factsOf, readBack } from './lib/read-back.mjs';
 import { pageOf } from './lib/readback-testkit.mjs';
 import { screenChoiceCommand } from './lib/screen-choice-command.mjs';
+import { barFor } from './lib/sector-bar.mjs';
+import { withOrderFile } from './lib/sector-bar-door.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
 import { withUsage } from './lib/usage.mjs';
 import { interactionStep } from './lib/website-interaction.mjs';
@@ -138,3 +140,37 @@ test('the idea and buyer seats are named', async () => {
     door: async (_s, _r, fn) => fn() });
   named(d, 'stranger-buyer');
 });
+
+test("the screen choice's own asker names its talk at the real door",
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'choice-door-'));
+    fs.mkdirSync(path.join(dir, 'a'));
+    fs.mkdirSync(path.join(dir, 'docs'));
+    fs.writeFileSync(path.join(dir, 'a/x.png'), 'x');
+    const brief = path.join(dir, 'brief.json');
+    fs.writeFileSync(brief, JSON.stringify({ body: { offerAndSalesProcess:
+      { heroStock: [{ product: 'M - A', inStock: true }] } } }));
+    const order = { services: ['website'], sector: 'software',
+      records: [{ artifact: 'client-brief', files: [brief] }] };
+    const file = path.join(dir, 'order.json');
+    fs.writeFileSync(file, JSON.stringify(order));
+    const seen = [];
+    // a checking seat owes yes or no, so this answer does for both
+    const met = `\n<bar>\n${barFor(order).points.map((p) =>
+      `${p.id}: yes - seen plainly on the screen`).join('\n')}\n</bar>`;
+    useSpawn(fakeCommand(() => JSON.stringify({ settled: true, words: 'ok',
+      views: ['x'], says: 's', verdict: 'right' }) + met, seen, 'choice'));
+    const was = process.env.MF_JOBS_ROOT;
+    process.env.MF_JOBS_ROOT = dir;
+    try {
+      // as tools/visual-flow.mjs runs it
+      await withOrderFile(file, () => screenChoiceCommand(file,
+        { 'screens-dir': dir, paid: true, 'job-number': 'INT-choice' },
+        { read: () => order }));
+    } finally {
+      useSpawn(null);
+      if (was === undefined) delete process.env.MF_JOBS_ROOT;
+      else process.env.MF_JOBS_ROOT = was;
+    }
+    assert.ok(seen.length > 0, 'the real door was reached');
+  });

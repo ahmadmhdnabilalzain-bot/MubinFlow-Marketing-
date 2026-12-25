@@ -1,5 +1,6 @@
 // Runs the real step (pageReviewStep) for the page-review channel. The
 // judge and the walks are stand-ins; the order and its builds are made up.
+import { counted } from './calls.mjs';
 import '../lib/open-hold-for-tests.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -58,7 +59,7 @@ function world() {
     jobsRoot: dir, walk: async () => ({ main: [mine], phone: [mine] }),
     frames: (row, studies) => studies.filter((s) => s.store).map((s) =>
       ({ name: s.store, sheets: { main: [sheet], phone: [sheet] } })),
-    ask: ask(ours, lost), fileVerdict: async () => {} } });
+    ask: counted(ask(ours, lost)), fileVerdict: async () => {} } });
   return { run, build, read, calls };
 }
 

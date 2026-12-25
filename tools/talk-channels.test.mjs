@@ -48,6 +48,9 @@ const FORMS = {
   'packages/x/src/k.ts': 'await tx.create(client, "task", task);',
   'packages/x/src/l.ts': 'const host = tools.forRun({ client });',
   'packages/x/src/m.ts': "import { modelAsk } from './model-ask';",
+  'tools/n.mjs': "spawn('node', [path.join(root, 'tools/claude-seat.mjs')]);",
+  'tools/o.mjs': "await geminiFetch(url, init);",
+  'tools/p.mjs': "const r = await throughDoor(url);",
 };
 
 test('each form of reaching an agent is found where planted', () => {
@@ -69,9 +72,15 @@ test('a row with no confirmation is refused', () => {
     `${bad.channels[0].id}: no confirm`));
 });
 
-test('only the live onboarding talk goes up before round three', () => {
+test('a row with no rounds says why', () => {
+  const bad = structuredClone(LIST);
+  delete bad.channels.find((r) => r.id === 'override').roundsWhy;
+  assert.ok(listFaults(bad, ROOT).includes('override: bad rounds'));
+});
+
+test('only two rows differ from three rounds, each by name', () => {
   assert.deepEqual(LIST.channels.filter((r) => r.rounds !== undefined)
-    .map((r) => [r.id, r.rounds]), [['intake-watch', 1]]);
+    .map((r) => [r.id, r.rounds]), [['override', 0], ['intake-watch', 1]]);
 });
 
 test('every channel on the list has its confirmation built', () => {
@@ -80,8 +89,10 @@ test('every channel on the list has its confirmation built', () => {
 
 test('each built tools channel, run for real, blocks, confirms and goes up',
   async () => {
-    const rows = LIST.channels.filter((r) => r.road === 'tools' && r.built);
-    assert.ok(rows.length > 0);
+    // an app row with a probe here has a tools side: run for that too
+    const rows = LIST.channels.filter((r) => r.built && (r.road === 'tools'
+      || fs.existsSync(probeFile(ROOT, r.id))));
+    assert.ok(rows.some((r) => r.id === 'hand-over'));
     for (const { id, rounds } of rows) {
       const probe = (await import(probeFile(ROOT, id))).default;
       assert.deepEqual(probeFaults(id, await probe(), rounds), []);
