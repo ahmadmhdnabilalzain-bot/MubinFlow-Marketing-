@@ -11,7 +11,7 @@ section 4 for a shared pack). Read `CLAUDE.md` first.
 
 The product makes pictures, video, voice and sound for a client with
 generation services, and the owner's rule is hard
-(`docs/direction/2026-12-06-owner-direction-12.md`): each generated
+(`docs/history/chat-owner-2026-12-06-12.md`): each generated
 component may be attempted twice at most, because a third attempt
 turns the job into a loss. The engine will refuse a third. This pack
 gives the content agents the craft that makes the first request

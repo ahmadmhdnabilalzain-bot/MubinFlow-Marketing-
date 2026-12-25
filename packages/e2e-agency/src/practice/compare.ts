@@ -18,6 +18,8 @@ import { PRICE_RULE } from "./judge";
 import type { PracticeClient } from "./client";
 import { converse, type Record } from "./converse";
 import { plainInterview } from "./plain";
+import { SONNET, OPUS }
+  from "../../../../tools/lib/claude-pair.mjs";
 
 const ROOT = fileURLToPath(new URL("../../../..", import.meta.url));
 const label = process.argv[2] ?? "today";
@@ -57,13 +59,13 @@ async function one(client: PracticeClient, i: number) {
   const filed = path.join(DIR, `${client.id}.plain.json`);
   // a filed plain talk is judged again, not held again
   const plain = existsSync(filed) ? keptTalk(filed)
-    : await converse({ ask, playerModel: "claude-sonnet-5-6", spend,
-      client, interview: plainInterview(session, "claude-sonnet-5-6",
+    : await converse({ ask, playerModel: SONNET, spend,
+      client, interview: plainInterview(session, SONNET,
         spend, `their ${set.name.en.toLowerCase()} done`) });
   // ours is A for every other client, so the judge cannot learn a side
   const oursIs = i % 2 === 0 ? "A" : "B";
   const [a, b] = oursIs === "A" ? [ours, plain] : [plain, ours];
-  const v = await ask({ model: "claude-opus-5-6", spend: newSpend(),
+  const v = await ask({ model: OPUS, spend: newSpend(),
     name: "comparison", shape: Blind, system: RULES,
     first: [`The client's side:\n${JSON.stringify(client)}`,
       `Interviewer A:\n${page(a)}`, `Interviewer B:\n${page(b)}`]

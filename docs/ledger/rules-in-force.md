@@ -21,11 +21,11 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   eventually with my other repo (mubinflow). The direction lists ten service
   areas the module must "handle and master", the agent roles with full job
   descriptions, a thirteen-agent workflow "from client onboarding → strategy →
-  execution → reporting", and how each role connects. It is kept word for word
-  in `docs/direction/2026-12-06-owner-direction.md`. It ends: now you need to
-  create the plan and build tasks for the sub sessions as per the above and
-  ingest the required knowledge in details. all agents need to be equivalent to
-  senior human experts in their related fields.
+  execution → reporting", and how each role connects. His words are on record in
+  `docs/history/chat-owner-2026-12-06.md`; 5de and 5di now rule. It ends: now
+  you need to create the plan and build tasks for the sub sessions as per the
+  above and ingest the required knowledge in details. all agents need to be
+  equivalent to senior human experts in their related fields.
 - 3g: Every changeable fact carries its source (2026-12-06) | Give every
   changeable fact (price, law, platform rule) its source; never state one
   without it.
@@ -76,8 +76,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4x: The media creator blueprint (owner, 2026-12-06) | The owner attached a
   thirty-one section specification of a professional media content creator and
   editor agent and asked whether we have all of it
-  (`docs/direction/2026-12-06-owner-direction-27.md`, with the document beside
-  it).
+  (`docs/history/chat-owner-2026-12-06-27.md`, with the document beside it).
 - 4ad: The studio inside the product, and the top five (owner, 2026-12-06) | Ask
   of every piece: would the top five brands of this field in the world publish
   it? If not, it is not good enough.
@@ -173,7 +172,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   direction** (owner): three files, a senior social media content creator, a
   senior SEO expert and a senior website designer, sent as "examples for the
   minimum standard required. i cant create for each agent but i am showing you
-  an example". Kept as `docs/direction/2026-12-10-owner-direction-58.md`.
+  an example". Kept as `docs/history/chat-owner-2026-12-10-58.md`.
 - 4cd: The lead writes to Higgsfield itself (owner, 2026-12-10) | - **Owner's
   words**: "yea reply to higgsfield yourself", answering the lead's question
   whether to ask Higgsfield to confirm its training and commercial-use terms in
@@ -548,52 +547,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4fy: The intake agent leads clients who are not marketers (owner, 13 Dec) | -
   **Owner**: most clients are not marketing experts. Asked "motion graphics,
   carousels or static pictures?", many will not answer usefully.
-- 4fz: Ask whether the client needs real footage or photos and has them; offer
-  no shoot until enough talent is registered. Without real footage, make the
-  content from what the client has (website, menu, photos). Think as a real
-  marketing agency would for every such case. When shoots open, a shoot is
-  charged as stated on top of the package, not x 5. (Replaced in part by 4gc,
-  4wc.)
-- 4ga: UGC: a creator network inside the app (owner, 13 Dec) | - **Owner**:
-  user-generated content needs real people reviewing the product on camera. The
-  app gets a sign-up for content creators: their social accounts, their prices
-  for every option (a 30-second review reel, a story only, and so on), age,
-  nationality, availability, postal address (the client ships the product to
-  them) and IBAN. Followers and average engagement are read from their profiles.
-  This builds a creator database. - **Owner**: a client who ticks UGC chooses by
-  groups: follower bands (1,000-5,000, 5,000-10,000, 10,000-20,000,
-  20,000-50,000, 50,000-100,000 and up), nationality and other criteria; the
-  price shown changes with the band. The client picks how many reviews, pays,
-  and the chosen creators' addresses and availability go to the client,
-  automatically. - **Owner** (13 December): nationality stays a filter, as well
-  as language.
-- 4gb: UGC: services, the chat, deadlines and payouts (owner, 13 Dec) | -
-  **Owner**: the client may sell a service (a clinic, say), not a product: then
-  nothing is shipped; the creator books a visit. Client and creator agree the
-  date and how it will go in a chat inside the app that the agency monitors and
-  keeps (owner's answer: in-app chat only; phone numbers and emails are not
-  exchanged). - **Owner**: a creator who does not respond within 3 working days:
-  the client is refunded in full; the creator gets a first warning; a second
-  time, a ban from working with the agency. (This full refund is the one
-  exception to the no-refund rule.) - **Owner**: the UAE advertiser permit is
-  uploaded at sign-up; no sign-up without it. - **Owner** (answer, 13 December):
-  no advance to the creator. The agency holds the client's money. The job goes
-  to several matching creators in the chosen group; the first to accept gets it.
-  Once the content is done and posted, an agent verifies it, then the creator is
-  paid. Creators sign up for clips of up to one minute (not a fixed 30 seconds).
-  - **Owner**: the agency sends every creator a standard UGC brief (dress,
-  make-up where it fits, set-up, how to shoot), written by the agency as the
-  expert.
-- 4gc: Photographers and videographers sign up too (owner, 13 Dec) | -
-  **Owner**: the platform is fully automated, so photographers and videographers
-  sign up like UGC creators. An agent asks them every question needed for the
-  agency to know their prices for any client request. Each uploads sample photos
-  and videos by category; clients see that work on the platform, choose the
-  shooter they like, and the same procedure as UGC follows (4ga, 4gb). -
-  **Owner** (answer, 13 December): the agency's margin on a shoot is a fixed 20%
-  of the shooter's own price. This replaces the fixed AED 2,000 and 4,000 of
-  4fz, which stay only as the agent's sanity check on a quote. The UGC tiers of
-  4ga are unchanged.
 - 4gd: The exams are a job interview; finish them fast (owner, 13 Dec) | -
   **Owner**: an exam is the interview a senior human would sit for the role the
   agent holds: what it knows and how it uses that knowledge, without searching
@@ -790,9 +743,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   platform"
 - 4ho: Offer no WhatsApp marketing for now; Meta's message fees are the client's
   own. (Replaced in part by 4qt, 4ro, 4ru, 4vf, 4un, 4rz.)
-- 4hp: Outside talent: their price plus 20% (owner, 14 Dec) | - **Owner**: UGC
-  creators, photographers, videographers and any other outside talent: whatever
-  their price, the agency adds 20%. That is the whole rule.
 - 4hq: Run paid ads management as one service, daily comment and DM replies
   included. (Replaced in part by 4ro.)
 - 4hr: Offer no email marketing; reply to comments and DMs the moment they
@@ -1286,28 +1236,25 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   brandmark.io, brandcrowd.com, blinq.me, hihello.com, skyne.com, marrow.red,
   vowels.ae, aimstyle.com.
 - 4nl: Owner handed over a benchmark of horizonx.so and a blueprint for beating
-  it, filed as `docs/direction/horizonx-blueprint.md`. The lead's reading: it is
-  direction under 4ng and 4nh, not a spec to copy. Its scorecard (section 12:
-  thirteen capability rows and twelve 0-5 project scores) and its hard gates
-  (broken build, broken route, dead primary action, severe accessibility fault,
-  exposed secret, unverified integration) join the rivals judgement in code, and
-  a test fails on a row we do not hold or a gate not wired.
+  it, filed as `docs/history/chat-owner-horizonx-blueprint.md`. The lead's
+  reading: it is direction under 4ng and 4nh, not a spec to copy. Its scorecard
+  (section 12: thirteen capability rows and twelve 0-5 project scores) and its
+  hard gates (broken build, broken route, dead primary action, severe
+  accessibility fault, exposed secret, unverified integration) join the rivals
+  judgement in code, and a test fails on a row we do not hold or a gate not
+  wired.
 - 4nm: "for social media we need to beat these": feedbird.com, mixbloom.com,
   lyfemarketing.com, 99dollarsocial.com, superside.com, vaynermedia.com,
   wearesocial.com, jellyfish.com, monks.com, whalar.com, viralnation.com,
   ignitesocialmedia.com, ogilvy.com, edelman.com.
 - 4nn: Owner handed over "Autonomous AI Company - Master Build Plan", filed as
-  `docs/direction/master-build-plan.md`: "this would help you to understand what
-  i have in mind".
+  `docs/history/chat-owner-master-build-plan.md`: "this would help you to
+  understand what i have in mind".
 - 4no: Give no credits or refunds on any service. Rounds of changes are as 4qr
   and 5ba set them. (Replaced in part by 4qr, 5ba.)
 - 4np: Every client page has a help widget: "I'm stuck" and "raise a complaint",
   each opening a ticket on the job with the page, the step and the client's
   words; complaints follow the complaint rules. (Replaced in part by 4rz.)
-- 4nq: "for ugc the client can share a common request as per the criteria he
-  needs so after who ever approves, then the client payment will be released
-  otherwise it will be reversed". Meaning: the client posts one open request
-  with their criteria to all matching creators.
 - 4nr: Sell per job and as our packages, with no cheap entry plan. A monthly
   package is one order per month, billed monthly and paid in full in advance
   (4uo). (Replaced in part by 4uo, 4vf.)
@@ -1614,11 +1561,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4rv: a unit is done only when every gap its worker reported is closed, the
   full check set is green on the integration branch (not only the unit's own
   tests), and a live run is filed.
-- 4rw: Five services launch together (4ri): website; logo with business cards,
-  email signatures and stamps; social media content creation and scheduling;
-  SEO, GEO and related services; paid ads campaign management. Each has its own
-  chat (4rk). UGC, photography and videography launch later, after a talent
-  recruiting campaign. (Replaced in part by 4un.)
 - 4rx: the delivery zip holds the full delivery and a set-up guide that covers
   every common domain registrar and host, step by step.
 - 4ry: every content piece made for a client (social and the other content
@@ -2042,9 +1984,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4wb: 4K (4vz) does not block the launch. Self-serve logo generators (pick
   styles, see many logos, edit in a browser editor, unlimited changes) are not a
   service we sell: those rival rows are an exception, not a gap.
-- 4wc: the launch app has the talent sign-up for UGC creators (4ga, 4gb) and for
-  photographers and videographers (4gc); talent can register. Clients cannot
-  order UGC, influencer or shoot work until enough talent is registered (4so).
 - 4wd: we offer no edit-any-time-in-an-app feature and no studio brief or
   meetings; those rival rows are an exception, not a gap.
 - 4wf: No client can choose a 4K export; the export question names no 4K, and an
@@ -2080,9 +2019,10 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   client's profile with caption, hashtags, date and time. Make the month plan,
   statics and carousels within 24 hours of payment; the 48-hour review starts
   when they are shown. (Replaced in part by 4xa, 4xb, 5ba.)
-- 4wn: Package 1 is 16 pieces a month, mix unchanged; package 2 is 30: 6 static,
-  8 carousels, 16 videos. The client chooses how package 2's 16 videos split
-  between motion and cinematic reels; 8 and 8 when they do not choose. (Replaced
+- 4wn: package 1 (AED 5,000) is 16 pieces a month, mix unchanged; package 2 (AED
+  8,000) is 30 pieces a month: 6 static, 8 carousels and 16 videos, the client
+  choosing how the 16 split between motion and cinematic reels, 8 and 8 when the
+  client does not choose. Counted per month. Unit W-SOCIAL-CALENDAR. (Replaced
   in part by 5ca.)
 - 4wo: launch on the current set-up (one app server, the RunPod pod with about
   60 GB); size for one to two new clients a day; capacity is raised (more
@@ -2878,3 +2818,22 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   the creative director, the graphic designer, the generation specialist, the
   film editor, the marketing strategist and the quality reviewer. The other
   fifteen run on Sonnet 5.6, the account manager with them (5bn).
+- 5di: five services and no other: website; logo and identity (logo, business
+  cards, email signatures, stamp, letterhead, presentation); social media
+  content; search; paid ads management. Every other service, open or closed,
+  leaves the code whole: its code, knowledge, questions, documents, settings,
+  tests, screens and every mention. Owner, same day, on the lead's advice to
+  keep the Conversion Specialist for checking that every website page leads
+  visitors to contact or buy: "Fine keep him".
+- 5dj: package 1 is 12 pieces a month and package 2 is 24. The lead's mix until
+  the owner says otherwise: an equal share of statics, carousels, motion and
+  cinematic reels (3 of each, 6 of each); in package 2 the client splits the 12
+  videos, 6 and 6 when they do not choose.
+- 5dk: the service is named "Paid ads management" wherever a client or an agent
+  reads it. It covers Meta (Facebook, Instagram), TikTok, Snapchat, LinkedIn, X,
+  Reddit, and Google with YouTube, each able to build a campaign, paused. No
+  Pinterest ads.
+- 5dl: every task in the code has one named agent as its owner, or it is
+  deleted; a test over the whole list fails when one has none. The three tasks
+  before it are merged once their proof has passed on that version, and the same
+  proof is run again on main.

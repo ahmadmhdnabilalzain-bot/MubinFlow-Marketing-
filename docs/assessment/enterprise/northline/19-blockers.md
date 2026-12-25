@@ -8,7 +8,7 @@ closes it. Nothing was edited outside this folder.
 | Step | Blocked by | What closes it |
 |---|---|---|
 | 01 brief | no kick-off call; targets, entity | a person; client |
-| 02 price | costing agent not built; rate card by hand | unit CA1 |
+| 02 price | costing by agent not built; rate card by hand | unit CA1 |
 | 03 access | no link to GA4, Search Console, Ads, CRM | export or adapter |
 | 04 onboarding | baseline needs analytics access | client export |
 | 05 Arabic | native UAE and Saudi readers | two people |

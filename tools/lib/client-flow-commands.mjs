@@ -13,6 +13,8 @@ import {
 import { questionsFromRead } from './client-questions-read.mjs';
 import { confirmReadBack, readBack } from './read-back.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
+import { modelOfAgent }
+  from './agent-model.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['client-message', 'client-question', 'arabic-wording'];
@@ -38,7 +40,7 @@ export function liveAsk(job, service) {
       a.step ?? 'ask'}`, role: seat, service }, () => claudeAsk(a)),
     { services: [].concat(service ?? []),
       usage: { job, role: seat, service } });
-    return talk({ model: 'claude-sonnet-5-6', system, task });
+    return talk({ model: modelOfAgent(seat), system, task });
   };
 }
 

@@ -9,7 +9,7 @@ tags, `Verified:` dates, evals). Read `CLAUDE.md` first.
 
 ## Goal
 
-The owner's rule, in `docs/direction/2026-12-06-owner-direction-10.md`:
+The owner's rule, in `docs/history/chat-owner-2026-12-06-10.md`:
 content agents must choose the output for each platform so that
 nothing is rendered above what the platform will really show, since
 a larger file costs more to make and is compressed by the platform

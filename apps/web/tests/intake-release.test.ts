@@ -9,7 +9,7 @@ import { hostRelease } from "../src/server/intake-release";
 const start = (client: string) => chatAct(
   marketingMemoryHost({ start: "2026-12-16T09:00:00.000Z" }).ports,
   { agent: noChatAgent, reviewer: noChatReviewer,
-    release: hostRelease("claude-sonnet-5-6") },
+    release: hostRelease() },
   { kind: "start", client, order: "o-1" });
 
 describe("the web host's release gate", () => {

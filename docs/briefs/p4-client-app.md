@@ -8,7 +8,7 @@ work, checks, rules, report). Report to the lead (the session
 named in your kickoff message).
 
 Read first, both parts: `docs/briefs/p-common.md` and what it
-names; `LEDGER.md` 4az, 4ba, 4bd, 4be; `docs/direction/` files 45
+names; `LEDGER.md` 4az, 4ba, 4bd, 4be; `docs/history/chat-owner-*` records 45
 and 49; `org/product.json` (the client's screens as data: the
 person, the verb, the gesture, the documents);
 `packages/marketing/src/marketing/services/` (`queue*.ts`,

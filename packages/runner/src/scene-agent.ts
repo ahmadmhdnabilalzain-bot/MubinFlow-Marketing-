@@ -3,6 +3,7 @@
 // back, and records nothing itself. The host's gates are in
 // `marketingSceneChat`: a key outside the levers, a value outside its
 // range and an unconfirmed request are refused in the code.
+import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type {
   SceneAgent, SceneAgentInput,
@@ -60,7 +61,7 @@ export function runnerSceneAgent(cfg: IntakeAgentsConfig,
       ...(i.notice ? { refusedBecause: i.notice } : {}) }, null, 1)),
     "Take your next turn."].join("\n\n");
     const r = await marketingRunnerOne(cfg, stats, "account-manager",
-      RULES, REPLY, Turn, first);
+      `${RULES}\n${fiveServicesRule(cfg.root)}`, REPLY, Turn, first);
     if (!r.value) throw new Error(r.error ?? "no turn");
     return r.value;
   };

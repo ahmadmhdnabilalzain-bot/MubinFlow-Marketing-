@@ -3,7 +3,7 @@
 Written 2026-12-17 by worker w-plan-gap (LEDGER 4nn, plan section
 18.4). Source of truth for the rows: `org/master-plan-map.json`
 (91 rows, checked by `tools/master-plan-map.test.mjs`). The plan is
-`docs/direction/master-build-plan.md`. The live run behind it is in
+`docs/history/chat-owner-master-build-plan.md`. The live run behind it is in
 `lab/w-plan-gap/`. Nothing here changes behaviour; it is a map.
 
 ## 1. Where we stand

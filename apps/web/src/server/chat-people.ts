@@ -10,8 +10,8 @@ import {
   chatSession, doorSession, sdkSession,
 } from "@payroll/marketing-runner";
 import { claudeAsk } from "../../../../tools/lib/claude-ask.mjs";
-import { SHEET_MODEL, type SheetAsk }
-  from "../../../../tools/lib/document-sheet.mjs";
+import type { SheetAsk } from "../../../../tools/lib/document-sheet.mjs";
+import { modelOfAgent } from "../../../../tools/lib/agent-model.mjs";
 import { withUsage } from "../../../../tools/lib/usage.mjs";
 
 // what these calls make or judge, for the guides (4zn)
@@ -21,26 +21,25 @@ const SCENE = ["client-message", "page-layout"];
 const CONCEPT = ["client-message", "page-layout", "colour-type"];
 
 /** The limits of one chat turn. `maxCostMicros` is what a turn is
- * expected to cost, never a limit (LEDGER 4ui): the measured cold
- * opening of a chat is USD 0.47 to 0.59 (docs/verification/w-briefs-*);
- * a call over it is flagged, not stopped. */
+ * expected to cost on Sonnet, never a limit (LEDGER 4ui): the measured
+ * cold opening is USD 0.47 to 0.59 (docs/verification/w-briefs-*). The
+ * speaker runs on Opus and is held to twice this (model-cost.ts); a
+ * call over its figure is flagged, not stopped. */
 export const CHAT_LIMITS = { maxTurns: 12, maxSeconds: 240,
   maxCostMicros: 590_000 };
 
-/** The agents on `model`, with the limits of one turn each. */
-export function runnerChatPeople(model: string,
+/** The agents, each on its own model, with one turn's limits each. */
+export function runnerChatPeople(
   root = path.resolve(process.cwd(), "..", "..")) {
   const cfg = { root, session: chatSession(doorSession(sdkSession(),
-    { model, estimateUsd: 0.12,
-      actions: ACTIONS })), model,
-    limits: CHAT_LIMITS };
+    { estimateUsd: 0.12, actions: ACTIONS })), limits: CHAT_LIMITS };
   const seats = runnerIntakeSeats(cfg);
   // a host replaces the log with its own notice to the team
   const watch = { read: seats.watch, notify: async (n: object) => {
     console.error(JSON.stringify({ event: "intake-safe-road", ...n }));
   } };
   return { ...seats, watch, looker: runnerIntakeLooker(cfg, seats.stats),
-    reader: createIntakeReader({ see: sdkSee(model) }).reader };
+    reader: createIntakeReader({ see: sdkSee() }).reader };
 }
 
 // the knowledge pool of the service the document came in through
@@ -54,42 +53,42 @@ export const runnerSheetAsk: SheetAsk = async ({ role, system, task,
   const service = POOLS.find(([re]) => re.test(from ?? ""))?.[1]
     ?? "website";
   return withUsage({ role, step: "fact-sheet", service }, () => claudeAsk({
-    model: SHEET_MODEL, system, task }));
+    model: modelOfAgent(role), system, task }));
 };
 
 /** The account manager as the adjustment chat's agent. */
-export function runnerAdjustAgentOf(model: string,
+export function runnerAdjustAgentOf(
   root = path.resolve(process.cwd(), "..", "..")) {
   return runnerAdjustAgent({ root, session: chatSession(
-    doorSession(sdkSession(), { model, estimateUsd: 0.12,
-      actions: ACTIONS })), model,
+    doorSession(sdkSession(), { estimateUsd: 0.12,
+      actions: ACTIONS })),
     limits: CHAT_LIMITS });
 }
 
 /** The account manager as the scene chat's agent (LEDGER 4rl). */
-export function runnerSceneAgentOf(model: string,
+export function runnerSceneAgentOf(
   root = path.resolve(process.cwd(), "..", "..")) {
   return runnerSceneAgent({ root, session: chatSession(
-    doorSession(sdkSession(), { model, estimateUsd: 0.12,
-      actions: SCENE })), model,
+    doorSession(sdkSession(), { estimateUsd: 0.12,
+      actions: SCENE })),
     limits: CHAT_LIMITS });
 }
 
 /** The account manager as the judge of the five services' scope. */
-export function runnerScopeJudgeOf(model: string,
+export function runnerScopeJudgeOf(
   root = path.resolve(process.cwd(), "..", "..")) {
   return runnerScopeAgent({ root, session: chatSession(
-    doorSession(sdkSession(), { model, estimateUsd: 0.12,
-      actions: ACTIONS })), model,
+    doorSession(sdkSession(), { estimateUsd: 0.12,
+      actions: ACTIONS })),
     limits: CHAT_LIMITS });
 }
 
 /** The account manager as the concept chat's agent (LEDGER 4rq). */
-export function runnerConceptAgentOf(model: string,
+export function runnerConceptAgentOf(
   root = path.resolve(process.cwd(), "..", "..")) {
   // through the knowledge door (LEDGER 4sk): packs and rules go in
   return runnerConceptAgent({ root, session: chatSession(
-    doorSession(sdkSession(), { model, estimateUsd: 0.12,
-      actions: CONCEPT })), model,
+    doorSession(sdkSession(), { estimateUsd: 0.12,
+      actions: CONCEPT })),
     limits: CHAT_LIMITS });
 }

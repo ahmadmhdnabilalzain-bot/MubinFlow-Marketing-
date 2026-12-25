@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { conceptText } from './preview-prompt.mjs';
 import { filmScriptOf, showScript } from './website-film-script.mjs';
+import { SONNET }
+  from './claude-pair.mjs';
 
 const task = (concept) => 'Write the film of a brand website hero as JSON '
   + 'only: {"size":"720p","shots":[{"scene":"...","seconds":4}]}. Two or '
@@ -39,7 +41,7 @@ async function script({ ask, concept, dir, id }, words) {
   const held = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
   if (held && !words) return held;
-  const said = await ask({ step: 'draft', model: 'claude-sonnet-5-6',
+  const said = await ask({ step: 'draft', model: SONNET,
     task: task(concept) + (held ? revision(held.film, words) : ''),
     files: [] });
   const film = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0]

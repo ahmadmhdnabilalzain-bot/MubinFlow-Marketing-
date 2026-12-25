@@ -53,6 +53,8 @@ import { isolateLatin } from './site-build/html.mjs';
 import { openingFor, withPlanCost } from './interaction-build.mjs';
 import { lookFor } from './studies-choice.mjs';
 import { momentsCheck } from './moments-check.mjs';
+import { SONNET }
+  from './claude-pair.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -302,7 +304,7 @@ export function buildMaker(deps = {}) {
       ctx.jobNumber, step: 'website-build-shader-author', role: ROLE,
     service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
     () => paid.ask(deps.shaderAsk ?? claudeAsk, { same: true })({
-      step: 'draft', model: deps.shaderModel ?? 'claude-sonnet-5-6',
+      step: 'draft', model: deps.shaderModel ?? SONNET,
       task: req.prompt,
     system: 'You write GLSL ES 3.00 fragment shaders for a UAE web page.',
     }))).text;

@@ -23,6 +23,12 @@ export type MarketingKnowledge = { packs: string[]; standards: string;
   references: string[]; seat: string | null };
 
 const models = runtime.models as Record<string, string>;
+/** An agent's one model, everywhere it runs (org/runtime.json, 5dh). */
+export function marketingModelOf(agent: string): string {
+  const model = models[agent];
+  if (model === undefined) throw new Error(`no ${agent} model`);
+  return model;
+}
 /** The judge's seat: the creative director's model. */
 export const MARKETING_JUDGE_SEAT: string =
   models["creative-director"] as string;

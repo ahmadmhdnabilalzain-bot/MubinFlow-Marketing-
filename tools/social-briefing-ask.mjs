@@ -8,11 +8,13 @@
 import { spawnClaude } from "./lib/claude-spawn.mjs";
 import { withKnowledge, withPassages } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
+import { modelOfAgent }
+  from './lib/agent-model.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ["client-question"];
 
-export const MODEL = "claude-sonnet-5-6";
+export const MODEL = modelOfAgent("social-media-manager");
 /** What a call is expected to cost, USD, by kind (the first runs). */
 export const EXPECTED = { agent: 0.08, agentFirst: 0.7, client: 0.03,
   extract: 0.05, grade: 0.12 };

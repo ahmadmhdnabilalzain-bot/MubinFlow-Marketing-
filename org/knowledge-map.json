@@ -2819,6 +2819,22 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5dj:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5dl:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -3668,10 +3684,6 @@
   {
    "match": "HANDOVER.md",
    "why": "the lead's hand-over file, not guidance for making"
-  },
-  {
-   "match": "docs/direction/",
-   "why": "the owner's plans: read by the lead, quoted in the ledger"
   },
   {
    "match": "docs/owner/",

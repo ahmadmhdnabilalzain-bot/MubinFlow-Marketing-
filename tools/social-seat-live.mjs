@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { writeCap } from './lib/usage.mjs';
+import { loopConfig, loopModels } from './lib/gen-loop-config.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'soc-seat-'));
 const jobs = path.join(tmp, 'jobs');
@@ -20,7 +21,7 @@ fs.writeFileSync(task, 'Write 1 Instagram post for Dune Bakery (a '
   + 'bakery in Dubai) for 2026-12-28: an English and a formal Arabic '
   + 'caption, and a picture scene. Answer one JSON array.');
 const argv = [path.join(import.meta.dirname, 'claude-seat.mjs'),
-  '--model', 'claude-sonnet-5-6', '--task', task, '--out', out,
+  '--model', loopModels(loopConfig()).draft, '--task', task, '--out', out,
   '--job', JOB, '--step', 'social-write', '--role', 'copywriter',
   '--work', 'social-post'];
 const r = spawnSync(process.execPath, argv, { encoding: 'utf8',

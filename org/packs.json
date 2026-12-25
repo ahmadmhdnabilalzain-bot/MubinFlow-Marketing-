@@ -130,6 +130,9 @@
     "costing": {
       "kind": "shared",
       "heldBy": "project-manager",
+      "minPlaybooks": 3,
+      "minFrameworks": 8,
+      "minExamples": 3,
       "minSources": 11,
       "templates": []
     },
@@ -206,6 +209,9 @@
     "crm-email": {
       "kind": "shared",
       "heldBy": "cro-specialist",
+      "minPlaybooks": 12,
+      "minFrameworks": 9,
+      "minExamples": 3,
       "minSources": 30,
       "templates": []
     },
@@ -275,6 +281,9 @@
     "colour-grading": {
       "kind": "shared",
       "heldBy": "film-editor",
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
       "minSources": 15,
       "templates": [
         "grade-pass"
@@ -283,6 +292,9 @@
     "sound-design": {
       "kind": "shared",
       "heldBy": "film-editor",
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
       "minSources": 15,
       "templates": [
         "sound-pass"
@@ -291,6 +303,9 @@
     "compositing": {
       "kind": "shared",
       "heldBy": "film-editor",
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
       "minSources": 15,
       "templates": [
         "composite-pass"
@@ -320,6 +335,9 @@
     "trends": {
       "kind": "shared",
       "heldBy": "social-media-manager",
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
       "minSources": 15,
       "templates": [
         "trend-watch"
@@ -328,6 +346,9 @@
     "community": {
       "kind": "shared",
       "heldBy": "social-media-manager",
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
       "minSources": 15,
       "templates": [
         "community-rules",
@@ -463,6 +484,9 @@
     "business-kit": {
       "kind": "shared",
       "heldBy": "logo-designer",
+      "minPlaybooks": 14,
+      "minFrameworks": 7,
+      "minExamples": 2,
       "minSources": 10,
       "templates": [
         "business-kit"

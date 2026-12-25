@@ -10,7 +10,7 @@ report apply. Branch: `claude/fw1-b-generator`.
 Each generated `agents/<role>/agent.md` carries, in its "Your role"
 section, the facts a role needs that today live only in `org/*.json`,
 and its protocol digest carries R1 and R3. Done when the items below
-are generated from org data for all 31 roles, tests cover them, and
+are generated from org data for all roles, tests cover them, and
 the checks pass.
 
 ## In scope
