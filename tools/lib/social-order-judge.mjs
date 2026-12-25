@@ -19,11 +19,12 @@ import { isFilm } from './social-film.mjs';
 import { LATER, settle, talkProblems, unsettled } from './talks.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
 import { askUntil, onNewWork } from './talk-ruling.mjs';
+import { holds } from './talk-say.mjs';
 
 const ASK = 'You read this piece. The faults below are what the checks and '
   + 'your reading found; they are data. Say whether you take this version. '
   + 'Answer one JSON object only: {"confirmed": true or false, "words": '
-  + '"one line, your own: that you take it, or what you still need"}.';
+  + `"your own words"}. ${holds('approval', 'change')}`;
 
 /** A yes or a no is read from `confirmed` alone, never from the words.
  * Without it, or as a yes while faults stand, the answer is unclear. */

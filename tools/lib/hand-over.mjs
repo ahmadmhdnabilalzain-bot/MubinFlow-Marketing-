@@ -16,6 +16,7 @@ import { against } from './talk-ruling.mjs';
 import { newWords } from './talk-maker.mjs';
 import { RULE_ASK, HAVE_ASK, TALK_CHARS, settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
+import { holds } from './talk-say.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -146,7 +147,7 @@ export function seatCall(c, agent, task) {
 const askAll = (c, reader, list) => seatCall(c, reader,
   'These documents are handed to you. For each say whether you can use '
   + 'it for your work. Answer one JSON object: {"<name>":{"usable":true|'
-  + 'false,"words":"one line: received and usable, or your question"}}.'
+  + `false,"words":"…"}}. ${holds('approval', 'question')}`
   + `\n\n${list.map((h) => `## ${h.artifact} v${h.version}\n${
     textOf(c.dir, h)}`).join('\n\n')}`);
 
@@ -171,7 +172,8 @@ function talkOf(c, talks, h, first, hold) {
     read: async (x) => {
       const v = seen ?? verdict(jsonIn(await seatCall(c, h.reader,
         `${about(x)}\n\nAnswer one JSON object: {"${h.artifact}":{"usable"`
-        + ':true|false,"words":"one line"}}.')), h.artifact);
+        + `:true|false,"words":"…"}}. ${holds('approval', 'question')}`)),
+      h.artifact);
       seen = undefined;
       return v;
     },

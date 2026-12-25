@@ -744,7 +744,8 @@
     "tools/lib/comment-reading.mjs",
     "tools/lib/comment-take.mjs",
     "packages/host-prod/src/comment-wiring.ts",
-    "tools/lib/talk-say.mjs"
+    "tools/lib/talk-say.mjs",
+    "tools/lib/ruling-case.mjs"
    ]
   },
   {
@@ -1331,6 +1332,7 @@
    ],
    "files": [
     "tools/lib/talk-maker.mjs",
+    "tools/lib/talk-content.mjs",
     "packages/host-prod/src/ads-doors.ts",
     "packages/host-prod/src/ads-edit.ts",
     "packages/host-prod/src/website-makers.ts",

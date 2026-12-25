@@ -11,6 +11,7 @@ import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
 import { against, AGREED, UNREAD } from './talk-ruling.mjs';
 import { LATER, settle } from './talks.mjs';
+import { holds } from './talk-say.mjs';
 
 // how much of one source document the task shows
 const SHOWN = 6000;
@@ -157,8 +158,7 @@ async function talked(ctx, agent, source, doubt) {
     read: async (t) => (blocks(t.answer) ? LATER
       : verdictOf(await say(ctx, agent, 'used-read',
         `${told}\n\n${turns(t)}\n\nAnswer one JSON object: {"settled":`
-        + 'true|false,"words":"one line: what you now take from it, or '
-        + 'what is still wrong"}.'))),
+        + `true|false,"words":"…"}. ${holds('approval', 'change')}`))),
     // no new version is filed on this road: a ruling against it stops
     act: null,
     ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
@@ -173,20 +173,20 @@ async function talked(ctx, agent, source, doubt) {
 
 const BUILT = (artifact, document) => ({ head: `You built ${artifact}; `
   + 'it goes out in your name. Read it beside the documents it was built '
-  + 'from. For each say in one sentence of your own what you took from it',
+  + 'from. For each say in your own words, in full, what you took from it',
 own: ' Then say whether your own document says what they say.',
 mine: `## your ${artifact}\n${shown(document.body)}\n\n` });
 const BEFORE = (artifact) => ({ head: `You are about to build ${artifact} `
-  + 'from these drafts. For each say in one sentence of your own that you '
+  + 'from these drafts. For each say in your own words, in full, that you '
   + 'have it and what you take from it', own: '', mine: '' });
 
 /** `document` null: the work is not built yet. */
 const taskOf = (artifact, document, sources) => {
   const t = document ? BUILT(artifact, document) : BEFORE(artifact);
   return `${t.head}, or \`wrong\` true and what is wrong in it.${t.own} `
-    + 'Answer one JSON object: {"<name@version>":{"words":"one sentence",'
+    + 'Answer one JSON object: {"<name@version>":{"words":"…",'
     + '"wrong":false},"own":{"wrong":false,"words":"what is wrong in yours, '
-    + `if true"}}.\n\n${t.mine}${
+    + `if true"}}. ${holds('approval', 'change')}\n\n${t.mine}${
       sources.map((s) => `## ${s.at}\n${s.text}`).join('\n\n')}`;
 };
 

@@ -8,6 +8,7 @@ import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { ruledStop } from './judge-talk.mjs';
 import { spoken } from './seat-words.mjs';
 import { settle, unsettled } from './talks.mjs';
+import { holds } from './talk-say.mjs';
 
 export const HELD_FOR = 'held for the Account Manager';
 export const madeTalkId = (job) => `${job.id}/made`;
@@ -22,7 +23,7 @@ const RULED = ' stands true: the thing is used as it stands; stands false: '
   + 'is bought.';
 
 // what a maker with no words yet is told: what did happen, never more
-const ASK = 'Answer the judge in a few lines.';
+const ASK = `Answer the judge. ${holds('answer')}`;
 const SPENT = `Event: no further make is bought. ${ASK}`;
 const AGAIN = `Event: It was made again. ${ASK}`;
 const SAME = 'Event: the sheet is unchanged, so nothing was made again. '

@@ -35,10 +35,9 @@ export function verdictOf(text) {
 
 /** The ruling case as headed text. */
 export const caseText = (t) => {
-  const { about, brief, clientWords, work, turns } = ruledCase(t);
+  const { about, work, turns } = ruledCase(t);
   const text = (v) => (typeof v === 'string' ? v : JSON.stringify(v));
-  return [['the matter', about], ['the client\'s brief', brief],
-    ['the client\'s own words', clientWords], ['the work', work],
+  return [['the matter', about], ['the work', work],
     ['the whole talk', turns.map((x) => `${x.by}: ${x.said}`).join('\n')]]
     .map(([head, v]) => `--- ${head} ---\n${text(v)}`).join('\n\n');
 };
