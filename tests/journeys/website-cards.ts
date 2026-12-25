@@ -3,6 +3,8 @@
 // and the comparing seat's answers are recorded stand-ins; the cards'
 // gates, pictures' filing, the client's pick, the comparison's capture
 // and every filing are the production ones. No paid call.
+// @ts-expect-error plain module of the flow's tools
+import { standIn } from "../../tools/lib/stand-in-ask.mjs";
 import fs from "node:fs";
 import path from "node:path";
 // @ts-expect-error plain module of the flow's tools
@@ -39,7 +41,7 @@ export function cardSeams(order: () => string) {
   return { get models() { return probe().models; },
     get readerModel() { return probe().readerModel; },
     get brandDir() { return path.dirname(order()); },
-    ask: bakery,
+    ask: standIn(bakery),
     image: (a: unknown) => deps().image(a),
     // the picked card written out: the seat's recorded concept
     expand: async (a: unknown) => {

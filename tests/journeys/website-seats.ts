@@ -27,6 +27,8 @@ import {
 // @ts-expect-error plain module of the flow's tools
 import { stateOf } from "../../tools/lib/website-state.mjs";
 import type { Trail, Lang } from "./kit";
+// @ts-expect-error plain module of the flow's tools
+import { standIn } from "../../tools/lib/stand-in-ask.mjs";
 import { cardSeams, designSaid, matchSeat } from "./website-cards";
 import { barCompareSeams } from "./website-bar";
 import { after } from "./website-after";
@@ -191,22 +193,22 @@ export function websiteSeams(card?: { order(): string;
   // the Arabic editor's gate is a recorded stand-in here (4sm, 4mn):
   // the host wires the real seats, which a test must never reach
   return { ...(card ? { cards: cardSeams(card.order),
-    matchAsk: matchSeat(card.seen),
+    matchAsk: standIn(matchSeat(card.seen)),
     ...barCompareSeams(card.order) } : {}),
     wordmark: wm, loop: loopOf(false), name: "Demo Bakery",
     arabicGate: standInGate,
     // a whole site's design units are answered by the build's own
     // recorded stand-in; other calls by the recorded page or prompt
-    ask: stepAsk(async (r: { system: string; unit?: string;
+    ask: standIn(stepAsk(async (r: { system: string; unit?: string;
       task: string }) => planningSaid(r) ?? (r.unit ? designSaid({
       unit: r.unit, task: r.task, model: "claude-sonnet-5-6" }) : {
         text: /"routes"/.test(r.task) ? RICH
           : /Web Developer/.test(r.system) ? PAGE : "a prompt",
-        costUsd: 0, model: "claude-sonnet-5-6" })),
+        costUsd: 0, model: "claude-sonnet-5-6" }))),
     clip: async () => [],
     // the planning agent answers as a real one; the browser tries of the
     // recorded page (not a design) are stood in, as its page checks are
-    studiesAsk: async (r: { task: string }) => planningSaid(r)!,
+    studiesAsk: standIn(async (r: { task: string }) => planningSaid(r)!),
     interact: async () => [], trial: async () => [],
     momentsCheck: async () => [],
     image: async () => ({ png, costUsd: 0 }) };

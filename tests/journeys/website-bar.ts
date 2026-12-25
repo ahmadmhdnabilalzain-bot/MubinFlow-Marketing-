@@ -7,6 +7,8 @@ import os from "node:os";
 import path from "node:path";
 import { aspectsAsked } from "../../tools/lib/cd-judge.mjs";
 import { barFor } from "../../tools/lib/sector-bar.mjs";
+// @ts-expect-error plain module of the flow's tools
+import { standIn } from "../../tools/lib/stand-in-ask.mjs";
 
 const KINDS = ["main", "menu", "phone"];
 
@@ -35,10 +37,7 @@ function rubric() {
 
 /** Ours ranks above every reference and every point is answered yes. */
 const answer = (order: () => string) => async (q: { step: string;
-  model?: string; task?: string;
-  files: { name: string; bytes: Buffer }[] }) => {
-  // the real call needs a model, so the stand-in does too
-  if (!q.model) throw new Error(`${q.step}: asked without a model`);
+  task?: string; files: { name: string; bytes: Buffer }[] }) => {
   const base = { model: "claude-opus-5-6", costUsd: 0 };
   if (q.step === "review") {
     const bar = barFor(JSON.parse(fs.readFileSync(order(), "utf8"))) as {
@@ -77,7 +76,7 @@ const answer = (order: () => string) => async (q: { step: string;
 
 export function barCompareSeams(order: () => string) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wl-bar-"));
-  return { barAsk: answer(order),
+  return { barAsk: standIn(answer(order)),
     walk: async () => sheets(dir, "ours"),
     frames: () => ["r1", "r2", "r3"].map((name) => ({ name,
       sheets: sheets(dir, name) })) };

@@ -5,6 +5,7 @@
 // fails by name, even when the code that asked swallowed the refusal.
 import { afterAll } from "vitest";
 import { useSpawn } from "../../tools/lib/claude-spawn.mjs";
+import { refusedAsks } from "../../tools/lib/stand-in-ask.mjs";
 
 const asked: string[] = [];
 
@@ -23,3 +24,10 @@ if (process.env["MF_LIVE_SEARCH"] !== "1") {
         [...new Set(asked)].join("\n")}`);
   });
 }
+
+// a stand-in's refusal fails the file, even where the code swallowed it
+afterAll(() => {
+  const no = refusedAsks().splice(0);
+  if (no.length) throw new Error(`${no.length} call(s) claudeAsk would `
+    + `refuse, or on another seat's model:\n${[...new Set(no)].join("\n")}`);
+});
