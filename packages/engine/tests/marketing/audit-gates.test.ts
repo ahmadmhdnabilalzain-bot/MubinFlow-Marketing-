@@ -34,7 +34,7 @@ describe("the pre-flight run", () => {
 
 describe("a budget the client wrote figure first", () => {
   const read = (stated: string, value: unknown) => marketingBriefReview({
-    cameBy: "self-serve", stated, observed: "",
+    stated, observed: "",
     body: { budget: { mediaMonthly: value } } });
   it.each(["About 5,000 AED a month", "5000 dirhams monthly",
     "الميزانية ٥٠٠٠ درهم"])("sources the figure from %s", (t) => {

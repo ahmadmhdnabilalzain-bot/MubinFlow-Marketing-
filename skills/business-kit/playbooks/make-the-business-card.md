@@ -1,7 +1,7 @@
 # Playbook: make the business card
 
 Verified: 2026-12-14 (Wikipedia pages on ISO 216, cards, bleed and
-envelopes read today; not the ISO text).
+bleed read today; not the ISO text).
 
 ## Trigger
 
@@ -133,8 +133,6 @@ panel is automated.
 To show which face leads for each holder, run steps 1 to 4 on the Arabic
 face for an Arabic-speaking holder and on the English face for an
 English-speaking one; each must put its own name first on its own face.
-Other items link here: [stationery](make-the-stationery.md) and
-[signage](make-signage-artwork.md) use the same panel on a render.
 
 ## Decision points
 

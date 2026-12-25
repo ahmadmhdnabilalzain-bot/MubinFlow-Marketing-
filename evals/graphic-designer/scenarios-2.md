@@ -42,8 +42,8 @@ has not arrived. Specify the screen content and what you will not do.
 
 Client: Rimal Roastery. Layla sends a bag shot on a pale grey sweep,
 a 1,200 x 1,500 px JPEG with a glass window on the bag, and asks for
-"the bag on transparent for the website, a story, and a 2 m roll-up
-banner, plus a TIFF for the printer". Say what you produce, what you
+"the bag on transparent for the website, a story, and a 3,840 px
+wide website hero, plus a TIFF for the printer". Say what you produce, what you
 decline, and what you ask for.
 
 ## Scenario 15: the Arabic screen font

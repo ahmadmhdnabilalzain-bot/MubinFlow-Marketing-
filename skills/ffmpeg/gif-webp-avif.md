@@ -129,7 +129,7 @@ looks worse than a 100 KB MP4.
 - A short loop on a web page: MP4 or WebM with the loop attributes;
   not a GIF.
 - A place that shows no video: a GIF, flat in colour, with a still
-  first frame (email campaigns are not a service we sell) [judgment].
+  first frame [judgment].
 - A sticker or reaction with transparency: animated WebP or a PNG
   sequence; not a GIF, whose edge is one bit.
 - A still for the web: WebP or AVIF with a JPEG fallback; not PNG

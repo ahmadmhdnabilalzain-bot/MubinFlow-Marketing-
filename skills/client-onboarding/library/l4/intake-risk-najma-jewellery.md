@@ -6,10 +6,9 @@ real client or a legal opinion.
 
 ## The enquiry
 
-The owner wants Meta and Google ads for Ramadan gifting and a CRM
-move (not a service we sell). Budget AED 12,000 a month media. Goal: 150
-online orders a month at an average basket of AED 900. Gives a list of
-4,000 customers.
+The owner wants Meta and Google ads for Ramadan gifting and a CRM move, which we
+decline in writing. Budget AED 12,000 a month media. Goal: 150 online orders a
+month at an average basket of AED 900. Gives a list of 4,000 customers.
 
 ## Diligence record
 

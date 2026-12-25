@@ -277,11 +277,11 @@ const OWNER_RULES = [
   'Property adverts are held until their permit number is on them. Clinics,'
     + ' finance, food and education give one sector document at intake. [4gk,'
     + ' 4hb]',
-  'Six services (4rw); another service\'s request gets a link to its own chat'
-    + ' (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly'
+  'Six services (5di); another service\'s request gets a link to its own chat'
+    + ' (4rk). No shoots are sold (4so). No monthly'
     + ' plans (4nr). A website pick locks nothing:'
     + ' re-pick that day (4yc).',
-  'Social: content (16 or 30 a month, each with a story,'
+  'Social: content (12 or 24 a month, each with a story,'
     + ' via connected accounts) and ads management (no organic '
     + 'posts). [4uk, 4ul, 4un, 4uo]',
 

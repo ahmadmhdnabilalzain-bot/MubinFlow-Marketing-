@@ -96,22 +96,6 @@ test('4nm: stories are held in plan, cost, gate and post', () => {
   }
 });
 
-test('4nm: live selling is a playbook of the pack, sourced, tested', () => {
-  const r = rowOf('social-commerce');
-  assert.equal(r.gap, undefined);
-  const pb = 'skills/social-media-manager/playbooks/live-selling-show.md';
-  assert.ok(r.ours.includes(pb));
-  assert.match(read('skills/social-media-manager/SKILL.md'),
-    /playbooks\/live-selling-show\.md/);
-  assert.match(read(pb), /\[S41001\]/);
-  assert.match(read('skills/social-media-manager/sources.md'),
-    /## S41001/);
-  assert.match(read('evals/social-media-manager/scenarios.md'),
-    /live selling show for a gift shop/);
-  assert.match(read('evals/social-media-manager/rubric.md'),
-    /live selling show for a gift shop/);
-});
-
 test('4nm: a closed row that loses its holder file fails', () => {
   const m = clone(matrix);
   rowOf('stories');

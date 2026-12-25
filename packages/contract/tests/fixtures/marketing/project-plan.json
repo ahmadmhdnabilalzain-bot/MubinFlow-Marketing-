@@ -29,7 +29,7 @@
         "version": 1
       },
       {
-        "artifact": "resource-confirmation",
+        "artifact": "access-checklist",
         "version": 1
       }
     ],
@@ -151,7 +151,7 @@
         {
           "id": "D4",
           "deliverable": "Quote form",
-          "artifactId": "landing-page-build",
+          "artifactId": "website-build",
           "due": "2027-01-27",
           "state": "queued"
         },
@@ -186,7 +186,7 @@
         },
         {
           "id": "D5",
-          "owner": "cro-specialist",
+          "owner": "social-media-manager",
           "signer": "performance-lead"
         }
       ],
@@ -304,8 +304,8 @@
         },
         {
           "id": "T14",
-          "task": "landing-page-spec",
-          "owner": "cro-specialist",
+          "task": "website-brief",
+          "owner": "account-manager",
           "days": 3,
           "class": "build"
         },
@@ -318,7 +318,7 @@
         },
         {
           "id": "T16",
-          "task": "landing-page-build",
+          "task": "website-build",
           "owner": "web-developer",
           "days": 5,
           "class": "build"
@@ -367,15 +367,15 @@
         },
         {
           "id": "T24",
-          "task": "lifecycle-map",
-          "owner": "cro-specialist",
+          "task": "paid-media-plan",
+          "owner": "ppc-specialist",
           "days": 3,
           "class": "build"
         },
         {
           "id": "T25",
           "task": "content-calendar build",
-          "owner": "cro-specialist",
+          "owner": "social-media-manager",
           "days": 5,
           "class": "build"
         }
@@ -771,7 +771,7 @@
         "r": "web-developer",
         "a": "operations-manager",
         "c": [
-          "cro-specialist"
+          "copywriter"
         ],
         "i": [
           "account-manager"
@@ -779,7 +779,7 @@
       },
       {
         "deliverable": "D5 email",
-        "r": "cro-specialist",
+        "r": "social-media-manager",
         "a": "performance-lead",
         "c": [
           "copywriter"

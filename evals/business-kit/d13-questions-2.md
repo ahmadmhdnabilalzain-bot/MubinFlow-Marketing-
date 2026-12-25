@@ -86,7 +86,7 @@ File: frameworks/printed-arabic-bars-check.md
 
 ### Q47
 Level: senior. Selection: parallel columns or two complete editions for a 40
-  page book?
+page brand guide?
 
 Expected: Two complete editions; parallel columns suit up to 12 pages.
 
@@ -124,9 +124,9 @@ Expected: 8 pt against 7 pt; Arabic looks smaller at the same point size.
 File: frameworks/kit-spec-table.md
 
 ### Q52
-Level: basic. Roll-up size and dead zone?
+Level: basic. The three common envelope sizes?
 
-Expected: 850 x 2,000 mm, bottom 200 mm free of text.
+Expected: DL 110 x 220 mm, C5 162 x 229 mm, C4 229 x 324 mm.
 
 File: frameworks/kit-spec-table.md
 

@@ -40,7 +40,6 @@ const table = {
     qrCodes: count((p) => /^qr\//.test(p)),
     emailSignatures: count((p) => /^signature\/.*\.html$/.test(p)),
     letterheads: count((p) => /^letterhead\//.test(p)),
-    profiles: count((p) => /^profile\//.test(p)),
     decks: count((p) => /^deck\//.test(p)),
   },
   has: {

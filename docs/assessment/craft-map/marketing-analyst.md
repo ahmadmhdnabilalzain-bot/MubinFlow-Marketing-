@@ -1,10 +1,12 @@
 # Craft map: marketing-analyst
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M2 (4gt, 4gw). Packs read: `marketing-analyst`, `ai-search`, `compliance`,
 `document-shapes`, `ecommerce`, `google-data`, `measurement`, `platform-specs`,
 `scrapecreators`, `social-listening`, `uae-market`, `uae-media-buying`.
 
-Topics: 75. Held: 53. Thin: 18. Missing: 4.
+Topics: 74. Held: 52. Thin: 18. Missing: 4.
 
 ## Sources the map is built from
 
@@ -132,8 +134,6 @@ missing is stated.
   `measurement/attribution.md`
 - Incrementality and geo tests: **held**. `measurement/incrementality.md`,
   `marketing-analyst/frameworks/media-mix-incrementality.md`
-- Marketing mix modelling: **held**.
-  `marketing-analyst/frameworks/mix-model-spec.md`
 - Experiment design and analysis: **held**.
   `marketing-analyst/playbooks/experiment-analysis.md`
 - Creative testing and reading: **held**.
@@ -162,16 +162,8 @@ missing is stated.
   `marketing-analyst/library/g7/promotion-lift.md`
 - SEO and organic analysis: **held**.
   `marketing-analyst/library/g7/organic-analytics.md`
-- Email and CRM analytics: **held**.
-  `marketing-analyst/frameworks/list-health-and-deliverability.md`
-- Social and influencer analytics: **held**.
-  `marketing-analyst/library/g7/social-influencer-lift.md`
-- App analytics and mobile measurement: **held**.
-  `marketing-analyst/library/g7/app-cohorts.md`
 - Ecommerce analytics: **held**.
   `marketing-analyst/library/g7/basket-analysis.md`
-- Marketplace and retail media analytics: **held**.
-  `ecommerce/retail-media-measurement.md`
 - Clean rooms and first-party data: **held**.
   `measurement/clean-rooms-and-tag-gateway.md`,
   `measurement/first-party-data-stack.md`
@@ -268,11 +260,11 @@ and R recipes, GTM
    reference, BigQuery cost and GA4 export schema, pipelines
 and
    scheduling, DuckDB, Robyn and Meridian run guides, Clarity setup,
-  
+
 Looker Studio blends. Adds `frameworks/python-recipes.md`,
-  
+
 `frameworks/gtm-reference.md`, `frameworks/bigquery-cost-and-schema.md`,
-  
+
 `frameworks/mmm-run-guide.md`.
 4. Unit N4, reporting for UAE readers (3 topics):
 Arabic and bilingual

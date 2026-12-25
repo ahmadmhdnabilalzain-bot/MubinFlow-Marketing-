@@ -1,4 +1,4 @@
-// The writer for Meta, TikTok, X and Pinterest, over scripted answers:
+// The writer for Meta, TikTok and X, over scripted answers:
 // made paused in the client's account, started only on their approval,
 // a refusal freeing the corrected words, an unclear send staying locked.
 import { describe, expect, it } from "vitest";
@@ -57,8 +57,8 @@ const film = { kind: "video", file: "a/oven.mp4" };
 const approval = { plan: "p", totalAed: 3000, by: "o",
   at: "2026-12-07T09:00:00Z", how: "client-signed-in" as const };
 
-describe.each([["meta", image], ["tiktok", film], ["x", undefined],
-  ["pinterest", image]])("%s", (x, media) => {
+describe.each([["meta", image], ["tiktok", film], ["x", undefined]])(
+  "%s", (x, media) => {
   it("is made paused in the client's account and resumed only on the "
     + "approval", async () => {
     const w = world(), port = zernioCampaignPort(w.d, x as never);

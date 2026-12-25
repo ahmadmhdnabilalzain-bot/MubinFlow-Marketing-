@@ -25,7 +25,7 @@ Ramadan hours matter.
   no-send window for time-critical B2B messages and calls, and check
   the client's own site hours [judgment].
 
-Rule: schedule B2B outreach Monday to Thursday morning. Consumer posts
+Rule: schedule B2B posts and ads Monday to Thursday morning. Consumer posts
 follow the audience's habit in the data, not a Western "best time"
 chart [judgment].
 

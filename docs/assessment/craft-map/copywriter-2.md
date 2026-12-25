@@ -40,10 +40,6 @@ Continues copywriter.md.
 - Mentoring and editing other writers: **held**.
   `copywriter/library/l8/copy-operations-and-mentoring.md`
 
-**Awards**
-
-- Award criteria (Cannes, D&AD, Effie): **held**.
-  `copywriter/library/l8/award-jury-copy.md`
 ### Language
 
 **Arabic**
@@ -181,24 +177,24 @@ topics): whole-site copy,
    email craft, push and in-app, chatbot scripts, app
 store copy,
    case studies, white papers, brochures and decks, employer brand,
-  
+
 packaging copy. Adds `playbooks/site-copy.md`,
-  
-`playbooks/case-study-and-white-paper.md`,
+
+`library/l8/website-case-study.md`,
    `playbooks/app-store-copy.md`,
 `playbooks/push-and-chatbot-copy.md`,
    `playbooks/brochure-deck-packaging.md`,
-`playbooks/job-ads.md`.
+`playbooks/careers-page.md`.
 4. Unit C4, language craft (9 topics): story craft,
 rhetoric, humour,
    rhythm, Arabic saj and poetic devices, bilingual lockup
 copy,
    billboard craft, speeches, accessibility of language. Adds
-  
+
 `frameworks/story-craft.md`, `frameworks/rhetoric-and-rhythm.md`,
-  
+
 `frameworks/humour.md`, `frameworks/arabic-saj-and-wordplay.md`,
-  
+
 `playbooks/billboard-and-speech.md`.
 5. Unit C5, working practice (7 topics):
 defending copy, taking
@@ -208,8 +204,7 @@ and
    leadership.
 Adds `playbooks/defend-and-concede.md`,
    `playbooks/writer-designer-pair.md`,
-`playbooks/ghostwriting.md`,
-   `checklists/award-jury-copy.md`.
+`playbooks/ghostwriting.md`.
 
 No topic is a
 UAE-wide gap in the core (hooks, structures, Arabic,

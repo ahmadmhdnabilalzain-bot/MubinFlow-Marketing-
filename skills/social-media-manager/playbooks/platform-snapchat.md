@@ -40,7 +40,7 @@ non-skippable; its best-practice page says to mirror the short, linear
 telling of Snaps, "around 5 to 6 seconds". [S178] Its 2023 blog says to
 pack a punch in the first few seconds, shoot vertical, caption for
 sound off, always include a call to action and favour first-person,
-UGC-style content. [S178] The whole message therefore sits inside
+phone-shot style content. [S178] The whole message therefore sits inside
 about 6 seconds: hook and promise together, not a slow build. A Snap
 claim that full-screen ads win more attention cites a footnote not
 shown: claimed, not shown. The 3-second hook rate fits Meta and

@@ -18,7 +18,7 @@ is in the object, the faces and the stock, never in a new mark.
 Second, the UAE cards are the Dubai-made set, all by one studio, and
 only two set Arabic (`gulf-wasl.md`,
 `gulf-national-pavilion-uae.md`); read those, the three pieces below
-and the studied UAE profiles for the Arabic rules.
+and the studied UAE pieces for the Arabic rules.
 
 ## The questions a card must answer, and who answers them best
 
@@ -158,6 +158,6 @@ minimum corner radius before the files were built.
   Not only the nearest.
 - Arabic on a UAE card: start from `gulf-wasl.md` and
   `gulf-national-pavilion-uae.md`, then the three pieces and the UAE
-  profiles; say which you read.
+  pieces; say which you read.
 - A card that must work for both scripts: one job per side.
 - Near alternative: the card library for production only.

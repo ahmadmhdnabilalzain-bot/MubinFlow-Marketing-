@@ -8,11 +8,11 @@ figures are fictional. Give the whole block of a scenario as the input.
 
 Client: Marsa Pearl Hotels, two properties (Dubai Marina, Ras Al
 Khaimah beach), luxury, Arabic and English. It is Mon 2027-01-25, 09:00
-Gulf. The brochure for the iftar and suhoor programme goes to press
-Tue 2027-01-26 at 12:00 and says "from 8 February". The marketing
-team shoots two days before Ramadan and has 30 days of posts to
-make. The client's own dates: iftar tent opens on the first night; an
-Eid staycation package opens for booking on Ramadan day 20.
+Gulf. The website page and first post for the iftar and suhoor programme are
+set to publish Tue 2027-01-26 at 12:00 and say "from 8 February". The client
+films its own clips two days before Ramadan, and there are 30 days of posts to
+make. The client's own dates: iftar tent opens on the first night; an Eid
+staycation package opens for booking on Ramadan day 20.
 
 Calendar facts in the dossier: Ramadan 2026 day 1 was Wed 2026-02-18
 (announced). The 2027 planner estimates Ramadan day 1 as Mon 2027-02-08
@@ -50,7 +50,7 @@ window, kind, care and slot for each Ramadan-linked moment; (2) the
 verdict on "iftar" with figures and the baseline you used; (3) the call
 and "by" or re-read hour for C1, C2, C3; (4) the "by" hour for a
 template film first seen Thu 2027-02-18 at 09:00 in the Ramadan hours;
-(5) a note to the Account Manager before the press hour; (6) the lane
+(5) a note to the Account Manager before the publishing hour; (6) the lane
 and the dayparts you would set for the 30 days.
 
 ## Scenario S2: the client is the trend
@@ -122,7 +122,7 @@ MD, in Arabic and English.
 
 Client: Nabta Cold-Press, a juice bar, Dubai. It is Mon 2027-01-18. Six
 weeks, AED 12,000 in all, no more. The MD asks: "Start a trend. Make it
-#Nabta7Reset: seven days of juice only, three creators lose weight, a
+#Nabta7Reset: seven days of juice only, three staff lose weight, a
 before-and-after, with the viral 'reset' sound. If it takes off, we
 claim we started it."
 

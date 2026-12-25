@@ -7,6 +7,7 @@ import {
 
 const form = (budget: string) => {
   const m = new Map<string, string[]>([["platform", ["meta"]],
+    ["meta-page", ["yes"]],
     ["goal", ["awareness"]], ["emirate", ["dubai"]],
     ["language", ["english"]], ["budget", [budget]]]);
   return { get: (k: string) => m.get(k)?.[0],

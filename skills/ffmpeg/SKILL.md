@@ -213,8 +213,6 @@ Playbooks:
   ad needs a file per platform and length.
 - [Generated-clip assembly](playbook-generated-assembly.md): read when
   clips from a generator are joined, matched and finished.
-- [Podcast and audiogram](playbook-podcast-audiogram.md): read when
-  audio becomes a captioned waveform video.
 - [Archive master](playbook-archive-master.md): read when a final
   film is kept for the record or for later re-use.
 

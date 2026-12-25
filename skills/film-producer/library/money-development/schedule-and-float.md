@@ -36,14 +36,12 @@ date. Not for a one-person edit of a day: use
 2. **Approval rule.** Each client approval is a task with an owner and
    a date. Late approval moves the date by its lateness; say so in
    writing at the first sign.
-3. **Permit rule.** A permit task has a fallback date; see
-   `drone-and-permit-lead-times.md`.
-4. **Post time rule.** For each post stage, write the person-days and
+3. **Post time rule.** For each post stage, write the person-days and
    the elapsed days apart: a render, a transfer and a client review
    take elapsed time with no person working.
-5. **Lock rule.** A picture lock date is set before the grade and
+4. **Lock rule.** A picture lock date is set before the grade and
    the mix start; a change after lock re-opens both and is priced.
-6. **Ramadan and holiday rule.** Working hours and holidays move
+5. **Ramadan and holiday rule.** Working hours and holidays move
    tasks; see `../../uae.md`.
 
 ## Post time model

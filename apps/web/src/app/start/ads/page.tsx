@@ -1,8 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import {
-  ADS_EMIRATES, ADS_GOALS, ADS_LANGUAGES, ADS_PLATFORMS, ADS_SALES_EVENTS,
-  ADS_TIERS,
+  ADS_ACCOUNT_MINIMUM_NOTE, ADS_EMIRATES, ADS_GOALS, ADS_LANGUAGES,
+  ADS_MEDIA, ADS_NEEDS,
+  ADS_PLATFORMS, ADS_TIERS,
 } from "@payroll/contract";
+import { BASE_PATH } from "../../../lib/base-path";
 import { Submit } from "../../../components/client/submit";
 import { Card, Frame } from "../../../components/signup/frame";
 import { signedWords } from "../../../server/signed-words";
@@ -10,6 +12,8 @@ import { requireSeat } from "../../../server/seat";
 import { appArabic } from "../../../lib/app-lines";
 import { adsBuilders } from "../../../server/ads-builders";
 import { saveAdsForm } from "./actions";
+import { AdFiles } from "./files";
+import { Needs } from "./needs";
 
 // The words, in English and Arabic (plain Modern Standard Arabic);
 // no price is shown anywhere (4ro).
@@ -30,22 +34,35 @@ const en = {
   budget: "Monthly ad budget in AED (paid by you to the platforms)",
   budgetNote: "This is your own money, spent on the ad platforms. "
     + "We never take it.",
-  where: "For Facebook and Instagram ads, fill in the one that matches "
-    + "your goal (they are your own Page, pixel and app)",
+  where: "For Facebook and Instagram enquiries or bookings (your own "
+    + "Page and instant form)",
   leadPage: "Enquiries and bookings: your Facebook Page number",
   leadForm: "Enquiries and bookings: your instant form number",
   leadLink: "Enquiries and bookings: the page people go to (https://)",
-  pixel: "Sales: your pixel number",
-  pixelEvent: "Sales: the event to count",
-  appId: "App installs: your app number",
-  appStore: "App installs: the store",
-  appUrl: "App installs: the store page (https://)",
+  googleNote: "On Google your ad is a search ad that sends people to "
+    + "your page. It promises no enquiry, booking or sale.",
+  minimums: "The least your budget must give each platform: TikTok "
+    + "AED 184 a day, LinkedIn AED 37 a day, Snapchat AED 5 a day, "
+    + "Facebook and Instagram AED 2 a day.",
+  accountMinimum: ADS_ACCOUNT_MINIMUM_NOTE,
+  filesTop: "We write the ads. The pictures or films are yours: add "
+    + "them here.",
+  filesAdd: "Add a picture or film",
+  filesSending: "Sending {name}: {pct}%",
+  filesDone: "{name} is added.",
+  fileFor: Object.fromEntries(Object.entries(ADS_MEDIA).map(([p, r]) =>
+    [p, `Your file for ${r.name}: ${r.needs}.`])),
+  choose: "Choose",
+  yes: "Yes",
+  no: "No",
+  needs: Object.fromEntries(ADS_NEEDS.map((n) =>
+    [n.field, { ask: n.ask, help: n.help }])),
   tier: "Package",
   tierOpen: "Decide later",
   save: "Save my ads form",
   platform: { meta: "Facebook and Instagram", tiktok: "TikTok",
-    google: "Google and YouTube", snapchat: "Snapchat",
-    linkedin: "LinkedIn", x: "X", pinterest: "Pinterest" },
+    google: "Google Search", snapchat: "Snapchat",
+    linkedin: "LinkedIn", x: "X", reddit: "Reddit" },
   goals: { enquiries: "Enquiries", sales: "Sales", visits: "Visits",
     followers: "Followers", bookings: "Bookings", installs: "App installs",
     awareness: "Awareness" },
@@ -85,10 +102,12 @@ export default async function AdsForm({ searchParams }:
       {w.error} {signedWords(was("why"), was("sig"))}</p> : null}
     <Card><form action={saveAdsForm} className="flex flex-col gap-5">
       <input type="hidden" name="order" value={q.order ?? ""} />
+      <AdFiles base={BASE_PATH} w={w} />
       <fieldset className="grid gap-3"><legend>{w.platforms}</legend>
-        {ADS_PLATFORMS.map((p) => <div key={p} className="grid gap-1">
+        {ADS_PLATFORMS.map((p) => <div key={p}
+          className="group/p grid gap-1">
           <label className={box}><input type="checkbox" name="platform"
-            value={p}
+            value={p} disabled={!ready.has(p)}
             defaultChecked={had("platform", p)} />{w.platform[p]}
             {ready.has(p) ? null : <span data-testid={`soon-${p}`}
               className="rounded-full bg-app-sunken px-2 text-xs">{soon}
@@ -96,7 +115,15 @@ export default async function AdsForm({ searchParams }:
           <input name={`account-${p}`} dir="ltr" className={input}
             defaultValue={was(`account-${p}`)}
             placeholder={w.account} aria-label={`${w.platform[p]}: `
-            + w.account} /></div>)}
+            + w.account} />
+          {p === "google" && ready.has(p)
+            ? <p className="app-t-small m-0">{w.googleNote}</p> : null}
+          {ready.has(p) ? <Needs platform={p} w={w} was={was} /> : null}
+          {ADS_MEDIA[p] && ready.has(p)
+            ? <p className="app-t-small m-0 hidden
+              group-has-[[name=platform]:checked]/p:block">{w.fileFor[p]}
+            </p> : null}
+        </div>)}
       </fieldset>
       <label className="grid gap-1">{w.goal}
         <select name="goal" required className={input}
@@ -118,23 +145,14 @@ export default async function AdsForm({ searchParams }:
         <input name="budget" inputMode="numeric" required dir="ltr"
           defaultValue={was("budget")} className={input} /></label>
       <p className="app-t-small m-0">{w.budgetNote}</p>
+      <p className="app-t-small m-0">{w.minimums}</p>
+      <p className="app-t-small m-0">{w.accountMinimum}</p>
       <fieldset className="grid gap-2"><legend>{w.where}</legend>
         {([["lead-page", w.leadPage], ["lead-form", w.leadForm],
-          ["lead-link", w.leadLink], ["pixel-id", w.pixel],
-          ["app-id", w.appId], ["app-url", w.appUrl]] as const).map(
+          ["lead-link", w.leadLink]] as const).map(
           ([n, l]) => <label key={n} className="grid gap-1">{l}
             <input name={n} dir="ltr" className={input}
               defaultValue={was(n)} /></label>)}
-        <label className="grid gap-1">{w.pixelEvent}
-          <select name="pixel-event" className={input}
-            defaultValue={was("pixel-event") || undefined}>
-            {ADS_SALES_EVENTS.map((e) => <option key={e} value={e}>{e}
-            </option>)}</select></label>
-        <label className="grid gap-1">{w.appStore}
-          <select name="app-store" className={input}
-            defaultValue={was("app-store") || undefined}>
-            <option value="apple">App Store</option>
-            <option value="google">Google Play</option></select></label>
       </fieldset>
       <label className="grid gap-1">{w.tier}
         <select name="tier" className={input} defaultValue={was("tier")}>

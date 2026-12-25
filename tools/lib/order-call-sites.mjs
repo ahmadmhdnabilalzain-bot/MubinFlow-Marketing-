@@ -37,8 +37,6 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(raw, a.order)' },
   { file: 'tools/lib/approval-seats.mjs', call: 'approval seats (4rd)',
     needle: 'orderAsk(call, order)' },
-  { file: 'tools/profile-pictures.mjs', call: 'picture art direction',
-    needle: 'orderAsk(raw, fs.existsSync(orderFile)' },
   { file: 'tools/lib/social-pictures.mjs', call: 'picture prompt writer',
     needle: 'orderAsk(claudeAsk, d.order)' },
   { file: 'tools/social-order-live.mjs', call: 'social copywriter (loop)',

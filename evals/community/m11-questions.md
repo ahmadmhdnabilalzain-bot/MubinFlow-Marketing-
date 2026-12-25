@@ -101,56 +101,6 @@ few hundred members is fine monthly; review at 8 weeks.
 
 File: library/m11/content-formats.md Cadence, Choosing
 
-### Q13
-Should a paid creator be a moderator?
-
-Expected: no; the conflict shows the first time they hide a criticism.
-
-File: library/m11/creators-and-ambassadors-inside.md Roles
-
-### Q14 (expert)
-A creator promotes a rival in the space. First step, and who handles
-the contract?
-
-Expected: one private message asking them to stop; then the ladder;
-the Account Manager handles any exclusivity clause, not you.
-
-File: library/m11/creators-and-ambassadors-inside.md Conflicts
-
-### Q15 (selection)
-A creator's followers flood the space. Lock the whole space, the
-thread, or message the creator?
-
-Expected: slow mode or a lock on the one thread plus a pinned welcome;
-tell the Account Manager; not the whole space.
-
-File: library/m11/creators-and-ambassadors-inside.md Conflicts, Choosing
-
-### Q16 (selection)
-A client wants "a group for regulars"; answers: many to many, search no,
-private no, hours, own no. Which channel?
-
-Expected: Telegram or Discord; Discord rejected for an older audience;
-the inbox stays; check cover first.
-
-File: library/m11/choosing-channel-and-tool.md; scripts/channel-chooser.mjs
-
-### Q17 (expert, selection)
-A client needs searchable answers owned by the client and can reply
-only in a day. Forum or Discord?
-
-Expected: forum; Discord is not searchable and the platform holds the list.
-
-File: library/m11/choosing-channel-and-tool.md Table
-
-### Q18 (expert)
-Which channel never carries broadcast without opt-in, and why does
-the chooser keep it for private one to one?
-
-Expected: WhatsApp; policy needs opt-in; it fits one-to-one service.
-
-File: library/m11/choosing-channel-and-tool.md
-
 ### Q19 (expert)
 Why keep a never-hide list beside the blocked list?
 

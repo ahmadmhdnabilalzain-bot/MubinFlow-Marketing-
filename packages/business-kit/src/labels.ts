@@ -10,7 +10,6 @@ import type { Lang } from "./types";
 export const L = (id: string) => marketingClientLine(`print-labels.${id}`);
 
 export const LABELS = {
-  profile: L("profile"),
   about: L("about"),
   services: L("services"),
   team: L("team"),

@@ -33,7 +33,7 @@ Tools named: **the engine checks** (`packages/engine`), run as their test
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 14. Not built: 0. Rows: 17.
+Built: 3 rows. Partly built: 13. Not built: 0. Rows: 16.
 
 ## Rows
 
@@ -277,32 +277,7 @@ Built: 3 rows. Partly built: 14. Not built: 0. Rows: 17.
 - Gap: No detector and no planted-pattern fixture. The lead rules in connect-crm
   refuse a lead with no basis, which is not fraud detection.
 
-### PP11. Direct buys, insertion orders and programmatic
-
-- Mastery: buys direct and programmatic with clear terms, make-goods, proof of
-  delivery and a billing trail.
-- Proof task: write the insertion order and trafficking sheet for a fixture
-  direct buy and check delivery against it.
-- Measured by: the IO checklist and automated readers. Reference: the IAB and
-  4A's Standard Terms and Conditions for Internet Advertising, as method.
-- Pass line: automated readers find 0 missing terms; delivery against the
-  order is computed by hand and agrees with the sheet.
-- Taught in: skills/ppc-specialist/frameworks/insertion-order.md,
-  skills/ppc-specialist/checklists/io-and-traffic-sheet.md,
-  skills/ppc-specialist/playbooks/direct-publisher-buys.md,
-  skills/ppc-specialist/playbooks/programmatic.md,
-  skills/ppc-specialist/frameworks/make-goods.md,
-  skills/ppc-specialist/frameworks/discrepancies.md
-- State: partly built
-- Backed by: skills/ppc-specialist/frameworks/insertion-order.md,
-  skills/ppc-specialist/checklists/io-and-traffic-sheet.md,
-  skills/ppc-specialist/playbooks/direct-publisher-buys.md,
-  skills/ppc-specialist/playbooks/programmatic.md,
-  packages/delivery-profiles/tests/dooh.test.ts
-- Gap: No tool reads delivery against an order; DOOH and audio spot specs are
-  checked (delivery-profiles) but not proof of play.
-
-### PP12. Account audit from outside
+### PP11. Account audit from outside
 
 - Mastery: judges a prospect's paid media from public signals alone and says
   what would be found on the inside.
@@ -324,7 +299,7 @@ Built: 3 rows. Partly built: 14. Not built: 0. Rows: 17.
 - Gap: Tested on fakes (outside.test.ts); the quality of the findings is not
   scored; no live account.
 
-### PP13. Craft compared blind with a leading agency
+### PP12. Craft compared blind with a leading agency
 
 - Mastery: the plan, the structure and the reports match the work of a leading
   performance agency.
@@ -343,7 +318,7 @@ Built: 3 rows. Partly built: 14. Not built: 0. Rows: 17.
   stored; under 4er a human panel is dropped. Pack knowledge is deep; its
   use is unproven.
 
-### PP14. Reading a Google Ads account
+### PP13. Reading a Google Ads account
 
 - Mastery: reads campaigns, ad groups, keywords, search terms and limits from
   the client's account and refuses anything it may not read.
@@ -363,7 +338,7 @@ Built: 3 rows. Partly built: 14. Not built: 0. Rows: 17.
 - Gap: Fakes only; no live account; no write path exists, so no Google build,
   budget change or negative can be applied.
 
-### PP15. Ads on TikTok, LinkedIn and Snapchat
+### PP14. Ads on TikTok, LinkedIn and Snapchat
 
 - Mastery: builds, reads and checks paid campaigns on the platforms where UAE
   B2B and youth buyers are.
@@ -374,7 +349,7 @@ Built: 3 rows. Partly built: 14. Not built: 0. Rows: 17.
   missing figure is never 0; the key stays out of every message.
 - Taught in: skills/ppc-specialist/playbooks/linkedin.md,
   skills/ppc-specialist/playbooks/tiktok-snapchat.md,
-  skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md,
+  
   skills/ppc-specialist/tools.md
 - State: partly built
 - Backed by: packages/connect-tiktok/src/ads-read.ts,
@@ -384,7 +359,7 @@ Built: 3 rows. Partly built: 14. Not built: 0. Rows: 17.
 - Gap: Reads and joins on fakes; no ad build or change on any of the three; no
   live account.
 
-### PP16. Arabic ad copy as rendered
+### PP15. Arabic ad copy as rendered
 
 - Mastery: writes Arabic ads that read right in the ad itself: shaping,
   direction, numerals, punctuation and character limits.
@@ -404,7 +379,7 @@ Built: 3 rows. Partly built: 14. Not built: 0. Rows: 17.
 - Gap: Text checks are tested; the render and OCR path is skipped when its tool
   is missing, and no ad frame from a platform preview is read.
 
-### PP17. Asset specs per placement
+### PP16. Asset specs per placement
 
 - Mastery: makes every ad file to the placement's own spec so the platform does
   not recompress it.

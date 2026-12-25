@@ -41,14 +41,6 @@
         "version": 1
       },
       {
-        "artifact": "assessment-conversion",
-        "version": 1
-      },
-      {
-        "artifact": "assessment-lifecycle",
-        "version": 1
-      },
-      {
         "artifact": "assessment-website",
         "version": 1
       }
@@ -126,19 +118,6 @@
       ]
     },
     "threeThings": [
-      {
-        "thing": {
-          "$lines": [
-            "The buy button and checkout hide the order on a",
-            "phone."
-          ]
-        },
-        "because": [
-          "conversion:f1",
-          "conversion:f2"
-        ],
-        "discipline": "conversion"
-      },
       {
         "thing": {
           "$lines": [
@@ -234,28 +213,6 @@
         "version": 1
       },
       {
-        "discipline": "conversion",
-        "by": "cro-specialist",
-        "digest": {
-          "$lines": [
-            "See the signed assessment: three findings, three",
-            "opportunities, one thing it could not judge."
-          ]
-        },
-        "version": 1
-      },
-      {
-        "discipline": "lifecycle",
-        "by": "cro-specialist",
-        "digest": {
-          "$lines": [
-            "See the signed assessment: three findings, three",
-            "opportunities, one thing it could not judge."
-          ]
-        },
-        "version": 1
-      },
-      {
         "discipline": "website",
         "by": "web-developer",
         "digest": {
@@ -282,17 +239,6 @@
       }
     ],
     "programme": [
-      {
-        "id": "a1",
-        "window": "days-1-30",
-        "action": "Move the buy button up and offer guest checkout",
-        "discipline": "conversion",
-        "owner": "cro-specialist",
-        "needsFromClient": "Access to the shop settings",
-        "measuredBy": "Orders started against orders finished",
-        "productToday": "after-connection",
-        "connection": "the shop and its analytics"
-      },
       {
         "id": "a2",
         "window": "days-1-30",
@@ -350,16 +296,6 @@
         "measuredBy": "Cost per order against the break-even",
         "productToday": "after-connection",
         "connection": "an advertising account"
-      },
-      {
-        "id": "a7",
-        "window": "days-61-90",
-        "action": "Send a re-order reminder after each order",
-        "discipline": "lifecycle",
-        "owner": "cro-specialist",
-        "needsFromClient": "Consent record for the list",
-        "measuredBy": "Re-orders within 60 days",
-        "productToday": "not-yet"
       }
     ],
     "tiers": [
@@ -368,12 +304,11 @@
         "contentForPeriod": "0.00",
         "boostingForPeriod": "200.00",
         "holds": [
-          "a1",
           "a2",
           "a3"
         ],
         "leavesOut": [
-          "Paid test and email reminders"
+          "Paid test"
         ],
         "targets": [
           {
@@ -530,14 +465,13 @@
         "contentForPeriod": "750.12",
         "boostingForPeriod": "400.00",
         "holds": [
-          "a1",
           "a2",
           "a3",
           "a4",
           "a5"
         ],
         "leavesOut": [
-          "Email reminders"
+          "Nothing more"
         ],
         "targets": [
           {
@@ -718,13 +652,11 @@
         "contentForPeriod": "784.54",
         "boostingForPeriod": "800.00",
         "holds": [
-          "a1",
           "a2",
           "a3",
           "a4",
           "a5",
-          "a6",
-          "a7"
+          "a6"
         ],
         "leavesOut": [
           "Nothing in this plan"

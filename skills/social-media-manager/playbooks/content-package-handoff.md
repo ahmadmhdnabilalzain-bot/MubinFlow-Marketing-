@@ -3,9 +3,9 @@
 ## Trigger
 
 A client on the social media **content creation and scheduling**
-service (LEDGER 4un): two packages, per month: 16 pieces (4 static
-posts, 4 carousels, 4 motion reels, 4 cinematic reels) or 30 (6
-static posts, 8 carousels, 16 videos, 8 and 8 by default). Pieces are made,
+service (LEDGER 4un): two packages, per month: 12 pieces (3 static
+posts, 3 carousels, 3 motion reels, 3 cinematic reels) or 24 (6
+static posts, 6 carousels, 12 videos, 6 and 6 by default). Pieces are made,
 then scheduled and published through the client's connected accounts
 ([scheduling](scheduling-service.md)). This playbook covers only the item that
 cannot go through a connection: a platform that refuses one (a WhatsApp
@@ -68,8 +68,8 @@ Effort: 45 minutes per month of content.
 
 - For an item the client posts by hand, the pack states, per
   platform, what the client must do that a scheduled post would have
-  carried: set the cover frame, add the paid partnership label where a creator
-  or partner is involved [S15005], apply the AI label where realistic
+  carried: set the cover frame, add the paid partnership label where a partner
+  is involved [S15005], apply the AI label where realistic
   AI is in the piece [S15006][S15007], and schedule inside the
   platform's limits [S145].
 - A watermark added by another tool makes the post unoriginal for
@@ -96,4 +96,3 @@ hand-off note. A pack the client can post without a call is finished.
   if the client still prefers files, this hand-off.
 - A client who asks the agency to post: that is the service itself,
   inside the package price. Not an extra.
-- A package with a creator piece: the label step spelled out.

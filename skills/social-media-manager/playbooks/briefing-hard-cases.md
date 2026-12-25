@@ -212,7 +212,7 @@ goes to the support form (4rt).
 - He rejects a standing term (the 48 hours, the one free round): say it
   once more, plainly and kindly, offer the fast lane or the fixed review
   day, then carry on with the brief and the price. The terms are not
-  negotiable and the meeting does not stall on them: he decides whether
+  negotiable and the chat does not stall on them: he decides whether
   to pay. If he says he is leaving or needs no more replies, send one
   short closing line and stop.
 - He wants a post held until he says yes: not available; say so and
@@ -227,7 +227,7 @@ goes to the support form (4rt).
   wording inside his limits. What is his: the limits, the facts, the
   yes.
 
-## When the meeting goes wrong
+## When the chat goes wrong
 
 - The client goes silent: leave the question open once; the brief is
   saved; we remind every 24 hours to his sign-up email (4rg).

@@ -39,7 +39,7 @@ cause lies in one agent's work, that agent attends.
 Have the Project Manager's fact sheet ready first: planned against
 actual dates, buffer used, on-time rate, rework rate, items that
 went red. Add the `task-log`, the change log, the risk register,
-the `ops-review`, and the client feedback the `account-manager`
+the monthly operations figures, and the client feedback the `account-manager`
 holds. Facts first, then talk. Put no opinion in `refs`.
 
 ## The agenda (at most 600 characters)

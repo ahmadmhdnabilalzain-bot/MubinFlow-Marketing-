@@ -46,13 +46,6 @@ A mass-premium brand copies a luxury house's silence. Wise?
 No; it has not earned the awareness; keep one luxury cue and use offers.
 `sector-luxury.md`.
 
-### Q46
-
-Name the three levels of brand architecture.
-
-Corporate or umbrella, endorsed or sub-brand, individual product brand.
-`brand-architecture-naming.md` [S15244].
-
 ### Q47 (expert)
 
 When should you not endorse?

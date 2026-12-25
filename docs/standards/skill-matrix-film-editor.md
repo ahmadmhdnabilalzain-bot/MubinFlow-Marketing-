@@ -43,7 +43,7 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 19. Not built: 1. Rows: 23.
+Built: 3 rows. Partly built: 18. Not built: 1. Rows: 22.
 
 Round 58 added a "Taught in" field to every row (the pack file that
 teaches it), changed the judges in the proofs to model viewers (4er),
@@ -392,8 +392,7 @@ the audit that runs without a person, and render capacity.
   packages/delivery-profiles/src/dooh-check.ts,
   packages/delivery-profiles/src/dooh-legibility.ts,
   packages/delivery-profiles/tests/dooh.test.ts
-- Taught in: `deliver-the-film.md`; the out-of-home pack's film delivery
-  files, linked from the router.
+- Taught in: `deliver-the-film.md`.
 - Gap: the broadcast row is EBU R 128, not a UAE broadcaster's own
   page (none found); no cinema profile; no film of this kind made.
 
@@ -484,27 +483,7 @@ creator style, the picture side of a dub and AI-assisted post.
   recorded answers); its engines are not yet run live, and the fixture
   is read against the voice by `viewer-av`.
 
-### F21. The creator-style cut and the same-day edit
-
-- Mastery: a native-feeling cut with a spoken hook in the first six
-  frames, and an event film out in hours, with every check that still
-  applies kept.
-- Proof task: cut one brief both ways and read the hook, pace and
-  caption timings; plan a same-day clock for an event.
-- Measured by: `edit_look` shot times and the rough-cut check.
-- Pass line: hook inside six frames; every check named in the
-  playbook run; no film leaves without its rights record.
-- State: partly built
-- Backed by: skills/film-editor/playbooks/cut-creator-style.md,
-  skills/film-editor/playbooks/same-day-event-edit.md,
-  skills/film-editor/checklists/rough-cut-check.md,
-  packages/edit/src/look.ts
-- Taught in: `cut-creator-style.md` (the look as decisions, what must
-  still be checked); `same-day-event-edit.md` (the clock, the rules).
-- Gap: the figures for a held hook are judgement until a first real
-  job measures them (see the verification note).
-
-### F22. The picture side of a dub
+### F21. The picture side of a dub
 
 - Mastery: conforms the picture to a new voice, syncs a visible mouth
   within the window, and times Arabic subtitles and on-screen text.
@@ -522,7 +501,7 @@ creator style, the picture side of a dub and AI-assisted post.
   the sound design pack.
 - Gap: the sync window is not measured against real dubbed shots.
 
-### F23. AI-assisted post and close-out
+### F22. AI-assisted post and close-out
 
 - Mastery: uses an AI tool for part of a cut, caption or clean-up only
   with its check; archives a delivered film so it can be re-cut.

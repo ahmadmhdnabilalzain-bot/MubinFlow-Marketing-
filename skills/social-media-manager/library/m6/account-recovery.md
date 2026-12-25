@@ -7,7 +7,7 @@ the keys. This file is the access runbook.
 
 ## When to use, and when not
 
-Use at onboarding (set it up), at every staff or creator change
+Use at onboarding (set it up), at every staff change
 (remove access) and on the day an account is taken. Do not use it to
 guess a client's passwords: the agent never holds a password.
 
@@ -27,8 +27,8 @@ guess a client's passwords: the agent never holds a password.
 4. **A recovery sheet kept by the client**, not the agency: admin
    emails, which phone holds the codes, backup codes stored offline.
    The agent writes the template; the client's person fills it.
-5. **Remove access the day the person leaves**, from roles, from
-   creator tools and from any scheduler.
+5. **Remove access the day the person leaves**, from roles and from any
+   scheduler.
 
 ## Runbook: the day an account is taken [judgment]
 
@@ -53,8 +53,7 @@ Verify from the app, not the link.
 ## Choosing
 
 - **Role-based access** fits every business account; it does not fit a
-  personal creator account, where the creator keeps the login and a
-  contract sets the removal date.
+  personal account.
 - **A shared password manager** fits tools with no roles; it needs the
   owner's tool choice and never holds a personal account.
 - **Passkey or key** fits the highest-value admin; it does not fit a
@@ -99,6 +98,4 @@ An access audit that finds an unknown app is an incident, not a tidy-up.
 - A client with two admins and a sheet: audit quarterly. Not yearly.
 - A hijacked account with ad payment exposed: pause the ad account
   first. Not announce.
-- A creator's own account: the creator keeps the login; the contract
-  covers it. Not this runbook.
 - A leaver today: remove roles today. Not at month end.

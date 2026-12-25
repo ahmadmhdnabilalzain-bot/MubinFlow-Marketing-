@@ -506,7 +506,6 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Taught in: playbooks/forms-crm-whatsapp.md, frameworks/form-spam-controls.md
 - Backed by: skills/web-developer/frameworks/form-spam-controls.md,
   skills/web-developer/playbooks/forms-crm-whatsapp.md,
-  packages/connect-whatsapp/package.json, packages/connect-email/package.json,
   packages/proof-clinic/tests/booking.test.ts
 - Gap: proof-clinic's form is browser-tested: a field error each, focus on the
   first, retry, and Arabic. Nothing is sent, so no channel delivery; no spam

@@ -11,7 +11,7 @@ import {
 
 /** Who may call them. */
 export const MARKETING_MATERIAL_CALLERS = ["client-onboarding",
-  "graphic-designer", "creative-director", "cro-specialist",
+  "graphic-designer", "creative-director",
   "marketing-strategist", "web-developer"] as const;
 
 const why = text(3, 300);

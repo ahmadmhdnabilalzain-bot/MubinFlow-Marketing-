@@ -55,9 +55,6 @@ first allocation, so it is named in `Built from` only when one exists.
   evidence, one target (a ROAS number or a CPA in AED), floor, ceiling
   in AED (a capped line's ceiling is its amount), low-base-high
   forecast in AED of revenue or leads, stop-loss and owner.
-- Owned channels (the client's own email, WhatsApp, SMS sends; not sold
-  by us): their media spend in AED and fees, or "Not known:" and who
-  finds it. Omit if the client runs none.
 - Test budget: AED and percentage (10 to 15 per cent).
 - Test plan: the tests to run (angles, formats, platforms), with the AED
   each; each test: hypothesis, decision rule, sample
@@ -109,7 +106,6 @@ first allocation, so it is named in `Built from` only when one exists.
 | --- | --- | --- |
 | `ppc-specialist` | Writes `paid-media-plan` inside the lines | YYYY-MM-DD |
 | `seo-specialist` | Plans organic work to the stated roles | YYYY-MM-DD |
-| `cro-specialist` | Notes on the client's own sends only | YYYY-MM-DD |
 | `account-manager` | Shares the allocation with the client | YYYY-MM-DD |
 | `marketing-analyst` | Issues `measurement-plan` v2 | YYYY-MM-DD |
 ```

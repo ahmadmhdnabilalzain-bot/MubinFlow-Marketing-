@@ -45,8 +45,8 @@ diagnosis, comparing audiences.
 4. Segment by device, language, source, new vs returning; mobile and
    Arabic often differ.
 5. Find the largest absolute leak, then ask where fixing it yields the
-   most outcomes per effort. Hand findings to CRO through the
-   Performance Lead.
+   most outcomes per effort. Hand page findings to the web developer
+   through the Performance Lead.
 - Funnels in GA4 explorations depend on retention and sampling limits
   ([data model](analytics-data-model.md)).
 - Off-platform steps (call, WhatsApp, visit) break the funnel. Join
@@ -125,8 +125,7 @@ figure from method 2 or 3 "provisional".
   fits ranking the leaks ("of those who started, how many
   finished"); open fits sizing a step. State which, with the date
   range and step order, and never quote one rate against the other
-  [S36620]. The numbered check is in the cro-specialist playbook
-  `playbooks/funnel-analysis.md` (plain text).
+  [S36620]. 
 - **Window.** Use one conversion window for every step (same session,
   or 7 days). A longer window raises every rate; never compare funnels
   with different windows.

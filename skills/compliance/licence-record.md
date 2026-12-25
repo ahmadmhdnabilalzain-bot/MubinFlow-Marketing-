@@ -118,8 +118,7 @@ Control
   of the IP file. A rival's marks stay out without the owner's written
   permission.
 - **User-generated content and customers**: written permission quoting
-  the post and the uses; keep the post link and date; credit as asked
-  (see `ugc-and-rights.md` in the video-production pack).
+  the post and the uses; keep the post link and date; credit as asked.
 - **Customer names, testimonials and case studies**: written consent
   for the named use, approval of the final words, and no personal data
   that was not agreed (see
@@ -205,7 +204,7 @@ Checked by / date / second check:
   an app.
 - Two-year licence, campaign evergreen: the asset expires with items
   still live.
-- A stock clip with a billboard brand visible: chain of title.
+- A stock clip with a street-poster brand visible: chain of title.
 - An AI image made on a free plan that trains on inputs: flag, replace
   if the client content was in it.
 

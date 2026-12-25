@@ -3,9 +3,9 @@
 ## Trigger
 
 A statement about a recall, an incident, an outage or an apology is
-ready in two languages, usually in three sizes (full statement, SMS,
-push), and a release time is fixed. The review comes before any
-channel is loaded.
+ready in two languages for the client's own accounts and ads (a post and
+its short replies), and a release time is fixed. The review comes
+before anything is posted. We review no press or text-message forms.
 
 ## Inputs
 
@@ -14,7 +14,7 @@ channel is loaded.
   ask) and the release time.
 - The Arabic brand sheet: register, address, blessings barred,
   currency and digits.
-- The channel limits the client sends through.
+- The limits of the accounts and ad formats it goes to.
 
 ## Steps
 
@@ -36,11 +36,11 @@ channel is loaded.
    Done when no sentence claims more or less than the English. A
    minimised risk ("a few", "rare") added in Arabic is level 2.
 4. **Check the instruction to the customer** is exact and the same
-   in all sizes: what to do (do not eat, return, keep the receipt or
+   in every piece: what to do (do not eat, return, keep the receipt or
    not), what they get back, and whom to call. Address in the plural
    masculine per the sheet.
-5. **Count the short sizes**, in UTF-16 code units, as an SMS gateway
-   counts them (see below). Done when each size has a number.
+5. **Count the short pieces** (a reply line, a pinned comment, an ad
+   line) as the platform counts them. Done when each has a number.
 6. **Check the line ends** of the batch code and the phone number:
    a Latin code or a number at a line end in a right-to-left line
    moves; put each on its own line after a colon (mixed-direction
@@ -51,24 +51,11 @@ channel is loaded.
    with fixes, return or escalate, with the corrected Arabic and gloss,
    and what automated checks cannot settle.
 
-## Counting the short sizes
+## Short pieces
 
-- **SMS**: Arabic text is sent as UCS-2 (16-bit units) [S38]. The units
-  per message and per part are in
-  [SMS segments](../../platform-specs/sms-segments.md); read them
-  there, not here. Count
-  every character: letters, spaces, digits, punctuation and any
-  [LRM]; an emoji counts as two. A statement SMS is kept to one
-  message (the single-message limit in the segments file), so the facts
-  are not split across parts.
-- **Push**: the house limit is 40 characters for the line that shows
-  on a lock screen, then the facts again in the app screen. The count
-  is made the same way; the number is the editor's rule of thumb, not a
-  platform limit, and the platform's own preview settles the cut-off.
-  [judgment]
-- All three sizes carry the same facts, figures and batch code; a size
-  is trimmed, never changed (ledger 4df). Show the count beside each
-  line, e.g. "(64)".
+- Every piece carries the same facts, figures and batch code; a short
+  one is trimmed, never changed (ledger 4df). Show the count beside
+  each line, e.g. "(64)".
 
 ## The release clock
 
@@ -110,25 +97,25 @@ minus 1 hour 30 minutes they go to the Account Manager.
 
 ## Quality gate
 
-Every size counted, every claim matched to the English, the holding
+Every short piece counted, every claim matched to the English, the holding
 line written, and the list of what only the client or a render settles.
 
 ## Output
 
 Verdict, ranked findings with fixes and gloss, the counted short
-sizes, the holding line, the escalation order with times, the list of
+pieces, the holding line, the escalation order with times, the list of
 automated-check items (tone, shaping of the batch code, the Latin
 code at a line end).
 
 ## Failure modes
 
 - Fixing spelling and calques while the claim errors stay.
-- A short size that changes a figure to fit.
+- A short piece that changes a figure to fit.
 - Skipping the re-read to save ten minutes.
 
 ## Effort
 
-About 15 minutes per 100 words per size, plus 10 minutes for the
+About 15 minutes per 100 words, plus 10 minutes for the
 count and the holding line.
 
 ## Method of a senior, in more detail
@@ -138,10 +125,9 @@ Verified: 2026-12-14.
   date and phone line is checked against the approved English before
   any wording is read.
 - **One apology, one instruction.** The statement says what happened,
-  what to do and where to ask, in that order, in all sizes.
-- **Count the short sizes the way the sender counts**: UTF-16 code
-  units for SMS; the push limit is the house rule, tested in the
-  platform preview. [S38]
+  what to do and where to ask, in that order, in every piece.
+- **Count as the platform counts**, and check the preview before
+  release.
 - **Read for what a hurried reader keeps**: the first sentence and
   the instruction.
 - **Read the holding line** as a separate piece: it must not promise
@@ -153,9 +139,9 @@ Verified: 2026-12-14.
 - A regulator named as having approved a step.
 - A blessing beside a health or safety line.
 - A batch code at a line end, in a right-to-left line: it moves.
-- A phone number split across an SMS segment boundary.
+- A phone number split across a line.
 - A statement that blames a supplier the English does not name.
-- Three sizes with three different refund or return instructions.
+- Two pieces with two different refund or return instructions.
 - A time zone or a date left out of a deadline.
 
 ## Choosing: statement, holding line or hold

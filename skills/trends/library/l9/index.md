@@ -21,8 +21,6 @@ Read this file to find the right method. Older files stay in
 - [Meme anatomy](meme-anatomy.md): template, slot, remix, decay.
 - [Formats, paid boost and search capture](trend-formats-and-paid.md):
   what to make and when to spend.
-- [Creator partnership](creator-trend-partnership.md): playbook
-  (advice only, not a service we sell until talent signs up).
 - [Trend effect and category map](trend-effect-and-category-map.md):
   what counts as proof; the rivals' map.
 - [From trend to insight](trend-to-insight.md): playbook.

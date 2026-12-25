@@ -84,30 +84,6 @@ share is a single cross-post that cannot fit the cover or caption.
 
 File: frameworks/repurposing.md
 
-### D31-Q10 (expert)
-A creator scores 82 but has no permit evidence. What happens?
-
-Expected: No paid work. The permit check is separate from the score and blocks
-paid work.
-
-File: frameworks/creator-scoring.md
-
-### D31-Q11 (expert)
-Name two checks beyond the score that expose an inflated audience.
-
-Expected: Overlap of the creator's top commenters with the client's followers;
-variance of the last ten posts' views; cost per expected view from the median.
-
-File: frameworks/creator-scoring.md
-
-### D31-Q12 (selection)
-A launch week needs reach; two creators score 58 (410k) and 82 (34k). Choose.
-
-Expected: For a booking or trust goal the 82 with a three-video test. Decline
-the 58 or offer a view-based single-post trial. Not buy followers.
-
-File: frameworks/creator-scoring.md
-
 ### D31-Q13 (expert)
 A new account under 90 days: what mix and why?
 
@@ -206,31 +182,6 @@ Four experts and one editor: everyone every week or a rota?
 Expected: A monthly rota, one topic each; no expert over 40 per cent of posts.
 
 File: frameworks/staff-authored-content.md
-
-### D31-Q25 (expert)
-Who can start an Instagram Live, and how is it rehearsed?
-
-Expected: A public account with 1,000 followers or more; Practice mode starts
-the live for no one.
-
-File: playbooks/live-and-event-coverage.md
-
-### D31-Q26 (expert)
-What does a saved Live keep?
-
-Expected: Only the video, not comments, likes or viewers; export those during
-the week.
-
-File: playbooks/live-and-event-coverage.md
-
-### D31-Q27 (selection)
-A product demo with a link for a client with 8,000 followers. Live or
-pre-recorded reel?
-
-Expected: A pre-recorded reel plus a pinned post; a Live for few viewers is
-poor value and the link is easier.
-
-File: playbooks/live-and-event-coverage.md
 
 ### D31-Q28 (expert)
 Why export Instagram figures weekly?

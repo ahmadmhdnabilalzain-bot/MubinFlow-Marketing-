@@ -1,4 +1,4 @@
-// The queue's handler for the kind `social-post` (LEDGER 4rw): a worker
+// The queue's handler for the kind `social-post` (LEDGER 5di): a worker
 // that holds a post unit runs the gate again and sends it to the
 // client's own account, through the order's own function. A busy answer
 // puts the unit back for a later try; a refusal ends it, with the

@@ -4,6 +4,7 @@
 // one short run of the agent's own file and packs: it may read its
 // packs and must submit its answer with one tool. Nothing is scripted
 // here beyond how the answer is handed back.
+import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type { MarketingIntakeChatState } from "@payroll/contract";
 import type {
@@ -263,7 +264,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
     const r = await one(cfg, stats, "client-onboarding",
       `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}${
         i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
-        needsMethod(cfg.root)}`,
+        needsMethod(cfg.root)}\n${fiveServicesRule(cfg.root)}`,
       replyTool(s), Turn, first);
     if (!r.value) throw new Error(r.error ?? "no turn");
     return r.value;

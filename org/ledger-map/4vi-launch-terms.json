@@ -8,7 +8,7 @@
    "tools/arabic-check.test.mjs"
   ],
   "fix": "None needed",
-  "why": "owner: launch all but ugc-photo-video; Arabic by a tool"
+  "why": "owner: launch all but pictures-and-video; Arabic by a tool"
  },
  {
   "id": "4vj",
@@ -191,17 +191,6 @@
    "tools/rival-gaps.test.mjs: 4wb"
   ],
   "why": "self-serve rows must be exceptions"
- },
- {
-  "id": "4wc",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "apps/web/tests/talent-join-page.test.ts: both sign-up pages",
-   "apps/web/tests/talent-services-closed.test.ts: stays closed",
-   "packages/signup/tests/talent-not-orderable.test.ts: not orderable"
-  ],
-  "why": "both sign-up pages serve; no client can order talent work"
  },
  {
   "id": "4wd",
@@ -1781,10 +1770,9 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/org-23.test.mjs",
-   "tools/find-gone.mjs"
+   "docs/briefs/w-org-23.md"
   ],
-  "why": "the test reads every file; built on the branch"
+  "why": "being built; the test comes with it"
  },
  {
   "id": "5di",

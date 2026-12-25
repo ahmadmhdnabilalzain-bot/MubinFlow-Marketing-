@@ -54,8 +54,7 @@ survey-based, not a count [S68].
 - Accounts ran at 105.5% of population, with 2 hours 50 minutes a day
   on social media and 8.2 platforms used a month [S68].
 - Top reasons for use: family and friends 46.8%, finding inspiring
-  things to buy or stimulate 30.4%, buying products 26.9%, following
-  influencers 23.1% [S68].
+  things to buy or stimulate 30.4%, buying products 26.9% [S68].
 - The same factsheet lists Botim among the most-used apps and Instagram
   among the most downloaded [S68]. Botim carries calls: see the
   calls note below.
@@ -94,23 +93,6 @@ changes it at its discretion [S19932].
   [S37].
 - Ramadan ad spend for UAE is estimated near AED 880m for 2026, from
   one economist's estimate, converted at the dirham peg [unverified].
-
-Buying routes outside social and search (outdoor, screens, connected TV,
-radio, retail media, press) are in the
-[uae-media-buying](../uae-media-buying/SKILL.md) pack.
-
-## Influencers
-
-**Advice only: not a service we sell.**
-
-The advertiser permit is issued by the National Media Authority
-(formerly the UAE Media Council) [S38]; NMA pages, read 11 Dec 2026.
-The rule belongs to the `compliance`
-pack, advertiser and creator permits file:
-[compliance](../compliance/SKILL.md).
-
-Guidance for marketers, not legal advice; check the primary source and note the
-date read before acting.
 
 ## Choosing
 

@@ -38,7 +38,7 @@ const WRONG = {
   'language-default': 'Write the captions in English by default.',
   'campaign-offer': 'We run the WhatsApp campaigns for the launch.',
   'both-built': 'Build Arabic and English versions of each template.',
-  'package-count': 'We sell 12 posts a month to small shops.',
+  'package-count': 'We sell 20 posts a month to small shops.',
   'no-shoot': 'Services the agency arranges (a shoot) are not at cost.',
   'own-account': 'Ask for a demo account to film in.',
   'our-price': 'Package 1 costs AED 5,000 a month.',

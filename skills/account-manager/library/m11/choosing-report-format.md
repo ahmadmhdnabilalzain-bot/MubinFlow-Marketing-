@@ -31,7 +31,7 @@ Map: readers from "Readers"; shapes from "Shapes"; choice from
 3. Live dashboard (see
    [dashboard review](../../checklists/dashboard-review.md)).
 4. Spend-and-results table only.
-5. Quarterly review deck (see [QBR](../g8/qbr.md)).
+5. Quarterly review deck.
 
 ## Choosing
 

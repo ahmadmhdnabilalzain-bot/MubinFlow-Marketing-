@@ -48,8 +48,7 @@ reports, analytics and a fixed prompt set, and say what each cannot see.
 - Cloudflare reports consumers referred by AI search convert at between
   three times and over five times the rate of traditional search;
   vendor claim, unreplicated here [S17003].
-- What to do with AI-referred visits on the page is in cro-specialist
-  playbooks/ai-referred-visitors.md.
+
 
 ## The prompt set
 

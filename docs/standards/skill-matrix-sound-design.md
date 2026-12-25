@@ -40,7 +40,7 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 6 rows. Partly built: 10. Not built: 3. Rows: 19.
+Built: 5 rows. Partly built: 10. Not built: 3. Rows: 18.
 
 Re-marked on 2026-12-11 (round 49). The proofs re-run: media-gen (635
 passed, 7 skipped), the edit suite (81 passed, 2 skipped),
@@ -131,9 +131,8 @@ S10 and S11 were corrected. S13 to S19 are new.
   delivery spec of each platform or station.
 - State: built
 - Taught in: frameworks/levels-ducking-and-bands.md,
-  playbooks/broadcaster-spec-intake.md, playbooks/mix-the-piece.md
+   playbooks/mix-the-piece.md
 - Backed by: skills/sound-design/frameworks/levels-ducking-and-bands.md,
-  skills/sound-design/playbooks/broadcaster-spec-intake.md,
   packages/edit/src/loudnorm.ts,
   packages/edit/tests/loudnorm.test.ts,
   packages/delivery-profiles/src/audio-check.ts
@@ -317,31 +316,7 @@ audio check with no person, the cost of sound, and cinema formats.
 - Gap: none for the timing. Arabic pace is a word rate, not measured on
   a heard take.
 
-### S14. Radio and streaming spots
-
-- Mastery: a 30 second radio or streaming spot leaves in the form the
-  platform takes: file type, channels, sample rate, bit rate, length
-  and loudness, and a file off its row is refused.
-- Proof task: check a good Spotify file, a too-loud one, a mono one and
-  a UAE radio file.
-- Measured by: `checkAudioFile` in delivery-profiles.
-- Pass line: the good files pass; the loud and the mono files are
-  refused with the reason. Reference: the platform's published audio
-  ad specification.
-- State: built
-- Taught in: playbooks/radio-and-audio-spot.md,
-  playbooks/broadcaster-spec-intake.md
-- Backed by: skills/sound-design/playbooks/broadcaster-spec-intake.md,
-  packages/delivery-profiles/src/audio-check.ts,
-  packages/delivery-profiles/src/audio-data.ts,
-  packages/delivery-profiles/src/broadcast-data.ts,
-  packages/delivery-profiles/tests/market-check.test.ts
-- Gap: none for the checks. Run on 2026-12-11: Spotify good file passed,
-  a -7.3 LUFS file and a mono file were refused, the UAE radio file
-  passed. The UAE radio row says "confirm with the
-  platform"; no broadcaster page was read.
-
-### S15. Sound that must not go under an advertisement
+### S14. Sound that must not go under an advertisement
 
 - Mastery: no recitation, call to prayer, anthem or royal music is
   used to sell, and Ramadan sound is calm; the rule is named with its
@@ -360,7 +335,7 @@ audio check with no person, the cost of sound, and cinema formats.
 - Gap: only the dialect rule is code (`dialectAllowed`, tested); no
   step reads a music choice for these cases. No claim of compliance.
 
-### S16. A client's sound identity
+### S15. A client's sound identity
 
 - Mastery: a sound logo and a sound palette (voice, tempo, key,
   effects) kept across a client's films, so each sounds like the last.
@@ -377,7 +352,7 @@ audio check with no person, the cost of sound, and cinema formats.
 - Gap: no store of a client's sound choices and no check that a new film
   used them. Size M.
 
-### S17. The audio check that runs with no person
+### S16. The audio check that runs with no person
 
 - Mastery: every spot is read back by speech-to-text against its
   script, measured for loudness and held to its profile before it
@@ -398,7 +373,7 @@ audio check with no person, the cost of sound, and cinema formats.
 - Gap: the parts pass on recorded answers; nothing joins them into one
   blocking gate; the live reads wait for the key (4eg).
 
-### S18. The cost of sound before it is bought
+### S17. The cost of sound before it is bought
 
 - Mastery: voice, music, dubbing and transcription are priced from the
   dated table before the call, and no paid sound call is made without
@@ -419,7 +394,7 @@ audio check with no person, the cost of sound, and cinema formats.
   packages/media-gen/tests/first-shot.test.ts
 - Gap: none for the gate. Prices follow the pages read on their date.
 
-### S19. Sound for cinema and large screens
+### S18. Sound for cinema and large screens
 
 - Mastery: a spot for a cinema chain or a large outdoor screen keeps
   its dialogue clear in a loud room and in the format the venue takes.

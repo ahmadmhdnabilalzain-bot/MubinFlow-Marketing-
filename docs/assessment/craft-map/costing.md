@@ -1,5 +1,7 @@
 # Craft map: costing
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M1. Scope: price a client's package from first principles: every
 paid call, retry and pass-through, in AED from a dated rate card, to a
 cost sheet, a selling price and a variance check each month.
@@ -102,25 +104,10 @@ Topics: 74. Held: 74. Thin: 0. Missing: 0.
 ## 4 Pass-through, production and media costs
 
 - HELD: Pass-through lines (~frameworks/pass-through-lines.md)
-- HELD: Field work cards and field-work costing (~frameworks/field-work-card.md,
-  ~playbooks/cost-field-work.md)
-- HELD: Hybrid shoot costing (~frameworks/hybrid-shoot-and-quotes.md,
-  ~playbooks/cost-a-hybrid-shoot.md)
 - HELD: Post-production mix (~playbooks/cost-the-post-mix.md)
-- HELD: Film production budget structure (above and below the line)
-  (~library/g5/production-budget-structure.md); UAE crew day rates stay
-  unsourced, see ~library/g5/uae-crew-and-permit-rates.md
-- HELD: UAE permit and location fee lines
-  (~library/g5/uae-crew-and-permit-rates.md)
-- HELD: Talent, usage and buy-out costing
-  (~library/g5/talent-usage-and-buyouts.md)
 - HELD: Music, stock and font licence costing
   (~library/g5/music-licence-costing.md,
   ~library/g5/stock-and-font-licence-costing.md)
-- HELD: Out-of-home, press and audio rate reading
-  (~library/g5/ooh-press-net-from-card.md)
-- HELD: Influencer and creator fee benchmarks
-  (~library/g5/influencer-and-creator-fees.md)
 - HELD: Print, packaging and production runs
   (~library/g5/print-runs-and-wastage.md)
 - HELD: Ad spend budgeting separate from fees

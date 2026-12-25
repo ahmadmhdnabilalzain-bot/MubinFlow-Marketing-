@@ -88,7 +88,7 @@ describe("the ads order form", () => {
     const to = await went(saveAdsForm(form({ order: "o1",
       platform: ["meta", "tiktok"], "account-meta": "act-99",
       goal: "sales", emirate: ["dubai"], language: ["english"],
-      budget: "lots", "pixel-id": "700", tier: "grow" })));
+      budget: "lots", "lead-page": "700", tier: "grow" })));
     expect(to).toContain("error=bad-input");
     const q: Record<string, string | string[]> = {};
     for (const [k, v] of new URL(to!, "http://x").searchParams) {

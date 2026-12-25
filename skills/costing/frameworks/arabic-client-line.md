@@ -52,8 +52,8 @@ quote, and we will send it before work starts.
 
 ## Worked: the bakehouse option
 
-The line's form only, not a package we sell: we sell 16 or 30 pieces a
-month (4wn). This client chose Arabic and English.
+The line's form only, not a package we sell: we sell 12 or 24 pieces a
+month (5dj). This client chose Arabic and English.
 ```
 نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
 و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية،

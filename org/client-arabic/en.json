@@ -563,7 +563,6 @@
     "level.low": "Low",
     "owner.seo-specialist": "Search specialist",
     "owner.web-developer": "Web developer",
-    "owner.cro-specialist": "Conversion specialist",
     "owner.arabic-editor": "Arabic editor",
     "set.title": [
       "Your search and smart-answer visibility change set"
@@ -802,11 +801,6 @@
       "You can change your pick for {minutes} minutes. After ",
       "that it is locked and we start on your kit."
     ],
-    "msg.delivery": [
-      "Your logo kit is ready to download. It holds your logo, ",
-      "business cards, email signature, stamp artwork and guides for ",
-      "your domain registrar and host."
-    ],
     "msg.working": [
       "We are now working on {what}. Expect it by {by}."
     ],
@@ -852,9 +846,6 @@
     ],
     "auto.fix": [
       "the correction to your details"
-    ],
-    "auto.kit": [
-      "your logo, business cards, signature and stamp"
     ],
     "auto.kit-gates": [
       "the checks on your kit"
@@ -991,7 +982,6 @@
     "snapchat": "Snapchat",
     "linkedin": "LinkedIn",
     "x": "X",
-    "pinterest": "Pinterest",
     "ads": "your {name} ads",
     "adsAll": "your ads and pages"
   },

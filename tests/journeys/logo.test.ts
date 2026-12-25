@@ -1,5 +1,5 @@
 // The logo journey, with business cards, email signatures and stamps
-// (LEDGER 4sy, 4rw, 4rk, 4re). Part one walks the real sign-up and
+// (LEDGER 4sy, 5di, 4rk, 4re). Part one walks the real sign-up and
 // stops at the first step the code cannot take. Part two builds what
 // the code can already make for a logo order, in both languages: the
 // business cards, the e-mail signature and the vCard.

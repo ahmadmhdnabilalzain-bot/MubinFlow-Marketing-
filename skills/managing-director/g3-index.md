@@ -16,8 +16,6 @@ adviser confirms; no claim of compliance is made.
 - [Contract negotiation playbook](playbooks/contract-negotiation.md):
   a client's paper to a signed agreement, with a quality gate.
 - [MSA review checks](checklists/msa-review.md): read before signing.
-- [Worked case](examples/msa-negotiation-case.md): an enterprise paper
-  answered clause by clause.
 
 ## Methods
 
@@ -31,8 +29,6 @@ adviser confirms; no claim of compliance is made.
   cap, indemnities, penalties, cover.
 - [Collections and disputes](frameworks/collections-and-disputes.md):
   chase ladder, delay interest, payment order, mediation, forum.
-- [Negotiation](frameworks/negotiation.md): preparation, anchors,
-  trades, closing, Gulf buyers.
 - [Procurement and spec work](frameworks/procurement-and-spec-work.md):
   supplier pack, ICV, buyer terms, free-work policy.
 - [Value pricing and rises](frameworks/value-pricing-and-rises.md): the

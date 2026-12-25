@@ -175,30 +175,11 @@ describe("the host and the recommendation", () => {
       await signAll(r);
       const host = await r.run("account-manager", "agency-recommendation");
       const a = ask(await host.call("artifact_submit", recommendation((b) => {
-        b.tiers[1].services.push({ service: "email",
-          workId: "email-month", name: "Email programme",
+        b.tiers[1].services.push({ service: "website",
+          workId: "website-month", name: "Website care",
           priceForPeriod: "69.78" });
       })));
-      expect(said(a)).toMatch(/email has no price: the owner sets it/);
-    });
-  it("a cost model is priced from the owner's table only (4ml)",
-    async () => {
-      const r = await rig("50000.00");
-      const submit = async (edit: (b: any) => void) => {
-        const host = await r.run("project-manager", "cost-model");
-        const sub: any = submission("cost-model", 1, "draft");
-        edit(sub.document.body);
-        return said(ask(await host.call("artifact_submit", sub)));
-      };
-      expect(await submit(() => {})).not.toMatch(/owner's price|no price/);
-      expect(await submit((b) => {
-        b.items[0].price = "992.00"; b.totals.price = "992.00";
-        b.totals.margin = "793.60";
-      })).toMatch(/prices social-package-1 at AED 992.00; the owner's price/);
-      expect(await submit((b) => {
-        b.items[0].item = "poster-print";
-        for (const l of b.lines) l.item = "poster-print";
-      })).toMatch(/poster-print: no price: the owner sets it/);
+      expect(said(a)).toMatch(/website has no price: the owner sets it/);
     });
   it("refuses a service whose cost is not in the table", async () => {
     const r = await rig("50000.00");
@@ -398,7 +379,7 @@ describe("a client with no budget entered", () => {
     const r = await noBudgetRig();
     const host = await r.run("ppc-specialist", "campaign-build");
     const a = ask(await host.call("release_request", { client: CLIENT,
-      action: "spend-extra-for-tests", summary: "Extra for tests",
+      action: "pay-for-service", summary: "Pay for it",
       amount: "10.00" }));
     expect(said(a)).toMatch(/no budget is entered yet/);
   });

@@ -1,54 +1,8 @@
-# Questions (D13, print, signs and kit items): business kit
+# Questions (D13, print and kit items): business kit
 
 Answer from the pack alone. Each shows the expected answer and file.
 Level: basic, senior or expert. Selection questions are marked.
 Files are under skills/business-kit/.
-
-### Q1
-Level: expert. Why not outline Arabic before the shaping is final?
-
-Expected: A later correction becomes a redraw; outline last.
-
-File: frameworks/sign-arithmetic.md
-
-### Q2
-Level: senior. Selection: a bilingual fascia against an Arabic-only sign.
-Which needs optical parity?
-
-Expected: The bilingual fascia; the Arabic-only sign needs only the reading
-  distance.
-
-File: frameworks/sign-arithmetic.md
-
-### Q3
-Level: expert. Why re-measure parity when the Arabic face changes?
-
-Expected: Parity changes with the face; never carry the 1.15 ratio across faces.
-
-File: frameworks/sign-arithmetic.md
-
-### Q4
-Level: senior. Selection: a logo with a gradient on a sign. Cut vinyl or print
-on film?
-
-Expected: Print on film; cut vinyl suits flat colour and a smooth surface.
-
-File: playbooks/make-signage-artwork.md
-
-### Q5
-Level: expert. What do you do when Arabic strokes fall under the maker's
-minimum?
-
-Expected: Thicken, cut a layer, or refuse under 8 pt; the maker's figure rules.
-
-File: playbooks/make-signage-artwork.md
-
-### Q6
-Level: basic. What comes first on any sign or vehicle job?
-
-Expected: The maker's template and spec.
-
-File: playbooks/make-signage-artwork.md
 
 ### Q7
 Level: senior. Selection: a job still taking edits. Do you outline the Arabic?
@@ -99,43 +53,21 @@ Level: senior. Selection: a firm that only emails. Print background or DOCX?
 
 Expected: DOCX alone.
 
-File: playbooks/make-the-stationery.md
+File: playbooks/make-the-letterhead.md
 
 ### Q14
 Level: expert. What edge must desktop printers keep clear?
 
 Expected: 5 mm unprinted.
 
-File: playbooks/make-the-stationery.md
+File: playbooks/make-the-letterhead.md
 
 ### Q15
 Level: basic. How much of a letterhead page stays clear?
 
 Expected: At least 60 per cent.
 
-File: playbooks/make-the-stationery.md
-
-### Q16
-Level: expert. Client asks for VAT calculated in the template. Answer?
-
-Expected: Refuse; give plain fields and leave tax logic to the finance tool.
-
-File: playbooks/make-invoice-and-quotation.md
-
-### Q17
-Level: senior. Selection: a client on a finance system. Word template or a
-layout brief?
-
-Expected: A layout brief; the system makes the document.
-
-File: playbooks/make-invoice-and-quotation.md
-
-### Q18
-Level: basic. Why keep quotation and invoice separate?
-
-Expected: Their terms differ; one file risks the wrong wording.
-
-File: playbooks/make-invoice-and-quotation.md
+File: playbooks/make-the-letterhead.md
 
 ### Q19
 Level: senior. Selection: a bilingual room. One deck or two?
@@ -180,49 +112,6 @@ Expected: In its own table with dir rtl.
 
 File: playbooks/make-the-email-signature.md
 
-### Q25
-Level: senior. Selection: 48 pages. Saddle stitch or perfect bind?
-
-Expected: Perfect bind, with spine width from the printer.
-
-File: playbooks/make-brochures-and-folders.md
-
-### Q26
-Level: expert. Where must a roll-up keep text clear?
-
-Expected: The bottom 200 mm, covered by the stand.
-
-File: playbooks/make-brochures-and-folders.md
-
-### Q27
-Level: basic. Page counts for saddle stitch?
-
-Expected: Multiples of 4.
-
-File: playbooks/make-brochures-and-folders.md
-
-### Q28
-Level: senior. Selection: a small fleet budget. Wrap or side and rear graphics?
-
-Expected: Side and rear graphics; a full wrap may fail the budget.
-
-File: playbooks/plan-large-format-and-fleet.md
-
-### Q29
-Level: expert. How is the rear letter size set?
-
-Expected: From the two-second gap behind: speed in m/s times 2; shorter
-  message, larger letters.
-
-File: playbooks/plan-large-format-and-fleet.md
-
-### Q30
-Level: basic. Which reading distance is used for a van side?
-
-Expected: About 4 to 10 m, sized for 10.
-
-File: playbooks/plan-large-format-and-fleet.md
-
 ### Q31
 Level: senior. Selection: a request for a digital seal on a contract. Do it?
 
@@ -245,9 +134,11 @@ Expected: Artwork only, no legal effect.
 File: playbooks/make-the-stamp-artwork.md
 
 ### Q34
-Level: senior. Selection: a stitched booklet over 16 pages. Which sum matters?
+Level: senior. Selection: a 340-byte vCard and a 14 mm card QR.
+What goes in the code?
 
-Expected: Creep; a perfect-bound book needs spine width instead.
+Expected: A short link; the vCard is version 14 with 0.19 mm modules and
+never fits a card, so it sits behind the link.
 
 File: frameworks/print-arithmetic.md
 

@@ -40,8 +40,7 @@ covers it. Check the page again on the day; platforms change these rules.
   person agreed, in a form you can show, to messages from this brand
   on this number. A blast to "everyone who commented sale" is not
   allowed; ask for opt-in first, in the thread or through a form.
-- Replies are charged past 1,000 a month per number; see
-  [WhatsApp economics](whatsapp-economics-and-policy.md).
+- Replies are charged past 1,000 a month per number.
 
 ## YouTube
 

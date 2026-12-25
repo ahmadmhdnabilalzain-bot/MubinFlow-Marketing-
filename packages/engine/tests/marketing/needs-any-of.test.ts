@@ -1,6 +1,6 @@
 // A need that another document may meet (`anyOf`): a generation plan
-// starts from a signed production plan, or from a landing page build of
-// the same piece that is in progress. No other row changes its rule.
+// starts from a signed production plan, or from a website build of the
+// same piece that is in progress. No other row changes its rule.
 import { describe, expect, it } from "vitest";
 import { MARKETING_LIFECYCLE } from "@payroll/contract";
 import { marketingCanStart } from "../../src/marketing/gates";
@@ -25,14 +25,15 @@ describe("a generation plan starts from a build in progress", () => {
     expect(r.ok).toBe(false);
     expect(names(r)).toEqual(["production-plan"]);
   });
-  it("starts from a landing page build of the same piece", () => {
-    expect(ask([have("landing-page-build", "draft", "k1")], "k1").ok)
-      .toBe(true);
-    expect(ask([have("landing-page-build", "signed-off", "k1")], "k1").ok)
-      .toBe(true);
+  // the build is made once and carries no key: its piece is the site
+  it("starts the site's plan from the website build", () => {
+    for (const status of ["draft", "signed-off"]) {
+      expect(ask([have("website-build", status)], "website").ok, status)
+        .toBe(true);
+    }
   });
-  it("does not start from the build of another piece", () => {
-    const r = ask([have("landing-page-build", "draft", "k2")], "k1");
+  it("never starts another piece's plan from the website build", () => {
+    const r = ask([have("website-build", "draft")], "k1");
     expect(r.ok).toBe(false);
     expect(names(r)).toEqual(["production-plan"]);
   });
@@ -42,38 +43,12 @@ describe("a generation plan starts from a build in progress", () => {
   });
 });
 
-describe("only two documents have an alternative", () => {
-  // qa-report may start from a landing-page-build or a website-build.
-  it("lists two `anyOf` in the whole lifecycle", () => {
+describe("only one document has an alternative", () => {
+  it("lists one `anyOf` in the whole lifecycle", () => {
     const rows = Object.entries(MARKETING_LIFECYCLE) as unknown as
       [string, { needs: { anyOf?: unknown }[] }][];
     const withAny = rows.filter(([, r]) => r.needs.some((n) => n.anyOf))
       .map(([id]) => id);
-    expect(withAny.sort()).toEqual(["generation-plan", "qa-report"]);
-  });
-});
-
-describe("a landing page spec that declares generated pictures", () => {
-  const spec = (declares?: string[]) => ({ artifact: "landing-page-spec",
-    version: 1, status: "signed-off", period: "2026-12-01-31d", key: "lp-one",
-    body: { firstScreen: declares ? { declares } : {} } });
-  const of = (docs: object[]) => marketingPlanTriggers(docs as never)
-    .map((t) => `${t.artifact}:${t.key}`).sort();
-  it("starts the build and the generation plan of its key", () => {
-    expect(of([spec(["piece-is-generated"])])).toEqual(
-      ["generation-plan:lp-one", "landing-page-build:lp-one"]);
-  });
-  it("carries the declaration as the trigger's condition", () => {
-    const t = marketingPlanTriggers([spec(["piece-is-generated"])] as never)
-      .find((x) => x.artifact === "generation-plan");
-    expect(t?.conditions).toEqual(["piece-is-generated"]);
-  });
-  it("starts only the build when it declares nothing", () => {
-    expect(of([spec()])).toEqual(["landing-page-build:lp-one"]);
-    expect(of([spec([])])).toEqual(["landing-page-build:lp-one"]);
-  });
-  it("starts nothing before it is signed off", () => {
-    const d = { ...spec(["piece-is-generated"]), status: "in-review" };
-    expect(of([d])).toEqual([]);
+    expect(withAny).toEqual(["generation-plan"]);
   });
 });

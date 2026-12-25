@@ -31,7 +31,7 @@ is in the loop; a client note is sent by the system after its check.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
+Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 
 ## Rows
 
@@ -49,9 +49,9 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   packages/marketing/tests/marketing/services/effort.test.ts,
   skills/operations-manager/playbooks/capacity-planning.md,
   skills/operations-manager/frameworks/utilisation-queues.md
-- Taught in: `playbooks/capacity-planning.md` (80 per cent knee, load by
-  week), `frameworks/utilisation-queues.md` (queue wait),
-  `playbooks/confirm-resources.md`, `frameworks/resource-models.md`.
+- Taught in: `playbooks/capacity-planning.md` (80 per cent knee, load by week),
+  `frameworks/utilisation-queues.md` (queue wait),
+  `frameworks/resource-models.md`.
 - Gap: the meters are proven; the plan choice has no scored run.
   Newer: `agency-load.ts` gives each agent's utilisation from the task
   log and flags a load above 80 percent. It has no test file of its
@@ -193,27 +193,7 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   `playbooks/meeting-retro.md`.
 - Gap: attempt limits are proven; no drill has been run.
 
-### OM09. Client assurance and security questionnaires
-
-- Mastery: answers a client security or vendor questionnaire truthfully
-  from what the agency does, without claiming a certification.
-- Proof task: answer the tharwa questionnaire and have a second
-  reader check every answer against a fact.
-- Measured by: questionnaire structure framework; second reader.
-- Pass line: each answer points to a fact or says not done; no claim
-  of compliance or certification; reader finds none invented.
-- State: partly built
-- Backed by: skills/operations-manager/examples/questionnaire-tharwa.md,
-  skills/operations-manager/frameworks/questionnaire-answers-structure.md,
-  skills/operations-manager/templates/security-questionnaire-answers.md
-- Taught in: `frameworks/client-assurance.md`,
-  `frameworks/questionnaire-answers-structure.md`,
-  `templates/security-questionnaire-answers.md`,
-  `checklists/client-assurance-review.md`; worked in the two Daleel and Tharwa
-  examples.
-- Gap: no reader trial.
-
-### OM10. Agency financials and cost control
+### OM09. Agency financials and cost control
 
 - Mastery: reads agency cost, margin and cash by account and by tool,
   and cuts spend that earns nothing.
@@ -227,13 +207,13 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   skills/operations-manager/frameworks/agency-financials.md,
   skills/operations-manager/playbooks/cost-control.md
 - Taught in: `frameworks/agency-financials.md`, `playbooks/cost-control.md`,
-  `playbooks/ops-review.md`; worked in `examples/ops-review-rimal.md`.
+  worked in .
 - Gap: margins are exact and a cost with no revenue is shown apart
   (tests pass); run cost by role is read by tools/run-costs.mjs. No
   tool reads tool and licence costs across accounts, so a cut names no
   saving or risk by code.
 
-### OM11. What the operator watches: alerts, queue and vendors
+### OM10. What the operator watches: alerts, queue and vendors
 
 - Mastery: sees a late queue, a refusing vendor or a lapsing key from
   data, raises each cause once, and logs ids only.
@@ -256,7 +236,7 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   skipped) pass on fakes; no live notifier or queue was watched
   through a real day; the agent has no tool to read alerts.
 
-### OM12. Provider accounts, balances and vendors
+### OM11. Provider accounts, balances and vendors
 
 - Mastery: every provider (generation, voice, data, hosting) has an
   owner, a funded balance and a stated fallback; a refusing vendor is
@@ -278,7 +258,7 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
 - Gap: sums and marks are proven; no live balance is read; a
   fallback per provider is not checked by any tool.
 
-### OM13. Client data, retention and erasure
+### OM12. Client data, retention and erasure
 
 - Mastery: holds only the data the work needs, keeps each client's
   rows apart, ends access when work ends, and erases on request in

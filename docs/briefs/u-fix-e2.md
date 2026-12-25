@@ -73,10 +73,6 @@ the session prompt. Open no pull request.
   whether reposts match keyword search, how filtered stream matches
   long posts, trend alerts from the activity API, current pricing and
   any free credit.
-- WhatsApp templates: limited-time-offer template parts (header,
-  footer, text and code lengths, expiry, time to live), the wait
-  after a per-user marketing limit, and the category given to a
-  template that is unclear or holds only variables.
 - Files: `skills/platform-specs/**` except
   `skills/platform-specs/ads/**`.
 
@@ -192,14 +188,7 @@ This unit also does the cro-specialist agent unit.
 - DMARC staged rollout durations and the testing tag, SPF scope,
   current aggregate and failure report formats and the report
   override rule.
-- cro-specialist depth: CRM batch upsert identifiers, bulk
-  thresholds, list-triggered flows and manual adds, wait steps, wait
-  after a bulk import, cost of a short last page, address
-  normalisation (dots only for the free-mail provider that ignores
-  them), a send carried past a blocked weekday window, double opt-in
-  pending state.
-- Files: `skills/crm-email/**`,
-  `evals/crm-email/**`, `skills/client-onboarding/frameworks/
+- Files: `skills/client-onboarding/frameworks/
   setup-domain-email.md`, `skills/client-onboarding/scripts/
   dns-auth-check*.mjs`, and the BIMI file in `skills/logo-designer`
   (grep `BIMI`).

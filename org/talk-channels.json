@@ -249,7 +249,6 @@
     "tools/lib/social-pictures.mjs",
     "tools/lib/social-genfilm-ports.mjs",
     "tools/claude-seat.mjs",
-    "tools/profile-pictures.mjs",
     "tools/lib/gen-loop-talk.mjs",
     "tools/lib/gen-loop-answer.mjs",
     "tools/lib/gen-loop-lifecycle.mjs",

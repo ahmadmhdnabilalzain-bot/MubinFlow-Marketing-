@@ -19,7 +19,7 @@ describe("consent", () => {
           : clientLine("site-forms.noConsent").ar);
       }
       expect(w.crm.seen).toHaveLength(0);
-      expect(w.mail.posts()).toHaveLength(0);
+      expect(w.mail.sent).toHaveLength(0);
     });
   it("needs the moment the box was ticked, and a believable one",
     async () => {
@@ -63,7 +63,7 @@ describe("spam guard at the door", () => {
         expect(a.notice).toBe("We could not accept this message.");
       }
       expect(w.crm.seen).toHaveLength(0);
-      expect(w.mail.posts()).toHaveLength(0);
+      expect(w.mail.sent).toHaveLength(0);
     });
   it("holds a flagged lead for the client and still thanks the visitor",
     async () => {
@@ -121,29 +121,21 @@ describe("a failing door is a named hold", () => {
       expect(w.crm.posts()).toHaveLength(2);
     });
   it("names the inbox when the mail provider refuses", async () => {
-    const w = await world(upsertOk, { post: () => json(500,
-      { message: "down" }) });
+    const w = await world(upsertOk, { down: true });
     const a: any = await w.form.submit(post());
     expect(a).toMatchObject({ ok: false, code: "held" });
     expect(a.hold.failed[0].door).toBe("inbox");
     expect(a.hold.handed.map((d: any) => d.door)).toEqual(["crm"]);
   });
-  it("names a missing door and a mail cap, never a silent loss",
-    async () => {
-      const w = await world(upsertOk, {}, spec({ destination: "crm" }));
-      const { crm: _off, ...noCrm } = w.doors;
-      const lone = (await import("../src")).createFormHandler(
-        spec({ destination: "crm" }), noCrm);
-      expect(await lone.submit(post())).toMatchObject({ ok: false,
-        code: "held", hold: { failed: [{ door: "crm",
-          reason: "no-door" }] } });
-      const m = await world();
-      let last: any;
-      for (let i = 0; i < 15; i++) last = await m.form.submit(post());
-      expect(last).toMatchObject({ ok: false, code: "held" });
-      expect(last.hold.failed[0]).toMatchObject({ door: "inbox" });
-      expect(last.hold.failed[0].reason).toContain("weekly-cap");
-    });
+  it("names a missing door, never a silent loss", async () => {
+    const w = await world(upsertOk, {}, spec({ destination: "crm" }));
+    const { crm: _off, ...noCrm } = w.doors;
+    const lone = (await import("../src")).createFormHandler(
+      spec({ destination: "crm" }), noCrm);
+    expect(await lone.submit(post())).toMatchObject({ ok: false,
+      code: "held", hold: { failed: [{ door: "crm",
+        reason: "no-door" }] } });
+  });
   it("puts nothing of the visitor in the hold", async () => {
     const w = await world((r, u) => down(r, u));
     const a = await w.form.submit(post());

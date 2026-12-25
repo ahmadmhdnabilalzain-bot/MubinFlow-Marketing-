@@ -3,7 +3,7 @@
 Each scenario gives the full input. The agent holds only the pack.
 Clients are fictional. Task in every scenario: return the cost sheet
 or the decision asked for. Packages A and B here (9 and 17 posts)
-illustrate the method; we sell 16 or 30 pieces a month.
+illustrate the method; we sell 12 or 24 pieces a month.
 
 ## Scenario C1: price the twice-a-week package
 

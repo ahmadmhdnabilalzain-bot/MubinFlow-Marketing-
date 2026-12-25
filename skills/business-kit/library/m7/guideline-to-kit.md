@@ -3,7 +3,8 @@
 Verified: 2026-12-14 (the pack's own kit files re-read; method only).
 
 Use when: the Creative Director has signed a brand guideline and a
-kit of cards, stationery, documents and signs must be built from it.
+kit of cards, stamp, signature, letterhead and presentation must be
+built from it.
 Not for: writing the guideline (the graphic-designer pack and the
 creative-director pack hold that); the kit list and spec table (see
 [kit spec table](../../frameworks/kit-spec-table.md)); the template
@@ -18,13 +19,13 @@ Build one table per kit before any layout. One row per guideline
 rule, with the kit items it touches.
 | Guideline rule | Where it bites in the kit | Test |
 | --- | --- | --- |
-| Logo clear space, minimum | Card, stamp, fleet | Measure proof |
-| Colour by medium | Card CMYK, deck RGB, sign | Printer's proof |
-| Type families and sizes | Letterhead body, invoice, data sheet | Read-back |
+| Logo clear space, minimum | Card, stamp, signature | Measure proof |
+| Colour by medium | Card CMYK, deck RGB, stamp ink | Printer's proof |
+| Type families and sizes | Letterhead body, slide, data sheet | Read-back |
 | Arabic partner and weight | Every bilingual item | Arabic read-back |
-| Bilingual order and digits | Card sides, signage, envelope | Side by side |
-| Imagery rules | Brochure, profile, deck | Photo list |
-| Layout grid | Letterhead, brochure | Overlay |
+| Bilingual order and digits | Card sides, letterhead | Side by side |
+| Imagery rules | Deck | Photo list |
+| Layout grid | Letterhead | Overlay |
 
 - Rule: each row ends in a test someone can run; "looks on brand" is
   not a test.

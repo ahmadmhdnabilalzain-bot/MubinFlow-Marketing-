@@ -117,7 +117,7 @@ export async function openAndStudy(r: Road) {
   const units = await r.w.h.db.query("select state, count(*)::int as n "
     + "from queue_units where kind = 'agent-run' group by state");
   r.acct.add("Study", `${ran} agent runs, each a unit of the queue, `
-    + "made the brief, the dossier, nine assessments, the "
+    + "made the brief, the dossier, seven assessments, the "
     + "recommendation (reviewed) and the win plan.",
   { waiting: names, units: units.rows });
 }

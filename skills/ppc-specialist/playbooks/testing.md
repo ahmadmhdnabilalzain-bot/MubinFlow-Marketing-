@@ -2,13 +2,12 @@
 
 ## Trigger
 
-A hypothesis from the optimisation routine, a creative brief, or a
-CRO idea needs a clean test. The Conversion Specialist owns the
-`experiment-plan`; you run the paid-side tests and agree the plan.
+A hypothesis from the optimisation routine, a creative brief, or a page idea
+needs a clean test. You write the plan for a paid-side test and run it.
 
 ## Inputs
 
-Hypothesis, `experiment-plan`, `optimisation-plan`, `qa-report`,
+Hypothesis, `optimisation-plan`, `qa-report`,
 current baseline, budget reserve.
 
 ## Steps
@@ -94,7 +93,7 @@ Hypothesis, size, rule and end date written before launch.
 
 ## Output
 
-Test entry in the change log; result note; link to `experiment-plan`.
+Test entry in the change log; result note; link to test plan.
 
 ## Failure modes
 

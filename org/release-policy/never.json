@@ -23,7 +23,6 @@
         "skills/copywriter/SKILL.md",
         "skills/social-media-manager/SKILL.md",
         "skills/seo-specialist/SKILL.md",
-        "skills/crm-email/SKILL.md",
         "skills/community/SKILL.md"
       ]
     },
@@ -58,8 +57,7 @@
       "from": [
         "docs/standards/hand-offs.md",
         "skills/copywriter/SKILL.md",
-        "skills/cro-specialist/SKILL.md",
-        "skills/crm-email/SKILL.md"
+        "skills/cro-specialist/SKILL.md"
       ]
     },
     {
@@ -273,8 +271,7 @@
       "what": "Use a customer list without consent on record, or buy lists",
       "person": "no-one",
       "from": [
-        "skills/ppc-specialist/SKILL.md",
-        "skills/crm-email/SKILL.md"
+        "skills/ppc-specialist/SKILL.md"
       ]
     },
     {
@@ -293,13 +290,13 @@
       "id": "change-sender-authentication",
       "what": "Change sender authentication",
       "person": "client",
-      "from": ["skills/crm-email/SKILL.md"]
+      "from": ["docs/standards/hand-offs.md"]
     },
     {
       "id": "contact-anyone-who-opted-out",
       "what": "Contact anyone who opted out",
       "person": "no-one",
-      "from": ["skills/crm-email/SKILL.md"]
+      "from": ["docs/standards/hand-offs.md"]
     },
     {
       "id": "change-site-prices-legal-or-settings",

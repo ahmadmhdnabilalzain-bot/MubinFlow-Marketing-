@@ -80,10 +80,10 @@ test('planted: an exception must name 4so and a listed kind', () => {
     Object.assign(d.rows[0], { status: 'exception', exception: e });
     return fileProblems('website', d).join('\n');
   };
-  assert.match(ex({ ledger: '4sn', kind: 'ugc-shoots', why: 'x' }), /4so/);
+  assert.match(ex({ ledger: '4sn', kind: 'outside-uae', why: 'x' }), /4so/);
   assert.match(ex({ ledger: '4so', kind: 'cheaper', why: 'x' }), /4so/);
-  assert.match(ex({ ledger: '4so', kind: 'ugc-shoots' }), /4so/);
-  assert.equal(ex({ ledger: '4so', kind: 'ugc-shoots', why: 'x' }), '');
+  assert.match(ex({ ledger: '4so', kind: 'outside-uae' }), /4so/);
+  assert.equal(ex({ ledger: '4so', kind: 'outside-uae', why: 'x' }), '');
 });
 
 test('planted: an exception status without an exception, and back', () => {
@@ -91,7 +91,7 @@ test('planted: an exception status without an exception, and back', () => {
   a.rows[0].status = 'exception';
   assert.match(fileProblems('website', a).join(), /go together/);
   const b = closed(readGaps('website'));
-  b.rows[0].exception = { ledger: '4so', kind: 'ugc-shoots', why: 'x' };
+  b.rows[0].exception = { ledger: '4so', kind: 'outside-uae', why: 'x' };
   assert.match(fileProblems('website', b).join(), /go together/);
 });
 
@@ -141,11 +141,11 @@ test('planted 4ti: an open app row fails; the exception passes', () => {
   o.status = 'open'; delete o.exception;
   assert.match(fileProblems('website', open).join('\n'), /4ti/);
   o.status = 'exception';
-  o.exception = { ledger: '4so', kind: 'ugc-shoots', why: 'x' };
+  o.exception = { ledger: '4so', kind: 'outside-uae', why: 'x' };
   assert.match(fileProblems('website', open).join('\n'), /4ti exc/);
   const bad = clone(d);
   const b = bad.rows.find((r) => r.id === row.id);
-  b.exception.kind = 'ugc-shoots';
+  b.exception.kind = 'outside-uae';
   assert.match(fileProblems('website', bad).join('\n'),
     /4tk, 4ue, 4wb, 4wd, 4wy or 4wz/);
 });
@@ -168,7 +168,7 @@ test('planted 4tj: an open template row, or a wrong ledger, fails', () => {
   x.status = 'open'; delete x.exception;
   assert.match(fileProblems('website', a).join('\n'), /4tj/);
   x.status = 'exception';
-  x.exception = { ledger: '4so', kind: 'ugc-shoots', why: 'x' };
+  x.exception = { ledger: '4so', kind: 'outside-uae', why: 'x' };
   assert.match(fileProblems('website', a).join('\n'), /4tj exc/);
   x.exception = { ledger: '4tj', kind: 'outside-uae', why: 'x' };
   assert.match(fileProblems('website', a).join('\n'),
@@ -200,7 +200,7 @@ test('planted 4tk: each skipped kind, and a client newsletter', () => {
   row.status = 'open'; delete row.exception;
   assert.match(fileProblems('website', d).join('\n'), /4tk/);
   row.status = 'exception';
-  row.exception = { ledger: '4so', kind: 'ugc-shoots', why: 'x' };
+  row.exception = { ledger: '4so', kind: 'outside-uae', why: 'x' };
   assert.match(fileProblems('website', d).join('\n'), /4tk exc/);
 });
 
@@ -240,7 +240,7 @@ test('planted 4ue: the ground on any other row is refused', () => {
 test('planted 4ue: a wrong kind on a listed id is refused', () => {
   const d = clone(readGaps('website'));
   const row = d.rows.find((r) => r.id === 'website.wix.cap46');
-  row.exception.kind = 'ugc-shoots';
+  row.exception.kind = 'outside-uae';
   assert.match(fileProblems('website', d).join('\n'), /names 4so/);
 });
 

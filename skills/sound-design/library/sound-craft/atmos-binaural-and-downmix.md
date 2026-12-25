@@ -5,8 +5,7 @@ Verified: 2026-12-14
 Read when a deliverable names Dolby Atmos, 5.1, "immersive", "binaural"
 or "headphone mix", or when a surround mix must fold to stereo. The
 format overview is in
-[spatial and delivery formats][spatial-and-delivery-formats]; cinema
-levels are in [cinema calibration](cinema-calibration.md). This file adds
+[spatial and delivery formats][spatial-and-delivery-formats]. This file adds
 the detail: what a bed and an object are, how a binaural cue is built,
 and the downmix arithmetic, with runs. The agent has no Atmos
 renderer; it specifies, measures and hands over.
@@ -83,8 +82,8 @@ needs a stereo equivalent: pan and filter by hand.
   is the default ([phone playback](../../frameworks/phone-playback.md)).
 - 5.1 fits a broadcaster or a cinema spec that asks for it; Atmos fits
   a premium streamer or a cinema that names it, with a binaural check.
-- Binaural fits a headphone-first product (a podcast, an app, a game
-  trailer) that supports it; it does not fit a venue speaker.
+- Binaural fits a headphone-first product (a phone-first social
+  film) that supports it; it does not fit a venue speaker.
 - An object fits one moving sound (a drone, a plane) or a dialogue
   line that must stay locked; a bed fits ambience and music.
 - Nothing here fits a spot with no spec: deliver stereo and say so.

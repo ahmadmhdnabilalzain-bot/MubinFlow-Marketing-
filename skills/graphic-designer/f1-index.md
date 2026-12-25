@@ -24,11 +24,8 @@ Craft files, by topic:
   [mockups](library/f1/mockups.md).
 - Layout: [grids](library/f1/grids.md),
   [density](library/f1/density-and-rhythm.md),
-  [long documents](library/f1/long-documents.md),
   [slides](library/f1/slide-design.md),
-  [email](library/f1/email-design.md),
-  [share images](library/f1/share-image-matrix.md),
-  [stickers](library/f1/stickers.md).
+  [share images](library/f1/share-image-matrix.md).
 - Tools: [Inkscape](library/f1/tools-inkscape.md),
   [Krita and GIMP](library/f1/tools-krita-gimp.md),
   [Scribus](library/f1/tools-scribus.md),
@@ -37,9 +34,7 @@ Craft files, by topic:
   [Canva depth](library/f1/tools-canva-depth.md).
 
 Worked examples (fictional clients):
-[Rimal share image, stickers, email](library/f1/rimal-share-sticker-email.md),
 [Sahaab retouch and icons](library/f1/sahaab-retouch-and-icons.md),
-[Daleel free-tool brochure](library/f1/daleel-free-tool-brochure.md),
 [Marjan pattern and mockup](library/f1/marjan-pattern-and-mockup.md).
 
 Paid tools (Adobe suite, Glyphs, Figma Dev Mode) are named in

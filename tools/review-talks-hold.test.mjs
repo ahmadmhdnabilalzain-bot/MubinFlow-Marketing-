@@ -28,10 +28,10 @@ test('a hand-over verdict already paid for is not asked again',
     fs.writeFileSync(file, JSON.stringify({ records: [
       ...JSON.parse(fs.readFileSync(ARTS, 'utf8')).artifacts
         .map((x) => make(x.id, x.producer)),
-      signed('cost-model'), signed('client-report'),
-      signed('ops-review')] }));
+      signed('status-report'), signed('content-calendar'),
+      signed('website-concept-pictures')] }));
     const list = handOvers(JSON.parse(fs.readFileSync(file, 'utf8')))
-      .filter((h) => h.reader === 'managing-director');
+      .filter((h) => h.reader === 'account-manager');
     assert.ok(list.length > 1, 'one reader, several documents');
     const asked = [];
     let lost = true;

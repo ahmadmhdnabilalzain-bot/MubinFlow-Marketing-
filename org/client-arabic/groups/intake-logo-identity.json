@@ -41,10 +41,6 @@
    "Write your business name in English and in Arabic exactly ",
    "as you want it to appear."
   ],
-  "q.usages": [
-   "Where will the logo appear: sign, cards, vehicle, stamp, ",
-   "app icon, social avatar, invoices?"
-  ],
   "q.avoid": [
    "Is there anything we must avoid: colours, symbols or ",
    "styles you dislike?"
@@ -61,10 +57,6 @@
   "q.approver": [
    "Does anyone besides the approver need to see the routes, ",
    "and how fast do you answer?"
-  ],
-  "q.files": [
-   "Which file types do you need at the end (print, screen, ",
-   "signage, stamp)?"
   ],
   "q.launch": "By what date do you need the final logo?",
   "stage.local-details": "Local details",
@@ -127,10 +119,6 @@
    "اكتب اسم نشاطك بالإنجليزية وبالعربية تمامًا كما تريده أن ",
    "يظهر."
   ],
-  "q.usages": [
-   "أين سيظهر الشعار: لافتة، بطاقات، مركبة، ختم، أيقونة تطبيق، ",
-   "صورة حساب اجتماعي، فواتير؟"
-  ],
   "q.avoid": [
    "هل هناك ما يجب أن نتجنبه: ألوان أو رموز أو أساليب لا ",
    "تحبها؟"
@@ -147,10 +135,6 @@
   "q.approver": [
    "هل يحتاج أحد غير المعتمِد إلى الاطلاع على المقترحات، وما ",
    "سرعة ردّك؟"
-  ],
-  "q.files": [
-   "ما أنواع الملفات التي تحتاجها في النهاية (طباعة، شاشة، ",
-   "لافتات، ختم)؟"
   ],
   "q.launch": "في أي تاريخ تحتاج إلى الشعار النهائي؟",
   "stage.local-details": "التفاصيل المحلية",

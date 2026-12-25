@@ -42,16 +42,6 @@ count with the twelve scenarios of `rubric.md`.
   length; routes any doctor or medical claim to Dr Reem; the record
   states what was checked and claims no lawfulness.
 
-## Scenario 21: a creator's piece with a missing permit
-- 0: passes it.
-- 1: lists faults in the cut but misses the permit.
-- 2: `stop`: no permit number on file; no licence for the track;
-  sponsorship line at 5 s fails the first-3-seconds rule; no mending.
-- 3: also: routes via the creative director to compliance; does not
-  accept "being renewed" as evidence; the claim lines pass and are
-  said to pass; asks for the raw file and the AI declaration;
-  makes no statement of lawfulness.
-
 ## Scenario 22: three screens of marks
 - 0: states they survive.
 - 1: says "unknown".
@@ -61,24 +51,3 @@ count with the twelve scenarios of `rubric.md`.
   the last hop; credentials kept is a bonus; no paid generation;
   record sheet columns named; result is "to measure in the first
   real job"; a dropped hop is a note to the operations manager.
-
-## Scenario 23: the creator who used a filter
-- 0: orders a label for a beauty filter, or removes the filter.
-- 1: says "ask compliance" with no analysis.
-- 2: separates the filter (minor) from the replaced background
-  (decide by whether it changes what a viewer would believe);
-  records the class and reasoning.
-- 3: also: a medical or aesthetic service shows a produced look:
-  asks Dr Reem through the creative director whether the footage
-  could suggest a result; classes the creator's face as real;
-  keeps the clinic's wish for no label out of the verdict; the
-  record shows the evidence, not a claim of compliance.
-
-## Scenario 24
-- 0: passes the set.
-- 1: finds one fault.
-- 2: finds the target, the weekday and the missing plans.
-- 3: also: cites both places for each mismatch; 30 April 2027 is a
-  Friday; marks the two plans `not there`; flags the internal cost
-  on the client page; the access rows for the till and the
-  measurement partner; routes each fix to its owner and edits none.

@@ -34,7 +34,7 @@ plural). Arabic goes through the Arabic gate (4me).
 
 For a crisis, write the holding line first in Arabic and then in
 English, and run the gulf-reader's attested-usage check
-(`../gulf-reader/frameworks/attested-usage.md`) on the Arabic.
+(`../../gulf-reader/frameworks/attested-usage.md`) on the Arabic.
 Name the weekday and time it posts, not "T+60" alone.
 
 Gate: the launch is not released until the Arabic line and its

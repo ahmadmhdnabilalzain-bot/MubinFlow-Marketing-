@@ -18,8 +18,6 @@ Map: table from "By platform"; testing from "Test"; method choice from
   missed.
 - YouTube: held for review, blocked words and links. Hold what looks
   inappropriate; review daily. Trap: real questions caught.
-- Discord: verification, filter, AutoMod; level 2 or 3, see
-  [Discord](discord-setup-and-moderation.md). Trap: wildcard stems.
 - Telegram: slow mode, join requests, bot. Join request on promo
   links. Trap: bot privacy mode.
 - Slack: public or private, guests. Rules post and guest list. Trap:
@@ -53,10 +51,6 @@ Instagram and YouTube menus: see [tools](../../tools.md) and
   (usually 10 minutes, up to 30 days). [S19303][S19306]
 - WhatsApp: block with optional report; a report sends up to five last
   messages; a group is left, not blocked. [S19305]
-- Discord: verification, AutoMod limits (word lists English only) and
-  the 1,000-term cap, read in [Discord](discord-setup-and-moderation.md)
-  [S19800][S19801]. Telegram: [S19806]. Slack: [S19804][S19805].
-  Discourse: [S19802][S19803]; see each file.
 - Facebook Page help (hide, ban, profanity filter) answered "page isn't
   available" on 2026-12-14 [S19307] and again [S19808]: its settings
   stay [unverified].

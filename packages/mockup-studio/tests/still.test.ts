@@ -5,10 +5,10 @@ import { MARKETING_MODELS, MARKETING_WEB_BLOCKS, marketingStill }
   from "../src/index";
 
 describe("marketingStill", () => {
-  it("refuses a recipe outside the 46", () => {
-    expect(MARKETING_MODELS).toHaveLength(46);
+  it("refuses a recipe outside the 42", () => {
+    expect(MARKETING_MODELS).toHaveLength(42);
     expect(() => marketingStill("teapot", "hero", "4:5", 800))
-      .toThrow(/not one of the 46 recipes/);
+      .toThrow(/not one of the 42 recipes/);
   });
   it("refuses a pose the recipe does not offer, naming its poses", () => {
     expect(() => marketingStill("device", "flat", "4:5", 800))
@@ -31,10 +31,10 @@ describe("marketingStill", () => {
       expect(() => marketingStill(m.id, p, "1:1", 400)).not.toThrow();
     }
   });
-  it("lists a bake block whose recipe choice is the 46", () => {
+  it("lists a bake block whose recipe choice is the 42", () => {
     const d = MARKETING_WEB_BLOCKS[0]!;
     expect(d.id).toBe("mockup-still");
     expect(d.kind).toBe("bake");
-    expect(d.props.properties!["recipe"]!.enum).toHaveLength(46);
+    expect(d.props.properties!["recipe"]!.enum).toHaveLength(42);
   });
 });

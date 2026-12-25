@@ -2,25 +2,6 @@
 
 Answer from the pack alone. Each shows the expected answer and file.
 
-### Q1
-When a tender invitation arrives, what do you ask the Managing Director for,
-and by when?
-Expected: a bid or no-bid decision within one working day, with the facts for
-the eight gates; no writing before it.
-File: playbooks/pitch-support.md
-
-### Q2
-Who presents a pitch, and what can the agent not do?
-Expected: the owner or the Account Manager attends; the agent cannot attend,
-read a room or phone a buyer.
-File: playbooks/pitch-support.md
-
-### Q3
-Name three things to ask in a tender clarification window.
-Expected: any three of budget or range, scoring weights, decision and start
-dates, who signs, Arabic, bond or local-value certificate, payment term.
-File: playbooks/pitch-support.md
-
 ### Q4
 What workload level flags a person on the account team, and what do you do?
 Expected: above 85 per cent committed; move work or ask the Operations
@@ -31,17 +12,6 @@ File: playbooks/team-leadership.md
 How soon is feedback given, and in what shape?
 Expected: within two days; fact, effect, expectation.
 File: playbooks/team-leadership.md
-
-### Q6
-Who owns PR in an integrated campaign, and what do you do?
-Expected: no PR specialist on the roster; the client's PR person, a firm or a
-named agency person owns it; you write the integration brief and check releases.
-File: playbooks/integrated-campaign.md
-
-### Q7
-What rule applies to creator posts and press notes before regulator approval?
-Expected: none goes out before approval; they share one go-live hour.
-File: playbooks/integrated-campaign.md
 
 ### Q8
 What column stops an adaptation being built from another adaptation?
@@ -85,24 +55,6 @@ Who drafts and who reviews the Arabic of a bilingual memo?
 Expected: the agent drafts; the arabic-editor reviews and the gulf-reader's
 attested-usage check runs before it is shown.
 File: frameworks/bilingual-memo.md
-
-### Q15
-A client asks for a campaign for another country. What does the agent say?
-Expected: it is outside the agency's scope (UAE only); say so and tell the
-client; plan nothing for it.
-File: playbooks/partnerships-and-sponsorship.md
-
-### Q16
-In a sponsorship, what rule of thumb is given for activation spend?
-Expected: about as much again as the cost of the right [judgment].
-File: playbooks/partnerships-and-sponsorship.md
-
-### Q17
-In a ministry programme, who approves public messages, and what is never used
-without written permission?
-Expected: one named approver on the entity's side, in writing; emblems, titles
-and imagery.
-File: playbooks/partnerships-and-sponsorship.md
 
 ### Q18
 How does a tier's plan state its pieces, and how are the platforms and

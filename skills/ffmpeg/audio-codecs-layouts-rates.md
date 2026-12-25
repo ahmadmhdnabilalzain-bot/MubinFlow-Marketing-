@@ -60,7 +60,7 @@ ffprobe -v error -show_entries stream=codec_name,sample_rate,channels \
 ```
 
 The probe prints `opus,48000,2`; Opus always runs at 48 kHz inside.
-Use it in WebM and for podcasts to the web; MP4 players vary in
+Use it in WebM; MP4 players vary in
 Opus support.
 
 ## Sample rate and resampling
@@ -110,8 +110,7 @@ ffmpeg -loglevel info -i in.mp4 -vn -af astats=metadata=1:reset=0 \
 
 - Rule: 48 kHz AAC 192k stereo; Opus for WebM; PCM for masters.
 - Default: `-c:a aac -b:a 192k -ar 48000 -ac 2`.
-- Depart when: a platform states another codec or rate; a podcast
-  file (mono 96 kbps AAC or Opus is fine for speech) [judgment].
+- Depart when: a platform states another codec or rate.
 - Trap: lossy-to-lossy chains and 44.1 kHz audio inside a 48 kHz
   video pipeline.
 
@@ -142,8 +141,6 @@ heard the encoded file.
 
 - Social and web video: AAC-LC 192k stereo 48 kHz; not Opus in MP4,
   which some players cannot play.
-- A podcast for the web: mono AAC 96k or Opus 64k [judgment]; not stereo at
-  192k, which doubles the file for no gain on speech.
 - A master or archive: PCM 24-bit; not AAC, which adds a generation.
 - A WebM web overlay: Opus; not AAC, which the WebM format does not carry.
 - Near alternative: FLAC for lossless audio-only masters that need

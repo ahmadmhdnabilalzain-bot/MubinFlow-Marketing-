@@ -64,7 +64,7 @@ real. Do not edit packs.
   and social copy: dialect choice (Emirati, Saudi, Khaleeji, MSA) by
   channel, wordplay, rhythm, script and transcreation practice;
   sources from Gulf agencies, platform pages and award entries.
-- **WS5 scripts for creators and founders.** UGC, creator-led,
+- **WS5 scripts for creators and founders.** Creator-led,
   founder-led and talking-head scripts; podcast and long YouTube
   structure; briefing a creator so the script still sounds like
   them; platform policy on paid partnership wording.

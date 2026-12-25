@@ -1,17 +1,15 @@
-# Framework: sector page, professional services
+# Framework: sector slides, professional services
 
 Verified: 2026-12-11
 
 ## When to use it
 
 Consulting, accounting and tax advisory, engineering, design, agencies
-and legal-adjacent firms. Keep the core order in
-[profile order](profile-core-order.md) and move what is named here.
-
+and legal-adjacent firms.
 ## Lead with people and method [judgment]
 
-- The profile sells judgement, so biographies are real content, not an
-  appendix. One half page per partner, with consent and the client's own photo.
+- The presentation sells judgement, so biographies are real content, not an
+  appendix. Half a slide per partner, with consent and the client's own photo.
 - Method: how an engagement runs, in four to six steps with the output of
   each. Name the team roles, not slogans.
 
@@ -53,15 +51,15 @@ document. Free-zone or mainland identity shows as the client states it.
 ## Worked mini-example
 
 Fictional accounting and tax firm, 22 staff, free-zone licence: 16 pages;
-pages 3 to 4 partner biographies; method in five steps on page 7; two
-anonymous engagement summaries with no client names; credentials page
+slides 3 to 4 partner biographies; method in five steps on slide 7; two
+anonymous engagement summaries with no client names; credentials slide
 with the licence `to confirm` and the free-zone authority named only as
 the client states it. No outcome promise appears anywhere.
 
 ## When the standard move is wrong
 
 A new firm with no case studies should not invent anonymous ones. Lead
-with the partners and the method, and leave the proof page out.
+with the partners and the method, and leave the proof slide out.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

@@ -20,7 +20,7 @@ evidence in the table.
 - Level 3, spreading: complaint reposted by accounts the client does
   not control, negative comments at three times the account's normal
   hourly rate, a wrong or offensive post with sustained criticism, a
-  false rumour, or a creator partner in trouble. Safe-stop the
+  false rumour, or a partner in trouble. Safe-stop the
   schedule, alert the Account Manager and client contact within 30
   minutes, draft a statement for sign-off and client approval.
 - Level 4, severe: press or regulator involved, a safety incident,
@@ -58,7 +58,7 @@ At level 4: stop publishing and automated replies on every platform
 and in the client's tools (booking bot, WhatsApp auto-reply); pause
 paid through the PPC Specialist; tell the Account Manager, who passes
 it to the managing director; save screenshots with times; name the releaser for
-each hour and a deputy; draft, never decide, the press reply. The
+each hour and a deputy; the client answers any reporter. The
 privacy rule and the minute table are in the
 [crisis playbook](../playbooks/crisis.md).
 
@@ -130,8 +130,6 @@ long the gap between trigger and alert was. That gap is the metric.
 
 - A wrong price on a post: level 2. Correct inside 2 hours and note
   it. Not a statement.
-- A creator partner in trouble: level 3. Pause shared content, call
-  the Account Manager. Not a public defence.
 - A press query: level 4. No reply from the team; route to the Account
   Manager, who passes it up. Not a quick "no comment".
 - A first illness report: level 2 and a log; a second in seven days:

@@ -110,7 +110,7 @@ searchable.
 File: library/f3/caption-rules.md
 
 ### F3-Q34 (basic)
-What length of podcast clip do vendors cut, and is that a platform rule?
+What length of audio clip do vendors cut, and is that a platform rule?
 
 Expected: 30 to 90 seconds; it is vendor practice, not a platform rule.
 

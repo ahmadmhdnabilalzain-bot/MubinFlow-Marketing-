@@ -78,19 +78,11 @@ failed gate returns the plan; no gate is traded against another.
   `frameworks/format-and-look.md` says how to choose.
 - No 4K and no 2K cinema package is made (5ay): films are 1920 wide at
   most, 1080p or 720p. The DCI sizes above are knowledge only.
-- The cinema colour space and light level belong to the film editor:
-  `colour-grading` pack, `cinema-and-hdr-finishing.md`.
 
 ## Sound numbers
 
-- Cinema audio can be a channel bed or Dolby Atmos objects, up to 128
-  tracks with position data, rendered for each room [S6]. Plan stems
-  (dialogue, music, effects) so a mix for any format can be made from
-  them [judgment].
 - Loudness is measured by the ITU algorithm [S8] and checked by the
-  audio check. The target for a cinema file is the exhibitor's or
-  distributor's own delivery sheet, supplied with the order; with none,
-  stop and ask. A social file takes its network's target from the
+  audio check. A social file takes its network's target from the
   delivery profile. Never write a target from memory. [judgment]
 - Plan silence: a trailer's loudest hit is louder because of the
   quiet before it. Write each silence as a row with its length

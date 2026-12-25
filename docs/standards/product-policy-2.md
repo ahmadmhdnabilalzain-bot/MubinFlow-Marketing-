@@ -1,15 +1,6 @@
 # The product policy map, part 2
 
-Part 2 of 8.
-
-### project-manager
-
-#### `add-overtime-or-capacity`
-Overtime or extra capacity
-Agent: project-manager. Kind: paid. In product: no.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: managing director (host queue `operator`).
+Part 2 of 7.
 
 ### operations-manager
 
@@ -175,13 +166,6 @@ Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: released-paid-plan.
 Person: client.
 
-#### `send-creator-brief`
-Send a creator brief
-Agent: social-media-manager. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
 #### `restart-social-after-stop`
 Restart posts or replies after a stop
 Agent: social-media-manager. Kind: public. In product: yes.
@@ -284,4 +268,18 @@ Build a campaign in a paused state
 Agent: ppc-specialist. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 alone, level 2 alone.
 Standing release: none.
+Person: client.
+
+#### `pause-own-campaign`
+Pause own campaign when a stop rule trips
+Agent: ppc-specialist. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none.
+Person: none.
+
+#### `optimise-bids-and-budgets`
+Auto-optimise bids and budgets in limits
+Agent: ppc-specialist. Kind: paid. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: budget-and-bid-limits.
 Person: client.

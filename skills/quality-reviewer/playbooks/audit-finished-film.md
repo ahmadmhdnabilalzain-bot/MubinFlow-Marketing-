@@ -116,8 +116,8 @@ three. The re-encode, not the master, is judged.
   cut.
 - **Per-destination audit**: a re-export for one platform; does not fit
   a changed cut, which restarts the full audit.
-- **Cinema frames** ([review cinema frames](review-cinema-frames.md)):
-  only when an exhibitor line exists; broadcast figures never stand in.
+- **Cinema frames**: only when an exhibitor line exists; broadcast figures never
+  stand in.
 - **Rule:** the destination's dated page and the client's delivery line
   win over this file's figures [judgment].
 - **Trap:** passing loudness from the -23 LUFS broadcast habit for a

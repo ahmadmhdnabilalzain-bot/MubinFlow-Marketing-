@@ -11,33 +11,13 @@ and why (4gx). Nothing here is a default; the brief decides.
 
 ## Owned communities (frameworks)
 
-- [Purpose, models and go or no-go](community-purpose-and-models.md):
-  purpose canvas, SPACES, Orbit, the five-point test.
-- [Platform choice](platform-choice.md): WhatsApp, Telegram, Discord,
-  forum; four questions.
-- [Onboarding path](onboarding-path.md): first 24 hours and week one.
-- [Roles and tiers](roles-and-tiers.md): rights, ranks, earned tiers.
-- [Rewards and gamification](rewards-and-gamification.md): what to
-  reward, the UAE permit line.
-- [Events and AMAs](events-and-amas.md): live and written sessions.
-- [Health metrics](health-metrics.md): six numbers and the narrative.
-- [Polls and prompts](polls-and-prompts.md): the weekly habit,
-  spotlights.
 
 ## Moderator operations (frameworks)
 
-- [Volunteer moderators](volunteer-moderators.md): recruit, brief,
-  rights, exit.
-- [Moderator wellbeing](moderator-wellbeing.md): exposure cap, buddy,
-  debrief, stop rule.
-- [Training and handover](shift-handover-and-training.md): ladder,
-  note, rota.
 - [Account safety](account-safety.md): admins, two-factor, recovery.
 
 ## Playbooks (brief to hand-in)
 
-- [Launch an owned community](playbook-launch-an-owned-community.md)
-- [Run a moderator team](playbook-run-a-moderator-team.md)
 
 ## Script, evals
 

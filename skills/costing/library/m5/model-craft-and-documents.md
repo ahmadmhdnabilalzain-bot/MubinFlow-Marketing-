@@ -42,8 +42,6 @@ Run the tests: `node --test skills/costing/scripts/*.test.mjs`.
   language, the price with no VAT, validity and lapse date, what
   is not included. No cost, no multiple, no rate
   ([Arabic line](../../frameworks/arabic-client-line.md)).
-- Cost model: the signed record of cost; it sets no price
-  ([template](../../templates/cost-model.md)).
 - One page each; a reader finds the price in 10 seconds.
 
 ## Traps

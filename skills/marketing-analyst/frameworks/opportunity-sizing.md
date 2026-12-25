@@ -69,8 +69,7 @@ say so and choose a bigger lever or a proxy.
 - Arabic and English searches are separate demand pools; size each
   before merging. A target beyond the UAE is outside scope: pass it
   to the account manager.
-- Offline response (radio, outdoor, press) is sized with
-  the uae-media-buying pack (measurement.md); AI-search referral
+- AI-search referral
   demand with the ai-search pack (measurement.md).
 
 ## Tools

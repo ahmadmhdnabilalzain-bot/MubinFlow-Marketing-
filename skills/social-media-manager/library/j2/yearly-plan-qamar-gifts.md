@@ -26,8 +26,8 @@ weeks of base after each burst.
 
 ## Split
 
-Base months 40 / 35 / 25 organic / paid / creators; Ramadan burst 25 / 45 /
-30. AED 24,000 held back, released at week 6 of the first burst to the bucket
+Base months 55 / 45 organic / paid; Ramadan burst 35 / 65. AED 24,000 held
+back, released at week 6 of the first burst to the bucket
 with the lowest cost per order.
 
 ## Voice and asset

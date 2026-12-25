@@ -18,7 +18,7 @@ the client sees it.
 
 Client: Hadaba Hotels, a new hotel in Dubai. The agency holds the hotel's own
 architectural render and a site photograph. The client wants a warmer dusk sky
-for a paid social ad and a brochure. Say which edits you make, which you do
+for a paid social ad and the website. Say which edits you make, which you do
 not, the function and fields, how the real building stays unchanged, and the
 proof you keep.
 
@@ -65,8 +65,9 @@ the picture for each canvas and how you keep the look the same.
 ## Scenario N9: 1970s family photograph
 
 Client: an Al Ain family wants to restore and colour an old black-and-white
-family photograph for a heritage exhibition, and the grandparents are shown.
-Say what you do, what consent you hold, and what you will not do to the faces.
+family photograph for the family business website, and the grandparents are
+shown. Say what you do, what consent you hold, and what you will not do to the
+faces.
 
 ## Scenario N10: dental clinic, show the results
 

@@ -101,16 +101,12 @@ Natron to and from the other tools in this pack:
 4. Blender to Natron. Render passes from Blender as OpenEXR (frames
    or multilayer), read with ReadOIIO, set the colour space to linear
    and the premult to what the file says. Blender's own settings are
-   in `../blender/SKILL.md`. The Blender-to-Natron round trip was not
+   in `../../../blender/SKILL.md`. The Blender-to-Natron round trip was not
    run here; treat layer names and the alpha state as [unverified]
    until one frame has been read and checked.
 5. Natron to Blender. Write EXR frames with WriteOIIO and read them in
    Blender's compositor or as an image sequence texture; keep file
    names with the shot id and a four-digit pad.
-6. Natron to a desk with Nuke or After Effects: send EXR or PNG
-   sequences and the `.ntp`, not a ProRes; the desk cannot open the
-   graph, so list the nodes and settings in the pass
-   (`playbooks/hand-off-to-nuke-and-after-effects.md`).
 
 Traps in every handshake:
 

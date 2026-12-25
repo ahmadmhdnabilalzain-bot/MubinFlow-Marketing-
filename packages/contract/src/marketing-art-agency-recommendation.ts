@@ -18,7 +18,7 @@ import { MarketingTargetOpen, MarketingTargetRow } from
   "./marketing-targets";
 import { boundedText } from "./marketing-bounds";
 
-/** The nine disciplines and the agent that assesses each. */
+/** The seven disciplines and the agent that assesses each. */
 export const MARKETING_ASSESSMENT_MAKERS = {
   social: "social-media-manager",
   copy: "copywriter",
@@ -26,8 +26,6 @@ export const MARKETING_ASSESSMENT_MAKERS = {
   arabic: "arabic-editor",
   search: "seo-specialist",
   paid: "ppc-specialist",
-  conversion: "cro-specialist",
-  lifecycle: "cro-specialist",
   website: "web-developer",
 } as const;
 export const MarketingDiscipline = z.enum(

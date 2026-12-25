@@ -94,11 +94,11 @@ two), stock left 36.
 - Stock still on sale: each further unit sold at AED 89 loses AED 67
   against cost, so the client corrects the checkout now.
 
-Who decides: the client chooses among the options with its counsel;
-the agency's Managing Director decides any remedy from the agency;
-you present the sums and a recommendation and offer a factual draft
-for the press. State the sums as at a time (14:10 to 18:36) and say
-what is unknown (orders not yet counted, refunds already issued).
+Who decides: the client chooses among the options with its counsel; the agency's
+Managing Director decides any remedy from the agency; you present the sums and a
+recommendation . We do no PR or press work. State the sums as at a time (14:10
+to 18:36) and say what is unknown (orders not yet counted, refunds already
+issued).
 
 ## Worked mini-example
 
@@ -129,8 +129,8 @@ hours before the Social Media Manager caught it.
   to recover; not a re-forecast to hide the miss.
 - Error costing the client money: offer a remedy in scope, time or
   re-delivery; price is not reduced and nothing beyond that is offered.
-- Public mistake: use the crisis desk and holding line
-  ([crisis desk](../library/m11/client-crisis-desk.md)).
+- Public mistake: post the holding line and correct in the same place
+  ([escalation talks](../playbooks/escalation-talks.md)).
 
 ## Traps
 

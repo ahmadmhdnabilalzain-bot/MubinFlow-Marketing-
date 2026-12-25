@@ -53,6 +53,6 @@ exists here.
   stay open and free; it does not fit a deadline job whose team
   already knows another tool.
 - Neither fits: a Cryptomatte-heavy 3D shot, deep compositing or stereo
-  work (`library/h5/tools-nuke.md`); change the shot.
+  work; change the shot.
 - Near alternative: Blender's compositor (taught in the blender pack):
   free, reads EXR layers; weaker for a long 2D job.

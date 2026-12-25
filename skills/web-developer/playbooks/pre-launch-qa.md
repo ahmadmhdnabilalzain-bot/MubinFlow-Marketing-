@@ -4,8 +4,8 @@ Verified: 2026-12-06. Vitals targets re-read 2026-12-14 [S20655].
 
 **Trigger**: a page, site or store change is ready for sign-off and the
 client's release.
-**Inputs**: staging URL, `landing-page-spec`, `measurement-plan`, the
-build file (`landing-page-build`); `seo-change-set` when changes
+**Inputs**: staging URL, page brief, `measurement-plan`, the
+build file (`website-build`); `seo-change-set` when changes
 come from it.
 **Output**: `qa-report` ([template](../templates/qa-report.md)) with
 evidence, signed off by the operations-manager.

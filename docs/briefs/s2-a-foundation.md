@@ -154,9 +154,9 @@ Create:
   `marketing-stage-production.ts`, `marketing-stage-reach.ts`
   (community-rules, publishing-log, engagement-log, seo-audit,
   keyword-map, seo-change-set), `marketing-stage-convert.ts`
-  (paid-media-plan, campaign-build, cro-audit, experiment-plan,
-  landing-page-spec, landing-page-build, qa-report, lifecycle-map,
-  email-campaign), `marketing-stage-results.ts` (optimisation,
+  (paid-media-plan, campaign-build,
+  landing-page-spec, landing-page-build, qa-report),
+  `marketing-stage-results.ts` (optimisation,
   reporting and operations artifacts). Put a comment in each listing
   the artifact ids that belong there.
 - `packages/contract/src/marketing-registry.ts`: joins the seven maps;

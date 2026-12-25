@@ -20,9 +20,9 @@ import { C, ORDER, START } from "./ads-kit";
 // The Arabic spellings the owner's clients do not use for a platform.
 export const ARABIC_SPELLINGS = ["فيسبوك", "فيس بوك", "إنستغرام",
   "انستغرام", "إنستجرام", "تيك توك", "جوجل", "غوغل", "سناب شات",
-  "سناب", "لينكدإن", "لينكد إن", "بنترست", "بينترست", "ميتا", "إكس"];
+  "سناب", "لينكدإن", "لينكد إن", "ريديت", "ميتا", "إكس"];
 const LATIN = ["Facebook", "Instagram", "TikTok", "Google", "Snapchat",
-  "LinkedIn", "X", "Pinterest"];
+  "LinkedIn", "X", "Reddit"];
 const clean = (t: string) => {
   for (const w of ARABIC_SPELLINGS) expect(t).not.toContain(w);
 };

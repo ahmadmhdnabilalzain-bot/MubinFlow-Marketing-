@@ -95,14 +95,6 @@ Expected: It lacks the later days; compare only cohorts of equal age.
 
 File: library/g7/app-cohorts.md Method
 
-### Q33
-Why are promo-code sales only a floor for influencer impact?
-
-Expected: Buyers who do not use the code are missed; estimate their share by
-  survey and compare with a baseline or control.
-
-File: library/g7/social-influencer-lift.md Method
-
 ### Q34
 Which Search Console limit stops a table matching the chart total?
 

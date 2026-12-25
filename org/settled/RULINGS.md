@@ -114,8 +114,8 @@ the README settles it.
   languages are equal, add 5 to 10 per cent. Judge by eye at final size.
   (Print cards use the card ban sizes instead.)
 - **What is the smallest body type on a printed document?** 9 pt floor (Arabic
-  too); 10 to 12 pt for long running text. (Letterhead, brochure, profile.
-  Cards, labels and posters have their own rows.)
+  too); 10 to 12 pt for long running text. (Letterhead. Cards,
+  labels and posters have their own rows.)
 - **What is the smallest type in a slide deck?** Projected to a room: body at
   least 28 pt. Read on screen or sent as PDF: body 24 pt start, nothing under
   18 pt. (By how the deck is viewed.)
@@ -138,11 +138,6 @@ the README settles it.
   1.5 pt at card size. Other printed rules and linework: 0.25 pt positive at
   least; foil and reversed lines follow the finisher (0.5 pt positive, 1 pt
   reverse in packaging). (Logo marks against other artwork.)
-- **How large must letters be for a given reading distance?** Roadside
-  billboards: about 3 mm of cap height per metre at least (published tables),
-  Arabic about 20 per cent more. Shop, site and vehicle signs: 25 mm per 3 m
-  (about 8 mm per metre). (By kind of sign; the media owner or maker table
-  wins.)
 - **What is the total ink limit?** The printer figure wins. Without one: 300
   per cent coated, 280 uncoated (PSO Uncoated v3), 240 when the paper is
   unknown. (CMYK print.)
@@ -151,12 +146,6 @@ the README settles it.
 - **What size is the business card?** 90 x 50 mm trim, 3 mm bleed (UAE
   standard). (The printer's own sheet wins (for example 85 x 55 with 2 or 3 mm
   bleed).)
-- **How many pages has a short company profile?** 8 to 12 pages when saddle
-  stitched (multiples of 4); 6 only for a folded leaflet or a PDF. (By
-  binding.)
-- **What size is a roll-up banner?** 850 x 2,000 mm unless the stand maker
-  gives another; bottom 200 mm free of text. (The stand maker's template wins
-  (800 or 806 wide stands exist).)
 - **How long are the logo guidelines in the logo package?** Four to eight
   pages, set by the client uses: four for one designer or printer, eight where
   there is an app, a sign and print. (A longer brand guidelines document is a
@@ -183,7 +172,7 @@ the README settles it.
   EPS and PDF masters. A native AI file is not written. (EPS is flat RGB; CMYK
   values travel in the PDF.)
 - **How thick is a UI icon stroke?** 1 to 1.25 px; 1.25 px at 16 px and below.
-  (Screen interface icons. Print, signage and pictogram sets keep their own
+  (Screen interface icons. Print and pictogram sets keep their own
   heavier line.)
 - **How fine may a foil line be?** Draw foil lines 0.3 mm or wider; 0.1 mm is
   the stated limit of the process and needs the finisher to agree. (Foil on
@@ -210,10 +199,6 @@ the README settles it.
 - **What safe margin does a printed item other than a card keep?** 5 mm inside
   the trim unless the printer sheet gives another; a business card keeps 6 mm.
   (Folds and stitched books keep the larger fold and creep margins.)
-- **From how many pages is a book perfect bound, not stitched?** Stitch up to
-  48 pages in multiples of four; over 48 take the binding the printer sheet
-  confirms. (A printer may stitch more; the spine script stops calling it
-  stitchable above 64.)
 - **Do we deliver InDesign IDML files?** Yes, only as our own templates
   written by the kit, marked as not yet opened in InDesign; no IDML of a
   client job is promised. (An outside designer paid job in InDesign stays an
@@ -271,9 +256,6 @@ the README settles it.
   anything tapped; 48 px preferred for icon-only buttons. 24 x 24 px is the
   WCAG 2.2 AA floor, not the target. (Desktop-only controls may sit at the 24
   px floor.)
-- **How thick must a spine be to carry text?** Only what the printer confirms;
-  with no figure, above about 5 mm. (A thinner spine may carry text when the
-  printer says so in writing.)
 - **Which tool may generate a picture?** Only the three allowed models through
   fal, by kind of picture: Nano Banana 3, Flux 3.1 and Muse Image 2. No other
   generator, including one inside a design tool connector. (A design tool may
@@ -325,12 +307,10 @@ the README settles it.
   within 2 LU. The product's own choice; no platform page read states a
   target. (Broadcast and cinema: the buyer's sheet, else -23 LUFS. An audio
   ad: -16 LUFS.)
-- **What true peak does a Spotify audio ad take?** -2 dBTP, as Spotify's own
-  creative guide says. (Spotify only; -1 dBTP elsewhere.)
 - **Is Remotion used in the product?** No. Remotion stays out. (Studying its
   ideas is allowed.)
-- **Is film making held?** No. 4so holds UGC, influencer and shoot orders
-  only; generated reel films are made (4vy, 4wi). (Paid film still waits for
+- **Is film making held?** No. Generated reel films are made (4vy, 4wi). (Paid
+  film still waits for
   the model's complete guide record (5aw).)
 - **Has the maker's Muse guide been read?** Yes; media-generation muse-
   prompting.md carries it. (Model-writing rules are settled by the maker-guide
@@ -384,14 +364,6 @@ the README settles it.
 - **Does a UAE visitor have to agree before analytics or recording tags?**
   Yes: opt-in before analytics, advertising and recording tags. (Strictly
   necessary storage needs no consent. Agency reading, not legal advice.)
-- **Does the agency sell, or plan to sell, email or messaging marketing?** No.
-  There is no email marketing service and no campaign or bulk email for
-  anyone. The only mail sent is order service mail. (Order service mail to the
-  person who ordered.)
-- **May an agent plan, write or send an email or WhatsApp campaign or flow?**
-  No campaign or bulk send for anyone. A client who already runs email is not
-  served by the agency. (Whether a strategy may name email as the client own
-  task is an owner question (see ownerDecides).)
 - **Does the agency answer a client WhatsApp chats?** No. It directs people to
   the client WhatsApp or booking link. Comment and DM replies belong to the
   ads management service. (WhatsApp auto-replies may come later as a feature.)
@@ -404,9 +376,6 @@ the README settles it.
   UAE time until the client confirms the wider window in writing. (The TDRA
   text window 07:00 to 21:00 is the outer limit. Calls: 09:00 to 18:00 by
   law.)
-- **How late may an email go out in Ramadan?** 20:30 to 22:30, nothing after
-  22:30; outside Ramadan none from 21:00 to 08:00. (Reference only: email is
-  not sold.)
 - **Which hreflang codes does a bilingual UAE site use?** en, ar and
   x-default. (A region (en-AE, ar-AE) only where the page copy is written for
   the UAE alone.)
@@ -419,8 +388,8 @@ the README settles it.
 
 ## owner-1
 
-- **How many pieces are in each social package?** Package 1: 16 a month.
-  Package 2: 30 (6 static, 8 carousel, 16 video; 8 motion and 8 cinematic
+- **How many pieces are in each social package?** Package 1: 12 a month.
+  Package 2: 24 (6 static, 6 carousel, 12 video; 6 motion and 6 cinematic
   unless the client picks). (Client orders. The owner's test orders (4yu, 4yy)
   have their own.)
 - **Which models may make pictures?** Nano Banana 3, Flux 3.1 and Muse Image
@@ -433,12 +402,6 @@ the README settles it.
 - **Which prices may be quoted or shown?** None. No page or agent states a price
   figure; the price is shown before paying (5ca). (Figures kept inside
   costing work are not quotes.)
-- **What is charged for a shoot, and can one be ordered?** No shoot can be
-  ordered until enough talent is registered. When it can: the shooter's price
-  plus 20 per cent. (Talent sign-up is open at launch.)
-- **Is any client money ever returned on UGC?** The client's held payment is
-  reversed when no creator's work is approved; nothing delivered is refunded.
-  (UGC only; not at launch (4wc).)
 - **Does a client's silence count as approval?** Content piece: 48 hours after
   its preview email. Video script: 2 UAE working days. Brief, website, logo,
   payment: never (after 7 days the client is asked what is wrong). (By kind of
@@ -463,7 +426,7 @@ the README settles it.
   blind ranking, five kept; previews by Nano Banana; full concept and review
   on the pick only. (Ruled to be built and proved on mubinflow.ae first.)
 - **Which exceptions to matching every rival feature stand?** Domains and
-  hosting, outside UAE, UGC and shoots until talent, plus self-serve logo
+  hosting, outside UAE, plus self-serve logo
   tools, edit-in-app, studio meetings, naming, strategy, packaging, digital
   cards, human calls, 4K for now.
 - **Is the sector list fixed at 22?** No: open; a new sector is added when a
@@ -574,10 +537,6 @@ the README settles it.
   mood across a site, a set and a film. Camera and styling follow the kind of
   piece inside that grade. (A documentary piece may look rougher, on the same
   grade.)
-- **May a plan include a photo or video shoot?** No shoot by the agency and no
-  UGC or influencer work until enough talent is registered. Pictures and films
-  are generated; a client's own photographs and footage are used. (Advice on a
-  client's own shoot is not a shoot we sell.)
 - **May a generated man wear the Emirati kandura in a promotion?** Not until
   the official rule is read or the client confirms casting in writing: a press
   report says the dress is reserved for Emirati citizens in advertising, and a
@@ -709,9 +668,9 @@ the README settles it.
   hours to the sign-up email; no calls; a social piece approves by silence
   after 48 hours. (Steps before and after payment. Client silent about a
   month: the case closes (4rg, job.ts).)
-- **What do the two social packages hold?** Per month: 16 pieces (4 static,
-  4 carousel, 4 motion, 4 cinematic), or 30 (6 static, 8 carousel, 16 videos,
-  default 8 and 8). No price figure is stated for either (5ca).
+- **What do the two social packages hold?** Per month: 12 pieces (3 static,
+  3 carousel, 3 motion, 3 cinematic), or 24 (6 static, 6 carousel, 12 videos,
+  default 6 and 6). No price figure is stated for either (5ca).
 - **May an agent state a price?** No. No page or agent states a price
   figure, the two social packages included: the price is shown before paying
   (5ca).
@@ -745,9 +704,6 @@ the README settles it.
 - **When does the client pay, and what waits for it?** Full price once the
   intake is complete, before any concept. No quote to accept first; access and
   onboarding follow payment. (Every service sold through an order.)
-- **Do we send campaign or bulk email, or WhatsApp marketing?** No, for
-  anyone. Only the order's own service mail. (Knowledge may stay for advice if
-  marked not offered.)
 - **Is VAT shown on a price?** No VAT is charged and no tax line is shown.
   (Supplier and permit costs may carry their own VAT.)
 - **May an agent quote the prices for search, logo, website and ads?** Newest
@@ -756,10 +712,6 @@ the README settles it.
 
 ## uae
 
-- **At what hours may a marketing SMS or WhatsApp promotion be sent?** The
-  agency default is 09:00 to 18:00 UAE time. The TDRA outer limit for
-  marketing SMS is 07:00 to 21:00. (A wider window, never beyond 07:00 to
-  21:00, only when the client confirms it in writing.)
 - **In Ramadan, when are offers released?** Social posts and email after
   iftar. SMS and WhatsApp promotion stays inside 09:00 to 18:00. (As for the
   send window: wider only with written client confirmation.)

@@ -1,12 +1,10 @@
 # Business kit study (round 29, unit CK1)
 
-Read 2026-12-11. Study only: no code or pack changed. Brief:
-`docs/briefs/round-29.md`. Owner direction: `LEDGER.md` 4dv.
+Read 2026-12-11. Study only: no code or pack changed. Owner direction:
+`LEDGER.md` 4dv.
 
 Files:
 
-- `profile-structure.md`: what a company profile holds, by sector;
-  bilingual layout.
 - `kit-items.md`: every kit item, its parts, working spec and files.
 - `print-and-formats.md`: print specs, finishing, editable formats,
   libraries with licence and price, owner decisions.

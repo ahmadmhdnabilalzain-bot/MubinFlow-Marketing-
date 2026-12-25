@@ -69,16 +69,13 @@ device mix, sessions, conversions, rate, decision, limit, who
 reviewed. Rules:
 
 - Compare Arabic with Arabic: same device, same source, same period;
-  Arabic against English differs in segment before it differs in page
-  ([analytics](../frameworks/analytics-for-cro.md)).
+  Arabic against English differs in segment before it differs in page.
 - Record the grade of each claim: observed in the client's data (A),
   one test (B), practice only (C).
 - A single-period gap is a lead. Two matched periods or one valid
   test is evidence for this client only; never carry it to another
   client as a rule.
 - Log what did not work and what was inconclusive.
-- Review the log each quarter with the performance-lead and use it in
-  [the roll-out record](rollout-and-learning.md).
 
 ## Log entry fields
 
@@ -109,8 +106,7 @@ finding to another client as a rule.
 
 Randomise by visitor inside the Arabic-browser segment, not by site
 language. Test one Arabic element at a time (headline, button,
-digits, form order). At small traffic use the
-[low-traffic](low-traffic-pages.md) method, with the check on each variant.
+digits, form order).
 
 ## Failure modes
 
@@ -130,7 +126,7 @@ Daleel Home Care asks for an Arabic quote page. Defects: price shown
 names. The arabic-editor changes the address from masculine to a form
 that suits both and fixes two agreement errors. The reader panel
 reads it; two readers find the button "Send request" formal and
-prefer a plainer verb: a lead, so the editor adjusts it and a test is
-planned only if traffic allows. The log notes: Arabic 3.1 per cent
+prefer a plainer verb: a lead, so the editor adjusts it. The log notes:
+Arabic 3.1 per cent
 against English 4.4, Arabic 80 per cent mobile Instagram, grade C;
 no figure quoted.

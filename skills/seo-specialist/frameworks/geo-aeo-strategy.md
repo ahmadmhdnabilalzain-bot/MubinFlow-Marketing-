@@ -83,7 +83,7 @@ SEO method that sits above it.
    question with a dated fact and a next step; add the missing
    page type (price list, comparison, "how it works"); add expert
    byline and review date ([trust](clusters-eeat.md)); one citable asset
-   per quarter ([digital PR](../playbooks/digital-pr-data-studies.md));
+   per quarter ([link building](../playbooks/link-building.md));
    complete the Business Profile and claim the review sites that the
    prompt set shows cited.
 6. **Re-test at 30 and 60 days** with the same prompts; change one class

@@ -5,7 +5,8 @@ import {
 } from "@payroll/contract";
 
 const fields = (budget: string) => {
-  const d: Record<string, string[]> = { platform: ["meta"], goal: ["awareness"],
+  const d: Record<string, string[]> = { platform: ["meta"],
+    "meta-page": ["yes"], goal: ["awareness"],
     emirate: ["dubai"], language: ["english"], budget: [budget], tier: [] };
   return marketingAdsFormFields({ get: (k) => d[k]?.[0],
     getAll: (k) => d[k] ?? [] });

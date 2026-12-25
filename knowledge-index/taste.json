@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"23f7637189",
+   "hash":"021b8adb60",
    "tags":[
    "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
@@ -74,7 +74,7 @@
   ]},
   {"file":
    "defaults.md",
-   "hash":"2fea36ec5f",
+   "hash":"84c1dc72cc",
    "tags":[
    "library","defaults","reason","clients","logo","name","lines","social"
   ],"sections":[
@@ -86,7 +86,7 @@
    [67,3,"Logo"],
    [98,3,"Website"],
    [130,3,"Social post"],
-   [160,3,"Brochure, profile and report"],
+   [160,3,"Presentation slides"],
    [187,3,"Film"],
    [207,3,"Copy"],
    [226,2,"The moves log"],
@@ -656,9 +656,9 @@
   ]},
   {"file":
    "gulf-wandersons.md",
-   "hash":"7642bc4f03",
+   "hash":"cab3b959e0",
    "tags":[
-   "card","loyalty","stamp","brand","business","design","drinks","form"
+   "card","stamp","brand","business","form","idea","loyalty","page"
   ],"sections":[
    [1,1,"Wandersons: the card is a travel document"],
    [15,2,"What you see"],
@@ -667,7 +667,7 @@
    [39,2,"Why it sells"],
    [44,2,"What a weak version does instead"],
    [48,2,"Lessons for our agent"],
-   [57,2,"Suits and does not suit"]
+   [56,2,"Suits and does not suit"]
   ]},
   {"file":
    "gulf-wasl.md",
@@ -1872,10 +1872,10 @@
   ]},
   {"file":
    "formulate-hermes-retreats.md",
-   "hash":"943188b805",
+   "hash":"8f36bdd17d",
    "tags":[
-   "brochure","covers","illustration","page","rate","cards","suits",
-   "travel"
+   "page","covers","illustration","rate","brochure","suits","travel",
+   "agents"
   ],"sections":[
    [1,1,"Hermes Retreats travel brochures and box (Formulate)"],
    [12,2,"What you see"],
@@ -1903,7 +1903,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"2f692ff5fe",
+   "hash":"24596edcb8",
    "tags":[
    "reports","page","study","punch-culture-economy",
    "punch-dar-al-takaful","punch-fanr","studied","work"
@@ -2212,9 +2212,9 @@
   ]},
   {"file":
    "so-3dd-book.md",
-   "hash":"3a1e93f4e5",
+   "hash":"523149b4d8",
    "tags":[
-   "white","models","works","book","clients","company","cover","profile"
+   "white","models","works","book","clients","cover","small","suits"
   ],"sections":[
    [1,1,"3DD thirty-year book (SO Creative)"],
    [10,2,"What you see"],

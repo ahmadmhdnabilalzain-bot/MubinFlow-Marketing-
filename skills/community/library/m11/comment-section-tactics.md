@@ -60,8 +60,6 @@ still applies.
   pack's rejected tactics.
 - Instagram gives the business comment filter, restrict and per-post
   comment controls beside pins [S21101]; set them before a launch post.
-- Auto-replies in a thread read as a bot; see
-  [chatbot hand-off](../j5/chatbot-handoff.md).
 
 ## Choosing
 

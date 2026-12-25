@@ -8,6 +8,7 @@ import {
   MARKETING_REVISION_ROUNDS,
   MARKETING_ROUNDS_USED_MESSAGE, marketingModelOf, marketingStepRecordKey,
   type MarketingJobBy,
+  MARKETING_ARTIFACTS,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
@@ -17,9 +18,16 @@ import {
   type MarketingJobEnv, type MarketingStepKey,
 } from "./job";
 import {
-  marketingDoneAdjustment, MARKETING_BUILD_MAKER, MARKETING_BUILD_REVIEWER,
+  marketingDoneAdjustment,
 } from "./job-launch";
 import { marketingBuildTalk, type MarketingBuildMove } from "./talks-s";
+
+const BUILD = MARKETING_ARTIFACTS.find((a) => a.id === "website-build");
+/** Who makes a build and who reviews it, from the roster. */
+export const MARKETING_BUILD_MAKER: string = BUILD?.producer
+  ?? "web-developer";
+export const MARKETING_BUILD_REVIEWER: string = BUILD?.reviewers[0]
+  ?? "quality-reviewer";
 
 /** The rounds of change an order includes: two, and no more (LEDGER
  * 4qr). A third is refused as a round; nothing is priced for it

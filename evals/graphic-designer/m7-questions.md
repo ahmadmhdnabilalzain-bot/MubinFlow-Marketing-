@@ -138,48 +138,6 @@ Expected: The weights are licensed for non-commercial use; revenue use and use
 
 File: choosing-image-source.md
 
-### Q17
-Level: basic. How many screenshots may Apple accept per device size and in what
-formats?
-
-Expected: At least one and up to 10, jpeg, jpg or png, with no alpha channel.
-
-File: store-screenshots.md
-
-### Q18
-Level: basic. What are Google Play's phone screenshot limits?
-
-Expected: 2 to 8 shots, PNG or JPEG, up to 8 MB each, each side 320 to 3,840 px.
-
-File: store-screenshots.md
-
-### Q19
-Level: senior. Which Apple iPhone sizes are required and what happens to the
-rest?
-
-Expected: One iPhone set at the medium Dynamic Island size (1179x2556 or
-  1206x2622); if the interface is the same the highest required size is scaled
-  down by the console.
-
-File: store-screenshots.md
-
-### Q20
-Level: expert. What does the pack say about device frames on Wear OS shots?
-
-Expected: Google asks for interface only, no device frames or extra text, 1:1
-  and at least 384x384 px.
-
-File: store-screenshots.md
-
-### Q21
-Level: expert. Selection. A game and a utility app both need screenshots. Which
-layout each?
-
-Expected: Utility: raw screens or headline plus screen; game: art leads,
-  headline frames; not a panorama unless every frame stands alone.
-
-File: store-screenshots.md
-
 ### Q22
 Level: basic. Name the five registered variable font axes.
 
@@ -227,32 +185,6 @@ Expected: A stranger makes a card, a post and a slide with only the guide; each
 
 File: brand-guidelines-authoring.md
 
-### Q28
-Level: senior. What does Dubai Municipality's October 2026 guideline cover, and
-what was read?
-
-Expected: Written content, images, logos, animations, promotional displays and
-  interactive elements; only the news page was read, not the full text.
-
-File: uae-print-and-sign-market.md
-
-### Q29
-Level: senior. What must a sign's artwork pack carry for a permit?
-
-Expected: Scaled coloured drawing with height, width and depth, material spec
-  and cross-section, a mock-up on the site, and confirmed wording.
-
-File: uae-print-and-sign-market.md
-
-### Q30
-Level: expert. Selection. Two quotes: '3 days' from one vendor and '5 working
-days from signed proof' from another. How compare?
-
-Expected: Only the second is comparable; ask the first for a lead time from
-  signed proof, in house or outsourced, and the proof type.
-
-File: uae-print-and-sign-market.md
-
 ### Q31
 Level: expert. Selection. A client has no Adobe licence but a printer asking for
 native files. Which tool route?
@@ -263,3 +195,36 @@ Expected: Affinity by Canva fits a client with no Adobe plan, but is a misfit if
   files are required.
 
 File: adobe-affinity-and-image-tools.md
+
+### Q32
+Level: senior. Which axes are registered in a variable font?
+
+Expected: Weight, width, slant, italic and optical size; custom axes take
+  a four-letter tag.
+
+File: variable-fonts.md
+
+### Q33
+Level: expert. Selection. A variable Arabic family is wanted for width
+changes. What do you check first?
+
+Expected: Many Arabic families vary on weight only; confirm the range, then
+  test the heaviest weight for joins and dots.
+
+File: variable-fonts.md
+
+### Q34
+Level: senior. When does `font-variation-settings` belong in the CSS?
+
+Expected: Only for custom axes or values the standard properties do not
+  reach; it overrides them.
+
+File: variable-fonts.md
+
+### Q35
+Level: expert. Selection. A client changes prices monthly and wants them
+shown. Which format, and what misfits?
+
+Expected: A screen or menu board; offset print misfits.
+
+File: choosing-format-medium-finish.md

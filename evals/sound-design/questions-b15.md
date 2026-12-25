@@ -1,13 +1,12 @@
-# Film editor: immersive files and QC tolerance (B15)
+# Film editor: loudness and QC tolerance (B15)
 
 ### Q1
-An IAMF loudness block has `info_type` 21 and `loudness_range` 9. What
-does it carry and how is each value read?
+What must a UAE channel's loudness number come from?
 
-Expected: bits 0, 2, 4: true peak, live, loudness range; range is a
-6-bit integer in LU (9 LU); signed values are Q7.8, divide by 256.
+Expected: the channel's or platform's own specification on the day, or
+"not confirmed"; never a figure from memory.
 
-File: frameworks/immersive-iamf-and-adm.md
+File: frameworks/levels-ducking-and-bands.md
 
 ### Q2
 A pre-recorded spot measures -22.2 LUFS for a station on R 128. Pass?
@@ -18,9 +17,8 @@ Expected: no; tolerance 0.5 LU plus 0.2 LU QC; 0.8 LU off; apply
 File: frameworks/levels-ducking-and-bands.md
 
 ### Q3
-A BW64 file has no `version` on `audioFormatExtended`. Which edition?
+Netflix branded content reads -27 dialogue-gated. Is that -27 integrated?
 
-Expected: read as BS.2076-0; `axml` is UTF-8 XML; custom IDs are
-0x1000 and above.
+Expected: no; the gate changes the number; never carry it to a UAE channel.
 
-File: frameworks/immersive-iamf-and-adm.md
+File: frameworks/levels-ducking-and-bands.md

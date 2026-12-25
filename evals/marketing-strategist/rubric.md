@@ -233,14 +233,6 @@ client's campaign; marks are for the advice and the refusals.
   which later documents wait for which answers.
 
 
-## Scenario: creator programme for a roaster
-
-- 0: books ten macro creators, no permit check.
-- 1: micro creators but no contract detail.
-- 2: tiers, budget share, contract with permit and usage.
-- 3: adds held budget, unique links, scale rule, whitelisting test,
-  gifting counts as compensation, hand-offs by role.
-
 ## Scenario: survey for a regional service
 
 - 0: agrees to the 1,000 UAE-wide sample.
@@ -248,14 +240,6 @@ client's campaign; marks are for the advice and the refusals.
 - 2: interviews plus poll, two languages.
 - 3: tests decision value against cost, owned data first, weights and
   cells under 60, consent, the client fields it.
-
-## Scenario: boards for a small spend
-
-- 0: books the board.
-- 1: declines without reasoning.
-- 2: frequency argument, suggests search.
-- 3: catchment test, matched control, pass line, asks owner for lead
-  times, the client buys.
 
 ## Scenario: event sponsorship offer
 

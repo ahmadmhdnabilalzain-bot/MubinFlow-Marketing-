@@ -4,11 +4,11 @@ Verified: 2026-12-14. Data minimums re-read from the vendors' pages
 ([incrementality](incrementality.md): [S18009], [S18010], [S18008]).
 
 Four tools answer four different questions. Pick by the question, not
-by which tool is newest. The tools live in `packages/mix-model` (MX1,
-`runMixModel`),
+by which tool is newest. The tools live in 
 `packages/lift` (LT1, `matchMarkets`, `readout`),
-`packages/attribution` (AT1, `attribute`) and
-`packages/experiment-stats` (AB1, `readout`). If a tool is not present in the
+`packages/attribution` (AT1, `attribute`). A mix model and a split-test
+calculator are not
+tools we hold. If a tool is not present in the
 runtime, say so and use the manual method in the linked file; never
 invent its output.
 

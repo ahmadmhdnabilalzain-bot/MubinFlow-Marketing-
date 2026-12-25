@@ -2,7 +2,7 @@
 
 Read when a client wants a new product, service, bundle or offer and
 no one has yet said what customers would say about it. For the job
-steps use the [product concept playbook](../playbooks/product-concept.md).
+steps are below.
 
 ## When to use, and when not
 
@@ -51,12 +51,11 @@ line; a free wrapper that is cheap to copy is not an advantage.
 
 ## Premium cues
 
-Before pricing up, mine the contexts for cues buyers already read as
-premium in this category: craft or age of the product, natural
-materials, a named maker, scarcity that is real, packaging, a known
-endorser the client can lawfully use. Check the cue fits the brand's
-code (the trends pack's luxury and hotel fit file). Colour codes are
-culture-bound and weak evidence; test them in the UAE, do not import
+Before pricing up, mine the contexts for cues buyers already read as premium in
+this category: craft or age of the product, natural materials, a named maker,
+scarcity that is real, a known endorser the client can lawfully use. Check the
+cue fits the brand's code (the trends pack's luxury and hotel fit file). Colour
+codes are culture-bound and weak evidence; test them in the UAE, do not import
 them. [judgment]
 
 ## Use of language models

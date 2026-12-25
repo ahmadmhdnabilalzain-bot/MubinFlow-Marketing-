@@ -85,7 +85,7 @@ Nothing here is a prompt to reuse. Build each piece through the
 - Fine jewellery, watch dials, embroidery and Arabic calligraphy
   embroidery: composite or photograph.
 - Hands adjusting a cuff or a hijab pin.
-- A real model's or influencer's face without consent (see [people and
+- A real model's or creator's face without consent (see [people and
   consent](../playbooks/people-and-consent.md)).
 - Garments that change cut or colour between frames; a pattern that does
   not repeat.

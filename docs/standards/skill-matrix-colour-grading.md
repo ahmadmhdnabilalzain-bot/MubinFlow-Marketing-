@@ -468,8 +468,7 @@ where it is taught; neither has a proof that has run.
   holds skin and contrast on a phone-size crop. Reference: published
   platform cover and safe-area guides.
 - State: partly built
-- Backed by: skills/colour-grading/playbooks/brief-the-shooter.md,
-  skills/colour-grading/playbooks/hook-and-cover-frame.md,
+- Backed by: skills/colour-grading/playbooks/hook-and-cover-frame.md,
   skills/colour-grading/playbooks/variants-and-same-day.md,
   packages/edit/src/cdl.ts
 - Taught in: the brief to send in `brief-the-shooter.md`; the first

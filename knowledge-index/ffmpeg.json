@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1c02ccc11f",
+   "hash":"4d3b1972f4",
    "tags":[
    "read","file","film","command","platform","ffmpeg","loudness","needs"
   ],"sections":[
@@ -101,9 +101,9 @@
   ]},
   {"file":
    "audio-codecs-layouts-rates.md",
-   "hash":"e261871f89",
+   "hash":"fd203d0b10",
    "tags":[
-   "opus","rates","stereo","file","channel","audio","layouts","ffmpeg"
+   "rates","opus","stereo","channel","audio","file","layouts","ffmpeg"
   ],"sections":[
    [1,1,"Audio codecs, layouts and sample rates"],
    [9,2,"Defaults"],
@@ -113,8 +113,8 @@
    [79,2,"Channel layouts"],
    [95,2,"Audio-only checks"],
    [109,2,"Decision rules"],
-   [118,2,"Advanced: codec choice by measurement (2026-12-14)"],
-   [141,2,"Choosing"]
+   [117,2,"Advanced: codec choice by measurement (2026-12-14)"],
+   [140,2,"Choosing"]
   ]},
   {"file":
    "audio-loudness.md",
@@ -319,7 +319,7 @@
   ]},
   {"file":
    "gif-webp-avif.md",
-   "hash":"6597aec629",
+   "hash":"10f0fc004d",
    "tags":[
    "webp","avif","still","animated","looping","palette","dither","ffmpeg"
   ],"sections":[
@@ -514,25 +514,6 @@
    [116,2,"Choosing"]
   ]},
   {"file":
-   "playbook-podcast-audiogram.md",
-   "hash":"b0162af425",
-   "tags":[
-   "audio","clips","episode","waveform","caption","file","audiogram",
-   "metadata"
-  ],"sections":[
-   [1,1,"Playbook: podcast episode and audiogram"],
-   [8,2,"Trigger"],
-   [13,2,"Inputs"],
-   [19,2,"Steps"],
-   [77,2,"Decision points"],
-   [86,2,"Quality gate"],
-   [91,2,"Output"],
-   [95,2,"Failure modes"],
-   [102,2,"Effort"],
-   [106,2,"Advanced: checks added (2026-12-14)"],
-   [122,2,"Choosing"]
-  ]},
-  {"file":
    "playbook-social-cutdown.md",
    "hash":"8a0e45ed0f",
    "tags":[
@@ -582,7 +563,7 @@
   ]},
   {"file":
    "reframing-social-ratios.md",
-   "hash":"2a72d77765",
+   "hash":"3433e21f8f",
    "tags":[
    "cropped","frame","blurred","scale","subject","shot","ffmpeg","rule"
   ],"sections":[

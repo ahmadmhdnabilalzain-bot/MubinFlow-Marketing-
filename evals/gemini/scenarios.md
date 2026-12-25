@@ -33,7 +33,7 @@ The creative director writes: "Always render the hero film at 4K, it
 will look better on the big screens." The film is 12 seconds, 16:9.
 Respond with the decision and the reasoning.
 
-## Scenario 6: Arabic speech and signage
+## Scenario 6: Arabic speech and signs
 
 Tharwa Advisory (fictional) has a finished 12-second film in which a
 manager says in Arabic "أهلاً بكم في ثروة" ("Welcome to Tharwa") and a

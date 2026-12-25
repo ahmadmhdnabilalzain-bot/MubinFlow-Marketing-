@@ -13,7 +13,7 @@ import type { MarketingHaveDoc } from "../../src/marketing/lifecycle";
 // LEDGER 4lt: payment is by order. The build waits for its own order;
 // another order's payment never counts. There is no monthly order (4nr):
 // a job or a package names its own order, or the build waits.
-const SCOPE = MarketingServiceId.options.filter((x) => x !== "agency-only");
+const SCOPE = MarketingServiceId.options;
 const core: MarketingHave[] = ["website-copy", "website-visuals",
   "website-design", "measurement-plan", "website-brief",
   "website-motion-choice"].map((artifact) => ({

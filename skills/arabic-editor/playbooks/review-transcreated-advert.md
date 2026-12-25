@@ -3,8 +3,7 @@
 ## Trigger
 
 A paid advert (search, social or video) has Arabic assets written or
-adapted from an English advert, in a `copy-deliverable` or a
-`landing-page-spec`.
+adapted from an English advert, in a `copy-deliverable`.
 
 ## Inputs
 

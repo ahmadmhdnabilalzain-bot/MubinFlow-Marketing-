@@ -28,8 +28,7 @@ quote.
 3. Convert USD to AED at the stated rate and date
    ([currency](currency-and-rounding.md)).
 4. Work the range (fewest, planning, most) and show the working.
-5. State that reach is a plan, not a promise. See the
-   [media buying](../../uae-media-buying/SKILL.md) pack for ranges.
+5. State that reach is a plan, not a promise. 
 
 Guidance for marketers, not legal advice.
 

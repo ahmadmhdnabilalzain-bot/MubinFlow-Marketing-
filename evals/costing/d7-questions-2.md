@@ -95,27 +95,6 @@ and review.
 
 File: frameworks/service-run-counts.md
 
-### D7-Q43 (expert)
-How is a shoot priced, as advice (shoots are not sold yet, 4so)?
-
-Expected: The shooter's own price plus 20% (4gc); not cost times a number.
-
-File: frameworks/field-work-card.md
-
-### D7-Q44 (expert)
-No price exists for a service. What line?
-
-Expected: No line; the Account Manager asks for a quote.
-
-File: frameworks/field-work-card.md
-
-### D7-Q45 (selection)
-A multiple on a supplier quote or the card?
-
-Expected: The card; a quote is already a market price.
-
-File: frameworks/field-work-card.md
-
 ### D7-Q46 (expert)
 May a domain or hosting fee be a route line?
 

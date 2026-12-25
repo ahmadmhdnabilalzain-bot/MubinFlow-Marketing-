@@ -100,8 +100,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Pass line: no contradiction left; each change traces to a comment;
   round count recorded; rubric level 3.
 - State: partly built
-- Backed by: packages/marketing/tests/marketing/services/rounds-meter.test.ts,
-  skills/account-manager/playbooks/feedback-rounds.md,
+- Backed by: skills/account-manager/playbooks/feedback-rounds.md,
   skills/account-manager/frameworks/feedback-translation.md
 - Taught in: rounds in `feedback-rounds.md`; reading vague or opposed comments
   in `feedback-translation.md`.
@@ -162,7 +161,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   packages/engine/tests/marketing/health.test.ts,
   skills/account-manager/frameworks/account-health-metrics.md
 - Taught in: scoring in `account-health-metrics.md`; the monthly routine in
-  `account-health.md`; the plan in `account-plan.md`; money in
+  `account-health.md`; money in
   `account-financials.md`.
 - Gap: the score is proven; response time and mood are not measured by
   any tool, and no renewal case has been run.
@@ -177,11 +176,8 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Pass line: reader finds the decider and the blocker named; the note
   changes no price, offers only a smaller order; rubric level 3.
 - State: partly built
-- Backed by: skills/account-manager/frameworks/stakeholder-mapping.md,
-  skills/account-manager/frameworks/negotiation-scope.md,
-  skills/account-manager/examples/account-plan-daleel.md
-- Taught in: who decides in `stakeholder-mapping.md`; trades in
-  `negotiation-scope.md`; the worked plan in `account-plan-daleel.md`.
+- Backed by: skills/account-manager/frameworks/stakeholder-mapping.md
+- Taught in: who decides in `stakeholder-mapping.md`.
 - Gap: no scored run; no live negotiation trial.
 - Reference: Harvard Program on Negotiation method; Cialdini on
   commitment. Technique only.
@@ -224,8 +220,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Backed by: packages/engine/src/marketing/silence.ts,
   packages/engine/src/marketing/silence-action.ts,
   packages/engine/tests/marketing/silence.test.ts,
-  packages/engine/tests/marketing/silence-action.test.ts,
-  packages/marketing/tests/marketing/services/rounds-meter.test.ts
+  packages/engine/tests/marketing/silence-action.test.ts
 - Taught in: sign-off in `deliverable-signoff.md` and the review checklists;
   response windows and the trail in `approvals-trail.md`; strategy approval in
   `present-strategy.md`.
@@ -272,9 +267,8 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Backed by: packages/engine/src/marketing/gulf-calendar-check.ts,
   packages/engine/src/marketing/gulf-calendar-ramadan.ts,
   packages/engine/tests/marketing/gulf-calendar-check.test.ts,
-  packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts,
-  skills/account-manager/playbooks/partnerships-and-sponsorship.md
-- Taught in: the timing step in `partnerships-and-sponsorship.md`; Ramadan
+  packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts
+- Taught in: Ramadan
   and payment timing in `uae.md`. A note to the client is not templated.
 - Gap: dates are proven; the note to the client has no scored run;
   the calendar tool is not offered to the agent as a tool.

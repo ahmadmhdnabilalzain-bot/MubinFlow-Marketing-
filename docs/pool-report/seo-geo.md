@@ -5,37 +5,36 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-162 commits touched the pool's map, scope, cards or door in the last day:
-- Map the talk rules; the scene chat's quiet view; regenerate
-- A hero photo figure is an aim
-- Join six branches; handover, lead notes and chat record of 15:30Z
-- A client talk carries a small core; order service ids are filed
-- A rubric of its own kind for every deliverable
-- Regenerate after hunt-visuals, practice-clients and own-site-go
-- No business fact on the set-up screen; short films and scopes say what they
-  are
-- Copy: a run's pages share one retrieval, cached in the system text
-- Regenerate after hunt-content, red-tools-2, rule-order and real-material
-- Words rule hunt: invented fees and exam prices out; price check reads prices
-- maker-refusals in every service's rules; the lead pushes only after the
-  quick checks
-- Keep the talk cards free of a script after the merge; regenerate
+54 commits touched the pool's map, scope, cards or door in the last day:
+- Drop the old subject aliases and recast one eval case [skip ci]
+- Rename the subject id in the newest ingest records [skip ci]
+- Cut unsold services from the protocol and standards [skip ci]
+- Prune ingest and baseline records of files that are gone [skip ci]
+- Close the talent and UGC rules under 5di; repoint three [skip ci]
+- Regenerate after the joins; keep register kinds under 80 [skip ci]
+- Call the held subject pictures-and-video [skip ci]
+- Retire 4so's talent exception under 5di [skip ci]
+- Clear removed-service words from packs and exams; allow exact lines [skip
+  ci]
+- Ledger: retire the entries 5di replaced whole [skip ci]
+- Merge w-org-23; give each tools test file a time limit [skip ci]
+- Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 370 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
-2026-12-24.
+Ingest journal: 676 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+2026-12-24, 2026-12-25.
 
 ## What it includes
 
-2106 sources, 12711 KB.
+1932 sources, 11738 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 28 | 208 KB |
-| craft | 945 | 6417 KB |
+| rules | 27 | 200 KB |
+| craft | 885 | 5921 KB |
 | taste | 41 | 131 KB |
-| studies | 814 | 4386 KB |
-| review-bar | 257 | 1423 KB |
-| order-steps | 21 | 146 KB |
+| studies | 710 | 3963 KB |
+| review-bar | 251 | 1392 KB |
+| order-steps | 18 | 132 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,32 +45,32 @@ Ingest journal: 370 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10660 KB) are common to every service and copied into this one;
-215 (1358 KB) are shared with some services; 95 (708 KB) are this service's
+1645 sources (9856 KB) are common to every service and copied into this one;
+194 (1216 KB) are shared with some services; 93 (680 KB) are this service's
 own.
-- skills/measurement/sources.md (124 KB)
+- skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (101 KB)
-- skills/copywriter/sources.md (74 KB)
-- skills/marketing-analyst/sources.md (67 KB)
+- skills/compliance/sources.md (96 KB)
+- skills/quality-reviewer/sources.md (66 KB)
+- skills/marketing-analyst/sources.md (63 KB)
 
 ## How an agent uses it
 
-The door: every call of the service carries 31 rule and order-step files
+The door: every call of the service carries 30 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 187 cards of 123 owner rules (17663 characters) bind this service;
+Rule cards: 187 cards of 123 owner rules (17669 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 304 KB | 77862 |
-| review | 220 KB | 56300 |
-| plan | 183 KB | 46919 |
-| study | 288 KB | 73762 |
-| all | 181 KB | 46233 |
+| make | 288 KB | 73807 |
+| review | 211 KB | 54074 |
+| plan | 175 KB | 44798 |
+| study | 266 KB | 68058 |
+| all | 173 KB | 44220 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -85,7 +84,7 @@ Empty segments: none.
 Left out of the pool on purpose:
 - a gate or hold of the checker, not guidance for making (19)
 - selling prices: read by the engine, never by a maker (4)
-- service and pack scope: the map is built from it (4on, 4rw) (9)
+- service and pack scope: the map is built from it (4on, 5di) (9)
 - the door's own registry: its documents are in the pool (5)
 - the map and the index of the pool, generated by build-pool (2)
 - test data of the retrieval seat: evaluation, not guidance (1)
@@ -102,10 +101,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 283528 | 70882 |
-| pack list after it | 462 | 116 |
+| stable door prefix (cached) | 275174 | 68794 |
+| pack list after it | 429 | 107 |
 
-By size, 91.2 per cent of a call is the stable prefix, which a warm call reads
+By size, 90.9 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

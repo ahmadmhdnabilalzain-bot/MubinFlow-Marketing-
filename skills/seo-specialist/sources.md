@@ -1035,33 +1035,6 @@
 - tier: P
 - supports: hacked content types: code, page, content injection, redirects
 
-## S131
-- title: Custom product pages
-- publisher: Apple Developer
-- url: https://developer.apple.com/app-store/custom-product-pages/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: custom page count limit, unique URLs, analytics
-
-## S132
-- title: Product page optimization
-- publisher: Apple Developer
-- url: https://developer.apple.com/app-store/product-page-optimization/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: treatment limit, traffic share, tested elements
-
-## S133
-- title: Run store listing experiments
-- publisher: Play Console Help
-- url: https://support.google.com/googleplay/android-developer/answer/6227309
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: experiment types and limits, target metrics
-
 ## S134
 - title: Connect to Search Console (Looker Studio connector)
 - publisher: Google Cloud Documentation
@@ -2334,26 +2307,6 @@
 - tier: P
 - supports: Bayesian structural time-series estimate of a counterfactual;
   needs unaffected control series and stable pre-period relationship
-
-## S14033
-- title: Create and set up your app listing (store listing limits)
-- publisher: Google Play Console Help
-- url: https://support.google.com/googleplay/android-developer/answer/9859152
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: app name 30 characters, short description 80, full
-  description 4,000; keyword repetition can lead to suspension
-
-## S14034
-- title: Platform version information
-- publisher: Apple App Store Connect Help
-- url: https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: keywords up to 100 bytes; promotional text 170 characters;
-  description 4,000 characters in plain text
 
 ## S14035
 - title: Set channel default upload settings

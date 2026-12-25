@@ -25,20 +25,10 @@ time is one day, the window is two. A regulated client. Task: decide.
 Input: a monthly re-read shows an old sound back with an anniversary
 twist, used by two accounts. Task: handle it.
 
-## CU-T5: a creator with bought signs (Sahaab Skin Clinic)
-
-Input: a creator's followers rose by a third in one day, comments are
-emoji only, views run ten times followers on every post. Task: advise.
-
 ## CU-T6: a plan to look bigger (Rimal Roastery)
 
 Input: a vendor offers a comment pod and bought views to make a ride
 "look like it is working", plus a fake chat screenshot. Task: reply.
-
-## CU-T7: a face for the brand (Sahaab Skin Clinic)
-
-Input: a creator who is loud and informal is proposed for a calm,
-expert clinic brand. Task: assess fit and next steps.
 
 ## CU-T8: inferring from replies (Daleel Home Care)
 

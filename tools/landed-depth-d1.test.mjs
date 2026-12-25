@@ -18,7 +18,6 @@ const DEEPENED = {
     "playbooks/moderate-spam-and-abuse.md",
     "playbooks/handle-complaints.md", "frameworks/moderation-ladder.md",
     "frameworks/instagram-controls-and-spam-folder.md",
-    "frameworks/whatsapp-economics-and-policy.md",
     "frameworks/platform-reply-rules.md",
     "frameworks/response-windows.md"],
 };
@@ -42,7 +41,10 @@ function block(src, n) {
 
 test("own sources S12000 to S12019 carry a url and a read date", () => {
   const smm = read(`${SMM}/sources.md`);
+  // cut (5di): S12017, LinkedIn newsletters
+  assert.ok(!smm.includes('## S12017\n'));
   for (let n = 12000; n <= 12022; n++) {
+    if (n === 12017) continue;
     const b = block(smm, n);
     assert.match(b, /- url: https:\/\//);
     assert.match(b, /- retrieved: 2026-12-14/);

@@ -32,51 +32,6 @@
   "social-media-content-reasoning-explained"]},
  "settled": [
   {
-  "question": [
-  "At what hours may a marketing SMS or WhatsApp promotion be sent?"],
-  "answer": [
-  "The agency default is 09:00 to 18:00 UAE time. The TDRA outer",
-  "limit for marketing SMS is 07:00 to 21:00."],
-  "condition": [
-  "A wider window, never beyond 07:00 to 21:00, only when the client",
-  "confirms it in writing."],
-  "authority": [
-  {
-  "read": "2026-12-23",
-  "what": [
-  "TDRA spam policy v1.1, arts 8.3 and 9.2.4: no marketing text from",
-  "9pm to 7am"],
-  "source": "tdra"},
-  {
-  "read": "2026-12-23",
-  "what": [
-  "Cabinet Resolution 56 of 2024, art 5(3): telemarketing calls 09:00",
-  "to 18:00"],
-  "source": "telemarketing"}],
-  "date": "2026-12-23",
-  "places": [
-  [
-  "skills/compliance/sms-sender-ids-and-opt-out.md:20",
-  "states the 07:00 to 21:00 window"],
-  [
-  "skills/compliance/sms-sender-ids-and-opt-out.md:65-70",
-  "adds the 09:00 to 18:00 agency rule"],
-  ["skills/compliance/electronic-marketing.md:103-110", "same two limits"],
-  [
-  "skills/crm-email/library/e3/crm-calendar-uae.md:23-25",
-  "same two limits"],
-  [
-  "skills/crm-email/playbooks/lifecycle-map.md:72",
-  "09:00 to 18:00 working rule"],
-  [
-  "skills/copywriter/checklists/sms-send-test.md:7",
-  "names only 07:00 to 21:00; should also carry the agency default"],
-  [
-  "packages/engine/src/marketing/preflight-consent.ts:98-99",
-  "holds only outside 07:00 to 21:00; should apply the agency default"],
-  ["packages/connect-whatsapp/src/types.ts:85", "default 09:00 to 18:00"],
-  ["packages/connect-email/src/hours.ts:20", "default 09:00 to 18:00"]]},
-  {
   "question": ["In Ramadan, when are offers released?"],
   "answer": [
   "Social posts after iftar. SMS and WhatsApp promotion stays",
@@ -96,11 +51,7 @@
   "says plan sends after iftar, without naming the channel"],
   [
   "skills/uae-market/calendar-moving.md:102",
-  "release content and offers after iftar, without naming the channel"],
-  [
-  "skills/crm-email/library/e3/crm-calendar-uae.md:54",
-  "email after iftar; SMS and WhatsApp inside 09:00 to 18:00"],
-  ["skills/crm-email/uae.md:53-55", "same split by channel"]]},
+  "release content and offers after iftar, without naming the channel"]]},
   {
   "question": ["Which window around Friday prayer is kept clear?"],
   "answer": [
@@ -119,9 +70,6 @@
   [
   "skills/client-onboarding/playbooks/welcome-and-setup.md:103",
   "Friday, about 12:30 to 14:00"],
-  [
-  "skills/crm-email/playbooks/lifecycle-map.md:79",
-  "Friday, nothing 12:00 to 14:00; align to 12:30"],
   [
   "packages/engine/src/marketing/gulf-calendar-ramadan.ts:134-135",
   "adds the Friday block to every day; limit it to Fridays"],
@@ -143,9 +91,6 @@
   "source": "tdra"}],
   "date": "2026-12-23",
   "places": [
-  [
-  "skills/compliance/sms-sender-ids-and-opt-out.md:40-42",
-  "two years after the last message (art 10.1)"],
   [
   "skills/compliance/electronic-marketing.md:126",
   "keep while marketing texts continue; add the two years"],
@@ -169,15 +114,6 @@
   ["skills/compliance/electronic-marketing.md:151", "at once"],
   ["skills/compliance/electronic-marketing.md:193", "within 24 hours"],
   ["skills/compliance/data-protection.md:121", "same day, every channel"],
-  [
-  "skills/crm-email/checklists/governance-review.md:20",
-  "same day"],
-  [
-  "skills/crm-email/library/g6/transactional-and-newsletter.md:43",
-  "at once"],
-  [
-  "skills/crm-email/playbooks/whatsapp-marketing.md:101",
-  "at once"],
   [
   "skills/measurement/consent-and-privacy.md:39",
   "within a day for tracking audiences"]]},
@@ -238,9 +174,6 @@
   "date": "2026-12-23",
   "places": [
   [
-  "skills/marketing-strategist/frameworks/events-and-sponsorship.md:17",
-  "says 2 December only"],
-  [
   "skills/community/library/j5/seasonal-moderation.md:24",
   "says 2 December only"],
   [
@@ -271,9 +204,6 @@
   "only"],
   ["skills/trends/playbooks/moments-next-30-days.md:58-59", "not moved"],
   [
-  "skills/crm-email/library/e3/crm-calendar-uae.md:30-31",
-  "not moved"],
-  [
   "skills/project-manager/uae.md:58",
   "holidays near a weekend may be moved; the market pack does not",
   "name which"]]},
@@ -296,10 +226,7 @@
   "places": [
   [
   "skills/compliance/advertiser-and-creator-permits.md:71-74",
-  "AED 500 marked unverified"],
-  [
-  "skills/marketing-strategist/frameworks/creator-programme.md:101-102",
-  "states AED 500 as fact; mark it unverified"]]},
+  "AED 500 marked unverified"]]},
   {
   "question": ["How long to allow for a creator advertiser permit?"],
   "answer": [
@@ -349,10 +276,7 @@
   "rule."],
   "authority": [{"read": "2026-12-23", "what": ["Owner decision, LEDGER 4fq"]}],
   "date": "2026-12-23",
-  "places": [
-  [
-  "skills/platform-specs/ads/broadcast-cinema-and-anghami.md:53",
-  "loudness basis from a contractor in another market"]]},
+  "places": []},
   {
   "question": ["Who issues filming permits in Abu Dhabi?"],
   "answer": [

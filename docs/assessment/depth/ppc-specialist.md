@@ -117,7 +117,7 @@ Files at 1 or lower after this pass are worked examples, templates or glossaries
 - library/l2/microsoft-ads-import.md: 3
 - library/l2/offline-conversion-import.md: 3
 - library/l2/other-channel-test-brief.md: 3
-- library/l2/pinterest-x-reddit.md: 3
+- library/l2/x-reddit.md: 3
 - library/l2/rsa-assets-and-ad-strength.md: 3
 - library/l2/signal-quality-sprint.md: 3
 - library/l2/snapchat-ads-reference.md: 3

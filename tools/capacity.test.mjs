@@ -21,13 +21,13 @@ test("takes of a reel add up to the mean over whole shots", () => {
   assert.ok(t.every((x) => x === 2 || x === 3));
 });
 
-test("a month holds every piece of its package, 16 and 30", () => {
+test("a month holds every piece of its package, 12 and 24", () => {
   const inp = defaultInputs();
-  for (const [pkg, n] of [[1, 16], [2, 30]]) {
+  for (const [pkg, n] of [[1, 12], [2, 24]]) {
     const steps = orderPlan(social(pkg), inp, true);
     assert.equal(steps.filter((s) => s.type === "publish").length, n);
     const clips = steps.filter((s) => s.type === "clip").length;
-    const reels = pkg === 1 ? 4 : 8;
+    const reels = pkg === 1 ? 3 : 6;
     assert.equal(clips, reels * 23);
   }
 });

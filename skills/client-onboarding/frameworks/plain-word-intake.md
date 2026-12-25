@@ -61,10 +61,10 @@ A wrong-looking request that is clear still wins; say the risk once.
 The packages are not offered at intake. For a social-media client the
 two packages are shown last on the order, after the study (the account
 manager's recommendation). If the client asks at intake, name them in
-plain words: package 1, 16 pieces a month (4 static posts, 4
-carousels, 4 motion reels and 4 cinematic reels); package
-2, 30 pieces a month (6 static posts, 8 carousels and 16 videos, 8
-motion and 8 cinematic unless he picks otherwise). For a price, give
+plain words: package 1, 12 pieces a month (3 static posts, 3
+carousels, 3 motion reels and 3 cinematic reels); package
+2, 24 pieces a month (6 static posts, 6 carousels and 12 videos, 6
+motion and 6 cinematic unless he picks otherwise). For a price, give
 only what your price tool gives; while it says not set, say the price is
 shown before they pay, never a figure, a 0 or "free". Both are
 billed monthly and paid in full in advance, no VAT is charged. Every
