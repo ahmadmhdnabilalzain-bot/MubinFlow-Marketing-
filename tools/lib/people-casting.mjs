@@ -1,6 +1,7 @@
 // Steps 1 to 3 of a person in pictures: cast, make and accept, keep with
 // the order. Each view is filed as soon as it is taken, and pieces made
 // at once for one order share one casting.
+import { heldError } from './held-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { changeTask, ruledTask } from './people-brief.mjs';
@@ -28,8 +29,8 @@ async function viewOf(o, { bible, id, view, before, scene }) {
   // two paid takes a view over all runs; past them a person releases one
   const held = talk.gate(key);
   if (held.order && !held.releases && !files.filed?.(`cast-${view.id}-0`)) {
-    throw new Error(`the ${view.id} view is held under a ruling: ${
-      held.order}; ${held.how}`);
+    throw heldError(talk.told({ key, why: `the ${view.id} view is held under `
+      + `a ruling: ${held.order}` }), held.how);
   }
   let last;
   let order = held.order;
@@ -55,8 +56,7 @@ async function viewOf(o, { bible, id, view, before, scene }) {
     'the casting may show someone under age');
   const why = `the ${view.id} view of the person was not accepted${
     ruled ? `; the manager ruled: ${ruled}` : ''}`;
-  talk.told({ key, why });
-  throw new Error(`${why}; ${held.how}`);
+  throw heldError(talk.told({ key, why }), held.how);
 }
 
 async function cast(o, character, scene) {

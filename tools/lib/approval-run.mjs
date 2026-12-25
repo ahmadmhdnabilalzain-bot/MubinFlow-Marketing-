@@ -5,6 +5,7 @@
 // the document up to the next senior seat; the final seat decides. Every
 // decision is filed with the seat, the reasons and any consult. A seat
 // is always an agent (4qp); the model call is injected (`ask`).
+import { heldRow } from './held-row.mjs';
 import { asksClient, freshRead, roadLine } from './second-read.mjs';
 import { PERSON_WORDS, nextSeat, seatFor } from './approvals.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
@@ -207,8 +208,9 @@ export async function approve(opts) {
   } catch (e) {
     if (!(e instanceof Unclear)) throw e;
     // nothing goes back on a bare verdict: the matter waits
-    file(run, { kind: 'held', seat: e.seat, to: 'account-manager',
-      verdict: 'held', reasons: [e.message] });
+    run.records.push(heldRow({ order: opts.order, matter: run.artifact,
+      seat: e.seat, why: `${run.artifact} is held: ${e.message}`,
+      at: run.now() }));
     return { status: 'held', by: e.seat, records: run.records };
   }
 }

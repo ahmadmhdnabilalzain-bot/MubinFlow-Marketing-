@@ -5,6 +5,7 @@
 // one more take, rewritten by the director's seat (5av) under the manager's
 // ruling. What was said and decided is kept beside the paid answers, so a
 // rerun takes the same road and buys nothing.
+import { heldError } from './held-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -97,8 +98,8 @@ async function step({ x, s, now, film, made, keys, memo, d }) {
   if (!other) {
     const why = `shot ${x.id} is still refused after its ${takes.length} `
       + 'takes and no other planned shot serves its beat';
-    d.talk?.told({ key: talk, why });
-    throw held(why);
+    const row = d.talk?.told({ key: talk, why });
+    throw row ? heldError(row) : held(why);
   }
   memo.replace(key, other.id);
   return 'replaced';

@@ -2,6 +2,7 @@
 // loop (LEDGER 4ty) with the craft pages of the work, rendered by the
 // typed fal path, judged by crops (4zi) and kept with its prompt. A
 // scene with nobody in it goes the place way. Finals are 2K.
+import { heldError } from './held-row.mjs';
 import { peopleTalks } from './people-talk.mjs';
 import { changeTask, FACELESS, momentTask, ruledTask, writeTask } from
   './people-brief.mjs';
@@ -141,8 +142,7 @@ export async function placeShot(o, { prompt, uploads = [] }) {
     const why = ruled
       ? `the judge did not confirm the scene; ruled: ${ruled.words}`
       : 'the scene asked with nobody in it still shows people';
-    talk.told({ key, why });
-    throw new Error(`${why}; ${held.how}`);
+    throw heldError(talk.told({ key, why }), held.how);
   }
   return { ...t, costUsd: cost };
 }

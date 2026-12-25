@@ -3,6 +3,7 @@
 // the judge's words or the ruling's. A fresh moment, a picture without
 // faces or another change is bought only as a person releases it. Every
 // take is filed with its prompt and verdict as it is made.
+import { heldError } from './held-row.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -140,6 +141,7 @@ export async function shootJudged(ports) {
     'the takes may show someone under age');
   const why = 'no take reads as photographed: ' + t.verdict.change
     + (ruled ? `; ruled: ${ruled}` : '');
-  ports.held?.(why);
-  throw new Error(why + (ports.gate ? `; ${ports.gate().how}` : ''));
+  const row = ports.held?.(why);
+  const how = ports.gate?.().how;
+  throw row ? heldError(row, how) : new Error(why + (how ? `; ${how}` : ''));
 }

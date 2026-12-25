@@ -137,7 +137,7 @@ test('4k: a released faceless picture is written and judged as such',
   const [held] = JSON.parse(fs.readFileSync(
     path.join(dir, 'people', 'held.json'), 'utf8'));
   fs.writeFileSync(path.join(dir, 'people', 'releases.json'), JSON.stringify(
-    [{ talk: held.talk, by: 'A. Person', on: '2026-12-25',
+    [{ talk: held.matter, by: 'A. Person', on: '2026-12-25',
       take: 'faceless' }]));
   const got = await ask();
   assert.equal(got.faceless, true);

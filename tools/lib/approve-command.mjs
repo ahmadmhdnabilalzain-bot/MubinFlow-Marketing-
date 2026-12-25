@@ -74,6 +74,7 @@ export async function approveCommand(file, subject, opts, deps) {
   for (const x of r.records) {
     console.log(`FILED ${x.kind} ${subject} by ${x.seat}`
       + `${x.verdict ? ` (${x.verdict})` : ''}`);
+    if (x.kind === 'held') console.error(x.why);
   }
   console.log(`${r.status.toUpperCase()} ${subject} by ${r.by}`);
   if (r.status !== 'signed-off') process.exitCode = 1;

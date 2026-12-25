@@ -95,12 +95,16 @@ async function mended(dir, film, no, direct) {
   const talk = peopleTalks({ job: 'J1', dir, ask: async (q) => ({
     text: q.task.includes('"stands"') ? ruled(ORDER, false)
       : had('I have it.') }) });
+  // a held film is thrown, never handed back as a result
   const got = await makeGenFilm({ w: { film }, plate: Buffer.from('p'),
     id: 'p1', dir, d: { ...d, talk, direct: async (a) => { asked.push(a);
       return direct(asked.length, a); },
     looksReal: async (f) => (no(f, log) ? { believed: false,
       change: `tell ${asked.length}`, words: 'It looks made.' }
-      : { believed: true, words: 'Real.' }) } });
+      : { believed: true, words: 'Real.' }) } }).catch((e) => {
+    if (!e.held) throw e;
+    return { error: e.message, held: e.held };
+  });
   return { got, asked, bought: log.filter((l) => l.name === 'shot')
     .map((l) => l.arg) };
 }
@@ -113,7 +117,7 @@ function release(dir) {
   const file = path.join(dir, 'people', 'releases.json');
   fs.writeFileSync(file, JSON.stringify([
     ...(fs.existsSync(file) ? read('releases.json') : []),
-    { talk: read('held.json').at(-1).talk, by: 'A. Person',
+    { talk: read('held.json').at(-1).matter, by: 'A. Person',
       on: '2026-12-25' }]));
 }
 /** s3 has no other shot in its beat: two takes, then held. */

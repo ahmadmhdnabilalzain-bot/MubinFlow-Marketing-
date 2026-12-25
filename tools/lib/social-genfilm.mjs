@@ -67,6 +67,8 @@ async function genFilm({ w, plate, id, dir, d: doors, files,
     return await run({ film: ex.film, cut: ex.cut, plate, id, dir, d,
       models: gate.models, list: gate.list });
   } catch (e) {
+    // a held run ends here with its sentence, never with a result
+    if (e?.held) throw e;
     // a spent door holds the film: no writer is asked to mend it
     return { ...(e?.unprepared ? { unprepared: true } : {}),
       error: String(e?.message ?? e) };

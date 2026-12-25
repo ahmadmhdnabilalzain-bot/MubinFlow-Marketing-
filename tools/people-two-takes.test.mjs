@@ -24,7 +24,7 @@ const talks = (dir) => peopleTalks({ job: 'J1', dir, ask: async (q) => ({
 function release(dir, take) {
   const file = path.join(dir, 'people', 'releases.json');
   const rows = fs.existsSync(file) ? read(dir, 'releases.json') : [];
-  rows.push({ talk: read(dir, 'held.json').at(-1).talk, by: 'A. Person',
+  rows.push({ talk: read(dir, 'held.json').at(-1).matter, by: 'A. Person',
     on: '2026-12-25', ...(take && { take }) });
   fs.writeFileSync(file, JSON.stringify(rows));
 }

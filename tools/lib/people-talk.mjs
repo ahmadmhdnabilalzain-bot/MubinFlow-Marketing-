@@ -125,7 +125,8 @@ export function peopleTalks({ job, dir, ask }) {
           + '"on": "..."}' };
     },
     /** Tells the Account Manager, once, why this work is held. */
-    told: ({ key, why }) => tellHeld(dir, idOf(key), why),
+    told: ({ key, why }) => tellHeld(dir, idOf(key), why,
+      job),
     async heard({ key, verdict, bytes, carried }) {
       const version = hash(bytes);
       const base = idOf(key);

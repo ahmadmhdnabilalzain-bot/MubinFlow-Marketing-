@@ -2,6 +2,7 @@
 // and restarts. Past them one more is bought only for one row a person
 // writes in the order's `people/releases.json`, and the Account Manager is
 // told once, in `people/held.json`, why the work is held.
+import { heldRow } from './held-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -21,13 +22,15 @@ export const releasesOf = (dir, talk) => rowsIn(fileIn(dir,
   'releases.json')).filter((r) => r.talk === talk && r.by?.trim()
   && r.on?.trim());
 
-/** Files that a work is held, once a talk. */
-export function tellHeld(dir, talk, why) {
+/** Files that a work is held, once a talk; `matter` is the talk's id. */
+export function tellHeld(dir, matter, why, order) {
   const file = fileIn(dir, 'held.json');
   const rows = rowsIn(file);
-  if (rows.some((r) => r.talk === talk)) return;
+  const had = rows.find((r) => r.matter === matter);
+  if (had) return had;
+  const row = heldRow({ order, matter, seat: 'quality-reviewer', why,
+    at: new Date().toISOString() });
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `${JSON.stringify([...rows, { talk,
-    to: 'account-manager', why,
-    on: new Date().toISOString().slice(0, 10) }], null, 1)}\n`);
+  fs.writeFileSync(file, `${JSON.stringify([...rows, row], null, 1)}\n`);
+  return row;
 }
