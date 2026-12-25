@@ -4,6 +4,9 @@
 // for each at that version, or the doubt that goes to its maker. A right
 // to read that nobody uses is no talk, and no run is made for any of it.
 import {
+  marketingHandOverHold, marketingQuestioned,
+} from "./talks-a-held";
+import {
   MarketingAgentId, type MarketingRef, type MarketingStoredDocument,
   type MarketingTask, type MarketingUsedRows,
 } from "@payroll/contract";
@@ -162,16 +165,22 @@ const sentence = (w: string) => w.trim().toLowerCase();
 
 /** The hand-over talks of the task not yet confirmed, or why one of
  * them cannot be read or still waits for its maker. */
-async function unsaid(ops: MarketingStoreOps, task: MarketingTask) {
+async function unsaid(ops: MarketingStoreOps, task: MarketingTask,
+  now: string) {
   const out: { ref: MarketingRef; t: MarketingTalk; version: number }[] = [];
   for (const { ref, doc } of await usedBy(ops, task)) {
     const id = talkId(task, ref, doc);
     const got = await ops.get(task.client, "consult", id);
     if (!got.ok) return `the hand-over of ${name(ref)} could not be read`;
     if (got.record.state === "confirmed") continue;
+    if (marketingQuestioned(got.record)) {
+      await marketingHandOverHold(ops, task.client, task.id, [id], now);
+      return `you have questioned ${name(ref)} (talk "${id}"), here or in `
+        + "another task of yours: hand in after the answer; end your run";
+    }
     if (!marketingTalkWaits(got.record).includes(task.agent)) {
-      return `${name(ref)} is questioned (talk "${id}"): hand in after `
-        + "the answer; end your run";
+      return `the hand-over of ${name(ref)} waits for its maker (talk "${
+        id}"): hand in after the answer; end your run`;
     }
     out.push({ ref, t: got.record, version: got.version });
   }
@@ -217,7 +226,7 @@ export async function marketingHandOverRows(ops: MarketingStore,
   if (!await marketingHandOverOpen(ops, task, now)) {
     return "the hand-over was not kept";
   }
-  const open = await unsaid(ops, task);
+  const open = await unsaid(ops, task, now);
   if (typeof open === "string") return open;
   const bad = lacking(open, task.builtFrom, rows)
     ?? unheard(open, rows);
@@ -230,7 +239,10 @@ export async function marketingHandOverRows(ops: MarketingStore,
     const w = await ops.transaction(task.client, async (tx) =>
       await marketingTalkFollow(tx, m.talk, d.version,
         { now, period: task.period! }) ?? marketingOk({}));
-    if (!w.ok) {
+    if (w.ok) {
+      await marketingHandOverHold(ops, task.client, task.id,
+        [d.t.id], now);
+    } else {
       return `the hand-over of ${name(d.ref)} moved while you spoke `
         + `(${w.message}): hand in again`;
     }
@@ -240,23 +252,20 @@ export async function marketingHandOverRows(ops: MarketingStore,
     + "end your run";
 }
 
-/** One talk confirmed in the receiver's words. Another task of the agent
- * shares it, and may have confirmed it, or questioned it so that it now
- * waits on the maker: then this task has nothing to say on it. */
+/** One talk confirmed in the receiver's words; true only when it ends
+ * confirmed. */
 async function confirmOne(ops: MarketingStoreOps, task: MarketingTask,
   id: string, words: string | undefined, now: string): Promise<boolean> {
-  const waits = (t: MarketingTalk) =>
-    marketingTalkWaits(t).includes(task.agent);
   const got = await ops.get(task.client, "consult", id);
   if (!got.ok) return false;
-  if (!waits(got.record)) return true;
-  if (words === undefined) return false;
+  if (got.record.state === "confirmed") return true;
+  if (words === undefined || marketingQuestioned(got.record)) return false;
   const m = marketingTalkConfirm(got.record, task.agent, words, now);
   if (!m.ok) return false;
   const w = await ops.replace(task.client, "consult", m.talk, got.version);
   if (w.ok) return true;
   const at = await ops.get(task.client, "consult", id);
-  return at.ok && !waits(at.record);
+  return at.ok && at.record.state === "confirmed";
 }
 
 /** The work is handed in: each row is the receiver's confirmation of

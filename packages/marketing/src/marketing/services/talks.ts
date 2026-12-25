@@ -15,6 +15,7 @@ import {
   from "../ports";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
+import { marketingHandOverFree } from "./talks-a-held";
 import { marketingToldCut } from "./told-cut";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
@@ -211,6 +212,10 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
     else t.consultTask = id;
   }
   if (out(t)) await hold(tx, t, at.now);
+  if (t.channel === "hand-over" && t.state === "confirmed"
+    && !await marketingHandOverFree(tx, t)) {
+    return marketingRefuse("store-failed", "a held task did not go on");
+  }
   const w = await tx.replace(t.client, "consult", t, version);
   return w.ok ? null : marketingRefuse("store-failed", w.message);
 }

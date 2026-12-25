@@ -445,19 +445,59 @@ describe("a doubt beside a sister task of the same agent", () => {
       const got = await Promise.all([finish(a, wrong("The budget is off.")),
         finish(b, wrong("The audience is off."))]);
       const said = got.map((x) => x.message).sort();
-      expect(said[0]).toContain("hand in again");
+      expect(said[0]).toContain("you have questioned");
       expect(said[1]).toContain("went to the maker");
     });
 
-  it("a doubt beside a plain hand-in: the filed work is not refused",
-    async () => {
-      const { r, a, b } = await sisters();
-      const got = await Promise.all([finish(a, wrong("The budget is off.")),
-        finish(b, plain)]);
-      expect(got[1]!.message ?? "").toBe("");
-      // the doubt still waits for its maker and its confirmation
-      expect((await talkOf(r, "copywriter")).state).toBe("open");
-    });
+  const taskState = async (r: M2aRig, id: string) => {
+    const t = await r.ports.store.get(CLIENT, "task", id);
+    return t.ok ? t.record.state : t.message;
+  };
+  const move = async (r: M2aRig, id: string, who: string, tool: string,
+    more: object) => (await moveOf(r, id, who)).host.call(tool as never,
+      { client: CLIENT, ...more } as never) as Promise<Ans>;
+  /** A doubts, B hands in beside it. */
+  const doubted = async () => {
+    const s = await sisters();
+    const got = await Promise.all([
+      finish(s.a, wrong("The budget is off.")), finish(s.b, plain)]);
+    return { ...s, got, id: (await talkOf(s.r, "copywriter")).id };
+  };
+
+  it("holds the sister until the talk is confirmed", async () => {
+    const { r, b, got, id } = await doubted();
+    expect(got[1]!.ok).toBe(false);
+    expect(got[1]!.message).toContain("another task of yours");
+    expect(await taskState(r, b.task.id)).toBe("blocked");
+    expect((await move(r, id, MAKER, "consult_answer",
+      { consult: id, answer: "It is the order's budget." })).ok).toBe(true);
+    expect((await finish(b, plain)).ok).toBe(false);
+    expect((await move(r, id, "copywriter", "talk_close", { talk: id,
+      settled: true, words: "I use that budget." })).ok).toBe(true);
+    expect(await taskState(r, b.task.id)).toBe("queued");
+    const done = await finish(b, plain);
+    expect(done.message ?? "").toBe("");
+  });
+
+  it("still holds after a ruling a side has not confirmed", async () => {
+    const { r, b, id } = await doubted();
+    for (let n = 1; n <= 3; n += 1) {
+      await move(r, id, MAKER, "consult_answer",
+        { consult: id, answer: `Answer ${n}.` });
+      if (n < 3) {
+        await move(r, id, "copywriter", "talk_close",
+          { talk: id, settled: false, words: `Not yet ${n}.` });
+      }
+    }
+    const up = await talkOf(r, "copywriter");
+    expect(up.ruler).toBeDefined();
+    await move(r, id, up.ruler!, "consult_answer",
+      { consult: id, answer: "The order's budget stands." });
+    expect((await move(r, id, "copywriter", "talk_close",
+      { talk: id, settled: false, words: "No." })).ok).toBe(false);
+    expect((await finish(b, plain)).ok).toBe(false);
+    expect(await taskState(r, b.task.id)).toBe("blocked");
+  });
 
   it("a doubt after the sister confirmed is never dropped", async () => {
     const { a, b } = await sisters();
