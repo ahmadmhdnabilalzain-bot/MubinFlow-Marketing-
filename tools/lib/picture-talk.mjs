@@ -3,6 +3,7 @@
 // reading of the new version confirms. The talk is kept on the order.
 import fs from 'node:fs';
 import path from 'node:path';
+import { waits } from './talk-state.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
@@ -12,6 +13,7 @@ import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar,
   talkFor, talksUnder } from './talk-seats.mjs';
 import { settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
+import { holds } from './talk-say.mjs';
 
 const SIGNER = 'creative-director';
 const RULING = ' stands true: the picture is used; stands false: the '
@@ -59,8 +61,8 @@ export async function reviewTalk(ctx, { version, ok, points }) {
 const COMPOSED_ASK = (points) => 'You asked for changes to a picture:\n'
   + `${points}\nThe picture is not used: the step is now composed without `
   + 'it, from the brand\'s type, marks and filed screens. Answer one JSON '
-  + 'object: {"settled":true|false,"words":"one line: that you accept this, '
-  + 'or what is still open"}.';
+  + 'object: {"settled":true|false,"words":"…"}. '
+  + holds('approval', 'change');
 
 /** The composition ends the step with no new reading of a picture, so the
  * director is asked once whether the open matter is settled by it. */
@@ -69,8 +71,7 @@ export async function composedTalk(ctx) {
   const store = onOrder(file);
   const had = talksUnder(store.talks, talkId(step)).at(-1);
   // a ruling still to be acted on is taken up again, not passed over
-  if (!had || (had.state === 'confirmed'
-    && (had.stands !== false || had.acted))) return had;
+  if (!had || (had.state === 'confirmed' && !waits(had))) return had;
   const ask = door(ctx, readOrder(file));
   const say = async (agent, task) => {
     const { model, system } = await agentSeat(agent);
@@ -83,8 +84,8 @@ export async function composedTalk(ctx) {
     read: async (t) => jsonOf(await say(SIGNER, COMPOSED_ASK(t.question)),
       'the director\'s word on the composition'),
     again: async (words) => say(made.role, `The creative director holds: ${
-      words}\nEvent: the step is composed without the picture. Answer in a `
-      + 'few lines.'),
+      words}\nEvent: the step is composed without the picture. ${
+      holds('answer')}`),
     ...doorSeats(ask, RULING),
     act: (words) => {
       throw new Error(`picture-judge: ${step}: ruled against the composition`

@@ -49,7 +49,8 @@ test('the asker checks a ruled redo without the caller asking', async () => {
   assert.equal(w.n.check, 1);
   const no = world({ check: NO });
   await no.spend();
-  assert.equal(no.n.check, 1);
+  // words cost no make: two noes, the manager once more, a last make
+  assert.deepEqual([no.n.check, no.n.rule], [3, 2]);
   assert.match(no.problem(), /hour is missing/);
   assert.match(no.problem(), /ruled and not acted on/);
 });
@@ -63,7 +64,7 @@ test('a caller\'s own act is checked too', async () => {
   assert.equal(w.talks[0].acted, undefined);
 });
 
-test('a side that refuses the ruling twice is held, then reopened',
+test('a side that still asks after the manager answered is held, then reopened',
   async () => {
     const w = world({ doer: '{"confirmed":false,"words":"I will not."}' });
     await w.spend();
@@ -71,7 +72,7 @@ test('a side that refuses the ruling twice is held, then reopened',
     const asked = w.n.have;
     await w.spend();
     assert.equal(w.n.have, asked);
-    assert.match(w.problem(), /refused: I will not\./);
+    assert.match(w.problem(), /still asks: I will not\./);
     w.release();
     w.by.doer = HAD;
     assert.deepEqual(talkProblems([await w.run()]), []);

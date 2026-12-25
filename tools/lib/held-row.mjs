@@ -7,14 +7,18 @@ const sentence = (why) => {
   return `${s[0].toUpperCase()}${s.slice(1)}.`;
 };
 
-/** `order` is the job number, `matter` what is held, `seat` who was asked.
+import { usageContext } from './usage.mjs';
+
+/** `order` is the job number (else the one the run is metered under),
+ * `matter` what is held, `seat` who was asked.
  * The row holds the order it names (held-rows.mjs), so it must name one. */
 export const heldRow = ({ order, matter, seat, why, at }) => {
-  if (!order) {
+  const named = order ?? usageContext().job;
+  if (!named) {
     throw new Error(`the held row for ${matter} names no order, so it `
       + `would hold nothing: ${why}`);
   }
-  return { kind: 'held', order, matter, seat, to: 'account-manager',
+  return { kind: 'held', order: named, matter, seat, to: 'account-manager',
     why: sentence(why), at };
 };
 

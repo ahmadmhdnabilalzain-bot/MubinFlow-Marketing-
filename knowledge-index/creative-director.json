@@ -2518,9 +2518,9 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"254eb33186",
+   "hash":"93f4ce7fc6",
    "tags":[
-   "note","sign","changes","fail","files","brief","decline","order"
+   "note","sign","changes","fail","files","review","brief","decline"
   ],"sections":[
    [1,1,"Playbook: review creative and sign off or decline"],
    [9,2,"Trigger"],

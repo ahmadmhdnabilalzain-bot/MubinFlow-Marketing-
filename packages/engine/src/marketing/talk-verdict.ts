@@ -237,8 +237,10 @@ async function rule(was: MarketingTalk, by: string,
     const got = a.got;
     if (got === null) throw new Error(`talk ${was.id}: ${by} gave no words`);
     if (typeof got === "string" || typeof got.stands === "boolean") {
-      const next = took(marketingTalkRule(talk, by, clip(said(got)), now(),
-        typeof got === "string" ? undefined : got.stands));
+      const r = typeof got === "string"
+        ? { words: got, stands: undefined } : got;
+      const next = took(marketingTalkRule(talk, by, clip(r.words), now(),
+        r.stands));
       await keep(next);
       return next;
     }

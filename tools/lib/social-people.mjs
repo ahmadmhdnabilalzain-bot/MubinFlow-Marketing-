@@ -109,7 +109,10 @@ export async function makePeopleSet({ character, scenes, ratio = '4:5',
   const bad = prompts.find((p) => !p.ok);
   if (bad) return { ok: false, why: bad.why };
   const cast = person && await person(character, scenes.join(' '))
-    .catch((e) => ({ why: String(e?.message ?? e) }));
+    .catch((e) => {
+      if (e?.held) throw e;
+      return { why: String(e?.message ?? e) };
+    });
   const frames = [];
   for (const [i, p] of prompts.entries()) {
     let got;
@@ -117,6 +120,7 @@ export async function makePeopleSet({ character, scenes, ratio = '4:5',
       got = await frameOf({ i, p, ratio, cast, first: frames[0], make,
         edit, scene: scenes[i] });
     } catch (e) {
+      if (e?.held) throw e;
       got = { standIn: true, bytes: frames[0]?.bytes ?? standInPng(),
         why: String(e?.message ?? e) };
     }

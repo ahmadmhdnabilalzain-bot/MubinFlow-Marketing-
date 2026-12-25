@@ -75,8 +75,7 @@ export function shelfOf(job) {
     lock: take ? path.join(dir, "locks", `${key}.lock`) : null,
     count: log,
     /** The Account Manager's row for a thing held, beside what was made. */
-    held: (row) => dir && fileHeldIn(dir,
-      { ...row, order: row.order ?? usageContext().job }),
+    held: (row) => dir && fileHeldIn(dir, row),
     /** The counted call was never accepted: it is taken back. */
     tried: (entry) => log({ ...entry, tried: true }),
     /** { n bought over every run, filed: the newest filed thing }. */

@@ -1,0 +1,7 @@
+The website command (tools/visual-flow.mjs make, signoff, approve) now
+refuses copy-deliverable and business-kit at the start, naming the
+order that decides each. No code typed that road for them.
+tools/approve-elsewhere.test.mjs: the three refuse; the social order
+still approves its post. tools/talk-ruled-makers.test.mjs: the logo
+order still makes and approves its kit. Live approval script: the copy
+matter now runs on website-copy. 6 of 6 and the approval suites pass.
