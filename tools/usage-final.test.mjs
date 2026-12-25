@@ -28,7 +28,6 @@ const NOT_FINAL = {
   "budget-allocation": "input", "brand-guidelines": "input",
   "creative-direction": "input", "content-calendar": "input",
   "community-rules": "input", "paid-media-plan": "input",
-  "lifecycle-map": "input", "landing-page-spec": "input",
   "website-concept": "input", "website-copy": "input",
   "website-brief": "input", "website-motion-choice": "input",
   "logo-brief": "input", "logo-routes": "input",

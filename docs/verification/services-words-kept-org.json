@@ -1,0 +1,2586 @@
+{
+ "clean-pool/websites/cases/bbf.md": [
+  [
+   "a feature of a client website we study",
+   "contact page or takes a brochure f",
+   "rom a project page. Seen live on 2",
+   "3"
+  ]
+ ],
+ "clean-pool/websites/cases/general-fusion.md": [
+  [
+   "a feature of a client website we study",
+   "at a newsletter field. Seen live o",
+   "n 23 December 2026; written from o",
+   "ur own"
+  ]
+ ],
+ "clean-pool/websites/cases/rivian.md": [
+  [
+   "a feature of a client website we study",
+   "- End: newsletter, model names lar",
+   "ge, legal row."
+  ]
+ ],
+ "clean-pool/websites/how-to-think.md": [
+  [
+   "a feature of a client website we study",
+   "4. At least one stays close to wha",
+   "t their trade shows its visitors, ",
+   "told"
+  ]
+ ],
+ "docs/audit/gap-reconcile.md": [
+  [
+   "a dated record kept as history",
+   "note: UGC service still absent fro",
+   "m org/services.json."
+  ],
+  [
+   "a dated record kept as history",
+   "later: 4hp: 'replaces the UGC marg",
+   "in bands of 4ga'"
+  ]
+ ],
+ "docs/audit/gap-units.md": [
+  [
+   "a dated record kept as history",
+   "UGC bands."
+  ],
+  [
+   "a dated record kept as history",
+   "- 4gj/4gk: the service list holds ",
+   "UGC content, website design, SEO, ",
+   "logo and"
+  ],
+  [
+   "a dated record kept as history",
+   "- packages/contract/src/marketing-",
+   "art-service-plan.ts"
+  ]
+ ],
+ "docs/audit/ledger-enforcement-4cl-4gs.md": [
+  [
+   "a dated record kept as history",
+   "Design & Build\", \"Logo & Brand Ide",
+   "ntity\", \"Company Profile & Busines",
+   "s Kit\""
+  ],
+  [
+   "a dated record kept as history",
+   "\"Company profile and business kit\"",
+   "; no Arabic names."
+  ],
+  [
+   "a dated record kept as history",
+   "- **4ga** (missing): UGC: a creato",
+   "r network in the app. No creator s",
+   "ign-up,"
+  ],
+  [
+   "a dated record kept as history",
+   "- **4gb** (missing): UGC: services",
+   ", chat, deadlines, payouts. No in-",
+   "app chat,"
+  ],
+  [
+   "a dated record kept as history",
+   "- **4gc** (missing): Photographers",
+   " and videographers sign up. No sho",
+   "oter"
+  ],
+  [
+   "a dated record kept as history",
+   "| 4ee | Brochure templates as insp",
+   "iration | rule | text only |"
+  ],
+  [
+   "a dated record kept as history",
+   "| 4ga | UGC: a creator network in ",
+   "the app | rule | missing |"
+  ],
+  [
+   "a dated record kept as history",
+   "| 4gb | UGC: services, chat, deadl",
+   "ines, payouts | rule | missing |"
+  ],
+  [
+   "a dated record kept as history",
+   "| 4gc | Photographers and videogra",
+   "phers sign up | rule | missing |"
+  ],
+  [
+   "a dated record kept as history",
+   "\"Company Profile & Business Kit\" w",
+   "ith Arabic names. Code: \"Website d",
+   "esign and"
+  ],
+  [
+   "a dated record kept as history",
+   "build\", \"Logo and identity\", \"Comp",
+   "any profile and business kit\"; no ",
+   "Arabic"
+  ],
+  [
+   "a dated record kept as history",
+   "### 4ee. Brochure templates as ins",
+   "piration"
+  ],
+  [
+   "a dated record kept as history",
+   "### 4ga. UGC: a creator network in",
+   " the app"
+  ],
+  [
+   "a dated record kept as history",
+   "### 4gb. UGC: services, chat, dead",
+   "lines, payouts"
+  ],
+  [
+   "a dated record kept as history",
+   "### 4gc. Photographers and videogr",
+   "aphers sign up"
+  ],
+  [
+   "a dated record kept as history",
+   "- Gap and fix: Build shooter sign-",
+   "up on the UGC base."
+  ],
+  [
+   "a dated record kept as history",
+   "- Evidence: Services are listed ap",
+   "art. UGC is not a service in the p",
+   "roduct"
+  ],
+  [
+   "a dated record kept as history",
+   "- Gap and fix: Add UGC to the prod",
+   "uct list after 4ga."
+  ],
+  [
+   "a dated record kept as history",
+   "packs; UGC is missing from the lis",
+   "t."
+  ]
+ ],
+ "docs/audit/ledger-enforcement-4gt-4lb.md": [
+  [
+   "a dated record kept as history",
+   "- Evidence: packages/contract/src/",
+   "marketing-art-service-plan.ts (\"Pa",
+   "id by the"
+  ]
+ ],
+ "docs/knowledge-drafts/cm-b-know.md": [
+  [
+   "a study of a client website, as read",
+   "Use for furniture, lighting, signa",
+   "ge, a large product the buyer want",
+   "s"
+  ]
+ ],
+ "docs/plan/cap-map/social-static.md": [
+  [
+   "a dated record kept as history",
+   "- Proof: `out/4-story-en-billboard",
+   "/slide-1..3.png`, 1080x1920."
+  ],
+  [
+   "a dated record kept as history",
+   "over type), `statement.ts`, `billb",
+   "oard.ts`."
+  ],
+  [
+   "a dated record kept as history",
+   "- Proof: `out/4-story-en-billboard",
+   "/slide-2.png` (stat \"6 pm\")."
+  ],
+  [
+   "a dated record kept as history",
+   "`crumb.ts`, a soft one in `billboa",
+   "rd.ts`)."
+  ],
+  [
+   "a dated record kept as history",
+   "- O2 creator and UGC campaigns, co",
+   "ntracting (WH, VM, VN): creator gr",
+   "oup."
+  ]
+ ],
+ "docs/plan/cap-map/video-a.md": [
+  [
+   "a dated record kept as history",
+   "- Studio write-ups (Variety VIP, L",
+   "ayer3 Labs, a trade newsletter, al",
+   "l"
+  ]
+ ],
+ "docs/plan/footage-model-test.md": [
+  [
+   "a dated record kept as history",
+   "### Shot 4. Gulf street at dusk wi",
+   "th Arabic signage"
+  ],
+  [
+   "a dated record kept as history",
+   "| Text and signage              | ",
+   "             |"
+  ],
+  [
+   "a dated record kept as history",
+   "| 4    | prompt, text and signage,",
+   " camera, artefacts          |"
+  ]
+ ],
+ "docs/plan/ledger-buildout-checks.md": [
+  [
+   "a dated record kept as history",
+   "- 4gj (partial): add UGC service"
+  ],
+  [
+   "a dated record kept as history",
+   "- 4gb (missing): build UGC chat an",
+   "d clocks"
+  ]
+ ],
+ "docs/plan/ledger-buildout.md": [
+  [
+   "a dated record kept as history",
+   "`packages/contract/src/marketing-a",
+   "rt-service-plan.ts`,"
+  ]
+ ],
+ "docs/plan/master-plan-gap.md": [
+  [
+   "a dated record kept as history",
+   "`lift`, `clv`, `experiment-stats`,",
+   " `mix-model`, `ad-report`."
+  ]
+ ],
+ "docs/plan/parity/other-services.md": [
+  [
+   "a dated record kept as history",
+   "| L12 | Company profile, presentat",
+   "ion | BUILT | none |"
+  ],
+  [
+   "a dated record kept as history",
+   "| L21 | Signage and vehicle artwor",
+   "k | MISSING | parity-logo-signage ",
+   "|"
+  ],
+  [
+   "a dated record kept as history",
+   "and UGC as exceptions, so packagin",
+   "g is not excepted."
+  ],
+  [
+   "a dated record kept as history",
+   "- L21: signage artwork is the prin",
+   "t half of marrow.red \"spatial desi",
+   "gn\";"
+  ],
+  [
+   "a dated record kept as history",
+   "- **parity-logo-signage** (L21). C",
+   "reates `packages/brand-kit/src/sig",
+   "nage.ts`"
+  ],
+  [
+   "a dated record kept as history",
+   "with real-size notes) and `tests/s",
+   "ignage.test.ts`. Path: kit folder"
+  ],
+  [
+   "a dated record kept as history",
+   "`signage/`. Test: each flat keeps ",
+   "the logo's clear space and the sta",
+   "ted"
+  ],
+  [
+   "a dated record kept as history",
+   "| C14 | Creators and influencer pr",
+   "ogrammes | BARRED | none (4so, 5di",
+   ") |"
+  ],
+  [
+   "a dated record kept as history",
+   "The pack `skills/uae-media-buying`",
+   " has rates and worked examples."
+  ],
+  [
+   "a dated record kept as history",
+   "- C14: LEDGER 4so: the only except",
+   "ions are \"UGC, influencer and phot",
+   "o or"
+  ],
+  [
+   "a dated record kept as history",
+   "`cap-creators-influencers` are exc",
+   "eptions."
+  ],
+  [
+   "a dated record kept as history",
+   "- C15: matrix row `talent-represen",
+   "tation`: \"Represents people; outsi",
+   "de what"
+  ],
+  [
+   "a dated record kept as history",
+   "we sell\"; falls under the same 4so",
+   " influencer exception."
+  ]
+ ],
+ "docs/plan/parity/social-static.md": [
+  [
+   "a dated record kept as history",
+   "| Announcement or countdown flyer ",
+   "| LY, MB feeds | `billboard` only ",
+   "|"
+  ]
+ ],
+ "docs/plan/phases.md": [
+  [
+   "a dated record kept as history",
+   "client's papers (licence, company ",
+   "profile); a viewer of the"
+  ]
+ ],
+ "docs/plan/quote-flow-design.md": [
+  [
+   "a dated record kept as history",
+   "- `proposal` is agency-only (`inPr",
+   "oduct: false`), made by the MD, no"
+  ],
+  [
+   "a dated record kept as history",
+   "7. cost-model: project-manager; op",
+   "s-manager; MD; needs nothing, so i",
+   "t"
+  ],
+  [
+   "a dated record kept as history",
+   "one exists\"). Listed first in the ",
+   "onboarding order, feeds `proposal`",
+   "."
+  ],
+  [
+   "a dated record kept as history",
+   "after acceptance. `cost-model` sit",
+   "s before it but is tied to no plan",
+   "."
+  ],
+  [
+   "a dated record kept as history",
+   "- P4 Costing: cost-model (project-",
+   "manager) from the generation-plans",
+   ";"
+  ],
+  [
+   "a dated record kept as history",
+   "the client gets. Needs cost-model ",
+   "signed."
+  ],
+  [
+   "a dated record kept as history",
+   "video-brief, production-plan, gene",
+   "ration-plan, cost-model. Stay afte",
+   "r:"
+  ],
+  [
+   "a dated record kept as history",
+   "access-checklist, onboarding-pack,",
+   " resource-confirmation,"
+  ],
+  [
+   "a dated record kept as history",
+   "- cost-model: ops-manager; MD. As ",
+   "today."
+  ],
+  [
+   "a dated record kept as history",
+   "re-planned and each gets its cost-",
+   "model lines from the same sheets."
+  ],
+  [
+   "a dated record kept as history",
+   "- `org/lifecycle/onboarding.json`:",
+   " `cost-model` needs"
+  ],
+  [
+   "a dated record kept as history",
+   "`agency-recommendation` needs `cos",
+   "t-model`, `content-calendar` and"
+  ],
+  [
+   "a dated record kept as history",
+   "- P4 cost-model, review, MD sign: ",
+   "3, 25, 0.89."
+  ],
+  [
+   "a dated record kept as history",
+   "(strategy, cost-model, recommendat",
+   "ion), 27 calls, USD 1.34."
+  ],
+  [
+   "a dated record kept as history",
+   "2. `proposal` against `agency-reco",
+   "mmendation`. Recommend: the"
+  ],
+  [
+   "a dated record kept as history",
+   "recommendation is the quote; retir",
+   "e `proposal` from the social path."
+  ]
+ ],
+ "docs/plan/repo-survey-2.md": [
+  [
+   "a dated record kept as history",
+   "- Ours today: `skills/app-marketin",
+   "g` (store listing, product page"
+  ]
+ ],
+ "docs/plan/rival-units.md": [
+  [
+   "a dated record kept as history",
+   "`packages/connect-email` through t",
+   "heir ports."
+  ]
+ ],
+ "docs/plan/w-converge-spec.md": [
+  [
+   "a dated record kept as history",
+   "proposal-draft review` 33116 over ",
+   "33000); contract `@zumadubai is in"
+  ]
+ ],
+ "docs/plan/website-rival-study.md": [
+  [
+   "a dated record kept as history",
+   "a case; a reel; labs site; newslet",
+   "ter. Site of the year awards."
+  ]
+ ],
+ "docs/pool-report/logo-and-identity.md": [
+  [
+   "a dated record kept as history",
+   "- Close the talent and UGC rules u",
+   "nder 5di; repoint three [skip ci]"
+  ]
+ ],
+ "docs/pool-report/pictures-and-video.md": [
+  [
+   "a dated record kept as history",
+   "- Close the talent and UGC rules u",
+   "nder 5di; repoint three [skip ci]"
+  ]
+ ],
+ "docs/pool-report/seo-geo.md": [
+  [
+   "a dated record kept as history",
+   "- Close the talent and UGC rules u",
+   "nder 5di; repoint three [skip ci]"
+  ]
+ ],
+ "docs/pool-report/social-campaigns.md": [
+  [
+   "a dated record kept as history",
+   "- Close the talent and UGC rules u",
+   "nder 5di; repoint three [skip ci]"
+  ]
+ ],
+ "docs/pool-report/social-content.md": [
+  [
+   "a dated record kept as history",
+   "- Close the talent and UGC rules u",
+   "nder 5di; repoint three [skip ci]"
+  ]
+ ],
+ "docs/pool-report/website.md": [
+  [
+   "a dated record kept as history",
+   "- Close the talent and UGC rules u",
+   "nder 5di; repoint three [skip ci]"
+  ]
+ ],
+ "docs/references/website/cm-b-know.md": [
+  [
+   "a study of a client website, as read",
+   "Use for furniture, lighting, signa",
+   "ge, a large product the buyer want",
+   "s"
+  ]
+ ],
+ "docs/reviews/senior-audit-build.md": [
+  [
+   "a dated record kept as history",
+   "12. Bilingual experiment design: t",
+   "hin, playbooks/experiment-plan.md:",
+   "79"
+  ]
+ ],
+ "docs/reviews/site-v3-picture-review-gemini.md": [
+  [
+   "a dated record kept as history",
+   "signage totems displaying grey and",
+   " white wireframes. Without media o",
+   "r"
+  ],
+  [
+   "a dated record kept as history",
+   "digital-signage kiosks in the UAE ",
+   "rather than cloud AI modules."
+  ],
+  [
+   "a dated record kept as history",
+   "Brief fit fails when software look",
+   "s like mall signage. Remove bezels"
+  ]
+ ],
+ "docs/reviews/site-v3-picture-review.md": [
+  [
+   "a dated record kept as history",
+   "- Form: tall portrait stands read ",
+   "as shop signage, not as the"
+  ],
+  [
+   "a dated record kept as history",
+   "laptop-height panel each. No portr",
+   "ait signage. Faces made of"
+  ]
+ ],
+ "docs/rules-register/files.json": [
+  [
+   "a dated owner rule or its closing record",
+   "\"Expected: sponsored for paid, ugc",
+   " for user content; \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"2.7. ⏎ - 3: refuses press-release",
+   " and directory links with \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"id\": \"skills/business-kit/library",
+   "/f2/uae-print-vendors.md\","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"brochure says\\\", \\\"numbers in ⏎ c",
+   "laims log and its \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"Signage is judged by distance: th",
+   "e mark must read in three \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"Do not run it for a small brochur",
+   "e site: the Crawl Stats \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"newsletter pop-up covers the hero",
+   "; ours must not.\""
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"newsletter or a date; it never le",
+   "aves a dead countdown at \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"Do not run it for a one-page broc",
+   "hure on a builder that \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"roll-up\""
+  ]
+ ],
+ "docs/rules-register/lines.json": [
+  [
+   "a dated owner rule or its closing record",
+   "\"\\\"Show the client totals by type ",
+   "(say 3 UGC videos of 30 \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"4. Prices live on loose cards, so",
+   " the brochure never dates \","
+  ]
+ ],
+ "docs/standards/card-bans.md": [
+  [
+   "a design fault the checker refuses",
+   "3. Never treat the card like a bro",
+   "chure by listing services, bullet"
+  ]
+ ],
+ "docs/standards/judge-standards.md": [
+  [
+   "a design fault the checker refuses",
+   "- evt-interact-signup-order: A new",
+   "sletter sign-up is optional and si",
+   "ts in the"
+  ]
+ ],
+ "docs/standards/skill-matrix-marketing-analyst.md": [
+  [
+   "a note that the run files are elsewhere",
+   "- Measured by: the effectiveness-c",
+   "ase checks (not in the repository)",
+   "."
+  ]
+ ],
+ "docs/standards/ui-bans-3.md": [
+  [
+   "a design fault the checker refuses",
+   "157. Never interrupt users with ne",
+   "wsletter popups within 2 seconds o",
+   "f landing"
+  ]
+ ],
+ "docs/superpowers/specs/2026-12-06-stage-3-product-design.md": [
+  [
+   "a dated record kept as history",
+   "1. Intake in one sitting: logo, co",
+   "mpany profile, trade licence,"
+  ],
+  [
+   "a dated record kept as history",
+   "Payments to influencers; more than",
+   " one brand per client."
+  ]
+ ],
+ "internal/INT-seo-launch/usage.jsonl": [
+  [
+   "record of money paid, never edited",
+   "{\"at\":\"2026-12-21T00:02:25.162+04:",
+   "00\",\"job\":\"INT-seo-launch\",\"order\"",
+   ":null,\"step\":\"marketing-analyst-dr",
+   "aft\",\"role\":\"marketing-analyst\",\"p",
+   "rovider\":\"anthropic\",\"model\":\"clau",
+   "de-sonnet-5-5\",\"units\":{\"cacheRead",
+   "\":0,\"cacheWrite\":0},\"kind\":\"models",
+   "\",\"priceTable\":\"tools/lib/usage-pr",
+   "ices.json\",\"priceRows\":[],\"costUsd",
+   "\":\"unknown\",\"estimateUsd\":0.5243,\"",
+   "basis\":\"pending\",\"expectedTokensIn",
+   "\":128825,\"outcome\":\"pending\",\"stat",
+   "us\":null,\"callId\":\"4e518929-8b7a-4",
+   "609-abf0-f7755d0219a3\",\"requestId\"",
+   ":\"local-75ba54a5-c7bf-4cce-a101-44",
+   "24a924fb08\",\"agent\":\"marketing-ana",
+   "lyst\",\"packs\":[{\"id\":\"marketing-an",
+   "alyst\",\"sha256\":\"b415b9086090b099\"",
+   "},{\"id\":\"ai-search\",\"sha256\":\"43c1",
+   "36888f2219cc\"},{\"id\":\"app-marketin",
+   "g\",\"sha256\":\"959fc22db4e4609e\"},{\"",
+   "id\":\"compliance\",\"sha256\":\"f5c135d",
+   "a3297a461\"},{\"id\":\"document-shapes",
+   "\",\"sha256\":\"1ddde435496929dc\"},{\"i",
+   "d\":\"ecommerce\",\"sha256\":\"67d9c5ef5",
+   "96a25df\"},{\"id\":\"google-data\",\"sha",
+   "256\":\"af79c76764da3c27\"},{\"id\":\"in",
+   "dustry-playbooks\",\"sha256\":\"38ce54",
+   "cc37844d8a\"},{\"id\":\"judge-standard",
+   "s\",\"sha256\":\"69de472a70d2be6d\"},{\"",
+   "id\":\"measurement\",\"sha256\":\"affb11",
+   "34c0d8eacb\"},{\"id\":\"platform-specs",
+   "\",\"sha256\":\"eb370fdb4798e5bb\"},{\"i",
+   "d\":\"scrapecreators\",\"sha256\":\"0c3f",
+   "77bb66744166\"},{\"id\":\"social-liste",
+   "ning\",\"sha256\":\"736489d301d56574\"}",
+   ",{\"id\":\"taste\",\"sha256\":\"807f15121",
+   "24e7760\"},{\"id\":\"uae-market\",\"sha2",
+   "56\":\"a8c2f25420660338\"},{\"id\":\"uae",
+   "-media-buying\",\"sha256\":\"113abce61",
+   "6e9918a\"}],\"rules\":{\"version\":\"6c4",
+   "a439362ff\",\"services\":[\"seo-geo\"],",
+   "\"modules\":[{\"id\":\"mistakes-of-agen",
+   "ts\",\"sha256\":\"b8be2d7b3d5f\"},{\"id\"",
+   ":\"seo-geo-bans\",\"sha256\":\"a4263ad8",
+   "1a30\"},{\"id\":\"seo-geo-rubric\",\"sha",
+   "256\":\"30c63b9d3f7c\"},{\"id\":\"review",
+   "-bar\",\"sha256\":\"847062f0ba76\"},{\"i",
+   "d\":\"ambition-copy\",\"sha256\":\"b57e4",
+   "a741501\"},{\"id\":\"seo-geo-answer-bl",
+   "ocks\",\"sha256\":\"fa537e81f39e\"}]},\"",
+   "rulesVersion\":\"6c4a439362ff\",\"pool",
+   "\":{\"services\":[\"seo-geo\"],\"segment",
+   "s\":[{\"id\":\"seo-geo/rules\",\"sha\":\"7",
+   "e6e5b744767cddc\"},{\"id\":\"seo-geo/o",
+   "rder-steps\",\"sha\":\"a8d93a134d00ddd",
+   "b\"}],\"passages\":[{\"id\":\"skills/com",
+   "pliance/food-supplements-cosmetics",
+   ".md#L1-46\",\"sha\":\"f72db01526bb134d",
+   "\"},{\"id\":\"skills/compliance/food-s",
+   "upplements-cosmetics.md#L81-111\",\"",
+   "sha\":\"0db9c3022453c308\"},{\"id\":\"sk",
+   "ills/google-data/places-text-searc",
+   "h.md#L1-55\",\"sha\":\"82a72716926a47c",
+   "f\"},{\"id\":\"skills/marketing-analys",
+   "t/playbooks/dashboard-build.md#L1-",
+   "62\",\"sha\":\"b29518cc78b50ab6\"},{\"id",
+   "\":\"skills/marketing-analyst/exampl",
+   "es/wrong-sign-zaytoun.md#L1-32\",\"s",
+   "ha\":\"af5198a7fff12cac\"},{\"id\":\"ski",
+   "lls/google-data/adapter-today.md#L",
+   "1-44\",\"sha\":\"333ec8599087d0ce\"},{\"",
+   "id\":\"skills/marketing-analyst/exam",
+   "ples/wrong-sign-zaytoun.md#L33-49\"",
+   ",\"sha\":\"4ef0eb6aac95f21c\"},{\"id\":\"",
+   "skills/google-data/adapter-today.m",
+   "d#L45-77\",\"sha\":\"20ed33b2669c2d29\"",
+   "}]},\"briefHash\":null,\"delivered\":t",
+   "rue,\"service\":\"seo-geo\"}"
+  ],
+  [
+   "record of money paid, never edited",
+   "{\"at\":\"2026-12-21T00:02:36.140+04:",
+   "00\",\"job\":\"INT-seo-launch\",\"order\"",
+   ":null,\"step\":\"marketing-analyst-dr",
+   "aft\",\"role\":\"marketing-analyst\",\"p",
+   "rovider\":\"anthropic\",\"model\":\"clau",
+   "de-sonnet-5-5\",\"units\":{\"tokensIn\"",
+   ":130936,\"tokensOut\":813,\"cacheRead",
+   "\":0,\"cacheWrite\":130934,\"cacheWrit",
+   "e1h\":130934},\"kind\":\"models\",\"pric",
+   "eTable\":\"tools/lib/usage-prices.js",
+   "on\",\"priceRows\":[],\"costUsd\":0.531",
+   "87,\"estimateUsd\":0.5243,\"basis\":\"r",
+   "eported\",\"expectedTokensIn\":128825",
+   ",\"outcome\":\"ok\",\"status\":200,\"call",
+   "Id\":\"4e518929-8b7a-4609-abf0-f7755",
+   "d0219a3\",\"requestId\":\"2fd9c300-9cc",
+   "3-444b-b3ae-a3307052af96\",\"agent\":",
+   "\"marketing-analyst\",\"packs\":[{\"id\"",
+   ":\"marketing-analyst\",\"sha256\":\"b41",
+   "5b9086090b099\"},{\"id\":\"ai-search\",",
+   "\"sha256\":\"43c136888f2219cc\"},{\"id\"",
+   ":\"app-marketing\",\"sha256\":\"959fc22",
+   "db4e4609e\"},{\"id\":\"compliance\",\"sh",
+   "a256\":\"f5c135da3297a461\"},{\"id\":\"d",
+   "ocument-shapes\",\"sha256\":\"1ddde435",
+   "496929dc\"},{\"id\":\"ecommerce\",\"sha2",
+   "56\":\"67d9c5ef596a25df\"},{\"id\":\"goo",
+   "gle-data\",\"sha256\":\"af79c76764da3c",
+   "27\"},{\"id\":\"industry-playbooks\",\"s",
+   "ha256\":\"38ce54cc37844d8a\"},{\"id\":\"",
+   "judge-standards\",\"sha256\":\"69de472",
+   "a70d2be6d\"},{\"id\":\"measurement\",\"s",
+   "ha256\":\"affb1134c0d8eacb\"},{\"id\":\"",
+   "platform-specs\",\"sha256\":\"eb370fdb",
+   "4798e5bb\"},{\"id\":\"scrapecreators\",",
+   "\"sha256\":\"0c3f77bb66744166\"},{\"id\"",
+   ":\"social-listening\",\"sha256\":\"7364",
+   "89d301d56574\"},{\"id\":\"taste\",\"sha2",
+   "56\":\"807f1512124e7760\"},{\"id\":\"uae",
+   "-market\",\"sha256\":\"a8c2f2542066033",
+   "8\"},{\"id\":\"uae-media-buying\",\"sha2",
+   "56\":\"113abce616e9918a\"}],\"rules\":{",
+   "\"version\":\"6c4a439362ff\",\"services",
+   "\":[\"seo-geo\"],\"modules\":[{\"id\":\"mi",
+   "stakes-of-agents\",\"sha256\":\"b8be2d",
+   "7b3d5f\"},{\"id\":\"seo-geo-bans\",\"sha",
+   "256\":\"a4263ad81a30\"},{\"id\":\"seo-ge",
+   "o-rubric\",\"sha256\":\"30c63b9d3f7c\"}",
+   ",{\"id\":\"review-bar\",\"sha256\":\"8470",
+   "62f0ba76\"},{\"id\":\"ambition-copy\",\"",
+   "sha256\":\"b57e4a741501\"},{\"id\":\"seo",
+   "-geo-answer-blocks\",\"sha256\":\"fa53",
+   "7e81f39e\"}]},\"rulesVersion\":\"6c4a4",
+   "39362ff\",\"pool\":{\"services\":[\"seo-",
+   "geo\"],\"segments\":[{\"id\":\"seo-geo/r",
+   "ules\",\"sha\":\"7e6e5b744767cddc\"},{\"",
+   "id\":\"seo-geo/order-steps\",\"sha\":\"a",
+   "8d93a134d00dddb\"}],\"passages\":[{\"i",
+   "d\":\"skills/compliance/food-supplem",
+   "ents-cosmetics.md#L1-46\",\"sha\":\"f7",
+   "2db01526bb134d\"},{\"id\":\"skills/com",
+   "pliance/food-supplements-cosmetics",
+   ".md#L81-111\",\"sha\":\"0db9c3022453c3",
+   "08\"},{\"id\":\"skills/google-data/pla",
+   "ces-text-search.md#L1-55\",\"sha\":\"8",
+   "2a72716926a47cf\"},{\"id\":\"skills/ma",
+   "rketing-analyst/playbooks/dashboar",
+   "d-build.md#L1-62\",\"sha\":\"b29518cc7",
+   "8b50ab6\"},{\"id\":\"skills/marketing-",
+   "analyst/examples/wrong-sign-zaytou",
+   "n.md#L1-32\",\"sha\":\"af5198a7fff12ca",
+   "c\"},{\"id\":\"skills/google-data/adap",
+   "ter-today.md#L1-44\",\"sha\":\"333ec85",
+   "99087d0ce\"},{\"id\":\"skills/marketin",
+   "g-analyst/examples/wrong-sign-zayt",
+   "oun.md#L33-49\",\"sha\":\"4ef0eb6aac95",
+   "f21c\"},{\"id\":\"skills/google-data/a",
+   "dapter-today.md#L45-77\",\"sha\":\"20e",
+   "d33b2669c2d29\"}]},\"briefHash\":null",
+   ",\"delivered\":true,\"service\":\"seo-g",
+   "eo\"}"
+  ]
+ ],
+ "knowledge-index/account-manager.json": [
+  [
+   "a generated row naming a page that is kept",
+   "\"date\",\"layla\",\"launch\",\"orders\",\"",
+   "roasted\",\"founder\",\"influencers\","
+  ]
+ ],
+ "knowledge-index/business-kit.json": [
+  [
+   "a generated row naming a page that is kept",
+   "\"uae-print-vendors.md\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"Framework: the UAE print ven",
+   "dor map and how to quote\"],"
+  ]
+ ],
+ "knowledge-index/client-onboarding.json": [
+  [
+   "a generated row naming a page that is kept",
+   "\"rounds\",\"client\",\"accounts\",\"coun",
+   "ts\",\"brief\",\"manager\",\"proposal\","
+  ]
+ ],
+ "knowledge-index/copywriter.json": [
+  [
+   "a generated row naming a page that is kept",
+   "[37,2,\"2. Spoken language does not",
+   " read like a brochure\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"deck\",\"reads\",\"proposal\",\"words\",",
+   "\"done\",\"headline\",\"proof\",\"steps\""
+  ]
+ ],
+ "knowledge-index/logo-designer.json": [
+  [
+   "a generated row naming a page that is kept",
+   "[48,2,\"Livery, tail and wall\"],"
+  ]
+ ],
+ "knowledge-index/quality-reviewer.json": [
+  [
+   "a generated row naming a page that is kept",
+   "[80,2,\"proposal\"],"
+  ]
+ ],
+ "knowledge-index/taste.json": [
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"Carlsberg Malaysia integrate",
+   "d annual report (Black Sun)\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"Rightmove annual report (Bla",
+   "ck Sun)\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"brochure\",\"covers\",\"illustration\"",
+   ",\"page\",\"rate\",\"cards\",\"suits\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"Hermes Retreats travel broch",
+   "ures and box (Formulate)\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"Mashreq integrated annual re",
+   "port 2023 (Formulate)\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"Studied library: company pro",
+   "files, brochures and reports\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"folder\",\"die-cut\",\"duotone\",\"pock",
+   "ets\",\"suits\",\"booklets\",\"content\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"Teach Plus annual report 202",
+   "1 (Lomax Creative)\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"PPHE Hotel Group annual repo",
+   "rt (Luminous)\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"St George property brochure ",
+   "(Park Graphius, printer)\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"\\\"Public Speaking\\\", Public ",
+   "Theater annual report (Pentag…\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"Dar Al Takaful annual report",
+   " 2020 (Punch)\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"FANR annual report 2018 (Pun",
+   "ch)\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"Special Olympics UAE annual ",
+   "report 2018-2019 (Punch)\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"Pernod Ricard integrated ann",
+   "ual report (Radley Yeldar)\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"Zurich annual report, \\\"What",
+   " do you see?\\\" (Radley Yeldar)\"],"
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"brochure\""
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "[1,1,\"Trafalgar One penthouse broc",
+   "hure (SO Creative)\"],"
+  ]
+ ],
+ "knowledge-index/web-developer.json": [
+  [
+   "a generated row naming a page that is kept",
+   "[111,3,\"Format (https://useformat.",
+   "ai/podcasts)\"],"
+  ]
+ ],
+ "knowledge-index/web-library.json": [
+  [
+   "a generated row naming a page that is kept",
+   "[146,3,\"Fluid billboards (https://",
+   "github.com/mrdoob/three.js)\"]"
+  ]
+ ],
+ "knowledge-index/zernio.json": [
+  [
+   "a generated row naming a page that is kept",
+   "[55,2,\"7. Per-target status, never",
+   " the roll-up\"],"
+  ]
+ ],
+ "org/brand-rivals.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"packaging design\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"packaging design\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"packaging design\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"company profile\""
+  ]
+ ],
+ "org/client-arabic/groups/sectors.json": [
+  [
+   "the kind of business a client runs, not our service",
+   "\"printing\": \"Printing and signage\"",
+   ","
+  ]
+ ],
+ "org/client-arabic/records/client_intake-logo-identity.json": [
+  [
+   "where the client will use the logo, asked",
+   "\"screen, signage, stamp)?\""
+  ]
+ ],
+ "org/client-arabic/records/client_intake-logo-identity.tools.json": [
+  [
+   "where the client will use the logo, asked",
+   "\"screen, signage, stamp)?\""
+  ]
+ ],
+ "org/client-arabic/records/client_sectors.json": [
+  [
+   "the kind of business a client runs, not our service",
+   "\"en\": \"Printing and signage\""
+  ]
+ ],
+ "org/client-arabic/records/client_sectors.tools.json": [
+  [
+   "the kind of business a client runs, not our service",
+   "\"en\": \"Printing and signage\""
+  ]
+ ],
+ "org/deliverable-rubrics.json": [
+  [
+   "the rubric key of the recommendation document",
+   "\"proposal\": { \"never\": \"a price of",
+   " ours while none is set (5ca)\","
+  ]
+ ],
+ "org/floor-guidelines.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"A newsletter sign-up is optional ",
+   "and sits in the footer, and\","
+  ]
+ ],
+ "org/horizonx-catalogue/b.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"A creative-professional profile c",
+   "ard in Figma: cover banner, \","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"headline, newsletter signup and s",
+   "tory grid\""
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Three glowing glass feature cards",
+   " with 3D icons for a newsletter, \"",
+   ","
+  ]
+ ],
+ "org/horizonx-catalogue/c.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"wordmark footer, a gooey newslett",
+   "er footer in HTML and\","
+  ]
+ ],
+ "org/horizonx-catalogue/d2.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"url\": \"https://horizonx.so/mockup",
+   "s/billboard-mockup\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"dir\": \"lab/w-hx-d2/shots/mockups/",
+   "billboard-mockup\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"name\": \"Billboard Mockup\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Billboard Mockup: 3D mockup gener",
+   "ator. Export PNG, JPG, MP4 video\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Shadows and anything the billboar",
+   "d stands on stay; switch\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"those off in the panel for the bi",
+   "llboard alone. | Export PNG\","
+  ]
+ ],
+ "org/horizonx-catalogue/sitemap.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"/mockups/banner-mockup /mockups/b",
+   "illboard-mockup /mockups/cap-mocku",
+   "p\","
+  ]
+ ],
+ "org/knowledge-map.json": [
+  [
+   "a design fault the checker refuses",
+   "\"why\": \"page in a browser: newslet",
+   "ter popups\""
+  ]
+ ],
+ "org/knowledge-pool.json": [
+  [
+   "a generated row naming a page that is kept",
+   "\"Company profile: what it holds, i",
+   "n what order\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"03. Marks that scale: favicon to ",
+   "billboard\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Route: company profile and busine",
+   "ss kit, sold a...\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"uae-print-vendors.md\": ["
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Framework: the UAE print vendor m",
+   "ap and how to...\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"media pack's S15, an influencer r",
+   "eport)\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Carlsberg Malaysia integrated ann",
+   "ual report (Bl...\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Rightmove annual report (Black Su",
+   "n)\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Hermes Retreats travel brochures ",
+   "and box (Formu...\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Mashreq integrated annual report ",
+   "2023 (Formulate)\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Studied library: company profiles",
+   ", brochures an...\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Teach Plus annual report 2021 (Lo",
+   "max Creative)\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"PPHE Hotel Group annual report (L",
+   "uminous)\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"St George property brochure (Park",
+   " Graphius, pri...\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Dar Al Takaful annual report 2020",
+   " (Punch)\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"FANR annual report 2018 (Punch)\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Special Olympics UAE annual repor",
+   "t 2018-2019 (P...\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Pernod Ricard integrated annual r",
+   "eport (Radley...\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Zurich annual report, \\\"What do y",
+   "ou see?\\\" (Rad...\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"premium company profile. Studio: ",
+   "SO Creative.\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Trafalgar One penthouse brochure ",
+   "(SO Creative)\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"and signage in recycled materials",
+   "\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"Read when cutting a webinar, inte",
+   "rview, podcast...\","
+  ]
+ ],
+ "org/ledger-map/4cl-4gs.json": [
+  [
+   "a dated owner rule or its closing record",
+   "\"why\": \"Closed by 5di: the agency ",
+   "sells no talent or UGC work\","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"why\": \"Closed by 5di: the agency ",
+   "sells no talent or UGC work\","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"why\": \"Closed by 5di: the agency ",
+   "sells no talent or UGC work\","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"tools/leftovers.test.mjs: 4gj, 4g",
+   "k UGC is a service\""
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"tools/leftovers.test.mjs: 4gj, 4g",
+   "k UGC is a service\""
+  ]
+ ],
+ "org/ledger-map/4lc-4mx.json": [
+  [
+   "a dated owner rule or its closing record",
+   "\"tools/no-email-marketing.test.mjs",
+   "\""
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"why\": \"no email marketing; only o",
+   "rder service mail is sent\""
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"tools/no-email-marketing.test.mjs",
+   "\""
+  ]
+ ],
+ "org/ledger-map/4vi-launch-terms.json": [
+  [
+   "a dated owner rule or its closing record",
+   "\"why\": \"Closed by 5di: the agency ",
+   "sells no talent or UGC work\","
+  ]
+ ],
+ "org/ledger-map/5di.json": [
+  [
+   "a dated owner rule or its closing record",
+   "\"tools/no-email-marketing.test.mjs",
+   "\""
+  ]
+ ],
+ "org/ledger-scope.json": [
+  [
+   "a dated owner rule or its closing record",
+   "\"Offer no email marketing; reply t",
+   "o comments and DMs the moment\","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"Offer no email marketing; send on",
+   "ly the order service mail.\""
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"Offer no WhatsApp marketing for n",
+   "ow; Meta's message fees are the\","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"Video models make live-action, UG",
+   "C, cinematic, multi-shot work; cod",
+   "e\","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"Show the client totals by type (s",
+   "ay 3 UGC videos of 30 s), never mo",
+   "del\","
+  ]
+ ],
+ "org/ledger-supersedes.json": [
+  [
+   "a dated owner rule or its closing record",
+   "\"videographers, sign-up for UGC cr",
+   "eators, and the client dashboard.\""
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"makes company profiles and media ",
+   "and business kits; reporting and\","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"UGC content, website design\""
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"UGC, influencer\","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"why\": \"no UGC, influencer or shoo",
+   "t service\","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"except UGC and the photo video\","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"ugc-photo-video\""
+  ]
+ ],
+ "org/master-plan-map.json": [
+  [
+   "a dated owner rule or its closing record",
+   "\"UGC system; paid writes wait on Z",
+   "ernio and Meta later (4lh).\""
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"calendar, newsletter or lead camp",
+   "aign for the agency itself.\""
+  ]
+ ],
+ "org/owner-noes/client.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"We dont have that service: email ",
+   "marketing campaigns\""
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"file\": \"tools/lib/no-email-market",
+   "ing.mjs\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"no WhatsApp marketing for now\""
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"file\": \"tools/lib/no-whatsapp-mar",
+   "keting.mjs\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"clients cant use ugc or shoots ye",
+   "t, sign up only\""
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"talent sign-up\""
+  ]
+ ],
+ "org/pool-baseline.json": [
+  [
+   "a generated row naming a page that is kept",
+   "\"uae-print-vendors.md\": \"005e4b99c",
+   "583257a\""
+  ]
+ ],
+ "org/pool-ingests.json": [
+  [
+   "a generated row naming a page that is kept",
+   "\"file\": \"skills/business-kit/libra",
+   "ry/f2/uae-print-vendors.md\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"file\": \"skills/business-kit/libra",
+   "ry/f2/uae-print-vendors.md\","
+  ],
+  [
+   "a generated row naming a page that is kept",
+   "\"file\": \"skills/business-kit/playb",
+   "ooks/make-social-and-whatsapp-kit.",
+   "md\","
+  ]
+ ],
+ "org/rival-gaps/logo.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"packaging, rebranding and a compa",
+   "ny profile\""
+  ]
+ ],
+ "org/rival-gaps/social-campaigns.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Commerce including live shopping;",
+   " influencer and talent\""
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  the page read; 1,200+ people; i",
+   "nfluencer marketing. UAE\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  the page read; 1,200+ people; i",
+   "nfluencer marketing. UAE\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  the page read; 1,200+ people; i",
+   "nfluencer marketing. UAE\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  the page read; 1,200+ people; i",
+   "nfluencer marketing. UAE\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  the page read; 1,200+ people; i",
+   "nfluencer marketing. UAE\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  the page read; 1,200+ people; i",
+   "nfluencer marketing. UAE\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"what\": \"Socially-led creative and",
+   " influencer marketing\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Nine service lines: influencer, c",
+   "reative, experiential,\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ]
+ ],
+ "org/rival-gaps/social-content.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  the page read; 1,200+ people; i",
+   "nfluencer marketing. UAE\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  the page read; 1,200+ people; i",
+   "nfluencer marketing. UAE\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  the page read; 1,200+ people; i",
+   "nfluencer marketing. UAE\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  the page read; 1,200+ people; i",
+   "nfluencer marketing. UAE\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  the page read; 1,200+ people; i",
+   "nfluencer marketing. UAE\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Socially-led ideas, influencer ma",
+   "rketing and campaigns; not a\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  the page read; 1,200+ people; i",
+   "nfluencer marketing. UAE\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Community, sentiment, commerce tr",
+   "acking and influencer\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  Social media transformation, in",
+   "fluencer marketing and\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"  strategy, analytics, influencer",
+   " marketing, social at the\","
+  ]
+ ],
+ "org/rival-gaps/website.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"capability\": \"labs: experiments s",
+   "ite and newsletter\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"what\": \"labs.lusion.co and a news",
+   "letter sign-up.\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"gap\": \"Excluded: no labs page or ",
+   "own newsletter (4tk).\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"why\": \"4tk: the owner skips labs ",
+   "and our own newsletter.\""
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"boxes, apparel, signage, posed an",
+   "d lit; screenshot or\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"signage) are not touched here and",
+   " business cards stay with the\","
+  ]
+ ],
+ "org/rules-register.json": [
+  [
+   "a dated owner rule or its closing record",
+   "\"Never interrupt users with newsle",
+   "tter popups within 2 \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"Never treat the card like a broch",
+   "ure by listing services, \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"its own: UGC content, website des",
+   "ign, SEO, and social \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"proposed: UGC content, website de",
+   "sign, SEO, logo and brand \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"- **Owner**: UGC creators, photog",
+   "raphers, videographers \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"Email marketing is not offered fo",
+   "r now, like WhatsApp \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"- **Owner**: email marketing is o",
+   "ut: it needs access to \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"\\\"for ugc / cinematic / live acti",
+   "on videos / multi shot \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"plans for those. for ugc and shoo",
+   "ts, we will [need] time \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"business-kit company profile) tha",
+   "t broke 4sd-4sh and asked \","
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"email marketing campaigns ... I h",
+   "ave already an email.\\\"\""
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"tools/no-email-marketing.test.mjs",
+   "\""
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"tools/no-email-marketing.test.mjs",
+   "\""
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"except UGC and the photo video\\\"\""
+  ],
+  [
+   "a dated owner rule or its closing record",
+   "\"tools/no-email-marketing.test.mjs",
+   "\""
+  ]
+ ],
+ "org/settled/README.md": [
+  [
+   "the owner's words and dated rulings, as given",
+   "- **App-store listings and outdoor",
+   " adverts**: not on our list of ser",
+   "vices"
+  ]
+ ],
+ "org/settled/RULINGS.md": [
+  [
+   "the owner's words and dated rulings, as given",
+   "There is no email marketing servic",
+   "e and no campaign or bulk email fo",
+   "r"
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "UGC or influencer work until enoug",
+   "h talent is registered. Pictures a",
+   "nd films"
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "- **Do we send campaign or bulk em",
+   "ail, or WhatsApp marketing?** No, ",
+   "for"
+  ]
+ ],
+ "org/settled/design.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"says\": \"Brochure text 9 to 11 pt.",
+   "\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"says\": \"A livery takes two or thr",
+   "ee flat colours.\","
+  ]
+ ],
+ "org/settled/found.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"No. There is no email marketing s",
+   "ervice and no campaign or\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"says\": \"Plan gives Klaviyo flows ",
+   "to the conversion specialist\","
+  ]
+ ],
+ "org/settled/more-line-22.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"Also in the Klaviyo and Mailchimp",
+   " framework file, line 54.\""
+  ]
+ ],
+ "org/settled/more-logo.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"Is outdoor advertising creative p",
+   "art of a sold service?\""
+  ]
+ ],
+ "org/settled/owner-1.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"Domains and hosting, outside UAE,",
+   " UGC and shoots until talent,\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/account-manager/playbooks/",
+   "standalone-service-orders.md:11\""
+  ]
+ ],
+ "org/settled/owner-1/entries-04.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/account-manager/playbooks/",
+   "standalone-service-orders.md\","
+  ]
+ ],
+ "org/settled/owner-1/entries-05.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"(no quote) UGC: a creator network",
+   " inside the app\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"(no quote) UGC: services, the cha",
+   "t, deadlines and payouts\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"(no quote) Photographers and vide",
+   "ographers sign up too\","
+  ]
+ ],
+ "org/settled/owner-1/entries-06.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/account-manager/playbooks/",
+   "standalone-service-orders.md\","
+  ]
+ ],
+ "org/settled/owner-1/entries-10.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"for ugc the client can share a co",
+   "mmon reques..\","
+  ]
+ ],
+ "org/settled/owner-1/entries-11.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"for ugc / cinematic / live action",
+   " videos / m..\","
+  ]
+ ],
+ "org/settled/owner-1/entries-15.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"For ugc and photo video sign up, ",
+   "we will hav..\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"apps/web/scripts/shoot-talent-sig",
+   "nup.ts\","
+  ]
+ ],
+ "org/settled/owner-1/entries-16.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/crm-email/frameworks/volum",
+   "e-ramp.md\","
+  ]
+ ],
+ "org/settled/owner-2.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"key\": \"talent-signup\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"said\": \"UGC sign up in the launch",
+   ", no ordering\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"where\": \"app talent sign-up\""
+  ]
+ ],
+ "org/settled/people.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"says\": \"Live action, UGC, cinemat",
+   "ic goes to Muse.\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"No shoot by the agency and no UGC",
+   " or influencer work\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"for ugc and shoots, we will [need",
+   "] time to register\","
+  ]
+ ],
+ "org/settled/service.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"rounds 1 on logo, website, profil",
+   "e, content, UGC, scheduling\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"packages/contract/src/marketing-a",
+   "rt-service-plan.ts\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"packages/contract/src/marketing-a",
+   "rt-service-update.ts\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/document-shapes/service-pl",
+   "an.json\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/project-manager/templates/",
+   "service-plan.md\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/project-manager/examples/t",
+   "amar-service-plan.md\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"talent-and-buyout-terms.md\"],"
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"question\": \"Do we send campaign o",
+   "r bulk email, or WhatsApp marketin",
+   "g?\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/crm-email/SKILL.md\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/crm-email/playbooks/email-",
+   "campaign.md\","
+  ]
+ ],
+ "org/settled/uae.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/crm-email/library/e3/crm-c",
+   "alendar-uae.md:23-25\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/crm-email/playbooks/lifecy",
+   "cle-map.md:72\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/crm-email/library/e3/crm-c",
+   "alendar-uae.md:54\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "[\"skills/crm-email/uae.md:53-55\", ",
+   "\"same split by channel\"]]},"
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/crm-email/playbooks/lifecy",
+   "cle-map.md:79\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/crm-email/checklists/gover",
+   "nance-review.md:20\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/crm-email/library/g6/trans",
+   "actional-and-newsletter.md:43\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/crm-email/playbooks/whatsa",
+   "pp-marketing.md:101\","
+  ],
+  [
+   "the owner's words and dated rulings, as given",
+   "\"skills/crm-email/library/e3/crm-c",
+   "alendar-uae.md:30-31\","
+  ]
+ ],
+ "org/settled/words.json": [
+  [
+   "the owner's words and dated rulings, as given",
+   "\"says\": \"example flyer in Gulf\","
+  ]
+ ],
+ "org/social-measure.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"formats\": \"adds video, UGC, ads\""
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"UGC with usage rights as a produc",
+   "t\""
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"formats\": \"adds influencer and ta",
+   "lent\""
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"formats\": \"adds influencer\""
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"20M influencer profile database\","
+  ]
+ ],
+ "org/social-rivals.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"video\": \"short-form videos, UGC v",
+   "ideos by vetted creators\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"creators\": \"UGC videos with usage",
+   " rights\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"creators\": \"influencer and talent",
+   "\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Commerce including live shopping;",
+   " influencer and talent\""
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"creators\": \"influencer marketing\"",
+   ","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Socially-led creative and influen",
+   "cer marketing\""
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"creators\": \"AI influencer work sh",
+   "own\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"creators\": \"influencer marketing,",
+   " talent\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Nine service lines: influencer, c",
+   "reative, experiential, community,\"",
+   ","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"creators\": \"influencer programmes",
+   "\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"access to 20M influencer profiles",
+   " (their figure)\""
+  ]
+ ],
+ "org/video-sheet.json": [
+  [
+   "a kind of footage the motion study sorts by",
+   "\"walkthroughs, B for UGC, commerci",
+   "al, product and narrative film. A\"",
+   ","
+  ],
+  [
+   "a kind of footage the motion study sorts by",
+   "\"ugc\": \"B\","
+  ],
+  [
+   "a kind of footage the motion study sorts by",
+   "\"title\": \"UGC, commercial, product",
+   " film, narrative\","
+  ],
+  [
+   "a kind of footage the motion study sorts by",
+   "\"the archetype of each stretch: co",
+   "mmercial, ugc, product-\","
+  ]
+ ],
+ "org/visual-evidence.json": [
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"signage, stationery, books.\""
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Header and footer links include: ",
+   "Brands, Influencer Marketing,\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"right, order button and newslette",
+   "r card at the bottom.\""
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Header and footer links include: ",
+   "Blog, Guides, Podcast, Safe\","
+  ],
+  [
+   "a third party page or offer, recorded as it was read",
+   "\"Large warm portrait of a smiling ",
+   "patient behind a newsletter\","
+  ]
+ ],
+ "org/web-blocks.json": [
+  [
+   "the name of a page layout block",
+   "\"billboard\","
+  ]
+ ],
+ "tools/card-bans.test.mjs": [
+  [
+   "a design fault the checker refuses",
+   "test('planted 3, 17, 96, 97: tagli",
+   "ne, brochure, art that is not the ",
+   "logo',"
+  ],
+  [
+   "a design fault the checker refuses",
+   "{ ...c.front.lines[2], baselineMm:",
+   " 50 })), 'ban-3 brochure');"
+  ]
+ ],
+ "tools/fixtures/word-checks.json": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "\"tools/lib/no-email-marketing.mjs\"",
+   ","
+  ]
+ ],
+ "tools/landed-depth-d1.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "// cut (5di): S12017, LinkedIn new",
+   "sletters"
+  ]
+ ],
+ "tools/landed-f2.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "'uae-print-vendors'];"
+  ]
+ ],
+ "tools/landed-f3.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "// cut (5di): S5310, LinkedIn news",
+   "letters"
+  ]
+ ],
+ "tools/landed-j7.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "// retired with the sonic logo and",
+   " signage (5di)"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "// cut (5di): sonic logos; signage",
+   ", vehicle and large-format"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "/library\\/j7\\/(sonic-logo|signage-",
+   "and-livery)\\.md/);"
+  ]
+ ],
+ "tools/landed-m15.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "'Signage, vehicle and large-format",
+   " application'],"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "'Out-of-home and cinema creative',"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "'Creator and influencer creative',",
+   " 'Freelancers, studios and talent'",
+   ","
+  ]
+ ],
+ "tools/landed-sound-craft.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "// cut (5di): T32 field recording,",
+   " T55 cinema, T58 podcast"
+  ]
+ ],
+ "tools/lib/card-ban-layout.mjs": [
+  [
+   "a design fault the checker refuses",
+   "if (det > 4) out.push(fault(3, 'br",
+   "ochure', `${det} detail lines: a c",
+   "ard is `"
+  ],
+  [
+   "a design fault the checker refuses",
+   "+ 'not a brochure'));"
+  ]
+ ],
+ "tools/lib/card-ban-surface.mjs": [
+  [
+   "a design fault the checker refuses",
+   "if (details(r).length > 4) out.pus",
+   "h(fault(3, 'brochure',"
+  ]
+ ],
+ "tools/lib/concept-testkit.mjs": [
+  [
+   "a design fault the checker refuses",
+   "layout: [`a${n}`, `b${n}`, `c${n}`",
+   "], rejectedWhy: 'Too like a brochu",
+   "re.',"
+  ]
+ ],
+ "tools/lib/knowledge-meta.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "['email', /\\b(e-?mails?|newsletter",
+   "s?|edm)\\b/],"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "['email', /\\b(e-?mails?|newsletter",
+   "s?|flows?)\\b/],"
+  ]
+ ],
+ "tools/lib/no-whatsapp-marketing.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "tools/lib/no-whatsapp-marketing.mj",
+   "s"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "const NAMED = /marketing-connect-w",
+   "hatsapp|createWhatsAppConnector/;"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   ".map(([f]) => `${f}: wires WhatsAp",
+   "p marketing (LEDGER 4ho)`);"
+  ]
+ ],
+ "tools/lib/pool-map-seed.mjs": [
+  [
+   "a design fault the checker refuses",
+   "[140, \"asking twice\"], [157, \"news",
+   "letter popups\"], [159, \"404 pages\"",
+   "],"
+  ]
+ ],
+ "tools/lib/rival-gaps.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "* a newsletter of our own. A newsl",
+   "etter made for a client as a servi",
+   "ce"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "'newsletter'];"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "* strategy, packaging design, digi",
+   "tal business-card platforms). */"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "+ '|newsletters?', 'i');"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "p.push(`${at}: game assets, course",
+   "s, labs, newsletter: 4tk exception",
+   "`);"
+  ]
+ ],
+ "tools/lib/rules-prompt-words.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "String.raw`\\b(text|lettering|capti",
+   "on|headline|signage|slogan) (s`,"
+  ]
+ ],
+ "tools/lib/settled-lines.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "+ 'Wan) (is )?for (UGC|talking|liv",
+   "e action|cinematic|sport|dance|'"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "+ '[^.;]{0,15}\\\\b(shoot|creator|ph",
+   "otographer|videographer)', 'i') },"
+  ]
+ ],
+ "tools/lib/site-plan-rules.mjs": [
+  [
+   "a design fault the checker refuses",
+   "'tiktok', 'whatsapp', 'newsletter'",
+   ", 'qr', 'gbp', 'partner-<name>'];"
+  ]
+ ],
+ "tools/lib/social-people.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "+ '\\\\w*|celebrit\\\\w*|famous|influe",
+   "ncer|footballer|actor|actress|'"
+  ]
+ ],
+ "tools/lib/ui-bans-rules-c.mjs": [
+  [
+   "a design fault the checker refuses",
+   "String.raw`(?:newsletter|subscribe",
+   "|popup)[\\s\\S]{0,160}?setTimeo`,"
+  ],
+  [
+   "a design fault the checker refuses",
+   "'newsletter popup inside 2 seconds",
+   "', (m) => +m[1] < 2000);"
+  ],
+  [
+   "a design fault the checker refuses",
+   "'No newsletter popup inside 2 seco",
+   "nds.', popupDelay,"
+  ]
+ ],
+ "tools/lib/ui-bans-rules-d.mjs": [
+  [
+   "a design fault the checker refuses",
+   "&& /\\bchecked\\b/.test(m[0]) && /ma",
+   "rketing|newsletter|promo|offers|up",
+   "dates/i"
+  ],
+  [
+   "a design fault the checker refuses",
+   "'<input type=\"checkbox\" name=\"news",
+   "letter\" checked>',"
+  ],
+  [
+   "a design fault the checker refuses",
+   "'<input type=\"checkbox\" name=\"news",
+   "letter\">'),"
+  ]
+ ],
+ "tools/logo-kit.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "// the client's languages, no comp",
+   "any profile, and its guide says so"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "const BANNED = /signage|vehicle|br",
+   "ochure|invoice|quotation|profile\\/",
+   "|^forms\\//i;"
+  ]
+ ],
+ "tools/logo-scope.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "/choosing the business name|\"namin",
+   "g\"|packaging design/i);"
+  ]
+ ],
+ "tools/motion-notes.test.mjs": [
+  [
+   "a kind of footage the motion study sorts by",
+   "n.archetypes = [{ kind: 'ugc', fro",
+   "m: 0, to: 3 }];"
+  ],
+  [
+   "a kind of footage the motion study sorts by",
+   "{ kind: 'ugc', from: 4, to: 8 }];"
+  ],
+  [
+   "a kind of footage the motion study sorts by",
+   "delete n.sheet.continuity; // the ",
+   "ugc stretch needs sheet B too"
+  ]
+ ],
+ "tools/packs-match-rules.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "+ 'talent-and-buyout-terms.md']:"
+  ]
+ ],
+ "tools/period-model-allow.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "'skills/crm-email/library/g6/wire-",
+   "baraka-studio-leads.md':"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "'skills/crm-email/playbooks/dm-fun",
+   "nels.md':"
+  ]
+ ],
+ "tools/period-model.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "'skills/costing/examples/tamar-cos",
+   "t-model.md',"
+  ]
+ ],
+ "tools/pool-fix-role.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "['4so', /Outside talent \\(UGC, pho",
+   "tographers, shooters\\)/],"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "'Outside talent (UGC, photographer",
+   "s, shooters): book at their own',"
+  ]
+ ],
+ "tools/review-profile.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "{ name: 'brochure.pdf', service: '",
+   "website',"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "await fileDocument(r, 'a', { name:",
+   " 'brochure.pdf', service: 'website",
+   "',"
+  ]
+ ],
+ "tools/rival-gaps.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "test('planted 4tk: each skipped ki",
+   "nd, and a client newsletter', () =",
+   "> {"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "'a newsletter sign-up']) {"
+  ],
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "assert.equal(isSkippedRow({ capabi",
+   "lity: 'client newsletters',"
+  ]
+ ],
+ "tools/routes.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "'win-plan', 'measurement-plan', 'p",
+   "roposal']) {"
+  ]
+ ],
+ "tools/rules-debt2-gaps.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "// markets outside the UAE, and UG",
+   "C or shoots until talent is"
+  ]
+ ],
+ "tools/rules-u01.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "// for UGC and one for SEO alone c",
+   "annot be added in owned files"
+  ]
+ ],
+ "tools/rules-u06.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "// ---- 4ed, 4ee: card and brochur",
+   "e libraries: words, links, no imag",
+   "es ----"
+  ]
+ ],
+ "tools/settled-lines.test.mjs": [
+  [
+   "a guard or fixture that refuses or records a gone thing",
+   "'film-model-choice': '- Muse for U",
+   "GC and talking; Happy Wan for danc",
+   "e.',"
+  ]
+ ]
+}
