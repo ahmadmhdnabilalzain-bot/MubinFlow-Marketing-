@@ -101,13 +101,12 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   and Meta published budget pacing behaviour, as method.
 - Pass line: the gap against the even plan is printed for each day of the
   fixture, and the shortfall and the overspend show on the days planted.
-- Taught in: skills/performance-lead/frameworks/allocation-and-pacing.md,
-  guaranteed-buy-pacing.md; playbooks/scale-decision.md
+- Taught in: skills/performance-lead/frameworks/allocation-and-pacing.md;
+  playbooks/scale-decision.md
 - State: built
 - Backed by: packages/engine/src/marketing/admath-pacing.ts,
   packages/engine/tests/marketing/admath-pacing.test.ts,
-  skills/performance-lead/frameworks/allocation-and-pacing.md,
-  skills/performance-lead/frameworks/guaranteed-buy-pacing.md
+  skills/performance-lead/frameworks/allocation-and-pacing.md
 - Gap: Ten pacing tests read and pass (ahead, behind, overspend, missing day,
   leap day). Platform spend is read through connectors tested on fakes only.
 
