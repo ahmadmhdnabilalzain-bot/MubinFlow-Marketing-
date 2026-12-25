@@ -128,10 +128,13 @@ test('a talk file nobody can read is an alarm, and its answer does not '
   assert.equal((await heldRoad(dir, 'o1', fails)).code, 'held');
 });
 
-/** The contract's reader, with only what it has no room for set aside: a
- * tool's own channel name, its asking counts and the second-read mark. */
+/** What a tool's talk carries that the contract has no room for. These
+ * three and no other: the contract is strict, so a fourth fails. */
+const EXTRAS = ['channel', 'asks', 'readStopped'];
+
 function readsBack(t, why) {
-  const { asks, readStopped, ...rest } = t;
+  const rest = Object.fromEntries(Object.entries(t)
+    .filter(([k]) => !EXTRAS.includes(k)));
   const got = MarketingConsult.safeParse({ ...rest, channel: 'consult' });
   assert.ok(got.success, `${why}: ${got.error?.message}`);
 }
@@ -146,5 +149,6 @@ test('a talk of every tools kind reads by the talk contract: held, asked '
     // an alarm's answer is signed by a seat (the alarm contract's `by`)
     readsBack(reopen(t, WORDS, 'account-manager'), `${id} released`);
     readsBack({ ...t, readStopped: t.turns.length }, `${id} second read`);
+    assert.throws(() => readsBack({ ...t, fourth: 1 }, id), /fourth/);
   }
 });
