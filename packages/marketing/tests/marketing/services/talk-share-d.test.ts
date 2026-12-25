@@ -114,7 +114,7 @@ const open = (store: ReturnType<typeof marketingMemoryStore>) =>
   marketingTeamTalkOpen(store, { client: CLIENT, key: "cafe/launch/J1",
     filed: NOW(), raiser: "operations-manager",
     decider: "account-manager", matter: "launch-stuck: it failed",
-    decision: "the launch is tried again: the record shows it",
+    words: "the record shows it", fact: "the launch is tried again",
     now: NOW() });
 const ID = marketingTeamTalkId(CLIENT, "cafe/launch/J1", NOW());
 const talk = async (s: ReturnType<typeof marketingMemoryStore>) => {
@@ -126,7 +126,10 @@ const talk = async (s: ReturnType<typeof marketingMemoryStore>) => {
 const seats = (settled: boolean | null, asked: string[] = []):
   MarketingTeamSeats => ({
   async stuck() {},
-  async decide(_t, seat) { asked.push(`decide:${seat}`); return "again"; },
+  async decide(_t, seat) {
+    asked.push(`decide:${seat}`);
+    return { words: "again" };
+  },
   async confirm(_t, seat) {
     asked.push(`confirm:${seat}`);
     return settled === null ? null : { settled, words: "as I see it" };
@@ -143,7 +146,8 @@ describe("team-queue: the raiser confirms the decision", () => {
     await run(s, seats(true, asked));
     expect(asked).toEqual(["confirm:operations-manager"]);
     expect(kinds(await talk(s))).toEqual(["operations-manager:ask",
-      "account-manager:answer", "operations-manager:confirm"]);
+      "account-manager:answer", "account-manager:event",
+      "operations-manager:confirm"]);
     expect(await marketingTalkHold(s, CLIENT)).toBeNull();
   });
   it("asks the decider again, and takes the third round up", async () => {
@@ -155,7 +159,7 @@ describe("team-queue: the raiser confirms the decision", () => {
       async decide(t, seat) {
         asked.push(`decide:${seat}`);
         ruled ||= t.ruler !== undefined;
-        return "again";
+        return { words: "again" };
       } });
     const t = await talk(s);
     expect(ruled).toBe(true);

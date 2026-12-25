@@ -17,7 +17,7 @@ async function opened() {
   const s = marketingMemoryStore();
   await marketingTeamTalkOpen(s, { client: CLIENT, key: KEY, filed: NOW,
     raiser: RAISER, decider: DECIDER, matter: "launch-stuck: it failed",
-    decision: "the launch is tried again", now: NOW });
+    words: "I try it again", fact: "the launch is tried", now: NOW });
   return s;
 }
 const talk = async (s: Store) => {
@@ -36,7 +36,7 @@ function seats(silent: string[], settled = true) {
     if (silent.includes(seat)) throw new Error(`no seat for ${seat}`);
   };
   const of: MarketingTeamSeats = {
-    async decide(_t, seat) { call("decide", seat); return "again"; },
+    async decide(_t, seat) { call("decide", seat); return { words: "again" }; },
     async confirm(_t, seat) {
       call("confirm", seat);
       return { settled, words: "as I see it" };
@@ -118,7 +118,8 @@ describe("team-queue: a seat that gives nothing", () => {
     const s = await opened();
     await marketingTeamTalkOpen(s, { client: CLIENT, key: "cafe/two",
       filed: NOW, raiser: "copywriter", decider: DECIDER,
-      matter: "comment-unread: nobody could read it", decision: "held",
+      matter: "comment-unread: nobody could read it", words: "I hold it",
+      fact: "held",
       now: NOW });
     await turns(s, seats([RAISER]).of, 1);
     const two = await s.get(CLIENT, "consult",

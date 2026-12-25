@@ -79,15 +79,17 @@ talk answered: operations-manager ask: read-back-waiting: the read-back page
   when made
 ```
 
-## Follow-up: a seat that gives nothing, and the cost shown
+## Follow-up: a seat that gives nothing, own words, and the cost shown
 
 25 December 2026, unpaid. The real host and the real `team-decide` step;
-the seats are scripted stand-ins. The operations manager cannot be asked
-for ten turns and answers on the eleventh. Its talk stays open and
+the seats are scripted stand-ins. A silent seat's talk stays open and
 delivery held until its own confirmation; the team is told once and the
-client nothing.
+client nothing. A talk holds only the seats' own words; what was done is
+filed as an event. Where neither senior seat settles a matter, the talk
+stays open with the managing director.
 
 ```
+## the opener is silent for ten turns
 turn 1: asked account-manager, operations-manager | delivery HELD | team told
   0 | to client 0
 turn 2: asked operations-manager | delivery HELD | team told 0 | to client 0
@@ -102,7 +104,15 @@ turn 10: asked operations-manager | delivery HELD | team told 1 | to client 0
 turn 11: asked operations-manager | delivery not held | team told 1 | to
   client 0
 talk confirmed: operations-manager ask | account-manager answer |
-  operations-manager confirm
+  account-manager event | operations-manager confirm
+## neither senior seat settles it at first
+turn 1: asked account-manager, managing-director, managing-director | delivery
+  HELD | team told 1 | to client 0
+turn 2: asked managing-director, operations-manager | delivery not held | team
+  told 1 | to client 0
+talk confirmed: operations-manager ask | managing-director event |
+  managing-director answer | managing-director event | operations-manager
+  confirm
 ```
 
 The real preflight, which makes no call

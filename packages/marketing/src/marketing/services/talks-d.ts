@@ -7,7 +7,7 @@
 // it may rule. No talk closes without each side's own confirmation.
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkRuled,
+  marketingTalkEvent, marketingTalkOpen, marketingTalkRule, marketingTalkRuled,
   marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
@@ -17,10 +17,13 @@ import {
 import { marketingOk, type MarketingStore } from "../ports";
 import { marketingKeyedId } from "./common";
 
-/** What the seats say; null when a seat gave nothing to act on. */
+/** What the seats say, in their own words; null when a seat gave nothing
+ * to act on. `fact` is what was done: filed as an event, never as a
+ * seat's words. */
 export type MarketingTeamSeats = {
   /** The senior seat answers again, or the ruler rules. */
-  decide(t: MarketingTalk, seat: string): Promise<string | null>;
+  decide(t: MarketingTalk, seat: string):
+    Promise<{ words: string; fact?: string } | null>;
   confirm(t: MarketingTalk, seat: string):
     Promise<{ settled: boolean; words: string } | null>;
   /** Tells the team which talk waits, and for whom. Called every turn
@@ -38,15 +41,19 @@ export const marketingTeamTalkId = (client: string, key: string,
   filed: string): string =>
   marketingKeyedId("consult", client, "team", key, filed);
 
-/** A decided matter as a talk: made once for one filing. */
+/** A matter as a talk, made once for one filing: answered when the
+ * decider gave words, open when nothing is decided yet. */
 export async function marketingTeamTalkOpen(store: MarketingStore, i: {
   client: string; key: string; filed: string; raiser: string;
-  decider: string; matter: string; decision: string; now: string }):
+  decider: string; matter: string; words?: string | undefined;
+  fact: string; now: string }):
   Promise<boolean> {
   const id = marketingTeamTalkId(i.client, i.key, i.filed);
-  const t = marketingTalkOpen({ id, client: i.client,
+  const t = marketingTalkEvent(marketingTalkOpen({ id, client: i.client,
     channel: "team-queue", opener: i.raiser, to: i.decider,
-    question: clip(i.matter, 400), answered: clip(i.decision) }, i.now);
+    question: clip(i.matter, 400), ...i.words === undefined ? {}
+      : { answered: clip(i.words) } }, i.now), i.decider, clip(i.fact),
+  i.now);
   const r = await store.transaction(i.client, async (tx) => {
     const had = await tx.get(i.client, "consult", id);
     if (had.ok) return marketingOk({});
@@ -56,21 +63,28 @@ export async function marketingTeamTalkOpen(store: MarketingStore, i: {
   return r.ok;
 }
 
+/** A decision as the answer or the ruling, what was done beside it. */
+async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
+  seats: MarketingTeamSeats, now: string):
+  Promise<MarketingTalkMove | null> {
+  const said = await seats.decide(t, who);
+  if (said === null) return null;
+  const move = t.state === "open" && t.ruler === undefined
+    ? marketingTalkAnswer : marketingTalkRule;
+  const m = move(t, who, clip(said.words), now);
+  return !m.ok || said.fact === undefined ? m : { ok: true,
+    talk: marketingTalkEvent(m.talk, who, clip(said.fact), now) };
+}
+
 /** The next move of `t` by `who`; null when the seat gave nothing or
  * could not be asked, "undone" when its decision failed to be done. */
 async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
   Promise<MarketingTalkMove | "undone" | null> {
   try {
-    if (t.state === "open" && t.ruler === undefined) {
-      const said = await seats.decide(t, who);
-      return said === null ? null
-        : marketingTalkAnswer(t, who, clip(said), now);
-    }
-    if (who === t.ruler && !marketingTalkRuled(t)) {
-      const said = await seats.decide(t, who);
-      return said === null ? null
-        : marketingTalkRule(t, who, clip(said), now);
+    if ((t.state === "open" && t.ruler === undefined)
+      || (who === t.ruler && !marketingTalkRuled(t))) {
+      return await decided(t, who, seats, now);
     }
     const c = await seats.confirm(t, who);
     if (c === null) return null;
