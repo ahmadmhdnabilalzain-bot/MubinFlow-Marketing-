@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { actionMap, ROOT } from "./actions.mjs";
 import { checkGuide, gateGuide, renderGuide } from "./web-guide.mjs";
+import { ruledStop, ruling, RULE_FORM } from "./judge-talk.mjs";
 import { fileTalks, received } from "./talk-seat.mjs";
 import { asFiller, CHEAP, keep, readGaps, readPage, sourcesFor, stored, WRITER }
   from "./action-gaps.mjs";
@@ -64,12 +65,17 @@ export function intoPool(id, guide, root = ROOT) {
 async function verdictTalk(id, first, guide, page, results, o) {
   let got = first;
   const file = fileTalks(path.join(o.dir, "talks", "audit.json"));
-  await received(file.talks, { prefix: `guide-research/audit/${id}`,
+  const talk = await received(file.talks, {
+    prefix: `guide-research/audit/${id}`,
     channel: "guide-research", maker: "generation-specialist",
     director: "quality-reviewer", save: file.save,
     material: () => JSON.stringify(got),
-    say: (role, step, task, channel) => o.ask({ channel, role,
-      model: CHEAP, system: "", task }),
+    say: async (role, step, task, channel) => {
+      const rules = step === "rule";
+      const said = await o.ask({ channel, role, model: CHEAP, system: "",
+        task: rules ? `${task}${RULE_FORM}` : task });
+      return rules ? ruling(said) : said;
+    },
     redo: async (q) => {
       const said = await o.ask({ channel: "guide-research", model: WRITER,
         system: "You audit craft notes, strictly.",
@@ -78,7 +84,9 @@ async function verdictTalk(id, first, guide, page, results, o) {
       got = JSON.parse(said.slice(said.indexOf("{"),
         said.lastIndexOf("}") + 1));
     } });
-  return got;
+  // the manager's stop holds the guide, whatever the last audit said
+  return ruledStop(talk)
+    ? { ...got, verdict: "keep-provisional", why: talk.answer } : got;
 }
 
 async function one(id, o) {
