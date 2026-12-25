@@ -13,7 +13,7 @@ const two = ["so" + "und", "desig" + "ner"];
 const trend = ["tre" + "nd", "and", "cul" + "ture", "ana" + "lyst"];
 const mail = ["em" + "ail", "c" + "rm", "and", "auto" + "mation",
   "spec" + "ialist"];
-const ar = ["مد" + "ير", "المج" + "تمع"];
+const ar = ["\u0645\u062F" + "\u064A\u0631", "\u0627\u0644\u0645\u062C" + "\u062A\u0645\u0639"];
 
 test("vowel marks and full-width letters do not hide a name", () => {
   assert.ok(found(`\u0645\u064F${ar[0].slice(1)} ${ar[1]}`), "marks");
