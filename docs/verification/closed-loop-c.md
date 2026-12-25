@@ -1,6 +1,7 @@
 # Closed loop, share C: live walk, unpaid, 25 December 2026
 
-Run after merging `claude/w-closed-loop` at 6e533d8a75. Real orchestrator,
+Run after merging `claude/w-closed-loop` at 6e533d8a75; repeated at
+2ae676d1 (its head c917221b joined) with the same outcomes. Real orchestrator,
 tool host and runner over the in-memory host; a scripted stand-in plays the
 model. The council is the real run function with its rehearsal seats. No
 paid call.
