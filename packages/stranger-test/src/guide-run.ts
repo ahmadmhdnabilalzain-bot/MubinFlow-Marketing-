@@ -1,6 +1,5 @@
 // The guide task: a model is given only the short guide (words and
 // pictures) and places the mark on each layout. The checker measures.
-import { quietWatch } from "@payroll/marketing-runner";
 import type { ModelSession, RunLimits } from "@payroll/marketing-runner";
 import { z } from "zod";
 import { judgeAll, type Guide, type Judged, type Layout,
@@ -75,12 +74,11 @@ function desk(pics: Map<string, string>) {
 async function attempt(s: ModelSession, model: string, limits: RunLimits,
   g: Guide, ls: Layout[], aspect: number): Promise<Got> {
   const pics = names(g, ls), d = desk(pics);
-  const ctl = new AbortController();
-  const quiet = quietWatch(limits, () => ctl.abort());
   const end = await s.run({ system: SYSTEM, model, limits, native: [],
-    first: guidePrompt(g, ls, aspect), emit: () => quiet.heard(),
-    signal: ctl.signal, tools: TOOLS(pics), dispatch: d.dispatch })
-    .catch(() => undefined).finally(() => quiet.done());
+    first: guidePrompt(g, ls, aspect), emit: () => {},
+    signal: new AbortController().signal, tools: TOOLS(pics),
+      dispatch: d.dispatch })
+    .catch(() => undefined);
   const cost = end?.costMicros ?? 0;
   const p = Out.safeParse(d.sent());
   return p.success ? { placements: p.data.placements, cost }

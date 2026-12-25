@@ -21,6 +21,7 @@
 // NOT FOUND on the pages: whether a long non-streamed request is
 // refused for its length; and the server tool type strings were read
 // from a summary of the page, so the live proof must confirm them.
+import { quietWatch } from "../../runner/src/quiet";
 import type {
   MarketingAdapterCapability, MarketingSecrets,
 } from "@payroll/marketing/marketing";
@@ -209,13 +210,23 @@ async function post(http: MeteredHttp, sleep: (ms: number) => Promise<void>,
 Promise<{ json: Json } | { error: string }> {
   for (let tries = 0, faults = 0; ; tries++) {
     let x;
+    const ctl = new AbortController();
+    let silent = false;
+    const quiet = quietWatch(r.limits, () => { silent = true; ctl.abort(); });
     try {
-      x = await http({ url: API_URL, body: payload, signal: r.signal,
+      x = await http({ url: API_URL, body: payload,
+        signal: AbortSignal.any([r.signal, ctl.signal]),
         headers: { "x-api-key": key, "anthropic-version": API_VERSION,
           "content-type": "application/json" } });
     } catch (e) {
-      return { error: words(String((e as Error).message), key) };
-    }
+      if (!silent || r.signal.aborted) {
+        return { error: words(String((e as Error).message), key) };
+      }
+      // the same turns are asked again; nothing before them is redone
+      r.emit({ kind: "waiting" });
+      tries--;
+      continue;
+    } finally { quiet.done(); }
     if (x.status === 200) return { json: JSON.parse(x.body) as Json };
     if (FAULTS.has(x.status) && faults < FAULT_TRIES && !r.signal.aborted) {
       await sleep(waitSec(Number(x.headers["retry-after"]), faults++) * 1000);

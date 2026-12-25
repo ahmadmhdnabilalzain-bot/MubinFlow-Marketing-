@@ -1,6 +1,6 @@
 // The runner: runs the task's agent against a model session, with
 // only its own prompt, packs and tools, and records the run.
-import { past, quietWatch } from "./quiet";
+import { past } from "./quiet";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -252,16 +252,12 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       ctl.abort();
     });
   }
-  const quiet = quietWatch(cfg.limits, (dead) => {
-    stop ??= dead;
-    ctl.abort();
-  });
   const inner = makeDispatch({ agent, packs, knowledge: know, host, record,
     only, now: () => new Date().toISOString() });
   // between turns: what the next turn carries is noted; no money cap
   // stops a Claude run (LEDGER 4ui)
   const dispatch: typeof inner = async (name, input) => {
-    const reply = await quiet.during(() => inner(name, input));
+    const reply = await inner(name, input);
     budget.carry(reply.text.length);
     return reply;
   };
@@ -282,7 +278,6 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       ...(marketingBatchable(t.artifact, tools.length, native.length)
         ? { batch: true as const, runKey: t.id } : {}),
       emit: (e) => {
-        quiet.heard();
         if (e.kind === "message") {
           record({ kind: "message", at: new Date().toISOString(),
             role: "assistant", text: e.text });
@@ -307,7 +302,6 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
       error: e instanceof Error ? e.message : "threw" };
   }
-  quiet.done();
   const secs = (Date.now() - t0) / 1000;
   if (stop) end = { ...end, costMicros: Math.max(end.costMicros,
     budget.spentMicros()), usage: end.usage };
