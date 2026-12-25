@@ -32,7 +32,7 @@ export const formSaid = (task) => JSON.stringify({ lines: JSON
 
 /** The writer's stand-in answer on what the Arabic gate did. */
 export const writerSaid = (step) => (step.includes('-read-')
-  ? ARABIC_SETTLED : JSON.stringify({ words: 'I have it.' }));
+  ? ARABIC_SETTLED : JSON.stringify({ confirmed: true, words: 'I have it.' }));
 
 /** A seat that reads talks and finds each settled. */
 export const settledSaid = (task) => JSON.stringify({ verdicts: JSON

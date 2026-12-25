@@ -164,12 +164,20 @@ const recordOf = (ctx, s) => {
  * still open) or "set-aside" (the reader, with its reason). */
 export async function mendRound(o) {
   const ctx = opened(o);
-  const state = new Map(o.drafts.map((d) => [d.id, { rounds: 0,
-    history: [], talks: [], draft: { ...d, notes: d.notes ?? [],
+  // `d.talks`: what an earlier record of the draft holds, never dropped
+  const state = new Map(o.drafts.map(({ talks, ...d }) => [d.id, {
+    rounds: 0, history: [], talks: [...talks ?? []],
+    draft: { ...d, notes: d.notes ?? [],
       by: d.by ?? o.role ?? "copywriter" } }]));
   const all = () => [...state.values()].map((s) => s.draft);
   apply(state, await pass(o, ctx, wholePlan(ctx, all())));
   for (const s of toMend(state)) await raiseRead(o, s);
+  // a talk left open on a draft that now reads clean: the reader ends it
+  for (const s of state.values()) {
+    if (!openReads(s.talks) || s.last.setAside || open(s.last)) continue;
+    await answerRead(o, s);
+    await hearRead(o, s, true);
+  }
   for (let n = 0; n < TALK && toMend(state).length; n += 1) {
     await mendOnce(o, ctx, state, toMend(state));
   }
@@ -180,7 +188,7 @@ export async function mendRound(o) {
 /** One draft through the round: { draft, record }. */
 export async function mendRules(o) {
   const out = await mendRound({ ...o, drafts: [{ id: "draft",
-    text: o.draft, notes: o.notes }],
+    text: o.draft, notes: o.notes, talks: o.talks }],
   write: (text, found) => o.write(text, found) });
   return out.get("draft");
 }

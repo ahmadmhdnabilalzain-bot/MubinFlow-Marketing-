@@ -5,7 +5,8 @@ import { stepLifted } from './generation-lift.mjs';
 import { reviewHeld } from './gen-loop-config.mjs';
 import { SCORE_FLOOR, scoreOf } from './make-rules.mjs';
 import { baselineOf, verdictsOf } from './copy-faults.mjs';
-import { askedOf, copyTalk, sendBack } from './copy-review-talk.mjs';
+import { askedOf, copyTalk, isSettled, sendBack }
+  from './copy-review-talk.mjs';
 import { talkProblems } from './talks.mjs';
 
 /** Why the review may not run under the owner's hold, or null. */
@@ -68,13 +69,22 @@ export async function reviewPages(pages, had, io) {
     : scoresIn(said, pages.map((p) => p.name));
   const scores = Object.fromEntries(rows.map((r) => [r.name, r.score]));
   const record = { scores, sentBack: [...had.sentBack ?? []],
-    refused: {}, talks: [...had.talks ?? []], open: {} };
+    refused: {}, talks: [...had.talks ?? []], open: {},
+    // the faults a ruling settled, and each page's rounds since its last
+    settled: [...had.settled ?? []], rounds: { ...had.rounds } };
   const next = [...pages];
   io.save?.(record, next);
   for (const [i, row] of rows.entries()) {
     if (row.score >= SCORE_FLOOR) continue;
-    record.open[row.name] = askedOf(row, io.baseline);
-    const got = await sendBack(next[i], row.reasons, io.rewrite);
+    // a fault a ruling settled opens no talk; a new one reaches the writer
+    const asked = askedOf(row, io.baseline);
+    const faults = asked.faults.filter((f) => !isSettled(record, row.name, f));
+    if (!faults.length) continue;
+    record.open[row.name] = { ...asked, faults };
+    record.rounds[row.name] = (record.rounds[row.name] ?? 0) + 1;
+    const why = faults.length === asked.faults.length
+      ? row.reasons : faults.join(' ');
+    const got = await sendBack(next[i], why, io.rewrite);
     next[i] = got.page;
     record.sentBack.push(row.name);
     if (got.refused) record.refused[row.name] = got.refused;
