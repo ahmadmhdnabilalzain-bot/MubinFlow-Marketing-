@@ -1890,7 +1890,7 @@
                   "text": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 20000
+                    "maxLength": 100000
                   },
                   "chat": {
                     "type": "string",
@@ -2211,7 +2211,7 @@
                   "text": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 20000
+                    "maxLength": 100000
                   }
                 },
                 "required": [
@@ -2666,7 +2666,7 @@
                   },
                   "comments": {
                     "type": "string",
-                    "maxLength": 600
+                    "maxLength": 100000
                   }
                 },
                 "required": [
@@ -2899,7 +2899,7 @@
                 "properties": {
                   "why": {
                     "type": "string",
-                    "maxLength": 600
+                    "maxLength": 100000
                   }
                 },
                 "additionalProperties": false
@@ -3315,7 +3315,7 @@
                   "text": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 20000
+                    "maxLength": 100000
                   }
                 },
                 "required": [
@@ -4004,7 +4004,7 @@
                   "message": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 2000
+                    "maxLength": 100000
                   },
                   "lang": {
                     "type": "string",

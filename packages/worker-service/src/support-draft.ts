@@ -3,6 +3,7 @@
 // (tools/claude-seat.mjs) for the seat that holds the entry. The seat
 // answers in both languages and says whether it settles the matter; if
 // not, the entry goes up.
+import { quietWatch } from "../../runner/src/quiet";
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -69,27 +70,29 @@ export function readDraft(text: string): MarketingSupportDraft | null {
   return null;
 }
 
-/** How long one reply may take before its process is ended. */
-export const DRAFT_LIMIT_MS = 180_000;
+/** What one reply is expected to take. It may take longer: only a
+ * process that says nothing for ten minutes is given up. */
+export const DRAFT_EXPECTED_MS = 180_000;
 
 const run = (root: string, args: string[], env: NodeJS.ProcessEnv,
-  limitMs: number) =>
+  expectedMs: number) =>
   new Promise<{ code: number; text: string }>((done) => {
-    // its own group, so the limit ends whatever it started too
+    // its own group, so giving it up ends whatever it started too
     const p = spawn("node", [path.join(root, "tools/claude-seat.mjs"),
       ...args], { cwd: root, env, stdio: ["ignore", "pipe", "pipe"],
       detached: true });
     let t = "";
     const end = (code: number, text: string) => {
-      clearTimeout(timer);
+      quiet.done();
       done({ code, text });
     };
-    const timer = setTimeout(() => {
+    const quiet = quietWatch({ maxSeconds: expectedMs / 1000 }, (why) => {
       try { process.kill(-p.pid!, "SIGKILL"); } catch { p.kill("SIGKILL"); }
-      end(1, `the reply passed its time limit of ${limitMs} ms`);
-    }, limitMs);
-    p.stdout.on("data", (d) => (t += d));
-    p.stderr.on("data", (d) => (t += d));
+      end(1, `the reply's process gave ${why}`);
+    });
+    const took = (d: unknown) => { quiet.heard(); t += d; };
+    p.stdout.on("data", took);
+    p.stderr.on("data", took);
     p.on("error", (e) => end(1, String(e)));
     p.on("close", (c) => end(c ?? 1, t));
   });
@@ -97,7 +100,8 @@ const run = (root: string, args: string[], env: NodeJS.ProcessEnv,
 /** The drafter over the repository's metered Claude command. `jobs` is
  * the folder the gateway keeps its usage lines in. */
 export function claudeSeatDrafter(root: string, jobs: string,
-  job = "INT-support", limitMs = DRAFT_LIMIT_MS): MarketingSupportDrafter {
+  job = "INT-support",
+  expectedMs = DRAFT_EXPECTED_MS): MarketingSupportDrafter {
   return async (a: MarketingSupportAsk) => {
     const dir = mkdtempSync(path.join(tmpdir(), "support-draft-"));
     try {
@@ -112,7 +116,7 @@ export function claudeSeatDrafter(root: string, jobs: string,
         path.join(dir, "system.md"), "--task", path.join(dir, "task.md"),
         "--out", path.join(dir, "out.md"), "--job", job, "--step",
         `support-${a.seat}-r${a.round}`, "--role", a.seat, "--work", "reply"],
-      { ...process.env, MF_JOBS_ROOT: jobs }, limitMs);
+      { ...process.env, MF_JOBS_ROOT: jobs }, expectedMs);
       if (r.code !== 0) return { ok: false, message: r.text.slice(-200),
         ...(/seat spend refused/.test(r.text)
           ? { code: "over-cap" as const } : {}) };

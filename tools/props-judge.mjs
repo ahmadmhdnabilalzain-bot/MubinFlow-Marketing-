@@ -46,7 +46,7 @@ export function judgeTask(names, subject, page = false) {
     + 'whole is true when the screen is complete: not blank, not cropped, '
     + 'nothing covering it. '
     + `Reply with one JSON object only: {"A": {${form}, "reason": "one or `
-    + 'two sentences"}, "B": {...}, "verdict": "one sentence on which is '
+    + 'sentences you need"}, "B": {...}, "verdict": "which is '
     + 'better and why"}.'
     : 'Score each from 0 to 10 on: colour (the colour and material look: '
     + 'believable paint, wood, metal, wear), layout (the form: silhouette, '
@@ -58,8 +58,8 @@ export function judgeTask(names, subject, page = false) {
     + 'award-winning one 9. Reply with one JSON object only: '
     + 'whole is true only when the whole object is in the frame, uncropped '
     + 'and with nothing covering it. '
-    + `{"A": {${form}, "reason": "one or two sentences"}, "B": {...}, `
-    + '"verdict": "one sentence on which is better and why"}.'].join('\n');
+    + `{"A": {${form}, "reason": "your whole reason"}, "B": {...}, `
+    + '"verdict": "which is better and why, in full"}.'].join('\n');
 }
 
 /** The answer, read; throws on a missing or out-of-range score. */
@@ -131,9 +131,9 @@ export async function judgePair({ ask, compare, criteria, shuffle, id,
     rivalOriginality: at('rival').originality, oursOverall: c.oursOverall,
     whole: { ours: at('ours').whole, rival: at('rival').whole },
     falls: c.falls, outcome: outcomeOf(c.falls, at('rival').whole),
-    reasons: { ours: wrapLines(String(at('ours').reason).slice(0, 700)),
-      rival: wrapLines(String(at('rival').reason).slice(0, 700)),
-      verdict: wrapLines(a.verdict.slice(0, 700)) }, at: now() };
+    reasons: { ours: wrapLines(String(at('ours').reason)),
+      rival: wrapLines(String(at('rival').reason)),
+      verdict: wrapLines(a.verdict) }, at: now() };
 }
 
 /** The viewer of the rival's page: a crop of its desktop shot. */

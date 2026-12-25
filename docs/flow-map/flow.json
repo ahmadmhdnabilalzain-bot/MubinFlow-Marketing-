@@ -2044,7 +2044,7 @@
     {
       "order": 10,
       "id": "motion-choice",
-      "title": "Static, 3D or animated asked",
+      "title": "Live 3D, film or made 3D asked",
       "inCode": true,
       "status": "proven",
       "actors": [
@@ -2053,10 +2053,10 @@
       "requirements": [
         {
           "id": "motion-choice",
-          "ledger": "4lm 6, 4lo, 5bb",
+          "ledger": "4lm 6, 4lo, 5bb, 5dq",
           "text": [
-            "the client picks live 3D, film or made 3D after",
-            "the pick"
+            "the client picks live 3D, film or made 3D before",
+            "payment"
           ],
           "proven": true,
           "probes": [
@@ -4699,10 +4699,10 @@
         "proof": [
           {
             "id": "motion-choice",
-            "ledger": "4lm 6, 4lo, 5bb",
+            "ledger": "4lm 6, 4lo, 5bb, 5dq",
             "text": [
-              "the client picks live 3D, film or made 3D after",
-              "the pick"
+              "the client picks live 3D, film or made 3D before",
+              "payment"
             ],
             "proven": true,
             "probes": [

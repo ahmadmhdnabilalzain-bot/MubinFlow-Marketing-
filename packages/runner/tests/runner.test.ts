@@ -207,34 +207,12 @@ describe("the run", () => {
         .toEqual(["client-onboarding/SKILL.md"]);
       expect(events[3]).toMatchObject({ accepted: false });
     });
-  it("ends past the turn limit as a failed run with the reason",
-    async () => {
-      const s = scripted(async () => ({ reason: "max-turns" as const,
-        turns: 11 }));
-      const { runner } = make(s);
-      const r = await runner.run(TASK.client, { task: TASK,
-        tools: fakeHost().host });
-      expect(r.ok && r.run).toMatchObject({ state: "failed",
-        errorData: "limit: more than 10 turns" });
-    });
   it("does not fail a run for its cost (LEDGER 4ui)", async () => {
     const { runner } = make(scripted(async () => ({
       reason: "finished" as const, costMicros: 6_000_000 })));
     const r = await runner.run(TASK.client, { task: TASK,
       tools: fakeHost().host });
     expect(r.ok && r.run.state).toBe("done");
-  });
-  it("aborts the session when time runs out", async () => {
-    const s = scripted(async (r) => {
-      await new Promise((ok) => r.signal.addEventListener("abort", ok));
-      return { reason: "aborted" as const };
-    });
-    const { runner } = make(s, { maxTurns: 5, maxSeconds: 0.05,
-      maxCostMicros: 1e6 });
-    const r = await runner.run(TASK.client, { task: TASK,
-      tools: fakeHost().host });
-    expect(r.ok && r.run).toMatchObject({ state: "failed" });
-    expect(r.ok && r.run.errorData).toContain("limit:");
   });
   it("keeps where a picture is, not its bytes", async () => {
     const s = scripted(async (r) => { await r.dispatch("platform_read",
@@ -245,23 +223,6 @@ describe("the run", () => {
     const t = events.find((e) => e.kind === "tool");
     expect(t?.kind === "tool" && t.images).toEqual(["/tmp/f1.png"]);
   });
-  it("stops the session when a turn report passes the limit",
-    async () => {
-      let stopped = false;
-      const s = scripted(async (r) => {
-        r.emit({ kind: "turn", turns: 99, costMicros: 0, usage: END.usage });
-        stopped = r.signal.aborted;
-        return { reason: "aborted" as const, turns: 99 };
-      });
-      const { runner } = make(s);
-      const r = await runner.run(TASK.client, { task: TASK,
-        tools: fakeHost().host });
-      expect(stopped).toBe(true);
-      expect(r.ok && r.run.state).toBe("failed");
-      // TURNS, not the clock: the paid council run reported a turn
-      // stop at 70 s as "limit: 150 seconds"
-      expect(r.ok && r.run.errorData).toMatch(/limit: \d+ turns/);
-    });
   it("records what the client started with", async () => {
     const s = scripted(async (r) => {
       r.emit({ kind: "init", text: "session started with {}" });

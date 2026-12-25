@@ -114,11 +114,12 @@ test('the director\'s shortlist gates what the client may pick', () => {
   assert.deepEqual(shortlistOf({ ...body, shortlist: ['b'] }), ['b']);
 });
 
-test('the motion choice follows the pick and its chooser', () => {
+test('the motion choice needs no pick and names its chooser', () => {
   const order = { job: 'client', picks: [{ pick: 'a' }] };
   const ok = { motion: 'film', by: { role: 'client' } };
   assert.deepEqual(motionChoiceProblems(ok, order), []);
-  assert.match(motionChoiceProblems(ok, { job: 'client' })[0], /pick comes/);
+  // 5dq: asked before payment, so before any pick exists
+  assert.deepEqual(motionChoiceProblems(ok, { job: 'client' }), []);
   assert.match(motionChoiceProblems({ ...ok, motion: 'x' }, order)[0],
     /not live-3d, film or made-3d/);
   assert.match(motionChoiceProblems({ ...ok, by: { role: 'owner' } },
@@ -248,7 +249,8 @@ test('4lm: the whole order is walked in order, both cases', () => {
       picks: [{ pick: 'a' }] }), [], label);
     assert.ok(motionChoiceProblems({ ...choose, by: { role: own ? 'client'
       : 'owner' } }, { job, picks: [{ pick: 'a' }] }).length > 0, label);
-    assert.ok(motionChoiceProblems(choose, { job }).length > 0, label);
+    // 5dq: answered before payment, so with no pick yet
+    assert.deepEqual(motionChoiceProblems(choose, { job }), [], label);
     // 7 payment gates the build; 8 build; our own site by its stand-in
     assert.ok(payProblems(row, { ...mine, payments: [] }).length > 0, label);
     const ok = own ? { ownSite: true, standIn: { file: 'b.md' } }

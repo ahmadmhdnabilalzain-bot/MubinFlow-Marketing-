@@ -56,13 +56,13 @@ describe("am-1: the reply matches the record of the files", () => {
       expect(r.ok && r.say).toMatch(/could not read menu.pdf/);
       expect(rig.seen.at(-1)!.notice).toMatch(/menu.pdf was read, but/);
     });
-  it("am-1: a second wrong reply is a coded refusal, never kept",
+  it("am-1: a reply that stays wrong is never kept",
     async () => {
       const rig = await chatRig([ask("Hi"), ask("All seven screenshots."),
         ask("All seven screenshots, again.")], [], { reader: true });
       await rig.chat.start(OPEN);
       const r = await rig.chat.upload(CLIENT, shots);
-      expect(r).toMatchObject({ ok: false, code: "reply-out-of-step" });
+      expect(r).toMatchObject({ ok: false, code: "agent-refused" });
       const st = await rig.chat.state(CLIENT);
       const said = st.ok ? st.record.turns.map((t) => t.text).join() : "";
       expect(said).not.toMatch(/seven/);

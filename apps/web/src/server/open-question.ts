@@ -46,7 +46,7 @@ export async function answerQuestion(seat: Seat, client: string,
   const q = await openQuestionFor(seat, client);
   if (!q || q.job !== job) return "not-open";
   if (!text.trim()) return "say-what";
-  if (tooLong(text, "chat")) return "too-long";
+  if (tooLong(text)) return "too-long";
   // their confirmation is kept on the order, word for word with its date
   if (q.brief) {
     return logoDo(seat, client, job, { kind: "confirm-brief", text });
