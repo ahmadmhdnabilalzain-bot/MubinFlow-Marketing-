@@ -21,7 +21,7 @@ measured.
 - Merge w-org-23; give each tools test file a time limit [skip ci]
 - Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 1205 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 1207 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes

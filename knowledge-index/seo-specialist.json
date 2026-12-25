@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"33d2f9e261",
+   "hash":"h33d2f9e261",
    "tags":[
    "read","playbooks","frameworks","page","site","audits","indexing",
    "links"
@@ -25,7 +25,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"394e892dec",
+   "hash":"h394e892dec",
    "tags":[
    "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
@@ -34,7 +34,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"524f805764",
+   "hash":"h524f805764",
    "tags":[
    "google","search","supports","title","https","published","publisher",
    "retrieved"
@@ -369,7 +369,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"da7007d56a",
+   "hash":"hda7007d56a",
    "tags":[
    "read","search","site","pages","agent","data","tools","console"
   ],"sections":[
@@ -395,7 +395,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"0f9e2f7dc4",
+   "hash":"h0f9e2f7dc4",
    "tags":[
    "arabic","language","pages","search","folder","check","english",
    "judgment"
@@ -417,7 +417,7 @@
  {"dir":"checklists","files":[
   {"file":
    "change-set-review.md",
-   "hash":"3afc98677f",
+   "hash":"h3afc98677f",
    "tags":[
    "page","change","canonical","launch","robots","staging","urls",
    "blocked"
@@ -429,7 +429,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"e1cda810ce",
+   "hash":"he1cda810ce",
    "tags":[
    "urls","every","listed","count","date","evidence","names","appears"
   ],"sections":[
@@ -442,7 +442,7 @@
   ]},
   {"file":
    "seo-geo-rubric.md",
-   "hash":"baebf8fd3e",
+   "hash":"hbaebf8fd3e",
    "tags":[
    "client","page","plan","arabic","buyer","checks","gates","items"
   ],"sections":[
@@ -456,7 +456,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-seo-audit.md",
-   "hash":"d4b428c62b",
+   "hash":"hd4b428c62b",
    "tags":[
    "pages","crawl","indexing","amber","arabic","ac-servicing","clicks",
    "console"
@@ -475,7 +475,7 @@
   ]},
   {"file":
    "rimal-change-set.md",
-   "hash":"6b549597ab",
+   "hash":"h6b549597ab",
    "tags":[
    "coffee","rimal","roasted","product","title","cr-01","page","answers"
   ],"sections":[
@@ -494,7 +494,7 @@
   ]},
   {"file":
    "sahaab-keyword-map.md",
-   "hash":"4724c3168e",
+   "hash":"h4724c3168e",
    "tags":[
    "laser","pages","score","tool","variants","english","guides","dubai"
   ],"sections":[
@@ -508,7 +508,7 @@
   ]},
   {"file":
    "tharwa-assessment-search.md",
-   "hash":"52f97734cb",
+   "hash":"h52f97734cb",
    "tags":[
    "pages","search","read","checked","site","arabic","console","evidence"
   ],"sections":[
@@ -526,7 +526,7 @@
   ]},
   {"file":
    "tharwa-ranking-report.md",
-   "hash":"cb7f4c7111",
+   "hash":"hcb7f4c7111",
    "tags":[
    "clicks","known","pages","guide","month","november","search","console"
   ],"sections":[
@@ -546,7 +546,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "ai-overviews-ai-mode.md",
-   "hash":"e00374d93c",
+   "hash":"he00374d93c",
    "tags":[
    "page","answers","linked","query","search","site","s46130","generated"
   ],"sections":[
@@ -562,7 +562,7 @@
   ]},
   {"file":
    "answer-engine-optimisation.md",
-   "hash":"dd080d0346",
+   "hash":"hdd080d0346",
    "tags":[
    "page","answer","question","blocks","arabic","word","query","date"
   ],"sections":[
@@ -582,7 +582,7 @@
   ]},
   {"file":
    "arabic-english-search-craft.md",
-   "hash":"e0bf01d577",
+   "hash":"he0bf01d577",
    "tags":[
    "arabic","pages","claims","search","results","briefs","word","console"
   ],"sections":[
@@ -603,7 +603,7 @@
   ]},
   {"file":
    "architecture-linking.md",
-   "hash":"8cddfcae81",
+   "hash":"h8cddfcae81",
    "tags":[
    "pages","linking","anchor","click","home","site","brief","every"
   ],"sections":[
@@ -619,7 +619,7 @@
   ]},
   {"file":
    "b2b-software-site-seo.md",
-   "hash":"916d4b3b37",
+   "hash":"h916d4b3b37",
    "tags":[
    "page","software","searches","arabic","demo","firm","category",
    "product"
@@ -635,7 +635,7 @@
   ]},
   {"file":
    "clusters-eeat.md",
-   "hash":"9a0ff4fc21",
+   "hash":"h9a0ff4fc21",
    "tags":[
    "page","date","spoke","content","links","author","spokes","questions"
   ],"sections":[
@@ -652,7 +652,7 @@
   ]},
   {"file":
    "core-web-vitals.md",
-   "hash":"b2fd3ea79c",
+   "hash":"hb2fd3ea79c",
    "tags":[
    "data","time","first","field","poor","s17025","delay","good"
   ],"sections":[
@@ -670,7 +670,7 @@
   ]},
   {"file":
    "crawl-render-index.md",
-   "hash":"c5e7eba0e2",
+   "hash":"hc5e7eba0e2",
    "tags":[
    "indexing","pages","crawling","robots","noindex","rendering",
    "canonical","google"
@@ -692,7 +692,7 @@
   ]},
   {"file":
    "duplicates-facets.md",
-   "hash":"6d550e5c23",
+   "hash":"h6d550e5c23",
    "tags":[
    "canonical","pages","urls","links","parameter","faceted","crawling",
    "internal"
@@ -711,7 +711,7 @@
   ]},
   {"file":
    "executive-seo-communication.md",
-   "hash":"74be287cdb",
+   "hash":"h74be287cdb",
    "tags":[
    "lead","update","decision","range","date","month","pages","need"
   ],"sections":[
@@ -733,7 +733,7 @@
   ]},
   {"file":
    "forecasting-testing.md",
-   "hash":"4b0c951b12",
+   "hash":"h4b0c951b12",
    "tags":[
    "page","control","testing","change","variant","traffic","forecasting",
    "weeks"
@@ -749,7 +749,7 @@
   ]},
   {"file":
    "geo-aeo-strategy.md",
-   "hash":"af76708d01",
+   "hash":"haf76708d01",
    "tags":[
    "page","prompt","answers","fact","ai-search","arabic","cited","client"
   ],"sections":[
@@ -769,7 +769,7 @@
   ]},
   {"file":
    "google-updates-december-2026.md",
-   "hash":"563908b420",
+   "hash":"h563908b420",
    "tags":[
    "december","update","days","page","week","check","s123","search"
   ],"sections":[
@@ -786,7 +786,7 @@
   ]},
   {"file":
    "html-css-basics.md",
-   "hash":"c60b35a783",
+   "hash":"hc60b35a783",
    "tags":[
    "rendered","html","link","canonical","headers","robots","title","head"
   ],"sections":[
@@ -803,7 +803,7 @@
   ]},
   {"file":
    "indexing-triage.md",
-   "hash":"e6d3aff2a0",
+   "hash":"he6d3aff2a0",
    "tags":[
    "pages","crawled","template","indexed","google","urls","group",
    "report"
@@ -823,7 +823,7 @@
   ]},
   {"file":
    "kpis-share-of-search.md",
-   "hash":"38f327edd5",
+   "hash":"h38f327edd5",
    "tags":[
    "share","brand","search","report","non-brand","clicks","leads","page"
   ],"sections":[
@@ -841,7 +841,7 @@
   ]},
   {"file":
    "link-quality-spam.md",
-   "hash":"9b0515ee82",
+   "hash":"h9b0515ee82",
    "tags":[
    "link","sponsored","listing","paid","anchor","post","site","domain"
   ],"sections":[
@@ -864,7 +864,7 @@
   ]},
   {"file":
    "locale-redirect-testing.md",
-   "hash":"eac4e97e76",
+   "hash":"heac4e97e76",
    "tags":[
    "language","rule","page","testing","redirects","version","crawler",
    "every"
@@ -882,7 +882,7 @@
   ]},
   {"file":
    "multi-channel-search-alignment.md",
-   "hash":"0e8d2a206a",
+   "hash":"h0e8d2a206a",
    "tags":[
    "search","surface","video","channel","youtube","name","terms","social"
   ],"sections":[
@@ -904,7 +904,7 @@
   ]},
   {"file":
    "other-engines.md",
-   "hash":"0666ddabd6",
+   "hash":"h0666ddabd6",
    "tags":[
    "bing","google","search","cent","apple","client","maps","share"
   ],"sections":[
@@ -922,7 +922,7 @@
   ]},
   {"file":
    "programmatic-seo-guardrails.md",
-   "hash":"8aa02b8cb4",
+   "hash":"h8aa02b8cb4",
    "tags":[
    "pages","data","index","content","read","build","s111","search"
   ],"sections":[
@@ -941,7 +941,7 @@
   ]},
   {"file":
    "pruning-consolidation.md",
-   "hash":"87ceb70394",
+   "hash":"h87ceb70394",
    "tags":[
    "pages","noindex","redirect","keep","content","links","notice",
    "clocks"
@@ -961,7 +961,7 @@
   ]},
   {"file":
    "scope-under-a-cut.md",
-   "hash":"7dd3c3414c",
+   "hash":"h7dd3c3414c",
    "tags":[
    "floor","pages","hours","indexing","revenue","price","cent","client"
   ],"sections":[
@@ -979,7 +979,7 @@
   ]},
   {"file":
    "search-console-reports.md",
-   "hash":"c30bfe52d4",
+   "hash":"hc30bfe52d4",
    "tags":[
    "reports","rows","query","page","search","exports","impressions",
    "clicks"
@@ -998,7 +998,7 @@
   ]},
   {"file":
    "search-experience-sxo.md",
-   "hash":"7fff1646e5",
+   "hash":"h7fff1646e5",
    "tags":[
    "page","checks","step","first","answers","conversion","phone","ranks"
   ],"sections":[
@@ -1015,7 +1015,7 @@
   ]},
   {"file":
    "search-intent-serp.md",
-   "hash":"2a1dd33ff1",
+   "hash":"h2a1dd33ff1",
    "tags":[
    "page","intent","term","results","service","features","type","guide"
   ],"sections":[
@@ -1033,7 +1033,7 @@
   ]},
   {"file":
    "seo-for-3d-and-scroll-sites.md",
-   "hash":"59eb8cef43",
+   "hash":"h59eb8cef43",
    "tags":[
    "pages","text","scene","content","rendering","html","same","linked"
   ],"sections":[
@@ -1047,7 +1047,7 @@
   ]},
   {"file":
    "seo-test-designs.md",
-   "hash":"bf43371f81",
+   "hash":"hbf43371f81",
    "tags":[
    "tests","pages","change","clicks","week","split","variant","effects"
   ],"sections":[
@@ -1073,7 +1073,7 @@
   ]},
   {"file":
    "structured-data-entity-graph.md",
-   "hash":"48c462d2df",
+   "hash":"h48c462d2df",
    "tags":[
    "page","markup","node","names","entity","arabic","facts","extraction"
   ],"sections":[
@@ -1092,7 +1092,7 @@
   ]},
   {"file":
    "structured-data.md",
-   "hash":"117da82732",
+   "hash":"h117da82732",
    "tags":[
    "page","markup","product","lists","type","opening","results","hours"
   ],"sections":[
@@ -1109,7 +1109,7 @@
   ]},
   {"file":
    "the-bar-to-beat.md",
-   "hash":"49c60585d9",
+   "hash":"h49c60585d9",
    "tags":[
    "rivals","never","work","holds","rows","above","capability","every"
   ],"sections":[
@@ -1117,7 +1117,7 @@
   ]},
   {"file":
    "titles-media.md",
-   "hash":"f81e8aeafe",
+   "hash":"hf81e8aeafe",
    "tags":[
    "title","page","arabic","video","width","brand","google","main"
   ],"sections":[
@@ -1134,7 +1134,7 @@
   ]},
   {"file":
    "youtube-and-video-seo.md",
-   "hash":"a9d3eb43d7",
+   "hash":"ha9d3eb43d7",
    "tags":[
    "video","pages","youtube","s112","title","arabic","description",
    "indexes"
@@ -1155,7 +1155,7 @@
   ]},
   {"file":
    "zero-click-ai.md",
-   "hash":"1bbc43ecf6",
+   "hash":"h1bbc43ecf6",
    "tags":[
    "page","clicks","informational","answers","impressions","searches",
    "brief","forecast"
@@ -1175,7 +1175,7 @@
  {"dir":"library/d21","files":[
   {"file":
    "case-study-evidence.md",
-   "hash":"235f30e7ff",
+   "hash":"h235f30e7ff",
    "tags":[
    "page","figure","case","claim","consent","date","results","change"
   ],"sections":[
@@ -1187,7 +1187,7 @@
   ]},
   {"file":
    "case-study-template.md",
-   "hash":"555585cf71",
+   "hash":"h555585cf71",
    "tags":[
    "yyyy-mm-dd","case-study","page","results","sector","change","checked",
    "consented"
@@ -1196,7 +1196,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"477ca9828b",
+   "hash":"h477ca9828b",
    "tags":[
    "read","files","methods","brief","depth","fits","migration","page"
   ],"sections":[
@@ -1204,7 +1204,7 @@
   ]},
   {"file":
    "log-file-analysis-methods.md",
-   "hash":"3202d1936b",
+   "hash":"h3202d1936b",
    "tags":[
    "hits","template","brief","crawl","urls","googlebot","read","search"
   ],"sections":[
@@ -1215,7 +1215,7 @@
   ]},
   {"file":
    "migration-protection-methods.md",
-   "hash":"1bafa6b792",
+   "hash":"h1bafa6b792",
    "tags":[
    "redirects","urls","s14048","brief","domain","move","site","change"
   ],"sections":[
@@ -1227,7 +1227,7 @@
   ]},
   {"file":
    "reviews-capture-display.md",
-   "hash":"e1437ef886",
+   "hash":"he1437ef886",
    "tags":[
    "reviews","links","page","date","playbook","average","awards",
    "capture"
@@ -1243,7 +1243,7 @@
  {"dir":"library/examples","files":[
   {"file":
    "index.md",
-   "hash":"00d727613b",
+   "hash":"h00d727613b",
    "tags":[
    "site","tooling","arabic","area","branches","cafe","carries","cases"
   ],"sections":[
@@ -1251,7 +1251,7 @@
   ]},
   {"file":
    "seo-tooling-cafe.md",
-   "hash":"15b6a6d0ad",
+   "hash":"h15b6a6d0ad",
    "tags":[
    "pages","branch","cafe","profile","tooling","false","keyword","plan"
   ],"sections":[
@@ -1266,7 +1266,7 @@
   ]},
   {"file":
    "seo-tooling-clinic.md",
-   "hash":"a009e4a52b",
+   "hash":"ha009e4a52b",
    "tags":[
    "pages","true","urls","booking","crawl","indexing","clinic","redesign"
   ],"sections":[
@@ -1281,7 +1281,7 @@
   ]},
   {"file":
    "seo-tooling-home-services.md",
-   "hash":"72e932d33a",
+   "hash":"h72e932d33a",
    "tags":[
    "pages","area","true","crawl","plan","template","indexing","limit"
   ],"sections":[
@@ -1298,7 +1298,7 @@
  {"dir":"library/l6","files":[
   {"file":
    "arabic-url-design.md",
-   "hash":"93c172585b",
+   "hash":"h93c172585b",
    "tags":[
    "arabic","slugs","form","s9503","case","encodes","link","strings"
   ],"sections":[
@@ -1311,7 +1311,7 @@
   ]},
   {"file":
    "brand-mentions.md",
-   "hash":"615aacb8c4",
+   "hash":"h615aacb8c4",
    "tags":[
    "link","mentions","brand","search","facts","page","finding","fits"
   ],"sections":[
@@ -1326,7 +1326,7 @@
   ]},
   {"file":
    "category-page-craft.md",
-   "hash":"6720c66e33",
+   "hash":"h6720c66e33",
    "tags":[
    "page","products","category","links","listing","term","urls",
    "canonicals"
@@ -1343,7 +1343,7 @@
   ]},
   {"file":
    "devtools-rich-results-workflow.md",
-   "hash":"e6f232395b",
+   "hash":"he6f232395b",
    "tags":[
    "page","devtools","markup","checking","curl","results","rich","html"
   ],"sections":[
@@ -1356,7 +1356,7 @@
   ]},
   {"file":
    "discover-and-news.md",
-   "hash":"e136b7b38d",
+   "hash":"he136b7b38d",
    "tags":[
    "content","discover","s9506","eligibility","images","page","traffic",
    "image"
@@ -1370,7 +1370,7 @@
   ]},
   {"file":
    "edge-seo.md",
-   "hash":"bcb4e84830",
+   "hash":"hbcb4e84830",
    "tags":[
    "edge","rules","header","pages","caching","redirects","etag","google"
   ],"sections":[
@@ -1384,7 +1384,7 @@
   ]},
   {"file":
    "image-font-script-recipes.md",
-   "hash":"365a74036e",
+   "hash":"h365a74036e",
    "tags":[
    "image","s9504","font","images","pages","script","swap","fallback"
   ],"sections":[
@@ -1397,7 +1397,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"d5df0bf5cf",
+   "hash":"hd5df0bf5cf",
    "tags":[
    "read","pages","local","cases","technical","pack","recipes","script"
   ],"sections":[
@@ -1409,7 +1409,7 @@
   ]},
   {"file":
    "local-example-bait-al-khair.md",
-   "hash":"177df13d66",
+   "hash":"h177df13d66",
    "tags":[
    "reviews","behind","cleaning","pages","weeks","area","business",
    "category"
@@ -1422,7 +1422,7 @@
   ]},
   {"file":
    "local-pack-and-citations.md",
-   "hash":"326dac86c0",
+   "hash":"h326dac86c0",
    "tags":[
    "list","review","area","done","pack","brief","business","every"
   ],"sections":[
@@ -1437,7 +1437,7 @@
   ]},
   {"file":
    "local-pack-weighting.md",
-   "hash":"20d0932146",
+   "hash":"h20d0932146",
    "tags":[
    "pack","client","reviews","factors","categories","market","distance",
    "points"
@@ -1453,7 +1453,7 @@
   ]},
   {"file":
    "mobile-first-parity.md",
-   "hash":"72b3e318d2",
+   "hash":"h72b3e318d2",
    "tags":[
    "page","s9505","urls","content","mobile","same","separate","parity"
   ],"sections":[
@@ -1465,7 +1465,7 @@
   ]},
   {"file":
    "open-graph-and-sharing.md",
-   "hash":"2758e460c4",
+   "hash":"h2758e460c4",
    "tags":[
    "image","page","properties","content","meta","arabic","title",
    "previews"
@@ -1479,7 +1479,7 @@
   ]},
   {"file":
    "pagination-and-urls.md",
-   "hash":"b35eb2c11d",
+   "hash":"hb35eb2c11d",
    "tags":[
    "pages","link","s9502","item","list","load","numbered","pattern"
   ],"sections":[
@@ -1492,7 +1492,7 @@
   ]},
   {"file":
    "rank-tracking-design.md",
-   "hash":"9fabc7462b",
+   "hash":"h9fabc7462b",
    "tags":[
    "positions","search","terms","console","report","grids","rows",
    "sample"
@@ -1509,7 +1509,7 @@
   ]},
   {"file":
    "reviews-for-seo.md",
-   "hash":"5ab6fdb3ec",
+   "hash":"h5ab6fdb3ec",
    "tags":[
    "reviews","reply","count","s9501","customer","rules","asking",
    "judgment"
@@ -1523,7 +1523,7 @@
   ]},
   {"file":
    "screaming-frog-reference.md",
-   "hash":"f08affb77a",
+   "hash":"hf08affb77a",
    "tags":[
    "crawl","pages","linked","read","extracting","setting","canonical",
    "compare"
@@ -1540,7 +1540,7 @@
   ]},
   {"file":
    "service-area-pages.md",
-   "hash":"fef9ff4b4e",
+   "hash":"hfef9ff4b4e",
    "tags":[
    "pages","area","service","profile","local","place","really","facts"
   ],"sections":[
@@ -1555,7 +1555,7 @@
   ]},
   {"file":
    "technical-example-souq-basma.md",
-   "hash":"5b744677d5",
+   "hash":"h5b744677d5",
    "tags":[
    "phone","arabic","crawls","links","page","canonical","devtools",
    "invented"
@@ -1568,7 +1568,7 @@
   ]},
   {"file":
    "technical-recipes-brief.md",
-   "hash":"7833518531",
+   "hash":"h7833518531",
    "tags":[
    "crawl","list","header","urls","rules","brief","changes","done"
   ],"sections":[
@@ -1583,7 +1583,7 @@
   ]},
   {"file":
    "uae-citation-directories.md",
-   "hash":"4cc4c32ebe",
+   "hash":"h4cc4c32ebe",
    "tags":[
    "list","business","name","phone","directories","audit","citations",
    "judgment"
@@ -1600,7 +1600,7 @@
   ]},
   {"file":
    "vendor-scorecard.md",
-   "hash":"2367bcf35a",
+   "hash":"h2367bcf35a",
    "tags":[
    "vendor","google","link","rankings","tool","access","audit",
    "reporting"
@@ -1618,7 +1618,7 @@
  {"dir":"library/s3","files":[
   {"file":
    "bigquery-for-seo.md",
-   "hash":"ea72bff9f6",
+   "hash":"hea72bff9f6",
    "tags":[
    "queries","export","date","impression","table","data","starts",
    "s10206"
@@ -1634,7 +1634,7 @@
   ]},
   {"file":
    "demand-forecasting.md",
-   "hash":"b302761105",
+   "hash":"hb302761105",
    "tags":[
    "months","index","trend","forecasting","data","terms","backtest",
    "search"
@@ -1653,7 +1653,7 @@
   ]},
   {"file":
    "google-trends-craft.md",
-   "hash":"4976853a64",
+   "hash":"h4976853a64",
    "tags":[
    "term","search","trends","read","traps","arabic","groups","page"
   ],"sections":[
@@ -1666,7 +1666,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"880ec9ef7e",
+   "hash":"h880ec9ef7e",
    "tags":[
    "read","monthly","demand","question","series","tool","case","file"
   ],"sections":[
@@ -1677,7 +1677,7 @@
   ]},
   {"file":
    "log-analyser-tools.md",
-   "hash":"926d7f6857",
+   "hash":"h926d7f6857",
    "tags":[
    "tools","crawl","crawler","report","logs","counts","file","playbook"
   ],"sections":[
@@ -1692,7 +1692,7 @@
   ]},
   {"file":
    "python-for-seo.md",
-   "hash":"8201596da5",
+   "hash":"h8201596da5",
    "tags":[
    "rows","query","python","traps","exports","console","date","join"
   ],"sections":[
@@ -1705,7 +1705,7 @@
   ]},
   {"file":
    "question-mining.md",
-   "hash":"a0eb7f6fb0",
+   "hash":"ha0eb7f6fb0",
    "tags":[
    "question","page","groups","queries","search","answering","list",
    "real"
@@ -1722,7 +1722,7 @@
   ]},
   {"file":
    "research-depth-brief.md",
-   "hash":"fda69566b8",
+   "hash":"hfda69566b8",
    "tags":[
    "pages","questions","client","data","demand","note","brief","decision"
   ],"sections":[
@@ -1740,7 +1740,7 @@
   ]},
   {"file":
    "research-example-hamsa-cooling.md",
-   "hash":"21635d5120",
+   "hash":"h21635d5120",
    "tags":[
    "months","pages","area","cent","index","cooling","search","arabic"
   ],"sections":[
@@ -1752,7 +1752,7 @@
   ]},
   {"file":
    "scaled-content-policy.md",
-   "hash":"31a66b3017",
+   "hash":"h31a66b3017",
    "tags":[
    "pages","batch","content","index","reading","value","test","policy"
   ],"sections":[
@@ -1768,7 +1768,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "assess-from-outside.md",
-   "hash":"eecb8cb140",
+   "hash":"heecb8cb140",
    "tags":[
    "pages","read","look","site","search","count","money","done"
   ],"sections":[
@@ -1789,7 +1789,7 @@
   ]},
   {"file":
    "competitive-gap-analysis.md",
-   "hash":"5d1797a741",
+   "hash":"h5d1797a741",
    "tags":[
    "rival","pages","client","link","tool","data","type","ranked"
   ],"sections":[
@@ -1813,7 +1813,7 @@
   ]},
   {"file":
    "content-gap-brief.md",
-   "hash":"3a831a4b84",
+   "hash":"h3a831a4b84",
    "tags":[
    "page","brief","clusters","list","content","existing","links",
    "results"
@@ -1832,7 +1832,7 @@
   ]},
   {"file":
    "content-refresh-decay.md",
-   "hash":"7b85ac64d3",
+   "hash":"h7b85ac64d3",
    "tags":[
    "page","refresh","dates","decay","fact","impressions","brief","change"
   ],"sections":[
@@ -1853,7 +1853,7 @@
   ]},
   {"file":
    "crawl-audit-settings.md",
-   "hash":"76c0054093",
+   "hash":"h76c0054093",
    "tags":[
    "crawl","urls","site","rendering","page","s4214","threads","audit"
   ],"sections":[
@@ -1876,7 +1876,7 @@
   ]},
   {"file":
    "cross-functional-alignment.md",
-   "hash":"92c4cb2b1c",
+   "hash":"h92c4cb2b1c",
    "tags":[
    "tickets","brief","links","review","staging","text","pages","content"
   ],"sections":[
@@ -1897,7 +1897,7 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"d2fae74b95",
+   "hash":"hd2fae74b95",
    "tags":[
    "pages","first","client","days","done","hours","links","change"
   ],"sections":[
@@ -1917,7 +1917,7 @@
   ]},
   {"file":
    "governance-and-training.md",
-   "hash":"dfe4da50b2",
+   "hash":"hdfe4da50b2",
    "tags":[
    "owner","change","review","check","client","redirect","edits","pages"
   ],"sections":[
@@ -1938,7 +1938,7 @@
   ]},
   {"file":
    "hreflang-pairs.md",
-   "hash":"853b9c4ac1",
+   "hash":"h853b9c4ac1",
    "tags":[
    "page","arabic","language","tags","english","s12200","check","sitemap"
   ],"sections":[
@@ -1955,7 +1955,7 @@
   ]},
   {"file":
    "javascript-rendering-diagnostics.md",
-   "hash":"50e050e5ba",
+   "hash":"h50e050e5ba",
    "tags":[
    "rendering","html","scripts","pages","test","content","index",
    "template"
@@ -1975,7 +1975,7 @@
   ]},
   {"file":
    "keyword-competitor-data.md",
-   "hash":"3694388a1f",
+   "hash":"h3694388a1f",
    "tags":[
    "search","keyword","terms","competitor","console","read","data","page"
   ],"sections":[
@@ -1996,7 +1996,7 @@
   ]},
   {"file":
    "keyword-research.md",
-   "hash":"0ca2c571e1",
+   "hash":"h0ca2c571e1",
    "tags":[
    "search","page","variant","arabic","clustering","term","console",
    "intent"
@@ -2013,7 +2013,7 @@
   ]},
   {"file":
    "link-building.md",
-   "hash":"a13893f5c4",
+   "hash":"ha13893f5c4",
    "tags":[
    "link","pages","assets","anchors","client","local","paid","sponsored"
   ],"sections":[
@@ -2030,7 +2030,7 @@
   ]},
   {"file":
    "local-seo-multi-location.md",
-   "hash":"22f0631ef2",
+   "hash":"h22f0631ef2",
    "tags":[
    "locations","profile","page","branch","hours","name","reviews",
    "judgment"
@@ -2055,7 +2055,7 @@
   ]},
   {"file":
    "local-seo.md",
-   "hash":"4712e5407e",
+   "hash":"h4712e5407e",
    "tags":[
    "review","profile","address","name","local","pages","business",
    "location"
@@ -2076,7 +2076,7 @@
   ]},
   {"file":
    "log-file-analysis.md",
-   "hash":"3a9418b4c7",
+   "hash":"h3a9418b4c7",
    "tags":[
    "pages","crawl","cent","indexed","list","file","logs","request"
   ],"sections":[
@@ -2098,7 +2098,7 @@
   ]},
   {"file":
    "migration-protection.md",
-   "hash":"c3f59f0c68",
+   "hash":"hc3f59f0c68",
    "tags":[
    "redirects","week","crawl","launch","links","stops","change","move"
   ],"sections":[
@@ -2121,7 +2121,7 @@
   ]},
   {"file":
    "monitoring-report.md",
-   "hash":"1e53e1af2d",
+   "hash":"h1e53e1af2d",
    "tags":[
    "report","clicks","weekly","alerts","pages","brief","changed","check"
   ],"sections":[
@@ -2140,7 +2140,7 @@
   ]},
   {"file":
    "multilingual-seo.md",
-   "hash":"ef89bac768",
+   "hash":"hef89bac768",
    "tags":[
    "page","arabic","language","hreflang","translations","pair","english",
    "links"
@@ -2159,7 +2159,7 @@
   ]},
   {"file":
    "on-page-change-set.md",
-   "hash":"3c76622779",
+   "hash":"h3c76622779",
    "tags":[
    "page","change","links","title","brief","text","template","titles"
   ],"sections":[
@@ -2177,7 +2177,7 @@
   ]},
   {"file":
    "penalty-security-recovery.md",
-   "hash":"f0cd138cf8",
+   "hash":"hf0cd138cf8",
    "tags":[
    "links","request","pages","report","site","manual","review","action"
   ],"sections":[
@@ -2198,7 +2198,7 @@
   ]},
   {"file":
    "product-feed-seo.md",
-   "hash":"05ea55bd43",
+   "hash":"h05ea55bd43",
    "tags":[
    "feed","product","page","price","site","title","brand","center"
   ],"sections":[
@@ -2214,7 +2214,7 @@
   ]},
   {"file":
    "read-site-audit.md",
-   "hash":"4f6771b821",
+   "hash":"h4f6771b821",
    "tags":[
    "pages","read","finds","audit","search","template","click","console"
   ],"sections":[
@@ -2232,7 +2232,7 @@
   ]},
   {"file":
    "revenue-attribution-forecast.md",
-   "hash":"a4514dfa88",
+   "hash":"ha4514dfa88",
    "tags":[
    "leads","revenue","report","clicks","events","month","organic",
    "search"
@@ -2254,7 +2254,7 @@
   ]},
   {"file":
    "search-console-settings.md",
-   "hash":"637c8b3ea6",
+   "hash":"h637c8b3ea6",
    "tags":[
    "indexed","pages","property","request","crawl","report","urls","reads"
   ],"sections":[
@@ -2280,7 +2280,7 @@
   ]},
   {"file":
    "seo-audit-run.md",
-   "hash":"159f44b6e5",
+   "hash":"h159f44b6e5",
    "tags":[
    "frameworks","urls","finding","done","pages","audit","brief","check"
   ],"sections":[
@@ -2298,7 +2298,7 @@
   ]},
   {"file":
    "seo-tool-build.md",
-   "hash":"1da6b2da31",
+   "hash":"h1da6b2da31",
    "tags":[
    "tooling","property","data","crawl","plan","reads","brief","domain"
   ],"sections":[
@@ -2316,7 +2316,7 @@
   ]},
   {"file":
    "site-move-redirects.md",
-   "hash":"1e66779fdc",
+   "hash":"h1e66779fdc",
    "tags":[
    "pages","rules","redirect","list","site","link","urls","domain"
   ],"sections":[
@@ -2333,7 +2333,7 @@
   ]},
   {"file":
    "site-order-seo-brief.md",
-   "hash":"3d0aa68cf8",
+   "hash":"h3d0aa68cf8",
    "tags":[
    "page","language","arabic","frameworks","plan","sitemap","launch",
    "order"
@@ -2350,7 +2350,7 @@
   ]},
   {"file":
    "speed-schema-bing-tools.md",
-   "hash":"5d81e87f18",
+   "hash":"h5d81e87f18",
    "tags":[
    "data","field","tests","bing","page","template","check","crux"
   ],"sections":[
@@ -2369,7 +2369,7 @@
   ]},
   {"file":
    "store-seo.md",
-   "hash":"cab58328ac",
+   "hash":"hcab58328ac",
    "tags":[
    "pages","product","category","variants","copy","markup","searched",
    "templates"
@@ -2385,7 +2385,7 @@
   ]},
   {"file":
    "traffic-drop-diagnosis.md",
-   "hash":"f31f636a52",
+   "hash":"hf31f636a52",
    "tags":[
    "page","update","clicks","segment","drop","cent","date","loss"
   ],"sections":[
@@ -2404,7 +2404,7 @@
   ]},
   {"file":
    "update-and-spam-watch.md",
-   "hash":"d38b2c837f",
+   "hash":"hd38b2c837f",
    "tags":[
    "page","update","dates","weekly","client","freeze","baseline",
    "content"
@@ -2423,7 +2423,7 @@
  {"dir":"templates","files":[
   {"file":
    "assessment-search.md",
-   "hash":"39f2265978",
+   "hash":"h39f2265978",
    "tags":[
    "line","findings","page","read","client","form","looked","search"
   ],"sections":[
@@ -2432,7 +2432,7 @@
   ]},
   {"file":
    "keyword-map.md",
-   "hash":"a37bc0a1c2",
+   "hash":"ha37bc0a1c2",
    "tags":[
    "clusters","term","tool","date","intent","number","pages","action"
   ],"sections":[
@@ -2440,7 +2440,7 @@
   ]},
   {"file":
    "ranking-report.md",
-   "hash":"6124567278",
+   "hash":"h6124567278",
    "tags":[
    "client","reads","date","last","report","change","changes","lines"
   ],"sections":[
@@ -2448,7 +2448,7 @@
   ]},
   {"file":
    "seo-audit.md",
-   "hash":"48a9c48c4e",
+   "hash":"h48a9c48c4e",
    "tags":[
    "line","crawl","report","strand","agent","audit","confidence",
    "content"
@@ -2457,7 +2457,7 @@
   ]},
   {"file":
    "seo-change-set.md",
-   "hash":"007a9e4c43",
+   "hash":"h007a9e4c43",
    "tags":[
    "change","changes","check","client","field","line","page","reads"
   ],"sections":[

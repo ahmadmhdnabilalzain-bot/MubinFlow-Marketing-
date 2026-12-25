@@ -14180,7 +14180,8 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/package-sizes.test.mjs"
+    "tools/package-sizes.test.mjs",
+    "tools/social-promises.test.mjs"
    ]
   },
   {
@@ -14449,19 +14450,6 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/search-placements.test.ts"
-   ]
-  },
-  {
-   "id": "org/client-arabic/groups/social.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"We make your content; we do not post it.\" ⏎ \"We make your ",
-    "content; we do not post it. Every post is \","
-   ],
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -43140,9 +43128,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// measurable yet\" said plainly where a count cannot be ",
-    "known. It never ⏎ // states money earned or a return, and ",
-    "never says a post caused an"
+    "// be known, enquiries among them. It never ⏎ // states ",
+    "money earned or a return, and never says a post caused an"
    ],
    "check": "code",
    "evidence": [

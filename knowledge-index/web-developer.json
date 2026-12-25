@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"78ae7dbc63",
+   "hash":"h78ae7dbc63",
    "tags":[
    "frameworks","playbooks","read","pages","sites","checklists","library",
    "build"
@@ -18,7 +18,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"394e892dec",
+   "hash":"h394e892dec",
    "tags":[
    "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
@@ -27,7 +27,7 @@
   ]},
   {"file":
    "repos-w4.md",
-   "hash":"308b29d437",
+   "hash":"h308b29d437",
    "tags":[
    "last","read","activity","verdicts","gives","tool","licence","fonts"
   ],"sections":[
@@ -42,7 +42,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"5674088b87",
+   "hash":"h5674088b87",
    "tags":[
    "title","supports","https","published","publisher","retrieved","tier",
    "developers"
@@ -1210,7 +1210,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"cca662e461",
+   "hash":"hcca662e461",
    "tags":[
    "tools","page","events","site","read","agent","library","data"
   ],"sections":[
@@ -1241,7 +1241,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"07b316a966",
+   "hash":"h07b316a966",
    "tags":[
    "compliance","pages","time","arabic","design","frameworks","judgment",
    "line"
@@ -1263,7 +1263,7 @@
   ]},
   {"file":
    "w2-index.md",
-   "hash":"84d5193aa6",
+   "hash":"h84d5193aa6",
    "tags":[
    "library","scroll","motion","transitions","gsap","page","file",
    "frameworks"
@@ -1275,7 +1275,7 @@
   ]},
   {"file":
    "w4-index.md",
-   "hash":"1f62f2038d",
+   "hash":"h1f62f2038d",
    "tags":[
    "rich","library","scene","page","read","budgets","html","load"
   ],"sections":[
@@ -1289,7 +1289,7 @@
  {"dir":"checklists","files":[
   {"file":
    "anti-patterns-2.md",
-   "hash":"9c9419efc7",
+   "hash":"h9c9419efc7",
    "tags":[
    "anti-patterns-2","moved","file","guide","ledger","shared","website",
    "website-guide"
@@ -1298,7 +1298,7 @@
   ]},
   {"file":
    "anti-patterns.md",
-   "hash":"7b1381e2e3",
+   "hash":"h7b1381e2e3",
    "tags":[
    "anti-patterns","moved","file","guide","ledger","shared","website",
    "website-guide"
@@ -1307,7 +1307,7 @@
   ]},
   {"file":
    "assessment-checks.md",
-   "hash":"0860bff543",
+   "hash":"h0860bff543",
    "tags":[
    "finding","looked","assumed","inferred","login","observed","page",
    "site"
@@ -1317,7 +1317,7 @@
   ]},
   {"file":
    "design-review.md",
-   "hash":"0b69e117e7",
+   "hash":"h0b69e117e7",
    "tags":[
    "page","idea","fails","line","every","list","never","evidence"
   ],"sections":[
@@ -1333,7 +1333,7 @@
   ]},
   {"file":
    "master-guide-2.md",
-   "hash":"8988422e52",
+   "hash":"h8988422e52",
    "tags":[
    "master-guide-2","moved","file","guide","ledger","shared","website",
    "website-guide"
@@ -1342,7 +1342,7 @@
   ]},
   {"file":
    "master-guide-3.md",
-   "hash":"715819b305",
+   "hash":"h715819b305",
    "tags":[
    "master-guide-3","moved","file","guide","ledger","shared","website",
    "website-guide"
@@ -1351,7 +1351,7 @@
   ]},
   {"file":
    "master-guide.md",
-   "hash":"35251dbcd0",
+   "hash":"h35251dbcd0",
    "tags":[
    "master-guide","moved","file","guide","ledger","shared","website",
    "website-guide"
@@ -1360,7 +1360,7 @@
   ]},
   {"file":
    "minimum-bar.md",
-   "hash":"6075ff06f4",
+   "hash":"h6075ff06f4",
    "tags":[
    "minimum-bar","moved","file","guide","ledger","shared","website",
    "website-guide"
@@ -1369,7 +1369,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"1a250b7955",
+   "hash":"h1a250b7955",
    "tags":[
    "every","test","checks","build","first","line","never","pages"
   ],"sections":[
@@ -1391,7 +1391,7 @@
   ]},
   {"file":
    "premium-brand-site.md",
-   "hash":"1d7125aab9",
+   "hash":"h1d7125aab9",
    "tags":[
    "moved","premium-brand-site","file","guide","ledger","shared",
    "website","website-guide"
@@ -1400,7 +1400,7 @@
   ]},
   {"file":
    "review.md",
-   "hash":"f029b15bef",
+   "hash":"hf029b15bef",
    "tags":[
    "review","first","action","build","checklist","code","flags","minutes"
   ],"sections":[
@@ -1416,7 +1416,7 @@
  {"dir":"examples","files":[
   {"file":
    "assessment-website-sahaab.md",
-   "hash":"7191a16316",
+   "hash":"h7191a16316",
    "tags":[
    "booking","page","looked","read","needs","evidence","arabic",
    "observed"
@@ -1434,7 +1434,7 @@
   ]},
   {"file":
    "coffee-store-qa-report.md",
-   "hash":"14f87d4bc1",
+   "hash":"h14f87d4bc1",
    "tags":[
    "pass","none","tested","once","profile","fixed","links","sign-up"
   ],"sections":[
@@ -1459,7 +1459,7 @@
   ]},
   {"file":
    "home-care-tracking-repair.md",
-   "hash":"0b568f121a",
+   "hash":"h0b568f121a",
    "tags":[
    "click","calls","form","containers","tracking","leads","none","page"
   ],"sections":[
@@ -1474,7 +1474,7 @@
   ]},
   {"file":
    "najma-website-motion.md",
-   "hash":"77d1a27752",
+   "hash":"h77d1a27752",
    "tags":[
    "both-depth","motion","previews","quality-reviewer","ring-drift",
    "round","still","agree"
@@ -1490,7 +1490,7 @@
   ]},
   {"file":
    "site-migration-cutover-marsa.md",
-   "hash":"8decf15ecb",
+   "hash":"h8decf15ecb",
    "tags":[
    "time","client's","days","orders","rollback","copy","crawl","live"
   ],"sections":[
@@ -1501,7 +1501,7 @@
   ]},
   {"file":
    "zahra-website-build.md",
-   "hash":"6a87d84de2",
+   "hash":"h6a87d84de2",
    "tags":[
    "pages","lang","round","build","checks","pass","agree","answer"
   ],"sections":[
@@ -1520,7 +1520,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "3d-asset-rules.md",
-   "hash":"887b0a4d91",
+   "hash":"h887b0a4d91",
    "tags":[
    "model","judgment","scene","colour","draco","file","lighting",
    "textures"
@@ -1536,7 +1536,7 @@
   ]},
   {"file":
    "accessibility-aa.md",
-   "hash":"135d7fecd3",
+   "hash":"h135d7fecd3",
    "tags":[
    "text","page","focus","controls","every","judgment","test","wcag"
   ],"sections":[
@@ -1553,7 +1553,7 @@
   ]},
   {"file":
    "accessible-design.md",
-   "hash":"a62ac507c4",
+   "hash":"ha62ac507c4",
    "tags":[
    "text","design","page","every","order","arabic","accessibility",
    "build"
@@ -1569,7 +1569,7 @@
   ]},
   {"file":
    "ai-assisted-design.md",
-   "hash":"e03cd55daf",
+   "hash":"he03cd55daf",
    "tags":[
    "drafts","tool","client","generated","code","checked","arabic",
    "claims"
@@ -1586,7 +1586,7 @@
   ]},
   {"file":
    "auto-fix-limits.md",
-   "hash":"8abd5cfb7f",
+   "hash":"h8abd5cfb7f",
    "tags":[
    "tiers","page","site","change","changing","anything","client","link"
   ],"sections":[
@@ -1603,7 +1603,7 @@
   ]},
   {"file":
    "award-teardown-a.md",
-   "hash":"4b750e463d",
+   "hash":"h4b750e463d",
    "tags":[
    "s233","read","build","idea","stack","sites","claims","level"
   ],"sections":[
@@ -1622,7 +1622,7 @@
   ]},
   {"file":
    "award-teardown-b.md",
-   "hash":"013ec7bd97",
+   "hash":"h013ec7bd97",
    "tags":[
    "s233","product","pages","read","sites","claims","idea","awards"
   ],"sections":[
@@ -1640,7 +1640,7 @@
   ]},
   {"file":
    "award-teardown-c.md",
-   "hash":"ba5adbf4a8",
+   "hash":"hba5adbf4a8",
    "tags":[
    "pages","loaded","seen","scroll","list","sites","canvas","idea"
   ],"sections":[
@@ -1658,7 +1658,7 @@
   ]},
   {"file":
    "award-techniques.md",
-   "hash":"3a59f7801b",
+   "hash":"h3a59f7801b",
    "tags":[
    "done","scene","page","scroll","beat","judgment","text","frame"
   ],"sections":[
@@ -1682,7 +1682,7 @@
   ]},
   {"file":
    "brand-and-art-direction.md",
-   "hash":"0b90341375",
+   "hash":"h0b90341375",
    "tags":[
    "brand","icons","page","rules","type","briefing","colour","guidelines"
   ],"sections":[
@@ -1701,7 +1701,7 @@
   ]},
   {"file":
    "brand-design-references.md",
-   "hash":"bf969ff3d1",
+   "hash":"hbf969ff3d1",
    "tags":[
    "type","brand","reference","client","colour","site","page","arabic"
   ],"sections":[
@@ -1719,7 +1719,7 @@
   ]},
   {"file":
    "build-choice.md",
-   "hash":"3baca0a64c",
+   "hash":"h3baca0a64c",
    "tags":[
    "page","host","build","check","client","plan","platform","wordpress"
   ],"sections":[
@@ -1738,7 +1738,7 @@
   ]},
   {"file":
    "colour-modes-and-status.md",
-   "hash":"b0de695276",
+   "hash":"hb0de695276",
    "tags":[
    "colour","brand","text","error","tokens","contrast","modes","pair"
   ],"sections":[
@@ -1751,7 +1751,7 @@
   ]},
   {"file":
    "colour-tokens-oklch.md",
-   "hash":"817ad361db",
+   "hash":"h817ad361db",
    "tags":[
    "colour","oklch","steps","brand","light","tokens","judgment",
    "contrast"
@@ -1766,7 +1766,7 @@
   ]},
   {"file":
    "consent-and-data-layer.md",
-   "hash":"2df0df9a95",
+   "hash":"h2df0df9a95",
    "tags":[
    "page","consent","banner","data","default","tags","denied","storage"
   ],"sections":[
@@ -1781,7 +1781,7 @@
   ]},
   {"file":
    "consent-and-trust-design.md",
-   "hash":"6faecc95ca",
+   "hash":"h6faecc95ca",
    "tags":[
    "rejecting","banner","page","data","compliance","consent","accepting",
    "first"
@@ -1800,7 +1800,7 @@
   ]},
   {"file":
    "cro-page-design.md",
-   "hash":"57a56050d9",
+   "hash":"h57a56050d9",
    "tags":[
    "page","fails","judgment","client","holds","action","forms","lines"
   ],"sections":[
@@ -1820,7 +1820,7 @@
   ]},
   {"file":
    "delivery-pipeline-policy.md",
-   "hash":"229b5e7921",
+   "hash":"h229b5e7921",
    "tags":[
    "environments","previews","host","secrets","keys","build","client",
    "owner"
@@ -1834,7 +1834,7 @@
   ]},
   {"file":
    "design-system-and-tokens.md",
-   "hash":"367ca87c20",
+   "hash":"h367ca87c20",
    "tags":[
    "tokens","component","judgment","page","arabic","colours","rules",
    "type"
@@ -1853,7 +1853,7 @@
   ]},
   {"file":
    "dmarc-reports.md",
-   "hash":"c90d870edd",
+   "hash":"hc90d870edd",
    "tags":[
    "domain","reports","mail","records","rejected","read","list","policy"
   ],"sections":[
@@ -1870,7 +1870,7 @@
   ]},
   {"file":
    "dmarc-rollout-and-reports.md",
-   "hash":"0c48c29ce9",
+   "hash":"h0c48c29ce9",
    "tags":[
    "report","domain","policy","dkim","dmarc","record","results","pass"
   ],"sections":[
@@ -1884,7 +1884,7 @@
   ]},
   {"file":
    "email-authentication.md",
-   "hash":"6aaf9358bb",
+   "hash":"h6aaf9358bb",
    "tags":[
    "domain","dmarc","dkim","record","gmail","report","none","s31200"
   ],"sections":[
@@ -1899,7 +1899,7 @@
   ]},
   {"file":
    "form-spam-controls.md",
-   "hash":"5e6520d86e",
+   "hash":"h5e6520d86e",
    "tags":[
    "form","rejected","spam","submission","token","challenge","fields",
    "judgment"
@@ -1914,7 +1914,7 @@
   ]},
   {"file":
    "frontend-feasibility.md",
-   "hash":"ee4569e31e",
+   "hash":"hee4569e31e",
    "tags":[
    "page","budget","scripts","reading","build","hard","never","plan"
   ],"sections":[
@@ -1931,7 +1931,7 @@
   ]},
   {"file":
    "gsap-to-open-map.md",
-   "hash":"bdef45c9fa",
+   "hash":"hbdef45c9fa",
    "tags":[
    "gsap","motion","effect","page","scroll","keep","open","rebuild"
   ],"sections":[
@@ -1945,7 +1945,7 @@
   ]},
   {"file":
    "gulf-commerce.md",
-   "hash":"10f03136ff",
+   "hash":"h10f03136ff",
    "tags":[
    "orders","pages","payments","checkout","confirmed","product","lists",
    "show"
@@ -1962,7 +1962,7 @@
   ]},
   {"file":
    "headless-and-spa.md",
-   "hash":"ad9e4da7b4",
+   "hash":"had9e4da7b4",
    "tags":[
    "page","html","client","rendering","judgment","script","server",
    "components"
@@ -1980,7 +1980,7 @@
   ]},
   {"file":
    "html-css-foundations.md",
-   "hash":"50792e4647",
+   "hash":"h50792e4647",
    "tags":[
    "page","judgment","layer","styles","text","content","media","give"
   ],"sections":[
@@ -1998,7 +1998,7 @@
   ]},
   {"file":
    "locale-routing-and-i18n.md",
-   "hash":"bc5f1e1cf2",
+   "hash":"hbc5f1e1cf2",
    "tags":[
    "arabic","page","language","judgment","english","same","form","s46114"
   ],"sections":[
@@ -2012,7 +2012,7 @@
   ]},
   {"file":
    "media-and-fonts.md",
-   "hash":"1ad69391a7",
+   "hash":"h1ad69391a7",
    "tags":[
    "fonts","arabic","files","text","video","size","weight","latin"
   ],"sections":[
@@ -2027,7 +2027,7 @@
   ]},
   {"file":
    "motion-design.md",
-   "hash":"b88905cb70",
+   "hash":"hb88905cb70",
    "tags":[
    "motion","animation","page","judgment","never","transitions","scroll",
    "state"
@@ -2047,7 +2047,7 @@
   ]},
   {"file":
    "navigation-speed-and-field-data.md",
-   "hash":"23d7b9672a",
+   "hash":"h23d7b9672a",
    "tags":[
    "pages","prerender","field","load","judgment","never","rules","s46117"
   ],"sections":[
@@ -2059,7 +2059,7 @@
   ]},
   {"file":
    "never-ship-may-bend.md",
-   "hash":"3fe4a87f91",
+   "hash":"h3fe4a87f91",
    "tags":[
    "bend","page","line","list","client","first","reason","client's"
   ],"sections":[
@@ -2075,7 +2075,7 @@
   ]},
   {"file":
    "open-motion-stack.md",
-   "hash":"cf63d40caa",
+   "hash":"hcf63d40caa",
    "tags":[
    "scroll","page","s212","react","motion","scene","sections","animated"
   ],"sections":[
@@ -2087,7 +2087,7 @@
   ]},
   {"file":
    "page-patterns-from-teardown.md",
-   "hash":"9beb1556c4",
+   "hash":"h9beb1556c4",
    "tags":[
    "page","done","tool","arabic","cards","links","sticky","button"
   ],"sections":[
@@ -2099,7 +2099,7 @@
   ]},
   {"file":
    "performance-budget.md",
-   "hash":"e34f152eff",
+   "hash":"he34f152eff",
    "tags":[
    "budget","page","first","judgment","loads","data","build","field"
   ],"sections":[
@@ -2117,7 +2117,7 @@
   ]},
   {"file":
    "platform-limits.md",
-   "hash":"be866b2fba",
+   "hash":"hbe866b2fba",
    "tags":[
    "page","plan","limits","locale","read","month","bucket","request"
   ],"sections":[
@@ -2131,7 +2131,7 @@
   ]},
   {"file":
    "premium-brand-sites.md",
-   "hash":"def1935ad2",
+   "hash":"hdef1935ad2",
    "tags":[
    "scene","sites","take","brand","never","page","first","premium"
   ],"sections":[
@@ -2145,7 +2145,7 @@
   ]},
   {"file":
    "prerender-and-passkeys.md",
-   "hash":"dcbe9a41cd",
+   "hash":"hdcbe9a41cd",
    "tags":[
    "page","prerender","visit","loads","passkey","data","shows","site"
   ],"sections":[
@@ -2158,7 +2158,7 @@
   ]},
   {"file":
    "rejection-codes.md",
-   "hash":"56e3656357",
+   "hash":"h56e3656357",
    "tags":[
    "codes","dkim","dmarc","domain","gmail","permanent","cause","lists"
   ],"sections":[
@@ -2171,7 +2171,7 @@
   ]},
   {"file":
    "responsive-layout.md",
-   "hash":"f030d45357",
+   "hash":"hf030d45357",
    "tags":[
    "phone","judgment","container","layout","page","queries","content",
    "size"
@@ -2190,7 +2190,7 @@
   ]},
   {"file":
    "scene-craft-techniques.md",
-   "hash":"526e6a3093",
+   "hash":"h526e6a3093",
    "tags":[
    "pages","done","tool","scene","text","canvas","tier","first"
   ],"sections":[
@@ -2203,7 +2203,7 @@
   ]},
   {"file":
    "scene-fallbacks-and-rtl.md",
-   "hash":"81385a0dca",
+   "hash":"h81385a0dca",
    "tags":[
    "scene","arabic","judgment","never","test","webgl","first","poster"
   ],"sections":[
@@ -2218,7 +2218,7 @@
   ]},
   {"file":
    "scroll-and-frame-budgets.md",
-   "hash":"cab7a399b3",
+   "hash":"hcab7a399b3",
    "tags":[
    "trace","frame","layout","scroll","shows","budgets","block","frames"
   ],"sections":[
@@ -2234,7 +2234,7 @@
   ]},
   {"file":
    "security-basics.md",
-   "hash":"3fcc8d7902",
+   "hash":"h3fcc8d7902",
    "tags":[
    "scripts","form","site","headers","judgment","code","data","every"
   ],"sections":[
@@ -2250,7 +2250,7 @@
   ]},
   {"file":
    "server-side-and-dedup.md",
-   "hash":"584f6467dc",
+   "hash":"h584f6467dc",
    "tags":[
    "events","server","browser","google","conversions","sends","test",
    "measurement"
@@ -2266,7 +2266,7 @@
   ]},
   {"file":
    "staging-and-rollback.md",
-   "hash":"d00a7b3f32",
+   "hash":"hd00a7b3f32",
    "tags":[
    "staging","site","copy","release","test","build","change","data"
   ],"sections":[
@@ -2280,7 +2280,7 @@
   ]},
   {"file":
    "structured-data-redirects.md",
-   "hash":"5ecc2d8264",
+   "hash":"h5ecc2d8264",
    "tags":[
    "page","redirect","urls","canonicals","every","judgment","rule",
    "crawl"
@@ -2299,7 +2299,7 @@
   ]},
   {"file":
    "studied-sites.md",
-   "hash":"ee03a355f4",
+   "hash":"hee03a355f4",
    "tags":[
    "open","first","studies","decisions","decide","hero","patterns",
    "sites"
@@ -2316,7 +2316,7 @@
   ]},
   {"file":
    "style-materials.md",
-   "hash":"da509e330a",
+   "hash":"hda509e330a",
    "tags":[
    "materials","page","colour","motion","texture","type","image","client"
   ],"sections":[
@@ -2334,7 +2334,7 @@
   ]},
   {"file":
    "token-governance.md",
-   "hash":"26f3526b4f",
+   "hash":"h26f3526b4f",
    "tags":[
    "token","file","design","change","pages","value","review","versions"
   ],"sections":[
@@ -2348,7 +2348,7 @@
   ]},
   {"file":
    "ux-writing-and-content.md",
-   "hash":"e397be711a",
+   "hash":"he397be711a",
    "tags":[
    "arabic","page","words","text","judgment","content","buttons",
    "writing"
@@ -2368,7 +2368,7 @@
   ]},
   {"file":
    "video-led-pages.md",
-   "hash":"33a84619b2",
+   "hash":"h33a84619b2",
    "tags":[
    "video","loops","stills","renders","clips","done","frame","phone"
   ],"sections":[
@@ -2383,7 +2383,7 @@
  {"dir":"library/bar","files":[
   {"file":
    "atlas-eleken-2.md",
-   "hash":"fb04202e2c",
+   "hash":"hfb04202e2c",
    "tags":[
    "phone","colour","cards","type","product","score","screen","beats"
   ],"sections":[
@@ -2410,7 +2410,7 @@
   ]},
   {"file":
    "atlas-eleken.md",
-   "hash":"fc2eda337f",
+   "hash":"hfc2eda337f",
    "tags":[
    "colour","phone","type","score","beats","source","concept","stands"
   ],"sections":[
@@ -2439,7 +2439,7 @@
   ]},
   {"file":
    "atlas-findings.md",
-   "hash":"f929348f29",
+   "hash":"hf929348f29",
    "tags":[
    "tiers","joyco","tools","page","endless","press","real","stripe"
   ],"sections":[
@@ -2454,7 +2454,7 @@
   ]},
   {"file":
    "atlas-lapa-2.md",
-   "hash":"d06afe51e6",
+   "hash":"hd06afe51e6",
    "tags":[
    "colour","phone","type","lapa","score","source","beats","concept"
   ],"sections":[
@@ -2484,7 +2484,7 @@
   ]},
   {"file":
    "atlas-lapa-3.md",
-   "hash":"867fc4e6e9",
+   "hash":"h867fc4e6e9",
    "tags":[
    "lapa","pages","colour","phone","studio","wordmark","domains",
    "portfolio"
@@ -2498,7 +2498,7 @@
   ]},
   {"file":
    "atlas-lapa.md",
-   "hash":"19fbaf9f28",
+   "hash":"h19fbaf9f28",
    "tags":[
    "cards","phone","colour","lapa","type","score","source","beats"
   ],"sections":[
@@ -2527,7 +2527,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1cc296a133",
+   "hash":"h1cc296a133",
    "tags":[
    "atlas","lapa","part","eleken","site","tiers","entries","exemplars"
   ],"sections":[
@@ -2535,7 +2535,7 @@
   ]},
   {"file":
    "showcase-study.md",
-   "hash":"c2d626d981",
+   "hash":"hc2d626d981",
    "tags":[
    "type","dark","product","technique","first","screen","sites","grid"
   ],"sections":[
@@ -2549,7 +2549,7 @@
  {"dir":"library/craft","files":[
   {"file":
    "3d-gaussian-splats.md",
-   "hash":"571ed6b248",
+   "hash":"h571ed6b248",
    "tags":[
    "splat","file","spark","room","import","page","phone","renderers"
   ],"sections":[
@@ -2564,7 +2564,7 @@
   ]},
   {"file":
    "3d-gltf-animation.md",
-   "hash":"e8e9ecd8b3",
+   "hash":"he8e9ecd8b3",
    "tags":[
    "clips","play","judgment","model","load","mixer","frame","gltf"
   ],"sections":[
@@ -2574,7 +2574,7 @@
   ]},
   {"file":
    "3d-gltf-assets.md",
-   "hash":"f6d3ef1361",
+   "hash":"hf6d3ef1361",
    "tags":[
    "model","const","gltf","licence","assets","haven","load","poly"
   ],"sections":[
@@ -2589,7 +2589,7 @@
   ]},
   {"file":
    "3d-materials.md",
-   "hash":"0b43f4e8c9",
+   "hash":"h0b43f4e8c9",
    "tags":[
    "roughness","metal","color","clearcoat","environment","glass",
    "materials","meshstandardmaterial"
@@ -2605,7 +2605,7 @@
   ]},
   {"file":
    "3d-object-craft.md",
-   "hash":"5d6cda71b2",
+   "hash":"h5d6cda71b2",
    "tags":[
    "model","object","client's","flat","ground","picture","supplied",
    "building"
@@ -2621,7 +2621,7 @@
   ]},
   {"file":
    "3d-performance-tier.md",
-   "hash":"295bc155d8",
+   "hash":"h295bc155d8",
    "tags":[
    "tier","const","three","math","pixels","phone","poster","s39216"
   ],"sections":[
@@ -2636,7 +2636,7 @@
   ]},
   {"file":
    "3d-portrait-fit.md",
-   "hash":"2a570e9274",
+   "hash":"h2a570e9274",
    "tags":[
    "band","portrait","copy","object","camera","const","phone","text"
   ],"sections":[
@@ -2651,7 +2651,7 @@
   ]},
   {"file":
    "3d-poster-fallback.md",
-   "hash":"9cf25f5d44",
+   "hash":"h9cf25f5d44",
    "tags":[
    "poster","canvas","still","software","await","live","media","aspect"
   ],"sections":[
@@ -2666,7 +2666,7 @@
   ]},
   {"file":
    "3d-postprocessing.md",
-   "hash":"91d8008e2b",
+   "hash":"h91d8008e2b",
    "tags":[
    "grain","composer","bloom","vignette","renderer","antialias","camera",
    "depth"
@@ -2683,7 +2683,7 @@
   ]},
   {"file":
    "3d-product-screens.md",
-   "hash":"d78d820cf3",
+   "hash":"hd78d820cf3",
    "tags":[
    "screens","phone","device","screenshot","width","anisotropy","camera",
    "const"
@@ -2699,7 +2699,7 @@
   ]},
   {"file":
    "3d-scroll-scene.md",
-   "hash":"a7336cc662",
+   "hash":"ha7336cc662",
    "tags":[
    "panels","scroll","camera","canvas","position","render","section",
    "code"
@@ -2716,7 +2716,7 @@
   ]},
   {"file":
    "3d-showcase-patterns.md",
-   "hash":"0722edacf2",
+   "hash":"h0722edacf2",
    "tags":[
    "demo","cards","open","phone","blur","book","glass","rgba"
   ],"sections":[
@@ -2732,7 +2732,7 @@
   ]},
   {"file":
    "3d-studio-look.md",
-   "hash":"482b84ac1e",
+   "hash":"h482b84ac1e",
    "tags":[
    "floor","objects","shadows","blurred","judgment","scene","tone","code"
   ],"sections":[
@@ -2747,7 +2747,7 @@
   ]},
   {"file":
    "art-ordering.md",
-   "hash":"3a66ac5a13",
+   "hash":"h3a66ac5a13",
    "tags":[
    "picture","plan","file","model","layers","ordering","make","generated"
   ],"sections":[
@@ -2765,7 +2765,7 @@
   ]},
   {"file":
    "cap-a11y.md",
-   "hash":"3488a5bf9d",
+   "hash":"h3488a5bf9d",
    "tags":[
    "reduced","motion","full","media","avif","link","none","rules"
   ],"sections":[
@@ -2787,7 +2787,7 @@
   ]},
   {"file":
    "cap-aiux.md",
-   "hash":"14ebcacaff",
+   "hash":"h14ebcacaff",
    "tags":[
    "streaming","text","parts","lines","lives","real","arabic","events"
   ],"sections":[
@@ -2808,7 +2808,7 @@
   ]},
   {"file":
    "cap-blender-export.md",
-   "hash":"dfec0472a1",
+   "hash":"hdfec0472a1",
    "tags":[
    "model","poster","budgets","build","ktx2","ships","textures",
    "compressed"
@@ -2821,7 +2821,7 @@
   ]},
   {"file":
    "cap-blender-model.md",
-   "hash":"7e79aee2e6",
+   "hash":"h7e79aee2e6",
    "tags":[
    "model","source","product","stills","check","shot","client's","file"
   ],"sections":[
@@ -2832,7 +2832,7 @@
   ]},
   {"file":
    "cap-camera.md",
-   "hash":"e1f5bf19ac",
+   "hash":"he1f5bf19ac",
    "tags":[
    "camera","chapters","copy","object","light","never","theatre","focus"
   ],"sections":[
@@ -2852,7 +2852,7 @@
   ]},
   {"file":
    "cap-depth.md",
-   "hash":"dc9bad740d",
+   "hash":"hdc9bad740d",
    "tags":[
    "depth","camera","plates","plate","light","moves","scene","lamp"
   ],"sections":[
@@ -2870,7 +2870,7 @@
   ]},
   {"file":
    "cap-domgl.md",
-   "hash":"34d6dcc487",
+   "hash":"h34d6dcc487",
    "tags":[
    "scroll","rect","hero","images","canvas","read","plane","three"
   ],"sections":[
@@ -2890,7 +2890,7 @@
   ]},
   {"file":
    "cap-gpgpu-assemble.md",
-   "hash":"9636681174",
+   "hash":"h9636681174",
    "tags":[
    "picture","points","canvas","particles","real","recipe","capture",
    "look"
@@ -2904,7 +2904,7 @@
   ]},
   {"file":
    "cap-gpgpu-field.md",
-   "hash":"20a58e7984",
+   "hash":"h20a58e7984",
    "tags":[
    "vec3","field","lighting","pointer","displacement","instance",
    "objects","texture"
@@ -2922,7 +2922,7 @@
   ]},
   {"file":
    "cap-gpgpu.md",
-   "hash":"7f81e95336",
+   "hash":"h7f81e95336",
    "tags":[
    "targets","points","noise","tier","float","poster","seed","high"
   ],"sections":[
@@ -2941,7 +2941,7 @@
   ]},
   {"file":
    "cap-imagery.md",
-   "hash":"4bc925e5b9",
+   "hash":"h4bc925e5b9",
    "tags":[
    "page","looks","slot","generated","real","grain","crop","prompt"
   ],"sections":[
@@ -2960,7 +2960,7 @@
   ]},
   {"file":
    "cap-kinetic.md",
-   "hash":"03eb65fd02",
+   "hash":"h03eb65fd02",
    "tags":[
    "words","page","width","line","lens","rows","never","text"
   ],"sections":[
@@ -2980,7 +2980,7 @@
   ]},
   {"file":
    "cap-layoutsys.md",
-   "hash":"610a087cda",
+   "hash":"h610a087cda",
    "tags":[
    "lines","letter","glass","light","width","fonts","cursor","keep"
   ],"sections":[
@@ -2999,7 +2999,7 @@
   ]},
   {"file":
    "cap-micro.md",
-   "hash":"870fb80cbe",
+   "hash":"h870fb80cbe",
    "tags":[
    "hover","press","every","change","colour","light","name","rules"
   ],"sections":[
@@ -3026,7 +3026,7 @@
   ]},
   {"file":
    "cap-perf.md",
-   "hash":"e1f637e989",
+   "hash":"he1f637e989",
    "tags":[
    "canvas","poster","frames","pixels","tier","first","three",
    "environment"
@@ -3047,7 +3047,7 @@
   ]},
   {"file":
    "cap-physics.md",
-   "hash":"d3e7d94628",
+   "hash":"hd3e7d94628",
    "tags":[
    "bodies","step","cards","pile","pages","motion","every","pointer"
   ],"sections":[
@@ -3070,7 +3070,7 @@
   ]},
   {"file":
    "cap-scrollseq-webcodecs.md",
-   "hash":"3a7ac86a3e",
+   "hash":"h3a7ac86a3e",
    "tags":[
    "chunks","frame","seek","page","scroll","videodecoder","codec",
    "isconfigsupported"
@@ -3086,7 +3086,7 @@
   ]},
   {"file":
    "cap-scrollseq.md",
-   "hash":"77d6556c91",
+   "hash":"h77d6556c91",
    "tags":[
    "frames","frame","video","phone","avif","render","scroll","seeked"
   ],"sections":[
@@ -3105,7 +3105,7 @@
   ]},
   {"file":
    "cap-shaders.md",
-   "hash":"50beb32dc0",
+   "hash":"h50beb32dc0",
    "tags":[
    "screen","real","scroll","fluid","pointer","phone","poster","glass"
   ],"sections":[
@@ -3124,7 +3124,7 @@
   ]},
   {"file":
    "cap-transitions-routers.md",
-   "hash":"4b30277df2",
+   "hash":"h4b30277df2",
    "tags":[
    "page","routers","canvas","scene","astro","audio","document","enter"
   ],"sections":[
@@ -3139,7 +3139,7 @@
   ]},
   {"file":
    "cap-transitions.md",
-   "hash":"2d79ab7f19",
+   "hash":"h2d79ab7f19",
    "tags":[
    "page","canvas","router","site","camera","model","scene","world"
   ],"sections":[
@@ -3156,7 +3156,7 @@
   ]},
   {"file":
    "css-anchor-positioning.md",
-   "hash":"52065f0e7d",
+   "hash":"h52065f0e7d",
    "tags":[
    "menus","popover","anchor","trigger","button","edge","opens",
    "position-area"
@@ -3171,7 +3171,7 @@
   ]},
   {"file":
    "css-sizing-text.md",
-   "hash":"ac16769852",
+   "hash":"hac16769852",
    "tags":[
    "panel","height","line","none","balance","interpolate-size","s41123",
    "edge"
@@ -3185,7 +3185,7 @@
   ]},
   {"file":
    "gpu-studio.md",
-   "hash":"52b85c54d1",
+   "hash":"h52b85c54d1",
    "tags":[
    "picture","plan","blender","renders","shots","site","assets","need"
   ],"sections":[
@@ -3204,7 +3204,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"56eb32e5dc",
+   "hash":"h56eb32e5dc",
    "tags":[
    "read","starter","page","scroll","type","hero","model","motion"
   ],"sections":[
@@ -3218,7 +3218,7 @@
   ]},
   {"file":
    "layout-beats.md",
-   "hash":"8c6eb5088f",
+   "hash":"h8c6eb5088f",
    "tags":[
    "beat","section","screens","dark","page","columns","hero","quote"
   ],"sections":[
@@ -3233,7 +3233,7 @@
   ]},
   {"file":
    "layout-bidi.md",
-   "hash":"d497b04d34",
+   "hash":"hd497b04d34",
    "tags":[
    "arabic","html","mirroring","unicode-bidi","brackets","isolate","lang",
    "latin"
@@ -3250,7 +3250,7 @@
   ]},
   {"file":
    "layout-motion.md",
-   "hash":"902a8cf35e",
+   "hash":"h902a8cf35e",
    "tags":[
    "motion","animation-timeline","entry","height","pinned",
    "animation-range","opacity","position"
@@ -3268,7 +3268,7 @@
   ]},
   {"file":
    "layout-phone.md",
-   "hash":"65946c794d",
+   "hash":"h65946c794d",
    "tags":[
    "phone","audit","beat","button","crop","line","screen","sticky"
   ],"sections":[
@@ -3283,7 +3283,7 @@
   ]},
   {"file":
    "layout-screens.md",
-   "hash":"74842ae3c7",
+   "hash":"h74842ae3c7",
    "tags":[
    "cropped","screens","calc","frame","framed","scrubbed","text","html"
   ],"sections":[
@@ -3300,7 +3300,7 @@
   ]},
   {"file":
    "layout-states.md",
-   "hash":"f586f70651",
+   "hash":"hf586f70651",
    "tags":[
    "hover","ring","buttons","links","pressed","arrow","b-bg","background"
   ],"sections":[
@@ -3314,7 +3314,7 @@
   ]},
   {"file":
    "layout-techniques.md",
-   "hash":"a7ac8dfdcd",
+   "hash":"ha7ac8dfdcd",
    "tags":[
    "wipes","cards","ground","area","chapter","colour","grain","mesh"
   ],"sections":[
@@ -3329,7 +3329,7 @@
   ]},
   {"file":
    "layout-tokens.md",
-   "hash":"fff10949f2",
+   "hash":"hfff10949f2",
    "tags":[
    "clamp","display","sizes","grid","pebble","pitch","section","appwrite"
   ],"sections":[
@@ -3346,7 +3346,7 @@
   ]},
   {"file":
    "layout-type-signature.md",
-   "hash":"81c3ff6893",
+   "hash":"h81c3ff6893",
    "tags":[
    "serif","accent","wordmark","word","draws","face","font-weight",
    "accent-word"
@@ -3365,7 +3365,7 @@
   ]},
   {"file":
    "licence-traps.md",
-   "hash":"78d9bc5dab",
+   "hash":"h78d9bc5dab",
    "tags":[
    "licence","read","tools","work","code","terms","allows","client"
   ],"sections":[
@@ -3377,7 +3377,7 @@
   ]},
   {"file":
    "review-loop.md",
-   "hash":"694d975f3b",
+   "hash":"h694d975f3b",
    "tags":[
    "round","films","page","reference","premium","builds","check",
    "critique"
@@ -3395,7 +3395,7 @@
   ]},
   {"file":
    "spatial-starter.md",
-   "hash":"a602cb9403",
+   "hash":"ha602cb9403",
    "tags":[
    "page","scene","build","model","stops","subject","first","motion"
   ],"sections":[
@@ -3409,7 +3409,7 @@
   ]},
   {"file":
    "study-set-3d.md",
-   "hash":"ddc03c070b",
+   "hash":"hddc03c070b",
    "tags":[
    "sound","shader","nearest","scroll","recipe","audio","authored",
    "agent"
@@ -3426,7 +3426,7 @@
   ]},
   {"file":
    "study-set-art.md",
-   "hash":"c05a9a6fad",
+   "hash":"hc05a9a6fad",
    "tags":[
    "loops","page","checks","nearest","video","hero","canvas","generated"
   ],"sections":[
@@ -3441,7 +3441,7 @@
   ]},
   {"file":
    "study-set-type.md",
-   "hash":"af52aa129c",
+   "hash":"haf52aa129c",
    "tags":[
    "type","recipe","film","nearest","page","checked","idea","script"
   ],"sections":[
@@ -3454,7 +3454,7 @@
   ]},
   {"file":
    "study-set.md",
-   "hash":"a8f3e720da",
+   "hash":"ha8f3e720da",
    "tags":[
    "agency-scale","weekend","sites","grade","study-set-3d",
    "study-set-art","ordering","study-set-type"
@@ -3470,7 +3470,7 @@
   ]},
   {"file":
    "svg-for-sites.md",
-   "hash":"34c448c7f7",
+   "hash":"h34c448c7f7",
    "tags":[
    "judgment","path","gradient","icon","never","text","filter","keep"
   ],"sections":[
@@ -3490,7 +3490,7 @@
  {"dir":"library/f4","files":[
   {"file":
    "ai-features.md",
-   "hash":"15e1460419",
+   "hash":"h15e1460419",
    "tags":[
    "answer","model","prompt","tool","client","questions","streaming",
    "assistants"
@@ -3506,7 +3506,7 @@
   ]},
   {"file":
    "api-and-webhooks.md",
-   "hash":"8af7e93409",
+   "hash":"h8af7e93409",
    "tags":[
    "calls","trap","body","event","request","form","order","read"
   ],"sections":[
@@ -3522,7 +3522,7 @@
   ]},
   {"file":
    "astro-and-svelte.md",
-   "hash":"034943942e",
+   "hash":"h034943942e",
    "tags":[
    "client","content","page","server","islands","astro","components",
    "rendering"
@@ -3537,7 +3537,7 @@
   ]},
   {"file":
    "auth.md",
-   "hash":"6b8f954c2f",
+   "hash":"h6b8f954c2f",
    "tags":[
    "accounts","login","sessions","passkeys","passwords","judgment","pass",
    "rule"
@@ -3555,7 +3555,7 @@
   ]},
   {"file":
    "build-tools.md",
-   "hash":"41831ceaf8",
+   "hash":"h41831ceaf8",
    "tags":[
    "build","vite","dependencies","trap","secrets","file","import",
    "install"
@@ -3571,7 +3571,7 @@
   ]},
   {"file":
    "email-templates.md",
-   "hash":"3ca72cc611",
+   "hash":"h3ca72cc611",
    "tags":[
    "client","html","email","mail","sends","domain","mjml","text"
   ],"sections":[
@@ -3585,7 +3585,7 @@
   ]},
   {"file":
    "engineering-build-to-handoff.md",
-   "hash":"8474a5b03a",
+   "hash":"h8474a5b03a",
    "tags":[
    "build","tests","done","note","brief","list","client","data"
   ],"sections":[
@@ -3601,7 +3601,7 @@
   ]},
   {"file":
    "file-upload.md",
-   "hash":"4d4ae0c857",
+   "hash":"h4d4ae0c857",
    "tags":[
    "file","s45700","upload","checks","limits","form","storage","name"
   ],"sections":[
@@ -3614,7 +3614,7 @@
   ]},
   {"file":
    "headless-cms-modelling.md",
-   "hash":"c614d43acc",
+   "hash":"hc614d43acc",
    "tags":[
    "page","publishing","fields","editors","content","arabic","trap",
    "types"
@@ -3630,7 +3630,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"9d56f2caba",
+   "hash":"h9d56f2caba",
    "tags":[
    "read","site","file","theme","unit","brief","check","testing"
   ],"sections":[
@@ -3643,7 +3643,7 @@
   ]},
   {"file":
    "modern-css.md",
-   "hash":"ff08e3dc30",
+   "hash":"hff08e3dc30",
    "tags":[
    "layers","component","containers","inside","card","rule","support",
    "nesting"
@@ -3661,7 +3661,7 @@
   ]},
   {"file":
    "pwa-and-offline.md",
-   "hash":"6f5a9c0c3f",
+   "hash":"h6f5a9c0c3f",
    "tags":[
    "workers","pages","caching","offline","cache","service","site",
    "install"
@@ -3677,7 +3677,7 @@
   ]},
   {"file":
    "react-and-nextjs.md",
-   "hash":"f8fb81e7e7",
+   "hash":"hf8fb81e7e7",
    "tags":[
    "component","server","caching","data","next","page","client","read"
   ],"sections":[
@@ -3693,7 +3693,7 @@
   ]},
   {"file":
    "rimal-order-webhook-email.md",
-   "hash":"56037293ee",
+   "hash":"h56037293ee",
    "tags":[
    "order","email","store","sends","events","webhook","client","code"
   ],"sections":[
@@ -3710,7 +3710,7 @@
   ]},
   {"file":
    "safina-booking-app-engineering.md",
-   "hash":"5ab7a227ae",
+   "hash":"h5ab7a227ae",
    "tags":[
    "booking","guests","seat","check-in","payment","deposit","need",
    "offline"
@@ -3729,7 +3729,7 @@
   ]},
   {"file":
    "serverless-and-databases.md",
-   "hash":"cba83d64ec",
+   "hash":"hcba83d64ec",
    "tags":[
    "policy","database","functions","fits","table","data","every","grants"
   ],"sections":[
@@ -3743,7 +3743,7 @@
   ]},
   {"file":
    "shopify-liquid-hydrogen.md",
-   "hash":"abab7a7984",
+   "hash":"habab7a7984",
    "tags":[
    "theme","sections","blocks","trap","liquid","shopify","hydrogen",
    "checks"
@@ -3758,7 +3758,7 @@
   ]},
   {"file":
    "testing-and-ci.md",
-   "hash":"b884b2e34a",
+   "hash":"hb884b2e34a",
    "tags":[
    "testing","playwright","sites","workflow","checks","end-to-end",
    "point","rule"
@@ -3775,7 +3775,7 @@
   ]},
   {"file":
    "typescript-for-sites.md",
-   "hash":"65bf63968a",
+   "hash":"h65bf63968a",
    "tags":[
    "types","build","checks","script","files","judgment","schema","strict"
   ],"sections":[
@@ -3788,7 +3788,7 @@
   ]},
   {"file":
    "wordpress-theme-code.md",
-   "hash":"f89266d8a4",
+   "hash":"hf89266d8a4",
    "tags":[
    "block","theme","wordpress","custom","json","nonce","versions","post"
   ],"sections":[
@@ -3803,7 +3803,7 @@
  {"dir":"library/floor","files":[
   {"file":
    "automotive.md",
-   "hash":"2ac6839d58",
+   "hash":"h2ac6839d58",
    "tags":[
    "phone","offer","cards","buttons","menu","model","scroll","search"
   ],"sections":[
@@ -3817,7 +3817,7 @@
   ]},
   {"file":
    "beauty-salons.md",
-   "hash":"370970e8ea",
+   "hash":"h370970e8ea",
    "tags":[
    "booking","phone","product","shops","menu","button","first","links"
   ],"sections":[
@@ -3831,7 +3831,7 @@
   ]},
   {"file":
    "construction.md",
-   "hash":"4950b484c2",
+   "hash":"h4950b484c2",
    "tags":[
    "phone","project","menu","desktop","logo","cards","dark","motion"
   ],"sections":[
@@ -3844,7 +3844,7 @@
   ]},
   {"file":
    "consultancy.md",
-   "hash":"72c04d0b42",
+   "hash":"h72c04d0b42",
    "tags":[
    "lime","phone","buttons","line","dark","desktop","figures","motion"
   ],"sections":[
@@ -3857,7 +3857,7 @@
   ]},
   {"file":
    "consumer-2.md",
-   "hash":"39a7dfa290",
+   "hash":"h39a7dfa290",
    "tags":[
    "colour","product","button","first","motion","load","screen","white"
   ],"sections":[
@@ -3871,7 +3871,7 @@
   ]},
   {"file":
    "consumer.md",
-   "hash":"4c84af2cfb",
+   "hash":"h4c84af2cfb",
    "tags":[
    "button","product","first","links","film","motion","page","cards"
   ],"sections":[
@@ -3884,7 +3884,7 @@
   ]},
   {"file":
    "education.md",
-   "hash":"1014d1d2d3",
+   "hash":"h1014d1d2d3",
    "tags":[
    "buttons","links","menu","card","phone","film","first","load"
   ],"sections":[
@@ -3898,7 +3898,7 @@
   ]},
   {"file":
    "events.md",
-   "hash":"5e3b287e27",
+   "hash":"h5e3b287e27",
    "tags":[
    "page","events","date","motion","sites","first","contact","mark"
   ],"sections":[
@@ -3912,7 +3912,7 @@
   ]},
   {"file":
    "fashion-jewellery.md",
-   "hash":"511c2b89be",
+   "hash":"h511c2b89be",
    "tags":[
    "phone","gifts","screen","desktop","footer","load","motion",
    "photographs"
@@ -3926,7 +3926,7 @@
   ]},
   {"file":
    "finance.md",
-   "hash":"cbc96e2187",
+   "hash":"hcbc96e2187",
    "tags":[
    "phone","card","load","screen","white","business","colour","motion"
   ],"sections":[
@@ -3939,7 +3939,7 @@
   ]},
   {"file":
    "fitness-wellness.md",
-   "hash":"7dc49b36bd",
+   "hash":"h7dc49b36bd",
    "tags":[
    "club","phone","button","menu","motion","type","book","films"
   ],"sections":[
@@ -3953,7 +3953,7 @@
   ]},
   {"file":
    "food-drink.md",
-   "hash":"733ae20896",
+   "hash":"h733ae20896",
    "tags":[
    "button","first","colour","menus","motion","page","order","text"
   ],"sections":[
@@ -3968,7 +3968,7 @@
   ]},
   {"file":
    "guidelines-automotive.md",
-   "hash":"a5b0326515",
+   "hash":"ha5b0326515",
    "tags":[
    "sites","gate","page-capture","turo","price","rivian","showing",
    "every"
@@ -3978,7 +3978,7 @@
   ]},
   {"file":
    "guidelines-beauty-salons.md",
-   "hash":"219cfbf9a4",
+   "hash":"h219cfbf9a4",
    "tags":[
    "gate","sites","pallmallbarbers","picture","ayasalon","booking",
    "blindbarber","colour"
@@ -3988,7 +3988,7 @@
   ]},
   {"file":
    "guidelines-construction.md",
-   "hash":"144263f579",
+   "hash":"h144263f579",
    "tags":[
    "site","arup","gate","laingorourke","alec","page-capture","phone",
    "picture"
@@ -3998,7 +3998,7 @@
   ]},
   {"file":
    "guidelines-consultancy.md",
-   "hash":"461f6d5cfa",
+   "hash":"h461f6d5cfa",
    "tags":[
    "gate","sites","kearney","ideo","phone","picture","content","face"
   ],"sections":[
@@ -4007,7 +4007,7 @@
   ]},
   {"file":
    "guidelines-consumer.md",
-   "hash":"46f3fb48a8",
+   "hash":"h46f3fb48a8",
    "tags":[
    "gate","sites","product","page-capture","polene-paris","picture",
    "arcteryx","card"
@@ -4017,7 +4017,7 @@
   ]},
   {"file":
    "guidelines-education.md",
-   "hash":"764f0ba2e9",
+   "hash":"h764f0ba2e9",
    "tags":[
    "gate","lewagon","sites","page-capture","hyperisland","nyuad",
    "buttons","content"
@@ -4027,7 +4027,7 @@
   ]},
   {"file":
    "guidelines-events.md",
-   "hash":"a39271ff95",
+   "hash":"ha39271ff95",
    "tags":[
    "gate","sites","events","jongjeonglee","offforum","wedding",
    "c2montreal","film"
@@ -4037,7 +4037,7 @@
   ]},
   {"file":
    "guidelines-fashion-jewellery.md",
-   "hash":"36f954a830",
+   "hash":"h36f954a830",
    "tags":[
    "gate","sites","mejuri","ounass","picture","tiffany","phone","colour"
   ],"sections":[
@@ -4046,7 +4046,7 @@
   ]},
   {"file":
    "guidelines-finance.md",
-   "hash":"22120439d0",
+   "hash":"h22120439d0",
    "tags":[
    "gate","sites","wise","stripe","page-capture","ziina","action","sits"
   ],"sections":[
@@ -4055,7 +4055,7 @@
   ]},
   {"file":
    "guidelines-fitness-wellness.md",
-   "hash":"f596660bc5",
+   "hash":"hf596660bc5",
    "tags":[
    "gate","remedyplace","sites","equinox","page-capture","first","never",
    "picture"
@@ -4065,7 +4065,7 @@
   ]},
   {"file":
    "guidelines-food-drink.md",
-   "hash":"b39799da7f",
+   "hash":"hb39799da7f",
    "tags":[
    "gate","sites","page-capture","content","thunderbuns","casamalka",
    "page","back"
@@ -4075,7 +4075,7 @@
   ]},
   {"file":
    "guidelines-general.md",
-   "hash":"c24173c9e9",
+   "hash":"hc24173c9e9",
    "tags":[
    "site","gate","picture","page-capture","phone","every","button",
    "first"
@@ -4095,7 +4095,7 @@
   ]},
   {"file":
    "guidelines-hardware.md",
-   "hash":"4a275f2d6e",
+   "hash":"h4a275f2d6e",
    "tags":[
    "gate","sites","nothing","page","seasats","tech","daylightcomputer",
    "picture"
@@ -4105,7 +4105,7 @@
   ]},
   {"file":
    "guidelines-health.md",
-   "hash":"b65b1c7e45",
+   "hash":"hb65b1c7e45",
    "tags":[
    "gate","sites","first","page","asktia","health","page-capture",
    "parsleyhealth"
@@ -4115,7 +4115,7 @@
   ]},
   {"file":
    "guidelines-home-services.md",
-   "hash":"a8c70f015f",
+   "hash":"ha8c70f015f",
    "tags":[
    "gate","sites","orkin","button","fantasticservices","page-capture",
    "phone","bellhop"
@@ -4125,7 +4125,7 @@
   ]},
   {"file":
    "guidelines-hotels-hospitality.md",
-   "hash":"e78d606a8a",
+   "hash":"he78d606a8a",
    "tags":[
    "gate","sites","jumeirah","editionhotels","page-capture","language",
    "checked","colour"
@@ -4135,7 +4135,7 @@
   ]},
   {"file":
    "guidelines-industrial.md",
-   "hash":"dd56b3e186",
+   "hash":"hdd56b3e186",
    "tags":[
    "gate","sites","hilti","mcmaster","first","page-capture","product",
    "step"
@@ -4145,7 +4145,7 @@
   ]},
   {"file":
    "guidelines-interiors-architecture.md",
-   "hash":"a7f9b65c65",
+   "hash":"ha7f9b65c65",
    "tags":[
    "gate","sites","phone","picture","pictures","study","colour","files"
   ],"sections":[
@@ -4154,7 +4154,7 @@
   ]},
   {"file":
    "guidelines-law.md",
-   "hash":"4c499d81c4",
+   "hash":"h4c499d81c4",
    "tags":[
    "gate","sites","alhlaw","podhurst","page-capture","bicklawllp",
    "button","phone"
@@ -4164,7 +4164,7 @@
   ]},
   {"file":
    "guidelines-logistics.md",
-   "hash":"0f500ee70b",
+   "hash":"h0f500ee70b",
    "tags":[
    "gate","sites","dpworld","flexport","project44","layout",
    "page-capture","picture"
@@ -4174,7 +4174,7 @@
   ]},
   {"file":
    "guidelines-property.md",
-   "hash":"395b614284",
+   "hash":"h395b614284",
    "tags":[
    "gate","sites","agentfrank","compass","first","picture","page-capture",
    "property"
@@ -4184,7 +4184,7 @@
   ]},
   {"file":
    "guidelines-software.md",
-   "hash":"a277ea4263",
+   "hash":"ha277ea4263",
    "tags":[
    "gate","sites","baseten","page-capture","voiceflow","action","content",
    "customer"
@@ -4194,7 +4194,7 @@
   ]},
   {"file":
    "guidelines-travel-tourism.md",
-   "hash":"bdeb44f7e8",
+   "hash":"hbdeb44f7e8",
    "tags":[
    "gate","intrepidtravel","sites","study","carries","files","floor",
    "layout"
@@ -4204,7 +4204,7 @@
   ]},
   {"file":
    "hardware.md",
-   "hash":"8ccd1d7373",
+   "hash":"h8ccd1d7373",
    "tags":[
    "pages","screen","menu","product","phone","button","first","motion"
   ],"sections":[
@@ -4218,7 +4218,7 @@
   ]},
   {"file":
    "health.md",
-   "hash":"09611ac7d3",
+   "hash":"h09611ac7d3",
    "tags":[
    "button","phone","colour","page","link","first","health","menus"
   ],"sections":[
@@ -4234,7 +4234,7 @@
   ]},
   {"file":
    "home-services.md",
-   "hash":"dd1d2a583e",
+   "hash":"hdd1d2a583e",
    "tags":[
    "button","phone","menu","review","book","service","cards","first"
   ],"sections":[
@@ -4248,7 +4248,7 @@
   ]},
   {"file":
    "hotels-hospitality.md",
-   "hash":"740fc56aab",
+   "hash":"h740fc56aab",
    "tags":[
    "film","phone","menu","reserve","button","paints","checked","colour"
   ],"sections":[
@@ -4262,7 +4262,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"6d9010ce38",
+   "hash":"h6d9010ce38",
    "tags":[
    "industrial","software","automotive","construction","consultancy",
    "consumer","education","events"
@@ -4272,7 +4272,7 @@
   ]},
   {"file":
    "industrial.md",
-   "hash":"be240c02b7",
+   "hash":"hbe240c02b7",
    "tags":[
    "phone","product","first","layout","links","speed","film","load"
   ],"sections":[
@@ -4285,7 +4285,7 @@
   ]},
   {"file":
    "interiors-architecture.md",
-   "hash":"f0d9afcb99",
+   "hash":"hf0d9afcb99",
    "tags":[
    "project","phone","desktop","motion","load","menu","pictures","words"
   ],"sections":[
@@ -4298,7 +4298,7 @@
   ]},
   {"file":
    "law.md",
-   "hash":"a89d601328",
+   "hash":"ha89d601328",
    "tags":[
    "phone","button","link","text","colour","first","video","practice"
   ],"sections":[
@@ -4312,7 +4312,7 @@
   ]},
   {"file":
    "logistics.md",
-   "hash":"6d90b9b89b",
+   "hash":"h6d90b9b89b",
    "tags":[
    "phone","screen","button","blue","colour","hero","load","photograph"
   ],"sections":[
@@ -4325,7 +4325,7 @@
   ]},
   {"file":
    "property.md",
-   "hash":"c91ec5709e",
+   "hash":"hc91ec5709e",
    "tags":[
    "linking","first","page","listings","phone","button","film","colour"
   ],"sections":[
@@ -4339,7 +4339,7 @@
   ]},
   {"file":
    "software-2.md",
-   "hash":"6affb7788d",
+   "hash":"h6affb7788d",
    "tags":[
    "black","headline","phone","first","product","colour","text","demo"
   ],"sections":[
@@ -4353,7 +4353,7 @@
   ]},
   {"file":
    "software-3.md",
-   "hash":"486ba6c760",
+   "hash":"h486ba6c760",
    "tags":[
    "page","white","button","bands","blue","headline","logo","phone"
   ],"sections":[
@@ -4367,7 +4367,7 @@
   ]},
   {"file":
    "software-4.md",
-   "hash":"0b8a0ee5a8",
+   "hash":"h0b8a0ee5a8",
    "tags":[
    "white","phone","button","band","page","dark","footer","product"
   ],"sections":[
@@ -4380,7 +4380,7 @@
   ]},
   {"file":
    "software.md",
-   "hash":"36cb98c588",
+   "hash":"h36cb98c588",
    "tags":[
    "button","product","first","screen","action","phone","headline","band"
   ],"sections":[
@@ -4393,7 +4393,7 @@
   ]},
   {"file":
    "travel-tourism.md",
-   "hash":"40360b2b9a",
+   "hash":"h40360b2b9a",
    "tags":[
    "card","phone","trip","search","hero","layout","load","menu"
   ],"sections":[
@@ -4409,7 +4409,7 @@
  {"dir":"library/j10","files":[
   {"file":
    "award-jury-model.md",
-   "hash":"66270e80dc",
+   "hash":"h66270e80dc",
    "tags":[
    "jury","sites","entered","read","page","first","gallery","award"
   ],"sections":[
@@ -4423,7 +4423,7 @@
   ]},
   {"file":
    "csp-and-hardening.md",
-   "hash":"359293bfd7",
+   "hash":"h359293bfd7",
    "tags":[
    "script","policy","header","hosts","nonce","none","pages","site"
   ],"sections":[
@@ -4439,7 +4439,7 @@
   ]},
   {"file":
    "edge-caching.md",
-   "hash":"98b65f55c1",
+   "hash":"h98b65f55c1",
    "tags":[
    "cache","rule","headers","pages","edge","caching","origin",
    "cloudflare"
@@ -4456,7 +4456,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"64abb5202c",
+   "hash":"h64abb5202c",
    "tags":[
    "read","brief","entry","file","quality","script","secrets",
    "award-jury-model"
@@ -4468,7 +4468,7 @@
   ]},
   {"file":
    "nakheel-gallery-entry.md",
-   "hash":"45db2cc31c",
+   "hash":"h45db2cc31c",
    "tags":[
    "entered","skip","idea","client","gallery","intro","site","brief"
   ],"sections":[
@@ -4481,7 +4481,7 @@
   ]},
   {"file":
    "screen-reader-tests.md",
-   "hash":"84c289e584",
+   "hash":"h84c289e584",
    "tags":[
    "nvda","reader","jaws","survey","page","pass","read","order"
   ],"sections":[
@@ -4496,7 +4496,7 @@
   ]},
   {"file":
    "secrets-and-config.md",
-   "hash":"f594688b78",
+   "hash":"hf594688b78",
    "tags":[
    "secrets","build","docker","scan","environments","keys","repository",
    "config"
@@ -4512,7 +4512,7 @@
   ]},
   {"file":
    "souq-launch-hardening.md",
-   "hash":"103a782bc3",
+   "hash":"h103a782bc3",
    "tags":[
    "page","hosts","account","public","shop","allowlist","cache","caching"
   ],"sections":[
@@ -4525,7 +4525,7 @@
   ]},
   {"file":
    "web-quality-to-handoff.md",
-   "hash":"ac0c28eba8",
+   "hash":"hac0c28eba8",
    "tags":[
    "headers","site","secrets","step","table","award","caching","host"
   ],"sections":[
@@ -4540,7 +4540,7 @@
  {"dir":"library/legal","files":[
   {"file":
    "cookies.md",
-   "hash":"6dc1566a67",
+   "hash":"h6dc1566a67",
    "tags":[
    "site","cookies","cookie","legal","name","page","sets","asks"
   ],"sections":[
@@ -4548,7 +4548,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"93c08e18a8",
+   "hash":"h93c08e18a8",
    "tags":[
    "pages","cookies","privacy","terms","build","client","legal","site"
   ],"sections":[
@@ -4556,7 +4556,7 @@
   ]},
   {"file":
    "privacy.md",
-   "hash":"4e434c45db",
+   "hash":"h4e434c45db",
    "tags":[
    "site","page","contact","e-mail","keep","legal","business","delete"
   ],"sections":[
@@ -4564,7 +4564,7 @@
   ]},
   {"file":
    "terms.md",
-   "hash":"d8b2ae9b6e",
+   "hash":"hd8b2ae9b6e",
    "tags":[
    "site","terms","legal","page","business","address","change","client"
   ],"sections":[
@@ -4574,7 +4574,7 @@
  {"dir":"library/m13","files":[
   {"file":
    "ar-and-model-viewer.md",
-   "hash":"ab1b0c9313",
+   "hash":"hab1b0c9313",
    "tags":[
    "model-viewer","viewer","pages","s11205","traps","button","look",
    "nears"
@@ -4589,7 +4589,7 @@
   ]},
   {"file":
    "example-gallery-sound.md",
-   "hash":"2038e75619",
+   "hash":"h2038e75619",
    "tags":[
    "sound","toggle","autoplay","body","cues","display","fixed","fluid"
   ],"sections":[
@@ -4598,7 +4598,7 @@
   ]},
   {"file":
    "example-showroom-ar.md",
-   "hash":"d047d21f7f",
+   "hash":"hd047d21f7f",
    "tags":[
    "model-viewer","page","room","majlis","photo","product","sofas",
    "arabic"
@@ -4608,7 +4608,7 @@
   ]},
   {"file":
    "fluid-type-and-fonts.md",
-   "hash":"39c832c794",
+   "hash":"h39c832c794",
    "tags":[
    "swap","clamp","text","block","display","fallback","fluid","judgment"
   ],"sections":[
@@ -4620,7 +4620,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"b9b0f4ecc7",
+   "hash":"hb9b0f4ecc7",
    "tags":[
    "index","choosing","client","data","quality","sound","traps","type"
   ],"sections":[
@@ -4628,7 +4628,7 @@
   ]},
   {"file":
    "js-modules-and-client-data.md",
-   "hash":"eb344230f1",
+   "hash":"heb344230f1",
    "tags":[
    "judgment","state","data","server","fetching","cache","call",
    "components"
@@ -4645,7 +4645,7 @@
   ]},
   {"file":
    "physics-on-the-web.md",
-   "hash":"64c1a34bd9",
+   "hash":"h64c1a34bd9",
    "tags":[
    "rapier","objects","bodies","engine","load","physics","steps","traps"
   ],"sections":[
@@ -4658,7 +4658,7 @@
   ]},
   {"file":
    "playbook-interactive-feature-to-handoff.md",
-   "hash":"cd4fb35f7c",
+   "hash":"hcd4fb35f7c",
    "tags":[
    "feature","weights","engineering","fallback","android","build","files",
    "playbook"
@@ -4670,7 +4670,7 @@
   ]},
   {"file":
    "technique-choice.md",
-   "hash":"e1b2ed3e2a",
+   "hash":"he1b2ed3e2a",
    "tags":[
    "rungs","fallback","frameworks","motion","traps","first","live",
    "never"
@@ -4683,7 +4683,7 @@
   ]},
   {"file":
    "web-audio.md",
-   "hash":"0077588248",
+   "hash":"h0077588248",
    "tags":[
    "sound","audio","click","cues","gain","names","rule","traps"
   ],"sections":[
@@ -4698,7 +4698,7 @@
  {"dir":"library/rich","files":[
   {"file":
    "accessibility-3d-motion.md",
-   "hash":"1a58d02295",
+   "hash":"h1a58d02295",
    "tags":[
    "canvas","button","label","motion","control","scene","colour","status"
   ],"sections":[
@@ -4716,7 +4716,7 @@
   ]},
   {"file":
    "field-measurement.md",
-   "hash":"06a4921612",
+   "hash":"h06a4921612",
    "tags":[
    "rung","frame","page","scene","beacon","first","send","visit"
   ],"sections":[
@@ -4733,7 +4733,7 @@
   ]},
   {"file":
    "fonts-arabic-english.md",
-   "hash":"4ada7af1bf",
+   "hash":"h4ada7af1bf",
    "tags":[
    "face","arabic","font","subset","fallbacks","page","swap","loading"
   ],"sections":[
@@ -4752,7 +4752,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0e7b1a6152",
+   "hash":"h0e7b1a6152",
    "tags":[
    "playbook","index","accessibility","accessibility-3d-motion","arabic",
    "budgets","configurator","english"
@@ -4761,7 +4761,7 @@
   ]},
   {"file":
    "loading-order.md",
-   "hash":"3e8a0ac698",
+   "hash":"h3e8a0ac698",
    "tags":[
    "scene","posters","loading","three","page","first","preload","module"
   ],"sections":[
@@ -4781,7 +4781,7 @@
   ]},
   {"file":
    "playbook-3d-configurator.md",
-   "hash":"3136daaeb5",
+   "hash":"h3136daaeb5",
    "tags":[
    "scene","model","rung","poster","price","site","client","configurator"
   ],"sections":[
@@ -4795,7 +4795,7 @@
   ]},
   {"file":
    "playbook-3d-menu.md",
-   "hash":"86c993eba7",
+   "hash":"h86c993eba7",
    "tags":[
    "dish","menu","scene","rung","allergens","link","page","photograph"
   ],"sections":[
@@ -4809,7 +4809,7 @@
   ]},
   {"file":
    "playbook-scroll-story.md",
-   "hash":"6f971faa9a",
+   "hash":"h6f971faa9a",
    "tags":[
    "chapters","story","page","scrolling","motion","scene","reveal",
    "action"
@@ -4824,7 +4824,7 @@
   ]},
   {"file":
    "search-visibility.md",
-   "hash":"7657bb84ff",
+   "hash":"h7657bb84ff",
    "tags":[
    "page","menu","scene","rendering","server","links","names","script"
   ],"sections":[
@@ -4842,7 +4842,7 @@
   ]},
   {"file":
    "threads-and-budgets.md",
-   "hash":"91602c191f",
+   "hash":"h91602c191f",
    "tags":[
    "scene","worker","frame","yield","built","pixels","ratio","calls"
   ],"sections":[
@@ -4862,7 +4862,7 @@
  {"dir":"library/tools","files":[
   {"file":
    "index.md",
-   "hash":"784ac73bbb",
+   "hash":"h784ac73bbb",
    "tags":[
    "site","tools","check","reads","page","preview","build","look"
   ],"sections":[
@@ -4874,7 +4874,7 @@
   ]},
   {"file":
    "install-allowlist.md",
-   "hash":"2302fb2d73",
+   "hash":"h2302fb2d73",
    "tags":[
    "version","package","name","install","json","list","packages",
    "refused"
@@ -4886,7 +4886,7 @@
   ]},
   {"file":
    "media-make.md",
-   "hash":"749e473cb6",
+   "hash":"h749e473cb6",
    "tags":[
    "attempt","plan","make","next","asset","client","first","never"
   ],"sections":[
@@ -4898,7 +4898,7 @@
   ]},
   {"file":
    "media-render.md",
-   "hash":"5f23e5faf5",
+   "hash":"h5f23e5faf5",
    "tags":[
    "shots","render","frames","files","model","final","next","piece"
   ],"sections":[
@@ -4911,7 +4911,7 @@
   ]},
   {"file":
    "shot-source.md",
-   "hash":"14b7dc781c",
+   "hash":"h14b7dc781c",
    "tags":[
    "shot","lighting","render","objects","model","camera","file",
    "position"
@@ -4926,7 +4926,7 @@
   ]},
   {"file":
    "site-check.md",
-   "hash":"beb4c55d00",
+   "hash":"hbeb4c55d00",
    "tags":[
    "check","film","page","preview","next","fails","widths","address"
   ],"sections":[
@@ -4939,7 +4939,7 @@
   ]},
   {"file":
    "site-look.md",
-   "hash":"9c122ea224",
+   "hash":"h9c122ea224",
    "tags":[
    "page","look","client's","facts","measured","next","preview","seen"
   ],"sections":[
@@ -4951,7 +4951,7 @@
   ]},
   {"file":
    "site-speed.md",
-   "hash":"1fb49dca09",
+   "hash":"h1fb49dca09",
    "tags":[
    "address","client","figure","http","next","read","service","site"
   ],"sections":[
@@ -4962,7 +4962,7 @@
   ]},
   {"file":
    "site-survey.md",
-   "hash":"ba795d5779",
+   "hash":"hba795d5779",
    "tags":[
    "read","pages","address","site","looking","profile","kind","language"
   ],"sections":[
@@ -4973,7 +4973,7 @@
   ]},
   {"file":
    "site-workspace.md",
-   "hash":"0bd80db746",
+   "hash":"h0bd80db746",
    "tags":[
    "files","build","next","install","preview","answer","names","path"
   ],"sections":[
@@ -4987,7 +4987,7 @@
   ]},
   {"file":
    "web-capture.md",
-   "hash":"bb814b13e3",
+   "hash":"hbb814b13e3",
    "tags":[
    "page","widths","call","sizes","capture","failed","file","phoneonly"
   ],"sections":[
@@ -4999,7 +4999,7 @@
   ]},
   {"file":
    "web-read.md",
-   "hash":"361825aefe",
+   "hash":"h361825aefe",
    "tags":[
    "page","read","crawl","addresses","text","call","site","status"
   ],"sections":[
@@ -5013,7 +5013,7 @@
  {"dir":"library/w1","files":[
   {"file":
    "3d-camera-and-picking.md",
-   "hash":"6259d898e7",
+   "hash":"h6259d898e7",
    "tags":[
    "three","const","camera","scroll","scene","rail","judgment","mesh"
   ],"sections":[
@@ -5029,7 +5029,7 @@
   ]},
   {"file":
    "3d-compression-2026.md",
-   "hash":"f7a52858b9",
+   "hash":"hf7a52858b9",
    "tags":[
    "compression","extension","file","judgment","modes","ratified","byte",
    "texture"
@@ -5046,7 +5046,7 @@
   ]},
   {"file":
    "3d-configurator-site.md",
-   "hash":"3c93342d7e",
+   "hash":"h3c93342d7e",
    "tags":[
    "price","enquiry","model","option","wheels","options","parts","build"
   ],"sections":[
@@ -5063,7 +5063,7 @@
   ]},
   {"file":
    "3d-engine-choice.md",
-   "hash":"70b2528958",
+   "hash":"h70b2528958",
    "tags":[
    "scene","engine","three","imports","canvas","const","asset","webgpu"
   ],"sections":[
@@ -5080,7 +5080,7 @@
   ]},
   {"file":
    "3d-gltf-pipeline.md",
-   "hash":"3faaccce7b",
+   "hash":"h3faaccce7b",
    "tags":[
    "meshopt","await","draco","model","material","const","ktx2","mesh"
   ],"sections":[
@@ -5096,7 +5096,7 @@
   ]},
   {"file":
    "3d-menu-site.md",
-   "hash":"539f49df6e",
+   "hash":"h539f49df6e",
    "tags":[
    "dish","model","menu","ordering","first","page","budget","list"
   ],"sections":[
@@ -5113,7 +5113,7 @@
   ]},
   {"file":
    "3d-post-and-budgets.md",
-   "hash":"0f0a06df05",
+   "hash":"h0f0a06df05",
    "tags":[
    "const","three","scene","renderer","composer","scale","calls","frame"
   ],"sections":[
@@ -5128,7 +5128,7 @@
   ]},
   {"file":
    "3d-r3f-patterns.md",
-   "hash":"061a97b89b",
+   "hash":"h061a97b89b",
    "tags":[
    "const","dishes","paint","config","scene","active","wheel","page"
   ],"sections":[
@@ -5143,7 +5143,7 @@
   ]},
   {"file":
    "3d-shaders-glsl-tsl.md",
-   "hash":"4dbd47f689",
+   "hash":"h4dbd47f689",
    "tags":[
    "three","const","renderer","scene","reveal","effects","material",
    "patch"
@@ -5159,7 +5159,7 @@
   ]},
   {"file":
    "3d-three-core.md",
-   "hash":"bb573d531b",
+   "hash":"hbb573d531b",
    "tags":[
    "three","scene","renderer","const","tiers","shadows","judgment",
    "rendered"
@@ -5178,7 +5178,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"4f4a7f3fb7",
+   "hash":"h4f4a7f3fb7",
    "tags":[
    "page","await","const","files","path","checked","window","console"
   ],"sections":[
@@ -5191,7 +5191,7 @@
   ]},
   {"file":
    "our-effects-library.md",
-   "hash":"a50902644b",
+   "hash":"ha50902644b",
    "tags":[
    "card","effects","still","client's","gallery","beams","show","tunnel"
   ],"sections":[
@@ -5202,7 +5202,7 @@
   ]},
   {"file":
    "repos-w1.md",
-   "hash":"37c669febe",
+   "hash":"h37c669febe",
    "tags":[
    "verdict","last","publish","licence","file","package","apache-2",
    "read"
@@ -5216,7 +5216,7 @@
   ]},
   {"file":
    "shadcn-base-layer.md",
-   "hash":"68c80056f4",
+   "hash":"h68c80056f4",
    "tags":[
    "notice","shadcn","component","library","site","allowed","build",
    "built"
@@ -5230,7 +5230,7 @@
  {"dir":"library/w2","files":[
   {"file":
    "css-scroll-vt.md",
-   "hash":"7e47abf4f8",
+   "hash":"h7e47abf4f8",
    "tags":[
    "page","animations","transitions","root","scroll","opacity","both",
    "element"
@@ -5245,7 +5245,7 @@
   ]},
   {"file":
    "cursor-micro.md",
-   "hash":"d5a1993d2b",
+   "hash":"hd5a1993d2b",
    "tags":[
    "hover","cursor","pointer","const","buttons","fine","page","press"
   ],"sections":[
@@ -5258,7 +5258,7 @@
   ]},
   {"file":
    "gsap-core.md",
-   "hash":"6e06284e5c",
+   "hash":"h6e06284e5c",
    "tags":[
    "gsap","page","reading","scroll","flip","scrolltrigger","scrub",
    "motion"
@@ -5276,7 +5276,7 @@
   ]},
   {"file":
    "gsap-plugins.md",
-   "hash":"31c51ddacd",
+   "hash":"h31c51ddacd",
    "tags":[
    "gsap","path","scroll","import","draws","plugins","draggable","twins"
   ],"sections":[
@@ -5289,7 +5289,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"653624b60f",
+   "hash":"h653624b60f",
    "tags":[
    "reading","scroll","transitions","file","gsap","motion","page","build"
   ],"sections":[
@@ -5297,7 +5297,7 @@
   ]},
   {"file":
    "open-twins.md",
-   "hash":"58a612222c",
+   "hash":"h58a612222c",
    "tags":[
    "scroll","motion","gsap","animate","beats","stagger","starting",
    "story"
@@ -5313,7 +5313,7 @@
   ]},
   {"file":
    "page-transitions.md",
-   "hash":"5f36e24691",
+   "hash":"h5f36e24691",
    "tags":[
    "page","transitions","astro","router","next","navigations","site",
    "sveltekit"
@@ -5328,7 +5328,7 @@
   ]},
   {"file":
    "playbook-case-study.md",
-   "hash":"077562d3f8",
+   "hash":"h077562d3f8",
    "tags":[
    "page","transitions","link","element","next","case","done","shared"
   ],"sections":[
@@ -5348,7 +5348,7 @@
   ]},
   {"file":
    "playbook-story-scroll.md",
-   "hash":"b134a2ba75",
+   "hash":"hb134a2ba75",
    "tags":[
    "page","beats","motion","scrolls","story","arabic","done","action"
   ],"sections":[
@@ -5369,7 +5369,7 @@
   ]},
   {"file":
    "repos-w2.md",
-   "hash":"5b45b76d79",
+   "hash":"h5b45b76d79",
    "tags":[
    "verdict","last","activity","gives","read","license","licence",
    "motion"
@@ -5385,7 +5385,7 @@
   ]},
   {"file":
    "rive-lottie.md",
-   "hash":"68f7f8af3a",
+   "hash":"h68f7f8af3a",
    "tags":[
    "rive","lottie","file","wasm","build","animated","loop","motion"
   ],"sections":[
@@ -5399,7 +5399,7 @@
   ]},
   {"file":
    "scroll-recipes.md",
-   "hash":"b30d415b44",
+   "hash":"hb30d415b44",
    "tags":[
    "gsap","scroll","panels","page","snap","track","stacked",
    "scrolltrigger"
@@ -5412,7 +5412,7 @@
   ]},
   {"file":
    "scroll-sequence.md",
-   "hash":"394067ab4a",
+   "hash":"h394067ab4a",
    "tags":[
    "frames","frame","canvas","load","scrolls","draw","const","sequence"
   ],"sections":[
@@ -5425,7 +5425,7 @@
   ]},
   {"file":
    "smooth-scroll.md",
-   "hash":"8623dd11fe",
+   "hash":"h8623dd11fe",
    "tags":[
    "scroll","page","read","scene","smooths","follows","anchors","never"
   ],"sections":[
@@ -5440,7 +5440,7 @@
   ]},
   {"file":
    "timing-easing.md",
-   "hash":"5001395172",
+   "hash":"h5001395172",
    "tags":[
    "spring","motion","duration","easing","linear","math","default",
    "ease-out"
@@ -5456,7 +5456,7 @@
   ]},
   {"file":
    "type-and-arabic.md",
-   "hash":"a8112be99c",
+   "hash":"ha8112be99c",
    "tags":[
    "word","arabic","splitting","line","heading","text","letters","span"
   ],"sections":[
@@ -5472,7 +5472,7 @@
  {"dir":"library/w3","files":[
   {"file":
    "bilingual-and-crawlable-rich-sites.md",
-   "hash":"f46d03eedd",
+   "hash":"hf46d03eedd",
    "tags":[
    "page","canvas","html","scene","text","arabic","language","sites"
   ],"sections":[
@@ -5489,7 +5489,7 @@
   ]},
   {"file":
    "first-frame-and-gates.md",
-   "hash":"f05615dd16",
+   "hash":"hf05615dd16",
    "tags":[
    "first","poster","scene","page","gates","frame","const","loaded"
   ],"sections":[
@@ -5510,7 +5510,7 @@
   ]},
   {"file":
    "food-and-hospitality-3d.md",
-   "hash":"0afb2d3a83",
+   "hash":"h0afb2d3a83",
    "tags":[
    "dish","three","scene","menu","photograph","canvas","const","current"
   ],"sections":[
@@ -5527,7 +5527,7 @@
   ]},
   {"file":
    "idea-patterns-from-the-best.md",
-   "hash":"1a15d3e82f",
+   "hash":"h1a15d3e82f",
    "tags":[
    "tier","costs","fits","sites","patterns","seen","trap","clients"
   ],"sections":[
@@ -5541,7 +5541,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"058ac34b66",
+   "hash":"h058ac34b66",
    "tags":[
    "read","site","library","page","launch","tools","configurator",
    "frameworks"
@@ -5554,7 +5554,7 @@
   ]},
   {"file":
    "playbook-3d-launch-or-story-site.md",
-   "hash":"7c0d0f7933",
+   "hash":"h7c0d0f7933",
    "tags":[
    "idea","scene","screens","object","poster","action","gate","done"
   ],"sections":[
@@ -5568,7 +5568,7 @@
   ]},
   {"file":
    "playbook-restaurant-3d-menu-site.md",
-   "hash":"fdce80ed18",
+   "hash":"hfdce80ed18",
    "tags":[
    "dishes","booking","first","model","menu","gate","done","hero"
   ],"sections":[
@@ -5582,7 +5582,7 @@
   ]},
   {"file":
    "playbook-showroom-configurator-site.md",
-   "hash":"75539b3479",
+   "hash":"h75539b3479",
    "tags":[
    "price","route","options","wheels","catalogue","option","phone",
    "configuration"
@@ -5597,7 +5597,7 @@
   ]},
   {"file":
    "playbook-studio-showcase-site.md",
-   "hash":"6a2191427a",
+   "hash":"h6a2191427a",
    "tags":[
    "page","case","studio","site","worked","home","layer","film"
   ],"sections":[
@@ -5611,7 +5611,7 @@
   ]},
   {"file":
    "playbook-tech-product-page.md",
-   "hash":"132f425b90",
+   "hash":"h132f425b90",
    "tags":[
    "product","loop","page","demo","flow","real","screen","explains"
   ],"sections":[
@@ -5625,7 +5625,7 @@
   ]},
   {"file":
    "probe-a-site.md",
-   "hash":"c3d68e369e",
+   "hash":"hc3d68e369e",
    "tags":[
    "site","page","const","await","probe","read","record","window"
   ],"sections":[
@@ -5640,7 +5640,7 @@
   ]},
   {"file":
    "recurring-stacks-by-site-kind.md",
-   "hash":"08d3a31b7c",
+   "hash":"h08d3a31b7c",
    "tags":[
    "scroll","page","site","default","engine","ideas","three","trap"
   ],"sections":[
@@ -5662,7 +5662,7 @@
   ]},
   {"file":
    "repos-w3.md",
-   "hash":"80f2c8f0c7",
+   "hash":"h80f2c8f0c7",
    "tags":[
    "licence","seen","verdicts","gives","latest","released","allowed",
    "commercial"
@@ -5708,7 +5708,7 @@
   ]},
   {"file":
    "showroom-and-configurator-choices.md",
-   "hash":"fb8e1f142e",
+   "hash":"hfb8e1f142e",
    "tags":[
    "route","part","wheels","scene","catalogue","price","options",
    "configurator"
@@ -5726,7 +5726,7 @@
   ]},
   {"file":
    "weight-ledger-from-teardowns.md",
-   "hash":"02ba55117b",
+   "hash":"h02ba55117b",
    "tags":[
    "page","site","rules","phone","budget","bytes","asset","ledger"
   ],"sections":[
@@ -5745,7 +5745,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "assess-client-site.md",
-   "hash":"f5e24f026a",
+   "hash":"hf5e24f026a",
    "tags":[
    "read","site","looked","page","finding","client","every","hosting"
   ],"sections":[
@@ -5762,7 +5762,7 @@
   ]},
   {"file":
    "automated-ux-checks.md",
-   "hash":"37e5d68e12",
+   "hash":"h37e5d68e12",
    "tags":[
    "checks","test","page","forms","site","links","path","change"
   ],"sections":[
@@ -5777,7 +5777,7 @@
   ]},
   {"file":
    "bilingual-rtl-pages.md",
-   "hash":"59b81ba828",
+   "hash":"h59b81ba828",
    "tags":[
    "arabic","pages","language","marks","fonts","mirror","text",
    "direction"
@@ -5792,7 +5792,7 @@
   ]},
   {"file":
    "brief-to-build.md",
-   "hash":"b47ab02cee",
+   "hash":"hb47ab02cee",
    "tags":[
    "pages","site","default","brand","hero","build","client","client's"
   ],"sections":[
@@ -5814,7 +5814,7 @@
   ]},
   {"file":
    "core-web-vitals.md",
-   "hash":"931e1361d2",
+   "hash":"h931e1361d2",
    "tags":[
    "first","load","field","pages","delay","part","byte","time"
   ],"sections":[
@@ -5836,7 +5836,7 @@
   ]},
   {"file":
    "design-to-dev-handoff.md",
-   "hash":"53eabe2c4d",
+   "hash":"h53eabe2c4d",
    "tags":[
    "review","spec","design","build","pack","acceptance","arabic","list"
   ],"sections":[
@@ -5851,7 +5851,7 @@
   ]},
   {"file":
    "domains-dns-hosting.md",
-   "hash":"58a4fcd84a",
+   "hash":"h58a4fcd84a",
    "tags":[
    "record","hosting","every","read","cname","domains","hsts","preload"
   ],"sections":[
@@ -5864,7 +5864,7 @@
   ]},
   {"file":
    "eight-widths.md",
-   "hash":"fddbe8c4db",
+   "hash":"hfddbe8c4db",
    "tags":[
    "width","every","page","pictures","look","judgment","layout","order"
   ],"sections":[
@@ -5879,7 +5879,7 @@
   ]},
   {"file":
    "first-screen-category-leader.md",
-   "hash":"0ed1ca15ab",
+   "hash":"h0ed1ca15ab",
    "tags":[
    "products","screen","headline","live","buttons","first","hero","lines"
   ],"sections":[
@@ -5897,7 +5897,7 @@
   ]},
   {"file":
    "forms-crm-whatsapp.md",
-   "hash":"1587588295",
+   "hash":"h1587588295",
    "tags":[
    "forms","whatsapp","enquiries","client","done","fields","message",
    "button"
@@ -5910,7 +5910,7 @@
   ]},
   {"file":
    "handover-notes.md",
-   "hash":"28d15b2e0e",
+   "hash":"h28d15b2e0e",
    "tags":[
    "notes","staff","page","build","client","steps","test","dates"
   ],"sections":[
@@ -5922,7 +5922,7 @@
   ]},
   {"file":
    "hero-first.md",
-   "hash":"f2378793e9",
+   "hash":"hf2378793e9",
    "tags":[
    "hero","reviewed","page","answers","first","idea","cold","headline"
   ],"sections":[
@@ -5939,7 +5939,7 @@
   ]},
   {"file":
    "host-and-domain-setup.md",
-   "hash":"f988ded96c",
+   "hash":"hf988ded96c",
    "tags":[
    "client","host","record","registrar","name","never","change","domain"
   ],"sections":[
@@ -5952,7 +5952,7 @@
   ]},
   {"file":
    "integrations-more.md",
-   "hash":"379298e401",
+   "hash":"h379298e401",
    "tags":[
    "client","test","pages","account","client's","chat","consented","live"
   ],"sections":[
@@ -5972,7 +5972,7 @@
   ]},
   {"file":
    "integrations.md",
-   "hash":"1b90553761",
+   "hash":"h1b90553761",
    "tags":[
    "read","clients","checkout","shopify","carts","judgment","needs",
    "never"
@@ -5986,7 +5986,7 @@
   ]},
   {"file":
    "iterate-from-data.md",
-   "hash":"eaf7888c2c",
+   "hash":"heaf7888c2c",
    "tags":[
    "data","read","recordings","tests","page","tools","drop","field"
   ],"sections":[
@@ -6001,7 +6001,7 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"7d109ad4b4",
+   "hash":"h7d109ad4b4",
    "tags":[
    "page","form","build","design","done","frameworks","spec","client"
   ],"sections":[
@@ -6015,7 +6015,7 @@
   ]},
   {"file":
    "measure-in-sandbox.md",
-   "hash":"4d3a67afd9",
+   "hash":"h4d3a67afd9",
    "tags":[
    "page","text","const","view","address","field","numbers","ratios"
   ],"sections":[
@@ -6025,7 +6025,7 @@
   ]},
   {"file":
    "monitor-and-maintain.md",
-   "hash":"f50ccd4578",
+   "hash":"hf50ccd4578",
    "tags":[
    "alert","test","events","sites","days","judgment","cause","change"
   ],"sections":[
@@ -6044,7 +6044,7 @@
   ]},
   {"file":
    "no-code-and-cms-builds.md",
-   "hash":"c573b30c3c",
+   "hash":"hc573b30c3c",
    "tags":[
    "pages","plan","editor","site","theme","limits","building","code"
   ],"sections":[
@@ -6059,7 +6059,7 @@
   ]},
   {"file":
    "no-dead-ends.md",
-   "hash":"bd1d5078cb",
+   "hash":"hbd1d5078cb",
    "tags":[
    "route","client","second","fails","step","date","same","never"
   ],"sections":[
@@ -6072,7 +6072,7 @@
   ]},
   {"file":
    "pre-launch-qa.md",
-   "hash":"ab3c0c1ea3",
+   "hash":"hab3c0c1ea3",
    "tags":[
    "page","tests","done","tracking","every","form","language","step"
   ],"sections":[
@@ -6086,7 +6086,7 @@
   ]},
   {"file":
    "present-design-decisions.md",
-   "hash":"da346b7449",
+   "hash":"hda346b7449",
    "tags":[
    "decisions","page","client","show","recommendation","record","design",
    "first"
@@ -6102,7 +6102,7 @@
   ]},
   {"file":
    "redesign-diagnostic.md",
-   "hash":"d8a9d202ae",
+   "hash":"hd8a9d202ae",
    "tags":[
    "platform","redesigned","done","repair","site","reasons","pages",
    "tested"
@@ -6116,7 +6116,7 @@
   ]},
   {"file":
    "scope-and-estimate.md",
-   "hash":"f0108fa376",
+   "hash":"hf0108fa376",
    "tags":[
    "hours","page","work","client","price","content","order","base"
   ],"sections":[
@@ -6135,7 +6135,7 @@
   ]},
   {"file":
    "shopify-store-setup.md",
-   "hash":"b97e2f19d4",
+   "hash":"hb97e2f19d4",
    "tags":[
    "theme","pages","markets","shopify","store","sections","checkout",
    "payments"
@@ -6152,7 +6152,7 @@
   ]},
   {"file":
    "site-audit-fix-list.md",
-   "hash":"445b416ba1",
+   "hash":"h445b416ba1",
    "tags":[
    "findings","pages","audit","cause","site","done","priority","read"
   ],"sections":[
@@ -6166,7 +6166,7 @@
   ]},
   {"file":
    "site-builders.md",
-   "hash":"5185ac45b2",
+   "hash":"h5185ac45b2",
    "tags":[
    "plan","pages","code","read","site","custom","platforms","limits"
   ],"sections":[
@@ -6187,7 +6187,7 @@
   ]},
   {"file":
    "site-migration-cutover.md",
-   "hash":"171023c99b",
+   "hash":"h171023c99b",
    "tags":[
    "site","times","client's","host","live","moves","redirect","client"
   ],"sections":[
@@ -6204,7 +6204,7 @@
   ]},
   {"file":
    "technical-seo-changes.md",
-   "hash":"74c607e1a7",
+   "hash":"h74c607e1a7",
    "tags":[
    "pages","canonicals","crawl","robots","redirects","change","staging",
    "links"
@@ -6219,7 +6219,7 @@
   ]},
   {"file":
    "tracking-implementation.md",
-   "hash":"115eb7e92b",
+   "hash":"h115eb7e92b",
    "tags":[
    "events","page","names","consent","click","test","tags","done"
   ],"sections":[
@@ -6234,7 +6234,7 @@
   ]},
   {"file":
    "user-research-and-usability.md",
-   "hash":"68af66e6a9",
+   "hash":"h68af66e6a9",
    "tags":[
    "visitors","task","blind","model","testing","findings","heuristics",
    "report"
@@ -6251,7 +6251,7 @@
   ]},
   {"file":
    "ux-architecture.md",
-   "hash":"e5f7d806b5",
+   "hash":"he5f7d806b5",
    "tags":[
    "page","flows","action","labels","test","tasks","tree","visitor"
   ],"sections":[
@@ -6267,7 +6267,7 @@
   ]},
   {"file":
    "vendor-control-slow-interaction.md",
-   "hash":"da17c69499",
+   "hash":"hda17c69499",
    "tags":[
    "field","script","page","recordings","demo","number","budget","cart"
   ],"sections":[
@@ -6280,7 +6280,7 @@
   ]},
   {"file":
    "vet-app-or-plugin.md",
-   "hash":"59a292ae48",
+   "hash":"h59a292ae48",
    "tags":[
    "plugin","code","accept","check","reject","script","support","tested"
   ],"sections":[
@@ -6293,7 +6293,7 @@
   ]},
   {"file":
    "whatsapp-lead-handoff.md",
-   "hash":"7d5b6407ca",
+   "hash":"h7d5b6407ca",
    "tags":[
    "whatsapp","page","form","judgment","button","lead","message","opt-in"
   ],"sections":[
@@ -6307,7 +6307,7 @@
   ]},
   {"file":
    "woocommerce-setup.md",
-   "hash":"095492c034",
+   "hash":"h095492c034",
    "tags":[
    "plugin","checkout","cart","page","order","payment","tested",
    "wordpress"
@@ -6322,7 +6322,7 @@
   ]},
   {"file":
    "wordpress-build-maintain.md",
-   "hash":"7c52afdd09",
+   "hash":"h7c52afdd09",
    "tags":[
    "plugins","site","staging","core","host","page","theme","updates"
   ],"sections":[
@@ -6340,7 +6340,7 @@
  {"dir":"templates","files":[
   {"file":
    "assessment-website.md",
-   "hash":"cf319ea412",
+   "hash":"hcf319ea412",
    "tags":[
    "read","yyyy-mm-dd","line","looked","signed","site","access",
    "assessed"
@@ -6350,7 +6350,7 @@
   ]},
   {"file":
    "qa-report.md",
-   "hash":"344af6750b",
+   "hash":"h344af6750b",
    "tags":[
    "result","yyyy-mm-dd","tested","links","check","evidence","defects",
    "columns"
@@ -6360,7 +6360,7 @@
   ]},
   {"file":
    "website-build.md",
-   "hash":"33a456e4d3",
+   "hash":"h33a456e4d3",
    "tags":[
    "round","yyyy-mm-dd","build","applicable","line","pages","review",
    "film"
@@ -6370,10 +6370,10 @@
   ]},
   {"file":
    "website-motion.md",
-   "hash":"c1c49187df",
+   "hash":"h1a98d96986",
    "tags":[
-   "concepts","motion","layers","yyyy-mm-dd","applies","approved","build",
-   "checks"
+   "concepts","motion","client","layers","move","yyyy-mm-dd","applies",
+   "approved"
   ],"sections":[
    [1,1,"Template: website-motion"]
   ]}
@@ -6381,7 +6381,7 @@
  {"dir":"templates/blender-products-starter","files":[
   {"file":
    "LICENCE.md",
-   "hash":"75fd395a8d",
+   "hash":"h75fd395a8d",
    "tags":[
    "scripts","models","public","ship","small","studio","blender","brand"
   ],"sections":[
@@ -6389,7 +6389,7 @@
   ]},
   {"file":
    "README.md",
-   "hash":"521fdb72b1",
+   "hash":"h521fdb72b1",
    "tags":[
    "name","products","model","poster","copy","devices","light","public"
   ],"sections":[
@@ -6399,7 +6399,7 @@
  {"dir":"templates/cap-aiux-starter","files":[
   {"file":
    "LICENCE.md",
-   "hash":"9c948a6f4f",
+   "hash":"h9c948a6f4f",
    "tags":[
    "file","font","page","assets","dependency","development","grain",
    "image"
@@ -6408,7 +6408,7 @@
   ]},
   {"file":
    "README.md",
-   "hash":"e1ac79d686",
+   "hash":"he1ac79d686",
    "tags":[
    "adapter","kinetic","mock","model","page","real","script","server"
   ],"sections":[
@@ -6420,7 +6420,7 @@
  {"dir":"templates/cap-camera-starter","files":[
   {"file":
    "README.md",
-   "hash":"264e6a5e6c",
+   "hash":"h264e6a5e6c",
    "tags":[
    "chapter","camera","objects","copy","public","stills","assets",
    "author"
@@ -6431,7 +6431,7 @@
  {"dir":"templates/cap-depth-starter","files":[
   {"file":
    "LICENCE.md",
-   "hash":"948879a7ef",
+   "hash":"h948879a7ef",
    "tags":[
    "fonts","rendered","blender","bundled","client's","committed",
    "installed","licences"
@@ -6440,7 +6440,7 @@
   ]},
   {"file":
    "README.md",
-   "hash":"1f61c6c6f1",
+   "hash":"h1f61c6c6f1",
    "tags":[
    "plates","site","depth","camera","check","focus","follows","look"
   ],"sections":[
@@ -6450,7 +6450,7 @@
  {"dir":"templates/cap-gpgpu-starter","files":[
   {"file":
    "README.md",
-   "hash":"84c3711075",
+   "hash":"h84c3711075",
    "tags":[
    "points","poster","public","word","brand","cap-gpgpu","capture",
    "colors"
@@ -6461,7 +6461,7 @@
  {"dir":"templates/cap-perf-starter","files":[
   {"file":
    "README.md",
-   "hash":"6c4a75ee41",
+   "hash":"h6c4a75ee41",
    "tags":[
    "first","scene","tier","poster","live","public","software",
    "environment"
@@ -6476,7 +6476,7 @@
  {"dir":"templates/cap-physics-starter","files":[
   {"file":
    "README.md",
-   "hash":"c1f335d3e6",
+   "hash":"hc1f335d3e6",
    "tags":[
    "pile-example","stand-in","build","buttons","copy","models","page",
    "pile"
@@ -6487,7 +6487,7 @@
  {"dir":"templates/cap-scrollseq-starter","files":[
   {"file":
    "LICENCE.md",
-   "hash":"2353fbea9f",
+   "hash":"h2353fbea9f",
    "tags":[
    "assets","built","come","filter","frames","free","grain","included"
   ],"sections":[
@@ -6495,7 +6495,7 @@
   ]},
   {"file":
    "README.md",
-   "hash":"e535d29f49",
+   "hash":"he535d29f49",
    "tags":[
    "frame","stills","avif","phone","beats","desk","ranges","scroll"
   ],"sections":[
@@ -6505,7 +6505,7 @@
  {"dir":"templates/cap-transitions-starter","files":[
   {"file":
    "LICENCE.md",
-   "hash":"9012ad4c32",
+   "hash":"h9012ad4c32",
    "tags":[
    "models","licence","project","public","carry","code","fonts","grain"
   ],"sections":[
@@ -6513,7 +6513,7 @@
   ]},
   {"file":
    "README.md",
-   "hash":"d139da098f",
+   "hash":"hd139da098f",
    "tags":[
    "page","model","router","station","built","camera","canvas",
    "cap-transitions"
@@ -6524,7 +6524,7 @@
  {"dir":"templates/domgl-starter","files":[
   {"file":
    "LICENCE.md",
-   "hash":"49b6a4e8f2",
+   "hash":"h49b6a4e8f2",
    "tags":[
    "assets","bundled","come","generated","grain","image's","images",
    "libraries"
@@ -6533,7 +6533,7 @@
   ]},
   {"file":
    "README.md",
-   "hash":"feb952316b",
+   "hash":"hfeb952316b",
    "tags":[
    "site","copy","every","fallback","files","folder","image","images"
   ],"sections":[
@@ -6543,7 +6543,7 @@
  {"dir":"templates/imagery-starter","files":[
   {"file":
    "LICENCE.md",
-   "hash":"b4bf8ef8b0",
+   "hash":"hb4bf8ef8b0",
    "tags":[
    "asset","generates","agent","code","copy","demo","fictional","font"
   ],"sections":[
@@ -6551,7 +6551,7 @@
   ]},
   {"file":
    "README.md",
-   "hash":"d7eab26e23",
+   "hash":"hd7eab26e23",
    "tags":[
    "look","assets","check","copy","generated","make","photographs",
    "slots"
@@ -6562,7 +6562,7 @@
  {"dir":"templates/imagery-starter/assets/generated","files":[
   {"file":
    "README.md",
-   "hash":"078c828849",
+   "hash":"h078c828849",
    "tags":[
    "photographs","slots","apart","file","finished","folder","generated",
    "git-ignored"
@@ -6573,7 +6573,7 @@
  {"dir":"templates/kinetic-starter","files":[
   {"file":
    "LICENCE.md",
-   "hash":"d8f2ea5865",
+   "hash":"hd8f2ea5865",
    "tags":[
    "public","fraunces","axes","fonts","fontsource-variable","generated",
    "roboto-flex","variable"
@@ -6582,7 +6582,7 @@
   ]},
   {"file":
    "README.md",
-   "hash":"c8122a4200",
+   "hash":"hc8122a4200",
    "tags":[
    "wall","font","site","type","assets","every","generated","motion"
   ],"sections":[
@@ -6594,7 +6594,7 @@
  {"dir":"templates/micro-starter","files":[
   {"file":
    "LICENCE.md",
-   "hash":"4af6eb5eef",
+   "hash":"h4af6eb5eef",
    "tags":[
    "starter","work","font","free","reuse","file","licence","shipped"
   ],"sections":[
@@ -6602,7 +6602,7 @@
   ]},
   {"file":
    "README.md",
-   "hash":"6b712bfa82",
+   "hash":"h6b712bfa82",
    "tags":[
    "form","site","brief","checks","live","brand","client's","copy"
   ],"sections":[
@@ -6616,7 +6616,7 @@
  {"dir":"templates/spatial-starter","files":[
   {"file":
    "README.md",
-   "hash":"27ed089fa7",
+   "hash":"h27ed089fa7",
    "tags":[
    "model","motion","scroll","copy","public","scene","build","lighting"
   ],"sections":[

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3f4c7ebd1d",
+   "hash":"h3f4c7ebd1d",
    "tags":[
    "planning","read","shot","playbooks","films","every","generated",
    "attempts"
@@ -22,7 +22,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"783cd239d1",
+   "hash":"h783cd239d1",
    "tags":[
    "supports","https","tier","title","published","publisher","retrieved",
    "wikipedia"
@@ -59,7 +59,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"b0729e1dc4",
+   "hash":"hb0729e1dc4",
    "tags":[
    "plans","shot","model","cost","finishing","frame","length","line"
   ],"sections":[
@@ -76,7 +76,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"8eca81f24f",
+   "hash":"h8eca81f24f",
    "tags":[
    "plan","check","dates","packs","rules","uae-market","arabic","fits"
   ],"sections":[
@@ -95,7 +95,7 @@
  {"dir":"checklists","files":[
   {"file":
    "plan-check.md",
-   "hash":"72e3f9b4dc",
+   "hash":"h72e3f9b4dc",
    "tags":[
    "evidence","every","rows","plan","rights","item","route","score"
   ],"sections":[
@@ -111,7 +111,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-production-plan.md",
-   "hash":"e24cc7f228",
+   "hash":"he24cc7f228",
    "tags":[
    "filmed","vertical","evidence","hook","line","owner","technician",
    "titles"
@@ -134,7 +134,7 @@
   ]},
   {"file":
    "rimal-production-plan.md",
-   "hash":"0c085571d3",
+   "hash":"h0c085571d3",
    "tags":[
    "layla","filmed","evidence","line","roaster","signed","pour","titles"
   ],"sections":[
@@ -156,7 +156,7 @@
   ]},
   {"file":
    "tharwa-production-plan.md",
-   "hash":"2b53da57ef",
+   "hash":"h2b53da57ef",
    "tags":[
    "date","call","books","evidence","filing","square","hessa","layout"
   ],"sections":[
@@ -180,7 +180,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "angle-and-meaning.md",
-   "hash":"a78828dabd",
+   "hash":"ha78828dabd",
    "tags":[
    "shot","size","looking","angle","line","close-up","medium","camera"
   ],"sections":[
@@ -198,7 +198,7 @@
   ]},
   {"file":
    "camera-and-lens-language.md",
-   "hash":"06146feff6",
+   "hash":"h06146feff6",
    "tags":[
    "lens","judgment","sensor","frame","look","shot","depth","focus"
   ],"sections":[
@@ -219,7 +219,7 @@
   ]},
   {"file":
    "durations-and-versions.md",
-   "hash":"3b746b2873",
+   "hash":"h3b746b2873",
    "tags":[
    "shot","seconds","plan","first","judgment","length","files","read"
   ],"sections":[
@@ -240,7 +240,7 @@
   ]},
   {"file":
    "format-and-look.md",
-   "hash":"c9a02476d6",
+   "hash":"hc9a02476d6",
    "tags":[
    "look","frame","degrees","light","rate","shots","judgment","motion"
   ],"sections":[
@@ -261,7 +261,7 @@
   ]},
   {"file":
    "frame-rate-arithmetic.md",
-   "hash":"9128c0e5fa",
+   "hash":"h9128c0e5fa",
    "tags":[
    "rate","frames","frame","arithmetic","runtime","played","conform",
    "every"
@@ -275,7 +275,7 @@
   ]},
   {"file":
    "light-design.md",
-   "hash":"5505650adb",
+   "hash":"h5505650adb",
    "tags":[
    "light","faces","shadows","window","colour","ratio","source","warm"
   ],"sections":[
@@ -296,7 +296,7 @@
   ]},
   {"file":
    "short-film-concepts.md",
-   "hash":"c17ccddfd9",
+   "hash":"hc17ccddfd9",
    "tags":[
    "turn","first","seconds","three","beat","face","idea","brand"
   ],"sections":[
@@ -308,7 +308,7 @@
   ]},
   {"file":
    "studio-standards.md",
-   "hash":"e89e515531",
+   "hash":"he89e515531",
    "tags":[
    "plan","gates","film","cinema","evidence","judgment","made","every"
   ],"sections":[
@@ -327,7 +327,7 @@
   ]},
   {"file":
    "takes-and-attempt-budget.md",
-   "hash":"340cbf7bef",
+   "hash":"h340cbf7bef",
    "tags":[
    "step","plan","attempt","shot","ceiling","class","second","takes"
   ],"sections":[
@@ -347,7 +347,7 @@
  {"dir":"library/m10","files":[
   {"file":
    "animation-planning.md",
-   "hash":"e04cfd8f44",
+   "hash":"he04cfd8f44",
    "tags":[
    "cost","seconds","animatic","animation","blender","characters","fits",
    "motion"
@@ -361,7 +361,7 @@
   ]},
   {"file":
    "chain-of-title.md",
-   "hash":"e841e1298d",
+   "hash":"he841e1298d",
    "tags":[
    "terms","film","date","file","owner","record","scope","table"
   ],"sections":[
@@ -373,7 +373,7 @@
   ]},
   {"file":
    "clearance-log.md",
-   "hash":"bdc3a4be07",
+   "hash":"hbdc3a4be07",
    "tags":[
    "item","reads","script","date","film","fits","list","pass"
   ],"sections":[
@@ -388,7 +388,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"fa38ecd72e",
+   "hash":"hfa38ecd72e",
    "tags":[
    "casting","sources","voice","brief","chain","choosing","clearance",
    "clearance-log-check"
@@ -401,7 +401,7 @@
   ]},
   {"file":
    "sector-plans.md",
-   "hash":"25be45d802",
+   "hash":"h25be45d802",
    "tags":[
    "rules","sector","route","claim","default","real","client's","plans"
   ],"sections":[
@@ -417,7 +417,7 @@
   ]},
   {"file":
    "voice-casting.md",
-   "hash":"38067ab69c",
+   "hash":"h38067ab69c",
    "tags":[
    "voice","direction","read","casting","pack","recording","brand","fits"
   ],"sections":[
@@ -431,7 +431,7 @@
  {"dir":"library/money-development","files":[
   {"file":
    "concept-pitch-and-test.md",
-   "hash":"746c7c6699",
+   "hash":"h746c7c6699",
    "tags":[
    "testing","film","idea","rules","fits","question","reading","cost"
   ],"sections":[
@@ -447,7 +447,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"c0c34c149b",
+   "hash":"hc0c34c149b",
    "tags":[
    "read","concept","treatment","look","schedule","sources","approved",
    "book"
@@ -460,7 +460,7 @@
   ]},
   {"file":
    "look-book.md",
-   "hash":"c6a46ebfff",
+   "hash":"hc6a46ebfff",
    "tags":[
    "book","generation","film","frames","look","rules","client's","frame"
   ],"sections":[
@@ -476,7 +476,7 @@
   ]},
   {"file":
    "playbook-develop-a-concept.md",
-   "hash":"43788b22cc",
+   "hash":"h43788b22cc",
    "tags":[
    "idea","client","brief","test","treatment","develop","film","fits"
   ],"sections":[
@@ -490,7 +490,7 @@
   ]},
   {"file":
    "schedule-and-float.md",
-   "hash":"e5c3c0e50d",
+   "hash":"he5c3c0e50d",
    "tags":[
    "dates","float","tasks","start","delivery","rules","permits","working"
   ],"sections":[
@@ -505,7 +505,7 @@
   ]},
   {"file":
    "treatment.md",
-   "hash":"1825517c84",
+   "hash":"h1825517c84",
    "tags":[
    "film","client","line","beat","rule","treatment","fits","alternatives"
   ],"sections":[
@@ -523,7 +523,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-disclosure.md",
-   "hash":"f2d60cfd0d",
+   "hash":"hf2d60cfd0d",
    "tags":[
    "label","synthetic","voice","face","files","generated","person",
    "client's"
@@ -532,7 +532,7 @@
   ]},
   {"file":
    "clear-a-track.md",
-   "hash":"62964a8928",
+   "hash":"h62964a8928",
    "tags":[
    "holder","song","recording","clear","replacement","writing","date",
    "agreed"
@@ -550,7 +550,7 @@
   ]},
   {"file":
    "compress-the-chain.md",
-   "hash":"6e87c8c137",
+   "hash":"h6e87c8c137",
    "tags":[
    "work","wait","date","days","steps","client","answer","hours"
   ],"sections":[
@@ -568,7 +568,7 @@
   ]},
   {"file":
    "design-coverage.md",
-   "hash":"f4263572ee",
+   "hash":"hf4263572ee",
    "tags":[
    "shot","close","film","scene","seconds","beats","every","line"
   ],"sections":[
@@ -588,7 +588,7 @@
   ]},
   {"file":
    "dialogue-and-action-coverage.md",
-   "hash":"283e6ede6b",
+   "hash":"h283e6ede6b",
    "tags":[
    "lines","shots","speakers","voice","action","close","mouth","rows"
   ],"sections":[
@@ -608,7 +608,7 @@
   ]},
   {"file":
    "plan-a-hero-film.md",
-   "hash":"8cf935acd9",
+   "hash":"h8cf935acd9",
    "tags":[
    "film","plan","shot","done","master","versions","estimate","first"
   ],"sections":[
@@ -628,7 +628,7 @@
   ]},
   {"file":
    "plan-a-multi-shot-action-film.md",
-   "hash":"222858af79",
+   "hash":"h222858af79",
    "tags":[
    "shots","plan","near","element","first","head","line","nine"
   ],"sections":[
@@ -647,7 +647,7 @@
   ]},
   {"file":
    "plan-the-deliverables.md",
-   "hash":"dc52084d14",
+   "hash":"hdc52084d14",
    "tags":[
    "plan","done","destinations","language","shot","every","file","piece"
   ],"sections":[
@@ -666,7 +666,7 @@
   ]},
   {"file":
    "previs-and-storyboard.md",
-   "hash":"45a7b6375f",
+   "hash":"h45a7b6375f",
    "tags":[
    "shot","rung","previs","moves","animatic","film","lens","plan"
   ],"sections":[
@@ -687,7 +687,7 @@
   ]},
   {"file":
    "qc-time-and-technical-rejection.md",
-   "hash":"3d86ec3a54",
+   "hash":"h3d86ec3a54",
    "tags":[
    "files","check","hours","approvals","fixed","loudness","time",
    "version"
@@ -707,7 +707,7 @@
   ]},
   {"file":
    "review-gates.md",
-   "hash":"52da89cb92",
+   "hash":"h52da89cb92",
    "tags":[
    "gates","rounds","attempt","date","shot","client","days","seconds"
   ],"sections":[
@@ -725,7 +725,7 @@
   ]},
   {"file":
    "scope-a-brief-to-the-estimate.md",
-   "hash":"089b82065b",
+   "hash":"h089b82065b",
    "tags":[
    "line","step","estimate","shot","editing","voice","rates","units"
   ],"sections":[
@@ -743,7 +743,7 @@
   ]},
   {"file":
    "write-the-production-plan.md",
-   "hash":"4984d1566e",
+   "hash":"h4984d1566e",
    "tags":[
    "plan","line","steps","shot","estimate","attempt","every","route"
   ],"sections":[
@@ -764,7 +764,7 @@
  {"dir":"templates","files":[
   {"file":
    "production-plan.md",
-   "hash":"7d525f1421",
+   "hash":"h7d525f1421",
    "tags":[
    "piece","plan","sheet","items","line","call","kind","steps"
   ],"sections":[
