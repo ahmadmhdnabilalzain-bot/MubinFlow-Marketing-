@@ -157,7 +157,9 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   // talk has not filed or, where none is named, faults that read otherwise
   const obey = async (order, t) => {
     const before = left.join('; ');
-    const made = await remake([order]) ?? {};
+    // the ruling first, then the points still open: the whole of it
+    const made = await remake([order, ...left.length ? left : points])
+      ?? {};
     if (made.version) {
       return spokeOf(t, made.version) ? { nothing: true }
         : { event: filedAs(made.version, made.file), words: made.words };

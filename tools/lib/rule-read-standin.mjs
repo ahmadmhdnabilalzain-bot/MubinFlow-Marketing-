@@ -11,7 +11,13 @@ const answered = (block) => [...block.split("\n--- your earlier")[0]
 const row = (part) => ({ findings: [], setAside: null,
   notes: answered(part.split("--- notes from code")[1] ?? "") });
 
+/** The reader asked whether a draft it now reads clean stands. */
+const CONFIRMING = 'Your reading of the draft now found no fault.';
+
 export function ruleAnswer(task) {
+  if (String(task).startsWith(CONFIRMING)) {
+    return JSON.stringify({ settled: true, words: 'It stands now.' });
+  }
   const parts = String(task).split(/^--- draft (.+) ---$/m);
   if (parts.length < 3) return JSON.stringify(row(String(task)));
   const drafts = [];

@@ -4,7 +4,9 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { had, ruled } from './lib/had-testkit.mjs';
 import { pageTalk } from './lib/read-back-talk.mjs';
+import { talkProblems } from './lib/talks.mjs';
 
 const SEAT = 'quality-reviewer';
 const io = (key) => ({ seat: SEAT, system: '', task: `brief ${key}`,
@@ -29,4 +31,65 @@ test('facts that change under an open talk do not drop it', async () => {
   assert.equal(got.talks[0].id, was.id);
   assert.equal(got.talks[0].state, 'confirmed');
   assert.equal(got.got.summary, 'page 2');
+});
+
+test('facts that come back do not pass a new page unasked', async () => {
+  const state = {};
+  let n = 0;
+  let asked = 0;
+  const ask = async ({ seat }) => {
+    if (seat === SEAT) return { text: JSON.stringify(page(n += 1)) };
+    asked += 1;
+    return { text: '{"settled":true,"words":"It is the signed brief."}' };
+  };
+  await pageTalk(io('a'), { ask }, state);
+  await pageTalk(io('b'), { ask }, state);
+  const got = await pageTalk(io('a'), { ask }, state);
+  assert.equal(got.got.summary, 'page 3');
+  assert.equal(asked, 3);
+  assert.equal(new Set(got.talks.map((t) => t.id)).size, 3);
+  // the same facts again, after a stop: the page is not asked twice
+  await pageTalk(io('a'), { ask }, state);
+  assert.equal(asked, 3);
+});
+
+test('a ruling that does not stand writes the page again', async () => {
+  const state = {};
+  let n = 0;
+  const ask = async ({ seat, system }) => {
+    if (seat === SEAT && /ruling/.test(system)) {
+      return { text: had('I write it as ruled.') };
+    }
+    if (seat === SEAT) return { text: JSON.stringify(page(n += 1)) };
+    if (/did not agree/.test(system)) {
+      return { text: ruled('Say the date.', false) };
+    }
+    if (/this ruling/.test(system)) return { text: had('I have it.') };
+    return { text: '{"settled":false,"words":"The date is missing."}' };
+  };
+  const got = await pageTalk(io('a'), { ask }, state);
+  const [talk] = got.talks;
+  assert.equal(talk.stands, false);
+  assert.equal(talk.state, 'confirmed');
+  assert.equal(talk.turns.at(-1).text, 'New work came on the ruling.');
+  assert.equal(got.got.summary, `page ${n}`);
+});
+
+test('the same page after a ruling against it holds the talk', async () => {
+  const sent = [];
+  const ask = async ({ seat, system, task }) => {
+    if (/this ruling/.test(system)) return { text: had('I have it.') };
+    if (/did not agree/.test(system)) {
+      return { text: ruled('Say the date.', false) };
+    }
+    if (seat === SEAT) {
+      sent.push(task);
+      return { text: JSON.stringify(page(1)) };
+    }
+    return { text: '{"settled":false,"words":"The date is missing."}' };
+  };
+  const got = await pageTalk(io('a'), { ask }, {});
+  assert.match(sent.at(-1), /Say the date\./);
+  assert.equal(got.talks[0].acted, undefined);
+  assert.equal(talkProblems(got.talks).length, 1);
 });

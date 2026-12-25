@@ -53,7 +53,7 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
   const talk = await settle(talks, {
     id, channel: 'page-review', opener: REVIEWER, answerer: MAKER,
     // which build it was is a fact of the code; the words are the reviewer's
-    about: list(seen.returns).join(' | '), fact: stamp,
+    about: list(seen.returns).join(' | ') || seen.words, fact: stamp,
     read: () => ({ settled: seen.outcome === 'pass', words: seen.words }),
     again: (_open, t) => (t.turns.some((x) => x.text.includes(stamp)) ? null
       : { event: `New ${stamp}.` }),
