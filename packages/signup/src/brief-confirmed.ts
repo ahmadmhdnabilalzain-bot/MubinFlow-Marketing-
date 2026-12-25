@@ -16,7 +16,7 @@ export function storeBriefConfirmed(s: Pick<MarketingStore, "list">) {
       d.jobNumber === job.number
       && d.envelope.artifact === "client-brief");
     return docs.ok && docs.records.some((d) =>
-      d.record.envelope.status === "signed-off"
+      ["signed-off", "released"].includes(d.record.envelope.status)
       && d.record.envelope.clientApproval !== undefined);
   };
 }

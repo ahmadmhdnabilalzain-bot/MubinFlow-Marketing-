@@ -8,6 +8,7 @@
 // the senior seat, the repair, the revision and the zip are the seams
 // the runner's wiring brings; with none, they say "not connected" and
 // the order waits. Nothing here posts: the content package never posts.
+import { marketingOrderBlock } from "./order-block";
 import {
   marketingChatKey, marketingPositioningForSeats,
   type MarketingPositioning,
@@ -72,7 +73,8 @@ type BriefBody = FactsBody & { positioning?: MarketingPositioning;
   serviceLines?: string[] }; businessGoal?: { quote?: string };
   brandAndAssets?: { toneOfVoiceObserved?: string;
     forbiddenClaims?: string[] };
-  constraintsAndPermits?: { claimsRestrictions?: string[] } };
+  constraintsAndPermits?: { claimsRestrictions?: string[] };
+  orderAnswers?: Record<string, string> };
 
 /** The writer's brief from the body of a signed client brief: what the
  * client forbids travels with it. `client` names a brief with no name. */
@@ -90,21 +92,37 @@ export function briefOfBody(b: BriefBody, client: string) {
     ...(claimRules.length ? { claimRules } : {}),
     ...(Object.keys(facts).length ? { facts } : {}),
     ...(b.positioning
-      ? { positioning: marketingPositioningForSeats(b.positioning) } : {}) };
+      ? { positioning: marketingPositioningForSeats(b.positioning) } : {}),
+    ...(b.orderAnswers ? { orderAnswers: b.orderAnswers } : {}) };
+}
+
+const CONFIRMED = ["signed-off", "released"];
+
+/** The order's signed-off brief document, if it has one. */
+async function signedDoc(h: ProdHost, c: string, o: string) {
+  const jobs = await h.ports.store.list(c, "job", (j) => j.order === o);
+  const job = jobs.ok ? jobs.records[0]?.record : undefined;
+  const docs = job ? await h.ports.store.list(c, "document", (d) =>
+    d.jobNumber === job.number && d.envelope.artifact === "client-brief"
+    && CONFIRMED.includes(d.envelope.status)) : undefined;
+  return docs?.ok ? docs.records[docs.records.length - 1]?.record
+    : undefined;
+}
+
+/** The order's own answers on its signed brief, as a block of a
+ * writer's task; "" when there are none. */
+export function orderAnswersBlock(h: ProdHost) {
+  return async (c: string, o: string) => {
+    const body = (await signedDoc(h, c, o))?.body as BriefBody | undefined;
+    return marketingOrderBlock(body?.orderAnswers);
+  };
 }
 
 /** The brief the writer and the seats are given, read from the order's
  * signed-off client-brief document (not from a record of the order). */
 export function briefOfBook(h: ProdHost) {
   return async (c: string, o: string) => {
-    const jobs = await h.ports.store.list(c, "job",
-      (j) => j.order === o);
-    const job = jobs.ok ? jobs.records[0]?.record : undefined;
-    const docs = job ? await h.ports.store.list(c, "document", (d) =>
-      d.jobNumber === job.number && d.envelope.artifact === "client-brief"
-      && d.envelope.status === "signed-off") : undefined;
-    const doc = docs?.ok ? docs.records[docs.records.length - 1]?.record
-      : undefined;
+    const doc = await signedDoc(h, c, o);
     if (!doc) throw new Error(`order ${o}: no confirmed brief`);
     const forms = socialFormRecords(h);
     const asked = await askedLanguages(h, c, o,

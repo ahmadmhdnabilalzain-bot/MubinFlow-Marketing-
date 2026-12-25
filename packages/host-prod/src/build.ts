@@ -45,6 +45,7 @@ import { openClient } from "./open-client";
 import { filmPart } from "./film-part";
 import { workspacePart } from "./workspace-part";
 import { parseWorkspaceConfig } from "./workspace-config";
+import { orderForms } from "./order-forms";
 import { toolParts } from "./tool-parts";
 import { storePeople } from "./people";
 import { masterKey, pgSecrets, routedSecrets } from "./secrets";
@@ -352,6 +353,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   if (film) ports.film = film;
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
     tools: { ...toolParts(d, ports, vendors),
+      orderForms: orderForms(db, d.time.iso),
       ...(ws ? { workspace: ws.host } : {}) },
     alerts, settings: operator.read, session: model.session,
     ...(d.strictSearch ? { strictSearch: true } : {}),

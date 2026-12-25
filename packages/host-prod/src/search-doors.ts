@@ -119,9 +119,16 @@ export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
   wordpress?: (client: string) =>
   Promise<{ wp: FixDoor & PageReader; log?: FixLog } | null>;
   /** The client's profile (4zq) as the block a writer's task carries. */
-  profile?: ProfileOf };
+  profile?: ProfileOf;
+  /** The order's own signed answers, as a block of the same task. */
+  answers?: (client: string, order: string) => Promise<string> };
 
 export type ProfileOf = (client: string) => Promise<string>;
+
+/** What a writer of this order knows of the client. */
+const knownOf = async (o: DoorOpts, client: string, order: string) =>
+  `${await o.profile?.(client) ?? ""}${
+    await o.answers?.(client, order) ?? ""}`;
 
 /** The fix lane of the order over the client's own WordPress: the
  * changes are worked out by reading it, and written only after their yes
@@ -136,7 +143,7 @@ export function fixesOf(o: DoorOpts): FixDoors | undefined {
       new Date().toISOString()), ...(w.log ? { log: w.log } : {}) });
     return { ports, propose: (order) => proposeForOrder({ fix: ports,
       read: w.wp, ask: o.ask, order,
-      ...(o.profile ? { profile: o.profile } : {}) }) };
+      profile: (c) => knownOf(o, c, order.id) }) };
   };
 }
 
@@ -179,7 +186,7 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       ?? (() => new Date().toISOString()),
     ...(o.gsc ? { gsc: o.gsc } : {}) }),
     report: async (order) => {
-      const known = await o.profile?.(order.client) ?? "";
+      const known = await knownOf(o, order.client, order.id);
       // the client's languages only, never one more (5bf)
       const said = languagesOf(order).map((l) => l === "ar"
         ? "Arabic" : "English").join(" then ");

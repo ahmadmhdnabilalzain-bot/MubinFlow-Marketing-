@@ -25,6 +25,8 @@ export type SocialBrief = { business: string; sector: string;
   claimRules?: string[]; offer?: string;
   /** Who buys, what they use today, the cost, the difference (4zd). */
   positioning?: Record<string, unknown>;
+  /** The order's own signed answers, by field, word for word. */
+  orderAnswers?: Record<string, string>;
   facts?: Record<string, { say: string; source: string }[]>;
   brandColours?: Record<string, string> };
 /** The motion of a reel or a story: one component of the generated

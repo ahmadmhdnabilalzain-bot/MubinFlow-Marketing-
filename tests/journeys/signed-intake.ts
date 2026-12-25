@@ -32,7 +32,10 @@ const fieldsOf = (s: MarketingIntakeService) => [...new Set([
 /** What the client answers, field by field. */
 export const answersOf = (s: MarketingIntakeService) =>
   fieldsOf(s).map((field) => ({ field,
-    value: field === "site" ? "none" : `We say ${odd(field)}` }));
+    value: field === "site" ? "none"
+      // a language is one the client can be written in
+      : field === "language" ? `English, ${odd(field)}`
+        : `We say ${odd(field)}` }));
 
 const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };

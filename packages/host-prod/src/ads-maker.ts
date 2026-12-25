@@ -6,6 +6,7 @@
 // sees the preview. A paid order never receives canned text: with no
 // door, no signed brief, or no usable answer the maker throws, and the
 // machine holds the order under that reason and tries again.
+import { marketingOrderBlock } from "./order-block";
 import { ALWAYS_CAPPED, CAP, ONE_EACH } from "./ads-zernio-words";
 import {
   marketingAdLanguages, marketingPositioningBlock, type MarketingAdsForm,
@@ -23,7 +24,9 @@ export type Brief = { business: string; sector: string; goals: string;
   tone: string; positioning?: MarketingPositioning;
   /** From the client's profile (4zq): what they gave, what they refuse. */
   clientFacts?: { about: string; say: string }[];
-  mustNotSay?: string[] };
+  mustNotSay?: string[];
+  /** The order's own signed answers, by field. */
+  orderAnswers?: Record<string, string> };
 
 /** The profile's lines of a writer's task; "" when there are none. */
 const profileLines = (b: Brief) => [
@@ -119,6 +122,7 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
       + `Languages: ${form.languages.join(", ")}\nPlatforms: `
       + plan.platforms.map((p) => p.platform).join(", ")
       + marketingPositioningBlock(b.positioning) + profileLines(b)
+      + marketingOrderBlock(b.orderAnswers)
       + (change ? `\n\nWrite this ad again. It reads now: `
         + `${[change.old.text.en, change.old.text.ar].filter(Boolean)
           .join(" / ")}\nThe client asks `

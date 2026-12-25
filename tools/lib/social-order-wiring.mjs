@@ -99,7 +99,7 @@ export async function socialOrderWiring({ records, profile = records,
     return { business: f.brief.business, sector: f.brief.sector,
       goals: f.brief.goals, tone: f.brief.tone,
       ...Object.fromEntries(['mustNotSay', 'claimRules', 'offer', 'facts',
-        'languages', 'positioning']
+        'languages', 'positioning', 'orderAnswers']
         .filter((k) => f.brief[k]).map((k) => [k, f.brief[k]])) };
   });
   // every seat of a piece reads the client's one profile (4zq)
