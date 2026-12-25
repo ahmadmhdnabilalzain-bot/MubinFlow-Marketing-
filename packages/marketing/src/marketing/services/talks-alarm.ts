@@ -83,14 +83,15 @@ export async function marketingAlarmAnswered(tx: Tx, a: MarketingAlarm,
  * the talk it tells of. */
 export async function marketingTalkStuck(store: MarketingStore,
   client: string, stuck: string, says: string,
-  job: string | undefined,
-  at: { now: string; period: string | undefined }): Promise<boolean> {
+  at: { now: string; period: string | undefined;
+    jobNumber?: string | undefined }): Promise<boolean> {
   const id = marketingKeyedId("talk", client, "stuck", stuck);
   const r = await store.transaction(client, async (tx) => {
     if ((await tx.get(client, "consult", id)).ok) return marketingOk({});
     const t = marketingTalkOpen({ id, client, channel: "escalation",
       opener: "account-manager", to: "operations-manager",
-      question: marketingToldCut(says, 400), jobNumber: job }, at.now);
+      question: marketingToldCut(says, 400), jobNumber: at.jobNumber },
+    at.now);
     const w = await tx.create(client, "consult", t);
     const got = await tx.get(client, "consult", id);
     if (!w.ok || !got.ok) {
