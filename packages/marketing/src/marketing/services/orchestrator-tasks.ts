@@ -11,6 +11,7 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingStore,
 } from "../ports";
+import { marketingOneJob } from "./job-of";
 import {
   marketingHandOverOpen, marketingHandOverTodo,
 } from "./talks-a";
@@ -129,7 +130,11 @@ export async function marketingEnsureTask(store: MarketingStore,
     const built = builtFrom(s, v);
     const todo = figures ?? marketingTodoOf(s, openItems(s, v),
       returned(s, v), marketingBriefLine(s, v) + (lessons?.() ?? ""));
-    const task: MarketingTask = { id, client, agent, artifact: s.artifact,
+    const of = marketingOneJob(v.docs.filter((d) => built.some((b) =>
+      b.artifact === d.envelope.artifact
+      && b.version === d.envelope.version)));
+    const task: MarketingTask = { id, client, ...of, agent,
+      artifact: s.artifact,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
       ...(sector === null ? {} : { sector }),

@@ -16,6 +16,7 @@ import {
   type MarketingMove, type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
+import { marketingOneJob } from "./job-of";
 import { marketingKeyedId } from "./common";
 import {
   marketingFitTodo, marketingQuoted, marketingTaskId,
@@ -59,8 +60,10 @@ async function save(c: Ctx, t: MarketingTalk, version: number):
 function fresh(c: Ctx, p: Point, channel: "review-point" | "return" |
   "override", to: string, own?: string): MarketingTalk {
   const id = talkId(c, p);
+  const job = c.d.jobNumber ?? c.env.run.task.jobNumber;
   return { ...marketingTalkOpen({ id, client: c.env.run.client, channel,
     opener: p.by, to, question: `${p.id}: ${p.text}`,
+    ...(job === undefined ? {} : { jobNumber: job }),
     ...(own === undefined ? {} : { answered: own }) }, c.at.now),
   ref: refOf(c.d) };
 }
@@ -198,7 +201,8 @@ async function taskFor(c: Ctx, talks: readonly MarketingTalk[]):
   const id = marketingTaskId(first!.client, { kind: "start",
     artifact: "consult" as never, version, key: first!.id, by: who });
   const w = await c.tx.create(first!.client, "task", { id,
-    client: first!.client, agent: who, artifact: "consult",
+    client: first!.client, ...marketingOneJob(talks), agent: who,
+    artifact: "consult",
     step: "start", version, key: first!.id, todo: talksTodo(talks),
     builtFrom: [refOf(c.d)], period: c.at.period, state: "queued",
     createdAt: c.at.now });
