@@ -7,7 +7,8 @@
 // Every function is the seat's own call; nothing is confirmed in its
 // place.
 //   read(talk, answer)  the opener, shown the answer: { settled, words }
-//   again(words, talk)  the answerer answers what is still open
+//   again(words, talk)  the answerer answers what is still open, in words;
+//                       { event: 'fact' } where it only handed work over
 //   rule(talk)          the manager above both, after three rounds
 //   have(who, talk)     each side, shown the ruling, confirms having it
 //   spent               the caller's tries are spent: the ruling is due now
@@ -103,7 +104,8 @@ async function opened(r, talks, spec, at) {
   // would else all read the last one
   const i = talks.push(r.marketingTalkOpen({ id, client: spec.client ?? 'us',
     channel: spec.channel, opener: spec.opener, to: spec.answerer,
-    question: words(spec.about, 'about'), answered: spec.answer === undefined
+    question: words(spec.about, 'about'), event: spec.event,
+    answered: spec.answer === undefined
       ? undefined : words(spec.answer, 'answer') }, at())) - 1;
   // opening is a move too: a run that fails here finds the talk filed
   await kept(talks, i, spec);
@@ -132,7 +134,9 @@ async function move(r, t, spec, at) {
   }
   if (t.state === 'open') {
     const said = await spec.again(t.turns.at(-1).text, t);
-    return said === LATER ? LATER
+    if (said === LATER) return LATER;
+    return said?.event !== undefined
+      ? r.marketingTalkHanded(t, words(said.event, 'the fact'), at())
       : r.marketingTalkAnswer(t, t.to, words(said, t.to), at());
   }
   const v = await spec.read(t, t.answer);

@@ -78,10 +78,8 @@ export async function judgeTalk(talks, { base, look, remake, up, ...spec }) {
   // a later run brings the new version of a talk left open
   let arrived = talks.find((t) => t.id === id)?.state === 'open';
   const again = async () => {
-    if (remake) {
-      await remake();
-      return AGAIN;
-    }
+    // a maker that says nothing may hand back the fact as { event }
+    if (remake) return (await remake()) ?? AGAIN;
     if (!arrived) return LATER;
     arrived = false;
     return AGAIN;
