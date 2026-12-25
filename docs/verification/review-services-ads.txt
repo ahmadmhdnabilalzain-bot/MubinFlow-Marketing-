@@ -150,3 +150,9 @@ tests 307, apps/web ads and wording 150, engine review 16,
 worker-service ads 413, journeys 13 passed 2 skipped, Arabic check 0
 findings (no spelling layer here), related tool tests 6 of 1301 fail as
 before. Not proven: a live YouTube create and its job answer.
+
+The writer's d1f52c9b30 (click cap, film link, film confirmed) merged:
+one type missing on the preview page added (tsc failed on it). Checks
+after: contract ads 58, worker-service ads 420, host-prod ads tests 311
+and the till test re-run (14), apps/web ads 124, journeys 13 passed 2
+skipped, tsc 0, Arabic check 0 findings.
