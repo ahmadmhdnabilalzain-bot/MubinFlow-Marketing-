@@ -10,7 +10,11 @@
            "ce, reason,"
           ],
           "\"waits\" holds a row back until a file marks its task done.",
-          "piece of the line]. tools/old-ways.test.mjs runs it."
+          [
+           "piece of the line]. tools/old-ways.test.mjs runs it. A \"weak",
+           "\" row"
+          ],
+          "catches words only: its passing proves nothing about the order."
          ],
  "first": "5db",
  "kept": {
@@ -353,6 +357,7 @@
            "id": "5ds",
            "order": "5ds",
            "old": "a point of the owner called confirmed on a claim",
+           "weak": ["about how the lead works: a word search, no proof"],
            "words": [
                      [
                       "(worker|report)[^.]{0,20}(says|said) done[^.]{0,20}",
@@ -375,6 +380,7 @@
            "id": "5du",
            "order": "5du",
            "old": "an outside paper put into an agent unread",
+           "weak": ["about how the lead works: a word search, no proof"],
            "words": [
                      [
                       "(paste|copy|inject|load)s? (the )?(owner.s )?(whole",
@@ -444,6 +450,7 @@
            "id": "5dx",
            "order": "5dx",
            "old": "work on cost figures nobody asked for",
+           "weak": ["about how the lead works: a word search, no proof"],
            "words": [
                      "(also|then) (estimate|work out|report) (the |its )?cost"
                     ],
@@ -457,6 +464,7 @@
            "id": "5dy",
            "order": "5dy",
            "old": "the makers' own tool guides cut away",
+           "weak": ["about how the lead works: a word search, no proof"],
            "words": ["(delete|cut|remove) (the )?(maker|tool) guides"],
            "only": [
                     "^CLAUDE\\.md$",
