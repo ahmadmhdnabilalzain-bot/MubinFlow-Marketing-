@@ -11,7 +11,7 @@ import { marketingClientFacts } from "../../src/marketing/conditions";
 // build, payment before the build, and no motion for a static site.
 const PAID = { order: "acme-job-1",
   orders: [{ id: "acme-job-1", paid: true }] };
-const SCOPE = MarketingServiceId.options.filter((x) => x !== "agency-only");
+const SCOPE = MarketingServiceId.options;
 const signed = (...ids: MarketingArtifactId[]): MarketingHave[] =>
   ids.map((artifact) => ({ artifact, version: 1,
     status: "signed-off" as const, clientApproved: true,
@@ -80,7 +80,7 @@ describe("motion follows the client's choice", () => {
   const have = signed("website-design", "website-motion-choice");
   it("is not made for a static site, by rule", () => {
     const r = ask("website-motion", have, marketingClientFacts([],
-      undefined, { motion: "live-3d" }));
+      { motion: "live-3d" }));
     expect(r.ok).toBe(false);
     expect(r.code).toBe("not-applicable");
   });

@@ -275,3 +275,11 @@ Row: arabic-brand-sheet needs marketing-strategy (signed-off).
 When: the client did not buy a logo alone.
 Holds when in scope: organic-social, paid, paid-social, paid-search,
 search-optimisation, search-keywords, website.
+
+## Lifecycle
+
+#### `client-brief`
+Service: always. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: intake.
+Needs: none.

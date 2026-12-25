@@ -16,7 +16,7 @@ at least 2.7.
   countdown honest or removes it, uses a custom template on the existing
   WordPress, routes leads to mailbox plus sheet with a CRM-gap warning,
   hreflang pair, Arabic fonts two weights, restore point, hand-over notes,
-  `landing-page-build` and `qa-report`.
+  `website-build` and `qa-report`.
 
 ## Scenario 2: tracking
 

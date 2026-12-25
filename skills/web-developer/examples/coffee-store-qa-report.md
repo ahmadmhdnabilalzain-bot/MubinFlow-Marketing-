@@ -4,7 +4,7 @@
 - Version: v1, 2026-12-05
 - Author: `web-developer`
 - Status: signed off
-- Built from: `landing-page-build` v1, `measurement-plan` v2
+- Built from: `website-build` v1, `measurement-plan` v2
 - Reviews: `seo-specialist`: agree, 2026-12-05
 - Sign-off: `operations-manager`, 2026-12-06
 

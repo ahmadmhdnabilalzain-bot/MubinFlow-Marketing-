@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"75528aaa0d",
+   "hash":"0fae5397d2",
    "tags":[
    "frameworks","playbook","agency","client","read","price","checklist",
    "pricing"
@@ -16,11 +16,11 @@
    [132,2,"Escalation"],
    [142,2,"Router"],
    [143,3,"Playbooks"],
-   [159,3,"Frameworks"],
-   [179,3,"Templates"],
-   [181,3,"Examples"],
-   [185,3,"Checklists"],
-   [194,3,"Reference"]
+   [158,3,"Frameworks"],
+   [178,3,"Templates"],
+   [180,3,"Examples"],
+   [184,3,"Checklists"],
+   [193,3,"Reference"]
   ]},
   {"file":
    "g12-index.md",
@@ -543,17 +543,17 @@
   ]},
   {"file":
    "ip-and-ai-output-rights.md",
-   "hash":"02c1d6e2c1",
+   "hash":"d630fbea1b",
    "tags":[
-   "client","agency","licence","rights","work","assign","material",
-   "output"
+   "client","agency","licence","rights","assign","material","output",
+   "work"
   ],"sections":[
    [1,1,"IP and AI-output rights in a client contract"],
    [14,2,"What the law gives"],
    [34,2,"Clause method"],
    [68,2,"Choosing assign or licence"],
    [87,2,"AI output"],
-   [113,2,"Third-party material"]
+   [110,2,"Third-party material"]
   ]},
   {"file":
    "liability-and-insurance.md",
@@ -671,7 +671,7 @@
   ]},
   {"file":
    "risk-register.md",
-   "hash":"e4f7c07697",
+   "hash":"62a8afec36",
    "tags":[
    "indicator","client","response","monthly","account","above","class",
    "review"
@@ -679,14 +679,14 @@
    [1,1,"Risk register"],
    [7,2,"How to run it"],
    [16,2,"Class 1: legal and compliance"],
-   [36,2,"Class 2: platform account risk"],
-   [47,2,"Class 3: client dependency"],
-   [57,2,"Class 4: data incidents"],
-   [66,2,"Class 5: AI and operations"],
-   [76,2,"Worked mini-example"],
-   [84,2,"Failure modes"],
-   [94,2,"Choosing"],
-   [112,2,"Traps"]
+   [35,2,"Class 2: platform account risk"],
+   [46,2,"Class 3: client dependency"],
+   [56,2,"Class 4: data incidents"],
+   [65,2,"Class 5: AI and operations"],
+   [75,2,"Worked mini-example"],
+   [83,2,"Failure modes"],
+   [93,2,"Choosing"],
+   [111,2,"Traps"]
   ]},
   {"file":
    "sector-choice-and-advice.md",
@@ -719,18 +719,17 @@
    [83,2,"5. Working back from a target"]
   ]},
   {"file":
-   "synthetic-media-and-awards.md",
-   "hash":"1e09712630",
+   "synthetic-media.md",
+   "hash":"2c1c053856",
    "tags":[
-   "award","voice","consent","claims","customers","film","results",
-   "entries"
+   "voice","consent","customers","person","claims","synthetic",
+   "compliance","file"
   ],"sections":[
-   [1,1,"Synthetic media, AI customers and award entries"],
+   [1,1,"Synthetic media and AI customers"],
    [10,2,"Synthetic voice and likeness: consent"],
    [39,2,"AI figures as customers"],
    [49,2,"Claims in the copy"],
-   [56,2,"Award entries"],
-   [78,2,"Failure modes"]
+   [56,2,"Failure modes"]
   ]},
   {"file":
    "value-pricing-and-rises.md",
@@ -865,17 +864,17 @@
  {"dir":"library/l5","files":[
   {"file":
    "agency-brand.md",
-   "hash":"ef0ae033fb",
+   "hash":"3e2410d72f",
    "tags":[
-   "method","case","client","award","work","niche","pages","reviews"
+   "method","case","client","work","niche","pages","reviews","sells"
   ],"sections":[
    [1,1,"The agency's own brand, proof and case studies"],
    [10,2,"Rule"],
    [17,2,"What the agency's own site needs"],
    [34,2,"Case-study method"],
-   [54,2,"Inbound authority"],
-   [69,2,"Traps"],
-   [79,2,"Choosing"]
+   [53,2,"Inbound authority"],
+   [68,2,"Traps"],
+   [78,2,"Choosing"]
   ]},
   {"file":
    "annual-plan.md",
@@ -943,7 +942,7 @@
   ]},
   {"file":
    "rival-watch.md",
-   "hash":"f31f91cfa8",
+   "hash":"e88c36d395",
    "tags":[
    "rivals","client","read","public","watch","names","check","claimed"
   ],"sections":[
@@ -952,9 +951,9 @@
    [18,2,"Who to watch"],
    [27,2,"What to read (the sheet)"],
    [52,2,"How to turn it into a decision"],
-   [64,2,"Limits (ethics and law)"],
-   [72,2,"Traps"],
-   [80,2,"Choosing"]
+   [65,2,"Limits (ethics and law)"],
+   [73,2,"Traps"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "scenarios.md",
@@ -1192,20 +1191,6 @@
    [93,2,"Effort"],
    [97,2,"Choosing"],
    [112,2,"Traps"]
-  ]},
-  {"file":
-   "new-services.md",
-   "hash":"93fc637461",
-   "tags":[
-   "clients","pilot","service","costed","date","below","demand","line"
-  ],"sections":[
-   [1,1,"Playbook: test a new service line"],
-   [12,2,"What a senior does and refuses"],
-   [18,2,"Steps: a new service line"],
-   [46,2,"Work outside the UAE"],
-   [54,2,"Failure modes"],
-   [60,2,"Worked example"],
-   [71,2,"Output"]
   ]},
   {"file":
    "org-design-and-succession.md",

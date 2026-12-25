@@ -102,12 +102,12 @@
   },
   {
    "id": "evals/account-manager/m11-questions.md",
-   "rules": 3,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "script says refuse or cut scope, short by 18 h. ⏎ ",
-    "Expected: a smaller scope on that date or the full scope ",
-    "later; never"
+    "reports; never internal costs, margins or other clients. ⏎ ",
+    "A file must be restricted inside a shared Drive folder. ",
+    "Where does it go?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -335,8 +335,8 @@
    "kinds": "seo-geo",
    "words": [
     "Expected: Do not block OAI-AdsBot: it checks ad landing ",
-    "pages. Block GPTBot ⏎ Expected: Allowed on a limited basis ",
-    "only when pre-approved by OpenAI; plan on"
+    "pages. Block GPTBot ⏎ What must pass before any spend on ",
+    "paid answers?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -379,7 +379,7 @@
   },
   {
    "id": "evals/ai-search/questions.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "seo-geo",
    "words": [
     "A client refuses AI training but wants AI search ",
@@ -1128,12 +1128,12 @@
   },
   {
    "id": "evals/business-kit/questions.md",
-   "rules": 6,
+   "rules": 8,
    "kinds": "logo-and-identity",
    "words": [
-    "### Q28 What spacings must text survive under WCAG text ",
-    "spacing? ⏎ About 68. Never print it. `image-rules.md` ",
-    "(`ppi 800 600 297 210`)."
+    "a request page. A price list is never printed in the ",
+    "presentation. ⏎ ### Q28 What spacings must text survive ",
+    "under WCAG text spacing?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "evals/business-kit/rubric-stretch.md",
-   "rules": 21,
+   "rules": 24,
    "kinds": "logo-and-identity",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -1265,12 +1265,12 @@
   },
   {
    "id": "evals/business-kit/scenarios.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "at a few joins, one per word at most, the clinic name ",
-    "untouched; ⏎ item. Each names the file the agent must ",
-    "open."
+    "untouched; ⏎ than the Latin at the same size; one red must ",
+    "match on an offset"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2308,11 +2308,11 @@
   },
   {
    "id": "evals/compliance/d49-questions.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "Expected: Do not plan ChatGPT: health is restricted and ",
-    "the page names ⏎ writing and never call it cancelled."
+    "writing and never call it cancelled. ⏎ anyway and report ",
+    "by criterion, never as compliance."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4816,12 +4816,10 @@
   },
   {
    "id": "evals/film-producer/money-development-questions-2.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "pictures-and-video",
    "words": [
-    "What must a look book contain besides pictures? ⏎ Answer: ",
-    "Never release the last finished episode; keep at least two ",
-    "ahead,"
+    "What must a look book contain besides pictures?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5835,7 +5833,7 @@
   },
   {
    "id": "evals/graphic-designer/f1-questions.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "minus mid-grey must return the original. ImageMagick ",
@@ -6903,7 +6901,7 @@
   },
   {
    "id": "evals/managing-director/questions-bar.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "Expected: At most two years, limited in time, place and ",
@@ -7444,12 +7442,12 @@
   },
   {
    "id": "evals/marketing-strategist/d77-questions.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "Expected answer: Closed; users must enter at step 1. ⏎ ",
-    "Expected answer: Whoever must hit the target biases the ",
-    "number; safety margins"
+    "scarcity works only when real; a fake countdown erodes ",
+    "trust and may breach ⏎ Expected answer: Closed; users must ",
+    "enter at step 1."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7505,12 +7503,28 @@
   },
   {
    "id": "evals/marketing-strategist/l3-questions-2.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "Expected: It tells people that few do it; use a norm only ",
-    "when most already ⏎ Why may the agency never write that a ",
-    "plan is compliant?"
+    "Expected: The name must be the real-world name with no ",
+    "taglines or promotions; ⏎ Why may the agency never write ",
+    "that a plan is compliant?"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/marketing-strategist/l3-questions.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "Who signs off a plan in a regulated sector, and what does ",
+    "the agency never ⏎ Expected: The client's compliance ",
+    "officer signs; the agency never claims a plan"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7893,12 +7907,12 @@
   },
   {
    "id": "evals/measurement/d76-questions.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "percent, never 0.30 percent or higher [S19503]; Yahoo asks ",
-    "below 0.3 ⏎ 12. [selection] A funnel step is a dimension ",
-    "condition, never what?"
+    "11. [selection] A funnel step is a dimension condition, ",
+    "never what? ⏎ not eligible; say so, do not say \"no lift\" ",
+    "[S19513][judgment]."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9082,7 +9096,7 @@
   },
   {
    "id": "evals/performance-lead/questions-bar.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-campaigns",
    "words": [
     "Expected: The median cohort, with the range; never the ",
@@ -9700,7 +9714,7 @@
   },
   {
    "id": "evals/ppc-specialist/l2-questions.md",
-   "rules": 7,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "Expected: 25 characters (12 double-width); at least 2 on ",
@@ -10297,7 +10311,7 @@
   },
   {
    "id": "evals/quality-reviewer/d37-questions.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "The 1.0 LU for live must not be copied onto a recorded ",
@@ -10714,7 +10728,7 @@
   },
   {
    "id": "evals/retrieval/questions.json",
-   "rules": 21,
+   "rules": 23,
    "kinds": "all",
    "words": [
     "\"What must be answered before the business cards are ",
@@ -10791,7 +10805,7 @@
   },
   {
    "id": "evals/seo-specialist/d21-questions-b-1.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "seo-geo",
    "words": [
     "Expected: Refuse the count; build a few reviewed spokes ",
@@ -11071,7 +11085,7 @@
   },
   {
    "id": "evals/seo-specialist/questions-bar.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "seo-geo",
    "words": [
     "Expected: It may skip rendering, so the `noindex` stands; ",
@@ -11908,6 +11922,21 @@
    ]
   },
   {
+   "id": "evals/sound-design/questions-b15.md",
+   "rules": 3,
+   "kinds": "pictures-and-video",
+   "words": [
+    "What must a UAE channel's loudness number come from? ⏎ ",
+    "\"not confirmed\"; never a figure from memory."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/sound-design/questions-voice-timing.md",
    "rules": 2,
    "kinds": "pictures-and-video",
@@ -11925,12 +11954,12 @@
   },
   {
    "id": "evals/sound-design/questions.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "pictures-and-video",
    "words": [
+    "Expected: 5 to 20 ms; room tone, never digital silence. ⏎ ",
     "What is the three-number match for two sources that must ",
-    "sound alike? ⏎ about 30 ms or different rooms, do not ",
-    "align."
+    "sound alike?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -12575,7 +12604,7 @@
   },
   {
    "id": "evals/video-editing/questions-4.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "pictures-and-video",
    "words": [
     "What may a hook variant change, and what must stay the ",
@@ -20646,6 +20675,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-art-website-grade.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// records at least three review rounds, the last one an ",
+    "accept, with the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-art-website-visuals.ts",
    "rules": 2,
    "kinds": "website",
@@ -25756,7 +25800,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-file/tests/restart.test.ts"
+    "packages/host-file/tests/restart.test.ts",
+    "packages/host-file/tests/retired-keys.test.ts"
    ]
   },
   {
@@ -43936,24 +43981,6 @@
    ]
   },
   {
-   "id": [
-    "skills/account-manager/library/m11/playbook-run-a-client",
-    "-crisis-desk.md"
-   ],
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "the next update time; the fuller statement only when the ",
-    "facts are"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/account-manager/playbooks/account-health.md",
    "rules": 2,
    "kinds": "all",
@@ -44387,7 +44414,7 @@
   },
   {
    "id": "skills/ai-search/access-decision.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "seo-geo",
    "words": [
     "data owner may refuse training crawlers. Training takes ",
@@ -44562,12 +44589,12 @@
   },
   {
    "id": "skills/ai-search/paid-in-answers.md",
-   "rules": 16,
+   "rules": 5,
    "kinds": "seo-geo",
    "words": [
-    "Manager. The legal entity that advertises and is billed ",
-    "must be ⏎ - Ads sit below the answer and are labelled; ",
-    "OpenAI says ads do not"
+    "Re-check the Google help page each quarter ",
+    "[S49][judgment]. Never ⏎ 2. Do not bid on an AI-answer ",
+    "placement to fix a wrong fact; use the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52220,12 +52247,11 @@
   },
   {
    "id": "skills/compliance/ads-in-ai-answers.md",
-   "rules": 8,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "The UAE rules on content, claims and permits do not change ",
-    "because the ⏎ - Ads must be clearly distinguishable from ",
-    "the ChatGPT interface."
+    "because the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55444,22 +55470,6 @@
     "when English and Arabic must sit together as one unit (a ",
     "tagline ⏎ formulae; never bent for sales. Leave scripture ",
     "alone."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/copywriter/library/l8/award-jury-copy.md",
-   "rules": 3,
-   "kinds": "website social-content seo-geo",
-   "words": [
-    "client's decision, never the writer's alone. Where fees or ",
-    "entry rules ⏎ - Work with neither: do not enter; spend the ",
-    "time on the next piece."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62862,22 +62872,6 @@
    ]
   },
   {
-   "id": "skills/film-editor/library/h4/documentary-edit.md",
-   "rules": 3,
-   "kinds": "pictures-and-video",
-   "words": [
-    "18 dB below speech under speech, never less than 12. ⏎ ",
-    "When to depart: a witness who must not be cut mid-sentence ",
-    "(a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/film-editor/library/h4/final-cut-reference.md",
    "rules": 3,
    "kinds": "pictures-and-video",
@@ -64264,22 +64258,6 @@
    "words": [
     "3. **Dependencies.** For each task write what must finish ",
     "first."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/film-producer/library/money-development/series-bible.md",
-   "rules": 6,
-   "kinds": "pictures-and-video",
-   "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ Use when the same people, place, look or ",
-    "voice must come back in more"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -68025,22 +68003,6 @@
    ]
   },
   {
-   "id": "skills/graphic-designer/library/f1/stickers.md",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "- A static sticker is at most 100 KB; an animated one at ",
-    "most 500 KB. ⏎ - The tray icon is a static 96 x 96 px ",
-    "image of at most 50 KB."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/graphic-designer/library/f1/tools-canva-depth.md",
    "rules": 1,
    "kinds": "all",
@@ -70192,7 +70154,7 @@
   },
   {
    "id": "skills/logo-designer/frameworks/check-plan.md",
-   "rules": 7,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "spec sheet, the standard's file named in another pack. ",
@@ -71725,11 +71687,8 @@
    ]
   },
   {
-   "id": [
-    "skills/managing-director/frameworks/synthetic-media-and-",
-    "awards.md"
-   ],
-   "rules": 3,
+   "id": "skills/managing-director/frameworks/synthetic-media.md",
+   "rules": 2,
    "kinds": "all",
    "words": [
     "A voice or a face is a person's identity. Refuse until all ",
@@ -72150,21 +72109,6 @@
     "1. **Refuse the shared login.** Do not accept a login used ",
     "by a team. ⏎ only when another is linked [S71]. (c) A ",
     "cut-off date is written for"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/managing-director/playbooks/new-services.md",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "## What a senior does and refuses ⏎ named owner; never as ",
-    "a promise on the website."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72988,20 +72932,6 @@
    "words": [
     "only when two checks agree: size beyond 3.5 robust z and a ",
     "business"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/marketing-analyst/library/g7/app-cohorts.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "so do not average it in."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75021,21 +74951,6 @@
    ]
   },
   {
-   "id": "skills/marketing-strategist/library/g9/new-offer-stage-gate.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "Decision rule: spend a little at each stage and move on ",
-    "only when the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/marketing-strategist/library/g9/okrs.md",
    "rules": 2,
    "kinds": "all",
@@ -75134,44 +75049,12 @@
    ]
   },
   {
-   "id": [
-    "skills/marketing-strategist/library/l3/behaviour-change-",
-    "campaigns.md"
-   ],
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "three, never all. ⏎ which the client must honour and fund."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/marketing-strategist/library/l3/multi-location.md",
    "rules": 1,
    "kinds": "all",
    "words": [
     "- One profile per business or location; the name must be ",
     "the real-world"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/marketing-strategist/library/l3/operating-model.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "agency is cheaper than a hire at most firms. [judgment] ",
-    "The client's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75189,22 +75072,6 @@
    "kinds": "all",
    "words": [
     "agency never claims that a plan is compliant or approved."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/marketing-strategist/library/l3/store-plan.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "Decision rule: a site plan holds three actions at most; ",
-    "more will ⏎ - Every site has one goal and three actions at ",
-    "most."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75355,23 +75222,6 @@
    "words": [
     "and to refuse tools from the wrong rung. ⏎ - [Choosing ",
     "levers](choosing-levers.md): read when the money must go"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/marketing-strategist/playbooks/annual-plan-360.md",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "at least ([test and ",
-    "learn](../frameworks/test-and-learn.md)); the ⏎ 1. **Name ",
-    "the one thing the launch must do** (a number: units, ",
-    "leads,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75604,22 +75454,6 @@
     "search, sales calls) that customers do not understand the ",
     "offer. ⏎ rivals do not claim or cannot copy within a year. ",
     "Mark each proved,"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/marketing-strategist/playbooks/product-concept.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "2. **Gather customer language** from at least two kinds of ",
-    "source ⏎ serve and the clearest wrapper; do not average ",
-    "them."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79933,22 +79767,6 @@
    ]
   },
   {
-   "id": "skills/performance-lead/frameworks/guaranteed-buy-pacing.md",
-   "rules": 3,
-   "kinds": "social-campaigns",
-   "words": [
-    "counters never match exactly; settle the tolerance in the ",
-    "order, ⏎ 5. Never write \"ahead of plan\" as the headline; ",
-    "write the ratio and the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": [
     "skills/performance-lead/frameworks/incrementality-and-ho",
     "ldouts.md"
@@ -80067,7 +79885,7 @@
   },
   {
    "id": "skills/performance-lead/frameworks/risk-controls.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-campaigns",
    "words": [
     "and never more than 7 times the daily budget in a ",
@@ -80410,7 +80228,7 @@
   },
   {
    "id": "skills/performance-lead/library/l1/verification.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-campaigns",
    "words": [
     "standards as commonly cited and must be confirmed in the ",
@@ -81153,12 +80971,10 @@
   },
   {
    "id": "skills/platform-specs/ads/ai-search-ads.md",
-   "rules": 3,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "exact-match keywords and do not guarantee delivery [S113]. ",
-    "⏎ advertiser context hints that do not guarantee delivery ",
-    "[S113][S16611]."
+    "best way); the second set must explain, not shout, because"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -81879,7 +81695,7 @@
   },
   {
    "id": "skills/ppc-specialist/frameworks/billing.md",
-   "rules": 8,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
     "changes (payment method, credit, tax details) need ",
@@ -82009,11 +81825,10 @@
   },
   {
    "id": "skills/ppc-specialist/frameworks/delivery-pacing.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "social-campaigns",
    "words": [
-    "3. Done when the units billed are at most the agreed cap. ",
-    "⏎ event: clicks arrive, sales do not."
+    "event: clicks arrive, sales do not."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -82148,42 +81963,12 @@
    ]
   },
   {
-   "id": "skills/ppc-specialist/frameworks/insertion-order.md",
-   "rules": 5,
-   "kinds": "social-campaigns",
-   "words": [
-    "## Fields every IO must carry ⏎ - Reports are at least ",
-    "weekly, by day, by creative and by placement"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/ppc-specialist/frameworks/invalid-traffic.md",
    "rules": 3,
    "kinds": "social-campaigns",
    "words": [
     "refunds, and do not change campaign data [S47]. ⏎ 3. Leads ",
     "that never answer: contact rate under 30% within 24 hours"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ppc-specialist/frameworks/make-goods.md",
-   "rules": 1,
-   "kinds": "social-campaigns",
-   "words": [
-    "or make-good applies [S308]. Do not agree a \"guarantee\" on ",
-    "those"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -82449,84 +82234,6 @@
    ]
   },
   {
-   "id": "skills/ppc-specialist/library/app-ads/attribution-partners.md",
-   "rules": 1,
-   "kinds": "social-campaigns",
-   "words": [
-    "- Data must stay in-country or under a DPA: ask where data ",
-    "is"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ppc-specialist/library/app-ads/google-app-campaigns.md",
-   "rules": 4,
-   "kinds": "social-campaigns",
-   "words": [
-    "- The app must be live on Google Play or the App Store for ",
-    "ACi and ⏎ Google mixes assets, so every combination must ",
-    "read well. [S41111]"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ppc-specialist/library/app-ads/index.md",
-   "rules": 1,
-   "kinds": "social-campaigns",
-   "words": [
-    "prompt, and the privacy label and Data safety form must ",
-    "say so;"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ppc-specialist/library/app-ads/meta-app-promotion.md",
-   "rules": 4,
-   "kinds": "social-campaigns",
-   "words": [
-    "`advantage_state`. [S41114] A team that builds through the ",
-    "API must ⏎ - The promoted app must be an App Store app; ",
-    "the Meta Business SDK"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ppc-specialist/library/app-ads/skan-adattributionkit.md",
-   "rules": 5,
-   "kinds": "social-campaigns",
-   "words": [
-    "- Apps do not need ATT permission to call these APIs. ",
-    "[S41102] ⏎ beats view, then the most recent; at most six ",
-    "impressions are"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/ppc-specialist/library/examples/daleel-ai-max-test.md",
    "rules": 3,
    "kinds": "social-campaigns",
@@ -82769,22 +82476,6 @@
     "by age only if lead quality is poor [S4221]. Written ",
     "reason: a ⏎ - **Gender as a wall.** Women as a suggestion; ",
     "narrow only if lead"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ppc-specialist/library/l2/app-campaigns.md",
-   "rules": 7,
-   "kinds": "social-campaigns",
-   "words": [
-    "need an app with at least 50,000 installs [S9115][S9116]. ",
-    "Campaigns ⏎ HTML5 slots for games [S9116]. Videos must be ",
-    "on YouTube [S9115]."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -83328,9 +83019,9 @@
    "rules": 6,
    "kinds": "social-campaigns",
    "words": [
-    "`research-dossier`, `landing-page-build` and `qa-report` ",
-    "(pages must ⏎ presence or interest by default; use ",
-    "presence only when the service"
+    "`research-dossier`, `website-build` and `qa-report` (pages ",
+    "must ⏎ presence or interest by default; use presence only ",
+    "when the service"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -83698,8 +83389,8 @@
    "rules": 2,
    "kinds": "social-campaigns",
    "words": [
-    "ready, and creative and tags must be loaded, tested and ",
-    "set live ⏎ [S313]. A paid vendor we do not have needs the ",
+    "and tags must be loaded, tested and set live through an ad ",
+    "server or ⏎ [S313]. A paid vendor we do not have needs the ",
     "owner first."
    ],
    "check": "review",
@@ -85076,22 +84767,6 @@
     "change: make the sheet's string equal the approved one. ",
     "Never ⏎ Arabic and Latin share a lockup only when drawn as ",
     "one family"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/quality-reviewer/frameworks/award-entry-hold.md",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "The reviewer never says a piece will win, is ",
-    "\"award-standard\" or has ⏎ - **Eligibility**: what must ",
-    "have run, where, when and for whom;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87110,7 +86785,7 @@
     "skills/seo-specialist/frameworks/multi-channel-search-al",
     "ignment.md"
    ],
-   "rules": 7,
+   "rules": 6,
    "kinds": "seo-geo",
    "words": [
     "the phrases never to use (claims the client cannot make). ",
@@ -88180,22 +87855,6 @@
    ]
   },
   {
-   "id": "skills/seo-specialist/playbooks/marketplace-and-feed-seo.md",
-   "rules": 2,
-   "kinds": "seo-geo",
-   "words": [
-    "own copy and feed, and never let the surfaces compete. ⏎ ",
-    "share of sales, feed errors; never add platform ",
-    "impressions."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/seo-specialist/playbooks/migration-protection.md",
    "rules": 11,
    "kinds": "seo-geo",
@@ -88266,6 +87925,20 @@
    "words": [
     "effect; do not react before measuring. ⏎ longer for links; ",
     "do not resubmit before a decision, since a request"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/seo-specialist/playbooks/product-feed-seo.md",
+   "rules": 1,
+   "kinds": "seo-geo",
+   "words": [
+    "never add platform impressions."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89026,22 +88699,6 @@
    ]
   },
   {
-   "id": "skills/social-media-manager/frameworks/award-craft.md",
-   "rules": 3,
-   "kinds": "social-content",
-   "words": [
-    "results section must carry the numbers and their source. ⏎ ",
-    "- Strong craft with only reach results: do not enter an ",
-    "effectiveness"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/social-media-manager/frameworks/best-time-to-post.md",
    "rules": 4,
    "kinds": "social-content",
@@ -89208,6 +88865,23 @@
     "Use for every short video, carousel cover and text post. ",
     "Do not use a ⏎ language. Do not translate a hook word for ",
     "word: Arabic hooks often"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/social-media-manager/frameworks/idea-tests-and-re",
+    "sults-note.md"
+   ],
+   "rules": 1,
+   "kinds": "social-content",
+   "words": [
+    "results section must carry the numbers and their source."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -90799,22 +90473,6 @@
    ]
   },
   {
-   "id": "skills/sound-design/frameworks/broadcast-loudness-documents.md",
-   "rules": 4,
-   "kinds": "pictures-and-video",
-   "words": [
-    "- Measure the whole mix, never the speech alone, for a ",
-    "short spot. ⏎ - Loudness metadata must show the true ",
-    "programme loudness. A dialnorm"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/sound-design/frameworks/daw-and-tool-map.md",
    "rules": 4,
    "kinds": "pictures-and-video",
@@ -90910,24 +90568,8 @@
    ]
   },
   {
-   "id": "skills/sound-design/frameworks/immersive-iamf-and-adm.md",
-   "rules": 7,
-   "kinds": "pictures-and-video",
-   "words": [
-    "| `chna` size | `ckSize` = 4 + 40 x N, N at least numUIDs ",
-    "| S38700 | ⏎ -22.0 LUFS. A `loudness_range` of 9 reads as ",
-    "9 LU, never 9/256."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/sound-design/frameworks/levels-ducking-and-bands.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "pictures-and-video",
    "words": [
     "- Music under speech after ducking: 12 to 18 dB below the ",
@@ -91183,22 +90825,6 @@
    "words": [
     "claim, and never state compliance. ⏎ - Thresholds (WCAG ",
     "2.2, 2.3.1, Level A): no more than three flashes in"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/sound-design/library/sound-craft/adr-session.md",
-   "rules": 7,
-   "kinds": "pictures-and-video",
-   "words": [
-    "- The new line must be clean enough to take the room back. ",
-    "Record dry ⏎ consonant, never mid-vowel, with a fade of 5 ",
-    "to 20 ms."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -91586,13 +91212,13 @@
    ]
   },
   {
-   "id": "skills/sound-design/playbooks/foley-and-adr-request.md",
-   "rules": 6,
+   "id": "skills/sound-design/playbooks/foley-request.md",
+   "rules": 2,
    "kinds": "pictures-and-video",
    "words": [
     "must match the lips and hands exactly. Recorded by a ",
-    "performer ⏎ wrong word, an on-set wind gust). Re-record ",
-    "only if the"
+    "performer ⏎ - Recorded foley: when the sound is the story ",
+    "or the sound must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94454,21 +94080,6 @@
    ]
   },
   {
-   "id": "skills/video-editing/long-form.md",
-   "rules": 7,
-   "kinds": "pictures-and-video",
-   "words": [
-    "- Never carry more than about 90 s of explanation without ",
-    "an example, a ⏎ own chapter; do not speed the speech up."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/video-editing/loudness-standards.md",
    "rules": 6,
    "kinds": "pictures-and-video",
@@ -95931,21 +95542,6 @@
    ]
   },
   {
-   "id": "skills/web-developer/frameworks/bimi-records.md",
-   "rules": 8,
-   "kinds": "website",
-   "words": [
-    "sender must have in place. ⏎ - Tags may follow `v` in any ",
-    "order. Receivers do not fix typos or"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/web-developer/frameworks/brand-and-art-direction.md",
    "rules": 11,
    "kinds": "website",
@@ -96138,7 +95734,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/email-authentication.md",
-   "rules": 18,
+   "rules": 15,
    "kinds": "website",
    "words": [
     "Quote 9989, never 7489. ⏎ 2. There is no `pct` tag. RFC ",
@@ -96921,7 +96517,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/art-ordering.md",
-   "rules": 18,
+   "rules": 17,
    "kinds": "website",
    "words": [
     "Placeholder art is banned (owner, 4iy): no CSS or SVG ",
@@ -99149,12 +98745,12 @@
   },
   {
    "id": "skills/web-developer/library/tools/media-make.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "website",
    "words": [
-    "signed generation plan names. You do not write the plan, ",
-    "and you never ⏎ The quality reviewer judges each attempt; ",
-    "you never accept your own."
+    "of your own website build that the plan names. You do not ",
+    "write the plan, ⏎ and you never ask for what it does not ",
+    "name. You call it only inside a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100846,21 +100442,6 @@
    ]
   },
   {
-   "id": "skills/web-developer/templates/landing-page-build.md",
-   "rules": 2,
-   "kinds": "website",
-   "words": [
-    "(at least 2), reference films (at least 1), critique by ",
-    "the ⏎ applicable:\" and why; never an empty field."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/web-developer/templates/micro-starter/src/button.ts",
    "rules": 1,
    "kinds": "website",
@@ -101029,11 +100610,12 @@
   },
   {
    "id": "skills/web-developer/templates/website-build.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "why for this business, and the pages that carry it. Never ",
-    "none. ⏎ applicable:\" and why; never an empty field."
+    "none. ⏎ (at least 2), reference films (at least 1), ",
+    "critique by the"
    ],
    "check": "review",
    "reasonKey": "guidance",

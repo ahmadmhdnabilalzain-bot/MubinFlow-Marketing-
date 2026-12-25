@@ -7,7 +7,7 @@ website. Score each aspect out of 10, weight it, pass at 90 of 100.
 ## website
 
 For:  `website-concept`, `concept-cards`, `card-preview`, `concept-preview`,
-`website-design`, `website-motion`, `website-build`, `landing-page-build`.
+`website-design`, `website-motion`, `website-build`.
 
 Scored by the creative director's rubric (org/cd-rubric.json): page, card-page,
 effect.

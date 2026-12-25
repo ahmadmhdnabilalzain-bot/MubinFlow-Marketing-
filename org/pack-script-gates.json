@@ -21,7 +21,7 @@
   {"script": "ppc-specialist/check-google-assets",
    "kind": "ad", "artifacts": ["copy-deliverable"]},
   {"script": "seo-specialist/check-url-design",
-   "kind": "page", "artifacts": ["website-copy", "landing-page-build"]},
+   "kind": "page", "artifacts": ["website-copy", "website-build"]},
   {"script": "web-developer/rich-site-check",
    "kind": "page", "artifacts": [], "at": "site-build"},
   {"script": "web-developer/motion-audit",

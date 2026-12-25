@@ -131,9 +131,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"43a6bdbe56",
+   "hash":"6543d050ba",
    "tags":[
-   "file","grade","edit","finished","look","draft","loudness","tools"
+   "file","grade","edit","finished","look","draft","tools","call"
   ],"sections":[
    [1,1,"Tools"],
    [11,2,"The edit suite (packages/edit)"],
@@ -146,11 +146,11 @@
    [73,2,"Finishing engines"],
    [90,2,"What is refused (not-connected)"],
    [100,2,"Probing and loudness"],
-   [118,2,"Captions and titles"],
-   [124,2,"Limits you carry"],
-   [131,2,"filmfinish (the host's finishing tool)"],
-   [148,2,"Choosing"],
-   [166,2,"Traps"]
+   [116,2,"Captions and titles"],
+   [122,2,"Limits you carry"],
+   [129,2,"filmfinish (the host's finishing tool)"],
+   [146,2,"Choosing"],
+   [164,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -804,7 +804,7 @@
   ]},
   {"file":
    "bins-and-selects.md",
-   "hash":"4830177992",
+   "hash":"c644966d03",
    "tags":[
    "bins","clip","keywords","metadata","project","s7100","roles",
    "selects"
@@ -817,21 +817,6 @@
    [56,2,"Final Cut Pro (S7103, S7104)"],
    [67,2,"Premiere (not read: Adobe pages refused the fetch)"],
    [73,2,"Choosing"]
-  ]},
-  {"file":
-   "documentary-edit.md",
-   "hash":"126b653304",
-   "tags":[
-   "film","interview","arabic","cutaway","line","words","answers",
-   "caption"
-  ],"sections":[
-   [1,1,"Playbook: cut a documentary or interview film"],
-   [5,2,"When to use"],
-   [14,2,"Brief to hand-in"],
-   [21,2,"The method"],
-   [59,2,"Quality gate"],
-   [72,2,"Worked example (invented)"],
-   [84,2,"Choosing"]
   ]},
   {"file":
    "final-cut-reference.md",
@@ -863,7 +848,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"eba6e006d5",
+   "hash":"caef29b1c6",
    "tags":[
    "seats","read","edit-checks","resolve","adobe","edit","files","range"
   ],"sections":[
@@ -871,9 +856,9 @@
    [12,2,"Frameworks"],
    [24,2,"Seats (references for a hand-over)"],
    [32,2,"Playbooks"],
-   [37,2,"Script, evals"],
-   [43,2,"What was run here (2026-12-14)"],
-   [66,2,"Choosing"]
+   [36,2,"Script, evals"],
+   [42,2,"What was run here (2026-12-14)"],
+   [65,2,"Choosing"]
   ]},
   {"file":
    "montage-and-match.md",
@@ -944,7 +929,7 @@
   ]},
   {"file":
    "series-edit.md",
-   "hash":"9424800c53",
+   "hash":"3d355ea5a1",
    "tags":[
    "episode","series","films","template","recaps","every","part","frames"
   ],"sections":[

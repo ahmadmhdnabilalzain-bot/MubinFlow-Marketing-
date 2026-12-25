@@ -213,7 +213,6 @@
       "minExamples": 2,
       "minSources": 30,
       "templates": [
-        "landing-page-build",
         "qa-report",
         "assessment-website",
         "website-build",

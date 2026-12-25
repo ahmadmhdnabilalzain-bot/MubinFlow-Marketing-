@@ -1,7 +1,7 @@
 # Sign-off gates
 
 **Trigger:** the project manager submits a `project-plan`; the web
-developer submits a `landing-page-build` or `qa-report`; before the
+developer submits a `website-build` or `qa-report`; before the
 Operations Manager sends a monthly operations figures or `sop` for sign-off.
 
 **Inputs:** the artifact; page brief, `measurement-plan`,
@@ -13,7 +13,7 @@ checks by number, required fixes, who fixes them, resubmission date.
 
 ## Who signs what (per `org/artifacts.json`)
 
-- `project-plan`, `landing-page-build`, `qa-report`: the Operations
+- `project-plan`, `website-build`, `qa-report`: the Operations
   Manager signs off.
 - monthly operations figures, `sop`: the Managing Director signs off; the
   Operations
@@ -40,7 +40,7 @@ Use the [project-plan checklist](../checklists/signoff-project-plan.md).
 4. Check gates: reviews and sign-offs appear as tasks with owners.
 5. Decide. Done when the note names every failed check.
 
-## landing-page-build
+## website-build
 
 Use the [landing-page checklist](../checklists/signoff-landing-page.md).
 Verify against the page brief: content and claims match the

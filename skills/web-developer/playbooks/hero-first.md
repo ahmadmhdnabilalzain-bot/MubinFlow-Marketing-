@@ -9,7 +9,7 @@ in both languages, the one action, and whatever real proof the client
 supplied. For a paid landing page, the page brief.
 **Output**: a rendered hero in each chosen language with a cold review on
 file; recorded in the build file (for a landing page, in
-[`landing-page-build`](../templates/landing-page-build.md)).
+[`website-build`](../templates/website-build.md)).
 
 The practice of building the hero alone and reviewing it cold before
 the rest exists is read from an open design skill. [S239]

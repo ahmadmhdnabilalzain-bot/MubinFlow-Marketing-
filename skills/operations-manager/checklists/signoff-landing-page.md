@@ -1,4 +1,4 @@
-# Checklist: sign off a landing-page-build
+# Checklist: sign off a website build
 
 Check against page brief, approved copy and the
 `measurement-plan`. Evidence is a link, screenshot or log.

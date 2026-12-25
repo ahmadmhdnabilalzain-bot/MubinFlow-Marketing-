@@ -11,8 +11,8 @@ problem that a layout fix will not solve.
 `assessment-website`, keyword and topic map from the seo-specialist,
 analytics, the audience notes.
 **Output**: sitemap, key flows, wireframes and a prototype brief,
-attached to the `landing-page-build` (template:
-[build template](../templates/landing-page-build.md)).
+attached to the `website-build` (template:
+[build template](../templates/website-build.md)).
 
 The order is fixed: structure, flows, low-fidelity wireframes,
 prototype, then visual design. A senior refuses to design visuals on

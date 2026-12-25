@@ -447,7 +447,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"43091501ad",
+   "hash":"c0c34c149b",
    "tags":[
    "read","concept","treatment","look","schedule","sources","approved",
    "book"
@@ -456,7 +456,7 @@
    [7,2,"Playbooks"],
    [12,2,"Time"],
    [17,2,"Development"],
-   [28,2,"Choosing"]
+   [27,2,"Choosing"]
   ]},
   {"file":
    "look-book.md",
@@ -476,15 +476,15 @@
   ]},
   {"file":
    "playbook-develop-a-concept.md",
-   "hash":"596d5f6df4",
+   "hash":"bdb032b75a",
    "tags":[
-   "idea","client","brief","test","treatment","film","fits","write"
+   "idea","client","brief","test","treatment","develop","film","fits"
   ],"sections":[
    [1,1,"Playbook: develop a concept, brief to approved treatment"],
    [5,2,"When to use, and when not"],
    [10,2,"Brief to hand-in"],
-   [26,2,"Quality gate"],
-   [36,2,"Choosing"],
+   [27,2,"Quality gate"],
+   [37,2,"Choosing"],
    [46,2,"Worked example (invented)"],
    [55,2,"Run here"]
   ]},
@@ -502,22 +502,6 @@
    [55,2,"Choosing"],
    [66,2,"Worked example (invented)"],
    [73,2,"Run here"]
-  ]},
-  {"file":
-   "series-bible.md",
-   "hash":"e8c2d89b32",
-   "tags":[
-   "rules","episode","series","episodes","release","batch","cast","grid"
-  ],"sections":[
-   [1,1,"The series bible: episodes, cast, cadence and continuity"],
-   [11,2,"When to use, and when not"],
-   [16,2,"Contents"],
-   [39,2,"Method: building it"],
-   [50,2,"Rules"],
-   [60,2,"Trap"],
-   [65,2,"Choosing"],
-   [76,2,"Worked example (invented)"],
-   [82,2,"Not run"]
   ]},
   {"file":
    "treatment.md",

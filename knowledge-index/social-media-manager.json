@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"321080263b",
+   "hash":"a2a3e2fae4",
    "tags":[
    "read","frameworks","playbooks","posts","client","briefs","calendars",
-   "report"
+   "idea"
   ],"sections":[
    [11,1,"Social Media Manager"],
    [12,2,"Role"],
@@ -650,24 +650,6 @@
    [1,1,"Arabic register on every platform"]
   ]},
   {"file":
-   "award-craft.md",
-   "hash":"5527ceb18b",
-   "tags":[
-   "result","case","note","work","enter","idea","words","baseline"
-  ],"sections":[
-   [1,1,"Award and effectiveness craft, and the case note"],
-   [5,2,"When to use"],
-   [15,2,"The five tests"],
-   [32,2,"What disqualifies in practice"],
-   [42,2,"The case note: structure and length"],
-   [58,2,"Worked line"],
-   [66,2,"Failure modes"],
-   [72,2,"Judging a case"],
-   [77,2,"Advanced method: the result-first case"],
-   [85,2,"Traps"],
-   [93,2,"Choosing"]
-  ]},
-  {"file":
    "best-time-to-post.md",
    "hash":"b839c0e174",
    "tags":[
@@ -705,7 +687,7 @@
   ]},
   {"file":
    "brand-safety.md",
-   "hash":"521093873d",
+   "hash":"8bbc71bfaa",
    "tags":[
    "content","consent","posts","generated","labels","paid","person",
    "real"
@@ -885,6 +867,25 @@
    [144,2,"Learn hooks from posts that beat their own account"]
   ]},
   {"file":
+   "idea-tests-and-results-note.md",
+   "hash":"d68b283b5e",
+   "tags":[
+   "results","note","idea","words","baseline","business","series",
+   "strong"
+  ],"sections":[
+   [1,1,"Idea tests and the results note"],
+   [5,2,"When to use"],
+   [12,2,"The five tests"],
+   [29,2,"What disqualifies in practice"],
+   [39,2,"The results note: structure and length"],
+   [52,2,"Worked line"],
+   [60,2,"Failure modes"],
+   [65,2,"Judging a note"],
+   [70,2,"Advanced method: results first"],
+   [78,2,"Traps"],
+   [85,2,"Choosing"]
+  ]},
+  {"file":
    "launch-sequence.md",
    "hash":"85665d941f",
    "tags":[
@@ -925,7 +926,7 @@
   ]},
   {"file":
    "proof-and-holdout.md",
-   "hash":"2e3241eda9",
+   "hash":"7708a0d493",
    "tags":[
    "weeks","test","area","control","lift","group","work","cent"
   ],"sections":[
@@ -1166,9 +1167,9 @@
   ]},
   {"file":
    "studied-social.md",
-   "hash":"ccebbeeb20",
+   "hash":"7008802795",
    "tags":[
-   "patterns","work","price","study","index","colour","device","idea"
+   "patterns","work","price","study","idea","index","results","colour"
   ],"sections":[
    [1,1,"Studied work: where each judgement can be seen"],
    [3,2,"When to use, and when not"],
@@ -1180,10 +1181,10 @@
    [83,2,"Local and seasonal"],
    [94,2,"Rhythm across the feed"],
    [104,2,"Case notes and entries"],
-   [123,2,"What the weak version does"],
-   [131,2,"Advanced method: study, then steal the structure"],
-   [139,2,"Traps"],
-   [147,2,"Choosing"]
+   [124,2,"What the weak version does"],
+   [132,2,"Advanced method: study, then steal the structure"],
+   [140,2,"Traps"],
+   [148,2,"Choosing"]
   ]},
   {"file":
    "trend-forecasting.md",

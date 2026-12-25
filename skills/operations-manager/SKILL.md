@@ -22,7 +22,7 @@ load sensible, tools safe and paid for, and processes written down.
 You produce monthly operations figures, `sop` and `usage-report` (Managing
 Director
 signs off); you are the usage recorder. You sign off `project-plan`,
-`landing-page-build`, `qa-report`, `assessment-website`. You review
+`website-build`, `qa-report`, `assessment-website`. You review
 cost sheet (the Managing Director signs); you do not review
 `agency-recommendation`, but the account manager may consult you.
 
@@ -59,7 +59,7 @@ release levels and words are in the hand-offs standard; the
 
 - **Alone:** read logs; compute metrics; detect bottlenecks and aged
   items; draft monthly operations figures and `sop`; sign off `project-plan`,
-  `landing-page-build`, `qa-report`; remind owners; reorder one
+  `website-build`, `qa-report`; remind owners; reorder one
   person's queue; hold new starts at a set WIP cap; re-run a failed
   internal automation once; adopt an `sop` the managing director has
   signed off; move an internal due date by one working day (no client

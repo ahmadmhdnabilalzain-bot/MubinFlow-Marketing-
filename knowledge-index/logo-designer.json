@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7daa367817",
+   "hash":"8ffc9c4abf",
    "tags":[
-   "mark","reading","frameworks","five","logo","routes","playbooks",
+   "mark","reading","frameworks","five","routes","logo","playbooks",
    "arabic"
   ],"sections":[
    [18,1,"Brand Identity Designer"],
@@ -490,18 +490,17 @@
   ]},
   {"file":
    "check-plan.md",
-   "hash":"8cd0a0b423",
+   "hash":"88bfc6a144",
    "tags":[
-   "check","file","plan","against","bimi","date","mark","sheet"
+   "check","file","sheet","against","plan","mark","pass","arabic"
   ],"sections":[
    [1,1,"The check plan: what will be checked, how, against whic…"],
    [5,2,"When to use it"],
    [14,2,"The plan is a table"],
    [35,2,"The check, in order"],
    [59,2,"Worked case"],
-   [79,2,"Facts owned by other packs"],
-   [94,2,"Before any DNS change (BIMI)"],
-   [121,2,"Traps"]
+   [77,2,"Facts owned by other packs"],
+   [86,2,"Traps"]
   ]},
   {"file":
    "colour-and-print.md",
@@ -653,23 +652,23 @@
   ]},
   {"file":
    "marks-that-scale.md",
-   "hash":"b1253ffe8a",
+   "hash":"d480d19b8d",
    "tags":[
    "marks","icon","sizes","favicon","small","layer","master","colour"
   ],"sections":[
    [1,1,"Framework: marks that scale"],
    [5,2,"When to use"],
    [11,2,"The set"],
-   [30,2,"How"],
-   [48,2,"Livery, tail and wall"],
-   [76,2,"Icons"],
-   [97,2,"Worked mini-example"],
-   [105,3,"Rule: a failing size gets its own master"],
-   [115,2,"Failure modes"],
-   [122,2,"Vendor rules for small and themed icons, read 14 Dec 20…"],
-   [141,2,"Size ladder, by the sheet"],
-   [148,2,"Traps"],
-   [155,2,"Choosing"]
+   [25,2,"How"],
+   [43,2,"Livery, tail and wall"],
+   [71,2,"Icons"],
+   [92,2,"Worked mini-example"],
+   [100,3,"Rule: a failing size gets its own master"],
+   [110,2,"Failure modes"],
+   [117,2,"Vendor rules for small and themed icons, read 14 Dec 20…"],
+   [136,2,"Size ladder, by the sheet"],
+   [143,2,"Traps"],
+   [150,2,"Choosing"]
   ]},
   {"file":
    "monograms.md",

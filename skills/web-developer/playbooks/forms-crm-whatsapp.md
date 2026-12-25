@@ -8,7 +8,7 @@ without source data.
 `measurement-plan` (UTM rules, events), CRM name and access from the
 client, the client's WhatsApp number.
 **Output**: working form and button, test log, field map, spam
-controls. Goes into the `landing-page-build` and `qa-report`.
+controls. Goes into the `website-build` and `qa-report`.
 
 ## Steps
 

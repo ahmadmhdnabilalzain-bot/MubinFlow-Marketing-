@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"666e876324",
+   "hash":"948d1c0fab",
    "tags":[
    "read","frameworks","playbooks","examples","plan","test","strategy",
    "client"
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"3c43e15163",
+   "hash":"03ba2d6ceb",
    "tags":[
    "support","title","https","published","publisher","retrieved","tier",
    "google"
@@ -129,48 +129,45 @@
    [807,2,"S6427"],
    [817,2,"S9200"],
    [828,2,"S9206"],
-   [836,2,"S9207"],
-   [845,2,"S9208"],
-   [854,2,"S11320"],
-   [866,2,"S11321"],
-   [876,2,"S11322"],
-   [886,2,"S11323"],
-   [896,2,"S11324"],
-   [906,2,"S11325"],
-   [916,2,"S13530"],
-   [928,2,"S13531"],
-   [939,2,"S13532"],
-   [950,2,"S13533"],
-   [960,2,"S15700"],
-   [969,2,"S15701"],
-   [978,2,"S15702"],
-   [987,2,"S15703"],
-   [996,2,"S15704"],
-   [1005,2,"S15705"],
-   [1014,2,"S15706"],
-   [1023,2,"S15707"],
-   [1032,2,"S15708"],
-   [1041,2,"S15709"],
-   [1050,2,"S18300"],
-   [1060,2,"S18301"],
-   [1070,2,"S18302"],
-   [1080,2,"S18303"],
-   [1090,2,"S18304"],
-   [1100,2,"S18305"],
-   [1109,2,"S18306"],
-   [1119,2,"S18307"],
-   [1130,2,"S18308"],
-   [1140,2,"S19601"],
-   [1151,2,"S19602"],
-   [1162,2,"S19603"],
-   [1174,2,"S19604"],
-   [1185,2,"S19605"],
-   [1197,2,"S19606"],
-   [1211,2,"S19607"],
-   [1222,2,"S19608"],
-   [1235,2,"S19609"],
-   [1247,2,"S19610"],
-   [1259,2,"S35400"]
+   [836,2,"S9208"],
+   [845,2,"S11320"],
+   [857,2,"S11321"],
+   [867,2,"S11322"],
+   [877,2,"S11323"],
+   [887,2,"S11324"],
+   [897,2,"S11325"],
+   [907,2,"S13530"],
+   [919,2,"S13531"],
+   [930,2,"S13532"],
+   [941,2,"S13533"],
+   [951,2,"S15700"],
+   [960,2,"S15701"],
+   [969,2,"S15702"],
+   [978,2,"S15703"],
+   [987,2,"S15704"],
+   [996,2,"S15705"],
+   [1005,2,"S15706"],
+   [1014,2,"S15707"],
+   [1023,2,"S15708"],
+   [1032,2,"S15709"],
+   [1041,2,"S18300"],
+   [1051,2,"S18301"],
+   [1061,2,"S18302"],
+   [1071,2,"S18303"],
+   [1081,2,"S18304"],
+   [1091,2,"S18305"],
+   [1100,2,"S18306"],
+   [1110,2,"S18308"],
+   [1120,2,"S19601"],
+   [1131,2,"S19602"],
+   [1142,2,"S19603"],
+   [1154,2,"S19605"],
+   [1166,2,"S19606"],
+   [1180,2,"S19607"],
+   [1191,2,"S19608"],
+   [1204,2,"S19609"],
+   [1216,2,"S19610"],
+   [1228,2,"S35400"]
   ]},
   {"file":
    "submitting.md",
@@ -318,14 +315,14 @@
   ]},
   {"file":
    "calendar-shift-nujum-tutoring.md",
-   "hash":"824825f4bf",
+   "hash":"b7051d1b3f",
    "tags":[
-   "february","march","days","month","year","cent","last","playbooks"
+   "february","march","days","month","year","cent","last","roadmap"
   ],"sections":[
    [1,1,"Example: calendar shift check, Nujum Tutoring"],
-   [10,2,"The strategy and its roadmap"],
-   [22,2,"The check"],
-   [39,2,"Re-weighting"]
+   [9,2,"The strategy and its roadmap"],
+   [21,2,"The check"],
+   [38,2,"Re-weighting"]
   ]},
   {"file":
    "competitor-watch-daleel.md",
@@ -626,20 +623,19 @@
   ]},
   {"file":
    "behavioural-science.md",
-   "hash":"05b3db6148",
+   "hash":"74a3ef23d0",
    "tags":[
-   "principle","test","work","effect","proof","barrier","behaviour",
-   "lifts"
+   "principle","test","work","effect","proof","barrier","lifts","page"
   ],"sections":[
    [1,1,"Consumer psychology and behavioural science"],
    [7,2,"When to use"],
    [14,2,"What the evidence supports, and how strongly"],
    [34,2,"Two frames to organise the ideas (read 2026-12-14)"],
-   [48,2,"Principles: how to apply, where oversold"],
-   [79,2,"How"],
-   [88,2,"Worked mini-example: Rimal Roastery"],
-   [100,2,"Choosing"],
-   [111,2,"Failure modes"]
+   [46,2,"Principles: how to apply, where oversold"],
+   [77,2,"How"],
+   [86,2,"Worked mini-example: Rimal Roastery"],
+   [98,2,"Choosing"],
+   [109,2,"Failure modes"]
   ]},
   {"file":
    "brand-and-activation.md",
@@ -661,10 +657,10 @@
   ]},
   {"file":
    "concept-generation-and-validation.md",
-   "hash":"ab8bfb7dd6",
+   "hash":"7848463308",
    "tags":[
-   "buyers","contexts","test","category","concept","list","mentions",
-   "client"
+   "buyers","contexts","test","category","list","mentions","client",
+   "concept"
   ],"sections":[
    [1,1,"Concept generation and validation"],
    [7,2,"When to use, and when not"],
@@ -1451,20 +1447,6 @@
    [45,2,"Choosing"]
   ]},
   {"file":
-   "brand-valuation.md",
-   "hash":"34a20f11a5",
-   "tags":[
-   "brand","valuation","adviser","client's","fits","range","read","side"
-  ],"sections":[
-   [1,1,"Brand valuation: what a client can and cannot say"],
-   [14,2,"The standard"],
-   [24,2,"Two views"],
-   [33,2,"A relief-from-royalty sketch"],
-   [45,2,"Price-premium read"],
-   [52,2,"Trap"],
-   [57,2,"Choosing"]
-  ]},
-  {"file":
    "budgeting-method.md",
    "hash":"8e8b3fbfce",
    "tags":[
@@ -1479,15 +1461,15 @@
   ]},
   {"file":
    "category-design.md",
-   "hash":"5c035e4706",
+   "hash":"d20783332e",
    "tags":[
    "category","factors","offers","s18308","buyers","canvas","client",
    "fits"
   ],"sections":[
    [1,1,"Category design and blue-ocean moves"],
    [12,2,"Method"],
-   [35,2,"Starting point and traps"],
-   [44,2,"Choosing"]
+   [34,2,"Starting point and traps"],
+   [43,2,"Choosing"]
   ]},
   {"file":
    "claims-and-cause.md",
@@ -1529,17 +1511,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"66e19b2524",
+   "hash":"347a98f34a",
    "tags":[
    "read","brand","research","audit","price","strategy","budgeting",
    "design"
   ],"sections":[
    [1,1,"Research, brand and strategy toolkit: index (unit G9)"],
    [6,2,"Brand"],
-   [26,2,"Research"],
-   [41,2,"Strategy tools"],
-   [51,2,"Worked cases (invented UAE firms)"],
-   [57,2,"Scripts (in scripts/)"]
+   [22,2,"Research"],
+   [37,2,"Strategy tools"],
+   [47,2,"Worked cases (invented UAE firms)"],
+   [53,2,"Scripts (in scripts/)"]
   ]},
   {"file":
    "interview-method.md",
@@ -1570,19 +1552,6 @@
    [100,2,"Choosing"]
   ]},
   {"file":
-   "new-offer-stage-gate.md",
-   "hash":"726cf62bb7",
-   "tags":[
-   "gates","pilot","launch","read","s19604","concept","line","client"
-  ],"sections":[
-   [1,1,"New product or service: stages, gates, pilot and launch…"],
-   [13,2,"Stages and gates"],
-   [27,2,"What the source defines (read 2026-12-14)"],
-   [42,2,"Pilot design"],
-   [54,2,"Launch readiness"],
-   [66,2,"Choosing"]
-  ]},
-  {"file":
    "okrs.md",
    "hash":"4073d823ab",
    "tags":[
@@ -1607,15 +1576,15 @@
   ]},
   {"file":
    "price-research.md",
-   "hash":"df974475e0",
+   "hash":"c613aa3ae8",
    "tags":[
-   "price","buyers","offers","meter","pricing","conjoint","fits","range"
+   "price","buyers","meter","offers","pricing","conjoint","fits","range"
   ],"sections":[
    [1,1,"Price research and price architecture"],
    [15,2,"Methods"],
-   [39,2,"What the price-meter source says (read 2026-12-14)"],
-   [58,2,"Price architecture"],
-   [71,2,"Choosing"]
+   [38,2,"What the price-meter source says (read 2026-12-14)"],
+   [57,2,"Price architecture"],
+   [70,2,"Choosing"]
   ]},
   {"file":
    "questionnaire-design.md",
@@ -1683,78 +1652,31 @@
  ]},
  {"dir":"library/l3","files":[
   {"file":
-   "awareness-bahr-logistics.md",
-   "hash":"8529a1be06",
-   "tags":[
-   "drivers","awareness","campaign","capability","depot","fleet",
-   "incentive","invented"
-  ],"sections":[
-   [1,1,"Example: a road-safety awareness campaign for a fleet o…"],
-   [8,2,"Read"],
-   [23,2,"Choice"]
-  ]},
-  {"file":
-   "behaviour-change-campaigns.md",
-   "hash":"5e74e04074",
-   "tags":[
-   "behaviour","rule","client","functions","s9208","groups","capability",
-   "fits"
-  ],"sections":[
-   [1,1,"Government and public-awareness campaigns"],
-   [15,2,"The method"],
-   [50,2,"What the source defines (read 2026-12-14)"],
-   [71,2,"Traps from the source"],
-   [82,2,"Choosing"]
-  ]},
-  {"file":
    "index.md",
-   "hash":"6643ec51ee",
+   "hash":"bd549424e9",
    "tags":[
-   "read","campaigns","skill","file","multi-location","pilot","public",
-   "tools"
+   "read","file","multi-location","skill","assumed","businesses",
+   "campaigns","catchments"
   ],"sections":[
    [1,1,"B2B, retail and public campaigns: index (unit L3)"],
    [6,2,"Frameworks"],
-   [17,2,"Playbooks"],
-   [23,2,"Worked examples (invented UAE businesses)"],
-   [27,2,"Script"]
+   [13,2,"Playbooks"],
+   [16,2,"Worked examples (invented UAE businesses)"],
+   [19,2,"Script"]
   ]},
   {"file":
    "multi-location.md",
-   "hash":"6e81bdea27",
+   "hash":"a8322e7b50",
    "tags":[
-   "site","local","rule","planning","profile","offer","outlets","brand"
+   "site","local","rule","profile","offer","outlets","planning","brand"
   ],"sections":[
    [1,1,"Multi-location, franchise and local-market planning"],
    [13,2,"The method"],
-   [43,2,"Measures"],
-   [49,2,"Choosing"],
-   [61,2,"Business Profile rules that shape the plan, read today"],
-   [77,2,"Choosing a profile set-up"],
-   [88,2,"More traps"]
-  ]},
-  {"file":
-   "operating-model.md",
-   "hash":"9b09ea0067",
-   "tags":[
-   "agency","client","rule","tools","in-house","owner","cost","data"
-  ],"sections":[
-   [1,1,"Marketing operating model: team, agency roster, tools"],
-   [11,2,"The method"],
-   [47,2,"Choosing"]
-  ]},
-  {"file":
-   "public-awareness-campaign.md",
-   "hash":"0284cfd6b3",
-   "tags":[
-   "behaviour","campaign","barrier","levers","fits","pilot","target",
-   "audience"
-  ],"sections":[
-   [1,1,"Playbook: a behaviour-change or awareness campaign"],
-   [10,2,"Steps"],
-   [23,2,"Quality gate"],
-   [30,2,"Failure modes"],
-   [35,2,"Choosing"]
+   [42,2,"Measures"],
+   [48,2,"Choosing"],
+   [60,2,"Business Profile rules that shape the plan, read today"],
+   [76,2,"Choosing a profile set-up"],
+   [87,2,"More traps"]
   ]},
   {"file":
    "regulated-sector-routine.md",
@@ -1767,19 +1689,6 @@
    [11,2,"The routine"],
    [41,2,"Failure modes"],
    [46,2,"Choosing"]
-  ]},
-  {"file":
-   "store-plan.md",
-   "hash":"f767ffdd26",
-   "tags":[
-   "site","plan","page","three","visits","actions","budget","date"
-  ],"sections":[
-   [1,1,"Playbook and template: the store-level plan"],
-   [10,2,"The page"],
-   [24,2,"Steps"],
-   [31,2,"Quality gate"],
-   [38,2,"Failure modes"],
-   [43,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/m14","files":[
@@ -1921,21 +1830,6 @@
   ]}
  ]},
  {"dir":"playbooks","files":[
-  {"file":
-   "annual-plan-360.md",
-   "hash":"afa9dac3dd",
-   "tags":[
-   "year","dates","launch","months","moment","calendar","owned","days"
-  ],"sections":[
-   [1,1,"Playbook: the annual plan and the 360 launch"],
-   [7,2,"Trigger"],
-   [13,2,"Inputs"],
-   [20,2,"Steps"],
-   [58,2,"The 360 launch sequence"],
-   [88,2,"Common failures"],
-   [96,2,"Worked example: Rimal Roastery, Ramadan and Eid 2027"],
-   [108,2,"Effort"]
-  ]},
   {"file":
    "audience-segmentation.md",
    "hash":"339eb685f9",
@@ -2181,21 +2075,6 @@
    [87,2,"Quality gate"],
    [93,2,"Failure modes"],
    [100,2,"Effort"]
-  ]},
-  {"file":
-   "product-concept.md",
-   "hash":"bc5c29091a",
-   "tags":[
-   "concept","done","test","line","customer","client","language","claims"
-  ],"sections":[
-   [1,1,"Playbook: product or service concept"],
-   [5,2,"Trigger"],
-   [10,2,"Inputs"],
-   [16,2,"Steps"],
-   [39,2,"Decision points"],
-   [48,2,"Quality gate"],
-   [54,2,"Failure modes"],
-   [60,2,"Effort"]
   ]},
   {"file":
    "review-refresh.md",

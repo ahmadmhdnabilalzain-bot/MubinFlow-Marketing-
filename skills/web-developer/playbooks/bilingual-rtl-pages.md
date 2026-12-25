@@ -18,7 +18,7 @@ store has "a partial Arabic version" (Rimal Roastery).
 translate and publish), brand fonts from the graphic-designer,
 page brief.
 **Output**: Arabic and English versions with matching tracking, in the
-`landing-page-build` and checked in the `qa-report`.
+`website-build` and checked in the `qa-report`.
 
 ## Steps
 

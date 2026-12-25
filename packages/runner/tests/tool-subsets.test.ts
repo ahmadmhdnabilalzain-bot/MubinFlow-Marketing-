@@ -166,7 +166,7 @@ describe("a step that is not a lifecycle step", () => {
     const odd = names("copywriter", "copy-deliverable", "generate");
     expect(odd).toEqual(names("copywriter", "copy-deliverable", "start"));
     expect(odd.length).toBeLessThan(15);
-    expect(stepKindOf({ step: "generate", artifact: "proposal" }))
+    expect(stepKindOf({ step: "generate", artifact: "copy-deliverable" }))
       .toBe("start");
     expect(stepKindOf({ step: "start", artifact: "consult" as never }))
       .toBe("consult");

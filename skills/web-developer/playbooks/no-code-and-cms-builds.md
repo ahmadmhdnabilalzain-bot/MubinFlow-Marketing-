@@ -9,7 +9,7 @@ platform intact and stay editable.
 `access-checklist`, plan name and renewal date.
 **Output**: a build note: platform, plan, token map, page and
 component map, editor roles, limits, restore point; attached to the
-`landing-page-build`.
+`website-build`.
 
 Tracking, limits and API facts per builder are in
 [site builders](site-builders.md), [Shopify](shopify-store-setup.md),
@@ -123,4 +123,4 @@ doctor card row, treatment grid, FAQ, form block, footer), a Doctors
 post type with five fields, Arabic as a separate language folder,
 editors limited to content, a backup before the switch, hand-over
 notes for Faisal. The booking page is built first as a landing
-page; see the [clinic build](../examples/clinic-landing-page-build.md).
+page; see the [built website](../examples/zahra-website-build.md).

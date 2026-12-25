@@ -216,7 +216,7 @@
   ]},
   {"file":
    "daleel-project-plan.md",
-   "hash":"b65f440cb4",
+   "hash":"b6bee2f765",
    "tags":[
    "account-manager","client","days","build","plan","operations-manager",
    "ppc-specialist","performance-lead"
@@ -437,7 +437,7 @@
   ]},
   {"file":
    "marketing-dependency-chains.md",
-   "hash":"cf33c56ecd",
+   "hash":"da6f19a4e5",
    "tags":[
    "chains","client","approval","copy","tracking","filing","plan","test"
   ],"sections":[
@@ -563,7 +563,7 @@
   ]},
   {"file":
    "work-breakdown.md",
-   "hash":"5397e908c4",
+   "hash":"6c278820b3",
    "tags":[
    "tasks","work","owner","agents","approval","client","output",
    "breakdown"
@@ -1017,7 +1017,7 @@
   ]},
   {"file":
    "launch-runbook.md",
-   "hash":"1ced8b2163",
+   "hash":"a2e122113f",
    "tags":[
    "hour","launch","test","working","checks","live","time","done"
   ],"sections":[

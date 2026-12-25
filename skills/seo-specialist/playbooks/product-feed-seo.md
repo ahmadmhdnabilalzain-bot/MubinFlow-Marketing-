@@ -2,7 +2,7 @@
 
 Trigger: a store selling on its own site; a client asking about
 Merchant Center. Inputs: catalogue export, `keyword-map`,
-`landing-page-build`. Output: a visibility plan in a `seo-change-set`.
+`website-build`. Output: a visibility plan in a `seo-change-set`.
 Verified: 2026-12-14. On-site category and product work is in [store
 SEO](store-seo.md).
 

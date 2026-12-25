@@ -2,12 +2,6 @@
 
 Part 7 of 7.
 
-#### `sop`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
 #### `usage-report`
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.

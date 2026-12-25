@@ -4545,39 +4545,6 @@
   },
   {
    "match": [
-    "skills/marketing-strategist/playbooks/annual-plan-",
-    "360.md"
-   ],
-   "segment": "order-steps",
-   "inline": true,
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "pictures-and-video"
-   ],
-   "in": {
-    "website": {
-     "inline": false
-    },
-    "logo-and-identity": {
-     "inline": false
-    },
-    "seo-geo": {
-     "inline": false
-    },
-    "social-campaigns": {
-     "inline": false
-    },
-    "pictures-and-video": {
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
     "skills/marketing-strategist/playbooks/journey-chan",
     "nel-plan.md"
    ],
@@ -4611,39 +4578,6 @@
   },
   {
    "match": "skills/marketing-strategist/playbooks/win-plan.md",
-   "segment": "order-steps",
-   "inline": true,
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "pictures-and-video"
-   ],
-   "in": {
-    "website": {
-     "inline": false
-    },
-    "logo-and-identity": {
-     "inline": false
-    },
-    "seo-geo": {
-     "inline": false
-    },
-    "social-campaigns": {
-     "inline": false
-    },
-    "pictures-and-video": {
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/marketing-strategist/playbooks/product-conc",
-    "ept.md"
-   ],
    "segment": "order-steps",
    "inline": true,
    "services": [
@@ -6684,16 +6618,6 @@
    ],
    "services": [
     "seo-geo"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
-    "skills/copywriter/playbooks/brand-platform-and-lau",
-    "nch-film.md"
-   ],
-   "services": [
-    "pictures-and-video"
    ],
    "byName": true
   },
@@ -8898,13 +8822,6 @@
    "byName": true
   },
   {
-   "match": "skills/ppc-specialist/frameworks/make-goods.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
    "match": [
     "skills/ppc-specialist/frameworks/match-negatives.m",
     "d"
@@ -9891,16 +9808,6 @@
   },
   {
    "match": [
-    "skills/seo-specialist/playbooks/marketplace-and-fe",
-    "ed-seo.md"
-   ],
-   "services": [
-    "seo-geo"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
     "skills/seo-specialist/playbooks/migration-protecti",
     "on.md"
    ],
@@ -10261,13 +10168,6 @@
   },
   {
    "match": "skills/video-editing/inputs.md",
-   "services": [
-    "pictures-and-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/video-editing/long-form.md",
    "services": [
     "pictures-and-video"
    ],
@@ -11835,26 +11735,6 @@
    "match": "skills/generation-specialist/SKILL.md",
    "services": "all",
    "segment": "craft"
-  },
-  {
-   "match": [
-    "skills/business-kit/playbooks/make-social-and-what",
-    "sapp-kit.md"
-   ],
-   "services": [
-    "logo-and-identity",
-    "social-content"
-   ],
-   "byName": true,
-   "in": {
-    "logo-and-identity": {
-     "segment": "studies",
-     "inline": false
-    },
-    "social-content": {
-     "segment": "craft"
-    }
-   }
   },
   {
    "match": "skills/copywriter/uae.md",

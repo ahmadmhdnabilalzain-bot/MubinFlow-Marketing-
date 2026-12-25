@@ -334,11 +334,6 @@
    "see-web",
    "walk-app"
   ],
-  "landing-page-build": [
-   "build-site",
-   "check-site",
-   "speed"
-  ],
   "qa-report": [
    "check-site",
    "speed"

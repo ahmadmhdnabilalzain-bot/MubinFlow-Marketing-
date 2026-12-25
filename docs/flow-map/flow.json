@@ -8148,7 +8148,7 @@
       "rules": {
         "checklists": 6,
         "frameworks": 26,
-        "playbooks": 16,
+        "playbooks": 15,
         "named": {
           "count": 1,
           "files": [
@@ -8165,7 +8165,7 @@
       "rules": {
         "checklists": 5,
         "frameworks": 43,
-        "playbooks": 23,
+        "playbooks": 21,
         "named": {
           "count": 0,
           "files": []
@@ -8275,7 +8275,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 12,
-        "frameworks": 28,
+        "frameworks": 27,
         "playbooks": 20,
         "named": {
           "count": 0,
@@ -8349,8 +8349,8 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 4,
-        "frameworks": 22,
+        "checklists": 3,
+        "frameworks": 20,
         "playbooks": 22,
         "named": {
           "count": 1,
@@ -8459,7 +8459,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 11,
-        "frameworks": 54,
+        "frameworks": 53,
         "playbooks": 38,
         "named": {
           "count": 2,

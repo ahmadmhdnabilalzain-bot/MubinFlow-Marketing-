@@ -23,7 +23,7 @@ import type { Entry } from "./helpers";
 const F: MarketingNextFacts = { major: false, conditions: [],
   client: "walk-client", period: "2026-12-01-31d", today: "2026-12-20",
     level: 1,
-  scope: MarketingServiceId.options.filter((x) => x !== "agency-only") };
+  scope: MarketingServiceId.options };
 const marketingNextSteps = (have: readonly MarketingHaveDoc[],
   f: MarketingNextFacts) => {
   const r = rawNext(have, f);
