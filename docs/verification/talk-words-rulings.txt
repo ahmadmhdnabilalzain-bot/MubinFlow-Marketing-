@@ -125,3 +125,22 @@ ok 7 - a matter handed up is asked in the seat's words alone
 Meaning check: talk-guard.mjs classed.
 # pass 10
 # fail 0
+
+Sign-off gate: a ruled talk not acted on holds. Before the mend:
+ok 1 - a return filed after the approval cancels it
+ok 2 - an approval filed after the return stands
+ok 3 - an approval of one version does not sign the next
+ok 4 - a review after a return files a fresh approval
+not ok 5 - a ruling that does not stand holds the sign-off until acted on
+ok 6 - the same ruling, acted on, holds nothing
+# pass 5
+# fail 1
+After:
+ok 1 - a return filed after the approval cancels it
+ok 2 - an approval filed after the return stands
+ok 3 - an approval of one version does not sign the next
+ok 4 - a review after a return files a fresh approval
+ok 5 - a ruling that does not stand holds the sign-off until acted on
+ok 6 - the same ruling, acted on, holds nothing
+# pass 6
+# fail 0
