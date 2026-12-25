@@ -19,6 +19,12 @@ async function refused(answer) {
     const t = `${q.system}${q.task}`;
     if (/"confirmed"/.test(t)) return { text: had('I have it.') };
     if (/"stands"/.test(t)) return { text: ruled(ORDER, false) };
+    // the director's own yes or no on what the writer then said
+    if (/"settled"/.test(q.task)) {
+      const settled = q.task.includes('A cup alone');
+      return { text: JSON.stringify({ settled, words: settled
+        ? 'That is what I asked.' : 'That does not do it.' }) };
+    }
     sent.push(q.task);
     return { text: q.task.includes(ORDER) ? answer : 'I hold to it.' };
   };
@@ -42,6 +48,12 @@ test('the writer is given the ruling and new words meet it', async () => {
 
 test('words the writer already said hold the talk', async () => {
   const { talks } = await refused('A hand holding a cup.');
+  assert.equal(talks[0].acted, undefined);
+  assert.equal(talkProblems(talks).length, 1);
+});
+
+test('new words that refuse the ruling hold the talk', async () => {
+  const { talks } = await refused('I will not. The picture stays.');
   assert.equal(talks[0].acted, undefined);
   assert.equal(talkProblems(talks).length, 1);
 });

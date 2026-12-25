@@ -58,7 +58,9 @@ test('a concept ruled on buys no further picture, in the judge\'s words',
     const ask = async ({ task }) => ({ text: task.startsWith('Rule on')
       ? '{"stands":false,"words":"Stop these pictures."}'
       : task.startsWith('Say whether')
-        ? '{"confirmed":true,"words":"I have it."}' : 'Noted.' });
+        ? '{"confirmed":true,"words":"I have it."}'
+        : task.includes('"settled"')
+          ? '{"settled":true,"words":"That ends it."}' : 'Noted.' });
     const talk = previewTalk({ dir, job: 'INT-h', concept: 'c1', ask });
     let ruling;
     for (let round = 1; round < 6 && !ruling; round += 1) {

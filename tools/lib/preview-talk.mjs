@@ -8,6 +8,7 @@ import path from 'node:path';
 import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar, talkFor,
   talksAt,
   talksUnder, wasRuled } from './talk-seats.mjs';
+import { askerCheck } from './talk-seat.mjs';
 import { settle } from './talks.mjs';
 
 const JUDGE = 'creative-director';
@@ -35,13 +36,22 @@ export function previewTalk({ dir, job, concept, ask }) {
     return door({ channel: 'picture-judge', agent: MAKER, model, system,
       task: spentAsk(refused) });
   };
+  const judges = async (task) => {
+    const { model, system } = await agentSeat(JUDGE);
+    return (await door({ channel: 'picture-judge', agent: JUDGE, model,
+      system, task })).text;
+  };
   // no picture follows a ruling: the writer says what is made in its
-  // place, and only words it has not said meet the ruling
+  // place, and the director's own yes on those words meets the ruling
   const act = Object.assign(async (order, t) => {
     const said = await lastWords(`The ruling, which you follow: ${order}`);
     const words = said.text.trim();
-    return !words || t.turns.some((x) => x.text === words)
-      ? { nothing: true } : { words };
+    if (!words || t.turns.some((x) => x.text === words)) {
+      return { nothing: true };
+    }
+    const took = await askerCheck(t, judges, { ruling: order, words },
+      store.save);
+    return took ? { words } : { nothing: true };
   }, { counted: true });
   const spec = (id, about) => ({ id, channel: 'picture-judge',
     opener: JUDGE, answerer: MAKER, about, save: store.save, act,
