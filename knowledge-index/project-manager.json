@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"a30e8cb701",
+   "hash":"7e3c2e0b04",
    "tags":[
    "read","playbooks","plan","frameworks","client","tasks","manager",
    "dates"
@@ -509,7 +509,7 @@
   ]},
   {"file":
    "person-in-the-room-routes.md",
-   "hash":"8f491af685",
+   "hash":"595d8a071a",
    "tags":[
    "manager","account","client","venue","contact","named","on-site",
    "pack"

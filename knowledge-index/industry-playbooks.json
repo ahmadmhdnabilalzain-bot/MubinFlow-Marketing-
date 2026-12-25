@@ -197,26 +197,26 @@
   ]},
   {"file":
    "food-and-delivery.md",
-   "hash":"f07bac9dc4",
+   "hash":"bc6772683f",
    "tags":[
-   "ordering","cent","first","delivery","direct","judgment","food","rate"
+   "ordering","cent","first","direct","judgment","delivery","food","rate"
   ],"sections":[
    [1,1,"Restaurants, cafes, cloud kitchens and food delivery"],
    [10,2,"Who buys, the trigger, the decision time"],
    [21,2,"The journey"],
    [31,2,"Named players and what they cost"],
    [56,2,"Channels that carry the load, and the ones that waste m…"],
-   [68,2,"Offers that work and the usual mistakes"],
-   [77,2,"Creative angles and proof buyers want"],
-   [85,2,"The funnel and its KPIs"],
-   [96,2,"Worked case (fictional): Zaatar Corner Kitchen"],
-   [120,2,"Seasonality"],
-   [146,2,"Regulatory flags"],
-   [180,2,"What a monthly budget buys [judgment]"],
-   [191,2,"The first 90 days"],
-   [201,2,"How it goes wrong"],
-   [219,2,"Benchmarks"],
-   [231,2,"Lead platforms"]
+   [66,2,"Offers that work and the usual mistakes"],
+   [75,2,"Creative angles and proof buyers want"],
+   [83,2,"The funnel and its KPIs"],
+   [94,2,"Worked case (fictional): Zaatar Corner Kitchen"],
+   [118,2,"Seasonality"],
+   [144,2,"Regulatory flags"],
+   [178,2,"What a monthly budget buys [judgment]"],
+   [189,2,"The first 90 days"],
+   [199,2,"How it goes wrong"],
+   [217,2,"Benchmarks"],
+   [229,2,"Lead platforms"]
   ]},
   {"file":
    "government.md",
@@ -420,7 +420,7 @@
   ]},
   {"file":
    "real-estate.md",
-   "hash":"d2e4d22338",
+   "hash":"9613d9de60",
    "tags":[
    "lead","permit","judgment","viewing","cent","costs","listing",
    "off-plan"
@@ -432,15 +432,15 @@
    [69,2,"The portals and what they do to the funnel"],
    [88,2,"The journey"],
    [99,2,"Channels that carry the load, and the ones that waste m…"],
-   [118,2,"Offers that work and the usual mistakes"],
-   [127,2,"Creative angles and proof buyers want"],
-   [137,2,"The funnel and its KPIs"],
-   [179,2,"What a monthly budget buys [judgment]"],
-   [198,2,"Seasonality"],
-   [214,2,"Regulatory flags"],
-   [251,2,"The first 90 days"],
-   [263,2,"How it goes wrong"],
-   [280,2,"Lead platforms"]
+   [116,2,"Offers that work and the usual mistakes"],
+   [125,2,"Creative angles and proof buyers want"],
+   [135,2,"The funnel and its KPIs"],
+   [177,2,"What a monthly budget buys [judgment]"],
+   [196,2,"Seasonality"],
+   [212,2,"Regulatory flags"],
+   [249,2,"The first 90 days"],
+   [261,2,"How it goes wrong"],
+   [278,2,"Lead platforms"]
   ]},
   {"file":
    "retail-and-online-stores.md",

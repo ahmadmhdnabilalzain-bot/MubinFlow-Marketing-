@@ -996,9 +996,9 @@
   ]},
   {"file":
    "rubric-by-deliverable.md",
-   "hash":"3c74a62f3c",
+   "hash":"e939accddb",
    "tags":[
-   "checked","hold","client","once","colour","first","voice","arabic"
+   "checked","hold","colour","first","once","voice","arabic","brand"
   ],"sections":[
    [1,1,"Rubric by deliverable"],
    [7,2,"website"],
@@ -1009,13 +1009,12 @@
    [53,2,"business-kit"],
    [62,2,"pictures"],
    [71,2,"copy"],
-   [80,2,"proposal"],
-   [92,2,"plan"],
-   [105,2,"audit"],
-   [117,2,"change-set"],
-   [125,2,"report"],
-   [141,2,"reply"],
-   [151,2,"brief"]
+   [80,2,"plan"],
+   [92,2,"audit"],
+   [103,2,"change-set"],
+   [111,2,"report"],
+   [126,2,"reply"],
+   [136,2,"brief"]
   ]},
   {"file":
    "sampling-power.md",
@@ -1185,18 +1184,18 @@
   ]},
   {"file":
    "design-print-qa.md",
-   "hash":"34fa6b2f17",
+   "hash":"f19dd3645b",
    "tags":[
-   "judgment","size","text","print","line","read","test","arabic"
+   "judgment","size","text","print","line","arabic","card","test"
   ],"sections":[
    [1,1,"Design and print QA: type, layout, preflight and the gl…"],
    [11,2,"1. Typography rows"],
    [60,2,"2. Layout and spacing rows"],
    [81,2,"3. The squint test and the grey test"],
-   [99,2,"4. Print preflight, run from a PDF"],
-   [161,2,"Choosing"],
-   [172,2,"Traps"],
-   [180,2,"5. The glance test as a reviewer's row"]
+   [98,2,"4. Print preflight, run from a PDF"],
+   [158,2,"Choosing"],
+   [169,2,"Traps"],
+   [177,2,"5. The glance test as a reviewer's row"]
   ]},
   {"file":
    "index.md",

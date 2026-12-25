@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"62a042c7a8",
+   "hash":"6ab93ed2d5",
    "tags":[
    "read","video","planning","consent","scripts","captions","client",
    "editing"
@@ -47,7 +47,7 @@
   ]},
   {"file":
    "budgets-and-roles.md",
-   "hash":"7bedd6fce8",
+   "hash":"168df79104",
    "tags":[
    "tiers","agent","shoots","client's","film","brief","client","edit"
   ],"sections":[
@@ -56,12 +56,12 @@
    [27,2,"Four production tiers"],
    [50,2,"Choosing a tier"],
    [61,2,"With no budget"],
-   [76,2,"Worked examples (fictional)"],
-   [85,2,"Agreeing the scope"]
+   [75,2,"Worked examples (fictional)"],
+   [84,2,"Agreeing the scope"]
   ]},
   {"file":
    "camera-movement-and-lenses.md",
-   "hash":"82ab4a0dad",
+   "hash":"54e824232b",
    "tags":[
    "frame","phone","rate","seconds","judgment","camera","lens","main"
   ],"sections":[
@@ -72,11 +72,11 @@
    [86,2,"Stabilisation"],
    [102,2,"Frame rate and shutter"],
    [159,2,"What a phone can and cannot do"],
-   [184,2,"The UAE's practical problems"],
-   [200,2,"Failure modes and what to check first"],
-   [211,2,"Worked mini-example (Rimal Roastery, 15 second Reel)"],
-   [224,2,"Numbers for lenses and depth of field (computed 2026-12…"],
-   [263,2,"Choosing"]
+   [183,2,"The UAE's practical problems"],
+   [199,2,"Failure modes and what to check first"],
+   [210,2,"Worked mini-example (Rimal Roastery, 15 second Reel)"],
+   [223,2,"Numbers for lenses and depth of field (computed 2026-12…"],
+   [262,2,"Choosing"]
   ]},
   {"file":
    "captions.md",
@@ -97,7 +97,7 @@
   ]},
   {"file":
    "capture-fundamentals.md",
-   "hash":"b22b0d02d6",
+   "hash":"ae184b0066",
    "tags":[
    "focus","light","judgment","frame","aperture",
    "camera-movement-and-lens","phone","shutter"
@@ -106,28 +106,28 @@
    [15,2,"The exposure triangle and what each corner costs"],
    [49,2,"Sensor formats and crop factor"],
    [68,2,"Focus: modes, pulling and transitions"],
-   [97,2,"Dynamic range, highlight retention and noise"],
-   [120,2,"Codec, bit depth and chroma subsampling at capture"],
-   [152,2,"What to check first when footage looks wrong at capture"],
-   [163,2,"Worked mini-example (Rimal Roastery, packing-room shoot)"],
-   [175,2,"Choosing"]
+   [96,2,"Dynamic range, highlight retention and noise"],
+   [119,2,"Codec, bit depth and chroma subsampling at capture"],
+   [151,2,"What to check first when footage looks wrong at capture"],
+   [162,2,"Worked mini-example (Rimal Roastery, packing-room shoot)"],
+   [174,2,"Choosing"]
   ]},
   {"file":
    "capture-sound-and-voice.md",
-   "hash":"cad506b1f4",
+   "hash":"d1a7e41bdb",
    "tags":[
    "room","voice","microphone","records","words","levels","mouth","sound"
   ],"sections":[
    [1,1,"Capturing sound and directing a voice"],
-   [18,2,"What the agent can and cannot judge"],
-   [26,2,"Microphone types and what each is for"],
-   [54,2,"Placement, distance and angle"],
-   [68,2,"The five common faults and fixes"],
-   [94,2,"Recording checks before the first take"],
-   [106,2,"Directing a human voice or presenter"],
-   [146,2,"Worked mini-example (Tharwa Advisory, a 30 s voice-over)"],
-   [159,2,"Numbers for placing a microphone (computed 2026-12-14)"],
-   [180,2,"Choosing"]
+   [17,2,"What the agent can and cannot judge"],
+   [25,2,"Microphone types and what each is for"],
+   [52,2,"Placement, distance and angle"],
+   [66,2,"The five common faults and fixes"],
+   [92,2,"Recording checks before the first take"],
+   [104,2,"Directing a human voice or presenter"],
+   [144,2,"Worked mini-example (Tharwa Advisory, a 30 s voice-over)"],
+   [157,2,"Numbers for placing a microphone (computed 2026-12-14)"],
+   [178,2,"Choosing"]
   ]},
   {"file":
    "continuity.md",
@@ -176,7 +176,7 @@
   ]},
   {"file":
    "finding-the-idea.md",
-   "hash":"dbeed4a15c",
+   "hash":"00f17d074f",
    "tags":[
    "claim","fails","methods","works","idea","client","example","viewer"
   ],"sections":[
@@ -190,16 +190,16 @@
    [96,3,"5. The ritual or process"],
    [107,3,"6. The exaggeration that stays true"],
    [119,3,"7. The customer's own words"],
-   [136,3,"8. The reversal"],
-   [148,3,"9. The product's own sound"],
-   [161,2,"Choosing the method"],
-   [173,2,"Judging two candidate ideas against each other"],
-   [194,2,"Worked example: Rimal Roastery, a freshness idea"],
-   [214,2,"Failure modes"]
+   [135,3,"8. The reversal"],
+   [147,3,"9. The product's own sound"],
+   [160,2,"Choosing the method"],
+   [172,2,"Judging two candidate ideas against each other"],
+   [193,2,"Worked example: Rimal Roastery, a freshness idea"],
+   [213,2,"Failure modes"]
   ]},
   {"file":
    "format-methods-campaigns.md",
-   "hash":"08c37e98d3",
+   "hash":"2960af1d43",
    "tags":[
    "agent","products","person","steps","list","client","colour","still"
   ],"sections":[
@@ -215,7 +215,7 @@
   ]},
   {"file":
    "format-methods-stories.md",
-   "hash":"7650b7a6d8",
+   "hash":"54d04c91d8",
    "tags":[
    "agent","person","steps","customer","list","client","stories",
    "transcript"
@@ -232,18 +232,18 @@
   ]},
   {"file":
    "formats-and-trends.md",
-   "hash":"72a21d97e3",
+   "hash":"2aa2993ad3",
    "tags":[
    "trends","formats","good","date","sectors","weeks","check","judgment"
   ],"sections":[
    [1,1,"Formats and trends"],
    [14,2,"Formats in use and what each is good for"],
-   [61,3,"Techniques that work across formats"],
-   [83,2,"How to watch trends each month (public places)"],
-   [156,2,"The test: does a trend fit this brand and sector in the…"],
-   [190,2,"When to leave a trend alone"],
-   [209,2,"How long advice stays fresh"],
-   [226,2,"Worked mini-example (fictional: Rimal Roastery, monthly…"]
+   [59,3,"Techniques that work across formats"],
+   [81,2,"How to watch trends each month (public places)"],
+   [154,2,"The test: does a trend fit this brand and sector in the…"],
+   [188,2,"When to leave a trend alone"],
+   [207,2,"How long advice stays fresh"],
+   [224,2,"Worked mini-example (fictional: Rimal Roastery, monthly…"]
   ]},
   {"file":
    "framing-composition.md",
@@ -280,22 +280,22 @@
   ]},
   {"file":
    "light.md",
-   "hash":"cf42386eb2",
+   "hash":"3e4d3f56de",
    "tags":[
-   "light","face","white","lamp","window","side","judgment","phone"
+   "light","face","white","lamp","window","side","judgment","colour"
   ],"sections":[
    [1,1,"Cinematography: light"],
-   [17,2,"The four properties of light, in plain terms"],
-   [45,2,"Three-point light and the small-business version"],
-   [73,2,"Exposure for the skin tones of the region"],
-   [107,2,"Mixed light"],
-   [123,2,"Reflective products and glass"],
-   [147,2,"Night, interiors and the UAE's light"],
-   [182,2,"What to ask a client to do with a phone and a window"],
-   [201,2,"Failure modes and what to check first"],
-   [214,2,"More tools a senior reaches for"],
-   [236,2,"Worked mini-example (Sahaab Skin Clinic, a 25 second cl…"],
-   [248,2,"Choosing"]
+   [16,2,"The four properties of light, in plain terms"],
+   [44,2,"Three-point light and the small-business version"],
+   [72,2,"Exposure for the skin tones of the region"],
+   [104,2,"Mixed light"],
+   [120,2,"Reflective products and glass"],
+   [144,2,"Night, interiors and the UAE's light"],
+   [179,2,"What to ask a client to do with a phone and a window"],
+   [198,2,"Failure modes and what to check first"],
+   [211,2,"More tools a senior reaches for"],
+   [233,2,"Worked mini-example (Sahaab Skin Clinic, a 25 second cl…"],
+   [245,2,"Choosing"]
   ]},
   {"file":
    "live.md",
@@ -350,7 +350,7 @@
   ]},
   {"file":
    "performance-rights-and-screens.md",
-   "hash":"329a10c1d5",
+   "hash":"daec56e513",
    "tags":[
    "posts","creator","arabic","code","read","creator's","brand","check"
   ],"sections":[
@@ -366,7 +366,7 @@
   ]},
   {"file":
    "permits-and-consent.md",
-   "hash":"cf21271eb6",
+   "hash":"bbe886581c",
    "tags":[
    "permits","compliance","shoots","consent","drone","file","forms",
    "approval"
@@ -381,22 +381,6 @@
    [111,2,"Promoting on social media"],
    [121,2,"Failure modes"],
    [129,2,"Choosing"]
-  ]},
-  {"file":
-   "phone-shooting.md",
-   "hash":"16db2e8b3b",
-   "tags":[
-   "judgment","phone","edit","films","focus","person","subject","camera"
-  ],"sections":[
-   [1,1,"Shooting on a phone"],
-   [9,2,"Brief to the person filming"],
-   [35,2,"Framing"],
-   [46,2,"Light"],
-   [55,2,"Sound"],
-   [67,2,"Stability"],
-   [74,2,"Judging footage the agent receives"],
-   [84,2,"Failure modes"],
-   [92,2,"Choosing"]
   ]},
   {"file":
    "photography.md",
@@ -709,22 +693,6 @@
    [56,2,"Founder-led rules for the UAE"],
    [68,2,"Worked mini-example (fictional: Tharwa Advisory)"],
    [77,2,"Checks before sign-off"]
-  ]},
-  {"file":
-   "ugc-and-rights.md",
-   "hash":"2463528adf",
-   "tags":[
-   "creator","rights","permit","client","content","posted","briefing",
-   "judgment"
-  ],"sections":[
-   [1,1,"Creator-made and customer-made content"],
-   [10,2,"Three kinds of content"],
-   [19,2,"Brief a creator"],
-   [54,2,"Reuse a customer's content"],
-   [67,2,"Rights in plain terms"],
-   [79,2,"Decision points"],
-   [92,2,"Failure modes"],
-   [99,2,"Choosing"]
   ]},
   {"file":
    "worked-decisions.md",

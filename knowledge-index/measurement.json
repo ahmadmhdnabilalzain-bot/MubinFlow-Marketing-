@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"21c42ed0b3",
+   "hash":"5c91ea465f",
    "tags":[
    "reading","event","test","reports","tracking","intervals","rate",
    "reached"
@@ -548,6 +548,22 @@
    [197,2,"Engagement, read again on 2026-12-14"],
    [219,2,"Choosing"],
    [230,2,"Traps"]
+  ]},
+  {"file":
+   "lead-source-in-crm.md",
+   "hash":"0063b2cfd2",
+   "tags":[
+   "source","campaign","fields","first","link","referral","forms",
+   "google"
+  ],"sections":[
+   [1,1,"Framework: lead-source taxonomy, from UTM to CRM"],
+   [7,2,"Fields"],
+   [14,2,"Allowed values"],
+   [22,2,"Rules"],
+   [35,2,"Worked mini-example"],
+   [42,2,"Failure modes"],
+   [47,2,"Choosing"],
+   [64,2,"Traps"]
   ]},
   {"file":
    "lift-and-reach-metrics.md",

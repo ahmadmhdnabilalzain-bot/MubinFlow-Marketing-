@@ -353,7 +353,7 @@
   ]},
   {"file":
    "electronic-marketing-choosing.md",
-   "hash":"7ef8c76fb0",
+   "hash":"afdc4a4121",
    "tags":[
    "consent","section","calls","picks","channel","record","rules","send"
   ],"sections":[
@@ -363,7 +363,7 @@
   ]},
   {"file":
    "electronic-marketing.md",
-   "hash":"4d8d14ccc0",
+   "hash":"ba3995e42a",
    "tags":[
    "marketing","calls","number","consent","text","sending","senders",
    "messages"
@@ -376,10 +376,10 @@
    [170,2,"5. Email"],
    [199,2,"6. WhatsApp Business messaging as applied in the UAE"],
    [220,2,"6b. WhatsApp platform changes (read 2026-12-10)"],
-   [260,2,"7. Evidence to keep (opt-in file)"],
-   [269,2,"8. When a complaint or regulator query arrives"],
-   [278,2,"9. Hold the item and ask the client in writing"],
-   [286,2,"10. Worked example: Rimal Roastery (fictional)"]
+   [259,2,"7. Evidence to keep (opt-in file)"],
+   [268,2,"8. When a complaint or regulator query arrives"],
+   [277,2,"9. Hold the item and ask the client in writing"],
+   [285,2,"10. Worked example: Rimal Roastery (fictional)"]
   ]},
   {"file":
    "financial-promotion-regimes.md",

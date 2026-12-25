@@ -428,7 +428,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "access-limits-and-states.md",
-   "hash":"b717e5bca9",
+   "hash":"1463ca5972",
    "tags":[
    "manager","account","owner","request","user","clients","access",
    "cannot"
@@ -752,7 +752,7 @@
   ]},
   {"file":
    "setup-domain-email.md",
-   "hash":"a9d5f2b9cb",
+   "hash":"dc26940e64",
    "tags":[
    "domain","records","dmarc","sending","dkim","report","client","mail"
   ],"sections":[
@@ -1363,7 +1363,7 @@
   ]},
   {"file":
    "platform-setup-and-audit.md",
-   "hash":"281610b84c",
+   "hash":"842015af29",
    "tags":[
    "platform","done","client","frameworks","asset","audit","plan","read"
   ],"sections":[

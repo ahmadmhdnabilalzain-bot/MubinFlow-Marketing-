@@ -4039,21 +4039,9 @@
           {
             "role": "quality-reviewer",
             "model": "claude-opus-5-6"
-          },
-          {
-            "role": "council seat creative-director",
-            "model": "claude-opus-5-6"
-          },
-          {
-            "role": "council seat marketing-strategist",
-            "model": "claude-opus-5-6"
-          },
-          {
-            "role": "council seat web-developer",
-            "model": "claude-sonnet-5-6"
           }
         ],
-        "state": "proven",
+        "state": "partial",
         "proof": [
           {
             "id": "council-mix",
@@ -4169,6 +4157,18 @@
                 "problems": []
               }
             ]
+          },
+          {
+            "id": "seats",
+            "ledger": "4ly",
+            "proven": false,
+            "probes": [],
+            "text": "the council seats are read from code",
+            "gap": [
+              "the council seats cannot be read: Command",
+              "failed: /opt/node22/bin/node --import tsx",
+              "--input-type=module -e "
+            ]
           }
         ]
       },
@@ -4179,21 +4179,8 @@
         "seats": true,
         "actors": [],
         "artifacts": [],
-        "agents": [
-          {
-            "role": "council seat creative-director",
-            "model": "claude-opus-5-6"
-          },
-          {
-            "role": "council seat marketing-strategist",
-            "model": "claude-opus-5-6"
-          },
-          {
-            "role": "council seat web-developer",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "proven",
+        "agents": [],
+        "state": "partial",
         "proof": [
           {
             "id": "distinct-judge",
@@ -4217,6 +4204,26 @@
                 "problems": []
               }
             ]
+          },
+          {
+            "id": "seats",
+            "ledger": "4ly",
+            "proven": false,
+            "probes": [],
+            "text": "the council seats are read from code",
+            "gap": [
+              "the council seats cannot be read: Command",
+              "failed: /opt/node22/bin/node --import tsx",
+              "--input-type=module -e "
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4308,21 +4315,9 @@
           {
             "role": "web-developer",
             "model": "claude-sonnet-5-6"
-          },
-          {
-            "role": "council seat creative-director",
-            "model": "claude-opus-5-6"
-          },
-          {
-            "role": "council seat marketing-strategist",
-            "model": "claude-opus-5-6"
-          },
-          {
-            "role": "council seat web-developer",
-            "model": "claude-sonnet-5-6"
           }
         ],
-        "state": "proven",
+        "state": "partial",
         "proof": [
           {
             "id": "previews-gates",
@@ -4376,6 +4371,18 @@
                 "test": "tools/concept-preview.test.mjs",
                 "problems": []
               }
+            ]
+          },
+          {
+            "id": "seats",
+            "ledger": "4ly",
+            "proven": false,
+            "probes": [],
+            "text": "the council seats are read from code",
+            "gap": [
+              "the council seats cannot be read: Command",
+              "failed: /opt/node22/bin/node --import tsx",
+              "--input-type=module -e "
             ]
           }
         ]
@@ -4482,21 +4489,8 @@
         "seats": true,
         "actors": [],
         "artifacts": [],
-        "agents": [
-          {
-            "role": "council seat creative-director",
-            "model": "claude-opus-5-6"
-          },
-          {
-            "role": "council seat marketing-strategist",
-            "model": "claude-opus-5-6"
-          },
-          {
-            "role": "council seat web-developer",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "proven",
+        "agents": [],
+        "state": "partial",
         "proof": [
           {
             "id": "floor-judge",
@@ -4572,6 +4566,26 @@
                 "problems": []
               }
             ]
+          },
+          {
+            "id": "seats",
+            "ledger": "4ly",
+            "proven": false,
+            "probes": [],
+            "text": "the council seats are read from code",
+            "gap": [
+              "the council seats cannot be read: Command",
+              "failed: /opt/node22/bin/node --import tsx",
+              "--input-type=module -e "
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -5283,21 +5297,8 @@
         "seats": true,
         "actors": [],
         "artifacts": [],
-        "agents": [
-          {
-            "role": "council seat creative-director",
-            "model": "claude-opus-5-6"
-          },
-          {
-            "role": "council seat marketing-strategist",
-            "model": "claude-opus-5-6"
-          },
-          {
-            "role": "council seat web-developer",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "proven",
+        "agents": [],
+        "state": "partial",
         "proof": [
           {
             "id": "floor-judge",
@@ -5374,6 +5375,26 @@
                 "problems": []
               }
             ]
+          },
+          {
+            "id": "seats",
+            "ledger": "4ly",
+            "proven": false,
+            "probes": [],
+            "text": "the council seats are read from code",
+            "gap": [
+              "the council seats cannot be read: Command",
+              "failed: /opt/node22/bin/node --import tsx",
+              "--input-type=module -e "
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -7408,7 +7429,7 @@
       "id": "account-manager",
       "path": "skills/account-manager",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 12,
         "frameworks": 18,
@@ -7437,17 +7458,8 @@
     "app-marketing": {
       "id": "app-marketing",
       "path": "skills/app-marketing",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
+      "exists": false,
+      "validation": "missing"
     },
     "arabic-editor": {
       "id": "arabic-editor",
@@ -7488,8 +7500,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 2,
-        "frameworks": 27,
-        "playbooks": 24,
+        "frameworks": 22,
+        "playbooks": 21,
         "named": {
           "count": 2,
           "files": [
@@ -7503,7 +7515,7 @@
       "id": "client-onboarding",
       "path": "skills/client-onboarding",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 4,
         "frameworks": 27,
@@ -7524,7 +7536,7 @@
       "rules": {
         "checklists": 2,
         "frameworks": 16,
-        "playbooks": 20,
+        "playbooks": 19,
         "named": {
           "count": 0,
           "files": []
@@ -7573,11 +7585,11 @@
       "id": "copywriter",
       "path": "skills/copywriter",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
-        "checklists": 7,
+        "checklists": 6,
         "frameworks": 38,
-        "playbooks": 25,
+        "playbooks": 24,
         "named": {
           "count": 2,
           "files": [
@@ -7594,8 +7606,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 1,
-        "frameworks": 33,
-        "playbooks": 10,
+        "frameworks": 32,
+        "playbooks": 9,
         "named": {
           "count": 3,
           "files": [
@@ -7624,22 +7636,8 @@
     "crm-email": {
       "id": "crm-email",
       "path": "skills/crm-email",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 5,
-        "frameworks": 35,
-        "playbooks": 19,
-        "named": {
-          "count": 4,
-          "files": [
-            "frameworks/engagement-merges-and-rule-checks.md",
-            "frameworks/message-queue-and-stale-rules.md",
-            "frameworks/stop-rules.md",
-            "library/e3/uae-content-rules-playbook.md"
-          ]
-        }
-      }
+      "exists": false,
+      "validation": "missing"
     },
     "cro-specialist": {
       "id": "cro-specialist",
@@ -7647,19 +7645,12 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 2,
-        "frameworks": 28,
-        "playbooks": 22,
+        "checklists": 1,
+        "frameworks": 10,
+        "playbooks": 4,
         "named": {
-          "count": 3,
-          "files": [
-            [
-              "library/f5/",
-              "growthbook-decisions-bandits-holdouts.md"
-            ],
-            "library/f5/multivariate-and-bandits.md",
-            "playbooks/wireframe-and-component-rules.md"
-          ]
+          "count": 0,
+          "files": []
         }
       }
     },
@@ -8152,7 +8143,7 @@
       "id": "graphic-designer",
       "path": "skills/graphic-designer",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 2,
         "frameworks": 48,
@@ -8233,7 +8224,7 @@
       "id": "managing-director",
       "path": "skills/managing-director",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 9,
         "frameworks": 31,
@@ -8250,7 +8241,7 @@
       "id": "marketing-strategist",
       "path": "skills/marketing-strategist",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 5,
         "frameworks": 49,
@@ -8312,7 +8303,7 @@
       "id": "operations-manager",
       "path": "skills/operations-manager",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 9,
         "frameworks": 16,
@@ -8328,17 +8319,8 @@
     "out-of-home": {
       "id": "out-of-home",
       "path": "skills/out-of-home",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
+      "exists": false,
+      "validation": "missing"
     },
     "platform-specs": {
       "id": "platform-specs",
@@ -8361,7 +8343,7 @@
       "id": "project-manager",
       "path": "skills/project-manager",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 6,
         "frameworks": 18,
@@ -8577,10 +8559,10 @@
       "id": "web-developer",
       "path": "skills/web-developer",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 11,
-        "frameworks": 50,
+        "frameworks": 54,
         "playbooks": 38,
         "named": {
           "count": 2,

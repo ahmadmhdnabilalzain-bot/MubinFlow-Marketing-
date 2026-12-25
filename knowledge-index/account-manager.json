@@ -1433,19 +1433,19 @@
   ]},
   {"file":
    "integrated-campaign.md",
-   "hash":"10ad4560b2",
+   "hash":"a1f93f377e",
    "tags":[
    "creators","approval","workstream","claims","owner","permits","dates",
-   "media"
+   "line"
   ],"sections":[
    [1,1,"Playbook: oversee an integrated campaign"],
    [8,2,"When to use, and when not"],
    [17,2,"Who owns each workstream"],
-   [35,2,"Steps"],
-   [69,2,"Worked example: Sahaab, laser season launch"],
-   [80,2,"Worked workstream table: Sahaab (filled)"],
-   [101,2,"Failure modes"],
-   [107,2,"Choosing"]
+   [33,2,"Steps"],
+   [67,2,"Worked example: Sahaab, laser season launch"],
+   [78,2,"Worked workstream table: Sahaab (filled)"],
+   [99,2,"Failure modes"],
+   [105,2,"Choosing"]
   ]},
   {"file":
    "monthly-report.md",
@@ -1567,18 +1567,18 @@
   ]},
   {"file":
    "production-handover.md",
-   "hash":"61c290b048",
+   "hash":"9044e7352a",
    "tags":[
    "date","master","book","version","delivery","media","right","arabic"
   ],"sections":[
    [1,1,"Playbook: production hand-over and asset delivery"],
    [7,2,"When to use, and when not"],
-   [18,2,"Steps"],
-   [56,2,"Outdoor booking: cancel window and creative swap"],
-   [86,2,"Retail and print notes [judgment]"],
-   [92,2,"Worked example: Rimal Roastery capsule launch"],
-   [100,2,"Failure modes"],
-   [107,2,"Choosing"]
+   [17,2,"Steps"],
+   [55,2,"Outdoor booking: cancel window and creative swap"],
+   [84,2,"Retail and print notes [judgment]"],
+   [90,2,"Worked example: Rimal Roastery capsule launch"],
+   [98,2,"Failure modes"],
+   [105,2,"Choosing"]
   ]},
   {"file":
    "recommend-after-assessment.md",

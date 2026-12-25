@@ -7,7 +7,7 @@ Fictional client and site, for the shape of the document.
 - Author: `cro-specialist`
 - Status: in review
 - Built from: `marketing-strategy` v2, the built site
-- Sign-off: `creative-director`, pending
+- Sign-off: `performance-lead`, pending
 
 ## Scope
 

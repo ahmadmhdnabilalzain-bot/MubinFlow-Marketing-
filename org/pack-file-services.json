@@ -27,15 +27,6 @@
     "files": [
      "playbooks/paid-ads.md"
     ]
-   },
-   {
-    "services": [
-     "email-and-messaging"
-    ],
-    "files": [
-     "library/f1/email-design.md",
-     "library/f1/rimal-share-sticker-email.md"
-    ]
    }
   ],
   "copywriter": [
@@ -65,18 +56,6 @@
    },
    {
     "services": [
-     "email-and-messaging"
-    ],
-    "files": [
-     "playbooks/email-and-whatsapp.md",
-     "examples/rimal-ramadan-whatsapp.md",
-     "examples/rimal-ramadan-emails.md",
-     "library/l8/email-craft.md",
-     "checklists/sms-send-test.md"
-    ]
-   },
-   {
-    "services": [
      "search-optimisation",
      "website"
     ],
@@ -86,14 +65,6 @@
    }
   ],
   "creative-director": [
-   {
-    "services": [
-     "paid"
-    ],
-    "files": [
-     "library/j9/ooh-cinema-direction.md"
-    ]
-   },
    {
     "services": [
      "organic-social"

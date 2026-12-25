@@ -493,7 +493,7 @@
   ]},
   {"file":
    "check-plan.md",
-   "hash":"11b70c0a4a",
+   "hash":"8cd0a0b423",
    "tags":[
    "check","file","plan","against","bimi","date","mark","sheet"
   ],"sections":[
@@ -656,7 +656,7 @@
   ]},
   {"file":
    "marks-that-scale.md",
-   "hash":"bf2a8bda2d",
+   "hash":"b1253ffe8a",
    "tags":[
    "marks","icon","sizes","favicon","small","layer","master","colour"
   ],"sections":[
@@ -1133,16 +1133,16 @@
   ]},
   {"file":
    "index.md",
-   "hash":"592b68645e",
+   "hash":"c23b64e9a6",
    "tags":[
-   "mark","here","read","rule","sources","tests","colour","page"
+   "mark","here","sources","tests","colour","page","read","rule"
   ],"sections":[
    [1,1,"Index: unit J7, the mark in use, risk, type and colour"],
    [12,2,"Frameworks"],
-   [35,2,"Playbooks"],
-   [41,2,"Script, evals, sources"],
-   [48,2,"What was run here, 14 Dec 2026"],
-   [60,2,"What could not be read"]
+   [33,2,"Playbooks"],
+   [39,2,"Script, evals, sources"],
+   [46,2,"What was run here, 14 Dec 2026"],
+   [58,2,"What could not be read"]
   ]},
   {"file":
    "mockups.md",
@@ -1159,7 +1159,7 @@
   ]},
   {"file":
    "naming-and-tagline-lockups.md",
-   "hash":"b741a7784d",
+   "hash":"faf6cc1509",
    "tags":[
    "names","tagline","lockups","mark","brand","line","word","fail"
   ],"sections":[
@@ -1172,7 +1172,7 @@
   ]},
   {"file":
    "playbook-apply-the-mark.md",
-   "hash":"7703a6ef3e",
+   "hash":"02f564699d",
    "tags":[
    "signs","lockups","mark","sheet","colour","done","fits","read"
   ],"sections":[
@@ -1213,19 +1213,6 @@
    [49,2,"Worked example (invented)"],
    [63,2,"Choosing"],
    [75,2,"Traps and what the sources add, read 14 Dec 2026"]
-  ]},
-  {"file":
-   "signage-and-livery.md",
-   "hash":"6c3bfff493",
-   "tags":[
-   "sign","mark","letters","read","zone","lockup","s8307","arabic"
-  ],"sections":[
-   [1,1,"Framework: signage, vehicle livery and large-format app…"],
-   [5,2,"When to use"],
-   [13,2,"What a UAE sign is bound by (read today)"],
-   [36,2,"The method"],
-   [74,2,"Vehicle livery"],
-   [88,2,"Choosing"]
   ]},
   {"file":
    "sonic-logo.md",

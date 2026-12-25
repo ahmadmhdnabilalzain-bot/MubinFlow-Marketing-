@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"6235e3a7bd",
+   "hash":"80121a5212",
    "tags":[
-   "reading","looks","grade","playbooks","frameworks","shot","colour",
+   "reading","looks","grade","playbooks","frameworks","colour","shot",
    "skin"
   ],"sections":[
    [15,1,"Colour grading"],
@@ -1013,25 +1013,6 @@
    [78,2,"Effort"],
    [82,2,"Worked example (fixture)"],
    [90,2,"Choosing"]
-  ]},
-  {"file":
-   "brief-the-shooter.md",
-   "hash":"93134f8dec",
-   "tags":[
-   "frame","brief","sends","balance","footage","shoots","white","light"
-  ],"sections":[
-   [1,1,"Playbook: brief the shooter so the grade starts clean"],
-   [11,2,"Trigger"],
-   [15,2,"Inputs"],
-   [20,2,"Steps"],
-   [35,2,"The brief (send as written)"],
-   [58,2,"Decision points"],
-   [65,2,"Quality gate"],
-   [70,2,"Output"],
-   [75,2,"Failure modes"],
-   [81,2,"Effort"],
-   [85,2,"Worked example (fixture)"],
-   [94,2,"Choosing"]
   ]},
   {"file":
    "build-a-look.md",

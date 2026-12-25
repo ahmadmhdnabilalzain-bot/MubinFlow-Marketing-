@@ -1,7 +1,7 @@
 # Template: cro-audit
 
 Artifact id `cro-audit`. Producer: `cro-specialist`. Sign-off:
-`creative-director`. Read the [audit playbook](../playbooks/cro-audit.md)
+`performance-lead`. Read the [audit playbook](../playbooks/cro-audit.md)
 first.
 
 ```
@@ -12,7 +12,7 @@ first.
 - Author: `cro-specialist`
 - Status: draft | in review | changes requested | signed off | superseded
 - Built from: `marketing-strategy` v<n>, the built site
-- Sign-off: `creative-director`, YYYY-MM-DD
+- Sign-off: `performance-lead`, YYYY-MM-DD
 
 ## Scope
 
@@ -42,4 +42,5 @@ Owner (`web-developer` or `copywriter`); Status (open or confirmed).
 |----|-------------------|----|
 | `web-developer` | fixes build faults | date |
 | `copywriter` | fixes word faults | date |
+| `graphic-designer` | changes a picture a finding names | date |
 ```

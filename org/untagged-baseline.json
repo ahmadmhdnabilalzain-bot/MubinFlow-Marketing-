@@ -2,7 +2,6 @@
  "note": "Untagged fact lines per pack on 2026-12-17 (3g). Can only fall.",
  "packs": {
   "account-manager": 43,
-  "app-marketing": 1,
   "arabic-editor": 6,
   "blender": 7,
   "business-kit": 1,
@@ -13,7 +12,6 @@
   "copywriter": 37,
   "costing": 115,
   "creative-director": 20,
-  "crm-email": 8,
   "cro-specialist": 27,
   "design-foundations": 3,
   "ffmpeg": 2,
@@ -30,7 +28,6 @@
   "measurement": 14,
   "motion-design": 6,
   "operations-manager": 40,
-  "out-of-home": 1,
   "performance-lead": 41,
   "platform-specs": 16,
   "ppc-specialist": 97,

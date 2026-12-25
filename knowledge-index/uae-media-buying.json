@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d4c38a7370",
+   "hash":"750961d6de",
    "tags":[
    "read","buying","media","planning","client","measurement","outdoor",
-   "screens"
+   "permitting"
   ],"sections":[
    [16,1,"UAE media buying"],
    [27,2,"How to use this pack"],
    [45,2,"Principles"],
-   [60,2,"Router"],
-   [93,2,"Definition of done"],
-   [103,2,"Acting alone"]
+   [58,2,"Router"],
+   [91,2,"Definition of done"],
+   [101,2,"Acting alone"]
   ]},
   {"file":
    "audio-radio.md",

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ebac42b2ad",
+   "hash":"8bdd65375f",
    "tags":[
    "read","frameworks","playbooks","examples","plan","test","strategy",
    "client"
@@ -220,9 +220,10 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"4072c447bf",
+   "hash":"fc5ff69f92",
    "tags":[
-   "million","data","date","planning","skill","client's","market","packs"
+   "million","data","date","client's","planning","skill","market",
+   "whatsapp"
   ],"sections":[
    [1,1,"UAE: how the market changes strategy"],
    [10,2,"People and segments"],
@@ -233,7 +234,7 @@
    [97,2,"Rules that shape strategy"],
    [124,2,"Benchmarks when UAE data is scarce"],
    [133,2,"Shared packs for wider plans"],
-   [144,2,"Data law, pricing and AI notes"]
+   [141,2,"Data law, pricing and AI notes"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -863,9 +864,9 @@
   ]},
   {"file":
    "emerging-channels.md",
-   "hash":"2cc0eb3025",
+   "hash":"b104d14504",
    "tags":[
-   "line","pilot","pass","channels","search","client","first","never"
+   "line","pilot","pass","channels","search","client","never","buyer"
   ],"sections":[
    [1,1,"Judging emerging and specialist channels"],
    [6,2,"The test (apply to each)"],
@@ -1069,20 +1070,19 @@
   ]},
   {"file":
    "media-buying-brief.md",
-   "hash":"ed28392cd9",
+   "hash":"157745dc10",
    "tags":[
-   "claim","audience","brief","reach","frequency","needs","permits",
-   "plans"
+   "claim","audience","brief","reach","frequency","needs","plans","price"
   ],"sections":[
    [1,1,"Media buying: the brief for the person who negotiates"],
-   [12,2,"When to use"],
-   [17,2,"The negotiation brief (one page)"],
-   [39,2,"Checking a vendor claim against measured results"],
-   [50,2,"Planning reach and frequency"],
-   [57,2,"Choosing"],
-   [68,2,"More traps"],
-   [73,2,"Failure modes"],
-   [79,2,"Worked example: Tharwa Advisory"]
+   [11,2,"When to use"],
+   [16,2,"The negotiation brief (one page)"],
+   [38,2,"Checking a vendor claim against measured results"],
+   [49,2,"Planning reach and frequency"],
+   [56,2,"Choosing"],
+   [67,2,"More traps"],
+   [72,2,"Failure modes"],
+   [78,2,"Worked example: Tharwa Advisory"]
   ]},
   {"file":
    "media-planning.md",
@@ -2171,18 +2171,18 @@
  {"dir":"playbooks","files":[
   {"file":
    "annual-plan-360.md",
-   "hash":"adc9824d7f",
+   "hash":"6c964b07d4",
    "tags":[
-   "dates","months","year","launch","moment","days","owned","calendar"
+   "dates","months","year","launch","moment","owned","calendar","days"
   ],"sections":[
    [1,1,"Playbook: the annual plan and the 360 launch"],
    [7,2,"Trigger"],
    [13,2,"Inputs"],
    [20,2,"Steps"],
    [58,2,"The 360 launch sequence"],
-   [95,2,"Common failures"],
-   [103,2,"Worked example: Rimal Roastery, Ramadan and Eid 2027"],
-   [117,2,"Effort"]
+   [92,2,"Common failures"],
+   [100,2,"Worked example: Rimal Roastery, Ramadan and Eid 2027"],
+   [114,2,"Effort"]
   ]},
   {"file":
    "audience-segmentation.md",

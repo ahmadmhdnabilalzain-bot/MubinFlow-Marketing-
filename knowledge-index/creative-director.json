@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"742c07612b",
+   "hash":"a4d8d1e219",
    "tags":[
    "frameworks","reads","playbooks","review","briefs","client","creative",
    "signing"
@@ -1770,15 +1770,15 @@
  {"dir":"library/j9","files":[
   {"file":
    "choosing.md",
-   "hash":"d95cb8a14c",
+   "hash":"24edf0056b",
    "tags":[
    "file","idea","claims","read","client","film","green","line"
   ],"sections":[
    [1,1,"Choosing: idea type, platform and route"],
-   [41,2,"Three tie-breakers"],
-   [50,2,"Misfits to catch"],
-   [57,2,"How to use it, and a decision rule"],
-   [66,2,"More traps"]
+   [40,2,"Three tie-breakers"],
+   [49,2,"Misfits to catch"],
+   [56,2,"How to use it, and a decision rule"],
+   [65,2,"More traps"]
   ]},
   {"file":
    "creative-ethics.md",
@@ -1893,7 +1893,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"69d78e57da",
+   "hash":"8c1e918d7a",
    "tags":[
    "creative","sources","beyond","choosing","claims","ideas","leadership",
    "platforms"
@@ -1901,8 +1901,8 @@
    [1,1,"Platforms, responsibility and leadership (unit J9)"],
    [9,2,"Ideas beyond film and social"],
    [16,2,"Platforms"],
-   [22,2,"Responsibility"],
-   [32,2,"Leadership"]
+   [21,2,"Responsibility"],
+   [31,2,"Leadership"]
   ]},
   {"file":
    "media-neutral-ideation.md",
@@ -1920,22 +1920,6 @@
    [43,2,"Method 5: the \"pull\" test"],
    [48,2,"Choosing"],
    [57,2,"Worked example"]
-  ]},
-  {"file":
-   "ooh-cinema-direction.md",
-   "hash":"4acc1a3651",
-   "tags":[
-   "cinema","rule","line","method","read","roadside","idea","out-of-home"
-  ],"sections":[
-   [1,1,"Out-of-home and cinema direction"],
-   [11,2,"What a top practitioner holds"],
-   [16,2,"Method 1: the glance test"],
-   [26,2,"Method 2: the sequence"],
-   [33,2,"Method 3: the digital screen"],
-   [42,2,"Method 4: cinema"],
-   [50,2,"Method 5: mapping to the neighbourhood"],
-   [56,2,"Choosing"],
-   [65,2,"Worked example"]
   ]},
   {"file":
    "partnership-ideas.md",

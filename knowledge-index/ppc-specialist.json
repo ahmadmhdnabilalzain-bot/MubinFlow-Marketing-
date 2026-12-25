@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0d3675d0be",
+   "hash":"a93fffe666",
    "tags":[
-   "frameworks","read","playbooks","builds","plans","tests","meta","lead"
+   "frameworks","read","playbooks","builds","plans","tests","lead","meta"
   ],"sections":[
    [12,1,"PPC Specialist"],
    [13,2,"Role in brief"],
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"714643dcc6",
+   "hash":"670a1d01f0",
    "tags":[
    "supports","help","google","tier","https","publisher","title",
    "published"
@@ -440,7 +440,37 @@
    [3598,2,"S40500"],
    [3611,2,"S40501"],
    [3623,2,"S40502"],
-   [3636,2,"S39310"]
+   [3636,2,"S39310"],
+   [3647,2,"S41015"],
+   [3656,2,"S41016"],
+   [3665,2,"S41017"],
+   [3674,2,"S41018"],
+   [3683,2,"S41019"],
+   [3692,2,"S41020"],
+   [3701,2,"S41101"],
+   [3710,2,"S41102"],
+   [3719,2,"S41103"],
+   [3728,2,"S41104"],
+   [3737,2,"S41105"],
+   [3746,2,"S41106"],
+   [3755,2,"S41107"],
+   [3764,2,"S41108"],
+   [3773,2,"S41109"],
+   [3782,2,"S41110"],
+   [3791,2,"S41111"],
+   [3800,2,"S41112"],
+   [3809,2,"S41113"],
+   [3818,2,"S41114"],
+   [3827,2,"S41115"],
+   [3836,2,"S41116"],
+   [3845,2,"S41117"],
+   [3854,2,"S14430"],
+   [3865,2,"S14432"],
+   [3876,2,"S14435"],
+   [3887,2,"S14438"],
+   [3897,2,"S16623"],
+   [3907,2,"S16624"],
+   [3916,2,"S20801"]
   ]},
   {"file":
    "tools.md",
@@ -925,6 +955,22 @@
    [106,2,"Failure modes"]
   ]},
   {"file":
+   "crm-outcomes-to-ad-platforms.md",
+   "hash":"34e9743bc7",
+   "tags":[
+   "leads","event","consent","uploads","sending","booked","cost","form"
+  ],"sections":[
+   [1,1,"Framework: sending CRM outcomes back to ad platforms"],
+   [9,2,"Why"],
+   [15,2,"Google"],
+   [24,2,"Meta"],
+   [34,2,"How"],
+   [45,2,"Choosing the event when wins are rare"],
+   [57,2,"Consent gate for lists and events"],
+   [68,2,"Data region and minimising"],
+   [76,2,"Failure modes"]
+  ]},
+  {"file":
    "delivery-pacing.md",
    "hash":"c94fd018d7",
    "tags":[
@@ -1195,17 +1241,17 @@
   ]},
   {"file":
    "meta-lead-routes.md",
-   "hash":"cb2a49fc66",
+   "hash":"b3be32d7ed",
    "tags":[
    "lead","form","booking","chat","cost","first","judgment",
    "click-to-whatsapp"
   ],"sections":[
    [1,1,"Meta lead routes: instant form or click-to-WhatsApp"],
    [9,2,"The two routes"],
-   [21,2,"Decide"],
-   [38,2,"Compare by outcome, not cost per lead"],
-   [46,2,"Policy and consent"],
-   [55,2,"Worked mini-example: Sahaab Skin Clinic"]
+   [19,2,"Decide"],
+   [36,2,"Compare by outcome, not cost per lead"],
+   [44,2,"Policy and consent"],
+   [53,2,"Worked mini-example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "meta-retargeting-ladder.md",
@@ -1336,6 +1382,112 @@
    [89,2,"Rules for the agent"],
    [107,2,"Failure modes"],
    [121,2,"Worked line: 100 ad clicks, UAE, rates read 14 Dec 2026"]
+  ]}
+ ]},
+ {"dir":"library/app-ads","files":[
+  {"file":
+   "apple-ads.md",
+   "hash":"901b45af69",
+   "tags":[
+   "search","page","judgment","s41108","campaigns","conversions","match",
+   "groups"
+  ],"sections":[
+   [1,1,"Apple Ads (App Store advertising)"],
+   [9,2,"Placements"],
+   [28,2,"Account structure"],
+   [48,2,"Recommended structure (judgment, on the settings above)"],
+   [63,2,"Decision rules"],
+   [75,2,"UAE availability"],
+   [83,2,"Failure modes"],
+   [93,2,"Advanced methods"],
+   [109,2,"Choosing"],
+   [121,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "attribution-partners.md",
+   "hash":"40509fc686",
+   "tags":[
+   "event","partners","checks","install","judgment","pages","reads",
+   "data"
+  ],"sections":[
+   [1,1,"Attribution partners, fraud and data checks"],
+   [9,2,"What the partner does"],
+   [23,2,"The vendor pages could not be read"],
+   [37,2,"Selecting a partner (judgment)"],
+   [50,2,"Event plan"],
+   [59,2,"Reconciliation routine (monthly)"],
+   [70,2,"Fraud checks (judgment)"],
+   [78,2,"Failure modes"],
+   [86,2,"Advanced methods"],
+   [102,2,"Choosing"],
+   [113,2,"Traps"],
+   [120,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "google-app-campaigns.md",
+   "hash":"29ccbfa010",
+   "tags":[
+   "campaigns","installs","assets","google","s41112","judgment",
+   "conversions","learning"
+  ],"sections":[
+   [1,1,"Google app campaigns"],
+   [9,2,"What the campaign type is"],
+   [21,2,"Assets"],
+   [45,2,"Re-read 2026-12-14 [S14430]"],
+   [49,2,"Learning period"],
+   [55,2,"Decision rules"],
+   [74,2,"Failure modes"],
+   [81,2,"Worked mini-example (fictional)"],
+   [91,2,"Advanced methods"],
+   [109,2,"Choosing"],
+   [122,2,"Traps"],
+   [129,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"827617ca30",
+   "tags":[
+   "installs","pages","store","campaigns","client","paid","attribution",
+   "custom"
+  ],"sections":[
+   [1,1,"Paid ads for a mobile app"],
+   [16,2,"Rules for every app ad"]
+  ]},
+  {"file":
+   "meta-app-promotion.md",
+   "hash":"c750afe70a",
+   "tags":[
+   "campaigns","s41115","read","event","page","promotion","advantage",
+   "judgment"
+  ],"sections":[
+   [1,1,"Meta app promotion"],
+   [8,2,"Structure"],
+   [22,2,"iOS limits (SKAdNetwork and AEM)"],
+   [37,2,"Re-read 2026-12-14 [S14435]"],
+   [48,2,"Decision rules"],
+   [68,2,"Failure modes"],
+   [81,2,"Choosing"],
+   [94,2,"Traps"],
+   [99,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "skan-adattributionkit.md",
+   "hash":"f958693fc3",
+   "tags":[
+   "postback","s41104","windows","conversion","days","first","install",
+   "judgment"
+  ],"sections":[
+   [1,1,"iOS attribution: AdAttributionKit and SKAdNetwork"],
+   [11,2,"What the frameworks are"],
+   [25,2,"Windows and timing"],
+   [38,2,"Re-read 2026-12-14 [S14432]"],
+   [46,2,"What a postback holds"],
+   [60,2,"How to use this (judgment)"],
+   [78,2,"Failure modes"],
+   [88,2,"Advanced methods"],
+   [105,2,"Choosing"],
+   [115,2,"Traps"],
+   [121,2,"Read log 2026-12-14"]
   ]}
  ]},
  {"dir":"library/examples","files":[

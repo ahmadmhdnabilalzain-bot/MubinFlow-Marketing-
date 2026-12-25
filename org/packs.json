@@ -196,9 +196,9 @@
     "cro-specialist": {
       "kind": "role",
       "minPlaybooks": 4,
-      "minFrameworks": 8,
+      "minFrameworks": 10,
       "minExamples": 1,
-      "minSources": 22,
+      "minSources": 78,
       "templates": [
         "cro-audit"
       ]

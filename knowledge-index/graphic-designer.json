@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d8886ef23e",
+   "hash":"58e7d66670",
    "tags":[
-   "frameworks","read","playbooks","arabic","skills","examples","printed",
-   "design"
+   "frameworks","read","playbooks","arabic","skills","design","examples",
+   "piece"
   ],"sections":[
    [15,1,"Graphic Designer"],
    [16,2,"Role in brief"],
@@ -17,15 +17,16 @@
   ]},
   {"file":
    "f1-index.md",
-   "hash":"371873338e",
+   "hash":"1056b75d8d",
    "tags":[
-   "library","craft","image","files","sticker","email","index","layout"
+   "library","craft","files","image","index","layout","mockups",
+   "retouching"
   ],"sections":[
    [1,1,"F1 index: image craft, layout craft and tools without A…"]
   ]},
   {"file":
    "sources.md",
-   "hash":"2ddd0c19ca",
+   "hash":"eeb9843905",
    "tags":[
    "supports","title","published","tier","https","publisher","retrieved",
    "developer"
@@ -164,93 +165,91 @@
    [1177,2,"S5120"],
    [1187,2,"S5121"],
    [1197,2,"S5122"],
-   [1206,2,"S5123"],
-   [1216,2,"S5124"],
-   [1226,2,"S5125"],
-   [1236,2,"S5126"],
-   [1247,2,"S8630"],
-   [1256,2,"S8631"],
-   [1265,2,"S8632"],
-   [1274,2,"S8633"],
-   [1284,2,"S8634"],
-   [1294,2,"S8635"],
-   [1304,2,"S8636"],
-   [1313,2,"S8637"],
-   [1322,2,"S8638"],
-   [1332,2,"S8639"],
-   [1341,2,"S8640"],
-   [1350,2,"S8641"],
-   [1359,2,"S8642"],
-   [1368,2,"S8643"],
-   [1377,2,"S8644"],
-   [1387,2,"S8645"],
-   [1397,2,"S8646"],
-   [1407,2,"S8647"],
-   [1417,2,"S8648"],
-   [1426,2,"S8649"],
-   [1435,2,"S10600"],
-   [1445,2,"S10601"],
-   [1455,2,"S10602"],
-   [1464,2,"S10603"],
-   [1473,2,"S10604"],
-   [1482,2,"S10605"],
-   [1492,2,"S10606"],
-   [1502,2,"S10608"],
-   [1511,2,"S10609"],
-   [1520,2,"S13200"],
-   [1531,2,"S13201"],
-   [1542,2,"S13202"],
-   [1552,2,"S13203"],
-   [1562,2,"S15800"],
-   [1572,2,"S15801"],
-   [1582,2,"S15802"],
-   [1592,2,"S15803"],
-   [1601,2,"S15804"],
-   [1611,2,"S15809"],
-   [1621,2,"S15810"],
-   [1631,2,"S15811"],
-   [1641,2,"S15812"],
-   [1651,2,"S17200"],
-   [1660,2,"S17201"],
-   [1669,2,"S17202"],
-   [1678,2,"S17203"],
-   [1688,2,"S17204"],
-   [1698,2,"S17205"],
-   [1708,2,"S18700"],
-   [1718,2,"S18701"],
-   [1727,2,"S18702"],
-   [1737,2,"S18703"],
-   [1747,2,"S18704"],
-   [1756,2,"S18705"],
-   [1765,2,"S18706"],
-   [1774,2,"S18707"],
-   [1784,2,"S19701"],
-   [1793,2,"S19702"],
-   [1802,2,"S19703"],
-   [1811,2,"S19704"],
-   [1821,2,"S19705"],
-   [1831,2,"S19706"],
-   [1842,2,"S19707"],
-   [1851,2,"S19708"],
-   [1861,2,"S19709"],
-   [1872,2,"S19710"],
-   [1882,2,"S19711"],
-   [1892,2,"S19712"],
-   [1903,2,"S19713"],
-   [1913,2,"S19714"],
-   [1923,2,"S19715"],
-   [1933,2,"S19716"],
-   [1942,2,"S33600"],
-   [1953,2,"S33601"],
-   [1964,2,"S33602"],
-   [1974,2,"S33603"],
-   [1988,2,"S33604"],
-   [1999,2,"S33605"],
-   [2011,2,"S33606"],
-   [2023,2,"S33607"],
-   [2035,2,"S33608"],
-   [2047,2,"S17630"],
-   [2056,2,"S17633"]
+   [1206,2,"S5125"],
+   [1216,2,"S5126"],
+   [1227,2,"S8630"],
+   [1236,2,"S8631"],
+   [1245,2,"S8632"],
+   [1254,2,"S8633"],
+   [1264,2,"S8634"],
+   [1274,2,"S8635"],
+   [1284,2,"S8636"],
+   [1293,2,"S8637"],
+   [1302,2,"S8638"],
+   [1312,2,"S8639"],
+   [1321,2,"S8640"],
+   [1330,2,"S8641"],
+   [1339,2,"S8642"],
+   [1348,2,"S8643"],
+   [1357,2,"S8644"],
+   [1367,2,"S8645"],
+   [1377,2,"S8646"],
+   [1387,2,"S8647"],
+   [1397,2,"S8648"],
+   [1406,2,"S8649"],
+   [1415,2,"S10600"],
+   [1425,2,"S10601"],
+   [1435,2,"S10602"],
+   [1444,2,"S10603"],
+   [1453,2,"S10604"],
+   [1462,2,"S10605"],
+   [1472,2,"S10606"],
+   [1482,2,"S10608"],
+   [1491,2,"S10609"],
+   [1500,2,"S13200"],
+   [1511,2,"S13201"],
+   [1522,2,"S13202"],
+   [1532,2,"S13203"],
+   [1542,2,"S15800"],
+   [1552,2,"S15801"],
+   [1562,2,"S15802"],
+   [1572,2,"S15803"],
+   [1581,2,"S15804"],
+   [1591,2,"S15809"],
+   [1601,2,"S15810"],
+   [1611,2,"S15811"],
+   [1621,2,"S15812"],
+   [1631,2,"S17200"],
+   [1640,2,"S17201"],
+   [1649,2,"S17202"],
+   [1658,2,"S17203"],
+   [1668,2,"S17204"],
+   [1678,2,"S17205"],
+   [1688,2,"S18700"],
+   [1698,2,"S18701"],
+   [1707,2,"S18702"],
+   [1717,2,"S18703"],
+   [1727,2,"S18704"],
+   [1736,2,"S18705"],
+   [1745,2,"S18706"],
+   [1754,2,"S18707"],
+   [1764,2,"S19701"],
+   [1773,2,"S19702"],
+   [1782,2,"S19703"],
+   [1791,2,"S19704"],
+   [1801,2,"S19705"],
+   [1811,2,"S19706"],
+   [1822,2,"S19707"],
+   [1831,2,"S19708"],
+   [1841,2,"S19709"],
+   [1852,2,"S19710"],
+   [1862,2,"S19711"],
+   [1872,2,"S19712"],
+   [1883,2,"S19713"],
+   [1893,2,"S19714"],
+   [1903,2,"S19715"],
+   [1913,2,"S19716"],
+   [1922,2,"S33600"],
+   [1933,2,"S33601"],
+   [1944,2,"S33602"],
+   [1954,2,"S33603"],
+   [1968,2,"S33604"],
+   [1979,2,"S33605"],
+   [1991,2,"S33606"],
+   [2003,2,"S33607"],
+   [2015,2,"S33608"],
+   [2027,2,"S17630"],
+   [2036,2,"S17633"]
   ]},
   {"file":
    "tools.md",
@@ -355,14 +354,6 @@
    [152,2,"Top three"],
    [158,2,"Open items"],
    [165,2,"Hand-off"]
-  ]},
-  {"file":
-   "brochure-24-page.md",
-   "hash":"e3141a8124",
-   "tags":[
-   "fold","pages","printer","loss","printer's","arabic","cover","english"
-  ],"sections":[
-   [1,1,"Worked example: a 24-page bilingual brochure (Al Noor C…"]
   ]},
   {"file":
    "daleel-banners.md",
@@ -805,7 +796,7 @@
   ]},
   {"file":
    "front-end-literacy.md",
-   "hash":"bd0cd2f654",
+   "hash":"810cd58490",
    "tags":[
    "design","font","text","page","arabic","fixed","image","breaks"
   ],"sections":[
@@ -1482,19 +1473,6 @@
  ]},
  {"dir":"library/f1","files":[
   {"file":
-   "daleel-free-tool-brochure.md",
-   "hash":"b986b832c9",
-   "tags":[
-   "grid","scribus","tool","arabic","client","page","baseline","bleed"
-  ],"sections":[
-   [1,1,"Worked example: a 16-page brochure on the free route fo…"],
-   [14,2,"Choices and why not the others"],
-   [51,2,"Checks that gate hand-in"],
-   [59,2,"Open items"],
-   [67,2,"Choosing"],
-   [78,2,"Traps"]
-  ]},
-  {"file":
    "density-and-rhythm.md",
    "hash":"be16960964",
    "tags":[
@@ -1508,20 +1486,6 @@
    [61,2,"Choosing"],
    [73,2,"Diagnosing"],
    [83,2,"Sourced figures and traps"]
-  ]},
-  {"file":
-   "email-design.md",
-   "hash":"c5c9c84ad4",
-   "tags":[
-   "images","text","client","limits","email","layout","link","html"
-  ],"sections":[
-   [1,1,"Email and HTML newsletter design"],
-   [13,2,"When to use"],
-   [20,2,"Layout and limits"],
-   [45,2,"Client quirks"],
-   [62,2,"Right to left"],
-   [72,2,"Choosing"],
-   [85,2,"Checks"]
   ]},
   {"file":
    "free-tool-route.md",
@@ -1622,33 +1586,33 @@
   ]},
   {"file":
    "index.md",
-   "hash":"6d3059201d",
+   "hash":"defcaf7837",
    "tags":[
-   "read","email","stickers","brief","craft","grids","icons","image"
+   "read","brief","craft","grids","icons","layout","mockups","stickers"
   ],"sections":[
    [1,1,"Unit F1 library: image craft, layout craft, tools witho…"],
    [11,2,"Image craft"],
    [26,2,"Layout craft"],
-   [43,2,"Tools without Adobe"],
-   [57,2,"Playbooks and examples"]
+   [41,2,"Tools without Adobe"],
+   [55,2,"Playbooks and examples"]
   ]},
   {"file":
    "layout-craft.md",
-   "hash":"696addd732",
+   "hash":"d1ca683eea",
    "tags":[
-   "grid","done","email","limits","format","read","share","document"
+   "grid","done","limits","email","format","read","share","document"
   ],"sections":[
    [1,1,"Playbook: layout craft, from grid to hand-in"],
    [7,2,"Trigger"],
    [13,2,"Inputs"],
    [19,2,"Steps"],
-   [51,2,"Decision points"],
-   [63,2,"Quality gate"],
-   [72,2,"Output"],
-   [78,2,"Failure modes"],
-   [87,2,"Effort"],
-   [93,2,"Choosing"],
-   [104,2,"Traps"]
+   [50,2,"Decision points"],
+   [62,2,"Quality gate"],
+   [71,2,"Output"],
+   [77,2,"Failure modes"],
+   [86,2,"Effort"],
+   [92,2,"Choosing"],
+   [103,2,"Traps"]
   ]},
   {"file":
    "long-documents.md",
@@ -1733,20 +1697,6 @@
    [84,3,"Product retouching"],
    [93,2,"Choosing"],
    [105,2,"Running it here"]
-  ]},
-  {"file":
-   "rimal-share-sticker-email.md",
-   "hash":"07122991cf",
-   "tags":[
-   "sticker","email","image","share","chat","pack","passed","bytes"
-  ],"sections":[
-   [1,1,"Worked example: share image, sticker pack and email for…"],
-   [12,2,"Brief in one line"],
-   [19,2,"Choices and why not the others"],
-   [53,2,"Spec check"],
-   [66,2,"Open items"],
-   [73,2,"Choosing"],
-   [84,2,"Traps"]
   ]},
   {"file":
    "sahaab-retouch-and-icons.md",

@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"29eb3f1267",
+   "hash":"b0ae06d590",
    "tags":[
-   "costing","read","frameworks","price","package","sheet","client",
+   "costing","frameworks","read","price","sheet","package","client",
    "line"
   ],"sections":[
    [15,1,"Costing"],
@@ -152,21 +152,6 @@
    [47,2,"5. Recommendation"],
    [52,2,"6. The voice asked for"],
    [57,2,"7. The line for the Account Manager"]
-  ]},
-  {"file":
-   "hybrid-shoot-surf.md",
-   "hash":"b851378a49",
-   "tags":[
-   "films","months","hero","line","shoot","client","costed","talent"
-  ],"sections":[
-   [1,1,"Hybrid shoot: Sahil Surf School, two months"],
-   [13,2,"The mix"],
-   [23,2,"The hero film, USD"],
-   [32,2,"Months"],
-   [43,2,"Apart from the sheet, at cost"],
-   [57,2,"No contingency, no handling fee"],
-   [65,2,"One figure?"],
-   [69,2,"The note"]
   ]},
   {"file":
    "package-daily.md",
@@ -364,10 +349,10 @@
   ]},
   {"file":
    "coverage-and-film-seconds.md",
-   "hash":"962f6e6bc4",
+   "hash":"facf5aa65e",
    "tags":[
-   "film","seconds","take","shots","delivered","generates","plates",
-   "ratio"
+   "film","seconds","take","shots","delivered","generates","line",
+   "plates"
   ],"sections":[
    [1,1,"Coverage and film seconds"],
    [9,2,"Three shot classes and their takes"],
@@ -377,9 +362,9 @@
    [75,2,"Start stills and the rest of the film"],
    [84,2,"Steps"],
    [94,2,"Decision points"],
-   [105,2,"Rivals' films, read once (LEDGER 4fa)"],
-   [117,2,"Failure modes"],
-   [125,2,"Choosing"]
+   [103,2,"Rivals' films, read once (LEDGER 4fa)"],
+   [115,2,"Failure modes"],
+   [123,2,"Choosing"]
   ]},
   {"file":
    "currency-and-rounding.md",
@@ -457,24 +442,6 @@
    [97,2,"Choosing"]
   ]},
   {"file":
-   "hybrid-shoot-and-quotes.md",
-   "hash":"968296c712",
-   "tags":[
-   "line","price","generated","quote","second","shoot","agency","sheet"
-  ],"sections":[
-   [1,1,"Hybrid shoot, third-party quotes and fees"],
-   [11,2,"Two kinds of second"],
-   [21,2,"Lines of the hybrid film"],
-   [32,2,"What is apart, outside the total"],
-   [49,2,"No contingency line"],
-   [59,2,"No handling fee"],
-   [72,2,"One price on the sheet"],
-   [79,2,"What to tell the Managing Director and the owner"],
-   [87,2,"Steps"],
-   [96,2,"Failure modes"],
-   [102,2,"Choosing"]
-  ]},
-  {"file":
    "media-rates.md",
    "hash":"07a6c6df63",
    "tags":[
@@ -489,9 +456,9 @@
   ]},
   {"file":
    "method-and-formula.md",
-   "hash":"e2122604dd",
+   "hash":"8678068fb4",
    "tags":[
-   "line","sheet","cost","price","rate","package","film","never"
+   "line","sheet","cost","price","rate","film","package","counts"
   ],"sections":[
    [1,1,"Method and formula"],
    [9,2,"The six steps"],
@@ -501,12 +468,12 @@
    [59,2,"What the formula never does"],
    [69,2,"When the standard move is wrong"],
    [81,2,"Other ways in"],
-   [91,2,"Check first when a sheet looks wrong"],
-   [97,2,"Choosing"]
+   [88,2,"Check first when a sheet looks wrong"],
+   [94,2,"Choosing"]
   ]},
   {"file":
    "pass-through-lines.md",
-   "hash":"2d4d32960c",
+   "hash":"139d892b97",
    "tags":[
    "lines","quote","costs","three","licence","apart","dated","figure"
   ],"sections":[
@@ -642,7 +609,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"786715b00c",
+   "hash":"a4a5105a5b",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
@@ -748,20 +715,20 @@
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"a878296b0b",
+   "hash":"ef86521fc9",
    "tags":[
-   "generation","costing","rate","card","sheet","cinematic","seconds",
+   "costing","generation","rate","card","sheet","cinematic","seconds",
    "parts"
   ],"sections":[
    [1,1,"Two-part costing"],
    [9,2,"Part one, the agents' work"],
    [29,2,"Part two, generation, per piece by its kind"],
-   [65,2,"Standard piece costs"],
-   [106,3,"Packages, a month"],
-   [116,3,"No price, no margin, no flag (LEDGER 4qq, 4qy)"],
-   [125,3,"Not on the card; read before use"],
-   [130,2,"Arithmetic, by a calculator tool"],
-   [141,2,"Checks before the sheet leaves"]
+   [62,2,"Standard piece costs"],
+   [103,3,"Packages, a month"],
+   [113,3,"No price, no margin, no flag (LEDGER 4qq, 4qy)"],
+   [122,3,"Not on the card; read before use"],
+   [127,2,"Arithmetic, by a calculator tool"],
+   [138,2,"Checks before the sheet leaves"]
   ]},
   {"file":
    "uae-benchmarks.md",
@@ -833,46 +800,10 @@
    [30,2,"Choosing"]
   ]},
   {"file":
-   "cost-a-shoot-with-licences.md",
-   "hash":"cf3e0e7af9",
-   "tags":[
-   "shoot","cost","line","date","music","print","quote","stock"
-  ],"sections":[
-   [1,1,"Playbook: cost a shoot and its licences, brief to hand-…"],
-   [8,2,"When to use, and when not"],
-   [14,2,"Steps"],
-   [36,2,"Quality gate"],
-   [42,2,"Choosing"]
-  ]},
-  {"file":
-   "example-bakehouse-creator.md",
-   "hash":"e93dadab77",
-   "tags":[
-   "creator","quote","days","dollars","shoot","billboard","brief","card"
-  ],"sections":[
-   [1,1,"Worked example: a creator campaign for Layali Bakehouse"],
-   [10,2,"Brief"],
-   [16,2,"Lines"],
-   [32,2,"Result"],
-   [38,2,"Choosing"]
-  ]},
-  {"file":
-   "example-surf-club-film.md",
-   "hash":"c44d531794",
-   "tags":[
-   "talent","shoot","dollars","film","lines","music","printed","aerial"
-  ],"sections":[
-   [1,1,"Worked example: a shoot and licences for Marina Surf Cl…"],
-   [10,2,"Brief"],
-   [17,2,"Lines"],
-   [34,2,"Result"],
-   [41,2,"Choosing"]
-  ]},
-  {"file":
    "index.md",
-   "hash":"a18e27209b",
+   "hash":"9ccafb185b",
    "tags":[
-   "read","licences","permit","script","sources","budget","card","client"
+   "read","permit","script","sources","budget","card","client","examples"
   ],"sections":[
    [1,1,"G5 index: production and licence costing"],
    [8,2,"Topics"],
@@ -948,10 +879,10 @@
   ]},
   {"file":
    "production-budget-structure.md",
-   "hash":"b9769ac928",
+   "hash":"64b86c1ac3",
    "tags":[
-   "line","talent","rules","contingency","quote","shoot","starting",
-   "client"
+   "line","talent","rules","contingency","quote","starting","client",
+   "cost"
   ],"sections":[
    [1,1,"Production budget structure: above and below the line"],
    [14,2,"When to use, and when not"],
@@ -1076,7 +1007,7 @@
   ]},
   {"file":
    "contingency-sizing.md",
-   "hash":"21b34caed5",
+   "hash":"0491820b0f",
    "tags":[
    "class","line","contingency","sheet","simulated","budget","price",
    "figure"
@@ -1345,23 +1276,6 @@
   ]}
  ]},
  {"dir":"playbooks","files":[
-  {"file":
-   "cost-a-hybrid-shoot.md",
-   "hash":"52c1179f30",
-   "tags":[
-   "shoot","generates","line","done","seconds","quote","figure","film"
-  ],"sections":[
-   [1,1,"Playbook: cost a hybrid shoot"],
-   [6,2,"Trigger"],
-   [10,2,"Inputs"],
-   [15,2,"Steps"],
-   [38,2,"Decision points"],
-   [44,2,"Quality gate"],
-   [48,2,"Output"],
-   [51,2,"Failure modes"],
-   [55,2,"Effort"],
-   [58,2,"Choosing"]
-  ]},
   {"file":
    "cost-a-multi-month-package.md",
    "hash":"3762c4f756",
