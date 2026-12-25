@@ -166,7 +166,7 @@ export { HAVE_FORM, receiptOf, runTalk, unconfirmed,
 export { rulesOf } from "./silence";
 export {
   adsOrderWatch, COLL as ADS_ORDER_STATE, makePlan as makeAdsPlan,
-  ORDERS as ADS_ORDERS, type AdsOrderRecord, type AdsState,
+  ORDERS as ADS_ORDERS, type AdsOrderRecord, type AdsState, MAX_TRIES,
 } from "./ads-core";
 export type * from "./ads-ports";
 export { applyLook, isLook, lookOnPng, lookPort } from "./social-look";

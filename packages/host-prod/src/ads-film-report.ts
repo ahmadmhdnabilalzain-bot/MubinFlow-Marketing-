@@ -3,11 +3,10 @@
 // never in the repository's org/motion-notes. Nothing is watched while
 // the owner's hold stands (org/gen-loop.json filmWatch).
 import { createHash } from "node:crypto";
-import type { AdsFilm, AdsReport, JobEnv }
+import { MAX_TRIES, type AdsFilm, type AdsReport, type JobEnv }
   from "@payroll/marketing-worker-service";
 
 export const ADS_FILM_REPORTS = "ads-film-report";
-const TRIES = 3;
 
 export type FilmWatch = {
   /** Why no film may be watched now, or null. `claimed`: the client
@@ -42,8 +41,8 @@ async function filed(d: Deps, at: string, client: string, ref: string):
   if (held) return { waits: held };
   const tries = await d.records.get<number>(ADS_FILM_REPORTS,
     `${key}/tries`) ?? 0;
-  if (tries >= TRIES) {
-    return { waits: `the film watcher failed ${TRIES} times on this film` };
+  if (tries >= MAX_TRIES) {
+    return { waits: `the film watcher failed ${MAX_TRIES} times on this film` };
   }
   // written down before it is paid (5au)
   if (!mine) await d.records.put(ADS_FILM_REPORTS, `${key}/claimed`, true);
@@ -58,7 +57,7 @@ async function filed(d: Deps, at: string, client: string, ref: string):
     }
     await d.records.put(ADS_FILM_REPORTS, `${key}/tries`, tries + 1);
     return { waits: `the film watcher gave no report: ${
-      (e as Error).message.slice(0, 120)}` };
+      (e as Error).message}` };
   }
 }
 

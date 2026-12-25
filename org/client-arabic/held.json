@@ -66,6 +66,10 @@
    ]
   },
   "app-start-ads": {
+   "filmAgain": [
+    "Please answer again whether your film file and your YouTube ",
+    "link are the same film."
+   ],
    "filmAdd": [
     "Add the film file your YouTube link plays"
    ],
