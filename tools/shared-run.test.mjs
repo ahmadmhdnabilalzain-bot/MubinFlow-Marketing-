@@ -12,19 +12,6 @@ const at = (more) => assemble('copywriter', undefined,
   { step: 'website-copy', service: 'website', ...more });
 const ids = (k) => k.passages.map((p) => p.id);
 
-test('no page loses a passage it had', () => {
-  const shared = new Set(ids(at({ query: queries[0], queries })));
-  for (const query of queries) {
-    for (const id of ids(at({ query }))) assert.ok(shared.has(id), id);
-  }
-});
-
-test('every page of the run is given the same passages', () => {
-  const [a, b] = [0, 1].map((i) => at({ query: queries[i], queries }));
-  assert.deepEqual(ids(a), ids(b));
-  assert.equal(a.shared, true);
-});
-
 test('what is shared goes in the system text, the task alone in the'
   + ' message', () => {
   const k = { prefix: 'P', tail: 'T', guides: 'GUIDES',

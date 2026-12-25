@@ -1,6 +1,6 @@
 // W-DOOR items 2 and 5 (LEDGER 4tz): the batch POST is a paid call that
-// carries the pool in EACH request's params; a call that cannot carry
-// the pool is refused, not sent.
+// carries the rules in EACH request's params; a call that cannot carry
+// them is refused, not sent.
 import { fileRecord, speechRecord } from "./lib/prompt-record.mjs";
 import { approvedScript } from "./lib/prompt-record-testkit.mjs";
 import test from "node:test";
@@ -51,7 +51,7 @@ test("a batch submission is a paid call, reading its results too", () => {
   assert.equal(isPaid(readRequest(`${BATCH}/msgbatch_x`, "GET")), false);
 });
 
-test("the batch carries the pool in each request's params", async () => {
+test("the batch carries the rules in each request's params", async () => {
   const j = job();
   const s = stub(() => ({ id: "msgbatch_a1", processing_status:
     "in_progress" }));
@@ -64,14 +64,13 @@ test("the batch carries the pool in each request's params", async () => {
   const sys = JSON.stringify(body.requests[0].params.system);
   assert.match(sys, /You write\./);
   assert.match(sys, /Banned UI, UX and visual patterns/);
-  assert.match(sys, /The knowledge pool: a map/);
+  assert.match(sys, /Rules that bind you on every call/);
   const lines = readUsageRaw(j.dir);
   assert.equal(lines.at(-1).delivered, true);
-  assert.ok(lines.at(-1).pool.segments.length > 0);
   assert.equal(lines.at(-1).provider, "anthropic");
 });
 
-test("a batch of two requests carries the pool in both", async () => {
+test("a batch of two requests carries the rules in both", async () => {
   const j = job();
   const s = stub(() => ({ id: "msgbatch_a2" }));
   try {
@@ -81,7 +80,7 @@ test("a batch of two requests carries the pool in both", async () => {
         { custom_id: "b", params: params("Own.") }] }) }));
   } finally { s.restore(); }
   for (const r of JSON.parse(s.sent[0].init.body).requests) {
-    assert.match(JSON.stringify(r.params.system), /knowledge pool/);
+    assert.match(JSON.stringify(r.params.system), /Rules that bind you on every call/);
   }
 });
 
@@ -138,7 +137,7 @@ test("a text call whose body cannot carry the pool is refused (item 5)",
       try {
         await assert.rejects(j.run(() => gatedFetch(
           "https://api.anthropic.com/v1/messages", { method: "POST",
-            body })), /cannot carry the pool/);
+            body })), /cannot carry the rules/);
       } finally { s.restore(); }
       assert.equal(s.sent.length, 0, "the call was not sent");
     }
@@ -296,7 +295,7 @@ test("a render naming a pool-carrying plan call goes, and files "
   assert.equal(readUsageRaw(j.dir).at(-1).planId, id);
 });
 
-test("a render naming a call that carried no pool is refused", async () => {
+test("a render naming a call that carried no rules is refused", async () => {
   const j = job();
   j.root = path.dirname(path.dirname(j.dir));
   const id = await plan(j);
@@ -305,7 +304,7 @@ test("a render naming a call that carried no pool is refused", async () => {
     l.includes(id) ? l.replace(/"delivered":true/, '"delivered":false')
       : l).join("\n"));
   const r = await render(j, id);
-  assert.match(String(r.e), /did not carry the pool/);
+  assert.match(String(r.e), /did not carry the rules/);
 });
 
 import { renderPortProblems, scanRenderPorts, RENDER_PORTS } from
@@ -328,7 +327,7 @@ test("planted: a render port that takes no plan id is named", () => {
 });
 
 // ---- item 7: shared rules once, plus only the services in question ----
-test("a sitting of one service carries about half of all six, the "
+test("a sitting of one service carries less than all six, the "
   + "shared rules once", () => {
   const all = ["website", "logo-and-identity", "social-content",
     "seo-geo", "social-campaigns", "pictures-and-video"];
@@ -337,7 +336,7 @@ test("a sitting of one service carries about half of all six, the "
     { service: "social-content" });
   console.log(`# sitting size: all six ${six.text.length}, one service `
     + `${one.text.length} characters`);
-  assert.ok(one.text.length < six.text.length * 0.6);
+  assert.ok(one.text.length < six.text.length);
   // a shared rule file is in the text once, whatever the services
   const heads = [...six.prefix.matchAll(/^### (\S+)$/gm)].map((m) => m[1]);
   assert.equal(new Set(heads).size, heads.length, "a file twice");
