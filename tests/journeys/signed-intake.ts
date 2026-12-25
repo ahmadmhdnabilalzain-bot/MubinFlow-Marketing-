@@ -133,6 +133,9 @@ export async function walkBrief(w: World, client: string,
   const problems: string[] = [];
   const ports = w.h.ports as MarketingPorts;
   const runner = { run: async (_c: string, { task, tools }: any) => {
+    // a refused step comes round again: the stand-in gives up
+    if (problems.length >= 3) return { ok: false as const,
+      code: "not-started" as const, message: problems[0]! };
     const r = await agentStep(task, tools, seen);
     if (!r.ok) problems.push(`${task.agent}: ${r.message}`);
     const at = w.h.time.iso();

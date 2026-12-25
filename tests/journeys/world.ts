@@ -1,6 +1,7 @@
 // The real production wiring the journeys sign up on (LEDGER 4sy): the
 // host over an in-process database, its sign-up world, the queue, and
 // Stripe as the host chooses it (its HTTP is the one stand-in).
+import { signedBrief } from "./signed-client";
 import { standInArabic } from "../../tools/lib/social-arabic.mjs";
 import fs from "node:fs";
 import os from "node:os";
@@ -190,7 +191,11 @@ export async function payAndStart(w: World, t: {
   const early = await w.s.flow.pay(client, order.id,
     { success: "/ok", cancel: "/no" });
   if (early.ok) throw new Error("payment was asked before the brief");
-  await confirmBrief(w, client, job);
+  const service = (await w.s.book.order(client, order.id))!.service;
+  if (service === "organic-social" || service === "paid-social"
+    || service === "search-optimisation") {
+    await signedBrief(w, client, order.id, service);
+  } else await confirmBrief(w, client, job);
   t.did("readback-confirm");
   await up.atTill?.();
   const asked = await w.s.flow.pay(client, order.id,
