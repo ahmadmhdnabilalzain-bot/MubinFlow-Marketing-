@@ -10,7 +10,7 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const flat = (s) => s.replace(/\s+/g, ' ').toLowerCase();
 const PLAY = 'skills/social-media-manager/playbooks/scheduling-service.md';
 const SHEET = 'skills/costing/examples/'
-  + 'scheduling-four-times-a-week.md';
+  + 'scheduling-three-times-a-week.md';
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -52,11 +52,11 @@ test('peak-time step and posting-only access are stated', () => {
 
 test('the costing example totals its own lines and prices nothing', () => {
   const t = read(SHEET);
-  const claude = 0.847 + 16 * 0.453 + 0.618;
-  assert.equal(Math.round((5 * 6 + claude) * 100) / 100, 38.71);
+  const claude = 0.847 + 12 * 0.453 + 0.618;
+  assert.equal(Math.round((5 * 6 + claude) * 100) / 100, 36.9);
   assert.match(t, /5 connected accounts x USD 6\.00: 30\.00/);
-  assert.match(t, /schedule x16 pieces at 0\.453: 7\.248/);
-  assert.match(t, /Total: USD 38\.71\./);
+  assert.match(t, /schedule x12 pieces at 0\.453: 5\.436/);
+  assert.match(t, /Total: USD 36\.90\./);
   assert.match(t, /Price: none of its own/);
   assert.doesNotMatch(t, /AED ?\d/);
   assert.match(t, /no VAT line/i);
@@ -67,7 +67,7 @@ test('the costing example totals its own lines and prices nothing', () => {
     .map((m) => Number(m[1]));
   assert.equal(amounts.length, 5, 'every cost line is read');
   const sum = amounts.reduce((a, b) => a + b, 0);
-  assert.equal(Math.round(sum * 100) / 100, 38.71);
+  assert.equal(Math.round(sum * 100) / 100, 36.9);
 });
 
 test('each pack service list names scheduling and no sold bundle', () => {

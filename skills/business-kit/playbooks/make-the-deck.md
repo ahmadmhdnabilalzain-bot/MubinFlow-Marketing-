@@ -4,13 +4,22 @@ Verified: 2026-12-14 (Microsoft PowerPoint help read today).
 
 ## Trigger
 
-The kit list has a deck: the profile cut to slides, a pitch, a tender
-presentation. Cut it from the same source as the profile, never rebuilt.
+The kit list has a deck: the presentation of the logo service, a pitch
+or a tender presentation. Build it from the signed data sheet.
 
 ## Inputs
 
-Signed data sheet, the profile's approved copy and pictures, identity
-files, the language decision, where the deck will be shown.
+Signed data sheet, approved copy and pictures, identity files, the
+language decision, where the deck will be shown.
+
+## What the client must give
+
+- the confirmed logo;
+- what the business does, and its services (one to twelve), with the
+  people to show and any pictures of work;
+- the languages wanted: English, Arabic or both.
+
+It is delivered as PowerPoint in each language.
 
 ## Steps
 

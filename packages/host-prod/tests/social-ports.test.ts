@@ -120,7 +120,7 @@ describe("SOC-07: the writer's brief is the signed document", () => {
 });
 
 describe("the order's form sets the size of the package", () => {
-  it("package 1 is 16 pieces a month, package 2 is 30 (4wn); no form, "
+  it("package 1 is 12 pieces a month, package 2 is 24 (5dj); no form, "
     + "the smallest package of the book", async () => {
     const w = await world({ pay: true });
     const p = socialBookPorts(w.h);
@@ -134,9 +134,9 @@ describe("the order's form sets the size of the package", () => {
         music: "calm", voiceover: { voice: "female", language: "ar",
           dialect: "Lebanese" } } });
     await put(1);
-    expect((await p.facts(CLIENT, w.order)).count).toBe(16);
+    expect((await p.facts(CLIENT, w.order)).count).toBe(12);
     await put(2);
-    expect((await p.facts(CLIENT, w.order)).count).toBe(30);
+    expect((await p.facts(CLIENT, w.order)).count).toBe(24);
     await w.h.close();
   }, 60_000);
 });

@@ -164,7 +164,7 @@ Frameworks:
 - [Rate card](frameworks/rate-card.md): every unit price, date, source.
 - [Deliverable to services](frameworks/deliverable-to-service-map.md):
   a post type to agents and calls.
-- [Scheduling period, worked](examples/scheduling-four-times-a-week.md):
+- [Scheduling period, worked](examples/scheduling-three-times-a-week.md):
   read for the scheduling cost inside the 4-a-week package, no VAT.
 - [Service route lines](frameworks/service-route-lines.md): read for
   the lines of a logo, website, profile or scheduling order.

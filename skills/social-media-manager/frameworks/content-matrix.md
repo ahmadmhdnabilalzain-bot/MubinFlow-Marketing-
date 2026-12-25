@@ -48,8 +48,8 @@ Format choice by job and the promotion ceiling are in
 
 Rimal Roastery, 22,400 Instagram followers, goal AED 400,000 a month.
 Pillars: brewing craft (reach), the roastery (trust), the
-subscription (action). Mix 50/30/20 over the 16-piece package: 8
-craft, 5 roastery, 3 subscription. Series: "60-second brew" on Tuesdays
+subscription (action). Mix 50/30/20 over the 12-piece package: 6
+craft, 4 roastery, 2 subscription. Series: "60-second brew" on Tuesdays
 (reel, first line "Your V60 is bitter because...") and "Roast day" on
 the first Thursday (carousel with the batch number and roast date,
 which supports the freshness promise). After four weeks, "60-second

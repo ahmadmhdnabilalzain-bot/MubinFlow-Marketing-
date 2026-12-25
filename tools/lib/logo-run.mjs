@@ -70,7 +70,7 @@ export function orderStore(dir) {
 export function picturesOf(st) {
   const f = (n) => path.join(st.dir, 'pictures', n);
   const get = (n) => (fs.existsSync(f(n)) ? fs.readFileSync(f(n)) : undefined);
-  return { hero: get('hero.jpg'), detail: get('detail.jpg') };
+  return { hero: get('hero.jpg') };
 }
 
 /** The route the client has now: its pick, with any adjustment. */

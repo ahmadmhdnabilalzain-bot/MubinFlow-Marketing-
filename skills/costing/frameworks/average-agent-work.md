@@ -8,17 +8,17 @@ recount playbook characters per quote (LEDGER 4hg).
 **Provisional, dated 2026-12-14. To be replaced by the first
 measured lean-flow log.** Counted, not measured (LEDGER 4he: every
 agent plans everything down to the final prompts before the
-proposal; 4hi, 4wn: two packages, 16 and 30 pieces).
+proposal; 4hi, 4wn: two packages, 12 and 24 pieces).
 
 | Package | One-off | Planning | After accept | Total |
 |---|---|---|---|---|
-| P1, 16 pieces | 11.29 | 17.33 | 16.48 | 45.10 |
-| P2, 30 pieces | 11.29 | 32.74 | 31.78 | 75.81 |
+| P1, 12 pieces | 11.29 | 13.37 | 12.36 | 37.02 |
+| P2, 24 pieces | 11.29 | 26.74 | 24.72 | 62.75 |
 
-P1 = 4 static posts, 4 carousels, 4 motion reels, 4 cinematic reels.
-P2 = 6 static posts, 8 carousels and 16 videos (LEDGER 4wn). The
-client picks the videos; the default, costed here, is 8 motion reels
-and 8 cinematic reels. A different split is a new sheet.
+P1 = 3 static posts, 3 carousels, 3 motion reels, 3 cinematic reels.
+P2 = 6 static posts, 6 carousels and 12 videos (LEDGER 5dj). The
+client picks the videos; the default, costed here, is 6 motion reels
+and 6 cinematic reels. A different split is a new sheet.
 
 ## Where the numbers come from
 Section D of `docs/plan/quote-flow-design.md` (the counted runs of
@@ -44,30 +44,30 @@ a piece. The pack, client digest and calendar are read once for the
 run; only each piece's own text work repeats. Assumed: the first
 piece costs its full figure and each further piece of that kind
 half of it: kind cost = figure x (1 + 0.5 x (n - 1)). P2's month:
-- static n = 6: 1.64 x 3.5 = 5.74; carousels n = 8: 1.64 x 4.5 = 7.38;
-- motion n = 8: 2.18 x 4.5 = 9.81; cinematic n = 8: 9.81.
-- Planning of P2: 5.74 + 7.38 + 9.81 + 9.81 = 32.74, against 57.84
-  planned piece by piece (14 x 1.64 + 16 x 2.18 = 22.96 + 34.88).
+- static n = 6: 1.64 x 3.5 = 5.74; carousels n = 6: 1.64 x 3.5 = 5.74;
+- motion n = 6: 2.18 x 3.5 = 7.63; cinematic n = 6: 7.63.
+- Planning of P2: 5.74 + 5.74 + 7.63 + 7.63 = 26.74, against 45.84
+  planned piece by piece (12 x 1.64 + 12 x 2.18 = 19.68 + 26.16).
 
 ## Spreading rule
 P2 is planned once, before the quote; P1 is a subset of its pieces
 (LEDGER 4hi). Every chosen package needs the whole one-off work, so
 each carries 11.29. Planning is spread over P2's pieces of each kind
-at its batch cost: static 5.74 / 6 = 0.957 a piece, carousels 7.38 /
-8 = 0.923, reels 9.81 / 8 = 1.226. A package takes the pieces it
-holds: P1 = 4 x 0.957 + 4 x 0.923 + 8 x 1.226 = 3.83 + 3.69 + 9.81 =
-17.33; P2 = 32.74. After-acceptance work is each package's own: P1 8
-x 0.59 + 8 x 1.47 = 4.72 + 11.76 = 16.48; P2 14 x 0.59 + 16 x 1.47 =
-8.26 + 23.52 = 31.78. Total = one-off + planning + after: P1 11.29 +
-17.33 + 16.48 = 45.10; P2 11.29 + 32.74 + 31.78 = 75.81.
+at its batch cost: static 5.74 / 6 = 0.957 a piece, carousels 5.74 /
+6 = 0.957, reels 7.63 / 6 = 1.272. A package takes the pieces it
+holds: P1 = 3 x 0.957 + 3 x 0.957 + 6 x 1.272 = 2.87 + 2.87 + 7.63 =
+13.37; P2 = 26.74. After-acceptance work is each package's own: P1 6
+x 0.59 + 6 x 1.47 = 3.54 + 8.82 = 12.36; P2 12 x 0.59 + 12 x 1.47 =
+7.08 + 17.64 = 24.72. Total = one-off + planning + after: P1 11.29 +
+13.37 + 12.36 = 37.02; P2 11.29 + 26.74 + 24.72 = 62.75.
 
 ## Work weights (owner, LEDGER 4wn)
 Static 1, carousel 1.5, motion 2, cinematic 6. They compare the
 effort of two plans; they do not replace the counted figures above.
-P1 = 4 x 1 + 4 x 1.5 + 4 x 2 + 4 x 6 = 4 + 6 + 8 + 24 = 42 units. P2
-(default) = 6 + 8 x 1.5 + 8 x 2 + 8 x 6 = 6 + 12 + 16 + 48 = 82
-units. Part one per unit: P1 45.10 / 42 = 1.07; P2 75.81 / 82 =
-0.92 (the one-off is shared over more work).
+P1 = 3 x 1 + 3 x 1.5 + 3 x 2 + 3 x 6 = 3 + 4.5 + 6 + 18 = 31.5
+units. P2 (default) = 6 + 6 x 1.5 + 6 x 2 + 6 x 6 = 6 + 9 + 12 + 36 =
+63 units. Part one per unit: P1 37.02 / 31.5 = 1.18; P2 62.75 / 63 =
+1.00 (the one-off is shared over more work).
 
 ## Not counted
 - Web fetch and search results re-read each turn: the real one-off

@@ -692,11 +692,11 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15666893
+   "bytes": 15675163
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198736
+   "bytes": 11198735
   },
   "social-content/studies": {
    "files": 2516,
@@ -704,31 +704,31 @@
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846431
+   "bytes": 13846430
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11245958
+   "bytes": 11248557
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129818
+   "bytes": 6129832
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10522998
+   "bytes": 10523076
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571304
+   "bytes": 6571318
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11166908
+   "bytes": 11166922
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173372
+   "bytes": 10173386
   },
   "website/order-steps": {
    "files": 61,
@@ -755,60 +755,60 @@
    "bytes": 260521
   },
   "website/rules": {
-   "files": 32,
-   "bytes": 276688
+   "files": 33,
+   "bytes": 286655
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5432645
+   "bytes": 5432644
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491046
+   "bytes": 4491045
   },
   "social-content/rules": {
-   "files": 33,
-   "bytes": 258035
+   "files": 34,
+   "bytes": 265250
   },
   "seo-geo/rules": {
-   "files": 27,
-   "bytes": 205804
+   "files": 28,
+   "bytes": 212766
   },
   "social-campaigns/rules": {
-   "files": 29,
-   "bytes": 218296
+   "files": 30,
+   "bytes": 225258
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1527093
+   "bytes": 1527719
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1409941
+   "bytes": 1410567
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1514321
+   "bytes": 1514947
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1456723
+   "bytes": 1457349
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1561447
+   "bytes": 1562073
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1487130
+   "bytes": 1487756
   },
   "logo-and-identity/rules": {
-   "files": 29,
-   "bytes": 234674
+   "files": 30,
+   "bytes": 241889
   },
   "ugc-photo-video/rules": {
-   "files": 27,
-   "bytes": 198559
+   "files": 28,
+   "bytes": 205774
   },
   "website/taste": {
    "files": 91,
@@ -11726,51 +11726,58 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "f75d6c0331b5cdc5",
+     "dcc41058c511e36c",
      "rules",
      5390
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
      "Pause own campaign when a stop rule trips",
-     "ddc6850e7ce70ac6",
+     "e2aa76d80b1179ca",
      "rules",
-     5626
+     6101
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Sign off own work",
-     "e2a0d4aa9187b656",
+     "Monthly scorecard to the owner.",
+     "0c43cf539997f902",
      "rules",
-     8235
+     8056
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Row: website-build needs website-motion (signed...",
-     "24fc47ddb409805e",
+     "Performed by: the client.",
+     "a676e415b31fb4e3",
      "rules",
-     9846
+     9546
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: client-report needs paid-report (signed-off).",
-     "8636fa8f0c198942",
+     "Row: website-copy needs arabic-brand-sheet (sig...",
+     "9c6cb4d352a07791",
      "rules",
-     8427
+     9221
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
-     "Service: always. Cadence: weekly.",
-     "6612e5c5c4a4a0f4",
+     "Service: always. Cadence: quarterly.",
+     "3f97b54beca81411",
      "rules",
-     7661
+     8534
+    ],
+    "product-policy-8.md": [
+     "The product policy map, part 8",
+     "Service: paid. Cadence: weekly.",
+     "671d38756b64479a",
+     "rules",
+     8012
     ],
     "product-policy.md": [
      "The product policy map",
      "Generated from `org/` by `tools/gen-product-pol...",
-     "6bcc6c3e98e496c0",
+     "9364595dbdafcf2e",
      "rules",
-     9385
+     9677
     ],
     "quality-bar.md": [
      "Standard: the quality bar",
@@ -12188,7 +12195,7 @@
      "recommendation-checks.md": [
       "Checklist: agency-recommendation before it goes...",
       "Run it yourself first. Each item passes or fail...",
-      "d7d365b994404812",
+      "76bc69f1361dfd64",
       "review-bar",
       2491
      ],
@@ -12218,9 +12225,9 @@
      "agency-recommendation-rimal.md": [
       "What the agency recommends (`agency-recommendat...",
       "outside, with every part of the agency, and rea...",
-      "c1c441dbeeee9c6d",
+      "0b4f2e4eea93f0b8",
       "studies",
-      7931
+      7930
      ],
      "client-update-sahaab.md": [
       "Weekly client update and meeting notes (`client...",
@@ -12816,7 +12823,7 @@
      "recommend-after-assessment.md": [
       "Playbook: the agency recommends, after assessin...",
       "Verified: 2026-12-14",
-      "4baee6e4a4eb370d",
+      "93eaedd4e5797a36",
       "craft",
       14974
      ],
@@ -12888,7 +12895,7 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "f026974af065ded6",
+      "b2c88b3231d245da",
       "craft",
       6285
      ],
@@ -15657,7 +15664,7 @@
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
       "Use when the client is a business owner, not a...",
-      "766e50bcb1702cf7",
+      "0ea1d4310879c4db",
       "craft",
       5241
      ],
@@ -15706,7 +15713,7 @@
      "scope-and-rounds.md": [
       "Framework: scope, deliverables and revision rounds",
       "Verified: 2026-12-10. Use in the scope check, a...",
-      "22fb1f9d6d63c974",
+      "2ead1d714a4e3b98",
       "order-steps",
       9268
      ],
@@ -15900,7 +15907,7 @@
       "package-and-kickoff-choice.md": [
        "Choosing the package and the kickoff format",
        "Use at the end of triage, to decide what to off...",
-       "5205a1864c71beb6",
+       "865d3fe42620aec2",
        "studies",
        1306
       ],
@@ -19733,9 +19740,9 @@
     "SKILL.md": [
      "Costing",
      "You are the Project Manager doing the agency's...",
-     "ae15186d4a33fadb",
+     "4669767065f5b1f6",
      "craft",
-     13724
+     13725
     ],
     "checklists": {
      "cost-sheet-checks.md": [
@@ -19757,63 +19764,63 @@
      "fit-to-budget-bakehouse.md": [
       "Fit to a budget: Sidr Bakehouse",
       "Client: Sidr Bakehouse (fictional). Card read 2...",
-      "0e12dfd73598b349",
+      "24418375cb90fc19",
       "studies",
       3325
      ],
      "hybrid-shoot-surf.md": [
       "Hybrid shoot: Sahil Surf School, two months",
       "Client: Sahil Surf School (fictional). Card rea...",
-      "c4d7953cf32ccb76",
+      "e377ff77ba08570d",
       "studies",
       3227
      ],
      "package-daily.md": [
       "Cost sheet: Package C, daily, 30 posts in the p...",
       "Client: Sahaab Skin Clinic (fictional). Rate ca...",
-      "af51e3a5920be765",
+      "2c9d96257783e85d",
       "studies",
       2398
      ],
      "package-four-times-a-week.md": [
       "Cost sheet: Package B, four times a week, 17 po...",
       "Client: Daleel Home Care (fictional). Rate card...",
-      "4b32af282333eb47",
+      "807f095380bdcda2",
       "studies",
       2398
      ],
      "package-twice-a-week.md": [
       "Cost sheet: Package A, twice a week, 9 posts in...",
       "Client: Rimal Roastery (fictional). Rate card r...",
-      "921170ba784ebfb0",
+      "6871e360451c33e0",
       "studies",
       2385
      ],
      "price-study-gulf-clinic.md": [
       "Example: a price study for a clinic content pac...",
       "Context: the managing director asks whether the...",
-      "c1f9f4e5f0c5db5d",
+      "c1e38ffc4c87c847",
       "studies",
       3450
      ],
-     "scheduling-four-times-a-week.md": [
-      "Cost sheet: scheduling inside the 16-piece pack...",
+     "scheduling-three-times-a-week.md": [
+      "Cost sheet: scheduling inside the 12-piece pack...",
       "Client: Lulwa Bakery (fictional). Rate card rea...",
-      "886ee26e5955b464",
+      "be9ee5eb75cd9040",
       "studies",
       1810
      ],
      "tamar-cost-model.md": [
       "Cost model (`cost-model`)",
       "director signs off after review",
-      "0054c5dbc32d8870",
+      "9b4f73bdfb35fad2",
       "studies",
       1814
      ],
      "three-months-gym.md": [
       "Three periods: Sadaf Fitness, a new branch",
       "Client: Sadaf Fitness (fictional gym). Card rea...",
-      "5fbc5721247edfb0",
+      "b9070d922e5f1e2e",
       "studies",
       3041
      ],
@@ -19827,7 +19834,7 @@
      "variance-split-no-coverage.md": [
       "Variance note: Falaj Bikes, one month, an old s...",
       "Client: Falaj Bikes (fictional). Sheet card rea...",
-      "502844feed07bbab",
+      "aa42f5a5b698d377",
       "studies",
       3402
      ]
@@ -19836,16 +19843,16 @@
      "arabic-client-line.md": [
       "The client line, in Arabic and English",
       "Use when the Account Manager needs words to sen...",
-      "76617eb334cb70f9",
+      "960b3c8299a9821c",
       "craft",
       4789
      ],
      "average-agent-work.md": [
       "Agent work, stored figures",
       "Read 2026-12-14. Use for part one of a quote",
-      "8a3ffdea0ce2f8f8",
+      "d3c655b2a8b29696",
       "craft",
-      4635
+      4639
      ],
      "client-price-and-vat.md": [
       "What the client sees: no price here, no VAT",
@@ -19990,23 +19997,23 @@
      "service-costs-2.md": [
       "Service costs, part 2",
       "Sections 4 to 6b of [service costs](service-cos...",
-      "366ed41182ea3dbb",
+      "d598178314820e7e",
       "craft",
       8295
      ],
      "service-costs.md": [
       "Service costs, full scope, dearest model",
       "Use when a service other than the two social pa...",
-      "622f228c5004ef03",
+      "32b8cec75eedb659",
       "craft",
       13675
      ],
      "service-route-lines.md": [
       "Service route lines",
       "Use when an inquiry for a standalone service is...",
-      "fcd4ad17401ee241",
+      "dbb50fecd8120194",
       "craft",
-      4589
+      4590
      ],
      "service-run-counts.md": [
       "Run counts for logo, website and kit work",
@@ -20039,9 +20046,9 @@
      "two-part-costing.md": [
       "Two-part costing",
       "Use on every sheet (owner, LEDGER 4hg). The cos...",
-      "117a9c07e20593e1",
+      "e7957e5fea4dc8da",
       "craft",
-      6982
+      6990
      ],
      "uae-benchmarks.md": [
       "UAE market benchmarks (parked)",
@@ -20198,7 +20205,7 @@
       "analogy-and-parametric.md": [
        "Parametric and analogy estimating from past pac...",
        "Verified: 2026-12-14",
-       "8a1b58fecea9f9b1",
+       "cf86e042c0b7a6b8",
        "studies",
        2223
       ],
@@ -20247,7 +20254,7 @@
       "example-clinic-range.md": [
        "Example: a range for a dental clinic's first in...",
        "Verified: 2026-12-14. Fictional business; inven...",
-       "eeb4d1ed6f104e8b",
+       "b2567de810537f65",
        "studies",
        1854
       ],
@@ -20425,7 +20432,7 @@
      "run-a-price-study.md": [
       "Playbook: run a price study and hand it in",
       "Verified: 2026-12-13. Trigger: the managing dir...",
-      "c0eb5f4f4540f6d8",
+      "1103d512addc9688",
       "craft",
       4349
      ]
@@ -22305,11 +22312,11 @@
     },
     "examples": {
      "cro-audit-daleel-home-care.md": [
-      "Contact and buy check (`cro-audit`)",
-      "call or ask for a quote, and the English button...",
-      "7152e2ee078f66f0",
+      "Conversion audit (`cro-audit`)",
+      "views only), 20 session recordings, 14 days of...",
+      "456d4766902f803b",
       "studies",
-      1213
+      9484
      ],
      "experiment-plan-rimal-roastery.md": [
       "Test plan (`experiment-plan`)",
@@ -23128,9 +23135,9 @@
      "cro-audit.md": [
       "Template: cro-audit",
       "Artifact id `cro-audit`. Producer: `cro-special...",
-      "6417f0b54b8d6b30",
+      "69f4a5f94bc433ff",
       "craft",
-      1002
+      3587
      ],
      "experiment-plan.md": [
       "Template: experiment-plan",
@@ -26758,7 +26765,7 @@
      "plan-a-month-in-one-run.md": [
       "Playbook: plan a month's pieces of one kind in...",
       "Verified: 2026-12-14",
-      "387d9e1a907dca81",
+      "f3151fa609427ab8",
       "craft",
       3530
      ],
@@ -29580,7 +29587,7 @@
      "signoff-recommendation.md": [
       "Checklist: sign off an agency-recommendation",
       "You are the signer, after one reviewer",
-      "8833c25dbeff218a",
+      "90455eaa6190b0ce",
       "review-bar",
       4460
      ],
@@ -29610,7 +29617,7 @@
      "draft-tharwa.md": [
       "Proposal draft (`proposal-draft`)",
       "Goal: 25 qualified leads a month (a company wit...",
-      "c533da5af50a6a33",
+      "eae5aca2329607a3",
       "order-steps",
       3369
      ],
@@ -29624,21 +29631,21 @@
      "msa-negotiation-case.md": [
       "Example: an enterprise paper answered (fictional)",
       "Context: Al Noor Medical Group (fictional, thre...",
-      "1b5884aba97dcc8a",
+      "0a7b18dcd55a1d9d",
       "studies",
       4241
      ],
      "positioning-and-catalogue-case.md": [
       "Worked case: positioning and service catalogue",
       "Verified: 2026-12-10",
-      "f6f1b0ddf16c723e",
+      "eb5ce0b604066053",
       "studies",
       2732
      ],
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "6b353ac4ab35b529",
+      "c2de239acc2bb6bc",
       "studies",
       6007
      ],
@@ -29668,7 +29675,7 @@
      "ai-agency-pricing.md": [
       "Pricing an agency run by agents",
       "Verified: 2026-12-10",
-      "73776f72f7174dc3",
+      "1fd64e9054a42506",
       "craft",
       11479
      ],
@@ -29808,7 +29815,7 @@
      "pricing-models.md": [
       "Pricing models",
       "Verified: 2026-12-06",
-      "843ac6c01f163e4b",
+      "0c904ad29cfc5752",
       "craft",
       4386
      ],
@@ -29871,7 +29878,7 @@
      "value-pricing-and-rises.md": [
       "Value-based pricing, willingness to pay and pri...",
       "Verified: 2026-12-13. Read when a client asks...",
-      "673777b357c27bc0",
+      "fffb33ff5001cae2",
       "craft",
       4886
      ]
@@ -30168,7 +30175,7 @@
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "d69f88e28727bdd7",
+      "c0843bf455e06f9f",
       "craft",
       9976
      ],
@@ -31251,7 +31258,7 @@
      "plan-for-a-non-marketer-noor-bakery.md": [
       "Example: a plan for a non-marketer (Noor Bakery...",
       "Invented clients. Strategist's choice, with the...",
-      "8c9d23b85bfbc34e",
+      "df8bd0d479ba7738",
       "studies",
       1496
      ],
@@ -33613,7 +33620,7 @@
      "review-recommendation.md": [
       "Checklist: the operations-manager's consult on...",
       "Marks: `[!]` is a line whose failure may block...",
-      "498e4c089fa8fa7a",
+      "7b405a69e8c7db7c",
       "review-bar",
       3081
      ],
@@ -37422,7 +37429,7 @@
      "nakhla-reel-beats-field.md": [
       "Example: Nakhla Nursery, a 36-second reel again...",
       "Invented baby-furniture shop in the UAE. Packag...",
-      "98019f61260be4b6",
+      "3202332b7d8e3ce8",
       "review-bar",
       2764
      ],
@@ -37620,9 +37627,9 @@
      "rubric-by-deliverable.md": [
       "Rubric by deliverable",
       "Generated by `node tools/gen-deliverable-rubric...",
-      "5afc3607b26806fc",
+      "1d56933276645dc2",
       "review-bar",
-      4789
+      5415
      ],
      "sampling-power.md": [
       "Sampling power: what a sample can and cannot see",
@@ -39367,7 +39374,7 @@
      "content-calendar-rimal.md": [
       "Content calendar (`content-calendar`)",
       "the angle log as read on 2027-01-08; no `creati...",
-      "560cb0e1e90bc858",
+      "679559dbf1d1a77f",
       "studies",
       11734
      ],
@@ -39416,7 +39423,7 @@
      "social-study-mahd.md": [
       "Example: the social study for Mahd Nursery Furn...",
       "Invented client. Beds, cots and changing units...",
-      "ac9a49d6eb3f59f9",
+      "454b0c245d439260",
       "studies",
       2599
      ],
@@ -39502,7 +39509,7 @@
      "content-matrix.md": [
       "Content matrix: pillars to formats to series",
       "Use when turning `content-pillars` into the pos...",
-      "56496d1bc6c763bd",
+      "ffc0a52e305c89da",
       "craft",
       4504
      ],
@@ -39927,9 +39934,9 @@
       "yearly-arc.md": [
        "Yearly arc: burst, always-on and the UAE calendar",
        "Verified: 2026-12-14",
-       "e8b96f296d22b2c9",
+       "06ed05b48f0e662f",
        "studies",
-       3436
+       3437
       ],
       "yearly-plan-qamar-gifts.md": [
        "Worked example: yearly strategy layer for Qamar...",
@@ -40079,7 +40086,7 @@
      "briefing-conduct.md": [
       "Briefing: how you behave in the meeting",
       "Verified: 2026-12-20",
-      "eff26fef2e473b7e",
+      "5520882ab425f2e7",
       "order-steps",
       14963
      ],
@@ -40121,7 +40128,7 @@
      "content-package-handoff.md": [
       "Playbook: content and scheduling hand-off (file...",
       "A client on the social media **content creation...",
-      "4f16e3abfee1d0b8",
+      "e99fd6e00be79cbe",
       "order-steps",
       4461
      ],
@@ -40205,7 +40212,7 @@
      "monthly-calendar.md": [
       "Playbook: build the content calendar for an order",
       "Once per order for a social-media client: the c...",
-      "046197a60d6b056d",
+      "c35bec6c0d8d40a7",
       "order-steps",
       9920
      ],
@@ -40268,7 +40275,7 @@
      "platform-strategy.md": [
       "Playbook: platform strategy for a client",
       "A new client, a new quarter, or a client asking...",
-      "a3519184055c77ff",
+      "67ae9288788788ae",
       "craft",
       5469
      ],
@@ -40345,9 +40352,9 @@
      "scheduling-service.md": [
       "Playbook: scheduling and publishing (part of th...",
       "The agency schedules and publishes each signed-...",
-      "449b599fb2bcc210",
+      "923732b5f3323e2e",
       "craft",
-      7667
+      7731
      ],
      "signoff-workflow.md": [
       "Playbook: sign-off, client approval and release...",
@@ -40366,7 +40373,7 @@
      "social-study.md": [
       "Playbook: the social study, the client and five...",
       "A social package client is about to have a plan...",
-      "bcaad0e38c5a1277",
+      "0117be2046e01139",
       "craft",
       8107
      ],
@@ -41028,7 +41035,7 @@
      "prompts-before-quote.md": [
       "Voice and music prompts, written after payment",
       "Read first for a new social-media client's reel...",
-      "67570f6a6a4f293b",
+      "ce1acc431d458258",
       "craft",
       3434
      ],
@@ -43885,7 +43892,7 @@
      "new-client-baseline.md": [
       "Playbook: set up the watch for a new client",
       "A client's `research-dossier` is signed. Output...",
-      "ef998bd70623f45d",
+      "b17d479f16717be6",
       "craft",
       2337
      ],
@@ -48196,21 +48203,21 @@
     "examples-b2b-gym.md": [
      "Worked examples: a B2B firm and a gym (invented...",
      "Verified: 2026-12-14",
-     "a052f1fcdcd8dd36",
+     "cb578e52e74c8088",
      "craft",
      5634
     ],
     "examples-cafe-clinic.md": [
      "Worked examples: a café and a clinic (invented...",
      "Verified: 2026-12-14",
-     "92443c94cb503d2d",
+     "12ece99a67d4b958",
      "craft",
      6627
     ],
     "facebook-posting.md": [
      "Facebook Pages through Zernio",
      "Verified: 2026-12-13",
-     "606b3df3131884c1",
+     "835f15722f857350",
      "craft",
      3137
     ],
@@ -48245,7 +48252,7 @@
     "playbook-schedule-a-month.md": [
      "Playbook: from brief to hand-in, scheduling a c...",
      "Verified: 2026-12-14",
-     "4f7f73956c5d6e91",
+     "4b86fcf87d499dbc",
      "studies",
      6398
     ],
@@ -48259,7 +48266,7 @@
     "pricing-and-cost.md": [
      "Pricing and the cost of a client's month",
      "Verified: 2026-12-13",
-     "db27f378ca5045a6",
+     "f70d390589aa7721",
      "craft",
      3919
     ],

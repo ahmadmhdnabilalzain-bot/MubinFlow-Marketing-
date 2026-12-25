@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A client on the content creation and scheduling service (16 or 30
+A client on the content creation and scheduling service (12 or 24
 pieces a month, LEDGER 4wn) has signed-off pieces and has connected
 its accounts. The social media manager owns the plan and the grid;
 this playbook is the Zernio side of it. Everything the agency posts

@@ -1,7 +1,7 @@
 # Fit to a budget: Sidr Bakehouse
 
 > Illustration of the method only, not a package we sell: we sell
-> 16 or 30 pieces a month, and reels run 30 to 45 s (up to 60).
+> 12 or 24 pieces a month, and reels run 30 to 45 s (up to 60).
 
 Client: Sidr Bakehouse (fictional). Card read 2026-12-10, costed in
 USD. 1080p vertical; Arabic and English. The trap: a

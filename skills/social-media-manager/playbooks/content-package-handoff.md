@@ -3,9 +3,9 @@
 ## Trigger
 
 A client on the social media **content creation and scheduling**
-service (LEDGER 4un): two packages, per month: 16 pieces (4 static
-posts, 4 carousels, 4 motion reels, 4 cinematic reels) or 30 (6
-static posts, 8 carousels, 16 videos, 8 and 8 by default). Pieces are made,
+service (LEDGER 4un): two packages, per month: 12 pieces (3 static
+posts, 3 carousels, 3 motion reels, 3 cinematic reels) or 24 (6
+static posts, 6 carousels, 12 videos, 6 and 6 by default). Pieces are made,
 then scheduled and published through the client's connected accounts
 ([scheduling](scheduling-service.md)). This playbook covers only the item that
 cannot go through a connection: a platform that refuses one (a WhatsApp

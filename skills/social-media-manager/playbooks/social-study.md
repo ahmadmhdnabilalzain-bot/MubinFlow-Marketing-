@@ -131,7 +131,7 @@ write a bar for a type the account will not make.
 
 ## The plan from the study
 
-1. Plan the package ordered once (16 or 30 pieces a month). See
+1. Plan the package ordered once (12 or 24 pieces a month). See
    [the content calendar](monthly-calendar.md).
 2. Give each piece its type, hook and cover, and the gap it fills.
 3. Hand each piece to scripting with its bar; the script says how it

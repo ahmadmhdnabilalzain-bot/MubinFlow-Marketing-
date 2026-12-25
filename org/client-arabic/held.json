@@ -8,6 +8,30 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "service-chats": {
+   "name.logo": [
+    "Logo, cards, signatures, stamps, letterhead ",
+    "and presentation"
+   ]
+  },
+  "logo-readme": {
+   "letterhead": [
+    "your letterhead: a Word file to type your ",
+    "letters in, and a print-ready PDF."
+   ],
+   "deck": [
+    "your presentation. Open it in PowerPoint."
+   ]
+  },
+  "logo-guide": {
+   "inside_7": [
+    "letterhead/: your letterhead as Word files, to type your ",
+    "letters in; its print-ready PDF files are in print/"
+   ],
+   "inside_8": [
+    "deck/: your presentation as PowerPoint files"
+   ]
+  },
   "app-start-ads": {
    "lawNote": [
     "UAE consumer law (Federal Law 15 of 2020, article 26) asks for ",
@@ -16,6 +40,33 @@
    ]
   },
   "app-logo": {
+   "retired": [
+    "no longer made"
+   ],
+   "gets": [
+    "You get"
+   ],
+   "part.logo": [
+    "Your logo and its files"
+   ],
+   "part.business-cards": [
+    "Business cards"
+   ],
+   "part.email-signatures": [
+    "Email signatures"
+   ],
+   "part.stamp": [
+    "Company stamp"
+   ],
+   "part.letterhead": [
+    "Letterhead"
+   ],
+   "part.presentation": [
+    "Presentation"
+   ],
+   "part.guide": [
+    "A guide to using them"
+   ],
    "brief-title": [
     "Your logo brief: please check it"
    ],
@@ -396,6 +447,12 @@
    ]
   },
   "app-start-social": {
+   "three-posts-a-week": [
+    "Three posts a week"
+   ],
+   "six-posts-a-week": [
+    "Six posts a week"
+   ],
    "price-later": [
     "The price is shown before you pay."
    ],
@@ -428,6 +485,14 @@
    ]
   },
   "intake-logo-identity": {
+   "q.usages": [
+    "Where will the logo appear: cards, stamp, letterhead, ",
+    "presentation, app icon, social avatar?"
+   ],
+   "q.files": [
+    "Which file types do you need at the end (print, screen, ",
+    "stamp)?"
+   ],
    "q.legalName": [
     "What is the exact name on your trade licence, in the ",
     "languages you chose? Skip it if it is the same."
@@ -484,6 +549,15 @@
    ]
   },
   "logo": {
+   "auto.kit": [
+    "your logo, cards, signatures, stamp, letterhead and ",
+    "presentation"
+   ],
+   "msg.delivery": [
+    "Your logo kit is ready to download. It holds your logo, ",
+    "business cards, email signature, letterhead, presentation, ",
+    "stamp artwork and guides for your domain registrar and host."
+   ],
    "msg.working-time": [
     "We are now working on {what}. We expect it in {time}."
    ],
@@ -708,12 +782,12 @@
     "Save the day"
    ],
    "start.split": [
-    "Your 16 videos"
+    "Your 12 videos"
    ],
    "start.split.hint": [
-    "Choose how many of your 16 videos a month are ",
+    "Choose how many of your 12 videos a month are ",
     "motion reels and how many are cinematic reels. They must add up ",
-    "to 16. We use 8 and 8 if you do not choose."
+    "to 12. We use 6 and 6 if you do not choose."
    ],
    "start.split.motion": [
     "Motion reels"

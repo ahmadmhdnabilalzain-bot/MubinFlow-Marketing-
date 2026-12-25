@@ -9,7 +9,7 @@ emirate); no per-client rival search. File: `playbooks/social-study.md`.
 
 ### Q2
 When does the calendar run for a new client, and for which package? Once,
-for the package ordered: 16 or 30 pieces a month. File:
+for the package ordered: 12 or 24 pieces a month. File:
 `playbooks/monthly-calendar.md`.
 
 ### Q3

@@ -10,8 +10,16 @@ const join = (v) => (Array.isArray(v) ? v.join('') : v);
 const fill = (s, v) => s.replace(/\{(\w+)\}/g,
   (m, n) => String(v[n] ?? m));
 
-/** The lines of a group in both languages; Arabic only if gated. */
+/** The lines of a group held in English (LEDGER 4wa). */
+const heldOf = (group) => read('held.json').lines[group] ?? {};
+
+/** The lines of a group in both languages; Arabic only if gated. A held
+ * line is English in both. */
 export function groupLine(group, key, vars = {}) {
+  const held = heldOf(group)[key];
+  if (held !== undefined) {
+    return { en: fill(join(held), vars), ar: fill(join(held), vars) };
+  }
   const g = read(`groups/${group}.json`);
   const en = g.en[key];
   if (en === undefined) throw new Error(`no client line ${group}.${key}`);
@@ -23,6 +31,7 @@ export function groupLine(group, key, vars = {}) {
 /** `key_1`, `key_2`, ... of a group, in order. */
 export function groupList(group, key) {
   const g = read(`groups/${group}.json`);
-  const ids = Object.keys(g.en).filter((k) => k.startsWith(`${key}_`));
+  const ids = Object.keys({ ...g.en, ...heldOf(group) })
+    .filter((k) => k.startsWith(`${key}_`));
   return ids.map((k) => groupLine(group, k));
 }
