@@ -21,7 +21,7 @@ const order = (client: string, service: string, p: ReturnType<
   id, client, period: p, tier: "standard", service,
   lines: [{ kind: "service", description: "Plan", quantity: 1,
     unitFils: 100_000, netFils: 100_000 }],
-  netFils: 100_000, grossFils: 100_000, creditFils: 0,
+  netFils: 100_000, grossFils: 100_000, 
   state: "paid", notices: [], createdAt: "2026-12-07T09:00:00.000Z" });
 
 async function notice(service: string, p: ReturnType<typeof period>,

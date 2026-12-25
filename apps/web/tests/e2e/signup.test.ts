@@ -139,8 +139,6 @@ describe("study progress and the study fee", () => {
     expect(await p.locator("[data-testid=progress-count]").innerText())
       .toContain("0 of 11");
     expect(await p.locator("[data-testid=questions]").count()).toBe(1);
-    expect(await p.locator("[data-testid=study-fee-card]").count())
-      .toBe(0);
     await p.screenshot({ path: path.join(tmpdir(), "progress.png"),
       fullPage: true });
     await ctx.close();

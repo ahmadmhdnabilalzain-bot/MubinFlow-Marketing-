@@ -43,7 +43,7 @@ async function pay(r: M2aRig) {
     client: CLIENT, tier: "standard", period: { start: "2026-12-01",
       end: "2026-12-31", days: 31 }, lines: [{ kind: "service",
       description: "Period", quantity: 1, unitFils: 100, netFils: 100 }],
-    netFils: 100, grossFils: 100, creditFils: 0, state: "paid",
+    netFils: 100, grossFils: 100, state: "paid",
     notices: [], createdAt: "2026-12-06T08:00:00.000Z" } as never);
   if (!w.ok) throw new Error(w.message);
 }

@@ -28,7 +28,7 @@ async function runFolder() {
     period: { start: "2026-12-07", end: "2027-01-05", days: 30 },
     tier: "start", lines: [{ kind: "service", description: "Fixture",
       quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
-    grossFils: 100, creditFils: 0, state: "awaiting-payment",
+    grossFils: 100, state: "awaiting-payment",
     notices: [], createdAt: "2026-12-01T09:00:00.000Z" });
   if (!made.ok) throw new Error(made.message);
   await h.host.close();

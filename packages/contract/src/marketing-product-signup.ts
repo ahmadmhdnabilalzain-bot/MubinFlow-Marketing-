@@ -16,6 +16,7 @@ const Fils = z.number().int().min(0).max(99_999_999_999);
  * product passes to a platform: its tax treatment is not decided by
  * the product, and the line says so (`taxNote`). */
 export const MarketingSignupLine = z.strictObject({
+  // "study": on a record of the fee that once was; never written now
   kind: z.enum(["content", "boosting", "service", "study"]),
   description: text(1, 250),
   quantity: z.number().int().min(1).max(100_000),
@@ -57,14 +58,8 @@ const SignupOrderBase = z.strictObject({
   lines: z.array(MarketingSignupLine).min(1),
   netFils: Fils,
   grossFils: Fils,
-  /** The study fee already paid, taken off what this order asks. */
-  creditFils: Fils.default(0),
-  /** The study order whose payment is credited here, or, on a study
-   * order, the order it was credited to. */
-  creditFrom: text(1, 100).optional(),
   /** A tier's services, as the intake list knows them (LEDGER 5dq). */
   orderedServices: z.array(MarketingSignupService).optional(),
-  creditedTo: text(1, 100).optional(),
   state: z.enum(["awaiting-payment", "payment-failed", "paid"]),
   session: text(1, 200).optional(),
   paidAt: Timestamp.optional(),
@@ -92,7 +87,17 @@ const SignupOrderBase = z.strictObject({
     at: Timestamp })),
   createdAt: Timestamp,
 });
-export const MarketingSignupOrder = z.preprocess(dropVat,
+/** The credit of the study fee that once was (LEDGER 5dq): a record
+ * that holds it still reads, without it. */
+const dropOld = (v: unknown) => {
+  const read = dropVat(v);
+  if (!read || typeof read !== "object") return read;
+  const { creditFils: _a, creditFrom: _b, creditedTo: _c, ...rest } =
+    read as Record<string, unknown>;
+  return rest;
+};
+
+export const MarketingSignupOrder = z.preprocess(dropOld,
   SignupOrderBase.superRefine((o, ctx) => {
   const net = o.lines.reduce((a, l) => a + l.netFils, 0);
   if (net !== o.netFils) {
@@ -102,10 +107,6 @@ export const MarketingSignupOrder = z.preprocess(dropVat,
   if (o.netFils !== o.grossFils) {
     ctx.addIssue({ code: "custom", path: ["grossFils"],
       message: "the gross is the net: nothing is added to the price" });
-  }
-  if (o.creditFils > o.grossFils) {
-    ctx.addIssue({ code: "custom", path: ["creditFils"],
-      message: "the credit is not above the gross" });
   }
 }));
 export type MarketingSignupOrder = z.infer<typeof MarketingSignupOrder>;
@@ -145,12 +146,10 @@ const SignupInvoiceBase = z.strictObject({
   lines: z.array(MarketingSignupLine).min(1),
   netFils: Fils,
   grossFils: Fils,
-  creditFils: Fils.default(0),
-  creditFrom: text(1, 60).optional(),
   currency: z.literal("AED"),
   title: z.literal("Invoice"),
 });
-export const MarketingSignupInvoice = z.preprocess(dropVat,
+export const MarketingSignupInvoice = z.preprocess(dropOld,
   SignupInvoiceBase);
 export type MarketingSignupInvoice =
   z.infer<typeof MarketingSignupInvoice>;

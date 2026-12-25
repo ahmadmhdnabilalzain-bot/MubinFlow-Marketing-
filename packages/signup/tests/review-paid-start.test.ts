@@ -9,7 +9,6 @@ const URLS = { success: "/ok", cancel: "/no" };
 describe("the paid work, when its start fails", () => {
   it("is started by the provider's retry, and only once", async () => {
     const w = world();
-    await w.ready;
     const { client, order } = await signedUp(w);
     await w.flow.pay(client, order.id, URLS);
     const o = (await w.book.order(client, order.id))!;
@@ -17,7 +16,7 @@ describe("the paid work, when its start fails", () => {
     let down = true;
     const send = (id: string, kind: PayEvent["kind"] = "paid") => {
       const c = w.pay.call({ id, kind, session: o.session!, client,
-        period: o.id, amount: o.grossFils - o.creditFils,
+        period: o.id, amount: o.grossFils,
         currency: "AED" });
       return handleCallback({ book: w.book, pay: w.pay.port,
         supplier: w.supplier, now: w.now, onPaid: async (x) => {
