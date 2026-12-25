@@ -9,6 +9,9 @@ import { newSearchOrder, type SearchOrder }
   from "@payroll/marketing-worker-service";
 import { GET as download } from
   "../src/app/client/messages/download/search/[order]/route";
+import { seatOfAccess } from "../src/server/api-tokens";
+import { handleApi } from "../src/server/api-v1";
+import { scriptedCode } from "../src/server/auth";
 import { records } from "../src/server/chat";
 import { searchViewOf } from "../src/server/search-doors-node";
 import { keepZip } from "../src/server/zip-store";
@@ -39,10 +42,33 @@ const get = (seat: string, id: string) => download(
   new Request("http://x/d", { headers: { "x-seat": seat } }),
   { params: Promise.resolve({ order: id }) });
 
+/** A second client with its own account, signed in by its own code. */
+async function otherClient() {
+  const s = w.kit.ports.store, at = new Date().toISOString();
+  const id = "olive-cafe", email = "boss@olive.example";
+  await s.create("operator-own", "client-number", { client: "operator-own",
+    n: 13, owner: id, at });
+  await s.create(id, "client-file", { client: id, number: "C-0013",
+    strict: true, createdAt: at });
+  await s.create(id, "signup-account", { client: id,
+    business: "Olive Cafe", email, mobile: "+971500000002", createdAt: at });
+  const open = (p: string, b: unknown) => handleApi(new Request(
+    `http://x/marketing/api/v1${p}`, { method: "POST", headers: {
+      "content-type": "application/json", "x-forwarded-for": "10.3.0.2" },
+    body: JSON.stringify(b) }), p.split("/").filter(Boolean));
+  await open("/auth/code", { email });
+  const t = await (await open("/auth/token", { email, device: "p",
+    code: scriptedCode(email)! })).json() as { accessToken: string };
+  return (await seatOfAccess(t.accessToken))!.seat;
+}
+
 beforeAll(async () => {
   w = await jobWorld();
   seats.set("owner", w.owner);
-  seats.set("other", { ...w.owner, client: "olive-cafe" });
+  const olive = await otherClient();
+  seats.set("other", olive);
+  // the same sign-in claiming this client's name is refused by Identity
+  seats.set("posing", { ...olive, client: CLIENT });
   await order("S1", {});
   await order("S2", { paid: false });
   await order("S3", { done: ["preview"] });
@@ -59,6 +85,7 @@ describe("the search pack download", () => {
   });
   it("refuses another client, and anyone not signed in", async () => {
     expect((await get("other", "S1")).status).toBe(404);
+    expect((await get("posing", "S1")).status).toBe(404);
     expect((await get("nobody", "S1")).status).toBe(401);
   });
   it("gives nothing before payment and approval", async () => {
