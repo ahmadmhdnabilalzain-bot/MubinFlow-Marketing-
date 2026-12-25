@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T07:44Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T08:14Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -12,31 +12,31 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 Four tasks for the night, then STOP and wait for his fifth. One to three:
 proof, merge, the same proof on `main`; then four. No service is run.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
-7eaf52c2: it starts the REAL model (27 calls, USD 31.94 known, told him).
+7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
-   GitHub run 51749181688; main 918e661a94 is green in all of its jobs.
+   GitHub run 51749181688: 30 of 31 jobs green, none red at 08:12Z.
    Jobs with no agent, 670 files not read by line: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   8ddf66ab: ALL shares joined, whole check on GitHub, run 51749179057. RULE:
-   code writes no words for an agent; after a ruling only a yes with words
-   confirms. Still to join: K 2e6PQSRBPrWR6T2pZc seven points (old one-way
-   records refused, a talk names its order), C one line and floor judges, N
-   two openings, F 26cca023 and worker-service reds, B's contact check as a
-   talk (on `w-talks-b2`). Green, then FROZEN; reviewers read it.
+   1e4dc476 (GitHub run 51752466065; types and web build green before). NOT
+   CLOSED: two reviewers READ every tool and find roads that end with no
+   confirmation. Mending, each branch from the core, hash to the core: B
+   2eLuH5fiSqFcGyTiLC w-talks-b3 (cards, concepts); C 2fg5y8GQYiGh914xG7
+   w-talks-c2 (people, lettering, screens, copy review); G
+   2epCbE78tq3qrkVhCi w-talks-g2 (client chat, social makes, beats); share 3
+   2cfYPrHtCimGnQSWG1 w-talks-web (website build); K w-talks-k seven points;
+   J talk-seats; N openings; Q the journeys; H, J, E, D, F red tool legs.
+   RULE: code writes no words for an agent. Then FROZEN.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` joins: reds 0dc9044d, ads a90c68ea, packages
-   186b56a9 (the ONE list; skills and evals 0), words of packages and apps
-   587baade + picks f41ab49e, a8c779c0, T `w-services-words-org`, B
-   `w-services-cro` 79fc6669, share 3 4f732da0 (cuts and trims pages by
-   MEANING on the lead's ruling of 07:40Z), L `w-services-landed` (exams).
-   Then dispatch check.yml for it. 2gWqNddtE8CPqP3A4U reads kept lines.
+   `w-services-only-five` joins: packages 4fa776db (word test 12/12, nothing
+   unlisted), reds 0dc9044d, cro 70a0c01b, landed eb963137, org-23, T
+   f5ce09e0 + 14 lines sent back; ads later (2eRR9MBAvVreW15gMw takes the
+   review 07502788). Then dispatch check.yml for it.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
-JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 5ec168b0: 23 + loops, names 0,
-types clean; its .mjs scan for undeclared names runs on every join; it holds
-the 17 files loops and services both changed. Then: the eight names out of
-this file; done briefs deleted; PR 69 green; proof. TELL HIM: call costs;
-Arabic held; do we make ad pictures (HIS DECISION); main's older faults:
-picture-machine image, social calendar, no start of the website's qa.
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` e2757187: 23 + loops, names 0;
+.mjs scan for undeclared names on every join; last: the 17 shared files and
+w-talks-b2 0888b3ba. Then: the eight names out of this file; done briefs
+deleted; PR 69 green; proof. TELL HIM: call costs; Arabic held; do we make ad
+pictures (HIS DECISION); no reply door for comments; main's older faults.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
