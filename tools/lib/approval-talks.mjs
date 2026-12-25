@@ -20,7 +20,8 @@ export function makerOf(artifact) {
 export const heldTalks = (talks, artifact) => (talks ?? []).filter((t) =>
   t.state !== 'confirmed' && t.id.split(':')[1] === artifact);
 
-const said = (reasons) => (reasons ?? []).join('; ').trim();
+/** A seat's reasons as one line; '' where it gave none. */
+export const said = (reasons) => (reasons ?? []).join('; ').trim();
 
 /** No words are silence: the seat is asked three times in all, then the
  * talk is held. Code never gives a seat a view. */
@@ -130,7 +131,7 @@ export async function handUp(run, seat, up, why) {
   const n = run.talks.length + 1;
   await step(run, { id: `approval-consult:${run.artifact}:up:${n}`,
     channel: 'approval-consult', asker: seat, to: up,
-    question: `I hand this up to you: ${why}` });
+    question: why });
 }
 
 /** Ends every open talk of the artefact. A seat reads once for all its

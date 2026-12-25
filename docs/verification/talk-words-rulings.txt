@@ -110,3 +110,14 @@ ok 12 - a maker that would repeat itself follows the road
 ok 13 - the client's answer is taken once, into the amendments
 # pass 13
 # fail 0
+
+Hand-up in the seat's words (F's two lines taken into approval-talks).
+ok 1 - the signer is asked, and its words are the confirmation
+ok 2 - with no seat to ask, the talk stays open for its closing
+ok 3 - a new version handed in is an event, never the maker's word
+ok 4 - a silent colleague is asked three times, then the talk is held
+ok 5 - a verdict with no reasons is silence, not the opener's words
+ok 6 - a sign-off record names the talks kept on the document
+ok 7 - a matter handed up is asked in the seat's words alone
+# pass 7
+# fail 0

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import 'tsx';
 import { openRead, readHeard } from './lib/second-read.mjs';
-import { answered, answerOpen, raise, readOpen }
+import { answered, answerOpen, handUp, raise, readOpen }
   from './lib/approval-talks.mjs';
 import { directorSignOff } from './lib/visual-flow-make.mjs';
 
@@ -73,4 +73,10 @@ test('a sign-off record names the talks kept on the document', () => {
     { artifact: 'website-copy', role: CD, round: 1, files: ['a.md'] },
     { version: 1, model: 'stand-in' });
   assert.deepEqual(rec.talks, [talk]);
+});
+
+test('a matter handed up is asked in the seat\'s words alone', async () => {
+  const run = { talks: [], artifact: 'sop', records: [] };
+  await handUp(run, CD, 'managing-director', 'The price is not agreed.');
+  assert.equal(run.talks[0].question, 'The price is not agreed.');
 });
