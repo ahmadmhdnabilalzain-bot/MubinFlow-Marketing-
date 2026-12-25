@@ -8,7 +8,7 @@ import type {
 /** The record kinds the owner's screens read. */
 export const KINDS = ["signup-order", "agent-run", "cost-entry",
   "help-ticket", "support-entry", "support-reply", "owner-decision",
-  "owner-answer"] as const;
+  "owner-answer", "web-use"] as const;
 export type Kind = (typeof KINDS)[number];
 
 type Rec = Record<string, unknown>;
@@ -38,6 +38,15 @@ export function costFact(client: string, r: Rec): CostFact {
   return { client, order: strOr(r.order), kind: strOr(r.kind),
     agent: strOr(r.agent), provider: str(r.provider),
     day: day(r.recordedAt), costMicros: num(r.cost) };
+}
+
+/** One read or search of an intake chat's browser (5dq), or null for
+ * another agent's: a free read is counted with no cost. */
+export function chatReadCost(client: string, r: Rec): CostFact | null {
+  const order = /^intake:(.+)$/.exec(str(r.task))?.[1];
+  return order === undefined ? null : { client, order, kind: null,
+    agent: "client-onboarding", provider: `intake chat ${str(r.tool)}`,
+    day: day(r.at), costMicros: num(r.micros) };
 }
 
 /** A help ticket (LEDGER 4np, 4rt): "stuck" or a complaint from the
