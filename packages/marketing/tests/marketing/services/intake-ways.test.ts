@@ -74,6 +74,17 @@ describe("every way it can go differently", () => {
         "Instagram a, Instagram b"));
       expect(marketingIntakeOpen(st)).toContain("channels");
     });
+  it("a line that needs their yes is open with no message of theirs",
+    () => {
+      const at = { value: "Demo Bakery", at: AT };
+      const q = line("tradeName");
+      const open = (e: object) => marketingIntakeOpen(chat("website",
+        { floor: { [q.field!]: e } }));
+      expect(open(at)).toContain(q.field);
+      expect(open({ ...at, said: "0" })).not.toContain(q.field);
+      const r = after(chat(), [{ field: q.field!, value: "Demo Bakery" }]);
+      expect(r.state.floor[q.field!]?.said).toBe("0");
+    });
   it("two places say different things: their correction stands", () => {
     const st = chat("website", read("publicPhone", "04 111 1111"));
     const r = after(st, [{ field: "publicPhone", value: "04 222 2222" }]);

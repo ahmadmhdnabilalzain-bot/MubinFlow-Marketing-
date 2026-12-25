@@ -34,6 +34,7 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   const out = new Set(st.notNeeded ?? []);
   const problems: string[] = [];
   let site: string | null = null;
+  const said = String(st.turns.map((x) => x.from).lastIndexOf("client"));
   const siteKept = MARKETING_INTAKE_FIELDS[st.service].site;
   for (const f of t.floor ?? []) {
     const known = marketingIntakeKnown(st.service).includes(f.field);
@@ -60,9 +61,9 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
           60)}")`);
       else {
         if (a !== "none" && a !== st.floor["site"]?.value) site = a;
-        floor["site"] = { value: a, at };
+        floor["site"] = { value: a, at, said };
       }
-    } else floor[f.field] = { value: v, at };
+    } else floor[f.field] = { value: v, at, said };
     if (floor[f.field] !== undefined) out.delete(f.field);
   }
   const given = new Set((t.floor ?? []).map((x) => x.field));
