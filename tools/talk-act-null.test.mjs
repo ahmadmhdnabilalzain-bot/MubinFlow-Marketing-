@@ -32,7 +32,7 @@ const SETS = {
   'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
   'lib/judge-talk.mjs': ['lib/judge-talk.mjs', /ruledStop\(had\)/],
   'lib/made-talk.mjs': ['lib/gen-loop-make.mjs',
-    /if \(why\) throw/],
+    /if \(why\) \{[^}]*throw Object\.assign\(why/],
   'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(t\)\) return/],
   // the ruling stops the work: the source is held for every user of it
   'lib/site-used.mjs': ['lib/talk-ruling.mjs', /if \(stopped\(t\)\) \{/],
