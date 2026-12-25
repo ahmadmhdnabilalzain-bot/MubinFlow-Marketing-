@@ -15,7 +15,6 @@ import { withUsage } from './usage.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-const PICTURE = /\.(png|jpe?g|webp)$/i;
 
 const idOf = (d, reader) => `hand-over/${d.artifact}@${d.version}>${reader}`;
 
@@ -56,7 +55,7 @@ export function handOverProblems(order) {
     .filter((t) => t.state === 'confirmed').map((t) => t.id));
   return handOvers(order).filter((h) => !done.has(idOf(h, h.reader)))
     .map((h) => `hand-over: ${h.reader} has not confirmed ${h.artifact} `
-      + `v${h.version} (run the hand-overs command)`);
+      + `v${h.version} (hand-overs)`);
 }
 
 /** Records name files from where the tool ran, or beside the order. */
@@ -64,26 +63,20 @@ const found = (dir, f) => (fs.existsSync(path.resolve(f))
   ? path.resolve(f) : path.resolve(dir, f));
 
 function textOf(dir, doc) {
-  return doc.files.filter((f) => !PICTURE.test(f)).map((f) =>
+  return doc.files.map((f) =>
     `--- ${f} ---\n${fs.readFileSync(found(dir, f), 'utf8')
       .slice(0, TALK_CHARS)}`).join('\n');
 }
 
-const pictures = (dir, docs) => docs.flatMap((d) => d.files
-  .filter((f) => PICTURE.test(f)).map((f) => ({ name: path.basename(f),
-    bytes: fs.readFileSync(found(dir, f)) })));
-
 const jsonIn = (text) => JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null');
 
 /** A seat's own call, on its own model and instructions, metered. */
-function seatCall(c, agent, task, docs = []) {
+function seatCall(c, agent, task) {
   const model = read('org/runtime.json').models[agent];
-  const files = pictures(c.dir, docs);
   return withUsage({ job: c.job, root: c.jobsRoot, step: 'hand-over',
     role: agent, service: c.service }, () => withOrderFile(c.file,
     () => c.ask({ channel: 'hand-over', model, task,
-      system: roleText(agent, null).skill,
-      ...(files.length ? { files } : {}) }))).then((r) => r.text);
+      system: roleText(agent, null).skill }))).then((r) => r.text);
 }
 
 const askAll = (c, reader, list) => seatCall(c, reader,
@@ -91,7 +84,7 @@ const askAll = (c, reader, list) => seatCall(c, reader,
   + 'it for your work. Answer one JSON object: {"<name>":{"usable":true|'
   + 'false,"words":"one line: received and usable, or your question"}}.'
   + `\n\n${list.map((h) => `## ${h.artifact} v${h.version}\n${
-    textOf(c.dir, h)}`).join('\n\n')}`, list);
+    textOf(c.dir, h)}`).join('\n\n')}`);
 
 const verdict = (got, name) => {
   const v = got?.[name];
@@ -113,15 +106,15 @@ function talkOf(c, talks, h, first) {
     read: async (x) => {
       const v = seen ?? verdict(jsonIn(await seatCall(c, h.reader,
         `${about(x)}\n\nAnswer one JSON object: {"${h.artifact}":{"usable"`
-        + ':true|false,"words":"one line"}}.', [h])), h.artifact);
+        + ':true|false,"words":"one line"}}.')), h.artifact);
       seen = undefined;
       return v;
     },
     again: (words, x) => seatCall(c, h.maker, `${about(x)}\n\nAnswer the `
-      + 'open question.', [h]),
-    rule: (x) => seatCall(c, x.ruler, `${about(x)}\n\nRule on it.`, [h]),
+      + 'open question.'),
+    rule: (x) => seatCall(c, x.ruler, `${about(x)}\n\nRule on it.`),
     have: (who, x) => seatCall(c, who, `${about(x)}\n\nSay in one line `
-      + 'that you have this ruling.', [h]) });
+      + 'that you have this ruling.') });
 }
 
 /** Runs every waiting hand-over of the order file and saves the talks.

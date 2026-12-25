@@ -120,10 +120,10 @@ Stand-in Claude command, real door; nothing paid. The walk uses the
 ```
 readers: web-developer, seo-specialist, cro-specialist, graphic-designer
 held before:
-  hand-over: web-developer has not confirmed website-copy v1 (run the hand-overs command)
-  hand-over: seo-specialist has not confirmed website-copy v1 (run the hand-overs command)
-  hand-over: cro-specialist has not confirmed website-copy v1 (run the hand-overs command)
-  hand-over: graphic-designer has not confirmed website-copy v1 (run the hand-overs command)
+  hand-over: web-developer has not confirmed website-copy v1 (hand-overs)
+  hand-over: seo-specialist has not confirmed website-copy v1 (hand-overs)
+  hand-over: cro-specialist has not confirmed website-copy v1 (hand-overs)
+  hand-over: graphic-designer has not confirmed website-copy v1 (hand-overs)
 call web-developer step hand-over claude-sonnet-5-6
 call seo-specialist step hand-over claude-sonnet-5-6
 call cro-specialist step hand-over claude-sonnet-5-6
