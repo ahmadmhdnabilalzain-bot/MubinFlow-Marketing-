@@ -2836,8 +2836,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   before it are merged once their proof has passed on that version, and the same
   proof is run again on main.
 - 5dm: the fifth task's start is set by 5do. Two things are never deleted by it:
-  the screenshots of the owner's own products (Insurance Brokers, Projects,
-  Marketing) and the study of the 53 websites, its list, guides and recordings.
+  the screenshots of the owner's two other products (Insurance Brokers,
+  Projects) and the study of the 53 websites, its list, guides and recordings.
   What the program, its agents and its tests use stays because it is used, not
   because it is old.
 - 5dn: no old run, its output or its walk-through is proof or an example of what
@@ -2847,9 +2847,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5do: the clean-up of 5dm runs beside the first three tasks, on branches of its
   own, on files those tasks do not change; it joins after they are on main. What
   the three tasks change is cleaned when they are joined. A test holds the two
-  kept things before anything is deleted. The own website order goes as well;
-  product screenshots inside it are kept things. Every trial made before 25
-  December goes with its log: its order, pictures, runs, reports and old
-  walk-through. What was paid stays only in `spend/`. The proof is one search of
-  every file for each thing named, by path, by word and by the picture's own
-  content, before and after, and on main.
+  kept things before anything is deleted. The own website order goes as well.
+  Kept screenshots: Insurance Brokers and Projects; those of Marketing go. Every
+  trial made before 25 December goes with its log: its order, pictures, runs,
+  reports and old walk-through. What was paid stays only in `spend/`. The proof
+  is one search of every file for each thing named, by path, by word and by the
+  picture's own content, before and after, and on main.

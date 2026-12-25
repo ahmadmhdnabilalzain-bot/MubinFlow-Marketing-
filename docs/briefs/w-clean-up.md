@@ -16,12 +16,13 @@ Push there only, no pull request, every push with [skip ci].
 
 ## Never deleted
 
-- The screenshots of the owner's products:
-  `docs/briefs/site-v3-client/screens/` (186 files).
+- The screenshots of the owner's two other products, in
+  `docs/briefs/site-v3-client/screens/`: `insurance-brokers` (59 files) and
+  `projects` (99). Those of `marketing` go, everywhere they lie.
 - The study of the 53 websites: `org/sector-bar.json`,
   `skills/taste/library/sector-bars/`, `lab/sector-bar-*`,
   `docs/handover/2026-12-23-study.md`, and what they link to.
-- Product screenshots wherever they lie, also the six in
+- Screenshots of those two wherever they lie, also the four in
   `jobs/mubinflow-ae-site/walk-in/screens/`: if the same picture is in the
   kept folder one copy is enough, else move it there. The rest of
   `jobs/mubinflow-ae-site/` and all of `lab/w-site-mubinflow/` go, by the
@@ -47,7 +48,7 @@ starting the new 4 tasks we did need to be deleted".
 - The furniture and interiors maker's prompt set and record, the tea-house
   pictures, posts, concepts and films, with their runs, verdicts and
   reports, wherever they lie. A tea picture that a test or the app reads is
-  `later`. The Marketing screenshots that show them: leave, the lead asks.
+  `later`. The Marketing app's own screenshots go with them.
 - The lab runs of trials before 25 December.
 - Walk-throughs of the old way in `tests/journeys/` that fail or are parked:
   listed by name with the reason, deleted after the join, never before.

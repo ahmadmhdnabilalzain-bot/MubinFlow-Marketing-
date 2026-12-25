@@ -5666,8 +5666,8 @@ The owner's words are in
   Just dont delete apps screenshots you did already for my products and the
   53 website study as well. Anything else is fine to be removed".
   Rule: the fifth task's start is set by 5do.
-  Two things are never deleted by it: the screenshots of the owner's own
-  products (Insurance Brokers, Projects, Marketing) and the study of the 53
+  Two things are never deleted by it: the screenshots of the owner's two
+  other products (Insurance Brokers, Projects) and the study of the 53
   websites, its list, guides and recordings. What the program, its agents
   and its tests use stays because it is used, not because it is old.
 - **5dn** (2026-12-25) Owner, on 14 failing walk-throughs of the app in the
@@ -5691,12 +5691,14 @@ The owner's words are in
   for that decoration service and the tea they need to be deleted with their
   log"; "all previous failing tests prior starting the new 4 tasks we did
   need to be deleted"; "you have to prove to me after the clean up that none
-  of what i asked for is still in code".
+  of what i asked for is still in code"; on which screenshots stay: "I meant
+  the insurance brokers and the projects ... no point of spending again".
   Rule: the clean-up of 5dm runs beside the first three tasks, on branches of
   its own, on files those tasks do not change; it joins after they are on
   main. What the three tasks change is cleaned when they are joined. A test
   holds the two kept things before anything is deleted. The own website
-  order goes as well; product screenshots inside it are kept things. Every
+  order goes as well. Kept screenshots: Insurance Brokers and Projects; those
+  of Marketing go. Every
   trial made before 25 December goes with its log: its order, pictures,
   runs, reports and old walk-through. What was paid stays only in `spend/`.
   The proof is one search of every file for each thing named, by path, by

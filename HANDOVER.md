@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T15:03Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T15:27Z (lead)
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -36,8 +36,8 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: now, BESIDE the three, joined after them): brief
    w-clean-up; 2cre8xjFoLm3HSrX9E `w-clean-lab`, 2hLXYKhrvyYV7NYHEW
-   `w-clean-docs`. Kept by his word: his products' screenshots and the study
-   of the 53 websites. His website order goes too ("Delete them too").
+   `w-clean-docs`. Kept: screenshots of Insurance Brokers and Projects, the
+   study of the 53 websites. His website order and all old trials go.
    THEN (5dn) small tests, one at a time, by his word, each run twice.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 00bef582, all three; its lists
 of gone pages lose the eight names, then the whole check on GitHub. FROZEN
