@@ -16,9 +16,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     const job = row.order ?? order;
     // the row's own time: an old answer releases no later hold, and the
     // same row read twice raises one alarm
-    // the matter is told whole in the figures: too long a name leaves it out
-    const whole = `run ${job} ${row.matter} `;
-    const name = whole.length + row.at.length <= 80 ? whole : `run ${job} `;
+    const name = `run ${job} ${row.matter} `;
     const old = await e.host.ports.store.get(client, "alarm",
       `talk-held/${name}${row.at}`);
     // a row that outlived its answer is a new hold, never the old one

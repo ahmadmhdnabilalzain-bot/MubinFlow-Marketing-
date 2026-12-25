@@ -11,26 +11,18 @@ import {
 import type {
   MarketingStore, MarketingStoreOps,
 } from "../ports/store";
-import { marketingKeyedId } from "./common";
-
-/** A field holds its words whole, or says where they are whole. */
-const fits = (whole: string, max: number, instead: string) =>
-  whole.length <= max ? whole : instead;
 
 /** The alarm of this hold of `t`: a later hold has its own. */
 export function marketingTalkHeldSubject(t: MarketingTalk): string {
   const n = marketingTalkRetries(t);
   const again = n ? ` #${n + 1}` : "";
-  return fits(`talk ${t.id}`, 80 - again.length,
-    marketingKeyedId("talk", t.id)) + again;
+  return `talk ${t.id}` + again;
 }
 
 /** The alarm of a ruling its maker has not acted on: one a task placed. */
-export const marketingTalkActSubject = (t: MarketingTalk) => {
+export const marketingTalkActSubject = (t: MarketingTalk) =>
   // the task it waits on: the asker's read once a version is filed
-  const task = marketingTalkFiled(t) ? t.askerTask : t.consultTask;
-  return fits(`act ${task}`, 80, marketingKeyedId("act", task));
-};
+  `act ${marketingTalkFiled(t) ? t.askerTask : t.consultTask}`;
 
 type Shelf = MarketingAlarm["shelf"];
 
@@ -40,8 +32,7 @@ export async function marketingHeldAlarm(store: MarketingStore,
   at: string, shelf?: Shelf): Promise<boolean> {
   const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
     raisedAt: at, answerBy: marketingAnswerBy(at),
-    figures: fits(figures, 400,
-      `The reason does not fit here: read it whole on ${subject}.`),
+    figures,
     clientWords: marketingAlarmWords("talk-held", what),
     owner: "account-manager", ...shelf ? { shelf } : {} });
   const w = await store.create(client, "alarm", alarm);

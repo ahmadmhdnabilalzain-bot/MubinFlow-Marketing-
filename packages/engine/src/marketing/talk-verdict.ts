@@ -364,9 +364,9 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   let was = await shelf.get(v.id);
   let read: MarketingTalkVerdict | null = v;
   if (was !== undefined && seats !== undefined) {
-    const got = await makersWord(was, v, seats, shelf.put);
-    was = got.t;
-    read = got.v;
+    const mended = await makersWord(was, v, seats, shelf.put);
+    was = mended.t;
+    read = mended.v;
   }
   let t = read === null ? was : marketingTalkVerdict(was, read);
   if (t === undefined) return undefined;

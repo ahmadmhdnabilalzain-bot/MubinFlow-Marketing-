@@ -20,7 +20,6 @@ import {
   marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
-import { clip } from "./common";
 import { floorAllGuidelines } from "./floor-guide-check";
 import type { FloorVerdict } from "./floor-guide-prompts";
 

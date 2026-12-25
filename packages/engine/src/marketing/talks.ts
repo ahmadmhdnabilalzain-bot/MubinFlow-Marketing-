@@ -300,7 +300,7 @@ const FILED = "filed for the asker to read: ";
  * yet whether it does what was ruled. */
 export function marketingTalkFiled(t: MarketingTalk): boolean {
   let filed = false;
-  for (const x of t.turns) {
+  for (const x of t.turns ?? []) {
     if (x.kind === "event" && x.text.startsWith(FILED)) filed = true;
     else if (x.by === t.asker) filed = false;
   }

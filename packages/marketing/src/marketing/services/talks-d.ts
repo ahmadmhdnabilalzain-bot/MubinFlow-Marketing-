@@ -16,7 +16,7 @@ import {
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStore } from "../ports";
-import { clip, marketingKeyedId } from "./common";
+import { marketingKeyedId } from "./common";
 import { marketingTalkHeldAlarm } from "./talks-held";
 
 /** What the seats say, in their own words; null when a seat gave nothing
@@ -154,13 +154,13 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       return w.ok;
     };
     const asked = new Set<string>();
-    for (let who = next(t, asked); who; who = next(t, asked)) {
-      const m = await moveOf(t, who, seats, now);
+    for (let seat = next(t, asked); seat; seat = next(t, asked)) {
+      const m = await moveOf(t, seat, seats, now);
       if (m === "undone") break;
       if (m === null || m === "vague") {
-        asked.add(who);
+        asked.add(seat);
         const note = m === null ? marketingTalkUnheard : marketingTalkVague;
-        if (!await keep(note(t, who, now))) break;
+        if (!await keep(note(t, seat, now))) break;
         continue;
       }
       if (!m.ok) throw new Error(`talk ${t.id}: ${m.why}`);
