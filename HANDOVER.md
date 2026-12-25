@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T09:06Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T09:14Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -16,19 +16,19 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   252d3a6a; next D 691a8113 (old consults read), Q f81f3182, E d0c43ca0,
-   then J (2h9orvwKfzN3Su1HbN: a no closes nothing, a ruling binds), then a
-   new GitHub run (51757036304 on 24dee599: reds given out). Tools reviewer
-   2eyGofKkN6RMWLfFJC keeps the table. OPEN: B two pictures a card IN ALL
-   (4k); C copy review; web 2cfYPrHtCimGnQSWG1: an event never answers a
-   question; core holds C and B unaccepted. G by hash only. RULE: code
-   writes no words for an agent. Then FROZEN: Q journeys, P count of
+   b96c8c43, joining D 012a61fc, Q f81f3182, E 9e4f4524; web 6381ad8d, C
+   6397b963, then J (2h9orvwKfzN3Su1HbN: a no closes nothing, a ruling binds),
+   then a new GitHub run (51757036304 on 24dee599: reds given out). Tools
+   reviewer 2eyGofKkN6RMWLfFJC keeps the table. OPEN: B two pictures a card IN
+   ALL (4k); web 2cfYPrHtCimGnQSWG1: an event never answers a question; core
+   holds C, B unaccepted; the guard widened. G: e40a015d, 322000bf, d64bd822.
+   RULE: code writes no words for an agent. Then FROZEN: Q journeys, P count of
    calls, R reads the join.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` deabfc57 (run 51756154791 on f0405dd6: 13 red, all
+   `w-services-only-five` d7b857c3 (run 51756154791 on f0405dd6: 13 red, all
    given out; P 2gFGW8LK3XUjhKjAKr has the tools). grade and reviewLoop:
-   optional PAIR on website-build, builder states none. Sixteen promises
-   being mended: logo T 2gMXHuAxpNHLcRSbgh, search 2ehDAU9eN2GumQaRnf
+   optional PAIR on website-build, builder states none (accepted). Sixteen
+   promises being mended: logo T 2gMXHuAxpNHLcRSbgh, search 2ehDAU9eN2GumQaRnf
    e38ed65c, social 2fJsWnxv1b2qqWE2mW 326e4ec3, website 2dcDznHVwUcBBfXqFQ;
    judge 2gWqNddtE8CPqP3A4U. Exams: L 2cfnmfnfSwqDsyZ7KA a6108810, new
    questions 2ejzLyJih7An4ezfrB (patch file). Ads 2eRR9MBAvVreW15gMw: YouTube.
