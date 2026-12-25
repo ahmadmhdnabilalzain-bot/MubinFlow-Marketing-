@@ -377,7 +377,9 @@
     "tools/lib/brief-arabic.mjs",
     "tools/lib/site-gate-lines.mjs",
     "tools/lib/site-arabic-confirm.mjs",
-    "tools/lib/brief-arabic-talk.mjs"
+    "tools/lib/brief-arabic-talk.mjs",
+    "tools/lib/arabic-talk.mjs",
+    "tools/lib/arabic-say.mjs"
    ]
   },
   {
