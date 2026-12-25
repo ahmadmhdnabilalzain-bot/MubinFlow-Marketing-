@@ -44,7 +44,7 @@
     {
       "id": "social-campaigns",
       "name": {
-        "en": "Social media scheduling and campaign management"
+        "en": "Paid ads management"
       },
       "route": "/client/chat?service=social-campaigns",
       "launch": true,

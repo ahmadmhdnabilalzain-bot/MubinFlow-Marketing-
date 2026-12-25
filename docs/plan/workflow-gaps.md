@@ -620,7 +620,7 @@ All journeys: 22 open, 104 proven.
   - code: packages/connect-snapchat/src/ads-write.ts
   - test: packages/connect-snapchat/tests/ads-write.test.ts
   - live: docs/verification/gu-ads-snap-linkedin.txt
-- **CAM-28** campaign writer: X and Pinterest: proven, unit gu-ads-x-pinterest
+- **CAM-28** campaign writer: X: proven, unit gu-ads-x-pinterest
   - code: packages/connect-x/src/ads-write.ts:xAds
   - test: packages/connect-x/tests/ads-write.test.ts
   - live: docs/verification/gu-ads-x-pinterest.txt

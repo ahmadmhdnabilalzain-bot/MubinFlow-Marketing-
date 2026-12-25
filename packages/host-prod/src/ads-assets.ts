@@ -26,9 +26,12 @@ export function clientAssets(h: ProdHost) {
       if (platform === "tiktok") {
         return film ? { kind: "video" as const, file: film } : undefined;
       }
-      if (platform !== "meta" && platform !== "pinterest") return;
+      if (!["meta", "snapchat", "linkedin", "reddit"].includes(platform)) {
+        return;
+      }
       if (image) return { kind: "image" as const, file: image };
-      return platform === "meta" && film
+      // a Reddit film needs a thumbnail, which we do not hold
+      return platform !== "reddit" && film
         ? { kind: "video" as const, file: film } : undefined;
     },
   };

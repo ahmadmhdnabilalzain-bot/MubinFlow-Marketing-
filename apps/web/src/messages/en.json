@@ -478,7 +478,7 @@
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
-        "pinterest": "Pinterest"
+        "reddit": "Reddit"
       }
     },
     "figures": {
@@ -711,7 +711,7 @@
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
-        "pinterest": "Pinterest"
+        "reddit": "Reddit"
       },
       "tooLong": "That is too long. Please shorten it and send it again.",
       "failed": "We could not record that. Please try again.",

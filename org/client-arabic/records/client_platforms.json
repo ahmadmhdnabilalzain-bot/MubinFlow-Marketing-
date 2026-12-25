@@ -37,11 +37,6 @@
    "en": "X"
   },
   {
-   "id": "client.platforms.pinterest",
-   "ar": "Pinterest",
-   "en": "Pinterest"
-  },
-  {
    "id": "client.platforms.ads",
    "ar": "إعلانات {name}",
    "en": "your {name} ads"

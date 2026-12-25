@@ -8,7 +8,16 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "service-chats": {
+   "name.social-campaigns": [
+    "Paid ads management"
+   ]
+  },
+  "platforms": {
+   "reddit": ["Reddit"]
+  },
   "app-start-ads": {
+   "platform.reddit": ["Reddit"],
    "lawNote": [
     "UAE consumer law (Federal Law 15 of 2020, article 26) asks for ",
     "Arabic in adverts to consumers, with other languages beside it. ",

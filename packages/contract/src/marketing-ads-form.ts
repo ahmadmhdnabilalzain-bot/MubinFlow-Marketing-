@@ -9,7 +9,7 @@ import { MARKETING_URL_CHARS } from "./marketing-bounds";
 
 /** The platforms a client may tick (Google includes YouTube). */
 export const ADS_PLATFORMS = ["meta", "tiktok", "google", "snapchat",
-  "linkedin", "x", "pinterest"] as const;
+  "linkedin", "x", "reddit"] as const;
 export const ADS_GOALS = ["enquiries", "sales", "visits", "followers",
   "bookings", "installs", "awareness"] as const;
 /** The seven emirates of the UAE, and nothing outside them. */

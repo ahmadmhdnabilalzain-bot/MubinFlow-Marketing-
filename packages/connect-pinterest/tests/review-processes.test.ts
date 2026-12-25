@@ -15,7 +15,7 @@ describe("two processes given one key", () => {
     const r = rig(handlers, (host) => {
       const l = marketingStoreLedger(host.ports.store);
       seam = { connections, ledger: { get: l.get, put: l.put,
-        claim: l.lease }, ads: { store: host.ports.store, phase: 4 } };
+        claim: l.lease } };
       return seam;
     });
     await link(r);

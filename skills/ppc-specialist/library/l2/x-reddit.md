@@ -1,46 +1,16 @@
-# Pinterest, X and Reddit ads: what each is for and how to set it up
+# X and Reddit ads: what each is for and how to set it up
 
-Use when a brief names Pinterest, X (formerly Twitter) or Reddit, or
-when a client asks whether to add them. All three are second-wave
-channels in the UAE: confirm that ads, the currency (AED) and the
-targeting country are open for the account before planning, because
-no source read here showed UAE availability.
+Use when a brief names X (formerly Twitter) or Reddit, or when a
+client asks whether to add them. Both are second-wave channels in the
+UAE: confirm that ads, the currency (AED) and the targeting country
+are open for the account before planning, because no source read here
+showed UAE availability.
 
 Decision rule: add one of these only when the audience is proven
 to use it and a Meta or Google test has already set a cost-per-result
 to beat; run a capped test of about a month.
 
-Map: Pinterest from "Pinterest"; X from "X"; Reddit from "Reddit";
-the choice from "Choosing".
-
-## Pinterest
-
-- Objectives: Awareness, Consideration, Conversions-style (Leads and
-  Sales); conversion objectives list the events they optimise to,
-  such as sign up, lead, add to cart, checkout [S9144].
-- Performance+ campaigns automate targeting, bidding and budgets,
-  and for catalogue goals auto-create prospecting and dynamic
-  retargeting ad groups; they use lifetime and average daily budgets
-  only [S9143]. Targeting stays flexible: interest and keyword
-  suggestions, language, geography, simple age, customer lists
-  [S9143].
-- Bids: Performance+ bidding is the default for consideration,
-  leads, sales and brand awareness; custom bids set a maximum CPC and
-  pacing [S9145]. Bid floors differ by country and format; Pinterest
-  converts them to USD and uses the highest [S9145]; you pay only
-  what is needed to win [S9145].
-- Shopping: product catalogue upload, product groups, four ad types
-  (carousel among them) [S9146]. Pinterest suggests broad product
-  groups (about 500 products or more) [unverified: vendor blog].
-- Tracking: Pinterest tag plus Conversions API; Pinterest quotes
-  about 10% better cost per action from both [unverified: vendor
-  figure]. Pinterest suits planning-stage, visual categories: home,
-  wedding, beauty, fashion, food [judgment].
-
-Starting point: a Sales Performance+ campaign from a clean feed for
-a home or fashion shop; Depart: no feed, so run a Consideration
-campaign. Trap: judging a Pin by last-click in week one, because
-Pinterest users save first.
+Map: X from "X"; Reddit from "Reddit"; the choice from "Choosing".
 
 ## X
 
@@ -55,7 +25,7 @@ Pinterest users save first.
   beyond your criteria, and always respects gender, location, language, device
   and exclusions [S9156] [unverified].
 - Note: X's help pages blocked automated reading; the items marked
-  "summary" came from search result text only. Check policies and
+  unverified came from search result text only. Check policies and
   current objectives in the account before building [unverified].
 
 Starting point: a keyword and conversation-targeted test for events,
@@ -85,8 +55,6 @@ and read the [guardrails](../../frameworks/guardrails.md).
 
 ## Choosing
 
-- Pinterest: fits retail and lifestyle with a clean catalogue and a
-  30 to 90 day planning cycle; does not fit urgent services.
 - X: fits a live moment, an event or an announcement; does not fit
   evergreen performance or a brand-safety-sensitive client.
 - Reddit: fits tech, finance-interest and hobby products for English
@@ -96,6 +64,6 @@ and read the [guardrails](../../frameworks/guardrails.md).
   Search](../../playbooks/google-search.md)).
 - None: the right answer for a small budget.
 
-Failure modes: opening three new platforms at once; copying a Meta
+Failure modes: opening two new platforms at once; copying a Meta
 audience without checking local reach; budget under the channel's own
 daily guidance; no conversion data back.

@@ -20,7 +20,7 @@ const METHODS = [
   "google-editor-and-planners", "offline-conversion-import",
   "microsoft-ads-import", "tiktok-ads-reference",
   "snapchat-ads-reference", "linkedin-reference", "dv360-reference",
-  "pinterest-x-reddit", "meta-capi-quality",
+  "x-reddit", "meta-capi-quality",
 ];
 const PLAYBOOKS = ["google-settings-audit", "other-channel-test-brief",
   "signal-quality-sprint"];
@@ -121,7 +121,7 @@ test("8 craft map marks the filled topics held with a file", () => {
     "Local, call and lead-form assets: **held**",
     "Microsoft Advertising: **held**",
     "Snapchat ads: **held**",
-    "Pinterest, X and Reddit ads: **held**",
+    "X and Reddit ads: **held**",
     "Offline conversion import and CRM sync: **held**"]) {
     assert.ok(map.includes(w), `map lacks "${w}"`);
   }

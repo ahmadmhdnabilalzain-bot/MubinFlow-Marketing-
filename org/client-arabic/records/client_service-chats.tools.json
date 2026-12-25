@@ -34,14 +34,6 @@
    "en": "SEO, GEO and related services"
   },
   {
-   "id": "client.service-chats.name.social-campaigns",
-   "ar": [
-    "جدولة المحتوى وإدارة الحملات على وسائل التواصل ",
-    "الاجتماعي"
-   ],
-   "en": "Social media scheduling and campaign management"
-  },
-  {
    "id": "client.service-chats.name.ugc",
    "ar": "محتوى صنّاع المحتوى (UGC)",
    "en": "UGC"

@@ -127,9 +127,6 @@
  "packages/connect-crm/tests/klaviyo.test.ts": [
   "every:a76cec02af"
  ],
- "packages/connect-pinterest/tests/ads-write.test.ts": [
-  "every:78f7fb0bcc"
- ],
  "packages/connect-snapchat/tests/link.test.ts": [
   "every:7b5645d6f9"
  ],
