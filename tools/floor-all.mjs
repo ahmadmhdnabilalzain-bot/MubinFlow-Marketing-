@@ -181,7 +181,8 @@ export async function main(argv) {
     const r = await withUsage({ actions: ACTIONS,
       job: a.job, step: 'floor-all',
       role: 'creative-director', service: SERVICE_OF_KIND[a.kind] },
-    () => claudeAsk({ model: seat, system, task, files }));
+    () => claudeAsk({ channel: 'floor-judge',
+      model: seat, system, task, files }));
     fs.appendFileSync(`${a.out}.answers.txt`,
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };

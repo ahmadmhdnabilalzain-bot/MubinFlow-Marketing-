@@ -20,14 +20,15 @@ export const REPO = path.resolve(import.meta.dirname, "../../..");
 export type AskOpts = { job?: string; capEnv?: string;
   service: string };
 /** A reader judges and names no service of its own (a read). */
-export type ReadOpts = Omit<AskOpts, "service">;
+/** `channel`: the talk the reading belongs to (talk-channels.json). */
+export type ReadOpts = Omit<AskOpts, "service"> & { channel: string };
 
 type Usage = { withUsage: Function;
   jobDir: (r: string, j: string) => string | null;
   writeCap: (d: string, c: number) => void;
   readCap: (d: string) => number | null };
 type Claude = { claudeAsk: (a: { model: string; system: string;
-  task: string }) => Promise<{ text: string }> };
+  task: string; channel?: string }) => Promise<{ text: string }> };
 const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
   file)).href) as Promise<T>;
 
@@ -86,5 +87,5 @@ Promise<Ask | null> {
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({
     job, step: role, role, root }, () => c.claudeAsk({
-    model: "claude-sonnet-5-6", system, task }))).text;
+    channel: o.channel, model: "claude-sonnet-5-6", system, task }))).text;
 }

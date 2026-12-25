@@ -144,7 +144,8 @@ export async function floorVerdict(a, d = {}) {
     const judge = d.judge ?? (async ({ task, files }) => {
       const r = await withUsage({ actions: ACTIONS,
         job: a.job, step: 'floor-gate',
-        role: 'creative-director' }, () => claudeAsk({ model: seat,
+        role: 'creative-director' }, () => claudeAsk({ channel: 'floor-judge',
+          model: seat,
         system, task, files }));
       // Every answer is filed beside the verdict, as the judge said it.
       fs.appendFileSync(`${a.out}.answers.txt`,

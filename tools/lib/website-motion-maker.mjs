@@ -186,7 +186,8 @@ async function rendered(ctx, deps, k) {
   const filed = await modelsFor(ctx, deps, k, python);
   if (filed.message) return filed;
   const { models } = filed;
-  const said = await k.ask({ step: 'draft', model: 'claude-sonnet-5-6',
+  const said = await k.ask({ work: 'website-motion',
+    step: 'draft', model: 'claude-sonnet-5-6',
     task: `${sceneTask(k.concept, models)}\n\n${orderContext(ctx.order)}`,
     files: [], actions: ['motion-script'] });
   const told = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0] ?? 'null');

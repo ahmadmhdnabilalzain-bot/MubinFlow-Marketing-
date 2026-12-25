@@ -20,6 +20,7 @@ function stable(v, key) {
   }
   if (v && typeof v === 'object') {
     return Object.fromEntries(Object.keys(v).sort()
+      .filter((k) => k !== 'channel' && k !== 'work')
       .map((k) => [k, stable(v[k], k)]));
   }
   return v;

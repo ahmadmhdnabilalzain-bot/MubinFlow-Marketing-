@@ -147,7 +147,8 @@ export async function reviewOf(order, step, made, file, ctx) {
   const r = await withUsage({ actions: ACTIONS,
     job: ctx.jobNumber, step: `${step}-review`,
     role: SIGNER, service: 'website', root: ctx.deps.jobsRoot,
-    spend: order.spend }, () => ctx.deps.ask({ model: MODEL,
+    spend: order.spend }, () => ctx.deps.ask({ channel: 'picture-judge',
+      model: MODEL,
     system: systemText(SIGNER, []),
     task: taskOf(order, step, version) + moving, files, notesRoot,
     step: 'review' }));

@@ -19,7 +19,7 @@ const systemOf = (args) => (args.includes('--system-prompt')
 const agentIn = (system, opener) =>
   /\(([a-z-]+)\) of a UAE marketing agency/.exec(system)?.[1] ?? opener;
 
-function fake(say, seen, opener) {
+export function fake(say, seen, opener) {
   return (_cmd, args) => {
     const model = after(args, '--model');
     const system = systemOf(args);

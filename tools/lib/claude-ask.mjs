@@ -137,7 +137,7 @@ export function claudeAsk(o) {
 /** The one metered call; `invite` tells the seat it may ask. */
 async function askOnce({ model, system = "", task, files = [],
   step, actions, actionText, notesRoot, guides = [], maker, queries,
-  cardWrite, invite }) {
+  cardWrite, invite, channel, work }) {
   const alias = aliasOf(model);
   // a rule read goes with its own rules only, a blind read with
   // nothing but its line (rule-door.mjs)
@@ -159,6 +159,7 @@ async function askOnce({ model, system = "", task, files = [],
   // its calls is given the same guides and passages
   const acted = queries ? queries.join("\n") : task;
   return gatedCommand({ provider: "anthropic", model, query: task, queries,
+    named: { channel, work },
     ...(cardWrite ? { cardWrite: { system, files, guides } } : {}),
     actions, actionText: actionText ?? `${unstable(system)}
 ${acted}`,

@@ -32,7 +32,8 @@ async function described(watch, file) {
 }
 
 async function verdict(ask, model, seen) {
-  const r = await ask({ step: 'judge', model, task: TASK(seen), files: [] });
+  const r = await ask({ channel: 'people-judge',
+    step: 'judge', model, task: TASK(seen), files: [] });
   let a;
   try { a = JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]); } catch {
     throw unread('the judge gave no answer to read');

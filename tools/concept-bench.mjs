@@ -61,7 +61,8 @@ export async function main(argv) {
   const { text: system } = buildSystem('creative-director');
   const r = await withUsage({ actions: ACTIONS,
     job: a.job, step: 'concept-bench',
-    role: 'creative-director' }, () => claudeAsk({ model: MODEL, system,
+    role: 'creative-director' }, () => claudeAsk({ work: 'bench',
+      model: MODEL, system,
     task: benchTask(items) }));
   const scores = parseScores(r.text, Object.keys(mapping));
   const rec = benchRecord({ mapping, scores, costUsd: r.costUsd });

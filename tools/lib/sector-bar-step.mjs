@@ -76,7 +76,8 @@ function asker({ file, jobNumber, deps }) {
 
 /** Our site beside one reference, blind, in a call of its own. */
 async function duel(ask, { name, set }) {
-  const ranked = await ask({ step: 'rank', task: compareTask(set),
+  const ranked = await ask({ channel: 'build-compare',
+    step: 'rank', task: compareTask(set),
     files: set.files });
   const { order, why } = readRanking(ranked.text, set.labels);
   const won = order[1] === set.ourLabel;
@@ -90,7 +91,8 @@ async function compare(ctx, got) {
   const ask = asker(ctx);
   const duels = [];
   for (const d of got.duels) duels.push(await duel(ask, d));
-  const checked = await ask({ step: 'review', task: POINTS_TASK,
+  const checked = await ask({ channel: 'build-compare',
+    step: 'review', task: POINTS_TASK,
     files: oursAlone(got.ours) });
   const points = readPoints(checked.barAnswers, got.bar.points);
   return { version: got.rec.rec.version ?? got.rec.n,

@@ -25,7 +25,8 @@ export const compareBarDoor = ({ watch, ask, model }) => async (file,
   if (!got?.seen || aspects.some((a) => !String(got.seen[a.id] ?? '')
     .trim())) throw new Error('the viewer did not write of every line of '
     + 'the bar');
-  const r = await ask({ step: 'judge', model, task: TASK(aspects, got.seen),
+  const r = await ask({ channel: 'film-bar',
+    step: 'judge', model, task: TASK(aspects, got.seen),
     files: [] });
   return JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]);
 };

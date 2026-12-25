@@ -23,7 +23,8 @@ export const guidesText = (maker) => requiredGuides(maker).map((f) =>
 /** The writer's seat as one metered call, inside the caller's `withUsage`:
  * its usage line is the call a record names. A call that carries an order
  * file is told that order first (4px). */
-export async function seatAsk({ system, task, maker, model, review },
+export async function seatAsk({ system, task, maker, model, review,
+  channel, work },
   stand) {
   const ask = stand ?? (await import('./claude-ask.mjs')).claudeAsk;
   // a rule read goes with its own rules only (rule-door.mjs)
@@ -39,7 +40,8 @@ export async function seatAsk({ system, task, maker, model, review },
   const carried = write ? [writerSystem(write),
     ...(system === SYSTEM || system.startsWith(writerSystem(write))
       ? [] : [system])].join('\n\n') : system;
-  const r = await ask({ maker: write, step: review ? 'review' : undefined,
+  const r = await ask({ channel, work, maker: write,
+    step: review ? 'review' : undefined,
     model: model ?? models['generation-specialist'],
     system: write && system.startsWith(writerSystem(write))
       ? system : carried,
@@ -71,7 +73,8 @@ export async function secondReading({ ask, maker, prompt, writerCallId,
   brief = '', system = SYSTEM, hold = () => [] }) {
   const task = `${guidesText(maker)}\n\n${brief}\n\n## The draft\n${prompt}`
     + `\n\nRead the draft against the guides and the brief. ${SHAPE}`;
-  const r = await ask({ system, task, review: true, draft: prompt, maker });
+  const r = await ask({ channel: 'rule-read', system, task, review: true,
+    draft: prompt, maker });
   const got = json(r.text);
   const costUsd = r.costUsd ?? 0;
   if (typeof got?.prompt !== 'string' || !got.prompt.trim()) {
@@ -105,7 +108,7 @@ export async function writeForMaker({ ask, maker, brief, system = SYSTEM,
   hold }) {
   const task = `${guidesText(maker)}\n\n## The brief\n${brief}\n\nAnswer `
     + 'with the prompt alone, as plain text.';
-  const draft = await ask({ system, task, maker });
+  const draft = await ask({ work: 'generation-plan', system, task, maker });
   const got = await secondReading({ ask, maker, system, brief, hold,
     prompt: String(draft.text).trim(), writerCallId: draft.callId });
   return { ...got, costUsd: got.costUsd + (draft.costUsd ?? 0) };

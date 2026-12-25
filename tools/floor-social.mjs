@@ -94,6 +94,7 @@ async function once(a, i, seat, claudeAsk) {
   const r = await withUsage({ actions: ACTIONS,
     job: a.job, step: 'floor-social',
     role: 'creative-director', service: SERVICE }, () => claudeAsk({
+      channel: 'floor-judge', 
     model: seat, system: buildSystem('creative-director').text,
     task: taskOf(order), files: order.flatMap((e) => e.files) }));
   if (r.model !== seat) throw new Error(`seat ${seat}, got ${r.model}`);
@@ -126,7 +127,7 @@ export async function main(argv) {
     ask: async (task, f) => (await withUsage({ actions: ACTIONS,
       job: a.job,
       step: 'picture-fit', role: 'creative-director',
-      service: SERVICE }, () => claudeAsk({
+      service: SERVICE }, () => claudeAsk({ channel: 'floor-judge',
       model: seat, system: buildSystem('creative-director').text, task,
       files: stillFiles([f]).files }))).text });
   if (misfits(fit).length) {
@@ -150,7 +151,7 @@ export async function main(argv) {
     ask: async (task, files) => (await withUsage({ actions: ACTIONS,
       job: a.job,
       step: 'cd-judge', role: 'creative-director',
-      service: SERVICE }, () => claudeAsk({
+      service: SERVICE }, () => claudeAsk({ channel: 'floor-judge',
       model: seat, system: buildSystem('creative-director').text, task,
       files }))) });
   const floor = aggregate(runs);
