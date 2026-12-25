@@ -692,19 +692,19 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15675164
+   "bytes": 15675215
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198736
+   "bytes": 11198787
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12884559
+   "bytes": 12884610
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846431
+   "bytes": 13846482
   },
   "website/craft": {
    "files": 1722,
@@ -1123,9 +1123,9 @@
     "bm3-summary.md": [
      "BM3 summary: food, coffee and an agency",
      "Accounts: starbucksuae, costacoffeeuae, pizzahu...",
-     "0a03597ef10fa82d",
+     "3a9ee06b293beb5e",
      "studies",
-     4134
+     4151
     ],
     "bm4-summary.md": [
      "BM4 summary: real estate, the standard and the...",
@@ -1222,16 +1222,16 @@
      "confirm-items.md": [
       "Items a licence or authority governs: to confir...",
       "Unit CK1, round 29. Read 2026-12-11. This page...",
-      "8739889d12def0e1",
+      "3957e1f2e18032a4",
       "studies",
-      6199
+      6226
      ],
      "kit-items.md": [
       "The business kit: every item and what its file...",
       "Unit CK1, round 29. Read 2026-12-11. Sizes and...",
-      "f444b7773bbe85d4",
+      "01ded70c36a545c0",
       "studies",
-      9838
+      9842
      ],
      "print-and-formats.md": [
       "Print specification, finishing and editable sou...",
@@ -10368,9 +10368,9 @@
      "build-changes.md": [
       "What the build changes, exactly",
       "Note (2026-12-24): dated study. There is no cha...",
-      "f32d85db7c290565",
+      "ae4c590e082aaa30",
       "studies",
-      10874
+      10877
      ],
      "host-access-flow.md": [
       "Website: the host access flow",

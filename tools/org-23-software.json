@@ -1,23 +1,50 @@
 {
+  "docs/assessment/assess-f-production-1.md": [
+    "blender § once", "the color~ist society"],
   "docs/assessment/assess-f-production-2.md": [
     "itself blender § nodes are", "route blender § nodes blender"],
+  "docs/assessment/bars/colour-grading.md": [
+    "the color~ist role", "www color~istsociety com"],
+  "docs/assessment/bars/compositing.md": [
+    "blender § and", "org color~ist society", "passes § nodes",
+    "the color~ist job", "www color~istsociety com"],
+  "docs/assessment/confirmation/answers/web-developer-4.md": [
+    "browser § animating"],
+  "docs/assessment/coverage/compositing.md": [
+    "blender § and"],
+  "docs/assessment/coverage/film-editor.md": [
+    "blender § is"],
   "docs/assessment/craft-map/colour-grading.md": [
-    "md and § node references"],
+    "and § in", "blender § and", "md and § node references"],
   "docs/assessment/craft-map/compositing.md": [
-    "blender § nodes passes", "held blender § nodes md",
-    "md files § keying masks"],
+    "blender § motion", "blender § nodes passes", "held blender § nodes md",
+    "md files § keying masks", "node §s held"],
+  "docs/assessment/rating-compositing.md": [
+    "blender § and"],
+  "docs/assessment/rating-film-editor.md": [
+    "blender § named", "blender § once"],
+  "docs/benchmarks/costacoffeeuae.md": [
+    "blender § verdict"],
+  "docs/briefs/u-depth-7.md": [
+    "node § what"],
   "docs/briefs/w-org-23.md": [
     "browser s § thread and", "craft words § thread a"],
   "docs/plan/blender-ecosystem-addons.md": [
-    "layers on § nodes study"],
+    "blender § gains", "blender § our", "layers on § nodes study"],
   "docs/plan/blender-ecosystem.md": [
     "all named § nodes bar", "build as § nodes md", "have all § nodes with"],
   "docs/research/s4-sf-editing-software.md": [
     "encode § node based keying"],
   "docs/rules-register/files.json": [
-    "not bloom § node film"],
+    "not bloom § node film", "the § off"],
+  "docs/rules-register/lines.json": [
+    "strict § only"],
   "docs/standards/app-look-owner.md": [
-    "browser s § thread for"],
+    "browser s § thread for", "strict § only"],
+  "docs/verification/line-audit/51.tsv": [
+    "failures § nodes"],
+  "docs/verification/second-read-platforms.txt": [
+    "agent commu~nity mana~ger answer"],
   "engines/blender-image/runner.py": [
     "cpu for § in gpu", "device used § if §", "device § § if §",
     "job device § cpu json", "job device § § if", "the gpu § falls back",
@@ -29,9 +56,10 @@
     "streaks and § glow particles"],
   "evals/blender/d20-questions-2.md": [
     "blender file § nodes alpha", "blur file § nodes alpha",
-    "bpy file § nodes color", "e which § node names", "it file § nodes color",
-    "last file § nodes color", "position file § nodes matte",
-    "soften file § nodes matte", "white file § nodes alpha"],
+    "bpy file § nodes color", "e which § node names",
+    "it file § nodes color", "last file § nodes color",
+    "position file § nodes matte", "soften file § nodes matte",
+    "white file § nodes alpha"],
   "evals/blender/d20-questions-3.md": [
     "expected answer § device cpu"],
   "evals/blender/d20-questions-4.md": [
@@ -77,14 +105,16 @@
     "gamma sections § nodes colour", "modes file § keying masks",
     "object sections § hand offs", "recipe a § pass blur",
     "sequencer § modifier data", "size sections § nodes keying",
-    "type sections § nodes alpha"],
+    "type sections § nodes alpha", "type § context"],
   "knowledge-index/compositing.json": [
-    "in the § view working"],
+    "in the § view working", "node § what"],
   "lab/cap-scrollseq/gpu-jobs/case-film/film.py": [
     "nodes new § node alpha", "nodes new § node composite",
     "nodes new § node r", "nodes new § node rgb"],
   "lab/cap/web-orders/hero/order/build/index.html": [
     "and a ¤ who explains"],
+  "lab/w-social-beat/rivals/monks-social.txt": [
+    "freeing commun~ity manag~ers to meet"],
   "org/client-arabic/groups/sectors.json": [
     "hair specialist and ¤"],
   "org/client-arabic/records/client_sectors.json": [
@@ -96,7 +126,7 @@
   "org/knowledge-pool.json": [
     "color md § nodes colour", "e craft § keying masks",
     "filters md § nodes alpha", "handoffs md § hand offs",
-    "in the § view working", "io md § nodes input",
+    "in the § view working", "io md § nodes input", "node § verified",
     "transform md § nodes keying"],
   "org/master-plan-map.json": [
     "k~it p~ackages v~ector k~it a~gents"],
@@ -119,7 +149,8 @@
     "nodes new § node convert", "nodes new § node rgb"],
   "packages/edit/engines/blender/joins.py": [
     "new luma § m node", "new name § m node", "nodes new § node d",
-    "nodes new § node image", "nodes new § node luma", "nodes new § node set"],
+    "nodes new § node image", "nodes new § node luma",
+    "nodes new § node set"],
   "packages/edit/engines/blender/util.py": [
     "an empty § group with", "new name § node tree"],
   "packages/edit/src/blender-job.ts": [
@@ -218,12 +249,14 @@
     "and the § hand off", "three d § handoffs md"],
   "skills/blender/python-headless.md": [
     "and rendering § cycles on", "it a § strip modifier",
-    "names s § strip effects", "s the § uses an", "sequencer or § line after",
-    "the cpu § s the", "the interactive § and viewport"],
+    "names s § strip effects", "s the § uses an",
+    "sequencer or § line after", "the cpu § s the",
+    "the interactive § and viewport"],
   "skills/blender/python-recipes.md": [
     "edit a § pass and", "frame recipe § not a", "new fx § node tree",
-    "nodes new § node blur", "recipe a § pass blur", "sc render § device cpu",
-    "the group § device cpu", "turn the § off when"],
+    "nodes new § node blur", "recipe a § pass blur",
+    "sc render § device cpu", "the group § device cpu",
+    "turn the § off when"],
   "skills/blender/render-engines-and-cost.md": [
     "in the § lens and"],
   "skills/blender/render-output-settings.md": [
@@ -314,8 +347,8 @@
     "getattr scene § effects none", "glare node § node glare",
     "hasattr scene § effects effects", "hasattr scene § effects group",
     "hasattr scene § effects return", "in scene § effects group",
-    "over node § node alpha", "sat node § node hue", "scale node § node scale",
-    "source node § node r"],
+    "over node § node alpha", "sat node § node hue",
+    "scale node § node scale", "source node § node r"],
   "skills/external/blender-core/references/api-changes-5x.md": [
     "fx scene § effects new", "hasattr scene § effects a",
     "in the § check the", "new n § node tree", "new one § tree per",
@@ -324,8 +357,8 @@
     "shader or § for a", "to a § stack diagnose"],
   "skills/external/blender-geometry-nodes/scripts/gn_builder.py": [
     "geometry shader § material m", "node else § node tree",
-    "node tree § § node", "nodes shader § from a", "t startswith § node else",
-    "tree § § node tree"],
+    "node tree § § node", "nodes shader § from a",
+    "t startswith § node else", "tree § § node tree"],
   "skills/external/blender-rendering/SKILL.md": [
     "edge dependent § effects in", "rate enabled § effects and"],
   "skills/film-editor/frameworks/cycles-render-checks.md": [
@@ -358,12 +391,10 @@
   "skills/web-developer/library/rich/playbook-scroll-story.md": [
     "on the § properties then"],
   "skills/web-developer/sources.md": [
-    "by the § alone s", "own work § scrolling s", "skip layout § only changes",
-    "stick to § only properties"],
+    "by the § alone s", "own work § scrolling s",
+    "skip layout § only changes", "stick to § only properties"],
   "skills/web-library/open-motion-libraries.md": [
     "on the § for transform"],
   "skills/web-library/open-motion-platform.md": [
-    "on the § zero java"],
-  "lab/w-social-beat/rivals/monks-social.txt": [
-    "freeing commun~ity manag~ers to meet"]
+    "on the § zero java"]
 }
