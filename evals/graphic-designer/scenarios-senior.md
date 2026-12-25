@@ -28,6 +28,6 @@ it as the designer and decide.
 
 Input. Your junior's Instagram story for an Ajman car wash: a flat colour
 ground, the logo at the top, three outlined text buttons (Book, Call,
-Visit) that cannot be tapped in a picture, a plain list of six services and
+Order) that cannot be tapped in a picture, a plain list of washes and prices and
 a large QR code at the foot. The junior says it has everything the client
 asked for. Task: review it and decide.

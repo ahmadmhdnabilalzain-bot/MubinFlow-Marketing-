@@ -1,6 +1,6 @@
 # Pages gone, with why, part 3
 
-## community-manager: 123
+## removed-seat-3a0c2f: 123
 
 - moved or renamed: community/SKILL (89% alike): SKILL
 - moved or renamed: community/checklists/community-rules-review (87% alike):
@@ -45,7 +45,7 @@
   frameworks/affected-families-script
 - moved or renamed: community/frameworks/arabic-english-mixed (89% alike):
   frameworks/arabic-english-mixed
-- agent gone (community-manager); not one of the five services: advice-only
+- agent gone (removed-seat-3a0c2f); not one of the five services: advice-only
   guides about work we do not sell (3d69fc6b12):
   frameworks/building-a-brand-community,
   frameworks/whatsapp-economics-and-policy,
@@ -181,7 +181,7 @@
   playbooks/run-a-comment-crisis
 - moved or renamed: community/playbooks/run-dm-funnels-and-shop-questions (79%
   alike): playbooks/run-dm-funnels-and-shop-questions
-- agent gone (community-manager); not one of the five services: shoot,
+- agent gone (removed-seat-3a0c2f); not one of the five services: shoot,
   creator, print and email craft (5159e0215e):
   playbooks/source-and-brief-ugc-creators
 - moved or renamed: community/playbooks/test-a-keyword-filter (100% alike):

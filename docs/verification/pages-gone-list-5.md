@@ -1,11 +1,11 @@
 # Pages gone, with why, part 5
 
-## costing-analyst: 103
+## removed-seat-9e3ea6: 103
 
 - moved or renamed: costing/SKILL (78% alike): SKILL
 - moved or renamed: costing/checklists/cost-sheet-checks (67% alike):
   checklists/cost-sheet-checks
-- agent gone (costing-analyst); not one of the five services: advice-only
+- agent gone (removed-seat-9e3ea6); not one of the five services: advice-only
   guides about work we do not sell (3d69fc6b12):
   examples/field-work-restaurant-jewellery, frameworks/field-work-card,
   library/g5/influencer-and-creator-fees,
@@ -13,8 +13,8 @@
   library/g5/uae-crew-and-permit-rates, playbooks/cost-field-work
 - moved or renamed: costing/examples/fit-to-budget-bakehouse (49% alike):
   examples/fit-to-budget-bakehouse
-- agent gone (costing-analyst); not one of the five services: shoot, creator,
-  print and email craft (5159e0215e): examples/hybrid-shoot-surf,
+- agent gone (removed-seat-9e3ea6); not one of the five services: shoot,
+  creator, print and email craft (5159e0215e): examples/hybrid-shoot-surf,
   frameworks/hybrid-shoot-and-quotes, library/g5/cost-a-shoot-with-licences,
   playbooks/cost-a-hybrid-shoot
 - moved or renamed: costing/examples/package-daily (61% alike):
@@ -27,8 +27,9 @@
   examples/price-study-gulf-clinic
 - moved or renamed: costing/examples/scheduling-three-times-a-week (72%
   alike): examples/scheduling-four-times-a-week
-- agent gone (costing-analyst); not one of the five services: its document is
-  no longer made (6d43ac5320): examples/tamar-cost-model, templates/cost-model
+- agent gone (removed-seat-9e3ea6); not one of the five services: its document
+  is no longer made (6d43ac5320): examples/tamar-cost-model,
+  templates/cost-model
 - moved or renamed: costing/examples/three-months-gym (61% alike):
   examples/three-months-gym
 - moved or renamed: costing/examples/variance-part-month (100% alike):
@@ -102,16 +103,16 @@
   library/g5/ad-spend-rules
 - moved or renamed: costing/library/g5/check-a-supplier-quote (100% alike):
   library/g5/check-a-supplier-quote
-- agent gone (costing-analyst); not one of the five services: app marketing,
-  creator and film costings (221abffe0b):
+- agent gone (removed-seat-9e3ea6); not one of the five services: app
+  marketing, creator and film costings (221abffe0b):
   library/g5/example-bakehouse-creator, library/g5/example-surf-club-film
 - moved or renamed: costing/library/g5/index (51% alike): library/g5/index
 - moved or renamed: costing/library/g5/licence-chain-costing (92% alike):
   library/g5/licence-chain-costing
 - moved or renamed: costing/library/g5/music-licence-costing (92% alike):
   library/g5/music-licence-costing
-- agent gone (costing-analyst); not one of the five services: no service of
-  the five uses it (a0fad463c7): library/g5/ooh-press-net-from-card
+- agent gone (removed-seat-9e3ea6); not one of the five services: no service
+  of the five uses it (a0fad463c7): library/g5/ooh-press-net-from-card
 - moved or renamed: costing/library/g5/print-runs-and-wastage (95% alike):
   library/g5/print-runs-and-wastage
 - moved or renamed: costing/library/g5/stock-and-font-licence-costing (74%

@@ -153,80 +153,81 @@
 - page left: production-vendors-and-budget.md: Q23
 - page left: creator-and-shoot-permits.md: Q25
 
-## sound-designer/d9-questions: 15 to 0
+## removed-seat-64b2ca/d9-questions: 15 to 0
 
-- the sound-designer agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
-  Q12, Q13, Q14, Q15
+- the removed-seat-64b2ca agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
+  Q11, Q12, Q13, Q14, Q15
 
-## sound-designer/hearing-accessibility-questions: 30 to 0
+## removed-seat-64b2ca/hearing-accessibility-questions: 30 to 0
 
-- the sound-designer agent left: HA1, HA2, HA3, HA4, HA5, HA6, HA7, HA8, HA9,
-  HA10, HA11, HA12, HA13, HA14, HA15, HA16, HA17, HA18, HA19, HA20, HA21,
+- the removed-seat-64b2ca agent left: HA1, HA2, HA3, HA4, HA5, HA6, HA7, HA8,
+  HA9, HA10, HA11, HA12, HA13, HA14, HA15, HA16, HA17, HA18, HA19, HA20, HA21,
   HA22, HA23, HA24, HA25, HA26, HA27, HA28, HA29, HA30
 
-## sound-designer/qf-questions: 1 to 0
+## removed-seat-64b2ca/qf-questions: 1 to 0
 
-- the sound-designer agent left: Q1
+- the removed-seat-64b2ca agent left: Q1
 
-## sound-designer/questions-b15: 3 to 0
+## removed-seat-64b2ca/questions-b15: 3 to 0
 
-- the sound-designer agent left: Q1, Q2, Q3
+- the removed-seat-64b2ca agent left: Q1, Q2, Q3
 
-## sound-designer/questions-bar: 16 to 0
+## removed-seat-64b2ca/questions-bar: 16 to 0
 
-- the sound-designer agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
-  Q12, Q13, Q14, Q15, Q16
+- the removed-seat-64b2ca agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
+  Q11, Q12, Q13, Q14, Q15, Q16
 
-## sound-designer/questions-voice-timing: 8 to 0
+## removed-seat-64b2ca/questions-voice-timing: 8 to 0
 
-- the sound-designer agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8
+- the removed-seat-64b2ca agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8
 
-## sound-designer/sound-craft-questions-2: 24 to 0
+## removed-seat-64b2ca/sound-craft-questions-2: 24 to 0
 
-- the sound-designer agent left: Q25, Q26, Q27, Q28, Q29, Q30, Q31, Q32, Q33,
-  Q34, Q35, Q36, Q37, Q38, Q39, Q40, Q41, Q42, Q43, Q44, Q45, Q46, Q47, Q48
+- the removed-seat-64b2ca agent left: Q25, Q26, Q27, Q28, Q29, Q30, Q31, Q32,
+  Q33, Q34, Q35, Q36, Q37, Q38, Q39, Q40, Q41, Q42, Q43, Q44, Q45, Q46, Q47,
+  Q48
 
-## sound-designer/sound-craft-questions: 24 to 0
+## removed-seat-64b2ca/sound-craft-questions: 24 to 0
 
-- the sound-designer agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
-  Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24
+- the removed-seat-64b2ca agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
+  Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24
 
 ## taste/questions: 37 to 36
 
 - the benchmark page no longer holds the walk-and-talk case: Q35
 
-## trend-analyst/g11-questions: 16 to 0
+## removed-seat-545b40/g11-questions: 16 to 0
 
-- the trend-analyst agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
-  Q12, Q13, Q14, Q15, Q16
+- the removed-seat-545b40 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
+  Q11, Q12, Q13, Q14, Q15, Q16
 
-## trend-analyst/l9-questions-2: 23 to 0
+## removed-seat-545b40/l9-questions-2: 23 to 0
 
-- the trend-analyst agent left: Q26, Q27, Q28, Q29, Q30, Q31, Q32, Q33, Q34,
-  Q35, Q36, Q37, Q38, Q39, Q40, Q41, Q42, Q43, Q44, Q45, Q46, Q47, Q48
+- the removed-seat-545b40 agent left: Q26, Q27, Q28, Q29, Q30, Q31, Q32, Q33,
+  Q34, Q35, Q36, Q37, Q38, Q39, Q40, Q41, Q42, Q43, Q44, Q45, Q46, Q47, Q48
 
-## trend-analyst/l9-questions: 25 to 0
+## removed-seat-545b40/l9-questions: 25 to 0
 
-- the trend-analyst agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
-  Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24, Q25
+- the removed-seat-545b40 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
+  Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24, Q25
 
-## trend-analyst/qf-questions: 2 to 0
+## removed-seat-545b40/qf-questions: 2 to 0
 
-- the trend-analyst agent left: Q1, Q2
+- the removed-seat-545b40 agent left: Q1, Q2
 
-## trend-analyst/questions-a14: 5 to 0
+## removed-seat-545b40/questions-a14: 5 to 0
 
-- the trend-analyst agent left: Q1, Q2, Q3, Q4, Q5
+- the removed-seat-545b40 agent left: Q1, Q2, Q3, Q4, Q5
 
-## trend-analyst/questions-bar: 15 to 0
+## removed-seat-545b40/questions-bar: 15 to 0
 
-- the trend-analyst agent left: QB1, QB2, QB3, QB4, QB5, QB6, QB7, QB8, QB9,
-  QB10, QB11, QB12, QB13, QB-X1, QB-X2
+- the removed-seat-545b40 agent left: QB1, QB2, QB3, QB4, QB5, QB6, QB7, QB8,
+  QB9, QB10, QB11, QB12, QB13, QB-X1, QB-X2
 
-## trend-analyst/questions: 21 to 0
+## removed-seat-545b40/questions: 21 to 0
 
-- the trend-analyst agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
-  Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21
+- the removed-seat-545b40 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
+  Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21
 
 ## uae-media-buying/d23-questions: 33 to 0
 

@@ -1,8 +1,8 @@
 # Pages gone, with why, part 6
 
-## crm-email-specialist: 114
+## removed-seat-2a2162: 114
 
-- agent gone (crm-email-specialist); not one of the five services: email,
+- agent gone (removed-seat-2a2162); not one of the five services: email,
   outdoor, app and test knowledge (3e914c647c): SKILL,
   checklists/flow-go-live, checklists/governance-review,
   checklists/incident-containment, checklists/pre-send,
@@ -66,11 +66,11 @@
   frameworks/lead-source-taxonomy
 - moved or renamed: web-developer/frameworks/rejection-codes (69% alike):
   frameworks/rejection-codes
-- agent gone (crm-email-specialist); email marketing: email campaigns and
-  sends (e68a012f1f): playbooks/email-campaign,
+- agent gone (removed-seat-2a2162); email marketing: email campaigns and sends
+  (e68a012f1f): playbooks/email-campaign,
   playbooks/incident-misend-deliverability, playbooks/launch-send,
   playbooks/sms-marketing, playbooks/whatsapp-marketing
-- agent gone (crm-email-specialist); email marketing: email campaigns
+- agent gone (removed-seat-2a2162); email marketing: email campaigns
   (8198c9bcb5): templates/email-campaign
 
 ## cro-specialist: 102

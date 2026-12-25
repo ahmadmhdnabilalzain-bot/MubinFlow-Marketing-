@@ -1,6 +1,6 @@
 # Pages gone, with why, part 9
 
-## trend-analyst: 77
+## removed-seat-545b40: 77
 
 - moved or renamed: trends/SKILL (97% alike): SKILL
 - moved or renamed: trends/checklists/pre-handoff (100% alike):
@@ -72,7 +72,7 @@
   library/g11/uae-subcultures
 - moved or renamed: trends/library/l9/audience-research-methods (93% alike):
   library/l9/audience-research-methods
-- agent gone (trend-analyst); not one of the five services: creator
+- agent gone (removed-seat-545b40); not one of the five services: creator
   partnership lines (65625bb541): library/l9/creator-trend-partnership
 - moved or renamed: trends/library/l9/data-storytelling-and-sheets (94%
   alike): library/l9/data-storytelling-and-sheets

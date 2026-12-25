@@ -55,9 +55,9 @@ describe("every Arabic line of the app", () => {
   });
   it("holds the talk window's lines too, which skip the page", () => {
     const served = new Map(flat(TALK_WORDS.ar, "me.talk."));
-    for (const k of HELD_LINES.filter((h) => h.startsWith("me.talk."))) {
-      expect(served.get(k), k).toBe(EN.get(k));
-    }
+    const talk = HELD_LINES.filter((h) => h.startsWith("me.talk."));
+    expect(talk.length).toBeGreaterThan(0);
+    for (const k of talk) expect(served.get(k), k).toBe(EN.get(k));
   });
   it("needs a passing record for each gated part", () => {
     expect(recorded.length).toBeGreaterThan(0);
