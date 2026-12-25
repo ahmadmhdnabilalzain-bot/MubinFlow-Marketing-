@@ -28,6 +28,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { carryOut, ruling } from './talk-ruling.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
@@ -89,8 +90,6 @@ export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'false, "words": "your ruling; where it does not stand, what the maker '
   + 'must now do"}. stands true: the work goes on as it is. stands false: the '
   + 'maker does what you say before anything goes on or is paid.';
-const RULE_AGAIN = 'No ruling was read: say in the shape asked whether the '
-  + 'work stands.';
 
 /** The ruling as the seat gave it, text or object; null without a flag. */
 export function ruleOf(reply) {
@@ -210,37 +209,6 @@ async function confirmHad(r, t, spec, at) {
   return now === t ? LATER : { ok: true, talk: now, held: true };
 }
 
-/** The manager's ruling, asked once more where it does not say whether
- * the work stands; then a loud stop, the talk kept for a later run. */
-async function ruling(r, t, spec, at) {
-  let shown = t;
-  for (let n = 0; n < 2; n += 1) {
-    const reply = await spec.rule(shown);
-    if (reply === LATER) return LATER;
-    const v = ruleOf(reply);
-    if (v) return r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
-    shown = { ...t, turns: [...t.turns,
-      { by: t.ruler, kind: 'event', text: RULE_AGAIN, at: at() }] };
-  }
-  throw new Error(`talk ${spec.id}: ${t.ruler} gave no ruling of stands or `
-    + 'not; the talk is kept');
-}
-
-const STOPPED = 'The ruling does not let this version stand: it is not '
-  + 'taken on as it is.';
-
-/** A ruling that does not stand: the maker does what it says (`act`, else
- * `again`; `act: null` where the ruling stops the work). What happened is
- * filed; a maker that returns nothing has not acted, and the work holds. */
-async function carryOut(r, t, spec, at) {
-  const act = spec.act === undefined ? spec.again : spec.act;
-  const order = t.turns.findLast((x) => x.kind === 'ruling').text;
-  const said = act ? await act(order, t) : { event: STOPPED };
-  const did = typeof said === 'string' ? { words: said.trim() }
-    : { event: said?.event, words: said?.words };
-  return did.event || did.words ? r.marketingTalkActed(t, did, at()) : LATER;
-}
-
 /** The answerer's turn. What the code knows of its act is an event line;
  * only words its seat returned are filed as its speech. */
 function answerOf(r, t, said, at) {
@@ -300,6 +268,7 @@ export async function settle(talks, spec,
       talks[i] = r.marketingTalkRaise(m.talk).talk;
     }
     await kept(talks, i, spec);
+    if (m.stop) throw new Error(m.stop);
     if (m.held) break;
   }
   return talks[i];
