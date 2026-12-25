@@ -37,7 +37,8 @@ function seat(score: (who: "ours" | string) => number, calls: string[],
         const who = k === 0 ? "ours" : refs[k - 1] ?? "x";
         out[l] = row(score(who), texture?.(who));
       });
-      return { text: JSON.stringify(out), costUsd: 0.1, model: "claude-t" };
+      return { text: JSON.stringify({ ...out,
+        words: "B is flatter." }), costUsd: 0.1, model: "claude-t" };
     } };
 }
 
@@ -58,6 +59,19 @@ async function run(score: (who: string) => number, over: object = {},
 }
 
 describe("the judge beside the whole list", () => {
+  it("asks a judge with no sentence twice, then stops", async () => {
+    let calls = 0;
+    const silent = JSON.stringify({ A: row(1), B: row(8), C: row(8),
+      D: row(8) });
+    await expect(marketingVisualJudge({ shuffle: (x) => [...x],
+      now: () => "2026-12-17T09:00:00.000Z", judge: async () => {
+        calls += 1;
+        return { text: silent, costUsd: 0.1, model: "claude-t" };
+      } }, { kind: KIND, subject: "k", version: "1", ours: [f("o.png")],
+      pictures, evidence: evidenceOf(KIND) }))
+      .rejects.toThrow("floor judge: no words");
+    expect(calls).toBe(2);
+  });
   it("judges every reference of the kind, three at a call", async () => {
     const { v, calls } = await run((w) => w === "ours" ? 9 : 6);
     expect(v.references.map((r) => r.id)).toEqual(ids);

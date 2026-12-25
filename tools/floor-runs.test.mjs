@@ -16,11 +16,9 @@ test('three runs: the median is kept and the talk is asked once',
   async () => {
     const asked = [];
     const m = { marketingVisualJudge: async (d) => {
-      assert.equal(d.waits, true);
       await d.judge({ task: 't', files: [] });
       return structuredClone(sample);
     },
-      marketingFloorTalkWaits: async () => true,
       marketingJudgeWords: (t) => t,
       marketingFloorTalk: async (_deps, t) => {
         asked.push(t); return { state: 'open' };

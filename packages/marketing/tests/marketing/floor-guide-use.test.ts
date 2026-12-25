@@ -45,7 +45,8 @@ const judge = (met: (id: string) => boolean | undefined) =>
     const ids = [...task.matchAll(/^- (\S+): /gm)].map((m) => m[1] as string);
     out["guidelines"] = Object.fromEntries(ids.flatMap((id) =>
       met(id) === undefined ? [] : [[id, { met: met(id), note: "seen" }]]));
-    return { text: JSON.stringify(out), costUsd: 0.1, model: "gemini-test" };
+    return { text: JSON.stringify({ ...out,
+        words: "B is flatter." }), costUsd: 0.1, model: "gemini-test" };
   };
 const run = (root: string, j: ReturnType<typeof judge>, o: {
   round?: number; kind?: "pictures" | "page" } = {}) => {
