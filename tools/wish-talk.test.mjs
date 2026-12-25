@@ -7,10 +7,9 @@ import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
 
 const SEE = { say: 'Never use see.', ban: ['see'] };
 const check = (w) => wishFaults([SEE], w);
-const WRITER = 'I swapped the word for try.';
 const DIRECTOR = 'It keeps the wish now.';
 const say = async (seat, system) => (system.includes('Confirm or not')
-  ? JSON.stringify({ settled: true, words: DIRECTOR }) : WRITER);
+  ? JSON.stringify({ settled: true, words: DIRECTOR }) : 'I have it.');
 
 test('code finds the breach as an event; the seats speak for themselves',
   async () => {
@@ -19,7 +18,9 @@ test('code finds the breach as an event; the seats speak for themselves',
       check, held, say, mend: async () => ({ caption: 'Come and try it' }) });
     const turns = held.talks[0].turns.map((x) => [x.kind, x.by, x.text]);
     assert.deepEqual(turns.map((x) => x[0]), ['event', 'answer', 'confirm']);
-    assert.deepEqual(turns[1].slice(1), ['copywriter', WRITER]);
+    // the writer's turn is the mended work itself
+    assert.deepEqual(turns[1].slice(1), ['copywriter',
+      JSON.stringify(['Come and try it'])]);
     assert.deepEqual(turns[2].slice(1), ['creative-director', DIRECTOR]);
     assert.equal(held.talks[0].state, 'confirmed');
   });

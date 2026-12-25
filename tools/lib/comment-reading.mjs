@@ -156,10 +156,6 @@ export const handsOn = (r) => r.changesPiece || r.ideaRefused
   || Boolean(r.standOn) || [r.wishes, r.facts, r.refusedThings,
   r.aboutPiece].some((x) => x.length > 0);
 
-const HAND = 'You take this reading of a client\'s comment to work on. '
-  + 'Say settled when it is received and usable; else say in words what '
-  + 'is missing or wrong in it.';
-
 /** `ask({ system, task, step, role })` is the metered seat call. `told`:
  * what the seats were told of the client (the brief as data). The reading
  * is not handed on until the maker says it is received and usable
@@ -181,7 +177,8 @@ export async function readComment({ ask, model, comment, piece, told,
   const talks = keep.talks ?? [];
   await seatTalk(talks, { id: keep.id ?? `${service}/reading`,
     channel: 'comment-reading', opener: maker, answerer: READER,
-    about: `${HAND} Comment: ${str(comment, 300)}`,
+    event: 'answerer',
+    about: `The reading of this comment was handed on: ${str(comment, 300)}`,
     answer: JSON.stringify(reading), shown: () => reading,
     say: seatSay(named, 'comment-reading'),
     save: keep.save,

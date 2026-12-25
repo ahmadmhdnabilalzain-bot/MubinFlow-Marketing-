@@ -88,29 +88,6 @@ export async function refuseByWishes({ ask, model, wishes, piece }) {
     : judgeWishes({ ask, model, wishes, piece });
 }
 
-const ANSWER = 'Answer the director in a line or two, in your own words: '
-  + 'what you changed, or why it stands.';
-
-/** The writer mends where something is still asked, then says so. */
-const writerMoves = (run) => async (asked, t) => {
-  const own = t.turns.at(-1).kind !== 'event';
-  if (run.why.length || own) {
-    await run.set(await run.mend(run.cur(),
-      own ? [...run.why, asked] : run.why));
-  }
-  return run.say(WISH_SEATS.writer, ANSWER, dataOf({ asked,
-    piece: clientWords(run.cur()) }));
-};
-
-/** The director reads the piece; a breach still found is not settled,
- * whatever is said of it. */
-const directorReads = (run) => async () => {
-  run.why = await run.check(run.cur());
-  const v = verdictOf(await run.say(WISH_SEATS.judge, FORM.confirm,
-    dataOf({ stillBroken: run.why, piece: clientWords(run.cur()) })));
-  return { settled: v.settled === true && !run.why.length, words: v.words };
-};
-
 /** The piece as it may be shown. `check(piece)` -> why it is refused;
  * `mend(piece, why)` -> the writer's new one; `say` the seats' calls;
  * `held` { talks, piece, save }. */
@@ -118,26 +95,38 @@ export async function settleWishes(piece, { check, mend, say, held = {},
   id }) {
   held.talks ??= [];
   let cur = held.piece ?? piece;
-  const run = { why: await check(cur), check, mend, say, cur: () => cur,
-    set: async (next) => {
-      cur = held.piece = next;
-      await held.save?.();
-    } };
-  if (!run.why.length && !talkProblems(held.talks).length) return cur;
+  let why = await check(cur);
+  if (!why.length && !talkProblems(held.talks).length) return cur;
+  const set = async (next) => {
+    cur = held.piece = next;
+    await held.save?.();
+    return JSON.stringify(clientWords(cur));
+  };
+  if (!held.talks.length) await set(await mend(cur, why));
   const talk = await seatTalk(held.talks, { id, channel: 'wish-check',
     opener: WISH_SEATS.judge, answerer: WISH_SEATS.writer,
-    about: `Standing wishes broken: ${run.why.join('; ')}`, event: 'answerer',
-    say, save: held.save, again: writerMoves(run), read: directorReads(run),
+    event: 'answerer',
+    about: `Standing wishes broken: ${why.join('; ')}`,
+    answer: JSON.stringify(clientWords(cur)), say, save: held.save,
+    again: async (words) => set(await mend(cur,
+      [words])),
+    read: async () => {
+      why = await check(cur);
+      // the director says it in its own words; a wish the check still
+      // finds broken is never settled, whatever the words
+      const v = verdictOf(await say(WISH_SEATS.judge, FORM.confirm,
+        dataOf({ broken: why, piece: clientWords(cur) })));
+      return { settled: v.settled === true && !why.length, words: v.words };
+    },
     rule: async (t) => {
-      const words = await say(t.ruler, FORM.rule, dataOf({ wishes: run.why,
+      const words = await say(t.ruler, FORM.rule, dataOf({ wishes: why,
         piece: clientWords(cur) }));
-      await run.set(await mend(cur, [words]));
+      await set(await mend(cur, [words]));
       return words;
     } });
   // a ruling cannot set a client's wish aside: the mended piece is
   // judged once more before anyone sees it
-  const why = talk.turns.some((x) => x.kind === 'ruling')
-    ? await check(cur) : [];
+  why = talk.turns.some((x) => x.kind === 'ruling') ? await check(cur) : [];
   if (why.length) throw new Error(`the piece breaks a standing wish: ${
     why.join('; ')}`);
   return cur;

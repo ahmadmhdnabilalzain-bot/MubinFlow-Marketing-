@@ -24,5 +24,5 @@ holds: []
 ## wish talk: confirmed
 
 - event (copywriter): Standing wishes broken: the client's standin
-- answer (copywriter): I swapped the word for try.
+- answer (copywriter): ["Come and try it"]
 - confirm (creative-director): It keeps the wish now.
