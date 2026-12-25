@@ -173,3 +173,26 @@ test('handed over: the same answer on a rerun is still no act', async () => {
   assert.equal(talks.length, 1);
   assert.ok(!talks[0].acted, 'the rerun closed on the old words');
 });
+
+test('a dropped guide still unconfirmed holds a second run', async () => {
+  const gap = { action: 'voice-over', is: 'a voice over', why: 'none' };
+  const talks = [];
+  const run = (note, guide) => handedOver([{ gap, near: [], note }], {
+    talks, maker: 'film-editor', say: async (_r, _s, t, channel) =>
+      (channel === 'guide-dropped' ? guide(t)
+        : '{"settled":true,"words":"Y"}') });
+  await assert.rejects(run('web guide refused: no source', seats({})), HELD);
+  // the next run's note differs; the talk on file is still owed
+  await assert.rejects(run('research failed lately', seats({})), HELD);
+  assert.equal(talks.filter((t) => t.channel === 'guide-dropped').length, 1);
+  // where only the confirmation is missing, it alone is asked and it goes on
+  talks.length = 0;
+  const good = seats({ changes: true });
+  await assert.rejects(run('web guide refused: no source', (t) => {
+    if (t.includes('"confirmed"')) throw new Error('the seat is away');
+    return good(t);
+  }), /the seat is away/);
+  await run('research failed lately', good);
+  assert.equal(talks.filter((t) => t.channel === 'guide-dropped').length, 1);
+  assert.equal(talks[0].state, 'confirmed');
+});
