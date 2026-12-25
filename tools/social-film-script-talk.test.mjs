@@ -40,7 +40,12 @@ function seats({ write, content = false }) {
     if (task.includes('Confirm or not')) {
       return { text: '{"settled":true,"words":"I shoot it as written."}' };
     }
-    if (task.includes('the manager above both')) return { text: RULING };
+    if (task.includes('the manager above both')) {
+      return { text: JSON.stringify({ stands: false, words: RULING }) };
+    }
+    if (task.includes('"confirmed"')) {
+      return { text: '{"confirmed":true,"words":"I have it."}' };
+    }
     return { text: 'I have it and go on from it.' };
   };
   return { calls, door, ask,

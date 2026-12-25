@@ -4,6 +4,7 @@
 // does not count. The cut is org/verdict-void.json. Same rule as
 // tools/lib/verdict-void.mjs; a test holds the two together.
 import voidCut from "../../../org/verdict-void.json";
+import type { MarketingConsult } from "./marketing-consult";
 
 /** The cut: verdicts made before it do not count. */
 export const MARKETING_VERDICT_VOID_BEFORE: string = voidCut.before;
@@ -12,7 +13,7 @@ const BEFORE_MS = Date.parse(voidCut.before);
 /** Whether a verdict counts: it carries a date on or after the cut. */
 export const marketingVerdictCounts = (v: { at?: unknown;
   outcome?: unknown; talk?: { state?: string; stands?: boolean | undefined;
-    acted?: unknown } | undefined }
+    acted?: MarketingConsult["acted"] } | undefined }
   | null | undefined): boolean => {
   // a pass does not count while its judge's talk with the maker is open,
   // or ruled and not acted on

@@ -7,7 +7,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterAll, beforeAll, describe, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi }
+  from "vitest";
 import { openRoad, type Road } from "../src";
 import { pieceChain } from "../src/steps-piece-gap";
 import {
@@ -72,4 +73,9 @@ describe("the road", () => {
   it("17 a learning note", () => learningNote(r));
   it("18 the next calendar", () => nextCalendar(r), T);
   it("19 the month is invoiced", () => nextInvoice(r), T);
+  it("20 every talk is confirmed, none left or blocked", async () => {
+    const l: any = await r.w.ports.store.list(r.client, "consult");
+    expect(l.records.filter((x: any) => x.record.state !== "confirmed")
+      .map((x: any) => [x.record.asker, x.record.state])).toEqual([]);
+  });
 });

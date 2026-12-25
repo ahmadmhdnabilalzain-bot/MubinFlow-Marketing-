@@ -14,6 +14,7 @@ import { parseCards } from './concept-cards.mjs';
 import { parseScores, rankSystem, samePairs } from './concept-select.mjs';
 import { FRESH_SYSTEM, freshAnswers } from './fresh-eyes.mjs';
 import { afreshAsk, askedAfresh } from './card-held.mjs';
+import { briefSource, cardSay } from './card-say.mjs';
 import { cardPicturesStep } from './card-pictures.mjs';
 import { cardExpandStep } from './card-expand-step.mjs';
 import { cardConceptPicturesStep } from './card-concept-pictures.mjs';
@@ -82,6 +83,9 @@ async function cardsStep({ file, deps, jobNumber }) {
     return fail('failed', `concept-cards held: ${rec.reasons
       .join(' | ')}`);
   }
+  const held = await cardSay({ file, deps, jobNumber }, 'concept-cards',
+    'creative-director', body, briefSource(readOrder(file)));
+  if (held) return fail('failed', held);
   fileStep(file, 'concept-cards', { role: 'creative-director',
     model: deps.models.cd, files: [doc], costUsd: rec.costUsd,
     talks: rec.talks });
