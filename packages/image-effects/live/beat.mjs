@@ -7,6 +7,7 @@
 //   node --import tsx packages/image-effects/live/beat.mjs <slug ...>
 //     [--round n] [--seed n] [--source portrait|dunes|bottle]
 import fs from 'node:fs';
+import { judgeSeats, talkShelf } from '../../../tools/lib/talk-shelf.mjs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -67,12 +68,15 @@ export async function judge(slug, o) {
   const bytes = (fs0) => fs0.map((f) => ({ name: path.basename(f),
     bytes: new Uint8Array(fs.readFileSync(f)) }));
   const answers = path.join(dir, `answers-r${o.round}.txt`);
-  const deps = { shuffle: shuffler(o.seed), now: () => new Date()
+  const deps = { talks: talkShelf(path.join(LAB, 'verdicts')),
+    seats: judgeSeats({ job: JOB }),
+    shuffle: shuffler(o.seed), now: () => new Date()
     .toISOString(),
   judge: checkedSeat(async ({ task, files }) => {
     const r = await withUsage({ job: JOB, step: 'image-fx-beat',
       service: 'website', role: 'creative-director' },
-    () => claudeAsk({ model: seat, system, task, files }));
+    () => claudeAsk({ channel: 'pair-judge',
+      model: seat, system, task, files }));
     fs.appendFileSync(answers, `--- ${r.model}, USD ${r.costUsd}\n`
       + `${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };

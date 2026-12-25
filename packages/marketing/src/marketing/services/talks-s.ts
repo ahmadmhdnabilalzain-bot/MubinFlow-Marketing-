@@ -1,0 +1,86 @@
+// Share S of the closed loop: the talks of a lesson decision, of the
+// check of a changed site and of a support matter passed up. The rule
+// is the engine's (talks.ts); here the talk is written with the store.
+import { marketingDayPeriodKey } from "@payroll/contract";
+import {
+  marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkOpen, type MarketingTalk, type MarketingTalkStart,
+} from "@payroll/engine/marketing";
+import {
+  marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
+} from "../ports";
+import { marketingKeyedId } from "./common";
+import { marketingGulfDay, marketingPeriodAt } from "./period-at";
+import { marketingTalkFollow } from "./talks";
+import { marketingToldCut } from "./told-cut";
+
+type At = { now: string; period: string };
+
+/** The period the service walks for this client now. */
+export const marketingTalkPeriod = async (
+  store: Pick<MarketingStoreOps, "list">, client: string, now: string) =>
+  await marketingPeriodAt(store, client, marketingGulfDay(now))
+    ?? marketingDayPeriodKey(marketingGulfDay(now));
+
+/** A matter already decided by the other side: the talk opens answered
+ * and the opener is given the task to confirm it. Told once. */
+export async function marketingTalkTell(store: MarketingStore,
+  i: MarketingTalkStart & { answered: string }, at: At) {
+  const talk = marketingTalkOpen({ ...i,
+    question: marketingToldCut(i.question, 400),
+    answered: marketingToldCut(i.answered, 600) }, at.now);
+  return store.transaction(talk.client, async (tx) => {
+    const made = await tx.create(talk.client, "consult", talk);
+    if (!made.ok) {
+      return made.code === "exists" ? marketingOk({}) : made;
+    }
+    const got = await tx.get(talk.client, "consult", talk.id);
+    if (!got.ok) return got;
+    const bad = await marketingTalkFollow(tx, talk, got.version, at);
+    return bad ?? marketingOk({});
+  });
+}
+
+export type MarketingBuildCheck = { client: string; job: string;
+  round: number; maker: string; reviewer: string; now: string };
+/** The reviewer asks a change, the maker says it is made, or the
+ * reviewer passes it: that pass is the confirmation. */
+export type MarketingBuildMove = "asked" | "made" | "passed";
+
+const next = (t: MarketingTalk, i: MarketingBuildCheck,
+  move: MarketingBuildMove, words: string) => move === "made"
+  ? marketingTalkAnswer(t, i.maker, words, i.now)
+  : move === "asked" ? marketingTalkAgain(t, i.reviewer, words, i.now)
+    : marketingTalkConfirm(t, i.reviewer, words, i.now);
+
+/** One move of the talk of a round's check. A move the talk does not
+ * wait for (a repeat, a ruling still out) changes nothing. A talk gone
+ * up gets its tasks: the ruler's, then each side's. */
+export async function marketingBuildTalk(store: MarketingStore,
+  i: MarketingBuildCheck, move: MarketingBuildMove, said: string) {
+  const id = marketingKeyedId("talk-build", i.client, i.job,
+    String(i.round));
+  const words = marketingToldCut(said, move === "asked" ? 400 : 600);
+  const period = await marketingTalkPeriod(store, i.client, i.now);
+  return store.transaction(i.client, async (tx) => {
+    const got = await tx.get(i.client, "consult", id);
+    if (!got.ok) {
+      if (got.code !== "not-found") return got;
+      if (move !== "asked") return marketingOk({});
+      const made = await tx.create(i.client, "consult", marketingTalkOpen({
+        id, client: i.client, channel: "build-review", opener: i.reviewer,
+        to: i.maker, question: words, jobNumber: i.job }, i.now));
+      return made.ok ? marketingOk({}) : made;
+    }
+    const m = next(got.record, i, move, words);
+    if (!m.ok) return marketingOk({});
+    if (m.talk.ruler === undefined) {
+      const w = await tx.replace(i.client, "consult", m.talk, got.version);
+      return w.ok ? marketingOk({}) : marketingRefuse("store-failed",
+        w.message);
+    }
+    const bad = await marketingTalkFollow(tx, m.talk, got.version,
+      { now: i.now, period });
+    return bad ?? marketingOk({});
+  });
+}

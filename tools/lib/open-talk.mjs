@@ -12,9 +12,8 @@ import { writeAtomic } from './atomic-write.mjs';
 import { roleText } from './lean-door.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
-import { settle, talkProblems, talkRules, TALK_CHARS }
-  from './talks.mjs';
-import { jobDir, readOrderId, usageContext, withUsage } from './usage.mjs';
+import { settle, talkRules, TALK_CHARS } from './talks.mjs';
+import { jobDir, usageContext, withUsage } from './usage.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -115,7 +114,8 @@ async function colleague(t, who, task) {
   const model = json('org/runtime.json').models[who];
   if (!model) throw new Error(`org/runtime.json has no model for ${who}`);
   const r = await withUsage({ role: who, step: `${t.seat.step}-talk` },
-    () => openAsk({ model, system: ownWords(who), task, step: 'talk' },
+    () => openAsk({ channel: 'open-talk', model, system: ownWords(who), task,
+      step: 'talk' },
       t.send, [...t.chain, t.seat.id]));
   t.spent += r.costUsd ?? 0;
   return r.text;
@@ -242,24 +242,4 @@ export async function openAsk(o, send, chain = []) {
     talks: new Map(), notes: [], calls: 0, spent: 0, next: null };
   const r = await converse(t);
   return t.calls === 1 && !t.talks.size ? r : { ...r, costUsd: t.spent };
-}
-
-/** Why a job's open talks still hold its delivery; [] when none. */
-export function jobTalkProblems(dir) {
-  const at = path.join(dir, 'talks');
-  if (!fs.existsSync(at)) return [];
-  return fs.readdirSync(at).filter((f) => f.endsWith('.json'))
-    .flatMap((f) => talkProblems(load(path.join(at, f))));
-}
-
-/** The same for every job folder of an order under a jobs root. */
-export function orderTalkProblems(root, orderId) {
-  const clients = path.join(root, 'clients');
-  const dirs = [[path.join(root, 'internal')],
-    ...(fs.existsSync(clients) ? fs.readdirSync(clients).map((c) =>
-      [path.join(clients, c, 'jobs')]) : [])].flat()
-    .filter((d) => fs.existsSync(d))
-    .flatMap((d) => fs.readdirSync(d).map((j) => path.join(d, j)));
-  return dirs.filter((d) => readOrderId(d) === orderId)
-    .flatMap(jobTalkProblems);
 }

@@ -17,8 +17,7 @@ import type { SearchOrder } from "../src/search-order";
 import {
   folderStore, folderZip, gateApprover, searchRules,
 } from "../src/search-adapters";
-import type { ChangeSet, FindingIn } from "../src/search-set";
-import { changeSetOf } from "../src/search-set";
+import type { FindingIn } from "../src/search-set";
 import { fixture } from "../../site-audit/tests/site";
 import { siteAuditPort } from "../src/search-adapters";
 
@@ -157,28 +156,26 @@ describe("the search order job", () => {
     expect(o.stuck).toMatch(/audit-technical/);
     expect(await r.tick()).toEqual([]);
   });
-  it("the revise port writes the set again from the seat's notes",
-    async () => {
-      const notes: string[][] = [];
-      let n = 0;
-      const r = rig({
-        approve: async (set, seat) => ({ seat, at: "", notes: ["add geo"],
-          verdict: (n += 1) === 1 ? "returned" : "approved" }),
-        revise: async (set: ChangeSet, nn: string[]) => {
-          notes.push(nn);
-          return changeSetOf(set.site, set.at, [fx("title-missing",
-            "high"), fx("ai-no-jsonld", "medium")], undefined, ["en", "ar"]);
-        } });
-      await startSearchOrder(r.records, "c1", "S1", "u", false, undefined,
-        ["en", "ar"]);
-      await r.tick(); await pay(r); await r.tick();
-      await approve(r); await r.tick();
-      const o = (await r.records.get<SearchOrder>("search-order",
-        "c1/S1"))!;
-      expect(notes).toEqual([["add geo"]]);
-      expect(o.set?.items.map((i) => i.id)).toContain("ai-no-jsonld");
-      expect(o.set?.approval?.verdict).toBe("approved");
-    });
+  it("a returned set is answered by the maker, and the seat's next "
+    + "verdict closes the talk", async () => {
+    const opens: string[] = [];
+    let n = 0;
+    const r = rig({
+      approve: async (_set, seat) => ({ seat, at: "", notes: ["drop it"],
+        verdict: (n += 1) === 1 ? "returned" : "approved" }),
+      answer: async (set, open) => {
+        opens.push(open);
+        return { words: "Taken out.", drop: [set.items.at(-1)!.id] };
+      } });
+    await startSearchOrder(r.records, "c1", "S1", "u", false, undefined,
+      ["en", "ar"]);
+    await r.tick(); await pay(r); await r.tick();
+    await approve(r); await r.tick();
+    const o = (await r.records.get<SearchOrder>("search-order", "c1/S1"))!;
+    expect(opens).toEqual(["drop it"]);
+    expect(o.talks?.map((t) => t.state)).toEqual(["confirmed"]);
+    expect(o.set?.approval?.verdict).toBe("approved");
+  });
 });
 
 describe("the real adapters", () => {

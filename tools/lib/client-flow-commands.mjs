@@ -45,7 +45,8 @@ export function liveAsk(job, service) {
 
 /** Arabic for a list of English texts, through `ask`. */
 export const translatorOf = (ask) => async (texts) => {
-  const r = await ask({ seat: 'account-manager', system: 'Translate each '
+  const r = await ask({ work: 'client-brief', seat: 'account-manager',
+    system: 'Translate each '
     + 'English text into Modern Standard Arabic for a UAE business owner. '
     + 'Answer with a JSON array of strings, same order, nothing else.',
   task: JSON.stringify(texts) });
@@ -193,7 +194,8 @@ async function briefArabicCmd(file, order, opts, deps) {
   const names = JSON.parse(readFileSync(new URL(
     '../../org/product-names.json', import.meta.url), 'utf8'));
   const r = await briefArabic(order, linesOfBody(doc.body),
-    wait.version ?? 1, { ...withAsk(opts, deps), names });
+    wait.version ?? 1, { ...withAsk(opts, deps), names,
+      keep: (o) => deps.write(file, o) });
   if (r.problems) return refuse(r.problems);
   await (deps.log ?? hostLog)(file, r.order, { kind: 'agent',
     id: r.briefArabic.seat }, 'brief-arabic', 'brief-arabic-drafted',

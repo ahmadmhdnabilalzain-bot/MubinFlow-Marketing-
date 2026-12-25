@@ -2,8 +2,8 @@
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
 import { claudeAsk } from './claude-ask.mjs';
-import { doorSeats, laterAnswer, settleSoFar, versionTag, wasRuled }
-  from './talk-seats.mjs';
+import { doorSeats, laterAnswer, settleSoFar, spokeOf, talkFor, versionTag,
+  wasRuled } from './talk-seats.mjs';
 import { withUsage } from './usage.mjs';
 
 const MAKER = 'creative-director';
@@ -30,11 +30,11 @@ const door = (base, deps) => ({ agent, ...q }) => withUsage({
 
 async function hearOne(c, j, name, base, deps) {
   const m = MATTERS[name];
-  const id = `${base.job}/concept-${name}`;
   const faults = m.faults(j);
-  const open = c.talks.talks.some((t) => t.id === id);
-  if (!faults.length && !(open && m.read(j))) return null;
   const version = c.doc.record.envelope.version;
+  const { id, open } = talkFor(c.talks.talks,
+    `${base.job}/concept-${name}`, version);
+  if (!faults.length && !(open && m.read(j))) return null;
   const said = `${versionTag(version)} ${faults.join('; ') || 'Passed.'}`;
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
     opener: m.opener, answerer: MAKER, about: said, save: c.talks.save,
@@ -47,7 +47,9 @@ async function hearOne(c, j, name, base, deps) {
 export async function hearConcept(c, j, base, deps) {
   for (const name of Object.keys(MATTERS)) {
     const t = await hearOne(c, j, name, base, deps);
-    if (j.approved || !wasRuled(t) || t.state !== 'confirmed') continue;
+    // a ruling is on the version it was made on, not on a later one
+    if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
+      || !spokeOf(t, c.doc.record.envelope.version)) continue;
     const ruling = t.turns.find((x) => x.kind === 'ruling').text;
     return /^\s*ACCEPT/i.test(ruling) ? { accept: true }
       : { reject: ruling };

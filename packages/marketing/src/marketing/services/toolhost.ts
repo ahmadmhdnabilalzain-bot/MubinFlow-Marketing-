@@ -23,7 +23,11 @@ import {
 import {
   marketingToolConsult, marketingToolConsultAnswer, marketingToolTalkClose,
 } from "./toolhost-consult";
+import { marketingToolTalkRead } from "./toolhost-talk-view";
 import { marketingTalkGate } from "./talks";
+import {
+  marketingHandOverConfirm, marketingHandOverMoved,
+} from "./talks-a";
 import { marketingMemoryMakeAttempts } from "./make-attempts";
 import { MARKETING_MAKE_ROUTES } from "./make-routes";
 import { marketingToolAlarm, marketingToolNote } from "./toolhost-figures";
@@ -87,6 +91,7 @@ const TOOLS: Record<MarketingToolName,
   consult: marketingToolConsult,
   consult_answer: marketingToolConsultAnswer,
   talk_close: marketingToolTalkClose,
+  talk_read: marketingToolTalkRead,
   escalate: marketingToolEscalate, platform_read: marketingToolPlatform,
   intake_read: marketingToolIntake, media_render: marketingToolRender,
   media_make: marketingToolMake, film_finish: marketingToolFinish,
@@ -165,11 +170,24 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
         tool === "artifact_submit" ? MARKETING_DOC_ISSUES : undefined)}`,
     "invalid-input");
   }
-  const held = ends(tool, p.data)
-    ? await marketingTalkGate(env.ports.store, env.run.task) : null;
+  // a meeting part is handed in too, though it ends no gate
+  const handIn = ends(tool, p.data) || tool === "meeting_contribute";
+  const held = (ends(tool, p.data)
+    ? await marketingTalkGate(env.ports.store, env.run.task) : null)
+    ?? (handIn
+      ? await marketingHandOverMoved(env.ports.store, env.run.task) : null);
   if (held !== null) return marketingToolNo("not-ready", held);
   const a = await TOOLS[tool](env, p.data as never);
+  if (handIn && a.ok && !await confirmUsed(env)) {
+    return marketingToolNo("store-failed", "the hand-over was not kept");
+  }
   return marketingBounded(env, a, key, asked?.cursor);
+}
+
+async function confirmUsed(env: MarketingToolEnv): Promise<boolean> {
+  const now = await env.ports.clock.now();
+  return now.ok && marketingHandOverConfirm(env.ports.store, env.run.task,
+    now.instant);
 }
 
 /** The cursor of an input, and the input without it. */

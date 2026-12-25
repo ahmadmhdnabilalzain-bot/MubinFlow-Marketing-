@@ -10,6 +10,7 @@ import {
 import { marketingCatalogueEntry } from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingTalkTell } from "./talks-s";
 import {
   marketingLessonDue, marketingMayDecide, marketingMayPropose,
   marketingRuleRefusal, marketingTemplateRule,
@@ -44,7 +45,7 @@ export async function marketingToolLessonPropose(env: MarketingToolEnv,
   const now = await ports.clock.now();
   if (!now.ok) return marketingToolNo("internal", "no clock");
   const open = lessons.open(run.client, marketingLessonKey(i));
-  if (open) return addTo(env, open, i.evidence);
+  if (open) return addTo(env, open, i.evidence, undefined, run.agent);
   const id = marketingKeyedId("lesson", run.client, i.trigger, i.evidence,
     i.rule);
   const w = lessons.put({ ...i, id, status: "proposed",
@@ -60,14 +61,18 @@ export async function marketingToolLessonPropose(env: MarketingToolEnv,
 
 /** Adds a later return's evidence to the open proposal; no second. */
 async function addTo(env: MarketingToolEnv, open: MarketingLesson,
-  evidence: string, quote?: string): Promise<MarketingToolAnswer> {
+  evidence: string, quote?: string, asker?: MarketingLesson["proposedBy"]):
+  Promise<MarketingToolAnswer> {
   const lessons = store(env)!;
   const also = [...(open.also ?? [])];
   if (evidence !== open.evidence && !also.includes(evidence)) {
     also.push(evidence);
   }
   const quotes = [...(open.quotes ?? []), ...(quote ? [quote] : [])];
+  const askers = new Set(open.askedBy ?? []);
+  if (asker && asker !== open.proposedBy) askers.add(asker);
   const w = lessons.replace({ ...open, also: also.slice(-20),
+    ...(askers.size > 0 ? { askedBy: [...askers] } : {}),
     ...(quotes.length > 0 ? { quotes: quotes.slice(-10) } : {}) });
   return w.ok ? marketingOk({ output: { id: open.id, status: "proposed",
     merged: true, notice: NOTICE } }) : no(w.message);
@@ -103,8 +108,30 @@ export async function marketingToolLessonDecide(env: MarketingToolEnv,
   if (!w.ok) return no(w.message);
   const a = await marketingAuditMove(ports, run.client, run.agent,
     ["lesson", l.id, i.decision]);
-  return a.ok ? marketingOk({ output: { id: l.id, status,
-    notice: NOTICE } }) : marketingToolNo("store-failed", a.message);
+  if (!a.ok) return marketingToolNo("store-failed", a.message);
+  const t = await toldProposers(env, l, i, status, now.instant);
+  return t ?? marketingOk({ output: { id: l.id, status, notice: NOTICE } });
+}
+
+/** Each agent that proposed the lesson is told the decision and
+ * confirms it (the closed loop). */
+async function toldProposers(env: MarketingToolEnv, l: MarketingLesson,
+  i: MarketingLessonDecideInput, status: string, now: string):
+  Promise<MarketingToolAnswer | null> {
+  const { run, ports } = env;
+  const rule = i.rule === undefined ? "" : ` The rule now: ${i.rule}`;
+  for (const who of new Set([l.proposedBy, ...(l.askedBy ?? [])])) {
+    if (who === run.agent) continue;
+    const r = await marketingTalkTell(ports.store, {
+      id: marketingKeyedId("talk-lesson", run.client, l.id, status, who),
+      client: run.client, channel: "lesson", opener: who, to: run.agent,
+      jobNumber: run.task.jobNumber,
+      question: `I proposed lesson ${l.id}: ${l.rule}`,
+      answered: `It is ${status}: ${i.reason}.${rule}` },
+    { now, period: run.task.period });
+    if (!r.ok) return marketingToolNo("store-failed", r.message);
+  }
+  return null;
 }
 
 const DAY = 86_400_000;

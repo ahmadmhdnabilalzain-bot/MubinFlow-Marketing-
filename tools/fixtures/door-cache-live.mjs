@@ -26,7 +26,7 @@ const k = assemble(role, undefined, { service, query: SAYS[0] });
 for (const [i, said] of SAYS.entries()) {
   talk += `\nClient: ${said}`;
   const r = await withUsage({ job: JOB, step: `chat-turn-${i + 1}`, role,
-    service }, () => claudeAsk({ model: "claude-sonnet-5-6",
+    service }, () => claudeAsk({ work: 'live-proof', model: "claude-sonnet-5-6",
     system: "You are the account manager. Answer the client briefly.",
     task: talk.trim() }));
   talk += `\nAccount manager: ${r.text.replace(/\s+/g, " ").slice(0, 300)}`;

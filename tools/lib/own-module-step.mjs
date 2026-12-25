@@ -36,7 +36,9 @@ const asked = (ctx, deps, role, model, actions, task) => withUsage({
   service: 'website', root: deps.jobsRoot, spend: ctx.order.spend,
 }, () => (deps.ask ?? claudeAsk)({ model, actions, task,
   system: 'You are a senior of a UAE agency. Answer with JSON alone.',
-  step: role === 'quality-reviewer' ? 'review' : 'draft' }));
+  step: role === 'quality-reviewer' ? 'review' : 'draft',
+  ...(role === 'quality-reviewer' ? { channel: 'module-review' }
+    : { work: 'website-build' }) }));
 
 /** One need, written and built: { id, need, code, js, costUsd } or
  * { bad }. `faults`: what the last try got wrong. */

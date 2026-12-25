@@ -3,13 +3,12 @@
 // reading of the new version confirms. The talk is kept on the order.
 import fs from 'node:fs';
 import path from 'node:path';
-import { systemText } from '../media-review.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { composeStep } from './picture-composed.mjs';
-import { doorSeats, laterAnswer, settleSoFar, versionTag }
-  from './talk-seats.mjs';
+import { agentSeat, doorSeats, laterAnswer, settleSoFar, talkFor,
+  talksUnder, versionTag } from './talk-seats.mjs';
 import { settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -18,8 +17,8 @@ const RULING = ' Begin with ACCEPT: (the picture is used) or REJECT: (the '
   + 'step is made without it).';
 
 export const talkId = (step) => `${step}/picture`;
-export const talksOf = (order, step) => (order.talks ?? [])
-  .filter((t) => t.id === talkId(step));
+export const talksOf = (order, step) => talksUnder(order.talks,
+  talkId(step));
 
 /** The order's talks, and how they are saved back onto it. */
 function onOrder(file) {
@@ -41,10 +40,11 @@ const door = ({ step, jobNumber, deps }, order) => ({ agent, ...q }) =>
 export async function reviewTalk(ctx, { version, ok, points }) {
   const { file, step, made } = ctx;
   const store = onOrder(file);
-  if (ok && !store.talks.some((t) => t.id === talkId(step))) return null;
+  const { id, open } = talkFor(store.talks, talkId(step), version);
+  if (ok && !open) return null;
   const said = `${versionTag(version)} ${ok ? 'Approved.'
     : points.join('; ')}`;
-  return settleSoFar(store.talks, { id: talkId(step),
+  return settleSoFar(store.talks, { id,
     channel: 'picture-judge', opener: SIGNER, answerer: made.role,
     about: said, save: store.save,
     read: async () => ({ settled: ok, words: said }),
@@ -63,13 +63,13 @@ const COMPOSED_ASK = (points) => 'You asked for changes to a picture:\n'
 export async function composedTalk(ctx) {
   const { file, step, made } = ctx;
   const store = onOrder(file);
-  const had = store.talks.find((t) => t.id === talkId(step));
+  const had = talksUnder(store.talks, talkId(step)).at(-1);
   if (!had || had.state === 'confirmed') return had;
   const ask = door(ctx, readOrder(file));
-  const say = async (agent, task) => (await ask({ agent,
-    model: (await import('./concept-bench.mjs')).MODEL,
-    system: systemText(agent === SIGNER ? SIGNER : made.role, []), task }))
-    .text;
+  const say = async (agent, task) => {
+    const { model, system } = await agentSeat(agent);
+    return (await ask({ agent, model, system, task })).text;
+  };
   const note = 'Composed without the picture.';
   return settle(store.talks, { id: had.id, channel: had.channel,
     opener: had.asker, answerer: had.to, about: had.question,

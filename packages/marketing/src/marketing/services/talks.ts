@@ -27,12 +27,8 @@ export async function marketingTalkGate(ops: MarketingStore,
     return `${now.record.blockedNote ?? "waiting for a talk"}: the task `
       + "goes on when the answer comes; end your run";
   }
-  // a hand-over is also this task's where the task reads that version
-  const reads = (c: MarketingTalk) => c.channel === "hand-over"
-    && c.asker === task.agent && task.builtFrom.some((b) =>
-      b.artifact === c.ref?.artifact && b.version === c.ref.version);
   const l = await ops.list(task.client, "consult", (c) =>
-    (c.askerTask === task.id || c.consultTask === task.id || reads(c))
+    (c.askerTask === task.id || c.consultTask === task.id)
     && marketingTalkWaits(c).includes(task.agent));
   if (!l.ok || l.records.length === 0) return null;
   const t = l.records[0]!.record;
@@ -105,6 +101,14 @@ async function moveTask(tx: Tx, t: MarketingTalk, who: Agent,
   return w.ok || w.code === "exists" ? id : null;
 }
 
+/** Another talk the same task opened is still out: the opener runs
+ * again once, with every answer in. */
+async function moreOut(tx: Tx, t: MarketingTalk): Promise<boolean> {
+  const l = await tx.list(t.client, "consult", (c) => c.id !== t.id
+    && c.askerTask === t.askerTask && c.asker === t.asker && out(c));
+  return l.ok && l.records.length > 0;
+}
+
 /** The opener's own task, waiting on the talk, runs again. */
 async function resumeOpener(tx: Tx, t: MarketingTalk):
   Promise<boolean> {
@@ -114,9 +118,13 @@ async function resumeOpener(tx: Tx, t: MarketingTalk):
   const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
     = got.record;
   const pick = t.choice === undefined ? undefined : t.options?.[t.choice];
+  const also = await tx.list(t.client, "consult", (c) => c.id !== t.id
+    && c.askerTask === t.askerTask && c.asker === t.asker
+    && c.state === "answered" && c.group !== (t.group ?? "-"));
   const q = await tx.replace(t.client, "task", { ...rest, state: "queued",
     todo: marketingResumedTodo(rest.todo, t.to, t.question, t.answer!,
-      pick, t.id) }, got.version);
+      pick, t.group ?? t.id, (t.group !== undefined ? 1 : 0)
+        + (also.ok ? also.records.length : 0)) }, got.version);
   return q.ok;
 }
 
@@ -148,23 +156,31 @@ async function closeMoved(tx: Tx, t: MarketingTalk, moved: string) {
   if (!m.ok || !["consult", "escalation"].includes(m.record.artifact)) {
     return true;
   }
+  // one task may carry several talks: it ends with the last of them
+  const others = await tx.list(t.client, "consult", (c) => c.id !== t.id
+    && (c.askerTask === moved || c.consultTask === moved)
+    && marketingTalkWaits(c).includes(m.record.agent));
+  if (!others.ok || others.records.length > 0) return others.ok;
+  // it may answer while a talk of its own is still out
+  const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
+    = m.record;
   return (await tx.replace(t.client, "task",
-    { ...m.record, state: "done" }, m.version)).ok;
+    { ...rest, state: "done" }, m.version)).ok;
 }
 
 /** The tasks of the next move, and the talk stored with their ids. */
 export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   version: number, at: MarketingTalkAfter) {
   const t = { ...talk };
-  const built = t.ref ? [t.ref] : [];
+  const built = t.refs ?? (t.ref ? [t.ref] : []);
   if (at.moved && !await closeMoved(tx, t, at.moved)) {
     return marketingRefuse("store-failed", "the task did not close");
   }
   for (const who of marketingTalkWaits(t)) {
     const opener = who === t.asker;
     // the opener's own blocked task takes the answer and goes on
-    if (opener && t.state === "answered"
-      && (await resumeOpener(tx, t) || await atWork(tx, t))) continue;
+    if (opener && t.state === "answered" && (await moreOut(tx, t)
+      || await resumeOpener(tx, t) || await atWork(tx, t))) continue;
     const id = await moveTask(tx, t, who, at,
       marketingTalkTodo(t, who), built);
     if (id === null) return marketingRefuse("store-failed", "no task");

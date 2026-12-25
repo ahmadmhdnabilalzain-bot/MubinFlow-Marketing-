@@ -67,7 +67,8 @@ export async function judgeWishes({ ask, model, wishes, piece }) {
     piece: { words: clientWords(piece), picture: piece.picture,
       slides: piece.design?.slides?.map((s) => s.picture)
         .filter(Boolean) } };
-  const r = await ask({ model, system: TASK, step: 'review',
+  const r = await ask({ channel: 'wish-check',
+    model, system: TASK, step: 'review',
     task: `<data>${JSON.stringify(data)}</data>` });
   let broken;
   try { broken = JSON.parse(String(r.text).match(/\{[\s\S]*\}/)[0]).broken;

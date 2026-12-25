@@ -4,7 +4,9 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { runWire, wireConfig } from './concept-wire.mjs';
+import { editTools, runWire, wireConfig } from './concept-wire.mjs';
+import { takeEdit } from './concept-edit-talk.mjs';
+import { talksAt } from './talk-seats.mjs';
 import { wireCtx } from './concept-wire-ctx.mjs';
 import { json } from './make-util.mjs';
 
@@ -15,18 +17,37 @@ export async function wired(deps, order, run, job, file) {
   const ctx = wireCtx(order, run, job, cfg.directorLed);
   const fp = crypto.createHash('sha256').update(JSON.stringify([run.picks,
     ctx.vision, cfg.directorLed])).digest('hex');
+  const talks = talksAt(file.replace(/(\.json)?$/, '-talks.json'));
   if (fs.existsSync(file)) {
     const had = JSON.parse(fs.readFileSync(file, 'utf8'));
-    if (had.fingerprint === fp) return { cfg, ctx, wire: had };
+    if (had.fingerprint === fp) {
+      if (!had.talks && !cfg.directorLed) await readOld(deps, ctx, had,
+        talks, file);
+      return { cfg, ctx, wire: had };
+    }
   }
   // the bar test's answers are kept beside the wire's own file
   const wire = await runWire({ ...deps, jobsRoot: deps.jobsRoot },
-    { ...ctx, keep: path.join(path.dirname(file), 'bar-kept') }, cfg);
+    { ...ctx, keep: path.join(path.dirname(file), 'bar-kept') }, cfg,
+    talks);
   if (wire.ok) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, json({ ...wire, fingerprint: fp }));
   }
   return { cfg, ctx, wire };
+}
+
+/** A five filed with no talk of its edit is not taken as it is: the
+ * director reads it now, and the file keeps the talk. */
+async function readOld(deps, ctx, had, talks, file) {
+  const redo = async () => {
+    throw new Error('the director did not take the filed five: remove '
+      + `${path.basename(file)} to make it again`);
+  };
+  had.directions = await takeEdit(ctx.job, null, had.directions, talks,
+    editTools(deps, ctx, redo, () => {}));
+  had.talks = talks.talks;
+  fs.writeFileSync(file, json(had));
 }
 
 /** What the order records of the bar test: the verdict of the last

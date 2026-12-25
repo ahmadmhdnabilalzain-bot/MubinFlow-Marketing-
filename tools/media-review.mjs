@@ -283,7 +283,8 @@ export async function main() {
   try {
     c = await withUsage({ actions: ACTIONS,
       job: a.job, step: a.step, role: a.role },
-      () => orderAsk(claudeAsk, a.order)({ model: REVIEW_MODEL, system,
+      () => orderAsk(claudeAsk, a.order)({ channel: 'media-review',
+        model: REVIEW_MODEL, system,
         task, files }));
   } catch (e) {
     const why = lastRefusal();

@@ -1,0 +1,112 @@
+// The cards-review talks (org/talk-channels.json): the ranking seat's
+// note on a card, the writer's adjustment, and only the ranker's own
+// score of the adjusted card confirms. One adjust run and one score serve
+// every card still open in a round.
+import { jsonOf } from './gen-loop-record.mjs';
+import { batched, doorSeats, settleSoFar, TalkWaits, wasRuled }
+  from './talk-seats.mjs';
+import { withUsage } from './usage.mjs';
+
+const RANKER = 'graphic-designer';
+const RULING = ' Begin with ACCEPT: (the card is shown) or REJECT: (it '
+  + 'is dropped).';
+const GONE = (note) => 'You ranked a card and noted: ' + note + '\nIts '
+  + 'writer\'s adjustment was refused by the code gates, so it is out. '
+  + 'Answer one JSON object: {"settled":true|false,"words":"one line"}.';
+
+const door = (d) => ({ agent, ...q }) => withUsage({ job: d.job,
+  step: 'concept-talk', role: agent, service: 'website',
+  root: d.jobsRoot }, () => d.ask({ ...q, step: 'review' }));
+
+/** The cards as they stand, mended and scored together each round. */
+function table(state, { adjust, score }) {
+  return batched(async (items) => {
+    const notes = new Map(items);
+    const out = await adjust([...state.card.values()].filter((c) =>
+      !state.gone.has(c.id) || notes.has(c.id)), notes);
+    for (const id of notes.keys()) {
+      const now = out.find((c) => c.id === id);
+      state.gone[now ? 'delete' : 'add'](id);
+      if (now) state.card.set(id, now);
+    }
+    // a card already passed keeps its place and score
+    state.got = await score([...state.card.values()].filter((c) =>
+      !state.gone.has(c.id)), new Map(state.got.kept.filter((x) =>
+      !notes.has(x.card.id)).map((x) => [x.card.id,
+      { total: x.total, scores: x.scores }])));
+  });
+}
+
+const scoreless = (state, id) => ![...state.got.kept
+  .map((x) => x.card.id), ...state.got.below.map((x) => x.id)].includes(id);
+
+/** Why a card does not pass as it stands; an unscored card does not. */
+function faultsOf(state, id) {
+  if (state.gone.has(id)) return ['refused by the gates'];
+  if (scoreless(state, id)) return ['the ranker did not score it'];
+  return state.got.below.find((x) => x.id === id)?.faults ?? [];
+}
+
+/** One card's talk, run to its confirmation. */
+function talkOn({ state, mend, d, talks }, id, note) {
+  const card = () => state.card.get(id);
+  const answer = () => (state.gone.has(id) ? 'The adjustment was refused '
+    + 'by the gates.' : `Adjusted: ${card().headline ?? id}`);
+  const role = d.writerOf(card()).role;
+  return settleSoFar(talks, { id: `${d.job}/card-${id}`,
+    channel: 'cards-review',
+    opener: RANKER, answerer: role, about: note, answer: answer(),
+    read: async () => {
+      if (state.gone.has(id)) {
+        return jsonOf((await door(d)({ agent: RANKER, model: d.models.cd,
+          system: 'You ranked concept cards. Answer JSON only.',
+          task: GONE(note) })).text, 'the ranker\'s word');
+      }
+      // no score is no reading: the talk waits, open, and holds the step
+      if (scoreless(state, id)) {
+        throw new TalkWaits('the ranker did not score it');
+      }
+      const faults = faultsOf(state, id);
+      return { settled: !faults.length,
+        words: faults.join('; ') || 'Scored again: it passes.' };
+    },
+    again: async (words) => {
+      await mend([id, words]);
+      return answer();
+    },
+    ...doorSeats(door(d), RULING) });
+}
+
+/** Talks over every noted card. `tools`: adjust(cards, notes) -> cards,
+ * score(cards, prior) -> { kept, below }. `first`: the cards and score
+ * after the first adjustment. Resolves with { kept, dropped }. */
+export async function talkCards(ranked, notes, first, tools, d, talks) {
+  const state = { card: new Map(ranked.map((x) => [x.card.id, x.card])),
+    gone: new Set(), got: first.got };
+  for (const c of ranked.map((x) => x.card)) {
+    const now = first.cards.find((n) => n.id === c.id);
+    if (now) state.card.set(c.id, now);
+    else state.gone.add(c.id);
+  }
+  const at = { state, mend: table(state, tools), d, talks };
+  await Promise.all([...notes].map(([id, note]) => talkOn(at, id, note)));
+  const kept = [];
+  const dropped = [];
+  for (const x of ranked) {
+    const id = x.card.id;
+    const talk = talks.find((t) => t.id === `${d.job}/card-${id}`);
+    const ruling = wasRuled(talk)
+      && talk.turns.find((t) => t.kind === 'ruling').text;
+    const faults = faultsOf(state, id);
+    const accepted = !state.gone.has(id) && (ruling
+      ? /^\s*ACCEPT/i.test(ruling) : !faults.length);
+    if (accepted) {
+      const scored = state.got.kept.find((k) => k.card.id === id);
+      kept.push({ ...x, ...scored, card: state.card.get(id) });
+    } else {
+      dropped.push({ id, faults: faults.length ? faults : [ruling],
+        draft: state.card.get(id) });
+    }
+  }
+  return { kept: kept.sort((a, b) => b.total - a.total), dropped };
+}

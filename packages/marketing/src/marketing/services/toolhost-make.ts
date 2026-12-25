@@ -24,6 +24,9 @@ import type { MakeAttempt } from "./make-attempts";
 import { marketingToolFilm } from "./toolhost-make-film";
 import { marketingToolJudge } from "./toolhost-make-judge";
 import {
+  marketingAttemptAnswered, marketingAttemptTalkTask,
+} from "./talks-n";
+import {
   firstShotGate, proposeCause, recordShot, secondAttemptGate, settleShot,
   specOf,
 } from "./first-shot-make";
@@ -44,11 +47,13 @@ function door(env: MarketingToolEnv, i: Input): MarketingToolAnswer | null {
   }
   const who: readonly string[] = MARKETING_MAKE_CALLERS[i.act];
   const web: readonly string[] = MARKETING_MAKE_WEB_ARTIFACTS;
+  // the maker's task for a refused attempt makes it again
+  const talk = i.act === "make" && marketingAttemptTalkTask(env, i);
   const place = run.agent !== "web-developer"
-    || (i.act === "make" && web.includes(run.task.artifact));
+    || (i.act === "make" && (web.includes(run.task.artifact) || talk));
   const mine = who.includes(run.agent) && place
     && run.task.agent === run.agent
-    && (i.act === "judge" || (run.task.key === i.piece
+    && (i.act === "judge" || ((run.task.key === i.piece || talk)
       && run.step.by === run.agent));
   return mine ? null : marketingToolNo("not-your-task", i.act === "make"
     ? "only the generation specialist, or the web developer in a landing "
@@ -237,7 +242,8 @@ async function spend(c: Ctx, req: MarketingMediaRequest,
     attempt: c.rows.filter((a) => a.asset === asset.id)
       .length + 1, key: i.key!, provider: route.provider,
     model: route.model, prompt: sheet.prompt, seed: sheet.seed, estimate,
-    cost: 0, state: "pending", ...redo, at: at.instant };
+    cost: 0, state: "pending", ...redo, at: at.instant,
+    by: env.run.agent };
   const got = await attempts.claim(row);
   if (!got.ok) return marketingToolNo("store-failed", got.message);
   if (!got.claimed) return madeAnswer(got.attempt, c.rows, [], true);
@@ -301,6 +307,7 @@ async function looked(c: Ctx, row: MakeAttempt):
     "output-fault");
   const done: MakeAttempt = { ...row, looked: look.looked };
   await attempts.update(done);
+  await marketingAttemptAnswered(env, done);
   const a = await marketingAuditMove(env.ports, env.run.client,
     env.run.agent, ["make", row.key]);
   if (!a.ok) return marketingToolNo("store-failed", a.message);

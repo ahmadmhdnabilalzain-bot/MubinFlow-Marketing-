@@ -1,17 +1,16 @@
 // Every app channel on org/talk-channels.json marked built is run for
 // real here: it blocks, its opener confirms, and after three rounds it
 // goes up and both sides confirm. A built row with no probe fails.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { probeFaults } from "../../../../../tools/talk-probes/shape.mjs";
-import {
-  marketingHandOverOpen, marketingReadView, marketingTalkHold,
-} from "../../../src/marketing";
-import {
-  CLIENT, DATE, PERIOD, m2aRig, runFor, storeDoc,
-} from "./m2a-kit";
+import { marketingTalkHold } from "../../../src/marketing";
+import { CLIENT, DATE, m2aRig, runFor, storeDoc } from "./m2a-kit";
+import { N_PROBES } from "./talk-n-probes";
+import { Q_PROBES } from "./talk-q-probes";
 import { answer, asked, call, close, done, talkOf, type Rig }
   from "./talk-kit";
+import { SHARE_S } from "./talk-kit-s";
 
 type Run = Awaited<ReturnType<typeof runFor>>;
 type Open = (r: Rig) => Promise<{ id: string; h: Run }>;
@@ -47,40 +46,52 @@ const escalated: Open = async (r) => {
   return { id: e.output.talk as string, h };
 };
 
-/** The receiver of a signed-off version asks back from the task that
- * reads it; the maker then answers. */
+/** The receiver asks back from the task that opened a signed-off
+ * version; the maker then answers. */
 const handed: Open = async (r) => {
   await storeDoc(r, "creative-direction", 1, "signed-off",
     { signOff: { by: "account-manager", date: DATE } });
-  const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
-    PERIOD);
-  if (!v.ok) throw new Error(v.message);
-  await marketingHandOverOpen(r.ports.store, v.view,
-    "2026-12-06T09:00:00.000Z");
-  const l = await r.ports.store.list(CLIENT, "consult", (c) =>
-    c.channel === "hand-over" && c.asker === "copywriter"
-    && c.ref?.artifact === "creative-direction");
-  const id = l.ok ? l.records[0]!.record.id : "";
   const h = await runFor(r, "copywriter", "start", "copy-deliverable");
+  await call(h.host, "artifact_read", { artifact: "creative-direction" });
+  const l = await r.ports.store.list(CLIENT, "consult", (c) =>
+    c.channel === "hand-over" && c.asker === "copywriter");
+  const id = l.ok ? l.records[0]!.record.id : "";
   await call(h.host, "talk_close",
     { talk: id, settled: false, words: "Which tone?" });
   return { id, h };
 };
 
-const PROBES: Record<string, ReturnType<typeof probe>> = {
+const PROBES: Record<string, () => Promise<object>> = {
+  ...Q_PROBES,
+  ...SHARE_S,
   consult: probe(asked, "marketing-strategist"),
   escalation: probe(escalated, "creative-director"),
   "hand-over": probe(handed, "creative-director"),
+  ...N_PROBES,
 };
 
 const LIST = JSON.parse(readFileSync(new URL(
   "../../../../../org/talk-channels.json", import.meta.url), "utf8")) as {
-  channels: { id: string; road: string; built: boolean }[] };
-const BUILT = LIST.channels.filter((c) => c.road === "app" && c.built);
+  channels: { id: string; road: string; built: boolean;
+    probe?: string; rounds?: number }[] };
+const APP = LIST.channels.filter((c) => c.road === "app" && c.built);
+// a channel whose functions this package cannot import names the suite
+// that runs it
+const BUILT = APP.filter((c) => c.probe === undefined);
 
 describe("each built app channel, run for real", () => {
-  it.each(BUILT.map((c) => c.id))("%s", async (id) => {
-    expect(PROBES[id], `${id}: built with no probe`).toBeDefined();
-    expect(probeFaults(id, await PROBES[id]!())).toEqual([]);
-  }, 30000);
+  it.each(BUILT.map((c) => [c.id, c.rounds] as const))("%s",
+    async (id, rounds) => {
+      expect(PROBES[id], `${id}: built with no probe`).toBeDefined();
+      expect(probeFaults(id, await PROBES[id]!(), rounds)).toEqual([]);
+    }, 30000);
+});
+
+describe("a channel probed by another suite", () => {
+  it.each(APP.filter((c) => c.probe !== undefined))("$id", (c) => {
+    const file = new URL(`../../../../../${c.probe}`, import.meta.url);
+    expect(existsSync(file)).toBe(true);
+    expect(readFileSync(file, "utf8"))
+      .toContain(`probeFaults("${c.id}"`);
+  });
 });
