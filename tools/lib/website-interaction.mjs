@@ -178,16 +178,17 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
     `${ctx.jobNumber}/interaction-score`, which);
   let now = record.plan ??= plan;
   const look = async () => {
-    const text = await ask(`review-${record.reviews.length + 1}`, {
+    const reply = await ask(`review-${record.reviews.length + 1}`, {
       role: 'quality-reviewer', model: ctx.models.review, review: true,
       actions: ['judge:opening-interaction', 'judge:live-3d-scene'],
       task: `${P.REVIEW_TASK}\n\n${c.known}\n\n${data('the plan',
         JSON.stringify(now))}${noted(now)}` });
-    const score = Number(jsonOf(text, 'the review').score);
-    const { adjustments } = parseReview(text, []);
-    record.reviews.push({ score, adjustments });
-    return { settled: score >= P.PASS, words: `scored ${score}: ${
-      adjustments.map((a) => a.what).join('; ') || 'no point'}` };
+    const score = Number(jsonOf(reply, 'the review').score);
+    const { adjustments } = parseReview(reply, []);
+    record.reviews.push({ score, adjustments, reply });
+    // the reviewer's own reply: the score it gave is inside it
+    return { settled: score >= P.PASS,
+      words: record.reviews.at(-1).reply };
   };
   const remake = async () => {
     const { adjustments } = record.reviews.at(-1);
@@ -202,7 +203,8 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
   if (!talk) {
     talk = await judgeTalk(record.talks, { base, channel:
       'interaction-score', opener: 'quality-reviewer',
-    answerer: 'creative-director', about: `the plan held to ${P.PASS}`,
+    answerer: 'creative-director', event: 'answerer',
+    about: `the plan held to ${P.PASS}`,
     atOpen: 'The plan is written.', look, remake, up: talkSeats(ask),
     save: keep });
   }

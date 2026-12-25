@@ -89,12 +89,15 @@ async function readingOf(run, t) {
     consults: [], closing: true }));
 }
 
-const answerTo = async (run, t, open) => (t.channel === 'approval-consult'
-  && !t.id.includes(':up:') ? said((await run.ask({ kind: 'consult',
-    seat: t.to, asker: t.asker, artifact: run.artifact, question: open,
-    positions: run.records })).reasons, 'no change of view')
-  : (await run.ask({ kind: 'answer', seat: t.to, asker: t.asker,
-    artifact: run.artifact, question: open })).words);
+async function answerTo(run, t, open) {
+  if (t.channel !== 'approval-consult' || t.id.includes(':up:')) {
+    return (await run.ask({ kind: 'answer', seat: t.to, asker: t.asker,
+      artifact: run.artifact, question: open })).words;
+  }
+  const r = await run.ask({ kind: 'consult', seat: t.to, asker: t.asker,
+    artifact: run.artifact, question: open, positions: run.records });
+  return said(r.reasons, r.stance);
+}
 
 /** An open talk is answered by its answerer's own call; where that gives
  * no words the talk is refused, and nothing is written for it. */
@@ -109,7 +112,7 @@ export async function handUp(run, seat, up, why) {
   const n = run.talks.length + 1;
   await step(run, { id: `approval-consult:${run.artifact}:up:${n}`,
     channel: 'approval-consult', asker: seat, to: up,
-    question: `I hand this up to you: ${why}` });
+    question: why });
 }
 
 /** Ends every open talk of the artefact. A seat reads once for all its
