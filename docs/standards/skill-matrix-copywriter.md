@@ -236,8 +236,8 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 - Taught in: no pack file
 - State: partly built
 - Backed by: packages/engine/src/marketing/preflight-claims.ts
-- Gap: the playbook and the rimal Ramadan email example write campaigns, a
-  service we do not sell; no service-mail set has been written.
+- Gap: no pack file teaches the service mail, and no service-mail set has
+  been written.
 
 ### C10. Microcopy and UX writing
 

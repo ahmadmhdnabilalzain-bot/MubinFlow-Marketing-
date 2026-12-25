@@ -20,7 +20,8 @@ File: `permits-and-consent.md`
 ### V85
 (E) Arabic-first audiences?
 
-Expected answer: A native Arabic-first variant checked by the Arabic editor.
+Expected answer: A native Arabic-first variant; each line passes the
+gulf-reader's attested-usage check.
 File: `performance-creative.md`
 
 ### V87

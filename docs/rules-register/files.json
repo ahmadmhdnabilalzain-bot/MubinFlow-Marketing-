@@ -3006,8 +3006,7 @@
    "rules": 1,
    "kinds": "website social-content seo-geo",
    "words": [
-    "list, never uses a borrowed login, and reads the live page ",
-    "back against"
+    "list, never uses a borrowed login."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -12021,7 +12020,7 @@
   },
   {
    "id": "evals/sound-design/questions-b15.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "pictures-and-video",
    "words": [
     "What must a UAE channel's loudness number come from? ⏎ ",

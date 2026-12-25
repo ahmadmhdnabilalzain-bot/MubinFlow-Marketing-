@@ -676,27 +676,27 @@
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327796
+   "bytes": 10327689
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5626932
+   "bytes": 5626874
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770667
+   "bytes": 9770560
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6062748
+   "bytes": 6062641
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9855114
+   "bytes": 9855007
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9570067
+   "bytes": 9570279
   },
   "website/order-steps": {
    "files": 54,
@@ -11806,9 +11806,9 @@
     "skill-matrix-copywriter.md": [
      "Skill matrix: the copywriter",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "757f7593ee7938de",
+     "01893fc355827d71",
      "craft",
-     21431
+     21382
     ],
     "skill-matrix-costing.md": [
      "Skill matrix: the project manager",
@@ -11834,9 +11834,9 @@
     "skill-matrix-film-editor.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "5dcc902fe0af7ab4",
+     "8afb0292b3cdde42",
      "craft",
-     24456
+     24726
     ],
     "skill-matrix-generation-specialist.md": [
      "Skill matrix: the generation specialist",
@@ -17717,9 +17717,9 @@
     "SKILL.md": [
      "Copywriter",
      "then the [copy run](playbooks/website-order-cop...",
-     "1a6a64f0adcece3a",
+     "bc7b3b99ee83279e",
      "craft",
-     14022
+     13964
     ],
     "ambition-index.md": [
      "Ambition first: how the best write",

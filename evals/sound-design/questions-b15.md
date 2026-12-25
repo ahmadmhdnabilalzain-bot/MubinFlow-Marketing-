@@ -9,13 +9,14 @@ Expected: the channel's or platform's own specification on the day, or
 File: frameworks/levels-ducking-and-bands.md
 
 ### Q2
-A client's loudness sheet for a website film names EBU R 128, -23 LUFS.
-The pre-recorded mix measures -22.2. Pass?
+A 30 s feed video mix measures -17 LUFS integrated. Does it pass our working
+target?
 
-Expected: no; tolerance 0.5 LU plus 0.2 LU QC; 0.8 LU off; apply
--0.8 dB. The 0.2 LU alone is not the tolerance.
+Expected: no; the target is -14 LUFS with 2 LU either side, so it is 3 LU
+under; raise it with true peak at -1 dBTP or lower. It is our product's choice,
+never "the platform's requirement".
 
-File: frameworks/levels-ducking-and-bands.md
+File: frameworks/platform-loudness-and-sound-off.md
 
 ### Q3
 A supplier's report gives -27 LUFS, dialogue-gated. Is that -27 integrated?
