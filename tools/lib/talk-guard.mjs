@@ -139,12 +139,13 @@ function found(n, names, test, strict, seen = new Set()) {
   if (text !== null) return test(text);
   if (!strict && hands(n)) {
     return n.properties.some((p) => (p.key && keyOf(p) === 'event'
-      ? found(p.value, names, speaks, true, seen)
+      // a text read as a fact here may still be said elsewhere
+      ? found(p.value, names, speaks, true, new Set(seen))
       : found(p.value ?? p.argument ?? p.body, names, test, strict, seen)));
   }
   const facts = strict ? [] : factArgs(n, names);
   return parts(n, names).some((c) => (facts.includes(c)
-    ? found(c, names, speaks, true, seen)
+    ? found(c, names, speaks, true, new Set(seen))
     : found(c, names, test, strict, seen)));
 }
 /** True where the code itself wrote some of these words. */

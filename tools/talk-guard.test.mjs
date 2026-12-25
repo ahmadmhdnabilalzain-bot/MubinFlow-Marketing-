@@ -159,6 +159,15 @@ test('a fact beside the maker\'s own words is not words', () => {
   assert.equal(t(`() => ({ event: 'I agreed.', words: said })`), 1);
 });
 
+test('a text passed once as a fact is still code\'s words', () => {
+  const t = (first) => planted(saidByCode, `
+    const AGAIN = 'The work was made again.';
+    settle(t, { channel: 'c', opener: a, answerer: b, handed: h, read,
+      again: async () => { if (x) return ${first}; return AGAIN; } });`);
+  assert.equal(t('{ event: AGAIN }'), 1);
+  assert.equal(t('later(AGAIN)'), 1);
+});
+
 test('an allowed row must still name a hit, and say why', () => {
   const hits = [{ file: 'a', text: 'talks: [],' }];
   const row = { file: 'a', line: 'talks: [],', reason: 'never talked' };
