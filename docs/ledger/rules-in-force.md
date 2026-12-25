@@ -743,9 +743,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   either: the question is why the work would need that time at all.
 - 4hg: Cost in two parts: the agents' own runs as a fixed average per package,
   and generation per piece by the footage generated, plus GPU, voice, sound and
-  effects. Agents run Sonnet; the managing director, the writers of final
-  generation prompts and client onboarding run Opus; the account manager runs
-  Sonnet (5bn). (Replaced in part by 4ml, 4lf.)
+  effects. Who runs Opus and who Sonnet: 5dh. (Replaced in part by 4ml, 4lf,
+  5dh.)
 - 4hi: Offer two social packages only, counted by the month; cost each on the
   dearest model of each kind. The client picks the reel style: motion graphics,
   realism or mixed. (Replaced in part by 4uk, 4pa, 4pc, 4wn.)

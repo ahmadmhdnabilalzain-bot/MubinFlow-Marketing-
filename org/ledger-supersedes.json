@@ -308,7 +308,8 @@
   "4hg": {
    "by": [
     "4ml",
-    "4lf"
+    "4lf",
+    "5dh"
    ],
    "gone": [
     "times five"
@@ -317,9 +318,7 @@
    "stands": [
     "Cost in two parts: the agents' own runs as a fixed average per",
     "package, and generation per piece by the footage generated, plus",
-    "GPU, voice, sound and effects. Agents run Sonnet; the managing",
-    "director, the writers of final generation prompts and client",
-    "onboarding run Opus; the account manager runs Sonnet (5bn)."
+    "GPU, voice, sound and effects. Who runs Opus and who Sonnet: 5dh."
    ]
   },
   "4ho": {
