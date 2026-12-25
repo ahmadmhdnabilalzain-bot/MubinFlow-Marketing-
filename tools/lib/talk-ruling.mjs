@@ -58,6 +58,8 @@ export async function ruling(r, t, spec, at) {
   if (asked(t) >= 2) {
     throw new Error(`${stop} in two asks; the talk waits for a person`);
   }
+  // a call that only opens a talk has no one to ask
+  if (!spec.rule) return LATER;
   // one ask a move: the mark is saved before the next is bought
   const reply = await spec.rule(t);
   if (reply === LATER) return LATER;
@@ -143,7 +145,7 @@ const DIED = 'the run stopped during it';
 export const SILENT = 'The one who asked gave no answer on the new work.';
 
 /** The turns on the ruled work as it stands: those since its release. */
-const sinceRelease = (t) => t.turns.slice(t.turns
+const sinceRelease = (t) => (t.turns ?? []).slice((t.turns ?? [])
   .findLastIndex((x) => x.released) + 1);
 
 /** True where nothing more is bought on the ruled work: its tries are
@@ -238,6 +240,9 @@ export function failedTries(t) {
  * runs, and after them nothing more is bought. LATER takes none. */
 export async function carryOut(r, t, spec, at, file) {
   const act = spec.act === undefined ? spec.again : spec.act;
+  // a call that only opens a talk brings neither ruler nor maker: the
+  // ruling waits for one that does
+  if (act === undefined && !spec.rule) return LATER;
   if (spent(t)) return LATER;
   const order = orderOf(t);
   const now = act?.counted ? noted(t, TRIED, at()) : t;

@@ -1,0 +1,16 @@
+talks-take-up.ts: both ways of asking anew are written out, so the
+guard sees the event. Real product code, in-memory store, no paid call.
+
+Guard before:
+    +   "packages/marketing/src/marketing/services/talks-take-up.ts:83 question is code's words",
+
+guard after: 0 hits on talks-take-up
+old-consult-ruling: 10/0/
+ Test Files  40 passed (40)
+      Tests  346 passed (346)
+tsc=0
+planted: the old words filed as the asker's ask:
+not ok 1 - an old answered record holds until asked anew
+not ok 7 - a missing asker task frees nothing (answered)
+# pass 8
+# fail 2

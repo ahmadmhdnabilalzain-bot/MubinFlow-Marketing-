@@ -6,7 +6,8 @@
   {
     "file": "tools/lib/hand-over.mjs",
     "line": "again: (words, x) => (hold ? null : seatCall(c, h.maker,",
-    "reason": "The maker's reply is the turn; the literal is its instruction" },
+    "reason":
+      "The maker's reply is the turn; the literal is its instruction" },
   {
     "file": "tools/lib/app-look/apply.mjs",
     "line": "talks: [],",
@@ -22,7 +23,8 @@
       "a new make record; this make talks in the talks.json beside the order" },
   {
     "file": "tools/lib/website-motion-maker.mjs",
-    "line": "points: [], talks: [], returns: 0, decidedBy: null, done: true,",
+    "line":
+      "points: [], talks: [], returns: 0, decidedBy: null, done: true,",
     "reason": "a new make record; the motion maker runs no talk" },
   {
     "file": "tools/w-makers-live.mjs",
@@ -44,16 +46,9 @@
     "reason": "the writer's own reply; the strings are its task" },
   {
     "file": "tools/lib/opening-receipt.mjs",
-    "line": "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
+    "line":
+      "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
     "reason": "the director's own reply; the strings are its task" },
-  {
-    "file": "tools/lib/arabic-talk.mjs",
-    "line": "kept = { first: r, r, open: [], talks: [] };",
-    "reason": "a new file record: written only where no file is kept" },
-  {
-    "file": "tools/lib/site-arabic-confirm.mjs",
-    "line": ": { talks: [], open: [], mended: {} };",
-    "reason": "a new cache record: taken only where no file is kept" },
   {
     "file": "tools/lib/site-approval.mjs",
     "line": "done: true, talks: [], at: approval.at, files: [a.doc] }))],",
@@ -62,10 +57,6 @@
     "file": "tools/lib/visual-flow-council.mjs",
     "line": "talks: [], returns: 0, decidedBy: null,",
     "reason": "a new council record: the command refuses where one is filed" },
-  {
-    "file": "tools/lib/visual-flow-make.mjs",
-    "line": "points: [], talks: [], returns, done: true,",
-    "reason": "new run records, appended; the made talks are set on the last" },
   {
     "file": "tools/lib/open-talk.mjs",
     "line": "await settle(list, { ...spec(t, talk), save });",
@@ -76,11 +67,7 @@
     "reason": "The reply is the turn; the literal instructs." },
   {
     "file": "tools/lib/read-back-talk.mjs",
-    "line": "await seatTalk(state.talks, { id: `read-back/${io.key}`,",
-    "reason": "settle() carries the ruling out itself, by act or again." },
-  {
-    "file": "tools/lib/site-arabic-confirm.mjs",
-    "line": "await settle(kept.talks, talkOf({ ctx, f, kept, save, key, first,",
+    "line": "await seatTalk(state.talks, { id,",
     "reason": "settle() carries the ruling out itself, by act or again." },
   {
     "file": "tools/lib/site-arabic-confirm.mjs",
@@ -92,19 +79,10 @@
     "reason":
       "mend() files a code fact as an event; the words are the maker's own" },
   {
-    "file": "tools/lib/arabic-talk.mjs",
-    "line": "try { await settle(kept.talks, spec); } catch (e) {",
-    "reason": "arabicSpec carries act: tools/ruling-acted-website.test.mjs" },
-  {
-    "file": "tools/lib/site-legal-talk.mjs",
-    "line": "await settle(talks, { id, channel: 'site-legal', opener: OPENER,",
-    "reason": "opens only; the next settle acts: ruling-acted-website.test.mjs"
-  },
-  {
     "file": "tools/lib/make-signoff.mjs",
     "line": "round: 1, done: true, talks: [],",
-    "reason": "a new record of the client's typed word; no talk is held on it"
-  },
+    "reason":
+      "a new record of the client's typed word; no talk is held on it" },
   {
     "file": "tools/lib/comment-reading.mjs",
     "line": "await seatTalk(talks, { id: keep.id ?? `${service}/reading`,",
@@ -122,17 +100,9 @@
     "line": "await received(talks, {",
     "reason": "settle runs `again` where the ruling does not stand." },
   {
-    "file": "tools/lib/social-lock.mjs",
-    "line": "await received(talks, { prefix: `direction/lock/${take}`,",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
-    "file": "tools/lib/social-film-script.mjs",
-    "line":
-      "await settle(got.talks, { id: nextTalkId(got.talks, 'film-script'),",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
     "file": "tools/lib/wish-checks.mjs",
-    "line": "answer: JSON.stringify(clientWords(cur)), say, save: held.save,",
+    "line":
+      "answer: JSON.stringify(clientWords(cur)), say, save: held.save,",
     "reason": "The turn is the writer's own piece, nothing added." },
   {
     "file": "tools/lib/wish-checks.mjs",
