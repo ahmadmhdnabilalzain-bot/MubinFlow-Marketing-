@@ -1,0 +1,374 @@
+base bb284a6b1e (claude/w-closed-loop); needs tools/lib/talk-unfinished.mjs from A (dbcd2fed52) joined too; git apply --index; tree bed5e0945582b857838c0dd5969e3de3c06f050f
+
+diff --git a/tools/lib/concept-talk.mjs b/tools/lib/concept-talk.mjs
+index e6714f4069..6a85938536 100644
+--- a/tools/lib/concept-talk.mjs
++++ b/tools/lib/concept-talk.mjs
+@@ -1,7 +1,10 @@
+ // The concept-judge talks (org/talk-channels.json): what the distinctness
+ // judge or the creative director faulted, the maker makes again, and only
+ // the same seat's reading of the new version confirms.
+-import { ruledText } from './talk-state.mjs';
++import { ruledText, unsettled, waits } from './talk-state.mjs';
++import { talkProblems } from './talks.mjs';
++import { fileHeld } from './held-file.mjs';
++import { unfinished } from './talk-unfinished.mjs';
+ import path from 'node:path';
+ import { claudeAsk } from './claude-ask.mjs';
+ import { stampTalk } from './media-talk.mjs';
+@@ -15,6 +18,12 @@ const RULING = ' stands true: the document stands; stands false: it '
+   + 'is not filed).';
+ const UNLIKE = /the judge rates the difference/;
+ 
++/** The judgement's gate faults without the distinctness judge's own,
++ * for the version a ruling let stand on them. */
++export const liftRuled = (c, faults) => (
++  c.lifted === c.doc.record.envelope.version
++    ? faults.filter((f) => !UNLIKE.test(f)) : faults);
++
+ /** Each matter: who raised it, its faults in a judgement, and whether
+  * that judgement read the matter at all. */
+ export const MATTERS = {
+@@ -39,6 +48,25 @@ const door = (base, deps) => ({ agent, ...q }) => withUsage({
+   role: agent, service: 'website', root: deps.jobsRoot },
+ () => (deps.ask ?? claudeAsk)({ ...q, step: 'review' }));
+ 
++/** A later run asks only the confirmation a ruled talk still misses,
++ * before anything is made or reviewed again. The refusal where it stays
++ * missing, its held row filed; else nothing. */
++export async function heldBefore(c, base, deps) {
++  const { rule, have } = doorSeats(door(base, deps), RULING);
++  try {
++    for (const name of Object.keys(MATTERS)) {
++      await unfinished({ talks: c.talks.talks, save: c.talks.save,
++        order: base.job, matter: `${base.job}/concept-${name}`,
++        channel: 'concept-judge', rule, have,
++        hold: (row) => fileHeld(c.orderFile, row) });
++    }
++  } catch (e) {
++    if (!e.held) throw e;
++    return `make-talk-held: ${e.message}`;
++  }
++  return undefined;
++}
++
+ /** Ruled against: the maker makes the document again under the ruling; the
+  * same document again is no act. */
+ const ruledRework = (c, remake) => (remake
+@@ -72,8 +100,8 @@ async function hearOne(c, j, name, base, deps) {
+     again: laterAnswer(version, file, answers), ...seats });
+ }
+ 
+-/** Moves the matters this judgement touches. { accept }, { reject } or
+- * { remade } where a ruling has ended one; else nothing. */
++/** Moves the matters this judgement touches. { accept }, { reject },
++ * { remade } or { held } where a ruling has ended one; else nothing. */
+ export async function hearConcept(c, j, base, deps) {
+   const up = await hearMatters(c, j, base, deps);
+   // the review on file says where the concept's talks stand
+@@ -96,6 +124,10 @@ async function hearMatters(c, j, base, deps) {
+     // the version judged: a ruled remake files a later one as it goes
+     const { version } = c.doc.record.envelope;
+     const t = await hearOne(c, j, name, base, deps);
++    // a ruling a side never confirms holds the step, and says so
++    if (wasRuled(t) && unsettled(t) && !waits(t)) {
++      return { held: talkProblems([t])[0], talk: t };
++    }
+     // a ruling is on the version it was made on, not on a later one
+     if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
+       || !spokeOf(t, version)) continue;
+diff --git a/tools/lib/lettering-pick.mjs b/tools/lib/lettering-pick.mjs
+index a5b0d7181d..e8ddb352c9 100644
+--- a/tools/lib/lettering-pick.mjs
++++ b/tools/lib/lettering-pick.mjs
+@@ -8,6 +8,7 @@ import { judgeTalk, latestTalk, ruledMet, ruledStop, TriesSpent }
+   from './judge-talk.mjs';
+ import { talkProblems } from './talks.mjs';
+ import { onNewWork } from './talk-ruling.mjs';
++import { unfinished } from './talk-unfinished.mjs';
+ import { askerCheck, checked } from './talk-seat.mjs';
+ 
+ const TRIES = ROUNDS.lettering;
+@@ -103,16 +104,32 @@ async function judged(run, { judge, talks, save, up }) {
+   return { talk, now };
+ }
+ 
++/** The faults where a talk on the drawing still misses a confirmation: it
++ * is asked for that alone, before anything is drawn again. */
++async function stillHeld(base, { talks, save, up, job, hold }) {
++  try {
++    await unfinished({ talks, save, order: job, matter: base,
++      channel: 'lettering-judge', rule: up?.rule, have: up?.have, hold });
++  } catch (e) {
++    if (!e.held) throw e;
++    return [e.message];
++  }
++  return undefined;
++}
++
+ /** { ok, lettering, change } or { ok: false, faults }. `judge` sees the
+  * drawn master beside the symbol and answers { ok, reasons, said }; `up` is
+  * the ruling's seats and `talks` where the talk is kept. */
+ export async function letterName({ name, face, about, symbol, ask, judge,
+-  talks = [], save, up }) {
++  talks = [], save, up, job = name, hold }) {
+   if (!FACES[face]) return { ok: false, faults: [`no such face: ${face}`] };
+   const offered = options(face, name, { symbol });
+   if (!offered.length) {
+     return { ok: false, faults: [`no change fits "${name}" in ${face}`] };
+   }
++  const stuck = await stillHeld(`lettering/${face}/${name}`,
++    { talks, save, up, job, hold });
++  if (stuck) return { ok: false, faults: stuck };
+   const notes = [];
+   const run = { name, face, about, symbol, ask, offered, notes, bad: 0 };
+   let got;
+diff --git a/tools/lib/logo-symbol-ports.mjs b/tools/lib/logo-symbol-ports.mjs
+index 054087bd13..4b12fa0cb3 100644
+--- a/tools/lib/logo-symbol-ports.mjs
++++ b/tools/lib/logo-symbol-ports.mjs
+@@ -5,6 +5,7 @@
+ // (4ty). Every call is under the order's job and its usage gateway.
+ // While judging or picture making is held the port refuses: nothing
+ // answers in its place. `d` replaces the network seams (tests).
++import { fileHeldIn } from './held-file.mjs';
+ import './logo-tsx.mjs';
+ import fs from 'node:fs';
+ import { createRequire } from 'node:module';
+@@ -143,7 +144,10 @@ export const letterPort = (ctx) => async (
+     ? talksAt(path.join(ctx.dir, 'order-file', 'lettering-talks.json')) : {};
+   const up = upSeats(async (agent, c) => (await seat(ctx,
+     'logo-lettering-talk', agent, { ...c, step: 'review' })).text);
++  const hold = ctx.dir && ((row) => fileHeldIn(
++    path.join(ctx.dir, 'order-file'), row));
+   return letterName({ name, face, about, symbol, ...kept, up,
++    job: ctx.job, hold,
+     ask: async (task) => (await made(ctx, { kind: 'logo', task, files,
+       id: `${ctx.job}:lettering:${face}:${n += 1}` }, 'logo-lettering-pick',
+     'graphic-designer')).content,
+diff --git a/tools/lib/make-concept-run.mjs b/tools/lib/make-concept-run.mjs
+index 2abe70945c..a09c6c73e8 100644
+--- a/tools/lib/make-concept-run.mjs
++++ b/tools/lib/make-concept-run.mjs
+@@ -27,7 +27,8 @@ import {
+ import { elementNote } from './concept-elements.mjs';
+ import { distinctProblems } from './concept-distinct.mjs';
+ import { judgeSet } from './concept-distinct-judge.mjs';
+-import { hearConcept } from './concept-talk.mjs';
++import { hearConcept, heldBefore, liftRuled } from './concept-talk.mjs';
++import { fileHeld } from './held-file.mjs';
+ import { talksAt } from './talk-seats.mjs';
+ import { earlierOf, moreSetDocProblems } from './concept-more.mjs';
+ import { makeTodo } from './make-text.mjs';
+@@ -278,6 +279,7 @@ async function judge(w, order, base, deps, c) {
+     await distinctJudge(base.job, order, body, deps, c.distinctAbs);
+     bad = conceptGateFaults(w.m, order, body, c.kept);
+   }
++  bad = liftRuled(c, bad);
+   if (bad.length > 0) {
+     const fix = [...bad, ...(bad.some((f) => COUNCIL_FIELDS.test(f))
+       ? [COUNCIL_RULE] : [])];
+@@ -336,6 +338,15 @@ async function carryOn(w, order, base, c) {
+   return had;
+ }
+ 
++/** A ruled talk left unconfirmed: the order's held row, released by
++ * reopening that talk, and the refusal that says so. */
++function talkHeld(base, c, { held, talk }) {
++  fileHeld(c.orderFile, { matter: talk.id, seat: talk.ruler ?? talk.to,
++    why: held });
++  return refusalOf(base, 'make-talk-held: the ruling is not confirmed, '
++    + 'so nothing is filed', [held]);
++}
++
+ /** The maker's runs and the reviews, over the product store. A third
+  * review that still asks for changes, or a second gate fault, is a
+  * refusal: the maker runs four times at most (start, one gate revision,
+@@ -380,6 +391,12 @@ async function loop(w, order, life, base, deps, c) {
+     const up = await hearConcept(c, j, base, { ...deps, remake });
+     // made again under a ruling: that version is judged before any other
+     if (up?.remade) { ruled = true; continue; }
++    if (up?.held) return { runs, why: talkHeld(base, c, up) };
++    // stands, but a gate stopped it: that fault is lifted, the review runs
++    if (up?.accept && j.kind === 'gate') {
++      c.lifted = c.doc.record.envelope.version;
++      continue;
++    }
+     if (j.approved || up?.accept) return { runs, doc: c.doc };
+     if (up?.reject) return { runs, why: refusalOf(base, 'make-ruled-out: '
+       + 'the ruling on the open talk refuses this document', [up.reject]) };
+@@ -437,13 +454,16 @@ function recordOf(order, runs, c, cost) {
+ export async function makeConcept(w, fileName, order, life, base, deps,
+   council) {
+   const dir = path.join(dirOf(fileName), 'docs');
+-  const c = { order, docFile: path.join(dir, `${ART}.json`),
++  const c = { order, orderFile: fileName,
++    docFile: path.join(dir, `${ART}.json`),
+     dir, reviews: [],
+     benchAbs: path.join(dir, `${ART}-bench.json`),
+     distinctAbs: path.join(dir, `${ART}-distinct.json`),
+     talks: talksAt(path.join(dir, `${ART}-talks.json`)) };
+   c.benchRel = rel(c.benchAbs);
+   c.distinctRel = rel(c.distinctAbs);
++  const stuck = await heldBefore(c, base, deps);
++  if (stuck) return refuse([stuck]);
+   const rule = await import('../../packages/contract/src/index.ts');
+   if (cardPickOf(order)) {
+     return expandCard(w, fileName, order, life, base, deps, council, c, rule);
+diff --git a/tools/review-talks-ruled-concept.test.mjs b/tools/review-talks-ruled-concept.test.mjs
+index 305f70b6d6..71c491467d 100644
+--- a/tools/review-talks-ruled-concept.test.mjs
++++ b/tools/review-talks-ruled-concept.test.mjs
+@@ -9,16 +9,19 @@ import { good, keptOf, make, prepare, versioned }
+ import { scriptedAsk } from './lib/concept-testkit.mjs';
+ import { TALK_FORM } from './lib/gen-loop-talk.mjs';
+ import { had, ruled } from './lib/had-testkit.mjs';
+-import { inOrder, session } from './lib/make-testkit.mjs';
++import { inOrder, read, session } from './lib/make-testkit.mjs';
++import { reopenHeld } from './talk-reopen.mjs';
++import { releaseRow } from './lib/talk-release.mjs';
+ 
+ const ORDER = 'tell it as five stories';
+ 
+ /** The five are never unlike enough for the distinctness judge. */
+-function seats() {
++function seats(stands = false, confirms = true) {
+   const base = scriptedAsk(['approved']);
+   return async (a) => {
+-    const words = a.task.startsWith(TALK_FORM.rule) ? ruled(ORDER, false)
+-      : a.task.startsWith(TALK_FORM.have) ? had('I have it.')
++    const words = a.task.startsWith(TALK_FORM.rule) ? ruled(ORDER, stands)
++      : a.task.startsWith(TALK_FORM.have) ? (confirms ? had('I have it.')
++        : '{"confirmed":false,"words":"Say it again."}')
+         : a.system.startsWith('You judge whether two')
+           ? '{"difference": 2, "reason": "one story twice"}' : null;
+     return words ? { text: words, model: a.model, costUsd: 0, units: {} }
+@@ -60,3 +63,71 @@ test('the ruled maker runs once more, told the ruling', async () => {
+     });
+   }
+ });
++
++/** One make whose ruling lets the document stand; `again` runs the same
++ * command on the same order with the side now confirming or not. */
++async function stood(name, confirms, byRow = false) {
++  const keys = ['MAKE_TEST_UNCHECKED', 'NODE_TEST_CONTEXT'];
++  const saved = keys.map((k) => process.env[k]);
++  keys.forEach((k) => { process.env[k] ||= '1'; });
++  try {
++    const w = await prepare(name);
++    const one = versioned(good(w, await keptOf()));
++    const maker = () => session(async (r) => {
++      const doc = one();
++      await r.dispatch('artifact_check', doc);
++      await r.dispatch('artifact_submit', doc);
++      r.emit({ kind: 'message', text: 'Submitted for review.' });
++    });
++    let has = confirms;
++    const ask = async (a) => seats(true, has)(a);
++    const run = () => make(w, {},
++      inOrder(...[1, 2, 3, 4, 5].map(maker)), ask);
++    const out = await run();
++    const docs = path.join(w.dir, 'docs');
++    const shelf = path.join(docs, 'website-concept-talks.json');
++    const rows = () => (read(w.file).approvals ?? [])
++      .filter((r) => r.kind === 'held');
++    let after;
++    if (!confirms) {
++      const [row] = rows();
++      const words = 'The seat is back: ask it now.';
++      const talk = byRow ? row.matter : reopenHeld(shelf, words);
++      if (byRow) {
++        await releaseRow(w.file, row.order,
++          { matter: row.matter, words, by: 'person' });
++        assert.deepEqual(rows(), []);
++      }
++      has = true;
++      // inside the guard: the second run needs the same test switches
++      after = { row, talk, out: await run() };
++    }
++    return { out, after, files: fs.readdirSync(docs) };
++  } finally {
++    keys.forEach((k, i) => {
++      if (saved[i] === undefined) delete process.env[k];
++      else process.env[k] = saved[i];
++    });
++  }
++}
++
++test('a ruling that lets it stand still has the document reviewed',
++  async () => {
++    const { out, files } = await stood('ruled-stands', true);
++    assert.equal(out.code, 0, out.out);
++    assert.ok(files.some((f) => /review/.test(f)), files.join());
++  });
++
++test('a ruling one side never confirms holds, and says so', async () => {
++  const { out, after } = await stood('ruled-unhad', false);
++  assert.equal(out.code, 1, out.out);
++  assert.match(out.out, /make-talk-held: .*answered, not confirmed/);
++  assert.equal(after.row.matter, after.talk);
++  assert.equal(after.out.code, 0, after.out.out);
++});
++
++test('the answer to the held row releases the talk and takes it away',
++  async () => {
++    const { after } = await stood('ruled-unhad-row', false, true);
++    assert.equal(after.out.code, 0, after.out.out);
++  });
+diff --git a/tools/review-talks-ruled-lettering.test.mjs b/tools/review-talks-ruled-lettering.test.mjs
+index 52f43649c3..77f745f26f 100644
+--- a/tools/review-talks-ruled-lettering.test.mjs
++++ b/tools/review-talks-ruled-lettering.test.mjs
+@@ -56,3 +56,29 @@ test('a ruled drawing the judge keeps refusing is not used', async () => {
+   const tries = talk.turns.filter((t) => /^A try /.test(t.text)).length;
+   assert.ok(tries >= 1 && tries <= 3, `${tries} tries`);
+ });
++
++test('a ruled talk left unconfirmed: nothing is drawn on a later run',
++  async () => {
++    const talks = [];
++    const rows = [];
++    let has = false;
++    let drawn = 0;
++    const go = () => letterName({ name: 'Zaytoon', face: 'inter', talks,
++      job: 'INT-1', hold: (row) => rows.push(row),
++      ask: async () => {
++        drawn += 1;
++        return JSON.stringify({ choice: first.id,
++          why: 'the cut leans like a leaf' });
++      },
++      judge: async () => ({ ok: false, reasons: ['weak'] }),
++      up: upSeats(async (_, c) => (c.task.startsWith(TALK_FORM.rule)
++        ? ruled('It stands.', true) : has ? had('I have it.')
++          : '{"confirmed":false,"words":"Say it again."}')) });
++    assert.equal((await go()).ok, false);
++    const before = drawn;
++    const held = await go();
++    assert.equal(drawn, before, 'drawn again while held');
++    assert.match(held.faults.join(), /is held: .*not confirmed/);
++    assert.equal(rows.length, 1);
++    assert.equal(rows[0].matter, talks.at(-1).id);
++  });
+diff --git a/tools/talk-reopen.mjs b/tools/talk-reopen.mjs
+index 90f8bcba05..8f469599a7 100644
+--- a/tools/talk-reopen.mjs
++++ b/tools/talk-reopen.mjs
+@@ -14,14 +14,15 @@ import { keepJson, readKept } from './lib/talks.mjs';
+ /** Releases the one held talk of `file` (or the held talk `id`). */
+ export function reopenHeld(file, words, id) {
+   const rec = readKept(file, {});
+-  const waiting = (rec.talks ?? []).filter((t) => held(t)
+-    && (!id || t.id === id));
++  // a verdict file keeps `talks`; a shelf file is the list itself
++  const talks = Array.isArray(rec) ? rec : rec.talks ?? [];
++  const waiting = talks.filter((t) => held(t) && (!id || t.id === id));
+   if (waiting.length !== 1) {
+     throw new Error(`${file}: no one held talk to reopen; held: ${
+       waiting.map((t) => t.id).join(', ') || 'none'}`);
+   }
+   const [talk] = waiting;
+-  rec.talks[rec.talks.indexOf(talk)] = reopen(talk, words);
++  talks[talks.indexOf(talk)] = reopen(talk, words);
+   keepJson(file, rec);
+   return talk.id;
+ }
