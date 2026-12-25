@@ -17804,8 +17804,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// server and the client API (LEDGER 4za). Words are never ",
-    "cut: past a"
+    "// for every field. Words are never cut: past it the ",
+    "person is told and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28822,12 +28822,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/council-round.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "/** A run, with its clock and its limit of at most five ",
-    "minutes. */ ⏎ // a fault costs one call, never the run); a ",
-    "later one is a slip"
+    "// a fault costs one call, never the run); a later one is ",
+    "a slip"
    ],
    "check": "code",
    "evidence": [
@@ -29429,12 +29428,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 5,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "* try again, give up the loop, refuse for the facts, or go ",
-    "on. */ ⏎ * null: there was none), so a slow call never ",
-    "undoes a newer one. */"
+    "* null: there was none), so a slow call never undoes a ",
+    "newer one. */ ⏎ /** A vague answer is followed up once, ",
+    "never a second time. */"
    ],
    "check": "code",
    "evidence": [
@@ -29482,11 +29481,12 @@
    "words": [
     "* longer one is sent back to the agent, never cut. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-reade",
+     "r-stories.test.ts"
+    ]
    ]
   },
   {
@@ -29566,12 +29566,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/intake-walk.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/intake-repla",
+     "y-nothing.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-ways.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/intake-repla",
+     "y.test.ts"
     ]
    ]
   },
@@ -29737,21 +29737,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/intake-held-line.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// A reply that was refused never ends in silence: the ",
-    "client who spoke"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/intake-join-guard.ts",
    "rules": 2,
    "kinds": "all",
@@ -29798,8 +29783,8 @@
      "list.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-ways.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/intake-reade",
+     "r-logo-first.test.ts"
     ]
    ]
   },
@@ -35655,11 +35640,12 @@
   },
   {
    "id": "packages/runner/src/intake-watch.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// the meter's own words go to the door, never to the ",
-    "model"
+    "* is only ok or not. A long sentence is never a failed ",
+    "reading. */ ⏎ // the meter's own words go to the door, ",
+    "never to the model"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35681,6 +35667,21 @@
    "evidence": [
     "packages/runner/tests/knowledge.test.ts",
     "packages/runner/tests/pack-scope.test.ts"
+   ]
+  },
+  {
+   "id": "packages/runner/src/long-read.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// What is too long for one call is read in parts, never ",
+    "left out"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35711,6 +35712,19 @@
    "check": "code",
    "evidence": [
     "packages/runner/tests/knowledge.test.ts"
+   ]
+  },
+  {
+   "id": "packages/runner/src/quiet.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A run is never ended because it ran long or took many ",
+    "turns: the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/no-cut.test.ts"
    ]
   },
   {
