@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LATER, settle, talkProblems } from './lib/talks.mjs';
+import { had } from './lib/had-testkit.mjs';
 
 const spec = (over = {}) => ({ id: 'k1', channel: 'x',
   opener: 'creative-director', answerer: 'copywriter', about: 'the words',
   answer: 'v1', read: async () => ({ settled: true, words: 'Taken.' }),
   again: async () => 'v2', rule: async () => 'Use v1.',
-  have: async () => 'I have it.', ...over });
+  have: async () => had('I have it.'), ...over });
 const never = async () => ({ settled: false, words: 'Still not.' });
 const boom = async () => { throw new Error('lost run'); };
 
@@ -48,13 +49,13 @@ test('a verdict that is not a yes or no confirms nothing', async () => {
 test('three rounds go up, and each side confirms the ruling itself',
   async () => {
     const talks = [];
-    const had = [];
+    const asked = [];
     await settle(talks, spec({ read: never,
-      have: async (who) => { had.push(who); return 'Have it.'; } }));
+      have: async (who) => { asked.push(who); return had('Have it.'); } }));
     assert.equal(talks[0].state, 'confirmed');
     assert.equal(talks[0].turns.filter((x) => x.kind === 'again').length, 3);
     assert.ok(talks[0].ruler);
-    assert.deepEqual(had.sort(), ['copywriter', 'creative-director']);
+    assert.deepEqual(asked.sort(), ['copywriter', 'creative-director']);
   });
 
 test('a talk opens only between agents on the roster', async () => {

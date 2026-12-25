@@ -1,0 +1,6 @@
+Run: scripted seats (no model, no paid call), the real tools.
+Copy review: what a ruling settles (tools/copy-ruled.test.mjs).
+ok 1 - eight pages of five long faults: the fourth review runs
+ok 2 - after a ruling a new fault reaches the writer, the ruled one not
+# pass 2
+# fail 0

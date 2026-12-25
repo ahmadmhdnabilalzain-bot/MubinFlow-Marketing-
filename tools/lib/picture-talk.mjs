@@ -8,8 +8,8 @@ import { writeOrderFile } from './hand-edit.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { composeStep } from './picture-composed.mjs';
-import { agentSeat, doorSeats, laterAnswer, settleSoFar, talkFor,
-  talksUnder, versionTag } from './talk-seats.mjs';
+import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar,
+  talkFor, talksUnder } from './talk-seats.mjs';
 import { settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -43,14 +43,16 @@ export async function reviewTalk(ctx, { version, ok, points }) {
   const store = onOrder(file);
   const { id, open } = talkFor(store.talks, talkId(step), version);
   if (ok && !open) return null;
-  const said = `${versionTag(version)} ${ok ? 'Approved.'
-    : points.join('; ')}`;
+  const said = points.join('; ');
+  const drawn = made.files?.[0] && path.basename(made.files[0]);
+  const seats = doorSeats(door(ctx, readOrder(file)), RULING);
   return settleSoFar(store.talks, { id,
     channel: 'picture-judge', opener: SIGNER, answerer: made.role,
-    about: said, save: store.save,
-    read: async () => ({ settled: ok, words: said }),
-    again: laterAnswer(version),
-    ...doorSeats(door(ctx, readOrder(file)), RULING) });
+    about: open ? undefined : said, fact: filedAs(version, drawn),
+    save: store.save,
+    read: async (t) => (ok && !said ? seats.reread(t)
+      : { settled: ok, words: said }),
+    again: laterAnswer(version, drawn), ...seats });
 }
 
 const COMPOSED_ASK = (points) => 'You asked for changes to a picture:\n'

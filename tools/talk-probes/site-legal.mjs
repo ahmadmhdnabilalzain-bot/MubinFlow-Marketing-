@@ -18,7 +18,9 @@ const seat = (read) => async ({ step, task }) => {
   if (step === 'talk-legal-read') return JSON.stringify(read(JSON
     .parse(task)));
   if (step.startsWith('talk-have') || step === 'talk-rule') {
-    return JSON.stringify({ words: 'The shorter sentence goes on.' });
+    const words = 'The shorter sentence goes on.';
+    return JSON.stringify(step === 'talk-rule' ? { words }
+      : { confirmed: true, words });
   }
   if (step.startsWith('legal-language')) return '{"changes":[]}';
   return JSON.stringify({ to: CUT });

@@ -90,8 +90,10 @@ export async function look(ctx, deps, plan, file, n) {
         plan: plan.plan })}\n[END DATA]` }));
   const score = Number(jsonOf(said.text, 'the trial').score);
   const { adjustments } = parseReview(said.text, []);
-  return score >= PASS ? [] : [`interaction: the trial scored ${score}: ${
-    adjustments.map((a) => `${a.what} (${a.where})`).join('; ')}`];
+  const faults = score >= PASS ? [] : [`interaction: the trial scored ${
+    score}: ${adjustments.map((a) => `${a.what} (${a.where})`).join('; ')}`];
+  // the talk holds the director's own reply, never a line of ours
+  return Object.defineProperty(faults, 'reply', { value: said.text.trim() });
 }
 
 const TEAM = 'interaction: the ruling stops the trial: it goes to our '
@@ -127,7 +129,7 @@ export function trialOf(ctx, deps, plan) {
       const got = await look(ctx, deps, plan, file, n + 1);
       if (got.unread) throw new Error(got.unread);
       faults = got;
-      return { settled: !got.length, words: got.join('; ') || 'it reads' };
+      return { settled: !got.length, words: got.reply };
     };
     let talk;
     try {
