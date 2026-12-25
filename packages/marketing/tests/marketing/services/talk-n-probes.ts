@@ -29,7 +29,8 @@ const AT = "2026-12-26T09:00:00.000Z";
 
 export const RULER: MarketingTalkSeats = {
   rule: async () => "Keep it back; mend it next week.",
-  have: async (who) => `${who} has the ruling and goes on.`,
+  have: async (who) => ({ confirmed: true,
+    words: `${who} has the ruling and goes on.` }),
 };
 
 // ---- intake-review ----

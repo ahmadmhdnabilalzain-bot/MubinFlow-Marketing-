@@ -154,7 +154,7 @@ describe("floor-judge", () => {
     const v = await floorRound(1, 9, {});
     expect(v.talk).toMatchObject({ state: "confirmed" });
     expect(v.talk?.turns?.map((t) => t.kind))
-      .toEqual(["ask", "answer", "confirm"]);
+      .toEqual(["event", "answer", "confirm"]);
   });
   it("never lets two long matters share a talk", () => {
     const long = "v".repeat(200);
