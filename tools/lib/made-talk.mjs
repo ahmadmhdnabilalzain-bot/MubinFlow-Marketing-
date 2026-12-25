@@ -5,11 +5,10 @@
 // rules whether the thing is used. Every message here holds the points of
 // its kind (org/talk-content.json) before it is filed or acted on.
 import { LoopRefusal } from './gen-loop-config.mjs';
-import { ruling, seatsOf, TALK_FORM } from './gen-loop-talk.mjs';
+import { seatsOf, TALK_FORM } from './gen-loop-talk.mjs';
 import { ruledStop } from './judge-talk.mjs';
 import { spoken } from './seat-words.mjs';
-import { HAD, RULING, sent, taken, VERDICT, whole }
-  from './talk-road.mjs';
+import { above, sent, taken, VERDICT, whole } from './talk-road.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { settle, unsettled } from './talks.mjs';
 
@@ -109,34 +108,6 @@ function ruledRemake(ctx, make, seats, to) {
   }, { counted: true });
 }
 
-/** The manager's ruling and each side's word that it has it. One that is
- * never whole reads as none given; `lacking` keeps what it was sent back
- * with. */
-function above(make, to, lacking) {
-  const rule = async (t) => {
-    const got = await whole(to.ask(t.ruler, 'rule'), RULING, ruling(t.ruler,
-      `${TALK_FORM.rule}${RULED}${make.left() ? ONCE_MORE : NONE}\n\n`
-      + `--- the work ---\n${make.sheet()}\n\n--- the talk ---\n${said(t)}`),
-    { from: 'manager', to: 'maker' });
-    if (!got.message) {
-      lacking.push(...got.holes);
-      return '{}';
-    }
-    return JSON.stringify({ stands: got.message.stands, words: got.text });
-  };
-  const have = async (who, t) => {
-    const from = who === to.maker ? 'maker' : 'reader';
-    const step = who === to.maker ? 'ack' : 'have';
-    const got = await whole(to.ask(who, step), HAD,
-      `${TALK_FORM.have}\n\n--- the ruling ---\n${t.answer}`,
-      { from, to: 'manager' });
-    if (!got.message) return '{"unread":true}';
-    return JSON.stringify({ confirmed: got.message.confirmed,
-      words: got.text });
-  };
-  return { rule, have };
-}
-
 /** `seats`: { say(seat, step, task, files), mend(plan, faults) }.
  * `make`: { left(), unread(), read(faults), made(), sheet(), rebuy(points),
  * held(why) }: `rebuy` buys a new version where one is left:
@@ -155,7 +126,11 @@ export async function madeTalk(ctx, faults, make, seats) {
   try {
     return await settle(talks, { id, channel: 'make-judge',
       opener: to.reviewer, answerer: to.maker, about, read: to.verdict,
-      again: rounds(make, to), ...above(make, to, lacking),
+      again: rounds(make, to),
+      ...above({ ask: to.ask, lacking, maker: to.maker,
+        shown: (t) => `--- the work ---\n${make.sheet()}\n\n--- the talk ---\n${
+          said(t)}`,
+        more: () => `${RULED.trim()} ${make.left() ? ONCE_MORE : NONE}` }),
       save: seats.save, act: ruledRemake(ctx, make, seats, to) });
   } catch (e) {
     if (lacking.length) {

@@ -97,7 +97,7 @@
     "reason": "It returns the writer's mended piece alone." },
   {
     "file": "tools/lib/made-talk.mjs",
-    "line": "again: rounds(make, to), ...above(make, to, lacking),",
+    "line": "again: rounds(make, to),",
     "reason":
       "rounds() returns the maker's own reply; its literals are the task" }
 ]
