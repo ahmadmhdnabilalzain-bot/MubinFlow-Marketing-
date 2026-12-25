@@ -3684,8 +3684,7 @@
     ]
    },
    "ours": [
-    "packages/image-effects holds 80+ looks and renders them",
-    "(lab/cap-map/social-static/out/effect-*.png) but no social",
+    "packages/image-effects holds 80+ looks and renders them but no social",
     "order calls them."
    ],
    "gap": [
