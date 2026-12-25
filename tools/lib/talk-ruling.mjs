@@ -37,13 +37,22 @@ export async function askUntil(t, who, ask, read, save) {
 
 const RULE_AGAIN = 'No ruling was read: say in the shape asked whether the '
   + 'work stands.';
+/** Filed on a talk when a person has its ruling asked for again. */
+export const PERSON_ASKS = 'A person had the ruling asked for again.';
+
+/** The ruler's unread answers, since the talk was released or a person
+ * had the ruling asked for again. */
+function rulerAsks(t) {
+  const now = sinceRelease(t);
+  return now.slice(now.findLastIndex((y) => y.text === PERSON_ASKS) + 1)
+    .filter((y) => y.text === RULE_AGAIN).length;
+}
 
 /** The manager's ruling, asked once more where it does not say whether
  * the work stands. Each such answer is filed: two in all, over every run,
- * and after them nothing more is bought. */
+ * and after them nothing more is bought until a person asks again. */
 export async function ruling(r, t, spec, at) {
-  const asked = (x) => sinceRelease(x).filter((y) => y.text === RULE_AGAIN)
-    .length;
+  const asked = rulerAsks;
   const stop = `talk ${spec.id}: ${t.ruler} gave no ruling of stands or `
     + 'not';
   if (asked(t) >= 2) {
@@ -150,8 +159,8 @@ export const silentHeld = (t) => t.state !== 'confirmed'
   && sinceRelease(t).some((x) => x.refusal);
 
 /** True where nothing more is asked or bought on the talk by itself. */
-const held = (t) => silentHeld(t) || (t.ruler !== undefined
-  && sinceRelease(t).filter((x) => x.text === RULE_AGAIN).length >= 2
+export const held = (t) => silentHeld(t) || (t.ruler !== undefined
+  && rulerAsks(t) >= 2
   && !t.turns.some((x) => x.kind === 'ruling'))
   || (t.state === 'confirmed' && t.stands === false && !t.acted && spent(t));
 
