@@ -104,6 +104,8 @@ async function write() {
   const first = emit('pages-gone-ask', 'Pages the lead must rule on', ask);
   const rest = emit('pages-gone-list', 'Pages gone, with why',
     rows.filter((r) => r.tier !== 'ask'));
+  const toRule = first.length
+    ? `${wrap(`To rule on: ${first.join(', ')}.`)}\n` : '';
   const left = new Set(rows.map((r) => r.pack)
     .filter((p) => !fs.existsSync(`skills/${p}`)));
   fs.writeFileSync(`${DIR}/pages-gone.md`, `# Knowledge pages gone since main
@@ -116,8 +118,8 @@ removing commit are in \`pages-gone-reasons.json\`.
 - Agent folders gone or renamed: ${left.size}.
 - For the lead to rule on: ${ask.length}.
 
-${wrap(`Read first: ${first.join(', ')}.`)}
-${wrap(`Then: ${rest.join(', ')}.`)}
+The lead's rulings: \`pages-gone-rulings.md\`.
+${toRule}${wrap(`Pages: ${rest.join(', ')}.`)}
 `);
   console.log(rows.length, 'gone,', ask.length, 'to ask');
 }

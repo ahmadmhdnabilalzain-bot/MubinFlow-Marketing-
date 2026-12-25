@@ -4,51 +4,51 @@ Answer from the pack alone. Expert items are marked (expert), selection
 items (selection).
 
 ### Q1
-A client asks to add a colleague to its Notion workspace and the add fails.
-What two causes do you check?
+What is the rule of the crisis desk?
 
-Expected: the workspace's guest limit and its domain rules.
+Expected: one desk, one owner of the words, one clock; two approvers
+for the same text contradict within the hour.
 
-File: library/m11/client-workspace.md
+File: library/m11/client-crisis-desk.md
 
 ### Q2
-When is access set, and by what?
+Who can say yes for the client?
 
-Expected: before the first upload, by role: the approver comments on
-drafts, client staff view, agency staff edit, no open link.
+Expected: the client approver named in writing before the crisis,
+with a deputy; the yes is the exact words and a time.
 
-File: library/m11/client-workspace.md Set-up
+File: library/m11/client-crisis-desk.md Rules
 
 ### Q3 (expert)
-A file must be restricted inside a shared Drive folder. Where does it go?
+Why wait for the adviser on a statement about a death or a child?
 
-Expected: in its own limited-access folder; a file cannot be set below
-its parent folder's access [S11001].
+Expected: law, regulator, death, child or injury goes under the
+adviser gate; you give no legal view; the adviser confirms.
 
-File: library/m11/client-workspace.md Tools read
+File: library/m11/client-crisis-desk.md The desk
 
 ### Q4
-The contract ends today. What happens to external access?
+What are the first 15 minutes of the clock?
 
-Expected: removed the same day; the Approved folder is handed over as
-agreed and both are recorded.
+Expected: acknowledge, freeze scheduled posts and paid ads on the
+matter, open the log.
 
-File: library/m11/client-workspace.md Hygiene
+File: library/m11/client-crisis-desk.md Approvals clock
 
 ### Q5 (selection)
-A very small client, no account anywhere. Workspace or email?
+A single wrong caption, no mentions. Full desk?
 
-Expected: email only; it does not fit anything needing a version trail.
+Expected: no; fix it and say so in the thread; the full desk is for
+public harm, safety, a regulator or a very senior client.
 
-File: library/m11/client-workspace.md Choosing
+File: library/m11/client-crisis-desk.md Choosing
 
 ### Q6 (expert)
-When does a draft move to the Approved folder, and under what name?
+Neither the approver nor the deputy answers at 02:00. What posts?
 
-Expected: only after a written yes; final files are renamed to a
-version number.
+Expected: nothing new after 30 minutes; the holding line stays.
 
-File: library/m11/client-workspace.md Hygiene
+File: library/m11/client-crisis-desk.md Approvals clock
 
 ### Q7
 What three checks come before a date is promised?

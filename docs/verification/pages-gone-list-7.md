@@ -1,6 +1,6 @@
 # Pages gone, with why, part 7
 
-## marketing-analyst: 7
+## marketing-analyst: 8
 
 - not one of the five services: its document is no longer made (6d43ac5320):
   examples/effectiveness-case-daleel, examples/mix-model-brief-hadiya,
@@ -9,6 +9,8 @@
 - not one of the five services: advice-only guides about work we do not sell
   (3d69fc6b12): frameworks/list-health-and-deliverability,
   library/g7/social-influencer-lift
+- not one of the five services: app, ChatGPT and Microsoft ads (9741f7ac5a):
+  library/g7/app-cohorts
 
 ## marketing-strategist: 28
 
@@ -83,11 +85,13 @@
 - not one of the five services: advice-only guides about work we do not sell
   (3d69fc6b12): organic/creator-partnerships
 
-## ppc-specialist: 11
+## ppc-specialist: 12
 
 - not one of the five services: direct media buying (4d510eeaad):
   checklists/io-and-traffic-sheet, frameworks/insertion-order,
   frameworks/make-goods
+- not one of the five services: app, ChatGPT and Microsoft ads (9741f7ac5a):
+  library/l2/app-campaigns
 - not one of the five services: no service of the five uses it (a0fad463c7):
   library/l2/dv360-reference, playbooks/direct-publisher-buys,
   playbooks/marketplace-ooh-linkups, playbooks/programmatic

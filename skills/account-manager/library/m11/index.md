@@ -6,6 +6,8 @@ owner". Older files stay in [SKILL.md](../../SKILL.md).
 
 ## Methods
 
+- [Client crisis desk](client-crisis-desk.md): read when a public problem
+  needs a statement approved on a clock.
 - [Capacity and promising](capacity-promising.md): read before promising
   a date.
 - [Client workspace](client-workspace.md): read to set up a shared
@@ -16,6 +18,10 @@ owner". Older files stay in [SKILL.md](../../SKILL.md).
   report is set up or changed.
 - [Choosing the scope option](choosing-scope-option.md): read in a
   change request.
+
+## Playbook
+
+- [Run a client-side crisis desk](playbook-run-a-client-crisis-desk.md)
 
 ## Examples (invented)
 

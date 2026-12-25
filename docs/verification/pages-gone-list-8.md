@@ -173,3 +173,10 @@
   templates/sound-pass
 - moved or renamed: sound-design/tools (94% alike): tools
 - moved or renamed: sound-design/uae (89% alike): uae
+
+## studio-catalogue: 2
+
+- not one of the five services: map guide, confirmed by the lead (a06000b686):
+  geo
+- not one of the five services: puppet guide, confirmed by the lead
+  (3ca6f4477a): puppet

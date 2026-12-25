@@ -18,7 +18,7 @@
 - moved or renamed: account-manager/playbooks/service-orders (53% alike):
   playbooks/standalone-service-orders
 
-## app-marketing: 14
+## app-marketing: 18
 
 - agent gone (app-marketing); not one of the five services: email, outdoor,
   app and test knowledge (3e914c647c): SKILL, aso-keywords, deep-links,
@@ -27,6 +27,9 @@
   store-listing, store-review-privacy, uae-app-sectors
 - agent gone (app-marketing); not one of the five services: ad outlet we do
   not run (3d34dcdcf5): apple-ads
+- agent gone (app-marketing); not one of the five services: app, ChatGPT and
+  Microsoft ads (9741f7ac5a): attribution-partners, google-app-campaigns,
+  meta-app-promotion, skan-adattributionkit
 - agent gone (app-marketing); not one of the five services: app marketing,
   creator and film costings (221abffe0b): sources
 

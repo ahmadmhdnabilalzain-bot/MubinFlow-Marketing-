@@ -17,9 +17,9 @@ const cmFiles = ['posts-pins-and-starters', 'comment-section-tactics',
   'content-formats',
   'filter-lists-by-platform',
   'worked-examples'];
-const amFiles = ['capacity-promising',
+const amFiles = ['client-crisis-desk', 'capacity-promising',
   'client-workspace', 'choosing-by-client-type', 'choosing-report-format',
-  'choosing-scope-option',
+  'choosing-scope-option', 'playbook-run-a-client-crisis-desk',
   'worked-examples'];
 
 test('files exist, are linked from their index and under the cap', () => {
@@ -35,7 +35,8 @@ test('files exist, are linked from their index and under the cap', () => {
 
 test('method files carry a Choosing section', () => {
   const methods = [...cmFiles.slice(0, 4).map((f) => `${CM}/library/m11/${f}`),
-    ...amFiles.slice(0, 5).map((f) => `${AM}/library/m11/${f}`)];
+    ...amFiles.slice(0, 6).map((f) => `${AM}/library/m11/${f}`),
+    `${AM}/library/m11/playbook-run-a-client-crisis-desk`];
   for (const m of methods) {
     assert.match(read(`${m}.md`), /^## Choosing/m, m);
   }

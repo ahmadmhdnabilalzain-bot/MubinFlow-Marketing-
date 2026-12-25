@@ -659,44 +659,44 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2635,
-   "bytes": 14796864
+   "files": 2637,
+   "bytes": 14803577
   },
   "logo-and-identity/studies": {
-   "files": 2121,
-   "bytes": 10663410
+   "files": 2123,
+   "bytes": 10670123
   },
   "social-content/studies": {
-   "files": 2371,
-   "bytes": 12246760
+   "files": 2373,
+   "bytes": 12253473
   },
   "social-campaigns/studies": {
-   "files": 2466,
-   "bytes": 12746104
+   "files": 2468,
+   "bytes": 12752817
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327532
+   "bytes": 10327516
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5626533
+   "bytes": 5626517
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770265
+   "bytes": 9770249
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6062346
+   "bytes": 6062330
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9854712
+   "bytes": 9854696
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9569938
+   "bytes": 9569922
   },
   "website/order-steps": {
    "files": 54,
@@ -727,12 +727,12 @@
    "bytes": 275596
   },
   "pictures-and-video/studies": {
-   "files": 838,
-   "bytes": 4896774
+   "files": 840,
+   "bytes": 4903487
   },
   "seo-geo/studies": {
-   "files": 710,
-   "bytes": 4057672
+   "files": 712,
+   "bytes": 4064385
   },
   "social-content/rules": {
    "files": 33,
@@ -12223,9 +12223,9 @@
      "bad-news-recovery.md": [
       "Framework: bad news and service recovery",
       "Missed target, agency error, platform failure,...",
-      "f2af54ae14a768ba",
+      "8fda58517481cb4f",
       "craft",
-      6244
+      6228
      ],
      "bilingual-memo.md": [
       "Framework: bilingual decision memo (Arabic and...",
@@ -12505,6 +12505,13 @@
        "studies",
        2027
       ],
+      "client-crisis-desk.md": [
+       "The client-side crisis desk and the approvals c...",
+       "Use when a public problem on a client's account...",
+       "820b74179b264092",
+       "studies",
+       3738
+      ],
       "client-workspace.md": [
        "A shared client workspace: set-up, access and h...",
        "Use when a client needs one place to see briefs...",
@@ -12515,9 +12522,16 @@
       "index.md": [
        "Account craft, sixth wave: index (unit M11)",
        "Read this file to find the right method. Source...",
-       "4b9eb6ae853cca8f",
+       "3ec4439179e947c5",
        "studies",
-       833
+       1034
+      ],
+      "playbook-run-a-client-crisis-desk.md": [
+       "Playbook: run a client-side crisis desk",
+       "Verified: 2026-12-14",
+       "fd37ede3f60204a2",
+       "studies",
+       2774
       ],
       "worked-examples.md": [
        "Worked examples (invented businesses)",

@@ -102,12 +102,12 @@
   },
   {
    "id": "evals/account-manager/m11-questions.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "A file must be restricted inside a shared Drive folder. ",
-    "Where does it go? ⏎ script says refuse or cut scope, short ",
-    "by 18 h."
+    "script says refuse or cut scope, short by 18 h. ⏎ ",
+    "Expected: a smaller scope on that date or the full scope ",
+    "later; never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44052,6 +44052,24 @@
     "reports, and the agency must choose and set it up. Not for ",
     "the agency's ⏎ drafts for approval, delivered files, dated ",
     "reports. Never internal"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/account-manager/library/m11/playbook-run-a-client",
+    "-crisis-desk.md"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "the next update time; the fuller statement only when the ",
+    "facts are"
    ],
    "check": "review",
    "reasonKey": "guidance",

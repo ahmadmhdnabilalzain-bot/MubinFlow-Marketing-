@@ -171,9 +171,15 @@
 - not one of the five services: shoot, creator, print and email craft
   (5159e0215e): ugc-and-rights
 
-## web-developer: 3
+## web-developer: 7
 
 - repeats a page that stays: web-developer website-build (b3a89791b2):
   examples/clinic-landing-page-build, templates/landing-page-build
 - not one of the five services: shoot, creator, print and email craft
   (5159e0215e): frameworks/ab-test-hooks
+- not one of the five services: no drawn pictures, confirmed by the lead
+  (27276d5f46): templates/cap-shaders-starter/README,
+  templates/cap-shaders-starter/licence
+- not one of the five services: failed website starter, confirmed by the lead
+  (9769c3c594): templates/hero-glass-starter/LICENCE,
+  templates/hero-glass-starter/README

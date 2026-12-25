@@ -139,16 +139,12 @@
   "not one of the five services: ad outlet we do not run"
  ],
  "9741f7ac5a": [
-  "ask",
-  "ASK THE LEAD: app ads cut; a brief says they stay"
+  "ok",
+  "not one of the five services: app, ChatGPT and Microsoft ads"
  ],
  "c73415820b": [
   "ok",
   "not one of the five services: ad platform we do not run"
- ],
- "473a59a192": [
-  "ask",
-  "ASK THE LEAD: crisis desk cut; 5di keeps crisis watch"
  ],
  "190cb1fa40": [
   "ok",
@@ -204,20 +200,24 @@
   "email marketing: email campaigns"
  ],
  "a06000b686": [
-  "ask",
-  "ASK THE LEAD: generated guide cut, its code family stays"
+  "ok",
+  "not one of the five services: map guide, confirmed by the",
+  "lead"
  ],
  "3ca6f4477a": [
-  "ask",
-  "ASK THE LEAD: generated guide cut, its code family stays"
+  "ok",
+  "not one of the five services: puppet guide, confirmed by the",
+  "lead"
  ],
  "27276d5f46": [
-  "ask",
-  "ASK THE LEAD: starter cut, drawn pictures refused"
+  "ok",
+  "not one of the five services: no drawn pictures, confirmed",
+  "by the lead"
  ],
  "9769c3c594": [
-  "ask",
-  "ASK THE LEAD: starter cut, failed the build look check"
+  "ok",
+  "not one of the five services: failed website starter,",
+  "confirmed by the lead"
  ],
  "221abffe0b": [
   "ok",
