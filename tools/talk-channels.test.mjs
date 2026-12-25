@@ -67,6 +67,11 @@ test('a row with no confirmation is refused', () => {
     `${bad.channels[0].id}: no confirm`));
 });
 
+test('only the live onboarding talk goes up before round three', () => {
+  assert.deepEqual(LIST.channels.filter((r) => r.rounds !== undefined)
+    .map((r) => [r.id, r.rounds]), [['intake-watch', 1]]);
+});
+
 test('every channel on the list has its confirmation built', () => {
   assert.deepEqual(unbuilt(LIST, ROOT), []);
 });
@@ -75,9 +80,9 @@ test('each built tools channel, run for real, blocks, confirms and goes up',
   async () => {
     const rows = LIST.channels.filter((r) => r.road === 'tools' && r.built);
     assert.ok(rows.length > 0);
-    for (const { id } of rows) {
+    for (const { id, rounds } of rows) {
       const probe = (await import(probeFile(ROOT, id))).default;
-      assert.deepEqual(probeFaults(id, await probe()), []);
+      assert.deepEqual(probeFaults(id, await probe(), rounds), []);
     }
   });
 

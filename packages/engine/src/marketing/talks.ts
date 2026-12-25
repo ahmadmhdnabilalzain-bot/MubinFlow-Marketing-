@@ -122,3 +122,13 @@ export function marketingTalkRule(t: MarketingTalk, by: string,
   return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
     answer: text, answeredAt: at });
 }
+
+/** The talk goes up before its third round, where the client may not be
+ * kept waiting: the same ruler and the same end. */
+export function marketingTalkRaise(t: MarketingTalk): MarketingTalkMove {
+  if (t.state === "confirmed" || t.ruler !== undefined) {
+    return no("this talk has ended or has gone up");
+  }
+  return yes({ ...t, state: "open",
+    ruler: marketingTalkRuler(t.asker, t.to) });
+}

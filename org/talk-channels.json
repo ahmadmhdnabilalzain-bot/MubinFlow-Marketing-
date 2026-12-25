@@ -1,6 +1,13 @@
 {
  "v": 1,
  "gates": {
+  "ad-shown": [
+   "no ad is shown to the client while its talk is not confirmed"
+  ],
+  "app-reply": [
+   "a refused reply is never sent; order delivery and close refused while",
+   "the talk is not confirmed"
+  ],
   "app": [
    "task finish/submit/sign refused while the talk waits for the agent; order",
    "delivery and close refused while a talk is not confirmed"
@@ -689,6 +696,35 @@
     "packages/reader-panel/src/reader.ts",
     "packages/reader-panel/src/blind.ts"
    ]
+  },
+  {
+   "id": "ad-reading",
+   "road": "app",
+   "gate": "ad-shown",
+   "built": true,
+   "opener": "the blind reader of an ad",
+   "answerer": "the writer of the ad",
+   "confirm": "the reader reads the rewrite and passes it",
+   "sites": [
+    "packages/worker-service/src/ads-talk.ts",
+    "packages/worker-service/src/ads-preflight.ts",
+    "packages/host-prod/src/ads-maker.ts"
+   ]
+  },
+  {
+   "id": "intake-watch",
+   "road": "app",
+   "gate": "app-reply",
+   "built": true,
+   "rounds": 1,
+   "roundsWhy": "a client never waits for a disagreement between agents",
+   "opener": "the watch on the live chat",
+   "answerer": "the chat agent",
+   "confirm": "the watch passes the rewrite; refused again, both on the ruling",
+   "sites": [
+    "packages/marketing/src/marketing/services/intake-watch-talk.ts",
+    "packages/marketing/src/marketing/services/intake-chat-core.ts"
+   ]
   }
  ],
  "noTalk": [
@@ -799,7 +835,6 @@
     "(the client talk is out of this unit)"
    ],
    "files": [
-    "packages/host-prod/src/ads-maker.ts",
     "packages/host-prod/src/read-back-wiring.ts",
     "packages/host-prod/src/search-doors.ts",
     "packages/host-prod/src/search-facts.ts",
@@ -813,7 +848,6 @@
     "apps/web/src/server/open-question.ts",
     "apps/web/src/server/profile-node.ts",
     "packages/intake-reader/src/session.ts",
-    "packages/marketing/src/marketing/services/intake-chat-core.ts",
     "packages/marketing/src/marketing/services/intake-chat-profile.ts",
     "packages/marketing/src/marketing/services/intake-file.ts",
     "packages/marketing/src/marketing/services/scene-chat.ts",
@@ -878,7 +912,6 @@
     "packages/site-runtime/src/scroll/frame.ts",
     "packages/viewer-frames/src/prompt.ts",
     "packages/web-capture/src/walk-keep.ts",
-    "packages/worker-service/src/ads-preflight.ts",
     "packages/worker-service/src/figures-jobs.ts",
     "tools/lib/actions-scan.mjs",
     "tools/lib/client-questions.mjs",
