@@ -82,9 +82,7 @@ function parts(n, names) {
       if (['join', 'split', 'replace'].includes(n.callee.property?.name)) {
         return [n.callee.object];
       }
-      // a lone small word handed to a call names a field: it is not said
-      return [...own(n.callee.name), ...n.arguments.filter((a) =>
-        !(a.type === 'StringLiteral' && /^[a-z-]+$/.test(a.value)))];
+      return [...own(n.callee.name), ...n.arguments];
     case 'ArrowFunctionExpression': case 'FunctionExpression':
       return [n.body];
     case 'BlockStatement': return returns(n);
@@ -142,9 +140,6 @@ const WRAPS = ['AwaitExpression', 'ArrowFunctionExpression',
 function dropped(up) {
   for (let i = up.length - 1; i >= 0; i -= 1) {
     if (up[i].type === 'ExpressionStatement') return true;
-    // handed to another call, it is read; a thunk handed over is not
-    if (up[i].type === 'CallExpression' && up[i + 1]
-      && up[i + 1].type !== 'ArrowFunctionExpression') return false;
     if (!WRAPS.includes(up[i].type)) return false;
     // a function with a name hands its value to whoever calls it
     if (up[i].type === 'ArrowFunctionExpression'

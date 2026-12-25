@@ -35,9 +35,9 @@ export function panelRuler(session: ModelSession, model: string,
     return r.value;
   };
   return {
-    rule: async (t) => (await call(t.ruler!, "A reader and the writer did "
-      + "not agree on a piece; it stays held. Say in two sentences what "
-      + "happens to it.", t, Words)).words,
+    rule: async (t) => ({ stands: false, words: (await call(t.ruler!,
+      "A reader and the writer did not agree on a piece; it stays held. "
+      + "Say in two sentences what happens to it.", t, Words)).words }),
     have: (who, t) => call(who, "Your manager has ruled and the ruling is "
       + "final. Set confirmed to true only if you have it and accept it, "
       + "and say in one line in words what you now do.", t, Have),

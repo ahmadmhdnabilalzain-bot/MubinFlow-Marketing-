@@ -3,12 +3,12 @@
 // answers the notes and takes out what it agrees to, and the senior's
 // next verdict on that set is its confirmation. No count of returns
 // decides anything: the engine's three rounds and ruling do.
-import { marketingTalkOpen, type MarketingTalk }
-  from "@payroll/engine/marketing";
+import { marketingTalkActed, marketingTalkDue, marketingTalkOpen,
+  type MarketingTalk } from "@payroll/engine/marketing";
 import { ownWords } from "./own-words";
 import type { Reply, Rules, SearchOrder, SearchPorts } from "./search-order";
 import type { Approval, ChangeSet } from "./search-set";
-import { runTalk, unconfirmed } from "./talk-run";
+import { askedOf, runTalk, unconfirmed } from "./talk-run";
 
 const MAKER = "seo-specialist";
 
@@ -53,12 +53,29 @@ async function verdictOfSeat(o: SearchOrder, p: SearchPorts, seat: string,
   return a;
 }
 
-/** Changes the set as a seat's answer says and gives its words. */
-async function took(o: SearchOrder, who: string,
-  reply: () => Promise<Reply>) {
-  const { words, drop } = await ownWords(reply, (x) => x.words, who);
-  o.set = without(o.set as ChangeSet, drop);
-  return words;
+/** Changes the set as a seat's answer says, where it says anything. */
+async function took<T extends Reply>(o: SearchOrder,
+  reply: () => Promise<T>): Promise<T> {
+  const got = await reply();
+  if (got.words.trim()) o.set = without(o.set as ChangeSet, got.drop);
+  return got;
+}
+
+/** The ruling said the set does not stand: the maker acts on it before
+ * anything is approved. */
+async function actOn(o: SearchOrder, p: SearchPorts, t: MarketingTalk,
+  at: string): Promise<void> {
+  const i = o.talks!.findIndex((x) => x.id === t.id);
+  const file = async (next: MarketingTalk) => { o.talks![i] = next; };
+  const a = await askedOf(t, MAKER, () => took(o, () => door(p.answer,
+    "act on a ruling").call(p, o.set as ChangeSet, t.answer!)),
+  (x) => x.words, () => at, file).catch((e: Error) => {
+    throw new Error(`talk ${t.id} is held: the ruling is not acted on: ${
+      e.message}`);
+  });
+  const moved = marketingTalkActed(a.talk, { words: a.got.words }, at);
+  if (!moved.ok) throw new Error(moved.why);
+  await file(moved.talk);
 }
 
 /** What the seat itself said of the set; a coded gate says nothing. */
@@ -82,16 +99,19 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
   const set = () => o.set as ChangeSet;
   const talk = await runTalk(o.talks ??= [], start(o, r, notes.join(" ")), {
     read: async (t) => {
-      last = await ownWords(() => verdictOfSeat(o, p, r.seat, t), said,
-        r.seat);
+      last = await verdictOfSeat(o, p, r.seat, t);
       return { settled: last.verdict === "approved", words: said(last) };
     },
-    again: (open) => took(o, MAKER, () => door(p.answer, "answer the notes")
-      .call(p, set(), open)),
-    rule: (t) => took(o, t.ruler!, () => door(p.rule, "rule")
-      .call(p, set(), t)),
+    again: async (open) => (await took(o, () => door(p.answer,
+      "answer the notes").call(p, set(), open))).words,
+    rule: async (t) => {
+      const got = await took(o, () => door(p.rule, "rule")
+        .call(p, set(), t));
+      return { stands: got.stands, words: got.words };
+    },
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
   }, () => at);
+  if (marketingTalkDue(talk)) await actOn(o, p, talk, at);
   (o.set as ChangeSet).approval = { seat: talk.ruler ?? r.seat,
     verdict: "approved", at, notes: talk.ruler
       ? [talk.answer!] : last?.notes ?? [talk.turns!.at(-1)!.text] };

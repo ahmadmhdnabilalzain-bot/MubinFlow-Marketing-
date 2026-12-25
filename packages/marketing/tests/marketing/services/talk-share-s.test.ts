@@ -146,9 +146,32 @@ describe("support: a matter passed up is confirmed back", () => {
     expect(await hold(x.r)).toContain(t.id);
     expect(await lost(x.r, t.id, t.asker)).toEqual([t.asker]);
   });
-  it("tells it too when the matter goes to management", async () => {
-    const x = await supportTalk(false);
-    expect((await only(x.r, "support")).answer).toContain("management");
+  const spoken = (t: { turns?: { kind: string; text: string }[]
+    | undefined }) => (t.turns ?? []).filter((x) => x.kind !== "event");
+  it("to management: the answer is the seat's draft, not the code's line",
+    async () => {
+      const x = await supportTalk(false);
+      const t = await only(x.r, "support");
+      expect(spoken(t).map((u) => u.text))
+        .toEqual(["We have sent it again."]);
+    });
+  it("files no answer for a seat that drafted nothing", async () => {
+    const x = await supportTalk(true, async (a) => a.round === 1
+      ? { ok: true, en: "Passing it up.", ar: "أرفعه.", settled: false }
+      : { ok: false, code: "over-cap", message: "over its cap" });
+    for (let day = 7; day < 12; day += 1) {
+      await marketingAnswerSupport({ ...x.env,
+        now: () => `2026-12-${String(day).padStart(2, "0")}T09:00:00.000Z` },
+      async () => ({ ok: false, code: "over-cap", message: "over" }));
+    }
+    const t = await only(x.r, "support");
+    expect(spoken(t)).toEqual([]);
+    expect(t.state).toBe("open");
+    // the order holds, and the account manager is told once
+    expect(await hold(x.r)).toContain(t.id);
+    const got = await x.r.ports.store.list(CLIENT, "alarm");
+    expect(got.ok && got.records.map((a) => [a.record.kind,
+      a.record.owner])).toEqual([["talk-held", "account-manager"]]);
   });
   it("tells it once, and only after a matter is passed up", async () => {
     const x = await supportTalk();

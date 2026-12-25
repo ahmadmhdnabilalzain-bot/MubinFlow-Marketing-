@@ -1,41 +1,11 @@
 // Nothing on the team's queue waits for a person (LEDGER 4er): a senior
 // seat decides each open matter and acts, and passes it up when it
 // cannot.
-import { marketingMemoryStore, marketingTalkHold }
-  from "@payroll/marketing/marketing";
-import { memoryRecords, queuedMessages }
-  from "@payroll/marketing-worker-service";
+import { marketingTalkHold } from "@payroll/marketing/marketing";
+import { queuedMessages } from "@payroll/marketing-worker-service";
 import { describe, expect, it } from "vitest";
 import { decideMatters, type DecideDeps } from "../src/team-decide";
-import { listQueue } from "../src/team-queue";
-
-const AT = "2026-12-24T10:00:00.000Z";
-const say = (act: string, more: object = {}) =>
-  JSON.stringify({ act, words: "the record shows it", ...more });
-const yes = JSON.stringify({ settled: true, words: "that settles it" });
-const EN = "Your website is taking longer. We are trying again now.";
-const AR = "يستغرق موقعكم وقتاً أطول. نحاول مرة أخرى الآن.";
-
-async function rig(answers: Record<string, string>,
-  kind = "launch-stuck", raiser?: string) {
-  const records = memoryRecords(), asked: string[] = [];
-  const retried: string[] = [], owner: string[][] = [];
-  await records.put("senior-queue", "cafe/launch/J1", { client: "cafe",
-    order: "J1", kind, at: AT, status: "open", reasons: ["failed"],
-    ...raiser ? { seat: raiser } : {} });
-  const store = marketingMemoryStore();
-  const d: DecideDeps = { records, at: AT, store,
-    seat: async () => async (a) => {
-      asked.push(a.seat);
-      return { text: answers[a.seat] ?? "I cannot say" };
-    },
-    retry: (c, j) => retried.push(`${c}/${j}`) > 0,
-    host: { ports: { notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }) } } } as never,
-    owner: async (_c, about) => void owner.push(about) };
-  return { d, records, store, asked, retried, owner,
-    item: async () => (await listQueue(records))[0]! };
-}
+import { AR, EN, rig, say, yes } from "./team-kit";
 
 describe("a waiting matter is decided by a seat", () => {
   it("the account manager acts, once, and the page shows it", async () => {

@@ -15,6 +15,7 @@ import {
 import type { MarketingNotify } from "../ports/notify";
 import type { MarketingStore } from "../ports/store";
 import { marketingKeyedId } from "./common";
+import { marketingTalkHeldAlarm } from "./talks-held";
 import { marketingTalkPeriod, marketingTalkTell } from "./talks-s";
 
 /** What a seat is asked to settle. */
@@ -125,7 +126,7 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
       : null;
     if (text && !await queue(env, e, id, text)) { out.failed += 1; return; }
     if (text && round > 1
-      && !await back(env, e, seat, `I answered it: ${text.en}`)) {
+      && !await back(env, e, seat, text.en)) {
       out.failed += 1;
       return;
     }
@@ -150,15 +151,19 @@ const queue = async (env: Env, e: MarketingSupportEntry, id: string,
 };
 
 /** What the seat above did, told to the seat that passed the matter.
- * Written before the last reply record, so a failed pass tells it. */
+ * Where it drafted nothing, no answer is filed and the question stays
+ * open. Written before the last reply record, so a failed pass tells
+ * it. */
 async function back(env: Env, e: MarketingSupportEntry, seat: string,
-  answered: string): Promise<boolean> {
+  answered: string | undefined): Promise<boolean> {
   const now = env.now();
   const r = await marketingTalkTell(env.store, {
     id: marketingKeyedId("talk-support", e.client, e.id), client: e.client,
     channel: "support", opener: e.seat, to: seat, answered,
-    question: `I passed the support matter "${e.matter}" (entry ${e.id}) `
-      + "up to you." },
+    // what happened, and nobody's speech
+    event: "answerer",
+    question: `The support matter "${e.matter}" (entry ${e.id}) was `
+      + "passed up." },
   { now, period: await marketingTalkPeriod(env.store, e.client, now) });
   return r.ok;
 }
@@ -174,8 +179,14 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
     ar: line(`${d ? `${line(d.ar)} ` : ""}${ml.ar}`) };
   const id = `reply-${e.id}-r${round}`;
   if (!await queue(env, e, id, text)) { out.failed += 1; return; }
-  if (round > 1 && !await back(env, e, seat,
-    `It is with management. The client was told: ${text.en}`)) {
+  // the seat's draft only: the management line is the code's, for the client
+  if (round > 1 && !await back(env, e, seat, d ? line(d.en) : undefined)) {
+    out.failed += 1;
+    return;
+  }
+  // passed up and nothing drafted: the talk stays open and holds
+  if (round > 1 && !d && !await marketingTalkHeldAlarm(env.store, e.client,
+    e.id, `support entry ${e.id}: ${seat} drafted nothing`, env.now())) {
     out.failed += 1;
     return;
   }
