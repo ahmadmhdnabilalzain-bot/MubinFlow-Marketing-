@@ -1,8 +1,21 @@
 // What is never listed as unused: the owner's words, the spend records,
 // knowledge pages and what org/kept-by-owner.json names (5dm, 5do).
-const ALWAYS = /^(spend\/|LEDGER\.md$|docs\/history\/|docs\/ledger\/|skills\/)/;
+const ALWAYS = new RegExp(['^spend/', '^LEDGER\\.md$', '^docs/history/',
+  '^docs/ledger/', '^docs/owner', '^skills/', '(^|/)migrations?/',
+  '\\.sql$', '^docs/briefs/site-v3-client/screens/'
+    + '(insurance-brokers|projects)/', '^org/sector-bar\\.json$',
+  '^skills/taste/library/sector-bars', '^lab/sector-bar-',
+  '^docs/handover/2026-12-23-study\\.md$'].join('|'));
+const LICENCE = /(^|\/)(LICEN[CS]E|NOTICE|COPYING|THIRD-PARTY|OFL)[^/]*$/i;
 
-export function keptOf(repo, unused) {
+/** A licence stays while something beside or below it is used. */
+const licenceFor = (p, used) => {
+  if (!LICENCE.test(p)) return false;
+  const dir = p.slice(0, p.lastIndexOf('/') + 1);
+  return dir !== '' && used.some((u) => u.startsWith(dir));
+};
+
+export function keptOf(repo, unused, used = []) {
   const file = 'org/kept-by-owner.json';
   const list = repo.files.has(file) ? JSON.parse(repo.read(file)) : {};
   const named = new Set();
@@ -13,5 +26,5 @@ export function keptOf(repo, unused) {
   }
   const folders = Object.keys(list.folders ?? {});
   return new Set(unused.filter((p) => ALWAYS.test(p) || named.has(p)
-    || folders.some((d) => p.startsWith(`${d}/`))));
+    || licenceFor(p, used) || folders.some((d) => p.startsWith(`${d}/`))));
 }

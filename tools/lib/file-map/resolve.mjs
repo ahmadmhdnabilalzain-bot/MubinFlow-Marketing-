@@ -50,8 +50,10 @@ const basesOf = (repo, from, value) => {
     return [P.join(web, value), P.join('apps/web/public', value)];
   }
   const out = [P.join(P.dirname(from), value)];
+  // "./x" in a script held as a string is from the root it runs in
+  if (!value.startsWith('..')) out.push(P.normalize(value));
   if (!value.startsWith('.')) {
-    out.push(P.normalize(value), P.join(packageDir(repo, from), value));
+    out.push(P.join(packageDir(repo, from), value));
   }
   return out;
 };

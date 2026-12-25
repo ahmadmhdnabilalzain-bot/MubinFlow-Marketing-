@@ -7,9 +7,9 @@ import { mapOf } from './lib/file-map/walk.mjs';
 import { waitingText } from './lib/file-map/report.mjs';
 import { newlyUnused, waitingOf } from './lib/file-map/waiting.mjs';
 
-const run = (files, roots = ['src/main.ts']) => mapOf(
+const run = (files, roots = ['src/main.ts'], ruled = {}) => mapOf(
   repoOf(Object.keys(files), (p) => files[p]),
-  [{ part: 'app', files: roots }]);
+  [{ part: 'app', files: roots }], ruled);
 const tier = (m, p) => m.files.get(p)?.tier ?? 'unused';
 
 test('imports are followed; a file only its test uses is unused', () => {
@@ -61,13 +61,41 @@ test('what cannot be followed is listed with its place', () => {
   assert.deepEqual(m.unfollowed, ['src/main.ts:2']);
 });
 
-test('a record or a folder name holds a file only weakly', () => {
-  const m = run({ 'src/main.ts':
-    'load("org/register.json"); walk("docs/shots");',
-  'org/register.json': '{"proof":"docs/proof.md"}', 'docs/proof.md': '',
-  'docs/shots/one.png': '' });
-  assert.equal(tier(m, 'docs/proof.md'), 'record');
-  assert.equal(tier(m, 'docs/shots/one.png'), 'folder');
+test('a record, or a folder holding itself, is no use', () => {
+  const m = run({ 'src/main.ts': 'load("org/register.json");',
+    'org/register.json': '{"proof":"docs/proof.md"}', 'docs/proof.md': '',
+    'lab/x/build.mjs': 'walk("lab/x");', 'lab/x/one.png': '' },
+  ['src/main.ts', 'lab/x/build.mjs']);
+  assert.equal(tier(m, 'docs/proof.md'), 'unused');
+  assert.equal(tier(m, 'lab/x/one.png'), 'unused');
+});
+
+test('a folder that used code names is not decided until ruled', () => {
+  const files = { 'src/main.ts': 'walk("docs/shots");',
+    'docs/shots/one.png': '', 'docs/shots/two.txt': '' };
+  const open = run(files);
+  assert.equal(tier(open, 'docs/shots/one.png'), 'unused');
+  assert.deepEqual([...open.undecided.keys()].sort(),
+    ['docs/shots/one.png', 'docs/shots/two.txt']);
+  const ruled = run(files, ['src/main.ts'],
+    { 'src/main.ts': { opens: ['docs/shots/*.png'] } });
+  assert.equal(tier(ruled, 'docs/shots/one.png'), 'direct');
+  assert.equal(tier(ruled, 'docs/shots/two.txt'), 'unused');
+  assert.equal(ruled.undecided.size, 0);
+});
+
+test('a list only names: nothing it writes down is used', () => {
+  const m = run({ 'src/main.ts': 'import { L } from "./list";',
+    'src/list.ts': 'export const L = ["tools/old.mjs"];',
+    'tools/old.mjs': '' }, ['src/main.ts'], { 'src/list.ts': { list: true } });
+  assert.equal(tier(m, 'src/list.ts'), 'direct');
+  assert.equal(tier(m, 'tools/old.mjs'), 'unused');
+});
+
+test('each used file says the first road that reaches it', () => {
+  const m = run({ 'src/main.ts': 'import "./a";', 'src/a.ts': '' });
+  assert.equal(m.files.get('src/a.ts').via, 'src/main.ts');
+  assert.equal(m.files.get('src/main.ts').via, 'app');
 });
 
 test('an agent file gives its packs and the tools it names', () => {
@@ -91,22 +119,117 @@ test('a check follows npm scripts, not the test globs in them', () => {
   assert.equal(tier(m, 'tools/dead.test.mjs'), 'unused');
 });
 
-test('each file says which part reaches it', () => {
+test('the first starting point wins', () => {
   const m = mapOf(repoOf(['a.ts', 'b.ts', 'c.ts'],
     (p) => (p === 'c.ts' ? '' : 'import "./c";')),
   [{ part: 'ads', files: ['a.ts'] }, { part: 'search', files: ['b.ts'] }]);
-  assert.deepEqual([...m.files.get('c.ts').parts.keys()],
-    ['ads', 'search']);
+  assert.equal(m.files.get('c.ts').via, 'a.ts');
 });
 
-test('a pattern that names no file holds only as a folder does', () => {
+test('a pattern that names no file is not decided', () => {
   const m = run({ 'src/main.ts': 'load(join(ROOT, "tools", "lib", n));',
     'tools/lib/x.mjs': '' });
-  assert.equal(tier(m, 'tools/lib/x.mjs'), 'folder');
+  assert.ok(m.undecided.has('tools/lib/x.mjs'));
 });
 
 test('the build fails for a new unused file, not for a waiting one', () => {
   const list = waitingOf(waitingText(['a/old.ts', 'root.md']));
   assert.deepEqual(newlyUnused(['a/old.ts', 'root.md', 'a/new.ts'], list),
     ['a/new.ts']);
+});
+
+test('a manifest that code reads and opens is followed', () => {
+  const files = { 'src/main.ts': 'load("org/pool.json");',
+    'org/pool.json': '{"path":"docs/page.md"}', 'docs/page.md': '' };
+  assert.equal(tier(run(files), 'docs/page.md'), 'unused');
+  const m = run(files, ['src/main.ts'], { 'org/pool.json': { follow: true } });
+  assert.equal(tier(m, 'docs/page.md'), 'direct');
+});
+
+test('a test goes when a helper of it leans on unused code', () => {
+  const m = run({ 'src/main.ts': 'import "./a";', 'src/a.ts': '',
+    'src/old.ts': 'export const o = 1;',
+    'tests/kit.ts': 'import "../src/old";',
+    'tests/old.test.ts': 'import "./kit";',
+    'src/fixtures.ts': 'export const f = 1;',
+    'src/a.test.ts': 'import "./a"; import "./fixtures";',
+    'tests/names.test.ts': 'load("../tests/old.test.ts");' });
+  assert.equal(tier(m, 'tests/old.test.ts'), 'unused');
+  assert.equal(tier(m, 'tests/kit.ts'), 'unused');
+  assert.equal(tier(m, 'src/a.test.ts'), 'test');
+  assert.equal(tier(m, 'src/fixtures.ts'), 'test');
+});
+
+test('a script held in a string names files from the root', () => {
+  const m = run({ 'tools/lib/a.mjs':
+    'const S = `await import("./packages/p/m.ts") `;',
+  'packages/p/m.ts': '' }, ['tools/lib/a.mjs']);
+  assert.equal(tier(m, 'packages/p/m.ts'), 'direct');
+});
+
+test('a ruling for a folder covers every record in it', () => {
+  const m = run({ 'src/main.ts': 'const d = "org/acc/a.json";',
+    'org/acc/a.json': '{"live":"docs/proof.txt"}', 'docs/proof.txt': '' },
+  ['src/main.ts'], { 'org/acc/**': { follow: true } });
+  assert.equal(tier(m, 'docs/proof.txt'), 'direct');
+});
+
+test('a followed record brings the files it names, not folders', () => {
+  const m = run({ 'src/main.ts': 'const d = "org/r.json";',
+    'org/r.json': '{"live":"docs/proof.txt","area":"docs/old/"}',
+    'docs/proof.txt': '', 'docs/old/x.txt': '' },
+  ['src/main.ts'], { 'org/r.json': { follow: true } });
+  assert.equal(tier(m, 'docs/proof.txt'), 'direct');
+  assert.notEqual(tier(m, 'docs/old/x.txt'), 'direct');
+});
+
+test('declarations stay with their script or reference line', () => {
+  const m = run({ 'src/main.ts':
+    '/// <reference path="./g.d.ts" />\nimport "./c.js";',
+  'src/g.d.ts': '', 'src/c.js': '', 'src/c.d.ts': '' });
+  assert.equal(tier(m, 'src/g.d.ts'), 'direct');
+  assert.equal(tier(m, 'src/c.d.ts'), 'direct');
+});
+
+test('what used code imports is used, a test folder or not', () => {
+  const m = run({ 'src/main.ts': 'import "../tests/harness";',
+    'tests/harness.ts': '' });
+  assert.equal(tier(m, 'tests/harness.ts'), 'direct');
+});
+
+test('what an undecided file imports is not unused', () => {
+  const m = run({ 'src/main.ts': 'const d = `el/${k}`;',
+    'el/a.ts': 'import "../lib/b";', 'lib/b.ts': '' });
+  assert.ok(!m.unused.includes('lib/b.ts'));
+});
+
+test('a re-export nobody asks for is tied to its line, not unused', () => {
+  const m = run({ 'src/main.ts': 'import { a } from "./all";',
+    'src/all.ts': 'export { a } from "./a";\nexport { b } from "./b";',
+    'src/a.ts': 'export const a = 1;', 'src/b.ts': 'import "./c";',
+    'src/c.ts': '' });
+  assert.equal(m.undecided.get('src/b.ts'), 'barrel line');
+  assert.ok(!m.unused.includes('src/c.ts'));
+});
+
+test('a document naming a file does not bring package settings', () => {
+  const m = run({ 'src/main.ts': 'const d = "packages/p/PROOF.md";',
+    'packages/p/PROOF.md': '', 'packages/p/package.json': '{}' });
+  assert.equal(tier(m, 'packages/p/PROOF.md'), 'direct');
+  assert.equal(tier(m, 'packages/p/package.json'), 'unused');
+});
+
+test('a fixture script a kept suite runs stays with the suite', () => {
+  const m = run({ 'src/main.ts': 'import "./a";', 'src/a.ts': '',
+    'src/a.test.ts':
+      'import "./a"; spawn(`src/fixtures/child.mjs`);',
+    'src/fixtures/child.mjs': 'import "../a";' });
+  assert.equal(tier(m, 'src/fixtures/child.mjs'), 'test');
+});
+
+test('a suite named after an unused script goes with it', () => {
+  const m = run({ 'src/main.ts': 'import "./a";', 'src/a.ts': '',
+    'tools/x.mjs': '',
+    'tools/x.test.mjs': 'import "../src/a"; spawn("tools/x.mjs");' });
+  assert.equal(tier(m, 'tools/x.test.mjs'), 'unused');
 });

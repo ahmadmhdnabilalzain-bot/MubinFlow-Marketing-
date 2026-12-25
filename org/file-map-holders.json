@@ -1,0 +1,112 @@
+{
+ "note": [
+  "Rulings on code that names paths (lead, 25 December 2026). A list",
+  "only names: nothing in it is used. An opener loads the files named."
+ ],
+ "holders": {
+  "tools/lib/seo-geo-stage.mjs": {"opens": ["site-v2/src/**"]},
+  "org/knowledge-pool.json": {"follow": true},
+  "tools/flow-map.mjs": {"opens": [
+   "tools/approvals-live.mjs",
+   "tools/asset-3d.mjs",
+   "tools/client-memory-dry-run.mjs",
+   "tools/concept-distinct.mjs",
+   "tools/concept-gates.mjs",
+   "tools/converge-replay.mjs",
+   "tools/create-pass.mjs",
+   "tools/handover-scenario.mjs",
+   "tools/retrieval-live.mjs",
+   "tools/site-build-run.mjs",
+   "tools/social-order-scenario.mjs",
+   "tools/order-margin.mjs"]},
+  "org/acceptance/**": {"follow": true},
+  "docs/link/scheduler.md": {"opens": ["tools/scheduler-tick.mjs"]},
+  "org/workflow-gaps.json": {"follow": true},
+  "tools/pool-proof.mjs": {"list": true},
+  "tools/captions-live.mjs": {"list": true},
+  "tools/lib/practice-gate.mjs": {"list": true},
+  "tools/lib/group-line.mjs": {"opens": ["org/client-arabic/**"]},
+  "tools/lib/five-services.mjs": {"list": true},
+  "tools/lib/arabic-scope.mjs": {"list": true},
+  "tools/lib/pool-leftout.mjs": {"list": true},
+  "tools/lib/no-person-waits.mjs": {"list": true},
+  "tools/lib/flow-map-reqs.mjs": {"list": true},
+  "tools/lib/owner-noes-services.mjs": {"list": true},
+  "tools/lib/rules-register-sources.mjs": {"list": true},
+  "tools/pool-exam.mjs": {"list": true},
+  "tools/web-rebuild-lab.mjs": {"list": true},
+  "tools/sound-library.mjs": {"list": true},
+  "tools/effects-imagery.mjs": {"list": true},
+  "tools/card-art.mjs": {"list": true},
+  "tools/app-art.mjs": {"list": true},
+  "tools/texture-pack.mjs": {"list": true},
+  "tools/template-art.mjs": {"list": true},
+  "tools/lib/pool-page.mjs": {"list": true},
+  "apps/web/scripts/measure-picture-tokens.ts": {"list": true},
+  "lab/w-rules-u06/faults.mjs": {"list": true},
+  "packages/attribution/src/types.ts": {"list": true},
+  "packages/host-file/src/folder.ts": {"list": true},
+  "tools/lib/references.mjs": {"opens": ["lab/*/*.sha256"]},
+  "tools/lib/own-site-fixture.mjs": {"opens": ["jobs/fixtures-own-site/**"]},
+  "tools/w-makers-live.mjs": {"opens": ["site-v2/public/brand/*"]},
+  "packages/site-editor/src/order-export.ts": {"opens": [
+   "packages/site-shaders/demo/**"]},
+  "tools/lib/social-genfilm-bed.mjs": {"opens": [
+   "tools/assets/beds/library/*"]},
+  "tools/lib/pool-map.mjs": {"opens": [
+   "docs/standards/**",
+   "docs/research/**",
+   "docs/benchmarks/**"]},
+  "packages/logo-library/src/type.ts": {"opens": [
+   "packages/logo-library/fonts/**",
+   "packages/brand-kit/fonts/**"]},
+  "packages/brand-kit/src/fonts.ts": {"opens": ["packages/brand-kit/fonts/**"]},
+  "packages/business-kit/src/takumi.ts": {"opens": [
+   "packages/brand-kit/fonts/**"]},
+  "packages/social-templates/src/fonts.ts": {"opens": [
+   "packages/social-templates/fonts/*"]},
+  "packages/image-score/src/run.ts": {"opens": ["packages/image-score/py/*"]},
+  "packages/arabic-nlp/src/run.ts": {"opens": ["packages/arabic-nlp/py/*"]},
+  "tools/lib/social-motion-after.mjs": {"opens": [
+   "packages/studio/compositions/**",
+   "packages/studio/kit/**",
+   "packages/studio/three-d/**",
+   "packages/studio/src/titles/fonts/*"]},
+  "tools/lib/element-library.mjs": {"opens": ["org/element-library/**"]},
+  "tools/lib/owner-noes.mjs": {"opens": ["org/owner-noes/**"]},
+  "tools/lib/floor-mend.mjs": {"opens": ["org/settled/**"]},
+  "tools/lib/guide-coverage.mjs": {"opens": ["org/guide-coverage/**"]},
+  "tools/lib/pool-scope-allow.mjs": {"opens": ["org/pool-scope-allow/*"]},
+  "tools/lib/owner-path.mjs": {"opens": ["org/ledger-map/*"]},
+  "tools/lib/leaders-standard.mjs": {"opens": ["org/leaders/*"]},
+  "tools/lib/context.mjs": {"opens": ["evals/**"]},
+  "tools/lib/socpack-4un.mjs": {"opens": ["evals/**"]},
+  "tools/lib/visual-floor.mjs": {"opens": ["lab/owner-captures/**"]},
+  "tools/done-gate.mjs": {"opens": ["org/acceptance/**"]},
+  ".github/workflows/check.yml": {"opens": ["knowledge-index/*"]},
+  ".github/workflows/gpu-studio-image.yml": {"opens": [
+   "engines/gpu-studio/**",
+   "packages/studio/three-d/assets/**"]},
+  ".github/workflows/blender-image.yml": {"opens": [
+   "engines/blender-image/**"]},
+  "packages/library-mcp/src/open-source.ts": {"opens": [
+   "packages/library-mcp/plugin/**"]},
+  "tools/lib/library-door.mjs": {"opens": [
+   "jobs/internal/INT-mubinflow-ae-site/**"]},
+  "apps/web/src/server/release-load.ts": {"opens": ["apps/web/src/fonts/*"]},
+  "packages/ui-library/src/specs/gallery.tsx": {"opens": [
+   "packages/ui-library/gallery/fonts/*"]},
+  "tools/lib/live-run-exec.mjs": {"list": true},
+  "tools/lib/own-module.mjs": {"list": true},
+  "tools/lib/horizonx-catalogue.mjs": {"opens": ["lab/w-hx-*/*.sha256"]},
+  "tools/lib/pool-ingest-place.mjs": {"opens": ["docs/references/**"]},
+  "tools/lib/pool-seed.mjs": {"opens": ["docs/references/**"]},
+  "tools/clean-pool-pictures.mjs": {"opens": ["clean-pool/websites/**"]},
+  "tools/lib/verdict-void-rows.mjs": {"opens": ["lab/w-gap-mcp/*verdicts/*"]},
+  "packages/domain-connect/src/cli-guide.ts": {"opens": [
+   "packages/domain-connect/screens/**"]},
+  "tools/lib/logo-rows.mjs": {"opens": ["lab/w-gap-logos/verdicts*/*"]},
+  "tools/lib/site-build-standin.mjs": {"opens": [
+   "docs/briefs/site-v3-client/**"]}
+ }
+}

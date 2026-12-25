@@ -1,5 +1,36 @@
 # Unused: jobs (2)
 
+## jobs/mubinflow-social-1/records/social-acts
+2 files, 0.0 MB.
+Was: no description; .json
+mubinflow-social-1_2Fmubinflow-social-1_2F1797946789213-0001.json,
+mubinflow-social-1_2Fmubinflow-social-1_2F1797966048642-0001.json
+
+## jobs/mubinflow-social-1/records/social-brand
+1 files, 0.0 MB.
+Was: no description; .json
+mubinflow-social-1_2Fmubinflow-social-1.json
+
+## jobs/mubinflow-social-1/records/social-facts
+1 files, 0.0 MB.
+Was: no description; .json
+mubinflow-social-1_2Fmubinflow-social-1.json
+
+## jobs/mubinflow-social-1/records/social-order
+1 files, 0.0 MB.
+Was: no description; .json
+mubinflow-social-1_2Fmubinflow-social-1.json
+
+## jobs/mubinflow-social-1/work/client-memory/mubinflow-social-1
+1 files, 0.0 MB.
+Was: no description; .json
+client-record.json
+
+## jobs/mubinflow-social-1/work/jobs/internal/INT-social-mubinflow-social-1/cast
+3 files, 2.7 MB.
+Was: no description; .png .json
+face.png, full.png, person.json
+
 ## jobs/mubinflow-social-1/work/jobs/internal/INT-social-mubinflow-social-1/lift
 71 files, 0.0 MB.
 Was: no description; .json

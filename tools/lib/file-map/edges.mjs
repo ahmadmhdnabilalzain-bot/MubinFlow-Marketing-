@@ -56,12 +56,14 @@ function named(repo, from, values, strength, out) {
     const hit = resolvePath(repo, from, value);
     for (const to of hit.files ?? []) out.push({ to, strength });
     for (const to of hit.loose ?? []) {
-      out.push({ to, strength: Math.max(strength, FOLDER) });
+      out.push({ to, strength: Math.max(strength, FOLDER), loose: true });
     }
     if (!hit.folder) continue;
     const given = guide && hit.folder.startsWith('skills/');
     const s = given ? strength : Math.max(strength, FOLDER);
-    for (const to of repo.under(hit.folder)) out.push({ to, strength: s });
+    for (const to of repo.under(hit.folder)) {
+      out.push({ to, strength: s, loose: true });
+    }
   }
 }
 
@@ -78,6 +80,10 @@ function codeEdges(repo, file, text) {
     for (const to of scripts(repo, file, s)) {
       out.push({ to, strength: DIRECT });
     }
+  }
+  for (const m of text.matchAll(/^\/\/\/ *<reference path="([^"]+)"/gm)) {
+    const to = resolveImport(repo, file, `./${m[1].replace(/^\.\//, '')}`);
+    if (to) out.push({ to, strength: DIRECT, code: true });
   }
   const passes = found.passes.map((p) =>
     ({ ...p, to: resolveImport(repo, file, p.spec) })).filter((p) => p.to);
@@ -133,13 +139,38 @@ function settings(repo, file) {
     .map((to) => ({ to, strength: DIRECT }));
 }
 
-export function edgesOf(repo, file) {
+/** The declarations beside a script. */
+function typings(repo, file) {
+  const stem = file.match(/^(.*)\.(m?)js$/);
+  const beside = stem && `${stem[1]}.d.${stem[2]}ts`;
+  return repo.files.has(beside)
+    ? [{ to: beside, strength: DIRECT, code: true }] : [];
+}
+
+/** A ruled holder: a list loads nothing it names; an opener loads the
+ * files its patterns name. */
+function ruledBy(repo, found, rule) {
+  if (rule.list) {
+    return { ...found, out: found.out.filter((e) => e.code) };
+  }
+  if (rule.follow) {
+    return { ...found, out: found.out.map((e) =>
+      (e.strength === RECORD && !e.loose
+        ? { ...e, strength: DIRECT } : e)) };
+  }
+  const opened = rule.opens.flatMap((p) => repo.glob(p))
+    .map((to) => ({ to, strength: DIRECT }));
+  return { ...found, out: [...found.out, ...opened] };
+}
+
+export function edgesOf(repo, file, rule) {
   if (file.startsWith('script:')) return scriptEdges(repo, file);
   const quiet = INDEXES.test(file) || QUIET.test(file)
     || !(CODE.test(file) || TEXT.test(file));
   const text = quiet ? '' : repo.read(file);
   const found = quiet || text.length > 3e6 ? { out: [] }
     : (CODE.test(file) ? codeEdges : textEdges)(repo, file, text);
-  found.out.push(...settings(repo, file));
-  return found;
+  found.out.push(...(CODE.test(file) ? settings(repo, file) : []),
+    ...typings(repo, file));
+  return rule ? ruledBy(repo, found, rule) : found;
 }

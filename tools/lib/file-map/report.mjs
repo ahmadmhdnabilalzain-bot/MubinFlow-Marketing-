@@ -14,28 +14,28 @@ export function counts(map) {
   const rows = new Map();
   const add = (p, col) => {
     const key = top(p);
-    const row = rows.get(key) ?? { used: 0, weak: 0, kept: 0, unused: 0,
+    const row = rows.get(key) ?? { used: 0, open: 0, kept: 0, unused: 0,
       bytes: 0 };
     row[col] += 1;
     if (col === 'unused') row.bytes += map.size(p);
     rows.set(key, row);
   };
-  for (const [p, r] of map.files) {
-    add(p, r.tier === 'direct' || r.tier === 'test' ? 'used' : 'weak');
-  }
+  [...map.files.keys()].forEach((p) => add(p, 'used'));
+  [...map.undecided.keys()].forEach((p) => add(p, 'open'));
   map.kept.forEach((p) => add(p, 'kept'));
   map.unused.forEach((p) => add(p, 'unused'));
-  return [...rows].sort((a, b) => b[1].unused - a[1].unused);
+  return [...rows].sort((a, b) => b[1].bytes - a[1].bytes);
 }
 
 export function summary(map) {
   const rows = counts(map);
   const sum = (k) => rows.reduce((n, [, r]) => n + r[k], 0);
-  return [...rows.map(([k, r]) => `${k}: ${r.used} used, ${r.weak} by name, `
-    + `${r.kept} kept, ${r.unused} unused (${mb(r.bytes)} MB)`),
-  `TOTAL: ${sum('used')} used, ${sum('weak')} by name, ${sum('kept')} kept, `
-    + `${sum('unused')} unused (${mb(sum('bytes'))} MB)`,
-  `not followed: ${map.unfollowed.length} places`].join('\n');
+  const line = (name, r) => `${name}: ${r.used} used, ${r.open} not `
+    + `decided, ${r.kept} kept, ${r.unused} unused (${mb(r.bytes)} MB)`;
+  const total = Object.fromEntries(['used', 'open', 'kept', 'unused',
+    'bytes'].map((k) => [k, sum(k)]));
+  return [...rows.map(([k, r]) => line(k, r)), line('TOTAL', total),
+    `not followed: ${map.unfollowed.length} places`].join('\n');
 }
 
 /** A string too long for a line is split; the parts join to it. */
@@ -54,28 +54,20 @@ const byFolder = (paths) => {
   return out;
 };
 
-/** org/file-map.json: groups of files that share their users. */
+const foldersText = (paths) => [...byFolder(paths)].map(([dir, list]) =>
+  `[${str(dir, 76)},\n${list.map((p) => str(P.basename(p), 78))
+    .join(',\n')}]`).join(',\n');
+
+/** org/file-map.json: the used files, by the first road to each. */
 export function mapText(map) {
-  const starts = [...new Set([...map.files.values()]
-    .flatMap((r) => [...r.parts.keys()]))].sort();
-  const groups = new Map();
+  const roads = new Map();
   for (const [p, r] of map.files) {
-    const by = [...r.parts.keys()].map((k) => starts.indexOf(k))
-      .sort((a, b) => a - b).join(' ');
-    const key = `${r.tier}|${by}`;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(p);
+    if (!roads.has(r.via)) roads.set(r.via, []);
+    roads.get(r.via).push(p);
   }
-  const body = [...groups].sort().map(([key, paths]) => {
-    const [tier, by] = key.split('|');
-    const dirs = [...byFolder(paths)].map(([dir, list]) =>
-      `[${str(dir, 76)},\n${list.map((p) => str(P.basename(p), 78))
-        .join(',\n')}]`);
-    return `{"tier":"${tier}","parts":[${by.split(' ').join(',')}],\n`
-      + `"dirs":[\n${dirs.join(',\n')}]}`;
-  });
+  const body = [...roads].sort().map(([via, paths]) =>
+    `{"from":${str(via, 70)},\n"dirs":[\n${foldersText(paths)}]}`);
   return `{"note":"Made by tools/file-map.mjs --write; do not edit.",\n`
-    + `"parts":[\n${starts.map((s) => JSON.stringify(s)).join(',\n')}],\n`
     + `"used":[\n${body.join(',\n')}],\n"unfollowed":[\n`
     + `${map.unfollowed.map((u) => str(u, 78)).join(',\n')}]}\n`;
 }
@@ -134,36 +126,30 @@ export function listOf(map) {
     }
     flush();
   }
-  return [...out, ['held-by-a-name.md', heldPage(map)]];
+  return [...out, ['not-decided.md', doubtPage(map)]];
 }
 
-/** Files no code loads by name: only a folder's name or a data record
- * points at them. By the one that holds them, biggest first. */
-export function heldPage(map) {
+/** Files under a folder that used code names, with no ruling yet. */
+export function doubtPage(map) {
   const rows = new Map();
-  for (const [p, r] of map.files) {
-    if (r.tier !== 'folder' && r.tier !== 'record') continue;
-    const key = `${r.via}|${r.tier}|${top(p)}`;
+  for (const [p, by] of map.undecided) {
+    const key = `${by}|${top(p)}`;
     const row = rows.get(key) ?? { n: 0, bytes: 0 };
     rows.set(key, { n: row.n + 1, bytes: row.bytes + map.size(p) });
   }
   const sorted = [...rows].sort((a, b) => b[1].bytes - a[1].bytes);
   const small = sorted.slice(90).reduce((n, [, r]) => n + r.n, 0);
-  return ['# Held only by a name', '',
-    ...wrap('No code or agent guide loads these by name. Each block: the '
-      + 'folder, files and MB, how it is held, and the file holding it.'),
+  return ['# Not decided', '',
+    ...wrap('Used code names these folders and no ruling says what it '
+      + 'opens. Never treat them as unused.'),
     '', ...sorted.slice(0, 90).map(([key, r]) => {
-      const [via, tier, dir] = key.split('|');
-      return `- ${dir}: ${r.n}, ${mb(r.bytes)} MB, ${tier}, by\n  ${via}`
-        .split('\n').map((l) => l.slice(0, 80)).join('\n');
+      const [by, dir] = key.split('|');
+      return `- ${dir}: ${r.n}, ${mb(r.bytes)} MB, named by\n  ${by}`;
     }), '', `In smaller blocks: ${small} files.`, ''].join('\n');
 }
 
 /** org/file-map-pending.json for the files named. */
 export function waitingText(paths) {
-  const dirs = [...byFolder(paths)].map(([dir, list]) =>
-    `[${str(dir, 76)},\n${list.map((p) => str(P.basename(p), 78))
-      .join(',\n')}]`);
   return `{"note":"Unused, not yet read by the lead. Only shrinks.",\n`
-    + `"dirs":[\n${dirs.join(',\n')}]}\n`;
+    + `"dirs":[\n${foldersText(paths)}]}\n`;
 }

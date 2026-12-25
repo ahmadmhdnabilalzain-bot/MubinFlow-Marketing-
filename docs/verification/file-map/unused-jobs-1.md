@@ -1,5 +1,40 @@
 # Unused: jobs (1)
 
+## jobs/fixtures/site-order-awaiting-brief
+2 files, 0.0 MB.
+Was: The mubinflow.ae order, waiting for the owner's brief
+README.md, order.json
+
+## jobs/fixtures/site-order-awaiting-brief/docs
+1 files, 0.0 MB.
+Was: no description; .json
+client-brief.json
+
+## jobs/fixtures/site-order-awaiting-brief/order.json.store/audit
+2 files, 0.0 MB.
+Was: no description; .head .jsonl
+mubinflow-ae-site.head, mubinflow-ae-site.jsonl
+
+## jobs/fixtures/site-order-awaiting-brief/order.json.store
+2 files, 0.0 MB.
+Was: no description; .json .jsonl
+format.json, ids.jsonl
+
+## jobs/fixtures/site-order-awaiting-brief/order.json.store/store
+2 files, 1.4 MB.
+Was: no description; .jsonl
+mubinflow-ae-site.jsonl, operator-own.jsonl
+
+## jobs/internal/guide-gaps
+1 files, 0.0 MB.
+Was: no description; .jsonl
+gaps.jsonl
+
+## jobs/internal/guide-gaps/talks
+1 files, 0.0 MB.
+Was: no description; .json
+INT-logo-o1-brief.json
+
 ## jobs/mubinflow-app-look/before
 12 files, 1.1 MB.
 Was: no description; .jpg
@@ -7,10 +42,15 @@ chat.jpg, checkout.jpg, delivery.jpg, figures.jpg, home.jpg,
 piece-review.jpg, plan.jpg, settings.jpg, sign-in.jpg, sign-up.jpg,
 states.jpg, work-in-progress.jpg
 
+## jobs/mubinflow-app-look/directions
+3 files, 0.1 MB.
+Was: no description; .html
+a.html, b.html, c.html
+
 ## jobs/mubinflow-app-look/docs
-1 files, 0.0 MB.
+2 files, 0.3 MB.
 Was: no description; .json
-app-directions.json
+app-directions.json, app-read.json
 
 ## jobs/mubinflow-app-look/internal/INT-mubinflow-app-look
 1 files, 0.2 MB.
@@ -38,7 +78,7 @@ Was: no description; .json
 ideas-on-file.json
 
 ## jobs/mubinflow-social-1/lifts
-168 files, 0.0 MB.
+171 files, 0.0 MB.
 Was: no description; .json
 social-piece-p1-picture-2-v1.lift.json,
 social-piece-p1-picture-2-v10.lift.json,
@@ -115,7 +155,8 @@ social-piece-p1-picture-v49.lift.json, social-piece-p1-picture-v5.lift.json,
 social-piece-p1-picture-v50.lift.json,
 social-piece-p1-picture-v51.lift.json, social-piece-p1-picture-v6.lift.json,
 social-piece-p1-picture-v7.lift.json, social-piece-p1-picture-v8.lift.json,
-social-piece-p1-picture-v9.lift.json,
+social-piece-p1-picture-v9.lift.json, social-piece-p1-social-2-v1.lift.json,
+social-piece-p1-social-3-v1.lift.json,
 social-piece-p1-social-design-2-v1.lift.json,
 social-piece-p1-social-design-2-v2.lift.json,
 social-piece-p1-social-design-2-v3.lift.json,
@@ -149,9 +190,9 @@ social-piece-p1-social-design-v8.lift.json,
 social-piece-p1-social-design-v9.lift.json,
 social-piece-p1-social-v1.lift.json, social-piece-p1-social-v2.lift.json,
 social-piece-p1-social-v3.lift.json, social-piece-p1-social-v4.lift.json,
-social-piece-p1-social-v5.lift.json, social-piece-p2-social-v1.lift.json,
-social-piece-p3-film-v1.lift.json, social-piece-p3-film-v2.lift.json,
-social-piece-p3-picture-2-v1.lift.json,
+social-piece-p1-social-v5.lift.json, social-piece-p1-social-v6.lift.json,
+social-piece-p2-social-v1.lift.json, social-piece-p3-film-v1.lift.json,
+social-piece-p3-film-v2.lift.json, social-piece-p3-picture-2-v1.lift.json,
 social-piece-p3-picture-2-v10.lift.json,
 social-piece-p3-picture-2-v2.lift.json,
 social-piece-p3-picture-2-v3.lift.json,
@@ -233,34 +274,3 @@ mubinflow-social-1_2Fsocial-order_3Amubinflow-social-1_3Arevise_3Ap1_3A0.jso
 n,
 mubinflow-social-1_2Fsocial-order_3Amubinflow-social-1_3Arevise_3Ap1_3A1.jso
 n
-
-## jobs/mubinflow-social-1/records/social-acts
-2 files, 0.0 MB.
-Was: no description; .json
-mubinflow-social-1_2Fmubinflow-social-1_2F1797946789213-0001.json,
-mubinflow-social-1_2Fmubinflow-social-1_2F1797966048642-0001.json
-
-## jobs/mubinflow-social-1/records/social-brand
-1 files, 0.0 MB.
-Was: no description; .json
-mubinflow-social-1_2Fmubinflow-social-1.json
-
-## jobs/mubinflow-social-1/records/social-facts
-1 files, 0.0 MB.
-Was: no description; .json
-mubinflow-social-1_2Fmubinflow-social-1.json
-
-## jobs/mubinflow-social-1/records/social-order
-1 files, 0.0 MB.
-Was: no description; .json
-mubinflow-social-1_2Fmubinflow-social-1.json
-
-## jobs/mubinflow-social-1/work/client-memory/mubinflow-social-1
-1 files, 0.0 MB.
-Was: no description; .json
-client-record.json
-
-## jobs/mubinflow-social-1/work/jobs/internal/INT-social-mubinflow-social-1/cast
-3 files, 2.7 MB.
-Was: no description; .png .json
-face.png, full.png, person.json

@@ -1,8 +1,15 @@
-// From the starting points to every file they reach (LEDGER 5dr).
-import { DIRECT, RECORD, edgesOf, isTest } from './edges.mjs';
+// From the starting points to every file they reach (LEDGER 5dr). Only
+// a file that is loaded, run or named is followed: a data record that
+// writes a path down, or a list, is no use of it. A folder that used code
+// names, and no ruling covers, leaves its files "not decided".
+import { DIRECT, FOLDER, edgesOf, isTest } from './edges.mjs';
 import { tests } from './tests.mjs';
 
-export const TIERS = ['direct', 'folder', 'record', 'test'];
+const HOLDS = /\.(ts|tsx|mts|mjs|cjs|jsx?|py|sh|yml|yaml)$|^script:/;
+const inside = (file, holder) => {
+  const dir = holder.split('/').slice(0, -1).join('/');
+  return dir !== '' && file.startsWith(`${dir}/`);
+};
 
 /** The names a re-exporting file can give. */
 function givenBy(edges, file, seen = new Set()) {
@@ -39,56 +46,92 @@ function fresh(done, to, names) {
   return before && !extra.length ? null : extra;
 }
 
-/** One part's walk: the strongest holds first, then the weaker. */
+/** Breadth first, one starting point after another: the first road to a
+ * file is the one kept. */
 function reach(edges, starts, mark) {
   const done = new Map();
-  const levels = [starts.map((to) => ({ to, names: '*' })), [], []];
-  for (let level = DIRECT; level <= RECORD; level += 1) {
-    const queue = levels[level];
-    for (let i = 0; i < queue.length; i += 1) {
-      const { to, names, via } = queue[i];
-      const first = !done.has(to);
-      const wanted = fresh(done, to, names ?? '*');
-      if (wanted === null) continue;
-      if (first) mark(to, level, via);
-      const found = edges(to);
-      const next = [...(first ? found.out : []),
-        ...passed(edges, found, wanted)];
-      for (const e of next) {
-        if (isTest(e.to)) continue;
-        levels[Math.max(level, e.strength ?? DIRECT)]
-          .push({ ...e, via: to });
-      }
+  const queue = [...starts];
+  for (let i = 0; i < queue.length; i += 1) {
+    const { to, names, via } = queue[i];
+    const first = !done.has(to);
+    const wanted = fresh(done, to, names ?? '*');
+    if (wanted === null) continue;
+    if (first) mark(to, via);
+    const found = edges(to);
+    const next = [...(first ? found.out : []),
+      ...passed(edges, found, wanted)];
+    for (const e of next) {
+      if ((isTest(e.to) && !e.code)
+        || (e.strength ?? DIRECT) > DIRECT) continue;
+      // a script node is a step on the road, not a file
+      queue.push({ ...e, via: to.startsWith('script:') ? via : to });
     }
   }
 }
 
-/** @param roots [{ part, files: patterns }] */
-export function mapOf(repo, roots) {
+/** What the seeds import, and so cannot go while they stay. */
+export function needs(edges, seeds) {
+  const out = new Set(seeds);
+  for (const f of out) {
+    const found = edges(f);
+    for (const e of found.out) if (e.code) out.add(e.to);
+    for (const p of found.passes ?? []) out.add(p.to);
+  }
+  return out;
+}
+
+/** A file's ruling: its own, else its folder's ("dir/**"). */
+const ruleFor = (ruled, f) => ruled[f] ?? Object.entries(ruled)
+  .find(([k]) => k.endsWith('/**') && f.startsWith(k.slice(0, -2)))?.[1];
+
+/** Files that a used folder name may or may not load. */
+function doubts(edges, holders, files, ruled) {
+  const out = new Map();
+  for (const by of holders) {
+    if (ruleFor(ruled, by) || !HOLDS.test(by)) continue;
+    for (const e of edges(by).out) {
+      if (e.strength === FOLDER && !files.has(e.to) && !isTest(e.to)
+        && !inside(by, e.to) && !inside(e.to, by) && !out.has(e.to)) {
+        out.set(e.to, by);
+      }
+    }
+  }
+  return out;
+}
+
+/** @param roots [{ part, files: patterns }]
+ * @param ruled { holder: { list } | { opens: patterns } } */
+export function mapOf(repo, roots, ruled = {}) {
   const cache = new Map();
   const edges = (f) => {
-    if (!cache.has(f)) cache.set(f, edgesOf(repo, f));
+    if (!cache.has(f)) cache.set(f, edgesOf(repo, f, ruleFor(ruled, f)));
     return cache.get(f);
   };
   const files = new Map();
   const unfollowed = new Set();
-  for (const { part, files: patterns } of roots) {
-    const starts = patterns.flatMap((p) => repo.glob(p))
-      .filter((p) => !isTest(p));
-    reach(edges, starts, (to, level, via) => {
-      if (to.startsWith('script:')) return;
-      const row = files.get(to) ?? { level, parts: new Map() };
-      if (level < row.level || row.via === undefined) row.via = via;
-      row.level = Math.min(row.level, level);
-      row.parts.set(part, level);
-      files.set(to, row);
-      for (const line of edges(to).unfollowed ?? []) {
-        unfollowed.add(`${to}:${line}`);
-      }
-    });
-  }
+  const reached = new Set();
+  const starts = roots.flatMap(({ part, files: patterns }) => patterns
+    .flatMap((p) => repo.glob(p)).filter((p) => !isTest(p))
+    .map((to) => ({ to, via: part })));
+  reach(edges, starts, (to, via) => {
+    reached.add(to);
+    if (to.startsWith('script:')) return;
+    files.set(to, { tier: 'direct', via });
+    for (const line of edges(to).unfollowed ?? []) {
+      unfollowed.add(`${to}:${line}`);
+    }
+  });
   tests(repo, edges, files);
-  for (const row of files.values()) row.tier = TIERS[row.level];
-  return { files, unfollowed: [...unfollowed].sort(),
-    unused: repo.paths.filter((p) => !files.has(p)) };
+  const undecided = doubts(edges, reached, files, ruled);
+  // a line that passes a file on has to go before the file can
+  for (const f of files.keys()) {
+    for (const p of edges(f).passes ?? []) {
+      if (!files.has(p.to)) undecided.set(p.to, 'barrel line');
+    }
+  }
+  for (const f of needs(edges, undecided.keys())) {
+    if (!files.has(f) && !undecided.has(f)) undecided.set(f, 'imported');
+  }
+  return { edges, files, undecided, unfollowed: [...unfollowed].sort(),
+    unused: repo.paths.filter((p) => !files.has(p) && !undecided.has(p)) };
 }

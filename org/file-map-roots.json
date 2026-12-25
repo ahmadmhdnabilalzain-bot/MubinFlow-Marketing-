@@ -25,6 +25,7 @@
    "packages/host-prod/src/ads-*.ts",
    "packages/host-prod/src/google-ads-*.ts",
    "packages/worker-service/src/ads-*.ts"]},
+  {"part": "platform link", "files": ["docs/link/**"]},
   {"part": "sign-in", "files": [
    "apps/web/src/app/sign-in/**", "apps/web/src/app/sign-up/**",
    "apps/web/src/proxy.ts"]},
