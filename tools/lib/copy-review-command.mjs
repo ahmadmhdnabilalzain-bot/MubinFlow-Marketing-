@@ -14,7 +14,7 @@ import { assertJudgingOpen } from './judging-hold.mjs';
 import { reviewBlocked, reviewPages, reviewTask, scoresIn }
   from './copy-review.mjs';
 import { baselineOf, secondTask, verdictsOf } from './copy-faults.mjs';
-import { talkSystem } from './talk-seat.mjs';
+import { talkSystem } from './talk-system.mjs';
 import { talkProblems } from './talks.mjs';
 import { writePage } from './site-copy-doc.mjs';
 import { pageFacts } from './site-product-page.mjs';

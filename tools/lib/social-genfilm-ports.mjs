@@ -9,7 +9,7 @@
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
 import { directDoor } from './social-genfilm-mend.mjs';
-import { compareBarDoor } from './film-bar-door.mjs';
+import { barSayDoor, compareBarDoor } from './film-bar-door.mjs';
 import { titlePorts } from './social-genfilm-title-ports.mjs';
 import { REEL } from './social-genfilm-shape.mjs';
 import { distinctFrames, measureRate } from './frame-measure.mjs';
@@ -212,6 +212,7 @@ export async function genFilmPorts(o) {
     looksReal: looksRealDoor(filmJudges(o)),
     direct: directDoor(filmJudges(o)),
     compareBar: compareBarDoor(filmJudges(o)),
+    barSay: barSayDoor({ job: o.job, root: o.jobsRoot, ask: o.ask }),
     /** One picture of the order (a plate): the sanctioned proof path
      * when the order's own picture step is held (4ts). */
     async picture({ prompt, ratio = '9:16' }) {
