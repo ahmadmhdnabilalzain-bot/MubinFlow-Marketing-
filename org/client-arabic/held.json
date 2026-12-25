@@ -27,7 +27,9 @@
    "t083": [
     "bilingual: Bilingual headers and covers"
    ],
-   "t005": "The mark, the colour, the type and the rules for using them.",
+   "t005": [
+    "The mark, the colour, the type and the rules for using them."
+   ],
    "t061": [
     "Trade mark registrability is for the client to ",
     "check with a professional."
@@ -37,7 +39,9 @@
     "leaves room around it. Contrast stays above the ",
     "AA line."
    ],
-   "t071": "Let the palette show up as accents, never as a filter",
+   "t071": [
+    "Let the palette show up as accents, never as a filter"
+   ],
    "t072": [
     "The mark on its 100-unit grid. The dashed frame ",
     "is its clear space."
@@ -47,13 +51,19 @@
     "on a page. CMYK values are a starting point for a ",
     "printer's proof, not exact."
    ],
-   "t075": "Full lockup on screen, true size at 1280 px",
+   "t075": [
+    "Full lockup on screen, true size at 1280 px"
+   ],
    "t077": [
     "Use the horizontal lockup unless the space is ",
     "square, or the line must read right to left."
    ],
-   "t078": "AA needs 4.5:1 for text and 3:1 for large text and graphics.",
-   "t079": "mark: Avatars, app icons, favicons",
+   "t078": [
+    "AA needs 4.5:1 for text and 3:1 for large text and graphics."
+   ],
+   "t079": [
+    "mark: Avatars, app icons, favicons"
+   ],
    "r-grid": [
     "The mark is built on a {a}-unit grid, so it can ",
     "be redrawn at any size without losing its ",
@@ -229,13 +239,19 @@
     "pay the ad platforms yourself; our fee is a ",
     "separate amount."
    ],
-   "budget": "Monthly ad budget in AED (paid by you to the platforms)",
+   "budget": [
+    "Monthly ad budget in AED (paid by you to the platforms)"
+   ],
    "budgetNote": [
     "This is your own money, spent on the ad ",
     "platforms. We never take it."
    ],
-   "leadLink": "Enquiries and bookings: the page people go to (https://)",
-   "languages.modern-standard-arabic": "Modern Standard Arabic"
+   "leadLink": [
+    "Enquiries and bookings: the page people go to (https://)"
+   ],
+   "languages.modern-standard-arabic": [
+    "Modern Standard Arabic"
+   ]
   },
   "app-logo": {
    "gets": [
@@ -1200,7 +1216,9 @@
     "and both captions, to load into any scheduling tool you ",
     "use."
    ],
-   "guide.steps_title": "To post one yourself elsewhere",
+   "guide.steps_title": [
+    "To post one yourself elsewhere"
+   ],
    "guide.step1": [
     "1. Open the post's folder and copy the caption in the ",
     "language you want to post."

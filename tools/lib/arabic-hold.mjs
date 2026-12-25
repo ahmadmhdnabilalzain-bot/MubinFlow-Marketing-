@@ -53,7 +53,7 @@ export function holdUnjudged(g, dir) {
   const list = read(listFile);
   held.lines[g] ??= {};
   for (const k of out) {
-    held.lines[g][k] = store.en[k];
+    held.lines[g][k] = [store.en[k]].flat();
     delete store.en[k];
     delete store.ar[k];
   }

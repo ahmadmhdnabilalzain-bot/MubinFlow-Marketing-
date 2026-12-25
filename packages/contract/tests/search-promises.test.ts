@@ -3,7 +3,8 @@
 // and no promise of appearing in a search engine's summary.
 import { describe, expect, it } from "vitest";
 import { MARKETING_CLIENT_ARABIC_GATED, marketingClientArabicLines,
-  marketingClientLine } from "../src/marketing-client-arabic";
+  marketingClientLine, marketingClientLineHeld,
+} from "../src/marketing-client-arabic";
 import { MARKETING_SERVICES } from "../src/marketing-product";
 
 const PROMISES = /Connect it|read the site again|next month|next week/i;
@@ -11,12 +12,13 @@ const ARABIC = /اربطه|من جديد|القادم/;
 
 describe("the search order's words", () => {
   const stored = () => marketingClientArabicLines("search");
+  // both lines changed after the gate run, so they are held: English
   it.each(["report.gsc.none", "report.gsc.failed"])(
     "%s promises nothing that no step does", (k) => {
-      const l = stored().find((x) => x.id === `client.search.${k}`)!;
+      const l = marketingClientLine(`search.${k}`);
+      expect(marketingClientLineHeld(`search.${k}`)).toBe(true);
       expect(l.en).not.toMatch(PROMISES);
-      expect(l.ar).toMatch(/[\u0600-\u06FF]/);
-      expect(l.ar).not.toMatch(ARABIC);
+      expect(l.ar).toBe(l.en);
     });
   it.each(["gsc.none", "gsc.failed"])(
     "the weekly %s promises nothing either", (k) => {

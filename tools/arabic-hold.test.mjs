@@ -33,7 +33,7 @@ test('holds what either record did not judge, and only that', () => {
   const before = get(d, 'records/client_g.json');
   assert.deepEqual(holdUnjudged('g', d), ['changed', 'added']);
   assert.deepEqual(get(d, 'held.json').lines.g,
-    { changed: ['New ', 'words'], added: 'Added' });
+    { changed: ['New ', 'words'], added: ['Added'] });
   assert.deepEqual(get(d, 'en.json').g, { kept: 'Kept' });
   assert.deepEqual(get(d, 'ar.json').g, { kept: 'ك' });
   assert.deepEqual(get(d, 'ar.json').other, { a: 'أ' });
@@ -57,5 +57,5 @@ test('works on a group that has its own file', () => {
     JSON.stringify({ en: { x: 'X' }, ar: { x: 'س' } }, null, 2));
   assert.deepEqual(holdUnjudged('h', d), ['x']);
   assert.deepEqual(get(d, 'groups/h.json'), { en: {}, ar: {} });
-  assert.deepEqual(get(d, 'held.json').lines.h, { x: 'X' });
+  assert.deepEqual(get(d, 'held.json').lines.h, { x: ['X'] });
 });
