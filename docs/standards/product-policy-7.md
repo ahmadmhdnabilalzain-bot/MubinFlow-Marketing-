@@ -107,6 +107,13 @@ agency-recommendation, copy-deliverable (asset-carries-copy), generation-plan
 (piece-is-generated), arabic-brand-sheet (piece-carries-arabic), logo-routes
 (logo-sold-alone).
 
+#### `video-brief`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: content-calendar, content-pillars, brand-guidelines, creative-brief,
+copy-deliverable, arabic-brand-sheet (piece-carries-arabic).
+
 #### `production-plan`
 Service: always. Cadence: per-campaign.
 Client approval: none. Release: no.
@@ -149,8 +156,8 @@ Needs: rough-cut.
 Service: always. Cadence: per-campaign.
 Client approval: always. Release: yes, by client.
 Screen: batch.
-Needs: production-plan, rough-cut, grade-pass, sound-pass, composite-pass
-(piece-needs-compositing), copy-deliverable (asset-carries-copy),
+Needs: video-brief, production-plan, rough-cut, grade-pass, sound-pass,
+composite-pass (piece-needs-compositing), copy-deliverable (asset-carries-copy),
 arabic-brand-sheet (piece-carries-arabic).
 
 #### `optimisation-plan`
@@ -225,13 +232,6 @@ Client approval: always. Release: yes, by client.
 Screen: plan.
 Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
 (piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
-
-#### `video-brief`
-Service: organic-social. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: content-calendar, content-pillars, brand-guidelines, creative-brief,
-copy-deliverable, arabic-brand-sheet (piece-carries-arabic).
 
 #### `trend-watch`
 Service: organic-social. Cadence: weekly.

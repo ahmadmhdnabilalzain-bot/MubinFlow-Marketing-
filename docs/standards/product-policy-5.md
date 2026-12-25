@@ -52,15 +52,14 @@ marketing-strategy, roadmap-90d, content-pillars, measurement-plan,
 budget-allocation, project-plan, status-report, task-log, work-request,
 request-routing, brand-guidelines, creative-direction, creative-brief,
 review-decision, disclosure-record, copy-deliverable, design-deliverable,
-production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
-composite-pass, video-deliverable, optimisation-plan, learning-log,
+video-brief, production-plan, generation-plan, rough-cut, grade-pass,
+sound-pass, composite-pass, video-deliverable, optimisation-plan, learning-log,
 performance-dashboard, performance-report, client-report, client-update,
 escalation, sop, usage-report, meeting-notes.
 
 #### `organic-social`
 Organic social: available.
-Documents: content-calendar, video-brief, trend-watch, publishing-log,
-social-report.
+Documents: content-calendar, trend-watch, publishing-log, social-report.
 
 #### `paid`
 Paid media: available.
@@ -282,4 +281,9 @@ Holds when in scope: the client's profile says so.
 #### `brand-is-none`
 Row: website-concept-pictures needs logo-routes (signed-off).
 When: the client has no brand, so the logo job comes first.
+Holds when in scope: the client's profile says so.
+
+#### `brand-guidelines-ordered`
+Row: website-concept-pictures needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
 Holds when in scope: the client's profile says so.

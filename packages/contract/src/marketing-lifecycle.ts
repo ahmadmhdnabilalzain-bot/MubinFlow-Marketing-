@@ -578,9 +578,7 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "assessment-lifecycle", status: "signed-off" },
       { artifact: "assessment-website", status: "signed-off" },
     ],
-    cites: [
-      { artifact: "research-dossier", status: "signed-off" },
-    ],
+    cites: [{ artifact: "research-dossier", status: "signed-off" }],
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -909,10 +907,8 @@ export const MARKETING_LIFECYCLE = {
   "concept-preview": {
     stage: "production",
     needs: [{ artifact: "council-record", status: "signed-off" }],
+    cites: [{ artifact: "website-concept", status: "signed-off" }],
     needsPaid: true,
-    cites: [
-      { artifact: "website-concept", status: "signed-off" },
-    ],
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -1024,14 +1020,12 @@ export const MARKETING_LIFECYCLE = {
         clientApproved: true,
       },
     ],
+    cites: [{ artifact: "website-visuals", status: "signed-off" }],
     onlyWhen: {
       when: "the client chose a film or made 3D",
       whenId: "motion-is-moving",
       holdsWhen: "client",
     },
-    cites: [
-      { artifact: "website-visuals", status: "signed-off" },
-    ],
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -1298,9 +1292,7 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: "plan",
       },
     ],
-    cites: [
-      { artifact: "brand-guidelines", status: "signed-off" },
-    ],
+    cites: [{ artifact: "brand-guidelines", status: "signed-off" }],
     cadence: "per-campaign",
     clientApproval: "none",
     release: false,
