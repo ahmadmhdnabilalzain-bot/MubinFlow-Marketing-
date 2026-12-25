@@ -42,10 +42,11 @@ function moved(st: MarketingIntakeChatState, held: Held | undefined,
   MarketingTalk | undefined {
   const passed = v.ok && !v.lost;
   if (!held) {
-    return v.ok ? undefined : marketingTalkOpen({
+    // it holds its own order's delivery and no other
+    return v.ok ? undefined : { ...marketingTalkOpen({
       id: `${mine(st.order)}${n + 1}`, client: st.client,
       channel: "intake-watch", opener: WATCH, to: CHAT,
-      question: asked(v.reason) }, at);
+      question: asked(v.reason) }, at), order: st.order };
   }
   const a = marketingTalkAnswer(held.talk, CHAT, said(say), at);
   const t = a.ok ? a.talk : held.talk;
@@ -71,7 +72,7 @@ export async function marketingWatchTalk(store: MarketingStore,
     if (!r.ok) return r.why;
     talk = r.talk;
   }
-  const t = { ...talk, order: st.order }, day = at.slice(0, 10);
+  const t = talk, day = at.slice(0, 10);
   const period = await marketingPeriodAt(store, st.client, day)
     ?? marketingDayPeriodKey(day);
   const w = await store.transaction(st.client, async (tx) => {
