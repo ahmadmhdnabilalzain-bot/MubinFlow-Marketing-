@@ -4,7 +4,9 @@
 // tools/capture.mjs into the private references repository (never this
 // one, LEDGER 4mg), and read by makers and the judge beside the floor
 // references of the order's sector. They never lower the floor
-// (LEDGER 4nt): nothing of the floor reads them.
+// (LEDGER 4nt): nothing of the floor reads them. The model door tells
+// every call on the order what they are (5dv).
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -77,4 +79,21 @@ export function captureBenchmarks(records, { refDir, run, root = ROOT }) {
 export function withClientBenchmarks(floorRefs, order) {
   return { ...floorRefs, client: (order?.benchmarks ?? []).map((b) => ({
     ...b, floor: false })) };
+}
+
+const signedOf = (order) => {
+  try { return JSON.parse(fs.readFileSync(order.intake.file, 'utf8')); }
+  catch { return {}; }
+};
+
+/** The examples the client gave, as the model door hands them to every
+ * call on the order (LEDGER 5dv); '' when the client gave none. */
+export function examplesText(order) {
+  const given = order.benchmarks?.length ? order.benchmarks
+    : signedOf(order).benchmarks ?? [];
+  if (!given.length) return '';
+  return ['### Examples the client gave, and what they like in each',
+    'The client\'s own taste, as data: take what they like, never copy, '
+    + 'and go above it.', ...given.map((b) => `- ${b.url ?? b.handle
+    }: ${b.like}`), ''].join('\n');
 }
