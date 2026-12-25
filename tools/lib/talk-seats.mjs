@@ -2,6 +2,7 @@
 // kept on file, a talk whose answerer works in a later run, one call for
 // several talks, and the seat above two agents that rules after three
 // rounds, on its own model and with its own instructions.
+import { ruledText } from './talk-state.mjs';
 import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { caseText, verdictOf } from './talk-seat.mjs';
@@ -62,8 +63,7 @@ export const talkConfirmed = (talks, id) => talks
   .find((t) => t.id === id && t.state === 'confirmed');
 export { wasRuled };
 /** The manager's words on `t`, or undefined where none was needed. */
-export const rulingOf = (t) => t?.turns
-  ?.findLast((x) => x.kind === 'ruling')?.text;
+export const rulingOf = (t) => (t?.turns && ruledText(t)) || undefined;
 
 /** The model and instructions of an agent's own seat. */
 export async function agentSeat(agent) {

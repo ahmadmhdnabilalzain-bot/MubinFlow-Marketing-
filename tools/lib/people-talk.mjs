@@ -2,7 +2,7 @@
 // take, the maker's next take, and only the judge's own reading of it
 // confirms. Three refusals go to the manager above both; the ruling never
 // shows a refused take.
-import { waits } from './talk-state.mjs';
+import { ruledText, waits } from './talk-state.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
@@ -29,7 +29,7 @@ const stores = new Map();
 /** The ruling's words where the work does not stand and no take has been
  * made under it yet: the next paid take does what they say. */
 const ordered = (t) => (t && waits(t)
-  ? t.turns.findLast((x) => x.kind === 'ruling').text : undefined);
+  ? ruledText(t) : undefined);
 /** The take the ruling asks for is made outside the talk. */
 const later = async () => LATER;
 

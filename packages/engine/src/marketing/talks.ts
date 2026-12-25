@@ -82,7 +82,8 @@ export const marketingTalkRuled = (t: MarketingTalk) =>
 /** Who has confirmed since the ruling. */
 function acked(t: MarketingTalk): string[] {
   const now = since(t);
-  const at = now.findIndex((x) => x.kind === "ruling");
+  // a ruling given again is confirmed again
+  const at = now.map((x) => x.kind).lastIndexOf("ruling");
   return now.slice(at + 1).filter((x) => x.kind === "confirm")
     .map((x) => x.by);
 }
@@ -188,6 +189,19 @@ export function marketingTalkRule(t: MarketingTalk, by: string,
   return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
     answer: text, answeredAt: at,
     ...(stands === undefined ? {} : { stands }) });
+}
+
+/** The ruler's answer to a question on the ruling: the ruling as it now
+ * is. What stood before stays part of it, and both sides confirm it. */
+export function marketingTalkRuleAnswer(t: MarketingTalk, by: string,
+  text: string, at: string, stands: boolean): MarketingTalkMove {
+  if (t.state !== "answered" || !marketingTalkRuled(t)) {
+    return no("no ruling is being confirmed");
+  }
+  if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  return yes({ ...add(t, t.ruler, "ruling", text, at),
+    answer: t.answer?.split("\n").includes(text) ? t.answer
+      : `${t.answer}\n${text}`, answeredAt: at, stands });
 }
 
 /** A ruling that the work does not stand, not yet acted on. */

@@ -2,6 +2,7 @@
 // delivered only with the record of that comparison, every line of the bar
 // passed, for that very file. The watch of our own film is a port of `d`;
 // a host without one delivers nothing.
+import { ruledText } from './talk-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -70,7 +71,7 @@ async function barTalk({ record, out, bar, d, save }) {
       if (!d.barSay) throw held('this host has no seat to rule the talk');
       return d.barSay(...said);
     }) });
-  return talk.turns.findLast((x) => x.kind === 'ruling')?.text;
+  return ruledText(talk) || undefined;
 }
 
 /** The film compared with the bar and the record filed beside it, or the

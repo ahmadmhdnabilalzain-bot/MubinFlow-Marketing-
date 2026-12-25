@@ -1,7 +1,7 @@
 // The manager's ruling and what is done with it: the two moves of a talk
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
 import { asRuling } from './ruling-model.mjs';
-import { waits } from './talk-state.mjs';
+import { ruledText, waits } from './talk-state.mjs';
 import { haveOf, LATER, ruleOf, words } from './talks.mjs';
 
 /** How often a seat that answers nothing readable is asked, in all. H's
@@ -87,10 +87,19 @@ const answered = (now, spec, shown, file) => askUntil(now, now.ruler,
   () => asRuling(() => spec.rule(shown)), (x) => ruleOf(x) ?? undefined,
   () => file(now));
 
+/** True where `who` has already put a question on the ruling. */
+const askedBefore = (t, who) => {
+  const turns = sinceRelease(t);
+  const from = turns.findIndex((x) => x.kind === 'ruling');
+  return turns.slice(from + 1)
+    .filter((x) => x.kind === 'again' && x.by === who).length > 1;
+};
+
 /** One side's word on the ruling. A side does not refuse it: where it does
  * not confirm, its words are a question, the manager answers in full and
- * the side is asked again. A second question, or nothing readable in
- * ASKINGS askings, holds the talk. `file` keeps each asking. */
+ * the side is asked again. The answer is the ruling as it now is, "stands"
+ * and all. A side's second question, or nothing readable in ASKINGS
+ * askings, holds the talk. `file` keeps each asking. */
 export async function confirmHad(r, t, spec, at, file) {
   if (silentHeld(t)) return LATER;
   const who = r.marketingTalkWaits(t)[0];
@@ -106,12 +115,17 @@ export async function confirmHad(r, t, spec, at, file) {
     const no = r.marketingTalkRefused(now, who, said, at());
     if (!no.ok) return no;
     now = no.talk;
-    if (n === 1) return holding(now, who, `${who} still asks: ${said}`);
+    if (askedBefore(now, who)) {
+      return holding(now, who, `${who} still asks: ${said}`);
+    }
     const got = await answered(now, spec, now, file);
     if (got === LATER) return LATER;
     if (!got) return holding(now, who, `No answer to ${who}: ${said}`);
-    now = r.marketingTalkEvent(now, now.ruler, got.words, at());
-    shown = { ...now, answer: `${t.answer}\n\nYou asked: ${said}\n`
+    const again = r.marketingTalkRuleAnswer(now, now.ruler, got.words, at(),
+      got.stands);
+    if (!again.ok) return again;
+    now = again.talk;
+    shown = { ...now, answer: `${now.answer}\n\nYou asked: ${said}\n`
       + `The manager answers: ${got.words}` };
   }
   return undefined;
@@ -129,7 +143,7 @@ export const UNREAD = ' gave no readable answer';
 function refusedBy(t) {
   if (stopped(t)) {
     const r = t.turns.findLast((x) => x.kind === 'ruling');
-    return `${r.by} ruled it must be corrected: ${r.text}`;
+    return `${r.by} ruled it must be corrected: ${ruledText(t)}`;
   }
   const said = String(t.answer ?? '');
   return t.state !== 'confirmed'
@@ -185,7 +199,7 @@ export function reopen(t, words, by = 'person') {
 }
 
 /** What the maker must do: the ruling, then what released each hold. */
-const orderOf = (t) => [t.turns.findLast((x) => x.kind === 'ruling').text,
+const orderOf = (t) => [ruledText(t),
   ...t.turns.filter((x) => x.released)
     .map((x) => `${x.by}, releasing the hold: ${x.text}`)].join('\n');
 

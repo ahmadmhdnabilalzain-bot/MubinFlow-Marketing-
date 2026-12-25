@@ -2,6 +2,7 @@
 // note on a card, the writer's adjustment, and only the ranker's own
 // score of the adjusted card confirms. One adjust run and one score serve
 // every card still open in a round.
+import { ruledText } from './talk-state.mjs';
 import { KEEP } from './concept-select.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { batched, doorSeats, settleSoFar, TalkWaits, wasRuled }
@@ -102,7 +103,7 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
     const id = x.card.id;
     const talk = talks.find((t) => t.id === `${d.job}/card-${id}`);
     const ruling = wasRuled(talk)
-      && talk.turns.find((t) => t.kind === 'ruling').text;
+      && ruledText(talk);
     const faults = faultsOf(state, id);
     // a ruling settles the ranker's judgement: never a gate's refusal,
     // nor a card nobody scored
