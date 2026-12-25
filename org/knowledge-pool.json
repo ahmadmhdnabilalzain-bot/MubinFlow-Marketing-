@@ -660,19 +660,19 @@
  "segments": {
   "website/studies": {
    "files": 2635,
-   "bytes": 14796864
+   "bytes": 14796853
   },
   "logo-and-identity/studies": {
    "files": 2121,
-   "bytes": 10663410
+   "bytes": 10663399
   },
   "social-content/studies": {
    "files": 2371,
-   "bytes": 12246760
+   "bytes": 12246749
   },
   "social-campaigns/studies": {
    "files": 2466,
-   "bytes": 12746104
+   "bytes": 12746093
   },
   "website/craft": {
    "files": 1600,
@@ -728,11 +728,11 @@
   },
   "pictures-and-video/studies": {
    "files": 838,
-   "bytes": 4896774
+   "bytes": 4896763
   },
   "seo-geo/studies": {
    "files": 710,
-   "bytes": 4057672
+   "bytes": 4057661
   },
   "social-content/rules": {
    "files": 33,
@@ -11300,9 +11300,9 @@
     "s3-schedulers.md": [
      "Scout: scheduling platforms (round 4)",
      "Since ruled: the product publishes through Zern...",
-     "467d4c1bae1bafe3",
+     "76278ddc0909958a",
      "studies",
-     7938
+     7927
     ],
     "s3-sound.md": [
      "S3 F7b: the sound engine, what was built and wh...",

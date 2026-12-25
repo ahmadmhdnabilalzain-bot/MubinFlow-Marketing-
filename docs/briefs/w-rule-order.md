@@ -30,7 +30,7 @@ goes to the lead: no agent picks one.
   (find where the pool's own rules are given: `rules-in-force.md` head,
   the agent role generator), short, with a test that every role has it.
 - Read whole every file under `skills/*/examples/`, `skills/*/templates/`
-  and every page that shows a finished piece, for all six services. Hold
+  and every page that shows a finished piece, for every service. Hold
   each against the owner's rules by meaning, not by word. Known:
   `skills/creative-director/examples/qahwa-hadi-website-concept.md` and
   `skills/web-developer/examples/clinic-landing-page-build.md` show a
