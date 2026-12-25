@@ -53,8 +53,8 @@ Decision rules:
    Three finishes on one panel compete and cost more [judgment].
 2. If the key mark is thin Arabic calligraphy, prefer deboss or foil
    at a heavier cut, or print flat; test before the full run.
-3. If the run is under about 1,000 pieces, digital print with a single finish is usually right
-   [judgment].
+3. If the run is under about 1,000 pieces, digital print with a single
+   finish is usually right [judgment].
 
 ## Proofing ladder
 
