@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T00:52Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T01:16Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -12,17 +12,19 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 He wants one thing at a time, confirmed facts only, and "done" only after
 the lead's own proof on `main`. Only these five sessions run:
 
-- THE 23 AGENTS (5de), brief docs/briefs/w-org-23.md, four parts. Part 1
-  2fb6Lf7Am818gLYsdC `claude/w-org-23`; parts 2 to 4 `-packs-a`,
-  `-packs-b`, `-docs` (2fvRRW9QgeY1ubgwwe, 2gFGW8LK3XUjhKjAKr,
-  2dSUc8e1RYYRPeEGx3) run from df38b07453 since 00:56Z.
-- THE CLOSED LOOP (5df), brief docs/briefs/w-closed-loop.md:
-  2eP3Geud4dx9TuyazX `claude/w-closed-loop`.
+- THE 23 AGENTS (5de), brief w-org-23. Part 1 (data, code)
+  2fb6Lf7Am818gLYsdC `claude/w-org-23` d2e5212ae, runs. Guides a-d
+  `-packs-a` 07174c2b and e-z `-packs-b` 19004d21: done, checked by me.
+  Same sessions now: `-records` (lab, jobs, spend) 2fvRRW9QgeY1ubgwwe;
+  `-docs-b` 2gFGW8LK3XUjhKjAKr; `-docs` and the two red tests
+  2dSUc8e1RYYRPeEGx3. Then part 1 merges all and runs the whole check.
+- THE CLOSED LOOP (5df), brief w-closed-loop: 2eP3Geud4dx9TuyazX
+  `claude/w-closed-loop` 1714da206: 37 channels listed; two built. Five
+  points of mine open. Then two more workers for 25 tools channels.
 - THEN: the lead reviews and joins both, an independent review each, clears
   LEDGER.md and this file of the eight names, deletes the two briefs,
   makes PR 69 green and merges it (his word: "merge it"), runs the proof
   on `main`, sends him the new chart, and tells him.
-- NOTHING ELSE RUNS and nothing else joins until he says so.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
@@ -40,8 +42,6 @@ All below is saved and idle. Next was the Insurance Brokers page (5da).
   2hKLrfyvKazbrxJKRR (ten mends).
 - RAISE, the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh: 810bf2798, frame
   and client-photos pages accepted; its after-test on my word only.
-- Materials 2fX2m6hhRoXxjGSoP8 looks for real restaurant and Arabic-first
-  sites to study; the lead chooses.
 - DOOR 2gGuUdgGoSbJAAd6Tj: built; live proof on two invented businesses
   waits for the one hash and my word.
 - BLOCK 2fXQKsK8mej718dWpP f71d2578f; EXAM 2h8mbnDrnYyNx9sKv6 runs its
