@@ -4041,15 +4041,15 @@
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -4181,15 +4181,15 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -4310,15 +4310,15 @@
             "model": "claude-sonnet-5-6"
           },
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -4484,15 +4484,15 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -5285,15 +5285,15 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -6949,7 +6949,6 @@
         "industry-playbooks",
         "judge-standards",
         "measurement",
-        "out-of-home",
         "platform-specs",
         "taste",
         "uae-market",
@@ -7008,7 +7007,6 @@
         "industry-playbooks",
         "measurement",
         "media-generation",
-        "out-of-home",
         "platform-specs",
         "studio-catalogue",
         "taste",
@@ -7045,14 +7043,12 @@
         "measurement",
         "media-generation",
         "motion-design",
-        "out-of-home",
         "platform-specs",
         "social-design",
         "sound-design",
         "studio-catalogue",
         "taste",
         "uae-market",
-        "uae-media-buying",
         "video-editing",
         "video-production",
         "web-blocks",
@@ -7086,10 +7082,7 @@
       "model": "claude-sonnet-5-6",
       "packs": [
         "cro-specialist",
-        "ai-search",
-        "app-marketing",
         "compliance",
-        "crm-email",
         "design-foundations",
         "document-shapes",
         "ecommerce",
@@ -7166,7 +7159,6 @@
         "measurement",
         "media-generation",
         "motion-design",
-        "out-of-home",
         "platform-specs",
         "social-design",
         "studio-catalogue",
@@ -7229,19 +7221,16 @@
       "packs": [
         "marketing-strategist",
         "ai-search",
-        "app-marketing",
         "compliance",
         "document-shapes",
         "ecommerce",
         "industry-playbooks",
         "judge-standards",
         "measurement",
-        "out-of-home",
         "platform-specs",
         "social-listening",
         "taste",
         "uae-market",
-        "uae-media-buying",
         "video-production",
         "website-guide",
         "external/status-report"
@@ -7283,11 +7272,9 @@
         "industry-playbooks",
         "measurement",
         "media-generation",
-        "out-of-home",
         "platform-specs",
         "scrapecreators",
         "uae-market",
-        "uae-media-buying",
         "website-guide",
         "zernio",
         "external/risk-assessment"
@@ -7319,7 +7306,6 @@
         "logo-designer",
         "measurement",
         "media-generation",
-        "out-of-home",
         "platform-specs",
         "sound-design",
         "taste",
@@ -7351,7 +7337,6 @@
       "packs": [
         "seo-specialist",
         "ai-search",
-        "app-marketing",
         "compliance",
         "document-shapes",
         "ecommerce",
@@ -7408,11 +7393,11 @@
       "id": "account-manager",
       "path": "skills/account-manager",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 12,
-        "frameworks": 18,
-        "playbooks": 22,
+        "frameworks": 17,
+        "playbooks": 17,
         "named": {
           "count": 0,
           "files": []
@@ -7428,21 +7413,6 @@
         "checklists": 0,
         "frameworks": 0,
         "playbooks": 4,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "app-marketing": {
-      "id": "app-marketing",
-      "path": "skills/app-marketing",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
         "named": {
           "count": 0,
           "files": []
@@ -7488,8 +7458,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 2,
-        "frameworks": 27,
-        "playbooks": 24,
+        "frameworks": 22,
+        "playbooks": 21,
         "named": {
           "count": 2,
           "files": [
@@ -7503,7 +7473,7 @@
       "id": "client-onboarding",
       "path": "skills/client-onboarding",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 4,
         "frameworks": 27,
@@ -7524,7 +7494,7 @@
       "rules": {
         "checklists": 2,
         "frameworks": 16,
-        "playbooks": 20,
+        "playbooks": 19,
         "named": {
           "count": 0,
           "files": []
@@ -7573,11 +7543,11 @@
       "id": "copywriter",
       "path": "skills/copywriter",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
-        "checklists": 7,
+        "checklists": 6,
         "frameworks": 38,
-        "playbooks": 25,
+        "playbooks": 24,
         "named": {
           "count": 2,
           "files": [
@@ -7594,8 +7564,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 1,
-        "frameworks": 33,
-        "playbooks": 10,
+        "frameworks": 31,
+        "playbooks": 8,
         "named": {
           "count": 3,
           "files": [
@@ -7621,45 +7591,18 @@
         }
       }
     },
-    "crm-email": {
-      "id": "crm-email",
-      "path": "skills/crm-email",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 5,
-        "frameworks": 35,
-        "playbooks": 19,
-        "named": {
-          "count": 4,
-          "files": [
-            "frameworks/engagement-merges-and-rule-checks.md",
-            "frameworks/message-queue-and-stale-rules.md",
-            "frameworks/stop-rules.md",
-            "library/e3/uae-content-rules-playbook.md"
-          ]
-        }
-      }
-    },
     "cro-specialist": {
       "id": "cro-specialist",
       "path": "skills/cro-specialist",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
-        "checklists": 2,
-        "frameworks": 28,
-        "playbooks": 22,
+        "checklists": 1,
+        "frameworks": 10,
+        "playbooks": 4,
         "named": {
-          "count": 3,
-          "files": [
-            [
-              "library/f5/",
-              "growthbook-decisions-bandits-holdouts.md"
-            ],
-            "library/f5/multivariate-and-bandits.md",
-            "playbooks/wireframe-and-component-rules.md"
-          ]
+          "count": 0,
+          "files": []
         }
       }
     },
@@ -8152,11 +8095,11 @@
       "id": "graphic-designer",
       "path": "skills/graphic-designer",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 2,
         "frameworks": 48,
-        "playbooks": 28,
+        "playbooks": 27,
         "named": {
           "count": 2,
           "files": [
@@ -8233,11 +8176,11 @@
       "id": "managing-director",
       "path": "skills/managing-director",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
-        "checklists": 9,
-        "frameworks": 31,
-        "playbooks": 20,
+        "checklists": 6,
+        "frameworks": 26,
+        "playbooks": 17,
         "named": {
           "count": 1,
           "files": [
@@ -8250,11 +8193,11 @@
       "id": "marketing-strategist",
       "path": "skills/marketing-strategist",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 5,
-        "frameworks": 49,
-        "playbooks": 25,
+        "frameworks": 43,
+        "playbooks": 23,
         "named": {
           "count": 0,
           "files": []
@@ -8312,31 +8255,16 @@
       "id": "operations-manager",
       "path": "skills/operations-manager",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 9,
-        "frameworks": 16,
-        "playbooks": 24,
+        "frameworks": 15,
+        "playbooks": 22,
         "named": {
           "count": 1,
           "files": [
             "playbooks/watch-rules.md"
           ]
-        }
-      }
-    },
-    "out-of-home": {
-      "id": "out-of-home",
-      "path": "skills/out-of-home",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
         }
       }
     },
@@ -8361,11 +8289,11 @@
       "id": "project-manager",
       "path": "skills/project-manager",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 6,
-        "frameworks": 18,
-        "playbooks": 22,
+        "frameworks": 16,
+        "playbooks": 20,
         "named": {
           "count": 0,
           "files": []
@@ -8378,9 +8306,9 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 13,
+        "checklists": 12,
         "frameworks": 28,
-        "playbooks": 21,
+        "playbooks": 20,
         "named": {
           "count": 0,
           "files": []
@@ -8455,7 +8383,7 @@
       "rules": {
         "checklists": 4,
         "frameworks": 23,
-        "playbooks": 26,
+        "playbooks": 24,
         "named": {
           "count": 1,
           "files": [
@@ -8511,23 +8439,6 @@
         }
       }
     },
-    "uae-media-buying": {
-      "id": "uae-media-buying",
-      "path": "skills/uae-media-buying",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 1,
-          "files": [
-            "public-space-rules.md"
-          ]
-        }
-      }
-    },
     "video-editing": {
       "id": "video-editing",
       "path": "skills/video-editing",
@@ -8577,10 +8488,10 @@
       "id": "web-developer",
       "path": "skills/web-developer",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 11,
-        "frameworks": 50,
+        "frameworks": 54,
         "playbooks": 38,
         "named": {
           "count": 2,

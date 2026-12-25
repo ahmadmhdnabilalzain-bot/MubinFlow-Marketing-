@@ -5,8 +5,7 @@ Verified: 2026-12-14
 ## When to use
 
 A client with many products or services wants a printed or PDF
-catalogue, lookbook, price list or line sheet. Profiles and brochures
-stay in [brochure library](../../frameworks/brochure-library.md); this
+catalogue, lookbook, price list or line sheet. This
 file is for any book whose reader looks things up.
 
 ## Rule: the reader's lookup decides the structure

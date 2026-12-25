@@ -15,19 +15,6 @@ Expected answer: The compliance owner; the client's counsel decides; the client
 releases.
 File: `frameworks/crisis-and-complaint-response.md`
 
-### D38-Q38 (selection)
-Sponsorship with no lead route: yes or no?
-
-Expected answer: No; agree a measure (code, lead list, search lift) first.
-File: `frameworks/events-and-sponsorship.md`
-
-### D38-Q39 (selection)
-A vendor claims reach: what do you ask?
-
-Expected answer: Method, dates and measured results; check against the client's
-data.
-File: `frameworks/media-buying-brief.md`
-
 ### D38-Q40 (selection)
 One master asset for several placements: which frame?
 
@@ -142,27 +129,6 @@ Small budget: how many segments?
 Expected answer: One segment, one entry point, one channel.
 File: `playbooks/audience-segmentation.md`
 
-### D38-Q58 (core)
-What must a name be screened in?
-
-Expected answer: Arabic and English, said aloud, with trademark and domain
-checks the client makes.
-File: `playbooks/naming.md`
-
-### D38-Q59 (expert)
-Why make no claim of clearance?
-
-Expected answer: Clearance is a legal decision for the named person, not the
-agent.
-File: `playbooks/naming.md`
-
-### D38-Q60 (selection)
-A name fails in one language: first move?
-
-Expected answer: Fix the weak side or add a short descriptor before a full
-rename.
-File: `playbooks/naming.md`
-
 ### D38-Q61 (core)
 What fixes the gates when the date depends on a permit?
 
@@ -181,24 +147,6 @@ Pre-launch demand building: which route?
 
 Expected answer: A waitlist and owned consented list, not paid reach.
 File: `playbooks/launch-with-uncertain-date.md`
-
-### D38-Q64 (core)
-What does a monthly effectiveness claim link to?
-
-Expected answer: A business-side count and a baseline.
-File: `playbooks/effectiveness-case.md`
-
-### D38-Q65 (expert)
-No control exists: what is it called?
-
-Expected answer: A read, before and after with confounds named.
-File: `playbooks/effectiveness-case.md`
-
-### D38-Q66 (selection)
-Client wants a bigger number: what do you give?
-
-Expected answer: The range and the method, not the best week.
-File: `playbooks/effectiveness-case.md`
 
 ### D38-Q67 (core)
 What are the two tracks of the 90-day roadmap?

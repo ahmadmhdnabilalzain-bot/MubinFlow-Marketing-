@@ -148,17 +148,6 @@ the files of the units that cite them.
   Gemini; cut times, shot lengths and sound hits measured with ffmpeg
   on 2026-12-13
 
-## S7300
-- title: Climate of Dubai (monthly climate table)
-- publisher: Wikipedia, tabulating Dubai Meteorological Office and NOAA
-- url: https://en.wikipedia.org/wiki/Climate_of_Dubai
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: monthly mean daily maximum and minimum temperature,
-  relative humidity, rain days and sunshine hours for Dubai; the
-  month table in the shoot-windows file
-
 ## S7301
 - title: Fountain syntax
 - publisher: Fountain (open specification)

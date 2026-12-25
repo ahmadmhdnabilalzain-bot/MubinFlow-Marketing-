@@ -53,18 +53,6 @@ self-service, general condiments, alcohol; the client may still declare them.
 ### Q12 Is gold #b08d57 on white fine for small menu text?
 No: 3.09:1, below 4.5:1 [S7905]. `menu-layout.md`.
 
-### Q13 How many envelopes does a UAE tender need?
-The tender documents decide; one buyer asked for three, another uses an online
-platform. `tender-pack.md` [S7901] [S7902] [S7903].
-
-### Q14 What must never be in a technical volume when the buyer separates the
-offers?
-Price, in any header, caption, chart or note. `tender-pack.md` [S7903].
-
-### Q15 What goes in a document map?
-Requirement number, exact wording, response place, owner, evidence source and
-format. `tender-pack.md` [S7903].
-
 ### Q16 What does the RFP list for a federal procurement?
 Dates, clarification route, the technical and financial offers required,
 evaluation criteria, scope, timeframe, requirements and terms. `tender-
@@ -100,10 +88,6 @@ A permit through ADREC's portal; ADGM has its own for Al Maryah and Al Reem.
 ### Q23 What does Ministerial Decision 245 of 2024 concern?
 The unit price of certain consumer goods, displayed by retail stores. `sector-
 retail.md` [S7912].
-
-### Q24 Which event service does Dubai run for ticketed events?
-An event permit and a ticketing registration through the Department of Economy
-and Tourism. `sector-events.md` [S7916].
 
 ### Q25 What two files make a Word template and one with macros?
 A .dotx file; .dotm with macros. `office-templates.md` [S7917].
@@ -147,11 +131,6 @@ Wholesale: a line sheet with a 1 by 4 grid, code first, price table; a
 lookbook wastes room on pictures. Showroom: lookbook plus stock list; a code
 grid fits nobody who does not ask by code. `catalogue-structure.md`.
 
-### Q36 (selection) A buyer's RFP says nothing about format. Combined glossy
-book or clean A4 PDF in the buyer's order?
-Clean A4 PDF in the buyer's order; evaluators score by criterion and a glossy
-order costs marks. `tender-pack.md`.
-
 ### Q37 (selection) A cafe changes prices weekly. Printed book, or fixed cover
 plus inserts?
 Fixed cover plus inserts, or a digital menu; a full print goes out of date.
@@ -192,11 +171,6 @@ prints 16 pages. What is the risk of the 3 blanks?
 They sit at the back; use them for index or notes; never leave a blank in the
 middle. `catalogue-structure.md`.
 
-### Q45 (expert) A tender's Volume 1 PDF carries 'AED' in a chart alt text.
-Why does it matter and how do you find it?
-It reveals price in the technical volume; search the file and its metadata
-before release. `tender-pack.md` [S7903].
-
 ### Q46 (expert) Two bilingual cells differ in height when the Arabic name is
 long. What is the structural fix?
 Fix the cell for the longest real name in both languages and test with it
@@ -224,9 +198,3 @@ The client's; run a sum before release and return it. `sector-real-estate.md`.
 analysis. Which wins?
 The analysis, as the client confirms; the designer never edits the figure.
 `menu-layout.md` [S7900].
-
-### Q52 (expert) Why must a merged list of 400 badges be proofed by a second
-reader?
-One wrong name multiplies; a second reader plus a 10 per cent spot check
-catches spelling and field errors. `sector-events.md`.
-

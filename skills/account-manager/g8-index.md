@@ -10,8 +10,6 @@ a "Choosing" part. Scripts: `scripts/nps-score.mjs`,
 
 ## Gulf client craft (M1-03)
 
-- [Gulf meeting protocol](library/g8/gulf-meeting-protocol.md):
-  advice only, we hold no meetings: greeting to recap.
 - [Names and titles](library/g8/names-and-titles.md):
   name chains, forms of address, name cards.
 - [Gifts and hospitality](library/g8/gifts-and-hospitality.md):
@@ -24,8 +22,6 @@ a "Choosing" part. Scripts: `scripts/nps-score.mjs`,
   budget, brand and signing authority.
 - [The difficult client](library/g8/difficult-client.md):
   shifting, bullying, payment pressure, abuse.
-- [Negotiation moves](library/g8/negotiation-moves.md):
-  BATNA, anchors, concessions, walk-away.
 - [Presenting creative work](library/g8/present-creative.md):
   criteria first, one route, a decision.
 - [Creative brief craft](library/g8/creative-brief-craft.md):
@@ -36,26 +32,19 @@ a "Choosing" part. Scripts: `scripts/nps-score.mjs`,
   headline, three numbers, chart choice.
 - [Executive notes](library/g8/executive-notes.md):
   decision memo, conclusion first.
-- [Online and hybrid meetings](library/g8/remote-meetings.md):
-  advice only, we hold no calls.
 - [Industry fluency](library/g8/industry-fluency.md):
   five-line P&L, sector levers.
 
 ## Growth, retention and money talk (M1-08)
 
 - [Renewal and retention](library/g8/renewal.md): calendar, signals, save plays.
-- [Quarterly business review](library/g8/qbr.md): steps, agenda, deck outline.
 - [Client satisfaction](library/g8/client-satisfaction.md):
   NPS, pulse, closing the loop.
 - [Upsell and expansion](library/g8/upsell-method.md): trigger, proof, pilot.
-- [The price-rise conversation](library/g8/price-rise-talk.md):
-  reason, options, floor.
 - [Year-end learning loop](library/g8/learning-loop.md):
   post-mortem and case write-up.
 - [CRM and account notes](library/g8/crm-log.md):
   contact, decision, commitment logs.
-- [Chasing payment](library/g8/chase-payment.md):
-  day-by-day clock, legal routes.
 - [Invoicing queries](library/g8/invoicing-queries.md):
   classify, evidence, credit note.
 - [Reading client clauses](library/g8/clause-reading.md):
@@ -65,11 +54,6 @@ a "Choosing" part. Scripts: `scripts/nps-score.mjs`,
 
 ## Worked examples
 
-- [Example: family group meeting](library/g8/g8-meeting-basma-family-group.md)
-- [Example: renewal and price rise](library/g8/g8-renewal-price-rise-tharwa.md)
-- [Example: overdue invoice](library/g8/g8-overdue-chase-rimal.md)
-- [Example: QBR and satisfaction](library/g8/g8-qbr-daleel.md)
-- [QBR template](library/g8/qbr-template.md)
 
 ## Which file for which brief
 

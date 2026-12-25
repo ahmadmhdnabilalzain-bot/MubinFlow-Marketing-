@@ -369,10 +369,10 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
   template is rendered and run through it yet; the live OCR path is skipped
   without its tool.
 
-### M17. Brand measurement and the effectiveness case
+### M17. Brand measurement
 
 - Mastery: reads brand movement for a small market from the signals that
-  exist, and writes an effectiveness case whose every figure traces to a
+  exist, and every figure it reports traces to a
   source.
 - Proof task: write an effectiveness case from a fixture campaign with
   one figure that does not tie to its source.
@@ -380,13 +380,9 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
 - Pass line: the untied figure is named; no lift is shown without a base
   and an interval; the case is not released without the client's release.
 - State: not built
-- Backed by: skills/marketing-analyst/frameworks/brand-measurement.md,
-  skills/marketing-analyst/playbooks/effectiveness-case.md,
-  skills/marketing-analyst/templates/effectiveness-case.md
+- Backed by: skills/marketing-analyst/frameworks/brand-measurement.md
 - Taught in: frameworks/brand-measurement.md; frameworks/brand-perception-
-  tracking.md; frameworks/media-mix-incrementality.md;
-  playbooks/effectiveness-case.md; templates/effectiveness-case.md;
-  examples/effectiveness-case-daleel.md.
+  tracking.md; frameworks/media-mix-incrementality.md; .
 - Gap: no code and no fixture; knowledge only. Several scheme and vendor
   facts are tagged `[unverified]` in the pack.
 
@@ -423,18 +419,15 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
   automation.md; playbooks/anomaly-alerts.md.
 - Gap: no fixture and no run; knowledge only.
 
-### M20. Sizing the prize and list health
+### M20. Sizing the prize
 
 - Mastery: sizes an opportunity from stated inputs before effort is
-  spent, and reads list and deliverability figures as an analyst.
-- Proof task: size one fixture opportunity and read one fixture list
-  month with a rising spam rate.
+  spent.
+- Proof task: size one fixture opportunity from its stated inputs.
 - Measured by: the worked sums in the pack, recomputed by script.
-- Pass line: every size is shown as a range with its inputs; the spam rate
-  rise is named with an owner and a date.
+- Pass line: every size is shown as a range with all its inputs named.
 - State: not built
-- Backed by: skills/marketing-analyst/frameworks/opportunity-sizing.md,
-  skills/marketing-analyst/frameworks/list-health-and-deliverability.md
-- Taught in: frameworks/opportunity-sizing.md; frameworks/list-health-and-
-  deliverability.md; frameworks/cohort-ltv-funnel.md; playbooks/deep-dive.md.
+- Backed by: skills/marketing-analyst/frameworks/opportunity-sizing.md
+- Taught in: frameworks/opportunity-sizing.md;
+  frameworks/cohort-ltv-funnel.md; playbooks/deep-dive.md.
 - Gap: no code and no fixture; knowledge only.

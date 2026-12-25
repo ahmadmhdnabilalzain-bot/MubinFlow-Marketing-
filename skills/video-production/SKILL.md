@@ -101,14 +101,10 @@ public, paid or sent to people waits for the client's release.
   planning pacing or reading a retention curve.
 - [Pre-production](preproduction.md): read when turning an idea into a
   script, storyboard, shot list or call sheet.
-- [Shooting on a phone](phone-shooting.md): read when briefing a person
-  who films on a phone, or judging footage.
 - [Photography by subject](photography.md): read when directing photos
   of products, food, interiors, people or services.
 - [Talking head and founder video](talking-head.md): read when the
   client or an expert speaks to camera.
-- [Creator and customer content](ugc-and-rights.md): read when briefing
-  a creator or reusing a customer's video.
 - [Editing for the shoot](editing.md): read when planning what a shoot
   must hand to the edit; the editing craft is in
   [video-editing](../video-editing/SKILL.md).

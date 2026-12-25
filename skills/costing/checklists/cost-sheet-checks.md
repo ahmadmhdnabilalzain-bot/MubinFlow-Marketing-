@@ -55,11 +55,6 @@ Each item passes or fails on evidence in the sheet.
       no run) went back to its producer, with what is missing.
 - [ ] Each piece names its media source (client's own, AI-made, shoot);
       the plan costed is the one the agent chose or the client asked.
-- [ ] A shoot (advice only until talent registers) is the shooter's
-      price + 20%, never cost times a number; before
-      the sign-up the shooter's price is the higher end of three named,
-      dated UAE sources. A quote far from the two earlier ones is
-      flagged and explained, not forced.
 - [ ] Every other real-world service is its own line at the higher
       end of three named, dated sources; outside talent + 20% (4hp),
       nothing added to travel, permits, printing or licences.

@@ -26,11 +26,6 @@
    "search-keywords",
    "website"
   ],
-  "app-marketing": [
-   "organic-social",
-   "paid",
-   "search-optimisation"
-  ],
   "arabic-editor": "all",
   "blender": [
    "organic-social",
@@ -211,11 +206,6 @@
    "website"
   ],
   "operations-manager": "all",
-  "out-of-home": [
-   "paid",
-   "paid-social",
-   "paid-search"
-  ],
   "performance-lead": [
    "paid",
    "paid-social",
@@ -285,11 +275,6 @@
    "organic-social"
   ],
   "uae-market": "all",
-  "uae-media-buying": [
-   "paid",
-   "paid-social",
-   "paid-search"
-  ],
   "video-editing": [
    "organic-social",
    "paid",

@@ -4,9 +4,8 @@
 - Version: v1, 2027-01-08
 - Author: `project-manager`
 - Status: signed off
-- Built from: `roadmap-90d` v1, `marketing-strategy` v1,
-  `content-pillars` v1, `client-brief` v1, `onboarding-pack` v1,
-  `resource-confirmation` v1
+- Built from: `roadmap-90d` v1, `marketing-strategy` v1, `content-pillars` v1,
+  `client-brief` v1, `onboarding-pack` v1
 - Sign-off: `operations-manager`, 2027-01-08
 
 ## Objective and commitments
@@ -67,7 +66,7 @@ days and links, weekends removed; the project buffer is the row T23.
 | T11 | Ad copy AR, EN, UR | copywriter | 4 | copy |
 | T12 | Copy sign-off | creative-director | 1 | sign-off |
 | T13 | Client approval of ads | client | 4 | client approval |
-| T14 | landing-page-spec | cro-specialist | 3 | build |
+| T14 | page brief | cro-specialist | 3 | build |
 | T15 | Form and page microcopy | copywriter | 2 | copy |
 | T16 | landing-page-build | web-developer | 5 | build |
 | T17 | qa-report | web-developer | 2 | build |
@@ -152,7 +151,7 @@ days and links, weekends removed; the project buffer is the row T23.
 | creative-director | 2027-01-25 | 4 | 22 | 18 |
 | web-developer | 2027-01-25 | 21 | 30 | 70 |
 
-`resource-confirmation` v1 covers these agents, confirmed 2027-01-11.
+resource check v1 covers these agents, confirmed 2027-01-11.
 
 ## Cadence and escalation
 

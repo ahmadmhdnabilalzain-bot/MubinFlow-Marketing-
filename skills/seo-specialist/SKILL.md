@@ -245,4 +245,4 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Tools](tools.md): read to choose a tool; limits; how this agent gets results.
 - [Sources](sources.md): the sources behind every tagged fact.
 - Other packs: [google-data](../google-data/SKILL.md) (speed, Places),
-  [app-marketing](../app-marketing/SKILL.md), [ai-search](../ai-search/SKILL.md)
+  [ai-search](../ai-search/SKILL.md)

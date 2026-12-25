@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"742c07612b",
+   "hash":"21dbd7365f",
    "tags":[
    "frameworks","reads","playbooks","review","briefs","client","creative",
    "signing"
@@ -41,7 +41,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"0edd5a3df5",
+   "hash":"c18e97ee21",
    "tags":[
    "supports","title","https","published","publisher","retrieved","tier",
    "help"
@@ -157,70 +157,68 @@
    [896,2,"S7715"],
    [904,2,"S7716"],
    [912,2,"S7717"],
-   [920,2,"S7718"],
-   [928,2,"S7719"],
-   [936,2,"S8501"],
-   [944,2,"S8502"],
-   [952,2,"S8503"],
-   [960,2,"S8504"],
-   [969,2,"S8505"],
-   [978,2,"S8506"],
-   [986,2,"S11420"],
-   [996,2,"S11421"],
-   [1005,2,"S11422"],
-   [1014,2,"S11423"],
-   [1023,2,"S11424"],
-   [1033,2,"S11425"],
-   [1042,2,"S11426"],
-   [1051,2,"S11427"],
-   [1061,2,"S11428"],
-   [1070,2,"S11429"],
-   [1083,2,"S11430"],
-   [1092,2,"S11434"],
-   [1100,2,"S13405"],
-   [1110,2,"S13406"],
-   [1120,2,"S13409"],
-   [1130,2,"S13410"],
-   [1141,2,"S13411"],
-   [1152,2,"S15240"],
-   [1164,2,"S15241"],
-   [1175,2,"S15242"],
-   [1184,2,"S15244"],
-   [1193,2,"S15245"],
-   [1204,2,"S15246"],
-   [1213,2,"S15247"],
-   [1223,2,"S15248"],
-   [1233,2,"S15249"],
-   [1242,2,"S17300"],
-   [1255,2,"S19150"],
-   [1266,2,"S19151"],
-   [1278,2,"S20500"],
-   [1290,2,"S20501"],
-   [1303,2,"S20502"],
-   [1314,2,"S20503"],
-   [1325,2,"S32000"],
-   [1339,2,"S32001"],
-   [1350,2,"S32002"],
-   [1362,2,"S32003"],
-   [1372,2,"S38910"],
-   [1385,2,"S38911"],
-   [1397,2,"S38912"],
-   [1406,2,"S38913"],
-   [1415,2,"S41001"],
-   [1433,2,"S41002"],
-   [1443,2,"S41003"],
-   [1455,2,"S41004"],
-   [1465,2,"S41005"],
-   [1475,2,"S41006"],
-   [1486,2,"S41007"],
-   [1497,2,"S41008"],
-   [1507,2,"S41009"],
-   [1517,2,"S41010"],
-   [1528,2,"S41011"],
-   [1539,2,"S41012"],
-   [1549,2,"S41013"],
-   [1559,2,"S41014"],
-   [1568,2,"S17630"]
+   [920,2,"S8501"],
+   [928,2,"S8502"],
+   [936,2,"S8503"],
+   [944,2,"S8504"],
+   [953,2,"S8505"],
+   [962,2,"S8506"],
+   [970,2,"S11420"],
+   [980,2,"S11421"],
+   [989,2,"S11422"],
+   [998,2,"S11423"],
+   [1007,2,"S11424"],
+   [1017,2,"S11425"],
+   [1026,2,"S11426"],
+   [1035,2,"S11427"],
+   [1045,2,"S11428"],
+   [1054,2,"S11429"],
+   [1067,2,"S11430"],
+   [1076,2,"S11434"],
+   [1084,2,"S13405"],
+   [1094,2,"S13406"],
+   [1104,2,"S13409"],
+   [1114,2,"S13410"],
+   [1125,2,"S13411"],
+   [1136,2,"S15240"],
+   [1148,2,"S15241"],
+   [1159,2,"S15242"],
+   [1168,2,"S15244"],
+   [1177,2,"S15245"],
+   [1188,2,"S15246"],
+   [1197,2,"S15247"],
+   [1207,2,"S15248"],
+   [1217,2,"S15249"],
+   [1226,2,"S17300"],
+   [1239,2,"S19150"],
+   [1250,2,"S19151"],
+   [1262,2,"S20500"],
+   [1274,2,"S20501"],
+   [1287,2,"S20502"],
+   [1298,2,"S20503"],
+   [1309,2,"S32000"],
+   [1323,2,"S32001"],
+   [1334,2,"S32002"],
+   [1346,2,"S32003"],
+   [1356,2,"S38910"],
+   [1369,2,"S38911"],
+   [1381,2,"S38912"],
+   [1390,2,"S38913"],
+   [1399,2,"S41001"],
+   [1417,2,"S41002"],
+   [1427,2,"S41003"],
+   [1439,2,"S41004"],
+   [1449,2,"S41005"],
+   [1459,2,"S41006"],
+   [1470,2,"S41007"],
+   [1481,2,"S41008"],
+   [1491,2,"S41009"],
+   [1501,2,"S41010"],
+   [1512,2,"S41011"],
+   [1523,2,"S41012"],
+   [1533,2,"S41013"],
+   [1543,2,"S41014"],
+   [1552,2,"S17630"]
   ]},
   {"file":
    "tools.md",
@@ -339,9 +337,9 @@
   ]},
   {"file":
    "signoff-review.md",
-   "hash":"d2f9b7eeb4",
+   "hash":"44993d83e5",
    "tags":[
-   "file","arabic","every","check","failed","field","piece","record"
+   "arabic","every","file","check","failed","field","piece","record"
   ],"sections":[
    [1,1,"Checklist: sign-off (others' work)"],
    [7,2,"Must pass"],
@@ -349,7 +347,7 @@
    [75,2,"Should pass"],
    [87,2,"Video brief extras"],
    [96,2,"Outdoor and screen extras"],
-   [102,2,"Record"]
+   [101,2,"Record"]
   ]},
   {"file":
    "vendor-and-craft-checks.md",
@@ -1023,7 +1021,7 @@
   ]},
   {"file":
    "long-and-short.md",
-   "hash":"f1e1fe5357",
+   "hash":"4c3e62f4a6",
    "tags":[
    "brand","assets","build","activation","split","offers","creative",
    "client"
@@ -1036,9 +1034,9 @@
    [44,2,"How to apply"],
    [55,2,"Worked mini-example"],
    [62,2,"Failure modes"],
-   [72,2,"What the sources add, read 14 Dec 2026"],
-   [83,2,"Choosing"],
-   [96,2,"More traps"]
+   [69,2,"What the sources add, read 14 Dec 2026"],
+   [80,2,"Choosing"],
+   [93,2,"More traps"]
   ]},
   {"file":
    "minimum-line-widths.md",
@@ -1378,20 +1376,20 @@
   ]},
   {"file":
    "signoff-dates-and-fixed-slots.md",
-   "hash":"c4692a07e7",
+   "hash":"c34b6a574b",
    "tags":[
-   "dates","working","slot","calendar","hours","counting","days","seller"
+   "dates","working","slot","calendar","hours","counting","days","swap"
   ],"sections":[
    [1,1,"Sign-off dates across closures, and swap rights on a fi…"],
    [5,2,"When to use it"],
-   [14,2,"Map"],
-   [19,2,"Counting back: one calendar, the brief's"],
-   [67,2,"Asking the seller for swap rights on a fixed slot"],
-   [98,2,"Scheduling inside stated hours"],
-   [119,2,"Failure modes"],
-   [125,2,"Choosing"],
-   [138,2,"What the sources add, read 14 Dec 2026"],
-   [144,2,"More traps"]
+   [12,2,"Map"],
+   [17,2,"Counting back: one calendar, the brief's"],
+   [65,2,"Asking the seller for swap rights on a fixed slot"],
+   [94,2,"Scheduling inside stated hours"],
+   [115,2,"Failure modes"],
+   [121,2,"Choosing"],
+   [134,2,"What the sources add, read 14 Dec 2026"],
+   [140,2,"More traps"]
   ]},
   {"file":
    "single-minded-proposition.md",
@@ -1493,7 +1491,7 @@
  {"dir":"library/ambition","files":[
   {"file":
    "before-after-ideas.md",
-   "hash":"dc8463f7c4",
+   "hash":"1d124e31b0",
    "tags":[
    "picture","pass","second","real","date","every","wording","face"
   ],"sections":[
@@ -1602,37 +1600,16 @@
    [83,2,"Choosing"]
   ]},
   {"file":
-   "effectiveness-case.md",
-   "hash":"2e1ce28b1a",
-   "tags":[
-   "results","work","case","baseline","sales","caused","claiming",
-   "client's"
-  ],"sections":[
-   [1,1,"Playbook: building an effectiveness case"],
-   [5,2,"Trigger"],
-   [13,2,"Method"],
-   [39,2,"Numbers to hold"],
-   [51,2,"UAE angle"],
-   [58,2,"Starting points"],
-   [65,2,"Run here"],
-   [72,2,"Trap"],
-   [78,2,"Quality gate"],
-   [88,2,"Choosing"],
-   [100,2,"Worked example (invented): Zahra Dates, Ramadan gift box"],
-   [111,2,"What the sources add, read 14 Dec 2026"],
-   [121,2,"More traps"]
-  ]},
-  {"file":
    "index.md",
-   "hash":"0791d91265",
+   "hash":"32aa35a153",
    "tags":[
    "five","brief","sources","tests","craft","direction","file","here"
   ],"sections":[
    [1,1,"Index: unit J1, craft direction and strategy hand-over"],
    [10,2,"Craft direction (frameworks)"],
    [27,2,"Strategy hand-over and briefs (playbooks)"],
-   [38,2,"Script, evals, sources"],
-   [46,2,"What was run here, 14 Dec 2026"]
+   [36,2,"Script, evals, sources"],
+   [44,2,"What was run here, 14 Dec 2026"]
   ]},
   {"file":
    "insight-mining.md",
@@ -1770,15 +1747,15 @@
  {"dir":"library/j9","files":[
   {"file":
    "choosing.md",
-   "hash":"d95cb8a14c",
+   "hash":"24edf0056b",
    "tags":[
    "file","idea","claims","read","client","film","green","line"
   ],"sections":[
    [1,1,"Choosing: idea type, platform and route"],
-   [41,2,"Three tie-breakers"],
-   [50,2,"Misfits to catch"],
-   [57,2,"How to use it, and a decision rule"],
-   [66,2,"More traps"]
+   [40,2,"Three tie-breakers"],
+   [49,2,"Misfits to catch"],
+   [56,2,"How to use it, and a decision rule"],
+   [65,2,"More traps"]
   ]},
   {"file":
    "creative-ethics.md",
@@ -1893,7 +1870,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"69d78e57da",
+   "hash":"8c1e918d7a",
    "tags":[
    "creative","sources","beyond","choosing","claims","ideas","leadership",
    "platforms"
@@ -1901,8 +1878,8 @@
    [1,1,"Platforms, responsibility and leadership (unit J9)"],
    [9,2,"Ideas beyond film and social"],
    [16,2,"Platforms"],
-   [22,2,"Responsibility"],
-   [32,2,"Leadership"]
+   [21,2,"Responsibility"],
+   [31,2,"Leadership"]
   ]},
   {"file":
    "media-neutral-ideation.md",
@@ -1920,22 +1897,6 @@
    [43,2,"Method 5: the \"pull\" test"],
    [48,2,"Choosing"],
    [57,2,"Worked example"]
-  ]},
-  {"file":
-   "ooh-cinema-direction.md",
-   "hash":"4acc1a3651",
-   "tags":[
-   "cinema","rule","line","method","read","roadside","idea","out-of-home"
-  ],"sections":[
-   [1,1,"Out-of-home and cinema direction"],
-   [11,2,"What a top practitioner holds"],
-   [16,2,"Method 1: the glance test"],
-   [26,2,"Method 2: the sequence"],
-   [33,2,"Method 3: the digital screen"],
-   [42,2,"Method 4: cinema"],
-   [50,2,"Method 5: mapping to the neighbourhood"],
-   [56,2,"Choosing"],
-   [65,2,"Worked example"]
   ]},
   {"file":
    "partnership-ideas.md",
@@ -2256,7 +2217,7 @@
   ]},
   {"file":
    "brief-a-creator.md",
-   "hash":"64d1bd9f73",
+   "hash":"963183c908",
    "tags":[
    "creator","brief","posting","claims","creator's","label","wording",
    "account"
@@ -2301,21 +2262,21 @@
   ]},
   {"file":
    "consistency-governance.md",
-   "hash":"b2a369b1fb",
+   "hash":"2c2f065ecb",
    "tags":[
-   "assets","audit","channels","fits","review","rule","accounts","agency"
+   "assets","audit","channels","fits","review","rule","agency","client"
   ],"sections":[
    [1,1,"Playbook: keep assets consistent across channels"],
    [3,2,"Trigger"],
    [9,2,"Inputs"],
-   [16,2,"Steps"],
-   [40,2,"Decision points"],
-   [51,2,"Quality gate"],
-   [56,2,"Output"],
-   [61,2,"Failure modes"],
-   [70,2,"Effort"],
-   [74,2,"Choosing"],
-   [88,2,"More traps"]
+   [14,2,"Steps"],
+   [38,2,"Decision points"],
+   [49,2,"Quality gate"],
+   [54,2,"Output"],
+   [59,2,"Failure modes"],
+   [68,2,"Effort"],
+   [72,2,"Choosing"],
+   [86,2,"More traps"]
   ]},
   {"file":
    "creative-brief.md",

@@ -6,7 +6,8 @@ or model provider; per-client margin below target; a new client.
 **Inputs:** run logs with token cost, tool inventory, supplier
 invoices, time entries, packages per client.
 
-**Output:** a cost section in the `ops-review` and any decision note.
+**Output:** a cost section in the monthly operations figures and any decision
+note.
 
 ## Cost per client
 

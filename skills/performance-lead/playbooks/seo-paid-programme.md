@@ -49,7 +49,7 @@ the message tests queue. No separate artifact.
 4. **Share landing pages.** One page per intent, owned by the Conversion
    Specialist; paid and organic point to the same page where the
    intent matches, so conversion work compounds. Done when the
-   `landing-page-spec` lists which campaigns and which keyword-map
+   page brief lists which campaigns and which keyword-map
    rows use each page. Keep a separate paid-only page when an offer
    or claim cannot live on an indexed page. Google's Quality Score
    is a diagnostic, not a KPI, so judge page quality on conversion,

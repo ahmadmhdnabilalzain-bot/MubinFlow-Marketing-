@@ -3,7 +3,7 @@
 Trigger: the monthly cycle, a new manager, a performance concern, or a
 change in the agency's goals.
 
-Inputs: `agency-scorecard`, `ops-review`, `account-plan` entries,
+Inputs: monthly operations figures, account record entries,
 `escalation` notes, each manager's goals and last review.
 
 The senior team: Operations Manager, Account Manager, Creative

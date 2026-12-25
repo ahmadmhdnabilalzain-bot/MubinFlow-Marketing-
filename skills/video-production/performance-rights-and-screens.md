@@ -13,7 +13,7 @@ TV and other screens. The batch method is in
 
 A creator post becomes an ad only with the creator's permission,
 given in the platform, not by message alone. The contract and usage
-terms come first (see [ugc-and-rights.md](ugc-and-rights.md)); the
+terms come first; the
 platform permission comes second and does not replace them.
 
 ### Meta partnership ads
@@ -145,8 +145,7 @@ Production decisions only; buying and specifications sit elsewhere
 - **Length**: build 6, 15 and 30 second cuts from the same modules;
   the shortest cut is a new edit with its own hook, not a trim of the
   long one [judgment].
-- **Digital out-of-home**: craft and specs are not here; they move
-  to the out-of-home pack when it exists. What production must hand
+- **Digital outdoor**: craft and specs are not here. What production must hand
   over now: the master at the highest quality, a version with no
   small type, and a silent version.
 - **Hand-over**: a delivery note per cut with file name, duration,

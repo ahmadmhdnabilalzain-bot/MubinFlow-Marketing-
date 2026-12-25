@@ -5,7 +5,7 @@ knowledge pack. Fixture clients are fictional.
 
 ## Scenario 1: monthly review from a log
 
-You are asked for the monthly `ops-review` for Daleel Home Care's
+You are asked for the monthly monthly operations figures for Daleel Home Care's
 paid search line. Log of eight finished items for the four weeks to
 Friday 27 November 2026 (working days 1 to 20; `c` created, `s`
 started, `r` entered review, `d` done, `rw` rework 1 or 0, `t` touch

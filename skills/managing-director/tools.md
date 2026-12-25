@@ -47,15 +47,12 @@ vendor's page before relying on one.
 
 - Used for: templates, version control, e-signature, viewed
   notifications.
-- Settings: the [proposal template](templates/proposal.md) as locked
-  sections; cost-sheet lines as a shared table; expiry date automatic at 30
-  days; signed copies stored with the client record.
 - Pitfalls: old pricing in a reused template; e-signature that the
   client's legal team will not accept: confirm before sending.
 
 ## Dashboards
 
-- Used for: the `agency-scorecard` and client reports.
+- Used for: the monthly figures and client reports.
 - Settings: one source per metric, refreshed before the review; a
   cut-off date on every page; thresholds from [agency economics](
   frameworks/agency-economics.md).

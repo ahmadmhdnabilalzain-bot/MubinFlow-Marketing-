@@ -243,8 +243,7 @@ Shared packs, by entry only: [editing](../video-editing/SKILL.md),
 [compliance](../compliance/SKILL.md), [media](../media-generation/SKILL.md),
 [elevenlabs](../elevenlabs/SKILL.md) (speech timing for captions),
 [city and environment](../blender/playbook-city-and-environment.md).
-Outdoor screens: [out-of-home](../out-of-home/SKILL.md) loops-and-motion
-and film-delivery-playbook. Load [taste](../taste/SKILL.md) when making
+ Load [taste](../taste/SKILL.md) when making
 or checking work.
 - Library: [edit craft](library/h4/index.md), [open tools](library/h9/index.md)
   ("EDL", "XML"), [premix, music, upscale, flash](library/m10/index.md).

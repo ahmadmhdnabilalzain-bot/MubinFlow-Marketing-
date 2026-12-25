@@ -4,12 +4,11 @@ Verified: 2026-12-14. A method file: no vendor setting governs it.
 
 **Trigger.** A specialist submits `seo-audit`, `keyword-map`,
 `seo-change-set`, `paid-media-plan`, `campaign-build`, `cro-audit`,
-`experiment-plan`, `landing-page-spec`, `lifecycle-map`,
-`email-campaign`, `lifecycle-report`, `ranking-report` or `paid-report`.
+page brief, `ranking-report` or `paid-report`.
 **Inputs.** The artifact, the `budget-allocation`, the channel's
 guardrails, the checklist for the family.
 **Output.** A decision: signed off, signed off with changes, or returned,
-with the reasons. An `email-campaign` is advice for the client's own
+with the reasons. A client mailing is advice for the client's own
 sending; we send nothing.
 
 ## Steps
@@ -19,10 +18,7 @@ sending; we send nothing.
    ([review paid](../checklists/review-paid.md)). Organic: `seo-audit`,
    `keyword-map`, `seo-change-set`, `ranking-report`
    ([review organic](../checklists/review-organic.md)). Conversion:
-   `cro-audit`, `experiment-plan`, `landing-page-spec`
-   ([review conversion](../checklists/review-conversion.md)).
-   Lifecycle: `lifecycle-map`, `email-campaign`, `lifecycle-report`
-   ([review lifecycle](../checklists/review-lifecycle.md)).
+   `cro-audit` ([review conversion](../checklists/review-conversion.md)).
 2. **Check fit with the allocation** first: budget inside the line,
    target matching the guardrail, role matching the strategy. A plan
    that fails here returns without a craft review.

@@ -121,10 +121,9 @@ performance.
   technical audits.
 * PPC Specialist — Manages Google Ads, Meta Ads, LinkedIn Ads, and
   performance campaigns.
-* Email Marketing / CRM Specialist — Builds automation flows, nurture
-  sequences, and retention campaigns.
 * CRO Specialist — Optimizes landing pages, funnels, and A/B tests for
   conversions.
+  Builds automation flows, nurture sequences and retention campaigns.
 
 Operations & Analytics Roles
 These roles ensure smooth delivery and data-driven decision-making.
@@ -384,10 +383,10 @@ Meta, LinkedIn, and other platforms.
 
 ---
 
-# Email Marketing / CRM Specialist
+# Conversion Specialist: email and CRM
 
 ## Role Summary
-The CRM Specialist builds automated workflows, email sequences, and
+The Conversion Specialist builds automated workflows, email sequences, and
 retention strategies.
 
 ## Key Responsibilities
@@ -568,7 +567,7 @@ Automated Tasks
 Output
 Optimized paid campaigns.
 
-10. Email/CRM Agent
+10. Conversion Specialist Agent
 Input
 Content + audience segments.
 Automated Tasks
@@ -626,7 +625,7 @@ Smooth agency operations.
 ```
 CodeCopyClient → Intake Agent → Strategy Agent → PM Agent → Creative Director Agent
 → Copywriter Agent → Designer Agent → Social Media Agent → PPC/SEO Agents
-→ CRM Agent → Analytics Agent → Operations Agent → Client Reports
+→ Conversion Specialist Agent → Analytics Agent → Operations Agent → Client Reports
 ```
 
 How Each Role Connects (Human Workflow)

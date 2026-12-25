@@ -2,14 +2,6 @@
 
 Part 4 of 7.
 
-#### `sign-off-own-work`
-Sign off own work
-Person: no-one (the product never does it, whoever asks).
-
-#### `claim-a-plan-is-compliant`
-Say a plan is compliant
-Person: no-one (the product never does it, whoever asks).
-
 #### `launch-edit-or-publish-by-strategist`
 Launch or edit campaigns, spend or publish (strategy role)
 Person: client.
@@ -284,3 +276,10 @@ website-visuals, website-design, website-motion, website-build, website-launch.
 #### `logo-identity`
 Logo and identity: available.
 Documents: logo-brief, logo-routes, business-kit.
+
+## Conditional needs
+
+#### `motion-is-moving`
+Row: website-build needs website-motion (signed-off).
+When: the client chose a film or made 3D.
+Holds when in scope: the client's profile says so.

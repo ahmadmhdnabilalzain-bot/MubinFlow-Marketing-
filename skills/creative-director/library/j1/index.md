@@ -30,8 +30,6 @@ and why (4gx). Nothing here is a default; the brief decides.
   form, quality gate.
 - [Positioning and platform](positioning-and-platform.md): five
   components, nine-line platform, tests.
-- [Effectiveness case](effectiveness-case.md): objective, baseline,
-  other causes, ROMI.
 - [Brief a craft direction](brief-a-craft-direction.md): the hand-in
   from concept to maker, with a gate.
 

@@ -115,20 +115,17 @@ High-ticket launch pages draw the sharpest requests. The rules:
   client's, and what worked for it is unknown. Replace with the
   principles read from three rivals (what the visitor needs first:
   price, date, place, proof), built with the client's own photographs
-  and words. Worked in the
-  [Falak example](../examples/low-traffic-plan-falak-pottery.md).
+  and words.
 
 ## The honest upgrade pattern
 
 Offer timing and live-price rules sit in the strategist's
 offer-timing-and-live-pricing framework (marketing-strategist pack).
 
-For a free-to-paid page or prompt: show the price in AED (VAT included
-where charged),
-the renewal rule and the cancel route on the same screen; trigger the
-prompt from real use, not from the page load; allow "not now" without
-a guilt line. Any email or WhatsApp
-flow is the client's own: not a service we sell. [judgment]
+For a free-to-paid page or prompt: show the price in AED (VAT included where
+charged), the renewal rule and the cancel route on the same screen; trigger the
+prompt from real use, not from the page load; allow "not now" without a guilt
+line. [judgment]
 
 ## When asked to do one
 

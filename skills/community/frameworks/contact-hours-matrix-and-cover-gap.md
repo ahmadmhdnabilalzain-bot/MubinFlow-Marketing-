@@ -100,13 +100,12 @@ nights, sets the on-call tier. [judgment]
 
 ## Windows that lapse
 
-A message at Thu 17:30 opens a 24-hour window that closes Fri 17:30;
-the first duty hour is 63 hours away. After the window a reply needs
-the platform's later route (WhatsApp template, Instagram human-agent
-tag) [S6][S15]. Write for each platform: window end, first duty hour,
-the gap, and which later route the reply will use and what it costs
-([economics](whatsapp-economics-and-policy.md)). A Google review has
-no window, so the gap is only delay: the matrix says so.
+A message at Thu 17:30 opens a 24-hour window that closes Fri 17:30; the first
+duty hour is 63 hours away. After the window a reply needs the platform's later
+route (WhatsApp template, Instagram human-agent tag) [S6][S15]. Write for each
+platform: window end, first duty hour, the gap, and which later route the reply
+will use and what it costs. A Google review has no window, so the gap is only
+delay: the matrix says so.
 
 ## A legal threat at 02:00 on Friday
 

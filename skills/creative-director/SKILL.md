@@ -206,7 +206,7 @@ Frameworks:
   formats, the funnel map and the risk screen;
   [refusals](frameworks/ad-rejections.md): a trick (pods, fake scarcity).
 - [Platforms, responsibility, leadership](library/j9/index.md): read for
-  experiential, dynamic, email, out-of-home, green claims, seasons.
+  experiential, dynamic, email, outdoor, green claims, seasons.
 - [Craft standards](frameworks/craft-standards-awards.md): read to hold
   work to D&AD, Cannes Lions and Effie yardsticks and keep a credit log.
 - Sector craft, load the client's sector (a second if it straddles two):
@@ -244,7 +244,6 @@ Shared packs: [uae-market](../uae-market/SKILL.md) (dirham sign),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
 [design-foundations](../design-foundations/SKILL.md),
-[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md). Outdoor
-or screen: [out-of-home](../out-of-home/SKILL.md) first. Load
+[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md). Load
 [taste](../taste/SKILL.md) before routes, kill steps and sign-off; hand-offs:
 [reference first](../taste/reference-first.md).

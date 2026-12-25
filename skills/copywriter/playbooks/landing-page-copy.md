@@ -2,9 +2,9 @@
 
 ## Trigger
 
-A `landing-page-spec` (from the Conversion Specialist) or a site build needs
-page copy. Inputs: `landing-page-spec` (sections, goal, traffic
-source), `cro-audit` (what to fix on an existing page),
+A paid landing page or a site build needs page copy. Inputs: the page
+brief (sections, goal, traffic source), `cro-audit` (what to fix on an existing
+page),
 `creative-brief`, `creative-direction`, voice guide, proofs the client holds,
 `keyword-map` and `seo-change-set` for organic pages, the ad copy that feeds the
 page.

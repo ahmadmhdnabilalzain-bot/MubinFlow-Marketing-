@@ -7,7 +7,7 @@ Verified: 2026-12-11
 One artwork that must live at very different sizes and on things, not
 only paper: a roadside bulletin, a facade, a vehicle, an aircraft tail,
 a uniform, a boarding pass. Print numbers for paper are in `print.md`;
-outdoor media and permits are in the out-of-home pack. Outdoor adverts
+outdoor permits are in the compliance pack. Outdoor adverts
 are advice only (4vi); an outdoor size is drawn inside an identity order.
 
 ## The method: size by sight, then check by sum

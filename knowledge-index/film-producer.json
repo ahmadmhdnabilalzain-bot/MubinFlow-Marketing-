@@ -22,7 +22,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"0397c9ee52",
+   "hash":"8d8b0abf9c",
    "tags":[
    "supports","https","tier","title","published","publisher","retrieved",
    "html"
@@ -41,46 +41,45 @@
    [119,2,"S12"],
    [129,2,"S13"],
    [139,2,"S88"],
-   [151,2,"S7300"],
-   [162,2,"S7301"],
-   [172,2,"S7302"],
-   [183,2,"S7303"],
-   [194,2,"S10900"],
-   [204,2,"S10901"],
-   [215,2,"S10902"],
-   [226,2,"S10903"],
-   [237,2,"S10904"],
-   [247,2,"S10905"],
-   [257,2,"S10906"],
-   [267,2,"S10907"],
-   [278,2,"S10908"],
-   [288,2,"S10909"],
-   [298,2,"S10910"],
-   [308,2,"S10911"],
-   [317,2,"S10913"],
-   [327,2,"S12710"],
-   [338,2,"S12720"],
-   [348,2,"S12711"],
-   [359,2,"S12712"],
-   [369,2,"S34200"],
-   [381,2,"S34201"],
-   [391,2,"S34202"],
-   [401,2,"S34203"],
-   [411,2,"S34204"],
-   [421,2,"S34205"],
-   [431,2,"S36601"],
-   [442,2,"S36602"],
-   [454,2,"S38800"],
-   [467,2,"S38801"],
-   [480,2,"S38802"],
-   [490,2,"S38803"],
-   [501,2,"S38804"],
-   [512,2,"S38805"],
-   [524,2,"S38806"],
-   [536,2,"S38807"],
-   [545,2,"S17839"],
-   [554,2,"S17840"],
-   [565,2,"S17841"]
+   [151,2,"S7301"],
+   [161,2,"S7302"],
+   [172,2,"S7303"],
+   [183,2,"S10900"],
+   [193,2,"S10901"],
+   [204,2,"S10902"],
+   [215,2,"S10903"],
+   [226,2,"S10904"],
+   [236,2,"S10905"],
+   [246,2,"S10906"],
+   [256,2,"S10907"],
+   [267,2,"S10908"],
+   [277,2,"S10909"],
+   [287,2,"S10910"],
+   [297,2,"S10911"],
+   [306,2,"S10913"],
+   [316,2,"S12710"],
+   [327,2,"S12720"],
+   [337,2,"S12711"],
+   [348,2,"S12712"],
+   [358,2,"S34200"],
+   [370,2,"S34201"],
+   [380,2,"S34202"],
+   [390,2,"S34203"],
+   [400,2,"S34204"],
+   [410,2,"S34205"],
+   [420,2,"S36601"],
+   [431,2,"S36602"],
+   [443,2,"S38800"],
+   [456,2,"S38801"],
+   [469,2,"S38802"],
+   [479,2,"S38803"],
+   [490,2,"S38804"],
+   [501,2,"S38805"],
+   [513,2,"S38806"],
+   [525,2,"S38807"],
+   [534,2,"S17839"],
+   [543,2,"S17840"],
+   [554,2,"S17841"]
   ]},
   {"file":
    "tools.md",
@@ -101,7 +100,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"bf07c38924",
+   "hash":"f9a2d213de",
    "tags":[
    "plan","permits","film","packs","judgment","rules","time","check"
   ],"sections":[
@@ -260,7 +259,7 @@
   ]},
   {"file":
    "durations-and-versions.md",
-   "hash":"6e2094f987",
+   "hash":"9ef2bc00c2",
    "tags":[
    "shot","seconds","plan","first","judgment","length","files","read"
   ],"sections":[
@@ -446,21 +445,21 @@
   ]},
   {"file":
    "dcp-delivery.md",
-   "hash":"2fdfbd0689",
+   "hash":"29f905dceb",
    "tags":[
    "cinema","frame","audio","mbit","s10901","container","dcp-o-matic",
    "delivery"
   ],"sections":[
    [1,1,"DCP delivery for cinema"],
-   [13,2,"What a DCP is, and the tool"],
-   [20,2,"Settings that matter [S10901][S10902][S10906]"],
-   [40,2,"The 25 to 24 slowdown"],
-   [47,2,"A test frame (run 14 Dec 2026)"],
-   [53,2,"Verify before shipping"],
-   [61,2,"Delivery media"],
-   [70,2,"Ask the cinema seller (in writing)"],
-   [77,2,"Trap"],
-   [82,2,"Choosing"]
+   [12,2,"What a DCP is, and the tool"],
+   [19,2,"Settings that matter [S10901][S10902][S10906]"],
+   [39,2,"The 25 to 24 slowdown"],
+   [46,2,"A test frame (run 14 Dec 2026)"],
+   [52,2,"Verify before shipping"],
+   [60,2,"Delivery media"],
+   [69,2,"Ask the cinema seller (in writing)"],
+   [76,2,"Trap"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "event-and-documentary-plan.md",
@@ -652,17 +651,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0d9bb4a779",
+   "hash":"12dbdcf7b5",
    "tags":[
    "read","shoot","treatment","concept","costing","look","offload",
    "schedule"
   ],"sections":[
    [1,1,"Producer money, shoot craft and development: index"],
    [8,2,"Playbooks"],
-   [21,2,"Money"],
-   [31,2,"Crew, time and place"],
-   [42,2,"Development"],
-   [53,2,"Choosing"]
+   [19,2,"Money"],
+   [29,2,"Crew, time and place"],
+   [38,2,"Development"],
+   [49,2,"Choosing"]
   ]},
   {"file":
    "look-book.md",
@@ -693,20 +692,6 @@
    [37,2,"Choosing"],
    [47,2,"Worked example (invented)"],
    [56,2,"Run here"]
-  ]},
-  {"file":
-   "playbook-quote-a-shoot.md",
-   "hash":"6795dc75d3",
-   "tags":[
-   "lines","quote","client","price","shoot","costing","fits","full"
-  ],"sections":[
-   [1,1,"Playbook: quote a shoot, brief to signed estimate"],
-   [10,2,"When to use, and when not"],
-   [15,2,"Brief to hand-in"],
-   [39,2,"Quality gate"],
-   [49,2,"Choosing"],
-   [61,2,"Worked example (invented)"],
-   [69,2,"Run here"]
   ]},
   {"file":
    "recce-and-sun-windows.md",
@@ -833,22 +818,6 @@
    [62,2,"Choosing"],
    [75,2,"Worked example (invented)"],
    [84,2,"Run here"]
-  ]},
-  {"file":
-   "uae-shoot-windows.md",
-   "hash":"569e176969",
-   "tags":[
-   "rules","month","hours","brief","shoot","interiors","windows",
-   "forecast"
-  ],"sections":[
-   [1,1,"UAE shoot windows by month: heat, humidity, light, rain"],
-   [11,2,"When to use, and when not"],
-   [17,2,"The month table (Dubai, long-term averages)"],
-   [37,2,"Sun windows (computed, Dubai, 15th of the month, UAE ti…"],
-   [50,2,"Rules: rule, start, depart, trap"],
-   [73,2,"Choosing"],
-   [86,2,"Worked example (invented)"],
-   [93,2,"Run here"]
   ]}
  ]},
  {"dir":"playbooks","files":[
@@ -872,22 +841,22 @@
   ]},
   {"file":
    "compress-the-chain.md",
-   "hash":"a17c9d5b50",
+   "hash":"589974f0a9",
    "tags":[
    "work","permits","date","days","wait","steps","client","shot"
   ],"sections":[
    [1,1,"Playbook: compress a chain, with permits on a short dea…"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
-   [18,2,"Steps"],
-   [97,2,"Decision points"],
-   [114,2,"Worked case: a rooftop shot (fictional)"],
-   [124,2,"Output"],
-   [129,2,"Quality gate"],
-   [134,2,"Failure modes"],
-   [140,2,"Effort"],
-   [144,2,"Traps"],
-   [153,2,"Choosing"]
+   [17,2,"Steps"],
+   [96,2,"Decision points"],
+   [113,2,"Worked case: a rooftop shot (fictional)"],
+   [123,2,"Output"],
+   [128,2,"Quality gate"],
+   [133,2,"Failure modes"],
+   [139,2,"Effort"],
+   [143,2,"Traps"],
+   [152,2,"Choosing"]
   ]},
   {"file":
    "design-coverage.md",

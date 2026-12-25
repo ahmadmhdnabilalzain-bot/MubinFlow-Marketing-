@@ -8,8 +8,7 @@ Read when a client wants a podcast, an audio series, a spoken
 newsletter, a brand talk show or an audiobook chapter produced or
 checked. Voice casting and direction are in
 [cast a brand voice](../../playbooks/cast-a-brand-voice.md) and
-[direct a voice take][direct-a-voice-take]; the radio and audio-spot
-route is [radio and audio spot][radio-and-audio-spot]; the dialogue
+[direct a voice take][direct-a-voice-take]; the dialogue
 order is [dialogue premix](dialogue-premix.md). This file is the
 spoken-word chain for a feed, with measured numbers.
 
@@ -116,5 +115,5 @@ Sources: [S6905][S6907][S6944] [unverified].
 [atmos-binaural-and-downmix]: atmos-binaural-and-downmix.md
 
 [direct-a-voice-take]: ../../playbooks/direct-a-voice-take.md
-[radio-and-audio-spot]: ../../playbooks/radio-and-audio-spot.md
+
 [repair-dialogue]: ../../playbooks/repair-dialogue.md

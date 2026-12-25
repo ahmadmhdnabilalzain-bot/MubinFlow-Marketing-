@@ -67,14 +67,6 @@
   "creative-director": [
    {
     "services": [
-     "paid"
-    ],
-    "files": [
-     "library/j9/ooh-cinema-direction.md"
-    ]
-   },
-   {
-    "services": [
      "organic-social"
     ],
     "files": [
@@ -100,7 +92,6 @@
     ],
     "files": [
      "checklists/social-post-sheet.md",
-     "checklists/creator-piece.md",
      "examples/nakhla-reel-beats-field.md"
     ]
    }

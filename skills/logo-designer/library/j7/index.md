@@ -11,8 +11,6 @@ or registrable.
 
 ## Frameworks
 
-- [Signage, livery and large format](signage-and-livery.md): zone
-  ratio, letter height, glance distance, the Abu Dhabi rules read.
 - [Mock-ups](mockups.md): same scenes for every route, free sources,
   licence traps.
 - [The sonic logo](sonic-logo.md): advice only, not sold; brief,

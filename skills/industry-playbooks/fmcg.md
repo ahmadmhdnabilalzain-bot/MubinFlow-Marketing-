@@ -1,9 +1,5 @@
 # FMCG: packaged food, drink, household and personal care
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-10. No fixture client sits here; the case is invented
 and labelled fictional. Creative judgement lives in the creative-director,
 copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
@@ -32,14 +28,6 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
 - Shelf: pack legibility at three metres, facings, price points, shelf
   talkers, end-caps and fixtures. Retail terms (listing fees, trade
   spend) are the client's contract; the agency does not assume them.
-- Retail media and marketplaces: sponsored tiles on marketplaces and
-  retailer sites; the thumbnail is the ad. See `ecommerce` for
-  `amazon-ads.md`, `noon-ads.md`, `marketplace-advertising.md` and
-  `retail-media-measurement.md`, and `uae-media-buying`
-  `retail-media.md`.
-- Quick commerce: dark-store apps list by search and category; see
-  `ecommerce` `quick-commerce-retail-media.md` for what is confirmed
-  and what is not. Plan around availability and rank in the app.
 - Role of paid social and video: build recognition and drive trial;
   link to a shoppable retailer page where one exists [judgment].
 
@@ -58,20 +46,6 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
   together; retail media bookings in the autumn.
 - Tone: generous, family-centred, no daytime eating imagery (see the
   creative sector file).
-
-## Sampling and in-store activation
-
-We do not sell activation, promoters or stands: this is the client's own
-work, at the client's cost, and the figures come from the retailer's rate
-card.
-
-- Sampling pays when it creates a purchase on the spot: a clear offer,
-  a trained promoter, a stand visible from the aisle, a script, hygiene.
-- Log samples against units sold at the same store and hour; compare
-  with a matched store without sampling [judgment].
-- Retailers charge for activation space.
-- Digital sampling: a coupon, a trial pack through delivery, a QR to a
-  retailer page. Offer rules: see compliance below.
 
 ## Many-language audiences
 
@@ -137,7 +111,7 @@ assumptions [judgment].
 
 - Small, AED 30,000 to 80,000 a month: retail media, social, one
   retailer promotion, sampling in a few stores.
-- Medium, AED 100,000 to 300,000: add video, out-of-home, many
+- Medium, AED 100,000 to 300,000: add video, outdoor, many
   retailers.
 - Large: national, multi-language, panel tracking and a lift study.
 

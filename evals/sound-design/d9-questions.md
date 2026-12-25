@@ -107,14 +107,6 @@ convert it by a rule of thumb.
 
 File: playbooks/cinema-trailer-sound.md
 
-### Q13 (selection)
-A venue wall refreshes at 60 Hz and the film is 24 fps. What do you ask?
-
-Expected: ask whether the venue's controller can run a multiple of 24; do
-not change the film's rate on your own (pitch and length move).
-
-File: playbooks/broadcaster-spec-intake.md
-
 ### Q14 (expert)
 No Gulf voice passes the attested-usage test for a Reel. What do you do?
 

@@ -109,23 +109,6 @@ Expected: Availability for the UAE is not stated on the pages read; confirm
 
 File: ads/ai-search-ads.md
 
-### Q13 (expert)
-Microsoft Advertising responsive search ad character limits and the double-
-  width rule?
-
-Expected: Headline 30 and description 90 final characters, Path1 and Path2 15
-  each, domain plus paths 67; double-width scripts and emoji halve them.
-
-File: ads/microsoft-apple-ads.md
-
-### Q14 (selection)
-Does Apple Ads serve in the UAE?
-
-Expected: Yes on the countries page read 2026-12-14; confirm product page
-  placement, which sits in a 90-storefront set, in the account.
-
-File: ads/microsoft-apple-ads.md
-
 ### Q15 (expert)
 LinkedIn Lead Gen Form caps?
 

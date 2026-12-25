@@ -27,8 +27,8 @@ load and the cost of the change to us. This playbook is that evidence
 and the rule that out-of-scope work does not start before the client's
 new order is paid.
 
-**Inputs:** `proposal` (scope, exclusions, rounds, change control),
-`resource-confirmation`, `task-log`, the effort record (one host row
+**Inputs:** accepted order (scope, exclusions, rounds, change control),
+`task-log`, the effort record (one host row
 for each finished task: `kind`, `jobRef`, `runs`, `cost`), approvals trail,
 `project-plan`, capacity table.
 
@@ -50,7 +50,7 @@ hand to the account manager.
 ## Detect from hours and approvals
 
 Weekly, per client, from the log and the effort record (read with
-`artifact_read`, `ops-review`, part `effort`):
+`artifact_read`, monthly operations figures, part `effort`):
 
 - **Burn**: hours logged to date / hours sold to date (pro rata by
   working days). Amber at 1.10, red at 1.20 [judgment]. Hours are a
@@ -102,14 +102,15 @@ would have stopped it [S82].
   working days [judgment]. A fix of our own miss is never charged.
 - On payment: project manager updates the plan; operations updates
   the capacity table and the resource confirmation (see
-  [confirm resources](confirm-resources.md)); the change is added to the
+  the resource check); the change is added to the
   change log.
 - A new order that the client will not place: the work stays out; the
   account manager owns the talk (see the account-manager pack).
 
 ## Report to the Managing Director
 
-One block in the `ops-review`: hours sold, logged, ratio, scope changes
+One block in the monthly operations figures: hours sold, logged, ratio, scope
+changes
 recorded, requests refused, hours worked before payment (must be zero), margin
 effect. Repeat clients with creep two months in a row are
 named, with a recommendation (a volume cap, a different delivery model).
@@ -151,7 +152,8 @@ anything. Fixed shape, one page, in this order:
 4. **Prevention:** the one change to the process, with owner and date.
    One change only, so the result can be read.
 5. **Check row:** the metric that shows it worked, its baseline, the
-   target and the read date. Same row goes in the `ops-review` change
+   target and the read date. Same row goes in the monthly operations figures
+   change
    log.
 6. **What we are not doing:** the options set aside and why (for
    example, no discount, no work for free to keep the client).
@@ -176,7 +178,6 @@ complete.
    approver's written yes). Done when no recommendation depends on a
    split.
 
-Worked example: [Ajman fit-out](../examples/margin-memo-ajman.md).
 
 Worked case (invented agency, fixed fee F per period, 40 hours sold, 3
 clients over). Client X: 52 hours logged, burn 1.30; 5 of 6 deliverables had 4

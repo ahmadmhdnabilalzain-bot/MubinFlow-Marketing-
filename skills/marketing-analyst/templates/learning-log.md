@@ -17,8 +17,8 @@ Examples follow this block heading for heading.
 - Status: draft | in review | changes requested | signed off |
   superseded
 - Period: month, YYYY-MM
-- Built from: `performance-report` v<n> (the weeks), `paid-report` v<n>,
-  `lifecycle-report` v<n>; earlier `learning-log` v<n>
+- Built from: `performance-report` v<n> (the weeks), `paid-report` v<n>, earlier
+  `learning-log` v<n>
 - Sign-off: `performance-lead`, YYYY-MM-DD
 
 ## Tests

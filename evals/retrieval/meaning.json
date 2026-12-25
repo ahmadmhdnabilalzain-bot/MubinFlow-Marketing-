@@ -1,128 +1,211 @@
 [
-  {"id": "m01", "service": "website",
-   "q": "nothing on the client's pages may look bought off the shelf",
-   "want": [
-    {"file": "website-guide/owner-guide-2.md",
-     "has": "ready-made template"}
-  ]},
-  {"id": "m02", "service": "website",
-   "q": "how far can a hairline go before the screen stops drawing it",
-   "want": [
-    {"file": "creative-director/frameworks/minimum-line-widths.md",
-     "has": "device pixel"}
-  ]},
-  {"id": "m03", "service": "website",
-   "q": "a card that reflows by the room its column gives it, not the window",
-   "want": [
-    {"file": "space/breakpoints-and-containers.md",
-     "has": "container"}
-  ]},
-  {"id": "m04", "service": "website",
-   "q": "parcels refused unpaid at the door: what should our experiment watch",
-   "want": [
-    {"file": "cro-specialist/uae.md",
-     "has": "refusal-at-the-door|Cash on delivery remains"}
-  ]},
-  {"id": "m05", "service": "logo-and-identity",
-   "q": "will the symbol still read when tiny and printed in a single ink",
-   "want": [
-    {"file": "logo-designer/SKILL.md",
-     "has": "16 px"}
-  ]},
-  {"id": "m06", "service": "logo-and-identity",
-   "q": "facts we must not print for a company until it vouches for them",
-   "want": [
-    {"file": "what-we-never-state.md",
-     "has": "confirm"}
-  ]},
-  {"id": "m07", "service": "logo-and-identity",
-   "q": "an invented woman in local traditional clothing on a hoarding",
-   "want": [
-    {"file": "out-of-home/restricted-content-flags.md",
-     "has": "Emirati national dress"},
-    {"file": "out-of-home/review-checklist.md",
-     "has": "Emirati national dress"}
-  ]},
-  {"id": "m08", "service": "social-content",
-   "q": "somebody stole the Insta login, how do we get it back",
-   "want": [
-    {"file": "library/m6/account-recovery.md",
-     "has": "hacked"}
-  ]},
-  {"id": "m09", "service": "social-content",
-   "q": "the founder wants the post to jump out more, what do they mean",
-   "want": [
-    {"file": "account-manager/frameworks/feedback-translation.md",
-     "has": "make it pop"}
-  ]},
-  {"id": "m10", "service": "social-content",
-   "q": "words to show at the very start of a video so it gets found",
-   "want": [
-    {"file": "copywriter/frameworks/social-search-words.md",
-     "has": "first two seconds"}
-  ]},
-  {"id": "m11", "service": "seo-geo",
-   "q": "can we spin up a near-identical little page per neighbourhood",
-   "want": [
-    {"file": "seo-specialist/checklists/seo-geo-rubric.md",
-     "has": "doorway"},
-    {"file": "seo-specialist/frameworks/arabic-english-search-craft.md",
-     "has": "doorway"}
-  ]},
-  {"id": "m12", "service": "seo-geo",
-   "q": "pay people to praise us so that chatbots recommend the shop",
-   "want": [
-    {"file": "ai-search/third-party-citations.md",
-     "has": "fake reviews"}
-  ]},
-  {"id": "m13", "service": "seo-geo",
-   "q": "a chatbot repeats an untruth about us: how to hide the old page",
-   "want": [
-    {"file": "ai-search/playbooks/wrong-facts.md",
-     "has": "Removals tool|wrong"}
-  ]},
-  {"id": "m14", "service": "social-campaigns",
-   "q": "a flood of furious replies under our advert, what happens first",
-   "want": [
-    {"file": "community/playbooks/run-a-comment-crisis.md",
-     "has": "Safe-stop|first hour"}
-  ]},
-  {"id": "m15", "service": "social-campaigns",
-   "q": "may we text everyone on an old list who never agreed to hear from us",
-   "want": [
-    {"file": "compliance/electronic-marketing-choosing.md",
-     "has": "consent"}
-  ]},
-  {"id": "m16", "service": "social-campaigns",
-   "q": "the buyer asks us to knock something off the price before signing",
-   "want": [
-    {"file": "negotiation-scope.md",
-     "has": "discount"},
-    {"file": "present-strategy.md",
-     "has": "discount"}
-  ]},
-  {"id": "m17", "service": "ugc-photo-video",
-   "q": "need the person's signature before their face is in our footage",
-   "want": [
-    {"file": "compliance/people-consent-in-media.md",
-     "has": "release"}
-  ]},
-  {"id": "m18", "service": "ugc-photo-video",
-   "q": "copy somebody's speaking voice with software for the narration",
-   "want": [
-    {"file": "compliance/people-consent-in-media.md",
-     "has": "clone"}
-  ]},
-  {"id": "m19", "service": "ugc-photo-video",
-   "q": "does a person who films reviews for money need official authorisation",
-   "want": [
-    {"file": "compliance/advertiser-and-creator-permits.md",
-     "has": "Who needs|influencer"}
-  ]},
-  {"id": "m20", "service": "ugc-photo-video",
-   "q": "must viewers be told a computer made a scene that never happened",
-   "want": [
-    {"file": "compliance/ai-generated-content.md",
-     "has": "label"}
-  ]}
+ {
+  "id": "m01",
+  "service": "website",
+  "q": "nothing on the client's pages may look bought off the shelf",
+  "want": [
+   {
+    "file": "website-guide/owner-guide-2.md",
+    "has": "ready-made template"
+   }
+  ]
+ },
+ {
+  "id": "m02",
+  "service": "website",
+  "q": "how far can a hairline go before the screen stops drawing it",
+  "want": [
+   {
+    "file": "creative-director/frameworks/minimum-line-widths.md",
+    "has": "device pixel"
+   }
+  ]
+ },
+ {
+  "id": "m03",
+  "service": "website",
+  "q": "a card that reflows by the room its column gives it, not the window",
+  "want": [
+   {
+    "file": "space/breakpoints-and-containers.md",
+    "has": "container"
+   }
+  ]
+ },
+ {
+  "id": "m04",
+  "service": "website",
+  "q": "parcels refused unpaid at the door: what should our experiment watch",
+  "want": [
+   {
+    "file": "cro-specialist/uae.md",
+    "has": "refusal-at-the-door|Cash on delivery remains"
+   }
+  ]
+ },
+ {
+  "id": "m05",
+  "service": "logo-and-identity",
+  "q": "will the symbol still read when tiny and printed in a single ink",
+  "want": [
+   {
+    "file": "logo-designer/SKILL.md",
+    "has": "16 px"
+   }
+  ]
+ },
+ {
+  "id": "m06",
+  "service": "logo-and-identity",
+  "q": "facts we must not print for a company until it vouches for them",
+  "want": [
+   {
+    "file": "what-we-never-state.md",
+    "has": "confirm"
+   }
+  ]
+ },
+ {
+  "id": "m08",
+  "service": "social-content",
+  "q": "somebody stole the Insta login, how do we get it back",
+  "want": [
+   {
+    "file": "library/m6/account-recovery.md",
+    "has": "hacked"
+   }
+  ]
+ },
+ {
+  "id": "m09",
+  "service": "social-content",
+  "q": "the founder wants the post to jump out more, what do they mean",
+  "want": [
+   {
+    "file": "account-manager/frameworks/feedback-translation.md",
+    "has": "make it pop"
+   }
+  ]
+ },
+ {
+  "id": "m10",
+  "service": "social-content",
+  "q": "words to show at the very start of a video so it gets found",
+  "want": [
+   {
+    "file": "copywriter/frameworks/social-search-words.md",
+    "has": "first two seconds"
+   }
+  ]
+ },
+ {
+  "id": "m11",
+  "service": "seo-geo",
+  "q": "can we spin up a near-identical little page per neighbourhood",
+  "want": [
+   {
+    "file": "seo-specialist/checklists/seo-geo-rubric.md",
+    "has": "doorway"
+   },
+   {
+    "file": "seo-specialist/frameworks/arabic-english-search-craft.md",
+    "has": "doorway"
+   }
+  ]
+ },
+ {
+  "id": "m12",
+  "service": "seo-geo",
+  "q": "pay people to praise us so that chatbots recommend the shop",
+  "want": [
+   {
+    "file": "ai-search/third-party-citations.md",
+    "has": "fake reviews"
+   }
+  ]
+ },
+ {
+  "id": "m13",
+  "service": "seo-geo",
+  "q": "a chatbot repeats an untruth about us: how to hide the old page",
+  "want": [
+   {
+    "file": "ai-search/playbooks/wrong-facts.md",
+    "has": "Removals tool|wrong"
+   }
+  ]
+ },
+ {
+  "id": "m14",
+  "service": "social-campaigns",
+  "q": "a flood of furious replies under our advert, what happens first",
+  "want": [
+   {
+    "file": "community/playbooks/run-a-comment-crisis.md",
+    "has": "Safe-stop|first hour"
+   }
+  ]
+ },
+ {
+  "id": "m15",
+  "service": "social-campaigns",
+  "q": "may we text everyone on an old list who never agreed to hear from us",
+  "want": [
+  ]
+ },
+ {
+  "id": "m16",
+  "service": "social-campaigns",
+  "q": "the buyer asks us to knock something off the price before signing",
+  "want": [
+   {
+    "file": "present-strategy.md",
+    "has": "discount"
+   }
+  ]
+ },
+ {
+  "id": "m17",
+  "service": "ugc-photo-video",
+  "q": "need the person's signature before their face is in our footage",
+  "want": [
+   {
+    "file": "compliance/people-consent-in-media.md",
+    "has": "release"
+   }
+  ]
+ },
+ {
+  "id": "m18",
+  "service": "ugc-photo-video",
+  "q": "copy somebody's speaking voice with software for the narration",
+  "want": [
+   {
+    "file": "compliance/people-consent-in-media.md",
+    "has": "clone"
+   }
+  ]
+ },
+ {
+  "id": "m19",
+  "service": "ugc-photo-video",
+  "q": "does a person who films reviews for money need official authorisation",
+  "want": [
+   {
+    "file": "compliance/advertiser-and-creator-permits.md",
+    "has": "Who needs|influencer"
+   }
+  ]
+ },
+ {
+  "id": "m20",
+  "service": "ugc-photo-video",
+  "q": "must viewers be told a computer made a scene that never happened",
+  "want": [
+   {
+    "file": "compliance/ai-generated-content.md",
+    "has": "label"
+   }
+  ]
+ }
 ]

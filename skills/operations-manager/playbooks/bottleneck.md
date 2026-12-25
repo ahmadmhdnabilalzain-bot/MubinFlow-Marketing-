@@ -1,14 +1,15 @@
 # Find and fix a bottleneck
 
 **Trigger:** work is late; a queue is older than twice the median
-cycle time; someone says "we are waiting for X"; the ops-review shows
+cycle time; someone says "we are waiting for X"; the monthly operations figures
+shows
 a stage with rising queue age.
 
 **Inputs:** workflow log with stage timestamps, `project-plan`, load
 per person, release queue log.
 
 **Output:** a one-page finding and a change-log entry; summarised in
-the next `ops-review`.
+the next monthly operations figures.
 
 ## Steps
 

@@ -84,20 +84,6 @@ Expected: Pulls it from the platform planner on the day and records the date;
 
 File: library/l4/sector-budget-norms.md Sector shape
 
-### Q11
-How long is the half-day workshop and how many people?
-
-Expected: About 3 hours 30 minutes of work plus breaks; four to eight people.
-
-File: library/l4/workshop-method.md Shape
-
-### Q12
-Why write answers silently before discussion in a workshop?
-
-Expected: The most senior voice otherwise sets the answer and the rest agree.
-
-File: library/l4/discovery-workshop.md Failure modes
-
 ### Q13
 How is the brand audit scored and what do the totals mean?
 
@@ -171,4 +157,3 @@ Expected: Record the mismatch and ask the adviser if it matters; do not rule on
   it.
 
 File: library/l4/intake-risk-najma-jewellery.md Diligence record
-

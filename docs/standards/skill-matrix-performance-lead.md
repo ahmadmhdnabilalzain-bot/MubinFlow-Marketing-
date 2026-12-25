@@ -319,8 +319,7 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
 - State: partly built
 - Backed by: packages/engine/src/marketing/agency-margin.ts,
   packages/engine/tests/marketing/agency-margin.test.ts,
-  packages/engine/src/marketing/billing-rules.ts,
-  skills/uae-media-buying/rates-and-budgets.md
+  packages/engine/src/marketing/billing-rules.ts
 - Gap: Margin on piece cost entries is tested; the engine has no tax rule for
   media spend, no media-fee line and no platform invoice reconciliation.
 

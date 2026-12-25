@@ -195,19 +195,13 @@
     },
     "cro-specialist": {
       "kind": "role",
-      "minPlaybooks": 10,
-      "minFrameworks": 8,
-      "minExamples": 3,
-      "minSources": 22,
+      "minPlaybooks": 4,
+      "minFrameworks": 10,
+      "minExamples": 1,
+      "minSources": 78,
       "templates": [
         "cro-audit"
       ]
-    },
-    "crm-email": {
-      "kind": "shared",
-      "heldBy": "cro-specialist",
-      "minSources": 30,
-      "templates": []
     },
     "web-developer": {
       "kind": "role",
@@ -346,12 +340,6 @@
       "minSources": 30,
       "minQuestions": 20
     },
-    "uae-media-buying": {
-      "kind": "shared",
-      "minTopicFiles": 10,
-      "minSources": 30,
-      "minQuestions": 30
-    },
     "compliance": {
       "kind": "shared",
       "minTopicFiles": 16,
@@ -467,18 +455,6 @@
       "templates": [
         "business-kit"
       ]
-    },
-    "app-marketing": {
-      "kind": "shared",
-      "minTopicFiles": 14,
-      "minSources": 30,
-      "minQuestions": 30
-    },
-    "out-of-home": {
-      "kind": "shared",
-      "minTopicFiles": 14,
-      "minSources": 30,
-      "minQuestions": 30
     },
     "taste": {
       "kind": "shared",

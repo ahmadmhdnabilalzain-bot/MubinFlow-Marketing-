@@ -5,18 +5,19 @@ Marketing Lead. Branch: `claude/kb-cro-specialist`.
 Build to `docs/standards/knowledge-pack.md`. Minimums and the template
 list are in `org/packs.json`.
 
-## What the owner asked for (verbatim)
+## What the owner asked for (seat names as they stand now)
 
 > Email, CRM & Marketing Automation: Automated workflows, CRM
 > integration, and WhatsApp marketing. Lead nurturing and retention
 > strategies.
 
-> 10. Email/CRM Agent. Input: Content + audience segments. Automated
+> 10. Conversion Specialist Agent. Input: Content + audience segments. Automated
 > Tasks: Build automated email sequences. Segment audiences based on
 > behavior. Auto-send campaigns. Auto-score leads. Auto-trigger
 > follow-up workflows. Output: Automated email flows + CRM updates.
 
-> Role Summary: The CRM Specialist builds automated workflows, email
+> Role Summary: The Conversion
+> Specialist builds automated workflows, email
 > sequences, and retention strategies. Key Responsibilities: Create
 > email campaigns and automation flows. Segment audiences and
 > personalize messaging. Manage CRM tools (HubSpot, Zoho, Mailchimp).

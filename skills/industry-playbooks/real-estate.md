@@ -1,9 +1,5 @@
 # Real estate: brokerages and developers
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-14 (permit facts); market figures read 2026-12-06.
 Read with [choosing a playbook](choosing-a-playbook.md)
 if the client is both broker and developer: the two buy differently.
@@ -101,8 +97,6 @@ if the client is both broker and developer: the two buy differently.
 - Carry: portal listings; Google search on project names and area
   terms; Meta lead and click-to-WhatsApp campaigns; a broker's own
   contact database; developer co-op budgets [judgment].
-- App-first notes for property are in app-marketing uae-app-sectors.md,
-  through the [app-marketing](../app-marketing/SKILL.md) pack.
 - Waste: broad brand awareness video with no lead path; Meta lead forms
   with no phone verification (junk numbers inflate volume); boosting
   posts to a general audience; influencer posts with no permit. A

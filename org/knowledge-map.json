@@ -2819,6 +2819,22 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5dj:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5dl:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -2983,7 +2999,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-3.md",
+   "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-campaign`",
    "services": [
     "seo-geo",
@@ -3716,14 +3732,6 @@
    ]
   },
   {
-   "match": "skills/app-marketing",
-   "services": [
-    "social-content",
-    "seo-geo",
-    "social-campaigns"
-   ]
-  },
-  {
    "match": "skills/arabic-editor",
    "services": "all"
   },
@@ -3785,12 +3793,6 @@
   {
    "match": "skills/creative-director",
    "services": "all"
-  },
-  {
-   "match": "skills/crm-email",
-   "services": [
-    "social-campaigns"
-   ]
   },
   {
    "match": "skills/cro-specialist",
@@ -4003,12 +4005,6 @@
    "services": "all"
   },
   {
-   "match": "skills/out-of-home",
-   "services": [
-    "social-campaigns"
-   ]
-  },
-  {
    "match": "skills/performance-lead",
    "services": [
     "social-campaigns"
@@ -4137,12 +4133,6 @@
    "services": "all"
   },
   {
-   "match": "skills/uae-media-buying",
-   "services": [
-    "social-campaigns"
-   ]
-  },
-  {
    "match": "skills/video-editing",
    "services": [
     "website",
@@ -4211,12 +4201,6 @@
   },
   {
    "match": "skills/graphic-designer/playbooks/paid-ads.md",
-   "services": [
-    "social-campaigns"
-   ]
-  },
-  {
-   "match": "skills/graphic-designer/library/f1/email-design.md",
    "services": [
     "social-campaigns"
    ]
@@ -4306,34 +4290,10 @@
    ]
   },
   {
-   "match": "skills/copywriter/playbooks/email-and-whatsapp.md",
-   "services": [
-    "social-campaigns"
-   ]
-  },
-  {
    "match": [
     "skills/copywriter/examples/rimal-ramadan-whatsapp.",
     "md"
    ],
-   "services": [
-    "social-campaigns"
-   ]
-  },
-  {
-   "match": "skills/copywriter/examples/rimal-ramadan-emails.md",
-   "services": [
-    "social-campaigns"
-   ]
-  },
-  {
-   "match": "skills/copywriter/library/l8/email-craft.md",
-   "services": [
-    "social-campaigns"
-   ]
-  },
-  {
-   "match": "skills/copywriter/checklists/sms-send-test.md",
    "services": [
     "social-campaigns"
    ]
@@ -4386,16 +4346,6 @@
    "match": [
     "skills/quality-reviewer/checklists/social-post-she",
     "et.md"
-   ],
-   "services": [
-    "social-content"
-   ],
-   "segment": "review-bar"
-  },
-  {
-   "match": [
-    "skills/quality-reviewer/checklists/creator-piece.m",
-    "d"
    ],
    "services": [
     "social-content"
@@ -5357,24 +5307,9 @@
    "segment": "craft"
   },
   {
-   "match": "docs/standards/skill-matrix-crm-email",
-   "services": [
-    "social-campaigns"
-   ],
-   "segment": "craft"
-  },
-  {
    "match": "docs/standards/skill-matrix-trends",
    "services": [
     "social-content",
-    "social-campaigns"
-   ],
-   "segment": "craft"
-  },
-  {
-   "match": "docs/standards/skill-matrix-app-marketing",
-   "services": [
-    "website",
     "social-campaigns"
    ],
    "segment": "craft"
@@ -5524,13 +5459,6 @@
    ],
    "services": [
     "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/account-manager/templates/account-plan.md",
-   "services": [
-    "website"
    ],
    "byName": true
   },
@@ -5741,50 +5669,6 @@
     "seo-geo"
    ],
    "byName": true
-  },
-  {
-   "match": "skills/app-marketing/apple-ads.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/app-marketing/aso-keywords.md",
-   "services": [
-    "seo-geo"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/app-marketing/google-app-campaigns.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/app-marketing/product-page-variants.md",
-   "services": [
-    "social-content",
-    "seo-geo",
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-content": {
-     "segment": "studies",
-     "inline": false
-    },
-    "seo-geo": {
-     "segment": "studies",
-     "inline": false
-    },
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
   },
   {
    "match": [
@@ -6851,13 +6735,6 @@
    "byName": true
   },
   {
-   "match": "skills/compliance/outdoor-and-site-permits.md",
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
    "match": [
     "skills/compliance/platform-ad-policies-meta-format",
     "s.md"
@@ -7042,24 +6919,10 @@
    "byName": true
   },
   {
-   "match": "skills/costing/frameworks/field-work-card.md",
-   "services": [
-    "logo-and-identity"
-   ],
-   "byName": true
-  },
-  {
    "match": [
     "skills/costing/frameworks/hybrid-shoot-and-quotes.",
     "md"
    ],
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/costing/playbooks/cost-a-hybrid-shoot.md",
    "services": [
     "ugc-photo-video"
    ],
@@ -7076,13 +6939,6 @@
    "match": "skills/costing/playbooks/refresh-rate-card.md",
    "services": [
     "logo-and-identity"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/costing/templates/cost-model.md",
-   "services": [
-    "website"
    ],
    "byName": true
   },
@@ -7256,45 +7112,6 @@
    "byName": true
   },
   {
-   "match": "skills/crm-email/templates/assessment-lifecycle.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": "skills/crm-email/templates/lifecycle-map.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": "skills/crm-email/templates/lifecycle-report.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
    "match": [
     "skills/design-foundations/experience/senior-page-r",
     "eview.md"
@@ -7317,32 +7134,6 @@
     "ugc-photo-video"
    ],
    "byName": true
-  },
-  {
-   "match": "skills/ecommerce/amazon-ads.md",
-   "services": [
-    "website"
-   ],
-   "byName": true,
-   "in": {
-    "website": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": "skills/ecommerce/noon-ads.md",
-   "services": [
-    "website"
-   ],
-   "byName": true,
-   "in": {
-    "website": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
   },
   {
    "match": "skills/ecommerce/reviews-ugc.md",
@@ -8546,41 +8337,6 @@
    "byName": true
   },
   {
-   "match": "skills/higgsfield/catalogue-video.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/higgsfield/marketing-and-ads-studio.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/higgsfield/other-video-models.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/higgsfield/prompting-video.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/higgsfield/recipes-video.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
    "match": [
     "skills/managing-director/frameworks/client-ai-poli",
     "cy-template.md"
@@ -8599,18 +8355,6 @@
     "website"
    ],
    "byName": true
-  },
-  {
-   "match": "skills/managing-director/templates/proposal.md",
-   "services": [
-    "website"
-   ],
-   "byName": true,
-   "in": {
-    "website": {
-     "segment": "order-steps"
-    }
-   }
   },
   {
    "match": [
@@ -8963,13 +8707,6 @@
    "byName": true
   },
   {
-   "match": "skills/operations-manager/templates/ops-review.md",
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
    "match": [
     "skills/operations-manager/templates/resource-confi",
     "rmation.md"
@@ -9005,32 +8742,6 @@
     "website"
    ],
    "byName": true
-  },
-  {
-   "match": "skills/out-of-home/film-delivery-playbook.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": "skills/out-of-home/led-wall-test-card.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
   },
   {
    "match": [
@@ -9104,20 +8815,6 @@
    "byName": true
   },
   {
-   "match": "skills/platform-specs/ads/amazon-ads.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/platform-specs/ads/audio-ads.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
    "match": [
     "skills/platform-specs/ads/broadcast-cinema-and-ang",
     "hami.md"
@@ -9136,13 +8833,6 @@
   },
   {
    "match": "skills/platform-specs/ads/display-banners.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/platform-specs/ads/dooh.md",
    "services": [
     "social-campaigns"
    ],
@@ -9217,20 +8907,6 @@
   },
   {
    "match": "skills/platform-specs/ads/meta-placement-sizes.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/platform-specs/ads/microsoft-apple-ads.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/platform-specs/ads/noon-talabat-careem.md",
    "services": [
     "social-campaigns"
    ],
@@ -9890,13 +9566,6 @@
    "byName": true
   },
   {
-   "match": "skills/ppc-specialist/playbooks/programmatic.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/ppc-specialist/playbooks/small-budget.md",
    "services": [
     "social-campaigns"
@@ -10045,20 +9714,6 @@
   },
   {
    "match": "skills/project-manager/templates/project-plan.md",
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/project-manager/templates/service-plan.md",
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/project-manager/templates/service-update.md",
    "services": [
     "website"
    ],
@@ -11249,13 +10904,6 @@
    "byName": true
   },
   {
-   "match": "skills/video-production/phone-shooting.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/video-production/photography.md",
    "services": [
     "ugc-photo-video"
@@ -11345,13 +10993,6 @@
   },
   {
    "match": "skills/video-production/talking-head.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/video-production/ugc-and-rights.md",
    "services": [
     "ugc-photo-video"
    ],
@@ -11809,29 +11450,6 @@
    }
   },
   {
-   "match": "skills/studio-catalogue/geo.md",
-   "services": [
-    "website",
-    "social-content",
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "website": {
-     "segment": "studies",
-     "inline": false
-    },
-    "social-content": {
-     "segment": "studies",
-     "inline": false
-    },
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
    "match": "skills/social-design/SKILL.md",
    "services": [
     "social-content"
@@ -11859,22 +11477,6 @@
    "services": [
     "social-content"
    ]
-  },
-  {
-   "match": "skills/managing-director/examples/draft-tharwa.md",
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "in": {
-    "website": {
-     "segment": "order-steps"
-    }
-   }
   },
   {
    "match": [
@@ -11953,10 +11555,7 @@
    }
   },
   {
-   "match": [
-    "skills/managing-director/templates/proposal-draft.",
-    "md"
-   ],
+   "match": "md",
    "services": [
     "website"
    ],

@@ -7,9 +7,7 @@ Verified: 2026-12-13
 Use it when a film or print asset must go live on a date that is
 fixed by a seller (a TV or screen slot, a press insertion, a launch
 event) and the client's sign-off must fit before it, with public
-holidays or office closures in between. For the sellers' terms in
-full, read the negotiation checklist and buying procedure in
-[uae-media-buying](../../uae-media-buying/SKILL.md).
+holidays or office closures in between. The seller's own written terms govern.
 
 ## Map
 
@@ -78,8 +76,7 @@ the quote, for each of these, and keep the reply with the order
    version up to a stated day, and its cost.
 4. **Date move:** the right to move to a named alternative slot or
    take a credit, the notice needed and any penalty
-   ([negotiation checklist](../../uae-media-buying/negotiation-checklist.md),
-   cancellation and change).
+   (the seller's cancellation and change terms).
 5. **Make-good:** what the seller gives if the spot runs wrong, late
    or not at all: equal or better, in the same period.
 6. **Pre-emption:** whether the seller may bump you for a higher
@@ -92,8 +89,7 @@ accept the position. A slot with no written swap term is treated as
 non-swappable [judgment].
 
 Asking for terms never commits the client; the order and its payment
-stay with the client's release
-([buying procedure](../../uae-media-buying/buying-procedure.md)).
+stay with the client's release.
 
 ## Scheduling inside stated hours
 

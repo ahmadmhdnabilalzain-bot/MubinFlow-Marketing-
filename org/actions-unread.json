@@ -86,16 +86,11 @@
     "join": [
      "^skills/(platform-specs|zernio|scrapecreators|go",
      "ogle-data|web-library|web-blocks|social-listenin",
-     "g|uae-media-buying|measurement|ecommerce|app-mar",
-     "keting|out-of-home|uae-market)/"
+     "g|measurement|ecommerce|uae-",
+     "market)/"
     ]
    },
    "count": 336
-  },
-  {
-   "why": "campaign advice: we send none (4uf), no action opens it",
-   "match": "^skills/crm-email/playbooks/email-campaign\\.md$",
-   "count": 1
   },
   {
    "why": "not yet tied to an action: retrieval only today",

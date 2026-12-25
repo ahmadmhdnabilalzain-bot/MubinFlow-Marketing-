@@ -5,7 +5,7 @@ rest is method.)
 
 Trigger: low form completion, poor lead quality, slow response, or a
 phone-first business. Output: findings and a spec section in a
-`cro-audit` or `landing-page-spec`. Effort: 2 to 4 hours.
+`cro-audit`. Effort: 2 to 4 hours.
 
 Write from the Ambition first (LEDGER 4rb). Every output opens with the
 client's Ambition: one big line on what the business will be (for a
@@ -19,9 +19,6 @@ design-system field rules (labels, markers, autocomplete, country
 code) [S39902] are in its section [design-system form rules](
 ../frameworks/form-design-evidence.md#design-system-form-rules-and-wcag-338).
 
-Before building a form for an asset, decide whether the asset should
-be gated at all: [gated or open](../frameworks/gated-content-decisions.md).
-
 ## Inputs
 
 `performance-report`, `optimisation-plan`, `qa-report` for the
@@ -30,8 +27,7 @@ current form, the lead log kept by the client.
 ## Steps
 
 1. Map every route from interest to contact: form, WhatsApp, call,
-   booking widget, email. Done when each has a count per month
-   ([counting](../frameworks/conversion-counting.md)).
+   booking widget, email. Done when each has a count per month.
 2. Walk each route on a phone: taps needed, keyboards, errors,
    time to complete, language. Done when each route has a step list
    and a time.
@@ -71,8 +67,7 @@ call back. Pattern, in order:
 
 1. Open on the page: fee band, year groups, payment terms, start
    date, campus-plan preview, event date and place. Only the full
-   prospectus and fee list sit behind the form
-   ([gated or open](../frameworks/gated-content-decisions.md)).
+   prospectus and fee list sit behind the form.
 2. First form, five fields at most: name; mobile (country list with
    +971 as the default, any country code accepted, normalised to one
    format); preferred language or channel (WhatsApp, call, email);
@@ -105,9 +100,6 @@ call back. Pattern, in order:
    (submit), `click_whatsapp`, `brochure_download`, and the CRM's
    qualified-lead import as the offline conversion.
 
-Worked case: [Rawda Academy
-spec](../examples/landing-page-spec-rawda-open-day.md).
-
 ## Instant confirmation and response by channel
 
 A lead who lives on WhatsApp should get the first message on WhatsApp
@@ -119,8 +111,9 @@ automation.
 ## Decision points
 
 - Multi-step forms: use for branching or when the first step is
-  trivial; there is no primary-source proof they lift conversions;
-  test where traffic allows (see form design evidence).
+  trivial; there is no primary-source proof they lift conversions; see form
+  design
+  evidence.
 - Booking widgets: show real availability, not a request for a call
   back, when the business can honour it.
 - Phone-led businesses: make the phone and chat routes more prominent

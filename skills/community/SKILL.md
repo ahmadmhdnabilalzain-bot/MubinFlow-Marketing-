@@ -157,8 +157,6 @@ comments: PPC Specialist. Leads: client contact, Conversion Specialist.
 - [Reviews](playbooks/reply-to-reviews.md): read for Google reviews.
 - [Comment crisis](playbooks/run-a-comment-crisis.md): volume or anger spikes.
 - [Comments to ideas](playbooks/turn-comments-into-ideas.md): read weekly.
-- [Advocate programme](playbooks/run-an-advocate-programme.md): repeat fans.
-- [UGC and creators](playbooks/source-and-brief-ugc-creators.md): held (4so).
 - [DM funnels](playbooks/run-dm-funnels-and-shop-questions.md): keyword
   trigger, link in a DM, shop question.
 - [Write the rules](playbooks/write-community-rules.md): read to build or
@@ -185,11 +183,6 @@ comments: PPC Specialist. Leads: client contact, Conversion Specialist.
   lines per platform.
 - [Holding statement](frameworks/holding-statement.md): level 3 or 4 statement.
 - [Reply faults](frameworks/reply-faults.md): read when a reply went wrong.
-- [Building a community](frameworks/building-a-brand-community.md): a group
-  wanted, or gone quiet.
-- [WhatsApp economics](frameworks/whatsapp-economics-and-policy.md),
-  [message count](frameworks/whatsapp-message-count-design.md): cost, AI
-  rules, a cheap flow, template category, block API.
 - [Incident run sheet](frameworks/incident-run-sheet.md): read at the
   start of a level 3 or 4 incident, minute by minute.
 - [Conflicting orders](frameworks/incident-conflicting-orders.md): read

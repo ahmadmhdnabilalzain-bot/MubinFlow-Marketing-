@@ -130,7 +130,7 @@ One to two days including a test design.
 - Geo or on-off test: fits a client with separable regions and a
   single dominant channel; does not fit a national, always-on mix.
 - Mix model: fits a client with a year or more of weekly spend across
-  several channels ([mix model spec](../frameworks/mix-model-spec.md));
+  several channels;
   does not fit a young account with two months of data.
 - CRM and survey read: fits a client with offline closing; does not
   settle channel value by itself.

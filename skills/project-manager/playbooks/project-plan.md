@@ -19,7 +19,7 @@ strategy that is still in review: the order of work is fixed in
 workload), `marketing-strategy` (signed off and client approved),
 `client-brief` (budget, people, constraints), `onboarding-pack`
 (kickoff agenda, onboarding timeline, agreed response times),
-`resource-confirmation` (people, hours, tools and start date),
+resource check (people, hours, tools and start date),
 `optimisation-plan` when re-baselining a later phase, the roster in
 `org/org.json`.
 

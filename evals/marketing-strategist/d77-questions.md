@@ -24,24 +24,6 @@ Expected answer: Enablement (reduce barriers); persuasion targets motivation,
 not a capability or opportunity gap.
 File: `library/l3/behaviour-change-campaigns.md`
 
-### D77-Q4 (core)
-What does AMEC say about advertising value equivalents?
-
-Expected answer: They are not the value of communication.
-File: `library/l3/pr-and-comms.md`
-
-### D77-Q5 (expert)
-Which principle of Barcelona 3.0 was promoted to a prerequisite?
-
-Expected answer: SMART goal setting before planning and measurement.
-File: `library/l3/pr-and-comms.md`
-
-### D77-Q6 (selection)
-The report lists clippings and reach only. Fix?
-
-Expected answer: Add an outcome measure; goals set in step 1, no AVEs [S19600].
-File: `library/l3/pr-plan.md`
-
 ### D77-Q7 (core)
 Name Harvard's five forces.
 

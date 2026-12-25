@@ -186,13 +186,6 @@ Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
 Person: none.
 
-#### `show-service-update`
-Show the client an update on the one service they bought
-Agent: account-manager. Kind: shown-to-client. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none.
-Person: none.
-
 #### `send-decline-to-client`
 Send a decline to the client
 Agent: account-manager. Kind: shown-to-client. In product: yes.
@@ -287,3 +280,12 @@ Agent: marketing-strategist. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
+
+### project-manager
+
+#### `add-overtime-or-capacity`
+Overtime or extra capacity
+Agent: project-manager. Kind: paid. In product: no.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
+Person: managing director (host queue `operator`).

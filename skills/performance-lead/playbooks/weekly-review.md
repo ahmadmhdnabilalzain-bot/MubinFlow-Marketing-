@@ -8,7 +8,7 @@ rules read [S20904]; the cadence, 10 per cent, 15 per cent, 3-day and
 the weekend is complete; Sunday evening is wrong because Friday and
 Saturday conversions are still arriving).
 **Inputs.** `performance-report` and `performance-dashboard` from the analyst,
-`lifecycle-report` from the Conversion Specialist, `paid-report`,
+lead report from the Conversion Specialist, `paid-report`,
 `ranking-report`,
 specialists' notes, the change log, `budget-allocation`, the lead-quality
 feed.

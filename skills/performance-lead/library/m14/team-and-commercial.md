@@ -28,9 +28,8 @@ work with the [specialist review notes][notes].
 
 ## Fee types
 
-For reading a client's other contracts; not a service we sell. Never quote a
-fee, a percentage of media or a performance term to a client, and no price of
-ours while none is set: say it is shown before they pay (5ca).
+Never quote a fee, a percentage of media or a performance term to a client, and
+no price of ours while none is set: say it is shown before they pay (5ca).
 
 - Package (fixed price per period): pays for work and judgment. Fits a
   steady account. Does not fit a client who wants fees to track

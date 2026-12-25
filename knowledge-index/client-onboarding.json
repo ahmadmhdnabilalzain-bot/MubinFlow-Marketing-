@@ -162,7 +162,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"9f6b1a58d5",
+   "hash":"22b06a51f5",
    "tags":[
    "arabic","licence","name","contact","record","client","date","file"
   ],"sections":[
@@ -174,10 +174,10 @@
    [80,2,"Worked Arabic welcome: a sheikh who reads Arabic only"],
    [125,2,"Names, aliases and who signs, in a family group"],
    [138,2,"Cafés and food and drink"],
-   [147,2,"Calendar and hours"],
-   [163,2,"Money and invoicing details to capture"],
-   [180,2,"Messaging norms"],
-   [188,2,"Platforms and data"]
+   [146,2,"Calendar and hours"],
+   [162,2,"Money and invoicing details to capture"],
+   [179,2,"Messaging norms"],
+   [187,2,"Platforms and data"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -357,7 +357,7 @@
   ]},
   {"file":
    "sahaab-client-brief.md",
-   "hash":"1bc354336c",
+   "hash":"4be76f5f31",
    "tags":[
    "faisal","booking","clinic","known","number","business",
    "consultations","month"
@@ -428,7 +428,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "access-limits-and-states.md",
-   "hash":"b717e5bca9",
+   "hash":"1463ca5972",
    "tags":[
    "manager","account","owner","request","user","clients","access",
    "cannot"
@@ -549,7 +549,7 @@
   ]},
   {"file":
    "expectations-14-days.md",
-   "hash":"8b37c26492",
+   "hash":"453616bd88",
    "tags":[
    "weeks","first","decision","judgment","budget","client","dates","read"
   ],"sections":[
@@ -683,7 +683,7 @@
   ]},
   {"file":
    "question-banks.md",
-   "hash":"853b73902c",
+   "hash":"87ab70bffb",
    "tags":[
    "question","clients","first","content","margin","sector","banks",
    "permit"
@@ -691,11 +691,11 @@
    [1,1,"Question banks"],
    [7,2,"Core (all clients)"],
    [19,2,"By service line"],
-   [54,2,"By sector"],
-   [89,2,"Sensitive questions: phrasing"],
-   [97,2,"Failure modes"],
-   [103,2,"Choosing"],
-   [109,2,"Traps"]
+   [47,2,"By sector"],
+   [82,2,"Sensitive questions: phrasing"],
+   [90,2,"Failure modes"],
+   [96,2,"Choosing"],
+   [102,2,"Traps"]
   ]},
   {"file":
    "question-design.md",
@@ -752,7 +752,7 @@
   ]},
   {"file":
    "setup-domain-email.md",
-   "hash":"a9d5f2b9cb",
+   "hash":"dc26940e64",
    "tags":[
    "domain","records","dmarc","sending","dkim","report","client","mail"
   ],"sections":[
@@ -801,7 +801,7 @@
   ]},
   {"file":
    "setup-meta.md",
-   "hash":"a1718aaa3e",
+   "hash":"8048834c91",
    "tags":[
    "portfolio","business","events","names","page","whatsapp","assets",
    "meta"
@@ -1011,32 +1011,16 @@
   ]},
   {"file":
    "data-migration.md",
-   "hash":"9832b50538",
+   "hash":"f5d2d5827b",
    "tags":[
-   "email","lists","client","consent","loads","cleaning","imported",
+   "lists","email","client","consent","loads","cleaning","imported",
    "rows"
   ],"sections":[
    [1,1,"Legacy data migration: lists, CRM and past results"],
-   [18,2,"Before the file"],
-   [35,2,"Cleaning"],
-   [52,2,"Loading"],
-   [65,2,"Choosing"]
-  ]},
-  {"file":
-   "discovery-workshop.md",
-   "hash":"cd1ee1e123",
-   "tags":[
-   "done","decider","decision","workshop","brief","output","person",
-   "brand"
-  ],"sections":[
-   [1,1,"Playbook: run a half-day discovery workshop"],
-   [12,2,"Inputs"],
-   [19,2,"Steps"],
-   [42,2,"Decision points"],
-   [52,2,"Quality gate"],
-   [61,2,"Hand-in"],
-   [66,2,"Failure modes"],
-   [72,2,"Choosing"]
+   [17,2,"Before the file"],
+   [34,2,"Cleaning"],
+   [51,2,"Loading"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "government-vendor-registration.md",
@@ -1052,34 +1036,34 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0ed493be57",
+   "hash":"39084aeba7",
    "tags":[
-   "read","client","checked","discovery","planning","risk","workshop",
-   "file"
+   "read","client","checked","planning","risk","discovery","file",
+   "intake"
   ],"sections":[
    [1,1,"Intake risk, discovery and success planning: index (uni…"],
    [8,2,"Intake risk"],
    [25,2,"Discovery"],
-   [37,2,"Success plan and education"],
-   [46,2,"Variants and choice"],
-   [53,2,"Worked examples (invented UAE firms)"]
+   [34,2,"Success plan and education"],
+   [43,2,"Variants and choice"],
+   [50,2,"Worked examples (invented UAE firms)"]
   ]},
   {"file":
    "intake-risk-najma-jewellery.md",
-   "hash":"2e5d902346",
+   "hash":"3c5537573b",
    "tags":[
    "jewellery","list","online","budget","checked","goal","licence",
    "month"
   ],"sections":[
    [1,1,"Worked example: intake risk screen, Najma Jewellery (in…"],
    [7,2,"The enquiry"],
-   [14,2,"Diligence record"],
-   [29,2,"Conflicts"],
-   [34,2,"Budget"],
-   [45,2,"Data"],
-   [55,2,"Flags and decision"],
-   [62,2,"Choosing"],
-   [70,2,"Traps"]
+   [13,2,"Diligence record"],
+   [28,2,"Conflicts"],
+   [33,2,"Budget"],
+   [44,2,"Data"],
+   [54,2,"Flags and decision"],
+   [61,2,"Choosing"],
+   [69,2,"Traps"]
   ]},
   {"file":
    "intake-risk-screen.md",
@@ -1133,7 +1117,7 @@
   ]},
   {"file":
    "sector-budget-norms.md",
-   "hash":"4a0528a230",
+   "hash":"a67b2f11f8",
    "tags":[
    "budget","floors","goal","rate","sector","clicks","minimum","cost"
   ],"sections":[
@@ -1197,35 +1181,6 @@
    [13,2,"First value, by service line"],
    [27,2,"Measure"],
    [41,2,"Choosing"]
-  ]},
-  {"file":
-   "workshop-clinic-tala.md",
-   "hash":"21eefea853",
-   "tags":[
-   "goals","patients","three","claim","owner","workshop","first",
-   "manager"
-  ],"sections":[
-   [1,1,"Worked example: discovery workshop, Tala Family Clinic …"],
-   [8,2,"Why a workshop"],
-   [15,2,"Format and date"],
-   [21,2,"What ran"],
-   [38,2,"Outputs"],
-   [46,2,"Customer inputs"],
-   [53,2,"Choosing"],
-   [66,2,"Traps"]
-  ]},
-  {"file":
-   "workshop-method.md",
-   "hash":"736016a496",
-   "tags":[
-   "goals","outputs","decision","workshop","brand","first","interview",
-   "claims"
-  ],"sections":[
-   [1,1,"Discovery workshop method: agenda, exercises and outputs"],
-   [18,2,"Shape"],
-   [32,2,"Exercises"],
-   [47,2,"Outputs"],
-   [54,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[
@@ -1283,7 +1238,7 @@
   ]},
   {"file":
    "contract-scope-handoff.md",
-   "hash":"40c68e52c1",
+   "hash":"4e886b86b9",
    "tags":[
    "terms","account","manager","accepted","confirmed","scope","stated",
    "done"
@@ -1363,7 +1318,7 @@
   ]},
   {"file":
    "platform-setup-and-audit.md",
-   "hash":"281610b84c",
+   "hash":"842015af29",
    "tags":[
    "platform","done","client","frameworks","asset","audit","plan","read"
   ],"sections":[
@@ -1444,21 +1399,21 @@
   ]},
   {"file":
    "triage-qualify-enquiry.md",
-   "hash":"f57ba2a150",
+   "hash":"1d9a01f0b4",
    "tags":[
-   "client","done","account","property","qualify","manager","notes",
-   "reply"
+   "client","done","property","qualify","account","notes","reply",
+   "manager"
   ],"sections":[
    [1,1,"Playbook: triage and qualify an enquiry"],
    [10,2,"Steps"],
-   [66,2,"Decision points"],
-   [81,2,"Quality gate"],
-   [89,2,"Failure modes"],
-   [99,2,"Choosing"]
+   [63,2,"Decision points"],
+   [78,2,"Quality gate"],
+   [86,2,"Failure modes"],
+   [96,2,"Choosing"]
   ]},
   {"file":
    "welcome-and-setup.md",
-   "hash":"b02809d6d3",
+   "hash":"e5f9baa46b",
    "tags":[
    "client","welcome","account","set-up","connect","done","ends",
    "message"
@@ -1475,16 +1430,16 @@
   ]},
   {"file":
    "write-client-brief.md",
-   "hash":"031f41c5bf",
+   "hash":"129245e0d7",
    "tags":[
    "client","intake","write","brief","done","every","read","date"
   ],"sections":[
    [1,1,"Playbook: write the client brief"],
-   [20,2,"Steps"],
-   [115,2,"Decision points"],
-   [126,2,"Quality gate"],
-   [132,2,"Failure modes"],
-   [141,2,"Choosing"]
+   [19,2,"Steps"],
+   [114,2,"Decision points"],
+   [125,2,"Quality gate"],
+   [131,2,"Failure modes"],
+   [140,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -1498,7 +1453,7 @@
   ]},
   {"file":
    "client-brief.md",
-   "hash":"7114d90664",
+   "hash":"c292a8a5b7",
    "tags":[
    "client","name","source","customers","yyyy-mm-dd","date","known",
    "client's"

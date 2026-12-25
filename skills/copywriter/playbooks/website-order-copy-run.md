@@ -17,7 +17,7 @@ leaves the desk. One landing page only: use
 
 ## Inputs
 
-- The `creative-brief`, the sitemap or `landing-page-spec`, the
+- The `creative-brief`, the sitemap, the
   [message house](../library/g2/message-house.md), the claims log,
   the `keyword-map`, and the languages the client chose when asked
   (LEDGER 5bf); one beyond English and Arabic is marked "not

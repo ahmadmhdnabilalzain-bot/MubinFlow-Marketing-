@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"97e2878f3b",
+   "hash":"6410e9d9ca",
    "tags":[
    "read","arabic","frameworks","playbooks","sheet","lines","name",
    "checklist"
@@ -18,7 +18,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"787330502b",
+   "hash":"a85489d0f7",
    "tags":[
    "title","supports","retrieved","https","published","publisher","tier",
    "arabic"
@@ -698,7 +698,7 @@
   ]},
   {"file":
    "transliteration-of-names.md",
-   "hash":"699a36ffe7",
+   "hash":"f729478788",
    "tags":[
    "names","arabic","form","latin","letters","sheet","spelling","person"
   ],"sections":[
@@ -707,12 +707,12 @@
    [27,2,"Arabic to Latin"],
    [44,2,"Latin to Arabic"],
    [60,2,"Display form and match key"],
-   [108,2,"Checks"],
-   [127,2,"Worked mini-example"],
-   [134,2,"Failure modes"],
-   [140,2,"Settings tested here, 2026-12-14"],
-   [154,2,"Method for a names pass"],
-   [168,2,"Choosing: which form of a name"]
+   [106,2,"Checks"],
+   [125,2,"Worked mini-example"],
+   [132,2,"Failure modes"],
+   [138,2,"Settings tested here, 2026-12-14"],
+   [152,2,"Method for a names pass"],
+   [166,2,"Choosing: which form of a name"]
   ]},
   {"file":
    "uae-address-format.md",
@@ -1344,24 +1344,24 @@
   ]},
   {"file":
    "review-crisis-statement.md",
-   "hash":"a9d2abc0d1",
+   "hash":"4eedf7a467",
    "tags":[
-   "line","english","facts","count","hour","sizes","statement","holding"
+   "line","english","facts","hour","sizes","count","holding","statement"
   ],"sections":[
    [1,1,"Review a crisis or recall statement"],
    [3,2,"Trigger"],
    [10,2,"Inputs"],
    [19,2,"Steps"],
    [54,2,"Counting the short sizes"],
-   [73,2,"The release clock"],
-   [104,2,"Decisions"],
-   [111,2,"Quality gate"],
-   [116,2,"Output"],
-   [123,2,"Failure modes"],
-   [129,2,"Effort"],
-   [134,2,"Method of a senior, in more detail"],
-   [150,2,"More traps"],
-   [161,2,"Choosing: statement, holding line or hold"]
+   [65,2,"The release clock"],
+   [96,2,"Decisions"],
+   [103,2,"Quality gate"],
+   [108,2,"Output"],
+   [115,2,"Failure modes"],
+   [121,2,"Effort"],
+   [126,2,"Method of a senior, in more detail"],
+   [142,2,"More traps"],
+   [153,2,"Choosing: statement, holding line or hold"]
   ]},
   {"file":
    "review-generated-speech.md",
@@ -1457,23 +1457,23 @@
   ]},
   {"file":
    "review-transcreated-advert.md",
-   "hash":"e0c80f7cbd",
+   "hash":"9fa100023b",
    "tags":[
    "arabic","english","assets","label","wording","pairing","policy",
    "advert"
   ],"sections":[
    [1,1,"Review a transcreated advert against the English and th…"],
    [3,2,"Trigger"],
-   [9,2,"Inputs"],
-   [17,2,"Steps"],
-   [50,2,"Decisions"],
-   [59,2,"Quality gate"],
-   [64,2,"Output"],
-   [69,2,"Failure modes"],
-   [75,2,"Effort"],
-   [79,2,"Method of a senior, in more detail"],
-   [90,2,"More traps"],
-   [101,2,"Choosing: label, keep, return or fix"]
+   [8,2,"Inputs"],
+   [16,2,"Steps"],
+   [49,2,"Decisions"],
+   [58,2,"Quality gate"],
+   [63,2,"Output"],
+   [68,2,"Failure modes"],
+   [74,2,"Effort"],
+   [78,2,"Method of a senior, in more detail"],
+   [89,2,"More traps"],
+   [100,2,"Choosing: label, keep, return or fix"]
   ]},
   {"file":
    "review-voice-script.md",
@@ -1512,7 +1512,7 @@
   ]},
   {"file":
    "review-written-copy.md",
-   "hash":"b785ffa527",
+   "hash":"b131c6e09b",
    "tags":[
    "lines","framework","client","every","finding","sheet","pass","read"
   ],"sections":[

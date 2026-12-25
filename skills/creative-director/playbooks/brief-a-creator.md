@@ -81,7 +81,7 @@ date read before acting.
      [unverified]; TikTok Spark Ads run on a video code the creator
      issues, and the creator selects the period (7, 30, 60 or 365 days)
      [S61][S62]. Name the period, platforms and end date.
-   - Reuse off-platform (website, email, out-of-home, retail screens):
+   - Reuse off-platform (website, email, outdoor, retail screens):
      only if written; priced separately. [judgment]
    - Exclusivity: category and length. A competitor ban of 30 to 90
      days around the post is common; longer costs more. [judgment]

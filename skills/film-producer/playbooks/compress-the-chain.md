@@ -12,8 +12,7 @@ date is near.
 
 The steps with durations; who does each; which steps wait on someone
 outside the studio (client, authority, broadcaster); the permit rule in
-`video-production` (`permits-and-consent.md`) and, for the permit
-sheet, `compliance` (`outdoor-and-site-permits.md`).
+`video-production` (`permits-and-consent.md`).
 
 ## Steps
 

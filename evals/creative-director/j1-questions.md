@@ -115,15 +115,6 @@ quotes per theme before it counts. `library/j1/insight-mining.md`
 Incremental 760; value 41,800; ROMI 1.1.
 `scripts/craft-checks.mjs romi 1500 700 38000 --adjust 40 --margin 55`.
 
-### J26 (expert) Why list other causes in an effectiveness case?
-A sceptic names price, offer, media weight, season and rivals first;
-the case must rule each out or remove its effect.
-`library/j1/effectiveness-case.md`.
-
-### J27 What must exist before the work for a case to stand?
-The business objective and its measure, set in the brief, with a
-baseline over a comparable season. `library/j1/effectiveness-case.md`.
-
 ### J28 Capital height for a sign read at 30 m, glance and sustained?
 Distance/100 is 300 mm for a glance; distance/250 is 120 mm for a
 sustained read; test on a mock-up. `scripts/craft-checks.mjs legible`.
@@ -153,10 +144,6 @@ frame is slow. `library/j1/motion-direction.md`.
 ### J34 (selection) A challenger with one strong attribute for a clear group.
 Niche or best-for frame. A leader frame fails the evidence test; a new
 category costs a long teaching job. `library/j1/positioning-and-platform.md`.
-
-### J35 (selection) A brand with no history of marketing data wants proof.
-Before-after with controls and the client's own baseline; a mix
-model needs history. `library/j1/effectiveness-case.md`.
 
 ### J36 (selection) A seasonal limited run of a premium food range.
 Sleeve over a stock pack: cheap, quick. Custom structure costs tooling

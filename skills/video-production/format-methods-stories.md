@@ -70,8 +70,8 @@ grading and checks are our agents' work.
 - **Rules before steps**: (a) the customer is real and willing;
   nothing is scripted for them or invented, and no actor is presented
   as a customer; (b) written consent covering where, how long and
-  whether paid use is allowed, saved with date and link
-  ([ugc-and-rights.md](ugc-and-rights.md)); (c) no incentive hidden:
+  whether paid use is allowed, saved with date and link; (c) no incentive
+  hidden:
   a gift or payment is disclosed where the law or platform requires
   ([compliance](../compliance/SKILL.md)); (d) the customer sees and
   approves how their words are used; (e) regulated sectors: no

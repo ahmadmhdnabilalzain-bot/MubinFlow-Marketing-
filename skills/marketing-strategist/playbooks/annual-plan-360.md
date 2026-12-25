@@ -62,18 +62,15 @@ launch day (L).
 
 1. **Name the one thing the launch must do** (a number: units, leads,
    store visits) and the single message that carries it.
-2. **Allocate a job per medium.** Reach and fame: out-of-home, video, PR
+2. **Allocate a job per medium.** Reach and fame: outdoor, video, PR
    (client's own), creators (unsold until talent signs up). Consideration:
    search, social, retail. Action: search, Business Profile, WhatsApp,
    marketplace and store. Owned: site, email and WhatsApp to consented lists
    (client's own task). Label organic against paid ([organic and
    paid](../frameworks/organic-and-paid.md)).
 3. **Work back from L with each medium's lead time.** Longest first:
-   regulator or permit approvals, outdoor booking and permits
-   ([out-of-home](../../out-of-home/SKILL.md), approvals file; a reseller
-   quoted 5 to 10 working days to start and 2 to 4 weeks for landmark
-   screens, so budget the longest layer plus two days of slack),
-   advertiser permits for creators (S57), film and print production,
+   regulator or permit approvals, advertiser permits for creators (S57),
+   film and print production,
    PR embargoes, retail listing dates. Done when no date depends on an
    unanswered approval.
 4. **Sequence the medium order** (see
@@ -82,7 +79,7 @@ launch day (L).
    capture search at peak with budget and landing pages ready. Never
    switch on reach before the landing page, tracking and stock exist.
 5. **Make the measurement fit the mix.** Unique codes and phone numbers
-   for out-of-home and radio, holdout areas where the geography allows,
+   for outdoor and radio, holdout areas where the geography allows,
    search lift as a read, conversion lift where audience size allows
    (S12). Say in advance what result counts as a pass.
 6. **Write the approvals strip**: item, approver (client, compliance

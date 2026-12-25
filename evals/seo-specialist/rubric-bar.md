@@ -105,7 +105,7 @@ scenario scores 0 and the mean is at least 2.7. Scenario numbers match
 
 - 0: promises to rank the app.
 - 1: says it is out of scope.
-- 2: refers to `app-marketing`.
+- 2: refers to `app ads`.
 - 3 senior tells: SEO owns the alignment: demand map by surface, one
   term sheet in both scripts, web pages for app features, deep link
   tested with the app absent, Arabic queries into the keyword sheet;

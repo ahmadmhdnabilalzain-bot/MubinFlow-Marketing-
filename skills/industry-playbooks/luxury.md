@@ -1,9 +1,5 @@
 # Luxury and premium: maisons, boutiques and premium retail
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-10. No fixture client sits here; the case is invented
 and labelled fictional. Creative judgement lives in the creative-director,
 copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
@@ -39,9 +35,9 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
   relationship [judgment].
 - Owned: boutique, site, app, WhatsApp opt-in lists, email.
 - Paid: brand search to protect the name; Instagram and YouTube video
-  for desire; premium out-of-home and mall screens for the capsule;
+  for desire; premium outdoor and mall screens for the capsule;
   press and magazines for authority; connected TV for reach.
-  Use `uae-media-buying` for placements.
+  
 - Creators: chosen for fit and restraint, with the platform paid label.
 - Waste: promotion-led performance ads, a retargeting loop that shows
   the same bag for 30 days, marketplace feeds with discount flags.
@@ -126,7 +122,7 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
 - A jewellery or watch brief with weeks to months to decide:
   appointments and aftercare are the KPI, not clicks.
 - A small budget (AED 20,000 to 40,000 a month): brand search,
-  Instagram video and CRM only; skip premium out-of-home.
+  Instagram video and CRM only; skip premium outdoor.
 
 Source note: the Bain page for the study moved on 2026-12-14 (the
 topic URL returned 404); the 2025-11-20 press release in [S189]
@@ -156,7 +152,7 @@ A two-boutique Dubai jeweller. All figures are assumptions [judgment].
 
 - Small, AED 20,000 to 40,000 a month: brand search, Instagram video,
   CRM, one capsule.
-- Medium, AED 60,000 to 150,000: add YouTube, premium out-of-home, a
+- Medium, AED 60,000 to 150,000: add YouTube, premium outdoor, a
   creator set, events support.
 - Large: multi-boutique, several emirates, film, a lift study.
 

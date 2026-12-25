@@ -8,7 +8,7 @@ Verified: 2026-12-14
 
 A brief asks for the listing of an app on the Apple App Store or Google
 Play. Technical specs (screenshot sizes, rating forms) sit in the
-platform specs and app-marketing packs (named in plain text); this file
+platform specs pack (named in plain text); this file
 is the words.
 
 ## Inputs

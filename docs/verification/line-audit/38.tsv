@@ -59,7 +59,6 @@ skills/quality-reviewer/playbooks/hook-and-journey.md	130	b62e88aeed6a	-	0	judge
 skills/quality-reviewer/playbooks/label-the-piece.md	164	65ae7603b24e	5c104236b07e	1	record AI use and label each platform correctly
 skills/quality-reviewer/playbooks/review-a-page-film.md	131	ded512aa2799	74fc948ef874	1	judge films of a page through a model note and meters
 skills/quality-reviewer/playbooks/review-a-website.md	96	a96ffdf6efa6	c35a0bbc9e88	1	load, walk and score a site, then return a verdict
-skills/quality-reviewer/playbooks/review-cinema-frames.md	114	dd1226d0204b	-	0	review a cinema film shot by shot
 skills/quality-reviewer/playbooks/review-design-deliverable.md	153	7866e5f8ea5b	-	0	review design exports, print pixels and colour readings
 skills/quality-reviewer/playbooks/review-generation-plan.md	136	971dea9e395d	ad26d0396f00	1	check a generation plan before money is spent
 skills/quality-reviewer/playbooks/review-under-deadline.md	108	1d311a7d05cb	0f7563280313	1	order a big review by cost of a miss

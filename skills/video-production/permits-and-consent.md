@@ -113,7 +113,7 @@ not release the call sheet until every permit row has one.
 Whoever publishes promotional content for a brand may need an
 Advertiser Permit; the permit number is on file before the creator
 posts. The terms are in the compliance file named above; use the
-platforms' own labels too (see [ugc-and-rights.md](ugc-and-rights.md)).
+platforms' own labels too.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

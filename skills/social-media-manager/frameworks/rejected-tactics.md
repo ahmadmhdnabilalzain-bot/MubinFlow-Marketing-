@@ -54,8 +54,7 @@ escalate to the Account Manager.
 11. Engagement bait ("comment YES for the link") at scale, and
     misleading links or mimicked buttons. [S160] See
     [engagement](engagement-tactics.md).
-12. Priced by followers (a rate per 10,000 followers). Pay on expected
-    views and deliverables; see [creator scoring](creator-scoring.md).
+12. Priced by followers (a rate per 10,000 followers).
 
 ## How to say no
 
@@ -70,4 +69,3 @@ same result honestly." Give the replacement in the same message.
 - A creator posts a gifted product without a label: ask for it to be
   added the same day and log it.
 
-[bc]: ../playbooks/brand-collaborations.md

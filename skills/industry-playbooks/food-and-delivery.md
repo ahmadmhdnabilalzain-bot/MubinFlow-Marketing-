@@ -1,9 +1,5 @@
 # Restaurants, cafes, cloud kitchens and food delivery
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-06. No fixture client sits here; the case is invented
 and labelled fictional.
 
@@ -61,8 +57,6 @@ and labelled fictional.
 - Waste: broad paid reach with no order link; paying aggregator
   commission on every repeat customer without a push to direct.
 - Search benchmark: see Benchmarks below.
-- App-first notes for delivery are in app-marketing uae-app-sectors.md,
-  through the [app-marketing](../app-marketing/SKILL.md) pack.
 - VAT: the AED figures in the worked case are before VAT [judgment].
 
 ## Offers that work and the usual mistakes

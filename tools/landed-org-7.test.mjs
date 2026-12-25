@@ -84,7 +84,7 @@ test('ad spend is the client\'s own in the named files (6)', () => {
     'skills/managing-director/templates/proposal.md',
     'skills/managing-director/playbooks/pricing-and-packaging.md',
     'skills/managing-director/playbooks/ai-package-pricing.md',
-    'skills/account-manager/playbooks/standalone-service-orders.md',
+    'skills/account-manager/playbooks/service-orders.md',
     'skills/account-manager/frameworks/account-financials.md',
     'skills/film-producer/SKILL.md', 'skills/film-producer/tools.md'];
   for (const f of files) {

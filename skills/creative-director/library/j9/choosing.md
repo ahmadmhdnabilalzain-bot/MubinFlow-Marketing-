@@ -17,7 +17,6 @@ route. Each line gives the file, then what the other option fails at.
   Not a hand cut per item.
 - "Inbox, site, app": [email, web, app](email-web-app-direction.md).
   Not a poster layout on a screen.
-- "Roadside or cinema": [out-of-home, cinema](ooh-cinema-direction.md).
   Not a social cut projected.
 - "Eco, green, net zero": [green claims](green-claims.md).
   Not slogans without proof.

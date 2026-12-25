@@ -58,7 +58,7 @@ four local firms. Plan the gap analysis and say what data you use.
 Client: Rimal Roastery, which has launched a subscription app (assumed
 for this scenario), wants SEO to "also do the App Store". Search Console
 queries differ in Arabic from the store keywords. Define what the SEO role owns
-and what it hands to `app-marketing`.
+and what it hands to `app ads`.
 
 ## Scenario 32: what is SEO worth? (revenue attribution)
 

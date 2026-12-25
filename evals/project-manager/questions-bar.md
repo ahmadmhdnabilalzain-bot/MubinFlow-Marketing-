@@ -32,24 +32,6 @@ Name the three blending rules for a hybrid project.
 Expected: one calendar; one definition of done; one change route.
 File: frameworks/methodology-choice.md
 
-### Q6
-In tender costing, how do you size contingency, and where is it shown?
-Expected: identified risks by probability times cost, plus the estimate
-spread; 10, 15 to 20 or 25 per cent by novelty [judgment]; a separate
-visible line.
-File: playbooks/tender-costing.md
-
-### Q7
-What management time percentage starts a costing, and what replaces it?
-Expected: 10 to 15 per cent of build days [judgment]; replaced by
-logged actuals.
-File: playbooks/tender-costing.md
-
-### Q8
-You lack the agency rate card. What do you do in a costing?
-Expected: give days and ask; never invent a rate.
-File: playbooks/tender-costing.md
-
 ### Q9
 What are the four feedback classes and which one goes to change control?
 Expected: fix, refinement, new, blocked; "new" goes to change control.
@@ -121,13 +103,6 @@ What is the master and adaptation rule for a Gulf plan?
 Expected: lock the master first; adapt per market and language; changing
 the master restarts rows; one calendar and reviewer per market.
 File: playbooks/multi-market-adaptation.md
-
-### Q21
-Who does the in-person part of a live event, and what do you prepare?
-Expected: the client's named on-site contact, asked via the Account
-Manager; run-sheet, venue rules file, supplier day sheet,
-dry-run list, contingency.
-File: frameworks/person-in-the-room-routes.md
 
 ### Q22
 Does the creator permit gate the creator brief?

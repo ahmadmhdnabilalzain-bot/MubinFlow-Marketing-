@@ -3,7 +3,7 @@
 Noor Interiors is an invented fit-out firm in Abu Dhabi. It pays an
 agency AED 9,000 per period plus AED 18,000 a month of media, and asks
 whether an in-house hire would do better. Ceiling: AED 400 a
-qualified lead. Method: [agency scorecard](agency-scorecard.md).
+qualified lead. Method: [agency scorecard](media-runner-scorecard.md).
 
 | Line | Evidence | Score |
 | --- | --- | --- |
@@ -40,5 +40,5 @@ would have listed faults but not given the keep-or-change answer.
 - **A scorecard from the agency's own report.** Tracking health is
   checked against the CRM, not the dashboard the agency made.
 
-Sources: [agency scorecard](agency-scorecard.md) holds the scoring
+Sources: [agency scorecard](media-runner-scorecard.md) holds the scoring
 rules; the figures here are invented.

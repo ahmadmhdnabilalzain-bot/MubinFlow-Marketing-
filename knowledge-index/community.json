@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"334c57a0d1",
+   "hash":"c5b3af05d0",
    "tags":[
-   "frameworks","read","replies","playbooks","reviews","rules","examples",
+   "frameworks","read","replies","playbooks","reviews","examples","rules",
    "comments"
   ],"sections":[
    [15,1,"Community replies"],
@@ -16,11 +16,11 @@
    [104,2,"Acting alone"],
    [131,2,"Escalate"],
    [144,2,"Playbooks"],
-   [169,2,"Frameworks"],
-   [215,2,"Templates"],
-   [219,2,"Examples"],
-   [236,2,"Checklists"],
-   [243,2,"Root files"]
+   [167,2,"Frameworks"],
+   [208,2,"Templates"],
+   [212,2,"Examples"],
+   [229,2,"Checklists"],
+   [236,2,"Root files"]
   ]},
   {"file":
    "owner-terms.md",
@@ -33,10 +33,10 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"41ab471a6b",
+   "hash":"d72c9d74ef",
    "tags":[
-   "support","publisher","https","published","retrieved","tiers","title",
-   "business"
+   "support","published","publisher","retrieved","tiers","title","https",
+   "help"
   ],"sections":[
    [1,1,"Sources"],
    [15,2,"S1"],
@@ -56,117 +56,80 @@
    [143,2,"S15"],
    [152,2,"S16"],
    [161,2,"S17"],
-   [170,2,"S18"],
-   [180,2,"S19"],
-   [190,2,"S20"],
-   [199,2,"S21"],
-   [208,2,"S22"],
-   [217,2,"S23"],
-   [226,2,"S24"],
-   [235,2,"S25"],
-   [245,2,"S26"],
-   [254,2,"S27"],
-   [263,2,"S28"],
-   [272,2,"S29"],
-   [281,2,"S30"],
-   [290,2,"S31"],
-   [299,2,"S32"],
-   [308,2,"S33"],
-   [318,2,"S34"],
-   [327,2,"S35"],
-   [337,2,"S36"],
-   [347,2,"S37"],
-   [357,2,"S38"],
-   [367,2,"S39"],
-   [377,2,"S40"],
-   [386,2,"S41"],
-   [396,2,"S42"],
-   [406,2,"S43"],
-   [416,2,"S44"],
-   [426,2,"S45"],
-   [436,2,"S46"],
-   [447,2,"S47"],
-   [457,2,"S48"],
-   [469,2,"S4001"],
-   [480,2,"S4002"],
-   [490,2,"S8000"],
-   [502,2,"S8001"],
-   [514,2,"S8002"],
-   [525,2,"S8003"],
-   [537,2,"S8004"],
-   [550,2,"S8005"],
-   [562,2,"S8006"],
-   [573,2,"S8007"],
-   [583,2,"S8100"],
-   [592,2,"S8101"],
-   [601,2,"S8102"],
-   [610,2,"S8103"],
-   [619,2,"S8104"],
-   [628,2,"S8105"],
-   [637,2,"S8106"],
-   [645,2,"S8107"],
-   [653,2,"S8108"],
-   [661,2,"S8109"],
-   [669,2,"S8110"],
-   [678,2,"S8111"],
-   [687,2,"S8112"],
-   [699,2,"S11003"],
-   [712,2,"S12006"],
-   [723,2,"S12007"],
-   [734,2,"S12008"],
-   [744,2,"S12009"],
-   [754,2,"S12010"],
-   [765,2,"S12020"],
-   [775,2,"S12021"],
-   [785,2,"S12022"],
-   [795,2,"S15050"],
-   [807,2,"S15052"],
-   [818,2,"S15053"],
-   [829,2,"S15054"],
-   [841,2,"S15055"],
-   [852,2,"S15056"],
-   [864,2,"S15057"],
-   [874,2,"S15058"],
-   [884,2,"S16900"],
-   [895,2,"S16901"],
-   [906,2,"S16902"],
-   [917,2,"S16903"],
-   [927,2,"S19300"],
-   [940,2,"S19301"],
-   [952,2,"S19302"],
-   [964,2,"S19303"],
-   [978,2,"S19304"],
-   [991,2,"S19305"],
-   [1003,2,"S19306"],
-   [1014,2,"S19307"],
-   [1026,2,"S19800"],
-   [1040,2,"S19801"],
-   [1051,2,"S19802"],
-   [1062,2,"S19803"],
-   [1072,2,"S19804"],
-   [1083,2,"S19805"],
-   [1093,2,"S19806"],
-   [1104,2,"S19807"],
-   [1114,2,"S19808"],
-   [1126,2,"S19809"],
-   [1139,2,"S21100"],
-   [1154,2,"S21101"],
-   [1164,2,"S21102"],
-   [1176,2,"S32400"],
-   [1192,2,"S32401"],
-   [1206,2,"S32402"],
-   [1219,2,"S32403"],
-   [1230,2,"S32404"],
-   [1246,2,"S32405"],
-   [1260,2,"S32406"],
-   [1271,2,"S32407"],
-   [1285,2,"S32408"],
-   [1299,2,"S32409"],
-   [1310,2,"S32410"],
-   [1321,2,"S32411"],
-   [1334,2,"S38940"],
-   [1345,2,"S38941"],
-   [1355,2,"S38942"]
+   [170,2,"S20"],
+   [179,2,"S22"],
+   [188,2,"S24"],
+   [197,2,"S25"],
+   [207,2,"S26"],
+   [216,2,"S27"],
+   [225,2,"S28"],
+   [234,2,"S29"],
+   [243,2,"S30"],
+   [252,2,"S31"],
+   [261,2,"S32"],
+   [270,2,"S33"],
+   [280,2,"S34"],
+   [289,2,"S36"],
+   [299,2,"S37"],
+   [309,2,"S38"],
+   [319,2,"S39"],
+   [329,2,"S40"],
+   [338,2,"S41"],
+   [348,2,"S42"],
+   [358,2,"S44"],
+   [368,2,"S45"],
+   [378,2,"S47"],
+   [388,2,"S48"],
+   [400,2,"S4001"],
+   [411,2,"S4002"],
+   [421,2,"S8003"],
+   [433,2,"S8005"],
+   [445,2,"S8007"],
+   [455,2,"S8102"],
+   [464,2,"S8103"],
+   [473,2,"S8111"],
+   [482,2,"S8112"],
+   [494,2,"S11003"],
+   [507,2,"S12006"],
+   [518,2,"S12007"],
+   [529,2,"S12008"],
+   [539,2,"S12009"],
+   [549,2,"S12010"],
+   [560,2,"S12020"],
+   [570,2,"S12021"],
+   [580,2,"S12022"],
+   [590,2,"S15050"],
+   [602,2,"S15052"],
+   [613,2,"S15053"],
+   [624,2,"S15054"],
+   [636,2,"S15056"],
+   [648,2,"S15057"],
+   [658,2,"S15058"],
+   [668,2,"S19300"],
+   [681,2,"S19301"],
+   [693,2,"S19302"],
+   [705,2,"S19303"],
+   [719,2,"S19304"],
+   [732,2,"S19305"],
+   [744,2,"S19306"],
+   [755,2,"S19307"],
+   [767,2,"S19808"],
+   [779,2,"S19809"],
+   [792,2,"S21101"],
+   [802,2,"S21102"],
+   [814,2,"S32400"],
+   [830,2,"S32401"],
+   [844,2,"S32402"],
+   [857,2,"S32403"],
+   [868,2,"S32404"],
+   [884,2,"S32405"],
+   [898,2,"S32406"],
+   [909,2,"S32407"],
+   [923,2,"S32408"],
+   [937,2,"S32409"],
+   [948,2,"S32410"],
+   [959,2,"S32411"],
+   [972,2,"S38942"]
   ]},
   {"file":
    "tools.md",
@@ -219,7 +182,7 @@
   ]},
   {"file":
    "moderation-action.md",
-   "hash":"d68681b635",
+   "hash":"2f134c859a",
    "tags":[
    "action","hide","block","comment","delete","first","live","read"
   ],"sections":[
@@ -465,22 +428,6 @@
    [138,2,"Failure modes"]
   ]},
   {"file":
-   "building-a-brand-community.md",
-   "hash":"444ff4f991",
-   "tags":[
-   "members","posts","week","group","rules","judgment","number","channel"
-  ],"sections":[
-   [1,1,"Building a brand community"],
-   [18,2,"Decide first: do they need one?"],
-   [34,2,"Pick the shape"],
-   [59,2,"Launch from zero"],
-   [79,2,"Keep it alive"],
-   [95,2,"Size and cap"],
-   [101,2,"Health numbers, weekly"],
-   [125,2,"Failure modes"],
-   [139,2,"Hand-offs"]
-  ]},
-  {"file":
    "clinic-review-replies.md",
    "hash":"d0937f145d",
    "tags":[
@@ -517,7 +464,7 @@
   ]},
   {"file":
    "contact-hours-matrix-and-cover-gap.md",
-   "hash":"cf8750f3db",
+   "hash":"d26eb6e0d1",
    "tags":[
    "hours","duty","line","client's","alert","answers","matrix","reply"
   ],"sections":[
@@ -528,8 +475,8 @@
    [72,2,"When you need X, read from the line of Y"],
    [78,2,"Build the matrix"],
    [101,2,"Windows that lapse"],
-   [111,2,"A legal threat at 02:00 on Friday"],
-   [121,2,"Cost the gap"]
+   [110,2,"A legal threat at 02:00 on Friday"],
+   [120,2,"Cost the gap"]
   ]},
   {"file":
    "cover-budget-and-honest-figure.md",
@@ -834,7 +781,7 @@
   ]},
   {"file":
    "platform-reply-rules.md",
-   "hash":"9ae1a0a689",
+   "hash":"18d840b5ae",
    "tags":[
    "reply","commented","person","windows","message","messages","opt-in",
    "private"
@@ -843,18 +790,18 @@
    [7,2,"When to use"],
    [14,2,"Instagram"],
    [32,2,"WhatsApp"],
-   [46,2,"YouTube"],
-   [52,2,"X and LinkedIn"],
-   [58,2,"Google Business Profile"],
-   [64,2,"Facebook, TikTok, X and LinkedIn"],
-   [72,2,"Decision rules"],
-   [85,2,"Worked mini-example"],
-   [92,2,"Re-read 2026-12-14"],
-   [104,2,"Choosing"]
+   [45,2,"YouTube"],
+   [51,2,"X and LinkedIn"],
+   [57,2,"Google Business Profile"],
+   [63,2,"Facebook, TikTok, X and LinkedIn"],
+   [71,2,"Decision rules"],
+   [84,2,"Worked mini-example"],
+   [91,2,"Re-read 2026-12-14"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "platform-report-steps.md",
-   "hash":"8914ad5fa4",
+   "hash":"3c8984fb28",
    "tags":[
    "comment","report","reply","hide","page","block","person","menus"
   ],"sections":[
@@ -869,9 +816,9 @@
    [137,3,"Card: a complaint under a LinkedIn page post"],
    [153,2,"Google Business Profile and YouTube"],
    [170,2,"WhatsApp"],
-   [183,2,"Report step, same on every platform"],
-   [193,2,"Worked mini-example"],
-   [200,2,"Failure modes"]
+   [182,2,"Report step, same on every platform"],
+   [192,2,"Worked mini-example"],
+   [199,2,"Failure modes"]
   ]},
   {"file":
    "religion-and-our-own-error.md",
@@ -967,54 +914,14 @@
    [83,2,"Advanced method: the voice test"],
    [92,2,"Traps"],
    [101,2,"Choosing"]
-  ]},
-  {"file":
-   "whatsapp-economics-and-policy.md",
-   "hash":"edc38b845d",
-   "tags":[
-   "hours","free","client","agent","line","messages","number","service"
-  ],"sections":[
-   [1,1,"WhatsApp economics and policy: what a reply costs and w…"],
-   [13,2,"Template category from content (Meta, updated 2026-12-0…"],
-   [54,2,"When to use"],
-   [61,2,"The price model today"],
-   [81,2,"Re-read 2026-12-14 (developer pricing page)"],
-   [97,2,"Choosing"],
-   [109,2,"Rules that change what an agent may send"],
-   [131,2,"Free messages from entry points: what is free and what …"],
-   [154,2,"Say it is software: the agent disclosure line"],
-   [175,2,"The class map for a WhatsApp agent"],
-   [218,2,"Meta's own business agent"],
-   [229,2,"Billing lapse: can a client's agent stop silently?"],
-   [244,2,"Failure modes"],
-   [253,2,"What to check first when the bill is high"]
-  ]},
-  {"file":
-   "whatsapp-message-count-design.md",
-   "hash":"bbbbec1a53",
-   "tags":[
-   "messages","conversation","message","monthly","number","business",
-   "first","reply"
-  ],"sections":[
-   [1,1,"Design for message count: fast first reply, Arabic and …"],
-   [11,2,"When to use"],
-   [18,2,"The rule"],
-   [25,2,"Six moves, in order"],
-   [45,2,"Worked month: Daleel Home Care (fictional)"],
-   [68,2,"Costing two numbers, current flow against redesigned"],
-   [112,2,"Check it"],
-   [124,2,"Re-read on 2026-12-14"],
-   [132,2,"Advanced method: the conversation trace"],
-   [141,2,"Traps"],
-   [149,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/j4","files":[
   {"file":
    "account-safety.md",
-   "hash":"5e50994019",
+   "hash":"28f810f86a",
    "tags":[
-   "admin","client","roles","account","page","personal","profile",
+   "admin","client","account","page","roles","personal","profile",
    "recovery"
   ],"sections":[
    [1,1,"Framework: account safety, admin roles and recovery"],
@@ -1025,252 +932,35 @@
    [67,2,"Choosing"]
   ]},
   {"file":
-   "community-purpose-and-models.md",
-   "hash":"6084e082ff",
-   "tags":[
-   "community","member","content","fits","groups","lines","purpose",
-   "starting"
-  ],"sections":[
-   [1,1,"Framework: purpose, models and the go or no-go test"],
-   [5,2,"When to use"],
-   [15,2,"The purpose canvas"],
-   [38,2,"SPACES: which business value"],
-   [57,2,"Orbit: who to spend time with"],
-   [71,2,"The go or no-go test"],
-   [83,2,"Choosing"]
-  ]},
-  {"file":
-   "events-and-amas.md",
-   "hash":"7e215f5452",
-   "tags":[
-   "events","question","members","hour","time","live","answer",
-   "community"
-  ],"sections":[
-   [1,1,"Framework: events, AMAs and live sessions"],
-   [5,2,"When to use"],
-   [11,2,"The rule"],
-   [44,2,"UAE care"],
-   [55,2,"Choosing"],
-   [66,2,"Platform behaviour of an event (read 2026-12-14)"],
-   [77,2,"Advanced method: the question bank"],
-   [86,2,"Traps"],
-   [94,2,"Choosing (additional)"]
-  ]},
-  {"file":
-   "health-metrics.md",
-   "hash":"cc6515e70c",
-   "tags":[
-   "member","active","post","count","days","number","rate","answers"
-  ],"sections":[
-   [1,1,"Framework: community health metrics"],
-   [5,2,"When to use"],
-   [12,2,"The rule"],
-   [42,2,"Run here"],
-   [50,2,"The client narrative"],
-   [57,2,"Choosing"]
-  ]},
-  {"file":
    "index.md",
-   "hash":"6abff0a1c0",
+   "hash":"5d57ffcaf9",
    "tags":[
-   "communities","moderator","pages","brief","discord","owned","question",
-   "script"
+   "communities","pages","script","sources","brief","discord","discourse",
+   "evals"
   ],"sections":[
    [1,1,"Index: unit J4, owned communities and moderator operati…"],
    [12,2,"Owned communities (frameworks)"],
-   [27,2,"Moderator operations (frameworks)"],
-   [37,2,"Playbooks (brief to hand-in)"],
-   [42,2,"Script, evals"],
-   [49,2,"What was run here, 14 Dec 2026"]
-  ]},
-  {"file":
-   "moderator-wellbeing.md",
-   "hash":"9beec1a8d3",
-   "tags":[
-   "moderator","abuse","debrief","exposure","items","person","support",
-   "team"
-  ],"sections":[
-   [1,1,"Framework: moderator wellbeing and abuse exposure"],
-   [5,2,"When to use"],
-   [11,2,"The rule"],
-   [50,2,"Threats and doxxing"],
-   [57,2,"Choosing"],
-   [68,2,"Advanced method: the exposure log"],
-   [76,2,"Traps"],
-   [84,2,"Choosing (additional)"]
-  ]},
-  {"file":
-   "onboarding-path.md",
-   "hash":"a987610326",
-   "tags":[
-   "welcome","reply","posting","human","question","activation","first",
-   "member"
-  ],"sections":[
-   [1,1,"Framework: the new-member path and the first week"],
-   [5,2,"When to use"],
-   [10,2,"The rule"],
-   [40,2,"Run here"],
-   [47,2,"Language and the UAE"],
-   [56,2,"Choosing"],
-   [68,2,"Advanced method: the activation read"],
-   [77,2,"Traps"],
-   [85,2,"Choosing (additional)"]
-  ]},
-  {"file":
-   "platform-choice.md",
-   "hash":"217940e6c4",
-   "tags":[
-   "members","forums","group","channel","read","fits","discord",
-   "whatsapp"
-  ],"sections":[
-   [1,1,"Framework: choosing the platform for an owned community"],
-   [5,2,"When to use"],
-   [14,2,"The rule"],
-   [38,2,"What each tool is for (read on 14 Dec 2026)"],
-   [70,2,"Run here"],
-   [76,2,"Choosing"]
-  ]},
-  {"file":
-   "playbook-launch-an-owned-community.md",
-   "hash":"bbc7bda268",
-   "tags":[
-   "rules","members","number","platform","client","named","community",
-   "first"
-  ],"sections":[
-   [1,1,"Playbook: plan and launch an owned community"],
-   [12,2,"Steps"],
-   [41,2,"Hand-in: the one-page plan"],
-   [48,2,"Quality gate"],
-   [63,2,"Worked example (invented)"],
-   [88,2,"Choosing"],
-   [96,2,"Advanced method: the go or no-go in writing"],
-   [105,2,"Traps"],
-   [113,2,"Choosing (additional)"]
-  ]},
-  {"file":
-   "playbook-run-a-moderator-team.md",
-   "hash":"b7623149cf",
-   "tags":[
-   "volunteers","items","rules","hours","paid","rights","rota",
-   "wellbeing"
-  ],"sections":[
-   [1,1,"Playbook: set up and run a moderator team"],
-   [12,2,"Steps"],
-   [33,2,"Hand-in: the team sheet"],
-   [39,2,"Quality gate"],
-   [52,2,"Worked example (invented)"],
-   [70,2,"Choosing"],
-   [79,2,"Advanced method: the load check"],
-   [86,2,"Traps"],
-   [94,2,"Choosing (additional)"]
-  ]},
-  {"file":
-   "polls-and-prompts.md",
-   "hash":"f2e0d215a9",
-   "tags":[
-   "polls","prompts","post","member","weekly","spotlight","answer",
-   "month"
-  ],"sections":[
-   [1,1,"Framework: polls, prompts and member-led content"],
-   [5,2,"When to use"],
-   [11,2,"The rule"],
-   [41,2,"UAE care"],
-   [48,2,"Choosing"],
-   [58,2,"Limits and settings by platform (read 2026-12-14)"],
-   [66,2,"Advanced method: the prompt log"],
-   [73,2,"Traps"],
-   [81,2,"Choosing (additional)"]
-  ]},
-  {"file":
-   "rewards-and-gamification.md",
-   "hash":"596a575824",
-   "tags":[
-   "rewards","member","points","posting","rule","answer","closed","first"
-  ],"sections":[
-   [1,1,"Framework: rewards, badges and gamification"],
-   [5,2,"When to use"],
-   [11,2,"The rule"],
-   [36,2,"The UAE line"],
-   [48,2,"Choosing"],
-   [63,2,"Advanced method: reward by closed question"],
-   [72,2,"Traps"],
-   [80,2,"Choosing (additional)"]
-  ]},
-  {"file":
-   "roles-and-tiers.md",
-   "hash":"cab0e76fe3",
-   "tags":[
-   "member","rights","admins","roles","tiers","earns","helpers",
-   "moderators"
-  ],"sections":[
-   [1,1,"Framework: roles, ranks and member tiers"],
-   [5,2,"When to use"],
-   [11,2,"The rule"],
-   [44,2,"Written down"],
-   [50,2,"Choosing"]
-  ]},
-  {"file":
-   "shift-handover-and-training.md",
-   "hash":"d95aca6235",
-   "tags":[
-   "shift","scenarios","note","action","reads","mentor","step","handover"
-  ],"sections":[
-   [1,1,"Framework: training new moderators and shift handover"],
-   [5,2,"When to use"],
-   [11,2,"The rule"],
-   [17,2,"Training ladder (all [judgment])"],
-   [30,2,"The handover note"],
-   [50,2,"Run here"],
-   [58,2,"Choosing"],
-   [69,2,"Advanced method: the scenario bank"],
-   [77,2,"Traps"],
-   [85,2,"Choosing (additional)"]
-  ]},
-  {"file":
-   "volunteer-moderators.md",
-   "hash":"2263dcff9b",
-   "tags":[
-   "members","staff","volunteer","matters","rights","rule","every","fits"
-  ],"sections":[
-   [1,1,"Framework: the volunteer moderator programme"],
-   [5,2,"When to use"],
-   [11,2,"The rule"],
-   [50,2,"UAE care"],
-   [62,2,"Choosing"]
+   [15,2,"Moderator operations (frameworks)"],
+   [19,2,"Playbooks (brief to hand-in)"],
+   [22,2,"Script, evals"],
+   [29,2,"What was run here, 14 Dec 2026"]
   ]}
  ]},
  {"dir":"library/j5","files":[
   {"file":
    "answer-bank.md",
-   "hash":"56310d9423",
+   "hash":"6378ae9538",
    "tags":[
-   "entry","answer","bank","date","green","price","review","facts"
+   "entry","answer","date","green","price","review","bank","facts"
   ],"sections":[
    [1,1,"The answer bank and its governance"],
    [15,2,"An entry"],
    [22,2,"Keeping it true"],
-   [37,2,"Choosing"],
-   [48,2,"Platform limits on use (read 2026-12-14)"],
-   [57,2,"Advanced method: the use audit"],
-   [65,2,"Traps"],
-   [73,2,"Choosing (additional)"]
-  ]},
-  {"file":
-   "chatbot-handoff.md",
-   "hash":"5501a942fe",
-   "tags":[
-   "person","answer","hand-off","windows","hours","whatsapp","bank",
-   "need"
-  ],"sections":[
-   [1,1,"Chatbots and hand-off to a person"],
-   [18,2,"What a bot may do"],
-   [28,2,"Hand-off"],
-   [42,2,"Windows"],
-   [50,2,"Choosing"],
-   [62,2,"Platform rules read on 2026-12-14"],
-   [76,2,"Advanced method: the transcript test"],
-   [83,2,"Traps"],
-   [91,2,"Choosing (additional)"]
+   [36,2,"Choosing"],
+   [47,2,"Platform limits on use (read 2026-12-14)"],
+   [56,2,"Advanced method: the use audit"],
+   [64,2,"Traps"],
+   [72,2,"Choosing (additional)"]
   ]},
   {"file":
    "code-and-report-comments.md",
@@ -1304,33 +994,6 @@
    [82,2,"Choosing (additional)"]
   ]},
   {"file":
-   "discord-setup-and-moderation.md",
-   "hash":"fb43074291",
-   "tags":[
-   "members","rule","server","channel","moderators","level","spam",
-   "automod"
-  ],"sections":[
-   [1,1,"Discord: set-up and moderation"],
-   [16,2,"Safety layer"],
-   [38,2,"Read 2026-12-14"],
-   [62,2,"Roles"],
-   [68,2,"AutoMod"],
-   [85,2,"Running it"],
-   [95,2,"Choosing"]
-  ]},
-  {"file":
-   "forums-discourse.md",
-   "hash":"5d10bd8b22",
-   "tags":[
-   "levels","topics","flags","days","posts","read","forums","needs"
-  ],"sections":[
-   [1,1,"Forums: Discourse and owned forum software"],
-   [14,2,"Trust levels"],
-   [34,2,"Moderation"],
-   [48,2,"Self-host or hosted"],
-   [58,2,"Choosing"]
-  ]},
-  {"file":
    "gulf-dialect-guide.md",
    "hash":"2931a44921",
    "tags":[
@@ -1361,17 +1024,16 @@
   ]},
   {"file":
    "index.md",
-   "hash":"997f5eb408",
+   "hash":"5966516631",
    "tags":[
-   "read","answers","channels","open","comment","month","rumour",
-   "sources"
+   "read","answer","comment","month","rumour","sources","tools","arabic"
   ],"sections":[
    [1,1,"Community channels, tools and insight: index (unit J5)"],
    [10,2,"Channels and tools"],
-   [31,2,"Insight, voice and season"],
-   [46,2,"Playbooks"],
-   [54,2,"Examples (invented)"],
-   [60,2,"Script"]
+   [19,2,"Insight, voice and season"],
+   [34,2,"Playbooks"],
+   [41,2,"Examples (invented)"],
+   [46,2,"Script"]
   ]},
   {"file":
    "minors-in-community.md",
@@ -1392,15 +1054,16 @@
   ]},
   {"file":
    "moderation-settings-by-platform.md",
-   "hash":"d66f599bc4",
+   "hash":"51fd5caead",
    "tags":[
-   "review","filters","list","trap","blocked","comments","read","report"
+   "review","filters","list","trap","blocked","comments","report",
+   "instagram"
   ],"sections":[
    [1,1,"Moderation settings by platform"],
    [14,2,"By platform"],
-   [36,2,"Defaults read 2026-12-14"],
-   [64,2,"Test"],
-   [70,2,"Choosing"]
+   [34,2,"Defaults read 2026-12-14"],
+   [58,2,"Test"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "month-of-comments-hayat-clinic.md",
@@ -1411,32 +1074,6 @@
    [1,1,"Example: Hayat Clinic, one month coded"],
    [28,2,"Notes on the example"],
    [36,2,"Choosing (additional)"]
-  ]},
-  {"file":
-   "open-a-channel.md",
-   "hash":"2aec48b48a",
-   "tags":[
-   "platform","setting","open","release","client","cover","first","test"
-  ],"sections":[
-   [1,1,"Playbook: open a members' channel on a platform"],
-   [10,2,"Steps"],
-   [30,2,"Quality gate"],
-   [38,2,"Hand-in"],
-   [46,2,"Platform facts to record in the opening sheet (read 202…"],
-   [57,2,"Advanced method: the hundred-comment test"],
-   [64,2,"Traps"],
-   [72,2,"Choosing (additional)"]
-  ]},
-  {"file":
-   "opening-the-majlis-server.md",
-   "hash":"bc38574203",
-   "tags":[
-   "members","comments","discord","example","games","administrator",
-   "customers","invented"
-  ],"sections":[
-   [1,1,"Example: Majlis Games opens a Discord server"],
-   [31,2,"Notes on the example"],
-   [40,2,"Choosing (additional)"]
   ]},
   {"file":
    "ramadan-rumour-tamar-bakery.md",
@@ -1495,33 +1132,6 @@
    [72,2,"Choosing (additional)"]
   ]},
   {"file":
-   "slack-communities.md",
-   "hash":"9b92512ecd",
-   "tags":[
-   "channel","guests","member","plan","posting","owners","paid","archive"
-  ],"sections":[
-   [1,1,"Slack: member and partner communities"],
-   [15,2,"Channel design"],
-   [24,2,"Plan and bots"],
-   [35,2,"Read 2026-12-14"],
-   [56,2,"Guests"],
-   [62,2,"Choosing"]
-  ]},
-  {"file":
-   "telegram-groups-and-bots.md",
-   "hash":"acfe451ebf",
-   "tags":[
-   "groups","links","member","messages","admin","channels","mode","bots"
-  ],"sections":[
-   [1,1,"Telegram: channels, groups and bots"],
-   [14,2,"Shape"],
-   [23,2,"Invite links"],
-   [32,2,"Bots"],
-   [42,2,"Read 2026-12-14"],
-   [63,2,"Limits"],
-   [70,2,"Choosing"]
-  ]},
-  {"file":
    "ticketing-routing.md",
    "hash":"43f6926248",
    "tags":[
@@ -1551,137 +1161,76 @@
    [43,2,"Advanced method: the value-moment tally"],
    [52,2,"Traps"],
    [60,2,"Choosing (additional)"]
-  ]},
-  {"file":
-   "whatsapp-business-setup.md",
-   "hash":"06998e8993",
-   "tags":[
-   "message","business","blocking","number","user","hours","whatsapp",
-   "chats"
-  ],"sections":[
-   [1,1,"WhatsApp Business: set-up depth"],
-   [17,2,"Business app"],
-   [43,2,"Cloud API"],
-   [53,2,"Opt-in"],
-   [60,2,"Choosing"],
-   [68,2,"Blocking and reporting (read 2026-12-14)"]
   ]}
  ]},
  {"dir":"library/m11","files":[
   {"file":
-   "choosing-channel-and-tool.md",
-   "hash":"b3ef36c0d9",
-   "tags":[
-   "need","channel","client","answer","fits","group","platform","forums"
-  ],"sections":[
-   [1,1,"Choosing the channel and tool for a community need"],
-   [18,2,"Ask"],
-   [27,2,"Table"],
-   [55,2,"Run it"],
-   [67,2,"Choosing between the choices"],
-   [77,2,"Failure modes"],
-   [85,2,"Facts that decide in practice (read 2026-12-14)"],
-   [96,2,"Advanced method: the need sheet"],
-   [104,2,"Traps"],
-   [112,2,"Choosing (additional)"]
-  ]},
-  {"file":
    "comment-section-tactics.md",
-   "hash":"50112bf002",
+   "hash":"55147126ae",
    "tags":[
-   "comments","replies","threading","post","tactics","answer","first",
+   "comments","replies","post","threading","tactics","answer","first",
    "members"
   ],"sections":[
    [1,1,"Comment-section tactics for community replies"],
    [16,2,"Tactics"],
    [39,2,"First hour"],
    [51,2,"Limits and what hurts"],
-   [66,2,"Choosing"],
-   [77,2,"Failure modes"]
+   [64,2,"Choosing"],
+   [75,2,"Failure modes"]
   ]},
   {"file":
    "content-formats.md",
-   "hash":"72ea8517c8",
+   "hash":"351c500e0a",
    "tags":[
-   "members","formats","week","posts","rule","showcase","space",
+   "members","formats","posts","rule","showcase","space","week",
    "question"
   ],"sections":[
    [1,1,"Community content formats: showcase, spotlight, and the…"],
-   [18,2,"Formats"],
-   [50,2,"Consent"],
-   [63,2,"Cadence"],
-   [71,2,"Choosing"],
-   [87,2,"Failure modes"]
-  ]},
-  {"file":
-   "creators-and-ambassadors-inside.md",
-   "hash":"9e3545b93c",
-   "tags":[
-   "creators","posts","rule","contracts","account","manager","space",
-   "client"
-  ],"sections":[
-   [1,1,"Creators and ambassadors inside a community"],
-   [18,2,"Roles"],
-   [30,2,"Conflicts"],
-   [54,2,"Contract points to know before replying"],
+   [15,2,"Formats"],
+   [45,2,"Consent"],
+   [58,2,"Cadence"],
    [63,2,"Choosing"],
-   [74,2,"Failure modes"]
+   [79,2,"Failure modes"]
   ]},
   {"file":
    "filter-lists-by-platform.md",
-   "hash":"c8382d8512",
+   "hash":"45c759c510",
    "tags":[
-   "lists","word","filter","arabic","platform","read","testing","comment"
+   "lists","word","filter","platform","read","testing","arabic","comment"
   ],"sections":[
    [1,1,"Filter lists by platform: building and testing a blocke…"],
    [19,2,"Build"],
    [33,2,"Arabic spellings"],
    [50,2,"By platform"],
-   [73,2,"Test"],
-   [80,2,"Choosing"],
-   [88,2,"Failure modes"]
+   [68,2,"Test"],
+   [75,2,"Choosing"],
+   [83,2,"Failure modes"]
   ]},
   {"file":
    "index.md",
-   "hash":"c4e0054edf",
+   "hash":"c94eebc71f",
    "tags":[
-   "read","content","posts","sources","channel","creators","file","lists"
+   "read","posts","sources","content","file","lists","method","pins"
   ],"sections":[
    [1,1,"Community craft, sixth wave: index (unit M11)"],
    [9,2,"Methods"],
-   [24,2,"Playbook"],
-   [28,2,"Examples (invented)"],
-   [32,2,"Script"]
-  ]},
-  {"file":
-   "playbook-run-a-member-content-month.md",
-   "hash":"c91b1860d6",
-   "tags":[
-   "format","consent","posting","members","content","plan","creator",
-   "done"
-  ],"sections":[
-   [1,1,"Playbook: plan a month of member-made content"],
-   [9,2,"Steps"],
-   [32,2,"Quality gate"],
-   [41,2,"Output"],
-   [46,2,"Choosing"],
-   [55,2,"Advanced method: the consent route per format"],
-   [64,2,"Traps"],
-   [72,2,"Choosing (additional)"]
+   [20,2,"Playbook"],
+   [23,2,"Examples (invented)"],
+   [27,2,"Script"]
   ]},
   {"file":
    "posts-pins-and-starters.md",
-   "hash":"60abba89da",
+   "hash":"f8be77ffd6",
    "tags":[
    "posts","members","starters","answers","first","pins","reading","rule"
   ],"sections":[
    [1,1,"Writing community posts: pins, starters, welcomes, noti…"],
-   [22,2,"Four forms"],
-   [32,2,"Method"],
-   [51,2,"Starters that work, and why they stop working"],
-   [62,2,"Moderated tone"],
-   [70,2,"Choosing"],
-   [82,2,"Failure modes"]
+   [21,2,"Four forms"],
+   [31,2,"Method"],
+   [50,2,"Starters that work, and why they stop working"],
+   [61,2,"Moderated tone"],
+   [69,2,"Choosing"],
+   [80,2,"Failure modes"]
   ]},
   {"file":
    "worked-examples.md",
@@ -1858,57 +1407,19 @@
    [120,2,"Choosing"]
   ]},
   {"file":
-   "run-an-advocate-programme.md",
-   "hash":"4becb1d1cf",
-   "tags":[
-   "gift","advocate","client","post","thank","done","paid","consent"
-  ],"sections":[
-   [1,1,"Playbook: run an advocate programme"],
-   [9,2,"Trigger"],
-   [16,2,"Inputs"],
-   [22,2,"Steps"],
-   [50,2,"Decision points"],
-   [63,2,"Quality gate"],
-   [68,2,"Failure modes"],
-   [74,2,"Worked example"],
-   [82,2,"Effort"],
-   [87,2,"Platform rules that touch advocates (read 2026-12-14)"],
-   [99,2,"Advanced method: the register review"],
-   [108,2,"Traps"],
-   [115,2,"Choosing"]
-  ]},
-  {"file":
    "run-dm-funnels-and-shop-questions.md",
-   "hash":"88e9a310f6",
+   "hash":"6308149d1b",
    "tags":[
-   "price","answered","funnels","keyword","message","person","comment",
-   "list"
+   "answered","funnels","keyword","price","person","comment","message",
+   "questions"
   ],"sections":[
    [1,1,"Playbook: DM funnels, keyword triggers and shop questio…"],
    [5,2,"Trigger"],
    [15,2,"Live replies come first"],
-   [27,2,"Inputs"],
-   [35,2,"Steps"],
-   [74,2,"Decision points"],
-   [92,2,"Quality gate"],
-   [98,2,"Failure modes"],
-   [104,2,"Worked example"],
-   [112,2,"Effort"]
-  ]},
-  {"file":
-   "source-and-brief-ugc-creators.md",
-   "hash":"62db02459a",
-   "tags":[
-   "creators","post","brief","done","paid","permit","claims","client's"
-  ],"sections":[
-   [1,1,"Playbook: source, brief and manage UGC and creators"],
-   [10,2,"Trigger"],
-   [21,2,"Inputs"],
-   [28,2,"Steps"],
-   [72,2,"Decision points"],
-   [83,2,"Quality gate"],
-   [88,2,"Failure modes"],
-   [94,2,"Worked example"],
+   [66,2,"Decision points"],
+   [84,2,"Quality gate"],
+   [90,2,"Failure modes"],
+   [96,2,"Worked example"],
    [104,2,"Effort"]
   ]},
   {"file":

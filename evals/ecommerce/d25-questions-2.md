@@ -3,50 +3,6 @@
 Answer from the pack alone. Dated 2026-12-14. Expert items are
 marked (expert); selection items (selection).
 
-### Q37 (expert)
-What does Precision Media bill on?
-
-Expected: Viewed impressions, verified as seen.
-
-File: quick-commerce-retail-media.md
-
-### Q38 (selection)
-D2C brand with no wholesale margin: quick commerce?
-
-Expected: No; use marketplace and own store first.
-
-File: quick-commerce-retail-media.md
-
-### Q39 (expert)
-Five measurement questions for a network without a console.
-
-Expected: SKU-level attribution with control, window and click or view, new
-  versus existing, stock-aware serving, who audits.
-
-File: quick-commerce-retail-media.md
-
-### Q40 (expert)
-Pass line for the 14-day pause test.
-
-Expected: Paused group total sales fall by at least a third of its attributed
-  sales.
-
-File: retail-media-measurement.md
-
-### Q41 (selection)
-Judge the budget split: which return?
-
-Expected: Blended return and a holdout.
-
-File: retail-media-measurement.md
-
-### Q42 (expert)
-Windows to record in a report header.
-
-Expected: Window, click or view rule, currency and VAT basis.
-
-File: retail-media-measurement.md
-
 ### Q43 (expert)
 Google product reviews minimum before aggregator sign-up?
 
@@ -179,26 +135,3 @@ Expected: Last delivery minus transit gives last collection; roast day before;
   last order the working day before.
 
 File: seasonal-playbooks.md
-
-### Q61 (expert)
-When pay affiliate commission?
-
-Expected: After the return window or delivery confirmation, net of returns and
-  refusals.
-
-File: referral-and-affiliate.md
-
-### Q62 (selection)
-Premium brand: reward?
-
-Expected: Early access or sample, not a deep discount.
-
-File: referral-and-affiliate.md
-
-### Q63 (expert)
-Fraud signals.
-
-Expected: Many referrals from one address or device, same delivery address,
-  orders just over minimum then returns.
-
-File: referral-and-affiliate.md

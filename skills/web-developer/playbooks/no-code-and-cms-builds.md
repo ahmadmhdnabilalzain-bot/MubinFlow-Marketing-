@@ -5,7 +5,7 @@ Verified: 2026-12-14 (Webflow and Framer pages re-read).
 **Trigger**: the client's site runs on, or will run on, Webflow,
 WordPress, Framer or Shopify, and design must reach the
 platform intact and stay editable.
-**Inputs**: signed design (tokens, components), `landing-page-spec`,
+**Inputs**: signed design (tokens, components), page brief,
 `access-checklist`, plan name and renewal date.
 **Output**: a build note: platform, plan, token map, page and
 component map, editor roles, limits, restore point; attached to the

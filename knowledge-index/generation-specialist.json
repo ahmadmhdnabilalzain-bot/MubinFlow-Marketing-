@@ -687,18 +687,18 @@
   ]},
   {"file":
    "gulf-method-voice-calendar.md",
-   "hash":"93ed19ff6b",
+   "hash":"3af3edd078",
    "tags":[
    "arabic","voice","dates","words","piece","line","model","names"
   ],"sections":[
    [1,1,"Arabic voice, the calendar and the Gulf frame"],
    [14,2,"Arabic voice: the method"],
    [59,2,"Ramadan, Eid and National Day: how the beats change"],
-   [98,2,"Settings, people and faces: what the method adds"],
-   [123,2,"What models get wrong here (and what to do)"],
-   [142,2,"Done when"],
-   [155,2,"Choosing"],
-   [171,2,"Decision rule"]
+   [97,2,"Settings, people and faces: what the method adds"],
+   [122,2,"What models get wrong here (and what to do)"],
+   [141,2,"Done when"],
+   [154,2,"Choosing"],
+   [170,2,"Decision rule"]
   ]},
   {"file":
    "gulf-method.md",
@@ -1542,7 +1542,7 @@
   ]},
   {"file":
    "plan-a-month-in-one-run.md",
-   "hash":"f60722b234",
+   "hash":"071f9f56f5",
    "tags":[
    "plan","piece","kind","done","pieces","prompt","signed","character"
   ],"sections":[

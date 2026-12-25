@@ -52,10 +52,10 @@ Resolution is at final size, so a 2 m wide banner at 100 dpi is 7,874 px
 wide. Design at 1:10 scale at 1,000 dpi equivalent where the tool
 allows, or at the printer's recommended scale.
 
-For outdoor boards, screens and facades see the out-of-home pack
-(`../out-of-home/SKILL.md`). Road-site rules (no video visible to
-drivers, content guidelines, Arabic above English on shopfronts) are in
-uae-media-buying `public-space-rules.md`.
+For outdoor boards, screens and facades, the road-site rules (no video visible
+to
+drivers, content guidelines, Arabic above English on shopfronts) come from
+the media owner's written specification.
 
 ## CMYK profiles
 

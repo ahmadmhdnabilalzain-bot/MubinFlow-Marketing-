@@ -7,6 +7,7 @@
 // Usage: MF_JOBS_ROOT=<dir> NODE_USE_ENV_PROXY=1 tsx scripts/w-c8-chat-run.ts
 import path from "node:path";
 import { plantBrief } from "../../../tools/lib/brief-fixture.mjs";
+import { marketingModelOf } from "@payroll/contract";
 import { doorSession, sdkSession } from "@payroll/marketing-runner";
 import { withUsage } from "../../../tools/lib/usage.mjs";
 import { jobWorld, CLIENT } from "../tests/job-world";
@@ -93,12 +94,13 @@ if (v?.ready) {
   // the brief exists now: the order's signed brief goes in the jobs
   // root, and one small call on the order carries its hash
   plantBrief(root, r.order.id, { envelope: { client: CLIENT } });
-  const ses = doorSession(sdkSession(), { model: "claude-sonnet-5-6",
+  const ses = doorSession(sdkSession(), {
+    model: marketingModelOf("account-manager"),
     estimateUsd: 0.05 });
   await withUsage({ job: `INT-intake-${slug}`, step: "brief-check",
     role: "account-manager", order: r.order.id }, () => ses.run({
     system: "Answer in one word.", first: "Say OK.", tools: [],
-    model: "claude-sonnet-5-6", native: [], signal:
+    model: marketingModelOf("account-manager"), native: [], signal:
       new AbortController().signal, limits: { maxTurns: 1,
         maxSeconds: 60, maxCostMicros: 50_000 },
     dispatch: async () => ({ text: "", images: [] }), emit: () => {} }));

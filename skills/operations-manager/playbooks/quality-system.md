@@ -7,7 +7,7 @@ workflow starts; the monthly review of the error log.
 log, client complaints.
 
 **Output:** review gates in the SOPs; an error-log summary and
-corrective actions in the `ops-review`.
+corrective actions in the monthly operations figures.
 
 ## Review gates
 

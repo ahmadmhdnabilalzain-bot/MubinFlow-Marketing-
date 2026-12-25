@@ -197,24 +197,23 @@
   ]},
   {"file":
    "paid-in-answers.md",
-   "hash":"de638ee5b9",
+   "hash":"b8999e9d26",
    "tags":[
-   "page","campaign","client","answers","budget","conversion","listed",
-   "overviews"
+   "page","campaign","client","answers","conversion","listed","billed",
+   "budget"
   ],"sections":[
    [1,1,"Paid placements in AI answers"],
    [8,2,"The one-line position"],
    [18,2,"ChatGPT ads"],
    [76,2,"Google: ads in AI Overviews and AI Mode"],
-   [96,2,"Bing and Copilot"],
-   [109,2,"Decision rules [judgment]"],
-   [127,2,"Re-read on 2026-12-14 (earlier reading 2026-12-10 kept …"],
-   [152,2,"Advanced methods"],
-   [169,2,"More Choosing"],
-   [181,2,"Measurement"],
-   [196,2,"Compliance pointer"],
-   [209,2,"Failure modes"],
-   [220,2,"Choosing"]
+   [96,2,"Decision rules [judgment]"],
+   [114,2,"Re-read on 2026-12-14 (earlier reading 2026-12-10 kept …"],
+   [139,2,"Advanced methods"],
+   [156,2,"More Choosing"],
+   [168,2,"Measurement"],
+   [183,2,"Compliance pointer"],
+   [196,2,"Failure modes"],
+   [207,2,"Choosing"]
   ]},
   {"file":
    "products.md",

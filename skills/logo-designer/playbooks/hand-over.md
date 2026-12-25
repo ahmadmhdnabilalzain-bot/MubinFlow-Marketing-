@@ -38,7 +38,7 @@ framework.
    (new order). Prepared, stopped: the senior agent on the org chart
    releases it (4qp). Done when the client confirms receipt and opens
    a file.
-8. Close the job record and send the `service-update` closing line.
+8. Close the job record and send the client update closing line.
    Done when the record shows delivered and the revision used.
 
 ## Logo package: after the client confirms the logo

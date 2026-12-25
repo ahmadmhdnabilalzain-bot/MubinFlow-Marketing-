@@ -14,8 +14,7 @@ will be found. The automated UX check report is the last section.
 - Author: `web-developer`
 - Status: draft | in review | changes requested | signed off |
   superseded
-- Built from: `landing-page-build` v<n>, `landing-page-spec` v<n>,
-  `measurement-plan` v<n>
+- Built from: `landing-page-build` v<n>, `measurement-plan` v<n>
 - Reviews: `seo-specialist`: agree | change | object, <YYYY-MM-DD>
 - Sign-off: `operations-manager`, <YYYY-MM-DD>
 

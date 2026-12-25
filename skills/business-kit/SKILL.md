@@ -173,11 +173,8 @@ templates, check them, and hand them to the Creative Director.
   slip. [Email signature](playbooks/make-the-email-signature.md).
   [Stamp artwork](playbooks/make-the-stamp-artwork.md).
 - [Deck](playbooks/make-the-deck.md): pitch;
-  [print pieces](playbooks/make-brochures-and-folders.md): brochure, folder.
   [Social and WhatsApp](playbooks/make-social-and-whatsapp-kit.md): kit.
-  [Invoice and quotation](playbooks/make-invoice-and-quotation.md).
-- [Signage](playbooks/make-signage-artwork.md): office and vehicle artwork;
-  [large format](playbooks/plan-large-format-and-fleet.md): vans, facades.
+- [large format](playbooks/plan-large-format-and-fleet.md): vans, facades.
   [Wahat](examples/wahat-fleet-and-facade-sizing.md).
 - [Editable sources](playbooks/deliver-editable-sources.md): packing files.
 - [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.
@@ -202,12 +199,6 @@ Frameworks: [profile order](frameworks/profile-core-order.md), page order.
   [UAE sectors](frameworks/card-library-uae-sectors.md),
   [commerce](frameworks/card-library-commerce.md),
   [studios](frameworks/card-library-studios-and-services.md).
-- [Brochure production notes](frameworks/brochure-library.md): folds,
-  binding, print classes, after the direction; four files by category:
-  [built environment](frameworks/brochure-library-built-environment.md),
-  [services](frameworks/brochure-library-services.md),
-  [people and place](frameworks/brochure-library-people.md),
-  [commerce](frameworks/brochure-library-commerce.md).
 - [Bilingual options](frameworks/bilingual-options.md): edition type.
 - [Printed Arabic bars](frameworks/printed-arabic-bars-check.md): kashida;
   [halal claims](frameworks/halal-and-municipality-claims.md): badges.

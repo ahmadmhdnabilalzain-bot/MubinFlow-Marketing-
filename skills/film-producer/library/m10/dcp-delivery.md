@@ -1,7 +1,6 @@
 # DCP delivery for cinema
 
-Verified: 2026-12-14. Topic T60. The ad-slot specs are in
-`platform-specs/ads/broadcast-cinema-and-anghami.md`. This file covers
+Verified: 2026-12-14. Topic T60.  This file covers
 making and checking a DCP (digital cinema package) with open software,
 and what to ask a cinema or an advertising seller before delivery. A
 cinema's own technical sheet overrides this file.

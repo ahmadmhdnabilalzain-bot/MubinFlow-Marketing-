@@ -28,4 +28,17 @@ approval. Nothing else is judged here: no look, speed or search.
 - One block per fault: Id; Page; Problem; Evidence (what the page holds);
   Recommendation; Owner: `web-developer` for structure, buttons, links and
   forms, `copywriter` for the words of the call.
+
+## Open items
+
+| Item | Owner | Due |
+|------|-------|-----|
+| risk, decision or dependency | agent id or role | date |
+
+## Hand-off
+
+| To | What they do next | By |
+|----|-------------------|----|
+| `web-developer` | fixes build faults | date |
+| `copywriter` | fixes the words of the call | date |
 ```

@@ -30,3 +30,16 @@
 - F3. Page: `en/index.html`. Problem: the button does not say what it
   does. Evidence: the only button reads "Start". Recommendation: "Get a
   quote". Owner: `copywriter`.
+
+## Open items
+
+| Item | Owner | Due |
+|------|-------|-----|
+| None | - | - |
+
+## Hand-off
+
+| To | What they do next | By |
+|----|-------------------|----|
+| `web-developer` | fixes F1 and F2 | before approval |
+| `copywriter` | writes the F3 button | before approval |

@@ -140,16 +140,6 @@ page was opened.
 - tier: P
 - supports: Index 2025, Pulse
 
-## S15
-- title: Influencer Marketing Benchmark Report 2026 (not the creative
-  director pack's S15, a TikTok help page)
-- publisher: Influencer Marketing Hub
-- url: https://influencermarketinghub.com/influencer-marketing-benchmark-report/
-- published: 2026-05-04
-- retrieved: 2026-12-06
-- tier: P
-- supports: fraud, cost bands
-
 ## S17
 - title: Social media crisis plan
 - publisher: Sprout Social
@@ -880,15 +870,6 @@ page was opened.
 - tier: P
 - supports: auto DMs
 
-## S93
-- title: About TikTok One for advertisers
-- publisher: TikTok Business Help Centre
-- url: https://ads.tiktok.com/help/article/about-tiktok-one?lang=en
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: influencer work
-
 ## S94
 - title: Content Guidelines for Recommendation Eligibility
 - publisher: Snap Inc. (values.snap.com)
@@ -1333,24 +1314,6 @@ page was opened.
 - tier: P
 - supports: Page comment read, reply, hide and delete endpoints
 
-## S141
-- title: About the WhatsApp Business Platform
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform
-- published: 2026-08-04
-- retrieved: 2026-12-06
-- tier: P
-- supports: WhatsApp Business Platform API list, no Channel publishing
-
-## S142
-- title: Guide to WhatsApp channel update data
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/content-library-and-api/content-library-api/guides/wa-channel-update
-- published: 2026-12-01
-- retrieved: 2026-12-06
-- tier: P
-- supports: read-only Channel updates, last 30 days
-
 ## S143
 - title: How to create and schedule Facebook posts with Meta One
 - publisher: Meta Help Center
@@ -1418,15 +1381,6 @@ page was opened.
   window 7 days; business agent rate; billing lapse; utility
   messages in window
 
-## S150
-- title: Meta Terms for WhatsApp Business Platform, section 4.7
-- publisher: WhatsApp
-- url: https://www.whatsapp.com/legal/business-solution-terms
-- published: 2026-09-23
-- retrieved: 2026-12-10
-- tier: P
-- supports: AI Providers clause
-
 ## S151
 - title: TikTok Shop UK seller sign-up page (country switcher)
 - publisher: TikTok Shop
@@ -1455,16 +1409,6 @@ page was opened.
 - tier: P
 - supports: retention report; intro, spikes, dips; needs 60 seconds
   and 100 views; compare with similar-length videos
-
-## S154
-- title: Live streaming on YouTube (vertical and horizontal formats)
-- publisher: YouTube Help
-- url: https://support.google.com/youtube/answer/2474026?hl=en
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: live goes out in 16:9 and 9:16 together by default;
-  shared chat; vertical metrics after 24 hours; Super Chat by eligibility
 
 ## S155
 - title: Add video thumbnails (custom thumbnails)
@@ -1832,31 +1776,6 @@ page was opened.
   approves only when confident; the rest stays in pending approvals; decisions
   can be undone in the activity log
 
-## S5302
-- title: Lens Studio submission guidelines
-- publisher: Snap
-- url: https://docs.lensstudio.com/publish/submit-and-review/submission-guidelines
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: read in full: 27 FPS on iPhone 6 and up, 15 FPS on Galaxy S6 and
-  up, 150 MB RAM, 8 MB zipped, ML models 10 MB apart, textures to 2048 x 2048,
-  meshes to 100,000 triangles (60,000 skinned), growth-hack text and QR codes
-  refused, music rights are the maker's
-
-## S5303
-- title: TikTok Shop UAE (discover page) and third-party country lists
-- publisher: TikTok; dpl.company
-- url: https://www.tiktok.com/discover/tiktok-shop-uae
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: : TikTok's page speaks of checking UAE registration in Seller
-  Center, a third-party list says Seller Center is not open in the UAE. The two
-  disagree, so the pack states no availability and tells the agent to check the
-  Seller Center region list on the day; page opened 2026-12-24 and its terms
-  found
-
 ## S5304
 - title: LinkedIn Page admin roles and permissions
 - publisher: LinkedIn
@@ -1866,16 +1785,6 @@ page was opened.
 - tier: P
 - supports: excerpt read: super admin, content admin and analyst roles for a
   Page; paid media admin role beside them
-
-## S5305
-- title: Who can use LIVE on TikTok
-- publisher: TikTok
-- url: https://support.tiktok.com/en/live-gifts-wallet/tiktok-live/what-is-tiktok-live
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: excerpt read: 18 or over to go LIVE and to send or receive Gifts;
-  1,000 followers to go LIVE, which may vary across regions
 
 ## S5306
 - title: About different types of posts
@@ -1992,35 +1901,6 @@ page was opened.
 - supports: method only: brand goals above social goals; earned media value
   called a vanity metric; no figure is taken
 
-## S7803
-- title: About Spark Ads
-- publisher: TikTok Business Help Center
-- url: https://ads.tiktok.com/help/article/spark-ads
-- published: 2026-06
-- retrieved: 2026-12-14
-- tier: P
-- supports: Spark Ads use organic posts incl. creators with authorisation; 10
-  minute video maximum; 10,000 Spark Ads per account; authorisation duration
-
-## S7804
-- title: Instagram account-level permissioning
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/account-level-permissioning
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: standing permission by request; revocable at any time
-
-## S7805
-- title: Post-level permissioning
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/post-level-permissioning
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: post-level permission for creators to approve partnership ads;
-  opened again 2026-12-24
-
 ## S7806
 - title: Distinctive Brand Assets Framework (Ehrenberg-Bass)
 - publisher: Umbrex
@@ -2041,37 +1921,6 @@ page was opened.
 - tier: P
 - supports: home page read; the institute publishes brand-growth research; no
   asset method on the page
-
-## S7808
-- title: Influencers and effectiveness - moving the debate on
-- publisher: IPA
-- url: https://ipa.co.uk/knowledge/ipa-blog/influencer-debate/
-- published: 2025-05-29
-- retrieved: 2026-12-14
-- tier: S
-- supports: calls for influencer measurement to be as rigorous and integrated
-  as other media
-
-## S7809
-- title: Instagram Help: partnership ad codes
-- publisher: Instagram Help Center
-- url: https://help.instagram.com/ipad-app/1168446653551639
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: an ad code is entered at the ad level of a partnership ad; turning
-  a code off was not in the text read; opened again 2026-12-24
-
-## S10500
-- title: Choose live encoder settings, bitrates, and resolutions
-- publisher: YouTube Help
-- url: https://support.google.com/youtube/answer/2853702
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: auto-detected resolution; bitrate ranges by codec and
-  resolution; no low latency at 4K; test before going live; read with
-  curl and a text strip
 
 ## S10501
 - title: Understand audience retention in YouTube Analytics
@@ -2437,18 +2286,6 @@ page was opened.
   Live; Practice mode does not notify anyone; replay and Live Archive;
   saved video excludes comments, likes and viewers
 
-## S15009
-- title: Choose live encoder settings, bitrates, and resolutions
-- publisher: YouTube Help
-- url: https://support.google.com/youtube/answer/2853702?hl=en
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: speed test of upload before choosing quality; RTMP or
-  RTMPS; constant bitrate; AAC or MP3 audio; bitrate ranges by codec,
-  resolution and frame rate in a table read on the day; no low-latency
-  option at 4K
-
 ## S15010
 - title: Impersonation Accounts
 - publisher: Instagram Help
@@ -2481,48 +2318,6 @@ page was opened.
 - supports: instagram.com/hacked route; secure-my-account link in the
   email-change message; login link by email or text; support request
   and identity check on a mobile device; steps vary by account type
-## S16900
-- title: Pricing on the WhatsApp Business Platform
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/whatsapp/pricing
-- published: 2026-12-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: five categories; per delivered message; service charged from
-  1 Oct 2026 after 1,000 free a month per number; free entry point window
-  up to 7 days; Meta Business Agent USD 2.00 per million tokens; price
-  changes only on quarter days; rate card effective 1 Jan 2027
-## S16901
-- title: AED rate card, effective 1 October 2026 (workbook linked from the
-  pricing page)
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/whatsapp/pricing
-- published: 2026-10-01
-- retrieved: 2026-12-14
-- tier: P
-- supports: UAE per delivered message in AED: marketing 0.2115, utility
-  0.0576, authentication 0.0576, authentication-international 0.1872,
-  service 0.0576
-## S16902
-- title: AED rate card and volume tiers, effective 1 January 2027
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/whatsapp/pricing
-- published: 2026-12-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: UAE rates unchanged on 1 Jan 2027 (0.2115, 0.0576, 0.0576,
-  0.1872, 0.0576); UAE utility list rate to 100,000 a month, then 0.0547,
-  0.0518, 0.049, 0.0461, 0.0432 as volume rises; authentication list rate
-  to 300,000, then the same tier rates; same bands on the 1 Oct 2026 card
-## S16903
-- title: WhatsApp Business Platform pricing (marketing site)
-- publisher: WhatsApp Business
-- url: https://business.whatsapp.com/products/platform-pricing
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: marketing site still says four categories, service and reply
-  utility free, and 72 hours; it lags the developer page, which governs
 ## S18500
 - title: About Spark Ads
 - publisher: TikTok Ads Manager Help Center
@@ -2664,18 +2459,6 @@ page was opened.
   under 60 seconds, ratios 1:1 4:5 2:3 16:9 9:16, link costs 23
   characters, headline 70, poll option 25 and duration 5 minutes to
   7 days
-## S19407
-- title: Start a live video on Instagram
-- publisher: Instagram Help Center
-- url: https://help.instagram.com/292478487812558
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Live needs a public account with 1,000 followers or more;
-  Live Producer on the web gives a URL and a stream key that
-  refreshes each use; custom RTMP; Practice or Public audience; end
-  on Instagram first, or the last frame stays; saved video keeps no
-  comments or likes; removed content or a new account can block Live
 ## S19408
 - title: Edit the alternative text for a post on Instagram
 - publisher: Instagram Help Center
@@ -2717,80 +2500,6 @@ page was opened.
   the general and red flash thresholds; general flash is a 10 percent
   luminance swing with the darker state below 0.80; looped GIFs are
   tested while looping
-## S20300
-- title: Lens Studio Submission Guidelines
-- publisher: Snap
-- url: https://docs.lensstudio.com/publish/submit-and-review/submission-guidelines
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: read by the render tool: 27 FPS iPhone 6 and up, 15 FPS
-  Galaxy S6 and up, 150 MB RAM, 8 MB zipped, ML models 10 MB apart,
-  textures to 2048 x 2048, meshes 100,000 triangles (60,000 skinned),
-  growth hacks and QR codes refused, music rights are the maker's,
-  ChatGPT integration limits, regulated products only as Sponsored
-  Lenses; no Specs figures on the page
-## S20301
-- title: TikTok Shop UAE discover page; TikTok help pages for LIVE
-- publisher: TikTok
-- url: https://www.tiktok.com/discover/tiktok-shop-uae
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: the page is a feed of user videos, not a help article; the
-  LIVE help pages (support.tiktok.com what-is-tiktok-live and how-to-
-  go-live) returned an error page on the render tool and fetch_content
-## S20302
-- title: Requirements for Facebook Live videos
-- publisher: Meta Business Help Center
-- url: https://www.facebook.com/business/help/162540111070395
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: keyframe 2 to 4 s; RTMPS; H.264 Level 4.1 and 4.2; CBR;
-  16:9; AAC-LC 128 to 256 kbps; 15 Mbps cap; 8 hours maximum; the
-  bitrate table came back without figures
-## S20303
-- title: How to go live on Facebook with streaming software
-- publisher: Meta Business Help Center
-- url: https://www.facebook.com/business/help/165076674943644
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: account 60 days old; 100 followers; stream key valid for
-  the current stream, 5 hours to go live after the encoder starts;
-  Page lives are Public; computer only
-## S20304
-- title: Create and host LinkedIn Live: Access criteria
-- publisher: LinkedIn Help
-- url: https://www.linkedin.com/help/linkedin/answer/a568503
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: more than 150 followers or connections; good standing;
-  not mainland China; account 30 days old; no application, a review
-  is triggered through an event; a streaming tool is needed
-## S20305
-- title: LinkedIn Live Overview
-- publisher: LinkedIn Help
-- url: https://www.linkedin.com/help/linkedin/answer/a554240
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: from 22 June 2026 no spontaneous live, events scheduled
-  first; partner tools or custom RTMP ingest; lives are public and
-  recorded; two-factor authentication advised
-## S20306
-- title: Apply for LIVE access, LIVE Studio Help Center
-- publisher: TikTok
-- url: https://www.tiktok.com/live/studio/help/article/Before-you-go-LIVE/Apply-for-LIVE-access?lang=en
-- published: 2026-11-26
-- retrieved: 2026-12-14
-- tier: P
-- supports: LIVE access needed in LIVE Studio; criteria by account
-  age, recent live time, followers, no suspension; numbers vary by
-  country and change without notice; other-platform streamers apply
-  by form
 ## S20307
 - title: Hide comments or message requests you don't want to see
 - publisher: Instagram Help Center
@@ -2842,30 +2551,6 @@ page was opened.
 - supports: up to 5 tags on a post; more than 5 and the comment will
   not post; tags in caption or comments; private profiles do not show
   on hashtag pages
-
-## S38000
-- title: How to use the paid partnership label to tag organic branded
-  content on Instagram
-- publisher: Instagram Help Center
-- url: https://help.instagram.com/1109894795810258
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: label tags the brand per post, story, reel, live; first
-  tag sends a request; label shows without the brand name until
-  approved; refusal removes the label; brand needs a professional
-  account
-
-## S38001
-- title: Manage content-level permissions for partnership ads
-- publisher: Instagram Help Center
-- url: https://help.instagram.com/606568693172555/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: "Allow brand partner to boost" toggle with the label;
-  partnership ad code lets an advertiser run any post; code usable by
-  up to 2 advertisers at a time; creator chooses which posts
 
 ## S38002
 - title: How to turn on the Commercial Content Disclosure setting in
@@ -2990,14 +2675,42 @@ page was opened.
   thumb_offset "The default value is 0, which is the first frame of
   the video or reel."
 
-## S41001
-- title: About changes to Shops and checkout on Facebook and Instagram
-- publisher: Meta Business Help Center
-- url: https://www.facebook.com/business/help/1314349509894768
-- published: 2025-09
-- retrieved: 2026-12-17
+## S41021
+- title: Instagram API with Instagram Login: messaging API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api
+- published: n.d.
+- retrieved: 2026-12-10
 - tier: P
-- supports: as of September 2025 Shops on Facebook and Instagram use
-  website checkout and customers go to the seller's own website to pay.
-  Verbatim: "customers are now directed to your own website to
-  complete the purchase."
+- supports: Instagram standard messaging window, Click-to-Direct window, Human
+  Agent window, automated-experience disclosure, escalation path, inbox limits
+
+## S41022
+- title: Send a private reply to a commenter
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api/private-replies/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: one private reply per comment, seven-day limit, Live rule, follow-
+  up only after a reply
+
+## S41023
+- title: Messenger Platform policy overview
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/messenger-platform/policy/policy-overview
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: standard messaging window, message tags, sponsored messages,
+  30-second bot responsiveness rule, disclosure
+
+## S41024
+- title: Graph API rate limiting
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/graph-api/overview/rate-limiting/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Instagram messaging call limits per account: private replies, Send
+  API, Conversations API

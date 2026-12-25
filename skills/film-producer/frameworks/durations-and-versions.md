@@ -56,7 +56,7 @@ second is the platform's published limit, read from `platform-specs`.
   the placement).
 - Landscape website hero loop: ask 8 to 20, seamless loop, no sound
   needed, no end card [judgment].
-- Digital out-of-home: the network loops advertisers (commonly 60 to 120
+- Digital outdoor screens: the network loops advertisers (commonly 60 to 120
   seconds across the loop); the spot is 6 to 10, one idea, text readable
   at a glance, no sound [judgment]. Slot length is the network's: ask
   the host for it, never assume it.

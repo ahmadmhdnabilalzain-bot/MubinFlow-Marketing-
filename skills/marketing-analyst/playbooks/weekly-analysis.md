@@ -8,7 +8,7 @@ weekend data lands), and on request from the Performance Lead.
 The clean table, `measurement-plan` targets, last week's
 `performance-report`, `publishing-log`, `engagement-log`,
 `paid-media-plan`, `paid-report`,
-`ranking-report`, `social-report` and `lifecycle-report` from the
+`ranking-report`, `social-report` and lead report from the
 channel roles, `task-log` from the Project Manager, any
 change log (budget, creative, site, tracking) built from `task-log`
 state-change dates.

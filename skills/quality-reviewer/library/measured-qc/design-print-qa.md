@@ -87,8 +87,7 @@ it, and scale back, so only masses are left:
 
 Pass: the eye lands on the headline first and the offer second, and the
 logo is findable. If three blocks have the same weight, the hierarchy has
-failed. This is the same idea as the five-second test in
-[glance reading](../../../out-of-home/glance-reading.md).
+failed.
 
 Grey: convert to greyscale and look again. A hierarchy carried by colour
 alone fails for a colour-blind reader and in a one-colour print
@@ -123,9 +122,8 @@ eye alone.
 Rows and thresholds [judgment]; read the supplier's own sheet first:
 
 - Size and boxes: trim size equals the order; bleed present on all four
-  sides (UAE resellers commonly ask for 3 to 5 mm; the out-of-home pack
-  records 5 mm from one supplier, so follow the supplier's sheet
-  [out-of-home](../../../out-of-home/static-and-print-files.md)); TrimBox and
+  sides (UAE resellers commonly ask for 3 to 5 mm, so follow
+  the supplier's sheet); TrimBox and
   BleedBox set.
 - Fonts: every font embedded, or converted to outlines. A missing font
   substitutes and re-flows the text, which for Arabic breaks the shaping.
@@ -138,8 +136,7 @@ Rows and thresholds [judgment]; read the supplier's own sheet first:
   recalled; confirm with the printer]; 280 for uncoated, 240 when the stock is
   unknown [judgment].
 - Image resolution: 300 ppi at the final size for a card or a brochure;
-  lower for a large-format board, as the viewing distance allows
-  ([glance reading](../../../out-of-home/glance-reading.md)).
+  lower for a large-format board, as the viewing distance allows.
 - Line weight: no printed rule under 0.25 pt, and a logo mark keeps
   1.5 pt at card size; text knocked out of
   a dark ground at 8 pt or more with no thin serifs [judgment].
@@ -180,8 +177,7 @@ only for screens: none of this, check the pixel size and colour space.
 ## 5. The glance test as a reviewer's row
 
 For any board, bus-side, lift screen or feed card: seven words or fewer,
-one idea, the brand findable, letters tall enough for the distance
-([glance reading](../../../out-of-home/glance-reading.md) holds the tables).
+one idea, the brand findable, letters tall enough for the distance.
 Method: grab the final at actual aspect ratio, shrink to the size it
 appears from the nearest viewing distance, hold five seconds, and write
 what a person new to it would recall. The reviewer does not claim that a

@@ -95,9 +95,8 @@ pass" is a decline.
 
 ## Outdoor and screen extras
 
-- [ ] Before approving any outdoor or screen creative, the out-of-home
-  pack's glance, approvals and review checklist files were read
-  (`../out-of-home/SKILL.md`).
+- [ ] Any outdoor or screen size reads at a glance, and the client has
+  the media owner's specification and approvals.
 
 ## Record
 

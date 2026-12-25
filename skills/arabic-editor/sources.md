@@ -1299,7 +1299,7 @@ Every volatile fact in this pack cites one of these.
   the two scripts share a line or block
 
 ## S41001
-- title: Dubai out-of-home content technical manual, version 1.08
+- title: Dubai OOH content technical manual, version 1.08
 - publisher: Dubai Municipality
 - url: https://dmpmedia.dm.gov.ae/uploads/2026/10/DUBAI-OOH-Content-Technical-Manual.pdf
 - published: 2026

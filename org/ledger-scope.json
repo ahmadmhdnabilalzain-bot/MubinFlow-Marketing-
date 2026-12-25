@@ -1006,9 +1006,7 @@
   "4wm": [
    "social-content"
   ],
-  "4wn": [
-   "social-content"
-  ],
+  "4wn": "lead",
   "4wo": "lead",
   "4wp": "lead",
   "4wq": "lead",
@@ -1296,6 +1294,14 @@
   "5df": "lead",
   "5dg": "lead",
   "5dh": "lead",
+  "5di": "lead",
+  "5dl": "lead",
+  "5dj": [
+   "social-content"
+  ],
+  "5dk": [
+   "social-campaigns"
+  ],
   "5cz": [
    "website"
   ],
@@ -2041,9 +2047,14 @@
    "Social order: ask the first publishing day; show each piece on the",
    "client's profile with caption, hashtags, date and time."
   ],
-  "4wn": [
-   "Package 1 is 16 pieces a month, mix unchanged; package 2 is 30: 6",
-   "static, 8 carousels, 16 videos."
+  "5dj": [
+   "Package 1 is 12 pieces a month, package 2 is 24: an equal share of",
+   "statics, carousels, motion and cinematic reels (3 and 6 of each)."
+  ],
+  "5dk": [
+   "Paid ads cover Meta (Facebook and Instagram), TikTok, Snapchat,",
+   "LinkedIn, X, Reddit, and Google with YouTube, each campaign built",
+   "paused. No Pinterest."
   ],
   "4wy": [
    "The logo service makes no names, brand strategy, packaging or",
@@ -3155,10 +3166,10 @@
     "payment; the 48-hour review starts when they are shown."
    ]
   ],
-  "4wn": [
+  "5dj": [
    [
-    "The client chooses how package 2's 16 videos split between motion",
-    "and cinematic reels; 8 and 8 when they do not choose."
+    "The client chooses how package 2's 12 videos split between motion",
+    "and cinematic reels; 6 and 6 when they do not choose."
    ]
   ],
   "4xa": [
@@ -4195,6 +4206,7 @@
   "4ue": "rival-comparison exceptions, carded as 4so",
   "4vu": "a method on trial for concepts; 4yg holds",
   "4rw": "replaced by 4vi",
+  "4wn": "replaced by 5dj",
   "3a": "a lead's build call on the module or its packs, held in code",
   "3b": "a lead's build call on the module or its packs, held in code",
   "3c": "a lead's build call on the module or its packs, held in code",
@@ -4260,6 +4272,8 @@
   "5df": "the host's own gate and the shared protocol carry it",
   "5dg": "the host's own gate and the shared protocol carry it",
   "5dh": "the table of models in org/runtime.json carries it",
+  "5dl": "a test over the whole list of tasks carries it",
+  "5di": "the service list itself carries it, with a test over every file",
   "5cy": "an audit the lead owes; no order's agent does it",
   "5cx": "how our own work is done; the workers' rules and a check carry it",
   "5ct": "a check on the new pool's own files carries it",

@@ -53,7 +53,7 @@ matter more.
    AED 900). Stop a partner after two quarters below the line.
 6. **Vendor claims**: when a vendor offers a programme, ask for
    verifiable client data, test in a small pilot, and write the pass
-   line first ([media buying brief](media-buying-brief.md)).
+   line first.
 
 ## Choosing
 

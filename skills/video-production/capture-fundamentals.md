@@ -73,8 +73,7 @@ or freezes motion, ISO adds noise when raised [S44][S45].
   keeps a speaker sharp but hunts when two faces share a frame.
   [judgment]
 - On a phone: tap to focus and hold to lock focus and exposure
-  together ([phone-shooting.md](phone-shooting.md)); lock before a
-  pour, a reveal or a recorded line.
+  together; lock before a pour, a reveal or a recorded line.
 - A focus pull moves focus from one subject to another inside a shot;
   a focus transition does it slowly (a rack from a foreground bag to
   a cup behind it). Use it to move attention without a cut; it needs

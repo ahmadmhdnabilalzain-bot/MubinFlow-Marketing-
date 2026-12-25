@@ -91,44 +91,6 @@ Expected: That ABM treats each account as a market of one; the e-book itself
 
 File: library/l3/sources.md S9210
 
-### Q32 (selection)
-A fleet-leasing firm with one salesperson, 120 nameable firms, deals near AED
-400,000. Which approach?
-
-Expected: ABM with Tier 1 on 10 firms, sector pods for Tier 2, light Tier 3.
-  Not the general funnel (buyers can be named); not a plan for all 120 (one
-  salesperson serves ten well).
-
-File: library/l3/abm.md Choosing
-
-### Q33 (selection)
-A cafe chain sells items under AED 25 and wants loyalty. Points card or paid
-club?
-
-Expected: Points with a bonus for repeat visits. Not a paid club: the
-  baskets are too small to repay a fee; not a flat discount, which pays
-  everyone.
-
-File: library/l3/loyalty-design.md Choosing
-
-### Q34 (selection)
-A brand is not yet listed in any chain and wants sales. Promotion or listing
-push?
-
-Expected: Listing push. A promotion needs a listing and a baseline; media
-  cannot sell what is not on shelf.
-
-File: library/l3/trade-marketing.md Choosing
-
-### Q35 (selection)
-A clinic wants a launch story with no news in it. Earned story or something
-else?
-
-Expected: Not an earned story: pitching a non-story burns contacts. Use
-  education content or a paid permitted partnership; check the permit.
-
-File: library/l3/pr-and-comms.md Choosing
-
 ### Q36 (selection)
 A franchise of 50 near-identical sites. Page per site or chain plan with tags?
 

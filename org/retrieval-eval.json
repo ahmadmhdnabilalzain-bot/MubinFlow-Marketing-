@@ -151,7 +151,7 @@
    "expect": [
     [
      "^skills/(ppc-specialist|performance-lead|",
-     "marketing-strategist|uae-media-buying|measurement|",
+     "marketing-strategist|measurement|",
      "google-data|zernio|marketing-analyst)/"
     ]
    ]
@@ -168,7 +168,7 @@
     [
      "^skills/(marketing-strategist|social-media-manager|",
      "zernio|cro-specialist|performance-lead|",
-     "social-media-manager|uae-media-buying)/"
+     "social-media-manager)/"
     ]
    ]
   },

@@ -43,12 +43,6 @@ language, the link-in-bio destinations, tracking rules.
     the brief for the bio [judgment].
 11. Link in bio: Instagram allows up to five links on a profile; put
     the booking or WhatsApp link first. [S168]
-12. Profile to email: advice only, not a service we sell; we send no
-    email campaign. If the client's own free resource collects
-    addresses, it asks the minimum fields and states consent and purpose
-    (see [compliance](../../compliance/SKILL.md) and [S171]). Never gate
-    with a like or follow; see
-    [rejected tactics](../frameworks/rejected-tactics.md).
 13. Re-audit quarterly.
 
 ## Decision points
@@ -70,8 +64,7 @@ current hours.
   shop; each QR code points to a tracked link
   (see the [UTM rules](../../measurement/SKILL.md)).
 - Handle in the email footer, newsletter and site footer.
-- Staff share the account's posts with supplied copy; see
-  [UGC and advocacy](ugc-and-advocacy.md).
+- Staff share the account's posts with supplied copy.
 - Paired creator codes: one code per creator to track sales.
 - Done when each placement has a tracked link and a monthly count.
 

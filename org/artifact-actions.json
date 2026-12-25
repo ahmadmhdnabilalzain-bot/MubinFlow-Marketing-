@@ -178,8 +178,7 @@
   "work-request": {
    "actions": [],
    "guides": [
-    "skills/account-manager/templates/work-request.md",
-    "skills/account-manager/playbooks/present-the-plan-and-field-work.md"
+    "skills/account-manager/templates/work-request.md"
    ]
   },
   "request-routing": {
@@ -331,8 +330,7 @@
    "guides": [
     "skills/community/checklists/engagement-log-review.md",
     "skills/community/templates/engagement-log.md",
-    "skills/platform-specs/quick-reference.md",
-  "skills/social-media-manager/library/j2/partnership-ads-steps.md"
+    "skills/platform-specs/quick-reference.md"
    ]
   },
   "seo-audit": {
@@ -371,9 +369,7 @@
     "skills/ppc-specialist/playbooks/snapchat-campaign-build.md",
     "skills/ppc-specialist/playbooks/meta-campaign-build.md",
     "skills/platform-specs/quick-reference.md",
-    "skills/ecommerce/SKILL.md",
-    "skills/ecommerce/amazon-ads.md",
-    "skills/ecommerce/noon-ads.md"
+    "skills/ecommerce/SKILL.md"
    ]
   },
   "cro-audit": {

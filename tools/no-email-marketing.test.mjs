@@ -17,7 +17,7 @@ const MAIL = 'packages/host-prod/src/runner-mail.ts';
 test('there is no email-and-messaging service or email artefact',
   () => { assert.deepEqual(servicesProblems(services), []); });
 
-test('no file names a campaign sender or a bulk step', () => {
+test('the campaign sender is wired to no order kind or runner step', () => {
   assert.deepEqual(wiringProblems(files), []);
   assert.ok(Object.keys(files).length > 100, 'the scan reads the source');
 });

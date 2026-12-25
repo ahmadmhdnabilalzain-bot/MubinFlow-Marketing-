@@ -1,9 +1,5 @@
 # Financial services and fintech
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-06. No fixture client sits here. This is the most
 regulated sector in the pack: read the flags before the channels.
 
@@ -54,7 +50,7 @@ regulated sector in the pack: read the flags before the channels.
 ## Channels that carry the load, and the ones that waste money
 
 - Carry: Google Search on product terms; comparison and affiliate
-  partners; app-store optimisation; email and in-app messages to
+  partners; store listings; email and in-app messages to
   customers; LinkedIn for business products; referral programmes.
 - AI Max text customisation and final URL expansion stay off for
   regulated lines unless the disclaimers are confirmed; see

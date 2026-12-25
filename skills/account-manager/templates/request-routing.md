@@ -14,7 +14,7 @@ request routing](../playbooks/scope-change.md).
 - Author: `account-manager`
 - Status: draft | in review | changes requested | signed off | released |
   superseded
-- Built from: `proposal-draft` v<n>, `roadmap-90d` v<n>, `work-request` v<n>
+- Built from: `roadmap-90d` v<n>, `work-request` v<n>
 - Sign-off: `managing-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
 - Release: who, YYYY-MM-DD, level <n>; class `send-request-routing-to-client`

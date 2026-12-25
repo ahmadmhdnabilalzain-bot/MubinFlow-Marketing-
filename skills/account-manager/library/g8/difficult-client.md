@@ -32,9 +32,8 @@ reached for a decision.
    with this timeline?" [S6305]. Label the feeling ("it sounds like the
    launch date is putting you under pressure") before you answer the
    content. Do not argue facts while the person is angry.
-3. Know your walk-away before you start: the point at which a fee not
-   paid, an unsafe demand or abuse means you pause or end work
-   ([negotiation moves](negotiation-moves.md)).
+3. Know your walk-away before you start: the point at which a fee not paid, an
+   unsafe demand or abuse means you pause or end work.
 4. Escalate by a clock: first notice in writing at once; the account
    lead's written message within one working day; the managing director
    agent's letter at the first threat.

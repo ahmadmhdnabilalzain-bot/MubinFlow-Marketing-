@@ -1,8 +1,8 @@
 # WhatsApp: templates, media, Status and Channels
 
-Advice only for campaigns and templates: not a service we sell.
-We do not answer client WhatsApp chats: an ad sends people to the
-client's WhatsApp or booking link and the client replies.
+We run no WhatsApp campaigns or templates. We do not answer client WhatsApp
+chats: an ad sends people to the client's WhatsApp or booking link and the
+client replies.
 
 Verified: 2026-12-14 (messaging limits, per-user cap, pricing and
 sunset dates re-read 2026-12-10)
@@ -145,8 +145,6 @@ an expiry and a running countdown on an offer code.
   January 2027 [S14462][S16900]. The 10 December disagreement is resolved.
 - Meta changes prices only on 1 January, 1 April, 1 July and
   1 October [S86]; re-read the card after each date.
-The cost model sits in the CRM and email pack's WhatsApp cost-model
-framework.
 
 ## Session messages are not templates
 Inside the 24-hour customer service window a business may send

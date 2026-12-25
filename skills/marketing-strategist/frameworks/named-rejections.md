@@ -6,17 +6,14 @@ whoever asks. Say no on paper, name the rule, offer the lawful route.
 
 ## The list
 
-1. **Engagement pods and exchange groups.** Groups that trade likes or
-   comments. Platforms treat inauthentic engagement as a breach and
-   remove the signals [S68][S69]. Offer instead: real creator
-   partners, saves-led content ([creator programme](creator-programme.md)).
+1. **Engagement pods and exchange groups.** Groups that trade likes or comments.
+   Platforms treat inauthentic engagement as a breach and remove the signals
+   [S68][S69]. Offer instead: saves-led content.
 2. **Follow and unfollow loops, automation that likes or comments.**
    Same policy family; accounts risk loss of reach or removal.
    Offer instead: collaboration posts, search-led content.
-3. **Bought followers, likes, views, reviews or comments.** Also
-   misleading under the consumer law when used to sell [S62]. A
-   creator whose figures look bought fails the audit in the
-   [creator programme](creator-programme.md); do not pay them.
+3. **Bought followers, likes, views, reviews or comments.** Also misleading
+   under the consumer law when used to sell [S62].
 4. **Fake scarcity and fake urgency.** Resetting clocks, "only 2 left"
    with stock of 200, a "was" price never charged [S62][S71].
 5. **Fake screenshots, staged chats, invented testimonials,

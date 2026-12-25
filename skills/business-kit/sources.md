@@ -160,17 +160,6 @@ those opened again for this pack are listed.
 - tier: X
 - supports: Appointment, magnetic, loyalty, QR, NFC, digital, eco and mini
   cards.
-## S60
-- title: Blank Brochure Templates and the Panel Widths That Make a Fold Work
-- publisher: 4OVER4.COM, printer's guide
-- url: https://v2.4over4.com/guide/how-blank-brochure-templates-work
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: trim, 0.125 in bleed and safety; unequal tri-fold panels,
-  flap 1/16 in shorter; text 0.1875 in from a fold; fold tolerance
-  about 1/16 in; build outside and inside as two spreads; fold a dummy
-
 ## S61
 - title: Why Booklet Page Counts Come in Fours and What Creep Does
 - publisher: 4OVER4.COM, printer's guide
@@ -183,57 +172,6 @@ those opened again for this pack are listed.
   0.375 in at the fore edge above 32 pages; do not build creep
   compensation into the file, the imposition software shingles pages
 
-## S62
-- title: How to Fold a Brochure, 8 Popular Fold Styles Explained
-- publisher: 4OVER4.COM, printer's guide
-- url: https://v2.4over4.com/guide/how-to-fold-a-brochure
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: tri-fold and roll fold nest a narrower inner panel; Z-fold
-  and accordion panels are equal; gate fold flaps meet in the centre
-
-## S63
-- title: Brochure Folding Guide, 12 Fold Types
-- publisher: GN Print (Gulf News printing)
-- url: https://printing.gulfnews.com/tools/folding-guide
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: tri-fold on A4 as 97, 100, 100 mm with the inner panel 2 mm
-  shorter; score stock over 170 gsm; supply flat spreads; mind the
-  direction of opening, left to right or right to left
-
-## S64
-- title: Book Page Count Planner
-- publisher: GN Print (Gulf News printing)
-- url: https://printing.gulfnews.com/tools/page-planner
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: saddle stitch needs a multiple of four, at most 80 pages
-  recommended; Arabic and bilingual titles imposed right to left in house
-
-## S65
-- title: 32 brochure examples, formats and uses
-- publisher: Figma, resource library
-- url: https://www.figma.com/resource-library/brochure-examples/
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: which format and business category each example suits;
-  used for category and format pairing only, no design is copied
-
-## S66
-- title: 17 of The Best Company Profile Templates for InDesign
-- publisher: BrandPacks
-- url: https://brandpacks.com/best-company-profile-templates-for-indesign/
-- published: 2024-05-07
-- retrieved: 2026-12-11
-- tier: S
-- supports: page counts of company profile layouts from 12 to 32 pages,
-  A4 and landscape options, and the tone words (muted, luxury, bold)
-
 ## S67
 - title: Envato Elements brochure templates (access record)
 - publisher: Envato
@@ -244,37 +182,6 @@ those opened again for this pack are listed.
 - supports: not readable by agents: one ordinary browser load returned
   403 and a "Just a moment" challenge, as its robots file did; stopped,
   not solved, not waited out; nothing taken (ledger 4ee)
-
-## S68
-- title: Company profile vectors (access record)
-- publisher: Magnific
-- url: https://www.magnific.com/vectors/company-profile-design
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: robots file allows the path, but the one browser load got a
-  403 security-filter page; stopped; nothing taken (ledger 4ef)
-
-## S69
-- title: Company profile design search (access record)
-- publisher: Behance
-- url: https://www.behance.net/search/projects/company%20profile%20design
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: robots file disallows named AI crawlers entirely, Claude's
-  among them, though it allows plain search paths; not read (ledger 4ef)
-
-## S70
-- title: Company profile tag (access record)
-- publisher: Dribbble
-- url: https://dribbble.com/tags/company_profile
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: the search path was not read as the brief says; the tag page
-  loaded once and showed mostly websites and pitch decks, so no pattern
-  was taken from it
 
 ## S71
 - title: Arabic and Persian Layout Requirements
@@ -794,43 +701,6 @@ those opened again for this pack are listed.
   "Additional nutrition information is available upon request"; exempt
   foods; %DV = kcal / 2000 x 100 (full text read)
 
-## S7901
-- title: Procurement Bylaws (English), 11 Dec 2024
-- publisher: UAE Ministry of Finance
-- url: https://www.mof.gov.ae/wp-content/uploads/2024/12/MoF-English-Procurement-Bylaws-11.12.2024.pdf
-- published: 2024-12-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: the tender documents state the delivery requirements, including the
-  details of the technical and financial offers; the document lists
-  dates, clarification route, evaluation criteria, scope and
-  deliverables (full text read)
-
-## S7902
-- title: Procurement Department: your guide to working with us (vendor guide)
-- publisher: Roads and Transport Authority, Dubai
-- url: https://www.rta.ae/links/tenders/vender-guide-2017-en.pdf
-- published: 2017
-- retrieved: 2026-12-14
-- tier: P
-- supports: one buyer's submission rule: first envelope the financial offer,
-  second the technical proposal with hard and soft copies, third the
-  bid bond and valid trade licence; an example of buyer-specific
-  packing (full text read, dated 2017)
-
-## S7903
-- title: UAE Tender Technical vs Financial Proposal: Keep the Evidence in the
-  Right Place
-- publisher: Labeeb
-- url: https://labeeb.ae/?p=13337
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: technical response covers method, people, timeline, quality controls
-  and evidence; financial response holds the price schedule in the
-  buyer's format; not every buyer uses two envelopes; the live tender
-  governs (page read)
-
 ## S7904
 - title: Abu Dhabi Government brand guidelines 2024
 - publisher: Abu Dhabi Government
@@ -957,16 +827,6 @@ those opened again for this pack are listed.
   outdoor, vehicle, printed, electronic and billboard adverts; fees; a QR code
   is not on the page; opened again 2026-12-24
 
-## S7916
-- title: Events and activations
-- publisher: Dubai Department of Economy and Tourism
-- url: https://dubaidet.gov.ae/en/licences-and-permits/events-and-activations
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: a DET event permit page exists; ticketing registration was not in
-  the text read; opened again 2026-12-24
-
 ## S7917
 - title: Create a template; Save a Word document as a template
 - publisher: Microsoft Support
@@ -1043,16 +903,6 @@ those opened again for this pack are listed.
 - supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
   it as [unverified] for: adverts carry a QR code from the Madmoun service
   that lets a buyer verify the permit (search excerpt read; secondary)
-
-## S10650
-- title: Ministerial Decision No. 243 of 2025 on the Electronic Invoicing System
-- publisher: UAE Ministry of Finance
-- url: https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-no.-243-of-2025-on-the-Electronic-Invoicing-System.pdf
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: structured electronic format; Article 7 data fields prescribed by
-  the Ministry; credit notes; storage in the State
 
 ## S10651
 - title: Create a Gmail signature

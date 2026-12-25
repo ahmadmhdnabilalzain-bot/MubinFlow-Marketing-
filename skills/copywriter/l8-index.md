@@ -9,18 +9,16 @@ File list: [library/l8/index.md](library/l8/index.md).
 
 ## Site and owned channels (C3)
 
-Email, push, chatbot, app-store, outdoor and packaging files are advice
-only: we do not sell them.
+Push, chatbot, app-store and outdoor files are advice only: we do not
+sell them.
 
 - [Whole-site copy](library/l8/site-copy.md): home, about, service,
   pricing, contact.
-- [Email craft](library/l8/email-craft.md): subject lines, previews,
-  sequences.
 - [Push, in-app, chatbot](library/l8/push-and-chatbot-copy.md)
 - [App store copy](library/l8/app-store-copy.md): limits, keywords,
   with a checker.
 - [Case study and white paper](library/l8/case-study-and-white-paper.md)
-- [Brochure, deck, proposal, pack](library/l8/brochure-deck-packaging.md)
+- [Deck and proposal](library/l8/deck-and-proposal.md)
 - [Job ads and employer brand](library/l8/job-ads.md)
 
 ## Language craft (C4)
@@ -59,7 +57,7 @@ Apply by reading: `scripts/store-copy-check.mjs apple|play fields.json [name]`.
 - "Notify users about delivery": push and chatbot copy.
 - "List the app": app store copy.
 - "Show we did it for them": case study.
-- "A deck for the investor meeting": brochure and deck.
+- "A deck for the investor meeting": deck and proposal.
 - "We need a sales engineer": job ads.
 - "The brand story": story craft.
 - "It must be memorable aloud": rhetoric and rhythm.

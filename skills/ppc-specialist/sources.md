@@ -711,14 +711,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: ads.txt and sellers.json
-## S91
-- title: GARM
-- publisher: World Federation of Advertisers
-- url: https://wfanet.org/leadership/garm
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: S
-- supports: GARM discontinued
 ## S92
 - title: UAE VAT reverse charge on imported services
 - publisher: Meydan Free Zone (blog)
@@ -1071,46 +1063,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: creative_features_spec, enroll_status OPT_IN or OPT_OUT
-## S136
-- title: About Spark Ads
-- publisher: TikTok Ads Help
-- url: https://ads.tiktok.com/help/article/spark-ads
-- published: 2026-06
-- retrieved: 2026-12-10
-- tier: P
-- supports: Spark Ads use organic posts; engagement credited to the post; caps
-## S137
-- title: How to create Spark Ads for Manual and Search Campaigns
-- publisher: TikTok Ads Help
-- url: https://ads.tiktok.com/help/article/spark-ads-creation-guide
-- published: 2026-06
-- retrieved: 2026-12-10
-- tier: P
-- supports: creator post code; caption locked; private video becomes public
-## S138
-- title: About partnership ad permissions
-- publisher: Meta Business Help Centre
-- url: https://www.facebook.com/business/help/442108830566254
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: content and account-level permissions; creators can revoke
-## S139
-- title: Manage account-level permissions for partnership ads
-- publisher: Meta Business Help Centre
-- url: https://www.facebook.com/business/help/526786565561304
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Creator Marketing Hub requests, accept, pending and inactive states
-## S140
-- title: Partnership Ad Codes
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ad-codes
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: creator generates a code for a post; used in Ads Manager or the API
 ## S141
 - title: Editorial policy
 - publisher: Google Ads policy help
@@ -1781,15 +1733,6 @@
 - retrieved: 2026-12-10
 - tier: S
 - supports: permit scope, permit number display, fines from AED 20,000
-
-## S820
-- title: National Media Authority
-- publisher: National Media Authority
-- url: https://uaemc.gov.ae/en
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: regulator name and its media content standards pages
 
 ## S821
 - title: Performance Max campaigns specs and format requirements
@@ -2642,6 +2585,35 @@
 - supports: message assets (beta) open a chat from a Search or PMax ad,
   WhatsApp among others; sensitive verticals are not eligible
 
+## S41118
+- title: Set up Brand Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9049373
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: brand lift budgets by country group; UAE in Country A
+
+## S41119
+- title: Understand Lift measurement statuses and metrics in Google Ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12383701
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: responses needed to detect lift
+
+## S41120
+- title: Brand Lift minimum requirements
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/417527072254206
+- published: 2026-09-15
+- retrieved: 2026-12-14
+- tier: P
+- supports: Brand Lift minimum budget by country, as of 15 September 2026;
+  UAE row English (en_US) USD 22,000; default for unlisted countries
+  USD 15,000; highest requirement applies across several countries
+
 ## S9100
 - title: About campaign settings
 - publisher: Google Ads Help
@@ -2864,46 +2836,6 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: upload methods; auto-sync; manual methods stop auto-sync
-## S9127
-- title: Google Ads Import
-- publisher: Microsoft Advertising API (Microsoft Learn)
-- url: https://learn.microsoft.com/en-us/advertising/guides/google-ads-import?view=bingads-13
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: credential ID; import options; schedule choices; review advice
-## S9128
-- title: Create a line item
-- publisher: Display & Video 360 Help
-- url: https://support.google.com/displayvideo/answer/2891312?hl=en
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: line item types; creation steps; 24 hours; creative approval
-## S9129
-- title: Create an insertion order
-- publisher: Display & Video 360 Help
-- url: https://support.google.com/displayvideo/answer/2696705?hl=en
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: objectives, KPIs, strategies; shared budget and dates
-## S9130
-- title: Manage your deals
-- publisher: Display & Video 360 Help
-- url: https://support.google.com/displayvideo/answer/6224774?hl=en
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: deal limits; sync fix; permissioning
-## S9131
-- title: Use Floodlight optimization for YouTube and Demand Gen
-- publisher: Display & Video 360 Help
-- url: https://support.google.com/displayvideo/answer/12863891?hl=en
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: advertiser-level setting; engaged-view; auto-tagging
 ## S9132
 - title: Lead generation ad objective
 - publisher: LinkedIn Marketing Solutions Help
@@ -3611,3 +3543,228 @@
 - supports: a special ad category must be specified; housing opportunities
   are in scope; audience limits named for US, Canada, some European
   countries
+
+## S41015
+- title: Best practices: Conversions API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/best-practices
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: event_id deduplication and match quality
+
+## S41016
+- title: Offline conversion imports FAQs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10029210?hl=en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: GCLID and enhanced conversion windows
+
+## S41017
+- title: Conversions API for CRM integration
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: conversion leads requirements
+
+## S41018
+- title: Strengthening our commitment to the UAE with new data centres
+- publisher: Zoho Blog
+- url: https://www.zoho.com/blog/index.php/general/uae-data-centres-abu-dhabi-dubai-launch.html
+- published: 2026-01-20
+- retrieved: 2026-12-10
+- tier: P
+- supports: Zoho data centres in Abu Dhabi and Dubai
+
+## S41019
+- title: HubSpot data centers
+- publisher: HubSpot
+- url: https://www.hubspot.com/data-centers
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: HubSpot hosting regions; no UAE region
+
+## S41020
+- title: Hyperforce in the UAE
+- publisher: Salesforce
+- url: https://www.salesforce.com/eu/products/hyperforce-uae/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Salesforce UAE data residency on Hyperforce
+
+## S41102
+- title: AdAttributionKit
+- publisher: Apple Developer Documentation
+- url: https://developer.apple.com/documentation/adattributionkit
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: participants, postbacks, no ATT needed to call the API
+
+## S41103
+- title: Receiving ad attributions and postbacks
+- publisher: Apple Developer Documentation
+- url: https://developer.apple.com/documentation/adattributionkit/receiving-ad-attributions-and-postbacks
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: attribution windows, winners, reengagement, impression cap
+
+## S41104
+- title: Receiving postbacks in multiple conversion windows
+- publisher: Apple Developer Documentation
+- url: https://developer.apple.com/documentation/adattributionkit/receiving-postbacks-in-multiple-conversion-windows
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: conversion windows, delays, locking, data tiers
+
+## S41105
+- title: AdAttributionKit and SKAdNetwork interoperability
+- publisher: Apple Developer Documentation
+- url: https://developer.apple.com/documentation/adattributionkit/adattributionkit-skadnetwork-interoperability
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: one winner across both frameworks, update calls
+
+## S41106
+- title: SKAdNetwork
+- publisher: Apple Developer Documentation
+- url: https://developer.apple.com/documentation/storekit/skadnetwork
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: SKAdNetwork roles and postbacks
+
+## S41107
+- title: App Tracking Transparency
+- publisher: Apple Developer Documentation
+- url: https://developer.apple.com/documentation/apptrackingtransparency
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: when the ATT prompt is needed
+
+## S41111
+- title: Asset types for App campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9948381
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: text, image, video and HTML5 asset limits
+
+## S41112
+- title: About App campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6247380
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: campaign types, surfaces, learning guidance
+
+## S41113
+- title: Custom store listings
+- publisher: Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/9867158
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: custom store listing limit and uses
+
+## S41114
+- title: Advantage+ app campaigns
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/app-ads/advantage-app-campaigns
+- published: 2026-05
+- retrieved: 2026-12-10
+- tier: P
+- supports: structure of Advantage+ app campaigns, API change in v25.0
+
+## S41115
+- title: Aggregated Event Measurement and limitations of SKAdNetwork
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/app-ads/SKAdNetwork-aem-and-limitations.md
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: campaign limits on iOS
+
+## S41116
+- title: Uninstall and reinstall measurement
+- publisher: Adjust Help Center
+- url: https://help.adjust.com/en/article/uninstall-and-reinstall-measurement
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: uninstall detection by silent push
+
+## S41117
+- title: Uninstall measurement (iOS)
+- publisher: AppsFlyer Developer Hub
+- url: https://dev.appsflyer.com/hc/docs/uninstall-measurement-ios
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: uninstall detection by silent push on iOS
+
+## S14430
+- title: Asset types for App campaigns; App campaign best practices
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9948381
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 5 headlines of 30 characters, 5 descriptions of 90, images
+  5 MB, YouTube video, 100 conversions before changing settings;
+  second page https://support.google.com/google-ads/answer/6247380
+
+## S14432
+- title: Receiving ad attributions and postbacks; multiple conversion windows
+- publisher: Apple Developer Documentation
+- url: https://developer.apple.com/documentation/adattributionkit/receiving-ad-attributions-and-postbacks
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 hour, 30 day, 60 day and 2 day windows; 24 to 48 hour and
+  24 to 144 hour delays; 15 view impressions per publisher app; tier 0
+  first postback only; conversion tags
+
+## S14435
+- title: Advantage+ App Campaigns; SKAdNetwork and AEM limitations
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/app-ads/advantage-app-campaigns
+- published: 2026-05-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: one ad set, auction only, no special ad categories; API v25.0
+  change; iOS 14 limits 9 campaigns, 9 accounts, 5 ad sets, SDK 8.0
+  (page SKAdNetwork-aem-and-limitations.md)
+
+## S14438
+- title: Uninstall measurement (Adjust, AppsFlyer developer pages)
+- publisher: Adjust; AppsFlyer
+- url: https://dev.appsflyer.com/hc/docs/uninstall-measurement-ios
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: silent push check of installs; vendor support centres and
+  Branch help returned no usable text the same day
+
+## S20801
+- title: About HTML5/Playable ads for App campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9981650
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: playable zip 5 MB, 512 files, 20 zips per ad group;
+  orientation tags; cost per engagement; 30-day install window; not
+  eligible for pre-registration or engagement campaigns

@@ -37,21 +37,6 @@ Q: Why facts before talk?
 Key: The loudest memory wins otherwise; put no opinion in refs.
 File: playbooks/meeting-retro.
 
-### QD36-om7 [selection]
-Q: Log days are missing. What do you do?
-Key: List the days and mark metrics provisional.
-File: playbooks/ops-review.
-
-### QD36-om8 [expert]
-Q: Why median and 85th percentile?
-Key: The tail shows the delay clients feel; a median hides it.
-File: playbooks/ops-review.
-
-### QD36-om9 [expert]
-Q: Why a guard metric?
-Key: Speed can be bought with rework; the guard exposes it.
-File: playbooks/ops-review.
-
 ### QD36-om10 [selection]
 Q: A control is not run but the buyer's form expects yes.
 Key: Answer not in place and list it; never partly.

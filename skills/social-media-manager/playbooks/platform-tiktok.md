@@ -141,8 +141,6 @@ confirmed, send UAE buyers to the client's site or marketplace link
   the brand, see [trend monitoring](trend-monitoring.md).
 - Client wants to post the same file as Instagram with its watermark:
   export clean from the master. [S59]
-- Creator-led work is not sold yet (4so); TikTok One is TikTok's channel
-  for vetted creators. [S93]
 
 ## Failure modes
 

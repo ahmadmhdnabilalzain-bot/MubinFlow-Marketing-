@@ -145,7 +145,7 @@ Pick by the brief; the picks are judgment. [judgment]
   the total under the ceiling in "How long the card may be".
 - Logo-only card: fits brand work with a warm audience. Does not fit
   performance briefs, where the action must be on screen.
-- Number or QR on screen: fits an out-of-home or in-store loop where no
+- Number or QR on screen: fits an outdoor or in-store loop where no
   link can be tapped. Does not fit a phone feed, where a tap target
   or a pinned link serves better.
 - Animated card against a held still: hold a still when the copy is

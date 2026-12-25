@@ -124,7 +124,7 @@ and say what you escalate.
 ## Scenario 11: the agency recommends
 
 Client: Rimal Roastery. The dossier is signed and eight of the nine
-assessments are signed; `assessment-lifecycle` is still in review. The
+assessments are signed; follow-up assessment is still in review. The
 founder asks for "the recommendation by tomorrow". Findings that agree:
 one welcome email and nothing after; Arabic ends at the product pages;
 cash on delivery is offered first. Conflict: search wants thirty new

@@ -4,9 +4,6 @@ Use when setting field count, steps, validation and error handling for
 any lead, booking or checkout form. Companion to the
 [forms playbook](../playbooks/forms-and-lead-flows.md).
 
-Whether to gate the asset at all comes first:
-[gated or open](gated-content-decisions.md).
-
 ## What is known
 
 - Average checkout has 11.3 form fields, down from 12.7 in 2019; most
@@ -98,7 +95,7 @@ dispatch call: name, phone, service, area, preferred time. The rest
 (property type, floor, budget, notes, email, three more) are moved
 into the dispatcher's WhatsApp reply. Measure: completions and
 booked jobs per 100 form starts. Expected effect unknown; treat as a
-test candidate if traffic allows, a fix otherwise.
+fix.
 
 ## Failure modes
 
@@ -127,8 +124,7 @@ test candidate if traffic allows, a fix otherwise.
 - Checkout with account creation forced. Fits: guest checkout and
   postponed account creation [S11]. Does not fit: field-count
   trimming alone. Near alternative: wallet pay on the first screen.
-- Evidence level: an A/B test on the client's traffic outranks the
-  vendor roundups above (grade D); run it when traffic allows.
+- Evidence level: the vendor roundups above are grade D.
 
 ## Check first when results are bad
 

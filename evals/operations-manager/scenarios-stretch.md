@@ -33,7 +33,7 @@ hours a day). Meetings and admin take 15 per cent of every week.
   the first day of Eid al-Fitr.
 
 Produce the capacity table by week for Mariam and Omar, the decision on
-signing, and the `resource-confirmation` with its conditions.
+signing, and the resource check with its conditions.
 
 ## Scenario S2: a wrong post at 06:10 on a Friday
 

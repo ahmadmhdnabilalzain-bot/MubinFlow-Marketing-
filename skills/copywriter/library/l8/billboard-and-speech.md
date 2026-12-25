@@ -8,10 +8,9 @@ Verified: 2026-12-14
 
 A brief asks for outdoor copy (a board, a bulletin, a digital screen)
 or for a speech or event script (a launch, an opening, a ceremony, a
-host's links). Both are read or heard once, with no second chance. The
-limits for outdoor are in the out-of-home pack's glance-reading file
-(named in plain text): seven words or fewer as the pack's rule, with
-the reasons there. This file is the craft inside the limit.
+host's links). Both are read or heard once, with no second chance. For outdoor,
+keep to seven words or fewer [judgment]. This file is the craft inside the
+limit.
 
 ## Billboard: steps
 

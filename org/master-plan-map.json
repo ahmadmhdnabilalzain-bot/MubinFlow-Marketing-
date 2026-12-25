@@ -945,7 +945,6 @@
    "title": "Initial scorecards",
    "status": "partial",
    "where": [
-    "packages/contract/src/marketing-art-agency-scorecard.ts",
     "org/floor-margin.json", "packages/beat-gate"
    ],
    "gap": [

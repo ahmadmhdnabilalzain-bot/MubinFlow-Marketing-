@@ -35,9 +35,8 @@ SMPTE level-calibration standard and does not restate the figures. [S34]
 
 Distributors cap how loud a trailer may play, so that it does not
 exceed the feature. For a UAE circuit the figure on file is 82 dB
-Leq(m), from a cinema sales house's 2023 rate card, read in
-[cinema page](../../platform-specs/ads/broadcast-cinema-and-anghami.md)
-[S121 there]; confirm it is current. A cap of 85 dB is quoted for
+Leq(m), from a cinema sales house's 2023 rate card, read on that date; confirm
+it is current. A cap of 85 dB is quoted for
 other circuits [unverified]. Method: use the figure the booked
 circuit's sheet states; with none, use 82 and say so.
 - 85 dBC is the room's calibration reference above, not a cap; do not

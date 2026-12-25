@@ -204,9 +204,9 @@
   ]},
   {"file":
    "recipes-community.md",
-   "hash":"4b64162355",
+   "hash":"00c1fe28da",
    "tags":[
-   "comments","posts","reads","reply","recipe","arabic","question","page"
+   "comments","posts","reads","reply","arabic","question","recipe","page"
   ],"sections":[
    [1,1,"Community recipes"],
    [10,2,"What comments are available"],
@@ -214,14 +214,13 @@
    [34,2,"Recipe 2: what the audience asks (rival or category)"],
    [52,2,"Recipe 3: sentiment, honestly"],
    [63,2,"Recipe 4: crisis watch"],
-   [73,2,"Recipe 5: creator comment health"],
-   [82,2,"Handling people's data"],
-   [92,2,"Traps"],
-   [104,2,"Choosing"]
+   [73,2,"Handling people's data"],
+   [83,2,"Traps"],
+   [95,2,"Choosing"]
   ]},
   {"file":
    "recipes-competitors.md",
-   "hash":"c5539b3ee4",
+   "hash":"a308669c33",
    "tags":[
    "posts","recipe","plays","rival","followers","last","credits","median"
   ],"sections":[

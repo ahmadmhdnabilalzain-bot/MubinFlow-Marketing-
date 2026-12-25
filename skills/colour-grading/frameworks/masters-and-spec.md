@@ -48,8 +48,8 @@ write a number here.
   (version-and-hand-off).
 
 For TV and outdoor, this pack holds no verified spec: the
-destination's own sheet rules (platform-specs and out-of-home name
-what they hold). Never claim a master "passes" a broadcaster's or a
+destination's own sheet rules (platform-specs names
+what it holds). Never claim a master "passes" a broadcaster's or a
 cinema's check; say "to the spec supplied, probed".
 
 ## Resolution

@@ -14,8 +14,7 @@ When you need X, read from the line of Y:
 Use at the last step before a master leaves, and when a client names a
 screen (a channel, a mall wall, a roadside LED, a brochure). The
 measures behind the pack's tolerances are `../../frameworks/measures-
-and-tolerances.md`; masters are `../../frameworks/masters-and-spec.md`;
-outdoor screens are `../../../out-of-home/SKILL.md`.
+and-tolerances.md`; masters are `../../frameworks/masters-and-spec.md`.
 
 ## Broadcast
 
@@ -71,8 +70,8 @@ only after every change.
   in `../../playbooks/`), lower the maximum white level and avoid large
   pure-white fields; set the level from a test on the actual wall,
   never from the grading monitor [judgment].
-- A wall's gamut and brightness vary by panel and by age; ask the
-  operator for a test card (`../../../out-of-home/SKILL.md`) and
+- A wall's gamut and brightness vary by panel and by age; ask the operator for a
+  test card and
   proof a saturated brand colour at 100% and 50% brightness.
 - Start: P3 content for a P3-capable wall, otherwise Rec. 709 limited
   to avoid wall clipping [judgment]. Depart when: the operator gives

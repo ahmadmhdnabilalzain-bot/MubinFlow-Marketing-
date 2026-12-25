@@ -24,9 +24,6 @@ no file claims compliance, and the adviser confirms.
 
 ## Discovery
 
-- [Workshop method](workshop-method.md): read to design a half-day
-  workshop or decide against one.
-- [Discovery workshop](discovery-workshop.md): read to run it.
 - [Customer discovery inputs](customer-discovery-inputs.md): read to
   interview a client's customers and mine reviews.
 - [Brand audit](brand-audit.md): read to score existing brand material
@@ -53,7 +50,6 @@ no file claims compliance, and the adviser confirms.
 ## Worked examples (invented UAE firms)
 
 - [Najma Jewellery](intake-risk-najma-jewellery.md): risk screen.
-- [Tala Family Clinic](workshop-clinic-tala.md): workshop.
 - [Sama Travel](success-plan-sama-travel.md): 30-60-90 plan.
 
 Script: `scripts/dedupe-import.mjs` (list cleaning); questions in

@@ -12,7 +12,7 @@ Price is the owner's fixed price (4ml). Hours are a delivery plan and a burn
 measure only; they never set or discount a price.
 
 **Output:** a capacity table for the next four to eight weeks in the
-`ops-review`, and an allocation note to the project manager.
+monthly operations figures, and an allocation note to the project manager.
 
 ## Steps
 
@@ -28,7 +28,8 @@ measure only; they never set or discount a price.
    `client`, `task`, `agent`, `artifact`, `kind` (work, review,
    sign-off, meeting, consult, escalation), `jobRef`, `runs`, `cost`,
    `startedAt` and `endedAt`. Read it with `artifact_read` on
-   `ops-review`, part `effort`, for a `period`. It books runs and model
+   monthly operations figures, part `effort`, for a `period`. It books runs and
+   model
    cost, not hours typed by anyone: say so where a figure stands for
    effort, and never type a row yourself.
    Two more views are the host's. Part `capacity` gives runs and model
