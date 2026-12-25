@@ -42,10 +42,11 @@ function moved(st: MarketingIntakeChatState, held: Held | undefined,
   MarketingTalk | undefined {
   const passed = v.ok && !v.lost;
   if (!held) {
-    return v.ok ? undefined : marketingTalkOpen({
+    // it holds its own order's delivery and no other
+    return v.ok ? undefined : { ...marketingTalkOpen({
       id: `${mine(st.order)}${n + 1}`, client: st.client,
       channel: "intake-watch", opener: WATCH, to: CHAT,
-      question: asked(v.reason) }, at);
+      question: asked(v.reason) }, at), order: st.order };
   }
   const a = marketingTalkAnswer(held.talk, CHAT, said(say), at);
   const t = a.ok ? a.talk : held.talk;

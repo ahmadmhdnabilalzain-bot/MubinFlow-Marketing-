@@ -1,0 +1,53 @@
+// The gate's talks are kept where the caller says, so a run that stops
+// is taken up: the talk goes on, and a ruling is never paid twice.
+import { describe, expect, it } from "vitest";
+import { marketingTalkMemory } from "@payroll/engine/marketing";
+import { marketingArabicApproved, type MarketingApprovalDeps }
+  from "../src/approve";
+import { CLEAN, failing, LINES, NOW, PASS, rewrite, seat } from "./kit";
+
+const FIXED = "سجّل الدخول إلى حسابك.";
+
+function deps(editor: string[], more: Partial<MarketingApprovalDeps> = {}) {
+  return { editor: seat("arabic-editor", "sonnet", editor),
+    second: seat("second", "opus", [PASS]),
+    writer: seat("writer", "sonnet", [rewrite("a", FIXED)]),
+    runTools: async () => CLEAN, now: NOW, ...more };
+}
+const run = (d: MarketingApprovalDeps) =>
+  marketingArabicApproved({ subject: "t", lines: LINES }, d);
+
+describe("the Arabic gate's talks across a stopped run", () => {
+  it("confirms the talk a stopped run left open", async () => {
+    const talks = marketingTalkMemory();
+    let n = 0;
+    await expect(run(deps([failing("a")], { talks, runTools: async () => {
+      if (n++ > 0) throw new Error("the run stopped");
+      return CLEAN;
+    } }))).rejects.toThrow("stopped");
+    const r = await run(deps([PASS], { talks }));
+    expect(r.approved).toBe(true);
+    const t = r.record.talks!.find((x) => x.id === "t:editor")!;
+    expect(t.turns!.map((x) => x.kind))
+      .toEqual(["ask", "answer", "confirm"]);
+  });
+  it("finishes a ruled talk without a second ruling", async () => {
+    const talks = marketingTalkMemory();
+    const ruler = seat("ruler", "opus", ["It stays held."]);
+    const editor = [failing("a"), failing("a"), failing("a"), failing("a")];
+    const first = deps(editor, { talks, ruler });
+    first.writer = seat("writer", "sonnet", [rewrite("a", FIXED)]);
+    let stop = true;
+    const ask = first.writer.ask;
+    first.writer.ask = async (task) => {
+      if (stop && task.includes("ruling")) throw new Error("stopped");
+      return ask(task);
+    };
+    first.writer.pauseMs = 0;
+    await expect(run(first)).rejects.toThrow("stopped");
+    stop = false;
+    await run(deps([PASS], { talks, ruler }));
+    expect(ruler.asked).toHaveLength(1);
+    expect((await talks.get("t:editor"))!.state).toBe("confirmed");
+  });
+});

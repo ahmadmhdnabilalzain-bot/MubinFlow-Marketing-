@@ -1363,6 +1363,9 @@ importers:
       '@payroll/marketing-queue':
         specifier: workspace:*
         version: link:../queue
+      '@payroll/marketing-reader-panel':
+        specifier: workspace:*
+        version: link:../reader-panel
       '@payroll/marketing-runner':
         specifier: workspace:*
         version: link:../runner

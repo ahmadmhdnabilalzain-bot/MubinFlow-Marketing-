@@ -39,7 +39,7 @@ async function panel(p: GatePiece, g: GatePorts, lines: string[],
   rewrite: GatePorts["rewrite"], talks: MarketingTalkShelf,
   rewritten = false): Promise<PanelResult> {
   return readPanel(toPiece(p, lines), { session: g.session!,
-    model: g.model ?? "unset", talks, rewritten,
+    model: g.model ?? "unset", talks, rewritten, matter: p.id,
     ...(g.ruler ? { ruler: g.ruler } : {}),
     ...(rewrite ? { rewrite } : {}),
     ...(g.skillsRoot ? { skillsRoot: g.skillsRoot } : {}),
@@ -59,7 +59,7 @@ export async function gateArabic(p: GatePiece, g: GatePorts):
   Promise<ArabicOut> {
   const at = (g.now ?? (() => new Date()))().toISOString();
   const records: GateRecord[] = [];
-  const talks = marketingTalkMemory();
+  const talks = g.talks ?? marketingTalkMemory();
   let r = await panel(p, g, p.lines, g.rewrite, talks);
   records.push(panelRecord(r, at));
   if (r.status !== "passed" && g.rewrite) {
