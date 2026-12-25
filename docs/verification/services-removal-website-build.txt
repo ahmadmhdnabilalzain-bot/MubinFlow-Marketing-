@@ -87,3 +87,120 @@ ith no reference film 1ms
 e by anyone but the quality-reviewer 1ms
  Test Files  1 passed (1)
       Tests  13 passed (13)
+
+DELETED CASES, this unit (website build), each with its reason
+
+- contract/tests/marketing-art-landing-page-build.test.ts "accepts the pack's
+  example": document deleted; website-build has its own same-named case.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects a missing
+  platform": a field of the deleted document; website-build has no such field.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects a budget that
+  is text": a field of the deleted document; website-build has no such field.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects a lab LCP in
+  the wrong shape": a field of the deleted document; website-build has no such
+  field.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects upkeep that
+  is not Money": a field of the deleted document; website-build has no such
+  field.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects a restore
+  point that is words": a field of the deleted document; website-build has no
+  such field.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects a page
+  direction that is not listed": a field of the deleted document; website-build
+  has no such field.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects a client
+  approval dated before the document": shared envelope rule, still proven in
+  marketing-envelope.test.ts.
+- engine chain "starts the QA report when the build is submitted": replaced by
+  website-qa.test.ts: it now starts on the website build.
+- engine needs-any-of "starts from a landing page build of the same piece":
+  replaced by "starts the site's plan from the website build".
+- engine needs-any-of "does not start from the build of another piece": replaced
+  by "never starts another piece's plan".
+- runner tool-subsets "more than 30 releasing documents": replaced by the 30
+  exact names.
+
+Cases renamed to the website build (not deleted): the web-media-gates,
+needs-any-of "lists ... anyOf" and org-web-plan cases.
+
+DELETED CASES, earlier passes of this share, by file and count. Every name
+is in the commit given (git show <id> -- <file>).
+
+
+afabf4853f: email, WhatsApp, CLV, mix model and experiment packages removed (not
+  one of the five services, LEDGER 5di).
+    1  clv/tests/audit-run.test.ts
+    5  clv/tests/words.test.ts
+    5  connect-email/tests/audit-send.test.ts
+   11  connect-email/tests/deliver.test.ts
+    1  connect-email/tests/live.test.ts
+    6  connect-email/tests/proof.test.ts
+    4  connect-email/tests/review-claim.test.ts
+    3  connect-email/tests/review-once.test.ts
+   18  connect-email/tests/rules.test.ts
+    6  connect-email/tests/spf-redirect.test.ts
+    7  connect-whatsapp/tests/audit-send.test.ts
+    2  connect-whatsapp/tests/claim.test.ts
+   14  connect-whatsapp/tests/edges.test.ts
+    1  connect-whatsapp/tests/live.test.ts
+   10  connect-whatsapp/tests/proof.test.ts
+    1  connect-whatsapp/tests/review-once.test.ts
+    9  email-build/tests/email.test.ts
+    8  email-build/tests/premium.test.ts
+    9  experiment-stats/tests/advanced.test.ts
+    2  experiment-stats/tests/audit-bayes.test.ts
+    3  experiment-stats/tests/math.test.ts
+   12  experiment-stats/tests/readouts.test.ts
+    1  host-prod/tests/ledger-claim.test.ts
+    2  host-prod/tests/ledgers.test.ts
+    1  mix-model/tests/audit-run.test.ts
+    6  mix-model/tests/words.test.ts
+    1  site-deploy/tests/audit-dns-form.test.ts
+    1  site-forms/tests/rules.test.ts
+    1  site-forms/tests/submit.test.ts
+    1  tools/no-email-marketing.test.mjs
+
+715e4251b8: UGC, talent sign-up and card holds removed (not one of the five
+  services).
+    1  apps/web/tests/change-guard.test.ts
+    3  apps/web/tests/service-chats.test.ts
+    1  apps/web/tests/start.test.ts
+    1  apps/web/tests/talent-join-page.test.ts
+   14  apps/web/tests/talent-rules.test.ts
+    1  apps/web/tests/talent-save.test.ts
+    2  apps/web/tests/talent-services-closed.test.ts
+    6  contract/tests/marketing-product-ugc.test.ts
+    4  contract/tests/marketing-talent.test.ts
+    2  engine/tests/marketing/audit-time.test.ts
+    3  engine/tests/marketing/proposal.test.ts
+    1  engine/tests/marketing/round2-engine-holidays.test.ts
+   11  engine/tests/marketing/ugc-4gb.test.ts
+    7  engine/tests/marketing/ugc-rules.test.ts
+    2  marketing/tests/marketing/services/audit-billing.test.ts
+    1  marketing/tests/marketing/services/round2-ugc.test.ts
+   17  marketing/tests/marketing/services/ugc.test.ts
+   10  pay-stripe/tests/hold.test.ts
+    6  signup/tests/hold.test.ts
+    2  signup/tests/talent-not-orderable.test.ts
+    1  tools/prices.test.mjs
+    2  tools/rules-u09b.test.mjs
+
+6289b6842d: the not-offered price list removed: the price table alone says what
+  is sold.
+    2  engine/tests/marketing/proposal.test.ts
+    1  tools/prices.test.mjs
+
+24131369de: a removed id is now "no service", tested as such; old wording of the
+  unpriced item.
+    3  engine/tests/marketing/proposal.test.ts
+
+d458422d2e: cost model and conversion page spec removed; lists and counts
+  restated on five services.
+    1  marketing/tests/marketing/services/as1-host.test.ts
+    1  marketing/tests/marketing/services/intake-fields-parity.test.ts
+    1  marketing/tests/marketing/services/p1-web-start.test.ts
+    1  marketing/tests/marketing/services/p1-winplan.test.ts
+
+c4dd91b114: counts and "coming later" restated on five services.
+    1  signup/tests/parts.test.ts
+    1  signup/tests/study.test.ts
