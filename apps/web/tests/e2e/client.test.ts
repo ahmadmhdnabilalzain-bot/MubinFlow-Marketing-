@@ -109,10 +109,15 @@ describe("the client's side", () => {
   it("keeps a set-up step, and refuses a card number", async () => {
     const { p, ctx } = await as("owner");
     await p.goto(`${app.url}/client/setup?step=files`);
-    await p.setInputFiles("input[name=licence]", { name: "about.txt",
+    await p.setInputFiles("input[name=profile]", { name: "about.txt",
       mimeType: "text/plain", buffer: Buffer.from("We bake bread.") });
     await p.click("button:has-text('Save this step')");
     await p.waitForSelector("main [role=status]");
+    // the brochure is kept and said so under its own field
+    await p.goto(`${app.url}/client/setup?step=files`);
+    expect(await p.locator("label, div").filter({ has:
+      p.locator("input[name=profile]") }).last().innerText())
+      .toContain("1 kept");
     await p.goto(`${app.url}/client/setup?step=people`);
     await p.check("input[name=silence][value='48']");
     await p.click("button:has-text('Save this step')");
