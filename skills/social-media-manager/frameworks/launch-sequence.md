@@ -65,25 +65,6 @@ Creator money is a separate line, paid on delivery of a released,
 labelled post, not on the day of signing. Hold back 30 per cent of
 each fee until the post is live and the label is checked [judgment].
 
-## Tiered seeding
-
-Advice only: we sell no influencer or creator work until talent
-signs up (4so). The client arranges it, or the tier is left out.
-
-- Tier A: one paid creator with reach (one post, one story set, fee
-  fixed, usage rights for paid use priced apart). Posts only after the
-  client's release, at the agreed minute, labelled "Ad" or the Arabic
-  word first and with the platform's paid label, through the creator's
-  own account, never the client's. Permit number on file or the
-  exemption in writing.
-- Tier B: six to ten mid or micro creators who fit the product,
-  briefed with the same facts, embargoed to the same release.
-- Tier C: gifted pieces to a few dozen small accounts; gifted is still
-  disclosed; no promise of a post is bought with the gift.
-- Embargo: every tier's contract names the earliest minute. A post
-  that goes early is taken down by the creator on request and the
-  breach is logged.
-
 ## Claims a trading officer could challenge
 
 - Scarcity must be true and recorded. A number in a post ("only 300")
@@ -185,4 +166,3 @@ plan with no failure row is a wish.
 - A hard-dated venue event: the [live playbook][lv]. Not this grid.
 - A product with a regulated claim: the claim approved at T minus 28.
   Not at the end.
-

@@ -45,9 +45,7 @@ when to depart, the trap and a "Choosing" part.
 - "The same designer is on three jobs": resource levelling.
 - "Is a permit needed, and how long": lead times.
 - "Three suppliers quoted": procurement.
-- "We are holding an event": not sold; event delivery is advice only.
 - "We are launching a site": website delivery, quality plan.
-- "We are shooting": not sold; production coordination is advice only.
 - "The project is over": project closure, then lessons register.
 
 Script: `scripts/schedule-sim.mjs plan.json --seed 1 --due N`.

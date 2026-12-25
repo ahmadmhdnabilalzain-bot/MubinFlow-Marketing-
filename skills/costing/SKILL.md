@@ -43,10 +43,10 @@ out under the managing director; the price is the owner's.
 5. **No price, never cost times a number** (4ml, 4qq): nothing is
    added, discounted or floored. Only the two social packages have a
    told price ([price rule](frameworks/price-rule.md)).
-6. **Apart means apart**: permits, licences, printing at cost, never
-   multiplied or in the total; ad spend is the client's own, never on a
-   sheet or invoice (4gr). Shoots are not sold until talent registers; other
-   bought-in services are the higher end of 3 dated UAE sources.
+6. **Apart means apart**: permits, licences, printing at cost, never multiplied
+   or in the total; ad spend is the client's own, never on a sheet or invoice
+   (4gr). We sell no shoots; other bought-in services are the higher end of 3
+   dated UAE sources.
 7. **State the mix at the top**: so it can be changed in one place;
    show how the cost moves for all pictures and all films.
 8. **Best model, delivery size** (owner, LEDGER 4db, 4dc): cost every

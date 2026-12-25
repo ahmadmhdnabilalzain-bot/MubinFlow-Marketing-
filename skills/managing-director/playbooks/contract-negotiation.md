@@ -7,7 +7,8 @@ the input; the output is a decision memo and a signature-ready text.
 Method files: [contract terms](../frameworks/contract-terms.md), [IP and
 AI output](../frameworks/ip-and-ai-output-rights.md), [data and
 confidentiality](../frameworks/data-and-confidentiality.md), [liability
-and insurance](../frameworks/liability-and-insurance.md), [procurement and spec work](
+and insurance](../frameworks/liability-and-insurance.md), [procurement and spec
+work](
 ../frameworks/procurement-and-spec-work.md). Collections later:
 [collections and disputes](../frameworks/collections-and-disputes.md).
 

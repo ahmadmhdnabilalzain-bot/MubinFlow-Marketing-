@@ -1,9 +1,5 @@
 # Restaurants, cafes, cloud kitchens and food delivery
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-06. No fixture client sits here; the case is invented
 and labelled fictional.
 

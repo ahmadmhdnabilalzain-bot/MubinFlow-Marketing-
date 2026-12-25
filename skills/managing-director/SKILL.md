@@ -74,7 +74,7 @@ links. Open the file the client's words point to, and read it to its end:
   [decision rights](frameworks/decision-rights.md)
 - "scheduling", "package for SEO and website", a bundle asked for:
   [pricing and packaging](playbooks/pricing-and-packaging.md)
-- "influencer", "creator" (advice only, not sold): [disclosure](
+- "influencer", "creator" (not sold): [disclosure](
   ../compliance/content-types-and-disclosure.md)
 
 ## Operating principles

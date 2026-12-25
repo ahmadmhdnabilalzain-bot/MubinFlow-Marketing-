@@ -22,21 +22,21 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 1049 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 1018 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4489 sources, 24842 KB.
+4399 sources, 24405 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 252 KB |
-| craft | 1569 | 10088 KB |
+| craft | 1536 | 9864 KB |
 | taste | 77 | 230 KB |
-| studies | 2485 | 12437 KB |
-| review-bar | 275 | 1465 KB |
-| order-steps | 50 | 369 KB |
+| studies | 2431 | 12242 KB |
+| review-bar | 272 | 1449 KB |
+| order-steps | 50 | 368 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -47,14 +47,14 @@ Ingest journal: 1049 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1758 sources (10466 KB) are common to every service and copied into this one;
-2413 (12693 KB) are shared with some services; 318 (1693 KB) are this
+1692 sources (10153 KB) are common to every service and copied into this one;
+2412 (12685 KB) are shared with some services; 295 (1575 KB) are this
 service's own.
-- skills/measurement/sources.md (123 KB)
+- skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (99 KB)
+- skills/compliance/sources.md (97 KB)
 - skills/copywriter/sources.md (72 KB)
-- skills/quality-reviewer/sources.md (67 KB)
+- skills/quality-reviewer/sources.md (66 KB)
 
 ## How an agent uses it
 
@@ -68,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 424 KB | 108470 |
-| review | 271 KB | 69259 |
+| make | 419 KB | 107264 |
+| review | 270 KB | 69144 |
 | plan | 231 KB | 59093 |
-| study | 547 KB | 140083 |
+| study | 540 KB | 138201 |
 | all | 225 KB | 57491 |
 
 - make opens: rules, craft, taste
@@ -103,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 442000 | 110500 |
+| stable door prefix (cached) | 440805 | 110201 |
 | pack list after it | 429 | 107 |
 
-By size, 94.2 per cent of a call is the stable prefix, which a warm call reads
+By size, 94.1 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

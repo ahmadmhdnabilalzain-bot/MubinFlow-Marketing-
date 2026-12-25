@@ -549,7 +549,7 @@
   ]},
   {"file":
    "expectations-14-days.md",
-   "hash":"8b37c26492",
+   "hash":"453616bd88",
    "tags":[
    "weeks","first","decision","judgment","budget","client","dates","read"
   ],"sections":[
@@ -683,7 +683,7 @@
   ]},
   {"file":
    "question-banks.md",
-   "hash":"853b73902c",
+   "hash":"87ab70bffb",
    "tags":[
    "question","clients","first","content","margin","sector","banks",
    "permit"
@@ -691,11 +691,11 @@
    [1,1,"Question banks"],
    [7,2,"Core (all clients)"],
    [19,2,"By service line"],
-   [54,2,"By sector"],
-   [89,2,"Sensitive questions: phrasing"],
-   [97,2,"Failure modes"],
-   [103,2,"Choosing"],
-   [109,2,"Traps"]
+   [47,2,"By sector"],
+   [82,2,"Sensitive questions: phrasing"],
+   [90,2,"Failure modes"],
+   [96,2,"Choosing"],
+   [102,2,"Traps"]
   ]},
   {"file":
    "question-design.md",
@@ -801,7 +801,7 @@
   ]},
   {"file":
    "setup-meta.md",
-   "hash":"a1718aaa3e",
+   "hash":"8048834c91",
    "tags":[
    "portfolio","business","events","names","page","whatsapp","assets",
    "meta"
@@ -1011,32 +1011,16 @@
   ]},
   {"file":
    "data-migration.md",
-   "hash":"9832b50538",
+   "hash":"f5d2d5827b",
    "tags":[
-   "email","lists","client","consent","loads","cleaning","imported",
+   "lists","email","client","consent","loads","cleaning","imported",
    "rows"
   ],"sections":[
    [1,1,"Legacy data migration: lists, CRM and past results"],
-   [18,2,"Before the file"],
-   [35,2,"Cleaning"],
-   [52,2,"Loading"],
-   [65,2,"Choosing"]
-  ]},
-  {"file":
-   "discovery-workshop.md",
-   "hash":"cd1ee1e123",
-   "tags":[
-   "done","decider","decision","workshop","brief","output","person",
-   "brand"
-  ],"sections":[
-   [1,1,"Playbook: run a half-day discovery workshop"],
-   [12,2,"Inputs"],
-   [19,2,"Steps"],
-   [42,2,"Decision points"],
-   [52,2,"Quality gate"],
-   [61,2,"Hand-in"],
-   [66,2,"Failure modes"],
-   [72,2,"Choosing"]
+   [17,2,"Before the file"],
+   [34,2,"Cleaning"],
+   [51,2,"Loading"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "government-vendor-registration.md",
@@ -1052,34 +1036,34 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0ed493be57",
+   "hash":"39084aeba7",
    "tags":[
-   "read","client","checked","discovery","planning","risk","workshop",
-   "file"
+   "read","client","checked","planning","risk","discovery","file",
+   "intake"
   ],"sections":[
    [1,1,"Intake risk, discovery and success planning: index (uni…"],
    [8,2,"Intake risk"],
    [25,2,"Discovery"],
-   [37,2,"Success plan and education"],
-   [46,2,"Variants and choice"],
-   [53,2,"Worked examples (invented UAE firms)"]
+   [34,2,"Success plan and education"],
+   [43,2,"Variants and choice"],
+   [50,2,"Worked examples (invented UAE firms)"]
   ]},
   {"file":
    "intake-risk-najma-jewellery.md",
-   "hash":"2e5d902346",
+   "hash":"3c5537573b",
    "tags":[
    "jewellery","list","online","budget","checked","goal","licence",
    "month"
   ],"sections":[
    [1,1,"Worked example: intake risk screen, Najma Jewellery (in…"],
    [7,2,"The enquiry"],
-   [14,2,"Diligence record"],
-   [29,2,"Conflicts"],
-   [34,2,"Budget"],
-   [45,2,"Data"],
-   [55,2,"Flags and decision"],
-   [62,2,"Choosing"],
-   [70,2,"Traps"]
+   [13,2,"Diligence record"],
+   [28,2,"Conflicts"],
+   [33,2,"Budget"],
+   [44,2,"Data"],
+   [54,2,"Flags and decision"],
+   [61,2,"Choosing"],
+   [69,2,"Traps"]
   ]},
   {"file":
    "intake-risk-screen.md",
@@ -1197,35 +1181,6 @@
    [13,2,"First value, by service line"],
    [27,2,"Measure"],
    [41,2,"Choosing"]
-  ]},
-  {"file":
-   "workshop-clinic-tala.md",
-   "hash":"21eefea853",
-   "tags":[
-   "goals","patients","three","claim","owner","workshop","first",
-   "manager"
-  ],"sections":[
-   [1,1,"Worked example: discovery workshop, Tala Family Clinic …"],
-   [8,2,"Why a workshop"],
-   [15,2,"Format and date"],
-   [21,2,"What ran"],
-   [38,2,"Outputs"],
-   [46,2,"Customer inputs"],
-   [53,2,"Choosing"],
-   [66,2,"Traps"]
-  ]},
-  {"file":
-   "workshop-method.md",
-   "hash":"736016a496",
-   "tags":[
-   "goals","outputs","decision","workshop","brand","first","interview",
-   "claims"
-  ],"sections":[
-   [1,1,"Discovery workshop method: agenda, exercises and outputs"],
-   [18,2,"Shape"],
-   [32,2,"Exercises"],
-   [47,2,"Outputs"],
-   [54,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[

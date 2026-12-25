@@ -72,11 +72,10 @@ approval.
 
 ### Questions for the client, in both languages
 
-When the brief leaves out a budget, a creator fee (advice only: we sell
-no creator work) or an approver, ask one question each, in each language
-the client reads, for the Account Manager to
-send. The Arabic is marked for the Arabic editor to review first and
-is never sent as it stands. Brackets are filled from the brief.
+When the brief leaves out a budget, or an approver, ask one question each, in
+each language the client reads, for the Account Manager to send. The Arabic is
+marked for the Arabic editor to review first and is never sent as it stands.
+Brackets are filled from the brief.
 
 Budget. English: "Please confirm the media budget in dirhams, excluding
 VAT, and the email or document it comes from. Two figures have reached

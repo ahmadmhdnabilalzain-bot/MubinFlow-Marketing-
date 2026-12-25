@@ -72,18 +72,6 @@ selected, payment success. A step losing more than the step before it by
 a clear margin is the first fix. Compare by device, language and
 payment method. Definitions: [measurement](../measurement/SKILL.md).
 
-## Cart and checkout recovery
-
-Advice only: not a service we sell. A client's own recovery
-messages are the client's task; nothing sends an agent to build them.
-
-- Recovery is the client's own CRM flow (see the CRM role pack); its
-  source is an abandoned checkout with phone or email captured.
-- Advice for that flow: first message within one hour, second at 24
-  hours, no discount in the first. [judgment]
-- WhatsApp and SMS messages need prior consent and compliance with the
-  rules in [compliance](../compliance/SKILL.md).
-
 ## Failure modes
 
 - Payment errors on certain banks: check 3-D Secure failures.

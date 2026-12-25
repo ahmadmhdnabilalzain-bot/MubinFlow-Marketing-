@@ -22,21 +22,21 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 672 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 666 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-3553 sources, 18890 KB.
+3484 sources, 18565 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 229 KB |
-| craft | 883 | 5848 KB |
+| craft | 859 | 5676 KB |
 | taste | 141 | 393 KB |
-| studies | 2219 | 10826 KB |
-| review-bar | 247 | 1367 KB |
-| order-steps | 34 | 227 KB |
+| studies | 2176 | 10685 KB |
+| review-bar | 245 | 1354 KB |
+| order-steps | 34 | 226 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -47,14 +47,14 @@ Ingest journal: 672 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1758 sources (10466 KB) are common to every service and copied into this one;
-1475 (6932 KB) are shared with some services; 320 (1516 KB) are this service's
+1692 sources (10153 KB) are common to every service and copied into this one;
+1475 (6930 KB) are shared with some services; 317 (1504 KB) are this service's
 own.
-- skills/measurement/sources.md (123 KB)
+- skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (99 KB)
+- skills/compliance/sources.md (97 KB)
 - skills/copywriter/sources.md (72 KB)
-- skills/quality-reviewer/sources.md (67 KB)
+- skills/quality-reviewer/sources.md (66 KB)
 
 ## How an agent uses it
 
@@ -68,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 328 KB | 84073 |
-| review | 251 KB | 64336 |
+| make | 325 KB | 83218 |
+| review | 251 KB | 64255 |
 | plan | 206 KB | 52753 |
-| study | 490 KB | 125489 |
+| study | 484 KB | 123975 |
 | all | 202 KB | 51651 |
 
 - make opens: rules, craft, taste

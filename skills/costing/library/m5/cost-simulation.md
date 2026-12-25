@@ -53,7 +53,8 @@ likely figure is the most common outcome, not the middle.
 The agency's own cost sheet carries no contingency line and the price stays the
 owner's fixed price (owner, LEDGER 4ml). The range does other work there: it
 tells which line to check first, and checks the retry allowance per line. No
-margin is worked (4qq, 4qy). The percentile sizes a contingency where one is allowed ([contingency](contingency-sizing.md)).
+margin is worked (4qq, 4qy). The percentile sizes a contingency where one is
+allowed ([contingency](contingency-sizing.md)).
 
 ## Traps
 

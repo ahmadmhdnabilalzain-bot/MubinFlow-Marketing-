@@ -41,32 +41,6 @@ owner uses it. Check each surface for drift: app title differs from the
 site brand, channel name differs, handle differs. Fix toward the entity
 name in the organisation node ([entity graph](structured-data-entity-graph.md)).
 
-## Step 3: app stores (alignment, not the craft)
-
-App-store listings are not a service we sell (4vi), so what is said
-about the store side is advice to the client. The client owns listings, keywords
-and tests; this role owns the
-bridge:
-- Web to app: a page for each app feature with the same words the store
-  uses; a smart banner or store badge; a deep link that opens the right
-  screen (a deep link). Test that the link
-  works with the app installed and not installed.
-- Keywords: feed Search Console queries and Arabic queries to the app
-  keyword sheet (`aso-keywords.md`); take store search terms back into
-  web content ideas.
-- Variants: Apple allows up to 70 custom product pages, each with a
-  unique URL, for campaigns and search terms [S131]; product page
-  optimisation tests up to three treatments of icon, screenshots and
-  previews [S132]; Google Play runs store listing experiments
-  (one default graphics experiment or up to five localised experiments
-  at a time) [S133]. Use the web analytics landing page as the test
-  idea source; the test itself is the client's.
-- Measure the chain: web visit, store view, install, first open or key
-  event, by source. Install attribution partners and SKAN are in the ads pack's
-  app ads files; the SEO report shows only the web-to-store click.
-- Ratings and reviews affect conversion on the store; coordinate the
-  ask moment with the product team (`store-review-privacy.md`).
-
 ## Step 4: YouTube and video
 
 Own the demand side: which queries show video results on Google, which

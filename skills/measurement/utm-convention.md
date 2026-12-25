@@ -140,16 +140,6 @@ https://rimalroastery.example/collections/gifts
 &utm_content=c0142_vid_proof_shop_v2
 ```
 
-the client's mail tool welcome flow, second email (the client's own; we sell no
-email campaigns):
-```
-https://rimalroastery.example/products/house-blend
-?utm_source=mailtool
-&utm_medium=email
-&utm_campaign=rim_flow_welcome
-&utm_content=e2-cta
-```
-
 LinkedIn lead ad landing page for Tharwa Advisory:
 ```
 https://tharwaadvisory.example/vat-registration

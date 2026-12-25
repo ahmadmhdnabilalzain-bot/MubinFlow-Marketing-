@@ -733,26 +733,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: 16 sigma squared over delta squared sample-size rule
 
-## S215
-- title: Email sender guidelines
-- publisher: Gmail Help (Google)
-- url: https://support.google.com/a/answer/81126
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: keep Postmaster spam rate below 0.10 per cent, never reach
-  0.30 per cent; one-click unsubscribe for senders over 5,000 a day
-
-## S216
-- title: Sender best practices
-- publisher: Yahoo Sender Hub
-- url: https://senders.yahooinc.com/best-practices/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: spam rate below 0.3 per cent; honour unsubscribes within
-  2 days; complaint feedback loop needs DKIM-signed mail
-
 ## S217
 - title: BigQuery Export schema (Google Analytics 4)
 - publisher: Analytics Help (Google)
@@ -1110,16 +1090,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: origin of the BH step-up procedure  (listed, not read this session
   `[unverified]`)
 
-## S6224
-- title: Trustworthy Online Controlled Experiments
-- publisher: Kohavi, Tang and Xu, Cambridge University Press 2020
-- url: https://experimentguide.com/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: X
-- supports: holdouts, lift, variance reduction, sample ratio checks  (listed,
-  not read this session `[unverified]`)
-
 ## S9600
 - title: Control costs in BigQuery
 - publisher: Google Cloud Documentation
@@ -1450,25 +1420,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: processing 24 to 48 hours, realtime minutes, standard intraday 2
   to 6 hours, daily 12 hours or more
-## S14103
-- title: Email sender guidelines (Gmail)
-- publisher: Google Workspace Admin Help
-- url: https://support.google.com/a/answer/81126
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: SPF or DKIM for all senders, SPF DKIM DMARC above 5,000 a day,
-  spam rate below 0.3 per cent in Postmaster Tools, one-click unsubscribe
-  headers, PTR, TLS, DKIM 1024 bits
-## S14104
-- title: Set up Postmaster Tools
-- publisher: Gmail Help
-- url: https://support.google.com/mail/answer/9981691
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: add the DKIM or SPF domain, verify by TXT or CNAME record, up to
-  10 minutes, dashboards show only for verified domains, add users
 ## S14105
 - title: Data API limits and quotas (Google Analytics)
 - publisher: Google for Developers

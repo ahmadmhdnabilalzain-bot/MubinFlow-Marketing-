@@ -53,11 +53,11 @@ A package of N pieces for a period, split by goal [judgment]:
 Low budget tick: trim reels first. Say the total adds to N.
 
 ## Media source
-Each piece takes one source: the client's own, or AI-made from their
-material. A hero piece with the real venue or product starts from the
-client's own photo (if it passes), with the scene generated round it; a
-menu list or an offer card can be AI-made. We sell no shoots until
-talent signs up.
+
+Each piece takes one source: the client's own, or AI-made from
+their material. A hero piece with the real venue or product starts from the
+client's own photo (if it passes), with the scene generated round it; a menu
+list or an offer card can be AI-made. We sell no shoots.
 
 ## Calendar
 Ask for the client's photos before the first piece that needs them, and

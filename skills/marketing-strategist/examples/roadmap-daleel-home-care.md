@@ -1,7 +1,6 @@
 # 90-day roadmap (`roadmap-90d`)
 
-Note: email and WhatsApp sends are the client's own task (not sold);
-creator work is not sold until talent signs up.
+
 
 - Client: Daleel Home Care (fictional)
 - Version: v1, 2027-03-01

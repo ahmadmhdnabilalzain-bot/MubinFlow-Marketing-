@@ -56,12 +56,11 @@
   },
   {
    "id": "evals/account-manager/d32-questions.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "Expected: Reduced scope at the same rate, or timing or ",
-    "format changes; never a ⏎ Expected: The managing-director ",
-    "agent; options are scope, timing, format, never"
+    "Expected: The managing-director agent; options are scope, ",
+    "timing, format, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -135,12 +134,11 @@
   },
   {
    "id": "evals/account-manager/questions-bar.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "In a ministry programme, who approves public messages, and ",
-    "what is never used ⏎ the platforms once; never a price per ",
-    "piece."
+    "the platforms once; never a price per piece. ⏎ must be ",
+    "true before the agency's own users are removed?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1131,12 +1129,12 @@
   },
   {
    "id": "evals/business-kit/questions.md",
-   "rules": 11,
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
-    "### Q14 What must never be in a technical volume when the ",
-    "buyer separates the ⏎ ### Q19 What must a designer do when ",
-    "a government client cannot show its"
+    "### Q19 What must a designer do when a government client ",
+    "cannot show its ⏎ Stop; do not copy a logo from a web ",
+    "page; ask for the guide and the approval"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1374,7 +1372,7 @@
   },
   {
    "id": "evals/client-onboarding/l4-questions-2.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "cost per click must hold? ⏎ and never reuse one client's ",
@@ -1953,25 +1951,11 @@
   },
   {
    "id": "evals/community/d31c-questions-2.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "social-content social-campaigns",
    "words": [
-    "Why never open alone? ⏎ Expected: Invite them to message; ",
-    "do not argue."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "evals/community/d31c-questions.md",
-   "rules": 1,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "Expected: One at day 3, never more."
+    "Expected: Invite them to message; do not argue. ⏎ What ",
+    "must be diarised?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2011,12 +1995,11 @@
   },
   {
    "id": "evals/community/j4-questions.md",
-   "rules": 5,
+   "rules": 1,
    "kinds": "social-content social-campaigns",
    "words": [
-    "At least 20 customers who asked or said yes; a named ",
-    "person with 30 ⏎ Where members already are; what they must ",
-    "do; what the brand must"
+    "recovery; never pay a recovery \"service\". ",
+    "`account-safety.md`."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2027,11 +2010,12 @@
   },
   {
    "id": "evals/community/j5-questions.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-content social-campaigns",
    "words": [
-    "Why must a moderator never hold Administrator on Discord? ",
-    "⏎ What must a code book hold for each code?"
+    "What must a code book hold for each code? ⏎ Expected: What ",
+    "is true, in one sentence, then proof, then where to ask; ",
+    "never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2042,7 +2026,7 @@
   },
   {
    "id": "evals/community/m11-questions.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-content social-campaigns",
    "words": [
     "long, log the proof; a child or unconsenting person is ",
@@ -2090,11 +2074,10 @@
   },
   {
    "id": "evals/community/rubric-b17.md",
-   "rules": 3,
+   "rules": 1,
    "kinds": "social-content social-campaigns",
    "words": [
-    "Must: mixed content is marketing; utility needs ",
-    "non-promotional and ⏎ Must: a collaborator reads only ",
+    "Must: a collaborator reads only ",
     "(`collaborative_media_comments`); hide"
    ],
    "check": "review",
@@ -2373,12 +2356,12 @@
   },
   {
    "id": "evals/compliance/f5-questions.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "What must a promotional sender ID look like, and may the ",
-    "same ID be held ⏎ right; a licence must be in writing and ",
-    "name the right, purpose, duration"
+    "right; a licence must be in writing and name the right, ",
+    "purpose, duration ⏎ track may still carry the composer's ",
+    "right. Never judge a track free on"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3392,22 +3375,6 @@
    "words": [
     "the pack asks for at least 100. ⏎ Expected answer: At ",
     "least 30 outcomes per package type [judgment]."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "evals/costing/g5-questions.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "Expected: No. It is never a line; filming first is a stop, ",
-    "not a saving. ⏎ Why must a usage line carry an end date ",
-    "and not 'one year'?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7268,12 +7235,10 @@
   },
   {
    "id": "evals/marketing-analyst/g7-questions-2.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "Expected: Buyers who do not use the code are missed; ",
-    "estimate their share by ⏎ right; mirror only if the house ",
-    "style does; state it."
+    "right; mirror only if the house style does; state it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7513,7 +7478,7 @@
   },
   {
    "id": "evals/marketing-strategist/d38-questions-2.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Expected answer: Fix speed, mobile and forms first; ",
@@ -7668,7 +7633,7 @@
   },
   {
    "id": "evals/marketing-strategist/questions-2.md",
-   "rules": 9,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "An agent must answer each from the pack alone. ⏎ Expected: ",
@@ -7683,7 +7648,7 @@
   },
   {
    "id": "evals/marketing-strategist/questions-bar.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "An agent must answer each from the pack alone. ⏎ public ",
@@ -9850,12 +9815,12 @@
   },
   {
    "id": "evals/ppc-specialist/questions-bar.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "Expected: videos up to 10 minutes; at most 10,000 Spark ",
-    "Ads per ⏎ Expected: no; credits cover invalid clicks the ",
-    "platform finds; do not"
+    "Expected: no; credits cover invalid clicks the platform ",
+    "finds; do not ⏎ Expected: at most 10 to 15% with a ",
+    "stop-loss."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10264,7 +10229,7 @@
   },
   {
    "id": "evals/project-manager/questions-bar.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "website, logo, brief, payment or regulated piece never is ",
@@ -11615,12 +11580,11 @@
   },
   {
    "id": "evals/social-media-manager/d31c-questions-3.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "social-content",
    "words": [
     "Expected: Must, should, could; direct musts first and ",
-    "check them before the ⏎ Expected: No; a regulated person ",
-    "is never synthesised."
+    "check them before the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -11631,25 +11595,10 @@
   },
   {
    "id": "evals/social-media-manager/d31c-questions.md",
-   "rules": 3,
-   "kinds": "social-content",
-   "words": [
-    "What data never travels in a DM? ⏎ What numbers must a ",
-    "rehearsal record?"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "evals/social-media-manager/d31d-questions.md",
    "rules": 1,
    "kinds": "social-content",
    "words": [
-    "What platform steps must the contract match?"
+    "What data never travels in a DM?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -11706,7 +11655,7 @@
   },
   {
    "id": "evals/social-media-manager/f3-questions.md",
-   "rules": 6,
+   "rules": 3,
    "kinds": "social-content",
    "words": [
     "newsletter, which promises a cadence a one-off launch ",
@@ -11798,7 +11747,7 @@
   },
   {
    "id": "evals/social-media-manager/questions-bar.md",
-   "rules": 11,
+   "rules": 8,
    "kinds": "social-content",
    "words": [
     "20,000 followers); at most one in ⏎ Where must a search ",
@@ -43651,12 +43600,12 @@
   },
   {
    "id": "skills/account-manager/SKILL.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "- \"you decide\", \"I don't know\", \"do the photos again\", ",
-    "\"reshoot\", ⏎ 2. Interpret feedback, never relay it; name ",
-    "the need under the words."
+    "2. Interpret feedback, never relay it; name the need under ",
+    "the words. ⏎ 3. A deadline is never a reason to sign off; ",
+    "return it with reasons."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43697,25 +43646,6 @@
    ]
   },
   {
-   "id": [
-    "skills/account-manager/examples/field-work-and-reshoot-m",
-    "ina-grill.md"
-   ],
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "Advice only: not a service we sell. Do not send either ",
-    "message now: no shoot ⏎ missing from the set or must be ",
-    "shot again on another day, it is a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/account-manager/examples/najma-website-brief.md",
    "rules": 4,
    "kinds": "website",
@@ -43732,44 +43662,13 @@
    ]
   },
   {
-   "id": "skills/account-manager/examples/regulated-launch-rawda.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "named approver, no written scope. We file it, do not rely ",
-    "on it, and ⏎ wave 1 and hold the rest, never moved onto ",
-    "unapproved assets."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/account-manager/examples/roster-review-basma.md",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "One option, a trade in scope, never a discount, bonus or ",
-    "fee review: ⏎ Never a bare discount."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/account-manager/frameworks/account-financials.md",
-   "rules": 13,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "> held data, never quoted to a client; the amount is set ",
-    "later by the ⏎ renewal, a new order or a price talk. You ",
-    "do not set prices, issue"
+    "later by the ⏎ new order or a price talk. You do not set ",
+    "prices, issue invoices or move money;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43952,22 +43851,6 @@
    ]
   },
   {
-   "id": "skills/account-manager/frameworks/negotiation-scope.md",
-   "rules": 10,
-   "kinds": "all",
-   "words": [
-    "guarantee, or an extension of payment terms. Do not ",
-    "negotiate facts (a missed ⏎ 3. List at least three options ",
-    "that serve both."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/account-manager/frameworks/platform-change-history.md",
    "rules": 9,
    "kinds": "all",
@@ -44077,22 +43960,6 @@
    ]
   },
   {
-   "id": "skills/account-manager/library/g8/chase-payment.md",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "7. Throughout: log every contact ([CRM log](crm-log.md)); ",
-    "never ⏎ threaten what you will not do; never post or ",
-    "message the debt to"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/account-manager/library/g8/clause-reading.md",
    "rules": 1,
    "kinds": "all",
@@ -44171,39 +44038,6 @@
    ]
   },
   {
-   "id": "skills/account-manager/library/g8/g8-qbr-daleel.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "- The upsell belongs in the QBR only when the result ",
-    "proves it; if the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/account-manager/library/g8/g8-renewal-price-rise-",
-    "tharwa.md"
-   ],
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "A fair reasoned rise, options that trade scope and timing ",
-    "but never the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/account-manager/library/g8/gifts-and-hospitality.md",
    "rules": 1,
    "kinds": "all",
@@ -44225,21 +44059,6 @@
    "words": [
     "branches or companies, and you must know who decides what ",
     "and who pays. ⏎ signing authority; do not rely on a title."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/account-manager/library/g8/gulf-meeting-protocol.md",
-   "rules": 8,
-   "kinds": "all",
-   "words": [
-    "Read this only to understand the client's culture; never ",
-    "arrange or run a ⏎ person, never a verdict."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44325,21 +44144,6 @@
    ]
   },
   {
-   "id": "skills/account-manager/library/g8/negotiation-moves.md",
-   "rules": 8,
-   "kinds": "all",
-   "words": [
-    "the call. Never move it in the room. ⏎ - Anchor: the first ",
-    "number frames the range. Never for our price,"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/account-manager/library/g8/numbers-storytelling.md",
    "rules": 3,
    "kinds": "all",
@@ -44363,52 +44167,6 @@
     "audience, the one thing the work must do, and the three ",
     "criteria the ⏎ alternates only if the brief asked for ",
     "options. Three routes at most"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/account-manager/library/g8/price-rise-talk.md",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "Never sent by an agent: the owner sets and announces any ",
-    "price change. ⏎ Read when fees must rise at renewal, after ",
-    "scope growth, or because of"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/account-manager/library/g8/qbr.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "Not legal advice; do not share client data beyond the ",
-    "named readers."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/account-manager/library/g8/remote-meetings.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "Never used with clients. A client who wants one is sent to ",
-    "the app."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44517,8 +44275,8 @@
    "kinds": "all",
    "words": [
     "Use when a client asks for more than the scope and the ",
-    "agency must ⏎ Decision rule: offer at most three options, ",
-    "with a recommendation, and"
+    "agency must offer ways ⏎ Decision rule: offer at most ",
+    "three options, with a recommendation, and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44643,22 +44401,6 @@
    ]
   },
   {
-   "id": "skills/account-manager/playbooks/integrated-campaign.md",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "[request to brief](request-to-brief.md). You do not make ",
-    "the work; you ⏎ to action, the Arabic and English lines, ",
-    "and what we never say."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/account-manager/playbooks/monthly-report.md",
    "rules": 4,
    "kinds": "all",
@@ -44691,40 +44433,6 @@
    ]
   },
   {
-   "id": [
-    "skills/account-manager/playbooks/partnerships-and-sponso",
-    "rship.md"
-   ],
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "awareness) and what the right must deliver. A sponsorship ",
-    "with no ⏎ - Activation: a budget line of at least the ",
-    "right's fee."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/account-manager/playbooks/pitch-support.md",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "follow-up. You do not write the SOW, set a price or sign. ",
-    "The ⏎ the hand-off and do not copy it here."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/account-manager/playbooks/present-strategy.md",
    "rules": 3,
    "kinds": "all",
@@ -44741,27 +44449,8 @@
    ]
   },
   {
-   "id": [
-    "skills/account-manager/playbooks/present-the-plan-and-fi",
-    "eld-work.md"
-   ],
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "piece, two on a website or logo (4qr); a reshoot is never ",
-    "in it. Done when ⏎ - Client asks \"why not cheaper\": a ",
-    "smaller plan, never a discount."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/account-manager/playbooks/preview-clock.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "| First preview out | agency | at least 5 days before due ",
@@ -44840,21 +44529,6 @@
    ]
   },
   {
-   "id": "skills/account-manager/playbooks/roster-review.md",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "One page. A price conversation follows the ledger, never ",
-    "precedes it. ⏎ owner only; it never reaches the client."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/account-manager/playbooks/scope-change.md",
    "rules": 8,
    "kinds": "all",
@@ -44875,9 +44549,9 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "never on our invoice. Scheduling is inside content, with ",
-    "posting rights ⏎ items are asked at once, by date, never ",
-    "guessed. Done when the"
+    "Ad spend is the client's own, never on our invoice. ",
+    "Scheduling is inside ⏎ items are asked at once, by date, ",
+    "never guessed. Done when the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45034,9 +44708,9 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "only; never record anyone without their agreement. ⏎ ",
-    "through those APIs and never send client messages by them: ",
-    "the inbox is the"
+    "the client's app. Google Meet notes [S11] are background ",
+    "only; never record ⏎ through those APIs and never send ",
+    "client messages by them: the inbox is the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48980,21 +48654,6 @@
    ]
   },
   {
-   "id": "skills/business-kit/library/j3/sector-events.md",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "4. Names and titles: take from the client list, never ",
-    "retyped; check"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/business-kit/library/j3/sector-government.md",
    "rules": 5,
    "kinds": "logo-and-identity",
@@ -49032,21 +48691,6 @@
     "1. Unit prices: UAE retail stores must show unit prices ",
     "for certain ⏎ the old struck through only when the client ",
     "confirms it was"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/business-kit/library/j3/tender-pack.md",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "2. Never assume two envelopes. One buyer asked for three ",
-    "envelopes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50158,11 +49802,11 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/question-banks.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "- What must we never say or show? ⏎ what you refuse to ",
-    "take; call handling hours; any past account and"
+    "- What must we never say or show? ⏎ refuse to take; call ",
+    "handling hours; any past account and its history; brand"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50251,7 +49895,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/setup-meta.md",
-   "rules": 15,
+   "rules": 16,
    "kinds": "all",
    "words": [
     "repaired, or a screen must be described step by step. The ",
@@ -50486,21 +50130,6 @@
    ]
   },
   {
-   "id": "skills/client-onboarding/library/l4/discovery-workshop.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "- A key person misses: reschedule; do not run with a ",
-    "stand-in for the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": [
     "skills/client-onboarding/library/l4/government-vendor-re",
     "gistration.md"
@@ -50625,22 +50254,6 @@
     "- Activation (first meaningful use of a tool the client ",
     "must operate, ⏎ like a dashboard): when the client must ",
     "act, such as approving in"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/client-onboarding/library/l4/workshop-method.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "Decision rule: a workshop earns its time only if it ends ",
-    "with a ⏎ Language: Arabic and English cards if the team is ",
-    "bilingual; do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52311,21 +51924,6 @@
    ]
   },
   {
-   "id": "skills/community/frameworks/building-a-brand-community.md",
-   "rules": 9,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "> Advice only: not a service we sell. Do not offer it. ⏎ ",
-    "release, never started alone."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/community/frameworks/clinic-review-replies.md",
    "rules": 9,
    "kinds": "social-content social-campaigns",
@@ -52761,38 +52359,6 @@
    ]
   },
   {
-   "id": "skills/community/frameworks/whatsapp-economics-and-policy.md",
-   "rules": 12,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "> Advice only. We do not answer WhatsApp chats; we direct ",
-    "people to the ⏎ pick. Two tests make a template utility; ",
-    "it must pass both [S38940]:"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/frameworks/whatsapp-message-count-design.md",
-   "rules": 6,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "> Advice only. We do not answer WhatsApp chats; we direct ",
-    "people to the ⏎ is above the plan. Do not cut messages to ",
-    "the point a customer must ask"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/community/library/j4/account-safety.md",
    "rules": 2,
    "kinds": "social-content social-campaigns",
@@ -52809,213 +52375,12 @@
    ]
   },
   {
-   "id": "skills/community/library/j4/community-purpose-and-models.md",
-   "rules": 3,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "never started alone. ⏎ Say go only when all five hold; ",
-    "otherwise pick the alternative."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j4/events-and-amas.md",
-   "rules": 3,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "the invitation. A guest who is a doctor, lawyer or adviser ",
-    "must not ⏎ must attend live."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j4/health-metrics.md",
-   "rules": 1,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "objective, what the team will change. Say what is a hand ",
-    "count. Do not"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j4/moderator-wellbeing.md",
-   "rules": 2,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "- **Rotate** hard queues; never leave one person on abuse ",
-    "alone. ⏎ feels they must stay silent skips it."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j4/onboarding-path.md",
-   "rules": 3,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "nudge at day 3, never more. ⏎ Do not ask for a phone ",
-    "number, Emirates ID or employer in the welcome"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j4/platform-choice.md",
-   "rules": 7,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "members, never the brand's taste. Facts that move (limits, ",
-    "prices, ⏎ hobby or a trade [judgment]. Ask ten members, do ",
-    "not guess."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/community/library/j4/playbook-launch-an-owned-com",
-    "munity.md"
-   ],
-   "rules": 1,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "> Advice only: not a service we sell. Do not offer it."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j4/playbook-run-a-moderator-team.md",
-   "rules": 1,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "> Advice only: not a service we sell. Do not offer it."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j4/polls-and-prompts.md",
-   "rules": 3,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "never posted. ⏎ count from members who had never posted, ",
-    "and a note. After eight weeks"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j4/rewards-and-gamification.md",
-   "rules": 3,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "named, useful contributions, never from random posting. ⏎ ",
-    "Never pay a member to praise in the group in a way the ",
-    "others cannot"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j4/roles-and-tiers.md",
-   "rules": 2,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "rights; ranks are recognition. Do not mix them. ⏎ Tiers by ",
-    "activity (earn, never buy): new, member, regular, helper."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j4/volunteer-moderators.md",
-   "rules": 3,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "when members offer to help. Volunteers extend the team; ",
-    "they never ⏎ never broke the rules. Ask privately. Never ",
-    "advertise for mods in"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/community/library/j5/answer-bank.md",
    "rules": 2,
    "kinds": "social-content social-campaigns",
    "words": [
     "Decision rule: an answer enters the bank only when it is ",
-    "true today, ⏎ [WhatsApp quick ",
-    "replies](whatsapp-business-setup.md); we do not answer"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j5/chatbot-handoff.md",
-   "rules": 4,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "> Advice for the client's own bot: we do not build ",
-    "chatbots and we do not ⏎ answer bank and never ends a ",
-    "conversation without a route to a person"
+    "true today, ⏎ We do not answer WhatsApp chats."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53032,38 +52397,6 @@
     "[intent classes](../../frameworks/intent-classes.md); do ",
     "not invent a ⏎ one coder; a kappa never computed; shares ",
     "without counts."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j5/discord-setup-and-moderation.md",
-   "rules": 3,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "server-wide, never per channel; administrators and ",
-    "moderators with ⏎ - Announcement channel read-only; one ",
-    "help channel per language only if"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j5/forums-discourse.md",
-   "rules": 4,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "Decision rule: pick a forum only when search-found answers ",
-    "will be ⏎ replied to, 20 likes received and 30 given, no ",
-    "more than 5 confirmed"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53105,21 +52438,6 @@
    ]
   },
   {
-   "id": "skills/community/library/j5/index.md",
-   "rules": 1,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "- [Forums](forums-discourse.md): read when answers must be ",
-    "found by"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/community/library/j5/minors-in-community.md",
    "rules": 2,
    "kinds": "social-content social-campaigns",
@@ -53127,21 +52445,6 @@
     "Never DM a young person first, except a reply they started ",
     "inside ⏎ reach a teen privately must not look for a ",
     "workaround: move the matter"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j5/open-a-channel.md",
-   "rules": 4,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "> Advice only: not a service we sell. Do not offer it. ⏎ ",
-    "for the client's release and never started alone."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53173,38 +52476,6 @@
     "source, on the surface where it spread; never argue under ",
     "each ⏎ repost, and never repeat the false claim in a ",
     "headline."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j5/slack-communities.md",
-   "rules": 2,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "guest for a client's supplier, never for a member of the ",
-    "public. ⏎ exports. Failure modes: channels never archived; ",
-    "no rules post; a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/j5/telegram-groups-and-bots.md",
-   "rules": 4,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "Decision rule: a channel to announce, a group to discuss, ",
-    "never one ⏎ space for both; add a bot only when a person ",
-    "answers its escalations"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53246,37 +52517,6 @@
    ]
   },
   {
-   "id": "skills/community/library/j5/whatsapp-business-setup.md",
-   "rules": 6,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "> Advice only: not a service we sell. We do not answer ",
-    "WhatsApp chats. ⏎ a day, the Cloud API for several agents ",
-    "or automation; the two do not"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community/library/m11/choosing-channel-and-tool.md",
-   "rules": 9,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "forums and chatbots: we do not sell or run them. ⏎ 2. Must ",
-    "answers be found later by search, or can they fade?"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/community/library/m11/comment-section-tactics.md",
    "rules": 3,
    "kinds": "social-content social-campaigns",
@@ -53294,7 +52534,7 @@
   },
   {
    "id": "skills/community/library/m11/content-formats.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-content social-campaigns",
    "words": [
     "Decision rule: pick the format from who must do the work. ",
@@ -53309,26 +52549,8 @@
    ]
   },
   {
-   "id": [
-    "skills/community/library/m11/creators-and-ambassadors-in",
-    "side.md"
-   ],
-   "rules": 7,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "you never promise money or rights. ⏎ never become the ",
-    "moderator."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/community/library/m11/filter-lists-by-platform.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-content social-campaigns",
    "words": [
     "and the list must work in Arabic, English and Arabizi. Not ",
@@ -53517,22 +52739,6 @@
    ]
   },
   {
-   "id": "skills/community/playbooks/run-an-advocate-programme.md",
-   "rules": 3,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "> Advice only: not a service we sell. Do not offer it. ⏎ ",
-    "4. Offer a private line, never a reward for praise: \"Would ",
-    "you like to"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": [
     "skills/community/playbooks/run-dm-funnels-and-shop-quest",
     "ions.md"
@@ -53681,7 +52887,7 @@
   },
   {
    "id": "skills/community/sources.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "social-content social-campaigns",
    "words": [
     "- title: Hide comments or message requests you do not want ",
@@ -54096,21 +53302,6 @@
    "words": [
     "have flagged that you do not. ⏎ must share the social plan ",
     "for approval; ordinary posts must"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/compliance/electronic-marketing-choosing.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "marketing template, never utility (section 6b). ⏎ leaves ",
-    "something the customer must act on, it is transactional;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54596,24 +53787,8 @@
    ]
   },
   {
-   "id": "skills/compliance/sms-sender-ids-and-opt-out.md",
-   "rules": 8,
-   "kinds": "all",
-   "words": [
-    "operator must put in its contract with the advertiser (Art ",
-    "9.2.4). ⏎ - Never ask for consent by text or voice call: ",
-    "the advertiser's"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/compliance/sources.md",
-   "rules": 22,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "- supports: DHA social media ad rules, banned words, ",
@@ -58112,21 +57287,6 @@
    ]
   },
   {
-   "id": "skills/costing/examples/field-work-restaurant-jewellery.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "is far from the shooter's 820: ask what it includes, do ",
-    "not force it."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/costing/examples/fit-to-budget-bakehouse.md",
    "rules": 2,
    "kinds": "all",
@@ -58276,22 +57436,6 @@
     "with a smaller package, never a lower price ([price ",
     "rule](price-rule.md), ⏎ 4. State the cause of every fall: ",
     "\"set-up spread\", never \"volume\"."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/costing/frameworks/field-work-card.md",
-   "rules": 7,
-   "kinds": "logo-and-identity",
-   "words": [
-    "The cost line is the shooter's own price, at cost. Never ",
-    "cost times a ⏎ at least three current UAE market sources, ",
-    "each named and dated,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58705,20 +57849,6 @@
    ]
   },
   {
-   "id": "skills/costing/library/g5/influencer-and-creator-fees.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "adds a line only if a fee is quoted."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/costing/library/g5/music-licence-costing.md",
    "rules": 3,
    "kinds": "all",
@@ -58751,60 +57881,11 @@
    ]
   },
   {
-   "id": "skills/costing/library/g5/production-budget-structure.md",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "Do not use for generated film: that is the cost sheet. Do ",
-    "not use for ⏎ handling as separate lines, never folded ",
-    "into the day fee."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/costing/library/g5/stock-and-font-licence-costing.md",
    "rules": 1,
    "kinds": "all",
    "words": [
     "video of our own). Do not use for open-licence"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/costing/library/g5/talent-usage-and-buyouts.md",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "client's own staff. Do not use for generated people: the ",
-    "licence ⏎ ([media ",
-    "generation](../../../media-generation/SKILL.md)). Do not ",
-    "use for an"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/costing/library/g5/uae-crew-and-permit-rates.md",
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "Use to read a permit quote or to sanity-check a crew ",
-    "quote. Do not ⏎ source says 30%, another a 35% baseline ",
-    "[S6004]. Never subtract"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59131,21 +58212,6 @@
    "words": [
     "4. Never round a line, never round the three periods ",
     "again. ⏎ told package price, never a cost or a sheet."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/costing/playbooks/cost-field-work.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "- Two quotes for one set: never take the cheaper without a ",
-    "reason;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62451,8 +61517,8 @@
    "kinds": "all",
    "words": [
     "- Rule: promote only when the plan shows the volume uplift ",
-    "beyond ⏎ - Marketplaces and feeds must carry the same ",
-    "price; a price below the"
+    "beyond break-even, or ⏎ - Marketplaces and feeds must ",
+    "carry the same price; a price below the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62484,38 +61550,6 @@
     "image to show the product accurately; Google asks for at ",
     "least ⏎ certification mentions only if verifiable ",
     "([reviews](reviews-ugc.md))."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ecommerce/referral-and-affiliate.md",
-   "rules": 11,
-   "kinds": "all",
-   "words": [
-    "deals wait until talent signs up; never offer them. ⏎ with ",
-    "at least a few hundred repeat customers. Volume is small, ",
-    "trust"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ecommerce/retention.md",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "flows are the client's own task; never offer them. ⏎ 3. ",
-    "**Loyalty**: points or tiers only when order frequency is ",
-    "naturally"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72506,11 +71540,12 @@
   },
   {
    "id": "skills/industry-playbooks/fmcg.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "shaped 2026; do not extrapolate it. ⏎ We do not sell ",
-    "activation, promoters or stands: this is the client's own"
+    "shaped 2026; do not extrapolate it. ⏎ ",
+    "(`../gulf-reader/frameworks/attested-usage.md`); do not ",
+    "use a machine"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74153,36 +73188,6 @@
    ]
   },
   {
-   "id": "skills/managing-director/examples/msa-negotiation-case.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "yet (5ca): call it P a period (the owner sets it, never ",
-    "cost times a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/managing-director/examples/tender-response-bahar.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "revenue of AED 3.6m and over a third of it (AED 1.2m). ",
-    "Refuse."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/managing-director/frameworks/agency-economics.md",
    "rules": 10,
    "kinds": "all",
@@ -74200,7 +73205,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/ai-agency-pricing.md",
-   "rules": 19,
+   "rules": 18,
    "kinds": "all",
    "words": [
     "> held data, never quoted to a client; the amount is set ",
@@ -74287,7 +73292,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/client-honesty.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "Every statement the client could rely on must be true, ",
@@ -74470,22 +73475,6 @@
    ]
   },
   {
-   "id": "skills/managing-director/frameworks/negotiation.md",
-   "rules": 9,
-   "kinds": "all",
-   "words": [
-    "workable alternative, never a bare no and never a lower ",
-    "price ⏎ 2. **The zone of agreement.** It exists only if ",
-    "the client's ceiling is"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/managing-director/frameworks/pipeline-and-cash-flow.md",
    "rules": 6,
    "kinds": "all",
@@ -74502,38 +73491,6 @@
    ]
   },
   {
-   "id": "skills/managing-director/frameworks/pitch-qualification.md",
-   "rules": 8,
-   "kinds": "all",
-   "words": [
-    "invited pitch. Do not use it for existing clients asking ",
-    "for more work; ⏎ lost only when the pitch is won (a rival ",
-    "pitch), the break-even chance"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/managing-director/frameworks/presenting-and-pitching.md",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "- Then stop talking: leave at least half the meeting for ",
-    "questions. ⏎ access is in place.\" Pause. Do not fill the ",
-    "silence."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/managing-director/frameworks/pricing-models.md",
    "rules": 5,
    "kinds": "all",
@@ -74541,22 +73498,6 @@
     "package, in AED, never worked from cost (4ml). The model ",
     "decides the shape ⏎ - Fixed term of three months at least, ",
     "no auto-renewal; a renewal is a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/managing-director/frameworks/pricing-under-pressure.md",
-   "rules": 9,
-   "kinds": "all",
-   "words": [
-    "> held data, never quoted to a client; the amount is set ",
-    "later by the ⏎ rule stands in every case: price is the ",
-    "owner's fixed price (never cost times a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74671,7 +73612,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/value-pricing-and-rises.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "here chooses and sells the package; it never raises the ",
@@ -75218,41 +74159,11 @@
    ]
   },
   {
-   "id": "skills/managing-director/playbooks/rooms-and-representation.md",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "package as a new order, never a lower price). ⏎ 5. Never ",
-    "share one client's information with another."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/managing-director/playbooks/strategy-approval.md",
    "rules": 1,
    "kinds": "all",
    "words": [
     "must take. Done when the Account Manager can state them."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/managing-director/playbooks/tender-response.md",
-   "rules": 8,
-   "kinds": "all",
-   "words": [
-    "disqualify the bid. Do not ask anyone's network to \"put a ",
-    "word ⏎ accept the lost points; never cut it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75726,25 +74637,6 @@
     "- Five lines at most, in this order: result against goal; ",
     "the two main ⏎ - Written last; must stand alone if it is ",
     "the only page read."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/marketing-analyst/frameworks/list-health-and-deli",
-    "verability.md"
-   ],
-   "rules": 8,
-   "kinds": "all",
-   "words": [
-    "6. **Check the list itself** (duplicates, role addresses, ",
-    "never-engaged ⏎ - **Spam complaint rate:** below 0.10 per ",
-    "cent, and never 0.30 per cent"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76262,20 +75154,6 @@
    ]
   },
   {
-   "id": "skills/marketing-analyst/library/g7/social-influencer-lift.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "buyers who do not use them; report as a floor."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": [
     "skills/marketing-analyst/library/l7/bigquery-cost-and-sc",
     "hema.md"
@@ -76718,12 +75596,11 @@
   },
   {
    "id": "skills/marketing-analyst/sources.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "- supports: keep Postmaster spam rate below 0.10 per cent, ",
-    "never reach ⏎ - supports: ads shown in the UAE are ",
-    "returned only if about"
+    "- supports: ads shown in the UAE are returned only if ",
+    "about ⏎ quantiles (Garwood), coverage never below nominal"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76854,24 +75731,6 @@
     "reliably for anyone. Do not match the price: lead May with ",
     "the written ⏎ small account; nothing the client must react ",
     "to."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/marketing-strategist/examples/creator-programme-r",
-    "imal-roastery.md"
-   ],
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "Home brewers, 12,000 to 60,000 followers, at least 60 per ",
-    "cent of the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77239,21 +76098,6 @@
    ]
   },
   {
-   "id": "skills/marketing-strategist/frameworks/creator-programme.md",
-   "rules": 9,
-   "kinds": "all",
-   "words": [
-    "those hand-offs, do not draft them here. ⏎ rise faster ",
-    "than reach; use only when the plan needs a launch spike"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": [
     "skills/marketing-strategist/frameworks/crisis-and-compla",
     "int-response.md"
@@ -77314,25 +76158,6 @@
    "words": [
     "feed it. Never promise a citation. Load the ⏎ line, never ",
     "a promise of a citation."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/marketing-strategist/frameworks/events-and-sponso",
-    "rship.md"
-   ],
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "signs, pays and invites. The agent never contacts ",
-    "organisers, ⏎ date. Done when at least 60 per cent of the ",
-    "described audience"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77510,22 +76335,6 @@
    ]
   },
   {
-   "id": "skills/marketing-strategist/frameworks/meeting-craft.md",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "updates go in the app and by email. It never attends or ",
-    "lobbies. ⏎ grades: known, inferred, unknown. Never guess a ",
-    "person's motive as a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/marketing-strategist/frameworks/micro-business-plan.md",
    "rules": 3,
    "kinds": "all",
@@ -77562,12 +76371,11 @@
   },
   {
    "id": "skills/marketing-strategist/frameworks/named-rejections.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "[creator programme](creator-programme.md); do not pay ",
-    "them. ⏎ with stock of 200, a \"was\" price never charged ",
-    "[S62][S71]."
+    "with stock of 200, a \"was\" price never charged [S62][S71]. ",
+    "⏎ ## How to refuse"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78212,22 +77020,6 @@
    ]
   },
   {
-   "id": "skills/marketing-strategist/library/l3/abm.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "Decision rule: run ABM only if the target list is under ",
-    "about 500 ⏎ never only form fills. A meeting held is the ",
-    "first number that"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": [
     "skills/marketing-strategist/library/l3/behaviour-change-",
     "campaigns.md"
@@ -78236,40 +77028,6 @@
    "kinds": "all",
    "words": [
     "three, never all. ⏎ which the client must honour and fund."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/marketing-strategist/library/l3/loyalty-design.md",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "Decision rule: a scheme must pay for itself from behaviour ",
-    "it ⏎ reward and the liability before the launch, never ",
-    "after."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/marketing-strategist/library/l3/loyalty-reset-hay",
-    "at-bakeries.md"
-   ],
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "1. The job was never stated. Finance says 5 percent back ",
-    "at 100"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78300,22 +77058,6 @@
    "words": [
     "agency is cheaper than a hire at most firms. [judgment] ",
     "The client's"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/marketing-strategist/library/l3/pr-and-comms.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "8. **Limits in the UAE.** Rule: content shown to the ",
-    "public must meet ⏎ - Paid partnership: fits when reach ",
-    "must be certain; needs the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78725,21 +77467,6 @@
    ]
   },
   {
-   "id": "skills/marketing-strategist/playbooks/naming.md",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "lane has at least ten. ⏎ lawyer and the compliance owner, ",
-    "never for this agent"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/marketing-strategist/playbooks/objectives-kpi-tree.md",
    "rules": 7,
    "kinds": "all",
@@ -79118,7 +77845,7 @@
   },
   {
    "id": "skills/measurement/consent-and-privacy.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "4. Honour opt-outs in tracking audiences and server events ",
@@ -79484,7 +78211,7 @@
   },
   {
    "id": "skills/measurement/kpi-cost-revenue-retention.md",
-   "rules": 8,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "at least half of the pixels in view for one continuous ",
@@ -79826,7 +78553,7 @@
   },
   {
    "id": "skills/measurement/sources.md",
-   "rules": 28,
+   "rules": 27,
    "kinds": "all",
    "words": [
     "- supports: run at least a full week ⏎ - supports: 1/churn ",
@@ -81922,21 +80649,6 @@
    ]
   },
   {
-   "id": "skills/operations-manager/examples/margin-memo-ajman.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "above Sadaf's AED 30,000 limit we do not split it into two ",
-    "orders to"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/operations-manager/examples/questionnaire-tharwa.md",
    "rules": 3,
    "kinds": "all",
@@ -82465,8 +81177,8 @@
    "kinds": "all",
    "words": [
     "- `AP_ENCRYPTION_KEY`, `AP_JWT_SECRET` and ",
-    "`AP_POSTGRES_PASSWORD` must ⏎ Advice only: not a service ",
-    "we sell. Do not offer a client an automation"
+    "`AP_POSTGRES_PASSWORD` must ⏎ Do not offer a client an ",
+    "automation service; use this for the agency's own"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -83029,12 +81741,11 @@
   },
   {
    "id": "skills/performance-lead/frameworks/channel-roles.md",
-   "rules": 3,
+   "rules": 1,
    "kinds": "social-campaigns",
    "words": [
     "closing. Judge prospecting on blended revenue and lift, ",
-    "never on the ⏎ Creators and influencers (advice only until ",
-    "talent signs up; we do not"
+    "never on the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -83766,9 +82477,9 @@
    "rules": 3,
    "kinds": "social-campaigns",
    "words": [
-    "For reading a client's other contracts; not a service we ",
-    "sell. Never quote a ⏎ For reading a client's contract with ",
-    "another party; we never offer or"
+    "Never quote a fee, a percentage of media or a performance ",
+    "term to a client, and ⏎ For reading a client's contract ",
+    "with another party; we never offer or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -84222,8 +82933,8 @@
    "kinds": "social-campaigns",
    "words": [
     "- At most three decisions, each with: the change (from ",
-    "what to what, by ⏎ do this week (exact object, exact edit, ",
-    "due date), do not touch,"
+    "what to what, by ⏎ edit, due date), do not touch, report ",
+    "back (metric, day, format) and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -84250,7 +82961,7 @@
   },
   {
    "id": "skills/performance-lead/uae.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "social-campaigns",
    "words": [
     "and learning do not mix. ⏎ a seasonal index, shift hours ",
@@ -84297,7 +83008,7 @@
   },
   {
    "id": "skills/performance-lead/worked/tharwa-strategy-review.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-campaigns",
    "words": [
     "leads a month at no more than AED 900 each on AED 12,000 ",
@@ -84598,21 +83309,6 @@
    ]
   },
   {
-   "id": "skills/platform-specs/organic/creator-partnerships.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "user IDs, at most 2 [S37210] ⏎ - Code users: A code can be ",
-    "used by at most 2 partners at a time [S37211]"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/platform-specs/organic/facebook.md",
    "rules": 3,
    "kinds": "all",
@@ -84664,9 +83360,9 @@
    "rules": 8,
    "kinds": "all",
    "words": [
-    "`branded_content_sponsor_ids` (2 at most), ",
-    "`is_ai_generated` (not on ⏎ app. Never read \"no poll ",
-    "stickers\" as \"no polls at all\": a feed"
+    "`is_paid_partnership`, `branded_content_sponsor_ids` (2 at ",
+    "most), ⏎ app. Never read \"no poll stickers\" as \"no polls ",
+    "at all\": a feed"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -84742,9 +83438,9 @@
    "rules": 9,
    "kinds": "all",
    "words": [
-    "We do not answer client WhatsApp chats: an ad sends people ",
-    "to the ⏎ - Quick replies: up to 10; group them together, ",
-    "never between other"
+    "We run no WhatsApp campaigns or templates. We do not ",
+    "answer client WhatsApp ⏎ - Quick replies: up to 10; group ",
+    "them together, never between other"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86429,25 +85125,6 @@
    ]
   },
   {
-   "id": [
-    "skills/ppc-specialist/playbooks/creator-spark-partnershi",
-    "p-ads.md"
-   ],
-   "rules": 8,
-   "kinds": "social-campaigns",
-   "words": [
-    "The agent never asks for a login ([SKILL](../SKILL.md)). ⏎ ",
-    "the number must show on the creator's accounts before any ",
-    "ad is"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/ppc-specialist/playbooks/demand-gen-youtube.md",
    "rules": 3,
    "kinds": "social-campaigns",
@@ -87203,7 +85880,7 @@
     "skills/project-manager/frameworks/marketing-dependency-c",
     "hains.md"
    ],
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "need; never invent links from nothing. The order of ",
@@ -87225,22 +85902,6 @@
     "Rule: do not run Scrum ceremonies for a team of one agent ",
     "and one ⏎ guide: the daily scrum is a 15-minute event; ",
     "planning is at most eight"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/project-manager/frameworks/person-in-the-room-routes.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "seen, mark \"unknown\" and ask. Do not guess hall rules. ⏎ ",
-    "(commercial basics, named in plain text); you never ",
-    "propose a price to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87314,21 +85975,6 @@
    ]
   },
   {
-   "id": "skills/project-manager/frameworks/run-sheet-and-venue-file.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "never typed into the sheet. Method: start at the ",
-    "hand-back, subtract"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/project-manager/frameworks/status-and-alerts.md",
    "rules": 5,
    "kinds": "all",
@@ -87382,37 +86028,6 @@
     "only when the audience is not obvious. For marketing work ",
     "a plainer ⏎ Trap: an item called \"social media\" or \"SEO\". ",
     "It never finishes and"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/project-manager/library/g10/event-delivery.md",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "TAMM platform; an event with speakers is submitted at ",
-    "least five ⏎ document; copy requirements, never summarise ",
-    "from memory."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/project-manager/library/g10/g10-event-rimal.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "TAMM at least five working days before [S6501]; the plan ",
-    "uses 10."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87476,21 +86091,6 @@
     "each to a deliverable the client can see, never to a date ",
     "alone. ⏎ the client's card: never through us, never with a ",
     "margin."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/project-manager/library/g10/production-coordination.md",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "view: what must be true before the shoot, what the shoot ",
-    "unlocks, and ⏎ length and crew rules; ask, do not assume."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87736,22 +86336,6 @@
     "voice and takes the sheet back to the client; you never ",
     "contact the ⏎ each; the answer is logged with the name and ",
     "date. Never choose"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/project-manager/playbooks/creator-waves.md",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "5. **Gate between waves.** Wave two starts only when: ",
-    "every wave-one ⏎ - Wave one underperforms on a small ",
-    "count: do not change wave two on"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88007,22 +86591,6 @@
     "is signed by its signatory, never by an agent. The Account ",
     "Manager ⏎ 6. **Recommend, do not order.** One note: ",
     "recommended supplier, why,"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/project-manager/playbooks/tender-costing.md",
-   "rules": 9,
-   "kinds": "all",
-   "words": [
-    "client. You never contact the issuer. The proposal's ",
-    "wording is the ⏎ retention [S24]. Do not price what you ",
-    "have not read."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88316,21 +86884,6 @@
     "3. sah-f3 price contrast 3.4 to 1: raise to at least 4.5 ",
     "to 1. ⏎ Stands: cards 1 and 2, the English story. Do not ",
     "reopen them."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/quality-reviewer/examples/wahat-cinema-review.md",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "change: refuse the attempt. ⏎ it fails the cause goes to ",
-    "the film editor to change the shot, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89504,22 +88057,6 @@
    ]
   },
   {
-   "id": "skills/quality-reviewer/playbooks/review-cinema-frames.md",
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "`return`, never \"fail with a fix\". Faults go by timecode, ",
-    "frame ⏎ number, cause and owner. You do not trim, regrade, ",
-    "re-prompt or"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/quality-reviewer/playbooks/review-design-deliverable.md",
    "rules": 7,
    "kinds": "all",
@@ -89622,21 +88159,6 @@
     "Any verdict of `refuse` on an attempt, `return` on a plan, ",
     "design ⏎ 1. Write the five parts in one block, no more ",
     "than eight lines."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/quality-reviewer/scripts/creator-price.mjs",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// margin is price x 0.2. Never x 5. Shoot: lines + 20 per ",
-    "cent."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89977,7 +88499,7 @@
   },
   {
    "id": "skills/scrapecreators/recipes-community.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "1. Do not trust a score on short Arabic or mixed-language ",
@@ -92516,22 +91038,6 @@
    ]
   },
   {
-   "id": "skills/social-media-manager/frameworks/creator-scoring.md",
-   "rules": 3,
-   "kinds": "social-content",
-   "words": [
-    "candidates and to decide whether to approach them. Do not ",
-    "use ⏎ follower count alone, and do not skip vetting for a ",
-    "creator the client"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/social-media-manager/frameworks/crisis-severity.md",
    "rules": 5,
    "kinds": "social-content",
@@ -92631,7 +91137,7 @@
   },
   {
    "id": "skills/social-media-manager/frameworks/launch-sequence.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "social-content",
    "words": [
     "date beside each; a holiday moves the date, never the ",
@@ -93003,25 +91509,6 @@
    ]
   },
   {
-   "id": [
-    "skills/social-media-manager/library/f3/facebook-groups-a",
-    "nd-events.md"
-   ],
-   "rules": 5,
-   "kinds": "social-content",
-   "words": [
-    "Do not open a Group for a client that only broadcasts: a ",
-    "Page does ⏎ 1. **Rule.** Every criterion in a rule must be ",
-    "met before it fires."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/social-media-manager/library/f3/humour-and-memes.md",
    "rules": 7,
    "kinds": "social-content",
@@ -93107,21 +91594,6 @@
    ]
   },
   {
-   "id": "skills/social-media-manager/library/f3/snap-lenses.md",
-   "rules": 6,
-   "kinds": "social-content",
-   "words": [
-    "Do not commission a Lens for a message that is a claim; a ",
-    "Lens that ⏎ - Memory: at most 150 MB RAM in Snapchat."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/social-media-manager/library/f3/story-arcs.md",
    "rules": 6,
    "kinds": "social-content",
@@ -93129,40 +91601,6 @@
     "Use when a post must make someone feel or remember, not ",
     "only learn: ⏎ an origin, a transformation, a customer, a ",
     "launch. Do not wrap a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/social-media-manager/library/f3/tiktok-shop-and-live.md",
-   "rules": 2,
-   "kinds": "social-content",
-   "words": [
-    "agent never promises it. [S5303] Do not use LIVE for a ",
-    "regulated ⏎ moderation). Never one person doing both."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/social-media-manager/library/j2/ambassador-progra",
-    "mmes.md"
-   ],
-   "rules": 3,
-   "kinds": "social-content",
-   "words": [
-    "in use. Do not use for a one-off launch (hire creators per ",
-    "campaign) or a ⏎ 3. **Brief, do not script.** A monthly ",
-    "theme and two assets to show; the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -93188,58 +91626,8 @@
    ]
   },
   {
-   "id": "skills/social-media-manager/library/j2/creator-contracts.md",
-   "rules": 3,
-   "kinds": "social-content",
-   "words": [
-    "Use at every paid or gifted deal. Do not use for a creator ",
-    "who is only tagged ⏎ ## Platform mechanics each clause ",
-    "must match (read 2026-12-14)"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/social-media-manager/library/j2/creator-deal-haya",
-    "t-clinic.md"
-   ],
-   "rules": 1,
-   "kinds": "social-content",
-   "words": [
-    "contract must also match platform mechanics: the paid ",
-    "partnership"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/social-media-manager/library/j2/creator-roi.md",
-   "rules": 3,
-   "kinds": "social-content",
-   "words": [
-    "Use at the end of every creator campaign and in the ",
-    "quarterly review. Do not ⏎ appear in a report as a context ",
-    "line, never as the headline."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/social-media-manager/library/j2/distinctive-assets.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "social-content",
    "words": [
     "agency joins, and before a refresh. Do not use it to ",
@@ -93276,41 +91664,6 @@
     "Use when a client or a trend watch names a new platform or ",
     "feature. Do not ⏎ Score each pass, partly or fail. Enter ",
     "only with at least four passes and no"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/social-media-manager/library/j2/partnership-ads-s",
-    "teps.md"
-   ],
-   "rules": 4,
-   "kinds": "social-content",
-   "words": [
-    "Use when a creator post performs and the contract grants ",
-    "paid use. Do not use ⏎ sparked, each ad account supports ",
-    "up to 10,000 Spark Ads, and a post must be"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/social-media-manager/library/j2/rate-cards.md",
-   "rules": 2,
-   "kinds": "social-content",
-   "words": [
-    "card for its ambassadors. Do not use it to promise a price ",
-    "to a client before ⏎ - A creator whose post must carry the ",
-    "brand's approved tag adds"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -93453,25 +91806,6 @@
   },
   {
    "id": [
-    "skills/social-media-manager/library/m6/live-settings-and",
-    "-encoders.md"
-   ],
-   "rules": 9,
-   "kinds": "social-content",
-   "words": [
-    "an event, a panel. Do not use it for a casual phone live; ",
-    "the app sets ⏎ Rule: run a speed test and keep the upload ",
-    "bitrate at no more than the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
     "skills/social-media-manager/library/m6/mobile-editing-an",
     "d-link-tools.md"
    ],
@@ -93562,22 +91896,6 @@
     "1. List candidates: posts at least 1.5 times the job ",
     "median after ⏎ A service that can only take so many jobs ",
     "must stop buying demand"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/social-media-manager/playbooks/brand-collaborations.md",
-   "rules": 4,
-   "kinds": "social-content",
-   "words": [
-    "1. Run the partner-fit test; the partner must pass all ",
-    "four. Done ⏎ posts do not work with scheduled content; ",
-    "publish live. [S145]"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -93729,22 +92047,6 @@
    ]
   },
   {
-   "id": "skills/social-media-manager/playbooks/creator-collaboration.md",
-   "rules": 6,
-   "kinds": "social-content",
-   "words": [
-    "A campaign needs reach or trust beyond the client's ",
-    "audience. Never ⏎ for a regulated claim without client ",
-    "approval; never without a permit check."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/social-media-manager/playbooks/crisis.md",
    "rules": 12,
    "kinds": "social-content",
@@ -93762,7 +92064,7 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/direct-the-video.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content",
    "words": [
     "agents do not run; the film-editor agent cuts with the ",
@@ -93847,41 +92149,6 @@
    ]
   },
   {
-   "id": [
-    "skills/social-media-manager/playbooks/live-and-event-cov",
-    "erage.md"
-   ],
-   "rules": 3,
-   "kinds": "social-content",
-   "words": [
-    "speakers, crowd, details, quotes), three must-have people, ",
-    "the ⏎ Sum 6,500. Spend shifts only when the contingency ",
-    "allows; a boost"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/social-media-manager/playbooks/live-selling-show.md",
-   "rules": 7,
-   "kinds": "social-content",
-   "words": [
-    "link, a code or a WhatsApp order, never an in-stream buy ",
-    "button. ⏎ in-stream cart. [S151] Recheck the list on the ",
-    "day; never promise a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/social-media-manager/playbooks/monthly-calendar.md",
    "rules": 5,
    "kinds": "social-content",
@@ -93889,22 +92156,6 @@
     "the calendar and ask through the Account Manager, never ",
     "guess a count. Set ⏎ publication [judgment]. The first ",
     "publishing day is at least 5 UAE"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/social-media-manager/playbooks/on-camera-direction.md",
-   "rules": 7,
-   "kinds": "social-content",
-   "words": [
-    "- A generated presenter: only if the app's tools allow it, ",
-    "labelled, ⏎ never as a real doctor, patient or staff ",
-    "member (see"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94071,22 +92322,6 @@
    ]
   },
   {
-   "id": "skills/social-media-manager/playbooks/platform-whatsapp.md",
-   "rules": 3,
-   "kinds": "social-content",
-   "words": [
-    "3. Do not mix customer support into the Channel; use the ",
-    "business ⏎ inside the free allowance; send a template only ",
-    "when the window has"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/social-media-manager/playbooks/platform-x.md",
    "rules": 5,
    "kinds": "social-content",
@@ -94139,7 +92374,7 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/profile-and-search.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content",
    "words": [
     "Do not claim awards or numbers you cannot show. ⏎ ",

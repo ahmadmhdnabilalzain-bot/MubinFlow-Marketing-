@@ -22,21 +22,21 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 1058 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 1024 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4597 sources, 25410 KB.
+4498 sources, 24921 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 213 KB |
-| craft | 1564 | 10138 KB |
+| craft | 1536 | 9937 KB |
 | taste | 77 | 230 KB |
-| studies | 2600 | 13035 KB |
-| review-bar | 283 | 1497 KB |
-| order-steps | 44 | 296 KB |
+| studies | 2531 | 12761 KB |
+| review-bar | 281 | 1484 KB |
+| order-steps | 44 | 295 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -47,14 +47,14 @@ Ingest journal: 1058 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1758 sources (10466 KB) are common to every service and copied into this one;
-2472 (12943 KB) are shared with some services; 367 (2008 KB) are this
+1692 sources (10153 KB) are common to every service and copied into this one;
+2469 (12919 KB) are shared with some services; 337 (1856 KB) are this
 service's own.
-- skills/measurement/sources.md (123 KB)
+- skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (99 KB)
+- skills/compliance/sources.md (97 KB)
 - skills/copywriter/sources.md (72 KB)
-- skills/quality-reviewer/sources.md (67 KB)
+- skills/quality-reviewer/sources.md (66 KB)
 
 ## How an agent uses it
 
@@ -68,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 385 KB | 98508 |
-| review | 233 KB | 59602 |
+| make | 381 KB | 97538 |
+| review | 233 KB | 59521 |
 | plan | 191 KB | 48965 |
-| study | 526 KB | 134613 |
+| study | 517 KB | 132235 |
 | all | 186 KB | 47556 |
 
 - make opens: rules, craft, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 292434 | 73109 |
+| stable door prefix (cached) | 292069 | 73017 |
 | pack list after it | 429 | 107 |
 
 By size, 91.4 per cent of a call is the stable prefix, which a warm call reads

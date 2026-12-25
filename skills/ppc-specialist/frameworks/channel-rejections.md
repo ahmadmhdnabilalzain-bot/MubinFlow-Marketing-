@@ -23,7 +23,7 @@ to it.
   has no permit on file, the post hides the partnership label, or the
   agreement lacks paid-use terms [S819]. Free gifts count as promotion.
 - Offer: the content team's own piece or the client's own footage. We sell no
-  creator work until talent has signed up.
+  creator work.
 
 ## R3. A second account to get round a suspension or a policy
 

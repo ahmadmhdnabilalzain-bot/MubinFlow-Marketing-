@@ -217,9 +217,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "packages/engine/tests/marketing/proposal.test.ts: talent at x 1.2",
-      "skills/quality-reviewer/scripts/creator-price.test.mjs",
-      "tools/prices.test.mjs: a talent line is price x 1.2"
+      "packages/engine/tests/marketing/proposal.test.ts: talent at x 1.2"
     ]
   },
   {

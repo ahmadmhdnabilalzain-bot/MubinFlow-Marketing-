@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"cfab822b02",
+   "hash":"39b2c49fba",
    "tags":[
-   "read","claims","rules","client","data","media","client's","answer"
+   "read","claims","rules","client","data","media","client's","content"
   ],"sections":[
    [14,1,"Compliance (shared pack)"],
    [24,2,"Words to route on"],
-   [52,2,"How to use it"],
-   [59,2,"Operating principles"],
-   [78,2,"Definition of done"],
-   [89,2,"Router"],
-   [239,2,"Escalation"]
+   [50,2,"How to use it"],
+   [57,2,"Operating principles"],
+   [76,2,"Definition of done"],
+   [87,2,"Router"],
+   [231,2,"Escalation"]
   ]},
   {"file":
    "ads-in-ai-answers.md",
@@ -352,34 +352,24 @@
    [205,2,"Choosing"]
   ]},
   {"file":
-   "electronic-marketing-choosing.md",
-   "hash":"4a7eff3e29",
-   "tags":[
-   "consent","section","calls","picks","channel","record","rules","send"
-  ],"sections":[
-   [3,1,"Electronic marketing: choosing the channel and the send"],
-   [12,2,"Choosing"],
-   [44,2,"Traps"]
-  ]},
-  {"file":
    "electronic-marketing.md",
-   "hash":"cc18f4e899",
+   "hash":"56720a31be",
    "tags":[
-   "marketing","calls","number","consent","text","sending","senders",
-   "messages"
+   "marketing","calls","number","consent","text","sending","messages",
+   "senders"
   ],"sections":[
    [3,1,"Electronic marketing: SMS, calls, email, WhatsApp"],
-   [11,2,"1. Which instrument applies (check in this order)"],
-   [32,2,"2. Telemarketing rules (Cabinet Resolution 56 of 2024)"],
-   [68,2,"3. The Do Not Call Registry"],
-   [81,2,"4. SMS: what TDRA says, and what it leaves to the telcos"],
-   [170,2,"5. Email"],
-   [200,2,"6. WhatsApp Business messaging as applied in the UAE"],
-   [221,2,"6b. WhatsApp platform changes (read 2026-12-10)"],
-   [259,2,"7. Evidence to keep (opt-in file)"],
-   [268,2,"8. When a complaint or regulator query arrives"],
-   [277,2,"9. Hold the item and ask the client in writing"],
-   [285,2,"10. Worked example: Rimal Roastery (fictional)"]
+   [9,2,"1. Which instrument applies (check in this order)"],
+   [30,2,"2. Telemarketing rules (Cabinet Resolution 56 of 2024)"],
+   [66,2,"3. The Do Not Call Registry"],
+   [79,2,"4. SMS: what TDRA says, and what it leaves to the telcos"],
+   [162,2,"5. Email"],
+   [192,2,"6. WhatsApp Business messaging as applied in the UAE"],
+   [213,2,"6b. WhatsApp platform changes (read 2026-12-10)"],
+   [251,2,"7. Evidence to keep (opt-in file)"],
+   [260,2,"8. When a complaint or regulator query arrives"],
+   [269,2,"9. Hold the item and ask the client in writing"],
+   [277,2,"10. Worked example: Rimal Roastery (fictional)"]
   ]},
   {"file":
    "financial-promotion-regimes.md",
@@ -911,25 +901,8 @@
    [196,2,"Choosing"]
   ]},
   {"file":
-   "sms-sender-ids-and-opt-out.md",
-   "hash":"488b593da2",
-   "tags":[
-   "consent","operator","text","marketing","sending","number","sender",
-   "policy"
-  ],"sections":[
-   [3,1,"Marketing SMS: sender IDs, opt-out and the sending wind…"],
-   [17,2,"1. The rules in one list"],
-   [58,2,"2. What counts as marketing"],
-   [65,2,"3. The two clocks for a client text"],
-   [74,2,"4. Sender ID registration (operator rules)"],
-   [130,2,"5. The consent file the operator takes"],
-   [149,2,"6. Blocking codes and complaints"],
-   [163,2,"7. Caller name on calls (Kashif)"],
-   [173,2,"8. Traps and one example"]
-  ]},
-  {"file":
    "sources.md",
-   "hash":"6bfa48c23a",
+   "hash":"46d407f6ea",
    "tags":[
    "published","https","publisher","retrieved","supports","title","tier",
    "media"
@@ -1159,37 +1132,33 @@
    [2109,2,"S30606"],
    [2121,2,"S30607"],
    [2131,2,"S30610"],
-   [2142,2,"S30800"],
-   [2155,2,"S30801"],
-   [2167,2,"S30802"],
-   [2178,2,"S30803"],
-   [2189,2,"S30804"],
-   [2201,2,"S30805"],
-   [2211,2,"S30806"],
-   [2222,2,"S30807"],
-   [2232,2,"S30808"],
-   [2242,2,"S30809"],
-   [2252,2,"S30810"],
-   [2262,2,"S30811"],
-   [2272,2,"S30812"],
-   [2283,2,"S30813"],
-   [2294,2,"S30814"],
-   [2305,2,"S30815"],
-   [2314,2,"S30816"],
-   [2325,2,"S30817"],
-   [2336,2,"S37100"],
-   [2350,2,"S37101"],
-   [2361,2,"S37102"],
-   [2373,2,"S39300"],
-   [2397,2,"S39301"],
-   [2426,2,"S39302"],
-   [2471,2,"S39303"],
-   [2484,2,"S39304"],
-   [2495,2,"S39305"],
-   [2506,2,"S39306"],
-   [2515,2,"S39307"],
-   [2524,2,"S39308"],
-   [2533,2,"S39309"]
+   [2142,2,"S30804"],
+   [2154,2,"S30805"],
+   [2164,2,"S30806"],
+   [2175,2,"S30807"],
+   [2185,2,"S30808"],
+   [2195,2,"S30809"],
+   [2205,2,"S30810"],
+   [2215,2,"S30811"],
+   [2225,2,"S30812"],
+   [2236,2,"S30813"],
+   [2247,2,"S30814"],
+   [2258,2,"S30815"],
+   [2267,2,"S30816"],
+   [2278,2,"S30817"],
+   [2289,2,"S37100"],
+   [2303,2,"S37101"],
+   [2314,2,"S37102"],
+   [2326,2,"S39300"],
+   [2350,2,"S39301"],
+   [2379,2,"S39302"],
+   [2424,2,"S39303"],
+   [2437,2,"S39304"],
+   [2448,2,"S39305"],
+   [2459,2,"S39306"],
+   [2468,2,"S39307"],
+   [2477,2,"S39308"],
+   [2486,2,"S39309"]
   ]},
   {"file":
    "stop-rules.md",

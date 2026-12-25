@@ -1,8 +1,8 @@
 # WhatsApp: templates, media, Status and Channels
 
-Advice only for campaigns and templates: not a service we sell.
-We do not answer client WhatsApp chats: an ad sends people to the
-client's WhatsApp or booking link and the client replies.
+We run no WhatsApp campaigns or templates. We do not answer client WhatsApp
+chats: an ad sends people to the client's WhatsApp or booking link and the
+client replies.
 
 Verified: 2026-12-14 (messaging limits, per-user cap, pricing and
 sunset dates re-read 2026-12-10)

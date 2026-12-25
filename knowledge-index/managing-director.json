@@ -2,25 +2,25 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"99285227ed",
+   "hash":"21ce961e34",
    "tags":[
-   "frameworks","playbook","agency","client","read","price","pricing",
-   "checklist"
+   "frameworks","playbook","agency","client","read","price","checklist",
+   "pricing"
   ],"sections":[
    [14,1,"Managing Director"],
    [16,2,"Role in brief"],
    [24,2,"Task words, then file"],
-   [88,2,"Operating principles"],
-   [111,2,"Definition of done"],
-   [116,2,"Acting alone"],
-   [140,2,"Escalation"],
-   [151,2,"Router"],
-   [152,3,"Playbooks"],
-   [171,3,"Frameworks"],
-   [194,3,"Templates"],
-   [196,3,"Examples"],
-   [202,3,"Checklists"],
-   [211,3,"Reference"]
+   [80,2,"Operating principles"],
+   [103,2,"Definition of done"],
+   [108,2,"Acting alone"],
+   [132,2,"Escalation"],
+   [142,2,"Router"],
+   [143,3,"Playbooks"],
+   [160,3,"Frameworks"],
+   [180,3,"Templates"],
+   [182,3,"Examples"],
+   [186,3,"Checklists"],
+   [195,3,"Reference"]
   ]},
   {"file":
    "g12-index.md",
@@ -35,21 +35,21 @@
   ]},
   {"file":
    "g3-index.md",
-   "hash":"22cc3e1be7",
+   "hash":"62f76befde",
    "tags":[
-   "frameworks","negotiation","contracts","costing","price","agency's",
-   "buyers","checked"
+   "frameworks","contracts","costing","price","agency's","checked",
+   "client","discount"
   ],"sections":[
    [1,1,"G3 index: contracts, negotiation and the legal route"],
    [14,2,"Start here"],
-   [22,2,"Methods"],
-   [44,2,"Shared"]
+   [20,2,"Methods"],
+   [40,2,"Shared"]
   ]},
   {"file":
    "sources.md",
-   "hash":"9316372833",
+   "hash":"3d57e1b6a8",
    "tags":[
-   "supports","tier","publisher","title","https","published","retrieved",
+   "supports","tier","https","published","publisher","retrieved","title",
    "google"
   ],"sections":[
    [1,1,"Sources"],
@@ -60,146 +60,141 @@
    [34,2,"S5"],
    [42,2,"S6"],
    [50,2,"S7"],
-   [58,2,"S8"],
-   [66,2,"S9"],
-   [74,2,"S10"],
-   [82,2,"S11"],
-   [90,2,"S12"],
-   [98,2,"S13"],
-   [106,2,"S14"],
-   [114,2,"S15"],
-   [122,2,"S16"],
-   [130,2,"S17"],
-   [138,2,"S18"],
-   [146,2,"S19"],
-   [154,2,"S20"],
-   [162,2,"S21"],
-   [170,2,"S22"],
-   [179,2,"S24"],
-   [187,2,"S25"],
-   [195,2,"S26"],
-   [203,2,"S28"],
-   [211,2,"S29"],
-   [219,2,"S30"],
-   [227,2,"S31"],
-   [235,2,"S32"],
-   [243,2,"S33"],
-   [251,2,"S34"],
-   [259,2,"S35"],
-   [267,2,"S36"],
-   [275,2,"S37"],
-   [283,2,"S38"],
-   [291,2,"S39"],
-   [300,2,"S42"],
-   [308,2,"S43"],
-   [316,2,"S44"],
-   [324,2,"S45"],
-   [332,2,"S46"],
-   [340,2,"S47"],
-   [348,2,"S48"],
-   [356,2,"S49"],
-   [364,2,"S50"],
-   [372,2,"S51"],
-   [380,2,"S52"],
-   [388,2,"S53"],
-   [396,2,"S54"],
-   [404,2,"S55"],
-   [412,2,"S56"],
-   [420,2,"S58"],
-   [428,2,"S59"],
-   [436,2,"S60"],
-   [444,2,"S61"],
-   [452,2,"S62"],
-   [460,2,"S63"],
-   [469,2,"S64"],
-   [480,2,"S65"],
-   [489,2,"S67"],
-   [498,2,"S68"],
-   [507,2,"S70"],
-   [518,2,"S71"],
-   [527,2,"S72"],
-   [536,2,"S5800"],
-   [546,2,"S5801"],
-   [558,2,"S5802"],
-   [569,2,"S5803"],
-   [578,2,"S5804"],
-   [592,2,"S5805"],
-   [602,2,"S5806"],
-   [610,2,"S5807"],
-   [619,2,"S5808"],
-   [628,2,"S5809"],
-   [638,2,"S5810"],
-   [647,2,"S5811"],
-   [658,2,"S5812"],
-   [668,2,"S5813"],
-   [677,2,"S5814"],
-   [686,2,"S5815"],
-   [695,2,"S5816"],
-   [704,2,"S5817"],
-   [713,2,"S5818"],
-   [722,2,"S5819"],
-   [731,2,"S5820"],
-   [740,2,"S5822"],
-   [750,2,"S5823"],
-   [759,2,"S6700"],
-   [769,2,"S6701"],
-   [780,2,"S6702"],
-   [790,2,"S6703"],
-   [799,2,"S6712"],
-   [807,2,"S6713"],
-   [815,2,"S6714"],
-   [825,2,"S8805"],
-   [835,2,"S9412"],
-   [844,2,"S9414"],
-   [853,2,"S9415"],
-   [863,2,"S9416"],
-   [872,2,"S10300"],
-   [880,2,"S10301"],
-   [888,2,"S10302"],
-   [897,2,"S10303"],
-   [905,2,"S10304"],
-   [914,2,"S10305"],
-   [922,2,"S10306"],
-   [931,2,"S10307"],
-   [939,2,"S10308"],
-   [948,2,"S10309"],
-   [957,2,"S10310"],
-   [966,2,"S10311"],
-   [974,2,"S10312"],
-   [982,2,"S10313"],
-   [990,2,"S10314"],
-   [998,2,"S10315"],
-   [1006,2,"S10316"],
-   [1015,2,"S10317"],
-   [1023,2,"S10320"],
-   [1031,2,"S10321"],
-   [1039,2,"S10322"],
-   [1047,2,"S10340"],
-   [1055,2,"S10343"],
-   [1063,2,"S10346"],
-   [1071,2,"S10349"],
-   [1079,2,"S10360"],
-   [1087,2,"S10362"],
-   [1095,2,"S10364"],
-   [1103,2,"S10367"],
-   [1111,2,"S10369"],
-   [1119,2,"S10372"],
-   [1127,2,"S13600"],
-   [1135,2,"S13601"],
-   [1143,2,"S13611"],
-   [1152,2,"S15500"],
-   [1161,2,"S15501"],
-   [1170,2,"S15502"],
-   [1179,2,"S15503"],
-   [1188,2,"S15504"],
-   [1196,2,"S30600"],
-   [1208,2,"S30601"],
-   [1220,2,"S30603"],
-   [1229,2,"S30605"],
-   [1238,2,"S30606"],
-   [1250,2,"S30608"],
-   [1260,2,"S30609"],
-   [1269,2,"S30607"]
+   [58,2,"S9"],
+   [66,2,"S10"],
+   [74,2,"S11"],
+   [82,2,"S12"],
+   [90,2,"S13"],
+   [98,2,"S14"],
+   [106,2,"S15"],
+   [114,2,"S16"],
+   [122,2,"S17"],
+   [130,2,"S18"],
+   [138,2,"S19"],
+   [146,2,"S20"],
+   [154,2,"S21"],
+   [162,2,"S22"],
+   [171,2,"S24"],
+   [179,2,"S25"],
+   [187,2,"S26"],
+   [195,2,"S28"],
+   [203,2,"S29"],
+   [211,2,"S30"],
+   [219,2,"S31"],
+   [227,2,"S32"],
+   [235,2,"S33"],
+   [243,2,"S34"],
+   [251,2,"S35"],
+   [259,2,"S36"],
+   [267,2,"S37"],
+   [275,2,"S42"],
+   [283,2,"S44"],
+   [291,2,"S45"],
+   [299,2,"S46"],
+   [307,2,"S47"],
+   [315,2,"S48"],
+   [323,2,"S49"],
+   [331,2,"S50"],
+   [339,2,"S51"],
+   [347,2,"S52"],
+   [355,2,"S53"],
+   [363,2,"S54"],
+   [371,2,"S55"],
+   [379,2,"S56"],
+   [387,2,"S58"],
+   [395,2,"S59"],
+   [403,2,"S60"],
+   [411,2,"S61"],
+   [419,2,"S62"],
+   [427,2,"S63"],
+   [436,2,"S64"],
+   [447,2,"S65"],
+   [456,2,"S67"],
+   [465,2,"S68"],
+   [474,2,"S70"],
+   [485,2,"S71"],
+   [494,2,"S72"],
+   [503,2,"S5800"],
+   [513,2,"S5801"],
+   [525,2,"S5802"],
+   [536,2,"S5803"],
+   [545,2,"S5804"],
+   [559,2,"S5805"],
+   [569,2,"S5806"],
+   [577,2,"S5807"],
+   [586,2,"S5808"],
+   [595,2,"S5809"],
+   [605,2,"S5810"],
+   [614,2,"S5811"],
+   [625,2,"S5812"],
+   [635,2,"S5813"],
+   [644,2,"S5814"],
+   [653,2,"S5815"],
+   [662,2,"S5816"],
+   [671,2,"S5817"],
+   [680,2,"S5818"],
+   [689,2,"S5819"],
+   [698,2,"S5822"],
+   [708,2,"S5823"],
+   [717,2,"S6700"],
+   [727,2,"S6701"],
+   [738,2,"S6702"],
+   [748,2,"S6703"],
+   [757,2,"S6712"],
+   [765,2,"S6713"],
+   [773,2,"S6714"],
+   [783,2,"S8805"],
+   [793,2,"S9412"],
+   [802,2,"S9414"],
+   [811,2,"S9415"],
+   [821,2,"S9416"],
+   [830,2,"S10300"],
+   [838,2,"S10301"],
+   [846,2,"S10302"],
+   [855,2,"S10303"],
+   [863,2,"S10304"],
+   [872,2,"S10305"],
+   [880,2,"S10306"],
+   [889,2,"S10307"],
+   [897,2,"S10308"],
+   [906,2,"S10309"],
+   [915,2,"S10310"],
+   [924,2,"S10311"],
+   [932,2,"S10312"],
+   [940,2,"S10313"],
+   [948,2,"S10314"],
+   [956,2,"S10315"],
+   [964,2,"S10316"],
+   [973,2,"S10317"],
+   [981,2,"S10320"],
+   [989,2,"S10321"],
+   [997,2,"S10322"],
+   [1005,2,"S10340"],
+   [1013,2,"S10343"],
+   [1021,2,"S10346"],
+   [1029,2,"S10349"],
+   [1037,2,"S10360"],
+   [1045,2,"S10362"],
+   [1053,2,"S10364"],
+   [1061,2,"S10367"],
+   [1069,2,"S10369"],
+   [1077,2,"S10372"],
+   [1085,2,"S13600"],
+   [1093,2,"S13601"],
+   [1101,2,"S13611"],
+   [1110,2,"S15500"],
+   [1119,2,"S15501"],
+   [1128,2,"S15502"],
+   [1137,2,"S15503"],
+   [1146,2,"S15504"],
+   [1154,2,"S30600"],
+   [1166,2,"S30601"],
+   [1178,2,"S30603"],
+   [1187,2,"S30605"],
+   [1196,2,"S30606"],
+   [1208,2,"S30608"],
+   [1218,2,"S30609"],
+   [1227,2,"S30607"]
   ]},
   {"file":
    "tools.md",
@@ -218,19 +213,19 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"163554bc37",
+   "hash":"6481b4345e",
    "tags":[
-   "dubai","licence","work","compliance","agency","client","confirm",
+   "dubai","licence","compliance","work","agency","client","confirm",
    "days"
   ],"sections":[
    [1,1,"UAE angle for the Managing Director"],
    [10,2,"Entity and licence"],
-   [32,2,"VAT and pricing"],
-   [61,2,"Corporate tax"],
-   [71,2,"Payment and contracting"],
-   [84,2,"Government-linked clients"],
-   [107,2,"Calendar"],
-   [121,2,"Work outside the UAE"]
+   [31,2,"VAT and pricing"],
+   [60,2,"Corporate tax"],
+   [70,2,"Payment and contracting"],
+   [83,2,"Government-linked clients"],
+   [106,2,"Calendar"],
+   [120,2,"Work outside the UAE"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -251,14 +246,14 @@
   ]},
   {"file":
    "plan-and-field-work-checks.md",
-   "hash":"bf417a0e3d",
+   "hash":"52bbb525f7",
    "tags":[
-   "lines","shoot","client","price","business","client's","costed","date"
+   "client","line","business","client's","asked","format","package",
+   "plan"
   ],"sections":[
-   [1,1,"Checks: the plan fits the business, and the field work …"],
-   [10,2,"Fit to the business"],
-   [21,2,"Media source"],
-   [29,2,"Field-work lines (the rules set)"]
+   [1,1,"Checks: the plan fits the business"],
+   [7,2,"Fit to the business"],
+   [18,2,"Media source"]
   ]},
   {"file":
    "sign-off-checks.md",
@@ -327,32 +322,8 @@
    [20,2,"Reply to Faisal (sent within two working days)"]
   ]},
   {"file":
-   "field-work-signoff-case.md",
-   "hash":"d1bcf63561",
-   "tags":[
-   "sources","shoots","checks","line","piece","plan","signs","three"
-  ],"sections":[
-   [1,1,"Example: sign-off of a plan with field work (invented c…"],
-   [7,2,"Mina Grill: returned, then signed"],
-   [21,2,"Zahra Jewels: the sanity check"],
-   [28,2,"Jabal Accounting: a clear request"]
-  ]},
-  {"file":
-   "msa-negotiation-case.md",
-   "hash":"5ca8515379",
-   "tags":[
-   "month","payment","days","clinics","step","accepted","clinic's","data"
-  ],"sections":[
-   [1,1,"Example: an enterprise paper answered (fictional)"],
-   [16,2,"The clause table (step 1)"],
-   [36,2,"The trades (steps 4 and 5)"],
-   [58,2,"Data schedule (step 6)"],
-   [66,2,"The reply (step 7), sent the same day"],
-   [77,2,"Memo end (step 9)"]
-  ]},
-  {"file":
    "positioning-and-catalogue-case.md",
-   "hash":"3b4ccec2b8",
+   "hash":"fab1bf6633",
    "tags":[
    "clients","brand","line","content","four","social","wins","below"
   ],"sections":[
@@ -361,18 +332,7 @@
    [31,2,"Reading"],
    [42,2,"Position chosen"],
    [50,2,"Catalogue"],
-   [63,2,"What the record says"]
-  ]},
-  {"file":
-   "tender-response-bahar.md",
-   "hash":"96c3b96e6c",
-   "tags":[
-   "media","price","year","pass","tender","cost","float","margin"
-  ],"sections":[
-   [1,1,"Example: a tender answered (fictional)"],
-   [19,2,"Numbers"],
-   [39,2,"Clarification letter (sent day 2, to procurement only)"],
-   [51,2,"Decision"]
+   [62,2,"What the record says"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -399,20 +359,20 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"be8c256d2e",
+   "hash":"f739f0969c",
    "tags":[
    "price","cost","sheet","package","client","never","pricing","period"
   ],"sections":[
    [1,1,"Pricing an agency run by agents"],
    [16,2,"1. Sort services by repeatability and measurability"],
    [34,2,"2. The price rule and the output packages"],
-   [80,2,"2b. When a brief gives other costs"],
-   [119,2,"3. Actual spend against the sheet"],
-   [138,2,"3b. Cost to serve against the rule price"],
-   [169,2,"4. The reply to \"AI made it cheaper, so discount it\""],
-   [184,2,"5. Results-linked fees: not offered"],
-   [192,2,"6. Context: the holding companies and outcome pricing"],
-   [211,2,"Failure modes"]
+   [76,2,"2b. When a brief gives other costs"],
+   [115,2,"3. Actual spend against the sheet"],
+   [134,2,"3b. Cost to serve against the rule price"],
+   [165,2,"4. The reply to \"AI made it cheaper, so discount it\""],
+   [180,2,"5. Results-linked fees: not offered"],
+   [188,2,"6. Context: the holding companies and outcome pricing"],
+   [207,2,"Failure modes"]
   ]},
   {"file":
    "ai-operated-agency.md",
@@ -450,18 +410,18 @@
   ]},
   {"file":
    "arabic-and-uae-leadership.md",
-   "hash":"7910e637b3",
+   "hash":"79954a2607",
    "tags":[
-   "arabic","attested-usage","check","work","english","meetings","client",
-   "client's"
+   "arabic","attested-usage","check","work","english","client",
+   "gulf-reader's","name"
   ],"sections":[
    [1,1,"Leading in Arabic in the UAE"],
    [13,2,"What a senior does and refuses"],
    [26,2,"Steps"],
-   [61,2,"A formal Arabic letter to a senior executive"],
-   [89,2,"Review of tone for Arabic-speaking audiences"],
-   [98,2,"Failure modes"],
-   [105,2,"Worked example"]
+   [57,2,"A formal Arabic letter to a senior executive"],
+   [85,2,"Review of tone for Arabic-speaking audiences"],
+   [94,2,"Failure modes"],
+   [101,2,"Worked example"]
   ]},
   {"file":
    "client-ai-policy-template.md",
@@ -483,9 +443,9 @@
   ]},
   {"file":
    "client-honesty.md",
-   "hash":"20d3247cdd",
+   "hash":"a7a50d7fa1",
    "tags":[
-   "clients","agency","results","claim","number","platform","reporting",
+   "clients","agency","results","number","platform","reporting","claim",
    "client's"
   ],"sections":[
    [1,1,"Honesty with clients"],
@@ -496,9 +456,9 @@
    [44,2,"AI use"],
    [51,2,"When the standard move is wrong"],
    [61,2,"Replying to a non-marketer, or a regulated client"],
-   [96,2,"Failure modes"],
-   [105,2,"Choosing"],
-   [124,2,"Traps"]
+   [86,2,"Failure modes"],
+   [95,2,"Choosing"],
+   [114,2,"Traps"]
   ]},
   {"file":
    "collections-and-disputes.md",
@@ -540,9 +500,9 @@
   ]},
   {"file":
    "data-and-confidentiality.md",
-   "hash":"a01d2cdb6b",
+   "hash":"bc3cf8fc07",
    "tags":[
-   "data","agency","client","client's","agency's","terms","contract",
+   "data","agency","client","client's","agency's","contract","terms",
    "tools"
   ],"sections":[
    [1,1,"Data protection terms, confidentiality and restraints"],
@@ -646,20 +606,6 @@
    [131,2,"Failure modes"]
   ]},
   {"file":
-   "negotiation.md",
-   "hash":"8f707654d8",
-   "tags":[
-   "price","package","terms","fixed","agency","client","sheet","fits"
-  ],"sections":[
-   [1,1,"Negotiation craft for an agency with a fixed price rule"],
-   [18,2,"Prepare"],
-   [40,2,"Open"],
-   [58,2,"Trade"],
-   [80,2,"Close"],
-   [91,2,"Gulf buyers"],
-   [107,2,"Choosing the move"]
-  ]},
-  {"file":
    "pipeline-and-cash-flow.md",
    "hash":"b879f154a9",
    "tags":[
@@ -676,44 +622,6 @@
    [141,2,"Pass-through and float"],
    [147,2,"Worked mini-example"],
    [155,2,"Failure modes"]
-  ]},
-  {"file":
-   "pitch-qualification.md",
-   "hash":"1c9d8bb3f7",
-   "tags":[
-   "pitch","hours","chance","clients","fail","capacity","decline","loss"
-  ],"sections":[
-   [1,1,"Pitch qualification"],
-   [8,2,"Why"],
-   [14,2,"The eight gates"],
-   [46,2,"Break-even chance when a pitch risks a client"],
-   [66,2,"Many pitches under one capacity limit"],
-   [107,2,"Reshape instead of decline"],
-   [115,2,"No free strategy"],
-   [135,2,"The decline note"],
-   [142,2,"Worked mini-example"],
-   [149,2,"Failure modes"],
-   [159,2,"Choosing"]
-  ]},
-  {"file":
-   "presenting-and-pitching.md",
-   "hash":"9bac38a006",
-   "tags":[
-   "price","room","signer","first","meetings","minute","questions",
-   "minutes"
-  ],"sections":[
-   [1,1,"Presenting and pitching in person"],
-   [8,2,"Before"],
-   [18,2,"Structure (20 minutes plus discussion)"],
-   [26,2,"Reading the room: signer or gatekeeper"],
-   [37,2,"Price script"],
-   [44,2,"Objections tied to the pack's numbers"],
-   [57,2,"In the room"],
-   [72,2,"After"],
-   [77,2,"Public speaking and representation"],
-   [83,2,"Failure modes"],
-   [90,2,"Choosing"],
-   [107,2,"Traps"]
   ]},
   {"file":
    "pricing-models.md",
@@ -733,32 +641,18 @@
    [84,2,"Choosing"]
   ]},
   {"file":
-   "pricing-under-pressure.md",
-   "hash":"aa865dceae",
-   "tags":[
-   "price","tiers","client","cost","hold","sheet","worked","line"
-  ],"sections":[
-   [1,1,"Pricing under pressure"],
-   [20,2,"1. A cheaper rival, run by bots or not"],
-   [39,2,"1b. When the brief carries other numbers"],
-   [61,2,"2. Hold or concede, against a churn threat"],
-   [106,2,"3. A fee tied to a revenue share"],
-   [112,2,"4. Coherence of a tiered price ladder"],
-   [137,2,"Choosing"]
-  ]},
-  {"file":
    "procurement-and-spec-work.md",
-   "hash":"20063137f8",
+   "hash":"6a783eeccd",
    "tags":[
    "buyer","certificate","free","decline","supplier","first","paid",
-   "pitch"
+   "answers"
   ],"sections":[
    [1,1,"Procurement forms, vendor onboarding and the spec-work …"],
-   [13,2,"Supplier pack"],
-   [49,2,"ICV"],
-   [71,2,"Buyer terms against the agency's"],
-   [90,2,"Spec-work policy"],
-   [112,2,"Choosing the response to a request for free work"]
+   [11,2,"Supplier pack"],
+   [47,2,"ICV"],
+   [69,2,"Buyer terms against the agency's"],
+   [88,2,"Spec-work policy"],
+   [109,2,"Choosing the response to a request for free work"]
   ]},
   {"file":
    "quality-governance.md",
@@ -817,7 +711,7 @@
   ]},
   {"file":
    "senior-method.md",
-   "hash":"9d03051e85",
+   "hash":"4fa2925d66",
    "tags":[
    "step","date","person","rule","check","holds","client","name"
   ],"sections":[
@@ -844,16 +738,16 @@
   ]},
   {"file":
    "value-pricing-and-rises.md",
-   "hash":"5f5fa50391",
+   "hash":"70371efba0",
    "tags":[
-   "price","package","rises","client","fixed","scope","value","changes"
+   "price","package","rises","client","fixed","value","scope","changes"
   ],"sections":[
    [1,1,"Value-based pricing, willingness to pay and price rises"],
    [12,2,"The value test"],
    [45,2,"Fees tied to results: not offered"],
    [53,2,"Willingness to pay"],
    [69,2,"Price rises"],
-   [99,2,"Choosing"]
+   [96,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/g12","files":[
@@ -1053,7 +947,7 @@
   ]},
   {"file":
    "rival-watch.md",
-   "hash":"76d88e06a9",
+   "hash":"f31f91cfa8",
    "tags":[
    "rivals","client","read","public","watch","names","check","claimed"
   ],"sections":[
@@ -1230,19 +1124,18 @@
   ]},
   {"file":
    "contract-negotiation.md",
-   "hash":"b91e7b6fc6",
+   "hash":"87569bba00",
    "tags":[
-   "clause","paper","done","terms","agency","client","frameworks",
-   "signed"
+   "clause","paper","done","terms","agency","client","signed","every"
   ],"sections":[
    [1,1,"Playbook: from a client's contract to a signed agreement"],
    [20,2,"Steps"],
-   [56,2,"Decision points"],
-   [71,2,"Quality gate"],
-   [79,2,"Output"],
-   [85,2,"Failure modes"],
-   [98,2,"Effort"],
-   [104,2,"Choosing"]
+   [55,2,"Decision points"],
+   [70,2,"Quality gate"],
+   [78,2,"Output"],
+   [84,2,"Failure modes"],
+   [97,2,"Effort"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "escalation-handling.md",
@@ -1387,25 +1280,25 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"74d6dd2c67",
+   "hash":"cc0a3d162b",
    "tags":[
-   "price","sheet","client","cost","owner's","package","pricing","never"
+   "price","sheet","client","cost","owner's","package","never","pricing"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
    [27,2,"Steps"],
    [66,2,"Decision points"],
-   [83,2,"Services sold"],
-   [94,2,"Internal sheet"],
-   [101,2,"Sign off a request-routing"],
-   [112,2,"The small-client ladder"],
-   [142,3,"Equity for fees"],
-   [150,3,"Food and health claims at small scale"],
-   [161,3,"The reply"],
-   [167,2,"Quality gate"],
-   [174,2,"Output"],
-   [180,2,"Failure modes"],
-   [189,2,"Effort"],
-   [193,2,"Choosing"]
+   [81,2,"Services sold"],
+   [92,2,"Internal sheet"],
+   [99,2,"Sign off a request-routing"],
+   [110,2,"The small-client ladder"],
+   [140,3,"Equity for fees"],
+   [148,3,"Food and health claims at small scale"],
+   [159,3,"The reply"],
+   [165,2,"Quality gate"],
+   [172,2,"Output"],
+   [178,2,"Failure modes"],
+   [187,2,"Effort"],
+   [191,2,"Choosing"]
   ]},
   {"file":
    "process-and-tooling.md",
@@ -1440,22 +1333,6 @@
    [74,2,"Effort"]
   ]},
   {"file":
-   "rooms-and-representation.md",
-   "hash":"c17da15660",
-   "tags":[
-   "written","agent","room","price","client's","award","decision",
-   "pitches"
-  ],"sections":[
-   [1,1,"Playbook: prepare the person who attends the room"],
-   [15,2,"Who attends"],
-   [30,2,"What the agent prepares (in this order)"],
-   [55,2,"After the room (agent drafts, person sends)"],
-   [65,2,"Executive relationship plan (per key client)"],
-   [77,2,"Partnerships, speaking and awards"],
-   [90,2,"Failure modes"],
-   [98,2,"Worked example"]
-  ]},
-  {"file":
    "strategy-approval.md",
    "hash":"db66a87851",
    "tags":[
@@ -1473,37 +1350,20 @@
    [101,2,"Choosing"]
   ]},
   {"file":
-   "tender-response.md",
-   "hash":"51d80353bb",
-   "tags":[
-   "price","scoring","terms","work","done","paid","media","owner's"
-  ],"sections":[
-   [1,1,"Playbook: respond to a tender"],
-   [14,2,"Steps"],
-   [66,2,"Clarification letter, in six lines"],
-   [77,2,"Paid-pitch terms"],
-   [89,2,"Numbers"],
-   [97,2,"Quality gate"],
-   [103,2,"Output"],
-   [108,2,"Failure modes"],
-   [116,2,"Effort"],
-   [120,2,"Choosing"]
-  ]},
-  {"file":
    "win-new-business.md",
-   "hash":"78c1bc827c",
+   "hash":"ba65f62b6b",
    "tags":[
-   "offer","pitch","done","price","first","date","decision","enquiry"
+   "offer","price","done","first","enquiry","intake","date","decision"
   ],"sections":[
    [1,1,"Playbook: win new business"],
-   [14,2,"Steps"],
-   [51,2,"Decision points"],
-   [62,2,"Numbers to track"],
-   [69,2,"Quality gate"],
-   [74,2,"Output"],
-   [78,2,"Failure modes"],
-   [85,2,"Effort"],
-   [89,2,"Choosing"]
+   [15,2,"Steps"],
+   [43,2,"Decision points"],
+   [50,2,"Numbers to track"],
+   [57,2,"Quality gate"],
+   [62,2,"Output"],
+   [66,2,"Failure modes"],
+   [73,2,"Effort"],
+   [77,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

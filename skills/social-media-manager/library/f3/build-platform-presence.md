@@ -22,17 +22,17 @@ and any spend or new paid tool it would need.
 1. **Pick the file.** LinkedIn:
    [LinkedIn depth](platform-linkedin-depth.md). X:
    [X depth](platform-x-depth.md). Meta access:
-   [Business Suite map](meta-business-suite-map.md). Done when the file is named in the brief.
+   [Business Suite map](meta-business-suite-map.md). Done when the file is named
+   in the brief.
 2. **Write the case for the platform.** The goal in one line, the
    audience and where the client's own data shows them, the capacity
    in hours, the nearest alternative and why it is not chosen (the
    "Choosing" part of the file). Done when the nearest alternative
    has a reason.
-3. **Check what costs money or contacts people.** A Lens build, Shop
-   fees, a creator, a paid boost: write each as a decision with a
-   recommendation: ad spend goes to the client, a new paid tool or
-   service to the owner, creator work is held (4so). Nothing is bought
-   or sent before then.
+3. **Check what costs money or contacts people.** A Lens build, Shop fees, a
+   paid boost: write each as a decision with a recommendation: ad spend goes to
+   the client, a new paid tool or service to the owner. Nothing is bought or
+   sent before then.
 4. **Check the live facts on the day.** Limits and eligibility change:
    open the help page or the account and record what was seen, dated,
    in the brief (the Seller Center region, the follower threshold, the

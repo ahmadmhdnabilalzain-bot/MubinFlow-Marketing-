@@ -103,23 +103,6 @@ Pattern: `<client>_<creative-id>_<format>_<ratio>_<language>_<version>`
   creative log; one id per concept, a new version number per edit,
   and a new id only for a new idea.
 
-## Email and message names
-
-Advice only: not a service we sell. The client runs these itself.
-
-Pattern: `<client>_<type>_<name>_<position-or-date>_<language>`
-
-- `type`: `camp` one-off campaign, `flow` automation, `trans`
-  transactional.
-- `position-or-date`: a flow email's position (`e2`) or a campaign
-  send's date (`20270305`).
-- Examples: `rim_flow_welcome_e2_ar` (welcome flow, email 2, Arabic);
-  `rim_camp_eid-gift_20270305_en` (campaign send).
-- One rule for tracking: `utm_campaign` = the first three fields
-  (`rim_flow_welcome`, `rim_camp_eid-gift`); `utm_content` = the
-  position or date, a hyphen and the link name (`e2-cta`,
-  `20270305-hero`). Language and date stay out of `utm_campaign`.
-
 ## What breaks reports
 
 - Free-text names typed by hand: `Eid Sale!`, `eid sale`, `eid-sale`

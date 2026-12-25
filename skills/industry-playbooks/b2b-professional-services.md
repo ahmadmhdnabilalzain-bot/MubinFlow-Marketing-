@@ -1,9 +1,5 @@
 # B2B professional services
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-06. Worked case: Tharwa Advisory (fictional), an
 accounting, VAT and corporate tax firm in a Dubai free zone.
 

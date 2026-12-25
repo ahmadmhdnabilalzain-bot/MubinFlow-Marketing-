@@ -1,7 +1,5 @@
 # Playbook: production hand-over and asset delivery
 
-We book no outdoor or other media: the outdoor booking steps are advice only.
-
 Verified: 2026-12-10.
 
 ## When to use, and when not
@@ -47,39 +45,9 @@ logged.
    files. Delivered through the client's agreed route (shared drive or
    the media owner's portal), never by personal chat.
 8. **Delivery log**: asset, version, recipient, route, date and hour,
-   confirmation of receipt. Chase unconfirmed deliveries for outdoor
-   and broadcast the same day; their cut-off dates are fixed.
+   confirmation of receipt. Chase an unconfirmed delivery the same day.
 9. **Retire and archive**: expiry dates for rights and offers diarised;
    old versions marked superseded, never deleted from the record.
-
-## Outdoor booking: cancel window and creative swap
-
-Outdoor sites are booked before the creative is final, so claims risk
-sits on a booking with a clock. You run the decision.
-
-1. **Read the terms in writing**: the free-cancel hour, the penalty
-   after it (often 100 per cent), the artwork date, the proof and
-   install lead time, whether the creative can be swapped after
-   booking and at what charge. A blank is a written question to the
-   media owner the same day.
-2. **Price each option in AED and days**: keep and run a safe
-   creative; keep and swap later; move dates; cancel. Show what
-   cancelling loses (the slot, the sites, the fee after the hour) and
-   what keeping costs if the claim is refused (a blank or a no-claim
-   face).
-3. **Prepare the safe version early**: a no-claim creative sized for
-   the site, approved and ready by the artwork date, so the booking
-   can run without the held claims.
-4. **Ask for the swap in writing** before the cancel hour: "Can the
-   creative change after 2027-02-02 without charge, on what notice?"
-   An answer by phone is not a term.
-5. **Decide before the hour.** The decision goes to the person with
-   authority (the client's budget owner through the Managing
-   Director) with a default if no reply: the booking stays and the
-   safe version runs. Log the decision with its time.
-6. **After install**: the proof of posting, photographs and the
-   dates go in the delivery log; a swap is a new version with its
-   own approval.
 
 ## Retail and print notes [judgment]
 
@@ -89,11 +57,10 @@ broadcast or cinema, the supplier's technical delivery sheet governs.
 
 ## Worked example: Rimal Roastery capsule launch
 
-One master film (30 s, 16:9). Tracker rows: 9:16 reel (15 s), 1:1
-paid (10 s), Arabic subtitles, an in-store poster (A2), an email header.
-The Arabic subtitle row is returned once: the roast name had been
-translated, not transliterated. The QC gate catches a QR code on the
-poster that opens the English page; fixed before print.
+One master film (30 s, 16:9). Tracker rows: 9:16 reel (15 s), 1:1 paid (10 s),
+Arabic subtitles, an in-store poster (A2). The Arabic subtitle row is returned
+once: the roast name had been translated, not transliterated. The QC gate
+catches a QR code on the poster that opens the English page; fixed before print.
 
 ## Failure modes
 
@@ -106,7 +73,6 @@ poster that opens the English page; fixed before print.
 
 - Print: proof sign-off before files go to the printer.
 - Digital: hand over source and exports with sizes and names.
-- Retail or outdoor: confirm the media owner's specification
-  first.
+- Retail: confirm the media owner's specification first.
 - Client holds licences: record who owns each asset and the licence
   period.

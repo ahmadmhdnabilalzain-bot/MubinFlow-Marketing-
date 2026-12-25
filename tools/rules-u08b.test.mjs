@@ -8,7 +8,6 @@ import { execFileSync } from 'node:child_process';
 import { intakeProblems, exampleMissing, formatsNamed }
   from './lib/intake-plain.mjs';
 
-const PRICE = 'skills/quality-reviewer/scripts/creator-price.mjs';
 const read = (f) => fs.readFileSync(f, 'utf8');
 const flat = (t) => t.replace(/\*/g, '').replace(/\s+/g, ' ');
 
@@ -108,42 +107,4 @@ test('4fz: the client brief template has a media-source line', () => {
   assert.match(t, /A reshoot is never in a free round/);
   const cut = t.replace('Media source per piece', 'Pieces');
   assert.doesNotMatch(cut, /Media source per piece/);
-});
-
-test('4fz: the field-work card keeps the owner prices and rules', () => {
-  const c = flat(read('skills/costing/frameworks/'
-    + 'field-work-card.md'));
-  // Pricing is parked (4qq, 4qy): the card holds the cost rule only.
-  assert.match(c, /The cost line is the shooter's own price, at cost/);
-  assert.doesNotMatch(c, /AED ?\d|\d ?AED/);
-  assert.match(c, /at least three current UAE market sources/);
-  assert.match(c, /Never cost times a number/);
-  assert.match(c, /A reshoot is a new order/);
-});
-
-// 4ga and 4gc: the price is code; the sign-up apps wait for the gate
-// (4fv), so only the price and its wording are held here.
-test('4ga/4gc: the price tool prints flat 20 per cent, as a command', () => {
-  const run = (...a) => JSON.parse(execFileSync('node', [PRICE, ...a],
-    { encoding: 'utf8' }).split('\n')[0]);
-  assert.equal(run('300').client, 360);
-  assert.equal(run('--shoot', '800', '450', '250').client, 1800);
-  assert.throws(() => execFileSync('node', [PRICE, '0'], { stdio: 'pipe' }));
-});
-
-test('4ga/4gc: the field-work card names the flat 20 and the x 1.2', () => {
-  const c = flat(read('skills/costing/frameworks/'
-    + 'field-work-card.md'));
-  // Pricing is parked (4qq, 4qy): no markup of any kind on the card.
-  assert.match(c, /No multiple of cost, no margin, no fee/);
-  assert.doesNotMatch(c, /\+ 20%|x 1\.2|margin AED 500|double \(margin/);
-  const bad = c.replace('no margin, no fee', 'their price x 5');
-  assert.doesNotMatch(bad, /no margin, no fee/);
-});
-
-test('4ga/4gc: the price code holds no old band or x 5', () => {
-  const src = read(PRICE);
-  assert.doesNotMatch(src, /\* ?5\b|\bx ?5\b(?! ?\.)/);
-  assert.doesNotMatch(src, /500|1000|2500|5000|10000/);
-  assert.match(src, /price \* 0\.2/);
 });

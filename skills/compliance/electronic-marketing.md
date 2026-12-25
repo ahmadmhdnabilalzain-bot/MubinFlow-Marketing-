@@ -1,7 +1,6 @@
 Verified: 2026-12-06
 
 # Electronic marketing: SMS, calls, email, WhatsApp
-Advice only: not a service we sell.
 
 Load before drafting, scheduling or approving any unsolicited or promotional
 message sent to a UAE phone number or inbox. Scope: the channels a marketer

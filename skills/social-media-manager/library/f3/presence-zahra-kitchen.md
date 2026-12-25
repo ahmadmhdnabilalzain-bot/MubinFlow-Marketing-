@@ -4,9 +4,8 @@ Fictional client. Follows the
 [build-platform-presence playbook](build-platform-presence.md).
 Dated 2027-03-01. Every figure is invented for the example.
 
-**Advice only: not a service we sell.** Group moderation is the client's; where
-the plan below names the agency's manager as moderator, read a person
-of the client.
+Group moderation is the client's: where the plan below names a moderator, it is
+a person of the client.
 
 ## Brief
 
@@ -21,7 +20,8 @@ already ask each other for recommendations.
 Options weighed: a Facebook Group, a TikTok LIVE, a LinkedIn
 programme, a Snap Lens.
 
-- **Chosen: private Facebook Group.** Mothers already trade recommendations in Groups; the product is weekly, so a
+- **Chosen: private Facebook Group.** Mothers already trade recommendations in
+  Groups; the product is weekly, so a
   weekly reason to talk exists (what is in the box, swaps, reviews).
 - **Not LinkedIn**: the buyer is a parent choosing dinner, not a
   professional choosing a supplier.

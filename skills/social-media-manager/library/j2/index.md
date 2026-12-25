@@ -22,7 +22,7 @@ gate. Sources are S7800 to S7809 in the [sources](../../sources.md).
 
 ## Creator money
 
-Advice only: we sell no creator work until talent signs up (4so).
+
 
 
 ## Playbooks and examples

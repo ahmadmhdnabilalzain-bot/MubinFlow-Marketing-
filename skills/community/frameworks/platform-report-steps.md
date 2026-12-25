@@ -169,7 +169,7 @@ the day.
 
 ## WhatsApp
 
-Advice only: we do not answer WhatsApp chats.
+We do not answer WhatsApp chats.
 
 - Reply inside 24 hours; templates outside; opt-in and opt-out. [S4][S5]
 - Block and report: a person blocks a contact, business or unknown number

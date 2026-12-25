@@ -1,7 +1,7 @@
-# Playbook: script, storyboard, shoot and edit a video, end to end
+# Playbook: script, storyboard and edit a video, end to end
 
-Shoot steps are advice only: not a service we sell (4so). Our films are
-generated; a client may film its own clips.
+Our films are generated; a client may film its own clips. We sell no shoots
+(4so).
 
 ## Trigger
 
@@ -15,11 +15,11 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 
 ## What the agent can and cannot do
 
-- Cannot: stand on a set, hold a camera or sit in an edit suite.
-- Can: write the script and shot list, specify the shoot, brief a
-  role or tool to make it, judge the result against the brief,
-  and use the app's own tools where they exist (templates, captions,
-  generated media, edit tools in the production tools list).
+- Cannot: watch, hear or sit in an edit suite.
+- Can: write the script and shot list, specify the look, brief a role or tool to
+  make it, judge the result against the brief, and use the app's own tools where
+  they exist (templates, captions, generated media, edit tools in the production
+  tools list).
 - Tools and how this agent gets the same result: Premiere Pro,
   CapCut, DaVinci Resolve and After Effects are desktop software the
   agents do not run; the film-editor agent cuts with the app's own
@@ -37,19 +37,14 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 2. Storyboard: one row per beat: shot, framing, line, on-screen text,
    sound, second count. For under 30 seconds a shot list on one page is
    enough. Done when every beat has a picture or a description.
-3. Shoot spec (the video brief's technical section): vertical 9:16 at
+3. Look spec (the video brief's technical section): vertical 9:16 at
    1080 x 1920 with caption safe area; 30 frames a second, 24 only for
-   a cinematic look (5ai) [S72] [S84]; light from a window or a soft
-   key facing the face, no light
-   behind the subject; frame at eye level, subject in the middle third,
-   headroom for captions; audio first: a lavalier or a close
-   microphone, a quiet room, no air conditioning noise, ten seconds of
-   room tone. Bad audio loses viewers faster than a plain picture
-   [judgment]. Done when the brief lists gear, place, time and who.
-4. On the day: check the first take on the monitor and a phone for
-   focus, sound and light; shoot the hook as the count rule in the
-   [hook list][hl] says; collect B-roll
-   (hands, product, place) of 10 seconds each; get releases signed.
+   a cinematic look (5ai) [S72] [S84]; light from a window or a soft key
+   facing the face, no light behind the subject; frame at eye level,
+   subject in the middle third, headroom for captions; a clean voice with
+   no room noise [judgment]. It is written into the generation prompt.
+4. Client clips, where the client films its own: check focus, sound,
+   light and the release for each person shown.
 5. Edit brief: hook inside the window in the
    [platform-native table][pn], a cut or change every 2 to 4
    seconds for talking-head [judgment], captions in each language,
@@ -66,11 +61,8 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 
 ## Decision points
 
-- Shoot new, or cut what exists: if footage with the same message
-  exists and passes the quality bar, cut it.
-- Studio, location or phone: for a talking head under 60 seconds, a
-  phone with a microphone beats a studio the client cannot repeat
-  weekly.
+- Make new, or cut what exists: if footage with the same message exists
+  and passes the quality bar, cut it.
 - Generated or filmed: a generated person is allowed when they read as
   real and carry the platform's label; a named real person is shown
   only
@@ -79,27 +71,27 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 
 ## Failure modes
 
-- A hook shot never filmed because the day ran late: shoot it first.
+- A hook shot missing from the material: make it first.
 - Poor audio rescued in edit: re-record voice-over instead.
 - A script that reads as an ad: viewers leave in 2 seconds.
-- Shooting horizontal for a vertical plan.
+- A horizontal frame for a vertical plan.
 
 ## Worked mini-example
 
-Sahaab, a 35-second doctor reel filmed by the client. Script in formal
-Arabic (the client asked for Arabic) with English captions. Shoot: window
-light, doctor at eye level, lavalier microphone, 3 hook takes, 8 B-roll shots
-of the clinic (no patient faces). Edit brief: hook inside the window, cut
-every 3 seconds, captions in the order's languages. Dr Reem approves every
-claim before the Creative Director signs the brief.
+Sahaab, a 35-second doctor reel filmed by the client itself. Script in formal
+Arabic (the client asked for Arabic) with English captions. Look asked of the
+client: window light, doctor at eye level, 3 hook takes, 8 B-roll shots of the
+clinic (no patient faces). Edit brief: hook inside the window, cut every 3
+seconds, captions in the order's languages. Dr Reem approves every claim before
+the Creative Director signs the brief.
 
 [hl]: ../../copywriter/frameworks/verbal-hooks-retention.md
 [pn]: ../../creative-director/frameworks/platform-native-creative.md
 
 ## Platform facts for the direction (read 2026-12-14)
 
-- Realistic AI picture, voice or footage needs a label on YouTube and
-  TikTok [S15006][S15007]; direction says so before the shoot.
+- Realistic AI picture, voice or footage needs a label on YouTube and TikTok
+  [S15006][S15007]; direction says so before the film is made.
 - A watermark from another tool makes the post unoriginal on
   Instagram [S15003]; deliver clean masters.
 - Captions on and safe areas set for the tightest platform
@@ -107,11 +99,10 @@ claim before the Creative Director signs the brief.
 
 ## Advanced method: the shot-list priority
 
-Every shot list has three tiers: must (the film does not exist without
-it), should and could. Direct the must shots first, then the should
-shots, with B-roll for every claim. At wrap, check the musts on the
-monitor before the talent leaves. A shot list with no tiers gives the
-director no way to cut on the day.
+Every shot list has three tiers: must (the film does not exist without it),
+should and could. Direct the must shots first, then the should shots, with
+B-roll for every claim. Check the musts before the cut. A shot list with no
+tiers gives the director no way to cut.
 
 ## Traps
 
@@ -120,7 +111,7 @@ director no way to cut on the day.
 - No B-roll for a claim.
 - A voice-over cloned from a real person, with
   consent or without.
-- A drone shot with no cleared route.
+- A drone look over a place the client does not own.
 
 ## Choosing (additional)
 
@@ -128,4 +119,4 @@ director no way to cut on the day.
   Not a wide static.
 - A process film: let the action carry it. Not narration over
   nothing.
-- A client crew: a one-page spec. Not a long document.
+- A client filming its own clips: a one-page spec. Not a long document.

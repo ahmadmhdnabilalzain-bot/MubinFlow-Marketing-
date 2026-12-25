@@ -61,8 +61,8 @@ Read from the vendor's Docker guide and example environment file
 
 ## Playbook: choose a workflow tool for a client service
 
-Advice only: not a service we sell. Do not offer a client an automation
-service; use this for the agency's own flows.
+Do not offer a client an automation service; use this for the agency's own
+flows.
 
 Trigger: a client asks for an automation the platform does not cover.
 

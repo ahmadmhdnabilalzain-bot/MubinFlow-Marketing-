@@ -14,14 +14,12 @@ description: >-
 
 # E-commerce (shared pack)
 
-Scope: the practice of selling physical goods online in the UAE,
-for the strategist, CRO, PPC, SEO, CRM, web developer
-and analyst agents. Email and WhatsApp
-flows and campaigns are not sold: the CRM role pack and the retention
-lines here are advice only. Metric definitions live in
-[measurement](../measurement/SKILL.md); marketplace and platform ad
-policies live in [compliance](../compliance/SKILL.md); culture and the
-calendar live in [uae-market](../uae-market/SKILL.md).
+Scope: the practice of selling physical goods online in the UAE, for the
+strategist, CRO, PPC, SEO, web developer and analyst agents. Email and WhatsApp
+flows and campaigns are not sold. Metric definitions live in
+[measurement](../measurement/SKILL.md); marketplace and platform ad policies
+live in [compliance](../compliance/SKILL.md); culture and the calendar live in
+[uae-market](../uae-market/SKILL.md).
 
 ## How to use this pack
 

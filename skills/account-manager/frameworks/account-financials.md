@@ -104,41 +104,6 @@ traded for a lower fee.
 Not offered: a lower fee for a longer term, a reduction for the same
 hours, or any price below the owner's fixed price.
 
-## Contract before booking, float and deposits
-
-Advice only: ad spend is the client's own, paid to the platform; we book no
-media and carry no float. Nothing in this section is our practice.
-
-Media is booked against a signed schedule, never against a promise.
-
-1. **Contract first**: nothing is booked in the agency's name before
-   the contract and a purchase order, or a signed letter of intent and
-   a signed media schedule, exist.
-2. **Float**: the agency pays media owners before the client pays the
-   agency. Exposure = the media owner's advance + balance due before the first
-   invoice is paid. Compare it with the Managing Director's float
-   limit for that client. Over the limit, the Managing Director
-   decides in writing; the account manager never does.
-3. **Exposure example** (invented): media AED 4.2 million; owners
-   want 30 per cent on booking = AED 1.26 million against a float
-   limit of AED 250,000, AED 1.01 million over. Add: the client's
-   purchase order comes three to six weeks after signature; payment
-   is 60 days after invoice. Signature on Thu 2027-07-15 puts the PO
-   between Thu 2027-08-05 and Thu 2027-08-26, and cash after that.
-   Method: deposit share x media = exposure; exposure less float =
-   what the Managing Director must decide or the client must carry.
-4. **Routes that keep the agency out of the float**, in order: the
-   client signs the insertion orders itself; the client pays deposits
-   direct to the owners; a signed letter of intent plus a signed
-   schedule lets the owner hold; a short written hold extension from
-   each owner; a smaller first booking inside the limit.
-5. **Client-signed insertion orders**: the client's authorised
-   signatory signs; the order names the client as the buyer; the
-   agency is its agent for placement only; the schedule, payment
-   dates and cancellation terms are attached.
-6. **Deposits**: who pays, to whom, by when, and whether refundable.
-   Record each in the billing calendar with the purchase order.
-
 ## Worked example: Daleel Home Care, April
 
 Fee F (no price is set yet, 5ca); hours 41 against 32

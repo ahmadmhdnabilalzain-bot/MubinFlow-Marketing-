@@ -61,9 +61,6 @@ and should be re-read before a client brief.
 - Have the client get written permission before reposting a customer photo;
   credit by first name or handle.
 - Keep a record of consent for each use; remove on request.
-- Buyer videos and paid creators are not sold until talent signs up:
-  advice only. A client that runs its own labels them as advertising
-  per the rules in the compliance pack.
 
 ## Failure modes
 

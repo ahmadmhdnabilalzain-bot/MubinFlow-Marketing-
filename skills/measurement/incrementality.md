@@ -54,9 +54,6 @@ to existing buyers, where many people were already going to buy.
      conversions a month [S18008]. A run of at least 7 days (over 14
      recommended) and a 7 to 14 day pre-period were read on 2026-12-06
      [S93] and are absent from the page today [unverified].
-   - Owned channels (the client runs these; we sell no email or WhatsApp
-     campaigns): hold out a random 10 to 20 percent of its list from a
-     campaign; compare purchases in the window.
 2. **Geographic experiment**: non-overlapping regions are assigned at
    random to treatment and control; treatment regions receive the ads
    through geo-targeting [S113]. Google's open-source Meridian GeoX

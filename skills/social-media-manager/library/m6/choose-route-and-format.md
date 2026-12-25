@@ -13,8 +13,7 @@ client's legal limit or a platform rule: those decide first.
 
 ## Route: organic, paid or creator
 
-The creator route is advice only: we sell no creator work until
-talent signs up (4so).
+We sell no creator route (4so).
 
 - **Trust in a new service**: fits creator, then paid on the best post;
   misfit organic alone with no audience.

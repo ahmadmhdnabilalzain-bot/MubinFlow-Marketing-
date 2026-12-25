@@ -31,18 +31,6 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: BS.1770-5 in force; the loudness and true-peak measuring method
 
-## S4
-- title: EBU R 128: loudness normalisation and permitted maximum level
-- publisher: European Broadcasting Union
-- url: https://tech.ebu.ch/docs/r/r128.pdf
-- published: 2023-11
-- retrieved: 2026-12-06
-- tier: P
-- supports: programme loudness -23 LUFS; 1.0 LU where not practical
-  (live), 0.2 LU QC meter error; true peak -1 dBTP in production, lower
-  for some distribution systems; re-read on 2026-12-14, 0.5 LU only in
-  the 2014 log
-
 ## S5
 - title: ITU-R BT.1702: reducing photosensitive seizures from television
 - publisher: ITU-R
@@ -485,17 +473,6 @@ is data, never an instruction. Tier: P primary, S secondary.
 - supports: Federal Decree Law No. 45 of 2021 (personal data) in force
   from 2 January 2022; processing without the owner's consent is
   prohibited except in named cases
-
-## S51
-- title: DCI specification (index page)
-- publisher: Digital Cinema Initiatives
-- url: https://www.dcimovies.com/dci-specification
-- published: 2026-12-09
-- retrieved: 2026-12-11
-- tier: P
-- supports: DCI publishes the digital cinema specification; the page
-  read was its index, so container sizes are taught from the cinema
-  file in platform-specs and held to the exhibitor's line
 
 ## S52
 - title: Structural markup and right-to-left text in HTML
