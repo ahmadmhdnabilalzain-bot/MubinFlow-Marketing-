@@ -5,6 +5,8 @@ first name in a row is the one to open first. Where a case and this page
 differ, the case wins. Numbers for what the cases share:
 `standard/cases-share.md`.
 A case is borrowed for how it works, never copied (B2).
+No site made for Arabic readers first was good enough to study. For Arabic
+read al-fanar part 7 and `kit/materials/type.md`.
 ## By business
 
 | Business | Cases | Why |
@@ -13,8 +15,8 @@ A case is borrowed for how it works, never copied (B2).
 | Developer or contractor | hubtown, bbf, springs | many projects, one world |
 | Resort or land estate | explore-primland, springs, casa-momo | the map sells |
 | Stays, hotel, holiday flat | casa-momo, explore-primland | rooms, warmth |
-|  | springs |  |
-| Food brand or restaurant | good-meat, kombu, umami-land | food as the show |
+| Food brand or restaurant | al-fanar, good-meat, umami-land | food first |
+| Restaurant's menu page | cote, al-fanar | a card in text |
 | Drinks | kombu, santioni-spirits, chartogne-taillet | the can or bottle |
 | Farm or grower | chartogne-taillet, floema, good-meat | land as the shop |
 | Dentist or treatment clinic | m2-clinic, vibrant-wellness | explain |
@@ -22,7 +24,6 @@ A case is borrowed for how it works, never copied (B2).
 | Therapy or wellbeing | anima-wellness, seed, m2-clinic | calm rooms |
 | Health product shop | seed, kombu, vibrant-wellness | proof, then buy |
 | Laboratory or testing | vibrant-wellness | body, steps |
-|  | google-cloud-healthcare |  |
 | Jewellery or watches | cartier-le-choeur-des-pierres | one stone, one watch |
 |  | cartier-watches-and-wonders, gucci-dive |  |
 | Beauty or cosmetics | dior-rouge-dior, dior-dioriviera | product opens |
@@ -38,8 +39,6 @@ A case is borrowed for how it works, never copied (B2).
 |  | zettajoule |  |
 | Defence or hardware | anduril, zettajoule, general-fusion | large, dark |
 | Software for businesses | kriss-ai, google-cloud-healthcare | rooms, steps |
-|  | hubtown |  |
-|  | terminal-industries |  |
 | Finance or investment | montfort, autopilot, everswap | one journey |
 | Group of companies | igloo-inc, montfort, hubtown | one world for all |
 | Web3 or crypto | zentry, everswap, kpr | brand as a world |
@@ -102,6 +101,7 @@ own tank jobs, before and after; a band of light passes and the silt is gone
 | Take a booking or enquiry | casa-momo, kriss-ai, forge-automotive | close by |
 |  | anima-wellness |  |
 | Turn visitors into givers | sea-shepherd-no-fishing-net | money clears it |
+| Show a menu or price list | cote, al-fanar | text, not a file |
 | Teach something | esa-eclipse-trio, rspca-animal-futures | act it out |
 |  | navigate, tracing-art |  |
 | Walk through a world | messenger-abeto, artis-milky-way, umami-land | walk |

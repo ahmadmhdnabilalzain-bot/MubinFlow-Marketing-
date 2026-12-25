@@ -1,5 +1,27 @@
 {
  "cases": {
+           "al-fanar": {
+                     "theme": "m",
+                     "product": 1,
+                     "made": "fp",
+                     "phone": "col",
+                     "load": "7 MB",
+                     "first": "1.6 s",
+                     "head": "90 px",
+                     "body": "19 px",
+                     "one": "the meal is a way back"
+                    },
+           "cote": {
+                     "theme": "m",
+                     "product": 0,
+                     "made": "p",
+                     "phone": "col",
+                     "load": "4.4 MB",
+                     "first": "0.4 s",
+                     "head": "42 px",
+                     "body": "17 px",
+                     "one": "a printed menu card"
+                    },
            "anduril": {
                        "theme": "d", "product": 1, "made": "3f", "phone": "col",
                        "load": "2.2 MB", "first": "0.64 s", "head": "",

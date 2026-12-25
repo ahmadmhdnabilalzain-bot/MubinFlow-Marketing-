@@ -1824,5 +1824,93 @@
         "stored": "20261224-211202-b-terminal-industries-3-phone.webp"
       }
     ]
+  },
+  "al-fanar": {
+    "sheets": [
+      {
+        "file": "al-fanar-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "78e6e445c916e797eefd7babcb1b2739bf21a03ba22ad849fc6067bd2e1ed658",
+        "bytes": 371794,
+        "stored": "20261225-000334-make-al-fanar-1-visit.webp"
+      },
+      {
+        "file": "al-fanar-2-motion.webp",
+        "stills": [
+          13,
+          24
+        ],
+        "sha256": "457f63a6f0fa1ee66f7a996dbc27f655f5853bbed748676203510810e71b2b84",
+        "bytes": 180510,
+        "stored": "20261225-000336-make-al-fanar-2-motion.webp"
+      },
+      {
+        "file": "al-fanar-3-arabic.webp",
+        "stills": [
+          25,
+          38
+        ],
+        "sha256": "070d92241b07289a96a67775d35f088e468feccd17bbfff8f59f79dc53427329",
+        "bytes": 696564,
+        "stored": "20261225-000339-make-al-fanar-3-arabic.webp"
+      },
+      {
+        "file": "al-fanar-4-phone.webp",
+        "stills": [
+          39,
+          44
+        ],
+        "sha256": "0343495a736041aee0009b64b5f3b488f6f32670b2b610bd8653560b194f17d3",
+        "bytes": 208762,
+        "stored": "20261225-000340-make-al-fanar-4-phone.webp"
+      },
+      {
+        "file": "al-fanar-5-menu.webp",
+        "stills": [
+          45,
+          50
+        ],
+        "sha256": "46a2b750fb4c1cbc55e5277adf7c3c3933b56d14cc6dc8b1f5b937105000009f",
+        "bytes": 190624,
+        "stored": "20261225-000341-make-al-fanar-5-menu.webp"
+      }
+    ]
+  },
+  "cote": {
+    "sheets": [
+      {
+        "file": "cote-1-visit.webp",
+        "stills": [
+          1,
+          9
+        ],
+        "sha256": "80114f4d24dca8afca7fa63da9dd033051400cb37047c916fce72b78c1081365",
+        "bytes": 200018,
+        "stored": "20261225-000053-make-cote-1-visit.webp"
+      },
+      {
+        "file": "cote-2-motion.webp",
+        "stills": [
+          10,
+          15
+        ],
+        "sha256": "ff3a58e755d5038564df70763b29772dc8da17f2cf85d1ac09736bad9c9a92bb",
+        "bytes": 83980,
+        "stored": "20261225-000053-make-cote-2-motion.webp"
+      },
+      {
+        "file": "cote-3-phone.webp",
+        "stills": [
+          16,
+          21
+        ],
+        "sha256": "bdb490dc61f68b8420e6f47af5bf7c5e8199216326c7fcc3f53af7e483cdaee5",
+        "bytes": 144768,
+        "stored": "20261225-000054-make-cote-3-phone.webp"
+      }
+    ]
   }
 }

@@ -21,19 +21,19 @@ range to know, not a standard. Seconds, lowest, middle, highest.
 | Menu, timed* | 11 | 0.3 hubtown | 0.7 | 1.8 pendereckis-garden |
 | Menu, study* | 12 | 0.2 rivian | 0.4 | 1.1 montfort |
 
-- 54 cases. Product or subject on the first screen: 33.
-- Ground: dark 15, light 18, both 21.
-- Live 3D 29, prepared film 29, photographs 24 (a case may hold several).
-- Phone: one column 26, scene recomposed 23, not seen 5.
-- One idea to a screen, said outright: 12 (the rest do not say).
-- Desktop load, MB, 45 cases: 0.7 (forge-automotive), 8, 59
+- 56 cases. Product or subject on the first screen: 34.
+- Ground: dark 15, light 18, both 23.
+- Live 3D 29, prepared film 30, photographs 26 (a case may hold several).
+- Phone: one column 28, scene recomposed 23, not seen 5.
+- One idea to a screen, said outright: 14 (the rest do not say).
+- Desktop load, MB, 47 cases: 0.7 (forge-automotive), 7.4, 59
   (cartier-watches-and-wonders).
-- First picture, seconds, 23 cases: 0.17 (autopilot), 0.6, 8.8 (hanwha-ocean).
+- First picture, seconds, 25 cases: 0.17 (autopilot), 0.6, 8.8 (hanwha-ocean).
 - Largest capitals named, height at 1920 wide, px, 25 cases: 45
   (cartier-watches-and-wonders), 100, 210 (bennos-light).
-- Largest type size named, at 1920 wide, px, 14 cases: 35
+- Largest type size named, at 1920 wide, px, 16 cases: 35
   (sea-shepherd-no-fishing-net), 60.5, 260 (casa-momo).
-- Body or small text named, at 1920 wide, px, 28 cases: 12 (general-fusion), 18,
+- Body or small text named, at 1920 wide, px, 30 cases: 12 (general-fusion), 18,
   36 (casa-momo).
 - In no case's sections 4 to 8: testimonial, logo wall, price tier, sparkle,
   purple gradient, stock photo, pop-up, drop shadow.
