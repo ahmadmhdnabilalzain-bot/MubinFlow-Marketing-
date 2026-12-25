@@ -13,7 +13,8 @@ const TOPICS = [
   'offer-and-price-framing', 'guarantees-and-risk-reversal',
   'objection-mining', 'behavioural-levers', 'long-vs-short-copy',
   'message-house', 'insight-and-tension', 'jobs-and-segments',
-  'competitor-message-map', 'idea-methods', 'paid-social-copy', 'challenge-a-brief', 'copy-learning-log',
+  'competitor-message-map', 'idea-methods', 'paid-social-copy', 'challenge-
+  a-brief', 'copy-learning-log',
 ];
 const EXAMPLES = ['g2-offer-frames', 'g2-message-house',
   'g2-paid-social-rimal',];
