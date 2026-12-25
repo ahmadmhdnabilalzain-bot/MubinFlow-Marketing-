@@ -779,6 +779,37 @@
     "packages/worker-service/src/search-talk.ts",
     "packages/host-prod/src/search-doors.ts"
    ]
+  },
+  {
+   "id": "ad-reading",
+   "road": "app",
+   "gate": "ad-shown",
+   "built": true,
+   "opener": "the blind reader of an ad",
+   "answerer": "the writer of the ad",
+   "confirm": "the reader reads the rewrite and passes it",
+   "sites": [
+    "packages/worker-service/src/ads-talk.ts",
+    "packages/worker-service/src/ads-preflight.ts",
+    "packages/host-prod/src/ads-maker.ts"
+   ]
+  },
+  {
+   "id": "intake-watch",
+   "road": "app",
+   "gate": "app-reply",
+   "built": true,
+   "rounds": 1,
+   "roundsWhy": "a client never waits for a disagreement between agents",
+   "opener": "the watch on the live chat",
+   "answerer": "the chat agent",
+   "confirm": [
+    "the watch passes the rewrite; refused again, both on the ruling"
+   ],
+   "sites": [
+    "packages/marketing/src/marketing/services/intake-watch-talk.ts",
+    "packages/marketing/src/marketing/services/intake-chat-core.ts"
+   ]
   }
  ],
  "noTalk": [

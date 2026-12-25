@@ -11,6 +11,7 @@ import {
   CLIENT, DATE, PERIOD, m2aRig, runFor, storeDoc,
 } from "./m2a-kit";
 import { N_PROBES } from "./talk-n-probes";
+import { Q_PROBES } from "./talk-q-probes";
 import { answer, asked, call, close, done, talkOf, type Rig }
   from "./talk-kit";
 
@@ -69,6 +70,7 @@ const handed: Open = async (r) => {
 };
 
 const PROBES: Record<string, () => Promise<object>> = {
+  ...Q_PROBES,
   consult: probe(asked, "marketing-strategist"),
   escalation: probe(escalated, "creative-director"),
   "hand-over": probe(handed, "creative-director"),
@@ -78,17 +80,18 @@ const PROBES: Record<string, () => Promise<object>> = {
 const LIST = JSON.parse(readFileSync(new URL(
   "../../../../../org/talk-channels.json", import.meta.url), "utf8")) as {
   channels: { id: string; road: string; built: boolean;
-    probe?: string }[] };
+    probe?: string; rounds?: number }[] };
 const APP = LIST.channels.filter((c) => c.road === "app" && c.built);
 // a channel whose functions this package cannot import names the suite
 // that runs it
 const BUILT = APP.filter((c) => c.probe === undefined);
 
 describe("each built app channel, run for real", () => {
-  it.each(BUILT.map((c) => c.id))("%s", async (id) => {
-    expect(PROBES[id], `${id}: built with no probe`).toBeDefined();
-    expect(probeFaults(id, await PROBES[id]!())).toEqual([]);
-  }, 30000);
+  it.each(BUILT.map((c) => [c.id, c.rounds] as const))("%s",
+    async (id, rounds) => {
+      expect(PROBES[id], `${id}: built with no probe`).toBeDefined();
+      expect(probeFaults(id, await PROBES[id]!(), rounds)).toEqual([]);
+    }, 30000);
 });
 
 describe("a channel probed by another suite", () => {

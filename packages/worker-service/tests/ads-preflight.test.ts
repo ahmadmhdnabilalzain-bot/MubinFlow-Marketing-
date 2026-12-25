@@ -8,7 +8,8 @@ import {
   adviceFor, adviceWords, CRITERIA, GATE, preflight, preflightMaker,
   type PanelRead,
 } from "../src/ads-preflight";
-import { adsPreviewOver } from "../src/ads-preview";
+import { adsPreviewOver, type CreativeMaker }
+  from "../src/ads-preview";
 import type { AdsCreative, AdsPlan } from "../src/ads-ports";
 import { queuedMessages } from "../src/client-messages";
 import { C, FORM, ORDER, own, rig, START } from "./ads-kit";
@@ -29,7 +30,7 @@ const D = mk("d", "Fresh bread in Dubai.", "خبز طازج في دبي.");
 
 /** The recorded stand-in: answers by the ad's wording and the question. */
 const key = (q: string) => [...CRITERIA, GATE].find((k) =>
-  q.startsWith(k.question))!.key;
+  q.startsWith(k.question))?.key;
 const SCRIPT: Record<string, Record<string, "clear" | "stop">> = {
   "Fresh khubz": { clear: "clear", fit: "clear", short: "clear",
     claims: "clear" },
@@ -43,7 +44,9 @@ function recorded(script = SCRIPT): ModelSession & { calls: number } {
     ModelSession["run"]>[0]) => {
     s.calls++;
     const row = Object.entries(script).find(([k]) => r.first.includes(k));
-    const verdict = row?.[1][key(r.first)] ?? "unsure";
+    // the manager's question on a talk that went up is no criterion
+    const asked = key(r.first);
+    const verdict = asked ? row?.[1][asked] ?? "unsure" : "stop";
     await r.dispatch("submit_check", { verdict, why: "recorded" });
     return end;
   } };
@@ -133,7 +136,11 @@ function door(o: Parameters<typeof rig>[0] = {}) {
   const r = rig(o);
   const s = recorded();
   let made = 0;
-  const inner = async () => { made++; return [D, B, A]; };
+  // told the reader's point, the writer mends B and leaves D as it was
+  const inner: CreativeMaker = async (_c, _o, _p, change) => {
+    if (!change) made++;
+    return change?.old.id === "b" ? [{ ...A, id: "b" }] : [D, B, A];
+  };
   const preview = adsPreviewOver(r.e as never, preflightMaker(
     r.e as never, inner, readWith(s), () => START), () => START);
   return { r, s, preview, made: () => made };
@@ -143,20 +150,22 @@ describe("the door the order's preview step calls", () => {
   it("shows the client the ads best first, with the advice", async () => {
     const d = door();
     const shown = await d.preview.show(C, ORDER, PLAN);
-    expect(shown.creatives.map((c) => c.id)).toEqual(["a", "d", "b"]);
+    // b was mended and passed; d went up and was ruled held
+    expect(shown.creatives.map((c) => c.id)).toEqual(["b", "a", "d"]);
     const mail = (await queuedMessages(d.r.records, C)).map((m) => m.key);
     expect(mail.sort()).toEqual([`ads-preview/${ORDER}/${PLAN.id}/advice`,
       `ads-preview/${ORDER}/${PLAN.id}/shown`]);
     const kept = await adviceFor(d.r.e as never, C, ORDER, PLAN.id);
-    expect(kept!.creatives.map((c) => c.id)).toEqual(["a", "d", "b"]);
+    expect(kept!.creatives.map((c) => c.id)).toEqual(["b", "a", "d"]);
   });
   it("reads once for a plan: shown twice is one reading, one mail",
     async () => {
       const d = door();
       await d.preview.show(C, ORDER, PLAN);
+      const calls = d.s.calls;
       await d.preview.show(C, ORDER, PLAN);
       expect(d.made()).toBe(1);
-      expect(d.s.calls).toBe(12);
+      expect(d.s.calls).toBe(calls);
       expect(await queuedMessages(d.r.records, C)).toHaveLength(2);
     });
   it("runs through the order step: ranked before the client acts",
@@ -170,7 +179,7 @@ describe("the door the order's preview step calls", () => {
       await d.r.tick(START);
       const run = await d.r.records.get<{ creatives: Record<string,
         { status: string }> }>("ads-order", `${C}/${ORDER}`);
-      expect(Object.keys(run!.creatives)).toEqual(["a", "d", "b"]);
+      expect(Object.keys(run!.creatives)).toEqual(["b", "a", "d"]);
       expect(Object.values(run!.creatives).map((c) => c.status))
         .toEqual(["shown", "shown", "shown"]);
       const spent = d.r.log.filter((l) => l.startsWith("start:"));
