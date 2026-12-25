@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T16:25Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T16:28Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -49,7 +49,7 @@ is added here the moment it comes.
 - **3.3** The manager has the whole brief and chat history
   `----` Being built
 - **3.4** Managers run on the higher model
-  `----` 2 of 5 do; the other 3 need your word
+  `----` 2 of 5 do; the other 3 use Opus for decisions: going in
 - **3.5** The chat cannot end with something still missing
   `----` Being built
 - **3.6** Nothing assumed, nothing left to sort out later

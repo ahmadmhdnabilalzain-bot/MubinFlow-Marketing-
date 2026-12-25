@@ -5615,12 +5615,14 @@ The owner's words are in
   and which on Sonnet, and on the lead's advice to move the Marketing
   Strategist and the Quality Reviewer: "Yes do the switch to opus"; on the
   Film Editor: "doesnt the film editor requires much better visuals handling
-  and thats why opus?"
+  and thats why opus?" Later, on the account manager, the operations manager
+  and the performance lead using Opus only when they decide between two
+  agents, or staying on Sonnet: "Opus for decisions".
   Rule: eight agents run on Opus 5.6: the managing director, client
   onboarding, the creative director, the graphic designer, the generation
   specialist, the film editor, the marketing strategist and the quality
-  reviewer. The other fifteen run on Sonnet 5.6, the account manager with
-  them (5bn).
+  reviewer. The other fifteen run on Sonnet 5.6; a manager among them
+  decides between two agents on Opus.
 - **5di** (2026-12-25) Owner, shown every service with its parts and tasks:
   "Letterhead, presentation need to be added to service 2"; "We dont do
   email marketing"; then "Anything apart from the agreed services after

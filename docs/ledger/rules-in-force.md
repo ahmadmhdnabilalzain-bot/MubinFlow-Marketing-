@@ -2812,7 +2812,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5dh: eight agents run on Opus 5.6: the managing director, client onboarding,
   the creative director, the graphic designer, the generation specialist, the
   film editor, the marketing strategist and the quality reviewer. The other
-  fifteen run on Sonnet 5.6, the account manager with them (5bn).
+  fifteen run on Sonnet 5.6; a manager among them decides between two agents on
+  Opus.
 - 5di: five services and no other: website; logo and identity (logo, business
   cards, email signatures, stamp, letterhead, presentation); social media
   content; search; paid ads management. Every other service, open or closed,
