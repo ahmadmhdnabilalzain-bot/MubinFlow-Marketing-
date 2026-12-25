@@ -50,7 +50,8 @@ test('4kc: a creative judgement needs a media-review file', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-'));
   const good = path.join(dir, 'ok.md');
   fs.writeFileSync(good, reviewFile({ text: 'Fine.', inputTokens: 1,
-    outputTokens: 1, thoughtTokens: 0 }, 'claude-opus-5-6', '0.0100'));
+    outputTokens: 1, thoughtTokens: 0 }, 'claude-opus-5-6', '0.0100')
+    + 'Talk: none nothing-refused\n');
   const wrong = path.join(dir, 'wrong.md');
   fs.writeFileSync(wrong, 'Fine.\nModel: other\n');
   const r = (o) => rec({ role: 'creative-director', kind: 'review',
@@ -65,6 +66,20 @@ test('4kc: a creative judgement needs a media-review file', () => {
   assert.match(judgementProblems(rec({ judgement: 'picture' }), rd)[0],
     /no media-review file/);
   assert.deepEqual(judgementProblems(rec(), rd), []);
+});
+
+test('a review file without a Talk: line is refused', () => {
+  const of = (tail) => judgementProblems(rec({ judgement: 'picture',
+    reviewFile: 'r.md' }),
+  () => `Fine.\nModel: claude-opus-5-6\nCost: USD 0.1\n${tail}`);
+  assert.match(of('')[0], /no Talk: line/);
+  // only the file's last line counts, not one quoted in the answer
+  assert.match(of('Talk: x confirmed\nmore text\n')[0], /no Talk: line/);
+  assert.match(of('Talk: none\n')[0], /no Talk: line/);
+  assert.match(of('Talk: j/a open\n')[0], /is open, not confirmed/);
+  assert.match(of('Talk: j/a stopped\n')[0], /stops the work/);
+  assert.deepEqual(of('Talk: j/a confirmed\n'), []);
+  assert.deepEqual(of('Talk: none nothing-refused\n'), []);
 });
 
 test('4ka: a recommendation names the agent, never the lead', () => {

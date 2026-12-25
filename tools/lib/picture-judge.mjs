@@ -11,6 +11,7 @@ import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { reviewFile, systemText } from '../media-review.mjs';
+import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
 import { MODEL } from './concept-bench.mjs';
@@ -206,6 +207,7 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const ok = approvedFor(r.text, r.version);
   const talk = await reviewTalk({ file, step, made, jobNumber, deps },
     { ...r, ok, points: pointsOf(r.text) });
+  stampTalk(r.out, talk);
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
     && spokeOf(talk, r.version)) {
     return byRuling({ file, step, made, r, talk, sign, flow, jobNumber,
