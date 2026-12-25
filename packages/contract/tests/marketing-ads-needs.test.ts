@@ -11,7 +11,7 @@ const OK = { "snapchat-profile": UUID, "linkedin-page": "107655573",
   "linkedin-admin": "yes", "reddit-pixel": "yes",
   "reddit-profile": "yes", "meta-page": "yes", "tiktok-identity": "yes",
   "x-payment": "yes",
-  "youtube-film": "https://youtu.be/dQw4w9WgXcQ",
+  "youtube-film": "https://youtu.be/dQw4w9WgXcQ", "youtube-own": "yes",
   "youtube-site": "https://bakery.example/" };
 const form = (platforms: string[], extra: object = {}) => ({
   platforms: platforms.map((platform) => ({ platform, adAccount: null })),

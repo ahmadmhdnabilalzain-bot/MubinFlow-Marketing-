@@ -179,6 +179,13 @@
    ],
    "needs.youtube-site.help": [
     "It begins https://"
+   ],
+   "needs.youtube-own.ask": [
+    "Is this film yours to advertise?"
+   ],
+   "needs.youtube-own.help": [
+    "Answer yes only if you own it, or have the right to use ",
+    "everything in it in an advert."
    ]
   },
   "app-logo": {
@@ -2294,6 +2301,15 @@
    "figNone": [
     "We could not read what was spent since {since}, so no sum ",
     "is shown. You approved AED {limit}."
+   ],
+   "filmNotShown": [
+    "The film and your logo are not shown here. Your ad plays",
+    " this film, with your logo:"
+   ]
+  },
+  "ads-preview": {
+   "film": [
+    "the film is not shown here: {link}"
    ]
   },
   "ads-report": {
@@ -2305,6 +2321,10 @@
     "Your first month of ads is complete ({from} to {to}). We ",
     "could not read the figures of your ad platforms, so none is ",
     "shown here, your spend included."
+   ],
+   "wholeAccount": [
+    "The earlier figures are your whole ad account, not only ",
+    "ads like ours. "
    ]
   },
   "ads-roi": {

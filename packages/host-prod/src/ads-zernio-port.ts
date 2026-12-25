@@ -175,7 +175,7 @@ Promise<AdsBuildAnswer> {
   if (account.timeZone && account.timeZone !== "Asia/Dubai") return no(
     "the ad account's time zone is not Dubai", "timezone");
   const yt = x === "youtube";
-  const made = yt ? await youtubeParts(d, client, form, c)
+  const made = yt ? await youtubeParts(d, client, form, c, p)
     : await partsOf(d, client, order, form, c);
   if (!made.parts) return no(made.why!, made.mend);
   const endDate = plusDays(p.startDate, p.days - 1);

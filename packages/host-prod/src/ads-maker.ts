@@ -131,7 +131,11 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
     if (!made.ok) throw new Error(made.why);
     return Promise.all(made.creatives.map(async (c) => {
       const media = await d.media?.(client, c.platform);
-      return media ? { ...c, media } : c;
+      // the client approves the film by its link, with the words
+      const film = c.platform === "youtube"
+        ? form.accounts?.["youtube-film"] : undefined;
+      return { ...c, ...(media ? { media } : {}),
+        ...(film ? { film } : {}) };
     }));
   };
 }

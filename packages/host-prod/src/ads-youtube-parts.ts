@@ -4,28 +4,30 @@
 // 2026-12-25). A Demand Gen campaign on YouTube only. It bids for clicks
 // (there is no bidding for views), so it serves the visits goal alone.
 import { adsYoutubeId, type MarketingAdsForm } from "@payroll/contract";
-import type { AdsCreative } from "@payroll/marketing-worker-service";
+import type { AdsCreative, AdsPlatformPlan }
+  from "@payroll/marketing-worker-service";
 import type { ZernioPortDeps } from "./ads-zernio-port";
 import type { Parts } from "./ads-zernio-parts";
 import { CAP } from "./ads-zernio-words";
 
-/** The most a click may cost, in dirhams; the daily budget still caps
- * the spend. [judgment] */
-export const CLICK_BID_AED = 2;
 const NAME = 25;
 
 export async function youtubeParts(d: ZernioPortDeps, client: string,
-  form: MarketingAdsForm, c: AdsCreative): Promise<Parts> {
+  form: MarketingAdsForm, c: AdsCreative, line: AdsPlatformPlan):
+Promise<Parts> {
   if (form.goal !== "visits") {
     return { mend: "goal" as const, why: `an ad for the goal `
       + `"${form.goal}" cannot be made on youtube` };
   }
-  const film = adsYoutubeId(form.accounts?.["youtube-film"] ?? "");
+  // the film is the approved ad's own, never a later form's
+  const film = adsYoutubeId(c.film ?? "");
   const site = form.accounts?.["youtube-site"];
   if (!film) return { mend: "media" as const,
-    why: "there is no YouTube film link on the form" };
+    why: "the approved ad names no YouTube film" };
   if (!site) return { mend: "site" as const,
     why: "there is no website address to send people to" };
+  if (!line.bid) return { mend: "other" as const,
+    why: "the ads specialist has not set the click cap" };
   const file = c.media?.kind === "image" ? c.media.file : undefined;
   if (!file || !await d.address(client, file)) {
     return { mend: "media" as const,
@@ -44,6 +46,6 @@ export async function youtubeParts(d: ZernioPortDeps, client: string,
   return { file, parts: { youtubeVideoId: film, linkUrl: site,
     businessName: name, headlines: [name], longHeadlines: words,
     descriptions: words, bidStrategy: "LOWEST_COST_WITH_BID_CAP",
-    bidAmount: CLICK_BID_AED,
+    bidAmount: line.bid.aed,
     languages: [...(en ? ["en"] : []), ...(ar ? ["ar"] : [])] } };
 }

@@ -46,6 +46,7 @@ import {
 import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
 import { pgRecords } from "./kv";
 import { askOf, readerOf } from "./model-ask";
+import { bidderOf } from "./ads-bidder";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
@@ -237,12 +238,9 @@ const offAccounts = (why: string): AdsPorts["accounts"] => ({
  * the real one over the host's model door, with the ranked preflight in
  * front of the client. With no door the maker throws and the order is
  * held under that reason: canned text is never sent for a paid order. */
-async function makerOf(h: ProdHost, s: AdsSeams, e: JobEnv):
-Promise<CreativeMaker> {
+async function makerOf(h: ProdHost, s: AdsSeams, e: JobEnv,
+  ask: Ask | null): Promise<CreativeMaker> {
   if (s.creatives) return s.creatives;
-  const ask = s.ask !== undefined ? s.ask : await askOf(process.env, {
-    job: "INT-ads-creatives", capEnv: "MARKETING_ADS_CAP_USD",
-    service: "paid-social" }).catch(() => null);
   const read = s.read !== undefined ? s.read : await readerOf(process.env,
     { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD" })
     .catch(() => null);
@@ -331,13 +329,18 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
       ?? { approved: [], never: [], regulated: true } }), facts), rec);
   const order = adsOrderPort(h);
+  const ask = s.ask !== undefined ? s.ask : await askOf(process.env, {
+    job: "INT-ads-creatives", capEnv: "MARKETING_ADS_CAP_USD",
+    service: "paid-social" }).catch(() => null);
+  const forms = adsFormStore(h.db, h.time.iso);
   const google = withGoogleAds(h, { accounts: acc,
     writers: { ...await zernioWriters(h, s.http ? { http: s.http } : {}),
       ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
       ...s.writers }, run: s.run ?? await runOver(h, s, rec) });
   const ports: AdsPorts = { order: holdOrders(h, "ads", order),
     accounts: google.accounts,
-    preview: adsPreviewOver(env(), await makerOf(h, s, env()),
+    bid: bidderOf(ask, (o) => forms.read(o)),
+    preview: adsPreviewOver(env(), await makerOf(h, s, env(), ask),
       h.time.iso),
     writers: google.writers, run: google.run, replies,
     // no new spend while a comment alarm is open (the crisis hold)
@@ -432,6 +435,7 @@ export async function viewOver(rec: AdsRecords, client: string,
     text: c.creative.text, status: c.status,
     ...(c.creative.search ? { search: c.creative.search } : {}),
     ...(c.creative.media ? { media: c.creative.media } : {}),
+    ...(c.creative.film ? { film: c.creative.film } : {}),
     left: Math.max(0, 2 - c.rounds) })),
   // the paused campaigns an earlier plan left: kept, never deleted
   retired: (s.retired ?? []).map((x) => ({ platform: x.platform,

@@ -5,6 +5,7 @@ import { fileMatter } from "./team-matter";
 import {
   addDays, gulfDate, makePlan, replanned, tell, type AdsRun,
 } from "./ads-core";
+import { setBids } from "./ads-bid";
 import * as say from "./ads-order-texts";
 import { type AdsPlan, type AdsPlatform, type AdsTotals } from "./ads-ports";
 import { want } from "./ads-switch";
@@ -66,7 +67,10 @@ export async function plan(r: AdsRun): Promise<AdsGo> {
   const no = r.s.planNo ?? 1, start = addDays(gulfDate(r.at), 1);
   const made = makePlan(r.order, r.cfg.form, r.s.linked, start, r.at, no);
   const old = r.s.plan;
-  if (!old) { r.s.plan = made; r.s.planNo = no; return "next"; }
+  if (!old) {
+    await setBids(r, made);
+    r.s.plan = made; r.s.planNo = no; return "next";
+  }
   if (shape(old) === shape(made)) return "next";
   if (Object.keys(r.s.launched).length > 0) {
     await holdBack(r, old, made);
@@ -104,6 +108,7 @@ export async function plan(r: AdsRun): Promise<AdsGo> {
   }
   delete r.s.link; delete r.s.moneyAsked; delete r.s.money;
   delete r.s.held.money;
+  await setBids(r, next);
   r.s.plan = next; r.s.planNo = no + 1;
   replanned(r.s, r.at);
   return "next";
