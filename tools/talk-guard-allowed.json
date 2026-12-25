@@ -56,5 +56,12 @@
     "reason": "the writer's own reply; the strings are its task" },
   { "file": "tools/lib/opening-receipt.mjs",
     "line": "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
-    "reason": "the director's own reply; the strings are its task" }
+    "reason": "the director's own reply; the strings are its task" },
+  { "file": "tools/lib/make-signoff.mjs",
+    "line": "round: 1, done: true, talks: [],",
+    "reason": "a new sign-off record appended for the client's approval" },
+  { "file": "tools/lib/social-film-script.mjs",
+    "line": "again: (asks) => mended(run, say, asks),",
+    "reason":
+      "mended() hands work over as {event}, or files the writer's reply" }
 ]

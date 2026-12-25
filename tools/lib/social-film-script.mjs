@@ -180,13 +180,18 @@ const HEARD = 'Your mend could not be taken: ';
 const ANSWER = 'Answer the director in a line or two, in your own words: '
   + 'what you do now.';
 
+const faultsOf = (reading) => {
+  const faults = reading ? buyerFaults(reading) : [];
+  return faults.length ? `\nThe buyer's faults: ${faults.join('; ')}` : '';
+};
+
 /** The writer's mend on `asks`, taken only where it keeps the rules;
  * [] when taken, else what it broke. */
 async function mendOnce({ ask, write, brief, got, door }, asks) {
   const f = filmOrder(brief);
   const task = `${rulesOf(f)}\n\n${got.base}\n\nThe buyer read this `
     + `script: ${JSON.stringify(got.script)}\nMend exactly this and keep `
-    + `the rest: ${asks}`;
+    + `the rest: ${asks}${faultsOf(got.reading)}`;
   const script = read(await write(task));
   const why = scriptChecks(script, f);
   if (why.length) return why;
@@ -226,16 +231,14 @@ async function ruledOn(a, ruling) {
   throw new Error(`the ruled script breaks ${why.join('; ')}: it is held`);
 }
 
-/** The director's reading: the buyer's faults where the buyer read it,
- * else the director's own call. */
+/** The director's reading, in the director's own words, with the
+ * buyer's faults before them where the buyer read it. A script the buyer
+ * still faults is not settled, whatever the words. */
 async function directorReads(got, say) {
-  if (!got.reading) {
-    return verdictOf(await say(DIRECTOR, 'confirm', `${FORM.confirm}\n`
-      + dataOf({ script: got.script })));
-  }
-  const faults = buyerFaults(got.reading);
-  return { settled: !faults.length, words: faults.join('; ')
-    || `Taken: ${got.reading.offered || 'the script stands'}` };
+  const faults = got.reading ? buyerFaults(got.reading) : [];
+  const v = verdictOf(await say(DIRECTOR, 'confirm', `${FORM.confirm}\n`
+    + dataOf({ script: got.script, ...(faults.length && { faults }) })));
+  return { settled: v.settled && !faults.length, words: v.words };
 }
 
 /** Why the script's talk still holds the frames and the page. */
@@ -254,7 +257,8 @@ export async function settleScript(a) {
   const run = { ...a, door };
   const t = await settle(got.talks, { id: nextTalkId(got.talks,
     'film-script'), channel: 'film-seats', opener: DIRECTOR,
-  answerer: WRITER, about: 'Read the script as its buyer',
+  answerer: WRITER, event: 'opener',
+  about: 'Read the script as its buyer',
   answer: JSON.stringify(got.script), save,
   read: () => directorReads(got, say),
   again: (asks) => mended(run, say, asks),
