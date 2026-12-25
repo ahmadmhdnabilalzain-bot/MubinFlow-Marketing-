@@ -54,8 +54,8 @@ export const readBy = async (say, who, material, channel) => verdictOf(
 export function received(talks, { prefix, channel, maker, director,
   material, say, redo, save }) {
   return settle(talks, { id: nextTalkId(talks, prefix), channel,
-    opener: maker, answerer: director,
-    event: 'answerer', about: 'A direction was handed to the maker.',
+    opener: maker, answerer: director, about: 'Received and usable?',
+    event: 'answerer',
     answer: material(), save,
     read: () => readBy(say, maker, material(), channel),
     again: async (question) => { await redo(question); return material(); },

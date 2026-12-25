@@ -44,7 +44,8 @@ export async function openingTalk(ctx, deps, note) {
     .slice(0, 16)}`;
   const talk = await settle(kept.talks, { id, channel: CHANNEL,
     opener: DIRECTOR, answerer: WRITER, about: note, save: kept.save,
-    again: (words) => say(WRITER, 'answer', `${USE}\n\n${note}\n\n${
+    again: (words) => say(WRITER, 'answer',
+      `${USE}\n\n${note}\n\n${
       words === note ? '' : `The director said: ${words}`}`),
     read: async (_t, answer) => verdictOf(await say(DIRECTOR, 'read',
       `${CHECK}\n\nYour opening:\n${note}\n\nThe writer:\n${answer}`)),

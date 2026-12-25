@@ -19,6 +19,7 @@ import { assertWhole, batchesOf, sectionsOf } from
 import { isRuleRead, ruleAnswer } from './lib/rule-read-standin.mjs';
 import { wordCheckFiles } from './lib/word-check-scan.mjs';
 import { wordNotes } from './lib/word-notes.mjs';
+import { ruleSeat } from './lib/had-testkit.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const HARMLESS = 'Live music where people live; watch it live.';
@@ -80,7 +81,7 @@ test('a finding still open blocks the piece in the loop', async () => {
       '--- adjustments ---\n')[1]).map((_, index) => ({ index,
       status: 'applied' })), text: BADGE }) });
   const talk = (c) => c.system.startsWith('Talk.')
-    ? opus('{"words":"The mark is dropped."}') : fake(c);
+    ? opus(ruleSeat(c, 'The mark is dropped.')) : fake(c);
   const ports = { config: config(false), sections: () => sec,
     model: async (c) => isRuleRead(c) ? finder()(c) : talk(c) };
   await assert.rejects(generate(job(), ports), (e) => {
@@ -99,7 +100,7 @@ test('a note the reader upholds is never dropped', async () => {
   const out = await mendRules({ draft: HARMLESS, sections: sec,
     notes: [{ word: 'live' }], write: mend,
     ask: async (r) => opus(r.system.startsWith('Talk.')
-      ? '{"words":"The draft is held."}' : JSON.stringify({ findings: [],
+      ? ruleSeat(r, 'The draft is held.') : JSON.stringify({ findings: [],
         notes: [{ index: 0, breaks: true, why: 'it marks a product' }] })) });
   assert.equal(out.record.status, 'blocked');
   assert.equal(out.record.talks[0].state, 'confirmed');

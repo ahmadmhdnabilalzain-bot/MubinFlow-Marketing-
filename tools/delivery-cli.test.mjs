@@ -143,9 +143,15 @@ test('three refusals go up, are ruled and confirmed, then a pass', () => {
   const no = { pass: false, words: 'Not there.' };
   for (let n = 1; n <= 3; n += 1) checked(done, [no]);
   const up = checked(done, [no, { words: 'Put it in the footer.' },
-    { words: 'I put it there.' }, { words: 'I check the footer.' }]);
+    { words: 'I put it there.' }, { confirmed: false, words: 'No.' }]);
   assert.match(up, /RULED by \S+: Put it in the footer\./);
-  assert.match(up, /CONFIRMED by web-developer[^]*by quality-reviewer/);
+  // words with no yes, and a no, confirm nothing: the round stays open
+  assert.doesNotMatch(up, /CONFIRMED by/);
+  assert.match(up, /ruling is not confirmed yet/);
+  const yes = (words) => ({ confirmed: true, words });
+  const had = checked(done, [no, yes('I put it there.'),
+    yes('I check the footer.')]);
+  assert.match(had, /CONFIRMED by web-developer[^]*by quality-reviewer/);
   assert.match(open(), /OPEN adjustment round 2 is not done/);
   assert.match(checked(done, [{ pass: true, words: 'In the footer.' }]),
     /RECORDED round 2 done/);

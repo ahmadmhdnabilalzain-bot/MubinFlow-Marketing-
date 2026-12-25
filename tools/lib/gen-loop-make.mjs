@@ -1,10 +1,12 @@
 // The one paid make (the owner, 24 December: no credits spent twice for
 // one thing). The sheet has been drafted and reviewed, with no vendor
 // call, before this. The thing is made once from it and judged; only a
-// named fault makes it again, two at most. The count is written before
+// named fault makes it again, two at most, and the judge who named it
+// reads the new one (made-talk.mjs). The count is written before
 // each call, and what is on file is judged or taken, never bought again.
 import { LoopRefusal } from "./gen-loop-config.mjs";
 import { locked } from "./gen-loop-lock.mjs";
+import { madeTalk, madeTalkId, stopped } from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
@@ -16,7 +18,7 @@ const ASK = "Judge the made thing below against the same segments and its "
   + "approved sheet. An adjustment is a fault that needs it made again; "
   + "none found needs a reason per segment.";
 
-const sheetTask = (ctx, plan, made) => `${ASK}\n\n${ctx.job.task}\n\n`
+export const sheetTask = (ctx, plan, made) => `${ASK}\n\n${ctx.job.task}\n\n`
   + `--- approved sheet ---\n${plan}\n\n--- the made thing ---\n${
     made.note ?? ""}`;
 
@@ -88,11 +90,12 @@ async function start(ctx, shelf, sheet, steps) {
   if (!filed) return { n, plan: await steps.fit(sheet) };
   ctx.record.taken = true;
   return { n, plan: filed.plan, made: filed.made, faults: filed.faults,
-    filed: filed.n };
+    filed: filed.n, status: filed.status };
 }
 
 /** Makes the thing from the approved sheet. `steps`: { fit(text),
- * render(plan), judge(task, files), mend(plan, faults) }. */
+ * render(plan), judge(task, files), sheet(plan, made),
+ * mend(plan, faults) -> { text, rows }, seats (made-talk.mjs) }. */
 export async function makeJudged(ctx, sheet, steps) {
   ctx.record.makes = [];
   ctx.record.judged = [];
@@ -101,31 +104,56 @@ export async function makeJudged(ctx, sheet, steps) {
   return shelf.lock ? locked(shelf.lock, run) : run();
 }
 
+/** The maker's answer to the judge: mends the sheet and buys the next
+ * make where one is left; null where none is. */
+const remake = (ctx, shelf, at, steps) => async (points) => {
+  if (at.n >= MOST_MAKES) return null;
+  const mended = await steps.mend(at.plan, [{ what: points,
+    where: "the made thing", rule: "the make talk" }]);
+  const plan = await steps.fit(mended.text);
+  const words = mended.rows.map((r) =>
+    [r.outcome, r.reason].filter(Boolean).join(": ")).join("; ");
+  // the same sheet again would buy the same fault: the words answer
+  if (plan !== at.plan) {
+    Object.assign(at, { plan, made: undefined });
+    await buy(ctx, shelf, at, steps);
+  }
+  return words;
+};
+
+/** The first judging; true where the thing passes it. */
+async function passes(ctx, at, steps) {
+  if (at.faults === undefined) {
+    at.faults = await faultsOf(ctx, at.plan, at.made, steps);
+  }
+  ctx.record.judged.push(at.faults ?? UNSEEN(ctx.job.kind));
+  return !at.faults?.length;
+}
+
 async function madeAndJudged(ctx, shelf, sheet, steps) {
   const at = await start(ctx, shelf, sheet, steps);
-  for (;;) {
-    if (!at.made) await buy(ctx, shelf, at, steps);
-    const { plan, made } = at;
-    if (at.faults === undefined) {
-      at.faults = await faultsOf(ctx, plan, made, steps);
-    }
-    const faults = at.faults;
-    const keep = (status) => shelf.put(at.filed,
-      { plan, made, faults, status });
-    ctx.record.judged.push(faults ?? UNSEEN(ctx.job.kind));
-    if (!faults?.length) {
-      keep("passed");
-      return made;
-    }
-    keep("faulty");
-    const next = at.n < MOST_MAKES
-      ? await steps.fit(await steps.mend(plan, faults)) : plan;
-    // the same sheet again would buy the same fault: stop
-    if (next === plan) {
-      keep("refused");
-      throw refusal(ctx, `made ${at.n} times and still faulty: ${
-        named(faults)}`, made);
-    }
-    Object.assign(at, { plan: next, made: undefined });
+  if (at.status === "refused") {
+    throw refusal(ctx, `made ${at.n} times and still faulty: ${
+      named(at.faults)}`, at.made);
   }
+  if (!at.made) await buy(ctx, shelf, at, steps);
+  const keep = (status) => shelf.put(at.filed,
+    { plan: at.plan, made: at.made, faults: at.faults, status });
+  const open = ctx.record.talks.some((t) => t.id === madeTalkId(ctx.job));
+  if (at.status === "passed" || (!open && await passes(ctx, at, steps))) {
+    keep("passed");
+    return at.made;
+  }
+  keep("faulty");
+  const talk = await madeTalk(ctx, at.faults, {
+    made: () => at.made, sheet: () => steps.sheet(at.plan, at.made),
+    again: remake(ctx, shelf, at, steps) }, steps.seats);
+  const why = stopped(talk, at.n);
+  // what is filed with a refused thing: the judge's last words
+  at.faults = why ? [{ what: talk.turns.findLast((x) => ["ask", "again"]
+    .includes(x.kind)).text, where: "the made thing",
+    rule: "the make talk" }] : [];
+  keep(why ? "refused" : "passed");
+  if (why) throw Object.assign(why, { made: at.made, record: ctx.record });
+  return at.made;
 }

@@ -96,8 +96,7 @@ export async function placeShot(o, { prompt, uploads = [] }) {
     }, make: () => takeOf(own, { task: `${task}${more}`, uploads,
       people: false, role: '' }) });
     await peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask }).heard({
-      key: `place ${task}`, verdict: { ...t.verdict,
-        change: 'people are shown where nobody was asked' },
+      key: `place ${task}`, verdict: t.verdict,
       bytes: t.bytes ?? turn });
     cost += t.paid;
     if (t.verdict.believed) break;
