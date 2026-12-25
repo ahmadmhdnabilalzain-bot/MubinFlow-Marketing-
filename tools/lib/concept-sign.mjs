@@ -10,7 +10,7 @@ import { refusedBy, unsignedResult } from './flow-step.mjs';
 import { markOf } from './make-util.mjs';
 import { passedReview, scoreOf, verdictOf }
   from './make-rules.mjs';
-import { directorSignOff } from './visual-flow-make.mjs';
+import { directorSignOff } from './visual-flow-records.mjs';
 
 const ART = 'website-concept';
 const fail = (code, message) => ({ ok: false, code, message });

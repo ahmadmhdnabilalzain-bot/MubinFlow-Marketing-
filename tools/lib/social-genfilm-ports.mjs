@@ -212,6 +212,7 @@ export async function genFilmPorts(o) {
     rate: (f, holds) => measureRate('cinematic', f, holds),
     distinct: (f, until) => distinctFrames(f, until),
     looksReal: looksRealDoor(filmJudges(o)),
+    job: o.job,
     talk: peopleTalks({ job: o.job, dir: o.dir, ask: o.ask }),
     direct: directDoor(filmJudges(o)),
     compareBar: compareBarDoor(filmJudges(o)),

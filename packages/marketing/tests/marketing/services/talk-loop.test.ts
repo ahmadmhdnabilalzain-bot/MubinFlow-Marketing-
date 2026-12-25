@@ -108,6 +108,11 @@ describe("escalation to an agent: the raiser confirms", () => {
       urgent: false });
     expect(e.ok, e.message).toBe(true);
     const id = e.output.talk as string;
+    // the reason is code's line: filed as an event, not the raiser's words
+    const open = await r.ports.store.get(CLIENT, "consult", id);
+    expect(open.ok && open.record.turns?.map((x) => [x.kind, x.by]))
+      .toEqual([["event", "creative-director"]]);
+    expect(open.ok && open.record.state).toBe("open");
     expect((await answer(r, id, "creative-director", "Take the first."))
       .ok).toBe(true);
     expect(await marketingTalkHold(r.ports.store, CLIENT)).toContain(id);

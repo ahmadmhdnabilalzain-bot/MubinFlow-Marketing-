@@ -27,17 +27,19 @@ export async function moveOf(r: Rig, id: string, agent: string) {
 }
 export const answer = async (r: Rig, id: string, by: string, text: string) =>
   call((await moveOf(r, id, by)).host, "consult_answer",
-    { consult: id, answer: text });
+    // a manager's ruling says whether the work stands
+    { consult: id, answer: text,
+      ...((await talkOf(r, id)).ruler === by ? { stands: true } : {}) });
 export const close = async (r: Rig, id: string, by: string, settled: boolean,
   words = "I go on warm.") => call((await moveOf(r, id, by)).host,
   "talk_close", { talk: id, settled, words });
 export const done = (h: Awaited<ReturnType<typeof runFor>>) =>
   call(h.host, "task_update", { task: h.task.id, status: "done" });
 
-export async function asked(r: Rig) {
+export async function asked(r: Rig, ref?: object) {
   const h = await runFor(r, "copywriter", "start", "copy-deliverable");
-  const a = await call(h.host, "consult",
-    { to: "marketing-strategist", question: Q });
+  const a = await call(h.host, "consult", { to: "marketing-strategist",
+    question: Q, ...(ref ? { ref } : {}) });
   expect(a.ok, a.message).toBe(true);
   return { h, id: a.output.consult as string };
 }

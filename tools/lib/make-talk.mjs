@@ -3,6 +3,8 @@
 // mended document. Where the seat above signed instead, the signer who
 // returned it reads it once and says settled or what is still open; after
 // three rounds the manager above both rules, and both confirm having it.
+import { createHash } from 'node:crypto';
+import { fileWork } from './ruling-case.mjs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
@@ -43,26 +45,49 @@ function mine(talks, c) {
     open: false };
 }
 
+// filed before the maker's run, so a run that dies leaves what it began from
+const MARK = 'The work ruled on: ';
+const markOf = (work) => createHash('sha256').update(laid(work)).digest('hex');
+
+/** True where the work on file was made on the ruling and its asker has
+ * not yet answered: it is asked about next, never made again. */
+function unasked(t, work) {
+  const at = t.turns.findLastIndex((x) => x.text.startsWith(MARK));
+  return at >= 0 && t.turns[at].text !== MARK + markOf(work)
+    && !t.turns.slice(at).some((x) => x.by === t.asker
+      && (x.kind === 'again' || x.refusal));
+}
+
 /** A ruling against the document goes to its maker: a new version, which
  * the one who returned it takes, else the talk holds (two tries over all
  * runs). Where nothing can make it again, it is held as ruled. */
 function actOf(c) {
   const { remake } = c;
   if (!remake) return async () => LATER;
-  return onNewWork(remake.work, async (order, t) => {
-    const was = laid(await remake.work());
-    await remake.make(order);
-    const work = await remake.work();
-    if (laid(work) === was) return;
+  let accepted = null;
+  return onNewWork(() => accepted, async (order, t) => {
+    let work = await remake.work();
+    if (!unasked(t, work)) {
+      const was = laid(work);
+      t.turns.push({ by: t.to, kind: 'event', text: MARK + markOf(work),
+        at: new Date().toISOString() });
+      await c.file.save();
+      await remake.make(order);
+      work = await remake.work();
+      if (laid(work) === was) return;
+    }
     const ask = (task) => seatsOf({ ...c, signer: t.asker,
       shared: shownOf(work) })(t.asker, task);
     if (!await askerCheck(t, ask, { work }, c.file.save)) {
       throw new Error(`${t.asker} did not take the work on the ruling`);
     }
+    accepted = work;
   });
 }
 
 const spec = (c, id) => ({ id, channel: 'make-return', opener: c.signer,
+  material: () => fileWork(`the document ${c.artifact}`, path.join(
+    dirOf(c.deps.file), 'docs', `${c.artifact}.json`)),
   answerer: c.maker, save: c.file.save, ...upSeats(seatsOf(c), RULE),
   // the maker's mended document is handed over, not spoken
   handedOver: true,
@@ -156,8 +181,9 @@ async function spent(c) {
   for (const t of [...talks]) {
     if (!t.id.startsWith(`${c.artifact}/sign-off/`)
       || (t.state === 'confirmed' && !waiting(t))) continue;
+    // no run is left: a ruling here stops the work, it buys no remake
     const done = await settle(talks, { ...spec({ ...c, signer: t.asker },
-      t.id), about: t.question, spent: true });
+      t.id), about: t.question, spent: true, act: null });
     if (rejected(done)) why ??= heldByRuling(c.artifact, done);
     if (t.asker === c.signer) ruler = done.ruler;
   }

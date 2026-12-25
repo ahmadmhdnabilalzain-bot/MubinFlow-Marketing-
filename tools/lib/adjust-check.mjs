@@ -24,7 +24,8 @@ const VERDICT = 'You did not build this site. Judge whether the change '
   + 'only: {"pass": true or false, "words": "what you saw; if it fails, '
   + 'what is still to change"}.';
 const RULE = 'A matter went unsettled three times between the two named. '
-  + 'Rule it: what stands. Answer JSON only: {"words": "..."}.';
+  + 'Rule it. Answer JSON only: {"words": "...", "stands": true or '
+  + 'false}: false says the change does not stand and is made again.';
 const HAVE = `Your manager has ruled. ${HAVE_ASK}`;
 
 /** One seat's JSON answer, metered under the job; null if unreadable. */
@@ -76,15 +77,31 @@ async function rule(c) {
     const h = haveOf(v);
     return h.confirmed ? words(h) : null;
   };
+  const { marketingTalkUnclear } = await import(
+    pkg('engine/src/marketing/index.ts'));
+  const unclear = async () => marketingTalkUnclear((await talkOf(c)).t,
+    t.ruler);
   const move = async (who, kind, system, step) => {
     const now = (await talkOf(c)).t;
     const ask = () => seat(c, who, step, system,
       { between: [t.asker, t.to], talk: turns(now) });
-    const said = kind === 'ruled' ? words(await ask())
+    let ruled = null;
+    // two askings for a ruling that says whether the change stands,
+    // counted on the record over every run; then the talk is held
+    while (kind === 'ruled' && !(words(ruled)
+      && typeof ruled.stands === 'boolean')) {
+      if (await unclear()) return false;
+      ruled = await ask();
+      if (words(ruled) && typeof ruled.stands === 'boolean') break;
+      const noted = await s.marketingBuildTalk(c.w.store,
+        { ...at, now: c.w.env.now() }, 'unclear', '', who);
+      if (!noted.ok) return false;
+    }
+    const said = kind === 'ruled' ? words(ruled)
       : yes(await ask()) ?? yes(await ask());
     if (!said) return false;
     const r = await s.marketingBuildTalk(c.w.store,
-      { ...at, now: c.w.env.now() }, kind, said, who);
+      { ...at, now: c.w.env.now() }, kind, said, who, ruled?.stands);
     if (!r.ok) return false;
     console.log(`${kind === 'ruled' ? 'RULED' : 'CONFIRMED'} by ${who}: `
       + said);
@@ -121,9 +138,16 @@ export async function checkRound(w, i, opts) {
   if (!v) return refuse('the check gave no verdict: the round stays open');
   const r = await w.m.marketingAdjustmentReviewed(w.env, k,
     { kind: 'agent', id: w.m.MARKETING_BUILD_REVIEWER },
-    v.pass ? 'approved' : 'changes-asked', v.pass ? c.change : words(v));
+    v.pass ? 'approved' : 'changes-asked', words(v), c.change);
   if (!r.ok) return refuse(r.message);
   if (r.backToClient) return console.log(`RECORDED round ${c.round} done`);
   console.log(`CHANGES ASKED round ${c.round}: ${words(v)}`);
-  if (!await rule(c)) refuse('the ruling is not confirmed yet: run again');
+  if (await rule(c)) return;
+  const held = (await talkOf(c)).t;
+  const { marketingTalkUnclear } = await import(
+    pkg('engine/src/marketing/index.ts'));
+  refuse(held?.ruler && marketingTalkUnclear(held, held.ruler)
+    ? `${held.ruler} did not say whether the change stands: held for a `
+      + 'person, who is asked, not run again'
+    : 'the ruling is not confirmed yet: run again');
 }

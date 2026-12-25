@@ -39197,12 +39197,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3449",
+   "id": "org/knowledge-map.json:3273",
    "file": "org/knowledge-map.json",
-   "line": 3449,
+   "line": 3273,
    "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
+    "\"why\": \"what each message between agents must hold: the ",
+    "door reads it\""
    ],
    "kinds": "all",
    "check": "code",
@@ -39245,6 +39245,21 @@
    "id": "org/knowledge-map.json:3461",
    "file": "org/knowledge-map.json",
    "line": 3461,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3465",
+   "file": "org/knowledge-map.json",
+   "line": 3465,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -44267,9 +44282,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:193",
+   "id": "org/talk-channels.json:194",
    "file": "org/talk-channels.json",
-   "line": 193,
+   "line": 194,
    "words": [
     "\"opener\": \"the checking seat that refuses\","
    ],
@@ -44284,9 +44299,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1014",
+   "id": "org/talk-channels.json:1020",
    "file": "org/talk-channels.json",
-   "line": 1014,
+   "line": 1020,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -44302,9 +44317,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1120",
+   "id": "org/talk-channels.json:1126",
    "file": "org/talk-channels.json",
-   "line": 1120,
+   "line": 1126,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -44317,6 +44332,59 @@
      "packages/marketing/tests/marketing/services/talk-channel",
      "s.test.ts"
     ]
+   ]
+  },
+  {
+   "id": "org/talk-content.json:3",
+   "file": "org/talk-content.json",
+   "line": 3,
+   "words": [
+    "\"refusal\": \"Sent back. {kind} must say: {holds}.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-short-asks.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:42",
+   "file": "org/talk-content.json",
+   "line": 42,
+   "words": [
+    "\"never\": {\"disagree\": \"question\"}"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-short-asks.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:59",
+   "file": "org/talk-content.json",
+   "line": 59,
+   "words": [
+    "\"holds\": \"what must not change, and the limits that hold\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-short-asks.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:129",
+   "file": "org/talk-content.json",
+   "line": 129,
+   "words": [
+    "\"holds\": \"what it must become, so it can be seen or ",
+    "checked\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-short-asks.test.mjs"
    ]
   },
   {

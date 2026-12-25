@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { reportBarProblems } from './lib/visual-flow-make.mjs';
+import { reportBarProblems } from './lib/visual-flow-filing.mjs';
 import { fileDelivered, fileResults, websitePiece }
   from './lib/client-memory-hooks.mjs';
 import { fixtureClient } from './lib/client-fixture.mjs';

@@ -47,6 +47,9 @@ export const MarketingConsultAnswerInput = z.strictObject({
   consult: text(1, 120),
   answer: said,
   choice: z.number().int().min(0).optional(),
+  /** On a manager's ruling, and only there: false, the work does not
+   * stand and its maker acts on the ruling first. */
+  stands: z.boolean().optional(),
 });
 export type MarketingConsultAnswerInput =
   z.infer<typeof MarketingConsultAnswerInput>;
@@ -79,7 +82,8 @@ export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "attempt-judge", "reader-panel", "read-back-page", "search-change-set",
   "ad-reading", "intake-watch", "lesson", "build-review", "support"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
-export { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
+export { MARKETING_TALK_ASKS, MARKETING_TALK_ROUNDS,
+  MARKETING_TALK_RULING_ASKS } from "./marketing-rounds";
 
 const Turn = z.strictObject({
   by: MarketingAgentId,
@@ -89,6 +93,10 @@ const Turn = z.strictObject({
     "event"]),
   text: said,
   at: Timestamp,
+  /** A seat said no, or nothing: the talk is held until released. */
+  refusal: z.boolean().optional(),
+  /** A person released the hold here: asks and tries start again. */
+  released: z.boolean().optional(),
 });
 export type MarketingTalkTurn = z.infer<typeof Turn>;
 
@@ -100,8 +108,6 @@ export const MarketingConsult = z.strictObject({
   client: MarketingClientId,
   asker: MarketingAgentId,
   to: MarketingAgentId,
-  /** Turns in a row on which no waiting seat gave anything. */
-  missed: z.number().int().min(1).optional(),
   askerTask: text(1, 120),
   consultTask: text(1, 120),
   n: z.number().int().min(1),
@@ -146,6 +152,8 @@ export const MarketingConsult = z.strictObject({
    * were stored. A roster seat stands in their place above. */
   was: z.strictObject({ asker: text(1, 120), to: text(1, 120) })
     .partial().optional(),
+  /** Of an old record: the confirmed talk that settled it. */
+  settledBy: boundedText(1, 120, "id").optional(),
 }).superRefine((c, ctx) => {
   const done = c.state !== "open";
   const has = c.answer !== undefined && c.answeredAt !== undefined;

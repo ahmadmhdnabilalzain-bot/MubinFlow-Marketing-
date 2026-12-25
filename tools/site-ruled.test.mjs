@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { against } from './lib/talk-ruling.mjs';
+import { against, held } from './lib/talk-ruling.mjs';
 import { forStep } from './lib/action-steps.mjs';
-import { of, ruledOrder, run, RULING } from './lib/site-ruled-order.mjs';
+import { of, ruledOrder, run, RULING }
+  from './lib/site-ruled-order-testkit.mjs';
 
 const AT = 'arabic-brand-sheet@1';
 
@@ -39,10 +40,28 @@ for (const [mode, name] of [['same', 'a writer who changes nothing'],
     assert.equal(third.exit, 1);
     assert.equal(of(third, 'ruled-').length + of(third, 'used-check').length,
       0);
+    // two tries over all runs, a refusal or no change alike
     assert.equal(third.talk.turns.filter((t) => t.text
       === 'A try at the ruled work begins.').length, 2);
+    assert.ok(held(third.talk));
+    const rows = third.order.approvals.filter((r) => r.kind === 'held'
+      && r.matter === third.talk.id);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].to, 'account-manager');
   });
 }
+
+test('a run that dies before the answer: the filed version is judged next',
+  async () => {
+    const o = await ruledOrder();
+    const first = run(o, 'die');
+    assert.equal(first.exit, 1);
+    assert.ok(!first.talk.acted);
+    const second = run(o, 'yes');
+    assert.equal(of(second, 'ruled-').length, 0, 'the writer is not re-asked');
+    assert.equal(of(second, 'used-check').length, 1);
+    assert.ok(second.talk.acted, JSON.stringify(second.order.waits));
+  });
 
 test('the writer under a ruling is given the document\'s own guides', () => {
   const at = { step: 'ruled-arabic-brand-sheet-v1', role: 'arabic-editor',

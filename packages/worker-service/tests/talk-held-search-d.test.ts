@@ -1,0 +1,126 @@
+// The search shelf through the real door: the answer is taken up at the
+// order's next pass and the maker is asked again.
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  marketingAnswerAlarm, marketingHeldAlarm, marketingMemoryStore,
+} from "@payroll/marketing/marketing";
+import { answerAlarm } from "../src";
+import { runSlot } from "../src/jobs";
+import { JOBS } from "../src/jobs-table";
+import { memoryRecords } from "../src/records";
+import { searchRules } from "../src/search-adapters";
+import {
+  recordClientAct, recordClientStep, searchJobs, startSearchOrder,
+  type SearchJobPorts,
+} from "../src/search-jobs";
+import type { SearchOrder } from "../src/search-order";
+import { SERVICE_DEFAULTS } from "../src/settings";
+import type { JobPorts } from "../src/types";
+import { sending } from "./sender-kit";
+
+const AT = "2026-12-20T08:00:00Z";
+/** Ten and eleven minutes on: well inside the hour's rest. */
+const LATER = "2026-12-20T08:10:00Z", NEXT = "2026-12-20T08:11:00Z";
+const rules = searchRules(JSON.parse(readFileSync(new URL(
+  "../../../org/approvals.json", import.meta.url), "utf8")));
+
+async function world() {
+  const records = sending(memoryRecords()), store = marketingMemoryStore();
+  let speaks = false, asked = 0;
+  const ports: SearchJobPorts = { rules, store: async () => undefined,
+    audit: async (s) => (s === "audit-onpage" ? [{ id: "title-missing",
+      level: "high", owner: "seo-specialist", count: 1,
+      evidence: [{ url: "https://client.example/" }] }] : []),
+    approve: async (_set, seat) => ({ seat, at: "",
+      notes: [speaks ? "fine" : "drop it"],
+      verdict: speaks ? "approved" as const : "returned" as const }),
+    answer: async () => { asked += 1;
+      return { words: speaks ? "Taken out." : " ", drop: [] }; } };
+  const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
+    ports: { searchOrders: ports } as unknown as JobPorts,
+    host: { run: {}, ports: { store, notify: { put: async () =>
+      ({ ok: true }) } } } } as never;
+  const row = JOBS.find((j) => j.id === "search-order")!;
+  const tick = (at = AT) => searchJobs(e, row, "c1", at);
+  await startSearchOrder(records, "c1", "S1", "u", false, undefined,
+    ["en", "ar"]);
+  await tick();
+  const steps = [["brief"], ["readback", "yes"], ["payment", "evt"]] as const;
+  for (const [s, p] of steps) {
+    await recordClientStep(records, "c1", "S1", s, p);
+  }
+  await tick();
+  await recordClientAct(e, "c1", "S1", AT, { kind: "approve" });
+  for (let i = 0; i < 6; i += 1) await tick();
+  const alarms = async () => {
+    const l = await store.list("c1", "alarm");
+    return l.ok ? l.records.map((x) => x.record) : [];
+  };
+  const answer = async (at = LATER) => answerAlarm({ store,
+    now: async () => at } as never, "c1",
+    "talk-held", (await alarms())[0]!.subject,
+  { kind: "action", words: "The seat is back; ask it again." });
+  const order = async () => (await records.get<SearchOrder>("search-order",
+    "c1/S1"))!;
+  const talk = async () => (await order()).talks![0]!;
+  return { tick, alarms, answer, order, talk, asked: () => asked,
+    speak: () => { speaks = true; } };
+}
+
+describe("a held search talk", () => {
+  it("is asked again after the answer and confirmed", async () => {
+    const w = await world();
+    const before = w.asked();
+    expect(await w.alarms()).toHaveLength(1);
+    expect(await w.answer()).toBe(true);
+    w.speak();
+    await w.tick(NEXT);
+    expect(w.asked()).toBeGreaterThan(before);
+    expect((await w.talk()).state).toBe("confirmed");
+  });
+  it("is held again with a second alarm when still silent", async () => {
+    const w = await world();
+    await w.answer();
+    for (let i = 0; i < 6; i += 1) await w.tick(NEXT);
+    expect(await w.alarms()).toHaveLength(2);
+  });
+});
+
+describe("a search order stopped three times", () => {
+  it("is taken up by an answer that comes weeks later", async () => {
+    const w = await world();
+    for (let day = 1; day <= 8; day += 1) {
+      await w.tick(`2027-0${day}-01T08:00:00Z`);
+    }
+    expect((await w.order()).stops).toBeGreaterThanOrEqual(3);
+    const before = w.asked();
+    await w.answer("2027-09-20T08:00:00Z");
+    w.speak();
+    await w.tick("2027-09-20T08:01:00Z");
+    expect(w.asked()).toBeGreaterThan(before);
+    expect((await w.talk()).state).toBe("confirmed");
+  });
+});
+
+describe("a job resting on a held talk", () => {
+  it("runs at once after the answer, even from a week's rest", async () => {
+    const records = memoryRecords(), store = marketingMemoryStore();
+    const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
+      ports: {}, host: { run: {}, ports: { store: Object.assign(store, {
+        acquireRunLease: async () => ({ ok: true }),
+        releaseRunLease: async () => ({ ok: true }) }) } } } as never;
+    const row = JOBS.find((j) => j.id === "search-order")!;
+    await records.put("job-state", "c1/ads", { job: "ads", client: "c1",
+      slot: "s", state: "gave-up", failures: 9, mark: "|",
+      lastRunAt: AT, nextTryAt: "2026-12-27T08:00:00Z" });
+    const run = () => runSlot(e, row, "c1", "s", "ads", NEXT, "Asia/Dubai",
+      async () => ({ ok: true }), false);
+    expect(await run()).toBeNull();
+    await marketingHeldAlarm(store, "c1", "talk t", "t", "held", AT, "ads");
+    expect(await marketingAnswerAlarm(store, "c1", "talk-held", "talk t",
+      LATER, "account-manager", { kind: "action", words: "Ask again." }))
+      .toEqual({ ok: true });
+    expect((await run())?.state).toBe("done");
+  });
+});

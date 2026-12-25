@@ -3,6 +3,7 @@
 // writer and the producer (USD 0). Its own process (4tr, 4ua):
 //   node --import tsx <this file> <order.json> <jobs root> <mode>
 // mode: yes | same (the writer changes nothing) | no (the producer refuses)
+// | die (the run loses the producer's answer)
 // A fifth word names the document and drives the order's clock (makePre of
 // the design step) in place of one `make`.
 import fs from 'node:fs';
@@ -30,15 +31,20 @@ const seat = async (s) => {
     return JSON.stringify({ body: was });
   }
   if (s.step === 'used-check') {
+    if (mode === 'die') throw new Error('the line dropped');
     return JSON.stringify({ settled: mode !== 'no',
       words: mode !== 'no' ? 'The rule says it now.' : 'It does not.' });
   }
   return free(s);
 };
+const MORE = ' Never a single man.';
+
 /** A sentence more in the first words the document holds. */
 function change(body) {
   if (body.register) {
-    body.register.addressRule += ' Never a single man.';
+    const { addressRule } = body.register;
+    // a writer asked again finds its sentence there and adds nothing
+    if (!addressRule.endsWith(MORE)) body.register.addressRule += MORE;
     return;
   }
   lengthen(body);
@@ -64,7 +70,10 @@ const deps = { ...flow.makeDeps(),
 const make = (name) => makeDispatch('make', file, name,
   { 'job-number': order.jobNumber }, deps);
 let step;
-if (clock) {
+const port = process.env.RULED_PORT;
+if (port) step = await (await import('./site-ruled-port-testkit.mjs'))
+  .walk({ file, order, make, log, lose: port === 'lose' });
+else if (clock) {
   const { makePre } = await import('./website-order-port.mjs');
   step = await makePre({ main: ([, , name]) => make(name) }, file,
     'website-design', order.jobNumber);

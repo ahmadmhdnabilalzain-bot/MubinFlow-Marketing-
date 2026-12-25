@@ -136,7 +136,7 @@ async function passes(ctx, at, steps) {
 
 /** Files that `ctx`'s made thing is held, with why; answers `why`. */
 function held(ctx, shelf, why) {
-  shelf.held({ order: null, matter: madeTalkId(ctx.job),
+  shelf.held({ order: ctx.ports.folder?.job, matter: madeTalkId(ctx.job),
     seat: ctx.job.madeBy, why });
   return why;
 }
@@ -167,7 +167,7 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
       at.faults = faults;
       keep("faulty");
     },
-    again: remake(ctx, shelf, at, steps) }, steps.seats);
+    rebuy: remake(ctx, shelf, at, steps) }, steps.seats);
   const why = stopped(talk, at.n);
   // what is filed with a refused thing: the judge's last words
   at.faults = why ? [{ what: talk.turns.findLast((x) => ["ask", "again"]

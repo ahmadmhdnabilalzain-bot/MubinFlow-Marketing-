@@ -44,6 +44,9 @@ function quarrel() {
     }
     if (step.startsWith('talk-rule')) return ruled('Name Brokers.', false);
     if (step.startsWith('talk-have')) return had('I have it.');
+    if (step === 'talk-legal-check') {
+      return JSON.stringify({ settled: true, words: 'Brokers is named.' });
+    }
     if (step === 'talk-legal') {
       return JSON.stringify({ to: task.includes('Name Brokers.') ? MENDED
         : CUT });
@@ -83,5 +86,6 @@ test('a crash at any seat call is taken up again to the same end',
       }
     }
     assert.deepEqual(stuck, []);
-    assert.equal(whole.calls(), 11);
+    // one more than before: the writer who asked takes the ruled sentence
+    assert.equal(whole.calls(), 12);
   });
