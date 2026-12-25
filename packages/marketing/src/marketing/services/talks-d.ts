@@ -15,7 +15,7 @@ import {
   MARKETING_TALK_ROUNDS, marketingSeatsAbove,
 } from "@payroll/contract";
 import { marketingOk, type MarketingStore } from "../ports";
-import { marketingKeyedId } from "./common";
+import { clip, marketingKeyedId } from "./common";
 
 /** What the seats say, in their own words; null when a seat gave nothing
  * to act on. `fact` is what was done: filed as an event, never as a
@@ -35,7 +35,6 @@ export type MarketingTeamSeats = {
  * the seat's, so it is not counted and the next turn tries again. */
 export class MarketingTeamActFailed extends Error {}
 
-const clip = (s: string, n = 600) => s.length > n ? s.slice(0, n) : s;
 
 export const marketingTeamTalkId = (client: string, key: string,
   filed: string): string =>
