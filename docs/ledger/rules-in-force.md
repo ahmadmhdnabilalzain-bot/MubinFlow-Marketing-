@@ -189,7 +189,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   **Owner's words**: "we will test on my own website later when the build is
   fully done", answering the lead's proposal of a trial month to get a real
   score per agent.
-- 4ch: A costing agent (owner, 2026-12-10) | - **Owner, same day**: "so
+- 4ch: Costing by an agent (owner, 2026-12-10) | - **Owner, same day**: "so
   anthropic api / gemini / higgsfield / elevenlabs / scrapecreator / run / and
   any other cost should be included". - **Owner, same day**: "of course those
   need to be included", answering whether third-party licences and printing are
@@ -604,9 +604,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   company works as a team: one whole loop, as in a real company, with back and
   forth messages, approvals and who is responsible for what. A request for
   approval is answered and resolved, never left to time out or be rejected for
-  want of a reply. The costing agent records everything as it happens: the money
-  spent (for example on model calls), which agent generates, which model, how
-  many shots. The manager checks the result is sufficient. Every piece of
+  want of a reply. The project manager records everything as it happens: the
+  money spent (for example on model calls), which agent generates, which model,
+  how many shots. The manager checks the result is sufficient. Every piece of
   content is made to perform (to go viral), not made for its own sake, or no
   client stays past one month.
 - 4ge: No Opus sub-sessions (owner, 13 Dec) | - **Owner**: no more Opus for
