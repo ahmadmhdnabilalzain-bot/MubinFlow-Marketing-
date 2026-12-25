@@ -139,6 +139,13 @@ export async function marketingTalksTakeUp(ops: MarketingStore,
     }
   }
   for (const { record: c } of l.records) {
+    if (c.unshown) {
+      const at = await whereAsked(ops as Tx, c, now);
+      if (at.period !== undefined
+        && await again(ops, client, c.id,
+          { now, period: at.period }) === true) taken += 1;
+      continue;
+    }
     for (const who of marketingTalkWaits(c)) {
       const t = await ops.get(client, "task", taskOf(c, who));
       if (!t.ok || t.record.agent !== who || t.record.artifact === "consult"

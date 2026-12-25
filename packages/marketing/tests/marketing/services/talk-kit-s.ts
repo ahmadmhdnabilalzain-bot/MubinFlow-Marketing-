@@ -1,5 +1,6 @@
 // The three channels of share S, each run through its real function:
 // a lesson decided, a changed site checked, a support matter passed up.
+import { signedBrief } from "./talk-kit";
 import { expect } from "vitest";
 import {
   marketingAdjustmentAsked, marketingAdjustmentMade,
@@ -69,6 +70,7 @@ export async function buildWorld() {
     title: "Site", by: { kind: "agent", id: "operations-manager" } });
   if (!j.ok) throw new Error(j.message);
   const job = j.job.number;
+  await signedBrief(r, job);
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
   const d = await r.ports.store.create(CLIENT, "document", { client: CLIENT,

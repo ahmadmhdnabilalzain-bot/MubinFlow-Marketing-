@@ -1,0 +1,68 @@
+// What the ruling manager's task holds besides the talk: the signed
+// brief, the client's own words and the work, each whole. A client who
+// never wrote is said to have written nothing; a part that should be
+// there and cannot be read is a fault, told.
+import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
+import {
+  marketingSeenText, type MarketingTalk,
+} from "@payroll/engine/marketing";
+import type { MarketingStore, MarketingStoreOps } from "../ports";
+import { MARKETING_NO_ORDER } from "./gate-seen";
+import { marketingChatted, marketingSignedBrief } from "./talk-seen";
+
+export const MARKETING_NO_WORDS = "The client has written nothing in "
+  + "the chat; their answers stand in the brief.";
+
+/** The documents the talk names, else the asking task's filed one, else
+ * what that task was told to make. A talk no task asked (an alarm sent
+ * up) has the matter itself as raised. */
+async function workOf(tx: MarketingStoreOps, t: MarketingTalk) {
+  const refs = t.refs ?? (t.ref ? [t.ref] : []);
+  const asking = t.askedIn ?? t.askerTask;
+  const got = refs.length ? null
+    : await tx.get(t.client, "task", asking);
+  if (got && !got.ok) {
+    if (asking === t.id && got.code === "not-found") {
+      return `The matter, as it was raised: ${t.question}`;
+    }
+    throw new Error(`the work is gone: task ${asking} (${got.message})`);
+  }
+  const task = got?.record;
+  const docs = await tx.list(t.client, "document", (d) =>
+    (t.jobNumber === undefined || d.jobNumber === t.jobNumber)
+    && (task
+      ? d.envelope.artifact === task.artifact && d.key === task.key
+        && d.envelope.version === task.version
+      : refs.some((r) => d.envelope.artifact === r.artifact
+        && d.envelope.version === r.version)));
+  if (!docs.ok) throw new Error(`the work: ${docs.message}`);
+  if (docs.records.length === 0 && !task) {
+    throw new Error("the work is gone: none of the documents the talk "
+      + "names can be read");
+  }
+  return docs.records.length === 0
+    ? `This ${task!.artifact} is not filed yet. What was asked for: `
+      + task!.todo
+    : docs.records.map(({ record: d }) => `${d.envelope.artifact}@`
+      + `${d.envelope.version}: ${JSON.stringify(d.body)}`).join("\n");
+}
+
+/** `todo` with the ruler's view before it, whole. Throws past the guard:
+ * what a ruler reads is never cut. */
+export async function marketingRulerTodo(tx: MarketingStoreOps,
+  t: MarketingTalk, todo: string): Promise<string> {
+  const store = tx as unknown as MarketingStore;
+  const said = await marketingChatted(store, t.client);
+  const view = marketingSeenText({
+    brief: t.jobNumber === undefined ? MARKETING_NO_ORDER
+      : await marketingSignedBrief(store, t.client, t.jobNumber),
+    client: said.length ? said.join("\n") : MARKETING_NO_WORDS,
+    work: await workOf(tx, t),
+  });
+  const all = `${view}\n\n${todo}`;
+  if (all.length > MARKETING_RUNAWAY_CHARS) {
+    throw new Error(`talk ${t.id}: what the ruler must read is `
+      + `${all.length} characters, past the guard; nothing is cut`);
+  }
+  return all;
+}

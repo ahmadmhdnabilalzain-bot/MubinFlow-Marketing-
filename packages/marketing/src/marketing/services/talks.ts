@@ -22,6 +22,7 @@ import {
   marketingActAsk, marketingActHeld,
   marketingActTask,
 } from "./talks-acted";
+import { marketingRulerTodo } from "./talk-ruler-view";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
@@ -233,6 +234,7 @@ async function closeMoved(tx: Tx, t: MarketingTalk, moved: string) {
 export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   version: number, at: MarketingTalkAfter) {
   const t = { ...talk };
+  delete t.unshown;
   const built = t.refs ?? (t.ref ? [t.ref] : []);
   if (at.moved && !await closeMoved(tx, t, at.moved)) {
     return marketingRefuse("store-failed", "the task did not close");
@@ -253,9 +255,23 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
     // the opener's own blocked task takes the answer and goes on
     if (opener && t.state === "answered" && (await moreOut(tx, t)
       || await resumeOpener(tx, t) || await atWork(tx, t))) continue;
-    const id = await moveTask(tx, t, who, at,
-      marketingTalkTodo(t, who), built);
+    let todo = marketingTalkTodo(t, who);
+    if (who === t.ruler) {
+      try {
+        todo = await marketingRulerTodo(tx, t, todo);
+      } catch (e) {
+        // not ruled unshown: told once, and taken up by a later pass
+        t.unshown = true;
+        if (!await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
+          t.client, t, (e as Error).message, at.now)) {
+          return marketingRefuse("store-failed", "nobody was told");
+        }
+        continue;
+      }
+    }
+    const id = await moveTask(tx, t, who, at, todo, built);
     if (id === null) return marketingRefuse("store-failed", "no task");
+    if (opener) t.askedIn ??= t.askerTask;
     if (opener) t.askerTask = id;
     else t.consultTask = id;
   }

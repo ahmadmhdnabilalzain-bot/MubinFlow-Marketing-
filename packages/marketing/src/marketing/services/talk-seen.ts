@@ -10,8 +10,8 @@ const CHATS = ["intake-chat", "adjust-chat", "concept-chat",
   "scene-chat"] as const;
 
 /** Every message the client wrote, in every chat. */
-async function chatted(store: Store, client: string,
-  live: readonly Said[]): Promise<string[]> {
+export async function marketingChatted(store: Store, client: string,
+  live: readonly Said[] = []): Promise<string[]> {
   const said: Said[] = [];
   for (const kind of CHATS) {
     const got = await store.list(client, kind);
@@ -47,7 +47,7 @@ export async function marketingClientWords(store: Store, client: string,
   const filled = Array.isArray(form) ? form.map(String)
     : Object.entries(form).map(([q, a]) =>
       `${q}: ${typeof a === "string" ? a : JSON.stringify(a)}`);
-  const said = await chatted(store, client, live);
+  const said = await marketingChatted(store, client, live);
   if (!filled.length && !said.length) {
     const why = `client ${client} has no form answers and no chat message `
       + "on record: the account manager must get the client's words "

@@ -112,6 +112,10 @@ export const MarketingConsult = z.strictObject({
   asker: MarketingAgentId,
   to: MarketingAgentId,
   askerTask: text(1, 120),
+  /** The task that first asked, once a later move has a task of its own. */
+  askedIn: text(1, 120).optional(),
+  /** The ruler has no task yet: what it must be shown cannot be read. */
+  unshown: z.literal(true).optional(),
   consultTask: text(1, 120),
   n: z.number().int().min(1),
   question: said,
