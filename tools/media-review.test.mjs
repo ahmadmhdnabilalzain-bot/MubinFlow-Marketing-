@@ -1,3 +1,5 @@
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import test from "node:test";
 import fs from "node:fs";
@@ -110,4 +112,11 @@ test("a not-premium verdict, or none, returns the work", () => {
   assert.equal(gap.returned, true);
   assert.deepEqual(gap.verdicts[1], ["two.png", "missing"]);
   assert.equal(premiumVerdict("It is lovely.", work).returned, true);
+});
+
+// cd-judge and the image-effects beat load it too
+test("the tool loads under plain node, with no loader", () => {
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL(
+    "./media-review.mjs", import.meta.url))], { encoding: "utf8" });
+  assert.match(r.stderr, /--role is required/);
 });

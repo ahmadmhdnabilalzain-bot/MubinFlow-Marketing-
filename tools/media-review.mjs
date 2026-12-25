@@ -37,8 +37,11 @@ import { readHeld } from "./lib/references.mjs";
 import { lastRefusal, withUsage } from "./lib/usage.mjs";
 import { MODEL as REVIEW_MODEL } from "./lib/concept-bench.mjs";
 import { seatRecordHolds } from "./lib/past-seats.mjs";
-import { readAgentFile } from "../packages/runner/src/definition.ts";
-import { buildSystemPrompt } from "../packages/runner/src/prompt.ts";
+// the runner's sources are TypeScript: they load under plain node too
+const { register } = await import("tsx/esm/api");
+register();
+const { readAgentFile } = await import("../packages/runner/src/definition.ts");
+const { buildSystemPrompt } = await import("../packages/runner/src/prompt.ts");
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ["judge:picture-person", "judge:film-shot"];

@@ -55,6 +55,11 @@
    "en": "confirm the date you want the site to go live"
   },
   {
+   "id": "client.order.auto.floor-guidelines",
+   "ar": "أساس التصميم",
+   "en": "the design groundwork"
+  },
+  {
    "id": "client.order.auto.council-record",
    "ar": "اتجاه التصميم",
    "en": "the design direction"
