@@ -29,10 +29,6 @@
   "q.feel.c0": "formal and premium",
   "q.feel.c1": "direct, offer-first and urgent",
   "q.feel.c2": "friendly, local and reassuring",
-  "q.assets": [
-   "Do you already have ad copy, a logo, and a landing page ",
-   "that is ready, or must we write and build them?"
-  ],
   "stage.scope": "Scope",
   "q.services": [
    "Which products or services should we advertise first, and ",
@@ -43,10 +39,6 @@
    "performance max, video? Say I don't know to let us advise."
   ],
   "q.budget": "What is your monthly ad budget in AED?",
-  "q.areas": [
-   "Which emirates or areas should the ads cover, and in which ",
-   "languages do your buyers search?"
-  ],
   "q.deliverables": [
    "Here is the exact list of what we will deliver. Please ",
    "read it, then press Approve or say yes."
@@ -107,10 +99,6 @@
   "q.feel.c0": "رسمي وراقٍ",
   "q.feel.c1": "مباشر يبدأ بالعرض ويحمل إلحاحًا",
   "q.feel.c2": "ودود ومحلي يبعث الطمأنينة",
-  "q.assets": [
-   "هل لديك نص إعلاني وشعار وصفحة هبوط جاهزة، أم يجب أن نكتبها ",
-   "ونبنيها؟"
-  ],
   "stage.scope": "النطاق",
   "q.services": [
    "ما المنتجات أو الخدمات التي نعلن عنها أولًا، وما التي لن ",
@@ -121,10 +109,6 @@
    "فيديو؟ اكتب لا أعرف لنقترح عليك."
   ],
   "q.budget": "كم ميزانيتك الإعلانية الشهرية بالدرهم؟",
-  "q.areas": [
-   "ما الإمارات أو المناطق التي يجب أن تغطيها الإعلانات، وبأي ",
-   "لغات يبحث مشتروك؟"
-  ],
   "q.deliverables": [
    "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط ",
    "على «موافقة» أو كتابة: نعم."
