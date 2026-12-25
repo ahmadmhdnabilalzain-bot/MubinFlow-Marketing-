@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T22:45Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T23:15Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch). The owner must
@@ -13,41 +13,41 @@ services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
 5dw. Then four, five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
-MERGE 2. M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 64f2702a joins now: core
-   bb284a6b; K 2e6PQSRBPrWR6T2pZc `w-talks-k` 9ab3972f (FROZEN; app judge
-   2ejzLyJih7An4ezfrB); `w-ads-plan-talk` 1381e88e (payment session wires
-   it after); clean-lab `w-red-lists` a7c75139 + keeper
-   `w-join-arabic-rows-2` d2f8b4cc; made-up client, reader
-   2ea827aggcuDG88VCF 30f69218; CI 2fJsWnxv1b2qqWE2mW 93afe2fb; D
-   69345815. Its hash: start GitHub's check on it. Core
-   2eP3Geud4dx9TuyazX `w-closed-loop` cabe7936 waits for the owners. THE
-   MEASURE: tools judge 2eyGofKkN6RMWLfFJC `w-review-loops-tools`, 56
-   kinds, held, released, late yes, stopped: 32 clean, 5 listed, 12 open:
-   L 2cfnmfnfSwqDsyZ7KA cards-drop, cards-review (and concepts' NO); N
-   2dfyTdusDqehizQ4Sg direction, module-review; G 2epCbE78tq3qrkVhCi
-   lettering; D 2ecpFHfEvD3gRVAPpR rule-read, make-return; J
-   2h9orvwKfzN3Su1HbN ruled-talk-shelf, Arabic row over-removed; C
-   2fg5y8GQYiGh914xG7 people-judge, build-compare; Q 2fvRRW9QgeY1ubgwwe
-   a no after a release. 7 are the judge's own. All on web
-   2cfYPrHtCimGnQSWG1's helper 620593e8, now the social alarm. Judges B
-   2eLuH5fiSqFcGyTiLC, 2dSUc8e1RYYRPeEGx3. Last: R 2dFZnQpwKynzTo4UMo
-   reads, proof, pull request 70.
-MERGE 3. List 2ezDMnL8xJ6wTHvFRw 79ef1cb6 (chat fills the forms: search,
-   social, ads refuse payment today); payment 2eRR9MBAvVreW15gMw
-   a23e2ad7 (nothing waits for the client after payment); p2
-   2fb6Lf7Am818gLYsdC `w-answers-reach`, 5cbc3ec5; browser
-   2cubj9sbXTYXePY6LW a064fd27; chat join 2ehDAU9eN2GumQaRnf a8eccc1e;
-   examples, ad signature 2gAiQEg8oUhH1EZipz 68620439; no limits
-   2fnRiF7RtmfAjEJtiw f9d2b587; Q `w-full-talks-c`; H `w-full-talks-b`
-   18f38985; C `w-built-from` 3069d150; pool cut 2gWqNddtE8CPqP3A4U
-   89125405, judge P 2gFGW8LK3XUjhKjAKr; old ways 2g3XogYceJ7Gevey7p
-   9faa3520, last to join, now reads the 23 agent files; map
-   2ghZ3bdpHXz6ykAPau 3b797a28. Before EVERY merge: rev-list each branch
-   of the day against the join. NO ORDER IS WALKED.
+MERGE 2. M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 99e4105f, GitHub's check
+   51861313044 runs on it (18 pass, 2 red: tools 3 sector-bar-step to CI
+   2fJsWnxv1b2qqWE2mW; ads-cap-talk cut to payment). Its next join: core
+   2eP3Geud4dx9TuyazX `w-closed-loop` c6c60b61, clean-lab `w-red-lists`
+   3e1fabd2, reader 2ea827aggcuDG88VCF 30f69218, `w-ads-cap-wire`
+   1acac384 (app judge 2ejzLyJih7An4ezfrB reads). THE MEASURE: tools
+   judge 2eyGofKkN6RMWLfFJC `w-review-loops-tools`, 56 kinds, held,
+   released, late yes, stopped: 40 clean, 5 listed, 11 open:
+   L 2cfnmfnfSwqDsyZ7KA cards-drop, cards-review; N 2dfyTdusDqehizQ4Sg
+   direction, module-review; G 2epCbE78tq3qrkVhCi lettering; D
+   2ecpFHfEvD3gRVAPpR rule-read, make-return; J 2h9orvwKfzN3Su1HbN
+   ruled-talk-shelf, Arabic row over-removed; Q 2fvRRW9QgeY1ubgwwe
+   app-look, arabic-pass (a kept no is replayed); web
+   2cfYPrHtCimGnQSWG1 second-read, social alarm 800f31f8 (Q reads), now
+   the logo alarm. C's `w-talks-c5` ff87bfeb has its yes. E is out. Judges
+   Q, B 2eLuH5fiSqFcGyTiLC, 2dSUc8e1RYYRPeEGx3. Last: R
+   2dFZnQpwKynzTo4UMo reads, proof, pull request 70.
+MERGE 3. List 2ezDMnL8xJ6wTHvFRw 8fa37fee (chat fills the forms, client's
+   yes to the whole brief BEFORE the link: briefYes); payment
+   2eRR9MBAvVreW15gMw c6790728 (4cg lock on every road; then self-start,
+   timed); p2 2fb6Lf7Am818gLYsdC `w-answers-reach`, `w-org-23` b9de498a
+   (NOT 5cbc3ec5); browser 2cubj9sbXTYXePY6LW a064fd27; chat join
+   2ehDAU9eN2GumQaRnf a8eccc1e; examples, ad signature
+   2gAiQEg8oUhH1EZipz; no limits 2fnRiF7RtmfAjEJtiw 0a42b9b3; Q
+   `w-full-talks-c` d388c360 (a ruling needs `material`); H
+   2eNy3j6D6s93EfmEuV 18f38985; C 2fg5y8GQYiGh914xG7 `w-built-from`
+   66b6178f; pool cut 2gWqNddtE8CPqP3A4U e3ed33b5 with 2hLXYK, judge P
+   2gFGW8LK3XUjhKjAKr; old lines in the 23 agents 2g3XogYceJ7Gevey7p
+   `w-agent-lines`; `w-old-ways` joins last; map 2ghZ3bdpHXz6ykAPau
+   cf49695e, made anew on the final version. Before EVERY merge: rev-list
+   each branch of the day against the join. NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: BESIDE the three, joined after them): w-clean-up;
-   2cre8xjFoLm3HSrX9E `w-clean-lab` 4413a3a9, 2hLXYKhrvyYV7NYHEW
-   `w-clean-docs` fee5435a, now `w-made-up-order`. Kept: screens of
+   2cre8xjFoLm3HSrX9E `w-clean-lab` 4413a3a9, now `w-made-up-order`;
+   2hLXYKhrvyYV7NYHEW `w-clean-docs` fee5435a. Kept: screens of
    Brokers, Projects, the 53 study. His website order, old trials go.
    THEN (5dn) small tests, one at a time, by his word, each run twice.
 HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
