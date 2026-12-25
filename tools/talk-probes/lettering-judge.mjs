@@ -11,11 +11,20 @@ import { upWords } from './version-kit.mjs';
 import { SAME, step } from './plant.mjs';
 import { onDisk } from './shelf.mjs';
 
+// the drawings kept beside a list of talks, as the logo flow keeps them
+const shelves = new WeakMap();
+const drawings = (talks) => {
+  if (!shelves.has(talks)) shelves.set(talks, new Map());
+  const kept = shelves.get(talks);
+  return { get: (k) => kept.get(k), put: (k, v) => kept.set(k, v) };
+};
+
 async function run(judge, talks = []) {
   const pick = options('inter', 'Zaytoon')[0];
   let got;
   try {
     got = await letterName({ name: 'Zaytoon', face: 'inter', talks,
+      made: drawings(talks),
       judge: counted(judge),
       up: upSeats(counted(async (who, c) => upWords(c.task))),
       ask: counted(async () => JSON.stringify({ choice: pick.id,

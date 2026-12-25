@@ -34,8 +34,16 @@ async function reread(dir) {
     const now = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (Array.isArray(now)) {
       fileTalks(file).talks.splice(0, Infinity, ...now);
+      await peopleStore(file, now);
     }
   }
+}
+
+/** The people talks keep a store of their own in the process. */
+async function peopleStore(file, now) {
+  if (!file.endsWith(path.join('people', 'talks.json'))) return;
+  const { storeOf } = await import('../lib/people-talk.mjs');
+  storeOf(path.dirname(path.dirname(file))).talks.splice(0, Infinity, ...now);
 }
 
 const parsed = (file) => {
