@@ -47,7 +47,7 @@ you could not see or hear; an automated read-back is not a listen.
 - [ ] The client signed one route before any file was built.
 - [ ] No round beyond the two was given without a paid new order
       (a swap to another route counted as one).
-- [ ] After two returns the signer decided alone; a consult carried
+- [ ] After three returns the signer decided alone; a consult carried
       no sign-off.
 
 ## Honesty

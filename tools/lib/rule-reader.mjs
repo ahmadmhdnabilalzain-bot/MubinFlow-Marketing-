@@ -14,19 +14,21 @@
 //   readRules({ draft, services, role?, notes?, ask, root? })
 //   mendRules({ draft, ..., write(draft, findings) })
 //   mendRound({ drafts: [{ id, text, notes? }], ...,
-//     write(draft, findings, id) })
+//     write(draft, findings, id), kept? })   kept: the readings' folder
 // ask({ system, task, files }) -> { text, model }
+import { keptRead } from "./rule-kept.mjs";
 import { isOpus, LoopRefusal } from "./gen-loop-config.mjs";
 import { readAnswer } from "./gen-loop-answer.mjs";
 import { parseRead } from "./rule-answer.mjs";
 import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
 import { withStable } from "./stable-mark.mjs";
-import { answerRead, hearRead, openReads, raiseRead, READ_ROUNDS }
+import { answerRead, hearRead, openReads, raiseRead }
   from "./rule-talks.mjs";
+import { MARKETING_TALK_ROUNDS as TALK }
+  from '../../packages/contract/src/marketing-rounds.ts';
 
 export { parseRead };
 export const ROUNDS = 2;
-export { READ_ROUNDS };
 export const SYSTEM = "Rule read. You did not write this piece. Read the "
   + "numbered rule sections below line by line and judge each draft by "
   + "meaning, in context; a word alone is never a fault. Answer one JSON "
@@ -53,14 +55,16 @@ export const messageOf = (drafts) => drafts.map((d) =>
   + noteList(d.notes) + earlierOf(d)).join("\n\n");
 
 async function readBatch(o, ctx, batch, drafts) {
-  return readAnswer(async (task) => {
+  const asked = [batch.text, messageOf(drafts)];
+  return keptRead(o.kept, asked, ctx.seen, () =>
+    readAnswer(async (task) => {
     const a = await o.ask({ channel: 'rule-read',
       system: withStable(SYSTEM, [batch.text]), task,
       files: o.files ?? [] });
     if (!isOpus(a.model)) throw new LoopRefusal(`the rule reader was `
       + `served by ${a.model}`);
     return a.text;
-  }, messageOf(drafts), (answer) => parseRead(answer, ctx.files, drafts));
+  }, messageOf(drafts), (answer) => parseRead(answer, ctx.files, drafts)));
 }
 
 /** The sections opened, cut and proved whole, once for a round. */
@@ -69,8 +73,9 @@ function opened(o) {
     { role: o.role, root: o.root });
   const batches = batchesOf(sections, o.batchChars);
   assertWhole(sections, batches);
-  return { batches, files: new Map(sections.flatMap((s) => s.files)
-    .map((f) => [f.path, f.lines])),
+  const files = new Map(sections.flatMap((s) => s.files)
+    .map((f) => [f.path, f.lines]));
+  return { batches, files, seen: new Map(),
   meta: { batches: batches.length,
     chars: batches.reduce((n, b) => n + b.text.length, 0),
     sections: sections.map((s) => ({ id: s.id, sha: s.sha, files:
@@ -162,12 +167,10 @@ export async function mendRound(o) {
   const state = new Map(o.drafts.map((d) => [d.id, { rounds: 0,
     history: [], talks: [], draft: { ...d, notes: d.notes ?? [],
       by: d.by ?? o.role ?? "copywriter" } }]));
-  const rounds = o.rounds ?? READ_ROUNDS;
   const all = () => [...state.values()].map((s) => s.draft);
   apply(state, await pass(o, ctx, wholePlan(ctx, all())));
-  // a reading that mends nothing (rounds 0) opens no talk of its own
-  for (const s of rounds ? toMend(state) : []) await raiseRead(o, s);
-  for (let n = 0; n < rounds && toMend(state).length; n += 1) {
+  for (const s of toMend(state)) await raiseRead(o, s);
+  for (let n = 0; n < TALK && toMend(state).length; n += 1) {
     await mendOnce(o, ctx, state, toMend(state));
   }
   return new Map([...state].map(([id, s]) => [id,

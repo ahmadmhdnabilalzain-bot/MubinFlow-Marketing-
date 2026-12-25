@@ -24,6 +24,9 @@ export const READERS: ReaderId[] = ["editor", "gulf", "back-translation"];
 export const MAX_REWRITES = MARKETING_TALK_ROUNDS;
 
 export type Returned = { findings: Finding[]; notes: string[] };
+/** The writer's new lines and its own words on what it changed; a
+ * rewrite with no words is not taken. */
+export type Rewritten = { lines: string[]; words: string };
 
 export type PanelOptions = {
   session: ModelSession;
@@ -34,15 +37,15 @@ export type PanelOptions = {
   skillsRoot?: string;
   /** The writer. Gets the findings back; returns the new lines.
    * Without it, a first failure is a refusal. */
-  rewrite?: (piece: Piece, back: Returned) => Promise<string[]>;
+  rewrite?: (piece: Piece, back: Returned) => Promise<Rewritten>;
   now?: () => Date;
   /** Where the talks are kept, to carry them into another reading. */
   talks?: MarketingTalkShelf;
   /** What the piece is, so its talks are not taken for another's;
    * without it, its channel and intent. */
   matter?: string;
-  /** The lines were rewritten since the talks' last reading. */
-  rewritten?: boolean;
+  /** The writer's words on a rewrite made since the last reading. */
+  rewritten?: string;
   /** Rules a talk that goes up; without it the talk stays open. */
   ruler?: MarketingTalkSeats;
 };
@@ -102,12 +105,14 @@ export async function readPanel(piece: Piece, o: PanelOptions):
   let findings: Finding[] = [];
   const talks = new PanelTalks(o.talks ?? marketingTalkMemory(),
     o.matter ?? `${piece.channel}:${piece.intent}`);
+  if (o.rewritten) await talks.answer(o.rewritten, now().toISOString());
   for (let round = 1; ; round++) {
     const done = (status: PanelResult["status"], risks: RiskHit[]):
       PanelResult => ({ status, rounds: round - 1, lines: cur.lines,
       findings, risks, records, costMicros: cost(records), talks: [] });
     const end = async (res: PanelResult): Promise<PanelResult> => {
-      if (res.status !== "passed" || await talks.wentUp()) {
+      // an open talk nobody answered goes up: no word is made for anyone
+      if (res.status !== "passed" || await talks.held() !== null) {
         await talks.finish(o.ruler, () => now().toISOString());
       }
       const held = await talks.held();
@@ -122,7 +127,6 @@ export async function readPanel(piece: Piece, o: PanelOptions):
     records.push(...r.records);
     findings = r.findings;
     await talks.read(r.final, r.drift, { writer: o.rewrite !== undefined,
-      rewritten: round > 1 || o.rewritten === true,
       at: now().toISOString() });
     const res = { ...done("refused", r.risks), rounds: round };
     if (r.risks.length > 0) return end({ ...res, status: "refused-risky" });
@@ -130,8 +134,10 @@ export async function readPanel(piece: Piece, o: PanelOptions):
       return end({ ...res, status: "passed" });
     }
     if (round > MAX_REWRITES || !o.rewrite) return end(res);
-    const lines = await o.rewrite(cur, { findings: r.findings,
+    const got = await o.rewrite(cur, { findings: r.findings,
       notes: r.notes.concat(r.drift ? ["the meaning drifted"] : []) });
-    cur = { ...cur, lines };
+    if (!got.words.trim()) return end(res);
+    await talks.answer(got.words, now().toISOString());
+    cur = { ...cur, lines: got.lines };
   }
 }

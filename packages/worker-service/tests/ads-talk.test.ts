@@ -139,3 +139,43 @@ describe("the ad talk closes only on the reader's own words", () => {
     expect(t!.state).toBe("answered");
   });
 });
+
+describe("the manager's ruling on an ad", () => {
+  it("files the manager's own sentence, and still holds", async () => {
+    const d = door(["Stuff in Dubai."], reader("stop").read);
+    await d.preview.show(C, ORDER, PLAN);
+    const [t] = await d.talks();
+    expect(turns(t!, "ruling")[0]!.text).toBe("plain");
+  });
+});
+
+describe("the reader's receipt of a ruling on an ad", () => {
+  /** Answers the receipt question with `answer` while `on`. */
+  const receipt = (answer: "stop" | "failed", on: () => boolean) => {
+    const base = reader("clear");
+    const read: PanelRead = async (q) => {
+      const r = await base.read(q);
+      return q.question.includes("have the ruling") && on()
+        ? { ...r, verdict: answer, why: "I do not accept it." } : r;
+    };
+    return read;
+  };
+  for (const answer of ["stop", "failed"] as const) {
+    it(`closes nothing on ${answer}, and takes it up from there`,
+      async () => {
+        let on = true;
+        const d = door(["Stuff in Dubai."], receipt(answer, () => on));
+        await expect(d.preview.show(C, ORDER, PLAN)).rejects
+          .toThrow(/not confirmed/);
+        expect(turns((await d.talks())[0]!, "confirm").map((x) => x.by))
+          .toEqual(["copywriter"]);
+        const written = d.notes.length;
+        on = false;
+        await d.preview.show(C, ORDER, PLAN);
+        const [t] = await d.talks();
+        expect(t!.state).toBe("confirmed");
+        expect(d.notes).toHaveLength(written);
+        expect(turns(t!, "ruling")).toHaveLength(1);
+      });
+  }
+});

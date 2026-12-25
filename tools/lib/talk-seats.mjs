@@ -120,9 +120,9 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
     await remake(left);
     return 'made again by its maker';
   };
-  if (!talks.some((t) => t.id === at)) await mend();
+  // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,
-    about: points.join('; '), answer: 'made again by its maker',
+    about: points.join('; '),
     read: async () => {
       left = await look();
       return { settled: left.length === 0,

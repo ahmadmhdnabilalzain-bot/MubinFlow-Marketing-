@@ -2,7 +2,6 @@
 // UAE order opened through `init`, and scripted model sessions that
 // act through the real tool host and the real product store, so that
 // nothing is paid and every gate is the real one.
-import { answering } from './hand-in-rows-testkit.mjs';
 import { plantBrief } from './brief-fixture.mjs';
 import './gate-testkit.mjs';
 import './sector-bar-testkit.mjs';
@@ -81,9 +80,23 @@ const END = { reason: 'finished', turns: 2, costMicros: 4200,
 /** A scripted model: `script(request, helpers)` acts through the
  * request's dispatch, as a model's tool calls would. */
 export const session = (script) => ({ async run(r) {
-  await script(answering(r));
+  await script({ ...r, dispatch: answered(r) });
   return END;
 } });
+
+/** A hand-in asked for the scripted agent's word on each document its
+ * task uses is sent again with its own sentence for each. */
+const answered = (r) => async (name, input) => {
+  const first = await r.dispatch(name, input);
+  const ask = /own sentence for (.+?): what you took/.exec(first.text);
+  if (!ask) return first;
+  const used = ask[1].split(', ').map((at) => {
+    const [artifact, version] = at.split('@');
+    return { ref: { artifact, version: Number(version) },
+      words: `I make my piece from what ${artifact} ${version} states.` };
+  });
+  return r.dispatch(name, { ...input, used });
+};
 
 /** A tool call; the host's answer as an object (its text if it is not
  * JSON, so a refusal is read, never lost). */
@@ -152,9 +165,9 @@ export function signs(client, artifact, decision = 'pass', version = 1,
       }
     }
     await call(r, 'signoff_decide', { client, ref, kind: 'sign-off',
-      // a return says of each earlier reason `held` whether it is settled
-      decision, ...(decision !== 'pass' && held.length
-        ? { closes: held.map((point) => ({ point, how: 'fixed' })) } : {}),
+      // each earlier reason `held` is closed in the signer's own words
+      decision, ...(held.length ? { closes: held.map((point) => ({ point,
+        how: 'fixed', words: 'Seen in this version.' })) } : {}),
       openItems: decision === 'pass' ? held.map((point) => ({
         item: 'Carry on after the sign-off', owner: 'client-onboarding',
         point, due: today() }))

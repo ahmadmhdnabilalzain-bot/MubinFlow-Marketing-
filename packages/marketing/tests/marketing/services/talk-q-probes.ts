@@ -54,7 +54,8 @@ async function chatOf(seq: boolean[]) {
     say: "Where are you based?" })).agent, watch: { notify: async () => {},
     read: async () => {
       const ok = seq[Math.min(n++, seq.length - 1)]!;
-      return { ok, lost: false, reason: ok ? "" : "it asks again" };
+      return { ok, lost: false, reason: ok ? "" : "it asks again",
+        words: "I have read it and this is my finding." };
     } } });
   await chat.start({ client: CLIENT, order: "o1", service: "website" });
   await chat.reply(CLIENT, "We fit kitchens.");

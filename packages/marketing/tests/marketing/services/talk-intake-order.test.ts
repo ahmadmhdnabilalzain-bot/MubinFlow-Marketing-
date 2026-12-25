@@ -50,7 +50,8 @@ describe("an intake talk holds its own order only", () => {
     const two = await job("ord-2");
     const out = await marketingWatched(r.ports.store, { refused: 0,
       cur: { client: CLIENT, order: "ord-1" } as never }, { ok: false,
-      lost: false, reason: "it promised a price" } as never,
+      lost: false, reason: "it promised a price",
+  words: "I have read it and this is my finding." } as never,
     "It costs 5.", AT);
     expect(out).toBe("again");
     expect(await held(two)).toBeNull();

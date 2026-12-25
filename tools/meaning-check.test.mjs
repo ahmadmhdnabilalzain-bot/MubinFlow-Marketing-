@@ -96,11 +96,13 @@ test('a finding still open blocks the piece in the loop', async () => {
 });
 
 test('a note the reader upholds is never dropped', async () => {
-  const out = await mendRules({ draft: HARMLESS, sections: sec, rounds: 0,
+  const out = await mendRules({ draft: HARMLESS, sections: sec,
     notes: [{ word: 'live' }], write: mend,
-    ask: async () => opus(JSON.stringify({ findings: [], notes: [{
-      index: 0, breaks: true, why: 'it marks a product' }] })) });
+    ask: async (r) => opus(r.system.startsWith('Talk.')
+      ? '{"words":"The draft is held."}' : JSON.stringify({ findings: [],
+        notes: [{ index: 0, breaks: true, why: 'it marks a product' }] })) });
   assert.equal(out.record.status, 'blocked');
+  assert.equal(out.record.talks[0].state, 'confirmed');
 });
 
 test('the reader is refused: an unanswered note, a made-up line, a '

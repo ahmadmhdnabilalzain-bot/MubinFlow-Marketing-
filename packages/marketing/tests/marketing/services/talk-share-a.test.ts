@@ -422,6 +422,14 @@ describe("hand-over: the receiver's own words, or no hand-in", () => {
     expect(no.message).toContain("used");
     expect((await talkOf(r, "copywriter")).state).toBe("answered");
   });
+  it("asks a submit for the row, which names no client", async () => {
+    const { r, h } = await open();
+    const no = await h.host.call("artifact_submit",
+      submission("copy-deliverable", 1, "draft")) as Ans;
+    expect(no.ok).toBe(false);
+    expect(no.message).toContain("`used` your own sentence");
+    expect((await talkOf(r, "copywriter")).state).toBe("answered");
+  });
 });
 
 describe("two tasks of one agent on one document", () => {

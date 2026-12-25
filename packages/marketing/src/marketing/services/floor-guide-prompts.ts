@@ -220,7 +220,10 @@ export function readFloorDraft(text: string): MarketingFloorDraft {
   return r.data;
 }
 
-export type FloorVerdict = { id: string; ok: boolean; why: string };
+export type FloorVerdict = { id: string; ok: boolean; why: string;
+  /** Where code composed `why`: the checker's own sentences alone, and
+   * what code itself found. A talk quotes only the first. */
+  own?: string; found?: string };
 
 /** The checker's verdicts, one for each guideline: a missing or
  * unknown id is an error, and a refusal with no reason is too. */

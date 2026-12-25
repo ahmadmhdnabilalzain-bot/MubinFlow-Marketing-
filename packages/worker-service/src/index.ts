@@ -159,7 +159,8 @@ export {
 export { answerOpenReadBack, answerReadBack, openOrderReadBack,
   ORDER_READ_BACK,
   type OrderReadBack, type PageDraft } from "./order-read-back";
-export { runTalk, unconfirmed, type TalkSeats } from "./talk-run";
+export { HAVE_FORM, receiptOf, runTalk, unconfirmed,
+  type TalkReceipt, type TalkSeats } from "./talk-run";
 export { rulesOf } from "./silence";
 export {
   adsOrderWatch, COLL as ADS_ORDER_STATE, makePlan as makeAdsPlan,
