@@ -1,5 +1,6 @@
 // Runs the real functions of the site-return channel: the writer's
 // answers, then the reviewer's own act on the stored document.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -29,7 +30,7 @@ const seat = (read) => async ({ step, task }) => {
 
 /** The writer answered version 2; the reviewer has not looked yet. */
 async function answered(read) {
-  const ctx = { order: {}, seat: seat(read),
+  const ctx = { order: {}, seat: counted(seat(read)),
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'talk-ret-')) };
   await answerReturns(ctx, {}, { artifact, version: 2, points: [point],
     done: { g1: 'The first line is written anew.' } });

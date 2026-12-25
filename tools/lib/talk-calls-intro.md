@@ -5,15 +5,17 @@ Unpaid: every seat was a stand-in and no model was called. Made by
 
 ## How it was counted, and how far to trust it
 
-- **Turns were counted, not model calls.** Each row's probe was run with
-  stand-in seats and the turns of the talk it left were read; one turn by
-  a seat is taken as one call. No shared counter sits on the stand-ins.
-  For the read-back page and the search change set, a walk filed earlier
-  (`closed-loop-p.md`) logged each stand-in call in the same order. The
-  other rows were not checked that way, so read them as a ceiling: where
-  a turn is a verdict the step already asked for, the true extra is lower.
-- "Per round" is 2 by the rule (the maker answers, the opener reads).
-  "Most" is three rounds, the manager's ruling and both confirming.
+- **Calls are counted on the tools rows and the two host rows.** Every
+  probe's model stand-in is wrapped in one counter
+  (`tools/talk-probes/calls.mjs`); each answered call is logged between
+  the moves of the talk. A call belongs to the turn it came before.
+  Calls made while a talk is open count, the maker's rework too. Some
+  of that rework happened before there were talks, so a row such as
+  `second-read` overstates what the talk itself adds.
+- **The app rows are turns, not calls.** Their probes mostly play each
+  seat by hand as a task run, so there is no model stand-in to count.
+- "Per round" is what followed one "not yet" up to the next. "Most" is
+  three rounds, the manager's ruling and both confirming.
 - Compared with main (918e661a94): **not measured**. Main has no talk
   channels and no probes, so nothing there could be run the same way. The
   host's checked read-back page is not on main. In main's search order

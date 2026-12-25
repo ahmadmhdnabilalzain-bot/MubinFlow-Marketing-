@@ -1,4 +1,5 @@
 // Runs the real reading of a comment for the comment-reading channel.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { readComment } from '../lib/comment-reading.mjs';
 import { talkProblems } from '../lib/talks.mjs';
@@ -14,7 +15,8 @@ const run = async (opener) => {
     ? opener() : q.system.includes('Say in one line')
       ? { text: 'I have the ruling.' } : q.system.includes('Rule on')
         ? { text: 'Make the hero photo bigger.' } : { text: READING });
-  await readComment({ ask, model: 'm', comment: 'bigger photo',
+  await readComment({ ask: counted(ask), model: 'm',
+    comment: 'bigger photo',
     service: 'social', keep });
   return keep.talks;
 };
@@ -22,10 +24,10 @@ const run = async (opener) => {
 export default async function probe() {
   const keep = { talks: [], id: 'c/a1/reading' };
   await assert.rejects(readComment({ model: 'm', comment: 'x', keep,
-    ask: async (q) => {
+    ask: counted(async (q) => {
       if (q.role === 'copywriter') throw new Error('the maker run failed');
       return { text: READING };
-    } }), /maker run failed/);
+    }) }), /maker run failed/);
   return { block: talkProblems(keep.talks),
     confirmed: (await run(() => verdict(true)))[0],
     third: (await run(() => verdict(false)))[0] };

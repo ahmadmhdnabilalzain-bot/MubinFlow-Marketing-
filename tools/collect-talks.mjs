@@ -28,16 +28,34 @@ const PATCHES = [
       + '.TALK_RUN ?? process.argv.at(-1) }')],
 ];
 
+// every move of a talk, in the same stream as the counted calls
+const move = (talk, open) => note('calls.jsonl', `{ ${open}id: ${talk}.id,`
+  + ` turns: ${talk}.turns.map((x) => [x.by, x.kind, x.at, x.text]) }`);
+const ENGINE = 'packages/engine/src/marketing/talks.ts';
+const YES = 'const yes = (talk: MarketingTalk): MarketingTalkMove => '
+  + '({ ok: true, talk });\n';
+const OPENED = '  return i.answered === undefined ? t\n'
+  + '    : { ...add(t, t.to, "answer", i.answered, at), state: "answered",\n'
+  + '      answer: i.answered, answeredAt: at };\n';
+
 const saved = new Map();
 try {
-  for (const [f, before, add] of PATCHES) {
+  const patch = (f, before, after) => {
     const file = path.join(ROOT, f);
     const text = fs.readFileSync(file, 'utf8');
     if (text.split(before).length !== 2) throw new Error(`${f}: no seam`);
-    saved.set(file, text);
-    const seam = `  ${add}${before.trimStart()}`;
-    fs.writeFileSync(file, text.replace(before, seam));
+    if (!saved.has(file)) saved.set(file, text);
+    fs.writeFileSync(file, text.replace(before, () => after));
+  };
+  for (const [f, before, add] of PATCHES) {
+    patch(f, before, `  ${add}${before.trimStart()}`);
   }
+  patch(ENGINE, YES, 'const yes = (talk: MarketingTalk): MarketingTalkMove'
+    + ` => {\n  ${move('talk', '')}return { ok: true, talk };\n};\n`);
+  patch(ENGINE, '  return i.answered === undefined', `  const made: any = `
+    + 'i.answered === undefined ? t : { ...add(t, t.to, "answer", '
+    + `i.answered, at) };\n  ${move('made', 'open: true, ')}`
+    + 'return i.answered === undefined');
   const r = spawnSync(cmd, args, { stdio: 'inherit',
     env: { ...process.env, TALK_DIR: path.resolve(out) } });
   process.exitCode = r.status ?? 1;
