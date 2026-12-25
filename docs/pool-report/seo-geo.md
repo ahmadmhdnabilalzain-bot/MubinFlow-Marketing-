@@ -20,17 +20,17 @@ token is counted as four characters unless a line says it was measured.
 - Move the paid ads terms to their own service row; regenerate [skip ci]
 - Give the Conversion Specialist one job in bar-compare [skip ci]
 
-Ingest journal: 401 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 411 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-1956 sources, 11875 KB.
+1956 sources, 11867 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 201 KB |
-| craft | 886 | 5953 KB |
+| craft | 886 | 5945 KB |
 | taste | 41 | 131 KB |
 | studies | 729 | 4051 KB |
 | review-bar | 252 | 1397 KB |
@@ -45,7 +45,7 @@ Ingest journal: 401 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1660 sources (9933 KB) are common to every service and copied into this one;
+1660 sources (9925 KB) are common to every service and copied into this one;
 203 (1265 KB) are shared with some services; 93 (691 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 289 KB | 74073 |
-| review | 212 KB | 54326 |
-| plan | 176 KB | 45111 |
-| study | 269 KB | 68941 |
-| all | 174 KB | 44431 |
+| make | 289 KB | 74048 |
+| review | 212 KB | 54306 |
+| plan | 176 KB | 45091 |
+| study | 269 KB | 68919 |
+| all | 173 KB | 44411 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 274670 | 68668 |
+| stable door prefix (cached) | 274590 | 68648 |
 | pack list after it | 429 | 107 |
 
 By size, 90.9 per cent of a call is the stable prefix, which a warm call reads

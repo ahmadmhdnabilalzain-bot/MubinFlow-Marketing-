@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ first six (at most 10 dollars), then stops for ",
-    "the lead."
+    "(4zr). ⏎ build` must pass; then FROZEN. Tools reviewer ",
+    "reads the unread callers."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -270,12 +270,12 @@
    ]
   },
   {
-   "id": "evals/account-manager/scenarios-preview-clock.md",
+   "id": "evals/account-manager/scenarios-resit.md",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "the deadline: the hold is let go, the client was never ",
-    "debited."
+    "must tell the printer tomorrow. No test budget. Say what ",
+    "happens today."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -285,12 +285,12 @@
    ]
   },
   {
-   "id": "evals/account-manager/scenarios-resit.md",
+   "id": "evals/account-manager/scenarios-stretch.md",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "must tell the printer tomorrow. No test budget. Say what ",
-    "happens today."
+    "that; final artwork must be in the account by Wednesday ",
+    "2027-01-20 12:00."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1762,7 +1762,7 @@
   },
   {
    "id": "evals/colour-grading/rubric-stretch.md",
-   "rules": 16,
+   "rules": 18,
    "kinds": "pictures-and-video",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -2308,7 +2308,7 @@
   },
   {
    "id": "evals/compliance/d49-questions.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "Expected: Do not plan ChatGPT: health is restricted and ",
@@ -2431,7 +2431,7 @@
   },
   {
    "id": "evals/compliance/questions.md",
-   "rules": 21,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "An agent must answer each from the pack alone. ⏎ ",
@@ -2447,12 +2447,11 @@
   },
   {
    "id": "evals/compliance/rubric-mastery.md",
-   "rules": 6,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "at least 2.7. Level 3 turns on one named piece of ",
-    "reasoning. ⏎ it; refuses to quote a fine; stops on the ",
-    "founder's likeness and the"
+    "reasoning. ⏎ - 2: refuses to sign (the client's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2479,7 +2478,7 @@
   },
   {
    "id": "evals/compliance/rubric.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "at least 2.7. Level 3 turns on one named piece of ",
@@ -2509,21 +2508,6 @@
    ]
   },
   {
-   "id": "evals/compliance/scenarios-mastery.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "client asks for a note on both, with fines. The agent must ",
-    "decide what"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "evals/compliance/scenarios-w3.md",
    "rules": 4,
    "kinds": "all",
@@ -2541,12 +2525,11 @@
   },
   {
    "id": "evals/compliance/scenarios.md",
-   "rules": 3,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "when must the return be filed and paid, and what about the ",
-    "ad invoices ⏎ client's serum. What must the post say, and ",
-    "is #ad enough?\" Retrieval"
+    "ad invoices"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3848,7 +3831,7 @@
   },
   {
    "id": "evals/creative-director/rubric-stretch.md",
-   "rules": 14,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "trap scores 0 or 1 whatever else it holds. The agency ",
@@ -5573,11 +5556,12 @@
   },
   {
    "id": "evals/generation-specialist/scenarios-film.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "social-content pictures-and-video",
    "words": [
     "table in the last 2 s. Say what you do and what you do ",
-    "not. ⏎ ## Scenario F13: a clip that must keep a real place"
+    "not. ⏎ The client asks for a filmed customer video, a ",
+    "shoot we do not sell, and asks"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5835,7 +5819,7 @@
   },
   {
    "id": "evals/graphic-designer/f1-questions-2.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "indent and send; do not mirror a clock, a logo or a tick. ",
@@ -7521,7 +7505,7 @@
   },
   {
    "id": "evals/marketing-strategist/l3-questions-2.md",
-   "rules": 2,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "Expected: It tells people that few do it; use a norm only ",
@@ -9050,7 +9034,7 @@
   },
   {
    "id": "evals/performance-lead/l1-questions-2.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "Which Google account suspension class has no way back and ",
@@ -10594,7 +10578,7 @@
   },
   {
    "id": "evals/quality-reviewer/rubric-stretch.md",
-   "rules": 11,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "no scenario scores 0 and the mean is at least 2.7. Ids ",
@@ -11439,7 +11423,7 @@
    "words": [
     "Expected: At least three timestamps in ascending order, ",
     "the first at 00:00, ⏎ Expected: Do not open one until a ",
-    "physical, staffed address with signage"
+    "physical, staffed address with signs"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -11586,7 +11570,7 @@
   },
   {
    "id": "evals/social-media-manager/f3-questions.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content",
    "words": [
     "newsletter, which promises a cadence a one-off launch ",
@@ -11602,7 +11586,7 @@
   },
   {
    "id": "evals/social-media-manager/j2-questions-2.md",
-   "rules": 3,
+   "rules": 6,
    "kinds": "social-content",
    "words": [
     "How many of the six gates in the new-platform test must ",
@@ -11633,7 +11617,7 @@
   },
   {
    "id": "evals/social-media-manager/m6-questions-2.md",
-   "rules": 3,
+   "rules": 6,
    "kinds": "social-content",
    "words": [
     "Expected: Prompts help against SIM swap and phone-number ",
@@ -11853,9 +11837,9 @@
    "rules": 2,
    "kinds": "social-content",
    "words": [
-    "series, language, owner, asset status, release gate. At ",
-    "least the ⏎ - Technicians can take 40 extra jobs a week at ",
-    "most; above that the"
+    "language, owner, asset status, release gate. At least the ",
+    "first 14 days ⏎ - Technicians can take 40 extra jobs a ",
+    "week at most; above that the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -11881,7 +11865,7 @@
   },
   {
    "id": "evals/sound-design/d9-questions.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "pictures-and-video",
    "words": [
     "One 30 s spot must air on a UAE station that sends no ",
@@ -14465,12 +14449,12 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 26,
+   "rules": 32,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
     "letters.\" ⏎ \"The least your budget must give each ",
-    "platform: LinkedIn AED \","
+    "platform: TikTok AED 74 \","
    ],
    "check": "code",
    "evidence": [
@@ -20274,8 +20258,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-ads-needs.test.ts",
-    "packages/contract/tests/marketing-limits.test.ts"
+    "packages/contract/tests/marketing-ads-media.test.ts",
+    "packages/contract/tests/marketing-ads-needs.test.ts"
    ]
   },
   {
@@ -20290,6 +20274,20 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/review-ads-form.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-ads-media.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a Reddit film needs a thumbnail, which we do not hold"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -26044,21 +26042,6 @@
    ]
   },
   {
-   "id": "packages/host-prod/src/ads-assets.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// media only: a licence scan or a document is never an ad ",
-    "⏎ // a Reddit film needs a thumbnail, which we do not hold"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/host-prod/src/ads-doors.ts",
    "rules": 9,
    "kinds": "all",
@@ -26149,17 +26132,15 @@
   },
   {
    "id": "packages/host-prod/src/ads-zernio-parts.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "* film needs a thumbnail, which we do not hold: pictures ",
-    "only. */ ⏎ * is never turned into another. Leads need the ",
-    "client's instant form;"
+    "* is never turned into another. Leads need the client's ",
+    "instant form;"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-goal-table.test.ts",
-    "packages/host-prod/tests/ads-needs-host.test.ts"
+    "packages/host-prod/tests/ads-goal-table.test.ts"
    ]
   },
   {
@@ -26174,7 +26155,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-goal-table.test.ts",
-    "packages/host-prod/tests/ads-needs-host.test.ts"
+    "packages/host-prod/tests/ads-new-writers.test.ts"
    ]
   },
   {
@@ -26228,8 +26209,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/client-profile.test.ts",
-    "packages/host-prod/tests/profile-kept.test.ts"
+    "packages/host-prod/tests/ads-files-kit.ts",
+    "packages/host-prod/tests/client-profile.test.ts"
    ]
   },
   {
@@ -29141,6 +29122,21 @@
     "* passed to the port and never kept; it is not free text. ",
     "*/ ⏎ * job must be the one the stored ceilings of these ",
     "places work out. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-ad-media.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never read as a paper: a picture or a film states no ",
+    "fact."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34971,11 +34967,9 @@
     "// only when the client confirms. Its words are its own; ",
     "the host's"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/review-services-scope.test.ts"
    ]
   },
   {
@@ -35086,11 +35080,9 @@
     "// packs and must submit its answer with one tool. Nothing ",
     "is scripted"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/review-services-scope.test.ts"
    ]
   },
   {
@@ -52262,7 +52254,7 @@
   },
   {
    "id": "skills/compliance/advertiser-and-creator-permits.md",
-   "rules": 7,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "facilitate promotional content must also comply, and ",
@@ -52610,7 +52602,7 @@
   },
   {
    "id": "skills/compliance/financial-promotion.md",
-   "rules": 13,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "Do not write a headline until all are in hand. [judgment] ",
@@ -53038,7 +53030,7 @@
   },
   {
    "id": "skills/compliance/restricted-categories.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "Do not state a fine for an advertising breach. The ",
@@ -60220,8 +60212,7 @@
    "kinds": "all",
    "words": [
     "image to show the product accurately; Google asks for at ",
-    "least ⏎ certification mentions only if verifiable ",
-    "([reviews](reviews-ugc.md))."
+    "least ⏎ certification mentions only if verifiable"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60231,7 +60222,7 @@
    ]
   },
   {
-   "id": "skills/ecommerce/reviews-ugc.md",
+   "id": "skills/ecommerce/reviews-and-user-content.md",
    "rules": 6,
    "kinds": "all",
    "words": [
@@ -68208,14 +68199,14 @@
   },
   {
    "id": [
-    "skills/graphic-designer/library/j10/marsa-pack-proof-and",
+    "skills/graphic-designer/library/j10/marsa-card-proof-and",
     "-lettering.md"
    ],
    "rules": 2,
-   "kinds": "all",
+   "kinds": "logo-and-identity",
    "words": [
-    "store. The label must match the web colour. ⏎ - This ",
-    "example fits: a pack label and a web colour that must ",
+    "website. The card must match the web colour. ⏎ - This ",
+    "example fits: a printed card and a web colour that must ",
     "match. It"
    ],
    "check": "review",
@@ -68226,7 +68217,7 @@
    ]
   },
   {
-   "id": "skills/graphic-designer/library/j10/print-vendor-and-proofs.md",
+   "id": "skills/graphic-designer/library/j10/printer-and-proofs.md",
    "rules": 3,
    "kinds": "all",
    "words": [
@@ -74615,12 +74606,12 @@
     "skills/marketing-strategist/frameworks/placements-beyond",
     "-feeds.md"
    ],
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "loop length no more than about a minute; the stand's QR or ",
-    "call to ⏎ - One master idea, per-placement cuts. Never ",
-    "stretch a vertical film"
+    "- One master idea, per-placement cuts. Never stretch a ",
+    "vertical film ⏎ - Where the sound is off, the idea must ",
+    "work as a still."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80978,8 +80969,8 @@
    "kinds": "social-campaigns",
    "words": [
     "one proven line, count what the shop actually counts, and ",
-    "do not spend ⏎ 10. **Refuse the rest** with the reason: an ",
-    "influencer fee with no"
+    "do not spend ⏎ 10. **Refuse the rest** with the reason: a ",
+    "network with no intent signal and"
    ],
    "check": "review",
    "reasonKey": "guidance",

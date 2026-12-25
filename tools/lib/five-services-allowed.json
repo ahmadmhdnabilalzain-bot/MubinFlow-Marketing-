@@ -28,10 +28,52 @@
    "a web page: the one a card code opens, or a source page"
  },
  "files": {
+  "skills/account-manager/examples/agency-recommendation-rimal.md": [
+   ["says we do not do it",
+    "order. We sell no influencer work."]
+  ],
+  "skills/account-manager/examples/work-request-rimal.md": [
+   ["says we do not do it",
+    "maybe a TikTok challenge, and can we get",
+    " influencers? Please send me something"],
+   ["says we do not do it",
+    "influencers, the TikTok challenge, the E",
+    "id gift box idea, any discount claim."],
+   ["says we do not do it",
+    "- Influencers: not a thing we do; declin",
+    "ed in writing."],
+   ["says we do not do it",
+    "| Decline challenge, influencers | `acco",
+    "unt-manager` | 2026-10-23 |"]
+  ],
+  "skills/account-manager/sources.md": [
+   ["cite",
+    "- url: https://www.blackswanltd.com/news",
+    "letter/the-power-of-calibrated-questions",
+    "-shaping-conversations-with-precision"]
+  ],
   "skills/ai-search/ai-agent-readiness.md": [
    ["site",
     "- Brochure or lead-gen site: fix the che",
     "cklist; skip protocols."]
+  ],
+  "skills/ai-search/sources.md": [
+   ["cite",
+    "- supports: rel sponsored for paid place",
+    "ments, rel ugc for user content,"],
+   ["cite",
+    "- url: https://www.seroundtable.com/micr",
+    "osoft-ads-bing-ai-overviews-42578.html"]
+  ],
+  "skills/ai-search/third-party-citations.md": [
+   ["named as a link spam warning",
+    "- Also link spam: advertorials, guest po",
+    "sts or press releases with"],
+   ["data",
+    "`rel=\"ugc\"` [S14057][S14058]."],
+   ["data",
+    "rules; `ugc` links are the platform's to",
+    " qualify [S14058]."]
   ],
   "skills/arabic-editor/library/g4/terms-health.md": [
    ["medicine leaflet as a health term",
@@ -61,7 +103,10 @@
   "skills/arabic-editor/sources.md": [
    ["cite",
     "patient leaflet, excipients, supplements",
-    " and cosmetics in scope"]
+    " and cosmetics in scope"],
+   ["cite",
+    "search summary; press report on EDE and ",
+    "influencers is secondary)"]
   ],
   "skills/blender/library/vehicles-action/playbook-car-film.md": [
    ["place",
@@ -195,6 +240,25 @@
     "- Shop and street signage may need an au",
     "thority's approval of trade name"]
   ],
+  "skills/client-onboarding/examples/g1-setup-zaitoon-bakery.md": [
+   ["the client's own newsletter, we make none",
+    "hosted store, a newsletter and a TikTok ",
+    "account of 9,000 followers. The"],
+   ["the client's own newsletter, we make none",
+    "own weekly newsletter. Files used: [Meta",
+    "](../frameworks/setup-meta.md),"],
+   ["the client's own newsletter, we make none",
+    "- Newsletter on a subdomain (news.zaitoo",
+    "n.example), so a spam complaint"],
+   ["the client's own newsletter, we make none",
+    "DMARC pass in the headers. Postmaster To",
+    "ols added for the newsletter"]
+  ],
+  "skills/client-onboarding/frameworks/scope-and-rounds.md": [
+   ["says we do not do it",
+    "| Exclusions | proposal | no video shoot",
+    "s, no influencer fees |"]
+  ],
   "skills/client-onboarding/frameworks/setup-meta.md": [
    ["site",
     "a brochure site, since the maintenance c",
@@ -215,6 +279,11 @@
     "9. Run the content inventory with the cl",
     "ient: decks, brochures, event"]
   ],
+  "skills/client-onboarding/playbooks/triage-qualify-enquiry.md": [
+   ["says we do not do it",
+    "hosting or domains, shoots, UGC or influ",
+    "encer work, naming, or"]
+  ],
   "skills/client-onboarding/playbooks/write-client-brief.md": [
    ["source",
     "company profile, with each fact's source",
@@ -223,28 +292,71 @@
     "trade licence, the company profile, broc",
     "hures, price lists. Take"]
   ],
+  "skills/client-onboarding/sources.md": [
+   ["cite",
+    "- title: Import contacts to Mailchimp"],
+   ["cite",
+    "- publisher: Mailchimp Help"],
+   ["cite",
+    "- url: https://mailchimp.com/help/import",
+    "-contacts-mailchimp/"]
+  ],
   "skills/colour-grading/library/h3/delivery-limits.md": [
    ["place",
     "screen (a channel, a mall wall, a roadsi",
     "de LED, a brochure). The"]
   ],
+  "skills/community/frameworks/incident-run-sheet.md": [
+   ["the client's own newsletter, we make none",
+    "reels or stories queued by a tool, newsl",
+    "etter and WhatsApp broadcasts"]
+  ],
+  "skills/compliance/SKILL.md": [
+   ["says we do not do it",
+    "- \"influencer\", \"creator\": We book no in",
+    "fluencers; a client's own booking is"]
+  ],
+  "skills/compliance/advertiser-and-creator-permits.md": [
+   ["says we do not do it",
+    "We book no influencers; a client's own b",
+    "ooking is the client's."],
+   ["says we do not do it",
+    "- We book no influencers; a client's own",
+    " booking is the client's."]
+  ],
+  "skills/compliance/comparative-and-endorsements.md": [
+   ["says we do not do it",
+    "We book no influencers; a client's own b",
+    "ooking is the client's."]
+  ],
   "skills/compliance/content-types-and-disclosure.md": [
    ["law",
     "- **Podcasts and audio**: spoken at the ",
-    "start and again before the"]
+    "start and again before the"],
+   ["law",
+    "- **Blogs, newsletters, email, WhatsApp ",
+    "channels and broadcast"]
   ],
   "skills/compliance/education-advertising.md": [
    ["law",
     "- Scope is wide: newspapers, brochures, ",
-    "text transmissions, the"]
+    "text transmissions, the"],
+   ["law",
+    "video, online banners, broadcast, press ",
+    "releases and social media"]
   ],
   "skills/compliance/financial-promotion-regimes.md": [
    ["law",
     "comments, podcasts, live streams, sponso",
     "red editorial, airdrops and"],
-   ["law",
-    "public on social media, blogs, podcasts ",
-    "or seminars to register"]
+   ["says we do not do it",
+    "We book no influencers; a client's own b",
+    "ooking is the client's."]
+  ],
+  "skills/compliance/financial-promotion.md": [
+   ["says we do not do it",
+    "We book no influencers; a client's own b",
+    "ooking is the client's."]
   ],
   "skills/compliance/food-supplements-cosmetics.md": [
    ["law",
@@ -256,6 +368,11 @@
    ["law",
     "symptoms) must not appear on labels, lea",
     "flets or adverts [S48]."]
+  ],
+  "skills/compliance/healthcare-advertising.md": [
+   ["says we do not do it",
+    "- We book no influencers; a client's own",
+    " booking is the client's."]
   ],
   "skills/compliance/national-symbols-and-sacred-text.md": [
    ["law",
@@ -270,7 +387,118 @@
   "skills/compliance/platform-ad-policies-meta-formats.md": [
    ["law",
     "- **Creator or customer to camera, comme",
-    "nt reply, podcast clip.**"]
+    "nt reply, podcast clip.**"],
+   ["law",
+    "after, a screenshot look-alike, a news o",
+    "r billboard mock-up, a letter"],
+   ["law",
+    "- **News, billboard and magazine mock-up",
+    "s.** An ad must stay"]
+  ],
+  "skills/compliance/property-advertising-permits.md": [
+   ["law",
+    "newspaper, SMS, outdoor, vehicle, printe",
+    "d, electronic, billboard,"],
+   ["law",
+    "project permits cover social media, even",
+    "ts and billboards [S54]."]
+  ],
+  "skills/compliance/restricted-categories.md": [
+   ["law",
+    "influencer, and reshares by affiliated a",
+    "ccounts, are violations [S80]."]
+  ],
+  "skills/compliance/sources.md": [
+   ["cite",
+    "- title: UAE influencer licence deadline",
+    " looms"],
+   ["cite",
+    "- url: https://www.pinsentmasons.com/out",
+    "-law/news/uae-influencer-licence-deadlin",
+    "e-looms"],
+   ["cite",
+    "- supports: influencer disclosure, misle",
+    "ading and exclusivity limits"],
+   ["cite",
+    "- title: EDE bans influencer promotion o",
+    "f medical products"],
+   ["cite",
+    "- url: https://gulfnews.com/uae/health/e",
+    "mirates-drug-establishment-bans-influenc",
+    "er-promotion-of-medical-products-1.50075",
+    "5088"],
+   ["cite",
+    "- supports: EDE pre-approval, influencer",
+    " ban, POM advert discussion"],
+   ["cite",
+    "- title: The UAE's finfluencer regime (C",
+    "lyde & Co insight)"],
+   ["cite",
+    "- url: https://www.clydeco.com/zh/insigh",
+    "ts/2026/09/the-uae-s-finfluencer-regime"],
+   ["cite",
+    "- supports: finfluencer resolution summa",
+    "ry, carve-outs, cumulative permits"],
+   ["cite",
+    "- title: UAE introduces new licencing re",
+    "gime for finfluencers"],
+   ["cite",
+    "- url: https://www.pinsentmasons.com/out",
+    "-law/news/uae-new-licensing-regime-finfl",
+    "uencers"],
+   ["cite",
+    "- supports: finfluencer resolution; free",
+    "-zone scope; fee waiver"],
+   ["cite",
+    "- url: https://www.gcgra.gov.ae/en/news/",
+    "press-releases/december-2024-press-relea",
+    "se-gcgra-issues-warning-against-unlicens",
+    "ed-lottery-and-gaming-operators"],
+   ["cite",
+    "- title: UAE Media Council warns influen",
+    "cers against covert vape promotions"],
+   ["cite",
+    "- url: https://www.khaleejtimes.com/uae/",
+    "government/uae-media-council-warns-influ",
+    "encers-against-covert-vape-promotions"],
+   ["cite",
+    "- title: Abu Dhabi: Fines up to Dh10,000",
+    " for unlicensed influencer"],
+   ["cite",
+    "- url: https://gulfnews.com/business/eco",
+    "nomy/abu-dhabi-fines-up-to-dh10000-for-u",
+    "nlicensed-influencer-collaborations-1.17",
+    "18828582842"],
+   ["cite",
+    "- supports: Abu Dhabi ADDED influencer l",
+    "icence and advertising permit circular"],
+   ["cite",
+    "- supports: 2024 code covers influencer ",
+    "marketing, AI, environmental claims"],
+   ["cite",
+    "- title: UAE influencers have two weeks ",
+    "to sign up to mandatory licensing scheme"],
+   ["cite",
+    "- url: https://www.thenationalnews.com/n",
+    "ews/uae/2026/01/13/uae-influencers-have-",
+    "two-weeks-to-sign-up-to-mandatory-licens",
+    "ing-scheme-what-you-need-to-know"],
+   ["cite",
+    "- title: MoET introduces trademark servi",
+    "ce fees (press release)"],
+   ["cite",
+    "- publisher: ADGM (press release, Zawya)"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-re",
+    "lease/companies-news/adgm-launches-real-",
+    "estate-advertising-permit-service-in-col",
+    "laboration-with-madhmoun-507957"],
+   ["cite",
+    "- title: Outdoor advertising permits ser",
+    "vice"],
+   ["cite",
+    "- supports: Sharjah municipal outdoor ad",
+    "vertising permit, not a property permit"]
   ],
   "skills/copywriter/SKILL.md": [
    ["brochure as a tone to avoid or a source, not a piece",
@@ -327,7 +555,13 @@
   "skills/copywriter/sources.md": [
    ["cite",
     "holds no URLs or HTML; the name is enter",
-    "ed as on real-world signage"]
+    "ed as on real-world signage"],
+   ["cite",
+    "- title: The Sveriges Riksbank Prize in ",
+    "Economic Sciences 2002: press release"],
+   ["cite",
+    "- url: https://www.nobelprize.org/prizes",
+    "/economic-sciences/2002/press-release/"]
   ],
   "skills/costing/library/g5/licence-chain-costing.md": [
    ["proc",
@@ -353,6 +587,45 @@
    ["place",
     "**Five applications and what changes:** ",
     "signage (relief version),"]
+  ],
+  "skills/creative-director/sources.md": [
+   ["cite",
+    "media pack's S15, an influencer report)"],
+   ["cite",
+    "- title: UAE launches advertiser permit ",
+    "for social media users and influencers"],
+   ["cite",
+    "- supports: 2024 code covers influencer ",
+    "marketing, AI, environmental claims"],
+   ["cite",
+    "- title: Writing for Translation, Mailch",
+    "imp Content Style Guide"],
+   ["cite",
+    "- publisher: Mailchimp"],
+   ["cite",
+    "- url: https://styleguide.mailchimp.com/",
+    "writing-for-translation/"],
+   ["cite",
+    "- title: Writing for Accessibility, Mail",
+    "chimp Content Style Guide"],
+   ["cite",
+    "- publisher: Mailchimp"],
+   ["cite",
+    "- url: https://styleguide.mailchimp.com/",
+    "writing-for-accessibility/"],
+   ["cite",
+    "- title: Voice and Tone, Mailchimp Conte",
+    "nt Style Guide"],
+   ["cite",
+    "- publisher: Mailchimp"],
+   ["cite",
+    "- url: https://styleguide.mailchimp.com/",
+    "voice-and-tone/"]
+  ],
+  "skills/creative-director/uae.md": [
+   ["says we do not do it",
+    "- We sell no creator or influencer work.",
+    " A client's own creator"]
   ],
   "skills/cro-specialist/frameworks/accessibility-for-conversion.md": [
    ["claim words barred on any surface",
@@ -391,9 +664,31 @@
     "Print, signage and pictogram sets keep t",
     "heir own heavier line."]
   ],
+  "skills/design-foundations/interface/navigation-cards-tables.md": [
+   ["site",
+    "Social links only for real profiles. A n",
+    "ewsletter field only if the"]
+  ],
   "skills/document-shapes/logo-brief.json": [
    ["data",
     "\"signage\","]
+  ],
+  "skills/ecommerce/sources.md": [
+   ["cite",
+    "- url: https://www.zawya.com/en/press-re",
+    "lease/research-studies/ezdubai-logistics",
+    "-hub-uae-e-commerce-market-size-reaches-",
+    "aed-42.2bln-in-2025-1286875"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-re",
+    "lease/research-studies/ezdubai-logistics",
+    "-hub-uae-e-commerce-market-size-reaches-",
+    "aed-42.2bln-in-2025-1286875"]
+  ],
+  "skills/external/cro/references/form.md": [
+   ["site",
+    "- Lead capture (gated content, newslette",
+    "r)"]
   ],
   "skills/external/sound-effects/SKILL.md": [
    ["a music site's licence wording",
@@ -477,10 +772,7 @@
   ],
   "skills/graphic-designer/frameworks/brand-presence.md": [
    ["the client's sign or surface the design must work on",
-    "goal, for banners and for signage."],
-   ["the client's sign or surface the design must work on",
-    "- Events, exhibition and signage: Presen",
-    "t or Dominant, sized to the"]
+    "goal, for banners and for signage."]
   ],
   "skills/graphic-designer/frameworks/covers-thumbnails.md": [
    ["thumbnail of the client's own clip",
@@ -516,15 +808,10 @@
     "- Pictograms for print and signage: bold",
     ", filled, a clear space of one"]
   ],
-  "skills/graphic-designer/library/f1/mockups.md": [
-   ["the client's sign or surface the design must work on",
-    "- Signage and vehicle wraps: perspective",
-    " on a photo of the real"]
-  ],
   "skills/graphic-designer/playbooks/bilingual.md": [
-   ["the client's sign or surface the design must work on",
-    "(c) side by side (rare: print flyers, si",
-    "gnage). Done when the mode is"]
+   ["place",
+    "(c) side by side (rare: signage). Done w",
+    "hen the mode is"]
   ],
   "skills/graphic-designer/playbooks/logo-identity.md": [
    ["the client's sign or surface the design must work on",
@@ -543,7 +830,12 @@
     "offer.html"],
    ["cite",
     "- title: Studied library: company profil",
-    "es, brochures and reports"]
+    "es, brochures and reports"],
+   ["cite",
+    "- publisher: Mailchimp"],
+   ["cite",
+    "- url: https://mailchimp.com/help/gmail-",
+    "is-clipping-my-email/"]
   ],
   "skills/gulf-reader/frameworks/names-and-transliteration.md": [
    ["place",
@@ -572,12 +864,127 @@
     "uct leaflet"],
    ["cite",
     "places and while driving prohibited (old",
-    "er leaflet, check the live page);"]
+    "er leaflet, check the live page);"],
+   ["cite",
+    "influencers disclose paid content; fines",
+    " AED 5,000 to 1 million."],
+   ["cite",
+    "- supports: outdoor advertising content ",
+    "standards for Dubai cover text,"]
+  ],
+  "skills/industry-playbooks/SKILL.md": [
+   ["says we do not do it",
+    "- We do not sell email or WhatsApp campa",
+    "igns, creators, influencers,"],
+   ["law",
+    "UGC or shoots. Where a playbook names th",
+    "em they are the client's own"]
+  ],
+  "skills/industry-playbooks/financial-services.md": [
+   ["says we do not do it",
+    "- We book no influencers; a client's own",
+    " booking is the client's."]
+  ],
+  "skills/industry-playbooks/food-and-delivery.md": [
+   ["says we do not do it",
+    "- We book no influencers; a client's own",
+    " booking is the client's."]
+  ],
+  "skills/industry-playbooks/home-services.md": [
+   ["says we do not do it",
+    "- We book no influencers; a client's own",
+    " booking is the client's."]
+  ],
+  "skills/industry-playbooks/luxury.md": [
+   ["law",
+    "topic URL returned 404); the 2025-11-20 ",
+    "press release in [S189]"]
   ],
   "skills/industry-playbooks/real-estate.md": [
    ["a rule that claims follow certified facts",
     "claims should quote certified progress, ",
-    "not brochure dates [S31]."]
+    "not brochure dates [S31]."],
+   ["law",
+    "permit on AccessRP since 21 August 2025,",
+    " per ADGM's press release"]
+  ],
+  "skills/industry-playbooks/sources.md": [
+   ["cite",
+    "period stated; thousands of its customer",
+    "s' Google Ads and Microsoft Ads"],
+   ["cite",
+    "- title: New UAE law: Advertiser Permit ",
+    "now mandatory for influencers"],
+   ["cite",
+    "- url: https://gulfnews.com/uae/new-uae-",
+    "law-advertiser-permit-now-mandatory-for-",
+    "influencers-and-creators-for-social-medi",
+    "a-1.500427938"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-re",
+    "lease/research-studies/ezdubai-logistics",
+    "-hub-uae-e-commerce-market-size-reaches-",
+    "aed-42.2bln-in-2025-1286875"],
+   ["cite",
+    "- title: UAE influencer licence deadline",
+    " looms"],
+   ["cite",
+    "- url: https://www.pinsentmasons.com/out",
+    "-law/news/uae-influencer-licence-deadlin",
+    "e-looms"],
+   ["cite",
+    "- title: The UAE's finfluencer regime"],
+   ["cite",
+    "- url: https://www.clydeco.com/zh/insigh",
+    "ts/2026/09/the-uae-s-finfluencer-regime"],
+   ["cite",
+    "- supports: CMA finfluencer registration",
+    "; DFSA parallel regime; media permit"],
+   ["cite",
+    "- publisher: Zawya (Syrve MENA press rel",
+    "ease)"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-re",
+    "lease/companies-news/uae-restaurant-even",
+    "ing-revenue-surges-up-to-40-during-ramad",
+    "an-353266"],
+   ["cite",
+    "- publisher: Zawya (press release)"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-re",
+    "lease/companies-news/noon-and-urban-comp",
+    "any-limited-partner-to-deliver-home-serv",
+    "ices-across-uae-and-ksa-nybq7b5v"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-re",
+    "lease/government-news/abu-dhabi-private-",
+    "schools-demonstrate-steady-improvement-s",
+    "trengthening-parent-confidence-in-qualit",
+    "y-education-sde75ieg"],
+   ["cite",
+    "- url: https://www.bain.com/about/media-",
+    "center/press-releases/20252/global-luxur",
+    "y-stays-resilient-despite-economic-headw",
+    "inds-and-shifting-consumer-trends-that-r",
+    "eshape-marketbain--company-and-altagamma",
+    "/"],
+   ["cite",
+    "- publisher: ADGM (press release, Zawya)"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-re",
+    "lease/companies-news/adgm-launches-real-",
+    "estate-advertising-permit-service-in-col",
+    "laboration-with-madhmoun-507957"]
+  ],
+  "skills/industry-playbooks/website-order.md": [
+   ["law",
+    "assets, courses, labs page or newsletter",
+    " (4tk), and build no Figma or"]
+  ],
+  "skills/judge-standards/guidelines.md": [
+   ["site",
+    "- evt-interact-signup-order: A newslette",
+    "r sign-up is optional and sits in the"]
   ],
   "skills/logo-designer/examples/tamar-logo-brief.md": [
    ["place",
@@ -835,26 +1242,26 @@
    ["place",
     "(see the signage file); not a gradient."]
   ],
-  "skills/managing-director/frameworks/procurement-and-spec-work.md": [
-   ["proc",
-    "4. Company profile, capability statement",
-    " and three references, each"]
+  "skills/managing-director/SKILL.md": [
+   ["says we do not do it",
+    "- \"influencer\", \"creator\" (not sold): [d",
+    "isclosure]("]
   ],
   "skills/managing-director/playbooks/portfolio-management.md": [
    ["proc",
     "62% of the agency's total; trade shows 1",
     ".2m; retail 1.5m. Ceiling 40%,"]
   ],
+  "skills/marketing-analyst/library/l7/mmm-run-guide.md": [
+   ["the client's own newsletter, we make none",
+    "(newsletter, posts) carry over without s",
+    "pend [S9610]."]
+  ],
   "skills/marketing-strategist/frameworks/content-inventory-and-authorship.md":
   [
    ["source",
     "1. Collect: decks, brochures, event phot",
     "os and video, recorded talks,"]
-  ],
-  "skills/marketing-strategist/frameworks/placements-beyond-feeds.md": [
-   ["proc",
-    "- **Digital signage and in-store screens",
-    "**: a passer-by looks for"]
   ],
   "skills/marketing-strategist/frameworks/thought-leadership-and-partners.md":
   [
@@ -870,25 +1277,57 @@
     "sum the budgets in the roll-up and compa",
     "re with the plan"]
   ],
+  "skills/marketing-strategist/sources.md": [
+   ["cite",
+    "- url: https://www.gartner.com/en/newsro",
+    "om/press-releases/2025-05-07-gartner-sal",
+    "es-survey-finds-74-percent-of-b2b-buyer-",
+    "teams-demonstrate-unhealthy-conflict-dur",
+    "ing-the-decision-process"],
+   ["cite",
+    "- supports: code updated 2024 covers inf",
+    "luencer marketing, AI and environmental"]
+  ],
   "skills/measurement/attribution.md": [
    ["how the client is found, for tracking",
     "it on calls. It captures word of mouth, ",
     "podcasts and posters that no pixel"]
   ],
+  "skills/measurement/event-taxonomy.md": [
+   ["the client's own newsletter, we make none",
+    "- Calling a newsletter sign-up `Lead` wh",
+    "en sales will not follow it"]
+  ],
   "skills/measurement/utm-convention.md": [
    ["how the client is found, for tracking",
     "QR code on a vehicle wrap (use a redirec",
-    "t URL that you control so the"]
+    "t URL that you control so the"],
+   ["the client's own newsletter, we make none",
+    "`sms`, `newsletter`, `qr`, `gbp` (Google",
+    " Business Profile),"],
+   ["cite",
+    "Mailchimp's help pages for this returned",
+    " \"page not found\" on"]
   ],
   "skills/media-generation/shot-library-products.md": [
    ["place",
     "the background. Goes wrong: invented sig",
     "nage, melting edges."]
   ],
+  "skills/performance-lead/examples/sadaf-sweets-small-account.md": [
+   ["says we do not do it",
+    "number and a code word. No influencer, n",
+    "o automated format."]
+  ],
   "skills/performance-lead/library/g1/conversion-setup-by-platform.md": [
    ["site",
     "- Browser tag only. Fits a brochure site",
     " with one form, a budget under"]
+  ],
+  "skills/platform-specs/ads/display-banners.md": [
+   ["data",
+    "- Super leaderboard 970x90: 200 KB. Bill",
+    "board 970x250 and portrait"]
   ],
   "skills/platform-specs/sources.md": [
    ["cite",
@@ -952,6 +1391,36 @@
     "100 PPI; trade show graphics 1.5 to 3 m ",
     "100 to 150; retail posters 1"]
   ],
+  "skills/seo-specialist/examples/tharwa-ranking-report.md": [
+   ["the client's own newsletter, we make none",
+    "| Free zone newsletter feature | no | /c",
+    "orporate-tax-registration/ |"]
+  ],
+  "skills/seo-specialist/frameworks/link-quality-spam.md": [
+   ["named as a link spam warning",
+    "service; advertorials and guest posts or",
+    " press releases with"],
+   ["data",
+    "- `sponsored` for ads and paid placement",
+    "s; `ugc` for user-generated"],
+   ["data",
+    "placements; `nofollow` is still acceptab",
+    "le; `ugc` for user content"],
+   ["the client's own newsletter, we make none",
+    "following, newsletter) that you can veri",
+    "fy?"],
+   ["data",
+    "- Qualifiers: `sponsored` for paid place",
+    "ments, `ugc` for user content,"],
+   ["the client's own newsletter, we make none",
+    "publications and the free-zone newslette",
+    "r, with a named partner as"]
+  ],
+  "skills/seo-specialist/frameworks/zero-click-ai.md": [
+   ["the client's own newsletter, we make none",
+    "- Brief: publisher funded by ads. Expect",
+    " lower clicks; weigh newsletter"]
+  ],
   "skills/seo-specialist/library/l6/discover-and-news.md": [
    ["site",
     "regularly with strong images; does not f",
@@ -972,6 +1441,13 @@
     "- Brief: 200-page brochure site. Free ro",
     "ute or the free limit; text"]
   ],
+  "skills/seo-specialist/playbooks/link-building.md": [
+   ["data",
+    "- `rel=\"ugc\"`: links in comments, forum ",
+    "posts and reviews."],
+   ["data",
+    "- Values combine (`rel=\"ugc nofollow\"`)."]
+  ],
   "skills/seo-specialist/playbooks/local-seo-multi-location.md": [
    ["site",
     "has signage; use posts on the main one."]
@@ -989,6 +1465,22 @@
     "Do not run it for a small brochure site:",
     " the Crawl Stats report is aimed"]
   ],
+  "skills/seo-specialist/playbooks/migration-protection.md": [
+   ["named as a link spam warning",
+    "When rankings fall, do not \"fix\" them wi",
+    "th bought links, press-release"]
+  ],
+  "skills/seo-specialist/playbooks/penalty-security-recovery.md": [
+   ["data",
+    "the profile and document), injected comm",
+    "ents (moderate; mark `ugc` [S27]), a"],
+   ["data",
+    "- User-generated spam: mark user links `",
+    "rel=\"ugc\"` and consolidate"],
+   ["data",
+    "- Brief: user-generated spam on a forum.",
+    " Moderation rules, `ugc`"]
+  ],
   "skills/seo-specialist/playbooks/read-site-audit.md": [
    ["site",
     "- Brief: small brochure site, 30 pages o",
@@ -999,15 +1491,57 @@
     "- Brief: small brochure site. Performanc",
     "e, Page indexing and URL"]
   ],
+  "skills/seo-specialist/playbooks/store-seo.md": [
+   ["data",
+    "user-generated links `ugc`. [S14058]"]
+  ],
   "skills/seo-specialist/sources.md": [
    ["cite",
     "signage; service-area businesses hide ad",
-    "dress; separate profiles need"]
+    "dress; separate profiles need"],
+   ["cite",
+    "- supports: rel sponsored, ugc and nofol",
+    "low"],
+   ["cite",
+    "- supports: rel sponsored for paid links",
+    " (preferred), ugc for user"],
+   ["cite",
+    "- supports: rel sponsored for paid place",
+    "ments, rel ugc for user content,"],
+   ["cite",
+    "longer; patterns of affected pages; boug",
+    "ht-site note; ugc rel and"]
+  ],
+  "skills/social-design/SKILL.md": [
+   ["a layout family's name in our design code",
+    "statement, panel, blueprint, billboard, ",
+    "monolith, mirror, arch, leaf,"],
+   ["a layout family's name in our design code",
+    "dark drawing sheet, crop marks, spec tab",
+    "le); billboard (property: full-bleed"]
+  ],
+  "skills/social-media-manager/frameworks/social-metrics.md": [
+   ["the client's own newsletter, we make none",
+    "- Sign-ups (a newsletter, a list): cost ",
+    "per confirmed sign-up;"]
   ],
   "skills/social-media-manager/library/f3/audio-clips.md": [
    ["place",
     "podcast or radio show. A talk with a reg",
     "ulated"]
+  ],
+  "skills/social-media-manager/playbooks/briefing-conduct.md": [
+   ["says we do not do it",
+    "influencer or a creator, or run a photo ",
+    "or video shoot (4so)."],
+   ["says we do not do it",
+    "- A shoot, a crew, an influencer, a mode",
+    "l booked in person: \"We do not"]
+  ],
+  "skills/social-media-manager/playbooks/briefing-hard-cases.md": [
+   ["says we do not do it",
+    "- A celebrity, a footballer, a known inf",
+    "luencer on screen: we do not"]
   ],
   "skills/social-media-manager/playbooks/platform-gbp.md": [
    ["place",
@@ -1023,6 +1557,10 @@
     "- Shopfront with signage: a normal profi",
     "le with the real address. Not a"]
   ],
+  "skills/social-media-manager/playbooks/platform-linkedin.md": [
+   ["says we do not do it",
+    "- We do not write newsletters."]
+  ],
   "skills/social-media-manager/scripts/capacity.test.mjs": [
    ["place",
     "assert.throws(() => capacity({ counts: {",
@@ -1036,7 +1574,46 @@
     " pages)"],
    ["cite",
     "- url: https://www.choppity.com/tools/po",
-    "dcast-clip-generator/"]
+    "dcast-clip-generator/"],
+   ["cite",
+    "- title: New UAE law: Advertiser Permit ",
+    "now mandatory for influencers and"],
+   ["cite",
+    "- url: https://gulfnews.com/uae/new-uae-",
+    "law-advertiser-permit-now-mandatory-for-",
+    "influencers-and-creators-for-social-medi",
+    "a-1.500427938"],
+   ["cite",
+    "- title: UAE launches 'advertiser permit",
+    "' for social media users and influencers"],
+   ["cite",
+    "- url: https://www.thenationalnews.com/n",
+    "ews/uae/2025/07/30/uae-launches-new-adve",
+    "rtising-regulation-for-influencers"],
+   ["cite",
+    "- title: UAE drug regulator bans social ",
+    "media influencers from promoting"],
+   ["cite",
+    "- url: https://www.thenationalnews.com/n",
+    "ews/uae/2026/11/19/uae-drug-regulator-ba",
+    "ns-social-media-influencers-from-promoti",
+    "ng-medical-products/"],
+   ["cite",
+    "- title: Attention influencers and busin",
+    "esses / Abu Dhabi fines for"],
+   ["cite",
+    "unlicensed influencer collaborations"],
+   ["cite",
+    "- url: https://gulfnews.com/business/eco",
+    "nomy/abu-dhabi-fines-up-to-dh10000-in-pe",
+    "nalties-for-unlicensed-influencer-collab",
+    "orations-1.1718828582842"],
+   ["cite",
+    "- title: Influencer measurement made eas",
+    "ier"],
+   ["cite",
+    "- url: https://ipa.co.uk/knowledge/ipa-b",
+    "log/influencer-measurement-made-easier/"]
   ],
   "skills/sound-design/frameworks/daw-and-tool-map.md": [
    ["sound craft, podcast as one of the client's media",
@@ -1077,6 +1654,10 @@
     "all your tastes). Formal, vague, a calqu",
     "e of a brochure line."]
   ],
+  "skills/taste/library/cards/henshaw-fox.md": [
+   ["study",
+    "colour in guidelines and newsletters."]
+  ],
   "skills/taste/library/cards/varnom-ross.md": [
    ["study",
     "Leaflets crop the square and circle huge",
@@ -1085,7 +1666,10 @@
   "skills/taste/library/logos/index.md": [
    ["study",
     "logos of 2018, Cooper Union (signage, no",
-    "t a logo), Studio"]
+    "t a logo), Studio"],
+   ["study",
+    "- Collins case studies (Mailchimp, Robin",
+    "hood, Twitch, Dropbox,"]
   ],
   "skills/taste/library/logos/m7.md": [
    ["study",
@@ -1132,6 +1716,11 @@
   "skills/taste/library/logos/teamtailor.md": [
    ["study",
     "seen and remembered at a trade stand."]
+  ],
+  "skills/taste/library/logos/threads.md": [
+   ["study",
+    "- A billboard on a brick wall: the loope",
+    "d glyph, then the name in"]
   ],
   "skills/taste/library/profiles/blacksun-carlsberg-malaysia.md": [
    ["study",
@@ -1359,6 +1948,15 @@
     "A shop window, not a brochure: the range",
     " is the navigation and"]
   ],
+  "skills/taste/library/social/driven-home.md": [
+   ["study",
+    "newsletter; dense link lists; a black co",
+    "ntact form."]
+  ],
+  "skills/taste/library/social/etihad-arena-events.md": [
+   ["study",
+    "banner and a newsletter line."]
+  ],
   "skills/taste/library/websites/bbf.md": [
    ["study",
     "project: one sentence of what it is, fou",
@@ -1381,7 +1979,33 @@
     "and signage in recycled materials"],
    ["study",
     "4. Cream band (A 68 to 74): the signage ",
-    "claim, \"Floema est. 2007\", a"]
+    "claim, \"Floema est. 2007\", a"],
+   ["study",
+    "uncovered by yellow blinds (D 6:50) and ",
+    "a newsletter field."],
+   ["study",
+    "- Search results and the newsletter's an",
+    "swer: the visit tool types into"]
+  ],
+  "skills/taste/library/websites/general-fusion.md": [
+   ["study",
+    "5. News and Insights on charcoal: four p",
+    "ress release cards, a scroller"],
+   ["study",
+    "Forever.\", newsletter field, link column",
+    "s, address, social marks,"],
+   ["study",
+    "draw in, search and three filter chips, ",
+    "red press-release cards, pages to"],
+   ["study",
+    "and white team photographs; press releas",
+    "e cards; milestone videos."],
+   ["study",
+    "milestones, people and news; a newslette",
+    "r field keeps investors and"],
+   ["study",
+    "pages; inner pages on phone, and most of",
+    " them on tablet; the newsletter"]
   ],
   "skills/taste/library/websites/gulf-aldar.md": [
    ["study",
@@ -1398,6 +2022,14 @@
     "then deals by category, a podcast, caree",
     "rs, news, useful links, a"]
   ],
+  "skills/taste/library/websites/gulf-rta.md": [
+   ["study",
+    "or more tiles, campaigns, press releases",
+    ", projects, apps, a newsletter"],
+   ["study",
+    "press releases run longer than the servi",
+    "ces."]
+  ],
   "skills/taste/library/websites/hanwha-ocean.md": [
    ["study",
     "(news, brochure, social); careers; direc",
@@ -1406,12 +2038,74 @@
     "brochure pages (outside the 3D story); a",
     " contact or enquiry form (none was"]
   ],
+  "skills/taste/library/websites/kombu.md": [
+   ["study",
+    "dessous du like, contact, social links, ",
+    "en|fr, newsletter field) and the"]
+  ],
+  "skills/taste/library/websites/lightship.md": [
+   ["study",
+    "- Newsletter band (cream, a meadow photo",
+    "graph), \"Smarter Systems."],
+   ["study",
+    "a newsletter (zip, email, Register), lin",
+    "ks and five social icons."],
+   ["study",
+    "tables, FAQ and a newsletter (zip, email",
+    ") as proof and fallback. Nothing"]
+  ],
   "skills/taste/library/websites/nether.md": [
    ["study",
     "- Test whether the whole company profile",
     " can fit on one card."],
    ["study",
     "company profile on one card"]
+  ],
+  "skills/taste/library/websites/on-energy.md": [
+   ["study",
+    "- Press tabs (All, Press releases, In th",
+    "e news) rename the list heading; the"]
+  ],
+  "skills/taste/library/websites/oryzo.md": [
+   ["study",
+    "- Footer: terms, privacy, studio, three ",
+    "socials, two emails, newsletter."],
+   ["study",
+    "its site, two email addresses and a news",
+    "letter field (email only)."],
+   ["study",
+    "what the newsletter field does on sendin",
+    "g (nothing was sent)."]
+  ],
+  "skills/taste/library/websites/pebble.md": [
+   ["study",
+    "whose coral line follows the scroll. Foo",
+    "ter: newsletter (email, postal"]
+  ],
+  "skills/taste/library/websites/rivian.md": [
+   ["study",
+    "newsletter; footer."],
+   ["study",
+    "- Footer: newsletter, model names large,",
+    " columns, legal row."]
+  ],
+  "skills/taste/library/websites/sail-racing.md": [
+   ["study",
+    "text and outline button on the other; a ",
+    "newsletter band; a spare footer."]
+  ],
+  "skills/taste/library/websites/seed.md": [
+   ["study",
+    "- Footer: mission line with small drawn ",
+    "icons, newsletter field, columns,"]
+  ],
+  "skills/taste/library/websites/siena-film.md": [
+   ["study",
+    "number. No price; only the newsletter fi",
+    "eld (not sent)."],
+   ["study",
+    "Unseen: the sounds by ear (no person lis",
+    "tened); the newsletter and any"]
   ],
   "skills/taste/library/websites/slx-management.md": [
    ["study",
@@ -1421,7 +2115,13 @@
   "skills/taste/library/websites/terminal-industries.md": [
    ["study",
     "| Resources | whole | news, press, podca",
-    "sts, videos, cases, webinars |"]
+    "sts, videos, cases, webinars |"],
+   ["study",
+    "| Contact | whole | heading, form, datas",
+    "heet, ROI and newsletter cards |"],
+   ["study",
+    "calculator, a datasheet and a newsletter",
+    " on the contact page. Nothing"]
   ],
   "skills/taste/library/websites/varazdin-novogradnja.md": [
    ["study",
@@ -1433,6 +2133,11 @@
     "brochure download one tap away throughou",
     "t."]
   ],
+  "skills/taste/library/websites/woodbase.md": [
+   ["study",
+    "certification mark and a newsletter fiel",
+    "d are kept small."]
+  ],
   "skills/taste/slop-arabic.md": [
    ["brochure voice as the tone to avoid",
     "- Tell: brochure phrases (\"تجربة استثنائ",
@@ -1442,6 +2147,31 @@
    ["proc",
     "- A brochure alert sent after the press ",
     "hour: send it at once, with"]
+  ],
+  "skills/trends/playbooks/budget-and-measure-a-trend.md": [
+   ["says we do not do it",
+    "influencer work), a borrowed sound, or p",
+    "aid reach behind a sign."]
+  ],
+  "skills/trends/sources.md": [
+   ["cite",
+    "- title: UAE influencer licence deadline",
+    " looms"],
+   ["cite",
+    "- url: https://www.pinsentmasons.com/out",
+    "-law/news/uae-influencer-licence-deadlin",
+    "e-looms"],
+   ["cite",
+    "- title: UAE influencers have two weeks ",
+    "to sign up to licensing scheme"],
+   ["cite",
+    "- url: https://www.thenationalnews.com/n",
+    "ews/uae/2026/01/13/uae-influencers-have-",
+    "two-weeks-to-sign-up-to-mandatory-licens",
+    "ing-scheme-what-you-need-to-know"],
+   ["cite",
+    "- supports: code updated 2024 covers inf",
+    "luencer marketing and AI"]
   ],
   "skills/uae-market/calendar-fixed.md": [
    ["market dates and where a sign or symbol shows",
@@ -1474,6 +2204,31 @@
     "terms, trade shows) and hang the moving ",
     "items on estimate slots."]
   ],
+  "skills/uae-market/sources.md": [
+   ["cite",
+    "- url: https://www.zawya.com/en/press-re",
+    "lease/research-studies/ezdubai-logistics",
+    "-hub-uae-e-commerce-market-size-reaches-",
+    "aed-42.2bln-in-2025-1286875"],
+   ["cite",
+    "- url: https://www.wtm.com/portfolio/en-",
+    "gb/blog/press-releases/atm-2026-confirms",
+    "-revised-september-dates.html"],
+   ["cite",
+    "- publisher: Zawya (TDRA press release)"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-re",
+    "lease/government-news/tdra-expands-numbe",
+    "r-portability-services-to-include-the-80",
+    "0-toll-free-numbers-mwxnvpv4"],
+   ["cite",
+    "- url: https://tdra.gov.ae/en/media/pres",
+    "s-release/2021/tdra-1-7-million-mobile-n",
+    "umbers-ported-between-service-providers"],
+   ["cite",
+    "- publisher: talabat (press release, via",
+    " ent.news copy)"]
+  ],
   "skills/video-production/SKILL.md": [
    ["social clips cut from the client's own recording",
     "video, webinar or podcast into shorts."]
@@ -1492,6 +2247,11 @@
     "-info/how-to-make-your-podcast-sound-pro",
     "fessional"]
   ],
+  "skills/web-developer/frameworks/cro-page-design.md": [
+   ["site",
+    "- **Newsletter**: job, keep the visitor.",
+    " Says what, how often, how to"]
+  ],
   "skills/web-developer/frameworks/delivery-pipeline-policy.md": [
    ["site",
     "brochure); there the hand-over notes lis",
@@ -1507,9 +2267,30 @@
     "brochure site or a WordPress build with ",
     "one editor; a preview per"]
   ],
+  "skills/web-developer/library/bar/atlas-eleken-2.md": [
+   ["site",
+    "cards, partner grid, dark newsletter and",
+    " footer."],
+   ["site",
+    "department-store note, black gift-box ph",
+    "oto, newsletter, footer."],
+   ["study",
+    "- Beats: big red logo plus \"created this",
+    " site\", billboard photo strip,"]
+  ],
+  "skills/web-developer/library/bar/atlas-eleken.md": [
+   ["site",
+    "footer. Newsletter pop-up appears from t",
+    "he third frame on and stays."]
+  ],
   "skills/web-developer/library/bar/atlas-lapa.md": [
    ["site",
     "creature icons, podcast, FAQ."]
+  ],
+  "skills/web-developer/library/bar/showcase-study.md": [
+   ["site",
+    "Note: its newsletter pop-up covers the h",
+    "ero; ours must not."]
   ],
   "skills/web-developer/library/craft/cap-imagery.md": [
    ["site",
@@ -1523,6 +2304,11 @@
    ["site",
     "- What it does: A waitlist page for a po",
     "dcast product. Colour-graded"]
+  ],
+  "skills/web-developer/library/f4/email-templates.md": [
+   ["site",
+    "the template built and tested. We send n",
+    "o newsletters or"]
   ],
   "skills/web-developer/library/f4/pwa-and-offline.md": [
    ["site",
@@ -1558,7 +2344,85 @@
   "skills/web-developer/library/floor/consultancy.md": [
    ["site",
     "annual report, a trio of cards (embodied",
-    " intelligence, applied"]
+    " intelligence, applied"],
+   ["site",
+    "countries, one team\"), a careers band, a",
+    " newsletter band, footer."],
+   ["site",
+    "newsletter form and footer."],
+   ["site",
+    "service. The newsletter form is full: fi",
+    "rst name, last name, email,"],
+   ["site",
+    "for the insights newsletter."]
+  ],
+  "skills/web-developer/library/floor/consumer-2.md": [
+   ["site",
+    "about, services, wholesale, FAQ, press. ",
+    "Footer: 11 links, newsletter sign-"]
+  ],
+  "skills/web-developer/library/floor/consumer.md": [
+   ["site",
+    "social link; newsletter and a very small",
+    " footer."],
+   ["site",
+    "a view-all link and named collections. F",
+    "ooter: 15 links, newsletter, country"],
+   ["site",
+    "services (resale, store finder, system);",
+    " newsletter; dark footer."],
+   ["site",
+    "four columns (help, my account, shop mor",
+    "e, about us), 52 links, newsletter."]
+  ],
+  "skills/web-developer/library/floor/events.md": [
+   ["site",
+    "newsletter or a date; it never leaves a ",
+    "dead countdown at zero."],
+   ["site",
+    "three equal choices; a newsletter is opt",
+    "ional and sits in the"]
+  ],
+  "skills/web-developer/library/floor/guidelines-events.md": [
+   ["site",
+    "- **evt-interact-signup-order** (interac",
+    "tion): A newsletter sign-up is optional"]
+  ],
+  "skills/web-developer/library/floor/hardware.md": [
+   ["site",
+    "11. Footer: short on consumer pages (9 t",
+    "o 15 links, newsletter field with a"],
+   ["site",
+    "Daylight), changes on hover, and has a v",
+    "isible focus ring; newsletter fields"],
+   ["site",
+    "video thumb with a play mark, and a news",
+    "letter pop-up that is easy to close."],
+   ["site",
+    "three large serif links, a newsletter fi",
+    "eld, a stock line and a full-width"],
+   ["site",
+    "the newsletter card in our test."]
+  ],
+  "skills/web-developer/library/floor/health.md": [
+   ["site",
+    "provider partners; care team portraits; ",
+    "clinic finder; newsletter;"],
+   ["site",
+    "find a clinic). Footer: 25 links in four",
+    " columns, newsletter."],
+   ["site",
+    "in columns, newsletter, share."]
+  ],
+  "skills/web-developer/library/floor/interiors-architecture.md": [
+   ["site",
+    "newsletter and legal links. Footer: not ",
+    "checked."]
+  ],
+  "skills/web-developer/library/floor/logistics.md": [
+   ["site",
+    "link columns on a dark blue fade with a ",
+    "newsletter field."]
   ],
   "skills/web-developer/library/floor/travel-tourism.md": [
    ["site",
@@ -1632,6 +2496,16 @@
     "fit a single story page or a three-page ",
     "brochure; use the story playbook or"]
   ],
+  "skills/web-developer/library/w3/first-frame-and-gates.md": [
+   ["site",
+    "viewport; a newsletter pop-up waits unti",
+    "l the second page or a scroll"]
+  ],
+  "skills/web-developer/library/w3/food-and-hospitality-3d.md": [
+   ["site",
+    "- A pop-up for a newsletter over the boo",
+    "king button."]
+  ],
   "skills/web-developer/playbooks/hero-first.md": [
    ["site",
     "(`cat-labs.md`), a question box in place",
@@ -1662,13 +2536,23 @@
     "- title: Format podcasts page, studied f",
     "or technique"],
    ["cite",
-    "- url: https://useformat.ai/podcasts"]
+    "- url: https://useformat.ai/podcasts"],
+   ["cite",
+    "- title: WordPress Releases"]
   ],
   "skills/web-developer/templates/blender-products-starter/blender/textures.py":
   [
    ["site",
     "(\"Print and signage\", \"Mon\", \"- AED 1,15",
     "0\", False),"]
+  ],
+  "skills/web-library/open-3d-threejs-4.md": [
+   ["data",
+    "### Fluid billboards (https://github.com",
+    "/mrdoob/three.js)"],
+   ["data",
+    "examples/webgl_buffergeometry_instancing",
+    "_billboards.html, licence MIT, code"]
   ],
   "skills/web-library/open-3d-transitions.md": [
    ["site",

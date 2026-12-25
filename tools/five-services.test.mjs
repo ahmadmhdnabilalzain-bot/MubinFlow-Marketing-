@@ -71,6 +71,8 @@ test('planted: a removed document, pack or name returns', () => {
   assert.deepEqual(fileHits('skills/business-kit/a.md',
     'the profile picture, a colour profile, sign off, email signature'), []);
   assert.equal(BANNED.length, 17);
+  assert.ok(!Object.keys(treeLines(ROOT)).some((f) =>
+    f.startsWith('spend/')), 'a record of money paid is history');
 });
 
 test('ad measurement and the agency-only job are not hits', () => {

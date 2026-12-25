@@ -121,6 +121,7 @@ export const HISTORY = [
   ['docs/briefs/', 'briefs of finished work, and this one'],
   ['docs/research/', 'studies as read'],
   ['docs/benchmarks/', 'studies as read'],
+  ['spend/', 'record of money paid, never edited'],
   ['docs/assessment/', 'assessments as made'],
   ['org/acceptance/', 'acceptance records'],
   ['lab/', 'experiments'],
