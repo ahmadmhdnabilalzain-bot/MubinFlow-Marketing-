@@ -3,7 +3,8 @@
 // and is answered again; the third round goes to the manager above both.
 // Matters nobody raised, or decided by their own seat, open no talk.
 import {
-  marketingTeamTalkId, marketingTeamTalkOpen, marketingTeamTalkRun,
+  marketingKeyedId, marketingTeamTalkId, marketingTeamTalkOpen,
+  marketingTeamTalkRun,
   MarketingTeamActFailed, type MarketingTeamSeats,
 } from "@payroll/marketing/marketing";
 import {
@@ -37,12 +38,31 @@ const ACTS = ["tell-client", "hold", "owner"];
 const turns = (t: Talk) => JSON.stringify({ matter: t.question,
   talk: t.turns!.map((x) => ({ by: x.by, kind: x.kind, text: x.text })) });
 
-function seats(d: DecideDeps, ask: NonNullable<Awaited<ReturnType<
-  DecideDeps["seat"]>>>, byTalk: Map<string, Matter>): MarketingTeamSeats {
+const TOLD = "team-told";
+
+/** The host's notice to the team, once for each talk and seat waited
+ * for; not sent, it is asked again at the next turn. The client is told
+ * nothing. */
+async function tell(d: DecideDeps, client: string, t: Talk,
+  waits: string[]): Promise<void> {
+  const key = `talk/${t.id}/${waits.join("+")}`;
+  if (await d.records.get(TOLD, key)) return;
+  const sent = await d.host.ports.notify.put(client, {
+    to: { kind: "operator" }, kind: "to-read",
+    refersTo: ["team-queue", "talk-waits", ...waits],
+    idempotencyKey: marketingKeyedId("team-talk", client, key) });
+  if (sent.ok) await d.records.put(TOLD, key, { at: d.at });
+}
+
+type Ask = NonNullable<Awaited<ReturnType<DecideDeps["seat"]>>>;
+
+function seats(d: DecideDeps, client: string, ask: Ask,
+  byTalk: Map<string, Matter>): MarketingTeamSeats {
   const say = async (seat: string, system: string, t: Talk) =>
     (await ask({ seat, system, task: turns(t),
       actions: ["client-comms"] })).text;
   return {
+    stuck: (t, waits) => tell(d, client, t, waits),
     async decide(t, seat) {
       const found = byTalk.get(t.id);
       const c = choiceOf(await say(seat, AGAIN, t), ACTS);
@@ -80,7 +100,7 @@ export async function runTeamTalks(d: DecideDeps, queue: Matter[]):
       const ask = await d.seat(client);
       if (ask) {
         await marketingTeamTalkRun(d.store, client,
-          seats(d, ask, byTalk), d.at);
+          seats(d, client, ask, byTalk), d.at);
       }
     } catch (x) {
       console.error(`talks not moved: ${client}: ${String(x)}`);

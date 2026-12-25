@@ -2,8 +2,9 @@
 // matter it is opened it, the senior seat that decided answered it, and
 // only the raiser's own words confirm it. Kept with the client's other
 // talks, so delivery is held while one is open. A seat that gives nothing
-// is asked again at the next turn; one that still cannot be asked is
-// decided for by the manager above it, and nothing is written in its name.
+// is asked again at every later turn, with no end; after the last round
+// the team is told, and where it is the answering seat the manager above
+// it may rule. No talk closes without each side's own confirmation.
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRule, marketingTalkRuled,
@@ -22,6 +23,9 @@ export type MarketingTeamSeats = {
   decide(t: MarketingTalk, seat: string): Promise<string | null>;
   confirm(t: MarketingTalk, seat: string):
     Promise<{ settled: boolean; words: string } | null>;
+  /** Tells the team which talk waits, and for whom. Called every turn
+   * from the last round on: it tells once. */
+  stuck(t: MarketingTalk, waits: MarketingTalk["asker"][]): Promise<void>;
 };
 
 /** The seat answered but what it decided could not be done: no fault of
@@ -80,35 +84,27 @@ async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
   }
 }
 
-/** `who` gave nothing: counted, and after the last round the manager
- * above that seat decides in its place. At the top nobody is above, so
- * the talk stays open. */
-function missed(t: MarketingTalk, who: MarketingTalk["asker"]):
-  MarketingTalk {
-  const { missed: had, ...rest } = t;
-  const n = (had ?? 0) + 1;
-  const above = marketingSeatsAbove(who)[0] as typeof who | undefined;
-  if (n < MARKETING_TALK_ROUNDS || above === undefined) {
-    return { ...t, missed: n };
-  }
-  if (who === t.ruler && !marketingTalkRuled(t)) {
-    return { ...rest, ruler: above };
-  }
-  const unable = [...t.unable ?? [], who];
-  return marketingTalkRuled(t) ? { ...rest, unable }
-    : { ...rest, unable, state: "open", ruler: above };
+/** A turn on which nothing came: counted. From the last round on, a
+ * silent answering seat is ruled for by the manager above it, who sets
+ * the matter but confirms for nobody. */
+function missed(t: MarketingTalk): MarketingTalk {
+  const n = (t.missed ?? 0) + 1;
+  const next: MarketingTalk = { ...t, missed: n };
+  if (n < MARKETING_TALK_ROUNDS || t.state !== "open"
+    || t.ruler !== undefined) return next;
+  const above = marketingSeatsAbove(t.to)[0] as typeof t.to | undefined;
+  return above === undefined ? next : { ...next, ruler: above };
 }
 
-/** Whose turn it is among those that can speak; a talk that waits only
- * for seats that cannot has been decided above them, and ends. */
-function turnOf(t: MarketingTalk):
-  { who?: MarketingTalk["asker"]; ended?: MarketingTalk } {
-  const waits = marketingTalkWaits(t);
-  const who = waits.find((a) => !marketingTalkRuled(t)
-    || !t.unable?.includes(a));
-  if (who !== undefined) return { who };
-  return waits.length === 0 ? {}
-    : { ended: { ...t, state: "confirmed" } };
+/** One move of `t` by the first waiting seat that gives one; "none" when
+ * every one asked gave nothing. */
+async function step(t: MarketingTalk, seats: MarketingTeamSeats,
+  now: string): Promise<MarketingTalkMove | "undone" | "none"> {
+  for (const who of marketingTalkWaits(t)) {
+    const m = await moveOf(t, who, seats, now);
+    if (m !== null) return m;
+  }
+  return "none";
 }
 
 /** The open talks of the team queue for a client, moved as far as the
@@ -128,22 +124,21 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       if (w.ok) [t, version] = [next, w.version];
       return w.ok;
     };
-    for (;;) {
-      const { who, ended } = turnOf(t);
-      if (ended) await keep(ended);
-      if (who === undefined) break;
-      const m = await moveOf(t, who, seats, now);
+    while (marketingTalkWaits(t).length > 0) {
+      const m = await step(t, seats, now);
       if (m === "undone") break;
-      if (m === null) {
-        const next = missed(t, who);
+      if (m === "none") {
+        const had = t.ruler;
         // gone up: the manager above is asked in this same turn
-        const up = next.ruler !== t.ruler || next.unable !== t.unable;
-        if (!await keep(next) || !up) break;
-        continue;
+        if (await keep(missed(t)) && t.ruler !== had) continue;
+        break;
       }
       if (!m.ok) throw new Error(`talk ${t.id}: ${m.why}`);
       const { missed: _, ...moved } = m.talk;
       if (!await keep(moved)) break;
+    }
+    if ((t.missed ?? 0) >= MARKETING_TALK_ROUNDS) {
+      await seats.stuck(t, marketingTalkWaits(t));
     }
     out.push(t);
   }

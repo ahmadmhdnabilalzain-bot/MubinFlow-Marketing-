@@ -79,36 +79,30 @@ talk answered: operations-manager ask: read-back-waiting: the read-back page
   when made
 ```
 
-## Follow-up: a seat that cannot be asked, and the cost shown
+## Follow-up: a seat that gives nothing, and the cost shown
 
 25 December 2026, unpaid. The real host and the real `team-decide` step;
-the seats are scripted stand-ins. A seat that gives nothing three turns
-running is decided for by the manager above it; nothing is written in its
-name.
+the seats are scripted stand-ins. The operations manager cannot be asked
+for ten turns and answers on the eleventh. Its talk stays open and
+delivery held until its own confirmation; the team is told once and the
+client nothing.
 
 ```
-## every seat answers
-turn 1: seats asked: account-manager, operations-manager
-turn 1: delivery: not held
-turn 2: seats asked: none
-turn 2: delivery: not held
-turn 3: seats asked: none
-turn 3: delivery: not held
-talk confirmed, unable none: operations-manager ask | account-manager answer |
+turn 1: asked account-manager, operations-manager | delivery HELD | team told
+  0 | to client 0
+turn 2: asked operations-manager | delivery HELD | team told 0 | to client 0
+turn 3: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 4: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 5: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 6: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 7: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 8: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 9: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 10: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 11: asked operations-manager | delivery not held | team told 1 | to
+  client 0
+talk confirmed: operations-manager ask | account-manager answer |
   operations-manager confirm
-## the operations manager cannot be asked
-turn 1: seats asked: account-manager, operations-manager
-turn 1: delivery: not delivered: 1 talk(s) not confirmed:
-  07579e64-2cfd-4a6d-84cd-ad995bbd0fdc (operations-manager with
-  account-manager, job not told, waits for operations-manager)
-turn 2: seats asked: operations-manager
-turn 2: delivery: not delivered: 1 talk(s) not confirmed:
-  07579e64-2cfd-4a6d-84cd-ad995bbd0fdc (operations-manager with
-  account-manager, job not told, waits for operations-manager)
-turn 3: seats asked: operations-manager, managing-director, account-manager
-turn 3: delivery: not held
-talk confirmed, unable operations-manager: operations-manager ask |
-  account-manager answer | managing-director ruling | account-manager confirm
 ```
 
 The real preflight, which makes no call

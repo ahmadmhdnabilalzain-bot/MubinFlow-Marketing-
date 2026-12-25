@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  MarketingConsult, MarketingFloorGuidelines, marketingSeatsAbove,
+  MarketingConsult, MarketingFloorGuidelines,
 } from "@payroll/contract";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import {
@@ -125,6 +125,7 @@ const talk = async (s: ReturnType<typeof marketingMemoryStore>) => {
 /** Seats that say `settled`, and note who was asked for what. */
 const seats = (settled: boolean | null, asked: string[] = []):
   MarketingTeamSeats => ({
+  async stuck() {},
   async decide(_t, seat) { asked.push(`decide:${seat}`); return "again"; },
   async confirm(_t, seat) {
     asked.push(`confirm:${seat}`);
@@ -184,96 +185,3 @@ describe("team-queue: the raiser confirms the decision", () => {
   });
 });
 
-/** Seats where `dead` cannot be asked at all; the rest say `settled`. */
-const without = (dead: string, settled: boolean, asked: string[] = []):
-  MarketingTeamSeats => {
-  const call = (act: string, seat: string) => {
-    asked.push(`${act}:${seat}`);
-    if (seat === dead) throw new Error(`no seat for ${seat}`);
-  };
-  return {
-    async decide(_t, seat) { call("decide", seat); return "again"; },
-    async confirm(_t, seat) {
-      call("confirm", seat);
-      return { settled, words: "as I see it" };
-    } };
-};
-
-describe("team-queue: a seat that cannot be asked", () => {
-  const RAISER = "operations-manager";
-
-  it("is asked again, then the manager above it decides", async () => {
-    const s = marketingMemoryStore();
-    await open(s);
-    const asked: string[] = [];
-    await run(s, without(RAISER, true, asked));
-    await run(s, without(RAISER, true, asked));
-    expect((await talk(s)).state).toBe("answered");
-    expect(await marketingTalkHold(s, CLIENT)).toContain(ID);
-    await run(s, without(RAISER, true, asked));
-    const t = await talk(s);
-    const above = marketingSeatsAbove(RAISER)[0]!;
-    expect(t.state).toBe("confirmed");
-    expect(t.unable).toEqual([RAISER]);
-    expect(asked).toContain(`decide:${above}`);
-    expect(kinds(t)).toContain(`${above}:ruling`);
-    // nothing is written in the name of the seat that could not speak
-    expect(kinds(t).filter((k) => k.startsWith(`${RAISER}:`)))
-      .toEqual([`${RAISER}:ask`]);
-    expect(await marketingTalkHold(s, CLIENT)).toBeNull();
-    expect(MarketingConsult.safeParse(t).success).toBe(true);
-  });
-  it("lets the other side confirm with its own seat", async () => {
-    const s = marketingMemoryStore();
-    await open(s);
-    const asked: string[] = [];
-    const dead = "account-manager";
-    for (let n = 0; n < 3; n += 1) {
-      await run(s, without(dead, false, asked));
-    }
-    const t = await talk(s);
-    expect(t.state).toBe("confirmed");
-    expect(t.ruler).toBe(marketingSeatsAbove(dead)[0]);
-    expect(kinds(t).slice(-1)).toEqual([`${RAISER}:confirm`]);
-    expect(kinds(t).filter((k) => k === `${dead}:confirm`)).toEqual([]);
-  });
-  it("does not stop the client's other talks", async () => {
-    const s = marketingMemoryStore();
-    await open(s);
-    await marketingTeamTalkOpen(s, { client: CLIENT, key: "cafe/two",
-      filed: NOW(), raiser: "copywriter", decider: "account-manager",
-      matter: "comment-unread: nobody could read it", decision: "held: x",
-      now: NOW() });
-    await run(s, without(RAISER, true));
-    const two = await s.get(CLIENT, "consult",
-      marketingTeamTalkId(CLIENT, "cafe/two", NOW()));
-    expect(two.ok && two.record.state).toBe("confirmed");
-  });
-  it("does not blame the seat when its decision could not be done",
-    async () => {
-      const s = marketingMemoryStore();
-      await open(s);
-      const seats: MarketingTeamSeats = {
-        async decide() {
-          throw new MarketingTeamActFailed("the message was not sent");
-        },
-        async confirm() {
-          return { settled: false, words: "still open" };
-        } };
-      for (let n = 0; n < 4; n += 1) await run(s, seats);
-      const t = await talk(s);
-      expect([t.state, t.ruler, t.unable, t.missed])
-        .toEqual(["open", undefined, undefined, undefined]);
-    });
-  it("stays open at the top, where nobody is above", async () => {
-    const s = marketingMemoryStore();
-    await marketingTeamTalkOpen(s, { client: CLIENT, key: "cafe/launch/J1",
-      filed: NOW(), raiser: "managing-director", decider: "account-manager",
-      matter: "launch-stuck: it failed", decision: "held: x", now: NOW() });
-    for (let n = 0; n < 4; n += 1) {
-      await run(s, without("managing-director", true));
-    }
-    expect((await talk(s)).state).toBe("answered");
-    expect(await marketingTalkHold(s, CLIENT)).toContain(ID);
-  });
-});

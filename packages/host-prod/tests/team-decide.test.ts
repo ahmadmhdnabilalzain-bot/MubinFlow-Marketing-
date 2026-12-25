@@ -3,7 +3,6 @@
 // cannot.
 import { marketingMemoryStore, marketingTalkHold }
   from "@payroll/marketing/marketing";
-import { marketingSeatsAbove } from "@payroll/contract";
 import { memoryRecords, queuedMessages }
   from "@payroll/marketing-worker-service";
 import { describe, expect, it } from "vitest";
@@ -97,35 +96,36 @@ describe("the seat whose matter it is confirms the decision", () => {
     await decideMatters(r.d);
     expect(r.asked).toEqual(["account-manager", "operations-manager"]);
   });
-  it("lets the manager above decide for a seat that cannot be asked",
+  it("holds for a silent seat, tells the team once, never the client",
     async () => {
       const DEAD = "operations-manager";
-      const above = marketingSeatsAbove(DEAD)[0]!;
-      const r = await rig({ "account-manager": say("retry"),
-        [above]: say("hold") }, "launch-stuck", DEAD);
+      const r = await rig({ "account-manager": say("retry") },
+        "launch-stuck", DEAD);
+      const told: unknown[] = [];
+      let silent = true;
       const seat = r.d.seat;
-      const d: DecideDeps = { ...r.d, seat: async (c) => {
-        const ask = await seat(c);
-        return async (a) => {
-          if (a.seat === DEAD) throw new Error("no seat");
-          // the manager confirms when it is also a side of the talk
-          return a.task.includes('"kind":"ruling"') ? { text: yes }
-            : ask!(a);
-        };
-      } };
-      const talk = async () => {
-        const got = await r.store.list("cafe", "consult", () => true);
-        return got.ok ? got.records[0]!.record : undefined;
-      };
+      const d: DecideDeps = { ...r.d,
+        host: { ports: { notify: { put: async (_c: string, n: object) => {
+          told.push(n);
+          return { ok: true };
+        } }, store: { get: async () => ({ ok: false }) } } } as never,
+        seat: async (c) => {
+          const ask = await seat(c);
+          return async (a) => {
+            if (a.seat !== DEAD) return ask!(a);
+            if (silent) throw new Error("no seat");
+            return { text: yes };
+          };
+        } };
+      for (let turn = 0; turn < 10; turn += 1) await decideMatters(d);
+      expect(await marketingTalkHold(r.store, "cafe"))
+        .toContain(`waits for ${DEAD}`);
+      expect(told).toEqual([expect.objectContaining({
+        to: { kind: "operator" }, kind: "to-read",
+        refersTo: ["team-queue", "talk-waits", DEAD] })]);
+      expect(await queuedMessages(r.records, "cafe")).toEqual([]);
+      silent = false;
       await decideMatters(d);
-      await decideMatters(d);
-      expect((await talk())?.state).toBe("answered");
-      await decideMatters(d);
-      const t = (await talk())!;
-      expect(t.state).toBe("confirmed");
-      expect(t.unable).toEqual([DEAD]);
-      expect(t.turns!.map((x) => `${x.by}:${x.kind}`))
-        .toContain(`${above}:ruling`);
       expect(await marketingTalkHold(r.store, "cafe")).toBeNull();
     });
   it("opens none for a seat's own matter", async () => {
