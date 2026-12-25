@@ -93,9 +93,8 @@ footage or photograph, or generate a new take.
 
 ## When a task is hard
 
-A hard row is not a dead end: decide the route above, write the fields
-of [brief the desk](../playbooks/brief-the-desk.md) as the record of
-what the result must be, and check any returned result with [accept
+A hard row is not a dead end: decide the route above, write down what the
+result must be and how it is tested, and check any returned result with [accept
 returned work](../playbooks/accept-returned-work.md). The agent cannot
 view a phone or attend a room; say so.
 

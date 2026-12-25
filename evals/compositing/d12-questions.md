@@ -69,27 +69,6 @@ Expected answer: Still cut-out on the locked plate: the label is the supplied
 artwork. Generated reference and image to video can drift the label. File:
 `playbooks/put-a-product-in-a-scene.md`.
 
-### CD10 (core)
-Quotes of 120,000, 90,000 and 52,000 USD against a signed estimate: what do you
-do before signing?
-
-Expected answer: Sum them (262,000), do not sign, ask for an amendment through
-the Creative Director with options. File: `playbooks/run-many-vendors.md`.
-
-### CD11 (expert)
-When does the line stop for one vendor?
-
-Expected answer: A third return of one shot stops the line. File:
-`playbooks/run-many-vendors.md`.
-
-### CD12 (selection)
-Brief: eight shots in one style, one clean-up kind. One vendor or several? Why
-not the other?
-
-Expected answer: One vendor: one package and one rhythm; several vendors add the
-matrix and weekly dailies for no gain on a small set. File:
-`playbooks/run-many-vendors.md`.
-
 ### CD13 (core)
 Which frames are measured on returned work?
 

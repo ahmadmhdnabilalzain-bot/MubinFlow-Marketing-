@@ -20,10 +20,6 @@ width). Questions: `evals/compositing/m9-questions.md`.
   screens (ran).
 - [capture-to-comp](capture-to-comp.md): photogrammetry and splats,
   licences read, nothing run.
-- [comfyui-repair](comfyui-repair.md): inpaint and upscale on a still
-  frame, licences, nothing run.
-- [tools-scripts-and-expressions](tools-scripts-and-expressions.md):
-  reading a Nuke script and an After Effects project; paid, reference.
 - [tools-fusion-and-natron-notes](tools-fusion-and-natron-notes.md):
   limits of the free routes before relying on them.
 - [alternatives-rejected](alternatives-rejected.md): the block that

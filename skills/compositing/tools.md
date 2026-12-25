@@ -51,9 +51,7 @@ Layer-based tools stack layers; node-based tools connect operations in
 a graph [S6]. The agent specifies the task and the measures and
 records the result; an agent cannot drive any of them today except
 Blender through its engine. Behaviour of a version not read is
-`[unverified]`. The package and the return are in
-[hand off to Nuke and After Effects](
-playbooks/hand-off-to-nuke-and-after-effects.md).
+`[unverified]`.
 
 - **Nuke** (Foundry): node graph. Roto (shapes only) and RotoPaint
   (shapes and paint, for rig removal and dustbusting) [S36]. Choose
@@ -78,8 +76,7 @@ playbooks/hand-off-to-nuke-and-after-effects.md).
   the engine ([blender](../blender/SKILL.md)).
 
 Use: hard keys, hand roto, planar and camera tracks, clean plates,
-reflections, relight by normals. Briefs for each task are in
-[brief the desk](playbooks/brief-the-desk.md) and
+reflections, relight by normals. Briefs for enlargement and repair are in
 [brief enlargement and repair](playbooks/brief-enlarge-and-repair.md).
 
 ## Services (a model, a hosted API)

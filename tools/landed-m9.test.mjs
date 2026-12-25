@@ -14,7 +14,6 @@ const UNITS = [{
   pack: 'compositing', qid: 'CM', lo: 10800, hi: 10817,
   methods: ['exr-aovs-cryptomatte', 'compositing-colour-viewing',
     'film-defects-repair', 'glow-bloom-flare', 'capture-to-comp',
-    'comfyui-repair', 'tools-scripts-and-expressions',
     'tools-fusion-and-natron-notes', 'alternatives-rejected'],
   ran: ['exr-aovs-cryptomatte', 'compositing-colour-viewing',
     'film-defects-repair', 'glow-bloom-flare'],
