@@ -9,7 +9,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { heldTalk, world, WORDS } from './lib/held-testkit.mjs';
 import { holdRuled } from './lib/floor-hold.mjs';
-import { fileHeld } from './lib/held-file.mjs';
+import { fileHeld, fileHeldIn } from './lib/held-file.mjs';
 import { heldRow } from './lib/held-row.mjs';
 import { talkShelf } from './lib/talk-shelf.mjs';
 import { held } from './lib/talk-ruling.mjs';
@@ -127,4 +127,30 @@ test('a people picture held in the job folder', async () => {
   const t = readKept(file).talks[0];
   assert.ok(!held(t) && said(t));
   assert.equal(w.rows().length, 0);
+});
+
+test('a social row does not hold a website order', async () => {
+  const w = world();
+  const file = path.join(w.jobs, 'WL-15', 'people', 'held.json');
+  const social = heldRow({ order: 'SM-2', matter: 'post:1',
+    seat: 'quality-reviewer', why: WHY, at: '2026-12-21T07:00:00Z' });
+  w.step(async () => {
+    keepJson(file, [social]);
+    fileHeld(w.order, { order: 'SM-2', matter: 'post:2',
+      seat: 'copywriter', why: WHY });
+  });
+  assert.notEqual(await w.tick(0), 'held');
+  assert.equal((await w.alarms()).length, 0);
+  assert.equal(w.rows().length, 2);
+});
+
+test('a row that names no order is refused where it is written', () => {
+  const w = world();
+  assert.throws(() => heldRow({ order: null, matter: 'made:x',
+    seat: 'designer', why: WHY, at: '2026-12-21T07:00:00Z' }),
+  /names no order/);
+  const bare = path.join(w.jobs, 'bare');
+  assert.throws(() => fileHeldIn(bare, { matter: 'made:x',
+    seat: 'designer', why: WHY }), /names no order/);
+  assert.ok(!fs.existsSync(path.join(bare, 'held.json')));
 });

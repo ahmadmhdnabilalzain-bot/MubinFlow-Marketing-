@@ -22,17 +22,19 @@ const read = (file) => {
 };
 const lists = (orderFile, job) => heldDirs(orderFile, job).flatMap((d) => [
   path.join(d, 'people', 'held.json'), path.join(d, 'held.json')]);
-const isHeld = (r) => r.kind === 'held';
+/** A row holds the order it names, whichever folder it lies in. */
+const isOf = (job) => (r) => r.kind === 'held'
+  && (!job || r.order === job);
 
 export function openRows(orderFile, job) {
   return [...(read(orderFile)?.approvals ?? []),
-    ...lists(orderFile, job).flatMap((f) => read(f) ?? [])].filter(isHeld);
+    ...lists(orderFile, job).flatMap((f) => read(f) ?? [])].filter(isOf(job));
 }
 
-/** Each held row of `matter` becomes `to(row)`; null takes it away. */
+/** Each row of this order's `matter` becomes `to(row)`; null takes it away. */
 export function changeRows(orderFile, job, matter, to) {
   const change = (rows) => rows.flatMap((r) => {
-    if (!isHeld(r) || r.matter !== matter) return [r];
+    if (!isOf(job)(r) || r.matter !== matter) return [r];
     const next = to(r);
     return next ? [next] : [];
   });

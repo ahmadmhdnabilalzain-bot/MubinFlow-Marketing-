@@ -102,7 +102,7 @@ async function confirmed(file, ask, ctx) {
   const stuck = (t) => {
     const [why] = talkProblems([t]);
     if (!why) return;
-    fileHeld(file, { order: ctx.jobNumber ?? null, matter: base,
+    fileHeld(file, { order: ctx.jobNumber, matter: base,
       seat: 'copywriter', why: `${base} is held: ${why}` });
     throw new Error(`nothing is filed: ${why}`);
   };
