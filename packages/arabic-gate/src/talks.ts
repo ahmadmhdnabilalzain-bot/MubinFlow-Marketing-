@@ -10,11 +10,13 @@ import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingTalkActed, marketingTalkDue, marketingTalkForced,
   marketingTalkHeld, marketingTalkLine, marketingTalkNextId,
+  marketingSeenText,
   marketingTalkMemory, marketingTalkMended,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkRuling, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import type { MarketingSeat } from "./approve";
+import type { MarketingArabicLine } from "./record";
 import { parseReceipt, receiptTask } from "./protocol";
 
 const READER = "arabic-editor";
@@ -82,11 +84,22 @@ export class ArabicTalks {
     if (t) await this.shelf.put(t);
   }
 
+  /** What the ruler reads beside the talk: this gate is handed a text
+   * and its English, and no client's message or form. */
+  private seen(lines: readonly MarketingArabicLine[]) {
+    return { brief: JSON.stringify({ arabicFor: this.subject,
+      english: lines.map((l) => ({ id: l.id, en: l.en })) }),
+    client: "This gate reads a text it is handed: no client's words "
+      + "reach it.",
+    work: JSON.stringify(lines.map((l) => ({ id: l.id, ar: l.ar }))) };
+  }
+
   /** At the end of a text given up on: what is open goes up, is ruled
    * and both sides say they have it. Without the ruler's seat, the
    * talks stay open, by name. Gives the readers ruled against. */
   async finish(seats: { editor: MarketingSeat; second: MarketingSeat;
-    writer: MarketingSeat; ruler?: MarketingSeat }): Promise<ArabicRole[]> {
+    writer: MarketingSeat; ruler?: MarketingSeat },
+  lines: readonly MarketingArabicLine[]): Promise<ArabicRole[]> {
     const { ruler } = seats;
     const lifted: ArabicRole[] = [];
     if (ruler === undefined) return lifted;
@@ -94,8 +107,10 @@ export class ArabicTalks {
       if (t.state === "confirmed") continue;
       const role = t.id.startsWith(this.id("second")) ? "second" : "editor";
       const up = await marketingTalkUp(marketingTalkForced(t), {
-        rule: marketingRuling(async (u) => rulingOf(await ruler.ask(
-          `${RULE}\n\nTheir talk, as data:\n${turnsOf(u)}`))),
+        seen: async () => this.seen(lines),
+        rule: marketingRuling(async (u, seen) => rulingOf(await ruler.ask(
+          `${RULE}\n\n${marketingSeenText(seen!)}\n\nTheir talk, as data:\n${
+            turnsOf(u)}`))),
         have: async (who, u) => parseReceipt(await (who === WRITER
           ? seats.writer : seats[role]).ask(receiptTask(u.answer!))),
       }, this.now, (x) => this.shelf.put(x));

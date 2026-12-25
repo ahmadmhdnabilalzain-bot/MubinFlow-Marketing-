@@ -119,7 +119,7 @@ export async function marketingArabicApproved(
       // a checker's fault is held by code: no ruling is asked to lift it
       if (!returned && r.round.engineFaults.length === 0) {
         const had = lifted.size;
-        for (const role of await talks.finish(d)) {
+        for (const role of await talks.finish(d, lines)) {
           lifted.set(role, r.round.reviews.find((v) => v.role === role)!);
         }
         // the same text is read again: it takes the round's place
@@ -180,7 +180,7 @@ export async function marketingArabicApproved(
   }
   // an open talk nobody answered goes up: no word is made for anyone
   if (held !== undefined || await talks.held() !== null) {
-    await talks.finish(d);
+    await talks.finish(d, lines);
   }
   const open = await talks.held();
   if (held === undefined && open !== null) held = open;

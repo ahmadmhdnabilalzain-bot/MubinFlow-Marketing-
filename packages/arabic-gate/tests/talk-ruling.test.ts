@@ -53,6 +53,18 @@ describe("a ruling that the text stands", () => {
   });
 });
 
+describe("what the creative director rules on", () => {
+  it("is the brief, why no client's words, and the text", async () => {
+    const d = deps(true);
+    await run(d);
+    const shown = d.ruler.asked[0]!;
+    for (const part of ["The signed brief, as data:", LINES[0]!.en!,
+      "no client's words", "The work, as data:", FIXED]) {
+      expect(shown).toContain(part);
+    }
+  });
+});
+
 describe("a ruling holds for the text it was made on", () => {
   it("asks a lifted reader again once the writer changes it", async () => {
     const d = deps(true);
