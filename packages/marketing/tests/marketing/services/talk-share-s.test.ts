@@ -34,7 +34,11 @@ describe("lesson: the proposer is told and confirms", () => {
     const t = await talkOf(r, id);
     expect([t.asker, t.to, t.state])
       .toEqual(["creative-director", "account-manager", "answered"]);
-    expect(t.answer).toContain("approved");
+    // nobody's speech is written by code: the opening is an event, and
+    // the answer is the decider's own reason
+    expect(t.turns!.map((x) => x.kind)).toEqual(["event", "answer"]);
+    expect(t.question).toContain("approved");
+    expect(t.answer).not.toContain("It is");
     expect(await hold(r)).toContain(id);
     expect((await close(r, id, "creative-director", true)).ok).toBe(true);
     expect(await hold(r)).toBe("");

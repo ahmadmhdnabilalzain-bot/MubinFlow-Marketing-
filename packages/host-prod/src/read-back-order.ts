@@ -45,8 +45,10 @@ async function factsOf(h: ProdHost, client: string, order: string) {
   if (!o.ok || !o.record.service) return null;
   const chat = await h.ports.store.get(client, "intake-chat",
     marketingChatKey(client, o.record.service));
-  return { order: o.record, ...(chat.ok
-    ? { answers: (chat.record as { floor?: unknown }).floor } : {}) };
+  if (!chat.ok) return { order: o.record };
+  const { floor, sector, sectorWords } = chat.record as
+    { floor?: unknown; sector?: string; sectorWords?: string };
+  return { order: o.record, answers: floor, sector, sectorWords };
 }
 
 /** What a page would be made from now: a change in it, and nothing
