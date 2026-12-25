@@ -56,9 +56,10 @@ const said = async (run, seat, move, task) => {
 export async function confirmBrief({ id, lines, ar, kept, ask, translate,
   save, seat }) {
   const run = { lines, ar, kept, ask, translate };
-  await settle(kept.talks, {
+  const t = await settle(kept.talks, {
     id: `${PREFIX}${id}`, channel: 'arabic-pass', opener: briefWriter(),
     answerer: seat, about: 'the Arabic of the brief says what was meant',
+    event: 'answerer',
     answer: JSON.stringify(ar), save,
     read: () => reading(run),
     again: () => mend(run),
@@ -73,5 +74,7 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
     have: (who, t) => said(run, who, 'have',
       `--- the ruling ---\n${t.answer}`),
   });
+  const open = talkProblems([t]);
+  if (open.length) throw new Error(`brief-arabic: ${open.join('; ')}`);
   return ar;
 }
