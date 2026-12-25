@@ -1,4 +1,5 @@
 // Unit G5 (production and licence costing): its exam keeps its floor.
+// Run: lab/w-services-landed/landed-g5.txt
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

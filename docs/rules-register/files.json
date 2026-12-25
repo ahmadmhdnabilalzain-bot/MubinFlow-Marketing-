@@ -7277,34 +7277,6 @@
    ]
   },
   {
-   "id": "evals/marketing-analyst/g7-questions-2.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "right; mirror only if the house style does; state it."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "evals/marketing-analyst/g7-questions-2.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "right; mirror only if the house style does; state it."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "evals/marketing-analyst/g7-questions.md",
    "rules": 4,
    "kinds": "all",
