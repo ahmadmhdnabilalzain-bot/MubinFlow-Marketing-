@@ -8,11 +8,9 @@ const always = MARKETING_SERVICES.find((s) => s.id === "always")!
   .artifacts as readonly string[];
 
 describe("routes", () => {
-  it("has the ten routes, once each", () => {
-    expect(MARKETING_ROUTES.map((r) => r.id).sort()).toEqual([
-      "all-in-one", "all-in-one-plus-rework", "campaigns", "content",
-      "logo", "marketing", "profile", "scheduling", "ugc", "website",
-    ]);
+  it("has the three routes, once each", () => {
+    expect(MARKETING_ROUTES.map((r) => r.id).sort()).toEqual(
+      ["logo", "marketing", "website"]);
   });
   it("the marketing route is open and skips nothing", () => {
     expect(route("marketing").available).toBe(true);
@@ -22,7 +20,7 @@ describe("routes", () => {
     + "strategy step it needs", () => {
     const logo = route("logo");
     expect(logo.rounds).toBe(2);
-    expect(logo.services).toContain("standalone");
+    expect(logo.services).toContain("logo-identity");
     expect(logo.skips).toContain("marketing-strategy");
     expect(logo.skips).not.toContain("design-deliverable");
   });
@@ -35,6 +33,5 @@ describe("routes", () => {
   });
   it("a route not yet built is not available", () => {
     expect(route("website").available).toBe(false);
-    expect(route("profile").available).toBe(false);
   });
 });

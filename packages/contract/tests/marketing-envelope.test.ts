@@ -10,7 +10,7 @@ import { MARKETING_ARABIC_REVIEWER }
 
 const Body = z.object({ x: z.string() });
 const Strategy = marketingArtifact("marketing-strategy", Body);
-const Proposal = marketingArtifact("proposal", Body);
+const Unsigned = marketingArtifact("status-report", Body);
 
 const base = {
   artifact: "marketing-strategy",
@@ -96,14 +96,14 @@ describe("marketingArtifact: the catalogue rules", () => {
     expect(i.map((x) => x.path.join("."))).toContain("envelope.signOff.by");
   });
   it("rejects a sign-off when the catalogue has no signer", () => {
-    const i = issues(Proposal, doc({
-      artifact: "proposal", author: "managing-director", signOff,
+    const i = issues(Unsigned, doc({
+      artifact: "status-report", author: "project-manager", signOff,
     }));
     expect(i.map((x) => x.path.join("."))).toContain("envelope.signOff");
   });
-  it("accepts a proposal with no sign-off even when released", () => {
-    const r = Proposal.safeParse(doc({
-      artifact: "proposal", author: "managing-director",
+  it("accepts a status report with no sign-off even when released", () => {
+    const r = Unsigned.safeParse(doc({
+      artifact: "status-report", author: "project-manager",
       status: "released", release,
     }));
     expect(r.success).toBe(true);
@@ -165,8 +165,8 @@ describe("marketingArtifact: the catalogue rules", () => {
       expect(bad.length).toBeGreaterThan(0);
     });
   it("rejects any review when the catalogue lists no reviewer", () => {
-    const i = issues(Proposal, doc({ artifact: "proposal",
-      author: "managing-director", reviews: [{ by: "account-manager",
+    const i = issues(Unsigned, doc({ artifact: "status-report",
+      author: "project-manager", reviews: [{ by: "account-manager",
         verdict: "agree", date: "2026-12-07" }] }));
     expect(i.length).toBeGreaterThan(0);
   });
@@ -179,8 +179,8 @@ describe("marketingArtifact: the catalogue rules", () => {
       .toEqual([]);
   });
   it("needs no sign-off from the artifact that has no signer", () => {
-    expect(issues(Proposal, doc({ artifact: "proposal",
-      author: "managing-director", status: "signed-off" }))).toEqual([]);
+    expect(issues(Unsigned, doc({ artifact: "status-report",
+      author: "project-manager", status: "signed-off" }))).toEqual([]);
   });
   it("requires the release when status is released", () => {
     const i = issues(Strategy, doc({ status: "released", signOff }));
@@ -239,8 +239,8 @@ describe("marketingArtifact: coherence of the frame", () => {
     }
   });
   it("needs no sign-off for them when the catalogue has no signer", () => {
-    expect(issues(Proposal, doc({ artifact: "proposal",
-      author: "managing-director", status: "superseded", release })))
+    expect(issues(Unsigned, doc({ artifact: "status-report",
+      author: "project-manager", status: "superseded", release })))
       .toEqual([]);
   });
   it("level 0 carries no standing release", () => {

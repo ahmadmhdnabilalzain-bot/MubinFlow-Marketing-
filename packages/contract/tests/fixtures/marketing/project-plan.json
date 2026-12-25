@@ -29,7 +29,7 @@
         "version": 1
       },
       {
-        "artifact": "resource-confirmation",
+        "artifact": "access-checklist",
         "version": 1
       }
     ],
@@ -304,7 +304,7 @@
         },
         {
           "id": "T14",
-          "task": "landing-page-spec",
+          "task": "website-brief",
           "owner": "cro-specialist",
           "days": 3,
           "class": "build"
@@ -367,7 +367,7 @@
         },
         {
           "id": "T24",
-          "task": "lifecycle-map",
+          "task": "paid-media-plan",
           "owner": "cro-specialist",
           "days": 3,
           "class": "build"
