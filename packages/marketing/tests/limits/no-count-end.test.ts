@@ -35,12 +35,18 @@ const COUNTS: [string, string[]][] = [
     "packages/marketing/src/marketing/services/talks-unclosed.ts:"
       + "MARKETING_TALK_UNCLOSED_TURNS",
   ]],
-  ["paid rounds or asks that end work: sent to the lead", [
+  ["the judge's rounds, then the managing director decides", [
     "packages/marketing/src/marketing/services/council-run.ts:DISTINCT_ROUNDS",
     "packages/marketing/src/marketing/services/council-worst.ts:JUDGE_ROUNDS",
+  ]],
+  ["asks of one field; the seat's answer then counts as a slip", [
     "packages/marketing/src/marketing/services/council-fields.ts:FIELD_TRIES",
     "packages/marketing/src/marketing/services/council-fields.ts:FIELD_ROUNDS",
-    "packages/worker-service/src/ads-bid.ts:ASKS",
+  ]],
+  ["the specialist's asks, then the performance lead", [
+    "packages/worker-service/src/ads-bid.ts:OWN_ASKS",
+  ]],
+  ["the owner's two paid takes (4k), then the manager decides", [
     "packages/media-gen/src/narration-types.ts:MAX_TRIES",
   ]],
   ["a send or read fault: retried, then told or handed over", [

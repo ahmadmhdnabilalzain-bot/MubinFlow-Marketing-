@@ -41,3 +41,11 @@ export function conceptProblems(list: MarketingWrittenConcept[]): string[] {
   }).safeParse(list);
   return r.success ? [] : r.error.issues.map((i) => i.message);
 }
+
+/** What the code gates say of a five; [] when it passes them. */
+export function councilGates(five: { draft: MarketingCouncilPick["draft"];
+  backers: string[] }[], kept: MarketingBrandKept): string[] {
+  const picks = five.map((f) => ({ draft: f.draft, backers: f.backers }));
+  return [...brandProblems(picks, kept),
+    ...conceptProblems(councilConcepts(picks))];
+}

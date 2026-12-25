@@ -223,6 +223,10 @@ export const MarketingCouncilDistinct = z.strictObject({
     pairs: z.array(z.array(Slug).length(2)), why: marketingData(600),
     /** On a family brief: the verdict per concept on the scope. */
     scope: z.array(MarketingCouncilScope).optional() })),
+  /** The rounds used up, the managing director's five (never a failed
+   * council for a count). */
+  decided: z.strictObject({ by: z.literal("managing-director"),
+    picks: z.array(Slug), why: Para }).optional(),
 });
 export type MarketingCouncilDistinct =
   z.infer<typeof MarketingCouncilDistinct>;
@@ -340,11 +344,13 @@ function acceptedProblems(r: MarketingCouncilRun): string[] {
       < MARKETING_COUNCIL_MODELS_MIN) {
     out.push("at least three members on two models sat every round");
   }
-  if (r.ownerJudged !== true
+  const decided = r.distinct?.decided !== undefined;
+  if (r.ownerJudged !== true && !decided
     && r.distinct?.rounds.at(-1)?.pairs.length !== 0) {
     out.push("the judge of distinctness has not cleared the five");
   }
-  if (r.distinct?.rounds.at(-1)?.scope?.some((s) => !s.holds)) {
+  if (!decided
+    && r.distinct?.rounds.at(-1)?.scope?.some((s) => !s.holds)) {
     out.push("a concept of the five does not hold for the whole family");
   }
   if (r.ownerJudged !== true
