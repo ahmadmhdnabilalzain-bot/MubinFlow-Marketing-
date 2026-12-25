@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { rowOn } from './held-file.mjs';
+import { rowOn, rowsOff } from './held-file.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
 import { against, AGREED, disowned, UNREAD } from './talk-ruling.mjs';
@@ -247,6 +247,8 @@ export async function producerSays(ctx, artifact, agent, document,
     await onOrder(ctx, agent, sources[i], words);
     rows.push({ ref: { artifact: name, version }, words });
   }
+  // it goes on: an earlier hold's row is no longer true
+  rowsOff(ctx.order, [`used/${artifact}`]);
   return { rows };
 }
 
