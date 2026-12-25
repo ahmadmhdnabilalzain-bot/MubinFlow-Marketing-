@@ -41,3 +41,14 @@ export function assertMayMake(dir, id, w) {
   assertApproved(dir, id, w);
   assertBriefed(dir, id, w);
 }
+
+/** The body of the signed brief of `id`, or undefined. */
+export const signedBody = (dir, id) => (fs.existsSync(fileOf(dir, id))
+  ? JSON.parse(fs.readFileSync(fileOf(dir, id), 'utf8')).body : undefined);
+
+/** What a shot's prompt writer is given of the signed brief. Its words
+ * and claims stay out: those are laid on the film, not drawn in it. */
+export const filmNotes = (b) => (b ? '\n\nThe signed video brief (words '
+  + 'on screen are laid later; draw none of them):\n'
+  + JSON.stringify({ summary: b.summary, shotList: b.shotList,
+    sound: b.sound }) : '');

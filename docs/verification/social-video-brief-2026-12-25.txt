@@ -17,3 +17,11 @@ ok 13 - take the signature away and nothing more is made
 # tests 13
 # pass 13
 # fail 0
+
+The film step reads the signed brief (real film ports, stand-in seat
+that stops the run before anything is bought; no live model run):
+node --import tsx --test tools/social-video-brief-film.test.mjs
+ok 1 - the signed brief reaches the writer of each shot prompt
+ok 2 - with no brief the prompt says nothing of one
+# pass 2
+# fail 0
