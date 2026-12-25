@@ -42,6 +42,21 @@ describe("the floor", () => {
     expect(rig.reviews).toHaveLength(0);
     expect((await rig.chat.confirm(CLIENT, "Confirmed")).ok).toBe(false);
   });
+  // the phone, e-mail, address and hours of the site, asked before
+  // payment: the brief does not close without an answer
+  it("needs the public details, and takes \"not given\"", async () => {
+    const without = NEW_FLOOR.filter((f) => f.field !== "publicDetails");
+    const rig = await chatRig([() => ({ ...fin, floor: without })]);
+    await rig.chat.start(OPEN);
+    const r = await rig.chat.reply(CLIENT, "Everything, in one go.");
+    expect(r).toMatchObject({ ok: false,
+      message: "not ready: required answers not given: publicDetails" });
+    const said = await chatRig([() => ({ ...fin, floor: [...without,
+      { field: "publicDetails", value: "not given" }] })]);
+    await ready(said);
+    expect((await said.chat.confirm(CLIENT, "Confirmed")).ok).toBe(true);
+  });
+
   it("records nothing before the client speaks", async () => {
     const rig = await chatRig([
       () => ({ say: "Hi", floor: [NEW_FLOOR[0]!] }), ask("Hi")]);

@@ -21,6 +21,8 @@ import { resultFaults } from './site-claims.mjs';
 import { BLOCK, H1_WORDS } from './aims.mjs';
 import { BLOCK_SHAPES } from './site-build/blocks/index.mjs';
 import { textOf } from './site-page-text.mjs';
+import { PUBLIC_RULE, publicFaults } from './public-details.mjs';
+import { enquiryWays } from './enquiry-ways.mjs';
 
 export const ROLE = 'copywriter';
 export const RULES = 'Write website copy for a UAE business. Use only '
@@ -32,7 +34,7 @@ export const RULES = 'Write website copy for a UAE business. Use only '
   + 'When the facts hold `positioning`, write for its buyer: show what '
   + 'they use today against what changes here. A page that only lists '
   + 'features is weak. Claim nothing its `notYet` lists. '
-  + 'Answer one JSON object, nothing else.';
+  + 'Answer one JSON object, nothing else.' + PUBLIC_RULE;
 
 export const isHome = (page) => page.toLowerCase() === 'home';
 
@@ -107,6 +109,11 @@ export const arabicFirstTask = (page, f) => `Page "${page}". Write it in `
   + `"ctaLabelAr","titleAr" (aim ${TITLE_AIM}),"descriptionAr" (aim ${
     DESC_AIM})}.`;
 
+/** Contact details in `text` the client did not give for the pages. */
+const contactFaults = (f, field, text) => publicFaults(text,
+  f.publicDetails, enquiryWays(f.enquiries).whatsapp)
+  .map((fault) => ({ field, fault }));
+
 export function englishFaults(page, f) {
   return (a) => {
     const out = copyFaults({ heading: a.heading, english: a.english,
@@ -126,6 +133,7 @@ export function englishFaults(page, f) {
       ...footerFaults(page, f, a.english),
       ...namedFaults(f, page, { english: a.english }),
       ...countFaults(a.english),
+      ...contactFaults(f, 'english', a.english),
       ...shapeFaults(a.english, { heading: a.heading,
         home: isHome(page) }).map((x) => ({ field: 'english', fault: x }))];
   };

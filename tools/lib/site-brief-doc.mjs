@@ -74,6 +74,10 @@ const hostLines = (f) => [['inbox', 'Contact requests inbox'],
 const FORMS = 'each enquiry is sent to you by e-mail; no other system '
   + 'is connected';
 
+// the client's own words; a page shows nothing beyond them
+const publicLine = (f) => (f.publicDetails === undefined ? ''
+  : `\nPublic details for the pages, and no others: ${f.publicDetails}`);
+
 const limitsOf = (f) => {
   // each footer line stands alone: only so is the maker line exempt
   const footer = f.footer?.lines?.length
@@ -82,7 +86,7 @@ const limitsOf = (f) => {
   const out = list(f.bans ?? f.forbidden);
   return { budget: notGiven('a website budget'),
     deliveryWeeks: notGiven('a delivery time'),
-    tech: `Forms: ${FORMS}${hostLines(f)}${footer}`.trim(),
+    tech: `Forms: ${FORMS}${publicLine(f)}${hostLines(f)}${footer}`.trim(),
     outOfScope: out.filter((x) => !/headline|verbatim|as written/i
       .test(x)) };
 };

@@ -1289,6 +1289,11 @@
     "important action you want them to take (book a call, order, ",
     "request a quote, WhatsApp you)? Orders on a shop we build are ",
     "paid on delivery."
+   ],
+   "q.publicDetails": [
+    "What phone number, e-mail, address and opening hours should your ",
+    "site show customers? With no office, or anything you want left ",
+    "off, say so: we show only what you give."
    ]
   },
   "fx-marquee": {

@@ -95,6 +95,8 @@ export const NEW_FLOOR = [{ field: "contact", value: "Mariam, 0501234567" },
   { field: "pages", value: "One landing page" },
   { field: "domain", value: "Not yet" },
   { field: "launch", value: "1 February" },
+  { field: "publicDetails", value: "04 123 4567, hello@bakery.ae; "
+    + "no shop to visit" },
   { field: "enquiries", value: "WhatsApp, answered by Mariam" },
   { field: "licence", value: "Trade licence number shown as given" }];
 /** The same, for a client that has the site SITE. */

@@ -176,6 +176,7 @@ function signedFacts(order) {
     language: val(intake, 'language'),
     licence: val(intake, 'licence'), domain: val(intake, 'domain'),
     enquiries: val(intake, 'enquiries'),
+    publicDetails: intake?.floor?.publicDetails?.value,
     contact: val(intake, 'contact'), launch: val(intake, 'launch'),
     deliverables: list(intake?.deliverables?.list),
     ...profileOf(order),

@@ -284,6 +284,17 @@
      ]
     },
     {
+     "id": "publicDetails",
+     "field": "publicDetails",
+     "required": true,
+     "source": "client-onboarding/library/discovery/new-site.md",
+     "en": [
+      "What phone number, e-mail, address and opening hours should your",
+      "site show customers? With no office, or anything you want left",
+      "off, say so: we show only what you give."
+     ]
+    },
+    {
      "id": "enquiries",
      "field": "enquiries",
      "required": true,

@@ -12,7 +12,7 @@ export const LIST = ["A website of five pages in English and Arabic",
   "A booking form that reaches you on WhatsApp",
   "Photography direction for every page"];
 const FLOOR = ["contact", "site", "offer", "action", "whyUs", "feel",
-  "pages", "language", "domain", "launch", "enquiries",
+  "pages", "language", "domain", "launch", "publicDetails", "enquiries",
   "licence"].map((field) => ({ field, value:
     field === "site" ? "none"
       : field === "pages" ? "Home, Menu, Our story, Gallery, Contact"

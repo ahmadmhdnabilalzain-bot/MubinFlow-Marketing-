@@ -42,6 +42,7 @@ import { assemble, assembledFaults, fileNotes }
   from './web-assemble.mjs';
 import { buttonFaults, buttonNote, enquiryWaysOf }
   from './enquiry-ways.mjs';
+import { publicFaults, publicNote, publicOf } from './public-details.mjs';
 import { claimsNote, onFileOf } from './web-facts.mjs';
 import { claimTextFaults } from './web-claims.mjs';
 import { hasSiteDocs } from './site-build/inputs.mjs';
@@ -202,7 +203,8 @@ function takeAssets(out, list = []) {
 
 /** A page's gates, without the one-page rules of the doctype and length:
  * those stay in pageFaults, which a whole site's pages also pass. */
-const pageGates = (credits, onFile, whatsapp) => (html, signed) => [
+const pageGates = (credits, onFile, whatsapp, given) => (html, signed) => [
+  ...publicFaults(html, given, whatsapp),
   ...pageFaults(html, signed),
   ...banFaults(html), ...termFaults(html, credits), ...removedWords(html),
   ...claimTextFaults(html, onFile), ...buttonFaults(html, whatsapp)];
@@ -260,10 +262,11 @@ export function buildMaker(deps = {}) {
       return withPlanCost({ ...opening, costUsd }, await siteStep(ctx, c, {
         ...deps, actions, interaction: tried }, { check: pageGates(
         creditsOfIntake(intakeFile(ctx.order)), onFileOf(ctx.order),
-        enquiryWaysOf(ctx.order).whatsapp),
+        enquiryWaysOf(ctx.order).whatsapp, publicOf(ctx.order)),
         textCheck: textGates, doc: buildDoc,
         differences: differenceNote(ctx.differences) + opening.note
-          + studied.note + buttonNote(enquiryWaysOf(ctx.order).whatsapp),
+          + studied.note + buttonNote(enquiryWaysOf(ctx.order).whatsapp)
+          + publicNote(publicOf(ctx.order)),
         hero: (out, name) => copyHero(ctx.order, out, name) }));
     }
     const known = orderContext(ctx.order);
@@ -274,7 +277,8 @@ export function buildMaker(deps = {}) {
       + `\n\n${ctx.guidelines?.text ?? ''}`
       + `\n\n${claimsNote(onFileOf(ctx.order))}`
       + differenceNote(ctx.differences) + opening.note + studied.note
-      + buttonNote(enquiryWaysOf(ctx.order).whatsapp);
+      + buttonNote(enquiryWaysOf(ctx.order).whatsapp)
+      + publicNote(publicOf(ctx.order));
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: 'website-build: dry; live is off', plan: { task } };
     const started = Date.now();

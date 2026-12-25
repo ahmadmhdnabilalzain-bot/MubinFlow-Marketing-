@@ -10,7 +10,8 @@ export function websiteAnswers(at = '2026-12-16T09:00:00.000Z') {
     feel: f('warm, trustworthy and approachable'),
     pages: f('One landing page'), tools: f('WhatsApp'),
     language: f('English and Arabic'), domain: f('Not yet'),
-    launch: f('1 February'), enquiries: f('WhatsApp, Mariam'),
+    launch: f('1 February'), publicDetails: f('not given'),
+    enquiries: f('WhatsApp, Mariam'),
     licence: f('Trade licence shown as given') };
 }
 

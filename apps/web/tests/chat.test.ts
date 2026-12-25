@@ -15,7 +15,7 @@ import { ASKED, DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 const C = "demo-bakery";
 const FLOOR = ["contact", "site", "offer", "action", "whyUs",
-  "feel", "pages", "language", "domain", "launch", "enquiries",
+  "feel", "pages", "language", "domain", "launch", "publicDetails", "enquiries",
   "licence"].map((field) => ({ field,
   value: field === "site" ? "none" : `answer for ${field}` }))
   .concat(ASKED);
