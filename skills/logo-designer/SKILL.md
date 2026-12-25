@@ -170,10 +170,9 @@ The method (read in this order on a new job):
   when the client's feedback arrives.
 - [Accept and build](playbooks/accept-and-build.md): read once the
   client signs a route: decision data, files, checks.
-- [Short guidelines](playbooks/short-guidelines.md) and
-  [usage guide](playbooks/write-the-usage-guide.md),
-  [hand over](playbooks/hand-over.md): read to write the short guide
-  of the package, then assemble delivery, licences, rights line.
+- [Short guidelines](playbooks/short-guidelines.md),
+  [usage guide](playbooks/write-the-usage-guide.md) and
+  [hand over](playbooks/hand-over.md): to write the guide and deliver.
 - [When a step fails](playbooks/when-a-step-fails.md): read at any
   failure, retry, second route or escalation.
 - [When a mark is challenged](playbooks/when-a-mark-is-challenged.md):

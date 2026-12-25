@@ -6,8 +6,7 @@ Verified: 2026-12-11
 
 Hotels, restaurants, venues and events companies. A hospitality profile
 is a sales kit for corporate buyers and event planners. A guest-facing
-brochure is a different piece. Keep the core order in
-[profile order](profile-core-order.md).
+brochure is a different piece.
 
 ## Lead with the place [judgment]
 

@@ -34,7 +34,6 @@ the date, the brand kit, the supplier's artwork sheet per product.
    - Sublimation: polyester and coated mugs; full colour, photo, wrap.
    - UV digital print: any hard flat surface, full colour, small runs.
    - Embroidery or deboss: textiles, leather, PU covers; see
-     [uniform marks](make-uniform-marks.md) and
      [finishes](finishes-reference.md).
    Done when each product has a method and a why-not.
 4. Artwork: vector, the logo in one colour and a reversed version;

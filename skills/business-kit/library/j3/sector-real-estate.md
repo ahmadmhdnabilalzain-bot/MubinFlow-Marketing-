@@ -6,8 +6,7 @@ Verified: 2026-12-14
 
 Developers, brokerages and property managers. The kit is a brochure
 plus model-flat sheet, plan sheets, a price and payment sheet, a
-sales-office set and outdoor boards. Brochure library:
-[built environment](../../frameworks/brochure-library-built-environment.md).
+sales-office set and outdoor boards.
 
 ## Rule: the permit and the project facts come first
 
@@ -40,7 +39,7 @@ sales-office set and outdoor boards. Brochure library:
 - Sales-office board: render, three facts, QR, permit line at a
   readable size, not hidden in the corner.
 - Outdoor boards follow the authority's outdoor guidance when one
-  applies; see [signage](../../playbooks/make-signage-artwork.md).
+  applies.
 
 ## When to depart
 

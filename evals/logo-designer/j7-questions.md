@@ -7,11 +7,6 @@ why not the others. Paths are under `skills/logo-designer/library/j7/`.
 ### J1 What contrast ratio does WCAG ask of normal text and of large text?
 4.5:1 for text, 3:1 for large-scale text. `colour-meaning.md` [S8300].
 
-### J2 Are logotypes held to the text contrast rule? Why test them anyway?
-No, text that is part of a logo has no contrast requirement; so the
-ratio is only a screen, and a sign needs a field test.
-`signage-and-livery.md` [S8300].
-
 ### J3 What is the range of a contrast ratio?
 1:1 (same colour) to 21:1 (black on white). `colour-meaning.md` [S8300].
 
@@ -22,42 +17,6 @@ results. `scripts/mark-checks.mjs` [S8300].
 ### J5 What contrast do graphics needed to understand content need?
 3:1 against adjacent colours (non-text contrast). `colour-meaning.md`
 [S8301].
-
-### J6 Abu Dhabi: how much of a sign may a phone number or website cover?
-At most 10 per cent of the sign area; it may be 2D. `signage-and-livery.md`
-[S8307].
-
-### J7 Which sign types may be lit from outside under version 5.0?
-Only 3D without background, and banners. Others are lit from inside.
-`signage-and-livery.md` [S8307].
-
-### J8 What is the greatest height of a horizontal sign's zone, and when
-does the sign go on the fascia?
-1 m maximum for the zone; on the fascia when the fascia is 80 cm or more.
-`signage-and-livery.md` [S8307].
-
-### J9 What is the area cap for a projecting sign and how far may it stand
-from the wall?
-0.56 m2 (75 x 75, 85 x 65 and 100 x 50 cm are the examples); up to 15 cm
-from the wall, up to 15 cm thick. `signage-and-livery.md` [S8307].
-
-### J10 (expert) A fascia zone is 6 m wide and 0.9 m high. Which lockup and why?
-Ratio about 6.7 to 1: a horizontal lockup. A stacked lockup would be 0.9 m
-tall and about 1.3 m wide and use a fifth of the width.
-`signage-and-livery.md`.
-
-### J11 (expert) Letter height for a shop sign read at 25 m?
-And what moves it?
-About 208 mm (25 mm per 3 m, judgment); Arabic 20 per cent more; the sign
-maker's figure governs. `signage-and-livery.md`, `scripts/mark-checks.mjs`.
-
-### J12 How far does a car at 60 km/h travel in 3 seconds?
-50 m. `signage-and-livery.md`, `scripts/mark-checks.mjs letter` and
-`glance`.
-
-### J13 (expert) Why is window perforated film a trap for a mark?
-It reads softer from outside; thin strokes and small Arabic vanish; test a
-sample from the film maker. `signage-and-livery.md` [judgment].
 
 ### J14 What are the two things a mock-up must not do?
 Flatter one route with a better scene, and rescue a mark that fails the

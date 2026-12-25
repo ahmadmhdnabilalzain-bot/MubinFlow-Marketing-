@@ -33,11 +33,9 @@ and why (4gx). Nothing here is a default; the brief decides.
   brief to hand-in, with a quality gate.
 - [Certificates and vouchers](make-certificates-and-vouchers.md)
 - [ID cards and passes](make-id-and-passes.md)
-- [Uniform marks](make-uniform-marks.md)
 - [Notebooks, diaries, calendars](make-diaries.md)
 - [Labels and bags](make-labels-and-bags.md)
 - [Promotional products](make-promo-products.md)
-- [Exhibition graphics](make-exhibition-graphics.md)
 
 ## Example, script, evals
 

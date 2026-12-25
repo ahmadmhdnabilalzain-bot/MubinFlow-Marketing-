@@ -160,17 +160,6 @@ those opened again for this pack are listed.
 - tier: X
 - supports: Appointment, magnetic, loyalty, QR, NFC, digital, eco and mini
   cards.
-## S60
-- title: Blank Brochure Templates and the Panel Widths That Make a Fold Work
-- publisher: 4OVER4.COM, printer's guide
-- url: https://v2.4over4.com/guide/how-blank-brochure-templates-work
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: trim, 0.125 in bleed and safety; unequal tri-fold panels,
-  flap 1/16 in shorter; text 0.1875 in from a fold; fold tolerance
-  about 1/16 in; build outside and inside as two spreads; fold a dummy
-
 ## S61
 - title: Why Booklet Page Counts Come in Fours and What Creep Does
 - publisher: 4OVER4.COM, printer's guide
@@ -182,99 +171,6 @@ those opened again for this pack are listed.
   pages, 0.028 at 32, 0.06 at 64; live content 0.25 in inside trim and
   0.375 in at the fore edge above 32 pages; do not build creep
   compensation into the file, the imposition software shingles pages
-
-## S62
-- title: How to Fold a Brochure, 8 Popular Fold Styles Explained
-- publisher: 4OVER4.COM, printer's guide
-- url: https://v2.4over4.com/guide/how-to-fold-a-brochure
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: tri-fold and roll fold nest a narrower inner panel; Z-fold
-  and accordion panels are equal; gate fold flaps meet in the centre
-
-## S63
-- title: Brochure Folding Guide, 12 Fold Types
-- publisher: GN Print (Gulf News printing)
-- url: https://printing.gulfnews.com/tools/folding-guide
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: tri-fold on A4 as 97, 100, 100 mm with the inner panel 2 mm
-  shorter; score stock over 170 gsm; supply flat spreads; mind the
-  direction of opening, left to right or right to left
-
-## S64
-- title: Book Page Count Planner
-- publisher: GN Print (Gulf News printing)
-- url: https://printing.gulfnews.com/tools/page-planner
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: saddle stitch needs a multiple of four, at most 80 pages
-  recommended; Arabic and bilingual titles imposed right to left in house
-
-## S65
-- title: 32 brochure examples, formats and uses
-- publisher: Figma, resource library
-- url: https://www.figma.com/resource-library/brochure-examples/
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: which format and business category each example suits;
-  used for category and format pairing only, no design is copied
-
-## S66
-- title: 17 of The Best Company Profile Templates for InDesign
-- publisher: BrandPacks
-- url: https://brandpacks.com/best-company-profile-templates-for-indesign/
-- published: 2024-05-07
-- retrieved: 2026-12-11
-- tier: S
-- supports: page counts of company profile layouts from 12 to 32 pages,
-  A4 and landscape options, and the tone words (muted, luxury, bold)
-
-## S67
-- title: Envato Elements brochure templates (access record)
-- publisher: Envato
-- url: https://elements.envato.com/graphic-templates/brochure
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: not readable by agents: one ordinary browser load returned
-  403 and a "Just a moment" challenge, as its robots file did; stopped,
-  not solved, not waited out; nothing taken (ledger 4ee)
-
-## S68
-- title: Company profile vectors (access record)
-- publisher: Magnific
-- url: https://www.magnific.com/vectors/company-profile-design
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: robots file allows the path, but the one browser load got a
-  403 security-filter page; stopped; nothing taken (ledger 4ef)
-
-## S69
-- title: Company profile design search (access record)
-- publisher: Behance
-- url: https://www.behance.net/search/projects/company%20profile%20design
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: robots file disallows named AI crawlers entirely, Claude's
-  among them, though it allows plain search paths; not read (ledger 4ef)
-
-## S70
-- title: Company profile tag (access record)
-- publisher: Dribbble
-- url: https://dribbble.com/tags/company_profile
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: the search path was not read as the brief says; the tag page
-  loaded once and showed mostly websites and pitch decks, so no pattern
-  was taken from it
 
 ## S71
 - title: Arabic and Persian Layout Requirements
@@ -353,19 +249,6 @@ those opened again for this pack are listed.
 - tier: P
 - supports: contract proofing is tied to ISO 12647; colour-accurate
   proofs and matching conditions are prerequisites
-
-## S78
-- title: Sign legibility, letter height and viewing distance
-- publisher: results from a search (MUTCD criterion, FHWA study)
-- url: https://www.fhwa.dot.gov/publications/research/safety/15027/004.cfm
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: nothing confirmed: on 2026-12-24 robots.txt could not be read, so
-  nothing was read. Lines cite it as [unverified] for: about 30 ft of reading
-  distance per inch of letter height; up to 40 ft per inch for good vision;
-  the page itself was seen in a search summary, not opened; the maker's table
-  wins
 
 ## S79
 - title: Halal National Mark, MoIAT
@@ -594,40 +477,6 @@ those opened again for this pack are listed.
   fibre with controlled wood for the balance (a printer's summary, not
   the standard)
 
-## S5215
-- title: How small can embroidery text be?
-- publisher: Digitizing Craft
-- url: https://www.digitizingcraft.com/blogs/digitizing-tips/how-small-can-embroidery-text-be
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: capitals 6 mm or more on polos, twill, denim, caps; 4 to 5
-  mm only with 60 wt thread, small needle, stable fabric, block
-  letters; lowercase x-height 4 mm; under 4 mm is texture; stitch
-  formats such as DST do not rescale, resize 10 to 20 per cent at most
-
-## S5216
-- title: Left chest logo size and placement
-- publisher: Sassy Digitizing
-- url: https://sassydigitizing.com/blog/embroidery/left-chest-digitizing
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: standard left-chest logo is 3.5 to 4 inches wide on polos; page
-  opened 2026-12-24 and its terms found
-
-## S5217
-- title: Health and safety rules and regulations handbook, June 2024
-- publisher: Dubai World Trade Centre, hosted copy
-- url: https://www.arabplast.info/DWTC_Health_and_Safety_Rules_and_Regulations_June_2024.pdf
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: stands in the concourses: maximum height 4 m and subject
-  to health and safety approval; banner and display material strictly
-  inside the stand area; work above 2 m needs safe access (excerpt, a
-  hosted copy; the venue's current manual governs)
-
 ## S5218
 - title: Offset vs digital printing: how to pick the right one
 - publisher: MPress
@@ -758,16 +607,6 @@ those opened again for this pack are listed.
 - supports: pad printing suits oddly shaped or rounded hard items such as
   tumblers, glasses, pens; page opened 2026-12-24 and its terms found
 
-## S5230
-- title: The ultimate guide to roller banner dimensions and artwork setup
-- publisher: The Print Warehouse
-- url: https://theprintwarehouse.uk/blog/roller-banner-dimensions
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: an 800 x 2000 mm banner is set up at 806 x 2006 mm, 3 mm extra all
-  round; page opened 2026-12-24 and its terms found
-
 ## S5231
 - title: Full-colour printed lanyards
 - publisher: Pinpops
@@ -778,21 +617,6 @@ those opened again for this pack are listed.
 - supports: sublimation allows unlimited colours and gradients, the
   dye infused into the fabric; stock widths 10, 15, 20 and 25 mm; the
   maker publishes artwork instructions per width
-
-## S7900
-- title: Guide for Calorie Declaration in Food Establishments (v30, 22 Nov 2020)
-- publisher: Dubai Municipality, Food Safety Department
-- url: https://dmpmedia.dm.gov.ae/uploads/2021/04/Guide-for-Calorie-Declaration-in-Food-Establishments-v30-22-Nov-2020.pdf
-- published: 2020-11-22
-- retrieved: 2026-12-14
-- tier: P
-- supports: calories shown with "Calories" or "Cal" next to the item name or
-  price, in a font no smaller than the name or price; the statement
-  "2000 calories a day is used for general nutrition advice for youth
-  and adults (ages 13 and older) while 1500 calories for children
-  (ages 4 to 12), but individual needs vary"; the availability line
-  "Additional nutrition information is available upon request"; exempt
-  foods; %DV = kcal / 2000 x 100 (full text read)
 
 ## S7901
 - title: Procurement Bylaws (English), 11 Dec 2024
@@ -1219,15 +1043,6 @@ those opened again for this pack are listed.
 - tier: S
 - supports: spine set by page count, paper stock and cover choice;
   a wrong spine leaves gaps or wraps artwork
-
-## S17206
-- title: Gmail attachment size limit
-- publisher: Google, Gmail Help
-- url: https://support.google.com/mail/answer/6584
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: 25 MB limit for personal Gmail accounts
 
 ## S17207
 - title: International Article Number (EAN)

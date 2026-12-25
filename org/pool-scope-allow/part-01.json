@@ -82,15 +82,6 @@
       "reason": "hand-off to another role, no how-to taught"
     },
     {
-      "dir": "skills/business-kit/frameworks",
-      "file": "brochure-library-built-environment.md",
-      "text": [
-        "- Grid: A4 to A3 spread, one hero image acro"
-      ],
-      "services": ["logo-and-identity"],
-      "reason": "hero image or film of a print, ad or creative piece"
-    },
-    {
       "dir": "skills/client-onboarding/frameworks",
       "file": "question-banks.md",
       "text": [

@@ -13,7 +13,7 @@ const PACK = 'skills/business-kit';
 const LIB = `${PACK}/library/j3`;
 const read = (p) => fs.readFileSync(p, 'utf8');
 const FRAMEWORKS = ['catalogue-structure', 'annual-report-structure',
-  'tender-pack', 'menu-layout', 'document-typography', 'image-rules',
+  'tender-pack', 'document-typography', 'image-rules',
   'office-templates', 'sector-real-estate', 'sector-government',
   'sector-events', 'sector-retail'];
 const PLAYBOOKS = ['make-the-document', 'make-the-sector-kit'];
@@ -61,7 +61,6 @@ test('sources S7900 to S7923 are listed and cited', () => {
 test('runs are stated and the index says what was run', () => {
   assert.match(read(`${LIB}/document-typography.md`), /Run here/);
   assert.match(read(`${LIB}/image-rules.md`), /Run here/);
-  assert.match(read(`${LIB}/menu-layout.md`), /Run here/);
   assert.match(read(`${LIB}/catalogue-structure.md`), /Run here/);
   assert.match(read(`${LIB}/index.md`), /What was run here/);
   assert.match(read(`${LIB}/office-templates.md`), OWN);
@@ -96,7 +95,7 @@ test('router item and craft-map lines are in place', () => {
   assert.ok(skill.trimEnd().split('\n').length <= 250);
   const map = read('docs/assessment/craft-map/business-kit.md');
   for (const n of ['catalogue-structure', 'annual-report-structure',
-    'tender-pack', 'menu-layout', 'office-templates', 'image-rules',
+    'tender-pack', 'office-templates', 'image-rules',
     'document-typography', 'sector-retail', 'sector-real-estate',
     'sector-government', 'sector-events']) {
     assert.match(map, new RegExp(`held[^\\n]*\\n?[^\\n]*library/j3/${n}`));

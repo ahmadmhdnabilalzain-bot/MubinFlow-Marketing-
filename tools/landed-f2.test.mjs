@@ -17,9 +17,8 @@ const FRAMEWORKS = ['paper-stocks', 'print-processes', 'finishes-reference',
   'colour-and-proofs', 'imposition', 'sustainable-print',
   'uae-print-vendors'];
 const PLAYBOOKS = ['specify-the-print-job', 'make-certificates-and-vouchers',
-  'make-id-and-passes', 'make-uniform-marks', 'make-diaries',
-  'make-labels-and-bags', 'make-promo-products',
-  'make-exhibition-graphics'];
+  'make-id-and-passes', 'make-diaries',
+  'make-labels-and-bags', 'make-promo-products'];
 const ALL = [...FRAMEWORKS, ...PLAYBOOKS, 'najma-print-spec', 'index'];
 
 test('every topic has a file in the unit library', () => {
@@ -56,7 +55,10 @@ test('sources S5200 to S5231 are in sources.md and are cited', () => {
   const src = read(`${PACK}/sources.md`);
   const text = ALL.map((n) => read(`${LIB}/${n}.md`)).join('\n')
     + read('evals/business-kit/f2-questions.md');
+  // 5215 to 5217 and 5230 went with the uniform and exhibition pages
+  const gone = [5215, 5216, 5217, 5230];
   for (let i = 5200; i <= 5231; i++) {
+    if (gone.includes(i)) continue;
     assert.match(src, new RegExp(`^## S${i}$`, 'm'), `S${i} listed`);
     assert.match(text, new RegExp(`S${i}\\b`), `S${i} cited`);
   }

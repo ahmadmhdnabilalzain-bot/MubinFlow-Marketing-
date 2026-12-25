@@ -69,8 +69,7 @@ language. The copywriter owns the rest.
   fails a tagline that will change this year, since the lockup then
   changes too.
 - Bilingual pair: fits a brand serving both reading markets; fails
-  where the sign rule limits the second language (see
-  [signage](signage-and-livery.md)).
+  where the sign rule limits the second language.
 Why not the nearest alternative (4gx): putting the tagline inside the
 mark ties the brand to words it will want to change.
 Guidance for marketers, not legal advice.

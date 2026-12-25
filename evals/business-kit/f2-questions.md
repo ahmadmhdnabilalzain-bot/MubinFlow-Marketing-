@@ -68,15 +68,6 @@ From 1 January 2024 single-use bags under 50 microns of any material,
 paper included, are banned; the client confirms the emirate's current
 rule. `library/f2/make-labels-and-bags.md` [S5209][S5210].
 
-### F15 File size for an 800 x 2000 mm roll-up?
-806 x 2006 mm, 3 mm extra all round; keep key content out of the base and
-head zones. `library/f2/make-exhibition-graphics.md` [S5230].
-
-### F16 Smallest safe embroidered capital letters, and below that?
-6 mm (0.25 in); 4 to 5 mm only with 60 wt thread, small needle, stable
-fabric, block letters; under 4 mm is texture.
-`library/f2/make-uniform-marks.md` [S5215].
-
 ### F17 Offset against digital crossover figures, and why they differ?
 Digital is cost-effective to about 500; newer presses 1,000 to 1,500;
 for letter colour pages toner against offset near 5,000 to 8,000. Size,
@@ -144,12 +135,6 @@ colour of the next job in its ink zone, and there is no press check or
 colour proof. Use a dedicated run or a digital proof.
 `library/f2/imposition.md`.
 
-### E11 (expert) Why can an embroidery file not be scaled much?
-Stitch formats such as DST store stitches, not objects, so a resize
-keeps the same stitch count in a different area; keep it within 10 to 20
-per cent or re-digitise at the final size.
-`library/f2/make-uniform-marks.md` [S5215].
-
 ### E12 (expert) A card has a contactless chip. Can you punch a slot?
 Only on cards made for it: the antenna can be damaged or disturbed;
 use the supplier's slot-ready stock or a clear holder.
@@ -184,12 +169,6 @@ Offset with a spot orange and a wet proof or press check. Not a CMYK
 build (dull); not a soft proof or digital proof alone; not digital
 (no spot ink). `library/f2/colour-and-proofs.md`.
 
-### S3 (selection) 60 cotton polos, two-colour crest, a 3 mm tagline.
-Method?
-Left-chest embroidery about 90 mm wide, tagline dropped (under 4 mm is
-texture). Not screen: 60 pieces; not sublimation: cotton; not transfer
-for a premium look in heat. `library/f2/make-uniform-marks.md`.
-
 ### S4 (selection) 2,000 glass honey jar labels kept in a fridge.
 Face stock?
 PP film or a varnished paper with a permanent or fridge adhesive,
@@ -212,9 +191,3 @@ Production?
 Offset with numbering by the printer, or digital with a code per
 ticket; random codes if copying is a risk. Not hand-typed numbers.
 `library/f2/make-certificates-and-vouchers.md`.
-
-### S8 (selection) A 3 x 3 m shell-scheme stand for one show.
-Graphics?
-Two roll-ups, a counter wrap and the organiser's fascia. Not a custom
-backwall or hanging banners the venue may not allow.
-`library/f2/make-exhibition-graphics.md`.

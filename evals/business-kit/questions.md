@@ -28,31 +28,6 @@ How many pages print, and how many are blank?
 9 body pages, 13 in all, 16 to print, 3 blank. `catalogue-structure.md`
 (`pages 50 6 --front 2 --back 2`).
 
-### Q7 What does Dubai Municipality's calorie guide say about the size of the
-calorie figure?
-"Calories" or "Cal" next to the item name or price, in a font no smaller than
-the name or price. `menu-layout.md` [S7900].
-
-### Q8 Which two statements go on the first menu page under that guide?
-The daily allowance statement (2,000 calories for ages 13 and over, 1,500 for
-ages 4 to 12) and the availability line, "Additional nutrition information is
-available upon request". `menu-layout.md` [S7900].
-
-### Q9 A dish is 600 kcal. Its share of the daily reference?
-30 per cent of 2,000 kcal. `menu-layout.md` [S7900].
-
-### Q10 May a designer calculate a calorie figure for a menu?
-No. The establishment's own analysis supplies figures; the designer sets them.
-`menu-layout.md` [S7900].
-
-### Q11 Which foods does the guide list as exempt?
-Custom orders, daily specials, customary market tests, temporary items, buffet
-self-service, general condiments, alcohol; the client may still declare them.
-`menu-layout.md` [S7900].
-
-### Q12 Is gold #b08d57 on white fine for small menu text?
-No: 3.09:1, below 4.5:1 [S7905]. `menu-layout.md`.
-
 ### Q13 How many envelopes does a UAE tender need?
 The tender documents decide; one buyer asked for three, another uses an online
 platform. `tender-pack.md` [S7901] [S7902] [S7903].
@@ -152,11 +127,6 @@ book or clean A4 PDF in the buyer's order?
 Clean A4 PDF in the buyer's order; evaluators score by criterion and a glossy
 order costs marks. `tender-pack.md`.
 
-### Q37 (selection) A cafe changes prices weekly. Printed book, or fixed cover
-plus inserts?
-Fixed cover plus inserts, or a digital menu; a full print goes out of date.
-`menu-layout.md`.
-
 ### Q38 (selection) A semi-government company asks for the owner's logo on its
 brochure. Use it?
 Its own brand, with an owner's endorsement line only if the owner's guide
@@ -220,13 +190,7 @@ client's permit. `sector-real-estate.md`.
 ### Q50 (expert) A payment table sums to 101 per cent. Whose job and when?
 The client's; run a sum before release and return it. `sector-real-estate.md`.
 
-### Q51 (expert) A calorie figure on the menu disagrees with the nutritional
-analysis. Which wins?
-The analysis, as the client confirms; the designer never edits the figure.
-`menu-layout.md` [S7900].
-
 ### Q52 (expert) Why must a merged list of 400 badges be proofed by a second
 reader?
 One wrong name multiplies; a second reader plus a 10 per cent spot check
 catches spelling and field errors. `sector-events.md`.
-

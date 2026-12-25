@@ -18,8 +18,8 @@ approver for the site, the tagline if there is one.
 
 1. List the touchpoints: sign, vehicle, screen, print. Done
    when each has a size, a distance and a lit state.
-2. Draw the lockups the zones need ([signage](signage-and-livery.md),
-   [lockups](naming-and-tagline-lockups.md)): horizontal, stacked, small
+2. Draw the lockups the zones need
+   ([lockups](naming-and-tagline-lockups.md)): horizontal, stacked, small
    master. Done when the zone ratio is written beside each.
 3. Compute letter heights and the glance distance
    (`mark-checks.mjs letter`, `glance`). Done when each sign has a

@@ -4,8 +4,7 @@ Verified: 2026-12-11
 
 ## When to use it
 
-Import, export, wholesale and distribution companies. Keep the core order
-in [profile order](profile-core-order.md) and move what is named here. Do
+Import, export, wholesale and distribution companies.Do
 not use it for a retailer selling to consumers.
 
 ## Lead with range and reach [judgment]

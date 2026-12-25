@@ -695,8 +695,8 @@
    "bytes": 15675163
   },
   "logo-and-identity/studies": {
-   "files": 2247,
-   "bytes": 11198735
+   "files": 2241,
+   "bytes": 11162546
   },
   "social-content/studies": {
    "files": 2516,
@@ -711,8 +711,8 @@
    "bytes": 11248557
   },
   "logo-and-identity/craft": {
-   "files": 900,
-   "bytes": 6129832
+   "files": 892,
+   "bytes": 6065894
   },
   "social-content/craft": {
    "files": 1597,
@@ -735,8 +735,8 @@
    "bytes": 431718
   },
   "logo-and-identity/order-steps": {
-   "files": 34,
-   "bytes": 233861
+   "files": 32,
+   "bytes": 222582
   },
   "social-content/order-steps": {
    "files": 50,
@@ -11831,9 +11831,9 @@
     "skill-matrix-business-kit.md": [
      "Skill matrix: the brand identity designer",
      "Version 2, 2026-12-11 (round 56). Owner directi...",
-     "1a3d60a2092c3280",
+     "cb75d7487563fddc",
      "craft",
-     21537
+     20170
     ],
     "skill-matrix-client-onboarding.md": [
      "Skill matrix: client onboarding",
@@ -14595,10 +14595,10 @@
    "business-kit": {
     "SKILL.md": [
      "Business kit",
-     "As `logo-designer` you design a company's profi...",
-     "f539a8009dfca072",
+     "As `logo-designer` you design each printed or d...",
+     "9af62365e0ab1ea4",
      "order-steps",
-     15426
+     14360
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -14645,13 +14645,6 @@
       "studies",
       2104
      ],
-     "sahaab-profile-and-sheet.md": [
-      "Example: health profile and data sheet, Sahaab...",
-      "Fictional client from `docs/standards/fixture-c...",
-      "0bf3748ab6361234",
-      "studies",
-      5546
-     ],
      "tharwa-business-kit.md": [
       "Business kit (`business-kit`)",
       "director signs off",
@@ -14665,13 +14658,6 @@
       "1c9c7913808c352e",
       "studies",
       4802
-     ],
-     "wahat-fleet-and-facade-sizing.md": [
-      "Example: sizing a fleet and a facade, Wahat Ice...",
-      "Fictional client. 18 vans on two models (A: 12,...",
-      "7f4a7341c4ec5b41",
-      "studies",
-      2492
      ],
      "warda-small-budget-triage.md": [
       "Example: small-budget triage, Warda Bakes",
@@ -14695,41 +14681,6 @@
       "268781885768c027",
       "craft",
       3760
-     ],
-     "brochure-library-built-environment.md": [
-      "Framework: brochure library, built environment",
-      "Verified: 2026-12-11",
-      "13f0e16c69576702",
-      "craft",
-      8302
-     ],
-     "brochure-library-commerce.md": [
-      "Framework: brochure library, commerce",
-      "Verified: 2026-12-11",
-      "ce4ddf75a7a95def",
-      "craft",
-      7561
-     ],
-     "brochure-library-people.md": [
-      "Framework: brochure library, people and place",
-      "Verified: 2026-12-11",
-      "e03d4f604ddd4b2f",
-      "craft",
-      10747
-     ],
-     "brochure-library-services.md": [
-      "Framework: brochure library, services and techn...",
-      "Verified: 2026-12-11",
-      "5e0cdd5fd9de1dfc",
-      "craft",
-      10300
-     ],
-     "brochure-library.md": [
-      "Framework: brochure and profile production notes",
-      "Verified: 2026-12-11",
-      "17a9b0f709b2cd6c",
-      "craft",
-      7192
      ],
      "card-library-commerce.md": [
       "Framework: card library, shops, food and person...",
@@ -14801,54 +14752,40 @@
       "craft",
       3730
      ],
-     "profile-core-order.md": [
-      "Framework: the profile's core order",
-      "Verified: 2026-12-11",
-      "dcfb1ccf11e7317f",
-      "order-steps",
-      3916
-     ],
      "sector-contracting.md": [
       "Framework: sector page, contracting and constru...",
       "Verified: 2026-12-11",
-      "f045825fd15f36c7",
+      "c3f0ab02ec8cfcac",
       "craft",
-      3223
+      3157
      ],
      "sector-health.md": [
       "Framework: sector page, health",
       "Verified: 2026-12-11",
-      "8e9b81fc2133605b",
+      "6622c128abd7770e",
       "craft",
-      3028
+      2964
      ],
      "sector-hospitality.md": [
       "Framework: sector page, hospitality",
       "Verified: 2026-12-11",
-      "bb40891a11f1008c",
+      "ac2b9fc920c00de7",
       "craft",
-      2967
+      2904
      ],
      "sector-professional-services.md": [
       "Framework: sector page, professional services",
       "Verified: 2026-12-11",
-      "c76799dd7dcb084c",
+      "253421ebc4c1c342",
       "craft",
-      2996
+      2904
      ],
      "sector-trade.md": [
       "Framework: sector page, trade",
       "Verified: 2026-12-11",
-      "d70bd16ac3c45320",
+      "a06e3414c9486eee",
       "craft",
-      2843
-     ],
-     "sign-arithmetic.md": [
-      "Framework: sign arithmetic",
-      "Verified: 2026-12-13",
-      "ad885c13ee38cb0e",
-      "craft",
-      4426
+      2751
      ],
      "studied-cards.md": [
       "Framework: reading the studied cards",
@@ -14860,9 +14797,9 @@
      "studied-profiles.md": [
       "Framework: reading the studied profiles",
       "Verified: 2026-12-14",
-      "34594d0f24ad912f",
+      "1398822fdce72ee4",
       "craft",
-      7713
+      7663
      ],
      "what-we-never-state.md": [
       "Framework: what we never state",
@@ -14898,9 +14835,9 @@
       "index.md": [
        "Index: unit F2, print production and the missin...",
        "Verified: 2026-12-13",
-       "7d87586cb091a05c",
+       "461ad17a0d69057e",
        "studies",
-       2417
+       2323
       ],
       "make-certificates-and-vouchers.md": [
        "Playbook: make certificates, vouchers, tickets...",
@@ -14915,13 +14852,6 @@
        "9e8e76f2b3927cc1",
        "studies",
        5741
-      ],
-      "make-exhibition-graphics.md": [
-       "Playbook: make exhibition graphics, roll-ups an...",
-       "Verified: 2026-12-14 (roller banner maker page...",
-       "7c41c1b6f46838a7",
-       "studies",
-       5795
       ],
       "make-id-and-passes.md": [
        "Playbook: make ID cards, lanyards and access pa...",
@@ -14940,16 +14870,9 @@
       "make-promo-products.md": [
        "Playbook: make promotional products and gifts",
        "A client wants branded objects: pens, bottles,...",
-       "a0aadef193c11816",
+       "5c7856b1ab9c74e7",
        "studies",
-       4775
-      ],
-      "make-uniform-marks.md": [
-       "Playbook: make uniform and workwear marks",
-       "Verified: 2026-12-14 (embroidery size pages re-...",
-       "64edb739a02dfae1",
-       "studies",
-       5359
+       4727
       ],
       "najma-print-spec.md": [
        "Example: print spec for an invented shop openin...",
@@ -14975,9 +14898,9 @@
       "print-processes.md": [
        "Framework: print processes and the choice betwe...",
        "Verified: 2026-12-13",
-       "f24e184b303a2741",
+       "c78b6420d16a31d7",
        "studies",
-       5666
+       5443
       ],
       "specify-the-print-job.md": [
        "Playbook: specify the print job",
@@ -14996,9 +14919,9 @@
       "uae-print-vendors.md": [
        "Framework: the UAE print vendor map and how to...",
        "Verified: 2026-12-13",
-       "005e4b99c583257a",
+       "c458cdd5456a09e0",
        "studies",
-       5949
+       5878
       ]
      },
      "j3": {
@@ -15012,9 +14935,9 @@
       "catalogue-structure.md": [
        "Framework: catalogue and lookbook structure",
        "Verified: 2026-12-14",
-       "0cb319636093aec7",
+       "a4bbe27de905c38a",
        "studies",
-       3809
+       3720
       ],
       "document-typography.md": [
        "Framework: document type scale, spacing and tables",
@@ -15033,16 +14956,16 @@
       "index.md": [
        "Index: unit J3, document types and sectors",
        "Verified: 2026-12-14",
-       "500ab14e42a2d8d6",
+       "6c972b9e072fd947",
        "studies",
-       2336
+       2266
       ],
       "make-the-document.md": [
        "Playbook: make a catalogue, report, tender, men...",
        "Verified: 2026-12-14 (WCAG, typography and bind...",
-       "132f592656bcd06b",
+       "4a55314305ea30cd",
        "studies",
-       3743
+       3719
       ],
       "make-the-sector-kit.md": [
        "Playbook: make a sector kit (real estate, gover...",
@@ -15050,13 +14973,6 @@
        "40d4247e484862d8",
        "studies",
        2888
-      ],
-      "menu-layout.md": [
-       "Framework: menus and price lists",
-       "Verified: 2026-12-14",
-       "566d3d7109947739",
-       "studies",
-       3295
       ],
       "office-templates.md": [
        "Framework: Word, Google Docs and slide template...",
@@ -15082,9 +14998,9 @@
       "sector-real-estate.md": [
        "Framework: sector page, real estate and developers",
        "Verified: 2026-12-14",
-       "51d01300f8482acc",
+       "bd39d1706aa49597",
        "studies",
-       3138
+       2987
       ],
       "sector-retail.md": [
        "Framework: retail and e-commerce print",
@@ -15112,9 +15028,9 @@
       "choosing-process-and-finish-by-item.md": [
        "Choosing the print process and finish, item by...",
        "Verified: 2026-12-14 (the pack's own print proc...",
-       "b48cdefa651d5c78",
+       "3c2393ae651a1996",
        "studies",
-       4349
+       4175
       ],
       "digital-business-card.md": [
        "Digital business card: page, QR, vCard and NFC tag",
@@ -15273,26 +15189,12 @@
       "craft",
       5055
      ],
-     "make-brochures-and-folders.md": [
-      "Playbook: make brochures, flyers, one-pagers, f...",
-      "Verified: 2026-12-14 (Wikipedia pages on ISO 21...",
-      "5695733850e1fbac",
-      "craft",
-      4398
-     ],
      "make-invoice-and-quotation.md": [
       "Playbook: make the invoice and quotation templates",
       "The kit list has an invoice or quotation templa...",
       "4da7e1a0cb033bce",
       "craft",
       3748
-     ],
-     "make-signage-artwork.md": [
-      "Playbook: make the signage artwork",
-      "Verified: 2026-12-14 (FHWA legibility page re-r...",
-      "937f84ebc04c64b5",
-      "craft",
-      4551
      ],
      "make-social-and-whatsapp-kit.md": [
       "Playbook: make the social and WhatsApp Business...",
@@ -15304,16 +15206,16 @@
      "make-the-business-card.md": [
       "Playbook: make the business card",
       "Verified: 2026-12-14 (Wikipedia pages on ISO 21...",
-      "a2a561580ea18bd4",
+      "d81a111fd94c5a4f",
       "craft",
-      10505
+      10467
      ],
      "make-the-deck.md": [
       "Playbook: make the presentation and pitch deck",
       "Verified: 2026-12-14 (Microsoft PowerPoint help...",
-      "b9900ae16b98a2b6",
+      "3f3d009a3142362a",
       "craft",
-      4213
+      4650
      ],
      "make-the-email-signature.md": [
       "Playbook: make the email signature",
@@ -15332,9 +15234,9 @@
      "make-the-stationery.md": [
       "Playbook: make the stationery",
       "Verified: 2026-12-14 (Wikipedia pages on ISO 21...",
-      "d0e1237a18d57dff",
+      "29651680322f9080",
       "craft",
-      5244
+      5587
      ],
      "make-the-vcard-and-qr.md": [
       "Playbook: make the vCard and the QR code",
@@ -15349,13 +15251,6 @@
       "c65f41a1b38f0476",
       "order-steps",
       7315
-     ],
-     "plan-large-format-and-fleet.md": [
-      "Playbook: plan large-format and fleet artwork",
-      "Verified: 2026-12-14 (Wikipedia pages on ISO 21...",
-      "b53a52de9039942f",
-      "order-steps",
-      6495
      ],
      "plan-the-book-print.md": [
       "Playbook: plan the printed book",
@@ -15398,21 +15293,14 @@
       "e4c6ffce84c8dcff",
       "craft",
       4980
-     ],
-     "write-the-company-profile.md": [
-      "Playbook: plan, pace and lay out the company pr...",
-      "Verified: 2026-12-14 (Gmail attachment limit re...",
-      "106963235ca113e2",
-      "craft",
-      6744
      ]
     },
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "270577f1d75ff7df",
+     "b5b2529659b38a6c",
      "studies",
-     63335
+     56304
     ],
     "templates": {
      "business-kit.md": [
@@ -28859,9 +28747,9 @@
     "SKILL.md": [
      "Brand Identity Designer",
      "You are the Brand Identity Designer. You report...",
-     "78af284bdff4a729",
+     "f1fc3c8c69f12f2a",
      "order-steps",
-     13669
+     13659
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -29254,9 +29142,9 @@
       "index.md": [
        "Index: unit J7, the mark in use, risk, type and...",
        "Verified: 2026-12-14",
-       "4af9f2dc7c10c680",
+       "69afcc3f5e8e8c0e",
        "studies",
-       2900
+       2767
       ],
       "mockups.md": [
        "Framework: mock-ups, in the studio and in front...",
@@ -29268,16 +29156,16 @@
       "naming-and-tagline-lockups.md": [
        "Framework: names, taglines and their lockups",
        "Verified: 2026-12-14",
-       "68d625a0fcdbd747",
+       "41dd06daf2d215d2",
        "studies",
-       3585
+       3544
       ],
       "playbook-apply-the-mark.md": [
        "Playbook: apply the mark in the world (signs, s...",
        "Verified: 2026-12-14",
-       "09780867c982ac54",
+       "7efdb6f8aa4858b3",
        "studies",
-       3389
+       3355
       ],
       "playbook-screen-the-mark.md": [
        "Playbook: screen a mark for look-alikes, cultur...",
@@ -29292,13 +29180,6 @@
        "ada2250f3e3cf061",
        "studies",
        3963
-      ],
-      "signage-and-livery.md": [
-       "Framework: signage, vehicle livery and large-fo...",
-       "Verified: 2026-12-14",
-       "59f6a5aed1d576df",
-       "studies",
-       5519
       ],
       "sonic-logo.md": [
        "Framework: the sonic logo",
@@ -29406,9 +29287,9 @@
      "hand-over.md": [
       "Playbook: hand over",
       "The file tree, the manifest, the short guidelin...",
-      "06aee2c3311045a7",
+      "fc9ca427442081a1",
       "order-steps",
-      5207
+      5415
      ],
      "logo-method.md": [
       "Playbook: the logo method",
@@ -29486,6 +29367,13 @@
       "031bad4353a674f7",
       "order-steps",
       5869
+     ],
+     "write-the-usage-guide.md": [
+      "Playbook: write the usage guide",
+      "The confirmed logo package is being built: the...",
+      "d23ccf42cce98ce2",
+      "craft",
+      1335
      ]
     },
     "sources.md": [

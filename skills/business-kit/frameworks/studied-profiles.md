@@ -119,10 +119,8 @@ Starting points only; read one study from outside the sector too.
 - Government-facing and tender work: `punch-fanr.md`,
   `punch-city-makers.md`.
 
-The page order of a profile stays with the
-[profile order](profile-core-order.md) and the sector frameworks;
-this file changes how the pages look and move, not what they must
-contain.
+The order of the content stays with the sector frameworks; this file
+changes how the pages look and move, not what they must contain.
 
 ## Worked mini-example
 

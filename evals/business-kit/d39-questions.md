@@ -72,36 +72,6 @@ Expected: Desktop printers cannot print there when the client prints in house.
 
 File: playbooks/make-the-stationery.md
 
-### Q10
-Level: senior. Why choose brochure sizes from the A series?
-
-Expected: Each size is half the area of the next, so stock is not wasted.
-
-File: playbooks/make-brochures-and-folders.md
-
-### Q11
-Level: expert. Why set bleed per component in a folder?
-
-Expected: The pocket cut needs a larger bleed than the flat brochure.
-
-File: playbooks/make-brochures-and-folders.md
-
-### Q12
-Level: senior. Selection: a wrap on a fleet van versus a leaflet. Bleed source
-for each?
-
-Expected: Wrap: the maker's sheet, larger than standard. Leaflet: the
-  printer's figure or 3 mm.
-
-File: playbooks/plan-large-format-and-fleet.md
-
-### Q13
-Level: expert. How much extra bleed do large-format posters usually allow?
-
-Expected: About 6.35 mm beyond standard on all sides; the maker's sheet decides.
-
-File: playbooks/plan-large-format-and-fleet.md
-
 ### Q14
 Level: senior. Selection: foil at 1,000 cards versus 200 cards. Process choice?
 

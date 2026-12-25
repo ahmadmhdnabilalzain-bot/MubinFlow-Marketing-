@@ -16,7 +16,6 @@ claims compliance, certification or that an authority accepts a piece.
   three layers, freeze date.
 - [Tender and bid pack](tender-pack.md): the buyer's structure, no
   price in the technical volume.
-- [Menus and price lists](menu-layout.md): order, calories, contrast.
 - [Document typography](document-typography.md): scale, measure,
   leading, tables.
 - [Image rules](image-rules.md): job, ppi, crop, text on picture.

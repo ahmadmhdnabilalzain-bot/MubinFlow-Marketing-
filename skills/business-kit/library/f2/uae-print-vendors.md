@@ -25,7 +25,6 @@ spends no money (owner decisions).
    booklets, proofs. Weak at: special inks, heavy foil, big runs.
 3. Large-format and signage shop. Inkjet, vinyl cutting, flatbed,
    fabrication, installation. Good for: banners, vehicles, facades.
-   See [large format](../../playbooks/plan-large-format-and-fleet.md).
 4. Specialist finisher. Foil, emboss, die cutting, laminating, edge
    painting; many commercial presses outsource to one.
 5. Labels and flexible packaging converter. Roll labels, stickers,

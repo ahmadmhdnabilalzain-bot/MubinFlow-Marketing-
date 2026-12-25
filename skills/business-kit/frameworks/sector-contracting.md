@@ -4,9 +4,8 @@ Verified: 2026-12-11
 
 ## When to use it
 
-Construction, fit-out, MEP and civil contractors; subcontractors. Keep
-the core order in [profile order](profile-core-order.md) and apply the
-order change below. Not for developers who sell property.
+Construction, fit-out, MEP and civil contractors; subcontractors. Apply
+the order change below. Not for developers who sell property.
 
 ## Lead with capability and capacity [judgment]
 
