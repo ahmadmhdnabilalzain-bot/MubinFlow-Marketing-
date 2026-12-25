@@ -1,8 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { loadApprovals } from './lib/approvals.mjs';
+import { decideOnOrder } from './lib/approval-gate.mjs';
 import { approve } from './lib/approval-run.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 import { parseAnswer, seatAsk, taskOf } from './lib/approval-seats.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -206,3 +210,35 @@ test('4rd: the seat call checks the model and parses the answer', async () => {
     asker: 'creative-director', question: 'tone?', positions: [] }, 'd'),
   /tone\?/);
 });
+
+test('held for naming no colleague, then released: asked again, goes on',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'held-ask-'));
+    const file = path.join(dir, 'order.json');
+    const order = { orderId: 'o-1', client: 'demo', jobNumber: 'J1',
+      records: [] };
+    let remade = 0;
+    const decide = async (answers) => {
+      const r = await decideOnOrder(order, A, { matrix, agents,
+        rework: async () => { remade += 1; },
+        ask: script({ 'review:creative-director': answers }) });
+      fs.writeFileSync(file, JSON.stringify(order));
+      return r;
+    };
+    const rows = () => order.approvals.filter((x) => x.kind === 'held');
+    const lost = () => [1, 2, 3].map(() => askOf('art-guru'));
+    assert.equal((await decide(lost())).status, 'held');
+    assert.equal(rows().length, 1);
+    const release = async () => {
+      await releaseRow(file, 'J1', { matter: rows()[0].matter,
+        words: 'Ask again.', by: 'account-manager' });
+      Object.assign(order, JSON.parse(fs.readFileSync(file, 'utf8')));
+      assert.equal(rows().length, 0);
+    };
+    await release();
+    assert.equal((await decide(lost())).status, 'held');
+    assert.equal(rows().length, 1);
+    await release();
+    assert.equal((await decide([v('approve')])).status, 'signed-off');
+    assert.deepEqual([rows().length, remade], [0, 0]);
+  });

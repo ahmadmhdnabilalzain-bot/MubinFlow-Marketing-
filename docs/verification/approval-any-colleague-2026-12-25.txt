@@ -17,9 +17,10 @@ ok 12 - 4rd: the concept's maker never signs it: the director decides it
 ok 13 - 4rd: the final seat decides; three returns hold it
 ok 14 - 4rd: an unknown verdict or stance is refused
 ok 15 - 4rd: the seat call checks the model and parses the answer
-ok 16 - a return with no reason is asked again, the ask saying a reason is missing, and the second answer's words reach the maker
-ok 17 - a seat that never gives a reason: two askings, then held, nothing sent back and no talk holds its bare verdict
-ok 18 - a consulted seat that gives no reason is asked again, then held
-ok 19 - the Account Manager is told of a held matter once
-# pass 19
+ok 16 - held for naming no colleague, then released: asked again, goes on
+ok 17 - a return with no reason is asked again, the ask saying a reason is missing, and the second answer's words reach the maker
+ok 18 - a seat that never gives a reason: two askings, then held, nothing sent back and no talk holds its bare verdict
+ok 19 - a consulted seat that gives no reason is asked again, then held
+ok 20 - the Account Manager is told of a held matter once
+# pass 20
 # fail 0
