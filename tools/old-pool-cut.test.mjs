@@ -81,8 +81,8 @@ test('no image or deploy guide builds the old pool\'s search', () => {
 test('the studio image needs no transfer package to download', () => {
   const image = fs.readFileSync(path.join(ROOT,
     'engines/gpu-studio/Dockerfile'), 'utf8');
-  // the base image turns hf_transfer on; hub 1.0 no longer reads it
-  assert.match(image, /"huggingface_hub>=1\.0"/);
+  // the base image turns hf_transfer on; this hub does not read it
+  assert.match(image, /"huggingface_hub==2\.8\.0"/);
 });
 
 test('no seat holds a tool that opens the old pool', async () => {
