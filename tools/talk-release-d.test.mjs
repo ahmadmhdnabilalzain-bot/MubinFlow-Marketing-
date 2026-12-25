@@ -20,7 +20,8 @@ async function heldTalk() {
   const run = () => settle(talks, { id: 'copy-review:1',
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'the heading', answer: 'the page',
-    spent: true, rule: async () => ruled('Say the hour.', false),
+    spent: true, material: () => 'the page',
+    rule: async () => ruled('Say the hour.', false),
     have: async () => had('I have it.'),
     act: onNewWork(() => 'page', async () => {
       throw new Error('OUTAGE 529');
