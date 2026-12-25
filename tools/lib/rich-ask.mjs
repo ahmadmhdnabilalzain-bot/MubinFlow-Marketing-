@@ -4,6 +4,7 @@
 import { richProblems, KINDS } from './rich-media-record.mjs';
 import { conceptText } from './preview-prompt.mjs';
 import { received } from './talk-seat.mjs';
+import { talkProblems } from './talks.mjs';
 
 const SYSTEM = 'You are the designer of a UAE brand website. Answer with '
   + 'JSON alone.';
@@ -37,11 +38,13 @@ export async function askRich(concept, ask, chosen, kinds = KINDS,
     if (got.refusal) throw new Error(got.refusal);
     costUsd += got.costUsd;
   };
-  await received(talks, { prefix: 'direction/rich-media',
+  const had = await received(talks, { prefix: 'direction/rich-media',
     channel: 'direction', maker: 'film-editor', director: 'web-developer',
     material: () => JSON.stringify(got.richMedia), say, save,
     redo: (q, ruled) => redo(ruled ? `The ruling to follow: ${q}`
       : `The maker asks: ${q}`) });
+  const [open] = talkProblems([had]);
+  if (open) throw new Error(`the rich media are not taken on: ${open}`);
   return { richMedia: got.richMedia, costUsd };
 }
 

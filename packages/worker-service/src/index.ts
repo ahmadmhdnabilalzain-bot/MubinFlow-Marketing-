@@ -153,7 +153,7 @@ export {
 } from "./ads-replies";
 export type { ApprovedFact, ReplyFacts } from "./ads-reply-rules";
 export {
-  marketingUseMailReader, plainProblems, queueClientMessage,
+  marketingUseMailReader, plainProblems, checkClientMessage, queueClientMessage,
   type MarketingMailReader,
 } from "./client-messages";
 export { answerOpenReadBack, answerReadBack, openOrderReadBack,

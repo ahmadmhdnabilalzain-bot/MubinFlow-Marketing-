@@ -121,7 +121,8 @@ test('4k: a shot stopped by an earlier ruling is a held run too', async () => {
   const take = async () => assert.fail('a take was bought');
   await assert.rejects(shootJudged({ first: take, fresh: take, change: take,
     faceless: take, judge: take, gate, files: { filed: () => false },
-    held: (why) => heldRow({ matter: 'm', seat: 's', why, at: 'a' }) }),
+    held: (why) => heldRow({ order: 'J1', matter: 'm', seat: 's', why,
+      at: 'a' }) }),
   (e) => !!e.held && /Ruled: Hands only\./.test(e.message));
 });
 

@@ -243,3 +243,22 @@ describe("the reader's words in its talk", () => {
       .filter((x) => x.kind === "confirm")).toEqual([]);
   });
 });
+
+describe("what a reader's talk files under the reader's name", () => {
+  const bad: Script = (w, n) => w === "editor"
+    ? { verdict: "failed", words: n === 1 ? "Stiff." : "Still stiff.",
+      findings: n === 1 ? [finding()] : [] }
+    : allPass(w, n, undefined as never);
+  it("its own words; the code's labels only as events", async () => {
+    const r = await readPanel(PIECE, o(bad, { rewrite: async () =>
+      ({ lines: PIECE.lines, words: "I changed it." }) }));
+    const turns = r.talks.find((x) => x.id.endsWith(":editor"))!.turns!;
+    const said = turns.filter((x) => x.by === "arabic-editor"
+      && (x.kind === "ask" || x.kind === "again")).map((x) => x.text);
+    expect(said.slice(0, 2)).toEqual(["Stiff.", "Still stiff."]);
+    const events = turns.filter((x) => x.kind === "event")
+      .map((x) => x.text);
+    expect(events).toContain("line 1: p");
+    expect(events).toContain("verdict failed");
+  });
+});

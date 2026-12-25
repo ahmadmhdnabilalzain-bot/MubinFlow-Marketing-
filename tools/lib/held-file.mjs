@@ -32,7 +32,8 @@ export function fileHeld(file, row) {
   const order = readOrderFile(file);
   const rows = order.approvals ?? [];
   if (has(rows, row)) return;
-  writeOrderFile(file, { ...order, approvals: [...rows, rowOf(row)] });
+  const named = { ...row, order: row.order ?? order.jobNumber };
+  writeOrderFile(file, { ...order, approvals: [...rows, rowOf(named)] });
 }
 
 /** The same for the job folder `dir`, which may hold no order. */
@@ -43,6 +44,7 @@ export function fileHeldIn(dir, row) {
   const rows = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
   if (has(rows, row)) return;
+  const next = JSON.stringify([...rows, rowOf(row)], null, 1);
   fs.mkdirSync(dir, { recursive: true });
-  writeAtomic(file, `${JSON.stringify([...rows, rowOf(row)], null, 1)}\n`);
+  writeAtomic(file, `${next}\n`);
 }

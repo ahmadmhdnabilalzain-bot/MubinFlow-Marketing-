@@ -5,6 +5,8 @@ import {
   marketingAdjustmentMade, marketingAdjustmentReviewed,
   marketingAskAdjustment, marketingDoneAdjustment, MARKETING_BUILD_MAKER,
 } from "../../src/marketing";
+import { marketingBuildTalkId } from
+  "../../src/marketing/services/talks-s";
 import { buildWorld } from "./services/talk-kit-s";
 import { CLIENT } from "./services/m2a-kit";
 
@@ -60,5 +62,27 @@ describe("a round without the reviewer's pass", () => {
     const m = await marketingAdjustmentMade(w.env, { ...w.k, round: 2 },
       maker, "Fixed.");
     expect(m.ok).toBe(false);
+  });
+});
+
+describe("the reviewer's yes", () => {
+  it("is filed in its own words, the change in the maker's", async () => {
+    const w = await buildWorld();
+    const first = await marketingAdjustmentMade(w.env, w.k, maker, "Try 1.");
+    expect(first).toMatchObject({ ok: true });
+    expect(await check(w, "changes-asked")).toMatchObject({ ok: true });
+    const asked = "I made the headline larger.";
+    const yes = "The headline now reads well on a phone.";
+    await marketingAdjustmentMade(w.env, w.k, maker, asked);
+    await marketingAdjustmentReviewed(w.env, w.k, checker, "approved",
+      yes, asked);
+    const got = await w.env.store.get(CLIENT, "consult",
+      marketingBuildTalkId(CLIENT, w.k.job, w.k.round));
+    const said = got.ok ? got.record.turns : [];
+    expect(said.at(-1)).toMatchObject({ kind: "confirm", text: yes });
+    const l = await w.env.store.list(CLIENT, "job-adjustment",
+      (x) => x.round === w.k.round);
+    expect(l.ok && JSON.stringify(l.records[0]!.record)).toContain(asked);
+    expect(l.ok && JSON.stringify(l.records[0]!.record)).not.toContain(yes);
   });
 });

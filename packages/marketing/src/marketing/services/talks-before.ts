@@ -2,7 +2,9 @@
 // a confirmation. The old "answered" was never confirmed by its asker, so
 // it owes one like an open one. One that names a delivered or closed job
 // is free. One with no job number is the client's: it holds every order
-// not delivered, now or later, until asked anew and confirmed.
+// not delivered, now or later, until asked anew and confirmed; one that
+// names a seat off the roster is asked by nobody, and is settled by the
+// operations manager confirming the talk that told it.
 import {
   marketingTalkBefore, type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -14,11 +16,17 @@ export const marketingTalkAnewId = (client: string, old: string) =>
   marketingKeyedId("consult-anew", client, old);
 
 /** The job a talk names: its own, its asker's task's, or the one its
- * colleague's task was booked under. */
+ * colleague's task was booked under. That last is a source document as
+ * often as a job, so it counts only where such a job is on file. */
 async function named(ops: MarketingStoreOps, c: MarketingTalk) {
   if (c.jobNumber !== undefined) return c.jobNumber;
   const task = await ops.get(c.client, "task", c.askerTask);
-  return (task.ok ? task.record.jobNumber : undefined) ?? c.jobRef;
+  if (task.ok && task.record.jobNumber !== undefined) {
+    return task.record.jobNumber;
+  }
+  if (c.jobRef === undefined) return undefined;
+  return (await ops.get(c.client, "job", c.jobRef)).ok ? c.jobRef
+    : undefined;
 }
 
 /** Whether a job is delivered or closed. What cannot be read is not. */
@@ -37,7 +45,7 @@ export async function marketingTalkOldOwed(ops: MarketingStoreOps,
   const ids = new Set(all.map((c) => c.id));
   const owed: MarketingTalk[] = [];
   for (const c of all) {
-    if (!marketingTalkBefore(c)
+    if (!marketingTalkBefore(c) || c.settledBy !== undefined
       || ids.has(marketingTalkAnewId(c.client, c.id))) continue;
     const job = await named(ops, c);
     if (job === undefined || !await shipped(ops, c.client, job)) {
@@ -84,8 +92,10 @@ async function open(ops: MarketingStoreOps, client: string) {
  * seat gone from the roster), each with what to say of it. */
 export async function marketingTalkOldStuck(ops: MarketingStoreOps,
   all: MarketingTalk[]) {
-  const out: { talk: MarketingTalk; says: string }[] = [];
+  const out: { talk: MarketingTalk; says: string;
+    releases: boolean }[] = [];
   for (const c of all.filter(marketingTalkBefore)) {
+    if (c.settledBy !== undefined) continue;
     const anew = all.find((t) =>
       t.id === marketingTalkAnewId(c.client, c.id));
     const lost = !(await ops.get(c.client, "task", c.askerTask)).ok;
@@ -97,8 +107,11 @@ export async function marketingTalkOldStuck(ops: MarketingStoreOps,
     const why = c.was
       ? `it names ${Object.values(c.was).join(" and ")}, not on the roster`
       : `the task of ${c.asker}, which asked it, is lost`;
-    out.push({ talk: c,
-      says: `Talk ${c.id} holds delivery: ${why}. Orders: ${held}.` });
+    const releases = c.was !== undefined && job === undefined;
+    const next = releases
+      ? " Confirm with what you found and what happens now." : "";
+    out.push({ talk: c, releases,
+      says: `Talk ${c.id} holds delivery: ${why}. Orders: ${held}.${next}` });
   }
   return out;
 }

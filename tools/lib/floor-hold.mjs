@@ -31,7 +31,9 @@ function tell(a, t) {
     why: `${a.kind} ${a.subject} is held: ${why}`,
     at: new Date().toISOString() });
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `${JSON.stringify([...rows, row], null, 1)}\n`);
+  // the release opens the talk by the verdict file (talk-release.mjs)
+  fs.writeFileSync(file, `${JSON.stringify([...rows,
+    { ...row, verdict: path.resolve(a.out) }], null, 1)}\n`);
   console.log(`  ${row.why}`);
 }
 

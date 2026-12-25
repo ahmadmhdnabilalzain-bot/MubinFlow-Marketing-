@@ -6,6 +6,7 @@ import { parseDoc } from './social-layout.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { remember } from './client-dossier.mjs';
 import { received } from './talk-seat.mjs';
+import { talkProblems } from './talks.mjs';
 import { OURS, positioningForOrder }
   from './client-dossier-positioning.mjs';
 import { marketingDossierData }
@@ -95,13 +96,15 @@ export function drafter({ ask, research, model, brief, say, talks = [],
     };
     let got = await write('');
     const redo = async (asked) => { got = await write(`\n${asked}`); };
-    await received(talks, {
+    const talk = await received(talks, {
       prefix: 'stranger-buyer/positioning',
       channel: 'stranger-buyer', maker: 'copywriter',
       director: 'marketing-strategist', say, save,
       material: () => JSON.stringify(got),
       redo: (q, ruled) => redo(ruled ? `The ruling to follow: ${q}`
         : `The writer asks: ${q}`) });
+    const [open] = talkProblems([talk]);
+    if (open) throw new Error(`the profile is not taken on: ${open}`);
     return got;
   };
 }

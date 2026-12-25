@@ -61,33 +61,6 @@
     "reason":
       "a new record of the client's typed word; no talk is held on it" },
   {
-    "file": "tools/lib/social-direct.mjs",
-    "line": "await received(talksOf(c, o).talks, { channel: 'direction',",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
-    "file": "tools/lib/social-direct.mjs",
-    "line": "await received(talks, {",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
-    "file": "tools/lib/social-directions.mjs",
-    "line": "await received(talks, {",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
-    "file": "tools/lib/rich-ask.mjs",
-    "line": "await received(talks, { prefix: 'direction/rich-media',",
-    "reason":
-      "received() carries the ruling out by redo, and throws if held." },
-  {
-    "file": "tools/lib/social-buyer-profile.mjs",
-    "line": "await received(talks, {",
-    "reason":
-      "received() carries the ruling out by redo, and throws if held." },
-  {
-    "file": "tools/lib/strategy-statements.mjs",
-    "line": "await received(record.talks, {",
-    "reason":
-      "received() carries the ruling out by redo, and throws if held." },
-  {
     "file": "packages/worker-service/src/ads-talk.ts",
     "line":
       "?? { creatives: await make(), talks: [], shown: [] };",

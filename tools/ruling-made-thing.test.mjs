@@ -22,6 +22,7 @@ function world() {
   const run = () => generate(job({ kind: 'picture', madeBy: 'gateway',
     premakeConfig: openGate(), shelf: { dir, take: true } }), {
     config: config(false),
+    folder: { job: 'JOB-1' },
     model: fakeModel({ review,
       confirm: () => '{"settled":false,"words":"Still bent."}',
       adjust: () => JSON.stringify({ outcomes: [{ index: 0,
