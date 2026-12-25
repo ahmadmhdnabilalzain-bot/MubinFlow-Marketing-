@@ -38,7 +38,8 @@ function seats(maker = {}) {
         : { confirmed: true, words: 'I have it.' };
     }
     if (i.question === ORDER && maker.act) return maker.act(i);
-    return { words: i.question === ORDER ? 'Cut.' : 'Mended.' };
+    return i.question === ORDER ? { confirmed: true, words: 'Cut.' }
+      : { words: 'Mended.' };
   };
   return { ask, asked };
 }
@@ -84,6 +85,23 @@ test('4rd: the ruling\'s words go to the rework; a refusal and no new '
   assert.equal(m.orders(), 2);
   assert.equal(ruledTalk(talks).acted, undefined);
 });
+
+test('4rd: new work, but the maker says it is not done: held, not acted',
+  async () => {
+    for (const reply of [{ confirmed: false, words: 'Not as ruled.' },
+      { words: 'As you wish, in a manner of speaking.' }]) {
+      const talks = [];
+      const s = seats({ act: async () => reply });
+      const m = shop(true);
+      const r = await approve({ ...base, talks, ask: s.ask, work: m.work,
+        rework: m.rework });
+      assert.equal(r.status, 'held');
+      assert.equal(ruledTalk(talks).acted, undefined);
+      const asked = s.asked.filter((i) => i.ruling);
+      assert.equal(asked.length, 'confirmed' in reply ? 1 : 3);
+      assert.match(taskOf(asked[0], 'd'), /"confirmed"/);
+    }
+  });
 
 test('4rd: new work on the ruling acts it', async () => {
   const talks = [];

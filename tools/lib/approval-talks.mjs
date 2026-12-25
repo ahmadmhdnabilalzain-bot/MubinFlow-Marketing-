@@ -26,9 +26,6 @@ export const heldTalks = (talks, artifact) => (talks ?? []).filter((t) =>
 export const waiting = (run) => heldTalks(run.talks, run.artifact)
   .filter((t) => t.state === 'confirmed');
 
-export const orderOf = (t) => t.turns.findLast((x) => x.kind === 'ruling')
-  .text;
-
 /** A seat's reasons as one line; '' where it gave none. */
 export const said = (reasons) => (reasons ?? []).join('; ').trim();
 
@@ -134,15 +131,27 @@ export async function answerOpen(run, t) {
   await answered(run, t, await answerTo(run, t, t.turns.at(-1).text));
 }
 
-/** A ruling's words go to the rework, and only work that was not there
- * before acts on it; the maker is handed them too, for its own line. */
-export const actOn = (run, t) => step(run, t, { act: onNewWork(run.work,
-  async (order) => {
+/** A ruling's words go to the rework. It is acted only where the work
+ * is new and the maker then says so: `confirmed`, asked three times. */
+export function actOn(run, t) {
+  let done = false;
+  const act = onNewWork(run.work, async (order) => {
     await run.rework(run.artifact, [order], t.asker);
-    const r = await run.ask({ kind: 'answer', ruling: true, seat: t.to,
-      asker: t.asker, artifact: run.artifact, question: order });
-    return String(r?.words ?? '').trim();
-  }) });
+    const got = await spoken(async () => {
+      const r = await run.ask({ kind: 'answer', ruling: true, seat: t.to,
+        asker: t.asker, artifact: run.artifact, question: order });
+      const words = String(r?.words ?? '').trim();
+      return typeof r?.confirmed === 'boolean' && words
+        && { confirmed: r.confirmed, words };
+    });
+    done = got?.confirmed === true;
+    return got?.words ?? '';
+  });
+  return step(run, t, { act: Object.assign(async (order, now) => {
+    const got = await act(order, now);
+    return done ? got : { nothing: true, why: got?.why };
+  }, { counted: true }) });
+}
 
 /** A doubt or a split view handed up: the opener asks the seat above. */
 export async function handUp(run, seat, up, why) {

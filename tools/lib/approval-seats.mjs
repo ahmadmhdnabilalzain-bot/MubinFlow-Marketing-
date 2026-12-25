@@ -27,7 +27,7 @@ const TALK = {
   consult: (i) => [`${i.asker} asks you as ${i.seat}: ${i.question}`,
     CONSULT],
   answer: (i) => (i.ruling ? [`You are ${i.seat}. The ruling on ${
-    i.artifact}: ${i.question} Say what you did on it.`, SAY]
+    i.artifact}: ${i.question} Confirm what you did on it.`, HAVE_ASK]
     : [`${i.asker} is still not content and asks you as ${
       i.seat}: ${i.question}. Answer what is open.`, SAY]),
   confirm: (i) => [`You are ${i.seat}. You asked: ${i.question} The answer: `

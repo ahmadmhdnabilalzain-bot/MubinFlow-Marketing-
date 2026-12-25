@@ -9,6 +9,7 @@ import { writerGate } from './lib/arabic-talk.mjs';
 import { confirmBrief } from './lib/brief-arabic-talk.mjs';
 import { confirmArabic } from './lib/site-arabic-confirm.mjs';
 import { confirmEdits } from './lib/site-legal-talk.mjs';
+import { reopen } from './lib/talk-ruling.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ar-bind-'));
 const no = (id) => JSON.stringify({ settled: false, words: 'Not meant.',
@@ -94,11 +95,16 @@ const legalRun = (o, ctx = { order: {}, cacheDir: tmp() }) => {
   return confirmEdits(ctx, {}, [change], (c, to) => to.startsWith('يحفظ'));
 };
 
-test('legal: an unconfirmed ruling proposes nothing, and a later run '
-  + 'takes the same talk up', async () => {
+test('legal: a refused ruling proposes nothing and holds the talk until '
+  + 'it is reopened', async () => {
   const ctx = { order: {}, cacheDir: tmp() };
   await assert.rejects(legalRun({ stands: true, confirmed: false }, ctx),
     /not confirmed/);
+  const steps = [];
+  await assert.rejects(legalRun({ stands: true, confirmed: true, steps },
+    ctx), /not confirmed/);
+  assert.ok(!steps.some((s) => s.startsWith('talk-')), 'a held talk asks');
+  ctx.order.talks[0] = reopen(ctx.order.talks[0], 'Ask them again.');
   const out = await legalRun({ stands: true, confirmed: true }, ctx);
   assert.equal(out[0].to, change.to);
   assert.equal(ctx.order.talks.length, 1);
