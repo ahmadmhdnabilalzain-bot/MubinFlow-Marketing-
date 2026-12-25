@@ -5,10 +5,13 @@ database and queue, the ads preview door with its ad maker and claim
 checks, the onboarding chat, the tool host and the host walk. Stood in:
 the words of the writer, the reader, the watch and the three seats.
 
-The walk was a temporary test file, not kept. Not walked (covered by
-`ads-talk.test.ts` and `talk-channels.test.ts`): three rounds of the ads
-talk and its ruling. Not walked at all: a payment made in a later period
-than the chat.
+The walk was a temporary test file, not kept. The ad-reading part is as
+first filed. The intake-watch part was walked again: through the real
+service tick and queue worker, both payment gates on, 40 days after the
+chat, never paid, with no scope stored. Kept as a test:
+`packages/host-prod/tests/talk-before-payment.test.ts`. Not walked (covered
+by `ads-talk.test.ts` and `talk-channels.test.ts`): three rounds of the ads
+talk and its ruling.
 
 ## ad-reading
 
@@ -26,8 +29,11 @@ talk demo-bakery-2026-12-21-31d/ad/cr-meta: confirmed
 
 ## intake-watch
 
-The ruling is an agent run, so it waits until the period is paid. The
-walk records the payment half way. Until then the talk holds delivery.
+The one ruling and each side's one confirm run before payment (the owner's
+order: no matter between agents stays open). Those turns get the talk's
+tools and local reads only. Nothing else runs unpaid. One task stays
+`queued`: the answer task of the round the chat answered itself; it is not
+run, and the talk and gate do not count it.
 
 ```text
 WATCH reads: Where are you based? pass
@@ -40,33 +46,28 @@ after chat talk watch-o1-1: open
   account-manager ask: it asks again
   client-onboarding answer: Where are you based?
   account-manager again: it asks again
-after chat gate: not delivered: 1 talk(s) not confirmed: watch-o1-1 (account-
-    manager with client-onboarding, job not told, waits for managing-director)
-walk 0 ran client-onboarding client-brief done | stopped: it ran and the step
-    is still open | stopped: payment: 2026-12-01-31d is not paid (no approved
-    plan); the unit waits for payment
-walk 1 stopped: it waits | stopped: it waits
-walk 2 stopped: it waits | stopped: it waits
-walk 3 stopped: it waits | stopped: it waits
-unpaid talk watch-o1-1: open
-  account-manager ask: it asks again
-  client-onboarding answer: Where are you based?
-  account-manager again: it asks again
-unpaid gate: not delivered: 1 talk(s) not confirmed: watch-o1-1 (account-
-    manager with client-onboarding, job not told, waits for managing-director)
-payment recorded: yes
+after chat gate: not delivered: 1 talk(s) not confirmed: watch-o1-1
+    (account-manager with client-onboarding, job not told, waits for
+    managing-director)
   the seat called consult_answer
+tick 0 on 2027-01-16 | ran 0 | walks 1 | no scope stored for demo-bakery
+    2027-01-16-1d: the walk waits
   the seat called talk_close
+tick 1 on 2027-01-16 | ran 0 | walks 1 | no scope stored for demo-bakery
+    2027-01-16-1d: the walk waits
   the seat called talk_close
-walk 4 ran managing-director consult done | ran account-manager consult done |
-    ran client-onboarding consult done
-walk 5
-after walk talk watch-o1-1: confirmed
+tick 2 on 2027-01-16 | ran 0 | walks 1 | no scope stored for demo-bakery
+    2027-01-16-1d: the walk waits
+task account-manager consult loop-talk-turn 2026-12-01-31d done
+task managing-director consult loop-talk-turn 2026-12-01-31d done
+task client-onboarding consult loop-talk-turn 2026-12-01-31d queued
+task client-onboarding consult loop-talk-turn 2026-12-01-31d done
+after service talk watch-o1-1: confirmed
   account-manager ask: it asks again
   client-onboarding answer: Where are you based?
   account-manager again: it asks again
   managing-director ruling: Ask it once, plainly.
   account-manager confirm: Taken.
   client-onboarding confirm: Taken.
-after walk gate: open
+after service gate: open
 ```
