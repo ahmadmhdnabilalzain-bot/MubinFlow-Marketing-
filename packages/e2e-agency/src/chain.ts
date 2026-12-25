@@ -13,6 +13,7 @@ import { answerAll } from "./answers";
 import { CLIENT } from "./client";
 import { runGate } from "./gate";
 import { decisionsOf, type DecisionList } from "./decisions";
+import { completeList } from "../../signup/tests/list-kit";
 import { recordedSession, type Probe, type Probed } from "./recorded";
 import { movingClock } from "./clock";
 import { Trace } from "./trace";
@@ -52,6 +53,10 @@ export async function open(probes: Probe[], heard: Probed[]) {
     gate: runGate(() => store) });
   if (!o.ok) throw new Error(`the pilot did not open: ${o.message}`);
   store = o.pilot.ports.store;
+  // the client has answered both lists plan approval asks for (5dp)
+  for (const s of ["organic-social", "paid-social"]) {
+    await completeList(store, CLIENT, "nuqta-o1", s);
+  }
   return { p: o.pilot, folder, clock };
 }
 

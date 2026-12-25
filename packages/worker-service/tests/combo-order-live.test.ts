@@ -9,6 +9,8 @@ import { marketingIntakeChat } from "../../marketing/src/marketing";
 import {
   DIFFERENCE, NEEDS, POSITION_ANSWERS, POSITIONING,
 } from "../../marketing/tests/marketing/services/intake-positioning-fixture";
+import { allOf } from
+  "../../marketing/tests/marketing/services/intake-chat-kit";
 import { pgRecords } from "../../host-prod/src/kv";
 import { jobsEnv } from "../../host-prod/src/runner-steps";
 import {
@@ -55,7 +57,7 @@ const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
   { field: "goal", value: "Win trust and look premium" },
   { field: "whyUs", value: "Baked the same morning" },
   { field: "feel", value: "warm, friendly, a little playful" },
-  { field: "names", value: NAME },
+  { field: "names", value: NAME }, { field: "legalName", value: NAME },
   { field: "usages", value: "Shop sign, boxes, Instagram" },
   { field: "language", value: "English and Arabic" },
   { field: "approver", value: "Noor approves within a day" },
@@ -72,7 +74,7 @@ async function logoForm(w: World, client: string, order: string) {
   const turns = [{ say: "What do you do?" }, { say: "Which feelings?",
     sector: FOOD }, { say: "Where will the logo be used?" },
   { say: `We deliver: ${LIST.join(", ")}. ${DIFFERENCE}. Shall I send?`,
-    floor: FLOOR, positioning: POSITIONING,
+    floor: allOf("logo-identity", FLOOR), positioning: POSITIONING,
     brief: [{ heading: "The business", text: "A home bakery in Dubai." }],
     deliverables: LIST, benchmarks: [], sector: FOOD,
     assets: { copy: false, photos: false, logo: false },

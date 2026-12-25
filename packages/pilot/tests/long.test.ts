@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { drive, type Stop } from "../src/driver";
 import { openPilot } from "../src/host";
 import { readEntered } from "../src/ledger";
+import { completeList } from "../../signup/tests/list-kit";
 import {
-  ROOT, answerAll, decisionsOf, scripted, tempRun, pinnedClock }
+  CLIENT, ROOT, answerAll, decisionsOf, scripted, tempRun, pinnedClock }
   from "./kit";
 
 describe("a long walk", () => {
@@ -12,6 +13,10 @@ describe("a long walk", () => {
     const o = await openPilot({ folder, root: ROOT,
       clock: pinnedClock(), session: scripted() });
     if (!o.ok) throw new Error(o.message);
+    // the client has answered both lists plan approval asks for (5dp)
+    for (const s of ["organic-social", "paid-social"]) {
+      await completeList(o.pilot.ports.store, CLIENT, "long-o1", s);
+    }
     let have = decisionsOf().decisions;
     let stop: Stop | undefined;
     let rounds = 0;
