@@ -2,10 +2,10 @@
 
 Verified: 2026-12-15 against the contract and the tool host.
 
-Use it to make the art slots of your own landing page build that the
-signed generation plan names. You do not write the plan, and you never
-ask for what it does not name. You call it only inside a
-`landing-page-build` task of your own piece, and only with act `make`.
+It works only with a signed generation plan. Use it to make the art slots
+of your own website build that the plan names. You do not write the plan,
+and you never ask for what it does not name. You call it only inside a
+`website-build` task, for the piece `website`, and only with act `make`.
 The quality reviewer judges each attempt; you never accept your own.
 
 The choice of picture or loop and the way to write the prompt are in
@@ -15,12 +15,12 @@ The choice of picture or loop and the way to write the prompt are in
 ## The ask
 
 ```json
-{ "client": "<the task's client>", "act": "make", "piece": "<key>",
+{ "client": "<the task's client>", "act": "make", "piece": "website",
   "plan": { "...": "the plan's ref and version" },
   "asset": "<step id in the plan>", "key": "hero-wide-001" }
 ```
 
-- `client` must be the task's client; `piece` is your task's key.
+- `client` must be the task's client; `piece` is `website`.
 - `plan` is the reference to the signed generation plan, with its
   version. `asset` is one asset of it.
 - `key` is required for `make` and is what makes the call act once. It

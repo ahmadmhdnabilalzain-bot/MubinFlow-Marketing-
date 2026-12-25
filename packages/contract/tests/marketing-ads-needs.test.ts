@@ -35,11 +35,12 @@ describe("what a platform needs before a client pays", () => {
     }
   });
   it("refuses a wrong shape or a no", () => {
-    for (const [field, bad] of [["snapchat-profile", "abc"],
+    const wrong = [["snapchat-profile", "abc"],
       ["linkedin-page", "my page"], ["linkedin-admin", "no"],
       ["reddit-pixel", "no"], ["reddit-profile", "maybe"],
-    ["meta-page", "no"], ["tiktok-identity", "no"], ["x-payment", "no"]]
-      as const) {
+      ["meta-page", "no"], ["tiktok-identity", "no"],
+      ["x-payment", "no"]] as const;
+    for (const [field, bad] of wrong) {
       const p = ADS_NEEDS.find((n) => n.field === field)!.platform;
       expect(why(form([p], { accounts: { ...OK, [field]: bad } })), field)
         .toContain("accounts");

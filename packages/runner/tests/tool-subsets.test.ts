@@ -75,8 +75,8 @@ describe("the table", () => {
     expect(AGENTS).toEqual([...AGENT_IDS].sort());
   });
   it("keeps the contract's order, the same on every call", () => {
-    const a = names("web-developer", "landing-page-build", "start");
-    expect(a).toEqual(names("web-developer", "landing-page-build", "start"));
+    const a = names("web-developer", "website-build", "start");
+    expect(a).toEqual(names("web-developer", "website-build", "start"));
     expect(a).toEqual(Object.keys(RULES).filter((n) => a.includes(n)));
     const j = (x: string[]) => JSON.stringify(sessionTools(
       FILES.get("web-developer")!, x));
@@ -113,7 +113,7 @@ describe("every lifecycle artifact", () => {
     + "has an outward class", () => {
     const rel = releasedArtifacts(ROOT);
     const out = outwardRoles(ROOT);
-    expect(rel.size).toBeGreaterThan(30);
+    expect(rel.size).toBeGreaterThanOrEqual(30);
     expect(out.has("account-manager") && out.has("web-developer")).toBe(true);
     expect(out.has("copywriter") || out.has("film-editor")).toBe(false);
     for (const a of ARTS) for (const k of ["start", "submit"]) {

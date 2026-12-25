@@ -14,7 +14,8 @@ worker.
 
 ## Technique
 
-Photography comes from `media_make` against a signed generation plan.
+Photography comes from `media_make`, which works only with a signed
+generation plan.
 3D comes from `media_render` with route `shot`. The host picks the
 model and the engine, checks the plan's money and attempts first, and
 keeps every attempt. Your work is the brief, the prompt and the
@@ -53,8 +54,8 @@ The real path, step by step:
    picture as an asset of kind `picture` with the setting
    `need: site-imagery` (that setting sends it to Nano Banana 3, and so
    does `need: people`). You do not write the plan yourself.
-3. Inside your landing page build task, call `media_make` with
-   `act: make` for an asset of that plan, for your own piece only. You
+3. Inside your website build task, call `media_make` with
+   `act: make` for an asset of that plan, for the piece `website`. You
    never judge: the quality reviewer judges each attempt.
 4. Read the answer. A refusal names its reason: plan, money, attempt
    or route. Report it; do not work round it.

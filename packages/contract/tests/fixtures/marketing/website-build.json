@@ -126,6 +126,19 @@
     "whatIsLeft": [
       "Arabic 404 page text waits for the copywriter.",
       "Final image weights wait for website-visuals v2."
-    ]
+    ],
+    "grade": {
+      "level": "weekend",
+      "premium": false,
+      "authored3d": []
+    },
+    "reviewLoop": {
+      "notApplicable": {
+        "$lines": [
+          "weekend grade, not premium; no scroll films",
+          "were reviewed."
+        ]
+      }
+    }
   }
 }

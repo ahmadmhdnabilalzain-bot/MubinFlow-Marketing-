@@ -151,7 +151,7 @@
         {
           "id": "D4",
           "deliverable": "Quote form",
-          "artifactId": "landing-page-build",
+          "artifactId": "website-build",
           "due": "2027-01-27",
           "state": "queued"
         },
@@ -318,7 +318,7 @@
         },
         {
           "id": "T16",
-          "task": "landing-page-build",
+          "task": "website-build",
           "owner": "web-developer",
           "days": 5,
           "class": "build"

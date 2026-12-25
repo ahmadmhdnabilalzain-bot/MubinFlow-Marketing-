@@ -1,5 +1,5 @@
 // media_render in `model` mode: a GLB from a shot, for the web
-// developer's landing page build. Counts and limits come from the
+// developer's website build. Counts and limits come from the
 // exporter's facts; nothing is trusted that the file does not carry.
 import { MARKETING_LOOP_GUARD } from
   "../../../src/marketing/services/loop-guards";

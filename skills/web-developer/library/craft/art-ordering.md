@@ -49,13 +49,13 @@ Generated art is called "made", never "photographed" (see
 
 ## Pictures, loops and textures: `media_make`
 
-Everything here sits under your landing page build task, as
+Everything here sits under your website build task, as
 [GPU studio](gpu-studio.md) explains.
 
-Generated pictures need a signed generation plan. For a web page that
-plan is opened when the signed landing page spec declares
-`piece-is-generated` on its first screen. If the spec lacks it, ask for a
-revised spec from whoever signed it; do not order the pictures.
+It works only with a signed generation plan for the piece `website`.
+Nothing starts that plan for a website order: with no signed plan, order
+no picture here and report it. A website's own pictures come through
+`website-visuals`.
 
 Which picture goes to which model, by case:
 
