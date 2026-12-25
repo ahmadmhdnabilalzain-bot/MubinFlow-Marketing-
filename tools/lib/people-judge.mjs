@@ -124,32 +124,36 @@ export async function judgePeople({ bytes, ask, models, cut = cropsOf,
   const craft = craftFor({ work: 'picture-judge', people: true });
   const ref = reference ? [{ name: 'accepted-person.png',
     bytes: reference.bytes }] : [];
-  const a = json((await ask({ channel: 'people-judge',
+  const { text } = await ask({ channel: 'people-judge',
     step: 'judge', model: models.judge,
     task: `${craft.text}\n\n${question}${asks({ reference, age, scene })}${
       AGE_ASK}`,
-    files: [{ name: 'frame.png', bytes }, ...crops, ...ref] })).text);
+    files: [{ name: 'frame.png', bytes }, ...crops, ...ref] });
+  const a = json(text);
   if (typeof a.believed !== 'boolean') throw unreadable('the judge gave '
     + 'no verdict');
   const tells = a.tells ?? [];
   const underage = !adultsSeen(a);
+  const own = a.change
+    || tells.map((t) => `${t.where}: ${t.tell}`).join('; ');
+  // `change` steers the remake; `said` is what a talk may quote
   return { believed: a.believed && !underage, tells, crops: crops.length,
-    youngest: a.youngest ?? null, underage,
-    change: underage ? ADULTS : a.change
-      || tells.map((t) => `${t.where}: ${t.tell}`).join('; ') };
+    youngest: a.youngest ?? null, underage, said: own || text,
+    change: underage ? ADULTS : own };
 }
 
 /** The age look alone, for a picture that asked for nobody. */
 export async function lookAge({ bytes, ask, model }) {
   for (let n = 0; n < 3; n += 1) {
     try {
-      const a = json((await ask({ channel: 'people-judge', step: 'age', model,
+      const { text } = await ask({ channel: 'people-judge', step: 'age', model,
         task: `Look at the whole picture, edges and background too.${AGE_ASK
           .replace(' Also give', ' Give').replace(' in the same object', '')
         } Answer one JSON object only: {"youngest":0}.`,
-        files: [{ name: 'frame.png', bytes }] })).text);
+        files: [{ name: 'frame.png', bytes }] });
+      const a = json(text);
       if (a.youngest !== undefined) return { youngest: a.youngest,
-        ok: adultsSeen(a) };
+        ok: adultsSeen(a), said: text };
     } catch (e) { if (!e.unreadable) throw e; }
   }
   return { youngest: null, ok: false };

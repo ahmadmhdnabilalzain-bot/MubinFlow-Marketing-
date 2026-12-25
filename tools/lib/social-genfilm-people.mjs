@@ -50,9 +50,11 @@ export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
   const got = await judged((f) => described(watch, f), file);
   if (got.youngest === 'nobody') return { believed: true };
   const a = await judged((s) => verdict(ask, model, s), got.seen);
-  if (!adultsSeen(got)) return { believed: false, change: ADULTS };
-  return { believed: a.believed, change: a.change || (a.tells ?? [])
-    .map((t) => `${t.where}: ${t.tell}`).join('; ') };
+  const own = a.change || (a.tells ?? [])
+    .map((t) => `${t.where}: ${t.tell}`).join('; ');
+  const said = own || JSON.stringify(a);
+  if (!adultsSeen(got)) return { believed: false, change: ADULTS, said };
+  return { believed: a.believed, change: own, said };
 };
 
 /** The real viewer and judge seat of an order. */

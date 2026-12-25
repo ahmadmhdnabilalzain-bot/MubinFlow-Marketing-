@@ -8,7 +8,7 @@ import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
 import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar, talkFor,
   talksAt, talksUnder } from './talk-seats.mjs';
-import { settle, talkProblems } from './talks.mjs';
+import { LATER, settle, talkProblems } from './talks.mjs';
 
 const JUDGE = 'quality-reviewer';
 const MAKER = 'generation-specialist';
@@ -45,10 +45,16 @@ export function peopleTalks({ job, dir, ask }) {
       const { id, open } = talkFor(store.talks, idOf(key), version);
       if (verdict.believed && !open) return;
       const file = `take ${key}`;
+      // no readable answer leaves no words: the talk opens on that fact
+      const unsaid = !verdict.believed && !verdict.said;
       await settleSoFar(store.talks, { fact: filedAs(version, file),
-        ...spec(id, open ? undefined : verdict.change),
-        read: async (t) => (verdict.believed ? seats.reread(t)
-          : { settled: false, words: verdict.change }),
+        ...spec(id, open ? undefined : verdict.said),
+        ...unsaid && { event: 'opener',
+          about: 'The judge gave no readable answer.' },
+        read: async (t) => {
+          if (verdict.believed) return seats.reread(t);
+          return unsaid ? LATER : { settled: false, words: verdict.said };
+        },
         again: laterAnswer(version, file) });
     },
     async replaced({ key, by }) {

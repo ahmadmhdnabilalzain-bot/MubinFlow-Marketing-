@@ -128,7 +128,7 @@ test('the faceless picture is written and judged as faceless', async () => {
   const d = door(dir, [], { judge: async (_b, more) => {
     seen.push(more);
     return { believed: /No face was to be shown/.test(more.question ?? '')
-      || !!more.question, change: 'x' }; } });
+      || !!more.question, change: 'x', said: 'x' }; } });
   await d.person(HIM);
   const got = await d.edit({ prompt: 'He weighs dates', ratio: '4:5',
     character: HIM });
