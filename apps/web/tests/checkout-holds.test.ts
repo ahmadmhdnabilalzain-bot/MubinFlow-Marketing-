@@ -20,9 +20,9 @@ afterAll(async () => { await w?.kit.close(); });
 const ticked = () => {
   const f = new FormData();
   for (const [k, v] of Object.entries({ platform: "meta",
-    "meta-page": "yes",
+    "meta-page": "yes", "account-meta": "act_1",
     goal: "awareness", emirate: "dubai", language: "english",
-    budget: "5000", tier: "" })) f.append(k, v);
+    budget: "5000" })) f.append(k, v);
   return f;
 };
 

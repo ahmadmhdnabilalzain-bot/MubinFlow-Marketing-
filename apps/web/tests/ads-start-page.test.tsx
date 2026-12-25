@@ -46,6 +46,15 @@ describe("the ads form page", () => {
       expect((await page(["google"])).includes('name="meta-page"'))
         .toBe(false);
     });
+  it("says whose ad account runs the ads, and where to make one",
+    async () => {
+      const html = await page(["tiktok", "x"]);
+      expect(html).toContain("your own ad account on each platform");
+      expect(html).toContain("ads.tiktok.com");
+      expect(html).toContain("ads.x.com");
+      expect(html).not.toContain("ads.reddit.com");
+      expect(html).not.toContain("leave empty if you have none");
+    });
   it("says Google's ad is a search ad that promises no sale", async () => {
     const html = await page(["google"]);
     expect(html).toContain("search ad that sends people to your page");

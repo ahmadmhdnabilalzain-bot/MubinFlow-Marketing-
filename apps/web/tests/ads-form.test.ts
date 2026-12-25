@@ -77,6 +77,12 @@ describe("the server action", () => {
     expect(r.adBudget).toEqual({ monthlyAed: 6000, paidTo: "platforms" });
     expect(r.emirates).toEqual(["dubai", "abu-dhabi"]);
   });
+  it("says at once what the payment still waits for", async () => {
+    await world();
+    const to = await run(form());
+    expect(to).toContain("saved=1");
+    expect(to).toContain("why=");
+  });
   it("keeps one record when the form is saved again", async () => {
     const s = await world();
     await run(form()); await run(form({ goal: "awareness" }));

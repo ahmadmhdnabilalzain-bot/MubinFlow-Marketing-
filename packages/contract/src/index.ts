@@ -5,6 +5,7 @@ export * from "./marketing-ad-spend";
 export * from "./marketing-ads-form";
 export * from "./marketing-ads-goals";
 export * from "./marketing-ads-media";
+export * from "./marketing-ads-account";
 export * from "./marketing-ads-needs";
 export * from "./marketing-agent-words";
 export * from "./marketing-alternatives";

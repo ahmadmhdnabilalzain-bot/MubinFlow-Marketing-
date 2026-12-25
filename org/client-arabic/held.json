@@ -186,6 +186,18 @@
    "needs.youtube-own.help": [
     "Answer yes only if you own it, or have the right to use ",
     "everything in it in an advert."
+   ],
+   "accountBox": [
+    "Your ad account here: its number or link"
+   ],
+   "accountOwn": [
+    "Ads run on your own ad account on each platform you ",
+    "tick, and you pay the platform from it. Make the account",
+    " first, in dirhams and Dubai time where asked. We send ",
+    "you a link to connect it, and never ask for a password."
+   ],
+   "accountMake": [
+    "No account yet? Make one at"
    ]
   },
   "app-logo": {

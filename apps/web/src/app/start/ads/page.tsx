@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import {
+  ADS_ACCOUNT_AT,
   ADS_ACCOUNT_MINIMUM_NOTE, ADS_EMIRATES, ADS_GOALS, ADS_LANGUAGES,
   ADS_MEDIA, ADS_NEEDS,
   ADS_PLATFORMS,
@@ -24,7 +25,12 @@ const en = {
   saved: "Saved. We have your ads form.",
   error: "The form could not be saved.",
   platforms: "Where should we advertise?",
-  account: "Your ad account (leave empty if you have none)",
+  accountBox: "Your ad account here: its number or link",
+  accountOwn: "Ads run on your own ad account on each platform you tick, "
+    + "and you pay the platform from it. Make the account first, in "
+    + "dirhams and Dubai time where asked. We send you a link to connect "
+    + "it, and never ask for a password.",
+  accountMake: "No account yet? Make one at",
   goal: "What do you want most?",
   emirates: "Which emirates should the ads reach?",
   language: "Ad language",
@@ -96,12 +102,15 @@ export default async function AdsForm({ searchParams }:
   return <Frame title={w.title} lead={w.lead}>
     {q.saved ? <p role="status" className="app-t-small">{w.saved}</p>
       : null}
+    {q.saved && q.why ? <p role="alert" dir="auto" className="app-t-small">
+      {signedWords(was("why"), was("sig"))}</p> : null}
     {q.error ? <p role="alert" dir="auto" className="app-t-small">
       {w.error} {signedWords(was("why"), was("sig"))}</p> : null}
     <Card><form action={saveAdsForm} className="flex flex-col gap-5">
       <input type="hidden" name="order" value={q.order ?? ""} />
       <AdFiles base={BASE_PATH} w={w} logo={ready.has("youtube")} />
       <fieldset className="grid gap-3"><legend>{w.platforms}</legend>
+        <p className="app-t-small m-0">{w.accountOwn}</p>
         {ADS_PLATFORMS.map((p) => <div key={p}
           className="group/p grid gap-1">
           <label className={box}><input type="checkbox" name="platform"
@@ -112,8 +121,11 @@ export default async function AdsForm({ searchParams }:
             </span>}</label>
           <input name={`account-${p}`} dir="ltr" className={input}
             defaultValue={was(`account-${p}`)}
-            placeholder={w.account} aria-label={`${w.platform[p]}: `
-            + w.account} />
+            placeholder={w.accountBox} aria-label={`${w.platform[p]}: `
+            + w.accountBox} />
+          {ready.has(p) ? <p className="app-t-small m-0 hidden
+            group-has-[[name=platform]:checked]/p:block">{w.accountMake}{" "}
+            <bdi dir="ltr">{ADS_ACCOUNT_AT[p]}</bdi></p> : null}
           {p === "google" && ready.has(p)
             ? <p className="app-t-small m-0">{w.googleNote}</p> : null}
           {ready.has(p) ? <Needs platform={p} w={w} was={was} /> : null}

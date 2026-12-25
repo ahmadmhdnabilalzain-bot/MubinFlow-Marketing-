@@ -9,8 +9,8 @@ import { giveAdFiles, giveWebsite } from "./ads-files-kit";
 import { CLIENT, freshDb, host } from "./kit";
 
 const UUID = "0f8fad5b-d9cb-469f-a165-70867728950e";
-const fields = (platforms: string[]) => ({
-  platforms: platforms.map((platform) => ({ platform, adAccount: null })),
+const fields = (platforms: string[], adAccount: string | null = "1") => ({
+  platforms: platforms.map((platform) => ({ platform, adAccount })),
   goal: "visits", emirates: ["dubai"], languages: ["english"],
   monthlyAdBudgetAed: 9000,
   accounts: { "snapchat-profile": UUID, "linkedin-page": "107655573",
@@ -47,6 +47,14 @@ describe("the till and our connections", () => {
     await giveAdFiles(h, CLIENT);
     expect(await adsFormGate(h).readyToPay(CLIENT, ORDER))
       .toBeUndefined();
+  });
+  it("waits for an ad account, naming the platform", async () => {
+    const { h, forms } = await world(true);
+    await forms.save(CLIENT, "o-1", fields(["snapchat"], null));
+    await giveWebsite(h, CLIENT);
+    await giveAdFiles(h, CLIENT);
+    expect(await adsFormGate(h).readyToPay(CLIENT, ORDER))
+      .toContain("Snapchat (make one at ads.snapchat.com)");
   });
   it("refuses with the Zernio connector off", async () => {
     for (const p of ["meta", "tiktok", "snapchat", "linkedin", "x"]) {

@@ -11,6 +11,9 @@ type Saved = { ok: true } | { ok: false; code: string; why: string };
 type Store = { save(client: string, order: string, fields: unknown):
   Promise<Saved> };
 const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
+type Till = { adsFormGate(h: unknown): { readyToPay(client: string,
+  o: { id: string; service: string }): Promise<string | undefined> } };
+const ADS_TILL = "../../../../packages/host-prod/src/ads-checkout.ts";
 
 /** The most characters of typed words an address carries safely. */
 const CARRIED = 6000;
@@ -64,5 +67,9 @@ export async function saveAdsForm(form: FormData) {
   const r = await m.adsFormStore(prod.db, prod.time.iso).save(seat.client,
     order, marketingAdsFormFields(form));
   if (!r.ok) return back({ error: r.code, why: r.why }, true);
-  return back({ saved: "1" });
+  // what the till would refuse is said now, while the form is open
+  const till = await loadServer<Till>(ADS_TILL);
+  const wait = await till.adsFormGate(prod).readyToPay(seat.client,
+    { id: order, service: "paid-social" });
+  return back({ saved: "1", ...(wait ? { why: wait } : {}) });
 }

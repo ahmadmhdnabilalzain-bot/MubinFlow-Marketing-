@@ -88,11 +88,12 @@ async function newClientWorld(platform: string, website?: string,
   goal = "awareness", own: [string, string][] = []) {
   const f = new FormData();
   for (const [k, v] of [["platform", platform], ...own, ["meta-page", "yes"],
+    [`account-${platform}`, "1001"],
     ["tiktok-identity", "yes"], ["snapchat-profile", UUID],
     ["linkedin-page", "107655573"], ["linkedin-admin", "yes"],
     ["reddit-pixel", "yes"], ["reddit-profile", "yes"], ["x-payment", "yes"],
     ["goal", goal], ["emirate", "dubai"], ["language", "english"],
-    ["budget", "9000"], ["tier", ""]] as const) f.append(k, v);
+    ["budget", "9000"]] as const) f.append(k, v);
   const saved = await adsFormStore(h.db, h.time.iso).save(CLIENT,
     `o-${platform}-${goal}`, marketingAdsFormFields(f));
   expect(saved).toMatchObject({ ok: true });

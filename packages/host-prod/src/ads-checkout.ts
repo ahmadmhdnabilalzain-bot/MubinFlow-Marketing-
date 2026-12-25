@@ -6,6 +6,7 @@
 // form asks today (a Meta goal with no destination) is not carried: the
 // client is asked to fill it.
 import {
+  adsAccountRefusal,
   adsBudgetRefusal, adsGoalRefusal, adsMediaRefusal, adsNeedsRefusal,
   adsNameRefusal, adsOffRefusal,
   adsSiteRefusal,
@@ -38,6 +39,19 @@ export const adsBuildable = async (h: ProdHost):
 Promise<ReadonlySet<string>> =>
   new Set(Object.keys((await adsDoorsOf(h)).ports.writers));
 
+/** The platforms this client has already linked an ads account on. A
+ * door that cannot be read links none: the client types the number. */
+async function linkedOn(h: ProdHost, client: string, order: string) {
+  try {
+    const all = await (await adsDoorsOf(h)).ports.accounts
+      .linked(client, order);
+    return all.filter((a) => a.owned).map((a) => a.platform as string);
+  } catch (e) {
+    console.warn(`linked ads accounts could not be read: ${String(e)}`);
+    return [];
+  }
+}
+
 /** The sign-up flow's two hooks for the ads service. */
 export function adsFormGate(h: ProdHost) {
   const forms = adsFormStore(h.db, h.time.iso);
@@ -56,7 +70,9 @@ export function adsFormGate(h: ProdHost) {
         ?? adsOffRefusal(on, await adsBuildable(h))
         ?? adsSiteRefusal(on, f.goal, own.site)
         ?? adsNameRefusal(on, own.name)
-        ?? adsMediaRefusal(on, await clientAssets(h).files(client));
+        ?? adsMediaRefusal(on, await clientAssets(h).files(client))
+        ?? adsAccountRefusal(f.platforms,
+          await linkedOn(h, client, o.id));
     },
     opened: async (client: string, o: Opened): Promise<void> => {
       if (o.service !== ADS_SERVICE || await forms.read(o.id)) return;

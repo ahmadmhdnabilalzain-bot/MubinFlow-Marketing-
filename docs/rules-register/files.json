@@ -15603,7 +15603,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 36,
+   "rules": 37,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
