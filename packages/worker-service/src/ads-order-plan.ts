@@ -85,6 +85,8 @@ export async function plan(r: AdsRun): Promise<AdsGo> {
   }
   const next = makePlan(r.order, r.cfg.form, r.s.linked, start, r.at,
     no + 1);
+  // before anything of the old plan is put aside
+  await setBids(r, next);
   const same = (x: AdsPlatform) => {
     const a = old.platforms.find((p) => p.platform === x);
     const b = next.platforms.find((p) => p.platform === x);
@@ -115,7 +117,6 @@ export async function plan(r: AdsRun): Promise<AdsGo> {
   }
   delete r.s.link; delete r.s.moneyAsked; delete r.s.money;
   delete r.s.held.money;
-  await setBids(r, next);
   r.s.plan = next; r.s.planNo = no + 1;
   replanned(r.s, r.at);
   return "next";

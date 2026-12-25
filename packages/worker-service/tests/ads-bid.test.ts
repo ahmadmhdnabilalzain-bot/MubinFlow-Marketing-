@@ -15,7 +15,8 @@ const plan = (): AdsPlan => ({ id: "o-plan1", monthlyAed: 3000,
     { platform: "meta", adAccountId: "b", dailyAed: 19, days: 30,
       totalAed: 570 }] });
 const run = (bid?: unknown) => ({ client: "c", order: "o",
-  cfg: { form: { goal: "visits" } }, p: bid ? { bid } : {} }) as never;
+  cfg: { form: { goal: "visits" } }, p: bid ? { bid } : {},
+  s: {}, e: { ports: {} } }) as never;
 
 describe("the click cap of an ads plan", () => {
   it("is asked for YouTube alone and kept with its reason", async () => {
