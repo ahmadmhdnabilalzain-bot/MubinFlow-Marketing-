@@ -352,13 +352,13 @@ const returnsTo = (order, n) => {
   return steps;
 };
 
-test('4rd: after two returns the seat above signs; no person is asked',
+test('4rd: after three returns the seat above signs; no person is asked',
   async () => {
     const w = await withRead('escalate');
     const order = read(w.file);
-    const steps = [...returnsTo(order, 2),
-      submits(briefInput(order, 'for-review', 3, [fixed('s2-1')])),
-      signs('demo-bakery', 'client-brief', 'pass', 3, ['s2-1']),
+    const steps = [...returnsTo(order, 3),
+      submits(briefInput(order, 'for-review', 4, [fixed('s3-1')])),
+      signs('demo-bakery', 'client-brief', 'pass', 4, ['s3-1']),
       // the seat above signed: the signer who returned it confirms
       says('{"settled":true,"words":"my points are met"}')];
     const b = await run('make', w.file, 'client-brief', w.o,
@@ -369,7 +369,7 @@ test('4rd: after two returns the seat above signs; no person is asked',
       && r.kind === 'sign-off');
     assert.deepEqual(recs.map((r) => `${r.role}:${r.verdict}`), [
       'account-manager:changes-asked', 'account-manager:changes-asked',
-      'managing-director:approved']);
+      'account-manager:changes-asked', 'managing-director:approved']);
     assert.ok(recs.every((r) => r.decidedBy === r.role));
     assert.deepEqual(o.approvals.map((e) => e.kind === 'escalation'
       ? `escalation ${e.from}>${e.to}` : `${e.kind} ${e.seat}`),
@@ -384,9 +384,9 @@ test('4rd: the final seat returning it holds the document, filed with '
   + 'no record and no person asked', async () => {
   const w = await withRead('limit');
   const order = read(w.file);
-  const steps = [...returnsTo(order, 2),
-    submits(briefInput(order, 'for-review', 3, [fixed('s2-1')])),
-    signs('demo-bakery', 'client-brief', 'return', 3)];
+  const steps = [...returnsTo(order, 3),
+    submits(briefInput(order, 'for-review', 4, [fixed('s3-1')])),
+    signs('demo-bakery', 'client-brief', 'return', 4)];
   const b = await run('make', w.file, 'client-brief', w.o,
     inOrder(...steps));
   assert.equal(b.code, 1);

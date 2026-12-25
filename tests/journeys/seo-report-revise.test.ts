@@ -36,8 +36,7 @@ import {
   confirmBrief, payAndStart, SECRET, signUp, world, type World,
 } from "./world";
 
-const RULES = { seat: "performance-lead", escalateTo: "creative-director",
-  maxReturns: 2 };
+const RULES = { seat: "performance-lead", escalateTo: "creative-director" };
 const REPORT = "Month report. تقرير الشهر.";
 
 const say = (l: string) => {
