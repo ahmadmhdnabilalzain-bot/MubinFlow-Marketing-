@@ -15,10 +15,6 @@ const SHORT = new RegExp([
   'also say in one sentence',
 ].join('|'), 'i');
 
-// open on another worker's branch: its row dies when that branch lands
-const OPEN = { 'gen-loop-talk.mjs': 'w-talks-c2',
-  'build-talk.mjs': 'w-talks-web' };
-
 /** The file's own words: split strings joined, comments dropped. */
 const said = (text) => text.replace(/^\s*(\/\/|\/\*\*|\*).*$/gm, '')
   .replace(/['`]\s*\+\s*['`]/g, '');
@@ -29,7 +25,7 @@ test('no ask in tools/lib wants a short message', () => {
     .filter((f) => f.endsWith('.mjs') && !f.endsWith('testkit.mjs'))
     .filter((f) => SHORT.test(said(fs.readFileSync(new URL(f, dir),
       'utf8'))));
-  assert.deepEqual(found.sort(), Object.keys(OPEN).sort());
+  assert.deepEqual(found, []);
 });
 
 test('holds() gives every point of the kind, from the one file', () => {
