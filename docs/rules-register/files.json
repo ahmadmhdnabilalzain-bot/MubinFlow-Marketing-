@@ -55432,36 +55432,6 @@
    ]
   },
   {
-   "id": "skills/copywriter/library/g2/long-vs-short-copy.md",
-   "rules": 3,
-   "kinds": "website social-content seo-geo",
-   "words": [
-    "you must decide. The rule is not length, it is how much ",
-    "the reader ⏎ adjectives, never conditions."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/copywriter/library/g2/long-vs-short-copy.md",
-   "rules": 3,
-   "kinds": "website social-content seo-geo",
-   "words": [
-    "you must decide. The rule is not length, it is how much ",
-    "the reader ⏎ adjectives, never conditions."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/copywriter/library/g2/message-house.md",
    "rules": 3,
    "kinds": "website social-content seo-geo",
@@ -67838,38 +67808,6 @@
     "chat bubbles). Design sticky parts so they never cover the ",
     "focus. ⏎ - 3.3.7 Redundant Entry, A: do not make people ",
     "retype what they gave"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/graphic-designer/library/d13/print-inks-and-pdfx.md",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "Ask the printer whether it traps in the RIP; if it does, ",
-    "do not ⏎ - Trap: a white text object set to overprint ",
-    "disappears. Never"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/graphic-designer/library/d13/print-inks-and-pdfx.md",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "Ask the printer whether it traps in the RIP; if it does, ",
-    "do not ⏎ - Trap: a white text object set to overprint ",
-    "disappears. Never"
    ],
    "check": "review",
    "reasonKey": "guidance",
