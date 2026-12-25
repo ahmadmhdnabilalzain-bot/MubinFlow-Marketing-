@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { MAIN } from './exam-floors.mjs';
+import { unnamed, unnamedWhy } from './lib/floors-doc.mjs';
 
 const DIR = 'docs/verification';
 const git = (a) => execFileSync('git', a, { encoding: 'utf8',
@@ -66,39 +67,45 @@ export function reasoned() {
   const moved = moves();
   const by = deleters();
   const to = steps();
+  const seen = new Map();
   return gonePages().map((file) => {
     const pack = file.split('/')[1];
+    const n = (seen.get(pack) ?? 0) + 1;
+    seen.set(pack, n);
     const move = moved.get(file);
     // paired by content (git's rename detection)
-    if (move) return { file, pack, tier: 'moved',
-      why: `moved or renamed: ${short(move.to)} (${move.alike}% alike)` };
+    if (move) return { file, pack, n, tier: 'moved',
+      why: `moved or renamed: ${unnamed(short(move.to), n)} (${
+        move.alike}% alike)` };
     const { commit, last } = removal(file, by, to);
     if (last !== file && fs.existsSync(last)) {
-      const why = `moved or renamed: ${short(last)}`;
-      return { file, pack, tier: 'moved', why };
+      const why = `moved or renamed: ${unnamed(short(last), n)}`;
+      return { file, pack, n, tier: 'moved', why };
     }
     const r = reasons[commit];
     if (!r) throw new Error(`no reason: ${file} ${commit}`);
     const agent = fs.existsSync(`skills/${pack}`) ? ''
-      : `agent gone (${pack}); `;
-    return { file, pack, tier: r[0],
-      why: `${agent}${r.slice(1).join(' ')} (${commit})` };
+      : `gone with its agent (${pack}); `;
+    return { file, pack, n, tier: r[0], why: unnamedWhy(
+      `${agent}${r.slice(1).join(' ')} (${commit})`, pack, n) };
   });
 }
 
 async function write() {
-  const { parts, section, wrap } = await import('./lib/floors-doc.mjs');
+  const { parts, section, wrap, UNNAMED } = await import(
+    './lib/floors-doc.mjs');
   const rows = reasoned();
   const names = (list) => [...new Set(list.map((r) => r.pack))].sort()
     .map((pack) => {
       const mine = list.filter((r) => r.pack === pack);
-      return section(`${pack}: ${mine.length}`, mine.map((r) => ({
-        id: short(r.file).split('/').slice(1).join('/'), why: r.why })));
+      return section(`${unnamed(pack)}: ${mine.length}`, mine.map((r) => ({
+        id: unnamed(short(r.file).split('/').slice(1).join('/'), r.n),
+        why: r.why })));
     });
   const ask = rows.filter((r) => r.tier === 'ask');
   const emit = (stem, title, list) => parts(names(list)).map((text, i) => {
     fs.writeFileSync(`${DIR}/${stem}-${i + 1}.md`,
-      `# ${title}, part ${i + 1}\n\n${text}`);
+      `# ${title}, part ${i + 1}\n\n${UNNAMED}\n\n${text}`);
     return `${stem}-${i + 1}.md`;
   });
   const first = emit('pages-gone-ask', 'Pages the lead must rule on', ask);
