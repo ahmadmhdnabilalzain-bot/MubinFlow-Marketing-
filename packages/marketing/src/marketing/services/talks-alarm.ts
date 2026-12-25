@@ -16,7 +16,6 @@ import {
 } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingTalkFollow } from "./talks";
-import { marketingToldCut } from "./told-cut";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
@@ -48,8 +47,8 @@ async function open(tx: Tx, a: MarketingAlarm, at: string) {
   const t = marketingTalkOpen({ id, client: a.client,
     channel: "escalation", opener: "account-manager",
     to: "operations-manager",
-    question: marketingToldCut(
-      `${marketingAlarmKey(a)}: ${a.figures}`, 400),
+    question: `${marketingAlarmKey(a)}: ${a.figures} The client sees it `
+      + `in these words: "${a.clientWords}"`,
     jobNumber: a.jobNumber }, at);
   const w = await tx.create(a.client, "consult", t);
   return w.ok ? null : marketingRefuse("store-failed", w.message);
@@ -93,7 +92,7 @@ export async function marketingTalkStuck(store: MarketingStore,
     if (period === undefined) return marketingOk({});
     const t = marketingTalkOpen({ id, client, channel: "escalation",
       opener: "account-manager", to: "operations-manager",
-      question: marketingToldCut(says, 400), jobNumber: at.jobNumber },
+      question: says, jobNumber: at.jobNumber },
     at.now);
     const w = await tx.create(client, "consult", t);
     const got = await tx.get(client, "consult", id);

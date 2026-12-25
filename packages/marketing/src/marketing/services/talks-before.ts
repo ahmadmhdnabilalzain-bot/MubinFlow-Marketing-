@@ -8,6 +8,7 @@ import {
 } from "@payroll/engine/marketing";
 import { type MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingQuoted } from "./orchestrator-todo";
 
 /** The id of the talk that asks an old question anew. */
 export const marketingTalkAnewId = (client: string, old: string) =>
@@ -97,8 +98,12 @@ export async function marketingTalkOldStuck(ops: MarketingStoreOps,
     const why = c.was
       ? `it names ${Object.values(c.was).join(" and ")}, not on the roster`
       : `the task of ${c.asker}, which asked it, is lost`;
-    out.push({ talk: c,
-      says: `Talk ${c.id} holds delivery: ${why}. Orders: ${held}.` });
+    // the whole matter goes up: what was asked and answered, as data
+    const said = ` ${c.asker} asked ${c.to}: ${marketingQuoted(c.question)}.`
+      + (c.answer === undefined ? " No answer was given."
+        : ` The answer: ${marketingQuoted(c.answer)}.`);
+    out.push({ talk: c, says: `Talk ${c.id} holds delivery: ${why}. `
+      + `Orders: ${held}.${said}` });
   }
   return out;
 }

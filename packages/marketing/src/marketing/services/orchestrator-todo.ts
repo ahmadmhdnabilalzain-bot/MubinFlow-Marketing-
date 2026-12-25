@@ -116,13 +116,6 @@ export function marketingTodoOf(s: MarketingStep,
   return marketingFitTodo(first, lessons + own + items + asked + notes);
 }
 
-/** The `todo` of a task made by an escalation: a reason from the closed
- * list, and nothing the escalating agent wrote. */
-export function marketingEscalationTodo(reason: string): string {
-  return `A matter was escalated to you. Reason: ${reason}. Read the `
-    + "document it refers to; no words of the other agent are here.";
-}
-
 /** The `todo` of a consult task: fixed words, then the colleague's
  * question and options, quoted as data. */
 export function marketingConsultTodo(asker: string, id: string,

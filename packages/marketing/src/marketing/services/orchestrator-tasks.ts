@@ -1,5 +1,6 @@
 // The task of a step: made once, run once, and never run again when
 // the step stayed open after its run.
+import { marketingEventTodo } from "./hand-up";
 import {
   marketingVisualKindOf,
   type MarketingAgentId,
@@ -125,7 +126,8 @@ export async function marketingEnsureTask(store: MarketingStore,
       return decide(tx, client, got.record, got.version,
         Math.max(0, runs.records.length - given), retries, now);
     }
-    const figures = await marketingFigureTodo(tx, client, s);
+    const figures = await marketingFigureTodo(tx, client, s)
+      ?? await marketingEventTodo(tx, client, s);
     const sector = sectorOf(s, v);
     const built = builtFrom(s, v);
     const todo = figures ?? marketingTodoOf(s, openItems(s, v),

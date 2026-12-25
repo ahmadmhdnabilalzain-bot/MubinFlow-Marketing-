@@ -11,7 +11,10 @@ import {
 } from "../ports";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingPlatformsOf } from "./toolhost-leaders";
-import { marketingEscalationTodo } from "./orchestrator-todo";
+import {
+  marketingHandUpTodo, marketingOnlyPointer, marketingOtherSides,
+  marketingPiece,
+} from "./hand-up";
 import { refusal } from "./toolhost-refusal";
 import { marketingEffortBook } from "./effort";
 import { marketingTalksLeftBy } from "./talks-take-up";
@@ -146,13 +149,18 @@ async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
   if (i.to === "person" || !now.ok) {
     return marketingToolNo("store-failed", "no clock");
   }
-  // Only a reference and a reason from the closed list: the escalating
-  // agent's own words are never put where another agent reads its task.
-  const todo = marketingEscalationTodo(i.reason) + ` Answer with a `
-    + `\`consult_answer\` (consult "${key}"): your decision.`;
+  const said = [{ by: run.agent, words: i.summary },
+    ...await marketingOtherSides(ports.store, run.client, run.task.id,
+      i.ref)];
+  const todo = marketingHandUpTodo({ said, talk: key,
+    happened: `Reason: ${i.reason}.`,
+    piece: marketingPiece(env.run.task, i.ref),
+    way: `Answer with a \`consult_answer\` (consult "${key}"), then `
+      + "close this task with `task_update`." });
   const talk = marketingTalkOpen({ id: key, client: run.client,
     channel: "escalation", opener: run.agent, to: i.to,
-    question: `Escalated: ${i.reason}.`, askerTask: run.task.id,
+    question: `Escalated: ${i.reason}. ${i.summary}`,
+    askerTask: run.task.id,
     consultTask: key, jobNumber: run.task.jobNumber }, now.instant);
   const r = await ports.store.transaction(run.client, async (tx) => {
     const job = run.task.jobNumber;
@@ -231,6 +239,10 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
   }
   if (i.to === env.run.agent) {
     return marketingToolNo("bad-input", "you cannot escalate to yourself");
+  }
+  if (marketingOnlyPointer(i.summary)) {
+    return marketingToolNo("bad-input", "say what happened, on which piece "
+      + "and what you ask: a pointer to a document alone is not a matter");
   }
   const asked = await askedField(env, i);
   if (asked !== null) {
