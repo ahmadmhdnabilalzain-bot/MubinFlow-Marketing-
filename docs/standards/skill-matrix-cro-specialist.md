@@ -173,15 +173,14 @@ Built: 0 rows. Partly built: 8. Not built: 1. Rows: 9.
   are counted.
 - Proof task: add a WhatsApp tap and a call tap to a fixture page and count
   both.
-- Measured by: connect-whatsapp tests; a browser test.
+- Measured by: a browser test.
 - Pass line: both routes reach the client; both are counted once (2 of 2); the
   form route still works.
 - Taught in: `playbooks/forms-and-lead-flows.md`,
   `frameworks/calls-to-action.md`, `uae.md` (WhatsApp).
 - State: partly built
-- Backed by: packages/connect-whatsapp/package.json,
-  skills/cro-specialist/playbooks/forms-and-lead-flows.md
-- Gap: the connector exists; no page component and no count check. Size S.
+- Backed by: skills/cro-specialist/playbooks/forms-and-lead-flows.md
+- Gap: no page component and no count check. Size S.
 
 ### C08. Lead quality and speed to lead
 

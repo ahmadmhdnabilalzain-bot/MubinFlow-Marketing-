@@ -662,43 +662,43 @@
  "segments": {
   "website/studies": {
    "files": 2694,
-   "bytes": 15086289
+   "bytes": 15086187
   },
   "logo-and-identity/studies": {
    "files": 2176,
-   "bytes": 10941746
+   "bytes": 10941644
   },
   "social-content/studies": {
    "files": 2431,
-   "bytes": 12536097
+   "bytes": 12535995
   },
   "social-campaigns/studies": {
    "files": 2531,
-   "bytes": 13067422
+   "bytes": 13067320
   },
   "website/craft": {
    "files": 1636,
-   "bytes": 10628796
+   "bytes": 10628194
   },
   "logo-and-identity/craft": {
    "files": 859,
-   "bytes": 5812726
+   "bytes": 5812291
   },
   "social-content/craft": {
    "files": 1536,
-   "bytes": 10100316
+   "bytes": 10097788
   },
   "seo-geo/craft": {
    "files": 899,
-   "bytes": 6235587
+   "bytes": 6234878
   },
   "social-campaigns/craft": {
    "files": 1536,
-   "bytes": 10175282
+   "bytes": 10171324
   },
   "ugc-photo-video/craft": {
    "files": 1453,
-   "bytes": 9863147
+   "bytes": 9861474
   },
   "website/order-steps": {
    "files": 58,
@@ -730,11 +730,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 897,
-   "bytes": 5179128
+   "bytes": 5179026
   },
   "seo-geo/studies": {
    "files": 748,
-   "bytes": 4245822
+   "bytes": 4245720
   },
   "social-content/rules": {
    "files": 33,
@@ -11766,9 +11766,9 @@
     "skill-matrix-account-manager.md": [
      "Skill matrix: the account manager",
      "Version 2, 2026-12-11 (round 58: \"Taught in\"...",
-     "c88a657a33b90d1c",
+     "03e310328624b9d8",
      "craft",
-     14453
+     14237
     ],
     "skill-matrix-app.md": [
      "Skill matrix: the app itself",
@@ -11808,9 +11808,9 @@
     "skill-matrix-community.md": [
      "Skill matrix: the social media manager",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "25a1f4f53a08638d",
+     "a20d1be828f13b4a",
      "craft",
-     18091
+     17786
     ],
     "skill-matrix-compositing.md": [
      "Skill matrix: the film editor",
@@ -11829,9 +11829,9 @@
     "skill-matrix-costing.md": [
      "Skill matrix: the project manager",
      "Version 2, 2026-12-11 (round 58 finishing pass).",
-     "7a789d7137f1ec4a",
+     "a008d1ec3f499f28",
      "craft",
-     13114
+     13023
     ],
     "skill-matrix-creative-director.md": [
      "Skill matrix: the creative director",
@@ -11843,9 +11843,9 @@
     "skill-matrix-cro-specialist.md": [
      "Skill matrix: the CRO specialist",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "8093f2bde006be7e",
+     "e474f8f9e16db4c9",
      "craft",
-     10068
+     9980
     ],
     "skill-matrix-film-editor.md": [
      "Skill matrix: the film editor",
@@ -11885,23 +11885,23 @@
     "skill-matrix-managing-director.md": [
      "Skill matrix: the managing director",
      "Version 2, 2026-12-11 (round 58: a Taught in fi...",
-     "29e68ee4ebcef024",
+     "4a9cdf53a357f4dd",
      "craft",
-     11685
+     11557
     ],
     "skill-matrix-marketing-analyst.md": [
      "Skill matrix: the marketing analyst",
      "Version 2 (round 58: a Taught in field per row;...",
-     "9614d16a5dd3edbd",
+     "ed93129119cc7109",
      "craft",
-     21936
+     21662
     ],
     "skill-matrix-marketing-strategist.md": [
      "Skill matrix: the marketing strategist",
      "Version 2, 2026-12-11 (round 58 finishing pass)...",
-     "e8082d52a2783e73",
+     "79c1d1227c713dfe",
      "craft",
-     23813
+     22025
     ],
     "skill-matrix-operations-manager.md": [
      "Skill matrix: the operations manager",
@@ -11913,16 +11913,16 @@
     "skill-matrix-performance-lead.md": [
      "Skill matrix: the performance lead",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "78852c90fe8b6135",
+     "de560e9e4cfcead1",
      "craft",
-     20856
+     20808
     ],
     "skill-matrix-ppc-specialist.md": [
      "Skill matrix: the PPC specialist",
      "Version 2, 2026-12-11 (round 58: a Taught in fi...",
-     "9d1c9cc8be01c3f1",
+     "145ae8cc1fcfab6d",
      "craft",
-     21479
+     20066
     ],
     "skill-matrix-project-manager.md": [
      "Skill matrix: the project manager",
@@ -11955,9 +11955,9 @@
     "skill-matrix-sound-design.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "127650f1a02aebe0",
+     "345a69346140c31d",
      "craft",
-     20876
+     19638
     ],
     "skill-matrix-trends.md": [
      "Skill matrix: the social media manager",
@@ -11969,9 +11969,9 @@
     "skill-matrix-web.md": [
      "Skill matrix: the web developer",
      "Version 3, 2026-12-11 (round 56: a Taught in fi...",
-     "d12d824dc8937d6a",
+     "b0ab1653e52b9b20",
      "craft",
-     35026
+     34947
     ],
     "talk-rules.md": [
      "Rules that bind a reply to a client",
@@ -12167,9 +12167,9 @@
      "agency-recommendation-rimal.md": [
       "What the agency recommends (`agency-recommendat...",
       "outside, with every part of the agency, and rea...",
-      "6037a8abf596a46f",
+      "d92c9ef02443129e",
       "studies",
-      7872
+      7770
      ],
      "client-update-sahaab.md": [
       "Weekly client update and meeting notes (`client...",

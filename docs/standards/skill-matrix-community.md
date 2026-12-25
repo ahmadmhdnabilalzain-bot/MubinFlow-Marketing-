@@ -213,12 +213,10 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - Gap: no trial. `packages/connect-whatsapp` can still send templates to a
   list; no service we sell uses it.
 
-### CM09. Community rules and advocate programme
+### CM09. Community rules
 
-- Mastery: house rules people can follow, enforced the same way for everyone,
-  and a small set of real advocates who help.
-- Proof task: write the rules for a fixture client and run the review checklist;
-  list five advocates with a plan for each.
+- Mastery: house rules people can follow, enforced the same way for everyone.
+- Proof task: write the rules for a fixture client and run the review checklist.
 - Measured by: the community-rules checklist and a second model reader.
   Reference: published community guidelines of Reddit, Discord and Mumsnet,
   technique only.
@@ -227,15 +225,13 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
   or more.
 - State: partly built
 - Taught in: templates/community-rules.md, playbooks/write-community-rules.md,
-  checklists/community-rules-review.md, playbooks/run-an-advocate-programme.md,
+  checklists/community-rules-review.md,
   playbooks/warm-up-and-follow-through.md, examples/community-rules-daleel.md,
   frameworks/building-a-brand-community.md
 - Backed by: skills/community/templates/community-rules.md,
   skills/community/checklists/community-rules-review.md,
-  skills/community/playbooks/run-an-advocate-programme.md,
   skills/community/examples/community-rules-rimal.md
-- Gap: no two-reader agreement trial; advocate results never measured. The
-  advocate plan is advice; UGC creators are held (4so).
+- Gap: no two-reader agreement trial.
 
 ### CM10. Out-of-hours and night cover
 

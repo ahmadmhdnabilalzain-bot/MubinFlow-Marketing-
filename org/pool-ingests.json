@@ -50970,43 +50970,6 @@
    "prefixChanged": []
   },
   {
-   "file":
-    "skills/account-manager/examples/field-work-and-reshoot-mina-grill.md",
-   "sha": "7939cd719072047b",
-   "service": "website",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 126,
-    "4": 24,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 8,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 126,
-    "4": 24,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 8,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
    "file": "skills/account-manager/examples/motion-choice.md",
    "sha": "abcda89f0dfd882d",
    "service": "website",
@@ -52922,43 +52885,6 @@
   {
    "file": "skills/account-manager/playbooks/present-strategy.md",
    "sha": "3efb69e2005e142c",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 126,
-    "4": 24,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 8,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 126,
-    "4": 24,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 8,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file":
-    "skills/account-manager/playbooks/present-the-plan-and-field-work.md",
-   "sha": "11495f1070382819",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -137593,43 +137519,6 @@
    "prefixChanged": []
   },
   {
-   "file":
-    "skills/social-media-manager/library/f3/facebook-groups-and-events.md",
-   "sha": "00a22a6e14e6c9bd",
-   "service": "social-content",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 126,
-    "4": 24,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 8,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 126,
-    "4": 24,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 8,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
    "file": "skills/social-media-manager/library/f3/humour-and-memes.md",
    "sha": "91b949bcab70ee39",
    "service": "social-content",
@@ -137812,43 +137701,6 @@
   {
    "file": "skills/social-media-manager/library/j2/budget-split.md",
    "sha": "330d70ae17f91907",
-   "service": "social-content",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 126,
-    "4": 24,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 8,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 126,
-    "4": 24,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 8,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file":
-    "skills/social-media-manager/library/j2/creator-deal-hayat-clinic.md",
-   "sha": "505332786e954f7d",
    "service": "social-content",
    "segment": "studies",
    "date": "2026-12-24",
@@ -138178,43 +138030,6 @@
   {
    "file": "skills/social-media-manager/library/m6/insights-catalogue.md",
    "sha": "57c3131789e40921",
-   "service": "social-content",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 126,
-    "4": 24,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 8,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 126,
-    "4": 24,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 8,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file":
-    "skills/social-media-manager/library/m6/live-settings-and-encoders.md",
-   "sha": "a9ba8393326d19cb",
    "service": "social-content",
    "segment": "studies",
    "date": "2026-12-24",
@@ -267691,43 +267506,6 @@
    "prefixChanged": []
   },
   {
-   "file":
-    "skills/account-manager/examples/field-work-and-reshoot-mina-grill.md",
-   "sha": "27afa75f1735f871",
-   "service": "website",
-   "segment": "studies",
-   "date": "2026-12-25",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 135,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 0,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 135,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 0,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
    "file": "skills/account-manager/frameworks/estimate-and-phase.md",
    "sha": "271065b8ac502fc3",
    "service": "website",
@@ -267845,43 +267623,6 @@
    "sha": "94c78006ac76e4e9",
    "service": "website",
    "segment": "studies",
-   "date": "2026-12-25",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 135,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 0,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 135,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 0,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file":
-    "skills/account-manager/playbooks/present-the-plan-and-field-work.md",
-   "sha": "e292c256fbefa2d7",
-   "service": "website",
-   "segment": "craft",
    "date": "2026-12-25",
    "before": {
     "1": 0,

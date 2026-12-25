@@ -7295,7 +7295,7 @@
   },
   {
    "id": "evals/marketing-analyst/questions-bar.md",
-   "rules": 5,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "An agent must answer each from the pack alone. ⏎ Expected: ",

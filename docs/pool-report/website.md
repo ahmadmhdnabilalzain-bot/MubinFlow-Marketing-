@@ -21,17 +21,17 @@ token is counted as four characters unless a line says it was measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 5900 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 5896 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4789 sources, 27525 KB.
+4789 sources, 27524 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 270 KB |
-| craft | 1636 | 10380 KB |
+| craft | 1636 | 10379 KB |
 | taste | 91 | 276 KB |
 | studies | 2694 | 14733 KB |
 | review-bar | 278 | 1459 KB |

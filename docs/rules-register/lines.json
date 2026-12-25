@@ -25955,9 +25955,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-account-manager.md:219",
+   "id": "docs/standards/skill-matrix-account-manager.md:217",
    "file": "docs/standards/skill-matrix-account-manager.md",
-   "line": 219,
+   "line": 217,
    "words": [
     "the client's window; never a budget, a plan, a non-piece ",
     "or a"
@@ -25969,9 +25969,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-account-manager.md:241",
+   "id": "docs/standards/skill-matrix-account-manager.md:239",
    "file": "docs/standards/skill-matrix-account-manager.md",
-   "line": 241,
+   "line": 239,
    "words": [
     "paid charge never changes state; an invoice at day 15 ",
     "opens an"
@@ -26885,25 +26885,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community.md:237",
+   "id": "docs/standards/skill-matrix-community.md:275",
    "file": "docs/standards/skill-matrix-community.md",
-   "line": 237,
-   "words": [
-    "- Gap: no two-reader agreement trial; advocate results ",
-    "never measured. The"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-community.md:279",
-   "file": "docs/standards/skill-matrix-community.md",
-   "line": 279,
+   "line": 275,
    "words": [
     "uses, answers each once, and never answers one it did not ",
     "list."
@@ -26917,9 +26901,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community.md:306",
+   "id": "docs/standards/skill-matrix-community.md:302",
    "file": "docs/standards/skill-matrix-community.md",
-   "line": 306,
+   "line": 302,
    "words": [
     "- Pass line: at least 19 of 20 routed right; every ",
     "Latin-letter Arabic message"
@@ -28309,7 +28293,7 @@
    "file": "docs/standards/skill-matrix-managing-director.md",
    "line": 87,
    "words": [
-    "or reshapes a bad pitch; never writes free strategy."
+    "or reshapes a bad enquiry; never writes free strategy."
    ],
    "kinds": "all",
    "check": "review",
@@ -28637,9 +28621,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:139",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:138",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 139,
+   "line": 138,
    "words": [
     "from costs per result, and refuses a budget too small to ",
     "reach one."
@@ -28653,9 +28637,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:144",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:143",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 144,
+   "line": 143,
    "words": [
     "refuses a range out of order, a nought cost and a rate ",
     "above one."
@@ -28669,9 +28653,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:298",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:297",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 298,
+   "line": 297,
    "words": [
     "says ahead, on the path or behind, with the reason, never ",
     "counting a missing"
@@ -28685,9 +28669,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:324",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:323",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 324,
+   "line": 323,
    "words": [
     "- Pass line: a failed run is recorded as failed and never ",
     "as absent; each"
@@ -28952,9 +28936,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-performance-lead.md:335",
+   "id": "docs/standards/skill-matrix-performance-lead.md:334",
    "file": "docs/standards/skill-matrix-performance-lead.md",
-   "line": 335,
+   "line": 334,
    "words": [
     "given is never 0; the key stays out of every message."
    ],
@@ -29030,9 +29014,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:335",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:310",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 335,
+   "line": 310,
    "words": [
     "- Pass line: at least 2 of 3 comparison runs rate the ",
     "agent's plan equal or"
@@ -29046,11 +29030,26 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:336",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:311",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 336,
+   "line": 311,
    "words": [
     "better on at least 4 of 6 stated criteria."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:324",
+   "file": "docs/standards/skill-matrix-ppc-specialist.md",
+   "line": 324,
+   "words": [
+    "the client's account and refuses anything it may not read."
    ],
    "kinds": "all",
    "check": "review",
@@ -29065,21 +29064,6 @@
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
    "line": 349,
    "words": [
-    "the client's account and refuses anything it may not read."
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:374",
-   "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 374,
-   "words": [
     "missing figure is never 0; the key stays out of every ",
     "message."
    ],
@@ -29092,9 +29076,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:411",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:386",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 411,
+   "line": 386,
    "words": [
     "- Proof task: measure a fixture file against a delivery ",
     "profile and refuse one"
@@ -29759,9 +29743,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-design.md:210",
+   "id": "docs/standards/skill-matrix-sound-design.md:209",
    "file": "docs/standards/skill-matrix-sound-design.md",
-   "line": 210,
+   "line": 209,
    "words": [
     "sound never explains a gap in the picture."
    ],
@@ -29772,9 +29756,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-design.md:246",
+   "id": "docs/standards/skill-matrix-sound-design.md:245",
    "file": "docs/standards/skill-matrix-sound-design.md",
-   "line": 246,
+   "line": 245,
    "words": [
     "- Pass line: noise floor falls by at least 6 dB; 0 ",
     "repaired takes"
@@ -29786,12 +29770,26 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-design.md:290",
+   "id": "docs/standards/skill-matrix-sound-design.md:289",
    "file": "docs/standards/skill-matrix-sound-design.md",
-   "line": 290,
+   "line": 289,
    "words": [
     "- Gap: no code refuses a clone with no consent; knowledge ",
     "only."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:294",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 294,
+   "words": [
+    "rows did not hold: script timing, radio and streaming ",
+    "spots, what must"
    ],
    "kinds": "all",
    "check": "code",
@@ -29804,20 +29802,6 @@
    "file": "docs/standards/skill-matrix-sound-design.md",
    "line": 295,
    "words": [
-    "rows did not hold: script timing, radio and streaming ",
-    "spots, what must"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/pool-fix-soc.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-sound-design.md:296",
-   "file": "docs/standards/skill-matrix-sound-design.md",
-   "line": 296,
-   "words": [
     "never be put under an advertisement, a client's sound ",
     "identity, the"
    ],
@@ -29828,11 +29812,11 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-design.md:344",
+   "id": "docs/standards/skill-matrix-sound-design.md:319",
    "file": "docs/standards/skill-matrix-sound-design.md",
-   "line": 344,
+   "line": 319,
    "words": [
-    "### S15. Sound that must not go under an advertisement"
+    "### S14. Sound that must not go under an advertisement"
    ],
    "kinds": "all",
    "check": "code",
@@ -30234,9 +30218,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:522",
+   "id": "docs/standards/skill-matrix-web.md:521",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 522,
+   "line": 521,
    "words": [
     "- Pass line: ours scores above the other on at least two ",
     "of three briefs and"
@@ -30250,9 +30234,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:584",
+   "id": "docs/standards/skill-matrix-web.md:583",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 584,
+   "line": 583,
    "words": [
     "- Taught in: frameworks/security-basics.md, ",
     "frameworks/never-ship-may-bend.md"
@@ -30266,9 +30250,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:605",
+   "id": "docs/standards/skill-matrix-web.md:604",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 605,
+   "line": 604,
    "words": [
     "Arabic is never scored (a reader model must read it)."
    ],
@@ -30281,9 +30265,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:644",
+   "id": "docs/standards/skill-matrix-web.md:643",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 644,
+   "line": 643,
    "words": [
     "- Mastery: small motion that confirms an action, never ",
     "blocks, and is off for"
@@ -36450,9 +36434,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:60520",
+   "id": "org/pool-ingests.json:60446",
    "file": "org/pool-ingests.json",
-   "line": 60520,
+   "line": 60446,
    "words": [
     "\"file\": ",
     "\"skills/business-kit/frameworks/what-we-never-state.md\","
@@ -36464,9 +36448,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:148768",
+   "id": "org/pool-ingests.json:148583",
    "file": "org/pool-ingests.json",
-   "line": 148768,
+   "line": 148583,
    "words": [
     "\"file\": ",
     "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
@@ -36478,9 +36462,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:157684",
+   "id": "org/pool-ingests.json:157499",
    "file": "org/pool-ingests.json",
-   "line": 157684,
+   "line": 157499,
    "words": [
     "\"file\": ",
     "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
@@ -36492,9 +36476,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:169868",
+   "id": "org/pool-ingests.json:169683",
    "file": "org/pool-ingests.json",
-   "line": 169868,
+   "line": 169683,
    "words": [
     "\"file\": \"skills/media-generation/never-in-a-request.md\","
    ],
@@ -36505,9 +36489,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:186488",
+   "id": "org/pool-ingests.json:186303",
    "file": "org/pool-ingests.json",
-   "line": 186488,
+   "line": 186303,
    "words": [
     "\"file\": ",
     "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
@@ -36519,9 +36503,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:246792",
+   "id": "org/pool-ingests.json:246607",
    "file": "org/pool-ingests.json",
-   "line": 246792,
+   "line": 246607,
    "words": [
     "\"file\": \"skills/media-generation/never-in-a-request.md\","
    ],
@@ -36532,9 +36516,9 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:268529",
+   "id": "org/pool-ingests.json:268270",
    "file": "org/pool-ingests.json",
-   "line": 268529,
+   "line": 268270,
    "words": [
     "\"file\": ",
     "\"skills/business-kit/frameworks/what-we-never-state.md\","

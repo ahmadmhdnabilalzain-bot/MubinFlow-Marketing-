@@ -35,7 +35,7 @@ adverts (4vi) and creator campaigns (4so) are not sold: advice only.
 
 ## Summary of state
 
-Built: 4 rows. Partly built: 15. Not built: 1. Rows: 20.
+Built: 4 rows. Partly built: 13. Not built: 1. Rows: 18.
 
 ## Rows
 
@@ -102,7 +102,6 @@ Built: 4 rows. Partly built: 15. Not built: 1. Rows: 20.
   packages/engine/tests/marketing/taste-lint.test.ts,
   packages/reader-panel/src/panel.ts, packages/reader-panel/tests/panel.test.ts
 - Taught in: skills/marketing-strategist/playbooks/positioning-messaging.md,
-  skills/marketing-strategist/playbooks/naming.md,
   skills/marketing-strategist/frameworks/motivation-and-message.md,
   skills/marketing-strategist/frameworks/behavioural-science.md,
   skills/marketing-strategist/playbooks/win-plan.md
@@ -357,40 +356,7 @@ Built: 4 rows. Partly built: 15. Not built: 1. Rows: 20.
   no checker. A request for another country is declined and passed to the
   account manager.
 
-### MS15. Creators and partnerships
-
-- Mastery: plans a creator programme with fit, fee, rights and a stated way to
-  measure it.
-- Proof task: write the rimal creator programme with a shortlist rule and a
-  test.
-- Measured by: the eval sheets and review checks, scored by automated readers.
-- Pass line: every fee and rate is labelled measured, benchmarked or assumed;
-  no creator is contacted.
-- State: partly built
-- Backed by: skills/marketing-strategist/checklists/review-checks.md
-- Taught in: skills/marketing-strategist/frameworks/creator-programme.md,
-  skills/marketing-strategist/examples/creator-programme-rimal-roastery.md,
-  skills/marketing-strategist/frameworks/thought-leadership-and-partners.md
-- Gap: Knowledge and one worked example; no scored run and no live creator data.
-
-### MS16. Offline, events and earned media
-
-- Mastery: judges boards, radio, press and sponsorships by reach, cost and a
-  break-even.
-- Proof task: write the daleel offline plan with a break-even for one
-  sponsorship.
-- Measured by: the eval sheets and review checks, scored by automated readers.
-- Pass line: each placement shows its cost basis and permit step; no lift is
-  claimed without a test.
-- State: partly built
-- Backed by: skills/marketing-strategist/checklists/review-checks.md
-- Taught in: skills/marketing-strategist/frameworks/offline-and-earned-media.md,
-  skills/marketing-strategist/frameworks/events-and-sponsorship.md,
-  skills/marketing-strategist/examples/offline-plan-daleel-home-care.md
-- Gap: Permit lead times and audience measures are unverified (see
-  verification note).
-
-### MS17. Lifecycle, funnel leaks and redesign choices
+### MS15. Lifecycle, funnel leaks and redesign choices
 
 - Mastery: finds where the funnel leaks, plans repeat and CRM, and says when a
   redesign is not the fix.
@@ -405,11 +371,11 @@ Built: 4 rows. Partly built: 15. Not built: 1. Rows: 20.
   skills/marketing-strategist/frameworks/redesign-or-not.md
 - Gap: No code reads a real funnel; fixture arithmetic only.
 
-### MS18. Offer, price, product concept and naming
+### MS16. Offer, price and product concept
 
-- Mastery: tests an offer, price move, concept or name from customer language
+- Mastery: tests an offer, price move or concept from customer language
   before launch.
-- Proof task: test a new bundle and a name for the rimal example.
+- Proof task: test a new offer for the rimal example.
 - Measured by: the eval sheets and review checks, scored by automated readers.
 - Pass line: every choice cites customer language and a test; live pricing has
   a stated floor.
@@ -418,11 +384,10 @@ Built: 4 rows. Partly built: 15. Not built: 1. Rows: 20.
 - Taught in: skills/marketing-strategist/frameworks/offer-pricing.md,
   skills/marketing-strategist/frameworks/offer-timing-and-live-pricing.md,
   skills/marketing-strategist/frameworks/concept-generation-and-validation.md,
-  skills/marketing-strategist/playbooks/product-concept.md,
-  skills/marketing-strategist/playbooks/naming.md
+  skills/marketing-strategist/playbooks/product-concept.md
 - Gap: No customer data is read; no scored run.
 
-### MS19. B2B, hiring and written craft
+### MS17. B2B, hiring and written craft
 
 - Mastery: adapts strategy to buying groups, employer brand and hard written
   objections; no meeting or call with the client.
@@ -434,11 +399,10 @@ Built: 4 rows. Partly built: 15. Not built: 1. Rows: 20.
 - Backed by: skills/marketing-strategist/checklists/review-checks.md
 - Taught in: skills/marketing-strategist/frameworks/b2b-differences.md,
   skills/marketing-strategist/frameworks/recruitment-and-employer.md,
-  skills/marketing-strategist/frameworks/meeting-craft.md,
   skills/marketing-strategist/playbooks/coaching-note.md
 - Gap: Knowledge only; no scored run.
 
-### MS20. Working method: angle log, AI use and review
+### MS18. Working method: angle log, AI use and review
 
 - Mastery: keeps a log of lost angles, uses a model on data with limits, and
   passes the review checks.
