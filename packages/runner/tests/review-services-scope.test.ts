@@ -55,7 +55,7 @@ describe("a talking agent with a scripted session", () => {
         state: { service: "website", scenario: null, floor: {},
           brief: {}, turns: [], uploads: [], benchmarks: [] } as never,
         floorMissing: [], prefilled: [], open: [], sectors: [],
-        siteFacts: [], turnFiles: [] });
+        turnFiles: [] });
       expect(seen[0]!.system).toContain(SENTENCE);
       expect(t.say).toBe(SENTENCE);
       expect(t.brief).toBeUndefined();

@@ -28,7 +28,7 @@ export type Plan = { micros: number; pages: number };
 
 /** Checks everything before the run starts. */
 export function plan(p: Served, role: Role, items: number, b: Bounds,
-  now: string, maxAge: number, spent: number): Plan | PublicRefusal {
+  now: string, maxAge: number): Plan | PublicRefusal {
   const age = ageDays(READ_AT, now);
   if (!(age >= 0 && age <= pos(maxAge, DEFAULTS.maxPriceAgeDays)))
     return refuse("provider-error",
@@ -48,9 +48,6 @@ export function plan(p: Served, role: Role, items: number, b: Bounds,
   const run = pos(b.maxRunMicros, DEFAULTS.maxRunMicros);
   if (micros > run) return refuse("provider-error", "over-bound: the run "
     + `could cost up to ${micros} micro-dollars; the bound is ${run}`);
-  const total = pos(b.maxTotalMicros, DEFAULTS.maxTotalMicros);
-  if (spent + micros > total) return refuse("provider-error",
-    `over-bound: this run would take the spend past ${total} micro-dollars`);
   return { micros, pages };
 }
 
@@ -142,4 +139,21 @@ CallOk | CallRefusal {
   if (j.success === false) return no("provider-error",
     "the provider said the call did not succeed", micros);
   return { ok: true, body: j, micros };
+}
+
+/** Tells the host once, when the spend first passes its line: the work
+ * goes on, and a failed notice stops nothing. */
+export function overLine(o: { bounds?: { maxTotalMicros?: number };
+  overTotal?: (client: string | undefined, spent: number) => unknown }) {
+  let told = false;
+  return async (client: string | undefined, spent: number) => {
+    const line = pos(o.bounds?.maxTotalMicros, DEFAULTS.maxTotalMicros);
+    if (told || spent <= line) return;
+    told = true;
+    try {
+      await o.overTotal?.(client, spent);
+    } catch {
+      told = false; // told at the next call
+    }
+  };
 }

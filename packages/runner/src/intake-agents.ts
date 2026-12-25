@@ -78,6 +78,10 @@ const Turn = z.object({
   say: z.string().min(1), words: z.string().optional(),
   floor: z.array(z.object({ field: z.string(), value: z.string() }))
     .optional(),
+  checked: z.array(z.string()).optional(),
+  mentioned: z.array(z.string()).optional(),
+  found: z.array(z.object({ field: z.string(), value: z.string(),
+    from: z.array(z.string()) })).optional(),
   brief: z.array(z.object({ heading: z.string(), text: z.string() }))
     .optional(),
   sector: z.object({ words: z.string(), id: z.string() }).optional(),
@@ -112,6 +116,17 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
       + "reviewer's points are open: one sentence, to the reviewer, on "
       + "what you changed for them. Never shown to the client." },
     ...stagedReplyProps(st.service),
+    checked: { type: "array", items: str, description: "Each address "
+      + "`say` states you looked at. Empty when none." },
+    mentioned: { type: "array", items: str, description: "Each other "
+      + "address written in `say`." },
+    found: { type: "array", description: "Lines of the question set you "
+      + "filled from what you read, never from the client: the line's "
+      + "`field`, its `value`, and `from`, the addresses read "
+      + "(google-listing for the listing). Show each value in `say` in "
+      + "the same words and ask if it is right.", items: {
+      type: "object", required: ["field", "value", "from"], properties: {
+        field: str, value: str, from: { type: "array", items: str } } } },
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
     sector: { type: "object", required: ["words", "id"], description:
@@ -275,7 +290,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       uploads: marketingDistinctFiles(s.uploads).map((u) => ({
         name: u.name, read: u.read, summary: u.summary })),
       filesOfThisTurn: { count: i.turnFiles.length, files: i.turnFiles },
-      factsOfTheClientsSite: i.siteFacts,
+      siteCouldNotBeRead: i.siteUnread, logoOnSite: i.siteLogo,
       ...(i.notice ? { refusedBecause: i.notice } : {}),
       transcript: s.turns.map((t) => ({ from: t.from, text: t.text })) }),
     s.turns.length === 0 ? "The chat is just opening: greet the client "

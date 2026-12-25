@@ -132,7 +132,10 @@ export async function runChat(a: ChatAct,
       const release = await releaseGate();
       const form = (a as { service?: string }).service === "paid-social"
         ? await adsStated(k.prod) : undefined;
-      return chatAct(k.ports, { profile: profile.port, agent: p.agent
+      // the browser's pictures, listing and search (5dq)
+      const web = await (await loadServer<typeof import("./chat-web")>(
+        "chat-web.ts")).chatWeb(k, a.client);
+      return chatAct(k.ports, { ...web, profile: profile.port, agent: p.agent
         ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
       ...(p.reader ? { reader: p.reader } : {}),
       ...(p.looker ? { looker: p.looker } : {}),
