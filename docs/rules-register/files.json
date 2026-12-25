@@ -17805,8 +17805,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// server and the client API (LEDGER 4za). Words are never ",
-    "cut: past a"
+    "// for every field. Words are never cut: past it the ",
+    "person is told and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -22100,10 +22100,12 @@
   },
   {
    "id": "packages/contract/src/marketing-product-signup.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* read and never written (no record carries VAT). */"
+    "// \"study\": on a record of the fee that once was; never ",
+    "written now ⏎ * read and never written (no record carries ",
+    "VAT). */"
    ],
    "check": "code",
    "evidence": [
@@ -29362,12 +29364,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 5,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "* try again, give up the loop, refuse for the facts, or go ",
-    "on. */ ⏎ * null: there was none), so a slow call never ",
-    "undoes a newer one. */"
+    "* null: there was none), so a slow call never undoes a ",
+    "newer one. */ ⏎ /** A vague answer is followed up once, ",
+    "never a second time. */"
    ],
    "check": "code",
    "evidence": [
@@ -29630,21 +29632,6 @@
    "kinds": "all",
    "words": [
     "// hold the text, never a verdict that the secret is live."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/intake-held-line.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// A reply that was refused never ends in silence: the ",
-    "client who spoke"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35543,6 +35530,21 @@
    ]
   },
   {
+   "id": "packages/runner/src/long-read.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// What is too long for one call is read in parts, never ",
+    "left out"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/runner/src/positioning-seat.ts",
    "rules": 2,
    "kinds": "all",
@@ -35570,6 +35572,19 @@
    "check": "code",
    "evidence": [
     "packages/runner/tests/knowledge.test.ts"
+   ]
+  },
+  {
+   "id": "packages/runner/src/quiet.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A run is never ended because it ran long or took many ",
+    "turns: the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/no-cut.test.ts"
    ]
   },
   {
@@ -36092,7 +36107,7 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
