@@ -205,7 +205,7 @@ function recordOf(run, order) {
   return { artifact: 'council-record', role: 'creative-director',
     kind: 'make', model: run.seats.map((s) => s.model).join(', ').slice(0, 200),
     round: 1, started: uae(end - run.elapsedMs), finished: uae(end),
-    files: [], findings: 0, points: [], returns: 0, decidedBy: null,
+    files: [], findings: 0, points: [], talks: [], returns: 0, decidedBy: null,
     done: true, costUsd: run.costUsd,
     orderFileVersion: order.orderVersion ?? 1 };
 }

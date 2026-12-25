@@ -186,7 +186,8 @@ async function rendered(ctx, deps, k) {
   const filed = await modelsFor(ctx, deps, k, python);
   if (filed.message) return filed;
   const { models } = filed;
-  const said = await k.ask({ step: 'draft', model: 'claude-sonnet-5-6',
+  const said = await k.ask({ work: 'website-motion',
+    step: 'draft', model: 'claude-sonnet-5-6',
     task: `${sceneTask(k.concept, models)}\n\n${orderContext(ctx.order)}`,
     files: [], actions: ['motion-script'] });
   const told = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0] ?? 'null');
@@ -259,7 +260,7 @@ function record(ctx, made, started, files) {
     ...(made.clientFiles ? { clientFiles: made.clientFiles } : {}),
     ...(made.holds?.length ? { holds: made.holds } : {}),
     files: files.map((f) => path.relative(process.cwd(), f)), findings: 0,
-    points: [], returns: 0, decidedBy: null, done: true,
+    points: [], talks: [], returns: 0, decidedBy: null, done: true,
     started: uae(started), finished: uae(Date.now()),
     costUsd: made.costUsd, orderFileVersion: ctx.order.orderVersion ?? 1 };
 }

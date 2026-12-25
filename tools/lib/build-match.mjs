@@ -12,6 +12,7 @@ import {
 import { cardPickOf } from './concept-set.mjs';
 import { barCompareProblems } from './sector-bar-compare.mjs';
 import { previewOf } from './preview-flow.mjs';
+import { talkProblems } from './talks.mjs';
 
 export { fileSha };
 
@@ -116,6 +117,11 @@ function copyFaults(entry, version, copy) {
     + 'from the compared build (4qh)'];
 }
 
+/** A comparison not yet confirmed by the seat that made it holds the
+ * build back (org/talk-channels.json, build-compare). */
+const talked = (order) => talkProblems(list(order.talks)
+  .filter((t) => t.channel === 'build-compare'));
+
 /** Why `version` of the build may not be approved; [] when it may.
  * `pictured` says the caller's own records hold concept documents;
  * `copy` is the folder delivered to the client, when there is one. */
@@ -123,11 +129,11 @@ export function buildMatchProblems(order, version, orderFile,
   { pictured = false, copy = null } = {}) {
   const approved = approvedPictures(order);
   if (approved.length === 0) {
-    return pictured || wentThroughPictures(order)
+    return [...talked(order), ...(pictured || wentThroughPictures(order)
       ? ['build match: the order went through concept pictures but holds '
-        + 'no approved one (4qh)'] : [];
+        + 'no approved one (4qh)'] : [])];
   }
-  const bad = approved.flatMap(pictureFaults);
+  const bad = [...talked(order), ...approved.flatMap(pictureFaults)];
   const last = list(order.buildMatch).findLast((m) =>
     m.version === version);
   if (!last) {
@@ -145,7 +151,7 @@ export function buildMatchProblems(order, version, orderFile,
 export function releaseProblems(order, orderFile,
   { pictured = false, copy = null, version } = {}) {
   if (!pictured && !wentThroughPictures(order)
-    && approvedPictures(order).length === 0) return [];
+    && approvedPictures(order).length === 0) return talked(order);
   const v = version ?? order.approved?.version;
   if (!Number.isInteger(v)) {
     return ['build match: there is no approved version to release (4qh)'];

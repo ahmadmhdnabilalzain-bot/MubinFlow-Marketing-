@@ -1,5 +1,6 @@
 // What a client's word, or a person of our team, does to a kept piece:
 // repaired, reworded, directed, changed, drawn again and delivered.
+import { folderTalkProblems } from './talk-gate.mjs';
 import { doorsOf, personOf } from './social-scenes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +14,7 @@ import { lostCaptions, namesOf } from './social-languages.mjs';
 import { usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
 import { directStep, reworded } from './social-direct.mjs';
+import { talkProblems } from './talks.mjs';
 import { lockStep } from './social-lock.mjs';
 import { sameScript, scriptOf } from './social-order-script.mjs';
 import {
@@ -27,7 +29,7 @@ export function clientSeams(k) {
     jobsRoot, catalogue, directAsk, lockSeat, agents, jobOf, door, dir,
     written, mem, briefOf, brandFor, langsOf, gated, lay, tagged, whoOf,
     doorOf, pictured, redesign, keep, asPiece, buyerLook, designed, vetted,
-    madeFilm, rewritten, reviewed,
+    madeFilm, rewritten, reviewed, talksOf,
   } = k;
   return {
     async repair(c, o, p, reasons) {
@@ -136,7 +138,11 @@ export function clientSeams(k) {
       const lost = pieces.flatMap((p) => lostCaptions(p.caption,
         second ? [main, second] : [main]).map((l) =>
         `${p.id} has no ${namesOf([l])} caption`));
-      if (lost.length) return { ok: false, message: lost.join('; ') };
+      const open = [...new Set([...talkProblems(talksOf(c, o).talks),
+        ...folderTalkProblems(jobDir(jobsRoot, jobOf(o)), dir(c, o))])];
+      if (lost.length || open.length) {
+        return { ok: false, message: [...lost, ...open].join('; ') };
+      }
       const z = contentZip({ paid: afterPayment, pieces: pieces.map((p) => ({
         date: p.day, platform: p.platform, caption: p.caption[main],
         ...(second ? { captionAr: p.caption[second] } : {}),

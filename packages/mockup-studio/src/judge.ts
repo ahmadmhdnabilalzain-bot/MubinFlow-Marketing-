@@ -6,6 +6,10 @@
 // judge itself is a port: nothing here pays for a call.
 import { MARKETING_FLOOR_CRITERIA, marketingFloorCompare,
   type MarketingFloorScores } from "@payroll/contract";
+import {
+  marketingTalkJudged, marketingTalkMemory, type MarketingTalk,
+  type MarketingTalkSeats, type MarketingTalkShelf,
+} from "@payroll/engine/marketing";
 
 export const MARKETING_MOCKUP_POINTS = ["colour", "layout", "imagery"] as
   const;
@@ -17,11 +21,15 @@ export type MarketingMockupDeps = {
     Promise<{ text: string; costUsd: number; model: string }>;
   shuffle: <T>(items: T[]) => T[];
   now: () => string;
+  /** The judge's talk with the maker, carried between rounds. */
+  talks?: MarketingTalkShelf; seats?: MarketingTalkSeats;
 };
 export type MarketingMockupInput = {
   mockup: string; round: number;
   rival: { id: string; page: string; url: string };
   ours: File[]; theirs: File[];
+  /** The agent who made ours. */
+  maker?: string;
 };
 export type MarketingMockupVerdict = {
   mockup: string; round: number; rival: MarketingMockupInput["rival"];
@@ -31,6 +39,7 @@ export type MarketingMockupVerdict = {
   falls: { criterion: string; ours: number; floor: number }[];
   outcome: "win" | "lose"; reasons: Record<"ours" | "rival" | "verdict",
     string[]>; at: string;
+  talk?: MarketingTalk;
 };
 
 type Side = Record<Point | "originality", number> & { reason: string };
@@ -122,8 +131,24 @@ export async function marketingMockupJudge(d: MarketingMockupDeps,
     ours: o, rivalScores: t, oursOriginality: at("ours").originality,
     rivalOriginality: at("rival").originality, oursOverall: c.oursOverall,
     falls: c.falls, outcome: c.falls.length === 0 ? "win" : "lose",
+    ...await talkOf(d, i, c.falls),
     reasons: { ours: marketingMockupWrap(at("ours").reason.slice(0, 700)),
       rival: marketingMockupWrap(at("rival").reason.slice(0, 700)),
       verdict: marketingMockupWrap(a.verdict.slice(0, 700)) },
     at: d.now() };
+}
+
+/** Channel `floor-judge`: a loss opens the talk with the maker; the
+ * next round's verdict on the mended piece confirms it or asks again. */
+async function talkOf(d: MarketingMockupDeps, i: MarketingMockupInput,
+  falls: { criterion: string; ours: number; floor: number }[]) {
+  const talk = await marketingTalkJudged(d.talks ?? marketingTalkMemory(), {
+    id: `mockup:${i.mockup}`.slice(0, 120), client: "mubinflow-floor",
+    channel: "floor-judge", opener: "creative-director",
+    answerer: i.maker ?? "graphic-designer", at: d.now(),
+    mended: `the mended piece, round ${i.round}`,
+    handed: `the mockup, round ${i.round}`,
+    open: falls.length === 0 ? null : falls.map((f) =>
+      `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") }, d.seats);
+  return talk ? { talk } : {};
 }

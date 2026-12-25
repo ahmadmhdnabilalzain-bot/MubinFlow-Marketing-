@@ -25,6 +25,7 @@ import { withRivals } from './logo-symbol-rivals.mjs';
 import { briefWithProfile } from './client-dossier.mjs';
 import { arabicFaults, kitFileFaults } from './logo-open.mjs';
 import { colourRows, markColours, SUGGESTED } from './logo-pantone.mjs';
+import { folderTalkProblems } from './talk-gate.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -168,6 +169,8 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
       if (!kinds.includes('paid') || !kinds.includes('picked')) {
         return fail('the client has not picked a logo and paid (4kv)');
       }
+      const open = folderTalkProblems(st.dir);
+      if (open.length) return fail(open.join('; '));
       const files = listKit(st.dir);
       // every file is opened and looked at before the client gets it
       const faults = await openFaults(st.get('sheet.json'), files,
@@ -250,12 +253,14 @@ async function gates(st, readBack) {
 }
 
 async function approveKit(st, seatAsk) {
+  const talks = st.get('talks.json', []);
   const r = await approve({ artifact: 'business-kit',
     matrix: loadApprovals(ROOT), agents: AGENTS,
     // the seat sees the sheet and the applications, as pictures
     ask: async (q) => seatAsk({ ...q, rubric: cardRubric(),
       files: await logoLook(path.join(st.dir, 'kit')) }, st),
-    rework: async () => {}, });
+    rework: async () => {}, talks,
+    save: () => st.put('talks.json', talks) });
   st.put('approval.json', r);
   return r.status === 'signed-off' ? { ok: true } : { ok: false,
     code: 'failed', message: `held at ${r.by}` };

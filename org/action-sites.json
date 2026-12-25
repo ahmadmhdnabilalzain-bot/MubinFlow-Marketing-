@@ -126,6 +126,10 @@
   ]
  },
  "none": {
+  "it takes one talk's answer or confirmation: it makes nothing": [
+   "tools/lib/hand-over.mjs",
+   "tools/lib/talk-shelf.mjs"
+  ],
   "it reads one chat message: it makes nothing for an order": [
    "apps/web/src/server/chat-presence.ts"
   ],

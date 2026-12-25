@@ -14,7 +14,7 @@ import { kindsOf, withPiece } from './action-steps.mjs';
 export function keepingDoors(k) {
   const {
     jobsRoot, arabicGate, ideas, sorter, jobOf, door, dir, sidecar, filed,
-    written, briefOf, langsOf, gated, designOf
+    written, briefOf, langsOf, gated, designOf, talksOf
   } = k;
   const arabic = arabicPass(arabicGate
     ?? liveArabicGate({ jobsRoot, jobOf }));
@@ -87,7 +87,8 @@ export function keepingDoors(k) {
         () => ideas({ ...input, onChoice: (x) => {
           idea = { line: x.idea?.line, difference: x.idea?.difference };
           filed(c, o, x);
-        }, door: (step, role, fn) => door(step, role, c, o, fn) }));
+        }, door: (step, role, fn) => door(step, role, c, o, fn),
+        ...talksOf(c, o) }));
       return { line, idea };
     };
     // words asked anew are never the filed ones

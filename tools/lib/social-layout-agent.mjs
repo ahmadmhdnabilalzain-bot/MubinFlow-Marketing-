@@ -18,7 +18,8 @@ const actionsFor = (kinds) => kinds && !kinds.includes('carousel')
 export function designerAgent(ask, { config, id = 'social' } = {}) {
   return async ({ task, files = [], first }) => {
     const full = `${RULES}\n\n${task}`;
-    if (!first) return (await ask({ model: loopModels(config
+    if (!first) return (await ask({ work: 'design-deliverable',
+      model: loopModels(config
       ?? loopConfig()).draft, system: '', task: full, files,
     step: 'adjust' })).text;
     const r = await generateWith({

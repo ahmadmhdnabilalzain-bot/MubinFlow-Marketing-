@@ -1,9 +1,10 @@
 // After the first ranking (LEDGER 4ty, 4uc, 5br): a twin goes back to its
 // writer; each ranked card is adjusted on the ranking's notes and scored
-// again, so 90 holds for what is shown; a card below goes back once more,
-// then the next ranked card takes its place; and the five are read whole
-// once more before any picture.
+// again, so 90 holds for what is shown; a card below goes back as a talk
+// (cards-talk.mjs), then the next ranked card takes its place; and the
+// five are read whole once more before any picture.
 import { adjustCards, meaningRead } from './card-meaning.mjs';
+import { talkCards } from './cards-talk.mjs';
 import { seatsOf, writerSystem } from './concept-cards.mjs';
 import { rankCards, SHOW } from './concept-select.mjs';
 import { distinctCardFaults } from './gate-rules-card.mjs';
@@ -43,9 +44,9 @@ export async function sendTwinsBack(order, cards, d, rec) {
   return swap(cards, got);
 }
 
-const score = async (order, cards, sheet, d, rec) => {
+const score = async (order, cards, sheet, d, rec, prior) => {
   if (!cards.length) return { kept: [], below: [] };
-  const got = await rankCards(order, cards, sheet.text, d);
+  const got = await rankCards(order, cards, sheet.text, d, prior);
   rec.costUsd += got.costUsd;
   return got;
 };
@@ -57,20 +58,20 @@ async function adjusted(order, cards, notes, d, rec) {
   return swap(cards, got);
 }
 
-/** Adjust, score again; what falls goes back once more. */
+/** Adjust on the ranking's notes, score again; each note is a talk that
+ * ends on the ranker's own score, or a ruling after three rounds. */
 async function rescored(order, ranked, sheet, d, rec) {
-  const cards = ranked.map((x) => x.card);
   const why = new Map(ranked.filter((x) => x.scores?.why)
     .map((x) => [x.card.id, x.scores.why]));
-  let now = await adjusted(order, cards, why, d, rec);
-  let got = await score(order, now, sheet, d, rec);
-  if (!got.below.length) return got.kept;
-  now = await adjusted(order, now, new Map(got.below.map((x) => [x.id,
-    x.faults.join('; ')])), d, rec);
-  got = await score(order, now, sheet, d, rec);
-  rec.judgeDropped.push(...got.below.map((x) => ({ ...x,
-    draft: now.find((c) => c.id === x.id) })));
-  return got.kept;
+  const cards = await adjusted(order, ranked.map((x) => x.card), why, d,
+    rec);
+  const got = await score(order, cards, sheet, d, rec);
+  const out = await talkCards(ranked, why, { cards, got }, {
+    adjust: (now, notes) => adjusted(order, now, notes, d, rec),
+    score: (now, prior) => score(order, now, sheet, d, rec, prior),
+  }, { ...d, writerOf: seatOf(d.models) }, rec.talks ??= []);
+  rec.judgeDropped.push(...out.dropped);
+  return out.kept;
 }
 
 /** The whole last read, mending nothing: a card with an open finding

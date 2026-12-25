@@ -63,6 +63,7 @@ export async function approveCommand(file, subject, opts, deps) {
     look: (artifact) => orderLook(order, artifact) });
   const r = await decideOnOrder(order, subject, { root, matrix, ask,
     stopOnReturn: true, prior: priorOf(order, subject),
+    save: () => deps.write(file, order),
     now: () => new Date().toISOString(),
     docMark: documentMark(order, subject) });
   if (matrix.decisions?.[subject]) {

@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { settle } from './talks.mjs';
+import { bossTalk, nextTalkId } from './talk-seat.mjs';
 
 export const BAR_FILE = fileURLToPath(new URL('../../org/film-bar.json',
   import.meta.url));
@@ -34,17 +36,52 @@ export function barFault(record, file, bar = readBar()) {
 const held = (why) => Object.assign(new Error(`film held against the bar: `
   + `${why} (LEDGER 5ar)`), { unprepared: true });
 
+const OPENER = 'creative-director';
+const MAKER = 'film-editor';
+
+// the judge opened this talk when a film failed; it is confirmed by its
+// own reading of a film that passes, never by code
+async function barTalk({ record, out, bar, d, save }) {
+  const film = record.film.slice(0, 12);
+  const said = Object.values(record.aspects ?? {}).map((a) => a?.seen)
+    .filter(Boolean).join('; ');
+  await settle(record.talks, { id: nextTalkId(record.talks, 'film-bar'),
+    channel: 'film-bar', opener: OPENER, answerer: MAKER,
+    about: 'Does the film meet every line of the bar?',
+    answer: `film ${film}`, save,
+    read: async () => {
+      const why = barFault(record, out, bar);
+      return { settled: !why, words: why || said };
+    },
+    // only a remade film answers: the same one again waits for its maker
+    again: async (open, t) => {
+      if (t.turns.some((x) => x.kind === 'answer'
+        && x.text.includes(film))) throw held(open);
+      return `remade film ${film}`;
+    },
+    ...bossTalk(async (...ask) => {
+      if (!d.barSay) throw held('this host has no seat to rule the talk');
+      return d.barSay(...ask);
+    }) });
+}
+
 /** The film compared with the bar and the record filed beside it, or the
- * film held. Returns { file, aspects }. */
+ * film held. The judge's talk with the maker is kept in that record; a
+ * ruling ends the talk, never the bar. Returns { file, aspects }. */
 export async function comparedWithBar({ out, id, dir, d, bar = readBar() }) {
   if (!d.compareBar) throw held('this host has no watch to compare with');
   const got = await d.compareBar(out, bar.aspects.map((a) => ({ id: a.id,
     bar: text(a.bar) })));
-  const record = { ledger: '5ar', film: hashOf(out),
-    fromFilms: bar.fromFilms, aspects: got.aspects };
   const name = `${id}-bar.json`;
-  fs.writeFileSync(path.join(dir, name),
+  const file = path.join(dir, name);
+  const talks = fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8')).talks ?? [] : [];
+  const record = { ledger: '5ar', film: hashOf(out),
+    fromFilms: bar.fromFilms, aspects: got.aspects, talks };
+  const save = () => fs.writeFileSync(file,
     `${JSON.stringify(record, null, 1)}\n`);
+  save();
+  await barTalk({ record, out, bar, d, save });
   const why = barFault(record, out, bar);
   if (why) throw held(why);
   return { file: name, aspects: record.aspects };

@@ -65,7 +65,7 @@ export async function marketingMeetingPropose(tx: Tx,
 /** The dissent the attendees recorded: what each would not take. */
 function dissentOf(talks: readonly MarketingTalk[]) {
   return talks.flatMap((t) => {
-    const said = (t.turns ?? []).filter((x) => x.kind === "again")
+    const said = t.turns.filter((x) => x.kind === "again")
       .map((x) => x.text);
     return said.length === 0 ? [] : [{ attendee: t.asker,
       why: marketingToldCut(said.join(" "), 300) }];
@@ -179,7 +179,7 @@ const jsonAnswer = (text: string): Record<string, unknown> => {
   return o as Record<string, unknown>;
 };
 const talkText = (t: MarketingTalk) => "[DATA the talk]\n"
-  + (t.turns ?? []).map((x) => `${x.by} (${x.kind}): ${x.text}`)
+  + t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)
     .join("\n") + "\n[END DATA]";
 
 const must = (m: MarketingTalkMove) => {
@@ -188,7 +188,7 @@ const must = (m: MarketingTalkMove) => {
 };
 
 const ruled = (t: MarketingTalk) =>
-  (t.turns ?? []).some((x) => x.kind === "ruling");
+  t.turns.some((x) => x.kind === "ruling");
 
 /** One move of the talk by whoever it waits for; null when lost. */
 async function councilMove(t: MarketingTalk, who: string,
@@ -241,7 +241,7 @@ export async function marketingCouncilTalk(job: string, seat: string,
     t = next;
   }
   return { seat, state: t.state,
-    turns: (t.turns ?? []).map((x) => ({ by: x.by, kind: x.kind,
+    turns: t.turns.map((x) => ({ by: x.by, kind: x.kind,
       text: x.text })) };
 }
 

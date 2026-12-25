@@ -35,19 +35,37 @@ test('frames are taken at rest, on the pointer and after the press',
     assert.ok(frames.every((f) => fs.statSync(f).size > 0));
   });
 
-test('planted: an ordinary opening fails twice, then goes to our team',
+const low = { score: 70, adjustments: [{ what: 'ordinary',
+  where: 'press', rule: 'the idea' }] };
+const seats = (proceed, looks) => ({ loop: config(), ask: async (c) => {
+  if (c.files) {
+    assert.ok(c.files.length >= 3);
+    looks.push(c.task);
+    return { costUsd: 0, text: JSON.stringify(low) };
+  }
+  return { costUsd: 0, text: c.task.startsWith('Rule on')
+    ? JSON.stringify({ proceed, words: 'the ruling' }) : 'I have it.' };
+} });
+const talksOf = (dir) => JSON.parse(fs.readFileSync(path.join(dir,
+  'interaction-trial', 'talks.json'), 'utf8'));
+
+test('planted: an ordinary opening is looked at again, then ruled',
   async (t) => {
-    const { file } = built(t);
-    let looks = 0;
-    const deps = { loop: config(), ask: async (c) => { looks += 1;
-      assert.ok(c.files.length >= 3);
-      return { costUsd: 0, text: JSON.stringify({ score: 70, adjustments:
-        [{ what: 'ordinary', where: 'press', rule: 'the idea' }] }) }; } };
-    const check = trialOf({ jobNumber: 'INT-t', order: {} }, deps, PLAN);
-    assert.match((await check(file)).join(), /scored 70: ordinary/);
-    assert.match((await check(file)).join(), /scored 70/);
-    assert.match((await check(file)).join(), /our own team/);
-    assert.equal(looks, 2);
+    const { dir, file } = built(t);
+    const looks = [];
+    const check = () => trialOf({ jobNumber: 'INT-t', order: {} },
+      seats(false, looks), PLAN)(file);
+    assert.match((await check()).join(), /scored 70: ordinary.*not confirmed/);
+    assert.equal(talksOf(dir)[0].state, 'open');
+    assert.match((await check()).join(), /scored 70/);
+    assert.match((await check()).join(), /ruling stops the trial/);
+    assert.match((await check()).join(), /ruling stops the trial/);
+    assert.equal(looks.length, 3);
+    const [talk] = talksOf(dir);
+    assert.equal(talk.state, 'confirmed');
+    assert.equal(talk.ruler, 'managing-director');
+    assert.deepEqual(talk.turns.filter((x) => x.kind === 'confirm')
+      .map((x) => x.by).sort(), ['creative-director', 'web-developer']);
   });
 
 test('a director who passes it leaves no fault', async (t) => {
@@ -57,4 +75,7 @@ test('a director who passes it leaves no fault', async (t) => {
       where: 'y', rule: 'z' }] }) }) };
   assert.deepEqual(await trialOf({ jobNumber: 'j', order: {} }, deps,
     PLAN)(file), []);
+  const [talk] = talksOf(path.dirname(path.dirname(file)));
+  assert.equal(talk.state, 'confirmed');
+  assert.equal(talk.turns.at(-1).by, 'creative-director');
 });

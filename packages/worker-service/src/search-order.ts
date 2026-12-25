@@ -7,6 +7,7 @@
 // client's or an agent seat's; none waits on a person of ours. The
 // machine is pure over its ports, so a test plants every fault.
 import type { MarketingLang } from "@payroll/contract";
+import type { MarketingTalk } from "@payroll/engine/marketing";
 import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import {
   deliveryZip, searchLine, searchPreviewLink, show, watchSilence,
@@ -25,6 +26,8 @@ import {
   placementFiles, placementsStep, type PageRead, type PlacementList,
 } from "./search-placements";
 import { geoFilesOf, type GeoRead } from "./search-geo";
+import { holdOldReturn, seniorApproval } from "./search-talk";
+import { unconfirmed } from "./talk-run";
 import {
   changeSetOf, inLanguages, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
@@ -72,7 +75,10 @@ export type SearchOrder = {
   done: string[]; paid: boolean; findings: FindingIn[];
   /** Keyword themes and content briefs, made after the audits. */
   themes?: ThemeSet;
-  set?: ChangeSet; returns: number; pack?: Record<string, string>;
+  set?: ChangeSet; pack?: Record<string, string>;
+  /** The talks between the seats about this order: while one is not
+   * confirmed nothing after it is shown or delivered. */
+  talks?: MarketingTalk[];
   /** The AI-visibility files made from the pages the geo audit read. */
   geo?: Record<string, string>;
   stuck?: string;
@@ -107,21 +113,33 @@ export const newOrder = (id: string, client: string, site: string,
   languages?: MarketingLang[]): SearchOrder => ({ id, client, site, monthly,
   ...(brief ? { brief } : {}), ...(languages ? { languages } : {}),
   plan: { answerChecks: ANSWER_CHECKS_PER_MONTH }, done: [], paid: false,
-  findings: [], returns: 0, attempts: {}, log: [], reminded: false,
+  findings: [], attempts: {}, log: [], reminded: false,
   stage: "first", revised: 0 });
 
 /** The rules the approval follows, from org/approvals.json. */
-export type Rules = { seat: string; escalateTo: string;
-  maxReturns: number;
+export type Rules = { seat: string;
   /** A regulated client's change set is never approved by silence. */
   regulated?: boolean };
+
+/** A seat's answer about a change set: its words, and the ids of the
+ * changes and pages it takes out. */
+export type Reply = { words: string; drop: string[] };
 
 /** What the machine calls. Each audit gives its findings. */
 export interface SearchPorts {
   audit(step: string, site: string): Promise<FindingIn[]>;
   /** The pages the AI reading saw; the geo files come only from them. */
   geoRead?(site: string): Promise<GeoRead>;
-  approve(set: ChangeSet, seat: string): Promise<Approval>;
+  /** The senior seat's verdict; `said` is its talk with the maker, so
+   * this verdict also settles what it raised. */
+  approve(set: ChangeSet, seat: string, said?: MarketingTalk):
+  Promise<Approval>;
+  /** The maker answers the senior's notes, saying which changes it
+   * takes out. Absent: a returned set stays held. */
+  answer?(set: ChangeSet, open: string): Promise<Reply>;
+  /** The ruling after three returns, and each side having it. */
+  rule?(set: ChangeSet, talk: MarketingTalk): Promise<Reply>;
+  have?(who: string, talk: MarketingTalk): Promise<string>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide. */
   storeZip?(order: SearchOrder, name: string, bytes: Uint8Array):
@@ -135,8 +153,8 @@ export interface SearchPorts {
    * nothing. */
   heard?(order: SearchOrder, key: string, shownAt: string, now: string):
   Promise<{ window: number; since: string } | null>;
-  /** Writes the set again from the seat's notes after a return; absent:
-   * the set is made again from the findings. */
+  /** Writes the set again from the client's own request; absent: the set
+   * is made again from the findings. */
   revise?(set: ChangeSet, notes: string[]): Promise<ChangeSet>;
   report?(order: SearchOrder): Promise<string>;
   /** Client memory: the hand-over joins the client's record. */
@@ -195,6 +213,11 @@ const need = (o: SearchOrder, id: string): string | null => {
   if (id.startsWith("fix-") && !o.done.includes("handover")) {
     return "no fixes before the hand-over";
   }
+  const held = unconfirmed(o.talks);
+  if (held && (["preview", "handover", "monthly-report"].includes(id)
+    || id.startsWith("fix-"))) {
+    return `talk ${held.id} is not confirmed`;
+  }
   if (id === "handover" && !o.approvedBy) {
     return "no hand-over before the client approves (or silence does)";
   }
@@ -223,17 +246,14 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   } else if (s.id === "change-set") {
     const lost = unwritten(o.findings);
     if (lost.length > 0) throw new Error(`no words for ${lost.join(", ")}`);
-    const back = o.set?.approval?.verdict === "returned" ? o.set : null;
     const asked = o.request && o.set ? o.set : null;
     o.set = asked && p.revise ? await p.revise(asked, [o.request!])
-      : back && p.revise ? await p.revise(back, back.approval!.notes)
-        : changeSetOf(o.site, at, o.findings, o.brief, o.languages);
+      : changeSetOf(o.site, at, o.findings, o.brief, o.languages);
     delete o.request;
     const bad = setProblems(o.set);
     if (bad.length > 0) throw new Error(bad.join("; "));
   } else if (s.id === "approval") {
-    await approve(o, p, at, r);
-    if (o.set?.approval?.verdict !== "approved") return false;
+    await seniorApproval(o, p, at, r);
   } else if (s.id === "preview") {
     await show(o, p, at);
   } else if (s.id === "handover") {
@@ -264,28 +284,10 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   return true;
 }
 
-/** The senior seat approves; a return sends the order back to the
- * change set; after the allowed returns the escalation seat decides. */
-async function approve(o: SearchOrder, p: SearchPorts, at: string,
-  r: Rules) {
-  const set = o.set as ChangeSet;
-  const seat = o.returns >= r.maxReturns ? r.escalateTo : r.seat;
-  const a = await p.approve(set, seat);
-  if (a.seat !== seat) throw new Error(`approved by ${a.seat}, not ${seat}`);
-  if (a.seat === "seo-specialist") throw new Error("no self-approval");
-  set.approval = { ...a, at };
-  if (a.verdict === "approved") return;
-  o.returns += 1;
-  o.done = o.done.filter((x) => x !== "change-set");
-  if (seat === r.escalateTo) o.stuck = "the senior seat returned it";
-}
-
-/** Lifts a stop for one more try: the failed step once, or one more
- * review of the change set before the senior seat. */
-export function release(o: SearchOrder, r: Rules): void {
+/** Lifts a stop for one more try: the failed step once. */
+export function release(o: SearchOrder): void {
   const step = o.stuck?.split(":")[0] ?? "";
   if (o.attempts[step] !== undefined) o.attempts[step] = 2;
-  else o.returns = Math.max(0, r.maxReturns - 1);
   o.stops = (o.stops ?? 0) + 1;
   delete o.stuck;
   delete o.stuckAt;
@@ -296,14 +298,15 @@ export function release(o: SearchOrder, r: Rules): void {
 export async function tick(o: SearchOrder, p: SearchPorts, at: string,
   r: Rules): Promise<{ ran: string[]; waitingFor: string | null }> {
   const ran: string[] = [];
+  holdOldReturn(o, r, at);
   await watchSilence(o, p, at, r.regulated ?? false);
   for (let n = 0; n < 20 && !o.stuck && !o.closed; n += 1) {
     const s = nextStep(o);
     if (!s) return { ran, waitingFor: null };
     if (s.who === "client") return { ran, waitingFor: s.id };
     try {
-      const kept = await run(o, s, p, at, r);
-      if (kept) o.done.push(s.id);
+      await run(o, s, p, at, r);
+      o.done.push(s.id);
       ran.push(s.id);
     } catch (e) {
       o.attempts[s.id] = (o.attempts[s.id] ?? 0) + 1;

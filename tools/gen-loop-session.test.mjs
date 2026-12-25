@@ -32,7 +32,9 @@ async function go(opts, held, say, adj = [{ what: "w", where: "p",
   rule: "logo/bar" }]) {
   const log = { runs: [], host: [], ask: [], said: [] };
   const ask = async (a) => { log.ask.push(a.model);
-    return { text: REVIEW(adj), costUsd: 0.01, model: a.model }; };
+    const text = a.step === "confirm"
+      ? JSON.stringify({ settled: true, words: "Taken." }) : REVIEW(adj);
+    return { text, costUsd: 0.01, model: a.model }; };
   const s = loopSession(inner(log, say), { services: ["logo"], ask,
     config: config(held), ...opts });
   const end = await withUsage({ job: "J", step: "logo-make", role: "x" },
@@ -59,7 +61,8 @@ test("open: draft, Opus review, adjust, then one filing", async () => {
   const { log, end } = await go({}, false, say2);
   assert.deepEqual(log.runs.map((x) => x.model),
     ["claude-sonnet-5-6", "claude-sonnet-5-6"]);
-  assert.deepEqual(log.ask, ["claude-opus-5-6"]);
+  // the review, then the reviewer's confirmation
+  assert.deepEqual(log.ask, ["claude-opus-5-6", "claude-opus-5-6"]);
   const filed = log.host.filter(([n]) => n === "submit");
   assert.deepEqual(filed, [["submit", "v2"]]);
   assert.equal(end.reason, "finished", end.error);

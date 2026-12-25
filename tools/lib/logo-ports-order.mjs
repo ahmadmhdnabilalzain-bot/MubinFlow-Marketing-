@@ -67,7 +67,8 @@ const readBack = ({ job, dir, call = raw }) => async (png) => {
   roundMeter(dir)('calls');
   const r = await withUsage({ job, dir, root: dir, step: 'logo-read-back',
     role: 'quality-reviewer', service: 'logo-and-identity',
-    actions: ACTIONS }, () => call({ model: READER, actions: ACTIONS,
+    actions: ACTIONS }, () => call({ channel: 'lettering-judge',
+      model: READER, actions: ACTIONS,
     system: 'You report what is written in a picture, and nothing else.',
     task: 'What name is written here? Reply with the name only.',
     files: [{ name: 'logo.png', type: 'image/png', bytes: png }] }));
@@ -103,7 +104,11 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
       service: 'logo-and-identity', actions: ['client-brief'] }, fn);
   };
   const ask = orderAsk(call, orderFile);
+  const at = path.join(dir, 'brief-talks.json');
+  const talks = fs.existsSync(at)
+    ? JSON.parse(fs.readFileSync(at, 'utf8')) : [];
   return () => writeBrief({ id: `${job}:logo-brief`, facts, agents: AGENTS,
+    talks, save: () => fs.writeFileSync(at, JSON.stringify(talks)),
     generate: generateWith,
     write: (c) => metered(`logo-brief-${c.step}`, 'client-onboarding',
       () => ask(c)),

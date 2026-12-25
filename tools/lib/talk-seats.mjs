@@ -1,0 +1,135 @@
+// What the tools channels share beside the rule itself (talks.mjs): talks
+// kept on file, a talk whose answerer works in a later run, one call for
+// several talks, and the seat above two agents that rules after three
+// rounds, on its own model and with its own instructions.
+import fs from 'node:fs';
+import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
+import { TALK_FORM } from './gen-loop-talk.mjs';
+import { settle } from './talks.mjs';
+
+/** The answer is not there yet: the talk stays open and on file. */
+export class TalkWaits extends Error {}
+
+export const versionTag = (version) => `[v ${String(version).slice(0, 12)}]`;
+
+/** Whether a talk already spoke of this version. */
+export const spokeOf = (talk, version) => (talk?.turns ?? [])
+  .some((x) => x.text.startsWith(versionTag(version)));
+
+const family = (id) => (t) => t.id === id || t.id.startsWith(`${id}#`);
+export const talksUnder = (talks, id) => (talks ?? []).filter(family(id));
+
+/** The talk a reading of `version` belongs to: the last one under `id`
+ * while it is open or spoke of this version; else a new one, so an ended
+ * matter never swallows a new fault. */
+export function talkFor(talks, id, version) {
+  const mine = talksUnder(talks, id);
+  const last = mine.at(-1);
+  if (!last) return { id, open: false };
+  return last.state !== 'confirmed' || spokeOf(last, version)
+    ? { id: last.id, open: true }
+    : { id: `${id}#${mine.length + 1}`, open: false };
+}
+
+/** `again` for an answerer that works between readings: its answer is
+ * there once the version read differs from the one last faulted. */
+export const laterAnswer = (version) => async (_, t) => {
+  // a version already faulted, read again, is no new answer
+  if (t.turns.some((x) => ['ask', 'again'].includes(x.kind)
+    && x.text.startsWith(versionTag(version)))) {
+    throw new TalkWaits('the new version is not made yet');
+  }
+  return `${versionTag(version)} made again.`;
+};
+
+/** `settle`, stopping quietly where the answerer's work is still due. */
+export async function settleSoFar(talks, spec) {
+  try { return await settle(talks, spec); } catch (e) {
+    if (!(e instanceof TalkWaits)) throw e;
+    return talks.find((t) => t.id === spec.id);
+  }
+}
+
+/** The talks filed at `file`, and how they are saved. */
+export function talksAt(file) {
+  const talks = fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  return { talks, save: () => {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    writeAtomic(file, `${JSON.stringify(talks, null, 1)}\n`);
+  } };
+}
+
+export const talkConfirmed = (talks, id) => talks
+  .find((t) => t.id === id && t.state === 'confirmed');
+export const wasRuled = (t) => (t?.turns ?? [])
+  .some((x) => x.kind === 'ruling');
+
+/** The model and instructions of an agent's own seat. */
+export async function agentSeat(agent) {
+  const { buildSystem } = await import('../media-review.mjs');
+  const { models } = JSON.parse(fs.readFileSync(new URL(
+    '../../org/runtime.json', import.meta.url), 'utf8'));
+  if (!models[agent]) throw new Error(`no model for the seat ${agent}`);
+  return { agent, model: models[agent], system: buildSystem(agent).text };
+}
+
+const ruledWords = (t) => `--- the matter ---\n${t.question}\n\n--- what `
+  + `was said ---\n${t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)
+    .join('\n')}`;
+
+/** `ask(agent, task)` -> the words of that agent's seat. `form` is added
+ * to the manager's instruction where a channel needs a set answer. */
+export const upSeats = (ask, form = '') => ({
+  rule: (t) => ask(t.ruler, `${TALK_FORM.rule}${form}\n\n${ruledWords(t)}`),
+  have: (who, t) => ask(who, `${TALK_FORM.have}\n\n--- the ruling ---\n${
+    t.answer}`),
+});
+
+/** The same, over a door `({ model, system, task }) -> { text }`. */
+export const doorSeats = (door, form = '') => upSeats(async (agent, task) => {
+  const s = await agentSeat(agent);
+  return (await door({ agent, model: s.model, system: s.system, task })).text;
+}, form);
+
+/** One run for the talks that ask at the same moment: `ask(item)` answers
+ * with what `run(items)` returns. */
+export function batched(run) {
+  let due = null;
+  return (item) => {
+    if (!due) {
+      const items = [];
+      due = { items, got: new Promise((done, fail) => setImmediate(() => {
+        due = null;
+        run(items).then(done, fail);
+      })) };
+    }
+    due.items.push(item);
+    return due.got;
+  };
+}
+
+/** The opener's points, mended by the answerer until the opener is content
+ * or a ruling ends it. `look()` -> what still stands (the opener's own
+ * reading); `remake(list)` is the answerer's work. */
+export async function mendTalk(talks, { id, channel, opener, answerer,
+  points, look, remake, up, save }) {
+  const had = talkConfirmed(talks, id);
+  if (had) return had;
+  let left = points;
+  const mend = async () => {
+    await remake(left);
+    return 'made again by its maker';
+  };
+  const open = talks.find((t) => t.id === id);
+  if (!open) await mend();
+  return settle(talks, { id, channel, opener, answerer,
+    about: points.join('; '), answer: 'made again by its maker',
+    read: async () => {
+      left = await look();
+      return { settled: left.length === 0,
+        words: left.join('; ') || 'mended: I accept it' };
+    },
+    again: mend, ...up, save });
+}

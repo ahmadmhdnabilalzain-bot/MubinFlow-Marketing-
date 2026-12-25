@@ -56,6 +56,9 @@ const review = (log) => async (a) => {
   if (isRuleRead(a)) return { text: ruleAnswer(a.task), costUsd: 0,
     model: a.model };
   log.reviews.push(a.model);
+  if (a.step === "confirm") return { text: JSON.stringify({ settled: true,
+    words: "Taken: I accept what was done." }), costUsd: 0.01,
+  model: a.model };
   return { text: JSON.stringify({ adjustments: [{ what: "shorter",
     where: "item 1", rule: "document-shapes" }, { what: "name the "
     + "owner", where: "item 2", rule: "document-shapes" }], checked: [] }),

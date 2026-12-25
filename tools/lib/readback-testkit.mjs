@@ -27,7 +27,8 @@ export function confirmedReadBack(file, typed = 'Confirmed') {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   const facts = factsOf(order);
   const r = recordReadBack(order, { summary: pageOf(facts), facts },
-    { now: '2026-12-18T09:00:00+04:00' });
+    { now: '2026-12-18T09:00:00+04:00', talks: [{ id: 'read-back/stand-in',
+      asker: 'account-manager', to: 'strategist', state: 'confirmed' }] });
   const done = confirmReadBack(r.order, typed, order.client, isWord);
   if (done.problems) throw new Error(done.problems.join('; '));
   fs.writeFileSync(file, JSON.stringify(done.order, null, 2));

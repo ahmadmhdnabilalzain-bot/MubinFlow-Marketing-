@@ -18,6 +18,7 @@ import { READER } from './people-read.mjs';
 import { sha } from './logo-symbol.mjs';
 import { roundMeter, ROUNDS } from './logo-rounds.mjs';
 import { letterName } from './lettering-pick.mjs';
+import { talksAt, upSeats } from './judge-talk.mjs';
 
 const ACTIONS = ['logo-mark'];
 const src = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
@@ -137,7 +138,12 @@ export const letterPort = (ctx) => async (
   let n = 0;
   const files = symbol
     ? [await pictured('symbol.png', null, symbol)] : [];
-  return letterName({ name, face, about, symbol,
+  // the talk is kept in the order's folder, so a stopped run goes on
+  const kept = ctx.dir
+    ? talksAt(path.join(ctx.dir, 'order-file', 'lettering-talks.json')) : {};
+  const up = upSeats(async (agent, c) => (await seat(ctx,
+    'logo-lettering-talk', agent, { ...c, step: 'review' })).text);
+  return letterName({ name, face, about, symbol, ...kept, up,
     ask: async (task) => (await made(ctx, { kind: 'logo', task, files,
       id: `${ctx.job}:lettering:${face}:${n += 1}` }, 'logo-lettering-pick',
     'graphic-designer')).content,

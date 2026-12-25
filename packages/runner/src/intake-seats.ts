@@ -9,6 +9,7 @@ import {
   type IntakeAgentsConfig, type IntakeAgentStats,
 } from "./intake-agents";
 import { runnerIntakeWatch } from "./intake-watch";
+import { runnerIntakeRuler } from "./intake-ruler";
 
 /** Whoever talks to the client is on the account manager's model (5bn),
  * whatever the host names. */
@@ -25,5 +26,6 @@ export function runnerIntakeSeats(cfg: IntakeAgentsConfig,
   const speaker = { ...cfg, model: speakerModel(cfg.root) };
   return { stats, agent: runnerIntakeAgent(speaker, stats),
     reviewer: runnerIntakeReviewer(cfg, stats),
-    watch: runnerIntakeWatch(cfg, stats) };
+    watch: runnerIntakeWatch(cfg, stats),
+    ruler: runnerIntakeRuler(cfg, stats) };
 }
