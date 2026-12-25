@@ -229,11 +229,12 @@
     "tools/lib/social-monitors.mjs", "tools/lib/social-lock.mjs",
     "tools/lib/strategy-statements.mjs", "tools/lib/rich-ask.mjs"
    ]},
-  {"id": "read-back", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the quality reviewer", "answerer": "the account manager",
-   "confirm": "the reviewer confirms the restated brief",
+  {"id": "read-back", "road": "tools", "gate": "tools", "built": true,
+   "opener": "the account manager, who asks for the page",
+   "answerer": "the quality reviewer",
+   "confirm": "the account manager: takes the page or asks again",
    "sites": [
-    "tools/lib/read-back.mjs"
+    "tools/lib/read-back.mjs", "tools/lib/read-back-talk.mjs"
    ]},
   {"id": "build-compare", "road": "tools", "gate": "tools", "built": false,
    "opener": "the comparing seat", "answerer": "the site maker",

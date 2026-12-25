@@ -154,7 +154,10 @@ const PAGE = { en: 'Your site has a Home page and a Contact page in English '
   + 'F7C948 from your own logo.',
 ar: 'موقعكم يضم صفحة رئيسية وصفحة تواصل بالعربية والإنجليزية من '
   + 'اليمين إلى اليسار بالألوان 10151C و F7C948 من شعاركم.' };
-const asking = (a) => ({ ask: async () => ({ text: JSON.stringify(a) }) });
+// the reader's page, and the account manager's yes on taking it
+const asking = (a) => ({ ask: async (q) => ({ text:
+  q.system.includes('Confirm or not')
+    ? '{"settled":true,"words":"I take the page."}' : JSON.stringify(a) }) });
 
 test('4re: payment is asked only after the brief is confirmed',
   async () => {

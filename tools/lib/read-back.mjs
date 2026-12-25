@@ -20,6 +20,8 @@ import {
 import {
   amendmentCount, missingFacts, requiredFacts,
 } from './read-back-facts.mjs';
+import { pageTalk } from './read-back-talk.mjs';
+import { talkProblems } from './talks.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['client-message'];
@@ -183,13 +185,6 @@ export function taskOf(order) {
     + `live, ${JSON.stringify(factsOf(order).coming)} coming.\n[END DATA]` };
 }
 
-const parse = (text) => {
-  try {
-    const m = /\{[\s\S]*\}/.exec(String(text));
-    return m ? JSON.parse(m[0]) : undefined;
-  } catch { return undefined; }
-};
-
 /** The read-back: asks the seat, diffs, and returns the order with
  * `readBack` set (`held` on any mismatch or fault, else
  * `awaiting-client` with the page queued for the client), or
@@ -199,14 +194,18 @@ export async function readBack(order, deps) {
     return { problems: ['only an order on a signed intake has a read-back'] };
   }
   const { system, task } = taskOf(order);
-  const got = parse((await deps.ask({ actions: ACTIONS,
-    seat: READ_BACK_SEAT, system,
-    task })).text);
-  if (!got?.summary || !got.facts) {
+  const faults = (got) => [...factDiff(factsOf(order), got.facts)
+    .map((d) => `${d.fact} differs`),
+  ...summaryProblems(got.summary, got.facts, signedOf(order))];
+  const { got, talks } = await pageTalk({ seat: READ_BACK_SEAT, system, task,
+    actions: ACTIONS, faults, key: hashOf(factsOf(order)) }, deps,
+  structuredClone(order.readBackTalk ?? {}));
+  if (!got) {
     return { problems: ['the read-back seat did not answer in the shape '
       + 'asked'] };
   }
-  return recordReadBack(order, got, deps);
+  const { readBackTalk: _, ...done } = order;
+  return recordReadBack(done, got, { ...deps, talks });
 }
 
 /** The signed facts the page must keep, and the amendments' count. */
@@ -231,7 +230,8 @@ export function recordReadBack(order, got, deps = {}) {
   const held = diff.length > 0 || faults.length > 0;
   const rec = { status: held ? 'held' : 'awaiting-client', seat:
     READ_BACK_SEAT, at, factsHash: hashOf(facts), facts, diff, faults,
-    summary: got.summary, lang, history: [...(order.readBack?.history ?? []),
+    summary: got.summary, lang, ...(deps.talks ? { talks: deps.talks }
+      : {}), history: [...(order.readBack?.history ?? []),
       ...(order.readBack ? [{ at: order.readBack.at, status:
         order.readBack.status }] : [])] };
   const queue = order.clientQueue ?? [];
@@ -251,6 +251,8 @@ export function confirmReadBack(order, typed, by, isWord, now = new Date()) {
     return { problems: [`the read-back is ${r?.status ?? 'not made'}: `
       + 'nothing to confirm'] };
   }
+  const open = talkProblems(r.talks);
+  if (open.length) return { problems: open };
   if (!isWord(typed)) {
     return { problems: ['the typed word is not a confirming word'] };
   }
@@ -279,6 +281,9 @@ export function readBackHolds(order, step) {
     return needed(order) ? [`held-by-read-back: no `
       + `read-back of the signed brief is made; ${step} waits for it`] : [];
   }
+  const open = talkProblems(r.talks);
+  if (open.length) return [`held-by-read-back: ${open.join('; ')}; ${step} `
+    + 'waits'];
   if (r.status === 'confirmed' && r.factsHash === hashOf(factsOf(order))) {
     return [];
   }
