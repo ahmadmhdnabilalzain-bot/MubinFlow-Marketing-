@@ -40,6 +40,7 @@ export function marketingReadingOf(client: string, at: string,
   return { client, address, readAt: at, status: r.status, title: r.title,
     description: r.description, language: r.language,
     headings: r.headings, words: r.words, links: r.links, forms: r.forms,
+    ...(r.text === undefined ? {} : { text: r.text }),
     canonical: r.canonical, hreflang: r.hreflang,
     ...(r.logos ? { logos: r.logos } : {}) };
 }

@@ -76,24 +76,44 @@ describe("the chat agent's browser", () => {
     expect(asked).toHaveLength(1);
   });
 
-  it("asks the wired source for a profile's figures, and counts it",
+  it("asks the wired source for a profile and its posts, priced",
     async () => {
       const { ports } = await rig({ [INSTA]: read(INSTA) });
       const asked: unknown[] = [];
       const figures = { ...ports.publicFigures, can: async () => true,
         account: async (_c: string, q: unknown) => {
           asked.push(q);
-          return { ok: true as const, account: { followers: 1200 } };
-        } } as never;
+          return { ok: true as const, micros: 3760,
+            account: { followers: 1200 } };
+        },
+        posts: async () => ({ ok: true as const, micros: 1880,
+          complete: true, notRead: [],
+          posts: [{ captionData: "New oven" }] }) } as never;
       const p = { ...ports, publicFigures: figures };
       const a = await marketingBrowser({ ports: p, client: C,
         order: "o3" }).open(INSTA);
       expect(asked).toEqual([{ platform: "instagram",
         handle: "dunebakery" }]);
       expect(a.text).toContain("1200");
+      expect(a.text).toContain("New oven");
       expect(await marketingBrowseCount(p, C, "o3"))
-        .toEqual({ reads: 1, looks: 0, figures: 1 });
+        .toEqual({ reads: 1, looks: 0, figures: 2, micros: 5640 });
     });
+
+  it("counts what a refused read of a source still cost", async () => {
+    const { ports } = await rig({ [INSTA]: read(INSTA) });
+    const figures = { ...ports.publicFigures, can: async () => true,
+      account: async () => ({ ok: false as const, code: "not-found",
+        message: "no such account", micros: 1880 }),
+      posts: async () => ({ ok: false as const, code: "not-offered",
+        message: "no posts here" }) } as never;
+    const p = { ...ports, publicFigures: figures };
+    const a = await marketingBrowser({ ports: p, client: C,
+      order: "o4" }).open(INSTA);
+    expect(a.text).toContain("no such account");
+    expect(await marketingBrowseCount(p, C, "o4"))
+      .toEqual({ reads: 1, looks: 0, figures: 1, micros: 1880 });
+  });
 
   it("counts every call of the order, the refused ones included",
     async () => {
@@ -101,15 +121,32 @@ describe("the chat agent's browser", () => {
       await b.open(SITE);
       await b.open(`${SITE}gone`);
       expect(await marketingBrowseCount(ports, C, "o1"))
-        .toEqual({ reads: 2, looks: 0, figures: 0 });
+        .toEqual({ reads: 2, looks: 0, figures: 0, micros: 0 });
     });
 
-  it("stops at the bound of one chat", async () => {
-    const { ports, asked } = await rig({ [SITE]: read(SITE) });
-    const b = marketingBrowser({ ports, client: C, order: "o2",
-      bound: 1 });
+  it("has no ceiling, and reads a page only once", async () => {
+    const { b, asked, ports } = await rig({ [SITE]: read(SITE) });
+    for (let i = 0; i < 80; i++) await b.open(`${SITE}p${i}`);
     await b.open(SITE);
-    expect((await b.open(SITE)).text).toContain("no more pages");
+    const again = await b.open(SITE);
+    expect(again.text).toContain("Dune Bakery, Dubai");
+    expect(asked).toHaveLength(81);
+    expect((await marketingBrowseCount(ports, C, "o1")).reads).toBe(81);
+  });
+
+  it("gives a long page whole, in parts", async () => {
+    const long = `${"bread ".repeat(12_000)}THE-END`;
+    const { b, asked } = await rig({
+      [SITE]: read(SITE, { text: long }) });
+    const one = JSON.parse((await b.open(SITE)).text);
+    expect(one.more).toBeGreaterThan(0);
+    let all = one.text, next = one.more;
+    while (next !== undefined) {
+      const part = JSON.parse((await b.open(SITE, next)).text);
+      all += part.text;
+      next = part.more;
+    }
+    expect(all).toBe(long);
     expect(asked).toHaveLength(1);
   });
 });
@@ -125,6 +162,6 @@ describe("in the chat", () => {
       expect(seen[0]!.browse).toBeDefined();
       await seen[0]!.browse!.open(SITE);
       expect(await marketingBrowseCount(r.ports, "demo-bakery", "o9"))
-        .toEqual({ reads: 1, looks: 0, figures: 0 });
+        .toEqual({ reads: 1, looks: 0, figures: 0, micros: 0 });
     });
 });

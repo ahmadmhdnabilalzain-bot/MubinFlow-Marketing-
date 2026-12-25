@@ -47,7 +47,7 @@ export type {
   MarketingIntakeReviewerInput, MarketingIntakeVerdict,
 } from "./intake-chat-types";
 export {
-  marketingBrowser, marketingBrowseCount, MARKETING_BROWSE_BOUND,
+  marketingBrowser, marketingBrowseCount, MARKETING_PAGE_PART,
   type MarketingBrowser, type MarketingBrowseAnswer,
   type MarketingBrowserConfig, type MarketingPicture,
 } from "./intake-chat-browse";

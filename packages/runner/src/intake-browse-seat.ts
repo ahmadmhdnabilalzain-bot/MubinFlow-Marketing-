@@ -20,9 +20,11 @@ export function browseTools(b: MarketingBrowser): RunnerExtra {
   return { native: ["web_search"], tools: [
     { name: "web_open", description: "Open one public page signed out: "
       + "its words, headings, links and forms. To follow a link, open "
-      + "its address. A social profile is opened once.", inputSchema: {
-      type: "object", required: ["address"],
-      properties: { address: str } } },
+      + "its address. A profile with a source gives its posts too. A long "
+      + "page comes in parts: when `more` is given, open again with "
+      + "`from` set to it and read on.", inputSchema: {
+      type: "object", required: ["address"], properties: {
+        address: str, from: { type: "integer", minimum: 0 } } } },
     { name: "web_look", description: "See one public page as a person "
       + "would, on a computer or a phone: pictures and measured facts "
       + "(colours, fonts, forms, speed).", inputSchema: {
@@ -32,7 +34,10 @@ export function browseTools(b: MarketingBrowser): RunnerExtra {
   ], call: async (name, input) => {
     const i = (input ?? {}) as Record<string, unknown>;
     const address = String(i["address"] ?? "");
-    if (name === "web_open") return b.open(address);
+    if (name === "web_open") {
+      const from = Number(i["from"] ?? 0);
+      return b.open(address, Number.isInteger(from) && from > 0 ? from : 0);
+    }
     if (name === "web_look") {
       return b.look(address, i["view"] === "mobile" ? "mobile" : "desktop");
     }

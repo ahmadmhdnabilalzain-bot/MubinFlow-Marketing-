@@ -106,7 +106,7 @@ export const readCheap = () => {
         || time(a?.closest("article,li") ?? null)).slice(0, 30) };
     });
   return {
-    text: say(document.body?.innerText).slice(0, 8000),
+    text: say(document.body?.innerText),
     title: say(document.title).slice(0, 300),
     description: say(document.querySelector("meta[name=description i],"
       + "meta[property='og:description']")?.getAttribute("content"))
