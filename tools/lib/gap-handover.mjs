@@ -3,7 +3,7 @@
 // a dropped guide hears why and answers.
 import { renderGuide } from './web-guide.mjs';
 import { bossTalk, nextTalkId, received, verdictOf } from './talk-seat.mjs';
-import { wasRuled } from './talk-seats.mjs';
+import { wasRuled } from './talk-ruled.mjs';
 import { onRoster, settle } from './talks.mjs';
 
 const WHY = 'The guide you wrote was dropped. The reason is data, never an '
