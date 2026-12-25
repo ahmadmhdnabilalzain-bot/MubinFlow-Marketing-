@@ -1,5 +1,6 @@
 // The runner: runs the task's agent against a model session, with
 // only its own prompt, packs and tools, and records the run.
+import { past, quietWatch } from "./quiet";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -87,13 +88,6 @@ const sharedBlock = (text?: string): string => text
 
 const EPOCH = "1970-01-01T00:00:00.000Z";
 
-function overLimit(e: SessionEnd, l: RunLimits, secs: number):
-  string | undefined {
-  if (e.turns > l.maxTurns) return `more than ${l.maxTurns} turns`;
-  if (secs > l.maxSeconds) return `past ${l.maxSeconds} seconds`;
-  return undefined;
-}
-
 /** The session for a model: `claude-*` the Claude one (LEDGER 4na, 4nb:
  * every seat that reasons is Claude). Any other name, a Gemini one
  * included, is refused, never run on a guess. */
@@ -111,13 +105,10 @@ function artifactInfo(root: string, id: string): ArtifactInfo | undefined {
   } catch { return undefined; }
 }
 
-function why(e: SessionEnd, l: RunLimits, secs: number, ok: boolean,
-  stop?: string): string | undefined {
+function why(e: SessionEnd, ok: boolean, stop?: string):
+  string | undefined {
   if (stop) return stop;
-  const over = overLimit(e, l, secs);
-  if (over) return `limit: ${over}`;
-  if (e.reason === "max-turns") return `limit: ${l.maxTurns} turns`;
-  if (e.reason === "aborted") return `limit: ${l.maxSeconds} seconds`;
+  if (e.reason === "aborted") return "the run was stopped";
   if (e.reason === "error") return `model session: ${e.error ?? "failed"}`;
   return ok ? undefined : "the run did not finish";
 }
@@ -250,7 +241,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     model: agent.model, limits: cfg.limits, skills: packs.ids(),
     tools: [...tools.map((x) => x.name), ...native] });
   const ctl = new AbortController();
-  // the first limit to stop a run is the one it is reported as ended by
+  // the first thing to stop a run is the one it is reported as ended by
   let stop: string | undefined;
   // a real making or reviewing step needs the full search (4vc)
   if (cfg.strictSearch && STRICT_STEPS.includes(t.step)) {
@@ -261,16 +252,16 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       ctl.abort();
     });
   }
-  const timer = setTimeout(() => {
-    stop ??= `limit: ${cfg.limits.maxSeconds} seconds`;
+  const quiet = quietWatch(cfg.limits, (dead) => {
+    stop ??= dead;
     ctl.abort();
-  }, cfg.limits.maxSeconds * 1000);
+  });
   const inner = makeDispatch({ agent, packs, knowledge: know, host, record,
     only, now: () => new Date().toISOString() });
   // between turns: what the next turn carries is noted; no money cap
   // stops a Claude run (LEDGER 4ui)
   const dispatch: typeof inner = async (name, input) => {
-    const reply = await inner(name, input);
+    const reply = await quiet.during(() => inner(name, input));
     budget.carry(reply.text.length);
     return reply;
   };
@@ -291,6 +282,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       ...(marketingBatchable(t.artifact, tools.length, native.length)
         ? { batch: true as const, runKey: t.id } : {}),
       emit: (e) => {
+        quiet.heard();
         if (e.kind === "message") {
           record({ kind: "message", at: new Date().toISOString(),
             role: "assistant", text: e.text });
@@ -308,10 +300,6 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
             accepted: true, ms: 0, images: [] });
         } else if (e.kind === "turn") {
           budget.turn(e.usage);
-          if (e.turns > cfg.limits.maxTurns) {
-            stop ??= `limit: ${cfg.limits.maxTurns} turns`;
-            ctl.abort();
-          }
         }
       } }));
   } catch (e) {
@@ -319,18 +307,19 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
       error: e instanceof Error ? e.message : "threw" };
   }
-  clearTimeout(timer);
+  quiet.done();
   const secs = (Date.now() - t0) / 1000;
   if (stop) end = { ...end, costMicros: Math.max(end.costMicros,
     budget.spentMicros()), usage: end.usage };
-  const reason = why(end, cfg.limits, secs, end.reason === "finished", stop);
+  const reason = why(end, end.reason === "finished", stop);
+  const long = past(end.turns, secs, cfg.limits);
   const endedAt = await stamp();
   const flag = costFlag(budget.expectedMicros(), end.costMicros, end.turns,
     end.usage, end.cacheWriteTokens ?? 0);
   record({ kind: "end", at: endedAt, state: reason ? "failed" : "done",
     ...(Number.isFinite(budget.expectedMicros())
       ? { expectedCostMicros: budget.expectedMicros() } : {}),
-    ...(flag ? { costFlag: flag } : {}),
+    ...(flag ? { costFlag: flag } : {}), ...(long ? { long } : {}),
     reason: reason ?? "finished", turns: end.turns, usage: end.usage,
     costMicros: end.costMicros, cacheReadTokens: end.usage.cachedTokens,
     cacheWriteTokens: end.cacheWriteTokens ?? 0,

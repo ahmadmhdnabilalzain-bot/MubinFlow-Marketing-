@@ -8,6 +8,7 @@ import {
   marketingRefuse, type MarketingClock, type MarketingFiles,
   type MarketingViewer,
 } from "@payroll/marketing/marketing";
+import { quietWatch } from "@payroll/marketing-runner";
 import type {
   ModelSession, RunLimits, SessionEnd, ToolReply,
 } from "@payroll/marketing-runner";
@@ -104,12 +105,15 @@ export function createFrameViewer(c: ViewerConfig): MarketingViewer {
     const calls: { name: string; input: unknown }[] = [];
     const t = { said: "", submitted: undefined as unknown };
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), limits.maxSeconds * 1000);
+    const quiet = quietWatch(limits, () => ctl.abort());
     const end: SessionEnd = await c.session.run({
       system: still ? SYSTEM_STILL : SYSTEM, model: c.model,
       first: firstMessage(cuts.length, refs.length, earlyFrames(cuts),
         still), tools: tools(still), native: [], limits, signal: ctl.signal,
-      emit: (e) => { if (e.kind === "message") t.said += `${e.text}\n`; },
+      emit: (e) => {
+        quiet.heard();
+        if (e.kind === "message") t.said += `${e.text}\n`;
+      },
       dispatch: async (name, input): Promise<ToolReply> => {
         calls.push({ name, input });
         if (name === "show_frames") return frameReply(cuts, refs);
@@ -118,7 +122,7 @@ export function createFrameViewer(c: ViewerConfig): MarketingViewer {
           return { text: "Report received.", images: [] };
         }
         return { text: "Refused.", images: [] };
-      } }).finally(() => clearTimeout(timer));
+      } }).finally(() => quiet.done());
     return { end, calls, ...t };
   }
 

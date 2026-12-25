@@ -181,7 +181,7 @@ export async function jobView(k: HostKit, client: string, job: string,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
   // LEDGER 4qy: no new order is shown, priced or paid
   requestRoutings: [] as MarketingJobRequestRouting[],
-  chat: chat.ok ? chat.record.turns.slice(-20) : [],
+  chat: chat.ok ? chat.record.turns : [],
   built, stage: { rows: timelineOf(facts), now: stageOf(facts),
     progress: clockOf(facts, { now, order }) },
   staging: prog.staging, quality: prog.quality,
@@ -223,7 +223,7 @@ export async function saveHosting(k: HostKit, seat: Seat, client: string,
 /** Files a change request for the reading agent, which is paid for:
  * never an empty one, nor one too long to be taken (4za). */
 async function keepWords(client: string, job: string, words: string) {
-  if (!words || tooLong(words, "chat")) return;
+  if (!words || tooLong(words)) return;
   const notes = await loadServer<typeof import("./social-view-node")>(
     "social-view-node.ts");
   await notes.noteComment(client, { id: `site-${job}-${Date.now()}`,

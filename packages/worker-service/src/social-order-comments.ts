@@ -27,7 +27,7 @@ async function send(e: JobEnv, client: string, at: string,
   const { order, piece, id } = read.row;
   const lines = replyLines(read);
   const p = rec?.pieces.find((x) => x.id === piece);
-  if (p && lines.length) p.answers = [...p.answers ?? [], ...lines].slice(-6);
+  if (p && lines.length) p.answers = [...p.answers ?? [], ...lines];
   for (const [n, w] of lines.entries()) {
     await queueClientMessage(e, { client, at, kind: "stage",
       key: `comment/${order}/${id}/${n}`, ...w,

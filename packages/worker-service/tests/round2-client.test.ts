@@ -3,7 +3,7 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { mayAsk, type LogoEvent } from "../src/logo-order";
 import { claudeSeatDrafter } from "../src/support-draft";
 import { MIX1, monthRig } from "./social-month-kit";
@@ -68,10 +68,16 @@ describe("the support drafter", () => {
       "import { spawn } from 'node:child_process';\n"
       + "spawn('sleep', ['30'], { stdio: 'inherit' });\n"
       + "setInterval(() => {}, 1000);\n");
-    const draft = claudeSeatDrafter(root, root, "INT-t", 500);
-    const got = await draft({ seat: "account-manager", matter: "other",
-      topic: "other", lang: "en", message: "hello", round: 1 } as never);
-    expect(got).toMatchObject({ ok: false,
-      message: expect.stringContaining("time limit") });
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    let done = false;
+    const got = claudeSeatDrafter(root, root, "INT-t", 500)({ seat:
+      "account-manager", matter: "other", topic: "other", lang: "en",
+      message: "hello", round: 1 } as never).finally(() => { done = true; });
+    await vi.advanceTimersByTimeAsync(599_000);
+    expect(done).toBe(false);
+    await vi.advanceTimersByTimeAsync(2_000);
+    vi.useRealTimers();
+    expect(await got).toMatchObject({ ok: false,
+      message: expect.stringContaining("no sign of life") });
   }, 8000);
 });

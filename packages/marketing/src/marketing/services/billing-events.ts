@@ -16,7 +16,6 @@ import {
   marketingTellUser, MARKETING_METER_ACTOR,
 } from "./common";
 import { marketingInvoiceFor } from "./billing-invoice";
-import { marketingOrderPaidByEvent } from "./billing-order";
 import { marketingBindSavedPlan } from "./billing-plan-bind";
 import { MarketingEventIn } from "./input";
 import {
@@ -66,6 +65,14 @@ export async function marketingHandleEvent(e: Env, input: unknown):
 
 async function judge(e: Env, f: Found, id: string, kind: MarketingEventKind):
   Promise<Out> {
+  // a charge for a service order: no road serves one. Said aloud, to our
+  // team too, and left unmarked, so a retry is refused again
+  if (f.charge.for.kind === "service") {
+    await marketingTellOperator(e.ports, f.client,
+      ["charge-without-order", f.charge.id], `no-order-${f.charge.id}`);
+    return marketingBillingRefuse("unknown-charge",
+      "no order is served by this charge; our team has it");
+  }
   const seen = await e.ports.payments.readCharge(f.client,
     f.charge.providerRef);
   const same = seen.ok && marketingMoneyToFils(seen.charge.amount)
@@ -118,9 +125,6 @@ async function apply(e: Env, f: Found, id: string, kind: string,
     const w = await st.replace(client, "charge", next, cur.version);
     if (!w.ok) return w;
     paid = next;
-    if (cur.record.for.kind === "service") {
-      return serviceEffect(st, client, cur.record, p.next, w);
-    }
     if (p.next !== "failed") {
       const b = await marketingBindSavedPlan(st, client, next);
       return !b || b.ok ? w : b;
@@ -135,25 +139,6 @@ async function apply(e: Env, f: Found, id: string, kind: string,
   if (tx.ok) return marketingOk({ fresh: true, paid });
   if (tx.code === "exists") return marketingOk({ fresh: false, paid: null });
   return marketingBillingRefuse("store-failed", tx.message);
-}
-
-/** A call-back on a service charge: success marks the order paid; a
- * failure unlinks the charge so the next attempt starts clean. */
-async function serviceEffect(st: MarketingStoreOps, client: string,
-  c: MarketingCharge, next: string,
-  w: MarketingAnswer<object, string>): Promise<MarketingAnswer<object,
-  string>> {
-  if (c.for.kind !== "service") return w;
-  if (next === "succeeded") {
-    const b = await marketingOrderPaidByEvent(st, client, c.for.order,
-      c.id);
-    return b.ok ? w : b;
-  }
-  const o = await st.get(client, "service-order", c.for.order);
-  if (!o.ok || o.record.charge !== c.id || c.for.change) return w;
-  const { charge: _gone, ...rest } = o.record;
-  const r = await st.replace(client, "service-order", rest, o.version);
-  return r.ok ? w : r;
 }
 
 async function after(e: Env, f: Found, p: MarketingEventEffect,
@@ -179,13 +164,8 @@ async function payer(e: Env, client: string, chargeId: string) {
     (a) => a.charge === chargeId);
   const tops = await e.ports.store.list(client, "top-up",
     (a) => a.charge === chargeId);
-  const orders = await e.ports.store.list(client, "service-order",
-    (o) => o.charge === chargeId || o.changes.some(
-      (x) => x.charge === chargeId));
   const by = plans.ok && plans.records[0]
     ? plans.records[0].record.approvedBy
-    : tops.ok && tops.records[0] ? tops.records[0].record.requestedBy
-      : orders.ok && orders.records[0]
-        ? orders.records[0].record.terms?.by ?? null : null;
+    : tops.ok && tops.records[0] ? tops.records[0].record.requestedBy : null;
   return by;
 }
