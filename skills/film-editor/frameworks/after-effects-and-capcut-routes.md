@@ -19,7 +19,7 @@ rely on; its output is judged as a source, never trusted as a master.
   Arabic-capable font, looked at in a render [S17].
 - Logo reveal: the `motion-design` pack's numbers (its logo reveals
   file); our agents build it from them.
-- Composite, clean-up, cut-out: the `compositor`; the suite refuses these
+- Composite, clean-up, cut-out: your composite pass; the suite refuses these
   as `not-connected` [S19].
 - Template with live text: not made by us in After Effects; write the spec
   if the client's own editor will build it.
@@ -36,7 +36,7 @@ rely on; its output is judged as a source, never trusted as a master.
   order, no letter animated alone (joining breaks), the brand colour
   within tolerance of the token. A returned element that moves the picture
   is a change after lock.
-- The `compositor` does composites with the Blender engine; a need it
+- The composite pass does composites with the Blender engine; a need it
   cannot meet is written in Open items. No step waits for a person.
 
 ## CapCut
@@ -77,7 +77,7 @@ rely on; its output is judged as a source, never trusted as a master.
   person.
 - **Studio title layers in the suite** fit a title or lower third in an
   Arabic-capable font.
-- **The `compositor`** fits cut-out, clean-up and composite; **code-
+- **The composite pass** fits cut-out, clean-up and composite; **code-
   rendered video** (see [code-rendered
   video](code-rendered-video.md)) fits many versions of a fixed graphic.
 - **CapCut output is a source**, judged and probed, never a master; a

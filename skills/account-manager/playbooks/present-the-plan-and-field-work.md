@@ -9,7 +9,7 @@ asks for a redo of shot work.
 
 ## Inputs
 The `marketing-strategy` section on platforms, formats and mix; the
-one-line choice; the media source per piece; the costing desk's lines
+one-line choice; the media source per piece; the Project Manager's cost lines
 (shoot, other services); the client's words.
 
 ## Steps
@@ -42,7 +42,7 @@ one-line choice; the media source per piece; the costing desk's lines
   a counted round) from a reshoot (a new order).
 - Reshoot: write the [new order](../templates/request-routing.md):
   the request, the change (new day, new look, new items), the price
-  from the costing desk's field-work line, options, and the date.
+  from the cost sheet's field-work line, options, and the date.
   Work starts after payment.
 - Client asks "why not cheaper": a smaller plan, never a discount.
 - A line waits for a price: never a rounded or guessed total; send

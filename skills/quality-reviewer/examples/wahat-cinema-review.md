@@ -27,18 +27,18 @@ or re-prompted by the reviewer.
   anatomy in the hero moment. Owner: generation specialist. One
   change: refuse the attempt.
 - Cut at 00:33, shot 8 to 9: the grade moves from warm to cool.
-  Fault, continuity. Owner: colourist. One change: match across the
+  Fault, continuity. Owner: film editor (grade). One change: match across the
   cut.
 - Music, 00:34 to 00:41: a sung phrase of six words in a language
-  nobody on the team reads. Held, licence and reading. Owner: sound
-  designer, compliance. One change: licence row filled, phrase read
+  nobody on the team reads. Held, licence and reading. Owner: film
+  editor, compliance. One change: licence row filled, phrase read
   by the reader panel.
 - Voice-over: a clone of the chairman's voice. No real person's voice
   is cloned, consent or not. Stop. Owner: creative director, then
   compliance. One change: a designed voice with no claim of
   resemblance, or his own recording.
 - Mix: -14 LUFS integrated, -0.2 dBTP, one pass. Held, no cinema
-  line given. Owner: sound designer. One change: give the
+  line given. Owner: film editor (sound). One change: give the
   exhibitor's figure and measure to it.
 
 ## Shot 7, the hero hand

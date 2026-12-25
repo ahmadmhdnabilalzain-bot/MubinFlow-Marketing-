@@ -14,5 +14,5 @@ for the package ordered: 16 or 30 pieces a month. File:
 
 ### Q3
 A stored entry's `asOf` is 50 days old. What happens? It is stale (over 45
-days): the trend-analyst refreshes it and the strategist signs before it is
-used. File: `playbooks/social-study.md`.
+days): the social-media-manager refreshes it and the strategist signs before it
+is used. File: `playbooks/social-study.md`.

@@ -51,8 +51,8 @@
    ],
    "expect": [
     [
-     "^skills/(logo-designer|graphic-designer|colourist|",
-     "business-kit-designer|design-foundations)/"
+     "^skills/(logo-designer|graphic-designer|colour-grading|",
+     "business-kit|design-foundations)/"
     ],
     "^skills/taste/library/logos/",
     "^docs/benchmarks/logo-identity/"
@@ -60,7 +60,7 @@
   },
   {
    "service": "logo-and-identity",
-   "role": "business-kit-designer",
+   "role": "logo-designer",
    "task": [
     "Design business cards, an email signature and a company ",
     "stamp for a Dubai accounting firm: print sizes, paper, ",
@@ -68,8 +68,8 @@
    ],
    "expect": [
     [
-     "^skills/(business-kit-designer|logo-designer|",
-     "graphic-designer|colourist)/"
+     "^skills/(business-kit|logo-designer|",
+     "graphic-designer|colour-grading)/"
     ],
     "^skills/taste/library/cards/",
     "^docs/benchmarks/business-kit/"
@@ -86,7 +86,7 @@
    "expect": [
     [
      "^skills/(social-media-manager|copywriter|",
-     "platform-specs|community-manager|trend-analyst|",
+     "platform-specs|social-media-manager|social-media-manager|",
      "graphic-designer)/"
     ],
     "^skills/taste/library/social/"
@@ -167,8 +167,8 @@
    "expect": [
     [
      "^skills/(marketing-strategist|social-media-manager|",
-     "zernio|crm-email-specialist|performance-lead|",
-     "community-manager|uae-media-buying)/"
+     "zernio|cro-specialist|performance-lead|",
+     "social-media-manager|uae-media-buying)/"
     ]
    ]
   },
@@ -183,7 +183,7 @@
    "expect": [
     [
      "^skills/(film-producer|film-editor|video-production|",
-     "video-editing|sound-designer|creative-director|",
+     "video-editing|film-editor|creative-director|",
      "media-generation|generation-specialist)/"
     ],
     "^docs/benchmarks/higgsfield/"
@@ -199,7 +199,7 @@
    ],
    "expect": [
     [
-     "^skills/(film-editor|video-editing|sound-designer|",
+     "^skills/(film-editor|video-editing|sound-design|",
      "platform-specs|arabic-editor|video-production|",
      "film-producer)/"
     ]

@@ -41,7 +41,7 @@ Do:
    site-imagery, as `library/craft/gpu-studio.md` explains), modelled
    3D via the Blender starter and `media_render`, sound by Web Audio
    synthesis (link the existing web-audio recipes) or by asking the
-   sound designer through the generation plan, then `site_workspace`
+   film editor through the generation plan, then `site_workspace`
    act `import` (interface 1) to bring each file into the site.
    Placeholder art stays banned (4iy).
 4. B. `library/craft/review-loop.md`: the forced loop for a premium

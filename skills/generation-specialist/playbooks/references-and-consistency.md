@@ -111,7 +111,7 @@ One sheet per film, in the `generation-plan`, before any shot. Blocks:
   once from the client's pictures or the design, like a character sheet.
 - Light: hour, direction, colour temperature, per scene.
 - Lens: focal-length family and aperture, per scene.
-- Grade: palette and contrast, per scene; the `colourist` holds it.
+- Grade: palette and contrast, per scene; the `film-editor` holds it.
 
 Done when every shot row's entities are on the sheet. Each reference
 carries its role ([reference roles](../frameworks/reference-roles.md)).
@@ -160,7 +160,7 @@ ending in the row. For a hard change, name one carrier that stays fixed
 - Change them only at a scene change, and write the change in the row.
 - A face changes with the lens and the light: a different one reads as
   a different person.
-- Give the `colourist` the sheet; the grade is matched across the film
+- Give the `film-editor` the sheet; the grade is matched across the film
   after, never used to hide a mismatch.
 
 ### Limits

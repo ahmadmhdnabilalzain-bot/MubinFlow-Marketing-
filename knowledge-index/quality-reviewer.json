@@ -291,7 +291,7 @@
   ]},
   {"file":
    "film-audit.md",
-   "hash":"d5d072aa08",
+   "hash":"9f61c43021",
    "tags":[
    "equals","file","captions","held","second","approved","checked",
    "export"
@@ -312,7 +312,7 @@
   ]},
   {"file":
    "final-listen.md",
-   "hash":"4c0bd1dc94",
+   "hash":"ae12bd6cac",
    "tags":[
    "read-back","file","words","against","fault","matches","pass","script"
   ],"sections":[
@@ -324,7 +324,7 @@
   ]},
   {"file":
    "logo-sheet.md",
-   "hash":"02fe56ea7f",
+   "hash":"b5b37df1c5",
    "tags":[
    "line","mark","sizes","fails","pass","scoring","arabic","every"
   ],"sections":[
@@ -409,9 +409,9 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-film-audit.md",
-   "hash":"77a5296680",
+   "hash":"bb8efec1df",
    "tags":[
-   "caption","pass","arabic","clean","findings","holds","opening","dbtp"
+   "caption","pass","arabic","clean","holds","opening","dbtp","export"
   ],"sections":[
    [1,1,"Film review"],
    [10,2,"Summary"],
@@ -499,9 +499,10 @@
   ]},
   {"file":
    "hayat-routes-review.md",
-   "hash":"2b9e27dc73",
+   "hash":"dae574774d",
    "tags":[
-   "route","arabic","search","string","approved","letter","logo","sheets"
+   "route","arabic","search","string","approved","letter","sheets",
+   "squeezed"
   ],"sections":[
    [1,1,"Example: Hayat Bakeries, three logo routes"],
    [10,2,"Verdict"],
@@ -622,9 +623,9 @@
   ]},
   {"file":
    "wahat-cinema-review.md",
-   "hash":"0c807ce262",
+   "hash":"fa57dd9b67",
    "tags":[
-   "shots","owner","change","film","line","arabic","cinema","held"
+   "shots","film","owner","change","line","arabic","cinema","editor"
   ],"sections":[
    [1,1,"Example: Wahat Clinics, 45-second cinema film"],
    [9,2,"Verdict: return"],
@@ -672,7 +673,7 @@
   ]},
   {"file":
    "accessibility-rows.md",
-   "hash":"27b02468c6",
+   "hash":"cf53c8a1c5",
    "tags":[
    "text","fail","order","read","export","contrast","words","test"
   ],"sections":[
@@ -811,7 +812,7 @@
   ]},
   {"file":
    "expected-spend.md",
-   "hash":"bb8084c782",
+   "hash":"ff2d3be9e3",
    "tags":[
    "assets","attempts","expected","plan","share","ceiling","redo","cost"
   ],"sections":[
@@ -861,20 +862,20 @@
   ]},
   {"file":
    "independence.md",
-   "hash":"041370b886",
+   "hash":"2a99990a2f",
    "tags":[
    "review","record","same","maker","piece","fault","reviewer","verdict"
   ],"sections":[
    [1,1,"Independence"],
    [6,2,"Who does what"],
-   [20,2,"You never mend"],
-   [33,2,"When you are the maker's reviewer and the maker's colle…"],
-   [41,2,"Pressure, and what it is"],
-   [55,2,"Consistency"],
-   [62,2,"Worked mini-example"],
-   [72,2,"The five threats, and what each looks like here (read 2…"],
-   [101,2,"Method: the independence check before a review"],
-   [111,2,"Choosing"]
+   [19,2,"You never mend"],
+   [32,2,"When you are the maker's reviewer and the maker's colle…"],
+   [40,2,"Pressure, and what it is"],
+   [54,2,"Consistency"],
+   [61,2,"Worked mini-example"],
+   [71,2,"The five threats, and what each looks like here (read 2…"],
+   [100,2,"Method: the independence check before a review"],
+   [110,2,"Choosing"]
   ]},
   {"file":
    "inspection-switching.md",
@@ -923,7 +924,7 @@
   ]},
   {"file":
    "marks-through-the-chain.md",
-   "hash":"9c4421ba51",
+   "hash":"f64cf1d9d1",
    "tags":[
    "credentials","label","read","marks","file","platform","visible",
    "export"
@@ -1122,7 +1123,7 @@
   ]},
   {"file":
    "words-on-screen-and-captions.md",
-   "hash":"2746cb63d1",
+   "hash":"221b09eaa7",
    "tags":[
    "line","arabic","read","seconds","counting","holds","captions","words"
   ],"sections":[
@@ -1162,7 +1163,7 @@
  {"dir":"library/measured-qc","files":[
   {"file":
    "artefact-guide.md",
-   "hash":"698324555f",
+   "hash":"3d202b6484",
    "tags":[
    "looks","test","banding","blocking","frame","here","judgment","edges"
   ],"sections":[
@@ -1212,7 +1213,7 @@
   ]},
   {"file":
    "measured-qc-run.md",
-   "hash":"22a200e2f3",
+   "hash":"902d50c236",
    "tags":[
    "file","film","pass","done","lines","against","held","steps"
   ],"sections":[
@@ -1226,9 +1227,9 @@
   ]},
   {"file":
    "measured-qc.md",
-   "hash":"ec2a498aa1",
+   "hash":"2b0a807955",
    "tags":[
-   "read","black","file","freeze","here","frame","clips","film"
+   "read","black","file","freeze","here","film","frame","clips"
   ],"sections":[
    [1,1,"Measured film QC: the numbers behind a picture and soun…"],
    [20,2,"1. Read the file before you read the picture (ffprobe, …"],
@@ -1270,7 +1271,7 @@
   ]},
   {"file":
    "video-metrics.md",
-   "hash":"b0b70a93b5",
+   "hash":"5c4bda9d6f",
    "tags":[
    "file","ssim","psnr","vmaf","here","frame","s6800","clip"
   ],"sections":[
@@ -1588,9 +1589,9 @@
   ]},
   {"file":
    "accept-voice-effects-music.md",
-   "hash":"d3ebf9824a",
+   "hash":"cb8ac67673",
    "tags":[
-   "voice","audio","test","read","sound","track","blocked","match"
+   "voice","audio","test","read","track","blocked","match","route"
   ],"sections":[
    [1,1,"Playbook: accept or refuse a voice, effect or music ass…"],
    [3,2,"Trigger"],
@@ -1609,7 +1610,7 @@
   ]},
   {"file":
    "audit-finished-film.md",
-   "hash":"d045e847db",
+   "hash":"f3ec9a19a8",
    "tags":[
    "file","platform","film","flash","line","seconds","test","every"
   ],"sections":[
@@ -1790,7 +1791,7 @@
   ]},
   {"file":
    "review-cinema-frames.md",
-   "hash":"bd48eaf6d5",
+   "hash":"8cee41b954",
    "tags":[
    "film","cinema","frame","line","read","shot","note","hand"
   ],"sections":[
@@ -1829,9 +1830,9 @@
   ]},
   {"file":
    "review-generation-plan.md",
-   "hash":"e7d8e99836",
+   "hash":"be089a0973",
    "tags":[
-   "plan","asset","money","return","expected","shot","check","cost"
+   "plan","asset","money","return","expected","shot","check","done"
   ],"sections":[
    [1,1,"Playbook: review a generation plan before money is spent"],
    [3,2,"Trigger"],
@@ -1969,10 +1970,10 @@
   ]},
   {"file":
    "review-finished-film.md",
-   "hash":"1b56e3641f",
+   "hash":"0ae9f865b8",
    "tags":[
-   "against","destinations","name","result","review","approved","brand",
-   "checksum"
+   "against","destinations","name","pass","result","review","sound",
+   "approved"
   ],"sections":[
    [1,1,"Template: review of a finished film"]
   ]},

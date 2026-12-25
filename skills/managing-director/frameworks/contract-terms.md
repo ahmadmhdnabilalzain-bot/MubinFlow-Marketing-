@@ -131,7 +131,7 @@ Starting point, six steps:
 2. Classify: revision inside the free rounds (clear, workable,
    inside the brief), or change (rework, new direction, new deliverable,
    new language, new platform, a deadline cut).
-3. Re-cost: the costing analyst issues a new sheet for the change only.
+3. Re-cost: the project manager issues a new sheet for the change only.
 4. Send: scope, price with no tax line, effect on dates, the payment
    instruction, a one-line "work starts on payment".
 5. Approval: the named approver replies in writing; a missing reply is not

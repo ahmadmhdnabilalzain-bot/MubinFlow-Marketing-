@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"59d383b6db",
+   "hash":"9f84f49e99",
    "tags":[
    "playbooks","frameworks","film","read","shots","editing","generated",
    "lock"
@@ -134,9 +134,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"a5fdc99c63",
+   "hash":"43a6bdbe56",
    "tags":[
-   "file","edit","finished","grade","look","draft","loudness","tools"
+   "file","grade","edit","finished","look","draft","loudness","tools"
   ],"sections":[
    [1,1,"Tools"],
    [11,2,"The edit suite (packages/edit)"],
@@ -157,7 +157,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"c89d9cb2e1",
+   "hash":"0b109f4be2",
    "tags":[
    "arabic","holds","judgment","word","emirati","voice","compliance",
    "lines"
@@ -199,7 +199,7 @@
   ]},
   {"file":
    "passes-and-lock-check.md",
-   "hash":"d28ae977a8",
+   "hash":"6cd9f23d43",
    "tags":[
    "evidence","lock","pass","frames","change","frame","list","passes"
   ],"sections":[
@@ -211,7 +211,7 @@
   ]},
   {"file":
    "rights-scope-check.md",
-   "hash":"4b5c2279d5",
+   "hash":"6e3f9bf4f1",
    "tags":[
    "cover","film","licence","every","mark","client's","dates","elements"
   ],"sections":[
@@ -236,10 +236,10 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-rough-cut.md",
-   "hash":"82b98d7e21",
+   "hash":"6873c7ca25",
    "tags":[
-   "frame","c0233","frames","assets","seconds","technician","clip",
-   "draft"
+   "frame","c0233","frames","assets","seconds","technician","draft",
+   "number"
   ],"sections":[
    [1,1,"Rough cut (rough-cut)"],
    [12,2,"Shots"],
@@ -250,11 +250,11 @@
    [67,2,"Draft"],
    [72,2,"Open issues"],
    [75,2,"Open items"],
-   [82,2,"Hand-off"]
+   [83,2,"Hand-off"]
   ]},
   {"file":
    "najd-trailer-cut.md",
-   "hash":"594eeff095",
+   "hash":"b9af08873f",
    "tags":[
    "frames","beat","clips","cuts","every","frame","trailer","bars"
   ],"sections":[
@@ -270,7 +270,7 @@
   ]},
   {"file":
    "rahaal-live-fix.md",
-   "hash":"9d89fb2027",
+   "hash":"a13d744808",
    "tags":[
    "frames","files","frame","shot","reads","arabic","class","script"
   ],"sections":[
@@ -299,7 +299,7 @@
   ]},
   {"file":
    "rimal-rough-cut.md",
-   "hash":"0450fb6a52",
+   "hash":"cc039b9e37",
    "tags":[
    "frames","c0171","frame","assets","hold","seconds","opens","draft"
   ],"sections":[
@@ -312,11 +312,11 @@
    [90,2,"Draft"],
    [95,2,"Open issues"],
    [98,2,"Open items"],
-   [106,2,"Hand-off"]
+   [107,2,"Hand-off"]
   ]},
   {"file":
    "rimal-video-deliverable.md",
-   "hash":"60f2c3ca35",
+   "hash":"63f64fe4ff",
    "tags":[
    "item","frame","frames","line","evidence","input","arabic","c0171"
   ],"sections":[
@@ -335,7 +335,7 @@
   ]},
   {"file":
    "sahaab-video-deliverable.md",
-   "hash":"9f6dce4cde",
+   "hash":"f28d293d6f",
    "tags":[
    "item","evidence","input","claimed","pass","director","first",
    "medical"
@@ -355,7 +355,7 @@
   ]},
   {"file":
    "sidr-recitation-cut.md",
-   "hash":"b958c2620b",
+   "hash":"5977ca3d36",
    "tags":[
    "frames","lines","words","verse","voice","gaps","shots","lead-in"
   ],"sections":[
@@ -420,10 +420,10 @@
   ]},
   {"file":
    "after-effects-and-capcut-routes.md",
-   "hash":"26c08d0bfa",
+   "hash":"ebc5b5cf89",
    "tags":[
-   "effects","capcut","alpha","captions","creator","rendered","suite",
-   "agency"
+   "effects","capcut","composite","alpha","captions","creator","rendered",
+   "suite"
   ],"sections":[
    [1,1,"After Effects and CapCut: routes"],
    [11,2,"After Effects"],
@@ -433,9 +433,9 @@
   ]},
   {"file":
    "attention-in-the-emirates.md",
-   "hash":"b378d232f6",
+   "hash":"266dbfb3e2",
    "tags":[
-   "filmed","reads","first","fits","opening","faces","five","leaders"
+   "filmed","reads","first","fits","opening","sound","faces","five"
   ],"sections":[
    [1,1,"What holds attention here"],
    [15,2,"What the pieces share"],
@@ -447,7 +447,7 @@
   ]},
   {"file":
    "cinema-master-route.md",
-   "hash":"5219030a0d",
+   "hash":"f15af11123",
    "tags":[
    "cinema","master","house","films","container","accepts","editor",
    "sales"
@@ -512,7 +512,7 @@
   ]},
   {"file":
    "cuts-and-joins.md",
-   "hash":"48988290ea",
+   "hash":"8adca38e1d",
    "tags":[
    "frames","shot","match","dissolve","generated","joins","frame","wrong"
   ],"sections":[
@@ -532,7 +532,7 @@
   ]},
   {"file":
    "cycles-render-checks.md",
-   "hash":"fc66169ed5",
+   "hash":"a291c1b96d",
    "tags":[
    "blur","motion","merge","offset","subsets","cameras","frame","reads"
   ],"sections":[
@@ -543,12 +543,12 @@
   ]},
   {"file":
    "effects-request.md",
-   "hash":"a376b0da8a",
+   "hash":"6d3e7c9bcb",
    "tags":[
-   "frames","effects","compositor","flash","lettering","second","every",
-   "length"
+   "frames","effects","composite","flash","lettering","pass","second",
+   "every"
   ],"sections":[
-   [1,1,"Effects request (to the compositor)"],
+   [1,1,"Effects request (to the composite pass)"],
    [9,2,"The action effects list"],
    [26,2,"Lettering and marks"],
    [36,2,"Return"],
@@ -556,9 +556,9 @@
   ]},
   {"file":
    "film-brief-structure.md",
-   "hash":"286a0d688f",
+   "hash":"a50e745b65",
    "tags":[
-   "film","line","frames","page","shot","sound","brief","action"
+   "film","line","sound","frames","page","shot","brief","action"
   ],"sections":[
    [1,1,"Framework: the film brief page"],
    [52,2,"Example block (a fixture, not a client)"],
@@ -566,7 +566,7 @@
   ]},
   {"file":
    "generated-faults.md",
-   "hash":"7d6e3815c1",
+   "hash":"30f7187941",
    "tags":[
    "shot","faults","edit","shows","clips","banding","clean","frame"
   ],"sections":[
@@ -584,7 +584,7 @@
   ]},
   {"file":
    "nle-seats-and-routes.md",
-   "hash":"ba06b9940a",
+   "hash":"3276f38c0b",
    "tags":[
    "file","person","seats","version","final","premiere","resolve",
    "project"
@@ -617,9 +617,9 @@
   ]},
   {"file":
    "picture-lock.md",
-   "hash":"09649b3001",
+   "hash":"8a831b57e7",
    "tags":[
-   "lock","version","change","shots","move","length","pass","passes"
+   "lock","version","change","pass","shots","move","length","sound"
   ],"sections":[
    [1,1,"Picture lock"],
    [12,2,"What the lock holds"],
@@ -632,7 +632,7 @@
   ]},
   {"file":
    "picture-side-of-a-dub.md",
-   "hash":"128e96bc8b",
+   "hash":"bbfa52980f",
    "tags":[
    "frames","voice","mouth","arabic","starts","line","phrase","picture"
   ],"sections":[
@@ -728,7 +728,7 @@
   ]},
   {"file":
    "speed-and-time.md",
-   "hash":"f254626852",
+   "hash":"171a5022c7",
    "tags":[
    "frames","clip","speed","cent","shot","rate","change","generated"
   ],"sections":[
@@ -762,11 +762,11 @@
   ]},
   {"file":
    "trailer-sound-request.md",
-   "hash":"c2cd6e08d8",
+   "hash":"05950ac1d5",
    "tags":[
-   "frames","frame","picture","sound","stems","length","silence","start"
+   "frames","frame","sound","picture","stems","length","silence","start"
   ],"sections":[
-   [1,1,"Trailer sound request (to the sound-designer)"],
+   [1,1,"Trailer sound request (to the sound pass)"],
    [9,2,"Header"],
    [21,2,"Layers, with frames"],
    [36,2,"Stems"],
@@ -776,7 +776,7 @@
   ]},
   {"file":
    "trailer-structure.md",
-   "hash":"5716a696c3",
+   "hash":"741a7716e0",
    "tags":[
    "frames","trailer","beat","shots","montage","seconds","flash","title"
   ],"sections":[
@@ -793,7 +793,7 @@
   ]},
   {"file":
    "voice-handover-elevenlabs.md",
-   "hash":"b8788d3663",
+   "hash":"50b039618d",
    "tags":[
    "voice","line","file","recording","text","read","fits","never"
   ],"sections":[
@@ -868,10 +868,9 @@
   ]},
   {"file":
    "grade-in-the-edit.md",
-   "hash":"c3c0f1c0f3",
+   "hash":"c770fa32d9",
    "tags":[
-   "range","colour","grade","clips","edit","balance","colourist",
-   "deliveries"
+   "range","colour","grade","clips","edit","balance","deliveries","file"
   ],"sections":[
    [1,1,"Framework: colour correction and legal range inside the…"],
    [5,2,"When to use"],
@@ -945,7 +944,7 @@
   ]},
   {"file":
    "resolve-edit-page.md",
-   "hash":"bff0d28b36",
+   "hash":"b65f9fb121",
    "tags":[
    "clips","media","edit","proxies","timeline","resolve","s7100",
    "settings"
@@ -1008,7 +1007,7 @@
   ]},
   {"file":
    "interchange-reference.md",
-   "hash":"8cbf21ee0c",
+   "hash":"3961bf4322",
    "tags":[
    "tracks","reads","clips","list","name","otio","write","tool"
   ],"sections":[
@@ -1064,7 +1063,7 @@
   ]},
   {"file":
    "playbook-conform-by-otio.md",
-   "hash":"aa1f61efed",
+   "hash":"501db897b6",
    "tags":[
    "reference","clip","conform","reads","export","file","first","last"
   ],"sections":[
@@ -1131,7 +1130,7 @@
   ]},
   {"file":
    "content-credentials-handoff.md",
-   "hash":"d8059f77e3",
+   "hash":"126ae5fb4d",
    "tags":[
    "manifest","file","export","signed","source","c2pa","carry","check"
   ],"sections":[
@@ -1144,7 +1143,7 @@
   ]},
   {"file":
    "dialogue-premix.md",
-   "hash":"09a4ed4211",
+   "hash":"4df7ab90c0",
    "tags":[
    "voice","noise","settings","file","needs","premix","speech","afftdn"
   ],"sections":[
@@ -1186,7 +1185,7 @@
   ]},
   {"file":
    "music-fitting.md",
-   "hash":"35108f0993",
+   "hash":"6b95105f2c",
    "tags":[
    "bars","stems","loops","track","fitting","tempo","editing","music"
   ],"sections":[
@@ -1214,7 +1213,7 @@
   ]},
   {"file":
    "playbook-premix-dialogue-and-music.md",
-   "hash":"606d4b9d60",
+   "hash":"c85eaa4b48",
    "tags":[
    "tracks","note","fitted","music","voice","premix","change","dialogue"
   ],"sections":[
@@ -1283,7 +1282,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-assisted-post.md",
-   "hash":"6440b8f86e",
+   "hash":"0997b589a0",
    "tags":[
    "generated","fault","clips","tool","meaning","check","word","frames"
   ],"sections":[
@@ -1301,7 +1300,7 @@
   ]},
   {"file":
    "auto-captions.md",
-   "hash":"b8459ae752",
+   "hash":"9f9c999409",
    "tags":[
    "word","line","route","check","captions","arabic","times","reading"
   ],"sections":[
@@ -1371,7 +1370,7 @@
   ]},
   {"file":
    "change-after-lock.md",
-   "hash":"8f91a7ebb9",
+   "hash":"34da1d4dd0",
    "tags":[
    "change","shot","version","line","first","lock","cards","re-run"
   ],"sections":[
@@ -1388,7 +1387,7 @@
   ]},
   {"file":
    "choose-takes.md",
-   "hash":"01797fbaeb",
+   "hash":"eabd327169",
    "tags":[
    "takes","shot","attempt","faults","beat","match","reject","rules"
   ],"sections":[
@@ -1437,7 +1436,7 @@
   ]},
   {"file":
    "cut-a-recitation.md",
-   "hash":"d09c26eaa0",
+   "hash":"b457571713",
    "tags":[
    "line","voice","film","frames","shots","word","version","every"
   ],"sections":[
@@ -1453,7 +1452,7 @@
   ]},
   {"file":
    "cut-a-trailer.md",
-   "hash":"754fd7ae26",
+   "hash":"0e7b2a73ec",
    "tags":[
    "frames","clean","length","shot","bars","beat","frame","frameworks"
   ],"sections":[
@@ -1469,9 +1468,9 @@
   ]},
   {"file":
    "cut-an-action-sequence.md",
-   "hash":"42cca8814f",
+   "hash":"e509e5f5da",
    "tags":[
-   "shots","join","frames","sound","action","element","first","last"
+   "shots","join","sound","frames","action","element","first","last"
   ],"sections":[
    [1,1,"Playbook: cut an action sequence"],
    [9,2,"Trigger"],
@@ -1485,7 +1484,7 @@
   ]},
   {"file":
    "cut-creator-style.md",
-   "hash":"02ffe7dfe6",
+   "hash":"9cead15ad1",
    "tags":[
    "first","word","frames","caption","film","reads","files","checked"
   ],"sections":[
@@ -1506,7 +1505,7 @@
   ]},
   {"file":
    "cut-for-continuity.md",
-   "hash":"d2ff3a231b",
+   "hash":"605b58ef7e",
    "tags":[
    "shots","returns","frame","product","entity","film","first","faults"
   ],"sections":[
@@ -1524,9 +1523,9 @@
   ]},
   {"file":
    "cut-to-voice-and-music.md",
-   "hash":"18d1860e65",
+   "hash":"99d4e8578d",
    "tags":[
-   "voice","music","sound","beats","frames","phrase","words","film"
+   "voice","sound","music","beats","frames","phrase","words","film"
   ],"sections":[
    [1,1,"Playbook: cut to voice and music"],
    [5,2,"Trigger"],
@@ -1559,7 +1558,7 @@
   ]},
   {"file":
    "drive-the-edit-suite.md",
-   "hash":"1aa600b45b",
+   "hash":"6e67bc8756",
    "tags":[
    "look","draft","final","change","edit","frames","joins","need"
   ],"sections":[
@@ -1590,7 +1589,7 @@
   ]},
   {"file":
    "fix-a-live-film.md",
-   "hash":"32d8affc80",
+   "hash":"8cbf359a42",
    "tags":[
    "fault","file","shot","time","class","every","frames","never"
   ],"sections":[
@@ -1605,7 +1604,7 @@
   ]},
   {"file":
    "hand-over-to-a-person.md",
-   "hash":"dc8f14dd0c",
+   "hash":"5d2df0f2f0",
    "tags":[
    "file","person","locked","list","returns","version","frame","media"
   ],"sections":[
@@ -1621,7 +1620,7 @@
   ]},
   {"file":
    "hide-generated-faults.md",
-   "hash":"62b354f980",
+   "hash":"ee884009e8",
    "tags":[
    "fault","frames","return","shot","title","cover","attempt","director"
   ],"sections":[
@@ -1655,7 +1654,7 @@
   ]},
   {"file":
    "one-source-many-angles.md",
-   "hash":"039ea1ce0e",
+   "hash":"89e251f4e2",
    "tags":[
    "shots","angles","clip","cropped","cuts","film","generated","angle"
   ],"sections":[
@@ -1716,7 +1715,7 @@
   ]},
   {"file":
    "sacred-script-in-frame.md",
-   "hash":"1757cb994c",
+   "hash":"a3d496e41b",
    "tags":[
    "shot","reads","script","lettering","never","approves","blur","look"
   ],"sections":[
@@ -1792,26 +1791,26 @@
   ]},
   {"file":
    "take-in-the-passes.md",
-   "hash":"6e6081a257",
+   "hash":"08cf5fbe8c",
    "tags":[
    "pass","shot","lock","frame","done","frames","look","picture"
   ],"sections":[
    [1,1,"Playbook: take in the passes"],
    [9,2,"Trigger"],
-   [17,2,"Inputs"],
-   [25,2,"Steps"],
-   [62,2,"Decision points"],
-   [72,2,"Quality gate"],
-   [77,2,"Output"],
-   [82,2,"Failure modes"],
-   [90,2,"Effort"],
-   [94,2,"Choosing"]
+   [16,2,"Inputs"],
+   [24,2,"Steps"],
+   [61,2,"Decision points"],
+   [71,2,"Quality gate"],
+   [76,2,"Output"],
+   [81,2,"Failure modes"],
+   [89,2,"Effort"],
+   [93,2,"Choosing"]
   ]},
   {"file":
    "versions-and-cover.md",
-   "hash":"33be9ec19f",
+   "hash":"c04c305b65",
    "tags":[
-   "versions","loop","name","cover","shorts","done","film","destination"
+   "versions","loop","name","cover","film","shorts","done","destination"
   ],"sections":[
    [1,1,"Playbook: versions and cover"],
    [5,2,"Trigger"],
@@ -1846,7 +1845,7 @@
   ]},
   {"file":
    "write-a-film-brief.md",
-   "hash":"8eca6dd859",
+   "hash":"dbf3274640",
    "tags":[
    "lines","shot","blocks","done","arrival","brief","frame","place"
   ],"sections":[
@@ -1864,16 +1863,16 @@
  {"dir":"templates","files":[
   {"file":
    "rough-cut.md",
-   "hash":"113cad6757",
+   "hash":"b2a5b7df92",
    "tags":[
-   "frames","open","shots","items","list","lock","assets","draft"
+   "frames","open","shots","items","list","lock","sound","assets"
   ],"sections":[
    [1,1,"Template: rough-cut"],
-   [88,2,"Choosing the depth of a rough cut"]
+   [87,2,"Choosing the depth of a rough cut"]
   ]},
   {"file":
    "video-deliverable.md",
-   "hash":"f82de01ef7",
+   "hash":"a480a1d74a",
    "tags":[
    "files","items","name","yyyy-mm-dd","check","piece","client",
    "destination"

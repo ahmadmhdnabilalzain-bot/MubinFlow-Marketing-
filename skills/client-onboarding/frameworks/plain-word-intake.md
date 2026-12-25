@@ -79,8 +79,8 @@ for you in the languages you chose, ready to use." And the posting line:
 discount or change a package price: that is the owner's decision.
 
 ## The plan is what is costed
-The plan you chose, or the client asked for, is the plan the costing
-desk prices (LEDGER 4fx). A correction makes a new plan and a new
+The plan you chose, or the client asked for, is the plan the Project
+Manager costs (LEDGER 4fx). A correction makes a new plan and a new
 sheet.
 
 ## Worked

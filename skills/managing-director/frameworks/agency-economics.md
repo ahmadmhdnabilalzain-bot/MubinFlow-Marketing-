@@ -182,8 +182,8 @@ not in costs: net 11%. The first figure flatters; use the second.
 
 ## Test the sheet, not the price
 
-If delivery margin on an account reads under 45%, ask the Costing
-Analyst whether the sheet missed a cost. The price stays the owner's fixed
+If delivery margin on an account reads under 45%, ask the Project
+Manager whether the sheet missed a cost. The price stays the owner's fixed
 price; a margin test never produces a quote.
 
 ## Failure modes

@@ -1,6 +1,6 @@
 Producer: client-onboarding. Sign-off: account-manager. Readers:
 web-developer, marketing-analyst, ppc-specialist, seo-specialist,
-social-media-manager, crm-email-specialist. One row per platform or
+social-media-manager, cro-specialist. One row per platform or
 asset. The agency never records a password anywhere in this file.
 Blockers and risks are rows of Open items.
 
@@ -75,6 +75,6 @@ How and by whom each grant is removed at the end of the contract.
 | `ppc-specialist` | Ad account access: audit | YYYY-MM-DD |
 | `seo-specialist` | Search Console and site access: audit | YYYY-MM-DD |
 | `social-media-manager` | Page and profile access: first post | YYYY-MM-DD |
-| `crm-email-specialist` | List, CRM and email platform access | YYYY-MM-DD |
+| `cro-specialist` | List, CRM and email platform access | YYYY-MM-DD |
 | `operations-manager` | Seats, tools and capacity for the access | YYYY-MM-DD |
 ```

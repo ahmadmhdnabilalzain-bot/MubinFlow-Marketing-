@@ -173,5 +173,5 @@ Every Arabic hook below goes through the Arabic gate (4me).
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `crm-email-specialist` | Advise the client, who submits the templates | - |
+| `cro-specialist` | Advise the client, who submits the templates | - |
 | `creative-director` | Sign off or return | - |

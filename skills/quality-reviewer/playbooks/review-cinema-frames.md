@@ -87,8 +87,8 @@ not clear a hand. Rules:
 
 ## Decision points
 - Any critical fault, or any "below": `return` with the list by
-  timecode and owner (film editor, sound designer, compositor,
-  colourist, generation specialist).
+  timecode and owner (film editor, generation specialist), naming
+  the cut or the pass (grade, sound, composite).
 - A figure the line has not given: `held`, with the owner named.
 - A creative director's schedule reason does not lift a stop
   ([hold or release](hold-or-release.md)); the cost of waiting goes

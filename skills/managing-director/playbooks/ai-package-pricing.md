@@ -4,7 +4,7 @@ Trigger: a service delivered mainly by agents needs a price; a client
 says "AI made it cheaper"; a client or prospect asks for fees tied to
 results.
 
-Inputs: the Costing Analyst's cost sheet for the exact package,
+Inputs: the Project Manager's cost sheet for the exact package,
 `proposal` draft, client baseline. Method: [pricing for an AI agency](
 ../frameworks/ai-agency-pricing.md).
 
@@ -16,7 +16,7 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
 1. **Score the service** on repeatability and measurability (section
    1 of the framework). Done when both scores are written beside the
    draft.
-2. **Ask for the cost sheet.** Send the Costing Analyst the package as
+2. **Ask for the cost sheet.** Send the Project Manager the package as
    offered (pieces, counts, languages, sizes, lengths, months). Done
    when a dated sheet comes back with its total in AED.
 3. **Take the price.** Price = the owner's fixed price. Do not round it
@@ -64,7 +64,7 @@ Ask "which of these packages loses money?" and run all three.
 (Prices are invented owner prices, not a multiple of the sheet.)
 The Bilingual package is review-heavy: gap AED 1,950 per period, AED 98 a
 piece. Reply: Starter and Growth hold at their prices; for Bilingual
-ask the Costing Analyst for a new sheet at 14 pieces (a smaller
+ask the Project Manager for a new sheet at 14 pieces (a smaller
 package), priced at its own fixed price. No fee for checks, no higher
 price.
 

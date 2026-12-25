@@ -1,4 +1,4 @@
-# Craft map: CRO Specialist
+# Craft map: Conversion Specialist
 
 Unit M3, brief u-craft-map (4gt, 4gw). Built from the profession, then compared
 with the pack. Pack: skills/cro-specialist, plus the shared packs its

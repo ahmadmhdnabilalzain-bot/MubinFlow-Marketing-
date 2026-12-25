@@ -4,7 +4,7 @@ Branch `claude/kb-cro-specialist`. Date 2026-12-06.
 
 ## What was built
 
-A role pack for the CRO Specialist: `SKILL.md` router; 18 playbooks;
+A role pack for the Conversion Specialist: `SKILL.md` router; 18 playbooks;
 22 frameworks; 4 templates; 5 worked examples; 2 checklists; `uae.md`;
 `tools.md`; `sources.md` (118 sources). Evals in `evals/cro-specialist/`:
 scenarios, rubrics and question sets (nine files).

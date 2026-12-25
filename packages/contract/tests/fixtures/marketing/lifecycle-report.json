@@ -1,11 +1,11 @@
 {
-  "_from": "skills/crm-email-specialist/examples/rimal-lifecycle-report.md",
+  "_from": "skills/crm-email/examples/rimal-lifecycle-report.md",
   "envelope": {
     "artifact": "lifecycle-report",
     "client": "Rimal Roastery",
     "version": 1,
     "date": "2027-02-04",
-    "author": "crm-email-specialist",
+    "author": "cro-specialist",
     "status": "signed-off",
     "builtFrom": [
       {
@@ -32,12 +32,12 @@
       },
       {
         "item": "Start the 10 per cent F2 holdout",
-        "owner": "crm-email-specialist",
+        "owner": "cro-specialist",
         "due": "2027-02-08"
       },
       {
         "item": "Re-read the Ramadan forecast",
-        "owner": "crm-email-specialist",
+        "owner": "cro-specialist",
         "due": "2027-02-06"
       }
     ],

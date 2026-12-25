@@ -3,8 +3,9 @@ ROLE: WORKER
 # Brief: round 29 (study for standalone services and two new agents)
 
 Owner direction (`LEDGER.md` 4dv): the web developer masters creative
-web (WebGL, Three.js, GSAP and the like); a new logo designer and a
-new company profile and business kit agent join the team; website,
+web (WebGL, Three.js, GSAP and the like); a new logo designer joins the team
+and also
+takes company profiles and business kits; website,
 logo and company profile are each sold on their own with their own
 lead, reporting and approvals; price is API cost times five (4ch);
 for a website the agent gets host access from the client through the
@@ -101,7 +102,7 @@ licence details shown) as items to confirm, not legal advice.
 
 Folder `service-routes`. Read `org/services.json`, `org/org.json`,
 `org/lifecycle/`, `org/release-policy/`, `org/artifacts.json`,
-`docs/standards/product-policy.md` and the costing analyst pack
+`docs/standards/product-policy.md` and the project manager pack
 first. Design, for each of website, logo and identity, and company
 profile and business kit sold alone:
 

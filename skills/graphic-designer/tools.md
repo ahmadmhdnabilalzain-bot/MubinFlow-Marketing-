@@ -238,7 +238,7 @@ decision: each gives a measurement or a draft that you look at.
   report, a bilingual card. The package renders shaped,
   bidirectional text to PDF and PNG and can justify Arabic lines
   with kashida, the stretch bar, in place of wide word gaps. The
-  `business-kit-designer` operates it for kit jobs; for a campaign
+  `logo-designer` operates it for kit jobs; for a campaign
   piece ask for the render through the Creative Director or use the
   tool if it is in your list.
 - Read: look at every justified paragraph at print size. Good

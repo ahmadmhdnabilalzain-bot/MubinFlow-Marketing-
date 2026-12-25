@@ -73,7 +73,9 @@ const missing = (t) => b3.filter((i) => !t.includes(i.text.slice(0, 40)))
 
 test('prompt coverage: every agent carries every standard and item', () => {
   const agents = fs.readdirSync(`${REPO}/agents`);
-  assert.equal(agents.length, 31);
+  const chart = JSON.parse(fs.readFileSync(`${REPO}/org/org.json`, 'utf8'))
+    .agents.map((r) => r.id);
+  assert.deepEqual([...agents].sort(), chart.sort());
   for (const a of agents) {
     const t = assemble(a).text;
     assert.match(t, /Banned UI, UX and visual patterns/, a);

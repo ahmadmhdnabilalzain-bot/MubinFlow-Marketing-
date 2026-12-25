@@ -166,7 +166,7 @@ async function falRun({ job, dir, maxUsd, op, planId, files }) {
     checklist: files, jobs: paidJobsDir(), references: [], planId,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };
   const got = await metered({ job, dir }, 'logo-symbol-picture',
-    'media-generation', () => m.runFalOp(c, op));
+    'generation-specialist', () => m.runFalOp(c, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
   keptThenLetGo(dir, got);
@@ -232,7 +232,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
       // each candidate is one seed of the one reviewed prompt
       draws: ROUNDS.candidates,
       premakeConfig: d.premake, model, task: request.body.prompt },
-    'logo-symbol-prompt', 'media-generation', { render });
+    'logo-symbol-prompt', 'generation-specialist', { render });
     passed.set(request.id, [...drawn.keys()].at(-1));
     return { bytes: r.content, costUsd };
   };

@@ -13,7 +13,7 @@ import { serviceDefaultProblems } from "./lib/door-scan-pool.mjs";
 import { fileProblems, walk } from "./lib/door-scan.mjs";
 import { REPO } from "./lib/knowledge-pool.mjs";
 
-const FILE = "skills/costing-analyst/price.md";
+const FILE = "skills/costing/price.md";
 const items = (text) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "pool-price-"));
   fs.mkdirSync(path.join(root, path.dirname(FILE)), { recursive: true });

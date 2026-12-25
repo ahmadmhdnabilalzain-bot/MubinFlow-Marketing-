@@ -115,7 +115,7 @@ date read before acting.
 - Creative Director: the feeling line and offer hierarchy.
 - Graphic Designer: menu layout, room and food imagery.
 - Social Media Manager: scheduling around evening Ramadan peaks.
-- PPC and CRM Specialists: search and email versions of the offer.
+- PPC and Conversion Specialists: search and email versions of the offer.
 - Arabic Language Editor: Ramadan and Eid lines.
 - Account Manager: rate, availability and terms in writing.
 - Quality Reviewer and compliance: alcohol, price and dated claims.

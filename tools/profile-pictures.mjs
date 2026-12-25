@@ -23,6 +23,7 @@ import { withUsage, writeCap, writeOrderId, gatedHttp } from
   './lib/usage.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
 import { pathToFileURL } from 'node:url';
+import { loopConfig, loopModels } from './lib/gen-loop-config.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['picture-person', 'picture-product'];
@@ -112,7 +113,8 @@ export async function main() {
   const { text: system } = buildSystem('graphic-designer');
   const asked = await withUsage({ actions: ACTIONS,
     job: JOB, step: 'profile-picture-brief',
-    role: 'graphic-designer' }, () => ask({ model: 'claude-sonnet-5-6',
+    role: 'graphic-designer' }, () => ask({
+      model: loopModels(loopConfig()).draft,
     system, task: `${BRIEF_RULES}\nBrand route: ${JSON.stringify(
       Object.values(route)[0] ?? {})}` }));
   fs.writeFileSync(path.join(out, 'art-direction.txt'), asked.text);

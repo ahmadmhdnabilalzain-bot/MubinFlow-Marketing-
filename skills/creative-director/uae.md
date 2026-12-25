@@ -151,8 +151,8 @@ date read before acting.
 - Creator or influencer: we do not sell it until talent signs up; a
   client's own creator needs the advertiser permit [S50][S56].
 - smart imagery of people or symbols: approval and disclosure [S30][S47].
-- Bilingual identity: the Arabic and Latin drawn together; the logo
-  designer's frameworks hold the method.
+- Bilingual identity: the Arabic and Latin drawn together; the Brand
+  Identity Designer's frameworks hold the method.
 
 ## Linked shared facts
 

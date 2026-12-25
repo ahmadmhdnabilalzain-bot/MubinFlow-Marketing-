@@ -71,7 +71,7 @@ test('two orders with a piece of the same id both keep their result', () => {
 });
 
 test('the beat rule keeps whole frames at 30 fps for other motion', () => {
-  const doc = fs.readFileSync(new URL('../skills/sound-designer/frameworks/'
+  const doc = fs.readFileSync(new URL('../skills/sound-design/frameworks/'
     + 'music-bed-and-cut-to-beat.md', import.meta.url), 'utf8');
   assert.match(doc, /30 fps[^.]*100 bpm is 18/);
 });

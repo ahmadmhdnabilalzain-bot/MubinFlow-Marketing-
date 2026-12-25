@@ -15,7 +15,7 @@
     },
     {
       "id": "business-cards",
-      "owner": "business-kit-designer",
+      "owner": "logo-designer",
       "after": "logo",
       "drafts": 3,
       "deliverable": "print-ready files",
@@ -31,12 +31,12 @@
       "excluded": [
         "printing"
       ],
-      "pack": "business-kit-designer",
+      "pack": "business-kit",
       "playbook": "make-the-business-card.md"
     },
     {
       "id": "stamp",
-      "owner": "business-kit-designer",
+      "owner": "logo-designer",
       "after": "logo",
       "versions": [
         "blue",
@@ -60,7 +60,7 @@
       "excluded": [
         "making the physical stamp"
       ],
-      "pack": "business-kit-designer",
+      "pack": "business-kit",
       "playbook": "make-the-stamp-artwork.md"
     }
   ]

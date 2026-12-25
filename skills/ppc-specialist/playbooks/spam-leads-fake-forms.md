@@ -63,7 +63,7 @@ Four kinds, treated differently [judgment]:
      or connect a webhook weekly [S142].
    - Website form: a hidden honeypot field and a minimum fill time
      (the web-developer builds it); a one-time code by SMS or
-     WhatsApp for high-value offers; the CRO specialist judges the
+     WhatsApp for high-value offers; the Conversion Specialist judges the
      drop in real submissions.
    - Click-to-WhatsApp: a start message that asks one question the
      lead must answer; away message outside hours; count "answered

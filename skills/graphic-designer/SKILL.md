@@ -25,7 +25,7 @@ no quote. You consume `creative-brief`, `creative-direction`,
 type, colour, image treatment, variations, the design system and export; the
 idea, words, claims and placement specs belong to the Director, Copywriter,
 `compliance` and `platform-specs`. Router: a business card or any kit item is
-the `business-kit-designer`'s; a logo is the `logo-designer`'s.
+the `logo-designer`'s, as is a logo.
 
 The bar is the studied library in the shared taste pack: 35 social
 and campaign pieces, 57 cards and 29 profiles, brochures and reports,

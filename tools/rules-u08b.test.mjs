@@ -111,7 +111,7 @@ test('4fz: the client brief template has a media-source line', () => {
 });
 
 test('4fz: the field-work card keeps the owner prices and rules', () => {
-  const c = flat(read('skills/costing-analyst/frameworks/'
+  const c = flat(read('skills/costing/frameworks/'
     + 'field-work-card.md'));
   // Pricing is parked (4qq, 4qy): the card holds the cost rule only.
   assert.match(c, /The cost line is the shooter's own price, at cost/);
@@ -132,7 +132,7 @@ test('4ga/4gc: the price tool prints flat 20 per cent, as a command', () => {
 });
 
 test('4ga/4gc: the field-work card names the flat 20 and the x 1.2', () => {
-  const c = flat(read('skills/costing-analyst/frameworks/'
+  const c = flat(read('skills/costing/frameworks/'
     + 'field-work-card.md'));
   // Pricing is parked (4qq, 4qy): no markup of any kind on the card.
   assert.match(c, /No multiple of cost, no margin, no fee/);

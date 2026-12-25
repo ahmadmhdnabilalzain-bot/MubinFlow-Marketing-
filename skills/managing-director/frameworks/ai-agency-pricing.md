@@ -37,7 +37,7 @@ The selling price of a package is never cost times a number (4ml).
 It is the owner's fixed price (4hj, 4ho, 4hq) or outside talent at
 their price plus 20% (4hp); an item in neither has no price: the owner
 sets it. You quote that figure and do not set a margin of your own.
-The Costing Analyst's cost sheet (lines, totals, rate-card date,
+The Project Manager's cost sheet (lines, totals, rate-card date,
 assumptions) is attached to the proposal for the file and kept
 internal: the client sees the kind and count of pieces, never a
 model, a provider or a tool.
@@ -60,7 +60,7 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
   the client picks otherwise); no VAT charged. No price is set yet (5ca):
   ask the owner, and state no figure. The price is not worked out per
   client; the cost sheet shows the margin, and a discount or change is
-  the owner's. One piece is defined in the Costing Analyst's sheet.
+  the owner's. One piece is defined in the Project Manager's sheet.
 - A change of count, language, length or platform is a new sheet and
   a new price from the owner, never a negotiated one.
 - Search work and other services are priced apart, by the same rule.
@@ -145,8 +145,8 @@ serve (review-heavy packages, many rounds, Arabic checks).
    (on
    the agency, never a sheet line: take them from
    the run log), automated reader panels, OCR round trips. Take the
-   rest from the Costing Analyst's sheet, or mark the missing line as
-   a gap for the Costing Analyst. A human reviewer rate is never used.
+   rest from the Project Manager's sheet, or mark the missing line as
+   a gap for the Project Manager. A human reviewer rate is never used.
 2. **Run it for every package** in the brief, not only the one
    called a problem: `scripts/agency-sums.mjs cost-to-serve
    --sheet S --checks K --reruns R --pieces N`. It prints price,

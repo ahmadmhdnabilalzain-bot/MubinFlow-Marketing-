@@ -26,7 +26,8 @@ the [media source rule](../frameworks/media-source-per-piece.md).
 7. A clear client request wins: rebuild inside it, say what it leaves
    out. Done when the plan matches the words.
 8. Hand the brief and the plan to the Account
-   Manager. Done when the costing desk can price every piece.
+   Manager. Done when the Project Manager can cost
+   every piece.
 
 ## Decision points
 - A request that looks wrong but is clear: build it, say the risk

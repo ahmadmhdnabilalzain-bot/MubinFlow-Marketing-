@@ -1,4 +1,5 @@
 // The "Your role" section of an agent file, written from the org data.
+import { fromPacks } from './held-packs.mjs';
 import { wrap } from './build-wrap.mjs';
 import { routeLines, noteLines } from './build-notes.mjs';
 import {
@@ -99,8 +100,8 @@ function standingSection(id, classes, standing) {
 
 const NO_ONE = 'no-one';
 
-function neverSection(id, never, org) {
-  const mine = never.filter((n) => n.from.includes(`skills/${id}/SKILL.md`));
+function neverSection(id, never, org, packs) {
+  const mine = never.filter(fromPacks(packs, id));
   const asks = mine.filter((n) => n.person !== NO_ONE);
   const routed = mine.filter((n) => OWN_ROUTE[n.id]);
   const none = mine.filter((n) => n.person === NO_ONE && !OWN_ROUTE[n.id]);
@@ -116,7 +117,7 @@ function neverSection(id, never, org) {
   for (const n of asks) {
     lines.push(...bullet(`${code(n.id)}: ${n.what}${who(n)}`));
   }
-  lines.push(...otherNeverLines(id, never));
+  lines.push(...otherNeverLines(id, never, packs));
   if (none.length > 0) {
     lines.push('', '### The product never does these', '',
       ...wrap('Whoever asks, do not prepare them and do not ask for a'
@@ -179,9 +180,9 @@ function headLines(id, org) {
 // The short head of the section: who, reports to, what the role makes
 // and what it must never do. It lands in the first lines of the body.
 function summaryLines(id, data) {
-  const { arts, never } = data;
+  const { arts, never, packs } = data;
   const makes = arts.filter((a) => a.producer === id).map((a) => a.id);
-  const mine = never.filter((n) => n.from.includes(`skills/${id}/SKILL.md`));
+  const mine = never.filter(fromPacks(packs, id));
   const lines = wrap(`You make: ${list(makes)}`, '- ');
   lines.push(...wrap('You must never do these yourself (a person decides,'
     + ` or no-one does): ${list(mine.map((n) => n.id))}. Detail under`
@@ -376,8 +377,8 @@ export function roleLines(id, data) {
     ...actionSection(id, classes, shared, standing), '',
     ...standingSection(id, classes, standing), '',
     ...reviewLines(id, arts, org), '',
-    ...otherClassLines(id, classes, arts, org), '',
+    ...otherClassLines(id, classes, arts, org, data.packs), '',
     ...callFormLines(), '',
     ...directorLines(id, org),
-    ...neverSection(id, never, org), ...noteLines(id, data.notes)];
+    ...neverSection(id, never, org, data.packs), ...noteLines(id, data.notes)];
 }

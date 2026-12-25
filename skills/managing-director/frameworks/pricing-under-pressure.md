@@ -22,7 +22,7 @@ section 3; a tier ladder, section 4.
 1. Ask for the rival's written scope. Compare line by line: pieces,
    languages, rounds, reports, reviews, who is accountable. A price with
    no scope beside it is not a quote.
-2. Ask the Costing Analyst for a dated sheet of the package as it
+2. Ask the Project Manager for a dated sheet of the package as it
    stands, and two or three reduced variants (fewer pieces, one
    language, lighter reports). Each variant is priced at the owner's fixed
    price.
@@ -101,7 +101,7 @@ renewal and for the next client who asks. Offer the scope trade only.
 If the account is above 20% of fee revenue, start a reduction plan
 whichever way it goes
 ([agency economics](agency-economics.md)). Next step: sheets from the
-Costing Analyst by Friday; your recorded decision before Monday.
+Project Manager by Friday; your recorded decision before Monday.
 
 ## 3. A fee tied to a revenue share
 

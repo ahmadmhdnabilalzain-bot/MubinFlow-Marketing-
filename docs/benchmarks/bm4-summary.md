@@ -60,7 +60,7 @@ the pack gives a working path and no quality doubt.
    views must come from the client's photographs, model or renders. The
    pack says a generated unit is a claim about the thing sold. Closes
    with: tour-from-photographs on Muse Video 2 or Happy Wan, tested on eight
-   real photographs; a Blender intake for a developer's model; the compositor
+   real photographs; a Blender intake for a developer's model; the film editor
    path to keep the real product true; labelling rule from compliance.
 3. Physical interaction and events: signings and handshakes between
    characters, skits with stunts, fights, a chair hit, crowds, stage

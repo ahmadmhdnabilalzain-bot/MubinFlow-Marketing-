@@ -1,8 +1,8 @@
 # Voice casting and direction
 
 Verified: 2026-12-14. Topic T26. The recording and processing of voice
-is in `video-production/capture-sound-and-voice.md` and the sound
-designer pack; synthetic voices are in `media-generation/voice.md` and
+is in `video-production/capture-sound-and-voice.md` and the
+sound-design pack; synthetic voices are in `media-generation/voice.md` and
 the elevenlabs pack. This file is the producer's part: choosing the
 voice, buying the rights, directing the read. Terms of usage and
 buy-out are in

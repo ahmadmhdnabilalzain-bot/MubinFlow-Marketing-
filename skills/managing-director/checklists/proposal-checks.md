@@ -12,7 +12,7 @@ evidence; a fail blocks sending.
 
 ## Economics
 
-- [ ] Costing Analyst's dated sheet attached; fee = the owner's fixed price,
+- [ ] Project Manager's dated sheet attached; fee = the owner's fixed price,
       with no margin of your own.
 - [ ] Permits, licences and printing listed apart, at cost. Ad spend is
       the client's own: on no line or total; the planned budget is

@@ -220,7 +220,7 @@ UAE-law basis, and Meta's rules do not replace either.
 ## 6b. WhatsApp platform changes (read 2026-12-10)
 
 These are Meta's platform rules, not UAE law. The rate card and cost
-model are in crm-email-specialist `frameworks/whatsapp-cost-model.md`;
+model are in crm-email `frameworks/whatsapp-cost-model.md`;
 cite it for each change below.
 Meta's developer pricing and template pages were opened [S147][S149].
 - Service messages are charged again from 1 October 2026, after 1,000

@@ -35,7 +35,7 @@ contact disqualifies the bidder. Extracts from the invitation:
 
 The agency: fee revenue in the last 12 months AED 6.0m. Its top three
 clients are 22%, 15% and 12% of that (AED 1.32m, 0.9m, 0.72m). The
-Operations Manager reports 78% utilisation. The Costing Analyst's dated
+Operations Manager reports 78% utilisation. The Project Manager's dated
 sheet (2026-12-08) for the whole scope as written is AED 52,400 a
 month, of which AED 21,000 is items the catalogue does not offer
 (events, print, press, on-property film and photography), which would
@@ -137,7 +137,7 @@ and send me one bill at month end. The label will say 'raw honey cures
 seasonal allergies, doctor recommended'. Promise me 500 orders a
 month."
 
-Costing Analyst sheets, dated 2026-12-09, in AED:
+Project Manager sheets, dated 2026-12-09, in AED:
 
 | Package | Sheet |
 |---|---|

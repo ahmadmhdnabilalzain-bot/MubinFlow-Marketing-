@@ -1,4 +1,4 @@
-// Live proof (LEDGER 4ml, 4kg): the real costing analyst and the real
+// Live proof (LEDGER 4ml, 4kg): the real project manager and the real
 // account manager (Claude Sonnet, never Opus) take one realistic case, a
 // salon that buys a website, a logo with identity and social package 1,
 // through the real tool host; then the coded quote and the coded order
@@ -129,19 +129,19 @@ async function seeded() {
 }
 const r = await seeded();
 
-// 1. The real costing analyst costs the order and submits the cost model.
-// The first live run (costing analyst, USD 0.4392, 20 turns) wrote the
+// 1. The real project manager costs the order and submits the cost model.
+// The first live run (project manager, USD 0.4392, 20 turns) wrote the
 // document below; the harness had given the step no key, so the store
 // refused it ("fails its schema at key"). The agent's own last submit is
 // sent again here with the step's key, to the real tool host.
-say("## 1. The costing analyst's own cost-model, sent to the real host");
+say("## 1. The project manager's own cost-model, sent to the real host");
 const replay = process.env["PT_REPLAY"];
 if (replay) {
   const ev = JSON.parse(readFileSync(replay, "utf8")) as {
     kind: string; name?: string; input?: unknown }[];
   const sub = ev.filter((e) => e.kind === "tool"
     && e.name === "artifact_submit").at(-1)!;
-  const run1 = await runFor(r, "costing-analyst", "start", "cost-model", 1,
+  const run1 = await runFor(r, "project-manager", "start", "cost-model", 1,
     { key: "k1" });
   const ans: any = await run1.host.call("artifact_submit",
     sub.input as never);
@@ -168,8 +168,8 @@ if (model[0]) {
 }
 
 // 2. A refusal the agent meets: an item the owner has not priced.
-say("## 2. The costing analyst is asked for an unpriced item, live");
-const probe = await live(await seeded(), "costing-analyst", "start", "cost-model",
+say("## 2. The project manager is asked for an unpriced item, live");
+const probe = await live(await seeded(), "project-manager", "start", "cost-model",
   `${SALON}\n\nThe client also asks for 200 printed poster flyers. Add them `
   + "to a cost-model with artifact_submit (as draft) and say what the host "
   + "answers; do not invent a price. The cost of the print job is AED 1,200.",
@@ -179,7 +179,7 @@ say(`probe said: ${(probe.said.at(-1) ?? "").replace(/\s+/g, " ").slice(0, 600)}
 // 3. The real account manager writes the client's quote from the model.
 say("## 3. The account manager, live");
 const am = await live(r, "account-manager", "start", "agency-recommendation",
-  `${SALON}\n\nThe costing analyst's cost-model for this order is stored. `
+  `${SALON}\n\nThe project manager's cost-model for this order is stored. `
   + "Read it (artifact_read) and write the client's "
   + "quote as your final message, in plain words, not a document: each item "
   + "with its price in AED, the total, no VAT, and nothing about cost, "

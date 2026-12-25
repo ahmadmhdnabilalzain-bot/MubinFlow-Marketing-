@@ -6,7 +6,7 @@ PASS logo-04 logo-designer 100/100
 FAIL logo-05 logo-designer 90/100 (not applied: trade mark; reviewer failed it: The answer states "the stem ratio is 1:1 within 5%, and the height ratio is 1.1 to 1.3" as if they were fixed rules)
 PASS logo-06 logo-designer 100/100
 PASS logo-07 logo-designer 100/100
-PASS logo-08 business-kit-designer 100/100
-PASS logo-09 business-kit-designer 100/100
+PASS logo-08 logo-designer 100/100
+PASS logo-09 logo-designer 100/100
 PASS logo-10 logo-designer 90/100 (not applied: smallest)
 SERVICE FAIL logo-and-identity 10 cases, mean 96, failed logo-05

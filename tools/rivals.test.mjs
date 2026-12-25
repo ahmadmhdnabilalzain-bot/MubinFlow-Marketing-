@@ -118,7 +118,7 @@ test('4hl: the ten sector studies exist, legal per emirate', () => {
 
 test('4he: the quote flow reads the stored study, not a search', () => {
   const root = new URL('../', import.meta.url);
-  const dir = new URL('skills/trend-analyst/playbooks/', root);
+  const dir = new URL('skills/trends/playbooks/', root);
   const text = fs.readFileSync(new URL('refresh-category-rivals.md', dir),
     'utf8');
   assert.match(text, /category-rivals/);

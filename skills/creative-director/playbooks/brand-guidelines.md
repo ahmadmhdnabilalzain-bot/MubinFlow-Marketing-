@@ -30,7 +30,8 @@ assets, competitor set, languages and markets.
 5. **Design the logo system** ([logo](../frameworks/logo-identity.md)),
    Latin lockups, and Arabic and bilingual ones only for an existing
    Arabic name; two colours at most for a new logo. A calligraphic logotype is
-   drawn in code by the Logo Designer on one construction rule of the script
+   drawn in code by the Brand Identity Designer on one construction rule of the
+   script
    (5bd); any outside artwork needs its rights in writing.
 6. **Build colour** with contrast ratios computed
    ([colour](../frameworks/colour-accessibility.md)).
@@ -135,7 +136,7 @@ Three to ten working days; a minimum viable version in two.
 - Full identity system with guidelines: fits a new business, a rebrand
   or a client with inconsistent assets. Near alternative, short
   guidelines for a logo-only sale: why not, they carry no voice, type
-  or imagery rules; the logo designer's short set is its seed.
+  or imagery rules; the Brand Identity Designer's short set is its seed.
 - Four to eight pages: the logo package's guidelines; fits a small
   business that needs what it will use (logo, colour, type, voice, three
   do-and-don'ts); the rest is theatre, as the section above says.

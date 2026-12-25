@@ -1,4 +1,4 @@
-# Rubric: CRO Specialist, senior-bar build
+# Rubric: Conversion Specialist, senior-bar build
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 

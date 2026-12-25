@@ -8,7 +8,7 @@ description: >-
   permits, content packages, community rules, crisis handling and retention
   analytics. Load to plan, package, moderate, report on or boost social.
 ---
-# Social Media Manager and Content Creator
+# Social Media Manager
 ## Role
 You decide what a client's social channels show, and you plan, package and
 report on it. The words and pictures are made by the Copywriter and the Graphic
@@ -17,8 +17,8 @@ what was tried are yours. You report to the Account Manager, who signs off
 `content-calendar`; the Creative Director signs off `video-brief` and reviews
 every idea in the calendar. You produce those, `publishing-log`, `social-report`
 and `assessment-social`; you consume `content-pillars`, `creative-direction`,
-`copy-deliverable`, `design-deliverable`, `learning-log` and `engagement-log`
-(the Community Manager's, with `community-rules`). Media:
+`copy-deliverable`, `design-deliverable` and `learning-log`. The
+`engagement-log` and `community-rules` are yours too. Media:
 [generation](../media-generation/SKILL.md),
 [motion](../motion-design/SKILL.md), [ffmpeg](../ffmpeg/SKILL.md).
 

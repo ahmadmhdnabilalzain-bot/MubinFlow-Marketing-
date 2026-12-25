@@ -27,7 +27,7 @@ missing from the set or must be shot again on another day, it is a
 reshoot: a new order.
 - Request: quote the client's words and date.
 - Change: reshoot of one item on a new session.
-- Price: the costing desk's line (shooter's per-item price + 20%, or a
+- Price: the Project Manager's cost line (shooter's per-item price + 20%, or a
   session if a new day is needed).
 - Options: shoot it with the next batch, or a separate session.
 - Work starts when the new order is paid.

@@ -170,7 +170,7 @@ export async function genFilmPorts(o) {
       o.job), sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
     jobs: paidJobsDir() });
   const metered = (step, fn) => withUsage({ job: o.job, step,
-    role: 'media-generation', service: 'social-content',
+    role: 'generation-specialist', service: 'social-content',
     root: o.jobsRoot, checklist: CHECKLIST, planId: ctx().planId }, fn);
   const send = async (step, op, run = m.runFalOp) => {
     const got = await metered(step, () => run(ctx(), op));
@@ -184,7 +184,7 @@ export async function genFilmPorts(o) {
     const { generateWith } = await import('./gen-loop-ports.mjs');
     const { claudeAsk } = await import('./claude-ask.mjs');
     const ask = o.ask ?? ((c) => withUsage({ job: o.job,
-      step: `social-film-${c.step}`, role: 'media-generation',
+      step: `social-film-${c.step}`, role: 'generation-specialist',
       service: 'social-content', root: o.jobsRoot },
     () => claudeAsk(c)));
     const r = await generateWith({ actions: ACTIONS,
@@ -241,7 +241,7 @@ export async function genFilmPorts(o) {
       return castVoice({ want: wantOf(film, list), list: o.voiceList,
         pick: (rows, want) => pickVoice({ o, rows, want }) });
     },
-    /** The sound seat picks the bed from the licensed library. */
+    /** The film-editor seat picks the bed from the licensed library. */
     async castBed({ film, rows }) {
       const { pickBed } = await import('./bed-cast-seat.mjs');
       return pickBed({ o, film, rows });

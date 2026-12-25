@@ -63,7 +63,7 @@ Rules for X work:
 
 - X in the Gulf is used heavily for customer complaints and
   government announcements [judgment; no source read]; where that holds for a
-  client, route the complaints to the community manager's queue
+  client, route the complaints to the social media manager's queue
   (recipes-community.md) and never reply from a public read.
 - Arabic text: expect right-to-left runs mixed with Latin handles;
   store raw and normalised text separately.
@@ -84,7 +84,7 @@ Rules for X work:
   top-engagement window; add Threads posts only as a text read.
 - "What is said about the brand now": the client's social listening,
   not this API.
-- A complaint on X that needs an answer: the community manager's
+- A complaint on X that needs an answer: the social media manager's
   queue; the agency never replies from a public read.
 - A political or personal account: not read without the client's
   written release and a stated need.

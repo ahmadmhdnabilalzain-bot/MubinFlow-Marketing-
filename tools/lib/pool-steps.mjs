@@ -17,7 +17,7 @@ const STEP = ["(^|/)SKILL\\.md$|/playbooks/",
   "[^/]*\\.md$"];
 
 /** Whose order a pack's steps are: inline there, listed elsewhere. */
-export const OWNERS = { "logo-designer": [L], "business-kit-designer": [L],
+export const OWNERS = { "logo-designer": [L], "business-kit": [L],
   "web-developer": [W], "website-guide": [W], "seo-specialist": [G, W],
   "ai-search": [G, W], "social-media-manager": [S], zernio: [S],
   "marketing-strategist": [S, C], "video-production": [U, S],

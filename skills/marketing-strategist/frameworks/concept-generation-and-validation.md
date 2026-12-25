@@ -19,7 +19,7 @@ use a model's list of ideas as evidence: it is a list of candidates.
    them from reviews and search, not from the client's deck. Done when
    each frame has two quotes.
 2. **Class each frame** with the consumption-versus-talk test in the
-   trend-analyst pack (its consumption-and-talk file): dominant,
+   trends pack (its consumption-and-talk file): dominant,
    emergent, fading or past. Build on dominant or emergent only.
    [judgment]
 3. **Contexts.** List the occasions, places, pressures, aspirations
@@ -55,7 +55,7 @@ Before pricing up, mine the contexts for cues buyers already read as
 premium in this category: craft or age of the product, natural
 materials, a named maker, scarcity that is real, packaging, a known
 endorser the client can lawfully use. Check the cue fits the brand's
-code (the trend-analyst luxury and hotel fit file). Colour codes are
+code (the trends pack's luxury and hotel fit file). Colour codes are
 culture-bound and weak evidence; test them in the UAE, do not import
 them. [judgment]
 

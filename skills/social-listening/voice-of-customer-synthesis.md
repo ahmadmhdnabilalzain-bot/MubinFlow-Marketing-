@@ -75,7 +75,7 @@ base is honest.
    - **Low**: one source, or one loud voice. Treat as a lead.
 4. Flag contradictions: what people say they want against what they
    do (for example, "price" in reviews, but bookings do not move with
-   a discount). Send the contradiction to the CRO Specialist or the
+   a discount). Send the contradiction to the Conversion Specialist or the
    Marketing Strategist for a test.
 5. Done when every theme has count, confidence and at least two
    verbatim lines in the original language.

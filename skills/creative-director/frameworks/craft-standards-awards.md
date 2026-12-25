@@ -180,7 +180,7 @@ sunset" passes the swap test (no rival coffee brand's idea). Craft
 line: the pour at 0:07 and the held silence before the first sip at 0:12,
 defended in one line each. Evidence line: read on repeat orders in the
 four weeks, baseline last year's four weeks, no discount in either.
-Credits: the client's own footage, graded by the colourist agent,
+Credits: the client's own footage, graded by the film editor agent,
 scored by licensed music. Permission to show: not given yet, so no
 client name is used. No award is claimed anywhere.
 

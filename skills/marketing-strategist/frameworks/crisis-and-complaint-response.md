@@ -9,7 +9,7 @@ for marketers, not legal advice; the client's counsel decides.
 A public complaint is spreading about a client (a video, a thread, a
 review wave, a press question), and the client asks what to say, spend
 or post. The strategist sets severity, the order of decisions, the
-message hierarchy and the measures. The Community Manager runs the
+message hierarchy and the measures. The Social Media Manager runs the
 comment desk (its comment-crisis playbook and escalation
 levels);
 the Compliance owner reads every statement; the client's authorised

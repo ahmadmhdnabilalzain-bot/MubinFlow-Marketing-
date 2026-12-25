@@ -246,7 +246,7 @@
       },
       {
         "discipline": "lifecycle",
-        "by": "crm-email-specialist",
+        "by": "cro-specialist",
         "digest": {
           "$lines": [
             "See the signed assessment: three findings, three",
@@ -356,7 +356,7 @@
         "window": "days-61-90",
         "action": "Send a re-order reminder after each order",
         "discipline": "lifecycle",
-        "owner": "crm-email-specialist",
+        "owner": "cro-specialist",
         "needsFromClient": "Consent record for the list",
         "measuredBy": "Re-orders within 60 days",
         "productToday": "not-yet"

@@ -192,7 +192,7 @@ Change:
   --if-present test`), `gen` and `gen:check`, and `check` extended to
   run them all. Every line at most 80 characters.
 - `tools/check-lines.mjs` and its test: add `docs` and `protocol` to
-  the checked roots, skip the directory `docs/direction` (the owner's
+  the checked roots, skip the files `docs/history/chat-owner-*` (the owner's
   words, kept verbatim), and check the Markdown and JSON files at the
   repository root. Five existing lines in `docs/verification/` are
   over 80 characters: leave them, the lead fixes those; make your

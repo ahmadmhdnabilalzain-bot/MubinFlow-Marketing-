@@ -8,7 +8,7 @@ Verified: 2026-12-14
 
 Use it when a brand needs a shop, kiosk, pop-up, event stand, showroom
 or sign system and you must direct the experience, not only the
-graphics. The graphic production of stands sits in the kit designer's
+graphics. The graphic production of stands sits in the business-kit pack's
 exhibition graphics;
 this file is direction. Mall rules, landlord approvals and civil
 defence rules override it, and they vary by emirate and venue: ask on

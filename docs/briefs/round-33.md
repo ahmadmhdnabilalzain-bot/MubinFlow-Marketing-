@@ -119,8 +119,8 @@ Do not edit the scores file; the lead joins the lists.
 
 Owner rule 4eb (with 4db and 4dc): the first paid call is the right
 one. Sweep every pack under `skills/` except `web-developer`,
-`quality-reviewer`, `project-manager`, `blender`, `logo-designer`
-and `business-kit-designer` (other units own those now). Find every
+`quality-reviewer`, `project-manager`, `blender`, and `logo-designer`
+(other units own those now). Find every
 line that tells an agent to make a paid test, draft, proof, preview,
 side-by-side comparison, cheaper-tier pass (Flash, Lite, Mini, Turbo,
 480p or 720p first) or "try and see" before the real call. Rewrite

@@ -11,7 +11,7 @@ const price = JSON.parse(read('org/packages.json'))
   .costBasis.picture.usd;
 const usd = (n) => (Math.round(n * price * 1000 + 1e-6) / 1000);
 const two = (n) => (Math.round(n * price * 100 + 1e-6) / 100).toFixed(2);
-const DIR = 'skills/costing-analyst/frameworks';
+const DIR = 'skills/costing/frameworks';
 const flat = (f) => read(`${DIR}/${f}`).replace(/\s*\n\s*/g, ' ');
 
 test('no costing sum uses the list price of another maker', () => {

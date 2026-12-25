@@ -47,7 +47,7 @@ rhythm; "Choosing" for which move fits.
 - Open with the scope, then the price, then the options: the full
   package, then the smaller package at its own told price.
   A decoy is a tier priced so another looks cheap; the agency does not
-  build one (the costing analyst's price ladder file names the shapes
+  build one (the costing pack's price ladder file names the shapes
   to avoid).
 - When to depart: where the client has already named a figure, do not
   counter it. Return the closest package whose fixed price sits at or
@@ -130,7 +130,7 @@ why the near ones do not.
 Worked case: Majlis Al Sama Furniture (fictional) answers a proposal of AED
 18,500 per period with "we need 25% off or we go to another agency". The
 managing director asks what would make it an easy yes; the answer is the
-board's approval limit of AED 14,000 a month. The costing analyst issues a
+board's approval limit of AED 14,000 a month. The project manager issues a
 sheet for the same strategy and posts without the monthly film: AED 2,760;
 no price is set yet (5ca). The reply offers that
 package at the owner's price once set, with the film back as a new order at

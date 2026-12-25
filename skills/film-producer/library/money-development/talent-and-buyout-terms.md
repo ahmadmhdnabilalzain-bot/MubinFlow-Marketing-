@@ -5,7 +5,7 @@ Advice only: not a service we sell (until talent signs up).
 Verified: 2026-12-14. T20, T25, T64. No UAE collective agreement or
 published talent rate was found; terms below are a method and a list
 of questions. Fees come from the agent's written quote. Usage costing
-(term, territory, media stacks) is in the `costing-analyst` pack,
+(term, territory, media stacks) is in the `costing` pack,
 library/g5, "Talent, usage and buy-outs": name it, do not repeat it.
 The law of likeness and consent is the `compliance` pack's. [judgment]
 
@@ -31,7 +31,7 @@ use `video-production/ugc-and-rights.md`.
    availability and any conflict (another brand in the same
    category). The client chooses; the producer books.
 6. **Voice.** For a voice, see `media-generation` (`voice.md`) and
-   the sound-designer's casting file; the voice is the same booking.
+   the sound-design pack's casting file; the voice is the same booking.
 
 ## The terms of a talent agreement
 

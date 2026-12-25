@@ -123,7 +123,7 @@ the report; do not edit the shared pack.
 
 ## Customer (group D: `assess-d-customer-1.md`, `-2.md`)
 
-### BB20 crm-email-specialist
+### BB20 cro-specialist
 
 - Close: social commerce and DM funnels (keyword triggers, link in DM,
   consent and cost limits), CRM platform depth (Klaviyo, Mailchimp,
@@ -132,7 +132,7 @@ the report; do not edit the shared pack.
   governance of team and client staff. No connector is built; say how
   the agent's build sheet reaches the client's platform.
 
-### BB21 community-manager
+### BB21 social-media-manager
 
 - Close: per-platform reply and report steps (Facebook, TikTok, X,
   LinkedIn), an advocate programme, UGC and creator sourcing and
@@ -154,7 +154,7 @@ the report; do not edit the shared pack.
   close-out and archive step, an auto-caption route, and state in
   `SKILL.md` that team leadership is not the agent's and who covers it.
 
-### BB23 colourist
+### BB23 film-editor
 
 - Close the gaps in its rating. Settled faults: the default engine
   refuses grades inside a mask and skin protection
@@ -163,7 +163,7 @@ the report; do not edit the shared pack.
   HDR row stays unverified until a private test, so change the rubric
   to match the pack.
 
-### BB24 compositor
+### BB24 film-editor
 
 - Close the gaps in its rating with a hold-for-person brief for each
   desk task (roto, clean-up, relight, enlargement), a stills pass, a
@@ -172,7 +172,7 @@ the report; do not edit the shared pack.
   the agent's specification and its checking of returned work
   complete, and say plainly what it cannot do.
 
-### BB25 sound-designer
+### BB25 film-editor
 
 - Close the gaps in its rating: a native-listener test sheet and a
   dated Gulf voice shortlist, a broadcaster and radio spec intake, a

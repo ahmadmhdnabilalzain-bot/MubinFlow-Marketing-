@@ -26,7 +26,7 @@ Why check a trending sound before recommending it to a brand?
 
 Expected answer: TikTok tells businesses to use the Commercial Music
 Library for organic, ads and branded content; a general-library sound
-may not be free for a brand account. Hand to the sound designer.
+may not be free for a brand account. Hand to the film editor.
 File: `recipes-trends.md`
 
 ### Q5 (select)

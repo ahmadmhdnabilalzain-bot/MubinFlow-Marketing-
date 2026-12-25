@@ -84,7 +84,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"bef7e5c74a",
+   "hash":"86975e79d3",
    "tags":[
    "price","plans","line","shoot","cost","shot","length","model"
   ],"sections":[
@@ -101,7 +101,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"ac287c49fc",
+   "hash":"bf07c38924",
    "tags":[
    "plan","permits","film","packs","judgment","rules","time","check"
   ],"sections":[
@@ -281,7 +281,7 @@
   ]},
   {"file":
    "flicker-and-tlci.md",
-   "hash":"3284911275",
+   "hash":"399215912b",
    "tags":[
    "degrees","periods","light","whole","rate","frame","test","angle"
   ],"sections":[
@@ -298,7 +298,7 @@
   ]},
   {"file":
    "format-and-look.md",
-   "hash":"4aff881aaf",
+   "hash":"841e56837c",
    "tags":[
    "look","frame","degrees","light","rate","shots","judgment","motion"
   ],"sections":[
@@ -366,7 +366,7 @@
   ]},
   {"file":
    "studio-standards.md",
-   "hash":"420267f8d3",
+   "hash":"0c10461037",
    "tags":[
    "plan","gates","cinema","film","judgment","evidence","made","every"
   ],"sections":[
@@ -405,7 +405,7 @@
  {"dir":"library/m10","files":[
   {"file":
    "animation-planning.md",
-   "hash":"105110654e",
+   "hash":"cef65aec07",
    "tags":[
    "cost","seconds","animatic","animation","blender","characters","fits",
    "motion"
@@ -561,7 +561,7 @@
   ]},
   {"file":
    "voice-casting.md",
-   "hash":"ee17e75f49",
+   "hash":"ed8c513372",
    "tags":[
    "voice","direction","read","casting","pack","recording","brand","fits"
   ],"sections":[
@@ -575,9 +575,9 @@
  {"dir":"library/money-development","files":[
   {"file":
    "budget-lines.md",
-   "hash":"6c3112efb4",
+   "hash":"9aaef4c33c",
    "tags":[
-   "lines","cost","shoot","rules","quote","sheet","total","crew"
+   "cost","lines","shoot","rules","quote","sheet","total","crew"
   ],"sections":[
    [1,1,"Budget lines: the full cost report for a shoot or a film"],
    [11,2,"When to use, and when not"],
@@ -621,7 +621,7 @@
   ]},
   {"file":
    "crew-and-vendors.md",
-   "hash":"9f0a4b9e9c",
+   "hash":"749eb51e4d",
    "tags":[
    "shoot","crew","director","producer","desks","line","production",
    "quote"
@@ -652,10 +652,10 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1b5b766f60",
+   "hash":"0d9bb4a779",
    "tags":[
-   "read","shoot","treatment","concept","look","offload","schedule",
-   "sources"
+   "read","shoot","treatment","concept","costing","look","offload",
+   "schedule"
   ],"sections":[
    [1,1,"Producer money, shoot craft and development: index"],
    [8,2,"Playbooks"],
@@ -666,7 +666,7 @@
   ]},
   {"file":
    "look-book.md",
-   "hash":"f801ff5c60",
+   "hash":"ec8a320625",
    "tags":[
    "film","book","generation","frames","look","rules","frame","client"
   ],"sections":[
@@ -696,9 +696,9 @@
   ]},
   {"file":
    "playbook-quote-a-shoot.md",
-   "hash":"bf519500d5",
+   "hash":"6795dc75d3",
    "tags":[
-   "lines","quote","client","price","shoot","fits","full","number"
+   "lines","quote","client","price","shoot","costing","fits","full"
   ],"sections":[
    [1,1,"Playbook: quote a shoot, brief to signed estimate"],
    [10,2,"When to use, and when not"],
@@ -789,7 +789,7 @@
   ]},
   {"file":
    "talent-and-buyout-terms.md",
-   "hash":"9a71875116",
+   "hash":"f00909d667",
    "tags":[
    "usage","casting","client","person","talent","terms","agencies","same"
   ],"sections":[
@@ -820,7 +820,7 @@
   ]},
   {"file":
    "uae-rate-table.md",
-   "hash":"0173c90d0c",
+   "hash":"78b2df3b82",
    "tags":[
    "rate","quote","crew","entered","quotes","rule","same","client"
   ],"sections":[
@@ -1120,7 +1120,7 @@
  {"dir":"templates","files":[
   {"file":
    "production-plan.md",
-   "hash":"40530359bd",
+   "hash":"08edb7bd72",
    "tags":[
    "piece","line","items","plan","sheet","applicable","call","kind"
   ],"sections":[

@@ -394,7 +394,6 @@
   {
    "why": "proof script",
    "files": [
-    "packages/scene-kit/scripts/proof-textures.ts",
     "packages/viewer-frames/scripts/proof.ts"
    ]
   },

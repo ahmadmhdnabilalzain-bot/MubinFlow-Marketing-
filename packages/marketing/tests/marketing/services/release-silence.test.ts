@@ -259,7 +259,7 @@ describe("silence releases a held piece", () => {
   it("is refused for a reply and for what spends money", async () => {
     const { r } = await rigged(4);
     const reply = action(70, r.client, { classId:
-      "send-reply-in-listed-classes", agent: "community-manager",
+      "send-reply-in-listed-classes", agent: "social-media-manager",
     payload: { type: "reply", ref: uid(971), hash: "a".repeat(64) },
     platform: "instagram", item: { type: "reply-class", id: "opening-hours" },
     carriesArabic: false, state: "held", shownAt: "2026-12-06T09:00:00Z",

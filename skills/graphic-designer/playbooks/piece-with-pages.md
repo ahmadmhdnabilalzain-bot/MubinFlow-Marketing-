@@ -9,7 +9,7 @@ brochure, a campaign booklet, a report, a sales deck, a document
 carousel of more than five slides.
 
 A company profile and kit sold alone is not this playbook: it goes
-to the `business-kit-designer`.
+to the `logo-designer`.
 
 ## Inputs
 

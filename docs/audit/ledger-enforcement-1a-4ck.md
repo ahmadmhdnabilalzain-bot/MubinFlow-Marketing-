@@ -181,7 +181,7 @@ nothing in a live run.
 | 4ce | Build the Gulf Arabic reader as an agent | rule | enforced |
 | 4cf | ScrapeCreators key on the free tier | fact | n/a |
 | 4cg | The trial runs on the owner's own website | rule | text only |
-| 4ch | A costing agent; price is five times cost | rule | partial |
+| 4ch | Costing by an agent; price is five times cost | rule | partial |
 | 4ci | Three content packages, by frequency | rule | partial |
 | 4cj | Paid services and commercial use | rule | text only |
 | 4ck | Confirm the app can serve a global brand | fact | n/a |

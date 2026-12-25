@@ -84,7 +84,7 @@ media), traffic is limited: test big differences, not small ones.
 - Email: split the list at random; for lists under a few thousand,
   test big angles, and apply the winner to the next send, not to the
   remainder of a small send.
-- Landing pages: hand the page test to the CRO Specialist; supply the
+- Landing pages: hand the page test to the Conversion Specialist; supply the
   variants and the hypothesis.
 
 ## Worked mini-example

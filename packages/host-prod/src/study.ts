@@ -1,5 +1,5 @@
 // The two jobs by the clock that studied nothing until now. The weekly
-// trend watch is one agent run (the trend analyst on the document
+// trend watch is one agent run (the social media manager on the document
 // `trend-watch`), put in the queue once for the week. The rivals' study
 // reads the client's field in its city through the field library on
 // Google's maps source (when Google is on and its key is stored) and
@@ -47,7 +47,7 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
       }
       const r = await h.queue.enqueue({ client, kind: "agent-run",
         key: `trend:${week}`, payload: { task: {
-          id: randomUUID(), client, agent: "trend-analyst",
+          id: randomUUID(), client, agent: "social-media-manager",
           artifact: "trend-watch", step: "start", builtFrom: [],
           todo: `Make the trend watch for the week of ${week}.`,
           period, key: week, version: 1,

@@ -132,9 +132,9 @@ shoot.
 
 ## The finishing and mixing tools
 
-- Grade: the `colourist` pack (DaVinci Resolve where the host passes
+- Grade: the `colour-grading` pack (DaVinci Resolve where the host passes
   it; Blender by default). No cinema master above 1920 wide (5ay).
-- Sound: the `sound-designer` pack; `packages/audio-check` reads a
+- Sound: the `sound-design` pack; `packages/audio-check` reads a
   voice back against its script and measures loudness against the
   profile's target. We build no DCP package (5ay).
 - Pitfall: a plan that makes the cinema file first and the social

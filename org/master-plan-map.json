@@ -1,6 +1,6 @@
 {
  "note": [
-  "Master build plan (docs/direction/master-build-plan.md) mapped",
+  "Master build plan (docs/history/chat-owner-master-build-plan.md) mapped",
   "against this repository, one row per numbered section and",
   "sub-section, 1 to 19 (LEDGER 4nn). Written 2026-12-17 by",
   "w-plan-gap from the code and a live run (lab/w-plan-gap).",
@@ -182,7 +182,7 @@
    "status": "partial",
    "where": ["org/org.json", "agents", "skills"],
    "gap": [
-    "31 agents with packs and release rules. Not typed per agent",
+    "23 agents with packs and release rules. Not typed per agent",
     "with spend limits and failure behaviour as the plan lists."
    ],
    "ledger": ["3b", "3m"]
@@ -194,7 +194,7 @@
    "where": [
     "agents/managing-director", "agents/account-manager",
     "agents/operations-manager", "agents/quality-reviewer",
-    "agents/costing-analyst", "agents/client-onboarding",
+    "agents/project-manager", "agents/client-onboarding",
     "packages/watch/src"
    ],
    "gap": [
@@ -208,10 +208,11 @@
    "title": "Specialist studio agents",
    "status": "partial",
    "where": [
-    "agents/logo-designer", "agents/business-kit-designer",
-    "agents/web-developer", "agents/social-media-manager",
-    "agents/ppc-specialist", "agents/seo-specialist",
-    "agents/community-manager"
+    "agents/logo-designer",
+    "agents/web-developer",
+    "agents/social-media-manager",
+    "agents/ppc-specialist",
+    "agents/seo-specialist"
    ],
    "gap": [
     "Brand, web, social, paid and search roles exist. Creator",
@@ -386,8 +387,9 @@
    "title": "Workflow",
    "status": "partial",
    "where": [
-    "agents/logo-designer", "agents/business-kit-designer",
-    "packages/brand-kit", "packages/business-kit"
+    "agents/logo-designer",
+    "packages/brand-kit",
+    "packages/business-kit"
    ],
    "gap": [
     "Strategy, logo, system and collateral run. No naming step",

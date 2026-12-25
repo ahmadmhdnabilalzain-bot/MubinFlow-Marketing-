@@ -167,4 +167,4 @@ leaders' figures when a source is connected.
 | `seo-specialist` | Keywords: ranges | 2026-12-16 |
 | `ppc-specialist` | Keywords: ranges, for the account plan | 2026-12-16 |
 | `copywriter` | Read Voice of customer and Claims limits | 2026-12-10 |
-| `trend-analyst` | Read Audience and Competitors | 2026-12-10 |
+| `social-media-manager` | Read Audience and Competitors | 2026-12-10 |

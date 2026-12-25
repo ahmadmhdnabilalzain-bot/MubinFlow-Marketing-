@@ -78,8 +78,8 @@ failed gate returns the plan; no gate is traded against another.
   `frameworks/format-and-look.md` says how to choose.
 - No 4K and no 2K cinema package is made (5ay): films are 1920 wide at
   most, 1080p or 720p. The DCI sizes above are knowledge only.
-- The cinema colour space and light level belong to the colourist:
-  `colourist` pack, `cinema-and-hdr-finishing.md`.
+- The cinema colour space and light level belong to the film editor:
+  `colour-grading` pack, `cinema-and-hdr-finishing.md`.
 
 ## Sound numbers
 

@@ -116,12 +116,7 @@
       },
       {
         "to": "cro-specialist",
-        "next": "Booking page and form review",
-        "by": "2026-12-21"
-      },
-      {
-        "to": "crm-email-specialist",
-        "next": "WhatsApp recall flow",
+        "next": "Booking page and form review; whatsApp recall flow",
         "by": "2026-12-21"
       }
     ]
@@ -489,7 +484,7 @@
           "message": "CTA",
           "kpi": "Rebook",
           "aedPerMonth": "1500.00",
-          "owner": "crm-email-specialist"
+          "owner": "cro-specialist"
         },
         {
           "channel": "Tests",

@@ -27,7 +27,7 @@ variant.
 `CLAUDE.md`; both design files in `docs/superpowers/specs/`
 (`2026-12-06-stage-3-product-design.md`,
 `2026-12-06-stage-3-core-design.md`); `LEDGER.md` sections 4 to 4o;
-`docs/direction/` files 2 to 16; `org/product.json`,
+`docs/history/chat-owner-*` records 2 to 16; `org/product.json`,
 `org/services.json`; in `packages/contract/`: `src/primitives.ts`,
 `src/marketing-fields.ts`, `src/marketing-envelope.ts`,
 `src/marketing-standing-release.ts`, `src/marketing-tools.ts`,

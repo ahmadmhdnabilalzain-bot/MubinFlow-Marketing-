@@ -66,7 +66,7 @@ need = units times planned cost per sale; refuse media above ceiling.
 - [ ] Budget by channel against the ceiling; forecast shown as a range.
 - [ ] Break-even and payback computed on contribution, not gross margin.
 - [ ] Stop-loss written: what trips it and who applies it.
-- [ ] Agency hours fit the fee, read against the Costing Analyst sheet.
+- [ ] Agency hours fit the fee, read against the Project Manager sheet.
 
 ## Risk
 

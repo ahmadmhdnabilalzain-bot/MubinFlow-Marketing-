@@ -389,6 +389,7 @@ export function doorOf(c, dir) {
       role: c.role, order, stepKind: c.stepKind });
   try {
     const k = assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
+      blind: c.blind,
       service: c.services ?? c.service ?? readService(dir),
       query: c.query, queries: c.queries, gate: c.gate, order, byStep,
       stepKind: byStep ? (byStep.judge ? "review" : "make") : c.stepKind,
@@ -610,7 +611,7 @@ export async function gatedFetch(url, init = {}) {
   if (held) fail(held);
   const c = usageContext();
   const why = r.method !== "POST" ? null : geminiRefusal({ role: c.role,
-    provider: r.provider, model: modelOf(r), body: bodyOf(init),
+    use: c.use,    provider: r.provider, model: modelOf(r), body: bodyOf(init),
     url: href });
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
   if (!isPaid(r)) return fetch(url, init);

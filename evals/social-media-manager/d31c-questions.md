@@ -93,7 +93,7 @@ File: library/m6/mobile-editing-and-link-tools.md
 ### D31c-Q12 (selection)
 Broadcast finishing request: mobile editor?
 
-Expected: No; the film editor and colourist packs.
+Expected: No; the film-editor and colour-grading packs.
 
 File: library/m6/mobile-editing-and-link-tools.md
 

@@ -137,8 +137,9 @@
         "assessment-arabic"
       ]
     },
-    "costing-analyst": {
-      "kind": "role",
+    "costing": {
+      "kind": "shared",
+      "heldBy": "project-manager",
       "minPlaybooks": 3,
       "minFrameworks": 8,
       "minExamples": 3,
@@ -220,8 +221,9 @@
         "assessment-conversion"
       ]
     },
-    "crm-email-specialist": {
-      "kind": "role",
+    "crm-email": {
+      "kind": "shared",
+      "heldBy": "cro-specialist",
       "minPlaybooks": 12,
       "minFrameworks": 9,
       "minExamples": 3,
@@ -296,8 +298,9 @@
         "video-deliverable"
       ]
     },
-    "colourist": {
-      "kind": "role",
+    "colour-grading": {
+      "kind": "shared",
+      "heldBy": "film-editor",
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
@@ -306,8 +309,9 @@
         "grade-pass"
       ]
     },
-    "sound-designer": {
-      "kind": "role",
+    "sound-design": {
+      "kind": "shared",
+      "heldBy": "film-editor",
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
@@ -316,8 +320,9 @@
         "sound-pass"
       ]
     },
-    "compositor": {
-      "kind": "role",
+    "compositing": {
+      "kind": "shared",
+      "heldBy": "film-editor",
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
@@ -347,8 +352,9 @@
         "disclosure-record"
       ]
     },
-    "trend-analyst": {
-      "kind": "role",
+    "trends": {
+      "kind": "shared",
+      "heldBy": "social-media-manager",
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
@@ -357,8 +363,9 @@
         "trend-watch"
       ]
     },
-    "community-manager": {
-      "kind": "role",
+    "community": {
+      "kind": "shared",
+      "heldBy": "social-media-manager",
       "minPlaybooks": 9,
       "minFrameworks": 6,
       "minExamples": 2,
@@ -494,8 +501,9 @@
       "minSources": 35,
       "minQuestions": 32
     },
-    "business-kit-designer": {
-      "kind": "role",
+    "business-kit": {
+      "kind": "shared",
+      "heldBy": "logo-designer",
       "minPlaybooks": 14,
       "minFrameworks": 7,
       "minExamples": 2,

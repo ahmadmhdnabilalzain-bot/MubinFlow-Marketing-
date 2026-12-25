@@ -88,7 +88,7 @@ const rig = async () => {
   return r;
 };
 
-describe("four reviewers, one blocking point and two notes each", () => {
+describe("three reviewers, one blocking point and two notes each", () => {
   it("is signed after the second version, notes kept as open items",
     async () => {
       const r = await rig();
@@ -103,7 +103,7 @@ describe("four reviewers, one blocking point and two notes each", () => {
       expect(one.reviews.every((x) => x.verdict === "change")).toBe(true);
       expect(said(await decide(r, 1, "pass"))).toMatch(/asks for a change/);
       expect((await decide(r, 1, "return",
-        [{ item: "Answer the four points", owner: MAKER }])).ok)
+        [{ item: "Answer the three points", owner: MAKER }])).ok)
         .toBe(true);
       const bare = await revise(r, 1, [SUM], []).catch((e) => e);
       expect(String(bare.message)).toMatch(/^unanswered-points|answer every/);
@@ -120,39 +120,39 @@ describe("four reviewers, one blocking point and two notes each", () => {
       expect(two.reviews.every((x) => x.verdict === "agree")).toBe(true);
       const open = (two.ledger ?? []).filter((p) => p.state === "open"
         && p.by !== "managing-director");
-      expect(open.length).toBe(12);
+      expect(open.length).toBe(9);
       expect(said(await decide(r, 2, "pass"))).toMatch(/Record each open/);
       const items = open.map((p) => ({ item: p.text, owner:
         MAKER, due: "2026-12-20", point: p.id }));
       expect((await decide(r, 2, "pass", items)).ok).toBe(true);
       const done = await env(r, 2);
       expect(done.status).toBe("signed-off");
-      expect(done.openItems.length).toBe(12);
+      expect(done.openItems.length).toBe(9);
       expect((done.ledger ?? []).filter((p) => p.state === "recorded")
-        .length).toBe(12);
+        .length).toBe(9);
       expect((done.ledger ?? []).filter((p) => p.state === "fixed"
-        && p.kind === "blocking").length).toBe(5);
+        && p.kind === "blocking").length).toBe(4);
     }, 120_000);
 
   it("does not ask a reviewer who agreed about an untouched part",
     async () => {
       const r = await rig();
       for (const [i, w] of WHO.entries()) {
-        const blocks = i < 2;
+        const blocks = i < 1;
         expect((await review(r, w, 1, { touches: blocks ? [SUM]
-          : i === 3 ? undefined : ["better", "notCopying"],
+          : i === 2 ? undefined : ["better", "notCopying"],
         points: blocks ? [point(`q${i}`, "blocking", SUM, "rule")]
           : [] })).ok).toBe(true);
       }
       await decide(r, 1, "return",
         [{ item: "Fix the summary", owner: MAKER }]);
-      await revise(r, 1, [SUM], ["q0", "q1", "s1-1"]);
+      await revise(r, 1, [SUM], ["q0", "s1-1"]);
       const two = await env(r, 2);
       expect(two.reviews.map((x) => `${x.by} from v${x.carried}`).sort())
-        .toEqual([`${WHO[2]} from v1`]);
+        .toEqual([`${WHO[1]} from v1`]);
       expect(two.changed).toEqual([SUM]);
       // The reviewer who named no part is in doubt, and is asked again.
-      expect(await stepsOf(r)).toEqual([WHO[0], WHO[1], WHO[3]]
+      expect(await stepsOf(r)).toEqual([WHO[0], WHO[2]]
         .map((w) => `review ${w} v2`).sort());
     }, 120_000);
 });

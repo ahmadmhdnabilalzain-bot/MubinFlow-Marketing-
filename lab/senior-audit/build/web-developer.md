@@ -88,7 +88,7 @@ invented nothing for the empty ones, recorded "English at root, Arabic
 under /ar/", x-default on the root English page, tiers and phone load
 order, bfcache and speculation rules, contact fields with the separate
 opt-in, and a hand-off list (seo-specialist for hreflang, cro-specialist,
-marketing-analyst, performance-lead, crm-email-specialist consulted,
+marketing-analyst, performance-lead, cro-specialist consulted,
 copywriter and arabic-editor for Arabic wording, generation-specialist for
 the glb). It escalated the missing signed steps.
 

@@ -149,4 +149,4 @@ date read before acting.
 - Account Manager: any claim without evidence on file.
 - Quality Reviewer and compliance: permit and escrow lines before
   release.
-- CRM and Email Specialist: follow-up sequence after enquiry.
+- Conversion Specialist: follow-up sequence after enquiry.

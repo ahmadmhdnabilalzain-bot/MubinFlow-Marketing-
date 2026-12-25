@@ -9,7 +9,7 @@ are in `sources.md`.
 
 Input is a signed identity: the output of `packages/brand-kit`
 (`buildKit`), which gives lockups, four variants, colours, type
-tokens and a guide. The kit agent never redraws the mark. Every item
+tokens and a guide. The logo designer never redraws the mark. Every item
 below is a layout of those files plus client facts (names in both
 languages, licence details, contacts), set in the registered fonts
 (Inter, Noto Sans Arabic, SIL OFL 1.1, `packages/brand-kit/fonts/

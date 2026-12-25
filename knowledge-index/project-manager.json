@@ -248,7 +248,7 @@
   ]},
   {"file":
    "maisan-incident.md",
-   "hash":"0e074233be",
+   "hash":"77cb220a88",
    "tags":[
    "orders","account","hour","manager","client's","page","post","push"
   ],"sections":[
@@ -312,7 +312,7 @@
   ]},
   {"file":
    "tamar-service-plan.md",
-   "hash":"ab5f63e74a",
+   "hash":"6a4312bfff",
    "tags":[
    "client","paid","file","plan","mark","owner","price","print"
   ],"sections":[
@@ -471,7 +471,7 @@
   ]},
   {"file":
    "marketing-dependency-chains.md",
-   "hash":"29b25af3b5",
+   "hash":"b161dc5e00",
    "tags":[
    "chains","client","approval","copy","filing","tracking","need",
    "permit"
@@ -630,7 +630,7 @@
   ]},
   {"file":
    "work-breakdown.md",
-   "hash":"20f006ccef",
+   "hash":"fa50eb2c1f",
    "tags":[
    "tasks","work","owner","agents","approval","client","output",
    "breakdown"
@@ -976,9 +976,9 @@
   ]},
   {"file":
    "rak-launch-date-cannot-hold.md",
-   "hash":"1eac434393",
+   "hash":"f1b783e714",
    "tags":[
-   "days","april","preview","cost","date","film","client","hold"
+   "days","april","preview","date","film","still","client","hold"
   ],"sections":[
    [1,1,"Example: Ras Al Khaimah launch, a date that cannot hold…"],
    [8,2,"Step 1: back-plan and compare"],
@@ -1107,7 +1107,7 @@
   ]},
   {"file":
    "estimate-and-schedule.md",
-   "hash":"808f7b6a14",
+   "hash":"27adcd6cf8",
    "tags":[
    "date","task","days","work","done","buffers","path","plan"
   ],"sections":[
@@ -1160,26 +1160,26 @@
   ]},
   {"file":
    "meeting-kickoff.md",
-   "hash":"c18f74335b",
+   "hash":"87815dce95",
    "tags":[
    "round","date","meeting","client","first","needs","work","dissent"
   ],"sections":[
    [1,1,"Playbook: chair the internal kickoff"],
    [11,2,"Trigger"],
    [21,2,"Who attends, and why"],
-   [37,2,"What to read first (put them in refs)"],
-   [44,2,"The agenda (at most 600 characters)"],
-   [51,2,"Round 1: blind"],
-   [63,2,"Round 2: read, then reconcile (use two rounds for 4+ at…"],
-   [71,2,"How you close (meetingclose)"],
-   [85,2,"Decision points"],
-   [95,2,"Quality gate"],
-   [103,2,"Output"],
-   [108,2,"Faults to avoid"],
-   [119,2,"Effort"],
-   [124,2,"Sources"],
-   [133,2,"Choosing"],
-   [147,2,"Traps"]
+   [38,2,"What to read first (put them in refs)"],
+   [45,2,"The agenda (at most 600 characters)"],
+   [52,2,"Round 1: blind"],
+   [64,2,"Round 2: read, then reconcile (use two rounds for 4+ at…"],
+   [72,2,"How you close (meetingclose)"],
+   [86,2,"Decision points"],
+   [96,2,"Quality gate"],
+   [104,2,"Output"],
+   [109,2,"Faults to avoid"],
+   [120,2,"Effort"],
+   [125,2,"Sources"],
+   [134,2,"Choosing"],
+   [148,2,"Traps"]
   ]},
   {"file":
    "meeting-wip.md",
@@ -1436,9 +1436,9 @@
   ]},
   {"file":
    "service-plan.md",
-   "hash":"97fc3b8b99",
+   "hash":"ed5bc51cf1",
    "tags":[
-   "yyyy-mm-dd","client","date","next","items","paid","price","counts"
+   "client","yyyy-mm-dd","date","items","next","paid","price","counts"
   ],"sections":[
    [1,1,"Template: service-plan"]
   ]},

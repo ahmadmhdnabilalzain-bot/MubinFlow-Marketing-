@@ -106,7 +106,7 @@ The Ad Library lists the active ads of any Page, plus branded content
 with a paid-partnership label [S76]. It shows no results, spend or
 reach for commercial ads [S76]. So:
 
-1. Ask the trend analyst for a teardown (playbook `read-ad-library`),
+1. Ask the social media manager for a teardown (playbook `read-ad-library`),
    not a pile of screenshots.
 2. Treat a long-running ad, or many near-copies of one ad, as a
    possible winner to test, never as proof [judgment].

@@ -6,7 +6,7 @@ method applies to the websites we build.
 Verified: 2026-12-14
 
 Read when the work lives in an inbox, a site or an app screen. The
-build is the web developer's and the CRM specialist's; this file is
+build is the web developer's and the Conversion Specialist's; this file is
 what the director must see.
 
 ## What a top practitioner holds

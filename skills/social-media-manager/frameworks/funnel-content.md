@@ -55,7 +55,7 @@ the hand-offs between the jobs.
 - Follows rising, DMs and taps flat: no action content, or the action
   is unclear; add one proof post a week and one clear call to action.
 - Taps rising, no bookings: the problem is past social; hand to the
-  CRO Specialist and check the landing page.
+  Conversion Specialist and check the landing page.
 
 ## UAE note
 

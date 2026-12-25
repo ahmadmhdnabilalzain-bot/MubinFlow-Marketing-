@@ -20,7 +20,7 @@ For each, record from their own channels, dated, with the URL:
 
 1. Headline and sub-head of the home or main offer page.
 2. The first line of the main ad or caption you can find
-   (ad libraries: the trend analyst's ad-library reading playbook).
+   (ad libraries: the trends pack's ad-library reading playbook).
 3. The claim, the proof it offers, and the proof rung
    ([specificity and proof](../../frameworks/specificity-proof-claims.md)).
 4. The price cue, the guarantee, the call to action.

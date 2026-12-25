@@ -14,7 +14,7 @@ section "Platforms") reaches each social platform by its own
 interface, and, where needed, through a scheduling platform: a
 service that already holds the platforms' approvals and offers one
 interface to many of them. The owner has agreed to use one
-(`docs/direction/2026-12-06-owner-direction-13.md`). The lead must
+(`docs/history/chat-owner-2026-12-06-13.md`). The lead must
 recommend which. The first round, `docs/research/s3-routes.md`, read
 five services (Ayrshare, Zernio, bundle.social, Post for Me, Buffer)
 and left gaps; it did not read Blotato, Metricool or Publer. You are

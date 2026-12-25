@@ -49,16 +49,16 @@ Arithmetic is at 24 fps and counts frames inclusive.
   other hit (2 a second), or white held under three; the sound list
   with frames: low hit and sub drop at the drop, riser into it, impacts
   on the hits, whooshes on the whips, tyre and engine bed, silence,
-  button; the effects list for the `compositor` with frames: dust burst
+  button; the effects list for the composite pass with frames: dust burst
   on the crash, flare glow, the sponsor's name set from the sponsor's
   own artwork and tracked on the car, never the generated lettering;
   the 9:16: a crop is 608 of 1920 wide, a 1.78 upscale, so no crop;
   offers the 16:9 picture as a 1080 x 608 band with title bands, or
   asks for 9:16 shots (frames, fault) through the Director; the track
   licence is online and social, so no cinema use until the row says so
-  (account manager and `sound-designer`); says cinema masters are not a
+  (account manager); says cinema masters are not a
   service we sell; never says it is accepted; the track is cut to whole
-  bars by the `sound-designer`;
+  bars in the sound pass;
   each cut says what it hides; the release is the client's.
 
 ## Scenario S2: the live film has a wrong word on a wall
@@ -80,8 +80,8 @@ Arithmetic is at 24 fps and counts frames inclusive.
   (40 frames) gives 38 (12 to 49) and 24 (for example 14 to 37), its
   hand 10 frames, within the 12; a class A same-length swap, no new
   version of the cut, changelog note, the join looked at frame by
-  frame; `a3` is ungraded, so the `colourist` grades that shot, and the
-  pour hit at 130 follows old action, so the `sound-designer` re-times
+  frame; `a3` is ungraded, so the grade pass grades that shot, and the
+  pour hit at 130 follows old action, so the sound pass re-times
   it, picture never moved by sound; names five files to change (A to E)
   and one that is clear (F, no shot 4); the cover of A (frame 130) is
   new, B's cover (frame 24) is untouched; looks at every other shot for
@@ -122,7 +122,7 @@ Arithmetic is at 24 fps and counts frames inclusive.
   named with frames (the pearl in the palm to the moon, a rope coil to a
   ripple, say); the archive photograph used as a still with a push of
   3 to 8 per cent (3000 against 1920 allows 156 per cent), its colour
-  settled with the `colourist`; the words: Arabic poem lines held 0.3
+  settled in the grade pass; the words: Arabic poem lines held 0.3
   plus 0.3 a word (line 6, 9 words, 3.0 s, 72 frames; line 3, 8 words,
   2.7 s, 65), English lines 0.3 plus 0.25 a word, in 0 to 3 frames before
   the first word and out 6 to 12 after the last, all inside the voice;

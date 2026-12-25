@@ -15,7 +15,7 @@ planning judgements, not benchmarks. [judgment]
   person); lighting assistant.
 - Talent (founder, staff, customers, creators); make-up and styling
   for people and food.
-- Editor and colourist; captioner (Arabic through the gulf-reader's
+- Editor and grading artist; captioner (Arabic through the gulf-reader's
   attested-usage check (`../gulf-reader/frameworks/attested-usage.md`)); sound
   mixer.
 - Drone pilot with registration (see

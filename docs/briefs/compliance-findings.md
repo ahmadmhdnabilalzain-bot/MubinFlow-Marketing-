@@ -75,7 +75,7 @@ is a confirmed rule until that unit has read it.
 
 ## From the first batch
 
-The WhatsApp pricing and policy changes (crm-email-specialist
+The WhatsApp pricing and policy changes (cro-specialist
 whatsapp-cost-model.md) and the Clarity consent note (cro-specialist
 S85) are listed in `links-unit.md`, section "compliance". Read them
 there.

@@ -54,7 +54,7 @@ reserve, no transport). A quote is compared line by line.
 
 ## Running several desks at once
 
-The compositor pack holds a method for several vendors and desks;
+The compositing pack holds a method for several vendors and desks;
 use it in a hybrid film and read it by name, not copied here. The
 producer adds:
 

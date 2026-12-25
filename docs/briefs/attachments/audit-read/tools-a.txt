@@ -284,4 +284,4 @@ tools/landed-blender-b2.test.mjs
 tools/landed-blender-b3.test.mjs
 tools/landed-blender-b4.test.mjs
 tools/landed-blender-mastery.test.mjs
-tools/landed-community-manager.test.mjs
+tools/landed-social-media-manager.test.mjs

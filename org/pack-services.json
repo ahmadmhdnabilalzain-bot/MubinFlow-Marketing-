@@ -100,28 +100,28 @@
    "paid",
    "website"
   ],
-  "business-kit-designer": [
+  "business-kit": [
    "logo-identity"
   ],
   "client-onboarding": "all",
-  "colourist": [
+  "colour-grading": [
    "organic-social",
    "paid",
    "website"
   ],
-  "community-manager": [
+  "community": [
    "paid-social"
   ],
   "compliance": "all",
-  "compositor": [
+  "compositing": [
    "organic-social",
    "paid",
    "website"
   ],
   "copywriter": "all",
-  "costing-analyst": "all",
+  "costing": "all",
   "creative-director": "all",
-  "crm-email-specialist": [
+  "crm-email": [
    "email-and-messaging"
   ],
   "cro": [
@@ -267,7 +267,7 @@
   "social-media-manager": [
    "organic-social"
   ],
-  "sound-designer": [
+  "sound-design": [
    "organic-social",
    "paid",
    "website"
@@ -288,7 +288,7 @@
    "website"
   ],
   "taste": "all",
-  "trend-analyst": [
+  "trends": [
    "organic-social"
   ],
   "uae-market": "all",

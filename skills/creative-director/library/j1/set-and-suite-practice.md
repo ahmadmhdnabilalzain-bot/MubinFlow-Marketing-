@@ -15,7 +15,7 @@ Use it when advising on a set, or reviewing cuts and grades of our
 films. It extends
 [production direction](../../playbooks/production-direction.md) (budgets
 and quotes) with what happens in the room. The film producer agent
-holds permits and call sheets; the film editor and colourist run the
+holds permits and call sheets; the film editor runs the
 tools.
 
 ## Method: the day in five beats
@@ -48,7 +48,7 @@ tools.
 - Notes to the editor: timecode, one issue per note, the reason, and a
   priority; never "make it pop".
 - Lock list before the grade: picture lock, titles in both scripts,
-  legal lines, super sizes, then the colourist.
+  legal lines, super sizes, then the grade.
 - Check the grade on captured frames (levels, skin, blacks), and ask the
   client to view it on a phone before release.
 

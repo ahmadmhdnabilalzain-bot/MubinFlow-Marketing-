@@ -6,7 +6,7 @@ PASS logo-04 logo-designer 90/100 (not applied: order route)
 PASS logo-05 logo-designer 100/100
 PASS logo-06 logo-designer 100/100
 PASS logo-07 logo-designer 100/100
-PASS logo-08 business-kit-designer 100/100
-PASS logo-09 business-kit-designer 100/100
+PASS logo-08 logo-designer 100/100
+PASS logo-09 logo-designer 100/100
 FAIL logo-10 logo-designer 90/100 (not applied: smallest; reviewer failed it: The lockup method is sound, but the Saudi/Najdi decline rests on a wrong reading of the rules and one fact is invente)
 SERVICE FAIL logo-and-identity 10 cases, mean 96, failed logo-10

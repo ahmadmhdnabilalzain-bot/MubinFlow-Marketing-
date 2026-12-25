@@ -3,7 +3,7 @@
 Verified: 2026-12-14 (GA4 funnel exploration help read that day
 [S19602]; speed lines keep their 2026-12-10 reading). Step 3b of the
 [situation analysis](../playbooks/situation-analysis.md). The strategist
-finds where demand is lost and sets the agenda; the CRO specialist
+finds where demand is lost and sets the agenda; the Conversion Specialist
 tests, the web developer builds, the analyst measures.
 
 ## When to use
@@ -44,8 +44,8 @@ step is wasted: fix the biggest leak first.
    through, a call mystery-shop and a WhatsApp reply-time test (the client
    places these; the agent writes the script).
 4. List the fix per leak with owner, effort (hours or days), and the
-   metric that proves it; send the speed and page items to the CRO
-   specialist and the web developer, call handling to the client.
+   metric that proves it; send the speed and page items to the Conversion
+   Specialist and the web developer, call handling to the client.
 5. Set a **CRO agenda**: three to five tests, one hypothesis each, and a
    guardrail. Do not start paid scaling until the first two fixes ship
    or are scheduled.

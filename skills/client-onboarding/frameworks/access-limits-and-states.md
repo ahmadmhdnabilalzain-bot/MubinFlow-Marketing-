@@ -136,4 +136,4 @@ it; the pending-request limits do not apply to a request with a code.
 ## Elsewhere
 
 Email authentication files (SPF, DKIM, DMARC) are the CRM email pack's:
-`skills/crm-email-specialist/SKILL.md`, email authentication.
+`skills/crm-email/SKILL.md`, email authentication.

@@ -1,6 +1,7 @@
 # Template: logo-brief
 
-Artifact id `logo-brief`. Producer: Logo Designer. Sign-off: `creative-
+Artifact id `logo-brief`. Producer: Brand Identity Designer. Sign-off:
+`creative-
 director`. The discovery answers for the logo package.
 
 ```

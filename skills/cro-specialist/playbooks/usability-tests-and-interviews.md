@@ -15,7 +15,7 @@ no customer list, no incentive, no host, no scheduled call
 (`LEDGER.md` 4cx, 4er). The default method is the blind task-visitor
 round. Real visitors enter only as data the client already holds.
 
-The CRO specialist owns research on pages and flows. Blind task
+The Conversion Specialist owns research on pages and flows. Blind task
 visitors (`task-visitor`) do the tasks; the agent writes the plan, the
 script lines, the analysis and the note. Findings are model runs,
 never quoted as what people said (`docs/standards/

@@ -113,8 +113,8 @@ Branch `claude/r47-rl1`.
 ## ST4. Unconfirmed means the safe default
 
 Base `claude/r46-st3`. Files: `skills/compliance/**`,
-`skills/crm-email-specialist/**`, `skills/uae-media-buying/**`,
-`skills/video-production/**`, `skills/trend-analyst/**`,
+`skills/crm-email/**`, `skills/uae-media-buying/**`,
+`skills/video-production/**`, `skills/trends/**`,
 `skills/motion-design/keying-and-roto.md`, and
 `docs/standards/automated-review.md` (one new section).
 Where these packs wait for a person to confirm a window, a rule, a

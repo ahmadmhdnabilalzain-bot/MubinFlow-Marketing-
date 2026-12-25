@@ -42,21 +42,21 @@
    "want": [
     {"file": "creative-director/frameworks/logo-identity.md",
      "has": "clear ?space"},
-    {"file": "business-kit-designer/checklists/review-check.md",
+    {"file": "business-kit/checklists/review-check.md",
      "has": "clear space"},
-    {"file": "business-kit-designer/library/j3/sector-government.md",
+    {"file": "business-kit/library/j3/sector-government.md",
      "has": "clear space"},
-    {"file": "business-kit-designer/library/m7/guideline-to-kit.md",
+    {"file": "business-kit/library/m7/guideline-to-kit.md",
      "has": "clear space"}
   ]},
   {"id": "u06", "service": "logo-and-identity",
    "q": "the printer says the colour must run past the cut edge",
    "want": [
-    {"file": "business-kit-designer/checklists/pre-handoff.md",
+    {"file": "business-kit/checklists/pre-handoff.md",
      "has": "bleed"},
-    {"file": "business-kit-designer/tools.md",
+    {"file": "business-kit/tools.md",
      "has": "bleed"},
-    {"file": "business-kit-designer/SKILL.md",
+    {"file": "business-kit/SKILL.md",
      "has": "bleed"},
     {"file": "account-manager/playbooks/production-handover.md",
      "has": "bleed"}
@@ -76,7 +76,7 @@
    "want": [
     {"file": "social-media-manager/uae.md",
      "has": "prayer|Friday"},
-    {"file": "crm-email-specialist/library/e3/crm-calendar-uae.md",
+    {"file": "crm-email/library/e3/crm-calendar-uae.md",
      "has": "prayer"},
     {"file": "gulf-reader/library/g4/islamic-calendar-tone.md",
      "has": "prayer"}
@@ -84,7 +84,7 @@
   {"id": "u09", "service": "social-content",
    "q": "a fifteen year old appears in our followers' photo, may we share it",
    "want": [
-    {"file": "community-manager/library/j5/minors-in-community.md",
+    {"file": "community/library/j5/minors-in-community.md",
      "has": "."},
     {"file": "compliance/people-consent-in-media.md",
      "has": "child|minor|guardian"}
@@ -158,9 +158,9 @@
   {"id": "u16", "service": "social-campaigns",
    "q": "let readers leave our newsletter with a single tap",
    "want": [
-    {"file": "crm-email-specialist/frameworks/email-authentication.md",
+    {"file": "crm-email/frameworks/email-authentication.md",
      "has": "one-click"},
-    {"file": "crm-email-specialist/checklists/pre-send.md",
+    {"file": "crm-email/checklists/pre-send.md",
      "has": "one-click|unsubscribe"},
     {"file": "client-onboarding/frameworks/setup-domain-email.md",
      "has": "one-click"},
@@ -176,7 +176,7 @@
      "has": "advance|before work"},
     {"file": "account-manager/library/g8/negotiation-moves.md",
      "has": "advance"},
-    {"file": "business-kit-designer/owner-terms.md",
+    {"file": "business-kit/owner-terms.md",
      "has": "advance"}
   ]},
   {"id": "u18", "service": "ugc-photo-video",
@@ -208,7 +208,7 @@
    "want": [
     {"file": "compliance/people-consent-in-media.md",
      "has": "child|guardian"},
-    {"file": "community-manager/library/j5/minors-in-community.md",
+    {"file": "community/library/j5/minors-in-community.md",
      "has": "."}
   ]}
 ]

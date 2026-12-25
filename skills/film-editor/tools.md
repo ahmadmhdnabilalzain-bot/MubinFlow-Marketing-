@@ -36,7 +36,7 @@ not do as `not checked: <tool>`.
 - Gives: the timeline with the op applied; a before-above, after-below
   sheet; both sets of measures.
 - Pitfall: its grade, steady and denoise are for judging the edit; they
-  are not finished work [S19]. Ask the `colourist` for the grade.
+  are not finished work [S19]. Make the grade in the grade pass.
 
 ### `edit_render`
 - Use: `stills` at chosen times (up to 12), `draft` for pace and joins,
@@ -94,26 +94,26 @@ subject out, removing an object, enlargement to cinema size and added
 frames [S19]. That is the suite only: timed words come from
 `packages/captions` or the voice service ([auto
 captions](playbooks/auto-captions.md)). None is faked. Write the
-need and the frames in Open items and name who it goes to (the
-`compositor` for the cut-outs and clean-up).
+need and the frames in Open items and name where it goes (the
+composite pass for the cut-outs and clean-up).
 
 ## Probing and loudness
 
 Probe every export (size, rate, duration, bytes, loudness, true peak) with
 the host's probe; measure loudness on the exported file, not the mix.
 The platform's or station's delivery spec decides the figure
-([platform-specs](../platform-specs/SKILL.md)). The rule is in the sound
-designer's loudness documents (
-`../sound-designer/frameworks/broadcast-loudness-documents.md`) and its
+([platform-specs](../platform-specs/SKILL.md)). The rule is in the sound-design
+pack's loudness documents (
+`../sound-design/frameworks/broadcast-loudness-documents.md`) and its
 loudness by destination (
-`../sound-designer/frameworks/levels-ducking-and-bands.md`). Check true
+`../sound-design/frameworks/levels-ducking-and-bands.md`). Check true
 peak on the master before the encode: encoding adds up to 1 dB of
 overshoot, so a -1 dBTP ceiling after the encode means about -2 dBTP
 before it [judgment]. Then measure again on the encoded file. The
 FFmpeg way to measure and correct is audio loudness (
 `../ffmpeg/audio-loudness.md`); sync limits between sound and picture are
 in beat grid and sync (
-`../sound-designer/frameworks/beat-grid-and-sync.md`).
+`../sound-design/frameworks/beat-grid-and-sync.md`).
 
 ## Captions and titles
 

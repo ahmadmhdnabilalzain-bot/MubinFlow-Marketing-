@@ -5,7 +5,7 @@ office, with a scoring grid, fixed terms and a date. The general
 enquiry route is [win new business](win-new-business.md); this file is
 the method when procurement sits between you and the buyer.
 
-Inputs: the invitation in full, the Costing Analyst's dated sheet for
+Inputs: the invitation in full, the Project Manager's dated sheet for
 the scope as written, [pitch qualification](
 ../frameworks/pitch-qualification.md), [agency economics](
 ../frameworks/agency-economics.md), [media money](

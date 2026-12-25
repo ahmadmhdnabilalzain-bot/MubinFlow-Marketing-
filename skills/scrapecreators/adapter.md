@@ -97,7 +97,7 @@ read beside the figures port, by the same key path and bounds:
 
 - A rising-hashtag claim: two `tag` reads a week apart, distinct
   creators counted from the one-way keys, not names.
-- A sound check: `sound` read, then the sound designer for rights.
+- A sound check: `sound` read, then the film editor for rights.
 - A market question about a topic in the news: `news`, with the
   caution that it shows what ranks, not what people search for.
 - Not suited: a person-level question ("who posted this"); the reader

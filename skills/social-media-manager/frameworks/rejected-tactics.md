@@ -19,8 +19,8 @@ escalate to the Account Manager.
    comments, auto DMs. The spam standard bars posting or engaging at
    very high frequency, by hand or automatically, and the terms bar
    collecting or using other people's login details. [S160][S170]
-   Replace with: genuine outbound engagement in the
-   the community-manager pack's warm-up routine.
+   Replace with: genuine outbound engagement in
+   the community pack's warm-up routine.
 3. Bought followers, likes, views or comments. Selling, buying or
    exchanging engagement is named in the spam standard. [S160]
    They also falsify every rate we report. Replace with: paid reach

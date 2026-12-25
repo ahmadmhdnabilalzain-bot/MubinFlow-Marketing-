@@ -103,7 +103,7 @@ Weekly report, four lines:
 3. Risk: spam rate 0.34 per cent breaches the 0.30 line. The dashboard
    covers only one provider's mailbox users, so the true figure may
    differ. I do not know where it started: the send is the first clue.
-4. Action: to the CRM and email specialist today, with this send: find
+4. Action: to the Conversion Specialist today, with this send: find
    the complaint source, suppress people with no click in 180 days from
    promotional sends, recheck spam rate on the next two sends.
 

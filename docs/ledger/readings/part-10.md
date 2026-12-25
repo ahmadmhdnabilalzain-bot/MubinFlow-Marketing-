@@ -172,8 +172,8 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
 - **Decided**: (A) the web developer gets the art those sites use:
   pictures, loops and textures through `media_make` under its
   landing page build, modelled 3D through the Blender starter and
-  `media_render`, sound by Web Audio synthesis or the sound
-  designer's generation plan, and a `site_workspace` act `import`
+  `media_render`, sound by Web Audio synthesis or the film
+  editor's generation plan, and a `site_workspace` act `import`
   that copies a client file the task made into the workspace. No
   outside sound library is added: synthesis needs no licence. (B) A
   premium page goes through at least three rounds of build, scroll

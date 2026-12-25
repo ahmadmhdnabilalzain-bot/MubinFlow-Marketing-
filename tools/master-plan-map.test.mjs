@@ -110,7 +110,7 @@ function load() {
   const p = (f) => path.join(ROOT, f);
   return {
     keys: planKeys(fs.readFileSync(
-      p('docs/direction/master-build-plan.md'), 'utf8')),
+      p('docs/history/chat-owner-master-build-plan.md'), 'utf8')),
     map: JSON.parse(fs.readFileSync(p('org/master-plan-map.json'), 'utf8')),
     ledger: fs.readFileSync(p('LEDGER.md'), 'utf8'),
     exists: (f) => fs.existsSync(p(f)),

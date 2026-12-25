@@ -55,7 +55,7 @@ export function marketingAskedReviewers(
 /** Every reviewer of an onboarding document's row, or null for any
  * other document. An onboarding paper is made before the client's scope
  * is settled and is read by the whole agency, so no scope excuses a
- * reviewer of it: the trend analyst reads the win plan of a client with
+ * reviewer of it: the social media manager reads the win plan of a client with
  * no social account yet. */
 export function marketingOnboardingReviewers(artifact: string):
   readonly MarketingAgentId[] | null {

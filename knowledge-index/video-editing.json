@@ -32,7 +32,7 @@
   ]},
   {"file":
    "artifacts-look-and-titles.md",
-   "hash":"f989aefa66",
+   "hash":"5e27787bc8",
    "tags":[
    "line","colour","height","shot","saturation","arabic","luma","size"
   ],"sections":[
@@ -148,14 +148,14 @@
   ]},
   {"file":
    "colour-theory.md",
-   "hash":"b67d349313",
+   "hash":"d190bfd052",
    "tags":[
    "colour","saturation","judgment","skin","look","contrast","brand",
    "degrees"
   ],"sections":[
    [1,1,"Colour theory for the grade"],
    [11,2,"Hue, saturation, value"],
-   [30,2,"Schemes a colourist uses"],
+   [30,2,"Schemes used in grading"],
    [60,2,"Warm against cool, depth, and the eye"],
    [76,2,"What colours carry, and where a source supports it"],
    [107,2,"Building a look from a brand's palette"],
@@ -397,7 +397,7 @@
   ]},
   {"file":
    "loudness-standards.md",
-   "hash":"d9f6cb8e62",
+   "hash":"dc49afa267",
    "tags":[
    "lufs","loudness","peak","target","dbtp","judgment","broadcast",
    "destinations"
@@ -487,7 +487,7 @@
   ]},
   {"file":
    "music-direction.md",
-   "hash":"e723292f56",
+   "hash":"78ae2c23ee",
    "tags":[
    "music","sound","motifs","recording","track","arrangement","build",
    "brand"

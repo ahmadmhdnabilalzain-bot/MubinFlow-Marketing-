@@ -1,4 +1,4 @@
-# Trailer sound request (to the `sound-designer`)
+# Trailer sound request (to the sound pass)
 
 Verified: 2026-12-14
 

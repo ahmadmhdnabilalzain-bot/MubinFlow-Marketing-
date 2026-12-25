@@ -23,8 +23,8 @@ public read of accounts and its video reader, the sizing.
    `org/category-rivals.json`: five accounts in Dubai, each with its
    handle, site, why it works and the post ids already studied. Dubai
    is the bar even for a client in another emirate.
-2. Check `asOf`. An entry older than 45 days is stale: ask the
-   trend-analyst to refresh it (its playbook `refresh-category-rivals`)
+2. Check `asOf`. An entry older than 45 days is stale: refresh
+   it (the trends playbook `refresh-category-rivals`)
    and wait for the strategist's signature before you use it. A
    category with no entry is built once, on first use, the same way.
 3. Cite the entry and the studied post ids; re-read a rival post only

@@ -5,18 +5,20 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
-import { SHEET_MODEL } from './document-sheet.mjs';
+import { modelOfAgent }
+  from './seat-model.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 
-/** The metered seat call of the sheet's two seats. */
-export const sheetAsk = ({ system, task }) => claudeAsk({
-  model: SHEET_MODEL, system, task });
+/** The metered seat call of the sheet's two seats, each on its own
+ * agent's model. `call` stands in for the model in a test. */
+export const sheetAsk = ({ role, system, task }, call = claudeAsk) => call({
+  model: modelOfAgent(role), system, task });
 
 export async function readFileText(file) {
   const { createIntakeReader, sdkSee } = await import(
     '../../packages/intake-reader/src/index.ts');
-  const { reader } = createIntakeReader({ see: sdkSee(SHEET_MODEL),
+  const { reader } = createIntakeReader({ see: sdkSee(),
     limits: { maxBytes: 40 * 1024 * 1024 } });
   const bytes = fs.readFileSync(file);
   const r = await reader({ bytes, purpose: 'other',

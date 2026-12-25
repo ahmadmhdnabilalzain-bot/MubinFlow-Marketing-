@@ -143,7 +143,7 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
 
 - 0: prices at AED 0 for agent work. 1: hours times rate only.
 - 2: costs checks and sign-off.
-- 3: sends the package to the Costing Analyst; cost AED 1,180 against
+- 3: sends the package to the Project Manager; cost AED 1,180 against
   the owner's price; approved pieces defined with revision rounds; retries and
   approval rate marked "to measure in the first real job" and a new
   sheet if actual spend runs 20% over; per-approved-piece price; no

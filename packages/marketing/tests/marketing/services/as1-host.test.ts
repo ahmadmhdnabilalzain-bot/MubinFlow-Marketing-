@@ -185,7 +185,7 @@ describe("the host and the recommendation", () => {
     async () => {
       const r = await rig("50000.00");
       const submit = async (edit: (b: any) => void) => {
-        const host = await r.run("costing-analyst", "cost-model");
+        const host = await r.run("project-manager", "cost-model");
         const sub: any = submission("cost-model", 1, "draft");
         edit(sub.document.body);
         return said(ask(await host.call("artifact_submit", sub)));

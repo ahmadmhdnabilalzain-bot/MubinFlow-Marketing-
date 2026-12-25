@@ -1,11 +1,11 @@
 {
-  "_from": "skills/crm-email-specialist/examples/tharwa-nurture-scoring.md",
+  "_from": "skills/crm-email/examples/tharwa-nurture-scoring.md",
   "envelope": {
     "artifact": "lifecycle-map",
     "client": "Tharwa Advisory",
     "version": 1,
     "date": "2026-12-14",
-    "author": "crm-email-specialist",
+    "author": "cro-specialist",
     "status": "signed-off",
     "builtFrom": [
       {
@@ -42,12 +42,12 @@
       },
       {
         "item": "Count clickers of the 1,900",
-        "owner": "crm-email-specialist",
+        "owner": "cro-specialist",
         "due": "2027-01-15"
       },
       {
         "item": "Weights review on won and lost data",
-        "owner": "crm-email-specialist",
+        "owner": "cro-specialist",
         "due": "2027-03-15"
       }
     ],
@@ -119,7 +119,7 @@
           "entry": "consented form",
           "exit": "reply",
           "timeOut": "none",
-          "owner": "crm-email-specialist",
+          "owner": "cro-specialist",
           "size": 0
         },
         {
@@ -129,7 +129,7 @@
           "timeOut": {
             "days": 90
           },
-          "owner": "crm-email-specialist",
+          "owner": "cro-specialist",
           "size": 1900
         },
         {
@@ -139,7 +139,7 @@
           "timeOut": {
             "days": 60
           },
-          "owner": "crm-email-specialist",
+          "owner": "cro-specialist",
           "size": 0
         },
         {

@@ -19,15 +19,15 @@ name the gaps one by one. You find them.
 
 - M1: managing-director, marketing-strategist, performance-lead,
   account-manager, client-onboarding, project-manager,
-  operations-manager, costing-analyst.
-- M2: copywriter, arabic-editor, gulf-reader, trend-analyst,
+  operations-manager, project-manager.
+- M2: copywriter, arabic-editor, gulf-reader, social-media-manager,
   marketing-analyst, seo-specialist, ppc-specialist,
-  crm-email-specialist.
-- M3: social-media-manager, community-manager, cro-specialist,
+  cro-specialist.
+- M3: social-media-manager, cro-specialist,
   web-developer, graphic-designer, logo-designer,
-  business-kit-designer, creative-director.
-- M4: film-producer, film-editor, colourist, compositor,
-  sound-designer, generation-specialist, quality-reviewer.
+  creative-director.
+- M4: film-producer, film-editor,
+  generation-specialist, quality-reviewer.
 
 ## What to do, per agent
 

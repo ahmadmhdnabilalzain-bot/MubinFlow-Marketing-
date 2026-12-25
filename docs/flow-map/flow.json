@@ -596,7 +596,7 @@
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "operations-manager",
@@ -1202,7 +1202,7 @@
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         }
       ],
       "artifacts": [
@@ -1325,8 +1325,12 @@
           "model": "claude-opus-5-6"
         },
         {
+          "role": "managing-director",
+          "model": "claude-opus-5-6"
+        },
+        {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         }
       ],
       "artifacts": [
@@ -1336,7 +1340,7 @@
           "name": "Website concept: idea, page map, look and tone",
           "stage": "production",
           "producer": "creative-director",
-          "signOff": "creative-director",
+          "signOff": "managing-director",
           "reviewers": [
             "marketing-strategist"
           ],
@@ -1361,6 +1365,7 @@
       "records": [],
       "roles": [
         "creative-director",
+        "managing-director",
         "marketing-strategist"
       ],
       "clientSees": [
@@ -1789,11 +1794,11 @@
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         }
       ],
       "artifacts": [
@@ -2146,7 +2151,7 @@
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         }
       ],
       "artifacts": [
@@ -2367,7 +2372,7 @@
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "web-developer",
@@ -2515,7 +2520,7 @@
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "seo-specialist",
@@ -3600,7 +3605,7 @@
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3769,7 +3774,7 @@
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "operations-manager",
@@ -4033,18 +4038,18 @@
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
-          },
-          {
-            "role": "council seat claude-opus-creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat creative-director",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
+          },
+          {
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -4176,15 +4181,15 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -4230,8 +4235,12 @@
             "model": "claude-opus-5-6"
           },
           {
+            "role": "managing-director",
+            "model": "claude-opus-5-6"
+          },
+          {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4301,15 +4310,15 @@
             "model": "claude-sonnet-5-6"
           },
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -4391,11 +4400,11 @@
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4475,15 +4484,15 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -4744,7 +4753,7 @@
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4791,7 +4800,7 @@
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "seo-specialist",
@@ -4984,7 +4993,7 @@
         "agents": [
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "web-developer",
@@ -5276,15 +5285,15 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -7015,10 +7024,10 @@
       "packs": [
         "creative-director",
         "blender",
-        "business-kit-designer",
-        "colourist",
+        "business-kit",
+        "colour-grading",
         "compliance",
-        "compositor",
+        "compositing",
         "copywriter",
         "design-foundations",
         "document-shapes",
@@ -7039,8 +7048,7 @@
         "out-of-home",
         "platform-specs",
         "social-design",
-        "sound-designer",
-        "studio-catalogue",
+        "sound-design",
         "studio-catalogue",
         "taste",
         "uae-market",
@@ -7081,6 +7089,7 @@
         "ai-search",
         "app-marketing",
         "compliance",
+        "crm-email",
         "design-foundations",
         "document-shapes",
         "ecommerce",
@@ -7115,7 +7124,6 @@
         "media-generation",
         "motion-design",
         "platform-specs",
-        "studio-catalogue",
         "studio-catalogue",
         "taste",
         "uae-market",
@@ -7162,7 +7170,6 @@
         "platform-specs",
         "social-design",
         "studio-catalogue",
-        "studio-catalogue",
         "taste",
         "uae-market",
         "video-editing",
@@ -7197,9 +7204,28 @@
       ],
       "websiteGuide": true
     },
+    "managing-director": {
+      "agentFile": "agents/managing-director/agent.md",
+      "model": "claude-opus-5-6",
+      "packs": [
+        "managing-director",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "industry-playbooks",
+        "judge-standards",
+        "measurement",
+        "platform-specs",
+        "taste",
+        "uae-market",
+        "website-guide",
+        "external/status-report"
+      ],
+      "websiteGuide": true
+    },
     "marketing-strategist": {
       "agentFile": "agents/marketing-strategist/agent.md",
-      "model": "claude-sonnet-5-6",
+      "model": "claude-opus-5-6",
       "packs": [
         "marketing-strategist",
         "ai-search",
@@ -7247,29 +7273,37 @@
       "model": "claude-sonnet-5-6",
       "packs": [
         "project-manager",
+        "blender",
         "compliance",
+        "costing",
         "document-shapes",
         "ecommerce",
+        "elevenlabs",
+        "gemini",
         "industry-playbooks",
         "measurement",
+        "media-generation",
         "out-of-home",
         "platform-specs",
+        "scrapecreators",
         "uae-market",
+        "uae-media-buying",
         "website-guide",
+        "zernio",
         "external/risk-assessment"
       ],
       "websiteGuide": true
     },
     "quality-reviewer": {
       "agentFile": "agents/quality-reviewer/agent.md",
-      "model": "claude-sonnet-5-6",
+      "model": "claude-opus-5-6",
       "packs": [
         "quality-reviewer",
         "blender",
-        "business-kit-designer",
-        "colourist",
+        "business-kit",
+        "colour-grading",
         "compliance",
-        "compositor",
+        "compositing",
         "copywriter",
         "document-shapes",
         "ecommerce",
@@ -7287,7 +7321,7 @@
         "media-generation",
         "out-of-home",
         "platform-specs",
-        "sound-designer",
+        "sound-design",
         "taste",
         "uae-market",
         "video-editing",
@@ -7447,9 +7481,9 @@
         }
       }
     },
-    "business-kit-designer": {
-      "id": "business-kit-designer",
-      "path": "skills/business-kit-designer",
+    "business-kit": {
+      "id": "business-kit",
+      "path": "skills/business-kit",
       "exists": true,
       "validation": "PASS",
       "rules": {
@@ -7482,9 +7516,9 @@
         }
       }
     },
-    "colourist": {
-      "id": "colourist",
-      "path": "skills/colourist",
+    "colour-grading": {
+      "id": "colour-grading",
+      "path": "skills/colour-grading",
       "exists": true,
       "validation": "PASS",
       "rules": {
@@ -7518,9 +7552,9 @@
         }
       }
     },
-    "compositor": {
-      "id": "compositor",
-      "path": "skills/compositor",
+    "compositing": {
+      "id": "compositing",
+      "path": "skills/compositing",
       "exists": true,
       "validation": "PASS",
       "rules": {
@@ -7553,6 +7587,25 @@
         }
       }
     },
+    "costing": {
+      "id": "costing",
+      "path": "skills/costing",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 1,
+        "frameworks": 33,
+        "playbooks": 10,
+        "named": {
+          "count": 3,
+          "files": [
+            "frameworks/price-rule.md",
+            "library/g5/ad-spend-rules.md",
+            "library/m5/ai-model-pricing-rules.md"
+          ]
+        }
+      }
+    },
     "creative-director": {
       "id": "creative-director",
       "path": "skills/creative-director",
@@ -7565,6 +7618,26 @@
         "named": {
           "count": 0,
           "files": []
+        }
+      }
+    },
+    "crm-email": {
+      "id": "crm-email",
+      "path": "skills/crm-email",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 5,
+        "frameworks": 35,
+        "playbooks": 19,
+        "named": {
+          "count": 4,
+          "files": [
+            "frameworks/engagement-merges-and-rule-checks.md",
+            "frameworks/message-queue-and-stale-rules.md",
+            "frameworks/stop-rules.md",
+            "library/e3/uae-content-rules-playbook.md"
+          ]
         }
       }
     },
@@ -8156,6 +8229,23 @@
         }
       }
     },
+    "managing-director": {
+      "id": "managing-director",
+      "path": "skills/managing-director",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 9,
+        "frameworks": 31,
+        "playbooks": 20,
+        "named": {
+          "count": 1,
+          "files": [
+            "library/g12/banking-and-credit.md"
+          ]
+        }
+      }
+    },
     "marketing-strategist": {
       "id": "marketing-strategist",
       "path": "skills/marketing-strategist",
@@ -8297,6 +8387,21 @@
         }
       }
     },
+    "scrapecreators": {
+      "id": "scrapecreators",
+      "path": "skills/scrapecreators",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "seo-specialist": {
       "id": "seo-specialist",
       "path": "skills/seo-specialist",
@@ -8342,9 +8447,9 @@
         }
       }
     },
-    "sound-designer": {
-      "id": "sound-designer",
-      "path": "skills/sound-designer",
+    "sound-design": {
+      "id": "sound-design",
+      "path": "skills/sound-design",
       "exists": true,
       "validation": "PASS",
       "rules": {

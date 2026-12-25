@@ -1,6 +1,5 @@
 {
-  "_from":
-  "skills/cro-specialist/examples/experiment-plan-rimal-roastery.md",
+  "_from": "skills/cro-specialist/examples/experiment-plan-rimal-roastery.md",
   "envelope": {
     "artifact": "experiment-plan",
     "client": "Rimal Roastery (fictional)",
@@ -77,11 +76,6 @@
       {
         "to": "ppc-specialist",
         "next": "holds campaign changes on the five pages",
-        "by": "2027-02-01"
-      },
-      {
-        "to": "crm-email-specialist",
-        "next": "keeps sends equal across arms",
         "by": "2027-02-01"
       },
       {
@@ -223,7 +217,7 @@
           "to": "2027-02-01"
         },
         {
-          "agent": "crm-email-specialist",
+          "agent": "cro-specialist",
           "hold": {
             "$lines": [
               "keeps Klaviyo sends equal across arms",

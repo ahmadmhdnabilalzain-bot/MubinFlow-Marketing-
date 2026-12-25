@@ -63,7 +63,7 @@ router in one step, and from the playbook step that needs it.
 - The experiment tool's default threshold for the sample-ratio
   imbalance check, from its documentation, verbatim.
 
-## B6: business-kit-designer (S40000+)
+## B6: logo-designer (S40000+)
 
 - Email-client support: rebuild the table from caniemail's current
   data for every feature an email signature or template uses, for
@@ -95,19 +95,19 @@ router in one step, and from the playbook step that needs it.
   action and digital source type C2PA uses; correct the file that
   says otherwise); the per-image rate of the video tool the pack
   names, from its pricing page.
-- sound-designer: loudness QC tolerance, measurement channel
+- film-editor (sound-design): loudness QC tolerance, measurement channel
   settings, the current ITU-R loudness meter revision, and the
   spatial audio coordinate field, each verbatim.
 - project-manager: the estimate-at-completion file gives two
   different sets of level-of-effort and cost thresholds; state both
   sources and which governs; worked case.
-- trend-analyst: the listening playbook step that builds a query
+- social-media-manager (trends): the listening playbook step that builds a query
   links G3's repost rule and replays a draft query as it stands;
   the minimum-volume wording.
 
 ## B9: minor fixes for passing agents, part 2 (S40300+)
 
-- crm-email-specialist: Content-ID syntax for inline images (an
+- cro-specialist (crm-email): Content-ID syntax for inline images (an
   addr-spec with "@", RFC 2392 and RFC 5322, verbatim) with the
   matching `cid:` reference, as a numbered check.
 - client-onboarding: SPF belongs to the Return-Path domain: which

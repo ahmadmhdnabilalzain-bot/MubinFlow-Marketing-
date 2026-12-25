@@ -29,8 +29,8 @@ call, no model run, no order run.
    use it, build nothing beside it. Letterhead: Word, print-ready PDF, in
    the client's languages. Presentation: PowerPoint, in the client's
    languages. Say what the client must give for each.
-4. The maker of every new row is `logo-designer`. The business kit designer
-   is no agent any more: that name comes back nowhere.
+4. The maker of every new row is `logo-designer`, with its `business-kit`
+   pack: no other agent is added for the kit.
 5. The company profile is not part of the service: the kit stops making
    and delivering it. Delete its code only where nothing else uses it; the
    presentation may use shared parts.

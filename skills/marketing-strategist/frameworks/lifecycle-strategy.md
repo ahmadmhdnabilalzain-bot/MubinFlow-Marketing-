@@ -3,7 +3,7 @@
 Advice only: not a service we sell.
 
 Verified: 2026-12-10. The strategist decides the lifecycle plan; the
-CRM and email specialist builds it. Consent rules sit in the
+Conversion specialist builds it. Consent rules sit in the
 [measurement](../../measurement/SKILL.md) consent file and the
 [compliance](../../compliance/SKILL.md) pack.
 

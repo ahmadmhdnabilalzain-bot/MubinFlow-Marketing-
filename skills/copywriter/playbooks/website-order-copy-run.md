@@ -93,7 +93,7 @@ source ([UX writing](../frameworks/ux-writing-and-content-design.md)).
   trust cues, tone for a UAE business reader). It reads dialect only where the
   client asked for one (4rh, 5bf).
 - **SEO specialist**: the search-elements table and the term map.
-- **CRO specialist**: the first screens, CTA ladder and form strings,
+- **Conversion Specialist**: the first screens, CTA ladder and form strings,
   for their audit and test plan.
 - **Designer and web developer**: the deck, with counts and wrap
   rules; direction and language attributes are theirs.

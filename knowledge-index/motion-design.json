@@ -103,7 +103,7 @@
   ]},
   {"file":
    "compositing-basics.md",
-   "hash":"307dffcd91",
+   "hash":"2aae1718bb",
    "tags":[
    "masks","matte","alpha","edge","layers","light","blends","colour"
   ],"sections":[
@@ -339,7 +339,7 @@
   ]},
   {"file":
    "in-code.md",
-   "hash":"be95884687",
+   "hash":"d8c0f0ea8c",
    "tags":[
    "frame","rendered","frames","file","code","fonts","every","props"
   ],"sections":[
@@ -1054,7 +1054,7 @@
   ]},
   {"file":
    "tool-hyperframes.md",
-   "hash":"2ea59bbf49",
+   "hash":"9557675c55",
    "tags":[
    "hyperframes","rendered","clip","frame","font","anime","looks",
    "frames"

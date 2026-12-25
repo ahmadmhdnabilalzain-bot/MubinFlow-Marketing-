@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"96cad4f146",
+   "hash":"d8886ef23e",
    "tags":[
    "frameworks","read","playbooks","arabic","skills","examples","printed",
    "design"
@@ -254,7 +254,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"ca6ecb5414",
+   "hash":"2c81871581",
    "tags":[
    "read","brand","colours","tools","export","text","limits","file"
   ],"sections":[
@@ -805,7 +805,7 @@
   ]},
   {"file":
    "front-end-literacy.md",
-   "hash":"07fcbea145",
+   "hash":"bd0cd2f654",
    "tags":[
    "design","font","text","page","arabic","fixed","image","breaks"
   ],"sections":[
@@ -1214,23 +1214,23 @@
   ]},
   {"file":
    "studied-cards.md",
-   "hash":"bf8827d183",
+   "hash":"38f7ddb241",
    "tags":[
    "cards","sides","printed","arabic","names","category","edge","finish"
   ],"sections":[
    [1,1,"Studied cards: judging a small printed piece"],
-   [24,2,"Why a card teaches the rest"],
-   [31,2,"Which to open"],
-   [52,2,"The judgements"],
-   [114,2,"Arabic and Latin on a small piece"],
-   [132,2,"When the standard move is wrong"],
-   [146,2,"Worked mini-example"],
-   [160,2,"Choosing"],
-   [171,2,"Traps"]
+   [23,2,"Why a card teaches the rest"],
+   [30,2,"Which to open"],
+   [51,2,"The judgements"],
+   [113,2,"Arabic and Latin on a small piece"],
+   [131,2,"When the standard move is wrong"],
+   [145,2,"Worked mini-example"],
+   [159,2,"Choosing"],
+   [170,2,"Traps"]
   ]},
   {"file":
    "studied-profiles.md",
-   "hash":"b2e57e5470",
+   "hash":"06efb7df54",
    "tags":[
    "chart","cover","reports","device","pages","arabic","accent","book"
   ],"sections":[
@@ -1430,7 +1430,7 @@
   ]},
   {"file":
    "after-effects-depth.md",
-   "hash":"1004ce0972",
+   "hash":"dd2bd631e2",
    "tags":[
    "render","expressions","s15801","s15802","motion","editor","graphics",
    "read"
@@ -1750,7 +1750,7 @@
   ]},
   {"file":
    "sahaab-retouch-and-icons.md",
-   "hash":"45dbc7cfe7",
+   "hash":"dc3a9de63c",
    "tags":[
    "icons","page","portrait","booking","claim","doctors","line","retouch"
   ],"sections":[
@@ -1794,10 +1794,10 @@
   ]},
   {"file":
    "stickers.md",
-   "hash":"4cc6f9ff15",
+   "hash":"e056611f55",
    "tags":[
-   "stickers","brand","animated","community","pack","size","chat",
-   "coloured"
+   "stickers","brand","animated","pack","size","chat","coloured",
+   "community"
   ],"sections":[
    [1,1,"Stickers, emoji and messaging assets"],
    [11,2,"When to use"],
@@ -2036,7 +2036,7 @@
   ]},
   {"file":
    "wide-gamut.md",
-   "hash":"51f74e02cd",
+   "hash":"e47a450b63",
    "tags":[
    "colour","srgb","contrast","color","screens","text","value","brand"
   ],"sections":[
@@ -2175,7 +2175,7 @@
   ]},
   {"file":
    "uae-print-and-sign-market.md",
-   "hash":"365a7a7de8",
+   "hash":"c2d6a71544",
    "tags":[
    "permit","sign","vendor","print","proofs","time","lead","client"
   ],"sections":[
@@ -2341,7 +2341,7 @@
   ]},
   {"file":
    "export-handoff.md",
-   "hash":"3591c0ff5c",
+   "hash":"1853e16074",
    "tags":[
    "file","export","manifest","framework","size","source","check",
    "director"
@@ -2416,9 +2416,9 @@
   ]},
   {"file":
    "logo-identity.md",
-   "hash":"6964ad1fe0",
+   "hash":"67c0984c95",
    "tags":[
-   "arabic","logo","marks","colour","file","identity","latin","letter"
+   "arabic","marks","colour","logo","file","identity","latin","letter"
   ],"sections":[
    [1,1,"Playbook: logo and identity execution"],
    [5,2,"Trigger"],
@@ -2459,7 +2459,7 @@
   ]},
   {"file":
    "piece-with-pages.md",
-   "hash":"876e95fea1",
+   "hash":"332eb5fbe7",
    "tags":[
    "cover","spread","done","pages","chart","device","edition","every"
   ],"sections":[
@@ -2636,7 +2636,7 @@
   ]},
   {"file":
    "small-printed-piece.md",
-   "hash":"4dbc9a6f8a",
+   "hash":"a6aab48961",
    "tags":[
    "finish","card","done","idea","piece","side","stock","lines"
   ],"sections":[
@@ -2713,7 +2713,7 @@
   ]},
   {"file":
    "web-brand-assets-and-icons.md",
-   "hash":"1040bf9701",
+   "hash":"f859ce1b51",
    "tags":[
    "icons","marks","files","arabic","logo","maskable","image","list"
   ],"sections":[
@@ -2727,7 +2727,7 @@
   ]},
   {"file":
    "web-visuals.md",
-   "hash":"ebf969f3e4",
+   "hash":"51ddf0afa8",
    "tags":[
    "hero","page","image","mobile","text","visuals","arabic","button"
   ],"sections":[
@@ -2756,7 +2756,7 @@
   ]},
   {"file":
    "design-deliverable.md",
-   "hash":"a4dc92d543",
+   "hash":"3e8d4a8990",
    "tags":[
    "line","applicable","asset","yyyy-mm-dd","client","name","design",
    "files"

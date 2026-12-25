@@ -44,5 +44,5 @@ adviser confirms; no claim of compliance is made.
 ## Shared
 
 The costing side (price research, discount ladder, cost to serve, vendor
-benchmarking) is in the costing analyst's own G3 index; the managing
+benchmarking) is in the costing pack's own G3 index; the managing
 director asks for it by artifact, not by link.

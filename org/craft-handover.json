@@ -333,9 +333,9 @@
   {
    "why": "finishing, compositing or colour work on made footage, not a prompt",
    "files": [
-    "skills/colourist/frameworks/photosensitivity-flash-tests.md",
-    "skills/compositor/frameworks/light-shadow-reflection.md",
-    "skills/compositor/playbooks/relight-a-shot.md",
+    "skills/colour-grading/frameworks/photosensitivity-flash-tests.md",
+    "skills/compositing/frameworks/light-shadow-reflection.md",
+    "skills/compositing/playbooks/relight-a-shot.md",
     "skills/film-producer/frameworks/camera-specs-and-flicker.md",
     "skills/generation-specialist/checklists/camera-colour-review.md",
     "skills/generation-specialist/frameworks/craft-colour-and-looks.md",
@@ -371,7 +371,7 @@
     "skills/media-generation/sound-finish.md",
     "skills/media-generation/voice-arabic.md",
     "skills/media-generation/voice.md",
-    "skills/sound-designer/frameworks/sound-prompt-patterns-by-model.md"
+    "skills/sound-design/frameworks/sound-prompt-patterns-by-model.md"
    ]
   },
   {
@@ -425,7 +425,7 @@
     "skills/media-generation/worked-decisions.md",
     "skills/social-media-manager/frameworks/ai-prompt-cards-social.md",
     "skills/social-media-manager/playbooks/on-camera-direction.md",
-    "skills/sound-designer/playbooks/prompts-before-quote.md",
+    "skills/sound-design/playbooks/prompts-before-quote.md",
     "skills/video-editing/performance-action.md",
     "skills/video-editing/performance-faces.md"
    ]

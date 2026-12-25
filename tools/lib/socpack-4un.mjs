@@ -10,22 +10,22 @@ const ROOT = new URL('../../', import.meta.url).pathname;
 /** Folders and files in scope (W-BRIEFING files are left out). */
 export const SCOPE = {
   dirs: [
-    'skills/social-media-manager', 'skills/community-manager',
+    'skills/social-media-manager', 'skills/community',
     'skills/zernio', 'skills/social-listening', 'skills/client-onboarding',
-    'evals/social-media-manager', 'evals/community-manager',
+    'evals/social-media-manager', 'evals/community',
     'evals/zernio', 'evals/social-listening', 'evals/client-onboarding',
   ],
   files: [
-    'skills/costing-analyst/frameworks/service-costs-2.md',
-    'skills/costing-analyst/SKILL.md',
-    'skills/costing-analyst/examples/scheduling-four-times-a-week.md',
-    'skills/costing-analyst/playbooks/estimate-a-package.md',
-    'skills/costing-analyst/frameworks/service-route-lines.md',
-    'skills/costing-analyst/frameworks/price-rule.md',
-    'skills/costing-analyst/frameworks/reverse-costing-and-vat.md',
-    'skills/costing-analyst/frameworks/method-and-formula.md',
+    'skills/costing/frameworks/service-costs-2.md',
+    'skills/costing/SKILL.md',
+    'skills/costing/examples/scheduling-four-times-a-week.md',
+    'skills/costing/playbooks/estimate-a-package.md',
+    'skills/costing/frameworks/service-route-lines.md',
+    'skills/costing/frameworks/price-rule.md',
+    'skills/costing/frameworks/reverse-costing-and-vat.md',
+    'skills/costing/frameworks/method-and-formula.md',
     'skills/compliance/stop-rules.md',
-    'skills/trend-analyst/playbooks/ride-a-trend.md',
+    'skills/trends/playbooks/ride-a-trend.md',
     'skills/industry-playbooks/food-and-delivery.md',
   ],
   skip: [
@@ -71,7 +71,7 @@ export function scanText(file, text) {
 
 const ADS_LABEL = /ads management service/i;
 
-const CM = 'skills/community-manager/';
+const CM = 'skills/community/';
 const CM_DIRS = ['playbooks', 'frameworks', 'checklists', 'templates',
   'examples'].map((d) => `${CM}${d}/`);
 
@@ -80,7 +80,7 @@ const CM_DIRS = ['playbooks', 'frameworks', 'checklists', 'templates',
 export const LABELS = [
   [(f) => f === `${CM}SKILL.md`, 40],
   [(f) => CM_DIRS.some((d) => f.startsWith(d)), 12],
-  [(f) => /^skills\/community-manager\/library\/\w+\/index\.md$/.test(f), 12],
+  [(f) => /^skills\/community\/library\/\w+\/index\.md$/.test(f), 12],
   [(f) => f === `${CM}uae.md` || f === `${CM}tools.md`, 12],
   [(f) => f.endsWith('social-media-manager/playbooks/inbox-and-dms.md'), 30],
   [(f) => f === 'skills/zernio/comments-api.md', 30],

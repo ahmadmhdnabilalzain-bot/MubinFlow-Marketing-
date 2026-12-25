@@ -53,7 +53,7 @@ unlisted. None is "cleared" or "blocked"; the agent decides.
 
 A delivered mark is challenged and the record shows our sheet listed
 the other mark with a soft rating, or missed it.
-1. Within the day, the logo designer escalates to the Creative
+1. Within the day, the Brand Identity Designer escalates to the Creative
    Director (who passes it on) and informs the Account Manager: what
    the sheet listed, the rating in its words, the date, what the
    delivered mark and the other mark share.

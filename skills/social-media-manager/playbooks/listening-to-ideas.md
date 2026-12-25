@@ -2,8 +2,8 @@
 
 ## Trigger
 
-Weekly, at the report, and when a topic spikes. The community-manager
-logs and tags what people say (its pack holds the daily craft); the
+Weekly, at the report, and when a topic spikes. You
+log and tag what people say (the community pack holds the daily craft); the
 social-listening pack holds query design and sentiment testing. This
 playbook is the social manager's side: reading that evidence and
 changing the plan.

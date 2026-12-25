@@ -64,7 +64,7 @@ after. Rules:
 Roadmap item: "Cut the quote form to five fields" for Daleel Home Care.
 
 - Deliverable: shortened quote form live and tracked (`landing-page-spec`
-  by the CRO Specialist, `landing-page-build` by the Web Developer).
+  by the Conversion Specialist, `landing-page-build` by the Web Developer).
 - Tasks: T1 spec (R cro-specialist, A performance-lead); T2 Arabic and
   English microcopy (R copywriter, A creative-director); T3 build (R
   web-developer, A operations-manager); T4 tracking test (R

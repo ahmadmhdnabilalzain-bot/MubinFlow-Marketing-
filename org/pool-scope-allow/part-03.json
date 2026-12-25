@@ -164,8 +164,8 @@
       "dir": "skills/scrapecreators",
       "file": "recipes-community.md",
       "text": [
-        "For the community manager. Public comments o",
-        "community manager's queue. Prefer the platfo"
+        "For community work by the social media manag",
+        "social media manager's queue. Prefer the pla"
       ],
       "services": ["social-content"],
       "reason": "hand-off to another role, no how-to taught"
@@ -184,9 +184,9 @@
       "dir": "skills/social-listening",
       "file": "crisis-thresholds.md",
       "text": [
-        "community manager's crisis playbook; this fi",
-        "claim). Tell the community manager and the a",
-        "community manager pauses scheduled posts, th"
+        "community pack's crisis playbook; this file ",
+        "claim). Tell the social media manager and th",
+        "social media manager pauses scheduled posts,"
       ],
       "services": ["social-content"],
       "reason": "hand-off to another role, no how-to taught"
@@ -195,7 +195,7 @@
       "dir": "skills/social-listening",
       "file": "privacy-and-terms.md",
       "text": [
-        "community manager; do not publish them in a"
+        "social media manager; do not publish them in"
       ],
       "services": ["social-content"],
       "reason": "hand-off to another role, no how-to taught"
@@ -215,15 +215,6 @@
       "text": [
         "return; in-feed video ranked first for comme",
         "reach and shares; video for comments and DMs"
-      ],
-      "services": ["social-content"],
-      "reason": "hand-off to another role, no how-to taught"
-    },
-    {
-      "dir": "skills/social-media-manager/frameworks",
-      "file": "launch-sequence.md",
-      "text": [
-        "- Seats: the lead (you), a community manager"
       ],
       "services": ["social-content"],
       "reason": "hand-off to another role, no how-to taught"
@@ -252,15 +243,6 @@
       "text": [
         "`engagement-log` with topic tags, DM and com",
         "- Comments and DMs are logged by the communi"
-      ],
-      "services": ["social-content"],
-      "reason": "hand-off to another role, no how-to taught"
-    },
-    {
-      "dir": "skills/social-media-manager/playbooks",
-      "file": "live-and-event-coverage.md",
-      "text": [
-        "- Community manager's extra evening hours ="
       ],
       "services": ["social-content"],
       "reason": "hand-off to another role, no how-to taught"

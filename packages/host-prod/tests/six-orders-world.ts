@@ -29,7 +29,7 @@ export function folders() {
     return path.join(d, n);
   };
   return { MARKETING_ORDERS_DIR: dir("orders"), MF_JOBS_ROOT: dir("jobs"),
-    MARKETING_SOCIAL_MODEL: "claude-sonnet-5-6",
+    MARKETING_SOCIAL: "on",
     MARKETING_SOCIAL_DIR: dir("social"),
     MARKETING_SEARCH_OUT: dir("search"),
     MARKETING_BUILDS_DIR: dir("builds") };

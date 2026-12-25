@@ -248,6 +248,6 @@ Every Arabic hook below goes through the Arabic gate (4me).
 |---|---|---|
 | `web-developer` | Set lang, direction and hreflang per page | - |
 | `seo-specialist` | Check title, description and headings | - |
-| `crm-email-specialist` | Advise the client, who submits the template | - |
+| `cro-specialist` | Advise the client, who submits the template | - |
 | `graphic-designer` | Mirror the Arabic order; button text | - |
 | `creative-director` | Sign off or return | - |

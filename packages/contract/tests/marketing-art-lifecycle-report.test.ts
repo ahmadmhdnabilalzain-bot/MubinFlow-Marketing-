@@ -33,7 +33,7 @@ describe("lifecycle-report", () => {
     ["a rate above 100 per cent", "body.listHealth.rates.bounce",
       { value: 120, unit: "percent" }],
     ["a review by the author", "envelope.reviews",
-      [{ by: "crm-email-specialist", verdict: "agree",
+      [{ by: "cro-specialist", verdict: "agree",
         date: "2027-02-04" }]],
   ])("rejects %s, at its path", (_n, p, value) => {
     const want = p === "envelope.reviews" ? "envelope.reviews.0.by"

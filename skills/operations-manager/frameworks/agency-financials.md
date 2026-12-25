@@ -35,7 +35,7 @@ seat) signs the numbers that leave the agency.
 - Hours sold: signed `proposal` and `resource-confirmation`, read with
   `artifact_read`. A delivery plan and a burn measure; price is the
   owner's fixed price (4ml).
-- Estimate to check against: the Costing Analyst's cost sheet for
+- Estimate to check against: the Project Manager's cost sheet for
   each package sold (see "Actual spend against the cost sheet").
 - Model spend: the run log (see
   [cost control](../playbooks/cost-control.md)).
@@ -55,15 +55,15 @@ loss and an aged receivables list as CSV, which is all the agent needs.
 
 Monthly check, for every client on a package: actual spend on the
 paid services the sheet lists (model tokens, Gemini, fal,
-ElevenLabs, ScrapeCreators, RunPod and the rest) against the Costing
-Analyst's estimate for that month.
+ElevenLabs, ScrapeCreators, RunPod and the rest) against the Project
+Manager's estimate for that month.
 
 1. Read the sheet the package was costed on, with its rate-card date.
 2. Sum actual spend per line from the run log and provider bills.
 3. Flag the client when actual is more than 20% over the sheet
    [judgment]; name the line that moved and why (retries, a rate, a
    changed brief).
-4. Send the flag to the Costing Analyst for a new sheet and to the
+4. Send the flag to the Project Manager for a new sheet and to the
    Managing Director; no price is changed by it (every price comes from
    the set price list, 4qy).
 
@@ -212,7 +212,7 @@ and each one is checked against the books before it is sent.
   40.8 per cent) and top three (85.7). An invoice 33 days past term gets
   an owner: the account manager, with the Managing Director.
 - **Cost-sheet drift.** Model spend 1,500 against 1,100 allowed is 36.4
-  per cent over; flag to the Costing Analyst; do not re-price.
+  per cent over; flag to the Project Manager; do not re-price.
 - **Cause and a repeat.** A one-off is not called one until last month's
   log shows the same client at the same ratio.
 
@@ -243,7 +243,7 @@ leak: ratio 1.30, 62 hours, AED 8,060, 15.5 points of its margin;
 cause is rounds or scope first; ask for last month's log before
 calling it one-off. A is under the test line even at hours sold (36.0 per
 cent): the supplier bills and tools were not in the fee, so a cost-sheet
-question to the Costing Analyst before its 30 April end (notice given
+question to the Project Manager before its 30 April end (notice given
 by 31 March). C and D under-run: check logging first.
 
 Board page, six numbers each with last month, three-month trend and

@@ -84,7 +84,7 @@
   {"id": "m14", "service": "social-campaigns",
    "q": "a flood of furious replies under our advert, what happens first",
    "want": [
-    {"file": "community-manager/playbooks/run-a-comment-crisis.md",
+    {"file": "community/playbooks/run-a-comment-crisis.md",
      "has": "Safe-stop|first hour"}
   ]},
   {"id": "m15", "service": "social-campaigns",

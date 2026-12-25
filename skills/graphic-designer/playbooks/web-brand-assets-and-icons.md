@@ -22,7 +22,7 @@ card).
 ## Steps
 
 1. List the marks the page needs and who draws each: logo lockups come
-   from the Logo Designer; you build the small, flat and web versions.
+   from the Brand Identity Designer; you build the small, flat and web versions.
    Done when each slot names a file.
 2. Logo lockups for the web, each an SVG: horizontal, stacked, symbol
    only; light and dark. The English and Arabic wordmarks are separate

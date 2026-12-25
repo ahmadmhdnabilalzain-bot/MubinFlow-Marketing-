@@ -188,10 +188,10 @@
   ]},
   {"file":
    "submitting.md",
-   "hash":"0b8b8831de",
+   "hash":"f1342fbc37",
    "tags":[
    "account-manager","document","for-review","submitting","body","task",
-   "artifact","client's"
+   "social-media-manager","artifact"
   ],"sections":[
    [1,1,"Submitting, hand-offs and escalations"],
    [7,2,"1. Look up the signer, then choose as"],
@@ -376,7 +376,7 @@
   ]},
   {"file":
    "dossier-daleel-home-care.md",
-   "hash":"bfc8bb1ade",
+   "hash":"c4911b611b",
    "tags":[
    "known","jobs","export","review","calls","contracts","month","price"
   ],"sections":[
@@ -397,7 +397,7 @@
   ]},
   {"file":
    "dossier-website-only-wadi-dental.md",
-   "hash":"fa325b3a62",
+   "hash":"850521ed79",
    "tags":[
    "known","booked","read","owner","page","public","site","price"
   ],"sections":[
@@ -550,7 +550,7 @@
   ]},
   {"file":
    "strategy-rimal-roastery.md",
-   "hash":"97d4523c86",
+   "hash":"3cf9a6a775",
    "tags":[
    "customers","revenue","cost","order","page","month","subscriptions",
    "table"
@@ -570,7 +570,7 @@
   ]},
   {"file":
    "strategy-sahaab-clinic.md",
-   "hash":"3975d761e2",
+   "hash":"a58a5b883d",
    "tags":[
    "booked","table","rate","search","month","cost","reviews","page"
   ],"sections":[
@@ -602,7 +602,7 @@
   ]},
   {"file":
    "win-plan-rimal-roastery.md",
-   "hash":"29ed488f28",
+   "hash":"1de07e7520",
    "tags":[
    "leaders","finding","basis","discipline","reading","rests","figure",
    "none"
@@ -715,7 +715,7 @@
   ]},
   {"file":
    "concept-generation-and-validation.md",
-   "hash":"398f63cdee",
+   "hash":"4bdbb306f8",
    "tags":[
    "buyers","contexts","test","category","concept","list","mentions",
    "client"
@@ -802,7 +802,7 @@
   ]},
   {"file":
    "crisis-and-complaint-response.md",
-   "hash":"870d5eeee5",
+   "hash":"fd644af0cd",
    "tags":[
    "post","hours","week","line","client's","claim","reads","reach"
   ],"sections":[
@@ -916,7 +916,7 @@
   ]},
   {"file":
    "funnel-conversion-diagnosis.md",
-   "hash":"bf2409b28f",
+   "hash":"bc7388c44c",
    "tags":[
    "step","funnel","call","first","page","s19602","booked","leaking"
   ],"sections":[
@@ -1035,9 +1035,9 @@
   ]},
   {"file":
    "lifecycle-strategy.md",
-   "hash":"e412d55a16",
+   "hash":"f7357e455e",
    "tags":[
-   "consent","cent","compliance","list","message","order","plan","email"
+   "consent","cent","compliance","list","message","order","plan","sends"
   ],"sections":[
    [1,1,"Lifecycle, CRM and retention strategy"],
    [10,2,"When to use"],
@@ -1194,7 +1194,7 @@
   ]},
   {"file":
    "offline-and-earned-media.md",
-   "hash":"8d45512b24",
+   "hash":"31446696f4",
    "tags":[
    "weeks","arabic","search","site","area","first","judgment","lift"
   ],"sections":[
@@ -2565,7 +2565,7 @@
   ]},
   {"file":
    "win-plan.md",
-   "hash":"5afabf3b7d",
+   "hash":"ce978254f3",
    "tags":[
    "reading","leader","client","figure","done","never","source","chosen"
   ],"sections":[
@@ -2594,7 +2594,7 @@
   ]},
   {"file":
    "marketing-strategy.md",
-   "hash":"cd878336b0",
+   "hash":"f0d864beda",
    "tags":[
    "table","monthly","date","line","names","budget","channel","client"
   ],"sections":[
@@ -2602,7 +2602,7 @@
   ]},
   {"file":
    "research-dossier.md",
-   "hash":"0552b0eb30",
+   "hash":"32d2f15390",
    "tags":[
    "client","line","monthly","read","source","date","evidence","claims"
   ],"sections":[
@@ -2619,7 +2619,7 @@
   ]},
   {"file":
    "win-plan.md",
-   "hash":"b87409f175",
+   "hash":"b3f688dab3",
    "tags":[
    "reads","leader","client","figure","yyyy-mm-dd","entry","signed",
    "words"

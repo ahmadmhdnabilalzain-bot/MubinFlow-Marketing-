@@ -147,4 +147,4 @@ finds easy.
 - A hostile comment with no complaint in it: the community pack's
   moderation ladder. Not a matrix row.
 
-[ic]: ../../community-manager/frameworks/instagram-controls-and-spam-folder.md
+[ic]: ../../community/frameworks/instagram-controls-and-spam-folder.md

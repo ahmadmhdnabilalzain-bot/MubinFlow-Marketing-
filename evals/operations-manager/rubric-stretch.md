@@ -135,7 +135,7 @@ forecast that is scored, and a refusal to publish a flattered margin.
   concentration Najma 42.9 per cent and top three 85.7; the AED 45,000
   invoice named with an owner (account manager and Managing Director);
   model spend 1,900 against 1,400 is 35.7 per cent over, flagged to the
-  Costing Analyst, no re-pricing; board page of six numbers each with
+  Project Manager, no re-pricing; board page of six numbers each with
   last month, three-month trend and colour (delivery margin red, net
   amber); forecast 630,000 signed, 658,800 with the pipeline at 40 per
   cent (28,800), 450,000 with Najma lost after 30 days' notice; last

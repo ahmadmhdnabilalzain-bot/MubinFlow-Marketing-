@@ -39,7 +39,7 @@ compression framework.
 10. Deliver: send to the Creative Director with the deliverable and
     the manifest; after the Director signs off, hand the files to the
     consumers of `design-deliverable` (Social Media Manager, PPC
-    Specialist, CRM Specialist, Web Developer).
+    Specialist, Conversion Specialist, Web Developer).
 
 ## Decision points
 

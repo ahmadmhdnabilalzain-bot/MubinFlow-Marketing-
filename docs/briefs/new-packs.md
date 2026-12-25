@@ -20,7 +20,7 @@ the report), with these differences:
 ## gcc-markets (2 units)
 
 Holders: marketing-strategist, account-manager, managing-director,
-social-media-manager, trend-analyst. Read
+social-media-manager. Read
 `uae-market` first (it has a neighbouring-markets file) and go
 deeper without editing it.
 - Unit 1, Saudi Arabia: the creator licence (Mawthooq, General
@@ -37,7 +37,7 @@ deeper without editing it.
 
 ## social-listening (2 units)
 
-Holders: trend-analyst, community-manager, marketing-strategist,
+Holders: social-media-manager, marketing-strategist,
 marketing-analyst.
 - Unit 1: query building in Arabic (dialect spellings,
   Franco-Arabic, hashtags, misspelt brand names); a test of a tool
@@ -77,8 +77,7 @@ is done by a person.
 
 ## app-marketing (2 units)
 
-Holders: ppc-specialist, seo-specialist, crm-email-specialist,
-cro-specialist.
+Holders: ppc-specialist, seo-specialist, cro-specialist.
 - Store listings and keywords, custom product pages, in-app
   events; Apple Ads; Google app campaigns; Meta app promotion;
   attribution partners and SKAdNetwork or AdAttributionKit; deep

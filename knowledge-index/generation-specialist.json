@@ -73,7 +73,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"2851e08833",
+   "hash":"65e86f1149",
    "tags":[
    "model","plan","tools","request","file","film","ledger","made"
   ],"sections":[
@@ -121,7 +121,7 @@
   ]},
   {"file":
    "camera-colour-review.md",
-   "hash":"c7f1f5433e",
+   "hash":"97e7a0e835",
    "tags":[
    "shot","move","seconds","colour","light","look","size","line"
   ],"sections":[
@@ -147,7 +147,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-technician-plate.md",
-   "hash":"a44657a557",
+   "hash":"971b5632aa",
    "tags":[
    "plate","street","door","light","person","signed","attempts","client"
   ],"sections":[
@@ -246,7 +246,7 @@
   ]},
   {"file":
    "rimal-film-three-shots.md",
-   "hash":"89ac7ff138",
+   "hash":"8435bb7a4f",
    "tags":[
    "frame","attempts","text","light","photograph","accept","hands",
    "setting"
@@ -270,7 +270,7 @@
   ]},
   {"file":
    "sahaab-picture-set.md",
-   "hash":"e07824b8ff",
+   "hash":"52943f5c38",
    "tags":[
    "label","products","photograph","attempts","bottle","edit","hands",
    "accept"
@@ -335,9 +335,9 @@
   ]},
   {"file":
    "tin-photo-request.md",
-   "hash":"bc07223e76",
+   "hash":"944fc06454",
    "tags":[
-   "photographs","hours","made","side","back","file","method","never"
+   "photographs","film","hours","made","side","back","file","method"
   ],"sections":[
    [1,1,"Example: a photo request, a clock and a money table (in…"],
    [11,2,"Side status (method: one row per side the camera will s…"],
@@ -374,9 +374,9 @@
  {"dir":"frameworks","files":[
   {"file":
    "accept-rows.md",
-   "hash":"2868d609d6",
+   "hash":"c17c761d86",
    "tags":[
-   "shot","frame","rows","equals","sound","label","tests","client's"
+   "shot","frame","rows","equals","film","label","sound","tests"
   ],"sections":[
    [1,1,"Accept rows: checks a reviewer can pass or fail"],
    [14,2,"What makes a row good"],
@@ -392,9 +392,9 @@
   ]},
   {"file":
    "ai-production-chain.md",
-   "hash":"4b8852b212",
+   "hash":"f4fc9f0af4",
    "tags":[
-   "step","check","editor","generated","arabic","film","chain","model"
+   "step","check","editor","film","generated","arabic","chain","model"
   ],"sections":[
    [1,1,"The smart production chain: who owns each step"],
    [11,2,"The chain, step by step"],
@@ -450,7 +450,7 @@
   ]},
   {"file":
    "craft-camera-colour-index.md",
-   "hash":"92d47ebd37",
+   "hash":"3259aac21c",
    "tags":[
    "shot","look","moves","lines","colour","clip","lens","light"
   ],"sections":[
@@ -477,7 +477,7 @@
   ]},
   {"file":
    "craft-colour-and-looks.md",
-   "hash":"96d838a271",
+   "hash":"8b1a356721",
    "tags":[
    "looks","grade","colour","shots","skin","makers","matching","true"
   ],"sections":[
@@ -584,7 +584,7 @@
   ]},
   {"file":
    "fault-catalogue.md",
-   "hash":"db2f8c0f68",
+   "hash":"655c67cf55",
    "tags":[
    "prevent","judgment","model","fault","frame","shot","clip","limit"
   ],"sections":[
@@ -599,7 +599,7 @@
   ]},
   {"file":
    "fault-causes-film.md",
-   "hash":"eadd46c10f",
+   "hash":"73d4510e30",
    "tags":[
    "wording","cause","layers","frame","repair","moves","shot","spec"
   ],"sections":[
@@ -625,7 +625,7 @@
   ]},
   {"file":
    "fault-causes-pictures.md",
-   "hash":"bef3e1dd37",
+   "hash":"87ba14a5b3",
    "tags":[
    "layers","repair","cause","named","light","spec","accept","frame"
   ],"sections":[
@@ -668,7 +668,7 @@
   ]},
   {"file":
    "gulf-method-pictures.md",
-   "hash":"fbc45b9c15",
+   "hash":"d81a5cdf2f",
    "tags":[
    "arabic","areas","mirror","models","lettering","lines","right",
    "direction"
@@ -730,7 +730,7 @@
   ]},
   {"file":
    "makers-finish.md",
-   "hash":"4d1881ed8c",
+   "hash":"90006c3ab0",
    "tags":[
    "voice","arabic","refuse","accent","alpha","changer","choosing",
    "cut-out"
@@ -902,7 +902,7 @@
   ]},
   {"file":
    "recipes-cars-fashion.md",
-   "hash":"d80369a0ba",
+   "hash":"583288191e",
    "tags":[
    "garment","photograph","layer","real","model","colour","judgment",
    "never"
@@ -945,7 +945,7 @@
   ]},
   {"file":
    "recipes-fragrance.md",
-   "hash":"f5590df3c3",
+   "hash":"6d4b0e2503",
    "tags":[
    "bottle","macro","smoke","glass","label","real","liquid","model"
   ],"sections":[
@@ -977,7 +977,7 @@
   ]},
   {"file":
    "sound-method-arabic-voice.md",
-   "hash":"69f7b4df81",
+   "hash":"9665ddd5c5",
    "tags":[
    "arabic","voice","line","accent","tests","english","names","read"
   ],"sections":[
@@ -996,7 +996,7 @@
   ]},
   {"file":
    "sound-method-beats-and-timing.md",
-   "hash":"1ba88f097a",
+   "hash":"523f6c4fb3",
    "tags":[
    "sound","beats","music","frame","line","film","frames","judgment"
   ],"sections":[
@@ -1014,7 +1014,7 @@
   ]},
   {"file":
    "sound-method-loudness.md",
-   "hash":"4284ed3a7c",
+   "hash":"123a2ebbd1",
    "tags":[
    "voice","file","peaked","level","music","native","loudness","lufs"
   ],"sections":[
@@ -1031,9 +1031,9 @@
   ]},
   {"file":
    "sound-method.md",
-   "hash":"8e04186ee8",
+   "hash":"74adc70c70",
    "tags":[
-   "sound","native","voice","music","separate","beats","prompt","film"
+   "sound","native","voice","music","separate","film","beats","prompt"
   ],"sections":[
    [1,1,"Sound method: why sound works, and the route to it"],
    [19,2,"What the samples say about sound (and what they cannot)"],
@@ -1051,9 +1051,9 @@
  {"dir":"library/d35","files":[
   {"file":
    "code-rendered-video-remotion.md",
-   "hash":"34711570ae",
+   "hash":"179c33ef90",
    "tags":[
-   "render","remotion","code","licence","text","frame","exact","pricing"
+   "render","remotion","code","licence","text","frame","exact","film"
   ],"sections":[
    [1,1,"Code-rendered video: Remotion"],
    [18,2,"What it is"],
@@ -1076,7 +1076,7 @@
   ]},
   {"file":
    "vector-animation-lottie.md",
-   "hash":"1887b079ff",
+   "hash":"7b605826c6",
    "tags":[
    "animation","lottie","file","s15410","dotlottie","state","need","page"
   ],"sections":[
@@ -1092,7 +1092,7 @@
  {"dir":"library/open-generation","files":[
   {"file":
    "generation-metrics.md",
-   "hash":"215001f81a",
+   "hash":"13de24c51d",
    "tags":[
    "seeds","model","reads","clip","frame","here","judgment","mean"
   ],"sections":[
@@ -1143,7 +1143,7 @@
   ]},
   {"file":
    "ai-characters-across-shots.md",
-   "hash":"1cd161d8a3",
+   "hash":"2de8f8a56a",
    "tags":[
    "shots","characters","face","anchor","sheet","every","never","film"
   ],"sections":[
@@ -1278,7 +1278,7 @@
   ]},
   {"file":
    "composite-or-generate.md",
-   "hash":"b3fe38ddf4",
+   "hash":"992f0fd2b7",
    "tags":[
    "product","composite","label","plate","generated","judgment","needs",
    "photograph"
@@ -1312,7 +1312,7 @@
   ]},
   {"file":
    "crowd-people-and-contact.md",
-   "hash":"b79d4ff78a",
+   "hash":"891167f1ae",
    "tags":[
    "crowds","shot","face","five","people","frame","generated",
    "characters"
@@ -1395,7 +1395,7 @@
   ]},
   {"file":
    "make-a-full-film.md",
-   "hash":"577a0737d8",
+   "hash":"6553a45129",
    "tags":[
    "shots","still","film","take","scene","characters","first","model"
   ],"sections":[
@@ -1438,9 +1438,9 @@
   ]},
   {"file":
    "match-generated-to-live.md",
-   "hash":"b16df8eab6",
+   "hash":"905a5b4ab7",
    "tags":[
-   "live","shot","generated","match","grade","rate","clips","footage"
+   "live","shot","generated","match","editor","grade","rate","clips"
   ],"sections":[
    [1,1,"Playbook: match generated footage to live footage"],
    [5,2,"Trigger"],
@@ -1492,7 +1492,7 @@
   ]},
   {"file":
    "photo-request-and-clock.md",
-   "hash":"9e2955d316",
+   "hash":"8678a6b287",
    "tags":[
    "photographs","hours","side","shot","model","turns","clock","list"
   ],"sections":[
@@ -1542,7 +1542,7 @@
   ]},
   {"file":
    "plan-a-month-in-one-run.md",
-   "hash":"a9dab83d97",
+   "hash":"8d1706a29b",
    "tags":[
    "plan","piece","kind","done","pieces","prompt","signed","character"
   ],"sections":[
@@ -1557,7 +1557,7 @@
   ]},
   {"file":
    "product-and-place-fidelity.md",
-   "hash":"01ad92b5fc",
+   "hash":"e970645ee5",
    "tags":[
    "place","product","real","client's","label","shot","generated",
    "reference"
@@ -1608,7 +1608,7 @@
   ]},
   {"file":
    "references-and-consistency.md",
-   "hash":"7b1c6981b6",
+   "hash":"b3ed65df3c",
    "tags":[
    "shots","reference","anchor","assets","accepted","judgment","light",
    "still"
@@ -1685,9 +1685,9 @@
   ]},
   {"file":
    "small-budget-film.md",
-   "hash":"5c4df561a9",
+   "hash":"707929b5aa",
    "tags":[
-   "shot","made","reserve","seconds","consent","film","generations",
+   "shot","made","reserve","seconds","film","consent","generations",
    "hold"
   ],"sections":[
    [1,1,"Playbook: a flagship film on a small budget"],
@@ -1702,7 +1702,7 @@
   ]},
   {"file":
    "speech-to-camera.md",
-   "hash":"e077ad35c7",
+   "hash":"2919e07a3e",
    "tags":[
    "voice","clip","judgment","line","mouth","words","face","real"
   ],"sections":[
@@ -1736,7 +1736,7 @@
   ]},
   {"file":
    "trailer-plates.md",
-   "hash":"bfbea6ac64",
+   "hash":"2f25c2a6d6",
    "tags":[
    "made","plates","editor","plate","first","frame","handles","seconds"
   ],"sections":[
@@ -1804,7 +1804,7 @@
   ]},
   {"file":
    "generation-plan.md",
-   "hash":"bd66ffdd45",
+   "hash":"c8e3528cf0",
    "tags":[
    "asset","plan","model","accepted","line","consent","date","order"
   ],"sections":[

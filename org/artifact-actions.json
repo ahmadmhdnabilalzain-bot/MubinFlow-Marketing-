@@ -120,9 +120,9 @@
   "assessment-lifecycle": {
    "actions": [],
    "guides": [
-    "skills/crm-email-specialist/templates/assessment-lifecycle.md",
-    "skills/crm-email-specialist/playbooks/lifecycle-report.md",
-    "skills/crm-email-specialist/checklists/signoff-review.md"
+    "skills/crm-email/templates/assessment-lifecycle.md",
+    "skills/crm-email/playbooks/lifecycle-report.md",
+    "skills/crm-email/checklists/signoff-review.md"
    ]
   },
   "assessment-website": {
@@ -149,9 +149,9 @@
   "cost-model": {
    "actions": [],
    "guides": [
-    "skills/costing-analyst/templates/cost-model.md",
-    "skills/costing-analyst/playbooks/cost-the-post-mix.md",
-    "skills/costing-analyst/library/g5/music-licence-costing.md"
+    "skills/costing/templates/cost-model.md",
+    "skills/costing/playbooks/cost-the-post-mix.md",
+    "skills/costing/library/g5/music-licence-costing.md"
    ]
   },
   "research-dossier": {
@@ -317,22 +317,22 @@
   "grade-pass": {
    "actions": [],
    "guides": [
-    "skills/colourist/playbooks/grade-to-the-real-place.md",
-    "skills/colourist/playbooks/grade-generated-footage.md"
+    "skills/colour-grading/playbooks/grade-to-the-real-place.md",
+    "skills/colour-grading/playbooks/grade-generated-footage.md"
    ]
   },
   "sound-pass": {
    "actions": ["music-sound", "voice-over"],
    "guides": [
-    "skills/sound-designer/playbooks/trending-sound-request.md",
-    "skills/sound-designer/playbooks/sound-off-and-silence.md"
+    "skills/sound-design/playbooks/trending-sound-request.md",
+    "skills/sound-design/playbooks/sound-off-and-silence.md"
    ]
   },
   "composite-pass": {
    "actions": [],
    "guides": [
-    "skills/compositor/playbooks/when-not-to-composite.md",
-    "skills/compositor/playbooks/write-the-composite-pass.md"
+    "skills/compositing/playbooks/when-not-to-composite.md",
+    "skills/compositing/playbooks/write-the-composite-pass.md"
    ]
   },
   "video-deliverable": {
@@ -353,9 +353,9 @@
   "trend-watch": {
    "actions": [],
    "guides": [
-    "skills/trend-analyst/playbooks/weekly-trend-watch.md",
-    "skills/trend-analyst/checklists/trend-watch-review.md",
-    "skills/trend-analyst/playbooks/vet-a-sound.md"
+    "skills/trends/playbooks/weekly-trend-watch.md",
+    "skills/trends/checklists/trend-watch-review.md",
+    "skills/trends/playbooks/vet-a-sound.md"
    ]
   },
   "video-brief": {
@@ -368,9 +368,9 @@
   "community-rules": {
    "actions": [],
    "guides": [
-    "skills/community-manager/playbooks/write-community-rules.md",
-    "skills/community-manager/checklists/community-rules-review.md",
-    "skills/community-manager/frameworks/voice-by-brand.md"
+    "skills/community/playbooks/write-community-rules.md",
+    "skills/community/checklists/community-rules-review.md",
+    "skills/community/frameworks/voice-by-brand.md"
    ]
   },
   "publishing-log": {
@@ -380,8 +380,8 @@
   "engagement-log": {
    "actions": [],
    "guides": [
-    "skills/community-manager/checklists/engagement-log-review.md",
-    "skills/community-manager/templates/engagement-log.md",
+    "skills/community/checklists/engagement-log-review.md",
+    "skills/community/templates/engagement-log.md",
     "skills/platform-specs/quick-reference.md",
   "skills/social-media-manager/library/j2/partnership-ads-steps.md"
    ]
@@ -563,11 +563,11 @@
   "lifecycle-map": {
    "actions": [],
    "guides": [
-    "skills/crm-email-specialist/playbooks/lifecycle-map.md",
-    "skills/crm-email-specialist/templates/lifecycle-map.md",
-    "skills/crm-email-specialist/checklists/flow-go-live.md",
-    "skills/crm-email-specialist/checklists/pre-send.md",
-    "skills/crm-email-specialist/library/e3/chatbot-voice-callback.md"
+    "skills/crm-email/playbooks/lifecycle-map.md",
+    "skills/crm-email/templates/lifecycle-map.md",
+    "skills/crm-email/checklists/flow-go-live.md",
+    "skills/crm-email/checklists/pre-send.md",
+    "skills/crm-email/library/e3/chatbot-voice-callback.md"
    ]
   },
   "optimisation-plan": {
@@ -626,10 +626,10 @@
   "lifecycle-report": {
    "actions": ["report"],
    "guides": [
-    "skills/crm-email-specialist/playbooks/lifecycle-report.md",
-    "skills/crm-email-specialist/templates/lifecycle-report.md",
-    "skills/crm-email-specialist/checklists/governance-review.md",
-    "skills/crm-email-specialist/checklists/incident-containment.md"
+    "skills/crm-email/playbooks/lifecycle-report.md",
+    "skills/crm-email/templates/lifecycle-report.md",
+    "skills/crm-email/checklists/governance-review.md",
+    "skills/crm-email/checklists/incident-containment.md"
    ]
   },
   "client-report": {
@@ -727,8 +727,8 @@
   "business-kit": {
    "actions": [],
    "guides": [
-    "skills/business-kit-designer/templates/business-kit.md",
-    "skills/business-kit-designer/playbooks/make-social-and-whatsapp-kit.md"
+    "skills/business-kit/templates/business-kit.md",
+    "skills/business-kit/playbooks/make-social-and-whatsapp-kit.md"
    ]
   },
   "meeting-notes": {

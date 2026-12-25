@@ -92,7 +92,7 @@ const genPorts = async (c, o, dir) => {
         + ` (${u.kind}, ${u.bytes} bytes)`), message: op.message });
     return { bytes: a.source, costUsd: 0 }; } };
 };
-const wiring = await socialOrderWiring({ records, model: 'recorded',
+const wiring = await socialOrderWiring({ records, 
   agents, base: path.join(work, 'base'), jobsRoot: process.env.MF_JOBS_ROOT,
   catalogue: await catalogueSummary(), briefOf: async () => brief,
   pictures: async () => ({ bytes: standInPng(64), standIn: true,

@@ -1,16 +1,16 @@
 // Checks that unit H5 landed (LEDGER 4gt, 4gw, 4gx): the compositing
 // craft files, playbooks, examples, the check script, the evals, the
-// index and the craft map lines of the compositor pack.
+// index and the craft map lines of the compositing pack.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { check, blurPx } from '../skills/compositor/scripts/comp-check.mjs';
+import { check, blurPx } from '../skills/compositing/scripts/comp-check.mjs';
 
 const OWN =
   /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
 
-const PACK = 'skills/compositor';
+const PACK = 'skills/compositing';
 const LIB = path.join(PACK, 'library/h5');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const lib = (n) => read(path.join(LIB, `${n}.md`));
@@ -101,9 +101,9 @@ test('the script and its test exist and judge a limit', () => {
 });
 
 test('at least 30 questions: a third expert, 6 selection, all keyed', () => {
-  const dir = 'evals/compositor';
+  const dir = 'evals/compositing';
   const files = fs.readdirSync(dir).filter((f) =>
-    /^h5-questions(-\d)?\.md$/.test(f));
+    /^(h5-questions-\d|questions)\.md$/.test(f));
   assert.ok(files.length >= 1);
   const qs = files.flatMap((f) => {
     const t = read(path.join(dir, f));
@@ -131,7 +131,7 @@ test('the index links every file and the router has one item', () => {
 });
 
 test('the craft map marks the topics held with their files', () => {
-  const map = read('docs/assessment/craft-map/compositor.md');
+  const map = read('docs/assessment/craft-map/compositing.md');
   const want = {
     T08: 'matte-craft-2', T09: 'matte-craft-2', T10: 'matte-craft-2',
     T11: 'ai-matting', T13: 'matte-craft-2', T18: 'relight-with-depth',

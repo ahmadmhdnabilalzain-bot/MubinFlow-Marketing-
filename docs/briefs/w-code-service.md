@@ -33,7 +33,7 @@ a test seen failing first.
    Arabic type IBM Plex Sans Arabic by default.
 8. **Lists that lost an agent or a pack**: `packs.json` lacks
    judge-standards, web-blocks, studio-catalogue and external;
-   crm-email-specialist as a reader of its artefacts.
+   cro-specialist as a reader of its artefacts.
 9. **Generated wording**: the product-policy generator prints "undefined"
    and still names the change screen and the weekly update; the
    judge-standards generator holds old limits. Mend the source, then

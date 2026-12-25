@@ -19,7 +19,7 @@ const call = (body = { contents: [{ parts: [{ text: "hello" }] }],
   generationConfig: { maxOutputTokens: 2000 } }) =>
   gatedFetch(URL_G, { method: "POST", body: JSON.stringify(body) });
 const as = (fn, over = {}) => withUsage({ job: "INT-test", step: "review",
-  role: "ai-visibility", root, ...over }, fn);
+  role: "marketing-analyst", use: "engine-measure", root, ...over }, fn);
 
 beforeEach(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), "usage-"));

@@ -11,14 +11,14 @@ time and templates) and [S15502] (risk against appetite).
 Trigger: a new catalogue item, a proposal that needs a price, an annual
 price review, or a client asking for a discount.
 
-Inputs: the Costing Analyst's cost sheet for the exact package,
+Inputs: the Project Manager's cost sheet for the exact package,
 client brief and baseline, `proposal` draft; `request-routing` when the
 Account Manager asks you to sign off a change to scope, price or dates.
 
 The price rule (4ml): a price is never cost times a number. You quote
 the owner's fixed prices (4hj, 4ho, 4hq) and outside talent at their
 price plus 20% (4hp); anything else has no price: the owner sets it.
-The Costing Analyst's total API cost for the exact package is shown
+The Project Manager's total API cost for the exact package is shown
 with the margin and a flag over half the price. You set no margin of
 your own. Models and failure modes:
 [pricing models](../frameworks/pricing-models.md); agent packages:
@@ -28,7 +28,7 @@ your own. Models and failure modes:
 
 1. **Fix the package.** Pieces by kind and count (posts, films with
    a length, reports), languages, platforms, periods. Done when the
-   Costing Analyst can cost it without asking.
+   Project Manager can cost it without asking.
 2. **Get the cost sheet.** Done when a dated sheet returns with its
    total in AED.
 3. **Take the price** from the owner's fixed table. An item not in it
@@ -77,7 +77,7 @@ your own. Models and failure modes:
 - Competitor undercut: do not match; restate scope difference. Walk away
   if the client will not discuss scope.
 - Work that is mainly a person's time (strategy, advice): ask the
-  Costing Analyst for the sheet and take the owner's fixed price; where the
+  Project Manager for the sheet and take the owner's fixed price; where the
   sheet cannot cost it, say so in the internal note. [judgment]
 
 ## Services sold

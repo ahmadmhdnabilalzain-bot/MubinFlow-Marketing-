@@ -58,7 +58,7 @@ function planted(edit) {
 
 test('4rd: a planted artefact with no seat is caught', () => {
   const bad = planted((m) => {
-    m.matters.creative.artifacts = m.matters.creative.artifacts
+    m.matters.direction.artifacts = m.matters.direction.artifacts
       .filter((a) => a !== 'website-concept');
   });
   assert.match(bad.join('\n'), /website-concept: no seat/);

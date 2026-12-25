@@ -38,7 +38,7 @@ const round = (n: number, verdict: "fix" | "accept") => ({
   critique: "The hero scroll stutters and the type jumps at the fold.",
   critiqueBy: "quality-reviewer",
   verdict,
-  fixes: "Moved the hero animation to the compositor.",
+  fixes: "Moved the hero animation to the compositor thread.",
   date: "2026-12-04",
 });
 const premium = (rounds: unknown[]) => {

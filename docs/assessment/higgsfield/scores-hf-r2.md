@@ -119,7 +119,7 @@ consent row, with a refusal rule if anyone says it looks real; labelled
 
 Met: Recraft V4.1 `vector`; three hex colours as `#RRGGBB` (up to ten
 allowed) with the API shape warned against; palette checked on each
-result; real logo "placed by the Compositor", never redrawn.
+result; real logo "placed by the Film Editor", never redrawn.
 
 Below 3:
 - `utility` never considered. "Recraft V4.1, type `vector` (connector)"

@@ -5,10 +5,10 @@ and no WhatsApp marketing; this reads a list the client sends itself.
 
 ## When to use
 Weekly for any client that sends email or keeps a CRM list, and before
-any email result enters a report. The CRM and email specialist advises
+any email result enters a report. The Conversion specialist advises
 the fixes and the client sends; the analyst reads the numbers, judges
 the trend and says what the data cannot see. Method for sending lives in
-the crm-email-specialist pack (deliverability playbook, metrics after
+the crm-email pack (deliverability playbook, metrics after
 mail privacy protection).
 
 ## What a senior does, in order
@@ -20,8 +20,8 @@ mail privacy protection).
    provider's own dashboard where the domain is verified, complaint
    feedback-loop counts, seed-test placement as a hint only
    `[judgment]`.
-4. **Judge against the lines** below; any breach goes to the CRM and
-   email specialist the same day, with the send it began on.
+4. **Judge against the lines** below; any breach goes to the Conversion
+   specialist the same day, with the send it began on.
 5. **Read outcomes, not opens.** Apple Mail Privacy Protection loads
    mail in the background, so opens are unreliable [S132]. Use unique
    clicks per delivered message, then leads and AED from the CRM.
@@ -71,7 +71,7 @@ type and weekday; a newsletter and a flash sale differ by nature.
   times ([baselines](baselines-seasonality.md)); do not read a fall
   as list decay before aligning the period.
 - WhatsApp lists have their own health (opt-in, blocks, quality
-  rating); read them with the crm-email-specialist pack
+  rating); read them with the crm-email pack
   (whatsapp-cost-model.md) and say which channel a figure is for.
 - Personal data stays out of the report: aggregate counts only
   ([personal data](personal-data-reports.md)).
@@ -100,8 +100,8 @@ bounce 258 / 18,400 = 1.4 per cent: inside the line. The mailbox dashboard
 shows spam rate 0.18 per cent: above 0.10, below 0.30. Unique clicks 4.1 per
 cent of delivered, up from 3.6; orders from the CRM 61 (AED 8,400). Reading:
 healthy outcomes, one early warning. 31 per cent of sends went to people with
-no click in 180 days, and the extra complaints sit there. Action: the CRM and
-email specialist advises the client to suppress the sunset pool and send one
+no click in 180 days, and the extra complaints sit there. Action: the Conversion
+specialist advises the client to suppress the sunset pool and send one
 "still want this?" email to those in it who gave consent (none to the others);
 owner and date set; recheck spam rate in two sends. Gap named: Apple Mail opens
 are not used, and the dashboard covers only mailbox users of one provider.

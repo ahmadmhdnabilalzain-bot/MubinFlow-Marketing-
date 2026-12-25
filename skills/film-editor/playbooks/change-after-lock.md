@@ -22,7 +22,7 @@ reviewer, the client, a pass's maker, a claim change. Read
      note. Text that needs a longer hold than the one locked is not A.
    - B: a title's timing or hold, nothing else: new version; the picture,
      grid and stems do not move; the composite re-runs only where the
-     compositor built the title.
+     composite pass built the title.
    - C: any shot's in, out, speed, order or position, or a new shot: new
      version; every pass in progress re-runs.
 3. For a new version list what moves: the passes that must run again

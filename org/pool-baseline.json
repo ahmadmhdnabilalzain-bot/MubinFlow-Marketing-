@@ -1670,15 +1670,15 @@
     "skill-matrix-app-marketing.md": "4e859f26cc74e281",
     "skill-matrix-app.md": "075c9ac6b5cdaca1",
     "skill-matrix-arabic-editor.md": "0cf26bdac7f0d33a",
-    "skill-matrix-business-kit-designer.md": "4827b08d3c85860c",
+    "skill-matrix-business-kit.md": "4827b08d3c85860c",
     "skill-matrix-client-onboarding.md": "5d5c4cc16dd2e5a1",
-    "skill-matrix-colourist.md": "a3d67873ac103f92",
-    "skill-matrix-community-manager.md": "2263edba886539d4",
-    "skill-matrix-compositor.md": "8b52cb6691ba8ec8",
+    "skill-matrix-colour-grading.md": "a3d67873ac103f92",
+    "skill-matrix-community.md": "2263edba886539d4",
+    "skill-matrix-compositing.md": "8b52cb6691ba8ec8",
     "skill-matrix-copywriter.md": "15bfb03cf1e7566e",
-    "skill-matrix-costing-analyst.md": "61cfcb8c93b2de2f",
+    "skill-matrix-costing.md": "61cfcb8c93b2de2f",
     "skill-matrix-creative-director.md": "1bfe6306be18439e",
-    "skill-matrix-crm-email-specialist.md": "045a227e03ed385c",
+    "skill-matrix-crm-email.md": "045a227e03ed385c",
     "skill-matrix-cro-specialist.md": "12d55ddf7882b27f",
     "skill-matrix-film-editor.md": "751f39031193a709",
     "skill-matrix-generation-specialist.md": "450b83c1434edc29",
@@ -1695,8 +1695,8 @@
     "skill-matrix-quality-reviewer.md": "e38ce42756ba3e35",
     "skill-matrix-seo-specialist.md": "da205e3e2840f01c",
     "skill-matrix-social-media-manager.md": "65d2c1c19d0c4d37",
-    "skill-matrix-sound-designer.md": "bcdc7c1685f29d3b",
-    "skill-matrix-trend-analyst.md": "1b8054b9d0fecca6",
+    "skill-matrix-sound-design.md": "bcdc7c1685f29d3b",
+    "skill-matrix-trends.md": "1b8054b9d0fecca6",
     "skill-matrix-web.md": "2851eb6d432fcc91",
     "ui-bans-2.md": "99d7a6133479bf6f",
     "ui-bans-3.md": "c5f950419a2bda64",
@@ -2111,7 +2111,7 @@
     "vse-versus-resolve-premiere.md": "9cfd394c0f52daa1",
     "website-product-hero-scene.md": "bfae753fa3649c57"
    },
-   "business-kit-designer": {
+   "business-kit": {
     "SKILL.md": "155ac9e7e6c32052",
     "checklists": {
      "pre-handoff.md": "7c850cffcc6cb81d",
@@ -2362,7 +2362,7 @@
     "tools.md": "35f30bca0cc43890",
     "uae.md": "47e32f2556b5be3c"
    },
-   "colourist": {
+   "colour-grading": {
     "SKILL.md": "303a039937ef996b",
     "checklists": {
      "pre-handoff.md": "3bc5746e94b531ff",
@@ -2461,7 +2461,7 @@
     "tools.md": "e953fa740a51fe2e",
     "uae.md": "56ae0927ed51aa7b"
    },
-   "community-manager": {
+   "community": {
     "SKILL.md": "f3355b3988fbb899",
     "checklists": {
      "community-rules-review.md": "09d153405e2d6503",
@@ -2667,7 +2667,7 @@
     "vat-core-rules.md": "45ce069a31696456",
     "vat-filing-and-reverse-charge.md": "dd1d79655bfdaaa3"
    },
-   "compositor": {
+   "compositing": {
     "SKILL.md": "1df0c9f0a7d7df09",
     "checklists": {
      "pre-handoff.md": "7da8423b8bb8e0b5",
@@ -2942,7 +2942,7 @@
     "tools.md": "43289879f40766c7",
     "uae.md": "4af29559c59db9c8"
    },
-   "costing-analyst": {
+   "costing": {
     "SKILL.md": "6f5b885143ebedf9",
     "checklists": {
      "cost-sheet-checks.md": "6d1a88dec218e7c0"
@@ -3227,7 +3227,7 @@
     "tools.md": "9e460c89d9343d11",
     "uae.md": "f86b53aaf33c5ff6"
    },
-   "crm-email-specialist": {
+   "crm-email": {
     "SKILL.md": "9be5504a8d8df286",
     "checklists": {
      "flow-go-live.md": "4936efa22e07dca5",
@@ -6242,7 +6242,7 @@
     "tools.md": "8e5ea802b76a43bc",
     "uae.md": "0053c3fcfdcbd0ff"
    },
-   "sound-designer": {
+   "sound-design": {
     "SKILL.md": "f91d5a3d866e4c21",
     "checklists": {
      "pre-handoff.md": "43f998a2c069fdec",
@@ -6612,7 +6612,7 @@
     "slop-picture-film.md": "35759f2ea3590d43",
     "sources.md": "4e171aba10e884f8"
    },
-   "trend-analyst": {
+   "trends": {
     "SKILL.md": "2c2f1ea9d5f9025e",
     "checklists": {
      "pre-handoff.md": "81dce4b4c8879013",

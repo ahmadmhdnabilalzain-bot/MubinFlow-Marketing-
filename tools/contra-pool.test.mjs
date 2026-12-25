@@ -133,13 +133,13 @@ test('4ru: no kept file is stale, and the named files are clean', () => {
   const stale = Object.values(VAT_KEPT).flatMap((g) => Object.keys(g))
     .filter((f) => !have.has(f));
   assert.deepEqual(stale, []);
-  for (const f of ['business-kit-designer/playbooks/plan-the-book-print',
-    'business-kit-designer/playbooks/plan-large-format-and-fleet',
-    'business-kit-designer/examples/hadaf-book-plan',
-    'business-kit-designer/examples/wahat-fleet-and-facade-sizing',
+  for (const f of ['business-kit/playbooks/plan-the-book-print',
+    'business-kit/playbooks/plan-large-format-and-fleet',
+    'business-kit/examples/hadaf-book-plan',
+    'business-kit/examples/wahat-fleet-and-facade-sizing',
     'managing-director/playbooks/pricing-and-packaging',
     'film-producer/library/money-development/budget-lines',
-    'costing-analyst/examples/package-daily']) {
+    'costing/examples/package-daily']) {
     assert.deepEqual(vatFaults(read(`skills/${f}.md`)), [], f);
   }
 });

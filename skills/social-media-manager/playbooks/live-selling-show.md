@@ -37,7 +37,7 @@ The offer and stock count (client contact), the price list in AED
 with VAT as the client shows it, the checkout link or WhatsApp number
 chosen at intake, the host, the approved claims list, the
 [live settings](live-and-event-coverage.md), the client's own
-moderator, working to the community-manager pack's rules.
+moderator, working to the community pack's rules.
 
 ## Steps
 
@@ -59,7 +59,7 @@ moderator, working to the community-manager pack's rules.
    host has read it aloud once.
 5. Brief the host and the moderator. The moderator answers price and
    stock questions from the sheet, hides abuse by the
-   community-manager moderation ladder
+   community pack's moderation ladder
    and passes anything not on the sheet to the client at once.
 6. Announce twice: seven days and the day before, with the time in
    Gulf time and the products shown. Done when both posts are

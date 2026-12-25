@@ -37,7 +37,7 @@ check pass on that join.
    allows pure black (5bb); `img-own-art`, `home-real-staff-photos` and
    `edu-imagery-real-learners` must not assume a shoot by us or ban
    generated pictures. A headline check never refuses on a count alone.
-6. `crm-email-specialist`: the client-message sending tool is limited to
+6. `cro-specialist`: the client-message sending tool is limited to
    order service mail, since we sell no campaigns (4uf); its tests follow.
 7. `skills/logo-designer/scripts/mark-checks.mjs`: letter height by viewing
    distance takes 25 mm per 3 m for a shop, site or vehicle and 3 mm per

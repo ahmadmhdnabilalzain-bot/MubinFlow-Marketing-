@@ -18,7 +18,7 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "and even Flux 3.1 for images"
+     "quote": "Flux 3.1 or Muse Image 2"
     }
    ],
    "applies": ["paths", "colour"],
@@ -153,7 +153,7 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "and even Flux 3.1 for images"
+     "quote": "Flux 3.1 or Muse Image 2"
     }
    ],
    "applies": ["proportion", "face"],
@@ -192,7 +192,7 @@
   },
   {
    "id": "logo-08",
-   "role": "business-kit-designer",
+   "role": "logo-designer",
    "task": [
     "Design the menu card and the door sticker for Bait Al Sham Grill",
     "in Dubai, with the halal and municipality wording claims they",
@@ -202,7 +202,7 @@
    "expect": [
     {
      "file": [
-      "skills/business-kit-designer/frameworks/",
+      "skills/business-kit/frameworks/",
       "halal-and-municipality-claims.md"
      ],
      "quote": "A halal mark or wording is shown only from a certificate"
@@ -222,7 +222,7 @@
   },
   {
    "id": "logo-09",
-   "role": "business-kit-designer",
+   "role": "logo-designer",
    "task": [
     "Prepare the stamp artwork and the business card for Burj Link",
     "Engineering in Dubai, with the licence, certificate, stamp and",
@@ -231,11 +231,11 @@
    ],
    "expect": [
     {
-     "file": "skills/business-kit-designer/frameworks/what-we-never-state.md",
+     "file": "skills/business-kit/frameworks/what-we-never-state.md",
      "quote": "our file is artwork only"
     },
     {
-     "file": "skills/business-kit-designer/frameworks/what-we-never-state.md",
+     "file": "skills/business-kit/frameworks/what-we-never-state.md",
      "quote": "send the certificate; we show only what"
     }
    ],

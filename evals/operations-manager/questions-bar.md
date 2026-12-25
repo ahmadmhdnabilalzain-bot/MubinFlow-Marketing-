@@ -162,8 +162,8 @@ What is the monthly check of actual spend against the cost sheet, and what
 does operations do when it fails?
 
 Expected: Per package client, sum actual spend on the sheet's paid services
-against the Costing Analyst's estimate; flag when more than 20 per cent over,
-naming the line that moved; send the flag to the Costing Analyst for a new
+against the Project Manager's estimate; flag when more than 20 per cent over,
+naming the line that moved; send the flag to the Project Manager for a new
 sheet and to the Managing Director. Operations never re-prices.
 
 File: agency-financials.md

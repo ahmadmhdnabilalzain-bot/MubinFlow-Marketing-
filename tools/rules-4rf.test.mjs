@@ -103,8 +103,10 @@ test('4rf: the judge is blind, rates every pair, and the bar is the '
     return { text: '{"difference": 8, "reason": "unlike"}', costUsd: 0.01 }; };
   const rec = await judgeSet(set, ask);
   assert.equal(seen.length, 10);
-  assert.ok(seen.every((q) => q.model === JUDGE_MODEL
-    && /sonnet/.test(q.model)));
+  // the judge is the strategist's seat, on the strategist's model (5dh)
+  assert.equal(JUDGE_MODEL, JSON.parse(fs.readFileSync(
+    'org/runtime.json', 'utf8')).models['marketing-strategist']);
+  assert.ok(seen.every((q) => q.model === JUDGE_MODEL));
   assert.ok(seen.every((q) => !/"id"|c\d\b|Velvet|Copper|name/.test(q.task)),
     'no id, no name reaches the judge');
   assert.notEqual(pairTask(set[0], set[1], false),

@@ -1,8 +1,8 @@
 # Brief: `performance-lead` (role pack)
 
 Agent: Performance Marketing Lead. Reports to the Managing Director.
-Manages seo-specialist, ppc-specialist, cro-specialist and
-crm-email-specialist. Branch: `claude/kb-performance-lead`.
+Manages seo-specialist, ppc-specialist, cro-specialist.
+Branch: `claude/kb-performance-lead`.
 Build to `docs/standards/knowledge-pack.md`. Minimums and the template
 list are in `org/packs.json`.
 
@@ -111,5 +111,6 @@ Add a job "Run SEO and paid search as one programme: shared query data, when
 to bid on terms already ranked, shared landing pages, testing messages in ads
 before using them in titles". You consume `research-dossier` and the new
 `lifecycle-report` (monthly email, CRM and WhatsApp performance, produced by
-the CRM specialist). `optimisation-plan` is acted on by the SEO, PPC, CRO and
-CRM specialists: write it for them.
+the Conversion Specialist). `optimisation-plan` is acted on by the SEO, PPC, CRO
+and
+Conversion Specialists: write it for them.

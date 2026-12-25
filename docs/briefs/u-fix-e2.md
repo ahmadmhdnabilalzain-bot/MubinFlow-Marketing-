@@ -77,8 +77,8 @@ the session prompt. Open no pull request.
   footer, text and code lengths, expiry, time to live), the wait
   after a per-user marketing limit, and the category given to a
   template that is unclear or holds only variables.
-- Files: `skills/platform-specs/**` except `skills/platform-specs/
-  ads/**`.
+- Files: `skills/platform-specs/**` except
+  `skills/platform-specs/ads/**`.
 
 ## F2: paid platform facts (skills/platform-specs/ads; S30200+)
 
@@ -141,11 +141,12 @@ the session prompt. Open no pull request.
 - Files (F6 owns the rest of `uae-market`):
   `skills/compliance/vat-filing-and-reverse-charge.md`,
   `skills/compliance/e-invoicing-agency-invoices.md`, new
-  `skills/compliance/vat-*.md` files, `skills/managing-director/
-  library/g12/**`, `skills/managing-director/uae.md`, the Small
+  `skills/compliance/vat-*.md` files,
+  `skills/managing-director/library/g12/**`, `skills/managing-director/uae.md`,
+  the Small
   Business Relief lines elsewhere, and rows you add to
-  `skills/compliance/sources.md` and `skills/managing-director/
-  sources.md` (append only, your range).
+  `skills/compliance/sources.md` and
+  `skills/managing-director/sources.md` (append only, your range).
 
 ## F5: UAE law for marketing (S30800+)
 
@@ -182,7 +183,7 @@ the session prompt. Open no pull request.
 
 ## F7: email authentication and deliverability (S31200+)
 
-This unit also does the crm-email-specialist agent unit.
+This unit also does the cro-specialist agent unit.
 - DMARC as currently specified (no `pct` staging); strict versus
   relaxed alignment and when strict is right; discovery and its DNS
   query limit; BIMI with SVG Tiny PS, its DMARC enforcement need and
@@ -191,14 +192,14 @@ This unit also does the crm-email-specialist agent unit.
 - DMARC staged rollout durations and the testing tag, SPF scope,
   current aggregate and failure report formats and the report
   override rule.
-- crm-email-specialist depth: CRM batch upsert identifiers, bulk
+- cro-specialist depth: CRM batch upsert identifiers, bulk
   thresholds, list-triggered flows and manual adds, wait steps, wait
   after a bulk import, cost of a short last page, address
   normalisation (dots only for the free-mail provider that ignores
   them), a send carried past a blocked weekday window, double opt-in
   pending state.
-- Files: `skills/crm-email-specialist/**`, `evals/crm-email-
-  specialist/**`, `skills/client-onboarding/frameworks/
+- Files: `skills/crm-email/**`,
+  `evals/crm-email/**`, `skills/client-onboarding/frameworks/
   setup-domain-email.md`, `skills/client-onboarding/scripts/
   dns-auth-check*.mjs`, and the BIMI file in `skills/logo-designer`
   (grep `BIMI`).

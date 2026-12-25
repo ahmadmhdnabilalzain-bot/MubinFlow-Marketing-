@@ -6,7 +6,7 @@
 - Status: signed off
 - Built from: `client-brief` v1, `assessment-website` v1, `brand-guidelines`
   v1
-- Sign-off: `creative-director`, 2026-12-18
+- Sign-off: `managing-director`, 2026-12-18
 - Client approval: Not known: Hadi, owner, due 2027-01-08; proof will be
   his written reply in the account folder
 - Release: Not known: the client releases after its own approval (release

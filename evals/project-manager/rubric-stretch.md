@@ -65,8 +65,8 @@ date. A reader with only the answer and this file can score it.
   minutes away, paid runs at about AED 1,430 an hour with orders at about
   17 an hour, the story lapses on its own, orders are the client's) and
   puts the email first; alerts go to the PPC Specialist (pause the Arabic
-  ad set, not delete, English ads untouched), the CRM and Email
-  Specialist (hold the send) and the Community Manager (ask the creator
+  ad set, not delete, English ads untouched), the Conversion
+  Specialist (hold the send) and the Social Media Manager (ask the creator
   through the booking contact), each with item, owner, fault, impact,
   action and a time, and a missed 10-minute answer goes up to the
   Operations Manager; no deletion, no edit in place, ad and creative ids,

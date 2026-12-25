@@ -125,7 +125,7 @@ person's role; due YYYY-MM-DD.
 |---|---|---|
 `graphic-designer`, `copywriter`, `social-media-manager`,
 `web-developer`, `generation-specialist`, `film-producer`,
-`film-editor`, `sound-designer`, `community-manager`, `colourist`,
-`business-kit-designer`, `creative-director` (holds it as the identity
+`film-editor`,
+`logo-designer`, `creative-director` (holds it as the identity
 rule): what each does next; YYYY-MM-DD.
 ```

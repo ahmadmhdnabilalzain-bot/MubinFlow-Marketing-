@@ -116,7 +116,7 @@ the first post.
 
 Open a war room from T minus 1 to T plus 1.
 
-- Seats: the lead (you), a community manager, the PPC Specialist, the
+- Seats: the lead (you, also on replies), the PPC Specialist, the
   releaser (client) and a deputy named in writing.
 - The clock: the day is a table by the hour from 06:00 to 23:00. Each
   row has the post, the platform, the language, the asset, the

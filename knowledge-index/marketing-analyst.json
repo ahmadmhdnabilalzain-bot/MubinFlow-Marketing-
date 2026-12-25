@@ -476,7 +476,7 @@
   ]},
   {"file":
    "learning-log-rimal.md",
-   "hash":"0ca05790f4",
+   "hash":"9d519714c6",
    "tags":[
    "clicks","date","line","arabic","opens","post","reel","t-0202"
   ],"sections":[
@@ -491,7 +491,7 @@
   ]},
   {"file":
    "measurement-plan-sahaab.md",
-   "hash":"cc8a287eeb",
+   "hash":"8230ea7234",
    "tags":[
    "booking","event","test","marketing-analyst","week","month","source",
    "basis"
@@ -689,7 +689,7 @@
   ]},
   {"file":
    "brand-perception-tracking.md",
-   "hash":"902747e60c",
+   "hash":"74a5aecc75",
    "tags":[
    "brand","mentions","agreement","words","quarter","score","checks",
    "move"
@@ -749,7 +749,7 @@
   ]},
   {"file":
    "consent-and-privacy.md",
-   "hash":"6e4556ef15",
+   "hash":"d58b6fa965",
    "tags":[
    "consent","data","users","modelling","banner","dates","mode","report"
   ],"sections":[
@@ -806,7 +806,7 @@
   ]},
   {"file":
    "data-cleaning-decisions.md",
-   "hash":"d5dc9b6f9f",
+   "hash":"b57ca53095",
    "tags":[
    "lead","outlier","fill","source","cleaning","order","phone","real"
   ],"sections":[
@@ -902,7 +902,7 @@
   ]},
   {"file":
    "list-health-and-deliverability.md",
-   "hash":"2e8ee4dd15",
+   "hash":"305ea2a180",
    "tags":[
    "send","rates","read","clicks","mail","cent","list","report"
   ],"sections":[
@@ -1541,7 +1541,7 @@
   ]},
   {"file":
    "clarity-setup.md",
-   "hash":"679c1b4a29",
+   "hash":"335175ef86",
    "tags":[
    "s9607","clarity","reading","session","recordings","consent","install",
    "masking"
@@ -1588,7 +1588,7 @@
   ]},
   {"file":
    "example-warehouse-sidra-books.md",
-   "hash":"27de131afa",
+   "hash":"03be553993",
    "tags":[
    "export","pages","invented","path","percent","reporting","session",
    "table"
@@ -2011,7 +2011,7 @@
   ]},
   {"file":
    "tracking-audit.md",
-   "hash":"a3a3515d3f",
+   "hash":"548f5099e5",
    "tags":[
    "data","script","test","event","order","session","list","check"
   ],"sections":[
@@ -2082,9 +2082,9 @@
   ]},
   {"file":
    "measurement-plan.md",
-   "hash":"35fcf05826",
+   "hash":"b7cad5182e",
    "tags":[
-   "event","yyyy-mm-dd","rules","target","basis","client","measurement",
+   "event","rules","yyyy-mm-dd","target","basis","client","measurement",
    "baseline"
   ],"sections":[
    [1,1,"Template: measurement-plan"]
@@ -2100,7 +2100,7 @@
   ]},
   {"file":
    "performance-report.md",
-   "hash":"bae29b7a65",
+   "hash":"14bb426139",
    "tags":[
    "yyyy-mm-dd","week","confidence","change","changes","client","days",
    "effort"

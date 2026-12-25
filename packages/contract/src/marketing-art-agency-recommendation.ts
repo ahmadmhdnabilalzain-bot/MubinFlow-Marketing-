@@ -27,7 +27,7 @@ export const MARKETING_ASSESSMENT_MAKERS = {
   search: "seo-specialist",
   paid: "ppc-specialist",
   conversion: "cro-specialist",
-  lifecycle: "crm-email-specialist",
+  lifecycle: "cro-specialist",
   website: "web-developer",
 } as const;
 export const MarketingDiscipline = z.enum(

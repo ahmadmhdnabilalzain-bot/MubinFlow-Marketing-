@@ -17,7 +17,7 @@ export const STANDS = [
     "an open question for the owner: the old line stands until answered"],
   ["more-creative.json", "skills/creative-director/examples/najma-counci"
     + "l-record.md", "the settled template allows one vendor for two models"],
-  ["more-line-17.json", "skills/community-manager/examples/cover-budget-hibr"
+  ["more-line-17.json", "skills/community/examples/cover-budget-hibr"
     + ".md", "the top says these windows are the client's own people's"],
   ["more-line-36.json", "skills/ppc-specialist/playbooks/linkedin.md",
     "the line is the settled floor itself"],

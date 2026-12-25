@@ -73,7 +73,7 @@ test('the checker flags a bad stylesheet and passes a good one', () => {
 
 test('every holder links the pack from its SKILL.md', () => {
   const holders = ['web-developer', 'graphic-designer', 'creative-director',
-    'logo-designer', 'business-kit-designer', 'cro-specialist'];
+    'logo-designer', 'business-kit', 'cro-specialist'];
   for (const h of holders) {
     const text = read(`skills/${h}/SKILL.md`);
     assert.match(text, /\.\.\/design-foundations\/SKILL\.md/, h);

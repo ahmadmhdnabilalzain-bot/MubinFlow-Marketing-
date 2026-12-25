@@ -89,7 +89,7 @@
      "two rounds are included"
     ],
     [
-     "skills/costing-analyst/SKILL.md",
+     "skills/costing/SKILL.md",
      [41],
      "an extra revision round is a new order, paid first",
      "no third round"
@@ -631,7 +631,7 @@
    "date": "2026-12-14",
    "places": [
     [
-     "skills/community-manager/frameworks/response-windows.md",
+     "skills/community/frameworks/response-windows.md",
      [23, 25, 27],
      "complaint 60 minutes or 4 hours; price question 2 hours",
      "first reply 15 minutes; longer times are for the fix"
@@ -771,13 +771,13 @@
    "date": "2026-12-20",
    "places": [
     [
-     "skills/crm-email-specialist/SKILL.md",
+     "skills/crm-email/SKILL.md",
      [4, 126],
      "describes sending campaigns and WhatsApp flows, with no limit",
      "say not offered"
     ],
     [
-     "skills/crm-email-specialist/playbooks/email-campaign.md",
+     "skills/crm-email/playbooks/email-campaign.md",
      [3],
      "not offered for now (4hq)",
      "cite 4uf: none for anyone"

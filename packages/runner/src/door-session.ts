@@ -12,6 +12,7 @@ import { barless } from "../../../tools/lib/sector-bar-door.mjs";
 import { leadCache } from "../../../tools/lib/cache-lead.mjs";
 import { OUTSIDER } from "../../../tools/lib/outsider-door.mjs";
 import { sdkSession } from "./sdk-session";
+import { priced } from "./model-cost";
 import type { ModelSession } from "./types";
 
 /** The system text of a call with the door's knowledge: the rules,
@@ -36,7 +37,8 @@ export function doorSession(inner: ModelSession,
   return { run: async (r) => {
     let end!: Awaited<ReturnType<ModelSession["run"]>>;
     await gatedCommand({ provider: "anthropic", model: spec.model ?? r.model,
-      query: r.first, estimateUsd: spec.estimateUsd,
+      query: r.first,
+      estimateUsd: priced(spec.model ?? r.model, spec.estimateUsd),
       actions: spec.actions }, async (k) => {
       // the sector bar's point lines are taken off the messages (5af)
       const said: string[] = [];

@@ -243,7 +243,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"2f4e126349",
+   "hash":"69a17664a5",
    "tags":[
    "arabic","compliance","date","emirati","skill","client","reading",
    "uae-market"
@@ -414,7 +414,7 @@
   ]},
   {"file":
    "qahwa-hadi-website-concept.md",
-   "hash":"a2b748eea9",
+   "hash":"0f46886c61",
    "tags":[
    "bean","order","page","concept","roasting","client","approved",
    "arabic"
@@ -702,7 +702,7 @@
   ]},
   {"file":
    "coaching-makers.md",
-   "hash":"3677b3aeef",
+   "hash":"315fd013bb",
    "tags":[
    "fault","makers","note","work","coaching","brief","fits","round"
   ],"sections":[
@@ -761,9 +761,9 @@
   ]},
   {"file":
    "craft-standards-awards.md",
-   "hash":"5338fde9cb",
+   "hash":"79c8f7dfe0",
    "tags":[
-   "work","idea","line","read","results","case","craft","film"
+   "work","idea","film","line","read","results","case","craft"
   ],"sections":[
    [1,1,"Craft standards: D&AD, Cannes Lions, Effie"],
    [3,2,"When to use it"],
@@ -1000,26 +1000,26 @@
   ]},
   {"file":
    "logo-identity.md",
-   "hash":"34368c7ac1",
+   "hash":"37cd9e679c",
    "tags":[
    "mark","logo","arabic","name","sizes","dots","least","stroke"
   ],"sections":[
    [1,1,"Logo design and identity systems"],
    [5,2,"When to use it"],
-   [12,2,"Logo principles"],
-   [31,2,"Process (steps with exits)"],
-   [50,2,"Files the system needs"],
-   [66,2,"Calligraphy and Arabic logotypes"],
-   [78,2,"An identity built on a rule of the script"],
-   [100,2,"The size ladder, from 16 px to 6 m"],
-   [147,2,"Motion in stroke order"],
-   [158,2,"System beyond the logo"],
-   [165,2,"When to redesign"],
-   [173,2,"Worked mini-example (Tharwa Advisory)"],
-   [181,2,"Failure modes"],
-   [189,2,"What the vendors and glossaries add, read 14 Dec 2026"],
-   [205,2,"Choosing"],
-   [219,2,"More traps"]
+   [13,2,"Logo principles"],
+   [32,2,"Process (steps with exits)"],
+   [51,2,"Files the system needs"],
+   [67,2,"Calligraphy and Arabic logotypes"],
+   [79,2,"An identity built on a rule of the script"],
+   [101,2,"The size ladder, from 16 px to 6 m"],
+   [148,2,"Motion in stroke order"],
+   [159,2,"System beyond the logo"],
+   [166,2,"When to redesign"],
+   [174,2,"Worked mini-example (Tharwa Advisory)"],
+   [182,2,"Failure modes"],
+   [190,2,"What the vendors and glossaries add, read 14 Dec 2026"],
+   [206,2,"Choosing"],
+   [220,2,"More traps"]
   ]},
   {"file":
    "long-and-short.md",
@@ -1042,9 +1042,9 @@
   ]},
   {"file":
    "minimum-line-widths.md",
-   "hash":"42fbe9ac99",
+   "hash":"b7b8b14b5b",
    "tags":[
-   "floors","stroke","mark","pixel","line","banner","device","brand"
+   "floors","stroke","mark","pixel","line","banner","brand","device"
   ],"sections":[
    [1,1,"Minimum line widths: screen density, print and stitch"],
    [5,2,"When to use it"],
@@ -1207,7 +1207,7 @@
   ]},
   {"file":
    "ramadan-sound.md",
-   "hash":"00d62120fe",
+   "hash":"cf4bc12ec5",
    "tags":[
    "sound","music","room","frames","film","silence","tone","licence"
   ],"sections":[
@@ -1224,7 +1224,7 @@
   ]},
   {"file":
    "reference-analysis.md",
-   "hash":"78fd8b0e6a",
+   "hash":"f161c66e6b",
    "tags":[
    "reference","principle","work","frame","brief","line","assets","board"
   ],"sections":[
@@ -1362,7 +1362,7 @@
   ]},
   {"file":
    "short-form-loudness.md",
-   "hash":"1fa052bf8d",
+   "hash":"1ade524d23",
    "tags":[
    "loudness","maximum","programme","sheet","short-term","lufs","second",
    "limit"
@@ -1587,7 +1587,7 @@
   ]},
   {"file":
    "cgi-vfx-direction.md",
-   "hash":"d6c9df2e14",
+   "hash":"649cf925e7",
    "tags":[
    "render","frame","product","fits","light","look","change","costs"
   ],"sections":[
@@ -1670,9 +1670,9 @@
   ]},
   {"file":
    "packaging-direction.md",
-   "hash":"9860894ae8",
+   "hash":"ed8da88b78",
    "tags":[
-   "proofs","pack","print","structure","brand","fits","judgment","arabic"
+   "pack","proofs","print","structure","brand","fits","judgment","arabic"
   ],"sections":[
    [1,1,"Framework: packaging direction"],
    [7,2,"When to use"],
@@ -1721,7 +1721,7 @@
   ]},
   {"file":
    "retail-environment-direction.md",
-   "hash":"a723b8707d",
+   "hash":"9d4eb3eada",
    "tags":[
    "path","first","fits","judgment","read","sign","stand","graphics"
   ],"sections":[
@@ -1737,9 +1737,9 @@
   ]},
   {"file":
    "set-and-suite-practice.md",
-   "hash":"d16665ab09",
+   "hash":"71f7dff539",
    "tags":[
-   "films","reviewing","agent","fits","monitor","never","note","producer"
+   "films","reviewing","agent","fits","grade","monitor","never","note"
   ],"sections":[
    [1,1,"Framework: directing a shoot and an edit suite"],
    [12,2,"When to use"],
@@ -1752,10 +1752,9 @@
   ]},
   {"file":
    "sonic-direction.md",
-   "hash":"b9a9085f10",
+   "hash":"7df4ad25d4",
    "tags":[
-   "sound","music","voice","loudness","carry","fits","generated",
-   "library"
+   "sound","music","voice","loudness","carry","film","fits","generated"
   ],"sections":[
    [1,1,"Framework: sound, music and voice direction"],
    [5,2,"When to use"],
@@ -1830,7 +1829,7 @@
   ]},
   {"file":
    "email-web-app-direction.md",
-   "hash":"e5b6d889be",
+   "hash":"5eb20abc05",
    "tags":[
    "email","screens","arabic","method","button","first","read","second"
   ],"sections":[
@@ -2217,24 +2216,24 @@
  {"dir":"playbooks","files":[
   {"file":
    "brand-guidelines.md",
-   "hash":"470c99a7a6",
+   "hash":"2b124b898b",
    "tags":[
-   "logo","arabic","assets","guidelines","rule","page","brand","client"
+   "arabic","assets","guidelines","logo","rule","brand","page","client"
   ],"sections":[
    [1,1,"Playbook: build a brand identity system and guidelines"],
    [3,2,"Trigger"],
    [12,2,"Inputs"],
    [17,2,"Steps"],
-   [55,2,"A worked identity: Hibr Museum of Script (fictional)"],
-   [93,2,"What a small business needs, and what is theatre"],
-   [105,2,"Decision points"],
-   [113,2,"Quality gate"],
-   [118,2,"Output"],
-   [122,2,"Failure modes"],
-   [129,2,"Effort"],
-   [133,2,"Choosing"],
-   [147,2,"What the sources add, read 14 Dec 2026"],
-   [157,2,"More traps"]
+   [56,2,"A worked identity: Hibr Museum of Script (fictional)"],
+   [94,2,"What a small business needs, and what is theatre"],
+   [106,2,"Decision points"],
+   [114,2,"Quality gate"],
+   [119,2,"Output"],
+   [123,2,"Failure modes"],
+   [130,2,"Effort"],
+   [134,2,"Choosing"],
+   [148,2,"What the sources add, read 14 Dec 2026"],
+   [158,2,"More traps"]
   ]},
   {"file":
    "brand-voice-messaging.md",
@@ -2608,7 +2607,7 @@
  {"dir":"templates","files":[
   {"file":
    "brand-guidelines.md",
-   "hash":"3f3401f2b1",
+   "hash":"8df898eb87",
    "tags":[
    "rule","line","client","arabic","name","pairs","assets","colours"
   ],"sections":[
@@ -2632,7 +2631,7 @@
   ]},
   {"file":
    "creative-brief.md",
-   "hash":"4a83644e92",
+   "hash":"9c985e358c",
    "tags":[
    "asset","dates","brief","line","name","claims","client","hook"
   ],"sections":[
@@ -2659,7 +2658,7 @@
   ]},
   {"file":
    "website-concept.md",
-   "hash":"d32f87fb27",
+   "hash":"50544c7b23",
    "tags":[
    "concept","client","five","page","approves","never","shown",
    "yyyy-mm-dd"

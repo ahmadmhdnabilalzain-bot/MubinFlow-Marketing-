@@ -1,5 +1,5 @@
-// Reviewers a row lists that a document does not ask: the sound
-// designer reviews a generation plan only where the plan has voice,
+// Reviewers a row lists that a document does not ask: the film
+// editor reviews a generation plan's sound only where it has voice,
 // effects or music rows (the condition `plan-has-sound`, read from the
 // plan's own body, never declared by hand). A production plan is
 // reviewed by the film editor only where the piece is a film, and by
@@ -33,5 +33,5 @@ export function marketingReviewersNotAsked(artifact: string, body: unknown):
   string[] {
   if (artifact === "production-plan") return planNotAsked(body);
   return artifact === "generation-plan" && !marketingPlanHasSound(body)
-    ? ["sound-designer"] : [];
+    ? ["film-editor"] : [];
 }

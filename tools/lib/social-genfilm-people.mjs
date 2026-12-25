@@ -57,7 +57,7 @@ export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
 export function filmJudges({ job, dir }) {
   const seat = meteredAsk(job);
   return { watch: (file, prompt) => watchPeople(file, { job, dir,
-    step: 'social-film-people', role: 'motion-notes',
+    step: 'social-film-people', role: 'film-editor', use: 'video-notes',
     service: 'social-content' }, prompt),
   async ask(call) {
     const { loopConfig, loopModels } = await import(

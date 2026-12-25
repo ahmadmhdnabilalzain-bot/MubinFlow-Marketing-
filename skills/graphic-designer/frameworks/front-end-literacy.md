@@ -68,7 +68,7 @@ build matches.
   desktop uses a different engine; background images, web fonts and
   Arabic support vary by client; design emails as tables of simple
   blocks with live text and a plain fallback [judgment; verify with the
-  email specialist's pack].
+  crm-email pack].
 
 ## No-code and CMS limits
 

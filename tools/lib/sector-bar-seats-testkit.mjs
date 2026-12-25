@@ -17,8 +17,8 @@ import { withUsage } from './usage.mjs';
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-seats-'));
 process.env.MF_SPEND_ROOT = path.join(root, 'spend');
 const SEATS = ['creative-director', 'graphic-designer', 'web-developer',
-  'generation-specialist', 'film-producer', 'film-editor', 'colourist',
-  'compositor', 'marketing-strategist', 'copywriter', 'quality-reviewer',
+  'generation-specialist', 'film-producer', 'film-editor',
+  'marketing-strategist', 'copywriter', 'quality-reviewer',
   'account-manager'];
 const MODEL = 'claude-sonnet-5-6';
 let sent = '';

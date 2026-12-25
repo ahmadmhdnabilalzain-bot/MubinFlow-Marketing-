@@ -14,7 +14,7 @@ section 3 and section 5) makes content for a client with outside
 interfaces held by the company that runs it, and charges the client
 twice what each job actually cost. The owner named two providers,
 ElevenLabs and Higgsfield, "and whatever else is needed"
-(`docs/direction/2026-12-06-owner-direction-7.md`). Before the plan
+(`docs/history/chat-owner-2026-12-06-7.md`). Before the plan
 is written the lead needs facts about them, read today on their own
 pages. You are a scout: you find and report; you recommend nothing.
 

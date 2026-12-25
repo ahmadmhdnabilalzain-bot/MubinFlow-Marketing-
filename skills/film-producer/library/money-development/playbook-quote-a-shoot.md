@@ -4,7 +4,7 @@ Advice only: not a service we sell (until talent signs up).
 
 Verified: 2026-12-14. Covers T16, T17, T20, T21, T25, T64. No UAE
 price is held here; every amount comes from a dated quote. For the
-licence and usage lines, use the `costing-analyst` pack, library/g5,
+licence and usage lines, use the `costing` pack, library/g5,
 "Cost a shoot and its licences".
 
 ## When to use, and when not

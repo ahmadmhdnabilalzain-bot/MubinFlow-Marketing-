@@ -14,7 +14,7 @@ import { aliasOf, parse } from "./claude-seat.mjs";
 
 let root, dir;
 const as = (fn) => withUsage({ job: "INT-test", step: "gate-1",
-  role: "arabic-seat", root }, fn);
+  role: "arabic-editor", root }, fn);
 const spec = { provider: "anthropic", model: "claude-opus-5-6",
   estimateUsd: 0.4 };
 

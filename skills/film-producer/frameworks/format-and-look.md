@@ -121,7 +121,7 @@ Exposure time = (shutter angle / 360) / frame rate. [S-p1-16]
   has little room: grade lightly.
 - Look is set once: contrast, saturation, tint of shadows and
   highlights, grain, bloom, halation, a lookup table. Write it as
-  six sentences in the plan, and give the colourist (`colourist`) the
+  six sentences in the plan, and give the film editor (`film-editor`) the
   reference frames. [judgment]
 - Grain: fine grain gives warmth and hides model smoothness; apply
   it at the end to every shot, including inserts, so the film matches.

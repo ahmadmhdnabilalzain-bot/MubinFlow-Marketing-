@@ -521,12 +521,12 @@
    "why": "media_make is closed to the logo designer"
   },
   {
-   "key": "business-kit/business-kit-designer/start/make-picture",
+   "key": "business-kit/logo-designer/start/make-picture",
    "size": "M",
    "why": "media_make is closed to this role"
   },
   {
-   "key": "business-kit/business-kit-designer/start/brand-files",
+   "key": "business-kit/logo-designer/start/brand-files",
    "size": "S",
    "why": "brand_kit lists the graphic designer only"
   },
@@ -534,11 +534,6 @@
    "key": "brand-guidelines/creative-director/start/brand-files",
    "size": "S",
    "why": "brand_kit lists the graphic designer only"
-  },
-  {
-   "key": "trend-watch/trend-analyst/start/public-data",
-   "size": "S",
-   "why": "public_read does not list the trend analyst"
   }
  ]
 }

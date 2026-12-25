@@ -1580,10 +1580,10 @@
  {"dir":"templates","files":[
   {"file":
    "arabic-brand-sheet.md",
-   "hash":"5181d7a575",
+   "hash":"6f9d524fe5",
    "tags":[
-   "arabic","yyyy-mm-dd","client","name","lines","written","wording",
-   "brand"
+   "arabic","yyyy-mm-dd","client","name","lines","written","brand",
+   "entry"
   ],"sections":[
   ]},
   {"file":

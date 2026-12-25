@@ -16,7 +16,7 @@ holds the build steps and the Meta set-up facts [S110]).
   works for most UAE service buyers [S110]. The first reply opens a free
   entry window of up to 7 days; Meta Business Agent messages stay charged
   (see
-  crm-email-specialist frameworks/whatsapp-cost-model.md).
+  crm-email frameworks/whatsapp-cost-model.md).
 
 ## Decide
 

@@ -2708,9 +2708,9 @@
   ]},
   {"file":
    "art-ordering.md",
-   "hash":"17adf47063",
+   "hash":"3a7df962cc",
    "tags":[
-   "picture","plan","file","model","layers","page","sound","generated"
+   "picture","plan","file","model","layers","page","generated","make"
   ],"sections":[
    [1,1,"Art ordering: how the page gets real art"],
    [15,2,"The rule"],
@@ -2813,7 +2813,7 @@
   ]},
   {"file":
    "cap-depth.md",
-   "hash":"5a1799a23f",
+   "hash":"dc9bad740d",
    "tags":[
    "depth","camera","plates","plate","light","moves","scene","lamp"
   ],"sections":[
@@ -3370,7 +3370,7 @@
   ]},
   {"file":
    "study-set-3d.md",
-   "hash":"61fe17143f",
+   "hash":"ddc03c070b",
    "tags":[
    "sound","shader","nearest","scroll","recipe","audio","authored",
    "agent"
@@ -4912,7 +4912,7 @@
   ]},
   {"file":
    "site-speed.md",
-   "hash":"336e7e1ef0",
+   "hash":"1fb49dca09",
    "tags":[
    "address","client","figure","http","next","read","service","site"
   ],"sections":[
@@ -5812,7 +5812,7 @@
   ]},
   {"file":
    "domains-dns-hosting.md",
-   "hash":"5fa6daafd5",
+   "hash":"f679a0857f",
    "tags":[
    "record","hosting","read","every","cname","domains","hsts","preload"
   ],"sections":[
@@ -5858,7 +5858,7 @@
   ]},
   {"file":
    "forms-crm-whatsapp.md",
-   "hash":"3288bcef20",
+   "hash":"bdf3af0a5b",
    "tags":[
    "forms","leads","whatsapp","fields","events","done","server","checked"
   ],"sections":[
@@ -6098,7 +6098,7 @@
   ]},
   {"file":
    "shopify-store-setup.md",
-   "hash":"e48060eab9",
+   "hash":"ca2e82c745",
    "tags":[
    "theme","pages","markets","shopify","store","sections","checkout",
    "payments"
@@ -6256,7 +6256,7 @@
   ]},
   {"file":
    "whatsapp-lead-handoff.md",
-   "hash":"7a1f1f5977",
+   "hash":"cf6f319908",
    "tags":[
    "whatsapp","page","form","judgment","button","lead","message","opt-in"
   ],"sections":[

@@ -14,7 +14,7 @@ sizes. A mark that scales is a small family, not one drawing
   strokes, no text.
 - App icon: mark alone on a ground; art inside the safe zone.
 - Inbox logo for email (BIMI): its file format and conditions are
-  owned by the `crm-email-specialist` pack, file
+  owned by the `crm-email` pack, file
   `frameworks/email-authentication.md`. Add a usage row and a
   check-plan row ([check plan](check-plan.md)); write no BIMI fact
   here.

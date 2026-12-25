@@ -37,7 +37,7 @@ orders in total. Write the executive summary and the top two
 recommendations. State who receives the report.
 
 ## Scenario 5: experiment read
-The CRO specialist ran a landing page test for Sahaab for 9 days.
+The Conversion Specialist ran a landing page test for Sahaab for 9 days.
 Variant A (control): 1,840 visitors, 92 booking submissions. Variant B:
 1,810 visitors, 109 submissions. Planned sample per arm: 4,000. The
 client wants to ship B now because "B is 20% better". Advise.

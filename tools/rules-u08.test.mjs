@@ -75,8 +75,8 @@ test('4fr: runtime.json holds no Haiku off a mechanical seat', () => {
 
 test('4fr: Opus is for the named set; every other agent is Sonnet', () => {
   const OPUS_SET = ['client-onboarding', 'creative-director',
-    'generation-specialist', 'graphic-designer',
-    'managing-director', 'sound-designer'];
+    'film-editor', 'generation-specialist', 'graphic-designer',
+    'managing-director', 'marketing-strategist', 'quality-reviewer'];
   const m = runtime().models;
   for (const [id, model] of Object.entries(m)) {
     const want = OPUS_SET.includes(id) ? 'claude-opus-5-6'
@@ -95,20 +95,21 @@ test('4fr: HANDOVER.md keeps "Haiku for mechanical work"', () => {
 // 4hg: every agent runs Sonnet but the managing director, client
 // onboarding (4lf; the account manager is Sonnet, 5bn), the creative director
 // (4na) and the final-prompt
-// writers (generation-specialist, graphic-designer, sound-designer).
-test('4hg: the Opus set is these six and the runner note says so', () => {
+// writers (generation-specialist, graphic-designer), and the film editor,
+// who took the colour, sound and compositing work (owner, 25 Dec 2026).
+test('4hg: the Opus set is these eight and the runner note says so', () => {
   const opus = Object.entries(runtime().models)
     .filter(([, v]) => v === 'claude-opus-5-6').map(([k]) => k).sort();
   assert.deepEqual(opus, ['client-onboarding', 'creative-director',
-    'generation-specialist', 'graphic-designer',
-    'managing-director', 'sound-designer']);
+    'film-editor', 'generation-specialist', 'graphic-designer',
+    'managing-director', 'marketing-strategist', 'quality-reviewer']);
   assert.match(flat(runtime().note.join(' ')),
     /Opus: MD, prompt writers \(4hg\)/);
   const bad = runtime();
-  bad.models['costing-analyst'] = 'claude-opus-5-6';
+  bad.models['project-manager'] = 'claude-opus-5-6';
   const got = Object.entries(bad.models)
     .filter(([, v]) => v === 'claude-opus-5-6').length;
-  assert.equal(got, 7, 'an extra Opus agent changes the set');
+  assert.equal(got, 9, 'an extra Opus agent changes the set');
 });
 
 // 4fl: use the installed skills and plugins without asking.
@@ -195,7 +196,7 @@ const OTHER = new RegExp('\\b(Saudi|KSA|Riyadh|Jeddah|Oman|Muscat|Qatar|Doha'
 const LEGACY = {
   // A studied site's footer; frozen until the floor step reruns (4ua).
   'skills/web-developer/library/floor/construction.md': 1,
-  'skills/costing-analyst/library/g5/talent-usage-and-buyouts.md': 2,
+  'skills/costing/library/g5/talent-usage-and-buyouts.md': 2,
   'skills/creative-director/SKILL.md': 1,
   'skills/creative-director/frameworks/scope-and-automated-review.md': 2,
   'skills/film-producer/SKILL.md': 3, 'skills/film-producer/uae.md': 1,
@@ -205,7 +206,7 @@ const LEGACY = {
   'skills/gulf-reader/library/l10/usage-check-recipes.md': 5,
   'skills/marketing-analyst/SKILL.md': 2,
   'skills/marketing-strategist/uae.md': 1, 'skills/ppc-specialist/SKILL.md': 2,
-  'skills/trend-analyst/SKILL.md': 2, 'skills/uae-market/SKILL.md': 6,
+  'skills/trends/SKILL.md': 2, 'skills/uae-market/SKILL.md': 6,
   'skills/uae-market/scope.md': 1,
 };
 export function countryGrowth(counts, legacy) {
