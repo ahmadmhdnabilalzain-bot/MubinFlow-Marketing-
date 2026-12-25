@@ -23,6 +23,10 @@ const CHANNEL = 'build-compare';
 
 const RULE = 'Rule on this talk: the comparing seat and the answering seat '
   + 'did not agree and no round is left. ' + RULE_ASK;
+/** Nobody stands above the signer: in a talk it opened, the last word is
+ * its own, and the other side confirms it. */
+const FINAL = 'You opened this talk, nobody stands above you and no round '
+  + 'is left: give your own final decision. ' + RULE_ASK;
 const CONCEPT = 'You signed the concept. The comparison of the built site '
   + 'faults the concept itself; its director answers. Say whether it is '
   + 'settled: answer one JSON object only: {"settled":true|false,'
@@ -39,8 +43,20 @@ function seatsOf({ file, jobNumber, deps }) {
     spend: readOrder(file).spend }, () => deps.ask({
     channel: CHANNEL, model: deps.model ?? seatModel(), step: 'talk',
     task }))).text;
-  return { say, rule: (t) => say(t.ruler, `${RULE}${RULE_FORM}\n${shown(t)}`),
+  return { say, rule: (t) => say(t.ruler, `${t.ruler === t.asker ? FINAL
+    : RULE}${RULE_FORM}\n${shown(t)}`),
     have: (who, t) => say(who, `${HAVE}\n--- the ruling ---\n${t.answer}`) };
+}
+
+/** A side that will not confirm the signer's own decision holds the
+ * order, and the run says so. */
+function refused(t) {
+  if (t?.ruler !== t?.asker || t?.state === 'confirmed') return;
+  const last = t.turns.findLast((x) => x.kind === 'again' && x.by === t.to);
+  if (t.turns.some((x) => x.kind === 'ruling') && last) {
+    throw new Error(`talk ${t.id}: ${t.to} refuses ${t.ruler}'s decision; `
+      + `the order holds: ${last.text}`);
+  }
 }
 
 /** One talk brought up to what is known: the build now, and the verdict
@@ -54,16 +70,19 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
   const { say, ...up } = seatsOf(ctx);
   // the signer reads the faulted concept by its own call
   const signs = to === OPENER;
-  const judged = signs ? async () => verdictOf(await say(SIGNER, `${CONCEPT}\n${
-    verdict.words}`)) : async () => verdict;
-  await settle(talks, {
+  const judged = async (answer) => (signs ? verdictOf(await say(SIGNER,
+    `${CONCEPT}\n${verdict.words}\nThe answer: ${answer}`)) : verdict);
+  // the signer reads what the director said; a build handed over is read
+  // once the comparison has seen that build
+  const due = (answer) => answer === ready(kind, verdict.record)
+    || (signs && !String(answer).startsWith('Build '));
+  refused(await settle(talks, {
     id: open?.id ?? `${kind}/${to}/${entry.record}`,
     channel: CHANNEL, opener: signs ? SIGNER : OPENER, answerer: to,
     event: 'opener',
     // a talk taken up keeps its question; only a new matter states one
     about: ready(kind, entry.record),
-    read: async (_t, answer) => (answer === ready(kind, verdict.record)
-      ? judged() : null),
+    read: async (_t, answer) => (due(answer) ? judged(answer) : null),
     again: async (words, t) => {
       if (signs && handed(t) === ready(kind, build)) {
         return say(OPENER, `Answer in a few lines. ${SIGNER} holds: ${words}`);
@@ -71,7 +90,7 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
       return handed(t) === ready(kind, build) ? null
         : { event: ready(kind, build) };
     },
-    ...up, save });
+    ...up, save }));
 }
 
 /** Brings the talks of one kind of comparison (`build-match`,
@@ -105,7 +124,7 @@ export async function buildRuled(ctx, kind, fact) {
     && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed');
   for (const t of open) {
     const { say, ...up } = seatsOf(ctx);
-    await raiseNow(talks, t.id, { fact, up, save });
+    refused(await raiseNow(talks, t.id, { fact, up, save }));
   }
 }
 

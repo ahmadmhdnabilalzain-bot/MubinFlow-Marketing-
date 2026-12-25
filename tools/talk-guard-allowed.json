@@ -38,10 +38,6 @@
     "reason":
       "a scratch record the live run writes itself; it never held a talk" },
   { "file": "tools/lib/build-talk.mjs",
-    "line": "await settle(talks, {",
-    "reason":
-      "ruledOn() in build-ruled.mjs reads the ruling off the order; test R16" },
-  { "file": "tools/lib/build-talk.mjs",
     "line": "again: async (words, t) => {",
     "reason":
       "a handover goes as {event}; anything else is the maker's own reply" },
