@@ -1,5 +1,7 @@
 # Craft map: performance-lead
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M1. Scope: the senior who owns paid, organic and conversion
 results across channels for a UAE client: allocation, measurement,
 forecasting, platform strategy, review of specialists' work, and the
@@ -52,10 +54,9 @@ Topics: 73. Held: 73. Thin: 0. Missing: 0.
   (~frameworks/unit-economics.md). Lacks: margin feeds into bid targets per
   product or service
   Filled by L1: `library/l1/bidding.md`.
-- HELD: Currency, VAT and invoicing effects on media cost (~uae.md,
-  uae-media-buying/rates-and-budgets.md). Lacks: multi-currency billing,
-  platform invoices and VAT on ad spend
-  Filled by L1: `library/l1/billing.md`.
+- HELD: Currency, VAT and invoicing effects on media cost (~uae.md). Lacks:
+  multi-currency billing, platform invoices and VAT on ad spend Filled by L1:
+  `library/l1/billing.md`.
 - HELD: Platform billing, credit lines and prepayment management ( ). Lacks:
   monthly invoicing, payment thresholds, suspended-account risk
   Filled by L1: `library/l1/billing.md`.
@@ -144,9 +145,8 @@ Topics: 73. Held: 73. Thin: 0. Missing: 0.
   Lacks: objectives, audiences and bidding per platform
   Filled by L1: `library/l1/short-video-and-b2b-platforms.md`.
 - HELD: YouTube and connected TV for performance
-  (platform-specs/ads/youtube-ctv.md, uae-media-buying/connected-tv.md). Lacks:
-  reach and frequency planning, brand-lift reading
-  Filled by M14: `library/m14/video-ctv-audio.md`
+  (platform-specs/ads/youtube-ctv.md). Lacks: reach and frequency planning,
+  brand-lift reading Filled by M14: `library/m14/video-ctv-audio.md`
 - HELD: Creative as the main lever (~frameworks/creative-lever.md)
 - HELD: Creative testing programmes at volume (~frameworks/testing-roadmap.md,
   marketing-strategist/frameworks/creative-testing.md). Lacks:
@@ -154,22 +154,14 @@ Topics: 73. Held: 73. Thin: 0. Missing: 0.
   Filled by M14: `library/m14/creative-testing-at-volume.md`
 
 ### Other
-- HELD: Marketplace and retail media (ecommerce/marketplace-advertising.md,
-  ecommerce/retail-media-measurement.md)
-- HELD: App marketing: store, paid and retention
-  (app-marketing/launch-and-audit-playbook.md)
-- HELD: Out-of-home and UAE media buying (uae-media-buying/buying-procedure.md,
-  out-of-home/SKILL.md)
 - HELD: Programmatic display and DSP buying (DV360, Trade Desk)
   (platform-specs/ads/display-banners.md). Lacks: supply paths, deal types,
-  private marketplaces, fees, UAE inventory
-  Filled by L1: `library/l1/programmatic.md`.
+  private marketplaces, fees, UAE inventory Filled by L1: .
 - HELD: Brand safety, viewability and invalid traffic (~tools.md). Lacks: MRC
   and IAB standards, vendor verification, exclusion lists
   Filled by L1: `library/l1/verification.md`.
-- HELD: Audio, DOOH and broadcast (platform-specs/ads/audio-ads.md,
-  uae-media-buying/audio-radio.md)
-  Filled by M14: `library/m14/video-ctv-audio.md`
+- HELD: Audio, DOOH and broadcast Filled by M14:
+  `library/m14/video-ctv-audio.md`
 - HELD: Paid in AI answers and search (ai-search/paid-in-answers.md)
 - HELD: Paid and organic overlap (~playbooks/paid-organic-overlap-read.md)
 - HELD: SEO and paid programme (~playbooks/seo-paid-programme.md)

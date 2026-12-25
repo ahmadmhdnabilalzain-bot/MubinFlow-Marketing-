@@ -50,3 +50,62 @@ on, and its maker is refused a review of it.
   end: signed-off, reviews by arabic-editor, gulf-reader, quality-reviewer,
       signed by creative-director
 ```
+
+## One model per agent in the chats (5dh)
+
+Walk of 25 December: the real seat constructors of the runner, with a
+session that records the request and stops before any model. No model was
+called, so this shows what is asked for, not what answers.
+
+```
+speaker            claude-opus-5-6    expected USD 1.18
+reviewer           claude-sonnet-5-6  expected USD 0.59
+intake watcher     claude-sonnet-5-6  expected USD 0.59
+
+org/runtime.json: client-onboarding claude-opus-5-6,
+  account-manager claude-sonnet-5-6
+```
+
+Settings `MARKETING_CHAT_MODEL` and `MARKETING_SOCIAL_MODEL` are gone;
+`MARKETING_CHAT=on` and `MARKETING_SOCIAL=on` only switch on.
+`tools/one-model.test.mjs` fails on a model chosen any other way; the
+named exceptions are in `tools/lib/model-places.mjs`.
+
+Cost of a chat, from `spend/`: Opus 5.6 rows are twice Sonnet 5.6. The
+one whole live chat on file (`INT-intake-live-chat`, 3 speaker calls)
+cost USD 1.45 on Sonnet, so about USD 2.91 on Opus at the same tokens.
+The one Opus intake call on file cost USD 1.38. This is thin data.
+
+## Seats with no agent, still on a fixed model
+
+Left as they are (lead, 25 December): the start of the work that gives
+every task an owner.
+
+- `packages/runner/src/intake-watch.ts`: watcher and mail reader.
+- `packages/runner/src/sorter.ts`: intake sorter and reader.
+- `packages/intake-reader/src/sdk-see.ts`: reads uploads.
+- `packages/host-prod/src/config.ts`: the host gate's model.
+- `packages/host-prod/src/model-ask.ts`: readers with no agent role;
+  billed as role.
+- `apps/web/src/server/chat-presence.ts`: "are you there?" judge;
+  billed as client-onboarding.
+- `apps/web/src/server/earlier-lines.ts`: recalls earlier talk;
+  billed as client-onboarding.
+- `tools/lib/people-read.mjs`: reads ages in a picture ask;
+  billed as generation-specialist.
+- `packages/rival-find/src/live-search.ts`: rival search.
+- `tools/lib/action-gaps.mjs`: gap filling tool.
+- `packages/eval-run/src/run.ts`: exam grader.
+- `tools/lib/no-gemini-arabic.mjs`: second Arabic read.
+
+## Old setting names at start (live, 25 December)
+
+The web app (`next dev`) and the host (`marketing-host app`), each
+started with only the two old names set, both printed:
+
+```
+MARKETING_CHAT_MODEL is set but no longer read: the chats are OFF. Set 
+MARKETING_CHAT=on in its place.
+MARKETING_SOCIAL_MODEL is set but no longer read: the social content order is 
+OFF. Set MARKETING_SOCIAL=on in its place.
+```

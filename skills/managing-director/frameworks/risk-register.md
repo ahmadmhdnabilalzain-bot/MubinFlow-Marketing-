@@ -31,7 +31,7 @@ owner, an indicator, a trigger and a response.
 - Synthetic voice or likeness without full written consent; AI figures
   as customers; award entries without the client's authority
   ([synthetic media](synthetic-media-and-awards.md)).
-- Influencer and endorsement disclosure; copyright and music rights.
+- Endorsement disclosure; copyright and music rights.
 
 ## Class 2: platform account risk
 

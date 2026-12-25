@@ -20,19 +20,21 @@ strands the Page.
 File: library/f3/platform-linkedin-depth.md
 
 ### F3-Q8 (selection)
-A property developer wants a LinkedIn plan for brokers. Newsletter, document
-post or employee advocacy for a launch week, and why?
+A property developer wants a LinkedIn plan for brokers. A document post or
+employee
+advocacy for a launch week, and why?
 
-Expected: A document post for the launch: a framework or floor-plan deck. Not a
-newsletter, which promises a cadence a one-off launch breaks; advocacy only if
+Expected: A document post for the launch: a framework or floor-plan deck.
+Advocacy only if
 staff volunteer, never scripted word for word.
 
 File: library/f3/platform-linkedin-depth.md
 
 ### F3-Q9 (basic)
-What do subscribers receive when a LinkedIn newsletter edition is published?
+What is a LinkedIn document post, and which size limit does this pack hold?
 
-Expected: Push, in-app and email notice.
+Expected: An uploaded PDF shown as a swipe deck; none on this page, so
+check the composer on the day.
 
 File: library/f3/platform-linkedin-depth.md
 
@@ -81,3 +83,12 @@ and full control; business-tools-only people cannot switch into the Page on
 Facebook.
 
 File: library/f3/meta-business-suite-map.md
+
+### F3-Q42 (selection)
+A calendar slot needs a clip cut from a client speaker's longer talk. Which
+method do you take, and what must you hold before it goes out?
+
+Expected: The audio clips method: get the speaker's written approval and
+keep one first line on every platform (heading: Steps, "If a clip").
+
+File: library/f3/craft-a-short-post.md

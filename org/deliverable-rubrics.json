@@ -55,6 +55,13 @@
         [30, "Voice", "short, concrete, in this brand's voice"],
         [20, "True", "every claim is in the brief and sourced"],
         [15, "Arabic", "written natively, not translated"]] },
+    "proposal": { "never": "a price of ours while none is set (5ca)",
+      "artifacts": ["agency-recommendation"],
+      "aspects": [
+        [30, "Their problem", "starts from what this client said"],
+        [30, "Scope", "what is delivered, how many, when, what is not"],
+        [25, "True", "no figure, result or claim without a source"],
+        [15, "One decision", "the client knows what to say yes to"]] },
     "plan": { "artifacts": ["win-plan", "marketing-strategy",
         "roadmap-90d", "content-pillars", "content-calendar",
         "measurement-plan", "budget-allocation", "paid-media-plan",

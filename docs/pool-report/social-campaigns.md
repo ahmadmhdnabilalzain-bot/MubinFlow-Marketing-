@@ -6,7 +6,10 @@ measured.
 
 ## What was upgraded (from git)
 
-41 commits touched the pool's map, scope, cards or door in the last day:
+44 commits touched the pool's map, scope, cards or door in the last day:
+- Prune ingest and baseline records of files that are gone [skip ci]
+- Close the talent and UGC rules under 5di; repoint three [skip ci]
+- Call the held subject pictures-and-video [skip ci]
 - Join the newer share heads; mend a comma in two form tests [skip ci]
 - Join the shares; drop the map rows of removed pack files [skip ci]
 - Bring the marketing, pilot, runner and signup tests to the five services
@@ -17,21 +20,18 @@ measured.
 - Keep only knowledge a service of the five uses [skip ci]
 - Take rows of removed documents and packs out of the org maps [skip ci]
 - Remove the media buying pack and routes outside the five services [skip ci]
-- Cut matrix rows and map entries of removed services [skip ci]
-- Move the paid ads terms to their own service row; regenerate [skip ci]
-- Give the Conversion Specialist one job in bar-compare [skip ci]
 
-Ingest journal: 794 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 800 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4423 sources, 24455 KB.
+4423 sources, 24446 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 213 KB |
-| craft | 1504 | 9681 KB |
+| craft | 1504 | 9672 KB |
 | taste | 77 | 230 KB |
 | studies | 2490 | 12569 KB |
 | review-bar | 281 | 1481 KB |
@@ -46,7 +46,7 @@ Ingest journal: 794 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1660 sources (9933 KB) are common to every service and copied into this one;
+1660 sources (9925 KB) are common to every service and copied into this one;
 2427 (12680 KB) are shared with some services; 336 (1849 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
@@ -67,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 377 KB | 96520 |
-| review | 232 KB | 59515 |
-| plan | 191 KB | 48901 |
-| study | 511 KB | 130731 |
-| all | 186 KB | 47554 |
+| make | 377 KB | 96495 |
+| review | 232 KB | 59495 |
+| plan | 191 KB | 48881 |
+| study | 511 KB | 130708 |
+| all | 186 KB | 47534 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 291877 | 72969 |
+| stable door prefix (cached) | 291797 | 72949 |
 | pack list after it | 429 | 107 |
 
 By size, 91.4 per cent of a call is the stable prefix, which a warm call reads

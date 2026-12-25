@@ -73,10 +73,8 @@ for (const s of LAUNCH) {
       `org/intake/${id}.json is missing`);
   });
 
-  test(`${s.name}: not listed as coming only`, () => {
-    const coming = listOf(CHAT, 'MARKETING_SIGNUP_COMING');
-    const id = of(signup) ?? of(coming);
-    assert.ok(id, 'in neither the signup nor the coming list');
-    assert.ok(!coming.includes(id), `${id} is only "coming" (4ri)`);
-  });
 }
+
+test('no service is held back in a coming list (4ri)', () => {
+  assert.ok(!read(CHAT).includes('MARKETING_SIGNUP_COMING'));
+});

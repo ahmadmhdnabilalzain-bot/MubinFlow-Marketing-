@@ -14,9 +14,10 @@ import { loadServer } from "./load";
 import type { HostKit } from "./kit";
 import { sceneStandIn } from "./scene-standin";
 import { guardChange } from "./change-guard";
-import { withinScope } from "./scope-guard";
+import { withinChatScope } from "./scope-guard";
 import type { Seat } from "./seat";
 import { serviceOfJob, withUsage } from "../../../../tools/lib/usage.mjs";
+import { chatOn } from "./chat-on";
 
 const byClient = (s: Seat) => ({ kind: "client" as const,
   id: s.signer.userId });
@@ -34,11 +35,10 @@ const noAgent: MarketingAdjustAgent = async () => {
 
 async function agentOf(): Promise<MarketingAdjustAgent> {
   if (slot.__mubinAdjust) return slot.__mubinAdjust;
-  const model = process.env["MARKETING_CHAT_MODEL"];
-  if (!model) return noAgent;
+    if (!chatOn()) return noAgent;
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
-  return (slot.__mubinAdjust = m.runnerAdjustAgentOf(model));
+  return (slot.__mubinAdjust = m.runnerAdjustAgentOf());
 }
 
 /** The client says something in the adjustment chat. A request outside
@@ -46,7 +46,7 @@ async function agentOf(): Promise<MarketingAdjustAgent> {
  * nothing is priced, quoted or paid. */
 export const adjustSay = (k: HostKit, seat: Seat, client: string,
   job: string, f: FormData, heard = false) =>
-  withinScope(job, text(f, "words"),
+  withinChatScope(job, text(f, "words"),
     (words) => adjust(k, seat, client, job, words, heard));
 
 async function adjust(k: HostKit, seat: Seat, client: string,
@@ -72,11 +72,10 @@ async function sceneAgentOf(): Promise<SceneAgent | null> {
   if (sceneSlot.__mubinScene) return sceneSlot.__mubinScene;
   const stand = sceneStandIn();
   if (stand) return (sceneSlot.__mubinScene = stand);
-  const model = process.env["MARKETING_CHAT_MODEL"];
-  if (!model) return null;
+    if (!chatOn()) return null;
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
-  return (sceneSlot.__mubinScene = m.runnerSceneAgentOf(model));
+  return (sceneSlot.__mubinScene = m.runnerSceneAgentOf());
 }
 
 /** Whether a seat can answer in the scene chat now: the host's own or
@@ -91,7 +90,7 @@ export const sceneReady = async () => (await sceneAgentOf()) !== null;
  * tuner schema (colour, speed, density); nothing is priced here. */
 export const sceneSay = (k: HostKit, seat: Seat, client: string,
   job: string, f: FormData, heard = false) =>
-  withinScope(job, text(f, "words"),
+  withinChatScope(job, text(f, "words"),
     (words) => scene(k, seat, client, job, words, heard));
 
 async function scene(k: HostKit, seat: Seat, client: string,

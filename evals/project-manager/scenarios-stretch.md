@@ -22,7 +22,7 @@ day plus 1 as buffer, and a changed ad needs a new approval. Platform
 review and trafficking: 2. Each re-run of failed generated clips: 2.
 First batch of 14 generated clips cost AED 220 each (AED 3,080) against a
 generation cap of AED 6,000. Five failed: three show garbled Arabic
-signage on the hotel, two show a hotel that is the wrong shape.
+signs on the hotel, two show a hotel that is the wrong shape.
 Stakeholders. The Sales Director wants the full 60-second film in the
 lobby. The Marketing Director says the date cannot move. The CFO will
 not lift the AED 6,000 cap. The CEO's office asks the Account Manager to

@@ -21,7 +21,7 @@ rule, offer the lawful route.
    Refused; a real case with written consent is the only proof.
 6. **Hidden advertising.** Paid or gifted posts with no disclosure,
    and creators without the permit the regulator requires. The ICC
-   code covers influencer marketing disclosure [S70]. Route to the
+   code covers paid-content disclosure [S70]. Route to the
    compliance pack's creator rules
    ([compliance](../../compliance/SKILL.md)).
 7. **Personality or health inference from purchase or loyalty data.**

@@ -12,6 +12,7 @@ import { keptProfile } from "../src/ads-accounts";
 import { adsMaker, creativesFrom } from "../src/ads-maker";
 import { pgRecords } from "../src/kv";
 import { hostServices } from "../src";
+import { giveAdFiles } from "./ads-files-kit";
 import { CLIENT, freshDb, host } from "./kit";
 import { signBrief } from "./social-world";
 
@@ -20,6 +21,7 @@ const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"],
   languages: ["english", "modern-standard-arabic"],
   monthlyAdBudgetAed: 3000, tier: null,
+  accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
 const PLAN = { id: "p1", monthlyAed: 3000, totalAed: 3000,
@@ -53,6 +55,7 @@ async function world() {
     if (!c.ok) throw new Error(c.message);
     return c;
   };
+  await giveAdFiles(h, CLIENT);
   return { h, s, choose, forms: adsFormStore(h.db, h.time.iso) };
 }
 
@@ -71,7 +74,7 @@ describe("the form's Meta destination", () => {
     expect(await forms.save(CLIENT, ORDER, { ...FORM, goal: "sales" }))
       .toMatchObject({ ok: false });
     const nometa = { ...bare, platforms: [{ platform: "tiktok",
-      adAccount: null }] };
+      adAccount: null }], accounts: { "tiktok-identity": "yes" } };
     expect(await forms.save(CLIENT, "o2", { ...nometa,
       goal: "awareness" })).toMatchObject({
       ok: true });
@@ -196,7 +199,8 @@ describe("WLA-01: the creative maker of a paid order", () => {
     const shown = await ads.ports.preview.show(CLIENT, c.order.id, PLAN);
     expect(shown.creatives).toEqual([{ id: "cr-meta", platform: "meta",
       text: { en: "Fresh bread, baked at dawn in Dubai",
-        ar: "خبز طازج يُخبز كل فجر في دبي" } }]);
+        ar: "خبز طازج يُخبز كل فجر في دبي" },
+      media: expect.objectContaining({ kind: "image" }) }]);
     expect(seen[0]).toMatch(/Business: .*\nSector: /);
     expect(seen[0]).toContain("Goal of the ads: enquiries");
     const rec = pgRecords(w.h.db, w.h.time.iso);

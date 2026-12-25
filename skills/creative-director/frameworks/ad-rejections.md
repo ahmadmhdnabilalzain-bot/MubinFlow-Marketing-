@@ -141,7 +141,7 @@ The "breach platform terms" lines above rested on judgment. Read today:
 
 ## Yardstick for the rest
 
-The ICC marketing code, updated in 2024, treats influencer marketing,
+The ICC marketing code, updated in 2024, treats paid endorsement,
 smart use, environmental claims and marketing to children as core areas
 [S84]. Where a UAE rule is silent, an ICC-based reading is a sensible
 floor; the UAE rule still wins where it is stricter.

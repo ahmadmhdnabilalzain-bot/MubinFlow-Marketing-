@@ -43,9 +43,8 @@ const log = { repairs: [], verdicts: [] };
 
 const { sdkSession, doorSession, runnerSocialAgents } = await import(
   '../packages/runner/src/index.ts');
-const model = 'claude-sonnet-5-6';
-const real = runnerSocialAgents({ root: repo, model,
-  session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
+const real = runnerSocialAgents({ root: repo,
+  session: doorSession(sdkSession(), { estimateUsd: 0.12 }),
   limits: { maxTurns: 12, maxSeconds: 300, maxCostMicros: 600_000 } });
 const agents = { ...real,
   write: async (...a) => { log.winners = a[4]; const r = await real.write(
@@ -69,7 +68,7 @@ const art = (n) => { const f = path.join(work, `art-${n}.png`);
     + 'n=2:speed=0.00001,format=rgb24', '-frames:v', '1', f]);
   return fs.readFileSync(f); };
 let drawn = 0;
-const wiring = await socialOrderWiring({ records, model, agents,
+const wiring = await socialOrderWiring({ records, agents,
   base: path.join(work, 'base'), jobsRoot: process.env.MF_JOBS_ROOT,
   proof: true, catalogue: '', briefOf: async () => spec.brief,
   pictures: async () => ({ bytes: art(drawn++), standIn: false }) });

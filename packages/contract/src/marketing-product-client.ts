@@ -63,6 +63,8 @@ export type MarketingClientProfile = z.infer<typeof MarketingClientProfile>;
 /** What a file handed over is for. */
 export const MarketingFilePurpose = z.enum([
   "logo", "profile", "licence", "catalogue", "other",
+  // the client's own picture or film for their paid ads
+  "ad-media",
 ]);
 
 /** What a statement in the client's words is: a fact about the

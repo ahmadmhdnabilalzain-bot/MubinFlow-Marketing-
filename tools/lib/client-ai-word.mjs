@@ -18,11 +18,9 @@ export const CLIENT_FILES = [
   'apps/web/src/server/site-reports.ts',
   'skills/account-manager/templates/agency-recommendation.md',
   'skills/client-onboarding/templates/client-brief.md',
-  'skills/managing-director/templates/proposal.md',
   'skills/seo-specialist/templates/ranking-report.md',
   'skills/film-editor/templates/video-deliverable.md',
   'skills/graphic-designer/templates/design-deliverable.md',
-  'skills/operations-manager/templates/security-questionnaire-answers.md',
 ];
 export const CLIENT_DIRS = ['org/intake'];
 

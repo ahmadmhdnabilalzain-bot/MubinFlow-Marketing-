@@ -14,6 +14,7 @@ import { runnerSteps } from "../src/runner-steps";
 import { wiringOf } from "../src/runner-wiring";
 import { CLIENT, hand } from "./kit";
 import { world } from "./order-world";
+import { giveAdFiles } from "./ads-files-kit";
 import { BEFORE, folders, seen, tmp } from "./six-orders-world";
 import "../../../tools/lib/gate-testkit.mjs";
 import { pageOf } from "../../../tools/lib/readback-testkit.mjs";
@@ -86,7 +87,11 @@ async function drive(service: string) {
       vi.spyOn(h.vault, "open").mockResolvedValue("test-key" as never);
     }
     return wiringOf(h, dirs);
-  }, { now: clock }, BEFORE[service]);
+  }, { now: clock }, async (paying) => {
+    // the ads order's own picture and film, added on its form
+    if (service === "paid-social") await giveAdFiles(paying.h, CLIENT);
+    await BEFORE[service]?.(paying);
+  });
   expect(await w.s.callback(w.ev.body, w.ev.signature))
     .toMatchObject({ ok: true });
   standInPages(w.wiring, path.join(dirs.MARKETING_ORDERS_DIR, CLIENT,

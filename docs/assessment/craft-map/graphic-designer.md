@@ -1,5 +1,7 @@
 # Craft map: Graphic Designer
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M3, brief u-craft-map (4gt, 4gw). Built from the profession, then compared
 with the pack. Pack: skills/graphic-designer, plus the shared packs its
 agents/graphic-designer/agent.md lists. No pack file is changed.
@@ -79,24 +81,16 @@ searches, not from every line.
 - Banners and paid ads: held (playbooks/banners.md, paid-ads.md)
 - Covers and thumbnails: held (frameworks/covers-thumbnails.md)
 - Callouts and comparisons: held (frameworks/callouts-comparisons.md)
-- Multi-page documents, brochures and books: held
-  (library/f1/long-documents.md)
 - Presentation and slide design: held (library/f1/slide-design.md)
-- Email and HTML newsletter design: held (library/f1/email-design.md)
 - App icons, store screenshots, favicons, social share images: held
-  (library/f1/iconography.md, library/f1/share-image-matrix.md,
-  library/m7/store-screenshots.md)
+  (library/f1/iconography.md, library/f1/share-image-matrix.md)
 - Stickers, emoji and messaging assets: held (library/f1/stickers.md)
 - Product interface and UI visuals: held (frameworks/product-interface.md,
   ux-writing-and-hierarchy.md)
 - Small-screen and responsive design: held (frameworks/small-screen.md,
   responsive-layout.md)
-- Screens at distance and large format: held (frameworks/screens-at-distance.md,
-  large-format-and-objects.md)
-- Signage, wayfinding and exhibition stands: held
-  (library/j10/wayfinding.md, library/j10/stand-design.md)
-- Packaging and finishing: held (frameworks/packaging-and-finishing.md,
-  examples/tea-tin-barcode.md)
+- Screens at distance and large format: held
+  (frameworks/screens-at-distance.md)
 - Motion graphics and micro-interaction: held (frameworks/micro-interaction.md,
   arabic-in-motion.md)
 
@@ -130,9 +124,9 @@ searches, not from every line.
 - Incident response and unsigned work: held (playbooks/incident-response.md,
   release-unsigned-work.md)
 - Print file preparation and press checks: held
-  (playbooks/prepare-print-files.md, press-and-screen-on-site.md)
+  (playbooks/prepare-print-files.md)
 - Print vendor management and proofing: held
-  (library/j10/print-vendor-and-proofs.md)
+  (library/j10/printer-and-proofs.md)
 - Design critique vocabulary and taste: held (taste pack)
 - Design ethics and dark patterns: held (library/j10/design-ethics.md)
 **UAE**
@@ -140,8 +134,6 @@ searches, not from every line.
   pack)
 - Ramadan and national-day visual codes: held
   (library/j10/seasonal-visual-codes.md, uae-market/tone-imagery.md)
-- Local print and sign market: held (library/m7/uae-print-and-sign-market.md);
-  no prices or turnaround table, quotes decide
 
 ### Tools
 **Tools**
@@ -203,7 +195,7 @@ tools-scribus.md, tools-figma-depth.md, tools-canva-depth.md
 
 4. Environmental and exhibition design: wayfinding, stands, signage vendor map,
 print vendor proofing. Topics: 4. Files it would add: frameworks/wayfinding.md,
-stand-design.md, print-vendor-and-proofs.md
+stand-design.md, printer-and-proofs.md
 
 5. Colour and type depth: wide gamut and HDR, custom lettering, seasonal visual
 codes, ethics. Topics: 5. Files it would add: frameworks/wide-gamut.md,

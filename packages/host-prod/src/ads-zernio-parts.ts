@@ -6,6 +6,7 @@
 import type {
   AdsCreative, AdsMend, AdsPlatform,
 } from "@payroll/marketing-worker-service";
+import { ADS_MEDIA } from "@payroll/contract";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { apart, bodyOf, CAP } from "./ads-zernio-words";
 import type { ZernioPortDeps } from "./ads-zernio-port";
@@ -13,12 +14,6 @@ import type { ZernioPortDeps } from "./ads-zernio-port";
 const GOALS = { followers: "engagement", awareness: "awareness",
   visits: "traffic" } as Record<string, string>;
 
-type Need = "image or film" | "film" | "image" | "";
-/** The client's own file each platform's ad is made with. A Reddit
- * film needs a thumbnail, which we do not hold: pictures only. */
-const NEEDS: Partial<Record<AdsPlatform, Need>> = { meta: "image or film",
-  tiktok: "film", snapchat: "image or film", linkedin: "image or film",
-  reddit: "image" };
 /** The longest business name each takes. Snapchat's is its page's; the
  * other figure is ours. */
 const NAME_CAP: Partial<Record<AdsPlatform, number>> = { snapchat: 32 };
@@ -37,20 +32,6 @@ function goalOf(form: MarketingAdsForm, platform: AdsPlatform) {
   const goal = GOALS[form.goal];
   if (platform === "reddit" && goal === "engagement") return undefined;
   return goal ? { goal } : undefined;
-}
-
-/** Snapchat shows a full screen: 9 by 16, and a picture of 5 MB at
- * most (docs.zernio.com/platforms/snapchat-ads/create-ads). */
-async function snapUnfit(d: ZernioPortDeps, client: string,
-  media: NonNullable<AdsCreative["media"]>): Promise<string | undefined> {
-  const s = await d.shape?.(client, media.file);
-  if (!s) return "the shape of your file could not be read";
-  if (Math.abs(s.width / s.height - 9 / 16) > 0.01) {
-    return `Snapchat needs a tall 9:16 file and yours is ${s.width} by `
-      + `${s.height}`;
-  }
-  return media.kind === "image" && s.bytes > 5 * 1024 * 1024
-    ? "Snapchat takes a picture of 5 MB at most" : undefined;
 }
 
 export type Parts = { why: string; mend: AdsMend; parts?: never;
@@ -91,13 +72,11 @@ export async function partsOf(d: ZernioPortDeps, client: string,
   const made = goalOf(form, x);
   if (!made) return { mend: "goal" as const, why: `an ad for the goal `
     + `"${form.goal}" cannot be made on ${x}` };
-  const need = NEEDS[x] ?? "";
-  const fits = c.media && (need !== "film" || c.media.kind === "video")
-    && (need !== "image" || c.media.kind === "image");
-  if (need && !fits) return { mend: "media" as const,
-    why: `${x} needs your own ${need} and none is stored` };
-  const unfit = x === "snapchat" && await snapUnfit(d, client, c.media!);
-  if (unfit) return { mend: "media" as const, why: unfit };
+  const need = ADS_MEDIA[x];
+  if (need && !(c.media && need[c.media.kind])) {
+    return { mend: "media" as const,
+      why: `${x} needs your own ${need.needs} and none is stored` };
+  }
   // every goal but awareness sends people to the site, and Meta's and
   // Reddit's picture ads always link to it
   if (!b.site && (made.goal === "traffic" || x === "meta" || x === "reddit"
@@ -106,8 +85,8 @@ export async function partsOf(d: ZernioPortDeps, client: string,
       why: "there is no website address to send people to" };
   }
   if (need && !await d.address(client, c.media!.file)) {
-    return { mend: "other" as const, why: "the picture could not be "
-      + "shared" };
+    // checked before payment: here it has gone since
+    return { mend: "media" as const, why: "your file is no longer there" };
   }
   const each = apart(c, form);
   const body = each ? c.text.en : bodyOf(c, form);

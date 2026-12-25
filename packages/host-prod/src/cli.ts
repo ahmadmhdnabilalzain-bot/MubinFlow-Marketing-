@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 import { parseConfig } from "./config";
 import { hostPayOpenRefusal, hostPayRefusal } from "./pay-start-check";
 import { checkSettings } from "./settings-check";
+import { renamedSettingNotes }
+  from "../../../tools/lib/renamed-settings.mjs";
 // The rest of the host is loaded only by the commands that run it, so
 // `migrate` stays small enough for a 512 MB machine (W-STAGING).
 
@@ -21,6 +23,8 @@ const parsed = parseConfig(JSON.parse(readFileSync(path, "utf8")));
 if (!parsed.ok) { console.error(`configuration: ${parsed.message}`);
   process.exit(2); }
 const config = parsed.config;
+// a replaced setting name is said before anything else can end the start
+for (const note of renamedSettingNotes(process.env)) console.warn(note);
 // every setting that is missing, in one message, before anything is taken
 const settings = checkSettings(config, process.env);
 if (!settings.ok) { console.error(settings.message); process.exit(2); }

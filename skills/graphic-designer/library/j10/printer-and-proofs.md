@@ -1,4 +1,4 @@
-# Print vendor briefs and proofing
+# Printer briefs and proofing
 
 Verified: 2026-12-14 (ECI, Fogra, Ghent Workgroup, PDF/X and Delta E
 pages read; no local press or vendor price could be read).

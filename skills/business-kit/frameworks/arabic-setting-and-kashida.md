@@ -46,7 +46,7 @@ left is honest and even.
 
 Justify an Arabic column only when all of these hold [judgment]:
 
-- it is running body text in a profile or report, three lines or
+- it is running body text in a slide or letter, three lines or
   more;
 - the measure is wide enough for about nine words or more a line;
 - the facing English column is justified too, or the page design

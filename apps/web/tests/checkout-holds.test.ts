@@ -4,6 +4,8 @@
 import { marketingAdsFormFields } from "@payroll/contract";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { adsFormStore } from "../../../packages/host-prod/src/ads-form";
+import { giveAdFiles } from
+  "../../../packages/host-prod/tests/ads-files-kit";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
 import en from "../src/messages/en.json";
 import { world } from "../src/server/signup-world";
@@ -18,6 +20,7 @@ afterAll(async () => { await w?.kit.close(); });
 const ticked = () => {
   const f = new FormData();
   for (const [k, v] of Object.entries({ platform: "meta",
+    "meta-page": "yes",
     goal: "awareness", emirate: "dubai", language: "english",
     budget: "5000", tier: "" })) f.append(k, v);
   return f;
@@ -31,6 +34,7 @@ describe("an ads order on the app", () => {
       keySecret: "k" });
     vi.spyOn(h.vault, "open").mockResolvedValue("test-key" as never);
     delete (globalThis as { __signup?: unknown }).__signup;
+    await giveAdFiles(h, CLIENT);
     const app = await world({ ...w.kit, prod: h });
     const c = await app.flow.choose(CLIENT, "lean",
       { start: "2027-05-01", days: 30 }, "paid-social");

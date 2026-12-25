@@ -107,8 +107,8 @@ the voice-over.
 - **Talking head vs voice-over**: talking head for trust (a doctor, a
   roaster); voice-over for demonstrations. With sound-off, add
   captions.
-- **UGC style vs polished**: UGC style for stage 1 to 2 prospecting;
-  polished for brand and stage 4 to 5 [judgment].
+- **phone-shot style vs polished**: phone-shot style for stage 1 to 2
+  prospecting; polished for brand and stage 4 to 5 [judgment].
 - **Humour**: only if the voice guide permits and the Arabic gate (4me)
   confirms it travels across nationalities in the UAE audience.
 - **Trending audio**: leave to the Social Media Manager; licensing

@@ -8,7 +8,7 @@ Google product reviews minimum before aggregator sign-up?
 
 Expected: At least 50 product reviews.
 
-File: reviews-ugc.md
+File: reviews-and-user-content.md
 
 ### Q44 (selection)
 New product with no reviews on Amazon.ae?
@@ -16,14 +16,14 @@ New product with no reviews on Amazon.ae?
 Expected: No free product or other compensation for a review; use the
   marketplace's own request tool.
 
-File: reviews-ugc.md
+File: reviews-and-user-content.md
 
 ### Q45 (expert)
 What is review gating?
 
 Expected: Asking only happy customers; forbidden.
 
-File: reviews-ugc.md
+File: reviews-and-user-content.md
 
 ### Q46 (expert)
 State the UAE e-commerce market sizes quoted.

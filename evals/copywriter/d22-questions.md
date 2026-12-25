@@ -24,10 +24,10 @@ Expected: poor information scent; screen-reader users hear a list of
 File: frameworks/headlines-hooks-ctas.md Methods 6
 
 ### Q3 (selection)
-A clever pun line is proposed for a search ad and for a billboard.
+A clever pun line is proposed for a search ad and for a social still.
 Which is right where, and why?
 
-Expected: billboard, where the visual explains and recall matters; not
+Expected: social still, where the visual explains and recall matters; not
   the search ad, where microcontent is read alone and must be plain.
 
 File: frameworks/headlines-hooks-ctas.md Choosing
@@ -52,11 +52,11 @@ Expected: when the actor is irrelevant or the object is the focus
 File: frameworks/editing-passes.md Methods 3
 
 ### Q6 (expert, selection)
-You have a caption of 12 words and a six-page brochure. How many
+You have a caption of 12 words and a six-page website. How many
 passes does each get and which?
 
 Expected: caption: structure and proof, one read aloud (two passes);
-  brochure: all five in order, structure first.
+  website: all five in order, structure first.
 
 File: frameworks/editing-passes.md Choosing
 

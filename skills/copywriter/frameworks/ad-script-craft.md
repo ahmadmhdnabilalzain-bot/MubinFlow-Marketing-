@@ -72,8 +72,8 @@ Sort every claim before the hook is written [G]:
 - No "best in the UAE", no "number one", no guarantee, no claim of
   approval by any regulator [K].
 - A before-and-after, a quote or a customer's face needs the written
-  consent on file first. A "personal result" in a UGC script is the
-  creator's own and true, with a time frame [R].
+  consent on file first. A "personal result" in a customer-story script is the
+  creator's own and true, with a time frame [judgment].
 
 ## 4. The hook (landed by 2 seconds)
 
@@ -85,7 +85,7 @@ Director's table. A hook is two things at once, and they must differ [G]:
 - the **visual** (what is shown, a different thing from the words);
 - the **on-screen text**, 4 to 6 words, that says something else again
   [G]. On a feed many people watch with the sound off, so the picture and
-  the text must carry the idea alone [R][B].
+  the text must carry the idea alone [B].
 
 **Call-outs** that name the person fast [G]: place plus trade label
 ("Sharjah landlords"), a yes-question ("Is your AC still dripping?"),
@@ -106,12 +106,12 @@ surprising result, or no words at all (a picture the viewer reads).
 **Count.** Write many hooks per concept (the
 [bank](hook-starter-bank.md) is the starting point), cut to the
 [count rule](verbal-hooks-retention.md), and write **three intros on one
-body**: H1, H2, H3 on a body that does not change [G][Z][R]. A hook that
+body**: H1, H2, H3 on a body that does not change [G][Z]. A hook that
 does not fit the body's first line is a lie of the opening; fix the
 hook, not the body.
 
 Never begin with the logo, a greeting or the brand's story: the viewer
-has not been won yet [X][R][K].
+has not been won yet [X][K].
 
 ## 5. The lead and the stakes
 
@@ -142,14 +142,14 @@ Length rule [G]:
 
 Order the points: **second best first, best next, then the rest** [G].
 Bring the product in late, as the obvious next step, not as the
-opening [G][R]. Problem, solution, proof and action are still the
+opening [G]. Problem, solution, proof and action are still the
 backbone for a 30-second film [B][K][X]; the loop is how you keep a
 viewer in it.
 
 For a creator-to-camera piece, write **beats, not a monologue**: first
 reaction, why I tried it, the demonstration, the honest result, the
 recommendation [V]. Lock the structure and the key messages; leave the
-exact wording to the creator [R].
+exact wording to the creator [judgment].
 
 ## 7. The call to action
 
@@ -161,7 +161,7 @@ exact wording to the creator [R].
   same picture. An unexpected form or sales call breaks the promise the
   ad made [N][G].
 - A soft ask suits reach; a direct ask suits revenue. Fake urgency
-  ("tonight only") that is not true is out [R].
+  ("tonight only") that is not true is out [judgment].
 
 ## 8. A picture for every line
 
@@ -172,7 +172,7 @@ exact wording to the creator [R].
 - **No celebrity photos, no film stills** in a paid ad [G].
 - Change the picture often enough that the eye is never idle: a new
   shot or text change about every 5 to 8 seconds for a creator piece
-  [R], every 2 to 3 for a fast short [V].
+  [judgment], every 2 to 3 for a fast short [V].
 - Voice-over that only describes what the picture already shows wastes
   the line; say what the picture cannot [K][Z].
 - For a generated film, one line per shot, four to eight seconds a
@@ -186,7 +186,7 @@ exact wording to the creator [R].
   once, with a timer, before it goes anywhere [G][B][K][X].
 - Cut filler and stock openers ("in today's fast world", "we are
   excited") [Z]. Write for the creator's own speech; if it sounds like
-  copy, it is rewritten [R].
+  copy, it is rewritten [judgment].
 - **Arabic** (craft only; the Arabic text itself is held to the Arabic
   gate): write the Arabic script as an original, not a word-for-word
   translation, in formal MSA unless the client asked for a dialect, and
@@ -255,7 +255,6 @@ time). Mostly questions; the caller listens.
 
 - `[G]` owner-supplied guide, 2026-12-21
 - `[B]` https://truscribe.com/feeds/blog/writing-script-commercial
-- `[R]` https://www.retiplex.com/blog/ugc-ad-script-guide
 - `[N]` https://anubhavbhatt.com/blog/how-to-write-an-ad-script/
 - `[V]` https://creativeclaw.co/blog/video-scripts-examples/
 - `[Z]` https://zeely.ai/blog/how-to-write-ad-scripts-that-convert/

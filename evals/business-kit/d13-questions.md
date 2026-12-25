@@ -53,21 +53,21 @@ Level: senior. Selection: a firm that only emails. Print background or DOCX?
 
 Expected: DOCX alone.
 
-File: playbooks/make-the-stationery.md
+File: playbooks/make-the-letterhead.md
 
 ### Q14
 Level: expert. What edge must desktop printers keep clear?
 
 Expected: 5 mm unprinted.
 
-File: playbooks/make-the-stationery.md
+File: playbooks/make-the-letterhead.md
 
 ### Q15
 Level: basic. How much of a letterhead page stays clear?
 
 Expected: At least 60 per cent.
 
-File: playbooks/make-the-stationery.md
+File: playbooks/make-the-letterhead.md
 
 ### Q19
 Level: senior. Selection: a bilingual room. One deck or two?
@@ -134,9 +134,11 @@ Expected: Artwork only, no legal effect.
 File: playbooks/make-the-stamp-artwork.md
 
 ### Q34
-Level: senior. Selection: a stitched booklet over 16 pages. Which sum matters?
+Level: senior. Selection: a 340-byte vCard and a 14 mm card QR.
+What goes in the code?
 
-Expected: Creep; a perfect-bound book needs spine width instead.
+Expected: A short link; the vCard is version 14 with 0.19 mm modules and
+never fits a card, so it sits behind the link.
 
 File: frameworks/print-arithmetic.md
 

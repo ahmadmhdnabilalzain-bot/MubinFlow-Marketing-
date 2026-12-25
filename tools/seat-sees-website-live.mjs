@@ -12,6 +12,8 @@ import path from 'node:path';
 import { buildMaker } from './lib/website-build-maker.mjs';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
+import { OPUS }
+  from './lib/claude-pair.mjs';
 
 const repo = path.resolve(import.meta.dirname, '..');
 const out = path.resolve(process.argv[2]
@@ -37,7 +39,7 @@ const ask = async (r) => {
       /## segment (\S+)/g)].map((m) => ({ segment: m[1],
       reason: 'recorded only: the review is held by the owner' }));
     return { text: JSON.stringify({ adjustments: [], checked }),
-      model: 'claude-opus-5-6', costUsd: 0 };
+      model: OPUS, costUsd: 0 };
   }
   const a = await claudeAsk(r);
   seen.push({ step: 'draft', model: a.model, costUsd: a.costUsd,

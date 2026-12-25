@@ -110,7 +110,7 @@ customer-service.md.
 ### Q23 What may a seller never do to get an Amazon.ae review?
 Compensate for it (payments, refunds, discounts, products, gift cards,
 warranties or services); asking for an honest review is allowed. File:
-reviews-ugc.md.
+reviews-and-user-content.md.
 
 ### Q24
 

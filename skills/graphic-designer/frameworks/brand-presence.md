@@ -65,8 +65,6 @@ platforms [judgment]. Overlay zones and exact sizes: `platform-specs`.
   brand.
 - Store listings and product pages: the product leads (product
   interface framework); the logo sits where the store puts it.
-- Events, exhibition and signage: Present or Dominant, sized to the
-  distance (screens framework).
 - Partner, retailer and co-branded placements: follow the partner's
   rules for logo ratio and clear space; ask the Creative Director.
 - Regulated sectors: the licence line, the approval reference and the

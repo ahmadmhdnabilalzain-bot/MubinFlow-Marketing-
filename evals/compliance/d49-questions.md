@@ -83,30 +83,12 @@ Expected: Moving content over five seconds needs a pause, stop or hide control
 
 File: digital-accessibility.md
 
-### Q10 (expert)
-Why can a talent agency not apply for its creators' permits?
-
-Expected: The permit goes to a natural person holding a sole-establishment
-  licence; a company or multi-shareholder licence does not qualify; a visitor
-  registers through an NMA-approved agency.
-
-File: advertiser-and-creator-permits.md
-
 ### Q11 (selection)
 Founder posts about own company on a personal account; then also promotes
 another brand. What changes?
 
 Expected: Own-business promotion fits the exemption; the other brand is
   outside it, so permit, label and brief rules apply.
-
-File: advertiser-and-creator-permits.md
-
-### Q12 (expert selection)
-A creator's permit expires inside a paid whitelisting window. What was missed?
-
-Expected: Check 3: the permit validity must cover the whole campaign and the
-  whitelisting period, with the end date in the contract; lapse is 30 days
-  after expiry.
 
 File: advertiser-and-creator-permits.md
 

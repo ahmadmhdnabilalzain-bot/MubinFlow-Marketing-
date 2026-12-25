@@ -29,7 +29,7 @@ export function folders() {
     return path.join(d, n);
   };
   return { MARKETING_ORDERS_DIR: dir("orders"), MF_JOBS_ROOT: dir("jobs"),
-    MARKETING_SOCIAL_MODEL: "claude-sonnet-5-6",
+    MARKETING_SOCIAL: "on",
     MARKETING_SOCIAL_DIR: dir("social"),
     MARKETING_SEARCH_OUT: dir("search"),
     MARKETING_BUILDS_DIR: dir("builds") };
@@ -79,6 +79,7 @@ const ads = async (w: Paying) => {
     .save(CLIENT, w.order, { platforms: [{ platform: "meta",
       adAccount: null }], goal: "enquiries", emirates: ["dubai"],
     languages: ["english"], monthlyAdBudgetAed: 3000, tier: null,
+    accounts: { "meta-page": "yes" },
     destination: { kind: "instant-form", pageId: "100200300",
       formId: "400500600", link: "https://demo.example/enquire" } });
   expect(saved).toMatchObject({ ok: true });

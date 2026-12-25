@@ -44,4 +44,4 @@ Ramadan pack with a new colour, a new typeface, a crescent in place
 of its logo shape, English-only front, and a supermarket tile that
 differs from the pack. Brand recognition tests at 62 per cent for the
 current orange pack. Task: judge and advise (distinctive assets,
-shelf, languages, retail-media consistency).
+shelf, languages, marketplace consistency).

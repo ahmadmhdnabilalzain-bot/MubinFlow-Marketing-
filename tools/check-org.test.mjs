@@ -50,16 +50,13 @@ const POLICY = {
 };
 const SERVICES = { services: ['always', 'organic-social', 'paid',
   'paid-social', 'paid-search', 'search-optimisation', 'search-keywords',
-  'email-and-messaging', 'conversion', 'website', 'agency-only',
-  'logo-identity', 'standalone'].map(
-  (id) => ({ id, available: id !== 'agency-only',
+  'website', 'logo-identity'].map(
+  (id) => ({ id, available: id !== 'search-keywords',
     ...(id === 'always' ? { artifacts: ['plan'] }
       : { artifacts: [], partOf: 'always' }) })),
-  routes: ['marketing', 'website', 'logo', 'profile', 'content', 'ugc',
-    'scheduling', 'campaigns', 'all-in-one',
-    'all-in-one-plus-rework'].map((id) => ({
+  routes: ['marketing', 'website', 'logo'].map((id) => ({
     id, name: id, available: false, pendingLead: 'boss', rounds: 1,
-    services: id === 'marketing' ? ['always'] : ['always', 'standalone'],
+    services: id === 'marketing' ? ['always'] : ['always', 'website'],
     skips: [], conditional: [], roles: { producers: {}, signers: {} } })) };
 const doc = { artifact: 'plan', when: 'always' };
 const shot = (o = {}) => ({ person: 'client', verb: 'release',
@@ -89,7 +86,6 @@ const PRODUCT = {
       after: 'terms', starts: 'after-charge', refund: 'none' }),
     concepts: shot({ verb: 'confirm' }),
     handover: shot({ actions: ['launch'] }),
-    status: { person: 'client', gesture: 'Read.', shows: ['plan'] },
   } };
 const PACKS = { worker: { templates: ['plan'] }, boss: { templates: [] } };
 

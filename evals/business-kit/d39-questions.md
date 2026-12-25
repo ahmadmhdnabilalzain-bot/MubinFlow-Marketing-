@@ -35,13 +35,6 @@ Expected: The sheet shifts in the cut, so about 6 mm is common.
 
 File: playbooks/hand-off-to-print.md
 
-### Q5
-Level: basic. What does an A4 folded once become and what envelope fits?
-
-Expected: A5, which fits a C5 envelope.
-
-File: playbooks/hand-off-to-print.md
-
 ### Q6
 Level: senior. Selection: file built to trim only. What happens and what do
 you do?
@@ -51,26 +44,12 @@ Expected: A white edge can show after cutting; rebuild with bleed rather than
 
 File: playbooks/hand-off-to-print.md
 
-### Q7
-Level: basic. How big is a compliments slip relative to A4?
-
-Expected: One third of A4.
-
-File: playbooks/make-the-stationery.md
-
-### Q8
-Level: senior. Why fold a dummy for a windowed envelope?
-
-Expected: The address block must line up with the window when folded.
-
-File: playbooks/make-the-stationery.md
-
 ### Q9
 Level: expert. Why keep letterhead text off the outer 10 mm?
 
 Expected: Desktop printers cannot print there when the client prints in house.
 
-File: playbooks/make-the-stationery.md
+File: playbooks/make-the-letterhead.md
 
 ### Q15
 Level: senior. Selection: which kit file to open when a sector is not in the

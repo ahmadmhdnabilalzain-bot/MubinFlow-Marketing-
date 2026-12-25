@@ -1,30 +1,41 @@
 # Handover
 
-Updated: 2026-12-25T03:12Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T06:13Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5df, 25 Dec 00:36Z)
+## THE ORDER IN FORCE NOW (5db to 5dl, 25 Dec, the owner asleep)
 
-One thing at a time, confirmed facts only, "done" only after the lead's own
-proof; he asked for more sub-sessions for speed (01:40Z).
-- THE 23 AGENTS (5de). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23` joins
-  39f3a6b9 + docs, records, reviews, packfix 2a63d234; 18 red; 5dh.
-  Reviews: code 2ehDAU9eN2GumQaRnf, proof test 2fJsWnxv1b2qqWE2mW (owns
-  gone-names), guides 2gWqNddtE8CPqP3A4U.
-- THE CLOSED LOOP (5df). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-  2e184c9d holds c-l, 71 red (list asked, J I P mend); rest next. Branches
-  w-talks-a to -n, -p, -q, -s, -t ("Closed loop · X"); K, L: open talk,
-  any agent any matter; reader R proves the list. Old way deleted and shut
-  at run time; regenerate agents/ at the join (talk_close). His order
-  02:22Z: finish, PROVE it to him, then merge, then his next step. Proof:
-  each kind broken on purpose, hard cases, old way refused. NO SERVICE run.
-- THEN: the lead reviews and joins both, clears this file of the eight
-  names, deletes the briefs, makes PR 69 green, proves it to him on that
-  version, merges ("merge it"), checks `main`, sends him the new chart.
+Four tasks for the night, then STOP and wait for his fifth. One to three:
+proof, merge, the same proof on `main`; then four. No service is run.
+NO ONE runs host-prod/tests/six-orders.test.ts: it starts the REAL model
+client in a cloud session (about 25 runs tonight, told him; Q mends and
+counts: 2fvRRW9QgeY1ubgwwe, `w-talks-q2`). Not on main.
+1. THE 23 AGENTS (5de, 5dh). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23`
+   2f11b2fa (three reviews in), whole run going. Main 918e661a94 was green
+   in all tests: a red of ours is ours. No agent: verification/org-23.
+2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
+   4746f476. RULE: code writes no words for an agent; missing = refused.
+   To join: c2 d647f312 (engine part, C goes on), b2 25ed710a, l 21ac0874,
+   then d2, e, f, k, j2 (open faults of the tools review), n2 (the apps/web
+   build is BROKEN at 4746f476: tsx in tools/lib/talks.mjs), q2; `npm run
+   build` must pass; then FROZEN. Tools reviewer reads the unread callers.
+   Red list: H, docs/verification/loop-reds.md. P recounts on the join.
+3. FIVE SERVICES (5di to 5dk): joined on `w-services-only-five` bf0e05ff
+   (2gAiQEg8oUhH1EZipz, tools and org reds); packages and apps reds and
+   landing-page-build out: 2dcDznHVwUcBBfXqFQ `w-services-reds`. To join:
+   review-clear c841079c, ads (builds an upload for the client's ad
+   picture, refused before payment without), packages 65c8e165 (tests and
+   a scrub of packaging, signs, menus in the packs going on).
+4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
+JOIN: 2f4mwkwaPS2J9Z1aG4, 1 with 2 at 959d6d74 `w-join-23-loops`, then the
+frozen loops, then services; the eight names out of this file; done briefs
+deleted; PR 69 green; proof. TELL HIM: call costs; Arabic held: ads,
+service chats, social start, logo, brand guide; HIS DECISION: do we make
+ad pictures; main's older faults: picture-machine image, social calendar.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
@@ -32,7 +43,7 @@ All below is saved and idle. Next was the Insurance Brokers page (5da).
 - BASE for everybody: shape 14a0964ad (folders, MAP.md, keeper of the
   blacklist 2h6vEg2TPHVr8PMwfr) and entry check 90778deaa
   (2frjvC9Vsj5nDnysax): being made one hash. List of pages, tried, read,
-  used: `node tools/clean-pool-entry.mjs list`. "used" is 0 everywhere.
+  used: `node tools/clean-pool-entry.mjs list`.
 - GUIDES (brief w-clean-pool-making), branches claude/w-make-*:
   ACCEPTED: speed 46b5d1f41, materials and fonts 067b39a76, motion
   6b9b79259 (last points), toolkit 877a2a964 (three page moments owed).
@@ -50,11 +61,9 @@ All below is saved and idle. Next was the Insurance Brokers page (5da).
   w-open-talk, w-clear-out, w-ban-attack; font 2fcmHqKT2ComYMwMTz.
 - ASKED HIM 23:41Z, no answer yet: Nano Banana 3 test pictures under 5
   dollars to prove the guide (5cm against 5cs). Never assume yes.
-- TRIAL JOIN 2hFUgCaqgBywcKBgrd takes the reviewed branches in order.
 Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
 3D IS MADE meanwhile (5cm), and later none without its filed reason.
-PAUSED: walk-in, own-site-go, site-rehearsal-2, practice-clients,
-marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
+Claude is Sonnet 5.6 and Opus 5.6 only
 (5bm), account manager Sonnet (5bn). Nothing goes live before his yes.
 
 ## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cy)
@@ -69,11 +78,9 @@ marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
   has put it beside it and found it equal (5cc). He gave the movement:
   tilt with the pointer, unfold on arrival, hover focus, then walk in
   (5cd).
-- Rule check by meaning, every mend for every client (5br). After the
-  pick agents finish alone (5bu); real material before concepts (5bv);
-  interview worked out per client (5bw), an open conversation without
-  stages (5by); practice clients before real ones (5bx); a chat is never
-  silent, reset or lost (5bz).
+- Rule check by meaning (5br); agents finish alone after the pick (5bu);
+  real material before concepts (5bv); an open interview (5bw, 5by);
+  practice clients first (5bx); a chat is never silent or lost (5bz).
 - Every selling price is 0 = not set yet; no figure, zero or "free" is
   ever stated (5ca). He names prices when the builds give real costs.
 - A product is shown by its strongest screen, examples from several
@@ -84,8 +91,7 @@ marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
   the Brokers code still parks Arabic: told to him twice; settle before
   that page is public.
 
-TO ASK HIM with the prices: a social piece after its free round; working
-days promised for website, logo, search work, films (social: 4xa, 4xb).
+TO ASK HIM with the prices: a post after its free round; working days.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
@@ -94,8 +100,7 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
    (its open points: missed-kinds-part4.md, one code unit after main), 5
    d5d18fc1e, 6 10465851a, 7 3c1ab383b,
    8 894a87afb, 9 de131c248 (its last hunt NOT accepted as read),
-   hunt-visuals 76de35682, hunt-service 96be34712. A whole read found 28
-   real faults a search had passed over: only whole reading counts.
+   hunt-visuals 76de35682, hunt-service 96be34712.
 2. FIXES IN CODE
    - REASON BEFORE ANYTHING (5cm): 2eG5Jz2iZ6zhX7rJVt `w-strategy-first`
      085cc15ab: strategy, plan, scenario, words, judge in social, ads,
@@ -125,21 +130,16 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
 
 ## Code
 
-- PR 69: the reds of 80272883d (cards and replacements of 5cu) are mended
-  in the push that carries 5cv to 5cy. Merge when green (4bb).
 - WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
   the trial join carries them in order; w-strategy-first 085cc15ab7 (holds
   picture-direction), w-code-backgrounds 663b4eb520, w-live-chat e8bdda9a5,
   hunt-visuals 76de35682, hunt-service 96be34712, the readers above, and
   the reviewed branches.
-- LATER UNIT: design families out (docs/briefs/w-families-out.md on
-  w-code-backgrounds), after social has its clean pool.
 - UNIT TO START after main: packages/site-deploy still publishes a client's
   site; we never host (4qt), guidance only. Our own site's part stays.
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
   running check. Wait for END in the regen log before a commit.
-- OPEN: adsListen, adsCommerce joined nowhere; a film's music.
-- Never join `claude/w-measured-costs`. 62 source entries stay unverified.
+- Never join `claude/w-measured-costs`. OPEN: adsListen, a film's music.
 
 ## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
 

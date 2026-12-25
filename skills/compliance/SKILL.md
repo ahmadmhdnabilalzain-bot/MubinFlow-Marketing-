@@ -3,7 +3,7 @@ name: compliance
 description: >-
   Shared UAE marketing-compliance pack. Load before publishing,
   advertising, messaging or handling client data. Covers who regulates
-  media and advertising (NMA), creator and influencer permits and #ad
+  media and advertising (NMA), advertiser permits and #ad
   disclosure, children and under-18 data, personal data, SMS and email
   consent, consumer claims, sector rules (health, property, finance,
   food, education), promotions, IP and likeness, flags, emblems and
@@ -27,10 +27,11 @@ Find the client's words, open that file first, then the pre-flight check.
 
 - "a child", "under 18", "15-year-old", "parental consent", "age
   gate": [children's data](children-data.md).
-- "influencer", "creator", "#ad", "paid partnership", "gifted
-  product", "sponsored": [sponsored, opinion, demonstration,
-  factual](content-types-and-disclosure.md), then
-  [creator permits](advertiser-and-creator-permits.md).
+- "#ad", "paid partnership", "gifted product", "sponsored": [sponsored,
+  opinion, demonstration, factual](content-types-and-disclosure.md), then
+  [advertiser permits](advertiser-and-creator-permits.md).
+- "influencer", "creator": We book no influencers; a client's own booking is
+  the client's.
 - "who regulates", "Media Council", "NMA", "which law": [map of
   regulators](map-of-regulators.md) (settled wording at its top).
 - "VAT return", "due date", "invoice from Meta or Google",
@@ -101,7 +102,7 @@ The legal map:
   drafting any public content, advert or video, or when a claim, a
   regulator's wording or a disputed element needs a decision.
 - [Advertiser and creator permits](advertiser-and-creator-permits.md):
-  read when paying or briefing an influencer or creator.
+  read when a client or its staff post promotional content.
 - [Consumer protection](consumer-protection.md): read when writing
   prices, offers, discounts, guarantees or claims.
 - [Free, delivery and dated claims](free-delivery-and-dated-claims.md):

@@ -131,5 +131,5 @@ with a narrow tolerance needs the offset card as the reference.
   orange is outside the gamut; not a soft proof alone.
 - A 300-copy letterhead run with a photograph: CMYK, digital contract
   proof. Not spot inks: no brand-critical flat colour.
-- Sixty embroidered polos in dark green: a physical thread swatch
-  against the Pantone chip. Not an on-screen thread preview.
+- A stamp ink in dark green: a physical swatch against the Pantone
+  chip. Why not an on-screen preview: stamp ink spreads and darkens.

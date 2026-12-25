@@ -23,6 +23,7 @@ const CLIENT = "demo-bakery", ORDER = "o1";
 const FIELDS = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english"],
   monthlyAdBudgetAed: 3000, tier: null,
+  accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
 const INBOUND = { id: "m1", platform: "meta" as const, kind: "comment" as

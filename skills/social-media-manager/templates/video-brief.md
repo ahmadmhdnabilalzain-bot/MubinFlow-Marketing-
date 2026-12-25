@@ -17,7 +17,7 @@ the end card with its start time. Model:
 [Sahaab brief](../examples/video-brief-sahaab.md). The video sheet fields
 (sheet A motion graphics, sheet B live-action or cinematic; a mixed film
 gets both) live in `docs/standards/video-sheets.md`
-(4oy, 4oz) and are not copied here. UGC is held (4so).
+(4oy, 4oz) and are not copied here.
 
 ```
 # Video brief (`video-brief`)

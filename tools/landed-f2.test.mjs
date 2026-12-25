@@ -69,13 +69,12 @@ test('runs are stated and paid tools are marked for the owner', () => {
 
 test('the script has two tests per command and runs', () => {
   const t = read(`${PACK}/scripts/print-checks.test.mjs`);
-  for (const cmd of ['fit', 'spine', 'tac', 'grain', 'stitch']) {
+  for (const cmd of ['fit', 'tac', 'grain']) {
     const n = (t.match(new RegExp(`test\\('${cmd}:`, 'g')) || []).length;
     assert.ok(n >= 2, `${cmd} has ${n} tests`);
   }
   assert.equal(run(['fit', '320', '450', '90', '50', '--bleed', '3',
     '--margin', '5']).count, 21);
-  assert.equal(run(['spine', '96', '110']).spineMm, 5.28);
 });
 
 test('questions: 25 or more, a third expert, six selection', () => {
@@ -108,7 +107,6 @@ test('the craft map marks the unit topics held', () => {
     assert.ok(map.includes(`library/f2/${n}.md`), `map names ${n}`);
   }
   assert.match(map, /Paper stocks, weights and grain: held/);
-  assert.match(map, /Promotional products and gifts: held/);
 });
 
 test('no file leaves a named client or a compliance claim', () => {

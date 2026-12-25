@@ -12,3 +12,13 @@ Open, for the authors of the clear-out
 - five-services test red, and does not look for those or for ugc/talent
 
 Not proven: host-prod and web suites, journeys, a live run.
+
+Second pass, same day. Built: a request outside the five services gets
+one plain sentence, records nothing, uses no round; a real change in the
+same words goes on (apps/web/tests/review-services-scope.test.ts, red
+then 7 of 7 with the change guard's). No live model run.
+
+host-prod, in four parts, six-orders skipped: 10 failures in
+review-profile-seats and walk, the same without the change above.
+Tool tests: more failures than on w-org-23; open for the authors.
+Web suite: stopped at its time limit, not proven.

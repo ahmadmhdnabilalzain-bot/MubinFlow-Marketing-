@@ -112,5 +112,5 @@ outstanding words. File: library/l8/award-jury-copy.md.
 ### QL47 [expert]: what separates an op-ed byline from a polished
 corporate article under a personal name?
 The op-ed holds a position the person can defend and has read; the
-corporate article spends the executive's credibility on a brochure.
+corporate article spends the executive's credibility on sales copy.
 File: library/l8/ghostwriting.md.

@@ -16,7 +16,7 @@ Continues [formats 1 to 11](ad-format-library.md).
     ground. Make: write ten headlines of seven words or fewer, test the
     best
     three. Cheap and fast, so it is the first angle test.
-15. **News or billboard mock-up.** A headline placed on a billboard,
+15. **News or street-poster mock-up.** A headline placed on a street poster,
     magazine or shelf scene. Flag: a mock-up must not pass as real
     news or a real outlet; label it or avoid it
     ([rejections](ad-rejections.md)).

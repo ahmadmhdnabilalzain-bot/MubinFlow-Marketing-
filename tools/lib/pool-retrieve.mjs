@@ -156,13 +156,20 @@ function fileScore(f, q, own, kind, wt, root) {
   // the role's own pack is always read: its titles may not say it
   if (n === 0 && !own.has(packOf(f.path))) return 0;
   if (q.excluded.some((w) => hits(f.path.toLowerCase(), w))) return 0;
-  return n + bonusOf(f, own, kind);
+  return n + bonusOf(f, own, kind, q.terms);
 }
 
-/** What a file's place adds, whatever the task says. */
-function bonusOf(f, own, kind) {
+// the film editor owns the sound pack too: its pages get the own-pack
+// weight only for a task that speaks of sound, or they crowd out picture
+const SOUND = /sound|audio|voice|music|loud|sonic|duck|mix/;
+const ownWeight = (f, own, terms) => (!own.has(packOf(f.path))
+  || (packOf(f.path) === "sound-design" && !terms.some((w) => SOUND.test(w)))
+  ? 0 : 14);
+
+/** What a file's place adds. */
+function bonusOf(f, own, kind, terms) {
   const k = f.services?.length ?? 6;
-  return (own.has(packOf(f.path)) ? 14 : 0) + (k <= 1 ? 5 : k <= 3 ? 3 : 0)
+  return ownWeight(f, own, terms) + (k <= 1 ? 5 : k <= 3 ? 3 : 0)
     + (DIRS[kind]?.test(f.path) ? 6 : 0);
 }
 
@@ -242,7 +249,7 @@ export function retrieve(o) {
   const need = q.terms.length > 2 ? 2 : 1;
   const all = ranked.flatMap(({ f, s }) => passagesOf(
     pageOf(root, f.path)).map((p) => scorePassage(p, f, s, q,
-    need, wt, bonusOf(f, own, kind)))).filter(Boolean)
+    need, wt, bonusOf(f, own, kind, q.terms)))).filter(Boolean)
     .sort((a, b) => b.score - a.score);
   // the floor judges what the task's words found, not where the file sits
   const floor = Math.max(...all.map((p) => p.ev), 0) / 3;

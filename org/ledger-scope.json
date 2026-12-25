@@ -1503,22 +1503,6 @@
    "Lead clients who are not marketers: propose the formats yourself",
    "instead of asking them to choose."
   ],
-  "4fz": [
-   "Ask whether the client needs real footage or photos and has them;",
-   "offer no shoot until enough talent is registered."
-  ],
-  "4ga": [
-   "Run UGC through real creators reviewing the product on camera,",
-   "from the creator sign-up with their prices."
-  ],
-  "4gb": [
-   "Keep creator and client talking in the app's chat only; for a",
-   "service business the creator books a visit."
-  ],
-  "4gc": [
-   "Treat photographers and videographers like UGC creators: sign-up,",
-   "prices asked, samples by category."
-  ],
   "4gh": [
    "Use the client's trade licence only to issue the invoice, never to",
    "reject a request."
@@ -1555,10 +1539,6 @@
   "4hn": [
    "Keep ad spend a separate budget, never part of our prices; ask the",
    "client for it and use it only after they connect."
-  ],
-  "4hp": [
-   "Add 20% to whatever outside talent charges: creators,",
-   "photographers, videographers."
   ],
   "4hq": [
    "Run paid ads management as one service, daily comment and DM",
@@ -1734,10 +1714,6 @@
   "4no": [
    "Give no credits or refunds on any service. Rounds of changes are as",
    "4qr and 5ba set them."
-  ],
-  "4nq": [
-   "Let a UGC client post one open request with criteria; release",
-   "payment only on approval, else reverse it."
   ],
   "4nr": [
    "Offer no cheap entry plan (USD 99 a month social offers): sell per",
@@ -1964,10 +1940,6 @@
    "Offer no edit-any-time-in-an-app feature and no studio brief or",
    "studio meetings; never promise either."
   ],
-  "4wc": [
-   "Take no client order for UGC, influencer or shoot work until",
-   "enough talent is registered; talent may sign up now."
-  ],
   "4oh": [
    "Make and judge every piece on all a creative director weighs: hook and",
    "big idea, arc, copy, story and look."
@@ -2052,9 +2024,9 @@
    "statics, carousels, motion and cinematic reels (3 and 6 of each)."
   ],
   "5dk": [
-   "Paid ads cover Meta (Facebook and Instagram), TikTok, Snapchat,",
-   "LinkedIn, X, Reddit, and Google with YouTube, each campaign built",
-   "paused. No Pinterest."
+   "Paid ads cover Meta (Facebook, Instagram), TikTok, Snapchat,",
+   "LinkedIn, X, Reddit and Google with YouTube, each campaign built",
+   "paused. No Pinterest ads."
   ],
   "4wy": [
    "The logo service makes no names, brand strategy, packaging or",
@@ -2659,74 +2631,6 @@
    [
     "Know the property advertising permit process and ask the client",
     "for the right documents before any property ad."
-   ]
-  ],
-  "4fz": [
-   [
-    "Without real footage, make the content from what the client has",
-    "(website, menu, photos)."
-   ],
-   [
-    "Think as a real marketing agency would for every such case."
-   ],
-   [
-    "When shoots open, a shoot is charged as stated on top of the",
-    "package, not x 5."
-   ]
-  ],
-  "4ga": [
-   [
-    "Let a UGC client choose creators by follower band, nationality",
-    "and language; the price shown follows the band."
-   ],
-   [
-    "Creators sign up with their social accounts, prices for every",
-    "option (a 30-second review reel, a story only, and so on) and age."
-   ],
-   [
-    "They also give nationality, availability, postal address (the",
-    "client ships the product to them) and IBAN."
-   ],
-   [
-    "UGC follower bands: 1,000-5,000, 5,000-10,000, 10,000-20,000,",
-    "20,000-50,000, 50,000-100,000 and up; a client ticking UGC also",
-    "chooses by nationality."
-   ]
-  ],
-  "4gb": [
-   [
-    "Send every creator the agency's standard UGC brief (dress, set-up,",
-    "how to shoot)."
-   ],
-   [
-    "Pay a creator only after the content is posted and verified; no",
-    "advance. No reply in 3 working days: refund the client in full."
-   ],
-   [
-    "When the client sells a service, such as a clinic, not a product,",
-    "nothing is shipped."
-   ],
-   [
-    "Creators sign up for clips of up to one minute, not a fixed 30",
-    "seconds."
-   ]
-  ],
-  "4gc": [
-   [
-    "Let clients see each shooter's samples by category and choose;",
-    "then the UGC procedure follows."
-   ],
-   [
-    "An agent asks each shooter every question needed to know their",
-    "prices for any client request."
-   ],
-   [
-    "The agency's margin on a shoot is a fixed 20% of the shooter's own",
-    "price."
-   ],
-   [
-    "The fixed AED 2,000 and 4,000 shoot prices stay only as the",
-    "agent's sanity check on a quote."
    ]
   ],
   "4gx": [
@@ -4205,7 +4109,7 @@
   "4ud": "replaced by 4zm; video watching carded as 4or",
   "4ue": "rival-comparison exceptions, carded as 4so",
   "4vu": "a method on trial for concepts; 4yg holds",
-  "4rw": "replaced by 4vi",
+  "4rw": "replaced by 5di",
   "4wn": "replaced by 5dj",
   "3a": "a lead's build call on the module or its packs, held in code",
   "3b": "a lead's build call on the module or its packs, held in code",
@@ -4286,6 +4190,13 @@
   "5cf": "our own app: a later job of its own, carried by the lead",
   "5ce": "our own example screens: the lead carries it to their maker",
   "5ci": "our own app screenshots: the lead carries it to their makers",
-  "5cj": "one order, our own site: the lead carries it to its writer"
+  "5cj": "one order, our own site: the lead carries it to its writer",
+  "4ga": "replaced by 5di",
+  "4gb": "replaced by 5di",
+  "4gc": "replaced by 5di",
+  "4hp": "replaced by 5di",
+  "4nq": "replaced by 5di",
+  "4wc": "replaced by 5di",
+  "4fz": "replaced by 5di"
  }
 }

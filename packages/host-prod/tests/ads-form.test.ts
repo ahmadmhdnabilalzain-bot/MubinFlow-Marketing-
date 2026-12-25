@@ -12,6 +12,7 @@ const FIELDS = {
   goal: "enquiries", emirates: ["dubai", "sharjah"],
   languages: ["english", "emirati-arabic"],
   monthlyAdBudgetAed: 6000, tier: null,
+  accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
 const GOOGLE = { platform: "google", adAccount: null };

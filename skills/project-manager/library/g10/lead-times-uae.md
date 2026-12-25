@@ -52,9 +52,8 @@ What the sources also say, to plan around:
 - A Ras Al Khaimah road permit is renewed yearly or the board is
   removed after expiry.
 
-Items with no published time (Dubai outdoor advertising permission
-under the 2020 decree, Dubai event permits, Sharjah and the other
-emirates' sites): write "ask the media owner or organiser, in
+Items with no published time (for
+example a permit with no stated time): write "ask the authority, in
 writing" in the plan as a dated task, and book no date until the answer
 arrives. A figure from a trade site or a supplier is a [judgment], not a
 lead time; mark it so.

@@ -16,9 +16,9 @@ const read = (p) => fs.readFileSync(p, 'utf8');
 const CM = 'skills/community';
 const AM = 'skills/account-manager';
 const cmFiles = ['posts-pins-and-starters', 'comment-section-tactics',
-  'content-formats', 'creators-and-ambassadors-inside',
-  'choosing-channel-and-tool', 'filter-lists-by-platform',
-  'playbook-run-a-member-content-month', 'worked-examples'];
+  'content-formats',
+  'filter-lists-by-platform',
+  'worked-examples'];
 const amFiles = ['client-crisis-desk', 'capacity-promising',
   'client-workspace', 'choosing-by-client-type', 'choosing-report-format',
   'choosing-scope-option', 'playbook-run-a-client-crisis-desk',
@@ -36,9 +36,8 @@ test('files exist, are linked from their index and under the cap', () => {
 });
 
 test('method files carry a Choosing section', () => {
-  const methods = [...cmFiles.slice(0, 6).map((f) => `${CM}/library/m11/${f}`),
+  const methods = [...cmFiles.slice(0, 4).map((f) => `${CM}/library/m11/${f}`),
     ...amFiles.slice(0, 6).map((f) => `${AM}/library/m11/${f}`),
-    `${CM}/library/m11/playbook-run-a-member-content-month`,
     `${AM}/library/m11/playbook-run-a-client-crisis-desk`];
   for (const m of methods) {
     assert.match(read(`${m}.md`), /^## Choosing/m, m);
@@ -87,5 +86,4 @@ test('craft maps show no thin or missing topic for these lines', () => {
   assert.match(am, /Topics: 65\. Held: 65\. Thin: 0\. Missing: 0\./);
   const cm = read('docs/assessment/craft-map/community.md');
   assert.match(cm, /- Held: 70\n- Thin: 0\n- Missing: 0/);
-  assert.ok(cm.includes('library/m11/choosing-channel-and-tool.md'));
 });

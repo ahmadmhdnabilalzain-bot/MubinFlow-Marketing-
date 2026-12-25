@@ -9,7 +9,6 @@ import type { AdsCampaignPort, AdsPlatform, ServiceRecords }
 import type { ProdHost } from "./build";
 import { adsFormStore } from "./ads-form";
 import { clientAssets } from "./ads-assets";
-import { fileShape } from "./ads-shape";
 import { pgRecords } from "./kv";
 import {
   ZERNIO_WRITERS, zernioCampaignPort, type ZernioPortDeps,
@@ -45,7 +44,6 @@ Promise<Partial<Record<AdsPlatform, AdsCampaignPort>>> {
     today: () => new Date(h.time.ms() + 4 * HOUR).toISOString()
       .slice(0, 10),
     form: (order) => forms.read(order),
-    shape: fileShape(h),
     identity: async (client, order, x) => (await rec.get<
       Partial<Record<AdsPlatform, string>>>("ads-identity",
       `${client}/${order}`))?.[x],

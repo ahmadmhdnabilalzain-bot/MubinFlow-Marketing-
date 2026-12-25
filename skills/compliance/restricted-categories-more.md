@@ -155,7 +155,7 @@ Run these in order. Stop at the first "yes".
    ask the client in writing to approve each asset [judgment].
 3. Is there a prize draw or paid entry? Apply the three GCGRA tests
    [S77]; if any fails, hold the item and ask the client in writing.
-4. Does an influencer, partner or tagged account show any of these?
+4. Does a partner or tagged account show any of these?
    You are responsible for what you reshare. Drop the tag or reshare
    [S80].
 5. Is a regulator name, a licence, or "approved" claim being used in

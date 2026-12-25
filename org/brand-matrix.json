@@ -254,19 +254,6 @@
    "gap": null
   },
   {
-   "id": "social-covers",
-   "capability": "Cover and header banners, sized per network",
-   "rivals": [
-    "looka.com",
-    "brandcrowd.com"
-   ],
-   "packs": [],
-   "code": [
-    "packages/brand-kit/src/covers.ts"
-   ],
-   "gap": null
-  },
-  {
    "id": "social-post-templates",
    "visual": true,
    "capability": "Branded social post templates",
@@ -466,19 +453,6 @@
    "packs": [],
    "code": [
     "packages/business-kit/src/card-page.ts"
-   ],
-   "gap": null
-  },
-  {
-   "id": "virtual-background",
-   "capability": "Branded video-call background",
-   "rivals": [
-    "blinq.me",
-    "hihello.com"
-   ],
-   "packs": [],
-   "code": [
-    "packages/brand-kit/src/covers.ts"
    ],
    "gap": null
   },

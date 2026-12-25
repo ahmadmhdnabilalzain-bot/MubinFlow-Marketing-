@@ -175,14 +175,13 @@ one van asset, one production.
   never stock or free-library [G].
 - No celebrity photo and no film still in a paid ad [G].
 - The first frame makes sense with the sound off, and the on-screen line
-  (4 to 6 words) says a third thing, not the spoken words [G][R].
+  (4 to 6 words) says a third thing, not the spoken words [G].
 - Change the picture about every 5 to 8 seconds in a talking piece, and
-  every 2 to 3 seconds in a fast short [R][V].
+  every 2 to 3 seconds in a fast short [V].
 - Captions carry the whole speech; a super that names a benefit is not
   a caption [N].
 - The check that enforces these is in the
   [script review list](../checklists/script-review.md).
-- Sources: `[G]` owner-supplied guide, 2026-12-21; `[R]`
-  https://www.retiplex.com/blog/ugc-ad-script-guide; `[V]`
+- Sources: `[G]` owner-supplied guide, 2026-12-21;  `[V]`
   https://creativeclaw.co/blog/video-scripts-examples/; `[N]`
   https://anubhavbhatt.com/blog/how-to-write-an-ad-script/

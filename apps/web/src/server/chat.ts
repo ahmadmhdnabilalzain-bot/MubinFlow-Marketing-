@@ -17,6 +17,7 @@ import {
   type ChatPeople,
 } from "./chat-run";
 import { withUsage } from "./usage-context";
+import { chatOn } from "./chat-on";
 
 const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
   __mubinRecords?: import("@payroll/marketing-worker-service")
@@ -29,17 +30,16 @@ export function setChatPeople(p: { agent: MarketingIntakeAgent;
   slot.__mubinChat = p;
 }
 
-/** With MARKETING_CHAT_MODEL set and no people set, the runner's. */
+/** With MARKETING_CHAT on and no people set, the runner's. */
 async function people(): Promise<Partial<ChatPeople>> {
   if (slot.__mubinChat) return slot.__mubinChat;
   const standIn = chatStandIn();
   if (standIn) return (slot.__mubinChat = standIn);
-  const model = process.env.MARKETING_CHAT_MODEL;
-  if (!model) return {};
+    if (!chatOn()) return {};
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
   const { agent, reviewer, reader, looker, watch } =
-    m.runnerChatPeople(model);
+    m.runnerChatPeople();
   return (slot.__mubinChat = { agent, reviewer, reader, looker,
     watch: { read: watch.read, notify: tellSafeRoad } });
 }
@@ -105,7 +105,7 @@ async function releaseGate() {
   if (chatStandIn()) return undefined;
   const m = await loadServer<typeof import("./intake-release")>(
     "intake-release.ts");
-  return m.hostRelease(process.env.MARKETING_CHAT_MODEL ?? "");
+  return m.hostRelease();
 }
 
 export async function runChat(a: ChatAct,

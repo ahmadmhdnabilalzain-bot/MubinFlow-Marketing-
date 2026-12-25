@@ -13,19 +13,16 @@ const PACK = path.join(REPO, 'skills/account-manager');
 const read = (p) => fs.readFileSync(path.join(PACK, p), 'utf8');
 const G8 = 'library/g8/';
 const TOPICS = [
-  'gulf-meeting-protocol', 'names-and-titles', 'gifts-and-hospitality',
+  'names-and-titles', 'gifts-and-hospitality',
   'cross-cultural-teams', 'large-buyer-procurement', 'group-clients',
-  'difficult-client', 'negotiation-moves', 'present-creative',
+  'difficult-client', 'present-creative',
   'creative-brief-craft', 'vague-ask-hypothesis', 'numbers-storytelling',
-  'executive-notes', 'remote-meetings', 'industry-fluency', 'renewal',
-  'qbr', 'client-satisfaction', 'upsell-method', 'price-rise-talk',
-  'learning-loop', 'crm-log', 'chase-payment', 'invoicing-queries',
+  'executive-notes', 'industry-fluency', 'renewal', 'client-satisfaction',
+      'upsell-method',
+  'learning-loop', 'crm-log', 'invoicing-queries',
   'clause-reading', 'ai-talk-tracks',
 ];
-const EXAMPLES = ['g8-meeting-basma-family-group',
-  'g8-renewal-price-rise-tharwa', 'g8-overdue-chase-rimal',
-  'g8-qbr-daleel'];
-const ALL = [...TOPICS, ...EXAMPLES, 'qbr-template'].map((n) => `${G8}${n}.md`);
+const ALL = [...TOPICS].map((n) => `${G8}${n}.md`);
 
 test('1 every topic has a file at the bar: rule, trap, Choosing', () => {
   for (const n of TOPICS) {
@@ -39,21 +36,19 @@ test('1 every topic has a file at the bar: rule, trap, Choosing', () => {
   }
 });
 
-test('1 sources S6300 to S6329 are listed and cited', () => {
+test('1 sources of this unit are listed and cited', () => {
   const src = read('sources.md');
   const body = TOPICS.map((n) => read(`${G8}${n}.md`)).join('\n');
-  // S6323 (VAT bad-debt relief) is retired: no VAT is charged (4ru)
-  for (let id = 6300; id <= 6329; id++) {
-    if (id === 6323) continue;
+  for (const id of [6300, 6301, 6302, 6305, 6306, 6307, 6308, 6309, 6310, 6311,
+      6312, 6313, 6314, 6315, 6316, 6317, 6319, 6320, 6321, 6322, 6326, 6327,
+      6328, 6329]) {
     assert.ok(src.includes(`## S${id}\n`), `S${id} missing from sources.md`);
     assert.ok(body.includes(`[S${id}]`), `S${id} is never cited`);
   }
   assert.ok(!src.includes('## S6330'), 'unexpected source id');
 });
 
-test('2 what was run is said, and the claims match the scripts', () => {
-  const ex = read(`${G8}g8-overdue-chase-rimal.md`);
-  assert.ok(ex.includes('INV-114 AED 23100 43 days late: formal letter'));
+test('2 what was run is said, and the scripts answer as claimed', () => {
   const a = ageInvoice({ ref: 'INV-114', amount: 23100,
     issued: '2026-10-01', due: '2026-10-31' }, '2026-12-13');
   assert.equal(a.late, 43);
@@ -62,23 +57,17 @@ test('2 what was run is said, and the claims match the scripts', () => {
     issued: '2026-01-01', due: '2026-01-31' }, '2026-12-13');
   assert.equal(b.late, 316);
   assert.equal(b.step, 'counsel letter');
-  const q = read(`${G8}g8-qbr-daleel.md`);
-  assert.ok(q.includes('score=40'));
   assert.equal(npsScore([10, 9, 9, 8, 6]).score, 40);
   assert.equal(npsScore([10, 9, 8, 6, 3]).score, 0);
   assert.ok(read(`${G8}client-satisfaction.md`).includes('score of 0'));
 });
 
 test('3 a playbook per area with gate and worked examples', () => {
-  for (const n of ['difficult-client', 'qbr', 'chase-payment',
+  for (const n of ['difficult-client',
     'learning-loop', 'present-creative']) {
     const t = read(`${G8}${n}.md`);
     assert.ok(t.includes('## Steps') || t.includes('## Method'), n);
     assert.ok(/^## Quality gate/m.test(t), `${n} lacks a quality gate`);
-  }
-  for (const n of EXAMPLES) {
-    const t = read(`${G8}${n}.md`);
-    assert.ok(/Rimal|Daleel|Tharwa|Basma/.test(t), `${n} has no fixture`);
   }
 });
 

@@ -1660,30 +1660,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ga:",
-   "services": [
-    "lead"
-   ],
-   "why": "a superseded entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4gb:",
-   "services": [
-    "lead"
-   ],
-   "why": "a superseded entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4gc:",
-   "services": [
-    "lead"
-   ],
-   "why": "a superseded entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4ge:",
    "services": [
     "lead"
@@ -2065,14 +2041,6 @@
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4nq:",
-   "services": [
-    "lead"
-   ],
-   "why": "a superseded entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2561,14 +2529,6 @@
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4wc:",
-   "services": [
-    "lead"
-   ],
-   "why": "a superseded entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -7012,7 +6972,7 @@
    "byName": true
   },
   {
-   "match": "skills/ecommerce/reviews-ugc.md",
+   "match": "skills/ecommerce/reviews-and-user-content.md",
    "services": [
     "website"
    ],
@@ -9843,16 +9803,6 @@
    "match": [
     "skills/seo-specialist/playbooks/cross-functional-a",
     "lignment.md"
-   ],
-   "services": [
-    "seo-geo"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
-    "skills/seo-specialist/playbooks/digital-pr-data-st",
-    "udies.md"
    ],
    "services": [
     "seo-geo"

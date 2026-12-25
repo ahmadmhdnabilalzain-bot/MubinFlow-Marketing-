@@ -1,5 +1,7 @@
 ROLE: WORKER
 
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
+
 # W-RULE-HUNT: from each rule to every page, by meaning
 
 The line audit read every pool file whole, and still passed pages that

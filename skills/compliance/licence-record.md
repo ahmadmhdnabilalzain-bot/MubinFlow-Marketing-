@@ -204,7 +204,7 @@ Checked by / date / second check:
   an app.
 - Two-year licence, campaign evergreen: the asset expires with items
   still live.
-- A stock clip with a billboard brand visible: chain of title.
+- A stock clip with a street-poster brand visible: chain of title.
 - An AI image made on a free plan that trains on inputs: flag, replace
   if the client content was in it.
 

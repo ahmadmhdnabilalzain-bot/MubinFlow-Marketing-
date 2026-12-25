@@ -168,3 +168,12 @@ Expected: A flag under risk flags; ask once more, then treat a second
   silence as a risk flag for the account manager.
 
 File: library/l4/pulse-check.md Reading
+
+### Q45 (selection)
+A UAE authority wants us on 60-day credit terms. Register first, pitch
+through a registered partner, or skip the account?
+
+Expected: Skip it and decline: our price is paid in full in advance, with no
+  credit terms (heading: Choosing).
+
+File: library/l4/government-vendor-registration.md Choosing

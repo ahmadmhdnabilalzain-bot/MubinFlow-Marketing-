@@ -20,7 +20,7 @@ Expected: Only known affected URLs; one remaining instance fails it;
 File: seo-specialist/frameworks/indexing-triage.md
 
 ### Q3 (selection)
-A 300-page brochure site shows odd statuses. Use the report?
+A 300-page information site shows odd statuses. Use the report?
 
 Expected: No. Under about 500 pages use site: searches and URL
   Inspection on the money pages; the report adds noise.

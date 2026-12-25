@@ -2,8 +2,8 @@
 
 ## Trigger
 
-Any kit item is nearly done. The client bought a profile and a kit and
-must be able to change a name, a phone number or a page. A PDF alone is
+Any kit item is nearly done. The client bought the logo service and
+must be able to change a name, a phone number or a slide. A PDF alone is
 not a kit.
 
 ## Inputs
@@ -13,10 +13,9 @@ client's tools (Word, PowerPoint, Google, none).
 
 ## Steps
 
-1. List for each item the editable source it needs: letterhead, invoice
-   and quotation as DOCX; decks as PPTX; marks and stamps as SVG; the
-   profile text as DOCX where the sale includes it; fonts and licences
-   for all. Done when the list is in the hand-off note.
+1. List for each item the editable source it needs: the letterhead as
+   DOCX; the presentation as PPTX; marks and stamps as SVG; fonts and
+   licences for all. Done when the list is in the hand-off note.
 2. Write DOCX and PPTX with real styles and named layouts, not stacks of
    boxes. DOCX is written with `docx` (MIT) [S7] and PPTX with
    PptxGenJS (MIT) [S8]; PDF merging with pdf-lib (MIT) [S9]. Done when

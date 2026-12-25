@@ -1,5 +1,7 @@
 # Craft map: Film editor
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M4, brief docs/briefs/u-craft-map.md. Role: cuts every film for
 UAE brands, mostly from generated and supplied footage, and hands
 picture to colour, composite and sound. Packs read: film-editor plus
@@ -90,9 +92,7 @@ the best-practitioner bar of LEDGER 4gt.
   library/h4/multicam-method.md.
   Was thin: video-editing/sync-and-multicam.md (77 lines); no
   multicam clip workflow per NLE.
-- T18 Same-day event and live edits: HELD. playbooks/same-day-event-edit.md,
-  fix-a-live-film.md.
-**Process**
+- T18 Same-day event and live edits: HELD. fix-a-live-film.md. **Process**
 
 - T19 Cut stages: assembly, rough, fine, lock: HELD.
   playbooks/build-the-rough-cut.md, fine-cut-and-lock.md,
@@ -257,8 +257,7 @@ the best-practitioner bar of LEDGER 4gt.
 
 **Judgement**
 
-- T73 Taste: what a great edit is: HELD. taste/award-principles.md,
-  playbooks/cut-creator-style.md.
+- T73 Taste: what a great edit is: HELD. taste/award-principles.md.
 - T74 Diagnosing picture and sound faults: HELD.
   video-editing/diagnosis-picture.md, diagnosis-sound.md.
 - T75 AI-assisted post (transcript edit, gen fill): HELD.

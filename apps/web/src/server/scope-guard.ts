@@ -8,7 +8,9 @@ import { tooLong } from "@payroll/marketing-client-api/limits";
 import type {
   ScopeInput, ScopeReading,
 } from "@payroll/marketing-runner";
-import { SERVICE_CHATS } from "../lib/service-chats";
+import { logError } from "@payroll/marketing-worker-service/error-log";
+import { classifyChange } from "../lib/change-rules";
+import { chatOn } from "./chat-on";
 import { loadServer } from "./load";
 import { serviceOfJob, withUsage } from "../../../../tools/lib/usage.mjs";
 
@@ -22,12 +24,15 @@ export const setScopeJudge = (j: ScopeJudge | null) => {
 
 async function judgeOf(): Promise<ScopeJudge | null> {
   if (slot.__mubinScope) return slot.__mubinScope;
-  const model = process.env["MARKETING_CHAT_MODEL"];
-  if (!model) return null;
+  if (!chatOn()) return null;
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
-  return (slot.__mubinScope = m.runnerScopeJudgeOf(model));
+  return (slot.__mubinScope = m.runnerScopeJudgeOf());
 }
+
+let failed = 0;
+/** How often the judge failed since the host started. */
+export const scopeFailures = () => failed;
 
 const flat = (t: string) => t.replace(/\s+/gu, " ").trim();
 
@@ -44,17 +49,25 @@ async function read(job: string, words: string): Promise<string> {
     const r = await withUsage({ job, step: "scope",
       role: "account-manager",
       service: serviceOfJob(process.env["MF_JOBS_ROOT"], job) },
-    () => judge({ words, services: SERVICE_CHATS.filter((s) => s.launch)
-      .map((s) => s.name.en) }));
+    () => judge({ words }));
     const rest = flat(r.rest);
     return !r.outside || !flat(words).includes(rest) ? words : rest;
   } catch (e) {
-    console.error("scope judge failed", e);
+    failed += 1;
+    logError(e, { route: "scope-judge", job, failures: failed });
     return words;
   }
 }
 
 type Answer = { ok: boolean };
+
+/** For a chat whose own agent reads ordinary words with the same rule:
+ * the judge is asked only where the keyword guard would answer before
+ * that agent, so one message is one model call. */
+export const withinChatScope = <T extends Answer>(job: string,
+  words: string, act: (words: string) => Promise<T>) =>
+  ["service", "fact"].includes(classifyChange(words).kind)
+    ? withinScope(job, words, act) : act(words);
 
 /** Runs a change act on what of the words is within the services. */
 export async function withinScope<T extends Answer>(job: string,

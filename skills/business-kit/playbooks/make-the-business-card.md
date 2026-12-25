@@ -1,7 +1,7 @@
 # Playbook: make the business card
 
 Verified: 2026-12-14 (Wikipedia pages on ISO 216, cards, bleed and
-envelopes read today; not the ISO text).
+bleed read today; not the ISO text).
 
 ## Trigger
 

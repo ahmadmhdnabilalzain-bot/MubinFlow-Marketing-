@@ -8,3 +8,11 @@ if (at) {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date(at));
 }
+
+// No test run pays for a model: a client started by a path that was not
+// stood in finds nothing at this address. The live tests opt out by
+// their own flag.
+if (process.env.SOCPROD_LIVE !== "1" && !process.env.LIVE_OUT) {
+  process.env.ANTHROPIC_BASE_URL = "http://127.0.0.1:9";
+  process.env.NO_PROXY = `${process.env.NO_PROXY ?? ""},127.0.0.1`;
+}
