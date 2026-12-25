@@ -4,12 +4,14 @@
 import 'tsx';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { writerGate } from './lib/arabic-talk.mjs';
 import { config, fakeModel, job } from './lib/gen-loop-testkit.mjs';
 import { generate } from './lib/gen-loop.mjs';
 import { ruled } from './lib/had-testkit.mjs';
 import { openGate } from './lib/pre-make.mjs';
+import { gated as ruledGated } from './lib/site-ruled.mjs';
 import { LOOPS } from './lib/held-loops-testkit.mjs';
 import { ROADS, rowsAt, tmp } from './lib/held-roads-testkit.mjs';
 
@@ -102,4 +104,25 @@ test('arabic: a place that is gone leaves with a piece read whole',
 test('arabic: a gate not told what its lines are of refuses', async () => {
   const w = gated({ piece: undefined });
   assert.match((await w.run('held', { a: 'سطر' })).message, /not told/);
+});
+
+test('a stopped ruling is not closed well: the row stays', async () => {
+  const road = await ROADS.floor();
+  await road.hold();
+  await road.stop();
+  assert.equal(road.rows().length, 1);
+});
+
+test('two ruled documents: one passing leaves the other held', async () => {
+  const dir = tmp();
+  const file = path.join(dir, 'order.json');
+  fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1' }));
+  const ctx = { cacheDir: path.join(dir, 'cache'), file, jobNumber: 'J1',
+    pageGate: async (lines) => ({ approved: true, models: ['claude-x'],
+      lines: lines.map((l) => (l.ar.includes('ألف')
+        ? { ...l, ar: `${l.ar} نعم` } : l)) }) };
+  await assert.rejects(ruledGated(ctx, 'measurement-plan', {}, { a: 'ألف' }));
+  assert.equal(rowsAt(file).length, 1);
+  await ruledGated(ctx, 'arabic-brand-sheet', {}, { b: 'باء' });
+  assert.equal(rowsAt(file).length, 1, 'the first document is still held');
 });

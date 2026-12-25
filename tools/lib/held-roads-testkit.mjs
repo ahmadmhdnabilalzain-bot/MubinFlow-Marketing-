@@ -52,7 +52,9 @@ function floor() {
     talkShelf(path.dirname(out)).put(talk);
     holdRuled(a, { id: talk.id });
   };
-  return { hold: async () => judge(await heldTalk('floor:logo')),
+  return { stop: async () => judge({ ...await heldTalk('floor:logo'),
+      stands: false, stopped: { at: 'now' } }),
+    hold: async () => judge(await heldTalk('floor:logo')),
     close: async () => judge({ ...await heldTalk('floor:logo'),
       stands: true }),
     rows: () => rowsAt(path.join(jobs, 'J1', 'people', 'held.json')) };

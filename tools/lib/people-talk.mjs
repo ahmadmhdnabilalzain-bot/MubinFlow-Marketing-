@@ -3,7 +3,7 @@
 // confirms. Three refusals go to the manager above both; the ruling never
 // shows a refused take.
 import { takeWork } from './ruling-case.mjs';
-import { ruledText, waits } from './talk-state.mjs';
+import { endedWell, ruledText, waits } from './talk-state.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -198,7 +198,7 @@ export function peopleTalks({ job, dir, ask }) {
         `${tag} A take was handed over to be judged.`, refusal),
       event: 'opener', again: handed(version), act: later,
       read: (t) => reading(verdict, t) });
-      if (t.state === 'confirmed' && !ordered(t)) closed(base);
+      if (endedWell(t)) closed(base);
       return ordered(t);
     },
     /** No take left: the manager rules, and both have the ruling. Gives
