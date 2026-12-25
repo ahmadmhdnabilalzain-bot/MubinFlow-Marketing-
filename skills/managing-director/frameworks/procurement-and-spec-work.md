@@ -21,7 +21,7 @@ Contents, in the order buyers ask:
 3. Bank letter or account details in the licence's name; one account
    per entity. The IBAN is checked against the licence name; a mismatch
    stops payment.
-4. Company profile, capability statement and three references, each
+4. Agency profile, capability statement and three references, each
    with the client's written consent (a case needs consent, see [IP and
    AI output](ip-and-ai-output-rights.md)).
 5. Signed code of conduct, anti-bribery and conflict-of-interest

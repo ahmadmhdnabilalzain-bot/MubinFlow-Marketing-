@@ -67,9 +67,6 @@ with a metallic shader and say it is indicative.
   3D render: cost and time before direction is agreed.
 - Packaging for retail: photographic or 3D with accurate dimensions;
   then a physical sample before print.
-- Signage and vehicle wraps: perspective on a photo of the real
-  site or vehicle (ask for a straight-on photo). Not a stock van:
-  the clash with the real shape shows up on the day.
 - App or site screens: a device frame only if it helps; screens
   alone are cleaner for hand-off.
 

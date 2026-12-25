@@ -2,8 +2,8 @@
 
 Produced by the Marketing Analyst, every week, as an internal read that
 is not sent to the client. No sign-off step. It feeds
-the Account Manager, the Performance Lead, the Marketing Strategist and
-the Conversion Specialist. Playbook:
+the Account Manager, the Performance Lead and the Marketing
+Strategist. Playbook:
 [weekly analysis](../playbooks/weekly-analysis.md).
 
 ```
@@ -49,7 +49,6 @@ the Conversion Specialist. Playbook:
 | `account-manager` | <use the verdict; nothing is sent> | <YYYY-MM-DD> |
 | `performance-lead` | <decide on the recommendations> | <YYYY-MM-DD> |
 | `marketing-strategist` | <check findings against it> | <YYYY-MM-DD> |
-| `cro-specialist` | <use traffic and conversion findings> | <YYYY-MM-DD> |
 ```
 
 Fill every field; write "Not known:" and how it will be found where a

@@ -57,7 +57,7 @@
 | Change | Based on | Owner |
 |---|---|---|
 | Advise: roast date in March subjects (client sends) | T-0201 |
-`cro-specialist` |
+`account-manager` |
 | Repeat T-0202 on one weekday | T-0202 | `social-media-manager` |
 | Head roaster on camera again | Finding 2 | `creative-director` |
 

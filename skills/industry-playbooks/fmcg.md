@@ -9,7 +9,7 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
 - Two buyers: the shopper (often the household buyer, not the user) and
   the retail buyer who lists the product. The agency's work serves
   both: mental availability for the shopper, and a case for the buyer
-  (support, promotion, retail media).
+  (support, promotion, marketplace listings).
 - Channels of sale: modern trade (supermarkets and hypermarkets),
   traditional trade (small grocers, baqalas), e-commerce and quick
   commerce, and discounters. Modern trade held 71.5 per cent of UAE
@@ -23,7 +23,7 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
 - Decision time: seconds at the shelf or in the feed; a trial, one to
   three purchases; habit forms over months [judgment].
 
-## Shelf, retail media and quick commerce
+## Shelf, marketplace listings and quick commerce
 
 - Shelf: pack legibility at three metres, facings, price points, shelf
   talkers, end-caps and fixtures. Retail terms (listing fees, trade
@@ -43,7 +43,7 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
   shelf, with baskets locked before shoppers reach a store [S195].
 - Ramadan 2027 is expected from 8 February [S195]. Planning starts
   eight weeks earlier [judgment]: pack, idea and availability locked
-  together; retail media bookings in the autumn.
+  together; retailer bookings in the autumn.
 - Tone: generous, family-centred, no daytime eating imagery (see the
   creative sector file).
 
@@ -67,7 +67,7 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
   numeric and weighted. Price per unit and promo share.
 - Brand: awareness, recall, consideration from a lift study.
 - Sales link: retailer sell-out data, panel data (Worldpanel, NielsenIQ)
-  and retail-media reports; clicks are not brand proof.
+  and marketplace listings reports; clicks are not brand proof.
 - Growth comes mostly from penetration, not loyalty; the second purchase
   matters, but reaching new buyers is first [judgment].
 - UAE reference: FMCG spend up 5.3 per cent and volume 3.5 per cent in
@@ -103,7 +103,7 @@ assumptions [judgment].
 - Reach plan: AED 218,400 at an assumed AED 1.64 per new buyer reached
   with a retail link. If the retailer's sell-out shows rate of sale up
   less than 15 per cent after two weeks, move half of social to
-  retail media and in-store.
+  marketplace listings and in-store.
 - Distribution gate: no spend in any week the chain's availability is
   under 85 per cent [judgment].
 

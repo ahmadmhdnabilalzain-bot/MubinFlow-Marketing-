@@ -155,12 +155,12 @@
   releases it ([guardrails](../frameworks/guardrails.md)).
 
 ## Test plan
-- Arabic against English message on Search; test plan Not known:
-  `cro-specialist` writes it by 2027-01-15.
+- Arabic against English message on Search; test plan
+  Not known: `ppc-specialist` writes it by 2027-01-15.
 - Doctor-led video against clinic-room video on Meta; test plan
-  Not known: `cro-specialist` writes it by 2027-02-15.
-- WhatsApp entry against a short form; test plan Not known:
-  `cro-specialist` writes it by 2027-03-15.
+  Not known: `ppc-specialist` writes it by 2027-02-15.
+- WhatsApp entry against a short form; test plan
+  Not known: `ppc-specialist` writes it by 2027-03-15.
 
 ## Reporting rhythm
 - Weekly note to `account-manager`, every Monday.

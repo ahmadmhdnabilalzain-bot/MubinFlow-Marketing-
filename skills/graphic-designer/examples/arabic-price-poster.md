@@ -8,7 +8,7 @@ with a phone line "04 555 0100" in the same sentence.
    European digits (class EN). Both are weak number classes, so
    neither fixes its own side; the Arabic letters beside them do not
    decide where the number sits.
-2. Which set and why: the shop's signage and Arabic ads use
+2. Which set and why: the shop's signs and Arabic ads use
    Arabic-Indic digits, so the price keeps them; the phone number
    stays in European digits because callers dial it on a keyboard
    [judgment]. Mixed sets in one asset are a choice recorded here,

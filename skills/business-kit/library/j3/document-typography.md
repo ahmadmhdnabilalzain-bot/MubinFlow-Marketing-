@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 ## When to use
 
-Any multi-page document: report, catalogue, tender, proposal, manual.
+A letterhead, a slide or the usage guide of more than one page.
 Type choice and fonts live in
 [design-foundations](../../../design-foundations/SKILL.md); Arabic
 setting in [Arabic setting](../../frameworks/arabic-setting-and-kashida.md).
@@ -58,8 +58,7 @@ directions before layout is final.
 
 ## When to depart
 
-- Short-lived leaflets: larger body (11 to 12 pt) for reading on the
-  move.
+- A slide is read from a distance: larger body (18 pt and up).
 - Legal or tender texts: the buyer's font and size win.
 - Small print: floor of 6.5 to 7 pt for a label; card lines follow
   the card sizes: English details 6.5 to 8.5 pt, Arabic 7.5 to 9.5
@@ -75,7 +74,7 @@ style. Define styles once; no manual size changes in the text.
 - A 120-page report: styles driven, five sizes, 2 columns. Not
   page-by-page fixes: edits will break them.
 - A one-page tender sheet: 1 column at 10.5 pt, tables. Not a
-  magazine grid.
+  dense column grid.
 - A price list: tabular numerals, repeat headers. Not tabs and spaces.
 Each choice names why the nearest alternative fails here (4gx).
 

@@ -37,8 +37,8 @@ test("1 every topic has a file at the bar, with sources", () => {
   const src = read(join(PACK, "sources.md"));
   const ids = [...src.matchAll(/^## S(91\d\d)$/gm)].map((m) => m[1]);
   assert.ok(ids.length >= 40, `only ${ids.length} S91xx sources`);
-  const first = src.slice(src.indexOf("## S9100"));
-  assert.ok(!/retrieved: (?!2026-12-14)/.test(first));
+  const own = src.split(/^(?=## S)/m).filter((b) => /^## S91/.test(b));
+  assert.ok(!/retrieved: (?!2026-12-14)/.test(own.join("")));
 });
 
 test("2 runs are stated and paid tools marked", () => {

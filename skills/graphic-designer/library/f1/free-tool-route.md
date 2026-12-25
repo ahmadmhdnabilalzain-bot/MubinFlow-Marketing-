@@ -89,7 +89,7 @@ open-items line for the owner.
 
 ## Effort
 
-Learning a tool for the first job costs half a day; a brochure through
+Learning a tool for the first job costs half a day; a letterhead set through
 the chain: three days [judgment].
 
 ## Choosing

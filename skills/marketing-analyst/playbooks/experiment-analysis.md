@@ -1,7 +1,7 @@
 # Playbook: analyse an experiment
 
 ## Trigger
-A test planned in test plan (CRO) or a platform split test ends,
+A paid-side test plan or a platform split test ends,
 or someone asks whether a change worked.
 
 ## Inputs
@@ -55,7 +55,7 @@ reported; guardrails reported.
 
 ## Output
 Findings written into the test record and the next `performance-report`;
-the test plan owner (CRO) receives the analysis.
+the test plan owner (PPC Specialist) receives the analysis.
 
 ## Failure modes
 - Peeking until significant. Detect: many interim looks, no

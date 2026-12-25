@@ -18,7 +18,7 @@ const FRAMEWORKS = [
   "multiple-comparisons", "anomaly-detection", "causal-methods",
   "response-curves", "share-of-search", "power-by-metric",
   "segmentation-rfm", "propensity-churn", "promotion-lift",
-  "basket-analysis", "app-cohorts", "social-influencer-lift",
+  "basket-analysis", "app-cohorts",
   "organic-analytics", "arabic-name-matching", "arabic-reporting",
 ];
 const PLAYBOOKS = ["playbook-statistics-readout",
@@ -58,8 +58,6 @@ test("2 runs are stated and paid or unrun tools marked", () => {
   }
   assert.ok(flat(read(join(LIB, "share-of-search.md")))
     .match(OWN));
-  assert.ok(flat(read(join(LIB, "social-influencer-lift.md")))
-    .includes("estimated"));
   assert.ok(flat(read(join(LIB, "organic-analytics.md")))
     .includes("Not run here"));
   assert.ok(flat(read(join(LIB, "causal-methods.md")))

@@ -14,15 +14,15 @@ A printer says "Delta E under 3". Who sets that number?
 
 Expected answer: Nobody standard: Delta E 2000 is the CIE formula
 [S18700], the tolerance is agreed per job in writing. File:
-`library/j10/marsa-pack-proof-and-lettering.md`
+`library/j10/marsa-card-proof-and-lettering.md`
 
 ### Q6 (selection)
-A pack colour must match the web store. Which value first and which
+A business card colour must match the website. Which value first and which
 goes to the printer?
 
 Expected answer: Set sRGB first, P3 after it as an enhancement
 [S8634]; the printer gets CMYK for their profile, not P3. Not a soft
-proof alone. File: `library/j10/marsa-pack-proof-and-lettering.md`
+proof alone. File: `library/j10/marsa-card-proof-and-lettering.md`
 
 ### Q8
 What is the minimum size for a link preview image?

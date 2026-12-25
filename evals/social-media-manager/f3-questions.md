@@ -81,3 +81,12 @@ and full control; business-tools-only people cannot switch into the Page on
 Facebook.
 
 File: library/f3/meta-business-suite-map.md
+
+### F3-Q42 (selection)
+A calendar slot needs a clip cut from a client speaker's longer talk. Which
+method do you take, and what must you hold before it goes out?
+
+Expected: The audio clips method: get the speaker's written approval and
+keep one first line on every platform (heading: Steps, "If a clip").
+
+File: library/f3/craft-a-short-post.md

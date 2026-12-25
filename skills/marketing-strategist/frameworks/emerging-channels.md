@@ -28,10 +28,9 @@ whether it earns a place; the specialist pack holds the method.
   client and category; crisis thresholds. Load
   [social-listening](../../social-listening/SKILL.md). Tools read public
   posts and news only; private groups and WhatsApp are out of reach.
-- **Marketplaces and retail media** (Noon, Amazon, quick commerce):
+- **Marketplaces** (Noon, Amazon, quick commerce):
   decided by contribution after the platform fee and ad cost; see
-  [ecommerce](../../ecommerce/SKILL.md) and the media buying pack for
-  retail media.
+  [ecommerce](../../ecommerce/SKILL.md).
 - **App ads**: only where the app is the product's centre
   (delivery, mobility, fintech). Use
   the ads pack's app ads files; paid installs after

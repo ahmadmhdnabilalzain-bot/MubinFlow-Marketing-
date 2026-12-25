@@ -161,8 +161,7 @@ contract proof print" [S40605]. The proof is then measured against the
 subset of the data set it simulates (FOGRA51 for coated PSO v3,
 FOGRA56 or FOGRA57 for a laminated job in the Finishing Proof)
 [S40605][S40603]. A proof with no wedge and no measured report is a
-layout proof (see [plan the book print](
-../../playbooks/plan-the-book-print.md), step 10). The bvdm advises
+layout proof. The bvdm advises
 the layout "V3.0a Proof" for scanning devices, patches 8.5 x 10.0 mm,
 228.6 x 37.4 mm overall [S40605]. Say "carries the Media Wedge V3.0";
 never claim the proof is certified.

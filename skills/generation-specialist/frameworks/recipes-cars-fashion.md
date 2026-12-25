@@ -85,7 +85,7 @@ Nothing here is a prompt to reuse. Build each piece through the
 - Fine jewellery, watch dials, embroidery and Arabic calligraphy
   embroidery: composite or photograph.
 - Hands adjusting a cuff or a hijab pin.
-- A real model's or influencer's face without consent (see [people and
+- A real model's or creator's face without consent (see [people and
   consent](../playbooks/people-and-consent.md)).
 - Garments that change cut or colour between frames; a pattern that does
   not repeat.
@@ -119,7 +119,7 @@ date read before acting.
 
 Pick the route by what must be exact:
 
-- A car with a specific badge, wheel or livery: composite the real
+- A car with a specific badge, wheel or paint scheme: composite the real
   photograph onto a generated scene, or shoot; a model changes small
   shapes and print.
 - A garment with a pattern, print or label: photograph the garment;

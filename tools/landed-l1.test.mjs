@@ -13,7 +13,7 @@ const OWN =
 const DIR = 'skills/performance-lead';
 const L = 'library/l1/';
 const METHODS = ['google-ads-mechanics', 'bidding', 'pmax',
-  'meta-structure', 'short-video-and-b2b-platforms', 'programmatic',
+  'meta-structure', 'short-video-and-b2b-platforms',
   'verification', 'billing'].map((f) => `${L}${f}.md`);
 const PLAYBOOK = `${L}account-recovery.md`;
 const EXAMPLES = [`${L}example-bayt-recovery.md`,

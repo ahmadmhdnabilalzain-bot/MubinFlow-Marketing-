@@ -25,7 +25,7 @@ brand guidelines and the signed logo.
 
 ## Items
 - One row per item (card, letterhead, envelope, slip, signature, deck,
-  brochure, template): item, edition (english, arabic or both), size,
+  template): item, edition (english, arabic or both), size,
   quantity; at least one row
 
 ## Proofs

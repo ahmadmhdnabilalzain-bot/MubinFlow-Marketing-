@@ -61,7 +61,7 @@ Verified: 2026-12-14.
 2. Priority listings: Google, Bing, Apple, Facebook, then sector and
    chamber listings.
 3. Duplicate handling by each platform's route; document each request.
-4. Proof pack for suspensions: licence, signage, utility bill.
+4. Proof pack for suspensions: licence, signs, utility bill.
 5. Review 6-monthly and at every move or rebrand.
 6. Count only listings that match the sheet; report match rate.
 

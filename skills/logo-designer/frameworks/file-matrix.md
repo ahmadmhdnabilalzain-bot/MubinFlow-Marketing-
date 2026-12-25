@@ -87,7 +87,7 @@ From the web manifest reference, read 14 Dec 2026 [S13404]:
 - SVG only: fits a web-only brand with a modern audience. Why not
   alone: some contexts still ask for PNG or ICO.
 - Full set (this matrix): fits a client with a site, an app and print.
-  Why not for a one-page flyer job: unused files cost review time.
+  Why not for a one-card job: unused files cost review time.
 - Maskable plus monochrome: fits an installed web app. Near
   alternative, plain `any`: fits a site nobody installs.
 

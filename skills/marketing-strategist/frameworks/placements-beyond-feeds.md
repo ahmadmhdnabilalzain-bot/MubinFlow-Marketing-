@@ -15,19 +15,9 @@ For every placement, answer these four before briefing a maker: where is the
 viewer and what are they doing; how long do they look; is there sound; what can
 they do next. Then add the lines below.
 
-- **Digital signage and in-store screens**: a passer-by looks for
-  two to five seconds, from a distance, with no sound. Brief: one
-  message of about seven words, a large product or face, high
-  contrast, a loop with a clear first and last frame, and the viewing
-  distance and screen shape stated. [judgment]
 - **Presentations and decks**: read in a meeting, or sent and read
   alone. Brief: one idea a slide; the title says the finding; a
   version for the room and a version for reading by itself.
-- **Events and exhibition screens**: viewed standing, in noise, from
-  several metres, in a loop for a crowd. Brief: no dependence on sound;
-  loop length no more than about a minute; the stand's QR or call to
-  action visible; room for slow starts. Check venue file and screen
-  specs with the organiser. [judgment]
 
 ## What every brief gains
 

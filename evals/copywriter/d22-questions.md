@@ -24,10 +24,10 @@ Expected: poor information scent; screen-reader users hear a list of
 File: frameworks/headlines-hooks-ctas.md Methods 6
 
 ### Q3 (selection)
-A clever pun line is proposed for a search ad and for a billboard.
+A clever pun line is proposed for a search ad and for a social still.
 Which is right where, and why?
 
-Expected: billboard, where the visual explains and recall matters; not
+Expected: social still, where the visual explains and recall matters; not
   the search ad, where microcontent is read alone and must be plain.
 
 File: frameworks/headlines-hooks-ctas.md Choosing

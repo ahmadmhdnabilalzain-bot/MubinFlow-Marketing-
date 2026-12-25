@@ -26,7 +26,8 @@ feeds are in [product feeds](product-feeds.md).
 6. **Specifications**: weight or volume, ingredients or materials,
    dimensions, origin, shelf life, warranty. State the exact units.
 7. **Proof**: rating and review count, photo reviews, press or
-   certification mentions only if verifiable ([reviews](reviews-ugc.md)).
+   certification mentions only if verifiable
+   ([reviews](reviews-and-user-content.md)).
 8. **Delivery and returns**: promised delivery time to the shopper's
    emirate, cost or free threshold, return window and who pays.
    Put it on the page; shipping speed and cost are among the most

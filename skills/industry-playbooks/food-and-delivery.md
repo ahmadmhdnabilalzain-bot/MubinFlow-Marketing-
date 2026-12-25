@@ -153,11 +153,8 @@ One Dubai kitchen, no dine-in. All figures are assumptions [judgment].
 - Alcohol: a restaurant or hotel outlet may promote food, not drinks or
   drink-led offers. See [compliance](../compliance/SKILL.md), file
   `restricted-categories-more.md`.
-- Creators and influencers: the advertiser permit from the National
-  Media Authority applies; the deadline was 31 January 2026 [S17]. See
-  [compliance](../compliance/SKILL.md), file
-  `advertiser-and-creator-permits.md`, for who needs one and the
-  own-account exemption.
+- We book no influencers; a client's own booking is the client's.
+
 - Hygiene grade on display: Dubai Municipality has graded outlets A+,
   A, B, C, D and E [S80] (2016 results, the latest found) and runs an
   optional Dubai Star of one to three stars for restaurants [S78]

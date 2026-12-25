@@ -66,7 +66,7 @@ days and links, weekends removed; the project buffer is the row T23.
 | T11 | Ad copy AR, EN, UR | copywriter | 4 | copy |
 | T12 | Copy sign-off | creative-director | 1 | sign-off |
 | T13 | Client approval of ads | client | 4 | client approval |
-| T14 | page brief | cro-specialist | 3 | build |
+| T14 | page brief | ppc-specialist | 3 | build |
 | T15 | Form and page microcopy | copywriter | 2 | copy |
 | T16 | landing-page-build | web-developer | 5 | build |
 | T17 | qa-report | web-developer | 2 | build |
@@ -140,7 +140,7 @@ days and links, weekends removed; the project buffer is the row T23.
 - D3 paid plan: R `ppc-specialist`; A `performance-lead`;
   C `marketing-analyst`; I `account-manager`.
 - D4 quote form: R `web-developer`; A `operations-manager`;
-  C `cro-specialist`; I `account-manager`.
+  C `ppc-specialist`; I `account-manager`.
 
 ## Capacity
 

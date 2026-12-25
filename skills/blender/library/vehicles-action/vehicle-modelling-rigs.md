@@ -59,7 +59,7 @@ from "Steering and body". For add-ons, read from "Add-ons".
 - Trap: reflections show every dent. Judge the model in a dark studio
   with a white-strip light before it gets paint, never in flat light.
 - Invented designs only. Do not copy a real maker's grille, badge,
-  silhouette or livery; the brief and the licence rules forbid it.
+  silhouette or paint scheme; the brief and the licence rules forbid it.
 - We take no free-library part; build what we need. For the record,
   Poly Haven models, textures and HDRIs are CC0, any use
   including commercial, no credit needed [S615]; ambientCG assets are

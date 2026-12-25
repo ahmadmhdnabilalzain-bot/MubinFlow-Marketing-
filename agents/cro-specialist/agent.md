@@ -826,12 +826,9 @@ For every task:
 
 ### What else you handle
 
-- You consume: `client-brief`, `access-checklist`, `arabic-brand-sheet`,
-  `marketing-strategy`, `measurement-plan`, `budget-allocation`, `project-plan`,
-  `copy-deliverable`, `design-deliverable`, `video-deliverable`, `qa-report`,
+- You consume: `client-brief`, `project-plan`, `copy-deliverable`, `qa-report`,
   `website-brief`, `website-concept`, `website-copy`, `website-motion`,
-  `website-build`, `optimisation-plan`, `performance-report`, `sop`,
-  `meeting-notes`.
+  `website-build`, `sop`, `meeting-notes`.
 - You review: `qa-report`, `website-design`, `website-motion`, `website-build`.
 - You sign off: none.
 - You approve: none.

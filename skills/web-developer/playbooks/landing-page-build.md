@@ -17,7 +17,7 @@ when they exist, `cro-audit`, test plan (variants to hook),
 1. **Check the inputs.** Compare spec, copy and design: every section
    in the spec has copy and a design; the form fields match; the
    offer, price and claims match across all three. Done when you have a
-   list of gaps; send it to the owners (cro-specialist, copywriter,
+   list of gaps; send it to the owners (ppc-specialist, copywriter,
    graphic-designer) and wait. Never fill a gap with your own claim:
    regulated sectors (a clinic) need the approver's text.
 2. **Choose the stack.** Use [build choice](../frameworks/build-choice.md).
@@ -60,9 +60,9 @@ when they exist, `cro-audit`, test plan (variants to hook),
 ## Decision points
 
 - **Spec asks for a feature outside budget** (video background, three
-  chat tools): show the milliseconds it costs and ask the cro-specialist
-  to choose; keep the film and optimise it, and drop third-party extras
-  first (4xp).
+  chat tools): show the milliseconds it costs and ask whoever signed the spec
+  to choose; keep the film and optimise it, and drop third-party extras first
+  (4xp).
 - **Client wants the landing page inside their WordPress site**: use
   a lightweight template or a custom page template; disable the theme's
   global scripts for that page where the plugin allows; measure.

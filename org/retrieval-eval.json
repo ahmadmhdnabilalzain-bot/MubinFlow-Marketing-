@@ -173,7 +173,7 @@
    ]
   },
   {
-   "service": "ugc-photo-video",
+   "service": "pictures-and-video",
    "role": "film-producer",
    "task": [
     "Plan a 30-second product film for a perfume brand: shot ",
@@ -190,7 +190,7 @@
    ]
   },
   {
-   "service": "ugc-photo-video",
+   "service": "pictures-and-video",
    "role": "film-editor",
    "task": [
     "Edit a UGC-style testimonial video for a skincare shop: ",

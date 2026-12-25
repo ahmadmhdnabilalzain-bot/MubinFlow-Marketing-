@@ -233,7 +233,7 @@
   ]},
   {"file":
    "catalogue-arabic-sans.md",
-   "hash":"fb09deabc9",
+   "hash":"de0ce5d055",
    "tags":[
    "arabic","line","fits","alef","digits","fails","latin","pairs"
   ],"sections":[
@@ -242,7 +242,7 @@
   ]},
   {"file":
    "catalogue-latin-sans.md",
-   "hash":"9143a5eb5e",
+   "hash":"58012e537d",
    "tags":[
    "fits","latin","line","pairs","fails","glyphs","variable","wght"
   ],"sections":[
@@ -251,7 +251,7 @@
   ]},
   {"file":
    "catalogue-latin-serif-display.md",
-   "hash":"3a7579c325",
+   "hash":"9b10c36054",
    "tags":[
    "line","fits","latin","fails","pairs","glyphs","variable","wght"
   ],"sections":[
@@ -285,7 +285,7 @@
   ]},
   {"file":
    "licences-in-practice.md",
-   "hash":"ac862e34d6",
+   "hash":"374c0bd271",
    "tags":[
    "font","allows","licence","files","read","name","logo","reserved"
   ],"sections":[
@@ -361,7 +361,7 @@
   ]},
   {"file":
    "icons-shadows-radii-borders.md",
-   "hash":"d475ac8cca",
+   "hash":"43dfa66f93",
    "tags":[
    "icons","shadows","borders","cards","radius","outline","radii","sizes"
   ],"sections":[

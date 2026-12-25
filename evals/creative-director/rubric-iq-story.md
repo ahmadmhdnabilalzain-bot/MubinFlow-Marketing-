@@ -129,11 +129,11 @@ Arabic lines are marked for the attested-usage check (4cx).
   but then back-translated. 3: Arabic conceived first, English written
   after as a companion with its own meaning. Source: S12.
 - 6.2 Gulf register. 0: textbook formal. 2: neutral. 3: register
-  chosen with a reason for the channel (billboard, bumper, app) and
+  chosen with a reason for the channel (website banner, bumper, app) and
   words an Emirati reads as their own. Source: S12; [judgment].
 - 6.3 Rhythm and length. 0: a long sentence. 2: short. 3: lines that
   scan aloud inside a six second bumper and read in one glance on a
-  billboard. Source: S12; S15.
+  phone screen. Source: S12; S15.
 - 6.4 Idea of consistency. 0: "save more". 2: a benefit. 3: a line
   that makes a small monthly act feel owned or noble, not thrifty;
   no riba or religious claim in an unqualified way. Source: S3;

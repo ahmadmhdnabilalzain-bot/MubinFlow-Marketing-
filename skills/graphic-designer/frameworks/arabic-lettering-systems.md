@@ -23,7 +23,7 @@ Three routes exist. Pick one before drawing anything.
    that is not the same as every other mark in the face [judgment].
 3. Custom or calligraphic: drawn from letters up, by the designer.
    Right when the mark is the main brand
-   asset and will be seen large (signage, packaging) [judgment].
+   asset and will be seen large (signs, packaging) [judgment].
 
 Decision rule: take the lowest route that passes the 24 px test below.
 Move up one route only when the typeset version is mistaken for
@@ -187,4 +187,4 @@ date read before acting.
 
 - Stretching Arabic letters to fit a Latin box.
 - Dots and marks cut by an outline or stroke at small size.
-- A wordmark proved only in one size; test at 16 px and on signage.
+- A wordmark proved only in one size; test at 16 px and on signs.

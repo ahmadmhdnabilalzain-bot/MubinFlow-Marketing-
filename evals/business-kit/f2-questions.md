@@ -37,15 +37,6 @@ Print, hot foil, emboss or deboss, die cut, edge paint last; spot UV is
 a coating pass after print and before cutting.
 `library/f2/finishes-reference.md` [S5211].
 
-### F10 Page count rule for a stitched booklet, and the usual limit?
-A multiple of 4, cover included; about 64 pages at most.
-`library/f2/imposition.md` [S5224][S5226].
-
-### F11 Spine of a 96-page perfect-bound book, leaf caliper 110 microns?
-Pages / 2 x leaf caliper = 48 x 0.11 = 5.28 mm, plus any cover
-allowance. `library/f2/imposition.md`, `scripts/print-checks.mjs`
-[S5224][S5225].
-
 ### F17 Offset against digital crossover figures, and why they differ?
 Digital is cost-effective to about 500; newer presses 1,000 to 1,500;
 for letter colour pages toner against offset near 5,000 to 8,000. Size,

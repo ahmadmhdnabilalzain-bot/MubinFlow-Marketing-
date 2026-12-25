@@ -140,7 +140,7 @@ Playbooks ([site text we write](frameworks/site-text-we-write.md)):
   buy-now-pay-later flows, fees, which amount leads, a legal line on each
   asset, reminders, bilingual strings.
 - [Micro budget](playbooks/micro-budget-business.md): read when one
-  small business needs profile, catalogue, flyer and plan.
+  small business needs words and a plan on little money.
 - [Mentoring](playbooks/mentoring-and-editing-writers.md): read to edit writers
   and to separate wrong from taste.
 - [Website order](../industry-playbooks/website-order.md): read first on

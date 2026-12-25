@@ -174,7 +174,7 @@
   ]},
   {"file":
    "submitting.md",
-   "hash":"f1342fbc37",
+   "hash":"03bbb90616",
    "tags":[
    "account-manager","document","for-review","submitting","body","task",
    "social-media-manager","artifact"
@@ -496,9 +496,9 @@
   ]},
   {"file":
    "strategy-rimal-roastery.md",
-   "hash":"90fae05c72",
+   "hash":"1cb50b3f83",
    "tags":[
-   "customers","revenue","cost","page","order","month","subscriptions",
+   "customers","revenue","cost","order","page","month","subscriptions",
    "table"
   ],"sections":[
    [1,1,"Marketing strategy (marketing-strategy)"],
@@ -516,7 +516,7 @@
   ]},
   {"file":
    "strategy-sahaab-clinic.md",
-   "hash":"671636ae0d",
+   "hash":"4038d22a74",
    "tags":[
    "booked","table","rate","search","month","cost","reviews","page"
   ],"sections":[
@@ -791,20 +791,20 @@
   ]},
   {"file":
    "emerging-channels.md",
-   "hash":"e54f0e3f09",
+   "hash":"8d68b17cd3",
    "tags":[
    "line","pilot","pass","channels","search","client","never","buyer"
   ],"sections":[
    [1,1,"Judging emerging and specialist channels"],
    [6,2,"The test (apply to each)"],
    [19,2,"The channels"],
-   [40,2,"Evidence read today"],
-   [54,2,"Choosing"],
-   [66,2,"More traps"],
-   [72,2,"Verdict rules"],
-   [84,2,"Output"],
-   [90,2,"Failure modes"],
-   [96,2,"Worked example: Sahaab Skin Clinic"]
+   [39,2,"Evidence read today"],
+   [53,2,"Choosing"],
+   [65,2,"More traps"],
+   [71,2,"Verdict rules"],
+   [83,2,"Output"],
+   [89,2,"Failure modes"],
+   [95,2,"Worked example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "forecast-peak-budget.md",
@@ -825,19 +825,19 @@
   ]},
   {"file":
    "funnel-conversion-diagnosis.md",
-   "hash":"c41ce5f9ec",
+   "hash":"64f0ec207c",
    "tags":[
-   "step","funnel","call","first","page","s19602","booked","leaking"
+   "step","funnel","page","call","first","s19602","booked","leaking"
   ],"sections":[
    [1,1,"Funnel and conversion diagnosis"],
    [9,2,"When to use"],
    [14,2,"The five places demand leaks"],
    [36,2,"Method"],
-   [53,2,"Value of a point: the arithmetic (illustration, not a c…"],
-   [67,2,"Building the funnel in GA4 (read 2026-12-14 [S19602])"],
-   [92,2,"Choosing"],
-   [105,2,"Failure modes"],
-   [116,2,"Worked example: Sahaab Skin Clinic"]
+   [54,2,"Value of a point: the arithmetic (illustration, not a c…"],
+   [68,2,"Building the funnel in GA4 (read 2026-12-14 [S19602])"],
+   [93,2,"Choosing"],
+   [106,2,"Failure modes"],
+   [117,2,"Worked example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "geo-test-power.md",
@@ -1013,7 +1013,7 @@
   ]},
   {"file":
    "named-rejections.md",
-   "hash":"2e467090ce",
+   "hash":"f4f252c7a8",
    "tags":[
    "offer","rule","checked","compliance","fake","like","claim","client"
   ],"sections":[
@@ -1088,20 +1088,19 @@
   ]},
   {"file":
    "placements-beyond-feeds.md",
-   "hash":"8a3cb22254",
+   "hash":"f58d1bf7b2",
    "tags":[
-   "brief","sound","feeds","read","screens","message","placement",
-   "version"
+   "brief","feeds","read","sound","placement","version","idea","lines"
   ],"sections":[
    [1,1,"Where content is seen beyond social feeds"],
    [5,2,"When to use"],
    [12,2,"The brief questions that change with the place"],
-   [32,2,"What every brief gains"],
-   [43,2,"Decision rules"],
-   [51,2,"Worked mini-example: Sahaab Skin Clinic (fictional)"],
-   [57,2,"Choosing"],
-   [66,2,"More traps"],
-   [71,2,"Failure modes"]
+   [22,2,"What every brief gains"],
+   [33,2,"Decision rules"],
+   [41,2,"Worked mini-example: Sahaab Skin Clinic (fictional)"],
+   [47,2,"Choosing"],
+   [56,2,"More traps"],
+   [61,2,"Failure modes"]
   ]},
   {"file":
    "playbook-shapes.md",
@@ -1799,7 +1798,7 @@
   ]},
   {"file":
    "choosing-channel-mix.md",
-   "hash":"e88f0c5e47",
+   "hash":"13d320c6ec",
    "tags":[
    "channel","floor","misfit","searching","lists","reach","fits","budget"
   ],"sections":[
@@ -1812,7 +1811,7 @@
   ]},
   {"file":
    "choosing-levers.md",
-   "hash":"f0be453b63",
+   "hash":"7cf6e35da7",
    "tags":[
    "brand","activation","offer","search","levers","price","awareness",
    "category"
@@ -2314,7 +2313,7 @@
   ]},
   {"file":
    "marketing-strategy.md",
-   "hash":"66fa855870",
+   "hash":"7258c333ca",
    "tags":[
    "table","monthly","date","line","names","budget","channel","client"
   ],"sections":[

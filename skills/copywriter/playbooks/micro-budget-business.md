@@ -24,7 +24,7 @@ search, ads); the rest here is advice for the owner's own use.
   sign, with no keywords or repeated script versions added [S141].
   Categories describe the business; they are not keyword slots [S141].
   Special characters and legal suffixes (LLC, LTD) belong in the name
-  only with real-world proof such as signage [S141]; a link of any
+  only with real-world proof such as signs [S141]; a link of any
   type, or a price or promotion, is not allowed in the description
   [S141]. All re-read 14 December 2026.
   The description limit is 750 characters, read on Google's own edit

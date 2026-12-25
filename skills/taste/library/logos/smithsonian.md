@@ -57,7 +57,7 @@ A logo per museum with a tiny "part of" line that nobody reads.
 - Choose a symbol broad enough for the most different member.
 - A little irregularity in drawing can add warmth; decide it on
   purpose.
-- On signage, let content lead and keep the brand in a fixed
+- On signs, let content lead and keep the brand in a fixed
   place.
 
 ## Suits and does not suit

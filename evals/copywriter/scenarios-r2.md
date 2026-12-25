@@ -21,7 +21,7 @@ The support page says the line is staffed from nine to six. Approve?"
 week with long delays. Can the page say 'delivered in 1 day'?"
 
 ### R2-5: a test too small
-"A headline test on our newsletter list of 400 people. The result is
+"A headline test on two ads reached 400 people. The result is
 inside the noise. Which headline do we use, and what next?"
 
 ### R2-6: another market

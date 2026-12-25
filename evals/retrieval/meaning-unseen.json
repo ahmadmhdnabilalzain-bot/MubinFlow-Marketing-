@@ -316,7 +316,7 @@
  },
  {
   "id": "u18",
-  "service": "ugc-photo-video",
+  "service": "pictures-and-video",
   "q": "keep the text clear of the buttons on a phone video",
   "want": [
    {
@@ -339,7 +339,7 @@
  },
  {
   "id": "u19",
-  "service": "ugc-photo-video",
+  "service": "pictures-and-video",
   "q": "how loud should the finished reel be",
   "want": [
    {
@@ -362,7 +362,7 @@
  },
  {
   "id": "u20",
-  "service": "ugc-photo-video",
+  "service": "pictures-and-video",
   "q": "the founder's little daughter wanders into the shot",
   "want": [
    {

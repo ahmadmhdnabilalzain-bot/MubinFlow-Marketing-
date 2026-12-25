@@ -31,7 +31,7 @@ consequences are here.
 Ask in triage, before paid work. Absence does not stop planning; it
 stops publishing. Record the permit number or "pending" with an owner.
 The rules are in the compliance pack: healthcare advertising (file
-healthcare-advertising), creators and influencers (file
+healthcare-advertising), advertiser permits (file
 advertiser-and-creator-permits), financial promotion and education
 (their own files). Intake does not interpret them: it records what the
 client holds and sends open questions to the account manager.

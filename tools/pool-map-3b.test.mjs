@@ -79,7 +79,7 @@ test("5: app-design leaves the rules, video-sheets is a study", () => {
   for (const f of open("social-campaigns", "studies").files) {
     assert.notEqual(f.path, "docs/standards/app-design.md");
   }
-  for (const v of ["social-content", "ugc-photo-video"]) {
+  for (const v of ["social-content", "pictures-and-video"]) {
     assert.ok(!open(v, "rules").files.some((f) =>
       f.path === "docs/standards/video-sheets.md"), v);
     assert.ok(open(v, "studies").files.some((f) =>

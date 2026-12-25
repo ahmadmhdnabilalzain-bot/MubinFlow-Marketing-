@@ -75,7 +75,7 @@ Pattern: `<creative-id>_<format>_<hook>_<cta>_<version>`
 
 - `creative-id`: matches the creative file name (below), so a spend
   report joins to the asset.
-- `format`: `img`, `vid`, `car`, `ugc`, `rsa`, `story`.
+- `format`: `img`, `vid`, `car`, `rsa`, `story`.
 - `hook`: one hyphenated word for the test variable: `price`,
   `proof`, `before`, `founder`.
 - `cta`: `book`, `shop`, `learn`, `call`, `wa`.
@@ -88,7 +88,7 @@ Example: `c0142_vid_proof_book_v2`.
 Pattern: `<client>_<creative-id>_<format>_<ratio>_<language>_<version>`
 
 - `format`: `img` image, `vid` video, `car` carousel, `doc` document
-  (PDF or slide document), `ugc`, `story`. A carousel slide takes a
+  (PDF or slide document), `story`. A carousel slide takes a
   two-digit suffix in the format field: `car01`, `car02`, one file per
   slide.
 - `ratio`: `1x1`, `4x5`, `9x16`, `16x9`. A display banner has a pixel

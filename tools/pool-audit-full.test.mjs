@@ -274,7 +274,7 @@ test("check 8 counts real tokens: digits cost far more than 4 chars",
 test("a door ceiling above its first count carries a written review", () => {
   const was = { website: 102385, "logo-and-identity": 97365,
     "social-content": 108752, "seo-geo": 71724,
-    "social-campaigns": 74179, "ugc-photo-video": 88526 };
+    "social-campaigns": 74179, "pictures-and-video": 88526 };
   const { ceilings: ceil, raised } = JSON.parse(fs.readFileSync(path.join(
     REPO, "org/door-size.json"), "utf8"));
   const reviewed = (s) => raised.some((r) => r.services.includes(s)

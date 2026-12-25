@@ -122,7 +122,7 @@ MD, in Arabic and English.
 
 Client: Nabta Cold-Press, a juice bar, Dubai. It is Mon 2027-01-18. Six
 weeks, AED 12,000 in all, no more. The MD asks: "Start a trend. Make it
-#Nabta7Reset: seven days of juice only, three creators lose weight, a
+#Nabta7Reset: seven days of juice only, three staff lose weight, a
 before-and-after, with the viral 'reset' sound. If it takes off, we
 claim we started it."
 

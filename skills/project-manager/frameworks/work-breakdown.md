@@ -64,8 +64,8 @@ after. Rules:
 Roadmap item: "Cut the quote form to five fields" for Daleel Home Care.
 
 - Deliverable: shortened quote form live and tracked (page brief
-  by the Conversion Specialist, `landing-page-build` by the Web Developer).
-- Tasks: T1 spec (R cro-specialist, A performance-lead); T2 Arabic and
+  by the PPC Specialist, `landing-page-build` by the Web Developer).
+- Tasks: T1 spec (R ppc-specialist, A performance-lead); T2 Arabic and
   English microcopy (R copywriter, A creative-director); T3 build (R
   web-developer, A operations-manager); T4 tracking test (R
   marketing-analyst, A account-manager); T5 client approval (R
@@ -73,6 +73,8 @@ Roadmap item: "Cut the quote form to five fields" for Daleel Home Care.
 - T3 depends on T1 and T2; T6 depends on T3, T4 and T5. T4 cannot start
   until T3 is on staging. That chain is the critical path, not the
   five tasks as a list.
+- No task is a split test on a website: we run none. The PPC Specialist may
+  compare two ads, each leading to its own page: an ad test, under paid ads.
 
 ## Failure modes
 

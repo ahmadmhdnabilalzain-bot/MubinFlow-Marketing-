@@ -154,7 +154,8 @@ the classes the rules list (abuse, spam, doxxing), and say so once.
 
 - Error in a post: edit if the platform allows and add a correction
   line; delete only if harmful or illegal, and say so.
-- Hostile influencer: do not reply to the audience; contact privately.
+- Hostile account with a large following: do not reply to the audience;
+  contact privately.
 - Impersonation: report to the platform, post a warning on the real
   account, tell the client's customers on the main channels.
 - Legal or press: stop; send to the Account Manager.

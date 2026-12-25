@@ -6,7 +6,7 @@ import path from "node:path";
 import { SERVICES, packServices, dirOf } from "./pool-packs.mjs";
 
 const W = "website", L = "logo-and-identity", S = "social-content";
-const G = "seo-geo", C = "social-campaigns", U = "ugc-photo-video";
+const G = "seo-geo", C = "social-campaigns", U = "pictures-and-video";
 
 // The pack card and the playbooks that open, present, round, hand over.
 const STEP = ["(^|/)SKILL\\.md$|/playbooks/",

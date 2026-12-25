@@ -39,7 +39,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | --- | --- | --- |
 | Subscription pause, skip, 10% bundle | Layla, founder | 2027-01-22 |
 | Arabic pages for the top 10 products | `web-developer` | 2027-01-29 |
-| Gift-box landing page | `cro-specialist` | 2027-02-05 |
+| Gift-box landing page | `web-developer` | 2027-02-05 |
 | Meta prospecting with short video | `ppc-specialist` | 2027-01-15 |
 | WhatsApp confirmation of cash orders | Omar, operations | 2027-01-15 |
 
@@ -273,5 +273,4 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | `social-media-manager` | Calendar and reply voice | 2026-12-21 |
 | `seo-specialist` | Arabic and English product pages | 2026-12-21 |
 | `ppc-specialist` | Meta, TikTok and search structure | 2026-12-21 |
-| `cro-specialist` | Gift-box page | 2026-12-21 |
 | `arabic-editor` | Arabic brand sheet from the signed strategy | 2026-12-21 |

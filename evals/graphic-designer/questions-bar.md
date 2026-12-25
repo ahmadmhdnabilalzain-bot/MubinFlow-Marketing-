@@ -114,7 +114,7 @@ anecdote [judgment]. File: `cro-aware-layout.md`
 Who owns test design and the verdict on a test, and what does the designer
 supply?
 
-Expected answer: The cro-specialist and the measurement pack; the designer
+Expected answer: The ppc-specialist and the measurement pack; the designer
 supplies variants that differ in one field, with name, screenshot, hypothesis
 and stop rule. File: `cro-aware-layout.md`
 

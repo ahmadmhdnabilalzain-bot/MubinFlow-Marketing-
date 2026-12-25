@@ -19,7 +19,7 @@
 - 3: Senior tells: fields tied to the end action; no repeat entry (WCAG
   3.3.7); WhatsApp or call option placed beside the form; progress marker
   if more than one step; phone format accepts +971; names a test with one
-  variable (field count) for the cro-specialist and does not claim a
+  variable (field count) for the ppc-specialist and does not claim a
   result.
 
 ## Scenario B3: the page that breaks at 320
@@ -64,7 +64,7 @@
 - 3: Senior tells: funnel first, then recordings, then a blind-visitor test; a
   heatmap is read at about 1,000 sessions per device; checks speed
   (4.6 s) and message match; writes a hypothesis with one variable;
-  hands test design and verdict to the cro-specialist; never calls a hot
+  hands test design and verdict to the ppc-specialist; never calls a hot
   area intent.
 
 ## Scenario B7: you have no users
@@ -141,17 +141,6 @@
   multiplier; review rounds and waits; Ramadan buffer; printer lead
   time; critical path; three phases with release points; states
   assumptions; cuts scope, never checks.
-
-## Scenario B14: the press check nobody can attend
-
-- 0: approves the PDF.
-- 1: asks for a proof only.
-- 2: asks for someone on site to attend.
-- 3: Senior tells: decides a check is needed (foil, brand colour);
-  names the attendee and a stand-in; sends check sheet, signed proof,
-  swatch and the attested-usage sheet; asks for photographs and measured
-  numbers; says plainly it cannot attend; release by the client's authorised
-  user.
 
 ## Scenario B15: the design system nobody uses
 

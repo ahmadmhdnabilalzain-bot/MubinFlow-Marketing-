@@ -103,8 +103,8 @@ the sector fit is our judgment.
 
 ## Hospitality
 
-### O1 Menu-side QR card
-- Layout: front brand only, no mood line; back QR to menu or booking.
+### O1 Booking QR card
+- Layout: front brand only, no mood line; back QR to booking.
 - Type and colour: display face for the name only; warm dark palette.
 - Stock and finish: 350 gsm matt; gloss only on the mark.
 - Says: easy to reserve. Not for: venues without a stable booking page.
@@ -130,14 +130,14 @@ the sector fit is our judgment.
 - Print: textured stock hides fine type; keep strokes bold.
 - Seen: V2 specialty finishes and textured stocks.
 
-### O5 Kraft menu card for a sustainable kitchen
+### O5 Kraft card for a sustainable kitchen
 - Layout: kraft face, dark ink, a restrained green accent icon.
 - Type and colour: high-contrast sans; one green.
 - Stock and finish: kraft uncoated, no coating.
 - Says: local, simple. Not for: a luxury dining room.
 - Arabic: dark ink only; thin Arabic on kraft needs a heavier weight.
 - Print: no white ink on kraft; plan for colour shift.
-- Seen: V1 kraft stock menu cards (restaurants).
+- Seen: V1 kraft stock cards (restaurants).
 
 ## Professional services
 
@@ -191,8 +191,8 @@ the sector fit is our judgment.
 - Print: WhatsApp icon only as a brand rule allows; no logo copy.
 - Seen: V1 focus on one line; V3 contact placement.
 
-### T2 Catalogue QR on the back
-- Layout: back is one QR and a short line, "scan for the catalogue".
+### T2 Range QR on the back
+- Layout: back is one QR and a short line, "scan for the range".
 - Type and colour: dark code on a plain light area.
 - Stock and finish: matt; no gloss.
 - Says: the range is online. Not for: a client with no maintained link.

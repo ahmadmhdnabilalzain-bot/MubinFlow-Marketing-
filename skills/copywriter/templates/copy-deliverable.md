@@ -136,7 +136,6 @@ Conflicts between the copy and the client's operating facts, numbered
 | `graphic-designer` | lay out to counts, breaks, order | YYYY-MM-DD |
 | `social-media-manager` | prepare posts and tags | YYYY-MM-DD |
 | `ppc-specialist`, `seo-specialist` | prepare fields and tracking | date |
-| `cro-specialist` | advise the client on its own flow | YYYY-MM-DD |
 | `web-developer` | set lang, direction, links | YYYY-MM-DD |
 | `film-editor` | time words on screen to the cut | YYYY-MM-DD |
 | `creative-director` | sign off or return | YYYY-MM-DD |

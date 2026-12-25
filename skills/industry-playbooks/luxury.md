@@ -155,6 +155,6 @@ A two-boutique Dubai jeweller. All figures are assumptions [judgment].
 ## Hand-offs
 
 creative-director, copywriter and graphic-designer
-`frameworks/sector-luxury.md`; cro-specialist for the WhatsApp route;
+`frameworks/sector-luxury.md`; web-developer for the WhatsApp route;
 arabic-editor for the Arabic wordmark and lines; measurement for lift tests;
 retail-and-online-stores.md and beauty-spa-fitness.md for related sector facts.

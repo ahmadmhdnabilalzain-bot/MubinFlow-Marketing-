@@ -84,7 +84,7 @@ A certification or quality mark on a pack (a seal, a standard's
 logo, a grade sign, an award badge) is a claim by the client at the
 date the film runs. The supplied photograph is the product as it is.
 The composite pass never paints a mark out or in; the compliance pack holds the
-rule (`../compliance/SKILL.md`); an open claim is noted for the account
+rule (`../../compliance/SKILL.md`); an open claim is noted for the account
 manager and no person is waited for. This section sorts the
 cases and sets a default that does not wait.
 
