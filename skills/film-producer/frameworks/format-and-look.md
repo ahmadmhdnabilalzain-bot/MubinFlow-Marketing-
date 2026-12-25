@@ -130,10 +130,8 @@ Exposure time = (shutter angle / 360) / frame rate. [S-p1-16]
 - Skin: protect it in the grade; the UAE audience spans very fair to
   very deep skin; keep it natural and avoid orange casts. [judgment]
 
-## Shutter and flicker, computed 2026-12-14
+## Shutter, computed 2026-12-14
 
-Pulse-period rule and PWM fixtures: [flicker-and-tlci.md](flicker-and-tlci.md);
-camera ceilings: [camera-specs-and-flicker.md](camera-specs-and-flicker.md).
 Frame-rate and timebase sums:
 [frame-rate-arithmetic.md](frame-rate-arithmetic.md).
 
