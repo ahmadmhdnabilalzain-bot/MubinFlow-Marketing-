@@ -118,3 +118,5 @@ Settled by hand, both meanings kept:
 - floors-doc: a removed seat reads "removed seat", not a code.
 - read-back-service: the page call gives `keep`, which the core now
   requires (read-back-order.ts passes it in the product).
+- intake-stages: the agent is shown the service by its listed name,
+  "Social media content creation".
