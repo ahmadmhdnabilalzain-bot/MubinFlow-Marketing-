@@ -19,7 +19,7 @@ for (const [a, b] of [['ours', 'theirs'], ['theirs', 'ours']]) {
     + 'concepts, 1 = variations of one). Answer "X: n" and "Y: n" on '
     + 'two lines, then one sentence each on the closest pair.';
   const r = await withUsage({ job: 'INT-mubinflow-ae-site',
-    step: 'bar-judge', role: 'blind-judge', root: process.env.MF_JOBS_ROOT },
+    step: 'bar-judge', role: 'creative-director', root: process.env.MF_JOBS_ROOT },
   () => claudeAsk({ model: 'claude-sonnet-5-5', task, system: 'You are an '
     + 'impartial judge of creative concepts.' }));
   out.push({ X: a, Y: b, text: r.text, costUsd: r.costUsd });

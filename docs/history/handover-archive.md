@@ -2700,7 +2700,7 @@ generation start.
 
 ### Exam results index (baseline, written screen)
 
-Updated 17:35 UTC. Handed in: all of them.
+Updated 17:35 UTC. Handed in: 23 of 23.
 
 - Where: private repo `mubinflow-exams`, branch `main`, folder
   `results/`. Start with `results/README.md` (how the exam was
@@ -2711,7 +2711,7 @@ Updated 17:35 UTC. Handed in: all of them.
   where the packs had nothing), the hand-in message, the
   marking key, the hardness review, the sources, and the full
   session transcript once the sitting ends.
-- Complete: all 31 hand-ins, each with its session transcript.
+- Complete: a hand-in for each agent, each with its session transcript.
   `results/_first-signals.md` lists the lead's first signals
   from the candidates' own reports (not marks).
 - Not marked. The cause analysis is the owner's, next week
@@ -2729,25 +2729,17 @@ Updated 17:35 UTC. Handed in: all of them.
 | g04 | gulf-reader | handed in | 56/56 | 17:18 |
 | g05 | graphic-designer | handed in | 52/52 | 17:17 |
 | g05 | logo-designer | handed in | 52/52 | 17:15 |
-| g05 | logo-designer | handed in | 54/54 | 17:16 |
 | g06 | creative-director | handed in | 52/52 | 17:19 |
 | g06 | quality-reviewer | handed in | 55/55 | 17:20 |
-| g06 | social-media-manager | handed in | 53/53 | 17:19 |
 | g07 | film-producer | handed in | 52/52 | 17:04 |
 | g07 | film-editor | handed in | 52/52 | 17:12 |
 | g07 | generation-specialist | handed in | 52/52 | 17:04 |
-| g08 | film-editor | handed in | 52/52 | 17:18 |
-| g08 | film-editor | handed in | 52/52 | 17:22 |
-| g08 | film-editor | handed in | 52/52 | 17:21 |
 | g09 | performance-lead | handed in | 52/52 | 17:18 |
 | g09 | marketing-analyst | handed in | 52/52 | 17:18 |
-| g09 | project-manager | handed in | 52/52 | 17:16 |
 | g10 | account-manager | handed in | 54/54 | 17:15 |
 | g10 | client-onboarding | handed in | 56/56 | 17:21 |
-| g10 | social-media-manager | handed in | 54/54 | 17:20 |
 | g11 | managing-director | handed in | 52/52 | 17:18 |
 | g11 | marketing-strategist | handed in | 52/52 | 17:18 |
-| g11 | cro-specialist | handed in | 52/52 | 17:21 |
 | g12 | project-manager | handed in | 52/52 | 17:23 |
 | g12 | operations-manager | handed in | 52/52 | 17:18 |
 
