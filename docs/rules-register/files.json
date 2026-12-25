@@ -21851,6 +21851,34 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-ads-needs.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// What a client must have, or answer, before we can start ",
+    "an ad on a ⏎ // platform: a client never pays for what we ",
+    "cannot start. One table,"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/review-ads-site.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-ads-needs.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// What a client must have, or answer, before we can start ",
+    "an ad on a ⏎ // platform: a client never pays for what we ",
+    "cannot start. One table,"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/review-ads-site.test.ts"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-alternatives.ts",
    "rules": 1,
    "kinds": "all",
@@ -27817,6 +27845,30 @@
    "evidence": [
     "packages/host-prod/tests/ads-platforms.test.ts",
     "packages/host-prod/tests/ads-run-zernio.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-youtube-parts.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the film is the approved ad's own, never a later form's"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-goal-table.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-youtube-parts.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the film is the approved ad's own, never a later form's"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-goal-table.test.ts"
    ]
   },
   {
@@ -43629,11 +43681,9 @@
     "// never deleted: the old paused campaign is kept on the ",
     "record"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-bid.test.ts"
    ]
   },
   {

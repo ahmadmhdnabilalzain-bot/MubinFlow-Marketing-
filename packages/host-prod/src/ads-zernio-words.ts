@@ -18,9 +18,10 @@ export function bodyOf(c: AdsCreative, form: MarketingAdsForm): string {
   return en ? c.text.en : c.text.ar;
 }
 
-/** Platforms whose line is too short for two languages: with both, one
- * ad runs for each (5bf). */
-export const ONE_EACH: readonly string[] = ["tiktok", "snapchat"];
+/** Platforms whose line is too short for two languages: with both,
+ * each has its own ad (5bf); YouTube's one ad holds a line of each. */
+export const ONE_EACH: readonly string[] = ["tiktok", "snapchat",
+  "youtube"];
 
 /** The English first, then the Arabic in the same ad group. */
 export const apart = (c: AdsCreative, form: MarketingAdsForm) =>

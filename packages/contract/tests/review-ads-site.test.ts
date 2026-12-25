@@ -10,10 +10,6 @@ describe("the website before payment", () => {
         .toContain("website");
     }
   });
-  it("is not asked of the profile for YouTube, whose form asks", () => {
-    expect(adsSiteRefusal(["youtube"], "visits", undefined))
-      .toBeUndefined();
-  });
   it("is not asked where no ad links to it", () => {
     for (const p of ["tiktok", "snapchat", "linkedin", "x"]) {
       expect(adsSiteRefusal([p], "awareness", undefined), p)

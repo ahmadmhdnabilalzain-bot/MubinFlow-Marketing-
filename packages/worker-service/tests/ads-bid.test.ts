@@ -2,6 +2,7 @@
 // for the order, with its reason: no figure of ours stands in for it.
 import { describe, expect, it, vi } from "vitest";
 import { setBids } from "../src/ads-bid";
+import { link } from "../src/ads-order-plan";
 import type { AdsPlan } from "../src/ads-ports";
 import { adsPreviewOver } from "../src/ads-preview";
 import { queuedMessages } from "../src/client-messages";
@@ -50,5 +51,29 @@ describe("the mail that shows a YouTube ad", () => {
       .find((m) => m.key.endsWith("/shown"))!;
     expect(mail.en).toContain(link);
     expect(mail.en).toContain("not shown");
+  });
+});
+
+describe("the earlier figures of one Google account", () => {
+  const read = async (youtube: string) => {
+    const asked: string[] = [];
+    const own = (platform: string, adAccountId: string) => ({ platform,
+      adAccountId, accountId: "x", owned: true });
+    const r = { client: "c", order: "o", s: { asked: [] } as never,
+      cfg: { periodStart: "2026-12-26", form: { platforms: [
+        { platform: "google" }, { platform: "youtube" }] } },
+      p: { accounts: { linked: async () => [own("google", "111"),
+        own("youtube", youtube)] }, run: { totals: async (
+        _c: string, _o: string, x: string) => { asked.push(x);
+        return { spendAed: 100 }; } } } };
+    await link(r as never);
+    return asked;
+  };
+  it("are read once, not once for Search and again for YouTube",
+    async () => {
+      expect(await read("111")).toEqual(["google"]);
+    });
+  it("are read for each of two accounts", async () => {
+    expect(await read("222")).toEqual(["google", "youtube"]);
   });
 });

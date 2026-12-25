@@ -7,7 +7,8 @@
 // client is asked to fill it.
 import {
   adsBudgetRefusal, adsGoalRefusal, adsMediaRefusal, adsNeedsRefusal,
-  adsOffRefusal, adsSiteRefusal,
+  adsNameRefusal, adsOffRefusal,
+  adsSiteRefusal,
   type MarketingAdsForm,
 } from "@payroll/contract";
 import type { ProdHost } from "./build";
@@ -48,12 +49,13 @@ export function adsFormGate(h: ProdHost) {
       if (f?.client !== client) return FILL_THE_FORM;
       // a form saved before a rule is not paid for either
       const on = f.platforms.map((p) => p.platform);
+      const own = await clientAssets(h).business(client);
       return adsGoalRefusal(f.goal, on)
         ?? adsNeedsRefusal(on, f.accounts)
         ?? adsBudgetRefusal(f.adBudget.monthlyAed, on)
         ?? adsOffRefusal(on, await adsBuildable(h))
-        ?? adsSiteRefusal(on, f.goal,
-          (await clientAssets(h).business(client)).site)
+        ?? adsSiteRefusal(on, f.goal, own.site)
+        ?? adsNameRefusal(on, own.name)
         ?? adsMediaRefusal(on, await clientAssets(h).files(client));
     },
     opened: async (client: string, o: Opened): Promise<void> => {

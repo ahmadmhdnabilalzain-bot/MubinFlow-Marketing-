@@ -48,7 +48,14 @@ async function baseline(r: AdsRun, platforms: AdsPlatform[]) {
   const from = addDays(r.cfg.periodStart, -30);
   const out: Partial<Record<AdsPlatform, AdsTotals>> = {};
   r.s.baselineRange = { from, to };
+  // YouTube and Google Search on one Google account share what it ran
+  // before: it is said once, on Google Search
+  const account = (x: AdsPlatform) =>
+    r.s.linked.find((l) => l.platform === x)?.adAccountId;
+  const shared = platforms.includes("google")
+    && account("youtube") === account("google");
   for (const x of platforms) {
+    if (x === "youtube" && shared) continue;
     out[x] = await r.p.run.totals(r.client, r.order, x, from, to);
   }
   return out;

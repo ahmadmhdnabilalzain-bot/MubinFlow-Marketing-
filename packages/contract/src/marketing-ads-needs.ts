@@ -174,6 +174,20 @@ export const adsSendsToSite = (platform: string, goal: string) =>
     || platform === "google" || goal === "visits"
     || (platform === "snapchat" && goal === "followers"));
 
+/** The longest business name each shows on its ad. */
+export const ADS_NAME_CAPS: Readonly<Record<string, number>> = {
+  snapchat: 32, youtube: 25 };
+
+/** Before payment: the business name fits every ticked platform's ad. */
+export function adsNameRefusal(ticked: readonly string[],
+  name: string): string | undefined {
+  const p = ticked.find((x) => [...name].length
+    > (ADS_NAME_CAPS[x] ?? Infinity));
+  return p && `${named(p)} shows a business name of at most `
+    + `${ADS_NAME_CAPS[p]} characters and yours is longer. `
+    + `Untick ${named(p)}`;
+}
+
 /** Before payment: a ticked platform whose ad links to the website has
  * one to link to. */
 export function adsSiteRefusal(ticked: readonly string[], goal: string,
