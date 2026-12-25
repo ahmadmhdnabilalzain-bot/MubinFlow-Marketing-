@@ -2,6 +2,8 @@
 
 ROLE: WORKER
 
+Branch: the one named in the message that started you. Report to the lead.
+
 Read `docs/briefs/attachments/lean-rules.md` first and follow it, then
 `docs/briefs/attachments/intake-checklist.md`: the lead's list.
 

@@ -3,6 +3,7 @@
 ROLE: WORKER
 
 Read `docs/briefs/attachments/lean-rules.md` first and follow it.
+Branch: the one named in the message that started you. Report to the lead.
 
 The owner, 25 December 2026 (LEDGER 5dp): "a staff cannot disagree with
 his manager ... they already got the whole picture about the brief and

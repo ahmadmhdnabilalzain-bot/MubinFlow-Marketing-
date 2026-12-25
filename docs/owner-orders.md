@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T19:20Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T19:46Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -32,7 +32,7 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` 9 parts joined; checked again on the joined version
 - **2.2** No talk ends without a final confirmation
-  `----` 48 kinds pass alone; the endless one is mended, to be rerun
+  `----` 5 of 40 kinds went on without both; 1 mended, 4 in work
 - **2.3** The manager's approval after checking the work is the confirmation
   `o---` Built, joining
 - **2.4** Talks are open, like in a real company
@@ -65,7 +65,7 @@ is added here the moment it comes.
 - **3.10** The maker does it, the manager checks it
   `o---` Same work as the line above
 - **3.11** Words arrive whole: not cut, summed up or limited
-  `o---` Meeting record refused two-line answers; being mended
+  `o---` About 70 more limits found and taken out; not checked by me yet
 - **3.12** Both sides say all the other needs
   `----` List written; the code that refuses less is written too
 - **3.13** Three rounds only as an alarm, never the way
@@ -73,7 +73,7 @@ is added here the moment it comes.
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk
-  `o---` Turn and clock limits out; reviewer found 5 points, in work
+  `o---` Turn and clock limits out; longest messages being tested
 
 ## 4 What a conversation between agents holds
 
@@ -142,7 +142,7 @@ is added here the moment it comes.
 - **6.15** No website yet: a longer brief, the client tells us all
   `o---` Story lines written; 150 played clients show gaps, in work
 - **6.16** Logical order: logo first, then website, then search
-  `----` One table is written; the chat and payment read it
+  `----` Built, tried with a client who has only a licence; merge 3
 - **6.17** It always asks for examples the client likes, in every service
   `----` Asked today, but the client had to answer; that goes
 - **6.18** No examples given: no hold, we make our own direction
@@ -178,7 +178,7 @@ is added here the moment it comes.
 - **8.2** Kept: Insurance Brokers and Projects screenshots
   `o---` Checked again before the merge
 - **8.3** Kept: the study of the 53 websites
-  `o---` Checked again before the merge
+  `o---` Files stay; do agents use it? Your answer is open
 - **8.4** Old walk-throughs and trial orders go, with their logs
   `----` 1,421 more files gone (18:38), by the worker's count
 - **8.5** Decoration and tea pictures go, with their logs
@@ -192,7 +192,7 @@ is added here the moment it comes.
 - **8.9** Proof that nothing you asked to remove remains
   `----` Test is being written
 - **8.10** No agent linked to the old knowledge pool, at all
-  `----` Most links cut; a second worker looks for any left
+  `----` Website agents cut off too; tests on all 23 still to pass
 
 ## 9 How every order is applied
 

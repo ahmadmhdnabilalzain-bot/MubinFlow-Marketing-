@@ -2,6 +2,8 @@
 
 ROLE: WORKER
 
+Branch: the one named in the message that started you. Report to the lead.
+
 Read `docs/briefs/attachments/lean-rules.md` first and follow it.
 
 The owner, 25 December 2026 (LEDGER 5dr): "you can't tell me that, we did
