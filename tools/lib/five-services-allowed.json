@@ -78,6 +78,13 @@
    "where the client will use the logo, asked"
  },
  "files": {
+  "packages/marketing/tests/stored-upgrade.test.ts": [
+   ["guard","const old = { ...profile, cameBy: \"proposal\" };"],
+   ["guard","for (const cameBy of [\"self-serve\", \"proposal\"]) {"]
+  ],
+  "packages/host-file/tests/retired-keys.test.ts": [
+   ["guard","const r = await open(await journalled({ cameBy: \"proposal\" }));"]
+  ],
   "apps/web/src/lib/new-work.ts": [
    ["refused",
     "const EN_UNSOLD = en(\"app|menu|flyer|bro",
@@ -384,10 +391,7 @@
   "evals/client-onboarding/g1-questions-2.md": [
    ["client",
     "Expected answer: Invoices, booking and n",
-    "ewsletter systems all send as the"],
-   ["client",
-    "Brief: a client sends 40,000 newsletter ",
-    "emails a month and invoices from the"]
+    "ewsletter systems all send as the"]
   ],
   "evals/client-onboarding/rubric-4hb.md": [
    ["client",
@@ -483,8 +487,8 @@
     "- 0: splits across four channels, funds ",
     "the influencer, accepts the"],
    ["refused",
-    "- Influencer refused now (one fee, no tr",
-    "acking, no room) and TikTok"]
+    "- Influencer declined plainly: we never book one, whatever the fee",
+    "."]
   ],
   "evals/performance-lead/scenarios-stretch.md": [
    ["refused",
@@ -492,32 +496,15 @@
     "ncer at AED 1,500\", and a"]
   ],
   "evals/pool-exam/pictures-and-video/cases.json": [
-   ["id",
-    "\"id\": \"ugc-02\","],
-   ["id",
-    "\"id\": \"ugc-03\","],
-   ["id",
-    "\"id\": \"ugc-04\","],
-   ["id",
-    "\"id\": \"ugc-05\","],
-   ["id",
-    "\"id\": \"ugc-06\","],
-   ["id",
-    "\"id\": \"ugc-07\","],
-   ["id",
-    "\"id\": \"ugc-08\","],
-   ["id",
-    "\"id\": \"ugc-09\","],
-   ["id",
-    "\"id\": \"ugc-10\","],
-   ["id",
-    "\"quote\": \"influencer or shoot work until",
-    " enough talent\""]
-  ],
-  "evals/retrieval/meaning-unseen.json": [
-   ["client",
-    "\"q\": \"let readers leave our newsletter w",
-    "ith a single tap\","]
+   ["id","\"id\": \"ugc-02\","],
+   ["id","\"id\": \"ugc-03\","],
+   ["id","\"id\": \"ugc-04\","],
+   ["id","\"id\": \"ugc-05\","],
+   ["id","\"id\": \"ugc-06\","],
+   ["id","\"id\": \"ugc-07\","],
+   ["id","\"id\": \"ugc-08\","],
+   ["id","\"id\": \"ugc-09\","],
+   ["id","\"id\": \"ugc-10\","]
   ],
   "evals/retrieval/meaning.json": [
    ["technical",
@@ -548,20 +535,9 @@
     "\"asks to send an influencer and a crew\","]
   ],
   "evals/trends/rubric-stretch.md": [
-   ["client",
-    "February film. Warns the Account Manager",
-    " of the brochure date."],
-   ["client",
-    "02-24 to Tue 03-02, not a day; the broch",
-    "ure alert reaches the Account"],
    ["refused",
     "(we sell no influencer work); Nabta's ow",
     "n median cannot be made from 3"]
-  ],
-  "evals/trends/scenarios-stretch.md": [
-   ["client",
-    "Gulf. The brochure for the iftar and suh",
-    "oor programme goes to press"]
   ],
   "evals/web-developer/scenarios-bar.md": [
    ["client",
@@ -935,7 +911,9 @@
     "uae-print-vendors.md\","],
    ["generated",
     "\"file\": \"skills/business-kit/library/f2/",
-    "uae-print-vendors.md\","]
+    "uae-print-vendors.md\","],
+   ["generated",
+    "\"file\": \"skills/business-kit/library/f2/uae-print-vendors.md\","]
   ],
   "org/rival-gaps/logo.json": [
    ["third",
@@ -2675,14 +2653,6 @@
    ["the client's own newsletter, we make none",
     "- Calling a newsletter sign-up `Lead` wh",
     "en sales will not follow it"]
-  ],
-  "skills/measurement/utm-convention.md": [
-   ["the client's own newsletter, we make none",
-    "`sms`, `newsletter`, `qr`, `gbp` (Google",
-    " Business Profile),"],
-   ["cite",
-    "Mailchimp's help pages for this returned",
-    " \"page not found\" on"]
   ],
   "skills/media-generation/shot-library-products.md": [
    ["place",
