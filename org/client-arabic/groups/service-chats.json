@@ -9,10 +9,7 @@
   "name.seo-geo": "SEO, GEO and related services",
   "name.social-campaigns": [
    "Social media scheduling and campaign management"
-  ],
-  "name.ugc": "UGC",
-  "name.photography": "Photography",
-  "name.videography": "Videography"
+  ]
  },
  "ar": {
   "name.website": "الموقع الإلكتروني",
@@ -26,9 +23,6 @@
   ],
   "name.social-campaigns": [
    "جدولة المحتوى وإدارة الحملات على وسائل التواصل الاجتماعي"
-  ],
-  "name.ugc": "محتوى صنّاع المحتوى (UGC)",
-  "name.photography": "التصوير الفوتوغرافي",
-  "name.videography": "التصوير بالفيديو"
+  ]
  }
 }
