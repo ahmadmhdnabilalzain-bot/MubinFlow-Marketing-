@@ -549,9 +549,10 @@
   ]},
   {"file":
    "spatial-and-delivery-formats.md",
-   "hash":"21ddb0a891",
+   "hash":"a120e6b434",
    "tags":[
-   "stereo","spatial","venue","atmos","music","service","client","rate"
+   "stereo","spatial","atmos","music","service","client","checked",
+   "refresh"
   ],"sections":[
    [1,1,"Spatial and delivery formats"],
    [9,2,"When spatial is worth it, and when not"],
@@ -559,9 +560,9 @@
    [44,2,"What this means for a film's sound"],
    [60,2,"Choosing"],
    [72,2,"Delivery formats by destination (summary)"],
-   [84,2,"Refresh cadence on a venue screen"],
-   [98,2,"Decision points"],
-   [109,2,"Worked mini-example (fictional)"]
+   [82,2,"Refresh cadence on a screen"],
+   [93,2,"Decision points"],
+   [104,2,"Worked mini-example (fictional)"]
   ]},
   {"file":
    "speech-models-and-settings.md",

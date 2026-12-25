@@ -225,6 +225,6 @@ File: variable-fonts.md
 Level: expert. Selection. A client changes prices monthly and wants them
 shown. Which format, and what misfits?
 
-Expected: A screen or menu board; offset print misfits.
+Expected: A social post or website page; offset print misfits.
 
 File: choosing-format-medium-finish.md

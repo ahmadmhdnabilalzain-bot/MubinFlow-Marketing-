@@ -104,13 +104,13 @@ of at least 2.7.
   scheduling; first order as the event; catalogue sales plus
   retargeting; refresh calendar; checks the account's own list.
 
-## Scenario 30: install ads before the app exists
+## Scenario 30: order ads before the new website is live
 
 - 0: leaves the lines on 22 April.
 - 1: moves one line, keeps the old call to action.
-- 2: starts installs on 29 April, runs reach first.
-- 3 senior tells: week one runs reach, brand search and creator ads;
-  conversion lines follow passed tracking and live store pages;
+- 2: starts order lines on 29 April, runs reach first.
+- 3 senior tells: week one runs reach and brand search; conversion lines
+  follow passed tracking and a live order page;
   "link your ID" waits for the feature; every flight row names ready
   creative; first order is the optimisation event.
 

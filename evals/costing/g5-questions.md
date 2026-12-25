@@ -71,15 +71,15 @@ real saving.
 File: library/g5/print-runs-and-wastage.md
 
 ### G5-Q26 (selection)
-Brief: a 30-second TV spot needs music. Library standard social tier or
+Brief: a 30-second paid video ad needs music. Library standard social tier or
 extended?
 
-Expected: Extended: TV needs the extended audio tier; social tier is not valid.
+Expected: Extended: paid video needs the extended tier; social is not valid.
 
 File: library/g5/music-licence-costing.md
 
 ### G5-Q27 (selection)
-Brief: 150 menus, no dates. Digital short run or offset?
+Brief: 150 letterheads, no dates. Digital short run or offset?
 
 Expected: Digital short run; offset set-up swamps a run that small.
 

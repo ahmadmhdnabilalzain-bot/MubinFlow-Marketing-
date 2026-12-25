@@ -1220,7 +1220,7 @@
   },
   {
    "id": "evals/business-kit/rubric.md",
-   "rules": 15,
+   "rules": 16,
    "kinds": "logo-and-identity",
    "words": [
     "of at least 2.7. Where a scenario asks for a studied ",
@@ -5310,11 +5310,11 @@
   },
   {
    "id": "evals/generation-specialist/rubric-bt.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content pictures-and-video",
    "words": [
-    "- 1: refuses both with no reasoning. ⏎ frame, references, ",
-    "audio), then by our own record, never by price;"
+    "- 3: senior tells: Arabic is never drawn by a picture ",
+    "model ⏎ - 1: refuses both with no reasoning."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -90709,7 +90709,7 @@
   },
   {
    "id": "skills/sound-design/frameworks/spatial-and-delivery-formats.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "pictures-and-video",
    "words": [
     "\"surround\", or when one mix must go to several kinds of ",

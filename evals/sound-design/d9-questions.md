@@ -118,12 +118,12 @@ blurred frame; the onset may lead by 1 to 2 frames so the peak lands there
 File: playbooks/effects-to-picture.md
 
 ### Q16
-An LED venue screen redraws at 60 Hz and the film runs at 25 fps. What is
+A phone screen redraws at 60 Hz and a website film runs at 25 fps. What is
 the refresh cadence and what does it do to a pan?
 
 Expected: 60 / 25 = 2.4 redraws a frame, an uneven pattern that judders on
 pans; prefer a delivery rate that divides the refresh rate
-(heading: Refresh cadence on a venue screen).
+(heading: Refresh cadence on a screen).
 
 File: frameworks/spatial-and-delivery-formats.md
 

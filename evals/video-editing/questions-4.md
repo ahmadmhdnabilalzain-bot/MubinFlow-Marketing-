@@ -66,18 +66,17 @@ within 0.5 LU of the control, with a variant table of what changed.
 File: `variants-and-sound-off.md`
 
 ### Q66
-What does the pack say about rhythm figures in a long video?
+What is the "reset" in a reel, and how often does it come?
 
-Expected answer: They are a floor for change, not a call for interruptions;
-do not add cuts or zooms only to reach them where the content holds the
-viewer.
+Expected answer: Every 8 to 12 seconds, a new shot type, zoom or sound
+accent, placed where the spoken point turns.
 File: `rhythm-by-format.md`
 
 ### Q67
-Where does attention drop in a long video, and what goes there?
+A talking head in a reel holds 6 seconds with no change. What is the risk, and
+the limit?
 
-Expected answer: After the intro, after each chapter heading, the first long
-explanation and an ad slot; place the strongest material just after each.
+Expected answer: It loses people; no more than 4 s without a change.
 File: `rhythm-by-format.md`
 
 ### Q68
