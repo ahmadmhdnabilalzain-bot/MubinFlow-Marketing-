@@ -33,9 +33,9 @@ whether it earns a place; the specialist pack holds the method.
   [ecommerce](../../ecommerce/SKILL.md) and the media buying pack for
   retail media.
 - **App marketing**: only where the app is the product's centre
-  (delivery, mobility, fintech). Load
-  [app ads](../../ppc-specialist/library/app-ads/index.md): paid
-  installs after retention is known.
+  (delivery, mobility, fintech). Use
+  the ads pack's app ads files; paid installs after
+  retention is known.
 - **Outdoor and radio**: see
   [offline and earned media](offline-and-earned-media.md).
 

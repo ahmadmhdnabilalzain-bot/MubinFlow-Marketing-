@@ -30,7 +30,5 @@ Sources S6000 to S6006 are in [sources](../../sources.md).
 ## Playbooks and examples
 
 - [Check a supplier quote](check-a-supplier-quote.md)
-- [Surf club film](example-surf-club-film.md)
-- [Bakehouse creator campaign](example-bakehouse-creator.md)
 
 Script: `../../scripts/budget-check.mjs` and its test.

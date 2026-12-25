@@ -125,10 +125,7 @@ countries": A foreign part. "created_at_utc", "the times look off",
 "upload file", "import failed", "wrong day": file time zone, in Google
 lead signals. "reconcile script", "anomaly report": API and automation.
 - [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
-
-- [CRM outcomes to ad platforms](frameworks/crm-outcomes-to-ad-platforms.md):
-  read when the client buys leads and the pixel counts only form fills.
-
+- [CRM to ads](frameworks/crm-outcomes-to-ad-platforms.md): lead quality.
 Playbooks:
 - [Paid media plan](playbooks/paid-media-plan.md): read to write the plan
 - [TikTok campaigns build](playbooks/tiktok-campaign-build.md): read first

@@ -11,7 +11,7 @@ do.
 - [Attribution partners](attribution-partners.md): partner choice,
   reconciling installs and fraud checks.
 - [iOS attribution](skan-adattributionkit.md): postbacks and delays.
-- [Sources](sources.md): the pages behind the `[S]` tags here.
+- [Sources](../../sources.md): the pages behind the `[S]` tags here.
 
 ## Rules for every app ad
 

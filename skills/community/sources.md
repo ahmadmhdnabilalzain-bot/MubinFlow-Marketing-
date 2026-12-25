@@ -324,16 +324,6 @@ bot wall), so the law's articles were not read there.
 - tier: P
 - supports: harassment, doxing, false or manipulated content, report route
 
-## S35
-- title: UAE Introduces Mandatory Advertiser Permit for Content Creators
-- publisher: Al Tamimi and Company
-- url: https://www.tamimi.com/law-update/technology-edition/articles/uae-introduces-mandatory-advertiser-permit-for-content-creators/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: S
-- supports: Media Council (now the NMA) permit announced July 2025;
-  anyone posting promotional content; standard and visitor types
-
 ## S36
 - title: Spam (Community Standards)
 - publisher: Meta Transparency Center

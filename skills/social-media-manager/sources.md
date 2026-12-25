@@ -3001,3 +3001,43 @@ page was opened.
   website checkout and customers go to the seller's own website to pay.
   Verbatim: "customers are now directed to your own website to
   complete the purchase."
+
+## S41021
+- title: Instagram API with Instagram Login: messaging API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Instagram standard messaging window, Click-to-Direct window, Human
+  Agent window, automated-experience disclosure, escalation path, inbox limits
+
+## S41022
+- title: Send a private reply to a commenter
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api/private-replies/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: one private reply per comment, seven-day limit, Live rule, follow-
+  up only after a reply
+
+## S41023
+- title: Messenger Platform policy overview
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/messenger-platform/policy/policy-overview
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: standard messaging window, message tags, sponsored messages,
+  30-second bot responsiveness rule, disclosure
+
+## S41024
+- title: Graph API rate limiting
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/graph-api/overview/rate-limiting/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Instagram messaging call limits per account: private replies, Send
+  API, Conversations API

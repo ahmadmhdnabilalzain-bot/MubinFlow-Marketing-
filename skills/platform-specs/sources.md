@@ -1225,28 +1225,6 @@
 - tier: P
 - supports: business name and logo assets; RSA limits
 
-## S825
-- title: 3GPP TS 23.040 V20.0.0, Technical realization of the Short Message
-  Service (SMS)
-- publisher: 3GPP
-- url: https://www.3gpp.org/ftp/Specs/archive/23_series/23.040/
-- published: 2026-09
-- retrieved: 2026-12-13
-- tier: P
-- supports: 140 octets per message; concatenated messages hold 153 default
-  alphabet characters or 67 UCS2 characters; up to 255 parts
-
-## S826
-- title: 3GPP TS 23.038 V19.0.0, Alphabets and language-specific information
-- publisher: 3GPP
-- url: https://www.3gpp.org/ftp/Specs/archive/23_series/23.038/
-- published: 2025-10
-- retrieved: 2026-12-13
-- tier: P
-- supports: GSM 7-bit default alphabet and extension table; Arabic cannot
-  be encoded in it and needs UCS2; each extension character reduces the
-  count by one
-
 ## S8804
 - title: Marketing API authorization and Access Tier
 - publisher: Meta for Developers
@@ -1503,15 +1481,6 @@
   measurement allowance; UAE rate card 1998 x 1080, Dolby Stereo 82 dB,
   one DCP per location (2023 card); UK sheet Leq(m) 82 dB per ISO 21727
 
-## S14482
-- title: IAB DOOH creative specifications (section 4)
-- publisher: Interactive Advertising Bureau
-- url: https://www.iab.com/wp-content/uploads/2019/03/DOOHSection4.pdf
-- published: 2019-03
-- retrieved: 2026-12-14
-- tier: P
-- supports: poster and video file sizes, DPI, weights and loop lengths
-
 ## S14483
 - title: Advantage+ creative, get started (Marketing API)
 - publisher: Meta for Developers
@@ -1533,16 +1502,6 @@
 - supports: limits 250, 2,000, 10,000, 100,000, unlimited; 80 mps default,
   1,000 mps upgrade, 20 mps shared numbers; marketing on Cloud API
   stops 2027-10-13, new accounts from 2027-04-13
-
-## S14485
-- title: Gmail clipping; Gmail sender requirements
-- publisher: Klaviyo; Google Workspace Admin Help
-- url: https://help.klaviyo.com/hc/en-us/articles/115000591251
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: 102 KB desktop, 20 KB iOS, 75 KB other mobile; one-click
-  unsubscribe above 5,000 messages a day (support.google.com/a/answer/81126)
 
 ## S14486
 - title: Instagram content publishing; Google Ads account limits
@@ -1811,25 +1770,6 @@
 - tier: P
 - supports: locale list that includes UAE; supply source availability varies by
   locale
-## S16618
-- title: 3GPP TS 23.040 V18.0.0 (2024-05) technical realization of SMS
-- publisher: ETSI
-- url: https://www.etsi.org/deliver/etsi_ts/123000_123099/123040/18.00.00_60/ts_123040v180000p.pdf
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: 140 octet limit; concatenated short messages with 8-bit and 16-bit
-  reference numbers; user data header
-## S16619
-- title: 3GPP TS 23.038 V18.0.0 (2024-05) alphabets and language-specific
-  information
-- publisher: ETSI
-- url: https://www.etsi.org/deliver/etsi_ts/123000_123099/123038/18.00.00_60/ts_123038v180000p.pdf
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: GSM 7-bit default alphabet and extension table; UCS2 16-bit
-
 ## S20800
 - title: Post and share updates
 - publisher: LinkedIn Help
