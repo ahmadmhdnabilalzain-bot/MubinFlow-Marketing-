@@ -69,7 +69,8 @@ test('held again is a new alarm; two rows are two alarms', async () => {
 /** A floor piece held: the talk on its shelf, filed by the floor's own
  * writer with its verdict file. */
 const floorPiece = async (w) => {
-  const out = path.join(w.jobs, 'WL-15', 'floor', 'logo.verdict.json');
+  const out = path.join(w.jobs, 'internal', 'WL-15', 'floor',
+    'logo.verdict.json');
   keepJson(out, { jobNumber: 'WL-15', talk: { id: 'floor:logo' },
     orderFile: w.order });
   talkShelf(path.dirname(out)).put(await heldTalk('floor:logo'));
@@ -112,7 +113,7 @@ test('a floor piece its maker still refuses raises a new alarm',
 
 test('a people picture held in the job folder', async () => {
   const w = world();
-  const dir = path.join(w.jobs, 'WL-15', 'people');
+  const dir = path.join(w.jobs, 'internal', 'WL-15', 'people');
   const file = path.join(dir, 'talks.json');
   w.step(async () => {
     if (fs.existsSync(file)) return;
@@ -132,7 +133,8 @@ test('a people picture held in the job folder', async () => {
 
 test('a social row does not hold a website order', async () => {
   const w = world();
-  const file = path.join(w.jobs, 'WL-15', 'people', 'held.json');
+  const file = path.join(w.jobs, 'internal', 'WL-15', 'people',
+    'held.json');
   const social = heldRow({ order: 'SM-2', matter: 'post:1',
     seat: 'quality-reviewer', why: WHY, at: '2026-12-21T07:00:00Z' });
   w.step(async () => {

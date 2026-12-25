@@ -45,7 +45,8 @@ function decision() {
 function floor() {
   const jobs = tmp();
   process.env.MF_JOBS_ROOT = jobs;
-  const out = path.join(jobs, 'J1', 'floor', 'logo.verdict.json');
+  const out = path.join(jobs, 'internal', 'J1', 'floor',
+    'logo.verdict.json');
   put(out, {});
   const a = { out, job: 'J1', kind: 'logo', subject: 'the mark' };
   const judge = async (talk) => {
@@ -63,7 +64,8 @@ function floor() {
     hold: async () => judge(await heldTalk('floor:logo')),
     close: async () => judge({ ...await heldTalk('floor:logo'),
       stands: true }),
-    rows: () => rowsAt(path.join(jobs, 'J1', 'people', 'held.json')) };
+    rows: () => rowsAt(path.join(jobs, 'internal', 'J1', 'people',
+      'held.json')) };
 }
 
 function media() {

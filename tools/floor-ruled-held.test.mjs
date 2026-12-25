@@ -97,7 +97,8 @@ test('still bad: held with one row, reopened by a person, tried again',
       if (had === undefined) delete process.env.MF_JOBS_ROOT;
       else process.env.MF_JOBS_ROOT = had;
     });
-    const row = path.join(jobs, 'INT-x', 'people', 'held.json');
+    const row = path.join(jobs, 'internal', 'INT-x', 'people',
+      'held.json');
     const out = path.join(s.dir, 'v.json');
     const a = { out, kind: 'page', subject: 'v1', job: 'INT-x' };
     const orderFile = path.join(s.dir, 'order.json');

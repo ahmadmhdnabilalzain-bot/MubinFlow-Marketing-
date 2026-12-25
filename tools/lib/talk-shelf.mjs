@@ -2,6 +2,7 @@
 // (channel `floor-judge`), and the seats of one that goes up: the
 // managing director rules, then the judge and the maker each say they
 // have the ruling.
+import { jobHome } from './job-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HAVE_ASK, haveOf, keepJson, readKept }
@@ -23,7 +24,8 @@ export function talkShelf(dir) {
 export function gateShelf(jobsRoot, job) {
   const root = jobsRoot ?? process.env.MF_JOBS_ROOT;
   return root && job
-    ? talkShelf(path.join(root, job, 'talks', 'arabic-gate')) : undefined;
+    ? talkShelf(path.join(jobHome(root, job), 'talks', 'arabic-gate'))
+    : undefined;
 }
 
 const said = (t) => (t.turns ?? [])

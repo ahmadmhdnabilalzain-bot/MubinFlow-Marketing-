@@ -12,6 +12,7 @@ import { judgeSeats, talkShelf } from './talk-shelf.mjs';
 import { held, reopen } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { endedWell } from './talk-state.mjs';
+import { jobHome } from './job-home.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
@@ -22,7 +23,7 @@ function tell(a, t) {
     console.log('  no jobs folder: the held row is not filed');
     return;
   }
-  const file = path.join(root, a.job, 'people', 'held.json');
+  const file = path.join(jobHome(root, a.job), 'people', 'held.json');
   const rows = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
   if (rows.some((r) => r.matter === t.id)) return;
@@ -47,7 +48,8 @@ export function holdRuled(a, talk) {
   // no longer held, so its row goes; a stopped ruling keeps it
   const root = process.env.MF_JOBS_ROOT;
   if (t.stopped === undefined && root && a.job) {
-    rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
+    const people = path.join(jobHome(root, a.job), 'people');
+    rowGoneIn(people, t.id.split('#')[0]);
   }
   if (endedWell(t)) return undefined;
   console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
@@ -56,10 +58,11 @@ export function holdRuled(a, talk) {
 
 /** The order a judging is for: the one named, else the job's own. */
 export function orderFileOf(a) {
+  if (a.order) return path.resolve(a.order);
   const root = process.env.MF_JOBS_ROOT;
-  const job = root && a.job ? path.join(root, a.job, 'order.json') : '';
-  const file = a.order ?? (job && fs.existsSync(job) ? job
-    : process.env.MF_ORDER_FILE);
+  const own = root && a.job
+    ? path.join(jobHome(root, a.job), 'order.json') : '';
+  const file = own && fs.existsSync(own) ? own : process.env.MF_ORDER_FILE;
   return file ? path.resolve(file) : undefined;
 }
 

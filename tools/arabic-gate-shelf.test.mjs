@@ -47,7 +47,7 @@ test.before(async () => {
 test.after(() => server.close());
 
 function filed(jobs, job) {
-  const dir = path.join(jobs, job, 'talks', 'arabic-gate');
+  const dir = path.join(jobs, 'internal', job, 'talks', 'arabic-gate');
   return fs.readdirSync(dir).map((f) =>
     JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
 }

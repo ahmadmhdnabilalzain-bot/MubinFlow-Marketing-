@@ -1,6 +1,7 @@
 // The open held rows of an order, wherever a tool files them: the approval
 // road of its order file, and held.json in its own folder or its job's. A
 // row stays until the answer to its alarm has released it.
+import { jobHome } from './job-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -10,7 +11,7 @@ import { writeOrderFile } from './hand-edit.mjs';
 export function heldDirs(orderFile, job) {
   const root = process.env.MF_JOBS_ROOT;
   const dirs = [path.dirname(path.resolve(orderFile)),
-    ...(root && job ? [path.resolve(root, job)] : [])];
+    ...(root && job ? [path.resolve(jobHome(root, job))] : [])];
   return [...new Set(dirs)].filter((d) => fs.existsSync(d));
 }
 

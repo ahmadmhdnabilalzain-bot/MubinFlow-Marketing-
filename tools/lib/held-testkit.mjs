@@ -61,7 +61,8 @@ export function world(seats) {
       websiteOrders: port } };
   const day = (n) => `2026-12-${21 + n}T08:00:00Z`;
   let now = day(0);
-  const rows = () => [order, path.join(jobs, 'WL-15', 'people', 'held.json')]
+  const rows = () => [order, path.join(jobs, 'internal', 'WL-15', 'people',
+    'held.json')]
     .filter((f) => fs.existsSync(f)).flatMap((f) => {
       const v = JSON.parse(fs.readFileSync(f, 'utf8'));
       return (Array.isArray(v) ? v : v.approvals ?? [])

@@ -78,7 +78,7 @@ test('talk-reopen releases a floor piece the judge ruled', async (t) => {
     MF_JOBS_ROOT: path.join(tmp, 'jobs'),
     MF_CAPTURE_CACHE: path.join(tmp, 'cache') });
   // neither run is told the order: it is the job's, and the verdict says so
-  const order = path.join(tmp, 'jobs', 'INT-cmd', 'order.json');
+  const order = path.join(tmp, 'jobs', 'internal', 'INT-cmd', 'order.json');
   fs.mkdirSync(path.dirname(order), { recursive: true });
   fs.writeFileSync(order, JSON.stringify({ business: 'Test Desk',
     sector: 'software' }));
