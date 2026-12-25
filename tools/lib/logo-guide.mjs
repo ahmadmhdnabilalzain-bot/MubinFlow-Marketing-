@@ -95,6 +95,15 @@ const T = {
   },
 };
 
+const ARABIC = /[\u0600-\u06FF]/;
+
+/** The opening line. A line still held in English is left off the
+ * Arabic page. */
+const introOf = (t, lang, stamp) => {
+  const line = stamp ? t.intro : t.introPlain;
+  return lang === 'ar' && !ARABIC.test(line) ? '' : line;
+};
+
 /** One page of the guide, in one language. */
 export function guidePage(lang, name, langs = ['en', 'ar'], stamp = true) {
   const t = T[lang], one = langs.length === 1;
@@ -110,7 +119,7 @@ export function guidePage(lang, name, langs = ['en', 'ar'], stamp = true) {
     heading: t.h[i], items: items.map(H.esc), ordered: i === 2 }))
     .filter((_, i) => stamp || i !== 3);
   return H.renderPage({ lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
-    title: t.title(name), intro: stamp ? t.intro : t.introPlain, sections,
+    title: t.title(name), intro: introOf(t, lang, stamp), sections,
     after: [`<p lang="en" dir="ltr">Pantone references in `
       + `logo/print-colours.txt are ${SUGGESTED}.</p>`, `<p>${t.made}</p>`],
     nav: one ? [] : [{ href: lang === 'en' ? 'ar/index.html'
@@ -131,7 +140,9 @@ export function readme(name, paths, langs) {
   const stamp = paths.some((x) => x.startsWith('stamp/'));
   const ar = !langs.includes('ar') || !gated ? [] : [
     L('readme_title').ar,
-    L(stamp ? 'readme_pointer' : 'readme_plain').ar, '', L('readme_made').ar];
+    L(stamp ? 'readme_pointer' : 'readme_plain').ar, '', L('readme_made').ar]
+    // a line still held in English is not said twice
+    .filter((x) => x === '' || ARABIC.test(x));
   const en = !langs.includes('en') ? [] : [
     `${name}: your logo and business kit`, '',
     `Open guide/index.html first: it explains printing${stamp

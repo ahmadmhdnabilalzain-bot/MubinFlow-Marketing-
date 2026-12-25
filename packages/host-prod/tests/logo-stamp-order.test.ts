@@ -2,7 +2,8 @@
 // made only on the client's yes to its exact words, a health business
 // states its wording before paying, and an Arabic-only name is held
 // before payment. The chat and the kit are the real code.
-import { marketingLogoUnstamped, marketingStampLine }
+import { marketingLogoLines, marketingLogoOwnList,
+  marketingLogoStampWaits, marketingLogoUnstamped, marketingStampLine }
   from "@payroll/contract";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -216,6 +217,35 @@ describe("what the approved list may promise", () => {
       "Logo, business cards and company stamp",
       "A rubber stamp, round and rectangular", "Letterhead"]))
       .toEqual(["Logo, business cards", "Letterhead"]);
+  });
+
+  it.each([
+    ["Company stamp, business cards and letterhead",
+      "Business cards and letterhead"],
+    ["Business cards, letterhead and stamp artwork",
+      "Business cards, letterhead"],
+    ["A round company stamp and e-mail signature", "E-mail signature"],
+    ["ختم الشركة وبطاقات العمل والترويسة", "بطاقات العمل والترويسة"],
+    ["بطاقات العمل وختم الشركة", "بطاقات العمل"],
+  ])("takes only the stamp out of %s", (line, kept) => {
+    expect(marketingLogoUnstamped([line])).toEqual([kept]);
+  });
+
+  it("says why a stamp line too long to show waits", () => {
+    const floor = { names: "Zaytoon Cafe", stampYes: "yes",
+      licenceNumber: `1184357, ${"Department ".repeat(30)}` };
+    const [said] = marketingLogoLines(floor, ["en"], undefined, () => true);
+    expect(said).toContain("too long to show whole");
+    expect(marketingLogoStampWaits([said!])).toBe(true);
+    expect(marketingLogoOwnList([said!, "Letterhead"]))
+      .toEqual(["Letterhead"]);
+  });
+
+  it("asks again for an Arabic line that is mostly Latin", async () => {
+    const { yes } = await intake({
+      aboutAr: "We clean homes in Dubai نحن" });
+    expect(yes.ok).toBe(false);
+    if (!yes.ok) expect(yes.message).toContain("in Arabic");
   });
 
   it("never clears a stamp line too long to be shown whole", () => {

@@ -690,6 +690,11 @@
    "stamp.words": [
     "Stamp, reading exactly: {words}"
    ],
+   "stamp.long": [
+    "Stamp: not in this delivery. Your trade name, licence number ",
+    "and authority make a line too long to show whole. Give the ",
+    "authority by its short name."
+   ],
    "stamp.waits": [
     "Stamp: not in this delivery. It waits for your licence ",
     "number and authority and your yes to the exact words it will ",

@@ -15,6 +15,13 @@ export type LogoLangs = readonly ("en" | "ar")[] | undefined;
 
 const ARABIC = /[\u0600-\u06FF]/;
 
+/** More Arabic letters than others: one Arabic word in a Latin line
+ * does not make it the Arabic line. */
+const mostlyArabic = (s: string) => {
+  const letters = s.match(/\p{L}/gu) ?? [];
+  return letters.filter((c) => ARABIC.test(c)).length * 2 > letters.length;
+};
+
 /** The Latin and Arabic parts of "Name / الاسم", each as written. */
 export function marketingLogoNameParts(say: string):
 { en: string; ar: string } {
@@ -49,7 +56,8 @@ export function marketingStampWords(floor: LogoFloor, langs: LogoLangs):
 
 const stampHead = () => say("stamp.words").split("{words}")[0]!;
 const ours = () =>
-  [stampHead(), say("stamp.waits"), say("health.stated")];
+  [stampHead(), say("stamp.waits"), say("stamp.long"),
+    say("health.stated")];
 
 export const marketingStampLine = (floor: LogoFloor, langs: LogoLangs):
 string | undefined => {
@@ -65,27 +73,43 @@ export const marketingLogoOwnList = (list: readonly string[]):
 string[] => list.filter((l) => !ours().some((p) => l.startsWith(p)));
 
 const NAMED = /\bstamps?\b|ختم|الأختام/i;
-// a stamp joined to other items: ", company stamp", " and a stamp"
-const JOINED = new RegExp([
-  "(?:,|\\s+and\\b|\\s*[+&،]|\\s+و)\\s*(?:(?:an?|the|your)\\s+)?",
-  "(?:(?:company|rubber)\\s+)?(?:stamps?|ختم(?:\\s+الشركة)?)",
-  "(?=\\s*(?:$|[,.;،]|and\\b))"].join(""), "gi");
+// the words of the stamp item itself, so the items beside it are kept
+const STAMP = "(?:(?:an?|the|your|company|rubber|round|rectangular)\\s+)*"
+  + "(?:stamps?(?:\\s+(?:artwork|designs?|files?))?"
+  + "|ختم(?:\\s+الشركة)?|الأختام)";
+// a stamp after other items: ", company stamp", " and stamp artwork"
+const JOINED = new RegExp("(?:\\s*[,،+&]|\\s+and\\b|\\s+و)\\s*(?:and\\s+|و)?"
+  + `${STAMP}(?=\\s*(?:$|[,.;،+&]|and\\b)|\\s+و)`, "gi");
+// a stamp before other items: "Company stamp, ...", "ختم الشركة و..."
+const LEADS = new RegExp(`^\\s*${STAMP}\\s*`
+  + "(?:[,،+&]\\s*(?:and\\s+|و)?|and\\s+|و)", "i");
+// words that only describe the stamp go with it
+const DESCRIBES =
+  /^(?:(?:round|rectangular|blue|black|in|with)\b|دائري|مستطيل)/i;
+const unled = (l: string) => {
+  const rest = l.replace(LEADS, "");
+  if (rest !== l && DESCRIBES.test(rest)) return "";
+  return rest === l ? l : rest.charAt(0).toUpperCase() + rest.slice(1);
+};
 
 /** The agent's lines without the stamp, for an order whose stamp waits:
  * nothing beside the waiting line may promise it. */
 export const marketingLogoUnstamped = (list: readonly string[]):
-string[] => list.map((l) => l.replace(JOINED, ""))
-  .filter((l) => !NAMED.test(l));
+string[] => list.map((l) => unled(l).replace(JOINED, ""))
+  .filter((l) => l !== "" && !NAMED.test(l));
 
 export const marketingLogoStampWaits = (list: readonly string[]):
-boolean => list.includes(say("stamp.waits"));
+boolean => list.includes(say("stamp.waits"))
+  || list.includes(say("stamp.long"));
 
 /** The lines code adds to a logo order's list. */
 export function marketingLogoLines(floor: LogoFloor, langs: LogoLangs,
   sector: string | undefined, yes: (say: string) => boolean): string[] {
   const line = marketingStampLine(floor, langs);
+  // the words are all there but make too long a line: say that
+  const long = !line && marketingStampWords(floor, langs) !== undefined;
   const stamp = line && yes(floor["stampYes"] ?? "") ? line
-    : say("stamp.waits");
+    : say(long ? "stamp.long" : "stamp.waits");
   return [stamp, ...(sector === "health"
     && yes(floor["wordingApproved"] ?? "") ? [say("health.stated")] : [])];
 }
@@ -101,8 +125,7 @@ export const marketingLogoItems = (say: string): string[] =>
  * the client's own typed words, never a translation of ours. */
 function arabicOwed(floor: LogoFloor, typed: string): string[] {
   const has = flat(typed);
-  const own = (s: string) =>
-    ARABIC.test(s) && has.includes(flat(s));
+  const own = (s: string) => mostlyArabic(s) && has.includes(flat(s));
   const at = (k: string) => (floor[k] ?? "").trim();
   const items = marketingLogoItems(at("servicesAr"));
   const legal = marketingLogoNameParts(at("legalName"));

@@ -57,3 +57,12 @@ test('a kit with no stamp files promises no stamp anywhere', () => {
   assert.match(readme('x', ['stamp/a.svg'], ['en']), /your stamp/);
   assert.ok(guidePage('en', 'x', ['en'], true).includes('order your stamp'));
 });
+
+test('with no stamp the Arabic guide and README hold no English', () => {
+  const ar = guidePage('ar', 'x', ['en', 'ar'], false);
+  assert.doesNotMatch(ar, /Everything in this zip/);
+  assert.match(guidePage('en', 'x', ['en', 'ar'], false),
+    /Everything in this zip/);
+  const text = readme('x', ['logo/a.svg'], ['en', 'ar']);
+  assert.equal(text.split('Open guide/index.html first').length, 2);
+});
