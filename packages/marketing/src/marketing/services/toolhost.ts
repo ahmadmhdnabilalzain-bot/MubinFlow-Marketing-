@@ -144,6 +144,13 @@ const ends = (tool: string, input: unknown) => ENDS.includes(tool)
   || (tool === "artifact_patch"
     && (input as { then?: string }).then === "submit");
 
+/** The client a hand-in names: a submit carries it in its envelope. */
+const clientOf = (input: unknown) => {
+  const i = input as { client?: string;
+    document?: { envelope?: { client?: string } } };
+  return i.client ?? i.document?.envelope?.client;
+};
+
 async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   Promise<MarketingToolAnswer> {
   if (typeof name !== "string" || !Object.hasOwn(MARKETING_TOOLS, name)) {
@@ -180,7 +187,7 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   const held = (ends(tool, p.data)
     ? await marketingTalkGate(env.ports.store, env.run.task) : null)
     // another client's call is refused by its tool, and reads nothing
-    ?? (handIn && !otherClient(env, p.data)
+    ?? (handIn && clientOf(p.data) === env.run.client
       ? await notReceived(env, used) : null);
   if (held !== null) return marketingToolNo("not-ready", held);
   const a = await TOOLS[tool](env, p.data as never);
@@ -191,11 +198,6 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
 }
 
 type Used = NonNullable<MarketingUsedRows>;
-
-const otherClient = (env: MarketingToolEnv, input: unknown) => {
-  const { client } = input as { client?: string };
-  return client !== undefined && client !== env.run.client;
-};
 
 async function notReceived(env: MarketingToolEnv, used: Used) {
   const moved = await marketingHandOverMoved(env.ports.store, env.run.task);
