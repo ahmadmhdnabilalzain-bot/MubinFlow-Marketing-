@@ -13,6 +13,7 @@ import { jobDir, writeOrderId } from './usage.mjs';
 import { receiptFaults } from './social-receipt.mjs';
 import { draftSay } from './draft-say.mjs';
 import { premake } from './pre-make.mjs';
+import { rulingsAgainst } from './talk-ruling.mjs';
 import { gateProblems } from './step-gates.mjs';
 import { doneProblems } from './step-loop.mjs';
 import {
@@ -409,6 +410,11 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   w.usageJob = opts['job-number'];
   try {
     const base = baseOf(order, opts, d, artifact);
+    const ruled = rulingsAgainst(order, artifact, life?.after);
+    if (ruled.length) {
+      base.shared += '\n\nA ruling stands against the version on file. '
+        + `Answer it in this new version:\n${ruled.join('\n')}`;
+    }
     if (artifact === READ) return await makeRead(w, fileName, order,
       base, d);
     if (artifact === 'website-concept') {

@@ -25,13 +25,20 @@ export async function ruling(r, t, spec, at) {
     ...(asked(now) >= 2 ? { stop: `${stop}; the talk is kept` } : {}) };
 }
 
-const STOPPED = 'The ruling does not let this version stand: it is not '
+export const STOPPED = 'The ruling does not let this version stand: it is not '
   + 'taken on as it is.';
 
 /** True where a ruling stopped the work: the talk is over and what it was
  * about is still not to be taken on. */
 export const stopped = (t) => t.stands === false
   && t.turns.some((x) => x.text === STOPPED);
+
+/** The rulings that stand against one version of a document: its maker
+ * answers them in a new version, and nothing else clears them. */
+export const rulingsAgainst = (order, artifact, version) => (order.talks
+  ?? []).filter((t) => t.id.startsWith(`hand-over/${artifact}@${version}>`)
+  && stopped(t)).map((t) => t.turns.findLast((x) => x.kind === 'ruling')
+  .text);
 
 /** A ruling that does not stand: the maker does what it says (`act`, else
  * `again`; `act: null` where the ruling stops the work). What happened is

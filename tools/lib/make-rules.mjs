@@ -3,6 +3,7 @@
 // must hold before the agent runs, and what the client's sign-off is.
 // Pure: each rule returns coded reasons for a refusal, [] when it
 // stands. Nothing here runs a model and nothing here writes.
+import { rulingsAgainst } from './talk-ruling.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import { holdProblems } from './order-holds.mjs';
@@ -130,6 +131,8 @@ export function existsProblems(order, artifact) {
   // a preview is made again while its concept is not yet signed
   if (artifact === 'concept-preview' && !list(order.signed)
     .includes('website-concept')) return [];
+  if (rulingsAgainst(order, artifact,
+    filedVersion(order, artifact)).length) return [];
   return list(order.signed).includes(artifact)
     ? [`make-exists: ${artifact} is already made and signed off for this `
       + 'order; a signed document is not made again'] : [];

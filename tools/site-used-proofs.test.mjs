@@ -96,6 +96,13 @@ test('a source ruled against stays refused on a new document',
       : say(s)));
     assert.ok((await run(ctx)).hold);
     assert.match((await later(ctx)).hold, /Correct the source first/);
+    // only a new version of the source opens the question again
+    const next = AT.replace('@1', '@2');
+    const got = await usedRows({ ...ctx, seat: async () => json({
+      [next]: { words: 'The menu is named now.', wrong: false },
+      own: { wrong: false } }) }, w(), 'website-brief', 'account-manager',
+    [ASK[0].replace(AT, next)], BUILT);
+    assert.equal(got.rows[0].ref.version, 2);
   });
 
 test('a source its maker owns to be wrong stays refused likewise',
