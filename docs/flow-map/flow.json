@@ -596,7 +596,7 @@
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "operations-manager",
@@ -1202,7 +1202,7 @@
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         }
       ],
       "artifacts": [
@@ -1330,7 +1330,7 @@
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         }
       ],
       "artifacts": [
@@ -1794,11 +1794,11 @@
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         }
       ],
       "artifacts": [
@@ -2151,7 +2151,7 @@
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         }
       ],
       "artifacts": [
@@ -2372,7 +2372,7 @@
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "web-developer",
@@ -2520,7 +2520,7 @@
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "seo-specialist",
@@ -3605,7 +3605,7 @@
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3774,7 +3774,7 @@
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "operations-manager",
@@ -4038,7 +4038,7 @@
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "council seat claude-opus-creative-director",
@@ -4240,7 +4240,7 @@
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4400,11 +4400,11 @@
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4753,7 +4753,7 @@
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4800,7 +4800,7 @@
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "seo-specialist",
@@ -4993,7 +4993,7 @@
         "agents": [
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "web-developer",
@@ -7225,7 +7225,7 @@
     },
     "marketing-strategist": {
       "agentFile": "agents/marketing-strategist/agent.md",
-      "model": "claude-sonnet-5-6",
+      "model": "claude-opus-5-6",
       "packs": [
         "marketing-strategist",
         "ai-search",
@@ -7296,7 +7296,7 @@
     },
     "quality-reviewer": {
       "agentFile": "agents/quality-reviewer/agent.md",
-      "model": "claude-sonnet-5-6",
+      "model": "claude-opus-5-6",
       "packs": [
         "quality-reviewer",
         "blender",
