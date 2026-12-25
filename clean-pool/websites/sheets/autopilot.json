@@ -1,0 +1,49 @@
+{
+ "site": "autopilot",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "desktop-walk.mp4", "t": 9.8},
+   {"video": "desktop-walk.mp4", "t": 15.0},
+   {"video": "desktop-walk.mp4", "t": 40.0},
+   {"video": "desktop-walk.mp4", "t": 316.0},
+   {"video": "desktop-walk.mp4", "t": 52.0},
+   {"video": "desktop-walk.mp4", "t": 57.0},
+   {"video": "desktop-walk.mp4", "t": 61.0},
+   {"video": "desktop-walk.mp4", "t": 76.0},
+   {"video": "desktop-walk.mp4", "t": 92.0},
+   {"video": "desktop-walk.mp4", "t": 100.0},
+   {"video": "desktop-walk.mp4", "t": 112.0},
+   {"video": "desktop-walk.mp4", "t": 121.0}
+  ]},
+  {"name": "motion", "cols": 3, "width": 664, "stills": [
+   {"video": "desktop-walk.mp4", "t": 9.8},
+   {"video": "desktop-walk.mp4", "t": 11.4},
+   {"video": "desktop-walk.mp4", "t": 12.2},
+   {"video": "desktop-walk.mp4", "t": 12.6},
+   {"video": "desktop-walk.mp4", "t": 13.0},
+   {"video": "desktop-walk.mp4", "t": 15.0},
+   {"video": "desktop-walk.mp4", "t": 35.0},
+   {"video": "desktop-walk.mp4", "t": 35.5},
+   {"video": "desktop-walk.mp4", "t": 36.0},
+   {"video": "desktop-walk.mp4", "t": 36.5},
+   {"video": "desktop-walk.mp4", "t": 37.25},
+   {"video": "desktop-walk.mp4", "t": 38.0},
+   {"video": "desktop-walk.mp4", "t": 55.0},
+   {"video": "desktop-walk.mp4", "t": 55.5},
+   {"video": "desktop-walk.mp4", "t": 55.75},
+   {"video": "desktop-walk.mp4", "t": 56.0},
+   {"video": "desktop-walk.mp4", "t": 56.25},
+   {"video": "desktop-walk.mp4", "t": 57.0}
+  ]},
+  {"name": "phone", "cols": 4, "width": 496, "stills": [
+   {"video": "phone-walk.mp4", "t": 3.0},
+   {"video": "phone-walk.mp4", "t": 9.0},
+   {"video": "phone-walk.mp4", "t": 21.0},
+   {"video": "phone-walk.mp4", "t": 27.0},
+   {"video": "phone-walk.mp4", "t": 33.0},
+   {"video": "phone-walk.mp4", "t": 39.0},
+   {"video": "phone-walk.mp4", "t": 45.0},
+   {"video": "phone-walk.mp4", "t": 54.0}
+  ]}
+ ]
+}

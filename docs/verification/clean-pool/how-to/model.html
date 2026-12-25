@@ -1,0 +1,74 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="base.css"><style>
+.stage{position:relative;height:100svh}
+canvas{display:block;width:100%;height:100%}
+.stage img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain}</style>
+<section class="stage"><canvas></canvas>
+<img src="poster.jpg" alt="The bottle, standing"></section>
+<script type="importmap">{"imports":{
+"three":"./three/build/three.module.js",
+"three/addons/":"./three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const c=document.querySelector('canvas'),phone=innerWidth<700;
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,phone?1.5:2));
+r.setSize(c.clientWidth,c.clientHeight,false);
+r.toneMapping=THREE.ACESFilmicToneMapping;
+r.toneMappingExposure=.8;
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
+const scene=new THREE.Scene();
+// glass needs a real ground behind it, or it renders flat white
+const token=getComputedStyle(document.documentElement)
+  .getPropertyValue('--brand-deep').trim();
+if(!token)console.error('no brand colour for the ground');
+scene.background=new THREE.Color(token||'#f0f');
+scene.environment=new THREE.PMREMGenerator(r)
+  .fromScene(new RoomEnvironment(),.04).texture;
+scene.environmentIntensity=.35;
+const cam=new THREE.PerspectiveCamera(30,c.clientWidth/c.clientHeight,
+  .01,100);
+const key=new THREE.DirectionalLight(0xfff1e0,1.1);
+key.position.set(-.6,3,.8);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
+key.shadow.bias=-.0005;scene.add(key);
+const gltf=await new GLTFLoader()
+  .setMeshoptDecoder(MeshoptDecoder).loadAsync('bottle.glb');
+const m=gltf.scene,box=new THREE.Box3().setFromObject(m);
+const size=box.getSize(new THREE.Vector3()),
+  mid=box.getCenter(new THREE.Vector3()),s=1/size.y;
+m.scale.setScalar(s);
+m.position.set(-mid.x*s,-box.min.y*s,-mid.z*s);
+m.traverse(o=>{if(o.isMesh)o.castShadow=true;});
+const spin=new THREE.Group();spin.add(m);scene.add(spin);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(6,6),
+  new THREE.ShadowMaterial({opacity:.3}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+cam.position.set(0,.9,phone?3.6:2.8);cam.lookAt(0,.45,0);
+await r.compileAsync(scene,cam);
+// weight: the hand sets a speed, the speed dies away
+let turn=0,speed=0,held=null,raf=0;
+function draw(){raf=0;
+  if(held===null){turn+=speed;speed*=.94;}
+  spin.rotation.y=turn;r.render(scene,cam);window.turn=turn;
+  if(held!==null||Math.abs(speed)>.0005)raf=requestAnimationFrame(draw);}
+function ask(){if(!raf)raf=requestAnimationFrame(draw);}
+c.style.touchAction='pan-y'; // a vertical swipe still scrolls the page
+c.addEventListener('pointerdown',e=>{held=e.clientX;speed=0;
+  c.setPointerCapture(e.pointerId);ask();});
+c.addEventListener('pointermove',e=>{if(held===null)return;
+  const d=(e.clientX-held)*.008;turn+=d;
+  speed=Math.max(-.12,Math.min(.12,d));held=e.clientX;ask();});
+for(const t of ['pointerup','pointercancel'])
+  c.addEventListener(t,()=>{held=null;ask();});
+addEventListener('resize',()=>{r.setSize(c.clientWidth,c.clientHeight,false);
+  cam.aspect=c.clientWidth/c.clientHeight;
+  cam.updateProjectionMatrix();ask();});
+draw();document.querySelector('img').hidden=true;
+window.info={calls:r.info.render.calls,tris:r.info.render.triangles};
+</script>

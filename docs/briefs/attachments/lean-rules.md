@@ -29,3 +29,6 @@ same; only the reading and the waste go.
    benchmarks/ or docs/standards/): read it whole and refresh its row in
    docs/verification/line-audit/ in the same commit (find the row by the
    file's path; form in docs/briefs/w-line-audit.md, point 4).
+10. When your work replaces something, delete the old part in the same
+   work (5cx): rule, code, tests, settings, guides and mentions. Say in
+   your report what you deleted and what you found but may not touch.

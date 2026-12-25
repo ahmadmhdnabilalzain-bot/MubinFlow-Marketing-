@@ -1741,6 +1741,96 @@
   "why": "the website part is being written; no agent reads it yet"
  },
  {
+  "id": "5cr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-making.md"
+  ],
+  "why": "the technical and hosting pages are being written"
+ },
+ {
+  "id": "5cy",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-ban-attack.md"
+  ],
+  "why": "the attempts are being prepared; the audit follows the build"
+ },
+ {
+  "id": "5cx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clear-out.md"
+  ],
+  "why": "the list of what was left behind and its check are being made"
+ },
+ {
+  "id": "5cw",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-open-talk.md"
+  ],
+  "why": "the staged questions are coming out; the briefing is being made"
+ },
+ {
+  "id": "5cv",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-site-one-picture-maker.md"
+  ],
+  "why": "the one maker, its layers and the refusal are being made"
+ },
+ {
+  "id": "5cu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-site-font-choice.md"
+  ],
+  "why": "the choice, the build and its check are being made"
+ },
+ {
+  "id": "5ct",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-shape.md"
+  ],
+  "why": "the folders and their check are being made"
+ },
+ {
+  "id": "5cs",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-entry.md"
+  ],
+  "why": "the entry check is being built"
+ },
+ {
+  "id": "5cq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-making.md"
+  ],
+  "why": "the guides and the raising are being written"
+ },
+ {
+  "id": "5cp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-making.md"
+  ],
+  "why": "the three guides are being written; the door will serve them"
+ },
+ {
   "id": "5co",
   "class": "rule",
   "grade": "partial",

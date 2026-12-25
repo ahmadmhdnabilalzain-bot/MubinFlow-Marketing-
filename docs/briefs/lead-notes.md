@@ -869,3 +869,14 @@ He asked. The causes, so the next lead does not repeat them:
   line against the master cases AND against what the owner himself asked
   (panels that lean, a border that lights) before a block is built on it.
 - Second readers find about two faults a case; no writer found them alone.
+- 21:46Z: whoever builds a block must not set its exam: the exam's maker
+  found seven kinds the builder's list had missed.
+- Sample code in a guide must carry no usable colours or sizes: agents
+  copy them and every site comes out alike.
+
+## 24 Dec, 23:50Z
+
+- A ledger entry that says "replaces" needs its row in
+  org/ledger-supersedes.json at once; run tools/ledger-*.test.mjs and
+  tools/card-fidelity.test.mjs before any push, not regen alone.
+- What is replaced is deleted in the same work (5cx). Told twice by him.

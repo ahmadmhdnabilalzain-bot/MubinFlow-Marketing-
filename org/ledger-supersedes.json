@@ -67,6 +67,26 @@
    ],
    "why": "going live is guidance only: no access taken, no set-up done"
   },
+  "4sd": {
+   "by": [
+    "5cu"
+   ],
+   "gone": [
+    "Inter (is|as) the default",
+    "only Inter and IBM Plex Sans Arabic"
+   ],
+   "why": "the agent picks the faces of a client who has no font"
+  },
+  "4zm": {
+   "by": [
+    "5cv"
+   ],
+   "gone": [
+    "lifted out \\(websites\\)",
+    "websites?.{0,40}(Flux|Muse Image)"
+   ],
+   "why": "website pictures come from Nano Banana 3 only"
+  },
   "4pc": {
    "by": [
     "4zm"

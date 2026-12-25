@@ -244,6 +244,7 @@
     "tools/lib/web-rebuild.mjs",
     "tools/lib/web-runtime/section/checks.mjs",
     "tools/lib/website-build-maker.mjs",
-    "tools/lib/site-product-page.mjs"
+    "tools/lib/site-product-page.mjs",
+    "tools/lib/clean-pool-rows.mjs"
   ]
 }

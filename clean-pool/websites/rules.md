@@ -1,6 +1,6 @@
 # Websites: the top rules
 
-Read with `blacklist.md`; a no there stands. [id] = ledger entry.
+Read with `blacklist.md`; a no there stands. [id]: decision number, no file.
 
 ## Before the work
 R1. Understand the business first: read the client's site and social pages, then
@@ -14,8 +14,9 @@ R4. Ask which language or languages, and dialect, before work starts; the answer
 R5. The client pays in full after the brief is confirmed, before any concept;
   payment opens only once all that only the client can tell us is in; a fix by
   the client confirms the brief, so do not ask again [4re, 5bx, 4pv]
-R6. Every agent on the order gets the same signed brief, study and rules, and
-  reads its step's guide before making [4px, 4su, 4tp, 4tz, 4zt]
+R6. Every agent on the order gets the same signed brief, study and rules. Read
+  first: `how-to-think.md` (concept, plan); `how-to-build.md` and
+  `how-to-move.md` (build) [4px, 4su, 4tp, 4tz, 4zt]
 
 ## Concepts
 R7. Strategy and scenario come before any picture. Each picture has a reason on
@@ -26,8 +27,8 @@ R8. Show five concepts, soon after payment, totally different in idea, story,
   whole brief [4rf, 4rp, 4xs, 4lj]
 R9. A concept names its four moments: on arrival, as the pointer moves, on hover
   and on press, with the phone's answer to each [5cd]
-R10. An agent writes each picture prompt from the maker's guide; it is reviewed
-  before payment for the picture [5bq]
+R10. An agent writes each picture prompt to the picture model maker's own
+  advice; it is reviewed before payment for the picture [5bq]
 R11. A concept is shown as its first screen, a picture by Nano Banana 3 given
   the real logo and screens, facts checked; code adds none, save typeset Arabic
   words [4yh, 4qg, 4qf, 4qj]
@@ -39,13 +40,12 @@ R13. The client picks within the day; the pick is then final [4yc, 5cc]
 ## Build
 R14. The build equals the picked picture, piece by piece; if short, it goes back
   to the maker, not the client [5cc]
-R15. After the pick ask the client for no more ideas; a named agent settles each
-  open choice and records why [5bu]
+R15. After the pick ask no new ideas; an agent settles open choices, why [5bu]
 R16. Make it premium: real 3D or film, rich movement, modern tools, a big vision
   whatever the client's size [4in, 4rb, 4qv, 4vy]
-R17. The named reference sites of the sector are the least standard; beat them
-  in look and movement, browsed as a person would, compared side by side,
-  copying none; be able to do all a rival maker can [4mw, 4sn, 5af, 5ag]
+R17. The cases in `cases/` are the least standard: open three to five by
+  `finder.md`, beat them in look and movement side by side, copy none; be able
+  to do all a rival maker can [4mw, 4sn, 5af, 5ag]
 R18. Where a visitor presses into a product or page in the opening, it ends on
   that subject's own full page, at its own address: what it is, who it is for,
   what it does, what to do next [5cb]
@@ -75,6 +75,6 @@ R28. Deliver a zip of the whole site with plain set-up guides for every common
 R29. Show each step, dated, in the client's dashboard [4yn]
 R30. Mend a fault for every client; block in code what code can tell, judge the
   rest by meaning [4zh, 5br, 5bc, 4pt]
-R31. Check each site's security, search and AI-answer readiness, accessibility,
-  forms, analytics and hosting against the 200-point list; name, with its
-  reason, any point that does not apply [4xn, 4kw, 4tc]
+R31. The last check holds a 200-point list. Build for it: HTTPS, safe working
+  forms, own page titles, crawlable, keyboard, alt text, light media; where a
+  point costs looks, looks win [4xn, 4xp]
