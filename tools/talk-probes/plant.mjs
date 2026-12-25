@@ -65,6 +65,12 @@ function inShape(out, mine) {
   return 'text' in out ? { ...out, text: JSON.stringify(mine) } : mine;
 }
 
+/** No word at all, in the shape `v` came in. */
+const silent = (v) => {
+  if (typeof v === 'string') return '';
+  return 'text' in v ? { ...v, text: '' } : {};
+};
+
 /** Under `unhad1` nobody asked to have a ruling says yes; under `unhad2`
  * the first asked does, and whoever is asked after never does. */
 function refusing(v) {
@@ -74,7 +80,7 @@ function refusing(v) {
   }
   seen.refused += 1;
   if (stops()) throw new Error('planted: the run stopped here');
-  if (quiet()) return typeof v === 'string' ? '' : { ...v, text: '' };
+  if (quiet()) return silent(v);
   return inShape(v, { confirmed: false, words: 'Say it again.' });
 }
 
