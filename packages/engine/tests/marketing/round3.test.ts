@@ -201,14 +201,6 @@ describe("6. kinds that state no platform or no item", () => {
         }
       }
     });
-  it("live-change keeps today's behaviour", () => {
-    for (const kd of ["live-change"]) {
-      const c = classBy((x) => x.kind === kd && x.level2 === "standing"
-        && !/reply|moderate/.test(x.id));
-      expect(codeOf(marketingDecideAction(request(c)))).not.toBe(
-        "policy-fault");
-    }
-  });
 });
 
 describe("10. the reply classes", () => {

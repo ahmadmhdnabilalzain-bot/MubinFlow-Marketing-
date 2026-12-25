@@ -1,9 +1,10 @@
 {
+  "_from": "skills/cro-specialist/examples/cro-audit-daleel-home-care.md",
   "envelope": {
     "artifact": "cro-audit",
-    "client": "Sample Cafe (fictional)",
+    "client": "Daleel Home Care",
     "version": 1,
-    "date": "2026-12-25",
+    "date": "2026-12-06",
     "author": "cro-specialist",
     "status": "signed-off",
     "builtFrom": [
@@ -15,39 +16,56 @@
     "reviews": [],
     "signOff": {
       "by": "creative-director",
-      "date": "2026-12-25"
+      "date": "2026-12-06"
     },
     "openItems": [],
     "handOff": [
       {
         "to": "web-developer",
-        "next": "add the order button on the menu page",
-        "by": "2026-12-26"
+        "next": "add call and WhatsApp links to the repair page",
+        "by": "2026-12-07"
       }
     ]
   },
   "body": {
     "scope": {
-      "business": "A sample cafe that takes table bookings",
-      "build": "sample-build-1",
+      "business": "Home maintenance, Abu Dhabi and Al Ain",
+      "build": "daleel-build-1",
       "pages": [
         "en/index.html",
+        "en/ac-repair.html",
         "ar/index.html",
-        "en/menu.html"
+        "ar/ac-repair.html"
       ]
     },
     "verdict": {
       "result": "fail",
-      "summary": "The menu page gives a visitor no way to book or call."
+      "summary": "The repair page gives no way to call or ask."
     },
     "findings": [
       {
         "id": "F1",
-        "page": "en/menu.html",
-        "problem": "No way to contact or book",
-        "evidence": "No link, form or button to contact on the page",
-        "recommendation": "Add the booking button under the menu",
+        "page": "en/ac-repair.html",
+        "problem": "No way to call or ask",
+        "evidence": "No phone, chat, form or contact button",
+        "recommendation": "Add a call button and a WhatsApp link",
         "owner": "web-developer"
+      },
+      {
+        "id": "F2",
+        "page": "ar/ac-repair.html",
+        "problem": "No way to call or ask",
+        "evidence": "The same gap in Arabic",
+        "recommendation": "Add the same two links",
+        "owner": "web-developer"
+      },
+      {
+        "id": "F3",
+        "page": "en/index.html",
+        "problem": "The button does not say what it does",
+        "evidence": "The only button reads Start",
+        "recommendation": "Get a quote",
+        "owner": "copywriter"
       }
     ]
   }

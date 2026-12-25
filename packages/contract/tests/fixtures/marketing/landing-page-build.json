@@ -1,6 +1,5 @@
 {
-  "_from":
-  "skills/web-developer/examples/clinic-landing-page-build.md",
+  "_from": "skills/web-developer/examples/clinic-landing-page-build.md",
   "envelope": {
     "artifact": "landing-page-build",
     "client": "Sahaab Skin Clinic (fictional)",
@@ -10,7 +9,7 @@
     "status": "signed-off",
     "builtFrom": [
       {
-        "artifact": "landing-page-spec",
+        "artifact": "website-brief",
         "version": 2
       },
       {
