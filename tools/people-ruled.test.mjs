@@ -56,17 +56,21 @@ test('4k: does not stand: the released take carries the ruling',
     const [t] = w.talks();
     assert.equal(t.state, 'confirmed');
     assert.ok(t.acted, 'the take made after the ruling is its act');
-    assert.match(t.turns.at(-1).text, /after the ruling/);
+    assert.ok(t.turns.some((x) => /after the ruling was accepted/
+      .test(x.text)));
+    assert.equal(t.turns.at(-1).text, 'Verdict 3.');
   });
 
-test('4k: a released take refused again is ruled on in a talk of its own',
+test('4k: a released take refused again leaves the ruling due',
   async () => {
     const w = world(false);
     await shot(w, 4);
-    const [first, second] = w.talks();
-    assert.ok(first.acted);
-    assert.match(JSON.stringify(second), /Verdict 3\./);
-    assert.equal(second.state, 'confirmed');
+    const [first, ...more] = w.talks();
+    assert.equal(first.acted, undefined);
+    assert.equal(more.length, 0);
+    const rows = JSON.parse(fs.readFileSync(
+      path.join(w.dir, 'people', 'ruled.json'), 'utf8'));
+    assert.deepEqual(rows.map((r) => r.words), ['Verdict 3.']);
   });
 
 test('4k: stands: the released take is changed in the judge\'s own words',

@@ -33,6 +33,7 @@ const onFile = (dir, f) => typeof f === 'string'
 /** Whether one more take of a picture may be bought: two in all runs
  * (4k), and one for each release a person wrote for its talk. */
 function mayTake(k, row) {
+  if (k.d.parts.talk?.gate(row.talk).spent) return false;
   if (row.n < PICTURE_TAKES) return true;
   const over = Object.values(k.made.takes).filter((r) => r.talk === row.talk)
     .reduce((sum, r) => sum + Math.max(0, r.n - PICTURE_TAKES), 0);

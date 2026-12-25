@@ -118,5 +118,7 @@ test('4k: a film shot buys two takes over five restarts; one release buys '
   assert.equal(w.bought.length, 3);
   assert.equal(w.asked.length, 1);
   assert.ok(w.asked[0].faults.some((f) => f.includes(ORDER)));
-  assert.ok(read(w.dir, 'talks.json')[0].acted);
+  // the judge refused that take too: the ruling is still due
+  assert.equal(read(w.dir, 'talks.json')[0].acted, undefined);
+  assert.equal(read(w.dir, 'ruled.json').length, 1);
 });

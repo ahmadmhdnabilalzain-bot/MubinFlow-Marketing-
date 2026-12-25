@@ -13,7 +13,9 @@ import { agentSeat, askedTwice, doorSeats, settleSoFar, spokeOf, talkFor,
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { LATER, settle, talkProblems } from './talks.mjs';
-import { releasesOf, tellHeld } from './people-takes.mjs';
+import { heldError } from './held-row.mjs';
+import { refuseRuled, releasesOf, ruledRefusals, tellHeld }
+  from './people-takes.mjs';
 
 const JUDGE = 'quality-reviewer';
 const MAKER = 'generation-specialist';
@@ -96,6 +98,34 @@ export function peopleTalks({ job, dir, ask }) {
     ...(refusal === 'taste' ? doorSeats(door, TASTE) : seats),
     // the class of the last no is kept on the talk's record
     ...(refusal && { work: () => ({ refusal }) }) });
+  const how = (base) => 'no further take is bought; a person may release '
+    + `one in people/releases.json: {"talk": "${base}", "by": "...", `
+    + '"on": "..."}';
+  /** Two refused takes in all (4k), and one for each a person released. */
+  const usedUp = (base) => ruledRefusals(dir, base).length
+    >= 2 + releasesOf(dir, base).length;
+  /** Ends the run once the takes made on a ruling are used up. */
+  const holdSpent = (base) => {
+    const t = talksUnder(store.talks, base).at(-1);
+    if (!ordered(t) || !usedUp(base)) return;
+    const why = 'the work is still refused after two takes made on the '
+      + `ruling: ${ruledRefusals(dir, base).at(-1).words}`;
+    throw heldError(tellHeld(dir, base, why, job), how(base));
+  };
+  /** A take made on the ruling acts it only on the judge's own yes. */
+  const judgeRuled = async (due, verdict, version, base) => {
+    const got = await reading(verdict, due);
+    if (got.settled) {
+      const acted = await settle(store.talks, { ...spec(due.id,
+        due.question), act: async () => ({ words: got.words,
+        event: `${versionTag(version)} A take made after the ruling `
+          + 'was accepted.' }) });
+      if (!acted.acted) throw new Error(`talk ${due.id}: not acted on`);
+      return true;
+    }
+    refuseRuled(dir, base, version, got.words);
+    return false;
+  };
   return {
     /** Why takes under these keys still hold the work. */
     problems: (keys) => talkProblems(keys.flatMap((k) =>
@@ -119,11 +149,10 @@ export function peopleTalks({ job, dir, ask }) {
     gate(key) {
       const base = idOf(key);
       const rows = releasesOf(dir, base);
-      return { order: ordered(talksUnder(store.talks, base).at(-1)),
-        releases: rows.length, kinds: rows.map((r) => r.take ?? 'change'),
-        how: 'no further take is bought; a person may release one in '
-          + `people/releases.json: {"talk": "${base}", "by": "...", `
-          + '"on": "..."}' };
+      const t = talksUnder(store.talks, base).at(-1);
+      return { order: ordered(t), releases: rows.length,
+        spent: Boolean(ordered(t)) && usedUp(base),
+        kinds: rows.map((r) => r.take ?? 'change'), how: how(base) };
     },
     /** Tells the Account Manager, once, why this work is held. */
     told: ({ key, why }) => tellHeld(dir, idOf(key), why,
@@ -138,14 +167,17 @@ export function peopleTalks({ job, dir, ask }) {
         // only a take whose writer had the ruling's words is its act; a
         // caller that says nothing of it (a film's shot) is not held to it
         // nor is a take already read: a filed one read again on a rerun
+        // a take already judged on the ruling is not judged again
         if (talksUnder(store.talks, base).some((x) => spokeOf(x, version))
+          || ruledRefusals(dir, base).some((x) => x.version === version)
           || (carried !== undefined && carried !== ordered(due))) {
+          holdSpent(base);
           return ordered(due);
         }
-        const acted = await settle(store.talks, { ...spec(due.id,
-          due.question), act: async () => ({ event: `${tag} A take made `
-          + 'after the ruling was handed over.' }) });
-        if (!acted.acted) throw new Error(`talk ${due.id}: not acted on`);
+        if (!await judgeRuled(due, verdict, version, base)) {
+          holdSpent(base);
+          return ordered(due);
+        }
         id = `${base}#${talksUnder(store.talks, base).length + 1}`;
         open = false;
       }

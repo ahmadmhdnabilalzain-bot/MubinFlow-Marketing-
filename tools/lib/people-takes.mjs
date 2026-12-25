@@ -22,6 +22,18 @@ export const releasesOf = (dir, talk) => rowsIn(fileIn(dir,
   'releases.json')).filter((r) => r.talk === talk && r.by?.trim()
   && r.on?.trim());
 
+/** The takes made on a ruling that the judge still refused, in all runs. */
+export const ruledRefusals = (dir, talk) => rowsIn(fileIn(dir,
+  'ruled.json')).filter((r) => r.talk === talk);
+
+export function refuseRuled(dir, talk, version, words) {
+  const file = fileIn(dir, 'ruled.json');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify([...rowsIn(file),
+    { talk, version, words }], null, 1)}
+`);
+}
+
 /** Files that a work is held, once a talk; `matter` is the talk's id. */
 export function tellHeld(dir, matter, why, order) {
   const file = fileIn(dir, 'held.json');
