@@ -99,8 +99,9 @@ async function passed(run, seat, words) {
 }
 
 /** The seat sends it back: the same talk asks again, or one opens. */
-async function sentBack(run, seat, reasons) {
-  const words = reasons.join('; ') || 'sent back';
+async function sentBack(run, seat, reasons, verdict) {
+  // a seat that gave no reason said its verdict, and only that
+  const words = reasons.join('; ') || verdict;
   const t = openOf(run, 'approval-return', seat);
   if (!t) return raise(run, 'approval-return', seat, run.maker, words);
   await judged(run, t, { settled: false, words });
@@ -133,12 +134,12 @@ async function atSeat(run, seat) {
     }
     if (r.verdict === 'approve') {
       file(run, { kind: 'approval', verdict: 'approve', ...base });
-      await passed(run, seat, base.reasons.join('; ') || 'approved');
+      await passed(run, seat, base.reasons.join('; ') || r.verdict);
       return { signed: seat };
     }
     file(run, { kind: 'return', verdict: 'return', ...base });
     returns++;
-    await sentBack(run, seat, base.reasons);
+    await sentBack(run, seat, base.reasons, r.verdict);
     if (run.stopOnReturn) return { returned: seat };
     await run.rework(run.artifact, r.reasons ?? [], seat);
     await remade(run, seat);
@@ -176,7 +177,7 @@ async function afterHold(run, seat, opts) {
   run.consults = [];
   const r = await review(run, seat);
   const ok = r.verdict === 'approve';
-  if (ok) await passed(run, seat, (r.reasons ?? []).join('; ') || 'approved');
+  if (ok) await passed(run, seat, (r.reasons ?? []).join('; ') || r.verdict);
   else await judged(run, openOf(run, 'second-read', seat), { settled: false,
     words: (r.reasons ?? []).join('; ') || r.verdict });
   file(run, { kind: ok ? 'approval' : 'return', seat,

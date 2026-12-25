@@ -112,3 +112,23 @@ test('a take whose writer never had the ruling is not its act',
       verdict: { believed: true, words: 'Real.' } });
     assert.ok(talksIn(dir)[0].acted);
   });
+
+test('a new shot under a ruling, with nothing filed, buys nothing',
+  async () => {
+    const dir = tmp();
+    const talk = peopleTalks({ job: 'J1', dir, ask: async (q) => ({
+      text: q.task.includes('"stands"') ? ruled(ORDER, false)
+        : had('I have it.') }) });
+    for (const b of ['a', 'b', 'c']) {
+      await talk.heard({ key: 'k', bytes: b,
+        verdict: { believed: false, words: `Verdict ${b}.` } });
+    }
+    await talk.spent({ key: 'k' });
+    let bought = 0;
+    const take = () => ({ bytes: Buffer.from(`${bought += 1}`), prompt: 'p' });
+    await assert.rejects(shootJudged({ gate: () => talk.gate('k'),
+      first: take, change: take, fresh: take, faceless: take,
+      judge: async () => ({ believed: true, words: 'Real.' }),
+      heard: (read) => talk.heard({ key: 'k', ...read }) }), /releases/);
+    assert.equal(bought, 0);
+  });

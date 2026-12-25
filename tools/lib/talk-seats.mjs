@@ -152,9 +152,12 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   const mend = async (what, t) => {
     if (!left.length) left = [what];
     const made = await remake(left) ?? {};
-    return { event: made.version ? filedAs(made.version, made.file)
-      : 'The work was made again.',
-    words: made.words ?? await up.mended?.(answerer, t, left) };
+    // a version filed is a fact; the maker is asked only where none is
+    if (made.version) {
+      return { event: filedAs(made.version, made.file), words: made.words };
+    }
+    return { event: 'The work was made again.',
+      words: made.words ?? await up.mended?.(answerer, t, left) };
   };
   // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,
