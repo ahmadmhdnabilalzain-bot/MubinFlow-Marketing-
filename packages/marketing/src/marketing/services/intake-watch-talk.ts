@@ -13,11 +13,14 @@ import {
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import { marketingPeriodAt } from "./period-at";
 import { marketingTalkFollow } from "./talks";
+import { marketingToldCut } from "./told-cut";
 import type { MarketingWatchVerdict } from "./intake-chat-watch";
 
 const WATCH = "account-manager", CHAT = "client-onboarding";
-/** The most a turn of a talk holds. */
-const cut = (s: string) => s.slice(0, 600) || "no words";
+/** The most the record holds of the question (400) and of a turn (600):
+ * a longer one is told as cut. The reason stays whole on the safe road. */
+const asked = (s: string) => marketingToldCut(s || "no words", 400);
+const said = (s: string) => marketingToldCut(s || "no words", 600);
 const mine = (order: string) => `watch-${order}-`.replace(/[^\w.-]/g, "-");
 
 type Held = { talk: MarketingTalk; version: number };
@@ -42,14 +45,14 @@ function moved(st: MarketingIntakeChatState, held: Held | undefined,
     return v.ok ? undefined : marketingTalkOpen({
       id: `${mine(st.order)}${n + 1}`, client: st.client,
       channel: "intake-watch", opener: WATCH, to: CHAT,
-      question: cut(v.reason) }, at);
+      question: asked(v.reason) }, at);
   }
-  const a = marketingTalkAnswer(held.talk, CHAT, cut(say), at);
+  const a = marketingTalkAnswer(held.talk, CHAT, said(say), at);
   const t = a.ok ? a.talk : held.talk;
   // the line is the watch's own verdict on the rewrite
   const m = passed
-    ? marketingTalkConfirm(t, WATCH, cut(v.reason || "ok, not lost"), at)
-    : marketingTalkAgain(t, WATCH, cut(v.reason), at);
+    ? marketingTalkConfirm(t, WATCH, said(v.reason || "ok, not lost"), at)
+    : marketingTalkAgain(t, WATCH, said(v.reason), at);
   if (!m.ok) throw new Error(`the watch's talk refused a move: ${m.why}`);
   return m.talk;
 }
