@@ -13,8 +13,10 @@ the [media source rule](../frameworks/media-source-per-piece.md).
    Done when you can say who the customer is and what is sold.
 2. Send up to nine plain questions, with ticks where an answer is a
    range. Done when no question uses a marketing word.
-3. For each blank or "I don't know", choose the recommended answer
-   yourself and mark it `assumed`. Done when no field waits.
+3. For each blank or "I don't know", give your recommendation and why.
+   Take it only when the client says "you decide", marked `assumed`;
+   never for a fact, file, licence, language or price. Done when each
+   field is answered or named to the client as what the order waits on.
 4. Derive platforms, formats, sizes and the mix with the strategist's
    method. Done when the plan fits the goal and the budget tick.
 5. Settle the media source for each piece (client's own or smart-tool
@@ -33,8 +35,8 @@ the [media source rule](../frameworks/media-source-per-piece.md).
 - A request that looks wrong but is clear: build it, say the risk
   once.
 - A vague wish: treat as "I don't know".
-- A budget answer of "not too much": show the ladder; assume the
-  lowest tick that fits the goal; never a guessed figure as fact.
+- A budget answer of "not too much": show the ladder and ask which
+  tick; never a guessed figure.
 
 ## Quality gate
 No format asked of the client; one media source per piece; the plan

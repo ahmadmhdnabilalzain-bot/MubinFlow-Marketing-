@@ -16,16 +16,16 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const pay = (w: ReturnType<typeof world>, c: string, id: string) =>
   w.flow.pay(c, id, { success: "/ok", cancel: "/no" });
 
-describe("4re: payment is asked only after the brief is confirmed", () => {
-  it("refuses while the brief is not confirmed, and makes no page",
+describe("4re: payment is asked only on a full intake list", () => {
+  it("refuses while the list is short, and makes no page",
     async () => {
-      const w = world({ prices: PRICES });
+      const w = world({ prices: PRICES, brief: { confirmed: false } });
       const { client, order } = await signedUp(w, "website");
       const r = await pay(w, client, order.id);
-      expect(r).toMatchObject({ ok: false, code: "brief-not-confirmed" });
+      expect(r).toMatchObject({ ok: false, code: "list-not-complete" });
       expect(w.pay.pending.size).toBe(0);
     });
-  it("asks once the brief is confirmed, for the full price at once",
+  it("asks once the list is full, for the full price at once",
     async () => {
       const w = world({ prices: PRICES });
       const { client, order } = await signedUp(w, "website");
@@ -38,11 +38,20 @@ describe("4re: payment is asked only after the brief is confirmed", () => {
       expect(kept?.grossFils).toBe(250_000);
       expect(kept?.state).toBe("awaiting-payment");
     });
-  it("the brief is named first, before payments off or a price", async () => {
-    const w = world({ paymentsOn: false });
+  it("the list is named first, before payments off or a price", async () => {
+    const w = world({ paymentsOn: false, brief: { confirmed: false } });
     const { client, order } = await signedUp(w, "website");
     expect(await w.flow.payState(client, order.id))
-      .toMatchObject({ ok: false, code: "brief-not-confirmed" });
+      .toMatchObject({ ok: false, code: "list-not-complete" });
+  });
+});
+
+describe("4gg: the revision is on the agency", () => {
+  it("an order carries no revision line", async () => {
+    const w = world();
+    const { order } = await signedUp(w);
+    expect(order.lines.length).toBeGreaterThan(1);
+    expect(JSON.stringify(order.lines)).not.toMatch(/revision/i);
   });
 });
 
@@ -90,8 +99,8 @@ describe("4qq 4qs 4vf: only the two social packages have a price",
     const t = marketingPriceTableOf({ website: "cheap", logo: "0.00",
       other: 5 });
     expect(Object.keys(t)).toEqual([]);
-    expect(marketingPayAsk({ service: "website" }, { briefConfirmed:
-      true, paymentsOn: true, prices: t })).toMatchObject({ ok: false,
+    expect(marketingPayAsk({ service: "website" },
+      { paymentsOn: true, prices: t })).toMatchObject({ ok: false,
       code: "no-price" });
   });
 });

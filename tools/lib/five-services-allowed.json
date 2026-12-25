@@ -1772,14 +1772,6 @@
     "[{ id: uid(3), item: \"email-marketing\" }",
     "] }))).toMatchObject("]
   ],
-  "packages/marketing/tests/marketing/services/removed-route.test.ts": [
-   ["guard",
-    "const old = { id: uid(10), client: r.cli",
-    "ent, route: \"signage\","],
-   ["guard",
-    "message: \"signage is not a service of th",
-    "e agency.\" };"]
-  ],
   "packages/marketing/tests/marketing/services/social-report.test.ts": [
    ["sense",
     "// The weekly roll-up: figures from read",

@@ -16,14 +16,15 @@ import {
   type MarketingSocialTurn,
 } from "../../../src/marketing/services/intake-chat-social";
 import { t9Rig } from "./t9-kit";
-import { scripted, type Script, YES } from "./intake-chat-kit";
+import { allOf, scripted, type Script, YES } from "./intake-chat-kit";
 
 const CLIENT = "demo-bakery";
 const REF = `${CLIENT}/organic-social`;
 const OPEN = { client: CLIENT, order: "o-1",
   service: "organic-social" as const };
 type Turn = MarketingIntakeAgentTurn & { social?: MarketingSocialTurn };
-const FLOOR = [{ field: "contact", value: "Mariam, 0501234567" },
+const FLOOR = allOf("organic-social", [
+  { field: "contact", value: "Mariam, 0501234567" },
   { field: "offer", value: "Custom cakes for families in Dubai" },
   { field: "goal", value: "More cake orders from Instagram" },
   { field: "audience", value: "Families and offices in Dubai" },
@@ -36,7 +37,7 @@ const FLOOR = [{ field: "contact", value: "Mariam, 0501234567" },
   { field: "access", value: "Admin login held, partner access agreed" },
   { field: "approvals", value: "Mariam approves within a day" },
   { field: "launch", value: "Sunday 3 January" },
-  { field: "licence", value: "Trade licence number shown as given" }];
+  { field: "licence", value: "Trade licence number shown as given" }]);
 const LIST = ["4 posts a week", "stories for every piece"];
 const FIN: Turn = { say: `We deliver: ${LIST.join(", ")}. Shall I send?`,
   floor: FLOOR, brief: [{ heading: "The business",

@@ -14,10 +14,12 @@ import {
   type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
-  marketingChatAddress, marketingChatClean, marketingChatKeep,
+  marketingChatClean, marketingChatKeep,
   marketingChatMissing, marketingChatScenario,
 } from "./intake-chat-fields";
-import { marketingIntakeKnown } from "./intake-chat-sets";
+import {
+  marketingFloorOf, marketingIntakeSpoke as spoke, tooLong,
+} from "./intake-chat-floor";
 import { marketingLogoListed } from "./intake-logo";
 import {
   marketingPositioningTaken, marketingPositioningUnshown,
@@ -33,14 +35,9 @@ import {
 } from "./intake-needs";
 /** What the chat record holds of one field (the contract's ceilings):
  * a longer one is sent back to the agent, never cut. */
-const VALUE_HELD = 600;
 const HEADING_HELD = 60;
 const SECTION_HELD = 2000;
 const SECTOR_HELD = 300;
-const tooLong = (what: string, max: number) =>
-  `${what} is longer than ${max} characters: say it in ${max} or less, `
-  + "or split it, and leave nothing out";
-
 /** What one turn of the agent says and learns. */
 export type MarketingIntakeAgentTurn = {
   /** What the client reads: a question, a summary, anything. */
@@ -101,40 +98,6 @@ const arabicShare = (say: string): number => {
   const arabic = say.match(/[\u0621-\u064A]/g)?.length ?? 0;
   return letters === 0 ? 0 : arabic / letters;
 };
-
-const spoke = (st: MarketingIntakeChatState) =>
-  st.turns.some((t) => t.from === "client");
-
-function floorOf(st: MarketingIntakeChatState,
-  t: MarketingIntakeAgentTurn, at: string) {
-  const floor = { ...st.floor };
-  const problems: string[] = [];
-  let site: string | null = null;
-  const siteKept = MARKETING_INTAKE_FIELDS[st.service].site;
-  for (const f of t.floor ?? []) {
-    const known = marketingIntakeKnown(st.service).includes(f.field);
-    const v = marketingWords(f.value);
-    if (!spoke(st)) problems.push("nothing is recorded before the client "
-      + "speaks");
-    else if (!known) problems.push(`"${f.field}" is not a field of the `
-      + "questions; write it in the brief");
-    else if (v === "") problems.push(`"${f.field}" has no value`);
-    else if (v.length > VALUE_HELD) problems.push(tooLong(f.field,
-      VALUE_HELD));
-    else if (f.field === "site" && siteKept) {
-      const a = v.toLowerCase() === "none" ? "none"
-        : marketingChatAddress(v);
-      if (!a) problems.push(`site is a web address, or exactly the word `
-        + `none when the client has no website (you wrote "${v.slice(0,
-          60)}")`);
-      else {
-        if (a !== "none" && a !== st.floor["site"]?.value) site = a;
-        floor["site"] = { value: a, at };
-      }
-    } else floor[f.field] = { value: v, at };
-  }
-  return { floor, problems, site };
-}
 
 function briefOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn) {
@@ -223,7 +186,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
 { ok: true; state: MarketingIntakeChatState; site: string | null;
   wantsReview: boolean }
 | { ok: false; problems: string[] } {
-  const f = floorOf(st, t, at);
+  const f = marketingFloorOf(st, t, at);
   const b = briefOf(st, t);
   const bs = brandOf(st, t);
   const early = siteFirst(st, f.floor, t);

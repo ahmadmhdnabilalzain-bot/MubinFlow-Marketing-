@@ -1,63 +1,39 @@
 {
  "note": [
-  "Staged intake questions of the paid-search order (LEDGER 4pj).",
-  "Each text is an array of lines, joined by a space (the",
-  "80-column rule). The contract mirrors the stage and field",
-  "ids (marketing-intake-stages.ts); a test fails when the two",
-  "differ. `source` is the pack file the question came from.",
-  "The Arabic is kept in the gated store:",
-  "org/client-arabic/groups/intake-paid-search.json."
+  "The lines of this service's intake list (LEDGER 5dq): what",
+  "must be in hand before payment. `with`: files whose lines it",
+  "also holds; a line here with the same id overrides theirs.",
+  "Arabic: org/client-arabic (held until written)."
  ],
- "service": "paid-search",
- "name": {
-  "en": "Paid search"
- },
- "needs": {
-  "site": false,
-  "brandSource": false
- },
+ "service": "paid-search", "name": {"en": "Paid search"},
+ "needs": {"site": false, "brandSource": false}, "with": ["every", "paid"],
  "stages": [
   {
-   "id": "business-goal",
-   "title": {
-    "en": "Business and goal"
-   },
+   "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact",
-     "field": "contact",
-     "required": true,
-     "source": "ppc-specialist/playbooks/google-ads-build.md",
+     "id": "contact", "source": "ppc-specialist/playbooks/google-ads-build.md",
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
      ]
     },
     {
-     "id": "offer",
-     "field": "offer",
-     "required": true,
-     "source": "ppc-specialist/playbooks/google-search.md",
+     "id": "offer", "source": "ppc-specialist/playbooks/google-search.md",
      "en": [
       "In one plain sentence, what do you sell and who is your",
       "ideal buyer?"
      ]
     },
     {
-     "id": "goal",
-     "field": "goal",
-     "required": true,
-     "source": "ppc-specialist/playbooks/google-search.md",
+     "id": "goal", "source": "ppc-specialist/playbooks/google-search.md",
      "en": [
       "What should a click on your ad become: a call, a form, a",
-      "WhatsApp message or a sale, and what is one worth in",
-      "AED?"
+      "WhatsApp message or a sale, and what is one worth in", "AED?"
      ]
     },
     {
      "id": "whyUs",
-     "field": "whyUs",
-     "required": true,
      "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
       "Why do your best customers choose you over your top two",
@@ -66,8 +42,6 @@
     },
     {
      "id": "buyer",
-     "field": "buyer",
-     "required": false,
      "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
@@ -76,27 +50,18 @@
     },
     {
      "id": "today",
-     "field": "today",
-     "required": false,
      "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
-      "Before they come to you, what do those buyers use or do",
-      "today?"
+      "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
     {
      "id": "annoys",
-     "field": "annoys",
-     "required": false,
      "source": "ppc-specialist/playbooks/assess-from-outside.md",
-     "en": [
-      "What annoys them about doing it that way?"
-     ]
+     "en": ["What annoys them about doing it that way?"]
     },
     {
      "id": "proof",
-     "field": "proof",
-     "required": false,
      "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
       "What can you show for it? A review, a photo, a number or",
@@ -105,8 +70,6 @@
     },
     {
      "id": "notReady",
-     "field": "notReady",
-     "required": false,
      "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
       "Is anything not ready yet that we must not talk about?",
@@ -116,15 +79,10 @@
    ]
   },
   {
-   "id": "taste-references",
-   "title": {
-    "en": "Taste and references"
-   },
+   "id": "taste-references", "title": {"en": "Taste and references"},
    "questions": [
     {
      "id": "references",
-     "records": "benchmarks",
-     "required": true,
      "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
       "Name two or three ads or sites in search results you",
@@ -134,88 +92,54 @@
      ]
     },
     {
-     "id": "feel",
-     "field": "feel",
-     "required": true,
-     "source": "ppc-specialist/frameworks/arabic-ad-copy.md",
+     "id": "feel", "source": "ppc-specialist/frameworks/arabic-ad-copy.md",
+     "en": ["How should your ad copy sound?"],
      "choices": [
-      {
-       "en": "formal and premium"
-      },
-      {
-       "en": "direct, offer-first and urgent"
-      },
-      {
-       "en": "friendly, local and reassuring"
-      }
-     ],
-     "en": [
-      "How should your ad copy sound?"
+      {"en": "formal and premium"}, {"en": "direct, offer-first and urgent"},
+      {"en": "friendly, local and reassuring"}
      ]
     },
     {
-     "id": "assets",
-     "records": "assets",
-     "required": true,
-     "source": "ppc-specialist/playbooks/google-ads-build.md",
+     "id": "assets", "source": "ppc-specialist/playbooks/google-ads-build.md",
      "en": [
-      "Do you already have ad copy, a logo, and a landing page",
-      "that is ready, or must we write and build them?"
+      "Which of these do you have, and which should we create:",
+      "ad copy, a logo, a landing page? Name each."
      ]
     }
    ]
   },
   {
-   "id": "scope",
-   "title": {
-    "en": "Scope"
-   },
+   "id": "scope", "title": {"en": "Scope"},
    "questions": [
     {
-     "id": "services",
-     "field": "services",
-     "required": true,
+     "id": "services", "field": "services", "required": true,
      "source": "ppc-specialist/playbooks/google-search.md",
      "en": [
       "Which products or services should we advertise first,",
       "and which should we never advertise?"
-     ]
+     ],
+     "what": ["Products and services to advertise first and never"],
+     "usedBy": ["paid-search/ads-order", "paid-search/search-set"],
+     "readFrom": ["site-text"], "inHand": "The list", "answer": "fact",
+     "ownYes": true
     },
     {
-     "id": "campaigns",
-     "field": "campaigns",
-     "required": true,
+     "id": "campaigns", "field": "campaigns", "required": true,
      "source": "ppc-specialist/playbooks/pmax-shopping.md",
      "en": [
       "Which campaign types do you want: search, shopping,",
-      "performance max, video? Say I don't know to let us",
-      "advise."
-     ]
+      "performance max, video? Say I don't know to let us", "advise."
+     ],
+     "what": "Campaign types wanted", "usedBy": ["paid-search/ads-order"],
+     "readFrom": [], "inHand": "Named types, or that we advise",
+     "answer": "taste", "ownYes": false
     },
     {
-     "id": "budget",
-     "field": "budget",
-     "required": true,
-     "source": "ppc-specialist/playbooks/paid-media-plan.md",
-     "en": [
-      "What is your monthly ad budget in AED?"
-     ]
+     "id": "budget", "source": "ppc-specialist/playbooks/paid-media-plan.md",
+     "en": ["What is your monthly ad budget in AED?"]
     },
     {
-     "id": "areas",
-     "field": "areas",
-     "required": true,
-     "source": "ppc-specialist/playbooks/google-search.md",
-     "en": [
-      "Which emirates or areas should the ads cover, and in",
-      "which languages do your buyers search?"
-     ]
-    },
-    {
-     "id": "language",
-     "field": "language",
-     "required": true,
-     "source": "ppc-specialist/playbooks/google-search.md",
+     "id": "language", "source": "ppc-specialist/playbooks/google-search.md",
      "en": [
       "Which language or languages should the ads be in: English,",
       "Arabic or both? Arabic is formal Arabic unless you want a",
@@ -227,9 +151,6 @@
     },
     {
      "id": "deliverables",
-     "records": "deliverables",
-     "required": true,
-     "askLast": true,
      "source": "ppc-specialist/playbooks/google-search.md",
      "en": [
       "Here is the exact list of what we will deliver. Please",
@@ -239,25 +160,20 @@
    ]
   },
   {
-   "id": "technical-launch",
-   "title": {
-    "en": "Technical and launch"
-   },
+   "id": "technical-launch", "title": {"en": "Technical and launch"},
    "questions": [
     {
-     "id": "landing",
-     "field": "landing",
-     "required": true,
+     "id": "landing", "field": "landing", "required": true,
      "source": "ppc-specialist/playbooks/google-search.md",
      "en": [
-      "Which page should the ads send people to, and who can",
-      "edit it?"
-     ]
+      "Which page should the ads send people to, and who can", "edit it?"
+     ],
+     "what": "The page ads send people to and who edits it",
+     "usedBy": ["paid-search/ads-order"], "readFrom": ["site-tech"],
+     "inHand": "A link and a person", "answer": "fact", "ownYes": true
     },
     {
      "id": "tracking",
-     "field": "tracking",
-     "required": true,
      "source": "ppc-specialist/playbooks/google-ads-build.md",
      "en": [
       "Do you have a Google Ads account, analytics and call or",
@@ -265,84 +181,28 @@
      ]
     },
     {
-     "id": "launch",
-     "field": "launch",
-     "required": true,
-     "source": "ppc-specialist/playbooks/launch-72h.md",
-     "en": [
-      "By what date should the first ads run?"
-     ]
+     "id": "launch", "source": "ppc-specialist/playbooks/launch-72h.md",
+     "en": ["By what date should the first ads run?"]
     }
    ]
   },
-  {
-   "id": "local-details",
-   "title": {
-    "en": "Local details"
-   },
-   "questions": [
-    {
-     "id": "licence",
-     "field": "licence",
-     "required": false,
-     "requiredFor": [
-      "health",
-      "property",
-      "finance",
-      "law",
-      "education",
-      "construction",
-      "hotels-hospitality",
-      "travel-tourism",
-      "food-drink",
-      "beauty-salons",
-      "fitness-wellness"
-     ],
-     "source": [
-      "ppc-specialist/playbooks/",
-      "google-policy-and-verification-uae.md"
-     ],
-     "en": [
-      "Does your sector need a licence, permit or approval",
-      "number shown on your ads (for example a trade licence or",
-      "a sector permit)? We only show what you give us and",
-      "never claim compliance."
-     ]
-    }
-   ]
-  }
+  {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
   "directions": [
    {
     "id": "offer-first-copy",
-    "en": [
-     "Offer-first copy: the deal and the action in the",
-     "first line."
-    ]
+    "en": ["Offer-first copy: the deal and the action in the", "first line."]
    },
    {
     "id": "trust-and-proof-copy",
-    "en": [
-     "Trust and proof copy: years, reviews and clear",
-     "guarantees."
-    ]
+    "en": ["Trust and proof copy: years, reviews and clear", "guarantees."]
    },
    {
     "id": "local-convenience-copy",
-    "en": [
-     "Local convenience copy: near you, open now, quick",
-     "to book."
-    ]
+    "en": ["Local convenience copy: near you, open now, quick", "to book."]
    }
   ],
-  "assetKinds": [
-   "copy",
-   "photos",
-   "logo"
-  ],
-  "confirmWords": [
-   "Confirmed"
-  ]
+  "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }
