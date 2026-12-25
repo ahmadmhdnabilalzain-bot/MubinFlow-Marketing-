@@ -207,3 +207,5 @@ asked thrice and holds after one try.
 - social-ruled-new-work: one try on a no, now three and two rulings. The
   film stand-in counts only checks of the ruled script; the director's
   readings before the ruling use the same ask and are not checks.
+- clean-lab: a yes leaves no talks file; every talk kind asserted; its
+  duplicate site-used skip row and stale option row dropped.

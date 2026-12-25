@@ -22,21 +22,27 @@ const said = (text) => text.replace(/^\s*(\/\/|\/\*\*|\*).*$/gm, '')
 const wantsShort = (text) => SHORT.test(said(text));
 const libAsks = () => {
   const dir = new URL('./lib/', import.meta.url);
-  return fs.readdirSync(dir)
-    .filter((f) => f.endsWith('.mjs') && !f.endsWith('testkit.mjs'))
-    .filter((f) => wantsShort(fs.readFileSync(new URL(f, dir), 'utf8')));
+  const files = fs.readdirSync(dir)
+    .filter((f) => f.endsWith('.mjs') && !f.endsWith('testkit.mjs'));
+  assert.ok(files.length > 500, `${files.length} seen`);
+  return files.filter((f) =>
+    wantsShort(fs.readFileSync(new URL(f, dir), 'utf8')));
 };
 
 test('no ask in tools/lib wants a short message', () => {
-  assert.ok(wantsShort("'Answer in a few ' + 'lines.'"), 'a planted one');
+  for (const ask of ["'Answer in a few ' + 'lines.'", 'Answer in one line.',
+    '"words": "one line"', 'Also say in one sentence why.']) {
+    assert.ok(wantsShort(ask), ask);
+  }
   assert.deepEqual(libAsks(), []);
 });
 
 test('holds() gives every point of the kind, from the one file', () => {
-  assert.ok(pointsOf('approval').length && pointsOf('change').length);
+  const change = pointsOf('change');
+  assert.ok(pointsOf('approval').length && change.length);
   for (const p of pointsOf('approval')) {
     assert.ok(holds('approval').includes(p.holds), p.id);
   }
   const both = holds('approval', 'change');
-  for (const p of pointsOf('change')) assert.ok(both.includes(p.holds));
+  for (const p of change) assert.ok(both.includes(p.holds));
 });

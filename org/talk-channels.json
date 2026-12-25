@@ -1361,6 +1361,8 @@
     "packages/site-runtime/src/scroll/frame.ts",
     "packages/viewer-frames/src/prompt.ts",
     "packages/web-capture/src/walk-keep.ts",
+    "packages/site-look/src/obey.ts",
+    "packages/site-look/src/read.ts",
     "packages/worker-service/src/figures-jobs.ts",
     "tools/lib/actions-scan.mjs",
     "tools/lib/client-questions.mjs",
