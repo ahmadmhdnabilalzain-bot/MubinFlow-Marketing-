@@ -126,7 +126,7 @@ async function loop() {
         .includes('answer');
       return JSON.stringify(verdict(done));
     } });
-  const got = await withUsage({ job: 'INT-crash', step: 'line',
+  const got = await withUsage({ job: 'INT-crash', step: 'line', service: 'logo',
     role: 'copywriter', root: DIR }, () => generate(kit.job(),
     { config: kit.config(false), model, render: kit.fakeRender() }));
   fs.writeFileSync(at('out.txt'), got.content);

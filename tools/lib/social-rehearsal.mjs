@@ -8,6 +8,7 @@ import path from 'node:path';
 import { OWN, openOwnOrder, ownProfile } from './social-own-order.mjs';
 import { openRun, shape } from './social-run.mjs';
 import { standIns } from './social-rehearsal-standins.mjs';
+import { standInTalk } from './social-talk-standin.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import { execFileSync } from 'node:child_process';
 import { loopWriter, ReviewHeld } from './social-loop.mjs';
@@ -35,7 +36,7 @@ async function setup(folder, fakes, say) {
       pictures: fakes.pictures, motion: fakes.motion,
       genPorts: async () => fakes.film, describe: fakes.describe,
       arabicGate: standInArabic, catalogue: 'CATALOGUE',
-      designer: fakes.designer } });
+      designer: fakes.designer, talkStandIn: standInTalk } });
   return { ...run, tick: () => { now += MINUTE; return run.tick(); } };
 }
 

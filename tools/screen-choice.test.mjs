@@ -56,7 +56,7 @@ test('the reader is given the chosen pictures and no name', async () => {
 
 test('no record, or no stranger who got it, is a problem', () => {
   assert.match(choiceProblems([], ['A']).join(), /A: no screen choice/);
-  assert.match(choiceProblems([{ product: 'A', views: ['x'], rounds:
+  assert.match(choiceProblems([{ product: 'A', views: ['x'], talks: [], rounds:
     [{ says: 's', verdict: 'wrong' }] }], ['A']).join(), /stranger/);
 });
 

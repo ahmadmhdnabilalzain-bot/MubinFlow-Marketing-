@@ -64,6 +64,8 @@ export async function socialOrderWiring({ records, profile = records, model,
   stranger = given ? undefined : strangerReader(claudeAsk),
   buyer = given ? undefined : buyerReader(claudeAsk),
   ideas = given ? undefined : ideaChooser(claudeAsk),
+  // a stand-in run's own answerer in a returned piece's talk
+  talkStandIn,
   talkSeat = given ? undefined
     : channelSeat(claudeAsk, loopModels(loopConfig()).draft),
   // the parts of the buyer nobody gave: researched and drafted by the
@@ -161,6 +163,7 @@ export async function socialOrderWiring({ records, profile = records, model,
     ...(designer ? { designer } : {}), ...(stranger ? { stranger } : {}),
     ...(buyer ? { buyer } : {}), ...(ideas ? { ideas } : {}),
     ...(talkSeat ? { talkSeat } : {}),
+    ...(talkStandIn ? { talkAsk: talkStandIn } : {}),
     ...(sorter || !given ? { sorter: sorter ?? said.sort } : {}),
     ...(seeScreens ? { seeScreens } : {}),
     ...(directAsk ? { directAsk } : {}),
