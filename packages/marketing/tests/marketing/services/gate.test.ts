@@ -75,6 +75,25 @@ describe("the release gate", () => {
     expect(calls).toBe(1);
     expect(r.status).toBe("released");
   });
+  for (const stands of [true, false]) {
+    it(`takes a ruling that the piece ${stands ? "stands" : "does not"}`,
+      async () => {
+        const notes: string[][] = [];
+        const ruler = { rule: async () => ({ stands,
+          words: "Say it in plain words." }),
+        have: async () => ({ confirmed: true, words: "I have it." }) };
+        const bad = session({ bad: true });
+        const r = await marketingGate(base, { session: bad, ruler,
+          rewrite: async (p, back) => {
+            notes.push(back.notes);
+            return { lines: p.lines, words: "I changed it." };
+          } });
+        expect(r.status).toBe(stands ? "released" : "left-out");
+        // only a text that does not stand is sent back with the ruling
+        expect(notes.at(-1)!.join()).toEqual(expect.stringContaining(
+          stands ? "" : "Say it in plain words."));
+      });
+  }
   it("leaves out text the readers still fail after the rewrite",
     async () => {
       let calls = 0;

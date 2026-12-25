@@ -2,26 +2,18 @@
 // open: after a while with no move, each goes up, is ruled and both
 // sides say they have it, so none holds a client's delivery for good.
 import {
-  marketingTalkActed, marketingTalkDue, marketingTalkForced,
-  marketingTalkUp, type MarketingTalk, type MarketingTalkSeats,
+  marketingTalkDue, marketingTalkForced, marketingTalkUp,
+  type MarketingTalk, type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
-import { marketingTalksHeldTold } from "./talks-held";
+import {
+  marketingTalkHeldAlarm, marketingTalksHeldTold,
+} from "./talks-held";
 import { marketingStoreTalks } from "./talks-n";
 
 const GATE = ["reader-panel", "arabic-approve"];
 /** A talk this long without a move has no run working on it. */
 export const MARKETING_GATE_TALK_LEFT_MS = 30 * 60_000;
-
-/** No run is left to redo the line, so the act on a ruling that does not
- * stand is that the held text stays out. It is filed, never spoken. */
-function heldOut(t: MarketingTalk, now: string): MarketingTalk {
-  if (!marketingTalkDue(t)) return t;
-  const m = marketingTalkActed(t,
-    { event: "the held text stays out of what goes out" }, now);
-  if (!m.ok) throw new Error(m.why);
-  return m.talk;
-}
 
 /** How many were finished. One that fails is asked again next time. */
 export async function marketingGateTalksTakeUp(store: MarketingStore,
@@ -39,14 +31,21 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
     try {
       const t = await shelf.get(record.id);
       if (t === undefined) continue;
-      await shelf.put(heldOut(await marketingTalkUp(marketingTalkForced(t),
-        seats, () => now, shelf.put), now));
-      done += 1;
+      // ruled already: only the writer can act, with a new version
+      if (!marketingTalkDue(t)) {
+        await shelf.put(await marketingTalkUp(marketingTalkForced(t), seats,
+          () => now, shelf.put));
+        done += 1;
+      }
     } catch (x) {
       failed = `${record.id}: ${String(x)}`;
     }
     const after = await shelf.get(record.id);
-    if (after) {
+    // no run is left to send the text back: the account manager hears
+    if (after && marketingTalkDue(after)) {
+      await marketingTalkHeldAlarm(store, client, `talk ${after.id}`,
+        `release gate: ${after.to} owes the change the ruling asked`, now);
+    } else if (after) {
       await marketingTalksHeldTold(store, client, [after], "release gate",
         now);
     }
