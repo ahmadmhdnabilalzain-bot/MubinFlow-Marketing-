@@ -5611,3 +5611,13 @@ The owner's words are in
   confirmation: no further message. The old one-way way is deleted, with no
   allowance for old records, and the running system refuses a call to an
   agent that belongs to no talk.
+- **5dh** (2026-12-25) Owner, asked which of the 23 agents belong on Opus
+  and which on Sonnet, and on the lead's advice to move the Marketing
+  Strategist and the Quality Reviewer: "Yes do the switch to opus"; on the
+  Film Editor: "doesnt the film editor requires much better visuals handling
+  and thats why opus?"
+  Rule: eight agents run on Opus 5.6: the managing director, client
+  onboarding, the creative director, the graphic designer, the generation
+  specialist, the film editor, the marketing strategist and the quality
+  reviewer. The other fifteen run on Sonnet 5.6, the account manager with
+  them (5bn).

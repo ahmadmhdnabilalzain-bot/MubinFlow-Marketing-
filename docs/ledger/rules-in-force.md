@@ -2875,3 +2875,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   no further message. The old one-way way is deleted, with no allowance for old
   records, and the running system refuses a call to an agent that belongs to no
   talk.
+- 5dh: eight agents run on Opus 5.6: the managing director, client onboarding,
+  the creative director, the graphic designer, the generation specialist, the
+  film editor, the marketing strategist and the quality reviewer. The other
+  fifteen run on Sonnet 5.6, the account manager with them (5bn).

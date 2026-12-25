@@ -1786,6 +1786,15 @@
   "why": "being built; the test comes with it"
  },
  {
+  "id": "5dh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/runtime.json"
+  ],
+  "why": "on its worker's branch with the test; joins with the 23 agents"
+ },
+ {
   "id": "5dg",
   "class": "rule",
   "grade": "partial",

@@ -1295,6 +1295,7 @@
   "5de": "lead",
   "5df": "lead",
   "5dg": "lead",
+  "5dh": "lead",
   "5cz": [
    "website"
   ],
@@ -4258,6 +4259,7 @@
   "5de": "the list of agents itself; a test over every file carries it",
   "5df": "the host's own gate and the shared protocol carry it",
   "5dg": "the host's own gate and the shared protocol carry it",
+  "5dh": "the table of models in org/runtime.json carries it",
   "5cy": "an audit the lead owes; no order's agent does it",
   "5cx": "how our own work is done; the workers' rules and a check carry it",
   "5ct": "a check on the new pool's own files carries it",
