@@ -70,7 +70,10 @@ const deps = { ...flow.makeDeps(),
 const make = (name) => makeDispatch('make', file, name,
   { 'job-number': order.jobNumber }, deps);
 let step;
-if (clock) {
+const port = process.env.RULED_PORT;
+if (port) step = await (await import('./site-ruled-port.mjs'))
+  .walk({ file, order, make, log, lose: port === 'lose' });
+else if (clock) {
   const { makePre } = await import('./website-order-port.mjs');
   step = await makePre({ main: ([, , name]) => make(name) }, file,
     'website-design', order.jobNumber);
