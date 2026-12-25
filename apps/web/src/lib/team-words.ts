@@ -117,8 +117,8 @@ export const REFUSED: Record<string, L> = {
   changed: l("This changed since the page was read. Reload it.",
     "تغير هذا البند منذ قراءة الصفحة. أعيدوا تحميلها."),
   "note-needed": l("Write what you did first.", "اكتبوا ما فعلتم أولاً."),
-  "note-long": l("Your note is over 500 letters. Shorten it.",
-    "ملاحظتكم تزيد على 500 حرف. اختصروها."),
+  "note-long": l("Too long for one note. Send a file, or two notes.",
+    "أطول من ملاحظة واحدة. أرسلوها في ملف أو على ملاحظتين."),
   "not-found": WORDS.gone,
   failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),
 };

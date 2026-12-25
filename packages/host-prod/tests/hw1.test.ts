@@ -1,114 +1,15 @@
 // Round 35, HW1: what the packages now offer, wired into the host. Each
 // part is live only behind its key and says what is missing without it.
-import { createHash } from "node:crypto";
-import { describe, expect, it, vi } from "vitest";
-import {
-  MARKETING_TERMS_PLAIN_AR, MARKETING_TERMS_PLAIN_EN,
-} from "@payroll/marketing-signup";
-import { marketingBilling } from "@payroll/marketing/marketing";
-import { hostServices } from "../src";
+import { describe, expect, it } from "vitest";
 import { assumptionReopens } from "../src/reopens";
 import { briefBook } from "../src/first-shot";
 import {
   CLIENT, ENV, FULL, freshDb, host,
 } from "./kit";
 
-// the figures here are a frozen table: the real one holds none (5ca)
-vi.mock("../../../org/prices.json", () =>
-  import("../../engine/tests/marketing/frozen-prices.json"));
 
-type Terms = NonNullable<
-  Parameters<typeof marketingBilling>[3]>["serviceTerms"];
-const OWNER = { userId: "u-owner-1", name: "Sam Owner",
-  role: "client-owner" };
-const OPERATOR = { userId: "u-op-1", name: "Olu Operator",
-  role: "operator" };
-const WORDING = { version: "svc-1", wording: MARKETING_TERMS_PLAIN_EN,
-  wordingAr: MARKETING_TERMS_PLAIN_AR };
-const hashOf = (w: typeof WORDING) => createHash("sha256")
-  .update(`${w.wording}\n${w.wordingAr}`).digest("hex");
-const HASH = hashOf(WORDING);
 const part = (h: Awaited<ReturnType<typeof host>>, id: string) =>
   h.report().parts.find((p) => p.id === id);
-
-describe("service terms reach billing", () => {
-  async function setup() {
-    const h = await host(await freshDb());
-    const owner = (h.test.identity.signIn(OWNER, CLIENT) as any).session;
-    const live = hostServices(h);
-    // every service price is held (org/prices.json): only a dry order may
-    // use one, so the terms are walked over the same host as a dry order
-    const s = { billing: marketingBilling(h.ports, h.capabilities.billing,
-      h.operator.read, { dryOrders: true,
-        // the operator's stored terms, cast as src/services.ts casts them
-        serviceTerms: h.terms.get as unknown as Terms }) };
-    const card = ((await h.ports.payments.saveCard(CLIENT,
-      { providerRef: "pm_demo_a1" })) as any).cardRef;
-    const id = "00000000-0000-4000-8000-00000000a00a";
-    const ask = { session: owner,
-      client: CLIENT, id, route: "logo" as const, inquiry: "brief-1",
-      scope: { markName: "Demo", languages: ["en", "ar"],
-        usageList: ["card", "sign"], colours: ["#112233"] },
-      sheet: { workMicros: 10_000_000, roundMicros: 2_000_000,
-        sheetDate: "2026-12-07",
-        lines: [{ label: "logo routes", count: 2 }] } };
-    expect(await live.billing.orderEstimate(ask)).toMatchObject(
-      { ok: false, code: "no-price", message: "price not set yet" });
-    const e: any = await s.billing.orderEstimate(ask);
-    const pay = () => s.billing.orderService({ session: owner,
-      client: CLIENT, id, cardRef: card,
-      expectedPrice: e.order.estimate.price, termsAccepted: true,
-      termsHash: HASH });
-    return { h, e, pay };
-  }
-  it("refuses payment until the operator sets the terms", async () => {
-    const { h, e, pay } = await setup();
-    expect(e.ok).toBe(true);
-    expect(part(h, "service-terms")!.state).toBe("not-connected");
-    expect(await pay()).toMatchObject({ ok: false, code: "no-terms" });
-    await h.close();
-  });
-  it("takes payment once the operator has set them; only an operator",
-    async () => {
-      const { h, pay } = await setup();
-      const t = WORDING;
-      expect(await h.terms.set(OWNER, t)).toMatchObject(
-        { ok: false, code: "not-permitted" });
-      expect(await h.terms.set(OPERATOR, { ...t, version: "x y" }))
-        .toMatchObject({ ok: false, code: "invalid-input" });
-      expect(await h.terms.set(OPERATOR, t)).toMatchObject({ ok: true,
-        terms: { wordingHash: HASH } });
-      expect(await pay()).toMatchObject({ ok: true, already: false });
-      await h.close();
-    });
-  it("refuses terms that lack a plain point, in either language",
-    async () => {
-      const { h } = await setup();
-      const lacksEn = { ...WORDING, wording: WORDING.wording
-        .replace("Payments are not refunded.\nWe give no credits.", "") };
-      const lacksAr = { ...WORDING, wordingAr: WORDING.wordingAr
-        .replace("لا تُرَدّ المبالغ المدفوعة.\nولا نمنح أرصدة.", "") };
-      expect(await h.terms.set(OPERATOR, lacksEn)).toMatchObject(
-        { ok: false, code: "invalid-input",
-          message: expect.stringContaining("en:money") });
-      expect(await h.terms.set(OPERATOR, lacksAr)).toMatchObject(
-        { ok: false, code: "invalid-input",
-          message: expect.stringContaining("ar:money") });
-      expect(h.terms.get()).toBeUndefined();
-      await h.close();
-    });
-  it("keeps the terms across a restart", async () => {
-    const db = await freshDb();
-    const h = await host(db);
-    const two = { ...WORDING, version: "svc-2" };
-    await h.terms.set(OPERATOR, two);
-    const again = await host(db);
-    expect(again.terms.get()).toEqual({ version: "svc-2",
-      wordingHash: hashOf(two) });
-    expect(part(again, "service-terms")).toMatchObject({ state: "on" });
-    await h.close(); await again.close();
-  });
-});
 
 describe("site set-up is wired behind the staging login", () => {
   const site = { secrets: { ...FULL.secrets, "rev-user": "REV_USER",

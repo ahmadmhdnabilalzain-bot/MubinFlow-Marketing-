@@ -9,8 +9,8 @@ import { fileURLToPath } from "node:url";
 import {
   applyPayEvent, buildPdf, createFlow, ensureInvoice, finishPaid,
   fromFils, handleCallback,
-  invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
-  scriptedProof, showAed, storeBook, storeBriefConfirmed, storeStudyFee,
+  invoiceRows, loadPriceTable, loadTexts, maySpendOn, scriptedPay,
+  scriptedProof, showAed, storeBook, storeListMissing,
   storeTiers, studyProgress, supplierOf, uaeDay,
   type PayEvent, type Supplier,
 } from "@payroll/marketing-signup";
@@ -36,14 +36,13 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const chosen = livePayOnly(await h.vendors.pay(scripted.port),
     process.env);
   const book = storeBook(h.ports.store, h.capabilities.billing);
-  const studyFee = storeStudyFee(h.ports.store, supplier.issuer);
   const texts = loadTexts(o.textsDir ?? path.join(ROOT, "packages",
     "signup", "texts"));
   const prices = loadPriceTable(o.pricesFile ?? process.env[
     "MARKETING_PRICES_FILE"] ?? path.join(ROOT, "org", "prices.json"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
-    supplier, texts, now, studyFee, prices,
-    briefConfirmed: storeBriefConfirmed(h.ports.store),
+    supplier, texts, now, prices,
+    listMissing: storeListMissing(h.ports.store),
     planned: async (c) => {
       const l = await h.ports.store.list(c, "period-budget");
       return l.ok ? l.records.map((r) => r.record).sort((a, b) =>
@@ -68,7 +67,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   h.useCallback(callback);
   return { flow, book, proof, texts, now, showAed, fromFils,
     provider: chosen.name, pending: scripted.pending,
-    callPending: scripted.call, studyFee, callback,
+    callPending: scripted.call, callback,
     /** For the runner's pass: the provider's paid pages, one of them
      * taken as its call-back would be, and a hand-over not yet done. */
     paidSince: chosen.port.paidSince,
@@ -77,8 +76,6 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
       finishPaid(paidWorld, client, id),
     spend: (client: string) => maySpendOn(book, h.ports.store, client,
       uaeDay(now())),
-    study: async (client: string) =>
-      mayStudy(book, client, await studyFee()),
     progress: (client: string) => studyProgress(h.ports.store, client),
     async pdf(client: string, number: string) {
       const v = await book.invoice(client, number);

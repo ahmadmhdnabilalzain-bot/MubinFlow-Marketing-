@@ -20,11 +20,10 @@ describe("the operator's settings", () => {
       const h = await host(await freshDb());
       expect((await h.operator.change(CL, { batchMax: 70 }) as any).code)
         .toBe("not-permitted");
-      const r: any = await h.operator.change(OP, { batchMax: 70,
-        studyFee: "150.00" });
+      const r: any = await h.operator.change(OP, { batchMax: 70 });
       expect(r).toMatchObject({ ok: true, version: 2 });
       const now = await h.operator.read();
-      expect(now).toMatchObject({ batchMax: 70, studyFee: "150.00" });
+      expect(now).toMatchObject({ batchMax: 70 });
       const bad: any = await h.operator.change(OP, { batchMax: 0 });
       expect(bad.code).toBe("invalid-input");
       const mult: any = await h.operator.change(OP, { multiplier: 5 });

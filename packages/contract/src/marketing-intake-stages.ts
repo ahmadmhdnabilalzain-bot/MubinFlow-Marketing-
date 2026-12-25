@@ -107,14 +107,28 @@ export const MARKETING_HANDLE_PLATFORMS = ["instagram", "tiktok",
 /** A reference the client named, and what they like about it: a web
  * address the client typed, or an account handle on a platform. A
  * handle stays a handle and is never turned into a web address. */
+/** What an example holds beside its page (5dv): the client's words for
+ * it, what they like and do not want, what the agent saw and when. */
+const example = {
+  named: marketingData(200).optional(),
+  like: marketingData(2000),
+  dislikes: marketingData(2000).optional(),
+  saw: marketingData(2000).optional(),
+  /** The client turn whose words said yes to the address shown. */
+  // bound: id: a turn index
+  confirmedBy: z.string().max(8).optional(),
+  // bound: id: a date
+  day: z.string().max(10).optional(),
+  pictures: z.array(marketingData(200)).optional(),
+  /** Why the page was not seen. */
+  refused: marketingData(600).optional(),
+};
 export const MarketingBenchmark = z.union([
-  z.strictObject({ url: boundedData(400, "url"),
-    like: marketingData(2000) }),
+  z.strictObject({ url: boundedData(400, "url"), ...example }),
   z.strictObject({ handle: z.string().regex(/^@[\w.]{1,60}$/),
-    platform: z.enum(MARKETING_HANDLE_PLATFORMS),
-    like: marketingData(2000) }),
+    platform: z.enum(MARKETING_HANDLE_PLATFORMS), ...example }),
   /** A name is enough until its page is found and confirmed (5dv). */
-  z.strictObject({ name: marketingData(200), like: marketingData(2000) }),
+  z.strictObject({ ...example, named: marketingData(200) }),
 ]);
 export type MarketingBenchmark = z.infer<typeof MarketingBenchmark>;
 

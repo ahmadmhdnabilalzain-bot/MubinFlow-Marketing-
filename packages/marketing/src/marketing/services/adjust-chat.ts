@@ -74,7 +74,6 @@ export const MARKETING_WEBSITE_PARTS = ["website", "header", "footer",
   "gallery", "colours", "fonts", "text", "photos", "logo", "forms",
   "buttons", "banner"] as const;
 
-const MAX_REQUEST = 600;
 
 type Route = { route: "revision" | "request-routing"; reason?: string };
 
@@ -86,10 +85,8 @@ function judge(t: MarketingAdjustAgentTurn, pending: string | undefined,
   const say = marketingWords(t.say);
   if (say === "") return "say is empty";
   if (t.request !== undefined) {
-    const r = marketingChatClean(t.request, MAX_REQUEST + 1);
-    if (r === "" || r.length > MAX_REQUEST) {
-      return `the request is 1 to ${MAX_REQUEST} characters`;
-    }
+    const r = marketingChatClean(t.request);
+    if (r === "") return "the request is empty";
     if (t.confirmed === true) return "one request for each confirmed "
       + "message: say the new one back first, and record it after the "
       + "client confirms it";
@@ -171,10 +168,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
   Promise<Answer> {
     let notice: string | undefined;
     const earlier = await marketingEarlierTalks(d.ports.store,
-      { client: st.client, own: `changes, job ${st.jobNumber}` },
-      st.turns
-        .filter((x) => x.from === "client")
-        .at(-1)?.text);
+      { client: st.client, own: `changes, job ${st.jobNumber}` });
     for (let n = 0; n < (d.tries ?? 3); n++) {
       const t = await d.agent({ ...(earlier ? { earlier } : {}),
         turns: st.turns.map((x) => ({ from: x.from,
@@ -239,7 +233,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     } else if (t.request !== undefined) {
       next = { ...next, pending: { at, route: j?.route ?? "revision",
         ...(j?.reason ? { reason: j.reason } : {}),
-        request: marketingChatClean(t.request, MAX_REQUEST) } };
+        request: marketingChatClean(t.request) } };
     }
     const w = await save(next, version);
     return w ?? marketingOk({ say, ...(round ? { round } : {}),

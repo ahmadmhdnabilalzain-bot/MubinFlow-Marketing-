@@ -27,6 +27,18 @@ describe("health over the queue's tables", () => {
       limitsReadAt: "2026-12-07" });
     await h.close();
   });
+  it("says since when its oldest run has been going", async () => {
+    const db = await freshDb();
+    const h = await host(db);
+    await enqueue(db, () => h.time.ms() - 2 * HOUR, { id: "u-long",
+      client: CLIENT, kind: "daily-read", notBeforeMs: h.time.ms() });
+    await db.query("update queue_units set state = 'running', "
+      + "started_ms = $1 where id = 'u-long'", [h.time.ms() - 3 * HOUR]);
+    const r = await h.alerts.port.read(h.time.iso());
+    expect(r.ok && r.snapshot.oldestRunningSince)
+      .toBe(new Date(h.time.ms() - 3 * HOUR).toISOString());
+    await h.close();
+  });
   it("raises a late unit once, however many processes look", async () => {
     const db = await freshDb();
     const a = await host(db);

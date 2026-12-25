@@ -14,7 +14,9 @@ import { pgRecords } from "../src/kv";
 import { hostServices } from "../src";
 import { giveAdFiles } from "./ads-files-kit";
 import { CLIENT, freshDb, host } from "./kit";
+import { haveLogo } from "./logo-in-hand-kit";
 import { signBrief } from "./social-world";
+import { socialFormRecords, writeSocialForm } from "../src/social-form";
 
 const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
@@ -56,6 +58,7 @@ async function world() {
     return c;
   };
   await giveAdFiles(h, CLIENT);
+  await haveLogo(h);
   return { h, s, choose, forms: adsFormStore(h.db, h.time.iso) };
 }
 
@@ -138,6 +141,11 @@ describe("WLA-06 and WLA-05: the form at the till, and on a renewal", () => {
     const c = await w.s.flow.choose(CLIENT, "standard", { start:
       "2026-12-21", days: 30 }, "organic-social");
     if (!c.ok) throw new Error(c.message);
+    // its own form is filed: the ads form is what is not asked of it
+    expect(await writeSocialForm(socialFormRecords(w.h)!, CLIENT,
+      c.order.id, { platforms: [{ platform: "instagram",
+        handle: "demo.bakery" }], goal: "enquiries", package: 1,
+      } as never)).toMatchObject({ ok: true });
     expect(await w.s.flow.payState(CLIENT, c.order.id)).not.toMatchObject({
       code: "form-not-filled" });
   });

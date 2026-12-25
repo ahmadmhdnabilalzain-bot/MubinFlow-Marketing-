@@ -93,16 +93,7 @@ OrderDraft | null {
   const ls = lines(t, days);
   if (!ls || ls.length === 0) return null;
   const netFils = ls.reduce((a, l) => a + l.netFils, 0);
-  // an order of nothing would be covered whole by a zero credit and
-  // opened as paid with no payment at all
+  // an order of nothing has nothing to sell
   if (netFils <= 0) return null;
   return { tier: t.tier, lines: ls, netFils, grossFils: netFils };
-}
-
-/** The order of the study fee: one line, the fee. */
-export function studyOrder(feeFils: number): OrderDraft {
-  return { tier: "study", lines: [{ kind: "study", quantity: 1,
-    description: "Study of your business and its recommendation",
-    unitFils: feeFils, netFils: feeFils }], netFils: feeFils,
-  grossFils: feeFils };
 }

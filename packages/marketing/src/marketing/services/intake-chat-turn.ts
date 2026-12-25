@@ -58,7 +58,8 @@ MarketingIntakeAgentInput => ({
   prefilled: Object.entries(st.prefilled ?? {}).map(([field, source]) =>
     ({ field, value: st.floor[field]?.value ?? "", source })),
   open: marketingChatProblems(st, true), sectors: MARKETING_SECTORS,
-  siteFacts: st.study?.findings ?? [],
+  ...(st.study?.read === false ? { siteUnread: st.study.why } : {}),
+  ...(st.study?.read === true ? { siteLogo: st.study.logoFound } : {}),
   ...(st.research ? { research: marketingResearchShown(st) } : {}),
   ...(st.positioning ? { positioning: st.positioning } : {}),
   turnFiles: marketingTurnFiles(st),

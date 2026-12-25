@@ -9,6 +9,7 @@ import {
 } from "@payroll/contract";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
 import { marketingChatAddress } from "./intake-chat-fields";
+import { marketingFoundTaken } from "./intake-chat-found";
 import { marketingIntakeKnown } from "./intake-chat-sets";
 import {
   marketingIntakeLine, marketingLineRefusal,
@@ -87,5 +88,8 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   }
   const given = new Set((t.floor ?? []).map((x) => x.field));
   const re = marketingReopened(st.service, st.floor, floor, given);
-  return { floor: re.floor, problems, site };
+  const seen = marketingFoundTaken(st, t, re.floor, at);
+  return { floor: seen.floor, prefilled: seen.prefilled,
+    readFrom: seen.readFrom, problems: [...problems, ...seen.problems],
+    site };
 }

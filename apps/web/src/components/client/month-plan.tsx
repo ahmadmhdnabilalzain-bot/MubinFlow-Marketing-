@@ -40,7 +40,7 @@ export function Script({ p, order, l, approve, edit }: {
         <form action={edit} className="grid gap-2">{hidden}
           <label htmlFor={`s-${p.id}`} className="app-t-label">
             {w(l, "script.edit")}</label>
-          <WordGuard kind="script">
+          <WordGuard>
             <Textarea id={`s-${p.id}`} name="text" dir="auto" required
               defaultValue={s.text.en} />
           </WordGuard>

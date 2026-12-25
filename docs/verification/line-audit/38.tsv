@@ -76,7 +76,7 @@ skills/quality-reviewer/tools.md	147	57692f8e4d37	-	0	use viewer, slop checks, r
 skills/quality-reviewer/uae.md	169	aa8579ac0fb4	671392d5871b	1	run the four cultural questions on each asset
 skills/scrapecreators/SKILL.md	122	43a99882e34d	063275595c5e	4	held pack: rules before any paid public-data call
 skills/scrapecreators/ad-libraries.md	98	b51bb058cf3c	09c37674db4e	3	read a rival's running ads and their limits
-skills/scrapecreators/adapter.md	137	5db8016c093f	-	0	the product's public-figures port, bounds and gaps
+skills/scrapecreators/adapter.md	142	d8029fb90989	-	0	the product's public-figures port, bounds and gaps
 skills/scrapecreators/bulk-and-pagination.md	115	36996bcdcc68	-	0	cursors, stop rules and batch design per platform
 skills/scrapecreators/credits-and-costs.md	124	904f560a16ea	fecaebc95282	2	price a job in credits and hold a ceiling
 skills/scrapecreators/errors-and-recovery.md	83	9260846ceae6	-	0	what each status code means and when to retry

@@ -36,14 +36,15 @@ export function stagedReplyProps(
       } } },
     benchmarks: { type: "array", description: "All the references the "
       + "client has named so far, with what it likes about each "
-      + "(replaces the last list). A web address only if the client "
-      + "typed it; an account handle goes in `handle` with its "
-      + "`platform` and stays a handle: never make a handle into a web "
-      + "address and never write an address the client did not type.",
+      + "(replaces the last list). Only a page the client typed, or one "
+      + "they named, were shown and said yes to (their words in "
+      + "`confirm`); a name with no page is kept as `named`. A handle in "
+      + "`handle` with its `platform`, never made into a web address.",
     items: { type: "object", required: ["like"], properties: { url: str,
-      name: str, handle: str,
-      platform: { enum: [...MARKETING_HANDLE_PLATFORMS] },
-      like: str } } },
+      handle: str, platform: { enum: [...MARKETING_HANDLE_PLATFORMS] },
+      like: str, named: str, dislikes: str, saw: str, confirm: {
+        type: "object", required: ["confirmed", "words"], properties: {
+          confirmed: { type: "boolean" }, words: str } } } } },
     assets: { type: "object", required: ["copy", "photos", "logo"],
       description: "true = the client does NOT have it.", properties: {
         copy: { type: "boolean" }, photos: { type: "boolean" },

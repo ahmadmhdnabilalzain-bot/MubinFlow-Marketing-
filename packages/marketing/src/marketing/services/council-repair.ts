@@ -11,9 +11,6 @@
  * before it, the question is what a seat is asked to do. */
 const QUESTION = /\n(Round \d|Refill round|Refill review)/;
 
-/** The most characters a seat's task holds: its fixed preface, a blank
- * line and the question from `questionAt` on. */
-export const COUNCIL_TASK_MAX = 2000;
 
 /** What every Claude seat's task starts with, before the question. */
 export const COUNCIL_PREFACE = [

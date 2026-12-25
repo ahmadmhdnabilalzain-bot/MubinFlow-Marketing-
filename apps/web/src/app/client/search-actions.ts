@@ -37,7 +37,7 @@ export async function commentSearch(f: FormData) {
   const id = text(f, "order");
   const words = text(f, "comment");
   if (!words) back(id, false, "bad-input");
-  if (tooLong(words, "other")) back(id, false, "too-long");
+  if (tooLong(words)) back(id, false, "too-long");
   const r = await actSearch(id, { kind: "comment", text: words });
   back(id, r.ok, r.ok ? undefined : failure(r.message));
 }

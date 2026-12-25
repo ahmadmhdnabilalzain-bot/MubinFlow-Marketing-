@@ -22,7 +22,7 @@ describe("off unless a key is stored", () => {
     for (const p of ["tiktok", "facebook", "instagram"] as const) {
       expect(await on.provider.can("c", p)).toBe(true);
     }
-    expect(await on.provider.can("c", "youtube")).toBe(false);
+    expect(await on.provider.can("c", "pinterest")).toBe(false);
     expect(await (await rig({ token: false })).provider.can("c", "tiktok"))
       .toBe(false);
   });
@@ -322,14 +322,16 @@ describe("bounds", () => {
     expect(a.message).toMatch(/^over-bound:/);
     expect(r.seen).toHaveLength(0);
   });
-  it("refuses once the lifetime spend would pass", async () => {
+  it("goes on past the lifetime line and flags it once", async () => {
+    const flagged: unknown[] = [];
     const r = await rig({ bounds: { maxTotalMicros: 3_000 },
+      overTotal: (c, spent) => flagged.push([c, spent]),
       routes: [ep(FBP, { name: "x", followerCount: 1 })] });
-    expect((await r.provider.account("c", fb)).ok).toBe(true);
-    const again: any = await r.provider.account("c", fb);
-    expect(again).toMatchObject({ ok: false, code: "provider-error" });
-    expect(again.message).toMatch(/^over-bound:/);
-    expect(r.seen).toHaveLength(1);
+    for (let i = 0; i < 3; i++) {
+      expect((await r.provider.account("c", fb)).ok).toBe(true);
+    }
+    expect(r.seen).toHaveLength(3);
+    expect(flagged).toEqual([["c", 3_760]]);
   });
   it("refuses with a stale price table", async () => {
     const r = await rig({ now: "2027-03-01T00:00:00.000Z",
@@ -355,15 +357,14 @@ describe("bounds", () => {
         message: expect.stringMatching(/^over-bound/) });
     expect(r.seen).toHaveLength(0);
   });
-  it("reserves the sum at once, so calls made together see it",
-    async () => {
-      const r = await rig({ bounds: { maxTotalMicros: 3_000 },
-        routes: [ep(FBP, { name: "x", followerCount: 1 })] });
-      const all = await Promise.all([1, 2, 3].map(
-        () => r.provider.account("c", fb)));
-      expect(all.filter((a) => a.ok)).toHaveLength(1);
-      expect(r.seen).toHaveLength(1);
-    });
+  it("counts calls made together once each, with one flag", async () => {
+    let flags = 0;
+    const r = await rig({ bounds: { maxTotalMicros: 3_000 },
+      overTotal: () => flags++,
+      routes: [ep(FBP, { name: "x", followerCount: 1 })] });
+    await Promise.all([1, 2, 3].map(() => r.provider.account("c", fb)));
+    expect([r.seen.length, flags]).toEqual([3, 1]);
+  });
   it("gives the sum back when there is no key", async () => {
     const r = await rig({ token: false, bounds: { maxTotalMicros: 3_000 },
       routes: [ep(FBP, {})] });
@@ -388,7 +389,7 @@ describe("bounds", () => {
 describe("other refusals", () => {
   it("not-offered for a platform it does not serve", async () => {
     const r = await rig();
-    expect(await r.provider.account("c", { platform: "youtube",
+    expect(await r.provider.account("c", { platform: "pinterest",
       handle: "x" })).toMatchObject({ ok: false, code: "not-offered" });
   });
   it("invalid-input for an odd handle or date, nothing sent", async () => {
@@ -465,10 +466,12 @@ describe("Apify is gone (LEDGER 4bu)", () => {
     });
   it("lists no Apify path in the endpoint table", () => {
     const paths = Object.values(ENDPOINTS).flatMap((t) =>
-      [...t.account, t.posts].map((e) => e.path));
+      [...t.account, ...(t.posts ? [t.posts] : [])]
+      .map((e) => e.path));
     expect(paths.length).toBeGreaterThan(3);
     for (const p of paths) {
-      expect(p).toMatch(/^\/v\d\/(tiktok|instagram|facebook)\//);
+      expect(p).toMatch(new RegExp("^/v\\d/(tiktok|instagram|facebook|"
+        + "linkedin|youtube|twitter|snapchat)/"));
     }
   });
 });

@@ -1,9 +1,10 @@
 # The product's adapter
 
-Verified: 2026-12-14 (against packages/public-provider)
+Verified: 2026-12-25 (against packages/public-provider)
 
 Where the code lives: `packages/public-provider`. It serves the port
-`MarketingPublicFigures` for `tiktok`, `instagram` and `facebook`
+`MarketingPublicFigures` for `tiktok`, `instagram`,
+`facebook`, `linkedin` (company pages), `youtube`, `x` and `snapchat`
 through the vendor's own API, off unless a key is stored.
 The owner dropped Apify (`LEDGER.md` 4bu); the Apify build is
 removed. The direct key is not yet released, so no live call has
@@ -30,10 +31,11 @@ been made.
 
 ## How it works today
 
-- Bounds: 30 posts a run, USD 0.10 a run, 120 seconds, USD 2 total
-  per process, 5 MB per answer. A price table older than 45 days
-  refuses. A run is refused before it starts if its worst-case pages
-  would pass a bound. Key: from Secrets, sent in the `x-api-key`
+- Bounds: 30 posts a run, USD 0.10 a run, 120 seconds, 5 MB per
+  answer. A price table older than 45 days refuses. A run is refused
+  before it starts if its worst-case pages would pass a bound. Spend
+  past USD 2 in a process stops nothing: the operator is told once.
+  Key: from Secrets, sent in the `x-api-key`
   header, never in an address.
 - Data: `endpoints.ts` holds the endpoints, their credit costs and
   the day read; a credit is priced at USD 0.00188. Mapping: `map.ts`
@@ -108,9 +110,12 @@ read beside the figures port, by the same key path and bounds:
 - Profiles: read them through the profile endpoints above. A
   figure that was not read goes in `notRead`; do not invent a
   follower count from a post `user` object without measuring it.
-- Platforms: the port serves three. X, YouTube and LinkedIn are
-  not in `SERVED` and the contract's platform list must grow before
-  they are returned.
+- LinkedIn gives no follower count; its posts come by page, seven at
+  most. X gives the account's most popular posts, not its latest, so
+  how often it posts cannot be read. Snapchat gives no posts. YouTube
+  is asked of Google first, and here only where Google is not
+  connected. A call records what it could cost; none of these four has
+  been called live.
 - Price table: done (credits per endpoint at USD 0.00188, read day,
   freshness guard).
 - Spend: `credits_charged` is read per call and settles

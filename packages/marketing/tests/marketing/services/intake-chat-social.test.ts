@@ -16,7 +16,9 @@ import {
   type MarketingSocialTurn,
 } from "../../../src/marketing/services/intake-chat-social";
 import { t9Rig } from "./t9-kit";
-import { allOf, scripted, type Script, YES, STORY } from "./intake-chat-kit";
+import {
+  allOf, opening, scripted, STORY, YES, type Script,
+} from "./intake-chat-kit";
 
 const CLIENT = "demo-bakery";
 const REF = `${CLIENT}/organic-social`;
@@ -58,7 +60,8 @@ async function rig(steps: Script[]) {
   const r = await t9Rig({});
   const s = scripted(...steps);
   const form = formPort();
-  const base = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+  const base = marketingIntakeChat({ ports: r.ports,
+    agent: opening(s.agent),
     reviewer: async () => YES, social: form.port });
   const chat = { ...base, reply: (w: string) =>
     base.reply(REF, `${w} ${LIKE} ${STORY}`) };
@@ -138,7 +141,7 @@ describe("the social chat", () => {
         const r = await x.chat.reply(w);
         log("agent", r.ok ? r.state.turns.at(-1)!.text
           : `${r.code} ${r.message}`);
-        expect(r.ok).toBe(true);
+        expect(r.ok, r.ok ? "" : r.message).toBe(true);
       }
       expect(x.form.get()).toMatchObject({ music: "calm", voiceover: {
         voice: "female", dialect: "Modern Standard Arabic" } });
@@ -161,7 +164,7 @@ describe("the social chat", () => {
         + "faces: it is a matter of faith.");
       const r = await x.chat.reply("We run a prayer-mat shop. No music, "
         + "please, and no faces: it is a matter of faith.");
-      expect(r.ok).toBe(true);
+      expect(r.ok, r.ok ? "" : r.message).toBe(true);
       const f = await x.chat.reply("That is all.");
       log("agent", f.ok ? f.state.turns.at(-1)!.text : f.message);
       expect(f.ok && f.state.ready).toBe(true);
@@ -189,7 +192,7 @@ describe("the social chat", () => {
     const w = "We are a small tailor. We cannot afford reels.";
     log("client", w);
     const r = await x.chat.reply(w);
-    expect(r.ok).toBe(true);
+    expect(r.ok, r.ok ? "" : r.message).toBe(true);
     expect(at(x.seen, 2).notice).toMatch(/fixed list/);
     expect(at(x.seen, 3).notice).toMatch(/Modern Standard Arabic, English/);
     log("agent", r.ok ? r.state.turns.at(-1)!.text : r.message);

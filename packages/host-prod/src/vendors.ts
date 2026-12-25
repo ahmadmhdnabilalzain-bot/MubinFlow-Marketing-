@@ -27,6 +27,7 @@ import { createPublicProvider } from "@payroll/marketing-public-provider";
 import { priceTable, type MeteredConfig } from "@payroll/marketing-queue";
 import { scriptedPay, type PayPort } from "@payroll/marketing-signup";
 import { paidRendersRefused } from "./paid-renders";
+import { hostWebReads, type WebReads } from "./web-reads";
 import type { HostConfig } from "./config";
 import type { HostClock } from "./clock";
 import {
@@ -48,6 +49,8 @@ export type Vendors = {
   readonly speed: ((client: string, ask: { address: string;
     view: "mobile" | "desktop" }) => Promise<any>) | undefined;
   metered: MeteredConfig;
+  /** The intake chat's listing and search, when their vendors are on. */
+  web: WebReads;
   /** The asset locks of each client, read by the gate (4db). */
   locks: LockBook;
   /** The payment provider: Stripe when its secrets open (LEDGER 4rj:
@@ -90,8 +93,8 @@ function gate(d: VendorDeps, id: string, on: boolean,
   return true;
 }
 
-function figures(d: VendorDeps, out: { maps?: Source; speed?: unknown }):
-MarketingPublicFigures {
+function figures(d: VendorDeps, out: { maps?: Source; speed?: unknown },
+  web: WebReads): MarketingPublicFigures {
   const v = d.config.vendors, a: Parameters<
     typeof marketingPublicRoute>[0] = {};
   const keys = (name: string | undefined) => ({ secrets: d.ports.secrets,
@@ -101,6 +104,7 @@ MarketingPublicFigures {
     v.publicProvider.keySecret)) {
     a.provider = createPublicProvider({ clock: d.clock,
       ...(d.http?.provider ? { http: d.http.provider } : {}),
+      overTotal: web.overTotal,
       keys: { ...keys(v.publicProvider.keySecret), slot:
         slot(d.vault, v.publicProvider.keySecret) } as never });
   }
@@ -181,8 +185,9 @@ export function buildVendors(d: VendorDeps): Vendors {
   const locks = lockBook(pgKeyValue(d.db, "asset-locks", d.time.iso));
   const firstShot = hostFirstShot(locks, {
     store: d.ports.store, ...(d.shotDeps ? { deps: d.shotDeps } : {}) });
-  const out: Vendors = { publicFigures: figures(d, found), firstShot,
-    locks,
+  const web = hostWebReads(d);
+  const out: Vendors = { publicFigures: figures(d, found, web),
+    firstShot, locks, web,
     get mapsSource() { return found.maps; },
     get speed() { return found.speed as Vendors["speed"]; },
     media: media(d, firstShot),

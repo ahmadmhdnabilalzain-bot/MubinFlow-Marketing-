@@ -265,3 +265,39 @@ describe("the delivered zip", () => {
       expect(r).toMatchObject({ ok: false, code: "damaged" });
     });
 });
+
+describe("ninety thousand characters in a chat", () => {
+  const long = "we bake sourdough. ".repeat(4_800).trim();
+  /** A long reply stands as several turns: joined, spaces apart. */
+  const kept = async (mark: string) => {
+    const r = await threadOf(w.owner, CLIENT);
+    const mine = r.ok ? r.value.entries.filter((e) => e.from === "you")
+      .map((e) => String(e.text.en)).join("") : "";
+    const bare = (t: string) => t.replace(/\s+/g, "");
+    return bare(mine).includes(bare(mark + long));
+  };
+  it("is kept whole in the adjust chat", async () => {
+    const r = await threadSay(w.owner, CLIENT, { chat: "adjust",
+      job: w.job }, `adjust: ${long}`);
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    expect(await kept("adjust: ")).toBe(true);
+  });
+  it("is kept whole when sent through the API", async () => {
+    const token = await tokenFor("owner@kestrel.example");
+    const p = await call("POST", "/messages", token,
+      { text: `api: ${long}` });
+    expect(p.status, JSON.stringify(p.body)).toBe(200);
+    expect(await kept("api: ")).toBe(true);
+  });
+  it("is kept whole in the intake chat", async () => {
+    const st = w.kit.ports.store;
+    const g = await st.get(CLIENT, "intake-chat", CLIENT);
+    if (!g.ok) throw new Error("no chat");
+    await st.replace(CLIENT, "intake-chat",
+      { ...g.record, status: "open" }, g.version);
+    const r = await threadSay(w.owner, CLIENT, { chat: "intake" },
+      `intake: ${long}`);
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    expect(await kept("intake: ")).toBe(true);
+  });
+});

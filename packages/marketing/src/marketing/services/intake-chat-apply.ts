@@ -3,6 +3,7 @@
 // headings; the code checks only the floor facts and the honesty of
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
+import type { MarketingSaidYes } from "./intake-chat-examples";
 import { marketingSectorListShown } from "./intake-chat-shown";
 import {
   marketingArabicChatFaults,
@@ -46,6 +47,13 @@ export type MarketingIntakeAgentTurn = {
   words?: string | undefined;
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
+  /** The addresses the reply says were looked at, and those it only
+   * writes: every address in `say` is in one of the two. */
+  checked?: string[] | undefined;
+  mentioned?: string[] | undefined;
+  /** Lines filled from what was read, to be shown to the client. */
+  found?: { field: string; value: string; from: string[] }[]
+    | undefined;
   floor?: { field: string; value: string;
     from?: number[] | undefined }[] | undefined;
   /** What the client just said of their business, or what they will not
@@ -53,10 +61,12 @@ export type MarketingIntakeAgentTurn = {
   remember?: string[] | undefined;
   /** The reference sites the client named so far, with what they like
    * about each (the whole list; it replaces the last). */
-  benchmarks?: { name?: string | undefined;
-    url?: string | undefined; handle?: string | undefined;
-    platform?: string | undefined; like: string }[] | undefined;
-  /** The style direction the client picked when it named no sites. */
+  benchmarks?: { url?: string | undefined; handle?: string | undefined;
+    platform?: string | undefined; like: string;
+    named?: string | undefined; dislikes?: string | undefined;
+    saw?: string | undefined;
+    /** The client's words on the address shown, as the agent read them. */
+    confirm?: MarketingSaidYes | undefined }[] | undefined;
   /** Which of copy, photos and logo the client does not have. */
   assets?: MarketingAssetsMissing | undefined;
   /** The exact deliverable list, one line each; read back in `say`. */
@@ -214,12 +224,12 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     service: st.service });
   const none = scenario === "new";
   const answered = new Set((t.floor ?? []).map((x) => x.field));
-  const left = Object.fromEntries(Object.entries(st.prefilled ?? {})
+  const left = Object.fromEntries(Object.entries(f.prefilled)
     .filter(([k]) => !answered.has(k)));
   const listed = marketingLogoListed(st.service, s.deliverables, f.floor,
     sec.sector ?? st.sector);
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
-    prefilled: left,
+    prefilled: left, readFrom: f.readFrom,
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
       sectorWords: sec.sectorWords ?? "",

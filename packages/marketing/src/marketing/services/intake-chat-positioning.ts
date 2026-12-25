@@ -14,14 +14,12 @@ type State = MarketingIntakeChatState;
 
 /** The limits of what is kept or sent back. */
 const DAY_CHARS = 10;
-const WHY_MAX = 400;
-const SOURCE_MAX = 700;
 const ISSUES_SHOWN = 3;
 
 /** What the research step is told about the client. */
 export type MarketingResearchInput = {
   service: State["service"]; sector: string; sectorWords: string;
-  answers: Record<string, string>; siteFacts: string[];
+  answers: Record<string, string>;
   siteAddress?: string | undefined };
 export type MarketingPositioningResearcher =
   (i: MarketingResearchInput) => Promise<MarketingPositioningResearch>;
@@ -38,7 +36,6 @@ MarketingResearchInput {
     sectorWords: st.sectorWords ?? "",
     answers: Object.fromEntries(Object.entries(st.floor)
       .map(([k, v]) => [k, v.value])),
-    siteFacts: (st.study?.findings ?? []).map((f) => f.fact),
     ...(site && site !== "none" ? { siteAddress: site } : {}) };
 }
 
@@ -55,7 +52,7 @@ export async function marketingResearched(
   } catch (e) {
     const why = e instanceof Error ? e.message : String(e);
     return { ...st, research: { at: day, findings: [], names: [],
-      failed: marketingChatClean(why, WHY_MAX) || "the research failed" } };
+      failed: marketingChatClean(why) || "the research failed" } };
   }
 }
 
@@ -80,7 +77,7 @@ function sourced(st: State, source: string, problems: string[]): string {
       + "not answered");
     return source;
   }
-  return `client: ${answer}`.slice(0, SOURCE_MAX);
+  return `client: ${answer}`;
 }
 
 const PARTS = ["today", "cost", "difference", "access", "proof",

@@ -11,9 +11,8 @@ import type {
 } from "./chat-desk";
 
 /** Codes a later try may get past; any other is the client's to read. */
-const AGAIN = new Set(["agent-refused", "reply-out-of-step",
-  "store-failed", "changed", "no-clock", "unavailable", "thrown",
-  "hung"]);
+const AGAIN = new Set(["agent-refused", "store-failed", "changed",
+  "no-clock", "unavailable", "thrown", "hung"]);
 
 /** Takes the waiting messages under a lease, or nothing. */
 async function claim(d: DeskDeps, client: string, service: string) {

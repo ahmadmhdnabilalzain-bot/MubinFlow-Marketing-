@@ -59,6 +59,8 @@ export type HealthSnapshot = {
   at: string;
   queue: QueueRow[];
   runs: Record<RunState, number>;
+  /** When the oldest run still going started; unset when none is. */
+  oldestRunningSince?: string;
   /** Runs finished in the last hour, and how many of them failed. */
   lastHour: { finished: number; failed: number };
   /** Every failure of the last day. */

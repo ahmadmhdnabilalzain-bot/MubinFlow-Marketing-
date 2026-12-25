@@ -37,7 +37,7 @@ describe("the payment gate after midnight in the UAE", () => {
     await s.book.saveOrder({ id: "o-1", client: CLIENT, tier: "standard",
       lines: [{ kind: "service", description: "Work", quantity: 1,
         unitFils: 100, netFils: 100 }], netFils: 100, grossFils: 100,
-      creditFils: 0, state: "paid", paidAt: "2026-12-07T09:00:00.000Z",
+      state: "paid", paidAt: "2026-12-07T09:00:00.000Z",
       period: { start: "2026-12-08", end: "2026-12-08", days: 1 },
       notices: [], createdAt: "2026-12-07T09:00:00.000Z" });
     expect(await s.spend(CLIENT)).toMatchObject({ ok: true });

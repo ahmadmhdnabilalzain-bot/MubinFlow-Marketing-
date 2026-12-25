@@ -1,15 +1,16 @@
 // The public figures port through one data provider (ScrapeCreators,
-// its own API): a few GET calls for TikTok, Facebook and Instagram,
-// off unless a key is stored. A run is bounded and refused before it
+// its own API): a few GET calls for TikTok, Facebook, Instagram,
+// LinkedIn companies, YouTube, X and Snapchat, off unless a key is
+// stored. A run is bounded and refused before it
 // starts if it would pass a bound. Nothing is downloaded here.
 import { CREDIT_MICROS, ENDPOINTS, READ_AT, type Role, type Served }
   from "./endpoints";
 import { fetchHttp } from "./http";
 import { openToken } from "./keys";
-import { addressOf, exactCount, mapAccount, mapPost, postTime }
+import { addressOf, exactCount, isPrivate, mapAccount, mapPost, postTime }
   from "./map";
 import { readFeed } from "./page";
-import { caller, DEFAULTS, CALL_MS, plan, pos, type Caller,
+import { caller, DEFAULTS, CALL_MS, overLine, plan, pos, type Caller,
   type PublicRefusal } from "./run";
 import {
   MarketingPublicAccount, MarketingPublicPost,
@@ -25,7 +26,11 @@ export type { PublicProviderOptions, Bounds, Http, HttpRequest,
 export { ENDPOINTS } from "./endpoints";
 export { fetchHttp } from "./http";
 
-const SERVED = new Set<string>(["tiktok", "instagram", "facebook"]);
+const SERVED = new Set<string>(Object.keys(ENDPOINTS));
+/** X gives its popular posts, not its latest: how often it posts and
+ * when it last did cannot be read there. */
+const POPULAR = { what: "the latest posts and their dates",
+  why: "X shows only the account's most popular posts" };
 const HANDLE = /^[A-Za-z0-9._-]{1,80}$/;
 const bad = (code: PublicRefusal["code"], message: string):
 PublicRefusal => ({ ok: false, code, message });
@@ -54,19 +59,20 @@ PublicProvider {
   const http = o.http ?? fetchHttp;
   const b = o.bounds ?? {};
   let spent = 0;
+  const over = overLine(o);
   const ms = pos(b.timeoutMs, DEFAULTS.timeoutMs);
   const maxBytes = pos(b.maxBytes, DEFAULTS.maxBytes);
 
   /** Plans, reserves and opens the key; then runs `work`, which
    * returns what was really spent. */
   async function go<R extends { ok: boolean; micros: number }>(
-    p: Served, role: Role, n: number,
+    p: Served, role: Role, n: number, client: string,
     work: (c: Caller, readAt: string) => Promise<R>):
   Promise<Extract<R, { ok: true }> | PublicRefusal> {
     const t = await o.clock.now();
     if (!t.ok) return bad("provider-error", "the clock did not answer");
-    const pl = plan(p, role, n, b, t.instant,
-      pos(o.maxPriceAgeDays, DEFAULTS.maxPriceAgeDays), spent);
+    const age = pos(o.maxPriceAgeDays, DEFAULTS.maxPriceAgeDays);
+    const pl = plan(p, role, n, b, t.instant, age);
     if (!("pages" in pl)) return pl;
     // Reserved at once, before any await, so calls made together see
     // each other; settled to what the calls cost when they end.
@@ -77,25 +83,30 @@ PublicProvider {
       Math.min(CALL_MS, ms), maxBytes, o.cacheMaxAge);
     const r = await work(call, t.instant);
     spent += r.micros - pl.micros;
+    await over(client, spent);
     return r.ok ? r as Extract<R, { ok: true }>
-      : bad((r as any).code, (r as any).message);
+      // A call that went out may be charged even when it is refused.
+      : { ...bad((r as any).code, (r as any).message),
+        micros: r.micros } as PublicRefusal;
   }
   return { spentMicros: () => spent,
     // Where the provider's key is stored; nothing is called.
     can: async (_c: unknown, p: string) =>
       SERVED.has(p) && (await openToken(o.keys)).ok,
-    account: (_c: unknown, q: Who) => account(q),
-    posts: (_c: unknown, q: Who & { since: string; max: number }) =>
-      posts(q) } as PublicProvider;
+    account: (c: string, q: Who) => account(c, q),
+    posts: (c: string, q: Who & { since: string; max: number }) =>
+      posts(c, q) } as PublicProvider;
 
-  async function account(q: Who) {
+  async function account(client: string, q: Who) {
     const c = check(q);
     if ("ok" in c) return c;
     const eps = ENDPOINTS[c.platform].account;
     const key = { handle: c.handle };
-    const r = await go(c.platform, "account", 1, async (call, readAt) => {
-      const main = await call(eps[0]!, c.platform === "facebook"
-        ? { url: addressOf("facebook", c.handle) } : key);
+    const r = await go(c.platform, "account", 1, client, async (call,
+      readAt) => {
+      const byUrl = c.platform === "facebook" || c.platform === "linkedin";
+      const main = await call(eps[0]!, byUrl
+        ? { url: addressOf(c.platform, c.handle) } : key);
       if (!main.ok) return main;
       const count = eps[1] ? await call(eps[1], key) : undefined;
       return { ok: true as const, body: main.body, readAt,
@@ -103,31 +114,43 @@ PublicProvider {
         micros: main.micros + (count?.micros ?? 0) };
     });
     if (!r.ok) return r;
+    if (isPrivate(r.body)) {
+      return { ...bad("not-offered", `a private account on ${c.platform}: `
+        + "nothing of it is read; ask the client"), micros: r.micros };
+    }
     const a = mapAccount({ ...c, readAt: r.readAt }, r.body, r.count);
     if (!a) return bad("not-found",
       `${c.platform} gave no account for the handle`);
     const ok = MarketingPublicAccount.safeParse(a);
-    return ok.success ? { ok: true as const, account: ok.data }
+    return ok.success ? { ok: true as const, account: ok.data,
+      micros: r.micros }
       : bad("provider-error", "the account did not fit the record; "
         + "kept nothing");
   }
 
-  async function posts(q: Who & { since: string; max: number }) {
+  async function posts(client: string,
+    q: Who & { since: string; max: number }) {
     const c = check(q);
     if ("ok" in c) return c;
     const since = Date.parse(q.since);
     const yr = new Date(since).getUTCFullYear();
     if (Number.isNaN(since) || yr < 2000 || yr > 2100) return bad(
       "invalid-input", "since is not a date from 2000 to 2100");
-    const r = await go(c.platform, "posts", q.max, async (call, readAt) => {
-      const n = Math.ceil(q.max / ENDPOINTS[c.platform].posts.pageSize);
+    const feed = ENDPOINTS[c.platform].posts;
+    if (!feed) return bad("not-offered",
+      `${c.platform} posts are not offered by this provider`);
+    const r = await go(c.platform, "posts", q.max, client, async (call,
+      readAt) => {
+      const n = Math.ceil(q.max / feed.pageSize);
       const f = await readFeed(call, c.platform, c.handle,
         addressOf(c.platform, c.handle), since, n, Date.now() + ms);
       return { ...f, readAt };
     });
     if (!r.ok) return r;
-    return shape({ ...c, readAt: r.readAt }, r.items, since, q.max,
+    const out = shape({ ...c, readAt: r.readAt }, r.items, since, q.max,
       r.complete);
+    return { ...out, micros: r.micros, ...(c.platform === "x"
+      ? { complete: false, notRead: [POPULAR, ...out.notRead] } : {}) };
   }
 }
 

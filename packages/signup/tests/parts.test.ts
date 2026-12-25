@@ -151,7 +151,6 @@ describe("the tiers of a client", () => {
 describe("the service picked at sign-up (LEDGER 4lm step 1)", () => {
   it("records the website service on the order", async () => {
     const w = world();
-    await w.ready;
     const { client } = await signedUp(w);
     const o = await w.flow.choose(client, "standard", PERIOD, "website");
     if (!o.ok) throw new Error(o.message);
@@ -161,13 +160,11 @@ describe("the service picked at sign-up (LEDGER 4lm step 1)", () => {
   });
   it("records no service when none is picked", async () => {
     const w = world();
-    await w.ready;
     const { order } = await signedUp(w);
     expect(order.service).toBeUndefined();
   });
   it("refuses a service the agency does not offer", async () => {
     const w = world();
-    await w.ready;
     const { client } = await signedUp(w);
     const o = await w.flow.choose(client, "standard", PERIOD, "pigeon-post");
     expect(o).toMatchObject({ ok: false, code: "bad-service" });
@@ -177,7 +174,6 @@ describe("the service picked at sign-up (LEDGER 4lm step 1)", () => {
 describe("the pick opens the job (LEDGER 4lm step 1)", () => {
   it("the pick opens the website job, named by the order", async () => {
     const w = world();
-    await w.ready;
     const { client } = await signedUp(w);
     const o = await w.flow.choose(client, "standard", PERIOD, "website");
     if (!o.ok) throw new Error(o.message);
@@ -188,7 +184,6 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
   });
   it("a second pick of the same period opens no second job", async () => {
     const w = world();
-    await w.ready;
     const { client } = await signedUp(w);
     const a = await w.flow.choose(client, "standard", PERIOD, "website");
     const b = await w.flow.choose(client, "lean", PERIOD, "website");
@@ -198,7 +193,6 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
   });
   it("no service picked opens no job", async () => {
     const w = world();
-    await w.ready;
     const { client } = await signedUp(w);
     const all = await w.host.ports.store.list(client, "job");
     expect(all.ok && all.records.length).toBe(0);
@@ -206,7 +200,6 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
   // 5di: nothing is "coming"; a removed service is no service at all
   it("a removed service is not orderable", async () => {
     const w = world();
-    await w.ready;
     const { client } = await signedUp(w);
     for (const id of ["conversion", "email-and-messaging"]) {
       expect(await w.flow.choose(client, "standard", PERIOD, id as never))

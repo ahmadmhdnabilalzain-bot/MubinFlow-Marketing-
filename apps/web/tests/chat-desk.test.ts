@@ -86,6 +86,21 @@ describe("kept at once", () => {
   });
 });
 
+describe("the client leaves", () => {
+  it("the study goes on and its answer is kept", async () => {
+    const g = gate();
+    const w = world({ hold: g.wait });
+    await post(w, "m1", "see my site");
+    const running = w.desk.run("c1", "website");
+    // half an hour with no page open: nothing asks, nothing ticks
+    w.pass(30 * 60_000);
+    g.open();
+    await running;
+    expect(w.turns.at(-1)).toEqual({ from: "agent", text: "answer 1" });
+    expect((await view(w)).busy).toBe(false);
+  });
+});
+
 describe("a restart", () => {
   it("takes up a turn whose worker was killed, not twice", async () => {
     const stuck = gate();

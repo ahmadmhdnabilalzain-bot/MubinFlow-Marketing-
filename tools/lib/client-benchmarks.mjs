@@ -34,7 +34,7 @@ export function benchmarkRecords(signed) {
   return (signed.benchmarks ?? []).map((b, i) => (b.handle
     ? { id: `b${i + 1}`, handle: b.handle, platform: b.platform,
       like: b.like, dir: null }
-    : !b.url ? { id: `b${i + 1}`, name: b.name, like: b.like, dir: null }
+    : !b.url ? { id: `b${i + 1}`, named: b.named, like: b.like, dir: null }
     : { id: `b${i + 1}`, url: b.url, like: b.like,
       dir: `clients/${client}/${order}/b${i + 1}` }));
 }

@@ -224,7 +224,7 @@ describe("what reaches a task", () => {
       expect(theirs).toContain("cite the source");
       expect(theirs).not.toContain(RULE);
     });
-  it("keeps to five lessons and 1,000 characters", async () => {
+  it("shows five lessons, each whole, however long they are", async () => {
     const x = await rig();
     for (let n = 0; n < 8; n++) {
       await approved(x, { evidence: `e${n}`,
@@ -234,8 +234,8 @@ describe("what reaches a task", () => {
       period: PERIOD, by: "marketing-strategist" } as MarketingStep;
     const w = marketingLessonTodo(x.lessons, CLIENT, step, "t",
       "2026-12-07T09:00:00.000Z");
-    expect(w.length).toBeLessThanOrEqual(1000);
-    expect((w.match(/\[[0-9a-f]{8}\]/g) ?? []).length).toBeLessThanOrEqual(5);
+    expect((w.match(/\[[0-9a-f]{8}\]/g) ?? []).length).toBe(5);
+    expect(w.match(/q{200}/g)).toHaveLength(5);
   });
   it("lists an approved lesson unshown for 180 days as due", async () => {
     const x = await rig();

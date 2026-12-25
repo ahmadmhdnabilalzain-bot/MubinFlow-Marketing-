@@ -5,8 +5,8 @@
 import { ageDays, CREDIT_MICROS } from "./endpoints";
 import { fetchHttp } from "./http";
 import { openToken } from "./keys";
-import { caller, DEFAULTS, CALL_MS, pos, refuse, type PublicRefusal }
-  from "./run";
+import { caller, DEFAULTS, CALL_MS, overLine, pos, refuse,
+  type PublicRefusal } from "./run";
 import { TREND_ENDPOINTS, TREND_MAX_PAGES, TREND_READ_AT,
   type TrendKind } from "./trend-endpoints";
 import { trendNewsOf, trendNext, trendPostsOf, type TrendNews,
@@ -29,6 +29,7 @@ export function createTrendReader(o: PublicProviderOptions) {
   const http = o.http ?? fetchHttp;
   const b = o.bounds ?? {};
   let spent = 0;
+  const over = overLine(o);
   const ms = pos(b.timeoutMs, DEFAULTS.timeoutMs);
   return { spentMicros: () => spent, read };
 
@@ -51,10 +52,9 @@ export function createTrendReader(o: PublicProviderOptions) {
       `price-stale: the trend price table was read on ${TREND_READ_AT}`);
     const micros = pages * ep.credits * CREDIT_MICROS;
     const run = pos(b.maxRunMicros, DEFAULTS.maxRunMicros);
-    const total = pos(b.maxTotalMicros, DEFAULTS.maxTotalMicros);
-    if (micros > run || spent + micros > total) return refuse(
+    if (micros > run) return refuse(
       "provider-error", `over-bound: the read could cost up to ${micros}`
-      + ` micro-dollars; the run bound is ${run}, the total ${total}`);
+      + ` micro-dollars; the run bound is ${run}`);
     spent += micros; // reserved before any await
     const k = await openToken(o.keys);
     if (!k.ok) { spent -= micros; return refuse("not-connected",
@@ -62,7 +62,10 @@ export function createTrendReader(o: PublicProviderOptions) {
     const call = caller(http, k.token, o.keys.slot.name,
       Math.min(CALL_MS, ms), pos(b.maxBytes, DEFAULTS.maxBytes),
       o.cacheMaxAge);
-    return page(q.kind, term, region, pages, micros, call, t.instant);
+    const got = await page(q.kind, term, region, pages, micros, call,
+      t.instant);
+    await over(undefined, spent);
+    return got;
   }
 
   async function page(kind: TrendKind, term: string, region: string,

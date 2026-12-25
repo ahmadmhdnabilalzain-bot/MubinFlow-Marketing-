@@ -4,3 +4,4 @@ export { openPilot, realClock, type Pilot, type PilotOptions }
   from "./host";
 export { buildPage } from "./page";
 export { seedClient } from "./seed";
+export { chatPictures } from "./pictures";

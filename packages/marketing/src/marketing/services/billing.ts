@@ -2,6 +2,7 @@
 // credits (LEDGER 4no). It holds no
 // rule of its own: sums come from the engine, the card from the
 // Payments port, and only the client owner's approval moves money in.
+import type { MarketingSignupService } from "@payroll/contract";
 import {
   MarketingPlanApproval, MarketingTopUp, type MarketingOperatorSettings,
   type MarketingSigner,
@@ -18,10 +19,6 @@ import {
 } from "./common";
 import { marketingTake } from "./billing-charge";
 import { marketingHandleEvent } from "./billing-events";
-import {
-  marketingOrderChange, marketingOrderEstimate, marketingOrderMove,
-  marketingOrderPay, marketingOrderQuote, marketingOrderRevision,
-} from "./billing-order";
 import { marketingRenewalNotice } from "./billing-renewal";
 import {
   marketingBillingRefuse, type MarketingBillingAnswer,
@@ -30,6 +27,7 @@ import {
 import {
   MarketingPlanIn, MarketingPlanStateIn, MarketingTopUpIn,
 } from "./input";
+import { marketingListMissing } from "./list-missing";
 
 export * from "./billing-types";
 
@@ -42,12 +40,10 @@ type TopIn = ReturnType<typeof MarketingTopUpIn.parse>;
 export function marketingBilling(
   ports: MarketingBillingPorts, cap: MarketingBillingCapability,
   settings: () => Promise<MarketingOperatorSettings>,
-  options: { claimMinutes?: number; dryOrders?: boolean;
-    serviceTerms?: Env["serviceTerms"] } = {},
+  options: { claimMinutes?: number; dryOrders?: boolean } = {},
 ) {
   const env: Env = { ports, cap, settings,
-    claimMinutes: options.claimMinutes,
-    serviceTerms: options.serviceTerms, dryOrders: options.dryOrders };
+    claimMinutes: options.claimMinutes, dryOrders: options.dryOrders };
   const guard = <R extends { ok: boolean }>(f: (i: unknown) => Promise<R>) =>
     (i: unknown) => marketingSafely(() => f(i), marketingRefuseInternal);
   return {
@@ -59,14 +55,6 @@ export function marketingBilling(
     event: guard((i) => marketingHandleEvent(env, i)),
     /** Tells the client the next plan awaits approval. */
     renewal: guard((i) => marketingRenewalNotice(env, i)),
-    /** A service order: the estimate of an inquiry, paid in full in
-     * advance, its new orders, its two revision rounds, its moves. */
-    orderEstimate: guard((i) => marketingOrderEstimate(env, i)),
-    orderService: guard((i) => marketingOrderPay(env, i)),
-    orderQuoteChange: guard((i) => marketingOrderQuote(env, i)),
-    orderChange: guard((i) => marketingOrderChange(env, i)),
-    orderRevision: guard((i) => marketingOrderRevision(env, i)),
-    orderMove: guard((i) => marketingOrderMove(env, i)),
     /** Whether a period's plan is in force: approved and paid. */
     planInForce: guard((i) => planInForce(env, i)),
   };
@@ -103,6 +91,18 @@ async function planInForce(e: Env, input: unknown):
     ...(hit ? { approval: hit.record.id } : {}) });
 }
 
+/** No money is taken while the list of a service is short (5dp). */
+async function owes(e: Env, client: string,
+  services: MarketingSignupService[]) {
+  const missing: string[] = [];
+  for (const s of services) {
+    missing.push(...await marketingListMissing(e.ports.store, client, s));
+  }
+  return missing.length ? marketingBillingRefuse("list-not-complete",
+    "Before you pay, come back with: "
+    + `${[...new Set(missing)].join("; ")}.`) : null;
+}
+
 async function approvePlan(e: Env, input: unknown):
   Promise<MarketingBillingAnswer<{ charge?: object; already?: boolean;
     charged: boolean }>> {
@@ -119,6 +119,10 @@ async function approvePlan(e: Env, input: unknown):
   const amount = budget.record.budgets.contentCreating;
   const held = await approved(e, i);
   if (held) return held;
+  const boost = budget.record.budgets.boostingAndOthers;
+  const owed = await owes(e, i.client, marketingMoneyToFils(boost) === 0
+    ? ["organic-social"] : ["organic-social", "paid-social"]);
+  if (owed) return owed;
   if (marketingMoneyToFils(amount) === 0) {
     return boostOnly(e, i, who, budget.record.budgets);
   }
@@ -217,6 +221,8 @@ async function topUp(e: Env, input: unknown) {
       return marketingOk({ charge: held.record, already: true });
     }
   }
+  const owed = await owes(e, i.client, ["organic-social"]);
+  if (owed) return owed;
   const rec = stored.ok ? stored : await ask(e, i, w);
   if (!rec.ok) return rec;
   return charge(e, i, w, rec.record.amount);

@@ -32,13 +32,12 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
   first: string, tool: string, shape: S): Promise<Asked<z.infer<S>>> {
   let submitted: unknown;
   const t0 = Date.now();
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), a.limits.maxSeconds * 1000);
   const done = (error: string, cost: number): Asked<z.infer<S>> => ({
     error, seconds: (Date.now() - t0) / 1000, costMicros: cost });
   try {
     const end = await a.session.run({ system, first, model: a.model,
-      limits: a.limits, native: [], signal: ctl.signal, emit: () => {},
+      limits: a.limits, native: [], signal: new AbortController().signal,
+      emit: () => {},
       tools: [{ name: tool, description: "Submits the answer, once.",
         inputSchema: z.toJSONSchema(shape) as Record<string, unknown> },
       ...(a.pictures?.length ? [VIEW_TOOL] : [])],
@@ -65,6 +64,5 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
     }
     return { value: p.data, seconds: secs, costMicros: end.costMicros };
   } finally {
-    clearTimeout(timer);
   }
 }
