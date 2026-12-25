@@ -164,7 +164,7 @@ approval.
 - **Reviews and ratings**: an incentivised review discloses the
   incentive; see the comparative file.
 - **Paid reply or comment**: label it. Do not post as a "customer".
-- **Sector content**: an influencer on a medical product or financial
+- **Sector content**: a paid post on a medical product or financial
   service needs the sector approval or licence; the label does not
   cure the lack of one (see the health and finance files).
 

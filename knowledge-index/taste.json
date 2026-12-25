@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"23f7637189",
+   "hash":"021b8adb60",
    "tags":[
    "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
@@ -74,7 +74,7 @@
   ]},
   {"file":
    "defaults.md",
-   "hash":"2fea36ec5f",
+   "hash":"84c1dc72cc",
    "tags":[
    "library","defaults","reason","clients","logo","name","lines","social"
   ],"sections":[
@@ -86,7 +86,7 @@
    [67,3,"Logo"],
    [98,3,"Website"],
    [130,3,"Social post"],
-   [160,3,"Brochure, profile and report"],
+   [160,3,"Presentation slides"],
    [187,3,"Film"],
    [207,3,"Copy"],
    [226,2,"The moves log"],

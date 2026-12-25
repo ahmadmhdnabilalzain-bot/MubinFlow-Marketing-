@@ -465,7 +465,7 @@
   ]},
   {"file":
    "measurement-plan-sahaab.md",
-   "hash":"36991169ee",
+   "hash":"48bc02ad61",
    "tags":[
    "booking","event","test","marketing-analyst","week","month","source",
    "basis"
@@ -487,7 +487,7 @@
   ]},
   {"file":
    "performance-report-rimal.md",
-   "hash":"beab90adee",
+   "hash":"4950f295cb",
    "tags":[
    "revenue","pace","orders","weekly","days","mean","meta","sale"
   ],"sections":[
@@ -687,7 +687,7 @@
   ]},
   {"file":
    "cohort-ltv-funnel.md",
-   "hash":"0ccc26fe44",
+   "hash":"7cf9423762",
    "tags":[
    "cohorts","repeat","customers","fits","funnels","step","month","order"
   ],"sections":[
@@ -1742,9 +1742,9 @@
   ]},
   {"file":
    "experiment-analysis.md",
-   "hash":"ca794444ff",
+   "hash":"091950d797",
    "tags":[
-   "test","metric","read","planned","interval","looks","sample","stop"
+   "test","metric","read","plan","interval","looks","sample","stop"
   ],"sections":[
    [1,1,"Playbook: analyse an experiment"],
    [3,2,"Trigger"],
@@ -1963,9 +1963,9 @@
   ]},
   {"file":
    "measurement-plan.md",
-   "hash":"6f784be927",
+   "hash":"1bb81ce3ee",
    "tags":[
-   "event","yyyy-mm-dd","rules","target","basis","client","measurement",
+   "event","rules","yyyy-mm-dd","target","basis","client","measurement",
    "baseline"
   ],"sections":[
    [1,1,"Template: measurement-plan"]
@@ -1981,7 +1981,7 @@
   ]},
   {"file":
    "performance-report.md",
-   "hash":"a166a2cafd",
+   "hash":"6d68cae5a4",
    "tags":[
    "yyyy-mm-dd","week","confidence","change","changes","client","days",
    "effort"

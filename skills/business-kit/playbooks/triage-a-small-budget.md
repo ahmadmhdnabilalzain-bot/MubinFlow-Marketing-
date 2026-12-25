@@ -20,19 +20,18 @@ the data sheet holds (licence, certificate, company number).
    not in decoration. One printed object carries it; every other item
    is digital, with no print cost. Done when the idea is one sentence.
 3. Choose the object by contact: what lands in the customer's hand every
-   time (a box, a sticker, a menu). Price it first.
-4. Spend the money in one place. Add the chosen printed items; compare
-   with the budget; keep a reserve for one reprint of the smallest
-   printed item that carries a phone or a code (a card or a sticker),
-   not of the largest. A larger item is protected by the proof, not
-   by cash. Show: items, total, left, reserve, digital. Drop what does not
-   fit, with the reason in a line: a roll-up for a stall the size of a
-   table is not read; a flyer is a QR on the box.
+   time (a card, a letter, a stamped paper). Price it first.
+4. Spend the money in one place. Add the chosen printed items; compare with
+   the budget; keep a reserve for one reprint of the smallest printed item
+   that carries a phone or a code (a card), not of the largest. A larger
+   item is protected by the proof, not by cash. Show: items, total, left,
+   reserve, digital. Drop what does not fit, with the reason in a line:
+   letterheads for an office that writes no letters are a Word file.
 5. Finishes (soft-touch, spot UV) are the first cut; they add price and
    no idea. Done when each finish is dropped or paid for by the idea.
 6. Digital kit, no print cost, that carries the idea: messaging-app profile
-   picture and catalogue cover, a receipt and price-list template, an email
-   signature if she has an address, a vCard and a QR.
+   picture, the letterhead template, an email signature if she has an
+   address, a vCard and a QR.
 7. Stamp: artwork only, from the trade licence copy (4hw): no licence,
    no stamp. Never invent a number.
 8. Back-time from the event. Turnaround days plus proof day plus the
@@ -76,7 +75,7 @@ the data sheet holds (licence, certificate, company number).
 Worked (fictional): a tea seller's kit was planned for six items; the
 budget is now half. Kept: the card and the box sticker
 (the idea sits there). Cut: the
-leaflet, the roll-up and the stationery set, moved to digital or
+printed letterheads and the second card design, moved to digital or
 later. Finish removed: no foil, no spot gloss. The two rounds
 stays, with its rule (clear, workable feedback), and a third round is refused
 plainly. Promise now: two items, two revision rounds, the

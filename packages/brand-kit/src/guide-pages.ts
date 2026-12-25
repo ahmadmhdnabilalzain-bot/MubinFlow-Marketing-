@@ -106,10 +106,11 @@ export function space(c: Ctx): string {
 }
 
 const USE: Record<string, string> = {
-  mark: "Avatars, app icons, favicons", horizontal: "The default: " +
-    "headers, documents, signs", stacked: "Square spaces, stamps, " +
-    "packaging", arabic: "Arabic documents, set right to left",
-  bilingual: "Bilingual signage and covers" };
+  mark: "Avatars, app icons, favicons",
+  horizontal: "The default: headers and documents",
+  stacked: "Square spaces and stamps",
+  arabic: "Arabic documents, set right to left",
+  bilingual: "Bilingual headers and covers" };
 
 export function family(c: Ctx): string {
   const tiles = c.lockups.map((l, i) => {

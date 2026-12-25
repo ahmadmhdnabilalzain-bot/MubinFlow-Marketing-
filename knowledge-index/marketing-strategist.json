@@ -174,7 +174,7 @@
   ]},
   {"file":
    "submitting.md",
-   "hash":"f1342fbc37",
+   "hash":"03bbb90616",
    "tags":[
    "account-manager","document","for-review","submitting","body","task",
    "social-media-manager","artifact"
@@ -496,9 +496,9 @@
   ]},
   {"file":
    "strategy-rimal-roastery.md",
-   "hash":"eebd3c2ee5",
+   "hash":"1cb50b3f83",
    "tags":[
-   "customers","revenue","cost","page","order","month","subscriptions",
+   "customers","revenue","cost","order","page","month","subscriptions",
    "table"
   ],"sections":[
    [1,1,"Marketing strategy (marketing-strategy)"],
@@ -516,9 +516,9 @@
   ]},
   {"file":
    "strategy-sahaab-clinic.md",
-   "hash":"d8c0f3f0ba",
+   "hash":"4038d22a74",
    "tags":[
-   "booked","table","rate","search","month","cost","page","reviews"
+   "booked","table","rate","search","month","cost","reviews","page"
   ],"sections":[
    [1,1,"Marketing strategy (marketing-strategy)"],
    [22,2,"Page one: the strategy on a page"],
@@ -825,19 +825,19 @@
   ]},
   {"file":
    "funnel-conversion-diagnosis.md",
-   "hash":"4fe8f811eb",
+   "hash":"64f0ec207c",
    "tags":[
-   "step","funnel","call","first","pages","s19602","booked","leaking"
+   "step","funnel","page","call","first","s19602","booked","leaking"
   ],"sections":[
    [1,1,"Funnel and conversion diagnosis"],
    [9,2,"When to use"],
    [14,2,"The five places demand leaks"],
    [36,2,"Method"],
-   [53,2,"Value of a point: the arithmetic (illustration, not a c…"],
-   [67,2,"Building the funnel in GA4 (read 2026-12-14 [S19602])"],
-   [92,2,"Choosing"],
-   [105,2,"Failure modes"],
-   [116,2,"Worked example: Sahaab Skin Clinic"]
+   [54,2,"Value of a point: the arithmetic (illustration, not a c…"],
+   [68,2,"Building the funnel in GA4 (read 2026-12-14 [S19602])"],
+   [93,2,"Choosing"],
+   [106,2,"Failure modes"],
+   [117,2,"Worked example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "geo-test-power.md",
@@ -1812,7 +1812,7 @@
   ]},
   {"file":
    "choosing-levers.md",
-   "hash":"f0be453b63",
+   "hash":"7cf6e35da7",
    "tags":[
    "brand","activation","offer","search","levers","price","awareness",
    "category"
@@ -2314,7 +2314,7 @@
   ]},
   {"file":
    "marketing-strategy.md",
-   "hash":"48d3ae52fd",
+   "hash":"7258c333ca",
    "tags":[
    "table","monthly","date","line","names","budget","channel","client"
   ],"sections":[

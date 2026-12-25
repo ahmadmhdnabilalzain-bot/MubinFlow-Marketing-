@@ -76,7 +76,7 @@ Ask them of every asset that shows a person or a place. A "no" or an
 
 - A generated person has no likeness to clear, unless the face or
   voice can be taken for a real person: a known presenter, an
-  influencer, the client's own owner or a competitor's face. A
+  public figure, the client's own owner or a competitor's face. A
   resemblance the viewer names, or would name, is treated as
   that person's likeness: hold, and route to compliance
   ([compliance](../compliance/SKILL.md)). A "sounds like" voice is

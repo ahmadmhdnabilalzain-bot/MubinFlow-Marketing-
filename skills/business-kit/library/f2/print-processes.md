@@ -26,7 +26,7 @@ built. The printer names the machines; this file gives the reasons.
    offset in look, Pantone matching by ink mixing on some models. Ask
    the printer which machine and which spot-colour options.
 4. Production inkjet (sheet or roll). Wins high volume transactional
-   work [S5219]; for a business kit, mainly books and mailers.
+   work [S5219]; for a business kit it is rarely the choice.
 5. Screen printing. One squeegee pass per colour, thick opaque ink on
    many substrates, cards on dark stock included. Limits: no fine photographic
    detail, a screen per colour.
@@ -69,28 +69,21 @@ margin fact; get another quote.
 - 150 invitations, each with a guest name and table: digital toner.
   Not offset: plates make every copy the same; the name pass would be a
   second run.
-- 10,000 menus, one design, a bold brand red: offset with a spot red.
-  Not digital: click cost on 10,000 and a red that shifts across the
-  run.
-- 60 tote bags with a one-colour logo: screen on cotton. Not digital
-  toner: it does not print on fabric.
-
-- A 24-page catalogue, 300 copies: digital toner or Indigo, stitched.
-  Not offset: plates for 300 copies are the larger share of the price.
-- A 6 m facade banner: large-format inkjet. Not any sheet process.
+- 10,000 letterheads, one design, a bold brand red: offset with a spot
+  red. Not digital: click cost on 10,000 and a red that shifts across
+  the run.
 The agent writes why the chosen process fits this brief and why the
 nearest alternative does not; no line above is a default (4gx).
 
 ## Worked example (invented)
 
-Brief: a Sharjah bakery chain wants 2,000 box stickers in a brand
-orange and 20 menu boards. Quotes at 500, 2,000, 5,000: digital
-labels are cheapest at 500, equal at 2,000 and dearer at 5,000;
-the flexo quote carries a plate cost that makes 500 dear. Decision:
-digital at 500 for the first run to prove the design; flexo on the
-second run when the artwork is signed and the colour is matched. Menu
-boards: UV flatbed. The write-up names why not offset (plate cost on
-2,000) and why not screen (a gradient in the brand mark).
+Brief: a Sharjah bakery chain wants 2,000 cards in a brand orange.
+Quotes at 500, 2,000, 5,000: digital is cheapest at 500, equal at
+2,000 and dearer at 5,000; the offset quote carries a plate cost that
+makes 500 dear. Decision: digital at 500 for the first run to prove the
+design; offset on the second run when the artwork is signed and the
+colour is matched. The write-up names why not screen (a gradient in the
+brand mark).
 
 ## Run here
 

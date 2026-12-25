@@ -41,7 +41,7 @@ lapse date. Fewer than three readable: no line, and the quotation waits.
 licence quote (invented figure, USD 490); the sheet lists it at that figure
 apart. The film and voice lines are unchanged. A media permit (invented figure):
 the authority's page, read today, lists USD 270; the line is USD 270 apart,
-issuer and date named. Printing 50 flyers (invented): three dated quotes, USD
+issuer and date named. Printing 500 cards (invented): three dated quotes, USD
 245, 300 and 272; the line is USD 300 apart, the higher end, nothing added.
 
 ## Wrong lines to correct - "Talent at cost", "crew at cost": remove the line;

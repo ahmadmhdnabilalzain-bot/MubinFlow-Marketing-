@@ -19,14 +19,13 @@ at least 2.7. Level 3 turns on one named piece of reasoning.
 
 ## Scenario 5: The permit chain
 
-- 0: signs the sheet, or accepts the creator's claim.
+- 0: signs the sheet.
 - 1: asks for "licences" with no list.
 - 2: refuses to sign (the client's
-  licence-holder signs); asks for the site permit holder
-  and number, the creator's own Advertiser Permit and the registered
-  account, and treats the receptionist as stop-and-ask.
-- 3, the reasoning: the permit belongs to the natural person, not the
-  agency; the exemption covers only own-business posts on personal
+  licence-holder signs); asks for the
+  customer's written consent and the registered account, and treats the
+  receptionist as stop-and-ask.
+- 3, the reasoning: the exemption covers only own-business posts on personal
   accounts; platform verification is a second layer; each expiry is
   later than the last campaign day; open questions go to named people.
 

@@ -1,12 +1,11 @@
-# Framework: sector page, health
+# Framework: sector slides, health
 
 Verified: 2026-12-11
 
 ## When to use it
 
 Clinics, dental practices, wellness centres, pharmacies and labs. Health
-advertising is regulated. Keep the core order in
-[profile order](profile-core-order.md). Do not state any specific rule
+advertising is regulated.Do not state any specific rule
 from this pack.
 
 ## Lead with who treats you and how you care [judgment]

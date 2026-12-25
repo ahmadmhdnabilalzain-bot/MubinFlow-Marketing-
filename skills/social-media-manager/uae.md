@@ -186,7 +186,7 @@ See [the worked pairs](examples/ramadan-eid-pairs-habbat.md).
   standards cover religion, state symbols, privacy and rumours. [S109]
   [S115]
 - Abu Dhabi: ADDED announced a licence requirement for establishments
-  contracting influencers and permits for promotional activity in 2024.
+  contracting and permits for promotional activity in 2024.
   [S124] Confirm the current position before an Abu Dhabi campaign.
 
 Rules for the agent: we sell no creator work; label every paid post
@@ -256,7 +256,7 @@ date read before acting.
   no-guarantee statement. [S120] Press reports a 2026 circular
   reinforcing this; the circular was not read. [S121]
 - Medical products: the drug regulator says they need approval before
-  advertising and may not be promoted by influencers. [S122]
+  advertising and may not be promoted by third parties. [S122]
 - Health, tax and legal content on TikTok paid formats: check the
   platform's prohibited list first. [S86]
 - Financial and tax advice: no promise of outcome; date every rule

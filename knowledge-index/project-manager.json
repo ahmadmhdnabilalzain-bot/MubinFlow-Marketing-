@@ -563,7 +563,7 @@
   ]},
   {"file":
    "work-breakdown.md",
-   "hash":"467eeb2170",
+   "hash":"5397e908c4",
    "tags":[
    "tasks","work","owner","agents","approval","client","output",
    "breakdown"
@@ -574,8 +574,8 @@
    [33,2,"Hand-offs and approvals are tasks"],
    [48,2,"Responsibility matrix"],
    [62,2,"Worked mini-example"],
-   [77,2,"Failure modes"],
-   [86,2,"Choosing"]
+   [79,2,"Failure modes"],
+   [88,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/g10","files":[

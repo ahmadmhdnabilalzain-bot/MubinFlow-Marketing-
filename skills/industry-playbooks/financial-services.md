@@ -148,7 +148,7 @@ cost per activated card rises past the AED 450 ceiling when spend grows.
 - Securities, funds, brokers: the Capital Market Authority, successor to
   the Securities and Commodities Authority [S38]. The 2017 promotion rule
   bars promoting financial products unless licensed or exempt [S39].
-  Finfluencers must register with the CMA before giving recommendations
+  A person who gives recommendations must register with the CMA first
   [S38]. See [compliance](../compliance/SKILL.md), file
   `financial-promotion.md`.
 - Virtual assets: the regulator depends on where the firm sits: the
@@ -169,9 +169,7 @@ cost per activated card rises past the AED 450 ceiling when spend grows.
   advertising for electronic insurance operations [S37]; whether it
   still applies as worded is unconfirmed [unverified]. See
   [compliance](../compliance/SKILL.md), file `financial-promotion.md`.
-- Platforms and creators are drawn in; a creator also needs the
-  advertiser permit: see [compliance](../compliance/SKILL.md), file
-  `advertiser-and-creator-permits.md`, and the finfluencer rule above.
+- We book no influencers; a client's own booking is the client's.
 - Guidance for marketers, not legal advice; check the primary source and note
   the date read before acting.
 

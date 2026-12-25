@@ -50,8 +50,8 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
 - AI Max text customisation and final URL expansion stay off for
   regulated lines unless the disclaimers are confirmed; see
   ppc-specialist frameworks/automation-controls.md.
-- Waste: discount-led Meta lead forms (attract no-shows); paid
-  influencer posts without approvals; generic "skin care" awareness.
+- Waste: discount-led Meta lead forms (attract no-shows);
+  paid posts without approvals; generic "skin care" awareness.
 
 ## Offers that work and the usual mistakes
 

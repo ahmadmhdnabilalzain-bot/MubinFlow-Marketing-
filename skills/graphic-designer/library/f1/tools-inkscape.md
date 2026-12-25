@@ -85,7 +85,7 @@ Traps:
 - A logo master or menu icons for web: Inkscape, plain SVG. The
   logo's symbol comes from a picture model and is then traced clean
   (5be); code draws only letters and small one-colour menu icons (5bd).
-- A multi-page brochure: not Inkscape; Scribus or a layout tool.
+- A multi-page deck: not Inkscape; a layout or slide tool.
 - Photo retouch: not Inkscape; GIMP or Krita (`tools-krita-gimp.md`).
 - A print-ready vector sticker or label: draw in Inkscape, then
   assemble with bleed and a die-line in Scribus, send PDF; ask the

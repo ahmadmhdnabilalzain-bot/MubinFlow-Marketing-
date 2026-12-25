@@ -115,7 +115,7 @@ Set these in writing with the client before launch [judgment]:
 5. Keep a moderation log: comment, time, action, reason, who.
 6. Any deletion in a crisis needs the client's written yes first.
 
-Check first when comment quality is bad: whether an influencer or a
+Check first when comment quality is bad: whether a
 paid ad pushed traffic from the wrong audience.
 
 ## 5. Posting about people, rivals and events
@@ -124,7 +124,7 @@ paid ad pushed traffic from the wrong audience.
   is not a defence if the aim is to harm (Art. 44) [S37][S83].
 - Never post a photo of staff, patients, customers or passers-by
   without consent that can be proven (written or logged). Event
-  crowds: signage at entry plus a photographer's note, and keep close-ups
+  crowds: signs at entry plus a photographer's note, and keep close-ups
   to people who agreed [judgment].
 - Comparisons: factual, dated, sourced; no adjectives about people.
   Name no rival; name the category.

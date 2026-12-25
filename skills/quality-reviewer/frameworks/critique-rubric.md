@@ -118,7 +118,7 @@ another's. Not judged further until the stop is cured.
   blue-to-purple gradient, the legal name and five handles).
 - 1: the weak version in `philip-attar.md`.
 
-### Profiles, brochures and reports (`profiles/`)
+### Presentations (`profiles/` studies)
 
 - 5: `punch-fanr.md` (one arc frames photos, numerals and charts;
   the Arabic edition has its own cover and re-set numerals);

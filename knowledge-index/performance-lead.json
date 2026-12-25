@@ -406,9 +406,9 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-optimisation-plan.md",
-   "hash":"3956315f53",
+   "hash":"cd97b995ad",
    "tags":[
-   "booked","jobs","cent","report","dhabi","diary","week","search"
+   "booked","jobs","cent","dhabi","diary","search","week","edit"
   ],"sections":[
    [1,1,"Optimisation plan (optimisation-plan)"],
    [12,2,"Week and verdict"],
@@ -420,9 +420,9 @@
    [107,2,"Boundaries this week"],
    [118,2,"Tests and lead quality"],
    [129,2,"Actions by specialist"],
-   [150,2,"Message for the account manager"],
-   [158,2,"Open items"],
-   [167,2,"Hand-off"]
+   [145,2,"Message for the account manager"],
+   [153,2,"Open items"],
+   [162,2,"Hand-off"]
   ]},
   {"file":
    "layali-fashion-peak-day.md",
@@ -456,7 +456,7 @@
   ]},
   {"file":
    "rimal-budget-allocation.md",
-   "hash":"fa819e9efd",
+   "hash":"0d077f5ee1",
    "tags":[
    "cent","order","roas","budget","tests","above","base","daily"
   ],"sections":[
@@ -761,20 +761,20 @@
   ]},
   {"file":
    "risk-controls.md",
-   "hash":"3c33fc78e8",
+   "hash":"056e313ce3",
    "tags":[
    "budget","spend","daily","cent","times","account","alerts","stops"
   ],"sections":[
    [1,1,"Risk controls: caps, alerts and the change log"],
    [11,2,"The five controls"],
    [56,2,"Responding to a spend anomaly"],
-   [80,2,"Hand-off table: a fault found while the channel owner i…"],
-   [123,2,"Worked example: Daleel Home Care"],
-   [134,2,"Platform limits that shape the caps, read 2026-12-14"],
-   [148,2,"Choosing"],
-   [159,2,"More traps"],
-   [164,2,"When the standard move is wrong"],
-   [171,2,"Failure modes"]
+   [79,2,"Hand-off table: a fault found while the channel owner i…"],
+   [122,2,"Worked example: Daleel Home Care"],
+   [133,2,"Platform limits that shape the caps, read 2026-12-14"],
+   [147,2,"Choosing"],
+   [158,2,"More traps"],
+   [163,2,"When the standard move is wrong"],
+   [170,2,"Failure modes"]
   ]},
   {"file":
    "seasonality-auction.md",
@@ -798,22 +798,23 @@
   ]},
   {"file":
    "testing-roadmap.md",
-   "hash":"84aaafb96e",
+   "hash":"c7c1a504cb",
    "tags":[
-   "testing","read","weeks","conversions","lead","month","page","rules"
+   "testing","read","weeks","leading","conversions","month","page",
+   "rules"
   ],"sections":[
    [1,1,"Prioritising a testing roadmap"],
-   [13,2,"Score each candidate test"],
-   [28,2,"Capacity rule"],
-   [37,2,"Platform test mechanics, read 2026-12-14"],
-   [49,2,"Order of operations"],
-   [59,2,"Decision rules before launch"],
-   [67,2,"Default test plan for a new account"],
-   [101,2,"What to do with results"],
-   [111,2,"Worked example: Tharwa Advisory"],
-   [122,2,"Choosing"],
-   [133,2,"More traps"],
-   [139,2,"Failure modes"]
+   [16,2,"Score each candidate test"],
+   [31,2,"Capacity rule"],
+   [40,2,"Platform test mechanics, read 2026-12-14"],
+   [52,2,"Order of operations"],
+   [62,2,"Decision rules before launch"],
+   [70,2,"Default test plan for a new account"],
+   [104,2,"What to do with results"],
+   [114,2,"Worked example: Tharwa Advisory"],
+   [125,2,"Choosing"],
+   [136,2,"More traps"],
+   [142,2,"Failure modes"]
   ]},
   {"file":
    "unit-economics.md",
@@ -1239,9 +1240,9 @@
   ]},
   {"file":
    "funnel-cro-handoff.md",
-   "hash":"5472d620e7",
+   "hash":"d262235b43",
    "tags":[
-   "page","result","test","cost","channels","ease","paid","tracking"
+   "page","result","test","cost","specialist","channels","ease","paid"
   ],"sections":[
    [1,1,"Funnel hand-off: from paid result to page test"],
    [12,2,"When to hand off"],
@@ -1252,7 +1253,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0335cf9100",
+   "hash":"968faeb468",
    "tags":[
    "read","testing","auction","creative","dashboards","file","planning",
    "team"
@@ -1621,18 +1622,18 @@
   ]},
   {"file":
    "seo-paid-programme.md",
-   "hash":"3e138fd59f",
+   "hash":"6b920a63b0",
    "tags":[
-   "paid","organic","page","queries","tests","specialist","conversions",
-   "clicks"
+   "paid","organic","page","queries","tests","specialist","clicks",
+   "conversions"
   ],"sections":[
    [1,1,"Playbook: run SEO and paid search as one programme"],
    [16,2,"Choosing"],
    [26,2,"Steps"],
-   [73,2,"Decision rules"],
-   [85,2,"Worked example: Daleel Home Care"],
-   [97,2,"Failure modes"],
-   [105,2,"Effort"]
+   [72,2,"Decision rules"],
+   [84,2,"Worked example: Daleel Home Care"],
+   [96,2,"Failure modes"],
+   [104,2,"Effort"]
   ]},
   {"file":
    "small-account.md",
@@ -1716,7 +1717,7 @@
  {"dir":"templates","files":[
   {"file":
    "budget-allocation.md",
-   "hash":"dcdf3cbb90",
+   "hash":"f3e1825e9f",
    "tags":[
    "yyyy-mm-dd","test","allocation","budget","client","role","applicable",
    "count"
@@ -1725,10 +1726,10 @@
   ]},
   {"file":
    "optimisation-plan.md",
-   "hash":"55ec60e5d0",
+   "hash":"872b0162df",
    "tags":[
-   "dates","weekly","yyyy-mm-dd","channel","client","acted","applicable",
-   "line"
+   "dates","weekly","yyyy-mm-dd","channel","client","applicable","line",
+   "spend"
   ],"sections":[
    [1,1,"Optimisation plan template"]
   ]}

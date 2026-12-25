@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"324977590f",
+   "hash":"da6c8614c5",
    "tags":[
    "frameworks","read","playbooks","arabic","skills","design","piece",
    "examples"
@@ -242,7 +242,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"2c81871581",
+   "hash":"38bc9cba8a",
    "tags":[
    "read","brand","colours","tools","export","text","limits","file"
   ],"sections":[
@@ -374,9 +374,9 @@
   ]},
   {"file":
    "incident-qahwa.md",
-   "hash":"d66d1b8cbb",
+   "hash":"f47da908b7",
    "tags":[
-   "files","arabic","licence","banner","price","flyer","printer","line"
+   "files","arabic","licence","banner","price","card","printer","line"
   ],"sections":[
    [1,1,"Example: fault on live assets (Bayt Al Qahwa, invented)"],
    [5,2,"Report"],
@@ -403,17 +403,17 @@
   ]},
   {"file":
    "najma-website-design.md",
-   "hash":"f60d13ebdb",
+   "hash":"d8549e4b79",
    "tags":[
-   "agree","pages","words","creative-director","cro-specialist","home",
-   "layers","lead"
+   "pages","words","agree","creative-director","layers","lead",
+   "quality-reviewer","signed"
   ],"sections":[
    [1,1,"Website design (website-design)"],
-   [13,2,"Pages"],
-   [19,2,"Checks"],
-   [27,2,"Approval"],
-   [32,2,"Open items"],
-   [37,2,"Hand-off"]
+   [12,2,"Pages"],
+   [18,2,"Checks"],
+   [24,2,"Approval"],
+   [29,2,"Open items"],
+   [34,2,"Hand-off"]
   ]},
   {"file":
    "rimal-carousel.md",
@@ -650,22 +650,22 @@
   ]},
   {"file":
    "cro-aware-layout.md",
-   "hash":"02266519d4",
+   "hash":"f0b5943847",
    "tags":[
-   "page","action","tests","layout","field","first","form","recordings"
+   "page","action","test","layout","field","first","form","recordings"
   ],"sections":[
    [1,1,"CRO-aware layout and data-driven iteration"],
    [5,2,"When to use"],
-   [14,2,"Principles of the layout"],
-   [40,2,"Reading evidence before redrawing"],
-   [61,2,"One variable per test"],
-   [73,2,"Common layout fixes by symptom [judgment]"],
-   [84,2,"Tools and how the agent gets the same result"],
-   [94,2,"Worked example (Sahaab Skin Clinic booking page)"],
-   [105,2,"Failure modes"],
-   [115,2,"If results are bad, check first"],
-   [121,2,"Choosing"],
-   [134,2,"Traps"]
+   [15,2,"Principles of the layout"],
+   [41,2,"Reading evidence before redrawing"],
+   [62,2,"One variable per test"],
+   [74,2,"Common layout fixes by symptom [judgment]"],
+   [85,2,"Tools and how the agent gets the same result"],
+   [95,2,"Worked example (Sahaab Skin Clinic booking page)"],
+   [106,2,"Failure modes"],
+   [116,2,"If results are bad, check first"],
+   [122,2,"Choosing"],
+   [135,2,"Traps"]
   ]},
   {"file":
    "cutouts-and-masters.md",
@@ -1359,7 +1359,7 @@
  {"dir":"library/d39","files":[
   {"file":
    "adobe-express-depth.md",
-   "hash":"bd56366446",
+   "hash":"a9d5a69505",
    "tags":[
    "brand","express","arabic","client","fonts","logo","colours","plan"
   ],"sections":[
@@ -1423,7 +1423,7 @@
  {"dir":"library/f1","files":[
   {"file":
    "density-and-rhythm.md",
-   "hash":"be16960964",
+   "hash":"2170e33676",
    "tags":[
    "density","pages","space","margin","read","text","body","elements"
   ],"sections":[
@@ -1438,7 +1438,7 @@
   ]},
   {"file":
    "free-tool-route.md",
-   "hash":"4ccd4339d0",
+   "hash":"10f2b7aaab",
    "tags":[
    "tool","version","files","font","scribus","done","free","inkscape"
   ],"sections":[
@@ -1471,7 +1471,7 @@
   ]},
   {"file":
    "grids.md",
-   "hash":"3d8044341c",
+   "hash":"8258036439",
    "tags":[
    "grids","column","line","text","baseline","pages","layout","arabic"
   ],"sections":[
@@ -1694,7 +1694,7 @@
   ]},
   {"file":
    "tools-canva-depth.md",
-   "hash":"9aed37dfb9",
+   "hash":"52e022c107",
    "tags":[
    "brand","canva","fonts","template","colours","plans","templates",
    "tools"
@@ -1739,7 +1739,7 @@
   ]},
   {"file":
    "tools-inkscape.md",
-   "hash":"6eb6ce9637",
+   "hash":"8b7ed2b3b1",
    "tags":[
    "paths","exports","inkscape","convert","need","text","version","check"
   ],"sections":[
@@ -1763,7 +1763,7 @@
   ]},
   {"file":
    "tools-scribus.md",
-   "hash":"5977516b48",
+   "hash":"12c9f77c51",
    "tags":[
    "export","page","scribus","text","colours","scripting","document",
    "file"
@@ -1773,7 +1773,7 @@
    [27,2,"Set-up and export"],
    [56,2,"Scripting"],
    [67,2,"Choosing"],
-   [79,2,"Traps"]
+   [78,2,"Traps"]
   ]}
  ]},
  {"dir":"library/j10","files":[
@@ -1834,7 +1834,7 @@
   ]},
   {"file":
    "print-vendor-and-proofs.md",
-   "hash":"a27a058141",
+   "hash":"fe236abb74",
    "tags":[
    "proofing","colour","vendor","press","file","print","judgment",
    "misfit"
@@ -1927,9 +1927,9 @@
   ]},
   {"file":
    "choosing-format-medium-finish.md",
-   "hash":"9984486947",
+   "hash":"37087aa2ba",
    "tags":[
-   "finish","format","print","card","copies","cost","offset","pages"
+   "finish","format","card","print","copies","cost","offset","pages"
   ],"sections":[
    [1,1,"Choosing the format, medium and finish for a piece"],
    [15,2,"Five questions"],
@@ -1957,7 +1957,7 @@
   ]},
   {"file":
    "composition-and-proportion.md",
-   "hash":"0974ea732a",
+   "hash":"6617203a75",
    "tags":[
    "grouping","ratios","layout","crop","grids","balance","judgment",
    "read"
@@ -2137,7 +2137,7 @@
   ]},
   {"file":
    "export-handoff.md",
-   "hash":"1853e16074",
+   "hash":"0a073d91db",
    "tags":[
    "file","export","manifest","framework","size","source","check",
    "director"
@@ -2292,9 +2292,9 @@
   ]},
   {"file":
    "prepare-print-files.md",
-   "hash":"30adb45e23",
+   "hash":"4f8700dfbb",
    "tags":[
-   "printer","proof","colour","done","finished","print","files",
+   "printer","proof","colour","done","print","files","finishing",
    "printer's"
   ],"sections":[
    [1,1,"Playbook: prepare print files"],
@@ -2354,7 +2354,7 @@
   ]},
   {"file":
    "scope-and-estimate-design.md",
-   "hash":"608e731db6",
+   "hash":"b680203520",
    "tags":[
    "hours","check","tasks","work","arabic","client","rounds","days"
   ],"sections":[
@@ -2531,7 +2531,7 @@
   ]},
   {"file":
    "design-deliverable.md",
-   "hash":"54f70b8b4c",
+   "hash":"d2a7943001",
    "tags":[
    "line","applicable","asset","yyyy-mm-dd","client","name","design",
    "files"
@@ -2540,9 +2540,9 @@
   ]},
   {"file":
    "website-design.md",
-   "hash":"8844eafcf0",
+   "hash":"128357032b",
    "tags":[
-   "page","yyyy-mm-dd","approved","check","client","creative-director",
+   "page","approved","yyyy-mm-dd","checks","client","creative-director",
    "pictures","signed"
   ],"sections":[
    [1,1,"Template: website-design"]

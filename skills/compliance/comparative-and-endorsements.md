@@ -3,7 +3,7 @@
 Verified: 2026-12-06
 
 Read this before any "best", "number one", "cheaper than", customer
-quote, review display, influencer brief or paid-partnership post.
+quote, review display, or paid-partnership post.
 Consumer-law basics are in
 [consumer-protection.md](consumer-protection.md).
 
@@ -22,9 +22,9 @@ Consumer-law basics are in
   misleading claims and exaggeration, claiming exclusiveness and
   despising competitors. [S18]
 - A December 2025 law-firm note on the current media framework
-  repeats those limits for advertisements and adds the influencer
-  disclosure duty [S20]. The executive regulation, read since, puts
-  the advertising standards in Art 33 [S2].
+  repeats those limits for advertisements and adds a paid-content disclosure
+  duty [S20]. The executive regulation, read since, puts the advertising
+  standards in Art 33 [S2].
 - Not found and not opened: any UAE statute or regulator text on
   comparative advertising as such, on fake reviews as such, and the
   competition and trade-mark provisions that could bear on naming a
@@ -118,13 +118,14 @@ Consumer-law basics are in
 - Curated display: showing only five-star quotes is allowed in
   principle, but the headline rating must be the true one. [judgment]
 
-## 6. Influencers: disclosure
+## 6. Paid relationships: disclosure
+
+We book no influencers; a client's own booking is the client's.
 
 - The Guide requires a social-media advertisement to be identified
   clearly and kept distinct from other content. [S18]
-- Where content promotes or endorses a product or service, the
-  influencer must disclose any financial gain or business relationship
-  with the owner. [S18]
+- Where content promotes or endorses a product or service, the publisher must
+  disclose any financial gain or business relationship with the owner. [S18]
 - In-kind payment counts: disclose where the publisher received
   material or in-kind payment. [S18]
 - How to disclose, per the Guide [S18]:
@@ -136,17 +137,10 @@ Consumer-law basics are in
   - in video, say it aloud and write it in the description;
   - in stories or video clips, show it in the picture at the start.
 - The December 2025 commentary says the current framework still
-  expects influencers to make promotional content explicit and to
+  expects publishers to make promotional content explicit and to
   disclose commercial relationships. [S20]
 - Write the label in every language the post is in;
   the Guide wants no ambiguity about who paid. [S18][judgment]
-- Permits: the creator needs a valid advertiser permit; see
-  [advertiser-and-creator-permits.md](advertiser-and-creator-permits.md)
-  for the rules. Ask for the permit number before any contract and
-  before a paid post. [judgment]
-- The agency brief carries the label wording, position and the claims
-  the creator may and may not make. The brief is a record of what
-  the client approved. [judgment]
 - Account holders answer for their content; the advertiser answers for
   claims it supplies. Pre-approve scripts; log changes. [S18][judgment]
 - Gifted product with no obligation to post is still a relationship

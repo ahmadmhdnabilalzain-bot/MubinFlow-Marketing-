@@ -9,7 +9,7 @@ marketing. The working rules are in
 if you only need the decision steps.
 
 Status of what I opened: VARA, the federal decree-laws, the CBUAE
-consumer standards and the DFSA pages are primary text. The finfluencer
+consumer standards and the DFSA pages are primary text. The recommendations
 resolution and the ADGM COBS marketing rules were NOT opened as
 primary text; both are flagged below.
 
@@ -27,7 +27,7 @@ primary text; both are flagged below.
   the regulator for virtual assets. [S61]
 - DIFC: the DFSA, under its own rulebook. [S66]
 - ADGM: the FSRA, under its own rulebook (COBS). [S68]
-- Media and influencer permits sit on top of all of these. See the
+- Media permits sit on top of all of these. See the
   creator-permit topic file; they are cumulative, not alternatives. [S69]
 
 Rule of thumb [judgment]: identify the licence the client holds, in
@@ -213,29 +213,11 @@ promotion restriction. I could not load the ADGM rulebook pages.
 [unverified] Do not draft ADGM promotions from this file alone. Ask
 for the client's FSRA-approved wording.
 
-## 7. Finfluencers (federal)
+## 7. People who give recommendations (federal)
 
-Secondary sources only: I did not open the resolution text.
-- The SCA issued Chairman's Resolution 10 of 2025 on finfluencers;
-  it took immediate effect (20 May 2025 issue, per Pinsent Masons'
-  note; Clyde & Co gives 29 May 2025). Sources differ. [S69][S70]
-- It requires natural persons who give financial recommendations to the
-  public on social media, blogs, podcasts or seminars to register
-  first. [S69]
-- Clyde & Co reports eligibility routes: CFA or accredited analyst
-  status, at least 1,000 followers, or six months' experience.
-  [S69] Verify before relying on it.
-- Reported duties: separate fact from opinion, use current sourced
-  data, add risk disclaimers, disclose sponsorship and publication
-  time. [S69]
-- Reported carve-outs: republishing approved information, licensed
-  consultants within scope, and individuals advising from the DIFC or
-  ADGM. The same note warns the free-zone carve-out is not general.
-  [S69] Pinsent Masons says free-zone promotions within the zone fall
-  outside it. [S70]
-- Clyde & Co describes engaging firms as exposed if the creator is
-  unregistered. [S69] Treat this as a reason to check, not as settled
-  law.
+We book no influencers; a client's own booking is the client's.
+A person who gives financial recommendations to the public must register
+first; read through law-firm notes only. [S69][S70]
 
 ## Choosing
 
@@ -248,9 +230,8 @@ Pick the regulator by the licence and the audience, in this order.
   [S61].
 - DIFC or ADGM client: its own rulebook; do not draft ADGM wording
   from this file; ask for the FSRA-approved text [S68].
-- A creator giving recommendations: check registration before the
-  brief; the finfluencer resolution was read through law-firm notes
-  only [S69][S70].
+- A client's own person giving recommendations: check registration first
+  (section 7) [S69][S70].
 - Audience in another zone than the client: a second regulator may
   apply; hold the item and ask.
 - Agency role beyond making content (arranging, targeting, leads):
