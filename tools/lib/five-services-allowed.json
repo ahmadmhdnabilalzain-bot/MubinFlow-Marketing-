@@ -4464,6 +4464,22 @@
    ["fixture",
     "'film-model-choice': '- Muse for UGC and",
     " talking; Happy Wan for dance.',"]
+  ],
+  "tools/hand-over-draft.test.mjs": [
+   ["record", "//  account-plan<-agency-scorecard      both were the ",
+    "agency's own work"],
+   ["record", "//  project-plan<-resource-confirmation the agency's ",
+    "own work, gone"],
+   ["record", "//  request-routing<-proposal-draft     the agency's ",
+    "own work, gone"],
+   ["record", "//  work-request<-proposal-draft        the agency's ",
+    "own work, gone"],
+   ["record", "//  experiment-plan<-optimisation-plan  conversion is not ",
+    "sold"],
+   ["record", "//  ops-review<-status-report           the agency's own ",
+    "review is gone"],
+   ["record", "//  ops-review<-task-log                the agency's own ",
+    "review is gone"]
   ]
  }
 }
