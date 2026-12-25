@@ -71,7 +71,7 @@ async function judgeOne(env, brand, row, a) {
     round: a.round, rival: { id: 'horizonx', url: `https://horizonx.so/`
       + `explore/${row}` }, ours, theirs });
   await pairTalk(fileVerdict(VERDICTS, v), v, {
-    maker: 'business-kit-designer',
+    maker: 'logo-designer',
     say: meteredSay({ job: JOB, step: 'pack-beat',
       service: 'logo-and-identity' }) });
   console.log(`${row} <- ${brand.id} (${brand.kind}) r${a.round}: `

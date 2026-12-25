@@ -79,7 +79,7 @@ async function readingOf(run, t) {
   }
   return verdict(await run.ask({ kind: 'review', seat: t.asker,
     artifact: run.artifact, positions: run.records, consults: [],
-    canConsult: false }));
+    closing: true }));
 }
 
 const answerTo = async (run, t, open) => (t.channel === 'approval-consult'

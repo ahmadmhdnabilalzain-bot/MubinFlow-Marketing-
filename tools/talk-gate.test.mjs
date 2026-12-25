@@ -52,7 +52,7 @@ test('the social delivery is refused while a talk is open', async () => {
   put(path.join(root, 'pieces', 'p.loop.json'), { talks: [talk('open')] });
   const seams = clientSeams({ jobsRoot: root, jobOf: () => 'INT-gate',
     dir: () => path.join(root, 'pieces'), langsOf: async () => ['en'],
-    talksOf: () => ({ talks: [] }) });
+    talksOf: () => ({ filed: () => [] }) });
   const r = await seams.deliver('c', 'o', []);
   assert.equal(r.ok, false);
   assert.match(r.message, /t1.*not confirmed/);

@@ -91,7 +91,8 @@ test('a request written with no name is found', () => {
 });
 
 test('every written request names its channel or its work', () => {
-  const found = sources().filter((f) => !ELSEWHERE[f]).flatMap((f) =>
+  const found = sources().filter((f) => !ELSEWHERE[f])
+    .flatMap((f) =>
     unnamed(f, fs.readFileSync(path.join(ROOT, f), 'utf8')));
   assert.deepEqual(found, []);
 });

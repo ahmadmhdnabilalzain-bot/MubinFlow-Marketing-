@@ -58,8 +58,8 @@ export function fakeCommand(say, seen, opener) {
 
 /** A temporary jobs root with `run(say, step, task, role)`: one seat
  * call through the real door, the copywriter's by default. */
-export function openTalkWorld() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'open-talk-'));
+export function openTalkWorld(root = fs.mkdtempSync(path.join(os.tmpdir(),
+  'open-talk-'))) {
   const job = 'INT-open-talk';
   const dir = jobDir(root, job);
   const seen = [];

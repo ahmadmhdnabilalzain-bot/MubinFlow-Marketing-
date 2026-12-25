@@ -48,8 +48,8 @@ export function taskOf(i, doc) {
     + `${(p.reasons ?? []).join('; ')}`).join('\n');
   const [head, form] = TALK[i.kind]?.(i)
     ?? [`You are ${i.seat}. Review ${i.artifact} and decide.`, REVIEW];
-  const ways = i.kind === 'review' && i.canConsult === false
-    ? ' You may not consult again.' : '';
+  const ways = i.closing === true ? ' This is your closing reading of '
+    + 'it: approve, or return it with what is still open.' : '';
   return `${head}${ways}\n\nDocument:\n${doc}\n\nEarlier positions:\n`
     + `${seen || 'none'}\n\n${form}`;
 }

@@ -1,0 +1,27 @@
+{
+ "why": "Which rows one typical order of each kind passes, and how often.",
+ "how": "A judgement from each row's purpose, not a measured order run.",
+ "questions": ["consult", "escalation", "open-talk", "approval-consult"],
+ "orders": {
+  "website": {
+   "read-back": 1, "rule-read": 1, "loop-review": 1, "copy-review": 1,
+   "arabic-pass": 1, "site-legal": 1, "concept-judge": 1,
+   "cards-review": 1, "picture-judge": 1, "people-judge": 1,
+   "page-review": 1, "build-compare": 1, "screen-choice": 1,
+   "interaction-score": 1, "module-review": 1, "interaction-trial": 1,
+   "approval-return": 1, "approval-consult": 1, "second-read": 1,
+   "document-sheet": 1, "wish-check": 1, "media-review": 1
+  },
+  "logo": {
+   "read-back-page": 1, "rule-read": 1, "loop-review": 1,
+   "lettering-judge": 1, "pair-judge": 1, "approval-return": 1,
+   "approval-consult": 1, "second-read": 1
+  },
+  "social, 12 still posts": {
+   "read-back-page": 1, "direction": 1, "stranger-buyer": 1,
+   "wish-check": 1, "rule-read": 12, "loop-review": 12,
+   "picture-judge": 12, "people-judge": 12, "approval-return": 1,
+   "second-read": 1
+  }
+ }
+}

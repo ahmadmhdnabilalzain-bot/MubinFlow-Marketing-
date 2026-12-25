@@ -1,5 +1,5 @@
-// Each of these callers takes its model call from outside: every call it
-// makes names its talk, or the seat door refuses it. The stand-in ask
+// Every call each of these makes names its talk, or the seat door
+// refuses it. The stand-in ask
 // puts each call to the door's own name check.
 import test from 'node:test';
 import assert from 'node:assert/strict';
