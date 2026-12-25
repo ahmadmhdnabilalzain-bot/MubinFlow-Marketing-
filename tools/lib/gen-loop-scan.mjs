@@ -16,7 +16,8 @@ const CALL = new RegExp("(?<![.\\w])(gatedCommand|gatedFetch|gatedHttp|"
 const LOOP = new RegExp("gen-loop[\\w-]*\\.mjs|(?<![.\\w])(generate(With)?|"
   + "loopSession|chatSession|chatAsk|loopWriter|lifecycleOf|poolBlock)\\(");
 // files that only list paths (the Arabic and Gemini path scans)
-const PATH_LISTS = /(arabic-scope|no-gemini-arabic|door-scan-pool)\.mjs$/;
+const PATH_LISTS =
+  /(arabic-scope|no-gemini-arabic|door-scan-pool|model-places)\.mjs$/;
 const code = (t) => t.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/
   .test(l)).join("\n");
 
