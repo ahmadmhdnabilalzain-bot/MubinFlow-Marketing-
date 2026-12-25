@@ -1,0 +1,109 @@
+// The way out of a held talk: the account manager answers its alarm in
+// words. Nothing else releases it, and no time does.
+import { describe, expect, it } from "vitest";
+import {
+  marketingAnswerAlarm, marketingMemoryStore, marketingTalkHold,
+  marketingTeamTalkId, marketingTeamTalkOpen, marketingTeamTalkRun,
+  type MarketingTeamSeats,
+} from "../../../src/marketing";
+
+const CLIENT = "cafe", KEY = "cafe/launch/J1";
+const NOW = () => "2026-12-20T09:00:00Z";
+const ID = marketingTeamTalkId(CLIENT, KEY, NOW());
+const RAISER = "operations-manager", DECIDER = "account-manager";
+const ABOVE = "managing-director";
+const WORDS = "The agent is back on; ask it again.";
+
+async function opened() {
+  const s = marketingMemoryStore();
+  await marketingTeamTalkOpen(s, { client: CLIENT, key: KEY, filed: NOW(),
+    raiser: RAISER, decider: DECIDER, matter: "launch-stuck: it failed",
+    words: "I try it again", fact: "the launch is tried", now: NOW() });
+  return s;
+}
+type Store = Awaited<ReturnType<typeof opened>>;
+
+function seats(how: { silent?: string; no?: boolean } = {}) {
+  const asked: string[] = [];
+  const of: MarketingTeamSeats = {
+    async decide(t, seat) {
+      asked.push(seat);
+      return seat === how.silent ? null : { words: "again",
+        fact: "done", ...t.ruler ? { stands: true } : {} };
+    },
+    async confirm(_t, seat) {
+      asked.push(seat);
+      return seat === how.silent ? null
+        : { settled: !how.no, words: "as I see it" };
+    } };
+  return { of, asked };
+}
+const run = async (s: Store, of: MarketingTeamSeats, n = 1) => {
+  for (let i = 0; i < n; i++) {
+    await marketingTeamTalkRun(s, CLIENT, of, NOW());
+  }
+};
+const talk = async (s: Store) => {
+  const r = await s.get(CLIENT, "consult", ID);
+  if (!r.ok) throw new Error(r.message);
+  return r.record;
+};
+const alarms = async (s: Store) => {
+  const l = await s.list(CLIENT, "alarm", () => true);
+  return l.ok ? l.records.map((x) => x.record) : [];
+};
+const answer = (s: Store, subject: string) => marketingAnswerAlarm(s,
+  CLIENT, "talk-held", subject, NOW(), "account-manager",
+  { kind: "action", words: WORDS });
+
+async function held() {
+  const s = await opened();
+  await run(s, seats({ silent: RAISER }).of, 3);
+  return { s, first: (await alarms(s))[0]!.subject };
+}
+
+describe("answering the talk-held alarm", () => {
+  it("files the words once and asks the seats afresh", async () => {
+    const { s, first } = await held();
+    expect((await answer(s, first)).ok).toBe(true);
+    expect((await answer(s, first)).ok).toBe(false);
+    const said = (await talk(s)).turns.filter((x) => x.text === WORDS);
+    expect(said.map((x) => [x.by, x.kind])).toEqual([[DECIDER, "ask"]]);
+    const x = seats();
+    await run(s, x.of);
+    expect(x.asked).toContain(RAISER);
+    expect((await talk(s)).state).toBe("confirmed");
+    expect(await marketingTalkHold(s, CLIENT)).toBeNull();
+  });
+  it("holds again within the same limits, with one new alarm",
+    async () => {
+      const { s, first } = await held();
+      await answer(s, first);
+      const x = seats({ silent: RAISER });
+      await run(s, x.of, 10);
+      expect(x.asked.filter((a) => a === RAISER)).toHaveLength(3);
+      const l = await alarms(s);
+      expect(l).toHaveLength(2);
+      expect(new Set(l.map((a) => a.subject)).size).toBe(2);
+    });
+  it("gives the manager its rulings afresh after three", async () => {
+    const s = await opened();
+    await run(s, seats({ no: true }).of, 5);
+    await answer(s, (await alarms(s))[0]!.subject);
+    const x = seats({ no: true });
+    await run(s, x.of, 10);
+    expect(x.asked.filter((a) => a === ABOVE)).toHaveLength(3);
+    expect(await alarms(s)).toHaveLength(2);
+  });
+  it("releases nothing when the alarm closes without words", async () => {
+    const { s, first } = await held();
+    const got = await s.get(CLIENT, "alarm", `talk-held/${first}`);
+    if (!got.ok) throw new Error(got.message);
+    await s.replace(CLIENT, "alarm",
+      { ...got.record, closedAt: NOW() }, got.version);
+    const x = seats();
+    await run(s, x.of, 3);
+    expect(x.asked).toEqual([]);
+    expect((await answer(s, first)).ok).toBe(false);
+  });
+});

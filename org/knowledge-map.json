@@ -2345,14 +2345,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4tw:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4ty:",
    "services": [
     "lead"
@@ -2434,14 +2426,6 @@
   {
    "file": "docs/ledger/rules-in-force.md",
    "item": "- 4ux:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4uy:",
    "services": [
     "lead"
    ],
@@ -2832,6 +2816,30 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5dm:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5do:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5ds:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -3191,8 +3199,8 @@
  ],
  "leftOut": [
   {
-   "match": "org/old-ways.json",
-   "why": "the searches a test runs for what an owner order replaced"
+   "match": "org/talk-content.json",
+   "why": "what each message between agents must hold: the door reads it"
   },
   {
    "match": "org/talk-channels.json",
@@ -3313,6 +3321,10 @@
   {
    "match": "org/pool-cache-live.json",
    "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
+   "match": "org/old-ways.json",
+   "why": "the searches for replaced ways: data a test reads"
   },
   {
    "match": "org/concept-wire.json",

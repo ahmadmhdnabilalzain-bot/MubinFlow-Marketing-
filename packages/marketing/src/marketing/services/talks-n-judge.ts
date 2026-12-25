@@ -26,8 +26,8 @@ export type MarketingJudgeTalkDeps = {
 
 /** The line that asks a blind judge for its words. */
 export const MARKETING_JUDGE_WORDS = 'Add to the same JSON object a key '
-  + '"words": one sentence, in your words, on what tells the best and the '
-  + "weakest piece apart, by letter.";
+  + '"words": in your words, all that tells the best and the '
+  + "weakest piece apart, by letter: each point, in full.";
 
 /** The judge's own words in a reply, or null where it gave none. */
 export function marketingJudgeWords(text: string): string | null {

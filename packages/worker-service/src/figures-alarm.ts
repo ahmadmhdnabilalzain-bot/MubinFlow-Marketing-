@@ -6,7 +6,8 @@ import {
   marketingAlarmsToEscalate, marketingAlarmWords, marketingAnswerBy,
 } from "@payroll/engine/marketing";
 import {
-  marketingAlarmUp, marketingAnswerAlarm, marketingToldCut,
+  marketingAlarmUp, marketingAnswerAlarm,
+  marketingOk, marketingRefuse,
 } from "@payroll/marketing/marketing";
 import type { FigureDeps } from "./figures-deps";
 import { createOnce, upsert } from "./figures-store";
@@ -20,8 +21,8 @@ export async function raiseAlarm(d: FigureDeps, client: string,
   return createOnce(d.store, client, "alarm", { client, kind, subject,
     ...(jobNumber === undefined ? {} : { jobNumber }),
     raisedAt: at, answerBy: marketingAnswerBy(at),
-    figures: marketingToldCut(figures, 400),
-    clientWords: marketingToldCut(marketingAlarmWords(kind, what), 400),
+    figures: figures,
+    clientWords: marketingAlarmWords(kind, what),
     owner: "account-manager" });
 }
 
@@ -30,8 +31,14 @@ export async function answerAlarm(d: FigureDeps, client: string,
   kind: MarketingAlarmKind, subject: string,
   a: { kind: "action" | "reason"; words: string }): Promise<boolean> {
   if (a.words.trim().length < 10) return false;
-  const r = await marketingAnswerAlarm(d.store, client, kind, subject,
-    await d.now(), "account-manager", { ...a, words: a.words.trim() });
+  const at = await d.now();
+  // the answer and the release of a held talk are stored together
+  const r = await d.store.transaction(client, async (tx) => {
+    const w = await marketingAnswerAlarm(tx, client, kind, subject, at,
+      "account-manager", { ...a, words: a.words.trim() });
+    return w.ok ? marketingOk({})
+      : marketingRefuse("already-decided", w.why);
+  });
   return r.ok;
 }
 

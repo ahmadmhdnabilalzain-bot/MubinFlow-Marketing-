@@ -74,10 +74,9 @@ export function marketingWrapLines(text: string, n = 70): string[] {
   const out: string[] = [];
   let line = "";
   for (const w of text.trim().split(/\s+/)) {
-    const word = w.length > n ? w.slice(0, n) : w;
-    if (line !== "" && line.length + 1 + word.length > n) {
-      out.push(line); line = word;
-    } else line = line === "" ? word : `${line} ${word}`;
+    if (line !== "" && line.length + 1 + w.length > n) {
+      out.push(line); line = w;
+    } else line = line === "" ? w : `${line} ${w}`;
   }
   return line === "" ? out : [...out, line];
 }
@@ -139,7 +138,7 @@ async function ask(d: MarketingEffectPairDeps, task: string,
   try { return { a: marketingEffectPairParse(r.text), r }; } catch (e) {
     const again = await d.judge({ files, task: `${task}\n\nYour last `
       + `answer broke the shape asked for: ${String((e as Error).message)
-        .slice(0, 400)}\nAnswer again with the whole corrected JSON.` });
+}\nAnswer again with the whole corrected JSON.` });
     return { a: marketingEffectPairParse(again.text),
       r: { ...again, costUsd: r.costUsd + again.costUsd } };
   }

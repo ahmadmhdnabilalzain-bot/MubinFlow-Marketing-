@@ -10,7 +10,7 @@ import { runCardStep } from './lib/card-steps.mjs';
 import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 import { docProblems, reviewOf } from './lib/make-concept.mjs';
 import { conceptReviewProblems } from './lib/step-loop.mjs';
-import { recordProblems } from './lib/visual-flow-make.mjs';
+import { recordProblems } from './lib/visual-flow-records.mjs';
 import { expandShared } from './lib/concept-expand.mjs';
 import { expandViaFlow } from './lib/card-expand-live.mjs';
 import { cardNext, onCardPath } from './lib/card-path.mjs';

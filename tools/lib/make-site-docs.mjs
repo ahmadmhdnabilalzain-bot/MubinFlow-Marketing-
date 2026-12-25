@@ -26,7 +26,8 @@ import { siteTalkProblems } from './site-talk.mjs';
 import { missingLegal } from './site-legal.mjs';
 import { remade, rewritten, ruledOn, unjudged }
   from './site-ruled.mjs';
-import { rowOn } from './held-file.mjs';
+import { rowOn, rowsOff } from './held-file.mjs';
+import { held } from './talk-ruling.mjs';
 import { livePageGate } from './site-arabic-gate.mjs';
 import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
 import { holdReason, reviewRuns, submitBuilt } from './site-doc-file.mjs';
@@ -194,6 +195,11 @@ async function unsigned(w, fileName, order, artifact, deps, loop) {
   console.log(`REMAKE ${artifact}: a ruling takes its signature back`);
 }
 
+/** The talks on `artifact` that hold nothing as they now stand. */
+const notHeld = (order, artifact) => (order.talks ?? []).filter((t) =>
+  (t.id.startsWith(`hand-over/${artifact}@`)
+    || t.id.startsWith(`${artifact}:`)) && !held(t)).map((t) => t.id);
+
 /** `loop`: { makeDoc, file } of visual-flow-make, passed to keep one
  * copy of the signer's loop and of the filing gates. */
 export async function makeSiteDoc(w, fileName, order, life, base, deps,
@@ -201,19 +207,29 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
   const { artifact } = life;
   const make = (words) => makeOne(w, fileName, order, life, base, deps,
     loop, words);
+  // a row stands only while its talk is held, so a later hold is told
+  const clear = () => {
+    if (rowsOff(order, notHeld(order, artifact))) {
+      deps.write(fileName, order);
+    }
+  };
+  clear();
   const due = ruledOn(order, artifact);
   if (due.length === 0 || !await docOf(w, artifact)) return make();
   await unsigned(w, fileName, order, artifact, deps, loop);
   const { made, left, why: failed } = await remade({
     ctx: seatContext(order, base, deps),
     due, read: async (v) => (await docOf(w, artifact, v)).record, make });
-  const [held] = left;
+  clear();
+  const [first] = left;
   const [open] = siteTalkProblems(order, artifact);
-  if (!held) return open ? refuse([`make-talk: ${open}`]) : made;
-  const why = `make-ruled: ${artifact} is held: ${held.to} has not met `
-    + `the ruling on talk ${held.id}${failed ? ` (${failed})` : ''}`;
-  rowOn(order, { order: order.jobNumber, matter: held.id, seat: held.to,
-    why });
+  if (!first) return open ? refuse([`make-talk: ${open}`]) : made;
+  const why = `make-ruled: ${artifact} is held: ${first.to} has not met `
+    + `the ruling on talk ${first.id}${failed ? ` (${failed})` : ''}`;
+  // a try still left: the next run takes it, nobody is told yet
+  if (held(first)) {
+    rowOn(order, { matter: first.id, order: base.job, seat: first.to, why });
+  }
   waits(order, fileName, deps, artifact, why);
   return refuse([why]);
 }

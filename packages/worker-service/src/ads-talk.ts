@@ -4,11 +4,18 @@
 // and only its pass confirms. Three rewrites not passed go up to the
 // lowest manager above both, whose ruling both act on. No ad reaches the
 // client while its talk is not confirmed.
+import { marketingRuling } from "@payroll/contract/ruling";
 import {
-  marketingTalkAgain, marketingTalkConfirm, marketingTalkOpen,
-  marketingTalkRule, type MarketingTalk,
+  marketingSaid, marketingSeenText,
+  marketingTalkAgain, marketingTalkAsk, marketingTalkBookkeeping,
+  marketingTalkConfirm,
+  marketingTalkEvent,
+  marketingTalkHanded, marketingTalkOpen, marketingTalkUp,
+  marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { marketingToldCut } from "@payroll/marketing/marketing";
+import { marketingTalkReleased, marketingJobSeen,
+  marketingTalksHeldTold }
+  from "@payroll/marketing/marketing";
 import {
   GATE, readCreative, type PanelRead, type Read,
 } from "./ads-preflight";
@@ -20,21 +27,33 @@ import type { JobEnv } from "./jobs";
 export const ADS_TALKS = "ads-talk";
 const READER = "quality-reviewer", WRITER = "copywriter";
 /** A turn holds 600; a longer one is told as cut. */
-const cut = (s: string) => marketingToldCut(s, 600);
-
 export type AdsTalks = { creatives: AdsCreative[];
   talks: MarketingTalk[];
-  /** Talks whose ruling let the ad be shown; any other ruled ad is held. */
+  /** The rulings the ads are already redone to: talk#number. */
+  redone?: string[];
+  /** The ads each seat has been shown (core). */
   shown: string[] };
-export type AdsTalkRun = { env: Pick<JobEnv, "records">; key: string;
+export type AdsTalkRun = { env: Pick<JobEnv, "host" | "records">; key: string;
   client: string; order: string; plan: AdsPlan; write: CreativeMaker;
-  read: PanelRead; now: () => string };
+  read: PanelRead; now: () => string; form: AdsFilled };
+/** What the client typed in the order's ads form, question by answer. */
+export type AdsFilled = (order: string) => Promise<object | undefined>;
 
-/** What the reader did not pass; "" when it passed everything. A reader
- * that failed raised nothing: it is not a point and not a pass. */
-const points = (r: Read) => r.readings.filter((x) => !x.clear
-  && x.verdict !== "failed").map((x) => `${x.criterion}: ${x.why}`)
-  .join("; ");
+/** What the reader did not pass. A reader that failed raised nothing: it
+ * is not a point and not a pass. */
+const open = (r: Read) => r.readings.filter((x) => !x.clear
+  && x.verdict !== "failed");
+/** Its own words, as it said them, on the first; "" while any of them
+ * came with none. Every point is in the labelled event. */
+const openWords = (r: Read) => open(r).some((x) => !x.why.trim()) ? ""
+  : open(r)[0]?.why.trim() ?? "";
+/** The same, each named by its criterion: what code made of the
+ * reading, filed as an event and handed to the writer as its note. */
+const points = (r: Read) => open(r)
+  .map((x) => `${x.criterion}: ${x.why}`).join("; ");
+const noteOf = (t: MarketingTalk) => (t.turns!.filter((x) =>
+  x.kind === "event" && x.by === t.asker && !marketingTalkBookkeeping(x))
+  .at(-1) ?? t.turns!.at(-1)!).text;
 const lost = (r: Read) => r.readings.some((x) => x.verdict === "failed");
 
 function moved(m: ReturnType<typeof marketingTalkAgain>): MarketingTalk {
@@ -45,16 +64,9 @@ function moved(m: ReturnType<typeof marketingTalkAgain>): MarketingTalk {
 const whys = (r: Read) => r.readings.map((x) => x.why.trim())
   .filter(Boolean).join("; ");
 
-/** The reader's reading of the rewrite, in its own words. */
-async function reread(o: AdsTalkRun, ad: AdsCreative) {
-  return ownWords(async () => {
-    const r = await readCreative(o.read, ad);
-    if (lost(r)) throw new Error("the reader of the ad gave no reading: "
-      + "its talk with the writer is not confirmed");
-    return r;
-  }, (r) => r.readings.some((x) => !x.clear && !x.why.trim()) ? ""
-    : whys(r), "the reader of the ad");
-}
+/** True where the reading says something in the reader's own words. */
+const worded = (r: Read) => r.readings.every((x) => x.clear
+  || x.why.trim()) && whys(r) !== "";
 
 /** The writer's next version of one ad, its answer in the talk. */
 async function rewrite(o: AdsTalkRun, old: AdsCreative, note: string) {
@@ -65,12 +77,9 @@ async function rewrite(o: AdsTalkRun, old: AdsCreative, note: string) {
   return next;
 }
 
-const said = (c: AdsCreative) => cut([c.text.en, c.text.ar]
+const spoken = (s: string) => marketingSaid(s);
+const said = (c: AdsCreative) => spoken([c.text.en, c.text.ar]
   .filter(Boolean).join(" / "));
-const answered = (t: MarketingTalk, c: AdsCreative, at: string) =>
-  ({ ...t, state: "answered" as const, answer: said(c), answeredAt: at,
-    turns: [...t.turns!, { by: t.to, kind: "answer" as const,
-      text: said(c), at }] });
 
 /** Runs one talk from where it stands to its confirmation. */
 async function settle(o: AdsTalkRun, state: AdsTalks, i: number,
@@ -78,71 +87,101 @@ async function settle(o: AdsTalkRun, state: AdsTalks, i: number,
   while (state.talks[i]!.state !== "confirmed") {
     let t = state.talks[i]!;
     const at = o.now();
-    if (t.ruler !== undefined) await ruled(o, state, i, n);
+    if (t.ruler !== undefined) await ruled(o, state, i, n, save);
     else if (t.state === "open") {
-      const c = await rewrite(o, state.creatives[n]!, t.turns!.at(-1)!.text);
+      const c = await rewrite(o, state.creatives[n]!, noteOf(t));
       state.creatives[n] = c;
-      state.talks[i] = answered(t, c, at);
+      state.talks[i] = moved(marketingTalkHanded(t,
+        `the ad was rewritten: ${said(c)}`, at));
     } else {
-      const r = await reread(o, state.creatives[n]!);
-      const open = points(r);
-      t = moved(open ? marketingTalkAgain(t, t.asker, cut(open), at)
-        : marketingTalkConfirm(t, t.asker, cut(whys(r)), at));
+      const asked = await marketingTalkAsk(t, t.asker, async () => {
+        const got = await readCreative(o.read, state.creatives[n]!);
+        if (lost(got)) throw new Error("the reader of the ad gave no "
+          + "reading: its talk with the writer is not confirmed");
+        return got;
+      }, worded, o.now, async (x) => {
+        state.talks[i] = x;
+        await save();
+      });
+      const r = asked.got;
+      if (r === null) {
+        throw new Error(`talk ${t.id} is held: the reader of the ad gave `
+          + "no words of its own");
+      }
+      t = asked.talk;
+      t = !open(r).length
+        ? moved(marketingTalkConfirm(t, t.asker, whys(r), at))
+        : marketingTalkEvent(moved(marketingTalkAgain(t, t.asker,
+          openWords(r), at)), t.asker, points(r), at);
       state.talks[i] = t;
     }
     await save();
   }
 }
 
-/** The manager's ruling, then each side's act on it. */
+/** The manager's ruling, then each side's own word on it, through the
+ * engine's reader: a no goes back to the manager, who rules again, and
+ * after its rounds the talk holds with no seat called. The ad is redone
+ * once to each ruling before either side speaks of it. */
 async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
-  n: number) {
-  let t = state.talks[i]!;
-  const at = o.now(), history = t.turns!.map((x) =>
-    `${x.by} ${x.kind}: ${x.text}`).join("\n");
-  const seat = (role: string, question: string) => ownWords(async () => {
-    const r = await o.read({ role, question, material: history });
-    if (r.verdict === "failed") throw new Error("the talk on the ad got "
-      + "no answer: it is not confirmed");
-    return r;
-  }, (r) => r.why, "the seat on the ad's talk");
-  if (!t.turns!.some((x) => x.kind === "ruling")) {
-    const decided = await seat("You are the manager above the writer and the "
-      + "reader of a paid ad. Your ruling is final.", "May the ad as last "
-      + "written be shown to the client? Say clear to show it, stop to "
-      + "hold it, and why in one sentence.");
-    if (decided.verdict === "clear") (state.shown ??= []).push(t.id);
-    state.talks[i] = moved(marketingTalkRule(t, t.ruler!,
-      cut(decided.why), at));
-    return;
+  n: number, save: () => Promise<void>) {
+  const at = o.now(), t = state.talks[i]!;
+  const history = (x: MarketingTalk) => x.turns!.map((y) =>
+    `${y.by} ${y.kind}: ${y.text}`).join("\n");
+  // no answer is no words: the engine counts it and asks no more than it
+  // may
+  const seat = async (role: string, question: string, material: string) => {
+    const r = await o.read({ role, question, material });
+    return { clear: r.verdict === "clear",
+      words: r.verdict === "failed" ? "" : r.why };
+  };
+  const next = await marketingTalkUp(t, {
+    seen: async () => marketingJobSeen(o.env.host.ports.store, o.client,
+      o.order, said(state.creatives[n]!), undefined, await o.form(o.order)),
+    rule: marketingRuling(async (x, seen) => {
+      const got = await seat("You are the manager above the writer and the "
+        + "reader of a paid ad. Your ruling is final.", "May the ad as last "
+        + "written be shown to the client? Say clear to show it, stop to "
+        + "hold it, and why, in full.",
+      `${marketingSeenText(seen!)}\nThe talk:\n${history(x)}`);
+      return { stands: got.clear, words: got.words };
+    }),
+    have: async (who, x) => {
+      const ruling = `${x.id}#${x.turns!.filter((y) =>
+        y.kind === "ruling").length}`;
+      if (!state.redone?.includes(ruling)) {
+        state.creatives[n] = await rewrite(o, state.creatives[n]!,
+          `the manager ruled: ${x.answer}`);
+        (state.redone ??= []).push(ruling);
+        await save();
+      }
+      const got = await seat(who === x.to
+        ? "You write paid social ads and answered points on this one."
+        : "You read paid social ads and raised points on this one.",
+      who === x.to
+        ? "The manager has ruled. Say clear if you accept the ruling and "
+        + "work by it, stop if not, and in full what you now do."
+        : "The manager has ruled. Say clear if you have the ruling and "
+        + "accept it, stop if not, and in full what you now accept.",
+      `${history(x)}\nthe ad now: ${said(state.creatives[n]!)}`);
+      return { confirmed: got.clear, words: got.words };
+    },
+  }, () => at, async (x) => {
+    state.talks[i] = x;
+    await save();
+  });
+  if (next.state !== "confirmed") {
+    const who = marketingTalkWaits(next)[0]!;
+    throw new Error(`talk ${t.id} is not confirmed: ${who} has not accepted `
+      + `the ruling: ${next.turns!.filter((x) => x.by === who).at(-1)?.text}`);
   }
-  const has = (who: string) => t.turns!.some((x) => x.by === who
-    && x.kind === "confirm");
-  if (!has(t.to)) {
-    const c = await rewrite(o, state.creatives[n]!,
-      `the manager ruled: ${t.answer}`);
-    state.creatives[n] = c;
-    t = moved(marketingTalkConfirm(t, t.to, said(c), at));
-  } else {
-    const taken = await seat("You read paid social ads and raised points on "
-      + "this one.", "The manager has ruled. Say clear if you have the "
-      + "ruling and accept it, stop if not, and in one sentence what you "
-      + "now accept.");
-    if (taken.verdict !== "clear") {
-      throw new Error(`talk ${t.id} is not confirmed: the reader has not `
-        + `accepted the ruling: ${taken.why}`);
-    }
-    t = moved(marketingTalkConfirm(t, t.asker, cut(taken.why), at));
-  }
-  state.talks[i] = t;
 }
 
 /** Held: the claims gate does not pass it, or the manager ruled it
  * held. A ruling never lifts the claims gate. */
-export const talkHeld = (t: MarketingTalk | undefined, r: Read,
-  shown: readonly string[]) =>
+export const talkHeld = (t: MarketingTalk | undefined, r: Read) =>
   !r.readings.find((x) => x.criterion === GATE.key)?.clear
-  || (t?.ruler !== undefined && !shown.includes(t.id));
+  || (t?.ruler !== undefined && t.stands !== true);
 
 /** The writer's ads, each point of the reader talked out; a run lost on
  * the way is taken up from what was kept. */
@@ -158,14 +197,25 @@ export async function talkedAds(o: AdsTalkRun,
     const id = `${o.order}/ad/${c.id}`.slice(-120);
     let i = state.talks.findIndex((t) => t.id === id);
     if (i < 0) {
-      const open = points(await readCreative(o.read, c));
-      if (!open) continue;
-      i = state.talks.push(marketingTalkOpen({ id, client: o.client,
+      const first = await ownWords(() => readCreative(o.read, c),
+        (x) => open(x).length ? openWords(x) : "none", "the reader of the ad");
+      if (!open(first).length) continue;
+      const talk = marketingTalkOpen({ id, client: o.client,
         channel: "ad-reading", opener: READER, to: WRITER,
-        jobNumber: o.order, question: cut(open) }, o.now())) - 1;
+        jobNumber: o.order, question: open(first)[0]!.why }, o.now());
+      // the ad itself was handed over: a rewrite of it may be too
+      i = state.talks.push({ ...marketingTalkEvent(talk, READER,
+        points(first), o.now()), handed: true }) - 1;
       await save();
     }
-    await settle(o, state, i, n, save);
+    state.talks[i] = await marketingTalkReleased(
+      o.env.host.ports.store, o.client, state.talks[i]!);
+    await save();
+    await settle(o, state, i, n, save).catch(async (e: Error) => {
+      await marketingTalksHeldTold(o.env.host.ports.store, o.client,
+        [state.talks[i]!], `order ${o.order}, one ad`, o.now(), "ads");
+      throw e;
+    });
   }
   return state;
 }

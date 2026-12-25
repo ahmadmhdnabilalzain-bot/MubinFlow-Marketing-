@@ -224,7 +224,7 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
   async function refuse(client: string, job: string, st: SceneChatRecord,
     why: string): Promise<SceneAnswer> {
     await d.state.set(client, job, st);
-    return marketingRefuse("agent-refused", why.slice(0, 400));
+    return marketingRefuse("agent-refused", why);
   }
 
   /** The answer, or the notice that sends the agent round again. */

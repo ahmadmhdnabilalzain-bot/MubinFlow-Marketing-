@@ -5,6 +5,7 @@
 // metered by the usage gateway under `job`. No Gemini sits here. The
 // checker may read the whole study, so its limits are wider than a
 // council seat's.
+import { marketingModelNow } from "@payroll/contract/ruling";
 import { randomUUID } from "node:crypto";
 import { gatedCommand, withUsage } from "../../../tools/lib/usage.mjs";
 import { claudeUnits } from "../../../tools/lib/prompt-cache.mjs";
@@ -52,7 +53,8 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
     const r = await withUsage({ actions: actionsOf(a.phase),
       job: c.job, step: c.step, role: c.role,
       service: c.service },
-      () => gatedCommand({ provider: inner.vendor, model: inner.model,
+      () => gatedCommand({ provider: inner.vendor, model: marketingModelNow(
+        inner.model),
         stepKind: a.phase === "review" ? "review" : "make",
         estimateUsd: a.maxCostUsd ?? c.estimateOf?.(a)
           ?? c.estimateUsd }, async (k) => {

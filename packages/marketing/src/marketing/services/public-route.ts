@@ -108,7 +108,7 @@ const ROW = { what: "the client's own Meta link" };
 function said<T extends object>(r: MarketingAnswer<T, MarketingPublicCode>,
   lapse: string): MarketingAnswer<T, MarketingPublicCode> {
   if (!r.ok) return marketingRefuse(r.code, `${lapse}; ${r.message}`);
-  const row = { ...ROW, why: lapse.slice(0, 300) };
+  const row = { ...ROW, why: lapse };
   const x = r as unknown as { account?: { notRead: object[] };
     notRead?: object[] };
   if (x.account) return { ...r, account: { ...x.account,

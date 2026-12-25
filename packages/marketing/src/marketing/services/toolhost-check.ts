@@ -69,7 +69,7 @@ async function target(env: MarketingToolEnv, i: MarketingSiteCheckInput,
     const r = await h.resolvePreview(run.client, run.task.id, i.preview);
     if (!r.ok) return marketingToolNo(r.code === "not-yours"
       ? "other-client" : r.code === "not-ready" ? "not-ready"
-        : "no-such-document", r.message.slice(0, 300));
+        : "no-such-document", r.message);
     const base = new URL(r.baseUrl.replace(/\/?$/, "/"));
     if (!/^https?:$/.test(base.protocol)) {
       return marketingToolNo("internal", "the preview is not served");
@@ -137,7 +137,7 @@ async function keep(env: MarketingToolEnv, r: SiteCheckRun) {
       bytes: x.bytes, extension: x.extension });
     if (p.ok) return { width: x.width, ref: p.ref,
       ...(x.fromTop !== undefined ? { fromTop: x.fromTop } : {}) };
-    notes.push(`${x.width}px picture not kept: ${p.message.slice(0, 120)}`);
+    notes.push(`${x.width}px picture not kept: ${p.message}`);
     return null;
   };
   const pictures = (await Promise.all(r.pictures.map(put)))
@@ -161,7 +161,7 @@ async function settle(env: MarketingToolEnv, n: number, started: number) {
 function failed(e: unknown): MarketingToolAnswer {
   const name = (e as Error)?.name;
   const why = String((e as Error)?.message ?? "").split("\n")[0]!
-    .slice(0, 300);
+;
   return name === "CheckRefused" ? marketingToolNo("site-refused", why)
     : marketingToolNo("internal", `the check did not finish: ${why}`,
       "unavailable");

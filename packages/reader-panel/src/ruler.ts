@@ -1,17 +1,21 @@
 // The seats of a panel talk that goes up: the manager above both rules,
 // then each party says it has the ruling; each in its own pack, on the
 // panel's model session.
+import { marketingRuling } from "@payroll/contract/ruling";
+import { MARKETING_SAY_FULL } from "@payroll/contract";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
 import type {
-  MarketingTalk, MarketingTalkSeats,
+  MarketingTalk, MarketingTalkRuling, MarketingTalkSeats,
 } from "@payroll/engine/marketing";
 import type { ModelSession, RunLimits } from "@payroll/marketing-runner";
 import { ask } from "./ask";
 import { repoRoot } from "./repo-root";
 
-const Words = z.strictObject({ words: z.string().min(1) });
+// no `stands`: the engine asks once more, then holds the talk
+const Ruling = z.strictObject({ stands: z.boolean().optional(),
+  words: z.string().min(1) });
 // empty words file nothing: the engine asks again
 const Have = z.strictObject({ confirmed: z.boolean(), words: z.string() });
 const LIMITS: RunLimits = {
@@ -35,11 +39,17 @@ export function panelRuler(session: ModelSession, model: string,
     return r.value;
   };
   return {
-    rule: async (t) => (await call(t.ruler!, "A reader and the writer did "
-      + "not agree on a piece; it stays held. Say in two sentences what "
-      + "happens to it.", t, Words)).words,
+    rule: marketingRuling(async (t) => {
+      const { stands, words } = await call(t.ruler!, "A reader and the "
+        + "writer did not agree on a piece. Rule in two sentences in "
+        + "words. Set stands to true where the piece goes on as it is, or "
+        + "false where the writer must change it as you say.", t, Ruling);
+      // without the flag the engine reads it as no ruling, and holds
+      return { stands, words } as MarketingTalkRuling;
+    }),
     have: (who, t) => call(who, "Your manager has ruled and the ruling is "
       + "final. Set confirmed to true only if you have it and accept it, "
-      + "and say in one line in words what you now do.", t, Have),
+      + "and say in words what you now do, or your question about the "
+      + `ruling. ${MARKETING_SAY_FULL}`, t, Have),
   };
 }

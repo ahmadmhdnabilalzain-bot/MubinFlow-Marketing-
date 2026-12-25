@@ -26,7 +26,7 @@ function jobOf(u: Unit): FinishJob {
   if (u.state === "failed" || u.state === "held") {
     return { ...p.job, state: "failed", message: String(u.state === "held"
       ? u.heldReason : u.lastCause ?? "the act did not finish")
-      .slice(0, 300) };
+ };
   }
   return { ...p.job, state: "running" };
 }

@@ -66,16 +66,15 @@ function metered(job: string, agent: string, m: MarketingCouncilMember,
       ?? 0.35 });
 }
 
-/** The three seats of a council for a job. Throws if one is cheap. */
-export function marketingCouncilMembers(job: string,
-  c: MarketingCouncilSeatsConfig): MarketingCouncilMember[] {
+/** Builds one Claude seat of a job's council. */
+function claudeSeat(job: string, c: MarketingCouncilSeatsConfig) {
   const dir = c.dir;
   if (dir !== undefined) {
     fs.mkdirSync(path.join(dir, "agent-events"), { recursive: true });
   }
   // every call of a seat, the refill rounds too, is metered (LEDGER 4la)
   // under the job, the step `council` and the seat's agent as its role
-  const claude = (agent: string) =>
+  return (agent: string) =>
     metered(job, agent, marketingClaudeCouncilMember({
     id: agent, agent: agent as never, model: modelOf(c.root, agent),
     root: c.root,
@@ -88,8 +87,20 @@ export function marketingCouncilMembers(job: string,
         e.kind === "start" ? { ...e, system: `[${e.system.length} chars: `
           + "the agent file]" } : e)}\n`) }) }),
     c.service);
+}
+
+/** The managing director's own seat: it rules where a seat of the
+ * council and the chair cannot agree. */
+export function marketingCouncilDirector(job: string,
+  c: MarketingCouncilSeatsConfig): MarketingCouncilMember {
+  return filed(claudeSeat(job, c)("managing-director"), c.dir);
+}
+
+/** The three seats of a council for a job. Throws if one is cheap. */
+export function marketingCouncilMembers(job: string,
+  c: MarketingCouncilSeatsConfig): MarketingCouncilMember[] {
   const seats = ["creative-director", "marketing-strategist",
-    "web-developer"].map(claude);
+    "web-developer"].map(claudeSeat(job, c));
   marketingCheckCouncilSeats(seats);
-  return seats.map((m) => filed(m, dir));
+  return seats.map((m) => filed(m, c.dir));
 }

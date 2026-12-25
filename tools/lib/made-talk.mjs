@@ -48,7 +48,7 @@ function ruledRemake(ctx, make, seats, reviewer) {
     if (!make.unread()) {
       if (!make.left()) return { nothing: true };
       try {
-        await make.again(`The ruling, which you follow: ${order}`);
+        await make.rebuy(`The ruling, which you follow: ${order}`);
       } catch (e) {
         return { nothing: true, why: e.message };
       }
@@ -62,8 +62,8 @@ function ruledRemake(ctx, make, seats, reviewer) {
 }
 
 /** `seats`: { say(seat, step, task, files), mend(plan, faults) }.
- * `make`: { left(), unread(), read(faults), made(), sheet(), again(points) }:
- * `again` buys a new version where one is left: { words, bought }, or null;
+ * `make`: { left(), unread(), read(faults), made(), sheet(), rebuy(points) }:
+ * `rebuy` buys a new version where one is left: { words, bought }, or null;
  * `unread()` stays true, over runs, until `read` files the judge's verdict. */
 export async function madeTalk(ctx, faults, make, seats) {
   const talks = ctx.record.talks;
@@ -71,7 +71,7 @@ export async function madeTalk(ctx, faults, make, seats) {
   const had = talks.find((t) => t.id === id);
   if (had && !unsettled(had)) return had;
   const { maker, reviewer } = seatsOf(ctx);
-  const put = (who, step, task, read) => spoken(
+  const ask = (who, step, task, read) => spoken(
     (words) => seats.say(who, step, words), task, read);
   const read = (t) => spoken((words) => seats.say(reviewer, 'confirm',
     words, make.made().files), `${make.sheet()}\n\n--- the talk ---\n${
@@ -80,22 +80,23 @@ export async function madeTalk(ctx, faults, make, seats) {
     return v;
   });
   const again = async (points) => {
-    const got = await make.again(points);
+    const got = await make.rebuy(points);
     if (got?.words) return got.words;
     const what = got?.bought ? AGAIN : got ? SAME : SPENT;
-    return put(maker, 'ack', `--- the judge holds ---\n${points}\n\n${what}`);
+    return ask(maker, 'ack', `--- the judge holds ---\n${points}\n\n${what}`);
   };
   const act = ruledRemake(ctx, make, seats, reviewer);
   return settle(talks, {
     id, channel: 'make-judge', opener: reviewer, answerer: maker,
+    material: () => ({ text: make.sheet(), files: make.made().files ?? [] }),
     // a talk taken up keeps its question: a made thing not yet read has none
     about: had?.question ?? faults.map((f) => f.what).join('; '),
     read, again,
-    rule: (t) => put(t.ruler, 'rule', ruling(t.ruler,
+    rule: (t) => ask(t.ruler, 'rule', ruling(t.ruler,
       `${TALK_FORM.rule}${RULED}${make.left() ? ONCE_MORE : NONE}\n\n`
       + `--- the talk ---\n${said(t)}`),
     (reply) => reply),
-    have: (who, t) => put(who, who === reviewer ? 'have' : 'ack',
+    have: (who, t) => ask(who, who === reviewer ? 'have' : 'ack',
       `--- the ruling ---\n${t.answer}`),
     save: seats.save, act,
   });

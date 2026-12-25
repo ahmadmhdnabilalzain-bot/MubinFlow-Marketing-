@@ -73,8 +73,11 @@ test('planted: under 90 after the ruled rework: to our team', async (t) => {
   const rows = JSON.parse(fs.readFileSync(ctx.file)).approvals;
   assert.deepEqual(rows.map((r) => [r.kind, r.to]),
     [['held', 'account-manager']]);
-  assert.deepEqual(d.calls.map((c) => c.name).slice(3),
-    [...RULED, 'review']);
+  // the reviewer's no sends the free rework back; after two noes the
+  // manager answers once more, one rework follows, and no more
+  assert.deepEqual(d.calls.map((c) => c.name).slice(3), [...RULED,
+    'review', 'adjust', 'review', 'rule', 'have', 'have', 'adjust',
+    'review']);
 });
 
 test('planted: the ruled rework passes and the plan goes on', async (t) => {

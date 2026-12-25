@@ -105,7 +105,7 @@ async function shaped(env: MarketingToolEnv, tx: MarketingStoreOps,
     if ((fils(t.contentForPeriod) < fils(c) || fils(boost) < fils(o))
       && !t.unspent) {
       return `the ${t.tier} tier is under the sums the client entered: `
-        + "say in one line what is left unspent";
+        + "say what is left unspent";
     }
   }
   return null;
@@ -292,7 +292,7 @@ async function offersHeld(env: MarketingToolEnv, tx: MarketingStoreOps,
   for (const text of texts) {
     const hold = marketingOffersHold({ text, today: day.date,
       ...(offer ? { offer } : {}) });
-    if (hold !== null) return `the piece "${text.slice(0, 60)}" reads as `
+    if (hold !== null) return `the piece "${text}" reads as `
       + `an offer the client has not entered: ${hold} Take the offer, `
       + "its terms and its end date from the client; make up none";
   }

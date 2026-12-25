@@ -2,6 +2,7 @@
 // take, the maker's next take, and only the judge's own reading of it
 // confirms. Three refusals go to the manager above both; the ruling never
 // shows a refused take.
+import { takeWork } from './ruling-case.mjs';
 import { ruledText, waits } from './talk-state.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -95,9 +96,13 @@ export function peopleTalks({ job, dir, ask }) {
       || await judgeLine(verdict);
     return { settled: false, words };
   };
+  const takes = new Map();
   const spec = (id, about, refusal = store.talks.find((t) => t.id === id)
     ?.work?.refusal) => ({ id, channel: 'people-judge', opener: JUDGE,
     answerer: MAKER, about, save: store.save,
+    // the take as read in this run; after a restart its verdicts are all
+    material: () => takes.get(id.split('#')[0]) ?? 'No take was read in '
+      + 'this run: the talk holds the verdicts on it.',
     ...(refusal === 'taste' ? doorSeats(door, TASTE) : seats),
     // the class of the last no is kept on the talk's record
     ...(refusal && { work: () => ({ refusal }) }) });
@@ -164,6 +169,7 @@ export function peopleTalks({ job, dir, ask }) {
       const version = hash(bytes);
       const base = idOf(key);
       const tag = versionTag(version);
+      takes.set(base, takeWork(`${tag} the take judged last`, bytes));
       let { id, open } = talkFor(store.talks, base, version);
       const due = talksUnder(store.talks, base).at(-1);
       if (ordered(due)) {

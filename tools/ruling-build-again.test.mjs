@@ -11,6 +11,8 @@ import { fileSha } from './lib/build-folder.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { dropper } from './lib/drop-testkit.mjs';
+import { deciding } from './lib/ruling-model.mjs';
+import { ruledTask } from './lib/ruling-case.mjs';
 
 const RULING = 'Lift the headline above the picture.';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -52,6 +54,8 @@ function world(plan, may = () => {}) {
       finished: `r${asked.length}` }],
     doc: { envelope: { version: 1 }, body: {} } };
   };
+  // what the manager is sent: the door adds the work to a decision
+  const ruledOnWork = [];
   const flow = { main: async ([, at, rec]) => fs.writeFileSync(at,
     JSON.stringify({ ...read(at),
       records: [...read(at).records, read(rec)] })) };
@@ -59,12 +63,13 @@ function world(plan, may = () => {}) {
     flow, maker: withMaker ? maker : undefined, deps: { jobsRoot: dir,
       ask: async (q) => {
         may(q.step);
+        if (deciding()) ruledOnWork.push(ruledTask(q.task));
         return { model: 'claude-opus-5-6', costUsd: 0, text: said(q) };
       }, loop: config(false),
       capture: (from, to) => put(to, 'shot') } });
   const rows = () => (read(file).approvals ?? []).filter((r) =>
     r.kind === 'held');
-  return { step, asked, rows };
+  return { step, asked, rows, ruledOnWork };
 }
 
 test('the same page again: the builder gets the ruling and builds once more',
@@ -137,3 +142,10 @@ for (const [name, plan, first] of [['the same page', ['same', 'new'], true],
     assert.deepEqual(bad, []);
   });
 }
+
+test('the manager who rules on a build is sent the built page', async () => {
+  const w = world(['same', 'new']);
+  await w.step();
+  assert.match(w.ruledOnWork[0], /the work as it stands/);
+  assert.match(w.ruledOnWork[0], /index\.html:\n<h1>build 1<\/h1>/);
+});

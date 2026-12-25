@@ -22,7 +22,8 @@ const ports: SearchPorts = {
     level: "high", owner: "seo-specialist", count: 2, evidence: ev }] : []),
   approve: async (_s, seat) => ({ seat, verdict: "approved", at: "",
     notes: [] }),
-  store: async () => undefined };
+  store: async () => undefined,
+  seen: async (_o, work) => ({ brief: "b", client: "c", work }) };
 
 async function rig() {
   const records = memoryRecords();

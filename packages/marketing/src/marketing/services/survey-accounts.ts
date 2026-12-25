@@ -45,7 +45,7 @@ const NAME_END = / [(•|–-] |\s+\(@/;
 function textOf(r: MarketingPageRead, handle: string) {
   const name = (r.title.split(NAME_END)[0] ?? "").trim();
   const bio = r.description.replace(COUNTS_LEAD, "").trim();
-  return { name: name === "" ? handle : name, bio: bio.slice(0, 400) };
+  return { name: name === "" ? handle : name, bio: bio };
 }
 
 /** What a profile's public page shows, as a record. A page that asked
@@ -59,7 +59,7 @@ r: MarketingPageRead | string): MarketingProfileReading {
   const none = { ...base, visible: false, name: "", bio: "", counts: [],
     latest: [], linkInBio: null };
   if (typeof r === "string") return { ...none, note: MARKETING_NOT_VISIBLE
-    + ` (${r.slice(0, 120)})` };
+    + ` (${r})` };
   const counts = marketingCountsIn(`${r.description} ${r.title}`);
   const latest = r.posts.slice(0, 12).map((p) => ({
     kind: marketingPostKindOf(p.address) ?? "post",

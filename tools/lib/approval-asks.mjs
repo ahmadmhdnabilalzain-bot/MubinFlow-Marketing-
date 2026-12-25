@@ -17,7 +17,7 @@ export class Unclear extends Error {
 
 const said = (a) => Boolean((a.reasons ?? []).join('').trim());
 
-async function clearly(run, input, clear) {
+export async function clearly(run, input, clear) {
   for (let n = 1; n <= ASKINGS; n += 1) {
     const a = await run.ask(n === 1 ? input : { ...input, unclear: true });
     if (clear(a)) return a;
@@ -36,8 +36,9 @@ export const askConsult = (run, seat, want) => clearly(run, {
 
 /** One reading. A consult's words are its question; a seat that turns from
  * one colleague to another says why it has what it needs. */
-export const askReview = (run, seat) => clearly(run, { kind: 'review', seat,
-  artifact: run.artifact, positions: run.records, consults: run.consults },
+export const askReview = (run, seat, more) => clearly(run, { kind: 'review',
+  seat, artifact: run.artifact, positions: run.records,
+  consults: run.consults, ...more },
 (r) => {
   if (!VERDICTS.includes(r.verdict)) {
     throw new Error(`approval: verdict "${r.verdict}" is not allowed`);

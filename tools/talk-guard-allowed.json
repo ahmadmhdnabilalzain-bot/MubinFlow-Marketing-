@@ -16,9 +16,6 @@
     "file": "tools/lib/app-look/order.mjs",
     "line": "talks: [], done: true,",
     "reason": "a default on a new record; the talks of rec replace it" },
-  { "file": "tools/lib/contact-talk.mjs",
-    "line": "again: async (_, t) => (t.turns.some((x) => x.text",
-    "reason": "an event the code states: the build was made again" },
   {
     "file": "tools/lib/website-makers.mjs",
     "line": "findings: 0, points: [], talks: [], returns: 0,",
@@ -44,15 +41,15 @@
     "reason": "a new council record: the command refuses where one is filed" },
   {
     "file": "tools/lib/open-talk.mjs",
-    "line": "await settle(list, { ...spec(t, talk), save });",
-    "reason": "settle() carries the ruling out itself, by act or again." },
+    "line": "await settle(list, { ...spec(t, talk, list), save });",
+    "reason": "Only seats' returns are filed; list[0].stands is read next." },
   {
     "file": "tools/lib/open-talk.mjs",
     "line": "again: (words, x) => colleague(t, x.to,",
     "reason": "The reply is the turn; the literal instructs." },
   {
     "file": "tools/lib/read-back-talk.mjs",
-    "line": "await seatTalk(state.talks, { id,",
+    "line": "await seatTalk(state.talks, { id: open?.id ?? fresh,",
     "reason": "settle() carries the ruling out itself, by act or again." },
   {
     "file": "tools/lib/site-arabic-confirm.mjs",
@@ -63,23 +60,6 @@
     "line": "round: 1, done: true, talks: [],",
     "reason":
       "a new record of the client's typed word; no talk is held on it" },
-  {
-    "file": "tools/lib/social-direct.mjs",
-    "line": "await received(talksOf(c, o).talks, { channel: 'direction',",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
-    "file": "tools/lib/social-direct.mjs",
-    "line": "await received(talks, {",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
-    "file": "tools/lib/social-directions.mjs",
-    "line": "await received(talks, {",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
-    "file": "tools/lib/made-talk.mjs",
-    "line": "about: faults.map((f) => f.what).join('; '), read, again,",
-    "reason":
-      "again files the maker's own reply; its literals are the task sent" },
   {
     "file": "packages/worker-service/src/ads-talk.ts",
     "line":
@@ -95,5 +75,14 @@
     "file": "packages/host-prod/src/team-decide.ts",
     "line": "await runTeamTalks(d, queue);",
     "reason":
-      "Returns nothing; team-talk acts on rulings (team-decide.test)." }
-]
+      "Returns nothing; team-talk acts on rulings (team-decide.test)." },
+  {
+    "file": "packages/host-prod/src/team-talk.ts",
+    "line": "await marketingTeamTalkRun(d.store, client,",
+    "reason":
+      "talks-d reads it: actedOn, else held and told (talk-rounds-d)" },
+  {
+    "file": "packages/host-prod/src/team-decide.ts",
+    "line": "await runTeamTalks(d, queue);",
+    "reason":
+      "talks-d reads it: actedOn, else held and told (talk-rounds-d)" } ]

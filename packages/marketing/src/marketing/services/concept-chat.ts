@@ -73,7 +73,7 @@ function judge(t: MarketingConceptAgentTurn,
   const say = marketingWords(t.say);
   if (say === "") return "say is empty";
   if (t.request !== undefined) {
-    const change = marketingChatClean(t.request.change, MAX_CHANGE + 1);
+    const change = marketingChatClean(t.request.change);
     if (change === "" || change.length > MAX_CHANGE) {
       return `the change is 1 to ${MAX_CHANGE} characters`;
     }
@@ -173,7 +173,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       notice }).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
       if (t instanceof Error) {
-        notice = `the agent failed: ${t.message}`.slice(0, 400);
+        notice = `the agent failed: ${t.message}`;
         break;
       }
       const j = judge(t, st.pending, ctx.concepts, ctx.lockedTo);
@@ -181,7 +181,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       return conclude(st, version, t, by, at, marketingSaidFor(words));
     }
     const held: MarketingConceptChat = { ...st,
-      notice: (notice ?? "no turn").slice(0, 1200) };
+      notice: (notice ?? "no turn") };
     const w = await save(held, version);
     return w ?? marketingRefuse("agent-refused", held.notice ?? "");
   }
@@ -203,7 +203,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       delete (next as { pending?: unknown }).pending;
     } else if (t.request !== undefined) {
       next.pending = { concept: t.request.concept, at,
-        change: marketingChatClean(t.request.change, MAX_CHANGE) };
+        change: marketingChatClean(t.request.change) };
     }
     const w = await save(next, version);
     return w ?? marketingOk({ say, ...(n ? { adjustment: n } : {}) });

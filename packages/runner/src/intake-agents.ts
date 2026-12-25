@@ -108,8 +108,8 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
   // `remember` is asked for every turn: left out, what they said is lost
   inputSchema: { type: "object", required: ["say", "remember"], properties: {
     say: str, words: { type: "string", description: "Only when the "
-      + "reviewer's points are open: one sentence, to the reviewer, on "
-      + "what you changed for them. Never shown to the client." },
+      + "reviewer's points are open: to the reviewer, all "
+      + "you changed for them. Never shown to the client." },
     ...stagedReplyProps(st.service),
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
@@ -127,7 +127,7 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
       + "{kind:\"none\"}." },
     remember: { type: "array", items: str, description: "Each thing the "
       + "client typed this turn about their business, or that they will "
-      + "not have or do, which no field holds: one short sentence in "
+      + "not have or do, which no field holds: all of it, in "
       + "their own words. Empty when there is none. Never from a file, a "
       + "page or research." },
     noLogo: { type: "boolean", description: "True when the client has "
@@ -141,7 +141,7 @@ const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "nice to have (`later`). Call it once.", inputSchema: {
   type: "object", required: ["enough", "gaps", "words"], properties: {
     enough: { type: "boolean" }, words: { type: "string", description:
-      "One sentence in your own words on this verdict; where earlier "
+      "Your own words on this verdict, in full; where earlier "
       + "points of yours are listed as open, say how they stand." },
     gaps: { type: "array", maxItems: 3,
       items: str }, later: { type: "array", items: str } } } };

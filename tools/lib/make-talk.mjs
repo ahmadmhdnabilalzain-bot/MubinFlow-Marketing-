@@ -4,6 +4,7 @@
 // returned it reads it once and says settled or what is still open; after
 // three rounds the manager above both rules, and both confirm having it.
 import { createHash } from 'node:crypto';
+import { fileWork } from './ruling-case.mjs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
@@ -85,6 +86,8 @@ function actOf(c) {
 }
 
 const spec = (c, id) => ({ id, channel: 'make-return', opener: c.signer,
+  material: () => fileWork(`the document ${c.artifact}`, path.join(
+    dirOf(c.deps.file), 'docs', `${c.artifact}.json`)),
   answerer: c.maker, save: c.file.save, ...upSeats(seatsOf(c), RULE),
   // the maker's mended document is handed over, not spoken
   handedOver: true,
@@ -178,8 +181,9 @@ async function spent(c) {
   for (const t of [...talks]) {
     if (!t.id.startsWith(`${c.artifact}/sign-off/`)
       || (t.state === 'confirmed' && !waiting(t))) continue;
+    // no run is left: a ruling here stops the work, it buys no remake
     const done = await settle(talks, { ...spec({ ...c, signer: t.asker },
-      t.id), about: t.question, spent: true });
+      t.id), about: t.question, spent: true, act: null });
     if (rejected(done)) why ??= heldByRuling(c.artifact, done);
     if (t.asker === c.signer) ruler = done.ruler;
   }

@@ -62,6 +62,9 @@ test('a product name typed as words is written as its slot', async () => {
 
 /** A reader that faults "modules" until the card no longer says it. */
 const reader = (asked) => async (q) => {
+  if (/^Talk\./.test(q.system)) {
+    return { model: q.model, text: ruleSeat(q, 'It stands now.') };
+  }
   if (!/^Rule read/.test(q.system)) {
     asked.push(q);
     const card = JSON.parse(/\{[\s\S]*?\n?\}(?=\n\n## What)/.exec(

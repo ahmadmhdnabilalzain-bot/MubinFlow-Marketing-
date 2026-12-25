@@ -50,7 +50,7 @@ export function httpsMailTransport(env: Env, fetcher: Fetch = fetch):
       return { ok: true, providerId: id ? String(id) : "accepted" };
     } catch (x) {
       return { ok: false, error: `no answer: ${String((x as Error)
-        ?.message ?? x).slice(0, 120)}` };
+        ?.message ?? x)}` };
     }
   } } };
 }
@@ -89,7 +89,7 @@ export function microsoftTransport(env: Env, fetcher: Fetch = fetch):
         ?? "accepted" };
     } catch (x) {
       return { ok: false, error: `no answer: ${String((x as Error)
-        ?.message ?? x).slice(0, 120)}` };
+        ?.message ?? x)}` };
     }
   } } };
 }

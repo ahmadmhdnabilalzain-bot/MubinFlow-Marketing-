@@ -5530,12 +5530,14 @@ The owner's words are in
   and which on Sonnet, and on the lead's advice to move the Marketing
   Strategist and the Quality Reviewer: "Yes do the switch to opus"; on the
   Film Editor: "doesnt the film editor requires much better visuals handling
-  and thats why opus?"
+  and thats why opus?" Later, on the account manager, the operations manager
+  and the performance lead using Opus only when they decide between two
+  agents, or staying on Sonnet: "Opus for decisions".
   Rule: eight agents run on Opus 5.6: the managing director, client
   onboarding, the creative director, the graphic designer, the generation
   specialist, the film editor, the marketing strategist and the quality
-  reviewer. The other fifteen run on Sonnet 5.6, the account manager with
-  them (5bn).
+  reviewer. The other fifteen run on Sonnet 5.6; a manager among them
+  decides between two agents on Opus.
 - **5di** (2026-12-25) Owner, shown every service with its parts and tasks:
   "Letterhead, presentation need to be added to service 2"; "We dont do
   email marketing"; then "Anything apart from the agreed services after
@@ -5548,6 +5550,9 @@ The owner's words are in
   Owner, same day, on the lead's advice to keep the Conversion Specialist
   for checking that every website page leads visitors to contact or buy:
   "Fine keep him".
+  Owner, same day, on the knowledge pages outside the five services: "Who
+  told you to work on knowledge? I gave you 4 tasks only"; then, asked
+  whether they stay out: "No we dont do email campaigns, not billboards".
 - **5dj** (2026-12-25) Owner: "Social media packages will become 12 and 24
   a month".
   Rule: package 1 is 12 pieces a month and package 2 is 24. The lead's mix
@@ -5573,3 +5578,187 @@ The owner's words are in
   deleted; a test over the whole list fails when one has none. The three
   tasks before it are merged once their proof has passed on that version,
   and the same proof is run again on main.
+- **5dm** (2026-12-25) Owner, on the lead's proposal to clear old reports,
+  studies and unused tools out of the code: "Yea task 5 will be clean up.
+  Just dont delete apps screenshots you did already for my products and the
+  53 website study as well. Anything else is fine to be removed".
+  Rule: the fifth task's start is set by 5do.
+  Two things are never deleted by it: the screenshots of the owner's two
+  other products (Insurance Brokers, Projects) and the study of the 53
+  websites, its list, guides and recordings. What the program, its agents
+  and its tests use stays because it is used, not because it is old.
+- **5dn** (2026-12-25) Owner, on 14 failing walk-throughs of the app in the
+  whole check: "the previous walkthroughs, they were already having a lot of
+  issues, so I don't think they are really a good references"; "The previous
+  walkthroughs were not correct"; after the agents, the loops and the
+  clean-up "we can really do a small test one by one for everything", "you
+  will prove to me that the whole workflow for that exact task that we will
+  do, how it's running", "we'll fix them on point, and then clear the log,
+  and then redo the same test again to prove that it didn't happen again".
+  Rule: no old run, its output or its walk-through is proof or an example of
+  what is right. After the fifth task the owner directs one small test at a
+  time: its whole workflow is shown, only what failed is mended, the log is
+  cleared and the same test is run again; then the next one.
+- **5do** (2026-12-25) Owner, while the first three tasks were being joined:
+  "can the clean up run in parallel since you are already facing it so that
+  on spot you delete stuff?" Asked whether the files of their own website
+  order, with concept 1 and its pictures, stay or go: "Delete them too";
+  "you will delete them with their log cause it was a mess. i dont want any
+  messy stuff to remain in code"; "also the pictures they generated earlier
+  for that decoration service and the tea they need to be deleted with their
+  log"; "all previous failing tests prior starting the new 4 tasks we did
+  need to be deleted"; "you have to prove to me after the clean up that none
+  of what i asked for is still in code"; on which screenshots stay: "I meant
+  the insurance brokers and the projects ... no point of spending again".
+  Rule: the clean-up of 5dm runs beside the first three tasks, on branches of
+  its own, on files those tasks do not change; it joins after they are on
+  main. What the three tasks change is cleaned when they are joined. A test
+  holds the two kept things before anything is deleted. The own website
+  order goes as well. Kept screenshots: Insurance Brokers and Projects; those
+  of Marketing go. Every
+  trial made before 25 December goes with its log: its order, pictures,
+  runs, reports and old walk-through. What was paid stays only in `spend/`.
+  The proof is one search of every file for each thing named, by path, by
+  word and by the picture's own content, before and after, and on main.
+- **5dp** (2026-12-25) Owner, on what could stop an order after three rounds:
+  "a staff cannot disagree with his manager"; the managers "already got the
+  whole picture about the brief and the chat history"; a manager's long reply
+  "has to be delivered as it is. It cannot be just summarized or limited";
+  "you need to put blockers where he cannot end the conversation with the
+  client unless he is 100% sure that all what is needed has been taken"; a
+  client who will share it later: "the conversation is saved and it's on
+  hold ... Otherwise, we cannot proceed with the order"; "There's nothing
+  called no usable answer"; missing skill "will be solved later on in the
+  knowledge pool". Later the same day: "you need to come up with a list of
+  requirements ... that need to be in every conversation, so that no single
+  conversation goes in without those"; a manager "has to mention exactly
+  what needs to be changed and how the agent will need to do it"; "You have
+  to generalize how conversations move between agents".
+  Rule: words between agents are never cut or asked to be short. A manager
+  who decides is shown the client's brief, the client's own words, the work
+  and the whole talk. An agent does not refuse a manager's decision; it may
+  only ask what is unclear, and the manager answers in full. Nothing a later
+  step needs from the client may be missing when payment is asked: the order
+  is on hold, the chat is saved, and the agent says what to come back with.
+  No agent takes an answer for the client. The counts of rounds stay only as
+  the last safety. Every stop without a real reason is a fault to mend. Each
+  kind of message holds a fixed list of points, so the other side can act
+  on it alone; a vague one goes back.
+- **5dq** (2026-12-25) Owner, asked whether accounts are connected before or
+  after payment: "Of course, we will not connect to the client unless he
+  paid." On the first chat: "What would be all the required information that
+  has to be collected for each service from the client through the
+  conversation that would guarantee no further questions later?"; "Literally
+  every possible scenario"; "those are not the questions of just yes and
+  no"; "we cannot discover something new after we have taken the payment";
+  "we have a browser that should be built in the code, which the agent who
+  is doing the intake can use"; "So the agent will take that full study";
+  what is missing is asked "one after the other"; "he confirms that he
+  collected it fully, 100%. That's the time only when he can ask for the
+  payment. And this should be applicable for every service". Later that day,
+  of a client who just opened a company and has no website: "this guy brief
+  will be much longer than normal guys because he doesn't have a website. So
+  he will literally need to explain everything for us"; "he will have to
+  actually ask so many questions for us to understand every aspect of his
+  business and then accordingly build the website correctly". And on the
+  order of services, as in 4lu: "if he doesn't have a logo, then we can't
+  design the website directly"; "you can proceed with the other service
+  first, design the logo and the business kit"; "Once you have those done,
+  then we will start with the website, because this is the logical workflow".
+  Rule: each service has one full checklist. The agent studies the website,
+  social pages and listings with its own browser, shows what it understood,
+  then asks only what is missing; with no website it asks everything. A
+  line closes on a fact the client confirmed, not on a bare yes. Payment is
+  asked only when every line is closed. Accounts are connected after
+  payment; before it the client names them, who holds them, and agrees.
+- **5dr** (2026-12-25) Owner, while 5dq was being written: "you will have to
+  apply it 100% in code after you inspect what is there. And whatever that
+  is not aligning with what I'm saying has to be removed totally, because I
+  don't want to end up with mix-up stuff"; "this rule applies for whatever
+  we are doing now. Since we started those 3 tasks all the way in this
+  conversation till this moment and going forward"; "I don't want you
+  later, when we are doing a test on something, you tell me, oh, the agent
+  mixed up with something old we did." Then: "you can't tell me that, we did
+  this quick skim for the code. That's why we didn't notice"; "If skimming
+  doesn't solve your problem, find a solution to solve it"; "our code is
+  extremely huge and it's full of mistakes and wrong workflows ... When we
+  have a clean structure, I'm 100% sure things will move extremely quick."
+  Rule: an order of the owner is applied in three steps: inspect what is in
+  the code, put the new thing in whole, and remove everything that goes
+  against it (code, prompts, guides, templates, tests, settings, briefs).
+  For each order since the three tasks began, one row names the old thing,
+  how it is searched for, and a test that fails if it comes back. Work is
+  not done while such a row is missing or finds anything. A file no
+  service uses goes; every other file is read whole, by record.
+- **5ds** (2026-12-25) Owner: "It's not only you do it, you have to confirm
+  and prove it to me"; "You have to prepare it like a sort of a checklist
+  and confirm to me that every step of it was done and proved in the code
+  and nothing goes against it"; "otherwise, now I don't know if you're doing
+  what I'm saying or you're just reading my messages and moving forward";
+  "everything that I asked in a checklist: confirmed, passed, tested,
+  nothing goes against it, merged, green, everything." Later: "I ask you
+  any question from what I said in the ledger, and you give me something
+  opposite, that's a disaster"; that a conversation stopped "because there
+  was a limit on the conversation ... While you know that I already briefed
+  you that this should not happen ... that's not acceptable at all". Then:
+  "show me the checklist of the all the stuff i mentioned so far since we
+  started the 4 tasks. and i need a live update to it every 30 mins".
+  Rule: every order of the owner is written point by point in
+  `docs/owner-orders.md` the moment it comes. A point is confirmed only when
+  the lead has seen it in the code, run its test, searched for anything
+  against it and found it on main with green checks. The owner is given the
+  list with what is confirmed and what is not. No test the owner directs
+  is run before all these points pass again. No limit ends a conversation.
+- **5dt** (2026-12-25) Owner: "Part of the cleanup would be also a
+  confirmation that there isn't a single agent or anywhere in the code where
+  those agents are linked to the old pool. So the old pool is gone totally.
+  We took what we need from it and the rest is done. So we don't delete it
+  now yet, but there shouldn't be any agent connected to it now. It's not a
+  reliable source"; "it's not like optional, they can connect or no, it's
+  100% no".
+  Rule: no agent, prompt, tool or step reads the old knowledge pool
+  (`skills/`, its index and every copy). There is no switch and no way back
+  to it. Its files stay until the owner says delete.
+- **5du** (2026-12-25) Owner, sending an own paper on the 23 positions: "is
+  this document applied with us, or what we have is better?"; "If there's
+  anything useful from it, maybe we can use it"; "I'm gonna leave that to you
+  totally to decide if it's useful or not, and edit stuff on it if you want,
+  do whatever, because I'm relying on you".
+  Then: "I don't want you to blindly just inject what I shared"; "you put us
+  in an area where we will be in endless bugs loops. So make sure you're
+  checking properly and taking proper decisions".
+  Rule: nothing of that paper enters an agent before each line is compared
+  with what the agent already has, its real steps and the owner's rules. A
+  line goes in only where it fills a proved gap, for one agent at a time, in
+  that service's small test, and comes out again if the work is not better.
+- **5dv** (2026-12-25) Owner: "One of the questions that we should add into
+  the client is actually providing a reference ... it's not mandatory. Like
+  if he shares it, that's good, makes our job easier. If he doesn't, then we
+  have to improvise"; "we don't copy what those references do exactly. We
+  upgrade them"; "The same applies for social media"; "So this applies to any
+  service. It's optional, not mandatory, but the agent has to ask it".
+  Rule: in every service the agent always asks for examples the client likes
+  (sites, accounts, logos, ads; a name is enough). No answer never holds the
+  order: we make our own direction. A given one is looked at, talked through
+  with the client, and reaches the makers and the judge: never copied, our
+  work goes above it.
+  Then: "All your questions and checklists or whatever are a must"; if the
+  client "in advance ... mentioned an answer for something in the checklist,
+  then it's already triggered"; "he gave a partial answer, then it goes
+  deeper in the questions"; "It's not like the agent will pick and choose".
+  Rule: every line that applies is closed before payment, whoever raised it
+  and whenever. A line answered early is not asked again. A partial answer
+  keeps it open and is followed up until it is whole, however often.
+- **5dw** (2026-12-25) Owner: "the payment will be done once the full
+  checklist is covered"; "the concepts won't be shared unless the client
+  pays, because I'm thinking now the concepts actually involves a lot of AI
+  calls"; "we will collect all the information needed, and then we will tell
+  him here's the payment link. He pays, great, we start with concepts,
+  whatever, and it carries on". It repeats 4re, for every service.
+  Rule: before payment only the first chat, its own study and the brief run.
+  No concept, strategy, calendar, picture or other work starts, in any
+  service, until that order is paid; then the concepts start by themselves.
+- **5dx** (2026-12-25) Owner: "Don't worry about the costing now because
+  we're not done. We'll do the costing later, so I don't want you to spend
+  time or sub-sessions just to check the costing."
+  Rule: no work on cost figures, tables or estimates until the owner asks.

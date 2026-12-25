@@ -55,7 +55,7 @@ const who = (i: MarketingPublicReadInput) => `${i.platform}/${i.handle}`;
 
 function refused(code: string, message: string): MarketingToolAnswer {
   return marketingToolNo(REASON[code] ?? "source-refused",
-    `the source said (${code}): ${message}`.slice(0, 400));
+    `the source said (${code}): ${message}`);
 }
 
 /** The figures a post list left out, by name, for the answer. */

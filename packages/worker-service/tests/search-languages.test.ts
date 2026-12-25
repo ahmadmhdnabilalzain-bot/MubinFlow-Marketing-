@@ -55,6 +55,8 @@ describe("search follows the chosen languages", () => {
     const o = newOrder("S-1", "c1", SITE, false, BRIEF);
     o.done = ["brief", "readback", "payment"]; o.paid = true;
     const ports = { audit: async () => [f("title-missing")],
+      seen: async (_o: unknown, work: string) =>
+        ({ brief: "b", client: "c", work }),
       approve: async () => { throw new Error("not reached"); },
       store: async () => {} } as SearchPorts;
     await tick(o, ports, "2026-12-24", { seat: "performance-lead" });

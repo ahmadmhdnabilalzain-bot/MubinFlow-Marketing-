@@ -78,6 +78,7 @@ async function raw(o, at) {
     spend: o.spend }, () => makeModel3d(o.what, `${o.job}:model`, {
     ask: o.ask, service: 'website', call: o.deps.modelCall,
     get: o.deps.modelGet, config: o.deps.loopConfig, views: o.views,
+    folder: { job: o.job, root: o.root },
     shelf: { dir: o.dir, take: true }, premake: o.deps.premake }));
   if (got.held) return { held: true };
   // the job's usage lines price every call, the writer's among them; a

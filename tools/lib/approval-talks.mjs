@@ -45,6 +45,7 @@ const log = (t) => (t.turns ?? []).map((x) => ({ seat: x.by, kind: x.kind,
 const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
   handedOver: t.handedOver,
   opener: t.asker, answerer: t.to, about: t.question, save: run.save,
+  material: () => run.work?.() ?? run.artifact,
   read: async () => LATER, again: async () => LATER,
   rule: (now) => run.ask({ kind: 'rule', seat: now.ruler,
     artifact: run.artifact, positions: log(now) }),
@@ -165,6 +166,9 @@ const changed = async (run, t) => JSON.stringify(verdict(await run.ask({
 /** A ruling's words go to the rework. It is acted only where the work
  * is new and the maker then says so: `confirmed`, asked three times. */
 export function actOn(run, t) {
+  // closing talks with no maker here (second-read.mjs): the ruled one stays
+  // held, never acted
+  if (!run.work) return undefined;
   let done = false;
   const maker = run.maker ?? t.to;
   const act = onNewWork(run.work, async (order, now) => {
