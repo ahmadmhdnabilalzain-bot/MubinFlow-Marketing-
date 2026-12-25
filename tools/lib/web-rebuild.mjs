@@ -45,7 +45,8 @@ export function draftOf(built) {
 }
 
 /** Rebuilds `dir` (a build folder) in place; returns what it did. */
-export async function rebuild(dir, { origin, name, now, onFile }) {
+export async function rebuild(dir, { origin, name, now, onFile,
+  typeface }) {
   const page = path.join(dir, 'index.html');
   const html = draftOf(fs.readFileSync(page, 'utf8'));
   const files = fs.existsSync(path.join(dir, 'assets'))
@@ -64,6 +65,6 @@ export async function rebuild(dir, { origin, name, now, onFile }) {
         : {}) });
   if (made.spec) applyTechnicalLayer(dir, made.spec);
   else applyPageBasics(dir);
-  const hard = await hardenSite(dir, { name, origin });
+  const hard = await hardenSite(dir, { name, origin, typeface });
   return { blocks: built.blocks, runtime: built.runtime, hard };
 }

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { FACES } from './fixtures/typeface.mjs';
 import { draftOf, rebuild } from './lib/web-rebuild.mjs';
 import { siteQaFaults } from './lib/site-qa.mjs';
 import { siteFileFaults } from './lib/site-qa-files.mjs';
@@ -29,7 +30,8 @@ test('a rebuild twice gives the same folder, and it passes the gate',
   { skip, timeout: 280000 }, async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rebuild-'));
     fs.cpSync(SRC, dir, { recursive: true });
-    const at = { origin: 'https://dunes-cycles.example', name: 'Dunes',
+    const at = { typeface: FACES, origin: 'https://dunes-cycles.example',
+      name: 'Dunes',
       now: '2026-12-21' };
     // the old build holds a shader drawn by code: a rebuild refuses it,
     // and the page takes a plain ground where it stood

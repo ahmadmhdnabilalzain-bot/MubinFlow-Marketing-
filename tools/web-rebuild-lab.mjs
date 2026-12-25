@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SETS } from './live/web-orders/sets.mjs';
 import { rebuild } from './lib/web-rebuild.mjs';
+import { typefaceOf } from './lib/site-typeface.mjs';
 import { siteQaFaults } from './lib/site-qa.mjs';
 import { siteFileFaults } from './lib/site-qa-files.mjs';
 
@@ -18,7 +19,11 @@ let bad = 0;
 for (const n of names) {
   const dir = path.resolve(ROOT, n, 'order', 'build');
   const { origin, name } = SETS[n].standIn;
-  const r = await rebuild(dir, { origin, name, now: '2026-12-21' });
+  // our own site keeps its own faces (5cu)
+  const { faces } = typefaceOf({ typeface: { kind: 'picked', latin: 'inter',
+    arabic: 'ibm-plex-sans-arabic', reason: 'our own' } }, { arabic: true });
+  const r = await rebuild(dir, { origin, name, now: '2026-12-21',
+    typeface: faces });
   const faults = [...await siteQaFaults(path.join(dir, 'index.html'),
     { handlers: ['site-forms'] }), ...siteFileFaults(dir)];
   bad += faults.length;

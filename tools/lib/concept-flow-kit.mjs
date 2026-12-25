@@ -57,6 +57,9 @@ export function prepare(name = 'one') {
     write(run1, councilRun());
     const after = read(file);
     after.brand.colours.push({ hex: '10151C', from: 'current-site' });
+    // 5cu: the creative director's choice is already on file
+    after.brand.typeface = { kind: 'picked', latin: 'inter',
+      arabic: 'ibm-plex-sans-arabic', reason: 'one pair for the test' };
     after.records.push({ artifact: 'council-record', role:
       'creative-director', kind: 'make', model: 'x', round: 1, files: [],
     findings: 0, points: [], returns: 0, decidedBy: null, done: true,

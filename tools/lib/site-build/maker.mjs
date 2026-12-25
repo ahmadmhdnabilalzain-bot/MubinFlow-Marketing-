@@ -1,7 +1,7 @@
 // website-build for a whole site (W-SITE-BUILD, docs/plan/site-build.md):
 // pages and languages from the signed website-brief, words from
 // website-copy, one design system, a plan per page, every page gated.
-import { typefaceOf } from '../site-typeface.mjs';
+import { faceFiles, typefaceOf } from '../site-typeface.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { answerBlockFaults } from '../answer-block-gate.mjs';
@@ -136,6 +136,7 @@ export async function buildSite(d) {
   const hero = d.hero ?? Object.values(screens)[0]?.src ?? null;
   const base = { out: d.out, pages: plan.pages, languages: plan.languages,
     typeface: face.faces,
+    faceFiles: faceFiles(face.faces),
     formKey: formPageKey(plan.pages), brand, screens, mark, hero,
     legalName: d.order.legalName,
     icon: iconSource(d.order, d.brandDir, d.concept),

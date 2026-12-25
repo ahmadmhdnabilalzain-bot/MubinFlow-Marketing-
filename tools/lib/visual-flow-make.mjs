@@ -30,6 +30,7 @@ import {
 } from './make-util.mjs';
 import { gateFaults } from './gate-rules.mjs';
 import { makeConcept } from './make-concept-run.mjs';
+import { chooseTypeface, seatAsk } from './typeface-seat.mjs';
 import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
 import { guidelinesOf } from './website-steps.mjs';
@@ -380,6 +381,10 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     if (artifact === READ) return await makeRead(w, fileName, order,
       base, d);
     if (artifact === 'website-concept') {
+      // 5cu: the creative director's seat picks the typeface first
+      const unset = await chooseTypeface(order, seatAsk(d, w.usageJob));
+      if (unset.length) return refuse(unset.map((x) => `make-typeface: ${x}`));
+      deps.write(fileName, order);
       return await asStep(() => makeConcept(w, fileName, order, life, base,
         d, council));
     }

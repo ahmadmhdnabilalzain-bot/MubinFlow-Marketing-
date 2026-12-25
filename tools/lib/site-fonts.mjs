@@ -76,7 +76,7 @@ export function displayFaults(faces, dir) {
  * load when the text needs them, with font-display swap. */
 export function installFonts(dir, arabic = false, direction = null,
   chosen = null) {
-  if (chosen) return installChosen(dir, chosen);
+  if (chosen) return installChosen(dir, chosen, arabic);
   const to = path.join(dir, FONT_DIR);
   fs.mkdirSync(to, { recursive: true });
   const css = [];
@@ -119,7 +119,7 @@ export function installFonts(dir, arabic = false, direction = null,
 
 /** The chosen faces of a client (site-typeface.mjs), and only those,
  * each with its licence: one @font-face a file. */
-function installChosen(dir, chosen) {
+function installChosen(dir, chosen, arabic) {
   const to = path.join(dir, FONT_DIR);
   fs.mkdirSync(to, { recursive: true });
   const css = [];
@@ -132,7 +132,9 @@ function installChosen(dir, chosen) {
         + `font-weight:${weight};font-display:swap;font-synthesis:none;`
         + `src:url(/${FONT_DIR}/${name}) format("woff2");`
         + `unicode-range:${RANGES[face.script]}}`);
-      if (parseInt(weight, 10) === 400) preload.push(`/${FONT_DIR}/${name}`);
+      // the face the first paint uses, at its 400 weight
+      if ((face.script === 'arabic') === arabic
+        && parseInt(weight, 10) === 400) preload.push(`/${FONT_DIR}/${name}`);
     }
     fs.copyFileSync(path.join(SRC, `${face.licenceFile}-OFL.txt`),
       path.join(to, `OFL-${face.licenceFile}.txt`));

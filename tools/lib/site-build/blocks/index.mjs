@@ -62,7 +62,7 @@ export function blockCss(ids, theme, footer, direction = 'precision') {
   const used = [...new Set(ids)].filter((id) => BLOCKS[id]);
   if (footer === 'index') used.push('footer');
   const type = direction === 'precision' ? [] : [':root{--mf-display:'
-    + 'MfDisplay,MfDisplayAr,Inter,IBM Plex Sans Arabic,sans-serif}', TYPE];
+    + 'system-ui,sans-serif}', TYPE];
   if (!used.length) return type.join('\n');
   const comp = used.map((id) => new URL(`${direction}/${id}.css`,
     import.meta.url)).filter((f) => fs.existsSync(f))

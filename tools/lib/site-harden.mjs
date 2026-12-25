@@ -89,13 +89,17 @@ async function one(dir, f, fonts, state) {
 
 /** Hardens the folder; returns what was done, for the build record. */
 export async function hardenSite(dir, { name, origin, logo = null,
-  direction = null, typeface = null }) {
+  typeface = null }) {
+  // 5cu, 5cx: no default face; the client's choice, or no site
+  if (!typeface?.length) {
+    throw new Error('harden: no typeface is chosen (brand.typeface)');
+  }
   const files = pagesOf(dir);
   // the Arabic face only where a page is Arabic
   const arabic = files.some((f) => /<html[^>]*\blang="ar|[\u0600-\u06FF]/
     .test(fs.readFileSync(path.join(dir, f), 'utf8')));
-  const fonts = installFonts(dir, arabic, typeface ? null : direction,
-    typeface);
+  const fonts = installFonts(dir, arabic, null,
+    typeface.filter((f) => arabic || f.script !== 'arabic'));
   const hero0 = fs.readdirSync(dir).find((x) => /-hero-picture\./.test(x));
   const hero = origin && hero0 ? `${origin}/${hero0}` : null;
   const state = { typeface, hero };

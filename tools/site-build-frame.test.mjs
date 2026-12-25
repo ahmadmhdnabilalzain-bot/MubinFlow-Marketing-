@@ -2,6 +2,7 @@
 // legal page's reading column, product names, the phone menu, the footer,
 // the 404 page, the questions' heading and the share cards.
 import assert from 'node:assert/strict';
+import { FACES } from './fixtures/typeface.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -156,7 +157,8 @@ const ctx404 = () => {
     files: { en: `en/${key}.html`, ar: `ar/${key}.html` },
     copy: { text: { ar: { seoTitle: titleAr } } },
     doc: { en: { footer: ['Foot'] } } });
-  return { brand: 'Brand', languages: ['en', 'ar'], formKey: 'contact',
+  return { typeface: FACES, brand: 'Brand', languages: ['en', 'ar'],
+    formKey: 'contact',
     pages: [page('home', 'Home', 'الرئيسية'),
       page('contact', 'Contact', 'اتصال')],
     theme: { bg: '#111', ink: '#fff', accent: '#fc0' },
@@ -256,7 +258,8 @@ test('each page and language gets its own designed card', async () => {
   const page = { key: 'privacy', copy: { text: {} }, doc: {
     en: { lead: [{ k: 'h1', t: 'Privacy policy' }] },
     ar: { lead: [{ k: 'h1', t: 'إشعار الخصوصية' }] } } };
-  const ctx = { out, brand: 'Brand', languages: ['en', 'ar'], pages: [page],
+  const ctx = { out, typeface: FACES, brand: 'Brand',
+    languages: ['en', 'ar'], pages: [page],
     screens: {}, theme: { bg: '#111', ink: '#fff', accent: '#fc0' } };
   await drawCards(ctx, [{ page, lang: 'en' }, { page, lang: 'ar' }]);
   for (const lang of ['en', 'ar']) {

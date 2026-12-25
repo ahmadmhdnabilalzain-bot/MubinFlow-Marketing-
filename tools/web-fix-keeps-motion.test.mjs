@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { FACES } from './fixtures/typeface.mjs';
 import { hardenSite } from './lib/site-harden.mjs';
 
 const KEPT = [
@@ -25,7 +26,7 @@ test('4xp: the fix step keeps every motion, 3D and film part', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'keeps-motion-'));
   fs.writeFileSync(path.join(dir, 'index.html'), page);
   fs.writeFileSync(path.join(dir, 'motion.js'), 'window.moving = 1;');
-  await hardenSite(dir, { name: 'Test Co' });
+  await hardenSite(dir, { name: 'Test Co', typeface: FACES });
   const out = fs.readFileSync(path.join(dir, 'index.html'), 'utf8')
     .replace(/\s+/g, ' ');
   for (const part of KEPT) {

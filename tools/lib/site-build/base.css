@@ -1,7 +1,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-font:400 1.0625rem/1.65 Inter,IBM Plex Sans Arabic,system-ui,sans-serif;
+font:400 1.0625rem/1.65 system-ui,sans-serif;
 overflow-x:clip}
 html[lang=ar] body{line-height:1.85;font-size:1.125rem}
 img{max-width:100%;height:auto;display:block}

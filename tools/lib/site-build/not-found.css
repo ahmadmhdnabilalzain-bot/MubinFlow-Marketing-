@@ -13,7 +13,7 @@ margin:0 0 .75rem;color:var(--ink);max-inline-size:none}
 .nf .nf-say p{color:var(--muted);font-size:1.125rem;max-inline-size:44ch;
 margin:0}
 .nf-say .acts{margin-block-start:1.5rem}
-.nf-say[lang=ar]{font-family:IBM Plex Sans Arabic,system-ui,sans-serif}
+.nf-say[lang=ar]{font-family:system-ui,sans-serif}
 .nf .nf-say[lang=ar] :is(h2,p){line-height:1.7;letter-spacing:0}
 @media(min-width:56rem){
 .nf-both{grid-template-columns:1fr 1fr;column-gap:6vw}

@@ -1320,7 +1320,8 @@
  "card": {
   "5cu": [
    "No client font: pick the faces that suit the client best, English and",
-   "Arabic together; file the reason. Inter is a choice, not the default."
+   "Arabic together; file the reason. Inter and IBM Plex Sans Arabic are",
+   "a choice, never the default (replaces that part of 4sd)."
   ],
   "5cm": [
    "Make no piece without its filed reason: whom it is for, what it must",

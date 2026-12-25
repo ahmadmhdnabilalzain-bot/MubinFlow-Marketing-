@@ -145,7 +145,7 @@ function body(page, lang, plan, ctx) {
   };
   if (page.key === 'home' && ctx.first) {
     const p = { lang, first: ctx.first, screens: ctx.screens,
-      direction: ctx.direction,
+      direction: ctx.direction, face: ctx.faceFiles?.[lang],
       links: ctx.first.groups.map((g) => linkOf(g.to, lang, ctx) ?? '') };
     // each product's own page, where the brief has one
     p.about = ctx.first.groups.map((g, i) => linkOf(`/${keyOf(g.product.en

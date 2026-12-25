@@ -84,3 +84,7 @@ export function chosenFaults(dir, pages, chosen) {
   }
   return out;
 }
+
+/** The file each language's headline is set in: what it is measured on. */
+export const faceFiles = (faces) => Object.fromEntries(faces.map((f) => [
+  f.script === 'arabic' ? 'ar' : 'en', path.join(DIR, f.files.at(-1).file)]));

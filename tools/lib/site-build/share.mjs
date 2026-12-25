@@ -51,7 +51,7 @@ ${fonts.join('\n').replaceAll('url(/fonts/', 'url(fonts/')}
 html{overflow:hidden}
 body{inline-size:1200px;block-size:630px;overflow:hidden;position:relative;
 background:var(--bg);color:var(--ink);
-font-family:${(ctx.typeface ?? []).map((f) => f.family)
+font-family:${ctx.typeface.map((f) => f.family)
   .concat('system-ui', 'sans-serif').join(',')}}
 body::before{content:"";position:absolute;inset:0;
 background:radial-gradient(55% 70% at 85% 0,var(--glow),transparent 70%)}
@@ -123,7 +123,7 @@ async function photograph(tab, file) {
 /** Draws the card of every (page, language) of `list` into the site. */
 export async function drawCards(ctx, list) {
   const fonts = installFonts(ctx.out, ctx.languages.includes('ar'), null,
-    ctx.typeface ?? null).css;
+    ctx.typeface).css;
   fs.mkdirSync(path.join(ctx.out, 'assets'), { recursive: true });
   const draft = path.join(ctx.out, 'share-card.draft.html');
   const browser = await launchQa();

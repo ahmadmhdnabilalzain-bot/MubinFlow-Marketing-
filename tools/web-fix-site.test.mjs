@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { assemble } from './lib/web-assemble.mjs';
+import { FACES } from './fixtures/typeface.mjs';
 import { hardenSite } from './lib/site-harden.mjs';
 import { siteQaFaults } from './lib/site-qa.mjs';
 import { siteFileFaults, headerFaults, fontFaults }
@@ -37,7 +38,7 @@ const site = (html) => { const d = tmp();
 test('headers: both files carry every header, the policy enforced',
   async () => {
     const dir = site(SHELL('<p>Hello there.</p>'));
-    await hardenSite(dir, { name: 'Test Co' });
+    await hardenSite(dir, { name: 'Test Co', typeface: FACES });
     for (const f of ['_headers', '.htaccess']) {
       const t = fs.readFileSync(path.join(dir, f), 'utf8');
       for (const re of [/Strict-Transport-Security/, /nosniff/,
@@ -70,7 +71,7 @@ test('headers: the policy is the page\'s own, plus frame-ancestors',
       + 'data-mf-props=\'{}\'><p>Marsa, readable without script.</p></div>'),
     { dir: d, files: [] });
     fs.writeFileSync(path.join(d, 'index.html'), r.html);
-    await hardenSite(d, { name: 'Test Co' });
+    await hardenSite(d, { name: 'Test Co', typeface: FACES });
     const meta = /Content-Security-Policy"\s+content="([^"]*)"/.exec(
       fs.readFileSync(path.join(d, 'index.html'), 'utf8'))[1]
       .replace(/\s+/g, ' ');
@@ -84,7 +85,7 @@ test('headers: the policy is the page\'s own, plus frame-ancestors',
 test('icons: a favicon set and a manifest, linked from every page',
   async () => {
     const dir = site(SHELL('<p>Hello there.</p>'));
-    await hardenSite(dir, { name: 'Test Co' });
+    await hardenSite(dir, { name: 'Test Co', typeface: FACES });
     for (const f of ['favicon.ico', 'icon-192.png', 'icon-512.png',
       'icon-maskable.png', 'apple-touch-icon.png', 'site.webmanifest']) {
       assert.ok(fs.existsSync(path.join(dir, f)), f);
@@ -103,7 +104,7 @@ test('icons: no console error, no failed request, on a hardened page',
   { skip }, async () => {
     const dir = site(SHELL('<p>Hello there.</p><div id="top"></div><a '
       + 'href="#top" style="display:inline-block;min-height:44px">Top</a>'));
-    await hardenSite(dir, { name: 'Test Co' });
+    await hardenSite(dir, { name: 'Test Co', typeface: FACES });
     assert.deepEqual(await siteQaFaults(path.join(dir, 'index.html')), []);
   });
 
@@ -136,7 +137,7 @@ test('targets: 44 px and 8 px apart; the media page\'s 20 px links are '
   assert.ok(before.some((x) => /control too small.*tasting evenin/.test(x)),
     before.join('\n'));
   assert.ok(before.some((x) => /targets too close/.test(x)), before.join());
-  await hardenSite(dir, { name: 'Test Co' });
+  await hardenSite(dir, { name: 'Test Co', typeface: FACES });
   assert.deepEqual(await siteQaFaults(file, { widths: [390] }), []);
 });
 
@@ -157,7 +158,7 @@ async () => {
   for (const n of ['hero', 'low']) await sharp({ create: { width: 1200,
     height: 600, channels: 3, background: '#884422' } }).png()
     .toFile(path.join(dir, `${n}.png`));
-  await hardenSite(dir, { name: 'Test Co' });
+  await hardenSite(dir, { name: 'Test Co', typeface: FACES });
   const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8')
     .replace(/\s+/g, ' ');
   const pics = [...html.matchAll(/<picture>.*?<\/picture>/g)].map((m) => m[0]);
@@ -226,7 +227,7 @@ async () => {
     + 'data-mf-props=\'{}\' style="min-height:300px"><p>Words, readable '
     + 'without script.</p></div>'), { dir: d, files: [] });
   fs.writeFileSync(path.join(d, 'index.html'), r.html);
-  await hardenSite(d, { name: 'Test Co' });
+  await hardenSite(d, { name: 'Test Co', typeface: FACES });
   const f = await siteQaFaults(path.join(d, 'index.html'),
     { widths: [1440] });
   assert.deepEqual(f.filter((x) => /motion/.test(x)), []);
@@ -263,7 +264,7 @@ test('contrast: a low-contrast small line is refused, then mended by '
   const file = path.join(dir, 'index.html');
   const before = await siteQaFaults(file, { widths: [390] });
   assert.ok(before.some((x) => /contrast/.test(x)), before.join('\n'));
-  await hardenSite(dir, { name: 'Test Co' });
+  await hardenSite(dir, { name: 'Test Co', typeface: FACES });
   assert.deepEqual(await siteQaFaults(file, { widths: [390] }), []);
 });
 
@@ -285,7 +286,7 @@ test('fonts: Inter (and Plex Arabic for an Arabic page) as WOFF2, '
   + 'nothing else shipped, SF only through the system stack', async () => {
   const dir = site(SHELL('<p>Hello there.</p>', 'h1{font-family:"Roboto '
     + 'Slab",serif}'));
-  await hardenSite(dir, { name: 'Test Co' });
+  await hardenSite(dir, { name: 'Test Co', typeface: FACES });
   const files = fs.readdirSync(path.join(dir, 'fonts'));
   // Latin only on an English site; one face preloaded, at weight 400
   assert.equal(files.filter((f) => /\.woff2$/.test(f)).length, 3);
@@ -301,7 +302,7 @@ test('fonts: Inter (and Plex Arabic for an Arabic page) as WOFF2, '
   assert.match(html, /preload" href="\/fonts\/inter-latin-400\./);
   const ar = site(SHELL('<p>مرحبا بكم</p>').replace('lang="en"',
     'lang="ar"'));
-  await hardenSite(ar, { name: 'Test Co' });
+  await hardenSite(ar, { name: 'Test Co', typeface: FACES });
   assert.equal(fs.readdirSync(path.join(ar, 'fonts')).filter((f) =>
     /\.woff2$/.test(f)).length, 6);
   assert.deepEqual(fontFaults(ar, ['index.html']), []);
