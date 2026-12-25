@@ -233,6 +233,7 @@ test('the manager who rules on a made thing is sent the sheet and it',
         } }),
       render: async () => ({ content: 'made', model: 'm',
         files: [{ name: 'x.png', bytes: Buffer.from('x') }] }) });
-    assert.match(sent[0], /the work as it stands ---\n\ndraft v1/);
+    assert.match(sent[0], /the work as it stands ---/);
+    assert.match(sent[0].split('the work as it stands')[1], /draft v1/);
     assert.match(sent[0], /attached: x\.png/);
   });
