@@ -262,6 +262,7 @@ export * from "./marketing-strands";
 export * from "./marketing-suite-display";
 export * from "./marketing-support-entry";
 export * from "./marketing-talent";
+export * from "./marketing-talk-content";
 export * from "./marketing-targets";
 export * from "./marketing-taste-score-sheet";
 export * from "./marketing-toolhost-report-input";
