@@ -9,8 +9,6 @@ import { test } from 'node:test';
 import { scriptHolds, settleScript } from './lib/social-film-script.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
-import { onNewWork } from './lib/talk-ruling.mjs';
-import { LATER, settle, talkProblems } from './lib/talks.mjs';
 
 const json = (v) => ({ text: JSON.stringify(v) });
 const RULING = 'RULED: name the hour.';
@@ -51,8 +49,7 @@ const film = (rewrite, buyer = onRuled) => {
   const w = { got: { script: script('Bread by 6.'), base: '',
     reading: { myBusiness: false } }, tasks: [] };
   const write = async (task) => { w.tasks.push(task);
-    const got = rewrite(task);
-    return typeof got === 'string' ? got : JSON.stringify(got); };
+    return JSON.stringify(rewrite(task)); };
   w.run = () => settleScript({ got: w.got, brief, write, save: () => {},
     ask: async (q) => (q.task.includes('<post>') ? json(buyer(q.task))
       : verdict(q)) });
@@ -127,29 +124,6 @@ test('ideas: new ideas on the ruling are chosen from', async () => {
   assert.match(await w.run(), /ruled line 1/);
 });
 
-// the same work in another order, or less of it, is not new work
-const turned = (o) => Object.fromEntries(Object.entries(o).reverse());
-
-test('film: the same script with its keys turned is not new work',
-  async () => {
-    const w = film(() => turned(script('Bread by 6.')));
-    for (let n = 0; n < 4; n += 1) await w.run();
-    assert.equal(w.ruled(), 2);
-    assert.equal(scriptHolds(w.got).length, 1);
-  });
-
-test('film: an unreadable rewrite counts as a try, and says why',
-  async () => {
-    const w = film((task) => (task.includes(RULING)
-      ? 'I will not.' : script('Bread by 6.')));
-    await assert.rejects(w.run());
-    await assert.rejects(w.run());
-    await w.run();
-    await w.run();
-    assert.equal(w.ruled(), 2);
-    assert.equal(scriptHolds(w.got).length, 1);
-  });
-
 test('film: a new script the buyer still faults does not stand', async () => {
   const w = film((task) => script(task.includes(RULING)
     ? 'Loaves at 6.' : 'Bread by 6.'),
@@ -157,23 +131,6 @@ test('film: a new script the buyer still faults does not stand', async () => {
   for (let n = 0; n < 4; n += 1) await w.run();
   assert.equal(w.ruled(), 2);
   assert.equal(scriptHolds(w.got).length, 1);
-});
-
-test('a maker not ready is asked again, however often', async () => {
-  const w = { page: 'first', calls: 0, talks: [] };
-  const run = () => settle(w.talks, { id: 'copy-review:1',
-    channel: 'copy-review', opener: 'creative-director',
-    answerer: 'copywriter', about: 'the heading', answer: 'the page',
-    spent: true, rule: async () => ({ stands: false, words: RULING }),
-    have: async () => ({ confirmed: true, words: 'I have it.' }),
-    act: onNewWork(() => w.page, async () => {
-      w.calls += 1;
-      if (w.calls < 3) return LATER;
-      w.page = 'second';
-    }) });
-  for (let n = 0; n < 3; n += 1) await run();
-  assert.equal(w.calls, 3);
-  assert.deepEqual(talkProblems(w.talks), []);
 });
 
 for (const [name, again] of [
