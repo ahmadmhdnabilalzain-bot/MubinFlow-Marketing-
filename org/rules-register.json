@@ -31406,7 +31406,8 @@
     "facing it so that on spot you delete stuff?\""
    ],
    "applies": [
-    "process"
+    "picture",
+    "flow"
    ],
    "check": "review",
    "reasonKey": "open",
@@ -31415,7 +31416,7 @@
     "The test that holds the kept things, then the deletions ",
     "beside. Joined after the three tasks are on main."
    ],
-   "kinds": "all"
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "am-1",

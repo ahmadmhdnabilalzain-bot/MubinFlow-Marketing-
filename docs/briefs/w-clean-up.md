@@ -21,8 +21,13 @@ Push there only, no pull request, every push with [skip ci].
 - The study of the 53 websites: `org/sector-bar.json`,
   `skills/taste/library/sector-bars/`, `lab/sector-bar-*`,
   `docs/handover/2026-12-23-study.md`, and what they link to.
-- The website order the owner picked a concept in: `jobs/mubinflow-ae-site/`
-  and `lab/w-site-mubinflow/`. The lead asks him; leave them whole.
+- Product screenshots wherever they lie, also the six in
+  `jobs/mubinflow-ae-site/walk-in/screens/`: if the same picture is in the
+  kept folder one copy is enough, else move it there. The rest of
+  `jobs/mubinflow-ae-site/` and all of `lab/w-site-mubinflow/` go, by the
+  owner's word ("Delete them too"); their `usage.jsonl` files are cost
+  records and stay, moved under `spend/` if nothing else is left beside
+  them.
 - `LEDGER.md`, `HANDOVER.md`, `docs/history/`, `spend/`, `usage` and cost
   records, licences and credits of third-party material.
 - Anything outside this repository, and git's own history.

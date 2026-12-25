@@ -37,8 +37,8 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 5. CLEAN-UP (5dm, 5do: now, BESIDE the three, joined after them): brief
    w-clean-up; 2cre8xjFoLm3HSrX9E `w-clean-lab`, 2hLXYKhrvyYV7NYHEW
    `w-clean-docs`. Kept by his word: his products' screenshots and the study
-   of the 53 websites. ASK HIM: his website order's files. THEN (5dn) one
-   small test at a time, directed by him, run twice; no old run is proof.
+   of the 53 websites. His website order goes too ("Delete them too").
+   THEN (5dn) small tests, one at a time, by his word, each run twice.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 00bef582, all three; its lists
 of gone pages lose the eight names, then the whole check on GitHub. FROZEN
 (P counts, R reads); names out of here; briefs deleted; PR 69; proof.

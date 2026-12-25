@@ -2847,4 +2847,5 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5do: the clean-up of 5dm runs beside the first three tasks, on branches of its
   own, on files those tasks do not change; it joins after they are on main. What
   the three tasks change is cleaned when they are joined. A test holds the two
-  kept things before anything is deleted.
+  kept things before anything is deleted. The own website order goes as well;
+  product screenshots inside it are kept things.

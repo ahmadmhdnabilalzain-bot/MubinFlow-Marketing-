@@ -5684,8 +5684,10 @@ The owner's words are in
   cleared and the same test is run again; then the next one.
 - **5do** (2026-12-25) Owner, while the first three tasks were being joined:
   "can the clean up run in parallel since you are already facing it so that
-  on spot you delete stuff?"
+  on spot you delete stuff?" Asked whether the files of their own website
+  order, with concept 1 and its pictures, stay or go: "Delete them too".
   Rule: the clean-up of 5dm runs beside the first three tasks, on branches of
   its own, on files those tasks do not change; it joins after they are on
   main. What the three tasks change is cleaned when they are joined. A test
-  holds the two kept things before anything is deleted.
+  holds the two kept things before anything is deleted. The own website
+  order goes as well; product screenshots inside it are kept things.
