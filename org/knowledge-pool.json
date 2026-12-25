@@ -659,124 +659,124 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2636,
-   "bytes": 14803467
+   "files": 2635,
+   "bytes": 14797184
   },
   "logo-and-identity/studies": {
    "files": 2121,
-   "bytes": 10663692
+   "bytes": 10663414
   },
   "social-content/studies": {
    "files": 2371,
-   "bytes": 12247358
+   "bytes": 12247080
   },
   "social-campaigns/studies": {
    "files": 2466,
-   "bytes": 12746702
+   "bytes": 12746424
   },
   "website/craft": {
-   "files": 1601,
-   "bytes": 10335813
+   "files": 1600,
+   "bytes": 10329326
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5628901
+   "bytes": 5627499
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9773721
+   "bytes": 9772319
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6064557
+   "bytes": 6063120
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9858015
+   "bytes": 9856598
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9574815
+   "bytes": 9573413
   },
   "website/order-steps": {
    "files": 54,
-   "bytes": 393191
+   "bytes": 393247
   },
   "logo-and-identity/order-steps": {
    "files": 29,
-   "bytes": 203653
+   "bytes": 203739
   },
   "social-content/order-steps": {
    "files": 46,
-   "bytes": 353358
+   "bytes": 353444
   },
   "seo-geo/order-steps": {
    "files": 18,
-   "bytes": 133813
+   "bytes": 133889
   },
   "social-campaigns/order-steps": {
    "files": 39,
-   "bytes": 274906
+   "bytes": 274992
   },
   "pictures-and-video/order-steps": {
    "files": 32,
-   "bytes": 232987
+   "bytes": 233073
   },
   "website/rules": {
    "files": 32,
-   "bytes": 276262
+   "bytes": 275596
   },
   "pictures-and-video/studies": {
    "files": 838,
-   "bytes": 4897372
+   "bytes": 4897094
   },
   "seo-geo/studies": {
    "files": 710,
-   "bytes": 4057954
+   "bytes": 4057676
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 257272
+   "bytes": 256606
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 205378
+   "bytes": 204712
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 217870
+   "bytes": 217204
   },
   "website/review-bar": {
    "files": 276,
-   "bytes": 1484931
+   "bytes": 1484904
   },
   "logo-and-identity/review-bar": {
    "files": 244,
-   "bytes": 1379660
+   "bytes": 1379633
   },
   "social-content/review-bar": {
    "files": 270,
-   "bytes": 1474240
+   "bytes": 1474213
   },
   "seo-geo/review-bar": {
    "files": 251,
-   "bytes": 1425716
+   "bytes": 1425689
   },
   "social-campaigns/review-bar": {
    "files": 279,
-   "bytes": 1510132
+   "bytes": 1510105
   },
   "pictures-and-video/review-bar": {
    "files": 261,
-   "bytes": 1454417
+   "bytes": 1454390
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 234248
+   "bytes": 233582
   },
   "pictures-and-video/rules": {
    "files": 27,
-   "bytes": 198133
+   "bytes": 197467
   },
   "website/taste": {
    "files": 91,
@@ -807,9 +807,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "69a821e93b0dc5b5",
+   "b48c1d7105f2603f",
    "rules",
-   319466
+   319255
   ],
   "docs": {
    "benchmarks": {
@@ -10899,7 +10899,7 @@
      "Generated from LEDGER.md by tools/build-pool.mj...",
      "086bf7e8bf033084",
      "order-steps",
-     32814
+     32900
     ]
    },
    "references": {
@@ -11694,30 +11694,30 @@
     "product-policy-4.md": [
      "The product policy map, part 4",
      "Message customers or rivals unreleased",
-     "0b2d8c22d4b50f20",
+     "09c295d582fe359c",
      "rules",
-     8260
+     8240
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
      "Row: paid-media-plan needs keyword-map (signed-...",
-     "2e69bc36289a823c",
+     "be9b981b8adc8474",
      "rules",
-     9893
+     9685
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
      "Service: always. Cadence: once.",
-     "3dce1318603e6a61",
+     "3f63b26e585a0024",
      "rules",
-     8308
+     8273
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Service: always. Cadence: on-event.",
-     "b946ecae25bd47eb",
+     "357be0b9d08fa9d3",
      "rules",
-     7370
+     6967
     ],
     "product-policy.md": [
      "The product policy map",
@@ -12602,7 +12602,7 @@
      "recommend-after-assessment.md": [
       "Playbook: the agency recommends, after assessin...",
       "Verified: 2026-12-14",
-      "ba92db771cf162f7",
+      "45c6f89f258b8ca5",
       "craft",
       14765
      ],
@@ -20192,9 +20192,9 @@
     "SKILL.md": [
      "Conversion Specialist",
      "You have one job. Before the client approves a...",
-     "0db5ddfb479840fb",
+     "5a7d6019ddf13a2d",
      "craft",
-     2542
+     2619
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -26408,7 +26408,7 @@
      "signoff-recommendation.md": [
       "Checklist: sign off an agency-recommendation",
       "You are the signer, after one reviewer",
-      "66af047e1a35aca8",
+      "099535d7e024aa7b",
       "review-bar",
       4458
      ],
@@ -26438,7 +26438,7 @@
      "positioning-and-catalogue-case.md": [
       "Worked case: positioning and service catalogue",
       "Verified: 2026-12-10",
-      "0c3ca7d888802593",
+      "21da0aac1ddc22d5",
       "studies",
       2707
      ]
@@ -27679,9 +27679,9 @@
      "tracking-audit.md": [
       "Playbook: audit tracking",
       "One-line answer to \"who runs the test order?\"...",
-      "6d595db2932ce009",
+      "8c76493702dfd4dd",
       "craft",
-      10701
+      10696
      ],
      "weekly-analysis.md": [
       "Playbook: analyse the week",
@@ -28756,9 +28756,9 @@
     "attribution.md": [
      "Attribution",
      "Verified: 2026-12-06; TikTok and Snapchat read...",
-     "4a696c4e3edf4fb2",
+     "09b87a44955a6b49",
      "craft",
-     11355
+     11302
     ],
     "benchmarks.md": [
      "Using benchmarks",
@@ -28784,9 +28784,9 @@
     "consent-and-privacy.md": [
      "Consent and privacy limits",
      "Verified: 2026-12-14 (browser, Apple and Meta l...",
-     "ce3b7115d34f611c",
+     "1d44bbce2b717764",
      "craft",
-     8321
+     7774
     ],
     "data-quality-checklist.md": [
      "Data-quality checklist",
@@ -28931,9 +28931,9 @@
     "incrementality.md": [
      "Incrementality",
      "Verified: 2026-12-14 (vendor pages re-read; two...",
-     "b1e0c6de0e9b8293",
+     "579014ad01dedd95",
      "craft",
-     9422
+     9265
     ],
     "intervals.md": [
      "Intervals for the numbers clients ask about",
@@ -28945,9 +28945,9 @@
     "kpi-cost-revenue-retention.md": [
      "KPIs: cost, revenue and retention",
      "Verified: 2026-12-14.",
-     "8109e267965580af",
+     "3e4660302bf21358",
      "craft",
-     9021
+     9011
     ],
     "kpi-reach-engagement.md": [
      "KPIs: reach, attention and engagement",
@@ -29033,9 +29033,9 @@
     "naming-conventions.md": [
      "Naming conventions",
      "Use when naming anything that will appear in a...",
-     "4b943f13914f09ce",
+     "847ff114974a67ae",
      "craft",
-     6952
+     6828
     ],
     "offline-events-to-ga4.md": [
      "Offline events from a CRM into GA4",
@@ -29119,9 +29119,9 @@
     "sources.md": [
      "sources.md",
      "recommended event names (read again 2026-12-13)",
-     "f8a66b29fbc0cd7a",
+     "baa00b1483bec591",
      "studies",
-     124858
+     124590
     ],
     "spend-for-target.md": [
      "From a target to the spend it needs",
@@ -29167,10 +29167,10 @@
     ],
     "utm-convention.md": [
      "UTM convention",
-     "Verified: 2026-12-14 (Meta, TikTok, the client'...",
-     "8816386bdbbb284d",
+     "Verified: 2026-12-14 (Meta and TikTok macros an...",
+     "fc61b9fb09b45b16",
      "craft",
-     12139
+     11683
     ]
    },
    "media-generation": {
@@ -30048,9 +30048,9 @@
     "SKILL.md": [
      "Operations Manager",
      "You are the Operations Agent. You report to the...",
-     "f68339484b2c6006",
+     "dfd229868580cd49",
      "craft",
-     13374
+     13364
     ],
     "checklists": {
      "access-review.md": [
@@ -30089,11 +30089,11 @@
       2278
      ],
      "signoff-landing-page.md": [
-      "Checklist: sign off a landing-page-build",
+      "Checklist: sign off a website build",
       "Check against page brief, approved copy and the",
-      "839d21374a1483ba",
+      "d517491d6184a97b",
       "review-bar",
-      1217
+      1212
      ],
      "signoff-project-plan.md": [
       "Checklist: sign off a project-plan",
@@ -30566,10 +30566,10 @@
      ],
      "sign-off-gates.md": [
       "Sign-off gates",
-      "developer submits a `landing-page-build` or `qa...",
-      "40dcff10b5f93157",
+      "developer submits a `website-build` or `qa-repo...",
+      "2dd9685b5ebe127a",
       "craft",
-      5192
+      5177
      ],
      "sop-writing.md": [
       "Write and maintain an SOP",
@@ -30581,9 +30581,9 @@
      "team-leadership.md": [
       "Team leadership and performance management",
       "Verified: 2026-12-10",
-      "18ae26fdb58f3e95",
+      "1389bb676ac0fbc0",
       "craft",
-      9449
+      9444
      ],
      "tool-governance.md": [
       "Tool stack governance",
@@ -32407,9 +32407,9 @@
      "audit.md": [
       "Playbook: audit an inherited account",
       "A client arrives with an existing Google, Meta...",
-      "f6c413de604d00d7",
+      "bd06347479b44a74",
       "craft",
-      5177
+      5172
      ],
      "build-from-plan.md": [
       "Playbook: build a Search campaign from the plan",
@@ -32463,9 +32463,9 @@
      "google-search.md": [
       "Playbook: build Google Search",
       "Verified: 2026-12-10",
-      "b525aabd58e2d81e",
+      "3cd75927074c66fd",
       "craft",
-      5016
+      5011
      ],
      "high-ticket-launch.md": [
       "Playbook: a high-ticket launch with a long sale...",
@@ -32526,9 +32526,9 @@
      "meta.md": [
       "Playbook: build Meta (Facebook and Instagram)",
       "The plan includes Meta for lead generation, sal...",
-      "e85e2f7129dc3aa4",
+      "2f4fcfd31bb2ec57",
       "craft",
-      6976
+      6971
      ],
      "optimisation.md": [
       "Playbook: the optimisation routine",
@@ -32751,9 +32751,9 @@
      "daleel-project-plan.md": [
       "Project plan (`project-plan`)",
       "summer peak at no more than AED 45 per booked j...",
-      "2e04f9bdae0182ce",
+      "c8efdb4d639ea3ad",
       "studies",
-      8367
+      8357
      ],
      "daleel-task-log.md": [
       "Task log (`task-log`)",
@@ -32851,9 +32851,9 @@
      "marketing-dependency-chains.md": [
       "Marketing dependency chains",
       "Use when drawing the links in a plan. These are...",
-      "b08e1adcbbd3a3b3",
+      "faa0c3c59f668529",
       "craft",
-      7240
+      7235
      ],
      "methodology-choice.md": [
       "Choosing a methodology",
@@ -32907,9 +32907,9 @@
      "work-breakdown.md": [
       "Work breakdown and responsibility matrix",
       "Verified: 2026-12-14. Buffers collect the paddi...",
-      "c1daed9f725dc0a6",
+      "8f2444b3fca53ef4",
       "craft",
-      4221
+      4216
      ]
     },
     "library": {
@@ -33148,9 +33148,9 @@
      "launch-runbook.md": [
       "Coordinate a launch",
       "Verified: 2026-12-14. Updates are prepared and...",
-      "1615a3a3afc70e8b",
+      "85a3ab58d447f57a",
       "craft",
-      7683
+      7673
      ],
      "meeting-kickoff.md": [
       "Playbook: chair the internal kickoff",
@@ -33634,9 +33634,9 @@
      "rubric-by-deliverable.md": [
       "Rubric by deliverable",
       "Generated by `node tools/gen-deliverable-rubric...",
-      "262ce7722d5a2397",
+      "9ded1f70378ae4cc",
       "review-bar",
-      5139
+      5117
      ],
      "sampling-power.md": [
       "Sampling power: what a sample can and cannot see",
@@ -34260,9 +34260,9 @@
     "SKILL.md": [
      "SEO Specialist",
      "You report to the performance-lead. You grow qu...",
-     "aa97f9f0383ab7be",
+     "4a57f9d694ad4f03",
      "order-steps",
-     14804
+     14794
     ],
     "checklists": {
      "change-set-review.md": [
@@ -34914,9 +34914,9 @@
      "cross-functional-alignment.md": [
       "Playbook: working with designers, developers an...",
       "Trigger: a new site, redesign, new template, ne...",
-      "99c55fa8730fd997",
+      "4566165d5461212e",
       "craft",
-      8512
+      8507
      ],
      "first-90-days.md": [
       "Playbook: first 90 days on a new client",
@@ -34991,9 +34991,9 @@
      "migration-protection.md": [
       "Playbook: protecting SEO through a migration or...",
       "Trigger: any replatform, redesign, domain chang...",
-      "833ffd9848b48a7e",
+      "b077e888758911a5",
       "craft",
-      13333
+      13328
      ],
      "monitoring-report.md": [
       "Playbook: monitoring and the ranking report",
@@ -35012,9 +35012,9 @@
      "on-page-change-set.md": [
       "Playbook: on-page optimisation and the change set",
       "Trigger: a `keyword-map` or `seo-audit` yields...",
-      "603259346107b72a",
+      "b44dbd6c29818866",
       "craft",
-      6588
+      6578
      ],
      "penalty-security-recovery.md": [
       "Playbook: manual actions, hacks, spam attacks a...",
@@ -35026,9 +35026,9 @@
      "product-feed-seo.md": [
       "Playbook: product feed search visibility",
       "Trigger: a store selling on its own site; a cli...",
-      "eae94a97a937dc1b",
+      "d50291d28d8550a1",
       "craft",
-      3745
+      3740
      ],
      "read-site-audit.md": [
       "Playbook: read the site audit and write the SEO...",
@@ -35089,9 +35089,9 @@
      "store-seo.md": [
       "Playbook: store SEO (category, product and filt...",
       "Trigger: an online store (Rimal Roastery). Inpu...",
-      "e440d5b99959a111",
+      "8d697d4848773152",
       "craft",
-      5914
+      5909
      ],
      "traffic-drop-diagnosis.md": [
       "Playbook: diagnosing a traffic drop or ranking...",
@@ -40714,9 +40714,9 @@
     "SKILL.md": [
      "Web Developer",
      "You design and build client websites, landing p...",
-     "71da5906f8c971a2",
+     "692187104466e5bb",
      "order-steps",
-     15333
+     15318
     ],
     "checklists": {
      "anti-patterns-2.md": [
@@ -40805,19 +40805,12 @@
       "studies",
       4245
      ],
-     "clinic-landing-page-build.md": [
-      "Built landing page with tracking (`landing-page...",
-      "thread of the staging page (copy only; gallery...",
-      "f9bf26fa9dd3e7fd",
-      "studies",
-      6227
-     ],
      "coffee-store-qa-report.md": [
       "Pre-launch QA: tracking, links, speed, access (...",
       "checkout, and the Arabic versions.",
-      "042bffee16e85c58",
+      "6e4a7cf556e1f737",
       "studies",
-      6071
+      6066
      ],
      "home-care-tracking-repair.md": [
       "Example: tracking repair, Daleel Home Care",
@@ -40843,9 +40836,9 @@
      "zahra-website-build.md": [
       "Built website, one record for each build round...",
       "agree, 2026-12-13; `seo-specialist`: agree, 202...",
-      "bc4cd16c9cbbbfb0",
+      "e9efcc1887d09de6",
       "studies",
-      3413
+      3701
      ]
     },
     "frameworks": {
@@ -40978,9 +40971,9 @@
      "design-system-and-tokens.md": [
       "Design systems and tokens",
       "Use when a site has more than one template, mor...",
-      "5ea7ee02e68bc019",
+      "525b6f7cba98cc2e",
       "craft",
-      8436
+      8431
      ],
      "dmarc-reports.md": [
       "Framework: authentication records and DMARC rep...",
@@ -41097,9 +41090,9 @@
      "performance-budget.md": [
       "Performance budget",
       "Use when a page is specified, built or judged f...",
-      "1dd8d2281f31ad52",
+      "ec0a0be6d643c487",
       "craft",
-      9892
+      9887
      ],
      "platform-limits.md": [
       "Platform limits: the numbers behind a build",
@@ -41375,9 +41368,9 @@
       "art-ordering.md": [
        "Art ordering: how the page gets real art",
        "Verified: 2026-12-15",
-       "de1a186aaf67c279",
+       "3b98e03c8b5b1ec3",
        "studies",
-       9632
+       9591
       ],
       "cap-a11y.md": [
        "Accessible, light foundations under rich visuals",
@@ -41543,9 +41536,9 @@
       "gpu-studio.md": [
        "GPU studio: generated photography and Blender r...",
        "Verified: 2026-12-15",
-       "cfede2c1b4ada4f4",
+       "e6b40066d1d7722b",
        "studies",
-       7383
+       7393
       ],
       "index.md": [
        "Craft: layout, type and motion recipes",
@@ -41627,9 +41620,9 @@
       "review-loop.md": [
        "The review loop: films, references, critique, fix",
        "Verified: 2026-12-15",
-       "e15932cbdc34365d",
+       "d60b915b827ad75a",
        "studies",
-       6595
+       6590
       ],
       "spatial-starter.md": [
        "Spatial starter: where every visual web build b...",
@@ -41662,9 +41655,9 @@
       "study-set.md": [
        "Study set: 20 award-level animated sites",
        "Verified: 2026-12-15",
-       "f956cdabe270790b",
+       "b34083b7631d0a4b",
        "studies",
-       3571
+       3566
       ],
       "svg-for-sites.md": [
        "SVG for sites: coordinates, effects, motion, sa...",
@@ -41720,9 +41713,9 @@
       "engineering-build-to-handoff.md": [
        "Playbook: engineering build, brief to hand-in",
        "Verified: 2026-12-13",
-       "c57410752543ebae",
+       "5d52aedeac8c357c",
        "studies",
-       8443
+       8438
       ],
       "file-upload.md": [
        "File upload: formats, limits, checks, storage",
@@ -42425,16 +42418,16 @@
       "media-make.md": [
        "`media_make`: pictures and loops for the page",
        "Verified: 2026-12-15 against the contract and t...",
-       "2ba9a94a77c248af",
+       "d1f152d0f4fb5fa9",
        "studies",
-       4157
+       4177
       ],
       "media-render.md": [
        "`media_render`: 3D shots as stills, film, model...",
        "Verified: 2026-12-24 against the contract and t...",
-       "9f0cc7e63a920883",
+       "b017e9a829ee0e2a",
        "studies",
-       4080
+       4075
       ],
       "shot-source.md": [
        "The shot `source` for `media_render`",
@@ -42653,9 +42646,9 @@
       "playbook-story-scroll.md": [
        "Playbook: a story-scroll landing page",
        "Use when a client wants a landing page that tel...",
-       "6689f63041919db6",
+       "e616a63a15188e3b",
        "studies",
-       7104
+       7099
       ],
       "repos-w2.md": [
        "Open-source libraries for motion, scroll and tr...",
@@ -42746,37 +42739,37 @@
       "playbook-3d-launch-or-story-site.md": [
        "Playbook: a 3D launch or story site (one object...",
        "Decision rule: write the idea in one sentence t...",
-       "0e339958793b3c56",
+       "e02c588a86cffab8",
        "studies",
-       5121
+       5116
       ],
       "playbook-restaurant-3d-menu-site.md": [
        "Playbook: a restaurant site with a menu that tu...",
        "Decision rule: the booking path and the menu te...",
-       "49be5c1e7336e224",
+       "f9d99d7396b0280b",
        "studies",
-       5585
+       5580
       ],
       "playbook-showroom-configurator-site.md": [
        "Playbook: a bike or car workshop site with a co...",
        "Decision rule: count the independent options, p...",
-       "3d9d72206757c0cf",
+       "32af0262b857d988",
        "studies",
-       5793
+       5788
       ],
       "playbook-studio-showcase-site.md": [
        "Playbook: a studio or portfolio showcase site",
        "Decision rule: build it DOM first so every case...",
-       "8398eb5637f01ea5",
+       "8bf24218b3a2a2f1",
        "studies",
-       4791
+       4786
       ],
       "playbook-tech-product-page.md": [
        "Playbook: a technology product page",
        "Decision rule: the product's own interface is t...",
-       "32872bcd530933af",
+       "5ef0d8aff138294a",
        "studies",
-       5353
+       5348
       ],
       "probe-a-site.md": [
        "Probe a site: the teardown method, repeatable",
@@ -42833,16 +42826,16 @@
      "automated-ux-checks.md": [
       "Playbook: run automated UX checks",
       "Verified: 2026-12-16",
-      "012d80ed6713fcd5",
+      "25b05d25709d1ec9",
       "craft",
-      5842
+      5837
      ],
      "bilingual-rtl-pages.md": [
       "Playbook: bilingual and right-to-left pages",
       "Decision rule: set `dir` in the HTML, write log...",
-      "bfe55104e8331ace",
+      "1b3c8b0165f5fcda",
       "craft",
-      11176
+      11171
      ],
      "brief-to-build.md": [
       "Playbook: from a short brief to a finished site",
@@ -42889,23 +42882,23 @@
      "forms-crm-whatsapp.md": [
       "Playbook: forms to CRM and WhatsApp",
       "Verified: 2026-12-14",
-      "aba5e35620a4dc47",
+      "396534552a13a653",
       "craft",
-      7419
+      7414
      ],
      "handover-notes.md": [
       "Playbook: hand-over notes",
       "Verified: 2026-12-06",
-      "dcb5b526cef05f4c",
+      "62938af8b7757900",
       "order-steps",
-      3242
+      3237
      ],
      "hero-first.md": [
       "Playbook: the hero first, reviewed cold",
       "been built; or a built page tests as forgettabl...",
-      "2f0be9e54c86600a",
+      "701fe1f9ef9815cb",
       "craft",
-      7742
+      7732
      ],
      "host-and-domain-setup.md": [
       "Playbook: host and domain guidance for the client",
@@ -42938,9 +42931,9 @@
      "landing-page-build.md": [
       "Playbook: landing page build",
       "Verified: 2026-12-06",
-      "c44908da3d24a9e0",
+      "0943e0b7346f8dde",
       "craft",
-      6051
+      6041
      ],
      "measure-in-sandbox.md": [
       "Playbook: measure speed and contrast",
@@ -42959,9 +42952,9 @@
      "no-code-and-cms-builds.md": [
       "Playbook: building in a CMS or no-code platform",
       "Verified: 2026-12-14 (Webflow and Framer pages...",
-      "55183afe6e4d5268",
+      "c74e688376acb81e",
       "craft",
-      6226
+      6216
      ],
      "no-dead-ends.md": [
       "Playbook: no dead ends",
@@ -42973,9 +42966,9 @@
      "pre-launch-qa.md": [
       "Playbook: pre-launch QA",
       "Verified: 2026-12-06. Vitals targets re-read 20...",
-      "ec21e7b2ad98aeb8",
+      "a9f71c5a04486a26",
       "craft",
-      8110
+      8105
      ],
      "present-design-decisions.md": [
       "Playbook: present and defend design decisions",
@@ -43015,9 +43008,9 @@
      "site-builders.md": [
       "Playbook: site builders and commerce platforms",
       "Verified: 2026-12-14 (Webflow, Wix, Squarespace...",
-      "46fc8ef0c7169690",
+      "a5e780284cac37c3",
       "craft",
-      10312
+      10307
      ],
      "site-migration-cutover.md": [
       "Playbook: site migration cut-over runbook",
@@ -43036,9 +43029,9 @@
      "tracking-implementation.md": [
       "Playbook: tracking implementation",
       "Verified: 2026-12-14 (Google limits re-read; S1...",
-      "2911fded040b79f3",
+      "6d7dfa3b54bd917f",
       "craft",
-      7965
+      7955
      ],
      "user-research-and-usability.md": [
       "Playbook: user research and usability testing",
@@ -43050,9 +43043,9 @@
      "ux-architecture.md": [
       "Playbook: UX and UI architecture",
       "Verified: 2026-12-10",
-      "6702592ec4ff9af5",
+      "e174ad40b5605df2",
       "craft",
-      6959
+      6949
      ],
      "vendor-control-slow-interaction.md": [
       "Playbook: a slow tap caused by a vendor's control",
@@ -43315,13 +43308,6 @@
        2194
       ]
      },
-     "landing-page-build.md": [
-      "Template: landing-page-build",
-      "Artifact id `landing-page-build`. Produced by t...",
-      "c10ec5a2d17ae16a",
-      "craft",
-      6095
-     ],
      "micro-starter": {
       "LICENCE.md": [
        "Licence of the starter's assets",
@@ -43341,9 +43327,9 @@
      "qa-report.md": [
       "Template: qa-report",
       "Artifact id `qa-report`. Produced by the web de...",
-      "7b3e37b1a84de494",
+      "d2a1fdd725e48887",
       "craft",
-      5770
+      5765
      ],
      "spatial-starter": {
       "README.md": [
@@ -43382,9 +43368,9 @@
      "website-build.md": [
       "Template: website-build",
       "Artifact id `website-build`. Produced by the we...",
-      "5fd9355427709e13",
+      "8a24a2c7756c5a5c",
       "craft",
-      3346
+      4379
      ],
      "website-motion.md": [
       "Template: website-motion",

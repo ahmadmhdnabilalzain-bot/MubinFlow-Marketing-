@@ -1128,12 +1128,12 @@
   },
   {
    "id": "evals/business-kit/questions.md",
-   "rules": 6,
+   "rules": 8,
    "kinds": "logo-and-identity",
    "words": [
-    "### Q28 What spacings must text survive under WCAG text ",
-    "spacing? ⏎ About 68. Never print it. `image-rules.md` ",
-    "(`ppi 800 600 297 210`)."
+    "a request page. A price list is never printed in the ",
+    "presentation. ⏎ ### Q28 What spacings must text survive ",
+    "under WCAG text spacing?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "evals/business-kit/rubric-stretch.md",
-   "rules": 21,
+   "rules": 24,
    "kinds": "logo-and-identity",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -1265,12 +1265,12 @@
   },
   {
    "id": "evals/business-kit/scenarios.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "at a few joins, one per word at most, the clinic name ",
-    "untouched; ⏎ item. Each names the file the agent must ",
-    "open."
+    "untouched; ⏎ than the Latin at the same size; one red must ",
+    "match on an offset"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1340,7 +1340,7 @@
   },
   {
    "id": "evals/client-onboarding/g1-questions-2.md",
-   "rules": 7,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "never reconcile. ⏎ quarantine, then reject with t=y, then ",
@@ -4054,6 +4054,22 @@
    "words": [
     "What must a finding quote and name before it is returned? ",
     "⏎ How large must a primary button be on a phone?"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/cro-specialist/rubric-stretch.md",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "when no scenario scores 0 and the mean is at least 2.7. A ",
+    "tell counts ⏎ only when it is concrete: the page, the ",
+    "quoted text, the fix, the owner"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7907,12 +7923,12 @@
   },
   {
    "id": "evals/measurement/d76-questions.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "percent, never 0.30 percent or higher [S19503]; Yahoo asks ",
-    "below 0.3 ⏎ 12. [selection] A funnel step is a dimension ",
-    "condition, never what?"
+    "11. [selection] A funnel step is a dimension condition, ",
+    "never what? ⏎ not eligible; say so, do not say \"no lift\" ",
+    "[S19513][judgment]."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9188,7 +9204,7 @@
   },
   {
    "id": "evals/performance-lead/rubric-stretch.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "social-campaigns",
    "words": [
     "scores 0 and the mean is at least 2.7. A reader with only ",
@@ -10727,7 +10743,7 @@
   },
   {
    "id": "evals/retrieval/questions.json",
-   "rules": 21,
+   "rules": 23,
    "kinds": "all",
    "words": [
     "\"What must be answered before the business cards are ",
@@ -20674,6 +20690,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-art-website-grade.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// records at least three review rounds, the last one an ",
+    "accept, with the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-art-website-visuals.ts",
    "rules": 2,
    "kinds": "website",
@@ -25754,7 +25785,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-file/tests/restart.test.ts"
+    "packages/host-file/tests/restart.test.ts",
+    "packages/host-file/tests/retired-keys.test.ts"
    ]
   },
   {
@@ -82967,9 +82999,9 @@
    "rules": 6,
    "kinds": "social-campaigns",
    "words": [
-    "`research-dossier`, `landing-page-build` and `qa-report` ",
-    "(pages must ⏎ presence or interest by default; use ",
-    "presence only when the service"
+    "`research-dossier`, `website-build` and `qa-report` (pages ",
+    "must ⏎ presence or interest by default; use presence only ",
+    "when the service"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96465,7 +96497,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/art-ordering.md",
-   "rules": 18,
+   "rules": 17,
    "kinds": "website",
    "words": [
     "Placeholder art is banned (owner, 4iy): no CSS or SVG ",
@@ -98693,12 +98725,12 @@
   },
   {
    "id": "skills/web-developer/library/tools/media-make.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "website",
    "words": [
-    "signed generation plan names. You do not write the plan, ",
-    "and you never ⏎ The quality reviewer judges each attempt; ",
-    "you never accept your own."
+    "of your own website build that the plan names. You do not ",
+    "write the plan, ⏎ and you never ask for what it does not ",
+    "name. You call it only inside a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100390,21 +100422,6 @@
    ]
   },
   {
-   "id": "skills/web-developer/templates/landing-page-build.md",
-   "rules": 2,
-   "kinds": "website",
-   "words": [
-    "(at least 2), reference films (at least 1), critique by ",
-    "the ⏎ applicable:\" and why; never an empty field."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/web-developer/templates/micro-starter/src/button.ts",
    "rules": 1,
    "kinds": "website",
@@ -100573,11 +100590,12 @@
   },
   {
    "id": "skills/web-developer/templates/website-build.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "why for this business, and the pages that carry it. Never ",
-    "none. ⏎ applicable:\" and why; never an empty field."
+    "none. ⏎ (at least 2), reference films (at least 1), ",
+    "critique by the"
    ],
    "check": "review",
    "reasonKey": "guidance",

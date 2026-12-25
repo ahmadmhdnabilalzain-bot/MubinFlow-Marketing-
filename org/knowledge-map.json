@@ -7133,23 +7133,6 @@
   },
   {
    "match": [
-    "skills/film-editor/frameworks/trailer-sound-reques",
-    "t.md"
-   ],
-   "services": [
-    "pictures-and-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/film-editor/frameworks/trailer-structure.md",
-   "services": [
-    "pictures-and-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
     "skills/film-editor/frameworks/voice-handover-eleve",
     "nlabs.md"
    ],
@@ -7246,13 +7229,6 @@
   },
   {
    "match": "skills/film-editor/playbooks/cut-a-recitation.md",
-   "services": [
-    "pictures-and-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/film-editor/playbooks/cut-a-trailer.md",
    "services": [
     "pictures-and-video"
    ],
@@ -8548,13 +8524,6 @@
    "match": "skills/platform-specs/ads/tiktok-snap-ads.md",
    "services": [
     "social-content",
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/platform-specs/ads/youtube-ctv.md",
-   "services": [
     "social-campaigns"
    ],
    "byName": true
