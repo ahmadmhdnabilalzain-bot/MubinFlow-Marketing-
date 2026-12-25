@@ -13,7 +13,8 @@ import {
   marketingEnsureTask,
 } from "../../../src/marketing/services/orchestrator-tasks";
 import {
-  CLIENT, PERIOD, askAsClient, m2aRig, storeDoc, walkAll, submission, type M2aRig,
+  CLIENT, PERIOD, askAsClient, m2aRig, storeDoc, submission, walkAll,
+  type M2aRig,
 } from "./m2a-kit";
 
 const DOC = "creative-direction";
