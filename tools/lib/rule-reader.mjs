@@ -14,8 +14,9 @@
 //   readRules({ draft, services, role?, notes?, ask, root? })
 //   mendRules({ draft, ..., write(draft, findings) })
 //   mendRound({ drafts: [{ id, text, notes? }], ...,
-//     write(draft, findings, id) })
+//     write(draft, findings, id), kept? })   kept: the readings' folder
 // ask({ system, task, files }) -> { text, model }
+import { keptRead } from "./rule-kept.mjs";
 import { isOpus, LoopRefusal } from "./gen-loop-config.mjs";
 import { readAnswer } from "./gen-loop-answer.mjs";
 import { parseRead } from "./rule-answer.mjs";
@@ -54,14 +55,16 @@ export const messageOf = (drafts) => drafts.map((d) =>
   + noteList(d.notes) + earlierOf(d)).join("\n\n");
 
 async function readBatch(o, ctx, batch, drafts) {
-  return readAnswer(async (task) => {
+  const asked = [batch.text, messageOf(drafts)];
+  return keptRead(o.kept, asked, ctx.seen, () =>
+    readAnswer(async (task) => {
     const a = await o.ask({ channel: 'rule-read',
       system: withStable(SYSTEM, [batch.text]), task,
       files: o.files ?? [] });
     if (!isOpus(a.model)) throw new LoopRefusal(`the rule reader was `
       + `served by ${a.model}`);
     return a.text;
-  }, messageOf(drafts), (answer) => parseRead(answer, ctx.files, drafts));
+  }, messageOf(drafts), (answer) => parseRead(answer, ctx.files, drafts)));
 }
 
 /** The sections opened, cut and proved whole, once for a round. */
@@ -70,8 +73,9 @@ function opened(o) {
     { role: o.role, root: o.root });
   const batches = batchesOf(sections, o.batchChars);
   assertWhole(sections, batches);
-  return { batches, files: new Map(sections.flatMap((s) => s.files)
-    .map((f) => [f.path, f.lines])),
+  const files = new Map(sections.flatMap((s) => s.files)
+    .map((f) => [f.path, f.lines]));
+  return { batches, files, seen: new Map(),
   meta: { batches: batches.length,
     chars: batches.reduce((n, b) => n + b.text.length, 0),
     sections: sections.map((s) => ({ id: s.id, sha: s.sha, files:

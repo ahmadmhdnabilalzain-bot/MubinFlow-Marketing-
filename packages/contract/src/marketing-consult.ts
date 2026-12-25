@@ -118,7 +118,7 @@ export const MarketingConsult = z.strictObject({
   jobRef: boundedText(1, 120, "id").optional(),
   state: z.enum(["open", "answered", "confirmed"]),
   channel: z.enum(MARKETING_TALK_CHANNELS),
-  turns: z.array(Turn).min(1),
+  turns: z.array(Turn),
   /** A task of the talk was cancelled: who, when, and how many turns had
    * been said. The seat's own reason, if it gave one, is the next turn. */
   cancelled: z.strictObject({ by: MarketingAgentId, at: Timestamp,

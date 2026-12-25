@@ -29,7 +29,7 @@ import { marketingStandardsFor } from "./standards";
 import { marketingToldCut } from "./told-cut";
 import {
   MARKETING_JUDGE_WORDS, marketingFloorTalk, marketingFloorTalkId,
-  marketingFloorTalkWaits, marketingJudgeWords, type MarketingJudgeTalkDeps,
+  marketingJudgeWords, type MarketingJudgeTalkDeps,
 } from "./talks-n-judge";
 
 export type MarketingFloorFile = { name: string; bytes: Uint8Array };
@@ -283,14 +283,13 @@ export function marketingFloorAbsent(j: Judged[string] | undefined,
  * once, with the same pictures: the judgement's one slip, as the repair
  * turn of LEDGER 4mq; a second slip stops it. Both calls are paid. */
 async function askAndRead(d: MarketingFloorJudgeDeps, order: Entry[],
-  task: string, want: { id: string }[], still: boolean, asked = false,
-  waits = false) {
+  task: string, want: { id: string }[], still: boolean, asked = false) {
   const files = blindFiles(order);
   const read = (t: string) => ({ j: marketingFloorParse(t),
     absent: marketingFloorAbsent(marketingFloorParse(t)[oursLetter(order)],
       still), marks: marketingFloorMarks(t, want),
     reskin: marketingFloorReskins(t, floorSites(order)),
-    matches: marketingFloorMatches(t, asked), said: said(t, waits) });
+    matches: marketingFloorMatches(t, asked), said: said(t) });
   const r = await d.judge({ task, files });
   try { return { ...read(r.text), r }; } catch (e) {
     const again = await d.judge({ files, task: `${task}\n\nYour last `
@@ -303,10 +302,10 @@ async function askAndRead(d: MarketingFloorJudgeDeps, order: Entry[],
   }
 }
 
-/** The judge's words; asked for again where a talk waits on them. */
-function said(t: string, waits: boolean): string | undefined {
+/** The judge's words; a reply without them is asked for again. */
+function said(t: string): string {
   const w = marketingJudgeWords(t);
-  if (w === null && waits) throw new Error("floor judge: no words");
+  if (w === null) throw new Error("floor judge: no words");
   return w ?? undefined;
 }
 
@@ -321,13 +320,12 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   const want = i.guidelines ?? [];
   const still = i.kind === "pictures";
   const id = marketingFloorTalkId("floor", i.job, i.kind, i.subject);
-  const waits = await marketingFloorTalkWaits(d, id);
   const { j, marks, reskin, absent, r, matches, said: words } =
     await askAndRead(d, order, [marketingFloorTask(order, i.kind, want,
       marketingStandardsFor(still ? "concept" : "page", undefined, true,
         marketingFloorSectorOf(i.sector) ?? undefined), i.concept ?? ""),
-    ...(waits ? [MARKETING_JUDGE_WORDS] : [])].join("\n"),
-    want, still, (i.concept ?? "") !== "", waits);
+    MARKETING_JUDGE_WORDS].join("\n"),
+    want, still, (i.concept ?? "") !== "");
   const by = (who: string) => {
     const at = order.findIndex((e) => e.who === who);
     return scoresOf(j[LABELS[at] as string] ?? {}, order[at]!.cap,

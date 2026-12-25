@@ -1,6 +1,7 @@
 // The concept-judge talks (org/talk-channels.json): what the distinctness
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
+import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { doorSeats, laterAnswer, settleSoFar, spokeOf, talkFor, versionTag,
@@ -20,8 +21,13 @@ export const MATTERS = {
       : []),
     read: (j) => j.approved || j.kind === 'review' },
   review: { opener: 'creative-director',
-    faults: (j) => (j.kind === 'review' ? j.whole : []),
-    read: (j) => !!j.approved },
+    faults: (j) => (j.kind === 'review' && !j.directorOk ? j.whole : []),
+    read: (j) => !!(j.approved || j.directorOk) },
+  // the seat that wrote no direction (`c.seat`): its own matter
+  independent: {
+    faults: (j) => (j.independent?.ok === false
+      ? [j.independent.text] : []),
+    read: (j) => !!j.independent },
 };
 
 const door = (base, deps) => ({ agent, ...q }) => withUsage({
@@ -38,7 +44,8 @@ async function hearOne(c, j, name, base, deps) {
   if (!faults.length && !(open && m.read(j))) return null;
   const said = `${versionTag(version)} ${faults.join('; ') || 'Passed.'}`;
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
-    opener: m.opener, answerer: MAKER, about: said, save: c.talks.save,
+    opener: m.opener ?? c.seat, answerer: MAKER, about: said,
+    save: c.talks.save,
     read: async () => ({ settled: !faults.length, words: said }),
     again: laterAnswer(version), ...doorSeats(door(base, deps), RULING) });
 }
@@ -51,7 +58,11 @@ export async function hearConcept(c, j, base, deps) {
   const review = c.reviews.at(-1)?.abs;
   const talks = c.talks.talks.filter((t) =>
     t.id.startsWith(`${base.job}/concept-`));
-  if (review) {
+  // a run writes only in its own job folder: a review carried on from a
+  // copy's record stays as its own run left it
+  const elsewhere = review && c.dir
+    && path.relative(c.dir, path.resolve(review)).startsWith('..');
+  if (review && !elsewhere) {
     stampTalk(review,
       talks.find((t) => t.state !== 'confirmed') ?? talks.at(-1));
   }

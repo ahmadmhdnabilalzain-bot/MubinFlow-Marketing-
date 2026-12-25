@@ -76,16 +76,20 @@ const unanswered = (a: ReviewAnswer, found: readonly RefFinding[]) =>
 async function review(role: "editor" | "second", s: MarketingSeat,
   lines: readonly MarketingArabicLine[], found: RefFinding[],
   now: () => string, earlier: readonly string[],
-): Promise<MarketingArabicReview | null> {
+): Promise<MarketingArabicReview | string> {
   const task = reviewTask(role, lines, found, earlier);
   // Only a clear of a finding, with a reason, counts.
   // and a review with no words of its own is no review
   const sane = (r: ReviewAnswer | null) => r?.words ? { ...r, clears:
     r.clears.filter((c) => c.because.length >= 3
       && found.some((f) => f.ref === c.ref)) } : null;
-  let a = sane(parseReview(await ask(s, task)))
-    ?? sane(parseReview(await ask(s, task)));
-  if (!a) return null;
+  let read = parseReview(await ask(s, task));
+  if (!sane(read)) read = parseReview(await ask(s, task));
+  let a = sane(read);
+  if (!a) {
+    return read ? `the ${role} passed no judgement in its own words`
+      : `the ${role} answered in no readable form`;
+  }
   const left = unanswered(a, found);
   if (left.length > 0) {
     const again = sane(parseReview(await ask(s, `${task}\n\nYour answer `
@@ -150,8 +154,7 @@ async function evaluate(n: number, all: readonly MarketingArabicLine[],
         if (e instanceof SeatDown) e.round = round;
         throw e;
       });
-    if (!v) return { round, faults: [],
-      unreadable: `the ${role} answered in no readable form` };
+    if (typeof v === "string") return { round, faults: [], unreadable: v };
     round.reviews.push(v);
     if (v.verdict === "faults") return { round, faults: v.faults };
   }

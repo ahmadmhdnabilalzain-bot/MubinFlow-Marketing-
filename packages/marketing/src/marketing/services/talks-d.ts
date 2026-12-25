@@ -41,8 +41,9 @@ export const marketingTeamTalkId = (client: string, key: string,
   filed: string): string =>
   marketingKeyedId("consult", client, "team", key, filed);
 
-/** A matter as a talk, made once for one filing: answered when the
- * decider gave words, open when nothing is decided yet. */
+/** A matter as a talk, made once for one filing. The matter is what the
+ * queue's code recorded, so it opens as an event and quotes no seat;
+ * answered when the decider gave words, open when nothing is decided. */
 export async function marketingTeamTalkOpen(store: MarketingStore, i: {
   client: string; key: string; filed: string; raiser: string;
   decider: string; matter: string; words?: string | undefined;
@@ -51,9 +52,9 @@ export async function marketingTeamTalkOpen(store: MarketingStore, i: {
   const id = marketingTeamTalkId(i.client, i.key, i.filed);
   const t = marketingTalkEvent(marketingTalkOpen({ id, client: i.client,
     channel: "team-queue", opener: i.raiser, to: i.decider,
-    question: clip(i.matter, 400), ...i.words === undefined ? {}
-      : { answered: clip(i.words) } }, i.now), i.decider, clip(i.fact),
-  i.now);
+    event: "answerer", question: clip(i.matter, 400),
+    ...i.words === undefined ? {} : { answered: clip(i.words) } }, i.now),
+  i.decider, clip(i.fact), i.now);
   const r = await store.transaction(i.client, async (tx) => {
     const had = await tx.get(i.client, "consult", id);
     if (had.ok) return marketingOk({});

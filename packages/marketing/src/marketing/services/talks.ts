@@ -6,7 +6,8 @@ import { marketingIntakeTalk, MARKETING_TALK_TURN_STEP }
   from "./talk-before-payment";
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkCancel, marketingTalkRuled, marketingTalkWaits,
+  marketingTalkBefore, marketingTalkCancel, marketingTalkRuled,
+  marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
@@ -16,6 +17,8 @@ import {
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
+import { marketingToldCut } from "./told-cut";
+import { marketingKeyedId } from "./common";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
 type Agent = MarketingTask["agent"];
@@ -53,7 +56,8 @@ export async function marketingTalkGate(ops: MarketingStore,
 }
 
 /** The answer or the ruling is still awaited. */
-const out = (t: MarketingTalk) => t.state !== "confirmed"
+const out = (t: MarketingTalk) => !marketingTalkBefore(t)
+  && t.state !== "confirmed"
   && (t.ruler === undefined ? t.state === "open" : !marketingTalkRuled(t));
 
 /** An opener ending its task while its talk is out: the task is held
@@ -85,6 +89,10 @@ function holds(c: MarketingTalk & { order?: string | undefined },
   return c.order === undefined || order === null || c.order === order;
 }
 
+/** The id of the talk that asks an old, open question anew. */
+export const marketingTalkAnewId = (client: string, old: string) =>
+  marketingKeyedId("consult-anew", client, old);
+
 /** The talks not confirmed that hold this order, as a sentence that
  * refuses delivery, or null. A talk that tells no order holds every
  * one. Without a job number, `of` names the order. */
@@ -94,14 +102,20 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
     : await ops.get(client, "job", job);
   const order = job === undefined ? of
     : got?.ok ? got.record.order : null;
-  const l = await ops.list(client, "consult", (c) =>
-    c.state !== "confirmed" && !c.noHold && holds(c, job, order));
-  if (!l.ok) return UNREAD;
+  const all = await ops.list(client, "consult");
+  if (!all.ok) return UNREAD;
+  const ids = new Set(all.records.map((r) => r.record.id));
+  // an old open question holds until it is asked anew; then that talk
+  const l = { records: all.records.filter(({ record: c }) =>
+    (marketingTalkBefore(c) ? c.state === "open"
+      && !ids.has(marketingTalkAnewId(client, c.id))
+      : c.state !== "confirmed" && !c.noHold) && holds(c, job, order)) };
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
     + l.records.map((r) => `${r.record.id} (${r.record.asker} with `
       + `${r.record.to}, job ${r.record.jobNumber ?? "not told"}, waits for `
-      + `${marketingTalkWaits(r.record).join(", ")})`).join("; ");
+      + `${marketingTalkWaits(r.record).join(", ")
+        || `${r.record.asker} to ask it anew`})`).join("; ");
 }
 
 /** The task for `who` to make its move of a talk, made once. */
