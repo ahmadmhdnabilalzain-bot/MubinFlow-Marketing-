@@ -407,9 +407,9 @@
   ]},
   {"file":
    "arabic-in-images.md",
-   "hash":"143b7b8ff3",
+   "hash":"fb368052ea",
    "tags":[
-   "arabic","model","picture","draws","prompt","renderer","signs","word"
+   "arabic","model","picture","draws","prompt","renderer","word","area"
   ],"sections":[
    [1,1,"Arabic in images: the one rule"],
    [11,2,"What this means in a plan"],
@@ -902,7 +902,7 @@
   ]},
   {"file":
    "recipes-cars-fashion.md",
-   "hash":"49afc51f67",
+   "hash":"49e3401aff",
    "tags":[
    "garment","photograph","layer","real","model","colour","judgment",
    "never"
@@ -1108,7 +1108,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "aerial-drone-and-time-lapse.md",
-   "hash":"abd2b93336",
+   "hash":"43a34c440b",
    "tags":[
    "shot","generated","plates","still","place","plate","drone","skyline"
   ],"sections":[
@@ -1557,7 +1557,7 @@
   ]},
   {"file":
    "product-and-place-fidelity.md",
-   "hash":"99d5b7a4d2",
+   "hash":"e970645ee5",
    "tags":[
    "place","product","real","client's","label","shot","generated",
    "reference"

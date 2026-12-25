@@ -622,10 +622,10 @@
   ]},
   {"file":
    "sahaab-landing-page.md",
-   "hash":"6179a2b8de",
+   "hash":"731b8e4825",
    "tags":[
-   "doctor","arabic","book","consultation","planned","page","skin",
-   "approval"
+   "doctor","arabic","book","consultation","page","planned","approval",
+   "skin"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
    [16,2,"Brief"],
@@ -876,7 +876,7 @@
   ]},
   {"file":
    "headlines-hooks-ctas.md",
-   "hash":"35b87457da",
+   "hash":"40bfb6bb69",
    "tags":[
    "line","arabic","hooks","page","first","headline","words","forms"
   ],"sections":[
@@ -1002,7 +1002,7 @@
   ]},
   {"file":
    "proofreader-marks-and-error-count.md",
-   "hash":"e5b243d98f",
+   "hash":"0d0a769229",
    "tags":[
    "errors","marks","class","count","read","taste","copy","fits"
   ],"sections":[
@@ -2143,7 +2143,7 @@
   ]},
   {"file":
    "micro-budget-business.md",
-   "hash":"a4938a3c86",
+   "hash":"b8256ee8fb",
    "tags":[
    "reviews","read","write","catalogue","profile","budget","business",
    "limit"
@@ -2311,13 +2311,13 @@
   ]},
   {"file":
    "copy-deliverable.md",
-   "hash":"63634e88d3",
+   "hash":"a701a820a5",
    "tags":[
-   "claim","yyyy-mm-dd","name","words","asset","found","applicable",
+   "yyyy-mm-dd","claim","name","words","asset","found","applicable",
    "client"
   ],"sections":[
    [1,1,"Template: copy-deliverable"],
-   [144,2,"Notes on filling it in"]
+   [145,2,"Notes on filling it in"]
   ]},
   {"file":
    "website-copy.md",

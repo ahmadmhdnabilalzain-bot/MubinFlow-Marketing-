@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2144720648",
+   "hash":"1aa452d7e5",
    "tags":[
-   "read","client","frameworks","playbooks","checklist","briefs",
-   "escalations","report"
+   "read","client","frameworks","playbooks","checklist","escalations",
+   "briefs","report"
   ],"sections":[
    [15,1,"Account Manager"],
    [17,2,"Role in brief"],

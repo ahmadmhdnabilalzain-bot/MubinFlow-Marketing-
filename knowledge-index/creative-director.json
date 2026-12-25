@@ -404,7 +404,7 @@
   ]},
   {"file":
    "qahwa-hadi-website-concept.md",
-   "hash":"d4509ea2c5",
+   "hash":"ea324797c6",
    "tags":[
    "bean","order","page","concept","roasting","client","approved",
    "arabic"
@@ -492,7 +492,7 @@
   ]},
   {"file":
    "tharwa-creative-brief.md",
-   "hash":"a355648034",
+   "hash":"4e6eeb93fe",
    "tags":[
    "dates","rule","client","hessa","none","check","copywriter","line"
   ],"sections":[
@@ -1447,7 +1447,7 @@
  {"dir":"library/ambition","files":[
   {"file":
    "before-after-ideas.md",
-   "hash":"b3b5826557",
+   "hash":"3fef8c530c",
    "tags":[
    "picture","pass","second","real","date","every","wording","face"
   ],"sections":[
@@ -1813,7 +1813,7 @@
   ]},
   {"file":
    "sector-codes-property-auto.md",
-   "hash":"230eeb0916",
+   "hash":"d8d1a4e243",
    "tags":[
    "rules","claims","permits","real","render","plan","test","buys"
   ],"sections":[
@@ -2020,7 +2020,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "brand-guidelines.md",
-   "hash":"0a5b84019d",
+   "hash":"4133f6236a",
    "tags":[
    "arabic","assets","guidelines","logo","rule","brand","page","client"
   ],"sections":[
@@ -2411,9 +2411,10 @@
   ]},
   {"file":
    "website-concept.md",
-   "hash":"0b8bfde7c8",
+   "hash":"50544c7b23",
    "tags":[
-   "concept","client","five","page","approves","never","shown","pictures"
+   "concept","client","five","page","approves","never","shown",
+   "yyyy-mm-dd"
   ],"sections":[
    [1,1,"Template: website-concept"]
   ]}

@@ -162,7 +162,7 @@
   ]},
   {"file":
    "dirham-sign.md",
-   "hash":"f0c15220f9",
+   "hash":"12f178defe",
    "tags":[
    "s31000","symbol","fonts","text","digit","amount","central","rules"
   ],"sections":[
@@ -176,7 +176,7 @@
   ]},
   {"file":
    "geography.md",
-   "hash":"0ff2fdb274",
+   "hash":"8ed3005aba",
    "tags":[
    "dubai","city","number","dhabi","judgment","names","codes","fujairah"
   ],"sections":[
@@ -203,7 +203,7 @@
   ]},
   {"file":
    "media-platforms.md",
-   "hash":"90df92c31c",
+   "hash":"ba43ae6e22",
    "tags":[
    "reach","call","whatsapp","platforms","test","judgment","year",
    "client's"
@@ -212,10 +212,10 @@
    [12,2,"Scale"],
    [20,2,"Ad reach, late 2026 [S22]"],
    [42,2,"Regulator factsheet: share of users, 2023"],
-   [65,2,"Search"],
-   [76,2,"Calls and messaging"],
-   [90,2,"Video and TV"],
-   [98,2,"Choosing"]
+   [64,2,"Search"],
+   [75,2,"Calls and messaging"],
+   [89,2,"Video and TV"],
+   [97,2,"Choosing"]
   ]},
   {"file":
    "money.md",
