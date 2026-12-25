@@ -57,11 +57,11 @@ async function save(c: Ctx, t: MarketingTalk, version: number):
 }
 
 function fresh(c: Ctx, p: Point, channel: "review-point" | "return" |
-  "override", to: string, answered?: string): MarketingTalk {
+  "override", to: string, own?: string): MarketingTalk {
   const id = talkId(c, p);
   return { ...marketingTalkOpen({ id, client: c.env.run.client, channel,
     opener: p.by, to, question: `${p.id}: ${p.text}`,
-    ...(answered === undefined ? {} : { answered }) }, c.at.now),
+    ...(own === undefined ? {} : { answered: own }) }, c.at.now),
   ref: refOf(c.d) };
 }
 
@@ -122,13 +122,10 @@ async function raised(c: Ctx, after: MarketingEnvelope,
   return null;
 }
 
-/** The decision on one point, as the answer the reviewer confirms. */
-function decision(p: Point, items: readonly Item[]): string {
-  const o = items.find((x) => x.point === p.id);
-  const due = o?.due === undefined ? "" : ` due ${o.due}`;
-  return `Signed over ${p.id}, now an open item of ${o?.owner}${due}: `
-    + `${o?.item}`;
-}
+/** The signer's own words on a point it passes over: the open item it
+ * wrote for it. */
+const decision = (p: Point, items: readonly Item[]): string | undefined =>
+  items.find((x) => x.point === p.id)?.item;
 
 /** The point's talk turned to the signer and answered by the decision;
  * null where it has ended or a ruling stands. */
@@ -136,6 +133,7 @@ async function overridden(c: Ctx, p: Point, items: readonly Item[]):
   Promise<{ id: string } | Fail> {
   const by = c.env.run.agent;
   const text = decision(p, items);
+  if (text === undefined) return failed("no open item for " + p.id);
   const got = await read(c, talkId(c, p));
   if (!got) {
     const t = fresh(c, p, "override", by, text);

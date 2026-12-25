@@ -2,7 +2,7 @@
 // writes none. Without them the verdict is refused and asked again.
 import { describe, expect, it } from "vitest";
 import {
-  block, decide, review, revise, rigB, talks,
+  block, decide, note, review, revise, rigB, talks,
 } from "./talk-share-b-kit";
 import { marketingTodoOf }
   from "../../../src/marketing/services/orchestrator-todo";
@@ -53,5 +53,18 @@ describe("the task that asks for a close", () => {
       artifact: "marketing-strategy",
       version: 2 } as never, [], { own: ["p-1: Fix it."] } as never);
     expect(todo).toContain("`words`");
+  });
+});
+
+describe("the answer to a point passed over", () => {
+  it("is the signer's own open item, nothing built around it", async () => {
+    const r = await rigB();
+    const a = await review(r, 1, { points: [note("p-2")] });
+    expect(a.ok, a.message).toBe(true);
+    const b = await decide(r, 1, "pass",
+      { items: [{ item: "Do it later.", point: "p-2" }] });
+    expect(b.ok, b.message).toBe(true);
+    const t = (await talks(r, "override"))[0]!;
+    expect(t.turns!.at(-1)!.text).toBe("Do it later.");
   });
 });
