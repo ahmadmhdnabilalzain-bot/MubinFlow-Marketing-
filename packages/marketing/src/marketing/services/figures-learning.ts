@@ -8,6 +8,7 @@ import {
   type NotePost,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
+import { marketingTalkHeldRelease } from "./talks-held";
 
 const GULF_MS = 4 * 3_600_000;
 const gulf = (iso: string) => new Date(Date.parse(iso) + GULF_MS);
@@ -84,5 +85,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   }
   const w = await store.replace(client, "alarm", { ...got.record,
     answer: { by, at, kind: a.kind, words: a.words } }, got.version);
-  return w.ok ? { ok: true } : { ok: false, why: "the alarm changed" };
+  if (!w.ok) return { ok: false, why: "the alarm changed" };
+  // the way out of a held talk
+  return kind !== "talk-held" || await marketingTalkHeldRelease(store,
+    client, subject, by, a.words, at) ? { ok: true }
+    : { ok: false, why: "the held talk could not be released" };
 }

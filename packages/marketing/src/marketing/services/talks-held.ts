@@ -1,19 +1,28 @@
 // A talk whose seat has nothing to say holds its order, and the account
-// manager is told: one alarm for each talk, raised once.
+// manager is told: one alarm each time it is held. Answering that alarm
+// in words is the way out; no time and no silent closing releases it.
 import { MarketingAlarm } from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
-  type MarketingTalk,
+  marketingTalkRetries, marketingTalkRetry, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import type { MarketingStore } from "../ports/store";
+import type {
+  MarketingStore, MarketingStoreOps,
+} from "../ports/store";
 import { marketingToldCut } from "./told-cut";
 
-/** `subject` names the matter; `figures` states what happened. True
- * when the alarm stands. */
+/** The alarm of this hold of `t`: a later hold has its own. */
+export function marketingTalkHeldSubject(t: MarketingTalk): string {
+  const n = marketingTalkRetries(t);
+  const again = n ? ` #${n + 1}` : "";
+  return marketingToldCut(`talk ${t.id}`, 80 - again.length) + again;
+}
+
+/** `figures` states what happened. True when the alarm stands. */
 export async function marketingTalkHeldAlarm(store: MarketingStore,
-  client: string, subject: string, figures: string, at: string):
+  client: string, t: MarketingTalk, figures: string, at: string):
   Promise<boolean> {
-  const name = marketingToldCut(subject, 80);
+  const name = marketingTalkHeldSubject(t);
   const alarm = MarketingAlarm.parse({ client,
     kind: "talk-held", subject: name, raisedAt: at,
     answerBy: marketingAnswerBy(at),
@@ -30,7 +39,22 @@ export async function marketingTalksHeldTold(store: MarketingStore,
   at: string): Promise<void> {
   for (const t of talks.filter(marketingTalkNeedsPerson)) {
     const why = `${what}: ${t.asker} with ${t.to} is held`;
-    if (!await marketingTalkHeldAlarm(store, client, `talk ${t.id}`, why,
-      at)) throw new Error(`no alarm could be raised on talk ${t.id}`);
+    if (!await marketingTalkHeldAlarm(store, client, t, why, at)) throw new Error(`no alarm could be raised on talk ${t.id}`);
   }
+}
+
+/** The answer to a talk-held alarm releases its talk, once, the words
+ * filed as the speaker's own turn. */
+export async function marketingTalkHeldRelease(store: MarketingStoreOps,
+  client: string, subject: string, by: string, words: string, at: string):
+  Promise<boolean> {
+  const l = await store.list(client, "consult",
+    (t) => marketingTalkHeldSubject(t) === subject);
+  if (!l.ok) return false;
+  for (const { record, version } of l.records) {
+    const w = await store.replace(client, "consult",
+      marketingTalkRetry(record, at, { by, words }), version);
+    if (!w.ok) return false;
+  }
+  return true;
 }

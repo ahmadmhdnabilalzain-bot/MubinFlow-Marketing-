@@ -166,7 +166,7 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       if (m.talk.turns.at(-1)?.kind === "ruling"
         || m.talk.turns.at(-2)?.kind === "ruling") asked.clear();
     }
-    if (held(t) && !await marketingTalkHeldAlarm(store, client, t.id,
+    if (held(t) && !await marketingTalkHeldAlarm(store, client, t,
       `talk ${t.id} on a team matter is held: ${t.question}`, now)) {
       throw new Error(`talk ${t.id}: the account manager was not told`);
     }

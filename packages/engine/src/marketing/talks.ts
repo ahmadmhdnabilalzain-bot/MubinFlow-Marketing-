@@ -100,9 +100,13 @@ export const marketingTalkNoes = (t: MarketingTalk) =>
 
 /** A no the manager still owes an answer: each is a round, and after the
  * last round the talk holds as it is. */
-export const marketingTalkNoDue = (t: MarketingTalk) =>
-  marketingTalkNoes(t).length > 0 && since(t)
+export const marketingTalkNoDue = (t: MarketingTalk) => {
+  const now = since(t);
+  const retried = now.map((x) => x.kind === "event" && x.text === RETRY)
+    .lastIndexOf(true);
+  return marketingTalkNoes(t).length > 0 && now.slice(retried + 1)
     .filter((x) => x.kind === "ruling").length < MARKETING_TALK_ROUNDS;
+};
 
 /** The agents whose move the talk waits for; [] when it has ended. */
 export function marketingTalkWaits(t: MarketingTalk): Agent[] {
@@ -209,7 +213,7 @@ export function marketingTalkRule(t: MarketingTalk, by: string,
 }
 
 const SILENT = "gave no words when asked";
-const RETRY = "a person asked for another try";
+const RETRY = "another try was asked for";
 const UNCLEAR = "ruled without saying whether the work stands";
 
 /** How often `fact` is on record of `who`, since the last answer, ruling
@@ -253,9 +257,17 @@ export const marketingTalkBookkeeping = (x: MarketingTalkTurn) =>
   x.kind === "event" && (x.text === RETRY
     || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`));
 
-/** A person's "try again": the silent seats may be asked afresh. */
-export const marketingTalkRetry = (t: MarketingTalk, at: string) =>
-  note(t, t.asker, RETRY, at);
+/** "Try again": every seat may be asked afresh, within the same limits.
+ * Words said with it are filed as their speaker's own turn. */
+export const marketingTalkRetry = (t: MarketingTalk, at: string,
+  said?: { by: string; words: string }): MarketingTalk => {
+  const next = note(t, t.asker, RETRY, at);
+  return said ? add(next, said.by as Agent, "ask", said.words, at) : next;
+};
+
+/** How often a held talk has been released. */
+export const marketingTalkRetries = (t: MarketingTalk): number =>
+  since(t).filter((x) => x.kind === "event" && x.text === RETRY).length;
 
 /** A ruling that the work does not stand, not yet acted on. */
 export const marketingTalkDue = (t: MarketingTalk): boolean =>

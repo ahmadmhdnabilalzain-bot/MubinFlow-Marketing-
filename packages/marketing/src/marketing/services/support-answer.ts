@@ -154,6 +154,14 @@ const queue = async (env: Env, e: MarketingSupportEntry, id: string,
  * Where it drafted nothing, no answer is filed and the question stays
  * open. Written before the last reply record, so a failed pass tells
  * it. */
+/** The account manager is told of the talk nobody drafted in. */
+async function undrafted(env: Env, e: MarketingSupportEntry, seat: string) {
+  const t = await env.store.get(e.client, "consult",
+    marketingKeyedId("talk-support", e.client, e.id));
+  return t.ok && marketingTalkHeldAlarm(env.store, e.client, t.record,
+    `support entry ${e.id}: ${seat} drafted nothing`, env.now());
+}
+
 async function back(env: Env, e: MarketingSupportEntry, seat: string,
   answered: string | undefined): Promise<boolean> {
   const now = env.now();
@@ -185,8 +193,7 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
     return;
   }
   // passed up and nothing drafted: the talk stays open and holds
-  if (round > 1 && !d && !await marketingTalkHeldAlarm(env.store, e.client,
-    e.id, `support entry ${e.id}: ${seat} drafted nothing`, env.now())) {
+  if (round > 1 && !d && !await undrafted(env, e, seat)) {
     out.failed += 1;
     return;
   }
