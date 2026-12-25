@@ -17,7 +17,7 @@ export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
 Error.stackTraceLimit = 80;
 const mode = () => process.env.TALK_PLANT;
 const unhad = () => Number(/^unhad(\d)$/.exec(mode())?.[1] ?? 0);
-const sides = [];
+let agreed = 0;
 const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
 const textOf = (v) => (typeof v === 'string' ? v : v?.text);
 const args = (a) => { try { return JSON.stringify(a) ?? ''; } catch {
@@ -51,10 +51,13 @@ function inShape(out, mine) {
   return 'text' in out ? { ...out, text: JSON.stringify(mine) } : mine;
 }
 
-/** Under `unhad`: the chosen side's "no, say it again", for ever. */
-function refusing(v, who) {
-  if (!sides.includes(who)) sides.push(who);
-  if (sides.indexOf(who) !== unhad() - 1) return v;
+/** Under `unhad1` nobody asked to have a ruling says yes; under `unhad2`
+ * the first asked does, and whoever is asked after never does. */
+function refusing(v) {
+  if (agreed < unhad() - 1) {
+    agreed += 1;
+    return v;
+  }
   seen.refused += 1;
   return inShape(v, { confirmed: false, words: 'Say it again.' });
 }
@@ -89,10 +92,6 @@ function counted() {
     ruled: seen.ruled })}\n`);
   process.exit(0);
 }
-
-/** Who was asked to confirm: the seat by name, else what the call says. */
-const sideOf = ([q], loose) => (typeof q === 'string' ? q
-  : q?.role ?? q?.agent ?? q?.seat ?? loose);
 
 /** A yes or no to "have you this ruling", however the seat shapes it and
  * whichever code asked. */
@@ -132,7 +131,7 @@ export function plant(fn) {
     const out = (v) => {
       const have = unhad() ? asksHave(v, given, asked)
         : asked && typeof json(textOf(v))?.confirmed === 'boolean';
-      if (have && unhad()) return refusing(v, sideOf(a, loose));
+      if (have && unhad() && seen.ruled > 0) return refusing(v);
       // unhad0: the same standing ruling, confirmed by both
       const made = turned(v, files);
       if (made !== v || have) return made;

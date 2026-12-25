@@ -77,8 +77,8 @@ export default async function probe() {
   await step(never, 'differs');
   // the next step refuses, buys no build and files no second row
   const none = () => assert.fail('no build is left to buy');
-  assert.equal((await told(() => step(never, 'differs', none), () =>
-    buildMatchProblems(read(never.file), 1, never.file).join('; '))).ok,
+  assert.equal((await told(() => step(never, 'differs', none), (r) => (r.ok ? ''
+    : buildMatchProblems(read(never.file), 1, never.file).join('; ')))).ok,
   false);
   assert.deepEqual(read(never.file).approvals.filter((r) => r.kind === 'held')
     .map((r) => r.to), ['account-manager']);

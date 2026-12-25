@@ -10,6 +10,7 @@ import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { step } from './plant.mjs';
+import { talkProblems } from '../lib/talks.mjs';
 
 const STEP = 'website-visuals';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -87,7 +88,8 @@ async function run(passes) {
 
 export default async function probe() {
   const good = await run((n) => n > 1);
-  const never = await step(() => run(() => false));
+  const never = await step(() => run(() => false), (o) => (o.signed.includes(
+    STEP) ? '' : talkProblems(o.talks ?? []).join('; ') || 'not signed'));
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };
   const rec = signRecord(open, good.records.at(-1),

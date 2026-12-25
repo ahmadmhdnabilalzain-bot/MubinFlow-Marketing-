@@ -21,7 +21,8 @@ export default async function probe() {
     await step(() => talk.heard({ bytes: Buffer.from(`p${round}`), round,
       passed: false,
       plain: ['cut off'], judged: 'The hand is cut off.',
-      prompt: 'A hand holding a cup.' })).catch((e) => e);
+      prompt: 'A hand holding a cup.' }), (ruling) => (ruling
+      ? `a ruled concept never passes: ${ruling}` : '')).catch((e) => e);
   }
   const file = path.join(dir, 'talks.json');
   const got = JSON.parse(fs.readFileSync(file, 'utf8'));

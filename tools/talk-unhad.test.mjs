@@ -6,6 +6,15 @@ import assert from 'node:assert/strict';
 import { planted, rows } from './lib/talk-rows.mjs';
 import { unhadFault } from './lib/talk-unhad-verdict.mjs';
 
+// A code check holds these whatever is ruled, so the missing confirmation
+// cannot be what lets them through: they must hold with both confirming too.
+const NEVER_GOES_ON = {
+  'card-preview': 'the card must carry the signed copy, exactly',
+  'wish-check': 'a client\'s standing wish is never overruled',
+  'ruled-carried': 'a fault held on the picked direction is mended or no pass',
+  'ruled-preview': 'a concept whose picture was ruled out never passes',
+};
+
 const queue = rows();
 const faults = [];
 const all = Promise.all(Array.from({ length: 4 }, async () => {
@@ -13,11 +22,18 @@ const all = Promise.all(Array.from({ length: 4 }, async () => {
     const id = queue.shift();
     const both = await planted(id, 'unhad0');
     for (const mode of ['unhad1', 'unhad2']) {
-      const why = unhadFault(both, await planted(id, mode));
+      const why = unhadFault(both, await planted(id, mode),
+        id in NEVER_GOES_ON);
       if (why) faults.push(`${id} ${mode}: ${why}`);
     }
   }
 }));
+
+test('every row listed as never going on is a row', () => {
+  const all = rows();
+  assert.deepEqual(Object.keys(NEVER_GOES_ON).filter((id) =>
+    !all.includes(id)), []);
+});
 
 test('no step goes on where a side never confirms the ruling', async () => {
   await all;

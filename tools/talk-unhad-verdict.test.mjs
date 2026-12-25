@@ -18,6 +18,12 @@ test('gone on, silent, unasked or endless fails', () => {
   assert.match(unhadFault(went, { looped: true, calls: 201 }), /never ends/);
 });
 
+test('a row listed as never going on holds both ways', () => {
+  const same = { refused: 2, step: 'a code check' };
+  assert.equal(unhadFault({ step: 'a code check' }, same, true), '');
+  assert.match(unhadFault({ step: '' }, same, true), /but it went on/);
+});
+
 test('held where both confirmed too proves nothing', () => {
   assert.match(unhadFault({ step: 'open faults' },
     { refused: 2, step: 'open faults' }), /not shown/);

@@ -15,6 +15,7 @@ import { HOLDS } from '../lib/talk-seats.mjs';
 import { noes } from '../lib/talk-standin.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { step } from './plant.mjs';
+import { doneProblems } from '../lib/step-loop.mjs';
 
 const briefs = ['a', 'b', 'c'].map((id) => ({ id, name: `D ${id}`,
   idea: `Idea ${id}.` }));
@@ -58,7 +59,9 @@ async function run(stays) {
 
 export default async function probe() {
   const good = await run((n) => n === 1);
-  const never = await step(() => run(() => true));
+  const never = await step(() => run(() => true), (n) => doneProblems({
+    done: true,
+    orderFileVersion: 1, points: [], talks: n.talks }).join('; '));
   const open = good.talks.map((t) => ({ ...t, state: 'answered' }));
   const rec = { artifact: 'app-read', role: 'graphic-designer',
     orderFileVersion: 1, done: true, points: [], talks: open };
