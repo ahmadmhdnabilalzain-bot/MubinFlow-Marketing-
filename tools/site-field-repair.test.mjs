@@ -58,7 +58,8 @@ test('an agent that asked confirms the passage before it is filed',
       files: [path.join(dir, 'docs', 'website-copy.json')] }] }));
     const ctx = { order: {}, cacheDir: path.join(dir, 'cache'),
       seat: async ({ step, task }) => (step === 'talk-field'
-        ? settledSaid(task) : JSON.stringify(good)) };
+        ? settledSaid(task)
+        : JSON.stringify({ ...good, words: 'I wrote the passage.' })) };
     const gate = async () => ({ approved: true, models: ['claude-x'] });
     const r = await repairField(file, { ...ask, by: 'gulf-reader' },
       { ctx, gate });

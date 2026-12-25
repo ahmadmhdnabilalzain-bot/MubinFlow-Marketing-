@@ -1,6 +1,7 @@
 // The owner reads a video's script before anything is paid for: no paid
 // picture, voice or film call is reachable for a video until its script
 // is approved on the order, by any door of the order's seams.
+import { SEAT_YES } from './lib/seat-yes.mjs';
 import './lib/ts-load.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -35,7 +36,7 @@ function rig({ revised, repaired } = {}) {
   };
   const seams = socialSeams({ arabicGate: standInArabic, base,
     platform: 'instagram', jobsRoot: path.join(base, 'jobs'), job: 'gate',
-    agents: { write: async () => [reel()], seat: async () => ({ ok: true }),
+    agents: { write: async () => [reel()], seat: async () => SEAT_YES,
       repair: async (_b, p) => repaired ?? p,
       revise: async () => revised },
     pictures: async () => { paid.push('picture');

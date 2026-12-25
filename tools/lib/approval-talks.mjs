@@ -20,7 +20,8 @@ export function makerOf(artifact) {
 export const heldTalks = (talks, artifact) => (talks ?? []).filter((t) =>
   t.state !== 'confirmed' && t.id.split(':')[1] === artifact);
 
-const said = (reasons, or) => (reasons ?? []).join('; ').trim() || or;
+/** A seat's reasons as one line; '' where it gave none. */
+export const said = (reasons) => (reasons ?? []).join('; ').trim();
 const log = (t) => (t.turns ?? []).map((x) => ({ seat: x.by, kind: x.kind,
   reasons: [x.text] }));
 
@@ -71,7 +72,7 @@ export async function judged(run, t, v) {
 }
 
 const verdict = (r) => ({ settled: r.verdict === 'approve',
-  words: said(r.reasons, r.verdict) });
+  words: said(r.reasons) });
 
 /** The colleague's latest words, shown beside what else was filed. */
 const heardFrom = (t, records) => (t.channel === 'approval-consult'
@@ -92,7 +93,7 @@ async function readingOf(run, t) {
 const answerTo = async (run, t, open) => (t.channel === 'approval-consult'
   && !t.id.includes(':up:') ? said((await run.ask({ kind: 'consult',
     seat: t.to, asker: t.asker, artifact: run.artifact, question: open,
-    positions: run.records })).reasons, 'no change of view')
+    positions: run.records })).reasons)
   : (await run.ask({ kind: 'answer', seat: t.to, asker: t.asker,
     artifact: run.artifact, question: open })).words);
 
@@ -109,7 +110,7 @@ export async function handUp(run, seat, up, why) {
   const n = run.talks.length + 1;
   await step(run, { id: `approval-consult:${run.artifact}:up:${n}`,
     channel: 'approval-consult', asker: seat, to: up,
-    question: `I hand this up to you: ${why}` });
+    question: why });
 }
 
 /** Ends every open talk of the artefact. A seat reads once for all its

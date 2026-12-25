@@ -1,5 +1,6 @@
 // Runs the cases of tools/social-carousel-paths.test.mjs under tsx: the
 // real seams with a scripted writer and a counted picture maker.
+import { SEAT_YES } from './seat-yes.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -23,7 +24,7 @@ const at = '2026-12-22T08:00:00Z';
 function rig(name, { proof = true, first, revised, standIn = false }) {
   const base = path.join(tmp, name), paid = [];
   const agents = { write: async () => [first], repair: async (_b, p) => p,
-    seat: async () => ({ ok: true }), revise: async () => revised };
+    seat: async () => SEAT_YES, revise: async () => revised };
   const seams = socialSeams({ arabicGate: standInArabic, agents, base,
     platform: 'instagram', proof, jobsRoot: path.join(base, 'jobs'),
     job: `INT-social-${name}`, standIns: false,

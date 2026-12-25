@@ -2,6 +2,7 @@
 // seat sends a film back; the writer's new film fails its first make;
 // the render's refusal goes back to the writer (as in the first make)
 // and the piece does not carry the error. Fake doors; nothing is sent.
+import { SEAT_YES } from './seat-yes.mjs';
 import { standInTalk } from './social-talk-standin.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
@@ -26,7 +27,7 @@ const agents = { write: async () => [reel(SPOKEN)],
   repair: async () => { log.repairs.push(phase); phase = 'rework';
     return reel(next()); },
   seat: async () => (seats += 1) === 1 ? { ok: false,
-    reasons: ['the film opens too slowly'] } : { ok: true },
+    reasons: ['the film opens too slowly'] } : SEAT_YES,
   revise: async () => reel(next()) };
 const ports = () => { const p = fakePorts(log.calls);
   return { ...p, shot: async (a) => { if (phase === 'rework' && !failed) {

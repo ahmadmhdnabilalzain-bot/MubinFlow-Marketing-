@@ -54,7 +54,8 @@ const drafting = (list: unknown[]): GuideDrafter & { calls: unknown[] } => {
   const f = Object.assign(async (i: unknown) => {
     f.calls.push(i);
     const d = list[Math.min(f.calls.length, list.length) - 1];
-    return { draft: d, read: [PAGE] };
+    return { draft: d, read: [PAGE],
+      said: `Draft ${f.calls.length}: written from the help page.` };
   }, { calls: [] as unknown[] });
   return f;
 };
@@ -62,7 +63,9 @@ const checking = (verdicts: (boolean | "missing")[]):
 GuideChecker & { calls: number } => {
   const f = Object.assign(async (i: { guide: MarketingGuideDraft }) => {
     const ok = verdicts[Math.min(f.calls++, verdicts.length - 1)];
-    return { steps: i.guide.steps.map((s, n) => ({ id: s.id,
+    return { said: ok === true ? "Every step is on the page."
+      : "A step is not on the page yet.",
+    steps: i.guide.steps.map((s, n) => ({ id: s.id,
       ok: ok === true || (ok === "missing" && n > 0),
       note: ok === true ? "supported by the page" : "not on the page" }))
       .filter((s, n) => !(ok === "missing" && n === 0)) };
@@ -72,7 +75,11 @@ GuideChecker & { calls: number } => {
 const run = (w: Awaited<ReturnType<typeof world>>, d: GuideDrafter,
   c: GuideChecker, arabic?: (en: string, ar: string) => Promise<boolean>) =>
   marketingBuildGuide(w.env, { operator: OP, drafter: d, checker: c,
-    ...(arabic ? { arabic } : {}) }, C, w.job, "zedhosting");
+    seats: SEATS, ...(arabic ? { arabic } : {}) }, C, w.job, "zedhosting");
+const SEATS = {
+  rule: async () => "Hold it: the page does not show the step.",
+  have: async (who: string) => ({ confirmed: true,
+    words: `${who}: I have the ruling and leave the guide held.` }) };
 const taskOf = async (w: Awaited<ReturnType<typeof world>>) => {
   const t = await w.store.get(C, "guide-task", `${w.job}/zedhosting`);
   if (!t.ok) throw new Error("no task");
@@ -248,5 +255,48 @@ describe("three rounds at most, then held for the operator", () => {
       const sentence = await marketingNeedGuide(w.env, OP, C, w.job,
         "Zed Hosting", D);
       expect(sentence.ok && sentence.state).toBe("held");
+    });
+});
+
+const moves = async (w: Awaited<ReturnType<typeof world>>) =>
+  (await taskOf(w)).talk?.turns.filter((t) => t.kind !== "event")
+    .map((t) => `${t.by} ${t.kind}`);
+const DEV = "web-developer", QA = "quality-reviewer";
+
+describe("the check of a guide is a talk (build-review)", () => {
+  it("a pass is the checker's confirmation of the drafter's words",
+    async () => {
+      const w = await world();
+      await run(w, drafting([draft()]), checking([true]));
+      expect((await taskOf(w)).talk?.state).toBe("confirmed");
+      expect(await moves(w)).toEqual([`${DEV} answer`, `${QA} confirm`]);
+      expect((await taskOf(w)).talk?.turns.at(-1)?.text)
+        .toBe("Every step is on the page.");
+    });
+  it("three refusals go to the manager above both, and both confirm",
+    async () => {
+      const w = await world();
+      const r = await run(w, drafting([draft()]), checking([false]));
+      expect(r.ok && r.task.state).toBe("held");
+      const t = await taskOf(w);
+      expect(t.talk?.state).toBe("confirmed");
+      expect((await moves(w))?.slice(-3)).toEqual([
+        `${t.talk?.ruler} ruling`, `${QA} confirm`, `${DEV} confirm`]);
+      expect([DEV, QA]).not.toContain(t.talk?.ruler);
+      expect(t.heldBecause).toContain("Hold it");
+    });
+  it("a seat with no words is asked once more, then the run stops",
+    async () => {
+      const w = await world();
+      let calls = 0;
+      const mute: GuideDrafter = async () => {
+        calls += 1;
+        return { draft: draft(), read: [PAGE], said: " " };
+      };
+      const r = await run(w, mute, checking([true]));
+      expect(r.ok ? "" : r.message).toContain("gave no words");
+      expect(calls).toBe(2);
+      expect((await taskOf(w)).rounds).toBe(0);
+      expect(await marketingKeptGuides(w.env, OP)).toEqual([]);
     });
 });
