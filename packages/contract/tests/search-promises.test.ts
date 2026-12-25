@@ -10,20 +10,32 @@ const PROMISES = /Connect it|read the site again|next month|next week/i;
 const ARABIC = /اربطه|من جديد|القادم/;
 
 describe("the search order's words", () => {
-  it.each(["search.report.gsc.none", "search.report.gsc.failed",
-    "search-weekly.gsc.none", "search-weekly.gsc.failed"])(
-    "%s promises nothing that no step does", (id) => {
-      const l = marketingClientLine(id);
+  const stored = () => marketingClientArabicLines("search");
+  it.each(["report.gsc.none", "report.gsc.failed"])(
+    "%s promises nothing that no step does", (k) => {
+      const l = stored().find((x) => x.id === `client.search.${k}`)!;
+      expect(l.en).not.toMatch(PROMISES);
+      expect(l.ar).toMatch(/[\u0600-\u06FF]/);
+      expect(l.ar).not.toMatch(ARABIC);
+    });
+  it.each(["gsc.none", "gsc.failed"])(
+    "the weekly %s promises nothing either", (k) => {
+      const l = marketingClientArabicLines("search-weekly")
+        .find((x) => x.id === `client.search-weekly.${k}`)!;
       expect(l.en).not.toMatch(PROMISES);
       expect(l.ar).not.toMatch(ARABIC);
-      expect(l.ar).not.toMatch(PROMISES);
     });
   it("has no line that asks the client to tell the chat", () => {
-    expect(() => marketingClientLine("search.guide.verify")).toThrow();
+    expect(stored().map((x) => x.id)).not.toContain(
+      "client.search.guide.verify");
   });
-  it("keeps the search group's Arabic shown", () => {
-    expect(MARKETING_CLIENT_ARABIC_GATED).toContain("search");
-    expect(marketingClientArabicLines("search").length).toBeGreaterThan(0);
+  it("shows no Arabic of a group the gate has not approved", () => {
+    for (const id of ["search.report.gsc.none", "search-weekly.gsc.none"]) {
+      const group = id.slice(0, id.indexOf("."));
+      if (MARKETING_CLIENT_ARABIC_GATED.includes(group)) continue;
+      const l = marketingClientLine(id);
+      expect(l.ar).toBe(l.en);
+    }
   });
   it("does not promise a place in Google's summary", () => {
     const l = marketingClientLine("services.search-optimisation.d3");

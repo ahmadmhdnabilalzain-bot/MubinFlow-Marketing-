@@ -646,6 +646,14 @@
       "‏Google Search Console، من {from} إلى {to}: لم يظهر موقعك في أي ",
       "بحث بعد."
     ],
+    "report.gsc.none": [
+      "‏Google Search Console غير مربوط بحسابك، لذلك لا توجد نقرات أو ",
+      "ظهور أو ترتيب لعرضها."
+    ],
+    "report.gsc.failed": [
+      "‏Google Search Console مربوط لكن تعذّرت قراءته هذا الشهر، لذلك ",
+      "لا نعرض أي أرقام."
+    ],
     "report.ai.line": [
       "طرحنا {asked} من أسئلتك المتفق عليها على مساعد ذكي، وذكر نشاطك ",
       "في {named} منها."

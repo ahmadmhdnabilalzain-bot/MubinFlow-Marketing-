@@ -1563,14 +1563,6 @@
    ]
   },
   "search": {
-   "report.gsc.failed": [
-    "Google Search Console is connected but could not be read this ",
-    "month, so no figures are shown."
-   ],
-   "report.gsc.none": [
-    "Google Search Console is not connected, so there are no ",
-    "clicks, impressions or positions to show."
-   ],
    "themes.title": [
     "Keyword themes and content briefs"
    ],

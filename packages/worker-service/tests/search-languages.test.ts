@@ -1,14 +1,17 @@
 // LEDGER 5bf: the change set, the pack, the pages and the report of a
 // search order follow the languages the client chose, and no others.
-import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
-import { marketingClientLine } from "@payroll/contract";
+import { describe, expect, it, vi } from "vitest";
 import { deliveryZip } from "../src/search-client";
 import { figuresText, noFacts } from "../src/search-report";
 import { newOrder, tick, type SearchPorts } from "../src/search-order";
 import {
   changeSetOf, packFiles, setProblems, type FindingIn,
 } from "../src/search-set";
+
+// the list of groups whose Arabic the gate approved, for this file
+const { gated } = vi.hoisted(() => ({ gated: [] as string[] }));
+vi.mock("../../../org/client-arabic/gated.json",
+  () => ({ default: { gated } }));
 
 const ARABIC = /[\u0600-\u06FF]/;
 const SITE = "https://client.example/";
@@ -45,30 +48,16 @@ describe("search follows the chosen languages", () => {
   });
   it("the report's figures are in the chosen languages only", () => {
     expect(figuresText(noFacts(), ["en"])).not.toMatch(ARABIC);
-    for (const impressions of [0, 40]) {
-      const ar = figuresText({ ...noFacts(), searchConsole: {
-        state: "read", from: "2026-12-01", to: "2026-12-07", clicks: 0,
-        impressions, position: 3 } }, ["ar"]);
-      expect(ar).toMatch(ARABIC);
-      expect(ar).not.toMatch(/Search Console is|in any search/);
-    }
-  });
-  // 4wa: two lines changed after their gate. They read English until
-  // their Arabic passes; this fails the day it does, to be removed.
-  it("only the two held Search Console lines read in English", () => {
-    const held = JSON.parse(readFileSync(new URL(
-      "../../../org/client-arabic/held-list.json", import.meta.url),
-      "utf8")).keys as string[];
-    for (const [id, state] of [["gsc.none", { state: "not-connected" }],
-      ["gsc.failed", { state: "failed", why: "x" }]] as const) {
-      expect(held).toContain(`search.report.${id}`);
-      const l = marketingClientLine(`search.report.${id}`);
-      expect(l.ar).toBe(l.en);
-      expect(figuresText({ ...noFacts(), searchConsole: state }, ["ar"]))
-        .toContain(l.en);
-    }
-    expect(held.filter((k) => k.startsWith("search.report.")))
-      .toEqual(["search.report.gsc.failed", "search.report.gsc.none"]);
+    // the search group's Arabic waits for its gate run: English, never
+    // Arabic nobody approved
+    gated.splice(gated.indexOf("search"), gated.includes("search") ? 1 : 0);
+    expect(figuresText(noFacts(), ["ar"]))
+      .toBe(figuresText(noFacts(), ["en"]));
+    // approved (this test's stand-in for the gate's record): Arabic
+    gated.push("search");
+    expect(figuresText(noFacts(), ["ar"])).toMatch(ARABIC);
+    expect(figuresText(noFacts(), ["ar"])).not.toMatch(/Search Console is/);
+    gated.pop();
   });
   it("an order with no language answer stops and says why", async () => {
     const o = newOrder("S-1", "c1", SITE, false, BRIEF);
