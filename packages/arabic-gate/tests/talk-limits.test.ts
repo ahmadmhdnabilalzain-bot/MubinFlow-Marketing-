@@ -54,6 +54,6 @@ it("keeps the working limits and the calls of one text", {
       max.total = Math.max(max.total, total);
     }
     // three rewrites, and the one a ruling sends back
-    expect(max).toEqual({ total: 42, editor: 6, second: 5, writer: 4,
-      ruler: 10, receipts: 20, rewrites: 4 });
+    expect(max).toEqual({ total: 37, editor: 6, second: 5, writer: 4,
+      ruler: 9, receipts: 18, rewrites: 4 });
 });

@@ -214,3 +214,27 @@ test('only a whole answer that is an ask is a question', () => {
   assert.equal(askedIn(`\`\`\`json\n${ask('gulf-reader')}\n\`\`\``).to,
     'gulf-reader');
 });
+
+for (const silent of ['copywriter', 'web-developer']) {
+  test(`ruled that the work stands, ${silent} never has it: held`, async () => {
+    const w = openTalkWorld();
+    let calls = 0;
+    await assert.rejects(w.run((c) => {
+      calls += 1;
+      if (calls > 40) throw new Error('the calls never end');
+      if (c.task.includes('You are above both')) {
+        return '{"stands":true,"words":"Keep the line."}';
+      }
+      if (c.task.includes('"confirmed"')) {
+        return JSON.stringify({ confirmed: c.agent !== silent,
+          words: c.agent === silent ? 'Which line?' : 'I have it.' });
+      }
+      if (asked(c)) return ask('web-developer', 'Still unclear.');
+      if (c.agent === 'web-developer') return 'Forty.';
+      return ask('web-developer');
+    }), { name: 'TalkHeld' });
+    assert.ok(calls <= 40, `${calls} paid calls`);
+    assert.notEqual(w.talks()[0].state, 'confirmed');
+    assert.match(folderTalkProblems(w.dir)[0], /not confirmed/);
+  });
+}
