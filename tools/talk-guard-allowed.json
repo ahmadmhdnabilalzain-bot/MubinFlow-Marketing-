@@ -49,7 +49,7 @@
     "reason": "The reply is the turn; the literal instructs." },
   {
     "file": "tools/lib/read-back-talk.mjs",
-    "line": "await seatTalk(state.talks, { id,",
+    "line": "await seatTalk(state.talks, { id: open?.id ?? fresh,",
     "reason": "settle() carries the ruling out itself, by act or again." },
   {
     "file": "tools/lib/site-arabic-confirm.mjs",
