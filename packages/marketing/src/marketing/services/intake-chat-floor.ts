@@ -40,18 +40,7 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       problems.push("nothing is recorded before the client speaks");
     } else if (!known) problems.push(`"${f.field}" is not a field of the `
       + "questions; write it in the brief");
-<<<<<<< HEAD
     else if (v === "") problems.push(`"${f.field}" has no value`);
-    else if (v.length > VALUE_HELD) problems.push(tooLong(f.field,
-      VALUE_HELD));
-=======
-    else if (f.notNeeded === true) {
-      const no = marketingLineLeftOutRefusal(
-        marketingIntakeLine(st.service, f.field)!, st.sector);
-      if (no) problems.push(no);
-      else { out.add(f.field); delete floor[f.field]; }
-    } else if (v === "") problems.push(`"${f.field}" has no value`);
->>>>>>> origin/claude/w-no-limits
     else if (closeRefusal(st, f.field, v)) {
       problems.push(closeRefusal(st, f.field, v)!);
     } else if (f.field === "site" && siteKept) {
