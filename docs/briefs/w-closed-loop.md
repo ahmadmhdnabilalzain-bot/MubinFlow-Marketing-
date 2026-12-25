@@ -108,7 +108,7 @@ named above, their tests, the shared agent protocol, and
 `docs/standards/hand-offs.md` (section on the envelope). Out: `LEDGER.md`,
 `HANDOVER.md`, `org/org.json`, `org/artifacts.json`, `org/runtime.json`,
 `agents/` (generated: leave them to the lead), and every pack under
-`skills/`. `w-org-23` is taking the agents from 31 to 23 at the same
+`skills/`. `w-org-23` is taking the agency to 23 agents at the same
 time: never write an agent's id into the new code where the org data can
 give it, and use only ids that stay (`film-editor`, `copywriter`,
 `web-developer`, `creative-director`...) in tests.

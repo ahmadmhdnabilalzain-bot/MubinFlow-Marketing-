@@ -59,13 +59,23 @@ agent that takes them.
 6. **Models.** `film-editor` runs on `claude-opus-5-6`, because it now
    writes the sound prompts and prompt writers are on Opus (4hg). The
    other four stay on `claude-sonnet-5-6`. Change nobody else's model.
-7. **Filed records keep their old names.** `spend/`, `jobs/` records,
-   `docs/history/`, `docs/verification/`, the owner's words in
-   `LEDGER.md` and signed Arabic records are the past: untouched. Reading
-   an old record that names a gone agent must still work, through ONE
-   table of past agents in `packages/contract` (gone id to taking id),
-   used only when stored records are read, never for new ones. A new task
-   or document for a gone agent is refused.
+7. **The eight names are nowhere**, the owner's word of 25 December 2026:
+   "the 8 agents you removed shouldnt exist anywhere in the code"; "i dont
+   wanna see the old organization chart or 31 agents anywhere else ever".
+   That holds for records, guides, exams, reports, comments, file names
+   and settings as much as for code. In a filed record (`jobs/`,
+   `spend/`, `docs/`) the seat's name becomes the taking agent's; no
+   amount, date, verdict or count in it changes, and a hash over it is
+   made again by the tool that makes it. There is no table of past
+   agents and no fallback in the code: a gone id is simply unknown and
+   refused. Only `docs/history/chat-*` (the talk with the owner, word for
+   word) is not rewritten.
+   **One list of agents.** `org/org.json` is the only one: every other
+   list, chart, count, alias or nickname of an agent (the `aliases` of
+   `org/model-door.json`, seat names such as `media-generation`,
+   `arabic-seat`, `intake`, `motion-notes`, old charts in
+   `docs/direction/` and `docs/plan/`) is made from it or deleted, and
+   each call names the real agent.
 8. **What is replaced is deleted** (5cx): agent folders, runtime rows,
    settings, tests of a hand-over that no longer exists, mentions.
 9. Never skip, loosen or quarantine a test. A test that names a gone
@@ -87,19 +97,34 @@ agent that takes them.
 - `org/org.json` holds exactly these 23 ids, each reached from the
   managing director, `reportsTo` and `manages` in agreement.
 - No document's maker reviews, signs or approves it.
-- No gone id stands anywhere but in the past (point 7): one test that
-  scans the tracked files, with its allowed folders listed and a reason
-  each. It must not trip on plain craft words.
-- An old record naming a gone agent reads; a new one is refused.
+- The eight names stand nowhere: one test reads every tracked file, its
+  text and its path, in id form and in title form, English and Arabic. It
+  holds the names as SHA-256 hashes of the normalised words, so the test
+  itself never shows them. Its only skipped path is `docs/history/chat-*`;
+  its only allowed phrases are true craft terms that are no agent (the
+  browser's "compositor thread" and its like), each listed.
+- Any agent id anywhere in the data or the code is one of the 23, and no
+  text says there are 31.
+- A task, a document or a record for an unknown agent is refused.
 
-## Files
+## Files, in four parts
 
-In: `org/`, `agents/`, `skills/`, `evals/`, `docs/standards/`, `tools/`,
-`CLAUDE.md` (the number 31 only), and code under `packages/` and `apps/`
-where it names a gone agent. Out: `LEDGER.md`, `HANDOVER.md`,
-`org/ledger-*` except rows that name a gone agent, and the talk between
-agents (questions, hand-over confirmations, escalations, meetings, points
-of a review), which `w-closed-loop` builds at the same time. In these
+Part 1 goes first and pushes the renames (`git mv`), `org/` and the
+generated files within its first 20 minutes; the lead then starts the
+other three from that commit. Each part has its own branch.
+
+- **Part 1**, `claude/w-org-23`: `org/`, `agents/`, `packages/`, `apps/`,
+  `tools/`, the renames under `skills/` and `evals/`, every generated
+  file, the root files but `LEDGER.md` and `HANDOVER.md`, the new tests.
+- **Part 2**, `claude/w-org-23-packs-a`: the text of `skills/` packs and
+  `evals/` folders whose name begins with a to d, after the renames.
+- **Part 3**, `claude/w-org-23-packs-b`: the same, e to z.
+- **Part 4**, `claude/w-org-23-docs`: `docs/` (not `docs/briefs/w-org-23.md`
+  and `docs/briefs/w-closed-loop.md`, which the lead deletes at the end),
+  `jobs/`, `spend/`, and the two red tests' exam and page.
+
+Nobody touches `LEDGER.md` or `HANDOVER.md` (the lead does), nor the talk
+between agents, which `w-closed-loop` builds at the same time. In these
 files change only an agent's name, nothing else:
 `packages/contract/src/marketing-consult.ts`, `marketing-envelope.ts`,
 `marketing-points.ts`, `marketing-tools.ts`, and
@@ -108,7 +133,6 @@ misc,review,moves}.ts`, `orchestrator-*.ts`, `tools/lib/step-loop.mjs`.
 
 ## Work order
 
-Data first (`org/`), then `npm run gen`, then code, packs, exams, docs.
 Commit and push after each part, at least every 30 minutes. Work the
 packs in parallel with your own scripts, but read each changed sentence.
 After an edit under `skills/`, `evals/` or `docs/standards/`, refresh its
@@ -119,6 +143,9 @@ line-audit row as lean rule 9 says.
 - `npm run check` passes. Run its parts side by side, not one by one,
   and without overloading the machine. Every failure is named with its
   cause; one that also fails on the base branch is proven so.
+- Parts 2 to 4: your own files are clean of the eight names, read by
+  meaning, and the checks that read them pass. The points below are part
+  1's.
 - A live, unpaid walk of one order for each of the five taking agents
   through the real host with the runner's stand-in, its output filed in
   `docs/verification/org-23.md`.
