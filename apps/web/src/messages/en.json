@@ -472,7 +472,8 @@
       "platform": {
         "meta": "Facebook and Instagram",
         "tiktok": "TikTok",
-        "google": "Google",
+        "google": "Google Search",
+        "youtube": "YouTube",
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
@@ -704,7 +705,8 @@
       "name": {
         "meta": "Facebook and Instagram",
         "tiktok": "TikTok",
-        "google": "Google",
+        "google": "Google Search",
+        "youtube": "YouTube",
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",

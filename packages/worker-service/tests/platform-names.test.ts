@@ -22,7 +22,7 @@ export const ARABIC_SPELLINGS = ["فيسبوك", "فيس بوك", "إنستغر�
   "انستغرام", "إنستجرام", "تيك توك", "جوجل", "غوغل", "سناب شات",
   "سناب", "لينكدإن", "لينكد إن", "ريديت", "ميتا", "إكس"];
 const LATIN = ["Facebook", "Instagram", "TikTok", "Google", "Snapchat",
-  "LinkedIn", "X", "Reddit"];
+  "LinkedIn", "X", "Reddit", "YouTube"];
 const clean = (t: string) => {
   for (const w of ARABIC_SPELLINGS) expect(t).not.toContain(w);
 };

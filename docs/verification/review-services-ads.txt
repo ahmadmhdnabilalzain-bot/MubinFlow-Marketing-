@@ -123,3 +123,46 @@ more (WLA-03)
 https://connect.example.test/meta، https://connect.example.test/tiktok، 
 https://connect.example.test/google. لا نطلب كلمة مرور 
 أبدًا.
+
+Second round, same day: reviewed up to 19fb4fa428 (upload road, needs).
+Later writer commits, up to a8a5074c28, are not reviewed.
+Changed: a removed ad file no longer passes the till; a platform whose
+ad links to the website is not paid for without one (one rule for till
+and writer). Tests and journeys give a website and a file.
+
+Checks, no model reachable (ANTHROPIC_BASE_URL=http://127.0.0.1:9):
+contract 3980; marketing 3275; worker-service 1168 (2 skipped); engine
+3046; delivery-profiles 138; host-prod without six-orders 877 (4
+skipped); apps/web ads, connect and wording 148; tsc 0 errors in each.
+six-orders alone: 4 pass, organic-social fails (research step has no
+stand-in). Journeys (three files): 13 passed, 2 skipped. Related tool
+tests: 6 of 1301 fail, as before. Upload road run on the real web routes
+for TikTok, Snapchat, LinkedIn, Reddit and Meta: none, wrong, right,
+removed. Not proven: a real phone, and real platform acceptance.
+
+Third round: the writer's commits up to d80404ba70 (floors, "Google
+Search", YouTube). Changed: the YouTube writer is told its 90 character
+line and a line of each language is judged alone; a business name too
+long for YouTube or Snapchat is refused before payment; a YouTube order
+is not asked for the account's website; the preview and figures pages
+name YouTube and Google Search. Checks: contract 4001, host-prod ads
+tests 307, apps/web ads and wording 150, engine review 16,
+worker-service ads 413, journeys 13 passed 2 skipped, Arabic check 0
+findings (no spelling layer here), related tool tests 6 of 1301 fail as
+before. Not proven: a live YouTube create and its job answer.
+
+The writer's d1f52c9b30 (click cap, film link, film confirmed) merged:
+one type missing on the preview page added (tsc failed on it). Checks
+after: contract ads 58, worker-service ads 420, host-prod ads tests 311
+and the till test re-run (14), apps/web ads 124, journeys 13 passed 2
+skipped, tsc 0, Arabic check 0 findings.
+
+Fourth round: writer's head 309502da9d (click cap through the
+specialist's own pack, film link on the preview). Changed: the click cap
+is asked twice at most until the client answers or the build changes,
+and an answer is kept across a new plan of the same daily share.
+Checks on the merged head, no model reachable: worker-service ads 426,
+host-prod ads tests 315, apps/web ads 125, contract ads 58, tsc 0,
+journeys 13 passed 2 skipped. Related tool tests: four captions tests
+also fail on main 918e661a94 here (pysubs2 is not installed); two more
+pass on main: landed-org-6 (16) and rules-4rf judge. Not ads files.

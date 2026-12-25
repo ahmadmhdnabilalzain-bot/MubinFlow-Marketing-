@@ -66,6 +66,7 @@ vi.mock("../src/server/ads-figures", () => ({
   adsFiguresFor: async () => ({ ok: true, value: now.months }) }));
 
 const PLAN = `${ORDER}-plan1`;
+const FILM = "https://youtu.be/dQw4w9WgXcQ";
 const q = <T,>(v: T) => Promise.resolve(v);
 
 /** The plan page's records as the real code keeps them. */
@@ -81,6 +82,7 @@ beforeAll(async () => {
   first!.creative.search = { keywords: ["خبز"], headlines: ["خبز"],
     descriptions: ["خبز"] };
   first!.creative.media = { kind: "image", file: "a.png" };
+  first!.creative.film = FILM;
   second!.status = "rewriting";
   s.plan!.wholeUae = true;
   await r.records.put(ADS_ORDER_STATE, key, s);
@@ -147,7 +149,8 @@ const SCREENS: [string, () => Promise<unknown>][] = [
 
 // the client's own words and the platforms' own names
 const DATA = ["Fresh bread every morning.", "Demo Bakery", "Google Ads",
-  "Facebook", "Instagram", "TikTok", "Meta", "Google", "MubinFlow", "AED"];
+  "Facebook", "Instagram", "TikTok", "Meta", "Google", "MubinFlow", "AED",
+  FILM];
 // only pinned held lines are let through; the page's own must all show
 const PINNED = list.keys.filter((k) => k.startsWith("ads-"));
 const OWN = PINNED.filter((k) => k.startsWith("ads-app."));
@@ -193,6 +196,13 @@ describe("the ads pages in English and Arabic", () => {
         .sort()).toEqual([...OWN].sort());
       expect(seen[lang]).toContain("ads-crisis.liftTitle");
     }
+  });
+  it("names the film it does not show, with its link", async () => {
+    now.lang = "en";
+    const { prelude } = await prerender(await preview({}) as never);
+    const html = await new Response(prelude).text();
+    expect(html).toContain(`href="${FILM}"`);
+    expect(plain(html)).toContain("are not shown here");
   });
   it("exempts only lines that still have no gated Arabic", () => {
     for (const k of PINNED) {

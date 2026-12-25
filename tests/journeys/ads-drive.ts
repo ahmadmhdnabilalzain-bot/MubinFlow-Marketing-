@@ -13,6 +13,8 @@ import {
   queuedMessages, runJobs, standInCreatives, type AdsInbound, type JobEnv,
 } from "../../packages/worker-service/src";
 import { saveProfile } from "./profile";
+import { giveAdFiles } from
+  "../../packages/host-prod/tests/ads-files-kit";
 import { payAndStart, signUp, type World } from "./world";
 
 export const FORM = { platforms: [{ platform: "meta", adAccount: null }],
@@ -76,6 +78,7 @@ async function approvePlan(w: World, client: string, order: string) {
 export async function paidAdsClient(w: World, t: { did(s: string): void }) {
   const up = await signUp(w, "paid-social");
   if (!up.order) throw new Error(up.refused?.message ?? "no order");
+  await giveAdFiles(w.h, up.client);
   const saved = await adsFormStore(w.h.db, w.h.time.iso).save(up.client,
     up.order.id, FORM);
   if (!saved.ok) throw new Error(saved.why);

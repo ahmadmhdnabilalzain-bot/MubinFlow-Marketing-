@@ -14,7 +14,10 @@ import { SONNET }
 
 // what a door's seat makes, by the service it files under (4zn)
 const ACTIONS: Record<string, string[]> = {
-  "seo-geo": ["keyword-research", "article-answer"], ads: ["ad-copy"] };
+  "seo-geo": ["keyword-research", "article-answer"],
+  "paid-social": ["ad-copy"] };
+// what a specialist's decision opens, by the decision
+const DECISIONS = { "click-cap": ["ad-bid"] };
 
 type Env = Record<string, string | undefined>;
 export const REPO = path.resolve(import.meta.dirname, "../../..");
@@ -23,17 +26,29 @@ export const REPO = path.resolve(import.meta.dirname, "../../..");
  * in USD, and the service its generations are filed under. */
 export type AskOpts = { job?: string; capEnv?: string;
   service: string };
-/** A reader judges and names no service of its own (a read). */
-export type ReadOpts = Omit<AskOpts, "service">;
+/** A reader judges; the door opens the pool of the service it reads
+ * for, so it too names one. */
+export type ReadOpts = AskOpts;
 
 type Usage = { withUsage: Function;
   jobDir: (r: string, j: string) => string | null;
   writeCap: (d: string, c: number) => void;
   readCap: (d: string) => number | null };
 type Claude = { claudeAsk: (a: { model: string; system: string;
-  task: string }) => Promise<{ text: string }> };
+  task: string; actions?: string[] }) => Promise<{ text: string }> };
 const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
   file)).href) as Promise<T>;
+
+/** The model a roster seat runs on (org/runtime.json); any other role
+ * is refused before a call is made. */
+function seatModel(role: string): string {
+  const { models } = JSON.parse(fs.readFileSync(path.join(REPO,
+    "org/runtime.json"), "utf8")) as { models: Record<string, string> };
+  if (!Object.hasOwn(models, role)) {
+    throw new Error(`role "${role}" is not on the roster`);
+  }
+  return models[role]!;
+}
 
 /** The metered job a door runs under: a folder of its own under the
  * jobs root with a cap in USD, refused past it; null where the jobs
@@ -69,6 +84,7 @@ Promise<Ask | null> {
   // a seat's text is a generation (LEDGER 4ty): the five-step loop; held
   // (4ts) it stops at the draft and throws, so nothing is final
   return async ({ role, system, task }) => {
+    seatModel(role);
     const r = await g.generateWith({ id: `${job}:${role}`, kind: "text",
       service: o.service, actions: ACTIONS[o.service] ?? ["ad-copy"],
       task: `${system}\n\n${task}` }, (q) =>
@@ -83,12 +99,27 @@ Promise<Ask | null> {
 
 /** A reader's one metered call, no generation loop: it judges, it
  * writes nothing the client sees (a yes-or-no reading). */
-export async function readerOf(env: Env, o: ReadOpts = {}):
+export async function readerOf(env: Env, o: ReadOpts):
 Promise<Ask | null> {
   const m = await metered(env, o);
   if (!m) return null;
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({
-    job, step: role, role, root }, () => c.claudeAsk({
-    model: modelForRole(role, SONNET), system, task }))).text;
+    job, step: role, role, root, service: o.service }, () =>
+    c.claudeAsk({ model: modelForRole(role, SONNET), system,
+      task }))).text;
+}
+
+/** A decision a specialist takes, not a text: one metered call on the
+ * seat's own model (org/runtime.json), with the pages its action opens
+ * from that seat's packs. No writing loop. */
+export async function decideOf(env: Env, o: AskOpts &
+{ decision: keyof typeof DECISIONS }): Promise<Ask | null> {
+  const m = await metered(env, o);
+  if (!m) return null;
+  const { u, c, root, job } = m;
+  return async ({ role, system, task }) => (await u.withUsage({ job,
+    step: role, role, root, service: o.service }, () => c.claudeAsk({
+    model: seatModel(role), system, task,
+    actions: DECISIONS[o.decision] }))).text;
 }
