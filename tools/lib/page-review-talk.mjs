@@ -2,6 +2,9 @@
 // refused is a talk with the maker of the site. The maker answers with
 // the next build; the reviewer's own verdict on that build confirms or
 // asks again. No build, no answer: the talk stays open.
+import { buildRecordOf } from './build-folder.mjs';
+import path from 'node:path';
+import { folderWork } from './ruling-case.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { buildOf } from './build-folder.mjs';
@@ -52,6 +55,8 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
     system: talkSystem(role, move), task, files: [] })).text;
   const talk = await settle(talks, {
     id, channel: 'page-review', opener: REVIEWER, answerer: MAKER,
+    material: () => folderWork(`${stamp} ${seen.words}`, path.resolve(
+      path.dirname(file), buildRecordOf(order).rec.buildDir)),
     // which build it was is a fact of the code; the words are the reviewer's
     about: list(seen.returns).join(' | '), fact: stamp,
     read: () => ({ settled: seen.outcome === 'pass', words: seen.words }),

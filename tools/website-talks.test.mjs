@@ -180,5 +180,6 @@ test('R17: a weakness of the concept is a talk with its signer',
     const talk = read(w.file).talks.find((t) => t.to === 'creative-director');
     assert.equal(talk?.asker, 'managing-director');
     assert.ok(talk.turns.some((x) => x.text === 'The idea is thin.'));
-    assert.match(asked[0], /no idea shows/);
+    assert.match(asked.find((t) => t.startsWith('You signed')),
+      /no idea shows/);
   });

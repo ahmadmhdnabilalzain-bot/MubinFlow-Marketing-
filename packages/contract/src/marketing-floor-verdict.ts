@@ -233,6 +233,8 @@ const shape = {
   at: Timestamp,
   /** The judge's talk with the maker (channel `floor-judge`). */
   talk: MarketingConsult.optional(),
+  /** The order the piece was judged for: a release reads it here. */
+  orderFile: text(1, 500).optional(),
 };
 type Shape = z.infer<z.ZodObject<typeof shape>>;
 

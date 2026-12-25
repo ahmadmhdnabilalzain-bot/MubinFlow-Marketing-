@@ -60,7 +60,7 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
     id: `${PREFIX}${id}`, channel: 'arabic-pass', opener: briefWriter(),
     answerer: seat, about: 'the Arabic of the brief says what was meant',
     event: 'answerer',
-    answer: JSON.stringify(ar), save,
+    answer: JSON.stringify(ar), save, material: () => JSON.stringify(ar),
     read: () => reading(run),
     again: () => mend(run),
     rule: async (t) => {

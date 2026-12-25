@@ -26,7 +26,7 @@ async function dropped(x, { talks, save, say, maker, researcher }) {
   const id = nextTalkId(talks, `guide-dropped/${x.gap.action}`);
   const talk = await settle(talks, { channel: 'guide-dropped', id,
     opener: maker,
-    answerer: researcher, event: 'answerer', save,
+    answerer: researcher, event: 'answerer', save, material: () => blockOf(x),
     about: `The guide written for "${x.gap.is}" was dropped: ${x.note}`,
     again: (words) => say(researcher, 'answer',
       `${WHY}\n\n${words}`,

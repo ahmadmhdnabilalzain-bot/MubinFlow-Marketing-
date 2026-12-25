@@ -77,6 +77,7 @@ async function ruleOpenTalks(ask, talks, save, again) {
     const done = await settle(talks, { id: t.id, channel: t.channel,
       // no reading came, so no maker can act: the senior gets the ruling
       opener: t.asker, answerer: t.to, save, act: null,
+      material: () => `No reading of the comment was made: ${t.question}`,
       rule, have: seats.have }).catch((e) => {
       throw new Error(lost ? `${e.message} (${lost})` : e.message);
     });

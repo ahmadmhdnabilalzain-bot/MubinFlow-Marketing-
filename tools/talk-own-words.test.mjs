@@ -211,6 +211,7 @@ test('the director confirms a picture only with it in front of them',
     const ctx = { order: { job: 'INT-look' }, spent: { usd: 0, calls: 0 },
       loop: { models: { review: 'claude-opus-5-6' } },
       cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'look-')),
+      jobsRoot: fs.mkdtempSync(path.join(os.tmpdir(), 'look-job-')),
       log: () => {}, ask: async (c) => {
         shown.push(c.files?.length ?? 0);
         return { text: yes('It reads.'), costUsd: 0, model: c.model };

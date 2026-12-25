@@ -48,7 +48,7 @@ export async function pageTalk(io, deps, state) {
     channel: 'read-back', opener: ASKER, answerer: io.seat,
     event: 'answerer',
     about: `Is this page the brief the client signed? ${io.task}`,
-    handed: 'The page is written.', shown, say: sayOf(deps),
+    handed: 'The page is written.', shown, material: shown, say: sayOf(deps),
     save: hold, again: async (words) => {
       const next = await page(words);
       if (!next) throw new Error('the read-back seat did not answer in the '
