@@ -4,6 +4,7 @@
 // still fewer holds with the reasons: no short or weak set is shown.
 // The model, the network and the spend context come in as `d`:
 // { ask, models, job, jobsRoot }. Nothing here reads a network.
+import { talkProblems } from './talks.mjs';
 import { cardsForOrder } from './concept-card-lines.mjs';
 import { meaningRead } from './card-meaning.mjs';
 import { reviewRanked, seatOf, sendTwinsBack } from './cards-review.mjs';
@@ -145,16 +146,18 @@ export async function runCards(order, d) {
   return finish(order, rec, ch, cards);
 }
 
-function finish(order, rec, ch, cards) {
+export function finish(order, rec, ch, cards) {
   const t = slotTable(order);
   const kept = ch.ranked.map(({ card, total, scores }) => {
     const { planCallId, ...words } = card;
     return { id: card.id, lens: card.lens, planCallId, total, scores,
       filled: fillCard(words, t) };
   });
-  const held = kept.length < SHOW;
-  const why = [...rec.seats.filter((s) => s.error).map((s) => `writer ${
-    s.lens} (round ${s.round}): ${s.error}`),
+  const open = talkProblems(rec.talks);
+  const held = kept.length < SHOW || open.length > 0;
+  const why = [...open, ...rec.seats.filter((s) => s.error)
+    .map((s) => `writer ${
+      s.lens} (round ${s.round}): ${s.error}`),
   ...[...rec.gateDropped, ...rec.readerDropped, ...rec.judgeDropped]
     .map((x) => `${x.id}: ${x.faults[0]}`)];
   return { ...rec, status: held ? 'held' : 'ready',

@@ -31,8 +31,7 @@ beforeAll(async () => {
 });
 afterAll(() => { server?.close(); });
 
-const rules = { seat: "performance-lead", escalateTo: "operations-manager",
-  maxReturns: 2 };
+const rules = { seat: "performance-lead" };
 
 describe("the seat's answer", () => {
   it("is taken only as a verdict", () => {

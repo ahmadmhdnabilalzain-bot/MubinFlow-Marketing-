@@ -114,7 +114,8 @@ export function rankedOf(cards, scores) {
 // the reader and the ranking judge cards: their notes are review text,
 // never client copy (stepKind review)
 const call = (d, role, step, q) => withUsage({ job: d.job, step, role,
-  service: 'website', root: d.jobsRoot }, () => d.ask({ ...q,
+  service: 'website', root: d.jobsRoot }, () => d.ask({ channel: 'cards-review',
+    ...q,
   step: 'review' }));
 
 /** The reader: the cards it could not read as the client's business

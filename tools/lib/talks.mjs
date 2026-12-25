@@ -30,10 +30,11 @@ export const LATER = null;
 export const TALK_CHARS = 6000;
 
 /** Why talks still hold the work; [] when every one is confirmed. */
-export const talkProblems = (talks) => (talks ?? [])
-  .filter((t) => t.state !== 'confirmed')
-  .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${t.state}, not `
-    + 'confirmed');
+export const talkProblems = (talks) => (!Array.isArray(talks)
+  ? ['no talks on the record: nothing was confirmed']
+  : talks.filter((t) => t.state !== 'confirmed')
+    .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${t.state}, not `
+      + 'confirmed'));
 
 const words = (v, what) => {
   if (typeof v !== 'string' || v.trim() === '') {

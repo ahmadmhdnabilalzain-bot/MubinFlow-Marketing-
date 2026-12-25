@@ -134,8 +134,9 @@ async function run(subject, f) {
     new Date().toISOString(), subject, ...c })}\n`) };
   fs.mkdirSync(path.dirname(log), { recursive: true });
   const known = await knownOf(subject);
-  const rt = gate.marketingRuntimeSeats(JSON.parse(fs.readFileSync(
-    path.join(ROOT, "org/runtime.json"), "utf8")));
+  const runtime = JSON.parse(fs.readFileSync(
+    path.join(ROOT, "org/runtime.json"), "utf8"));
+  const rt = gate.marketingRuntimeSeats(runtime);
   const seat = (name, role, model) => gate.marketingClaudeSeat(name,
     { ...o, role }, model);
   const keptBrand = { name: f.brand ?? PLATFORM_BRAND };
@@ -144,6 +145,8 @@ async function run(subject, f) {
     editor: seat("arabic-editor", "arabic-editor", rt.editor),
     second: seat("arabic-second", "arabic-editor", rt.second),
     writer: seat("writer", "copywriter", rt.editor),
+    ruler: seat("ruler", "creative-director",
+      gate.marketingRulerModel(runtime)),
   });
   const out = f.out ?? (subject.startsWith("messages:")
     ? path.join(ROOT, "apps/web/src/messages/arabic-records")

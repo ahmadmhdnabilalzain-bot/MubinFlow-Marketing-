@@ -30,7 +30,7 @@ const read = (a: string): Fixture => loadFixture(a) as Fixture;
 /** The answers a maker gives to the open blocking points its task
  * names: each point's id and what was done. */
 export function answersOf(todo: string) {
-  const at = todo.split("Answer each open blocking point")[1] ?? "";
+  const at = todo.split("Answer each open point and note")[1] ?? "";
   return [...at.matchAll(/"([a-z0-9-]+) \(/g)].map((m) => ({
     point: m[1] as string, done: "Done as asked." }));
 }
@@ -161,22 +161,11 @@ function callsFor(t: MarketingTask, todo: Todo) {
   }
 }
 
-/** What a receiver does first with the hand-overs its task names. */
-export function handOversOf(t: MarketingTask) {
-  const at = t.todo.split("First confirm what you were handed")[1] ?? "";
-  return [...at.matchAll(/talk "([A-Za-z0-9._-]+)"/g)].map((m) => ({
-    tool: "talk_close", input: { client: t.client, talk: m[1],
-      settled: true, words: "Received and usable." } }));
-}
-
 /** The script of an agent on a task: what the step asks, done once. */
 export function scriptOf(t: MarketingTask): MarketingScript {
   const todo: Todo = { step: t.step, artifact: t.artifact,
     version: t.version };
-  // a talk's own task makes no document
-  const work = t.artifact === "consult" ? [] : callsFor(t, todo);
-  return { calls: [...handOversOf(t),
-    ...work] as MarketingScript["calls"],
+  return { calls: callsFor(t, todo) as MarketingScript["calls"],
     usage: { inputTokens: 100, outputTokens: 50, cachedTokens: 0 },
     actualCost: 1000 };
 }

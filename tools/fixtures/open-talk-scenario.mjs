@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { openTalkWorld } from '../lib/open-talk-testkit.mjs';
-import { inviteText, jobTalkProblems } from '../lib/open-talk.mjs';
+import { inviteText } from '../lib/open-talk.mjs';
+import { folderTalkProblems } from '../lib/talk-gate.mjs';
 
 process.env.MF_SPEND_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'sp-'));
 const say = (s = '') => console.log(s);
@@ -28,7 +29,8 @@ function show(title, w, result) {
   }
   say(`  work returned: ${result?.text ?? '(none)'}`);
   say(`  cost USD: ${result?.costUsd.toFixed(2) ?? '-'}`);
-  say(`  delivery held by: ${jobTalkProblems(w.dir).join('; ') || 'nothing'}`);
+  const held = folderTalkProblems(w.dir).join('; ');
+  say(`  delivery held by: ${held || 'nothing'}`);
 }
 
 async function walk(title, seat) {

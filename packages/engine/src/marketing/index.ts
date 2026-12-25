@@ -167,3 +167,4 @@ export * from "./spike-words";
 export * from "./spike-detect";
 export * from "./spike-alarm";
 export * from "./talks";
+export * from "./talk-verdict";

@@ -74,7 +74,9 @@ test('no clear choice, or a refusing judge, fails closed', async () => {
   const first = options('inter', 'Zaytoon')[0];
   const refused = await letterName({ name: 'Zaytoon', face: 'inter',
     ask: seat({ choice: first.id, why: 'the cut leans like a leaf' }),
-    judge: async () => ({ ok: false, reasons: ['weak'] }) });
+    judge: async () => ({ ok: false, reasons: ['weak'] }),
+    up: { rule: async () => 'stop: not good enough',
+      have: async () => 'I have it.' } });
   assert.equal(refused.ok, false);
   assert.match(refused.faults.join(), /weak/);
 });

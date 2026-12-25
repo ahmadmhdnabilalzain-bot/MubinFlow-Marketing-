@@ -1,64 +1,60 @@
-// `consult` and `consult_answer`: a quick question to a named
-// colleague in the middle of a task, and the colleague's short answer.
-// The asking task waits, blocked, and is queued again with the answer.
+// `consult`, `consult_answer` and `talk_close`: the one open door of all
+// talk between agents. Any agent asks any other, or several in one talk,
+// in the middle of its work; the asking task waits, blocked, and is
+// queued again with the answers. Whoever opened the talk ends it.
 import {
-  MARKETING_CONSULT_LIMITS, MarketingAgentId, MarketingArtifactId,
-  type MarketingConsult, type MarketingConsultAnswerInput,
-  type MarketingConsultInput, type MarketingRef, type MarketingTalkCloseInput,
-  type MarketingTask,
+  MarketingAgentId, MarketingArtifactId, type MarketingConsult,
+  type MarketingConsultAnswerInput, type MarketingConsultInput,
+  type MarketingRef, type MarketingTalkCloseInput, type MarketingTask,
 } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, type MarketingTalk,
-  type MarketingTalkMove,
+  marketingTalkOpen, marketingTalkRule, marketingTalkWaits,
+  type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import { refusal } from "./toolhost-refusal";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingEffortBook } from "./effort";
-import { marketingBriefFieldIn } from "./toolhost-misc";
-import {
-  marketingConsultTodo, marketingTaskId,
-} from "./orchestrator-todo";
+import { marketingConsultTodo, marketingTaskId } from "./orchestrator-todo";
 import { marketingTalkFollow } from "./talks";
 import { marketingMeetingSettle } from "./talks-c";
+import { marketingTalkShowMany } from "./toolhost-talk-view";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 
-const L = MARKETING_CONSULT_LIMITS;
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
+type Failed = ReturnType<typeof marketingRefuse<string>>;
+type Step = Promise<ReturnType<typeof marketingOk<object>> | Failed>;
 
 const no = (message: string) => marketingToolNo("consult-refused", message);
-const stop = (message: string) => marketingRefuse("consult-refused", message);
-type Step = Promise<ReturnType<typeof marketingOk<object>>
-  | ReturnType<typeof marketingRefuse<string>>>;
 
-/** Why a consult is refused before anything is read, or null. */
-function refusedAtOnce(env: MarketingToolEnv, i: MarketingConsultInput):
+/** Why a consult is refused before anything is read, or null: oneself,
+ * a person or a name that is no agent. Nothing else decides who may
+ * talk to whom, or about what. */
+function refusedAtOnce(env: MarketingToolEnv, to: readonly string[]):
   string | null {
-  if (i.to === "person") {
-    return "people are reached by `escalate`, not by `consult`";
-  }
-  if (!MarketingAgentId.safeParse(i.to).success) {
-    return "no such agent: name one of the agents by its id";
-  }
-  if (i.to === env.run.agent) return "you cannot consult yourself";
-  if (env.run.task.artifact === "consult") {
-    return "a consult task answers; it does not ask another colleague "
-      + "(one level only)";
+  for (const who of to) {
+    if (who === "person") {
+      return "people are reached by `escalate`, not by `consult`";
+    }
+    if (!MarketingAgentId.safeParse(who).success) {
+      return `no such agent "${who}": name agents by their ids`;
+    }
+    if (who === env.run.agent) return "you cannot consult yourself";
   }
   return null;
 }
 
-/** The consult's id, and the id of the task it makes for the colleague:
- * the same step, the same id. */
+/** The id of one colleague's part of a talk: the same step, the same
+ * id. */
 const idOf = (client: string, asker: string, n: number) =>
   marketingKeyedId("consult", client, asker, String(n));
-/** The reference as text, and as a document reference where it is one. */
-function refOf(r: MarketingConsultInput["ref"]):
-  { jobRef?: string; ref?: MarketingRef } {
-  if (r === undefined) return {};
+
+/** One reference as text, and as a document reference where it is one. */
+function refOf(r: string | MarketingRef):
+  { jobRef: string; ref?: MarketingRef } {
   if (typeof r !== "string") {
     return { jobRef: `${r.artifact}@${r.version}`, ref: r };
   }
@@ -69,87 +65,111 @@ function refOf(r: MarketingConsultInput["ref"]):
     : { jobRef: r };
 }
 
+/** The documents a talk names, and the job it is booked under. */
+function refsOf(r: MarketingConsultInput["ref"]) {
+  if (r === undefined) return {};
+  const all = (Array.isArray(r) ? r : [r]).map(refOf);
+  const refs = all.flatMap((x) => (x.ref ? [x.ref] : []));
+  return { jobRef: all[0]!.jobRef,
+    ...(refs[0] ? { ref: refs[0] } : {}),
+    ...(refs.length > 1 ? { refs } : {}) };
+}
+
 const taskIdOf = (client: string, id: string) => marketingTaskId(client,
   { kind: "start", artifact: "consult" as never, version: 1, key: id,
     by: "client" });
 
-async function open(tx: Tx, env: MarketingToolEnv, i: MarketingConsultInput,
-  now: string): Step {
-  const { run } = env;
-  const mine = await tx.list(run.client, "consult",
-    (c) => c.askerTask === run.task.id && (c.channel ?? "consult")
-      === "consult");
-  const t = await tx.get(run.client, "task", run.task.id);
-  if (!mine.ok || !t.ok) return marketingRefuse("store-failed", "no task");
-  if (mine.records.some((c) => c.record.state !== "confirmed"
-    && c.record.turns !== undefined)) {
-    return stop("you have a consult open on this task: confirm it with "
-      + "`talk_close`, or wait for its answer");
-  }
-  if (mine.records.length >= L.perTask) {
-    return stop(`at most ${L.perTask} consults on one task`);
-  }
-  const n = mine.records.length + 1;
-  const id = idOf(run.client, run.task.id, n);
-  const made = await make(tx, env, i, id, n, now);
-  if (made !== null) return made;
-  const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
-    = t.record;
-  const w = await tx.replace(run.client, "task", { ...rest, state:
-    "blocked", blockedReason: "consult", blockedAt: now,
-  blockedNote: `waiting for consult ${id}` }, t.version);
-  return w.ok ? marketingOk({ consult: id, to: i.to, n,
-    task: taskIdOf(run.client, id) })
-    : marketingRefuse("store-failed", w.message);
+/** What a new talk takes from the talk its task serves, if it does:
+ * the matter it grew out of and the order. */
+async function lineage(tx: Tx, task: MarketingTask) {
+  const id = task.artifact === "consult" ? task.key
+    : task.artifact === "escalation" ? task.id : undefined;
+  const p = id === undefined ? null
+    : await tx.get(task.client, "consult", id);
+  const from = p?.ok ? p.record : undefined;
+  return { matter: from?.matter ?? from?.askerTask ?? task.id,
+    jobNumber: task.jobNumber ?? from?.jobNumber };
 }
 
+type Part = { to: MarketingTask["agent"]; id: string; n: number;
+  group?: string; matter: string; jobNumber: string | undefined };
+
+/** One colleague's part: its record and the task it is asked in. */
 async function make(tx: Tx, env: MarketingToolEnv, i: MarketingConsultInput,
-  id: string, n: number, now: string):
-  Promise<ReturnType<typeof marketingRefuse<string>> | null> {
+  p: Part, now: string): Promise<Failed | null> {
   const { run } = env;
-  const to = i.to as MarketingTask["agent"];
-  const { jobRef, ref } = refOf(i.ref);
-  const rec: MarketingConsult = { ...marketingTalkOpen({ id,
-    client: run.client, channel: "consult", opener: run.agent, to,
+  const rec: MarketingConsult = { ...marketingTalkOpen({ id: p.id,
+    client: run.client, channel: "consult", opener: run.agent, to: p.to,
     question: i.question, askerTask: run.task.id,
-    consultTask: taskIdOf(run.client, id), n,
-    jobNumber: run.task.jobNumber }, now),
-  ...(i.options ? { options: i.options } : {}),
-  ...(ref ? { ref } : {}), ...(jobRef ? { jobRef } : {}) };
+    consultTask: taskIdOf(run.client, p.id), n: p.n,
+    jobNumber: p.jobNumber }, now),
+  matter: p.matter, ...(p.group ? { group: p.group } : {}),
+  ...(i.options ? { options: i.options } : {}), ...refsOf(i.ref) };
   const task: MarketingTask = { id: rec.consultTask, client: run.client,
-    agent: to, artifact: "consult", step: "start", version: 1, key: id,
-    todo: marketingConsultTodo(run.agent, id, i.question, i.options),
-    builtFrom: ref ? [ref] : [], period: run.task.period,
-    state: "queued", createdAt: now };
+    agent: p.to, artifact: "consult", step: "start", version: 1, key: p.id,
+    todo: marketingConsultTodo(run.agent, p.id, i.question, i.options),
+    builtFrom: rec.refs ?? (rec.ref ? [rec.ref] : []),
+    period: run.task.period, state: "queued", createdAt: now };
   const a = await tx.create(run.client, "consult", rec);
   const b = a.ok ? await tx.create(run.client, "task", task) : a;
   return b.ok ? null : marketingRefuse("store-failed", b.message);
 }
 
-/** `consult`: one short question to one named colleague. */
+/** The next numbers free for this task's talks: several may be open at
+ * once, and there is no most. */
+async function numbers(tx: Tx, env: MarketingToolEnv, many: number):
+  Promise<number[]> {
+  const { run } = env;
+  const out: number[] = [];
+  for (let n = 1; out.length < many; n += 1) {
+    const had = await tx.get(run.client, "consult",
+      idOf(run.client, run.task.id, n));
+    if (!had.ok) out.push(n);
+  }
+  return out;
+}
+
+async function open(tx: Tx, env: MarketingToolEnv, i: MarketingConsultInput,
+  to: readonly string[], now: string): Step {
+  const { run } = env;
+  const t = await tx.get(run.client, "task", run.task.id);
+  if (!t.ok) return marketingRefuse("store-failed", "no task");
+  const from = await lineage(tx, run.task);
+  const ns = await numbers(tx, env, to.length);
+  const ids = ns.map((n) => idOf(run.client, run.task.id, n));
+  for (const [k, who] of to.entries()) {
+    const bad = await make(tx, env, i, { to: who as never, id: ids[k]!,
+      n: ns[k]!, ...(to.length > 1 ? { group: ids[0]! } : {}), ...from }, now);
+    if (bad !== null) return bad;
+  }
+  const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
+    = t.record;
+  const w = await tx.replace(run.client, "task", { ...rest, state:
+    "blocked", blockedReason: "consult", blockedAt: now,
+  blockedNote: `waiting for consult ${ids[0]}` }, t.version);
+  return w.ok ? marketingOk({ consult: ids[0]!, consults: ids, to: i.to,
+    n: ns[0]!, task: taskIdOf(run.client, ids[0]!) })
+    : marketingRefuse("store-failed", w.message);
+}
+
+/** `consult`: an open question to one colleague, or several. */
 export async function marketingToolConsult(env: MarketingToolEnv,
   i: MarketingConsultInput): Promise<MarketingToolAnswer> {
   const { run, ports } = env;
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
   }
-  const early = refusedAtOnce(env, i);
+  const to = [...new Set(Array.isArray(i.to) ? i.to : [i.to])];
+  const early = refusedAtOnce(env, to);
   if (early !== null) return no(early);
-  const asked = await marketingBriefFieldIn(env,
-    [i.question, ...(i.options ?? [])].join(" "));
-  if (asked !== null) {
-    return marketingToolNo("not-ready", `${asked} is already asked of the `
-      + "client in the signed brief's questions: a missing answer is a "
-      + 'state, not a fault. Write "not known" with who is asked, and '
-      + "go on");
-  }
   const now = await ports.clock.now();
   if (!now.ok) return marketingToolNo("store-failed", "no clock");
   const r = await ports.store.transaction(run.client,
-    (tx) => open(tx, env, i, now.instant));
+    (tx) => open(tx, env, i, to, now.instant));
   if (!r.ok) return refusal(r.code, r.message);
-  await logMove(env, (r as unknown as { consult: string }).consult,
-    run.agent);
+  const id = (r as unknown as { consult: string }).consult;
+  await logMove(env, id, run.agent);
+  await marketingTalkShowMany(env, id);
   return marketingOk({ output: r });
 }
 
@@ -162,23 +182,24 @@ async function logMove(env: MarketingToolEnv, id: string,
     [id, env.run.task.id], `consult-${id}-${env.run.task.id}`);
 }
 
-/** One move on a talk: read it, apply the rule, make the next tasks. */
-async function move(tx: Tx, env: MarketingToolEnv, id: string, now: string,
-  rule: (t: MarketingTalk) => MarketingTalkMove, more: (t: MarketingTalk) =>
-  Partial<MarketingTalk> = () => ({})): Step {
+type Rule = (t: MarketingTalk) => MarketingTalkMove;
+
+/** A talk's own task is closed by this move, unless another talk on
+ * it still waits for its agent (`marketingTalkFollow` looks). */
+const madeFor = (task: MarketingTask, ids: readonly string[]) =>
+  task.artifact === "consult"
+  || (task.artifact === "escalation" && ids.includes(task.id));
+
+/** One move on one record: apply the rule, make the next tasks. */
+async function apply(tx: Tx, env: MarketingToolEnv, id: string, now: string,
+  ids: readonly string[], rule: Rule,
+  more: Partial<MarketingTalk> = {}): Step {
   const { run } = env;
   const c = await tx.get(run.client, "consult", id);
   if (!c.ok) return marketingRefuse("no-such-document", "no such talk");
   const r = c.record;
   // a receiver confirms a hand-over from whichever task of its own
   const handed = r.channel === "hand-over" && r.asker === run.agent;
-  const here = r.asker === run.agent ? handed || r.askerTask === run.task.id
-    : (r.to === run.agent || r.ruler === run.agent)
-      && r.consultTask === run.task.id;
-  if (!here) {
-    return marketingRefuse("not-your-task", "not a talk of yours on this "
-      + "task");
-  }
   // tasks running side by side may each be handed the same version
   if (handed && r.state === "confirmed") {
     return marketingOk({ talk: r.id, state: r.state, asker: r.asker });
@@ -186,37 +207,52 @@ async function move(tx: Tx, env: MarketingToolEnv, id: string, now: string,
   const m = rule(r);
   if (!m.ok) return marketingRefuse("already-decided", `${m.why} (already)`);
   // asked back: the receiver's task it asked from waits for the answer
-  const next = { ...m.talk, ...more(m.talk), ...(handed
-    && m.talk.state === "open" ? { askerTask: run.task.id } : {}) };
+  const next = { ...m.talk, ...more, ...(handed && m.talk.state === "open"
+    ? { askerTask: run.task.id } : {}) };
   const bad = await marketingTalkFollow(tx, next, c.version, { now,
     period: run.task.period,
-    ...(run.task.artifact === "escalation" || run.task.artifact === "consult"
-      // the short task of several hand-overs ends by its own word
-      && (r.channel !== "hand-over" || run.task.key === r.id)
-      ? { moved: run.task.id } : {}) });
+    ...(madeFor(run.task, ids) ? { moved: run.task.id } : {}) });
   const settled = bad === null && next.channel === "meeting-decisions"
     && next.state === "confirmed"
     ? await marketingMeetingSettle(tx, next, now) : null;
-  return bad ?? settled ?? marketingOk({ talk: r.id, state: next.state,
-    asker: r.asker });
+  return bad ?? settled ?? marketingOk({ talk: next.id, state: next.state,
+    asker: next.asker });
 }
 
+/** Every colleague's part of the talk `r` belongs to. */
+async function partsOf(tx: Tx, r: MarketingTalk): Promise<MarketingTalk[]> {
+  if (r.group === undefined) return [r];
+  const l = await tx.list(r.client, "consult", (c) => c.group === r.group);
+  return l.ok ? l.records.map((x) => x.record).sort((a, b) => a.n - b.n) : [r];
+}
+
+const notYours = () => marketingRefuse("not-your-task",
+  "not a talk of yours on this task");
+
+/** Whether this task is where `run`'s agent moves this talk. */
+const here = (env: MarketingToolEnv, r: MarketingTalk) =>
+  r.asker === env.run.agent
+    ? r.channel === "hand-over" || r.askerTask === env.run.task.id
+    : (r.to === env.run.agent || r.ruler === env.run.agent)
+      && r.consultTask === env.run.task.id;
+
 async function moved(env: MarketingToolEnv, id: string,
-  apply: (tx: Tx, now: string) => Step): Promise<MarketingToolAnswer> {
+  change: (tx: Tx, now: string) => Step): Promise<MarketingToolAnswer> {
   const { run, ports } = env;
   const now = await ports.clock.now();
   if (!now.ok) return marketingToolNo("store-failed", "no clock");
   const r = await ports.store.transaction(run.client,
-    (tx) => apply(tx, now.instant));
+    (tx) => change(tx, now.instant));
   if (!r.ok) return refusal(r.code, r.message);
   await logMove(env, id, run.agent);
+  await marketingTalkShowMany(env, id);
   const t = await ports.store.get(run.client, "task", run.task.id);
   if (t.ok) await marketingEffortBook(env, t.record);
   return marketingOk({ output: r });
 }
 
 /** `consult_answer`: the colleague asked (or the ruler), on the talk's
- * task. */
+ * task. It is never held by talks the answerer itself has open. */
 export async function marketingToolConsultAnswer(env: MarketingToolEnv,
   i: MarketingConsultAnswerInput): Promise<MarketingToolAnswer> {
   const { run } = env;
@@ -225,15 +261,41 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
   }
   return moved(env, i.consult, async (tx, now) => {
     const got = await tx.get(run.client, "consult", i.consult);
-    if (got.ok && i.choice !== undefined
+    if (!got.ok) return marketingRefuse("no-such-document", "no such talk");
+    if (!here(env, got.record)) return notYours();
+    if (i.choice !== undefined
       && (got.record.options?.length ?? 0) <= i.choice) {
       return marketingRefuse("bad-input", "choice is not one of the options");
     }
-    return move(tx, env, i.consult, now, (t) => t.ruler === run.agent
-      ? marketingTalkRule(t, run.agent, i.answer, now)
-      : marketingTalkAnswer(t, run.agent, i.answer, now),
-    () => (i.choice === undefined ? {} : { choice: i.choice }));
+    return apply(tx, env, i.consult, now, [i.consult], (t) =>
+      t.ruler === run.agent
+        ? marketingTalkRule(t, run.agent, i.answer, now)
+        : marketingTalkAnswer(t, run.agent, i.answer, now),
+    i.choice === undefined ? {} : { choice: i.choice });
   });
+}
+
+/** The opener ends a talk of several once, with every answer in. */
+async function closeAll(tx: Tx, env: MarketingToolEnv,
+  parts: readonly MarketingTalk[], now: string, rule: Rule): Step {
+  const { run } = env;
+  if (!parts.some((p) => p.askerTask === run.task.id)) return notYours();
+  const late = parts.filter((p) => p.state !== "confirmed"
+    && !marketingTalkWaits(p).includes(run.agent));
+  if (late.some((p) => p.state === "open")) {
+    return marketingRefuse("already-decided", "still waiting for "
+      + `${late.flatMap(marketingTalkWaits).join(", ")}: end the talk when `
+      + "every answer is in");
+  }
+  const ids = parts.map((p) => p.id);
+  let last: Awaited<Step> = marketingRefuse("already-decided",
+    "nothing is answered to confirm (already)");
+  for (const p of parts) {
+    if (!marketingTalkWaits(p).includes(run.agent)) continue;
+    last = await apply(tx, env, p.id, now, ids, rule);
+    if (!last.ok) return last;
+  }
+  return last;
 }
 
 /** `talk_close`: settled, or asked again. */
@@ -243,7 +305,17 @@ export async function marketingToolTalkClose(env: MarketingToolEnv,
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
   }
-  return moved(env, i.talk, (tx, now) => move(tx, env, i.talk, now, (t) =>
-    i.settled ? marketingTalkConfirm(t, run.agent, i.words, now)
-      : marketingTalkAgain(t, run.agent, i.words, now)));
+  return moved(env, i.talk, async (tx, now) => {
+    const got = await tx.get(run.client, "consult", i.talk);
+    if (!got.ok) return marketingRefuse("no-such-document", "no such talk");
+    const rule: Rule = (t) => i.settled
+      ? marketingTalkConfirm(t, run.agent, i.words, now)
+      : marketingTalkAgain(t, run.agent, i.words, now);
+    const parts = await partsOf(tx, got.record);
+    if (parts.length > 1 && got.record.asker === run.agent) {
+      return closeAll(tx, env, parts, now, rule);
+    }
+    if (!here(env, got.record)) return notYours();
+    return apply(tx, env, i.talk, now, [i.talk], rule);
+  });
 }

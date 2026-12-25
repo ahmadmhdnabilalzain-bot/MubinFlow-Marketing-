@@ -265,11 +265,15 @@ reviewer's own department unable to deliver; a new blocking point
 after the first return rests on a fault of fact or of rule, or on one
 the revision brought in. The host keeps every point on the document
 (`ledger`, with who closed it and how), the maker's `answers` to each
-open blocking point, the count of `returns` and the sections the
+open point and note, the count of `returns` and the sections the
 version `changed`. After two returns the next step is the signer's;
-a third return goes to the signer's own lead. A signer who passes
+a third return goes to the signer's own lead. A reviewer passed over
+confirms having the decision and its reason. A signer who passes
 records each open point as an open item with its `point`, an owner and
-a date.
+a date. Each point is a talk its raiser alone ends: its next verdict
+closes it, or, where the signer passed over it, it confirms having the
+decision. A signer's return says of each earlier reason if it is
+settled.
 
 **Conditions found true (the stored envelope).** The optional
 envelope field `conditions` lists, in one or more strings (aim 300

@@ -117,7 +117,7 @@ export const NO_REFERENCES = ['init', 'paid', 'next', 'reintake', 'make',
   'stand-in', 'approve', 'cards', 'cards-preview', 'cards-expand',
   'screen-choice', 'copy-pages',
   'owner-answer', 'owner-pick', 'build-match', 'bar-compare', 'pick',
-  'motion', 'new-concepts',
+  'motion', 'new-concepts', 'hand-overs',
   ...CLIENT_TALK];
 
 /** Commands whose first word after the order is a flag, not a file. */

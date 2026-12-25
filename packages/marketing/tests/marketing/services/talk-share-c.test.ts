@@ -150,19 +150,6 @@ describe("meeting actions: the chair confirms the report", () => {
   });
 });
 
-/** This walk runs the meeting's steps only, so the receivers of the
- * seeded documents never work: each confirms its own hand-over here. */
-async function receiversConfirm(r: Rig) {
-  const l = await r.ports.store.list(CLIENT, "consult", (c) =>
-    c.channel === "hand-over" && c.state !== "confirmed");
-  for (const { record } of l.ok ? l.records : []) {
-    const h = await runFor(r, record.asker, "start", "consult");
-    const a = await h.host.call("talk_close", { client: CLIENT,
-      talk: record.id, settled: true, words: "Received and usable." });
-    expect(a).toMatchObject({ ok: true });
-  }
-}
-
 describe("through the orchestrator", () => {
   it("ends every talk confirmed and holds nothing", async () => {
     const r = await meetingRig();
@@ -170,7 +157,6 @@ describe("through the orchestrator", () => {
     const w = await walk(r);
     expect(w.ok).toBe(true);
     expect((await meetingOf(r, id)).state).toBe("closed");
-    await receiversConfirm(r);
     expect(await confirmed(r)).toBe(true);
     expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
   });
@@ -254,10 +240,5 @@ describe("council: each seat confirms the chair's ruling", () => {
     const r = await run(m);
     expect(r.status).toBe("accepted");
     expect(talk(r).state).toBe("confirmed");
-  });
-  it("still reads a record with no talks", async () => {
-    const r = await run();
-    const { talks: _t, ...old } = r;
-    expect(MarketingCouncilRun.safeParse(old).success).toBe(true);
   });
 });

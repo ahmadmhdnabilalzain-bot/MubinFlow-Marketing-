@@ -64,7 +64,7 @@ export async function reviewTalk(ctx, review, first, tools) {
   const say = (seat, step, model, task) => withUsage({ role: seat,
     step: `loop-talk-${step}` },
   () => ask(ctx, step, model, handed(ctx, 'judge', task)));
-  await settle(ctx.record.talks ??= [], {
+  await settle(ctx.record.talks, {
     id: `${ctx.job.id}/review`, channel: 'loop-review', about: points,
     opener: reviewer, answerer: maker,
     answer: JSON.stringify(ctx.record.adjustments),

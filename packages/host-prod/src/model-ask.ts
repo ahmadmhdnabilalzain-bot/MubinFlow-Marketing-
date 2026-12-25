@@ -20,21 +20,23 @@ export const REPO = path.resolve(import.meta.dirname, "../../..");
 export type AskOpts = { job?: string; capEnv?: string;
   service: string };
 /** A reader judges and names no service of its own (a read). */
-export type ReadOpts = Omit<AskOpts, "service">;
+/** `channel`: the talk the reading belongs to (talk-channels.json). */
+type Metered = Omit<AskOpts, "service">;
+export type ReadOpts = Metered & { channel: string };
 
 type Usage = { withUsage: Function;
   jobDir: (r: string, j: string) => string | null;
   writeCap: (d: string, c: number) => void;
   readCap: (d: string) => number | null };
 type Claude = { claudeAsk: (a: { model: string; system: string;
-  task: string }) => Promise<{ text: string }> };
+  task: string; channel?: string }) => Promise<{ text: string }> };
 const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
   file)).href) as Promise<T>;
 
 /** The metered job a door runs under: a folder of its own under the
  * jobs root with a cap in USD, refused past it; null where the jobs
  * root or the command line door is not there. */
-async function metered(env: Env, o: ReadOpts) {
+async function metered(env: Env, o: Metered) {
   const root = env.MF_JOBS_ROOT;
   if (!root || !fs.existsSync(path.join(REPO, "tools/lib/claude-ask.mjs"))) {
     return null;
@@ -79,12 +81,12 @@ Promise<Ask | null> {
 
 /** A reader's one metered call, no generation loop: it judges, it
  * writes nothing the client sees (a yes-or-no reading). */
-export async function readerOf(env: Env, o: ReadOpts = {}):
+export async function readerOf(env: Env, o: ReadOpts):
 Promise<Ask | null> {
   const m = await metered(env, o);
   if (!m) return null;
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({
     job, step: role, role, root }, () => c.claudeAsk({
-    model: "claude-sonnet-5-6", system, task }))).text;
+    channel: o.channel, model: "claude-sonnet-5-6", system, task }))).text;
 }

@@ -12,6 +12,8 @@ import {
   BRIEF_ARABIC_SEAT, BRIEF_ARABIC_STATUS, arabicDraftProblems,
   briefArabic, currentArabic, linesOfBody,
 } from './lib/brief-arabic.mjs';
+import { briefTalkProblems, briefWriter }
+  from './lib/brief-arabic-talk.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 
 const REAL = new URL('../jobs/fixtures/site-order-awaiting-brief/',
@@ -32,8 +34,11 @@ function copyOrder() {
 }
 const MARK = '\u0645\u0644\u062e\u0635 ';
 // a stub seat: Arabic word first, the English line kept for names
+const SETTLED = JSON.stringify({ settled: true,
+  words: 'Each line says what was meant.', open: [] });
 const ask = (seats) => async ({ seat, task }) => {
   seats.push(seat);
+  if (seat !== BRIEF_ARABIC_SEAT) return { text: SETTLED };
   return { text: JSON.stringify(JSON.parse(task).map((l) =>
     `${MARK}${l}`)) };
 };
@@ -54,7 +59,9 @@ test('the step drafts through the Arabic seat and queues it', async () => {
   const r = await briefArabic(order, lines, wait.version,
     { ask: ask(seats), names: NAMES });
   assert.equal(r.problems, undefined, String(r.problems));
-  assert.ok(seats.length > 0 && seats.every((s) => s === BRIEF_ARABIC_SEAT));
+  // the Arabic seat drafts, then the brief's writer reads it once
+  assert.deepEqual([...new Set(seats)], [BRIEF_ARABIC_SEAT, briefWriter()]);
+  assert.equal(seats.at(-1), briefWriter());
   assert.equal(r.briefArabic.status, BRIEF_ARABIC_STATUS);
   assert.equal(r.order.arabicQueue.at(-1).kind, 'brief-arabic');
   assert.equal(r.order.arabicQueue.at(-1).status, 'queued');
@@ -101,6 +108,44 @@ test('the command is in the flow and files the draft', async () => {
     ask: ask(seats), log: async () => {},
     read: (p) => JSON.parse(fs.readFileSync(p, 'utf8')),
     write: (p, o) => writes.push(o) });
-  assert.equal(writes.length, 1);
-  assert.equal(writes[0].briefArabic.status, BRIEF_ARABIC_STATUS);
+  // saved while they talk; the draft is filed only at the end
+  assert.equal(writes[0].briefArabic, undefined);
+  assert.equal(writes.at(-1).briefArabic.status, BRIEF_ARABIC_STATUS);
+});
+
+test('4ta talks: a lost reading keeps the draft; a writer never content'
+  + ' goes to the seat above', async () => {
+  const f = copyOrder();
+  let order = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const lines = ['Scope: MubinFlow - Marketing is live', 'Next step'];
+  const calls = [];
+  let down = true;
+  const seat = async ({ seat: who, system, task }) => {
+    calls.push(who);
+    if (who === BRIEF_ARABIC_SEAT && task.startsWith('[')) {
+      return ask([])({ seat: who, task });
+    }
+    if (who === briefWriter() && task.startsWith('[')) {
+      if (down) throw new Error('the writer run failed');
+      return { text: JSON.stringify({ settled: false,
+        words: 'The next step reads as an order.',
+        open: [{ id: 'line-2', why: 'say it as an offer' }] }) };
+    }
+    assert.match(system, /Rule on this talk|have this ruling/);
+    return { text: 'Say the next step as an offer.' };
+  };
+  const deps = { ask: seat, keep: (o) => { order = o; } };
+  await assert.rejects(briefArabic(order, lines, 1, deps), /run failed/);
+  assert.match(briefTalkProblems(order)[0], /not confirmed/);
+  assert.equal(currentArabic(order, lines), null);
+  down = false;
+  calls.length = 0;
+  const r = await briefArabic(order, lines, 1, deps);
+  assert.equal(calls[0], briefWriter(), 'the draft is not bought again');
+  const [talk] = r.order.talks;
+  assert.equal(talk.state, 'confirmed');
+  assert.equal(talk.turns.filter((t) => t.kind === 'again').length, 3);
+  assert.ok(talk.turns.some((t) => t.kind === 'ruling'));
+  assert.equal(r.order.briefArabicDraft, undefined);
+  assert.ok(currentArabic(r.order, lines));
 });

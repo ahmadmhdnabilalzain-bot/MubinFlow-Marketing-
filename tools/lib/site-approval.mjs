@@ -62,7 +62,7 @@ export function signedWithSite(order, approval) {
     records: [...order.records, ...seen.map((a) => ({ artifact: a.artifact,
       role: 'owner', kind: 'sign-off', verdict: 'approved',
       version: a.version ?? 1, typed: 'approved with the finished site',
-      done: true, at: approval.at, files: [a.doc] }))],
+      done: true, talks: [], at: approval.at, files: [a.doc] }))],
     awaiting: order.awaiting.filter((a) => !names.includes(a.artifact)),
     signed: [...new Set([...(order.signed ?? []), ...names])] };
 }

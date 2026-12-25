@@ -5,7 +5,9 @@
 // models, so the words say so, and a reader that is unsure, stops or
 // fails counts as no. The creative model is a recorded stand-in (4sm);
 // nothing here judges a picture (4tr) or reaches an ad account (4uo).
+import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { AdsCreative, AdsPlatform } from "./ads-ports";
+import { talkedAds, talkHeld } from "./ads-talk";
 import type { CreativeMaker } from "./ads-preview";
 import { queueClientMessage } from "./client-messages";
 import { adsLine } from "./ads-lines";
@@ -19,7 +21,8 @@ export type PanelRead = (q: { role: string; question: string;
   material: string }) => Promise<{ verdict: "clear" | "stop" | "unsure"
   | "failed"; why: string; costMicros: number }>;
 
-export type Reading = { criterion: string; clear: boolean; why: string };
+export type Reading = { criterion: string; clear: boolean; why: string;
+  verdict?: "clear" | "stop" | "unsure" | "failed" };
 export type CreativeAdvice = { id: string; platform: AdsPlatform;
   /** Readings that came back clear, 0 to 3. */
   score: number;
@@ -61,23 +64,23 @@ async function readOne(read: PanelRead, c: AdsCreative,
   const r = await read({ role: ROLE, question: k.question,
     material: material(c) });
   return { reading: { criterion: k.key, clear: r.verdict === "clear",
-    why: r.why }, cost: r.costMicros };
+    why: r.why, verdict: r.verdict }, cost: r.costMicros };
 }
 
 /** Reads one ad on every criterion and the gate, apart from each other. */
-async function readCreative(read: PanelRead, c: AdsCreative) {
+export async function readCreative(read: PanelRead, c: AdsCreative) {
   const all = await Promise.all([...CRITERIA, GATE].map((k) =>
     readOne(read, c, k)));
   const readings = all.map((a) => a.reading);
   return { c, readings, cost: all.reduce((n, a) => n + a.cost, 0) };
 }
 
-type Read = Awaited<ReturnType<typeof readCreative>>;
+export type Read = Awaited<ReturnType<typeof readCreative>>;
 
 const scoreOf = (r: Read) => r.readings.filter((x) =>
   x.criterion !== GATE.key && x.clear).length;
-const heldOf = (r: Read) => !r.readings.find((x) =>
-  x.criterion === GATE.key)?.clear;
+const heldOf = (r: Read & { held?: boolean }) => r.held
+  ?? !r.readings.find((x) => x.criterion === GATE.key)?.clear;
 
 /** Best first within each platform; ties keep the maker's order; a held
  * ad goes last. The platforms keep the order they first appeared in. */
@@ -101,9 +104,12 @@ export function rankReads(reads: Read[]): CreativeAdvice[] {
 
 /** Reads and ranks the ads of one plan. */
 export async function preflight(read: PanelRead, cs: AdsCreative[],
-  plan: string, at: string): Promise<PreflightAdvice> {
+  plan: string, at: string, talks: MarketingTalk[] = []):
+  Promise<PreflightAdvice> {
   const reads = await Promise.all(cs.map((c) => readCreative(read, c)));
-  return { plan, at, kind: "advice", creatives: rankReads(reads),
+  const ruled = reads.map((r) => ({ ...r, held: talkHeld(talks.find(
+    (t) => t.id.endsWith(`/ad/${r.c.id}`)), r) }));
+  return { plan, at, kind: "advice", creatives: rankReads(ruled),
     costMicros: reads.reduce((n, r) => n + r.cost, 0) };
 }
 
@@ -127,15 +133,42 @@ export function inAdviceOrder(cs: AdsCreative[], a: PreflightAdvice):
   return [...cs].sort((x, y) => at.get(x.id)! - at.get(y.id)!);
 }
 
-/** Wraps the creative maker: the ads it makes are read and ranked, the
- * advice is kept (and mailed once, beside the preview mail), and the
- * ads come back best first. The maker is called once for a plan. */
+/** One reading for one question on one text: an ad that did not change
+ * is not read twice. A failed reading is not kept, so it is tried. */
+function once(read: PanelRead): PanelRead {
+  const kept = new Map<string, Awaited<ReturnType<PanelRead>>>();
+  return async (q) => {
+    const k = JSON.stringify(q), had = kept.get(k);
+    if (had) return { ...had, costMicros: 0 };
+    const r = await read(q);
+    if (r.verdict !== "failed") kept.set(k, r);
+    return r;
+  };
+}
+
+/** Wraps the creative maker: what a reader does not pass is talked out
+ * with the writer first (ads-talk.ts); then the ads are read and ranked,
+ * the advice is kept (and mailed once, beside the preview mail), and the
+ * ads come back best first. */
 export function preflightMaker(e: Env, inner: CreativeMaker,
-  read: PanelRead, now: () => string = () => new Date().toISOString()):
+  reader: PanelRead, now: () => string = () => new Date().toISOString()):
   CreativeMaker {
   return async (client, order, plan, change) => {
-    const made = await inner(client, order, plan, change);
-    const advice = await preflight(read, made, plan.id, now());
+    // the cost of each reading is counted where it was first made
+    let cost = 0;
+    const counted: PanelRead = async (q) => {
+      const r = await reader(q);
+      cost += r.costMicros;
+      return r;
+    };
+    const read = once(counted);
+    const of = change ? `/${change.old.id}/${change.note.slice(0, 80)}` : "";
+    const { creatives: made, talks } = await talkedAds({ env: e, client,
+      order, plan, write: inner, read, now,
+      key: `${client}/${order}/${plan.id}${of}` },
+    () => inner(client, order, plan, change));
+    const advice = { ...await preflight(read, made, plan.id, now(), talks),
+      costMicros: cost };
     await e.records.put(ADVICE, `${client}/${order}/${plan.id}`, advice);
     await queueClientMessage(e, { client, kind: "stage", at: advice.at,
       key: `ads-preview/${order}/${plan.id}/advice`, ...adviceWords(advice) });

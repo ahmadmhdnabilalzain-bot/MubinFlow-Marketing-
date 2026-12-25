@@ -65,7 +65,7 @@ describe("panel", () => {
     expect((got as { findings: unknown[] }).findings).toHaveLength(1);
   });
 
-  it("two failed rewrites then refusal with the findings", async () => {
+  it("three failed rewrites then refusal with the findings", async () => {
     const s: Script = (w, n) => w === "editor"
       ? { verdict: "failed", findings: [finding("none", 2, "قهوة")] }
       : allPass(w, n, undefined as never);
@@ -74,8 +74,8 @@ describe("panel", () => {
       writes++; return [`أهلاً ${writes}`, PIECE.lines[1]];
     } }));
     expect(r.status).toBe("refused");
-    expect(writes).toBe(2);
-    expect(r.rounds).toBe(3);
+    expect(writes).toBe(3);
+    expect(r.rounds).toBe(4);
     expect(r.findings).toHaveLength(1);
   });
 

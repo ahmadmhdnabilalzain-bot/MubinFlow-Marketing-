@@ -88,7 +88,8 @@ export async function main(argv) {
     : Number(a.seed));
   const judge = checkedSeat(async ({ task, files }) => {
     const r = await withUsage({ job: JOB, step: 'beat-check',
-      role: 'creative-director' }, () => claudeAsk({ model: seat, system,
+      role: 'creative-director' }, () => claudeAsk({ channel: 'pair-judge',
+        model: seat, system,
       task, files }));
     return r;
   }, seat);
