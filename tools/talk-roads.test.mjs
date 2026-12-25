@@ -11,10 +11,12 @@ import './lib/ts-load.mjs';
 import { heldRoad, releaseLogo } from './lib/logo-held.mjs';
 import { withOutcome } from './lib/run-outcome.mjs';
 import { heldMake, releasePiece } from './lib/social-held.mjs';
-import { held } from './lib/talk-ruling.mjs';
+import { held, reasked, reopen } from './lib/talk-ruling.mjs';
 import { keepJson, readKept } from './lib/talks.mjs';
 
 const { heldTalk, world, WORDS } = await import('./lib/held-testkit.mjs');
+const { MarketingConsult } = await import(
+  '../packages/contract/src/marketing-consult.ts');
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../${f}`,
   import.meta.url), 'utf8'));
@@ -124,4 +126,25 @@ test('a talk file nobody can read is an alarm, and its answer does not '
   await releaseLogo(dir, 'o1', { matter: 'talks-p1.json', words: WORDS,
     by: 'person' });
   assert.equal((await heldRoad(dir, 'o1', fails)).code, 'held');
+});
+
+/** The contract's reader, with only what it has no room for set aside: a
+ * tool's own channel name, its asking counts and the second-read mark. */
+function readsBack(t, why) {
+  const { asks, readStopped, ...rest } = t;
+  const got = MarketingConsult.safeParse({ ...rest, channel: 'consult' });
+  assert.ok(got.success, `${why}: ${got.error?.message}`);
+}
+
+test('a talk of every tools kind reads by the talk contract: held, asked '
+  + 'again, released and held after a second read', () => {
+  for (const id of tools) {
+    const t = { ...TEMPLATE, id: `${id}:1`, channel: id };
+    const again = reasked(t, '2026-12-25T10:00:00.000Z');
+    readsBack(t, `${id} held`);
+    readsBack(again, `${id} asked again`);
+    // an alarm's answer is signed by a seat (the alarm contract's `by`)
+    readsBack(reopen(t, WORDS, 'account-manager'), `${id} released`);
+    readsBack({ ...t, readStopped: t.turns.length }, `${id} second read`);
+  }
 });
