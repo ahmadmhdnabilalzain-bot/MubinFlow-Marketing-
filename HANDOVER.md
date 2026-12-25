@@ -1,13 +1,13 @@
 # Handover
 
-Updated: 2026-12-25T15:35Z (lead)
+Updated: 2026-12-25T16:05Z (lead)
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5dn, 25 Dec, the owner awake)
+## THE ORDER IN FORCE NOW (5db to 5dp, 25 Dec, the owner awake)
 
 One to three: proof, merge, the same proof on `main`; then four, then five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
@@ -15,24 +15,24 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   c30ded20 (C, web ec0d5040, J in). THE MEASURE: tools judge
-   2eyGofKkN6RMWLfFJC, `w-review-loops-tools` 4c1523b4 (35 rows red on an
-   old core; many mended, not joined). ONE RULE: stands:false hands its words
-   to the maker, one rework, asker checks, else HELD, account manager told.
-   FIRST: Q 2fvRRW9QgeY1ubgwwe 5e568672 (received() throws on a held
-   talk; last look), then I 2dcDznHVwUcBBfXqFQ 64d35660 + floor-gate, L
-   2cfnmfnfSwqDsyZ7KA 52c39f5a (d9913bea yes, last of all), G
-   2epCbE78tq3qrkVhCi (patch), web 2cfYPrHtCimGnQSWG1 669c77cd, E
-   2fsMdCezphqDxnGJ29 b8a157a3, J j3, T 2gMXHuAxpNHLcRSbgh 90a41ac3, N
-   2dfyTdusDqehizQ4Sg 70dd94c8, K 2e6PQSRBPrWR6T2pZc 8003a281 (H
-   7d783695), D 2ecpFHfEvD3gRVAPpR, p2 2fb6Lf7Am818gLYsdC 4ee6663f. JUDGES:
+   d63ec149, now joining p2 bc45e926, C 4082a63a, Q. THE MEASURE: tools judge
+   2eyGofKkN6RMWLfFJC, `w-review-loops-tools` 4c1523b4 (49 of 56 rows red on an
+   old core; run on each newest head now). ONE RULE: stands:false hands its
+   words to the maker, one rework, asker checks, else HELD, account manager
+   told. NEW (5dp, brief w-full-talks): A Q 2fvRRW9QgeY1ubgwwe (5e568672 yes),
+   B H 2eNy3j6D6s93EfmEuV, C intake 2fb6Lf7Am818gLYsdC `w-full-intake`. THEN I
+   2dcDznHVwUcBBfXqFQ 22ace53c, L 2cfnmfnfSwqDsyZ7KA 0116cd04, G
+   2epCbE78tq3qrkVhCi 42522a2d (patch), web 2cfYPrHtCimGnQSWG1 3f723aab, E
+   2fsMdCezphqDxnGJ29 41a52327, J j3 ece8e6d5, T 2gMXHuAxpNHLcRSbgh e77acd2f, N
+   2dfyTdusDqehizQ4Sg bdcdbf6a, K 2e6PQSRBPrWR6T2pZc 8003a281 (H 7d783695), D
+   2ecpFHfEvD3gRVAPpR, p2 2fb6Lf7Am818gLYsdC 4ee6663f. JUDGES:
    2dSUc8e1RYYRPeEGx3 (Q, web, N), app 2ejzLyJih7An4ezfrB (K, D), F
-   2g7pXfwnPEeM5j28bC (K, T, J), B 2eLuH5fiSqFcGyTiLC (G, I, L), J (E, L2),
-   P 2gFGW8LK3XUjhKjAKr (C 2fg5y8GQYiGh914xG7, p2).
+   2g7pXfwnPEeM5j28bC (K, T, J), B 2eLuH5fiSqFcGyTiLC (G, I, L), J (E, L2), P
+   2gFGW8LK3XUjhKjAKr (C 2fg5y8GQYiGh914xG7, p2).
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` d3e11dba with judge 2gWqNddtE8CPqP3A4U, the last;
+   `w-services-only-five` c02eb8aa with judge 2gWqNddtE8CPqP3A4U, the last;
    yes: Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9, CI 2fJsWnxv1b2qqWE2mW. Click
-   cap talk: 2eRR9MBAvVreW15gMw `w-ads-plan-talk`. NO ORDER IS WALKED.
+   cap talk: 2eRR9MBAvVreW15gMw 1381e88e yes. NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: now, BESIDE the three, joined after them): brief
    w-clean-up; 2cre8xjFoLm3HSrX9E `w-clean-lab`, 2hLXYKhrvyYV7NYHEW
@@ -43,7 +43,8 @@ JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 45a4f07c; run 51805423496 on
 599138e1 (13 red, sorted by M); next join, then the whole check. FROZEN
 (P counts, R reads); names out of here; briefs deleted; PR 69; proof.
 TELL HIM: call costs; comments have no reply door; old faults. HE DECIDES:
-ad pictures; HubSpot, Zoho; online payment on shops; "we check our delivery".
+accounts connected before or after payment (asked 16:03); ad pictures; HubSpot,
+Zoho; online payment on shops; "we check our delivery".
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
