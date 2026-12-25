@@ -567,7 +567,7 @@ in ledger order:
   from run logs of the lean flow (4he), not from the exam-3 loop runs,
   whose extra rounds would inflate it; it is stored, dated and
   refreshed from later logs. The ×5 is arithmetic done by a calculator
-  tool the Project Manager calls.
+  tool the project manager calls.
 
 ## 4hi
 

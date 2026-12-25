@@ -117,7 +117,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   works as a team: one whole loop, as in a real company, with back and
   forth messages, approvals and who is responsible for what. A
   request for approval is answered and resolved, never left to time
-  out or be rejected for want of a reply. The Project Manager records
+  out or be rejected for want of a reply. The project manager records
   everything as it happens: the money spent (for example on model
   calls), which agent generates, which model, how many shots. The
   manager checks the result is sufficient. Every piece of content is

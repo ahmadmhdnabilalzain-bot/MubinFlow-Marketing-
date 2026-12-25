@@ -120,7 +120,7 @@
     "AED 5,000",
     "AED 8,000"
    ],
-   "why": "packages are 16 and 30 pieces a month; no price is set yet"
+   "why": "packages are 12 and 24 pieces a month; no price is set yet"
   },
   "4bq": {
    "by": [
@@ -345,6 +345,14 @@
    ],
    "gone": "all",
    "why": "the agency never hosts a client site"
+  },
+  "4wn": {
+   "by": [
+    "5dj",
+    "5ca"
+   ],
+   "gone": "all",
+   "why": "packages are 12 and 24 pieces a month; no price is set yet"
   },
   "4in": {
    "by": [
