@@ -1440,7 +1440,10 @@
       "days": "How many days it runs",
       "tierChange": "New order",
       "servicePick": "Which service is this order for?",
-      "priceLater": "The price is shown before you pay."
+      "priceLater": "The price is shown before you pay.",
+      "send": "Send it in the chat",
+      "designLogo": "Have us design it",
+      "buildSite": "Have us build it"
     }
   },
   "standing": {

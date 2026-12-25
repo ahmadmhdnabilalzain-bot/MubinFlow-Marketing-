@@ -141,6 +141,7 @@ export default async function Checkout({ params, searchParams }: {
           href={`/invoices/${client}`}>{t("invoices")}</Link></p>
         : <PayStep client={client} order={order.id} action={startPayment}
           waiting={paying.ok ? null : paying.code}
+          service={order.service}
           missing={paying.ok ? undefined
             : (paying as { message?: string }).message} />}
       {!gate.ok ? <p className="mt-2 text-xs text-ink-3"

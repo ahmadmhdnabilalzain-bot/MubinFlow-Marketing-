@@ -10,7 +10,7 @@ import {
   MARKETING_YES_WORDS, marketingIntakeFieldsFor, marketingIntakeSet,
 } from "./intake-chat-sets";
 import {
-  marketingPathWords, marketingSaysNone, marketingServiceWaits,
+  marketingOrderAsk, marketingSaysNone, marketingServiceWaits,
 } from "./service-order";
 
 /** A line that a "none" cannot close: the service needs the thing. */
@@ -50,7 +50,7 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
   value: string): string | undefined {
   const v = bare(value);
   if (q.waitsFor !== undefined && marketingSaysNone("logo", v)) {
-    return `"${q.field}" stays open. ${marketingPathWords([q.waitsFor],
+    return `"${q.field}" stays open. ${marketingOrderAsk(q.waitsFor,
       NOTHING)} Tell the client this in plain words, keep every answer `
       + "they have given, and start the logo questions now";
   }

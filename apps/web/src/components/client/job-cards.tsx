@@ -1,5 +1,6 @@
 // The smaller cards of the client's job page: payment (only where
 // payments are on), the changes asked for, and the final approval.
+import { OrderWaits } from "./order-waits";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
@@ -33,10 +34,12 @@ export async function JobPay({ v, client }: P) {
       ? <span data-testid="paid"><Status tone="ok">{t("pay.paid")}
       </Status></span> : undefined} />
     {v.paid ? null : <>
-      <p className="app-t-body">{!v.order ? t("pay.noOrder")
+      {need?.words && need.service
+        ? <OrderWaits service={need.service} words={need.words} />
+        : <p className="app-t-body">{!v.order ? t("pay.noOrder")
         : need?.code === "list-not-complete" ? held("listNotComplete")
         : need && p.has(need.code as never) ? p(need.code as never)
-          : t("pay.ask")}</p>
+          : t("pay.ask")}</p>}
       {need?.href ? <Button asChild className="mt-3 w-full sm:w-auto">
         <Link data-testid="pay-first" href={need.href}>
           <StepWords id="brief-confirm" line="step" lang={lang} /></Link>

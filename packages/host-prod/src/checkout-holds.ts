@@ -3,7 +3,7 @@
 // by the app, so the two cannot differ (LEDGER 5bf, 4un).
 import { marketingChatKey } from "@payroll/contract";
 import {
-  marketingClientHas, marketingPathWords, marketingServiceWaits,
+  marketingClientHas, marketingOrderAsk, marketingServiceWaits,
 } from "@payroll/marketing/marketing";
 import { fileMatter, logoEvents } from "@payroll/marketing-worker-service";
 import { languagesAsked } from "../../../tools/lib/social-languages.mjs";
@@ -61,7 +61,7 @@ async function orderWait(store: Store, prod: ProdHost | undefined,
       siteGiven: search !== undefined });
   if (!marketingServiceWaits(o.service, has).length) return undefined;
   return { code: "order-waits",
-    message: marketingPathWords([o.service], has) };
+    message: marketingOrderAsk(o.service, has) };
 }
 
 const FILL = { "organic-social": "Your content order needs its form "

@@ -11,7 +11,7 @@ export type MarketingNeed = "logo" | "site";
 export type MarketingHas = Record<MarketingNeed, boolean>;
 const PATH = table.path as MarketingNeed[];
 const NEEDS = table.needs as Record<string, MarketingNeed[]>;
-const NAMES = table.names as Record<string, string>;
+const ASKS = table.asks as Record<string, string>;
 
 /** Whether the answer says there is none of it. */
 export const marketingSaysNone = (need: MarketingNeed, value: string) =>
@@ -23,25 +23,19 @@ export const marketingServiceWaits = (service: string,
   has: MarketingHas): MarketingNeed[] => PATH.filter((n) =>
   NEEDS[service]?.includes(n) === true && !has[n]);
 
-/** The whole order, told at once; "" when nothing is in the way. */
-export function marketingPathWords(services: readonly string[],
+/** What the client is told when an order waits: what it needs, that
+ * theirs opens it at once, and that without one we make it first. "" when
+ * nothing is in the way. */
+export function marketingOrderAsk(service: string,
   has: MarketingHas): string {
-  const need = new Set(services.flatMap((s) =>
-    marketingServiceWaits(s, has)));
+  const [need] = marketingServiceWaits(service, has);
+  const first = ASKS[service];
+  if (need === undefined || first === undefined) return "";
   // a website to be built waits for the logo itself
-  if (need.has("site")) {
-    for (const n of marketingServiceWaits("website", has)) need.add(n);
-  }
-  if (need.size === 0) return "";
-  const steps = PATH.filter((n) => need.has(n))
-    .map((n) => table.have[n].step);
-  const given = new Set(PATH.filter((n) => need.has(n))
-    .map((n) => table.have[n].gives));
-  const after = [...new Set(services.filter((s) => !given.has(s)
-    && marketingServiceWaits(s, has).length).map((s) => NAMES[s]!))];
-  return `We start with ${[...steps, ...after].join(", then ")}. `
-    + "Your other orders are saved and wait, with nothing to pay until "
-    + "their turn.";
+  const make = need === "site" && !has.logo
+    ? table.have.site.makeAfterLogo : table.have[need].make;
+  return `${first} ${table.have[need].ask} If not, ${make}; this order `
+    + "stays saved, with nothing to pay until then.";
 }
 
 /** The lines that hold what a client has, by the chat that asks them.
@@ -93,7 +87,7 @@ export async function marketingOrderNote(store: Pick<MarketingStore, "get">,
   }
   const has = await marketingClientHas(store, st.client);
   if (has.logo && has.site) return undefined;
-  const path = marketingPathWords([st.service], { ...has, site: true });
+  const path = marketingOrderAsk(st.service, { ...has, site: true });
   return "Your first two questions, before any other: do you have a "
     + "website? do you have a logo? Skip one the client has already "
     + "answered, here or earlier; never ask it twice."
