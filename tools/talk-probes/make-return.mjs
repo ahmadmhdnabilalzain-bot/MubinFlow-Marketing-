@@ -1,7 +1,8 @@
 // Runs the real signer loop of `make` (make-return): the account manager
-// returns the client brief and signs the mended one, or the seat above
-// signs and the account manager is never content. The sessions are
-// scripted and act through the real tool host and store (nothing paid).
+// returns the client brief and signs the mended one, or returns it three
+// times, the seat above signs and the account manager is never content.
+// The sessions are scripted and act through the real tool host and store
+// (nothing paid).
 import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -59,10 +60,12 @@ export default async function probe() {
   const good = await run('talk-make', (o) => [...round(o, 1),
     submits(briefInput(o, 'for-review', 2, [fixed('s1-1')])),
     signs('demo-bakery', 'client-brief', 'pass', 2, ['s1-1'])]);
+  // three returns move the sign-off up: the seat above passes it, and the
+  // one who returned it is still not content
   const never = await run('talk-make-up', (o) => [...round(o, 1),
-    ...round(o, 2),
-    submits(briefInput(o, 'for-review', 3, [fixed('s2-1')])),
-    signs('demo-bakery', 'client-brief', 'pass', 3, ['s2-1']),
+    ...round(o, 2), ...round(o, 3),
+    submits(briefInput(o, 'for-review', 4, [fixed('s3-1')])),
+    signs('demo-bakery', 'client-brief', 'pass', 4, ['s3-1']),
     open(), open(), says('ACCEPT: it stands.'), says('I have it.'),
     says('I have it.')]);
   const rec = good.order.records.findLast((r) => r.talks);

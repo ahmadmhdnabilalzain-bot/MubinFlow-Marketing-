@@ -24,6 +24,14 @@ test('each turn gets the calls made since the move before it', () => {
     .map((c) => c?.length ?? null), [null, 2, 0]);
 });
 
+test('a call another talk recorded first is not counted again', () => {
+  const t = talk('ask', 'answer');
+  const other = { ...talk('ask', 'ruling'), id: 'o' };
+  const events = [moveOf(t, 1, true), moveOf(other, 1, true), call,
+    moveOf(other, 2), call, moveOf(t, 2)];
+  assert.equal(callsByTurn(events, t)[1].length, 1);
+});
+
 test('a talk whose moves are not in the stream is not counted', () => {
   assert.equal(callsByTurn([call], talk('ask', 'answer')), null);
 });

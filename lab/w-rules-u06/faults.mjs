@@ -47,10 +47,9 @@ const FAULTS = [
       'read by agents'] }],
   ['4eg new key caller', 'tools/rules-u06.test.mjs', { add:
     ['tools/ask-direct.mjs', 'fetch("https://api.anthropic.com/v1")'] }],
-  ['4eg writer reads shared key', 'vitest', { edit:
-    ['packages/package-plan/src/live.ts',
-      'export const KEY_NAME = "MARKETING_CLAUDE_API_KEY"',
-      'export const KEY_NAME = "ANTHROPIC_API_KEY"'] }],
+  ['4eg search reads shared key', 'tools/rules-u06.test.mjs', { edit:
+    ['tools/lib/rival-scan.mjs', 'env.MARKETING_CLAUDE_API_KEY',
+      'env.ANTHROPIC_API_KEY'] }],
   ['4eh subscription call', 'tools/rules-u06.test.mjs', { add:
     ['packages/x/src/a.ts', 'fetch("https://api.envato.com/v1")'] }],
   ['4ei accent colour', 'tools/rules-u06.test.mjs', { edit:

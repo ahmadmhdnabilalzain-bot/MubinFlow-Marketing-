@@ -20,9 +20,10 @@ import type {
 } from "./council-types";
 import {
   FLOOR_CHECKER_SYSTEM, FLOOR_WRITER_SYSTEM, floorCheckBatchPrompt,
-  FLOOR_DRAFT_SHAPE, FLOOR_PATCH_SHAPE, FLOOR_VERDICT_SHAPE,
-  floorHasArabic, floorWriterPrompt, readFloorDraft,
-  readFloorPatch,  readFloorVerdicts, type FloorBack, type FloorVerdict,
+  FLOOR_DRAFT_SHAPE, FLOOR_PATCH_SHAPE, FLOOR_REDO_SHAPE,
+  FLOOR_VERDICT_SHAPE, floorHasArabic, floorWriterPrompt, readFloorDraft,
+  readFloorPatch, readFloorSaid, readFloorVerdicts, type FloorBack,
+  type FloorVerdict,
 } from "./floor-guide-prompts";
 import {
   marketingFloorSeatsRefusal, marketingFloorNamedBrand,
@@ -139,7 +140,8 @@ const kept = <T>(q: Seat, prompt: string, limit: number | undefined,
  * not back a guideline are then pruned from it, in code, from the
  * answers as given, so a resumed run asks nothing again. */
 async function checked(study: MarketingFloorStudy, d: MarketingFloorDraft,
-  c: Seat, known: Map<string, string>): Promise<FloorPruned> {
+  c: Seat, known: Map<string, string>):
+  Promise<FloorPruned & { items: FloorVerdict[] }> {
   const out: FloorVerdict[] = [];
   for (const b of floorCheckBatches(study, d, known)) {
     const prompt = floorCheckBatchPrompt(b);
@@ -153,7 +155,7 @@ async function checked(study: MarketingFloorStudy, d: MarketingFloorDraft,
   }
   const pruned = floorPrune(d, out, sectorSites);
   for (const g of pruned.good) known.set(g.id, JSON.stringify(g));
-  return pruned;
+  return { ...pruned, items: out };
 }
 
 type Step =
@@ -165,7 +167,7 @@ type Step =
  * long, else one call; a round back asks for the changes only. */
 async function drafted(i: MarketingFloorGuidelinesIn,
   study: MarketingFloorStudy, back: FloorBack | undefined, w: Seat):
-  Promise<MarketingFloorDraft> {
+  Promise<{ draft: MarketingFloorDraft; said: string }> {
   const long = back === undefined && study.files.reduce((n, f) =>
     n + f.text.length, 0) > (i.oneCallChars
     ?? MARKETING_FLOOR_ONE_CALL_CHARS);
@@ -176,17 +178,19 @@ async function drafted(i: MarketingFloorGuidelinesIn,
         : { store: floorPartsDir(i.partsDir,
           i.writer.model) }),
       slip: (why) => w.budget.take(why) });
-    return readFloorDraft(text);
+    return { draft: readFloorDraft(text), said: "" };
   }
   const sectors = new Set(study.sites.map((s) => s.sector)).size;
   const limit = floorAnswerLimit(floorExpectOut(back?.base === undefined
     ? MARKETING_FLOOR_GENERAL_MAX + sectors * MARKETING_FLOOR_SECTOR_MAX
     : MARKETING_FLOOR_LIMITS.patchMax));
-  const shape = back?.base === undefined ? FLOOR_DRAFT_SHAPE
-    : FLOOR_PATCH_SHAPE;
+  const shape = back === undefined ? FLOOR_DRAFT_SHAPE
+    : back.base === undefined ? FLOOR_REDO_SHAPE : FLOOR_PATCH_SHAPE;
+  // only a round back answers a talk, so only it must say something
   return kept(w, floorWriterPrompt(study, back), limit, undefined, shape,
-    (t) => back?.base === undefined
-      ? readFloorDraft(t) : readFloorPatch(t, back.base));
+    (t) => ({ said: back === undefined ? "" : readFloorSaid(t),
+      draft: back?.base === undefined
+        ? readFloorDraft(t) : readFloorPatch(t, back.base) }));
 }
 
 /** One round: the writer drafts, the gates and the checker read it. */
@@ -200,7 +204,8 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
     system: FLOOR_WRITER_SYSTEM, signal, spend, budget,
     ...keep(i.partsDir, i.writer.model) };
   let draft: MarketingFloorDraft;
-  try { draft = await drafted(i, study, back, w); } catch (e) {
+  let said: string;
+  try { ({ draft, said } = await drafted(i, study, back, w)); } catch (e) {
     r.problems.push(`the writer gave no usable answer: ${String(e)}`);
     return { next: "held", why: r.problems[0] as string };
   }
@@ -211,7 +216,7 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
   }
   draft = talks.apply(draft);
   for (const g of talks.kept()) known.set(g.id, JSON.stringify(g));
-  talks.answer(draft);
+  talks.answer(draft, said);
   const c: Seat = { m: i.checker, phase: "review",
     system: FLOOR_CHECKER_SYSTEM, signal, spend, budget,
     ...keep(i.partsDir, i.checker.model) };
@@ -226,10 +231,18 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
       ...keep(i.partsDir, i.ruler.model) } };
     const say: FloorTalkAsk = (seat, prompt, shape, read) =>
       kept(seats[seat], prompt, undefined, undefined, shape, read);
-    await talks.verdicts(draft, pruned.refused, last, say);
+    // a site pruned from a guideline under talk is not a pass: it goes
+    // back with the checker's own reason, and is read again
+    const under = new Set(talks.answeredIds());
+    const back = pruned.dropped.filter((x) => under.has(x.guideline));
+    const sent = [...pruned.refused, ...[...new Set(back.map((x) =>
+      x.guideline))].map((id) => ({ id, ok: false, why: back.filter((x) =>
+      x.guideline === id).map((x) => `${x.site}: ${x.why}`).join("; ") }))];
+    for (const x of back) known.delete(x.guideline);
+    await talks.verdicts(draft, pruned.items, sent, last, say);
     await talks.rule(say);
     draft = talks.apply(draft);
-    r.refused = pruned.refused.filter((v) => talks.refusedOpen(v.id));
+    r.refused = sent.filter((v) => talks.refusedOpen(v.id));
   } catch (e) {
     r.problems.push(`the check gave no usable answer: ${String(e)}`);
     return { next: "held", why: r.problems.at(-1) as string };

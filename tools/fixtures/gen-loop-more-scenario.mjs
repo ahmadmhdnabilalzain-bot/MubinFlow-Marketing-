@@ -1,12 +1,10 @@
 #!/usr/bin/env node
-// Live scenario of four more sites on the loop (LEDGER 4ty, 4kg, 4ua):
+// Live scenario of three more sites on the loop (LEDGER 4ty, 4kg, 4ua):
 // the talk to the client (liveAsk's chatAsk over the real claudeAsk, the
-// gateway and the door), the package plan's live writer, a 3D model of
-// a product, and a floor-guidelines loop record. The model command and
-// the renders are fakes (USD 0). Part A: the shipped hold. Part B: the
-// hold open in a test config only.
+// gateway and the door), a 3D model of a product and a floor-guidelines
+// loop record. The model command and the renders are fakes (USD 0). Part
+// A: the shipped hold. Part B: the hold open in a test config only.
 //   node --import tsx tools/fixtures/gen-loop-more-scenario.mjs
-import { ruleAnswer } from "../lib/rule-read-standin.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -20,7 +18,6 @@ import { floorLoopRecord } from "../lib/gen-loop-floor.mjs";
 import { makeModel3d } from "../lib/asset-3d/photo-model.mjs";
 import { withUsage, writeCap } from "../lib/usage.mjs";
 
-const { liveWriter } = await import("../../packages/package-plan/src/live.ts");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "loop-more-"));
 process.env.MF_JOBS_ROOT = path.join(tmp, "jobs");
 process.env.MF_CLAUDE_UNCAPPED_FILE = path.join(tmp, "u.json");
@@ -50,33 +47,6 @@ async function talk(title, config) {
     (s) => s.id).join(",")}`);
 }
 
-async function plan(title, config) {
-  const sent = [];
-  const post = async (q) => {
-    if (q.body.includes("Rule read.")) {
-      const said = JSON.parse(q.body).messages.map((m) => [m.content].flat()
-        .map((c) => c.text ?? c).join("")).join("");
-      return { status: 200, body: JSON.stringify({ content: [{ text:
-        ruleAnswer(said) }] }) };
-    }
-    sent.push(q.body.includes("Review against")
-      ? "review" : "draft");
-  const rev = q.body.includes("Review against");
-  const text = rev ? JSON.stringify({ adjustments: [], checked: [...q.body
-    .matchAll(/## segment ([^\s\\]+)/g)].map((m) => ({ segment: m[1],
-    reason: "read" })) }) : JSON.stringify({ hook: "Sleep safe tonight",
-    cover: "Safe cots", beats: [{ t: 0, picture: "cot", voice: "Sleep safe",
-      text: "Cot" }, { t: 2, picture: "room", voice: "A cot for every "
-      + "night", text: "" }] });
-  return { status: 200, body: JSON.stringify({ content: [{ text }] }) }; };
-  const w = liveWriter({ key: "k", direction: "d", post, loop: { config },
-    folder: { dir: path.join(tmp, `plan-${title}`) } });
-  const out = await w.write({ id: "r1", kind: "reel", durationS: 18,
-    slides: null, language: "en", topic: "safe cots" }).catch((e) => e);
-  say(`PLAN ${title}: model calls ${sent.join(",")}; ${out.hook
-    ? `plan made: ${out.hook}` : `not made: ${out.message}`}`);
-}
-
 async function model3d(title, config) {
   const log = [];
   writeCap(path.join(process.env.MF_JOBS_ROOT, "internal",
@@ -100,7 +70,6 @@ for (const [t, c] of [["held", loopConfig()], ["open", open]]) {
   say(`PART ${t === "held" ? "A: the shipped hold" : "B: hold open "
     + "(test config only)"}`);
   await talk(t, c);
-  await plan(t, c);
   await model3d(t, c);
   say();
 }

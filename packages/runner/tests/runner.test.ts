@@ -2,7 +2,8 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { MarketingAgentRun } from "@payroll/contract";
+import { MARKETING_TOOLS, MarketingAgentRun }
+  from "@payroll/contract";
 import { createRunner } from "../src";
 import { loopConfig } from "../../../tools/lib/gen-loop-config.mjs";
 import { END, ROOT, TASK, clock, fakeHost, make, scripted } from "./kit";
@@ -41,25 +42,29 @@ describe("the prompt and tools", () => {
       const { runner } = make(s);
       await runner.run(TASK.client, { task: TASK, tools: fakeHost().host });
       const r = s.seen[0]!;
-      // The file lists 44 custom tools; the step gets its subset of
-      // them (tool-rules.ts), in the file's order, plus the local reads.
+      // The file lists every tool of the contract, which it is made
+      // from; the step gets its subset of them (tool-rules.ts), in the
+      // file's order, plus the local reads.
       const file = readFileSync(new URL(
         "../../../agents/client-onboarding/agent.md", import.meta.url),
       "utf8");
       const custom = [...file.matchAll(/^ {4}name: (\w+)$/gm)]
         .map((m) => m[1]);
-      expect(custom).toHaveLength(43);
+      expect(custom).toEqual(Object.keys(MARKETING_TOOLS));
       const got = r.tools.map((t) => t.name);
       expect(got.slice(0, 4)).toEqual(["read", "glob", "grep",
         "knowledge_search"]);
-      expect(got.slice(4)).toEqual(custom.filter((n) => [
+      const step = [
         "artifact_read", "artifact_submit", "artifact_check",
         "release_request", "task_update", "escalate", "consult",
-        "platform_read", "intake_read", "web_read",
-        "site_look", "site_survey", "lesson_propose", "lesson_list",
-      ].includes(n!)));
+        "talk_close", "talk_read", "platform_read", "intake_read",
+        "web_read", "site_look", "site_survey", "lesson_propose",
+        "lesson_list"];
+      expect(got.slice(4))
+        .toEqual(custom.filter((n) => step.includes(n!)));
+      // every one of the step's tools stands there, and no other
+      expect(got).toHaveLength(4 + step.length);
       expect(got).not.toContain("ad_build");
-      expect(got.length).toBeLessThan(20);
       expect(r.native).toEqual(["web_search", "web_fetch"]);
       expect(JSON.stringify(r.tools.find((t) => t.name === "task_update")
         ?.inputSchema)).toContain("started");

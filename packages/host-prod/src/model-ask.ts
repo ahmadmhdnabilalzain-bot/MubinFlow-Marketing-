@@ -61,7 +61,8 @@ Promise<Ask | null> {
   if (!m) return null;
   const { u, c, root, job } = m;
   const g = await load<{ generateWith: (j: unknown,
-    a: (c: Record<string, unknown>) => Promise<unknown>) =>
+    a: (c: Record<string, unknown>) => Promise<unknown>,
+    ports: { folder: { job: string; root: string } }) =>
     Promise<{ held: boolean; content: string }> }>(
     "tools/lib/gen-loop-ports.mjs");
   // a seat's text is a generation (LEDGER 4ty): the five-step loop; held
