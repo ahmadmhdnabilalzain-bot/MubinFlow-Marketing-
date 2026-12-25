@@ -13,7 +13,7 @@ import {
   marketingEnsureTask,
 } from "../../../src/marketing/services/orchestrator-tasks";
 import {
-  CLIENT, PERIOD, askAsClient, m2aRig, storeDoc, walkAll, type M2aRig,
+  CLIENT, PERIOD, askAsClient, m2aRig, storeDoc, walkAll, submission, type M2aRig,
 } from "./m2a-kit";
 
 const DOC = "creative-direction";
@@ -404,6 +404,14 @@ describe("hand-over: the receiver's own words, or no hand-in", () => {
       patches: [{ path: "body.x", value: 1 }] });
     expect(no.ok).toBe(false);
     expect(no.message).toContain("used");
+    expect((await talkOf(r, "copywriter")).state).toBe("answered");
+  });
+  it("asks a submit for the row, which names no client", async () => {
+    const { r, h } = await open();
+    const no = await h.host.call("artifact_submit",
+      submission("copy-deliverable", 1, "draft")) as Ans;
+    expect(no.ok).toBe(false);
+    expect(no.message).toContain("`used` your own sentence");
     expect((await talkOf(r, "copywriter")).state).toBe("answered");
   });
 });
