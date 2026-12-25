@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { generate } from '../lib/gen-loop.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { config, fakeModel } from '../lib/gen-loop-testkit.mjs';
-import { pictureJob } from '../lib/judge-make-testkit.mjs';
+import { pictureJob } from '../lib/judge-probe-job.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
 
 const judged = (c) => c.task.includes('--- the made thing ---');
