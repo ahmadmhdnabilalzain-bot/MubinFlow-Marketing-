@@ -31937,9 +31937,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:959",
+   "id": "org/knowledge-map.json:956",
    "file": "org/knowledge-map.json",
-   "line": 959,
+   "line": 956,
    "words": [
     "\"item\": \"- Never ship a component library's defaults\","
    ],
@@ -31951,9 +31951,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3366",
+   "id": "org/knowledge-map.json:3363",
    "file": "org/knowledge-map.json",
-   "line": 3366,
+   "line": 3363,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -31966,9 +31966,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3370",
+   "id": "org/knowledge-map.json:3367",
    "file": "org/knowledge-map.json",
-   "line": 3370,
+   "line": 3367,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -31981,9 +31981,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3374",
+   "id": "org/knowledge-map.json:3371",
    "file": "org/knowledge-map.json",
-   "line": 3374,
+   "line": 3371,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -31996,9 +31996,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3378",
+   "id": "org/knowledge-map.json:3375",
    "file": "org/knowledge-map.json",
-   "line": 3378,
+   "line": 3375,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
