@@ -1126,6 +1126,10 @@
  ],
  "noTalk": [
   {
+   "why": "marks a call as a ruling for the model door; it carries no words",
+   "files": ["packages/contract/src/ruling.ts"]
+  },
+  {
    "why": "reads a seat's verdict into the engine's moves for the channels",
    "files": ["packages/engine/src/marketing/talk-verdict.ts"]
   },
