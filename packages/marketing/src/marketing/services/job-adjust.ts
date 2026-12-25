@@ -154,7 +154,7 @@ export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
       `only the ${MARKETING_BUILD_REVIEWER} reviews the change`);
   }
   // the verdict is filed as the reviewer's turn: its own words, or none
-  if (change.trim() === "") {
+  if (words.trim() === "") {
     return marketingRefuse("no-words",
       "give the verdict in your own words: what you saw, what to change");
   }
