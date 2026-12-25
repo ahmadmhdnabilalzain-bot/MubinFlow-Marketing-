@@ -21,14 +21,13 @@ Claude and Gemini text runs are counted once from their steps
   ([media generation](../../media-generation/SKILL.md)); the 90% plan
   sits inside that cap.
 
-## Included rounds: on the agency, never a line (LEDGER 4gg)
-A website or logo carries two rounds, each social piece one free minor
-one. They are on the agency, so the sheet holds no revision line and
-no allowance for them. Do not add
-them to the 1 / 0.9 allowance either: that stays as the pass-rate plan
-for the first delivery. The agency's job is to avoid the revision
-(`skills/creative-director/frameworks/first-time-right.md`);
-a reshoot is never in it, it is a new order, paid first.
+## Included rounds: on the agency, never a line (LEDGER 4gg) A website or logo
+carries two rounds, each social piece one free minor one. They are on the
+agency, so the sheet holds no revision line and no allowance for them. Do not
+add them to the 1 / 0.9 allowance either: that stays as the pass-rate plan for
+the first delivery. The agency's job is to avoid the revision
+(`skills/creative-director/frameworks/first-time-right.md`); a new take is never
+in it, it is a new order, paid first.
 
 ## No round beyond these
 No further round is sold (4rk, S01). A fact correction is not a round
@@ -74,7 +73,6 @@ a new order the client places and pays first.
 - 1 / 0.9 on the line: every generation line, always.
 - A measured rate shown beside it: a hard subject with 20 or more
   generations of history.
-- A contingency line: not on the sheet (LEDGER 4ch); only a shoot
-  budget kept apart carries one.
+- A contingency line: not on the sheet (LEDGER 4ch).
 - Near alternative, a retry cap of two with 1.5 x: more cautious,
   but it overprices easy subjects; not chosen.

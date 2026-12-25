@@ -8,7 +8,7 @@ moves an amount toward a benchmark.
 ## What stays
 
 - A benchmark is a cost reference only where it prices a supplier's work we buy
-  (a shoot, a printer, a venue).
+  (a printer).
 - A supplier's page that shows a price without 5% VAT: the cost line
   carries what the supplier charges us, and the sheet says which: a
   supplier invoice of USD 100 carrying 5% VAT is a cost line of USD
@@ -19,6 +19,5 @@ moves an amount toward a benchmark.
 ## Choosing
 
 - A rival's rate card is asked for: not recorded; say pricing is parked.
-- A supplier's range for work we buy: three dated sources, the higher
-  end. Outside talent goes to the client at its price + 20% (4hp);
-  permits, licences, travel and printing with nothing added.
+- A supplier's range for work we buy: three dated sources, the higher end.
+  Permits, licences and printing go with nothing added.
