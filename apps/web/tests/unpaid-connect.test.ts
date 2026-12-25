@@ -3,6 +3,7 @@
 import { NextRequest } from "next/server";
 import { prerender } from "react-dom/static";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { POSTING, SIGNED } from "../src/lib/platforms";
 
 const w = vi.hoisted(() => ({ orders: [] as { id: string;
   state: string }[], address: 0, buttons: 0 }));
@@ -66,6 +67,18 @@ describe("an unpaid client", () => {
     w.orders.push({ id: "o2", state: "paid" });
     expect(await adsPage()).toContain("[afterPayment]");
     expect(w.buttons).toBe(0);
+  });
+});
+
+// one case a connector: a platform added to the table is tried too
+describe("each platform's sign-in, unpaid", () => {
+  it.each([...POSTING, ...SIGNED])("%s: nothing is asked", async (id) => {
+    const { GET } = await import("../src/app/client/connect/[id]/go/route");
+    const r = await GET(req(`/client/connect/${id}/go`),
+      { params: Promise.resolve({ id }) });
+    expect(r.headers.get("location"))
+      .toBe(`https://app.test/client/connect/${id}`);
+    expect(w.address).toBe(0);
   });
 });
 
