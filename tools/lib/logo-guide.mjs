@@ -86,9 +86,7 @@ const T = {
     introPlain: A('intro_plain'),
     nav: 'English',
     made: A('made'),
-    // inside_5 names the digital card the logo order no longer makes (4wy):
-    // it stays in the approved set until that set is judged again
-    inside: AL('inside').filter((l) => !l.includes('vcard/')),
+    inside: AL('inside'),
     print: AL('print'), sig: AL('sig'),
     stamp: AL('stamp'), dos: AL('dos'), donts: AL('donts'),
     h: AL('h'),

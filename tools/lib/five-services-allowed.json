@@ -93,14 +93,6 @@
     "has(run(a, NOW), 'digital-card-page is about",
     " looks');"]
   ],
-  "tools/lib/logo-guide.mjs": [
-   ["approved",
-    "// inside_5 names the digital card the logo ",
-    "order no longer makes (4wy):"],
-   ["approved",
-    "inside: AL('inside').filter((l) => !l.includ",
-    "es('vcard/')),"]
-  ],
   "tools/brand-rivals.test.mjs": [
    ["third",
     "// 4wy: no digital card page, tag record or ",
@@ -129,6 +121,58 @@
     "\"editor, mock-up scenes, wallet pass, card s",
     "can, card analytics,\","]
   ],
+  "org/client-arabic/records/client_brand-guide.json": [
+   ["approved",
+    "\"en\": \"Cover banner\""],
+   ["approved",
+    "\"en\": \"bilingual: Bilingual signage and covers\""]
+  ],
+  "org/client-arabic/records/client_brand-guide.tools.json": [
+   ["approved",
+    "\"en\": \"Cover banner\""],
+   ["approved",
+    "\"en\": \"bilingual: Bilingual signage and covers\""]
+  ],
+  "org/client-arabic/records/client_print-labels.json": [
+   ["approved",
+    "\"en\": \"Company profile\""]
+  ],
+  "org/client-arabic/records/client_print-labels.tools.json": [
+   ["approved",
+    "\"en\": \"Company profile\""]
+  ],
+  "org/client-arabic/records/client_service-chats.json": [
+   ["approved",
+    "\"id\": \"client.service-chats.name.ugc\","],
+   ["approved",
+    "\"ar\": \"محتوى صنّاع المحتوى (UGC)\","],
+   ["approved",
+    "\"en\": \"UGC\""],
+   ["approved",
+    "\"id\": \"client.service-chats.name.videography\","],
+   ["approved",
+    "\"en\": \"Videography\""]
+  ],
+  "org/client-arabic/records/client_service-chats.tools.json": [
+   ["approved",
+    "\"id\": \"client.service-chats.name.ugc\","],
+   ["approved",
+    "\"ar\": \"محتوى صنّاع المحتوى (UGC)\","],
+   ["approved",
+    "\"en\": \"UGC\""],
+   ["approved",
+    "\"id\": \"client.service-chats.name.videography\","],
+   ["approved",
+    "\"en\": \"Videography\""]
+  ],
+  "org/client-arabic/records/client_services.json": [
+   ["approved",
+    "\"en\": \"Company Profile & Business Kit\""]
+  ],
+  "org/client-arabic/records/client_services.tools.json": [
+   ["approved",
+    "\"en\": \"Company Profile & Business Kit\""]
+  ],
   "org/client-arabic/records/client_logo-guide.tools.json": [
    ["approved",
     "\"ar\": \"‏card/ و vcard/: بطاقتك الرقمية\","],
@@ -140,14 +184,6 @@
     "\"ar\": \"‏card/ و vcard/: بطاقتك الرقمية\","],
    ["approved",
     "\"en\": \"card/ and vcard/: your digital card\""]
-  ],
-  "org/client-arabic/groups/logo-guide.json": [
-   ["approved",
-    "\"inside_5\": \"card/ and vcard/: your digital ",
-    "card\","],
-   ["approved",
-    "\"inside_5\": \"‏card/ و vcard/: بطاقتك الرقمية",
-    "\","]
   ],
   "org/brand-measured.json": [
    ["third",
