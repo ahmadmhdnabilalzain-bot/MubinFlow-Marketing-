@@ -124,9 +124,6 @@
  "packages/client-sdk/tests/drift.test.ts": [
   "loop-only:4bbcf7e9d6"
  ],
- "packages/connect-crm/tests/klaviyo.test.ts": [
-  "every:a76cec02af"
- ],
  "packages/connect-pinterest/tests/ads-write.test.ts": [
   "every:78f7fb0bcc"
  ],
