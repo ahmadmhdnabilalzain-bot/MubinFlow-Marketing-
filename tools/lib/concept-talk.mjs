@@ -86,8 +86,7 @@ async function hearMatters(c, j, base, deps) {
     if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
       || !spokeOf(t, c.doc.record.envelope.version)) continue;
     const ruling = t.turns.find((x) => x.kind === 'ruling').text;
-    return /^\s*ACCEPT/i.test(ruling) ? { accept: true }
-      : { reject: ruling };
+    return t.stands === false ? { reject: ruling } : { accept: true };
   }
   return null;
 }

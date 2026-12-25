@@ -55,3 +55,18 @@ ok 7 - a fixed word turned into text is still code's
 ok 8 - an allowed row must still name a hit, and say why
 ok 9 - no row of the allowed list is dead
 Left in my files: people-talk:127 (E's file now).
+
+Joined J's final shape 35c709e9d1 (scripted seats, no model):
+# tests 498
+# pass 497
+# fail 0
+ok 1 - an empty talks list over an open talk is seen
+ok 2 - a ruling nobody reads is seen
+ok 3 - words code wrote under an agent are seen
+ok 4 - a question opened as an event is nobody's words
+ok 5 - a bare event is a fact of code, not words
+ok 6 - a talk handed to a printer is not read
+ok 7 - a fixed word turned into text is still code's
+ok 8 - an allowed row must still name a hit, and say why
+ok 9 - no row of the allowed list is dead
+Guard hit left in my old files: people-talk:127 (E's file).

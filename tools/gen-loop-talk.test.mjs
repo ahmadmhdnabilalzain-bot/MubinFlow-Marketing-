@@ -8,6 +8,7 @@ import { recordProblems } from './lib/gen-loop-record.mjs';
 import { usageContext } from './lib/usage.mjs';
 import { config, fakeModel, fakeRender, job }
   from './lib/gen-loop-testkit.mjs';
+import { ruled as stands } from './lib/had-testkit.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(
   new URL(`../org/${f}`, import.meta.url), 'utf8'));
@@ -70,7 +71,8 @@ test('a ruling the maker refuses delivers nothing', async () => {
   const adjust = () => JSON.stringify({ outcomes: [{ index: 0,
     status: (n += 1) > 3 ? 'refused' : 'applied', reason: 'no' }],
   text: 'draft v2' });
-  await assert.rejects(ruled({ adjust }), /ruling was not applied/);
+  const rule = () => stands('Keep draft v2.', false);
+  await assert.rejects(ruled({ adjust, rule }), /ruling was not applied/);
 });
 
 test('the talk is saved after each move', async () => {

@@ -126,7 +126,7 @@ const answered = (ctx, f, role, move, task) => seatRepaired(ctx,
 function talkOf(run) {
   const { ctx, f, kept, save, first: lines } = run;
   return { id: `arabic-pass:${run.key}`, channel: 'arabic-pass',
-    opener: WRITER, answerer: ARABIC_SEAT,
+    opener: WRITER, answerer: ARABIC_SEAT, event: 'answerer',
     about: `the Arabic of ${lines.length} lines says what was meant`,
     answer: JSON.stringify(lines), save, read: (t) => reading(run, t),
     again: (_open, t) => mend(run, t),
@@ -153,7 +153,8 @@ export async function confirmArabic(ctx, f, body, was) {
   const file = path.join(ctx.cacheDir, `talk-arabic-${key}.json`);
   const kept = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8'))
-    : { talks: [], open: [], mended: {} };
+    : { open: [], mended: {} };
+  kept.talks ??= [];
   const next = structuredClone(body);
   for (const [id, ar] of Object.entries(kept.mended)) put(next, id, ar);
   const save = () => {

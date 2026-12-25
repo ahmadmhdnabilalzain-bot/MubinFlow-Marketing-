@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { talkFaults } from './lib/app-look/directions.mjs';
 import { DIRECTOR, MAKER } from './lib/app-look/seat.mjs';
 import { mendTalk, upSeats, wasRuled } from './lib/talk-seats.mjs';
+import { standinSeat } from './lib/talk-standin.mjs';
 
 const none = { a: [], b: [], c: [] };
 const run = async (readings) => {
@@ -17,7 +18,7 @@ const run = async (readings) => {
     opener: DIRECTOR, answerer: MAKER, points,
     spent, save: () => {}, look: async () => [],
     remake: async () => { at += 1; },
-    up: upSeats(async () => 'Keep it as made.') }));
+    up: upSeats(standinSeat('Keep it as made.')) }));
   return { talks, got };
 };
 

@@ -71,5 +71,7 @@ test('casting view: takes spent, the manager rules', async () => {
   const [t] = read(path.join(dir, 'people', 'talks.json'));
   assert.equal(t.state, 'confirmed');
   assert.equal(t.turns.filter((x) => x.kind === 'ruling').length, 1);
-  assert.deepEqual(talk.problems(['view a front']), []);
+  // no take is left to act on it: the ruling holds the work
+  assert.match(talk.problems(['view a front']).join(),
+    /ruled and not acted on/);
 });

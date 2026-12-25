@@ -36,5 +36,6 @@ export function talkCard(card, k, d, remake) {
       return k.prompt;
     },
     read: async () => ({ settled: !k.faults.length, words: k.said }),
-    ...doorSeats(door(card, d), RULING) });
+    // the tries are paid for: a ruling stops the card, it buys none
+    ...doorSeats(door(card, d), RULING), act: null });
 }
