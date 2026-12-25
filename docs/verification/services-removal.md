@@ -37,20 +37,20 @@ it (registries, pool, generated JSON), which part 2 edits or rebuilds.
 - Used by: host-prod vendors.ts and ledger.ts only; no step sends with it.
 - Mark: goes. Template sends to consent lists are messaging marketing.
 
-### Conversion: service, four documents, CRO intake
+### Conversion: service, three documents, CRO intake
 
-- Files: 16 (packages/contract 15, org/intake 1).
+- Files: 12 (packages/contract 11, org/intake 1).
 - Used by: services.json; needs of landing-page-build and qa-report (the start
   gate ignores out-of-scope needs, gates.ts:399); recommendation.
 - Mark: goes. Conversion is not one of the five. Already switched off.
 
-### cro-specialist pack, exam and external cro pack
+### cro-specialist pack and exam (less the kept part), cro pack
 
 - Files: 172 (skills/cro-specialist 134, evals/cro-specialist 33,
   skills/external 5).
 - Used by: org.json seat, packs.json, pack-services, pool.
-- Mark: goes. Serves conversion. Seat: see agents below. Website page advice
-  in it is to be checked for moves to web-developer before deleting.
+- Mark: goes. Except the files kept in the Conversion Specialist section
+  below. The exam is rewritten for the new job.
 
 ### A/B test maths
 
@@ -187,8 +187,8 @@ it (registries, pool, generated JSON), which part 2 edits or rebuilds.
 
 - Files: 34 (packages/connect-crm 34).
 - Used by: site-forms ports (a form enquiry into the client CRM).
-- Mark: not sure. Website forms need the lead write; Klaviyo list and flow
-  reading serves email: cut that part.
+- Mark: not sure. Klaviyo list and flow reading is email: that part goes. Not
+  sure only for the lead write a website form needs.
 
 ## Stays
 
@@ -262,6 +262,7 @@ it (registries, pool, generated JSON), which part 2 edits or rebuilds.
 - Files: 2 (tools/lib 1, tools 1).
 - Used by: npm run check.
 - Mark: stays. Part 2 replaces it with the five-services test.
+
 ## Agents: documents still made once the marked things are gone
 
 From `org/artifacts.json` (producer) minus the four switched-off
@@ -291,8 +292,8 @@ services. "Not sure" items own no document, so they do not change this.
   ranking-report.
 - ppc-specialist: assessment-paid, paid-media-plan, campaign-build,
   paid-report.
-- cro-specialist: NONE. Loses: assessment-conversion, assessment-lifecycle,
-  cro-audit, experiment-plan, landing-page-spec, lifecycle-map,
+- cro-specialist: cro-audit. Loses: assessment-conversion,
+  assessment-lifecycle, experiment-plan, landing-page-spec, lifecycle-map,
   lifecycle-report.
 - web-developer: assessment-website, landing-page-build, qa-report,
   website-motion, website-build.
@@ -311,13 +312,78 @@ services. "Not sure" items own no document, so they do not change this.
 - managing-director: Loses proposals and the scorecard, but is still the final
   approver (approvals.json) and signs website concepts: stays.
 - gulf-reader: Made no document before this; it is a reader. Stays.
-- cro-specialist: All seven documents go. It still has a seat on the website
-  design review and the ad arithmetic tools. Recommend: retire in part 2, lead
-  to decide.
+
+## Conversion Specialist: stays, with one job (lead, 25 December)
+
+The conversion service goes; `cro-specialist` stays one of the 23. Job: before
+the client approves, check that every page leads visitors to contact or buy,
+and return faults to the web developer or the copywriter.
+
+### The document: `cro-audit`
+
+- It is the one that lists faults page by page, each with evidence, a fix and
+  an owner. The others plan tests (experiment-plan), design a new page
+  (landing-page-spec) or assess a prospect (assessment-conversion).
+- It does not fit as it stands. It asks for funnel counts, cost per conversion
+  and test sizing, which a site not yet live has none of. Part 2 cuts it to
+  scope, verdict and findings.
+- Its rules change too: needs marketing-strategy and performance-report (cut;
+  need the built site), quarterly (once per build), signed by performance-lead
+  (a paid ads seat; use the creative director).
+
+### Knowledge kept (19 of 134 files in the pack)
+
+- frameworks/calls-to-action.md
+- frameworks/message-match-and-first-screen.md
+- frameworks/friction-and-anxiety.md
+- frameworks/trust-and-social-proof.md
+- frameworks/microcopy-and-ux-writing.md
+- frameworks/form-design-evidence.md
+- frameworks/accessibility-for-conversion.md
+- frameworks/claims-cross-check.md
+- frameworks/offers-and-dark-patterns.md
+- frameworks/arabic-rtl-evidence.md
+- playbooks/heuristic-evaluation.md
+- playbooks/forms-and-lead-flows.md
+- playbooks/arabic-reader-review.md
+- playbooks/cro-audit.md
+- templates/cro-audit.md
+- SKILL.md
+- uae.md
+- sources.md
+- tools.md
+
+The other 115 go: testing and statistics, analytics, user research, store and
+software funnels, the scripts, the examples, the other three templates and the
+library folders (f5, j8, m14, examples). SKILL.md, sources.md and tools.md are
+rewritten to the one job. The kept files were picked by title and opening
+lines, not read whole; part 2 reads each, and the library index files, before
+anything is deleted.
+
+### Where the check sits in the website order
+
+Order (`tools/lib/website-state.mjs`): ... website-build, build-match,
+bar-compare, approve, hosting, launch.
+
+- Put it in the `bar-compare` step, next to the page review
+  (`tools/lib/page-review.mjs`), which already runs on each new build before
+  `approve`. One verdict per build, and `approve` waits for a pass.
+- The page review has no contact-or-buy rule today (no such words in its
+  verdict code). Coded checks that exist: a call to action that points nowhere
+  (site-build/render.mjs `linkFaults`), and "no call to action" on product
+  pages only (product-facts.mjs). So an ordinary page with none passes.
+- Check both languages, phone and laptop, every page.
+- Returns: build faults go back to the builder as page-review returns do; word
+  faults need a new route to `website-copy` (the copywriter), which the page
+  review does not have today.
+- The page review is skipped on our own site (`ownerJudges`). Recommend this
+  check runs there too: it finds faults, it does not judge taste.
 
 ## For the lead before part 2
 
 1. Out-of-home, app-marketing, costing: go or stay.
+   Conversions and attribution code is marked stays as paid ad
+   measurement, not the conversion service: please confirm.
 2. Booking and shop on a client website: part of "website" or not.
 3. Proof sites, client SDK, CLV, mix model, bundle routes: go or stay.
 4. The knowledge pool, rules registers, benchmarks, standards and exam
@@ -332,4 +398,5 @@ services. "Not sure" items own no document, so they do not change this.
 
 Counts are `git ls-files` matches; each item shows the folders counted.
 Not proven here: that each "goes" item can be deleted with checks green.
-That is part 2.
+That is part 2. The full `npm run check` stops at its first step,
+stale generated text, the same way on the untouched base.
