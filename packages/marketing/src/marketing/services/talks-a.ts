@@ -73,8 +73,9 @@ export async function marketingHandOverOpen(ops: MarketingStoreOps,
       id: talkId(task, ref, doc), client: task.client,
       channel: "hand-over", opener: task.agent, to: maker,
       jobNumber: orderOf(task, doc),
-      question: `Is ${name(ref)} received and usable?`,
-      answered: `${maker} hands you ${name(ref)}.` }, now), ref };
+      // what happened, not anyone's words: the receiver speaks next
+      question: `${maker} handed ${name(ref)} to ${task.agent}.`,
+      event: "opener" }, now), ref };
     const w = await ops.create(task.client, "consult", talk);
     if (!w.ok && w.code !== "exists") return false;
   }

@@ -363,6 +363,13 @@ describe("hand-over: the receiver's own words, or no hand-in", () => {
     expect(no.message).toContain(`${DOC}@1`);
     expect((await talkOf(r, "copywriter")).state).toBe("answered");
   });
+  it("opens on an event, with no words put in either mouth", async () => {
+    const { r } = await open();
+    const t = await talkOf(r, "copywriter");
+    expect(t.turns!.map((x) => x.kind)).toEqual(["event"]);
+    expect(t.question).toBe(
+      `creative-director handed ${DOC}@1 to copywriter.`);
+  });
   it("keeps the receiver's sentence as the confirmation", async () => {
     const { r, h } = await open();
     expect((await finish(h)).ok).toBe(true);
