@@ -9,7 +9,7 @@ import { nextSeat, seatFor } from './approvals.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
 import { answered, answerOpen, finishTalks, handUp, heldTalks, judged,
-  makerOf, actOn, openOf, raise, said, waiting, ruledTalks, confirmAgain }
+  makerOf, actOn, openOf, raise, said, waiting, finishRuled, leftRuled }
   from './approval-talks.mjs';
 import { talkProblems } from './talks.mjs';
 import { against, assertAgent, disagree, file, review }
@@ -186,18 +186,21 @@ const actOnAll = async (run) => {
  * asked, then the maker acts. Where the run stops at a return it stops
  * here; else the talk holds the piece with its reason. */
 async function ruledBefore(run, opts) {
-  const open = ruledTalks(run);
-  for (const t of open.filter((x) => x.state !== 'confirmed')) {
-    await confirmAgain(run, t);
+  const held = (by) => ({ status: 'held', by, records: run.records });
+  try {
+    await finishRuled(run, opts.order);
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+    return held(e.held.seat);
   }
   const due = waiting(run);
   await actOnAll(run);
-  const [left] = ruledTalks(run);
+  const left = leftRuled(run);
   if (left) {
     run.records.push(heldRow({ order: opts.order, matter: run.artifact,
       seat: left.to, at: run.now(),
       why: `${run.artifact} is held: ${talkProblems([left])[0]}` }));
-    return { status: 'held', by: left.to, records: run.records };
+    return held(left.to);
   }
   return due.length && run.stopOnReturn
     ? { status: 'returned', by: due[0].asker, records: run.records }
