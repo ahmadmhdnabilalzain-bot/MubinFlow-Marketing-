@@ -75,8 +75,8 @@ export const RULES: Record<MarketingToolName, Rule> = {
   intake_read: { kinds: MAKE, roles: [...MARKETING_INTAKE_READERS,
     ...MARKETING_SIZING_READERS] },
   media_render: { kinds: MAKE, artifacts: MARKETING_RENDER_ARTIFACTS },
-  media_make: { kinds: SEE, roles: [...MARKETING_MAKE_CALLERS.make,
-    ...MARKETING_MAKE_CALLERS.judge] },
+  media_make: { kinds: [...SEE, "consult"], roles: [
+    ...MARKETING_MAKE_CALLERS.make, ...MARKETING_MAKE_CALLERS.judge] },
   public_read: { kinds: MAKE, roles: MARKETING_PUBLIC_READERS },
   targets_project: { kinds: MAKE, roles: MARKETING_TARGETS_CALLERS },
   site_check: { kinds: SEE, roles: MARKETING_CHECK_CALLERS },

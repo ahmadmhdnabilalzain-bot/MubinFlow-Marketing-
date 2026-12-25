@@ -10,6 +10,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //   node --import tsx tools/scenes-judge.mjs --id <scene> [--round 1]
 //     [--seed n]
 import fs from 'node:fs';
+import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
@@ -72,7 +73,8 @@ export async function main(argv) {
   const dir = path.join(DIR, 'scene-verdicts');
   fs.mkdirSync(dir, { recursive: true });
   const answers = path.join(dir, `${a.id}--r${a.round}.answers.txt`);
-  const d = { shuffle: fl.shuffler(a.seed === undefined ? undefined
+  const d = { talks: talkShelf(dir), seats: judgeSeats({ job: JOB }),
+    shuffle: fl.shuffler(a.seed === undefined ? undefined
     : Number(a.seed)), now: () => new Date().toISOString(),
   judge: fl.checkedSeat(async ({ task, files }) => {
     const r = await usage.withUsage({ actions: ACTIONS,

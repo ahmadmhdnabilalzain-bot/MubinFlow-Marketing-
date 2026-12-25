@@ -10,6 +10,7 @@ import {
 import {
   CLIENT, DATE, PERIOD, m2aRig, runFor, storeDoc,
 } from "./m2a-kit";
+import { N_PROBES } from "./talk-n-probes";
 import { answer, asked, call, close, done, talkOf, type Rig }
   from "./talk-kit";
 
@@ -67,10 +68,11 @@ const handed: Open = async (r) => {
   return { id, h };
 };
 
-const PROBES: Record<string, ReturnType<typeof probe>> = {
+const PROBES: Record<string, () => Promise<object>> = {
   consult: probe(asked, "marketing-strategist"),
   escalation: probe(escalated, "creative-director"),
   "hand-over": probe(handed, "creative-director"),
+  ...N_PROBES,
 };
 
 const LIST = JSON.parse(readFileSync(new URL(

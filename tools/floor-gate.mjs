@@ -18,6 +18,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // cap. Exit code 3 when the work goes back or is held, 0 when it passes.
 import { OWNER_ONLY } from './lib/judge-by.mjs';
 import fs from 'node:fs';
+import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -108,7 +109,11 @@ function finish(a, v) {
   }
   for (const r of v.reskin) console.log(`  re-skin (${r.by}): ${r.url}: `
     + r.reason);
-  if (v.outcome !== 'pass') process.exitCode = 3;
+  if (v.talk && v.talk.state !== 'confirmed') console.log(
+    `  talk ${v.talk.id} not confirmed: it holds the work`);
+  if (v.outcome !== 'pass' || (v.talk && v.talk.state !== 'confirmed')) {
+    process.exitCode = 3;
+  }
 }
 
 /** The floor verdict of one set of arguments (`parseArgs`), the one
@@ -151,8 +156,10 @@ export async function floorVerdict(a, d = {}) {
         `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
       return { text: r.text, costUsd: r.costUsd, model: r.model };
     });
-    const deps = { shuffle: shuffler(a.seed === undefined ? undefined
-      : Number(a.seed)), now,
+    const deps = { talks: talkShelf(path.dirname(path.resolve(a.out))),
+      seats: judgeSeats({ job: a.job }),
+      shuffle: shuffler(a.seed === undefined ? undefined
+        : Number(a.seed)), now,
     capture: (url) => referenceCapture(url, a.kind, cap, now()),
     judge: checkedSeat(withContext(judge, a.context), seat) };
     return await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,

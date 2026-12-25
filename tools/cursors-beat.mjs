@@ -10,6 +10,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //     [--seed n]
 // MF_JOBS_ROOT defaults to lab/w-gap-cursors/jobs (job INT-cursors-beat).
 import fs from 'node:fs';
+import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
@@ -74,7 +75,9 @@ export async function main(argv) {
     const theirs = await shootRival(rivalUrl(p), rdir,
       `${p.cursor}-r${a.round}`, p.route);
     const answers = path.join(dir, 'answers.txt');
-    const d = { shuffle: shuffler(a.seed === undefined ? undefined
+    const d = { talks: talkShelf(path.dirname(VERDICTS)),
+      seats: judgeSeats({ job: JOB }),
+      shuffle: shuffler(a.seed === undefined ? undefined
       : Number(a.seed)), now: () => new Date().toISOString(),
     judge: checkedSeat(async ({ task, files }) => {
       const r = await withUsage({ job: JOB, step: 'cursor-beat',

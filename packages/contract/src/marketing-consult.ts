@@ -75,7 +75,9 @@ export type MarketingTalkReadInput = z.infer<typeof MarketingTalkReadInput>;
 export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "hand-over", "review-point", "override", "return",
   "meeting-decisions", "meeting-action", "council", "floor-guide",
-  "team-queue"] as const;
+  "team-queue",
+  "intake-review", "floor-judge",
+  "arabic-approve", "attempt-judge", "reader-panel"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
 /** After this many answers not confirmed, the talk goes up. */
 export const MARKETING_TALK_ROUNDS = 3;
