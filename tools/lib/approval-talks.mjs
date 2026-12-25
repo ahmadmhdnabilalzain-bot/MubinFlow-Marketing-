@@ -5,7 +5,8 @@
 // back to the answerer, and after three rounds to the manager above both.
 import fs from 'node:fs';
 import { LATER, settle, unsettled } from './talks.mjs';
-import { onNewWork, reasked } from './talk-ruling.mjs';
+import { onNewWork } from './talk-ruling.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck } from './talk-seat.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -96,17 +97,21 @@ export async function raise(run, channel, seat, answerer, about, more) {
     asker: seat, to: answerer, question: about, ...more });
 }
 
-/** The unfinished talks a manager has already ruled on. */
-export const ruledTalks = (run) => heldTalks(run.talks, run.artifact)
+/** A ruled talk on the piece that an earlier run left unfinished: only
+ * the missing confirmation is asked; else TalkHeld and its row. */
+export const finishRuled = (run, order) => unfinished({ talks: run.talks,
+  save: run.save, order, matter: run.artifact, at: run.now,
+  of: (t) => ruledTalks(run).includes(t),
+  rule: (t) => specOf(run, t).rule(t),
+  have: (who, t) => specOf(run, t).have(who, t),
+  material: () => run.work?.() ?? run.artifact,
+  hold: (row) => run.records.push(row) });
+
+const ruledTalks = (run) => heldTalks(run.talks, run.artifact)
   .filter((t) => t.turns.some((x) => x.kind === 'ruling'));
 
-/** A ruled talk a side never confirmed: only that confirmation is asked,
- * the bounded askings; nothing is read, reworked or made. */
-export async function confirmAgain(run, t) {
-  const afresh = reasked(t, run.now());
-  run.talks[run.talks.indexOf(t)] = afresh;
-  await step(run, afresh, { act: async () => LATER });
-}
+/** What a ruled talk still holds after its maker was asked, or nothing. */
+export const leftRuled = (run) => ruledTalks(run)[0];
 
 /** The answerer's own words on what is open, when the talk waits for
  * them. */
