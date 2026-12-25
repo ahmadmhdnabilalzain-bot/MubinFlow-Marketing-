@@ -1,0 +1,155 @@
+Live scenario, social packages (LEDGER 5dj), 25 December 2026.
+
+Real: the order flow from sign-up to scheduled posts, the host's machines
+and store on an in-process PostgreSQL, a signed payment event, the writing
+check, the delivery count, the scheduling door and the real renderer.
+Stood in: the writer, the seats, the picture, motion and film makers, and
+Zernio's network edge. No paid call; no live model (blocked by the run).
+
+Command:
+  GU_PROOF_FILE=<file> npx vitest run -c vitest.journeys.config.ts
+    tests/journeys/social-launch.test.ts
+Result: 5 passed (package 1 and 2, English and Arabic; a writer that
+hands in posts only is refused and nothing is shown).
+
+The refused case, from the run:
+make: the order is held for our team: the month is not the mix that is sold:
+piece 2 is asked as a cinematic (a reel with a generated `film` and no
+`motion`) and holds a static; piece 3 is asked as a motion (a reel with
+`motion` and no `film`) and holds a static; piece 4 is asked as a carousel (a
+carousel with its design.slides) and holds a static; piece 6 is asked as a
+cinematic (a reel with a generated `film` and n ...
+
+The walk's own log:
+[en p1] sign-up by e-mail code ok; organic-social chosen; order 
+demo-bakery-b2bfd1-2026-12-20-31d, period 2026-12-20 for 31 days
+[en p1] form: instagram+tiktok, goal orders, package 1; a second filing is 
+refused
+[en p1] brief chat: 3 turns; answers {"material":["shop 
+photos"],"music":"calm","voiceover":{"voice":"female","language":"Arabic","dia
+lect":"Modern Standard Arabic"},"notes":"Anything else: nothing."}
+[en p1] payment by a signed event; the production door: 
+{"state":"done","result":{"started":"demo-bakery-b2bfd1-2026-12-20-31d"}}
+[en p1] 6 video scripts approved by the client
+[en p1] first set: 12 pieces in one preview mail (package 1 over 31 days 
+gives 12); its link is a route of the app
+[en p1] client sees (en): "Your month is ready: 12 posts, each with its 
+caption, hashtags, date and time. Sign in to approve them or tell" with link 
+/client/month/demo-bakery-b2bfd1-2026-12-20-31d
+[en p1] revision asked on p1; client lines: p1/revised/final, p1/revising
+[en p1] real spend gate for the first post: {"ok":true}
+[en p1] scheduling: state kept
+[en p1] zernio recorded 1 scheduled posts, 14 calls, none to an account of 
+ours
+[en p1] month: Zernio holds 12 of 12 scheduled posts; accounts used: ig1 (the 
+client's own)
+[en p1] every one of 19 lines the client was sent reads in en
+[en p1] post records for the figures readers: 12 public, 12 sent
+[en p1] month report message: sent
+[en p1] report (en): Your report for 2026-12-20 to 2027-01-19. What we 
+posted: 12 posts. What the platforms recorded: reach 4200, there is no 
+earlier period to compare with; 310 engagements; 45 link clicks. Enquiries: 
+not measurable yet. The
+[en p1] renewal notice for month 2: sent once, 7 days before the end, to the 
+order's owner by the runner's step
+[en p1] order rules at the end: []
+[en p2] sign-up by e-mail code ok; organic-social chosen; order 
+demo-bakery-d27501-2026-12-20-31d, period 2026-12-20 for 31 days
+[en p2] form: instagram+tiktok, goal orders, package 2; a second filing is 
+refused
+[en p2] brief chat: 3 turns; answers {"material":["shop 
+photos"],"music":"calm","voiceover":{"voice":"female","language":"Arabic","dia
+lect":"Modern Standard Arabic"},"notes":"Anything else: nothing."}
+[en p2] payment by a signed event; the production door: 
+{"state":"done","result":{"started":"demo-bakery-d27501-2026-12-20-31d"}}
+[en p2] 12 video scripts approved by the client
+[en p2] first set: 24 pieces in one preview mail (package 2 over 31 days 
+gives 24); its link is a route of the app
+[en p2] client sees (en): "Your month is ready: 24 posts, each with its 
+caption, hashtags, date and time. Sign in to approve them or tell" with link 
+/client/month/demo-bakery-d27501-2026-12-20-31d
+[en p2] revision asked on p1; client lines: p1/revised/final, p1/revising
+[en p2] real spend gate for the first post: {"ok":true}
+[en p2] scheduling: state kept
+[en p2] zernio recorded 1 scheduled posts, 14 calls, none to an account of 
+ours
+[en p2] month: Zernio holds 24 of 24 scheduled posts; accounts used: ig1 (the 
+client's own)
+[en p2] every one of 25 lines the client was sent reads in en
+[en p2] post records for the figures readers: 24 public, 24 sent
+[en p2] month report message: sent
+[en p2] report (en): Your report for 2026-12-20 to 2027-01-19. What we 
+posted: 24 posts. What the platforms recorded: reach 4200, there is no 
+earlier period to compare with; 310 engagements; 45 link clicks. Enquiries: 
+not measurable yet. The
+[en p2] renewal notice for month 2: sent once, 7 days before the end, to the 
+order's owner by the runner's step
+[en p2] order rules at the end: []
+[ar p1] sign-up by e-mail code ok; organic-social chosen; order 
+demo-bakery-d5b290-2026-12-20-31d, period 2026-12-20 for 31 days
+[ar p1] form: instagram+tiktok, goal orders, package 1; a second filing is 
+refused
+[ar p1] brief chat: 3 turns; answers {"material":["shop 
+photos"],"music":"calm","voiceover":{"voice":"female","language":"Arabic","dia
+lect":"Modern Standard Arabic"},"notes":"Anything else: nothing."}
+[ar p1] payment by a signed event; the production door: 
+{"state":"done","result":{"started":"demo-bakery-d5b290-2026-12-20-31d"}}
+[ar p1] 6 video scripts approved by the client
+[ar p1] first set: 12 pieces in one preview mail (package 1 over 31 days 
+gives 12); its link is a route of the app
+[ar p1] client sees (ar): "Your month is ready: 12 posts, each with its 
+caption, hashtags, date and time. Sign in to approve them or tell" with link 
+/client/month/demo-bakery-d5b290-2026-12-20-31d
+[ar p1] revision asked on p1; client lines: p1/revised/final, p1/revising
+[ar p1] real spend gate for the first post: {"ok":true}
+[ar p1] scheduling: state kept
+[ar p1] zernio recorded 1 scheduled posts, 14 calls, none to an account of 
+ours
+[ar p1] month: Zernio holds 12 of 12 scheduled posts; accounts used: ig1 (the 
+client's own)
+[ar p1] every one of 19 lines the client was sent reads in ar
+[ar p1] post records for the figures readers: 12 public, 12 sent
+[ar p1] month report message: sent
+[ar p1] report (ar): تقريركم عن الفترة من 2026-12-20 إلى 
+2027-01-19. ما نشرناه: عدد المنشورات 12. ما 
+سجّلته المنصات: الوصول 4200، لا توجد مدة 
+سابقة للمقارنة؛ عدد التفاعلات: 310؛ عدد 
+النقرات على الروابط: 45. الاستفسارات: لا 
+يمكن قياسها بعد. ه
+[ar p1] renewal notice for month 2: sent once, 7 days before the end, to the 
+order's owner by the runner's step
+[ar p1] order rules at the end: []
+[ar p2] sign-up by e-mail code ok; organic-social chosen; order 
+demo-bakery-16c1a6-2026-12-20-31d, period 2026-12-20 for 31 days
+[ar p2] form: instagram+tiktok, goal orders, package 2; a second filing is 
+refused
+[ar p2] brief chat: 3 turns; answers {"material":["shop 
+photos"],"music":"calm","voiceover":{"voice":"female","language":"Arabic","dia
+lect":"Modern Standard Arabic"},"notes":"Anything else: nothing."}
+[ar p2] payment by a signed event; the production door: 
+{"state":"done","result":{"started":"demo-bakery-16c1a6-2026-12-20-31d"}}
+[ar p2] 12 video scripts approved by the client
+[ar p2] first set: 24 pieces in one preview mail (package 2 over 31 days 
+gives 24); its link is a route of the app
+[ar p2] client sees (ar): "Your month is ready: 24 posts, each with its 
+caption, hashtags, date and time. Sign in to approve them or tell" with link 
+/client/month/demo-bakery-16c1a6-2026-12-20-31d
+[ar p2] revision asked on p1; client lines: p1/revised/final, p1/revising
+[ar p2] real spend gate for the first post: {"ok":true}
+[ar p2] scheduling: state kept
+[ar p2] zernio recorded 1 scheduled posts, 14 calls, none to an account of 
+ours
+[ar p2] month: Zernio holds 24 of 24 scheduled posts; accounts used: ig1 (the 
+client's own)
+[ar p2] every one of 25 lines the client was sent reads in ar
+[ar p2] post records for the figures readers: 24 public, 24 sent
+[ar p2] month report message: sent
+[ar p2] report (ar): تقريركم عن الفترة من 2026-12-20 إلى 
+2027-01-19. ما نشرناه: عدد المنشورات 24. ما 
+سجّلته المنصات: الوصول 4200، لا توجد مدة 
+سابقة للمقارنة؛ عدد التفاعلات: 310؛ عدد 
+النقرات على الروابط: 45. الاستفسارات: لا 
+يمكن قياسها بعد. ه
+[ar p2] renewal notice for month 2: sent once, 7 days before the end, to the 
+order's owner by the runner's step
+[ar p2] order rules at the end: []

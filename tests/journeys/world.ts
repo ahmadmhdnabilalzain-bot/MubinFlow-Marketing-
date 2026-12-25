@@ -25,6 +25,7 @@ import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
   from "../../packages/worker-service/src";
 import { asMade } from "./made-logos";
 import { noPicture } from "./no-picture";
+import { socialStandIns } from "./social-writer";
 import { confirmPage } from "./read-back";
 import { signedPaid } from "./kit";
 import { uaeDay } from "../../packages/signup/src";
@@ -218,31 +219,19 @@ export async function payAndStart(w: World, t: {
   return JSON.stringify(u.rows.at(-1) ?? null);
 }
 
-const AR_LINE = "خبز طازج كل صباح";
-const wrote = { kind: "post" as const, platform: "instagram",
-  day: "2026-12-28", picture: "Loaves on marble in morning light",
-  caption: { en: "Fresh bread, ready for your morning.", ar: AR_LINE },
-  hashtags: ["#UAE", "#Dubai"] };
-
 /** The production seams, records and matrix over the host's database;
- * only the writer and the seats are scripted. */
+ * only the writer, the seats and the makers are scripted. */
 async function socialWiring(h: Awaited<ReturnType<typeof host>>,
   dir: string) {
   const { socialOrderWiring } = await import(
     "../../tools/lib/social-order-wiring.mjs") as { socialOrderWiring:
     (o: object) => Promise<{ ports: NonNullable<
       Awaited<ReturnType<typeof wiringOf>>["social"]> }> };
-  const agents = { write: async (_b: unknown, days: string[]) =>
-    days.map((day) => ({ ...wrote, day })),
-    seat: async () => ({ ok: true }), repair: async (_b: unknown,
-      p: object) => p, revise: async (_b: unknown, p: { caption: {
-      en: string; ar: string } }, req: string) => ({ ...p, caption: {
-      en: `${p.caption.en} (${req})`, ar: p.caption.ar } }) };
-  // no picture model in a journey: its stand-ins are files (4sm)
+  // no picture or film model in a journey: stand-ins are files (4sm)
   return (await socialOrderWiring({ arabicGate: standInArabic,
   standIns: true, pictures: noPicture, records: pgRecords(h.db, h.time.iso),
     model: "claude-sonnet-5-6", base: path.join(dir, "social"),
-    jobsRoot: path.join(dir, "jobs"), agents })).ports;
+    jobsRoot: path.join(dir, "jobs"), ...await socialStandIns() })).ports;
 }
 
 /** The client reads their logo brief and types yes: only then is any

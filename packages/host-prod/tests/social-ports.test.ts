@@ -2,6 +2,7 @@
 // 4ry): the order machine runs on the clock's jobs table with its facts
 // read from the sign-up book and the client-brief document, and the
 // client's acts (the app's own act source) reach it. SOC-07, 11, 12.
+import { made } from "./social-made";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -30,8 +31,8 @@ const piece = (id: string): SocialPiece => ({ id, kind: "post",
 function seams() {
   const calls = { make: 0, revise: [] as string[], deliver: 0 };
   const s: SocialSeams = {
-    makeSet: async (_c, _o, n) => { calls.make++; return { ok: true,
-      pieces: Array.from({ length: n }, (_x, i) => piece(`p${i + 1}`)) }; },
+    makeSet: async (_c, _o, n, _at, _day, mix) => { calls.make++;
+      return { ok: true, pieces: made(n, mix, piece) }; },
     senior: async () => ({ ok: true }),
     repair: async (_c, _o, p) => p,
     revise: async (_c, _o, p, req) => { calls.revise.push(req); return p; },

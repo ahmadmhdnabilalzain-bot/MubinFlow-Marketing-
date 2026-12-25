@@ -167,6 +167,11 @@ async function approve(records: ServiceRecords,
   return { ok: true };
 }
 
+/** What of a piece is posted: a video is its film alone; its cover
+ * and other files are part of the delivery, not of the post. */
+const posted = (p: SocialRecord["pieces"][number]): string[] =>
+  p.film?.file && p.files.includes(p.film.file) ? [p.film.file] : p.files;
+
 /** The pieces of the content order, as the gate and the calendar read
  * them. Approval is the social order's own record of it (never made
  * here); only a piece the client has been shown is offered. */
@@ -180,12 +185,13 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
   for (const p of sr.pieces) {
     if (!(p.status === "waiting" || p.status === "approved")
       || p.shownAt === undefined || !PLATFORMS.has(p.platform)) continue;
+    const names = posted(p);
     const { media, fault } = await mediaOf(d, client, rec.contentOrder,
-      p.platform, p.files);
+      p.platform, names);
     const tags = p.hashtags?.length ? `\n\n${p.hashtags.join(" ")}` : "";
     const words = [p.caption.en, p.caption.ar].filter(Boolean);
     const caption = `${words.join("\n\n")}${tags}`;
-    const fingerprint = fault && media.length < p.files.length
+    const fingerprint = fault && media.length < names.length
       ? sha([p.caption, p.files]) : contentFingerprint(caption, media);
     const page = `/client/month/${rec.contentOrder}`;
     out.push({ page, id: p.id, platform: p.platform as ContentPiece["platform"],
