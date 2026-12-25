@@ -9,7 +9,7 @@
 // with only a plain line, and no person is waited for in between. A
 // drafter that fails leaves the entry open for the next pass.
 import {
-  marketingClientLine,
+  marketingClientLine, MARKETING_TALK_ASKS,
   type MarketingSupportEntry, type MarketingSupportReply,
 } from "@payroll/contract";
 import type { MarketingNotify } from "../ports/notify";
@@ -98,6 +98,20 @@ export async function marketingAnswerSupport(env: Env,
   return out;
 }
 
+const said = (d: { en: string; ar: string }) =>
+  line(d.en) !== "" && line(d.ar) !== "";
+
+/** A seat that answers with no words is asked again, three times in
+ * all; nothing is drafted for it. */
+async function asked(draft: MarketingSupportDrafter,
+  ask: MarketingSupportAsk) {
+  let d = await draft(ask);
+  for (let n = 1; n < MARKETING_TALK_ASKS && d.ok && !said(d); n += 1) {
+    d = await draft(ask);
+  }
+  return d;
+}
+
 /** Rounds of one entry until it is answered, with the owner, or a
  * drafter fails. A matter passed up is told back to the seat that
  * passed it, which confirms. */
@@ -109,17 +123,17 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
   let seat: string | null = round === 1 ? e.seat : e.escalatesTo;
   while (seat !== null && round <= 2) {
     const last = round === 2 || e.escalatesTo === null;
-    const d = await draft({ seat, round, matter: e.matter, topic: e.topic,
-      lang: e.lang, email: e.email, order: e.order, message: e.message,
-      ...(round > 1 ? { from: e.seat } : {}), ...(last ? { final: true }
-        : {}) });
+    const d = await asked(draft, { seat, round, matter: e.matter,
+      topic: e.topic, lang: e.lang, email: e.email, order: e.order,
+      message: e.message, ...(round > 1 ? { from: e.seat } : {}),
+      ...(last ? { final: true } : {}) });
     if (!d.ok && d.code === "over-cap" && deferrals < MAX_DEFERRALS) {
       return defer(env, e, seat, round, deferrals, out);
     }
     if (!d.ok && d.code !== "over-cap") { out.failed += 1; return; }
-    const settled = d.ok && d.settled;
+    const settled = d.ok && said(d) && d.settled;
     if (!settled && last) {
-      return toOwner(env, e, seat, round, d.ok ? d : null, out);
+      return toOwner(env, e, seat, round, d.ok && said(d) ? d : null, out);
     }
     const id = `reply-${e.id}-r${round}`;
     const text = settled && d.ok ? { en: line(d.en), ar: line(d.ar) }

@@ -3,10 +3,13 @@
 // with its rewrite answer it;
 // only that reader's next reading confirms it. The third failed
 // reading, or a piece given up on, goes to the manager above both,
-// whose ruling both sides confirm.
+// whose ruling both sides confirm. A ruling that the piece stands lifts
+// that reader's refusal; one that it does not is acted on by the writer,
+// in its own words with the new version. Code files no act.
 import {
-  marketingTalkActed,
-  marketingTalkForced, marketingTalkHeld, marketingTalkMended,
+  marketingTalkActed, marketingTalkDue,
+  marketingTalkForced, marketingTalkHeld, marketingTalkLine,
+  marketingTalkMended, marketingTalkNextId,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
@@ -45,18 +48,23 @@ export class PanelTalks {
 
   async all(): Promise<MarketingTalk[]> {
     const got = await Promise.all(READING.map((r) =>
-      this.shelf.get(this.id(r))));
-    return got.filter((t): t is MarketingTalk => t !== undefined);
+      marketingTalkLine(this.shelf, this.id(r))));
+    return got.flat();
   }
 
   async held(): Promise<string | null> {
     return marketingTalkHeld(await this.all());
   }
 
-  /** The writer's own words with its rewrite, to every open talk. */
+  /** The writer's own words with its rewrite, to every open talk, and
+   * as its act on every ruling that waits for one. */
   async answer(words: string, at: string) {
     for (const t of await this.all()) {
-      if (t.state === "open") {
+      if (marketingTalkDue(t)) {
+        const m = marketingTalkActed(t, { words }, at);
+        if (!m.ok) throw new Error(m.why);
+        await this.shelf.put(m.talk);
+      } else if (t.state === "open") {
         await this.shelf.put(marketingTalkMended(t, words, at));
       }
     }
@@ -67,8 +75,9 @@ export class PanelTalks {
   async read(final: ReadingRecord[], drift: boolean, o: { writer: boolean;
     at: string }) {
     for (const r of READING) {
-      const id = this.id(r);
-      const was = await this.shelf.get(id);
+      const line = await marketingTalkLine(this.shelf, this.id(r));
+      const id = marketingTalkNextId(line, this.id(r));
+      const was = line.at(-1);
       // with no writer there is no one to answer: none is opened, and
       // one already ended is not opened again
       if (!o.writer && (was === undefined || was.state === "confirmed")) {
@@ -84,17 +93,34 @@ export class PanelTalks {
     }
   }
 
-  /** A piece given up on: what is open goes up and is ruled. */
-  async finish(seats: MarketingTalkSeats | undefined, now: () => string) {
-    if (seats === undefined) return;
+  /** A piece given up on: what is open goes up and is ruled. Gives the
+   * readers whose refusal the ruler says the piece stands against. */
+  async finish(seats: MarketingTalkSeats | undefined,
+    now: () => string): Promise<Set<ReaderId>> {
+    const lifted = new Set<ReaderId>();
+    if (seats === undefined) return lifted;
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
       const up = await marketingTalkUp(marketingTalkForced(t), seats, now,
         (x) => this.shelf.put(x));
-      // the piece stays out: that is the act on the ruling
-      const out = marketingTalkActed(up,
-        { event: "the held piece stays out of what goes out" }, now());
-      await this.shelf.put(out.ok ? out.talk : up);
+      await this.shelf.put(up);
+      if (up.state !== "confirmed" || up.stands !== true) continue;
+      for (const r of READING) {
+        if (up.id.startsWith(this.id(r))) lifted.add(r);
+      }
     }
+    return lifted;
   }
+}
+
+/** Whether rulings lift all that holds this round: only a reader's own
+ * refusal can be lifted, never a reading that did not happen. */
+export function lifts(final: ReadingRecord[], drift: boolean,
+  lifted: Set<ReaderId>): boolean {
+  if (!final.every((x) => x.ok)
+    || !final.some((x) => x.reader === "compare")) return false;
+  return READING.every((r) => {
+    const found = openOf(r, final.find((x) => x.reader === r), drift);
+    return found !== undefined && (found.open === null || lifted.has(r));
+  });
 }

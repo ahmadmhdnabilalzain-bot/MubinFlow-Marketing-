@@ -37,7 +37,30 @@ export type MarketingTalkHave = { confirmed: boolean; words: string };
 export function marketingTalkMemory(): MarketingTalkShelf {
   const kept = new Map<string, MarketingTalk>();
   return { get: (id) => kept.get(id),
-    put: (t) => { kept.set(t.id, t); } };
+    put: (t) => {
+      marketingTalkKeeps(kept.get(t.id), t);
+      kept.set(t.id, t);
+    } };
+}
+
+/** Whether `next` would write over what a ruled talk already says. */
+export function marketingTalkRewrites(old: MarketingTalk | undefined,
+  next: MarketingTalk): boolean {
+  if (!old?.turns?.some((x) => x.kind === "ruling")) return false;
+  return !old.turns.every((x, i) => {
+    const y = next.turns?.[i];
+    return y?.kind === x.kind && y.by === x.by && y.text === x.text
+      && y.at === x.at;
+  });
+}
+
+/** Throws where `next` would replace a talk that has a ruling: what
+ * was said up to then stays, and another matter takes its own id. */
+export function marketingTalkKeeps(old: MarketingTalk | undefined,
+  next: MarketingTalk): void {
+  if (marketingTalkRewrites(old, next)) {
+    throw new Error(`talk ${next.id} has a ruling; it is not replaced`);
+  }
 }
 
 const clip = (s: string, n = 600) => s.trim().slice(0, n);
@@ -226,6 +249,27 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   }
   await shelf.put(t);
   return t;
+}
+
+/** Every talk a pair had over one matter, oldest first: a confirmed
+ * talk is kept, and what comes after it is the next one. */
+export async function marketingTalkLine(shelf: MarketingTalkShelf,
+  base: string): Promise<MarketingTalk[]> {
+  const line: MarketingTalk[] = [];
+  let t = await shelf.get(base);
+  while (t !== undefined) {
+    line.push(t);
+    t = await shelf.get(`${base}:${line.length + 1}`);
+  }
+  return line;
+}
+
+/** The id the next verdict over that matter is written under. */
+export function marketingTalkNextId(line: readonly MarketingTalk[],
+  base: string): string {
+  const last = line.at(-1);
+  if (last === undefined) return base;
+  return last.state === "confirmed" ? `${base}:${line.length + 1}` : last.id;
 }
 
 /** Why talks still hold the work, or null. */
