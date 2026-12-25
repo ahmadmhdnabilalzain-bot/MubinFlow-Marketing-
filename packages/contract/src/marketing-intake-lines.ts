@@ -53,6 +53,9 @@ export const MARKETING_INTAKE_LINE = {
   /** The lines that open again when the client changes this one. */
   // bound: id: a line id
   touches: z.array(z.string().min(1).max(40)).optional(),
+  /** A consent the client may turn down and still pay: what that
+   * means is held or dropped by code (the stamp, the statement). */
+  mayRefuse: z.boolean().optional(),
   /** The client's own yes is needed, even when it was read. */
   ownYes: z.boolean(),
 } as const;

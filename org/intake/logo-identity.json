@@ -400,6 +400,7 @@
      "what": "Approval of the exact stamp words in the list",
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
      "inHand": "Their yes to the words as written", "answer": "consent",
+     "mayRefuse": true,
      "ownYes": true, "notNeeded": "no stamp is wanted",
      "skipIf": {"line": "pieces", "lacks": ["stamp"]}
     },
@@ -412,7 +413,8 @@
      ],
      "what": ["Approval of the public wording for cards and documents"],
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
-     "inHand": "Their yes to the wording", "answer": "consent", "ownYes": true,
+     "inHand": "Their yes to the wording", "answer": "consent", "mayRefuse": true,
+     "ownYes": true,
      "notNeeded": "no health wording is printed", "skipIf": {"sector": true},
      "requiredFor": ["health"]
     },

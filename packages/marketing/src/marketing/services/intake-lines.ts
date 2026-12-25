@@ -46,7 +46,8 @@ export function marketingLineRefusal(q: MarketingIntakeQuestion,
       + "client, and record the choice they confirm"
       : `"${q.field}": "you decide" never settles this; ask for it`;
   }
-  if (REFUSE.test(v) || (q.answer === "consent" && NO.includes(v))) {
+  if (REFUSE.test(v) || (q.answer === "consent" && NO.includes(v)
+    && q.mayRefuse !== true)) {
     return `"${q.field}": the client has not agreed: it stays open; say `
       + "why it is needed";
   }
@@ -71,7 +72,8 @@ export function marketingLineSkipped(st: Pick<MarketingIntakeChatState,
   }
   const at = st.floor[rule.line];
   if (at?.said === undefined) return false;
-  const v = bare(at.value);
+  // "no Arabic" names what they do not take
+  const v = bare(at.value).replace(/\b(no|not|without) \S+/g, "");
   if (rule.is !== undefined) return v.startsWith(rule.is);
   return rule.lacks?.every((w) => !has(v, w)) === true;
 }
