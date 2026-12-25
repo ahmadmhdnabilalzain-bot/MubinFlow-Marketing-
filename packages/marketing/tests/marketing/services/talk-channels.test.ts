@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { probeFaults } from "../../../../../tools/talk-probes/shape.mjs";
 import { marketingTalkHold } from "../../../src/marketing";
 import { CLIENT, m2aRig, runFor } from "./m2a-kit";
+import { N_PROBES } from "./talk-n-probes";
 import { answer, asked, call, close, done, talkOf, type Rig }
   from "./talk-kit";
 
@@ -42,9 +43,10 @@ const escalated: Open = async (r) => {
   return { id: e.output.talk as string, h };
 };
 
-const PROBES: Record<string, ReturnType<typeof probe>> = {
+const PROBES: Record<string, () => Promise<object>> = {
   consult: probe(asked, "marketing-strategist"),
   escalation: probe(escalated, "creative-director"),
+  ...N_PROBES,
 };
 
 const LIST = JSON.parse(readFileSync(new URL(

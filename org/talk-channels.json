@@ -631,86 +631,100 @@
    "id": "intake-review",
    "road": "app",
    "gate": "app",
-   "built": false,
-   "opener": "the account manager",
-   "answerer": "the client onboarding agent",
+   "built": true,
+   "opener": "account-manager",
+   "answerer": "client-onboarding",
    "confirm": "the account manager reads the revision: settled or open",
-   "sites": ["apps/web/src/server/chat-people.ts"]
+   "sites": [
+    "apps/web/src/server/chat-people.ts",
+    "packages/marketing/src/marketing/services/intake-chat-core.ts",
+    "packages/runner/src/intake-ruler.ts",
+    "packages/marketing/src/marketing/services/talks-n.ts"
+   ]
   },
   {
    "id": "floor-judge",
    "road": "app",
    "gate": "app",
-   "built": false,
-   "opener": "the judge of the floor",
-   "answerer": "the maker of the piece",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "web-developer or graphic-designer (the maker)",
    "confirm": "the judge sees the mended piece: settled or open",
    "sites": [
+    "packages/marketing/src/marketing/services/floor-judge.ts",
     "packages/marketing/src/marketing/services/floor-all-judge.ts",
     "packages/marketing/src/marketing/services/floor-pair.ts",
-    "packages/mockup-studio/src/judge.ts"
+    "packages/mockup-studio/src/judge.ts",
+    "tools/lib/talk-shelf.mjs",
+    "tools/floor-gate.mjs",
+    "tools/floor-all.mjs",
+    "tools/cursors-beat.mjs",
+    "tools/effects-beat.mjs",
+    "tools/effects-imagery-judge.mjs",
+    "tools/mockup-beat.mjs",
+    "tools/scenes-judge.mjs",
+    "tools/shaders-beat.mjs"
    ]
   },
   {
    "id": "arabic-approve",
    "road": "app",
    "gate": "app",
-   "built": false,
-   "opener": "the Arabic editor and second reviewer",
-   "answerer": "the Arabic writer",
+   "built": true,
+   "opener": "arabic-editor (editor and second reviewer)",
+   "answerer": "copywriter",
    "confirm": "each reviewer reads the rewrite: settled or open",
    "sites": [
     "packages/arabic-gate/src/approve.ts",
-    "packages/arabic-gate/src/seats-live.ts"
+    "packages/arabic-gate/src/seats-live.ts",
+    "packages/arabic-gate/src/talks.ts"
    ]
   },
   {
    "id": "attempt-judge",
    "road": "app",
    "gate": "app",
-   "built": false,
-   "opener": "the quality reviewer",
-   "answerer": "the generation specialist",
+   "built": true,
+   "opener": "quality-reviewer",
+   "answerer": "generation-specialist or web-developer (the maker)",
    "confirm": "the reviewer sees the new attempt: settled or open",
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-make.ts",
-    "packages/marketing/src/marketing/services/toolhost-finish.ts"
+    "packages/marketing/src/marketing/services/toolhost-make-judge.ts",
+    "packages/marketing/src/marketing/services/toolhost-finish.ts",
+    "packages/marketing/src/marketing/services/talks-n.ts"
    ]
   },
   {
    "id": "reader-panel",
    "road": "app",
    "gate": "app",
-   "built": false,
-   "opener": "the panel reader",
-   "answerer": "the writer of the piece",
+   "built": true,
+   "opener": "arabic-editor or gulf-reader (the reader)",
+   "answerer": "copywriter",
    "confirm": "the reader reads the revision: settled or open",
    "sites": [
     "packages/reader-panel/src/reader.ts",
-    "packages/reader-panel/src/blind.ts"
+    "packages/reader-panel/src/talks.ts"
    ]
   }
  ],
  "noTalk": [
+  {
+   "why": "one yes or no check of a file; nobody is answered",
+   "files": ["packages/reader-panel/src/blind.ts"]
+  },
   {
    "why": "measures our library or bench; no maker is answered in the run",
    "files": [
     "tools/cd-judge.mjs",
     "tools/concept-bench.mjs",
     "tools/converge-replay.mjs",
-    "tools/cursors-beat.mjs",
-    "tools/effects-beat.mjs",
-    "tools/effects-imagery-judge.mjs",
-    "tools/floor-all.mjs",
-    "tools/floor-gate.mjs",
     "tools/floor-social.mjs",
     "tools/interface-beat.mjs",
     "tools/logo-beat.mjs",
-    "tools/mockup-beat.mjs",
     "tools/pack-beat.mjs",
     "tools/props-judge.mjs",
-    "tools/scenes-judge.mjs",
-    "tools/shaders-beat.mjs",
     "tools/templates-beat.mjs",
     "tools/social-study.mjs",
     "tools/seat-sees-website-live.mjs",
@@ -813,7 +827,6 @@
     "apps/web/src/server/open-question.ts",
     "apps/web/src/server/profile-node.ts",
     "packages/intake-reader/src/session.ts",
-    "packages/marketing/src/marketing/services/intake-chat-core.ts",
     "packages/marketing/src/marketing/services/intake-chat-profile.ts",
     "packages/marketing/src/marketing/services/intake-file.ts",
     "packages/marketing/src/marketing/services/scene-chat.ts",

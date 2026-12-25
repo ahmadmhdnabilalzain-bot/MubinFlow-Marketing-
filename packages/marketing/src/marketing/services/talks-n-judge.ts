@@ -1,8 +1,8 @@
 // The talks of the floor judges (channel `floor-judge`, engine
-// talk-verdict.ts): the creative director's refusal opens a talk with
-// the maker of the piece; the mended piece, judged again, is the answer;
-// only the judge's next verdict confirms it. Give the same shelf to the
-// next round's judging, or the talk cannot be carried.
+// talk-verdict.ts). The piece the maker hands over is the first answer;
+// the creative director's verdict confirms it or asks again, and the
+// mended piece, judged again, is the next answer. Give the same shelf to
+// the next round's judging, or the talk cannot be carried.
 import {
   marketingTalkJudged, marketingTalkMemory, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
@@ -25,5 +25,6 @@ export async function marketingFloorTalk(d: MarketingJudgeTalkDeps,
   return marketingTalkJudged(d.talks ?? marketingTalkMemory(), {
     id: i.id, client: "mubinflow-floor", channel: "floor-judge",
     opener: MARKETING_FLOOR_JUDGE, answerer: i.maker, open: i.open,
-    at: i.at, mended: `the mended piece, ${i.version}` }, d.seats);
+    at: i.at, mended: `the mended piece, ${i.version}`,
+    handed: `the piece, ${i.version}` }, d.seats);
 }

@@ -46,6 +46,9 @@ export type MarketingTalkVerdict = {
   open: string | null;
   /** What the answerer did since the last verdict: its answer. */
   mended?: string;
+  /** The piece the answerer hands over to be judged: where no talk is
+   * open, it is the first answer, and this verdict is on it. */
+  handed?: string;
 };
 
 /** The answerer's mended piece, put to an open talk. */
@@ -64,9 +67,15 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
     t = marketingTalkMended(t, v.mended, v.at);
   }
   if (t === undefined) {
-    return v.open === null ? (was ?? undefined) : marketingTalkOpen({
-      id: v.id, client: v.client, channel: v.channel, opener: v.opener,
-      to: v.answerer, question: clip(v.open, 400) }, v.at);
+    const start = { id: v.id, client: v.client, channel: v.channel,
+      opener: v.opener, to: v.answerer };
+    if (v.handed !== undefined) {
+      t = marketingTalkOpen({ ...start, question: "Is this piece at the "
+        + "mark?", answered: clip(v.handed) }, v.at);
+    } else {
+      return v.open === null ? (was ?? undefined) : marketingTalkOpen({
+        ...start, question: clip(v.open, 400) }, v.at);
+    }
   }
   // gone up, or still waiting for the maker: this verdict moves nothing
   if (t.ruler !== undefined || t.state !== "answered") return t;

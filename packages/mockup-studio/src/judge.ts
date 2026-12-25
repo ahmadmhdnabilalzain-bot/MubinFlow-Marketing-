@@ -147,6 +147,7 @@ async function talkOf(d: MarketingMockupDeps, i: MarketingMockupInput,
     channel: "floor-judge", opener: "creative-director",
     answerer: i.maker ?? "graphic-designer", at: d.now(),
     mended: `the mended piece, round ${i.round}`,
+    handed: `the mockup, round ${i.round}`,
     open: falls.length === 0 ? null : falls.map((f) =>
       `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") }, d.seats);
   return talk ? { talk } : {};
