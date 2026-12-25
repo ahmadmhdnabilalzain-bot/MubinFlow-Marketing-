@@ -4,9 +4,14 @@
 
 When: soon after payment (R8). Never before full payment (B48).
 
-1. Write eight one-line ideas from T1's lists and devices, then keep
-   five. Five concepts are five devices, not one device dressed five ways.
-2. Give each a different answer on all four axes. Fill this table first:
+1. Before any device: name five different HARD sums or doubts of this
+   buyer (T1, the device, step 2), one a concept. A different buyer of
+   theirs, or a different moment, gives a different sum. Readers given
+   one order reach for one object. [tried]
+   `concept/idea.md`.
+2. For each sum find its device (T1). Five concepts are five devices,
+   not one device dressed five ways.
+3. Give each a different answer on all four axes. Fill this table first:
 
    | Axis | What differs | Example choices |
    |---|---|---|
@@ -15,12 +20,12 @@ When: soon after payment (R8). Never before full payment (B48).
    | Structure | how the page moves | one stage; walk-in; reel; map |
    | Visual world | light, material, place | dawn yard; workshop; paper |
 
-3. Test each pair: say both in one line each. If two begin the same way,
+4. Test each pair: say both in one line each. If two begin the same way,
    or differ only in colour, font or layout, remake one.
-4. At least one stays close to what their trade shows its visitors, told
+5. At least one stays close to what their trade shows its visitors, told
    apart by a detail only this client has; none is a template (B1).
-5. Every concept carries the whole brief (T7).
-6. Advise one and say why in two lines.
+6. Every concept carries the whole brief (T7).
+7. Advise one and say why in two lines.
 
 Figures: five; four axes; at most two rounds of five (B51).
 Goes wrong: five heroes and no pages; five palettes of one idea; a

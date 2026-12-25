@@ -14,7 +14,8 @@ When: the first thing on every order, before any picture.
    morning", not "send photos" (R2). Never invent it (B20). Always ask:
    areas served, hours and weekend days, summer changes, the licence
    number, WhatsApp number, and consent for any face, a child's most.
-4. Find the device (below) before any case is opened. Then write the
+4. Find the device (below) before any case is opened; it holds a fact
+   only this client has. Then write the
    idea in one sentence: "<their thing> <does something the visitor can
    watch> so that <what the visitor now believes>."
 5. Swap test: put a rival's name in. If the sentence still reads well,
@@ -55,13 +56,21 @@ is filed.
    - one from no trade in particular (a plain timeline, a map with
      pins, a slider), unless their own object is doing it;
    - one that needs a thing they do not have and cannot snap (T9);
-   - one a rival could lift whole. Before dropping it, try to bind it
-     to a fact only this client has (who does the work, a rule they
-     keep, a number with its source). Bound, it stays.
-5. Choose among what is left by reason: which answers the buyer's
+   - one a rival could lift whole: one with no fact of this client's
+     in it (next step).
+5. A device is not filed until it holds a fact only this client has:
+   their rule, their date, their count, their place (the hour they
+   stop taking work; the days they close; how many they can do at
+   once; where they will and will not go). Write the device with the
+   fact in it. Where the talk did not bring the fact, say WHICH fact
+   is missing and mark it [CLIENT]. That goes on the interview's list
+   of what a maker would have to guess (R1), to be asked in the open
+   talk; it is never sent to the client after payment, and never
+   made up (B20).
+6. Choose among what is left by reason: which answers the buyer's
    working-out soonest; which is made from what they have; which still
    works under a thumb. File the one kept, two thrown out and why.
-6. Now open the cases, for HOW such a device is built and moved, never
+7. Now open the cases, for HOW such a device is built and moved, never
    for which device.
 
 The kinds of crossing that work, with no example to copy: their measure
