@@ -1,7 +1,7 @@
 // Who buys and why the client is stronger, inside the intake chat
 // (LEDGER 4zd, 4ze): the research run once before the brief is written,
-// the one follow-up a vague answer gets, and the positioning the agent
-// writes, held to its sources and shown to the client before Approve.
+// and the positioning the agent writes, held to its sources and shown
+// to the client before Approve.
 import {
   MARKETING_POSITIONING_FIELDS, MarketingPositioning,
   marketingAnswerVague, marketingPositioningFaults,

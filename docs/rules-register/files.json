@@ -21626,12 +21626,12 @@
   },
   {
    "id": "packages/contract/src/marketing-positioning-check.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// of the client, which gets one follow-up and never a ",
-    "second. ⏎ * on: against today, and never one part of the ",
-    "product. */"
+    "* on: against today, and never one part of the product. */ ",
+    "⏎ // a client who cannot say: matches \"not sure\" and \"I ",
+    "don't know\","
    ],
    "check": "review",
    "reasonKey": "guidance",
