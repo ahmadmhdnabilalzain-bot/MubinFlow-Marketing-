@@ -69,5 +69,13 @@
     "reason": "the director's own reply; the strings are its task" },
   { "file": "packages/marketing/src/marketing/services/talks-take-up.ts",
     "line": "question: then ?? old.question, askerTask: old.askerTask,",
-    "reason": "then is filed as an event (event: opener), nobody's turn" }
+    "reason": "then is filed as an event (event: opener), nobody's turn" },
+  { "file": "packages/host-prod/src/team-decide.ts",
+    "line": "await runTeamTalks(d, queue);",
+    "reason":
+      "a ruling here is acted on inside the run, by the seats' decide" },
+  { "file": "packages/host-prod/src/team-talk.ts",
+    "line": "await marketingTeamTalkRun(d.store, client,",
+    "reason":
+      "decide carries a ruling out before it is filed; none is left to read" }
 ]
