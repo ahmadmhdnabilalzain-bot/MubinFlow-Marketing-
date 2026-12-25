@@ -3,6 +3,8 @@
 // beside the sector's references bar-compare shows (5af), and the
 // creative director's rubric (4oh). It files the verdict itself; nobody
 // types one. On our own site the owner's own "passes" answers instead.
+// A refused page is a talk with the builder, confirmed only by a later
+// review of a later build (page-review-talk).
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
@@ -16,14 +18,17 @@ import { blindSet } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';
 import { pageWords } from './page-review-words.mjs';
+import { pageTalk, pageTalkProblems, waitingReview }
+  from './page-review-talk.mjs';
 import { withUsage } from './usage.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const LEAST = 3;
 
 /** True while the newest build of a client's order has no passing review
- * of the version the client would approve. */
+ * of the version the client would approve, or a page talk is open. */
 export function pageReviewDue(order) {
+  if (pageTalkProblems(order).length > 0) return true;
   const build = buildRecordOf(order);
   if (!build || ownerJudges(order)) return false;
   return !list(order.pageReviews).some((r) => r.record === build.stamp
@@ -54,8 +59,9 @@ export function pageReferences(bar, deps = {}) {
     g.name === n)) };
 }
 
-const metered = ({ file, jobNumber, deps }) => (q) => withUsage({
-  job: jobNumber, step: 'page-review', role: 'creative-director',
+const metered = ({ file, jobNumber, deps }) => (q,
+  role = 'creative-director') => withUsage({
+  job: jobNumber, step: 'page-review', role,
   service: 'website', root: deps.jobsRoot,
   spend: readOrder(file).spend }, () => deps.ask({
   model: deps.model ?? seatModel(), ...q }));
@@ -89,14 +95,12 @@ async function judge(ctx, got, ask) {
 }
 
 /** Keeps the verdict on the order and files it on the job. */
-async function keep(ctx, verdict) {
+async function keep(ctx, verdict, seen) {
   const { file, deps } = ctx;
   const order = readOrder(file);
-  const stamp = buildRecordOf(order).stamp;
   writeOrder(file, { ...order,
     visualFloor: [...list(order.visualFloor), verdict],
-    pageReviews: [...list(order.pageReviews), { record: stamp,
-      outcome: verdict.outcome, at: uae(Date.now()) }] });
+    pageReviews: [...list(order.pageReviews), seen] });
   const given = path.join(path.dirname(file), 'page-review.json');
   fs.writeFileSync(given, JSON.stringify(verdict));
   await (deps.fileVerdict ?? (async (...a) => (await import(
@@ -104,21 +108,46 @@ async function keep(ctx, verdict) {
     'file-visual-floor', file, given, {});
 }
 
+/** What the order keeps of one review: its outcome and the reviewer's
+ * own words. */
+function seenOf(order, verdict) {
+  const why = [...verdict.notes.slice(1), ...(verdict.cd.pass ? []
+    : [`creative director: ${verdict.cd.notes.art}`])];
+  const returns = why.length ? why : ['below the references'];
+  return { record: buildRecordOf(order).stamp, outcome: verdict.outcome,
+    at: uae(Date.now()), returns, words: verdict.outcome === 'pass'
+      ? verdict.cd.notes.art : returns.join(' | ') };
+}
+
+/** A new review of the build, kept; else why it waits. */
+async function review(ctx, order) {
+  const got = pageReferences(barFor(order), ctx.deps);
+  if (got.got.length < LEAST) {
+    return { wait: { ok: false, code: 'not-connected', message: 'page '
+      + `review: the pictures of ${got.got.length} reference(s) are on file, `
+      + `at least ${LEAST} are needed (MF_BAR_FRAMES; tools/bar-sheets.mjs)`
+    } };
+  }
+  const verdict = await judge(ctx, got, metered(ctx));
+  const seen = seenOf(order, verdict);
+  await keep(ctx, verdict, seen);
+  return { seen };
+}
+
 /** { ok: true } when the page passed or none is due; { ok: false,
  * returns } with the reasons for the builder; else why it waits. */
 export async function pageReviewStep(ctx) {
   const order = readOrder(ctx.file);
   if (!pageReviewDue(order)) return { ok: true };
-  const got = pageReferences(barFor(order), ctx.deps);
-  if (got.got.length < LEAST) {
-    return { ok: false, code: 'not-connected', message: 'page review: the '
-      + `pictures of ${got.got.length} reference(s) are on file, at least `
-      + `${LEAST} are needed (MF_BAR_FRAMES; tools/bar-sheets.mjs)` };
+  let seen = waitingReview(order, buildRecordOf(order).stamp);
+  if (!seen) {
+    const made = await review(ctx, order);
+    if (made.wait) return made.wait;
+    seen = made.seen;
   }
-  const verdict = await judge(ctx, got, metered(ctx));
-  await keep(ctx, verdict);
-  if (verdict.outcome === 'pass') return { ok: true };
-  const why = [...verdict.notes.slice(1), ...(verdict.cd.pass ? []
-    : [`creative director: ${verdict.cd.notes.art}`])];
-  return { ok: false, returns: why.length ? why : ['below the references'] };
+  const ask = metered(ctx);
+  const ruling = await pageTalk(ctx, seen, (role, q) => ask(q, role));
+  if (seen.outcome === 'pass') return { ok: true };
+  return { ok: false, returns: [...(ruling ? [`ruling: ${ruling}`] : []),
+    ...list(seen.returns)] };
 }

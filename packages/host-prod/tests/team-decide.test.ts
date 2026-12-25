@@ -1,6 +1,8 @@
 // Nothing on the team's queue waits for a person (LEDGER 4er): a senior
 // seat decides each open matter and acts, and passes it up when it
 // cannot.
+import { marketingMemoryStore, marketingTalkHold }
+  from "@payroll/marketing/marketing";
 import { memoryRecords, queuedMessages }
   from "@payroll/marketing-worker-service";
 import { describe, expect, it } from "vitest";
@@ -14,12 +16,14 @@ const EN = "Your website is taking longer. We are trying again now.";
 const AR = "يستغرق موقعكم وقتاً أطول. نحاول مرة أخرى الآن.";
 
 async function rig(answers: Record<string, string>,
-  kind = "launch-stuck") {
+  kind = "launch-stuck", raiser?: string) {
   const records = memoryRecords(), asked: string[] = [];
   const retried: string[] = [], owner: string[][] = [];
   await records.put("senior-queue", "cafe/launch/J1", { client: "cafe",
-    order: "J1", kind, at: AT, status: "open", reasons: ["failed"] });
-  const d: DecideDeps = { records, at: AT,
+    order: "J1", kind, at: AT, status: "open", reasons: ["failed"],
+    ...raiser ? { seat: raiser } : {} });
+  const store = marketingMemoryStore();
+  const d: DecideDeps = { records, at: AT, store,
     seat: async () => async (a) => {
       asked.push(a.seat);
       return { text: answers[a.seat] ?? "I cannot say" };
@@ -28,7 +32,7 @@ async function rig(answers: Record<string, string>,
     host: { ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }) } } } as never,
     owner: async (_c, about) => void owner.push(about) };
-  return { d, records, asked, retried, owner,
+  return { d, records, store, asked, retried, owner,
     item: async () => (await listQueue(records))[0]! };
 }
 
@@ -73,5 +77,30 @@ describe("a waiting matter is decided by a seat", () => {
     const r = await rig({});
     await decideMatters({ ...r.d, seat: async () => null });
     expect((await r.item()).state).toBe("open");
+  });
+});
+
+describe("the seat whose matter it is confirms the decision", () => {
+  const yes = JSON.stringify({ settled: true, words: "that settles it" });
+  it("asks it, and holds delivery until it has answered", async () => {
+    const quiet = await rig({ "account-manager": say("retry") },
+      "launch-stuck", "operations-manager");
+    await decideMatters(quiet.d);
+    expect(quiet.asked).toEqual(["account-manager", "operations-manager"]);
+    expect(await marketingTalkHold(quiet.store, "cafe"))
+      .toContain("waits for operations-manager");
+    const r = await rig({ "account-manager": say("retry"),
+      "operations-manager": yes }, "launch-stuck", "operations-manager");
+    await decideMatters(r.d);
+    expect(await marketingTalkHold(r.store, "cafe")).toBeNull();
+    await decideMatters(r.d);
+    expect(r.asked).toEqual(["account-manager", "operations-manager"]);
+  });
+  it("opens none for a seat's own matter", async () => {
+    const r = await rig({ "account-manager": say("retry") },
+      "launch-stuck", "account-manager");
+    await decideMatters(r.d);
+    expect(r.asked).toEqual(["account-manager"]);
+    expect(await marketingTalkHold(r.store, "cafe")).toBeNull();
   });
 });

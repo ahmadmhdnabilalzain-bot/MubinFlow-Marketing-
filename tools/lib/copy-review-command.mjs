@@ -2,6 +2,7 @@
 // the creative director's one review of filed pages, under the owner's
 // lift and the judged-run list. The scores are filed with the order; the
 // review's words stay in the job's internal folder, which git ignores.
+// Pages sent back are read again by the director (copy-review-talk).
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildSystem, FORMAT_NOTE, reviewFile } from '../media-review.mjs';
@@ -13,6 +14,8 @@ import { assertJudgingOpen } from './judging-hold.mjs';
 import { reviewBlocked, reviewPages, reviewTask, scoresIn }
   from './copy-review.mjs';
 import { baselineOf, secondTask, verdictsOf } from './copy-faults.mjs';
+import { talkSystem } from './talk-system.mjs';
+import { talkProblems } from './talks.mjs';
 import { writePage } from './site-copy-doc.mjs';
 import { pageFacts } from './site-product-page.mjs';
 import { keyOf } from './site-seat.mjs';
@@ -30,35 +33,44 @@ const briefOfPage = (f, name) => {
   return JSON.stringify({ true: own.productFacts, notBuilt: own.unbuilt });
 };
 
-function director(ctx, f, order, base) {
+const refusals = (refused) => Object.entries(refused).map(([page, why]) =>
+  `\n\nThe writer would not rewrite ${page}: ${why}`).join('');
+
+/** One metered call of a seat of the review and its talk. */
+const metered = (ctx, order, role, { step = 'website-copy-review',
+  ...q }) => withUsage({ actions: ACTIONS, job: ctx.jobNumber, step, role,
+  service: 'website', root: ctx.jobsRoot, spend: order.spend },
+() => (ctx.ask ?? claudeAsk)({ model: MODEL, step: 'review', ...q }));
+
+/** `name`: where the answer is kept; `refused`: the writer's refusals. */
+function director(ctx, f, order, base, { name = 'page-review',
+  refused = {} } = {}) {
   const { text } = buildSystem('creative-director',
     { business: order.businessRead?.file });
   const system = withStable(text, sharedStable(ctx,
     { facts: f, shared: true }));
   const kept = path.join(jobDir(ctx.jobsRoot, ctx.jobNumber),
-    'page-review.json');
+    `${name}.json`);
   return async (pages) => {
     // a review already paid for on these pages is read, not bought again
-    const of = keyOf(JSON.stringify(pages));
+    const of = keyOf(JSON.stringify(name === 'page-review' ? pages
+      : [pages, base, refused]));
     const had = read(kept, {});
     if (had.of === of) return had.text;
     const briefs = Object.fromEntries(pages.map((p) =>
       [p.name, briefOfPage(f, p.name)]));
     const task = (base ? secondTask(pages, base, briefs, order.reviewDecided)
-      : reviewTask(pages, briefs)) + FORMAT_NOTE;
+      : reviewTask(pages, briefs)) + refusals(refused) + FORMAT_NOTE;
     const names = pages.map((p) => p.name);
     const read1 = (t) => (base ? verdictsOf(t, pages, base)
       : scoresIn(t, names));
-    const ask = (t) => withUsage({ actions: ACTIONS, job: ctx.jobNumber,
-      step: 'website-copy-review', role: 'creative-director',
-      service: 'website', root: ctx.jobsRoot, spend: order.spend },
-    () => (ctx.ask ?? claudeAsk)({ model: MODEL, system, task: t,
-      step: 'review' }));
+    const ask = (t) => metered(ctx, order, 'creative-director',
+      { system, task: t });
     const r = await askAgain(ask, task, (t) => JSON.stringify(
       read1(t).map((s) => s.score)));
     const dir = jobDir(ctx.jobsRoot, ctx.jobNumber);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'page-review.md'), reviewFile({
+    fs.writeFileSync(path.join(dir, `${name}.md`), reviewFile({
       text: r.text, inputTokens: r.units?.tokensIn ?? 0, outputTokens:
       r.units?.tokensOut ?? 0, thoughtTokens: 0 }, r.model ?? MODEL,
     r.costUsd.toFixed(4), ['skills/creative-director/SKILL.md']));
@@ -66,6 +78,10 @@ function director(ctx, f, order, base) {
     return r.text;
   };
 }
+
+/** A side of the talk, or the manager above both, saying its words. */
+const seat = (ctx, order, role, move, task) => metered(ctx, order, role,
+  { system: talkSystem(role, move), task }).then((r) => r.text);
 
 const read = (file, none) => (fs.existsSync(file)
   ? JSON.parse(fs.readFileSync(file, 'utf8')) : none);
@@ -99,7 +115,7 @@ export async function reviewNamed({ ctx, f, order, orderFile, names }) {
   }
   const had = read(record, {});
   const of = keyOf(JSON.stringify(pages));
-  if (had.of === of) {
+  if (had.of === of && talkProblems(had.talks).length === 0) {
     console.log('already reviewed as these pages stand');
     return had.scores;
   }
@@ -113,6 +129,10 @@ export async function reviewNamed({ ctx, f, order, orderFile, names }) {
       ctx.run = [name];
       return writePage(ctx, f, name, true, asks);
     },
+    confirm: (sent, faults, refused) => director(ctx, f, order, faults,
+      { name: 'page-review-confirm', refused })(sent),
+    rule: (ruler, task) => seat(ctx, order, ruler, 'rule', task),
+    have: (who, task) => seat(ctx, order, who, 'have', task),
     save: (now, next) => {
       put(record, now);
       put(out, { pages: filed.map((p) => next.find((n) =>

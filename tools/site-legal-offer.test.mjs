@@ -9,6 +9,7 @@ import {
   changesPage, dataAsks, legalChangeFaults, legalChanges, legalOpenItems,
   legalQuestions, onlyCuts,
 } from './lib/site-legal-offer.mjs';
+import { settledSaid } from './lib/site-testkit.mjs';
 import { codeChanges, quotedPrivacy } from './lib/site-legal-subjects.mjs';
 
 const EN = 'The screens, payslip and other figures use demo data.';
@@ -23,8 +24,9 @@ const data = (more = {}) => facts({ legal: { terms: { en: EN, ar: AR } },
 const cuts = { english: 'and Flow - Brokers store it.',
   arabic: 'يحفظه و Flow - Brokers.' };
 const ctx = (said) => ({ cacheDir: fs.mkdtempSync(path.join(os.tmpdir(),
-  'legal-')), seat: async ({ step }) => JSON.stringify({ to: said
-  ?? cuts[step.split('-')[3]] }) });
+  'legal-')), seat: async ({ step, task }) => (step === 'talk-legal-read'
+  ? settledSaid(task) : JSON.stringify({ to: said
+    ?? cuts[step.split('-')[3]] })) });
 
 test('data no source mentions is asked, never cut', async () => {
   const f = data();

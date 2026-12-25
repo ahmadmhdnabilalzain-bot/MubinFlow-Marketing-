@@ -122,6 +122,9 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/social-direct.mjs',
     why: 'the director is given the piece\'s filed brief, its words and '
       + 'what the review saw, by its caller; not the order itself' },
+  { file: 'tools/lib/film-bar-door.mjs',
+    why: 'the bar talk is about one finished film and the lines of the '
+      + 'bar, both handed to the seat; no order field bears on the ruling' },
   { file: 'tools/lib/social-order-wiring.mjs',
     why: 'the writer is given the order\'s confirmed brief (business, '
       + 'sector, goals, tone) from its records, not the order context' },

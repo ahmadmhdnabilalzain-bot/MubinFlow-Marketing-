@@ -74,7 +74,7 @@ async function chat(inner, r, o) {
     kind: "chat", service: services.join(","), pool: { segments:
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
     draftModel: cfg.models.draft, reviewModel: cfg.models.review,
-    adjustments: [], status: "chat-draft" };
+    adjustments: [], talks: [], status: "chat-draft" };
   const gate = o.gate ?? ownerTerms;
   let t = await held(inner, r, first, cfg.models.draft);
   cost.micros += t.end.costMicros;

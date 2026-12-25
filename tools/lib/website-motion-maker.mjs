@@ -259,7 +259,7 @@ function record(ctx, made, started, files) {
     ...(made.clientFiles ? { clientFiles: made.clientFiles } : {}),
     ...(made.holds?.length ? { holds: made.holds } : {}),
     files: files.map((f) => path.relative(process.cwd(), f)), findings: 0,
-    points: [], returns: 0, decidedBy: null, done: true,
+    points: [], talks: [], returns: 0, decidedBy: null, done: true,
     started: uae(started), finished: uae(Date.now()),
     costUsd: made.costUsd, orderFileVersion: ctx.order.orderVersion ?? 1 };
 }
