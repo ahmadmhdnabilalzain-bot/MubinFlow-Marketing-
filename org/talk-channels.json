@@ -179,10 +179,11 @@
    "sites": [
     "tools/lib/concept-select.mjs", "tools/lib/concept-cards.mjs"
    ]},
-  {"id": "picture-judge", "road": "tools", "gate": "tools", "built": false,
+  {"id": "picture-judge", "road": "tools", "gate": "tools", "built": true,
    "opener": "the creative director", "answerer": "the generation seat",
    "confirm": "the director confirms the remade version",
    "sites": [
+    "tools/lib/picture-talk.mjs",
     "tools/lib/picture-judge.mjs", "tools/lib/make-preview.mjs",
     "tools/lib/preview-run.mjs", "tools/lib/card-preview-run.mjs"
    ]},

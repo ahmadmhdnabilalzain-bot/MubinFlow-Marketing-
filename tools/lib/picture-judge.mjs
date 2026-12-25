@@ -23,7 +23,10 @@ import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
-import { afterChanges, roundOf } from './picture-remake.mjs';
+import { afterChanges, pointsOf, roundOf } from './picture-remake.mjs';
+import { byRuling, composedTalk, reviewTalk, talksOf }
+  from './picture-talk.mjs';
+import { wasRuled } from './talk-seats.mjs';
 import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
 import { directorSignOff } from './visual-flow-make.mjs';
@@ -74,7 +77,9 @@ export const approvedFor = (review, version) =>
 export function signRecord(order, made, { model, reviewFile: file }) {
   const rec = directorSignOff(order, { ...made, role: SIGNER },
     { version: made.orderFileVersion ?? 1, model });
-  return { ...rec, reviewFile: file, reviewFiles: undefined,
+  const talks = talksOf(order, made.artifact);
+  return { ...rec, ...(talks.length ? { talks } : {}), reviewFile: file,
+    reviewFiles: undefined,
     ...(made.design ? { design: made.design } : {}) };
 }
 
@@ -171,15 +176,18 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
       message: `${step}: no made picture step to judge` };
   }
   // the judged-run list (4wq) stands after any lift
-  const held = heldWhy(judgingHeld(), loopConfig(),
+  const held = heldWhy(judgingHeld(), deps?.loopCfg ?? loopConfig(),
     unlisted(order.orderId, currentScope()));
   if (held) {
     return wait(step, `waits for the creative director's review: ${held}`);
   }
   if (!deps?.ask) return wait(step, 'no creative director seat is '
     + 'connected');
-  const sign = (m, by = { model: m.model, reviewFile: m.files[0] }) =>
-    signStep({ file, step, flow }, m, by);
+  // nothing is signed over a talk the director has not ended
+  const sign = async (m, by = { model: m.model, reviewFile: m.files[0] }) => {
+    if (m.composed) await composedTalk({ file, step, made: m, jobNumber, deps });
+    return signStep({ file, step, flow }, m, by);
+  };
   // a composition holds no picture to judge: only its sign-off is owed
   if (made.composed) {
     const done = await sign(made);
@@ -192,7 +200,14 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     if (e instanceof FilmWatchHeld) return wait(step, e.message);
     throw e;
   }
-  if (!approvedFor(r.text, r.version)) {
+  const ok = approvedFor(r.text, r.version);
+  const talk = await reviewTalk({ file, step, made, jobNumber, deps },
+    { ...r, ok, points: pointsOf(r.text) });
+  if (!ok && wasRuled(talk) && talk.state === 'confirmed') {
+    return byRuling({ file, step, made, r, talk, sign, flow, jobNumber,
+      deps });
+  }
+  if (!ok) {
     return afterChanges({ file, step, order, made, review: r.text, flow,
       jobNumber, deps, sign });
   }

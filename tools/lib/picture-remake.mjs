@@ -47,7 +47,7 @@ export const remakeRefs = (remake) => (remake?.previous ?? []).map((f) =>
     fs.readFileSync(path.resolve(f)) }));
 
 /** Files the remade record as round 2 by the flow's own `step`. */
-async function fileRemade(file, step, rec, flow, round = 2) {
+export async function fileRemade(file, step, rec, flow, round = 2) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'remake-'));
   try {
     const recFile = path.join(dir, 'record.json');

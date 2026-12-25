@@ -34,7 +34,9 @@ async function opened(r, talks, spec, at) {
   talks.push(r.marketingTalkOpen({ id: spec.id, client: spec.client ?? 'us',
     channel: spec.channel, opener: spec.opener, to: spec.answerer,
     question: words(spec.about, 'about'),
-    answered: words(spec.answer, 'answer') }, at()));
+    // with no answer yet the talk opens and waits for `again`
+    ...(spec.answer === undefined ? {}
+      : { answered: words(spec.answer, 'answer') }) }, at()));
   return talks.length - 1;
 }
 
@@ -70,6 +72,7 @@ export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
   const r = await rules();
   const i = await opened(r, talks, spec, at);
+  spec.save?.();
   while (talks[i].state !== 'confirmed') {
     const m = await move(r, talks[i], spec, at);
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
