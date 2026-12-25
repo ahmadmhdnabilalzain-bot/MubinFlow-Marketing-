@@ -212,7 +212,8 @@ describe("after a ruling", () => {
       if (a.system.includes("the ruling stands")) return { text: yes };
       const rounds = a.task.split('"kind":"again"').length - 1;
       return { text: rounds >= 3
-        ? say("tell-client", { en: EN, ar: AR }) : say("hold") };
+        ? say("tell-client", { en: EN, ar: AR, stands: false })
+        : say("hold") };
     } };
     for (let turn = 0; turn < 4; turn++) await decideMatters(d);
     expect((await queuedMessages(r.records, "cafe"))[0]?.en).toBe(EN);

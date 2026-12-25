@@ -113,7 +113,7 @@ async function receipt(t, ask, save) {
 }
 
 /** `act`, met only where the one who asked then says the work is settled. */
-const checked = (act, check) => Object.assign(async (order, t) => {
+export const checked = (act, check) => Object.assign(async (order, t) => {
   const did = await act(order, t);
   if (did === LATER || did?.nothing) return did;
   return await check(t, did?.words) ? did : { nothing: true };

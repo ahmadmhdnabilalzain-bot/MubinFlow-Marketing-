@@ -356,18 +356,30 @@ async function loop(w, order, life, base, deps, c) {
   if (c.doc && !had.sentBack && !had.approved) {
     c.doc = await sealedVersion(w, c.doc, c.seal, c.docFile);
   }
+  const made = async (brief) => {
+    const r = await runOne(w, ART, life, brief, c.doc, base, deps);
+    runs.push(r);
+    if (r.ok) c.doc = currentOf(await docOf(w, ART), life);
+    return r;
+  };
+  const remake = async (ruling) => {
+    const r = await made(revision(start, c, [ruling]));
+    if (!r.ok) throw new Error(`${r.role}: ${r.why}`);
+  };
+  let ruled;
   for (let n = 0; n < 8; n++) {
     if (next) {
-      const r = await runOne(w, ART, life, next, c.doc, base, deps);
-      runs.push(r);
+      const r = await made(next);
       if (!r.ok) return { runs, why: `make-run-failed: ${r.role}: ${r.why}` };
-      c.doc = currentOf(await docOf(w, ART), life);
+      next = null;
     }
     if (!c.doc) return { runs, why: `make-no-document: ${ART} was not `
       + 'submitted to the product store' };
     const j = await judge(w, order, base, deps, c);
     // a matter the judge or the director raised ends on its own reading
-    const up = await hearConcept(c, j, base, deps);
+    const up = await hearConcept(c, j, base, { ...deps, remake });
+    // made again under a ruling: that version is judged before any other
+    if (up?.remade) { ruled = true; continue; }
     if (j.approved || up?.accept) return { runs, doc: c.doc };
     if (up?.reject) return { runs, why: refusalOf(base, 'make-ruled-out: '
       + 'the ruling on the open talk refuses this document', [up.reject]) };
@@ -382,8 +394,9 @@ async function loop(w, order, life, base, deps, c) {
         + 'review of this document is held, so nothing is filed', whole) };
     }
     if (spent[kind] >= REVISIONS[kind]) return { runs, why: refusalOf(base,
-      `make-out-of-step: ${ART} still fails after its ${kind} revision`
-      + `${REVISIONS[kind] > 1 ? 's' : ''}, so nothing is filed`, whole) };
+      `${ruled ? 'make-ruled-out' : 'make-out-of-step'}: ${ART} still fails `
+      + `after its ${kind} revision${REVISIONS[kind] > 1 ? 's' : ''}`
+      + `${ruled ? ' and the ruled one' : ''}, so nothing is filed`, whole) };
     spent[kind] += 1;
     next = revision(start, c, fix);
   }

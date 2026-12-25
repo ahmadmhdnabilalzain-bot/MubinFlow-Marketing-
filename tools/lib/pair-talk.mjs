@@ -63,8 +63,8 @@ const sentence = (v) => [v.reasons?.verdict ?? []].flat().join(' ');
 
 /** A ruling against the piece fails the command that judged it. */
 export function stopIfRuled(talk) {
-  if (ruledStop(talk)) {
-    if (ruledMet(talk)) return talk;
+  if (ruledStop(talk) || (talk?.ruler && unsettled(talk))) {
+    if (ruledMet(talk) && !unsettled(talk)) return talk;
     console.log('STOPPED by the manager\'s ruling: nothing more goes on');
     process.exitCode = 1;
   }

@@ -227,6 +227,7 @@ export async function main(argv) {
       ...(cd ? { cd } : {}) } }));
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);
+  v.jobNumber = a.job;
   if (order) v.orderFile = order;
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor of the whole list ${a.kind} ${a.subject}: `
