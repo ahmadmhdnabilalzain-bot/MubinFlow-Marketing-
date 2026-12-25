@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { entries } from './lib/interaction-index.mjs';
 import { deps, scratch } from './lib/interaction-testkit.mjs';
+import { read, run, seat, world }
+  from './lib/build-match-testkit.mjs';
 import { interactionStep, PLAN_DOC }
   from './lib/website-interaction.mjs';
 
@@ -47,3 +49,15 @@ test('R4: a new plan for a new concept gets its own talk', async (t) => {
   assert.notEqual(talks[0].id, talks[1].id);
   assert.ok(d.calls.some((c) => c.name === 'review'));
 });
+
+test('R6: a new build is a fact on the talk, not words put in a mouth',
+  async () => {
+    const w = world();
+    const r = await run(w, { ask: seat(['differs', 'match']) });
+    assert.equal(r.ok, true, r.message);
+    const [talk] = read(w.file).talks;
+    assert.equal(talk.state, 'confirmed');
+    const byMaker = talk.turns.filter((x) => x.by === 'web-developer');
+    assert.deepEqual(byMaker.map((x) => x.kind), ['event', 'event']);
+    assert.ok(byMaker.every((x) => /ready to compare/.test(x.text)));
+  });

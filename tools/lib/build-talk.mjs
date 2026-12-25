@@ -1,7 +1,7 @@
 // The build-compare channel (org/talk-channels.json): the seat that
-// compares a build and the seat that answers for what it found. The build
-// handed over is the answer; the comparing seat's own verdict on it is
-// the confirmation. A repair answers again, the next comparison reads it.
+// compares a build and the seat that answers for what it found. A build
+// handed over is a fact on the talk, nobody's words; the comparing seat's
+// own verdict on it is the confirmation. A repair hands over again.
 import { buildRecordOf } from './build-folder.mjs';
 import { seatModel } from './floor-run.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
@@ -13,7 +13,10 @@ import { withUsage } from './usage.mjs';
 export const OPENER = 'creative-director';
 export const MAKER = 'web-developer';
 const CHANNEL = 'build-compare';
-const ready = (stamp) => `Build ${stamp} is ready to compare.`;
+const ready = (kind, stamp) => `Build ${stamp} is ready to compare for ${
+  kind}.`;
+/** The last build handed over on the talk. */
+const handed = (t) => t.turns.findLast((x) => x.kind === 'event')?.text;
 
 const RULE = 'Rule on this talk: the comparing seat and the answering seat '
   + 'did not agree after three rounds. Answer with your decision in a few '
@@ -42,13 +45,13 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
   const verdict = { record: entry.record, settled: why === undefined,
     words: why ?? entry.holds };
   await settle(talks, { id: open?.id ?? `${kind}/${to}/${entry.record}`,
-    channel: CHANNEL, opener: OPENER, answerer: to,
-    about: `Does the built site pass ${kind}?`,
-    answer: ready(entry.record),
-    read: async (_t, answer) => (answer.includes(verdict.record)
+    channel: CHANNEL, opener: OPENER, answerer: to, event: 'opener',
+    // a talk taken up keeps its question; only a new matter states one
+    about: ready(kind, entry.record),
+    read: async (_t, answer) => (answer === ready(kind, verdict.record)
       ? verdict : null),
-    again: async (_words, t) => (t.turns.findLast((x) => x.kind
-      === 'answer').text === ready(build) ? null : ready(build)),
+    again: async (_words, t) => (handed(t) === ready(kind, build)
+      ? null : { event: ready(kind, build) }),
     ...seatsOf(ctx), save });
 }
 
