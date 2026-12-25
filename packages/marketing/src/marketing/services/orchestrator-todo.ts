@@ -183,6 +183,7 @@ export function marketingTalkTodo(t: {
   id: string; asker: string; to: string; state: string;
   channel?: string | undefined;
   ruler?: string | undefined; options?: readonly string[] | undefined;
+  stands?: boolean | undefined;
   turns: readonly { by: string; kind: string; text: string }[];
   cancelled?: { by: string; after: number } | undefined;
   question: string;
@@ -202,18 +203,23 @@ export function marketingTalkTodo(t: {
   if (turns.length === 1 && gone === "") {
     return marketingConsultTodo(t.asker, t.id, t.question, t.options);
   }
-  const answers = t.state === "open"
-    || (who === t.ruler && !turns.slice(t.cancelled?.after ?? 0)
-      .some((x) => x.kind === "ruling"));
+  // the manager answers first, and again each question back
+  const since = turns.slice(t.cancelled?.after ?? 0).map((x) => x.kind);
+  const answers = t.state === "open" || (who === t.ruler
+    && since.lastIndexOf("again") >= since.lastIndexOf("ruling"));
   const head = answers
     ? `A talk waits for your answer. Answer it with `
       + `\`consult_answer\` (consult "${t.id}")`
-      + (who === t.ruler ? ", with `stands` true or false" : "")
+      + (who === t.ruler ? ", with `stands` true or false; with false, "
+        + "your answer holds the full right answer and can stand alone"
+        : "")
       + ", then close this task with `task_update`."
     : `A talk waits for your confirmation. Use \`talk_close\` (talk `
       + `"${t.id}"): \`settled\` true with one line on what you now do`
       + (who === t.asker && t.ruler === undefined
         ? ", or false to ask again" : "")
+      + (since.includes("ruling") && t.stands === false
+        ? ", or false to ask the manager what is not clear" : "")
       + ", then close this task with `task_update`.";
   const said = turns.map((x) =>
     `${x.by} (${x.kind}): ${marketingQuoted(x.text)}`);

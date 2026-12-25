@@ -7,10 +7,11 @@ import { marketingIntakeTalk, MARKETING_TALK_TURN_STEP }
 import { type MarketingTask } from "@payroll/contract";
 import {
   marketingTalkBefore, marketingTalkCancel, marketingTalkDue,
-  marketingTalkRuled,
+  marketingTalkNoDue, marketingTalkNoes, marketingTalkRuled,
   marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
+import { marketingTalkHeldAlarm } from "./talks-held";
 import {
   marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
 }
@@ -230,7 +231,18 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   if (at.moved && !await closeMoved(tx, t, at.moved)) {
     return marketingRefuse("store-failed", "the task did not close");
   }
-  for (const who of marketingTalkWaits(t)) {
+  // a question back is the manager's to answer before anyone confirms;
+  // a side that said no is not asked again until then
+  const noes = marketingTalkNoes(t);
+  const next = marketingTalkNoDue(t) ? [t.ruler!]
+    : marketingTalkWaits(t).filter((a) => !noes.includes(a));
+  if (noes.length > 0 && !marketingTalkNoDue(t)
+    && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
+      t.client, `talk ${t.id}`, `${noes.join(" and ")} did not confirm `
+      + "the last ruling; the order is held", at.now)) {
+    return marketingRefuse("store-failed", "nobody was told");
+  }
+  for (const who of next) {
     const opener = who === t.asker;
     // the opener's own blocked task takes the answer and goes on
     if (opener && t.state === "answered" && (await moreOut(tx, t)

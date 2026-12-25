@@ -79,23 +79,43 @@ describe("a ruling in the app says whether the work stands", () => {
     await settled(r, id);
     expect(await hold(r)).toBeNull();
   });
-  it("that it does not is met by no words at all", async () => {
-    const { r, id, ruler } = await up();
-    expect((await rule(r, id, ruler, { stands: false })).ok).toBe(true);
-    await settled(r, id);
-    expect(await hold(r)).toContain(`${TO} to act on the ruling`);
-    for (const answer of ["I refuse.", "The price is now said."]) {
-      const at = await r.ports.store.get(CLIENT, "task",
-        (await talkOf(r, id)).consultTask);
-      if (!at.ok) break;
-      const a = await rule(r, id, TO, { answer });
-      expect(a.ok).toBe(false);
-    }
-    expect(await hold(r)).not.toBeNull();
-    const told = await r.ports.store.list(CLIENT, "alarm");
-    expect(told.ok && told.records.filter((x) =>
-      x.record.kind === "talk-held")).toHaveLength(1);
-  });
+  // no work of the maker's to redo: the manager's words are the answer
+  it("that it does not, on a question, is the answer and closes it",
+    async () => {
+      const { r, id, ruler } = await up();
+      const task = async () => {
+        const t = await talkOf(r, id);
+        return Promise.all([t.askerTask, t.consultTask].map(async (k) => {
+          const got = await r.ports.store.get(CLIENT, "task", k);
+          return got.ok ? got.record.todo : "";
+        }));
+      };
+      const asks = await moveOf(r, id, ruler);
+      expect(asks.task.todo).toContain("stand alone");
+      expect((await rule(r, id, ruler, { stands: false })).ok).toBe(true);
+      for (const todo of await task()) {
+        expect(todo).toContain("Say the price.");
+      }
+      await settled(r, id);
+      expect(await hold(r)).toBeNull();
+      expect((await talkOf(r, id)).turns.at(-1)).toMatchObject({
+        kind: "event", text: "The ruling is the answer." });
+    });
+  it("that is not clear is asked back, answered in full and confirmed",
+    async () => {
+      const { r, id, ruler } = await up();
+      await rule(r, id, ruler, { stands: false });
+      const q = await close(r, id, TO, false, "Which price?");
+      expect(q.ok, q.message).toBe(true);
+      expect((await talkOf(r, id)).turns.at(-1))
+        .toMatchObject({ by: TO, kind: "again", text: "Which price?" });
+      const again = await rule(r, id, ruler,
+        { stands: false, answer: "Say AED 40." });
+      expect(again.ok, again.message).toBe(true);
+      await settled(r, id);
+      expect((await talkOf(r, id)).state).toBe("confirmed");
+      expect(await hold(r)).toBeNull();
+    });
   it("on a document is met by its next version, filed in the walk",
     async () => {
       const { r, id } = await refused();

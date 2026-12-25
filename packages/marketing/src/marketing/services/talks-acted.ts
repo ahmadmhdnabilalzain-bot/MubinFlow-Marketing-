@@ -1,8 +1,9 @@
-// A ruling that the work does not stand: the maker of the document is
-// given the task to file its next version, and that version is the act.
-// Words are never one. Until then the order is held; where no task can
-// act, or the task ends without the version, the account manager is
-// told, and their answer places the task again.
+// A ruling that the work does not stand. Where the answerer has a
+// document of their own on the matter, they file its next version and
+// that is the act, never words: until then the order is held, a task
+// that ends without it is told to the account manager, and their answer
+// places it again. With no such document there is no work to redo: the
+// manager's words are the answer, and once confirmed nothing is owed.
 import {
   type MarketingEnvelope, type MarketingTask,
 } from "@payroll/contract";
@@ -59,7 +60,12 @@ export async function marketingActAsk(tx: MarketingStoreOps,
   if (!again && had.ok && had.record.artifact !== "consult") return true;
   const id = again ?? marketingKeyedId("task-act", t.client, t.id);
   const doc = await mine(tx, t);
-  if (doc === null) return marketingActHeld(tx, t, at.now);
+  if (doc === null) {
+    const m = marketingTalkActed(t,
+      { event: "The ruling is the answer." }, at.now);
+    if (m.ok) Object.assign(t, m.talk);
+    return m.ok;
+  }
   t.consultTask = id;
   const ruling = t.turns.filter((x) => x.kind === "ruling").at(-1)!;
   const w = await tx.create(t.client, "task", { id, client: t.client,
@@ -82,9 +88,9 @@ export async function marketingActFiled(tx: MarketingStoreOps,
   client: string, next: MarketingEnvelope, job: string | undefined,
   at: string): Promise<boolean> {
   const l = await tx.list(client, "consult", (c) => marketingTalkDue(c)
-    && !own(c) && c.to === next.author && (c.ref
-      ? c.ref.artifact === next.artifact && next.version > c.ref.version
-      : c.jobNumber !== undefined && c.jobNumber === job));
+    && !own(c) && c.to === next.author && c.ref?.artifact === next.artifact
+    && next.version > c.ref.version
+    && (c.jobNumber === undefined || c.jobNumber === job));
   if (!l.ok) return false;
   for (const { record, version } of l.records) {
     const m = marketingTalkActed(record,

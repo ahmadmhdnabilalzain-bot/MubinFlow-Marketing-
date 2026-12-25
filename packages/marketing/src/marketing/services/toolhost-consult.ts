@@ -9,7 +9,8 @@ import {
 } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkWaits,
+  marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
+  marketingTalkRuled, marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
@@ -339,9 +340,13 @@ export async function marketingToolTalkClose(env: MarketingToolEnv,
   return moved(env, i.talk, async (tx, now) => {
     const got = await tx.get(run.client, "consult", i.talk);
     if (!got.ok) return marketingRefuse("no-such-document", "no such talk");
+    // where the work does not stand, a no is a question back to the
+    // manager who ruled
     const rule: Rule = (t) => i.settled
       ? marketingTalkConfirm(t, run.agent, i.words, now)
-      : marketingTalkAgain(t, run.agent, i.words, now);
+      : marketingTalkRuled(t) && t.stands === false
+        ? marketingTalkRefused(t, run.agent, i.words, now)
+        : marketingTalkAgain(t, run.agent, i.words, now);
     const parts = await partsOf(tx, got.record);
     if (parts.length > 1 && got.record.asker === run.agent) {
       return closeAll(tx, env, parts, now, rule);
