@@ -26,8 +26,7 @@ the lead's own proof on `main`. Only these five sessions run:
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
-Every session below is saved and idle. His next step after this one was
-the Insurance Brokers page: he reads each picture prompt first (5da).
+All below is saved and idle. Next was the Insurance Brokers page (5da).
 - BASE for everybody: shape 14a0964ad (folders, MAP.md, keeper of the
   blacklist 2h6vEg2TPHVr8PMwfr) and entry check 90778deaa
   (2frjvC9Vsj5nDnysax): being made one hash. List of pages, tried, read,
