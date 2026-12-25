@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildOf } from './build-folder.mjs';
 import { claudeAsk } from './claude-ask.mjs';
+import { orderAsk } from './order-context.mjs';
 import { pageWords } from './page-review-words.mjs';
 import { oursAlone } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
@@ -28,7 +29,7 @@ const HAVE = 'Your manager has ruled. Say in one line what you now do. '
 
 /** One seat's JSON answer, metered under the job; null if unreadable. */
 async function seat(c, role, step, system, data, files = []) {
-  const ask = c.opts.ask ?? claudeAsk;
+  const ask = orderAsk(c.opts.ask ?? claudeAsk, c.file);
   const said = await withUsage({ job: c.job, step, role, service: 'website',
     root: c.opts['jobs-root'] ?? process.env.MF_JOBS_ROOT,
     spend: c.order.spend }, () => ask({ channel: 'build-review', role, step,

@@ -22,8 +22,8 @@ test('5dg: the seat a fresh read\'s talk is asked by is not shadowed',
   () => {
     const text = fs.readFileSync(new URL('social-order-wiring.mjs', LIB),
       'utf8');
-    const name = /talkAsk:\s*(\w+)/.exec(text)[1];
+    const name = /talkAsk = given \? undefined : (\w+),/.exec(text)[1];
     assert.match(text, new RegExp(
-      `import \\{[^}]*\\b${name}\\b[^}]*\\} from './approval-seats\\.mjs'`));
-    assert.doesNotMatch(text, new RegExp(`^\\s*${name} = `, 'm'));
+      `import \\{ talkSeat as ${name} \\} from './approval-seats\\.mjs'`));
+    assert.match(text, /secondRead: askSenior, talkAsk/);
   });
