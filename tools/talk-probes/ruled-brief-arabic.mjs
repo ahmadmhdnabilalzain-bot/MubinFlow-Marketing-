@@ -1,0 +1,24 @@
+// A ruled talk on the Arabic of a brief (lib/brief-arabic-talk.mjs).
+import 'tsx';
+import { confirmBrief } from '../lib/brief-arabic-talk.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
+import { counted } from './calls.mjs';
+
+const no = JSON.stringify({ settled: false, words: 'Not meant.',
+  open: [{ id: 'line-1', why: 'says another thing' }] });
+
+export default async function probe() {
+  const ask = counted(async ({ task, system = '' }) => {
+    const t = `${system}${task}`;
+    const text = () => {
+      if (/"confirmed"|--- the ruling ---/.test(t)) return had('I have it.');
+      return /"stands"/.test(t) ? ruled('Say the offer only.') : no;
+    };
+    return { text: text() };
+  });
+  const translate = counted(async () => ({ ar: ['نص'] }));
+  const kept = { talks: [], open: [] };
+  await confirmBrief({ id: 'x', lines: ['Offer'], ar: ['عرض'], kept, ask,
+    translate, save: () => {}, seat: 'arabic-editor' }).catch((e) => e);
+  return { third: kept.talks[0] };
+}
