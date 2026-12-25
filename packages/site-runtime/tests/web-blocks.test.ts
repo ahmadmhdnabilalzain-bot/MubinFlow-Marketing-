@@ -1,4 +1,5 @@
 import { readdirSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import * as rt from "../src/index";
 import {
@@ -6,6 +7,10 @@ import {
   type JsonSchema,
 } from "../src/web-blocks";
 import { WEB_B_BLOCKS } from "../src/web-b/catalogue";
+
+const REGISTRY = "../../../tools/lib/web-runtime/registry.mjs";
+const adapters = (await import(path.resolve(import.meta.dirname, REGISTRY)))
+  .ADAPTERS as Record<string, [string, string]>;
 
 const folders = readdirSync(new URL("../src/web-b", import.meta.url),
   { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
@@ -34,8 +39,11 @@ describe("the web-b descriptors", () => {
   it("every mount is an exported function and budgets are numbers", () => {
     const all = Object.values(rt).filter((v) => v && typeof v === "object");
     for (const d of WEB_B_BLOCKS) {
-      const ok = all.some((ns) =>
-        typeof (ns as Record<string, unknown>)[d.mount] === "function");
+      // A block of the page runtime is mounted by its adapter there.
+      const ok = d.package === "tools/web-runtime"
+        ? adapters[d.id]?.[1] === d.mount
+        : all.some((ns) =>
+          typeof (ns as Record<string, unknown>)[d.mount] === "function");
       expect(ok, d.id).toBe(true);
       expect(typeof d.budget.gzipBytes).toBe("number");
     }
