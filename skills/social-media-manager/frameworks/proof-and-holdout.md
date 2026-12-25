@@ -104,9 +104,9 @@ group. If the sample is below this, report the direction, not a lift.
 
 ## The case note
 
-An entry-ready note states what was real: the data, the dates, the
+A results note states what was real: the data, the dates, the
 spend, what was staged or generated, what the control was
-([award craft](award-craft.md)).
+([idea tests](idea-tests-and-results-note.md)).
 
 ## Failure modes
 

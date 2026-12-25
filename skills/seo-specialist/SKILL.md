@@ -161,7 +161,7 @@ The client's switch sets the level (1 by default, 2 when off).
   research, attested usage.
 - [Link building](playbooks/link-building.md): read before any link work.
 - [Store SEO](playbooks/store-seo.md): read for category, filter pages.
-- [Marketplace and feeds](playbooks/marketplace-and-feed-seo.md): feeds.
+- [Product feeds](playbooks/product-feed-seo.md): feeds.
 - [Monitoring and report](playbooks/monitoring-report.md): read for the report.
 - [Migration](playbooks/migration-protection.md): read before a redesign.
 - [Log-file analysis](playbooks/log-file-analysis.md): read for bot logs.
@@ -215,7 +215,8 @@ The client's switch sets the level (1 by default, 2 when off).
 - [SXO](frameworks/search-experience-sxo.md): landing page, first screen.
 - [Other engines](frameworks/other-engines.md): read for Bing, YouTube.
 - [YouTube and video](frameworks/youtube-and-video-seo.md): video, upload API.
-- [Multi-channel](frameworks/multi-channel-search-alignment.md): read for apps.
+- [Multi-channel](frameworks/multi-channel-search-alignment.md): read for video,
+  social search and maps.
 - [Programmatic](frameworks/programmatic-seo-guardrails.md): read before scale.
 - [Dec 2026 update](frameworks/google-updates-december-2026.md): read on drops.
 - [HTML and CSS](frameworks/html-css-basics.md): read to read or write markup.

@@ -747,7 +747,7 @@
   ],
   "knowledge-index/logo-designer.json": [
    ["generated",
-    "[48,2,\"Livery, tail and wall\"],"]
+    "[43,2,\"Livery, tail and wall\"],"]
   ],
   "knowledge-index/quality-reviewer.json": [
    ["generated",
@@ -1829,10 +1829,7 @@
   "skills/ai-search/sources.md": [
    ["cite",
     "- supports: rel sponsored for paid place",
-    "ments, rel ugc for user content,"],
-   ["cite",
-    "- url: https://www.seroundtable.com/micr",
-    "osoft-ads-bing-ai-overviews-42578.html"]
+    "ments, rel ugc for user content,"]
   ],
   "skills/ai-search/third-party-citations.md": [
    ["named as a link spam warning",
@@ -2502,11 +2499,11 @@
   ],
   "skills/graphic-designer/playbooks/logo-identity.md": [
    ["the client's sign or surface the design must work on",
-    "letterhead, signage, video end card, app",
-    " icon). Done when the list"],
-   ["the client's sign or surface the design must work on",
     "check at 16 px (favicon) and 1 m (signag",
-    "e)."]
+    "e)."],
+   ["logouse",
+    "letterhead, signage, video end card, hom",
+    "e-screen icon). Done when the list"]
   ],
   "skills/graphic-designer/sources.md": [
    ["cite",
@@ -2692,11 +2689,11 @@
     "found in a second on the shelf. Mock-ups",
     ": shop sign, paper bag."],
    ["place",
-    "shelf. Mock-ups: bread stamp, app icon, ",
-    "shop sign. Weakest point:"],
-   ["place",
     "Mock-ups: bag, shop sign. Weakest point:",
-    " the gap closes at 16"]
+    " the gap closes at 16"],
+   ["logouse",
+    "shelf. Mock-ups: bread stamp, home-scree",
+    "n icon, shop sign. Weakest point:"]
   ],
   "skills/logo-designer/frameworks/brand-architecture.md": [
    ["place",
@@ -2709,9 +2706,9 @@
     "s: shop sign, card,"]
   ],
   "skills/logo-designer/frameworks/judging-a-mark.md": [
-   ["place",
-    "a shop sign, an app icon and appointment",
-    " cards. Direction A: a"]
+   ["logouse",
+    "a shop sign, a home-screen icon and appo",
+    "intment cards. Direction A: a"]
   ],
   "skills/logo-designer/frameworks/marks-for-making.md": [
    ["place",
@@ -2953,14 +2950,6 @@
    ["proc",
     "- Content that is a product brochure. De",
     "tect: no point of view."]
-  ],
-  "skills/marketing-strategist/library/l3/store-plan.md": [
-   ["proc",
-    "page per site, a roll-up sheet, and a mo",
-    "nthly read. Time: half a day"],
-   ["proc",
-    "sum the budgets in the roll-up and compa",
-    "re with the plan"]
   ],
   "skills/marketing-strategist/sources.md": [
    ["cite",
@@ -4236,6 +4225,11 @@
     "// cut (5di): S5310, LinkedIn newsletter",
     "s"]
   ],
+  "tools/landed-j10.test.mjs": [
+   ["fixture",
+    "ids: /^## (S86[34]\\d)$/gm, script: null,",
+    " // sign checks left with signage"]
+  ],
   "tools/landed-j7.test.mjs": [
    ["fixture",
     "// retired with the sonic logo and signa",
@@ -4259,8 +4253,8 @@
   ],
   "tools/landed-sound-craft.test.mjs": [
    ["fixture",
-    "// cut (5di): T32 field recording, T55 c",
-    "inema, T58 podcast"]
+    "// cut (5di): T22 ADR, T32 field recordi",
+    "ng, T55 cinema, T58 podcast"]
   ],
   "tools/lib/card-ban-layout.mjs": [
    ["fault",

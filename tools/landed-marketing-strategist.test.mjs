@@ -123,7 +123,7 @@ test('F7 odds from the mix; costed reach test', () => {
 
 test('F8 calendar shift check', () => {
   for (const f of ['playbooks/strategy-document.md',
-    'playbooks/roadmap-90d.md', 'playbooks/annual-plan-360.md']) {
+    'playbooks/roadmap-90d.md']) {
     has(f, 'Calendar shift check', 'step');
   }
   has('playbooks/roadmap-90d.md', 'scripts/window-overlap.mjs', 'run');

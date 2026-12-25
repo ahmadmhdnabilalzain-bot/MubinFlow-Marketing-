@@ -31,8 +31,7 @@ plan that rewrites the brand is a second brand.
    directories; see the seo-specialist pack for local recipes.
 5. **Store-level plan.** One page per site: catchment facts, the
    goal (visits, bookings, orders), three actions with owner and
-   date, budget, and the measure read monthly. The template is in
-   [store plan](store-plan.md).
+   date, budget, and the measure read monthly.
 6. **Rollout.** Rule: pilot in two sites of different tier for six
    weeks, compare with two matched sites, then roll out
    ([geo test power](../../frameworks/geo-test-power.md)).

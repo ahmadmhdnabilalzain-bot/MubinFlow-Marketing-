@@ -1,13 +1,11 @@
-# Environmental, print and colour depth index (unit J10)
+# Print and colour depth index (unit J10)
 
 Verified: 2026-12-14
 
-Read this first for signs, stands, print proofing, wide-gamut colour,
+Read this first for print proofing, wide-gamut colour,
 custom lettering, seasonal campaigns or design ethics. Start with the
 playbook, then open the topic. Each file ends with a "Choosing" part:
-which brief the option fits, which it does not and why. The script
-`../../scripts/sign-size-check.mjs` checks letter heights against
-reading distance.
+which brief the option fits, which it does not and why.
 
 ## The job, brief to hand-in
 

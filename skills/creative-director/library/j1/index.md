@@ -23,7 +23,7 @@ and why (4gx). Nothing here is a default; the brief decides.
 
 - [Insight mining](insight-mining.md): inputs, jobs, the four-part
   form, quality gate.
-- [Positioning and platform](positioning-and-platform.md): five
+- [Positioning](positioning.md): five
   components, nine-line platform, tests.
 - [Brief a craft direction](brief-a-craft-direction.md): the hand-in
   from concept to maker, with a gate.

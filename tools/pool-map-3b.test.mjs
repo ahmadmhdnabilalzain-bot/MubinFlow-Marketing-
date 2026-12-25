@@ -136,8 +136,8 @@ const P = "skills/social-media-manager/playbooks/";
 
 test("6: planning, scheduling, making are content's; ads and replies the "
   + "ads service's (4un, 4uo)", () => {
-  const content = ["annual-plan-360", "journey-channel-plan", "win-plan",
-    "product-concept", "team-briefing"].map((n) => `${M}${n}.md`)
+  const content = ["journey-channel-plan", "win-plan",
+    "team-briefing"].map((n) => `${M}${n}.md`)
     .concat([`${P}schedule-and-publish.md`, `${P}monthly-calendar.md`,
       `${P}carousel-and-thumbnail-brief.md`, `${P}video-brief.md`]);
   // scheduling teaching is content's alone; replies are the ads

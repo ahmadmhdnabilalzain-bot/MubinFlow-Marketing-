@@ -26,16 +26,16 @@ Ingest journal: 570 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-3426 sources, 18165 KB.
+3410 sources, 18092 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 229 KB |
-| craft | 845 | 5513 KB |
+| craft | 844 | 5497 KB |
 | taste | 141 | 393 KB |
-| studies | 2135 | 10471 KB |
-| review-bar | 245 | 1352 KB |
-| order-steps | 31 | 207 KB |
+| studies | 2123 | 10427 KB |
+| review-bar | 244 | 1347 KB |
+| order-steps | 29 | 199 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,12 +46,12 @@ Ingest journal: 570 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1659 sources (9915 KB) are common to every service and copied into this one;
-1476 (6928 KB) are shared with some services; 291 (1346 KB) are this service's
+1645 sources (9857 KB) are common to every service and copied into this one;
+1474 (6920 KB) are shared with some services; 291 (1338 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (97 KB)
+- skills/compliance/sources.md (96 KB)
 - skills/quality-reviewer/sources.md (66 KB)
 - skills/marketing-analyst/sources.md (63 KB)
 
@@ -67,10 +67,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 323 KB | 82689 |
-| review | 251 KB | 64204 |
-| plan | 205 KB | 52606 |
-| study | 479 KB | 122512 |
+| make | 323 KB | 82649 |
+| review | 251 KB | 64167 |
+| plan | 205 KB | 52532 |
+| study | 477 KB | 122054 |
 | all | 202 KB | 51604 |
 
 - make opens: rules, craft, taste
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 361441 | 90360 |
+| stable door prefix (cached) | 361227 | 90307 |
 | pack list after it | 429 | 107 |
 
 By size, 92.9 per cent of a call is the stable prefix, which a warm call reads

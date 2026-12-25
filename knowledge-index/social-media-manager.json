@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"321080263b",
+   "hash":"a2a3e2fae4",
    "tags":[
    "read","frameworks","playbooks","posts","client","briefs","calendars",
-   "report"
+   "idea"
   ],"sections":[
    [11,1,"Social Media Manager"],
    [12,2,"Role"],
@@ -650,24 +650,6 @@
    [1,1,"Arabic register on every platform"]
   ]},
   {"file":
-   "award-craft.md",
-   "hash":"5527ceb18b",
-   "tags":[
-   "result","case","note","work","enter","idea","words","baseline"
-  ],"sections":[
-   [1,1,"Award and effectiveness craft, and the case note"],
-   [5,2,"When to use"],
-   [15,2,"The five tests"],
-   [32,2,"What disqualifies in practice"],
-   [42,2,"The case note: structure and length"],
-   [58,2,"Worked line"],
-   [66,2,"Failure modes"],
-   [72,2,"Judging a case"],
-   [77,2,"Advanced method: the result-first case"],
-   [85,2,"Traps"],
-   [93,2,"Choosing"]
-  ]},
-  {"file":
    "best-time-to-post.md",
    "hash":"b839c0e174",
    "tags":[
@@ -705,7 +687,7 @@
   ]},
   {"file":
    "brand-safety.md",
-   "hash":"521093873d",
+   "hash":"8bbc71bfaa",
    "tags":[
    "content","consent","posts","generated","labels","paid","person",
    "real"
@@ -885,6 +867,25 @@
    [144,2,"Learn hooks from posts that beat their own account"]
   ]},
   {"file":
+   "idea-tests-and-results-note.md",
+   "hash":"d68b283b5e",
+   "tags":[
+   "results","note","idea","words","baseline","business","series",
+   "strong"
+  ],"sections":[
+   [1,1,"Idea tests and the results note"],
+   [5,2,"When to use"],
+   [12,2,"The five tests"],
+   [29,2,"What disqualifies in practice"],
+   [39,2,"The results note: structure and length"],
+   [52,2,"Worked line"],
+   [60,2,"Failure modes"],
+   [65,2,"Judging a note"],
+   [70,2,"Advanced method: results first"],
+   [78,2,"Traps"],
+   [85,2,"Choosing"]
+  ]},
+  {"file":
    "launch-sequence.md",
    "hash":"85665d941f",
    "tags":[
@@ -925,7 +926,7 @@
   ]},
   {"file":
    "proof-and-holdout.md",
-   "hash":"2e3241eda9",
+   "hash":"7708a0d493",
    "tags":[
    "weeks","test","area","control","lift","group","work","cent"
   ],"sections":[
@@ -1096,7 +1097,7 @@
   ]},
   {"file":
    "social-metrics.md",
-   "hash":"75873b1038",
+   "hash":"32805a1c9d",
    "tags":[
    "post","views","definitions","follower","report","metrics","reach",
    "change"
@@ -1105,17 +1106,17 @@
    [3,2,"When to use"],
    [10,2,"Metric by job"],
    [22,2,"Map a campaign job to one primary metric"],
-   [46,2,"Restate a view count like for like"],
-   [62,2,"Reading rules"],
-   [80,2,"Noise and the sample floor"],
-   [103,2,"Instagram definitions to name in the report"],
-   [112,2,"Community health: weekly active followers"],
-   [119,2,"Follower-loss diagnosis"],
-   [127,2,"Benchmarks: how to use them"],
-   [140,2,"Conversion path"],
-   [147,2,"Worked mini-example"],
-   [154,2,"Failure modes"],
-   [159,2,"Choosing"]
+   [44,2,"Restate a view count like for like"],
+   [60,2,"Reading rules"],
+   [78,2,"Noise and the sample floor"],
+   [101,2,"Instagram definitions to name in the report"],
+   [110,2,"Community health: weekly active followers"],
+   [117,2,"Follower-loss diagnosis"],
+   [125,2,"Benchmarks: how to use them"],
+   [138,2,"Conversion path"],
+   [145,2,"Worked mini-example"],
+   [152,2,"Failure modes"],
+   [157,2,"Choosing"]
   ]},
   {"file":
    "social-seo.md",
@@ -1166,9 +1167,9 @@
   ]},
   {"file":
    "studied-social.md",
-   "hash":"ccebbeeb20",
+   "hash":"7008802795",
    "tags":[
-   "patterns","work","price","study","index","colour","device","idea"
+   "patterns","work","price","study","idea","index","results","colour"
   ],"sections":[
    [1,1,"Studied work: where each judgement can be seen"],
    [3,2,"When to use, and when not"],
@@ -1180,10 +1181,10 @@
    [83,2,"Local and seasonal"],
    [94,2,"Rhythm across the feed"],
    [104,2,"Case notes and entries"],
-   [123,2,"What the weak version does"],
-   [131,2,"Advanced method: study, then steal the structure"],
-   [139,2,"Traps"],
-   [147,2,"Choosing"]
+   [124,2,"What the weak version does"],
+   [132,2,"Advanced method: study, then steal the structure"],
+   [140,2,"Traps"],
+   [148,2,"Choosing"]
   ]},
   {"file":
    "trend-forecasting.md",
@@ -1788,12 +1789,11 @@
   ]},
   {"file":
    "briefing-conduct.md",
-   "hash":"f5f97298ee",
+   "hash":"9d9510d095",
    "tags":[
-   "never","arabic","question","posting","price","promise","asks",
-   "package"
+   "never","arabic","question","posting","price","promise","asks","first"
   ],"sections":[
-   [1,1,"Briefing: how you behave in the meeting"],
+   [1,1,"Briefing: how you behave in the chat"],
    [11,2,"The person you are"],
    [22,2,"Turn shape"],
    [50,2,"Pace"],
@@ -1805,15 +1805,15 @@
    [192,2,"Limits: say it plainly, offer the nearest thing"],
    [228,2,"Words the house rules refuse"],
    [240,2,"Never"],
-   [257,2,"Ending the meeting"]
+   [257,2,"Ending the chat"]
   ]},
   {"file":
    "briefing-first-meeting.md",
-   "hash":"bd6752a8b9",
+   "hash":"9bb5f0f63d",
    "tags":[
    "knows","posts","wants","never","looked","voice","arabic","client"
   ],"sections":[
-   [1,1,"Briefing: the first meeting, as a coverage map"],
+   [1,1,"Briefing: the first chat, as a coverage map"],
    [10,2,"What this is"],
    [22,2,"How to use the map"],
    [35,2,"The must-haves"],
@@ -1845,7 +1845,7 @@
   ]},
   {"file":
    "briefing-hard-cases.md",
-   "hash":"6b42a6ca46",
+   "hash":"b2cef0e499",
    "tags":[
    "offer","voice","never","price","client","asks","generated","piece"
   ],"sections":[
@@ -1859,7 +1859,7 @@
    [155,2,"Setups that are different"],
    [177,2,"Money, trust, and what he fears"],
    [200,2,"Approval and speed: no exceptions to the terms"],
-   [230,2,"When the meeting goes wrong"]
+   [230,2,"When the chat goes wrong"]
   ]},
   {"file":
    "carousel-and-thumbnail-brief.md",

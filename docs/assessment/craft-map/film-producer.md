@@ -64,9 +64,6 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   video-editing/export-and-delivery.md.
 - T08 Cinema trailer and teaser planning: HELD.
   frameworks/studio-standards.md.
-- T09 Series and episodic planning: HELD. Only mentions; no series bible,
-  Now: library/money-development/series-bible.md.
-  episode grid, cadence or cast-continuity plan.
 - T10 Brand film against performance video: HELD.
   video-production/performance-creative.md, format-methods-campaigns.md.
 ### Planning
@@ -276,8 +273,8 @@ the owner); taught to vendor-documentation depth (yes, partly, no).
 2. Money and contract craft: full line list, contingency, insurance, UAE day
    rates, kill fees, buy-outs, casting terms (T16, T17, T20, T21, T25, T64):
    frameworks/budget-lines.md, uae-rate-table.md, talent-and-buyout-terms.md.
-3. Development craft: treatment, pitch and concept test, look book, series bible
-   (T03, T05, T30, T09): templates/treatment.md, look-book.md, series-bible.md.
+3. Development craft: treatment, pitch and concept test, look book
+   (T03, T05, T30): templates/treatment.md, look-book.md.
 4. UAE field conditions: monthly shoot windows, drone lead times (T40, T39):
    frameworks/uae-shoot-windows.md.
 5. Cross-pack joins: load industry-playbooks and motion-design into the

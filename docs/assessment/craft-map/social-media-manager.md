@@ -180,7 +180,7 @@ searches, not from every line.
 
 ### Craft
 **Awards**
-- Award-level social craft: held (frameworks/award-craft.md,
+- Strong-idea tests: held (frameworks/idea-tests-and-results-note.md,
   taste/award-principles.md)
 - Sonic branding and trending audio: held (frameworks/sonic-branding.md)
 **Governance**

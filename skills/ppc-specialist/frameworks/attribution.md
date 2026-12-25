@@ -91,8 +91,6 @@ calls as the optimisation event.
 - Results in the overview table cannot be compared across ad sets with
   different models; use the compare-attribution-settings feature, or
   the external tool [S13304]. Set one model per test.
-- iOS 14 and later app campaigns report 1-day or 7-day click, or
-  Apple's SKAdNetwork; not every setting is offered [S13304].
 
 ## Traps
 

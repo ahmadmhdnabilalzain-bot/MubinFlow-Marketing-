@@ -73,10 +73,10 @@ Continues ppc-specialist.md.
 
 - Billing, invoicing and credit: **held**.
   `ppc-specialist/frameworks/billing.md`
-- Insertion orders and traffic sheets: **held**.
-  `ppc-specialist/frameworks/insertion-order.md`
-- Make-goods and under-delivery: **held**.
-  `ppc-specialist/frameworks/make-goods.md`
+- Traffic sheets: **held**.
+  `ppc-specialist/checklists/traffic-sheet.md`
+- Under-delivery: **held**.
+  `ppc-specialist/frameworks/delivery-pacing.md`
 - Rep meetings and media negotiation: **held**.
   `ppc-specialist/checklists/rep-meeting-brief.md`
 - Agency scorecards and benchmarks: **held**.

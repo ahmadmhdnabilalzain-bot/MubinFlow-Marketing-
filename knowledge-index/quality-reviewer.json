@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4b2defc5c9",
+   "hash":"14b0274559",
    "tags":[
    "frameworks","playbooks","plan","attempt","examples","film","read",
    "checklists"
@@ -694,21 +694,6 @@
    [100,2,"Read today (2026-12-14)"],
    [111,2,"Choosing"],
    [124,2,"Traps"]
-  ]},
-  {"file":
-   "award-entry-hold.md",
-   "hash":"f9d945dd77",
-   "tags":[
-   "held","read","rule","until","film","case","entry","never"
-  ],"sections":[
-   [1,1,"Award entry: what is held until it is read"],
-   [8,2,"The rule"],
-   [18,2,"Rows to fill before an entry goes in"],
-   [52,2,"Reading the film for the jury"],
-   [61,2,"Output"],
-   [69,2,"Failure modes"],
-   [75,2,"Choosing"],
-   [89,2,"Traps"]
   ]},
   {"file":
    "blind-comparison.md",

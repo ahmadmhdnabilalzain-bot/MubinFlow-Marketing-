@@ -1,4 +1,4 @@
-// Proves unit L3 (B2B, retail, PR and loyalty) landed.
+// Proves unit L3 (multi-site and regulated sectors) landed.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
@@ -11,12 +11,7 @@ const read = (p) => readFileSync(p, "utf8");
 const flat = (s) => s.replace(/\s+/g, " ");
 
 const FRAMEWORKS = [
-  "multi-location", "behaviour-change-campaigns",
-  "regulated-sector-routine", "operating-model"];
-const PLAYBOOKS = ["store-plan",
-  "public-awareness-campaign"];
-const EXAMPLES = [
-  "awareness-bahr-logistics"];
+  "multi-location", "regulated-sector-routine"];
 
 test("1 every topic has a file with choosing, rule, trap, source", () => {
   for (const n of FRAMEWORKS) {
@@ -29,12 +24,14 @@ test("1 every topic has a file with choosing, rule, trap, source", () => {
   }
   const src = read(join(PACK, "sources.md"));
   const ids = [...src.matchAll(/^## S(92\d\d)$/gm)].map((m) => m[1]);
-  assert.deepEqual(ids, ["9200", "9206", "9207", "9208"]);
+  assert.deepEqual(ids, ["9200", "9206", "9208"]);
   const block = src.slice(src.indexOf("## S9200"));
   assert.ok(!/retrieved: (?!2026-12-14)/.test(block));
   const cited = new Set();
-  for (const n of FRAMEWORKS) {
-    for (const m of read(join(LIB, `${n}.md`)).matchAll(/\[S(92\d\d)\]/g)) {
+  const citing = FRAMEWORKS.map((n) => join(LIB, `${n}.md`))
+    .concat(join(PACK, "frameworks", "behavioural-science.md"));
+  for (const n of citing) {
+    for (const m of read(n).matchAll(/\[S(92\d\d)\]/g)) {
       cited.add(m[1]);
       assert.ok(ids.includes(m[1]), `${n} cites unknown S${m[1]}`);
     }
@@ -46,20 +43,6 @@ test("2 what was not run is said", () => {
   for (const n of FRAMEWORKS) {
     assert.ok(/Not run here/.test(flat(read(join(LIB, `${n}.md`)))
       + flat(read(join(LIB, "index.md")))), `${n}`);
-  }
-});
-
-test("3 playbooks have a gate; examples are invented UAE firms", () => {
-  for (const n of PLAYBOOKS) {
-    const t = flat(read(join(LIB, `${n}.md`)));
-    assert.ok(t.includes("Quality gate"), `${n} has no quality gate`);
-    assert.ok(t.includes("Trigger:") && t.includes("Failure modes"));
-    assert.ok(t.includes("## Choosing"), `${n} has no Choosing`);
-  }
-  for (const n of EXAMPLES) {
-    const t = flat(read(join(LIB, `${n}.md`)));
-    assert.ok(/nvented/.test(t), `${n} not marked invented`);
-    assert.ok(/Dubai|Sharjah|Abu Dhabi|AED/.test(t), `${n} not UAE`);
   }
 });
 
@@ -87,7 +70,7 @@ test("6 index links every file; one router item", () => {
   const index = read(join(LIB, "index.md"));
   const files = readdirSync(LIB).filter((f) => f !== "index.md");
   for (const f of files) assert.ok(index.includes(`(${f})`), `no ${f}`);
-  for (const n of [...FRAMEWORKS, ...PLAYBOOKS, ...EXAMPLES]) {
+  for (const n of [...FRAMEWORKS]) {
     assert.ok(files.includes(`${n}.md`), `${n} not in library/l3`);
   }
   const skill = read(join(PACK, "SKILL.md")).trimEnd().split("\n");
@@ -106,8 +89,6 @@ test("7 UAE only: no other country's regulator or market named", () => {
 test("8 craft map marks the filled topics held with a file", () => {
   const map = flat(read("docs/assessment/craft-map/marketing-strategist.md"));
   for (const w of ["Multi-location, franchise and local-market planning: held",
-    "Marketing operating model: team, agency roster, martech stack: held",
-    "Public-sector and government campaign strategy: held",
     "Regulated-sector strategy (health, finance, education): held"]) {
     assert.ok(map.includes(w), `map lacks "${w}"`);
   }

@@ -115,9 +115,7 @@ Topics: 65. Held: 65. Thin: 0. Missing: 0.
   ~checklists/dashboard-review.md)
 - HELD: Regulated launch handling (~playbooks/regulated-launch.md)
 - HELD: Onboarding review (~checklists/onboarding-review.md)
-- HELD: Crisis communication with the client (~frameworks/bad-news-recovery.md,
-  ~library/m11/client-crisis-desk.md,
-  ~library/m11/playbook-run-a-client-crisis-desk.md)
+- HELD: Crisis communication with the client (~frameworks/bad-news-recovery.md)
 - HELD: Contract awareness: SLAs, IP, liability as the client sees them
   (~library/g8/clause-reading.md)
 - HELD: Invoicing queries and overdue-payment conversations

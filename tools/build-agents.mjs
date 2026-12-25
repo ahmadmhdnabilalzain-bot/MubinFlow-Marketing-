@@ -56,7 +56,7 @@ export function judgedRoles(root) {
 // involved has the same guidelines): the foundations and the catalogue.
 export const MAKERS = ['graphic-designer', 'logo-designer', 'web-developer',
   'generation-specialist', 'film-editor', 'film-producer',
-  'copywriter', 'social-media-manager', 'cro-specialist'];
+  'copywriter', 'social-media-manager'];
 export const MAKER_PACKS = ['design-foundations', CATALOGUE];
 // The director and the quality reviewer judge what the makers make, so
 // they hold the craft pack of every maker and of the tools they use.

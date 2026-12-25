@@ -41,7 +41,7 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
 - HELD: Positioning and niche choice (~playbooks/positioning-and-catalogue.md,
   ~frameworks/sector-choice-and-advice.md)
 - HELD: Service catalogue design and what to say no to
-  (~playbooks/positioning-and-catalogue.md, ~playbooks/new-services.md)
+  (~playbooks/positioning-and-catalogue.md)
 - HELD: Sector choice and advice to clients on sector
   (~frameworks/sector-choice-and-advice.md,
   industry-playbooks/choosing-a-playbook.md)
@@ -68,8 +68,8 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
 - HELD: Agency brand strategy and own-site, case-study method ( ). Lacks: how
   the agency markets itself: proof, claims rules, case-study consent
   Filled in L5: `managing-director/library/l5/agency-brand.md`
-- HELD: Awards entry rules and AI-work integrity
-  (~frameworks/synthetic-media-and-awards.md)
+- HELD: AI-work integrity
+  (~frameworks/synthetic-media.md)
 
 ### The AI-operated model
 - HELD: Human and agent division of labour (~frameworks/ai-operated-agency.md,
@@ -93,9 +93,9 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
 
 ### Pipeline and qualification
 - HELD: Pipeline stages, sources and conversion
-  (~frameworks/pipeline-and-cash-flow.md, ~playbooks/win-new-business.md)
+  (~frameworks/pipeline-and-cash-flow.md, ~playbooks/answer-an-enquiry.md)
 - HELD: Inbound authority: content, speaking, referrals
-  (~playbooks/win-new-business.md). Lacks: an expertise-led selling plan (Enns)
+  (~playbooks/answer-an-enquiry.md). Lacks: an expertise-led selling plan (Enns)
   and a referral programme
   Filled in L5: `managing-director/library/l5/agency-brand.md`
 

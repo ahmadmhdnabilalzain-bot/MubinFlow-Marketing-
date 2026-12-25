@@ -101,9 +101,9 @@ R 128. The meter reads: programme -23.1 LUFS, maximum short-term
 
 ## Full source
 
-The full source of broadcast levels, documents and tolerances is
-sound-design's `frameworks/broadcast-loudness-documents.md` (plain
-text; this file keeps only the short-form numbers).
+Loudness by destination is sound-design's
+`frameworks/levels-ducking-and-bands.md` (plain text; this file keeps
+only the short-form numbers).
 
 ## Traps
 

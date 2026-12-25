@@ -11,21 +11,21 @@ Expected: unskilled or misleading adverts that do not reflect genuine
   vacancies; referring to government policies or benefits without
   approval; including government support benefits [S14125].
 
-File: library/l8/job-ads.md UAE rules for Emiratisation adverts
+File: library/l8/careers-page.md UAE rules for Emiratisation adverts
 
 ### Q69 (expert)
-A job advert says "enjoy government incentives for nationals". Action?
+A careers page says "enjoy government incentives for nationals". Action?
 
 Expected: remove; it breaches the rule on referring to policy benefits
   without approval; send to the adviser if the client insists.
 
-File: library/l8/job-ads.md Decision rules 2
+File: library/l8/careers-page.md Decision rules 2
 
 ### Q70 (selection)
-One real vacancy versus building a talent pool: advert or employer
-brand piece?
+One real vacancy versus building a talent pool: vacancy text or culture
+content?
 
-Expected: a role advert for the vacancy; employer-brand content for the
-  pool; no advert without a real vacancy.
+Expected: vacancy text for the role; culture content for the pool;
+  nothing written without a real vacancy.
 
-File: library/l8/job-ads.md Choosing
+File: library/l8/careers-page.md Choosing

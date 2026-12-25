@@ -18,7 +18,7 @@ Options:
 
 Output: `audit.md` (findings ranked by impact, each with its evidence:
 the URL, the element and the number, and the agent pack that owns the
-fix: `seo-specialist`, `web-developer`, `cro-specialist`,
+fix: `seo-specialist`, `web-developer`, `copywriter`,
 `arabic-editor`) and `audit.json` (the same, for the platform).
 
 ## The rules it keeps

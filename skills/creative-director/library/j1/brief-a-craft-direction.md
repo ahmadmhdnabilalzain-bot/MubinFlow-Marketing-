@@ -13,7 +13,7 @@ the work.
 ## Inputs
 
 The approved concept, the platform page of
-[positioning](positioning-and-platform.md), the budget and date, the
+[positioning](positioning.md), the budget and date, the
 distinctive assets, the legal lines and the UAE facts the film
 producer or compliance agent has confirmed.
 

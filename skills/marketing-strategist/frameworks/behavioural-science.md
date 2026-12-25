@@ -42,8 +42,6 @@ will work for a client.
   which one is missing before choosing a tactic [S9208]. Most
   "persuasion" briefs are really capability or opportunity gaps
   (the person cannot find the form, cannot pay the way they want).
-  The campaign playbook has the detail
-  ([behaviour change](../library/l3/behaviour-change-campaigns.md)).
 
 ## Principles: how to apply, where oversold
 

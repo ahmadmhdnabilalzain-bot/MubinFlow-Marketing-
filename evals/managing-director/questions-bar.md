@@ -56,21 +56,20 @@ never a model or tool.
 File: frameworks/ai-agency-pricing.md
 
 ### Q8
-What is the score needed to run a new service line pilot, and the
-minimum demand score?
+When is a service removed from the catalogue?
 
-Expected: Above 18 of 25; never with demand below 3.
+Expected: When it fails two of: the 45 per cent margin test, three paying
+clients, quality you would show a buyer.
 
-File: playbooks/new-services.md
+File: playbooks/positioning-and-catalogue.md
 
 ### Q9
-A client asks for a campaign for another country. What does the agent
-say and do?
+A client asks in writing for a sixth service. What happens?
 
-Expected: it is outside the agency's scope (UAE only); price and plan
-nothing, and pass it to the Account Manager, who tells the client.
+Expected: A sixth service needs the owner; it is not priced or promised by
+the agent.
 
-File: playbooks/new-services.md
+File: playbooks/positioning-and-catalogue.md
 
 ### Q10
 What must happen before a new tool is bought?

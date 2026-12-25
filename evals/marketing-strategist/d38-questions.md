@@ -179,8 +179,8 @@ File: `frameworks/recruitment-and-employer.md`
 ### D38-Q30 (selection)
 One or two urgent roles: which route?
 
-Expected answer: Direct outreach and a short paid push to a named audience; not
-a structured careers programme.
+Expected answer: A short paid social push to a named audience and a clear
+apply route; not a structured careers programme.
 File: `frameworks/recruitment-and-employer.md`
 
 ### D38-Q31 (core)

@@ -93,26 +93,25 @@ Expected: The ads help page returned no text on 14 Dec 2026.
 File: ads/tiktok-snap-ads.md
 
 ### Q49 (expert)
-CTV bitrate rule.
+Video thumbnail size for a YouTube ad.
 
-Expected: At least one MP4 of 15 Mbps or more; mezzanine 15,000 to 30,000
-  kbps; VAST 2.0.
+Expected: 1280 x 720 recommended, 1280 x 640 minimum; JPG, GIF or PNG.
 
-File: ads/youtube-ctv.md
+File: ads/youtube-ads.md
 
 ### Q50 (selection)
 Considered purchase: ad type?
 
 Expected: Skippable in-stream with the offer by second 5.
 
-File: ads/youtube-ctv.md
+File: ads/youtube-ads.md
 
 ### Q51 (expert)
 In-feed text limits.
 
 Expected: Headline two lines of 40 characters, description two lines of 35.
 
-File: ads/youtube-ctv.md
+File: ads/youtube-ads.md
 
 ### Q52 (expert)
 HTML5 ZIP rules.

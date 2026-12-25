@@ -123,7 +123,7 @@ it meets the bar of LEDGER 4gt.
 - T33 Designing a shot for a model: HELD. playbooks/design-a-shot.md.
 - T34 Making a full film from words or a still: HELD.
   playbooks/make-a-full-film.md, film-from-words.md.
-- T35 Trailer plates and cinema-grade plates: HELD. playbooks/trailer-plates.md.
+- T35 Teaser plates: HELD. playbooks/teaser-plates.md.
 - T36 Composite or generate decision: HELD. playbooks/composite-or-generate.md.
 - T37 Small-budget and stall plans: HELD. playbooks/small-budget-film.md,
   stall-plan-no-photographs.md.

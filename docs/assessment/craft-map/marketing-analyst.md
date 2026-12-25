@@ -6,7 +6,7 @@ Unit M2 (4gt, 4gw). Packs read: `marketing-analyst`, `ai-search`, `compliance`,
 `document-shapes`, `ecommerce`, `google-data`, `measurement`, `platform-specs`,
 `scrapecreators`, `social-listening`, `uae-market`, `uae-media-buying`.
 
-Topics: 75. Held: 53. Thin: 18. Missing: 4.
+Topics: 74. Held: 52. Thin: 18. Missing: 4.
 
 ## Sources the map is built from
 
@@ -162,8 +162,6 @@ missing is stated.
   `marketing-analyst/library/g7/promotion-lift.md`
 - SEO and organic analysis: **held**.
   `marketing-analyst/library/g7/organic-analytics.md`
-- App analytics and mobile measurement: **held**.
-  `marketing-analyst/library/g7/app-cohorts.md`
 - Ecommerce analytics: **held**.
   `marketing-analyst/library/g7/basket-analysis.md`
 - Clean rooms and first-party data: **held**.

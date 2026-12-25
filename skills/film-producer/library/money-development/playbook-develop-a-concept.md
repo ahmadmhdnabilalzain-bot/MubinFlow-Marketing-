@@ -17,9 +17,10 @@ Not for a film already approved.
    and note the result.
 4. **Pick one**; write the alternatives rejected and why.
 5. **Write the treatment** (`treatment.md`).
-6. **Make the look book** (`look-book.md`) if more than one maker
+6. **Make the look book** (`look-book.md`) for a cinematic post
    is involved.
-7. **If a series**, write the bible (`series-bible.md`).
+7. **If a series**, keep two finished episodes ahead of release; the
+   last finished one is the series' float.
 8. **Client review**, within the one free round (5ba); lock.
 9. **Hand to the production plan** (`../../templates/production-plan.md`).
 
@@ -41,7 +42,6 @@ Not for a film already approved.
   fit a cheap social piece.
 - **Look book with the treatment** fits a visual brief. It does not
   fit a voice-over explainer.
-- **Series bible** fits repeated pieces. It does not fit one film.
 
 ## Worked example (invented)
 

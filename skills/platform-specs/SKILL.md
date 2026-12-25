@@ -130,10 +130,10 @@ Paid formats
   building paid creative on either platform.
 - [Display banners](ads/display-banners.md): read when building
   standard banner sizes or HTML5 ads.
-- [YouTube](ads/youtube-ctv.md): read when exporting video for YouTube
+- [YouTube](ads/youtube-ads.md): read when exporting video for YouTube
   formats, on phones and TV screens.
 - [AI answer-surface ads](ads/ai-search-ads.md): read when planning
-  ChatGPT ads or Google ads in AI Overviews and AI Mode.
+  Google ads in AI Overviews and AI Mode.
 - [Meta Advantage+ creative](ads/meta-advantage-creative.md): read
   when a client asks what Meta may change in a finished ad, or how to
   switch a creative enhancement on or off by API.

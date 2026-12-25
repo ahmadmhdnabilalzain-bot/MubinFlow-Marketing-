@@ -132,7 +132,7 @@ Playbooks (one per job):
 - [Voice attestation test](playbooks/native-listener-test.md):
   read before an Arabic voice reaches a market, or for "native
   listener", "Gulf listeners", "test with listeners".
-- [Foley and ADR request](playbooks/foley-and-adr-request.md):
+- [Recorded effects request](playbooks/foley-request.md):
   read when a sound must be recorded by a performer.
 - [Repair dialogue](playbooks/repair-dialogue.md):
   read when a recording has clip, hum, noise or mouth noise.
@@ -166,12 +166,6 @@ Frameworks:
 - [Levels, ducking and bands](frameworks/levels-ducking-and-bands.md):
   read for the numbers of the mix, "loudness tolerance", "QC", "LFE in
   the meter" and "BS.1770 revision".
-- [Broadcast loudness documents](frameworks/broadcast-loudness-documents.md):
-  read for the delivery spec rule, channel weights, dialnorm and
-  the re-broadcast peak ceiling.
-- [Immersive files](frameworks/immersive-iamf-and-adm.md):
-  read for IAMF profiles and fields, BW64, chna, ADM and the
-  "cartesian" coordinate flag.
 - [Phone playback](frameworks/phone-playback.md): read for phone listening.
 - Short ads: [effects SFX](frameworks/sfx-whooshes-risers-impacts.md),
   [spot kits, KIT](frameworks/foley-and-spot-kits-uae.md),
@@ -202,8 +196,6 @@ Templates, checklists, examples:
 - [sound-pass](templates/sound-pass.md): read to write the document.
 - [Pre-hand-off check](checklists/pre-handoff.md): read before hand-over.
 - [Review check](checklists/review-check.md): read to judge others' sound.
-- [Voice session brief](checklists/voice-session-brief.md):
-  read to brief a booth or phone recording.
 - [Roastery film sound](examples/sound-pass-rimal-film.md):
   read for a film with voice, music, effects.
 - [Home care Arabic spot](examples/sound-pass-daleel-arabic.md):
@@ -217,7 +209,7 @@ Role files:
 - [UAE angle](uae.md): read for Arabic registers, Ramadan and venues.
 - [Tools](tools.md): read when driving ElevenLabs or the edit suite.
 - [Sources](sources.md): read to check where a fact comes from.
-- [Sound craft](library/sound-craft/index.md): read for ADR, premix, repair,
+- [Sound craft](library/sound-craft/index.md): read for premix, repair,
   masking, reverb, mastering, Atmos, UAE music tariffs.
 
 Shared: [video-editing](../video-editing/SKILL.md) loudness;

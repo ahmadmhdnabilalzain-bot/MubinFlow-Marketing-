@@ -4,20 +4,20 @@ Verified: 2026-12-10
 
 ## Trigger
 
-A direct, programmatic or display flight has ended, or a quarterly
+A programmatic or display flight has ended, or a quarterly
 close is due.
 
 ## Inputs
 
-Signed IO, final delivery reports (publisher and ad server),
+Approved plan, final delivery reports (platform and ad server),
 verification reports, optimisation log, invoices, tracking data.
 
 ## Steps
 
 1. Pull final reports once the agreed settling time has passed; the
    platform screen can move for 48 to 72 hours [S301].
-2. Reconcile ([make-goods](../frameworks/make-goods.md)): delivery
-   against IO, rates, discrepancy report, invoice against IO.
+2. Reconcile delivery against the plan, the discrepancy report and the
+   invoice against the plan.
 3. Build the goal-aligned summary: the KPI in the plan, the result,
    the cost, the break-even comparison
    ([break-even](../frameworks/break-even.md)).

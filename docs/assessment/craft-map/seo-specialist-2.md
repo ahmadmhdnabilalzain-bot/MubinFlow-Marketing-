@@ -35,7 +35,7 @@ Continues seo-specialist.md.
 - Other engines in the UAE (Bing, YouTube, marketplaces): **held**.
   `seo-specialist/frameworks/other-engines.md`
 - Marketplace, app store and feed SEO: **held**.
-  `seo-specialist/playbooks/marketplace-and-feed-seo.md`
+  `seo-specialist/playbooks/product-feed-seo.md`
 ### Strategy
 
 **AI search**

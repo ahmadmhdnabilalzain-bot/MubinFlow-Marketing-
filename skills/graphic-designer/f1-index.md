@@ -25,8 +25,7 @@ Craft files, by topic:
 - Layout: [grids](library/f1/grids.md),
   [density](library/f1/density-and-rhythm.md),
   [slides](library/f1/slide-design.md),
-  [share images](library/f1/share-image-matrix.md),
-  [stickers](library/f1/stickers.md).
+  [share images](library/f1/share-image-matrix.md).
 - Tools: [Inkscape](library/f1/tools-inkscape.md),
   [Krita and GIMP](library/f1/tools-krita-gimp.md),
   [Scribus](library/f1/tools-scribus.md),

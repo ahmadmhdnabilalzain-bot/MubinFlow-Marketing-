@@ -44,7 +44,7 @@ Topics: 73. Held: 73. Thin: 0. Missing: 0.
 - HELD: Seasonality and auction pressure (~frameworks/seasonality-auction.md,
   ~playbooks/peak-season-plan.md)
 - HELD: Peak-day command and pacing (~playbooks/peak-day-command.md,
-  ~frameworks/guaranteed-buy-pacing.md)
+  ~frameworks/risk-controls.md)
 - HELD: Cost per sale for a launch funnel
   (~playbooks/launch-funnel-cost-per-sale.md)
 - HELD: Small-account rules (~playbooks/small-account.md)
@@ -145,7 +145,7 @@ Topics: 73. Held: 73. Thin: 0. Missing: 0.
   Lacks: objectives, audiences and bidding per platform
   Filled by L1: `library/l1/short-video-and-b2b-platforms.md`.
 - HELD: YouTube and connected TV for performance
-  (platform-specs/ads/youtube-ctv.md). Lacks: reach and frequency planning,
+  (platform-specs/ads/youtube-ads.md). Lacks: reach and frequency planning,
   brand-lift reading Filled by M14: `library/m14/video-ctv-audio.md`
 - HELD: Creative as the main lever (~frameworks/creative-lever.md)
 - HELD: Creative testing programmes at volume (~frameworks/testing-roadmap.md,

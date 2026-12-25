@@ -861,7 +861,7 @@ For every task:
   - released: yes, by the client's own release
 - `website-design`: Website page design, built around the approved pictures
   - stage production; cadence once
-  - reviewed by: `quality-reviewer`, `cro-specialist`
+  - reviewed by: `quality-reviewer`
   - signed off by: `creative-director`
   - client approval: none
   - needs first: `website-visuals` (signed-off); `website-copy` (signed-off)

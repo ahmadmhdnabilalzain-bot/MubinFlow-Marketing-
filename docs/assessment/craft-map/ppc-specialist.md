@@ -6,7 +6,7 @@ Unit M2 (4gt, 4gw). Packs read: `ppc-specialist`, `ai-search`, `app-marketing`,
 `compliance`, `document-shapes`, `ecommerce`, `industry-playbooks`,
 `measurement`, `platform-specs`, `uae-market`, `uae-media-buying`.
 
-Topics: 82. Held: 79. Thin: 3. Missing: 0.
+Topics: 81. Held: 78. Thin: 3. Missing: 0.
 
 ## Sources the map is built from
 
@@ -75,8 +75,6 @@ missing is stated.
   `ppc-specialist/library/l2/display-and-remarketing.md`
 - Merchant Center, feeds and product data: **held**.
   `ppc-specialist/library/l2/merchant-center-feed.md`
-- App campaigns: **held**.
-  `ppc-specialist/library/l2/app-campaigns.md`
 - Local, call and lead-form assets: **held**.
   `ppc-specialist/library/l2/local-call-lead-assets.md`
 - Brand bidding and trademark policy: **held**.

@@ -351,16 +351,6 @@ Every volatile fact in this pack cites one of these.
 - supports: readability counts (sentence length, syllables) are
   measurements for English text, not verdicts; read for method only
 
-## S38
-- title: 3GPP TS 23.038, alphabets and language-specific information
-- publisher: 3GPP
-- url: https://www.3gpp.org/ftp/Specs/archive/23_series/23.038/
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: UCS-2 as the alphabet for Arabic text; the joined-message
-  figures are in TS 23.040
-
 ## S39
 - title: What is the effect of Unicode bidi controls in markup?
 - publisher: W3C Internationalization

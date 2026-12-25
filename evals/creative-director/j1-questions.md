@@ -71,13 +71,13 @@ animation re-renders everything. `library/j1/cgi-vfx-direction.md`.
 
 ### J17 (expert) What are the five components of positioning?
 Competitive alternatives, unique attributes, value, target customer,
-market category (category last). `library/j1/positioning-and-platform.md`
+market category (category last). `library/j1/positioning.md`
 [S7712][S7713].
 
 ### J18 What is the swap test?
 Put a rival's name into the position; if it still reads true it is a
 category claim, not a position.
-`library/j1/positioning-and-platform.md`.
+`library/j1/positioning.md`.
 
 ### J19 (expert) What is the reverse test, and what does a pass look like?
 If the opposite is also a credible position, it is not an insight or
@@ -138,7 +138,7 @@ frame is slow. `library/j1/motion-direction.md`.
 
 ### J34 (selection) A challenger with one strong attribute for a clear group.
 Niche or best-for frame. A leader frame fails the evidence test; a new
-category costs a long teaching job. `library/j1/positioning-and-platform.md`.
+category costs a long teaching job. `library/j1/positioning.md`.
 
 ### J37 (selection) New category, unknown habits, six weeks.
 Interviews plus a short diary; a survey only bounds what you already

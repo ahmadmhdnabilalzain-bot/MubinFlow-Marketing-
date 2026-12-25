@@ -2,7 +2,7 @@
 
 Read when a client wants a new product, service, bundle or offer and
 no one has yet said what customers would say about it. For the job
-steps use the [product concept playbook](../playbooks/product-concept.md).
+steps are below.
 
 ## When to use, and when not
 
