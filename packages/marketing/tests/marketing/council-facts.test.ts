@@ -9,7 +9,6 @@ import {
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_COUNCIL_PREFACE as PREFACE,
-  MARKETING_COUNCIL_TASK_MAX as TASK_MAX,
   marketingCouncilQuestionAt as questionAt,
 } from "../../src/marketing";
 import {
@@ -38,6 +37,8 @@ const text = (edit: (c: Record<string, unknown>) => void) => {
 const read = (t: string, i = input) =>
   readConcepts(t, (c) => fillFacts(c, i, kept))[0]!;
 
+/** What the council's prompts aim to fit in. */
+const TASK_MAX = 2000;
 describe("am-12: the palette is exactly the kept colours", () => {
   it("adds a kept colour the draft left out, drops the extras", () => {
     const d = read(text((c) => { c["palette"] = ["112233", "0A0A0A"]; }));

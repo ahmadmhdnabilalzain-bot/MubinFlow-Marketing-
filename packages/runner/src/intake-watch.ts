@@ -2,7 +2,6 @@
 // talk and the reply about to be sent, by meaning, and says whether it
 // may go. One short run with one tool and no reading of packs, so the
 // client waits as little as possible.
-import { quietWatch } from "./quiet";
 import { z } from "zod";
 import type { MarketingWatch } from "@payroll/marketing/marketing";
 import type { IntakeAgentsConfig, IntakeAgentStats } from "./intake-agents";
@@ -95,38 +94,34 @@ function reading<T extends z.infer<typeof Reading>,
   what: string, shape: z.ZodType<T>) {
   return async (input: I) => {
     let got: unknown;
-    const ctl = new AbortController();
-    const quiet = quietWatch(cfg.limits, () => ctl.abort());
     stats.calls += 1;
-    try {
-      const end = await cfg.session.run({ system: rules,
-        first: asData(what, JSON.stringify(input, null, 1)),
-        // a seat with no agent of its own
-        model: SONNET, native: [], limits: cfg.limits,
-        signal: ctl.signal, emit: () => quiet.heard(),
-        tools: [{ name: "reading", description: "Your judgement of the "
-          + "reply. Call it once.", inputSchema: { type: "object",
-          required: Object.keys((shape as unknown as z.ZodObject).shape),
-          properties: {
-            ok: { type: "boolean" }, lost: { type: "boolean" },
-            reason: { type: "string" },
-            ...(shape === (Spoken as unknown)
-              ? { words: { type: "string" } } : {}) } } }],
-        dispatch: async (name, x) => {
-          if (name === "reading") got ??= x;
-          return { text: "Received.", images: [] };
-        } });
-      stats.costMicros += end.costMicros;
-      stats.turns += end.turns;
-      stats.perCall.push({ agent: "watch", costMicros: end.costMicros,
-        turns: end.turns, ...end.usage });
-      const p = shape.safeParse(got);
-      if (!p.success) {
-        stats.failed += 1;
-        throw new Error(`the watcher gave no reading (${end.reason}${
-          end.error ? `: ${end.error}` : ""})`);
-      }
-      return p.data;
-    } finally { quiet.done(); }
+    const end = await cfg.session.run({ system: rules,
+      first: asData(what, JSON.stringify(input, null, 1)),
+      // a seat with no agent of its own
+      model: SONNET, native: [], limits: cfg.limits,
+      signal: new AbortController().signal, emit: () => {},
+      tools: [{ name: "reading", description: "Your judgement of the "
+        + "reply. Call it once.", inputSchema: { type: "object",
+        required: Object.keys((shape as unknown as z.ZodObject).shape),
+        properties: {
+          ok: { type: "boolean" }, lost: { type: "boolean" },
+          reason: { type: "string" },
+          ...(shape === (Spoken as unknown)
+            ? { words: { type: "string" } } : {}) } } }],
+      dispatch: async (name, x) => {
+        if (name === "reading") got ??= x;
+        return { text: "Received.", images: [] };
+      } });
+    stats.costMicros += end.costMicros;
+    stats.turns += end.turns;
+    stats.perCall.push({ agent: "watch", costMicros: end.costMicros,
+      turns: end.turns, ...end.usage });
+    const p = shape.safeParse(got);
+    if (!p.success) {
+      stats.failed += 1;
+      throw new Error(`the watcher gave no reading (${end.reason}${
+        end.error ? `: ${end.error}` : ""})`);
+    }
+    return p.data;
   };
 }

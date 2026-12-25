@@ -14,7 +14,6 @@ import type {
 import { marketingDistinctFiles } from "@payroll/marketing/marketing";
 import { priced } from "./model-cost";
 import { longRead } from "./long-read";
-import { quietWatch } from "./quiet";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
@@ -168,79 +167,75 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   const packs = new PackAccess(agent.packs, agent.body);
   const know = new Knowledge(cfg.root, agent.packs, agent.body);
   let got: unknown;
-  const ctl = new AbortController();
-  const quiet = quietWatch(cfg.limits, () => ctl.abort());
   stats.calls += 1;
   const long = longRead(first);
-  try {
-    const end = await cfg.session.run({
-      system: `${buildSystemPrompt(agent)}\n${rules}`, first: long.first,
-      model: agent.model, tools: [...READ, ...long.tools,
-        ...(extra?.tools ?? []), tool],
-      ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
-        : {}),
-      native: extra?.native ?? [],
-      limits: { ...cfg.limits,
-        maxCostMicros: priced(agent.model, cfg.limits.maxCostMicros) },
-      signal: ctl.signal,
-      emit: (e) => { quiet.heard(); extra?.emit?.(e); },
-      dispatch: (name, input) => quiet.during(async ():
-      Promise<ToolReply> => {
-        const i = (input ?? {}) as Record<string, string>;
-        if (name === "read_rest" && long.parts > 0) {
-          const text = long.read(Number(i["part"]));
-          return { text: text === undefined ? "There is no such part."
-            : asData(name, text), images: [] };
+  const end = await cfg.session.run({
+    system: `${buildSystemPrompt(agent)}\n${rules}`, first: long.first,
+    model: agent.model, tools: [...READ, ...long.tools,
+      ...(extra?.tools ?? []), tool],
+    ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
+      : {}),
+    native: extra?.native ?? [],
+    limits: { ...cfg.limits,
+      maxCostMicros: priced(agent.model, cfg.limits.maxCostMicros) },
+    signal: new AbortController().signal,
+    emit: (e) => extra?.emit?.(e),
+    dispatch: async (name, input):
+    Promise<ToolReply> => {
+      const i = (input ?? {}) as Record<string, string>;
+      if (name === "read_rest" && long.parts > 0) {
+        const text = long.read(Number(i["part"]));
+        return { text: text === undefined ? "There is no such part."
+          : asData(name, text), images: [] };
+      }
+      if (name === tool.name) {
+        const owed = long.unread();
+        if (owed !== undefined) {
+          return { text: `First read part ${owed} with read_rest, and `
+            + "every part after it.", images: [] };
         }
-        if (name === tool.name) {
-          const owed = long.unread();
-          if (owed !== undefined) {
-            return { text: `First read part ${owed} with read_rest, and `
-              + "every part after it.", images: [] };
-          }
-          if (got !== undefined) return { text: "Already received.",
-            images: [] };
-          got = input;
-          return { text: "Received.", images: [] };
-        }
-        const own = await extra?.call(name, input);
-        if (own !== undefined) {
-          return typeof own === "string"
-            ? { text: asData(name, own), images: [] }
-            : { ...own, text: asData(name, own.text) };
-        }
-        try {
-          const text = name === "read" ? packs.read(String(i["path"]))
-            : name === "knowledge_search"
-              ? know.search(String(i["query"]))
-              : name === "grep"
-                ? packs.grep(String(i["pattern"])).join("\n") : "refused";
-          return { text: asData(name, text), images: [] };
-        } catch (e) {
-          return { text: asData(name, e instanceof Error ? e.message
-            : "refused"), images: [] };
-        }
-      }) });
-    stats.costMicros += end.costMicros;
-    stats.turns += end.turns;
-    stats.maxCallMicros = Math.max(stats.maxCallMicros, end.costMicros);
-    stats.perCall.push({ agent: id, costMicros: end.costMicros,
-      turns: end.turns, ...end.usage });
-    for (const f of packs.filesRead()) stats.packFilesRead.add(f);
-    for (const f of know.filesHit()) stats.knowledgeHits.add(f);
-    if (got === undefined) {
-      stats.failed += 1;
-      return { error: `no answer (${end.reason}${end.error
-        ? `: ${end.error}` : ""})` };
-    }
-    const p = shape.safeParse(got);
-    if (!p.success) {
-      stats.failed += 1;
-      return { error: `not the asked shape: ${p.error.issues.slice(0, 3)
-        .map((x) => `${x.path.join(".")} ${x.message}`).join("; ")}` };
-    }
-    return { value: p.data };
-  } finally { quiet.done(); }
+        if (got !== undefined) return { text: "Already received.",
+          images: [] };
+        got = input;
+        return { text: "Received.", images: [] };
+      }
+      const own = await extra?.call(name, input);
+      if (own !== undefined) {
+        return typeof own === "string"
+          ? { text: asData(name, own), images: [] }
+          : { ...own, text: asData(name, own.text) };
+      }
+      try {
+        const text = name === "read" ? packs.read(String(i["path"]))
+          : name === "knowledge_search"
+            ? know.search(String(i["query"]))
+            : name === "grep"
+              ? packs.grep(String(i["pattern"])).join("\n") : "refused";
+        return { text: asData(name, text), images: [] };
+      } catch (e) {
+        return { text: asData(name, e instanceof Error ? e.message
+          : "refused"), images: [] };
+      }
+    } });
+  stats.costMicros += end.costMicros;
+  stats.turns += end.turns;
+  stats.maxCallMicros = Math.max(stats.maxCallMicros, end.costMicros);
+  stats.perCall.push({ agent: id, costMicros: end.costMicros,
+    turns: end.turns, ...end.usage });
+  for (const f of packs.filesRead()) stats.packFilesRead.add(f);
+  for (const f of know.filesHit()) stats.knowledgeHits.add(f);
+  if (got === undefined) {
+    stats.failed += 1;
+    return { error: `no answer (${end.reason}${end.error
+      ? `: ${end.error}` : ""})` };
+  }
+  const p = shape.safeParse(got);
+  if (!p.success) {
+    stats.failed += 1;
+    return { error: `not the asked shape: ${p.error.issues.slice(0, 3)
+      .map((x) => `${x.path.join(".")} ${x.message}`).join("; ")}` };
+  }
+  return { value: p.data };
 }
 
 /** One run of an agent that hands back one answer, for the units that

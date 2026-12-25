@@ -3,7 +3,7 @@
 // as data, with their ids, in at most 1,000 characters. Each one shown
 // is counted.
 import {
-  MARKETING_LESSON_BLOCK_CHARS, type MarketingLesson,
+  type MarketingLesson,
 } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import {
@@ -19,18 +19,14 @@ const line = (l: MarketingLesson, clash: readonly string[] = []) =>
   + (clash.length === 0 ? "" : `; conflicts with ${clash.map((c) =>
     c.slice(0, 8)).join(", ")}`) + ")";
 
-/** The block for the lessons given, and the ones that fit in it: a
- * lesson that would pass the bound is left out, never cut. */
+/** The block for the lessons given: every one of them. */
 export function marketingLessonBlock(lessons: readonly MarketingLesson[]):
   { text: string; shown: MarketingLesson[] } {
   const shown: MarketingLesson[] = [];
   let text = HEAD;
   const clash = marketingLessonConflicts(lessons);
   for (const l of lessons) {
-    const next = text + (shown.length === 0 ? "" : "; ")
-      + line(l, clash.get(l.id)) + ".";
-    if (next.length > MARKETING_LESSON_BLOCK_CHARS) continue;
-    text = next.slice(0, -1);
+    text += (shown.length === 0 ? "" : "; ") + line(l, clash.get(l.id));
     shown.push(l);
   }
   return shown.length === 0 ? { text: "", shown }
