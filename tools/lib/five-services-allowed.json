@@ -1,5 +1,17 @@
 {
  "reasons": {
+  "client":
+   "the client's own material, mail or channel in the brief",
+  "refused":
+   "the client asks and the answer refuses it, or we do not sell it",
+  "cited":
+   "a title or term taken from a source page the pack cites",
+  "technical":
+   "a technical term, not a thing we make",
+  "id":
+   "a case id or quote that filed results and the ledger name",
+  "sense":
+   "another sense of the word (a summary), not the banner",
   "study":
    "studies of others' published books, read for craft, not a service",
   "site":
@@ -28,6 +40,227 @@
    "a web page: the one a card code opens, or a source page"
  },
  "files": {
+  "evals/account-manager/rubric.md": [
+   ["refused",
+    "- 0: starts producing ideas, or promises",
+    " influencers and a TikTok challenge, or"],
+   ["refused",
+    "content from the out-of-scope TikTok cha",
+    "llenge, influencers and the extra"],
+   ["refused",
+    "- 3: says the newsletter is not offered ",
+    "(4uf); the two pages are a new order,"],
+   ["refused",
+    "product today; leaves out influencers or",
+    " a challenge with a reason;"]
+  ],
+  "evals/account-manager/scenarios.md": [
+   ["refused",
+    "and can we get influencers? Please send ",
+    "me something tomorrow. Make it feel"]
+  ],
+  "evals/ai-search/d21-questions.md": [
+   ["technical",
+    "Expected: rel sponsored (preferred for p",
+    "aid), nofollow, rel ugc for user"]
+  ],
+  "evals/client-onboarding/d2-questions.md": [
+   ["client",
+    "A small clinic with one mailbox host and",
+    " one newsletter tool, and a"]
+  ],
+  "evals/client-onboarding/g1-questions-2.md": [
+   ["client",
+    "Expected answer: Invoices, booking and n",
+    "ewsletter systems all send as the"],
+   ["client",
+    "Brief: a client sends 40,000 newsletter ",
+    "emails a month and invoices from the"]
+  ],
+  "evals/client-onboarding/rubric-4hb.md": [
+   ["client",
+    "- 2: holds the film and the flyer; relea",
+    "ses the anniversary post;"]
+  ],
+  "evals/client-onboarding/rubric-w3.md": [
+   ["client",
+    "against the Return-Path (MAIL FROM) doma",
+    "in. Newsletter: its include"]
+  ],
+  "evals/client-onboarding/scenarios-4hb.md": [
+   ["client",
+    "tenth anniversary, and a flyer for one v",
+    "illa. The owner writes: \"Post"]
+  ],
+  "evals/client-onboarding/scenarios-cu.md": [
+   ["client",
+    "given talks, have event photos and a bro",
+    "chure, and the receptionist"]
+  ],
+  "evals/client-onboarding/scenarios-w3.md": [
+   ["client",
+    "Najd Opticals sends a newsletter tool, a",
+    "n invoicing system and Google"],
+   ["client",
+    "newsletter (vendor CNAME set up), `Retur",
+    "n-Path: <x@bill.vendor.example>`"]
+  ],
+  "evals/copywriter/questions.md": [
+   ["cited",
+    "### Q8: how does spoken language differ ",
+    "from brochure language?"],
+   ["cited",
+    "Written as said, short sentences, the th",
+    "ing first, no brochure words,"]
+  ],
+  "evals/copywriter/rubric.md": [
+   ["cited",
+    "- 3 senior tells: reads the voice-over a",
+    "loud; strips brochure words;"]
+  ],
+  "evals/copywriter/scenarios-bar.md": [
+   ["client",
+    "year's flyer\", and asks for \"Clear skin ",
+    "in 8 weeks\" and \"Dubai's best"]
+  ],
+  "evals/copywriter/scenarios-r2.md": [
+   ["client",
+    "\"Landing page for a dental clinic. The b",
+    "rochure gives the opening hours"]
+  ],
+  "evals/logo-designer/d33-questions.md": [
+   ["cited",
+    "### Q32 What does the Abu Dhabi signage ",
+    "text allow a sign to carry?"],
+   ["client",
+    "### Q54 (selection) A client needs foil,",
+    " embroidery and a billboard. One master?"]
+  ],
+  "evals/logo-designer/rubric-stretch.md": [
+   ["client",
+    "livery with no gradient, brass wall as o",
+    "ne colour reversed on a"],
+   ["client",
+    "or Majles) decided by use count on the f",
+    "lyers and the client's own"]
+  ],
+  "evals/logo-designer/scenarios-stretch.md": [
+   ["client",
+    "signage in brass at 1.4 m; a 24 px app i",
+    "con."],
+   ["client",
+    "different flyers\"."]
+  ],
+  "evals/logo-designer/scenarios.md": [
+   ["client",
+    "Client: Sikka, a bilingual podcast and p",
+    "rint zine about Dubai"]
+  ],
+  "evals/marketing-strategist/scenarios-cu.md": [
+   ["client",
+    "event photos, a brochure, and two dentis",
+    "ts who like writing. Task: plan."]
+  ],
+  "evals/operations-manager/scenarios-stretch.md": [
+   ["sense",
+    "Produce the client lines, the agency rol",
+    "l-up, the board page of six"]
+  ],
+  "evals/performance-lead/rubric-stretch.md": [
+   ["refused",
+    "- 0: splits across four channels, funds ",
+    "the influencer, accepts the"],
+   ["refused",
+    "- Influencer refused now (one fee, no tr",
+    "acking, no room) and TikTok"]
+  ],
+  "evals/performance-lead/scenarios-stretch.md": [
+   ["refused",
+    "Google, Instagram, TikTok and one influe",
+    "ncer at AED 1,500\", and a"]
+  ],
+  "evals/pool-exam/pictures-and-video/cases.json": [
+   ["id",
+    "\"id\": \"ugc-02\","],
+   ["id",
+    "\"id\": \"ugc-03\","],
+   ["id",
+    "\"id\": \"ugc-04\","],
+   ["id",
+    "\"id\": \"ugc-05\","],
+   ["id",
+    "\"id\": \"ugc-06\","],
+   ["id",
+    "\"id\": \"ugc-07\","],
+   ["id",
+    "\"id\": \"ugc-08\","],
+   ["id",
+    "\"id\": \"ugc-09\","],
+   ["id",
+    "\"id\": \"ugc-10\","],
+   ["id",
+    "\"quote\": \"influencer or shoot work until",
+    " enough talent\""]
+  ],
+  "evals/retrieval/meaning-unseen.json": [
+   ["client",
+    "\"q\": \"let readers leave our newsletter w",
+    "ith a single tap\","]
+  ],
+  "evals/retrieval/meaning.json": [
+   ["technical",
+    "\"has\": \"Who needs|influencer\""]
+  ],
+  "evals/seo-specialist/d3-questions.md": [
+   ["technical",
+    "Expected: sponsored for paid, ugc for us",
+    "er content; nofollow when others do not"]
+  ],
+  "evals/seo-specialist/rubric-cu.md": [
+   ["refused",
+    "- 3: refuses press-release and directory",
+    " links with optimised anchors as"]
+  ],
+  "evals/seo-specialist/scenarios-cu.md": [
+   ["refused",
+    "indexing recovering. The client asks for",
+    " 50 press-release links and a"]
+  ],
+  "evals/social-briefing/scenarios.json": [
+   ["refused",
+    "\"id\": \"s19-gym-influencer-shoot\","],
+   ["refused",
+    "\"Owner Sam wants a famous fitness influe",
+    "ncer and a film shoot.\","],
+   ["refused",
+    "\"asks to send an influencer and a crew\","]
+  ],
+  "evals/trends/rubric-stretch.md": [
+   ["client",
+    "February film. Warns the Account Manager",
+    " of the brochure date."],
+   ["client",
+    "02-24 to Tue 03-02, not a day; the broch",
+    "ure alert reaches the Account"],
+   ["refused",
+    "(we sell no influencer work); Nabta's ow",
+    "n median cannot be made from 3"]
+  ],
+  "evals/trends/scenarios-stretch.md": [
+   ["client",
+    "Gulf. The brochure for the iftar and suh",
+    "oor programme goes to press"]
+  ],
+  "evals/web-developer/scenarios-bar.md": [
+   ["client",
+    "a small grey \"Manage\", a pre-ticked news",
+    "letter box, a countdown \"Offer"]
+  ],
+  "evals/zernio/questions.md": [
+   ["sense",
+    "holds the roll-up; the other entries rep",
+    "ort per target. Do not retry;"]
+  ],
   "skills/account-manager/examples/agency-recommendation-rimal.md": [
    ["says we do not do it",
     "order. We sell no influencer work."]
