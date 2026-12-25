@@ -11,7 +11,7 @@ import { signedIntake } from './lib/intake-testkit.mjs';
 import { holdProblems } from './lib/order-holds.mjs';
 import { confirmReadBack, factsOf, recordReadBack }
   from './lib/read-back.mjs';
-import { pageOf } from './lib/readback-testkit.mjs';
+import { pageOf, TALKS } from './lib/readback-testkit.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'read-back-default-'));
 const isWord = (t) => String(t).trim().toLowerCase() === 'confirmed';
@@ -25,7 +25,8 @@ const opened = (name, extra = {}) => {
 /** The stub translator's answer, recorded as the seat's. */
 const restated = (order) => {
   const facts = factsOf(order);
-  return recordReadBack(order, { summary: pageOf(facts), facts }).order;
+  return recordReadBack(order, { summary: pageOf(facts), facts },
+    { talks: TALKS }).order;
 };
 const held = (o, step = 'business-read') => holdProblems(o, step);
 
@@ -55,7 +56,7 @@ test('a planted bypass is caught: no flag, forged record, stale brief',
     const { readBackRequired: _f, ...noFlag } = order;
     assert.match(held(noFlag)[0], /no read-back/, 'the flag is removed');
     const forged = { ...order, readBack: { status: 'confirmed',
-      factsHash: 'deadbeef', facts: factsOf(order) } };
+      factsHash: 'deadbeef', facts: factsOf(order), talks: TALKS } };
     assert.match(held(forged)[0], /changed since the client confirmed/);
     const mine = { ...order, readBack: { ...restated(order).readBack,
       status: 'confirmed' } };

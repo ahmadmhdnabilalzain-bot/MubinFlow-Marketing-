@@ -21,14 +21,17 @@ export function pageOf(facts) {
   ar: `${AR} ${hex}.` };
 }
 
+/** The confirmed talk the stand-in's page carries. */
+export const TALKS = [{ id: 'read-back/stand-in', asker: 'account-manager',
+  to: 'strategist', state: 'confirmed' }];
+
 /** The order file's read-back made and confirmed with the client's
  * typed word; the order is written back. Returns the order. */
 export function confirmedReadBack(file, typed = 'Confirmed') {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   const facts = factsOf(order);
   const r = recordReadBack(order, { summary: pageOf(facts), facts },
-    { now: '2026-12-18T09:00:00+04:00', talks: [{ id: 'read-back/stand-in',
-      asker: 'account-manager', to: 'strategist', state: 'confirmed' }] });
+    { now: '2026-12-18T09:00:00+04:00', talks: TALKS });
   const done = confirmReadBack(r.order, typed, order.client, isWord);
   if (done.problems) throw new Error(done.problems.join('; '));
   fs.writeFileSync(file, JSON.stringify(done.order, null, 2));
