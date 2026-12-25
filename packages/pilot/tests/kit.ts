@@ -12,6 +12,8 @@ import type { ModelSession } from "@payroll/marketing-runner";
 import { scriptOf } from
   "../../marketing/tests/marketing/services/m2a-kit";
 import { marketingFixture } from "@payroll/marketing/marketing";
+import { withUsed } from
+  "../../marketing/tests/marketing/services/used-kit";
 import type { Decisions } from "../src/decisions";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(
@@ -96,7 +98,7 @@ export function scripted(seen: MarketingTask[] = [],
   (t: MarketingTask) => ModelSession {
   return (t) => ({ run: async (r) => {
     seen.push(t);
-    for (const c of scriptOf(t).calls) {
+    for (const c of withUsed(t, scriptOf(t))!.calls) {
       // the sample rules send alone, which only a level 2 release may
       const doc = (c.input as { document?: { body?: {
         machineBoundaries?: { sendAlone: unknown[] } } } }).document;

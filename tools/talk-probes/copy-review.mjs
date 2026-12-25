@@ -1,5 +1,6 @@
 // Runs the real review (reviewPages) for the copy-review channel, its
 // record saved where the website-copy step's gate reads it.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

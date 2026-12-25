@@ -96,6 +96,13 @@ const answerTo = async (run, t, open) => (t.channel === 'approval-consult'
   : (await run.ask({ kind: 'answer', seat: t.to, asker: t.asker,
     artifact: run.artifact, question: open })).words);
 
+/** An open talk is answered by its answerer's own call; where that gives
+ * no words the talk is refused, and nothing is written for it. */
+export async function answerOpen(run, t) {
+  if (t?.state !== 'open') return;
+  await answered(run, t, await answerTo(run, t, t.turns.at(-1).text));
+}
+
 /** A doubt or a split view handed up: the opener asks the seat above. */
 export async function handUp(run, seat, up, why) {
   if (up === seat) return;

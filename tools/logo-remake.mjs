@@ -3,6 +3,7 @@
 // route, sheet and corrections, with no model call: the same files a
 // run made, with today's kit code. Used to check a finished run.
 //   node --import tsx tools/logo-remake.mjs <order-folder>
+import 'tsx';
 import './lib/logo-tsx.mjs';
 import fs from 'node:fs';
 import path from 'node:path';

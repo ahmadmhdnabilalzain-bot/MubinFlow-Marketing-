@@ -1,4 +1,5 @@
 // Runs the real seat door (claudeAsk) for the open-talk channel.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { openTalkWorld } from '../lib/open-talk-testkit.mjs';

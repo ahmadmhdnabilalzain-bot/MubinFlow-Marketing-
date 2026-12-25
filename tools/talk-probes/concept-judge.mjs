@@ -1,6 +1,7 @@
 // Runs the real `make website-concept` (concept-judge) through the tool
 // host with scripted seats: the director asks for changes, the maker
 // makes the document again, the director reads it again.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -1,6 +1,7 @@
 // Runs the real report step of the profile study (studyReport): the
 // video reader's sheets go to the analyst, who takes them in the report
 // call or has the reels watched again.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -33,7 +33,8 @@ export function hostServices(h: ProdHost, o: ServicesOptions = {}) {
     o.claude) });
   const classifier = marketingScriptedClassifier(() => undefined);
   const gate = o.gate ?? hostGate({ session: h.session,
-    model: h.config.vendors.model.name, store: h.ports.store });
+    model: h.config.vendors.model.name, store: h.ports.store,
+    now: () => new Date(h.time.ms()) });
   const s = marketingServices(h.ports, { settings: h.operator.read,
     caps: h.capabilities, tools: h.queue.tools,
     gate,

@@ -1,4 +1,5 @@
 // Runs the real choice of views for the screen-choice channel.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { chooseViews, choiceProblems } from '../lib/screen-choice.mjs';

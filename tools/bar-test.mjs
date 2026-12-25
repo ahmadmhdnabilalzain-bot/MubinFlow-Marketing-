@@ -1,6 +1,7 @@
 // The blind bar test's command line (LEDGER 4qn).
 //   node tools/bar-test.mjs dry --site <url> --vision <file>
 // prints the fresh prompt and a judge prompt with dummy sets: no call.
+import 'tsx';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { FRESH_SYSTEM, freshTask } from './lib/bar-fresh.mjs';

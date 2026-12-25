@@ -11,6 +11,8 @@ import type {
   MarketingIntakeSorter, MarketingSorterAnswer,
 } from "@payroll/marketing/marketing";
 import { cleanEnv } from "./env";
+import { heldStart }
+  from "../../../tools/lib/no-live-model.mjs";
 import { randomUUID } from "node:crypto";
 import { CACHE_ENV, claudeUnits, sdkSystem }
   from "../../../tools/lib/prompt-cache.mjs";
@@ -89,14 +91,16 @@ async function askOnce(model: string, exe: string | undefined,
   const home = mkdtempSync(path.join(tmpdir(), "sorter-home-"));
   let text = ""; let cost = 0; let units = claudeUnits({});
   try {
+    const env = cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
+      ...CACHE_ENV, ...PIN_ENV });
     const q = query({ prompt, options: { model,
       systemPrompt: sdkSystem(system), tools: [], maxTurns: 1,
       permissionMode: "dontAsk",
       settingSources: [], persistSession: false, skills: [], agents: {},
       cwd: home, settings: { disableBundledSkills: true },
-      env: cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
-        ...CACHE_ENV, ...PIN_ENV }),
-      ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
+      env,
+      ...(exe ? { pathToClaudeCodeExecutable: exe } : {}),
+      ...heldStart(exe, env) } });
     for await (const m of q) {
       const x = m as Record<string, any>;
       if (x["type"] === "result" && x["subtype"] === "success") {

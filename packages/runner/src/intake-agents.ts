@@ -68,7 +68,7 @@ const READ: SessionTool[] = [
 ];
 
 const Turn = z.object({
-  say: z.string().min(1),
+  say: z.string().min(1), words: z.string().optional(),
   floor: z.array(z.object({ field: z.string(), value: z.string() }))
     .optional(),
   brief: z.array(z.object({ heading: z.string(), text: z.string() }))
@@ -92,6 +92,7 @@ const Turn = z.object({
   secretSeen: z.boolean().optional(),
 });
 const Verdict = z.object({ enough: z.boolean(),
+  words: z.string().optional(),
   gaps: z.array(z.string()), later: z.array(z.string()).optional() });
 
 const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
@@ -100,7 +101,10 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
   + "brief, and whether the brief is ready for review. Call it once.",
   // `remember` is asked for every turn: left out, what they said is lost
   inputSchema: { type: "object", required: ["say", "remember"], properties: {
-    say: str, ...stagedReplyProps(st.service),
+    say: str, words: { type: "string", description: "Only when the "
+      + "reviewer's points are open: one sentence, to the reviewer, on "
+      + "what you changed for them. Never shown to the client." },
+    ...stagedReplyProps(st.service),
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
     sector: { type: "object", required: ["words", "id"], description:
@@ -129,8 +133,11 @@ const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "
   + "no, the gaps that block when no (at most 3), and what is only "
   + "nice to have (`later`). Call it once.", inputSchema: {
-  type: "object", required: ["enough", "gaps"], properties: {
-    enough: { type: "boolean" }, gaps: { type: "array", maxItems: 3,
+  type: "object", required: ["enough", "gaps", "words"], properties: {
+    enough: { type: "boolean" }, words: { type: "string", description:
+      "One sentence in your own words on this verdict; where earlier "
+      + "points of yours are listed as open, say how they stand." },
+    gaps: { type: "array", maxItems: 3,
       items: str }, later: { type: "array", items: str } } } };
 
 type Run<T> = { value?: T; error?: string };
