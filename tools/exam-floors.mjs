@@ -77,14 +77,16 @@ export function readReasons() {
 }
 
 async function write() {
-  const { section, parts } = await import('./lib/exam-floors-doc.mjs');
+  const { section, parts } = await import('./lib/floors-doc.mjs');
   const reasons = readReasons();
   const rows = lost(reasons);
   const bare = rows.flatMap((r) => r.gone.filter((g) => !g.why)
     .map((g) => `${r.file} ${g.id}`));
   if (bare.length) throw new Error(`no reason:\n${bare.join('\n')}`);
   const dir = 'docs/verification';
-  const made = parts(rows.map(section));
+  const made = parts(rows.map((r) => section(
+    `${r.file.replace(/^evals\/|\.md$/g, '')}: ${r.main} to ${r.now}`,
+    r.gone)));
   made.forEach((text, i) => fs.writeFileSync(
     `${dir}/exam-floors-${i + 1}.md`,
     `# Exam floors: questions gone, part ${i + 1}\n\n${text}`));

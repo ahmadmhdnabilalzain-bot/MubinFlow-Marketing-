@@ -1,5 +1,5 @@
-// The floors report: one section a file, questions grouped by reason.
-const wrap = (text, pad = '') => text.split(' ').reduce((lines, w) => {
+// The floors reports: one section each, entries grouped by reason.
+export const wrap = (text, pad = '') => text.split(' ').reduce((lines, w) => {
   const last = lines.at(-1);
   if (last !== undefined && `${last} ${w}`.length <= 78) {
     lines[lines.length - 1] = `${last} ${w}`;
@@ -7,13 +7,12 @@ const wrap = (text, pad = '') => text.split(' ').reduce((lines, w) => {
   return lines;
 }, []).join('\n');
 
-export function section({ file, main, now, gone }) {
+export function section(title, gone) {
   const by = new Map();
   for (const g of gone) by.set(g.why, [...(by.get(g.why) ?? []), g.id]);
   const rows = [...by].map(([w, ids]) => wrap(
     `- ${w}: ${ids.map((i) => i.replace(/:$/, '')).join(', ')}`, '  '));
-  const head = `## ${file.replace(/^evals\/|\.md$/g, '')}: ${main} to ${now}`;
-  return `${wrap(head.slice(3), '  ').replace(/^/, '## ')}\n\n`
+  return `${wrap(`## ${title}`, '  ')}\n\n`
     + `${rows.join('\n') || '- every question is still asked, moved'}\n`;
 }
 

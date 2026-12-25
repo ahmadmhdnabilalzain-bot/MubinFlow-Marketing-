@@ -1,0 +1,40 @@
+// The floors reports' totals are recomputed from the tree. Without main's
+// commit nothing can be checked, and the run says so.
+// Run: lab/w-services-landed/floors.txt
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { MAIN, lost, readReasons } from './exam-floors.mjs';
+import { gonePages } from './page-floors.mjs';
+
+const read = (f) => fs.readFileSync(`docs/verification/${f}`, 'utf8');
+const has = () => {
+  try {
+    execFileSync('git', ['cat-file', '-e', `${MAIN}^{commit}`],
+      { stdio: 'ignore' });
+    return true;
+  } catch { return false; }
+};
+const skip = has() ? false
+  : `NOT CHECKED: main commit ${MAIN} is not in this clone, so the floors `
+    + 'reports were not compared with the tree';
+if (skip) console.warn(skip);
+
+const stated = (text, label) =>
+  Number(text.match(new RegExp(`${label}:\\s+(\\d+)`))?.[1]);
+
+test('exam floors totals match the tree', { skip }, () => {
+  const rows = lost(readReasons());
+  const sum = (k) => rows.reduce((n, r) => n + k(r), 0);
+  const text = read('exam-floors.md');
+  assert.equal(stated(text, "under main's count"), rows.length);
+  assert.equal(stated(text, 'on main'), sum((r) => r.main));
+  assert.equal(stated(text, '; now'), sum((r) => r.now));
+  assert.equal(stated(text, 'word for word'), sum((r) => r.gone.length));
+});
+
+test('page floors total matches the tree', { skip }, () => {
+  assert.equal(stated(read('page-floors.md'), 'and not here'),
+    gonePages().length);
+});

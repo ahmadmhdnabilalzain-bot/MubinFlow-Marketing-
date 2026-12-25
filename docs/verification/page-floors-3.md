@@ -1,0 +1,191 @@
+# Pages gone by an owner order or moved, part 3
+
+## community-manager: 94
+
+- moved or merged: community/SKILL (89% alike): SKILL
+- moved or merged: community/checklists/community-rules-review (87% alike):
+  checklists/community-rules-review
+- moved or merged: community/checklists/engagement-log-review (89% alike):
+  checklists/engagement-log-review
+- moved or merged: community/checklists/moderation-action (95% alike):
+  checklists/moderation-action
+- moved or merged: community/checklists/reply-before-sending (93% alike):
+  checklists/reply-before-sending
+- moved or merged: community/examples/arabizi-refund-complaint (91% alike):
+  examples/arabizi-refund-complaint
+- moved or merged: community/examples/clinic-replies-sahra (100% alike):
+  examples/clinic-replies-sahra
+- moved or merged: community/examples/community-rules-daleel (67% alike):
+  examples/community-rules-daleel
+- moved or merged: community/examples/community-rules-rimal (64% alike):
+  examples/community-rules-rimal
+- moved or merged: community/examples/conflicting-orders-night-delivery (95%
+  alike): examples/conflicting-orders-night-delivery
+- moved or merged: community/examples/copied-post-surge-zahra (97% alike):
+  examples/copied-post-surge-zahra
+- moved or merged: community/examples/cover-budget-hibr (85% alike):
+  examples/cover-budget-hibr
+- moved or merged: community/examples/cover-hours-nadra-optics (78% alike):
+  examples/cover-hours-nadra-optics
+- moved or merged: community/examples/engagement-log-rimal (62% alike):
+  examples/engagement-log-rimal
+- moved or merged: community/examples/engagement-log-sahaab (62% alike):
+  examples/engagement-log-sahaab
+- moved or merged: community/examples/incident-run-sheet-rihla (86% alike):
+  examples/incident-run-sheet-rihla
+- moved or merged: community/examples/religion-error-post-nahla (74% alike):
+  examples/religion-error-post-nahla
+- moved or merged: community/examples/replies-worked-tharwa (97% alike):
+  examples/replies-worked-tharwa
+- moved or merged: community/examples/review-strike-dental (82% alike):
+  examples/review-strike-dental
+- moved or merged: community/examples/sample-hidden-comments-farha (95%
+  alike): examples/sample-hidden-comments-farha
+- moved or merged: community/frameworks/affected-families-script (92% alike):
+  frameworks/affected-families-script
+- moved or merged: community/frameworks/arabic-english-mixed (89% alike):
+  frameworks/arabic-english-mixed
+- moved or merged: community/frameworks/clinic-review-replies (100% alike):
+  frameworks/clinic-review-replies
+- moved or merged: community/frameworks/collab-and-live-comments (100% alike):
+  frameworks/collab-and-live-comments
+- moved or merged: community/frameworks/contact-hours-matrix-and-cover-gap
+  (65% alike): frameworks/contact-hours-matrix-and-cover-gap
+- moved or merged: community/frameworks/cover-budget-and-honest-figure (90%
+  alike): frameworks/cover-budget-and-honest-figure
+- moved or merged: community/frameworks/escalation-speed (65% alike):
+  frameworks/escalation-speed
+- moved or merged: community/frameworks/holding-lines (97% alike):
+  frameworks/holding-lines
+- moved or merged: community/frameworks/holding-statement (84% alike):
+  frameworks/holding-statement
+- moved or merged: community/frameworks/idempotency-and-retries (100% alike):
+  frameworks/idempotency-and-retries
+- moved or merged: community/frameworks/impersonators-and-fraud-accounts (92%
+  alike): frameworks/impersonators-and-fraud-accounts
+- moved or merged: community/frameworks/incident-conflicting-orders (98%
+  alike): frameworks/incident-conflicting-orders
+- moved or merged: community/frameworks/incident-run-sheet (86% alike):
+  frameworks/incident-run-sheet
+- moved or merged: community/frameworks/instagram-controls-and-spam-folder
+  (100% alike): frameworks/instagram-controls-and-spam-folder
+- moved or merged: community/frameworks/intent-classes (93% alike):
+  frameworks/intent-classes
+- moved or merged: community/frameworks/matters-of-law (93% alike):
+  frameworks/matters-of-law
+- moved or merged: community/frameworks/measuring-answers (94% alike):
+  frameworks/measuring-answers
+- moved or merged: community/frameworks/messaging-outside-the-window (95%
+  alike): frameworks/messaging-outside-the-window
+- moved or merged: community/frameworks/moderation-ladder (100% alike):
+  frameworks/moderation-ladder
+- moved or merged: community/frameworks/out-of-hours-and-night-cover (68%
+  alike): frameworks/out-of-hours-and-night-cover
+- moved or merged: community/frameworks/patient-enquiries-and-privacy (97%
+  alike): frameworks/patient-enquiries-and-privacy
+- moved or merged: community/frameworks/personal-data-in-a-crisis (98% alike):
+  frameworks/personal-data-in-a-crisis
+- moved or merged: community/frameworks/platform-reply-rules (96% alike):
+  frameworks/platform-reply-rules
+- moved or merged: community/frameworks/platform-report-steps (98% alike):
+  frameworks/platform-report-steps
+- moved or merged: community/frameworks/religion-and-our-own-error (74%
+  alike): frameworks/religion-and-our-own-error
+- moved or merged: community/frameworks/reply-faults (100% alike):
+  frameworks/reply-faults
+- moved or merged: community/frameworks/response-windows (72% alike):
+  frameworks/response-windows
+- moved or merged: community/frameworks/review-attacks-and-extortion (95%
+  alike): frameworks/review-attacks-and-extortion
+- moved or merged: community/frameworks/voice-by-brand (94% alike):
+  frameworks/voice-by-brand
+- moved or merged: community/library/j4/account-safety (84% alike):
+  library/j4/account-safety
+- moved or merged: community/library/j4/index (54% alike): library/j4/index
+- moved or merged: community/library/j5/answer-bank (95% alike):
+  library/j5/answer-bank
+- moved or merged: community/library/j5/code-and-report-comments (96% alike):
+  library/j5/code-and-report-comments
+- moved or merged: community/library/j5/comment-coding (97% alike):
+  library/j5/comment-coding
+- moved or merged: community/library/j5/gulf-dialect-guide (89% alike):
+  library/j5/gulf-dialect-guide
+- moved or merged: community/library/j5/inbox-suites-and-studios (73% alike):
+  library/j5/inbox-suites-and-studios
+- moved or merged: community/library/j5/index (72% alike): library/j5/index
+- moved or merged: community/library/j5/minors-in-community (93% alike):
+  library/j5/minors-in-community
+- moved or merged: community/library/j5/moderation-settings-by-platform (88%
+  alike): library/j5/moderation-settings-by-platform
+- moved or merged: community/library/j5/month-of-comments-hayat-clinic (100%
+  alike): library/j5/month-of-comments-hayat-clinic
+- moved or merged: community/library/j5/ramadan-rumour-tamar-bakery (91%
+  alike): library/j5/ramadan-rumour-tamar-bakery
+- moved or merged: community/library/j5/rumour-correction (100% alike):
+  library/j5/rumour-correction
+- moved or merged: community/library/j5/rumour-response (96% alike):
+  library/j5/rumour-response
+- moved or merged: community/library/j5/seasonal-moderation (87% alike):
+  library/j5/seasonal-moderation
+- moved or merged: community/library/j5/ticketing-routing (88% alike):
+  library/j5/ticketing-routing
+- moved or merged: community/library/j5/value-narrative-and-spot-checks (100%
+  alike): library/j5/value-narrative-and-spot-checks
+- moved or merged: community/library/m11/comment-section-tactics (89% alike):
+  library/m11/comment-section-tactics
+- moved or merged: community/library/m11/content-formats (82% alike):
+  library/m11/content-formats
+- moved or merged: community/library/m11/filter-lists-by-platform (87% alike):
+  library/m11/filter-lists-by-platform
+- moved or merged: community/library/m11/index (76% alike): library/m11/index
+- moved or merged: community/library/m11/posts-pins-and-starters (90% alike):
+  library/m11/posts-pins-and-starters
+- moved or merged: community/library/m11/worked-examples (100% alike):
+  library/m11/worked-examples
+- moved or merged: community/owner-terms (54% alike): owner-terms
+- moved or merged: community/playbooks/answer-questions (89% alike):
+  playbooks/answer-questions
+- moved or merged: community/playbooks/handle-complaints (91% alike):
+  playbooks/handle-complaints
+- moved or merged: community/playbooks/handle-praise-and-mentions (91% alike):
+  playbooks/handle-praise-and-mentions
+- moved or merged: community/playbooks/log-and-measure (97% alike):
+  playbooks/log-and-measure
+- moved or merged: community/playbooks/moderate-spam-and-abuse (100% alike):
+  playbooks/moderate-spam-and-abuse
+- moved or merged: community/playbooks/pass-a-matter-up (78% alike):
+  playbooks/pass-a-matter-up
+- moved or merged: community/playbooks/reply-to-reviews (98% alike):
+  playbooks/reply-to-reviews
+- moved or merged: community/playbooks/run-a-comment-crisis (92% alike):
+  playbooks/run-a-comment-crisis
+- moved or merged: community/playbooks/run-dm-funnels-and-shop-questions (79%
+  alike): playbooks/run-dm-funnels-and-shop-questions
+- moved or merged: community/playbooks/test-a-keyword-filter (100% alike):
+  playbooks/test-a-keyword-filter
+- moved or merged: community/playbooks/triage-the-shift (98% alike):
+  playbooks/triage-the-shift
+- moved or merged: community/playbooks/turn-comments-into-ideas (89% alike):
+  playbooks/turn-comments-into-ideas
+- moved or merged: community/playbooks/turn-messages-into-leads (92% alike):
+  playbooks/turn-messages-into-leads
+- moved or merged: community/playbooks/warm-up-and-follow-through (93% alike):
+  playbooks/warm-up-and-follow-through
+- moved or merged: community/playbooks/write-community-rules (82% alike):
+  playbooks/write-community-rules
+- moved or merged: community/playbooks/write-reply-sets-and-holding-line (93%
+  alike): playbooks/write-reply-sets-and-holding-line
+- moved or merged: community/sources (68% alike): sources
+- moved or merged: community/templates/community-rules (82% alike):
+  templates/community-rules
+- moved or merged: community/templates/engagement-log (90% alike):
+  templates/engagement-log
+- moved or merged: community/tools (96% alike): tools
+- moved or merged: community/uae (98% alike): uae
+
+## compliance: 3
+
+- 5di, service not sold: advice-only guides about work we do not sell
+  (3d69fc6b12): electronic-marketing-choosing, sms-sender-ids-and-opt-out
+- 5di, service not sold: media buying pack (8cf868438d):
+  outdoor-and-site-permits
