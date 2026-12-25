@@ -4,9 +4,10 @@
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const sig = (t) => (t.turns ?? []).map((x) => [x.by, x.kind, x.at, x.text]);
 
-/** For each turn of `talk`, the calls it was the next talk to record:
- * a call another talk recorded first is that talk's, counted once; the turns of the opening are null (the step's own). null
- * for the whole talk where its moves are not in the stream. */
+/** For each turn of `talk`, the calls it was the next talk to record (a
+ * call another talk recorded first is that talk's, counted once); the
+ * turns of the opening are null (the step's own). null for the whole talk
+ * where its moves are not in the stream. */
 export function callsByTurn(events, talk) {
   if (!talk) return null;
   const want = sig(talk);
