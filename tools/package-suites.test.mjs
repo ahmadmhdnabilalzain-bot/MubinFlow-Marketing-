@@ -106,3 +106,16 @@ test('every core suite has a job of its own, and none is left out', () => {
   assert.match(core, /CORE_SUITE: \$\{\{ matrix\.suite \}\}/);
   assert.match(core, /fail-fast: false/);
 });
+
+test('another commit can be run: its tree, this list-maker', () => {
+  assert.match(yml, /workflow_dispatch:\n {4}inputs:\n {6}ref:/);
+  assert.match(job, /ref: \$\{\{ inputs\.ref \|\| github\.sha \}\}/);
+  const copied = /for f in ([\s\S]*?); do/.exec(job)[1];
+  // everything the list-maker reads from its own folder is brought along
+  const maker = fs.readFileSync('tools/package-suites.mjs', 'utf8');
+  const reads = /(?:\.\/|tools\/)([\w-]+\.(?:mjs|json))/g;
+  for (const [, f] of maker.matchAll(reads)) {
+    assert.ok(copied.includes(f), f);
+  }
+  assert.ok(copied.includes('package-suites.mjs'));
+});

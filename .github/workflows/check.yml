@@ -3,6 +3,12 @@ on:
   pull_request:
   # by hand, for a pull request that GitHub cannot test-merge
   workflow_dispatch:
+    inputs:
+      ref:
+        description: >-
+          package-suites only: the commit whose packages are tested (empty:
+          the branch's own); for telling an older fault from a new one
+        type: string
   push:
     branches: [main]
 permissions:
@@ -170,6 +176,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ inputs.ref || github.sha }}
+      # another commit's code, this branch's list-maker: the list is read
+      # from the checked-out tree, so its own packages run
+      - if: inputs.ref != ''
+        uses: actions/checkout@v4
+        with:
+          path: .ci-tools
+          sparse-checkout: tools
+      - if: inputs.ref != ''
+        run: |
+          for f in package-suites.mjs package-suites-seconds.json \
+              test-core.mjs; do
+            cp ".ci-tools/tools/$f" "tools/$f"
+          done
+          rm -rf .ci-tools
       - uses: ./.github/actions/checks-setup
       - run: pnpm --filter @payroll/marketing-studio assets
       # image-score's tests run its Python ones too, with -I: the libraries
