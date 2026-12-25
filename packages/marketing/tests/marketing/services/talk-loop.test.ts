@@ -153,3 +153,48 @@ describe("escalation to an agent: the raiser confirms", () => {
     expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
   });
 });
+
+// The same through the orchestrator, the agents played by a script.
+async function walk(confirms: boolean) {
+  let asked = false;
+  const results: unknown[] = [];
+  const r = await m2aRig({ script: (t) => {
+    if (t.artifact === "consult") {
+      return { calls: [{ tool: "consult_answer", input: { client: CLIENT,
+        consult: t.key, answer: "Warm." } }] } as never;
+    }
+    if (t.todo.startsWith("You asked")) {
+      const talk = /Talk "([^"]+)"/.exec(t.todo)![1];
+      return { calls: confirms ? [{ tool: "talk_close", input: {
+        client: CLIENT, talk, settled: true, words: "Warm it is." } }]
+        : [] } as never;
+    }
+    if (asked) return { calls: [] } as never;
+    asked = true;
+    return { calls: [{ tool: "consult", input: { client: CLIENT,
+      to: t.agent === "copywriter" ? "marketing-strategist"
+        : "copywriter", question: Q } }] } as never;
+  } });
+  await (await import("./m2a-kit")).askAsClient(r,
+    "00000000-0000-4000-8000-0000000000a1");
+  const w = await r.make().runClient({ client: CLIENT,
+    period: "2026-12-01-31d" });
+  expect(w.ok).toBe(true);
+  const l = await r.ports.store.list(CLIENT, "consult");
+  results.push(...(l.ok ? l.records.map((x) => x.record.state) : []));
+  return { r, states: results,
+    hold: await marketingTalkHold(r.ports.store, CLIENT) };
+}
+
+describe("consult: through the orchestrator", () => {
+  it("ends confirmed and holds nothing", async () => {
+    const w = await walk(true);
+    expect(w.states).toEqual(["confirmed"]);
+    expect(w.hold).toBeNull();
+  });
+  it("withheld, stays answered and holds delivery", async () => {
+    const w = await walk(false);
+    expect(w.states).toEqual(["answered"]);
+    expect(w.hold).toContain("waits for");
+  });
+});
