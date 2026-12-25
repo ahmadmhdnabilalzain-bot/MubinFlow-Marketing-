@@ -9,6 +9,7 @@ import path from 'node:path';
 import { argsOf, COVERED, MINUTES, PARTS, measured, shardsOf, units,
   uncovered }
   from './package-suites.mjs';
+import { SUITES } from './test-core.mjs';
 
 const yml = fs.readFileSync('.github/workflows/check.yml', 'utf8');
 const job = yml.split(/^ {2}package-suites:\n/m)[1]
@@ -95,4 +96,13 @@ test('a slow package mirror is tried again, never given more time', () => {
   assert.match(setup, /for try in 1 2 3; do/);
   assert.match(setup, /timeout 150 apt-get install -y --download-only/);
   assert.equal(LIMIT, 25);
+});
+
+test('every core suite has a job of its own, and none is left out', () => {
+  const core = yml.split(/^ {2}package-tests:\n/m)[1]
+    .split(/^ {2}[\w-]+:\n/m)[0];
+  const named = /suite: \[([\w, -]+)\]/.exec(core)[1].split(', ');
+  assert.deepEqual(named.map((n) => `@payroll/${n}`), SUITES);
+  assert.match(core, /CORE_SUITE: \$\{\{ matrix\.suite \}\}/);
+  assert.match(core, /fail-fast: false/);
 });

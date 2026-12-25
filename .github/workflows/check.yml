@@ -123,8 +123,13 @@ jobs:
             search-index --latest=false --title "Meaning index" --notes "Built."
           gh release upload search-index .cache/kept/*.tar.gz --clobber
   package-tests:
+    # one core suite a job (tools/test-core.mjs holds the list)
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [contract, engine, marketing, marketing-road]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -146,6 +151,8 @@ jobs:
           echo "MARKETING_STUDIO_CHROMIUM=$at" >> "$GITHUB_ENV"
       - run: pnpm --filter @payroll/marketing-studio assets
       - run: npm run test:core
+        env:
+          CORE_SUITE: ${{ matrix.suite }}
   # every package's own tests but test-core's and the studio's, dealt
   # into shards of even time by tools/package-suites.mjs
   package-suites:
