@@ -10,7 +10,6 @@ import { ruledStop } from './judge-talk.mjs';
 import { spoken } from './seat-words.mjs';
 import { HAD, RULING, sent, taken, VERDICT, whole }
   from './talk-road.mjs';
-import { dataOf } from './talk-say.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { settle, unsettled } from './talks.mjs';
 
@@ -115,13 +114,9 @@ function ruledRemake(ctx, make, seats, to) {
  * with. */
 function above(make, to, lacking) {
   const rule = async (t) => {
-    // the brief, the client's own words and the work (the channel's seen)
-    const shown = t.seen ? `\n\n--- shown to you ---\n${dataOf({
-      brief: t.seen.brief, clientWords: t.seen.client ?? 'none on file',
-      work: t.seen.work })}` : '';
     const got = await whole(to.ask(t.ruler, 'rule'), RULING, ruling(t.ruler,
       `${TALK_FORM.rule}${RULED}${make.left() ? ONCE_MORE : NONE}\n\n`
-      + `--- the talk ---\n${said(t)}${shown}`),
+      + `--- the work ---\n${make.sheet()}\n\n--- the talk ---\n${said(t)}`),
     { from: 'manager', to: 'maker' });
     if (!got.message) {
       lacking.push(...got.holes);
@@ -161,7 +156,6 @@ export async function madeTalk(ctx, faults, make, seats) {
     return await settle(talks, { id, channel: 'make-judge',
       opener: to.reviewer, answerer: to.maker, about, read: to.verdict,
       again: rounds(make, to), ...above(make, to, lacking),
-      seen: () => ({ brief: ctx.job.task, work: make.sheet() }),
       save: seats.save, act: ruledRemake(ctx, make, seats, to) });
   } catch (e) {
     if (lacking.length) {

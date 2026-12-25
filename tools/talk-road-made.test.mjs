@@ -116,3 +116,10 @@ test('a ruling that is never whole files why the thing waits', async () => {
   assert.match(w.held.at(-1), /no whole ruling: Sent back\./);
   assert.equal(w.made(), 2);
 });
+
+test('the manager is shown the work and the whole talk', async () => {
+  const w = world();
+  await run(w);
+  const ruled = w.log.find((x) => x.step === 'rule').task;
+  assert.match(ruled, /--- the work ---\nsheet[\s\S]*--- the talk ---/);
+});
