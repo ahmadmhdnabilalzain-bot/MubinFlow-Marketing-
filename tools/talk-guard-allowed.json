@@ -9,6 +9,31 @@
   "line": "again: (words, x) => (hold ? null : seatCall(c, h.maker,",
   "reason": "The turn is the maker's reply; the literal is its instruction."
  },
+ {
+  "file": "tools/lib/open-talk.mjs",
+  "line": "await settle(list, { ...spec(t, talk), save });",
+  "reason": "settle() carries the ruling out itself, by act or again."
+ },
+ {
+  "file": "tools/lib/open-talk.mjs",
+  "line": "again: (words, x) => colleague(t, x.to,",
+  "reason": "The reply is the turn; the literal instructs."
+ },
+ {
+  "file": "tools/lib/read-back-talk.mjs",
+  "line": "await seatTalk(state.talks, { id: `read-back/${io.key}`,",
+  "reason": "settle() carries the ruling out itself, by act or again."
+ },
+ {
+  "file": "tools/lib/site-arabic-confirm.mjs",
+  "line": "await settle(kept.talks, talkOf({ ctx, f, kept, save, key, first,",
+  "reason": "settle() carries the ruling out itself, by act or again."
+ },
+ {
+  "file": "tools/lib/site-arabic-confirm.mjs",
+  "line": "again: (_open, t) => mend(run, t),",
+  "reason": "The turn is the seat's mended lines."
+ },
   { "file": "tools/lib/app-look/apply.mjs", "line": "talks: [],",
     "reason": "a new restore record; the applied record keeps its talks" },
   { "file": "tools/lib/app-look/order.mjs",

@@ -9,12 +9,12 @@ import path from 'node:path';
 import { cardRefs } from './card-preview.mjs';
 import { briefOf, cropOf, recordFaults, recordPath, writePrompt,
 } from './card-prompt-write.mjs';
-import { parseRead, readFaults, readerTask, smallOf, SYSTEM }
+import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
   from './card-preview-read.mjs';
 import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
 import { talkCard } from './card-preview-talk.mjs';
-import { best, bought, paidOf, TRIES } from './card-preview-paid.mjs';
+import { best, bought, heldOf, paidOf, TRIES } from './card-preview-paid.mjs';
 import { talksAt } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
 
@@ -99,8 +99,10 @@ async function readEntry(card, k, d, paid, entry) {
   const read = await readPicture(card, k, d, smallOf(png));
   if (read === null) throw stop(['the reader gave no readable answer']);
   k.lines = read.lines;
-  Object.assign(entry, { said: k.said,
-    faults: readFaults(read, card, k.facts, k.ids) });
+  const faults = readFaults(read, card, k.facts, k.ids);
+  const judged = new Set(judgedFaults(read, k.ids));
+  Object.assign(entry, { said: k.said, faults,
+    held: faults.filter((f) => !judged.has(f)) });
   paid.save();
   return entry;
 }
@@ -169,7 +171,8 @@ async function decided(card, k, d) {
   const png = path.join(k.dir, 'preview.png');
   fs.copyFileSync(path.join(k.out, shown.file), png);
   recordMade(png, shown);
-  return fileRow(card, k, paid.verdict?.stands ? [] : shown.faults
+  // a ruling that stands lifts judgement, never what code holds
+  return fileRow(card, k, paid.verdict?.stands ? heldOf(shown) : shown.faults
     .concat(paid.verdict ? [`ruled: ${paid.verdict.words}`] : []));
 }
 

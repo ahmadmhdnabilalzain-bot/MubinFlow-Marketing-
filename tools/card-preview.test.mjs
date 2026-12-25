@@ -20,7 +20,7 @@ import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
 import { PNG, ROOT } from './lib/preview-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { FORM } from './lib/talk-say.mjs';
-import { had } from './lib/had-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
   + 'Hover: nothing, phone same. Press: nothing, phone same.';
@@ -116,6 +116,7 @@ async function run(reads, more = {}) {
   const asked = [];
   const read = [];
   let n = 0;
+  let ruledOn = '';
   const d = { model: 'm',
     image: async (a) => { sent.push(a); return { png: PNG,
       costUsd: 0.1 }; },
@@ -125,6 +126,7 @@ async function run(reads, more = {}) {
         return standInWriter(q);
       }
       if (q.task.startsWith(TALK_FORM.rule)) {
+        ruledOn = q.task;
         return { text: JSON.stringify({ stands: more.stands === true,
           words: 'decided by the manager' }) };
       }
@@ -136,8 +138,10 @@ async function run(reads, more = {}) {
         return { text: 'The lettering is what I could make.' };
       }
       read.push(q.files.map((f) => f.name));
+      const more1 = Array.isArray(more.read)
+        ? more.read[Math.min(n, 1)] : more.read;
       return { costUsd: 0.01, text: JSON.stringify({ faults: [], ...same,
-        lines: reads[Math.min(n++, reads.length - 1)] }) };
+        ...more1, lines: reads[Math.min(n++, reads.length - 1)] }) };
     } };
   const opts = { 'screens-dir': dir, 'brand-dir': dir };
   const row = await previewCard({ ...card, planId: 'call-1', ...more },
@@ -150,7 +154,7 @@ async function run(reads, more = {}) {
   const again = () => previewCard({ ...card, planId: 'call-1' }, { out,
     order: { brand: { logo: {
       file: 'mubinflow-wordmark-paper.svg' } } }, opts, facts }, d);
-  return { row, sent, asked, read, talks, again, out,
+  return { row, sent, asked, read, talks, again, out, ruledOn,
     dir: path.join(out, card.id) };
 }
 
@@ -203,8 +207,9 @@ test('a reader who refuses for ever costs exactly two', async () => {
 });
 
 test('the manager lets the better picture stand', async () => {
-  const worse = good.slice(2);
-  const r = await run([good.slice(1), worse], { stands: true });
+  const r = await run([good], { stands: true, read: [
+    { faults: ['the hand is soft'] },
+    { faults: ['the hand is soft', 'the light is flat'] }] });
   assert.equal(r.row.outcome, 'passed');
   assert.deepEqual(r.row.reasons, []);
   assert.equal(r.sent.length, 2);
@@ -301,4 +306,33 @@ test('our own site shows a real screen of every product', () => {
     ['broker-home', 'marketing-dashboard', 'projects-project-home']);
   assert.deepEqual(got('a phone with the real client claims screen'),
     ['client-claims', 'marketing-approvals', 'projects-project-home']);
+});
+
+test('no ruling lifts what code holds against a picture', async () => {
+  for (const [lines, why] of [
+    [[...good, 'DET Licence No. 1633999'], /1633999.*records/],
+    [[...good, 'Better than Salesforce'], /another company.*Salesforce/],
+    [[...good, 'AED 99'], /price/], [[...good, 'Smart AI'], /"AI"/],
+    [good.slice(1), /headline.*not exact/]]) {
+    const r = await run([lines], { stands: true });
+    assert.equal(r.row.outcome, 'held', String(why));
+    assert.match(r.row.reasons.join(), why);
+    assert.equal(r.sent.length, 2);
+    // the manager is told before the ruling, as an event
+    assert.match(r.ruledOn, /no ruling lifts.*held/s);
+  }
+});
+
+test('a ruling lets through only what the reader judged', async () => {
+  const r = await run([good], { stands: true,
+    read: { faults: ['the hand is soft'] } });
+  assert.equal(r.row.outcome, 'passed');
+  assert.deepEqual(r.row.reasons, []);
+});
+
+test('the picture code does not hold is the one shown', async () => {
+  // the first has one held fault; the second only the reader's two
+  const r = await run([[...good, 'AED 99'], good], { stands: true,
+    read: [{}, { faults: ['the hand is soft', 'the light is flat'] }] });
+  assert.equal(r.row.outcome, 'passed');
 });

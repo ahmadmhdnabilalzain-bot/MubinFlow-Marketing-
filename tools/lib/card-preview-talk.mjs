@@ -6,16 +6,22 @@
 import path from 'node:path';
 import { agentSeat, doorSeats, talksAt } from './talk-seats.mjs';
 import { dataOf, FORM, verdictOf } from './talk-say.mjs';
+import { heldOf } from './card-preview-paid.mjs';
 import { ruleOf } from './talks.mjs';
 import { settle } from './talks.mjs';
 
 export const READER = 'quality-reviewer';
 const MAKER = 'generation-specialist';
-const RULE = ' "stands": the better of the two pictures is used; false: '
+const RULE = ' "stands" true: the better of the two pictures is used, '
+  + 'save that a picture with a fault no ruling lifts stays held; false: '
   + 'the card is held. No third picture is bought.';
 
-const facts = (paid) => paid.pictures.map((p, n) => `picture ${n + 1}: ${
-  (p.faults ?? []).join('; ') || 'not read'}`).join(' | ');
+const facts = (paid) => paid.pictures.map((p, n) => {
+  const held = p.faults && heldOf(p);
+  return `picture ${n + 1}: ${(p.faults ?? []).join('; ') || 'not read'}${
+    held?.length ? ` (no ruling lifts, so it stays held: ${
+      held.join('; ')})` : ''}`;
+}).join(' | ');
 const spent = (words) => `The reader holds: ${words}\nEvent: both paid `
   + 'pictures are made and no third is bought. Answer in a few lines.';
 

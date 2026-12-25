@@ -104,8 +104,10 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
     const ruling = wasRuled(talk)
       && talk.turns.find((t) => t.kind === 'ruling').text;
     const faults = faultsOf(state, id);
-    const accepted = !state.gone.has(id) && (ruling
-      ? talk.stands === true : !faults.length);
+    // a ruling settles the ranker's judgement: never a gate's refusal,
+    // nor a card nobody scored
+    const accepted = !state.gone.has(id) && !scoreless(state, id)
+      && (ruling ? talk.stands === true : !faults.length);
     if (accepted) {
       const scored = passed(state).find((k) => k.card.id === id);
       kept.push({ ...x, ...scored, card: state.card.get(id) });

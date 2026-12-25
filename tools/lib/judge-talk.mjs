@@ -12,7 +12,8 @@ export { talksAt } from './talk-seats.mjs';
 /** What a ruling of these talks must answer. */
 export const RULE_FORM = ' stands true: the work goes on as it stands; '
   + 'stands false: it stops and goes to our own team.';
-const AGAIN = { event: 'The work was made again.' };
+/** A fact of code, filed as an event: nobody's words. */
+const AGAIN = 'The work was made again.';
 
 /** The ruler's and the sides' moves. `say(agent, { model, system, task })`
  * is one call of that agent's seat and gives its words back. */
@@ -67,17 +68,16 @@ export async function judgeTalk(talks, { base, look, remake, up, handed,
   let arrived = talks.find((t) => t.id === id)?.state === 'open';
   const again = async () => {
     // a maker that says nothing may hand back the fact as { event }
-    if (remake) return (await remake()) || AGAIN;
+    if (remake) return (await remake()) || { event: AGAIN };
     if (!arrived) return LATER;
     arrived = false;
-    return handed ? { event: handed } : AGAIN;
+    return { event: handed ?? AGAIN };
   };
   // what is judged was handed over: the maker may hand over a new one
   const whole = { handedOver: true, ...spec, ...up, id, handed: atOpen,
     read: look, again };
-  try { await settle(talks, whole); } catch (e) {
+  try { return await settle(talks, whole); } catch (e) {
     if (!(e instanceof TriesSpent)) throw e;
-    await settle(talks, { ...whole, spent: true });
+    return settle(talks, { ...whole, spent: true });
   }
-  return talks.find((t) => t.id === id);
 }

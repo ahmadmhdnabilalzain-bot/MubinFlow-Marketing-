@@ -1,10 +1,9 @@
 // The recorded text edit, and the director's review of named pages.
-import { ruled as ruledSay } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { editedPage, editFiled } from './lib/copy-edits.mjs';
 import { reviewPages, reviewBlocked, scoresIn } from './lib/copy-review.mjs';
-import { had } from './lib/had-testkit.mjs';
+import { had, ruled as stands } from './lib/had-testkit.mjs';
 
 const page = (name, english) => ({ name, en: { english, heading: 'H' } });
 const edit = { page: 'B', from: 'and reels', to: '', why: 'not built' };
@@ -38,9 +37,11 @@ test('a page under 90 goes to its writer; again when it falls again,\n'
     sent.push([name, why]);
     return page(name, `version ${sent.length}`);
   }, confirm: async () => '## B\n1: mended',
-  rule: async (ruler) => { ruled.push(ruler);
-    return ruledSay('Keep it plain.'); },
-  have: async () => 'I have the ruling.' };
+  rule: async (ruler) => {
+    ruled.push(ruler);
+    return stands('Keep it plain.', false);
+  },
+  have: async () => had('I have the ruling.') };
   let got = await reviewPages([page('A', 'a'), page('B', 'b')], {}, io);
   assert.deepEqual(got.record.scores, { A: 93, B: 71 });
   assert.match(sent[0][1], /no proof/);
@@ -87,8 +88,7 @@ test('a refused rewrite is recorded and the other pages still go',
       ask: async () => '## A\nSCORE: 50/100\n1. x\n## B\nSCORE: 60/100\n1. y',
       confirm: async (pages) => pages.map((p) => `## ${p.name}\n1: ${
         p.name === 'A' ? 'not, the page is unchanged' : 'mended'}`).join('\n'),
-      rule: async () => ruledSay('The page stands until its facts are '
-        + 'filed.'),
+      rule: async () => stands('The page stands until its facts are filed.'),
       have: async () => had('I have the ruling.'),
       rewrite: async (name) => {
         if (name === 'A') throw new Error('still wrong after 2 repairs');

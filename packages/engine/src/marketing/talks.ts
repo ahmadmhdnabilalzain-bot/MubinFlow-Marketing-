@@ -200,6 +200,7 @@ export const marketingTalkDue = (t: MarketingTalk): boolean =>
 export function marketingTalkActed(t: MarketingTalk,
   said: { event?: string; words?: string }, at: string): MarketingTalkMove {
   if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
+  if (!said.event && !said.words) return no("nothing says what was done");
   let next = t;
   if (said.event) next = add(next, t.to, "event", said.event, at);
   if (said.words) next = add(next, t.to, "answer", said.words, at);

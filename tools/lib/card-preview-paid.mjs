@@ -8,7 +8,7 @@ import { keepJson, readKept } from './talks.mjs';
 
 export const TRIES = 2;
 
-/** { pictures: [{ file?, prompt, said?, faults? }], verdict? } */
+/** { pictures: [{ file?, prompt, said?, faults?, held? }], verdict? } */
 export function paidOf(out, card) {
   const file = path.join(out, `pictures-${card.id}.json`);
   const kept = readKept(file, { pictures: [] });
@@ -45,6 +45,10 @@ export async function bought(paid, out, card, prompt, buy) {
   return { ...img, entry };
 }
 
-/** The filed pictures that can be shown, the fewest faults first. */
+/** A filed picture's faults that no ruling lifts (none noted: all). */
+export const heldOf = (p) => p.held ?? p.faults;
+
+/** The filed picture to show: the fewest held faults, then the fewest. */
 export const best = (paid) => paid.pictures.filter((p) => p.file && p.faults)
-  .sort((a, b) => a.faults.length - b.faults.length)[0];
+  .sort((a, b) => heldOf(a).length - heldOf(b).length
+    || a.faults.length - b.faults.length)[0];

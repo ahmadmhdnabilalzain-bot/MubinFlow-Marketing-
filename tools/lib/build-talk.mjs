@@ -39,9 +39,7 @@ function seatsOf({ file, jobNumber, deps }) {
     spend: readOrder(file).spend }, () => deps.ask({
     channel: CHANNEL, model: deps.model ?? seatModel(), step: 'talk',
     task }))).text;
-  // nothing is remade on such a ruling: the build step reads it
-  return { say, act: null, rule: (t) => say(t.ruler,
-    `${RULE}${RULE_FORM}\n${shown(t)}`),
+  return { say, rule: (t) => say(t.ruler, `${RULE}${RULE_FORM}\n${shown(t)}`),
     have: (who, t) => say(who, `${HAVE}\n--- the ruling ---\n${t.answer}`) };
 }
 
