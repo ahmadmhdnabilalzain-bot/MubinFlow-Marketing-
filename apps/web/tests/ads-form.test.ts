@@ -32,7 +32,7 @@ function form(o: Record<string, string | string[]> = {}) {
     language: ["modern-standard-arabic", "english"], budget: "6,000",
     tier: "", "lead-page": "100200300", "lead-form": "400500600",
     "lead-link": "https://bakery.example/enquire",
-    "pixel-id": "700800900", "pixel-event": "PURCHASE", ...o };
+, ...o };
   for (const [k, v] of Object.entries(d)) {
     for (const x of Array.isArray(v) ? v : [v]) f.append(k, x);
   }
