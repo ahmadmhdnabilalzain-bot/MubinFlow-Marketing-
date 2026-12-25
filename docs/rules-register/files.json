@@ -32681,7 +32681,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-a.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** One talk for each order that uses the version, so one ",
@@ -32775,6 +32775,21 @@
      "packages/marketing/tests/marketing/services/review-talk-",
      "left.test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/talks-unclosed.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// an open talk is never left with nobody asking: three ",
+    "turns, then the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -80290,12 +80305,11 @@
   },
   {
    "id": "skills/managing-director/frameworks/consult-answer.md",
-   "rules": 6,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "Your `consult_answer` is at most 600 characters (protocol ",
-    "section 9b). ⏎ The host refuses a longer one, and a ",
-    "refused answer leaves the colleague"
+    "document by its reference, never paste it. ⏎ 4. Say what ",
+    "you do not know in a few words. If the matter needs a"
    ],
    "check": "review",
    "reasonKey": "guidance",
