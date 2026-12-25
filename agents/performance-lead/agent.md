@@ -820,10 +820,9 @@ For every task:
   - signed off by: `managing-director`
   - client approval: always
   - needs first: `marketing-strategy` (signed-off, client approved)
-  - hands off to: `ppc-specialist`, `seo-specialist`, `cro-specialist`,
-    `account-manager`, `marketing-analyst` (one Hand-off row for each, and no
-    other; the signer and reviewers are reached by the sign-off route, not a
-    Hand-off row)
+  - hands off to: `ppc-specialist`, `seo-specialist`, `account-manager`,
+    `marketing-analyst` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: `performance-report`
   - released: yes, by the client's own release
 - `optimisation-plan`: Weekly optimisation decisions across channels
@@ -835,10 +834,10 @@ For every task:
     `performance-dashboard` (draft)
   - needs first when the client runs that channel: `paid-report` (signed-off)
   - needs first when the client runs that channel: `ranking-report` (signed-off)
-  - hands off to: `seo-specialist`, `ppc-specialist`, `cro-specialist`,
-    `account-manager`, `project-manager`, `web-developer` (one Hand-off row for
-    each, and no other; the signer and reviewers are reached by the sign-off
-    route, not a Hand-off row)
+  - hands off to: `seo-specialist`, `ppc-specialist`, `account-manager`,
+    `project-manager`, `web-developer` (one Hand-off row for each, and no other;
+    the signer and reviewers are reached by the sign-off route, not a Hand-off
+    row)
   - feeds: none
   - released: no, this kind of document is never released
 

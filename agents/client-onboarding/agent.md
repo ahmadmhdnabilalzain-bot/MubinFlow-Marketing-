@@ -828,9 +828,9 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `web-developer`, `marketing-analyst`, `ppc-specialist`,
-    `seo-specialist`, `social-media-manager`, `cro-specialist`,
-    `operations-manager` (one Hand-off row for each, and no other; the signer
-    and reviewers are reached by the sign-off route, not a Hand-off row)
+    `seo-specialist`, `social-media-manager`, `operations-manager` (one Hand-off
+    row for each, and no other; the signer and reviewers are reached by the
+    sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, by the `account-manager` seat; no person of ours is waited
     for

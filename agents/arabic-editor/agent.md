@@ -819,8 +819,8 @@ For every task:
   - needs first when the client did not buy a logo alone: `marketing-strategy`
     (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `social-media-manager`,
-    `creative-director`, `cro-specialist`, `ppc-specialist`, `account-manager`,
-    `film-editor`, `generation-specialist`, `film-producer`, `logo-designer`,
+    `creative-director`, `ppc-specialist`, `account-manager`, `film-editor`,
+    `generation-specialist`, `film-producer`, `logo-designer`,
     `marketing-analyst` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none

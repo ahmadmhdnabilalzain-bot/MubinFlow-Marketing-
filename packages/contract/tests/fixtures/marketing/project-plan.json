@@ -186,7 +186,7 @@
         },
         {
           "id": "D5",
-          "owner": "cro-specialist",
+          "owner": "social-media-manager",
           "signer": "performance-lead"
         }
       ],
@@ -305,7 +305,7 @@
         {
           "id": "T14",
           "task": "website-brief",
-          "owner": "cro-specialist",
+          "owner": "account-manager",
           "days": 3,
           "class": "build"
         },
@@ -368,14 +368,14 @@
         {
           "id": "T24",
           "task": "paid-media-plan",
-          "owner": "cro-specialist",
+          "owner": "ppc-specialist",
           "days": 3,
           "class": "build"
         },
         {
           "id": "T25",
           "task": "content-calendar build",
-          "owner": "cro-specialist",
+          "owner": "social-media-manager",
           "days": 5,
           "class": "build"
         }
@@ -771,7 +771,7 @@
         "r": "web-developer",
         "a": "operations-manager",
         "c": [
-          "cro-specialist"
+          "copywriter"
         ],
         "i": [
           "account-manager"
@@ -779,7 +779,7 @@
       },
       {
         "deliverable": "D5 email",
-        "r": "cro-specialist",
+        "r": "social-media-manager",
         "a": "performance-lead",
         "c": [
           "copywriter"

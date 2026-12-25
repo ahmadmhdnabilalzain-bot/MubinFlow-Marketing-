@@ -906,9 +906,9 @@ For every task:
     (draft)
   - needs first when the asset carries copy: `copy-deliverable` (draft)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
-  - hands off to: `social-media-manager`, `ppc-specialist`, `cro-specialist`,
-    `web-developer` (one Hand-off row for each, and no other; the signer and
-    reviewers are reached by the sign-off route, not a Hand-off row)
+  - hands off to: `social-media-manager`, `ppc-specialist`, `web-developer` (one
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: `social-report`
   - released: yes, by the client's own release
 
