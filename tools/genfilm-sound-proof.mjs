@@ -8,6 +8,7 @@
 // (each is paid): the list writer, pictures, judges, test take, shots
 // (1080 x 1920 lavfi clips), voice (espeak-ng) and music (our CC0
 // bed). Prints what each hand-over holds and the file as measured.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import './lib/ts-load.mjs';

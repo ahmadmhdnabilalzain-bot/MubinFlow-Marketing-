@@ -6,6 +6,7 @@ process.env.MF_USAGE_SERVICE ??= 'logo-and-identity';
 // every model call metered into a job folder under a cap. The client's
 // own moves are scripted below; nothing else is.
 //   node --import tsx tools/logo-live-run.mjs --out <dir> [--cap 3]
+import 'tsx';
 import './lib/logo-tsx.mjs';
 import fs from 'node:fs';
 import path from 'node:path';

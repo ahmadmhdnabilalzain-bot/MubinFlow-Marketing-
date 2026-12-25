@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Visit a website as a person does, on a rented graphics machine, and
 // record it. `node tools/site-visit.mjs help` lists the commands.
+import 'tsx';
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';

@@ -1,4 +1,5 @@
 // Runs the real lettering pick for the lettering-judge channel.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import '../lib/logo-tsx.mjs';

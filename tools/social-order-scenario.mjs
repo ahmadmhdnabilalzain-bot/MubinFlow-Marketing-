@@ -12,6 +12,7 @@
 // `--pictures` runs only the picture step again (when the key exists).
 // The pictures are real (Nano Banana 3 on fal, metered, cap USD 3);
 // the writer and seats here are scripted seams.
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

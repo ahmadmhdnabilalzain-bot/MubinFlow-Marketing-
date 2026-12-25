@@ -3,6 +3,7 @@
 // clip and picture. The draft is a real
 // Sonnet call on the session (4us); the review is held (4ts).
 //   node --import tsx tools/live/web-media/live.mjs <out-dir>
+import 'tsx';
 import { emptyDir } from '../empty-dir.mjs';
 import fs from 'node:fs';
 import path from 'node:path';

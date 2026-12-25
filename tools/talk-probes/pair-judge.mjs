@@ -1,4 +1,5 @@
 // Runs the real pair judge and its talk for the pair-judge channel.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -3,6 +3,7 @@
 // Real: ffmpeg, the beat grid, the cut finder, faster-whisper, pysubs2.
 // Stood in (paid): shots, voice, music bed.
 // Prints the film's record and measures.
+import 'tsx';
 import path from 'node:path';
 import { made } from './lib/genfilm-assemble-run.mjs';
 import { probeOf, run } from './lib/genfilm-proof-doors.mjs';

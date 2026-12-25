@@ -7,6 +7,7 @@
 // longer refuses it; the frames end as labelled stand-ins while the
 // review is held (4ts), and the draft renders are the spend.
 //   NODE_USE_ENV_PROXY=1 node --import tsx tools/social-people-live.mjs
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

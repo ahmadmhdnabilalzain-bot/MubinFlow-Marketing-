@@ -6,6 +6,7 @@
 //   node --import tsx tools/client-profile.mjs check <profile.json>...
 // <folder> is the service folder; `add` reads the whole document and
 // makes its fact sheet (two seats, spend recorded).
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import {

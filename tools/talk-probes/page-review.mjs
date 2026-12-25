@@ -1,5 +1,6 @@
 // Runs the real step (pageReviewStep) for the page-review channel. The
 // judge and the walks are stand-ins; the order and its builds are made up.
+import 'tsx';
 import { counted } from './calls.mjs';
 import '../lib/open-hold-for-tests.mjs';
 import assert from 'node:assert/strict';

@@ -1,5 +1,6 @@
 // Runs the real gap filling (fillGaps): what the research seat found is
 // handed to the maker, who confirms it before its own call.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

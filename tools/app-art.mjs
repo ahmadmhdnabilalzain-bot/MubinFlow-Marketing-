@@ -4,6 +4,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // (job INT-app-art, a runaway guard only). Files go to
 // lab/w-app-visual-2/art/NN.jpg. Needs ffmpeg.
 //   node --import tsx tools/app-art.mjs [--redo]
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';

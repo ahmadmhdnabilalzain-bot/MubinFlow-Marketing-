@@ -5,6 +5,7 @@
 // the real prompt builder. A third plan with a made-up line shows the
 // refusal. No model call, no render, no spend. Run:
 //   node --import tsx tools/craft-motion-proof.mjs
+import 'tsx';
 import { craftLines } from './lib/craft-lines.mjs';
 import { buildComposition, catalogueSummary, motionRefusal }
   from './lib/social-motion.mjs';

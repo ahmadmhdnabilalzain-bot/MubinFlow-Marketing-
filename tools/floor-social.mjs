@@ -16,6 +16,7 @@ process.env.MF_USAGE_SERVICE ??= 'social-content';
 // With --runs n the judge is asked n times (a different blind order
 // each) and the verdict is the median of each point.
 // The rival pictures are crops of their real posts, held out of git.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

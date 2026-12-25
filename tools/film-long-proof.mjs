@@ -5,6 +5,7 @@
 // are joined by the real ffmpeg join into one 60 s film that is probed.
 // Run: node --import tsx tools/film-long-proof.mjs > docs/verification/
 // parity-film-long.txt
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

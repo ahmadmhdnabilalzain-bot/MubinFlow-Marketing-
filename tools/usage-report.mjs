@@ -5,6 +5,7 @@
 // `usage-report` in the order of its template.
 //   node tools/usage-report.mjs --job C-0001-J001 [--root jobs-root]
 //     [--at step|delivery] [--step artifact] [--balance] [--out file]
+import 'tsx';
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

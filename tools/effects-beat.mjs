@@ -8,6 +8,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //   node --import tsx tools/effects-beat.mjs [--effect orb] [--piece key]
 //     [--round 1] [--seed n]
 // MF_JOBS_ROOT defaults to lab/w-effects-beat/jobs (job INT-effects-beat).
+import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';

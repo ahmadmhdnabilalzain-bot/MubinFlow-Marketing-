@@ -1,6 +1,7 @@
 // Runs the real copy step (websiteCopy) and the real return step
 // (returnedCopy) for the arabic-pass channel. The seats and the Arabic
 // gate are stand-ins; the order is made up.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -3,6 +3,7 @@
 // filter comes from the order, the search returns filtered, labelled
 // sections, they go on the step's record, and the reviewer of the step
 // is given the same sections. No model call, no key.
+import 'tsx';
 import { reviewerBlock, sectionProblems, stepSearchRanked, withSections }
   from './lib/step-sections.mjs';
 import { scopeFor } from './lib/knowledge-meta.mjs';

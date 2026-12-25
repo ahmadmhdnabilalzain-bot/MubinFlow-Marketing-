@@ -1,5 +1,6 @@
 // Runs the real judging of a piece's words (designed): the buyer reads,
 // the writer mends, until the reader takes a version.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

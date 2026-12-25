@@ -1,5 +1,6 @@
 // Free dry run of the two passes: prints both prompts, no call.
 // Usage: node tools/create-pass.mjs dry <order.json>
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -3,6 +3,7 @@
 // keys-scroll, and the maker (a real Sonnet call on the session, 4us)
 // places them. Review held (4ts). Nothing is a client's.
 //   node --import tsx tools/live/web-b-adapt/live.mjs <out-dir>
+import 'tsx';
 import { emptyDir } from '../empty-dir.mjs';
 import fs from 'node:fs';
 import path from 'node:path';

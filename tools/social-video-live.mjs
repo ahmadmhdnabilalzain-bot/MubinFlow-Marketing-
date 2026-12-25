@@ -11,6 +11,7 @@
 // one run can ask for the techniques a client would name (soc-motion).
 // Writes the order record, the films, the contact sheets, the verdicts
 // and ffprobe of each film to the out dir (default lab/reach/social-video).
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

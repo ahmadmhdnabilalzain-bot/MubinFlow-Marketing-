@@ -9,6 +9,7 @@
 // held by 4ts, so the fal path makes only stand-ins); the people door is
 // the real loop. A held family is reached by the studio proof flag.
 //   node --import tsx tools/social-design-live.mjs <a|b|c> [out-dir]
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

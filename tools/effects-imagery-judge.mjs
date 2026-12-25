@@ -8,6 +8,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // verdicts.json; pictures: lab/w-effects-imagery/pairs/<pair>/.
 //   node --import tsx tools/effects-imagery-judge.mjs [--effect e]
 //     [--piece key] [--runs 3] [--first-round 6]
+import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';

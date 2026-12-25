@@ -9,6 +9,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //   node --import tsx tools/cursors-beat.mjs [--cursor id] [--round 1]
 //     [--seed n]
 // MF_JOBS_ROOT defaults to lab/w-gap-cursors/jobs (job INT-cursors-beat).
+import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';

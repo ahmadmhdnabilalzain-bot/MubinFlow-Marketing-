@@ -1,6 +1,7 @@
 // `media_make`'s make through the real usage gateway on this machine, the
 // writer and fal stood in: no paid call leaves it (5bq, 4kg).
 //   node --import tsx tools/prompt-door-make-scenario.mjs
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

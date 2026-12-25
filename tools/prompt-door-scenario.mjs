@@ -1,6 +1,7 @@
 // One scenario a road through the real usage gateway on this machine, with
 // stand-ins for every model and vendor: no paid call leaves it (5bq, 4kg).
 //   node tools/prompt-door-scenario.mjs
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

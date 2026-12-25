@@ -195,6 +195,17 @@ function lacking(open: { ref: MarketingRef }[],
     ? "each document in `used` takes its own sentence" : null;
 }
 
+/** Why a doubt has no talk to go up in, or null: one confirmed by
+ * another task of the agent would otherwise drop it unsaid. */
+function unheard(open: { ref: MarketingRef }[], rows: Rows) {
+  const r = rows.find((x) => x.wrong
+    && !open.some((o) => same(o.ref, x.ref)));
+  return r ? `\`used\` marks ${name(r.ref)} wrong, but its hand-over is `
+    + "not open (another task of yours may have confirmed it): put the "
+    + "matter to its maker with `consult`, then hand in without `wrong`"
+    : null;
+}
+
 /** Why the work may not be handed in yet for want of the receiver's own
  * word, or null. A row marked `wrong` goes back to the maker. */
 export async function marketingHandOverRows(ops: MarketingStore,
@@ -208,7 +219,8 @@ export async function marketingHandOverRows(ops: MarketingStore,
   }
   const open = await unsaid(ops, task);
   if (typeof open === "string") return open;
-  const bad = lacking(open, task.builtFrom, rows);
+  const bad = lacking(open, task.builtFrom, rows)
+    ?? unheard(open, rows);
   if (bad !== null) return bad;
   const doubts = open.flatMap((o) => rows.filter((r) => r.wrong
     && same(r.ref, o.ref)).map((r) => ({ ...o, words: r.words })));
@@ -218,11 +230,33 @@ export async function marketingHandOverRows(ops: MarketingStore,
     const w = await ops.transaction(task.client, async (tx) =>
       await marketingTalkFollow(tx, m.talk, d.version,
         { now, period: task.period! }) ?? marketingOk({}));
-    if (!w.ok) return w.message;
+    if (!w.ok) {
+      return `the hand-over of ${name(d.ref)} moved while you spoke `
+        + `(${w.message}): hand in again`;
+    }
   }
   return doubts.length === 0 ? null : `your doubt on ${doubts.map((d) =>
     name(d.ref)).join(", ")} went to the maker: hand in after the answer; `
     + "end your run";
+}
+
+/** One talk confirmed in the receiver's words. Another task of the agent
+ * shares it, and may have confirmed it, or questioned it so that it now
+ * waits on the maker: then this task has nothing to say on it. */
+async function confirmOne(ops: MarketingStoreOps, task: MarketingTask,
+  id: string, words: string | undefined, now: string): Promise<boolean> {
+  const waits = (t: MarketingTalk) =>
+    marketingTalkWaits(t).includes(task.agent);
+  const got = await ops.get(task.client, "consult", id);
+  if (!got.ok) return false;
+  if (!waits(got.record)) return true;
+  if (words === undefined) return false;
+  const m = marketingTalkConfirm(got.record, task.agent, words, now);
+  if (!m.ok) return false;
+  const w = await ops.replace(task.client, "consult", m.talk, got.version);
+  if (w.ok) return true;
+  const at = await ops.get(task.client, "consult", id);
+  return at.ok && !waits(at.record);
 }
 
 /** The work is handed in: each row is the receiver's confirmation of
@@ -231,15 +265,10 @@ export async function marketingHandOverConfirm(ops: MarketingStoreOps,
   run: MarketingTask, rows: Rows, now: string): Promise<boolean> {
   const got = await stored(ops, run);
   if (typeof got === "string") return got === "none";
-  const open = await unsaid(ops, got.record);
-  if (typeof open === "string") return false;
-  for (const o of open) {
-    const row = rows.find((r) => same(r.ref, o.ref));
-    if (!row) return false;
-    const m = marketingTalkConfirm(o.t, got.record.agent, row.words, now);
-    if (!m.ok) return false;
-    const w = await ops.replace(run.client, "consult", m.talk, o.version);
-    if (!w.ok) return false;
+  for (const { ref, doc } of await usedBy(ops, got.record)) {
+    const words = rows.find((r) => same(r.ref, ref))?.words;
+    if (!await confirmOne(ops, got.record,
+      talkId(got.record, ref, doc), words, now)) return false;
   }
   return true;
 }

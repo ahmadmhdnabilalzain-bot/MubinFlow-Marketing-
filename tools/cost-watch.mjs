@@ -5,6 +5,7 @@
 // It stops nothing: no cap holds a Claude call, this is how the spend
 // is watched. Usage: node tools/cost-watch.mjs [jobs-root | job-dir |
 // usage.jsonl ...] [--all] [--json]; the root defaults to MF_JOBS_ROOT.
+import 'tsx';
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

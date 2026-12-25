@@ -1,5 +1,6 @@
 // Runs the media-review talk as the command does: the director returns
 // or passes a maker's work, and the step gate reads the review file.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';

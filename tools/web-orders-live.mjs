@@ -4,6 +4,7 @@
 // held (4ts); the concept asks
 // for blocks no order had placed. Then the page is measured.
 //   node --import tsx tools/web-orders-live.mjs <set> <out-dir>
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { emptyDir } from './live/empty-dir.mjs';

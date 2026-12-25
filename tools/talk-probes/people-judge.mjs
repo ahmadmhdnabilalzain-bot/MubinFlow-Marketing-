@@ -1,5 +1,6 @@
 // Runs the real film road of the people judge (people-judge): the viewer
 // and the judge seat are stand-ins, each new take is a new file.
+import 'tsx';
 import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import os from 'node:os';

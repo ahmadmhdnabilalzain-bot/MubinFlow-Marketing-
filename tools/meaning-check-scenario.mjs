@@ -1,6 +1,7 @@
 // The rule read in each service, on the real loop and the real pool
 // sections, with stand-in models (no paid call, LEDGER 5br):
 //   node --import tsx tools/meaning-check-scenario.mjs
+import 'tsx';
 import { loopConfig } from "./lib/gen-loop-config.mjs";
 import { generate, PieceBlocked } from "./lib/gen-loop.mjs";
 import { SERVICES } from "./lib/knowledge-pool.mjs";

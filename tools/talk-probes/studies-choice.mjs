@@ -1,5 +1,6 @@
 // Runs the real receipt the web build waits for; both seats are
 // stand-ins, the talk file and the refusal are the flow's own.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';

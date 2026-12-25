@@ -5,6 +5,7 @@
 // OpenTimelineIO library when it is installed. It files its output in
 // docs/verification/reframe/ and docs/verification/reframe.txt.
 // Run: node --import tsx tools/reframe-proof.mjs. No paid call is made.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';

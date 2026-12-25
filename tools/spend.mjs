@@ -5,6 +5,7 @@
 //   node tools/spend.mjs check
 //   node tools/spend.mjs backfill
 //   node tools/spend.mjs fal [--from d]
+import 'tsx';
 import {
   committedUsage, importLines, missing, readSpend, render, summarise,
 } from "./lib/spend-report.mjs";

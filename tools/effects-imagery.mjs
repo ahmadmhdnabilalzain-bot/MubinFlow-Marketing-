@@ -6,6 +6,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // packages/site-shaders/demo/art-<set>/NN.jpg. Needs ffmpeg.
 //   node --import tsx tools/effects-imagery.mjs [--set cobalt|iris]
 //     [--only n] [--redo]
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';

@@ -5,6 +5,7 @@
 // floor guidelines are named gaps and are not called.
 //   node --import tsx tools/w-makers-live.mjs <scratch-dir> [--live]
 // Without --live nothing is called (dry).
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { main as flowMain } from './visual-flow.mjs';

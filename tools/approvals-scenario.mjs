@@ -4,6 +4,7 @@
 // the creative director returns the concept once and consults the copy
 // seat, and the disagreement goes up to the managing director. Prints
 // the filed decisions.
+import 'tsx';
 import fs from 'node:fs';
 import { approve } from './lib/approval-run.mjs';
 import { readySteps } from './lib/approval-flow.mjs';

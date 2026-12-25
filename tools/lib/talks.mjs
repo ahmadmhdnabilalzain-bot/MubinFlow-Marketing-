@@ -15,12 +15,14 @@
 // goes on from the last turn. `work()`, where given, is filed with the
 // turn: what the caller must have to go on.
 //
+// The engine is TypeScript: the tool that runs this loads tsx at its own
+// entry, never here (tools/web-imports.test.mjs).
+//
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
 import fs from 'node:fs';
 import path from 'node:path';
-import { tsImport } from 'tsx/esm/api';
 import { writeAtomic } from './atomic-write.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
@@ -28,8 +30,8 @@ export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
   .agents.some((a) => a.id === id);
 
 let loaded;
-export const talkRules = () => (loaded ??= tsImport(
-  '../../packages/engine/src/marketing/talks.ts', import.meta.url));
+export const talkRules = () => (loaded ??= import(
+  '../../packages/engine/src/marketing/talks.ts'));
 
 /** A move not made yet. */
 export const LATER = null;

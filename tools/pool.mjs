@@ -21,6 +21,7 @@
 //   node tools/pool.mjs fidelity [--write-known]  clauses a card drops
 //   node tools/pool.mjs baseline            write the baseline once
 //   node tools/pool.mjs ingest-check        files changed outside ingest
+import 'tsx';
 import { search, read, open, mapAt } from "./lib/knowledge-pool.mjs";
 
 const [cmd, ...rest] = process.argv.slice(2);

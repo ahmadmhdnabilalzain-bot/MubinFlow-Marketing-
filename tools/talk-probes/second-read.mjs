@@ -1,5 +1,6 @@
 // Runs the real approval, held after three returns at the top seat, then
 // the shared fresh read, for the second-read channel.
+import 'tsx';
 import assert from 'node:assert/strict';
 import { trailProblems } from '../lib/approval-gate.mjs';
 import { back, matrix, ok, run, seats } from './approval-kit.mjs';
