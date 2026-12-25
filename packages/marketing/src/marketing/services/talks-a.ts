@@ -239,7 +239,11 @@ export async function marketingHandOverConfirm(ops: MarketingStoreOps,
     const m = marketingTalkConfirm(o.t, got.record.agent, row.words, now);
     if (!m.ok) return false;
     const w = await ops.replace(run.client, "consult", m.talk, o.version);
-    if (!w.ok) return false;
+    if (w.ok) continue;
+    // another task of this agent shares the talk and may have confirmed
+    // it, in its own words, since it was read
+    const at = await ops.get(run.client, "consult", o.t.id);
+    if (!at.ok || at.record.state !== "confirmed") return false;
   }
   return true;
 }
