@@ -27383,11 +27383,9 @@
     "* own books (its settings, the invoice numbers), never a ",
     "client, so no"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/unpaid-doors-kit.ts"
    ]
   },
   {
