@@ -15,6 +15,14 @@ const systemOf = (args) => (args.includes('--system-prompt')
   ? after(args, '--system-prompt')
   : fs.readFileSync(after(args, '--system-prompt-file'), 'utf8'));
 
+/** What a seat told of a sector bar adds: a line for every point. */
+export function barSaid(text) {
+  const ids = [...String(text).matchAll(/^- ([a-z0-9-]+-\d+): /gm)]
+    .map((m) => m[1]);
+  return ids.length ? `\n<bar>\n${ids.map((id) =>
+    `${id}: it does not apply to a confirmation`).join('\n')}\n</bar>` : '';
+}
+
 /** Who the call is: the colleague's own words name it. */
 const agentIn = (system, opener) =>
   /\(([a-z-]+)\) of a UAE marketing agency/.exec(system)?.[1] ?? opener;

@@ -1,4 +1,4 @@
-// Each of these callers is off org/talk-unnamed.json: every call it
+// Each of these callers takes its model call from outside: every call it
 // makes names its talk, or the seat door refuses it. The stand-in ask
 // puts each call to the door's own name check.
 import test from 'node:test';
@@ -39,16 +39,6 @@ function named(d, channel) {
     [], `every call names ${channel}`);
 }
 const json = (v) => ({ text: JSON.stringify(v), model: 'claude-x' });
-
-test('the list no longer carries these callers', () => {
-  const list = fs.readFileSync(new URL('../org/talk-unnamed.json',
-    import.meta.url), 'utf8');
-  for (const f of ['approval-seats', 'comment-reading', 'document-read',
-    'copy-review-command', 'document-sheet', 'read-back', 'social-ideas-first',
-    'screen-choice-command', 'website-interaction']) {
-    assert.ok(!list.includes(`tools/lib/${f}.mjs`), f);
-  }
-});
 
 test('an approval seat names the approval it is in', async () => {
   for (const [kind, channel] of [['review', 'approval-return'],

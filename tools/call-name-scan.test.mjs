@@ -90,21 +90,8 @@ test('a request written with no name is found', () => {
   assert.deepEqual(unnamed('tools/x.mjs', good), []);
 });
 
-// each still to be named by the share that is changing its call
-const left = JSON.parse(fs.readFileSync(path.join(ROOT,
-  'org/talk-unnamed.json'), 'utf8'));
-
-test('a file left unnamed says whose it is, and still needs to be', () => {
-  assert.deepEqual(Object.keys(left.owner).sort(), left.callers);
-  for (const f of left.callers) {
-    assert.ok(unnamed(f, fs.readFileSync(path.join(ROOT, f), 'utf8')).length,
-      `${f} is named: take it off the list`);
-  }
-});
-
 test('every written request names its channel or its work', () => {
-  const found = sources().filter((f) => !ELSEWHERE[f]
-    && !left.callers.includes(f)).flatMap((f) =>
+  const found = sources().filter((f) => !ELSEWHERE[f]).flatMap((f) =>
     unnamed(f, fs.readFileSync(path.join(ROOT, f), 'utf8')));
   assert.deepEqual(found, []);
 });
