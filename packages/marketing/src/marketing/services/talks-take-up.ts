@@ -2,7 +2,7 @@
 // an ended, cancelled or finished task never ends or strands a talk.
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkBefore, marketingTalkOpen, marketingTalkWaits,
+  marketingTalkOpen, marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
@@ -10,9 +10,12 @@ import {
   type MarketingStoreOps,
 } from "../ports";
 import { marketingHandOverLeft } from "./talks-a";
+import { marketingGulfDay, marketingPeriodAt } from "./period-at";
+import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
 import {
-  marketingTalkAnewId, marketingTalkFollow, type MarketingTalkAfter,
-} from "./talks";
+  marketingTalkAnewId, marketingTalkOldOwed, marketingTalkOldStuck,
+} from "./talks-before";
+import { marketingTalkStuck } from "./talks-alarm";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
@@ -49,36 +52,61 @@ export async function marketingTalksLeftBy(tx: MarketingStoreOps,
   return null;
 }
 
-/** An open question from before the talk rule, never confirmed: its
- * asker's own words open a new talk on the matter, once, and the
- * colleague gets the task to answer it. */
+/** The job and period of an old question: its asker's task's; where that
+ * is lost, the colleague's period, else the client's today. */
+async function whereAsked(tx: Tx, old: MarketingTalk, now: string) {
+  const asked = await tx.get(old.client, "task", old.askerTask);
+  if (asked.ok) return asked.record;
+  const other = await tx.get(old.client, "task", old.consultTask);
+  const period = other.ok ? other.record.period
+    : await marketingPeriodAt(tx, old.client, marketingGulfDay(now))
+      ?? undefined;
+  return { jobNumber: undefined, period };
+}
+
+/** A question from before the talk rule, never confirmed, asked anew
+ * once. Unanswered: the asker's own words open it and the colleague
+ * answers. Answered: the question and answer of then are an event on
+ * it, and the asker confirms or asks again. */
 async function anew(tx: Tx, old: MarketingTalk, now: string) {
   const id = marketingTalkAnewId(old.client, old.id);
   if ((await tx.get(old.client, "consult", id)).ok) return false;
-  const asked = await tx.get(old.client, "task", old.askerTask);
-  if (!asked.ok) return false;
-  const { jobNumber, period } = asked.record;
+  // a lost asker's task frees nothing: the same seat asks all the same
+  const { jobNumber, period } = await whereAsked(tx, old, now);
+  if (period === undefined) return false;
+  const then = old.state === "answered"
+    ? `Asked before the talk rule and never confirmed. The question: `
+      + `"${old.question}" The answer ${old.to} gave then: `
+      + `"${old.answer}"` : undefined;
   const t = marketingTalkOpen({ id, client: old.client,
     channel: "consult", opener: old.asker, to: old.to,
-    question: old.question, askerTask: old.askerTask,
-    consultTask: old.consultTask, n: old.n, jobNumber }, now);
+    question: then ?? old.question, askerTask: old.askerTask,
+    consultTask: old.consultTask, n: old.n, jobNumber,
+    ...(then ? { event: "opener" as const } : {}) }, now);
   const { options, ref, jobRef } = old;
   const made = await tx.create(old.client, "consult", { ...t,
-    matter: old.id, ...(options ? { options } : {}),
+    question: old.question, matter: old.id,
+    ...(options ? { options } : {}),
     ...(ref ? { ref } : {}), ...(jobRef ? { jobRef } : {}) });
   const got = await tx.get(old.client, "consult", id);
   if (!made.ok || !got.ok) return false;
   return await marketingTalkFollow(tx, got.record, got.version,
-    { now, period: period! }) === null;
+    { now, period }) === null;
 }
 
 /** Every such question of a client; how many were asked anew. */
 async function askAnew(store: MarketingStore, client: string,
   now: string): Promise<number> {
-  const l = await store.list(client, "consult", (c) =>
-    marketingTalkBefore(c) && c.state === "open");
+  const l = await store.list(client, "consult");
+  const all = l.ok ? l.records.map((r) => r.record) : [];
+  for (const { talk, says } of await marketingTalkOldStuck(store, all)) {
+    const { period } = await whereAsked(store as Tx, talk, now);
+    await marketingTalkStuck(store, client, talk.id, says, { now, period });
+  }
   let done = 0;
-  for (const { record } of l.ok ? l.records : []) {
+  // a seat that left the roster can ask nothing: the talk stays held
+  for (const record of await marketingTalkOldOwed(store, all)) {
+    if (record.was) continue;
     const r = await store.transaction(client, async (tx) =>
       marketingOk({ done: await anew(tx as Tx, record, now) }));
     if (r.ok && r.done) done += 1;
