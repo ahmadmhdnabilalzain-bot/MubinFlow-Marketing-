@@ -111,11 +111,13 @@
  },
  {
   "id": "4lp",
-  "class": "rule",
-  "grade": "enforced",
+  "class": "superseded",
+  "grade": "n/a",
   "evidence": [
-   "tools/website-guide-roles.test.mjs: 4lp council seats"
-  ]
+   "tools/old-pool-cut.test.mjs: no seat is given a page of the pool"
+  ],
+  "supersededBy": "5dt",
+  "why": "replaced by 5dt"
  },
  {
   "id": "4lq",
@@ -284,13 +286,10 @@
  },
  {
   "id": "4mi",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "tools/floor-added.test.mjs",
-   "test: 4mi studies, guidelines and the gate use all ten points"
-  ],
-  "fix": "None needed"
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "superseded by 5dt: studies and guidelines were pool text"
  },
  {
   "id": "4mm",
@@ -335,8 +334,6 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/marketing/tests/marketing/floor-guide-pre.test.ts",
-   "packages/marketing/tests/marketing/floor-guide-keep.test.ts",
    "packages/runner/tests/council-seat-session.test.ts"
   ],
   "fix": "None needed"
@@ -433,8 +430,7 @@
   "grade": "enforced",
   "evidence": [
    "tools/claude-uncapped.test.mjs",
-   "packages/runner/tests/claude-uncapped.test.ts",
-   "packages/marketing/tests/marketing/floor-guide-ceiling.test.ts"
+   "packages/runner/tests/claude-uncapped.test.ts"
   ]
  },
  {
@@ -765,8 +761,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/judging-hold.test.mjs",
-   "tools/judge-standards.test.mjs"
+   "tools/judging-hold.test.mjs"
   ],
   "why": "owner: no judging until the wiring and briefing are done (4ok)"
  },
@@ -777,7 +772,6 @@
   "evidence": [
    "packages/contract/tests/marketing-knowledge.test.ts",
    "packages/marketing/tests/marketing/services/brief-line.test.ts",
-   "tools/judge-standards.test.mjs",
    "tools/order-context.test.mjs",
    "test: 4ol: the judge and the makers read the brief one way"
   ],
@@ -795,10 +789,10 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/runner/tests/pack-scope.test.ts",
+   "tools/old-pool-cut.test.mjs",
    "tools/pack-services.test.mjs"
   ],
-  "why": "owner: packs follow the job's services (4on)"
+  "why": "owner: packs follow the job's services (4on); 5dt: none now"
  },
  {
   "id": "4oo",
@@ -995,7 +989,6 @@
   "grade": "enforced",
   "evidence": [
    "tools/reference-index.test.mjs",
-   "tools/judge-standards.test.mjs",
    "tools/order-sector.test.mjs"
   ],
   "why": "owner: no general sector; every reference in a named sector"
@@ -2162,64 +2155,49 @@
  },
  {
   "id": "4tt",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "tools/knowledge-pool.test.mjs: search finds a planted term",
-   "tools/knowledge-pool.test.mjs: map levels"
-  ],
-  "why": "Pool index, search for every seat, rules by kind of work.",
+  "class": "superseded",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "superseded by 5dt: no agent is linked to the pool",
   "note": "Knowledge pool (W-POOL)."
  },
  {
   "id": "4tu",
-  "class": "rule",
-  "grade": "enforced",
+  "class": "superseded",
+  "grade": "n/a",
   "evidence": [
-   "tools/knowledge-pool.test.mjs",
    "test: every service has the six segments, each with an entry;",
    "test: planted: a knowledge file outside the map fails the check;",
    "test: planted: a segment with no entry fails",
-   "tools/knowledge-pool.test.mjs",
    "test: planted: a standard no rule names is an orphan, no",
    "test: catch-all"
   ],
-  "why": "Sections and segments; seats open only what they need."
+  "why": "superseded by 5dt: no agent is linked to the pool"
  },
  {
   "id": "4tv",
-  "class": "rule",
-  "grade": "enforced",
+  "class": "superseded",
+  "grade": "n/a",
   "evidence": [
-   "tools/knowledge-pool.test.mjs",
-   "test: planted: a knowledge file outside the map fails the check",
-   "tools/pool-audit-full.test.mjs"
+   "test: planted: a knowledge file outside the map fails the check"
   ],
-  "why": "New knowledge lands in a segment; audit before confirmation.",
+  "why": "superseded by 5dt: no agent is linked to the pool",
   "note": "Pool is the one home; lead audit."
  },
  {
   "id": "4tw",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "tools/knowledge-pool.test.mjs: map levels: services, segments, files",
-   "tools/knowledge-pool.test.mjs: every service has the six segments, each",
-   "tools/knowledge-pool.test.mjs: planted: a file in two segments of a",
-   "tools/knowledge-pool.test.mjs: planted: a copy that differs, or is"
-  ],
-  "note": "Pool split by service (4rw)."
+  "class": "superseded",
+  "grade": "n/a",
+  "evidence": [],
+  "note": "Pool split by service (4rw).",
+  "why": "superseded by 5dt: no agent is linked to the pool"
  },
  {
   "id": "4tx",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "tools/knowledge-pool.test.mjs: planted: a copy that differs",
-   "tools/knowledge-pool.test.mjs: planted: a file in two segments",
-   "tools/pool-fix-role.test.mjs"
-  ],
-  "why": "Generated copies per service; copy-equals-source test."
+  "class": "superseded",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "superseded by 5dt: no agent is linked to the pool"
  },
  {
   "id": "4ty",
@@ -2241,7 +2219,6 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/knowledge-pool.test.mjs: no service is refused",
    "tools/model-door.test.mjs: no service refused before it runs"
   ],
   "why": "Every seat call names its service and carries its segments.",

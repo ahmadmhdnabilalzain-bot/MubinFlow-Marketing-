@@ -129,7 +129,7 @@ describe("a signed paid event reaches each order machine", () => {
     fs.writeFileSync(file, JSON.stringify({ client: CLIENT, job: "client",
       jobNumber: "J-1", orderId: w.order, pictures: 5, shortlist: ["a",
         "b", "c", "d", "e"], brand: { kind: "existing" }, orderVersion: 1,
-      signed: ["floor-guidelines", "council-record"],
+      signed: ["council-record"],
       records: [{ artifact: "council-record" }] }));
     const { runJobs } = await import("@payroll/marketing-worker-service");
     const { jobsEnv } = await import("../src/runner-steps");

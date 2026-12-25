@@ -106,3 +106,10 @@ Settled by hand, both meanings kept:
 - world.ts: the logo zip's restored name. guide-seats test: no model
   setting. Review test: a document still made.
 - talk-channels.json: the click-cap ask listed, no talk.
+
+## Tests changed on the join
+
+- hand-over-draft: draft-row floor 26 to 18. Nine rows left and one
+  arrived; each with its cause is written above the test.
+- mail-reader-door: the stand-in reader gives the `words` of its own
+  that the watcher now requires.

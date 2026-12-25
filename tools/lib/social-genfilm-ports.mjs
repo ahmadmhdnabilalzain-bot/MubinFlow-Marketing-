@@ -41,11 +41,11 @@ export const CHECKLIST = ['docs/standards/ui-bans.md',
 const NB3 = 'google/nano-banana-3';
 
 /** The id of the order's latest answered plan call that carried the
- * pool: what a render names (LEDGER 4tz). Undefined when none. */
+ * rules: what a render names (LEDGER 4tz). Undefined when none. */
 export function planIdOf(jobsRoot, job) {
   const lines = readUsage(jobDir(jobsRoot, job));
   const hit = lines.filter((l) => l.outcome === 'ok'
-    && l.delivered === true && l.pool?.segments?.length
+    && l.delivered === true && l.rules?.version
     && /^social-/.test(l.step ?? '')).pop();
   return hit?.callId;
 }

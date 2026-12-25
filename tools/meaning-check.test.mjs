@@ -12,7 +12,7 @@ import { config, fakeModel, job } from './lib/gen-loop-testkit.mjs';
 import { CONCEPT_GATES } from './lib/gate-rules-concept.mjs';
 import { ideaFaults } from './lib/logo-symbol.mjs';
 import { lookRefusal } from './lib/social-genfilm-look.mjs';
-import { SERVICES } from './lib/knowledge-pool.mjs';
+import { SERVICES } from './lib/rules-kinds.mjs';
 import { mendRules, readRules, SYSTEM } from './lib/rule-reader.mjs';
 import { assertWhole, batchesOf, sectionsOf } from
   './lib/rule-sections.mjs';
@@ -51,7 +51,7 @@ test('live in a harmless sense stands in every service', async () => {
     assert.equal(out.draft, HARMLESS);
     assert.equal(out.record.answers[0].breaks, false);
     assert.deepEqual(out.record.sections.map((s) => s.id),
-      ['rules', 'order-steps'].map((x) => `${service}/${x}`));
+      [`${service}/rules`]);
     assert.ok(out.record.sections.every((s) => s.files.length > 0));
   }
 });

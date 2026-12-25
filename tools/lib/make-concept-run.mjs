@@ -55,7 +55,6 @@ import {
 import { applyDirections, directionsBlock, independentCheck }
   from './concept-wire-ctx.mjs';
 import { barRecordOf, wired } from './concept-wire-run.mjs';
-import { withNo } from './sector-bar-concept.mjs';
 import { sharedOf } from './make-text.mjs';
 
 // what these calls make or judge, for the guides (4zn)
@@ -175,9 +174,7 @@ async function review(order, job, doc, deps, file, earlier, c = {}) {
     reviewContext(order, c.directions), earlier,
     c.before ? changedPaths(c.before, doc.record.body) : []), system,
   undefined, SIGNER);
-  // a point the reviewer answers no is not approved, whatever the
-  // verdict says or the maker claimed (5af)
-  const said = withNo(r.text, r.barAnswers);
+  const said = r.text;
   fs.writeFileSync(file, reviewFile({ text: said, inputTokens:
     r.units?.tokensIn ?? 0, outputTokens: r.units?.tokensOut ?? 0,
   thoughtTokens: 0 }, r.model ?? MODEL, r.costUsd.toFixed(4), sent));

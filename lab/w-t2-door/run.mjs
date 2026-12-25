@@ -1,8 +1,8 @@
 // Door trace (LEDGER 4sk): a website step and a social piece through
-// the real knowledge door and the real usage gateway, with the model's
+// the real rules door and the real usage gateway, with the model's
 // answer scripted (the owner's judging hold, LEDGER 4oj, stops a real
 // call; no paid call is made). Writes trace.jsonl: one line a call with
-// the agent, the pack hashes and the rules version it carried, and a
+// the agent and the rules version it carried, and a
 // planted breach that the output judge stops.
 //   node --import tsx lab/w-t2-door/run.mjs [out-dir]
 import fs from "node:fs";
@@ -17,7 +17,7 @@ const dir = path.join(root, "internal", "INT-door-trace");
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 2);
 
-// every call names its service: the door opens that pool first (4xx)
+// every call names its service: the door sends its rules first (4xx)
 const SERVICE = { "social-piece": "social-content" };
 const step = (role, name, text) => withUsage({ job: "INT-door-trace",
   step: name, role, root,
@@ -41,6 +41,6 @@ try {
 const lines = readUsageRaw(dir).filter((l) => l.outcome !== "pending");
 fs.writeFileSync(path.join(process.argv[2] ?? here, "trace.jsonl"), lines.map((l) =>
   JSON.stringify({ step: l.step, agent: l.agent, outcome: l.outcome,
-    rules: l.rules, packs: l.packs, breach: l.breach })).join("\n") + "\n");
+    rules: l.rules, breach: l.breach })).join("\n") + "\n");
 console.log(lines.map((l) => `${l.step}: ${l.agent} ${l.outcome} `
-  + `${l.packs.length} packs, rules ${l.rules.version}`).join("\n"));
+  + `rules ${l.rules.version}`).join("\n"));

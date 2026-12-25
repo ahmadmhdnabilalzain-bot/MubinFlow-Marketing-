@@ -49,50 +49,22 @@ export const MARKETING_COUNCIL_PHASES =
 export const MarketingCouncilPhase = z.enum(MARKETING_COUNCIL_PHASES);
 export type MarketingCouncilPhase = z.infer<typeof MarketingCouncilPhase>;
 
-/** The website knowledge every member is given (LEDGER 4lp): the never
- * list and the minimum bar whole, and the sections that match the job,
- * chosen by code. `hash` is the SHA-256 of `text`; a member must carry
- * it. `ruleIds` are the item ids a concept may cite. */
+/** The standard every member is given (LEDGER 4lp, 5dt): the owner's
+ * rules for website work, one line each. `hash` is the SHA-256 of
+ * `text`; a member must carry it. `ruleIds` are the ledger ids a
+ * concept may cite. */
 export const MarketingCouncilCore = z.strictObject({
   hash: z.string().regex(/^[a-f0-9]{64}$/),
   text: marketingData(120_000),
-  files: z.array(boundedData(MARKETING_PATH_CHARS, "path")).min(1),
-  sections: z.array(z.strictObject({ file: boundedData(MARKETING_PATH_CHARS,
-    "path"),
-    heading: marketingData(120) })),
-  ruleIds: z.array(z.string().regex(/^[A-Z]\d{1,2}$/)).min(1),
+  ruleIds: z.array(z.string().regex(/^\d{1,2}[a-z]{1,2}(-[a-z])?$/)).min(1),
 });
 export type MarketingCouncilCore = z.infer<typeof MarketingCouncilCore>;
-/** The pack a Claude member must have read a file of. */
-export const MARKETING_COUNCIL_PACK = "website-guide";
-
-/** The floor of the client's sector (LEDGER 4mg): the reference sites
- * no concept may be judged below, and the study files that say what a
- * page of the sector must do to stand next to them. While a sector's
- * files are not written the status is "pending" and no file is named;
- * once any exist they are all named (a test holds this). */
+/** The floor of the client's sector (LEDGER 4mg): the owner's
+ * reference sites no concept may be judged below. */
 export const MarketingCouncilFloor = z.strictObject({
   sector: z.union([MarketingFloorSector, z.literal("all")]),
   sites: z.array(z.strictObject({ name: marketingData(80),
     url: z.url() })).min(1),
-  criteria: z.strictObject({ status: z.enum(["pending", "written"]),
-    files: z.array(boundedData(MARKETING_PATH_CHARS, "path")) }),
-  /** The guidelines the makers follow and the gate checks (LEDGER 4mj):
-   * the general ones and the sector's own, one plain sentence each. */
-  guidelines: z.strictObject({ status: z.enum(["pending", "written"]),
-    items: z.array(z.strictObject({ id: boundedData(60, "id"),
-      sentence: marketingData(260), check: marketingData(20) })),
-  }).default({ status: "pending", items: [] }),
-}).superRefine((f, ctx) => {
-  if ((f.guidelines.status === "written") !== (f.guidelines.items.length
-    > 0)) {
-    ctx.addIssue({ code: "custom", path: ["guidelines"],
-      message: "guidelines are written exactly when items are given" });
-  }
-  if ((f.criteria.status === "written") !== (f.criteria.files.length > 0)) {
-    ctx.addIssue({ code: "custom", path: ["criteria"],
-      message: "criteria are written exactly when files are named" });
-  }
 });
 export type MarketingCouncilFloor = z.infer<typeof MarketingCouncilFloor>;
 
@@ -114,7 +86,7 @@ export const MarketingCouncilInput = z.strictObject({
   /** The ids of the real product screens or outputs that may be shown. */
   screens: z.array(marketingData(80)),
   core: MarketingCouncilCore,
-  /** The floor sites and criteria of the client's sector (LEDGER 4mg). */
+  /** The floor sites of the client's sector (LEDGER 4mg). */
   floor: MarketingCouncilFloor,
   /** The brand source of the signed intake (LEDGER 4lu), and, when the
    * client had none, what the logo job delivered. */
@@ -249,10 +221,8 @@ export type MarketingCouncilRepair = z.infer<typeof MarketingCouncilRepair>;
 export const MarketingCouncilSeat = z.strictObject({
   id: Slug, vendor: boundedData(40, "id"), model: marketingData(80),
   ms: z.number().int().min(0), costUsd: z.number().min(0),
-  /** The core hash the member carried (said back to the council) and,
-   * for a member that reads packs, the pack files it read. */
-  core: z.strictObject({ hash: z.string(), readsPacks: z.boolean(),
-    filesRead: z.array(boundedData(MARKETING_PATH_CHARS, "path")) }).optional(),
+  /** The core hash the member carried, said back to the council. */
+  core: z.strictObject({ hash: z.string() }).optional(),
   /** The item ids the member cited in the concepts it drafted. */
   cited: z.array(marketingData(8)),
   failures: z.array(z.strictObject({ phase: MarketingCouncilPhase,
@@ -353,10 +323,7 @@ function acceptedProblems(r: MarketingCouncilRun): string[] {
   }
   for (const s of sat) {
     if (s.core?.hash !== r.coreHash) {
-      out.push(`${s.id} does not carry the website knowledge core`);
-    } else if (s.core.readsPacks && !s.core.filesRead.some((f) =>
-      f.startsWith(`${MARKETING_COUNCIL_PACK}/`))) {
-      out.push(`${s.id} read no file of the ${MARKETING_COUNCIL_PACK} pack`);
+      out.push(`${s.id} does not carry the owner's rules`);
     }
   }
   for (const p of r.picks) {

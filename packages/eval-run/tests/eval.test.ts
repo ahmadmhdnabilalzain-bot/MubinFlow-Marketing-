@@ -47,9 +47,9 @@ describe("the run", () => {
     const r = await go(a, judge(rule), { only: ["1"], model: "m-other" });
     const req = a.seen[0]!;
     expect(req.system).toContain("TESTBODY");
-    expect(req.system).toContain("`test-pack`");
-    expect(req.tools.map((t) => t.name)).toEqual(["read",
-      "knowledge_search", "artifact_submit", "escalate"]);
+    // 5dt: the file asks for `read`; no seat is given a way into the pool
+    expect(req.tools.map((t) => t.name)).toEqual(["artifact_submit",
+      "escalate"]);
     expect(req.first).toContain("the bakery wants three captions");
     expect(req.model).toBe("m-other");
     expect(r.agentModel).toBe("m-other");

@@ -3,7 +3,6 @@ import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { entries } from '../lib/interaction-index.mjs';
 import { deps, scratch } from '../lib/interaction-testkit.mjs';
 import { interactionStep } from '../lib/website-interaction.mjs';
 import { talkProblems } from '../lib/talks.mjs';
@@ -12,7 +11,7 @@ import { ends } from './version-kit.mjs';
 async function run(review, rule) {
   const t = ends();
   const { ctx, dir } = scratch(t);
-  const d = deps(entries(), { review, ...(rule ? { rule } : {}) });
+  const d = deps({ review, ...(rule ? { rule } : {}) });
   d.ask = counted(d.ask);
   const got = await interactionStep(ctx, d);
   const doc = JSON.parse(fs.readFileSync(

@@ -7,13 +7,11 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { LIVE_FILE, liveFaults } from "./lib/pool-page.mjs";
-import { REPO } from "./lib/knowledge-pool.mjs";
 import { assemble, recordOf } from "./lib/model-door.mjs";
-import { SERVICES } from "./lib/knowledge-pool.mjs";
 import { prefixHash } from "./lib/cache-check-live.mjs";
 import { CACHE_BOUNDARY, firstDifference, systemWith, volatileIn }
   from "./lib/prompt-cache.mjs";
+import { SERVICES } from './lib/rules-kinds.mjs';
 
 const sha = (t) => crypto.createHash("sha256").update(t).digest("hex")
   .slice(0, 16);
@@ -56,9 +54,10 @@ test("4vc: planted: a seat of another service has another hash", () => {
   assert.notEqual(prefixHash(line(a)), prefixHash(line(b)));
 });
 
-test("4vc: planted: a usage line with no pool record has no hash", () => {
+test("4vc: planted: a usage line with no rules record has no hash", () => {
   const k = door("quality-reviewer", "website");
-  assert.equal(prefixHash({ ...line(k), pool: undefined }), null);
+  assert.equal(prefixHash({ ...line(k), rules: undefined,
+    rulesVersion: undefined }), null);
 });
 
 test("4ut: the task and the role come after the cache boundary", () => {
@@ -71,7 +70,6 @@ test("4ut: the task and the role come after the cache boundary", () => {
     const at = sys.indexOf(CACHE_BOUNDARY);
     assert.equal(sys.slice(0, at).trimEnd(), k.prefix.trimEnd());
     assert.ok(sys.indexOf("You are the maker") > at);
-    assert.ok(sys.indexOf(k.tail) > at);
     assert.deepEqual(volatileIn(k.prefix), []);
   }
 });
@@ -85,28 +83,3 @@ test("4ut: planted: a clock or the role in the stable part is found",
       .prefix}`), -1);
   });
 
-test("4ut: the live record: every call path warm at 90 per cent or more",
-  () => {
-    const live = JSON.parse(fs.readFileSync(path.join(REPO, LIVE_FILE),
-      "utf8"));
-    assert.deepEqual(liveFaults(live), []);
-  });
-
-test("4ut: planted: a warm call under 90 per cent, or a path unmeasured",
-  () => {
-    const m = (read) => ({ tokensIn: 100, cacheRead: read });
-    const all = { maker: m(95), reviewer: m(95), judge: m(95),
-      chat: m(95) };
-    assert.deepEqual(liveFaults({ services: { website: all } }), []);
-    assert.deepEqual(liveFaults({ services: { website: { ...all,
-      judge: m(89) } } }), ["website judge: a warm call read 89.0 per "
-      + "cent from the cache"]);
-    const low = { service: "website", path: "judge", ...m(84) };
-    assert.deepEqual(liveFaults({ services: { website: all },
-      below: [{ ...low, why: "a long piece" }] }), []);
-    assert.deepEqual(liveFaults({ services: { website: all },
-      below: [low] }), ["below website judge: no cause is given"]);
-    const { chat, ...three } = all;
-    assert.deepEqual(liveFaults({ services: { website: three } }),
-      ["no live measurement of the chat path"]);
-  });

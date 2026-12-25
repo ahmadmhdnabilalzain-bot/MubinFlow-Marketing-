@@ -4,11 +4,12 @@
 // answer back and the seat goes on. The opener confirms with a line of
 // its own (`SETTLED:`), by talks.mjs; nothing is confirmed for it. The
 // talk is kept in the job folder and holds delivery while it is open.
+import { cleared, newWords } from './talk-maker.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { roleText } from './lean-door.mjs';
+import { roleWords } from './role-words.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
 import { keepJson, readKept, settle, talkRules, TALK_CHARS }
@@ -104,9 +105,9 @@ async function turn(t, want) {
 
 const ownWords = (id) => `You are the ${agents().find((a) => a.id === id)
   .title} (${id}) of a UAE marketing agency.\n\n${
-  roleText(id, null).skill}`;
+  roleWords(id)}`;
 
-/** A colleague's call: its own model, instructions and pool, metered
+/** A colleague's call: its own model and instructions, metered
  * under the same job. It may ask others, unless it is already waiting
  * higher up this chain: then it answers, so no ring of questions locks. */
 async function colleague(t, who, task) {
@@ -153,15 +154,17 @@ async function verdict(t, talk) {
 }
 
 /** After three rounds: the manager rules, both say they have it. */
-const spec = (t, talk) => ({ id: talk.id, channel: 'open-talk',
+const spec = (t, talk, list) => ({ id: talk.id, channel: 'open-talk',
   opener: talk.asker, answerer: talk.to, about: talk.question,
   read: (x) => verdict(t, x),
   again: (words, x) => colleague(t, x.to,
     brief(t, x, 'Answer it.')),
   rule: (x) => colleague(t, x.ruler, brief(t, x, 'You are above both: '
     + `rule on it. ${RULE_ASK}`)),
-  act: (order, x) => colleague(t, x.to,
-    brief(t, x, `The ruling, which you follow: ${order}`)),
+  act: newWords(list, talk.id, talk.answer,
+    (task, x) => colleague(t, x.to, brief(t, x, task)),
+    async (task) => (await turn(t, task)).text,
+    () => { t.talks.set(talk.id, list[0]); keep(t, list[0]); }),
   have: async (who, x) => (who === t.seat.id
     ? (await turn(t, `Talk ${x.id} was ruled on: ${x.answer}\n`
       + HAVE_ASK)).text
@@ -177,7 +180,8 @@ async function run(t, talk) {
   t.talks.set(talk.id, talk);
   t.next = null;
   try {
-    await settle(list, { ...spec(t, talk), save });
+    await settle(list, { ...spec(t, talk, list), save });
+    if (list[0].stands === false) cleared(list[0]);
   } finally { running.delete(key); }
   return t.next;
 }

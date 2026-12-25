@@ -48,13 +48,14 @@ const sha = (x) => createHash('sha256').update(x).digest('hex')
 export const ACTIONS = ['picture-person', 'picture-edit'];
 
 /** A seat call metered under the job; `ask` replaces it (a test). */
-export const meteredAsk = (job, ask) => ask ?? (async (c) => {
+export const meteredAsk = (job, ask, send) => ask ?? (async (c) => {
   const { withUsage } = await import('./usage.mjs');
   const { claudeAsk } = await import('./claude-ask.mjs');
-  return withUsage({ actions: ACTIONS, job,
+  return withUsage({ actions: c.actions ?? ACTIONS,
+    renderModels: c.renderModels, job,
     step: `social-people-${c.step}`,
     role: 'generation-specialist', service: 'social-content' },
-  () => claudeAsk(c));
+  () => (send ?? claudeAsk)(c));
 });
 
 // the seat also carries its role's knowledge: the order comes last

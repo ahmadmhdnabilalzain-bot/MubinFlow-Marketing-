@@ -1,0 +1,71 @@
+{
+ "note": [
+  "What the model door needs to know of a service: the names a",
+  "call may use for it and the rule modules (org/model-door.json) its",
+  "calls carry beside the owner's rules."
+ ],
+ "aliases": {
+  "logo": "logo-and-identity",
+  "logo-identity": "logo-and-identity",
+  "organic-social": "social-content",
+  "paid": "social-campaigns",
+  "paid-social": "social-campaigns",
+  "paid-search": "social-campaigns",
+  "search-optimisation": "seo-geo",
+  "search-keywords": "seo-geo",
+  "social": "social-content"
+ },
+ "ignore": ["always"],
+ "services": {
+  "website": [
+   "mistakes-of-agents",
+   "ui-bans",
+   "ui-bans-2",
+   "ui-bans-3",
+   "ui-bans-judge",
+   "seo-geo-bans",
+   "ambition-copy",
+   "seo-geo-answer-blocks"
+  ],
+  "logo-and-identity": [
+   "mistakes-of-agents",
+   "ui-bans",
+   "ui-bans-2",
+   "ui-bans-3",
+   "ui-bans-judge",
+   "logo-bans",
+   "card-bans"
+  ],
+  "social-content": [
+   "mistakes-of-agents",
+   "ui-bans",
+   "ui-bans-2",
+   "ui-bans-3",
+   "ui-bans-judge",
+   "ambition-copy",
+   "briefing-gate",
+   "seo-geo-bans"
+  ],
+  "seo-geo": [
+   "mistakes-of-agents",
+   "seo-geo-bans",
+   "ambition-copy",
+   "seo-geo-answer-blocks"
+  ],
+  "social-campaigns": [
+   "mistakes-of-agents",
+   "ui-bans",
+   "ui-bans-2",
+   "ui-bans-3",
+   "ui-bans-judge",
+   "ambition-copy"
+  ],
+  "pictures-and-video": [
+   "mistakes-of-agents",
+   "ui-bans",
+   "ui-bans-2",
+   "ui-bans-3",
+   "ui-bans-judge"
+  ]
+ }
+}

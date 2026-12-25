@@ -15,20 +15,10 @@ let refillCalls = 0;
 export const REF_MARK = "REFERENCE-ITEM";
 const SCREENS = ["home", "plan", "figures", "orders", "invoice", "tiers"];
 
-const guide = (name: string, ids: string, extra = "") => ({
-  path: `skills/website-guide/${name}`,
-  text: `# ${name}\n${ids.split(" ").map((i) => `### ${i}. Item ${i}\n`)
-    .join("")}${extra}` });
+export const CARDS = ["4t", "4u", "4fq", "4mg"].map((id) => ({ id,
+  text: `Owner rule ${id} for websites.` }));
 
-export const FILES = [guide("anti-patterns.md", "L1 L2 S1"),
-  guide("anti-patterns-2.md", "M1 C1 T1"), guide("minimum-bar.md", ""),
-  guide("master-guide.md", "", "## Colour\n### G1. Balance\n"
-    + "## Spacing\n### G11. Scale\n## Typography\n### G18. Scale\n"),
-  guide("premium-brand-site.md", "", "## Concept\n- [ ] one\n"
-    + "## Performance gates\n- [ ] two\n")];
-
-export const core = marketingBuildCouncilCore(FILES,
-  { sector: "software", stage: "concept" });
+export const core = marketingBuildCouncilCore(CARDS);
 
 export const BRAND = {
   kind: "existing" as const,
@@ -39,7 +29,7 @@ export const BRAND = {
 
 export const input: MarketingCouncilInput = {
   core, brandSource: BRAND,
-  floor: marketingBuildCouncilFloor("software", []),
+  floor: marketingBuildCouncilFloor("software"),
   job: "INT-council-test", brief: "A UAE software suite for businesses.",
   websiteStudy: "The current site is one long page with one product.",
   statements: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ id: `S${n}`,
@@ -62,7 +52,7 @@ export type Script = {
   /** The refill drafts (R1, R2...) this member backs; the rest it rejects. */
   refillBacks?: (labels: string[]) => string[];
   noCore?: boolean; logo?: string; palette?: string[]; screens?: string[];
-  reads?: boolean; files?: string[]; cites?: string[];
+  cites?: string[];
   text?: (phase: string) => string | undefined;
 };
 
@@ -99,7 +89,7 @@ const concept = (id: string, n: number, s: Script,
   screenIds: s.screens ?? pools[at - 1]?.slice(0, 1)
     ?? [SCREENS[(slot(id) * 2 + n) % 6]!], sampleLabelled: true,
   pagePicturePrompt: `A whole page ${id} ${n}`,
-  cites: s.cites ?? ["L1", "G1"] });
+  cites: s.cites ?? ["4t", "4u"] });
 
 /** Five labels with as many different statements as there are. */
 function labelsOf(prompt: string): string[] {
@@ -174,14 +164,12 @@ export function member(id: string, s: Script = {}): MarketingCouncilMember
   & { calls: MarketingCouncilAsk[] } {
   const calls: MarketingCouncilAsk[] = [];
   return { id, calls, vendor: s.vendor ?? id, model: s.model ?? `${id}-model`,
-    ...(s.reads === undefined ? {} : { readsPacks: s.reads }),
     async ask(a) {
       calls.push(a);
       s.tick?.();
       if (s.hang) return new Promise(() => undefined);
       if (s.fail === a.phase) throw new Error(`${id} did not answer`);
-      return { text: answer(id, s, a), costUsd: s.costUsd ?? 0.01,
-        ...(s.files === undefined ? {} : { filesRead: s.files }) };
+      return { text: answer(id, s, a), costUsd: s.costUsd ?? 0.01 };
     } };
 }
 

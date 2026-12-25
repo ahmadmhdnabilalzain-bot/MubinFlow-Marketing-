@@ -28,7 +28,7 @@ export type SocialBrief = { business: string; sector: string;
   facts?: Record<string, { say: string; source: string }[]>;
   brandColours?: Record<string, string> };
 /** The motion of a reel or a story: one component of the generated
- * studio catalogue (skills/studio-catalogue), named with its family and
+ * studio components (packages/studio), named with its family and
  * its props. The picture of the piece is the plate it may use. */
 export type Motion = { family: string; component: string;
   props: Record<string, unknown> } & Partial<Record<"finish" | "then"

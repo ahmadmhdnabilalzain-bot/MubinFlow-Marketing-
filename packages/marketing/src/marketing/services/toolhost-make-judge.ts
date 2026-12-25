@@ -14,7 +14,7 @@ import {
 /** `media_make`, act judge. */
 export async function marketingToolJudge(env: MarketingToolEnv,
   i: MarketingMediaMakeInput): Promise<MarketingToolAnswer> {
-  marketingEnsureReferences({ pack: ["quality-reviewer"] });
+  marketingEnsureReferences({});
   const { attempts } = makeKit(env);
   const rows = await attempts.list(env.run.client, i.piece);
   const a = rows.find((x) => x.asset === i.asset

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
-import { settleScript } from './lib/social-film-script.mjs';
+import { settleScript } from './lib/social-film-talk.mjs';
 import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
 
 const WORDS = 'Change the second one before anything else.';

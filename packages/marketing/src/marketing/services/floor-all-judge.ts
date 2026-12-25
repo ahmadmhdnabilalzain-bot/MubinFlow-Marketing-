@@ -161,8 +161,7 @@ const low = (a: number | null, b: number | null) => a === null ? b
 /** Judges ours beside every reference of its kind that has pictures. */
 export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
   i: MarketingVisualJudgeInput): Promise<MarketingVisualVerdict> {
-  marketingEnsureReferences({ pack: ["creative-director"],
-    guidelines: true, evidence: true });
+  marketingEnsureReferences({ evidence: true });
   const st = marketingVisualState(i.kind, i.evidence, i.unreachable);
   const ids = st.judge;
   const bare = ids.filter((id) => (i.pictures[id] ?? []).length === 0);
@@ -190,7 +189,7 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
     const task = marketingVisualTask(i.kind, order.length, order.map(
       (_, k) => `${LABELS[k]}: ${files.filter((f) => f.name.startsWith(
         `${LABELS[k]}-`)).map((f) => f.name).join(", ")}`),
-    marketingStandardsFor(i.kind, undefined, true), i.arabic === true);
+    marketingStandardsFor(i.kind, true), i.arabic === true);
     const r = await ask(d, task, files, letters, extras);
     cost += r.cost; model = r.model; words = r.words;
     order.forEach((e, k) => {

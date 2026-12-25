@@ -36,8 +36,7 @@
     true, "actions": ["web-copy"]},
   "concept-talk": {"does": "judge", "add": true, "web": true, "actions":
     ["website-guide", "web-concept"]},
-  "talk": {"does": "judge", "add": true, "web": true, "actions":
-    ["picture-person"]},
+  "talk": {"does": "judge", "add": true, "web": true, "actions": []},
   "chat-talk": {"does": "judge", "actions": []},
   "talk-legal": {"does": "call", "artefact": "words", "add": true, "web": true,
     "actions": ["legal-page", "web-copy"]},
@@ -81,10 +80,6 @@
    "does": "judge",
    "add": true,
    "actions": ["app-restyle"]},
-  "website-studies": {
-   "does": "make",
-   "artefact": "words",
-   "actions": ["website-studies"]},
   "website-interaction": {
    "does": "make",
    "artefact": "words",
@@ -121,7 +116,7 @@
    "artefact": "words",
    "add": true,
    "web": true,
-   "actions": ["arabic-wording", "doc-arabic-brand-sheet"]},
+   "actions": ["arabic-wording"]},
   "arabic-headlines": {
    "does": "call",
    "artefact": "words",
@@ -219,22 +214,22 @@
    "does": "call",
    "artefact": "plan",
    "add": true,
-   "actions": ["tracking-plan", "doc-measurement-plan"]},
+   "actions": ["tracking-plan"]},
   "website-brief": {
    "does": "call",
    "artefact": "brief",
    "add": true,
-   "actions": ["strategy", "doc-website-brief"]},
+   "actions": ["strategy"]},
   "client-brief": {
    "does": "call",
    "artefact": "brief",
    "add": true,
-   "actions": ["client-question", "doc-client-brief"]},
+   "actions": ["client-question"]},
   "assessment-website": {
    "does": "call",
    "artefact": "assessment",
    "add": true,
-   "actions": ["doc-assessment-website"]},
+   "actions": []},
   "intake/start": {
    "does": "make",
    "artefact": "message",
@@ -398,7 +393,7 @@
    "actions": ["website-guide", "picture-product"]},
   "concept-distinct": {"does": "judge", "actions": ["strategy"]},
   "approve": {"does": "judge", "actions": ["strategy"]},
-  "motion-notes": {"does": "judge", "actions": ["film-shot"]},
+  "motion-notes": {"does": "judge", "actions": []},
   "client-talk": {
    "does": "make",
    "artefact": "message",
@@ -430,7 +425,6 @@
   ["^social-people-", "social-people-read"],
   ["^website-interaction-review", "website-interaction-review"],
   ["^website-interaction-", "website-interaction"],
-  ["^website-studies-", "website-studies"],
   ["^website-build-", "website-build"],
   ["^social-film-(draft|review|adjust)$", "social-picture"],
   ["^social-film-", "social-describe"],
@@ -444,9 +438,9 @@
   ["^(headline|edits|revise|route)(-|$)", "website-copy"]],
  "askSteps": {
   "locate": {"does": "judge", "actions": ["app-screen"]},
-  "read": {"does": "judge", "actions": ["picture-person"]},
-  "rewrite": {"does": "make", "actions": ["picture-person"]},
-  "lock-person": {"does": "judge", "actions": ["picture-person"]},
-  "cast": {"does": "make", "actions": ["picture-person"]},
-  "age": {"does": "judge", "actions": ["picture-person"]},
-  "judge": {"does": "judge", "actions": ["picture-person"]}}}
+  "read": {"does": "judge", "actions": []},
+  "rewrite": {"does": "make", "actions": []},
+  "lock-person": {"does": "judge", "actions": []},
+  "cast": {"does": "make", "actions": []},
+  "age": {"does": "judge", "actions": []},
+  "judge": {"does": "judge", "actions": []}}}

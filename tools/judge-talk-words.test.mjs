@@ -6,7 +6,6 @@ import 'tsx';
 import { judgeTalk, upSeats } from './lib/judge-talk.mjs';
 import { options } from './lib/lettering-draw.mjs';
 import { letterName } from './lib/lettering-pick.mjs';
-import { entries } from './lib/interaction-index.mjs';
 import { deps, scratch } from './lib/interaction-testkit.mjs';
 import { interactionStep, PLAN_DOC }
   from './lib/website-interaction.mjs';
@@ -57,10 +56,10 @@ test('a new version nobody spoke for is an event', async () => {
 test('the plan writer\'s own line is its turn', async (t) => {
   const { ctx, dir } = scratch(t);
   let n = 0;
-  const base = deps(entries());
+  const base = deps();
   const plan = JSON.parse((await base.ask({ name: 'adjust', task:
     'Apply every adjustment', system: '' })).text);
-  const d = deps(entries(), { review: () => ((n += 1) > 1
+  const d = deps({ review: () => ((n += 1) > 1
     ? { score: 95, adjustments: [] }
     : { score: 60, adjustments: [{ what: 'x', where: 'press',
       rule: 'way back' }] }),

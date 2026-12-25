@@ -77,5 +77,5 @@ test('only the dry runs with a fake seat set the hold override', () => {
     && !/test|cases|kit/.test(f)).filter((f) =>
     /env(\.|\[['"])MF_JUDGING_HOLD_FILE(['"]\])?\s*=[^=]/.test(
       fs.readFileSync(`${root}${f}`, 'utf8')));
-  assert.deepEqual(sets.sort(), ['door-ab.mjs', 'pool-exam.mjs']);
+  assert.deepEqual(sets.sort(), []);
 });

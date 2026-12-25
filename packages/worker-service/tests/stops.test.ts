@@ -164,7 +164,7 @@ describe("a paid step still failing after a week", () => {
   });
 
   it("is still tried weekly when it costs nothing", async () => {
-    const r = counted("floor-guidelines");
+    const r = counted("concept-preview");
     await r.ticks(40);
     expect(r.ran()).toBeGreaterThan(8);
   });

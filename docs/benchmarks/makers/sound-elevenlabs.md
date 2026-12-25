@@ -1,8 +1,7 @@
 # ElevenLabs: speech, sound effects and music, the maker's guide
 
 Read 2026-12-24 (5aw). Own words only. Sources: ElevenLabs's
-documentation pages, listed in org/guide-coverage/elevenlabs. The pack
-skills/elevenlabs holds the longer working notes.
+documentation pages, listed in org/guide-coverage/elevenlabs.
 
 ## Speech
 

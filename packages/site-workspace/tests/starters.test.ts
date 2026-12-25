@@ -9,30 +9,30 @@ import { packSource } from "../src/pack-source";
 import { DRAWN_FILES, drawnFile, seed } from "../src/seed";
 import { WorkspaceTree } from "../src/tree";
 
-const SKILL = path.resolve(__dirname, "../../../skills/web-developer");
-const T = path.join(SKILL, "templates");
+const SKILL = path.resolve(__dirname, "../starters");
+const T = SKILL;
 const names = existsSync(T) ? readdirSync(T).filter((n) =>
   n.endsWith("-starter")) : [];
 const dir = mkdtempSync(path.join(tmpdir(), "sw-st-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 describe.skipIf(names.length === 0)("the starters of the packs", () => {
-  const src = packSource([{ id: "web-developer", dir: SKILL }]);
+  const src = packSource([{ id: "starters", dir: SKILL }]);
   it.each(Object.keys(DRAWN_FILES))("%s leaves its drawn files", (n) => {
     const tree = new WorkspaceTree(path.join(dir, `drawn-${n}`));
-    const r = seed(tree, src, `web-developer/templates/${n}`);
+    const r = seed(tree, src, `starters/${n}`);
     expect(r.skipped.length).toBeGreaterThan(0);
     expect(r.copied.filter((f) => drawnFile(`${n}/${f}`))).toEqual([]);
   });
   it("refuses a folder that holds only drawn files", () => {
     const tree = new WorkspaceTree(path.join(dir, "only"));
     expect(() => seed(tree, src,
-      "web-developer/templates/blender-products-starter/public/models"))
+      "starters/blender-products-starter/public/models"))
       .toThrow(/objects are never drawn in code/);
   });
   it.each(names)("%s seeds whole and passes the allowlist", (n) => {
     const tree = new WorkspaceTree(path.join(dir, n));
-    const r = seed(tree, src, `web-developer/templates/${n}`);
+    const r = seed(tree, src, `starters/${n}`);
     expect(r.copied.length).toBeGreaterThan(0);
     for (const f of r.copied) {
       expect(readFileSync(path.join(tree.root, f)).equals(

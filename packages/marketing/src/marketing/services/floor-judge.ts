@@ -53,9 +53,6 @@ export type MarketingFloorJudgeInput = {
   job: string; kind: "pictures" | "page"; subject: string; round: number;
   /** The business's sector, in a floor sector's name or its own words. */
   sector: string; ours: MarketingFloorCapture;
-  /** The guidelines ours is marked on, met or not met (LEDGER 4mj);
-   * none while none are written. */
-  guidelines?: { id: string; sentence: string; check: string }[];
   /** The concept ours is the picture of (LEDGER 4qh): the judge says
    * whether ours matches it; a point not met sends ours back. */
   concept?: string;
@@ -152,7 +149,6 @@ const ORIGINALITY = '"originality" (0 to 10, never null) is how far the '
 
 /** The judge's task: the four, blind, and the form of the answer. */
 export function marketingFloorTask(order: Entry[], kind: string,
-  guidelines: { id: string; sentence: string }[] = [],
   standards = "", concept = ""): string {
   const names = (e: Entry, i: number) => `${LABELS[i]}: ${e.cap.files
     .map((f) => blindName(i, f)).join(", ")}`;
@@ -166,7 +162,6 @@ export function marketingFloorTask(order: Entry[], kind: string,
     + "only what you see. Reply with one JSON object only: "
     + `{"A": {${form}, "originality": n}, ...} for every letter. `
     + ABSENT + ORIGINALITY,
-  ...marketingFloorGuidelineAsk(order, guidelines),
   ...marketingFloorMatchAsk(oursLetter(order), concept),
   ...marketingFloorReskinAsk(oursLetter(order),
     floorSites(order).map((f) => f.letter)),
@@ -178,18 +173,6 @@ const oursLetter = (order: Entry[]) => LABELS[order.findIndex((e) =>
 /** Each floor site shown, with the letter it was shown under. */
 const floorSites = (order: Entry[]) => order.flatMap((e, i) =>
   e.who === "ours" ? [] : [{ letter: LABELS[i] as string, url: e.who }]);
-
-/** The extra question: each guideline, for the one that is ours. */
-function marketingFloorGuidelineAsk(order: Entry[],
-  guidelines: { id: string; sentence: string }[]): string[] {
-  if (guidelines.length === 0) return [];
-  const at = LABELS[order.findIndex((e) => e.who === "ours")];
-  return [`Then, for candidate ${at} only, say whether each guideline is `
-    + "met, judging only what you see and the measures given. Add to the "
-    + 'same JSON object a key "guidelines": {"<id>": {"met": true or '
-    + 'false, "note": "one short reason"}, ...} for every id:',
-  ...guidelines.map((g) => `- ${g.id}: ${g.sentence}`)];
-}
 
 type Judged = Record<string, Partial<Record<
   typeof MARKETING_FLOOR_JUDGED[number] | "originality", number | null>>
@@ -278,16 +261,16 @@ export function marketingFloorAbsent(j: Judged[string] | undefined,
   return out;
 }
 
-/** One judge call, read. An answer that slips in shape (a score, a
- * guideline mark or a re-skin answer missing or wrong) is asked again
+/** One judge call, read. An answer that slips in shape (a score or
+ * a re-skin answer missing or wrong) is asked again
  * once, with the same pictures: the judgement's one slip, as the repair
  * turn of LEDGER 4mq; a second slip stops it. Both calls are paid. */
 async function askAndRead(d: MarketingFloorJudgeDeps, order: Entry[],
-  task: string, want: { id: string }[], still: boolean, asked = false) {
+  task: string, still: boolean, asked = false) {
   const files = blindFiles(order);
   const read = (t: string) => ({ j: marketingFloorParse(t),
     absent: marketingFloorAbsent(marketingFloorParse(t)[oursLetter(order)],
-      still), marks: marketingFloorMarks(t, want),
+      still),
     reskin: marketingFloorReskins(t, floorSites(order)),
     matches: marketingFloorMatches(t, asked), said: said(t) });
   const r = await d.judge({ task, files });
@@ -312,20 +295,18 @@ function said(t: string): string {
 /** Judges ours beside three floor sites and returns the verdict. */
 export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   i: MarketingFloorJudgeInput): Promise<MarketingFloorVerdict> {
-  marketingEnsureReferences({ pack: ["creative-director"],
-    guidelines: true });
+  marketingEnsureReferences({});
   const { got: caps, sites, notes } = await captureThree(d, i.sector);
   const order = d.shuffle<Entry>([{ who: "ours", cap: i.ours },
     ...caps]);
-  const want = i.guidelines ?? [];
   const still = i.kind === "pictures";
   const id = marketingFloorTalkId("floor", i.job, i.kind, i.subject);
-  const { j, marks, reskin, absent, r, matches, said: words } =
-    await askAndRead(d, order, [marketingFloorTask(order, i.kind, want,
-      marketingStandardsFor(still ? "concept" : "page", undefined, true,
-        marketingFloorSectorOf(i.sector) ?? undefined), i.concept ?? ""),
+  const { j, reskin, absent, r, matches, said: words } =
+    await askAndRead(d, order, [marketingFloorTask(order, i.kind,
+      marketingStandardsFor(still ? "concept" : "page", true),
+      i.concept ?? ""),
     MARKETING_JUDGE_WORDS].join("\n"),
-    want, still, (i.concept ?? "") !== "");
+    still, (i.concept ?? "") !== "");
   const by = (who: string) => {
     const at = order.findIndex((e) => e.who === who);
     return scoresOf(j[LABELS[at] as string] ?? {}, order[at]!.cap,
@@ -346,7 +327,7 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
     { ours: original("ours"), floor: floor.map((f) => f.originality) });
   const at = d.now();
   const outcome = marketingFloorOutcome(c.falls, i.round,
-    marks.filter((g) => !g.met).length + matches.filter((x) => !x.met)
+    matches.filter((x) => !x.met)
       .length, reskin.length);
   const talk = await marketingFloorTalk(d, {
     id, words, made: i.words,
@@ -354,36 +335,16 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
       : "graphic-designer"), version: `round ${i.round}`, at,
     open: outcome === "pass" ? null : [...c.falls.map((f) =>
       `${f.criterion} ${f.ours} under ${f.floor}`),
-    ...marks.filter((g) => !g.met).map((g) => `guideline ${g.id} not met`),
     ...matches.filter((x) => !x.met).map(() => "a concept point not met"),
     ...reskin.map(() => "a re-skin of a floor site")].join("; ") });
   return MarketingFloorVerdict.parse({ jobNumber: i.job, kind: i.kind,
     subject: i.subject, round: i.round,
     sector: marketingFloorSectorOf(i.sector) ?? "all",
-    judge: r.model, costUsd: r.costUsd, guidelines: marks, reskin,
+    judge: r.model, costUsd: r.costUsd, reskin,
     shown: order.map((e) => e.who), ours, oursOriginality:
       original("ours"), floor, ...c,
     ...(Object.keys(absent).length > 0 ? { absent } : {}),
     notes: [...notes, ...order.flatMap((e) => e.cap.notes ?? [])],
     outcome, at, ...(talk ? { talk } : {}),
     ...(matches.length > 0 ? { matches } : {}) });
-}
-
-/** The judge's mark on each guideline: every id, once; throws when one
- * is missing, unknown or not true or false. */
-export function marketingFloorMarks(answer: string,
-  want: { id: string }[]): { id: string; met: boolean; note?: string }[] {
-  if (want.length === 0) return [];
-  const m = /\{[\s\S]*\}/.exec(answer);
-  const got = (JSON.parse(m?.[0] ?? "{}") as { guidelines?: Record<string,
-    { met?: unknown; note?: unknown }> }).guidelines ?? {};
-  return want.map((g) => {
-    const x = got[g.id];
-    if (typeof x?.met !== "boolean") {
-      throw new Error(`floor judge: no met or not met for guideline ${g.id}`);
-    }
-    const note = typeof x.note === "string"
-      ? marketingToldCut(x.note.trim(), 300) : "";
-    return { id: g.id, met: x.met, ...(note === "" ? {} : { note }) };
-  });
 }

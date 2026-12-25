@@ -158,8 +158,7 @@ async function rubricStep(a, seat, judge) {
 export async function main(argv) {
   const a = parseArgs(argv);
   const ev = evidenceNow();
-  await ensureReferences({ pack: ['creative-director'],
-    guidelines: true, evidence: true, pictures: splitRefused(
+  await ensureReferences({ evidence: true, pictures: splitRefused(
       evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
     ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
       : {}) });

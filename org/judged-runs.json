@@ -30,13 +30,6 @@
    "by": "owner"
   },
   {
-   "scope": "door-ab",
-   "what": "the A/B of the knowledge door",
-   "why": "the owner lifted the hold for it",
-   "rule": "4vh",
-   "by": "owner"
-  },
-  {
    "scope": "arabic-gate",
    "what": "the Arabic gate run",
    "why": "the owner lifted the hold for it",

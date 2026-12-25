@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './craft-handover.mjs';
-import { sha16 } from './knowledge-pool.mjs';
+import { sha16 } from './ledger-scope.mjs';
 import { requiredGuides } from './prompt-record.mjs';
 import { bindingPage } from './rule-binding.mjs';
 

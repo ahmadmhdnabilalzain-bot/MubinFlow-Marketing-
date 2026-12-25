@@ -7,7 +7,7 @@
 // capped (4ui), an overrun is flagged.
 import 'tsx';
 import { spawnClaude } from "./lib/claude-spawn.mjs";
-import { withKnowledge, withPassages } from "./lib/model-door.mjs";
+import { withKnowledge } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 import { modelOfAgent }
   from './lib/seat-model.mjs';
@@ -75,7 +75,7 @@ function doorTry(ctx, system, task, query) {
   return withUsage(ctx, () => gatedCommand({ provider: "anthropic", model:
     MODEL, query, estimateUsd: 0.7 }, async (k) => {
     const j = await plainRun(withKnowledge(system, k),
-      withPassages(task, k));
+      task);
     const u = j.usage ?? {};
     return { costUsd: j.total_cost_usd ?? 0, text: j.result.trim(),
       kind: "agent", requestId: j.session_id, units: { tokensIn:

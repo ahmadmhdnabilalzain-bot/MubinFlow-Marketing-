@@ -5,7 +5,6 @@
 // the process that runs the tools (`start`).
 import path from "node:path";
 import { MARKETING_WORKSPACE_LIMITS } from "@payroll/contract";
-import { readAgentFile } from "@payroll/marketing-runner";
 import {
   DockerRunner, PreviewStore, SiteWorkspace, packSource, previewServer,
   type BuildRunner, type PackSource,
@@ -22,18 +21,19 @@ export type WorkspacePart = {
 };
 
 export type WorkspaceDeps = {
-  /** The packs the web developer reads; the agent file's by default. */
+  /** The starter sites; the repository's by default. */
   packs?: PackSource;
-  /** The repository root, to find `agents/web-developer/agent.md`. */
+  /** The repository root, to find the starter sites. */
   root?: string;
   /** The runner; the docker one if unset. */
   runner?: BuildRunner;
 };
 
-/** The packs of the web developer, read-only and confined, bytes as
- * they are. */
-export function webDeveloperPacks(root: string): PackSource {
-  return packSource(readAgentFile(root, "web-developer").packs);
+/** The starter sites the `seed` act copies, named `starters/<name>`:
+ * working code of `packages/site-workspace/starters` (LEDGER 5dt). */
+export function workspaceStarters(root: string): PackSource {
+  return packSource([{ id: "starters",
+    dir: path.join(root, "packages", "site-workspace", "starters") }]);
 }
 
 /** The part, or null when it is off. */
@@ -52,7 +52,7 @@ export function workspacePart(c: WorkspaceConfig, d: WorkspaceDeps):
     previews, limits: { calls: L.callsPerTask, builds: L.buildsPerTask,
       installs: L.installsPerTask, previews: L.previewsPerTask,
       imports: L.importsPerTask },
-    packs: d.packs ?? webDeveloperPacks(d.root ?? process.cwd()) });
+    packs: d.packs ?? workspaceStarters(d.root ?? process.cwd()) });
   return {
     host: { act: (ctx, call) => service.act(ctx, call),
       putBytes: (ctx, rel, bytes) => service.putBytes(ctx, rel, bytes),

@@ -7,6 +7,8 @@ import {
   CLIENT, ENV, FULL, freshDb, host,
 } from "./kit";
 
+const part = (h: Awaited<ReturnType<typeof host>>, id: string) =>
+  h.report().parts.find((p) => p.id === id);
 
 const part = (h: Awaited<ReturnType<typeof host>>, id: string) =>
   h.report().parts.find((p) => p.id === id);

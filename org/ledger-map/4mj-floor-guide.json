@@ -1,16 +1,9 @@
 [
   {
     "id": "4mj",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/floor-guide.test.ts",
-      "tools/floor-guidelines.test.mjs",
-      "lab/w-floor-guide/planted-faults.md",
-      "packages/marketing/tests/marketing/floor-guide-use.test.ts",
-      "packages/runner/tests/council-floor-guidelines.test.ts",
-      "tools/council-gate.test.mjs"
-    ],
-    "fix": "None needed; the live run is the last proof (lab/w-floor-guide/)"
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "superseded by 5dt: the guidelines were pool text; gone"
   }
 ]

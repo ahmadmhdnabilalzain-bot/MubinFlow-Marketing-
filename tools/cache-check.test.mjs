@@ -14,7 +14,6 @@ import { assemble } from "./lib/model-door.mjs";
 import { analyse, prefixHash } from "./lib/cache-check-live.mjs";
 import { CACHE_BOUNDARY, systemWith } from "./lib/prompt-cache.mjs";
 
-const POOL = { segments: [{ id: "website/rules", sha: "aa" }] };
 const RULES = { version: "v1", services: ["website"] };
 let n = 0;
 // seconds after 10:00:00 UAE on the day, as a usage line writes it
@@ -24,7 +23,7 @@ const call = (sec, cacheRead, extra = {}) => ({ at: at(sec),
   callId: `c${n += 1}`, job: "J", step: "s", role: "r",
   provider: "anthropic", model: "claude-sonnet-5-5", outcome: "ok",
   units: { tokensIn: 100_000, tokensOut: 5, cacheRead,
-    cacheWrite: 100_000 - cacheRead }, pool: POOL, rules: RULES,
+    cacheWrite: 100_000 - cacheRead }, rules: RULES,
   ...extra });
 
 test("a call path without the boundary fails; one that carries passes",
@@ -118,8 +117,8 @@ test("cold calls are not held to a read: first, and after the TTL", () => {
   assert.equal(r.cold, 2);
   assert.equal(r.warm, 0);
   assert.deepEqual(r.problems, []);
-  const other = analyse([call(0, 0), call(120, 0, { pool: { segments: [{
-    id: "website/rules", sha: "bb" }] } })], "2026-12-20");
+  const other = analyse([call(0, 0), call(120, 0, { rules: {
+    ...RULES, version: "v2" } })], "2026-12-20");
   assert.equal(other.cold, 2, "another prefix is cold");
   const model = analyse([call(0, 0), call(120, 0, { model: "m2" })],
     "2026-12-20");
@@ -140,8 +139,8 @@ test("a call whose words broke a rule still counts: its cache was real",
     assert.equal(r.misses.length, 1);
   });
 
-test("lines with no pool record, other days, errors are left out", () => {
-  const lines = [call(0, 0), call(120, 0, { pool: undefined }),
+test("lines with no rules record, other days, errors are left out", () => {
+  const lines = [call(0, 0), call(120, 0, { rules: undefined }),
     call(240, 0, { outcome: "error" }), call(300, 0, { at: "2026-12-19"
       + "T10:00:00.000+04:00" }), call(360, 0, { provider: "fal" })];
   const r = analyse(lines, "2026-12-20");

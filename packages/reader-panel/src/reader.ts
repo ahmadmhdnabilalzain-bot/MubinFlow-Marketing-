@@ -48,9 +48,9 @@ async function once(a: Ask, id: ReaderId, system: string, p: Piece,
 
 /** An answer that does not parse is a failed reading, tried once more;
  * the second failure stands as a failed reading. Both are kept. */
-export async function readOne(a: Ask, id: ReaderId, pack: string,
-  p: Piece, w: Where): Promise<ReadingRecord[]> {
-  const system = systemFor(id, pack);
+export async function readOne(a: Ask, id: ReaderId, p: Piece,
+  w: Where): Promise<ReadingRecord[]> {
+  const system = systemFor(id);
   const first = await once(a, id, system, p, w, 1);
   if (first.ok) return [first];
   const second = await once(a, id, system, p, w, 2);

@@ -41,7 +41,7 @@ function openOrder(name, change = {}, noRead = false) {
 /** A member that answers each round from its prompt, as a model would. */
 function member(id, vendor, bench = 'council') {
   const pick = (p, re) => [...p.matchAll(re)].map((m) => m[1]);
-  return { id, vendor, model: `${id}-model`, readsPacks: false,
+  return { id, vendor, model: `${id}-model`, 
     async ask(a) {
       const p = a.prompt;
       const logo = /logo file: (\S+)/.exec(p)?.[1];
@@ -53,7 +53,7 @@ function member(id, vendor, bench = 'council') {
       }
       if (a.phase === 'brainstorm') {
         return out({ sector: 's', attractive: 'a', extraValue: 'v',
-          core: /website knowledge core, id (\w{16})/.exec(p)?.[1] });
+          core: /owner's rules, id (\w{16})/.exec(p)?.[1] });
       }
       if (a.phase === 'draft') {
         return out({ concepts: [1, 2].map((n) => concept(id, n, logo,

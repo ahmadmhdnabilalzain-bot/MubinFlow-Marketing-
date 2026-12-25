@@ -91,7 +91,7 @@ test('--dry files a proof through the real door, spending nothing',
     const chat = fs.readFileSync(path.join(out, 'live-WEB-02.txt'), 'utf8');
     assert.match(chat, /MODE: dry \(stand-in door; no model was called\)/);
     assert.match(chat, /usage line: ok cost=0 /);
-    assert.match(chat, /door: agent=client-onboarding packs=[1-9]\d* /);
+    assert.match(chat, /door: agent=client-onboarding packs=0 /);
     assert.match(chat, /delivered=true/);
     const ar = fs.readFileSync(path.join(out, 'live-LOGO-AR.txt'), 'utf8');
     assert.match(ar, /model=claude-opus-5-6/);
@@ -121,7 +121,8 @@ test('a live step with the hold open is one door call and a usage line',
       assert.equal(asked, 1);
       assert.equal(lines.length, 1);
       assert.equal(lines[0].agent, 'account-manager');
-      assert.ok(lines[0].packs.length > 0);
+      // no pack of the old pool goes with a call (5dt)
+      assert.deepEqual(lines[0].packs ?? [], []);
     } finally {
       useSpawn(null);
       for (const k of ['MF_JUDGING_HOLD_FILE', 'MF_SPEND_ROOT',

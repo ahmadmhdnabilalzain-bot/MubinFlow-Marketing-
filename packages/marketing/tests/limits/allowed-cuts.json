@@ -68,8 +68,6 @@
   "packages/marketing/src/marketing/services/finish-picture.ts": [1, "d"],
   "packages/marketing/src/marketing/services/finish-types.ts": [1, "d"],
   "packages/marketing/src/marketing/services/floor-all-judge.ts": [3, "x"],
-  "packages/marketing/src/marketing/services/floor-guide-guard.ts": [1, "d"],
-  "packages/marketing/src/marketing/services/floor-guide-prompts.ts": [3, "x"],
   "packages/marketing/src/marketing/services/floor-judge.ts": [5, "s"],
   "packages/marketing/src/marketing/services/floor-live-judge.ts": [1, "x"],
   "packages/marketing/src/marketing/services/floor-pair.ts": [1, "x"],

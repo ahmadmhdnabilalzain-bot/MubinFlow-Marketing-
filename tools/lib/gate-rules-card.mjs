@@ -109,8 +109,7 @@ export const CARD_GATES = [
       card[f] ?? '').trim()).map((f) => `card ${id}: ${f} is empty`)) },
   { id: 'card-reach', ledger: '5ag', by: 'code',
     checks: '`reaches` says how the card reaches the reference sites of its '
-      + 'sector; `studyLines` quotes, word for word and parted by ||, the '
-      + 'study lines of the pool it used.',
+      + 'sector.',
     run: (c) => each(c, (card, id) => reachFaults(card, id)) },
   { id: 'card-build', ledger: '5bb', by: 'code',
     checks: '`phone` says what the phone does; `carries` is one of live '

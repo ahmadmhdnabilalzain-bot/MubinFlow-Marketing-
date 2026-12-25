@@ -2,7 +2,7 @@
 // other: nothing that makes, renders or searches.
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { storedServices } from "../src/pack-scope";
+import { storedServices } from "../src/services";
 import { toolNamesFor } from "../src/subsets";
 
 const ROOT = path.resolve(import.meta.dirname, "../../..");

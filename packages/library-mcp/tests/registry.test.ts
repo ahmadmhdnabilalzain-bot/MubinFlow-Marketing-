@@ -24,9 +24,9 @@ describe("shadcn-compatible registry", () => {
     expect(html.target).toBe("public/marketing/beams.html");
   });
   it("installs a text entry as a markdown note", () => {
-    const f = marketingRegistryFind(cat, "design-design-md-guide")!;
+    const f = marketingRegistryFind(cat, "design-from-identity")!;
     expect(f.files[0]!.target).toBe(
-      "docs/marketing/design-design-md-guide.md");
+      "docs/marketing/design-from-identity.md");
     expect(f.files[0]!.content!.length).toBeGreaterThan(200);
   });
   it("tells how to use each item and what it depends on", () => {

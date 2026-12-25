@@ -12,10 +12,11 @@ const brief = { languages: ['en'], business: 'Studio', goals: 'Brand awareness',
   mustNotSay: ['Any price'] };
 const forms = (x) => guidesFor([x], brief);
 
-test('a film reel carries the film guide; a post does not', () => {
-  assert.match(forms('a reel with a generated `film` (kind reel)'),
-    /# Generated film for reels and stories/);
-  assert.doesNotMatch(forms('a post (kind post)'), /Generated film/);
+test('a film reel is told its one idea; no playbook page rides', () => {
+  const film = forms('a reel with a generated `film` (kind reel)');
+  assert.match(film, /For the `film` piece/);
+  assert.doesNotMatch(film, /# Generated film for reels and stories/);
+  assert.doesNotMatch(forms('a post (kind post)'), /For the `film` piece/);
 });
 test('a carousel is told its slides', () => {
   assert.match(forms('a carousel (kind carousel)'), /design\.slides|`slides`/);
@@ -42,7 +43,7 @@ test('planted: the loop writer sends the guides in its task', async () => {
     folder: scratchFolder() })(brief, ['2026-12-28'],
     'instagram', '', [], ['a reel with a generated `film` (kind reel)'])
     .catch(() => {});
-  assert.match(task, /Generated film for reels/);
+  assert.match(task, /For the `film` piece/);
 });
 
 test('a static and a motion reel each carry their own guide', () => {

@@ -1,7 +1,7 @@
 // Scripted seats for the dry run: the same door, usage meter and guide
 // receipts as a real call, with a written answer in place of the model.
 // Nothing is sent and nothing is paid.
-import { withKnowledge, withPassages } from '../model-door.mjs';
+import { withKnowledge } from '../model-door.mjs';
 import { claudeUnits } from '../prompt-cache.mjs';
 import { gatedCommand } from '../usage.mjs';
 
@@ -12,7 +12,7 @@ export function scriptedAsk(answer) {
     stepKind: step === 'review' ? 'review' : 'make', askStep: step,
     estimateUsd: 0 }, async (k) => {
     // what a seat would have been sent: the door's rules and passages
-    const sent = `${withKnowledge(system, k)}\n${withPassages(task, k)}`;
+    const sent = `${withKnowledge(system, k)}\n${task}`;
     return { text: answer({ task, step, sent }), costUsd: 0, model,
       units: claudeUnits({ input_tokens: 0, output_tokens: 0 }) };
   });

@@ -19,7 +19,7 @@ async function seat(dir, service, agent = 'marketing-strategist') {
   const { marketingClaudeCouncilMember } = await import(
     '../packages/runner/src/council-member.ts');
   const { marketingMeteredSeat } = await import(
-    '../packages/runner/src/floor-seats.ts');
+    '../packages/runner/src/metered-seat.ts');
   const { marketingTestClock } = await import(
     '../packages/marketing/src/marketing/index.ts');
   const { randomUUID } = await import('node:crypto');
