@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"391f5214bb",
+   "hash":"h391f5214bb",
    "tags":[
    "read","store","pages","listings","live","marketplace","product",
    "release"
@@ -14,7 +14,7 @@
   ]},
   {"file":
    "checkout.md",
-   "hash":"6b611de203",
+   "hash":"h6b611de203",
    "tags":[
    "payment","checkout","cent","step","judgment","order","shows","test"
   ],"sections":[
@@ -33,7 +33,7 @@
   ]},
   {"file":
    "customer-service.md",
-   "hash":"ed5434bee0",
+   "hash":"hed5434bee0",
    "tags":[
    "messages","service","marketing","read","charges","business","free",
    "staff"
@@ -54,7 +54,7 @@
   ]},
   {"file":
    "delivery-returns.md",
-   "hash":"42d9db9ded",
+   "hash":"h42d9db9ded",
    "tags":[
    "returns","cost","carriers","promise","delivery","rate","reasons",
    "couriers"
@@ -73,7 +73,7 @@
   ]},
   {"file":
    "marketplace-listings.md",
-   "hash":"b5c5140bb5",
+   "hash":"hb5c5140bb5",
    "tags":[
    "pages","cent","price","listings","product","brand","referral",
    "return"
@@ -92,7 +92,7 @@
   ]},
   {"file":
    "payments.md",
-   "hash":"cc17979c21",
+   "hash":"hcc17979c21",
    "tags":[
    "cent","order","card","payments","page","judgment","later","cost"
   ],"sections":[
@@ -110,7 +110,7 @@
   ]},
   {"file":
    "pricing-promotions.md",
-   "hash":"93ae73f93e",
+   "hash":"h93ae73f93e",
    "tags":[
    "price","cent","discount","order","judgment","contribution","bundles",
    "margin"
@@ -129,7 +129,7 @@
   ]},
   {"file":
    "product-feeds.md",
-   "hash":"3a8a21c806",
+   "hash":"h3a8a21c806",
    "tags":[
    "feeds","page","labels","product","item","price","judgment","titles"
   ],"sections":[
@@ -148,7 +148,7 @@
   ]},
   {"file":
    "product-page.md",
-   "hash":"59205cc96e",
+   "hash":"h59205cc96e",
    "tags":[
    "page","price","product","delivery","feeds","review","check","image"
   ],"sections":[
@@ -167,7 +167,7 @@
   ]},
   {"file":
    "reviews-and-user-content.md",
-   "hash":"c19b3d6e58",
+   "hash":"hc19b3d6e58",
    "tags":[
    "reviews","products","page","request","ratings","read","check",
    "client"
@@ -187,7 +187,7 @@
   ]},
   {"file":
    "seasonal-playbooks.md",
-   "hash":"d3331b9c2a",
+   "hash":"hd3331b9c2a",
    "tags":[
    "dates","dubai","gifting","march","ramadan","sale","last","calendar"
   ],"sections":[
@@ -207,7 +207,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"fb5ccf763b",
+   "hash":"hfb5ccf763b",
    "tags":[
    "supports","https","tier","title","published","publisher","retrieved",
    "google"
@@ -266,7 +266,7 @@
   ]},
   {"file":
    "store-platforms.md",
-   "hash":"6c9f5d74a8",
+   "hash":"h6c9f5d74a8",
    "tags":[
    "month","pages","cent","plans","plus","shopify","basic","card"
   ],"sections":[
@@ -286,7 +286,7 @@
   ]},
   {"file":
    "store-structure.md",
-   "hash":"d2d9eeaaef",
+   "hash":"hd2d9eeaaef",
    "tags":[
    "page","product","collections","filters","search","judgment","read",
    "arabic"
@@ -307,7 +307,7 @@
   ]},
   {"file":
    "uae-landscape.md",
-   "hash":"82c08a72ed",
+   "hash":"h82c08a72ed",
    "tags":[
    "marketplace","billion","store","cent","list","commerce","fees",
    "channels"
@@ -325,7 +325,7 @@
   ]},
   {"file":
    "unit-economics.md",
-   "hash":"c9d8d7b296",
+   "hash":"hc9d8d7b296",
    "tags":[
    "order","contribution","cent","costs","return","spend","check",
    "method"

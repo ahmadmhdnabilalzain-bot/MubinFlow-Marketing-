@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"718e412c68",
+   "hash":"h718e412c68",
    "tags":[
    "read","frameworks","playbooks","reports","examples","data","limits",
    "dashboards"
@@ -18,7 +18,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"9ea6608eec",
+   "hash":"h9ea6608eec",
    "tags":[
    "support","google","retrieved","title","https","published","publisher",
    "tier"
@@ -240,7 +240,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"1ba704e7a7",
+   "hash":"h1ba704e7a7",
    "tags":[
    "events","read","reports","client","figure","data","limits","tools"
   ],"sections":[
@@ -261,7 +261,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"5c080cbbab",
+   "hash":"h5c080cbbab",
    "tags":[
    "dates","days","report","forecasts","year","data","client","ramadan"
   ],"sections":[
@@ -283,7 +283,7 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"38b03c072f",
+   "hash":"h38b03c072f",
    "tags":[
    "numbers","rate","total","checklist","client","comparison","data",
    "data-quality"
@@ -296,7 +296,7 @@
   ]},
   {"file":
    "report-review.md",
-   "hash":"6224f5e7db",
+   "hash":"h6224f5e7db",
    "tags":[
    "client","report","result","owner","page","review","appendix",
    "campaign"
@@ -310,7 +310,7 @@
   ]},
   {"file":
    "review-and-coaching.md",
-   "hash":"d56dd86aa6",
+   "hash":"hd56dd86aa6",
    "tags":[
    "review","note","data","number","time","coach","work","change"
   ],"sections":[
@@ -327,7 +327,7 @@
   ]},
   {"file":
    "review-recommendation.md",
-   "hash":"c45abc2fa3",
+   "hash":"hc45abc2fa3",
    "tags":[
    "consult","document","access","marks","measured","names","note",
    "number"
@@ -338,7 +338,7 @@
  {"dir":"examples","files":[
   {"file":
    "arabic-summary-wajeeh.md",
-   "hash":"488e10189a",
+   "hash":"h488e10189a",
    "tags":[
    "dhabi","orders","shops","march","درهم","dubai","أبوظبي","revenue"
   ],"sections":[
@@ -351,7 +351,7 @@
   ]},
   {"file":
    "caveat-khazna.md",
-   "hash":"4a768ec32b",
+   "hash":"h4a768ec32b",
    "tags":[
    "figure","caveat","headline","spend","agreed","days","lender","return"
   ],"sections":[
@@ -363,7 +363,7 @@
   ]},
   {"file":
    "client-report-daleel.md",
-   "hash":"09e99897c8",
+   "hash":"h09e99897c8",
    "tags":[
    "jobs","cost","source","monthly","against","days","spend","booked"
   ],"sections":[
@@ -381,7 +381,7 @@
   ]},
   {"file":
    "dashboard-tharwa.md",
-   "hash":"9b64907005",
+   "hash":"h9b64907005",
    "tags":[
    "leads","source","qualified","month","page","spend","days","filters"
   ],"sections":[
@@ -399,7 +399,7 @@
   ]},
   {"file":
    "dup-correction-libas.md",
-   "hash":"4504c2e6c1",
+   "hash":"h4504c2e6c1",
    "tags":[
    "order","amber","correction","daily","check","platform","shared",
    "events"
@@ -411,7 +411,7 @@
   ]},
   {"file":
    "geo-limits-qasr.md",
-   "hash":"0e32d2d98c",
+   "hash":"h0e32d2d98c",
    "tags":[
    "weeks","limits","makes","test","control","result","search","fujairah"
   ],"sections":[
@@ -422,7 +422,7 @@
   ]},
   {"file":
    "incident-layali.md",
-   "hash":"fa4b7e2ed5",
+   "hash":"hfa4b7e2ed5",
    "tags":[
    "order","hour","source","cart","fault","method","owner","change"
   ],"sections":[
@@ -434,7 +434,7 @@
   ]},
   {"file":
    "launch-funnel-marsa.md",
-   "hash":"69f95746e5",
+   "hash":"h69f95746e5",
    "tags":[
    "leads","enrolments","qualified","tours","stage","cost","deposits",
    "line"
@@ -449,7 +449,7 @@
   ]},
   {"file":
    "learning-log-rimal.md",
-   "hash":"83b63d5456",
+   "hash":"h83b63d5456",
    "tags":[
    "clicks","date","line","arabic","opens","post","reel","t-0202"
   ],"sections":[
@@ -464,7 +464,7 @@
   ]},
   {"file":
    "measurement-plan-sahaab.md",
-   "hash":"48bc02ad61",
+   "hash":"h48bc02ad61",
    "tags":[
    "booking","event","test","marketing-analyst","week","month","source",
    "basis"
@@ -486,7 +486,7 @@
   ]},
   {"file":
    "performance-report-rimal.md",
-   "hash":"4950f295cb",
+   "hash":"h4950f295cb",
    "tags":[
    "revenue","pace","orders","weekly","days","mean","meta","sale"
   ],"sections":[
@@ -501,7 +501,7 @@
   ]},
   {"file":
    "quality-tile-rihla.md",
-   "hash":"e32c621896",
+   "hash":"he32c621896",
    "tags":[
    "script","green","bookings","expected","trigger","amber","bands",
    "pulled"
@@ -512,7 +512,7 @@
   ]},
   {"file":
    "report-bridge-dibba.md",
-   "hash":"e1e3167d10",
+   "hash":"he1e3167d10",
    "tags":[
    "booking","client","date","figure","page","bridge","hotel","line"
   ],"sections":[
@@ -523,7 +523,7 @@
   ]},
   {"file":
    "setting-change-bayan.md",
-   "hash":"2f93f50895",
+   "hash":"h2f93f50895",
    "tags":[
    "change","percent","december","dates","restated","pull","window",
    "bookings"
@@ -536,7 +536,7 @@
   ]},
   {"file":
    "staged-test-noor.md",
-   "hash":"337b69160b",
+   "hash":"h337b69160b",
    "tags":[
    "order","shop","spend","break-even","stop","cost","risk","spent"
   ],"sections":[
@@ -550,7 +550,7 @@
   ]},
   {"file":
    "wrong-sign-zaytoun.md",
-   "hash":"dcf272b4aa",
+   "hash":"hdcf272b4aa",
    "tags":[
    "outdoor","weeks","model","test","interval","ruled","three",
    "coefficient"
@@ -565,7 +565,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "analysis-traps.md",
-   "hash":"b519d1164f",
+   "hash":"hb519d1164f",
    "tags":[
    "rate","order","traps","split","bridge","code","counts","blend"
   ],"sections":[
@@ -592,7 +592,7 @@
   ]},
   {"file":
    "analytics-data-model.md",
-   "hash":"d355675697",
+   "hash":"hd355675697",
    "tags":[
    "event","reporting","user","parameters","limits","name","bigquery",
    "counts"
@@ -615,7 +615,7 @@
   ]},
   {"file":
    "baselines-seasonality.md",
-   "hash":"ae3b5afd53",
+   "hash":"hae3b5afd53",
    "tags":[
    "period","ramadan","holiday","calendar","week","days","dates","index"
   ],"sections":[
@@ -631,7 +631,7 @@
   ]},
   {"file":
    "brand-measurement.md",
-   "hash":"674fad79ed",
+   "hash":"h674fad79ed",
    "tags":[
    "brand","search","share","lift","weekly","small","data","move"
   ],"sections":[
@@ -649,7 +649,7 @@
   ]},
   {"file":
    "brand-perception-tracking.md",
-   "hash":"74a5aecc75",
+   "hash":"h74a5aecc75",
    "tags":[
    "brand","mentions","agreement","words","quarter","score","checks",
    "move"
@@ -669,7 +669,7 @@
   ]},
   {"file":
    "chart-choice.md",
-   "hash":"86d582753c",
+   "hash":"h86d582753c",
    "tags":[
    "chart","line","column","fits","time","bars","labels","change"
   ],"sections":[
@@ -686,7 +686,7 @@
   ]},
   {"file":
    "cohort-ltv-funnel.md",
-   "hash":"7cf9423762",
+   "hash":"h7cf9423762",
    "tags":[
    "cohorts","repeat","customers","fits","funnels","step","month","order"
   ],"sections":[
@@ -709,7 +709,7 @@
   ]},
   {"file":
    "consent-and-privacy.md",
-   "hash":"9b7ca5495f",
+   "hash":"h9b7ca5495f",
    "tags":[
    "consent","data","users","modelling","banner","dates","mode","report"
   ],"sections":[
@@ -727,7 +727,7 @@
   ]},
   {"file":
    "creative-test-reading.md",
-   "hash":"a343754439",
+   "hash":"ha343754439",
    "tags":[
    "reading","test","rate","hold","result","hook","platform","action"
   ],"sections":[
@@ -747,7 +747,7 @@
   ]},
   {"file":
    "dashboard-tool.md",
-   "hash":"32d68cdc4b",
+   "hash":"h32d68cdc4b",
    "tags":[
    "report","hours","scheduled","blend","s31428","schedule","account",
    "client"
@@ -766,7 +766,7 @@
   ]},
   {"file":
    "data-cleaning-decisions.md",
-   "hash":"6c89277f58",
+   "hash":"h6c89277f58",
    "tags":[
    "lead","outlier","fill","source","cleaning","order","phone","real"
   ],"sections":[
@@ -788,7 +788,7 @@
   ]},
   {"file":
    "data-quality-checks.md",
-   "hash":"f1309afd2f",
+   "hash":"hf1309afd2f",
    "tags":[
    "tests","pass","orders","same","checks","fail","data","source"
   ],"sections":[
@@ -807,7 +807,7 @@
   ]},
   {"file":
    "escalation-record.md",
-   "hash":"515e0a5bfb",
+   "hash":"h515e0a5bfb",
    "tags":[
    "task","escalations","escalate","note","client's","complaint","data",
    "account-manager"
@@ -823,7 +823,7 @@
   ]},
   {"file":
    "incident-note-format.md",
-   "hash":"1992ffc50b",
+   "hash":"h1992ffc50b",
    "tags":[
    "hourly","note","order","anchor","incident","time","change","fits"
   ],"sections":[
@@ -841,7 +841,7 @@
   ]},
   {"file":
    "insight-writing.md",
-   "hash":"90038b095d",
+   "hash":"h90038b095d",
    "tags":[
    "confidence","client","insight","month","days","fits","numbers",
    "actions"
@@ -862,7 +862,7 @@
   ]},
   {"file":
    "llm-assisted-analysis.md",
-   "hash":"527b9d021f",
+   "hash":"h527b9d021f",
    "tags":[
    "model","rules","check","numbers","query","report","review","table"
   ],"sections":[
@@ -879,7 +879,7 @@
   ]},
   {"file":
    "media-mix-incrementality.md",
-   "hash":"209b743526",
+   "hash":"h209b743526",
    "tags":[
    "weekly","test","spend","incremental","paired","channels","purchases",
    "sale"
@@ -897,7 +897,7 @@
   ]},
   {"file":
    "opportunity-sizing.md",
-   "hash":"658afa3394",
+   "hash":"h658afa3394",
    "tags":[
    "share","demand","month","booking","cent","searches","click",
    "impression"
@@ -919,7 +919,7 @@
   ]},
   {"file":
    "personal-data-reports.md",
-   "hash":"c353cdd8d9",
+   "hash":"hc353cdd8d9",
    "tags":[
    "data","reports","personal","email","names","basis","fits","link"
   ],"sections":[
@@ -936,7 +936,7 @@
   ]},
   {"file":
    "platform-vs-analytics.md",
-   "hash":"8d2956d207",
+   "hash":"h8d2956d207",
    "tags":[
    "order","event","platforms","meta","check","analytics","counts",
    "click"
@@ -952,7 +952,7 @@
   ]},
   {"file":
    "report-completeness.md",
-   "hash":"8c08810b27",
+   "hash":"h8c08810b27",
    "tags":[
    "report","plan","against","test","figure","table","brief's","line"
   ],"sections":[
@@ -971,7 +971,7 @@
   ]},
   {"file":
    "reporting-apis.md",
-   "hash":"c50dd8a05e",
+   "hash":"hc50dd8a05e",
    "tags":[
    "hour","requests","reporting","project","pull","quota","date",
    "metrics"
@@ -990,7 +990,7 @@
   ]},
   {"file":
    "reporting-tool-limits.md",
-   "hash":"271172abdf",
+   "hash":"h271172abdf",
    "tags":[
    "users","reporting","rows","data","page","charts","limits",
    "measurement"
@@ -1008,7 +1008,7 @@
   ]},
   {"file":
    "retired-metrics.md",
-   "hash":"a906068f3b",
+   "hash":"ha906068f3b",
    "tags":[
    "rate","bounce","page","engagement","metrics","counts","event",
    "session"
@@ -1025,7 +1025,7 @@
   ]},
   {"file":
    "signal-vs-noise.md",
-   "hash":"6dcaf53550",
+   "hash":"h6dcaf53550",
    "tags":[
    "change","deviations","rate","standard","limits","rules","sample",
    "counts"
@@ -1045,7 +1045,7 @@
   ]},
   {"file":
    "spreadsheet-methods.md",
-   "hash":"9bd5aeb5c9",
+   "hash":"h9bd5aeb5c9",
    "tags":[
    "cells","sheets","rows","totals","pivot","clients","column","million"
   ],"sections":[
@@ -1063,7 +1063,7 @@
   ]},
   {"file":
    "sql-and-bigquery.md",
-   "hash":"d1ab78f0c6",
+   "hash":"hd1ab78f0c6",
    "tags":[
    "join","order","query","read","table","cost","date","events"
   ],"sections":[
@@ -1085,7 +1085,7 @@
   ]},
   {"file":
    "staged-budget-format.md",
-   "hash":"32fb390ce0",
+   "hash":"h32fb390ce0",
    "tags":[
    "order","spend","break-even","cost","margin","stage","test","budget"
   ],"sections":[
@@ -1103,7 +1103,7 @@
   ]},
   {"file":
    "stakeholder-challenge.md",
-   "hash":"c15ca2e3db",
+   "hash":"hc15ca2e3db",
    "tags":[
    "figure","call","date","account","counting","line","manager","tested"
   ],"sections":[
@@ -1124,7 +1124,7 @@
  {"dir":"library/g7","files":[
   {"file":
    "anomaly-detection.md",
-   "hash":"497b7b3d96",
+   "hash":"h497b7b3d96",
    "tags":[
    "alerts","fits","floor","point","residual","robust","weekday",
    "business"
@@ -1138,7 +1138,7 @@
   ]},
   {"file":
    "arabic-name-matching.md",
-   "hash":"0378946ebf",
+   "hash":"h0378946ebf",
    "tags":[
    "name","matching","token","scored","arabic","keep","first","lists"
   ],"sections":[
@@ -1153,7 +1153,7 @@
   ]},
   {"file":
    "arabic-reporting.md",
-   "hash":"a47d0023ce",
+   "hash":"ha47d0023ce",
    "tags":[
    "arabic","read","client","english","latin","report","chart","client's"
   ],"sections":[
@@ -1166,7 +1166,7 @@
   ]},
   {"file":
    "basket-analysis.md",
-   "hash":"5753612218",
+   "hash":"h5753612218",
    "tags":[
    "order","items","lifts","confidence","pairs","rule","share","support"
   ],"sections":[
@@ -1179,7 +1179,7 @@
   ]},
   {"file":
    "bayesian-reading.md",
-   "hash":"2fa284b3f3",
+   "hash":"h2fa284b3f3",
    "tags":[
    "prior","percent","loss","tests","beta","expected","probability",
    "rates"
@@ -1192,7 +1192,7 @@
   ]},
   {"file":
    "causal-methods.md",
-   "hash":"bd4a44e2cb",
+   "hash":"hbd4a44e2cb",
    "tags":[
    "control","weekly","treated","fitted","unit","causalimpact","interval",
    "launch"
@@ -1205,7 +1205,7 @@
   ]},
   {"file":
    "descriptive-statistics.md",
-   "hash":"2ce60439a8",
+   "hash":"h2ce60439a8",
    "tags":[
    "order","flag","mean","point","rule","data","median","money"
   ],"sections":[
@@ -1218,7 +1218,7 @@
   ]},
   {"file":
    "example-causal-readout-sharjah-cafes.md",
-   "hash":"6132392849",
+   "hash":"h6132392849",
    "tags":[
    "weeks","orders","control","interval","method","sharjah","cafés",
    "invented"
@@ -1227,7 +1227,7 @@
   ]},
   {"file":
    "example-rfm-najm-pharmacy.md",
-   "hash":"1fabda07cd",
+   "hash":"h1fabda07cd",
    "tags":[
    "percent","holdout","members","listed","reminder","days","groups",
    "invented"
@@ -1236,7 +1236,7 @@
   ]},
   {"file":
    "example-stats-readout-zahra-home.md",
-   "hash":"da3ad95982",
+   "hash":"hda3ad95982",
    "tags":[
    "order","percent","banner","visitor","invented","read","rejected",
    "three"
@@ -1245,7 +1245,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"bdba0fa2e9",
+   "hash":"hbdba0fa2e9",
    "tags":[
    "read","tests","customer","statistics","list","readout","scripts",
    "analytics"
@@ -1259,7 +1259,7 @@
   ]},
   {"file":
    "multiple-comparisons.md",
-   "hash":"b7d0bcec56",
+   "hash":"hb7d0bcec56",
    "tags":[
    "metrics","false","bonferroni","correct","looks","test","claim",
    "control"
@@ -1273,7 +1273,7 @@
   ]},
   {"file":
    "organic-analytics.md",
-   "hash":"a69dfe49d1",
+   "hash":"ha69dfe49d1",
    "tags":[
    "page","search","console","query","read","position","method","landing"
   ],"sections":[
@@ -1284,7 +1284,7 @@
   ]},
   {"file":
    "playbook-causal-readout.md",
-   "hash":"f46d6bd890",
+   "hash":"hf46d6bd890",
    "tags":[
    "control","treated","units","fitting","weekly","causalimpact",
    "history","lift"
@@ -1300,7 +1300,7 @@
   ]},
   {"file":
    "playbook-customer-analytics.md",
-   "hash":"ac090c7072",
+   "hash":"hac090c7072",
    "tags":[
    "lists","holdout","calibration","contact","action","customer","read",
    "sizes"
@@ -1316,7 +1316,7 @@
   ]},
   {"file":
    "playbook-statistics-readout.md",
-   "hash":"7eec27c0ce",
+   "hash":"h7eec27c0ce",
    "tags":[
    "cuts","interval","correct","shown","test","claim","count","holm"
   ],"sections":[
@@ -1331,7 +1331,7 @@
   ]},
   {"file":
    "power-by-metric.md",
-   "hash":"1f6160387c",
+   "hash":"h1f6160387c",
    "tags":[
    "percent","metric","test","power","rate","base","change","fits"
   ],"sections":[
@@ -1344,7 +1344,7 @@
   ]},
   {"file":
    "promotion-lift.md",
-   "hash":"bf24805346",
+   "hash":"hbf24805346",
    "tags":[
    "price","lift","promotion","baseline","elasticity","unit","fits",
    "margin"
@@ -1357,7 +1357,7 @@
   ]},
   {"file":
    "propensity-churn.md",
-   "hash":"c797c901f4",
+   "hash":"hc797c901f4",
    "tags":[
    "list","models","fits","percent","customer","data","ranked","uplift"
   ],"sections":[
@@ -1370,7 +1370,7 @@
   ]},
   {"file":
    "regression.md",
-   "hash":"c98b6b80ab",
+   "hash":"hc98b6b80ab",
    "tags":[
    "coefficient","week","fitted","interval","price","questions","spend",
    "against"
@@ -1384,7 +1384,7 @@
   ]},
   {"file":
    "response-curves.md",
-   "hash":"b9bdfd614e",
+   "hash":"hb9bdfd614e",
    "tags":[
    "curve","returns","spend","marginal","channel","fitted","average",
    "dirham"
@@ -1397,7 +1397,7 @@
   ]},
   {"file":
    "segmentation-rfm.md",
-   "hash":"f616e33f0c",
+   "hash":"hf616e33f0c",
    "tags":[
    "customer","clusters","data","fits","groups","rules","scored",
    "segment"
@@ -1411,7 +1411,7 @@
   ]},
   {"file":
    "share-of-search.md",
-   "hash":"8d8e7bafcb",
+   "hash":"h8d8e7bafcb",
    "tags":[
    "brand","share","search","query","trends","name","values","lead"
   ],"sections":[
@@ -1425,7 +1425,7 @@
  {"dir":"library/l7","files":[
   {"file":
    "bigquery-cost-and-schema.md",
-   "hash":"aeb5301ea5",
+   "hash":"haeb5301ea5",
    "tags":[
    "events","export","table","read","s9600","billed","bytes","cost"
   ],"sections":[
@@ -1438,7 +1438,7 @@
   ]},
   {"file":
    "clarity-setup.md",
-   "hash":"c3f75e854c",
+   "hash":"hc3f75e854c",
    "tags":[
    "s9607","clarity","reading","session","page","recordings","consent",
    "install"
@@ -1451,7 +1451,7 @@
   ]},
   {"file":
    "duckdb-local-analysis.md",
-   "hash":"7c42e4cd66",
+   "hash":"h7c42e4cd66",
    "tags":[
    "duckdb","files","data","fits","reads","needs","parquet","bigquery"
   ],"sections":[
@@ -1463,7 +1463,7 @@
   ]},
   {"file":
    "ecommerce-reporting-pack.md",
-   "hash":"5b35a64315",
+   "hash":"h5b35a64315",
    "tags":[
    "order","pack","returns","revenue","ecommerce","rate","reporting",
    "data"
@@ -1476,7 +1476,7 @@
   ]},
   {"file":
    "example-ecommerce-mirsal-fresh.md",
-   "hash":"244b3c6278",
+   "hash":"h244b3c6278",
    "tags":[
    "percent","orders","invented","arabic","delivery","november","revenue",
    "shop"
@@ -1485,7 +1485,7 @@
   ]},
   {"file":
    "example-warehouse-sidra-books.md",
-   "hash":"f5359732c1",
+   "hash":"hf5359732c1",
    "tags":[
    "export","pages","invented","path","percent","reporting","session",
    "table"
@@ -1494,7 +1494,7 @@
   ]},
   {"file":
    "gtm-reference.md",
-   "hash":"0069c172d1",
+   "hash":"h0069c172d1",
    "tags":[
    "event","data","container","trigger","layer","names","tags","variable"
   ],"sections":[
@@ -1506,7 +1506,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1fdc351f62",
+   "hash":"h1fdc351f62",
    "tags":[
    "read","reporting","export","data","file","script","table","analysis"
   ],"sections":[
@@ -1519,7 +1519,7 @@
   ]},
   {"file":
    "looker-blends.md",
-   "hash":"24a8b464b7",
+   "hash":"h24a8b464b7",
    "tags":[
    "join","blends","table","sources","spend","report","s9606","dashboard"
   ],"sections":[
@@ -1532,7 +1532,7 @@
   ]},
   {"file":
    "mmm-run-guide.md",
-   "hash":"1365abde2e",
+   "hash":"h1365abde2e",
    "tags":[
    "s9610","channels","spend","weekly","data","fits","meridian",
    "regression"
@@ -1547,7 +1547,7 @@
   ]},
   {"file":
    "pipelines-and-scheduling.md",
-   "hash":"e1f30aae40",
+   "hash":"he1f30aae40",
    "tags":[
    "query","date","report","scheduling","table","time","bigquery","data"
   ],"sections":[
@@ -1559,7 +1559,7 @@
   ]},
   {"file":
    "playbook-ecommerce-report.md",
-   "hash":"902fa76715",
+   "hash":"h902fa76715",
    "tags":[
    "orders","contribution","monthly","cost","gross","refunds","report",
    "roas"
@@ -1577,7 +1577,7 @@
   ]},
   {"file":
    "playbook-warehouse-build.md",
-   "hash":"90bb83336d",
+   "hash":"h90bb83336d",
    "tags":[
    "events","export","date","daily","reporting","data","need","table"
   ],"sections":[
@@ -1594,7 +1594,7 @@
   ]},
   {"file":
    "python-recipes.md",
-   "hash":"e5a478f5f5",
+   "hash":"he5a478f5f5",
    "tags":[
    "weeks","date","python","rows","starting","check","fits","robyn"
   ],"sections":[
@@ -1607,7 +1607,7 @@
   ]},
   {"file":
    "report-data-protection.md",
-   "hash":"962967dfc7",
+   "hash":"h962967dfc7",
    "tags":[
    "reports","data","rules","client's","email","name","access","client"
   ],"sections":[
@@ -1621,7 +1621,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "anomaly-alerts.md",
-   "hash":"83a0f7e321",
+   "hash":"h83a0f7e321",
    "tags":[
    "alerts","rule","fault","false","platform","hours","daily","limits"
   ],"sections":[
@@ -1646,7 +1646,7 @@
   ]},
   {"file":
    "attribution-incrementality.md",
-   "hash":"0ea467b90e",
+   "hash":"h0ea467b90e",
    "tags":[
    "model","tests","channels","attribution","direction","platform",
    "click","done"
@@ -1667,7 +1667,7 @@
   ]},
   {"file":
    "dashboard-build.md",
-   "hash":"c3f8bf4d13",
+   "hash":"hc3f8bf4d13",
    "tags":[
    "tiles","page","done","join","dashboard","blends","reporting","data"
   ],"sections":[
@@ -1687,7 +1687,7 @@
   ]},
   {"file":
    "data-collection.md",
-   "hash":"73c1e029b6",
+   "hash":"h73c1e029b6",
    "tags":[
    "dates","time","source","spend","done","join","table","campaign"
   ],"sections":[
@@ -1708,7 +1708,7 @@
   ]},
   {"file":
    "deep-dive.md",
-   "hash":"2c7505efd1",
+   "hash":"h2c7505efd1",
    "tags":[
    "rates","counts","decision","done","interval","creative","frameworks",
    "funnel"
@@ -1729,7 +1729,7 @@
   ]},
   {"file":
    "experiment-analysis.md",
-   "hash":"091950d797",
+   "hash":"h091950d797",
    "tags":[
    "test","metric","read","plan","interval","looks","sample","stop"
   ],"sections":[
@@ -1752,7 +1752,7 @@
   ]},
   {"file":
    "forecast-and-pacing.md",
-   "hash":"b5b1302bfd",
+   "hash":"hb5b1302bfd",
    "tags":[
    "weeks","line","months","leading","range","budget","forecast","spend"
   ],"sections":[
@@ -1776,7 +1776,7 @@
   ]},
   {"file":
    "measurement-method.md",
-   "hash":"514cde0b33",
+   "hash":"h514cde0b33",
    "tags":[
    "lift","test","budget","done","model","attribution","conversions",
    "decision"
@@ -1797,7 +1797,7 @@
   ]},
   {"file":
    "measurement-plan.md",
-   "hash":"07468ffe06",
+   "hash":"h07468ffe06",
    "tags":[
    "events","list","plan","decision","done","lead","source","scripted"
   ],"sections":[
@@ -1823,7 +1823,7 @@
   ]},
   {"file":
    "monthly-client-report.md",
-   "hash":"3bb004a2c7",
+   "hash":"h3bb004a2c7",
    "tags":[
    "monthly","client","report","decision","figure","summary","date",
    "done"
@@ -1846,7 +1846,7 @@
   ]},
   {"file":
    "monthly-learning-log.md",
-   "hash":"916dbe7316",
+   "hash":"h916dbe7316",
    "tags":[
    "test","monthly","corrections","client","learning","adopt","change",
    "code"
@@ -1867,7 +1867,7 @@
   ]},
   {"file":
    "report-automation.md",
-   "hash":"4f1498f7dc",
+   "hash":"h4f1498f7dc",
    "tags":[
    "client","reports","account","data","every","schedule","script",
    "analyst"
@@ -1889,7 +1889,7 @@
   ]},
   {"file":
    "tracking-audit.md",
-   "hash":"1a9b767f72",
+   "hash":"h1a9b767f72",
    "tags":[
    "data","script","test","event","order","session","list","check"
   ],"sections":[
@@ -1910,7 +1910,7 @@
   ]},
   {"file":
    "weekly-analysis.md",
-   "hash":"e4c250cd4a",
+   "hash":"he4c250cd4a",
    "tags":[
    "week","frameworks","check","done","last","data","finding","cause"
   ],"sections":[
@@ -1932,7 +1932,7 @@
  {"dir":"templates","files":[
   {"file":
    "client-report.md",
-   "hash":"ce650cce94",
+   "hash":"hce650cce94",
    "tags":[
    "client","yyyy-mm-dd","line","figure","dates","units","arabic",
    "monthly"
@@ -1941,7 +1941,7 @@
   ]},
   {"file":
    "learning-log.md",
-   "hash":"3ea826fd76",
+   "hash":"h3ea826fd76",
    "tags":[
    "item","client","learning","list","test","yyyy-mm-dd","applicable",
    "findings"
@@ -1950,7 +1950,7 @@
   ]},
   {"file":
    "measurement-plan.md",
-   "hash":"1bb81ce3ee",
+   "hash":"h1bb81ce3ee",
    "tags":[
    "event","rules","yyyy-mm-dd","target","basis","client","measurement",
    "baseline"
@@ -1959,7 +1959,7 @@
   ]},
   {"file":
    "performance-dashboard.md",
-   "hash":"c0aa3d9e50",
+   "hash":"hc0aa3d9e50",
    "tags":[
    "page","rule","metric","client","line","linked","yyyy-mm-dd",
    "audience"
@@ -1968,7 +1968,7 @@
   ]},
   {"file":
    "performance-report.md",
-   "hash":"6d68cae5a4",
+   "hash":"h6d68cae5a4",
    "tags":[
    "yyyy-mm-dd","week","confidence","change","changes","client","days",
    "effort"

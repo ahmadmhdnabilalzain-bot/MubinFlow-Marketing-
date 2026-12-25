@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"33d974f026",
+   "hash":"h33d974f026",
    "tags":[
    "read","organic","limits","file","page","posts","meta","placement"
   ],"sections":[
@@ -16,7 +16,7 @@
   ]},
   {"file":
    "api-limits.md",
-   "hash":"feae3a1600",
+   "hash":"hfeae3a1600",
    "tags":[
    "posts","limits","page","hours","account","read","access","publish"
   ],"sections":[
@@ -35,7 +35,7 @@
   ]},
   {"file":
    "delivery-ceilings.md",
-   "hash":"43dbbab68a",
+   "hash":"h43dbbab68a",
    "tags":[
    "master","files","ceilings","size","instagram","destination",
    "judgment","linkedin"
@@ -58,7 +58,7 @@
   ]},
   {"file":
    "encoding-settings.md",
-   "hash":"237702a066",
+   "hash":"h237702a066",
    "tags":[
    "rate","frame","file","youtube","reels","judgment","linkedin","mbps"
   ],"sections":[
@@ -76,7 +76,7 @@
   ]},
   {"file":
    "quick-reference.md",
-   "hash":"097b96f3c1",
+   "hash":"h097b96f3c1",
    "tags":[
    "video","files","page","headline","first","image","instagram",
    "judgment"
@@ -95,7 +95,7 @@
   ]},
   {"file":
    "refresh-procedure.md",
-   "hash":"6aa773841a",
+   "hash":"h6aa773841a",
    "tags":[
    "pages","file","readings","figure","specs","every","organic","careem"
   ],"sections":[
@@ -113,7 +113,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"8afad16de8",
+   "hash":"h8afad16de8",
    "tags":[
    "support","title","published","help","https","publisher","tier",
    "retrieved"
@@ -398,7 +398,7 @@
  {"dir":"ads","files":[
   {"file":
    "ai-search-ads.md",
-   "hash":"9fbfaa1a96",
+   "hash":"h9fbfaa1a96",
    "tags":[
    "shopping","campaigns","match","mode","s115","search","existing",
    "pages"
@@ -414,7 +414,7 @@
   ]},
   {"file":
    "ceilings-ads.md",
-   "hash":"06b194b7be",
+   "hash":"h06b194b7be",
    "tags":[
    "size","pages","block","recommended","ceilings","video","accepts",
    "image"
@@ -432,7 +432,7 @@
   ]},
   {"file":
    "display-banners.md",
-   "hash":"5c5e198696",
+   "hash":"h5c5e198696",
    "tags":[
    "sizes","html5","files","judgment","weights","account","display",
    "google"
@@ -450,7 +450,7 @@
   ]},
   {"file":
    "google-ads.md",
-   "hash":"f970e88c5a",
+   "hash":"hf970e88c5a",
    "tags":[
    "characters","headline","headlines","minimum","descriptions","video",
    "text","name"
@@ -471,7 +471,7 @@
   ]},
   {"file":
    "google-bidding-edges.md",
-   "hash":"83a40a7716",
+   "hash":"h83a40a7716",
    "tags":[
    "target","pinning","conversions","headline","campaign","adjustments",
    "days","roas"
@@ -485,7 +485,7 @@
   ]},
   {"file":
    "linkedin-ads.md",
-   "hash":"80550b8474",
+   "hash":"h80550b8474",
    "tags":[
    "characters","text","video","form","seconds","headline","lead","image"
   ],"sections":[
@@ -505,7 +505,7 @@
   ]},
   {"file":
    "linkedin-tiktok-forms-audiences.md",
-   "hash":"e2d91a6ffe",
+   "hash":"he2d91a6ffe",
    "tags":[
    "budgets","campaign","accounts","name","linkedin","tiktok","forms",
    "audience"
@@ -520,7 +520,7 @@
   ]},
   {"file":
    "meta-ads.md",
-   "hash":"df5308a932",
+   "hash":"hdf5308a932",
    "tags":[
    "feed","reels","video","text","pages","placements","second",
    "instagram"
@@ -545,7 +545,7 @@
   ]},
   {"file":
    "meta-advantage-creative.md",
-   "hash":"653244dffb",
+   "hash":"h653244dffb",
    "tags":[
    "generated","image","text","read","features","creative","crops",
    "opt-in"
@@ -564,7 +564,7 @@
   ]},
   {"file":
    "meta-delivery-limits.md",
-   "hash":"ad91cfb648",
+   "hash":"had91cfb648",
    "tags":[
    "limits","budget","spending","account","call","campaign","goal",
    "marketing"
@@ -579,7 +579,7 @@
   ]},
   {"file":
    "meta-insights-breakdowns.md",
-   "hash":"abe3769b74",
+   "hash":"habe3769b74",
    "tags":[
    "action","breakdowns","device","platform","impression","async",
    "errors","publisher"
@@ -594,7 +594,7 @@
   ]},
   {"file":
    "meta-placement-sizes.md",
-   "hash":"4c8abfdd56",
+   "hash":"h4c8abfdd56",
    "tags":[
    "reels","facebook","instagram","stories","text","minimum","second",
    "headline"
@@ -608,7 +608,7 @@
   ]},
   {"file":
    "tiktok-snap-ads.md",
-   "hash":"0d44b00e4d",
+   "hash":"h0d44b00e4d",
    "tags":[
    "seconds","characters","snaps","caption","page","sponsored","post",
    "chat"
@@ -625,7 +625,7 @@
   ]},
   {"file":
    "youtube-ads.md",
-   "hash":"a87b5f6c73",
+   "hash":"ha87b5f6c73",
    "tags":[
    "video","seconds","line","s107","recommended","s108","thumbnail",
    "characters"
@@ -645,7 +645,7 @@
  {"dir":"organic","files":[
   {"file":
    "ai-content-labels.md",
-   "hash":"492d15e0dc",
+   "hash":"h492d15e0dc",
    "tags":[
    "labels","youtube","content","tiktok","real","realistic","edits",
    "instagram"
@@ -658,7 +658,7 @@
   ]},
   {"file":
    "ceilings-organic.md",
-   "hash":"0f286f2a6f",
+   "hash":"h0f286f2a6f",
    "tags":[
    "page","unverified","judgment","video","accepts","deliver","published",
    "size"
@@ -681,7 +681,7 @@
   ]},
   {"file":
    "facebook.md",
-   "hash":"011f505227",
+   "hash":"h011f505227",
    "tags":[
    "page","reels","cover","stories","posts","picture","profile",
    "publishing"
@@ -698,7 +698,7 @@
   ]},
   {"file":
    "google-business-profile.md",
-   "hash":"356d0258a8",
+   "hash":"h356d0258a8",
    "tags":[
    "posts","dates","photos","offer","shows","time","upload","business"
   ],"sections":[
@@ -713,7 +713,7 @@
   ]},
   {"file":
    "hashtags-and-handles.md",
-   "hash":"3f990ab5c5",
+   "hash":"h3f990ab5c5",
    "tags":[
    "arabic","page","caption","read","unverified","judgment","tags",
    "hashtags"
@@ -731,7 +731,7 @@
   ]},
   {"file":
    "instagram.md",
-   "hash":"e57fab4db5",
+   "hash":"he57fab4db5",
    "tags":[
    "stories","caption","reels","carousel","covers","polls","publishing",
    "read"
@@ -753,7 +753,7 @@
   ]},
   {"file":
    "linkedin.md",
-   "hash":"8ebe5947f7",
+   "hash":"h8ebe5947f7",
    "tags":[
    "page","posts","admin","manager","image","roles","content","link"
   ],"sections":[
@@ -771,7 +771,7 @@
   ]},
   {"file":
    "pinterest-threads.md",
-   "hash":"e3ea170b0b",
+   "hash":"he3ea170b0b",
    "tags":[
    "post","pinterest","characters","text","threads","counting","video",
    "arabic"
@@ -786,7 +786,7 @@
   ]},
   {"file":
    "snapchat.md",
-   "hash":"ab2435ccad",
+   "hash":"hab2435ccad",
    "tags":[
    "judgment","spotlight","seconds","upload","snapchat","snaps",
    "accepted","chat"
@@ -802,7 +802,7 @@
   ]},
   {"file":
    "tiktok.md",
-   "hash":"612f0ef0a7",
+   "hash":"h612f0ef0a7",
    "tags":[
    "video","caption","posting","chunks","read","judgment","photo","file"
   ],"sections":[
@@ -821,7 +821,7 @@
   ]},
   {"file":
    "whatsapp.md",
-   "hash":"1888334c2f",
+   "hash":"h1888334c2f",
    "tags":[
    "marketing","buttons","messaging","limits","characters","template",
    "hour","templates"
@@ -845,7 +845,7 @@
   ]},
   {"file":
    "x-listening-api.md",
-   "hash":"64d93a54a8",
+   "hash":"h64d93a54a8",
    "tags":[
    "matches","trends","posts","search","place","query","reposts","tweets"
   ],"sections":[
@@ -859,7 +859,7 @@
   ]},
   {"file":
    "x.md",
-   "hash":"ee663f3f6b",
+   "hash":"hee663f3f6b",
    "tags":[
    "posts","read","videos","pages","search","matched","premium","photos"
   ],"sections":[
@@ -878,7 +878,7 @@
   ]},
   {"file":
    "youtube.md",
-   "hash":"aad9693eb9",
+   "hash":"haad9693eb9",
    "tags":[
    "shorts","upload","file","mbps","thumbnails","recommended","youtube",
    "audio"

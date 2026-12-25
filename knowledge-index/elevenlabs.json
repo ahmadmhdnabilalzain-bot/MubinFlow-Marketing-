@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ee509e769e",
+   "hash":"hee509e769e",
    "tags":[
    "read","voice","calls","models","audio","every","music","speech"
   ],"sections":[
@@ -14,7 +14,7 @@
   ]},
   {"file":
    "adapter-and-gaps.md",
-   "hash":"3c526b4820",
+   "hash":"h3c526b4820",
    "tags":[
    "refused","request","voice","adapter","text","code","music","model"
   ],"sections":[
@@ -29,7 +29,7 @@
   ]},
   {"file":
    "arabic-and-gulf.md",
-   "hash":"2653390d96",
+   "hash":"h2653390d96",
    "tags":[
    "arabic","voice","accents","english","read","words","check","line"
   ],"sections":[
@@ -46,7 +46,7 @@
   ]},
   {"file":
    "audio-isolation-and-effects.md",
-   "hash":"1feaa9087a",
+   "hash":"h1feaa9087a",
    "tags":[
    "voice","changer","accents","audio","effects","speech","isolation",
    "singing"
@@ -61,7 +61,7 @@
   ]},
   {"file":
    "dialogue.md",
-   "hash":"510899fdb3",
+   "hash":"h510899fdb3",
    "tags":[
    "speech","voice","calls","characters","dialogue","line","request",
    "inputs"
@@ -75,7 +75,7 @@
   ]},
   {"file":
    "dubbing.md",
-   "hash":"c9c869da50",
+   "hash":"hc9c869da50",
    "tags":[
    "dubbing","language","project","target","languages","transcript",
    "audio","video"
@@ -92,7 +92,7 @@
   ]},
   {"file":
    "errors-and-recovery.md",
-   "hash":"33fd4afdaa",
+   "hash":"h33fd4afdaa",
    "tags":[
    "retry","invalid","request","report","errors","limit","audio","plan"
   ],"sections":[
@@ -106,7 +106,7 @@
   ]},
   {"file":
    "judging-output.md",
-   "hash":"961a92a99a",
+   "hash":"h961a92a99a",
    "tags":[
    "voice","word","checks","file","setting","read","sound","transcript"
   ],"sections":[
@@ -121,7 +121,7 @@
   ]},
   {"file":
    "models-and-limits.md",
-   "hash":"2f809a93d1",
+   "hash":"h2f809a93d1",
    "tags":[
    "eleven","models","characters","page","music","sound","text","default"
   ],"sections":[
@@ -136,7 +136,7 @@
   ]},
   {"file":
    "music-api.md",
-   "hash":"5903c1235b",
+   "hash":"h5903c1235b",
    "tags":[
    "music","plan","chunks","prompt","models","composition","styles",
    "post"
@@ -154,7 +154,7 @@
   ]},
   {"file":
    "music-craft.md",
-   "hash":"1257af085b",
+   "hash":"h1257af085b",
    "tags":[
    "prompt","instrumental","track","answers","judgment","voice","words",
    "drums"
@@ -172,7 +172,7 @@
   ]},
   {"file":
    "normalisation-and-pronunciation.md",
-   "hash":"895415fefe",
+   "hash":"h895415fefe",
    "tags":[
    "word","rule","names","version","dictionary","numbers","phoneme",
    "alias"
@@ -190,7 +190,7 @@
   ]},
   {"file":
    "pricing-and-quotas.md",
-   "hash":"2748ce3c81",
+   "hash":"h2748ce3c81",
    "tags":[
    "minute","characters","free","voice","priority","billed","page","plan"
   ],"sections":[
@@ -204,7 +204,7 @@
   ]},
   {"file":
    "prompting-and-audio-tags.md",
-   "hash":"1a3485c00e",
+   "hash":"h1a3485c00e",
    "tags":[
    "voice","tags","model","break","page","words","delivery","ellipses"
   ],"sections":[
@@ -222,7 +222,7 @@
   ]},
   {"file":
    "recipes.md",
-   "hash":"e845c1e47e",
+   "hash":"he845c1e47e",
    "tags":[
    "route","speech","voice","judgment","check","adapter","dialogue",
    "eleven"
@@ -244,7 +244,7 @@
   ]},
   {"file":
    "sound-effects.md",
-   "hash":"673102be00",
+   "hash":"h673102be00",
    "tags":[
    "loop","prompt","judgment","sound","music","effects","clip","count"
   ],"sections":[
@@ -259,7 +259,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"9feb192706",
+   "hash":"h9feb192706",
    "tags":[
    "elevenlabs","retrieved","tier","https","published","publisher",
    "supports","title"
@@ -335,7 +335,7 @@
   ]},
   {"file":
    "speech-request.md",
-   "hash":"7433bcb51a",
+   "hash":"h7433bcb51a",
    "tags":[
    "text","request","voice","model","called","pieces","previous",
    "characters"
@@ -352,7 +352,7 @@
   ]},
   {"file":
    "studio-and-agents.md",
-   "hash":"06bb8813fe",
+   "hash":"h06bb8813fe",
    "tags":[
    "projects","studio","voice","auto","download","default","kbps",
    "speech"
@@ -366,7 +366,7 @@
   ]},
   {"file":
    "terms-and-rights.md",
-   "hash":"56e929a637",
+   "hash":"h56e929a637",
    "tags":[
    "music","voice","terms","rights","plan","client","consent","output"
   ],"sections":[
@@ -383,7 +383,7 @@
   ]},
   {"file":
    "transcription-and-alignment.md",
-   "hash":"4cb76f7a21",
+   "hash":"h4cb76f7a21",
    "tags":[
    "scribe","word","audio","alignment","captions","speech","code",
    "number"
@@ -399,7 +399,7 @@
   ]},
   {"file":
    "voice-design.md",
-   "hash":"c7ddcb1ebd",
+   "hash":"hc7ddcb1ebd",
    "tags":[
    "voice","design","description","previews","default","remix","eleven",
    "generated"
@@ -414,7 +414,7 @@
   ]},
   {"file":
    "voice-job-router.md",
-   "hash":"166a7cb484",
+   "hash":"h166a7cb484",
    "tags":[
    "voice","dubbing","changer","isolation","recording","right","consent",
    "file"
@@ -429,7 +429,7 @@
   ]},
   {"file":
    "voice-settings.md",
-   "hash":"8210a0e111",
+   "hash":"h8210a0e111",
    "tags":[
    "take","settings","stability","voice","similarity","speed","models",
    "calls"
@@ -445,7 +445,7 @@
   ]},
   {"file":
    "voices.md",
-   "hash":"74a2bb720d",
+   "hash":"h74a2bb720d",
    "tags":[
    "voice","clone","voices","library","line","models","cannot","clones"
   ],"sections":[
@@ -462,7 +462,7 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"54bc0f7b5c",
+   "hash":"h54bc0f7b5c",
    "tags":[
    "voice","clients","line","arabic","characters","example","music",
    "brand"

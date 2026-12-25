@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"028a6bb527",
+   "hash":"h028a6bb527",
    "tags":[
    "frameworks","playbook","page","arabic","client","cro-audit","fault",
    "first"
@@ -14,7 +14,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"7cbfa4fc5f",
+   "hash":"h7cbfa4fc5f",
    "tags":[
    "supports","retrieved","https","published","publisher","tier","title",
    "articles"
@@ -101,7 +101,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"139a748a1f",
+   "hash":"h139a748a1f",
    "tags":[
    "action","arabic","call","site","width","analytics","arabic-check",
    "browser"
@@ -110,7 +110,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"00eb466820",
+   "hash":"h00eb466820",
    "tags":[
    "arabic","page","consumers","phone","numbers","compliance","reading",
    "markets"
@@ -131,7 +131,7 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"87e850d1e3",
+   "hash":"h87e850d1e3",
    "tags":[
    "page","every","action","alone","call","check","checklist","fault"
   ],"sections":[
@@ -141,7 +141,7 @@
  {"dir":"examples","files":[
   {"file":
    "cro-audit-daleel-home-care.md",
-   "hash":"7d5bea6352",
+   "hash":"h7d5bea6352",
    "tags":[
    "html","pages","button","ac-repair","call","link","owner","evidence"
   ],"sections":[
@@ -156,7 +156,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accessibility-for-conversion.md",
-   "hash":"550153c1cc",
+   "hash":"h550153c1cc",
    "tags":[
    "page","checked","accessibility","error","read","text","arabic",
    "auditing"
@@ -177,7 +177,7 @@
   ]},
   {"file":
    "arabic-rtl-evidence.md",
-   "hash":"f4df13f090",
+   "hash":"hf4df13f090",
    "tags":[
    "arabic","page","grade","sites","tested","converts","english",
    "language"
@@ -193,7 +193,7 @@
   ]},
   {"file":
    "calls-to-action.md",
-   "hash":"e924831552",
+   "hash":"he924831552",
    "tags":[
    "buttons","action","pages","whatsapp","phone","primary","calls","text"
   ],"sections":[
@@ -212,7 +212,7 @@
   ]},
   {"file":
    "claims-cross-check.md",
-   "hash":"1f4c89bc3a",
+   "hash":"h1f4c89bc3a",
    "tags":[
    "claims","page","record","against","price","form","free","pick"
   ],"sections":[
@@ -225,7 +225,7 @@
   ]},
   {"file":
    "form-design-evidence.md",
-   "hash":"8284424946",
+   "hash":"h8284424946",
    "tags":[
    "field","form","first","steps","page","count","label","email"
   ],"sections":[
@@ -241,7 +241,7 @@
   ]},
   {"file":
    "friction-and-anxiety.md",
-   "hash":"3938c46538",
+   "hash":"h3938c46538",
    "tags":[
    "anxiety","fields","steps","cost","form","page","checkout","drop"
   ],"sections":[
@@ -258,7 +258,7 @@
   ]},
   {"file":
    "message-match-and-first-screen.md",
-   "hash":"ec069d2f17",
+   "hash":"hec069d2f17",
    "tags":[
    "pages","first","screen","match","headline","arabic","landing","offer"
   ],"sections":[
@@ -273,7 +273,7 @@
   ]},
   {"file":
    "microcopy-and-ux-writing.md",
-   "hash":"6754b0530a",
+   "hash":"h6754b0530a",
    "tags":[
    "arabic","errors","field","words","labels","line","buttons","page"
   ],"sections":[
@@ -293,7 +293,7 @@
   ]},
   {"file":
    "offers-and-dark-patterns.md",
-   "hash":"5076fa43de",
+   "hash":"h5076fa43de",
    "tags":[
    "real","price","offers","client's","date","page","terms","decline"
   ],"sections":[
@@ -311,7 +311,7 @@
   ]},
   {"file":
    "trust-and-social-proof.md",
-   "hash":"57da4e1099",
+   "hash":"h57da4e1099",
    "tags":[
    "review","seal","card","first","payment","proof","s15708","read"
   ],"sections":[
@@ -329,7 +329,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "arabic-reader-review.md",
-   "hash":"adb826b592",
+   "hash":"hadb826b592",
    "tags":[
    "arabic","page","check","readers","review","test","reads",
    "attested-usage"
@@ -345,7 +345,7 @@
   ]},
   {"file":
    "cro-audit.md",
-   "hash":"d44ea68e47",
+   "hash":"hd44ea68e47",
    "tags":[
    "page","action","every","check","fault","first","build","claims"
   ],"sections":[
@@ -357,7 +357,7 @@
   ]},
   {"file":
    "forms-and-lead-flows.md",
-   "hash":"daf1873454",
+   "hash":"hdaf1873454",
    "tags":[
    "forms","lead","field","whatsapp","first","call","phone","reply"
   ],"sections":[
@@ -375,7 +375,7 @@
   ]},
   {"file":
    "heuristic-evaluation.md",
-   "hash":"0c721e87c2",
+   "hash":"h0c721e87c2",
    "tags":[
    "review","reviewer","s13522","list","page","problems","heuristic",
    "severity"
@@ -395,7 +395,7 @@
  {"dir":"templates","files":[
   {"file":
    "cro-audit.md",
-   "hash":"0434fece19",
+   "hash":"h0434fece19",
    "tags":[
    "page","build","cro-audit","date","every","read","built","call"
   ],"sections":[
