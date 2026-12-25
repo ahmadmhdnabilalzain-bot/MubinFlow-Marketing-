@@ -10,6 +10,7 @@ import { buildMatchStep } from './lib/build-match-step.mjs';
 import { fileSha } from './lib/build-folder.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
+import { dropper } from './lib/drop-testkit.mjs';
 
 const RULING = 'Lift the headline above the picture.';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -28,8 +29,9 @@ const said = (q) => {
     : 'Understood.';
 };
 
-/** `plan`: what each asking of the builder does: 'new', 'same', 'refuse'. */
-function world(plan) {
+/** `plan`: what each asking of the builder does: 'new', 'same', 'refuse'.
+ * `may(name)` throws where that call is to be dropped. */
+function world(plan, may = () => {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'build-again-'));
   const picture = put(path.join(dir, 'preview.png'), 'approved');
   put(path.join(dir, 'build', 'index.html'), '<h1>build 1</h1>');
@@ -40,6 +42,7 @@ function world(plan) {
   const asked = [];
   const maker = async (q) => {
     asked.push(q.differences);
+    may('build');
     const does = plan[asked.length - 1];
     if (does === 'refuse') return { ok: false, code: 'failed', message: 'no' };
     if (does === 'new') {
@@ -54,8 +57,10 @@ function world(plan) {
       records: [...read(at).records, read(rec)] })) };
   const step = (withMaker = true) => buildMatchStep({ file, jobNumber: 'J1',
     flow, maker: withMaker ? maker : undefined, deps: { jobsRoot: dir,
-      ask: async (q) => ({ model: 'claude-opus-5-6', costUsd: 0,
-        text: said(q) }), loop: config(false),
+      ask: async (q) => {
+        may(q.step);
+        return { model: 'claude-opus-5-6', costUsd: 0, text: said(q) };
+      }, loop: config(false),
       capture: (from, to) => put(to, 'shot') } });
   const rows = () => (read(file).approvals ?? []).filter((r) =>
     r.kind === 'held');
@@ -94,3 +99,41 @@ test('both repairs spent: held once, and nothing more is built', async () => {
   assert.equal(w.asked.length, 2);
   assert.equal(w.rows().length, 1);
 });
+
+/** Four runs of the step, the `at`-th call dropped once. */
+async function runs(plan, first, at) {
+  const { calls, may } = dropper(at);
+  const w = world(plan, may);
+  const threw = [];
+  for (let n = 0; n < 4; n += 1) {
+    await w.step(n > 0 || first).catch((e) => threw.push(e.message));
+  }
+  return { calls, asked: w.asked, rows: w.rows().length, threw };
+}
+
+for (const [name, plan, first] of [['the same page', ['same', 'new'], true],
+  ['a refused repair', ['refuse', 'new'], true],
+  ['no builder yet', ['new', 'new'], false],
+  ['both spent', ['new', 'new'], true]]) {
+  test(`build, ${name}: a drop at any call ends the same`, async () => {
+    const want = await runs(plan, first, 0);
+    const bad = [];
+    for (let at = 1; at <= want.calls.n; at += 1) {
+      const got = await runs(plan, first, at);
+      const { dropped } = got.calls;
+      const own = got.threw.filter((x) => !/dropped/.test(x));
+      // a repair that died may be charged: it is one of the two
+      const same = got.rows === want.rows && got.asked.length <= 2
+        && (dropped === 'build'
+          || got.asked.length === want.asked.length
+          && got.asked.at(-1).includes(RULING)
+            === want.asked.at(-1).includes(RULING));
+      if (!same || own.length) {
+        bad.push(`call ${at} (${dropped}): built ${got.asked.length} for ${
+          want.asked.length}, rows ${got.rows} for ${want.rows} ${
+          own[0] ?? ''}`);
+      }
+    }
+    assert.deepEqual(bad, []);
+  });
+}

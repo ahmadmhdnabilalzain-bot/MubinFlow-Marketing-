@@ -66,6 +66,10 @@ function refused(t) {
 async function one(ctx, talks, save, { kind, to, build, entry }) {
   const open = talks.find((t) => t.channel === CHANNEL && t.to === to
     && t.id.startsWith(`${kind}/`) && unsettled(t));
+  // a build a ruling already stopped is not talked over afresh
+  if (!open && talks.some((t) => t.channel === CHANNEL && t.to === to
+    && t.id.startsWith(`${kind}/`) && stopped(t)
+    && handed(t) === ready(kind, build))) return;
   const why = entry.blame[to];
   const verdict = { record: entry.record, settled: why === undefined,
     words: why ?? entry.holds };
@@ -92,9 +96,10 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
       return handed(t) === ready(kind, build) ? null
         : { event: ready(kind, build) };
     },
-    // a ruled talk is acted on only by a build handed over after it
-    act: (_order, t) => (handed(t) === ready(kind, build) ? { nothing: true }
-      : { event: ready(kind, build) }),
+    // a ruled talk is acted on only by the builder, with a build handed
+    // over after it: another seat's ruling is not the builder's to act on
+    act: (_order, t) => (to !== MAKER || handed(t) === ready(kind, build)
+      ? { nothing: true } : { event: ready(kind, build) }),
     ...up, save }));
 }
 
