@@ -143,7 +143,7 @@ const DIED = 'the run stopped during it';
 export const SILENT = 'The one who asked gave no answer on the new work.';
 
 /** The turns on the ruled work as it stands: those since its release. */
-const sinceRelease = (t) => t.turns.slice(t.turns
+const sinceRelease = (t) => (t.turns ?? []).slice((t.turns ?? [])
   .findLastIndex((x) => x.released) + 1);
 
 /** True where nothing more is bought on the ruled work: its tries are
