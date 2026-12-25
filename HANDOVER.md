@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T23:14Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T23:50Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -12,52 +12,52 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 Until PR 69 is green and merged only mends of the main check are joined;
 then the waiting branches a few at a time, each run whole first.
 
-## THE ORDER IN FORCE (5cn, 5co, widened 22:30-23:00Z: 5cp to 5ct)
+## THE ORDER IN FORCE (5cn, 5co, 5cp to 5cy)
 
 A NEW, CLEAN POOL beside the old one, `clean-pool/`, one subject at a time,
-WEBSITES FIRST. HE WAITS FOR THE LEAD'S CONFIRMATION: organised, done
-properly, "no way the agent will not use it", a blacklist with every
-cheap look that really stops work, and the merge. He was told: later in
-the day than his morning. He then picks the next subject.
-- JOINED: 54 cases read against their pictures by a second reader (160
-  faults mended), rules, finder, blacklist, three how-to pages, the store of
-  sheets (the lead fills staging: docs/verification/clean-pool/store.md).
-- 5ct SHAPE: one folder a subject, small files, MAP.md (brief
-  w-clean-pool-shape; 2h6vEg2TPHVr8PMwfr after the cheap list). 5cs: nothing
-  enters untried, unused or unread (w-clean-pool-entry, 2frjvC9Vsj5nDnysax).
-- 5cp, 5cq, 5cr GUIDES (brief w-clean-pool-making), branches claude/w-make-*:
-  3d 2cvSqbjkouBDFxWoxZ; blender eb1d78233 then fast 2hBYo7KRZM45uJYybX;
-  pictures d1facbbf3 (read, good) then words 2eb935Cr4Z9qFP4P54; toolkit
-  2g8WhSPJhMmAXdtwuQ; motion 2g7Vgvwjf1rd1QdhGq; materials
-  2fX2m6hhRoXxjGSoP8; secure 2exNjLwqZJhxYgDZXN; hosting PDF
-  2hKLrfyvKazbrxJKRR.
-- 5cq RAISE: the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh, c1542f0e9: 17
-  findings accepted (raise.md); writes new files now, "compose the frame"
-  and "client photos made good" first. 5cu: the agent picks the client's
-  best font; code still forces Inter (w-site-font-choice mends it).
-  Studies wanted: a restaurant, an Arabic-first site.
-- DOOR 2gGuUdgGoSbJAAd6Tj: gate built, runner tests green, tool tests
-  green (7ad926191), door-tests.md read and accepted; the live proof on two
-  invented businesses, 10 Claude calls, waits for the folders and my word.
-- CHEAP LOOKS: list final, claude/w-cheap-list 469f2c402 (132 lines). Code
-  2fXQKsK8mej718dWpP: by eye 45 of 131 lines are true of a good page and
-  three rejected pieces break none for sure, so the block gives two
-  answers: the lines, and the whole beside two case sheets, unlabelled,
-  by two fresh readers. EXAM 2h8mbnDrnYyNx9sKv6 (d7a00ad57e): r06, r08, r09
-  and three held-out good ones first, then the rest.
-- REVIEWS (4vd): meaning-check 59c1402d8 finished; open: page-code
-  140c81425, rule-order 77f916b5b, no-operator b257413a4.
-- TRIAL JOIN 2hFUgCaqgBywcKBgrd b549d83a0: review of meaning-check in,
-  rule-order next.
-- THEN the lead reads what the seats made, joins all (pictures.json: keys
-  of both sides), settles a private place for the pictures, merges, tells him.
+WEBSITES FIRST. HE WAITS FOR THE LEAD'S CONFIRMATION. Told 23:41Z: best
+estimate this afternoon, UAE time, 25 December, no promise. He picks the
+next subject after it. Sessions: prefix session_013JoX.
+- BASE for everybody: shape 14a0964ad (folders, MAP.md, keeper of the
+  blacklist 2h6vEg2TPHVr8PMwfr) and entry check 90778deaa
+  (2frjvC9Vsj5nDnysax): being made one hash. List of pages, tried, read,
+  used: `node tools/clean-pool-entry.mjs list`. "used" is 0 everywhere.
+- GUIDES (brief w-clean-pool-making), branches claude/w-make-*:
+  ACCEPTED: speed 46b5d1f41, materials and fonts 067b39a76, motion
+  6b9b79259 (last points), toolkit 877a2a964 (three page moments owed).
+  LAST ROUND: 3d 49add73525 (2cvSqbjkouBDFxWoxZ), blender with fast
+  (2hBYo7KRZM45uJYybX). OPEN: pictures d1facbbf3, a layers page, then
+  words (2eb935Cr4Z9qFP4P54); secure 2exNjLwqZJhxYgDZXN; hosting PDF
+  2hKLrfyvKazbrxJKRR (ten mends).
+- RAISE, the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh: 810bf2798, frame
+  and client-photos pages accepted; its after-test on my word only.
+- Materials 2fX2m6hhRoXxjGSoP8 looks for real restaurant and Arabic-first
+  sites to study; the lead chooses.
+- DOOR 2gGuUdgGoSbJAAd6Tj: built; live proof on two invented businesses
+  waits for the one hash and my word.
+- BLOCK 2fXQKsK8mej718dWpP f71d2578f; EXAM 2h8mbnDrnYyNx9sKv6 runs its
+  first six (at most 10 dollars), then stops for the lead.
+- 5cv: website pictures by Nano Banana 3 only, people too, layers; never
+  by code (B14 goes first). Brief w-site-one-picture-maker.
+- 5cw: every service's agent keeps asking till sure, then payment, then no
+  question. The staged questions still stand in code. Brief w-open-talk.
+- 5cx: what is replaced is deleted. Brief w-clear-out (part 1: a list).
+- 5cy: his audit in two parts before the confirmation: the split, then
+  every blacklist line attacked. Brief w-ban-attack, three shares.
+- 5cu: the agent picks the font: 2fcmHqKT2ComYMwMTz.
+- ASKED HIM 23:41Z, no answer yet: Nano Banana 3 test pictures under 5
+  dollars to prove the guide (5cm against 5cs). Never assume yes.
+- REVIEWS: meaning-check, rule-order, page-code f5ce49da27 finished; open:
+  no-operator b257413a4. TRIAL JOIN 2hFUgCaqgBywcKBgrd takes them in order.
+- THEN the lead reads what the seats made, fills staging with the sheets
+  (docs/verification/clean-pool/store.md), joins, merges, tells him.
 Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
 3D IS MADE meanwhile (5cm), and later none without its filed reason.
 PAUSED: walk-in, own-site-go, site-rehearsal-2, practice-clients,
 marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
 (5bm), account manager Sonnet (5bn). Nothing goes live before his yes.
 
-## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5ct)
+## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cy)
 
 - Brief 11 confirmed; no "live" or "coming soon" mark; Projects leads to
   the contact form, its screens come from project.management (public, read
@@ -109,7 +109,7 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
    - 2fsJuJ4wt18PDPqMjS `w-no-operator` f6d005a07: cost shown before each
      call; reading 1 (2cYTFCscbr2E4ucPRM) still tests beside it.
    - 2h15W48oRRzPv1Gu9j `w-rule-order`, reviewed (77f916b5b), rests.
-   - 2ciitCvbN4zt2nGcSD `w-page-code`: review open (140c81425).
+   - 2ciitCvbN4zt2nGcSD `w-page-code`, reviewed (f5ce49da27).
    - 2fugHNxiJibBiim1Rf `w-live-chat` e8bdda9a5: chat never silent or
      lost, five planted faults stopped; rests.
 3. LOOK OF THE APPS, NOT STARTED. ASKED HIM 18:20Z: all three apps or
@@ -125,8 +125,8 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
 
 ## Code
 
-- PR 69: all known reds mended and joined; the whole check runs on the
-  head pushed 23:09Z. Merge when green (4bb).
+- PR 69: the reds of 80272883d (cards and replacements of 5cu) are mended
+  in the push that carries 5cv to 5cy. Merge when green (4bb).
 - WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
   the trial join carries them in order; w-strategy-first 085cc15ab7 (holds
   picture-direction), w-code-backgrounds 663b4eb520, w-live-chat e8bdda9a5,
@@ -224,7 +224,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5cv. A push of notes alone: [skip ci].
+- Next ledger number: 5cz. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 

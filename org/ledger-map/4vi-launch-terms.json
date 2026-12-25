@@ -1750,6 +1750,42 @@
   "why": "the technical and hosting pages are being written"
  },
  {
+  "id": "5cy",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-ban-attack.md"
+  ],
+  "why": "the attempts are being prepared; the audit follows the build"
+ },
+ {
+  "id": "5cx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clear-out.md"
+  ],
+  "why": "the list of what was left behind and its check are being made"
+ },
+ {
+  "id": "5cw",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-open-talk.md"
+  ],
+  "why": "the staged questions are coming out; the briefing is being made"
+ },
+ {
+  "id": "5cv",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-site-one-picture-maker.md"
+  ],
+  "why": "the one maker, its layers and the refusal are being made"
+ },
+ {
   "id": "5cu",
   "class": "rule",
   "grade": "partial",

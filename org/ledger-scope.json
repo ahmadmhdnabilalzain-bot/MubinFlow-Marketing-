@@ -1141,7 +1141,6 @@
   ],
   "4zl": "all",
   "4zm": [
-   "website",
    "logo-and-identity",
    "social-content",
    "social-campaigns",
@@ -1289,6 +1288,12 @@
   "5cj": "lead",
   "5cl": "lead",
   "5cn": "lead",
+  "5cy": "lead",
+  "5cx": "lead",
+  "5cw": "all",
+  "5cv": [
+   "website"
+  ],
   "5cu": [
    "website",
    "logo-and-identity",
@@ -1318,6 +1323,15 @@
   ]
  },
  "card": {
+  "5cw": [
+   "Only chance: this talk. Keep asking, openly, until sure you hold",
+   "enough for the whole work; then payment, no question after."
+  ],
+  "5cv": [
+   "Website pictures, people included: Nano Banana 3 only, no other model;",
+   "layers where parts move. None is ever drawn by code: first on the",
+   "blacklist."
+  ],
   "5cu": [
    "No client font: pick the faces that suit the client best, English and",
    "Arabic together; file the reason. Inter is a choice, not the default."
@@ -3682,6 +3696,12 @@
     "Every step has a tool its agent can reach, checked by code."
    ]
   ],
+  "5cv": [
+   [
+    "Letters, plain icons, charts of real figures and live 3D of a real",
+    "model are not pictures drawn by code."
+   ]
+  ],
   "5bx": [
    [
     "No real client until the interview, as it stands that day, passed",
@@ -4208,6 +4228,8 @@
   "5ch": "our own app: read by its makers in docs/standards/app-look-2.md",
   "5cg": "our own app: read by its makers in docs/standards/app-look.md",
   "5cn": "order of work; the new pool's own files carry its content",
+  "5cy": "an audit the lead owes; no order's agent does it",
+  "5cx": "how our own work is done; the workers' rules and a check carry it",
   "5ct": "a check on the new pool's own files carries it",
   "5cs": "a check on the new pool's own files carries it",
   "5cr": "the new pool's own files and its door carry it",

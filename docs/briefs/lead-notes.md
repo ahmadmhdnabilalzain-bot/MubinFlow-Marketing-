@@ -873,3 +873,10 @@ He asked. The causes, so the next lead does not repeat them:
   found seven kinds the builder's list had missed.
 - Sample code in a guide must carry no usable colours or sizes: agents
   copy them and every site comes out alike.
+
+## 24 Dec, 23:50Z
+
+- A ledger entry that says "replaces" needs its row in
+  org/ledger-supersedes.json at once; run tools/ledger-*.test.mjs and
+  tools/card-fidelity.test.mjs before any push, not regen alone.
+- What is replaced is deleted in the same work (5cx). Told twice by him.

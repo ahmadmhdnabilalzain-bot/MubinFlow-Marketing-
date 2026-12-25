@@ -6,11 +6,11 @@
   ],
   "ceilings": {
     "website": 113639,
-    "logo-and-identity": 102761,
+    "logo-and-identity": 107111,
     "social-content": 121500,
-    "seo-geo": 77005,
-    "social-campaigns": 83007,
-    "ugc-photo-video": 96708
+    "seo-geo": 80862,
+    "social-campaigns": 86517,
+    "ugc-photo-video": 101081
   },
   "raised": [
     {
@@ -45,6 +45,22 @@
       "why": [
         "The owner's rules 4wj to 5bf had not been handed to the agents.",
         "They are now; the ceiling is the measured size plus 5 per cent."
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "lead",
+      "rule": "5cw",
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video"
+      ],
+      "why": [
+        "The owner's rules 5bg to 5cy reached the agents; these four stood",
+        "within 1 per cent of the ceiling, seo-geo 7 tokens over it.",
+        "Measured size plus 5 per cent; nothing cut for size."
       ]
     }
   ]

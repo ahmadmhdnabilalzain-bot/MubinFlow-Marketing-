@@ -1632,7 +1632,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4sa: the pass mark for every app screen is that a big-tech design team would
   ship it unchanged. Owner, also: "the app visuals and pictures you shared with
   me earlier are 100% rejected and no where near my vision"
-- 4sd: the full text is kept word for word in docs/standards/ui-bans.md.
+- 4sd: Follow the banned UI/UX and visual patterns (layout, colour, type, icons,
+  motion) with strict enforcement. (Replaced in part by 5cu.)
 - 4se: the lead's ruling on each clash, the anti-cheap list and the machine-made
   list are kept in docs/standards/ui-bans-2.md (text in
   docs/briefs/w-k-ui-bans-2.md) and bind every agent like 4sd; every picture and
@@ -2418,15 +2419,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   scene of a person with no accepted person on file is refused.
 - 4zl: No seat guesses where the pool has a guide: hand it over; the work says
   which it followed. (Replaced in part by 4zo.)
-- 4zm: "I don't mind if you use Muse 2 as well, and even Flux 3.1 for images ...
-  why I said Nano Banana first, because especially with images related to
-  websites, Nano Banana 3 generates the images in layers where you can isolate
-  stuff ... That was the only reason. But ... other models are really good,
-  especially Flux 3.1 for realism with people. Even Muse 2 ... For videos, we
-  have Muse 2 and Happy 1. Those are the only two we're gonna use." Rule, in
-  place of 4pc: pictures may be made by Nano Banana 3, Flux 3.1 and Muse Image
-  2, chosen by the kind of picture; Nano Banana 3 where parts are lifted out
-  (websites). Films stay on Muse Video 2 and Happy Wan (4pa).
+- 4zm: Pictures: Nano Banana 3, Flux 3.1 or Muse Image 2 by the kind of picture;
+  Nano Banana 3 where parts are lifted out. Films are made only on Muse Video 2
+  and Happy Wan. (Replaced in part by 5cv.)
 - 4zn: knowledge is handed over by the action in hand, whatever the service
   ordered.
 - 4zo: "We cant stop the work if the agent didnt find a referral in the pool,
@@ -2825,3 +2820,25 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   Plex Sans Arabic are a choice, never the default (replaces that part of 4sd).
   A client's own font is kept; two families at most; Arial, Roboto and bare
   system type stay out.
+- 5cv: every picture generated for a website, people included, is made by Nano
+  Banana 3 and by no other model, not even after a refusal; no website picture
+  is ever drawn by code (first on the blacklist, 5cw); a picture whose parts
+  move or are edited is split into layers (replaces 4zm for websites only). The
+  client's own photos and real app screens stay real; letters, plain icons,
+  charts of real figures and live 3D of a real model are not pictures drawn by
+  code.
+- 5cw: every service's agent is told, before it speaks to a client, that this
+  talk is its only chance: it keeps asking, openly, until it is sure it holds
+  enough to make the whole work, and only then raises the payment; after payment
+  no question goes back to the client.
+- 5cx: whatever replaces something deletes it in the same piece of work: the old
+  rule, its cards, the code, tests, settings, guides and briefs that served it,
+  and every mention that points to it; the work is not done, and does not join,
+  while any of it stands. Nothing is kept beside the new "in case". What was
+  already left behind is found and deleted, area by area, after proof that
+  nothing uses it. Widens 4uh from the ledger to everything.
+- 5cy: the website part of the clean pool is confirmed to him only after an
+  audit in two parts by workers who built none of it: every file is in its right
+  place, whole and unmixed; then every line of the blacklist is broken on
+  purpose at every road a website can take, and each attempt is stopped. A line
+  that stops nothing is not a ban: it is mended before he is told.

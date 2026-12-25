@@ -1538,6 +1538,62 @@
   "added": "2026-12-24"
  },
  {
+  "id": "5cy",
+  "grade": "partial",
+  "unit": "w-ban-attack",
+  "plan": [
+   "Part one: the split, file by file. Part two: each blacklist line",
+   "broken on purpose at each road, with the refusal filed."
+  ],
+  "files": [
+   "docs/briefs/w-ban-attack.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cx",
+  "grade": "partial",
+  "unit": "w-clear-out",
+  "plan": [
+   "List what was replaced and still stands, delete it area by area, and",
+   "a check that refuses a replacement whose old part is still there."
+  ],
+  "files": [
+   "docs/briefs/w-clear-out.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cw",
+  "grade": "partial",
+  "unit": "w-open-talk",
+  "plan": [
+   "Every service: no stages in code, the agent briefed that nothing is",
+   "asked after payment, and a payment page shut until it is sure."
+  ],
+  "files": [
+   "docs/briefs/w-open-talk.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cv",
+  "grade": "partial",
+  "unit": "w-site-one-picture-maker",
+  "plan": [
+   "A website order's picture goes to Nano Banana 3 only; any other",
+   "maker is refused; parts come as layers; a drawn picture stops."
+  ],
+  "files": [
+   "docs/briefs/w-site-one-picture-maker.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
   "id": "5cu",
   "grade": "partial",
   "unit": "w-site-font-choice",
