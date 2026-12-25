@@ -4,6 +4,7 @@
 // by the engine's decideRevision), a correction of the client's own
 // facts, and acceptance. Each is checked by `mayAsk` and recorded as
 // one event; nothing else adds these events.
+import { logoWake } from "./logo-client";
 import { marketingClientLine } from "@payroll/contract";
 import { classifyByRules, decideRevision } from "@payroll/engine/marketing";
 import { marketingIntakeSet, marketingIsConfirmWord }
@@ -99,6 +100,7 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
       return refuse("not-waiting", "nothing waits for approval");
     }
     await ev.add(client, order, { kind: "accepted", at });
+    await logoWake(e, client, order, at);
     return { ok: true };
   }
   const matter = a.fact ? "fact" : "taste";

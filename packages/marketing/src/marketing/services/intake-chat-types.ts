@@ -62,6 +62,8 @@ export type MarketingIntakeAgentInput = {
   social?: MarketingSocialGuide;
   /** What the client's profile holds (4zq): never asked again. */
   profile?: string;
+  /** The order of work for this client (LEDGER 4lu). */
+  orderOfWork?: string;
   /** The agent's own browser over public pages (5dq). */
   browse?: MarketingBrowser;
 };

@@ -308,7 +308,7 @@ export async function setUp(h: ProdHost, c: string) {
   const paid = await h.ports.store.create(c, "signup-order", { id: `${c}-o1`,
     client: c, period: p, tier: "standard", lines: [{ kind: "service",
       description: "The period", quantity: 1, unitFils: 100,
-      netFils: 100 }], netFils: 100, grossFils: 100, creditFils: 0,
+      netFils: 100 }], netFils: 100, grossFils: 100, 
     state: "paid", paidAt: "2026-12-01T00:00:00.000Z", notices: [],
     createdAt: "2026-12-01T00:00:00.000Z" } as never);
   if (!paid.ok) throw new Error(`${c} order: ${paid.message}`);

@@ -1,37 +1,14 @@
 import { getTranslations } from "next-intl/server";
 import { Circle, CircleCheck, LoaderCircle } from "lucide-react";
-import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 import { catalogue } from "../../server/data/common";
 import type { AskLabel } from "../../lib/ask-label";
-import { startPayment } from "../../app/checkout/[client]/actions";
 
 type Stage = "waiting" | "in-progress" | "done";
 export type ProgressView = {
   brief: Stage; recommendation: Stage; done: number; of: number;
   assessments: { discipline: string; state: Stage }[];
 };
-
-/** The study fee's order: pay it, or see that it is paid. */
-export async function StudyFee({ client, order, fee }: {
-  client: string; fee: string;
-  order: { id: string; state: string }; }) {
-  const t = await getTranslations("signup.checkout.study");
-  return <Card data-testid="study-fee-card">
-    <h2 className="text-lg font-semibold">{t("title")}</h2>
-    {order.state === "paid"
-      ? <p className="mt-2" role="status">{t("paid")}</p>
-      : <>
-        <p className="mt-2 text-sm">{t("fee", { fee })}</p>
-        <p className="text-sm text-ink-2">{t("credit")}</p>
-        <form action={startPayment} className="mt-3">
-          <input type="hidden" name="client" value={client} />
-          <input type="hidden" name="order" value={order.id} />
-          <Button type="submit">{(await getTranslations(
-            "signup.checkout"))("pay")}</Button>
-        </form></>}
-  </Card>;
-}
 
 function StageIcon({ s }: { s: Stage }) {
   const c = "shrink-0";

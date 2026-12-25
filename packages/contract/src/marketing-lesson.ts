@@ -24,7 +24,6 @@ export const MARKETING_LESSON_QUOTE_CHARS = 24;
 export const MARKETING_LESSON_REVIEW_DAYS = 180;
 /** The most lessons one task shows, and the most characters. */
 export const MARKETING_LESSON_SHOWN = 5;
-export const MARKETING_LESSON_BLOCK_CHARS = 1000;
 
 // a quotation in double marks, or in single marks that open and close
 // at a word's edge: matches 'the best in town', not "client's ... brand's"

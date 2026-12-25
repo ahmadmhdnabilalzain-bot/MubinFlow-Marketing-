@@ -1,35 +1,24 @@
-// An order the study credit covers whole has nothing to pay: it opens
-// at once, the only path to paid besides the verified event (LEDGER
-// 4qx); no person can reach it. The money was taken with the study
-// fee, so the credit is its payment on record.
+// A practice order at 0 (5ca) has nothing to pay: it opens at once,
+// the only path to paid besides the verified event (LEDGER 4qx); no
+// person can reach it.
 import { finishPaid } from "./callback";
 import type { Order } from "./book";
 import type { FlowDeps } from "./flow";
-import { ensureInvoice } from "./invoice";
 import { refuse, type R } from "./result";
 
-export const settleCovered = (d: FlowDeps) =>
-  async (client: string, id: string): Promise<R<{ invoice: string }>> => {
+export const settleFree = (d: FlowDeps) =>
+  async (client: string, id: string): Promise<R<object>> => {
     const o = await d.book.order(client, id);
     if (!o) return refuse("no-order", "No such order.");
     // asked here, where paid is written, and not only by the caller
-    // at 0 there is nothing to cover: only a practice order (5ca)
     const free = o.grossFils === 0
       && (await d.practice?.(client)) === true;
-    if (!free && (!(o.grossFils > 0) || o.creditFils !== o.grossFils)) {
-      return refuse("not-covered", "The credit does not cover this order.");
-    }
+    if (!free) return refuse("not-free", "This order has a price to pay.");
     const at = d.now().toISOString();
     const paid: Order = { ...o, state: "paid", paidAt: at };
-    await d.book.settle({ id: `credit-${id}`, client, order: id,
-      kind: "paid", amountFils: o.creditFils, at }, paid);
-    // nothing was charged, so there is no invoice to show
-    if (free) return { ok: true, invoice: "" };
-    const inv = await ensureInvoice({ book: d.book,
-      supplier: d.supplier, order: paid, at });
-    if (!inv) return refuse("no-invoice", "No invoice number yet.");
-    await d.book.amend(client, id, { invoice: inv.number });
-    return { ok: true, invoice: inv.number };
+    await d.book.settle({ id: `free-${id}`, client, order: id,
+      kind: "paid", amountFils: 0, at }, paid);
+    return { ok: true };
   };
 
 /** LEDGER 5dp: what the client still owes an order, the one question of
@@ -54,7 +43,7 @@ Promise<{ code: string; message: string } | undefined> {
     + `${missing.join("; ")}.` };
 }
 
-/** The hand-over of an order paid by credit. */
+/** The hand-over of an order opened at 0. */
 export async function startPaid(d: FlowDeps, client: string,
   id: string): Promise<void> {
   if (!d.onPaid) return;

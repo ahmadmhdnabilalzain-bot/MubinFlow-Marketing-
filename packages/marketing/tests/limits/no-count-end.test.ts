@@ -38,6 +38,8 @@ const COUNTS: [string, string[]][] = [
     "packages/marketing/src/marketing/services/council-fields.ts:FIELD_ROUNDS",
   ]],
   ["an order's count: not yet ruled", [
+    "packages/marketing/src/marketing/services/talks-unclosed.ts:"
+      + "MARKETING_TALK_UNCLOSED_TURNS",
     "packages/host-prod/src/form-tidy.ts:ROUNDS",
     "packages/host-prod/src/runner-mail.ts:MAX_TRIES",
     "packages/host-prod/src/read-back-order.ts:TRIES",
@@ -67,6 +69,8 @@ const COUNTS: [string, string[]][] = [
       + "MIN_PREMIUM_ROUNDS",
   ]],
   ["says so and ends nothing", [
+    "packages/contract/src/marketing-consult.ts:MARKETING_TALK_MANY_TURNS",
+    "packages/runner/src/long-run.ts:LONG_TURNS",
     "apps/web/src/server/chat-desk-state.ts:TOLD_AFTER_FAILS",
   ]],
   ["words wait for the running turn; client told", [
@@ -80,7 +84,7 @@ const COUNTED = ["marketing", "runner", "queue", "worker-service",
   "host-prod", "engine", "contract", "media-gen", "pilot", "client-api",
   "intake-reader"].map((p) => `packages/${p}/src/`).concat("apps/web/src/");
 const COUNT = new RegExp("^(?:export )?const ((?:\\w+_)?(?:TRIES|ATTEMPTS|"
-  + "ROUNDS|ASKS|RESTARTS|STEPS|DEFERRALS|TOLD_AFTER)(?:_\\w+)?) *= *\\d",
+  + "ROUNDS|ASKS|RESTARTS|STEPS|TURNS|DEFERRALS|TOLD_AFTER)(?:_\\w+)?) *= *\\d",
 "gm");
 export const countsIn = (text: string): string[] =>
   [...text.matchAll(COUNT)].map((m) => m[1]!);

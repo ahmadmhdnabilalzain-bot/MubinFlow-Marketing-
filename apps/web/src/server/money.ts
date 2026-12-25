@@ -45,7 +45,7 @@ export type OrderView = { unpriced?: boolean; id: string;
    * names one: the content order is `organic-social`. */
   service?: string; tier: string;
   state: string; lines: PricedLine[]; netFils: number;
-  grossFils: number; creditFils: number; invoice?: string;
+  grossFils: number; invoice?: string;
   paidAt?: string; cardInvoiceUrl?: string };
 export type InvoiceView = { number: string; issuedOn: string;
   grossFils: number; order: string };
@@ -62,7 +62,7 @@ Promise<{ orders: OrderView[]; invoices: InvoiceView[] }> {
       period: o.period, tier: o.tier,
       ...(o.service ? { service: o.service } : {}), state: o.state,
       netFils: o.netFils,
-      grossFils: o.grossFils, creditFils: o.creditFils,
+      grossFils: o.grossFils,
       ...(marketingPriceShown(table, o) ? {} : { unpriced: true }),
       ...(o.invoice ? { invoice: o.invoice } : {}),
       ...(o.paidAt ? { paidAt: o.paidAt } : {}),

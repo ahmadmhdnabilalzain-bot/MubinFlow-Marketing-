@@ -6,7 +6,6 @@
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_COUNCIL_PREFACE as PREFACE,
-  MARKETING_COUNCIL_TASK_MAX as TASK_MAX,
   marketingCouncilQuestionAt as questionAt, marketingRunCouncil,
 } from "../../src/marketing";
 import { draftPrompt } from "../../src/marketing/services/council-prompts";
@@ -39,6 +38,8 @@ function leaky(fixed: boolean, gap = noMotion) {
   return { members: [m, base[1]!, base[2]!], asks };
 }
 
+/** What the council's prompts aim to fit in. */
+const TASK_MAX = 2000;
 describe("am-10: a draft that leaves the logo out", () => {
   it("is kept at once: code sets the logo, no revision ask", async () => {
     resetJudge();

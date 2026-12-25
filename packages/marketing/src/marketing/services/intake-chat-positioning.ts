@@ -14,8 +14,6 @@ type State = MarketingIntakeChatState;
 
 /** The limits of what is kept or sent back. */
 const DAY_CHARS = 10;
-const WHY_MAX = 400;
-const SOURCE_MAX = 700;
 const ISSUES_SHOWN = 3;
 
 /** What the research step is told about the client. */
@@ -54,7 +52,7 @@ export async function marketingResearched(
   } catch (e) {
     const why = e instanceof Error ? e.message : String(e);
     return { ...st, research: { at: day, findings: [], names: [],
-      failed: marketingChatClean(why, WHY_MAX) || "the research failed" } };
+      failed: marketingChatClean(why) || "the research failed" } };
   }
 }
 
@@ -97,7 +95,7 @@ function sourced(st: State, source: string, problems: string[]): string {
       + "not answered");
     return source;
   }
-  return `client: ${answer}`.slice(0, SOURCE_MAX);
+  return `client: ${answer}`;
 }
 
 const PARTS = ["today", "cost", "difference", "access", "proof",

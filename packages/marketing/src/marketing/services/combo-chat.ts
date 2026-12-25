@@ -69,7 +69,6 @@ export type ComboChatDeps = { records: ComboRecords;
   tries?: number };
 type Answer = MarketingAnswer<{ say: string; filed?: "concept" | "change" },
   string>;
-const MAX_CHANGE = 600;
 const ASKS = /[?؟]/;
 // money words and figures, English and Arabic: the chat never says one
 const PRICE = new RegExp("\\b(aed|dhs?|dirhams?|prices?|priced|pricing"
@@ -150,10 +149,8 @@ function judgeChange(t: ComboAgentTurn, say: string,
   if (ch.matter !== "taste" && ch.matter !== "fact") {
     return "the change is a matter of taste or a fact: say which";
   }
-  const text = marketingChatClean(ch.text, MAX_CHANGE + 1);
-  if (text === "" || text.length > MAX_CHANGE) {
-    return `the change is 1 to ${MAX_CHANGE} characters`;
-  }
+  const text = marketingChatClean(ch.text);
+  if (text === "") return "the change is empty";
   if (i.left[ch.half] === undefined) {
     return `this order has no ${ch.half} service: say so in plain words`;
   }
@@ -183,7 +180,7 @@ export function marketingComboChat(d: ComboChatDeps) {
       idea: c.idea, at };
     return t.change ? { kind: "change", half: t.change.half,
       matter: t.change.matter, at,
-      change: marketingChatClean(t.change.text, MAX_CHANGE) } : undefined;
+      change: marketingChatClean(t.change.text) } : undefined;
   };
 
   /** The client says something; the agent answers. A concept or a

@@ -2,7 +2,10 @@
 // forward: one set of hooks for the sign-up flow, used by the host and
 // by the app, so the two cannot differ (LEDGER 5bf, 4un).
 import { marketingChatKey } from "@payroll/contract";
-import { fileMatter } from "@payroll/marketing-worker-service";
+import {
+  marketingClientHas, marketingPathWords, marketingServiceWaits,
+} from "@payroll/marketing/marketing";
+import { fileMatter, logoEvents } from "@payroll/marketing-worker-service";
 import { languagesAsked } from "../../../tools/lib/social-languages.mjs";
 import { adsFormGate } from "./ads-checkout";
 import type { ProdHost } from "./build";
@@ -28,6 +31,37 @@ async function arabicLogoWait(store: Store, client: string, o: Order) {
   const asked = languagesAsked(r.record.floor["language"]?.value);
   return asked && !asked.includes("en")
     ? { code: "arabic-logo-not-ready", message: ARABIC_LOGO } : undefined;
+}
+
+/** Our own logo counts once the client has approved it. */
+async function logoApproved(prod: ProdHost | undefined, client: string) {
+  if (!prod) return false;
+  const ev = logoEvents(pgRecords(prod.db, prod.time.iso));
+  for (const order of await ev.orders(client)) {
+    if ((await ev.list(client, order)).some((e) => e.kind === "accepted")) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** LEDGER 4lu, 5dq: no money for a service whose turn has not come. */
+async function orderWait(store: Store, prod: ProdHost | undefined,
+  client: string, o: Order) {
+  if (o.service === undefined) return undefined;
+  // the search form asks for the site: until it is filed, it speaks first
+  const search = o.service === "search-optimisation" && prod
+    ? await readSearchForm(searchFormRecords(prod)!, client, o.id)
+    : undefined;
+  if (o.service === "search-optimisation" && prod && !search) {
+    return undefined;
+  }
+  const has = await marketingClientHas(store, client,
+    { logoApproved: await logoApproved(prod, client),
+      siteGiven: search !== undefined });
+  if (!marketingServiceWaits(o.service, has).length) return undefined;
+  return { code: "order-waits",
+    message: marketingPathWords([o.service], has) };
 }
 
 const FILL = { "organic-social": "Your content order needs its form "
@@ -79,7 +113,8 @@ export function checkoutHolds(store: Store, prod: ProdHost | undefined) {
     practice: practiceOf(store),
     unpriced: unpricedOf(prod),
     readyToPay: async (client: string, o: Order) =>
-      await ads?.readyToPay(client, o)
+      await orderWait(store, prod, client, o)
+      ?? await ads?.readyToPay(client, o)
       ?? await socialDialectWait(store, forms, client, o)
       ?? await arabicLogoWait(store, client, o)
       // last: a form cures none of the holds above
