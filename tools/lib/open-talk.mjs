@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { roleText } from './lean-door.mjs';
+import { asDecided } from './ruling-case.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
 import { keepJson, readKept, FULL, settle, talkRules, TALK_CHARS, whole }
@@ -115,9 +116,9 @@ async function colleague(t, who, task) {
   if (!model) throw new Error(`org/runtime.json has no model for ${who}`);
   const r = await withUsage({ role: who, step: `${t.seat.step}-talk`,
     service: usageContext().service },
-    () => openAsk({ channel: 'open-talk', model, system: ownWords(who), task,
-      step: 'talk' },
-      t.send, [...t.chain, t.seat.id]));
+    () => openAsk(asDecided({ channel: 'open-talk', model,
+      system: ownWords(who), task, step: 'talk' }),
+    t.send, [...t.chain, t.seat.id]));
   t.spent += r.costUsd ?? 0;
   return r.text;
 }
@@ -184,7 +185,7 @@ async function run(t, talk) {
   t.next = null;
   try {
     await settle(list, { ...spec(t, talk, list), save });
-    if (list[0].stands === false) cleared(list[0]);
+    cleared(list[0]);
   } finally { running.delete(key); }
   return t.next;
 }

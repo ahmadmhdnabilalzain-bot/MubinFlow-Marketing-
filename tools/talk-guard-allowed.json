@@ -42,14 +42,14 @@
   {
     "file": "tools/lib/open-talk.mjs",
     "line": "await settle(list, { ...spec(t, talk, list), save });",
-    "reason": "Only seats' returns are filed; list[0].stands is read next." },
+    "reason": "Seats' returns only; cleared() holds any unconfirmed talk." },
   {
     "file": "tools/lib/open-talk.mjs",
     "line": "again: (words, x) => colleague(t, x.to,",
     "reason": "The reply is the turn; the literal instructs." },
   {
     "file": "tools/lib/read-back-talk.mjs",
-    "line": "await seatTalk(state.talks, { id,",
+    "line": "await seatTalk(state.talks, { id: open?.id ?? fresh,",
     "reason": "settle() carries the ruling out itself, by act or again." },
   {
     "file": "tools/lib/site-arabic-confirm.mjs",
@@ -60,11 +60,6 @@
     "line": "round: 1, done: true, talks: [],",
     "reason":
       "a new record of the client's typed word; no talk is held on it" },
-  {
-    "file": "tools/lib/made-talk.mjs",
-    "line": "read, again,",
-    "reason":
-      "again files the maker's own reply; its literals are the task sent" },
   {
     "file": "packages/worker-service/src/ads-talk.ts",
     "line":

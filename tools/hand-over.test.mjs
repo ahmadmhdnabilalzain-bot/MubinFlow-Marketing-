@@ -11,7 +11,7 @@ import { orderTalkProblems } from './lib/talk-gate.mjs';
 import { useSpawn } from './lib/claude-spawn.mjs';
 import { barSaid, fakeCommand } from './lib/open-talk-testkit.mjs';
 import { jobDir, readUsage } from './lib/usage.mjs';
-import { directorSignOff } from './lib/visual-flow-make.mjs';
+import { directorSignOff } from './lib/visual-flow-records.mjs';
 
 function world() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hand-'));

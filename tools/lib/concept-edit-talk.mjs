@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { agentSeat, upSeats, wasRuled } from './talk-seats.mjs';
+import { cleared } from './talk-maker.mjs';
 import { settle } from './talks.mjs';
 
 export const OPENER = 'creative-director';
@@ -52,7 +53,8 @@ export async function takeEdit(job, before, after, file, tools) {
   let dirs = after;
   const edited = editedOf(before, after);
   if (!edited.length) return dirs;
-  const talk = await settle(file.talks, {
+  // only an edit both have confirmed goes on, however it was ruled
+  const talk = cleared(await settle(file.talks, {
     id: `${job}/concept-edit:${tagOf(after)}`, channel: 'concept-edit',
     opener: OPENER, answerer: EDITOR, save: file.save, event: 'opener',
     material: () => JSON.stringify(dirs),
@@ -63,7 +65,7 @@ export async function takeEdit(job, before, after, file, tools) {
     again: async (words) => {
       dirs = await tools.redo(words);
       return { event: 'The concepts were edited again.' };
-    }, ...upSeats(tools.say, RULE) });
+    }, ...upSeats(tools.say, RULE) }));
   const no = talk.stands === false;
   return no && before ? before : dirs;
 }

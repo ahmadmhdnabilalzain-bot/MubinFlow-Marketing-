@@ -375,7 +375,7 @@
    "answerer": "the consulted seat",
    "confirm": "the asker: settled or asks again",
    "sites": ["tools/lib/approval-run.mjs",
-    "tools/lib/approve-remake.mjs"]
+    "tools/lib/approval-review.mjs", "tools/lib/approve-remake.mjs"]
   },
   {
    "id": "second-read",
@@ -1436,6 +1436,7 @@
     "tools/lib/gen-loop-open-testkit.mjs",
     "tools/lib/motion-model-testkit.mjs",
     "tools/lib/open-talk-testkit.mjs",
+    "tools/lib/talk-silent-testkit.mjs",
     "tools/lib/social-layout-lift-cases.mjs",
     "tools/lib/social-motion-files-film-cases.mjs",
     "tools/lib/social-seat-guides-cases.mjs",

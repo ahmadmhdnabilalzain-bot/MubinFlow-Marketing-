@@ -114,6 +114,15 @@ test('a source its maker owns to be wrong stays refused likewise',
     assert.match((await later(ctx)).hold, /agrees it is wrong/);
   });
 
+test('the row goes once the document is handed in', async () => {
+  const ctx = context(async () => FINE);
+  ctx.order.approvals = [{ kind: 'held', matter: 'used/website-brief' },
+    { kind: 'held', matter: 'used/measurement-plan' }];
+  assert.ok((await run(ctx)).rows);
+  assert.deepEqual(ctx.order.approvals.map((r) => r.matter),
+    ['used/measurement-plan']);
+});
+
 test('a source cut short says so in the task', async () => {
   let task = '';
   await run(context(async (s) => { task = s.task; return FINE; }),

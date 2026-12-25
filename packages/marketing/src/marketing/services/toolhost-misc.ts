@@ -153,9 +153,8 @@ async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
     + `\`consult_answer\` (consult "${key}"): your decision.`;
   const talk = marketingTalkOpen({ id: key, client: run.client,
     channel: "escalation", opener: run.agent, to: i.to,
-    // a fact from the closed list of reasons, not the agent's speech
-    event: "answerer",
-    question: `Escalated: ${i.reason}.`, askerTask: run.task.id,
+    question: `Escalated: ${i.reason}.`, event: "answerer",
+    askerTask: run.task.id,
     consultTask: key, jobNumber: run.task.jobNumber }, now.instant);
   const r = await ports.store.transaction(run.client, async (tx) => {
     const job = run.task.jobNumber;

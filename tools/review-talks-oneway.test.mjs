@@ -314,9 +314,9 @@ test("a new rule round keeps an open talk and lets the reader end it",
     const out = await mendRound({ role: "copywriter",
       sections: [{ id: "s/rules", sha: "x", listed: ["a.md"], files: [{
         path: "a.md", sha: "y", lines: 1, text: "Rule A." }] }],
-      ask: async () => ({ model: "claude-opus-5-6", text:
-        '{"findings":[],"notes":[],"setAside":null,'
-        + '"words":"I read it again."}' }),
+      ask: async (q) => ({ model: "claude-opus-5-6", text:
+        q.system.startsWith("Talk.") ? '{"settled":true,"words":"Clear."}'
+          : '{"findings":[],"notes":[],"setAside":null}' }),
       write: async (d) => d,
       drafts: [{ id: "c1", text: "Ours, ready.", talks: [open] }] });
     const { record } = out.get("c1");

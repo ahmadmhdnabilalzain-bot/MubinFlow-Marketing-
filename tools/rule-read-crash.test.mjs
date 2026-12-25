@@ -19,7 +19,8 @@ test('a reading already paid for is not bought again', async () => {
   let reads = 0;
   const ask = async (r) => {
     if (!r.system.startsWith('Rule read.')) {
-      return { text: '{"words":"It goes."}', model: 'claude-opus-5-6' };
+      return { text: '{"settled":true,"words":"It goes."}',
+        model: 'claude-opus-5-6' };
     }
     reads += 1;
     const findings = r.task.split('--- your')[0].includes('marked live')

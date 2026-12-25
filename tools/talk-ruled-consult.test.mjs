@@ -32,7 +32,7 @@ async function ruledRun({ remake = true, take = true, maker = true }) {
     }
     return base(i);
   };
-  await run({ talks, ask, ...(maker ? { work: () => doc,
+  await run({ talks, ask, order: 'J-9', ...(maker ? { work: () => doc,
     rework: async (_a, why) => {
       got.given.push(...why);
       if (remake) doc = 'line one.';
