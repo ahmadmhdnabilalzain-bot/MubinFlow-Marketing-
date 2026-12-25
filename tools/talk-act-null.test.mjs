@@ -30,7 +30,6 @@ const SETS = {
     /talk\.stands \? narrow : \[\]/],
   'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
   'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
-  'lib/judge-talk.mjs': ['lib/judge-talk.mjs', /ruledStop\(had\)/],
   // the ruler is asked once the talk's rounds, and with them the makes a
   // run may buy, are used: the loop throws, and a rerun buys nothing
   // (ruling-made-thing.test.mjs)
@@ -45,8 +44,8 @@ const SETS = {
 };
 /** Those on the seats of judge-talk.mjs. A caller that passes no rework
  * has its ruled talk held, never filed as acted, and stops on the line:
- * own-module-step and pair-talk pass theirs. Of the rest: interaction
- * trial, website interaction and media cannot yet remake inside the run;
+ * own-module-step, pair-talk and website interaction pass theirs. Of the
+ * rest: interaction trial and media cannot yet remake inside the run;
  * lettering's rework (logo-symbol) and screen choice's are not plugged. */
 const SEATED = {
   'lib/interaction-trial.mjs': ['lib/interaction-trial.mjs',
