@@ -47,7 +47,7 @@ Nothing new refuses a break, and nothing is claimed.
   films (`packages/marketing/tests/marketing/services/mk-make.test.ts`).
 - Note: a restyle of the client's own clip asks for no list, by design.
 - Left: no real run of the part makers (stopped by the 4ts review hold,
-  `docs/verification/w-film-parts.txt`).
+  (removed record)).
 
 ## 5au: a film watch is an audit of every shot
 

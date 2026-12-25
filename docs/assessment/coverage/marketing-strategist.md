@@ -1,7 +1,7 @@
 # Coverage: marketing-strategist against its senior bar
 
 Bar: `docs/assessment/bars/marketing-strategist.md` (25 bullets).
-Rating used as a start: `docs/assessment/rating-marketing-strategist.md`.
+Rating used as a start: (removed record).
 Written 2026-12-10 by reading the pack files named, not their names.
 Paths are under `skills/marketing-strategist/` unless stated; evals are
 under `evals/marketing-strategist/` (`scenarios-bar.md`, `rubric-bar.md`,

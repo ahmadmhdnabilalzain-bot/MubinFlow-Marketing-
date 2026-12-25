@@ -6,7 +6,7 @@ Your kickoff message names your unit. Lead:
 `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch `claude/u-depth-<d..>`
 from `origin/claude/adoring-franklin-htqrwx`. Time limit 180 minutes.
 
-Follow `docs/briefs/u-depth-1.md` in full ("Why", "Work", "Rules
+Follow (removed record) in full ("Why", "Work", "Rules
 special to this wave") and everything it points to. Only the units
 below are new.
 

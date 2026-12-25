@@ -1,6 +1,6 @@
 # Depth scores: out-of-home (unit D26)
 
-Score 0 to 3 against the bar of `docs/briefs/u-depth-1.md`, by
+Score 0 to 3 against the bar of (removed record), by
 three marks, one point each: a Choosing section; a source id or a
 dated vendor reading; a trap or decision rule written as such.
 Tool-read scores are a first pass: a file with all three marks can

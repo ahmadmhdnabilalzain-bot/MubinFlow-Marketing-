@@ -68,7 +68,7 @@ avoid a duplicate live check, run it from one place at a time.
 - A planted `next: "operator"` fallback is caught by the scan, and the
   sources of the service, site deploy and the scheduler are clean.
 
-Live run: `docs/verification/scheduler-run.txt`
+Live run: (removed record)
 (`node --import tsx tools/scheduler-scenario.mjs`).
 
 ## Order rules (4rg, 4rm)
@@ -90,5 +90,5 @@ the approval from the store.
 - The worker's own stage notes (`client-message` records) are handed to
   the channel once each too.
 
-Live run: `docs/verification/w-e3-run.txt`
+Live run: (removed record)
 (`node --import tsx tools/w-e3-scenario.fixture.mjs`).

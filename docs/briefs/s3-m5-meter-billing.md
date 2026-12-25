@@ -25,7 +25,7 @@ pass.
 
 `CLAUDE.md`; `docs/superpowers/specs/2026-12-06-stage-3-product-design.md`
 (Money) and `2026-12-06-stage-3-core-design.md` (sections 2, 4, 5);
-`docs/superpowers/plans/2026-12-06-plan-3-product.md` (Global
+(removed record) (Global
 constraints, Review focus); `LEDGER.md` 4d to 4k (two budgets, the
 multiplier, the expectation, charging, no VAT yet, two attempts);
 all of `packages/marketing/` (M1: ports, the in-memory host, the

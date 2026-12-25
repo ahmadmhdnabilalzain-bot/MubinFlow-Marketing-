@@ -25,7 +25,7 @@ that shows one job's whole history.
    `store.ts`, `packages/signup/src/`, `packages/host-file/src/` and
    `packages/host-pg/src/` (both hosts must behave the same), and
    `org/step-record.json` on branch `claude/w-website-flow` (fetch it;
-   it may still change). Write `docs/design/job-folders.md` (at most
+   it may still change). Write (removed record) (at most
    about 120 lines): what exists, what you add, and why.
 2. **Numbers.** A client number given at sign-up (for example
    `C-0042`) and a job number per request under it (`C-0042-J007`),

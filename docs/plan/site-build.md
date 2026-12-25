@@ -126,7 +126,7 @@ stand in for it.
 - Live: the client's account; `/api/*` reaches the form Worker by a
   service binding, so no zone route is needed.
 - By hand: `node --import tsx tools/site-launch.mjs plan|rollback
-  <order.json>`. Run record: `docs/verification/site-launch.txt`.
+  <order.json>`. Run record: (removed record).
 - The alert at day 5 goes by mail, and our host also reads each live
   form hourly and tells the team.
 
@@ -135,7 +135,7 @@ stand in for it.
 - No app screen takes the client's Cloudflare access (`hostAccess` on
   the order) or shows the launch's domain steps.
 - Arabic Brokers page: largest paint 2.0 s with the Arabic faces cut to
-  the letters in use (`docs/verification/site-fonts.txt`).
+  the letters in use ((removed record)).
 - The Start button on the home page is not counted.
 
 ## Open

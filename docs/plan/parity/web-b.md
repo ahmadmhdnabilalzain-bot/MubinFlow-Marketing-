@@ -58,13 +58,13 @@ evidence follows.
   packages/site-runtime/tests/web-b-post.test.ts,
   packages/site-runtime/tests/web-b-post.browser.test.ts,
   packages/site-runtime/tests/post-chain.test.ts, tools/web-orders.test.mjs.
-  Proof: docs/verification/cm-b-post.txt. I13 (blue-noise dither) is the same
+  Proof: (removed record). I13 (blue-noise dither) is the same
   unit.
 - L06 Morph and skinned clips on scroll: Code
   packages/site-runtime/src/web-b/clip/. Order path: block clip-scrub, adapter
   media/scene.ts clip. Tests: packages/site-runtime/tests/web-b-clip.test.ts
   (+ browser), tools/web-orders.test.mjs, tools/web-assemble-media.test.mjs.
-  Proof: docs/verification/cm-b-clip.txt.
+  Proof: (removed record).
 - L10 Fluid simulation under pointer: Code
   packages/site-runtime/src/web-b/fluid/{solver,glsl,index}.ts. Order path:
   block fluid-ink, adapter fluid.ts fluidInk. Tests:
@@ -97,19 +97,19 @@ evidence follows.
   Meshopt models draw. A model with KTX2 textures needs the Basis transcoder,
   which needs unsafe-eval; no page may carry it, so the adapter serves the
   plain copy (tools/web-ktx2-page.test.mjs states this). toktx is absent here;
-  encoder tests skip. Proof: docs/verification/cm-b-ktx2.txt.
+  encoder tests skip. Proof: (removed record).
 - I04 MSDF text and numbers in 3D: Code asset-pipe/src/msdf-atlas.ts and
   packages/site-runtime/src/web-b/msdf/. Own atlas generator (no external
   binary). Order path: block msdf-text, adapter web-b/msdf.ts msdfText, build
   step makes atlas and shaping table. Tests:
   packages/site-runtime/tests/web-b-msdf.test.ts,
   packages/asset-pipe/tests/msdf-atlas.test.ts, tools/web-b-reach.test.mjs.
-  Proof: docs/verification/cm-b-msdf.txt.
+  Proof: (removed record).
 - I05 Fog, god rays, smoke ribbons: Code
   packages/site-runtime/src/web-b/atmos/{fog,rays,ribbons,index}.ts. Order
   path: block atmos-hero, adapter media/hero.ts atmosHero. Tests:
   packages/site-runtime/tests/web-b-atmos.test.ts (+ browser),
-  tools/web-orders.test.mjs. Proof: docs/verification/cm-b-atmos.txt. Other
+  tools/web-orders.test.mjs. Proof: (removed record). Other
   half of I16.
 - I06 Stencil portal, scene in scene: Code
   packages/site-runtime/src/web-b/portal/. Order path: block portal-scene,
@@ -130,7 +130,7 @@ evidence follows.
   packages/site-runtime/src/web-b/shatter/. Order path: block shatter-shards,
   adapter media/scene.ts shatter. Tests:
   packages/site-runtime/tests/web-b-shatter.test.ts (+ browser),
-  tools/web-orders.test.mjs. Proof: docs/verification/cm-b-shatter.txt.
+  tools/web-orders.test.mjs. Proof: (removed record).
 - I10 Sound cues, ambient bed: Code
   packages/site-runtime/src/web-b/audio/{bank,cues,index}.ts. Silent until a
   visible toggle. Order path: block audio-bed, adapter web-b/audio.ts
@@ -149,8 +149,8 @@ evidence follows.
   alpha-loop, adapter media/film.ts alpha. Tests:
   packages/site-runtime/tests/web-b-alpha.test.ts (+ review, browser),
   packages/edit/tests/web-alpha.test.ts, tools/web-orders.test.mjs. Proof:
-  docs/verification/cm-b-alpha.txt.
-- A05b HEVC alpha .mov made by us: docs/verification/cm-b-alpha.txt: 'a real
+  (removed record).
+- A05b HEVC alpha .mov made by us: (removed record): 'a real
   HEVC alpha encode [is] not testable here'. The mov prop exists but no step
   makes the file. No Linux ffmpeg encoder writes HEVC with alpha (needs
   Apple's encoder).

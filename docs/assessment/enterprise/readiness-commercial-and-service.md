@@ -97,7 +97,7 @@ certification or a regulator's acceptance.
 **Not yet**
 - Evidence: the agents work in ticks (`packages/worker-service`);
   53 of 633 senior duties are a person's by design
-  (`docs/assessment/breakdown/README.md`); the operator seat is
+  ((removed record)); the operator seat is
   the owner's. No rota, phone tree or account director is named.
 - Gap: a crisis in week two of a launch needs a person awake in
   Arabic and English within minutes, and a named senior lead.
@@ -122,7 +122,7 @@ certification or a regulator's acceptance.
 - Evidence: 257 evaluation files in `evals/`; a quality-reviewer
   agent; a quality bar (`docs/standards/quality-bar.md`); 568 of 633
   senior duties written and tested
-  (`docs/assessment/breakdown/README.md`).
+  ((removed record)).
 - Gap: the same document says nothing is scored live and earlier
   scores lean generous; no senior's blind scoring of real output.
 - Closes it: the blind judging round in this series; then a

@@ -67,7 +67,7 @@ tools/lib/judge-standards.mjs): not edited. Faults to mend at source:
   design-foundations, etc.) | added "any pack marked shared".
 - docs/standards/knowledge-pack.md:276 | "up to 150 minutes ... then push what
   you have" |
-  no clock closes a unit | 5ae (owner). Also docs/briefs/README.md:50.
+  no clock closes a unit | 5ae (owner). Also (removed record):50.
 - docs/standards/logo-bans.md:6 | "copywriter for names" | "copywriter" | naming
   is not
   sold.

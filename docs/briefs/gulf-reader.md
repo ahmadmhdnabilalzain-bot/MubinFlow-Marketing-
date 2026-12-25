@@ -9,7 +9,7 @@ and `docs/assessment/bars/arabic-editor.md` first.
 ## Why
 
 Every assessment found the same gap: no one reads the Arabic the way a
-native Gulf reader does (`docs/assessment/breakdown/README.md`, gap 3).
+native Gulf reader does ((removed record), gap 3).
 The owner decided (LEDGER 4ce): build an agent for it. The Arabic
 Language Editor writes and corrects to the rules; the new agent is a
 separate, second reader that judges the finished Arabic as an Emirati

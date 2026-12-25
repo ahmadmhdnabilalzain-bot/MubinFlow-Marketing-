@@ -768,7 +768,7 @@ beyond sample pictures, at most USD 2 a unit, stand-ins first (4sm).
   readers and search; falls back to plain text without WebGL.
 - live proof: Render a short headline warped by the pointer, then assembled
   from points in Playwright (Chromium, 1440 and 375 wide, plus reduced
-  motion), file frames and the run log in docs/verification/capc-text-gl.txt
+  motion), file frames and the run log in (removed record)
   (4kg).
 - needs: site-runtime gpu/ and scenes/
 
@@ -786,7 +786,7 @@ beyond sample pictures, at most USD 2 a unit, stand-ins first (4sm).
   reduced motion shows the colour image.
 - live proof: Render four generated product pictures trailing, one burnt
   through in Playwright (Chromium, 1440 and 375 wide, plus reduced motion),
-  file frames and the run log in docs/verification/capc-cursor-image.txt
+  file frames and the run log in (removed record)
   (4kg).
 - needs: image-effects dither and halftone engines
 
@@ -820,7 +820,7 @@ beyond sample pictures, at most USD 2 a unit, stand-ins first (4sm).
   exported for the still tier; frame cost inside the interact budget.
 - live proof: Render four backgrounds behind a UAE trade-shop hero in
   Playwright (Chromium, 1440 and 375 wide, plus reduced motion), file frames
-  and the run log in docs/verification/capc-bg-retro.txt (4kg).
+  and the run log in (removed record) (4kg).
 - needs: shader-library
 
 ### capc-bg-liquid: Metaballs, ferrofluid and liquid-metal paint
@@ -869,7 +869,7 @@ beyond sample pictures, at most USD 2 a unit, stand-ins first (4sm).
   scroll timelines when supported, rAF otherwise; RTL mirrors the path origin.
 - live proof: Render a timeline page with a drawn beam in Playwright
   (Chromium, 1440 and 375 wide, plus reduced motion), file frames and the run
-  log in docs/verification/capc-path-scrub.txt (4kg).
+  log in (removed record) (4kg).
 - needs: scroll-timeline
 
 ### capc-nav-fx: Dock magnification, gooey nav and flowing menu
@@ -901,7 +901,7 @@ beyond sample pictures, at most USD 2 a unit, stand-ins first (4sm).
   alt text; no layout shift above 0.02; RTL column order.
 - live proof: Render a twelve-image gallery in each mode in Playwright
   (Chromium, 1440 and 375 wide, plus reduced motion), file frames and the run
-  log in docs/verification/capc-gallery-fx.txt (4kg).
+  log in (removed record) (4kg).
 - needs: ui-library gallery-grid
 
 ### capc-micro-tactile: Hold, slide-to-confirm, squish switch, scrub, confetti
@@ -918,7 +918,7 @@ beyond sample pictures, at most USD 2 a unit, stand-ins first (4sm).
   Arabic numerals in the scrub field.
 - live proof: Render five controls on one page in Playwright (Chromium, 1440
   and 375 wide, plus reduced motion), file frames and the run log in
-  docs/verification/capc-micro-tactile.txt (4kg).
+  (removed record) (4kg).
 - needs: ui-library elements/forms
 
 ### capc-globe: Dotted globe and UAE map with arcs and pins
@@ -951,7 +951,7 @@ beyond sample pictures, at most USD 2 a unit, stand-ins first (4sm).
   under six seconds; still tier is a posed badge image.
 - live proof: Render a badge dragged, thrown and let settle in Playwright
   (Chromium, 1440 and 375 wide, plus reduced motion), file frames and the run
-  log in docs/verification/capc-lanyard.txt (4kg).
+  log in (removed record) (4kg).
 - needs: Rapier (on allowlist)
 
 ### capc-paper-fx: Sticker peel, ticket tear and 3D card flip
@@ -967,7 +967,7 @@ beyond sample pictures, at most USD 2 a unit, stand-ins first (4sm).
   the container; keyboard activates the flip; RTL peels from the start edge.
 - live proof: Render each effect once on a sample card in Playwright
   (Chromium, 1440 and 375 wide, plus reduced motion), file frames and the run
-  log in docs/verification/capc-paper-fx.txt (4kg).
+  log in (removed record) (4kg).
 - needs: nothing
 
 ### capc-webcam-grid: Webcam pixel grid with consent
@@ -983,7 +983,7 @@ beyond sample pictures, at most USD 2 a unit, stand-ins first (4sm).
   stops tracks on leave; denial shows the still picture.
 - live proof: Render granted and denied paths (fake media stream) in
   Playwright (Chromium, 1440 and 375 wide, plus reduced motion), file frames
-  and the run log in docs/verification/capc-webcam-grid.txt (4kg).
+  and the run log in (removed record) (4kg).
 - needs: site-runtime consent
 
 ### capc-site-utils: Scroll progress, hide-on-scroll, share and shortcuts
@@ -1000,7 +1000,7 @@ beyond sample pictures, at most USD 2 a unit, stand-ins first (4sm).
   inside inputs; squircle clip passes at four sizes.
 - live proof: Render a long page with all five behaviours in Playwright
   (Chromium, 1440 and 375 wide, plus reduced motion), file frames and the run
-  log in docs/verification/capc-site-utils.txt (4kg).
+  log in (removed record) (4kg).
 - needs: site-runtime consent
 
 ### capc-wire: Register the new effects

@@ -16,7 +16,7 @@ comes from you, not the lead. Fetch branch `claude/site-v3` and read
 `site-v3/concepts/a1.jpg` to `a4.jpg` (round 0, rejected by the owner
 as one idea with four finishes and nothing about technology), and the
 brief and `source.js` it cites. Done when
-`docs/reviews/site-v3-route-review.md` on your branch holds:
+(removed record) on your branch holds:
 
 1. Your check of the business read: right or wrong, what is missing.
 2. Each route judged with `frameworks/idea-evaluation.md` and

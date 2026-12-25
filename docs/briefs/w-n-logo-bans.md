@@ -50,7 +50,7 @@ rulings are part 2. File them as a standard every logo agent carries
    client's sector is the named exception (9, 14, 44).
 5. Ruling 4 below applied to the library and the route maker.
 6. Live run (4kg): rerun the logo order scenario through the new
-   gates; file docs/verification/w-n3-logo-bans.txt with each gate's
+   gates; file (removed record) with each gate's
    output; marks that now fail are listed, not hidden.
 
 ## Out of scope

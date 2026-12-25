@@ -13,7 +13,7 @@ the logo and branding team's agent, through the coded flow, never
 by a hand-written page (4lc). Today the logo order's makers are text
 stand-ins and `packages/business-kit` (forms-commercial: quotation
 and invoice, forms-doc, kit-html, docx-out, pdf) is not joined to the
-order (see docs/verification/w-launch-logo.txt NOTES).
+order (see (removed record) NOTES).
 
 ## Done when
 

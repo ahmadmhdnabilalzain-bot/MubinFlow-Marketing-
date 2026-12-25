@@ -118,7 +118,7 @@ Google and OpenAI none. Authenticity: unknown for all.
 
 One line per dialect (about 120 characters, a shop offer), one male and one
 female voice per provider that has them: 38 files, 8 to 12 seconds, 1.9 MB.
-Method: `docs/verification/audio/README.md`.
+Method: (removed record).
 
 Script match, Scribe transcript against the script (1.00 is exact),
 male/female:
@@ -297,4 +297,4 @@ from price tables (fal returns no cost); logged, no cap, nothing unusual.
 - S22 https://magichour.ai/blog/suno-pricing and
   melodycraft.app/pl/tutorials/suno-pricing (secondary; Suno's own page
   not read)
-- Fal endpoints and settings used: `docs/verification/audio/README.md`.
+- Fal endpoints and settings used: (removed record).

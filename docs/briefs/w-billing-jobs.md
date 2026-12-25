@@ -11,7 +11,7 @@ Timebox: 2 hours. No paid calls; payments run on the test port only.
 
 Two pieces landed today and are not yet joined:
 
-- Job folders (LEDGER 4ki, `docs/design/job-folders.md`): a client
+- Job folders (LEDGER 4ki, (removed record)): a client
   number at sign-up, a job number per request (`C-0042-J007`),
   `marketingOpenJob` and the folder tree on both hosts.
 - The website service (LEDGER 4ke, 4kh): the engine's scope now takes
@@ -24,7 +24,7 @@ and no website steps.
 
 ## Done when
 
-1. **Read first**: LEDGER 4ke to 4ki; `docs/design/job-folders.md`;
+1. **Read first**: LEDGER 4ke to 4ki; (removed record);
    `packages/marketing/src/marketing/services/billing*.ts` (start at
    `billing-order.ts`), `services/job.ts`, `services/job-folder.ts`,
    `services/orchestrator-facts.ts` (`marketingScopeOf`),

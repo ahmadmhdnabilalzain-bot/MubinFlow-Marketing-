@@ -170,7 +170,7 @@ These five rows close when gu-ads-wire files the production-door run.
 - Live proof: a paid ads order run on recorded ad ports through the
   worker-service kit (the pattern of
   `packages/worker-service/tests/schedule-kit.ts`) over a simulated
-  month; run filed in `docs/verification/gu-ads-machine.txt`.
+  month; run filed in (removed record).
 
 ### gu-ads-accounts (about 2 h) closes CAM-17
 
@@ -184,7 +184,7 @@ These five rows close when gu-ads-wire files the production-door run.
 - Needs: gu-ads-form (the ticked platforms) and the ports of
   gu-ads-machine.
 - Live proof: the connect pages walked on the recorded door for each
-  platform; filed in `docs/verification/gu-ads-accounts.txt`. A real
+  platform; filed in (removed record). A real
   connection waits (4uo).
 
 ### gu-ads-meta (about 2 h) closes CAM-08
@@ -197,7 +197,7 @@ These five rows close when gu-ads-wire files the production-door run.
   limit; a plan above the limit is refused.
 - Needs: the ports of gu-ads-machine.
 - Live proof: the order step against the recorded Meta connector;
-  filed in `docs/verification/gu-ads-meta.txt`. The live account test
+  filed in (removed record). The live account test
   (`packages/connect-meta/tests/live-ads.test.ts`) waits (4uo).
 
 ### Campaign writers beyond Meta (one unit per package group)
@@ -246,7 +246,7 @@ way `connect-meta/tests/ads.test.ts` runs), with the planted breaks
   (`decideRevision`).
 - Needs: the ports of gu-ads-machine.
 - Live proof: the mail queue and the app's act source through the
-  production door; filed in `docs/verification/gu-ads-preview.txt`.
+  production door; filed in (removed record).
 
 ### gu-ads-run (about 3 h) closes CAM-19, CAM-20, CAM-22
 

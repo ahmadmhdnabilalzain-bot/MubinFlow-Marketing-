@@ -1,12 +1,12 @@
 Concat survey: live run of the four new edit steps, 2026-12-21
 
-What ran: docs/verification/concat-gap-live.mts, through the real
+What ran: (removed record), through the real
 edit service (edit_try, edit_render) and the studio renderer, on two
 40 s clips. Material: the repo's own rendered footage (lab/reach/
 soc-film/real, a 540x960 clip looped) and its recorded speech
 (p1-voice.mp3, looped, with pauses). talk40.mp4 has 50 Hz hum and
 white hiss added; screen40.mp4 is a clip moving over a green field.
-Run: node --import tsx docs/verification/concat-gap-live.mts <in> <out>
+Run: node --import tsx (removed record) <in> <out>
 
 Inputs (ffprobe):
   talk40.mp4: codec_name=h264|width=540|height=960|r_frame_rate=25/1 | codec_name=aac|sample_rate=44100|channels=2|r_frame_rate=0/0 | duration=40.000000|size=5615640

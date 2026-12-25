@@ -56,10 +56,10 @@ do not overlap.
 
 ## Output
 
-- `docs/audit/gap-reconcile.md`: one row per open item, showing the
+- (removed record): one row per open item, showing the
   old grade, the new grade, the later entry (if any) and owner call
   or lead call.
-- `docs/audit/gap-units.md`: the units, as described above.
+- (removed record): the units, as described above.
 
 Lines must be 80 characters or fewer. Use British spelling. Name no
 client.

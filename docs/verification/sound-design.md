@@ -2,7 +2,7 @@
 
 Pack `skills/sound-design/`, evals `evals/sound-design/`. Branch
 `claude/pack-sound-design`. Part K4 of
-`docs/briefs/p-roster-eight-agents.md`.
+(removed record).
 
 ## What was built
 
