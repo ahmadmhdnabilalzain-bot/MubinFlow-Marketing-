@@ -21,7 +21,7 @@ const ISSUES_SHOWN = 3;
 /** What the research step is told about the client. */
 export type MarketingResearchInput = {
   service: State["service"]; sector: string; sectorWords: string;
-  answers: Record<string, string>; siteFacts: string[];
+  answers: Record<string, string>;
   siteAddress?: string | undefined };
 export type MarketingPositioningResearcher =
   (i: MarketingResearchInput) => Promise<MarketingPositioningResearch>;
@@ -38,7 +38,6 @@ MarketingResearchInput {
     sectorWords: st.sectorWords ?? "",
     answers: Object.fromEntries(Object.entries(st.floor)
       .map(([k, v]) => [k, v.value])),
-    siteFacts: (st.study?.findings ?? []).map((f) => f.fact),
     ...(site && site !== "none" ? { siteAddress: site } : {}) };
 }
 

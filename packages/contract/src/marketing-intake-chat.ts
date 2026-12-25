@@ -56,10 +56,6 @@ const At = z.strictObject({ value: marketingData(600), at: Timestamp,
   // bound: id: a turn index
   said: z.string().max(8).optional() });
 
-/** A fact of the client's own site, from the survey. */
-export const MarketingSiteFinding = z.strictObject({
-  id: boundedData(40, "id"), fact: marketingData(400) });
-export type MarketingSiteFinding = z.infer<typeof MarketingSiteFinding>;
 
 /** What the survey of the client's own site gave, kept short. */
 export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
@@ -78,11 +74,10 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
      * `unknown` when it did not look or had only an og:image. */
     logoFound: z.enum(["yes", "no", "unknown"]).default("unknown"),
     /** The address of the logo found, the site copy for the brand. */
-    logoUrl: boundedData(400, "url").optional(),
-    findings: z.array(MarketingSiteFinding) }),
+    logoUrl: boundedData(400, "url").optional() }),
   z.strictObject({
     read: z.literal(false), address: marketingData(400), at: Timestamp,
-    why: marketingData(400), findings: z.array(MarketingSiteFinding) }),
+    why: marketingData(400) }),
 ]);
 export type MarketingWebsiteStudy = z.infer<typeof MarketingWebsiteStudy>;
 

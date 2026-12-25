@@ -273,7 +273,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       uploads: marketingDistinctFiles(s.uploads).map((u) => ({
         name: u.name, read: u.read, summary: u.summary })),
       filesOfThisTurn: { count: i.turnFiles.length, files: i.turnFiles },
-      factsOfTheClientsSite: i.siteFacts,
+      siteCouldNotBeRead: i.siteUnread, logoOnSite: i.siteLogo,
       ...(i.notice ? { refusedBecause: i.notice } : {}),
       transcript: s.turns.map((t) => ({ from: t.from, text: t.text })) }),
     s.turns.length === 0 ? "The chat is just opening: greet the client "

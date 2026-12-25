@@ -8,7 +8,7 @@ import type {
 import type { MarketingIntakeRuler } from "./talks-n";
 import type {
   MarketingIntakeChatState, MarketingIntakeService, MarketingNeed,
-  MarketingSiteFinding, MarketingUploadLook,
+  MarketingUploadLook,
 } from "@payroll/contract";
 import type { MarketingPorts } from "../ports";
 import type { MarketingDossierPort } from "./intake-chat-profile";
@@ -43,7 +43,10 @@ export type MarketingIntakeAgentInput = {
    * to one. Never shown to the client (LEDGER 4pi). */
   sectors: readonly string[];
   /** Facts of the client's site from the survey (upgrade only). */
-  siteFacts: MarketingSiteFinding[];
+  /** Why the client's site could not be surveyed, if it could not. */
+  siteUnread?: string;
+  /** Whether the survey found a logo on the site. */
+  siteLogo?: "yes" | "no" | "unknown";
   /** The files of this turn, exactly as the record holds them (LEDGER
    * 4pt, am-1): the reply is checked against them. */
   turnFiles: MarketingTurnFile[];
