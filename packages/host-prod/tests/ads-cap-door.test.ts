@@ -1,0 +1,66 @@
+// The click-cap talk at the one door over held talks, through the real
+// host: a seat that stays down raises the order's own alarm, an answer
+// releases it, and every held row says the order's real number.
+import { describe, expect, it } from "vitest";
+import { answerAlarm, TEAM_MATTERS } from "@payroll/marketing-worker-service";
+import { confirmCaps } from "../../worker-service/src/ads-cap-talk";
+import { adsDoorsOf } from "../src";
+import { CLIENT, freshDb, host } from "./kit";
+
+const ORDER = "demo-bakery-2026-12-20-30d";
+const at = (h: number) => `2026-12-20T${String(6 + h).padStart(2, "0")}`
+  + ":00:00.000Z";
+
+async function rig() {
+  const h = await host(await freshDb());
+  const seat = { down: true, asked: 0 };
+  const ads = await adsDoorsOf(h, { ask: async () => {
+    seat.asked += 1;
+    if (seat.down) throw new Error("service down");
+    return '{"confirmed": true, "words": "I accept it."}';
+  } });
+  const job = { number: "C-0001-J001" };
+  const made = await h.ports.store.create(CLIENT, "job", { client: CLIENT,
+    number: job.number, n: 1, kind: "paid-social", order: ORDER,
+    title: "Ads", revisionRounds: 2, openedAt: at(0),
+    openedBy: { kind: "client", id: "noor" } } as never);
+  if (!made.ok) throw new Error(made.message);
+  const e = ads.env();
+  const s = { bids: { youtube: { key: "k", mark: "", tries: 1 } } };
+  const pass = async (hour: number) => {
+    const plan = { id: "p", platforms: [{ platform: "youtube",
+      dailyAed: 19, days: 30, bid: { aed: 1, why: "local" } }] };
+    await confirmCaps({ client: CLIENT, order: ORDER, at: at(hour), s, e,
+      p: ads.ports } as never, plan as never);
+    return plan;
+  };
+  return { h, e, seat, pass, number: job.number };
+}
+
+describe("a held click-cap talk on the real host", () => {
+  it("is alarmed by the order's number, answered and confirmed",
+    async () => {
+      const r = await rig();
+      for (const hour of [0, 1, 2]) {
+        await expect(r.pass(hour)).rejects.toThrow("service down");
+      }
+      await expect(r.pass(3)).rejects.toThrow("asked 3 times");
+      expect(r.seat.asked).toBe(3);
+      const l = await r.h.ports.store.list(CLIENT, "alarm");
+      const alarms = l.ok ? l.records.map((x) => x.record) : [];
+      expect(alarms).toHaveLength(1);
+      expect(alarms[0]).toMatchObject({ kind: "talk-held", shelf: "ads" });
+      expect(alarms[0]!.figures).toContain(`order ${r.number},`);
+      expect(alarms[0]!.figures).not.toContain(ORDER);
+      expect(await r.e.records.get(TEAM_MATTERS,
+        `${CLIENT}/${ORDER}/ads-click-cap/held`)).toBeUndefined();
+      r.seat.down = false;
+      expect(await answerAlarm({ store: r.h.ports.store,
+        now: async () => at(4) } as never, CLIENT, "talk-held",
+      alarms[0]!.subject, { kind: "action",
+        words: "The service is back; ask again." })).toBe(true);
+      expect((await r.pass(5)).platforms[0]!.bid.aed).toBe(1);
+      expect(r.seat.asked).toBe(4);
+      await r.h.close();
+    }, 60_000);
+});
