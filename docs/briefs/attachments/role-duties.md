@@ -1,8 +1,8 @@
 # What each of the 23 is there to do
 
 Source: the owner's own paper on the 23 positions (25 December 2026), edited
-by the lead on the owner's word (LEDGER 5du). Only what fits the five
-services and the owner's rules is here. Each role: **For** (why it exists),
+by the lead (LEDGER 5du). CANDIDATES ONLY: nothing here is in force and no
+agent is given it before each line is compared (brief w-role-duties). Each role: **For** (why it exists),
 **Does** (how good work is made), **Decides** (its own call) and **Not its
 call**. The text goes into the agent's own instructions word for word.
 

@@ -5809,8 +5809,10 @@ The owner's words are in
   anything useful from it, maybe we can use it"; "I'm gonna leave that to you
   totally to decide if it's useful or not, and edit stuff on it if you want,
   do whatever, because I'm relying on you".
-  Rule: every one of the 23 agents carries in its own instructions what it is
-  for, what good work of its trade is, what it decides and what is not its
-  call, taken from that paper as edited by the lead. What the paper holds
-  against the owner's rules stays out: email marketing, live shoots, creators,
-  meetings, hosting, accounts before payment, staff scores, legal clearance.
+  Then: "I don't want you to blindly just inject what I shared"; "you put us
+  in an area where we will be in endless bugs loops. So make sure you're
+  checking properly and taking proper decisions".
+  Rule: nothing of that paper enters an agent before each line is compared
+  with what the agent already has, its real steps and the owner's rules. A
+  line goes in only where it fills a proved gap, for one agent at a time, in
+  that service's small test, and comes out again if the work is not better.

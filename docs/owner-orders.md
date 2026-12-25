@@ -24,8 +24,8 @@ is added here the moment it comes.
   `ooo-` In the chart
 - **1.6** Proof before the merge and again on main
   `----` After all three tasks are joined
-- **1.7** Your paper on the 23 positions: the useful part is used
-  `----` Read, edited by me; goes into each agent's instructions
+- **1.7** Your paper on the 23 positions: checked before any use
+  `----` Nothing of it is in the code; compared line by line first
 
 ## 2 Task 2: closed loops
 

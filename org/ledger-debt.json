@@ -1633,7 +1633,7 @@
   "grade": "partial",
   "unit": "w-role-duties",
   "plan": [
-   "Every agent's instructions carry its duties, with a test."
+   "Each line compared; a decision per line, nothing built."
   ],
   "files": [
    "docs/briefs/w-role-duties.md"

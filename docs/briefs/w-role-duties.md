@@ -1,41 +1,39 @@
-# Each of the 23 knows its own trade duties
+# The paper on the 23 positions: compare, build nothing
 
 ROLE: WORKER
 
 Read `docs/briefs/attachments/lean-rules.md` first and follow it.
 
-The owner, 25 December 2026 (LEDGER 5du), sent a paper on the 23 positions
-and left it to the lead to use what is useful. The lead's edited text is
-`docs/briefs/attachments/role-duties.md`. Today an agent's instructions hold
-its documents, permissions and rules, but not what good work of its trade is;
-after the cut of the old pool (LEDGER 5dt) nothing else tells it.
+The owner, 25 December 2026 (LEDGER 5du), sent a paper on the 23 positions,
+then: "I don't want you to blindly just inject what I shared"; "make sure
+you're checking properly and taking proper decisions". So this unit changes
+no code, no instructions, no test and no data. Its result is one table.
 
-## Goal
+`docs/briefs/attachments/role-duties.md` holds the lead's shortened lines.
+They are candidates, not decisions.
 
-1. `org/role-duties.json`: one row for each of the 23 ids of `org/org.json`:
-   `for`, `does`, `decides`, `not`. Text word for word from the attachment.
-2. The builder of the agents' instructions puts it under "Your role" as
-   "Your trade" in every agent file, and every other road that tells a seat
-   who it is (the runner, the tools' seats, the talks) reads the same row
-   through one door. No second copy of the text, no shortened form.
-3. In a talk between two agents both sides and the ruling manager see the
-   `decides` and `not` lines of both.
-4. Tests, red first: 23 rows, no more and no fewer; a missing or unknown id
-   fails; every road of point 2 hands over the whole row; no row names a
-   thing outside the five services (use the word test of the five services).
-5. A table in your report: each `does` line and the step of the code where
-   that agent does it, or "no step". The lead uses it for the check that
-   every task has an agent. Build no new step.
+## The table
 
-## Not in it
+`docs/verification/role-duties.md`, one row for each line of the attachment:
 
-The owner's paper itself is internal: it is not in the repository and is not
-asked for. No text of `skills/`. No change of who makes, reviews or signs.
-A line that goes against a rule you know: stop, tell the lead.
+1. **Has it already**: the file and line where this agent is told or made to
+   do this today (its instructions, its step's ask, a check in the code).
+2. **Its step**: the step where the agent would do it, or "no step".
+3. **Against**: any rule of the owner, approval row of `org/artifacts`,
+   permission, talk shape or other agent's duty it conflicts with. Look
+   above all at every "Decides" line against who signs that document.
+4. **Verdict**: `have` (drop it), `against` (drop it), `no step` (goes on
+   the list of task 4, not to the agent), or `gap` (nothing tells the agent,
+   a step exists, nothing goes against it).
+5. For a `gap`: what goes wrong today without it, shown from the code, and
+   what could break if it is added. No example, no gap.
 
-## Work
+Compare with the version after the old pool's cut (`claude/w-old-pool-cut`)
+and with the joined version (`claude/w-join-23-loops`).
 
-Branch `claude/w-role-duties` from `claude/w-old-pool-cut` (its builder is
-the new one); take its newer pushes as they come. If you may push only to an
-older branch of yours, say so and use that. Own tests and typecheck, no wide
-comparison, no model run. Push early. Report: hash, tests, the table.
+## After it
+
+The lead reads every `gap` and decides. Nothing enters before tasks 1 to 3
+are on main, and then only for one agent at a time in the small test the
+owner directs. Branch: one you may push to; no model run. Report: the count
+of each verdict and the hash.

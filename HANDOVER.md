@@ -44,7 +44,7 @@ whole check = run 51827732239, reds with CI 2fJsWnxv1b2qqWE2mW. FROZEN
 HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
 HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
 is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
-5dt: OLD POOL CUT 2gWqNddtE8CPqP3A4U; 5du: w-role-duties, p2 (after it).
+5dt: OLD POOL CUT 2gWqNddtE8CPqP3A4U; 5du: compare only, p2.
 5dq 5dr 5ds, first chat (w-intake-study): list 2ezDMnL8xJ6wTHvFRw, browser
 2cubj9sbXTYXePY6LW, reader 2ea827aggcuDG88VCF, no limit 2fnRiF7RtmfAjEJtiw,
 old ways 2g3XogYceJ7Gevey7p, map 2ghZ3bdpHXz6ykAPau, logo first (service
