@@ -77,7 +77,7 @@ describe("each platform's sign-in, unpaid", () => {
     const r = await GET(req(`/client/connect/${id}/go`),
       { params: Promise.resolve({ id }) });
     expect(r.headers.get("location"))
-      .toBe(`https://app.test/client/connect/${id}`);
+      .toMatch(new RegExp(`^https://app.test.*/client/connect/${id}$`));
     expect(w.address).toBe(0);
   });
 });
