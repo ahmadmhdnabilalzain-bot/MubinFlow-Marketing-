@@ -39,9 +39,11 @@ export async function pageTalk(io, deps, state) {
   state.talks ??= [];
   const hold = () => deps.hold?.(state);
   // the talk on file comes before the page: only its word is asked
-  await unfinished({ talks: state.talks, save: hold, order: io.order,
-    matter: 'read-back', of: (t) => t.channel === 'read-back',
+  const owed = () => unfinished({ talks: state.talks, save: hold,
+    order: io.order, matter: 'read-back', ...io.rows,
+    of: (t) => t.channel === 'read-back',
     material: () => state.got?.summary, ...ruleAndHave(sayOf(deps)) });
+  await owed();
   // each change of facts is a new reading: its page is confirmed on its
   // own, also where the facts are ones seen before
   if (state.key !== io.key) Object.assign(state, { key: io.key,
@@ -69,7 +71,7 @@ export async function pageTalk(io, deps, state) {
   };
   // an open talk goes on over the page that stands now
   const open = state.talks.find((t) => t.state !== 'confirmed');
-  await seatTalk(state.talks, { id: open?.id ?? fresh,
+  const talk = { id: open?.id ?? fresh,
     channel: 'read-back', opener: ASKER, answerer: io.seat,
     event: 'answerer',
     about: `Is this page the brief the client signed? ${io.task}`,
@@ -77,6 +79,14 @@ export async function pageTalk(io, deps, state) {
     save: hold, again,
     // only a page that changed meets a ruling against it
     act: onNewWork(() => state.got, async (order) => { await again(order); }),
-  });
+  };
+  // a talk left held files its row on the run that leaves it
+  try {
+    await seatTalk(state.talks, talk);
+  } catch (e) {
+    if (e.held) await owed();
+    throw e;
+  }
+  await owed();
   return { got: state.got, talks: state.talks };
 }

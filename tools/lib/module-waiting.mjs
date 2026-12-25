@@ -1,8 +1,13 @@
 // The written modules wait, filed beside their talks, for the talks to be
 // confirmed: a late yes goes on with them and nothing is written again.
+import fs from 'node:fs';
+import path from 'node:path';
+import { claudeAsk } from './claude-ask.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { waitingAt } from './waiting-work.mjs';
 import { inject } from './own-module.mjs';
-import { ruledMet, ruledStop, latestTalk } from './judge-talk.mjs';
+import { latestTalk, meteredSay, ruledMet, ruledStop, talksAt, upSeats }
+  from './judge-talk.mjs';
 import { unsettled } from './talk-state.mjs';
 
 /** The waiting modules of this plan, filed beside `talkFile`. */
@@ -36,4 +41,18 @@ export function closedOn(talks, base) {
   const talk = latestTalk(talks, base);
   if (!talk || unsettled(talk)) return null;
   return { talk, dropped: ruledStop(talk) && !ruledMet(talk) };
+}
+
+/** The modules' talks on file: only a missing confirmation is asked, and
+ * each one still held has its row; TalkHeld where one is. */
+export async function owedModules(talkFile, ctx, deps, file) {
+  const kept = talksAt(talkFile);
+  const { rule, have } = upSeats(meteredSay({ job: ctx.jobNumber,
+    root: deps.jobsRoot, step: 'website-interaction-module',
+    door: deps.ask ?? claudeAsk }));
+  await unfinished({ talks: kept.talks, save: kept.save,
+    order: ctx.jobNumber, matter: 'interaction module', rule, have,
+    ...(ctx.file ? { file: ctx.file } : { dir: path.dirname(file) }),
+    of: (t) => t.channel === 'module-review',
+    material: () => fs.readFileSync(file, 'utf8') });
 }

@@ -15,11 +15,27 @@ import { pageOf } from './lib/readback-testkit.mjs';
 import { makeDirections } from './lib/social-directions.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
 
+/** The come-back time of a silent talk passes. */
+const comeBack = (t) => {
+  t.mock.timers.tick(11 * 60_000);
+};
+const clock = (t) => t.mock.timers.enable({ apis: ['Date'],
+  now: Date.parse('2026-01-05T08:00:00Z') });
+
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'second-run-'));
 const AGAIN = JSON.stringify({ confirmed: false, words: 'Say it again.' });
 const NO = (words) => JSON.stringify({ settled: false, words });
 
-test('read-back run again asks for the word, not the page', async () => {
+/** The talk ids of the held rows filed in `file`. */
+const rows = (file) => {
+  if (!fs.existsSync(file)) return [];
+  const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+  return (doc.approvals ?? doc).filter((r) => r.kind === 'held')
+    .map((r) => r.matter);
+};
+
+test('read-back run again asks for the word, not the page', async (t) => {
+  clock(t);
   const dir = temp();
   const intake = path.join(dir, 'intake.json');
   const file = path.join(dir, 'order.json');
@@ -28,10 +44,13 @@ test('read-back run again asks for the word, not the page', async () => {
     readBackRequired: true, intake: { kind: 'chat', file: intake } }));
   const facts = factsOf(JSON.parse(fs.readFileSync(file, 'utf8')));
   let pages = 0;
+  let yes = false;
   const ask = async (a) => {
     if (a.system.includes('Confirm or not')) return { text: NO('Not it.') };
     if (a.system.includes('Rule on')) return { text: ruled('Use it.') };
-    if (a.system.includes('you have this ruling')) return { text: AGAIN };
+    if (a.system.includes('you have this ruling')) {
+      return { text: yes ? had('I have it.') : AGAIN };
+    }
     pages += 1;
     return { text: JSON.stringify({ summary: pageOf(facts), facts }) };
   };
@@ -42,14 +61,20 @@ test('read-back run again asks for the word, not the page', async () => {
   await run().catch(() => {});
   const made = pages;
   assert.ok(made > 0);
+  // the first run files the talk's own row
+  assert.match(rows(file).join(), /^read-back\/\w+$/);
   await run().catch(() => {});
   assert.equal(pages, made);
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  assert.ok(order.approvals?.some((r) => r.kind === 'held'));
+  yes = true;
+  comeBack(t);
+  await run();
+  assert.equal(pages, made);
+  assert.deepEqual(rows(file), []);
   process.exitCode = 0;
 });
 
-test('the campaign direction run again is not written again', async () => {
+test('the campaign direction run again is not written again', async (t) => {
+  clock(t);
   const file = path.join(temp(), 'talks.json');
   let written = 0;
   const three = JSON.stringify({ pick: 1, options: [
@@ -63,17 +88,23 @@ test('the campaign direction run again is not written again', async () => {
     return step === 'read' ? NO('Which moment comes first?') : 'The first.';
   };
   const run = () => makeDirections({ brief: {}, say, ...fileTalks(file),
-    order: 'o-1', ask: async () => { written += 1; return { text: three }; } });
-  await assert.rejects(run());
+    order: 'o-1', dir: path.dirname(file),
+    ask: async () => { written += 1; return { text: three }; } });
+  const held = path.join(path.dirname(file), 'held.json');
+  await assert.rejects(run(), { name: 'TalkHeld' });
+  assert.deepEqual(rows(held), ['direction/campaign#1']);
   const made = written;
   await assert.rejects(run(), { name: 'TalkHeld' });
   assert.equal(written, made);
   yes = true;
+  comeBack(t);
   assert.equal((await run()).options.length, 3);
   assert.equal(written, made);
+  assert.deepEqual(rows(held), []);
 });
 
-test('a module held on its talk is not written again', async () => {
+test('a module held on its talk is not written again', async (t) => {
+  clock(t);
   const dir = temp();
   const file = path.join(dir, 'index.html');
   fs.writeFileSync(file, '<html><body></body></html>');
@@ -99,13 +130,17 @@ test('a module held on its talk is not written again', async () => {
   const run = () => checkWithModules({ jobNumber: 'J-1', order: {} }, deps,
     { plan: {}, needsModule: [{ what: 'a lamp' }], behaviours: [] },
     file, dir).catch((e) => [e.message]);
+  const held = path.join(dir, 'held.json');
   assert.ok((await run()).length);
+  assert.deepEqual(rows(held), ['J-1/module/a-lamp']);
   const made = written;
   assert.match((await run()).join(), /a-lamp/);
   assert.equal(written, made);
   yes = true;
+  comeBack(t);
   assert.deepEqual(await run(), []);
   assert.equal(written, made);
+  assert.deepEqual(rows(held), []);
 });
 
 test('a confirmed research talk is taken up, not opened again', async () => {

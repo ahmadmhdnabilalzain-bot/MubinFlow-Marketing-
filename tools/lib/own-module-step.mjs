@@ -3,7 +3,6 @@
 // it, and the reviewer (Opus 5.6) reads it in one talk with the
 // developer: what the reviewer (or a ruling) confirms is filed. Every
 // call is metered under the order's spend rule.
-import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels, reviewHeld } from './gen-loop-config.mjs';
@@ -12,14 +11,14 @@ import { judgeTalk, latestTalk, meteredSay, ruledMet, ruledStop,
   talksAt, upSeats }
   from './judge-talk.mjs';
 import { dirOf } from './make-util.mjs';
-import { closedOn, modulesWaiting, putBack } from './module-waiting.mjs';
+import { closedOn, modulesWaiting, owedModules, putBack }
+  from './module-waiting.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
 import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { raiseNow } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
-import { unfinished } from './talk-unfinished.mjs';
 import { withUsage } from './usage.mjs';
 
 export const TRIES = 2;
@@ -250,18 +249,6 @@ function droppedBy(run, first) {
   return [`interaction: the ruling drops the module ${first.id}`];
 }
 
-/** A module's talk on file comes before anything is written again. */
-async function owedFirst(ctx, deps, file) {
-  const kept = talksAt(talkFileOf(ctx, file));
-  const { rule, have } = upSeats(meteredSay({ job: ctx.jobNumber,
-    root: deps.jobsRoot, step: 'website-interaction-module',
-    door: deps.ask ?? claudeAsk }));
-  await unfinished({ talks: kept.talks, save: kept.save,
-    order: ctx.jobNumber, matter: 'interaction module', rule, have,
-    of: (t) => t.channel === 'module-review',
-    material: () => fs.readFileSync(file, 'utf8') });
-}
-
 /** The live check with the written modules in the page. `deps.interact`
  * tries the page; a module that passes it and the review is filed. */
 export async function checkWithModules(ctx, deps, plan, file, root) {
@@ -269,12 +256,23 @@ export async function checkWithModules(ctx, deps, plan, file, root) {
   if (reviewHeld(cfg)) return ['interaction: a module needs its review and '
     + 'the review is held (4ts)'];
   const models = loopModels(cfg);
+  const owed = () => owedModules(talkFileOf(ctx, file), ctx, deps, file);
   try {
-    await owedFirst(ctx, deps, file);
+    await owed();
   } catch (e) {
     if (!e.held) throw e;
     return [`interaction: ${e.message}`];
   }
+  const faults = await madeAndReviewed({ ctx, deps, plan, file, root,
+    models });
+  // a talk left held files its row on the run that leaves it
+  await owed().catch((e) => { if (!e.held) throw e; });
+  return faults;
+}
+
+/** The modules written, or those waiting, then each one's talk. */
+async function madeAndReviewed(at) {
+  const { ctx, deps, plan, file, root, models } = at;
   const waiting = modulesWaiting(talkFileOf(ctx, file), plan);
   let made = waiting.get();
   let last = made ? await putBack(deps, plan, made, file, root) : [];
@@ -285,7 +283,7 @@ export async function checkWithModules(ctx, deps, plan, file, root) {
   }
   if (last.length) return last;
   waiting.put(made);
-  const run = { ctx, deps, plan, file, root, models, waiting };
+  const run = { ...at, waiting };
   try {
     return await reviewedAll(run, made);
   } catch (e) {

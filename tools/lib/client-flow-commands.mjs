@@ -11,7 +11,6 @@ import {
   answerQuestion, fileQuestion, openQuestions, questionsOf, remindDue,
 } from './client-questions.mjs';
 import { questionsFromRead } from './client-questions-read.mjs';
-import { fileHeld } from './held-file.mjs';
 import { confirmReadBack, readBack } from './read-back.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 
@@ -174,11 +173,12 @@ async function readBackCmd(file, order, opts, deps) {
   // the talk is on the order file as it goes: a failed run takes it up
   let r;
   try {
-    r = await readBack(order, { ...withAsk(opts, deps),
-      hold: (readBackTalk) => deps.write(file, { ...order, readBackTalk }) });
+    // the talk's held rows are on the file: a later write keeps them
+    const now = () => ({ ...order, approvals: deps.read(file).approvals });
+    r = await readBack(order, { ...withAsk(opts, deps), file,
+      hold: (readBackTalk) => deps.write(file, { ...now(), readBackTalk }) });
   } catch (e) {
     if (!e.held) throw e;
-    fileHeld(file, e.held);
     return refuse([e.message]);
   }
   if (r.problems) return refuse(r.problems);
@@ -186,7 +186,8 @@ async function readBackCmd(file, order, opts, deps) {
     id: r.readBack.seat }, 'read-back', `read-back-${r.readBack.status}`,
   `${r.readBack.seat} restated the signed brief: ${r.readBack.status}`
   + ` (${r.readBack.diff.length} fact(s) differ)`);
-  deps.write(file, r.order);
+  deps.write(file, { ...r.order,
+    approvals: deps.read(file).approvals });
   say(`READ-BACK ${r.readBack.status}: ${r.readBack.diff.length} fact(s) `
     + `differ, ${r.readBack.faults.length} fault(s)`);
   if (r.readBack.status === 'held') process.exitCode = 1;

@@ -200,7 +200,8 @@ export async function readBack(order, deps) {
   const named = deps.ask && ((q) => deps.ask({ channel: 'read-back', ...q }));
   const { got, talks } = await pageTalk({ seat: READ_BACK_SEAT, system, task,
     actions: ACTIONS, faults, key: hashOf(factsOf(order)),
-    order: order.jobNumber ?? order.orderId },
+    order: order.jobNumber ?? order.orderId,
+    rows: deps.file ? { file: deps.file } : { on: order } },
   { ...deps, ask: named },
   structuredClone(order.readBackTalk ?? owedState(order.readBack)));
   if (!got) {

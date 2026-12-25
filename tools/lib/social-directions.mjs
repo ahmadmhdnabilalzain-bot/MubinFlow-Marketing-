@@ -51,14 +51,15 @@ export function parseDirections(text) {
 /** `ask` is the metered seat call; one more try when the first answer
  * is not three different directions. */
 export async function makeDirections({ ask, model, brief, say, talks = [],
-  save, order, beside }) {
+  save, order, beside, dir }) {
   // the three wait beside the talks until the campaign is taken on
   const file = beside?.('direction') ?? waitingAt();
   // the talk on file comes before new directions: only its word is asked
-  const closed = await unfinished({ talks, save, order, matter:
-    'direction/campaign',
+  const owed = () => unfinished({ talks, save, order, matter:
+    'direction/campaign', ...(dir ? { dir } : { on: {} }),
     of: (t) => t.id.startsWith('direction/campaign#'),
     material: () => 'the three directions on the talk', ...bossTalk(say) });
+  const closed = await owed();
   const three = async (asked) => {
     let why = '';
     for (let tries = 0; ; tries++) {
@@ -80,16 +81,22 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
   }
   let got = had ?? await three('');
   file.put(got);
-  const talk = await received(talks, {
-    prefix: 'direction/campaign', channel: 'direction',
-    maker: 'copywriter', director: 'creative-director', say, save,
-    material: () => JSON.stringify(got),
-    redo: async (q) => {
-      got = await three(`\nThe writer asks: ${q}`);
-      file.put(got);
-    } });
-  const [open] = talkProblems([talk]);
-  if (open) throw new Error(`the campaign is not taken on: ${open}`);
+  // a talk left held files its row on the run that leaves it
+  try {
+    const talk = await received(talks, {
+      prefix: 'direction/campaign', channel: 'direction',
+      maker: 'copywriter', director: 'creative-director', say, save,
+      material: () => JSON.stringify(got),
+      redo: async (q) => {
+        got = await three(`\nThe writer asks: ${q}`);
+        file.put(got);
+      } });
+    const [open] = talkProblems([talk]);
+    if (open) throw new Error(`the campaign is not taken on: ${open}`);
+  } catch (e) {
+    await owed();
+    throw e;
+  }
   file.drop();
   return got;
 }
