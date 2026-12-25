@@ -153,8 +153,11 @@ async function unconfirmed() {
   const m = shop(true);
   let says = { confirmed: false, words: 'Cut which act?' };
   const s = seats({ have: async () => says });
-  const run = () => approve({ ...base, talks, ask: s.ask, work: m.work,
-    rework: m.rework });
+  // each run comes back later than the longest wait between askings
+  let hours = 0;
+  const run = () => { const at = Date.now() + 7 * 3_600_000 * hours++;
+    return approve({ ...base, talks, ask: s.ask, work: m.work,
+      rework: m.rework, now: () => new Date(at).toISOString() }); };
   const first = await run();
   const since = (n) => s.asked.slice(n).map((i) => i.kind);
   return { talks, m, s, run, first, since,

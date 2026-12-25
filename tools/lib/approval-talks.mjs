@@ -97,21 +97,18 @@ export async function raise(run, channel, seat, answerer, about, more) {
     asker: seat, to: answerer, question: about, ...more });
 }
 
-/** A ruled talk on the piece that an earlier run left unfinished: only
- * the missing confirmation is asked; else TalkHeld and its row. */
-export const finishRuled = (run, order) => unfinished({ talks: run.talks,
-  save: run.save, order, matter: run.artifact, at: run.now,
-  of: (t) => ruledTalks(run).includes(t),
-  rule: (t) => specOf(run, t).rule(t),
-  have: (who, t) => specOf(run, t).have(who, t),
-  material: () => run.work?.() ?? run.artifact,
-  hold: (row) => run.records.push(row) });
+/** The piece's talks on file: only the missing confirmation is asked;
+ * held, TalkHeld with the talk's own row. */
+export const finishPiece = (run) => unfinished({ talks: run.talks,
+  save: run.save, order: run.order, matter: run.artifact, on: run.rows,
+  at: run.now, of: (x) => x.id.split(':')[1] === run.artifact,
+  rule: (x) => specOf(run, x).rule(x),
+  have: (who, x) => specOf(run, x).have(who, x),
+  material: () => run.work?.() ?? run.artifact });
 
-const ruledTalks = (run) => heldTalks(run.talks, run.artifact)
-  .filter((t) => t.turns.some((x) => x.kind === 'ruling'));
-
-/** What a ruled talk still holds after its maker was asked, or nothing. */
-export const leftRuled = (run) => ruledTalks(run)[0];
+/** A ruled talk still open after its maker was asked, or nothing. */
+export const leftRuled = (run) => heldTalks(run.talks, run.artifact)
+  .find((x) => x.turns.some((y) => y.kind === 'ruling'));
 
 /** The answerer's own words on what is open, when the talk waits for
  * them. */
