@@ -865,9 +865,9 @@ For every task:
   - needs first: `client-brief` (signed-off); `research-dossier` (signed-off)
   - hands off to: `project-manager`, `creative-director`, `performance-lead`,
     `social-media-manager`, `seo-specialist`, `ppc-specialist`,
-    `cro-specialist`, `marketing-analyst`, `arabic-editor` (one Hand-off row for
-    each, and no other; the signer and reviewers are reached by the sign-off
-    route, not a Hand-off row)
+    `marketing-analyst`, `arabic-editor` (one Hand-off row for each, and no
+    other; the signer and reviewers are reached by the sign-off route, not a
+    Hand-off row)
   - feeds: none
   - released: yes, by the client's own release
 - `roadmap-90d`: 90-day roadmap

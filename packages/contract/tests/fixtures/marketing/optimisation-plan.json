@@ -68,11 +68,6 @@
         "by": "2026-08-24"
       },
       {
-        "to": "cro-specialist",
-        "next": "Reads the copy test; drafts the review message",
-        "by": "2026-08-28"
-      },
-      {
         "to": "account-manager",
         "next": "Takes the message and asks to the client",
         "by": "2026-08-22"
@@ -513,35 +508,6 @@
               "sheet."
             ]
           }
-        ]
-      },
-      "cro-specialist": {
-        "doThisWeek": [
-          {
-            "$lines": [
-              "Draft the review-request message for Khalid (owner)",
-              "to confirm by 2026-08-24; send nothing until he",
-              "does."
-            ]
-          }
-        ],
-        "doNotTouch": [
-          {
-            "$lines": [
-              "The Urdu and Arabic copy test until it is read."
-            ]
-          },
-          "The customer list."
-        ],
-        "reportBack": {
-          "$lines": [
-            "The copy test read, 2026-08-28, as a note.",
-            "The draft, 2026-08-24, in the shared plan."
-          ]
-        },
-        "dependencies": [
-          "The paid split must hold.",
-          "Khalid's confirmation."
         ]
       }
     },

@@ -854,9 +854,9 @@ For every task:
   - needs first when the piece is generated: `generation-plan` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - needs first when the client bought a logo alone: `logo-routes` (signed-off)
-  - hands off to: `social-media-manager`, `ppc-specialist`, `cro-specialist`,
-    `web-developer` (one Hand-off row for each, and no other; the signer and
-    reviewers are reached by the sign-off route, not a Hand-off row)
+  - hands off to: `social-media-manager`, `ppc-specialist`, `web-developer` (one
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: `video-brief`
   - released: yes, by the client's own release
 - `website-design`: Website page design, built around the approved pictures

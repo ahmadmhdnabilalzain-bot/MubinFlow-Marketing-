@@ -24,7 +24,6 @@
         "ppc-specialist",
         "seo-specialist",
         "social-media-manager",
-        "cro-specialist",
         "operations-manager"
       ],
       "signOff": "account-manager"
@@ -53,7 +52,6 @@
         "graphic-designer",
         "social-media-manager",
         "creative-director",
-        "cro-specialist",
         "ppc-specialist",
         "account-manager",
         "film-editor",
@@ -234,7 +232,6 @@
         "social-media-manager",
         "seo-specialist",
         "ppc-specialist",
-        "cro-specialist",
         "marketing-analyst",
         "arabic-editor"
       ],
@@ -283,7 +280,6 @@
         "web-developer",
         "ppc-specialist",
         "seo-specialist",
-        "cro-specialist",
         "marketing-strategist",
         "performance-lead",
         "social-media-manager"
@@ -299,7 +295,6 @@
       "consumers": [
         "ppc-specialist",
         "seo-specialist",
-        "cro-specialist",
         "account-manager",
         "marketing-analyst"
       ],
@@ -475,7 +470,6 @@
       "consumers": [
         "social-media-manager",
         "ppc-specialist",
-        "cro-specialist",
         "web-developer"
       ],
       "signOff": "creative-director",
@@ -571,7 +565,6 @@
       "consumers": [
         "social-media-manager",
         "ppc-specialist",
-        "cro-specialist",
         "web-developer"
       ],
       "signOff": "creative-director",
@@ -1031,7 +1024,6 @@
       "consumers": [
         "seo-specialist",
         "ppc-specialist",
-        "cro-specialist",
         "account-manager",
         "project-manager",
         "web-developer"
@@ -1076,8 +1068,7 @@
       "consumers": [
         "account-manager",
         "performance-lead",
-        "marketing-strategist",
-        "cro-specialist"
+        "marketing-strategist"
       ],
       "reviewers": [
         "quality-reviewer",
