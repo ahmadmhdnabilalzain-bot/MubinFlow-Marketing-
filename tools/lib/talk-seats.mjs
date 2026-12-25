@@ -82,7 +82,7 @@ const MENDED = 'You were asked to mend these points and have made the work '
   + 'again. Say in one line what you changed.';
 
 /** An answer that says nothing is asked once more; then the run stops. */
-async function askedTwice(ask, read) {
+export async function askedTwice(ask, read) {
   try { return read(await ask()); } catch { return read(await ask()); }
 }
 

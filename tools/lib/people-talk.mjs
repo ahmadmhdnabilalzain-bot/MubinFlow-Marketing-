@@ -6,12 +6,17 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
-import { agentSeat, doorSeats, settleSoFar, spokeOf, talkFor, talksAt,
-  talksUnder, TalkWaits, versionTag } from './talk-seats.mjs';
+import { agentSeat, askedTwice, doorSeats, rulingOf, settleSoFar, spokeOf,
+  talkFor, talksAt, talksUnder, TalkWaits, versionTag }
+  from './talk-seats.mjs';
+import { TALK_FORM } from './gen-loop-talk.mjs';
+import { verdictOf } from './talk-seat.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 const JUDGE = 'quality-reviewer';
 const MAKER = 'generation-specialist';
+const NOBODY = 'This picture was asked with nobody and no part of a person '
+  + 'in it.';
 const RULING = ' A refused take is never shown, whatever you rule: say '
   + 'what is made in its place.';
 const refusal = (t) => t.turns.findLast((x) => x.kind === 'again'
@@ -59,22 +64,31 @@ export function peopleTalks({ job, dir, ask }) {
     /** Why takes under these keys still hold the work. */
     problems: (keys) => talkProblems(keys.flatMap((k) =>
       talksUnder(store.talks, idOf(k)))),
+    /** The judge's own reading of a take asked with nobody in it. */
+    async looks(bytes) {
+      const s = await agentSeat(JUDGE);
+      const v = await askedTwice(async () => (await door({ model: s.model,
+        system: s.system, files: [{ name: 'frame.png', bytes }],
+        task: `${NOBODY}\n\n${TALK_FORM.confirm}` })).text, verdictOf);
+      return { believed: v.settled, words: v.words };
+    },
     async heard({ key, verdict, bytes }) {
       const version = hash(bytes);
       const { id, open } = talkFor(store.talks, idOf(key), version);
-      if (verdict.believed && !open) return;
-      await settleSoFar(store.talks, { ...spec(id,
+      if (verdict.believed && !open) return undefined;
+      return rulingOf(await settleSoFar(store.talks, { ...spec(id,
         `${versionTag(version)} A take was handed over to be judged.`),
       event: 'opener', again: handed(version),
       read: async () => ({ settled: !!verdict.believed,
-        words: verdict.words || await judgeLine(verdict) }) });
+        words: verdict.words || await judgeLine(verdict) }) }));
     },
-    /** No take left: the manager rules, and both have the ruling. */
+    /** No take left: the manager rules, and both have the ruling. Gives
+     * the ruling's words, or undefined where none was needed. */
     async spent({ key }) {
       const had = talksUnder(store.talks, idOf(key)).at(-1);
-      if (!had || had.state === 'confirmed') return;
-      await settle(store.talks, { ...spec(had.id, had.question),
-        spent: true });
+      if (!had || had.state === 'confirmed') return rulingOf(had);
+      return rulingOf(await settle(store.talks, {
+        ...spec(had.id, had.question), spent: true }));
     },
     async replaced({ key, by }) {
       const had = talksUnder(store.talks, idOf(key)).at(-1);
@@ -89,12 +103,12 @@ export function peopleTalks({ job, dir, ask }) {
           task: `The judge refused a take: ${refusal(t)}\n${event}\n`
             + 'Answer in one line.' })).text;
       };
-      await settle(store.talks, { ...spec(id, had.question),
+      return rulingOf(await settle(store.talks, { ...spec(id, had.question),
         read: async (t) => jsonOf((await door({ model:
           'claude-sonnet-5-6', task: `You refused a take: ${refusal(t)}\n${
             event}\nAnswer one JSON object: {"settled":true|false,"words":`
           + '"one line"}.' })).text, 'the judge\'s word'),
-        again: (_, t) => say(t) });
+        again: (_, t) => say(t) }));
     },
   };
 }

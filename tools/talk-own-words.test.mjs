@@ -9,8 +9,9 @@ import { test } from 'node:test';
 import { clearCarried } from './lib/app-look/carried.mjs';
 import { lookSeats, pointsOf } from './lib/app-look/review.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
+import { had } from './lib/had-testkit.mjs';
 import { falDoor } from './lib/people-door.mjs';
-import { storeOf } from './lib/people-talk.mjs';
+import { peopleTalks, storeOf } from './lib/people-talk.mjs';
 import { openGate } from './lib/pre-make.mjs';
 import { shootJudged } from './lib/people-shoot.mjs';
 import { shotsLookMade } from './lib/social-genfilm-people.mjs';
@@ -116,7 +117,7 @@ async function place(people, judge,
           /## segment (\S+)/g)].map((m) => ({ id: m[1] })) });
       }
       if (c.task.startsWith(TALK_FORM.rule)) return { text: 'No person.' };
-      if (c.task.startsWith(TALK_FORM.have)) return { text: 'I have it.' };
+      if (c.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
       return { text: c.task.includes('"settled"') ? judge(c)
         : 'I took them out.' };
     },
@@ -129,19 +130,28 @@ async function place(people, judge,
   return { talks, asked, error, dir, bought: take };
 }
 
-test('the place shot opens with an event and the judge speaks',
+const shownTo = (got) => got.asked.filter((c) => c.step === 'talk'
+  && c.files?.length === 1).length;
+
+test('the judge is shown a take the age reading passed, and no other',
   async () => {
-    const got = await place([true, false], (c) => (c.task.includes(
-      'sees nobody') ? yes('Nobody is in it now.')
-      : no('A woman stands at the shelf.')));
+    const got = await place([true, false], () => yes('Nobody is in it.'));
+    assert.equal(got.error, null, got.error?.message);
+    assert.equal(shownTo(got), 1);
+    assert.deepEqual(got.talks, []);
+  });
+
+test('the judge\'s no is a talk that only the judge\'s yes ends',
+  async () => {
+    const said = [no('A hand is at the edge.'), yes('The edge is clean.')];
+    const got = await place([false, false], () => said.shift());
     assert.equal(got.error, null, got.error?.message);
     const [talk] = got.talks;
     assert.equal(talk.turns[0].kind, 'event');
-    assert.match(talk.turns[1].text, /A woman stands at the shelf\.$/);
-    assert.match(talk.turns.at(-1).text, /Nobody is in it now\.$/);
+    assert.match(talk.turns[1].text, /A hand is at the edge\.$/);
+    assert.match(talk.turns.at(-1).text, /The edge is clean\.$/);
     assert.equal(talk.state, 'confirmed');
-    assert.ok(got.asked.some((c) => c.files?.length === 1),
-      'the judge was not shown the picture');
+    assert.equal(got.bought, 2);
   });
 
 // a person where none may be is a hard rule: the take is out, unargued
@@ -161,12 +171,6 @@ test('two takes in all for one view: a new run never buys again',
     assert.equal(again.bought, 0, 'a take already bought was bought again');
     assert.match(again.error.message, /still shows people/);
   });
-
-test('a silent judge stops the place shot after two asks', async () => {
-  const got = await place([true, false], () => '');
-  assert.match(got.error.message, /confirmation|settled nor open/);
-  assert.equal(got.asked.filter((c) => c.step === 'talk').length, 2);
-});
 
 test('a ruling words the next take and the stop, with no extra take',
   async () => {
@@ -193,14 +197,6 @@ test('a film held on its people says what was ruled', async () => {
   assert.match(got, /ruled: Use no person\./);
 });
 
-test('a judge\'s no stops a take the age reading passed', async () => {
-  const got = await place([true, false], () => no('A hand is at the edge.'));
-  assert.match(got.error?.message ?? '', /judge did not confirm/);
-  assert.match(got.error.message, /ruled: No person\./);
-  assert.ok(got.talks[0].turns.some((x) => x.kind === 'ruling'));
-  assert.equal(got.talks[0].state, 'confirmed');
-});
-
 test('the director confirms a picture only with it in front of them',
   async () => {
     const shown = [];
@@ -220,4 +216,37 @@ test('the director confirms a picture only with it in front of them',
     const up = lookSeats(ctx, async () => [{ name: 's.jpg', bytes: PNG }]);
     assert.equal((await up.reread(matter)).settled, true);
     assert.deepEqual(shown, [1]);
+  });
+
+test('a silent judge stops the place shot after two asks', async () => {
+  const got = await place([false, false], () => '');
+  assert.match(got.error.message, /neither settled nor open/);
+  assert.equal(got.asked.filter((c) => c.step === 'talk').length, 2);
+});
+
+test('a judge\'s no on the last take goes to the manager, no third take',
+  async () => {
+    const got = await place([false, true], () => no('A hand at the edge.'));
+    assert.equal(got.error?.message,
+      'the judge did not confirm the scene; ruled: No person.');
+    assert.equal(got.talks[0].state, 'confirmed');
+    assert.equal(got.bought, 2);
+    const again = await place([false, true], () => no('x'), got.dir);
+    assert.equal(again.error.message, got.error.message);
+    assert.equal(again.bought, 0);
+    assert.equal(shownTo(again), 0, 'the judge was asked again');
+  });
+
+test('heard gives the manager\'s ruling back to whoever makes the take',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'heard-'));
+    const talk = peopleTalks({ job: 'J-h', dir, ask: async (c) => ({ text:
+      c.task.startsWith(TALK_FORM.rule) ? 'Show hands only.'
+        : c.task.startsWith(TALK_FORM.have) ? had('I have it.') : 'No.' }) });
+    const got = [];
+    for (let n = 1; n <= 3; n += 1) {
+      got.push(await talk.heard({ key: 'k', bytes: `${n}`,
+        verdict: { believed: false, words: `Tell ${n}.` } }));
+    }
+    assert.deepEqual(got, [undefined, undefined, 'Show hands only.']);
   });
