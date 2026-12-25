@@ -77,7 +77,7 @@ export class TalkHeld extends Error {
 }
 
 /** `talk`, or a throw that says why it still holds the work. */
-export function unheld(talk) {
+function unheld(talk) {
   const [why] = talkProblems([talk]);
   if (why) throw new TalkHeld(talk, why);
   return talk;

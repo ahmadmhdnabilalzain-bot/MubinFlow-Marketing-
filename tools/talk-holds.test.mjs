@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { onNewWork, reopen } from './lib/talk-ruling.mjs';
-import { received, unheld } from './lib/talk-seat.mjs';
+import { received } from './lib/talk-seat.mjs';
 import { talkProblems } from './lib/talks.mjs';
 
 const NO = '{"settled":false,"words":"The hour is missing."}';
@@ -45,13 +45,13 @@ function world(over = {}) {
 
 test('the asker checks a ruled redo without the caller asking', async () => {
   const w = world();
-  unheld(await w.run());
+  assert.deepEqual(talkProblems([await w.run()]), []);
   assert.equal(w.n.check, 1);
   const no = world({ check: NO });
   await no.spend();
   assert.equal(no.n.check, 1);
   assert.match(no.problem(), /hour is missing/);
-  assert.throws(() => unheld(no.talks[0]), /ruled and not acted on/);
+  assert.match(no.problem(), /ruled and not acted on/);
 });
 
 test('a caller\'s own act is checked too', async () => {
@@ -74,7 +74,7 @@ test('a side that refuses the ruling twice is held, then reopened',
     assert.match(w.problem(), /refused: I will not\./);
     w.release();
     w.by.doer = HAD;
-    unheld(await w.run());
+    assert.deepEqual(talkProblems([await w.run()]), []);
     assert.equal(w.material, 'v1+');
   });
 
@@ -90,7 +90,7 @@ for (const [who, key] of [['doer', 'doer'], ['asker', 'asker']]) {
       assert.match(w.problem(), /gave no confirmation/);
       w.release();
       w.by[key] = HAD;
-      unheld(await w.run());
+      assert.deepEqual(talkProblems([await w.run()]), []);
     });
 }
 
@@ -100,6 +100,6 @@ test('a ruler that rules nothing is held and reopened', async () => {
   assert.equal(w.n.rule, 2);
   w.release();
   w.by.rule = RULED;
-  unheld(await w.run());
+  assert.deepEqual(talkProblems([await w.run()]), []);
   assert.equal(w.n.rule, 3);
 });

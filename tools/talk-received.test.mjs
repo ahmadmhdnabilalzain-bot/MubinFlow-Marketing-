@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { reopen } from './lib/talk-ruling.mjs';
-import { askerCheck, received, unheld } from './lib/talk-seat.mjs';
+import { askerCheck, received } from './lib/talk-seat.mjs';
 import { talkProblems } from './lib/talks.mjs';
 
 const YES = '{"settled":true,"words":"I work from it."}';
@@ -35,6 +35,7 @@ function world({ reads, change = true }) {
       w.redos.push([asked, isRuling === true]);
       if (change) w.material = `v${w.redos.length + 1}`;
     } });
+  w.problem = () => talkProblems(w.talks)[0];
   return w;
 }
 
@@ -44,7 +45,6 @@ test('unreadable three times: held with the reason, no fourth asking',
     const talk = await w.run();
     assert.equal(w.asks, 3);
     assert.match(talkProblems([talk])[0], /no answer/);
-    assert.throws(() => unheld(talk), /no answer/);
     await w.run();
     assert.equal(w.asks, 3);
   });
@@ -53,7 +53,7 @@ test('a readable answer on a later asking is taken', async () => {
   const w = world({ reads: ['hm', YES] });
   const talk = await w.run();
   assert.equal(w.asks, 2);
-  assert.equal(unheld(talk), talk);
+  assert.deepEqual(talkProblems([talk]), []);
 });
 
 test('runs that die at the ask are counted: three in all', async () => {
@@ -91,7 +91,7 @@ test('a ruling that changes nothing is not acted on', async () => {
   for (let n = 0; n < 4; n += 1) await w.run();
   assert.equal(w.redos.filter(([, isRuling]) => isRuling).length, 2);
   assert.equal(w.talks[0].acted, undefined);
-  assert.throws(() => unheld(w.talks[0]), /ruled and not acted on/);
+  assert.match(w.problem(), /ruled and not acted on/);
 });
 
 test('an asker\'s check counts the same way over restarts', async () => {
