@@ -5,12 +5,15 @@
 // round. The token counts are
 // allowances (the writer reads about 9 000 tokens and writes 1 500; the
 // image prompt and 2 references take about 3 000 tokens in and 1 680
-// tokens out at 2K; the judge reads four pictures and a long task); the
-// prices are the table's. Printed before any paid call.
+// tokens out at 2K, thought about at length; the judge reads four pictures
+// and a long task); the prices are the table's. Printed before any paid
+// call.
 import fs from 'node:fs';
+import { HIGH_ALLOWANCE }
+  from '../../packages/media-gen/src/nb3-rule.mjs';
 
 const ALLOW = { writer: { in: 9000, out: 1500 }, image: { in: 3000,
-  out: 1680, text: 2000 }, judge: { in: 14000, out: 2500 } };
+  out: 1680, text: HIGH_ALLOWANCE }, judge: { in: 14000, out: 2500 } };
 
 /** The price of one unit of a row, in micros. */
 function priceOf(rows, key) {

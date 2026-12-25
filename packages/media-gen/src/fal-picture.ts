@@ -17,13 +17,14 @@ const uri = (x: Ref) => `data:${x.mime};base64,${x.data}`;
 const no4k = (s: Size, ask: string) => refuse("4K is not made until the "
   + `owner says so (4vz): ${s.w}x${s.h} needs it, ${ask}`);
 
-function nanoBanana({ w, h }: Size, sheet: Sheet): Body {
+function nanoBanana({ w, h }: Size, sheet: Sheet,
+  r: MarketingMediaRequest): Body {
   const size = pickNb3Size(w, h);
   if (!size) return refuse(`no ratio of Nano Banana 3 holds ${w}x${h}`);
   if (size.tier === "4K") return no4k({ w, h },
     "ask for 2048 pixels or less");
   return { aspect_ratio: size.ratio, resolution: size.tier,
-    num_images: sheet.images ?? 1, thinking_level: "minimal",
+    num_images: sheet.images ?? 1, thinking_level: r.thinking ?? "medium",
     ...(sheet.seed === undefined ? {} : { seed: sheet.seed }) };
 }
 
@@ -61,9 +62,10 @@ function museImage({ w, h }: Size, sheet: Sheet): Body {
     num_images: sheet.images ?? 1 };
 }
 
-const MODELS: Record<string, { name: string; mask: boolean;
-  fields: (s: Size, sheet: Sheet) => Body }> = {
-  nano_banana_3: { name: "Nano Banana 3", mask: true, fields: nanoBanana },
+const MODELS: Record<string, { name: string; mask: boolean; clear?: boolean;
+  fields: (s: Size, sheet: Sheet, r: MarketingMediaRequest) => Body }> = {
+  nano_banana_3: { name: "Nano Banana 3", mask: true, clear: true,
+    fields: nanoBanana },
   flux_3_1: { name: "Flux 3.1", mask: false, fields: flux },
   muse_image_2: { name: "Muse Image 2", mask: false, fields: museImage },
 };
@@ -79,9 +81,16 @@ export function pictureBody(model: string, fn: string,
     + "height");
   const mask = refs.find((x) => x.role === "mask");
   if (mask && !m.mask) return refuse(`${m.name} takes no mask`);
-  const sized = m.fields({ w, h }, sheet);
+  const clear = r.background === "transparent";
+  if (clear && !m.clear) return refuse(`${m.name} makes no transparent `
+    + "background: ask Nano Banana 3");
+  if (clear && r.asked.format === "jpg") return refuse("a transparent "
+    + "background is made as png: a jpg holds no alpha");
+  const sized = m.fields({ w, h }, sheet, r);
   if ((sized as Failure).ok === false) return sized;
   return { prompt: sheet.prompt, ...sized,
+    ...(r.background === undefined || !m.clear ? {}
+      : { background: r.background }),
     output_format: r.asked.format === "jpg" ? "jpeg" : "png",
     ...(fn === "edit" ? { image_urls: refs.filter((x) => x !== mask)
       .map(uri) } : {}),

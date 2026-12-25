@@ -6,9 +6,10 @@
 // response address; `X-Fal-No-Retry: 1` stops a second run; `X-Fal-
 // Store-IO: 0` keeps the payloads unstored. A failure is COMPLETED
 // with an error. The cost is by table: fal's answer carries none.
+import { alphaFault } from "./png-alpha";
 import { paidRefusal } from "../../../tools/lib/guide-gate.mjs";
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
-import { noPlan } from "./answer";
+import { noPlan, refuse } from "./answer";
 import { planFal } from "./fal-plan";
 import { FAL_PRICES } from "./prices-fal";
 import { runQueued, type QueueSpec } from "./queue-film";
@@ -67,6 +68,11 @@ export const falAdapter: MediaAdapter = {
     const got = await runQueued(c, falSpec(p.endpoint, p.body, noun), "fal");
     if (!got.ok) return got;
     const made = got.got;
+    if (p.body.background === "transparent") {
+      const bad = [made.bytes, ...made.more ?? []].map(alphaFault)
+        .find((x) => x !== null);
+      if (bad) return refuse(`the cut-out is not taken: ${bad}`);
+    }
     return { ok: true, made: { bytes: made.bytes, extension: EXT(made.bytes),
       model: r.model, cost: p.cost, costBasis: "by table",
       providerRequestId: made.id,

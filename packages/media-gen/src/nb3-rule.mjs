@@ -5,6 +5,10 @@
 export const NB3_TOKENS = { "1K": 1120, "2K": 1680, "4K": 3780,
   "8K": 11340 };
 export const TEXT_ALLOWANCE = 2000;
+// High thinking is billed as output text. The maker states the price and
+// no count: the most five of our own 2K runs billed was about 11,000
+// (lab/landing-concepts/SPEND.md), so 12,000 is held.
+export const HIGH_ALLOWANCE = 12000;
 export const PICTURE_IN = 1120;
 
 // these take 2K when no size is asked
@@ -27,6 +31,8 @@ export function nb3Tokens(endpoint, body, pictures = picturesIn(body)) {
   const n = layers ?? (typeof body.num_images === "number"
     ? body.num_images : 1);
   const chars = typeof body.prompt === "string" ? body.prompt.length : 0;
-  return { size, out: n * each, text: TEXT_ALLOWANCE,
+  const text = body.thinking_level === "high" ? HIGH_ALLOWANCE
+    : TEXT_ALLOWANCE;
+  return { size, out: n * each, text,
     input: Math.ceil(chars / 4) + pictures * PICTURE_IN };
 }

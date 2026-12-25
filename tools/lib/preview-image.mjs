@@ -182,7 +182,8 @@ export async function makeImage(i, d = {}) {
   if (bad) throw new Error(`reference refused: ${bad.message}`);
   const maker = MODELS[i.model ?? FIRST_MODEL];
   const op = m.planFalEndpoint(maker.edit, { prompt: i.prompt,
-    aspect_ratio: RATIO, ...maker.body(SIZE), output_format: 'png' }, {
+    aspect_ratio: RATIO, ...maker.body(SIZE), ...maker.concept,
+    output_format: 'png' }, {
     check: await noteCheck(d), uploads,
     facts: { inputPictures: i.refs.length } });
   if (op.ok === false) throw new Error(`image plan refused: ${op.message}`);
