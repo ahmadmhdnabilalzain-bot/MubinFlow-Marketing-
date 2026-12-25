@@ -608,17 +608,17 @@
   ]},
   {"file":
    "needs-method.md",
-   "hash":"ddd200e886",
+   "hash":"ee0499d6ee",
    "tags":[
-   "needs","work","never","file","show","openly","real","answers"
+   "needs","work","never","file","openly","show","real","answers"
   ],"sections":[
    [1,1,"What this order needs: the method"],
-   [8,2,"1. Work backwards to the needs"],
-   [35,2,"2. Look before you ask"],
-   [41,2,"3. Ask the fewest, most telling questions"],
-   [52,2,"4. React"],
-   [77,2,"5. Real material"],
-   [98,2,"6. When you may stop"]
+   [7,2,"1. Work backwards to the needs"],
+   [34,2,"2. Look before you ask"],
+   [40,2,"3. Ask the fewest, most telling questions"],
+   [51,2,"4. React"],
+   [76,2,"5. Real material"],
+   [97,2,"6. When you may stop"]
   ]},
   {"file":
    "plain-word-intake.md",
@@ -870,19 +870,20 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"f1627af7c2",
+   "hash":"406db2d92a",
    "tags":[
-   "client","site","never","brief","questions","logo","list","read"
+   "client","site","never","brief","logo","record","business","reads"
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
-   [14,2,"First question: what the business does"],
-   [25,2,"What the code holds, and nothing else"],
-   [43,2,"How long a turn is"],
-   [50,2,"Open items"],
-   [58,2,"First, the site"],
-   [65,2,"Coverage you must reach"],
-   [102,2,"Uploads"],
-   [110,2,"Site types"]
+   [17,2,"First: what the business does"],
+   [28,2,"What the code holds, and nothing else"],
+   [45,2,"How long a turn is"],
+   [51,2,"Open items"],
+   [59,2,"First, the site"],
+   [66,2,"What the work usually has to know"],
+   [105,2,"Before the read-back"],
+   [121,2,"Uploads"],
+   [129,2,"Site types"]
   ]},
   {"file":
    "new-site.md",
@@ -909,17 +910,6 @@
    [35,2,"Portfolio (a studio, an artist, a freelancer)"],
    [39,2,"Restaurant or cafe"],
    [43,2,"Other"]
-  ]},
-  {"file":
-   "staged-questions.md",
-   "hash":"ee9c69ce01",
-   "tags":[
-   "client","questions","record","line","list","never","service","words"
-  ],"sections":[
-   [1,1,"Staged questions: the owner's set for each service"],
-   [10,2,"How you ask"],
-   [28,2,"Guardrails"],
-   [51,2,"Local details"]
   ]},
   {"file":
    "upgrade.md",

@@ -2,8 +2,7 @@
 
 Use this in every intake chat, for any business and any service. It is
 not a list by kind of business: you work the needs out for the one in
-front of you, whatever it is. The questions of `questionSet` are the
-floor, never the whole interview.
+front of you, whatever it is.
 
 ## 1. Work backwards to the needs
 
@@ -40,8 +39,8 @@ what you found in one line and ask only if it is right (`found`).
 
 ## 3. Ask the fewest, most telling questions
 
-One matter at a time, in words that fit this business, in plain short
-sentences. Say why you need it. For a photo or screen say which ones
+One or two open questions a turn, in words that fit this business, in
+plain short sentences. Say why you need it. For a photo or screen say which ones
 matter most and how to take them (on a computer: full window; on a
 phone: a normal screenshot; a room or product: daylight, level, no
 people in shot unless they agreed). Say they may send files, a link, or
@@ -100,6 +99,6 @@ close one or change one. Send the whole list each time.
 Set `ready` only when no must-have is open. A second agent who has not
 seen the chat then plays each later step with the filed brief and
 materials, and names everything it would have to guess. Each name is a
-new need: work it in and ask. After the concept is picked nothing more
-is ever asked of the client, so ask for what the build and the launch
-need now, including the real public number, email and names.
+new need: work it in and ask. After payment nothing more is ever asked
+of the client, so ask for what the build and the launch need now,
+including the real public number, email and names.

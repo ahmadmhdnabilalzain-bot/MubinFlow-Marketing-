@@ -108,13 +108,16 @@ describe("the reviewer over the runner", () => {
     const rv = runnerIntakeReviewer({ root: ROOT, model: "m",
       limits: LIMITS, session: session(async (r) => {
         await r.dispatch("verdict", { enough: false,
-          gaps: ["no photos held"] });
+          guesses: [{ maker: "website-design", what: "no photos held",
+            onlyClient: true }],
+          hosting: { domain: "none", webSpace: "none" } });
       }, seen) });
     const v = await rv({ service: "website", scenario: "new", floor: {},
       brief: { A: "b" }, study: null, uploads: [], benchmarks: [],
       directionPicked: undefined, assetsMissing: undefined,
       deliverables: [] });
-    expect(v).toEqual({ enough: false, gaps: ["no photos held"] });
+    expect(v).toEqual({ enough: false,
+      gaps: ["website-design: no photos held"] });
     expect(seen[0]!.first).toMatch(/"brief"/);
     expect(seen[0]!.first).not.toMatch(/transcript/);
     expect(seen[0]!.tools.map((x) => x.name)).toContain("verdict");

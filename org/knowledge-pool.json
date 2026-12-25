@@ -823,44 +823,44 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2826,
-   "bytes": 15676205
+   "files": 2825,
+   "bytes": 15674518
   },
   "logo-and-identity/studies": {
-   "files": 2247,
-   "bytes": 11199401
+   "files": 2246,
+   "bytes": 11197714
   },
   "social-content/studies": {
-   "files": 2516,
-   "bytes": 12885604
+   "files": 2515,
+   "bytes": 12883917
   },
   "social-campaigns/studies": {
-   "files": 2685,
-   "bytes": 13847986
+   "files": 2684,
+   "bytes": 13846299
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249501
+   "bytes": 11249426
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130189
+   "bytes": 6130114
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523786
+   "bytes": 10523711
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571496
+   "bytes": 6571421
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167561
+   "bytes": 11167486
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173852
+   "bytes": 10173777
   },
   "website/order-steps": {
    "files": 61,
@@ -891,12 +891,12 @@
    "bytes": 285749
   },
   "ugc-photo-video/studies": {
-   "files": 966,
-   "bytes": 5433553
+   "files": 965,
+   "bytes": 5431866
   },
   "seo-geo/studies": {
-   "files": 814,
-   "bytes": 4491618
+   "files": 813,
+   "bytes": 4489931
   },
   "social-content/rules": {
    "files": 34,
@@ -15789,9 +15789,9 @@
      "needs-method.md": [
       "What this order needs: the method",
       "Use this in every intake chat, for any business...",
-      "fe1aa6017620ca4a",
+      "74ac0414993914c8",
       "craft",
-      5532
+      5457
      ],
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
@@ -15910,10 +15910,10 @@
      "discovery": {
       "index.md": [
        "Website discovery: the meeting, held by you",
-       "Verified: 2026-12-16",
-       "02896c8ee964237a",
+       "Verified: 2026-12-25",
+       "86c900966d131655",
        "studies",
-       5444
+       6401
       ],
       "new-site.md": [
        "Discovery for a new site: the client has none",
@@ -15928,13 +15928,6 @@
        "abcc242a07c80651",
        "studies",
        2059
-      ],
-      "staged-questions.md": [
-       "Staged questions: the owner's set for each service",
-       "Verified: 2026-12-18",
-       "a7cc97c016af1f20",
-       "studies",
-       2644
       ],
       "upgrade.md": [
        "Discovery for an upgrade: the client has a site",

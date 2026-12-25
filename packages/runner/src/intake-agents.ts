@@ -14,9 +14,11 @@ import { marketingDistinctFiles } from "@payroll/marketing/marketing";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
+import { INTAKE_BRIEFING } from "./intake-briefing";
 import {
-  stagedChatRules, stagedReplyProps, stagedReviewRules, stagedSetData,
-} from "./intake-stages";
+  talkHeld, talkReplyProps, talkReviewRules, talkRules,
+} from "./intake-talk";
+import { judged, verdictTool, VerdictShape } from "./intake-verdict";
 import { laterSteps, needsMethod, needsProps } from "./intake-needs-seat";
 import {
   POSITIONING_CHAT_RULES, positioningProp,
@@ -91,16 +93,13 @@ const Turn = z.object({
     .optional(),
   secretSeen: z.boolean().optional(),
 });
-const Verdict = z.object({ enough: z.boolean(),
-  gaps: z.array(z.string()), later: z.array(z.string()).optional() });
-
 const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
   name: "reply", description: "Your turn in the chat: what the client "
   + "reads, the answers the client just gave, changes to your draft "
   + "brief, and whether the brief is ready for review. Call it once.",
   // `remember` is asked for every turn: left out, what they said is lost
   inputSchema: { type: "object", required: ["say", "remember"], properties: {
-    say: str, ...stagedReplyProps(st.service),
+    say: str, ...talkReplyProps(st.service),
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
     sector: { type: "object", required: ["words", "id"], description:
@@ -125,19 +124,13 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
     ready: { type: "boolean" }, positioning: positioningProp,
     ...needsProps } } });
 
-const VERDICT: SessionTool = { name: "verdict", description: "Your "
-  + "judgement: is the brief enough to write concepts and build, yes or "
-  + "no, the gaps that block when no (at most 3), and what is only "
-  + "nice to have (`later`). Call it once.", inputSchema: {
-  type: "object", required: ["enough", "gaps"], properties: {
-    enough: { type: "boolean" }, gaps: { type: "array", maxItems: 3,
-      items: str }, later: { type: "array", items: str } } } };
-
 type Run<T> = { value?: T; error?: string };
 
 /** More tools for one run: their definitions, the web tools the model
  * may use itself, and how the host answers a call to them. */
 export type RunnerExtra = { tools: SessionTool[];
+  /** Text at the head of the system prompt, before the agent's file. */
+  head?: string;
   /** Pictures the first message carries (a seat that judges a visual). */
   firstImages?: ToolReply["images"];
   native?: ("web_search" | "web_fetch")[];
@@ -157,7 +150,8 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   stats.calls += 1;
   try {
     const end = await cfg.session.run({
-      system: `${buildSystemPrompt(agent)}\n${rules}`, first,
+      system: `${extra?.head ? `${extra.head}\n` : ""}${
+        buildSystemPrompt(agent)}\n${rules}`, first,
       model: cfg.model, tools: [...READ, ...(extra?.tools ?? []), tool],
       ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
         : {}),
@@ -219,6 +213,12 @@ export function newStats(): IntakeAgentStats {
     knowledgeHits: new Set(), perCall: [] };
 }
 
+/** The brief without the system's list of what is not yet filed: the
+ * agent is told what is missing only when it asks to close. */
+const withoutSettle = (brief: Record<string, string>) =>
+  Object.fromEntries(Object.entries(brief)
+    .filter(([h]) => h !== "Still to settle"));
+
 const dataOf = (from: string, v: unknown) =>
   asData(from, JSON.stringify(v, null, 1));
 
@@ -228,7 +228,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
   return async (i: MarketingIntakeAgentInput) => {
     const s = i.state;
     const first = ["The chat so far and what you hold:", dataOf("chat", {
-      scenario: s.scenario, questionSet: stagedSetData(s),
+      scenario: s.scenario, order: talkHeld(s),
       sectorsWeHold: i.sectors,
       sectorRecorded: s.sector === undefined ? null : { words:
         s.sectorWords, id: s.sector, isNew: s.sectorNew === true },
@@ -236,9 +236,8 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
         s.floor).map(([k, v]) => [k, v.value])),
       benchmarks: s.benchmarks, directionPicked: s.directionPicked,
       assetsMissing: s.assetsMissing, deliverables: s.deliverables?.list,
-      requiredStillMissing: i.floorMissing, open: i.open,
       toConfirmWithClient: i.prefilled,
-      draftBrief: s.brief,
+      draftBrief: withoutSettle(s.brief),
       research: i.research, positioning: i.positioning,
       laterSteps: laterSteps(cfg.root, s.service),
       needs: s.needs, materials: s.materials,
@@ -251,10 +250,11 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
     s.turns.length === 0 ? "The chat is just opening: greet the client "
       + "and begin." : "Take your next turn."].join("\n\n");
     const r = await one(cfg, stats, "client-onboarding",
-      `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}${
+      `${talkRules(s.service)}\n${POSITIONING_CHAT_RULES}${
         i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
         needsMethod(cfg.root)}`,
-      replyTool(s), Turn, first);
+      replyTool(s), Turn, first, { tools: [], head: INTAKE_BRIEFING,
+        call: async () => undefined });
     if (!r.value) throw new Error(r.error ?? "no turn");
     return r.value;
   };
@@ -269,8 +269,9 @@ export function runnerIntakeReviewer(cfg: IntakeAgentsConfig,
       dataOf("laterSteps", laterSteps(cfg.root, i.service)),
       "Say whether it is enough."].join("\n\n");
     const r = await one(cfg, stats, "account-manager",
-      stagedReviewRules(i.service), VERDICT, Verdict, first);
+      talkReviewRules(i.service), verdictTool(i.service), VerdictShape,
+      first);
     if (!r.value) throw new Error(r.error ?? "no verdict");
-    return r.value;
+    return judged(i.service, r.value);
   };
 }

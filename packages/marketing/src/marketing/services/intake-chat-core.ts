@@ -109,9 +109,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const v = await d.reviewer(reviewInput(
       await marketingWithoutRemoved(d.profile, st))).catch(asError);
     if (v instanceof Error) return { error: v.message };
-    const r: MarketingIntakeReview = { enough: v.enough,
-      gaps: v.gaps.map((g) => marketingChatClean(g)).filter(Boolean)
-        .slice(0, 3), later: (v.later ?? []).map((g) =>
+    const gaps = v.gaps.map((g) => marketingChatClean(g, 400))
+      .filter(Boolean);
+    // a named gap shuts the payment page, whatever else the seat said
+    const r: MarketingIntakeReview = { enough: v.enough && gaps.length === 0,
+      gaps: gaps.slice(0, 3), later: (v.later ?? []).map((g) =>
         marketingChatClean(g)).filter(Boolean).slice(0, 20),
       by: "account-manager",
       briefVersion: st.briefVersion,
