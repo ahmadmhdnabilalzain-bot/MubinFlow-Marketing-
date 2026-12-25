@@ -28,7 +28,7 @@ const c = await import('../packages/contract/src/index.ts');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'visual-floor-'));
 const PIC = path.join(root, 'docs/references/owner-heroes/owner-r1.jpg');
-const KIND = 'post';
+const KIND = 'kit';
 const ids = referencesOf(KIND);
 const at = 'shown';
 evidenceFile(dir, [KIND]);
