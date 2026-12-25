@@ -190,7 +190,8 @@ export async function directStep({ w, review, brief, brand, door, c, o, id,
       faults.join('; ')}`);
   };
   let got = await scenes('');
-  await received(talks, { prefix: `direction/scenes/${id}`,
+  await received(talks, {
+    prefix: `direction/scenes/${id}`,
     channel: 'direction', maker: 'generation-specialist',
     director: 'creative-director', material: () => JSON.stringify(got), save,
     redo: async (q) => { got = await scenes(`\n\nThe maker asks: ${q}`); },

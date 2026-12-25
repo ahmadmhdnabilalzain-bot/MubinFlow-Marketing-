@@ -50,7 +50,7 @@ function talk(stands, make) {
 
 // the talk form a seat is asked in, where the call carries no step name
 const stepOf = (system) => (system.includes('Rule on') ? 'rule'
-  : system.includes('Say in one line') ? 'have' : 'read');
+  : system.includes('you have this ruling') ? 'have' : 'read');
 
 async function reading(stands) {
   const t = talk(stands, (n) => JSON.stringify({ changes_piece: true,
@@ -58,7 +58,7 @@ async function reading(stands) {
   const got = await readComment({ model: 'm', comment: 'bigger photo',
     service: 'social', keep: { talks: [], id: 'c/a1/reading' },
     ask: async (q) => ({ text: q.system.includes('Confirm or not')
-      || q.system.includes('Rule on') || q.system.includes('Say in one')
+      || q.system.includes('Rule on') || q.system.includes('this ruling')
       ? t.say(stepOf(q.system)) : t.maker(q.task) }) });
   t.check(got, (r) => Number(r.aboutPiece[0].split(' ')[1]));
 }

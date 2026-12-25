@@ -118,12 +118,10 @@ export async function settleWishes(piece, { check, mend, say, held = {},
         dataOf({ broken: why, piece: clientWords(cur) })));
       return { settled: v.settled === true && !why.length, words: v.words };
     },
-    rule: async (t) => {
-      const words = await say(t.ruler, FORM.rule, dataOf({ wishes: why,
-        piece: clientWords(cur) }));
-      await set(await mend(cur, [...why, words]));
-      return words;
-    } });
+    rule: (t) => say(t.ruler, FORM.rule, dataOf({ wishes: why,
+      piece: clientWords(cur) })),
+    // the breach goes to the writer with what the manager says
+    act: async (order) => set(await mend(cur, [...why, order])) });
   // a ruling cannot set a client's wish aside: the mended piece is
   // judged once more before anyone sees it
   why = talk.turns.some((x) => x.kind === 'ruling') ? await check(cur) : [];

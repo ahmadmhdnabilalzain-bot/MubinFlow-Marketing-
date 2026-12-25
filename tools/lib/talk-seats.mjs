@@ -4,9 +4,12 @@
 // rounds, on its own model and with its own instructions.
 import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
-import { settle } from './talks.mjs';
+import { verdictOf } from './talk-seat.mjs';
+import { FORM } from './talk-say.mjs';
+import { settle, talkRules } from './talks.mjs';
 
 export { talksAt } from './talks.mjs';
+import { wasRuled } from './talk-ruled.mjs';
 
 /** The answer is not there yet: the talk stays open and on file. */
 export class TalkWaits extends Error {}
@@ -32,15 +35,19 @@ export function talkFor(talks, id, version) {
     : { id: `${id}#${mine.length + 1}`, open: false };
 }
 
+/** The line that states a version was filed. */
+export const filedAs = (version, file) =>
+  `${versionTag(version)} filed${file ? `: ${file}` : ''}.`;
+
 /** `again` for an answerer that works between readings: its answer is
- * there once the version read differs from the one last faulted. */
-export const laterAnswer = (version) => async (_, t) => {
+ * there once the version read differs from the one last faulted. That is
+ * an event; `words` are what the answerer said with it, if anything. */
+export const laterAnswer = (version, file, words) => async (_, t) => {
   // a version already faulted, read again, is no new answer
-  if (t.turns.some((x) => ['ask', 'again'].includes(x.kind)
-    && x.text.startsWith(versionTag(version)))) {
+  if (spokeOf(t, version)) {
     throw new TalkWaits('the new version is not made yet');
   }
-  return `${versionTag(version)} made again.`;
+  return { event: filedAs(version, file), words };
 };
 
 /** `settle`, stopping quietly where the answerer's work is still due. */
@@ -53,8 +60,7 @@ export async function settleSoFar(talks, spec) {
 
 export const talkConfirmed = (talks, id) => talks
   .find((t) => t.id === id && t.state === 'confirmed');
-export const wasRuled = (t) => (t?.turns ?? [])
-  .some((x) => x.kind === 'ruling');
+export { wasRuled };
 
 /** The model and instructions of an agent's own seat. */
 export async function agentSeat(agent) {
@@ -76,6 +82,9 @@ export const upSeats = (ask, form = '') => ({
     t.channel),
   have: (who, t) => ask(who, `${TALK_FORM.have}\n\n--- the ruling ---\n${
     t.answer}`, t.channel),
+  // the opener's own word on work that nothing of its reading faults
+  reread: async (t) => verdictOf(await ask(t.asker,
+    `${FORM.confirm}\n\n${ruledWords(t)}`, t.channel)),
 });
 
 /** The same, over a door `({ channel, model, system, task }) -> { text }`. */
@@ -117,16 +126,35 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   const at = ended ? `${id}#${same.length + 1}` : last?.id ?? id;
   let left = points;
   const mend = async () => {
-    await remake(left);
-    return 'made again by its maker';
+    const made = await remake(left) ?? {};
+    return { event: made.version ? filedAs(made.version, made.file)
+      : 'The work was made again.', words: made.words };
   };
   // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,
-    about: points.join('; '),
-    read: async () => {
+    about: points.join('; '), handedOver: true,
+    read: async (t) => {
       left = await look();
-      return { settled: left.length === 0,
-        words: left.join('; ') || 'mended: I accept it' };
+      return left.length === 0 ? up.reread(t)
+        : { settled: false, words: left.join('; ') };
     },
     again: mend, ...up, save });
 }
+
+/** The answerer's tries are spent, `fact` (code's own, an event): an open
+ * talk goes to the manager now, who rules, and both sides confirm. */
+export async function raiseNow(talks, id, { fact, up, save }) {
+  const i = talks.findIndex((t) => t.id === id);
+  if (i < 0 || talks[i].state === 'confirmed') return talks[i];
+  if (!talks[i].ruler) {
+    const r = await talkRules();
+    const at = new Date().toISOString();
+    const raised = r.marketingTalkRaise(r.marketingTalkEvent(talks[i],
+      talks[i].to, fact, at));
+    if (!raised.ok) throw new Error(`talk ${id}: ${raised.why}`);
+    talks[i] = raised.talk;
+    await save?.();
+  }
+  return settle(talks, { id, ...up, save });
+}
+

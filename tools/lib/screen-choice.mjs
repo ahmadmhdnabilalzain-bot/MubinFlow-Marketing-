@@ -3,11 +3,14 @@
 // say what the product does; a second agent, shown only those pictures,
 // says it; a third holds the words to the product's record. A wrong or
 // vague reading sends the choice back. No code judges a screen by a word.
-// The director takes the reading, or asks again (org/talk-channels.json).
+// A reading not passed is a talk: the checker's reason, the director's
+// next choice, and only the checker confirms; after three the manager
+// rules. The director takes the reading, or asks again
+// (org/talk-channels.json).
+import { ruledStop, upSeats } from './judge-talk.mjs';
 import { seatTalk } from './talk-say.mjs';
-import { talkProblems } from './talks.mjs';
+import { settle, talkProblems } from './talks.mjs';
 
-export const ROUNDS = 2;
 export const SEATS = { choose: 'creative-director',
   read: 'quality-reviewer', check: 'marketing-strategist' };
 
@@ -62,6 +65,33 @@ const roundWords = (r) => `The views ${r.views.join(', ') || '(none)'}: `
   + `${r.reason ? ` (${r.reason})` : ''}.`;
 
 const again = (r) => `a stranger said "${r.says}" (${r.reason})`;
+const checkId = (name) => `screen-check/${name}`;
+/** The manager's ruling to go on over a reading not passed. */
+const passedByRuling = (talks, name) => list(talks).some((t) =>
+  t.id === checkId(name) && t.state === 'confirmed'
+  && t.turns.some((x) => x.kind === 'ruling') && !ruledStop(t));
+
+/** The checker's reason put to the director until the checker confirms. */
+async function checked(p, ask, held) {
+  const id = checkId(p.name);
+  if (held.rounds[0].verdict === 'right') return;
+  const say = async (agent, c) => (await ask({ channel: 'screen-choice',
+    seat: 'talk', role: agent, system: c.system, task: c.task,
+    files: [] })).text;
+  await settle(held.talks, { id, channel: 'screen-choice',
+    opener: SEATS.check, answerer: SEATS.choose,
+    about: held.rounds[0].reason, save: held.save,
+    again: async () => {
+      held.rounds.push(await round(p, ask, again(held.rounds.at(-1))));
+      await held.save?.();
+      return held.rounds.at(-1).why;
+    },
+    read: async () => {
+      const last = held.rounds.at(-1);
+      return { settled: last.verdict === 'right', words: last.reason };
+    },
+    ...upSeats(say) });
+}
 
 /** The director takes the reading or asks for another choice; three
  * answers not taken go to the manager above both. */
@@ -90,14 +120,16 @@ async function taken(p, ask, held) {
 export async function chooseViews(p, { ask, held = {} }) {
   held.rounds ??= [];
   held.talks ??= [];
-  while (held.rounds.length < ROUNDS
-    && held.rounds.at(-1)?.verdict !== 'right') {
-    const last = held.rounds.at(-1);
-    held.rounds.push(await round(p, ask, last && again(last)));
+  if (!held.rounds.length) {
+    held.rounds.push(await round(p, ask));
     await held.save?.();
   }
-  await taken(p, ask, held);
-  const ok = held.rounds.at(-1).verdict === 'right';
+  await checked(p, ask, held);
+  const stopped = list(held.talks).some((t) => t.id === checkId(p.name)
+    && ruledStop(t));
+  if (!stopped) await taken(p, ask, held);
+  const ok = !stopped && (held.rounds.at(-1).verdict === 'right'
+    || passedByRuling(held.talks, p.name));
   return { product: p.name, views: ok ? held.rounds.at(-1).views : [],
     rounds: held.rounds, talks: held.talks };
 }
@@ -110,7 +142,8 @@ export function choiceProblems(records, products) {
     const open = talkProblems(r.talks);
     if (open.length) return [`${name}: ${open.join('; ')}`];
     const last = list(r.rounds).at(-1);
-    return r.views?.length && last?.says && last.verdict === 'right' ? []
+    return r.views?.length && last?.says && (last.verdict === 'right'
+      || passedByRuling(r.talks, name)) ? []
       : [`${name}: no stranger has said what it does from its screens`];
   });
 }

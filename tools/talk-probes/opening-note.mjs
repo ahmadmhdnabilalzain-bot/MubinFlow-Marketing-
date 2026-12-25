@@ -1,0 +1,38 @@
+// Runs the real opening talk: the writer says how it uses the director's
+// opening, the director confirms or asks again.
+import 'tsx';
+import { counted } from './calls.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { openingTalk } from '../lib/opening-talk.mjs';
+import { talkProblems, talksAt } from '../lib/talks.mjs';
+
+const NOTE = '\n\n[DATA the opening]\n{"does":"a press opens a room"}';
+
+async function run(settled) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-open-'));
+  const seat = async (c) => {
+    let text = 'The room is the cover, lit from the left.';
+    if (c.task.startsWith('The writer says')) {
+      text = JSON.stringify({ settled, words: settled ? 'accepted'
+        : 'the room is missing' });
+    }
+    if (c.task.startsWith('Two of our agents')) text = ruled('Keep the room.');
+    if (c.task.startsWith('Say whether you have')) {
+      text = had('I keep the room.');
+    }
+    return { text, costUsd: 0 };
+  };
+  await openingTalk({ file: path.join(dir, 'order.json'), jobNumber: 'J1',
+    order: {} }, { ask: counted(seat), jobsRoot: dir }, NOTE);
+  return talksAt(path.join(dir, 'docs', 'opening-talks.json')).talks[0];
+}
+
+export default async function probe() {
+  const confirmed = await run(true);
+  const third = await run(false);
+  return { block: talkProblems([{ ...confirmed, state: 'open' }]), confirmed,
+    third };
+}

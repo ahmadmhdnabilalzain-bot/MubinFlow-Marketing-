@@ -186,13 +186,13 @@ async function mended({ ask, write, brief, got, door }, asks) {
   const why = scriptChecks(script, f);
   if (why.length) {
     got.mendRefused = why;
-    return `The script stands: the mend broke ${why.join('; ')}`;
+    return { event: `The mend broke ${why.join('; ')}` };
   }
   got.first ??= got.script;
   got.firstReading ??= got.reading;
   got.script = script;
   got.reading = await readScript({ ask, brief, script, door });
-  return `Mended script: ${JSON.stringify(script)}`;
+  return JSON.stringify(script);
 }
 
 /** Why the script's talk still holds the frames and the page. */
@@ -209,14 +209,21 @@ export async function settleScript(a) {
   const say = seatSay(a.ask, door);
   await settle(got.talks, { id: nextTalkId(got.talks, 'film-script'),
     channel: 'film-seats', opener: DIRECTOR, answerer: WRITER,
-    about: 'Read the script as its buyer',
+    event: 'answerer', about: 'The script was handed to its buyer.',
     answer: JSON.stringify(got.script), save,
     read: async () => {
       const faults = buyerFaults(got.reading);
-      return { settled: !faults.length, words: faults.join('; ')
-        || `Taken: ${got.reading.offered || 'the script stands'}` };
+      // the buyer's own reading, as it came; the writer gets the faults
+      return { settled: !faults.length, words: JSON.stringify(got.reading) };
     },
-    again: (asks) => mended({ ...a, door }, asks),
+    again: (asks) => mended({ ...a, door },
+      [...buyerFaults(got.reading), asks].join('; ')),
+    // a ruling not carried out holds the frames; a later run tries again
+    act: async (order) => {
+      const said = await mended({ ...a, door }, order);
+      if (said.event) throw new Error(`film-script ruling: ${said.event}`);
+      return said;
+    },
     ...bossTalk(say) });
   return got;
 }

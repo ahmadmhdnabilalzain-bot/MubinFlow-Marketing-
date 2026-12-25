@@ -97,3 +97,58 @@ test('planted: held review writes nothing', async (t) => {
 test('the walk-in is in the index as a proven module', () => {
   assert.ok(entries().some((e) => e.id === 'module:walk-in'));
 });
+
+/** A run whose first review passes with a note; `rewrite` is the maker's
+ * second module, `words` what it says of the note. */
+const noted = (t, rewrite, ruling = '') => {
+  const { dir, file } = page(t);
+  const tasks = [];
+  let reviews = 0;
+  let writes = 0;
+  const ask = async (c) => {
+    tasks.push(c.task);
+    const say = (x) => ({ costUsd: 0, text: JSON.stringify(x) });
+    if (c.task.startsWith('Rule on')) {
+      return say({ proceed: true, words: ruling });
+    }
+    if (c.task.startsWith('Say in one line')) {
+      return { costUsd: 0, text: 'I have it.' };
+    }
+    if (c.step !== 'review') {
+      return say({ code: writes++ ? rewrite : GOOD, words: writes > 1
+        ? 'the lamp is warmer now' : undefined });
+    }
+    return say({ score: 95, adjustments: reviews++ ? [] : [{ what:
+      'warmer light', where: 'the lamp', rule: 'light' }] });
+  };
+  const deps = { ask, loop: config(), interact: interactionFaults,
+    catalogueRoot: dir, jobsRoot: dir };
+  const talks = () => JSON.parse(fs.readFileSync(path.join(dir,
+    'module-talks.json'), 'utf8'));
+  return { dir, tasks, talks, go: () => checkWithModules({ jobNumber:
+    'INT-own', order: {} }, deps, PLAN, file, dir) };
+};
+
+test('H: a passing review\'s note goes to the maker, who answers it',
+  async (t) => {
+    const r = noted(t, GOOD);
+    assert.deepEqual(await r.go(), []);
+    assert.match(r.tasks[2], /warmer light/);
+    const [talk] = r.talks();
+    assert.equal(talk.state, 'confirmed');
+    assert.ok(talk.turns.some((x) => x.kind === 'answer'
+      && x.text === 'the lamp is warmer now'));
+    assert.equal(talk.turns.at(-1).by, 'quality-reviewer');
+    assert.equal(catalogue(r.dir).length, 1);
+  });
+
+test('H: tries spent on a note: the manager rules on the one that works',
+  async (t) => {
+    const r = noted(t, 'export default function mount() {}', 'ship it');
+    assert.deepEqual(await r.go(), []);
+    const [talk] = r.talks();
+    assert.equal(talk.state, 'confirmed');
+    assert.ok(talk.turns.some((x) => x.kind === 'ruling'));
+    assert.match(fs.readFileSync(path.join(r.dir, 'own', 'a-lamp.js'),
+      'utf8'), /f7c948/);
+  });

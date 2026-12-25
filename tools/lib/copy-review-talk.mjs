@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { namedFaults, verdictsOf } from './copy-faults.mjs';
 import { dirOf } from './make-util.mjs';
-import { settle, talkProblems } from './talks.mjs';
+import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 
 const DIRECTOR = 'creative-director';
 const WRITER = 'copywriter';
@@ -75,16 +75,19 @@ export async function copyTalk(record, next, io) {
   await settle(record.talks, {
     id: waiting?.id ?? `copy-review:${record.talks.length + 1}`,
     channel: 'copy-review', opener: DIRECTOR, answerer: WRITER,
+    spent: record.spent,
     about: JSON.stringify(record.open),
     answer: JSON.stringify(Object.keys(record.open).map((n) =>
       record.refused[n] ?? next[pick(next, n)])),
     read: () => reading(record, next, io),
     again: () => mend(record, next, io),
     rule: async (t) => {
-      const words = await io.rule(t.ruler, JSON.stringify({ turns: t.turns,
-        faults: record.open }));
-      await mend(record, next, io, `The ruling, which you follow: ${words}`);
-      return words;
+      return io.rule(t.ruler, `${JSON.stringify({ turns: t.turns,
+        faults: record.open })}\n${RULE_ASK}`);
+    },
+    act: async (order) => {
+      await mend(record, next, io, `The ruling, which you follow: ${order}`);
+      return { event: 'The ruling was applied.' };
     },
     have: (who, t) => io.have(who, `--- the ruling ---\n${t.answer}`),
     save: () => io.save?.(record, next),

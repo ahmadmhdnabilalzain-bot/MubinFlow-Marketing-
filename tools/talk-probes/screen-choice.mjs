@@ -3,6 +3,7 @@ import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { chooseViews, choiceProblems } from '../lib/screen-choice.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const product = { name: 'Projects', does: 'runs building work',
   screens: [{ id: 'home', bytes: Buffer.from('home') }] };
@@ -11,8 +12,11 @@ const answers = (verdict) => async (q) => {
   if (q.seat === 'choose') return { text: '{"views":["home"],"why":"w"}' };
   if (q.seat === 'read') return { text: '{"says":"runs building work"}' };
   if (q.seat === 'check') return { text: '{"verdict":"right","why":"yes"}' };
-  if (q.system.includes('Rule on')) return { text: 'Keep the home view.' };
-  if (q.system.includes('Say in one line')) return { text: 'I have it.' };
+  if (q.system.includes('Rule on')) return {
+    text: ruled('Keep the home view.') };
+  if (q.system.includes('you have this ruling')) {
+    return { text: had('I have it.') };
+  }
   return { text: verdict() };
 };
 

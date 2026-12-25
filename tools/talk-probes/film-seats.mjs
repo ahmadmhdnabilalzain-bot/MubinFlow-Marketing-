@@ -4,6 +4,7 @@ import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { scriptHolds, settleScript } from '../lib/social-film-script.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   positioning: { buyer: { say: 'A cafe owner in Sharjah' },
@@ -30,6 +31,12 @@ const run = ({ content, lost }) => {
   let reads = 0;
   const got = { script: SCRIPT, base: '', reading: reading(false) };
   const ask = async (c) => {
+    if (c.task.includes('you have this ruling')) {
+      return { text: had('I have the ruling.') };
+    }
+    if (c.task.includes('did not agree')) {
+      return { text: ruled('Keep the last line as it is.') };
+    }
     if (!c.task.startsWith('You are the buyer')) {
       return { text: 'Keep the last line as it is.' };
     }

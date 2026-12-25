@@ -9,14 +9,20 @@ import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { peopleTalks, storeOf } from '../lib/people-talk.mjs';
 import { looksRealDoor, shotsLookMade }
   from '../lib/social-genfilm-people.mjs';
+import { FORM } from '../lib/talk-say.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 /** `real(n)`: whether the judge believes take n. */
 async function run(real, takes) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-people-'));
   let take = 0;
   const ask = counted(async (c) => {
-    if (c.task.startsWith(TALK_FORM.rule)) return { text: 'Use no person.' };
-    if (c.task.startsWith(TALK_FORM.have)) return { text: 'I have it.' };
+    if (c.task.startsWith(TALK_FORM.rule)) return {
+      text: ruled('Use no person.') };
+    if (c.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
+    if (c.task.startsWith(FORM.confirm)) {
+      return { text: '{"settled":true,"words":"This take is real."}' };
+    }
     return { text: JSON.stringify({ believed: real(take),
       change: 'the skin is waxy' }) };
   });

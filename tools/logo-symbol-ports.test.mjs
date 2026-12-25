@@ -11,6 +11,7 @@ import { shapePicture, standInGuide, standInIdea } from
   './lib/logo-symbol-sample.mjs';
 import { config } from './lib/pre-make.mjs';
 import { config as loop, emptyReview } from './lib/gen-loop-testkit.mjs';
+import { had } from './lib/had-testkit.mjs';
 
 /** The loop's seats: the draft answers `draft`, the review adjusts
  * nothing. `calls` collects every ask. */
@@ -94,7 +95,7 @@ test('a lettering the judge does not clearly approve fails closed',
   async () => {
     const ask = (c) => (c.files?.length ? 'nice'
       : c.task.startsWith('Rule on') ? '{"proceed":false,"words":"no"}'
-      : c.task.startsWith('Say in one') ? 'I have it.'
+      : c.task.startsWith('Say whether') ? had('I have it.')
       : `{"choice":"${/^([a-z]+-\d+):/m.exec(c.task)[1]}",`
         + '"why":"it suits the name well"}');
     const got = await letterPort({ d: { ask: seats(ask, []),

@@ -134,10 +134,9 @@ export function judgingDoors(k) {
         view: () => j,
         redo: async (said) => {
           // an unreadable buyer is no reason to write again
-          if (!(j.read?.unread !== undefined && j.cold.length === 1)) {
-            // a director who refuses an unfaulted piece is mended to
-            await mend(j.cold.length || j.why.length ? j
-              : { ...j, cold: [said] }, tries++);
+          // a ruling, or a refusal with no fault named, goes to the writer
+          if (said || !(j.read?.unread !== undefined && j.cold.length === 1)) {
+            await mend(said ? { ...j, cold: [...j.cold, said] } : j, tries++);
           }
           j = await judge();
         } });
@@ -167,7 +166,12 @@ export function judgingDoors(k) {
         return readBy(talkSay(c, o), 'creative-director', words(),
           'stranger-buyer');
       },
-      again: async (said) => { await redo(said); return words(); },
+      again: async (said) => {
+        const faulted = view().why.length || view().cold.length;
+        await redo(faulted ? undefined : said);
+        return words();
+      },
+      act: async (order) => { await redo(order); return words(); },
       ...bossTalk(talkSay(c, o)) });
   };
   // the designer and the readers of a post read one rule prefix (4vc)

@@ -42,7 +42,9 @@ async function ruleOpenTalks(ask, talks, save) {
     if (t.ruler === undefined) talks[i] = rules.marketingTalkRaise(t).talk;
     await save();
     const done = await settle(talks, { id: t.id, channel: t.channel,
-      opener: t.asker, answerer: t.to, save, ...ruleAndHave(say) });
+      // no reading came, so no maker can act: the senior gets the ruling
+      opener: t.asker, answerer: t.to, save, act: null,
+      ...ruleAndHave(say) });
     ruled.push(...done.turns.filter((x) => x.kind === 'ruling')
       .map((x) => x.text));
   }

@@ -2,7 +2,7 @@
 // site-return and site-legal): each seat's own call, the ruling of the
 // manager above both, and the record on the order file.
 import { seatRepaired } from './site-seat.mjs';
-import { talkProblems } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK, talkProblems } from './talks.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const text = (v) => typeof v === 'string' && v.trim() !== '';
@@ -25,19 +25,17 @@ const shown = (t) => (t.turns ?? []).map((x) => `${x.by} (${x.kind}): ${
   x.text}`).join('\n');
 
 const RULE = 'Two seats of a UAE marketing agency did not agree after '
-  + 'three rounds. You are the manager above both: decide. Answer one JSON '
-  + 'object {"words"}: your ruling in a few lines.';
+  + 'three rounds. You are the manager above both: decide. ' + RULE_ASK;
 const HAVE = 'The manager above you has ruled on a talk you are part of. '
-  + 'Answer one JSON object {"words"}: one line, that you have it and '
-  + 'what you now do.';
+  + HAVE_ASK;
 
 /** `rule` and `have` of a talk, each by its own seat. */
 export const managerOf = (ctx, facts) => ({
   rule: async (t) => (await sayAs(ctx, facts, { role: t.ruler,
-    step: 'talk-rule', system: RULE, task: shown(t) }, ['words'])).words,
-  have: async (who, t) => (await sayAs(ctx, facts, { role: who,
+    step: 'talk-rule', system: RULE, task: shown(t) }, ['words'])),
+  have: (who, t) => sayAs(ctx, facts, { role: who,
     step: `talk-have-${who}`, system: HAVE, task: shown(t) },
-  ['words'])).words,
+  ['words']),
 });
 
 const verdictFaults = (items) => (a) => items.flatMap(({ id }) => {
