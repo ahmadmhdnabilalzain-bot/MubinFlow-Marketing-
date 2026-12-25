@@ -176,7 +176,8 @@ export async function arabicProbe(): Promise<Shown> {
   const held = await arabicRun([failing("a")]);
   const good = await arabicRun([failing("a"), PASS]);
   const up = await arabicRun([failing("a")], { ruler: seat(
-    "creative-director", "opus", ["The text stays held."]) });
+    "creative-director", "opus",
+    ['{"stands": false, "words": "The text stays held."}']) });
   return { block: [marketingTalkHeld(held.record.talks ?? []) ?? ""],
     confirmed: good.record.talks![0]!,
     third: up.record.talks![0]! };
