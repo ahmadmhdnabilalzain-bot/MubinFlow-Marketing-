@@ -689,6 +689,45 @@
     "packages/reader-panel/src/reader.ts",
     "packages/reader-panel/src/blind.ts"
    ]
+  },
+  {
+   "id": "lesson",
+   "road": "app",
+   "gate": "app",
+   "built": true,
+   "opener": "each agent that proposed the lesson",
+   "answerer": "the one that decides it",
+   "confirm": "the proposer: has the decision, or asks again",
+   "sites": [
+    "packages/marketing/src/marketing/services/toolhost-lesson.ts",
+    "packages/marketing/src/marketing/services/talks-s.ts"
+   ]
+  },
+  {
+   "id": "build-review",
+   "road": "app",
+   "gate": "app",
+   "built": true,
+   "opener": "the reviewer of the changed site",
+   "answerer": "the maker of the build",
+   "confirm": "the reviewer's pass of the change, after the maker's",
+   "sites": [
+    "packages/marketing/src/marketing/services/job-adjust.ts",
+    "packages/marketing/src/marketing/services/talks-s.ts"
+   ]
+  },
+  {
+   "id": "support",
+   "road": "app",
+   "gate": "app",
+   "built": true,
+   "opener": "the seat that passes the matter up",
+   "answerer": "the seat above",
+   "confirm": "the passing seat: has what was done, or asks again",
+   "sites": [
+    "packages/marketing/src/marketing/services/support-answer.ts",
+    "packages/marketing/src/marketing/services/talks-s.ts"
+   ]
   }
  ],
  "noTalk": [

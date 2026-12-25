@@ -8,6 +8,7 @@ import { marketingTalkHold } from "../../../src/marketing";
 import { CLIENT, m2aRig, runFor } from "./m2a-kit";
 import { answer, asked, call, close, done, talkOf, type Rig }
   from "./talk-kit";
+import { SHARE_S } from "./talk-kit-s";
 
 type Run = Awaited<ReturnType<typeof runFor>>;
 type Open = (r: Rig) => Promise<{ id: string; h: Run }>;
@@ -42,7 +43,8 @@ const escalated: Open = async (r) => {
   return { id: e.output.talk as string, h };
 };
 
-const PROBES: Record<string, ReturnType<typeof probe>> = {
+const PROBES: Record<string, () => Promise<unknown>> = {
+  ...SHARE_S,
   consult: probe(asked, "marketing-strategist"),
   escalation: probe(escalated, "creative-director"),
 };
