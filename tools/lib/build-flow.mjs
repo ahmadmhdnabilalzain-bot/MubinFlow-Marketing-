@@ -76,11 +76,13 @@ export class AnchorPool {
     return st.names.get(key);
   }
 
-  // Compact JSON with anchors and aliases.
-  text(v, st = this.state) {
+  // Compact JSON with anchors and aliases. Inside an anchored subtree
+  // nothing is anchored or aliased: aliases of aliases multiply, and the
+  // YAML reader refuses the file as a resource attack.
+  text(v, st = this.state, inside = false) {
     const key = sizeKey(v);
     let mark = '';
-    if (key !== null && this.repeats.has(key)) {
+    if (!inside && key !== null && this.repeats.has(key)) {
       if (st.defined.has(key)) {
         st.used.add(key);
         return `*${this.name(st, key)}`;
@@ -90,12 +92,13 @@ export class AnchorPool {
         mark = `&${this.name(st, key)} `;
       }
     }
+    const within = inside || mark !== '';
     if (Array.isArray(v)) {
-      return `${mark}[${v.map((x) => this.text(x, st)).join(',')}]`;
+      return `${mark}[${v.map((x) => this.text(x, st, within)).join(',')}]`;
     }
     if (v === null || typeof v !== 'object') return mark + scalar(v);
     return `${mark}{${Object.entries(v)
-      .map(([k, x]) => entry(k, this.text(x, st))).join(',')}}`;
+      .map(([k, x]) => entry(k, this.text(x, st, within))).join(',')}}`;
   }
 }
 

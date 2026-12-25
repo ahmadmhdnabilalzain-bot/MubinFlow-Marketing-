@@ -61,3 +61,19 @@ test('words that YAML would read as other types stay quoted', () => {
   const lines = flowLines('k:', new AnchorPool([value]).text(value), 2);
   assert.deepStrictEqual(parse(lines.join('\n')).k, value);
 });
+
+// parts that repeat inside parts that repeat: aliases of aliases multiply
+// and the reader refuses the file, so a written file must still parse
+test('nested repeats parse at the reader\'s own alias limit', () => {
+  const point = { type: 'object', description: LONG, properties: {
+    where: { type: 'string', description: LONG },
+    becomes: { type: 'string', description: LONG } } };
+  const points = { type: 'object', properties: {
+    a: point, b: point, c: point, d: point, e: point, f: point } };
+  const talk = { type: 'object', properties: {
+    x: points, y: points, z: points, w: points } };
+  const values = Array.from({ length: 8 }, () => ({ type: 'object',
+    properties: { m: talk, n: talk, o: talk } }));
+  const got = parse(written(values).join('\n'));
+  assert.deepEqual(got.tools.map((t) => t.input_schema), values);
+});
