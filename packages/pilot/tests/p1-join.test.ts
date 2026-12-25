@@ -89,7 +89,8 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
     expect(r.ok, r.message).toBe(true);
     const data = JSON.parse(r.output.dataText);
     expect(data.days).toHaveLength(28);
-    expect(r.output.cut).toBe(false);
+    // nothing is cut, so nothing says whether it was
+    expect(r.output).not.toHaveProperty("cut");
     expect(data.days[0].figures.reach).toBeGreaterThan(0);
   });
 

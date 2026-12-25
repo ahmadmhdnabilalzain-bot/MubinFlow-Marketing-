@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IsoDate, text } from "./primitives";
+import { IsoDate, text, said } from "./primitives";
 import {
   MarketingOwner, MarketingRef, marketingProse, marketingSection,
   marketingTable,
@@ -16,12 +16,12 @@ const Said = z.strictObject({
   round: z.union([z.literal(1), z.literal(2)]),
   by: MarketingAgentId,
   text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)),
+  ideas: z.array(said(1, MARKETING_MEETING_IDEA_CHARS)),
 });
 
 const Action = z.strictObject({
   owner: MarketingOwner,
-  what: text(1, 300),
+  what: said(1, 300),
   due: IsoDate,
   ref: MarketingRef.optional(),
   /** The id of the task the host made for the action. */
@@ -30,7 +30,7 @@ const Action = z.strictObject({
 
 const Dissent = z.strictObject({
   attendee: MarketingAgentId,
-  why: text(1, 300),
+  why: said(1, 300),
 });
 
 /** The body of the notes of an internal meeting, one key per section. */
@@ -44,7 +44,7 @@ export const MarketingMeetingNotesBody = z.strictObject({
     rounds: z.union([z.literal(1), z.literal(2)]),
   }),
   contributions: marketingTable(Said),
-  decisions: z.array(text(1, 300)),
+  decisions: z.array(said(1, 300)),
   actions: marketingTable(Action),
   dissent: marketingTable(Dissent),
 }).superRefine((b, ctx) => {

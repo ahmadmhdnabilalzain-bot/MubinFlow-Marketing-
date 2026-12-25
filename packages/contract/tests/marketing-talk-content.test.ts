@@ -4,7 +4,8 @@ import { marketingAskOf, marketingFullAsk, marketingHoles, marketingShapeOf }
   from "../src/marketing-talk-content";
 
 const full = { piece: "p", why: "w", facts: "f", keep: "k", done: "d",
-  sides: "s", decision: "x", reason: "r", each: "e", falls: "None: nothing" };
+  sides: "s", changes: "None: it stands", decision: "x", reason: "r",
+  each: "e", falls: "None: nothing" };
 
 describe("a message holds its points", () => {
   it("asks every point of every kind, from the one list", () => {
@@ -30,6 +31,12 @@ describe("a message holds its points", () => {
     expect(marketingHoles("change", { ...full, changes: [] }).at(-1))
       .toContain("one by one");
   });
+  it("holds each change of a decision to its five points", () => {
+    const holes = marketingHoles("decision",
+      { ...full, changes: [{ where: "w" }] });
+    expect(holes).toHaveLength(4);
+    expect(holes[0]).toContain("(entry 1)");
+  });
   it("asks until whole, and after three gives no message", async () => {
     const seen: string[] = [];
     const got = await marketingFullAsk(async (t) => { seen.push(t);
@@ -38,7 +45,7 @@ describe("a message holds its points", () => {
     expect(got.message).toEqual(full);
     expect(seen[1]).toContain("Sent back.");
     const never = await marketingFullAsk(async () => "no", "decision", "x");
-    expect([never.message, never.holes.length]).toEqual([undefined, 10]);
+    expect([never.message, never.holes.length]).toEqual([undefined, 11]);
   });
   it("refuses a kind the list does not have", () => {
     expect(() => marketingAskOf("memo")).toThrow(/memo/);

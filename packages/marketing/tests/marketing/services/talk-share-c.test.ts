@@ -61,6 +61,24 @@ describe("meeting decisions: each attendee confirms", () => {
       why: "I prefer the first route." }]);
   });
 
+  it("records a dissent of two lines whole", async () => {
+    const r = await rig();
+    const id = await proposed(r);
+    const t = (await talksOf(r, "meeting-decisions")).find((x) =>
+      x.asker === "copywriter")!;
+    const two = "I prefer the first route.\nIt fits the deadline.";
+    const d = await close((await moveOf(r, t.id, "copywriter")).host,
+      t.id, false, two);
+    expect(d.ok, d.message).toBe(true);
+    expect((await answer(r, t.id, "creative-director", "No.\nWhy."))
+      .ok).toBe(true);
+    await confirmDecisions(r, id);
+    const m = await meetingOf(r, id);
+    expect(m.state).toBe("closed");
+    expect(m.closed?.dissent).toEqual([{ attendee: "copywriter",
+      why: two }]);
+  });
+
   it("goes up after three rounds, ends on the ruling", async () => {
     const r = await rig();
     await proposed(r);
