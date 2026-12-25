@@ -16,7 +16,7 @@ import { giveAdFiles } from
   "../../packages/host-prod/tests/ads-files-kit";
 import { payAndStart, signUp, type World } from "./world";
 
-export const FORM = { platforms: [{ platform: "meta", adAccount: null }],
+export const FORM = { platforms: [{ platform: "meta", adAccount: "1001" }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english",
     "emirati-arabic"], monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
