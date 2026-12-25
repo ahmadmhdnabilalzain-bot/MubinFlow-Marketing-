@@ -17,10 +17,7 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
     && t.artifact === "consult" && t.state !== "done");
   if (!tasks.ok) return [];
   const mine = new Map(tasks.records.map((t) => [t.record.id, t.record]));
-  const waits = (c: (typeof l.records)[number]["record"]) =>
-    c.turns === undefined && c.state === "open" ? [c.to]
-      : marketingTalkWaits(c);
-  return l.records.flatMap((c) => waits(c.record).flatMap(
+  return l.records.flatMap((c) => marketingTalkWaits(c.record).flatMap(
     (who) => {
       const task = mine.get(who === c.record.asker ? c.record.askerTask
         : c.record.consultTask);

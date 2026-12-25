@@ -67,7 +67,7 @@ async function park(store: MarketingStore, task: MarketingTask):
 }
 
 const ruledYet = (t: MarketingTalk) =>
-  (t.turns ?? []).some((x) => x.kind === "ruling");
+  t.turns.some((x) => x.kind === "ruling");
 
 /** The talks not confirmed that hold this order, as a sentence that
  * refuses delivery, or null. A talk that tells no order holds every

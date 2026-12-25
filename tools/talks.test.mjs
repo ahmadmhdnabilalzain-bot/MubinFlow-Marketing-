@@ -98,3 +98,10 @@ test('a move not yet made keeps the talk, saved and holding', async () => {
   assert.equal(talks.length, 1);
   assert.notEqual(talks[0].state, 'confirmed');
 });
+
+test('a record with no talks at all is a problem, not a pass', () => {
+  for (const none of [undefined, null]) {
+    assert.match(talkProblems(none)[0], /no talks on the record/);
+  }
+  assert.deepEqual(talkProblems([]), []);
+});

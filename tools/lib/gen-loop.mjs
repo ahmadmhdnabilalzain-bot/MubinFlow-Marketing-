@@ -207,6 +207,7 @@ export async function generate(job, ports) {
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
     draftModel: models.draft,
     reviewModel: models.review, steps: [], calls: [], adjustments: [],
+    talks: [],
     status: "open" };
   const ctx = { job, cfg, ports, models, pool, record, media, prompt: {} };
   const draft = await draftStep(ctx, media);
