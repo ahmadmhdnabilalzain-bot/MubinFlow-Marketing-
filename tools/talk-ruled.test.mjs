@@ -17,7 +17,8 @@ const IDS = JSON.parse(fs.readFileSync(path.join(ROOT,
   .map((r) => r.id);
 // cases for ruled talks that no channel probe goes through
 const CASES = ['approval-seats', 'arabic-gate', 'hand-over', 'talk-shelf',
-  'carried', 'brief-arabic', 'preview'].map((n) => `ruled-${n}`);
+  'carried', 'brief-arabic', 'preview', 'field-repair', 'ideas',
+  'used'].map((n) => `ruled-${n}`);
 
 const run = (id, mode) => new Promise((done) => execFile(process.execPath,
   ['--import', 'tsx', RUN, id], { cwd: ROOT, timeout: 120000,
