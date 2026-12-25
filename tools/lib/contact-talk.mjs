@@ -11,7 +11,7 @@
 import { RULE_FORM } from './judge-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
-import { verdictOf } from './talk-say.mjs';
+import { holds, verdictOf } from './talk-say.mjs';
 import { mendTalk, upSeats } from './talk-seats.mjs';
 import { HAVE_ASK, LATER, RULE_ASK, settle, unsettled }
   from './talks.mjs';
@@ -86,9 +86,9 @@ export async function closeFindings({ file, say }, stamp, pages) {
       read: async (t) => verdictOf(await say(SPECIALIST, 'contact-confirm',
         'You named these faults. Read the mended pages and say whether '
         + `each is put right. ${DATA} Answer one JSON object only: `
-        + '{"settled":true|false,"words":"one line: what you accept, or '
-        + `what is still open"}.\n\n${turnsOf(t)}\n\n${
-          JSON.stringify(pages)}`)),
+        + '{"settled":true|false,"words":"what you accept, or what is '
+        + `still open"}. ${holds('approval', 'change')}\n\n${turnsOf(t)}`
+        + `\n\n${JSON.stringify(pages)}`)),
       // a ruling against stops the work: the fault stays open
       ...above(say), act: null }));
   }
