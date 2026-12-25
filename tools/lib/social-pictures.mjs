@@ -177,8 +177,12 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
   }
 }
 
-const failed = (e) => ({ ok: false, why: String(e?.message ?? e),
-  ...(e?.underAge ? { underAge: true } : {}) });
+/** Why no picture came. A held run is thrown on: no stand-in covers it. */
+const failed = (e) => {
+  if (e?.held) throw e;
+  return { ok: false, why: String(e?.message ?? e),
+    ...(e?.underAge ? { underAge: true } : {}) };
+};
 
 async function adultPicture({ job, dir, d, bytes }) {
   const { ageOf } = await import('./people-verdict.mjs');

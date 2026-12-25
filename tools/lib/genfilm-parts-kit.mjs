@@ -23,10 +23,11 @@ export function textList(tmpDir, over = {}) {
 }
 
 export function partsDoors(log, { list, picture, judge, verdict, scene,
-  price = 0.1 } = {}) {
+  price = 0.1, talk } = {}) {
   const note = (name, arg) => log.push({ name, arg });
   return {
     price,
+    ...(talk && { talk }),
     async write(task) {
       note('write', task);
       const got = typeof list === 'function' ? list(task) : list;

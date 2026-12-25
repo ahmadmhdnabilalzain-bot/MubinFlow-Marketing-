@@ -107,8 +107,8 @@ export function seniorSeam(k) {
         }
       };
       const r = await approve({ artifact: 'copy-deliverable', matrix,
-        agents: names, ask, rework, secondRead: k.secondRead, body: cur,
-        talks, save,
+        agents: names, ask, rework, work: () => cur,
+        secondRead: k.secondRead, body: cur, talks, save,
         brief: JSON.stringify(b), job: jobOf(o), root: k.root });
       if (r.why) return { ok: false, reasons: [r.why] };
       if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];
