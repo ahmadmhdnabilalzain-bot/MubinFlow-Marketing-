@@ -1,4 +1,4 @@
-base b5b184f93f (claude/w-closed-loop); git apply --index; tree f5862a7beba3e54a844dd0891bb2c6437413c5af
+base 418024bb16 (claude/w-closed-loop); git apply --index; tree 3e90a680921d8d668f2852435cbd6b0f0c8a7572
 
 diff --git a/tools/card-meaning.test.mjs b/tools/card-meaning.test.mjs
 index deb9600865..807e17255b 100644
@@ -980,10 +980,10 @@ index 0000000000..8507e99818
 +  assert.deepEqual(got, [{ id: 'a', headline: `try ${n}` }]);
 +});
 diff --git a/tools/talk-act-null.test.mjs b/tools/talk-act-null.test.mjs
-index dc99158bc0..9269d3b3bc 100644
+index 3c4451316f..6b111b4ff6 100644
 --- a/tools/talk-act-null.test.mjs
 +++ b/tools/talk-act-null.test.mjs
-@@ -21,27 +21,21 @@ const stops = (rows) => {
+@@ -21,29 +21,23 @@ const stops = (rows) => {
  };
  
  const SETS = {
@@ -996,6 +996,8 @@ index dc99158bc0..9269d3b3bc 100644
 -    /talk\.stands \? narrow : \[\]/],
 -  'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
 -  'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
+   // no run is left: the ruled document is held
+   'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(done\)\) why/],
 -  'lib/picture-talk.mjs': ['lib/picture-talk.mjs', /talk\.stands === false/],
  };
  /** Those on the seats of judge-talk.mjs. A caller that passes no rework
@@ -1042,3 +1044,127 @@ index 45d7cb5963..ccb2e841ca 100644
      } else if (task.startsWith('Rule on this talk')) {
        text = ruled('the step is made without it.', false);
      }
+diff --git a/tools/talk-probes/plant-run.mjs b/tools/talk-probes/plant-run.mjs
+new file mode 100644
+index 0000000000..e88739df48
+--- /dev/null
++++ b/tools/talk-probes/plant-run.mjs
+@@ -0,0 +1,20 @@
++// One channel's probe under a planted ruling, in a process of its own.
++// Prints one line: PLANT {ruled, reached, files, talk, error}.
++import 'tsx';
++import { seen } from './plant.mjs';
++
++const [id] = process.argv.slice(2);
++let talk;
++let error;
++try {
++  const probe = (await import(`./${id}.mjs`)).default;
++  talk = (await probe()).third;
++} catch (e) {
++  error = `${e.name}: ${e.message}`.slice(0, 300);
++}
++process.stdout.write(`PLANT ${JSON.stringify({ ruled: seen.ruled,
++  reached: seen.reached,
++  fresh: seen.fresh, files: [...seen.files], at: [...seen.at], error,
++  talk: talk && { stands: talk.stands, acted: talk.acted,
++    state: talk.state } })}\n`);
++process.exit(0);
+diff --git a/tools/talk-probes/plant.mjs b/tools/talk-probes/plant.mjs
+new file mode 100644
+index 0000000000..a1ba7a5e38
+--- /dev/null
++++ b/tools/talk-probes/plant.mjs
+@@ -0,0 +1,92 @@
++// A planted ruling (tools/talk-ruled.test.mjs). Under TALK_PLANT every
++// ruling a stand-in gives says the work does not stand, in words no code
++// holds. What the stand-ins are asked after it shows whether the maker was
++// handed those words. TALK_PLANT=same makes each stand-in then give what it
++// gave before: a maker that changes nothing.
++export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
++export const seen = { ruled: 0, reached: 0, fresh: 0, files: new Set(),
++  at: new Set() };
++
++// a ruling's call site is many awaits down
++Error.stackTraceLimit = 80;
++const mode = () => process.env.TALK_PLANT;
++const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
++const textOf = (v) => (typeof v === 'string' ? v : v?.text);
++const args = (a) => { try { return JSON.stringify(a) ?? ''; } catch {
++  return ''; } };
++const callers = () => [...new Error().stack.matchAll(
++  /\/(tools\/(?!talk-probes)[\w./-]+?\.mjs):(\d+)/g)]
++  .map((m) => ({ file: m[1], at: `${m[1]}:${m[2]}` }));
++
++// `proceed` is how a ruling says the same where it has no `stands`
++/** The stand-in's reply, with a ruling turned against the work. */
++function turned(out, files) {
++  const said = json(textOf(out)) ?? (typeof out === 'object' ? out : null);
++  const flag = ['stands', 'proceed'].find((k) => typeof said?.[k]
++    === 'boolean');
++  if (!flag) return out;
++  seen.ruled += 1;
++  files.forEach((f) => {
++    seen.files.add(f.file);
++    seen.at.add(f.at);
++  });
++  const mine = { ...said, [flag]: false, words: MARK };
++  if (typeof out === 'string') return JSON.stringify(mine);
++  return 'text' in out ? { ...out, text: JSON.stringify(mine) } : mine;
++}
++
++/** Who was asked: a role named first, else what the call says of its
++ * seat; `loose` leaves out the step, which a mend may name anew. */
++const keys = ([q]) => {
++  if (typeof q === 'string') return { exact: q, loose: q };
++  const who = [q?.agent ?? q?.seat ?? q?.role, q?.model, q?.system
++    ?.slice(0, 300)];
++  return { exact: JSON.stringify([...who, q?.step, q?.channel]),
++    loose: JSON.stringify(who) };
++};
++
++/** A session's seat speaks by `emit`, not by what the call returns: each
++ * message goes through `out` as a reply does. */
++function heard(a, out, said) {
++  const [q, ...rest] = a;
++  if (typeof q?.emit !== 'function') return a;
++  const emit = (e) => {
++    if (e?.kind !== 'message') return q.emit(e);
++    said.message = true;
++    return q.emit({ ...e, text: out(e.text) });
++  };
++  return [{ ...q, emit }, ...rest];
++}
++
++/** `fn` under the plant; itself where nothing is planted. Under `same`
++ * each seat gives its own last work from before the ruling again, never a
++ * ruling and never another seat's words. */
++export function plant(fn) {
++  if (!mode()) return fn;
++  const work = new Map();
++  return (...a) => {
++    const files = callers();
++    const after = seen.ruled > 0;
++    const given = args(a);
++    const { exact, loose } = keys(a);
++    const out = (v) => {
++      const have = typeof json(textOf(v))?.confirmed === 'boolean';
++      const made = turned(v, files);
++      if (made !== v || have) return made;
++      if (!after) {
++        work.set(exact, v).set(loose, v);
++        return v;
++      }
++      if (given.includes(MARK)) seen.reached += 1;
++      if (mode() !== 'same') return v;
++      const had = work.has(exact) ? exact : loose;
++      if (!work.has(had)) seen.fresh += 1;
++      return work.has(had) ? work.get(had) : v;
++    };
++    const said = {};
++    const r = fn(...heard(a, out, said));
++    // what a session said was judged as it was said
++    const done = (v) => (said.message ? v : out(v));
++    return typeof r?.then === 'function' ? r.then(done) : done(r);
++  };
++}
