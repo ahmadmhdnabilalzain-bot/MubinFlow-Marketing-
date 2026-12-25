@@ -63,6 +63,10 @@ it("an unfiled ads form is mended on the ads form", () => {
     .toBe("/start/ads?order=o%201");
 });
 
+it("with no service named the link is the chat that asks which", () => {
+  expect(payMend("list-not-complete", "", "o")).toBe("/client/chat");
+});
+
 describe("answers still owed show the line and a working link", () => {
   it.each(["website", "logo-identity", "organic-social",
     "search-optimisation", "paid-social"])("%s", async (service) => {
