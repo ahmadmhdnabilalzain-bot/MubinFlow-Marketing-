@@ -141,5 +141,10 @@
   {
     "file": "tools/lib/social-film-script.mjs",
     "line": "again: (asks) => mended({ ...a, door },",
-    "reason": "Returns the writer's script, or an event: no speech." }
+    "reason": "Returns the writer's script, or an event: no speech." },
+  {
+    "file": "tools/lib/made-talk.mjs",
+    "line": "about: faults.map((f) => f.what).join('; '), read, again,",
+    "reason":
+      "again files the maker's own reply; its literals are the task sent" }
 ]
