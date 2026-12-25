@@ -100,11 +100,12 @@ test('4pf: a reference outside the order\'s sector is refused', () => {
     /\(none given\)/);
 });
 
-test('4pf: the owner\'s films and other videos are not references', () => {
+test('4pf: the owner\'s films pass, not a file outside the clone',
+  () => {
   const own = path.join(clone, OWN_FILMS, 'videos/x.mp4');
   assert.equal(refusal([own], undefined, { raw, refDir: clone }), null);
-  assert.equal(refusal(['/elsewhere/client.mp4'], undefined,
-    { raw, refDir: clone }), null);
+  assert.match(refusal(['/elsewhere/client.mp4'], undefined,
+    { raw, refDir: clone }), /outside the reference clone/);
 });
 
 test('4pf: the tool takes --sector with no video', () => {

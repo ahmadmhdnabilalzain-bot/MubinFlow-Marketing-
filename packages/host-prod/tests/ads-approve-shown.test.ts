@@ -1,6 +1,8 @@
 // An approval covers the ad the page showed, and no other (LEDGER 4un).
 // The real door, the real preview records and the real order machine;
 // only the platforms and the writer of words are stand-ins.
+import { signingMaker } from
+  "../../worker-service/tests/ads-sign-kit";
 import { describe, expect, it } from "vitest";
 import {
   ADS_ORDER_STATE, adsPreviewOver, type AdsState, type CreativeMaker,
@@ -20,7 +22,8 @@ const words: CreativeMaker = async (_c, _o, plan, change) =>
 async function world() {
   const r = rig();
   let clock = at(0);
-  r.ports.preview = adsPreviewOver(r.e as never, words, () => clock);
+  r.ports.preview = adsPreviewOver(r.e as never,
+    signingMaker(r.records, words), () => clock);
   r.st.linked = [own("meta"), own("tiktok")];
   const tick = async (h: number) => { clock = at(h); await r.tick(clock); };
   await r.pay();

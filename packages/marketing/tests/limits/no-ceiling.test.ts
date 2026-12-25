@@ -194,6 +194,27 @@ const MAX_ROWS: [string, string[]][] = [
   ]],
 ];
 
+/** A ceiling named HELD: what a record was said to hold. */
+const HELD = /^(?:export )?const (\w*_HELD|HELD) *= *\d/gm;
+const HELD_ROWS: [string, string[]][] = [
+  ["the task note's ceiling: being removed by its own unit", [
+    "packages/marketing/src/marketing/services/"
+      + "orchestrator-todo.ts:OWN_HELD",
+    "packages/marketing/src/marketing/services/"
+      + "orchestrator-todo.ts:TODO_HELD",
+  ]],
+  ["split or listed past it, all kept and said", [
+    "packages/marketing/src/marketing/services/intake-chat.ts:SUMMARY_HELD",
+    "packages/marketing/src/marketing/services/intake-parts.ts:PARTS_HELD",
+  ]],
+  ["a count of files, fields, claims or pages: not yet ruled", [
+    "packages/marketing/src/marketing/services/intake-chat.ts:UPLOADS_HELD",
+    "packages/marketing/src/marketing/services/intake-file.ts:FIELDS_HELD",
+    "packages/marketing/src/marketing/services/intake-parts.ts:CLAIMS_HELD",
+    "packages/marketing/src/marketing/services/intake-file.ts:PAGE_HELD",
+  ]],
+];
+
 const listed = (rows: [string, string[]][]) =>
   rows.flatMap(([, ids]) => ids).sort();
 const read = (n: string) => readFileSync(join(ROOT, n), "utf8");
@@ -216,6 +237,11 @@ describe("the ceiling rules see one", () => {
     const found = FILES.filter((n) => HANDLED.test(n)).flatMap((n) =>
       [...read(n).matchAll(LENGTH)].map((m) => `${n}:${m[1]}`));
     expect(found.sort()).toEqual(listed(LENGTH_ROWS));
+  });
+  it("lists every HELD ceiling", () => {
+    const found = FILES.filter((n) => HANDLED.test(n)).flatMap((n) =>
+      [...read(n).matchAll(HELD)].map((m) => `${n}:${m[1]}`));
+    expect(found.sort()).toEqual(listed(HELD_ROWS));
   });
   it("lists every other MAX ceiling", () => {
     const found = FILES.filter((n) => HANDLED.test(n)).flatMap((n) =>

@@ -128,6 +128,7 @@
    "answerer": "the maker",
    "confirm": "the signer: each reason settled or not",
    "sites": [
+    "packages/worker-service/src/ads-signature.ts",
     "packages/marketing/src/marketing/services/revisions.ts",
     "packages/marketing/src/marketing/services/talks-b.ts",
     "packages/marketing/src/marketing/services/toolhost-docs.ts"

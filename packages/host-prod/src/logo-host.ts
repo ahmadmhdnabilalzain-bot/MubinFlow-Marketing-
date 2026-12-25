@@ -2,6 +2,8 @@
 // folder under the jobs root, is given the fact sheet from the client's
 // intake and the rivals they uploaded, and publishes into the host's
 // records, where the client's screen reads it.
+import { marketingExamplesBlock, type MarketingExample }
+  from "@payroll/contract";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { marketingChatKey, marketingClientLine }
@@ -18,7 +20,7 @@ const lib = (f: string) => import(pathToFileURL(path.resolve(
 type Chat = { floor?: Record<string, { value: string }>; sector?: string;
   confirmedAt?: string; deliverables?: { list: string[];
     confirmedSha256?: string }; uploads?: { name: string; ref: string;
-    field?: string }[] };
+    field?: string }[]; benchmarks?: MarketingExample[] };
 
 /** The client's own answers on their thread, by the fact asked. */
 export type Given = { fact: string; text: string }[];
@@ -64,7 +66,10 @@ export async function sheetOfIntake(h: ProdHost, client: string,
       }
       return { name: u.name, bytes: got.bytes };
     }));
-  return { ...made, rivals };
+  // the examples they like travel with the design brief (5dv)
+  return { ...made, rivals, brief: { ...made.brief,
+    ...(st.benchmarks ? { clientExamples:
+      marketingExamplesBlock(st.benchmarks) } : {}) } };
 }
 
 /** Asks the client, on their message thread, for the next fact the kit

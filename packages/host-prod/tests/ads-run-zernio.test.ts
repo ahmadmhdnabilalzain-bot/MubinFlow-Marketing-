@@ -2,6 +2,8 @@
 // an approved plan, the launch, a daily read in dirhams, and a pause
 // after three dear days; no start without the approved plan id; no
 // reach into another order's campaign. No real ad account is touched.
+import { signingMaker } from
+  "../../worker-service/tests/ads-sign-kit";
 import { describe, expect, it, vi } from "vitest";
 import { createZernio, fakeZernio } from "@payroll/marketing-connect-zernio";
 import {
@@ -49,9 +51,10 @@ async function world(maySpend = true) {
       username: "bakery", owned: true, adAccountId: "z1" }],
       connectUrl: async () => "u" },
     writers: { meta: writer },
-    creatives: async (_c, _o, plan) => plan.platforms.map((p) => ({
-      id: `cr-${p.platform}`, platform: p.platform,
-      text: { en: "Fresh bread", ar: "خبز" } })),
+    creatives: signingMaker(pgRecords(h.db, h.time.iso),
+      async (_c, _o, plan) => plan.platforms.map((p) => ({
+        id: `cr-${p.platform}`, platform: p.platform,
+        text: { en: "Fresh bread", ar: "خبز" } }))),
     maySpend: async () => maySpend ? { ok: true }
       : { ok: false, reason: "unpaid" } });
   const rec = pgRecords(h.db, h.time.iso);

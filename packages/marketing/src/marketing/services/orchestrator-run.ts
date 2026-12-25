@@ -91,17 +91,25 @@ async function waitsForColleague(p: Ports, client: string, id: string) {
 }
 
 /** The talk is still this seat's to move: queued again, or, its turns
- * used up, held and told. */
+ * used up, the manager is called in. Only where nobody is left above to
+ * call does the task wait, told. */
 async function askAgain(p: Ports, task: MarketingTask) {
+  const set = (state: MarketingTask["state"],
+    why?: Parameters<typeof marketingSetTask>[4]) =>
+    marketingSetTask(p.store, task.client, task.id, state, why);
   if (!(await marketingTalkTurns(p.store, task)).spent) {
-    await marketingSetTask(p.store, task.client, task.id, "queued");
+    await set("queued");
+    return;
+  }
+  await marketingTellUnclosed(p, task.client, task.id);
+  if ((await marketingTalksOwed(p.store, task)).length === 0) {
+    // the carrier of the talk has nothing left to do
+    if (marketingTalkTask(task)) await set("done");
     return;
   }
   const now = await p.clock.now();
-  await marketingSetTask(p.store, task.client, task.id, "blocked", {
-    reason: "no-progress", note: "a talk is still open",
+  await set("blocked", { reason: "no-progress", note: "a talk is still open",
     at: now.ok ? now.instant : "1970-01-01T00:00:00.000Z" });
-  await marketingTellUnclosed(p, task.client, task.id);
 }
 
 async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,

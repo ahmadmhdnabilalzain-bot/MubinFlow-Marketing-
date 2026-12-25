@@ -129,6 +129,7 @@ export * from "./marketing-dossier-read";
 export * from "./marketing-dossier-words";
 export * from "./marketing-entry";
 export * from "./marketing-envelope";
+export * from "./marketing-examples";
 export * from "./marketing-expert-decides";
 export * from "./marketing-fields";
 export * from "./marketing-fields-b2";

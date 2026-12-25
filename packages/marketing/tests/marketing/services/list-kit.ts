@@ -12,7 +12,7 @@ export async function giveList(store: MarketingStore, client: string,
   unsaid: string[] = []) {
   const st: any = { client, order, service, status: "confirmed",
     scenario: null, turns: [], floor: {}, benchmarks: [],
-    directionPicked: "plain", brief: {}, briefVersion: 1, uploads: [],
+    brief: {}, briefVersion: 1, uploads: [],
     assetsMissing: { copy: false, photos: false, logo: false },
     deliverables: { list: ["x"], sha256: HASH, confirmedSha256: HASH,
       confirmedAt: AT }, study: null, ready: true, confirmedAt: AT,

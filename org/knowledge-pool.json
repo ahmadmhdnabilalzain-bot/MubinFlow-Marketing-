@@ -684,7 +684,7 @@
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770588
+   "bytes": 9770637
   },
   "seo-geo/craft": {
    "files": 885,
@@ -692,7 +692,7 @@
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9855041
+   "bytes": 9855090
   },
   "pictures-and-video/craft": {
    "files": 1423,
@@ -34104,9 +34104,9 @@
     "adapter.md": [
      "The product's adapter",
      "Verified: 2026-12-25 (against packages/public-p...",
-     "b69f108292d37df5",
+     "d8029fb90989c8ae",
      "craft",
-     6866
+     6915
     ],
     "bulk-and-pagination.md": [
      "Bulk and pagination",

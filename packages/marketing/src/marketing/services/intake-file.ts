@@ -59,7 +59,6 @@ const FIELDS = new Set(["name_en", "name_ar", "number", "authority",
  * contract's ceilings), and the page a field may name. The rest stay in the
  * paper's kept text. */
 const FIELDS_HELD = 80;
-const VALUE_HELD = 300;
 const PAGE_HELD = 500;
 type Fields = { fields: MarketingReadFieldFound[]; over: string[] };
 
@@ -76,8 +75,7 @@ function wellFormed(v: unknown): Fields {
       || !Number.isInteger(x.page) || x.page < 1) continue;
     const value = marketingIntakeClean(x.value).trim();
     if (value === "" || marketingLooksLikeCardNumber(value)) continue;
-    if (out.length >= FIELDS_HELD || value.length > VALUE_HELD
-      || x.page > PAGE_HELD) {
+    if (out.length >= FIELDS_HELD || x.page > PAGE_HELD) {
       over.push(`${x.field} (page ${x.page}): ${value}`);
     } else {
       out.push({ field: x.field as MarketingReadFieldFound["field"],

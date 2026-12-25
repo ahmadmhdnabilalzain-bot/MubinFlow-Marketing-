@@ -1,6 +1,7 @@
 // The ads preflight: before spend, blind readers rank the ads. Ranking
 // is advice, never a promise; the reader is the reader panel's own
 // `blindCheck`, answered by a recorded stand-in session (4sm).
+import { yesSigner } from "./ads-sign-kit";
 import { describe, expect, it } from "vitest";
 import type { Ask } from "../../reader-panel/src/ask";
 import { blindCheck } from "../../reader-panel/src/blind";
@@ -144,7 +145,7 @@ function door(o: Parameters<typeof rig>[0] = {}) {
     return change?.old.id === "b" ? [{ ...A, id: "b" }] : [D, B, A];
   };
   const preview = adsPreviewOver(r.e as never, preflightMaker(
-    r.e as never, inner, readWith(s), () => START), () => START);
+    r.e as never, inner, readWith(s), yesSigner, () => START), () => START);
   return { r, s, preview, made: () => made };
 }
 

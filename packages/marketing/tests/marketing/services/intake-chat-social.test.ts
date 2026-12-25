@@ -16,7 +16,7 @@ import {
   type MarketingSocialTurn,
 } from "../../../src/marketing/services/intake-chat-social";
 import { t9Rig } from "./t9-kit";
-import { allOf, scripted, type Script, YES } from "./intake-chat-kit";
+import { allOf, scripted, type Script, YES, STORY } from "./intake-chat-kit";
 
 const CLIENT = "demo-bakery";
 const REF = `${CLIENT}/organic-social`;
@@ -61,7 +61,7 @@ async function rig(steps: Script[]) {
   const base = marketingIntakeChat({ ports: r.ports, agent: s.agent,
     reviewer: async () => YES, social: form.port });
   const chat = { ...base, reply: (w: string) =>
-    base.reply(REF, `${w} ${LIKE}`) };
+    base.reply(REF, `${w} ${LIKE} ${STORY}`) };
   return { chat, form, seen: s.seen, base };
 }
 const at = (seen: MarketingIntakeAgentInput[], n: number) => seen[n]!;

@@ -49,7 +49,7 @@ describe("the agent of a service", () => {
       expect(fields).toContain("cadence");
       expect(fields).not.toContain("enquiries");
       expect(Object.keys(props)).toEqual(expect.arrayContaining([
-        "benchmarks", "directionPick", "assets", "deliverables"]));
+        "benchmarks", "assets", "deliverables"]));
       expect(r.first).toMatch(/"questionSet"/);
       expect(r.first).toMatch(/Social media content creation/);
       expect(r.first).toMatch(/"answered": true/);
@@ -78,7 +78,7 @@ describe("the rules", () => {
     () => {
       const t = stagedChatRules("website");
       expect(t).toMatch(/stage order/);
-      expect(t).toMatch(/directionPick/);
+      expect(t).toMatch(/never a must/);
       expect(t).toMatch(/placeholder/);
       expect(t).toMatch(/read-back comes last/);
       expect(t).toMatch(/whether the client has a website/);
@@ -121,7 +121,7 @@ describe("the rules", () => {
         gaps: [] }) });
     await rv({ service: "logo-identity", scenario: "new", floor: {},
       brief: { A: "b" }, study: null, uploads: [], benchmarks: [],
-      directionPicked: undefined, assetsMissing: undefined,
+      assetsMissing: undefined,
       deliverables: ["a logo"] });
     expect(seen[0]!.system).toMatch(/Logo and identity/);
   });
@@ -130,6 +130,6 @@ describe("the rules", () => {
     const q = d.stages[0]!.questions;
     expect(q.find((x) => x.id === "contact")!.answered).toBe(true);
     expect(q.find((x) => x.id === "offer")!.answered).toBe(false);
-    expect(d.directions).toHaveLength(3);
+    expect(d).not.toHaveProperty("directions");
   });
 });

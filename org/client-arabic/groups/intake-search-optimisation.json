@@ -20,12 +20,6 @@
    "competitors? Name them if you can."
   ],
   "stage.taste-references": "Taste and references",
-  "q.references": [
-   "Name two or three sites that rank or get cited well in ",
-   "your field, or that you admire, and tell me what you like ",
-   "about each. No sites in mind? Say: show me three ",
-   "directions."
-  ],
   "q.feel": "Which route should we lean on first?",
   "q.feel.c0": "local visibility: maps, reviews and area pages",
   "q.feel.c1": "authority guides and direct answers",
@@ -45,17 +39,7 @@
   ],
   "stage.technical-launch": "Technical and launch",
   "q.launch": "By what date should the work begin?",
-  "stage.local-details": "Local details",
-  "dir.local-visibility-first": [
-   "Local visibility first: maps, reviews and area pages."
-  ],
-  "dir.authority-and-answers": [
-   "Authority and answers: guides that search and smart ",
-   "assistants cite."
-  ],
-  "dir.service-pages-first": [
-   "Service pages first: fix the pages that earn the enquiry."
-  ]
+  "stage.local-details": "Local details"
  },
  "ar": {
   "name": "SEO وGEO وAEO وAIO وSXO",
@@ -77,11 +61,6 @@
    "اذكرهما إن أمكن."
   ],
   "stage.taste-references": "الذوق والمراجع",
-  "q.references": [
-   "اذكر موقعين أو ثلاثة تحتل مراتب جيدة أو يُستشهد بها في ",
-   "مجالك أو تعجبك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ",
-   "ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
-  ],
   "q.feel": "أي مسار نعتمد عليه أولًا؟",
   "q.feel.c0": [
    "الظهور المحلي: الخرائط والتقييمات وصفحات المناطق"
@@ -103,16 +82,6 @@
   ],
   "stage.technical-launch": "الجوانب التقنية والإطلاق",
   "q.launch": "في أي تاريخ يجب أن يبدأ العمل؟",
-  "stage.local-details": "التفاصيل المحلية",
-  "dir.local-visibility-first": [
-   "الظهور المحلي أولًا: الخرائط والتقييمات وصفحات المناطق."
-  ],
-  "dir.authority-and-answers": [
-   "الموثوقية والإجابات: أدلة تستشهد بها محركات البحث ",
-   "والمساعدات الذكية."
-  ],
-  "dir.service-pages-first": [
-   "صفحات الخدمات أولًا: نحسّن الصفحات التي تجلب الاستفسارات."
-  ]
+  "stage.local-details": "التفاصيل المحلية"
  }
 }

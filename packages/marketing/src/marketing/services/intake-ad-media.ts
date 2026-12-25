@@ -8,7 +8,7 @@ import type { MarketingIntakePorts } from "./intake-types";
 
 export async function marketingIntakeAdMedia(
   ports: Pick<MarketingIntakePorts, "store" | "clock">, client: string,
-  ref: string, purpose: "ad-media" | "logo" = "ad-media") {
+  ref: string, purpose: "ad-media" | "logo" | "ad-film" = "ad-media") {
   const now = await marketingNow(ports);
   if (!now.ok) return marketingRefuse("no-clock" as const, now.message);
   return ports.store.transaction(client, async (tx) => {

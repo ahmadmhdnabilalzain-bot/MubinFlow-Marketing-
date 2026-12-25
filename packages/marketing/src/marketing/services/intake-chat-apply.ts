@@ -25,7 +25,7 @@ import {
   marketingPositioningTaken, marketingPositioningUnshown,
 } from "./intake-chat-positioning";
 import {
-  marketingScopeAssets, marketingScopeBenchmarks, marketingScopeDirection,
+  marketingScopeAssets, marketingScopeBenchmarks,
   marketingScopeList, marketingScopeMissing, marketingScopeReadBack,
 } from "./intake-chat-scope";
 
@@ -33,11 +33,6 @@ import { marketingWords } from "./chat-words";
 import {
   marketingNeedsTaken, type MarketingMaterialClaim,
 } from "./intake-needs";
-/** What the chat record holds of one field (the contract's ceilings):
- * a longer one is sent back to the agent, never cut. */
-const HEADING_HELD = 60;
-const SECTION_HELD = 2000;
-const SECTOR_HELD = 300;
 /** What one turn of the agent says and learns. */
 export type MarketingIntakeAgentTurn = {
   /** What the client reads: a question, a summary, anything. */
@@ -53,16 +48,17 @@ export type MarketingIntakeAgentTurn = {
   /** Lines filled from what was read, to be shown to the client. */
   found?: { field: string; value: string; from: string[] }[]
     | undefined;
-  floor?: { field: string; value: string }[] | undefined;
+  floor?: { field: string; value: string;
+    from?: number[] | undefined }[] | undefined;
   /** What the client just said of their business, or what they will not
    * have, that no field holds: kept in their profile (4zq). */
   remember?: string[] | undefined;
   /** The reference sites the client named so far, with what they like
    * about each (the whole list; it replaces the last). */
-  benchmarks?: { url?: string | undefined; handle?: string | undefined;
+  benchmarks?: { name?: string | undefined;
+    url?: string | undefined; handle?: string | undefined;
     platform?: string | undefined; like: string }[] | undefined;
   /** The style direction the client picked when it named no sites. */
-  directionPick?: string | undefined;
   /** Which of copy, photos and logo the client does not have. */
   assets?: MarketingAssetsMissing | undefined;
   /** The exact deliverable list, one line each; read back in `say`. */
@@ -115,11 +111,7 @@ function briefOf(st: MarketingIntakeChatState,
     const h = marketingWords(b.heading);
     const x = marketingChatKeep(b.text);
     if (h === "" || x === "") continue;
-    if (h.length > HEADING_HELD) {
-      problems.push(tooLong("a heading of the brief", HEADING_HELD));
-    } else if (x.length > SECTION_HELD) {
-      problems.push(tooLong(`the brief's "${h}"`, SECTION_HELD));
-    } else if (brief[h] !== x) { brief[h] = x; changed = true; }
+    if (brief[h] !== x) { brief[h] = x; changed = true; }
   }
   return { brief, changed, problems };
 }
@@ -146,9 +138,6 @@ function sectorOf(st: MarketingIntakeChatState,
     + "speaks");
   if (words === "") problems.push("sector: the client's own words are "
     + "kept with it");
-  if (words.length > SECTOR_HELD) {
-    problems.push(tooLong("sector words", SECTOR_HELD));
-  }
   if (!id.success) problems.push("sector: a kebab-case id that is not "
     + "`general`; a business outside our list gets a new id");
   if (problems.length > 0 || !id.success) return { ...none, problems };
@@ -231,7 +220,6 @@ export function marketingChatApply(st: MarketingIntakeChatState,
       sectorWords: sec.sectorWords ?? "",
       sectorNew: sec.sectorNew === true }),
     benchmarks: s.benchmarks,
-    ...(s.direction ? { directionPicked: s.direction } : {}),
     ...(s.assets ? { assetsMissing: s.assets } : {}),
     ...(listed ? { deliverables: listed } : {}),
     ...(bs.value ? { brandSource: bs.value } : {}),
@@ -274,9 +262,6 @@ function owedOf(st: MarketingIntakeChatState): string[] {
   const out = [...marketingChatMissing(st),
     ...Object.keys(st.prefilled ?? {}).map((k) => `${k} (to confirm)`)];
   if (st.assetsMissing === undefined) out.push("assets");
-  if (st.benchmarks.length === 0 && st.directionPicked === undefined) {
-    out.push("references");
-  }
   if (st.deliverables === undefined) out.push("deliverables");
   return [...new Set(out)];
 }
@@ -301,12 +286,11 @@ MarketingIntakeChatState {
 function scopeOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, said: boolean) {
   const bm = marketingScopeBenchmarks(st, t, said);
-  const dr = marketingScopeDirection(st, t, said);
   const as = marketingScopeAssets(st, t, said);
   const dl = marketingScopeList(st, t, said);
-  return { benchmarks: bm.value, direction: dr.value, assets: as.value,
+  return { benchmarks: bm.value, assets: as.value,
     deliverables: dl.value,
-    changed: bm.changed || dr.changed || as.changed || dl.changed,
-    problems: [...bm.problems, ...dr.problems, ...as.problems,
+    changed: bm.changed || as.changed || dl.changed,
+    problems: [...bm.problems, ...as.problems,
       ...dl.problems] };
 }

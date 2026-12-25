@@ -150,9 +150,9 @@
      "id": "references",
      "source": "seo-specialist/playbooks/competitive-gap-analysis.md",
      "en": [
-      "Name two or three sites that rank or get cited well in",
-      "your field, or that you admire, and tell me what you",
-      "like about each.", "No sites in mind? Say: show me three directions."
+      "When you search for what you sell, which sites that come",
+      "up do you like? Say what you like in each, or say none.",
+      "Only if you like: it is never a must."
      ]
     },
     {
@@ -364,22 +364,6 @@
   {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
-  "directions": [
-   {
-    "id": "local-visibility-first",
-    "en": ["Local visibility first: maps, reviews and area", "pages."]
-   },
-   {
-    "id": "authority-and-answers",
-    "en": [
-     "Authority and answers: guides that search and smart", "assistants cite."
-    ]
-   },
-   {
-    "id": "service-pages-first",
-    "en": ["Service pages first: fix the pages that earn the", "enquiry."]
-   }
-  ],
   "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

@@ -1,5 +1,6 @@
 // A run that ends without the move it owes is asked again: three turns,
-// then the team is told once by name and the talk stays held. And an
+// then the manager is called in and the team is told once by name; the
+// count never ends, holds or closes the talk by itself. And an
 // escalation task that asked a colleague is run again by the walk.
 import { appendFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -66,7 +67,7 @@ const settle = (talk: string) =>
   run("talk_close", { talk, settled: true, words: "Warm it is." });
 
 describe("an opener whose run ends without closing its talk", () => {
-  it("is given three turns, told once by name, and stays held",
+  it("is given three turns, then the manager is called into the talk",
     async () => {
       const x = await rig(() => []);
       await x.walk();
@@ -74,16 +75,18 @@ describe("an opener whose run ends without closing its talk", () => {
       // the resumed work run is the first of the three
       expect(x.turns()).toBe(3);
       const t = await x.talk();
-      expect(t.state).toBe("answered");
-      expect((await x.task()).record.state).toBe("blocked");
+      expect(t.ruler).toBeDefined();
+      expect(t.state).not.toBe("confirmed");
+      const mine = (await x.task()).record;
+      expect(mine.blockedReason).not.toBe("no-progress");
+      const his = await x.r.ports.store.list(CLIENT, "task", (k) =>
+        k.agent === t.ruler && k.id === t.consultTask);
+      expect(his.ok && his.records.length).toBe(1);
       const told = await x.told();
-      filed(`never closes: ${x.turns()} runs; talk ${t.state}; task `
-        + `${(await x.task()).record.state}; told ${told.length} `
-        + `[${told[0]?.refersTo.slice(1).join(" ")}]`);
+      filed(`never closes: ${x.turns()} runs; talk ${t.state}; ruler `
+        + `${t.ruler}; task ${mine.state}; told ${told.length}`);
       expect(told.length).toBe(1);
       expect(told[0]!.refersTo).toContain(`${t.asker}-with-${t.to}`);
-      expect(await marketingTalkHold(x.r.ports.store, CLIENT))
-        .toContain(t.id);
     });
   it("ends when it closes on the second turn", async () => {
     const x = await rig((n, talk) => (n === 2 ? [settle(talk)] : []));
@@ -112,7 +115,8 @@ describe("an opener whose run ends without closing its talk", () => {
       { ...rest, state: "running" }, now.version);
     await x.walk();
     expect(x.turns()).toBe(3);
-    expect((await x.task()).record.state).toBe("blocked");
+    expect((await x.talk()).ruler).toBeDefined();
+    expect((await x.talk()).state).not.toBe("confirmed");
     expect((await x.told()).length).toBe(1);
     filed(`crash between: ${x.turns()} turns, one of them died; told 1`);
   });
