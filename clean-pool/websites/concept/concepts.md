@@ -25,7 +25,12 @@ When: soon after payment (R8). Never before full payment (B48).
 5. At least one stays close to what their trade shows its visitors, told
    apart by a detail only this client has; none is a template (B1).
 6. Every concept carries the whole brief (T7).
-7. Advise one and say why in two lines.
+7. Advise one and say why in two lines: the one whose device the buyer
+   could not have guessed before seeing it. Say also which of the five
+   a rival could run tomorrow; that one is not advised. The choice is
+   read by a second seat that did not write the five. [tried] blind
+   judges twice found a better idea among a reader's five than the one
+   it advised.
 
 Figures: five; four axes; at most two rounds of five (B51).
 Goes wrong: five heroes and no pages; five palettes of one idea; a
