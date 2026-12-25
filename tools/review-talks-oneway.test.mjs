@@ -201,3 +201,21 @@ test("a ruling call of the judged talks names its channel", async () => {
     turns: [] });
   assert.equal(unnamedProblem(call), null);
 });
+
+test("G: a losing round after a ruling is a new talk, heard again",
+  async (t) => {
+    const file = tmp(t);
+    const v = (round, weak) => ({ template: "a", round, rival: { slug: "r" },
+      outcome: "lose", reasons: { verdict: [weak] } });
+    for (const n of [1, 2, 3, 4]) await templatesFile(file, v(n, "type"), up);
+    const [ruled] = talksIn(file);
+    assert.ok(kinds(ruled).includes("ruling"));
+    assert.equal(ruled.state, "confirmed");
+    // the same round filed again brings nothing new
+    await templatesFile(file, v(4, "type"), up);
+    assert.equal(talksIn(file).length, 1);
+    await templatesFile(file, v(5, "crowded phone"), up);
+    const [, next] = talksIn(file);
+    assert.equal(next.state, "open");
+    assert.match(next.turns.at(-1).text, /crowded phone/);
+  });

@@ -20,12 +20,16 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     ?? file.split('/').pop().replace(/\.json$/, '')}/pair`;
   const save = () => keepJson(file, rec);
   const had = latestTalk(rec.talks, base);
-  // a ruling ended this piece's talk: later rounds only file verdicts
-  if (had?.ruler && had.state === 'confirmed') return had;
+  // a ruling covers the points it was given: a win or the same points
+  // filed again need no talk, new points are a new one
+  const ruled = had?.ruler && had.state === 'confirmed';
+  if (ruled && (passed || had.turns.some((x) => x.text === words))) {
+    return had;
+  }
   const talk = await judgeTalk(rec.talks, { base, channel, opener,
     answerer: maker, about: 'our piece judged beside the rival\'s', handed,
     look: async () => ({ settled: passed, words }),
-    up: upSeats(say), save });
+    up: upSeats(say), save, reopen: ruled });
   save();
   return talk;
 }

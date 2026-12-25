@@ -108,7 +108,7 @@ export async function fileBeat(file, v, say) {
   keepJson(file, { ...v, ...(talks ? { talks } : {}) });
   const passed = v.outcome === 'ours';
   return pairTalk(file, v, { maker: 'web-developer', say, passed,
-    channel: 'interface-beat', answer: `verdict of ${v.date}`,
+    channel: 'interface-beat', handed: `verdict of ${v.date}`,
     words: passed ? 'the blind judge found ours the better'
       : `the blind judge found: ${v.rounds.map((r) => r.reason)
         .join(' ')}` });
