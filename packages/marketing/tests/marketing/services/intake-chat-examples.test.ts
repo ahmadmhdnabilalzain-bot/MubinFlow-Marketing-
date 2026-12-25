@@ -1,6 +1,7 @@
 // The client's examples (LEDGER 5dv): a name is enough once the client
 // confirms the page shown, it is opened before it is recorded, and what
 // was seen is kept with the day and pictures. No page is fetched.
+import { MarketingBenchmark } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { marketingChatBrowser }
   from "../../../src/marketing/services/intake-chat-web";
@@ -65,6 +66,11 @@ describe("a name is enough, confirmed by the client", () => {
     "opens nothing on %s", (_l, confirm) => {
       expect(scope(SHOWN, { ...EX, confirm }).value).toEqual([]);
     });
+
+  it("stores a record of a name and what they like, nothing else", () => {
+    const only = { named: "Cartier", like: "the calm" };
+    expect(MarketingBenchmark.parse(only)).toEqual(only);
+  });
 
   it("keeps the name alone while the page is not confirmed", () => {
     const r = scope([c("I love Cartier")],
