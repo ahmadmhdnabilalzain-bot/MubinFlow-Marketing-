@@ -44339,11 +44339,9 @@
     "* read. A platform never read has its first day tried as ",
     "the start. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/figures-post-job.test.ts"
    ]
   },
   {

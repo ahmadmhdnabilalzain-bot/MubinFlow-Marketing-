@@ -14,7 +14,7 @@ const ok = (m: MarketingTalkMove): MarketingTalk => {
 describe("a talk the managing director opened", () => {
   it("is never confirmed by the one who decided it", () => {
     let t = marketingTalkOpen({ id: "t", client: "c",
-      channel: "build-compare", opener: "managing-director",
+      channel: "build-review", opener: "managing-director",
       to: "creative-director", question: "q" }, AT);
     for (let n = 0; n < 3; n += 1) {
       t = ok(marketingTalkAnswer(t, "creative-director", `a${n}`, AT));

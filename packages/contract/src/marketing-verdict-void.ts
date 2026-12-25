@@ -12,7 +12,7 @@ const BEFORE_MS = Date.parse(voidCut.before);
 /** Whether a verdict counts: it carries a date on or after the cut. */
 export const marketingVerdictCounts = (v: { at?: unknown;
   outcome?: unknown; talk?: { state?: string; stands?: boolean | undefined;
-    acted?: boolean | undefined } | undefined }
+    acted?: unknown } | undefined }
   | null | undefined): boolean => {
   // a pass does not count while its judge's talk with the maker is open,
   // or ruled and not acted on

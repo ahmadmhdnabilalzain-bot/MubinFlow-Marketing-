@@ -101,7 +101,8 @@ async function askAnew(store: MarketingStore, client: string,
   const all = l.ok ? l.records.map((r) => r.record) : [];
   for (const { talk, says } of await marketingTalkOldStuck(store, all)) {
     const { period } = await whereAsked(store as Tx, talk, now);
-    await marketingTalkStuck(store, client, talk.id, says, { now, period });
+    await marketingTalkStuck(store, client, talk.id, says, talk.jobNumber,
+      { now, period });
   }
   let done = 0;
   // a seat that left the roster can ask nothing: the talk stays held
