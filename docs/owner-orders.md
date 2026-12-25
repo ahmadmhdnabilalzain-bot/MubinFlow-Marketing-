@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T21:45Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T22:15Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -13,26 +13,26 @@ is added here the moment it comes.
 ## 1 Task 1: the 23 agents
 
 - **1.1** The new organisation chart of 23 agents
-  `yyy-` On main; checked there by me; main's own check still runs
+  `yyyy` On main, checked there by me; main's own check is green
 - **1.2** The 8 removed agents exist nowhere in the code
-  `yyy-` On main: my search of every file finds 0; main's check runs
+  `yyyy` On main: my search of every file finds 0; main is green
 - **1.3** The old chart and the old number of agents appear nowhere
-  `yyy-` On main; main's own check still runs
+  `yyyy` On main; main's own check is green
 - **1.4** 8 agents on Opus, 15 on Sonnet
-  `yyy-` On main, counted there by me; main's own check still runs
+  `yyyy` On main, counted there by me; main's own check is green
 - **1.5** The Conversion Specialist stays
-  `yyy-` On main; main's own check still runs
+  `yyyy` On main; main's own check is green
 - **1.6** Proof before the merge and again on main
-  `o---` Before: 31 of 31 green. On main: my part passed, 30 of 31 so far
+  `yyyy` 31 of 31 before the merge, 31 of 31 again on main
 - **1.7** Your paper on the 23 positions: checked before any use
   `----` Nothing of it is in the code; 7 gaps found, 2 already ordered
 
 ## 2 Task 2: closed loops
 
 - **2.1** Every talk between agents is a loop, never one way
-  `o---` Joined; one missing talk found (price per click), goes in
+  `o---` Price-per-click talk was left out; it is being put back
 - **2.2** No talk ends without a final confirmation
-  `----` Each of 56 kinds run twice: 43 hold, 13 still being mended
+  `----` 56 kinds: 43 hold twice; 13 left, a late yes tried on each
 - **2.3** The manager's approval after checking the work is the confirmation
   `o---` Built, joining
 - **2.4** Talks are open, like in a real company
@@ -40,7 +40,7 @@ is added here the moment it comes.
 - **2.5** The old way is removed or replaced fully
   `----` Tested, then all read at the end; new old ways found go
 - **2.6** Proof before the merge and again on main
-  `----` GitHub: about 210 tests red, each with a worker; new check runs
+  `----` GitHub: failing tools tests down from about 210 to 65
 
 ## 3 Why an order stops, and how it never does
 
@@ -65,7 +65,7 @@ is added here the moment it comes.
 - **3.10** The maker does it, the manager checks it
   `o---` Same work as the line above
 - **3.11** Words arrive whole: not cut, summed up or limited
-  `o---` About 70 more limits found and taken out; not checked by me yet
+  `o---` Three finished parts were not joined; go in with merge 3
 - **3.12** Both sides say all the other needs
   `----` List written; the code that refuses less is written too
 - **3.13** Three rounds only as an alarm, never the way
@@ -134,7 +134,7 @@ is added here the moment it comes.
 - **6.11** It asks what is missing one after the other
   `----` Being built
 - **6.12** It confirms the list is complete, 100%
-  `----` Being built
+  `----` Answers must reach every agent who needs them: being built
 - **6.13** Only then can payment be asked
   `o---` Link and payment read the list; study fee is out, by report
 - **6.14** The same for every service, the logo included
@@ -156,9 +156,9 @@ is added here the moment it comes.
 - **6.22** A partial answer: it goes deeper until it is whole
   `----` Asked until whole; a second reader before payment in work
 - **6.23** The payment link comes only when the whole list is covered
-  `o---` The link asks the list, by report; I check the joined version
+  `o---` Payment reads the whole list; the full way is still to prove
 - **6.24** No concept and no other work before payment, in every service
-  `----` Found: an old road could make strategy and logo ideas unpaid
+  `----` No AI call and no work unpaid in all five, by report
 - **6.25** He pays, and the concepts start by themselves
   `----` To be tested in every service
 
@@ -180,19 +180,19 @@ is added here the moment it comes.
 - **8.3** Kept: the study of the 53 websites
   `o---` Files stay; do agents use it? Your answer is open
 - **8.4** Old walk-throughs and trial orders go, with their logs
-  `----` Your old website order: 842 files go right after merge 3
+  `----` Its tests move to a made-up company first; then all of it goes
 - **8.5** Decoration and tea pictures go, with their logs
   `o---` Search finds none left, by report; I check at the end
 - **8.6** Tests that failed before the four tasks go
   `----` After the three tasks are on main
 - **8.7** Files no service uses are gone
-  `----` Map ready: about 10,200 files unused; proof first, then deleted
+  `----` About 9,100 files unused, 1,300 to sort; proof, then deleted
 - **8.8** Every file left is read whole, not skimmed
   `----` After the map and the join
 - **8.9** Proof that nothing you asked to remove remains
   `----` Test is being written
 - **8.10** No agent linked to the old knowledge pool, at all
-  `----` No rule of yours lost by the cut, by report; last list to come
+  `----` One road left for your clients' examples; failed tests sorted
 - **8.11** The tool guides stay; lines not from the makers are checked
   `o---` All 85 traced; mended when they move to the new pool
 

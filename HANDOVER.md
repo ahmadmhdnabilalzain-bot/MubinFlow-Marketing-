@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T21:45Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T22:15Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch). The owner must
@@ -8,42 +8,41 @@ never repeat himself (4zr).
 
 ## THE ORDER IN FORCE NOW (5db to 5dy, 25 Dec, the owner awake)
 THREE MERGES: 1 = 23 agents, ON MAIN since 20:27Z (75bd4e8a, pull request
-69), main's own check 51843490795: 30 of 31, its search part still runs; 2 =
-loops + services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt,
-5dv, 5dw. Then four, five.
+69), main's own check 51843490795: 31 of 31, PROVEN; 2 = loops +
+services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
+5dw. Then four, five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
-MERGE 2. M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 64f2702a (core 10bc8454,
-   K 8fbeb52f, gate patch, main); GitHub's check 51851626916 runs on
-   142046f9. The run before had about 210 tools reds: 115 = the short
-   made-up client (reader 2ea827aggcuDG88VCF `w-tools-intake-client`, CI
-   2fJsWnxv1b2qqWE2mW list-kit.ts, journeys, packages), talk tests = D
-   2ecpFHfEvD3gRVAPpR, lists = clean-lab `w-red-lists` 569557ed. M takes
-   next: core 2eP3Geud4dx9TuyazX `w-closed-loop` 8682627b or later, K
-   2e6PQSRBPrWR6T2pZc 497a9ca0, `w-ads-plan-talk` 1381e88e (app judge
-   2ejzLyJih7An4ezfrB reads it), `w-ads-no-installs` 6dc08f1d. p2 looks
-   for other work never joined. THE MEASURE: tools judge
-   2eyGofKkN6RMWLfFJC, 56 kinds twice: 13 left (G concept-judge,
-   lettering; L concept-bar, concept-edit, loop-review, make-judge; N
-   read-back, direction, module-review; E cards-drop, cards-review,
-   rule-read; N's 9a2d5db7 yes), all with web 2cfYPrHtCimGnQSWG1's
-   helper dbcd2fed (Q reads it); then the good second run. J
-   2h9orvwKfzN3Su1HbN held rows, gates name their order. Judges B
+MERGE 2. M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 64f2702a joins now: core
+   2eP3Geud4dx9TuyazX `w-closed-loop` bb284a6b; K 2e6PQSRBPrWR6T2pZc
+   `w-talks-k` 9ab3972f (FROZEN; app judge 2ejzLyJih7An4ezfrB);
+   `w-ads-plan-talk` 1381e88e (forgotten since 16:02; payment session
+   wires it after); clean-lab `w-red-lists` e35db8dc; made-up client,
+   reader 2ea827aggcuDG88VCF b67c3b27; CI 2fJsWnxv1b2qqWE2mW c031abc8;
+   D 2ecpFHfEvD3gRVAPpR 69345815. Its hash: start GitHub's check on it.
+   Check 51851626916 (142046f9): tools 65 red (210 before), packages 50,
+   journeys: nearly all the short made-up client. THE MEASURE: tools
+   judge 2eyGofKkN6RMWLfFJC, 56 kinds twice, then a LATE YES (makes
+   nothing new): N 2dfyTdusDqehizQ4Sg, L 2cfnmfnfSwqDsyZ7KA `w-talks-l9`
+   838bdd8d (files work when made; all use it), G 2epCbE78tq3qrkVhCi,
+   E 2fsMdCezphqDxnGJ29; all on web 2cfYPrHtCimGnQSWG1's helper, whose
+   next head asks again after 10 min, 1 h, 6 h and files the held row;
+   J 2h9orvwKfzN3Su1HbN held rows, gates name their order. Judges Q, B
    2eLuH5fiSqFcGyTiLC, 2dSUc8e1RYYRPeEGx3. Last: R 2dFZnQpwKynzTo4UMo
    reads, proof, pull request 70.
-MERGE 3. List 2ezDMnL8xJ6wTHvFRw 0201d7de; browser 2cubj9sbXTYXePY6LW
-   a064fd27; reader 2ea827aggcuDG88VCF; chat join 2ehDAU9eN2GumQaRnf
-   d6872e63 (must revert M's revert c0394f93); payment door
-   2eRR9MBAvVreW15gMw 68bf540d; examples and ad signature
-   2gAiQEg8oUhH1EZipz 45febd8f (film ads wait for a watcher's report); no
-   limits 2fnRiF7RtmfAjEJtiw a2179820; Q 2fvRRW9QgeY1ubgwwe
-   `w-full-talks-c` d0483284; H 70d265c8; L 2cfnmfnfSwqDsyZ7KA one strict
-   door; C 2fg5y8GQYiGh914xG7 `w-built-from`: no video without a signed
-   video-brief, then the step that writes it; pool cut
-   2gWqNddtE8CPqP3A4U 983f25f4, read by P 2gFGW8LK3XUjhKjAKr; p2
-   2fb6Lf7Am818gLYsdC bc5cf22d; old ways 2g3XogYceJ7Gevey7p f9517869:
-   no guess in code; his old website order goes in the clean-up; map
-   2ghZ3bdpHXz6ykAPau 93795a0d. J: jobDir. NO ORDER IS WALKED.
+MERGE 3. List 2ezDMnL8xJ6wTHvFRw 4335c079 (the WHOLE way from empty chat to
+   an open payment, five services); p2 2fb6Lf7Am818gLYsdC
+   `w-answers-reach` (every answer to its readers) and 5cbc3ec5; browser
+   2cubj9sbXTYXePY6LW a064fd27; chat join 2ehDAU9eN2GumQaRnf d6872e63
+   (must revert M's revert c0394f93); payment 2eRR9MBAvVreW15gMw
+   a23e2ad7; examples, ad signature 2gAiQEg8oUhH1EZipz 88fce0ab; no
+   limits 2fnRiF7RtmfAjEJtiw 211bcb51; Q 2fvRRW9QgeY1ubgwwe
+   `w-full-talks-c` e41384d5, takes w-full-talks-a, w-talks-n4, 93f75079;
+   H `w-full-talks-b` 74701d47; C 2fg5y8GQYiGh914xG7 `w-built-from`; pool
+   cut 2gWqNddtE8CPqP3A4U 89125405, judge P 2gFGW8LK3XUjhKjAKr; old ways
+   2g3XogYceJ7Gevey7p e667425a; map 2ghZ3bdpHXz6ykAPau 27f15d01. J:
+   jobDir. Before EVERY merge: rev-list each branch of the day against
+   the join, so that nothing finished is left out. NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: BESIDE the three, joined after them): w-clean-up;
    2cre8xjFoLm3HSrX9E `w-clean-lab` 7f44d305, 2hLXYKhrvyYV7NYHEW
