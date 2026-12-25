@@ -34,15 +34,21 @@ function world({ unclear = 0 } = {}) {
     return inFull(task, flag, 'the handle is bent');
   };
   let makes = 1;
+  let unread = false;
+  const held = [];
   const made = () => ({ files: [] });
   const make = { sheet: () => 'sheet', made, left: () => makes < 2,
-    again: async () => {
+    unread: () => unread, read: () => { unread = false; },
+    held: (why) => held.push(why),
+    again: async (points) => {
       if (makes >= 2) return null;
       makes += 1;
-      log.push({ paid: true });
+      unread = true;
+      log.push({ paid: true, points });
       return { words: '', bought: true };
     } };
-  return { log, make, seats: { say }, made: () => makes };
+  return { log, make, held, seats: { say, save: () => {} },
+    made: () => makes };
 }
 
 const run = (w, c = ctx()) => madeTalk(c,
@@ -84,4 +90,29 @@ test('a seat that never says it whole stops the road', async () => {
   w.seats.say = async () => 'Simpler.';
   await assert.rejects(run(w), /not whole: Sent back\./);
   assert.equal(w.made(), 1);
+});
+
+test('a make left when it is ruled gets the whole ruling, once', async () => {
+  const w = world();
+  let bought = 0;
+  const { again } = w.make;
+  // the rounds buy nothing: the sheet is unchanged
+  w.make.again = async (points) => {
+    if (!points.startsWith('The ruling')) return { words: '' };
+    bought += 1;
+    return again(points);
+  };
+  await run(w);
+  assert.equal(bought, 1);
+  assert.match(w.log.find((x) => x.paid).points, /decision: the handle/);
+});
+
+test('a ruling that is never whole files why the thing waits', async () => {
+  const w = world();
+  const { say } = w.seats;
+  w.seats.say = async (seat, step, task) => (step === 'rule'
+    ? 'Simpler.' : say(seat, step, task));
+  await assert.rejects(run(w), /gave no ruling/);
+  assert.match(w.held.at(-1), /no whole ruling: Sent back\./);
+  assert.equal(w.made(), 2);
 });

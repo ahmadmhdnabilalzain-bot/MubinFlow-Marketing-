@@ -81,7 +81,8 @@ async function buy(ctx, shelf, at, steps) {
     got = await attempt(ctx, shelf, at, steps);
     if (got.error && tries >= MOST_TRIES) throw got.error;
   }
-  Object.assign(at, { made: got.made, faults: undefined, filed: at.n });
+  Object.assign(at, { made: got.made, faults: undefined, filed: at.n,
+    status: "made" });
   shelf.put(at.filed, { plan: at.plan, made: at.made, status: "made" });
 }
 
@@ -147,18 +148,27 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
       + `and still faulty: ${named(at.faults)}`), at.made);
   }
   if (!at.made) await buy(ctx, shelf, at, steps);
-  const keep = (status) => shelf.put(at.filed,
-    { plan: at.plan, made: at.made, faults: at.faults, status });
+  const keep = (status) => {
+    at.status = status;
+    shelf.put(at.filed,
+      { plan: at.plan, made: at.made, faults: at.faults, status });
+  };
   const open = ctx.record.talks.some((t) => t.id === madeTalkId(ctx.job));
   if (at.status === "passed" || (!open && await passes(ctx, at, steps))) {
     keep("passed");
     return at.made;
   }
-  keep("faulty");
+  // a make no one has read yet stays filed so
+  if (!open || at.status !== "made") keep("faulty");
   const talk = await madeTalk(ctx, at.faults, {
     made: () => at.made, sheet: () => steps.sheet(at.plan, at.made),
-    again: remake(ctx, shelf, at, steps),
-    left: () => at.n < MOST_MAKES }, steps.seats);
+    left: () => at.n < MOST_MAKES, unread: () => at.status === "made",
+    read: (faults) => {
+      at.faults = faults;
+      keep("faulty");
+    },
+    held: (why) => held(ctx, shelf, `${HELD_FOR}: ${why}`),
+    again: remake(ctx, shelf, at, steps) }, steps.seats);
   const why = stopped(talk, at.n);
   // what is filed with a refused thing: the judge's last words
   at.faults = why ? [{ what: talk.turns.findLast((x) => ["ask", "again"]
