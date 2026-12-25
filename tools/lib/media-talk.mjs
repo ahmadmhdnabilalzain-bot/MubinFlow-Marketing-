@@ -3,8 +3,7 @@
 // review files. A returned work stays open until the director passes a
 // new version, or the ruling after three returns settles it.
 import path from 'node:path';
-import { judgeTalk, latestTalk, ruledStop, talksAt, upSeats }
-  from './judge-talk.mjs';
+import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
   + 'exactly: Verdict: pass  or  Verdict: returned\n';
@@ -20,16 +19,13 @@ export async function mediaTalk({ a, text, returned, say }) {
   const { talks, save } = talksAt(path.join(path.dirname(path.resolve(
     a.out)), `${a.job}-${a.step}.talks.json`));
   const lines = text.trim().split('\n').slice(-6).join(' ');
-  const base = `${a.job}/${a.step}/media-review`;
-  const had = latestTalk(talks, base);
-  // a ruling to stop is final: judging again files no new talk over it
-  const talk = had?.state === 'confirmed' && ruledStop(had) ? had
-    : await judgeTalk(talks, { base, channel: 'media-review',
-      opener: a.role, answerer: a.maker, about: `judge ${a.step}`,
-      answer: a.media.map((f) => path.basename(f)).join(', ') || a.step,
-      look: async () => ({ settled: !returned,
-        words: `${returned ? 'returned' : 'passed'}: ${lines}` }),
-      up: upSeats(say), save });
+  const talk = await judgeTalk(talks, {
+    base: `${a.job}/${a.step}/media-review`, channel: 'media-review',
+    opener: a.role, answerer: a.maker, about: `judge ${a.step}`,
+    answer: a.media.map((f) => path.basename(f)).join(', ') || a.step,
+    look: async () => ({ settled: !returned,
+      words: `${returned ? 'returned' : 'passed'}: ${lines}` }),
+    up: upSeats(say), save });
   const state = ruledStop(talk) ? 'stopped' : talk.state;
   return { talk, line: `Talk: ${talk.id} ${state}\n` };
 }
