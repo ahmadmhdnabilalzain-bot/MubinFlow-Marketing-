@@ -192,6 +192,9 @@ describe("the reader's receipt of a ruling on an ad", () => {
     await expect(run()).rejects.toThrow(/not confirmed/);
     const [held] = await d.talks();
     expect(turns(held!, "ruling")).toHaveLength(3);
+    const alarms = await d.r.e.host.ports.store.list(C, "alarm");
+    expect(alarms.ok && alarms.records.map((x) => x.record.kind))
+      .toEqual(["talk-held"]);
     on = false;
     await expect(run()).rejects.toThrow(/not confirmed/);
     expect((await d.talks())[0]).toEqual(held);

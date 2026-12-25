@@ -8,11 +8,10 @@ import {
   marketingTalkAgain, marketingTalkAsk, marketingTalkBookkeeping,
   marketingTalkConfirm,
   marketingTalkEvent,
-  marketingTalkHanded, marketingTalkOpen, marketingTalkSilenced,
-  marketingTalkUnclear, marketingTalkUp,
+  marketingTalkHanded, marketingTalkOpen, marketingTalkUp,
   marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { marketingTalkHeldAlarm, marketingToldCut }
+import { marketingTalksHeldTold, marketingToldCut }
   from "@payroll/marketing/marketing";
 import {
   GATE, readCreative, type PanelRead, type Read,
@@ -75,16 +74,6 @@ async function rewrite(o: AdsTalkRun, old: AdsCreative, note: string) {
 
 const said = (c: AdsCreative) => cut([c.text.en, c.text.ar]
   .filter(Boolean).join(" / "));
-
-/** The account manager hears, once, of a talk that waits for a person:
- * a silent seat, or a ruler that does not say whether the ad stands. */
-async function told(o: AdsTalkRun, t: MarketingTalk): Promise<void> {
-  if (!marketingTalkSilenced(t).length
-    && !(t.ruler && marketingTalkUnclear(t, t.ruler))) return;
-  if (!await marketingTalkHeldAlarm(o.env.host.ports.store, o.client,
-    `ads talk ${t.id}`, `order ${o.order}: the talk on one ad is held`,
-    o.now())) throw new Error(`no alarm could be raised on talk ${t.id}`);
-}
 
 /** Runs one talk from where it stands to its confirmation. */
 async function settle(o: AdsTalkRun, state: AdsTalks, i: number,
@@ -210,7 +199,8 @@ export async function talkedAds(o: AdsTalkRun,
       await save();
     }
     await settle(o, state, i, n, save).catch(async (e: Error) => {
-      await told(o, state.talks[i]!);
+      await marketingTalksHeldTold(o.env.host.ports.store, o.client,
+        [state.talks[i]!], `order ${o.order}, one ad`, o.now());
       throw e;
     });
   }

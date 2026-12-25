@@ -5,6 +5,7 @@ import {
   marketingTalkForced, marketingTalkUp, type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
+import { marketingTalksHeldTold } from "./talks-held";
 import { marketingStoreTalks } from "./talks-n";
 
 const GATE = ["reader-panel", "arabic-approve"];
@@ -31,6 +32,11 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
       done += 1;
     } catch (x) {
       failed = `${record.id}: ${String(x)}`;
+    }
+    const after = await shelf.get(record.id);
+    if (after) {
+      await marketingTalksHeldTold(store, client, [after], "release gate",
+        now);
     }
   }
   if (failed) throw new Error(`a gate talk was not finished: ${failed}`);

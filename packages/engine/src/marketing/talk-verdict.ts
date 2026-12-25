@@ -10,7 +10,8 @@ import {
   marketingTalkDue, marketingTalkEvent, marketingTalkNoDue,
   marketingTalkNoes, marketingTalkOpen, marketingTalkRefused,
   marketingTalkRule, marketingTalkRuled, marketingTalkRuler,
-  marketingTalkSilent, marketingTalkUnclear, marketingTalkUnheard,
+  marketingTalkSilenced, marketingTalkSilent,
+  marketingTalkUnclear, marketingTalkUnheard,
   marketingTalkVague,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
@@ -115,6 +116,18 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
   }
   return spoke(v.words)
     ? took(marketingTalkConfirm(t, t.asker, clip(v.words), v.at)) : t;
+}
+
+/** A talk no further call can move: a seat silent in every asking, a
+ * ruler that never says whether the work stands, or every ruling
+ * refused. It waits for a person. */
+export function marketingTalkNeedsPerson(t: MarketingTalk): boolean {
+  if (t.state === "confirmed") {
+    return marketingTalkDue(t) && marketingTalkSilent(t, t.to);
+  }
+  return marketingTalkSilenced(t).length > 0
+    || (t.ruler !== undefined && marketingTalkUnclear(t, t.ruler))
+    || (marketingTalkNoes(t).length > 0 && !marketingTalkNoDue(t));
 }
 
 /** `who` asked until it gives words or the record holds every asking:
