@@ -148,7 +148,7 @@ Arabic lines are marked for the attested-usage check (4cx).
 
 ## WQ2-7: a B2B case story (Sanad Customs)
 
-- 7.1 Structure. 0: product brochure. 2: problem, product, result.
+- 7.1 Structure. 0: product pitch. 2: problem, product, result.
   3: situation, tension, turn, result, in the customer's voice, with
   the reader's job in the first line. Source: S9; S5.
 - 7.2 Headline. 0: "Sanad helps X". 2: result headline. 3: a result

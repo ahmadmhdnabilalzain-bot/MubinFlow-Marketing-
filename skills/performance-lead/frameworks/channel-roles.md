@@ -22,7 +22,7 @@ platform [judgment].
 
 ## Roles by channel
 
-Search (Google, Microsoft): capture. Brand terms close; generic
+Search (Google): capture. Brand terms close; generic
 terms capture. Ceiling: query volume. The pack for execution is
 the PPC specialist pack.
 
@@ -43,9 +43,6 @@ small part be counted as closing. Count codes and links as a floor, not
 the total [judgment]. Craft and disclosure rules are in
 the Social Media Manager pack and
 [compliance](../../compliance/SKILL.md).
-
-App install channels: capture when the store listing is strong,
-creation otherwise.
 
 ## Choosing
 

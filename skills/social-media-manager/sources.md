@@ -1828,16 +1828,6 @@ page was opened.
 - supports: excerpt read: only full control of the portfolio can share assets
   with a partner such as an agency, from Users then Partners
 
-## S5310
-- title: Manage a newsletter on LinkedIn, and the newsletter FAQ
-- publisher: LinkedIn
-- url: https://www.linkedin.com/help/linkedin/answer/a517925
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: excerpt read: a newsletter can be made as a person or as a Page;
-  subscribers get push, in-app and email notice for each edition
-
 ## S5311
 - title: Social media character limits (two compilations)
 - publisher: wordcount.com; post2all.com
@@ -2124,16 +2114,6 @@ page was opened.
 - retrieved: 2026-12-14
 - tier: P
 - supports: super admin, content admin, analyst; permissions list
-
-## S12017
-- title: Manage a newsletter on LinkedIn
-- publisher: LinkedIn Help
-- url: https://www.linkedin.com/help/linkedin/answer/a517925
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: five newsletters; two-week wait; no emoji in title;
-  subscriber invitation
 
 ## S12018
 - title: Prohibited software and extensions

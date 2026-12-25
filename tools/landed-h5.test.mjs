@@ -147,7 +147,8 @@ test('the craft map marks the topics held with their files', () => {
     assert.match(entry, /HELD\./, t);
     assert.ok(entry.replace(/\s+/g, '').includes(`library/h5/${f}.md`), t);
   }
-  for (const t of ['T70', 'T71', 'T74']) {
+  // cut (5di): T70, the Nuke page
+  for (const t of ['T71', 'T74']) {
     const i = map.indexOf(`- ${t} `);
     assert.match(map.slice(i, i + 220).split('\n- ')[0], /not run/, t);
   }

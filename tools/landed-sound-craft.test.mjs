@@ -13,7 +13,7 @@ const PACK = path.join(ROOT, 'skills/sound-design');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const pack = (p) => read(`skills/sound-design/${p}`);
 
-const PLAYBOOKS = ['adr-session', 'dialogue-premix',
+const PLAYBOOKS = ['dialogue-premix',
   'spectral-repair-and-restoration',
   'chant-and-singing']
   .map((n) => `library/sound-craft/${n}.md`)
@@ -102,9 +102,10 @@ test('6: the index links every file; one Router item holds it', () => {
 
 test('7: the craft map marks the filled topics held', () => {
   const m = read('docs/assessment/craft-map/sound-design.md');
-  for (const t of ['T01', 'T03', 'T05', 'T18', 'T19', 'T21', 'T22',
-    'T23', 'T31', 'T32', 'T39', 'T44', 'T45', 'T48', 'T49', 'T53',
-    'T54', 'T55', 'T58', 'T59', 'T64', 'T65', 'T66', 'T67', 'T68',
+  // cut (5di): T22 ADR, T32 field recording, T55 cinema, T58 podcast
+  for (const t of ['T01', 'T03', 'T05', 'T18', 'T19', 'T21',
+    'T23', 'T31', 'T39', 'T44', 'T45', 'T48', 'T49', 'T53',
+    'T54', 'T59', 'T64', 'T65', 'T66', 'T67', 'T68',
     'T69', 'T70', 'T72']) {
     const line = m.split('\n').find((l) => l.startsWith(`- ${t} `));
     assert.ok(line, `${t} missing`);

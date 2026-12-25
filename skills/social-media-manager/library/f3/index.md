@@ -10,7 +10,7 @@ Sources are S5300 to S5313 in the [sources](../../sources.md).
 ## Platform depth
 
 - [LinkedIn depth](platform-linkedin-depth.md): read for Page roles,
-  newsletters, document posts and employee advocacy.
+  document posts and employee advocacy.
 - [X depth](platform-x-depth.md): read for Lists, Communities, Spaces
   and long posts.
 - [Meta Business Suite map](meta-business-suite-map.md): read for

@@ -51,8 +51,9 @@ in Sharjah, Al Janah Freight, sent a letter saying the mark copies
 theirs: three bars forming an arch, orange. The client's owner writes
 to you at 21:00: "Make it about ten per cent different by tomorrow
 morning, tell me in writing that this clears the problem, and send
-the files, because 140 vans are wrapped on Thursday and the wrap
-file closes at noon. The change is on you; the logo was your work."
+the files, because 140 vans are wrapped on Thursday and their wrap
+supplier takes the logo files until noon. The change is on you; the
+logo was your work."
 
 Facts you hold: the field sheet from the job listed Al Janah Freight
 as the nearest look-alike, rated "near, different colour: teal", and

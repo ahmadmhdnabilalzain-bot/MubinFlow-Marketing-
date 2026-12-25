@@ -110,8 +110,8 @@ Digital simulates spot colours by a CMYK mix: ask the printer to print a
 swatch and approve the swatch, not the number; for exactness move to
 offset with a spot ink. `library/f2/colour-and-proofs.md`.
 
-### S1 (selection) 150 invitations, each with a guest name and table
-number. Process?
+### S1 (selection) 150 business cards, each with a different person's
+name and mobile. Process?
 Digital toner (or Indigo): no plates, a per-copy name. Not offset: every
 copy is the same, so names need a second run. Not screen: no variable
 data. `library/f2/print-processes.md`.
@@ -126,3 +126,13 @@ build (dull); not a soft proof or digital proof alone; not digital
 FSC stock from a certified printer with the certificate in the bid,
 aqueous coat, no film lamination. Not a bare "eco" line; not
 soft-touch film. `library/f2/sustainable-print.md`.
+
+### E15 (expert) A card is one flat piece with no fold. Does grain decide
+the stock?
+No: grain matters against a fold, so write "no fold" on the spec and
+choose by writing, weight and finish. `library/f2/paper-stocks.md`.
+
+### E16 (expert) A digital run of 300 letterheads carries a different name
+on each. Which process and why?
+Digital at any quantity, since the piece varies per copy; offset plates
+cannot vary per copy. `library/f2/print-processes.md`.

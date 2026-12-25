@@ -64,11 +64,17 @@ export function packKinds(list) {
   return list.join(' ');
 }
 
+const known = (ids) => {
+  const bad = ids.filter((i) => !SERVICES.includes(i));
+  if (bad.length) throw new Error(`unknown subject id: ${bad.join(', ')}`);
+  return ids;
+};
+
 export function expandKinds(s) {
   if (s === 'all') return [...SERVICES];
   if (s.startsWith('all-but:')) {
-    const out = s.slice(8).split(' ');
+    const out = known(s.slice(8).split(' '));
     return SERVICES.filter((x) => !out.includes(x));
   }
-  return s.split(' ');
+  return known(s.split(' '));
 }

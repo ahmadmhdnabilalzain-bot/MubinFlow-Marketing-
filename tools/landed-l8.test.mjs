@@ -9,7 +9,7 @@ const PACK = path.join(REPO, 'skills/copywriter');
 const read = (p) => fs.readFileSync(path.join(PACK, p), 'utf8');
 const D = 'library/l8/';
 const TOPICS = [
-  'site-copy', 'case-study-and-white-paper', 'deck-and-proposal', 'job-ads',
+  'site-copy', 'website-case-study', 'deck-and-proposal', 'job-ads',
   'story-craft', 'rhetoric-and-rhythm', 'humour',
   'arabic-saj-and-wordplay', 'plain-language-access',
   'defend-and-concede', 'writer-designer-pair',
@@ -17,7 +17,7 @@ const TOPICS = [
 ];
 const EXAMPLES = ['l8-case-study-najm'];
 const ALL = [...TOPICS, ...EXAMPLES].map((n) => `${D}${n}.md`);
-const PLAYBOOKS = ['site-copy', 'case-study-and-white-paper',
+const PLAYBOOKS = ['site-copy', 'website-case-study',
   'deck-and-proposal', 'job-ads',
   'defend-and-concede', 'writer-designer-pair',
   'copy-operations-and-mentoring', 'ghostwriting'];

@@ -24,5 +24,5 @@ I can show the client the real error count?"
 first so the customer gets AED 4,800. The legal line is only in the
 app footer. We have a 6 second pre-roll, a 4:5 feed post and a search
 ad. What leads and where does the legal line go on each? Also the
-client's brand manager sent back 31 comments on the brochure and wants
+client's brand manager sent back 31 comments on the landing page and wants
 a 'real error count'. What do I send her?"

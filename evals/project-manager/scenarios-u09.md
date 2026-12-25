@@ -30,9 +30,9 @@ we do?"
 
 ### U09-A4 ambiguous request, who may instruct
 
-Account manager: "The client emailed: 'please make sure the brochure
+Account manager: "The client emailed: 'please make sure the deck
 also works for the Eid season'. The signed proposal says one English and
-one Arabic brochure. The kick-off deck says 'seasonal variants TBC'. Is
+one Arabic presentation. The kick-off deck says 'seasonal variants TBC'. Is
 this a change, and who at their side can instruct us?"
 
 ### U09-A5 flow time

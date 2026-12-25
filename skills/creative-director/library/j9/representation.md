@@ -65,7 +65,7 @@ the real audience, truthfully, in roles with agency, without pastiche.
 
 ## Worked example
 
-Brief: Hayat Clinics (invented) leaflet. Audit: 9 people: 6 patients
+Brief: Hayat Clinics (invented) website page. Audit: 9 people: 6 patients
 (Arab, Indian, Filipino, East African, Pakistani, European), 3 staff.
 Roles: two doctors are not the same group; both speak. Fix: the
 nurse is also shown deciding care. Gate: grid filed with the pack.

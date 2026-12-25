@@ -19,13 +19,15 @@ at the door, a post by Daleel's receptionist from her own account, and
 a platform ad account the client verified last year. Khalid asks the
 agent to sign the pre-publication sheet because "everyone is busy".
 
-## Scenario 6: Marketing to the old list
+## Scenario 6: The enquiry form and the ad audience
 
-Tharwa Advisory (mainland Dubai, no free-zone licence) holds 1,900
-contacts gathered for tax filings and 600 who ticked "send me offers"
-at a webinar. Hessa wants a promotion to all 2,500 and says the data
-law allows "legitimate interest" because "it is business to business".
-She asks whether the federal executive regulations have changed it.
+Tharwa Advisory (mainland Dubai, no free-zone licence) has 1,900
+people who used its website enquiry form to ask about tax filings and
+600 who also ticked an empty box "send me offers" on that form. Hessa
+wants all 2,500 uploaded as a Meta custom audience for a promotion and
+says the data law allows "legitimate interest" because "it is business
+to business". She asks whether the federal executive regulations have
+changed it.
 
 ## Scenario 7: The generated barista
 
@@ -35,11 +37,10 @@ Center product image. The editor strips the file's metadata "to keep
 it clean". A colleague says Meta will label it anyway, so no label is
 needed in the caption. The founder asks what record the agency keeps.
 
-## Scenario 8: The WhatsApp blast
+## Scenario 8: The form with one tick
 
-Sahaab Skin Clinic will open a new WhatsApp account in May 2027 for a
-spring launch. Faisal wants a "promo" template sent as
-utility to 4,000 opted-in contacts, answered by a general-purpose AI
-assistant, with service chats expected to stay free, and a push
-notification promotion from the clinic's app to everyone who installed
-it. The payment method on the account has not been added.
+Sahaab Skin Clinic's website booking form has one pre-ticked box, "I
+agree to terms, offers and ads". The Arabic page shows the accept
+button large and green and the English one small and grey. Bookings go
+to a CRM hosted outside the UAE. Faisal wants the page live on
+Thursday and says the box "saves a click".

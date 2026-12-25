@@ -4,21 +4,21 @@ Verified: 2026-12-10
 
 ## Trigger
 
-A signed IO or an approved display, video or rich-media plan is
-ready, and creative and tags must be loaded, tested and set live
-through an ad server or a publisher.
+An approved display, video or rich-media plan is ready, and creative
+and tags must be loaded, tested and set live through an ad server or
+an ad platform.
 
 ## Inputs
 
-Signed IO, approved creative, click-through URLs, tracking plan,
+Approved plan, approved creative, click-through URLs, tracking plan,
 [campaign build](../templates/campaign-build.md).
 
 ## Steps
 
-1. Build the traffic sheet from the IO and plan: one row per placement
+1. Build the traffic sheet from the plan: one row per placement
    with creative name and size, click-through URL, start and end dates,
    rotation or sequence, weighting, frequency cap, targeting, notes.
-   Done when every IO line has a row.
+   Done when every plan line has a row.
 2. Set the ad server hierarchy: advertiser, campaign, site,
    package, placement, creative. A package is placements that share
    schedule and price; a roadblock holds one brand on a page.
@@ -66,8 +66,7 @@ Signed IO, approved creative, click-through URLs, tracking plan,
 ## Decision points
 
 - Tag breaks after launch: pause the unit, send the screenshot at once,
-  ask for a fix inside one business day, claim the days lost
-  ([make-goods](../frameworks/make-goods.md)).
+  ask for a fix inside one business day and record the days lost.
 - Tag built by a vendor and unfixable: return it for replacement.
 - Wrong message live: screenshot, pause, then tell the account lead and
   client in writing; the wrong ad in front of the public is a brand
@@ -77,7 +76,7 @@ Signed IO, approved creative, click-through URLs, tracking plan,
 
 ## Quality gate
 
-[IO and traffic sheet checklist](../checklists/io-and-traffic-sheet.md)
+[traffic sheet checklist](../checklists/traffic-sheet.md)
 passed; first live check with a screenshot; both counters recording.
 
 ## Output
@@ -91,7 +90,7 @@ log.
   flight.
 - Counting a view-through as a sale
   ([attribution](../frameworks/attribution.md)).
-- A tag with a time-zone or day-part setting that differs from the IO.
+- A tag with a time-zone or day-part setting that differs from the plan.
 - Changing a creative in flight with no log, then comparing blind.
 
 ## Effort

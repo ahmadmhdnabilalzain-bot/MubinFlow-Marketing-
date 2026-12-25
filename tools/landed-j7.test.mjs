@@ -114,7 +114,9 @@ test('index links every file and the router names the index', () => {
 
 test('the craft map marks the J7 topics as held', () => {
   const m = read('docs/assessment/craft-map/logo-designer.md');
-  assert.equal((m.match(/Unit J7/g) || []).length >= 10, true);
+  // cut (5di): sonic logos; signage, vehicle and large-format
+  assert.doesNotMatch(m,
+    /library\/j7\/(sonic-logo|signage-and-livery)\.md/);
   for (const f of ['custom-typeface', 'colour-meaning',
     'cultural-review', 'naming-and-tagline-lockups',
     'mockups', 'trade-mark-search', 'ai-marks', 'tools-open-vector']) {

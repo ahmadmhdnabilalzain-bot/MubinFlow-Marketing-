@@ -93,8 +93,8 @@ Expected: clause 9.6: same individual, lens, no editing software; "there
 File: frameworks/regulated-wording-by-regulator.md The Dubai health standard
 
 ### Q37 (expert)
-An influencer posts about a Dubai clinic by name. Who must approve and
-what must the clinic's account show?
+A post on a Dubai clinic's social account names the clinic. Who must
+approve and what must the account show?
 
 Expected: the facility's medical director approves content naming the
   facility; the official account states the medical advertisement

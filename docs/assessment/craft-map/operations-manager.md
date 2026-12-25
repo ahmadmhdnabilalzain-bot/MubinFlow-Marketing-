@@ -55,8 +55,8 @@ Topics: 66. Held: 58. Thin: 6. Missing: 2.
   Filled in L5: `operations-manager/library/l5/rca.md`
 - HELD: Meeting retro (~playbooks/meeting-retro.md)
 - HELD: KPI and OKR design for operations. Lacks: operational KPI tree,
-  target-setting, review cadence Filled in L5:
-  `operations-manager/library/l5/kpi-okr.md`
+  target-setting, review cadence
+  Filled in L5: `operations-manager/library/l5/kpi-okr.md`
 
 ## 2 Quality and service
 
@@ -139,9 +139,9 @@ Topics: 66. Held: 58. Thin: 6. Missing: 2.
 - HELD: Endpoint, device and network basics (~frameworks/access-management.md).
   Lacks: device rules, patching, remote work
   Filled in G12: `operations-manager/library/g12/secrets-and-devices.md`.
-- HELD: Third-party and sub-processor risk. Lacks: vendor due-diligence
-  scoring and a register Filled in G12:
-  `operations-manager/library/g12/vendor-risk-register.md`.
+- HELD: Third-party and sub-processor risk (~playbooks/vendors.md).
+  Lacks: vendor due-diligence scoring and a register
+  Filled in G12: `operations-manager/library/g12/vendor-risk-register.md`.
 - HELD: Disaster recovery exercises (~frameworks/business-continuity.md). Lacks:
   tabletop scripts and results log
   Filled in G12: `operations-manager/library/g12/restore-and-recovery-drill.md`.
@@ -149,6 +149,7 @@ Topics: 66. Held: 58. Thin: 6. Missing: 2.
 ## 5 People, vendors and admin (UAE)
 
 - HELD: Team leadership (~playbooks/team-leadership.md)
+- HELD: Vendors (~playbooks/vendors.md)
 - HELD: Client offboarding (~playbooks/client-offboarding.md)
 - HELD: Corporate admin calendar (licence, tax, VAT, insurance dates)
   (~frameworks/corporate-admin-calendar.md)

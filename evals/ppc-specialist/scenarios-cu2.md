@@ -5,16 +5,15 @@ Fixture clients are fictional.
 
 ## Scenario 33: a shortfall in the last fortnight
 
-Client: Rimal Roastery. A guaranteed sponsorship has delivered 41% of
-contracted units with 12 days of 30 left. The publisher says "we will
-catch up". Task: work out the position, what you ask in writing, and
-what remedy to claim.
+Client: Rimal Roastery. A Meta flight has delivered 41% of its planned
+impressions with 12 days of 30 left. Task: work out the position, what
+you check in order, and what you tell the client.
 
 ## Scenario 34: a cost-per-lead "guarantee"
 
-Client: Daleel Home Care. A publisher offers 300 guaranteed leads at
-AED 60 each and a make-good if short. Task: respond, with what is
-possible to guarantee.
+Client: Daleel Home Care. The owner asks you to guarantee 300 leads at
+AED 60 each from paid ads. Task: respond, with what is possible to
+promise.
 
 ## Scenario 35: no delivery on a narrow line
 

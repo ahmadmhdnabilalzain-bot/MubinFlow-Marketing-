@@ -66,8 +66,8 @@ missing is stated.
   `copywriter/library/g2/message-house.md`
 - Brand voice and tone charts: **held**.
   `copywriter/playbooks/brand-voice-and-messaging.md`
-- Brand platform, manifesto and purpose lines: **held**.
-  `copywriter/playbooks/brand-platform-and-launch-film.md`
+- Website headline lines and page openings: **held**.
+  `copywriter/playbooks/website-lines-and-social-film.md`
 - Big idea and campaign concepting: **held**.
   `copywriter/library/g2/idea-methods.md`
 - Reading and challenging a creative brief: **held**.
@@ -140,10 +140,12 @@ missing is stated.
 - Product descriptions: **held**. `copywriter/playbooks/product-descriptions.md`
 - SEO articles and writing for search: **held**.
   `copywriter/playbooks/seo-article.md`
-- Case studies and whitepapers: **held**.
-  `copywriter/library/l8/case-study-and-white-paper.md`
+- Case study pages: **held**.
+  `copywriter/library/l8/website-case-study.md`
 - Thought leadership and executive ghostwriting: **held**.
   `copywriter/library/l8/ghostwriting.md`
+- Decks and proposals: **held**.
+  `copywriter/library/l8/deck-and-proposal.md`
 - Employer brand and job ads: **held**.
   `copywriter/library/l8/job-ads.md`
 

@@ -175,18 +175,19 @@ evidence; never create duplicate profiles.
 File: playbooks/local-seo-multi-location.md
 
 ### Q25
-State the Apple and Google store test limits the SEO role should know.
+Where do you write a core phrase first, and why?
 
-Expected: Up to 70 custom product pages; up to three product page optimisation
-treatments; Play: one default graphics experiment or up to five localised.
+Expected: For the shortest field, in English and Arabic, then expanded; it
+must fit there before it goes anywhere else.
 
 File: frameworks/multi-channel-search-alignment.md
 
 ### Q26
-What does the SEO role own in app-store work, and what does it hand over?
+What does the SEO role own across video and social search, and what does it
+hand over?
 
-Expected: The demand map, term sheet, web-to-app bridge and measurement chain;
-listings and tests are not offered: advice only.
+Expected: The demand map, term sheet and measurement; production belongs to
+the film, video and social roles.
 
 File: frameworks/multi-channel-search-alignment.md
 

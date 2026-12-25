@@ -9,8 +9,6 @@ a hand-in with a gate. Examples use invented UAE businesses.
 
 ## Dialogue and repair
 
-- [ADR session](adr-session.md): cue, record, comp, fit by
-  measured offset, match the room and the floor.
 - [Dialogue premix](dialogue-premix.md): clip gain before a
   leveller, tone, room and noise match, the three-number match.
 - [Spectral repair and hand-over](spectral-repair-and-restoration.md):

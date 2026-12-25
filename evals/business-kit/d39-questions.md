@@ -29,7 +29,7 @@ Expected: The printer's stated figure; 3 mm only when silent.
 File: playbooks/make-the-business-card.md
 
 ### Q4
-Level: expert. Why is bleed larger on die-cut folders?
+Level: expert. Why is bleed larger on die-cut cards?
 
 Expected: The sheet shifts in the cut, so about 6 mm is common.
 

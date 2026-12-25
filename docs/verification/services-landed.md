@@ -109,8 +109,85 @@ for a paid social ad: radio is not sold.
 - `tools/held-floors.test.mjs` names the seven held packs and holders in
   place of a count of eight; crm-email is gone.
 
-## Still red
+## The exams under the word test
 
-- org-6 "five packs no longer send a matter to the operator":
-  `skills/logo-designer/SKILL.md` is 250 lines, the cap is 249. Passed
-  to the packages worker.
+`tools/lib/five-services.mjs` over `evals/`: 124 unlisted lines in 73
+files before, 57 lines in 34 files after. No question was removed and
+no heading count changed. The 57 are kept (rows with reasons sent to
+the packages worker): the client's own material, a refusal, a source
+or technical term, a case id that filed results name.
+
+- Questions on making or selling something outside the five now ask
+  about one of the five, from the pack's own page.
+- Business kit S5 is a new budget (AED 350) over cards, letterheads,
+  envelopes and a stamp.
+- Compliance mastery 6 and 8 (email list, WhatsApp blast) are now two
+  website-form consent cases.
+- Retrieval: five queries reworded; three of them pointed at removed
+  sections and now point at kept ones. Ranks with the search, index
+  built in a scratch copy: lg-27 1st, cm-13 9th, nl-08 3rd, nl-17 1st.
+  lg-19 is outside the top 10, as it was before the rewording.
+
+## The client word test
+
+No mark in the sources says which text a client reads, so
+`tools/client-ai-word.test.mjs` names the eight files and the intake
+folder exactly. Taking one out of the list was run and turns it red.
+
+## Ran
+
+- 132 test files that read `evals/`, and every landed test: the landed
+  tests pass.
+- Red, with the same failing names at the commit before this work:
+  audit-finish-invoice-vat, captions, package-sizes, retrieval-rerank,
+  rules-u01, rules-u07, senior-bar, skill-matrix.
+- The knowledge index is out of date at this base, and 39 other
+  retrieval questions point at sections that no longer exist.
+
+## Craft maps after the pruning (share 3, 77546bdac4 and later)
+
+Moved, so the map names the new page: the 16 sound pages now in
+`sound-design/library/sound-craft/`, and five renamed pages
+(deck-and-proposal, cut-native-style, service-orders, vendors,
+media-runner-scorecard). Two lines in the operations and
+managing-director maps were re-joined by the pruning and are unwrapped.
+
+Cut, so the expectation is taken out by name in its test:
+
+- f1 email design; f2 promotional products; g3 and g8 negotiation
+  craft; g8 quarterly review; g12 UAE HR administration.
+- h5 T70; m9 T70 and T77; j4 three topics; j5 three topics; j7 sonic
+  logo and signage.
+- m10 T60, and nine film-producer lines named in the test.
+- m15 two logo-designer and thirteen creative-director lines.
+- producer-h6 T37 and T44; sound-craft T32, T55 and T58.
+- f3 source S5310; depth-d1 source S12017.
+
+Map headers keep their first counts; m10 and m15 add the named cut
+lines to the lines listed, so a header cannot drift unnoticed. A
+lowered header and a missing held line were both tried: each turns its
+test red. All landed tests pass.
+
+## The business-kit and logo-designer exams read by meaning
+
+Rewritten onto what we sell, with their rubrics where one exists:
+business-kit S1, S3, S4 (stretch), scenarios 3, 5, 7, 10, B4, F7, F8,
+P3, W3-4, W4-3; questions F2 S1, M7 Q28 and Q31, D13 Q47, D39 Q4.
+Five J3 questions cited pages that are gone (Q16, Q18, Q21, Q23, Q33);
+each is now asked of a standing sector page, so the count stays. F7
+gained its own rubric. Logo-designer asks for logo work throughout;
+only stretch S2 changed (logo files for the client's wrap supplier).
+
+## The retrieval questions pointing at removed sections
+
+39 questions expected a section that is gone. Where the matter stands
+on another page the question now expects it there; the rest are new
+questions on standing pages, mostly for work we no longer sell. nc-06
+kept its live section and lost the dead one. Still 318 questions, with
+the same count of each type, service and step.
+
+With the knowledge index rebuilt (not committed here): retrieval 15 of
+15, rerank 13 of 13; exact recall at 3 is 68 of 72 (floor 92.6 per
+cent), held-out 53.1 (floor 50). The four exact misses (lg-15, lg-22,
+sc-18, ns-14) are not questions changed here. Several new paraphrase
+and none questions rank below ten on words alone, as such asks do.

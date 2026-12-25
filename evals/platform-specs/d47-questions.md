@@ -92,20 +92,19 @@ Expected: The right-to-left Arabic set, with the anchor version if anchors are
 File: ads/tiktok-snap-ads.md
 
 ### Q11 (expert)
-What limits does the ChatGPT ads help page state for headline, description and
-  images?
+Which campaign types and match types can appear beside AI answers?
 
-Expected: Headline up to 50 characters, description up to 100; 1200 x 1200
-  square and 1200 x 675 hero (still rolling out); 4 to 6 square images for the
-  carousel; UAE availability is not stated.
+Expected: Search, Shopping and Performance Max; exact and phrase only on
+  direct commercial intent, AI Max, broad match, Shopping and Performance
+  Max by contextual matching.
 
 File: ads/ai-search-ads.md
 
 ### Q12 (selection)
-A client in the UAE asks for ChatGPT ads next month. Advice?
+A client in the UAE asks for ads in AI Mode in Arabic next month. Advice?
 
-Expected: Availability for the UAE is not stated on the pages read; confirm
-  with the vendor before planning; write context hints not keywords.
+Expected: Neither the UAE nor Arabic is named; plan on none and keep Search
+  campaigns healthy.
 
 File: ads/ai-search-ads.md
 

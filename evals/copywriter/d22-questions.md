@@ -52,11 +52,11 @@ Expected: when the actor is irrelevant or the object is the focus
 File: frameworks/editing-passes.md Methods 3
 
 ### Q6 (expert, selection)
-You have a caption of 12 words and a six-page brochure. How many
+You have a caption of 12 words and a six-page website. How many
 passes does each get and which?
 
 Expected: caption: structure and proof, one read aloud (two passes);
-  brochure: all five in order, structure first.
+  website: all five in order, structure first.
 
 File: frameworks/editing-passes.md Choosing
 

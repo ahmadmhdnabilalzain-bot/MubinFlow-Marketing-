@@ -13,11 +13,11 @@ store-copy.md.
 the baseline. What now?
 Do not publish the number as fact. Label it "reported by Najm", get the
 customer's log, or use an anonymous version that says what was changed. File:
-library/l8/case-study-and-white-paper.md.
+library/l8/website-case-study.md.
 
 ### QL26 [expert]: why keep the month-one failure in a case study?
 A case with no obstacle reads as an advertisement; an honest obstacle makes the
-result believable. File: library/l8/case-study-and-white-paper.md.
+result believable. File: library/l8/website-case-study.md.
 
 ### QL27 [expert]: a draft Arabic tagline rhymes but drops the number. Decision?
 Drop the rhyme: sound never over meaning; the saj' must not alter the claim or
@@ -70,10 +70,9 @@ Page map with one job per page, home written last. Not a landing page (the brief
 is a site) and not template product text only. File: library/l8/site-copy.md.
 
 ### QL38 [selection]: a buyer is choosing between three freight vendors. Case
-study or white paper?
-Case study with a number: the buyer is choosing a vendor. A white paper suits a
-buyer deciding whether to act at all. File: library/l8/case-study-and-white-
-paper.md.
+study page or one proof line?
+Case study page with a number: the buyer is choosing a vendor. A proof line
+suits a quick, low-cost choice. File: library/l8/website-case-study.md.
 
 ### QL39 [selection]: a founder will present to investors tomorrow and send
 the file afterwards. One deck or two? Why?
@@ -112,5 +111,5 @@ outstanding words. File: library/l8/award-jury-copy.md.
 ### QL47 [expert]: what separates an op-ed byline from a polished
 corporate article under a personal name?
 The op-ed holds a position the person can defend and has read; the
-corporate article spends the executive's credibility on a brochure.
+corporate article spends the executive's credibility on sales copy.
 File: library/l8/ghostwriting.md.

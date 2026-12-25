@@ -129,8 +129,8 @@ hours before the Social Media Manager caught it.
   to recover; not a re-forecast to hide the miss.
 - Error costing the client money: offer a remedy in scope, time or
   re-delivery; price is not reduced and nothing beyond that is offered.
-- Public mistake: use the crisis desk and holding line
-  ([crisis desk](../library/m11/client-crisis-desk.md)).
+- Public mistake: post the holding line and correct in the same place
+  ([escalation talks](../playbooks/escalation-talks.md)).
 
 ## Traps
 

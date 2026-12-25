@@ -55,10 +55,6 @@ of executives who will post, with their consent in writing.
 - Comment controls: a Page can allow or restrict comments from all
   members; a member can limit comments to connections or block people
   and Pages. Plan for a Page post to be commented by anyone. [S12015]
-- Newsletters: made as a person or as a Page; an author can hold five
-  at once and waits two weeks after deleting or creating one; avoid
-  emoji in the title; the first issue invites connections and followers
-  to subscribe by notification. [S12017]
 - Prohibited tools: crawlers, bots, browser extensions and AI agents
   that copy data or automate activity are not allowed, nor tools that
   ask for your login or session tokens; official APIs and approved
@@ -77,10 +73,6 @@ of executives who will post, with their consent in writing.
   a closing slide with one next step, 8 to 12 slides, text readable on
   a phone at arm's length. Test two covers on the same document by
   posting the second version a month later.
-- Newsletter as a reader list. Use one only when there is a monthly
-  topic with a named reader; a subscriber is a notification, not a
-  follower. Trap: a newsletter for a client who cannot publish
-  monthly: a dead issue count is public.
 - Access hygiene. Every agency account is an admin of the Page, never a
   shared login to a person's profile. [S12016][S12018]
 
@@ -92,8 +84,7 @@ of executives who will post, with their consent in writing.
   group script: authenticity signals can limit posting. [S12015]
 - Teaching content with steps: a document post. Not a long text post:
   the 3,000 characters hide the structure.
-- A monthly report or insight: a newsletter, if a reader is named. Not
-  a one-off article.
+- We do not write newsletters.
 - A tool that promises auto-comments or auto-connects: refuse. Native
   scheduling or an approved partner instead. [S12018]
 

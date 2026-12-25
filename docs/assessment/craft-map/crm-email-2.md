@@ -65,11 +65,11 @@ line by line, inbox placement and seeds, spam-filter
 choice, send-time method, transactional email,
    newsletters, revenue
 attribution for email, flow holdouts. Adds
-  
+
 `frameworks/email-client-rendering.md`, `frameworks/rtl-email-build.md`,
-  
+
 `frameworks/bulk-sender-thresholds.md`, `frameworks/inbox-placement-tests.md`,
-  
+
 `playbooks/transactional-and-newsletter.md`,
 `frameworks/email-attribution.md`.
 2. Unit E2, platform references (8 topics):
@@ -77,7 +77,7 @@ HubSpot, Zoho and
    Salesforce object and workflow references, vendor-depth
 reference
    per ESP, WhatsApp template-API field reference, identity and CDP,
-  
+
 pipeline reporting, integrations (Zapier, Make, n8n, webhooks),
    push and RCS.
 Adds `frameworks/hubspot-reference.md`,
@@ -90,8 +90,8 @@ merge-field rules,
    language-preference capture, Ramadan and Eid send
 calendar, UAE
    benchmark table, chatbot design and voice or callback. Adds
-  
+
 `frameworks/arabic-merge-fields.md`, `frameworks/crm-calendar-uae.md`,
-  
+
 `frameworks/chatbot-design.md`.
 

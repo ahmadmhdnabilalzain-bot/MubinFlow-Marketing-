@@ -56,8 +56,7 @@ ad itself, not on the landing page alone [S4101].
    line it breaks.
 3. Google: the owner files a complaint against the advertiser's
    URL, for the countries and industries where the owner has shown its
-   rights [S4101]. Microsoft: contact the advertiser first, then the
-   concern form [S4102]. The client's authorised person files; the
+   rights [S4101]. The client's authorised person files; the
    agent prepares the pack.
 4. Hold the brand campaign meanwhile ([brand bidding](brand-bidding.md)).
 5. Review again after 14 days [judgment]. Complaints do not undo past
