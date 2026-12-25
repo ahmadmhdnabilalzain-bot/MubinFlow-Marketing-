@@ -2819,7 +2819,10 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   leaves the code whole: its code, knowledge, questions, documents, settings,
   tests, screens and every mention. Owner, same day, on the lead's advice to
   keep the Conversion Specialist for checking that every website page leads
-  visitors to contact or buy: "Fine keep him".
+  visitors to contact or buy: "Fine keep him". Owner, same day, on the knowledge
+  pages outside the five services: "Who told you to work on knowledge? I gave
+  you 4 tasks only"; then, asked whether they stay out: "No we dont do email
+  campaigns, not billboards".
 - 5dj: package 1 is 12 pieces a month and package 2 is 24. The lead's mix until
   the owner says otherwise: an equal share of statics, carousels, motion and
   cinematic reels (3 of each, 6 of each); in package 2 the client splits the 12
