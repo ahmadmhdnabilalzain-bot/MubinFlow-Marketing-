@@ -31541,6 +31541,27 @@
    "kinds": "all"
   },
   {
+   "id": "L-5du",
+   "source": {
+    "ledger": "5du",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"is this document applied with us, or what we have is ",
+    "better?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every agent's instructions carry its duties, with a test."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

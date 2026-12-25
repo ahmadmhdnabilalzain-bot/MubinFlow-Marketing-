@@ -2854,3 +2854,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5dt: no agent, prompt, tool or step reads the old knowledge pool (`skills/`,
   its index and every copy). There is no switch and no way back to it. Its files
   stay until the owner says delete.
+- 5du: every one of the 23 agents carries in its own instructions what it is
+  for, what good work of its trade is, what it decides and what is not its call,
+  taken from that paper as edited by the lead. What the paper holds against the
+  owner's rules stays out: email marketing, live shoots, creators, meetings,
+  hosting, accounts before payment, staff scores, legal clearance.

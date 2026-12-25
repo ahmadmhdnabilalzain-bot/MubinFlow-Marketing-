@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T18:12Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T18:42Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -24,13 +24,15 @@ is added here the moment it comes.
   `ooo-` In the chart
 - **1.6** Proof before the merge and again on main
   `----` After all three tasks are joined
+- **1.7** Your paper on the 23 positions: the useful part is used
+  `----` Read, edited by me; goes into each agent's instructions
 
 ## 2 Task 2: closed loops
 
 - **2.1** Every talk between agents is a loop, never one way
-  `o---` 6 parts joined since 17:43; checked again on the joined version
+  `o---` 9 parts joined; checked again on the joined version
 - **2.2** No talk ends without a final confirmation
-  `----` 48 kinds pass alone; 1 never ended (being mended), 3 unproven
+  `----` 48 kinds pass alone; the endless one is mended, to be rerun
 - **2.3** The manager's approval after checking the work is the confirmation
   `o---` Built, joining
 - **2.4** Talks are open, like in a real company
@@ -47,23 +49,23 @@ is added here the moment it comes.
 - **3.2** An agent does not disagree with its manager
   `o---` Written: a question or "I am stopped by", never a no
 - **3.3** The manager has the whole brief and chat history
-  `o---` Ads, search, read-back show all; the other places follow
+  `o---` Brief and client words now at one point for all; joining
 - **3.4** Managers run on the higher model
   `o---` Opus for decisions is written for all three, in review
 - **3.5** The chat cannot end with something still missing
   `----` Being built
 - **3.6** Nothing assumed, nothing left to sort out later
-  `----` A path that assumed facts was found and is being removed
+  `----` The path that assumed facts is out; joining the chat
 - **3.7** Missing: no payment, no link, order on hold
   `o---` Payment reads the list; the study fee and old roads go out
 - **3.8** "Later": chat saved, on hold, told to come back
   `----` Being built
 - **3.9** A manager's change reaches the maker as a task
-  `o---` A clock step is added where nothing asked the maker again
+  `o---` Maker gets the task again with the whole answer; joining
 - **3.10** The maker does it, the manager checks it
   `o---` Same work as the line above
 - **3.11** Words arrive whole: not cut, summed up or limited
-  `o---` Two places still cut a client's long text; being mended
+  `o---` Meeting record refused two-line answers; being mended
 - **3.12** Both sides say all the other needs
   `----` List written; the code that refuses less is written too
 - **3.13** Three rounds only as an alarm, never the way
@@ -78,7 +80,7 @@ is added here the moment it comes.
 - **4.1** One list of what every message must hold
   `o---` List written and read by the lead
 - **4.2** No conversation goes in without it
-  `o---` First road wired and read by the lead; two workers on the rest
+  `o---` First kinds of talk wired; two workers on the rest
 - **4.3** An agent tells its manager all needed to decide
   `----` Wired on the first road only
 - **4.4** A manager says exactly what changes, and how
@@ -120,15 +122,15 @@ is added here the moment it comes.
 - **6.5** Nothing asked of the client after payment
   `----` 0 of 100 with a website or pages; 27 to 30 of 30 with nothing
 - **6.6** The agent in the chat has its own browser
-  `o---` Written and mended; joined to the chat, not on main
+  `o---` In the chat version; three parts not yet on in the app
 - **6.7** It studies the website: look, age, services, sector
-  `----` Being built
+  `o---` Written; looking at pages is not yet on in the app
 - **6.8** It opens each social page and reads it
   `o---` Written for each platform, not tried on a real one yet
 - **6.9** Social pages not on the website: it asks for them
-  `----` Being built
+  `o---` Written; tried on made-up pages only
 - **6.10** It says what it checked, then what is missing
-  `----` Being built
+  `o---` Written; tried on made-up pages only
 - **6.11** It asks what is missing one after the other
   `----` Being built
 - **6.12** It confirms the list is complete, 100%
@@ -140,7 +142,7 @@ is added here the moment it comes.
 - **6.15** No website yet: a longer brief, the client tells us all
   `o---` Story lines written; 150 played clients show gaps, in work
 - **6.16** Logical order: logo first, then website, then search
-  `----` One table for the chat and the payment is being built
+  `----` One table is written; the chat and payment read it
 
 ## 7 Task 4: an agent for every task
 
@@ -160,9 +162,9 @@ is added here the moment it comes.
 - **8.3** Kept: the study of the 53 websites
   `o---` Checked again before the merge
 - **8.4** Old walk-throughs and trial orders go, with their logs
-  `----` In work; a report still used as proof waits for new tests
+  `----` 1,421 more files gone (18:38), by the worker's count
 - **8.5** Decoration and tea pictures go, with their logs
-  `----` Next
+  `----` Tea pictures and logs gone, by the worker; I check at the end
 - **8.6** Tests that failed before the four tasks go
   `----` After the three tasks are on main
 - **8.7** Files no service uses are gone
@@ -172,7 +174,7 @@ is added here the moment it comes.
 - **8.9** Proof that nothing you asked to remove remains
   `----` Test is being written
 - **8.10** No agent linked to the old knowledge pool, at all
-  `----` Largest link cut (17:58); eight kinds of link found in all
+  `----` Most links cut; a second worker looks for any left
 
 ## 9 How every order is applied
 

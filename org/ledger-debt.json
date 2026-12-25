@@ -1629,6 +1629,19 @@
   "added": "2026-12-25"
  },
  {
+  "id": "5du",
+  "grade": "partial",
+  "unit": "w-role-duties",
+  "plan": [
+   "Every agent's instructions carry its duties, with a test."
+  ],
+  "files": [
+   "docs/briefs/w-role-duties.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5dt",
   "grade": "partial",
   "unit": "w-old-pool-cut",

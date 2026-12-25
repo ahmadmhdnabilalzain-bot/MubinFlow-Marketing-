@@ -1,12 +1,12 @@
 # Handover
 
-Updated: 2026-12-25T18:12Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T18:42Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5dt, 25 Dec, the owner awake)
+## THE ORDER IN FORCE NOW (5db to 5du, 25 Dec, the owner awake)
 
 One to three: proof, merge, the same proof on `main`; then four, then five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
@@ -14,20 +14,20 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   5c481155; joining I 6c9e88a1, p2, N, web, L. THE MEASURE: tools judge
+   80f108e4; next J 9207c8ca, E, I, N, Q, L, C, G. THE MEASURE: tools judge
    2eyGofKkN6RMWLfFJC, `w-review-loops-tools` a000bb7d (new row: what
    starts the change; 21 talks to clear). ONE RULE: stands:false hands its
    words to the maker, one rework, asker checks, else HELD, account manager
-   told. NEW (5dp, brief w-full-talks): A Q 2fvRRW9QgeY1ubgwwe 6d7d3c16,
-   B H 2eNy3j6D6s93EfmEuV a5abebf4. THEN I
-   2dcDznHVwUcBBfXqFQ 1f6d2064 (NO), L 2cfnmfnfSwqDsyZ7KA d9913bea yes, G
+   told. NEW (5dp, brief w-full-talks): A Q 2fvRRW9QgeY1ubgwwe c1f09619,
+   B H 2eNy3j6D6s93EfmEuV d6ce8fec. THEN I
+   2dcDznHVwUcBBfXqFQ 62d31f38, L 2cfnmfnfSwqDsyZ7KA 35240370, G
    2epCbE78tq3qrkVhCi fe7834c6 (patch), web 2cfYPrHtCimGnQSWG1 1db02169, E
-   2fsMdCezphqDxnGJ29 35f6ec30, J j3 65b5bff1, T 2gMXHuAxpNHLcRSbgh abe44363, N
-   2dfyTdusDqehizQ4Sg b0891777, K 2e6PQSRBPrWR6T2pZc 8003a281 (H 7d783695), D
-   2ecpFHfEvD3gRVAPpR, p2 2fb6Lf7Am818gLYsdC 4ee6663f. JUDGES:
+   2fsMdCezphqDxnGJ29 a52986f1, J j3 9207c8ca, T 2gMXHuAxpNHLcRSbgh de1fa0cc, N
+   2dfyTdusDqehizQ4Sg 6f08afb5, K 2e6PQSRBPrWR6T2pZc 07d8db96 yes, D
+   2ecpFHfEvD3gRVAPpR c1e086c5, p2 2fb6Lf7Am818gLYsdC 4ee6663f. JUDGES:
    2dSUc8e1RYYRPeEGx3 (Q, web, N), app 2ejzLyJih7An4ezfrB (K, D), F
    2g7pXfwnPEeM5j28bC (K, T, J), B 2eLuH5fiSqFcGyTiLC (G, I, L), J (E, L2), P
-   2gFGW8LK3XUjhKjAKr. C 2fg5y8GQYiGh914xG7 2526e4bb (tools judge).
+   2gFGW8LK3XUjhKjAKr. C 2fg5y8GQYiGh914xG7 dd007de5 (tools judge).
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
    `w-services-only-five` 3bdbec5b, 879ca078: yes of 2gWqNddtE8CPqP3A4U;
    yes too: Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9, CI 2fJsWnxv1b2qqWE2mW, click cap
@@ -38,18 +38,18 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
    `w-clean-docs`. Kept: screenshots of Insurance Brokers and Projects, the
    study of the 53 websites. His website order and all old trials go.
    THEN (5dn) small tests, one at a time, by his word, each run twice.
-JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` f54bedc7; joins
-879ca078 + 9c7fc0d2 now, then the lead starts the whole check. FROZEN
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` a183e09c, services in;
+whole check = run 51827732239, reds with CI 2fJsWnxv1b2qqWE2mW. FROZEN
 (P counts, R reads); names out of here; briefs deleted; PR 69; proof.
 HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
 HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
 is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
-5dt: NO AGENT READS THE OLD POOL (brief w-old-pool-cut), 2gWqNddtE8CPqP3A4U.
+5dt: OLD POOL CUT 2gWqNddtE8CPqP3A4U; 5du: w-role-duties, p2 (after it).
 5dq 5dr 5ds, first chat (w-intake-study): list 2ezDMnL8xJ6wTHvFRw, browser
 2cubj9sbXTYXePY6LW, reader 2ea827aggcuDG88VCF, no limit 2fnRiF7RtmfAjEJtiw,
 old ways 2g3XogYceJ7Gevey7p, map 2ghZ3bdpHXz6ykAPau, logo first (service
-order) 2gAiQEg8oUhH1EZipz, content L. JOIN FIRST, REVIEW ON THE JOIN: core
-tools, w-join-app 2gFGW8LK3XUjhKjAKr, w-join-chat 2ehDAU9eN2GumQaRnf, M all.
+order) 2gAiQEg8oUhH1EZipz, content L. JOIN, THEN REVIEW: app = w-talks-k (K),
+pool reader 2gFGW8LK3XUjhKjAKr, w-join-chat 2ehDAU9eN2GumQaRnf, M all.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 

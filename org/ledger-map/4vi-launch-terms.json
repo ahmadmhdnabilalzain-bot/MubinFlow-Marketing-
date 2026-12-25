@@ -1813,6 +1813,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5du",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-role-duties.md"
+  ],
+  "why": "the lines are written; the agents get them next"
+ },
+ {
   "id": "5dt",
   "class": "rule",
   "grade": "partial",

@@ -5804,3 +5804,13 @@ The owner's words are in
   Rule: no agent, prompt, tool or step reads the old knowledge pool
   (`skills/`, its index and every copy). There is no switch and no way back
   to it. Its files stay until the owner says delete.
+- **5du** (2026-12-25) Owner, sending an own paper on the 23 positions: "is
+  this document applied with us, or what we have is better?"; "If there's
+  anything useful from it, maybe we can use it"; "I'm gonna leave that to you
+  totally to decide if it's useful or not, and edit stuff on it if you want,
+  do whatever, because I'm relying on you".
+  Rule: every one of the 23 agents carries in its own instructions what it is
+  for, what good work of its trade is, what it decides and what is not its
+  call, taken from that paper as edited by the lead. What the paper holds
+  against the owner's rules stays out: email marketing, live shoots, creators,
+  meetings, hosting, accounts before payment, staff scores, legal clearance.
