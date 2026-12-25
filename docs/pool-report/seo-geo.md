@@ -19,20 +19,20 @@ token is counted as four characters unless a line says it was measured.
 - Prune ingest and baseline records of files that are gone [skip ci]
 - Close the talent and UGC rules under 5di; repoint three [skip ci]
 
-Ingest journal: 668 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 692 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-1932 sources, 11737 KB.
+1933 sources, 11727 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 200 KB |
-| craft | 885 | 5921 KB |
+| craft | 885 | 5920 KB |
 | taste | 41 | 131 KB |
-| studies | 710 | 3963 KB |
-| review-bar | 251 | 1392 KB |
+| studies | 712 | 3969 KB |
+| review-bar | 250 | 1376 KB |
 | order-steps | 18 | 131 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,11 +44,11 @@ Ingest journal: 668 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1645 sources (9854 KB) are common to every service and copied into this one;
+1646 sources (9844 KB) are common to every service and copied into this one;
 194 (1216 KB) are shared with some services; 93 (680 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
-- docs/standards/judge-standards.md (121 KB)
+- docs/standards/judge-standards.md (113 KB)
 - skills/compliance/sources.md (96 KB)
 - skills/quality-reviewer/sources.md (66 KB)
 - skills/marketing-analyst/sources.md (63 KB)
@@ -66,9 +66,9 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | step | size | tokens (about) |
 | --- | --- | --- |
 | make | 288 KB | 73811 |
-| review | 211 KB | 54074 |
+| review | 211 KB | 54043 |
 | plan | 175 KB | 44798 |
-| study | 266 KB | 68058 |
+| study | 266 KB | 68131 |
 | all | 173 KB | 44220 |
 
 - make opens: rules, craft, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 273773 | 68443 |
+| stable door prefix (cached) | 273719 | 68430 |
 | pack list after it | 429 | 107 |
 
 By size, 90.9 per cent of a call is the stable prefix, which a warm call reads
