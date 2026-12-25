@@ -16,6 +16,8 @@ import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
+import { openAsk } from "./open-talk.mjs";
+import { unnamedProblem } from "./call-name.mjs";
 import { findingsOnly, isBlindRead, isRuleRead } from "./rule-door.mjs";
 import { isWarm } from "./prefix-warmth.mjs";
 import { leadCache } from "./cache-lead.mjs";
@@ -120,15 +122,22 @@ function warmth(k, system, model) {
     : { prefix: k.prefix, warm: at(k.prefix) };
 }
 
-/** One call: { text, costUsd, model }. Throws when the model that
- * answered is not the one asked for. Needs `withUsage` around it.
+/** One seat call: { text, costUsd, model }. Throws when the model that
+ * answered is not the one asked for. Needs `withUsage` around it. The
+ * seat may ask colleagues first (open-talk.mjs).
  * `guides`: repository files every call of this step reads whole; they
  * go in the cached system text, once. Stable text given in `system`
  * after stable-mark.mjs's mark is cached the same way, and is not read
  * for the call's actions. */
-export async function claudeAsk({ model, system = "", task, files = [],
+export function claudeAsk(o) {
+  const why = unnamedProblem(o);
+  return why ? Promise.reject(new Error(why)) : openAsk(o, askOnce);
+}
+
+/** The one metered call; `invite` tells the seat it may ask. */
+async function askOnce({ model, system = "", task, files = [],
   step, actions, actionText, notesRoot, guides = [], maker, queries,
-  cardWrite }) {
+  cardWrite, invite, channel, work }) {
   const alias = aliasOf(model);
   // a rule read goes with its own rules only, a blind read with
   // nothing but its line (rule-door.mjs)
@@ -139,15 +148,18 @@ export async function claudeAsk({ model, system = "", task, files = [],
   const makerWrite = maker ? { system, task, files, guides, maker }
     : undefined;
   const own = ruleRead ?? makerWrite;
+  // the invite is the same bytes for a role: it stays in the cache
+  const told = invite ? `${invite}\n\n${system}` : system;
   const systemOf = (k) => {
-    if (!own) return withKnowledge(system, k, guidesText(guides, k));
-    return k.prefix ? `${k.prefix}\n${system}` : system;
+    if (!own) return withKnowledge(told, k, guidesText(guides, k));
+    return k.prefix ? `${k.prefix}\n${told}` : told;
   };
   const passages = (k) => (own ? task : withPassages(task, k));
   // a run of several pages reads one text for its actions, so each of
   // its calls is given the same guides and passages
   const acted = queries ? queries.join("\n") : task;
   return gatedCommand({ provider: "anthropic", model, query: task, queries,
+    named: { channel, work },
     ...(cardWrite ? { cardWrite: { system, files, guides } } : {}),
     actions, actionText: actionText ?? `${unstable(system)}
 ${acted}`,

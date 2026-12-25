@@ -54,7 +54,8 @@ test('5aw: the film music prompt is written and judged', async () => {
     else process.env.ELEVENLABS_API_KEY = held;
     fs.rmSync(dir, { recursive: true, force: true });
   }
-  assert.deepEqual(calls.map((c) => c.step), ['draft', 'review', 'adjust']);
+  assert.deepEqual(calls.map((c) => c.step), ['draft', 'review', 'adjust',
+    'confirm']);
   const guide = fs.readFileSync(`${ROOT}/${GUIDE}`, 'utf8').trim();
   for (const c of calls) assert.ok(c.task.includes(guide), c.step);
   assert.ok(sent.length > 0);

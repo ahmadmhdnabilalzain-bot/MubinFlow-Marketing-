@@ -1,6 +1,7 @@
 // The doors of comments, standing wishes and the campaign's direction
 // for the social order on a host (LEDGER 4zh). Each model call is made
 // under the order's job, so it is metered like every other.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { judgeNotes } from './app-lessons.mjs';
@@ -14,6 +15,7 @@ import { makeDirections } from './social-directions.mjs';
 import { writeBrief } from './social-order-text.mjs';
 import { withUsage } from './usage.mjs';
 import { refuseByWishes } from './wish-checks.mjs';
+import { seatSay } from './talk-say.mjs';
 import { claimFolders } from './social-folder-owner.mjs';
 
 /** The brief every writer, designer and judge reads: the client's
@@ -49,8 +51,9 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     return withUsage({ job, step, role, order: o,
       service: 'social-content', root: jobsRoot }, fn);
   };
-  const seat = (client, role, step, o) => (r) => metered(client, role,
-    step, o, () => ask(r));
+  // the reader and the maker of a talk are each metered as themselves
+  const seat = (client, role, step, o) => (r) => metered(client,
+    r.role ?? role, step, o, () => ask(r));
   const readOne = async (row) => {
     const told = row.order
       ? await briefOf(row.client, row.order).catch(() => ({})) : {};
@@ -69,9 +72,16 @@ export function commentPorts({ records, profile = records, ask, briefOf,
       .map((x) => x.value).find((x) => x.order === order
         && x.words === words && x.reading?.ideaRefused !== undefined);
     if (held) return held.reading;
+    const key = `${client}/${order}/${createHash('sha256').update(words)
+      .digest('hex').slice(0, 16)}`;
+    const talks = await records.get('comment-talks', key) ?? { talks: [] };
+    const save = () => records.put('comment-talks', key, talks);
     return readComment({ model, comment: words, piece, service: 'social',
       told: await briefOf(client, order),
-      ask: seat(client, 'account-manager', 'comment-read', order) });
+      ask: seat(client, 'account-manager', 'comment-read', order),
+      keep: { talks: talks.talks, save, id: `${key}/reading`,
+        reading: talks.reading,
+        hold: (r) => { talks.reading = r; return save(); } } });
   };
   return {
     sort,
@@ -94,6 +104,9 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     wishFaults: async (c, o, piece) => refuseByWishes({ model, piece,
       wishes: liveWishes(await readBook(profile, c)),
       ask: seat(c, 'creative-director', 'wish-check', o) }),
+    // the seats of the talk about a refused piece
+    wishSay: (c, o) => seatSay((r) => metered(c, r.role, 'wish-check', o,
+      () => ask(r))),
     watchFor: () => judgeNotes(records, 'social'),
   };
 }

@@ -102,7 +102,8 @@ export const draftTokens = (sheet, seat) => estimateSeatTokens(
   writerSystem(seat), writerTask(sheet, seat));
 
 async function writeOne(seat, sheet, round, d, extra) {
-  const call = () => d.ask({ model: seat.model, system: writerSystem(seat),
+  const call = () => d.ask({ work: 'concept-cards',
+    model: seat.model, system: writerSystem(seat),
     task: writerTask(sheet, seat, extra), cardWrite: true });
   let costUsd = 0;
   try {

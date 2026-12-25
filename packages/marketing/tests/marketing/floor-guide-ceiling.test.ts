@@ -8,7 +8,7 @@ import {
 } from "../../src/marketing";
 import {
   checkerOn, CHECKER_MODEL, floorRoot, goodDraft, onceRefusing, studyOf,
-  WRITER_MODEL,
+  WRITER_MODEL, rulerOn,
 } from "./floor-guide-kit";
 
 const ceilings: (number | undefined)[] = [];
@@ -30,7 +30,8 @@ describe("no cost ceiling on a Claude floor call (4nd)", () => {
       } };
     const refuse = onceRefusing({ "general-type": "vague, no number" });
     const checker = checkerOn((n, k) => refuse(n, k));
-    return marketingFloorGuidelines({ root, writer: spy(writer),
+    return marketingFloorGuidelines({ ruler: rulerOn(),
+      root, writer: spy(writer),
       checker: spy(checker),
       ...(oneCallChars === undefined ? {} : { oneCallChars }),
       now: () => "2026-12-17T08:00:00Z" });

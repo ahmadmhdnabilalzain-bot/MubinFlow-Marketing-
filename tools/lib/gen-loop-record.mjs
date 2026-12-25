@@ -80,10 +80,9 @@ function stepProblems(r) {
   return bad.map((s) => `step ${s.name} is ${s.status}`);
 }
 
-/** A version 2 record with review points holds their talk, confirmed
- * (org/talk-channels.json); older records are read as they are. */
+/** A record with review points holds their talk, confirmed
+ * (org/talk-channels.json), whatever its age or version. */
 function talkGate(r) {
-  if (!(r.version >= 2)) return talkProblems(r.talks);
   if ((r.adjustments?.length ?? 0) > 0 && !(r.talks?.length)) {
     return ["the review's points were never confirmed"];
   }
@@ -94,7 +93,7 @@ function talkGate(r) {
 export function recordProblems(r, content) {
   if (!r || typeof r !== "object") return ["no loop record"];
   const out = [...stepProblems(r), ...talkGate(r),
-    ...talkProblems(r.rules?.talks)];
+    ...(r.rules?.talks ? talkProblems(r.rules.talks) : [])];
   if (!r.job) out.push("no job id");
   const segs = r.pool?.segments ?? [];
   if (segs.length === 0 || segs.some((s) => !s.id || !s.sha)) {

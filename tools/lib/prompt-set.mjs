@@ -52,7 +52,7 @@ export async function askRecords({ ask, maker, items, system }) {
     + 'guide lines it follows. Change no prompt. Answer JSON only: '
     + '{"records":[{"id":"","followed":[1]}]}\n'
     + items.map((i) => `[${i.id}] ${i.prompt}`).join('\n');
-  const r = await ask({ system, task, maker,
+  const r = await ask({ work: 'generation-plan', system, task, maker,
     record: items.map((i) => i.id) });
   const got = rows(json(r.text), 'records');
   return { followed: new Map(items.map((i) => [i.id,
@@ -67,7 +67,8 @@ const promptOf = (text) => text.slice(text.indexOf(MARK) + MARK.length)
 
 /** The writer mends one prompt the reading sent back. */
 const mender = (o, system) => async (text, found, id) => {
-  const r = await o.ask({ system, maker: o.maker, mend: id,
+  const r = await o.ask({ channel: 'rule-read',
+    system, maker: o.maker, mend: id,
     task: `${text}\n\nThe reader sent this prompt back:\n${found.map((f) =>
       `- ${f.why ?? f.answer}: ${f.fix ?? ''}`).join('\n')}\n\nMend it. `
       + 'Answer JSON only: {"prompt":""}' });
@@ -109,7 +110,8 @@ export async function writeSet({ ask, maker, jobs, brand = '',
       + 'each with its own id');
   }
   const system = writerSystem(maker);
-  const first = await ask({ system, maker, task: writeTask(jobs, brand),
+  const first = await ask({ work: 'generation-plan', system, maker,
+    task: writeTask(jobs, brand),
     set: jobs.map((j) => j.id) });
   const drafts = rows(json(first.text), 'prompts');
   const o = { ask, maker, jobs, brand, services, hold,

@@ -4,6 +4,7 @@
 // (two Claude models), and their verdicts. Pure: no tool runs
 // here, so a server can read a record without any checker installed.
 import { z } from "zod";
+import { MarketingConsult } from "@payroll/contract";
 import { marketingToolsRecordProblems } from "./tools-record";
 import type { MarketingToolsRecord } from "./tools-record";
 import { judgedProblems } from "./judged-lines";
@@ -31,7 +32,7 @@ const Review = z.strictObject({
   at: z.string().min(10).max(40),
 });
 const Round = z.strictObject({
-  n: z.number().int().min(0).max(2),
+  n: z.number().int().min(0).max(3),
   textHash: z.string().regex(/^[0-9a-f]{64}$/),
   engineFaults: z.array(Finding).max(500),
   tools: z.array(z.strictObject({ tool: z.string().max(40),
@@ -54,7 +55,9 @@ export const MarketingArabicRecord = z.strictObject({
   date: z.string().min(10).max(40),
   verdict: z.enum(["approved", "held"]),
   heldBecause: z.string().max(2000).optional(),
-  rounds: z.array(Round).min(1).max(3),
+  rounds: z.array(Round).min(1).max(4),
+  /** The readers' talks with the writer (channel `arabic-approve`). */
+  talks: z.array(MarketingConsult).max(2).optional(),
 });
 export type MarketingArabicRecord = z.infer<typeof MarketingArabicRecord>;
 export type MarketingArabicReview = z.infer<typeof Review>;

@@ -4,6 +4,9 @@
 import { runCheck } from "@payroll/marketing-arabic-check";
 import { readPanel, type PanelResult, type Piece }
   from "@payroll/marketing-reader-panel";
+import {
+  marketingTalkMemory, type MarketingTalkShelf,
+} from "@payroll/engine/marketing";
 import type { GatePiece, GatePorts, GateRecord } from "./gate-types";
 
 const ARABIC = /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/;
@@ -33,9 +36,11 @@ function panelRecord(r: PanelResult, at: string): GateRecord {
 }
 
 async function panel(p: GatePiece, g: GatePorts, lines: string[],
-  rewrite: GatePorts["rewrite"]): Promise<PanelResult> {
+  rewrite: GatePorts["rewrite"], talks: MarketingTalkShelf,
+  rewritten = false): Promise<PanelResult> {
   return readPanel(toPiece(p, lines), { session: g.session!,
-    model: g.model ?? "unset",
+    model: g.model ?? "unset", talks, rewritten,
+    ...(g.ruler ? { ruler: g.ruler } : {}),
     ...(rewrite ? { rewrite } : {}),
     ...(g.skillsRoot ? { skillsRoot: g.skillsRoot } : {}),
     ...(g.now ? { now: g.now } : {}) });
@@ -54,12 +59,13 @@ export async function gateArabic(p: GatePiece, g: GatePorts):
   Promise<ArabicOut> {
   const at = (g.now ?? (() => new Date()))().toISOString();
   const records: GateRecord[] = [];
-  let r = await panel(p, g, p.lines, g.rewrite);
+  const talks = marketingTalkMemory();
+  let r = await panel(p, g, p.lines, g.rewrite, talks);
   records.push(panelRecord(r, at));
   if (r.status !== "passed" && g.rewrite) {
     const lines = await g.rewrite(toPiece(p, r.lines),
       { findings: r.findings, notes: [] });
-    r = await panel(p, g, lines, undefined);
+    r = await panel(p, g, lines, undefined, talks, true);
     records.push(panelRecord(r, at));
   }
   if (r.status !== "passed") {

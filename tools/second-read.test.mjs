@@ -68,12 +68,15 @@ async function lastReturn(name, choose, more, seen = () => {}, talkAsk) {
   return { ...b, asked, order: read(file), file, o };
 }
 
+// the seat above signed: the account manager, who returned it, confirms
+const taken = () => says('{"settled":true,"words":"my points are met"}');
+
 const ROAD = { road: 'another-road', words: 'Lead with the opening hours.' };
 const reads = (o) => o.approvals.filter((a) => a.kind === 'second-read');
 
-test('another road: remade once and signed by the same seat', async () => {
+test('another road: remade once and signed by the final seat', async () => {
   const b = await lastReturn('road', ROAD,
-    ({ make, pass }) => [make(4), pass(4)]);
+    ({ make, pass }) => [make(4), pass(4), taken()]);
   assert.equal(b.code, 0, b.out);
   assert.equal(b.asked.length, 1);
   assert.equal(b.asked[0].seat, 'managing-director');
@@ -146,7 +149,7 @@ test('a maker that would repeat itself follows the road', async () => {
     followed ? 'pass' : 'return', v, followed ? ['s2-1', 's3-1'] : [])
     .run(r));
   const b = await lastReturn('follow', ROAD,
-    () => [maker(4), signer(4)], (o) => { order = o; });
+    () => [maker(4), signer(4), taken()], (o) => { order = o; });
   assert.equal(b.code, 0, b.out);
   assert.equal(followed, true);
 });

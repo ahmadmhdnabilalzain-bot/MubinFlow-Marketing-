@@ -3,6 +3,7 @@
 // live form. It reads the order file and its build, calls the coded
 // steps of packages/site-deploy and records what happened on the order.
 // deps: { env, http, options (DeployOptions), bundle, tell, tools }.
+import { orderTalkProblems } from './talk-gate.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -131,6 +132,8 @@ function blocked(ctx) {
   const changed = releaseProblems(order, path.resolve(file),
     { copy: deliveredCopy(ctx.jobNumber) });
   if (changed.length) return changed.join('; ');
+  const open = orderTalkProblems(order, ctx.jobsRoot);
+  if (open.length) return open.join('; ');
   // 5bi: our own site never goes live without one of its products
   const left = ownSiteProductFaults(order, file);
   if (left.length) return left.join('; ');

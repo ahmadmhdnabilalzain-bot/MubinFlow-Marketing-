@@ -17,7 +17,7 @@ type Agent = MarketingTalk["asker"];
 
 const no = (why: string): MarketingTalkMove => ({ ok: false, why });
 const yes = (talk: MarketingTalk): MarketingTalkMove => ({ ok: true, talk });
-const turnsOf = (t: MarketingTalk) => t.turns ?? [];
+const turnsOf = (t: MarketingTalk) => t.turns;
 const add = (t: MarketingTalk, by: Agent, kind: MarketingTalkTurn["kind"],
   text: string, at: string): MarketingTalk => ({ ...t,
   turns: [...turnsOf(t), { by, kind, text, at }] });
@@ -67,7 +67,7 @@ function acked(t: MarketingTalk): string[] {
 
 /** The agents whose move the talk waits for; [] when it has ended. */
 export function marketingTalkWaits(t: MarketingTalk): Agent[] {
-  if (t.state === "confirmed" || t.turns === undefined) return [];
+  if (t.state === "confirmed") return [];
   if (t.ruler !== undefined) {
     if (!ruled(t)) return [t.ruler];
     const have = acked(t);
@@ -121,4 +121,14 @@ export function marketingTalkRule(t: MarketingTalk, by: string,
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
   return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
     answer: text, answeredAt: at });
+}
+
+/** The talk goes up before its third round, where the client may not be
+ * kept waiting: the same ruler and the same end. */
+export function marketingTalkRaise(t: MarketingTalk): MarketingTalkMove {
+  if (t.state === "confirmed" || t.ruler !== undefined) {
+    return no("this talk has ended or has gone up");
+  }
+  return yes({ ...t, state: "open",
+    ruler: marketingTalkRuler(t.asker, t.to) });
 }

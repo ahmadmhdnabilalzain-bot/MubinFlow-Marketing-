@@ -20,8 +20,9 @@ const ours = (o) => o === OWN.order;
 export const liveArabicGate = ({ jobsRoot, jobOf }) => async (lines,
   { o, id }) => {
   const g = await import('../../packages/arabic-gate/src/index.ts');
-  const rt = g.marketingRuntimeSeats(JSON.parse(fs.readFileSync(
-    `${root}org/runtime.json`, 'utf8')));
+  const runtime = JSON.parse(fs.readFileSync(
+    `${root}org/runtime.json`, 'utf8'));
+  const rt = g.marketingRuntimeSeats(runtime);
   const sheet = ours(o) ? JSON.stringify(JSON.parse(fs.readFileSync(
     `${root}${SHEET}`, 'utf8')).body) : '';
   const seat = (name, role, model) => withSheet(g.marketingClaudeSeat(
@@ -32,7 +33,9 @@ export const liveArabicGate = ({ jobsRoot, jobOf }) => async (lines,
     ...(ours(o) ? { keptBrand: { name: OUR_BRAND } } : {}) }, {
     editor: seat('arabic-editor', 'arabic-editor', rt.editor),
     second: seat('arabic-second', 'arabic-editor', rt.second),
-    writer: seat('writer', 'copywriter', rt.editor) })
+    writer: seat('writer', 'copywriter', rt.editor),
+    ruler: seat('ruler', 'creative-director',
+      g.marketingRulerModel(runtime)) })
     .then((r) => ({ approved: r.approved, lines: r.lines,
       record: r.record, heldBecause: r.record.heldBecause }));
 };

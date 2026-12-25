@@ -5,42 +5,59 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+// The scan is by structure: a file that imports a door to a model, takes
+// one by injection, or makes a task for an agent is a site.
+const DOORS = '(?:claude-[\\w-]+|model-ask|model-door|study-claude|judge-seat'
+  + '|film-bar-door|gemini-door|gemini-role|motion-gemini|gen-loop'
+  + '|gen-loop-ports|gen-loop-session|gen-loop-chat)';
 export const MARKERS = [
+  // a door is imported: our own, the runner or the vendor's package
+  new RegExp('(?:from\\s+|import\\s*\\(\\s*)[\'"](?:[^\'"]*\\/)?' + DOORS
+    + '(?:\\.[mc]?[jt]s)?[\'"]'),
+  /['"](?:@payroll\/runner|@anthropic-ai\/[\w-]+)['"]/,
+  // a door taken by injection: a seam named or called
+  /\b(claudeAsk|modelAsk)\b/,
+  /\b(deps|opts|options|o|d|env|ports|cfg|ctx|p|x|s|io|seams)\??\.ask\b/,
+  /(?<![.\w'"`/-])ask\s*\(/,
+  /[{(]\s*(?:\w+\s*,\s*)*ask\s*(?:[,}=)]|:\s*\w*[Aa]sk)/,
+  /\bask\s*\?\?|\?\?\s*ask\b/,
   // a model seat is called
   /\b(generateWith|seatJson|seatRepaired|seatAsk|askAgain|askSeat)\(/,
-  /\b(askJudge|runSeat|claudeAsk|askClaude)\(/,
+  /\b(askJudge|runSeat|askClaude)\(/,
   /\b(ask|judge|review|read)\(\{[^}]*\b(model|system|seat)\b/,
-  /\.ask\(\{|\bask\(\{\s*$/,
   // a task is made for an agent, or a tool host is opened for one
   /\bcreate\([^,]+,\s*["']task["']/,
   /\bmakeTasks\(|forRun\(/,
 ];
-const SKIP = /\.test\.|\/tests\/|\.d\.ts$|fixtures|scenario|-cases\.mjs$/;
+const SKIP = new RegExp('\\.(test|spec)\\.|/(tests?|__tests__|fixtures)/'
+  + '|\\.d\\.[mc]?ts$');
+const CODE = /\.(mjs|cjs|js|ts|tsx|mts)$/;
+const BUILT = new Set(['node_modules', '.next', 'dist', 'out', 'coverage',
+  '.turbo']);
+const COMMENT = /^\s*(\/\/|\*|\/\*)/;
 
-const calls = (text) => text.split('\n')
-  .some((line) => MARKERS.some((m) => m.test(line)));
+/** True where a line of code, not a comment, reaches a model or agent. */
+export const reaches = (text) => text.split('\n')
+  .some((l) => !COMMENT.test(l) && MARKERS.some((m) => m.test(l)));
 
-function walk(dir, ext, out) {
+function walk(dir, out) {
   if (!fs.existsSync(dir)) return out;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name === 'node_modules') continue;
+    if (BUILT.has(e.name)) continue;
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p, ext, out);
-    else if (e.name.endsWith(ext)) out.push(p);
+    if (e.isDirectory()) walk(p, out);
+    else if (CODE.test(e.name)) out.push(p);
   }
   return out;
 }
 
 /** The files of the tree that reach an agent, from the root, sorted. */
 export function talkSites(root) {
-  const files = walk(path.join(root, 'tools'), '.mjs', []);
-  const packs = path.join(root, 'packages');
-  for (const p of fs.existsSync(packs) ? fs.readdirSync(packs) : []) {
-    walk(path.join(packs, p, 'src'), '.ts', files);
-  }
-  return files.map((f) => path.relative(root, f).split(path.sep).join('/'))
+  return ['tools', 'packages', 'apps']
+    .flatMap((d) => walk(path.join(root, d), []))
+    .map((f) => path.relative(root, f).split(path.sep).join('/'))
     .filter((f) => !SKIP.test(f)
-      && calls(fs.readFileSync(path.join(root, f), 'utf8')))
+      && reaches(fs.readFileSync(path.join(root, f), 'utf8')))
     .sort();
 }
 
@@ -52,6 +69,9 @@ function rowFaults(list, row, root) {
     if (words(row[k]) === '') out.push(`${row.id}: no ${k}`);
   }
   if (!words(list.gates?.[row.gate])) out.push(`${row.id}: no gate`);
+  // fewer than three rounds only where the client waits, and said why
+  if (row.rounds !== undefined && (![1, 2, 3].includes(row.rounds)
+    || words(row.roundsWhy) === '')) out.push(`${row.id}: bad rounds`);
   if (!['app', 'tools'].includes(row.road)) out.push(`${row.id}: no road`);
   for (const f of row.sites ?? []) {
     if (!fs.existsSync(path.join(root, f))) {
