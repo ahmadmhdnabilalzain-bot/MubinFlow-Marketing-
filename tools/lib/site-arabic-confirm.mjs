@@ -138,7 +138,7 @@ function talkOf(run) {
     },
     act: onNewWork(() => pieces(run.body), async (order, t) => {
       await mend(run, t, `The ruling, which you follow: ${order}`);
-    }),
+    }, { free: true }),
     have: (who, t) => answered(ctx, f, who, 'have',
       `--- the ruling ---\n${t.answer}`) };
 }

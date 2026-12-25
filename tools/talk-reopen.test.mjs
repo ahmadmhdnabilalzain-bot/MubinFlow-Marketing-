@@ -42,7 +42,7 @@ const NO = { settled: false, words: 'The hour is missing.' };
 
 for (const [name, how, tries, asks, why] of [
   ['two outages', { asker: YES, dead: true }, 2, 0, /OUTAGE 529/],
-  ['a no', { asker: NO }, 1, 1, /hour is missing/],
+  ['a no', { asker: NO }, 2, 2, /hour is missing/],
   ['silence', { asker: {} }, 1, 3, /no answer/]]) {
   test(`held after ${name}: reopens, and holds at the same limits`,
     async () => {
@@ -68,7 +68,7 @@ test('a reopened talk closes on new work the asker takes', async () => {
   w.asker = YES;
   await w.run();
   assert.deepEqual(talkProblems(w.talks), []);
-  assert.equal(w.page, 'try 2');
+  assert.equal(w.page, 'try 3');
 });
 
 test('only a held talk is reopened, and only with words', async () => {

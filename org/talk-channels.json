@@ -373,7 +373,8 @@
    "opener": "the approving seat",
    "answerer": "the consulted seat",
    "confirm": "the asker: settled or asks again",
-   "sites": ["tools/lib/approval-run.mjs"]
+   "sites": ["tools/lib/approval-run.mjs",
+    "tools/lib/approve-remake.mjs"]
   },
   {
    "id": "second-read",
@@ -597,6 +598,7 @@
     "tools/lib/app-look/build.mjs",
     "tools/lib/app-look/review.mjs",
     "tools/lib/app-look/judging.mjs",
+    "tools/lib/talk-ask.mjs",
     "tools/lib/talk-ruling.mjs",
     "tools/lib/talk-seat.mjs",
     "tools/lib/talk-seats.mjs"
@@ -745,7 +747,8 @@
     "tools/lib/comment-reading.mjs",
     "tools/lib/comment-take.mjs",
     "packages/host-prod/src/comment-wiring.ts",
-    "tools/lib/talk-say.mjs"
+    "tools/lib/talk-say.mjs",
+    "tools/lib/ruling-case.mjs"
    ]
   },
   {
@@ -1332,6 +1335,7 @@
    ],
    "files": [
     "tools/lib/talk-maker.mjs",
+    "tools/lib/talk-content.mjs",
     "packages/host-prod/src/ads-doors.ts",
     "packages/host-prod/src/ads-edit.ts",
     "packages/host-prod/src/website-makers.ts",

@@ -46,20 +46,20 @@ test('a long answer is kept whole; over the ceiling is refused aloud',
       /gave 100001 characters, above the 100000 a turn may hold; nothing/);
   });
 
-test('the manager is shown the brief, the client, the work and the talk',
-  async () => {
-    let seen;
-    const w = run({ seen: () => ({ brief: 'THE BRIEF', client: 'CLIENT SAID',
-      work: 'THE WORK' }), ...bossTalk(async (_who, step, task) => {
-      if (step === 'rule') seen = task;
-      return step === 'rule' ? ruled('Say the hour.') : had('I have it.');
-    }) });
-    await w.done();
-    for (const part of ['Is it usable?', 'THE BRIEF', 'CLIENT SAID',
-      'THE WORK', 'The hour is missing.', 'Still no hour.']) {
-      assert.ok(seen.includes(part), `the manager did not see: ${part}`);
-    }
-  });
+// the brief and the client's words go on at the model door:
+// talk-ruling-case.test.mjs
+test('the manager is shown the work and the whole talk', async () => {
+  let seen;
+  const w = run({ ...bossTalk(async (_who, step, task) => {
+    if (step === 'rule') seen = task;
+    return step === 'rule' ? ruled('Say the hour.') : had('I have it.');
+  }) });
+  await w.done();
+  for (const part of ['Is it usable?', 'The hour is missing.',
+    'Still no hour.']) {
+    assert.ok(seen.includes(part), `the manager did not see: ${part}`);
+  }
+});
 
 const UNCLEAR = '{"confirmed":false,"words":"Which hour: baked or sold?"}';
 

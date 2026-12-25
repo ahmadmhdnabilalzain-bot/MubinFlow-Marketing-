@@ -45,7 +45,7 @@ export async function sheetTalk(held, id, name, io) {
     opener: SEATS.checker, answerer: SEATS.writer, event: 'opener',
     about: `What did the fact sheet of ${name} lose or get wrong?`,
     handed: `The sheet, ${held.sheet.length} lines.`, read,
-    say, rule, save: held.save,
+    say, rule, save: held.save, material: () => held.sheet.join('\n'),
     // held.ruledOn: the sheet each ruling was made on, kept with the talk
     act: ruledWork({ before: () => held.ruledOn?.[id] ?? held.sheet,
       now: () => held.sheet, make: async (order) => {

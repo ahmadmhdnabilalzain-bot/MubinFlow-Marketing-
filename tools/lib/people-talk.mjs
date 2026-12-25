@@ -14,6 +14,7 @@ import { agentSeat, askedTwice, doorSeats, settleSoFar, spokeOf, talkFor,
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { LATER, settle, talkProblems } from './talks.mjs';
+import { holds } from './talk-say.mjs';
 import { heldError } from './held-row.mjs';
 import { refuseRuled, releasesOf, ruledRefusals, tellHeld }
   from './people-takes.mjs';
@@ -77,8 +78,8 @@ export function peopleTalks({ job, dir, ask }) {
     return askedTwice(async () => (await door({ model: s.model,
       system: s.system, task: 'You looked at a picture and '
       + `${believed ? 'accept' : 'refuse'} it`
-      + `${youngest ? ` (youngest seen: ${youngest})` : ''}. Say so in one `
-      + 'line.' })).text, (text) => {
+      + `${youngest ? ` (youngest seen: ${youngest})` : ''}. Say so. ${
+        holds('work').replace('"words"', 'your reply')}` })).text, (text) => {
       if (!text?.trim()) throw new Error('talk: the judge gave no words');
       return text.trim();
     });
@@ -211,14 +212,15 @@ export function peopleTalks({ job, dir, ask }) {
         return (await door({ model: s.model, system: s.system,
           task: `The judge refused a take: ${refusal(t)}\n${event}\n`
             + (order ? `The manager ruled: ${order}\n` : '')
-            + 'Answer in one line.' })).text;
+            + holds('answer') })).text;
       };
       return settle(store.talks, { ...spec(id, had.question),
         act: async (order, t) => ({ event, words: await say(t, order) }),
         read: async (t) => jsonOf((await door({ model:
           'claude-sonnet-5-6', task: `You refused a take: ${refusal(t)}\n${
             event}\nAnswer one JSON object: {"settled":true|false,"words":`
-          + '"one line"}.' })).text, 'the judge\'s word'),
+          + `"…"}. ${holds('approval', 'change')}` })).text,
+          'the judge\'s word'),
         again: (_, now) => say(now) });
     },
   };

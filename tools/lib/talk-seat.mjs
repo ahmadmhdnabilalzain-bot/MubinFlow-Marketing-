@@ -35,10 +35,9 @@ export function verdictOf(text) {
 
 /** The ruling case as headed text. */
 export const caseText = (t) => {
-  const { about, brief, clientWords, work, turns } = ruledCase(t);
+  const { about, work, turns } = ruledCase(t);
   const text = (v) => (typeof v === 'string' ? v : JSON.stringify(v));
-  return [['the matter', about], ['the client\'s brief', brief],
-    ['the client\'s own words', clientWords], ['the work', work],
+  return [['the matter', about], ['the work', work],
     ['the whole talk', turns.map((x) => `${x.by}: ${x.said}`).join('\n')]]
     .map(([head, v]) => `--- ${head} ---\n${text(v)}`).join('\n\n');
 };
@@ -118,7 +117,7 @@ const checked = (act, check) => Object.assign(async (order, t) => {
   const did = await act(order, t);
   if (did === LATER || did?.nothing) return did;
   return await check(t, did?.words) ? did : { nothing: true };
-}, { counted: act?.counted });
+}, { counted: act?.counted, free: act?.free });
 
 /** `who`'s own verdict on `material`, from its own call. */
 export const readBy = async (say, who, material, channel) => verdictOf(
@@ -135,12 +134,12 @@ export async function received(talks, { prefix, channel, maker, director,
   // one ruling buys one redo, and only new material carries it out
   const made = act ?? onNewWork(material, async (order) => {
     await redo(order, true);
-  });
+  }, { free: true });
   const id = nextTalkId(talks, prefix);
   const talk = await run(talks, id, () => settle(talks, { id, channel,
     opener: maker, answerer: director, about: 'Received and usable?',
     event: 'answerer',
-    answer: material(), save,
+    answer: material(), save, material,
     read: (t) => receipt(t, () => say(maker, 'read',
       `${RECEIPT}\n\n${material()}`, channel), save),
     again: async (question) => { await redo(question); return material(); },
