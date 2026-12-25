@@ -54,13 +54,12 @@ export function kindsOfTags(tags) {
   return k.size ? SERVICES.filter((s) => k.has(s)) : SERVICES;
 }
 
-/** A kinds list as one short string: "all", "all-but:<names>" when one
- * or two are missing, else the names. `expandKinds` reads it back. */
+/** A kinds list as one short string: "all", "all-but:<names>" for five
+ * or four, else the names. `expandKinds` reads it back. */
 export function packKinds(list) {
   if (list.length === SERVICES.length) return 'all';
   if (list.length >= SERVICES.length - 2) {
-    const out = SERVICES.filter((s) => !list.includes(s));
-    return `all-but:${out.join(' ')}`;
+    return `all-but:${SERVICES.filter((s) => !list.includes(s)).join(' ')}`;
   }
   return list.join(' ');
 }
