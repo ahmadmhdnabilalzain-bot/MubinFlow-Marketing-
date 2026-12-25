@@ -19,7 +19,9 @@ async function ruled(first: string, ruling: string) {
   const d: DecideDeps = { ...r.d, seat: async () => async (a) => {
     if (a.system.includes("the ruling stands")) return { text: yes };
     if (a.seat === "account-manager") return { text: first };
-    if (a.seat === "managing-director") return { text: ruling };
+    if (a.seat === "managing-director") {
+      return { text: ruling.replace("{", '{"stands":false,') };
+    }
     return { text: NO };
   } };
   await decideMatters(d);

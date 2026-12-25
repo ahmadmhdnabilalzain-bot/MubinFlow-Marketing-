@@ -1,5 +1,5 @@
 // Share D: a seat that gives nothing. Its talk stays open and delivery
-// held, however long; nobody's silence or absence is a confirmation.
+// held; nobody's silence or absence is a confirmation.
 import { describe, expect, it } from "vitest";
 import { marketingSeatsAbove } from "@payroll/contract";
 import {
@@ -30,19 +30,22 @@ const by = async (s: Store, kind: string) => (await talk(s)).turns!
 
 /** `silent` cannot be asked; the others answer, and say `settled`. */
 function seats(silent: string[], settled = true) {
-  const asked: string[] = [], stuck: string[] = [];
+  const asked: string[] = [];
   const call = (act: string, seat: string) => {
     asked.push(`${act}:${seat}`);
     if (silent.includes(seat)) throw new Error(`no seat for ${seat}`);
   };
   const of: MarketingTeamSeats = {
-    async decide(_t, seat) { call("decide", seat); return { words: "again" }; },
+    async decide(t, seat) {
+      call("decide", seat);
+      return { words: "again", fact: "done",
+        ...t.ruler ? { stands: true } : {} };
+    },
     async confirm(_t, seat) {
       call("confirm", seat);
       return { settled, words: "as I see it" };
-    },
-    async stuck(_t, waits) { stuck.push(waits.join()); } };
-  return { of, asked, stuck };
+    } };
+  return { of, asked };
 }
 const turns = async (s: Store, x: MarketingTeamSeats, n: number) => {
   for (let i = 0; i < n; i += 1) {
@@ -51,47 +54,25 @@ const turns = async (s: Store, x: MarketingTeamSeats, n: number) => {
 };
 
 describe("team-queue: a seat that gives nothing", () => {
-  it("opener silent for 10 turns: open, held; confirmed when it speaks",
-    async () => {
-      const s = await opened();
-      const dead = seats([RAISER]);
-      await turns(s, dead.of, 10);
-      expect((await talk(s)).state).toBe("answered");
-      expect((await talk(s)).missed).toBe(10);
-      expect(await marketingTalkHold(s, CLIENT)).toContain(ID);
-      expect(dead.asked).toHaveLength(10);
-      // the team is to be told from the third turn, of whom it waits for
-      expect(dead.stuck).toEqual(Array<string>(8).fill(RAISER));
-      await turns(s, seats([]).of, 1);
-      expect((await talk(s)).state).toBe("confirmed");
-      expect((await talk(s)).missed).toBeUndefined();
-      expect(await by(s, "confirm")).toEqual([RAISER]);
-      expect(await marketingTalkHold(s, CLIENT)).toBeNull();
-    });
-  it("a silent answerer is ruled for, and still owes its own word",
-    async () => {
-      const s = await opened();
-      await turns(s, seats([DECIDER], false).of, 3);
-      const above = marketingSeatsAbove(DECIDER)[0]!;
-      expect((await talk(s)).ruler).toBe(above);
-      const dead = seats([DECIDER]);
-      await turns(s, dead.of, 10);
-      expect(await by(s, "ruling")).toEqual([above]);
-      expect(await by(s, "confirm")).toEqual([RAISER]);
-      expect((await talk(s)).state).not.toBe("confirmed");
-      expect(await marketingTalkHold(s, CLIENT)).toContain(ID);
-      expect(dead.stuck.at(-1)).toBe(DECIDER);
-      await turns(s, seats([]).of, 1);
-      expect((await talk(s)).state).toBe("confirmed");
-      expect(await by(s, "confirm")).toEqual([RAISER, DECIDER]);
-    });
+  it("opener silent: held, never confirmed, not asked again", async () => {
+    const s = await opened();
+    await turns(s, seats([RAISER]).of, 10);
+    expect((await talk(s)).state).toBe("answered");
+    expect(await marketingTalkHold(s, CLIENT)).toContain(ID);
+    const back = seats([]);
+    await turns(s, back.of, 2);
+    expect(back.asked).toEqual([]);
+    expect(await by(s, "confirm")).toEqual([]);
+  });
   it("asks the other side after a ruling though one is silent",
     async () => {
       const s = await opened();
-      const above = marketingSeatsAbove(DECIDER)[0]!;
-      // gone up, but not yet ruled on: the ruling seat is silent too
-      await turns(s, seats([DECIDER, above], false).of, 3);
-      await turns(s, seats([RAISER]).of, 2);
+      // ruled on, and neither side has yet said it has the ruling
+      const x = seats([], false);
+      await turns(s, { ...x.of, async confirm(t, seat) {
+        return t.ruler ? null : x.of.confirm(t, seat);
+      } }, 1);
+      await turns(s, seats([RAISER]).of, 1);
       expect(await by(s, "confirm")).toEqual([DECIDER]);
       expect((await talk(s)).state).not.toBe("confirmed");
     });
@@ -99,7 +80,7 @@ describe("team-queue: a seat that gives nothing", () => {
     async () => {
       const s = await opened();
       const above = marketingSeatsAbove(DECIDER)[0]!;
-      await turns(s, seats([DECIDER, above], false).of, 12);
+      await turns(s, seats([above], false).of, 12);
       expect((await talk(s)).ruler).toBe(above);
       expect((await talk(s)).state).toBe("open");
     });
@@ -111,8 +92,9 @@ describe("team-queue: a seat that gives nothing", () => {
         throw new MarketingTeamActFailed("the message was not sent");
       } }, 4);
       const t = await talk(s);
-      expect([t.state, t.ruler, t.missed])
-        .toEqual(["open", undefined, undefined]);
+      expect([t.state, t.ruler]).toEqual(["open", undefined]);
+      expect(t.turns!.some((x) => x.text.includes("no words")))
+        .toBe(false);
     });
   it("does not stop the client's other talks", async () => {
     const s = await opened();
@@ -138,11 +120,6 @@ describe("team-queue: a seat that gives nothing", () => {
       await turns(s, seats([], false).of, 1);
       expect((await talk(s)).state).not.toBe("confirmed");
       expect(await marketingTalkHold(s, CLIENT)).toContain(ID);
-      const third = seats([], false);
-      await turns(s, third.of, 1);
-      expect(third.stuck).toEqual([`${RAISER},${DECIDER}`]);
-      await turns(s, seats([]).of, 1);
-      expect((await talk(s)).state).toBe("confirmed");
-      expect(await by(s, "confirm")).toContain(RAISER);
+      expect(await by(s, "confirm")).not.toContain(RAISER);
     });
 });

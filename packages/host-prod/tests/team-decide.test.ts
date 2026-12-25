@@ -66,7 +66,7 @@ describe("the seat whose matter it is confirms the decision", () => {
     await decideMatters(r.d);
     expect(r.asked).toEqual(["account-manager", "operations-manager"]);
   });
-  it("holds for a silent seat, tells the team once, never the client",
+  it("holds for a silent seat, tells the account manager once",
     async () => {
       const DEAD = "operations-manager";
       const r = await rig({ "account-manager": say("retry") },
@@ -90,13 +90,17 @@ describe("the seat whose matter it is confirms the decision", () => {
       for (let turn = 0; turn < 10; turn += 1) await decideMatters(d);
       expect(await marketingTalkHold(r.store, "cafe"))
         .toContain(`waits for ${DEAD}`);
-      expect(told).toEqual([expect.objectContaining({
-        to: { kind: "operator" }, kind: "to-read",
-        refersTo: ["team-queue", "talk-waits", DEAD] })]);
+      // the alarm is the one telling: no notice to the operator
+      expect(told).toEqual([]);
+      const l = await r.store.list("cafe", "alarm", () => true);
+      expect(l.ok && l.records.map((x) => [x.record.kind, x.record.owner]))
+        .toEqual([["talk-held", "account-manager"]]);
       expect(await queuedMessages(r.records, "cafe")).toEqual([]);
+      // held after three askings: it is not called again
       silent = false;
       await decideMatters(d);
-      expect(await marketingTalkHold(r.store, "cafe")).toBeNull();
+      expect(await marketingTalkHold(r.store, "cafe"))
+        .toContain(`waits for ${DEAD}`);
     });
   it("opens none for a seat's own matter", async () => {
     const r = await rig({ "account-manager": say("retry") },
@@ -151,7 +155,9 @@ describe("the team talk holds the seats' own words and no others", () => {
       expect(await turns(r.store)).toEqual({ state: "open", all: [
         ["managing-director", "event",
           OPENING],
-        ["managing-director", "event", "neither seat settled it"]] });
+        ["managing-director", "event", "neither seat settled it"],
+        ["managing-director", "event",
+          "managing-director gave no words when asked"]] });
       expect((await r.item()).takenBy).toBeNull();
       expect(told).toHaveLength(1);
       expect(await queuedMessages(r.records, "cafe")).toEqual([]);
@@ -176,9 +182,13 @@ describe("after a ruling", () => {
       const d: DecideDeps = { ...r.d, seat: async () => async (a) => {
         if (a.seat !== "operations-manager") {
           return { text: a.system.includes("the ruling stands") ? yes
-            : say("hold") };
+            : say("hold", { stands: true }) };
         }
         systems.push(a.system);
+        // no to the decision; to the ruling, nothing readable until `settled`
+        if (a.system.includes("the ruling stands") && !settled) {
+          return { text: "later" };
+        }
         return { text: JSON.stringify({ settled, words: "as I see it" }) };
       } };
       await decideMatters(d);
