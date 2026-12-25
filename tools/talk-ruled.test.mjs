@@ -77,6 +77,12 @@ test('a maker that changes nothing leaves the talk not acted', async () => {
     && r.talk.acted).map(where), []);
 });
 
+test('every ruled talk ends held when a seat repeats itself for ever',
+  async () => {
+    assert.deepEqual([...await changed, ...await same]
+      .filter((r) => r.looped).map((r) => `${r.id}: ${r.calls} calls`), []);
+  });
+
 // a run that crashed or hung proves nothing
 test('every ruled channel ends when its maker changes nothing', async () => {
   const unchanged = new Map((await same).map((r) => [r.id, r]));

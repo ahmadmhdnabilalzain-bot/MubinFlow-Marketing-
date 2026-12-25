@@ -3,6 +3,8 @@
 /** `mark`: the ruling is turned against the work; `same`: and the maker
  * changes nothing. */
 export function verdictOf(mark, same) {
+  const looped = [mark, same].find((r) => r.looped);
+  if (looped) return `FAIL never ends: stopped at ${looped.calls} calls`;
   if (!mark.ruled) {
     return `NO RULING (the probe cannot rule) ${mark.error ?? ''}`;
   }

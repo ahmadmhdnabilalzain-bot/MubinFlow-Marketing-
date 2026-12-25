@@ -24,7 +24,10 @@ const got = {};
 await Promise.all(Array.from({ length: 2 }, async () => {
   while (queue.length) {
     const id = queue.shift();
-    got[id] = verdictOf(await run(id, 'mark'), await run(id, 'same'));
+    const mark = await run(id, 'mark');
+  const same = await run(id, 'same');
+  got[id] = `${verdictOf(mark, same)} [calls ${mark.calls ?? '?'}/${
+    same.calls ?? '?'}]`;
   }
 }));
 for (const id of ids) console.log(`${id}: ${got[id].slice(0, 200)}`);

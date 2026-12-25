@@ -2,9 +2,13 @@
 // ruling a stand-in gives says the work does not stand, in words no code
 // holds. What the stand-ins are asked after it shows whether the maker was
 // handed those words. TALK_PLANT=same makes each stand-in then give what it
-// gave before: a maker that changes nothing.
+// gave before: a maker that changes nothing. A run that asks more than
+// TALK_CAP times never ends: it is stopped and says so.
+import { writeSync } from 'node:fs';
+
 export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
-export const seen = { ruled: 0, reached: 0, fresh: 0, files: new Set(),
+export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
+  files: new Set(),
   at: new Set() };
 
 // a ruling's call site is many awaits down
@@ -61,6 +65,14 @@ function heard(a, out, said) {
   return [{ ...q, emit }, ...rest];
 }
 
+function counted() {
+  seen.calls += 1;
+  if (seen.calls <= Number(process.env.TALK_CAP ?? 200)) return;
+  writeSync(1, `PLANT ${JSON.stringify({ looped: true, calls: seen.calls,
+    ruled: seen.ruled })}\n`);
+  process.exit(0);
+}
+
 /** `fn` under the plant; itself where nothing is planted. Under `same`
  * each seat gives its own last work from before the ruling again, never a
  * ruling and never another seat's words. */
@@ -68,6 +80,7 @@ export function plant(fn) {
   if (!mode()) return fn;
   const work = new Map();
   return (...a) => {
+    counted();
     const files = callers();
     const after = seen.ruled > 0;
     const given = args(a);
