@@ -15,7 +15,7 @@ import {
   MARKETING_TALK_ROUNDS, marketingSeatsAbove,
 } from "@payroll/contract";
 import { marketingOk, type MarketingStore } from "../ports";
-import { clip, marketingKeyedId } from "./common";
+import { marketingClip, marketingKeyedId } from "./common";
 
 /** What the seats say, in their own words; null when a seat gave nothing
  * to act on. `fact` is what was done: filed as an event, never as a
@@ -50,9 +50,10 @@ export async function marketingTeamTalkOpen(store: MarketingStore, i: {
   const id = marketingTeamTalkId(i.client, i.key, i.filed);
   const t = marketingTalkEvent(marketingTalkOpen({ id, client: i.client,
     channel: "team-queue", opener: i.raiser, to: i.decider,
-    event: "answerer", question: clip(i.matter, 400),
-    ...i.words === undefined ? {} : { answered: clip(i.words) } }, i.now),
-  i.decider, clip(i.fact), i.now);
+    event: "answerer", question: marketingClip(i.matter, 400),
+    ...i.words === undefined ? {}
+      : { answered: marketingClip(i.words) } }, i.now),
+  i.decider, marketingClip(i.fact), i.now);
   const r = await store.transaction(i.client, async (tx) => {
     const had = await tx.get(i.client, "consult", id);
     if (had.ok) return marketingOk({});
@@ -70,9 +71,9 @@ async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
   if (said === null) return null;
   const move = t.state === "open" && t.ruler === undefined
     ? marketingTalkAnswer : marketingTalkRule;
-  const m = move(t, who, clip(said.words), now);
+  const m = move(t, who, marketingClip(said.words), now);
   return !m.ok || said.fact === undefined ? m : { ok: true,
-    talk: marketingTalkEvent(m.talk, who, clip(said.fact), now) };
+    talk: marketingTalkEvent(m.talk, who, marketingClip(said.fact), now) };
 }
 
 /** The next move of `t` by `who`; null when the seat gave nothing or
@@ -87,11 +88,13 @@ async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
     }
     const c = await seats.confirm(t, who);
     if (c === null) return null;
-    if (c.settled) return marketingTalkConfirm(t, who, clip(c.words), now);
+    if (c.settled) {
+      return marketingTalkConfirm(t, who, marketingClip(c.words), now);
+    }
     // after a ruling the matter is not reopened, and a "no" is not a
     // "yes": nothing is filed and the seat is asked again
     return t.ruler !== undefined ? null
-      : marketingTalkAgain(t, who, clip(c.words), now);
+      : marketingTalkAgain(t, who, marketingClip(c.words), now);
   } catch (x) {
     console.error(`talk ${t.id}: ${who} was not moved: ${String(x)}`);
     return x instanceof MarketingTeamActFailed ? "undone" : null;

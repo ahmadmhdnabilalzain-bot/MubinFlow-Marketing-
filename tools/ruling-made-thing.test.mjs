@@ -8,6 +8,7 @@ import path from 'node:path';
 import { generate } from './lib/gen-loop.mjs';
 import { config, fakeModel, job } from './lib/gen-loop-testkit.mjs';
 import { openGate } from './lib/pre-make.mjs';
+import { ruledTask } from './lib/ruling-case.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 
 const judged = (c) => c.task.includes('--- the made thing ---');
@@ -177,4 +178,62 @@ test('the judge dies on the remade thing: a rerun asks again, held',
     await assert.rejects(run(), /held for the Account Manager/);
     await assert.rejects(run(), /held for the Account Manager/);
     assert.deepEqual([seen.reads, seen.makes], [2, 2]);
+  });
+
+test('an unreadable confirmation is asked again of the judge itself',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-twice-'));
+    let ruledYet = false;
+    const reads = [];
+    const out = await generate(job({ kind: 'picture', madeBy: 'gateway',
+      premakeConfig: openGate(), shelf: { dir, take: true } }), {
+      config: config(false), folder: { dir },
+      model: fakeModel({ review,
+        confirm: () => {
+          if (!ruledYet) return '{"settled":false,"words":"Still bent."}';
+          reads.push(1);
+          return reads.length === 1 ? 'hm'
+            : '{"settled":true,"words":"Straight."}';
+        },
+        adjust: () => JSON.stringify({ outcomes: [{ index: 0,
+          status: 'applied' }],
+        text: ruledYet ? 'draft, straight handle' : 'draft v1' }),
+        ack: (c) => (/--- the ruling ---/.test(c.task) ? had('I have it.')
+          : 'I have it.'),
+        rule: () => {
+          ruledYet = true;
+          return ruled('Draw the handle straight.', false);
+        } }),
+      render: async () => ({ content: 'made', model: 'm',
+        files: [{ name: 'x.png', bytes: Buffer.from('x') }] }) });
+    assert.equal(out.content, 'made');
+    assert.equal(reads.length, 2);
+  });
+
+test('the manager who rules on a made thing is sent the sheet and it',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-sent-'));
+    const sent = [];
+    let ruledYet = false;
+    await generate(job({ kind: 'picture', madeBy: 'gateway',
+      premakeConfig: openGate(), shelf: { dir, take: true } }), {
+      config: config(false), folder: { dir },
+      model: fakeModel({ review,
+        confirm: () => (ruledYet ? '{"settled":true,"words":"Good."}'
+          : '{"settled":false,"words":"Still bent."}'),
+        adjust: () => JSON.stringify({ outcomes: [{ index: 0,
+          status: 'applied' }],
+        text: ruledYet ? 'draft, straight handle' : 'draft v1' }),
+        ack: (c) => (/--- the ruling ---/.test(c.task) ? had('I have it.')
+          : 'I have it.'),
+        rule: (c) => {
+          ruledYet = true;
+          sent.push(ruledTask(c.task));
+          return ruled('Draw the handle straight.', false);
+        } }),
+      render: async () => ({ content: 'made', model: 'm',
+        files: [{ name: 'x.png', bytes: Buffer.from('x') }] }) });
+    assert.match(sent[0], /the work as it stands ---/);
+    assert.match(sent[0].split('the work as it stands')[1], /draft v1/);
+    assert.match(sent[0], /attached: x\.png/);
   });

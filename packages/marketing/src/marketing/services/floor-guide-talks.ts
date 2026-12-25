@@ -17,7 +17,7 @@ import {
   marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
-import { clip } from "./common";
+import { marketingClip } from "./common";
 import { floorAllGuidelines } from "./floor-guide-check";
 import { marketingToldCut } from "./told-cut";
 import type { FloorVerdict } from "./floor-guide-prompts";
@@ -136,7 +136,7 @@ export class FloorTalks {
     Promise<FloorVerdict[]> {
     if (ids.length === 0) return [];
     const items = ids.map((id) => ({ id: `${id}@dropped`,
-      why: clip(this.talks.get(id)!.question) }));
+      why: marketingClip(this.talks.get(id)!.question) }));
     const prompt = `GUIDELINES:\n${JSON.stringify({ guidelines: items })}\n`
       + "\nRound 1: the writer dropped these guidelines you refused. For "
       + "each, say whether dropping it settles your point (ok true), or "
@@ -175,7 +175,7 @@ export class FloorTalks {
       guideline: this.stands.get(t.id) ?? "already dropped",
       found: this.found.get(t.id),
       turns: t.turns!.map((x) => ({ by: x.by, kind: x.kind,
-        text: clip(x.text, 300) })) }));
+        text: marketingClip(x.text, 300) })) }));
     const got = await ask("ruler", `TALKS:\n${JSON.stringify(cases)}\n\n`
       + "Round 1: rule each: keep (the guideline stands as written) or "
       + `drop. Answer with JSON only: ${RULINGS}`, RULINGS,
@@ -193,7 +193,7 @@ export class FloorTalks {
   private async confirmRuled(ids: string[], ask: FloorTalkAsk):
     Promise<void> {
     const rulings = ids.map((id) => ({ id, kept: this.ruled.get(id),
-      ruling: clip(this.talks.get(id)!.answer!) }));
+      ruling: marketingClip(this.talks.get(id)!.answer!) }));
     for (const [seat, who] of [["checker", FLOOR_TALK_CHECKER],
       ["writer", FLOOR_TALK_WRITER]] as const) {
       const said = await ask(seat, `RULINGS:\n${JSON.stringify(rulings)}`
