@@ -47,10 +47,8 @@ test('a changed take meets the ruling once the asker says so', async () => {
     got = await run();
   }
   assert.ok(!(await run()).talk.acted, 'the same file closes nothing');
-  fs.writeFileSync(media, 'take two');
-  assert.match((await run()).line, / stopped/);
   accepts = true;
-  fs.writeFileSync(media, 'take three');
+  fs.writeFileSync(media, 'take two');
   got = await run();
   assert.ok(got.talk.acted);
   assert.equal(reviewTalkFault(got.line), '');
@@ -81,6 +79,35 @@ async function ruledMedia(t, onYes = () => {}) {
   }
   return { run, media, file };
 }
+
+test('a no on the changed take holds the ruling for good', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-no-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const media = path.join(dir, 'a.png');
+  fs.writeFileSync(media, 'take one');
+  const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
+    role: 'creative-director', maker: 'film-editor', media: [media] };
+  let looks = 0;
+  const say = async (_agent, { task }) => {
+    if (task.includes('"stands"')) return ruled('Show the shop.', false);
+    if (!task.includes('"settled"')) return had('I have it.');
+    looks += 1;
+    return JSON.stringify({ settled: looks > 1, words: 'Looked.' });
+  };
+  const run = () => mediaTalk({ a, returned: true, say,
+    text: 'Judged.\nVerdict: returned' });
+  let got;
+  for (let i = 0; i < 6 && !got?.line.includes(' stopped'); i += 1) {
+    got = await run();
+  }
+  for (const take of ['take two', 'take three']) {
+    fs.writeFileSync(media, take);
+    got = await run();
+  }
+  assert.ok(!got.talk.acted);
+  assert.equal(looks, 1, 'nothing more is bought after a no');
+  assert.match(reviewTalkFault(got.line), /stops the work/);
+});
 
 test('the whole ruling stands in the review for the maker', async (t) => {
   const words = `Show the shop front. ${'Keep the sign in full. '.repeat(9)
