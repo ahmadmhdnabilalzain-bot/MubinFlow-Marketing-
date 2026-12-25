@@ -4,6 +4,8 @@
 // asks again. No build, no answer: the talk stays open.
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
+import { buildOf } from './build-folder.mjs';
+import { fileHeld } from './held-file.mjs';
 import { settle, talkProblems, unsettled } from './talks.mjs';
 import { talkSystem } from './talk-system.mjs';
 
@@ -24,6 +26,16 @@ export function waitingReview(order, stamp) {
   return list(order.pageReviews).findLast((r) => r.record === stamp);
 }
 
+/** No repair is left: the Account Manager is told of a page ruled not to
+ * stand. */
+export function pageHeld(file, jobNumber) {
+  for (const t of pageTalks(readOrder(file))) {
+    if (t.stands !== false || t.acted) continue;
+    fileHeld(file, { order: jobNumber, matter: t.id, seat: MAKER,
+      why: `the page is held: ${t.ruler} ruled it does not stand` });
+  }
+}
+
 /** Moves the page's talk by the review `seen` of one build; returns the
  * ruling when the talk went up. `ask(role, q)`: one metered seat call. */
 export async function pageTalk({ file, jobNumber }, seen, ask) {
@@ -32,18 +44,19 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
   const at = talks.findIndex((t) => t.channel === 'page-review'
     && unsettled(t));
   if (at < 0 && seen.outcome === 'pass') return undefined;
-  // bracketed, so build 1 is never found inside build 11
-  const stamp = `[build ${seen.record}]`;
+  // the built files, so the same files built again are no new build
+  const stamp = `[build ${buildOf(order, file).sha256}]`;
   const id = at >= 0 ? talks[at].id
     : `page-review:${jobNumber}:${pageTalks(order).length + 1}`;
   const said = async (role, move, task) => (await ask(role, { step: move,
     system: talkSystem(role, move), task, files: [] })).text;
   const talk = await settle(talks, {
     id, channel: 'page-review', opener: REVIEWER, answerer: MAKER,
-    about: `${stamp} ${list(seen.returns).join(' | ')}`,
+    // which build it was is a fact of the code; the words are the reviewer's
+    about: list(seen.returns).join(' | '), fact: stamp,
     read: () => ({ settled: seen.outcome === 'pass', words: seen.words }),
     again: (_open, t) => (t.turns.some((x) => x.text.includes(stamp)) ? null
-      : `New ${stamp}.`),
+      : { event: `New ${stamp}.` }),
     rule: (t) => said(t.ruler, 'rule', JSON.stringify(t.turns)),
     have: (who, t) => said(who, 'have', `--- the ruling ---\n${t.answer}`),
     save: () => writeOrder(file, { ...readOrder(file), talks }),
