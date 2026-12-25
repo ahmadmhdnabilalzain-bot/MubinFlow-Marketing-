@@ -14,7 +14,7 @@ export const MARKETING_UTM_OBJECTIVES = ["awr", "trf", "eng", "lgn",
   "sal", "app", "ret"] as const;
 /** The channels of a campaign name. */
 export const MARKETING_UTM_CHANNELS = ["meta", "goog", "tt", "li", "yt",
-  "snap", "x", "wa", "seo", "ooh"] as const;
+  "snap", "x", "wa", "seo"] as const;
 /** The placements of an ad set name. */
 export const MARKETING_UTM_PLACEMENTS = ["auto", "feed", "reels",
   "stories", "search", "pmax"] as const;
@@ -41,5 +41,4 @@ export const MARKETING_UTM_ROUTES: Record<string, {
   x: { source: "x", paid: "paid-social", organic: "social" },
   goog: { source: "google", paid: "cpc", organic: null },
   wa: { source: "whatsapp", paid: "whatsapp", organic: "whatsapp" },
-  ooh: { source: "qr", paid: "qr", organic: "qr" },
 };

@@ -1,0 +1,9 @@
+ooh channel and email/SMS lines removed; p1-admath seed mended.
+
+Live run of the real link builder names (engine utm tests): 36 passed.
+Measurement pack: node tools/validate-pack.mjs skills/measurement
+  RESULT: PASS (62 files, 386 sources)
+p1-admath (real memory host seeded from the cost table): 7 passed,
+  assertions unchanged; before, 7 of 7 failed at works.2.service.
+Tests that seed a client or name UTM (11 files, 173 tests): 155 failed
+  before this change, 23 after; all 23 failed before too.

@@ -138,9 +138,9 @@ How does TikTok handle duplicate events across pixel and Events API?
 - File: server-side-and-dedup.md
 
 ### Q20
-Meta claims 640 purchases, Google 520, TikTok 95, email 310; the order
-system has 1,310 orders. What do you conclude?
-- Answer: claims sum to 1,565, an over-claim of 255 (19.5 percent); do
+Meta claims 640 purchases, Google 520, TikTok 95; the order system
+has 1,050 orders. What do you conclude?
+- Answer: claims sum to 1,255, an over-claim of 205 (19.5 percent); do
   not add platform claims; use blended efficiency and incrementality for
   budget decisions.
 - File: attribution.md

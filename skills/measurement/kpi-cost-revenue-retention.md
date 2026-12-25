@@ -13,9 +13,9 @@ Companions: [reach and engagement](kpi-reach-engagement.md),
 - Lines 20-65: CPM, CPC, CPL, CPA.
 - Lines 66-95: revenue, AOV, ROAS.
 - Lines 96-127: churn and repeat rate.
-- Lines 128-151: email and messaging metrics.
-- Lines 152-159: what to do when figures differ.
-- Lines 160-170: what usually goes wrong.
+- Lines 128-149: messaging metrics.
+- Lines 150-157: what to do when figures differ.
+- Lines 158-169: what usually goes wrong.
 
 ## Cost metrics
 
@@ -125,30 +125,8 @@ differ by 5 percent.
   reviews raise it to 4.33 (arithmetic: (212 x 4.3 + 50) / 222).
   Report new reviews per month and response rate, not only the average.
 
-## Email and messaging metrics
+## Messaging metrics
 
-Advice only: not a service we sell. The client runs its own lists.
-
-- **Delivery rate** = delivered / sent. **Bounce**: hard = cannot be
-  delivered; soft = temporarily returned [S35 for definitions used by
-  one sender; vendor definitions vary].
-- **Open rate** is unreliable. Apple Mail Privacy Protection downloads
-  remote content in the background whether or not the message is opened
-  [S34], so opens are inflated; one sender confirms the effect and
-  offers a view that excludes them [S35]. Use click rate, click-to-open
-  rate (unique clicks / unique opens), conversions and revenue per
-  recipient. Do not set open-rate targets or run subject-line tests on
-  open rate alone.
-- **Click rate** = recipients with at least one click / delivered.
-- **Unsubscribe rate** = unsubscribes / delivered. **Complaint
-  (spam) rate** = complaints / delivered; Gmail asks bulk senders to
-  aim for a spam rate under 0.10 percent in Postmaster Tools and never
-  reach 0.30 percent, which is the ceiling [S36][S19503]. Yahoo's own
-  page, read 2026-12-14, asks all senders to keep the spam rate below
-  0.3 percent, measured on mail delivered to the inbox, and bulk
-  senders to honour unsubscribes within 2 days [S19507]. Microsoft's
-  Outlook requirement page could not be read on 2026-12-14, so no
-  Outlook figure is claimed [unverified].
 - **WhatsApp**: delivered and read are webhook statuses per message
   (status names, per message; the pricing page read on 2026-12-14
   states that businesses are charged only for delivered messages and

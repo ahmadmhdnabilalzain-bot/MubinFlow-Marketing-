@@ -99,9 +99,6 @@ Decision rules [judgment]:
   file's figures, not these). Sahaab at AED 25,000 a month and Daleel
   at AED 18,000 do not meet Google's minimum of 1,000 observed
   conversions a month [S18008]; do not promise a lift study.
-- Randomised email or SMS holdouts: possible for any client with a list
-  of several thousand and a meaningful purchase rate; size them first
-  (see below).
 - Geo tests: need many comparable regions. UAE advertisers have few
   (emirates, or districts for a one-city business). Use them for
   national brands (Rimal across the emirates) and not for a single-clinic

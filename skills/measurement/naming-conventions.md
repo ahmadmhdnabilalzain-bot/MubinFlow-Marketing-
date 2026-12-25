@@ -1,7 +1,7 @@
 # Naming conventions
 
 Use when naming anything that will appear in a report: campaigns, ad
-sets or ad groups, ads, creative files and emails. Names are the join
+sets or ad groups, ads and creative files. Names are the join
 key between platforms, analytics and the client's sales data. One broken
 convention costs hours of manual clean-up every month.
 
@@ -9,14 +9,13 @@ Verified: 2026-12-14 (platform name rules re-read).
 
 ## Map
 
-- Lines 19-35: naming principles.
-- Lines 36-57: campaign names.
-- Lines 58-69: ad set names.
-- Lines 70-83: ad names.
-- Lines 84-103: creative file names.
-- Lines 104-118: email and message names.
-- Lines 119-132: what breaks reports.
-- Lines 133-139: quality gate.
+- Lines 21-37: naming principles.
+- Lines 38-59: campaign names.
+- Lines 60-71: ad set names.
+- Lines 72-85: ad names.
+- Lines 86-105: creative file names.
+- Lines 106-119: what breaks reports.
+- Lines 120-126: quality gate.
 
 ## Principles
 
@@ -45,7 +44,7 @@ Pattern: `<client>_<market>_<objective>_<channel>_<theme>_<yyyymm>`
 - `objective`: `awr` awareness, `trf` traffic, `eng` engagement, `lgn`
   lead generation, `sal` sales, `app` app, `ret` retention.
 - `channel`: `meta`, `goog`, `tt`, `li`, `yt`, `snap`, `x`, `wa`,
-  `email`, `sms`, `seo`, `ooh`.
+  `seo`.
 - `theme`: one to three hyphenated words: `laser-hair`, `ac-service`,
   `eid-gifting`.
 - `yyyymm`: the month the campaign starts. An always-on campaign uses
@@ -103,23 +102,6 @@ Pattern: `<client>_<creative-id>_<format>_<ratio>_<language>_<version>`
   creative log; one id per concept, a new version number per edit,
   and a new id only for a new idea.
 
-## Email and message names
-
-Advice only: not a service we sell. The client runs these itself.
-
-Pattern: `<client>_<type>_<name>_<position-or-date>_<language>`
-
-- `type`: `camp` one-off campaign, `flow` automation, `trans`
-  transactional.
-- `position-or-date`: a flow email's position (`e2`) or a campaign
-  send's date (`20270305`).
-- Examples: `rim_flow_welcome_e2_ar` (welcome flow, email 2, Arabic);
-  `rim_camp_eid-gift_20270305_en` (campaign send).
-- One rule for tracking: `utm_campaign` = the first three fields
-  (`rim_flow_welcome`, `rim_camp_eid-gift`); `utm_content` = the
-  position or date, a hyphen and the link name (`e2-cta`,
-  `20270305-hero`). Language and date stay out of `utm_campaign`.
-
 ## What breaks reports
 
 - Free-text names typed by hand: `Eid Sale!`, `eid sale`, `eid-sale`
@@ -139,8 +121,7 @@ Pattern: `<client>_<type>_<name>_<position-or-date>_<language>`
 - Every live object parses against the pattern with a script: split on
   underscore, count fields, check each against its list.
 - No two live campaigns share a name.
-- The name in the platform equals the UTM value used in its links,
-  except emails, which follow the email rule above.
+- The name in the platform equals the UTM value used in its links.
 
 ## Platform rules that constrain a name, read 2026-12-14
 

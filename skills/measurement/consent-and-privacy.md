@@ -12,12 +12,12 @@ the cause.
 
 ## Map
 
-- Lines 21-44: where the law sits.
-- Lines 45-63: what the banner does to the data.
-- Lines 64-100: browser and platform limits.
-- Lines 101-117: what to do about the gap.
-- Lines 118-129: messaging and email measurement.
-- Lines 130-143: what usually goes wrong.
+- Lines 22-45: where the law sits.
+- Lines 46-69: what the banner does to the data.
+- Lines 70-116: browser and platform limits.
+- Lines 117-133: what to do about the gap.
+- Lines 134-141: messaging measurement.
+- Lines 142-156: what usually goes wrong.
 
 ## The law: one home
 
@@ -105,11 +105,6 @@ date read before acting.
   and
   TikTok app-event measurement: fewer matched events; platforms model
   the gap.
-- **Apple Mail Privacy Protection**: downloads remote email content in
-  the background whether or not the message is opened, and hides the
-  IP address [S34]. Open rates are inflated and cannot be used for
-  engagement or send-time decisions; see
-  [KPIs: cost, revenue and retention](kpi-cost-revenue-retention.md).
 - **Ad blockers and in-app browsers**: they remove or strip tags and
   parameters. No authoritative loss figure; the analytics help lists ad
   blockers among causes of direct traffic [S87].
@@ -136,16 +131,8 @@ date read before acting.
    identifiers from the consent tool, no sending identifiers of people
    who declined [judgment].
 
-## Messaging and email measurement
+## Messaging measurement
 
-Advice only: not a service we sell. The client runs its own lists.
-
-- Keep a clean, consented list; record source and time (see the legal
-  frame above). Keep suppression lists permanent.
-- Open rate is not a consent-safe or reliable KPI (above). Measure
-  click, conversion, unsubscribe and complaint rates; target a spam
-  rate under 0.10 percent and never reach 0.30 percent or higher;
-  read again from Google's own page on 2026-12-14 [S36][S19503].
 - WhatsApp: record opt-in, template category and the free-window rule
   (a free entry point window of up to 7 days opens when you answer a
   click-to-WhatsApp ad enquiry on a phone app, and the first 1,000
@@ -176,7 +163,3 @@ date read before acting.
   April 2025 and Firefox Standard are not confirmed, so build for the
   strictest case (first-party capture of click ids, server routes)
   [judgment].
-- Email metrics under Apple Mail Privacy Protection: judge by clicks
-  and conversions, not opens [S34].
-- A client who wants opens for send times: decline and offer click
-  time; a dispute goes to the account manager.
