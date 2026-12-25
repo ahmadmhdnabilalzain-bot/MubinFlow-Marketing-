@@ -915,6 +915,8 @@
     "packages/marketing/src/marketing/services/job-adjust.ts",
     "packages/marketing/src/marketing/services/talks-s.ts",
     "tools/lib/adjust-check.mjs",
+    "packages/domain-connect/src/guide-talk.ts",
+    "packages/runner/src/guide-agents.ts",
     "tools/lib/delivery-cli.mjs"
    ]
   },
